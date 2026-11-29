@@ -1,2 +1,2 @@
-UTC 2026-11-29T12:05:08Z
-QA of prbody/6232-fix (feat/base-book-before-subfolders-6232) per QA.md
+UTC 2026-11-29T12:26:43Z
+done: prbody/6232-qa 115860dce3ca03676277726a8126a3755be161dc
