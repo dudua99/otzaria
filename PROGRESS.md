@@ -1,5 +1,5 @@
 # Library round 29.11 — progress
-updated: 2026-11-29 12:44:53 UTC
+updated: 2026-11-29 13:14:56 UTC
 
 ## Steps
 ```
@@ -16,42 +16,42 @@ updated: 2026-11-29 12:44:53 UTC
 ## Current build log (last 30 lines)
 ```
 /home/user/work/logs/build_v1.log
-Warn: (SefariaDirect) Image download attempt 2/3 failed (IOException: Tunnel failed, got: 403); retrying in 6000 ms: https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_5_2.png
-Warn: (SefariaDirect) Image download attempt 1/3 failed (IOException: Tunnel failed, got: 403); retrying in 2000 ms: https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_2_1.png
-Warn: (SefariaDirect) Image download attempt 1/3 failed (IOException: Tunnel failed, got: 403); retrying in 2000 ms: https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_2_2.png
-Warn: (SefariaDirect) Image download attempt 2/3 failed (IOException: Tunnel failed, got: 403); retrying in 6000 ms: https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_2_1.png
-Warn: (SefariaDirect) Image download attempt 2/3 failed (IOException: Tunnel failed, got: 403); retrying in 6000 ms: https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_2_2.png
-Info: (SefariaDirect) Embedder: report written to /home/user/work/sl/generator/sefariasqlite/build/sefaria/image-embed-report.json
-Info: (SefariaDirect) Embedder: cached=417 (fromBundle=417, fromDiskCache=0, downloaded=0, failed=5) of 422
-Warn: (SefariaDirect) Embedder: not embedded (IOException: Tunnel failed, got: 403): https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_2_1.png
-Warn: (SefariaDirect) Embedder: not embedded (IOException: Tunnel failed, got: 403): https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_2_2.png
-Warn: (SefariaDirect) Embedder: not embedded (IOException: Tunnel failed, got: 403): https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_4_2.png
-Warn: (SefariaDirect) Embedder: not embedded (IOException: Tunnel failed, got: 403): https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_5_2.png
-Warn: (SefariaDirect) Embedder: not embedded (IOException: Tunnel failed, got: 403): https://textimages.sefaria.org/mishnat_eretz_yisrael_preface/figure_7_1.png
-Info: (SefariaDirect) Scanning 6220 Sefaria merged.json files in legacy discovery order
-Info: (SefariaDirect) Reading pinned ForDB archive /home/user/work/in/fordb/fordb_latest.zip (sha256=a2500c01df616af2dd107963ffb752fefa7f5d50d96653fb2e35a4174ec52097)
-Info: (SefariaDirect) sefaria_author_changes.csv: 363 author rename(s)
-Info: (SefariaDirect) Loaded blacklists: authors=42, bookTitles=233, bookPaths=0
+Info: (SefariaDirect) Processed 2900/5818 books
+Info: (SefariaDirect) Processed 3000/5818 books
+Info: (SefariaDirect) Processed 3100/5818 books
+Info: (SefariaDirect) Processed 3200/5818 books
+Info: (SefariaDirect) Processed 3300/5818 books
+Info: (SefariaDirect) Processed 3400/5818 books
+Info: (SefariaDirect) Processed 3500/5818 books
+Info: (SefariaDirect) Processed 3600/5818 books
+Info: (SefariaDirect) Processed 3700/5818 books
+Info: (SefariaDirect) Processed 3800/5818 books
+Info: (SefariaDirect) Processed 3900/5818 books
+Info: (SefariaDirect) Processed 4000/5818 books
+Info: (SefariaDirect) Processed 4100/5818 books
+Info: (SefariaDirect) Processed 4200/5818 books
+Info: (SefariaDirect) Processed 4300/5818 books
+Info: (SefariaDirect) Processed 4400/5818 books
+Info: (SefariaDirect) Processed 4500/5818 books
+Info: (SefariaDirect) Processed 4600/5818 books
+Info: (SefariaDirect) Processed 4700/5818 books
+Info: (SefariaDirect) Processed 4800/5818 books
+Info: (SefariaDirect) Processed 4900/5818 books
+Info: (SefariaDirect) Processed 5000/5818 books
 Info: (SefariaDirect) Alt-structure name fix: Rif Megillah 'Rif Megillah 7a:4-11b:5' 'הקורא עומד' → 'בני העיר'
 Info: (SefariaDirect) Alt-structure name fix: Rif Megillah 'Rif Megillah 11b:6-16b:9' 'בני העיר' → 'הקורא עומד'
-Info: (SefariaDirect) Discovered 5818 importable Sefaria books
-Info: (SefariaDirect) Skipped 402 books by blacklist (books=87, authors=357)
-Info: (SefariaDirect) Book blacklist examples: [שו"ת במראה הבזק חלק שני, שו"ת במראה הבזק חלק עשירי, משפטי עוזיאל, מהר"י ברונא, בפרדס החסידות והקב�
-Info: (SefariaDirect) Author blacklist examples: [שו"ת במראה הבזק חלק שביעי (כולל ארץ חמדה של הרב שאול ישראלי), שו"ת במראה הבזק חלק תשיעי (כולל ארץ
-Info: (SefariaDirect) Applied priority ordering for 385/386 entries
-Warn: (SefariaDirect) Priority entries not found in Sefaria export (first 5): [מדרש/אגדה/פר אחד על פרקי דרבי אליעזר]
-Info: (SefariaDirect) Inserting books and lines...
-Info: (SefariaDirect) Processed 100/5818 books
-Info: (SefariaDirect) Processed 200/5818 books
-Info: (SefariaDirect) Processed 300/5818 books
-Info: (SefariaDirect) Processed 400/5818 books
-Info: (SefariaDirect) Processed 500/5818 books
+Info: (SefariaDirect) Processed 5100/5818 books
+Info: (SefariaDirect) Processed 5200/5818 books
+Info: (SefariaDirect) Processed 5300/5818 books
+Info: (SefariaDirect) Processed 5400/5818 books
+Info: (SefariaDirect) Processed 5500/5818 books
+Info: (SefariaDirect) Processed 5600/5818 books
 ```
 
 ## Machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        4941        3243          12        8245       11145
-/dev/vda        252G   22G   48G  32% /
- 12:44:53 up 34 min,  0 user,  load average: 1.19, 1.50, 1.42
+Mem:           16087        6620        1902          12        7907        9466
+/dev/vda        252G   24G   46G  35% /
+ 13:14:56 up  1:04,  0 user,  load average: 1.48, 1.29, 1.28
 ```
