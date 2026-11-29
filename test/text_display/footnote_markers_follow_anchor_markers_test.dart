@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/book_common/selection/selected_text_restore.dart';
 import 'package:otzaria/text_book/utils/inline_notes_utils.dart';
 import 'package:otzaria/text_book/utils/numbered_note_markers.dart';
 import 'package:otzaria/text_display/text_display_exports.dart';
@@ -72,6 +73,22 @@ void main() {
         applyTextDisplayProfile(line, TextDisplayProfile.defaults),
         contains('12'),
       );
+    });
+
+    test('שורת הבחירה זהה לתצוגה כשהציונים מוסתרים בה', () {
+      final settings = RenderSettings.fromProfile(hidden);
+      for (final line in [
+        'אמר <sup class="footnote-marker">(1)</sup> רבי יוחנן',
+        addNumberedNoteMarkerLinks('טקסט (9) המשך', lineIndex: 0),
+      ]) {
+        expect(
+          renderSelectionLineWithMarkers(
+            rawText: line,
+            settings: settings,
+          ).text,
+          renderSelectionLine(rawText: line, settings: settings),
+        );
+      }
     });
   });
 }
