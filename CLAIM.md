@@ -1,2 +1,1 @@
-claimed: 2026-11-29T11:36:26Z UTC
-worker: implement 6232 (base book before its מפרשים subfolder in library browser) per notes/6232.md -> prbody/6232-fix
+claimed earlier; done: prbody/6232-fix 1912ebb313f5e9ace4c50029273f4953876a031c (work branch feat/base-book-before-subfolders-6232 65bb218f7)
