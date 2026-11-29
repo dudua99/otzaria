@@ -1,0 +1,139 @@
+name: QA and rebase PR 5646 on current dev
+
+on:
+  push:
+    branches:
+      - chore/qa-5646-rebase-20261129a
+
+permissions:
+  contents: write
+
+jobs:
+  qa-and-push:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      EXPECTED_BASE: 678ac7f834a16e253b24b07b9bdfdb9c443aaaaf
+      EXPECTED_HEAD: 193073d48677c89368c7cd3ede63094fd56ccd5a
+      CANDIDATE_HEAD: 40e4e5cb3a66c5d9daf9e1f3e777c2722f2fa92e
+      CANDIDATE_TREE: 5dc26eabf36c5b5ca8ab45646a1c907c88a5f14f
+      TARGET_BRANCH: feat/open-books-scope-2543
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+
+      - name: Install Linux native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev
+
+      - name: Rebuild reviewed commits, run Flutter, and push atomically
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test "$GITHUB_REPOSITORY" = "dudua99/otzaria"
+          test "$GITHUB_REF_NAME" = "chore/qa-5646-rebase-20261129a"
+          test "$(sha256sum qa/pr5646-candidate.bundle | cut -d' ' -f1)" = \
+            "046bc56697fbac4b6ef7aa1e909b4bdb2352a0b23d708460c511e4e600389cd7"
+
+          target_ref="refs/heads/$TARGET_BRANCH"
+          bootstrap_ref="refs/heads/$GITHUB_REF_NAME"
+          test "$(git ls-remote origin "$target_ref" | cut -f1)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin "$bootstrap_ref" | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote https://github.com/Otzaria/otzaria.git refs/heads/dev | cut -f1)" = \
+            "$EXPECTED_BASE"
+
+          pr_json=$(gh api repos/Otzaria/otzaria/pulls/5646)
+          test "$(jq -r .state <<<"$pr_json")" = "open"
+          test "$(jq -r .draft <<<"$pr_json")" = "true"
+          test "$(jq -r .head.sha <<<"$pr_json")" = "$EXPECTED_HEAD"
+          test "$(jq -r .base.ref <<<"$pr_json")" = "dev"
+
+          git fetch qa/pr5646-candidate.bundle \
+            refs/heads/pr5646-rebased-candidate:refs/remotes/bundle/pr5646
+          test "$(git rev-parse refs/remotes/bundle/pr5646)" = "$CANDIDATE_HEAD"
+          git switch --detach "$CANDIDATE_HEAD"
+          test "$(git rev-parse HEAD^{tree})" = "$CANDIDATE_TREE"
+          test "$(git rev-list --count "$EXPECTED_BASE"..HEAD)" = "2"
+          test "$(git rev-parse HEAD~2)" = "$EXPECTED_BASE"
+
+          for commit in $(git rev-list --reverse "$EXPECTED_BASE"..HEAD); do
+            test "$(git show -s --format='%an <%ae>' "$commit")" = \
+              "dudua99 <99@9900.co.il>"
+            test "$(git show -s --format='%cn <%ce>' "$commit")" = \
+              "dudua99 <99@9900.co.il>"
+          done
+
+          expected_files=$(cat <<'EOF'
+          lib/core/messages/library_messages.dart
+          lib/search/utils/open_search_books.dart
+          lib/search/view/search_dialog.dart
+          lib/search/view/search_scope_menu.dart
+          lib/settings/l10n/settings_catalogs.g.dart
+          lib/settings/l10n/settings_en.arb
+          test/search/search_scope_menu_open_books_test.dart
+          EOF
+          )
+          test "$(git diff --name-only "$EXPECTED_BASE"...HEAD)" = "$expected_files"
+          git diff --check "$EXPECTED_BASE"...HEAD
+
+          flutter pub get --enforce-lockfile
+          dart run tool/generate_settings_l10n.dart
+          dart run tool/plugins/generate_plugin_spec.dart --check
+          git diff --exit-code
+          dart format --output=none --set-exit-if-changed \
+            lib/core/messages/library_messages.dart \
+            lib/search/utils/open_search_books.dart \
+            lib/search/view/search_dialog.dart \
+            lib/search/view/search_scope_menu.dart \
+            lib/settings/l10n/settings_catalogs.g.dart \
+            test/search/search_scope_menu_open_books_test.dart
+          flutter analyze
+          flutter test test/search/search_scope_menu_open_books_test.dart
+          flutter test
+          dart tool/ui_lint_cli.dart
+
+          test "$(git status --porcelain)" = ""
+          test "$(git ls-remote origin "$target_ref" | cut -f1)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin "$bootstrap_ref" | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote https://github.com/Otzaria/otzaria.git refs/heads/dev | cut -f1)" = \
+            "$EXPECTED_BASE"
+
+          pr_json=$(gh api repos/Otzaria/otzaria/pulls/5646)
+          test "$(jq -r .state <<<"$pr_json")" = "open"
+          test "$(jq -r .draft <<<"$pr_json")" = "true"
+          test "$(jq -r .head.sha <<<"$pr_json")" = "$EXPECTED_HEAD"
+
+          git push --atomic \
+            "--force-with-lease=$target_ref:$EXPECTED_HEAD" \
+            "--force-with-lease=$bootstrap_ref:$GITHUB_SHA" \
+            origin \
+            "HEAD:$target_ref" \
+            ":$bootstrap_ref"
+
+      - name: Remove bootstrap branch after a failed preflight
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bootstrap_ref="refs/heads/$GITHUB_REF_NAME"
+          if git ls-remote --exit-code --heads origin "$bootstrap_ref" >/dev/null 2>&1; then
+            current=$(git ls-remote --heads origin "$bootstrap_ref" | cut -f1)
+            if test "$current" = "$GITHUB_SHA"; then
+              git push \
+                "--force-with-lease=$bootstrap_ref:$GITHUB_SHA" \
+                origin ":$bootstrap_ref"
+            else
+              printf 'Refusing to delete moved bootstrap at %s\n' "$current" >&2
+            fi
+          fi
