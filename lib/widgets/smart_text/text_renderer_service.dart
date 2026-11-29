@@ -69,6 +69,12 @@ class TextRendererService {
 
     // 0b. הסרת גוף הערות inline (<i class="footnote">...</i>) - מוצגות כמפרש בצד.
     processed = notes.stripInlineNotes(processed, sourceOffsets: sourceOffsets);
+    if (settings.hideNoteMarkers) {
+      processed = notes.removeFootnoteMarkers(
+        processed,
+        sourceOffsets: sourceOffsets,
+      );
+    }
 
     // 1+2. טעמים וניקוד — בנפרד, כדי ש"בלי ניקוד, עם טעמים" יהיה אפשרי.
     processed = utils.removeMarks(
@@ -367,6 +373,7 @@ class TextRendererService {
           : defaults.holyNameStyle,
       substituteDivineNames:
           includePostProcessing && settings.substituteDivineNames,
+      hideNoteMarkers: settings.hideNoteMarkers,
       searchText: search.searchText,
       currentSearchIndex: search.currentSearchIndex,
       searchOptions: search.searchOptions,
