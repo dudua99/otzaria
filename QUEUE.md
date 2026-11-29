@@ -2,6 +2,8 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 4389b bug   (OWNER DECISION 29.11: rework of draft PR #5676 per Nathaniel — footnote markers follow the EXISTING 'ציוני המפרשים' switch, NO new setting; new branch; notes/4389b.md)
+6152 bug   (inline search field of the in-book commentary panel: no count / no-results; reproduce first; notes/6152.md)
+6232 feature-default   (base book before its 'מפרשים' subfolder in the library browser; palmoni5 floated a DB-side order; notes/6232.md)
 1692c refactor   (owner approved 26.11; behavior-preserving: commit 1 = characterization tests that PASS on dev (overrides FIX.md's failing-test rule), commit 2 = refactor; net-negative; Refs #1692; notes/1692c.md)
 perfscout scout   (SCOUT only, no fix branch: measure, write notes/perf<k>.md + QUEUE lines on cloud-notes, VERDICT first line 'SCOUT DONE'; notes/perfscout.md)
 perf1 perf   (measured: in-book search next/prev result rebuilds all ~30 visible rows, 16143 -> 3850 builds per 20 presses, 490 -> 361 ms; notes/perf1.md)
