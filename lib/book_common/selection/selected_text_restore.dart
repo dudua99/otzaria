@@ -93,12 +93,15 @@ SelectionLine renderSelectionLineWithMarkers({
   );
   final open = String.fromCharCode(_markerOpen);
   final close = String.fromCharCode(_markerClose);
+  // כשהתצוגה מסתירה את ציוני ההערות אין מה לתייג — תג ריק היה משאיר רווח כפול.
   final tagged =
-      tagFootnoteMarkers(
-            rawText,
-            String.fromCharCode(_noteOpen),
-            String.fromCharCode(_noteClose),
-          )
+      (settings.hideNoteMarkers
+              ? rawText
+              : tagFootnoteMarkers(
+                  rawText,
+                  String.fromCharCode(_noteOpen),
+                  String.fromCharCode(_noteClose),
+                ))
           .replaceAllMapped(
             _anchorMarkerElement,
             (m) => '${m[1]}$open${m[3]}$close${m[4]}',
