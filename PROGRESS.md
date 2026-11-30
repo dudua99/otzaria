@@ -1,4 +1,4 @@
-# lib-2911 progress (rerun 30.11) — 2026-11-30 14:25:24 UTC
+# lib-2911 progress (rerun 30.11) — 2026-11-30 14:55:26 UTC
 
 ## Notes
 - 10:55 UTC rerun started; v1 (v41 inputs, all sha256 verified) building
@@ -13,28 +13,28 @@
 ```
 ### v1 log tail
 ```
-Info: (DatabaseGenerator) Book 7865 'איזהו מקומן על בכורות': 12000/12696 lines (94%)
-Info: (DatabaseGenerator) books 2047/2831 (72.3%) · lines 2.8M · toc 487.1K · elapsed 2:09:38 · eta ~49:38
-Info: (DatabaseGenerator) Book 7866 'איזהו מקומן על זבחים': 1000/8062 lines (12%)
-Info: (DatabaseGenerator) Book 7866 'איזהו מקומן על זבחים': 2000/8062 lines (24%)
-Info: (DatabaseGenerator) Book 7866 'איזהו מקומן על זבחים': 3000/8062 lines (37%)
-Info: (DatabaseGenerator) Book 7866 'איזהו מקומן על זבחים': 4000/8062 lines (49%)
-Info: (DatabaseGenerator) Book 7866 'איזהו מקומן על זבחים': 5000/8062 lines (62%)
-Info: (DatabaseGenerator) Book 7866 'איזהו מקומן על זבחים': 6000/8062 lines (74%)
-Info: (DatabaseGenerator) Book 7866 'איזהו מקומן על זבחים': 7000/8062 lines (86%)
-Info: (DatabaseGenerator) Book 7866 'איזהו מקומן על זבחים': 8000/8062 lines (99%)
-Info: (DatabaseGenerator) Book 7867 'איזהו מקומן על חולין': 3000/26147 lines (11%)
-Info: (DatabaseGenerator) Book 7867 'איזהו מקומן על חולין': 6000/26147 lines (22%)
-Info: (DatabaseGenerator) Book 7867 'איזהו מקומן על חולין': 9000/26147 lines (34%)
-Info: (DatabaseGenerator) Book 7867 'איזהו מקומן על חולין': 12000/26147 lines (45%)
-Info: (DatabaseGenerator) Book 7867 'איזהו מקומן על חולין': 15000/26147 lines (57%)
+Info: (DatabaseGenerator) Book 7968 'חברותא על קידושין': 8000/11513 lines (69%)
+Info: (DatabaseGenerator) Book 7968 'חברותא על קידושין': 10000/11513 lines (86%)
+Info: (DatabaseGenerator) Book 7969 'חברותא על ראש השנה': 1000/5373 lines (18%)
+Info: (DatabaseGenerator) Book 7969 'חברותא על ראש השנה': 2000/5373 lines (37%)
+Info: (DatabaseGenerator) Book 7969 'חברותא על ראש השנה': 3000/5373 lines (55%)
+Info: (DatabaseGenerator) Book 7969 'חברותא על ראש השנה': 4000/5373 lines (74%)
+Info: (DatabaseGenerator) Book 7969 'חברותא על ראש השנה': 5000/5373 lines (93%)
+Info: (DatabaseGenerator) Book 7971 'חברותא על שבת': 2000/15419 lines (12%)
+Info: (DatabaseGenerator) Book 7971 'חברותא על שבת': 4000/15419 lines (25%)
+Info: (DatabaseGenerator) Book 7971 'חברותא על שבת': 6000/15419 lines (38%)
+Info: (DatabaseGenerator) Book 7971 'חברותא על שבת': 8000/15419 lines (51%)
+Info: (DatabaseGenerator) Book 7971 'חברותא על שבת': 10000/15419 lines (64%)
+Info: (DatabaseGenerator) Book 7971 'חברותא על שבת': 12000/15419 lines (77%)
+Info: (DatabaseGenerator) Book 7971 'חברותא על שבת': 14000/15419 lines (90%)
+Info: (DatabaseGenerator) books 2153/2831 (76.0%) · lines 3.5M · toc 581.9K · elapsed 2:40:29 · eta ~50:32
 ```
 
 ## Machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        6319        1721          12        8503        9767
+Mem:           16087        6444        1709          12        8390        9642
 Swap:              0           0           0
 /dev/vda        252G   39G   31G  56% /
- 14:25:24 up  3:34,  0 user,  load average: 1.17, 1.19, 1.18
+ 14:55:26 up  4:04,  0 user,  load average: 1.16, 1.23, 1.19
 ```
