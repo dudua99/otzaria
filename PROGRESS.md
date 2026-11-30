@@ -1,4 +1,4 @@
-# lib-2911 progress (rerun 30.11) — 2026-11-30 12:25:14 UTC
+# lib-2911 progress (rerun 30.11) — 2026-11-30 12:55:17 UTC
 
 ## Notes
 - 10:55 UTC rerun started; v1 (v41 inputs, all sha256 verified) building
@@ -13,28 +13,28 @@
 ```
 ### v1 log tail
 ```
-Info: (DatabaseGenerator) Book 5866 'דור המלקטים - עניינים כלליים': 5000/5598 lines (89%)
-Info: (DatabaseGenerator) Book 5868 'דור המלקטים על אבן העזר': 1000/6491 lines (15%)
-Info: (DatabaseGenerator) Book 5868 'דור המלקטים על אבן העזר': 2000/6491 lines (30%)
-Info: (DatabaseGenerator) Book 5868 'דור המלקטים על אבן העזר': 3000/6491 lines (46%)
-Info: (DatabaseGenerator) Book 5868 'דור המלקטים על אבן העזר': 4000/6491 lines (61%)
-Info: (DatabaseGenerator) Book 5868 'דור המלקטים על אבן העזר': 5000/6491 lines (77%)
-Info: (DatabaseGenerator) Book 5868 'דור המלקטים על אבן העזר': 6000/6491 lines (92%)
-Info: (DatabaseGenerator) Book 5869 'דור המלקטים על אורח חיים': 20000/190453 lines (10%)
-Info: (DatabaseGenerator) Book 5869 'דור המלקטים על אורח חיים': 40000/190453 lines (21%)
-Info: (DatabaseGenerator) Book 5869 'דור המלקטים על אורח חיים': 60000/190453 lines (31%)
-Info: (DatabaseGenerator) Book 5869 'דור המלקטים על אורח חיים': 80000/190453 lines (42%)
-Info: (DatabaseGenerator) Book 5869 'דור המלקטים על אורח חיים': 100000/190453 lines (52%)
-Info: (DatabaseGenerator) Book 5869 'דור המלקטים על אורח חיים': 120000/190453 lines (63%)
-Info: (DatabaseGenerator) Book 5869 'דור המלקטים על אורח חיים': 140000/190453 lines (73%)
-Info: (DatabaseGenerator) Book 5869 'דור המלקטים על אורח חיים': 160000/190453 lines (84%)
+Info: (DatabaseGenerator) Book 6282 'ברכי יוסף על אורח חיים': 3000/8784 lines (34%)
+Info: (DatabaseGenerator) Book 6282 'ברכי יוסף על אורח חיים': 4000/8784 lines (45%)
+Info: (DatabaseGenerator) Book 6282 'ברכי יוסף על אורח חיים': 5000/8784 lines (56%)
+Info: (DatabaseGenerator) Book 6282 'ברכי יוסף על אורח חיים': 6000/8784 lines (68%)
+Info: (DatabaseGenerator) Book 6282 'ברכי יוסף על אורח חיים': 7000/8784 lines (79%)
+Info: (DatabaseGenerator) Book 6282 'ברכי יוסף על אורח חיים': 8000/8784 lines (91%)
+Info: (DatabaseGenerator) books 464/2831 (16.3%) · lines 776.8K · toc 161.9K · elapsed 37:12 · eta ~3:09:47
+Info: (DatabaseGenerator) Book 6288 'דברי המשפט': 1000/5578 lines (17%)
+Info: (DatabaseGenerator) Book 6288 'דברי המשפט': 2000/5578 lines (35%)
+Info: (DatabaseGenerator) Book 6288 'דברי המשפט': 3000/5578 lines (53%)
+Info: (DatabaseGenerator) Book 6288 'דברי המשפט': 4000/5578 lines (71%)
+Info: (DatabaseGenerator) Book 6288 'דברי המשפט': 5000/5578 lines (89%)
+Info: (DatabaseGenerator) books 476/2831 (16.8%) · lines 795.8K · toc 167.5K · elapsed 38:13 · eta ~3:09:06
+Info: (DatabaseGenerator) books 491/2831 (17.3%) · lines 821.6K · toc 171.6K · elapsed 39:17 · eta ~3:07:14
+Info: (DatabaseGenerator) books 507/2831 (17.9%) · lines 844.6K · toc 176.7K · elapsed 40:25 · eta ~3:05:18
 ```
 
 ## Machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        5849        1713          12        8985       10238
+Mem:           16087        5950        1721          12        8871       10137
 Swap:              0           0           0
-/dev/vda        252G   36G   34G  51% /
- 12:25:14 up  1:34,  0 user,  load average: 1.07, 1.22, 1.55
+/dev/vda        252G   36G   34G  52% /
+ 12:55:17 up  2:04,  0 user,  load average: 1.10, 1.08, 1.16
 ```
