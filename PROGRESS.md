@@ -1,4 +1,4 @@
-# lib-2911 progress (rerun 30.11) — 2026-11-30 11:25:10 UTC
+# lib-2911 progress (rerun 30.11) — 2026-11-30 11:55:12 UTC
 
 ## Notes
 - 10:55 UTC rerun started; v1 (v41 inputs, all sha256 verified) building
@@ -10,28 +10,28 @@
 ```
 ### v1 log tail
 ```
-Info: (SefariaDirect) Processed 1200/5818 books
-Info: (SefariaDirect) Processed 1300/5818 books
-Info: (SefariaDirect) Processed 1400/5818 books
-Info: (SefariaDirect) Processed 1500/5818 books
-Info: (SefariaDirect) Processed 1600/5818 books
-Info: (SefariaDirect) Processed 1700/5818 books
-Info: (SefariaDirect) Processed 1800/5818 books
-Info: (SefariaDirect) Processed 1900/5818 books
-Info: (SefariaDirect) Processed 2000/5818 books
-Info: (SefariaDirect) Processed 2100/5818 books
-Info: (SefariaDirect) Processed 2200/5818 books
-Info: (SefariaDirect) Processed 2300/5818 books
-Info: (SefariaDirect) Processed 2400/5818 books
-Info: (SefariaDirect) Processed 2500/5818 books
-Info: (SefariaDirect) Processed 2600/5818 books
+Info: (SefariaDirect) Processed 4500/5818 books
+Info: (SefariaDirect) Processed 4600/5818 books
+Info: (SefariaDirect) Processed 4700/5818 books
+Info: (SefariaDirect) Processed 4800/5818 books
+Info: (SefariaDirect) Processed 4900/5818 books
+Info: (SefariaDirect) Processed 5000/5818 books
+Info: (SefariaDirect) Alt-structure name fix: Rif Megillah 'Rif Megillah 7a:4-11b:5' 'הקורא עומד' → 'בני העיר'
+Info: (SefariaDirect) Alt-structure name fix: Rif Megillah 'Rif Megillah 11b:6-16b:9' 'בני העיר' → 'הקורא עומד'
+Info: (SefariaDirect) Processed 5100/5818 books
+Info: (SefariaDirect) Processed 5200/5818 books
+Info: (SefariaDirect) Processed 5300/5818 books
+Info: (SefariaDirect) Processed 5400/5818 books
+Info: (SefariaDirect) Processed 5500/5818 books
+Info: (SefariaDirect) Processed 5600/5818 books
+Info: (SefariaDirect) Processed 5700/5818 books
 ```
 
 ## Machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        6236        1725          12        8468        9851
+Mem:           16087        8855        1709          12        5865        7231
 Swap:              0           0           0
-/dev/vda        252G   22G   48G  31% /
- 11:25:10 up 34 min,  0 user,  load average: 1.15, 1.22, 1.26
+/dev/vda        252G   23G   47G  33% /
+ 11:55:12 up  1:04,  0 user,  load average: 1.19, 1.24, 1.26
 ```
