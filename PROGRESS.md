@@ -1,7 +1,8 @@
-# lib-2911 progress (rerun 30.11) — 2026-11-30 10:55:08 UTC
+# lib-2911 progress (rerun 30.11) — 2026-11-30 11:25:10 UTC
 
 ## Notes
 - 10:55 UTC rerun started; v1 (v41 inputs, all sha256 verified) building
+- v2a inputs ready: ForDB 50a97fab (9 shipped diffs applied, book_info.csv offsets +4/+4/+7/+7), Otzaria tree = v41 + 128 moves + metadata/SourcesBooks/links/manifest; code adb91b28+b8c8da21 (cherry-pick clean). Queue: v1 -> compress v1 -> v2a -> compress -> patch -> v2c
 
 ## v1 markers
 ```
@@ -9,17 +10,28 @@
 ```
 ### v1 log tail
 ```
-Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=39105 -Dhttp.nonProxyHosts=localhos
-Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
-Downloading https://services.gradle.org/distributions/gradle-9.8.0-bin.zip
-..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%...
+Info: (SefariaDirect) Processed 1200/5818 books
+Info: (SefariaDirect) Processed 1300/5818 books
+Info: (SefariaDirect) Processed 1400/5818 books
+Info: (SefariaDirect) Processed 1500/5818 books
+Info: (SefariaDirect) Processed 1600/5818 books
+Info: (SefariaDirect) Processed 1700/5818 books
+Info: (SefariaDirect) Processed 1800/5818 books
+Info: (SefariaDirect) Processed 1900/5818 books
+Info: (SefariaDirect) Processed 2000/5818 books
+Info: (SefariaDirect) Processed 2100/5818 books
+Info: (SefariaDirect) Processed 2200/5818 books
+Info: (SefariaDirect) Processed 2300/5818 books
+Info: (SefariaDirect) Processed 2400/5818 books
+Info: (SefariaDirect) Processed 2500/5818 books
+Info: (SefariaDirect) Processed 2600/5818 books
 ```
 
 ## Machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087         805        5267          12       10351       15281
+Mem:           16087        6236        1725          12        8468        9851
 Swap:              0           0           0
-/dev/vda        252G   19G   51G  27% /
- 10:55:08 up 4 min,  0 user,  load average: 0.56, 0.31, 0.12
+/dev/vda        252G   22G   48G  31% /
+ 11:25:10 up 34 min,  0 user,  load average: 1.15, 1.22, 1.26
 ```
