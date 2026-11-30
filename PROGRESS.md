@@ -1,4 +1,4 @@
-# lib-2911 progress (rerun 30.11) — 2026-11-30 13:25:19 UTC
+# lib-2911 progress (rerun 30.11) — 2026-11-30 13:55:21 UTC
 
 ## Notes
 - 10:55 UTC rerun started; v1 (v41 inputs, all sha256 verified) building
@@ -13,28 +13,28 @@
 ```
 ### v1 log tail
 ```
-Info: (DatabaseGenerator) Book 6650 'ספר משכנות הרועים': 4000/5192 lines (77%)
-Info: (DatabaseGenerator) Book 6650 'ספר משכנות הרועים': 5000/5192 lines (96%)
-Info: (DatabaseGenerator) Book 6655 'קובץ יסודות וחקירות': 2000/15416 lines (12%)
-Info: (DatabaseGenerator) Book 6655 'קובץ יסודות וחקירות': 4000/15416 lines (25%)
-Info: (DatabaseGenerator) Book 6655 'קובץ יסודות וחקירות': 6000/15416 lines (38%)
-Info: (DatabaseGenerator) Book 6655 'קובץ יסודות וחקירות': 8000/15416 lines (51%)
-Info: (DatabaseGenerator) Book 6655 'קובץ יסודות וחקירות': 10000/15416 lines (64%)
-Info: (DatabaseGenerator) Book 6655 'קובץ יסודות וחקירות': 12000/15416 lines (77%)
-Info: (DatabaseGenerator) Book 6655 'קובץ יסודות וחקירות': 14000/15416 lines (90%)
-Info: (DatabaseGenerator) books 837/2831 (29.5%) · lines 1.4M · toc 300.6K · elapsed 1:09:45 · eta ~2:46:10
-Info: (DatabaseGenerator) Book 6669 'שדי חמד כללים מערכות א-כ': 1000/5325 lines (18%)
-Info: (DatabaseGenerator) Book 6669 'שדי חמד כללים מערכות א-כ': 2000/5325 lines (37%)
-Info: (DatabaseGenerator) Book 6669 'שדי חמד כללים מערכות א-כ': 3000/5325 lines (56%)
-Info: (DatabaseGenerator) Book 6669 'שדי חמד כללים מערכות א-כ': 4000/5325 lines (75%)
-Info: (DatabaseGenerator) Book 6669 'שדי חמד כללים מערכות א-כ': 5000/5325 lines (93%)
+Info: (DatabaseGenerator) books 1339/2831 (47.2%) · lines 1.9M · toc 375.0K · elapsed 1:32:41 · eta ~1:43:16
+Info: (DatabaseGenerator) books 1365/2831 (48.2%) · lines 2.0M · toc 378.4K · elapsed 1:33:42 · eta ~1:40:36
+Info: (DatabaseGenerator) books 1386/2831 (48.9%) · lines 2.0M · toc 380.7K · elapsed 1:34:47 · eta ~1:38:48
+Info: (IdAllocator) Category key 'שו״ת/אחרונים/שות מהרשם' now holds 1472 (was unset)
+Info: (DatabaseGenerator) books 1412/2831 (49.8%) · lines 2.0M · toc 383.7K · elapsed 1:35:48 · eta ~1:36:16
+Info: (DatabaseGenerator) Book 7249 'שו״ת פרי עץ חיים': 3000/21920 lines (13%)
+Info: (DatabaseGenerator) Book 7249 'שו״ת פרי עץ חיים': 6000/21920 lines (27%)
+Info: (DatabaseGenerator) Book 7249 'שו״ת פרי עץ חיים': 9000/21920 lines (41%)
+Info: (DatabaseGenerator) Book 7249 'שו״ת פרי עץ חיים': 12000/21920 lines (54%)
+Info: (DatabaseGenerator) Book 7249 'שו״ת פרי עץ חיים': 15000/21920 lines (68%)
+Info: (DatabaseGenerator) Book 7249 'שו״ת פרי עץ חיים': 18000/21920 lines (82%)
+Info: (DatabaseGenerator) Book 7249 'שו״ת פרי עץ חיים': 21000/21920 lines (95%)
+Info: (DatabaseGenerator) books 1431/2831 (50.5%) · lines 2.0M · toc 386.6K · elapsed 1:37:34 · eta ~1:35:27
+Info: (DatabaseGenerator) books 1446/2831 (51.0%) · lines 2.1M · toc 388.7K · elapsed 1:38:37 · eta ~1:34:27
+Info: (DatabaseGenerator) books 1469/2831 (51.8%) · lines 2.1M · toc 390.8K · elapsed 1:39:38 · eta ~1:32:21
 ```
 
 ## Machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        5942        1735          12        8864       10144
+Mem:           16087        6253        1725          12        8564        9834
 Swap:              0           0           0
-/dev/vda        252G   37G   33G  53% /
- 13:25:19 up  2:34,  0 user,  load average: 1.10, 1.13, 1.15
+/dev/vda        252G   38G   32G  55% /
+ 13:55:21 up  3:04,  0 user,  load average: 1.23, 1.21, 1.18
 ```
