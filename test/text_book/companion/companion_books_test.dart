@@ -32,10 +32,18 @@ void main() {
   );
 
   group('companion pairs', () {
-    test('only Mishnah Berurah has a companion', () {
+    test('Mishnah Berurah opens with Biur Halacha', () {
       expect(companionTitleOf(TextBook(title: 'משנה ברורה')), 'ביאור הלכה');
       expect(companionTitleOf(TextBook(title: 'ביאור הלכה')), isNull);
       expect(companionTitleOf(TextBook(title: 'שער הציון')), isNull);
+    });
+
+    test('Chavot Daat chiddushim open with its biurim', () {
+      expect(
+        companionTitleOf(TextBook(title: 'חוות דעת חדושים')),
+        'חוות דעת ביאורים',
+      );
+      expect(companionTitleOf(TextBook(title: 'חוות דעת ביאורים')), isNull);
     });
 
     test('a personal book with the same title has no companion', () {
