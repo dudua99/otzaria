@@ -1,2 +1,2 @@
-UTC 2026-12-01T20:48:00Z
-fix issue #4278 per WORKER.md sweep
+UTC 2026-12-01T20:48:17Z
+done: prbody/4278-fix f9f611565dc4434d8f8d32de6ad2ed31248b26f3
