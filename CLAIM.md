@@ -1,1 +1,1 @@
-claimed 2026-12-01T18:55:23Z UTC: fix 5922 per notes/5922-input.md
+done: prbody/5922-fix a77166c515b37ef61a4ac25277415c98abace02b (2026-12-01T18:55:48Z)
