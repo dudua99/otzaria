@@ -1,1 +1,1 @@
-2026-12-01T17:37:53Z fix #4901 — recheck (linker data, missing citation anchors)
+done: prbody/4901-fix 7bb76aaa6fba0b7c1c5f7deba9912d9eb06b3e4e
