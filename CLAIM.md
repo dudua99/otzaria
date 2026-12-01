@@ -1,2 +1,1 @@
-Claimed: 2026-12-01 20:53 UTC
-Work: fix #4326 per WORKER.md/FIX.md (auto 1.12 sweep)
+done: prbody/4326-fix fbaa481df1c8027df12d4e6804bd06dea12a6ab3
