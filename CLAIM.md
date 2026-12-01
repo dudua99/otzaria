@@ -1,1 +1,1 @@
-claimed 2026-12-01T18:54:41Z UTC: fix 5917 per notes/5917-input.md
+done: prbody/5917-fix f67c78b79a82fc8dc8e143dc3b560378fe3a52af (NOT READY / NEEDS REPORT)
