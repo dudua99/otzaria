@@ -1,2 +1,1 @@
-Claimed: 2026-12-01 20:59 UTC
-Work: fix #4922 per WORKER.md/FIX.md (auto 1.12 sweep)
+done: prbody/4922-fix d391fe477f246fcad70912f951fe814c35335f14 (NOT READY — library data)
