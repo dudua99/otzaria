@@ -1,2 +1,1 @@
-claimed: 2026-12-01T20:03:27 UTC
-fix #6364 recheck per WORKER.md
+done: prbody/6364-fix ca9f24e5b8cb7016b540f2218c34c784eae000ca (NOT READY: NEEDS REPORT) 2026-12-01T20:03:47 UTC
