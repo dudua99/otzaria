@@ -1,3 +1,3 @@
 claim fix-6155
-2026-12-01 19:54:26 UTC
-fix/recheck #6155 per FIX.md (auto 1.12 sweep)
+done: prbody/6155-fix 1cf135e55c634147f77c94640edb3e43de2f5d5d
+2026-12-01 19:54:50 UTC
