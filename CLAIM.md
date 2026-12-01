@@ -1,2 +1,2 @@
-2026-12-01T20:00:39Z
-worker: recheck/fix #6277
+2026-12-01T20:01:14Z
+done: prbody/6277-fix NOT READY (plugin, not app)
