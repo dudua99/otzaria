@@ -1,2 +1,1 @@
-2026-12-01T22:02:18Z UTC
-fix 6488: recheck + implement per FIX.md
+done: prbody/6488-fix fe478c212db0bb3a152ba85450e11cafe0b7b7c1
