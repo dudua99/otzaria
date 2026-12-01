@@ -1,1 +1,1 @@
-claimed 2026-12-01T18:59:14Z UTC: fix 5951 (auto 1.12 sweep) per notes/5951-input.md
+done: prbody/5951-fix cb10003c26ac9130f1e50a19cc01113af4476d71
