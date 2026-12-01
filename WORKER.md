@@ -10,6 +10,8 @@ Before taking any item: `git show FETCH_HEAD:HOLD.md` (if it exists) and skip ev
 
 **Commit signing (owner decision 23.11):** before the first commit run `git config commit.gpgsign false && git config tag.gpgsign false` in every repo you commit to, so commits are unsigned (the cloud signing key is unknown to GitHub and shows "Unverified").
 
+**SWEEP 1.12 (owner: "check ALL issues and solve them, no matter who they are assigned to"):** queue lines marked `auto 1.12 sweep` have no notes/<N>.md spec — the issue text and every comment are in notes/<N>-input.md (api.github.com is blocked). Assignment to someone else does NOT block you, EXCEPT when the thread shows that person is actively working on it (a comment in the last ~3 days saying so, or a branch/PR they mention) — then `NOT READY` with the quote. Before coding, RECHECK from the input: already fixed on upstream/dev (check `git log upstream/dev --grep="#N"` and the code), a duplicate, a maintainer decision against it, needs reporter info, library-data (fix belongs in the library repos), or needs a NEW SETTING → `NOT READY` with the evidence (and for a new setting `OWNER DECISION: new setting`). Otherwise the normal FIX.md flow. For `feature` items implement the smallest behavior the thread agrees on, with no new setting.
+
 ## 0. Setup
 `git fetch origin cloud-notes && git show FETCH_HEAD:FIX.md > /tmp/FIX.md && git show FETCH_HEAD:QA.md > /tmp/QA.md && git show FETCH_HEAD:QUEUE.md > /tmp/QUEUE.md`; set the git identity now.
 List remote branches once: `git ls-remote origin 'refs/heads/prbody/*' 'refs/heads/claim/*'`.
