@@ -1,2 +1,1 @@
-Claimed: 2026-12-01 21:29 UTC
-Work: fix #6029 per WORKER.md/FIX.md (auto 1.12 sweep)
+done: prbody/6029-fix 2b18f13fdfef341955c6e6696fea22072fee5bc2 (NOT READY) 2026-12-01 21:30 UTC
