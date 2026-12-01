@@ -1,1 +1,1 @@
-2026-12-01T20:15:35Z fix-6449: investigating issue 6449 per WORKER.md
+2026-12-01T20:15:54Z done: prbody/6449-fix 1f6ad45a1725b654d3151bfe4c0b37346d74b8ca
