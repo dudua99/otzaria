@@ -1,2 +1,2 @@
-2026-12-01 21:53:21 UTC
-fix-6367: recheck and verdict
+2026-12-01 21:53:38 UTC
+done: prbody/6367-fix d7a3525bd919e2ddb0a25fa944d419aaf4da6432
