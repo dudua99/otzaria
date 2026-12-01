@@ -159,7 +159,6 @@
 6423 bug   (auto 1.12 sweep; text+comments: notes/6423-input.md)
 6434 bug   (auto 1.12 sweep; text+comments: notes/6434-input.md)
 6488 feature   (auto 1.12 sweep; text+comments: notes/6488-input.md; assigned: palmoni5)
-6269 bug   (auto 1.12 sweep; text+comments: notes/6269-input.md; assigned: palmoni5; freeze report — diagnose from the text/code only (diagnostics are admin-only))
 4389b bug   (OWNER DECISION 29.11: rework of draft PR #5676 per Nathaniel — footnote markers follow the EXISTING 'ציוני המפרשים' switch, NO new setting; new branch; notes/4389b.md)
 6152 bug   (inline search field of the in-book commentary panel: no count / no-results; reproduce first; notes/6152.md)
 6232 feature-default   (base book before its 'מפרשים' subfolder in the library browser; palmoni5 floated a DB-side order; notes/6232.md)
