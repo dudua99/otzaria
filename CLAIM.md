@@ -1,1 +1,1 @@
-2026-12-01T17:00:07Z fix #4207 (auto sweep)
+2026-12-01T17:00:45Z done: prbody/4207-fix d2b2430272b26d5a6abfc66e5e6b9c5603c0ae97
