@@ -1,1 +1,2 @@
 2026-12-01T17:22:35Z fix #4508 (auto 1.12 sweep)
+done: prbody/4508-fix 78fb18550a9731218c8f28a640d2c25f18ee3bfa
