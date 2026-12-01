@@ -1,0 +1,83 @@
+diff --git a/test/text_book/view/text_book_screen_actions_test.dart b/test/text_book/view/text_book_screen_actions_test.dart
+index 29db4819f..626172c50 100644
+--- a/test/text_book/view/text_book_screen_actions_test.dart
++++ b/test/text_book/view/text_book_screen_actions_test.dart
+@@ -80,6 +80,8 @@ import 'package:otzaria/text_book/bloc/text_book_state.dart';
+ import 'package:otzaria/text_book/utils/book_versions_action.dart';
+ import 'package:otzaria/text_book/view/splited_view/splited_view_screen.dart';
+ import 'package:otzaria/text_book/view/text_book_screen.dart';
++import 'package:otzaria/text_book/view/tabbed_commentary_panel.dart';
++import 'package:otzaria/text_book/view/commentary_list_base.dart';
+ import 'package:otzaria/text_book/view/page_shape/simple_text_viewer.dart'
+     show isTextInputFocusNode;
+ import 'package:otzaria/tools/shamor_zachor/models/book_model.dart';
+@@ -2473,6 +2475,69 @@ void main() {
+       );
+     }
+ 
++    testWidgets('VERIFY6013 אות של חיפוש-בספר נכנסת לשדה', (
++      tester,
++    ) async {
++      
++      final previousWindowsOverride = ShortcutHelper.isWindowsForTesting;
++      final previousMacOverride = ShortcutHelper.isMacForTesting;
++      ShortcutHelper.isWindowsForTesting = true;
++      ShortcutHelper.isMacForTesting = false;
++      addTearDown(() {
++        ShortcutHelper.isWindowsForTesting = previousWindowsOverride;
++        ShortcutHelper.isMacForTesting = previousMacOverride;
++      });
++      final book = TextBook(title: 'ספר בדיקה');
++      final bloc = _ExportTextBookBloc((_loadedState(book, showSplitView: true)).copyWith(activeCommentators: const ['מפרש בדיקה']), content: 'א');
++      final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
++      final tabsBloc = _TestTabsBloc(
++        TabsState(tabs: [tab], currentTabIndex: 0),
++      );
++      final settingsBloc = _TestSettingsBloc(SettingsState.initial());
++      addTearDown(() async {
++        await tester.pumpWidget(const SizedBox.shrink());
++        await tester.pump();
++        await Settings.setValue<String?>(ShortcutValidator.currentWindowSearchKey, null);
++        await bloc.close();
++        await tabsBloc.close();
++        await settingsBloc.close();
++        tab.dispose();
++      });
++
++      await _setSurfaceSize(tester, const Size(1200, 900));
++      await _pumpTextBookScreen(
++        tester,
++        tab: tab,
++        textBookBloc: bloc,
++        tabsBloc: tabsBloc,
++        settingsBloc: settingsBloc,
++        focusRepository: focusRepository,
++        shamorZachorDataProvider: shamorZachorDataProvider,
++        shamorZachorProgressProvider: shamorZachorProgressProvider,
++        bookmarkBloc: bookmarkBloc,
++        personalNotesBloc: personalNotesBloc,
++        tourCubit: tourCubit,
++        isInCombinedView: false,
++      );
++      await tester.pumpAndSettle();
++      await tester.tap(find.byTooltip('הצג מפרשים'));
++      await tester.pumpAndSettle();
++      final searchBtn = find.descendant(of: find.byType(TabbedCommentaryPanel), matching: find.byTooltip('חיפוש'));
++      debugPrint('DBG btn=${searchBtn.evaluate().length} panel=${find.byType(TabbedCommentaryPanel).evaluate().length} clb=${find.byType(CommentaryListBase).evaluate().length} tips=${find.byType(Tooltip).evaluate().map((e) => (e.widget as Tooltip).message).toList()}');
++      await tester.tap(searchBtn.first);
++      await tester.pumpAndSettle();
++      debugPrint('DBG editing=${ShortcutHelper.isEditingText} anc=${FocusManager.instance.primaryFocus?.ancestors.map((n) => n.debugLabel).toList()}');
++      expect(ShortcutHelper.isEditingText, isTrue);
++      await Settings.setValue<String>(ShortcutValidator.currentWindowSearchKey, 't');
++      final field = FocusManager.instance.primaryFocus;
++      bloc.receivedEvents.clear();
++      await tester.sendKeyEvent(LogicalKeyboardKey.keyT, character: 'א');
++      await tester.pumpAndSettle();
++      debugPrint('DBG events=${bloc.receivedEvents} same=${identical(FocusManager.instance.primaryFocus, field)}');
++      expect(bloc.receivedEvents.whereType<ToggleLeftPane>(), isEmpty);
++      expect(FocusManager.instance.primaryFocus, same(field));
++    });
++
+     testWidgets('קיצור ספר אינו בולע אות או תו AltGr בשדה החיפוש בספר', (
+       tester,
+     ) async {
