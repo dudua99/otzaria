@@ -1,2 +1,1 @@
-Claimed: 2026-12-01 20:40 UTC
-Work: fix #3472 per WORKER.md/FIX.md (auto 1.12 sweep)
+done: prbody/3472-fix 9a5ba4678f3d472a3a269220f206d7f1903fa027 (NOT READY)
