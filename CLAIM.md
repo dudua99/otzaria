@@ -1,1 +1,1 @@
-claimed 2026-12-01T18:38:48Z UTC: fix 4508r per notes/4508r.md
+done: prbody/4508r-fix 56bae7742 (work branch feat/diagnostics-failure-log-4508r 96b29bc57)
