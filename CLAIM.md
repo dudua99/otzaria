@@ -1,1 +1,1 @@
-2026-12-01T16:47:42Z fix #2832 recheck semantic search zero results
+2026-12-01T16:48:22Z done: prbody/2832-fix 3720a61f6bea4bd916a1ad19d624e35d6f8bff31
