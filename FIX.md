@@ -16,7 +16,7 @@ Procedure (mandatory):
 4. No regressions: neighbouring behaviour unchanged; related tests (and anything importing the touched files) with `flutter test -j 1` on the branch AND on base (`git worktree add ../base upstream/dev`; git stash forbidden) — exact pass/fail/skip counts for both.
 5. `dart analyze` + `dart format --set-exit-if-changed` on touched files clean; `dart tool/ui_lint_cli.dart` — no new violations.
 6. Conflicts: for every open PR `git fetch upstream pull/<n>/head:pr-<n>`; `git merge-tree` must show no NEW conflict compared with upstream/dev.
-7. Exactly 2 commits over upstream/dev; `git push origin <branch>`.
+7. At least 2 commits over upstream/dev (owner, 1.12: "at least two, more is fine"): the failing test first, then the fix; further focused commits are allowed. `git push origin <branch>`.
 8. Visual change → temporary widget-test capture before/after (not committed), describe differences; say if a local visual check is advisable.
 
 If it is not a code bug, already fixed, needs reporter info, or needs a maintainer decision you cannot reasonably infer from the thread — do not push; explain with evidence.
