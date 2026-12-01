@@ -1,6 +1,8 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+5133r bug   (re-queued 1.12 with REAL admin-report findings; notes/5133r.md + notes/5133r-report.md)
+4508r feature   (diagnostics: failure lines only reach debugPrint (no-op in release); notes/4508r.md)
 2366 bug   (auto 1.12 sweep; text+comments: notes/2366-input.md)
 2367 bug   (auto 1.12 sweep; text+comments: notes/2367-input.md; assigned: YMP112)
 2444 bug   (auto 1.12 sweep; text+comments: notes/2444-input.md; assigned: YMP112)
