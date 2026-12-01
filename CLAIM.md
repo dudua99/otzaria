@@ -1,1 +1,1 @@
-2026-12-01T21:39:35Z fix 6260 (auto 1.12 sweep) — cloud worker
+done: prbody/6260-fix bec53f5dde43fe0ef22ce3b4e0df00c85ec85fb6
