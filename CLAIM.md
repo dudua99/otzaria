@@ -1,1 +1,1 @@
-2026-12-01T21:38:19Z fix 6233 (feature, auto 1.12 sweep) — cloud worker
+done: prbody/6233-fix 901af37d40b6d86d7735647bb052272773809c7d
