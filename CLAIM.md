@@ -1,1 +1,1 @@
-claim fix-4948 2026-12-01T17:54:44Z — fix per FIX.md
+done: prbody/4948-fix 2e93006b8915f949a15f1bc66ace415d5678df03 (NOT READY / NEEDS REPORT)
