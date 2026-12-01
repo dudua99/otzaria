@@ -1,2 +1,2 @@
-2026-12-01T19:47:38Z
-fix 6079 (worker run, sweep 1.12)
+2026-12-01T19:47:56Z
+done: prbody/6079-fix aca239ebff5c241da61bea7b98eb1818313f2a6b
