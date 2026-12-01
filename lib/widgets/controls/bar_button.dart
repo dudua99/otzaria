@@ -28,6 +28,48 @@ class BarButton extends StatelessWidget {
       ) +
       outerHorizontalPadding * 2;
 
+  /// רוחב כפתור אייקון עם [label] בסרגל, לפי רוחב התווית בהדגשה (מצב נבחר).
+  static double labeledToolbarWidth(
+    BuildContext context,
+    String label, {
+    required bool compact,
+  }) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: _labelStyle(compact: compact, selected: true),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return _labelHorizontalPadding(compact) * 2 +
+        _defaultIconSize +
+        _labelIconGap +
+        width.ceilToDouble() +
+        outerHorizontalPadding * 2;
+  }
+
+  static const double _defaultIconSize = 20;
+
+  /// הרווח של FilledButton.icon בין האייקון לתווית.
+  static const double _labelIconGap = 8;
+
+  /// הריפוד האופקי של [padding] ב-[_buildIcon].
+  static double _labelHorizontalPadding(bool compact) => compact ? 10 : 14;
+
+  static TextStyle _labelStyle({
+    required bool compact,
+    required bool selected,
+    Color? color,
+  }) => TextStyle(
+    fontSize: compact ? 12 : 14,
+    color: color,
+    fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+  );
+
   /// האם ערכת הנושא במגע: כפתורי אייקון תופסים 48 (שאלה פתוחה 1).
   static bool isTouch(BuildContext context) =>
       Theme.of(context).materialTapTargetSize == MaterialTapTargetSize.padded;
@@ -131,8 +173,7 @@ class BarButton extends StatelessWidget {
         ? theme.disabledColor
         : (selected ? cs.onSecondaryContainer : cs.onSurfaceVariant);
 
-    final double iconSize = this.iconSize ?? 20;
-    final double fontSize = compact ? 12 : 14;
+    final double iconSize = this.iconSize ?? _defaultIconSize;
     final double minSize = compact
         ? compactIconButtonSize
         : regularIconButtonSize;
@@ -165,11 +206,7 @@ class BarButton extends StatelessWidget {
         icon: iconEl,
         label: AnimatedDefaultTextStyle(
           duration: AppMotion.duration(context, AppTokens.animFast),
-          style: TextStyle(
-            fontSize: fontSize,
-            color: fg,
-            fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-          ),
+          style: _labelStyle(compact: compact, selected: selected, color: fg),
           child: Text(label!),
         ),
       );

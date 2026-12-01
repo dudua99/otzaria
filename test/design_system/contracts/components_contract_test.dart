@@ -406,6 +406,40 @@ void main() {
       expect(BarButton.toolbarWidth(false), 44);
     }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
+    for (final compact in [false, true]) {
+      testWidgets('icon עם label: רוחב הסרגל הוא רוחב הכפתור '
+          '(compact: $compact)', (tester) async {
+        for (final label in ['ביאור הלכה', 'חוות דעת ביאורים']) {
+          late double reserved;
+          await pumpInApp(
+            tester,
+            Center(
+              child: Builder(
+                builder: (context) {
+                  reserved = BarButton.labeledToolbarWidth(
+                    context,
+                    label,
+                    compact: compact,
+                  );
+                  return BarButton.icon(
+                    tooltip: label,
+                    icon: FluentIcons.split_vertical_24_regular,
+                    label: label,
+                    selected: true,
+                    compact: compact,
+                    onPressed: () {},
+                  );
+                },
+              ),
+            ),
+          );
+          final width = tester.getSize(find.byType(BarButton)).width;
+          expect(reserved, greaterThanOrEqualTo(width), reason: label);
+          expect(reserved, lessThan(width + 1), reason: label);
+        }
+      }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+    }
+
     testWidgets('icon compact: 36', (tester) async {
       await pumpInApp(
         tester,

@@ -2189,8 +2189,11 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
       icon: FluentIcons.split_vertical_24_regular,
       tooltip: tooltip,
       actionId: ToolbarActionId.companionBook,
-      // The label makes it wider than an icon button.
-      toolbarWidth: 132,
+      toolbarWidth: BarButton.labeledToolbarWidth(
+        context,
+        title,
+        compact: AppDensity.of(context).isCompact,
+      ),
       onPressed: toggle,
     );
   }
