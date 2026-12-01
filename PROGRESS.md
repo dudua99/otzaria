@@ -1,4 +1,4 @@
-# heref-space progress — 2026-12-01 18:37:29 UTC
+# heref-space progress — 2026-12-01 19:07:31 UTC
 
 ## Notes
 - 14:58 UTC start (fresh container). Inputs downloaded + sha256 verified: ForDB a2500c01 ✔, otzaria_latest.zip 7aa72f6b ✔, Sefaria archive 6c6a7adb ✔ (parts ✔), lineage pairing ✔. acronymizer 20261125.72 sha256 8eefc174 (same as lib-2911 notes); lexical v0.5.0; JDK Temurin 25.0.1+8.
@@ -17,27 +17,27 @@
 ```
 ### build_v1.log (tail)
 ```
-Info: (DatabaseGenerator) Book 7961 'חברותא על סוטה': 5000/5764 lines (86%)
-Info: (DatabaseGenerator) books 2143/2831 (75.6%) · lines 3.4M · toc 580.1K · elapsed 2:14:53 · eta ~43:17
-Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 2000/14201 lines (14%)
-Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 4000/14201 lines (28%)
-Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 6000/14201 lines (42%)
-Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 8000/14201 lines (56%)
-Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 10000/14201 lines (70%)
-Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 12000/14201 lines (84%)
-Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 14000/14201 lines (98%)
-Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 1000/7931 lines (12%)
-Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 2000/7931 lines (25%)
-Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 3000/7931 lines (37%)
-Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 4000/7931 lines (50%)
-Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 5000/7931 lines (63%)
-Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 6000/7931 lines (75%)
+Info: (DatabaseGenerator) Book 8027 'קובץ שיטות קמאי על תמורה': 5000/5450 lines (91%)
+Info: (DatabaseGenerator) books 2217/2831 (78.3%) · lines 4.0M · toc 801.9K · elapsed 2:42:26 · eta ~44:59
+Info: (IdAllocator) Category key 'תלמוד בבלי/ראשונים/ריף/מפרשים/רבינו יהונתן מלוניל' now holds 1486 (was unset)
+Info: (DatabaseGenerator) books 2292/2831 (80.9%) · lines 4.0M · toc 807.0K · elapsed 2:43:33 · eta ~38:27
+Info: (DatabaseGenerator) books 2323/2831 (82.0%) · lines 4.0M · toc 809.6K · elapsed 2:44:33 · eta ~35:59
+Info: (DatabaseGenerator) Book 8146 'כלי יקר על נביאים': 1000/8457 lines (11%)
+Info: (DatabaseGenerator) Book 8146 'כלי יקר על נביאים': 2000/8457 lines (23%)
+Info: (DatabaseGenerator) Book 8146 'כלי יקר על נביאים': 3000/8457 lines (35%)
+Info: (DatabaseGenerator) Book 8146 'כלי יקר על נביאים': 4000/8457 lines (47%)
+Info: (DatabaseGenerator) Book 8146 'כלי יקר על נביאים': 5000/8457 lines (59%)
+Info: (DatabaseGenerator) Book 8146 'כלי יקר על נביאים': 6000/8457 lines (70%)
+Info: (DatabaseGenerator) Book 8146 'כלי יקר על נביאים': 7000/8457 lines (82%)
+Info: (DatabaseGenerator) Book 8146 'כלי יקר על נביאים': 8000/8457 lines (94%)
+Info: (DatabaseGenerator) Book 8159 'עזרה להבין': 1000/6050 lines (16%)
+Info: (DatabaseGenerator) Book 8159 'עזרה להבין': 2000/6050 lines (33%)
 ```
 ## machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        7619        1822          12        7087        8467
+Mem:           16087        7776        1813          12        6940        8310
 Swap:              0           0           0
-/dev/vda        252G   35G   34G  51% /
- 18:37:29 up  3:38,  0 user,  load average: 1.10, 1.14, 1.12
+/dev/vda        252G   36G   34G  52% /
+ 19:07:31 up  4:08,  0 user,  load average: 1.06, 1.11, 1.09
 ```
