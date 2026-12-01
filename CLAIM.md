@@ -1,1 +1,1 @@
-2026-12-01T19:26:35Z claim fix-6049: recheck per FIX.md (sweep item)
+done: prbody/6049-fix 06f72c8a32d2cb667050eb47232bfb7466c9bc7a 2026-12-01T19:26:53Z
