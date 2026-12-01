@@ -1,1 +1,1 @@
-claimed 2026-12-01T18:14:41Z UTC: fix of issue #5323 (auto 1.12 sweep)
+done: prbody/5323-fix ef70c2bf410cd24925dc53be6db56f2f782fc4a3 (NOT READY)
