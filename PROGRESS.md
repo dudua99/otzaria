@@ -1,4 +1,4 @@
-# heref-space progress — 2026-12-01 17:37:23 UTC
+# heref-space progress — 2026-12-01 18:07:26 UTC
 
 ## Notes
 - 14:58 UTC start (fresh container). Inputs downloaded + sha256 verified: ForDB a2500c01 ✔, otzaria_latest.zip 7aa72f6b ✔, Sefaria archive 6c6a7adb ✔ (parts ✔), lineage pairing ✔. acronymizer 20261125.72 sha256 8eefc174 (same as lib-2911 notes); lexical v0.5.0; JDK Temurin 25.0.1+8.
@@ -17,27 +17,27 @@
 ```
 ### build_v1.log (tail)
 ```
-Info: (DatabaseGenerator) books 1134/2831 (40.0%) · lines 1.7M · toc 343.1K · elapsed 1:10:34 · eta ~1:45:36
-Info: (DatabaseGenerator) Book 6962 'שו״ת בית יצחק': 1000/5310 lines (18%)
-Info: (DatabaseGenerator) Book 6962 'שו״ת בית יצחק': 2000/5310 lines (37%)
-Info: (DatabaseGenerator) Book 6962 'שו״ת בית יצחק': 3000/5310 lines (56%)
-Info: (DatabaseGenerator) Book 6962 'שו״ת בית יצחק': 4000/5310 lines (75%)
-Info: (DatabaseGenerator) Book 6962 'שו״ת בית יצחק': 5000/5310 lines (94%)
-Info: (DatabaseGenerator) Book 6966 'בית שערים אורח חיים': 1000/5744 lines (17%)
-Info: (DatabaseGenerator) Book 6966 'בית שערים אורח חיים': 2000/5744 lines (34%)
-Info: (DatabaseGenerator) Book 6966 'בית שערים אורח חיים': 3000/5744 lines (52%)
-Info: (DatabaseGenerator) Book 6966 'בית שערים אורח חיים': 4000/5744 lines (69%)
-Info: (DatabaseGenerator) Book 6966 'בית שערים אורח חיים': 5000/5744 lines (87%)
-Info: (DatabaseGenerator) books 1149/2831 (40.5%) · lines 1.7M · toc 346.0K · elapsed 1:11:38 · eta ~1:44:52
-Info: (DatabaseGenerator) books 1173/2831 (41.4%) · lines 1.7M · toc 350.4K · elapsed 1:12:41 · eta ~1:42:44
-Info: (DatabaseGenerator) books 1199/2831 (42.3%) · lines 1.8M · toc 353.6K · elapsed 1:13:43 · eta ~1:40:20
-Info: (DatabaseGenerator) books 1225/2831 (43.2%) · lines 1.8M · toc 357.4K · elapsed 1:14:44 · eta ~1:37:57
+Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 8000/34264 lines (23%)
+Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 12000/34264 lines (35%)
+Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 16000/34264 lines (46%)
+Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 20000/34264 lines (58%)
+Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 24000/34264 lines (70%)
+Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 28000/34264 lines (81%)
+Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 32000/34264 lines (93%)
+Info: (DatabaseGenerator) books 2034/2831 (71.8%) · lines 2.6M · toc 468.5K · elapsed 1:44:44 · eta ~41:01
+Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 3000/21562 lines (13%)
+Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 6000/21562 lines (27%)
+Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 9000/21562 lines (41%)
+Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 12000/21562 lines (55%)
+Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 15000/21562 lines (69%)
+Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 18000/21562 lines (83%)
+Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 21000/21562 lines (97%)
 ```
 ## machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        7085        1826          12        7618        9001
+Mem:           16087        7376        1819          12        7333        8710
 Swap:              0           0           0
-/dev/vda        252G   34G   36G  49% /
- 17:37:23 up  2:38,  0 user,  load average: 1.14, 1.10, 1.09
+/dev/vda        252G   35G   35G  50% /
+ 18:07:26 up  3:08,  0 user,  load average: 1.09, 1.07, 1.08
 ```
