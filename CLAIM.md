@@ -1,2 +1,2 @@
-2026-12-01T22:00:38Z UTC
-fix 6434: recheck + implement per FIX.md
+2026-12-01T22:01:52Z UTC
+done: prbody/6434-fix 27e2b5156b090da0322f35f61de5de05d6349b2e
