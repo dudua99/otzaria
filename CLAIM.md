@@ -1,1 +1,1 @@
-2026-12-01T19:25:42Z claim fix-6046: recheck + fix per FIX.md (sweep item)
+done: prbody/6046-fix b9cc19aa6a1dd6c23fb4481f1d26e41fd40d91de 2026-12-01T19:26:28Z
