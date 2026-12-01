@@ -1,2 +1,1 @@
-Claimed: 2026-12-01 21:14 UTC
-Work: feature #5990 per WORKER.md/FIX.md (auto 1.12 sweep)
+done: prbody/5990-fix 009f6cc58cd11a70a529b616b257cd4987e75d01
