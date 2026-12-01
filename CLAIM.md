@@ -1,2 +1,1 @@
-Claimed: 2026-12-01 21:13 UTC
-Work: fix #5902 per WORKER.md/FIX.md (auto 1.12 sweep)
+done: prbody/5902-fix 054e3d34b0ff4d5e96617bfa89502bb2df3530ac
