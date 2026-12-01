@@ -1,2 +1,1 @@
-claimed: 2026-12-01T20:02:31 UTC
-fix #6345 (portable plugins install_path) per FIX.md
+done: prbody/6345-fix cba13786294a896774a7fdfd0248649601996087 (NOT READY: already fixed upstream #6369) 2026-12-01T20:03:15 UTC
