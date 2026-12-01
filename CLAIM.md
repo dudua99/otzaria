@@ -1,1 +1,1 @@
-2026-12-01T16:28:35Z fix #2367 (recheck; likely NOT READY - needs reporter info)
+2026-12-01T16:28:57Z done: prbody/2367-fix 2e99856864afcd8681fadf7d2d61d6fa90570d4a
