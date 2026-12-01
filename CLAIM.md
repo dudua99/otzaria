@@ -1,3 +1,3 @@
 claim qa-6409
-2026-12-01 22:23:19 UTC
-QA of fix/plugin-menu-hover-6409 per QA.md
+done: prbody/6409-qa bcbc7d7d4dff136637a15373bafa78630ae9d29d (fix head 913b5dcdf34d0d4373c86b0b9c18e48728730cc2)
+2026-12-01 22:37:40 UTC
