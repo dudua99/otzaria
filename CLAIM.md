@@ -1,1 +1,1 @@
-claim fix-4996 2026-12-01T17:55:49Z — fix per FIX.md
+done: prbody/4996-fix a9fa0b4b69992979b5138db48956e2b77d52119d (NOT READY / NEEDS REPORT)
