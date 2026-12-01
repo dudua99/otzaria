@@ -1,2 +1,1 @@
-claimed 2026-12-01T16:53:38Z UTC
-worker: fix issue #3629 per FIX.md (auto 1.12 sweep)
+2026-12-01T16:54:03Z done: prbody/3629-fix f685f4e94a487e86da6efa5de65404a1b3430cea
