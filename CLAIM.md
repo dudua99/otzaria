@@ -1,1 +1,1 @@
-claimed 2026-12-01T19:29:27Z UTC: fix 6077 per FIX.md (auto sweep)
+done: prbody/6077-fix 7a329df73f6bd88999e9a3164cdae64b68ed9ed0 (2026-12-01T19:29:46Z)
