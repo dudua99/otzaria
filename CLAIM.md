@@ -1,2 +1,1 @@
-Claimed: 2026-12-01 21:35 UTC
-Work: fix #6187 per WORKER.md/FIX.md (auto 1.12 sweep)
+done: prbody/6187-fix f7f728c37358113909baa653c8d30de30ead4671 (2026-12-01 21:36 UTC) — NOT READY, NEEDS REPORT
