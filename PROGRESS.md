@@ -1,4 +1,4 @@
-# lib-2911 progress (rerun 2, 01.12) — 2026-12-01 09:50:14 UTC
+# lib-2911 progress (rerun 2, 01.12) — 2026-12-01 10:20:16 UTC
 
 ## Notes
 - 09:00 UTC rerun 2 started (fresh container). Inputs re-downloaded, sha256 verified: Sefaria 6c6a7adb…, otzaria_latest.zip 7aa72f6b…, ForDB a2500c01…. acronymizer 20261125.72 = still the newest tag of Otzaria/SeforimAcronymizer (so it was the latest when v41 was built), sha256 8eefc174…; lexical v0.5.0.
@@ -16,27 +16,27 @@
 ```
 ### current log tail (build_v1.log)
 ```
-Info: (SefariaDirect) Processed 1500/5818 books
-Info: (SefariaDirect) Processed 1600/5818 books
-Info: (SefariaDirect) Processed 1700/5818 books
-Info: (SefariaDirect) Processed 1800/5818 books
-Info: (SefariaDirect) Processed 1900/5818 books
-Info: (SefariaDirect) Processed 2000/5818 books
-Info: (SefariaDirect) Processed 2100/5818 books
-Info: (SefariaDirect) Processed 2200/5818 books
-Info: (SefariaDirect) Processed 2300/5818 books
-Info: (SefariaDirect) Processed 2400/5818 books
-Info: (SefariaDirect) Processed 2500/5818 books
-Info: (SefariaDirect) Processed 2600/5818 books
-Info: (SefariaDirect) Processed 2700/5818 books
-Info: (SefariaDirect) Processed 2800/5818 books
-Info: (SefariaDirect) Processed 2900/5818 books
+Info: (SefariaDirect) Version Hebrew titles: rows=204, applied=197, unmatched=3, versionsRetitled=1667
+Info: (SefariaDirect) Applying default commentators for 266 base books
+Info: (SefariaDirect) Inserted 724 default commentator rows
+Info: (SefariaDirect) Applying default targumim for 5 base books
+Info: (SefariaDirect) Inserted 5 default targum rows
+Info: (SefariaDirect) Resolved base-text keys for 4917 books (5426 declared, 20 inferred hits; 5426 book_base_text rows)
+Info: (SefariaDirect) Primary-base inference for empty-base dependants: assigned 270 base edges across 20 books
+Info: (SefariaDirect) Declared-family base completion: added 4 base edges across 2 books
+Info: (SefariaDirect) Link-density chaining: added 142 sibling base edges across 119 books (threshold 0.8; 20 of them from the per-work aggregate; 41 using sparse shared bases; 56 siblings skipped bec
+Info: (SefariaDirect) Primary-base density edges: 6 demotion-exempt edges across 5 books (threshold 0.8)
+Info: (SefariaDirect) Processing links (834360 heading lines will be excluded from link targets)...
+Info: (SefariaDirect) Skipping Sefaria aggregate summary file: links_by_book.csv
+Info: (SefariaDirect) Skipping Sefaria aggregate summary file: links_by_book_without_commentary.csv
+Info: (SefariaDirect) Processing 18 link files...
+Info: (SefariaDirect) Daf-alignment pre-scan: 1208 pairs with typed daf-daf rows, 1130 aligned (blank-row daf gate ON), 78 exempt
 ```
 ## Machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        5446        3378          12        7605       10640
+Mem:           16087        9739        1295          12        5418        6347
 Swap:              0           0           0
-/dev/vda        252G   21G   49G  30% /
- 09:50:14 up 41 min,  0 user,  load average: 1.31, 1.26, 1.15
+/dev/vda        252G   24G   46G  34% /
+ 10:20:16 up  1:11,  0 user,  load average: 5.39, 3.66, 2.19
 ```
