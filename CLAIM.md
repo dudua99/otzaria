@@ -1,2 +1,1 @@
-claimed: 2026-12-01T20:10:01Z
-will do: fix-6437 per FIX.md (auto 1.12 sweep)
+done: prbody/6437-fix 9b0a641ea56844d794d3d2f29c9c579518eb0dc9 (2026-12-01T20:10:30Z)
