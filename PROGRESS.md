@@ -1,4 +1,4 @@
-# heref-space progress — 2026-12-01 18:07:26 UTC
+# heref-space progress — 2026-12-01 18:37:29 UTC
 
 ## Notes
 - 14:58 UTC start (fresh container). Inputs downloaded + sha256 verified: ForDB a2500c01 ✔, otzaria_latest.zip 7aa72f6b ✔, Sefaria archive 6c6a7adb ✔ (parts ✔), lineage pairing ✔. acronymizer 20261125.72 sha256 8eefc174 (same as lib-2911 notes); lexical v0.5.0; JDK Temurin 25.0.1+8.
@@ -17,27 +17,27 @@
 ```
 ### build_v1.log (tail)
 ```
-Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 8000/34264 lines (23%)
-Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 12000/34264 lines (35%)
-Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 16000/34264 lines (46%)
-Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 20000/34264 lines (58%)
-Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 24000/34264 lines (70%)
-Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 28000/34264 lines (81%)
-Info: (DatabaseGenerator) Book 7852 'שיעורי רבי דוד פוברסקי על בבא בתרא': 32000/34264 lines (93%)
-Info: (DatabaseGenerator) books 2034/2831 (71.8%) · lines 2.6M · toc 468.5K · elapsed 1:44:44 · eta ~41:01
-Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 3000/21562 lines (13%)
-Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 6000/21562 lines (27%)
-Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 9000/21562 lines (41%)
-Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 12000/21562 lines (55%)
-Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 15000/21562 lines (69%)
-Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 18000/21562 lines (83%)
-Info: (DatabaseGenerator) Book 7853 'שיעורי רבי דוד פוברסקי על בבא מציעא': 21000/21562 lines (97%)
+Info: (DatabaseGenerator) Book 7961 'חברותא על סוטה': 5000/5764 lines (86%)
+Info: (DatabaseGenerator) books 2143/2831 (75.6%) · lines 3.4M · toc 580.1K · elapsed 2:14:53 · eta ~43:17
+Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 2000/14201 lines (14%)
+Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 4000/14201 lines (28%)
+Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 6000/14201 lines (42%)
+Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 8000/14201 lines (56%)
+Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 10000/14201 lines (70%)
+Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 12000/14201 lines (84%)
+Info: (DatabaseGenerator) Book 7963 'חברותא על סנהדרין': 14000/14201 lines (98%)
+Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 1000/7931 lines (12%)
+Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 2000/7931 lines (25%)
+Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 3000/7931 lines (37%)
+Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 4000/7931 lines (50%)
+Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 5000/7931 lines (63%)
+Info: (DatabaseGenerator) Book 7964 'חברותא על עבודה זרה': 6000/7931 lines (75%)
 ```
 ## machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        7376        1819          12        7333        8710
+Mem:           16087        7619        1822          12        7087        8467
 Swap:              0           0           0
-/dev/vda        252G   35G   35G  50% /
- 18:07:26 up  3:08,  0 user,  load average: 1.09, 1.07, 1.08
+/dev/vda        252G   35G   34G  51% /
+ 18:37:29 up  3:38,  0 user,  load average: 1.10, 1.14, 1.12
 ```
