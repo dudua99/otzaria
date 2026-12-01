@@ -1,1 +1,1 @@
-2026-12-01T20:14:47Z fix-6441: investigating issue 6441 per WORKER.md
+2026-12-01T20:15:28Z done: prbody/6441-fix b66f1868a5496c839bb93f222e07233b95f738d4
