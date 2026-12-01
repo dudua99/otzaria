@@ -1,1 +1,1 @@
-2026-12-01T17:27:22Z fix-4610: recheck + verdict (cloud worker)
+done: prbody/4610-fix 974517218d23fe6c7f90ec84c0184ef24419e849
