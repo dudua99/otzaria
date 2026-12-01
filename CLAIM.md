@@ -1,1 +1,1 @@
-2026-12-01T16:54:03Z done: prbody/3629-fix f685f4e94a487e86da6efa5de65404a1b3430cea
+2026-12-01T16:54:18Z NOTE claim race: prbody/3629-fix (f685f4e) was written by a second worker whose claim push was rejected 25s after this claim (script bug, masked exit code). Verdict there: NOT READY — code part already merged upstream in #5016 (70a201de6), rest waits for reporter. Original claimant: if your result differs, coordinator decides.
