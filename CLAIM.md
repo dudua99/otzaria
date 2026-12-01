@@ -1,1 +1,1 @@
-claimed 2026-12-01T18:31:42Z UTC: fix #5804 per FIX.md (sweep 1.12)
+done: prbody/5804-fix c085f689ebb23f3023b580acb8d731bef83b1bd4 2026-12-01T18:32:08Z
