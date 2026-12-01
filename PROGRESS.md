@@ -1,4 +1,4 @@
-# heref-space progress — 2026-12-01 16:37:17 UTC
+# heref-space progress — 2026-12-01 17:07:19 UTC
 
 ## Notes
 - 14:58 UTC start (fresh container). Inputs downloaded + sha256 verified: ForDB a2500c01 ✔, otzaria_latest.zip 7aa72f6b ✔, Sefaria archive 6c6a7adb ✔ (parts ✔), lineage pairing ✔. acronymizer 20261125.72 sha256 8eefc174 (same as lib-2911 notes); lexical v0.5.0; JDK Temurin 25.0.1+8.
@@ -17,27 +17,27 @@
 ```
 ### build_v1.log (tail)
 ```
-Info: (DatabaseGenerator) Book 5877 'מועדים וזמנים כרך ה': 5000/5214 lines (95%)
-Info: (DatabaseGenerator) books 59/2831 (2.0%) · lines 428.3K · toc 21.6K · elapsed 14:07 · eta ~11:03:45
-Info: (DatabaseGenerator) Book 5879 'קיצור ש״ע ילקוט יוסף החדש - אורח חיים': 2000/19287 lines (10%)
-Info: (DatabaseGenerator) Book 5879 'קיצור ש״ע ילקוט יוסף החדש - אורח חיים': 4000/19287 lines (20%)
-Info: (DatabaseGenerator) Book 5879 'קיצור ש״ע ילקוט יוסף החדש - אורח חיים': 6000/19287 lines (31%)
-Info: (DatabaseGenerator) Book 5879 'קיצור ש״ע ילקוט יוסף החדש - אורח חיים': 8000/19287 lines (41%)
-Info: (DatabaseGenerator) Book 5879 'קיצור ש״ע ילקוט יוסף החדש - אורח חיים': 10000/19287 lines (51%)
-Info: (DatabaseGenerator) Book 5879 'קיצור ש״ע ילקוט יוסף החדש - אורח חיים': 12000/19287 lines (62%)
-Info: (DatabaseGenerator) Book 5879 'קיצור ש״ע ילקוט יוסף החדש - אורח חיים': 14000/19287 lines (72%)
-Info: (DatabaseGenerator) Book 5879 'קיצור ש״ע ילקוט יוסף החדש - אורח חיים': 16000/19287 lines (82%)
-Info: (DatabaseGenerator) Book 5879 'קיצור ש״ע ילקוט יוסף החדש - אורח חיים': 18000/19287 lines (93%)
-Info: (DatabaseGenerator) books 61/2831 (2.1%) · lines 448.7K · toc 32.2K · elapsed 15:10 · eta ~11:29:21
-Info: (DatabaseGenerator) Book 5881 'קיצור ש״ע ילקוט יוסף החדש - יורה דעה': 1000/8637 lines (11%)
-Info: (DatabaseGenerator) Book 5881 'קיצור ש״ע ילקוט יוסף החדש - יורה דעה': 2000/8637 lines (23%)
-Info: (DatabaseGenerator) Book 5881 'קיצור ש״ע ילקוט יוסף החדש - יורה דעה': 3000/8637 lines (34%)
+Info: (DatabaseGenerator) Book 6405 'גנזי יוסף': 4000/6127 lines (65%)
+Info: (DatabaseGenerator) Book 6405 'גנזי יוסף': 5000/6127 lines (81%)
+Info: (DatabaseGenerator) Book 6405 'גנזי יוסף': 6000/6127 lines (97%)
+Info: (DatabaseGenerator) books 589/2831 (20.8%) · lines 1.0M · toc 203.2K · elapsed 41:40 · eta ~2:38:39
+Info: (DatabaseGenerator) Book 6422 'חק לישראל - בראשית': 1000/5523 lines (18%)
+Info: (DatabaseGenerator) Book 6422 'חק לישראל - בראשית': 2000/5523 lines (36%)
+Info: (DatabaseGenerator) Book 6422 'חק לישראל - בראשית': 3000/5523 lines (54%)
+Info: (DatabaseGenerator) Book 6422 'חק לישראל - בראשית': 4000/5523 lines (72%)
+Info: (DatabaseGenerator) Book 6422 'חק לישראל - בראשית': 5000/5523 lines (90%)
+Info: (DatabaseGenerator) books 607/2831 (21.4%) · lines 1.0M · toc 206.8K · elapsed 42:42 · eta ~2:36:29
+Info: (DatabaseGenerator) books 707/2831 (24.9%) · lines 1.0M · toc 207.8K · elapsed 42:58 · eta ~2:09:06
+Info: (DatabaseGenerator) ⏭️ Skipping already-processed priority book: מדרש/אגדה/מדרש זוטא.txt
+Info: (IdAllocator) Category key 'מחשבת ישראל/אחרונים/רמחל' now holds 1476 (was unset)
+Info: (DatabaseGenerator) books 775/2831 (27.3%) · lines 1.0M · toc 210.0K · elapsed 44:02 · eta ~1:56:50
+Info: (DatabaseGenerator) books 824/2831 (29.1%) · lines 1.1M · toc 214.5K · elapsed 45:02 · eta ~1:49:42
 ```
 ## machine
 ```
                total        used        free      shared  buff/cache   available
-Mem:           16087        6495        1816          12        8218        9591
+Mem:           16087        7036        1822          12        7671        9050
 Swap:              0           0           0
-/dev/vda        252G   32G   38G  46% /
- 16:37:17 up  1:38,  0 user,  load average: 1.14, 1.16, 1.54
+/dev/vda        252G   33G   37G  48% /
+ 17:07:20 up  2:08,  0 user,  load average: 1.22, 1.16, 1.18
 ```
