@@ -1,2 +1,1 @@
-claimed 2026-12-01T16:55:26Z UTC
-worker: fix issue #4032 per FIX.md (auto 1.12 sweep)
+done: prbody/4032-fix b76be799dbd0b932d89745059827c5dc75d4183a (NOT READY: needs reporter info)
