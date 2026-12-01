@@ -1,1 +1,1 @@
-claimed 2026-12-01T19:09:42Z UTC: fix 6007 (recheck)
+done: prbody/6007-fix 9b08f05ee818764767c368eb88fea5ef97192999 (NOT READY, library data) 2026-12-01T19:10:01Z
