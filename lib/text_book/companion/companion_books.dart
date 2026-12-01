@@ -10,7 +10,10 @@ import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 
 /// Primary book title to companion book title.
-const Map<String, String> kCompanionBookTitles = {'משנה ברורה': 'ביאור הלכה'};
+const Map<String, String> kCompanionBookTitles = {
+  'משנה ברורה': 'ביאור הלכה',
+  'חוות דעת חדושים': 'חוות דעת ביאורים',
+};
 
 /// Whether a primary book opens with its companion: the toolbar toggle's last
 /// choice.
