@@ -1,2 +1,2 @@
-2026-12-01T21:59:06Z UTC
-fix 6418: recheck + implement per FIX.md
+2026-12-01T21:59:47Z UTC
+done: prbody/6418-fix c09bcaa6cda13f85e74c5287de86a5411a39f970
