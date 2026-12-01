@@ -1,2 +1,1 @@
-Claimed: 2026-12-01 21:39 UTC
-Work: fix #6246 per FIX.md (sweep 1.12)
+done: prbody/6246-fix e59a402b726f3ba856692efce64cd933b51e95eb
