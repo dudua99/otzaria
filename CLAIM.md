@@ -1,1 +1,1 @@
-2026-12-01T17:36:44Z fix #4899 — recheck (Rif citations unlinked; linker data)
+done: prbody/4899-fix f5ebae8adff5c381c662ac0abc126247bc9bb530
