@@ -1,2 +1,2 @@
-2026-12-02T12:38:53Z
-fix 5644r: real-font repro of cut segment label at 360px, root fix in segmented_control measurement, real re-shoot
+2026-12-02T17:36:51Z
+takeover (stale claim from 12:38Z; test+fix commits 5d15bcd7e exist on the PR branch, no result): verify them, real re-shoot to qa-shots/5644-real2, write prbody/5644r-fix
