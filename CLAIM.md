@@ -1,2 +1,1 @@
-claimed 2026-12-02T11:38:30Z UTC
-fix 5697 (itur numbered-heading alternatives) per FIX.md
+done: prbody/5697-fix 0521af1a4ec367a11874730a05def605cc60ff55
