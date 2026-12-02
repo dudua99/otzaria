@@ -1,2 +1,2 @@
-claim qa-5644r
-2026-12-02T18:13:52Z UTC — QA of prbody/5644r-fix (feat/attached-db-placement-explain-2387-v2) per QA.md
+done: prbody/5644r-qa 461ab04e94473f729352421dd0e1b849b19f0943 (branch head 61375e1fb)
+2026-12-02T18:32:30Z
