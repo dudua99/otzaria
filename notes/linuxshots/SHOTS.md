@@ -61,8 +61,8 @@ Release tag `v41-20261126162443` of github.com/Otzaria/SeforimLibrary. Download 
   `seforim-schema7.db.zst.part-001` (sha256 ae0cd413f8d657cb371f139e17027a22cc24b5c0ebc0077a72839cfb4aa691b0);
   `cat` the parts → `seforim-schema7.db.zst` (sha256 f768b8f871d51b3f97eac3a0c508a4d4b11f8620c42a2d5dc30da839ecd954ec) →
   `zstd -d -o $HOME/.local/share/otzaria/books/seforim.db`.
-- Search index (ALWAYS — without it the app starts indexing and an "אינדוקס ספרים 10%" toast covers the corner of
-  every shot): `otzaria-library-index.tar.zst.part-000` (sha256 7420c6d0e0269af3939af6b63e8cf07d05ed7d714460a10f8d858008e5d06941),
+- Search index (when the task file asks for it, or when you have time: without it the app starts indexing and an
+  "אינדוקס ספרים" toast shows in a corner — the owner said that is acceptable): `otzaria-library-index.tar.zst.part-000` (sha256 7420c6d0e0269af3939af6b63e8cf07d05ed7d714460a10f8d858008e5d06941),
   `.part-001` (sha256 bcaaf635d6209f85c9d0569305e089b3f15195a5407008fa90f9b849fcbe2094); whole archive sha256
   2f5dbbecadfb69fcfebf8e5a72226affc733a5daeeb8a027584bd0395dfeb467; extract so the Tantivy files end up in
   `$HOME/.local/share/otzaria/index/` (look at the tar listing first).
