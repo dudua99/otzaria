@@ -284,3 +284,4 @@ perf3 perf   (measured: TOC active-heading change while reading rebuilds all ~43
 5697 feature   (2.12 sweep: itur — "חלק ראשון"↔"חלק א" numbered-heading alternatives, scope = yom-chadash's audit in the input; assigned palmoni5 but no activity since 28.11; notes/5697-input.md)
 6535 bug   (2.12 sweep: personal-notes export writes only the siman, not the exact place (seif/line ref) — export the full reference; notes/6535-input.md)
 4996b bug   (2.12: reporter DID answer on 19.11 by e-mail — path ⋮ → נוסחאות; reproduce-first; notes/4996b.md + notes/4996-input.md)
+5644r bug   (2.12: OUR PR #5644 — at 360 px the full label is cut in the real app although measured as fitting; fix on the PR branch + real re-shoot; notes/5644r.md)
