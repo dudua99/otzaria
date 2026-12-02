@@ -276,6 +276,76 @@ void main() {
     _expectPhysicalThumb(tester, fixture);
   });
 
+  for (final reverse in [false, true]) {
+    testWidgets(
+      'גרירה איטית בספר ארוך אינה מדלגת על טקסט והאגודל צמוד לתוכן '
+      '(issue #5594): reverse=$reverse',
+      (tester) async {
+        final fixture = await _pumpList(
+          tester,
+          heights: List.filled(10000, 100),
+          reverse: reverse,
+        );
+        final position = fixture.pixels.position;
+        fixture.pixels.jumpTo(position.maxScrollExtent / 2);
+        await tester.pumpAndSettle();
+        final gesture = await tester.startGesture(
+          tester.getRect(_thumb).center,
+          kind: PointerDeviceKind.mouse,
+        );
+        await gesture.moveBy(const Offset(0, 20));
+        await tester.pump(const Duration(milliseconds: 16));
+        _expectPhysicalThumb(tester, fixture);
+        var previous = position.pixels;
+        for (var i = 0; i < 20; i++) {
+          await gesture.moveBy(const Offset(0, 1));
+          await tester.pump(const Duration(milliseconds: 16));
+          final moved = (position.pixels - previous) * (reverse ? -1 : 1);
+          expect(moved, greaterThan(0));
+          expect(
+            moved,
+            lessThanOrEqualTo(position.viewportDimension + 0.01),
+            reason: 'פיקסל אחד של גרירה דילג על מסך שלם של טקסט',
+          );
+          _expectPhysicalThumb(tester, fixture);
+          previous = position.pixels;
+        }
+        await gesture.up();
+        await tester.pumpAndSettle();
+        expect(position.pixels, closeTo(previous, 0.01));
+        _expectPhysicalThumb(tester, fixture);
+      },
+    );
+  }
+
+  testWidgets('אותה תנועת גרירה נותנת אותו מיקום באירוע אחד ובהרבה אירועים', (
+    tester,
+  ) async {
+    Future<double> drag(List<double> steps) async {
+      final fixture = await _pumpList(tester, heights: List.filled(10000, 100));
+      fixture.pixels.jumpTo(fixture.pixels.position.maxScrollExtent / 2);
+      await tester.pumpAndSettle();
+      final gesture = await tester.startGesture(
+        tester.getRect(_thumb).center,
+        kind: PointerDeviceKind.mouse,
+      );
+      await gesture.moveBy(const Offset(0, 20));
+      await tester.pump(const Duration(milliseconds: 16));
+      for (final step in steps) {
+        await gesture.moveBy(Offset(0, step));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await gesture.up();
+      await tester.pumpAndSettle();
+      _expectPhysicalThumb(tester, fixture);
+      return fixture.pixels.offset;
+    }
+
+    final single = await drag([30]);
+    final split = await drag(List.filled(60, 0.5));
+    expect(split, closeTo(single, 0.01));
+  });
+
   testWidgets('עדכונים באותו פריים מתאחדים והשחרור נוחת ביעד האחרון', (
     tester,
   ) async {
