@@ -1,1 +1,1 @@
-claimed 2026-12-02T20:47:59Z UTC: fix #6575 theme follow-system plugins per FIX.md (worker 2056213891)
+done: prbody/6575-fix 2be3bf2a49caa2d9e2dd2b3cf0e382e5ce999422 (2026-12-02T21:07:23Z)
