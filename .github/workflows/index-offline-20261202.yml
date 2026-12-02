@@ -59,7 +59,7 @@ jobs:
         $tar = Join-Path $root 'talmud.tar'
         & $zstd -d --long=31 --memory=2048MB -f $talmudCompressed -o $tar
         if ($LASTEXITCODE -ne 0) { throw 'Could not extract Talmud archive' }
-        & tar.exe -xf $tar -C $books
+        & .\installer\7za.exe x -y ("-o" + $books) $tar
         if ($LASTEXITCODE -ne 0) { throw 'Could not unpack Talmud PDFs' }
         Remove-Item -LiteralPath $tar -Force
         [System.IO.File]::WriteAllText((Join-Path $books 'תלמוד בבלי\.version'), $talmudHash + "`n", [System.Text.UTF8Encoding]::new($false))
@@ -164,18 +164,24 @@ jobs:
       shell: python
       run: |
         from pathlib import Path
-        import hashlib, json, subprocess
+        import hashlib, json, subprocess, tarfile
         zstd = str(Path('installer/zstd.exe').resolve())
         archives = []
         for name in ['books', 'index']:
             output = Path('index-artifacts')/(name+'.tar.zst')
-            tar = subprocess.Popen(['tar.exe','-C','index-work','-cf','-',name],stdout=subprocess.PIPE)
-            compressor = subprocess.Popen([zstd,'-3','-T0','-f','-o',str(output)],stdin=tar.stdout)
-            tar.stdout.close()
-            compression_code = compressor.wait()
-            tar_code = tar.wait()
-            if tar_code or compression_code:
-                raise RuntimeError(f'Archive {name}: tar={tar_code}, zstd={compression_code}')
+            compressor = subprocess.Popen([zstd,'-3','-T0','-f','-o',str(output)],stdin=subprocess.PIPE)
+            try:
+                with tarfile.open(fileobj=compressor.stdin,mode='w|',format=tarfile.PAX_FORMAT) as archive:
+                    archive.add(Path('index-work')/name,arcname=name)
+                compressor.stdin.close()
+                compression_code = compressor.wait()
+            except BaseException:
+                compressor.stdin.close()
+                compressor.terminate()
+                compressor.wait()
+                raise
+            if compression_code:
+                raise RuntimeError(f'Archive {name}: zstd={compression_code}')
             subprocess.run([zstd,'-t',str(output)],check=True)
             with output.open('rb') as f:
                 digest = hashlib.file_digest(f,'sha256').hexdigest()
