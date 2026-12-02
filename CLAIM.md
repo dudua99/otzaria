@@ -1,2 +1,2 @@
-UTC 2026-12-02T11:47:51Z
-worker: fix 4996b — reproduce "נוסחאות" (book versions) path Sanhedrin→Avoda Zara with v41 data
+UTC 2026-12-02T11:59:33Z
+done: prbody/4996b-fix 0b2623c755c3727d2232b6303aa555c13e7202d7 (NOT READY — not reproduced)
