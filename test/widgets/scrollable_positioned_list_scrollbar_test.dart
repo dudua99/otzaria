@@ -922,9 +922,9 @@ void main() {
       for (final returnBeforeRelease in [false, true]) {
         testWidgets(
           returnBeforeRelease
-              ? 'קצה ממתין וחזרה 1px נוחתים ליד הקצה: '
+              ? 'חזרה 1px אחרי גרירה מעבר לקצה זזה מיד מהקצה: '
                     'reverse=$reverse bottom=$bottom'
-              : 'גרירה לקצה אחרי הגדלת טווח מגיעה לקצה התוכן: '
+              : 'גרירה מעבר לקצה אחרי הגדלת טווח מגיעה לקצה התוכן: '
                     'reverse=$reverse bottom=$bottom',
           (tester) async {
             final fixture = await _pumpList(
@@ -949,48 +949,43 @@ void main() {
             await update;
             expect(position.pixels, closeTo(beforeUpdate, 0.01));
 
-            final track = tester.getRect(_track);
-            final movementRange = track.height - tester.getRect(_thumb).height;
-            final pixelsPerDragPixel =
+            double pixelsPerDragPixel() =>
                 (position.maxScrollExtent - position.minScrollExtent) /
-                movementRange;
-            final firstTarget =
-                position.pixels +
-                (reverse ? -1 : 1) * (bottom ? 1 : -1) * pixelsPerDragPixel;
-            if (returnBeforeRelease) {
-              await gesture.moveBy(Offset(0, bottom ? 1 : -1));
-              expect(position.pixels, closeTo(firstTarget, 0.01));
-            }
-            var target = bottom != reverse
-                ? position.maxScrollExtent
-                : position.minScrollExtent;
-            await gesture.moveTo(
-              bottom
-                  ? track.bottomCenter - const Offset(0, 1)
-                  : track.topCenter + const Offset(0, 1),
+                (tester.getRect(_track).height - tester.getRect(_thumb).height);
+            final toward = bottom ? 1.0 : -1.0;
+            final toMax = bottom != reverse;
+            double edge() =>
+                toMax ? position.maxScrollExtent : position.minScrollExtent;
+            // הסמן ממשיך מעבר לקצה המסילה עד שהתוכן מגיע לקצה, ועוד קצת.
+            await gesture.moveBy(
+              Offset(
+                0,
+                toward *
+                    ((edge() - position.pixels).abs() / pixelsPerDragPixel() +
+                        100),
+              ),
             );
+            await tester.pump(const Duration(milliseconds: 16));
+            await gesture.moveBy(Offset(0, toward * 100));
+            await tester.pump(const Duration(milliseconds: 16));
+            expect(position.pixels, closeTo(edge(), 0.01));
+            _expectPhysicalThumb(tester, fixture);
+            var target = edge();
+            final ratio = pixelsPerDragPixel();
             if (returnBeforeRelease) {
-              expect(position.pixels, closeTo(firstTarget, 0.01));
-              await gesture.moveBy(Offset(0, bottom ? -1 : 1));
-              expect(position.pixels, closeTo(firstTarget, 0.01));
-              target += bottom != reverse
-                  ? -pixelsPerDragPixel
-                  : pixelsPerDragPixel;
+              // העודף שמעבר לקצה אינו נצבר כחוב: חזרה של פיקסל זזה מיד.
+              await gesture.moveBy(Offset(0, -toward));
+              target += toMax ? -ratio : ratio;
+              expect(position.pixels, closeTo(target, 0.01));
             }
             await gesture.up();
             expect(position.pixels, closeTo(target, 0.01));
             await tester.pumpAndSettle();
-            if (!returnBeforeRelease) {
-              expect(
-                position.pixels,
-                closeTo(
-                  bottom != reverse
-                      ? position.maxScrollExtent
-                      : position.minScrollExtent,
-                  0.01,
-                ),
-              );
-            }
+            // תיקון אומדן ליד הסוף מזיז את pixels ואת הקצה יחד; המרחק נשמר.
+            expect(
+              (edge() - position.pixels).abs(),
+              closeTo(returnBeforeRelease ? ratio : 0, 0.01),
+            );
             _expectPhysicalThumb(tester, fixture);
           },
         );
