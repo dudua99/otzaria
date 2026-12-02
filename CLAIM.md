@@ -1,1 +1,1 @@
-claim qa-6578 2026-12-02T22:36:17Z: independent QA of feat/close-tab-return-to-opener-6578
+done: prbody/6578-qa 639ed24ff81ec3cba108b07f6d119ba3649ae9a9
