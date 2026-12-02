@@ -29,5 +29,5 @@ c. Nothing to do → stop without pushing anything.
 Within one run you may do a QA only for a fix that ANOTHER worker/run produced (QA must be independent of the author). Never QA your own fix from the same run.
 
 ## 3. Finish
-Your result branch (`prbody/<N>-fix` or `prbody/<N>-qa`, orphan, BODY.md + VERDICT.md) IS the completion marker. Also commit a final CLAIM.md "done: <result branch> <head sha>" on top of your claim branch and push it (fast-forward). Visual changes: before/after captures with real Hebrew fonts to `qa-shots/<N>` (or `-v2` if it exists).
+Your result branch (`prbody/<N>-fix` or `prbody/<N>-qa`, orphan, BODY.md + VERDICT.md) IS the completion marker. Also commit a final CLAIM.md "done: <result branch> <head sha>" on top of your claim branch and push it (fast-forward). Visual changes: real-app captures per FIX.md step 8 (`notes/linuxshots/SHOTS.md`) to `qa-shots/<N>-real` — never widget-test renders.
 If you hit a usage limit or an unrecoverable environment problem, push whatever is committed on your work branch, update CLAIM.md with "interrupted: <reason>" and stop — another run will take over after 5 hours.

@@ -17,7 +17,7 @@ Procedure (mandatory):
 5. `dart analyze` + `dart format --set-exit-if-changed` on touched files clean; `dart tool/ui_lint_cli.dart` — no new violations.
 6. Conflicts: for every open PR `git fetch upstream pull/<n>/head:pr-<n>`; `git merge-tree` must show no NEW conflict compared with upstream/dev.
 7. At least 2 commits over upstream/dev (owner, 1.12: "at least two, more is fine"): the failing test first, then the fix; further focused commits are allowed. `git push origin <branch>`.
-8. Visual change → temporary widget-test capture before/after (not committed), describe differences; say if a local visual check is advisable.
+8. Visual change → the PR images MUST come from the REAL app, never from a widget test (maintainers reject test renders: "bring real pictures"). Follow `notes/linuxshots/SHOTS.md` on this branch (proven on this cloud machine, ~20-35 min): BEFORE = upstream/dev, AFTER = your fix commits on it, Hebrew UI, push `qa-shots/<N>-real` (`-real2` if it exists) and put the images in BODY.md under "## צילומים מהאפליקציה" (say it is the Linux build on Xvfb with library v41). A widget-test capture is allowed only for your own check and is never pushed. If the real-app run fails, write in BODY.md `<!-- REAL SHOTS NEEDED: <exact states to capture> -->` and say so in VERDICT.md.
 
 If it is not a code bug, already fixed, needs reporter info, or needs a maintainer decision you cannot reasonably infer from the thread — do not push; explain with evidence.
 

@@ -279,3 +279,8 @@ perf3 perf   (measured: TOC active-heading change while reading rebuilds all ~43
 5983 bug   (HebrewBooks dialog closed mid-download -> finished file silently dropped: !mounted return before saveFileWithExtension; notes/5983.md)
 5991 bug   (reproduce first: itur "עז ב"/"בב פג" ranking vs complete acronym; if DB lacks the acronym -> NOT READY, DATA; notes/5991.md)
 6066 bug   (assigned palmoni5, owner one-time approval 26.11: offline mode must also cut plugin network — evaluatePluginNetworkAccess + resolvePluginNetworkPolicy ignore keyOfflineMode; app update check already gated; notes/6066.md)
+6550 bug   (2.12 sweep: links-tab search — counter + Enter between hits, parity with #6405/#6152; notes/6550.md + notes/6550-input.md)
+5594b bug   (2.12: scrollbar-drag jump, fix APPROVED by palmoni5 26.11, follow yom-chadash's approach; notes/5594b.md + notes/5594-input.md)
+5697 feature   (2.12 sweep: itur — "חלק ראשון"↔"חלק א" numbered-heading alternatives, scope = yom-chadash's audit in the input; assigned palmoni5 but no activity since 28.11; notes/5697-input.md)
+6535 bug   (2.12 sweep: personal-notes export writes only the siman, not the exact place (seif/line ref) — export the full reference; notes/6535-input.md)
+4996b bug   (2.12: reporter DID answer on 19.11 by e-mail — path ⋮ → נוסחאות; reproduce-first; notes/4996b.md + notes/4996-input.md)
