@@ -1,1 +1,1 @@
-claimed 2026-12-02T21:00:52Z UTC: fix #6577 Rif of other tractates listed as commentator per FIX.md (worker 396219764)
+done: prbody/6577-fix afa54301eccac8ef31c1c441336da5ddfbf8d7d2 (2026-12-02T21:04:13Z)
