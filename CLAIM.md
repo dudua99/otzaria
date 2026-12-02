@@ -1,1 +1,1 @@
-claimed 2026-12-02 UTC: fix #6578 — in progress 2026-12-02T21:33:46Z: branch feat/close-tab-return-to-opener-6578 pushed, running base suite
+done: prbody/6578-fix 920c60f1bf1a7082eb3bf77e6da689a9735e9c0f (fix branch feat/close-tab-return-to-opener-6578 f74460198) 2026-12-02T22:34:51Z
