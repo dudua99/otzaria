@@ -28,10 +28,27 @@ then `tar -C /opt -I zstd -xf /tmp/wpe.tar.zst`, and `python3 tool/ci/prepare_na
 after `flutter pub get --enforce-lockfile`.
 Plus for the capture: `openbox imagemagick xdotool x11-utils dbus-x11 fonts-noto-core libgl1-mesa-dri libegl1 mesa-utils`.
 
-The CI builds inside `debian:bookworm-slim` because on Ubuntu 24.04 WPEPlatform's try_compile fails. Try the
-native machine first; if the Linux build fails in CMake/WPE, build and run inside a Debian bookworm environment
-(docker if available, else `sudo debootstrap bookworm /opt/bw http://deb.debian.org/debian` + mount proc/sys/dev,
-bind-mount the checkout and /tmp, and run every step inside `chroot`). Record which one worked in REPORT.md.
+The CI builds inside `debian:bookworm-slim` because on Ubuntu 24.04 WPEPlatform's try_compile fails. PROVEN WAY on
+this cloud machine (Ubuntu 24.04, run of 2.12 for #5658; Debian mirrors are 403 and there is no docker daemon, so no
+chroot): build natively and give the WPE SDK the bookworm sonames it links against:
+- apt (noble): `libwoff1 libgstreamer-plugins-bad1.0-0 libgav1-1 libyuv0`;
+- from Ubuntu lunar (old-releases.ubuntu.com, `dpkg-deb -x`, copy the .so files into /opt/wpe-sdk/lib):
+  `libicu72 72.1-3ubuntu2`, `libavif15 0.11.1-1ubuntu2`, `libdav1d6 1.0.0-2`;
+- `libjpeg.so.62` built from libjpeg-turbo 2.1.5 source (github release tarball, `-DWITH_SIMD=OFF`, 6.2 ABI,
+  i.e. without `-DWITH_JPEG8=ON`) into /opt/wpe-sdk/lib.
+Then `pkg-config --exists wpe-platform-2.0` and the CMake WPEPlatform probe pass.
+- `tool/ci/prepare_native_build_dependencies.py` pre-creates a CMakeCache with `CMAKE_INSTALL_PREFIX=/usr/local`; set
+  it to `<repo>/build/linux/x64/debug/bundle` in that cache BEFORE the first build, otherwise `flutter test -d linux`
+  cannot find `build/linux/x64/debug/bundle/otzaria`.
+- `sh.rustup.rs` is 403 but rustup is preinstalled: `rustup update stable`. The WPE download script's release-URL
+  fallback works (api.github.com is 403).
+Record anything new in REPORT.md.
+
+Hebrew UI (REQUIRED — the 1st run came out with English navigation labels "Library/Find/Learn/Search/Tools/Settings"
+because the machine locale is not Hebrew; real users see Hebrew): `apt install locales && locale-gen he_IL.UTF-8`, run
+Xvfb/openbox/flutter with `LANG=he_IL.UTF-8 LC_ALL=he_IL.UTF-8 LANGUAGE=he`, and in the test set the app language to
+Hebrew too if it still follows another locale (`SettingsRepository.keySettingsLanguage`, check lib/settings/l10n).
+Log the navigation rail labels in every phase; they must be Hebrew (ספרייה/חיפוש/…) before any shot is taken.
 
 Flutter 3.47.9: `curl -fSL https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.9-stable.tar.xz | tar -xJ -C /opt`
 (git safe.directory '*'). `flutter config --enable-linux-desktop`.
@@ -44,7 +61,8 @@ Release tag `v41-20261126162443` of github.com/Otzaria/SeforimLibrary. Download 
   `seforim-schema7.db.zst.part-001` (sha256 ae0cd413f8d657cb371f139e17027a22cc24b5c0ebc0077a72839cfb4aa691b0);
   `cat` the parts → `seforim-schema7.db.zst` (sha256 f768b8f871d51b3f97eac3a0c508a4d4b11f8620c42a2d5dc30da839ecd954ec) →
   `zstd -d -o $HOME/.local/share/otzaria/books/seforim.db`.
-- Search index (only if the task says so): `otzaria-library-index.tar.zst.part-000` (sha256 7420c6d0e0269af3939af6b63e8cf07d05ed7d714460a10f8d858008e5d06941),
+- Search index (ALWAYS — without it the app starts indexing and an "אינדוקס ספרים 10%" toast covers the corner of
+  every shot): `otzaria-library-index.tar.zst.part-000` (sha256 7420c6d0e0269af3939af6b63e8cf07d05ed7d714460a10f8d858008e5d06941),
   `.part-001` (sha256 bcaaf635d6209f85c9d0569305e089b3f15195a5407008fa90f9b849fcbe2094); whole archive sha256
   2f5dbbecadfb69fcfebf8e5a72226affc733a5daeeb8a027584bd0395dfeb467; extract so the Tantivy files end up in
   `$HOME/.local/share/otzaria/index/` (look at the tar listing first).
@@ -79,10 +97,15 @@ takes a while; use `--timeout none` if needed). Run BEFORE, `git checkout` AFTER
 `before`/`after`). Theme: dark = `ctx.read<SettingsBloc>().add(UpdateDarkMode(true))` (or the key
 `SettingsRepository.keyDarkMode` + `keyFollowSystemTheme=false`) — check the current API in lib/settings.
 
+Also set `SettingsRepository.keyAutoUpdateIndex` to false as soon as the App is up, and before every shot log whether
+any Text containing "אינדוקס" or a progress indicator is on screen; there must be none (no toasts, no snackbars, no
+dialogs except the one the task wants).
+
 Log, in each phase, the facts that prove the state (book opened, menu entries found as Text widgets, enabled/disabled,
 tab count, window size). That log is how the coordinator knows the picture shows the right thing.
 
 ## 5. Output
+(When the task file names other branch names, e.g. `-real2` / `-shots2` for a re-run, use those.)
 - Orphan branch `qa-shots/<N>-real` on origin with the PNGs at the ROOT (names from the task file) plus, when useful, a
   side-by-side crop made with `convert` (`-crop`, `+append`) of the area that changed. Build it with a temporary
   GIT_INDEX_FILE (`git hash-object -w`, `git update-index --add --cacheinfo`, `git write-tree`, `git commit-tree`) and push
