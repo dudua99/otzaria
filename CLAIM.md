@@ -1,2 +1,1 @@
-claimed 2026-12-02T11:39:14Z UTC
-fix 6535 (notes export full reference) per FIX.md
+done: prbody/6535-fix a914ab31f2eba2e1f6d93128ac4ed45efad1f81c
