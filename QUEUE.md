@@ -322,3 +322,5 @@ perf3 perf   (measured: TOC active-heading change while reading rebuilds all ~43
 6659 bug   (3.12: library update says the books version is unknown — report: library version null, installed 19.08; reproduce first; notes/6659.md + notes/6659-input.md)
 5672r feature   (3.12: OUR PR #5672 — palmoni5 spec for the hover X of narrow tabs (side, as far inside as possible); notes/5672r.md)
 3975c bug   (3.12: integrated trackpad scroll + pinch fix per the review of Y-PLONI that closed #6084; tests on the real reader screens; notes/3975c.md + notes/3975-input.md)
+6675 feature   (3.12: companion pane pairs — אורים↔תומים and כרתי↔פלתי like #6532 of palmoni5; verify titles + shared base lines in v41 first; notes/6675.md + notes/6675-input.md)
+6676 bug   (3.12: dictionary vocalized view shows the headword without niqqud — reproduce first; screenshot is an image, do not open it; notes/6676.md + notes/6676-input.md)
