@@ -1,1 +1,1 @@
-claimed 2026-12-03T19:12:17Z UTC: fix #6676 (dictionary vocalized headword) per FIX.md + notes/6676.md
+done: prbody/6676-fix ab96f7d50cc2d752e0b543c3102f5700b19cb423 (NOT READY, NEEDS REPORT)
