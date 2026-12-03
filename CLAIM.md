@@ -1,1 +1,1 @@
-2026-12-03T12:35:04Z fix-6604: recheck + FIX.md flow for #6604
+2026-12-03T12:38:21Z done: prbody/6604-fix e893440b7e389b697aedf8b7b926838142ac71aa
