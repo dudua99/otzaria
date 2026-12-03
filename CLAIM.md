@@ -1,1 +1,1 @@
-claimed 2026-12-03T22:21:25Z UTC: QA of prbody/6694-fix (fix/changelog-scroll-6694)
+done: prbody/6694-qa 9ea03dde9f24c3f8fb9bcb0ac76119d1680bc7f8
