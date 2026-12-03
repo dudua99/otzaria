@@ -116,3 +116,8 @@ tab count, window size). That log is how the coordinator knows the picture shows
   `DONE` or `FAILED: <step>`.
 - If the build cannot be made to work, still push `prbody/<N>-shots` with `FAILED: <step>`, the exact error and what you
   tried. Do not fall back to widget-test rendering.
+
+## Lessons from run 6660 (3.12.2026) — apply in every run
+- **Flutter 3.50.1**, not 3.47.9: upstream/dev declares `flutter: ">=3.50.1"`. Download `flutter_linux_3.50.1-stable.tar.xz` from storage.googleapis.com.
+- **`unset RUST_BACKTRACE RUST_LIB_BACKTRACE`** before `flutter test -d linux`. With RUST_BACKTRACE=1 (exported by this cloud shell) the app segfaults ~4 s after start: a handled rusqlite error in libsearch_engine.so captures a backtrace and the unwinder crashes inside libflutter_linux_gtk.so.
+- **Smart search (semantic):** current dev downloads `raw.githubusercontent.com/Otzaria/otzaria/dev/assets/semantic/catalog.json`, which recommends the "דעת" model (daas-p256) whose vector asset names cannot be discovered here (api.github.com 403). To use the qa491 assets (model `model-meivin-qa491-int8-v1`, vectors `vectors-qa491-v41-20261126162443` / `otzaria-vectors-0e87cbd9-v41-base.*`), stage them in `<root>/semantic-import/meivin-qa491-onnx/` and `<root>/semantic-import/vectors/`, block only the catalog host for the app run (`/etc/hosts` 0.0.0.0 raw.githubusercontent.com + NO_PROXY), delete a cached `books/semantic-model-catalog.json`, and restore /etc/hosts afterwards. Details: `git show origin/prbody/6660-shots:REPORT.md`.
