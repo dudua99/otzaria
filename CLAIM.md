@@ -1,1 +1,1 @@
-2026-12-03T17:59:52Z worker: fix 6659 per notes/6659.md
+done: prbody/6659-fix 5e0ebb678427aaa844c9de4d45db703ce0faee30
