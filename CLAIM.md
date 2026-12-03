@@ -1,1 +1,1 @@
-claimed 2026-12-03T12:56:12Z by cloud worker: fix #6504 per FIX.md
+done: prbody/6504-fix e01634920561ee59944dc7d8aa69a773a4876f75 (NOT READY / DATA)
