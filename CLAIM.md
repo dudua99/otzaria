@@ -1,1 +1,1 @@
-claimed 2026-12-03T12:53:23Z by cloud worker: fix #6557 per FIX.md
+done: prbody/6557-fix 8a1388d811948b050373df51da257dd464ff7074 (NOT READY / NEEDS REPORT)
