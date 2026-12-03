@@ -1,3 +1,2 @@
-claim qa-5127rest
-2026-12-03 18:36:41 UTC
-worker: QA per QA.md
+done: prbody/5127rest-qa 48cdc85ad665ee8aba36f411e225b3af76f8b860 (branch head 9846491238b0bda50ceb02fe270f8f605b7c713f)
+2026-12-03 18:51:21 UTC
