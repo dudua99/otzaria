@@ -1,1 +1,1 @@
-2026-12-03T12:59:48Z fix-6595r: measure smart-search cold/warm stages per notes/6595r.md + FIX.md flow
+2026-12-03T13:01:49Z done: prbody/6595r-fix 1cf54c3fc622899c78c18f73941c7071dac49e5e
