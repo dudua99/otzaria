@@ -1,1 +1,1 @@
-claimed 2026-12-03T13:27:15Z UTC by cloud worker: fix 6613r per notes/6613r.md (fork patch)
+claimed earlier; done: prbody/6613r-fix 707d875aca13f147e0f723b9cfb4c89ce1e2fc53 (2026-12-03T13:36:55Z)
