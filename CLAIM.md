@@ -1,1 +1,1 @@
-claimed 2026-12-03T19:09:15Z UTC: fix #6675 (companion pane pairs) per FIX.md + notes/6675.md
+done: prbody/6675-fix 5fa91c3b9e5f276b76794ce058d0fbb307ef38dd (branch feat/companion-urim-tumim-6675 f0808593010596d7c1ae0f03905622e281897403) 2026-12-03T19:38:42Z UTC
