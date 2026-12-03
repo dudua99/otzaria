@@ -1,2 +1,2 @@
-2026-12-03T14:30:23Z
-qa-5676m: QA עצמאי של feat/hide-footnote-markers-4389 (הרצת revert+merge של 5676m)
+2026-12-03T15:09:27Z
+done: prbody/5676m-qa b1f1e12de5e6a07199f1f79bc3390465ffd186a0
