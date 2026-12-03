@@ -1,1 +1,1 @@
-claimed 2026-12-03T12:33:39Z UTC: fix #6551 (paste from Word is LTR) per FIX.md
+done: prbody/6551-fix ce0c757c191f9724d330b89be8f0b075502d3e26 (2026-12-03T12:34:37Z) NOT READY / NEEDS REPORT
