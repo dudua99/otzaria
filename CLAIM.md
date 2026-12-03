@@ -1,1 +1,1 @@
-claimed 2026-12-03T13:09:53Z UTC by worker 00-C: QA of prbody/6608-fix (fix/semantic-only-match-badge-6608)
+done: prbody/6608-qa 245305a14499d5738cdf6a92f62009563ea522e3
