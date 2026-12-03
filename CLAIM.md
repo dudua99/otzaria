@@ -1,1 +1,1 @@
-claimed 2026-12-03T19:46:52Z UTC: QA of feat/companion-urim-tumim-6675 (prbody/6675-fix) per QA.md
+done: prbody/6675-qa d1c66f136 (branch head f08085930, READY, no QA commits) 2026-12-03T20:00:59Z
