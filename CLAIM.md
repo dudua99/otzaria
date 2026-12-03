@@ -1,1 +1,1 @@
-2026-12-03T12:33:59Z fix-6595: recheck + FIX.md flow for #6595
+2026-12-03T12:34:51Z done: prbody/6595-fix 0e93925d5f466bfe1c4ee3f390af3bf5f4d21265
