@@ -1,1 +1,1 @@
-claim fix-6694 2026-12-03T21:53:16Z: measure changelog scroll perf, fix per FIX.md
+done: prbody/6694-fix b412389865d9711ed490b67ccbf654e50912ad1e (2026-12-03T22:16:32Z)
