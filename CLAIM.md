@@ -1,1 +1,1 @@
-claimed 2026-12-03T12:55:09Z by cloud worker: fix #6499 per FIX.md
+done: prbody/6499-fix 6e5d0201b99d2de8561f540e969507414b258eab (NOT READY / assignee active)
