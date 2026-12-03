@@ -1,1 +1,1 @@
-2026-12-03T17:53:55Z worker: remaining part of #4231 per rest-0312
+2026-12-03T18:51:22Z done: prbody/4231rest-fix a15a32c57677b16c5abc5a878e158b406fa3e1a2
