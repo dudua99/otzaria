@@ -1,3 +1,2 @@
 claim fix-3640v4
-2026-12-03T17:56:19Z
-worker: per QUEUE note
+done: prbody/3640v4-fix 814eb711b208efc52e210834d94cc4f2829026fe (2026-12-03T18:41:40Z)
