@@ -306,3 +306,4 @@ perf3 perf   (measured: TOC active-heading change while reading rebuilds all ~43
 6504 bug   (3.12: commentaries on Shas — assigned Y-PLONI, no comments; reproduce with v41 first; if links data -> NOT READY, DATA; notes/6504-input.md)
 6564 bug   (3.12: a word repeated by mistake in all books of the library — likely library DATA, check v41 first; assigned palmoni5; notes/6564-input.md)
 6644 bug   (3.12 forum: Baal HaMaor / Milchamot — headings are Rif pages but chapters are classified by Shas pages; likely DATA, check v41 first; assigned palmoni5; notes/6644-input.md)
+6595r perf   (3.12: smart-search cold first query 76 s vs 3 s warm on 8 GB RAM with 796 MB free — MEASURE stages cold/warm under constrained memory on dev, fix only a measured dominant stage; notes/6595r.md + notes/6595-input.md)
