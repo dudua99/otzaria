@@ -1,0 +1,80 @@
+--- /root/.pub-cache/git/otzaria_search_engine-ee0555d14522fdf836cfd0aed52368aea6f6955c/rust/src/smart_search_bench.rs	2026-12-03 13:32:16.603593638 +0000
++++ rust/src/smart_search_bench.rs	2026-12-03 13:39:24.943619099 +0000
+@@ -812,12 +812,13 @@
+         (response, timings)
+     };
+ 
+-    let plan_ms = engine.plan_semantic_for_bench()?;
+-    let cold_query = QUERIES[0].1[0];
+-    let (cold, timings) = search(cold_query, 1, SemanticLexicalMode::Exact);
++    let plan_ms = if std::env::var_os("OTZ_NO_PLAN").is_some() { 0.0 } else { engine.plan_semantic_for_bench()? };
++    let cold_query_owned = std::env::var("OTZ_COLD_QUERY").unwrap_or_else(|_| QUERIES[0].1[0].to_string());
++    let cold_query = cold_query_owned.as_str();
++    let (cold, timings) = search(cold_query, 1, SemanticLexicalMode::Fuzzy);
+     let cold = cold.map_err(|error| anyhow::anyhow!("{error:?}"))?;
+     engine.invalidate_semantic_sessions_for_bench();
+-    let (_, warm) = search(cold_query, 1, SemanticLexicalMode::Exact);
++    let (_, warm) = search(cold_query, 1, SemanticLexicalMode::Fuzzy);
+     let stage_ms = |value: Option<f64>| value.map(|value| format!("{value:.0}"));
+     let display_ms = |value| stage_ms(value).unwrap_or_else(|| "n/a".to_owned());
+     let csv_ms = |value| stage_ms(value).unwrap_or_default();
+@@ -1884,3 +1885,32 @@
+     println!("{} facets", counts.len());
+     Ok(())
+ }
++
++/// LOCAL ONLY (6595r2): installs a downloaded release into OTZ_VECTORS.
++#[cfg(feature = "semantic-integration")]
++#[test]
++#[ignore = "local install"]
++fn install_6595() -> Result<()> {
++    use crate::api::search_engine::{SemanticCancellationToken, SemanticVectorsInstallInput};
++    let Ok(vectors) = std::env::var("OTZ_VECTORS") else { return Ok(()); };
++    let tmp = std::env::temp_dir().join("ose-install-6595-index");
++    let _ = fs::create_dir_all(&tmp);
++    let engine = SearchEngine::new(&tmp.to_string_lossy());
++    let manifest = fs::read_to_string(std::env::var("OTZ_MANIFEST")?)?;
++    let sha = std::env::var("OTZ_MANIFEST_SHA").ok();
++    let started = Instant::now();
++    let report = engine
++        .install_semantic_vectors(
++            SemanticVectorsInstallInput {
++                vectors_dir: vectors,
++                segment_path: std::env::var("OTZ_SEGMENT")?,
++                manifest_json: manifest,
++                published_manifest_sha256: sha,
++                model_identity_json: fs::read_to_string(std::env::var("OTZ_MODEL_IDENTITY")?)?,
++            },
++            &SemanticCancellationToken::new(),
++        )
++        .map_err(|error| anyhow::anyhow!("{error:?}"))?;
++    println!("installed in {:.0} ms: lib {} segs {} bytes {}", started.elapsed().as_secs_f64() * 1000.0, report.library_version, report.segments, report.bytes_on_disk);
++    Ok(())
++}
+--- /root/.pub-cache/git/otzaria_search_engine-ee0555d14522fdf836cfd0aed52368aea6f6955c/rust/src/api/search_engine.rs	2026-12-03 13:32:16.580088677 +0000
++++ rust/src/api/search_engine.rs	2026-12-03 13:44:16.492384002 +0000
+@@ -6694,14 +6694,24 @@
+         .map_err(|error| anyhow::anyhow!("{error}"))?;
+         let cancel = SearchCancellation::default();
+         let mut filters = SidecarSearchFilters::default();
++        if let Ok(f) = std::env::var("OTZ_PLAN_FIRST_FACET") {
++            let t = Instant::now();
++            let ff = SidecarSearchFilters { facets: Some(vec![f.clone()]), ..SidecarSearchFilters::default() };
++            resolver.plan(&ff, &view, &cancel).map_err(|error| anyhow::anyhow!("{error}"))?;
++            println!("plan facet {f}: {:.0} ms", t.elapsed().as_secs_f64() * 1000.0);
++        }
++        let t = Instant::now();
+         resolver
+             .plan(&filters, &view, &cancel)
+             .map_err(|error| anyhow::anyhow!("{error}"))?;
++        println!("plan library: {:.0} ms", t.elapsed().as_secs_f64() * 1000.0);
+         if PLAN_FOUNDATIONAL_QUERY {
++            let t = Instant::now();
+             filters.facets = Some(vec![FOUNDATIONAL_FACET.to_string()]);
+             resolver
+                 .plan(&filters, &view, &cancel)
+                 .map_err(|error| anyhow::anyhow!("{error}"))?;
++            println!("plan foundational {FOUNDATIONAL_FACET}: {:.0} ms", t.elapsed().as_secs_f64() * 1000.0);
+         }
+         Ok(started.elapsed().as_secs_f64() * 1000.0)
+     }
