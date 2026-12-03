@@ -1,1 +1,1 @@
-2026-12-03T12:42:59Z claimed fix-6612: recheck + FIX.md flow
+2026-12-03T12:56:24Z done: prbody/6612-fix e72d7da20e9ac16b657a71f6cb8586237becd60c
