@@ -1,1 +1,1 @@
-claim fix-6695 2026-12-03T21:56:12Z: investigate source of seif-katan link, per notes/6695.md + FIX.md
+done: prbody/6695-fix 04240fd819c49a7cc6d3b87eaa091cdf2a8347b1 (NOT READY, DECISION)
