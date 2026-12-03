@@ -325,3 +325,4 @@ perf3 perf   (measured: TOC active-heading change while reading rebuilds all ~43
 6675 feature   (3.12: companion pane pairs — אורים↔תומים and כרתי↔פלתי like #6532 of palmoni5; verify titles + shared base lines in v41 first; notes/6675.md + notes/6675-input.md)
 6676 bug   (3.12: dictionary vocalized view shows the headword without niqqud — reproduce first; screenshot is an image, do not open it; notes/6676.md + notes/6676-input.md)
 flaky-opens bug   (3.12: CI flake on our PR #6678 — app_report_collector_test durationMs 1 vs 0 after 8c164f27f (real Stopwatch); inject a fixed monotonic clock in the tests; prove with a loop; notes/flaky-opens.md)
+6694 perf   (3.12: Android — changelog in Settings scrolls unsmoothly; measure build/raster of the real changelog view vs a lazy list, fix only a measured cause; notes/6694.md + notes/6694-input.md)
