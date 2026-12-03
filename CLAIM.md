@@ -1,1 +1,1 @@
-claimed 2026-12-03T12:36:08Z UTC: fix #6607 (Tikkun Korim zoom cannot be reduced) per FIX.md
+done: prbody/6607-fix d3c5fffe30db4fcb89946f4f1bf6e19f1a415e30 (2026-12-03T12:44:53Z) NOT READY / needs reporter info
