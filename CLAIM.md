@@ -1,1 +1,1 @@
-2026-12-04T10:46:55Z claim qa-6649: QA per QA.md for feat/antwerp-calendar-6649
+2026-12-04T11:16:44Z done: prbody/6649-qa 80272fff503a98258c40fc0aaeae1ef4429602af
