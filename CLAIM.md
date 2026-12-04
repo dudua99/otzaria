@@ -1,2 +1,2 @@
-2026-12-04T10:21:19Z
-worker: implementing fix for #6650 per notes/6650.md
+2026-12-04T12:30:43Z
+done: prbody/6650-fix 76b20d28414e69ef08f1d51369eaf754a16f1387
