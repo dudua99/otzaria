@@ -1,2 +1,2 @@
-2026-12-04T11:59:00Z
-worker: fix-6080b — follow-up commits on fix/narrow-search-preview-6080 per notes/6080b.md
+2026-12-04T14:40:22Z
+done: prbody/6080b-fix bed885a984811ac19889b3cfb19073ffb45b2e4d (branch fix/narrow-search-preview-6080 head 4f037f6f8; shots qa-shots/6080-real2 acf9aebde)
