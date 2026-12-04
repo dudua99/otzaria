@@ -329,3 +329,7 @@ flaky-opens bug   (3.12: CI flake on our PR #6678 — app_report_collector_test 
 6695 bug   (3.12: the ס"ק letter in commentaries became a link to Shulchan Aruch — find the source (data vs app) first; the reporter prefers linking the explicit seif reference = DECISION unless a real defect; screenshot is an image, do not open it; notes/6695.md + notes/6695-input.md)
 6610 bug   (4.12: Shulchan Aruch text paints, then re-renders with the inline commentator markers and jumps — admin report: opens 10–58 ms, so it is a second pass; reproduce the two-pass render first; notes/6610.md + notes/6610-input.md)
 6658 bug   (4.12: plugin embedded text reader — reader.reportTextReaderLocation steals keyboard focus from the plugin WebView; find the exact line that moves focus, test first; notes/6658.md + notes/6658-input.md)
+6650 bug   (4.12: auto-open the commentary pane only when the book really has commentaries — palmoni5 approved ONLY this part; per book at least; no new setting; notes/6650.md + notes/6650-input.md)
+6649 feature   (4.12: calendar — add Antwerp (בלגיה / אנטוורפן), candle lighting 18; test first; notes/6649.md + notes/6649-input.md)
+6412 bug   (4.12: find-ref "רמבן במ" ranks a reversed-numeral reading (מב=42) above חידושי רמב"ן על בבא מציעא — reproduce on REAL v41 data; notes/6412.md + notes/6412-input.md)
+6080 bug   (4.12: narrow search results ignore the preview preference and open the book — PR #6314 was closed for toolbar overflow at 220 px: do NOT touch the narrow toolbar; notes/6080.md + notes/6080-input.md)
