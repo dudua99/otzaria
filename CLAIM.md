@@ -1,2 +1,2 @@
-2026-12-04T10:22:57Z
-worker: implementing feature #6649 per notes/6649.md
+2026-12-04T10:44:12Z
+done: prbody/6649-fix feat/antwerp-calendar-6649 79602694e1e968f12543796064c56d9c24c4692c
