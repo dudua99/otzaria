@@ -195,6 +195,7 @@ class FindRefRankKey<T> {
     this.punctuationAgrees = true,
     this.directNameMatch = false,
     this.exactAliasMatch = false,
+    this.readsReversed = false,
     this.namesBook = false,
   });
 
@@ -208,6 +209,9 @@ class FindRefRankKey<T> {
 
   /// הספר נמצא לפי כינוי מדויק (טבלת הכינויים), ולא לפי מילות שמו.
   final bool exactAliasMatch;
+
+  /// ה-reference מתאים רק לטרנספוזיציה של מילה בשאילתה ("במ" כ"מב").
+  final bool readsReversed;
 
   /// השאילתה היא שמו המדויק של הספר (כותרת או כינוי) ואחריו מיקום.
   final bool namesBook;
@@ -276,6 +280,9 @@ int compareFindRefMatchClass(
   if (a.fuzzyBookMatch != b.fuzzyBookMatch) {
     return a.fuzzyBookMatch ? 1 : -1;
   }
+
+  // קריאה לפי סדר האותיות שנכתבו לפני קריאה הפוכה (#6412).
+  if (a.readsReversed != b.readsReversed) return a.readsReversed ? 1 : -1;
 
   // 1. התאמה מלאה של שם הספר
   if (a.exactMatch != b.exactMatch) return a.exactMatch ? -1 : 1;

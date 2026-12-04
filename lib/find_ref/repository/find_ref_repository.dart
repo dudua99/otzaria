@@ -4193,6 +4193,14 @@ class FindRefRepository {
           ({bool exactMatch, bool startsWithMatch, List<bool> titleWordMatches})
         >{};
     final hostTitleWords = <String, Set<String>>{};
+    // "במ" שנקרא הפוך כ"מב" (ראו [hebrewTokenAlternatives]) יורד מתחת לקריאה
+    // לפי סדר האותיות שנכתבו (#6412).
+    final reversed = [
+      for (final token in queryTokens)
+        if (hebrewTokenAlternatives(token) case [_, final alt]
+            when alt == '${token[1]}${token[0]}')
+          (token, alt),
+    ];
     final decorated = List<FindRefRankKey<DbReferenceResult>>.generate(
       results.length,
       (i) {
@@ -4253,6 +4261,10 @@ class FindRefRepository {
                     r.reference,
                   ))),
           exactAliasMatch: bookMatch?.exactAlias ?? false,
+          readsReversed: reversed.any((pair) {
+            final refTokens = _tokenize(_normalizeForMatch(r.reference));
+            return !refTokens.contains(pair.$1) && refTokens.contains(pair.$2);
+          }),
           namesBook: !r.isPartialTocMatch && (bookMatch?.namesBook ?? false),
           startsWithMatch: match.startsWithMatch,
           punctuationAgrees:
