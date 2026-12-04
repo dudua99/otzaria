@@ -1,1 +1,1 @@
-2026-12-04 14:47:38 UTC: QA של prbody/6080b-fix (ענף fix/narrow-search-preview-6080) לפי QA.md
+2026-12-04 15:21:34 UTC: done: prbody/6080b-qa 073892aeb (fix/narrow-search-preview-6080 head 06fffbeef)
