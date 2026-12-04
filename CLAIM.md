@@ -1,1 +1,1 @@
-claimed 2026-12-04T11:36:05Z UTC: QA of prbody/6080-fix (fix/narrow-search-preview-6080) per QA.md
+done: prbody/6080-qa 266478dfcb6b1b40d087672afee0ccd304e24bc1
