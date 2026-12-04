@@ -467,6 +467,11 @@ class UpdateLinks extends TextBookEvent {
   ];
 }
 
+/// הקישורים הראשונים לא הגיעו בזמן: הקורא מוצג בלעדיהם (issue #6610).
+class InitialLinksWaitExpired extends TextBookEvent {
+  const InitialLinksWaitExpired();
+}
+
 class SetLinksLoading extends TextBookEvent {
   final bool isLoading;
 
