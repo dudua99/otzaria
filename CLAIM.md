@@ -1,2 +1,1 @@
-UTC 2026-12-04T12:36:04Z
-QA of prbody/6650-fix (fix/commentary-autopen-available-6650)
+done: prbody/6650-qa f4de4267e7c14b9fa71a45996faa01abc9c4c079 (UTC 2026-12-04T14:10:56Z)
