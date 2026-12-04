@@ -333,3 +333,4 @@ flaky-opens bug   (3.12: CI flake on our PR #6678 — app_report_collector_test 
 6649 feature   (4.12: calendar — add Antwerp (בלגיה / אנטוורפן), candle lighting 18; test first; notes/6649.md + notes/6649-input.md)
 6412 bug   (4.12: find-ref "רמבן במ" ranks a reversed-numeral reading (מב=42) above חידושי רמב"ן על בבא מציעא — reproduce on REAL v41 data; notes/6412.md + notes/6412-input.md)
 6080 bug   (4.12: narrow search results ignore the preview preference and open the book — PR #6314 was closed for toolbar overflow at 220 px: do NOT touch the narrow toolbar; notes/6080.md + notes/6080-input.md)
+6080b bug   (4.12: follow-up on branch fix/narrow-search-preview-6080 — QA found phones lost one-tap-opens-the-book; gate the preview on SCREEN width >= LayoutBreakpoints.compact like the library; extra commits, normal push; notes/6080b.md + notes/6080.md)
