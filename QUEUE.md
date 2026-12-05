@@ -340,3 +340,4 @@ flaky-opens bug   (3.12: CI flake on our PR #6678 — app_report_collector_test 
 6711-merged   (5.12: folded into 6728 — same text→PDF page mapping; do NOT take separately; see notes/6728.md)
 6715 bug   (5.12: books do not open from Find (איתור), only from the library — attached + personal libraries on that machine; find a concrete failing case or NOT READY with questions; notes/6715.md + notes/6715-input.md)
 6730 bug   (5.12: mouse wheel stops working in the app (PDF tab current; plugin WebView focus history, app hangs) — find a concrete failing path or NOT READY with questions; notes/6730.md + notes/6730-input.md)
+5672s feature   (5.12: our PR #5672 (#3797) — palmoni5's second review: X as far inside the tab as its width allows, never appear under the entering pointer and never dodge, tiny tabs show X at the side, narrow inactive split tabs too; extra commits on the branch, normal push; notes/5672s.md)
