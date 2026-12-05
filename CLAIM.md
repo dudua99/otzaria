@@ -1,1 +1,1 @@
-2026-12-05T18:31:35Z claimed by cloud worker: fix #6711 (PDF daf opens on next page)
+done: prbody/6711-fix 0a50e48444b40aa016fba43a08c52d972330edc8 (NOT READY, needs report) 2026-12-05T18:32:59Z
