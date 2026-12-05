@@ -33,7 +33,7 @@ Closes #6738
 בדיקות הבחירה הקיימות ממשיכות לעבור: Ctrl-לחיצה מצרפת, טווח Shift, סגירת כרטיסיה שנבחרה משאירה את השאר, וסגירה קבוצתית.
 
 - `test/tabs/bloc/tabs_bloc_test.dart`: בענף 155 עברו, 0 נכשלו. על dev שתי הבדיקות החדשות של #6738 נכשלות.
-- `test/tabs` + `test/navigation`: SUITE_COUNTS
+- `flutter test -j 1 test/tabs test/navigation`: בענף 1541 עברו, 1 נכשלה, 0 דולגו. על dev 1538 עברו, 1 נכשלה, 0 דולגו. הכישלון היחיד זהה בשניהם ולא קשור לשינוי: `navigation_repository_test.dart: checkLibraryIsEmpty באנדרואיד (#1483) מסד שאינו קריא נחשב ספרייה ריקה` (נכשל כי הסביבה רצה כ-root). ההפרש של 3 הוא שלוש הבדיקות החדשות.
 - `dart analyze` ו-`dart format` על הקבצים ששונו: נקי. `tool/ui_lint_cli.dart`: אין הפרות חדשות.
 
 <!-- SUITE -->
