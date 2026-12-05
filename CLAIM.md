@@ -1,3 +1,2 @@
-claim 5672t
-2026-12-05T22:03:28Z
-fix-5672t: lint fix UIL-015 on feat/dense-tabs-close-active-only-3797
+done: prbody/5672t-fix (branch head 3748ffc13, no new commit; verified)
+2026-12-05T22:15:34Z
