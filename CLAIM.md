@@ -1,3 +1,2 @@
-claim qa-6732
-2026-12-05 22:48:58 UTC
-QA of fix/tab-select-on-drag-6732 per QA.md
+done: prbody/6732-qa cdaf396eef128ce10b9563d3c93b71b69cef4f55
+2026-12-05 23:21:29 UTC
