@@ -1,1 +1,1 @@
-2026-12-05T17:59:11Z claimed by cloud worker: merge dev into feat/companion-urim-tumim-6675 (6691m)
+done: prbody/6691m-fix 6179e4de408630084a7b567228cdec75b99c74b1 (branch head e0b8e10ae) 2026-12-05T18:31:12Z
