@@ -1,1 +1,1 @@
-claimed 2026-12-05T18:26:55Z UTC — fix 6717 (search preview: Shift+Up/Down do not extend selection)
+done: prbody/6717-fix 6b935a04b780606a2253936e3417f6bd1ba71c44 (NOT READY — not reproducible on dev)
