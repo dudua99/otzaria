@@ -1,1 +1,1 @@
-claimed 2026-12-05T23:22:41Z UTC: QA of prbody/6739-fix (feat/tab-menu-multi-selection-6739)
+done: prbody/6739-qa 29c5c3b7bc10bd0d17c83be5c8dc7628952dcaa6 (2026-12-05T23:48:03Z UTC)
