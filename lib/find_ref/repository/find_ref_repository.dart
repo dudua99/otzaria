@@ -3548,6 +3548,10 @@ class FindRefRepository {
     final significant = _significantTokens(queryTokens);
     if (hits.length <= maxTocLookups || significant.length < 2) return hits;
 
+    // שם רב-מילי בשוויון: קודם ספר שהשאילתה משאירה פחות ממילות שמו — "עקיבא
+    // איגר קל" → "תשובות רבי עקיבא איגר" לפני מאה פירושיו על מסכתות, שסדר
+    // הספרייה מקדים. במילה אחת ("שבת עא ב") סדר הספרייה נשאר.
+    final named = significant.map(bookNameMatchToken).toSet();
     final indexed =
         [
           for (var i = 0; i < hits.length; i++)
@@ -3555,9 +3559,13 @@ class FindRefRepository {
               index: i,
               hit: hits[i],
               score: _nameCoverage(hits[i], significant),
+              unnamed: hits[i].titleTokens
+                  .where((t) => !named.contains(bookNameMatchToken(t)))
+                  .length,
             ),
         ]..sort((a, b) {
-          final c = b.score.compareTo(a.score);
+          var c = b.score.compareTo(a.score);
+          if (c == 0 && a.score > 1) c = a.unnamed.compareTo(b.unnamed);
           return c != 0 ? c : a.index.compareTo(b.index);
         });
     return [for (final e in indexed) e.hit];
