@@ -1,1 +1,1 @@
-2026-12-05T18:33:12Z claimed by cloud worker: fix #6715 (books do not open from Find)
+done: prbody/6715-fix 2fc8a561bc6a9df6650080415d85e2302764ef55 (NOT READY, needs report) 2026-12-05T18:34:08Z
