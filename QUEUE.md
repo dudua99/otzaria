@@ -337,5 +337,6 @@ flaky-opens bug   (3.12: CI flake on our PR #6678 — app_report_collector_test 
 6691m bug   (5.12: our PR #6691 (#6675) conflicts with dev after palmoni5/ypl companion changes — MERGE dev into feat/companion-urim-tumim-6675 (no rebase, no force), resolve on dev's two-direction structure, labels for both sides; notes/6691m.md)
 6716 bug   (5.12: search — one click on a result opens the preview and the clicked card jumps out of view; palmoni5: the selected result must stay in place; test first through the real results list; notes/6716.md + notes/6716-input.md)
 6717 bug   (5.12: search preview pane — Shift+Up/Down do not extend the selection (Left/Right do); suspect the list's arrow navigation swallows them; test first; notes/6717.md + notes/6717-input.md)
-6711 bug   (5.12: PDF — opening a daf lands on the next page, reporter links it to book view; reproduce on real data first, NOT READY with questions if not reproducible; notes/6711.md + notes/6711-input.md)
+6711-merged   (5.12: folded into 6728 — same text→PDF page mapping; do NOT take separately; see notes/6728.md)
 6715 bug   (5.12: books do not open from Find (איתור), only from the library — attached + personal libraries on that machine; find a concrete failing case or NOT READY with questions; notes/6715.md + notes/6715-input.md)
+6730 bug   (5.12: mouse wheel stops working in the app (PDF tab current; plugin WebView focus history, app hangs) — find a concrete failing path or NOT READY with questions; notes/6730.md + notes/6730-input.md)
