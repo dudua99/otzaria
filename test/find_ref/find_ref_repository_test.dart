@@ -3877,6 +3877,81 @@ void main() {
     );
 
     test(
+      'שם רב-מילי של מחבר: ספר ששמו קצר נכנס לתקרת ה-TOC לפני פירושיו (issue #6733)',
+      () async {
+        // "עקיבא איגר קל": בספרייה יותר מ-100 ספרים של רבי עקיבא איגר, ובסדר
+        // הספרייה פירושיו על המשנה ועל הגמרא קודמים לתשובות — מעבר לתקרת
+        // 50 חיפושי ה-TOC, ולכן "סימן קל" בתשובות לא נבדק כלל.
+        final tractates =
+            'ברכות פאה דמאי כלאים שביעית תרומות מעשרות חלה ערלה ביכורים שבת '
+                    'עירובין פסחים שקלים יומא סוכה ביצה תענית מגילה חגיגה יבמות '
+                    'כתובות נדרים נזיר סוטה גיטין קידושין מכות'
+                .split(' ');
+        var id = 1000;
+        final hits = <ReferenceBookHit>[
+          for (final tractate in tractates) ...[
+            for (final title in [
+              'תוספות רבי עקיבא איגר על משנה $tractate',
+              'חידושי רבי עקיבא איגר על מסכת $tractate',
+            ])
+              _hit(
+                bookId: title == 'חידושי רבי עקיבא איגר על מסכת שבת'
+                    ? 2668
+                    : id++,
+                title: title,
+                matchRank: 2,
+              ),
+          ],
+          _hit(bookId: 5807, title: 'תשובות רבי עקיבא איגר', matchRank: 2),
+        ];
+
+        final repo = FindRefRepository(
+          dataRepository: MockDataRepository(),
+          isReferenceBooksCacheLoaded: () => true,
+          warmUpReferenceBooksCache: () async {},
+          searchReferenceBooks: (query, {int limit = 50}) =>
+              query == 'עקיבא' || query == 'עקיבא איגר'
+              ? hits
+              : const <ReferenceBookHit>[],
+          getTocEntriesForReference: (bookId, title, {queryTokens}) async =>
+              switch (bookId) {
+                5807 => [
+                  {
+                    'reference': 'תשובות רבי עקיבא איגר סימן קל',
+                    'segment': 1619,
+                    'level': 1,
+                    'dbLineId': 1,
+                  },
+                ],
+                2668 => [
+                  {
+                    'reference': 'חידושי רבי עקיבא איגר על מסכת שבת דף קל:',
+                    'segment': 265,
+                    'level': 1,
+                    'dbLineId': 2,
+                  },
+                ],
+                _ => const <Map<String, dynamic>>[],
+              },
+          getCategoryPath: (_) async => '',
+          getCategoryPathSync: (_) => null,
+        );
+
+        final refs = (await repo.findRefs(
+          'עקיבא איגר קל',
+        )).map((r) => r.reference);
+
+        expect(
+          refs,
+          containsAll([
+            'תשובות רבי עקיבא איגר סימן קל',
+            'חידושי רבי עקיבא איגר על מסכת שבת דף קל:',
+          ]),
+        );
+      },
+    );
+
+    test(
       'outline ריק + remainingTokens לא ריק — מחזיר ריק (כמו ספר DB ללא TOC match)',
       () async {
         final repo = buildPdfRepo(outlineBuilder: (_) => []);
