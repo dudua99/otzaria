@@ -1,2 +1,2 @@
-qa-5672t claimed 2026-12-05T22:26:51Z
-QA of prbody/5672t-fix (feat/dense-tabs-close-active-only-3797 @3748ffc13)
+done: prbody/5672t-qa 60110ff68395fc0613408ef4932709f934a3f9f8 (branch head 3748ffc13, no new commit)
+2026-12-05T22:37:13Z
