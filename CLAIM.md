@@ -1,1 +1,1 @@
-claimed 2026-12-05T18:36:02Z UTC — fix 6730 (mouse wheel stuck)
+done: prbody/6730-fix 3153ec14ccd8b890eda3a796d09b6afa8267d578
