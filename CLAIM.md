@@ -1,1 +1,1 @@
-claimed 2026-12-05T18:58:57Z UTC: QA of prbody/6716-fix (fix/search-click-keeps-card-6716)
+done: prbody/6716-qa 88f524173461c38fb55621afabef11a4afadaff0 (2026-12-05T19:26:14Z UTC)
