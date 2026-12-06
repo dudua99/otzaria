@@ -869,6 +869,7 @@ void main() {
     );
 
     expect(event.navigateToPositionIfReused, isFalse);
+    expect(event.navigateIfSamePlace, isTrue);
     expect(event.matchBookOnly, isFalse);
     expect((event.tab as TextBookTab).index, 12);
   });
@@ -896,6 +897,7 @@ void main() {
       expect(tab.highlightText, isEmpty);
       expect(tab.permanentHighlightLine, isNull);
       expect(event.navigateToPositionIfReused, isFalse);
+      expect(event.navigateIfSamePlace, isTrue);
     });
 
     testWidgets('תוצאה רגילה אינה נושאת הפניה', (tester) async {
@@ -929,6 +931,7 @@ void main() {
     );
 
     expect(event.navigateToPositionIfReused, isFalse);
+    expect(event.navigateIfSamePlace, isFalse);
   });
 
   // #6798: גם מפרש מהאיתור אינו מזיז טאב פתוח שלו שנמצא במקום אחר.
@@ -954,6 +957,7 @@ void main() {
     );
 
     expect(event.navigateToPositionIfReused, isFalse);
+    expect(event.navigateIfSamePlace, isTrue);
     expect(event.matchBookOnly, isFalse);
   });
 

@@ -782,7 +782,7 @@ class _FindRefDialogState extends State<FindRefDialog> {
       navigator.pop();
       coordinator.openTab(
         target.tab,
-        navigateToPositionIfReused:
+        navigateIfSamePlace:
             target.tab is! ResolvingTab && ref.reference != ref.title,
       );
       _recordOpenedRef(ref, query: state.query);
@@ -969,15 +969,17 @@ class _FindRefDialogState extends State<FindRefDialog> {
   ) {
     if (query != null) FindRefRecentStore.remember(query);
     final segment = entry.targetSegment ?? 0;
+    final coordinator = bookOpenCoordinatorOf(context);
     Navigator.of(context).pop();
-    openBook(
-      context,
-      entry.book,
-      segment,
-      '',
-      explicitIndex: true,
-      selectLine: entry.targetSegment != null,
-      navigateToPositionIfReused: true,
+    coordinator.openTab(
+      coordinator.buildTab(
+        entry.book,
+        segment,
+        '',
+        explicitIndex: true,
+        selectLine: entry.targetSegment != null,
+      ),
+      navigateIfSamePlace: true,
     );
     if (_openRecorded) return;
     _openRecorded = true;

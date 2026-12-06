@@ -97,6 +97,7 @@ class BookOpenCoordinator {
     OpenedTab tab, {
     bool insertAdjacent = false,
     bool navigateToPositionIfReused = false,
+    bool navigateIfSamePlace = false,
     bool matchBookOnly = false,
     bool inSidePane = false,
     bool navigate = true,
@@ -118,6 +119,7 @@ class BookOpenCoordinator {
       tab,
       insertAdjacent: insertAdjacent,
       navigateToPositionIfReused: navigateToPositionIfReused,
+      navigateIfSamePlace: navigateIfSamePlace,
       matchBookOnly: matchBookOnly,
     );
     tabsBloc.add(

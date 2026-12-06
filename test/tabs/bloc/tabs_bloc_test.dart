@@ -1425,6 +1425,107 @@ void main() {
       await _closeBlocAndAllowDeferredDispose(bloc);
     });
 
+    // #6798: פתיחה מאיתור ממחזרת טאב פתוח רק כשהוא עכשיו באותו מקום.
+    group('navigateIfSamePlace (#6798)', () {
+      final toc = [
+        TocEntry(text: 'דף ג.', index: 0, level: 1),
+        TocEntry(text: 'דף כח.', index: 30, level: 1),
+      ];
+      TextBookTab eruvinTab(int index) => TextBookTab(
+        book: _CountingTocBook(title: 'עירובין', categoryId: 1, toc: toc),
+        index: index,
+      );
+
+      Future<TabsBloc> openFromFind(OpenedTab existing, int targetIndex) async {
+        final bloc = _newBloc(_FakeTabsRepository());
+        bloc.add(AddTab(existing));
+        await bloc.stream.firstWhere((s) => s.tabs.length == 1);
+        bloc.add(
+          OpenOrFocusTab(eruvinTab(targetIndex), navigateIfSamePlace: true),
+        );
+        await pumpEventQueue();
+        return bloc;
+      }
+
+      test('טאב פתוח בדף אחר — נפתח טאב חדש, והפתוח לא זז', () async {
+        final existing = eruvinTab(2)..currentTitle.value = 'דף ג.';
+        final bloc = await openFromFind(existing, 35);
+
+        expect(bloc.state.tabs, hasLength(2));
+        expect(bloc.state.currentTabIndex, 1);
+        expect((bloc.state.tabs.last as TextBookTab).index, 35);
+        expect(existing.index, 2);
+        expect(existing.lines.hasPendingTarget, isFalse);
+
+        await _closeBlocAndAllowDeferredDispose(bloc);
+      });
+
+      test('טאב פתוח באותו דף — ממוקד ומנווט לשורה המדויקת', () async {
+        final existing = eruvinTab(31)..currentTitle.value = 'דף כח.';
+        final bloc = await openFromFind(existing, 35);
+
+        expect(bloc.state.tabs, [existing]);
+        expect(existing.index, 35);
+        expect(existing.lines.hasPendingTarget, isTrue);
+
+        await _closeBlocAndAllowDeferredDispose(bloc);
+      });
+
+      test('המקום הנוכחי קובע, לא המקום שבו הטאב נפתח', () async {
+        // נפתח בדף כח והמשתמש גלל ממנו לדף ג.
+        final existing = eruvinTab(35)..currentTitle.value = 'דף ג.';
+        final bloc = await openFromFind(existing, 35);
+
+        expect(bloc.state.tabs, hasLength(2));
+        expect(existing.lines.hasPendingTarget, isFalse);
+
+        await _closeBlocAndAllowDeferredDispose(bloc);
+      });
+
+      // #2587: סעיפי שו"ע אינם בתוכן העניינים — אותו סימן הוא אותו מקום.
+      test('אותו סימן בשו"ע — הטאב גולל לסעיף המבוקש', () async {
+        final bloc = _newBloc(_FakeTabsRepository());
+        final existing = _createTextTab('שולחן ערוך', index: 3, categoryId: 1)
+          ..currentTitle.value = 'סימן א';
+        bloc.add(AddTab(existing));
+        await bloc.stream.firstWhere((s) => s.tabs.length == 1);
+
+        bloc.add(
+          OpenOrFocusTab(
+            _createTextTab('שולחן ערוך', index: 12, categoryId: 1),
+            targetTitle: 'סימן א',
+            navigateIfSamePlace: true,
+          ),
+        );
+        await pumpEventQueue();
+
+        expect(bloc.state.tabs, [existing]);
+        expect(existing.index, 12);
+        expect(existing.lines.hasPendingTarget, isTrue);
+
+        await _closeBlocAndAllowDeferredDispose(bloc);
+      });
+
+      for (final samePlace in [false, true]) {
+        test('חלונית בתצוגה מפוצלת (samePlace=$samePlace)', () async {
+          final pane = eruvinTab(2)
+            ..currentTitle.value = samePlace ? 'דף כח.' : 'דף ג.';
+          final combined = CombinedTab(
+            rightTab: _createTextTab('ספר אחר', categoryId: 2)
+              ..currentTitle.value = 'פרק א',
+            leftTab: pane,
+          );
+          final bloc = await openFromFind(combined, 35);
+
+          expect(bloc.state.tabs, hasLength(samePlace ? 1 : 2));
+          expect(pane.index, samePlace ? 35 : 2);
+          if (samePlace) expect(bloc.state.activePane, same(pane));
+
+          await _closeBlocAndAllowDeferredDispose(bloc);
+        });
+      }
+    });
+
     // #6798: טאב שנפתח מתוצאת חיפוש והמשתמש המשיך ממנו למקום אחר אינו
     // "מציג" עוד את התוצאה — פתיחתה שוב פותחת טאב חדש ואינה מזיזה אותו.
     group('תוצאת חיפוש חוזרת לפי dedupeKey (#6798)', () {

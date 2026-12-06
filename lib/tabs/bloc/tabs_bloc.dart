@@ -716,6 +716,7 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
       final navigate =
           fallback != null ||
           event.navigateToPositionIfReused ||
+          event.navigateIfSamePlace ||
           (incoming is TextBookTab &&
               incoming.searchOrigin == InBookSearchOrigin.globalResult);
       if (navigate) {
@@ -1158,7 +1159,20 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
     bool matchHistorySlot,
   ) async {
     if (_hasMatchingDedupeKey(openTab, targetTab)) {
-      return true;
+      // טאב של אותה תוצאה שהמשתמש המשיך ממנו למקום אחר כבר אינו מציג אותה,
+      // ואין להזיז אותו משם (#6798).
+      if (ignoreLocation ||
+          openTab is! TextBookTab ||
+          targetTab is! TextBookTab ||
+          !_isSameBook(openTab, targetTab)) {
+        return true;
+      }
+      return _titlesMatch(
+        normalizedOpenTitle: await _resolveTabLocationTitle(openTab),
+        normalizedTargetTitle: await _resolveTabLocationTitle(targetTab),
+        openTab: openTab,
+        targetTab: targetTab,
+      );
     }
 
     if (!_isSameBook(openTab, targetTab)) {

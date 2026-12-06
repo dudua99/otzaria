@@ -56,6 +56,10 @@ class OpenOrFocusTab extends TabsEvent {
   /// מנווט את הטאב הממוחזר למיקום הנכנס כשנבחר יעד מפורש בסימניה או קישור.
   final bool navigateToPositionIfReused;
 
+  /// איתור (#6798): טאב פתוח ממוחזר רק כשהוא עכשיו באותו מקום כמו היעד, ואז
+  /// מנווט ליעד המדויק בתוך המקום; אחרת נפתח טאב חדש והפתוח נשאר במקומו.
+  final bool navigateIfSamePlace;
+
   /// מאפשר למקד לפי זהות הספר גם כשאין יעד גלילה ידוע.
   final bool matchBookOnly;
 
@@ -67,6 +71,7 @@ class OpenOrFocusTab extends TabsEvent {
     this.targetTitle,
     this.insertAdjacent = false,
     this.navigateToPositionIfReused = false,
+    this.navigateIfSamePlace = false,
     this.matchBookOnly = false,
     this.matchHistorySlot = false,
     this.inBackground = false,
@@ -78,6 +83,7 @@ class OpenOrFocusTab extends TabsEvent {
     targetTitle,
     insertAdjacent,
     navigateToPositionIfReused,
+    navigateIfSamePlace,
     matchBookOnly,
     matchHistorySlot,
     inBackground,
