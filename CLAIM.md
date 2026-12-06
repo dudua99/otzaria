@@ -1,1 +1,1 @@
-2026-12-06T07:47:01Z QA of 6742s (fix/pdf-close-timeout-6742) per QA.md -> prbody/6742s-qa
+done: prbody/6742s-qa ad91acc3bb4f5e867603ada1a38ca0ff4e3992ce
