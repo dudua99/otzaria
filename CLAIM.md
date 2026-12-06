@@ -1,1 +1,1 @@
-claimed 2026-12-06T13:38:14Z UTC: implement #6760 (Plugin SDK reader:'plugin' / usePlugin) per FIX.md + notes/6760.md
+done: prbody/6760-fix 118d80ab8bfe60e536eb841e9bccb58134f2b607 (2026-12-06T13:58:31Z)
