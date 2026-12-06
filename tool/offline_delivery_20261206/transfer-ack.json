@@ -7,9 +7,9 @@
   "sourceArtifactId": 16008663759,
   "sourceArtifactSize": 8443096434,
   "sourceArtifactSha256": "79231bfcfce96a5c862bb1d77ca2ead425c07ea247f7ce5acc2ad46f5456436a",
-  "sequence": 0,
-  "offset": 0,
+  "sequence": 1,
+  "offset": 480000000,
   "size": 480000000,
-  "windowSha256": "7c8c6f940529cd8545cec9f31ecb3702e2aa6f7fbcc01618e3b41de1c2047309",
-  "windowArtifactId": 16009513107
+  "windowSha256": "c4a2cbff790a8b54cdf6fd0ba41eb41e7ca0b3b7279266514711b19b74634619",
+  "windowArtifactId": 16008934854
 }
