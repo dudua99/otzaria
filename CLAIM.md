@@ -1,1 +1,2 @@
-claimed 2026-12-06T13:36:01Z UTC: fix #6770 (pinch zoom verify/fix) per FIX.md
+claimed fix-6770
+done: prbody/6770-fix 3823dc9af (READY-NO-CODE, fixed on dev by 4211cb3f5)
