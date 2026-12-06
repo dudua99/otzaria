@@ -40,9 +40,12 @@ def settings(path):
 
 
 def identity(cfg):
-    return {key: cfg[key] for key in ('schemaVersion', 'sourceCommit', 'sourceRunId',
+    value = {key: cfg[key] for key in ('schemaVersion', 'sourceCommit', 'sourceRunId',
             'sourceArtifactId', 'sourceArtifactName', 'sourceArtifactSha256',
             'sourceSize', 'transferRunId', 'windowBytes')}
+    if 'allowedPriorTransferRunIds' in cfg:
+        value['allowedPriorTransferRunIds'] = cfg['allowedPriorTransferRunIds']
+    return value
 
 
 def load_state(cfg, create=False):
@@ -60,11 +63,13 @@ def load_state(cfg, create=False):
     require(isinstance(state.get('windows'), list), 'Invalid window journal')
     offset = 0
     seen = set()
+    allowed_runs = {cfg['transferRunId'], *cfg.get('allowedPriorTransferRunIds', [])}
     for sequence, item in enumerate(state['windows']):
         expected_size = min(WINDOW_BYTES, cfg['sourceSize'] - offset)
         require(item['sequence'] == sequence and item['offset'] == offset and item['size'] == expected_size > 0, 'Non-contiguous window journal')
         transfer.sha256(item['windowSha256'])
         require(item.get('fsyncCompleted') is True and item.get('readbackSha256Verified') is True, 'Window lacks durable verification evidence')
+        require(item.get('transferRunId', state['transferRunId']) in allowed_runs, 'Window belongs to an unapproved relay run')
         require(item['windowArtifactId'] not in seen, 'Duplicate temporary artifact ID')
         seen.add(item['windowArtifactId'])
         offset += expected_size
@@ -88,7 +93,7 @@ def hash_range(path, offset, size):
 
 def ack_data(cfg, item):
     return {'schemaVersion': 1, 'status': 'stored-and-verified',
-            'transferRunId': cfg['transferRunId'], 'sourceCommit': cfg['sourceCommit'],
+            'transferRunId': item.get('transferRunId', cfg['transferRunId']), 'sourceCommit': cfg['sourceCommit'],
             'sourceRunId': cfg['sourceRunId'], 'sourceArtifactId': cfg['sourceArtifactId'],
             'sourceArtifactSize': cfg['sourceSize'],
             'sourceArtifactSha256': cfg['sourceArtifactSha256'],
@@ -171,6 +176,7 @@ def receive(cfg, archive, receipt_path, delete_archive=False):
     require(hash_range(partial, offset, size) == window_sha, 'Reconstructed window readback failed')
     require(transfer.file_signature(archive) == signature, 'Temporary artifact changed while reading')
     item = {'sequence': sequence, 'offset': offset, 'size': size, 'windowSha256': window_sha,
+            'transferRunId': cfg['transferRunId'],
             'windowArtifactId': temporary['id'], 'temporaryArtifactName': temporary['name'],
             'temporaryArtifactSize': temporary['size'], 'temporaryArtifactSha256': temporary['sha256'],
             'verifiedAt': transfer.utc_now(), 'fsyncCompleted': True, 'readbackSha256Verified': True}
@@ -185,6 +191,51 @@ def receive(cfg, archive, receipt_path, delete_archive=False):
         removed = True
     return {'alreadyStored': False, 'ack': ack_data(cfg, item), 'storedWindows': len(state['windows']),
             'storedBytes': state['nextOffset'], 'totalBytes': cfg['sourceSize'], 'deletedTemporaryArchive': removed}
+
+
+def resume(cfg, prior_config_path):
+    """Explicitly carry a reverified prefix into a new relay; preserve old files."""
+    prior = settings(prior_config_path)
+    old, output, partial = load_state(prior)
+    for key in ('sourceCommit', 'sourceRunId', 'sourceArtifactId', 'sourceArtifactName',
+                'sourceArtifactSha256', 'sourceSize', 'windowBytes', 'windowMemberPrefix'):
+        require(cfg[key] == prior[key], 'Continuation changed the original artifact')
+    require(cfg['transferRunId'] != prior['transferRunId'] and
+            cfg['allowedPriorTransferRunIds'] == sorted(set(prior.get('allowedPriorTransferRunIds', []) + [prior['transferRunId']])),
+            'Continuation must explicitly allow only the prior verified relay runs')
+    require(cfg['transferRunId'] not in cfg['allowedPriorTransferRunIds'], 'Continuation run is not new')
+    require(Path(cfg['output']).resolve() == output.resolve() and Path(cfg['receipt']).resolve() == Path(prior['receipt']).resolve(), 'Continuation changed reconstruction paths')
+    require(Path(cfg['journal']).resolve() != Path(prior['journal']).resolve() and not Path(cfg['journal']).exists(), 'Preserve the old journal and use a new journal path')
+    require(not output.exists() and 0 < old['nextOffset'] < cfg['sourceSize'], 'Only an unfinished reconstruction can continue')
+    require(cfg['resumeSequence'] == len(old['windows']) and cfg['resumePrefixBytes'] == old['nextOffset'], 'Continuation sequence or prefix length differs')
+    prefix_sha = transfer.sha256(cfg['resumePrefixSha256'])
+    before = transfer.file_signature(partial)
+    require(before['size'] == old['nextOffset'], 'Uncommitted or missing bytes in continuation prefix')
+    whole = hashlib.sha256()
+    with partial.open('rb') as source:
+        for item in old['windows']:
+            window = hashlib.sha256()
+            remaining = item['size']
+            while remaining:
+                block = source.read(min(transfer.BLOCK_SIZE, remaining))
+                require(bool(block), 'Continuation prefix is truncated')
+                whole.update(block)
+                window.update(block)
+                remaining -= len(block)
+            require(window.hexdigest() == item['windowSha256'], 'A previously verified window changed')
+        require(source.read(1) == b'', 'Unexpected continuation trailing bytes')
+    require(whole.hexdigest() == prefix_sha and transfer.file_signature(partial) == before, 'Continuation prefix digest or file identity changed')
+    anchor = {'priorTransferRunId': prior['transferRunId'], 'transferRunId': cfg['transferRunId'],
+              'priorJournal': str(Path(prior['journal']).resolve()),
+              'priorJournalSha256': transfer.file_hashes(Path(prior['journal']))['sha256'],
+              'sequence': cfg['resumeSequence'], 'prefixBytes': old['nextOffset'],
+              'prefixSha256': prefix_sha, 'verifiedAt': transfer.utc_now()}
+    state = {**identity(cfg), 'windows': [{**item, 'transferRunId': item.get('transferRunId', prior['transferRunId'])} for item in old['windows']],
+             'nextOffset': old['nextOffset'], 'updatedAt': transfer.utc_now(),
+             'continuations': [*old.get('continuations', []), anchor]}
+    transfer.atomic_json(Path(cfg['journal']), state)
+    return {'continued': True, 'storedWindows': len(state['windows']), 'storedBytes': state['nextOffset'],
+            'journal': str(Path(cfg['journal']).resolve()), 'anchor': anchor}
 
 
 def finalize(cfg):
@@ -204,7 +255,8 @@ def finalize(cfg):
                'verifiedAt': transfer.utc_now(), 'signature': transfer.file_signature(output),
                'transferMethod': 'verified-ci-window-copy',
                'transport': {'transferRunId': cfg['transferRunId'], 'windowBytes': WINDOW_BYTES,
-                             'windowCount': len(state['windows']), 'windows': state['windows']}}
+                             'windowCount': len(state['windows']), 'windows': state['windows'],
+                             'continuations': state.get('continuations', [])}}
     receipt_path = Path(cfg['receipt'])
     if receipt_path.exists():
         prior = transfer.read_json(receipt_path)
@@ -226,12 +278,16 @@ def main():
     ack = commands.add_parser('ack')
     ack.add_argument('--sequence', type=int, required=True)
     commands.add_parser('finalize')
+    continuation = commands.add_parser('resume')
+    continuation.add_argument('--prior-config', type=Path, required=True)
     args = parser.parse_args()
     cfg = settings(args.config)
     if args.action == 'receive':
         return receive(cfg, args.archive, args.download_receipt, args.delete_window_archive)
     if args.action == 'ack':
         return acknowledgment(cfg, args.sequence)
+    if args.action == 'resume':
+        return resume(cfg, args.prior_config)
     return finalize(cfg)
 
 

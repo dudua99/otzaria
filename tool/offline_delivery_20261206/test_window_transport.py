@@ -45,7 +45,7 @@ class WindowReceiverTests(unittest.TestCase):
                 zipped.writestr('unexpected.txt', b'extra')
         receipt = self.root / f'window-{sequence:03d}-receipt.json'
         transfer.atomic_json(receipt, {'schemaVersion': 1, 'kind': 'github-artifact',
-            'sourceCommit': self.cfg['sourceCommit'], 'runId': 10 if wrong_run else 9,
+            'sourceCommit': self.cfg['sourceCommit'], 'runId': self.cfg['transferRunId'] + 1 if wrong_run else self.cfg['transferRunId'],
             'path': str(archive), 'artifact': {'id': 100 + sequence, 'name': name,
             'size': archive.stat().st_size, 'sha256': hashlib.sha256(archive.read_bytes()).hexdigest()}})
         return archive, receipt
@@ -121,6 +121,50 @@ class WindowReceiverTests(unittest.TestCase):
             receiver.finalize(self.cfg)
         self.assertFalse(Path(self.cfg['receipt']).exists())
         self.assertFalse(Path(self.cfg['output']).exists())
+
+    def continuation_config(self):
+        return {**self.cfg, 'transferRunId': 12, 'allowedPriorTransferRunIds': [9],
+                'journal': str(self.root / 'continued-journal.json'),
+                'resumeSequence': 2, 'resumePrefixBytes': 64,
+                'resumePrefixSha256': hashlib.sha256(self.original[:64]).hexdigest()}
+
+    def test_continuation_preserves_old_run_and_reuses_prefix(self):
+        for index in range(2):
+            receiver.receive(self.cfg, *self.make_window(index))
+        # Existing production receipts were written before per-window run IDs.
+        legacy = transfer.read_json(Path(self.cfg['journal']))
+        for item in legacy['windows']:
+            item.pop('transferRunId')
+        transfer.atomic_json(Path(self.cfg['journal']), legacy)
+        old_journal = Path(self.cfg['journal']).read_bytes()
+        new_cfg = self.continuation_config()
+        result = receiver.resume(new_cfg, self.config_path)
+        self.assertEqual(result['storedWindows'], 2)
+        self.assertEqual(receiver.acknowledgment(new_cfg, 1)['transferRunId'], 9)
+        self.cfg = new_cfg
+        for index in range(2, 4):
+            result = receiver.receive(self.cfg, *self.make_window(index))
+            self.assertEqual(result['ack']['transferRunId'], 12)
+        receiver.finalize(self.cfg)
+        self.assertEqual((self.root / 'journal.json').read_bytes(), old_journal)
+        proof = transfer.read_json(Path(self.cfg['receipt']))['transport']
+        self.assertEqual([item['transferRunId'] for item in proof['windows']], [9, 9, 12, 12])
+        self.assertEqual(proof['continuations'][0]['prefixBytes'], 64)
+        self.assertEqual(Path(self.cfg['output']).read_bytes(), self.original)
+
+    def test_continuation_rejects_bad_prefix_or_unapproved_run(self):
+        for index in range(2):
+            receiver.receive(self.cfg, *self.make_window(index))
+        bad = {**self.continuation_config(), 'resumePrefixSha256': 'f' * 64}
+        with self.assertRaisesRegex(ValueError, 'prefix digest'):
+            receiver.resume(bad, self.config_path)
+        self.assertFalse(Path(bad['journal']).exists())
+        bad = {**self.continuation_config(), 'allowedPriorTransferRunIds': [9, 11]}
+        with self.assertRaisesRegex(ValueError, 'explicitly allow only'):
+            receiver.resume(bad, self.config_path)
+        bad = {**self.continuation_config(), 'sourceArtifactSha256': 'f' * 64}
+        with self.assertRaisesRegex(ValueError, 'original artifact'):
+            receiver.resume(bad, self.config_path)
 
 
 if __name__ == '__main__':
