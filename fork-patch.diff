@@ -1,0 +1,12 @@
+diff --git a/flutter_inappwebview_windows/lib/src/in_app_webview/custom_platform_view.dart b/flutter_inappwebview_windows/lib/src/in_app_webview/custom_platform_view.dart
+index a78f45ecb..0ca3106c4 100644
+--- a/flutter_inappwebview_windows/lib/src/in_app_webview/custom_platform_view.dart
++++ b/flutter_inappwebview_windows/lib/src/in_app_webview/custom_platform_view.dart
+@@ -1266,6 +1266,7 @@ class _CustomPlatformViewState extends State<CustomPlatformView>
+           WidgetsBinding.instance.hitTestInView(result, position, viewId);
+           for (final entry in result.path) {
+             if (identical(entry.target, box)) return null;
++            if (entry.target is! RenderObject) continue;
+             final ancestors = <RenderObject>{};
+             RenderObject? ancestor = entry.target is RenderObject
+                 ? entry.target as RenderObject
