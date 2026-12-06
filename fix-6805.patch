@@ -1,0 +1,139 @@
+From a779f70014d9ded7ee1dac9358d104e4c9672507 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Sun, 6 Dec 2026 22:07:10 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=91=D7=99=D7=AA=20=D7=99=D7=95=D7=A1=D7=A3:?=
+ =?UTF-8?q?=20=D7=94=D7=A1=D7=A8=D7=AA=20'%'=20=D7=AA=D7=95=D7=A2=D7=94=20?=
+ =?UTF-8?q?=D7=9C=D7=A4=D7=A0=D7=99=20=D7=90=D7=95=D7=AA=D7=99=D7=95=D7=AA?=
+ =?UTF-8?q?=20=D7=94=D7=A1=D7=99=D7=9E=D7=95=D7=9F=20(Otzaria/otzaria#6805?=
+ =?UTF-8?q?)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+In Sefaria's Beit Yosef (Vilna 1923 digitization, Choshen Mishpat and Even
+HaEzer) 261 printed marker letters carry a stray '%' right after their
+opening bracket: "[%א]", "(%כא וכן כתב רי"ו)", once "[(%מד"ה ...". It is a
+digitizer's flag, not text, and the reader showed it as is.
+
+SefariaStrayPercentMarkers drops only that '%' (after '[' or '(', before a
+Hebrew letter) in Beit Yosef. It runs on the stored line after the line key
+is taken, next to SefariaTurSeifMarkers, so line ids do not move.
+---
+ .../sefariasqlite/SefariaBookPayloadReader.kt |  7 ++-
+ .../SefariaStrayPercentMarkers.kt             | 23 ++++++++
+ .../SefariaStrayPercentMarkersTest.kt         | 55 +++++++++++++++++++
+ 3 files changed, 83 insertions(+), 2 deletions(-)
+ create mode 100644 generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkers.kt
+ create mode 100644 generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkersTest.kt
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index 790d63a..c8a7c7e 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -1172,8 +1172,11 @@ internal class SefariaBookPayloadReader(
+                     }
+                     // Only the main text: editions are joined to it by ref and keep their own wording.
+                     val stored = if (lineKeyHashOverrides != null) {
+-                        SefariaTurSeifMarkers.apply(
+-                            bookHeTitle, trimTrailingSeparators(heRefPrefix), unmarked, recordStats = !labels.repeatedWalk,
++                        SefariaStrayPercentMarkers.apply(
++                            bookEnTitle,
++                            SefariaTurSeifMarkers.apply(
++                                bookHeTitle, trimTrailingSeparators(heRefPrefix), unmarked, recordStats = !labels.repeatedWalk,
++                            ),
+                         )
+                     } else {
+                         unmarked
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkers.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkers.kt
+new file mode 100644
+index 0000000..b5945e4
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkers.kt
+@@ -0,0 +1,23 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++/**
++ * Sefaria's Beit Yosef (the Vilna 1923 digitization of Choshen Mishpat and Even HaEzer) types a
++ * stray '%' right after the opening bracket of a printed marker: "[%א]", "(%כא וכן כתב רי"ו)",
++ * and once "[(%מד"ה נמצא עד תיבת פסול ...]". It is a digitizer's flag, not part of the text, and
++ * the reader showed it as is (Otzaria/otzaria#6805). Only the '%' goes; brackets and letters stay.
++ *
++ * Applied to the stored line after its key is taken, like [SefariaTurSeifMarkers], so the line
++ * ids stay where they were.
++ */
++internal object SefariaStrayPercentMarkers {
++
++    private val BOOKS = setOf("Beit Yosef")
++
++    private val STRAY_PERCENT = Regex("""(?<=[\[(])%(?=[א-ת])""")
++
++    /** Returns [line] of [bookEnTitle] without its stray marker '%', or [line] unchanged. */
++    fun apply(bookEnTitle: String, line: String): String {
++        if (bookEnTitle !in BOOKS || '%' !in line) return line
++        return STRAY_PERCENT.replace(line, "")
++    }
++}
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkersTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkersTest.kt
+new file mode 100644
+index 0000000..0eff363
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkersTest.kt
+@@ -0,0 +1,55 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertSame
++
++// Otzaria/otzaria#6805: Beit Yosef's printed markers carry a stray '%' in Sefaria's text.
++class SefariaStrayPercentMarkersTest {
++
++    private fun clean(line: String) = SefariaStrayPercentMarkers.apply("Beit Yosef", line)
++
++    @Test
++    fun `drops the percent of a bracketed marker letter`() {
++        assertEquals(
++            "וכן משמע בירושלמי ע\"כ [א] ודע דאיתא תו במתניתין",
++            clean("וכן משמע בירושלמי ע\"כ [%א] ודע דאיתא תו במתניתין"),
++        )
++        assertEquals("הר\"ן בתשובה סימן ס\"פ: [ג] שפחה", clean("הר\"ן בתשובה סימן ס\"פ: [%ג] שפחה"))
++        assertEquals("ע\"כ: [יב] ומ\"ש", clean("ע\"כ: [%יב] ומ\"ש"))
++    }
++
++    @Test
++    fun `drops the percent of a parenthesized marker and keeps its words`() {
++        assertEquals("עד כאן לשונו: (כא וכן כתב רי\"ו). וכתב", clean("עד כאן לשונו: (%כא וכן כתב רי\"ו). וכתב"))
++        assertEquals("נאמן (יט ): ובתשובה", clean("נאמן (%יט ): ובתשובה"))
++    }
++
++    @Test
++    fun `keeps the parenthesis that opens the displaced passage in Even HaEzer 120`() {
++        // The '(' closes after "ואמרי לה פסול)" further on; only the '%' is noise.
++        assertEquals(
++            "נקט לה: [(מד\"ה נמצא עד תיבת פסול שייך לקמן בסמוך] נמצא",
++            clean("נקט לה: [(%מד\"ה נמצא עד תיבת פסול שייך לקמן בסמוך] נמצא"),
++        )
++    }
++
++    @Test
++    fun `keeps every marker in a line and the commentator tags around them`() {
++        val itag = """<i data-commentator="Hagahot" data-order="1"></i>"""
++        assertEquals(
++            "בתשובה (כד וכן כתב רי\"ו): $itag [ב]$itag דבר",
++            clean("בתשובה (%כד וכן כתב רי\"ו): $itag [%ב]$itag דבר"),
++        )
++    }
++
++    @Test
++    fun `leaves other percent signs and other books alone`() {
++        val other = "(%%% יח) [%] 50% (%) [% א]"
++        assertSame(other, clean(other))
++        val elsewhere = "פסקי הרא\"ש (%יהודה)"
++        assertSame(elsewhere, SefariaStrayPercentMarkers.apply("Tur", elsewhere))
++        val plain = "[א] ודע"
++        assertSame(plain, clean(plain))
++    }
++}
+-- 
+2.43.0
+
