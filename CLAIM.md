@@ -1,1 +1,1 @@
-claimed 2026-12-06T13:23:02Z UTC: fix #6751 (search results pane scrollbar under resize handle) per FIX.md
+done: prbody/6751-fix aa9c627fe77e8f921e9f43d2861f6ded85fb9d79 (NOT READY — maintainer decision on handle hit area)
