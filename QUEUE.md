@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+6806 bug   (7.12: HIGH PRIORITY, owner-reported — PDF flicker on startup/restore still exists after #6576 (+ small single flicker opening text books). MEASURE first (real Linux build, frame capture, numbers), regression across tags, history of #1026/#4175/#6568/#6576 and why each fix did not hold, failing test, ROOT fix (pdfrx fork patch allowed as fork.patch, no push), before/after numbers; notes/6806.md)
 5133r bug   (re-queued 1.12 with REAL admin-report findings; notes/5133r.md + notes/5133r-report.md)
 4508r feature   (diagnostics: failure lines only reach debugPrint (no-op in release); notes/4508r.md)
 2366 bug   (auto 1.12 sweep; text+comments: notes/2366-input.md)
