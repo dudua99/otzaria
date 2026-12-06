@@ -1,0 +1,413 @@
+name: Windows EXE — official source 101532a
+'on':
+  push:
+    branches:
+    - build/windows-offline-20261206-101532a
+    paths:
+    - .github/workflows/windows-offline-20261206.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: windows-exe-20261206-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OTZARIA_SOURCE_SHA: 101532a5af1093b7d8cae314f4a06a9fdf822d69
+  SIGN_WINDOWS: 'false'
+jobs:
+  build_windows:
+    runs-on: windows-2025
+    timeout-minutes: 180
+    env:
+      VC_REDIST_URL: https://download.visualstudio.microsoft.com/download/pr/ebdab8e5-1d7b-4d9f-a11b-cbb1720c3b12/843068991DAAA1F73AD9F6239BCE4D0F6A07A51F18C37EA2A867E9BECA71295C/VC_redist.x64.exe
+      VC_REDIST_SHA256: 843068991DAAA1F73AD9F6239BCE4D0F6A07A51F18C37EA2A867E9BECA71295C
+      VC_REDIST_MIN_VERSION: 14.51.36247.0
+      SIGN_WINDOWS: 'false'
+    steps:
+    - name: Block cloud metadata access for build tools
+      shell: pwsh
+      run: |
+        New-NetFirewallRule -DisplayName 'Otzaria build block metadata' -Direction Outbound -Action Block -RemoteAddress 169.254.169.254 -Profile Any -ErrorAction Stop | Out-Null
+    - name: Check out the pinned upstream source
+      uses: actions/checkout@v7.0.1
+      with:
+        repository: Otzaria/otzaria
+        ref: 101532a5af1093b7d8cae314f4a06a9fdf822d69
+        persist-credentials: false
+    - name: Verify source identity
+      shell: pwsh
+      run: |
+        if ((git rev-parse HEAD).Trim() -ne "101532a5af1093b7d8cae314f4a06a9fdf822d69") { throw "Unexpected source commit" }
+    - name: Set up Flutter
+      uses: ./.github/actions/setup-flutter
+      with:
+        flutter-version: 3.50.1
+        cache: false
+        cache-suffix: patched-engine
+    - name: Verify permanent Flutter Windows engine
+      uses: ./.github/actions/patched-flutter-engine
+      with:
+        arch: x64
+    - name: Fetch biographies data
+      uses: ./.github/actions/fetch-biographies
+    - name: Prepare Flutter dependencies for Windows release
+      shell: pwsh
+      run: |
+        # תלות git על מונורפו נכשלת ב-checkout ("Filename too long") ומשאירה
+        # עץ חלקי, ואז הקומפילציה נופלת על קובץ חסר במקום על ה-clone.
+        git config --global core.longpaths true
+        flutter pub get --enforce-lockfile
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        # Generate the settings .g.dart files: search index + translation catalog.
+        dart run tool/generate_search_index.dart
+        dart run tool/generate_settings_l10n.dart
+    - name: Analyze the unchanged pinned source
+      shell: pwsh
+      run: |
+        flutter analyze
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    - name: Bundle latest VC++ Redistributable runtime DLLs (app-local)
+      shell: pwsh
+      run: |
+        # מטרה: לארוז את ה-DLLs של MSVC runtime (MSVCP140 וחבריו) ליד
+        # otzaria.exe כך שיינטענו ע"י סדר חיפוש ה-DLL של ויינדוס במקום
+        # הגרסה שמותקנת ב-System32 אצל המשתמש. רקע: גרסה ספציפית של
+        # MSVCP140.dll (14.36.32532.0 שהגיעה עם VS 2022 17.6, יוני 2023)
+        # מכילה NULL-deref ב-+0x12f58 שמקריס כל std::string concat
+        # בקוד החם של flutter_inappwebview, ובלי שדרוג מבחוץ הוא נשאר
+        # תקוע במכונת המשתמש. בנדול app-local פותר את זה לכל מסלולי
+        # ההפצה (regular installer, full installer, ו-portable ZIP) —
+        # אף אחד מהם כבר לא מריץ vc_redist.x64.exe בהתקנה
+        # (גם FULL הוסר אחרי שהוכח שה-bundling app-local מספיק).
+        #
+        # הגרסה מקובעת ב-env (VC_REDIST_URL + VC_REDIST_SHA256 + VC_REDIST_MIN_VERSION)
+        # ולא מוורדת מ-aka.ms הזז, כך שאותו vc_redist.x64.exe יורד בכל
+        # בנייה. אחרי ההורדה מתבצע אימות SHA-256. מתקינים אותו על ה-runner
+        # (שהוא VM זמני) ואז מעתיקים את ה-DLLs מ-System32 ל-installer\vcredist\x64.
+        # ה-install(DIRECTORY) ב-CMakeLists קולט אותם משם וממקם ליד otzaria.exe
+        # בתיקיית Release; כל מסלולי ההפצה אחר כך מורידים מאותה Release\*.
+        #
+        # windows-2022 מגיעה עם VC Redist חדש מכל redist ציבורי, אז /install
+        # מחזיר 1638 (no-op) ו-System32 נשארת עם גרסת הראנר. לכן לא דורשים
+        # שוויון אלא רף תחתון: System32 >= VC_REDIST_MIN_VERSION. ה-DLLs
+        # שמועתקים הם של הראנר (>= הרף), וזה בטוח.
+        $ErrorActionPreference = 'Stop'
+        if (-not (Test-Path "installer\vc_redist.x64.exe")) {
+          Write-Host "Downloading pinned vc_redist.x64.exe ($env:VC_REDIST_URL)..."
+          Invoke-WebRequest -Uri $env:VC_REDIST_URL -OutFile "installer\vc_redist.x64.exe"
+        } else {
+          Write-Host "vc_redist.x64.exe already present, reusing"
+        }
+        $actualHash = (Get-FileHash "installer\vc_redist.x64.exe" -Algorithm SHA256).Hash
+        if ($actualHash -ne $env:VC_REDIST_SHA256) {
+          throw "vc_redist.x64.exe SHA-256 mismatch — expected $env:VC_REDIST_SHA256 but got $actualHash"
+        }
+        Write-Host "vc_redist.x64.exe SHA-256 verified: $actualHash"
+        Write-Host "Installing vc_redist.x64.exe on the runner..."
+        $proc = Start-Process -FilePath "installer\vc_redist.x64.exe" `
+          -ArgumentList '/install','/quiet','/norestart' -Wait -PassThru
+        # exit codes: 0=success, 1638=newer-version-already-installed, 3010=ok-needs-reboot
+        if ($proc.ExitCode -notin @(0, 1638, 3010)) {
+          throw "vc_redist.x64.exe install failed with exit code $($proc.ExitCode)"
+        }
+        Write-Host "vc_redist exit code: $($proc.ExitCode)"
+        # רף תחתון: ודא ש-System32 לא ישן מ-VC_REDIST_MIN_VERSION. אם זה
+        # נכשל — או שה-/install נכשל בשקט, או שה-runner image ישן באופן
+        # בלתי צפוי — ואז עוצרים במקום לשלוח DLLs מתחת לרף.
+        $msvcpPath = Join-Path $env:SystemRoot 'System32\msvcp140.dll'
+        if (-not (Test-Path $msvcpPath)) {
+          throw "msvcp140.dll missing from $msvcpPath after vc_redist install — something is wrong with the runner image"
+        }
+        $actualMsvcpVersion = (Get-Item $msvcpPath).VersionInfo.FileVersionRaw
+        if ($actualMsvcpVersion -lt [version]$env:VC_REDIST_MIN_VERSION) {
+          $msg = @(
+            'VC++ runtime on runner is OLDER than the pinned minimum.',
+            "  System32\msvcp140.dll:          $actualMsvcpVersion",
+            "  required VC_REDIST_MIN_VERSION:  $env:VC_REDIST_MIN_VERSION",
+            '',
+            'The pinned vc_redist.x64.exe should have raised System32 to at least',
+            'this version. If this fires, the download/install step likely failed,',
+            'or the runner image is unexpectedly old.',
+            '',
+            'To raise the floor: resolve aka.ms/vc14/vc_redist.x64.exe, then update',
+            'VC_REDIST_URL / VC_REDIST_SHA256 / VC_REDIST_MIN_VERSION together.'
+          ) -join "`n"
+          throw $msg
+        }
+        Write-Host "System32 msvcp140.dll ($actualMsvcpVersion) meets minimum $env:VC_REDIST_MIN_VERSION"
+        $destDir = "installer\vcredist\x64"
+        New-Item -ItemType Directory -Path $destDir -Force | Out-Null
+        $dlls = @(
+          'msvcp140.dll', 'msvcp140_1.dll', 'msvcp140_2.dll',
+          'msvcp140_atomic_wait.dll', 'msvcp140_codecvt_ids.dll',
+          'vcruntime140.dll', 'vcruntime140_1.dll', 'vcruntime140_threads.dll',
+          'concrt140.dll', 'vccorlib140.dll'
+        )
+        foreach ($d in $dlls) {
+          $src = Join-Path $env:SystemRoot "System32\$d"
+          if (Test-Path $src) {
+            Copy-Item -Path $src -Destination (Join-Path $destDir $d) -Force
+            $ver = (Get-Item $src).VersionInfo.FileVersion
+            Write-Host "  copied $d (v$ver)"
+          } else {
+            Write-Host "::warning::$d not found in System32 — skipping"
+          }
+        }
+        Write-Host "VC++ runtime DLLs staged in $destDir"
+    - name: Build Flutter Windows app
+      shell: pwsh
+      env:
+        UseMultiToolTask: 'true'
+        EnforceProcessCountAcrossBuilds: 'true'
+        CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      run: |
+        # קובץ הסמלים מפענח את פריימי ה-Dart (app.so+0x…) בדוחות התקיעה.
+        New-Item -ItemType Directory -Force -Path build\dart-symbols | Out-Null
+        $symbols = Join-Path $PWD 'build\dart-symbols\otzaria-dart-symbols-windows-x64.debug'
+        flutter build windows --release --verbose "--dart-define=OTZARIA_BUILD_COMMIT=$(git rev-parse --short=12 HEAD)" "--extra-gen-snapshot-options=--save-debugging-info=$symbols"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        $bundledSha = (Get-FileHash -Algorithm SHA256 -LiteralPath 'build\windows\x64\runner\Release\flutter_windows.dll').Hash.ToLowerInvariant()
+        if ($bundledSha -ne $env:PATCHED_FLUTTER_DLL_SHA256) {
+          throw "Bundled flutter_windows.dll ($bundledSha) is not the patched engine ($env:PATCHED_FLUTTER_DLL_SHA256)"
+        }
+    - name: Verify permanent SDK and complete Windows x64 bundle
+      shell: pwsh
+      run: |
+        python tool/ci/validate_otzaria_windows_release.py --arch x64 --project-root . --evidence "$env:RUNNER_TEMP/otzaria-release-verification-x64"
+        if ($LASTEXITCODE -ne 0) { throw 'Permanent Windows release verification failed.' }
+    - name: Build differential updater helper (x64)
+      continue-on-error: true
+      shell: pwsh
+      run: |
+        dart compile exe tool/updater/otzaria_updater.dart `
+          -o "build\windows\x64\runner\Release\otzaria_updater.exe"
+        if ($LASTEXITCODE -ne 0) { throw "updater helper build failed" }
+    - name: Stamp installed release (x64)
+      continue-on-error: true
+      shell: pwsh
+      run: |
+        $version = (Select-String -Path pubspec.yaml -Pattern '^version:').Line.Split(' ')[1].Split('+')[0]
+        $tag = & ./tool/version/release_tag.ps1 $version $env:GITHUB_REF $env:GITHUB_RUN_NUMBER
+        dart run tool/release/generate_app_file_manifest.dart --stamp `
+          --tag "$tag" --version "$version" `
+          --dir "build\windows\x64\runner\Release" --architecture x64
+        if ($LASTEXITCODE -ne 0) { throw "release stamp failed" }
+    - name: Restore verified extraction utilities from the previous build
+      uses: actions/download-artifact@v8.0.2
+      with:
+        name: otzaria-windows-installer-tools
+        path: installer-tools
+        run-id: 47156283636
+        repository: dudua99/otzaria
+        github-token: ${{ github.token }}
+    - name: Verify pinned extraction utility hashes
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $tool = Get-Item -LiteralPath 'installer-tools\7za.exe'
+        if ($tool.Length -ne 855040 -or (Get-FileHash -LiteralPath $tool.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne '5f891b035cc23fa7923c135cf22b6d97464c61858a96a374b9ce365ed2ffb566') { throw 'Installer tool integrity mismatch: 7za.exe' }
+        Copy-Item -LiteralPath $tool.FullName -Destination 'installer\7za.exe' -Force
+        $tool = Get-Item -LiteralPath 'installer-tools\zstd.exe'
+        if ($tool.Length -ne 1548299 -or (Get-FileHash -LiteralPath $tool.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne '9bcb7c177aeac2cac5855683281af2dad59485bb45a43bea1e7716684ae2b408') { throw 'Installer tool integrity mismatch: zstd.exe' }
+        Copy-Item -LiteralPath $tool.FullName -Destination 'installer\zstd.exe' -Force
+    - name: Stage zstd for small updates (x64)
+      continue-on-error: true
+      shell: pwsh
+      run: |
+        Copy-Item installer\zstd.exe build\windows\x64\runner\Release\zstd.exe -Force
+        Write-Host "zstd.exe staged for differential updates"
+    - name: Zip Windows build
+      shell: pwsh
+      run: |
+        Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath otzaria-windows.zip
+        # portable.marker הופך את ה-ZIP לנייד באמת: כל הנתונים נשמרים
+        # בתיקיית otzaria_data ליד ה-EXE (ראה lib/core/app_paths.dart →
+        # isPortable). ה-marker מתווסף ל-ZIP בלבד ולא לתיקיית Release —
+        # המתקינים (regular/full) נבנים מאותה תיקייה בהמשך ואסור
+        # שההתקנות הרגילות יהפכו לניידות.
+        $marker = Join-Path $env:RUNNER_TEMP 'portable.marker'
+        New-Item -ItemType File -Path $marker -Force | Out-Null
+        Compress-Archive -Path $marker -Update -DestinationPath otzaria-windows.zip
+    - name: Upload Windows installer tools
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: otzaria-windows-installer-tools
+        path: installer-tools/*
+        retention-days: 14
+        compression-level: 0
+        if-no-files-found: error
+    - name: Upload Windows ZIP
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: otzaria-windows-zip
+        path: otzaria-windows.zip
+        retention-days: 14
+        compression-level: 0
+        if-no-files-found: error
+    - name: Package native symbols (x64)
+      continue-on-error: true
+      shell: pwsh
+      run: |
+        $pdbs = @(Get-ChildItem -LiteralPath 'build\windows\x64\pdb\Release' -Filter '*.pdb' -File)
+        if ($pdbs.Count -eq 0) { throw 'No native PDBs were produced' }
+        Compress-Archive -Path $pdbs.FullName -DestinationPath 'build\dart-symbols\otzaria-native-symbols-x64.zip'
+    - name: Generate application file manifest (x64)
+      id: app_file_manifest
+      continue-on-error: true
+      shell: pwsh
+      run: |
+        $version = (Select-String -Path pubspec.yaml -Pattern '^version:').Line.Split(' ')[1].Split('+')[0]
+        $tag = & ./tool/version/release_tag.ps1 $version $env:GITHUB_REF $env:GITHUB_RUN_NUMBER
+        dart run tool/release/generate_app_file_manifest.dart `
+          --tag "$tag" --version "$version" `
+          --dir "build\windows\x64\runner\Release" --architecture x64
+        if ($LASTEXITCODE -ne 0) { throw "app file manifest failed" }
+    - name: Preserve source SDK and symbols evidence
+      if: always()
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: Otzaria-Windows-x64-101532a-Build-Evidence
+        path: |-
+          ${{ runner.temp }}/otzaria-release-verification-x64
+          build/dart-symbols/*
+          otzaria-app-files-windows-x64.json
+        retention-days: 30
+        if-no-files-found: warn
+        compression-level: 0
+  build_windows_installer:
+    if: '!cancelled() && needs.build_windows.result == ''success'''
+    needs:
+    - build_windows
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+    - name: Block cloud metadata access for build tools
+      shell: pwsh
+      run: |
+        New-NetFirewallRule -DisplayName 'Otzaria build block metadata' -Direction Outbound -Action Block -RemoteAddress 169.254.169.254 -Profile Any -ErrorAction Stop | Out-Null
+    - name: Check out the pinned upstream source
+      uses: actions/checkout@v7.0.1
+      with:
+        repository: Otzaria/otzaria
+        ref: 101532a5af1093b7d8cae314f4a06a9fdf822d69
+        persist-credentials: false
+    - name: Download Windows app bundle
+      uses: actions/download-artifact@v8.0.2
+      with:
+        name: otzaria-windows-zip
+        path: installer-inputs/windows
+    - name: Install Inno Setup
+      shell: pwsh
+      run: |
+        .\installer\install_inno_setup.ps1
+        $iscc = Get-ChildItem "C:\Program Files*\Inno Setup 6\ISCC.exe" -Recurse |
+          Select-Object -First 1 -ExpandProperty FullName
+        if (-not $iscc) { throw 'ISCC.exe not found after installation' }
+        "ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Append
+    - name: Prepare regular installer inputs
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $zip = Get-ChildItem -LiteralPath 'installer-inputs\windows' -Filter '*.zip' | Select-Object -First 1
+        if (-not $zip) { throw 'Windows x64 app bundle is missing' }
+        $releaseDir = 'build\windows\x64\runner\Release'
+        New-Item -ItemType Directory -Path $releaseDir -Force | Out-Null
+        Expand-Archive -LiteralPath $zip.FullName -DestinationPath $releaseDir -Force
+        Remove-Item -LiteralPath "$releaseDir\portable.marker" -Force -ErrorAction SilentlyContinue
+    - name: Download bundled plugins for installer (regular)
+      shell: pwsh
+      run: .\installer\download_bundled_plugins.ps1 -Platform windows
+    - name: Build regular installer
+      shell: pwsh
+      run: |
+        # העיצוב של שכבת התצוגה (installer/assistant_art.pin.json). כאן כישלון קטלני: המתקין אינו נבנה בלעדיו.
+        & ./tool/release/fetch_assistant_art.ps1
+        & "$env:ISCC" @(& ./tool/signing/windows/inno_args.ps1 -Required:($env:SIGN_WINDOWS -eq 'true')) installer\otzaria.iss
+        if ($LASTEXITCODE -ne 0) {
+          throw 'Regular installer build failed'
+        }
+    - name: Materialize verified installer QA scripts
+      shell: python
+      run: |
+        import base64, gzip, hashlib, json
+        from pathlib import Path
+        raw = gzip.decompress(base64.b64decode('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'))
+        assert hashlib.sha256(raw).hexdigest() == '2b8124fcd00759bfd2b5c2d96c1c8c64d1fecf2dceacb51da3eb01b0108faa6f'
+        root = Path('installer-qa')
+        root.mkdir(exist_ok=True)
+        for name, content in json.loads(raw).items():
+            (root / name).write_text(content, encoding='utf-8-sig' if name.endswith('.ps1') else 'utf-8')
+    - name: Install regular EXE and verify native DLL and startup
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $installers = @(Get-ChildItem -Path 'installer/otzaria-*-windows.exe' -File)
+        if ($installers.Count -ne 1) { throw "Expected one regular installer, got $($installers.Count)" }
+        New-Item -ItemType Directory -Path 'qa-package/app' -Force | Out-Null
+        Copy-Item -LiteralPath $installers[0].FullName -Destination 'qa-package/app/regular-setup.exe'
+        & ./installer-qa/validate_distribution.ps1 -PackageDirectory 'qa-package' -AssetManifest 'installer-qa/source.json' -ReportDirectory 'installer-qa/reports'
+        if ($LASTEXITCODE -ne 0) { throw 'Installed regular application QA failed.' }
+    - name: Name and hash the verified Windows EXE
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        New-Item -ItemType Directory -Path 'windows-delivery' -Force | Out-Null
+        $filename = 'Otzaria-Windows-x64-101532a-Setup.exe'
+        $destination = Join-Path 'windows-delivery' $filename
+        Copy-Item -LiteralPath 'qa-package/app/regular-setup.exe' -Destination $destination
+        $hash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash.ToLowerInvariant()
+        $size = (Get-Item -LiteralPath $destination).Length
+        $sourceInfo = Get-Content 'installer-qa/reports/regular-app-info.json' -Raw | ConvertFrom-Json
+        $provenance = [ordered]@{
+          sourceRepository = 'Otzaria/otzaria'
+          sourceBranch = 'dev'
+          sourceCommit = '101532a5af1093b7d8cae314f4a06a9fdf822d69'
+          sourceFrozenAtUtc = '2026-12-06T19:56:56Z'
+          sourceCommitTimestamp = '2026-12-06T19:55:44Z'
+          workflowRepository = $env:GITHUB_REPOSITORY
+          workflowCommit = $env:GITHUB_SHA
+          workflowRunId = $env:GITHUB_RUN_ID
+          fileName = $filename
+          fileSize = $size
+          sha256 = $hash
+          installedVersion = $sourceInfo.app.fullVersion
+          installedCommit = $sourceInfo.app.buildCommit
+          installationTested = $true
+          startupAliveSeconds = 20
+          interactiveSearchTested = $false
+          signing = 'unsigned-private-build'
+        }
+        $provenance | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath 'windows-delivery/Build-Provenance.json' -Encoding utf8
+        "$hash  $filename" | Set-Content -LiteralPath 'windows-delivery/SHA256SUMS.txt' -Encoding utf8
+        @"
+        # Windows installer ready
+
+        Download the **Otzaria-Windows-x64-101532a-Installer-EXE** artifact below and extract **$filename**.
+
+        Official app source: 101532a5af1093b7d8cae314f4a06a9fdf822d69.
+
+        SHA256: $hash
+
+        Bytes: $size
+
+        The installer was installed into an isolated portable target; source identity, native DLL loading, and 20-second startup checks passed.
+        "@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+    - name: Preserve installer verification reports
+      if: always()
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: Otzaria-Windows-x64-101532a-Installer-QA
+        path: |-
+          installer-qa/reports
+          windows-delivery/Build-Provenance.json
+          windows-delivery/SHA256SUMS.txt
+        retention-days: 30
+        if-no-files-found: warn
+    - name: Upload Windows EXE ready to download
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: Otzaria-Windows-x64-101532a-Installer-EXE
+        path: windows-delivery/*.exe
+        retention-days: 30
+        compression-level: 0
+        if-no-files-found: error
