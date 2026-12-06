@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "status": "stored-and-verified",
+  "transferRunId": 47701798505,
+  "sourceCommit": "101532a5af1093b7d8cae314f4a06a9fdf822d69",
+  "sourceRunId": 47699207540,
+  "sourceArtifactId": 16008663759,
+  "sourceArtifactSize": 8443096434,
+  "sourceArtifactSha256": "79231bfcfce96a5c862bb1d77ca2ead425c07ea247f7ce5acc2ad46f5456436a",
+  "sequence": 0,
+  "offset": 0,
+  "size": 480000000,
+  "windowSha256": "7c8c6f940529cd8545cec9f31ecb3702e2aa6f7fbcc01618e3b41de1c2047309",
+  "windowArtifactId": 16009513107
+}
