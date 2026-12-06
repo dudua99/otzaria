@@ -1,1 +1,1 @@
-claimed 2026-12-06T14:37:18Z UTC: fix #6779 (commentators tab wheel scroll in side margins) per FIX.md
+done: prbody/6779-fix 4741ebb8bdfe17bf2e4628d7c37d0fc63f20c323 (work branch fix/commentators-tab-margin-wheel-6779 @ 92687fecab9707db7ff421f08e8e0b797b195b18) 2026-12-06T15:13:18Z
