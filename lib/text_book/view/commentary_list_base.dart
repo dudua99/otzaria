@@ -2356,15 +2356,18 @@ class CommentaryListBaseState extends State<CommentaryListBase>
                                         );
                                   return KeyedSubtree(
                                     key: _flatItemKey(item),
-                                    child: item.showDivider
-                                        ? Column(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              child,
-                                              const Divider(height: 1),
-                                            ],
-                                          )
-                                        : child,
+                                    child: constrainToContentWidth(
+                                      item.showDivider
+                                          ? Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                child,
+                                                const Divider(height: 1),
+                                              ],
+                                            )
+                                          : child,
+                                      widget.contentMaxWidth,
+                                    ),
                                   );
                                 },
                               );
@@ -2412,10 +2415,7 @@ class CommentaryListBaseState extends State<CommentaryListBase>
                                     itemCount: flatItems.length,
                                     onNavigationStart: _cancelPendingNavigation,
                                     child: SmoothWheelScroll(
-                                      child: constrainToContentWidth(
-                                        _trackHeaderScroll(listView),
-                                        widget.contentMaxWidth,
-                                      ),
+                                      child: _trackHeaderScroll(listView),
                                     ),
                                   ),
                                 ),
