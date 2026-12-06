@@ -204,6 +204,16 @@ class _TantivySearchResultsState extends State<TantivySearchResults> {
   }
 
   @override
+  void didUpdateWidget(TantivySearchResults oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // בקשת תצוגה שעוד ממתינה לפתרון הספר שייכת למצב התצוגה שבו נלחצה: מעבר
+    // סף התצוגה (גם הלוך וחזור) מבטל אותה, והתצוגה נפתחת רק מלחיצה במצב הנוכחי.
+    if (oldWidget.showPreviewPane != widget.showPreviewPane) {
+      _previewRequestId++;
+    }
+  }
+
+  @override
   void initState() {
     super.initState();
     _scrollController.addListener(_handleScroll);
