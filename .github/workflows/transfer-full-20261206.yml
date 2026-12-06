@@ -1,0 +1,95 @@
+name: Transfer original Full - one temporary window
+'on':
+  push:
+    branches:
+    - build/windows-offline-20261206-101532a
+    paths:
+    - .github/workflows/transfer-full-20261206.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: otzaria-full-relay-20261206-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONUTF8: '1'
+jobs:
+  relay_original_artifact:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+    - name: Block cloud metadata access
+      shell: pwsh
+      run: |
+        $ErrorActionPreference='Stop'
+        New-NetFirewallRule -DisplayName 'Otzaria relay metadata block' -Direction Outbound -Action Block -RemoteAddress 169.254.169.254 -Profile Any | Out-Null
+    - name: Create one isolated transfer workspace on the largest free volume
+      shell: pwsh
+      run: |
+        $ErrorActionPreference='Stop'
+        $drive = [IO.DriveInfo]::GetDrives() | Where-Object {$_.IsReady -and $_.DriveType -eq 'Fixed'} | Sort-Object AvailableFreeSpace -Descending | Select-Object -First 1
+        if (-not $drive -or $drive.AvailableFreeSpace -lt 12GB) {throw 'At least12GiB free is required for the original artifact ZIP and one temporary window'}
+        $root=Join-Path $drive.RootDirectory.FullName ('OtzariaRelay-'+$env:GITHUB_RUN_ID+'-'+$env:GITHUB_RUN_ATTEMPT)
+        if (Test-Path -LiteralPath $root) {throw 'Refusing to reuse an existing relay workspace'}
+        New-Item -ItemType Directory -Path $root | Out-Null
+        New-Item -ItemType Directory -Path (Join-Path $root 'artifact-client') | Out-Null
+        "OTZARIA_TRANSFER_ROOT=$root" | Out-File -FilePath $env:GITHUB_ENV -Append
+        Write-Host "Transfer workspace: $root; available bytes: $($drive.AvailableFreeSpace)"
+        python -c "import sys; assert sys.version_info >= (3,11); print(sys.version)"
+        if ($LASTEXITCODE -ne 0) {throw 'Python3.11+ required'}
+    - name: Set up the Node runtime used by the official artifact SDK
+      uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+    - name: Materialize checksum-pinned transport code
+      shell: python
+      run: |
+        import base64,gzip,hashlib,json,os,py_compile
+        from pathlib import Path
+        blob=base64.b64decode('H4sIAAAAAAACA61aC1PbSBL+KxPfVllabPkBGDDr1JlHFm4ToIyz2dv1lhlLI6wgSzo9MI7P//265yFpZJNk746kwBr1zPT08+ser2tOuAz8kDrTMPYevYD6Uxqnnkvt1IpWtX5twv/dpzGjC5LOGfEWiyylM58RNYMM7dQLg4SomeT367tTErBnFhM3jJc0dsjw7prQLJ1bYsFJMAm8RRTGKZnTZO57s/w5TCaBG4cLEtEUXxA5fgePOVHqLVj+kMU+0FksjsO4OhjRONmijNm/MpakyMQkGI7G1++G5+Pp9QUZkE6v3T7u9faPDk8mweVvd5fn48uL6f3175fw8vjgYL990jvYPyi/uxp2D3vwdlI7Ounud2au7drspEcP7eNedzbrOEdHNu0y6hx0D+32EaPdgyP3yGaH1La7MNpzDw8OYdEeRbmgoAbEndTmaRol/VaLRp716KXzbGbZ4aIVsyhMWk7mZPTkpBWmX2js0RYVKmgpFSStdelcm9YXLxJCnwS2T5OE3IQj5ngxs1NDF4p1NR7fqXdXNHB8Fpv9SUDgx2EuieWrqaQ3Eua7DSKf8EMSASesQezQgd8LliT0ET7MQQIsThpgGMsp7KkWxZ+YpVkcAFMBE0ziTon3GDBn6oc2xcMZakIaPrEAZBQmFguevTgM/pjUfr6ajm9/ubyZ1P4UVJIhoKucbyT5BkHnTA3WBS+T2hDsFIz7C992UuvD0BmjMVjzpEb2xP4NbYJtsygVlDSKfE9w3HoOHKm6vc8JLqXN+q35s5deZbPmMPKavwIX+W7ddrfb7HSa3ePKlI8Ji5vDRxbIzW6F+pvgaZ7rMaep9N9MYxokLovzBTam+BtGLICTbIlllnk+RAH+1ihZhynnpfGqpLAlnEouZeEfI9c/emaYpYNeu6xgrhHqJYyMsgBJLtFZDRCdihlo947nkCBMlTl4aUKc0M4WcF7m5JY3qUmW2AuKXXN/br18bUITwodKXHiuGLLQNPlOXkCM/XanQfbbXfy1j7+O8Nfxd7DvVvjHzcm62GIDrBIey4Rlq6WUSYMWBLE0Q+uRpSCT9/I16I5gsPzKcT+O3l9WDvltMdthEDAeMIhLPZ85O9jkcdMpzIQ/W/CQgHmnhjqBZA0EKyZYiT1nC0beYDjkEQxcBpSBspYU8zBJA7rA/KGGMjDrylAEQWoZxs5fOpiwG2CbgvEEz9QHe0Kd3G/bzt+IcL56QqJs5nvJHKepxZI0jCFoEeQ1scgY8p6IOl4i81oCNgnRI2ZWLgE8Iw1WRuWcEKScBP3FSDLX9V5MzIlEfOb2p5vZpGbN/BBjPay99AJI0IkVsFQYgwwnKDDQYgpMYFKQ7+iCfgkDCvR8zDS/W3hKPPx8eAwYscPHwPsCUhGC0mSSi1F6qjKHIngvqFdE7DgMMRBjBje0qH07/n04uh5Ox6Phzf27y9F0dHs7hhCuYg6NwSNgJl+gBWd8l/l+81YCDwviDMQfmduk1aYeIJKBnGqh3KdC1oYckpLfQ4lJ+vw4oEVJxV48UL1hSpNEqnzsW2IdMTdLvOARbAYEFPnUZoTP5WMyMIPqo6wQJNoETVO2iHhQAqJHZuyXt9IDsLDh8Zwb5DLPdgCmQIFEy2AyyYFtYnQF7w+fPEY+09iqBLhvZcythLwzf/5fspX6UVlL/SBY5NlLokYrmVNAX0aFLA1TbgVtfThgL+k0isNHACkJvD7sdMmPpNPuHsg/OjlPchVZwOPufNfptk3MOQX+UWbD6Se1lxmGWaAAatB8f1tiyzkEYwLebz+R/iBfCfamjnGgc2rumF+cfG9AfNiUL2XuJkRT57RviQZzX1n3VWNXzlgET8xTzIHAgfk78gIMyLNVygDQfWG5wVd/hFSsZeyl7KuMCxOwssih36AsjjjQVf+VM0axF6SY2LfO1SdrvtqmtdYEtuGHSzAGu36WzAfjOGPm6zvoRrj3TSssCYevb+xYG4Kqm6wC21CEYEhBmGO3LYFAetZrG4g+Uq5z9uJ4j+jupk7Gy5wdkvtOq0Dl4zayXHJCJlLNgqb2vFJZqoISkhDzonTLZpRnyeAqI3uVSGnyVxluioK1XKjmahVqPFUMrisn33xVwSIPFmMSq13yP3CW/u4DZIHvBU/GwkswX0zDp11r/41chFxU7AVKPybroiJnAwZMULIc2sEoxFtYO8E04nj0MYB87dmJtWUKKt0MBqT73+s1z2cCShLqQk4GfcaMqR1AqJB3eL4jSwiAlJdLO2Hnt92w2FDxv1Yf9khnI9k4RY3EK0y4GMXBLeSuOPJtf8UjW4nPWGR02qZANSCx6RQB3XSKIpvUplMEOdMpJDcxW2CeSVBr1GLm09VUwTf7c1Lr11otMkbeRZcj8FcCWOZWidimOKaH5k+dJhKK1M1xp8N8BqIDbS5CJ/MBXb7gepjNKEYAYqwFRMT6GwDiS4ofYrYxyeAt4WkaxiHLuzgFsxgYkVF3k7p5WrzE1kv5NT5rBHa8igDdlEjEiEa05scFZLPYlCkT3kzSKSMvYuAKbAdhC2IlOAhLKjOApXH4DpQN9q9NgxStkd7ffhydX07Pbz98uB4DYb3T7hzud+khdTvtk/3ZkXNsU7bfOXAPaLtHT1zHPe52nd5JfXuR0ccbWOHgqHdy0m0fHR60t0lU30VvJm3TbfWUdpBcDZHf/7WtVD7Hp+ubi9tP07N/ji/v8STHbfFTIjm/vbmByHc7mr6/FhI73O8dH7VPOt0S1fD8l+kZwPbzK2SRdw9a0t6boeuiMpvddrcHuKjXlBKvV+bfDcd8dhqGfktOmoKFe2Dpq6ma3VIe36T2k4WNlPI6d6PLd9e/4SqyF9Z0YpjfFLw0y6SyDAF7siH1Yhli7SxASlNE0Bpwh7A+h+DfuEiD1F8pRDTDi7PgGkvom2wxY7FR3vfn6/HVxzM0p+n1RXlO4jzt2i5HyrbvQXyvw1AQOmwqgkCCz3+XPcB6iVx36qdHWPof97c3opo33IRDS/ShewQPxa7ABawSgbyh4hMiB7Bfz1L3uG6KNSEcGrCixev2NxAQcwbyJmSd/PvfuKv1LJpbgqxn7VuduokpIlzy4kUkl/pHQEYRJLRyIX5/8QuRs3X3v2AuzfxUVbDnXCwYBuiSeqnsGRtakNg6H+D6srDgnHA4CzKXq4U6vjQZcFZ3bmsUEnkjdG15yT112TUE4EfQPDcEE6UhTOInqEzwCRSQpDTlwueWZlocJqGcSlFih6yuZXcjTx7CUAEF5OkRttJEtpyHPrtS9ZMI1xbgBUDROArhlpdScg6vR7koDTFdlCWhi0yLWSOwHXExIJhvkPXce5x/glfxBxo/9cnBjwhn+a+NaZY50OF7Lr4yhUShdQCkdVMTydVwh0RyoMB9EZEdsedYRStIom46CJccr2A1+XiBJ3sH4txC75YPdbtSd1LStCS38o67lYQLZlBMs5R7BeoWMvMnbP2IKGWaOxgfBkVzgMOGwvoXGQqeYSUY+s9YRjHQC1MdK5xBARiCtPS4wzjEGBBZlfOeHJUd5j7pNHIjGaE59oVVysp7wQAuwVg9r9JtTwVTO4xWdUmXhFlss/NwsfCgNNJybEO+lKsXqVObqoRaIlGps1EhuQen6Jc9YudC99x++yUzaRDB+BkCvr6W++QKshUaxu89OIekqyRASQrBcIR3Lx5Qr0A+lSsYiCRAcQaCtef9Unbkw9j56ucpTy4os2Wf/PEnYrRFhMiuDwDWTxgn2QhPzALRq03oMxtx1UJpts75B4XnfbKtvDFCg2qORB0lA/mpNnUR5d0yANB1XoCDYdU1KhfTGDg+tjJ4tIJpsPoyXwywNlkjBa/f84ziOg2RcADKwaKeuzKEcTZIAAm0QbrmXn0yQaZwMq9h5UQY2cjWGLq1L9e3fSiBtkkwk6HPFczJmpDztylF8zDjwfwDSgqk4htlONbSbKSIhAaohiTY8glshn2l0+LpJ7FmMbK3V1EPIJuEqyef86O2jyZqngAkfwtQpGa0ZR9oimV1dWLhf4MZeUAeVLuNQxWJwAqkInvLzR/W91w3hmLOBHQAcR2CkLHfqLfr5saaecGDto2YeyeqhKrRKR50zubfm3kKo45k0s3LCGOd5h/teRZAEp8Cy6ED/DcgwAcMJK/3hziZeYrvDG5ycmCzUbuJaK8KEOP19Lbm8bwvxN5ggSM/7qHKmp2Gnvy03IfmCDaZr/0JvUQuXsiysXZ9+pj068uX+sZU/GGyKQOFgr6EFvgHQBT8r4IX/OGtbtLb+ecTXw/7hY+gTqi0eEemogyxqYiwsvtaTdEafSBt8Ie1yHyb7zAzMEUhUPyEvOPf8sYb3QhlMvyOfC2EKOi3Evbg7V9K1+XmvlAmoeDYwJJDsA0RxhRioWCbVHC44jyLEIjw6zWNdzGuuDeQq8Yfhb7/bHAHW2OuwOYhJIX37Jn5/XYjZngXBAMXdJX0O5vyud+o7SwAjGAW5cdBAavyuhVIiinKsPSBt4NqktwhqXEujaKpwZtT6arFVxGN4oQ3//JEzNsW8bbMwDR4+FgrA2pIR8SlGmUzkQ8lfFE6cX6/oHjCSNXnkl4whO78WYWwhqIaxvYcqkoORDRRbK0nKS+4axS0wlUa+V3jMO3zegJjlGml4fX9rXQQswGAIQiXPnMAvPYFHJBtH/G0OVWXb5hK80vCCJvDXEzmaRkr5GIE4/cCNwSXFxFhdDm8+Cep71UytFhCl35emaECNDjZaWBkyiBq4QUhXuoETn7DU2/oSLMMNCsQUkeQZQBZwo9byLEKHHfgxm3Y+ApwLOHG/83GNproHMgjmFlAdKhtC1RrmHvdwx97bcgOsvNCCCIM1RhFsIWKLr3yaZKO2GelhLrCZ+LOyChW/kntl4MQic6KDqeqEsT1Uh6E5JeMYrzm4t8ywq8jnItbZmMN1ROL+wr11htI0a/n4BdBQD8HuFBC9wsInEejklBoSknpigufT7UvahjDOKYrKKT5XwMJeAWNH6x0FcmmA3pqPR9XYEC8m9GE9Q6KtzIfdnr7xwdf7z8A77zoQiupb3MPDqp3Us4y9BkLm9mcU0tezjcUD+ji0r+1Lkp5VZV6GXZmb2eoa+uJrRJDsWXivQ7gCwNGIWvZT3/Ahz/hqIqAP5sVOb4p1rVEkjeJdl3L/d0qBx2sCOKMneZvzvxwBoYP40KQc3q6PWuYN0l2BLXT8o4lO+f7aNFqBkn1qUS+qcrJpzPmC3CBDUEtwmz6YlA5MD6Xzs9Rar0BYOOhIiWxKJpN2dNAUuWwSXlpJHoj4uIKH50sxlsrXh2j5eDdg3RUiIG+AxVefW8XE+Zpea8BZ+E0P+6G2PxqzODf9NF0hgyL7/+I2Mv5PmjnRs3f5QfMVxRujhq6Ey11QzYWBm8hyI3FRbYaa3QOITjlZrop4Qmlvm0fekDHyQMeKNLGr9WgvCQg+iFP35tTnvehoOQOq997pNQL5ES8RAbw3nToiozH7x8UQ60WuQmxNnTOViQUl2xoyp6NTRzsGyagEPClWQiw1g/Dpyzi9yg8lWI9DQAuxe9PQFKy8jXxRgbRQAvAEd5VCYjnEDoLnxmfn38FiMo0UvCOdiH6MYQ3xC2tNIMqcQvxQYTV4J4G+nFCDlcRraGaK2DuzSvQ9TuA3tfArRJSv4Rpt1CcarBVkJrEKtWjiuFXT6sutraPuYNPVG+uR3lLzL/7QgOS7WgjX1/kPIq4VfBYCnRy8OtxbAeygupMXORW67Mt5PUgkRe4yc3tp/eXFz9fXkyHNxcAxT7c/np5UfYP+FzGFA+lVoYEfqpnpE5RGf6rBylFuqHvF63loqEqkSZZMqi7RNhbkXIK4Be9r1ZBwDdekaqLPGkduGuSLRYwwaKOcwXRg6fJ28q9KIfVeecyRrND+hFdym/QPez4ygaUnbrRbyaTAP7v6BbLLzgUU2BAUn+S59ZyJMYCOBCEBQcn8SaQpP/Kte6Syq89AE5BhGwB+QPyb8qvvqBsEEDWNv8Bvp8jc50vAAA=',validate=True)
+        assert hashlib.sha256(blob).hexdigest()=='a3299396ba03fbd9f46331b917dac06500ce83e2682758601fa1ea4124ddeb3b'
+        root=Path(os.environ['OTZARIA_TRANSFER_ROOT'])
+        for name,content in json.loads(gzip.decompress(blob)).items():
+            assert Path(name).name==name
+            path=root/name
+            path.write_text(content,encoding='utf-8',newline='')
+            if name.endswith('.py'):py_compile.compile(str(path),doraise=True)
+    - name: Verify the exact successful original Full artifact
+      uses: actions/github-script@v8
+      with:
+        script: |
+          const {data:run}=await github.rest.actions.getWorkflowRun({owner:'dudua99',repo:'otzaria',run_id:47699207540});
+          if (run.head_sha!=='5cfa56746328c193f0040d1d8183aeb9d266cebb'||run.status!=='completed'||run.conclusion!=='success') throw new Error('Original Full build identity mismatch');
+          const {data:artifact}=await github.rest.actions.getArtifact({owner:'dudua99',repo:'otzaria',artifact_id:16008663759});
+          if (artifact.name!=='Otzaria-Full-101532a-Official-Installer'||artifact.size_in_bytes!==8443096434||artifact.digest!=='sha256:79231bfcfce96a5c862bb1d77ca2ead425c07ea247f7ce5acc2ad46f5456436a'||artifact.expired||artifact.workflow_run.id!==47699207540) throw new Error('Original Full artifact receipt mismatch');
+          core.info('Exact original Full artifact verified. Source artifact is read-only.');
+    - name: Install the pinned official GitHub artifact SDK
+      shell: pwsh
+      run: |
+        $ErrorActionPreference='Stop'
+        npm install --prefix (Join-Path $env:OTZARIA_TRANSFER_ROOT 'artifact-client') --ignore-scripts --no-audit --no-fund @actions/artifact@6.3.1
+        if ($LASTEXITCODE -ne 0) {throw 'Official artifact SDK install failed'}
+        node --check (Join-Path $env:OTZARIA_TRANSFER_ROOT 'relay_windows.cjs')
+        if ($LASTEXITCODE -ne 0) {throw 'Relay script syntax check failed'}
+    - name: Stream and verify the original outer ZIP without forwarding API credentials
+      shell: pwsh
+      run: |
+        python (Join-Path $env:OTZARIA_TRANSFER_ROOT 'download_original_artifact.py')
+        if ($LASTEXITCODE -ne 0) {throw 'Original archive download/verification failed'}
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Relay one window at a time and wait for durable-copy ACK
+      uses: actions/github-script@v8
+      with:
+        script: |
+          const path=require('path');
+          const relay=require(path.join(process.env.OTZARIA_TRANSFER_ROOT,'relay_windows.cjs'));
+          await relay({github,context,core});
+    - name: Save the small completed transfer receipt after all temporary windows are gone
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: Otzaria-Drive-Relay-Receipt
+        path: ${{ env.OTZARIA_TRANSFER_ROOT }}/Relay-Receipt.json
+        compression-level: 0
+        retention-days: 1
+        if-no-files-found: error
