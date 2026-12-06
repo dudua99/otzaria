@@ -1,2 +1,2 @@
-2026-12-06T22:27:08Z
-QA of fix/plugin-origin-per-plugin-windows-6809 per QA.md
+2026-12-06T22:56:50Z
+done: prbody/6809-qa 35702698526e (fix branch head 07a785802)
