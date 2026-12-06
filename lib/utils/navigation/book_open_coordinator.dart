@@ -54,6 +54,7 @@ class BookOpenCoordinator {
     bool insertAdjacent = false,
     List<String>? initialCommentators,
     bool navigateToPositionIfReused = false,
+    bool reuseOnlyAtSameLocation = false,
     bool inSidePane = false,
     ExternalBookMatches? externalMatches,
     bool navigate = true,
@@ -80,6 +81,7 @@ class BookOpenCoordinator {
       tab,
       insertAdjacent: insertAdjacent,
       navigateToPositionIfReused: index != null && navigateToPositionIfReused,
+      reuseOnlyAtSameLocation: reuseOnlyAtSameLocation,
       matchBookOnly: index == null,
       inSidePane: inSidePane,
       navigate: navigate,
@@ -97,6 +99,7 @@ class BookOpenCoordinator {
     OpenedTab tab, {
     bool insertAdjacent = false,
     bool navigateToPositionIfReused = false,
+    bool reuseOnlyAtSameLocation = false,
     bool matchBookOnly = false,
     bool inSidePane = false,
     bool navigate = true,
@@ -118,6 +121,7 @@ class BookOpenCoordinator {
       tab,
       insertAdjacent: insertAdjacent,
       navigateToPositionIfReused: navigateToPositionIfReused,
+      reuseOnlyAtSameLocation: reuseOnlyAtSameLocation,
       matchBookOnly: matchBookOnly,
     );
     tabsBloc.add(
