@@ -1,1 +1,1 @@
-claimed 2026-12-05T23:52:56Z UTC: QA of prbody/6740-fix (fix/keep-attached-download-on-lock-6740)
+done: prbody/6740-qa 777e1d0c94dd6081a9cc584e3555b03f1d3ebbdd (branch head 78dcf9b9cfb2266481bc0e1015aa923ae244ac08)
