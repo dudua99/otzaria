@@ -1,1 +1,1 @@
-claimed 2026-12-06T15:27:11Z UTC: fix 6754f — wording change on fix/attachment-limit-hint-6754 (PR #6782)
+done: prbody/6754f-fix b10ec32f55df541036587ae239112982ea15ca56 (work branch fix/attachment-limit-hint-6754 @ 6ea301af204c668076ec5860ad770f5d16cb821b; real shot NOT produced — WPE compat libs blocked) 2026-12-06T15:39:56Z
