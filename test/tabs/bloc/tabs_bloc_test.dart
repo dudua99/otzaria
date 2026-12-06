@@ -1424,6 +1424,71 @@ void main() {
 
       await _closeBlocAndAllowDeferredDispose(bloc);
     });
+
+    // #6798: טאב שנפתח מתוצאת חיפוש והמשתמש המשיך ממנו למקום אחר אינו
+    // "מציג" עוד את התוצאה — פתיחתה שוב פותחת טאב חדש ואינה מזיזה אותו.
+    group('תוצאת חיפוש חוזרת לפי dedupeKey (#6798)', () {
+      const key = 'search:text|ספר א|ספר א, פרק א|12|';
+      final toc = [
+        TocEntry(text: 'פרק א', index: 0, level: 1),
+        TocEntry(text: 'פרק ב', index: 30, level: 1),
+      ];
+
+      Future<(TabsBloc, TextBookTab)> reopenResult({
+        required String currentTitle,
+        required int currentIndex,
+      }) async {
+        final bloc = _newBloc(_FakeTabsRepository());
+        final existingTab = TextBookTab(
+          book: _CountingTocBook(title: 'ספר א', categoryId: 1, toc: toc),
+          index: currentIndex,
+          dedupeKey: key,
+        )..currentTitle.value = currentTitle;
+        bloc.add(AddTab(existingTab));
+        await bloc.stream.firstWhere((s) => s.tabs.length == 1);
+
+        bloc.add(
+          OpenOrFocusTab(
+            TextBookTab(
+              book: _CountingTocBook(title: 'ספר א', categoryId: 1, toc: toc),
+              index: 12,
+              dedupeKey: key,
+              searchOrigin: InBookSearchOrigin.globalResult,
+            ),
+            targetTitle: 'ספר א, פרק א',
+            insertAdjacent: true,
+          ),
+        );
+        await pumpEventQueue();
+        return (bloc, existingTab);
+      }
+
+      test('הטאב עבר למקום אחר — נפתח טאב חדש והישן נשאר במקומו', () async {
+        final (bloc, existingTab) = await reopenResult(
+          currentTitle: 'פרק ב',
+          currentIndex: 40,
+        );
+
+        expect(bloc.state.tabs, hasLength(2));
+        expect(bloc.state.currentTabIndex, 1);
+        expect(existingTab.index, 40);
+        expect(existingTab.lines.hasPendingTarget, isFalse);
+
+        await _closeBlocAndAllowDeferredDispose(bloc);
+      });
+
+      test('הטאב עדיין באותו מקום — ממוקד ומנווט לשורת התוצאה', () async {
+        final (bloc, existingTab) = await reopenResult(
+          currentTitle: 'פרק א',
+          currentIndex: 3,
+        );
+
+        expect(bloc.state.tabs, [existingTab]);
+        expect(existingTab.index, 12);
+
+        await _closeBlocAndAllowDeferredDispose(bloc);
+      });
+    });
   });
 
   group('TabsBloc — איחוד שמירות בפתיחה מרובה', () {

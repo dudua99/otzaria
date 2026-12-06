@@ -851,8 +851,11 @@ void main() {
     expect((tab as TextBookTab).index, 40);
   });
 
-  // #2587: בספר שכבר פתוח בטאב, מיקום מפורש חייב לגלול אותו ולא רק למקד.
-  testWidgets('תוצאה עם מיקום מבקשת ניווט בטאב קיים', (tester) async {
+  // #6798: מיקום מפורש אינו מזיז טאב פתוח של הספר שנמצא כעת במקום אחר —
+  // ההתאמה לפי המקום נשמרת (טאב באותו מקום עדיין נגלל ליעד, #2587).
+  testWidgets('תוצאה עם מיקום אינה ממחזרת טאב לפי זהות הספר בלבד', (
+    tester,
+  ) async {
     final book = TextBook(id: 1, title: 'שולחן ערוך, אורח חיים');
     final event = await _openResultEvent(
       tester,
@@ -865,7 +868,8 @@ void main() {
       ),
     );
 
-    expect(event.navigateToPositionIfReused, isTrue);
+    expect(event.navigateToPositionIfReused, isFalse);
+    expect(event.matchBookOnly, isFalse);
     expect((event.tab as TextBookTab).index, 12);
   });
 
@@ -891,7 +895,7 @@ void main() {
       expect(tab.markerReference, 'טור, אורח חיים סימן שח סעיף ו');
       expect(tab.highlightText, isEmpty);
       expect(tab.permanentHighlightLine, isNull);
-      expect(event.navigateToPositionIfReused, isTrue);
+      expect(event.navigateToPositionIfReused, isFalse);
     });
 
     testWidgets('תוצאה רגילה אינה נושאת הפניה', (tester) async {
@@ -927,7 +931,10 @@ void main() {
     expect(event.navigateToPositionIfReused, isFalse);
   });
 
-  testWidgets('מפרש מתפריט המפרשים מבקש ניווט בטאב קיים', (tester) async {
+  // #6798: גם מפרש מהאיתור אינו מזיז טאב פתוח שלו שנמצא במקום אחר.
+  testWidgets('מפרש מתפריט המפרשים אינו ממחזר טאב לפי זהות הספר בלבד', (
+    tester,
+  ) async {
     final source = TextBook(id: 1, title: 'בראשית');
     final rashi = TextBook(id: 81, title: 'רש"י על בראשית');
     final event = await _openResultEvent(
@@ -946,7 +953,8 @@ void main() {
       ),
     );
 
-    expect(event.navigateToPositionIfReused, isTrue);
+    expect(event.navigateToPositionIfReused, isFalse);
+    expect(event.matchBookOnly, isFalse);
   });
 
   testWidgets('תוצאת PDF נפתחת עם הספר מהעץ ולא עם עותק לפי נתיב', (
