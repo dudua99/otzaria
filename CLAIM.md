@@ -1,2 +1,2 @@
-2026-12-06T15:47:04Z
-QA of fix/attachment-limit-hint-6754 (6754f) per QA.md
+2026-12-06T16:10:15Z
+done: prbody/6754f-qa c1c730d64bd87701cd553886bb74a1c87ed9f4c5
