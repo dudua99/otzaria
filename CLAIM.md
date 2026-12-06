@@ -1,3 +1,2 @@
-claim qa-6742
-2026-12-06 00:49:19 UTC
-QA of fix/pdf-close-timeout-6742 per QA.md
+done: prbody/6742-qa 5f22dbf85e128e09071048df3e716a074d54a78b
+2026-12-06 01:01:37 UTC
