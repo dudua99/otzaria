@@ -1,1 +1,1 @@
-2026-12-06T20:24:37Z claim fix-6802b: follow-up fix per notes/6802b.md
+2026-12-06T20:55:30Z done: prbody/6802b-fix 6e0d6fa06daca070a63e6f8179d2ebe99361305f
