@@ -1,1 +1,1 @@
-claimed 2026-12-06T19:36:01Z UTC by cloud worker: fix 6769w (selection_fill_text workaround for flutter#196327 in reader)
+done: prbody/6769w-fix b1879f25bf5fba7a5e33e1390d4035085c61f26a (code: fix/selection-fill-reader-edge-6769 8f73784c3d600961a62cb51094236e9265a9f622, shots: qa-shots/6769-real)
