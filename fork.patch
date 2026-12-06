@@ -1,0 +1,172 @@
+From e43b1adde7f817eda4bed5c88486baf121bc1197 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Sun, 6 Dec 2026 19:41:17 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=AA=20=D7=90?=
+ =?UTF-8?q?=D7=99=D7=9E=D7=95=D7=AA:=20=D7=AA=D7=95=D7=9B=D7=9F=20=D7=A9?=
+ =?UTF-8?q?=D7=91=D7=9E=D7=A8=D7=9B=D7=96=D7=95=20=D7=98=D7=A7=D7=A1=D7=98?=
+ =?UTF-8?q?=20=D7=90=D7=99=D7=A0=D7=95=20=D7=A0=D7=97=D7=AA=D7=9A=20=D7=9E?=
+ =?UTF-8?q?=D7=97=D7=9C=D7=95=D7=9F=20HWND=20(Otzaria/otzaria#6737)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../custom_platform_view_hwnd_mode_test.dart  | 82 +++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+
+diff --git a/flutter_inappwebview_windows/test/custom_platform_view_hwnd_mode_test.dart b/flutter_inappwebview_windows/test/custom_platform_view_hwnd_mode_test.dart
+index 954db6896..3cbd74db9 100644
+--- a/flutter_inappwebview_windows/test/custom_platform_view_hwnd_mode_test.dart
++++ b/flutter_inappwebview_windows/test/custom_platform_view_hwnd_mode_test.dart
+@@ -437,6 +437,31 @@ void main() {
+         ),
+         true,
+       ),
++      (
++        'a painted label whose center is text',
++        const Positioned(
++          left: 40,
++          top: 30,
++          width: 40,
++          height: 40,
++          child: ColoredBox(
++            color: Colors.black,
++            child: Center(child: Text('label')),
++          ),
++        ),
++        true,
++      ),
++      (
++        'an ignored unpainted label',
++        const Positioned(
++          left: 40,
++          top: 30,
++          width: 40,
++          height: 40,
++          child: IgnorePointer(child: Center(child: Text('label'))),
++        ),
++        false,
++      ),
+       (
+         'an absorbing overlay',
+         const Positioned(
+@@ -558,6 +583,63 @@ void main() {
+       expect(clipCalls().last, isEmpty);
+     });
+ 
++    testWidgets('a tooltip that does not ignore pointers cuts the view out', (
++      tester,
++    ) async {
++      final tooltip = GlobalKey<TooltipState>();
++      await tester.pumpWidget(
++        MaterialApp(
++          home: Stack(
++            children: [
++              // Below the anchor, so only the tooltip overlaps the view.
++              const Positioned(
++                left: 0,
++                top: 20,
++                right: 0,
++                bottom: 0,
++                child: CustomPlatformView(),
++              ),
++              Positioned(
++                left: 0,
++                top: 0,
++                child: Tooltip(
++                  key: tooltip,
++                  message: 'tooltip',
++                  ignorePointer: false,
++                  child: const SizedBox(width: 20, height: 20),
++                ),
++              ),
++            ],
++          ),
++        ),
++      );
++      await tester.pump();
++      await tester.pump();
++
++      tooltip.currentState!.ensureTooltipVisible();
++      await tester.pumpAndSettle();
++      final box = tester.renderObject<RenderBox>(
++        find
++            .descendant(
++              of: find.byType(Overlay),
++              matching: find.ancestor(
++                of: find.text('tooltip'),
++                matching: find.byType(DecoratedBox),
++              ),
++            )
++            .first,
++      );
++      expect(hiddenCalls(), [false]);
++      expect(clipCalls(), [
++        physical(tester, box.localToGlobal(const Offset(0, -20)) & box.size),
++      ]);
++
++      Tooltip.dismissAllToolTips();
++      await tester.pumpAndSettle();
++      expect(hiddenCalls(), [false]);
++      expect(clipCalls().last, isEmpty);
++    });
++
+     testWidgets(
+       'moving a GlobalKey keeps the HWND visible and repositions it',
+       (tester) async {
+-- 
+2.43.0
+
+
+From 9b727587ac7c3eb5c8734d681482558495e20427 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Sun, 6 Dec 2026 19:42:26 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=AA=D7=99=D7=A7=D7=95=D7=9F:=20=D7=AA?=
+ =?UTF-8?q?=D7=95=D7=9B=D7=9F=20=D7=A9=D7=91=D7=9E=D7=A8=D7=9B=D7=96=D7=95?=
+ =?UTF-8?q?=20=D7=98=D7=A7=D7=A1=D7=98=20=D7=9C=D7=90=20=D7=A0=D7=A1=D7=A4?=
+ =?UTF-8?q?=D7=A8=20=D7=9B=D7=9B=D7=99=D7=A1=D7=95=D7=99=20=E2=80=94=20Tex?=
+ =?UTF-8?q?tSpan=20=D7=91=D7=A0=D7=AA=D7=99=D7=91=20=D7=94=D7=A4=D7=92?=
+ =?UTF-8?q?=D7=99=D7=A2=D7=94=20=D7=94=D7=97=D7=96=D7=99=D7=A8=20=D7=A7?=
+ =?UTF-8?q?=D7=91=D7=95=D7=A6=D7=94=20=D7=A8=D7=99=D7=A7=D7=94=20(Otzaria/?=
+ =?UTF-8?q?otzaria#6737)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+פגיעה בטקסט מוסיפה לנתיב את ה-TextSpan לפני ה-RenderParagraph שלו.
+ב-coveringAncestorsAt, כשהרשומה הראשונה אינה RenderObject, הלולאה החזירה
+מיד קבוצה ריקה ("לא מכוסה על ידי אף אחד"), ולכן תוכן שבמרכזו טקסט
+(למשל טולטיפ עם ignorePointer: false או תווית מצוירת מעל התצוגה) לא נחתך
+מחלון ה-HWND.
+
+מקור: 5b6a84485 (fix(windows): correct HWND overlay cuts and preview lifetime)
+הפך את isCoveredAt מ-28e0b0f79 (שהחזיר true במקרה כזה) לקבוצת אבות,
+ומקרה ה-TextSpan נשאר עם ancestor == null ← קבוצה ריקה.
+
+התיקון: מדלגים על יעד שאינו RenderObject; הפסקה שלו מופיעה מיד אחריו.
+---
+ .../lib/src/in_app_webview/custom_platform_view.dart       | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/flutter_inappwebview_windows/lib/src/in_app_webview/custom_platform_view.dart b/flutter_inappwebview_windows/lib/src/in_app_webview/custom_platform_view.dart
+index 703236aed..60fc7fe13 100644
+--- a/flutter_inappwebview_windows/lib/src/in_app_webview/custom_platform_view.dart
++++ b/flutter_inappwebview_windows/lib/src/in_app_webview/custom_platform_view.dart
+@@ -1396,10 +1396,11 @@ class _CustomPlatformViewState extends State<CustomPlatformView>
+           WidgetsBinding.instance.hitTestInView(result, position, viewId);
+           for (final entry in result.path) {
+             if (identical(entry.target, box)) return null;
++            // A TextSpan target has no render ancestors; its paragraph follows.
++            final target = entry.target;
++            if (target is! RenderObject) continue;
+             final ancestors = <RenderObject>{};
+-            RenderObject? ancestor = entry.target is RenderObject
+-                ? entry.target as RenderObject
+-                : null;
++            RenderObject? ancestor = target;
+             while (ancestor != null && !identical(ancestor, box)) {
+               ancestors.add(ancestor);
+               ancestor = ancestor.parent;
+-- 
+2.43.0
+
