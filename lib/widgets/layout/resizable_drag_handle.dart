@@ -31,9 +31,14 @@ double handleHitOutreach(BuildContext context) =>
     handleHitSize(context) - kPaneHandleInnerReach;
 
 /// בכמה להזיז את הקו הנראה כדי שיישב על דופן הפאנל: שטח המגע אינו ממורכז
-/// עליה אלא גולש החוצה, ובלי ההזזה הקו מרחף מנותק ממנה.
-double paneHandleGripOffset(BuildContext context, {required bool paneOnRight}) {
-  final shift = handleHitSize(context) / 2 - kPaneHandleInnerReach;
+/// עליה אלא גולש החוצה, ובלי ההזזה הקו מרחף מנותק ממנה. [innerReach]: כמה
+/// מהשטח בתוך הפאנל.
+double paneHandleGripOffset(
+  BuildContext context, {
+  required bool paneOnRight,
+  double innerReach = kPaneHandleInnerReach,
+}) {
+  final shift = handleHitSize(context) / 2 - innerReach;
   return paneOnRight ? shift : -shift;
 }
 

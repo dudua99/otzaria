@@ -397,12 +397,20 @@ class _AdaptiveSidePaneState extends State<AdaptiveSidePane> {
     _resolvePendingPaneExit();
   }
 
-  Widget _buildResizeHandle(bool paneOnRight, bool currentlyWide) {
+  Widget _buildResizeHandle(
+    bool paneOnRight,
+    bool currentlyWide, {
+    double innerReach = kPaneHandleInnerReach,
+  }) {
     return ResizableDragHandle(
       isVertical: true,
       showDivider: false,
       invertSemanticDirection: paneOnRight,
-      gripOffset: paneHandleGripOffset(context, paneOnRight: paneOnRight),
+      gripOffset: paneHandleGripOffset(
+        context,
+        paneOnRight: paneOnRight,
+        innerReach: innerReach,
+      ),
       onDragStart: () => _onDragStart(currentlyWide),
       onDragDelta: (delta) => _onDragDelta(delta, paneOnRight),
       onDragEnd: _onDragEnd,
@@ -620,9 +628,17 @@ class _AdaptiveSidePaneState extends State<AdaptiveSidePane> {
           builder: (context, animatedOccupied, _) {
             if (!widget.isOpen) return const SizedBox.shrink();
             // הקצה הפנימי של הידית נכנס [kPaneHandleInnerReach] אל תוך
-            // החלונית; שאר שטח הלחיצה יוצא החוצה, אל התוכן.
-            final inset =
-                animatedOccupied - _wideOuterSideGap - kPaneHandleInnerReach;
+            // החלונית; שאר שטח הלחיצה יוצא החוצה, אל הרווח שבינה לתוכן. בתוכן
+            // עצמו רק כשהחלונית משמאלו: פסי הגלילה בקצה הימני
+            // ([EdgeScrollbarBehavior]), ומול חלונית מימין יושב פס הגלילה של
+            // התוכן — שם היתרה נכנסת לחלונית, שהפס שלה בקצה החיצוני (#6751).
+            final innerReach = paneOnRight
+                ? math.max(
+                    kPaneHandleInnerReach,
+                    handleHitSize(context) - _wideInnerSideGap,
+                  )
+                : kPaneHandleInnerReach;
+            final inset = animatedOccupied - _wideOuterSideGap - innerReach;
             return Stack(
               children: [
                 // ui-lint: allow UIL-021 — צד פיזי בכוונה: alignment של החלונית מתורגם לשמאל או לימין קבוע (_isPaneOnRight), לא לפי הכיוון (q10 Q17 A)
@@ -631,7 +647,11 @@ class _AdaptiveSidePaneState extends State<AdaptiveSidePane> {
                   bottom: _wideBottomGap,
                   right: paneOnRight ? inset : null,
                   left: paneOnRight ? null : inset,
-                  child: _buildResizeHandle(paneOnRight, true),
+                  child: _buildResizeHandle(
+                    paneOnRight,
+                    true,
+                    innerReach: innerReach,
+                  ),
                 ),
               ],
             );
