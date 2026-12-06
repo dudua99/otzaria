@@ -1,0 +1,16 @@
+[REPRO] lib=/root/.local/share/otzaria/books
+[REPRO] loaded=true
+[REPRO] num6=Rect.fromLTRB(1414.3, 134.7, 1433.0, 172.2) word8=Rect.fromLTRB(1335.7, 256.7, 1365.9, 294.2)
+[REPRO] down para 5. len=256 codeUnits=[53, 46, 32, 1514] sel=[] num=[Rect.fromLTRB(1386.4, 0.5, 1393.0, 38.0), Rect.fromLTRB(1393.0, 0.5, 1405.0, 38.0)]
+[REPRO] down para 6. len=125 codeUnits=[54, 46, 32, 1513] sel=[TextSelection(baseOffset: 1, extentOffset: 125, isDirectional: false)] num=[Rect.fromLTRB(1386.3, 0.5, 1392.9, 38.0), Rect.fromLTRB(1392.9, 0.5, 1405.0, 38.0)]
+[REPRO] down para 7. len=267 codeUnits=[55, 46, 32, 1488] sel=[TextSelection.collapsed(offset: 267, affinity: TextAffinity.downstream, isDirectional: false)] num=[Rect.fromLTRB(1386.4, 0.5, 1393.0, 38.0), Rect.fromLTRB(1393.0, 0.5, 1405.0, 38.0)]
+[REPRO] down para 8. len=144 codeUnits=[56, 46, 32, 1499] sel=[TextSelection(baseOffset: 144, extentOffset: 10, isDirectional: false)] num=[Rect.fromLTRB(1386.4, 0.5, 1393.0, 38.0), Rect.fromLTRB(1393.0, 0.5, 1405.0, 38.0)]
+[REPRO] down para 9. len=147 codeUnits=[57, 46, 32, 1513] sel=[] num=[Rect.fromLTRB(1386.3, 0.5, 1392.9, 38.0), Rect.fromLTRB(1392.9, 0.5, 1405.0, 38.0)]
+[REPRO] down clipboard len=258 has7=false has8=false start=. של"ה (פר' וישב ד"ה
+[REPRO] up para 5. len=256 codeUnits=[53, 46, 32, 1514] sel=[] num=[Rect.fromLTRB(1386.4, 0.5, 1393.0, 38.0), Rect.fromLTRB(1393.0, 0.5, 1405.0, 38.0)]
+[REPRO] up para 6. len=125 codeUnits=[54, 46, 32, 1513] sel=[TextSelection(baseOffset: 125, extentOffset: 1, isDirectional: false)] num=[Rect.fromLTRB(1386.3, 0.5, 1392.9, 38.0), Rect.fromLTRB(1392.9, 0.5, 1405.0, 38.0)]
+[REPRO] up para 7. len=267 codeUnits=[55, 46, 32, 1488] sel=[TextSelection(baseOffset: 267, extentOffset: 1, isDirectional: false)] num=[Rect.fromLTRB(1386.4, 0.5, 1393.0, 38.0), Rect.fromLTRB(1393.0, 0.5, 1405.0, 38.0)]
+[REPRO] up para 8. len=144 codeUnits=[56, 46, 32, 1499] sel=[TextSelection(baseOffset: 10, extentOffset: 1, isDirectional: false)] num=[Rect.fromLTRB(1386.4, 0.5, 1393.0, 38.0), Rect.fromLTRB(1393.0, 0.5, 1405.0, 38.0)]
+[REPRO] up para 9. len=147 codeUnits=[57, 46, 32, 1513] sel=[] num=[Rect.fromLTRB(1386.3, 0.5, 1392.9, 38.0), Rect.fromLTRB(1392.9, 0.5, 1405.0, 38.0)]
+[REPRO] up clipboard len=399 has7=false has8=false start=. של"ה (פר' וישב ד"ה
+[REPRO] done
