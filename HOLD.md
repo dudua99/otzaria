@@ -7,3 +7,5 @@
 6080, 6080b — superseded by 6080c (6.12, owner-approved third PR on a NEW branch fix/narrow-search-preview-6080c). Do NOT take 6080/6080b; 6080c is a normal queue item.
 6706r / 6610 — Y-PLONI closed our PR #6706 (6.12 14:04Z) and keeps #6610 open to submit a focused fix himself (3 regressions: links request starts before the final commentator choice; Opacity(0) still hit-tests/focuses; wait timer can be created after the BLoC closed). STOP 6706r: no QA, no PR from fix/inline-markers-single-render-6610-v2. Do not take 6610.
 6726f — ypl pushed the fix himself (af7470b722, 6.12 14:50Z: await _initialCommentators + currentSession() re-check in the viewer-ready continuation) and Y-PLONI returned #6726 to Ready (14:52Z). STOP 6726f: no push to fix/commentary-autopen-available-6650. If you already have a result, write VERDICT NOT READY 'superseded by af7470b722' and push only prbody.
+6752v2 — done: #6783 was merged upstream (6.12); v2 branch not needed
+6802b — NOT READY: PDF complete (9/9 pages, 23/23 lines); only the 'עד' picker misleads — awaiting owner decision/reporter questions
