@@ -1,1 +1,1 @@
-claimed 2026-12-06T15:36:16Z UTC: fix of #6787 (update-check button odd background) per notes/6787.md
+done: prbody/6787-fix 7f96b155c274fb382c0cb45a718461e71995305d (fix/update-check-button-background-6787 @ 39ff232cf)
