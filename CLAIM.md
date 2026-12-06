@@ -1,1 +1,1 @@
-claim qa-6739s 2026-12-06T10:26:55Z UTC: QA of feat/tab-menu-multi-selection-6739 (prbody/6739s-fix)
+done: prbody/6739s-qa ecbfc014ae44d4013f8f49b4e2ee1f3ca67a809c (branch head 766716131) 2026-12-06T11:04:46Z UTC
