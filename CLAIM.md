@@ -1,1 +1,1 @@
-2026-12-06T00:26:56Z claimed by cloud worker: fix #6742 (PDF close timeout fails indexed books)
+done: prbody/6742-fix c663800a7d999c13e21fd76deb0c31884a30fa3f (2026-12-06T00:42:18Z)
