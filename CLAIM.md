@@ -1,1 +1,1 @@
-claimed 2026-12-06T13:43:51Z UTC: fix #6756 (selection invisible over link-text highlight) per FIX.md
+done: prbody/6756-fix 8593e946d6ae2b25821d9ee8e5deff483e662ed0 (work branch fix/selection-over-mark-highlight-6756 @ 8c5707dc7; shots qa-shots/6756-real b5a3ad38a; prbody/6756-shots bdeea6aa7) 2026-12-06T14:37:03Z
