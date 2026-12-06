@@ -1,1 +1,1 @@
-claimed 2026-12-06T19:52:09Z UTC by cloud worker: fix 6805 (Beit Yosef '%' markers) per notes/6805.md
+done 2026-12-06T19:54:56Z: prbody/6805-fix f84fd43baf3e6fb206f4157e27b2006604da7c13
