@@ -10,3 +10,8 @@
   **119 lines with 261 '%'** — reproduces the release. Unit tests on v2 tree: SefariaStrayPercentMarkersTest 5/5, SefariaTurSeifMarkers* 10/10 pass.
 - 09:24Z: v1 rest (`generateSeforimDb -x :sefariasqlite:generateSefariaSqlite`) and v2 Sefaria phase started concurrently (16 GB swap file added).
   v2 allocator seeded with v1's `seforim.db.buildstate` as it stood after v1's Sefaria phase.
+- 10:17Z: v2 Sefaria phase done (53 min, run concurrently). v2 rest started 10:18Z.
+- **Sefaria-phase DB comparison v1 → v2** (every table, PK join, all columns; `stageC/sefaria_phase_changed_lines.md`):
+  every table identical (row counts and contents) **except `line`: 119 rows changed, all bookId 562 (בית יוסף), 116 חושן משפט + 3 אבן העזר,
+  only `content` and `charCount` (−1 per '%'), 261 '%' removed**; each new content == old content with `(?<=[\[(])%(?=[א-ת])` removed (119/119).
+  line ids, line_toc, tocEntry, link*, alt_toc*, version_line unchanged. The 5 other `[%`/`(%` occurrences (שערי תורת בבל ×4 `(%)`/`[%]`, פסקי הרא"ש על מגילה `(%יהודה)`) are untouched.
