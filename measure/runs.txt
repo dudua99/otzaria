@@ -1,0 +1,80 @@
+out/r_after_1.mkv: first window frame at 1.850s; 4 states
+  +     0ms     200ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   200ms      50ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   250ms      34ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   283ms    3867ms  diffFinal  0.00%  bbox None  
+out/r_after_2.mkv: first window frame at 2.017s; 4 states
+  +     0ms     133ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   133ms      17ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   150ms      67ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   216ms    3767ms  diffFinal  0.00%  bbox None  
+out/r_after_3.mkv: first window frame at 1.817s; 4 states
+  +     0ms     167ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   166ms     117ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   283ms     167ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   450ms    3733ms  diffFinal  0.00%  bbox None  
+out/r_after_4.mkv: first window frame at 1.817s; 4 states
+  +     0ms     150ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   150ms      17ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   166ms     167ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   333ms    3850ms  diffFinal  0.00%  bbox None  
+out/r_after_5.mkv: first window frame at 1.983s; 4 states
+  +     0ms     417ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   417ms      17ms  diffFinal  1.91%  bbox (860, 1056, 440, 636)  INDICATOR
+  +   434ms      33ms  diffFinal  1.93%  bbox (860, 1056, 440, 636)  INDICATOR
+  +   467ms    3550ms  diffFinal  0.00%  bbox None  
+out/r_after_6.mkv: first window frame at 1.550s; 4 states
+  +     0ms     184ms  diffFinal 23.09%  bbox (0, 1916, 0, 1028)  
+  +   183ms      84ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   267ms      83ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   350ms    4100ms  diffFinal  0.00%  bbox None  
+out/r_after_7.mkv: first window frame at 1.883s; 4 states
+  +     0ms      51ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +    50ms      51ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   100ms      51ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   150ms    3967ms  diffFinal  0.00%  bbox None  
+out/r_after_8.mkv: first window frame at 2.150s; 3 states
+  +     0ms     100ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   100ms     167ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   267ms    3583ms  diffFinal  0.00%  bbox None  
+out/r_before_1.mkv: first window frame at 2.450s; 3 states
+  +     0ms     284ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   283ms     234ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   517ms    3033ms  diffFinal  0.00%  bbox None  
+out/r_before_2.mkv: first window frame at 1.833s; 4 states
+  +     0ms      84ms  diffFinal 23.08%  bbox (0, 1916, 0, 1028)  
+  +    84ms      50ms  diffFinal 23.10%  bbox (0, 1916, 0, 1028)  
+  +   134ms     100ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   234ms    3933ms  diffFinal  0.00%  bbox None  
+out/r_before_3.mkv: first window frame at 1.800s; 5 states
+  +     0ms     350ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   350ms      50ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   400ms      67ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   467ms     100ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   567ms    3633ms  diffFinal  0.00%  bbox None  
+out/r_before_4.mkv: first window frame at 1.867s; 3 states
+  +     0ms     183ms  diffFinal 23.08%  bbox (0, 1916, 0, 1028)  
+  +   183ms      67ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   250ms    3883ms  diffFinal  0.00%  bbox None  
+out/r_before_5.mkv: first window frame at 2.017s; 4 states
+  +     0ms     150ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   150ms      33ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   183ms      84ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   266ms    3717ms  diffFinal  0.00%  bbox None  
+out/r_before_6.mkv: first window frame at 1.667s; 4 states
+  +     0ms     367ms  diffFinal 23.08%  bbox (0, 1916, 0, 1028)  
+  +   366ms      17ms  diffFinal  1.91%  bbox (860, 1056, 440, 636)  INDICATOR
+  +   383ms      50ms  diffFinal  1.93%  bbox (860, 1056, 440, 636)  INDICATOR
+  +   433ms    3900ms  diffFinal  0.00%  bbox None  
+out/r_before_7.mkv: first window frame at 1.750s; 5 states
+  +     0ms     100ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   100ms      34ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   133ms      84ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   217ms     117ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   333ms    3917ms  diffFinal  0.00%  bbox None  
+out/r_before_8.mkv: first window frame at 1.700s; 5 states
+  +     0ms     184ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   183ms     117ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   300ms      67ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   367ms     200ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   567ms    3733ms  diffFinal  0.00%  bbox None  

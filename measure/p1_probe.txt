@@ -1,0 +1,6 @@
+PROBE TextBook builder 1796636598572 TextBookInitial בראשית
+PROBE Delayed.init 1796636598572
+PROBE TextBook builder 1796636598634 TextBookLoading בראשית
+PROBE LoadingIndicator.build 1796636598883 msg=טוען את הספר icon=true size=null
+PROBE TextBook builder 1796636599247 TextBookLoaded בראשית
+t0=1796636598.037571265

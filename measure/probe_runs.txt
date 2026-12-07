@@ -1,0 +1,23 @@
+out/p2_1.mkv: first window frame at 2.417s; 4 states
+  +     0ms     133ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   133ms      67ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   200ms      83ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   283ms    3300ms  diffFinal  0.00%  bbox None  
+out/p2_2.mkv: first window frame at 2.150s; 3 states
+  +     0ms     150ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   150ms     100ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   250ms    3600ms  diffFinal  0.00%  bbox None  
+out/p2_3.mkv: first window frame at 2.267s; 3 states
+  +     0ms     267ms  diffFinal 23.05%  bbox (0, 1916, 0, 1028)  
+  +   266ms     367ms  diffFinal 23.07%  bbox (0, 1916, 0, 1028)  
+  +   633ms    3100ms  diffFinal  0.00%  bbox None  
+out/p1.mkv: first window frame at 1.917s; 6 states
+  +     0ms     117ms  diffFinal  1.94%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   116ms      17ms  diffFinal  1.95%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   133ms      34ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   166ms      34ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   200ms     133ms  diffFinal  1.96%  bbox (212, 1056, 12, 636)  INDICATOR
+  +   333ms    3750ms  diffFinal  0.00%  bbox None  
+out/p2_1.log LoadingIndicator.build count: 0
+out/p2_2.log LoadingIndicator.build count: 0
+out/p2_3.log LoadingIndicator.build count: 0
