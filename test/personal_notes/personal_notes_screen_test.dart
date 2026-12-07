@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kosher_dart/kosher_dart.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/core/ui_snack.dart';
 import 'package:otzaria/data/data_providers/book_composite_key.dart';
@@ -36,6 +37,7 @@ import 'package:otzaria/personal_notes/widgets/personal_note_content_view.dart';
 import 'package:otzaria/personal_notes/widgets/personal_note_link_dialog.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/tools/calendar/helpers/calendar_date_helpers.dart';
 import 'package:otzaria/widgets/lists/nav_tree_tile.dart';
 
 import '../test_helpers/memory_cache_provider.dart';
@@ -1275,6 +1277,152 @@ void main() {
       TargetPlatform.android,
     }),
   );
+
+  group('סינון לפי תאריך עברי (issue #6822)', () {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    DateTime daysAgo(int days) =>
+        DateTime(today.year, today.month, today.day - days);
+
+    PersonalNote noteAt(String id, String content, DateTime updatedAt) =>
+        PersonalNote(
+          id: id,
+          bookId: 'ספר תאריכים',
+          lineNumber: 1,
+          displayTitle: 'כותרת $id',
+          lastKnownLineNumber: null,
+          status: PersonalNoteStatus.located,
+          content: content,
+          contentPlain: content,
+          contentFormat: PersonalNoteContentFormat.plain,
+          createdAt: updatedAt,
+          updatedAt: updatedAt,
+        );
+
+    Future<void> pumpDatedNotes(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1200, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final notes = [
+        noteAt('old', 'הערה ישנה', daysAgo(60)),
+        noteAt('mid', 'הערה אמצעית', daysAgo(20)),
+        noteAt('new', 'הערה חדשה', today),
+      ];
+      final repository = FakePersonalNotesRepository(
+        books: [
+          BookNotesInfo(
+            bookId: 'ספר תאריכים',
+            noteCount: notes.length,
+            lastUpdated: today,
+          ),
+        ],
+        notesByBookId: {'ספר תאריכים': notes},
+      );
+      final personalNotesBloc = PersonalNotesBloc(repository: repository);
+      final settingsBloc = SettingsBloc(repository: SettingsRepository());
+      final libraryBloc = MockLibraryBloc();
+      whenListen(
+        libraryBloc,
+        const Stream<LibraryState>.empty(),
+        initialState: LibraryState(
+          library: Library(categories: []),
+          isLoading: false,
+          currentCategory: null,
+        ),
+      );
+      addTearDown(personalNotesBloc.close);
+      addTearDown(settingsBloc.close);
+      await tester.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider<SettingsBloc>.value(value: settingsBloc),
+            BlocProvider<LibraryBloc>.value(value: libraryBloc),
+            BlocProvider<PersonalNotesBloc>.value(value: personalNotesBloc),
+          ],
+          child: MaterialApp(
+            navigatorKey: navigatorKey,
+            home: Scaffold(
+              body: PersonalNotesManagerScreen(repository: repository),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    String hebrewMonthTitle(JewishDate date) =>
+        '${getHebrewMonthNameFor(date)} ${formatHebrewYear(date.getJewishYear())}';
+
+    /// בוחר [date] ברשת החודש העברי שבדיאלוג הפתוח ומאשר ב-[confirmText].
+    Future<void> pickHebrewDay(
+      WidgetTester tester,
+      DateTime date,
+      String confirmText,
+    ) async {
+      final target = JewishDate.fromDateTime(date);
+      final title = hebrewMonthTitle(target);
+      for (var i = 0; i < 3 && find.text(title).evaluate().isEmpty; i++) {
+        await tester.tap(find.byTooltip('חודש קודם'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text(title), findsOneWidget);
+      await tester.tap(
+        find.widgetWithText(
+          InkWell,
+          formatHebrewDay(target.getJewishDayOfMonth()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(confirmText));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('בורר התאריך מציג את החודש העברי הנוכחי', (tester) async {
+      await pumpDatedNotes(tester);
+
+      await tester.tap(find.byTooltip('סנן לפי תאריך'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('בחר תאריך התחלה'), findsOneWidget);
+      expect(
+        find.text(hebrewMonthTitle(JewishDate.fromDateTime(today))),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('בחירת טווח עברי מסננת הערות ומציגה את הטווח בעברית', (
+      tester,
+    ) async {
+      await pumpDatedNotes(tester);
+      expect(find.text('הערה ישנה'), findsOneWidget);
+      expect(find.text('הערה אמצעית'), findsOneWidget);
+      expect(find.text('הערה חדשה'), findsOneWidget);
+
+      final start = daysAgo(30);
+      final end = daysAgo(10);
+      await tester.tap(find.byTooltip('סנן לפי תאריך'));
+      await tester.pumpAndSettle();
+      await pickHebrewDay(tester, start, 'הבא');
+      expect(find.text('בחר תאריך סיום'), findsOneWidget);
+      await pickHebrewDay(tester, end, 'סנן');
+
+      expect(find.text('הערה ישנה'), findsNothing);
+      expect(find.text('הערה אמצעית'), findsOneWidget);
+      expect(find.text('הערה חדשה'), findsNothing);
+      expect(
+        find.text(
+          'מציג הערות מ-${getHebrewDateFormattedAsString(start)} '
+          'עד ${getHebrewDateFormattedAsString(end)}',
+        ),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byTooltip('נקה סינון תאריך'));
+      await tester.pumpAndSettle();
+      expect(find.text('הערה ישנה'), findsOneWidget);
+      expect(find.text('הערה חדשה'), findsOneWidget);
+    });
+  });
 
   group('noteWithinDateRange - סינון לפי טווח תאריכים', () {
     PersonalNote noteUpdatedAt(DateTime updatedAt) => PersonalNote(
