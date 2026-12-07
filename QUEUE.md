@@ -2,6 +2,16 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 6822 feature   (7.12: milestone 0.9.99, from-app report; palmoni5: "מסתמא כדאי רק תאריך עברי" — notes date filter picks HEBREW dates only, no toggle; notes/6822.md)
+6524 bug   (7.12 refill: assigned dudua99, Linux 'ג'יבריש'; text+comments: notes/6524-input.md)
+6708 bug   (7.12 refill: assigned dudua99, 'לפעמים עם מקף ולפעמים בלי'; text+comments: notes/6708-input.md)
+6793 bug   (7.12 refill: sending reports from the app; text+comments: notes/6793-input.md)
+6679 bug   (7.12 refill: duplicate searches, 7 comments — read them all; text+comments: notes/6679-input.md)
+6522 bug   (7.12 refill: performance on Linux, CPU instead of GPU — measure first; if it is a platform/driver limit say so; text+comments: notes/6522-input.md)
+3433 feature-default   (7.12 refill: keyboard-shortcut discoverability; text+comments: notes/3433-input.md; NO new setting)
+6592 feature-default   (7.12 refill: navigation suggestion; text+comments: notes/6592-input.md; NO new setting)
+6795 feature-default   (7.12 refill: bookmarks panel suggestion; text+comments: notes/6795-input.md; NO new setting)
+6663 feature-default   (7.12 refill: 'ביוגרפיה' (Android); if it is a library-content request and not app code, report NOT APP and stop; text+comments: notes/6663-input.md; NO new setting)
+6796 feature-default   (7.12 refill: 'ספרים נוספים'; if it is a library-content request and not app code, report NOT APP and stop; text+comments: notes/6796-input.md)
 6080cv2 bug   (7.12: the 6080c branch does NOT compile on current dev (duplicate didUpdateWidget in TantivySearchResults: dev + f70d792dc) — rebuild as fix/narrow-search-preview-6080c-v2 by cherry-pick on dev, merge the two didUpdateWidget semantically, re-verify all failing-first tests + suites; no merge, no force; notes/6080cv2.md)
 6810f bug   (7.12: owner-approved — YMP112's PR #6810 (#6798) fails CI Analyze: test fake _RecordingReaderCoordinator.openTab lacks the new reuseOnlyAtSameLocation param; one-line fix on a copy of his branch, verify analyze+tests, push fix/6798-locate-new-tab-ci; coordinator opens a PR INTO his branch; notes/6810f.md)
 6809i bug   (7.12: owner-approved — add IndexedDB migration to the #6809 per-plugin-origin switch (leaflet/book editors keep projects in IndexedDB); continue on fix/plugin-origin-per-plugin-windows-6809; failing tests first; notes/6809i.md)

@@ -1,6 +1,6 @@
 # #6524 [דיווח מהתוכנה] ג'יבריש
-filed: 2026-12-01 by app/otzaria-bot | labels: bug,from-app,platform:linux | assigned: - | milestone: 0.9.99
-(collected locally 1.12.2026 — api.github.com is blocked in the cloud; app-report links are admin-only)
+filed: 2026-12-01 by app/otzaria-bot | labels: bug,from-app,platform:linux | assigned: dudua99 | milestone: 0.9.99
+(collected locally 7.12.2026 — api.github.com is blocked in the cloud; app-report links are admin-only)
 
 ### תיאור
 
@@ -18,8 +18,8 @@ filed: 2026-12-01 by app/otzaria-bot | labels: bug,from-app,platform:linux | ass
 <!-- app-report: 86f5ce45-4edd-4307-ab24-b692bb6f4dde -->
 <!-- app-labels: from-app, bug, platform:linux -->
 
-## Comments
-**otzaria-bot** 2026-12-01T19:15:
+## comments
+### otzaria-bot 2026-12-01T19:15
 **נשלח מייל למדווח**
 
 נושא: גבי הדיווח על ג'יבריש
@@ -33,10 +33,10 @@ filed: 2026-12-01 by app/otzaria-bot | labels: bug,from-app,platform:linux | ass
 
 <!-- app-report-contact: 86f5ce45-4edd-4307-ab24-b692bb6f4dde -->
 
-**palmoni5** 2026-12-02T11:49:
+### palmoni5 2026-12-02T11:49
 #6557
 
-**otzaria-bot** 2026-12-02T18:55:
+### otzaria-bot 2026-12-02T18:55
 **נשלח מייל למדווח**
 
 נושא: גבי הדיווח על ג'יבריש — שאלה נוספת
