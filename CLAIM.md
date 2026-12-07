@@ -1,3 +1,3 @@
 fix-6776
-2026-12-07T08:40:47Z
-cloud worker: continue fix 6776 from fix/reader-title-no-selection-6776 (previous claim stale/removed), re-verify per FIX.md
+2026-12-07T09:28:38Z
+done: prbody/6776-fix a55c4311d (work branch fix/reader-title-no-selection-6776 @ 77ac21f25)
