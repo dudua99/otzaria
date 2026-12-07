@@ -15,3 +15,5 @@
   every table identical (row counts and contents) **except `line`: 119 rows changed, all bookId 562 (בית יוסף), 116 חושן משפט + 3 אבן העזר,
   only `content` and `charCount` (−1 per '%'), 261 '%' removed**; each new content == old content with `(?<=[\[(])%(?=[א-ת])` removed (119/119).
   line ids, line_toc, tocEntry, link*, alt_toc*, version_line unchanged. The 5 other `[%`/`(%` occurrences (שערי תורת בבל ×4 `(%)`/`[%]`, פסקי הרא"ש על מגילה `(%יהודה)`) are untouched.
+- 12:36Z: **v1 full build done** (rest 192 min, BUILD SUCCESSFUL). v1 vs published v41 `library_stats.json`: books 8270 = 8270, lines 7,934,869 = 7,934,869
+  (links 4,454,193 vs 7,005,434: LINKER links come from the GPU relink, not run locally — same on both sides). Final v1 DB: בית יוסף (562) 119 lines / 261 '%'.
