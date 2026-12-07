@@ -1,1 +1,1 @@
-claimed 2026-12-07T13:33:42Z UTC: fix-3500 (sweep; recheck first)
+done: prbody/3500-fix 37641bfe909e83f291933dced28fc4cdea8e3d52 (2026-12-07T13:34:04Z)
