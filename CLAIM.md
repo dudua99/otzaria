@@ -1,3 +1,2 @@
-claim qa-6080cv2
-2026-12-07 10:11 UTC
-Independent QA of fix/narrow-search-preview-6080c-v2 @ ad29dc148 per QA.md
+done: prbody/6080cv2-qa da61e54b75ce358da7e5e3cc6a7bd29ef069ca22
+2026-12-07 11:55 UTC
