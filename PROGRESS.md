@@ -6,3 +6,7 @@
 - Trees: v1 = SeforimLibrary adb91b28 + local_workarounds; v2 = adb91b28 + `git am fix-6805.patch` (→ a061a1a5, applied cleanly) + local_workarounds.
   SeforimMagicIndexer a5a0245b in both. JDK Oracle 25.0.5.1.
 - 08:36Z: v1 Sefaria phase (`:sefariasqlite:generateSefariaSqlite`) started.
+- 09:23Z: v1 Sefaria phase done (49 min). v1 seforim.db after the Sefaria phase: book `בית יוסף` = local id 562 (published v41 id 3900; local ids differ),
+  **119 lines with 261 '%'** — reproduces the release. Unit tests on v2 tree: SefariaStrayPercentMarkersTest 5/5, SefariaTurSeifMarkers* 10/10 pass.
+- 09:24Z: v1 rest (`generateSeforimDb -x :sefariasqlite:generateSefariaSqlite`) and v2 Sefaria phase started concurrently (16 GB swap file added).
+  v2 allocator seeded with v1's `seforim.db.buildstate` as it stood after v1's Sefaria phase.
