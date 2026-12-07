@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+6080cv2 bug   (7.12: the 6080c branch does NOT compile on current dev (duplicate didUpdateWidget in TantivySearchResults: dev + f70d792dc) — rebuild as fix/narrow-search-preview-6080c-v2 by cherry-pick on dev, merge the two didUpdateWidget semantically, re-verify all failing-first tests + suites; no merge, no force; notes/6080cv2.md)
 6810f bug   (7.12: owner-approved — YMP112's PR #6810 (#6798) fails CI Analyze: test fake _RecordingReaderCoordinator.openTab lacks the new reuseOnlyAtSameLocation param; one-line fix on a copy of his branch, verify analyze+tests, push fix/6798-locate-new-tab-ci; coordinator opens a PR INTO his branch; notes/6810f.md)
 6809i bug   (7.12: owner-approved — add IndexedDB migration to the #6809 per-plugin-origin switch (leaflet/book editors keep projects in IndexedDB); continue on fix/plugin-origin-per-plugin-windows-6809; failing tests first; notes/6809i.md)
 6806t bug   (7.12: split from #6806 — small single blink when a TEXT book appears: TextBookLoading's LoadingIndicator shows 84-151ms centred before the text (measured by 6806-fix); measure with the same real-app pipeline, regression-first, root fix (no masking), failing test; notes/6806t.md)
