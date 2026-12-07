@@ -57,6 +57,7 @@ import 'package:otzaria/shortcuts/current_window_search_activator.dart';
 import 'package:otzaria/widgets/widgets_exports.dart';
 import 'package:otzaria/theme/theme_exports.dart';
 import 'package:otzaria/tools/calendar/helpers/calendar_date_helpers.dart';
+import 'package:otzaria/tools/calendar/widgets/calendar_date_picker_panel.dart';
 
 class PersonalNotesManagerScreen extends StatefulWidget {
   const PersonalNotesManagerScreen({
@@ -288,38 +289,33 @@ class _PersonalNotesManagerScreenState
     _scheduleSearch();
   }
 
-  /// פתיחת בורר טווח תאריכים לסינון ההערות לפי תאריך עדכון.
+  /// פתיחת בורר טווח תאריכים עבריים לסינון ההערות לפי תאריך עדכון.
   ///
-  /// משתמש בשני דיאלוגי [showDatePicker] קומפקטיים ברצף (תחילה תאריך התחלה ואז
-  /// תאריך סיום) במקום [showDateRangePicker] מסך-מלא — כך מקבלים דיאלוג קטן רגיל
-  /// עם ניווט נוח בין חודשים ושנים.
+  /// שני דיאלוגים קומפקטיים ברצף (תחילה תאריך התחלה ואז תאריך סיום) עם רשת
+  /// החודש העברי של לוח השנה.
   Future<void> _pickDateRange() async {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final firstDate = DateTime(2000);
 
-    final start = await showDatePicker(
-      context: context,
+    final start = await _pickHebrewDate(
+      title: 'בחר תאריך התחלה',
+      confirmText: 'הבא',
       firstDate: firstDate,
       lastDate: today,
       initialDate: _dateRange?.start ?? today,
-      helpText: 'בחר תאריך התחלה',
-      cancelText: 'ביטול',
-      confirmText: 'הבא',
     );
     if (!mounted || start == null) return;
 
     final previousEnd = _dateRange?.end;
-    final end = await showDatePicker(
-      context: context,
+    final end = await _pickHebrewDate(
+      title: 'בחר תאריך סיום',
+      confirmText: 'סנן',
       firstDate: start,
       lastDate: today,
       initialDate: (previousEnd != null && !previousEnd.isBefore(start))
           ? previousEnd
           : today,
-      helpText: 'בחר תאריך סיום',
-      cancelText: 'ביטול',
-      confirmText: 'סנן',
     );
     if (!mounted || end == null) return;
 
@@ -329,15 +325,47 @@ class _PersonalNotesManagerScreenState
     _scheduleSearch();
   }
 
+  Future<DateTime?> _pickHebrewDate({
+    required String title,
+    required String confirmText,
+    required DateTime initialDate,
+    required DateTime firstDate,
+    required DateTime lastDate,
+  }) async {
+    var picked = initialDate;
+    final confirmed = await showDialogUntilTornDown<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AppDialog.twoActions(
+          title: title,
+          icon: OtzariaIcons.calendar_24_regular,
+          cancelText: 'ביטול',
+          confirmText: confirmText,
+          handleEnterKey: false,
+          customContent: SizedBox(
+            width: 340,
+            child: CalendarDatePickerPanel(
+              selectedDate: picked,
+              currentDate: lastDate,
+              firstDate: firstDate,
+              lastDate: lastDate,
+              showHebrew: true,
+              bodyHeight: 290,
+              onDateChanged: (date) => setDialogState(() => picked = date),
+            ),
+          ),
+        ),
+      ),
+    );
+    return confirmed == true ? picked : null;
+  }
+
   void _clearDateRange() {
     setState(() {
       _dateRange = null;
     });
     _scheduleSearch();
   }
-
-  /// פורמט תאריך לועזי קצר להצגה בבאנר הסינון.
-  String _formatDate(DateTime date) => '${date.day}/${date.month}/${date.year}';
 
   void requestKeyboardFocus() {
     if (!mounted || !_windowFocusNode.canRequestFocus) return;
@@ -1445,7 +1473,8 @@ class _PersonalNotesManagerScreenState
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'מציג הערות מ-${_formatDate(range.start)} עד ${_formatDate(range.end)}',
+              'מציג הערות מ-${getHebrewDateFormattedAsString(range.start)} '
+              'עד ${getHebrewDateFormattedAsString(range.end)}',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: cs.onSecondaryContainer,
                 fontWeight: FontWeight.w600,
