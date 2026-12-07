@@ -1,6 +1,4 @@
-FAILED: IN PROGRESS (BEFORE phase running)
+FAILED: IN PROGRESS (branch-based phases running)
 
-Re-run of the #6080c real-app captures from scratch (previous qa-shots/6080c-real files not reused).
-- Env ready: Ubuntu 24.04 native, Flutter 3.50.1, Rust 1.100.1, clang 14, WPE 2.48.7 (sha ok, release-URL fallback) + lunar libicu72/libavif15/libdav1d6 + libjpeg62 (2.1.5, no SIMD).
-- Library v41-20261126162443 DB + index, all sha256 verified.
-- BEFORE = upstream/dev 1453f4f57e24b7f4307fa29e81ff0ed1e417f26e; AFTER = local shots-after-6080c 9d79dadd7 (13 clean cherry-picks).
+- upstream/dev 1453f4f57 + 13 cherry-picks applied textually clean but AFTER does not compile (duplicate `didUpdateWidget` in TantivySearchResults: dev added one, f70d792dc adds another). Per task.md: BEFORE = base 950b62382c, AFTER = head 8d4ccb0a07 (plus mid = b5a1839c5e, the #6727 state before the toolbar fix).
+- upstream/dev BEFORE run done (220 at window 1205: click opens the book, no preview). mid on dev+7 commits: "הגדל טקסט" R1128 > panel R1116 (cut).
