@@ -1,1 +1,1 @@
-claimed 2026-12-07T13:32:03Z UTC: fix-6795 (feature-default bookmarks per workspace; recheck first)
+done: prbody/6795-fix 479629b0fb5688636e9e7edd0096a680965030a9 (2026-12-07T13:33:02Z)
