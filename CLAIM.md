@@ -1,3 +1,3 @@
 fix-6806t
-2026-12-07T09:12:16Z
-FIX of 6806t (text book open blink) per FIX.md + notes/6806t.md -> fix/text-book-open-blink-6806t (previous claim from 2026-12-06T23:47Z was stale/removed)
+2026-12-07T10:13:47Z
+done: prbody/6806t-fix ad66511251f391a30895edd9d2974ea81ddf890a (NOT READY / NEEDS REPORT)
