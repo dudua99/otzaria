@@ -17,3 +17,5 @@
   line ids, line_toc, tocEntry, link*, alt_toc*, version_line unchanged. The 5 other `[%`/`(%` occurrences (שערי תורת בבל ×4 `(%)`/`[%]`, פסקי הרא"ש על מגילה `(%יהודה)`) are untouched.
 - 12:36Z: **v1 full build done** (rest 192 min, BUILD SUCCESSFUL). v1 vs published v41 `library_stats.json`: books 8270 = 8270, lines 7,934,869 = 7,934,869
   (links 4,454,193 vs 7,005,434: LINKER links come from the GPU relink, not run locally — same on both sides). Final v1 DB: בית יוסף (562) 119 lines / 261 '%'.
+- 13:21Z: v2 full build done (rest 182 min). 13:41Z: producePatchAndVerify ✅ verified (20 min). Full SQL comparison done.
+  Result: main text exactly as expected (119 lines / 261 '%', book contentHash), **plus 119 `version_line` rows** NULL → uncleaned copy → VERDICT NOT READY (see VERDICT.md).
