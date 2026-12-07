@@ -10,3 +10,4 @@
 6752v2 — done: #6783 was merged upstream (6.12); v2 branch not needed
 6802b — NOT READY: PDF complete (9/9 pages, 23/23 lines); only the 'עד' picker misleads — awaiting owner decision/reporter questions
 6806 — waits for Otzaria/pdfrx#24 (opened 7.12 by the coordinator from dudua99/pdfrx fix/partial-image-relayout-6806 @ 36134cb, stacked on pin 323ce855). After it merges: the coordinator adds the pin-bump commit to fix/pdf-restore-flicker-6806 and opens the app PR. Workers: do NOT touch 6806.
+- 6806t — NOT READY (7.12 10:13Z): the measured blink matches the native splash fade, not TextBookLoading; waits for the owner's answer (Windows observation). Branch fix/text-book-open-blink-6806t @ f0e4a6050 kept, no PR. Workers: do NOT touch 6806t.
