@@ -9,3 +9,4 @@
 6726f — ypl pushed the fix himself (af7470b722, 6.12 14:50Z: await _initialCommentators + currentSession() re-check in the viewer-ready continuation) and Y-PLONI returned #6726 to Ready (14:52Z). STOP 6726f: no push to fix/commentary-autopen-available-6650. If you already have a result, write VERDICT NOT READY 'superseded by af7470b722' and push only prbody.
 6752v2 — done: #6783 was merged upstream (6.12); v2 branch not needed
 6802b — NOT READY: PDF complete (9/9 pages, 23/23 lines); only the 'עד' picker misleads — awaiting owner decision/reporter questions
+6806 — waits for Otzaria/pdfrx#24 (opened 7.12 by the coordinator from dudua99/pdfrx fix/partial-image-relayout-6806 @ 36134cb, stacked on pin 323ce855). After it merges: the coordinator adds the pin-bump commit to fix/pdf-restore-flicker-6806 and opens the app PR. Workers: do NOT touch 6806.
