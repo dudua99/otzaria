@@ -1,1 +1,1 @@
-claimed 2026-12-07T13:55:10Z by cloud worker: fix #5478 per FIX.md (auto 7.12 sweep, feature-default)
+done: prbody/5478-fix 06315fdef2f337cc8e204be2d8afa85162c33013 (NOT READY: already merged #6221 + needs report/new setting)
