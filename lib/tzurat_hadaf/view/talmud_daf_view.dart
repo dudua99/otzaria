@@ -337,7 +337,7 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
               details: error,
             );
           }
-          return const _DelayedLoading();
+          return const DelayedLoadingIndicator();
         }
         // Ctrl+גלגלת מגדילה את הדף, לא את גופן הטקסט של מסך הספר.
         return CtrlWheelZoomOptOut(
@@ -437,33 +437,3 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
 
 /// צד הלחצן במסך: ימין אחורה, שמאל קדימה, כמו בספר עברי וב-PDF.
 enum _Edge { right, left }
-
-/// מחוון טעינה שמופיע רק אם העמוד לא הוכן תוך זמן קצר, כדי שעמוד שמוכן
-/// כעבור עשרות מילישניות יופיע בלי הבהוב של ספינר.
-class _DelayedLoading extends StatefulWidget {
-  const _DelayedLoading();
-
-  @override
-  State<_DelayedLoading> createState() => _DelayedLoadingState();
-}
-
-class _DelayedLoadingState extends State<_DelayedLoading> {
-  Timer? _timer;
-  bool _show = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer(AppTokens.animNormal, () => setState(() => _show = true));
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) =>
-      _show ? const LoadingIndicator() : const SizedBox.expand();
-}

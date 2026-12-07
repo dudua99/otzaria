@@ -340,7 +340,7 @@ Never add a raw `AlertDialog`/`Dialog`/`TextButton`/`FilledButton`/`OutlinedButt
 | Cards and results | `AppCard`, `ResultCardFrame`, `ToolResultCardShell`, `ToolResultsHeader`, `MetaChip` | `lib/widgets/layout/` |
 | Section headings | `AppSectionLabel` | `lib/widgets/text/` |
 | Link inside text, colour choice circle | `AppInlineLink` / `AppColorSwatch` | `lib/widgets/text/`, `lib/widgets/controls/` |
-| Loading, empty, error, notices | `LoadingIndicator` / `SkeletonLines`, `OtzariaEmptyState`, `OtzariaErrorState`, `AppInfoBanner`, `UiSnack` | `lib/widgets/feedback/`, `lib/core/ui_snack.dart` |
+| Loading, empty, error, notices | `LoadingIndicator` / `DelayedLoadingIndicator` / `SkeletonLines`, `OtzariaEmptyState`, `OtzariaErrorState`, `AppInfoBanner`, `UiSnack` | `lib/widgets/feedback/`, `lib/core/ui_snack.dart` |
 | Screen layout | `AppTopBar`, `ToolScaffold`, `AdaptiveSidePane` / `ContextOverlayPanel` (dimensions from `SidePaneSpecs`), `NavSidePanel`, `SearchResultNavigator` | `lib/widgets/layout/`, `lib/widgets/navigation/` |
 | Settings | `SettingsCard` and its tiles (`SettingsSwitchTile`, `SettingsDropdownTile`, `SettingsSegmentedTile`, `SettingsSliderTile`, `SettingsPathTile`, `SettingsActionTile`) | `lib/settings/widgets/` |
 | Window caption (Windows) | `AppWindowCaption`, `AppCaptionIconButton` | `lib/core/windowing/` |

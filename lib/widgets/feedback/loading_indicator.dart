@@ -1,5 +1,44 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:otzaria/theme/theme_exports.dart';
+
+/// מחוון טעינה ([child]) שמופיע רק אם הטעינה לא הסתיימה תוך
+/// [AppTokens.animNormal], כדי שתוכן שמוכן כעבור עשרות מילישניות יופיע בלי
+/// הבהוב של ספינר (issue #6806).
+class DelayedLoadingIndicator extends StatefulWidget {
+  final Widget child;
+
+  const DelayedLoadingIndicator({
+    super.key,
+    this.child = const LoadingIndicator(),
+  });
+
+  @override
+  State<DelayedLoadingIndicator> createState() =>
+      _DelayedLoadingIndicatorState();
+}
+
+class _DelayedLoadingIndicatorState extends State<DelayedLoadingIndicator> {
+  late final Timer _timer;
+  bool _show = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(AppTokens.animNormal, () => setState(() => _show = true));
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      _show ? widget.child : const SizedBox.expand();
+}
 
 /// מצב טעינה: ספינר ממורכז, אופציונלית עם הודעה מתחתיו ([message]) ואייקון
 /// מערכת במרכז הטבעת ([icon]).

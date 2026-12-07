@@ -751,6 +751,17 @@ void main() {
       expect(find.byType(Icon), findsNothing);
     });
 
+    testWidgets('DelayedLoadingIndicator: ריק עד animNormal, ואז המחוון', (
+      tester,
+    ) async {
+      await pumpInApp(tester, const DelayedLoadingIndicator());
+      expect(find.byType(LoadingIndicator), findsNothing);
+      await tester.pump(AppTokens.animNormal - const Duration(milliseconds: 1));
+      expect(find.byType(LoadingIndicator), findsNothing);
+      await tester.pump(const Duration(milliseconds: 1));
+      expect(find.byType(LoadingIndicator), findsOneWidget);
+    });
+
     testWidgets('inline: 16 על 16, עובי 2, בצבע שהועבר', (tester) async {
       await pumpInApp(
         tester,

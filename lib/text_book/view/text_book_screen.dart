@@ -990,10 +990,12 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
                       ),
                     ),
                     Expanded(
-                      child: LoadingIndicator(
-                        strokeWidth: 3,
-                        icon: OtzariaIcons.book_open_medium_24_regular,
-                        message: context.settingsText('טוען את הספר'),
+                      child: DelayedLoadingIndicator(
+                        child: LoadingIndicator(
+                          strokeWidth: 3,
+                          icon: OtzariaIcons.book_open_medium_24_regular,
+                          message: context.settingsText('טוען את הספר'),
+                        ),
                       ),
                     ),
                   ],

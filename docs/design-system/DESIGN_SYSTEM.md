@@ -593,7 +593,7 @@ AppMotion.scroll(context, AppTokens.animPanelSlide,
 
 | מצב | רכיב | הערות |
 |---|---|---|
-| טעינה, מסך או חלונית | `LoadingIndicator`, ועם הודעה `LoadingIndicator(message:)`, ועם אייקון `otzaria_icons` במרכז הטבעת `LoadingIndicator(icon:)` (מסכי טעינת ספרייה וספר: `strokeWidth: 3`) | חלקי: נשארו 45 מופעי `CircularProgressIndicator` גולמיים ב־baseline של UIL-013, מחוץ ל־`lib/widgets/feedback` (התקדמות מדודה, `value:`, יש לה רכיב משותף רק ב־inline) |
+| טעינה, מסך או חלונית | `LoadingIndicator`, ועם הודעה `LoadingIndicator(message:)`, ועם אייקון `otzaria_icons` במרכז הטבעת `LoadingIndicator(icon:)` (מסכי טעינת ספרייה וספר: `strokeWidth: 3`). טעינה שלרוב מסתיימת מהר (פתיחת ספר טקסט, דף בצורת הדף): `DelayedLoadingIndicator(child:)`, שמציג את המחוון רק אחרי `AppTokens.animNormal`, בלי הבהוב (#6806) | חלקי: נשארו 45 מופעי `CircularProgressIndicator` גולמיים ב־baseline של UIL-013, מחוץ ל־`lib/widgets/feedback` (התקדמות מדודה, `value:`, יש לה רכיב משותף רק ב־inline) |
 | טעינה, inline | `LoadingIndicator.inline()` (‏16px, ‏stroke 2); עם `value:` טבעת התקדמות מדודה | |
 | טעינה, חלונית צרה עם הודעה | `LoadingIndicator.compact(message:)` (הוכרע 18.11.2026): ספינר 24, עובי 2, ההודעה מתחתיו ב־`bodySmall`. משמש את חלוניות המפרשים. גודל ההודעה אינו עוקב אחרי גופן המפרשים | |
 | טעינה, שלד (skeleton) | `SkeletonLines` (רוחב כחלק מהמקום שקיבלו) | |
