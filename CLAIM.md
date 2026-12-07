@@ -1,1 +1,1 @@
-claimed 2026-12-07T13:31:19Z UTC: fix #6522 per FIX.md (sweep/refill)
+done: prbody/6522-fix 898f9befe851733a4b2a4437e4b11aa38f301291 (2026-12-07T13:31:45Z)
