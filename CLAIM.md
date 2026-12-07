@@ -1,3 +1,3 @@
 qa-6806
-2026-12-07T08:26:55Z
-TAKEOVER of stale claim (from 2026-12-06T23:36Z). QA of fix/pdf-restore-flicker-6806 (pdfrx fork.patch) per QA.md
+2026-12-07T09:11:56Z
+done: prbody/6806-qa 75b988910cc6127149be2727c86455041d7fd9e2
