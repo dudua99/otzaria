@@ -1,1 +1,1 @@
-claimed 2026-12-07T13:33:14Z UTC: fix-6796 (recheck: maintainer said no)
+done: prbody/6796-fix 7f831eb607086785d24c87b5f3410fce3af5a7b0 (2026-12-07T13:33:33Z)
