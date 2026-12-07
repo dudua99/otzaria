@@ -1,1 +1,1 @@
-claimed 2026-12-07T09:46:59Z: QA of prbody/6776-fix (fix/reader-title-no-selection-6776) per QA.md
+done: prbody/6776-qa af8eae00120aba7c1f375eb42dfa98c2a4b4ff53
