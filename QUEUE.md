@@ -1,6 +1,8 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+6810f bug   (7.12: owner-approved — YMP112's PR #6810 (#6798) fails CI Analyze: test fake _RecordingReaderCoordinator.openTab lacks the new reuseOnlyAtSameLocation param; one-line fix on a copy of his branch, verify analyze+tests, push fix/6798-locate-new-tab-ci; coordinator opens a PR INTO his branch; notes/6810f.md)
+6809i bug   (7.12: owner-approved — add IndexedDB migration to the #6809 per-plugin-origin switch (leaflet/book editors keep projects in IndexedDB); continue on fix/plugin-origin-per-plugin-windows-6809; failing tests first; notes/6809i.md)
 6806t bug   (7.12: split from #6806 — small single blink when a TEXT book appears: TextBookLoading's LoadingIndicator shows 84-151ms centred before the text (measured by 6806-fix); measure with the same real-app pipeline, regression-first, root fix (no masking), failing test; notes/6806t.md)
 6806 bug   (7.12: HIGH PRIORITY, owner-reported — PDF flicker on startup/restore still exists after #6576 (+ small single flicker opening text books). MEASURE first (real Linux build, frame capture, numbers), regression across tags, history of #1026/#4175/#6568/#6576 and why each fix did not hold, failing test, ROOT fix (pdfrx fork patch allowed as fork.patch, no push), before/after numbers; notes/6806.md)
 5133r bug   (re-queued 1.12 with REAL admin-report findings; notes/5133r.md + notes/5133r-report.md)
