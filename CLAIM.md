@@ -1,1 +1,1 @@
-claimed 2026-12-07T13:31:07Z by cloud worker: fix #6679 per FIX.md (7.12 refill)
+done: prbody/6679-fix 96919dd809fc88ee28893455c51cb6b2379b5458 (NOT READY: Rivka-Or assigned in thread)
