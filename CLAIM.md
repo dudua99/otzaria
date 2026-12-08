@@ -1,1 +1,1 @@
-claim fix-6836 at 2026-12-08T10:24:15Z: recheck + fix per FIX.md (auto 8.12 sweep)
+done: prbody/6836-fix 8fc9aa95a10bc2e1d53ac19f30cb12e15605ad06 (READY, fix/expand-collapse-all-shortcut-6836 @ 9c9be6bb1)
