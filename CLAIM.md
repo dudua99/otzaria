@@ -1,1 +1,1 @@
-2026-12-08T10:16:26Z worker: fix-6020 recheck + implement per FIX.md
+2026-12-08T10:16:42Z done: prbody/6020-fix 71523e5ea9273c4113b3a645dad99e30485e5630
