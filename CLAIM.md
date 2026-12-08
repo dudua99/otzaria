@@ -1,1 +1,1 @@
-claim fix-6834 at 2026-12-08T10:23:26Z: recheck + fix per FIX.md (auto 8.12 sweep)
+done: prbody/6834-fix 91993fdc61065416d986fb1348dacb559856b82b (NOT READY: maintainer decision + library data)
