@@ -1,1 +1,1 @@
-claim fix-6828r at 2026-12-08T11:33:06Z: fix 6828r per FIX.md (re-queued with report data)
+done: prbody/6828r-fix 8eb4209e45b0bcdfb2df072ebb1c57faafd649dd (NOT READY: report has no location/text; remaining ask = Word-like word snapping (maintainer decision))
