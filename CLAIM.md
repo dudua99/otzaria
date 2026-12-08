@@ -1,2 +1,1 @@
-2026-12-08T10:16:53Z
-claimed by cloud worker: fix #6129 per FIX.md (auto 7.12 sweep)
+2026-12-08T10:17:14Z done: prbody/6129-fix 502dbe8bd9450d75d10a24c0fc3b88f8198db6db
