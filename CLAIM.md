@@ -1,1 +1,1 @@
-claim fix-6328 at 2026-12-08T10:18:30Z: fix 6328 per FIX.md (queue sweep)
+done: prbody/6328-fix 0ae4e44d754e24efee238eecbce77a3bc9aeb572 (already implemented upstream by #6358 (b0945dd54); issue still open)
