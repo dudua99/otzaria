@@ -1,1 +1,1 @@
-2026-12-08T13:37:25Z claimed fix-5594c: quarter-screen-per-drag-pixel cap on a new branch from upstream/dev, real-app measurement
+2026-12-08T14:03:38Z done: prbody/5594c-fix fix/scrollbar-drag-quarter-screen-5594c a2d3408d5
