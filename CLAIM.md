@@ -1,1 +1,1 @@
-claim fix-6676r at 2026-12-08T11:44:26Z: fix 6676r per FIX.md (re-queued with report data)
+done: prbody/6676r-fix 206a2282fb9e1a969361a3c9c40c7fa7b9b6aa4e (READY, branch feat/aramaic-vocalized-headword-6676 @ 2bdf0eda5)
