@@ -1,1 +1,1 @@
-claim fix-6818 at 2026-12-08T10:19:34Z: fix 6818 per FIX.md (queue sweep)
+done: prbody/6818-fix 5749cb4b551bac3fbe0edd819d63c833da9c3b70 (NOT READY: design suggestions, need maintainer decision)
