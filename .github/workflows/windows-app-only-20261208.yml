@@ -52,14 +52,22 @@ jobs:
         git config --global core.longpaths true
         flutter pub get --enforce-lockfile
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        git diff --exit-code HEAD -- pubspec.lock
+        if ($LASTEXITCODE -ne 0) { throw 'Lockfile changed immediately after enforced dependency resolution' }
         # Generate the settings .g.dart files: search index + translation catalog.
         dart run tool/generate_search_index.dart
         dart run tool/generate_settings_l10n.dart
+
+        git diff --exit-code HEAD -- pubspec.lock
+        if ($LASTEXITCODE -ne 0) { throw 'Lockfile changed while generating official settings files' }
     - name: Analyze the unchanged upstream app
       shell: pwsh
       run: |
-        flutter analyze
+        flutter analyze --no-pub
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+        git diff --exit-code HEAD -- pubspec.lock
+        if ($LASTEXITCODE -ne 0) { throw 'Lockfile changed during analysis' }
     - name: Bundle latest VC++ Redistributable runtime DLLs (app-local)
       shell: pwsh
       run: |
@@ -158,12 +166,16 @@ jobs:
         # קובץ הסמלים מפענח את פריימי ה-Dart (app.so+0x…) בדוחות התקיעה.
         New-Item -ItemType Directory -Force -Path build\dart-symbols | Out-Null
         $symbols = Join-Path $PWD 'build\dart-symbols\otzaria-dart-symbols-windows-x64.debug'
-        flutter build windows --release --verbose "--dart-define=OTZARIA_BUILD_COMMIT=$(git rev-parse --short=12 HEAD)" "--extra-gen-snapshot-options=--save-debugging-info=$symbols"
+        flutter build windows --release --no-pub --verbose "--dart-define=OTZARIA_BUILD_COMMIT=$(git rev-parse --short=12 HEAD)" "--extra-gen-snapshot-options=--save-debugging-info=$symbols"
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         $bundledSha = (Get-FileHash -Algorithm SHA256 -LiteralPath 'build\windows\x64\runner\Release\flutter_windows.dll').Hash.ToLowerInvariant()
         if ($bundledSha -ne $env:PATCHED_FLUTTER_DLL_SHA256) {
           throw "Bundled flutter_windows.dll ($bundledSha) is not the patched engine ($env:PATCHED_FLUTTER_DLL_SHA256)"
         }
+
+        git diff --exit-code HEAD -- pubspec.lock
+        if ($LASTEXITCODE -ne 0) { throw 'Lockfile changed during compilation' }
+      id: windows_build
     - name: Verify permanent SDK and complete Windows x64 bundle
       shell: pwsh
       run: |
@@ -176,6 +188,9 @@ jobs:
         dart compile exe tool/updater/otzaria_updater.dart `
           -o "build\windows\x64\runner\Release\otzaria_updater.exe"
         if ($LASTEXITCODE -ne 0) { throw "updater helper build failed" }
+
+        git diff --exit-code HEAD -- pubspec.lock
+        if ($LASTEXITCODE -ne 0) { throw 'Lockfile changed during official updater compilation' }
     - name: Stamp installed release (x64)
       continue-on-error: true
       shell: pwsh
@@ -306,6 +321,16 @@ jobs:
         $pdbs = @(Get-ChildItem -LiteralPath 'build\windows\x64\pdb\Release' -Filter '*.pdb' -File)
         if ($pdbs.Count -eq 0) { throw 'No native PDBs were produced' }
         Compress-Archive -Path $pdbs.FullName -DestinationPath 'build\dart-symbols\otzaria-native-symbols-x64.zip'
+    - name: Record any source differences for diagnosis
+      if: always()
+      shell: pwsh
+      run: |
+        $reportDir = Join-Path $env:RUNNER_TEMP 'otzaria-installer-checks'
+        New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+        git diff HEAD -- pubspec.lock | Set-Content -LiteralPath (Join-Path $reportDir 'lockfile-diff.txt') -Encoding utf8
+        Copy-Item -LiteralPath 'pubspec.lock' -Destination (Join-Path $reportDir 'pubspec.lock.observed') -Force
+        git status --porcelain | Set-Content -LiteralPath (Join-Path $reportDir 'source-status.txt') -Encoding utf8
+        $global:LASTEXITCODE = 0
     - name: Preserve original source build and installer evidence
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
