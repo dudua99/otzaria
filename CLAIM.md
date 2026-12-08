@@ -1,1 +1,1 @@
-claim fix-6157 at 2026-12-08T10:17:04Z: fix 6157 per FIX.md (auto 7.12 sweep)
+done: prbody/6157-fix 8aec5dc0898dcfa050bcf028f78d58ecf1823bf0 (NOT READY: already fixed upstream by #6222)
