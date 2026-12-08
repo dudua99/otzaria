@@ -1,6 +1,5 @@
 # #3640 גלילת תפריטים בתוספים
-filed: 2026-10-30 by OtzariaBot | labels: from-forum | assigned: dudua99,palmoni5 | milestone: 0.9.99
-(collected locally 1.12.2026 — api.github.com is blocked in the cloud; app-report links are admin-only)
+assignees: dudua99,palmoni5
 
 בכל מיני תוספים שיש בהם תפריט שנגלל הצידה, אם אתה מנסה לגלול את התפריט הצידה אז הכרטיסיה כולה זזה גם ביחד עם הגלילה - מצורף גיף בספויילר בפורום
 
@@ -9,8 +8,8 @@ https://otzaria.org/forum/post/46303
 
 <!-- forum-labels: from-forum -->
 
-## Comments
-**Y-PLONI** 2026-11-03T16:46:
+---
+**Y-PLONI** 2026-11-03T16:46
 **אבחון:** נבדק `5fecad2` והגיף שבפורום. נמצא מסלול שמסביר את התזוזה הכפולה ב־Windows: [מזהה ההחלקה החיצוני](https://github.com/Otzaria/otzaria/blob/5fecad2df9869a03319346d4ff2134256a0e40d9/lib/tabs/reading_screen.dart#L218-L285) מזיז את `PageView` במחווה אופקית מלוח מגע, ובמקביל [ה־WebView בתלות הנעולה](https://github.com/Otzaria/flutter_inappwebview/blob/4b3ed7333ae2748c41db635fa419227a065e45d7/flutter_inappwebview_windows/lib/src/in_app_webview/custom_platform_view.dart#L810-L847) מעביר אותה לגלילת התוסף דרך `Listener`, ללא תיאום עם מעבר הכרטיסיות. המסלול אומת בקוד; סוג הקלט והגרסה של המדווח עדיין דרושים לאישור הסיבה בפועל.
 
 **דרך פעולה:** להחריג מחוות שמתחילות באזור התוסף ממעבר הכרטיסיות, ולהשאיר בו את הגלילה ל־WebView; מעבר כרטיסיות יישאר באזור או במחווה ייעודיים. שינוי `gestureRecognizers` בלבד אינו מסדיר את ההעברה הישירה ב־Windows.
@@ -19,7 +18,8 @@ https://otzaria.org/forum/post/46303
 
 <!-- otzaria-issue-audit:2026-11-03:3640 -->
 
-**dudua99** 2026-11-18T12:54:
+---
+**dudua99** 2026-11-18T12:54
 ### עדכון בדיקת קוד — `dev@4af5573` (מקבץ 8)
 
 מאז הבדיקה הקודמת הועברה לוגיקת ההחלקה של הדסקטופ אל [`TabSwipeDetector`](https://github.com/Otzaria/otzaria/blob/4af55735b6a0a26feb27ce43cc6f6d166415f577/lib/tabs/view/tab_swipe_detector.dart), שמורכב ב־`ReadingScreen._wrapWithDesktopTabSwipe` סביב תוכן הכרטיסייה, כולל תוספים. המזהה [`TrackpadTabSwipeRecognizer`](https://github.com/Otzaria/otzaria/blob/4af55735b6a0a26feb27ce43cc6f6d166415f577/lib/tabs/utils/trackpad_tab_swipe_recognizer.dart) מבוסס על `HorizontalDragGestureRecognizer` ואינו בודק אם המחווה התחילה בתוך רכיב HTML שיכול לגלול לרוחב. ב־`_onUpdate` של `TabSwipeDetector` מתבצע `controller.position.jumpTo(...)` בכל עדכון של מחווה אופקית שזכתה בזיהוי. זה מסלול ישיר לתזוזת הכרטיסייה גם אם המשתמש התכוון לגלול תפריט פנימי בתוסף.
@@ -28,7 +28,8 @@ https://otzaria.org/forum/post/46303
 
 **אימות:** מנגנון היירוט במעטפת מאומת סטטית בקוד העדכני; לא בוצע שחזור עם תוסף אמיתי או בדיקת Flutter. זו השלמה לאבחון הקודם ולא הוכחה חדשה לסוג מכשיר הקלט אצל המדווח.
 
-**dudua99** 2026-11-21T17:48:
+---
+**dudua99** 2026-11-21T17:48
 ### ביקורת קוד ל-PR #5706
 **מסקנה: יש תיקון ממוקד, אך האימות בפועל עדיין חסר.**
 
@@ -40,14 +41,16 @@ https://otzaria.org/forum/post/46303
 
 https://github.com/Otzaria/otzaria/pull/5706
 
-**dudua99** 2026-11-21T17:49:
+---
+**dudua99** 2026-11-21T17:49
 ### ביקורת התאמה ל־PR #5706 — כיוון תיקון נכון, אימות מלא עדיין חסר
 
 ב־plugin_sdk_scripts.dart נוסף דיווח otzaria_scrolls_x כאשר המצביע מעל אלמנט HTML בעל גלילה אופקית. ב־plugin_tab_page.dart נוסף מזהה מחווה ייעודי ב־Windows/Linux שמקבל קדימות רק בתנאי שהדף דיווח שניתן לגלול לרוחב. זה תוקף את הבעיה בשכבת התחרות בין WebView לבין TabSwipeDetector ולא רק מטפל במראה. **מסקנה: מנגנון סביר ברמת קוד, אבל עדיין לא מאומת כפתרון מלא.** יש לבדוק בפועל גלילה אופקית בתוסף אמיתי, אחרי טעינה מחדש ובמעבר מהיר של הסמן, עם משטח מגע ומגע, ולוודא מעבר כרטיסייה רגיל מחוץ לתפריט. הדיווח מ־JavaScript אסינכרוני ולכן מצב הקלט לפני הדיווח הראשון חשוב לבדיקה.
 
 <!-- code-review-2026-11-21-pr-5706 -->
 
-**dudua99** 2026-11-23T06:05:
+---
+**dudua99** 2026-11-23T06:05
 עדכון מצב: אני משאיר את זה כאן למתחזקים. אלה שני הניסיונות והמסקנות:
 - **#5583:** נסגר בגלל רגרסיה. המזהה זכה בכל מחווה אופקית מעל ה-WebView, גם מעל תוכן סטטי.
 - **#5706:** הדף מדווח מראש אם מתחת לסמן יש תוכן שנגלל לרוחב, וזה החזיר את המעבר בין כרטיסיות מעל תוכן סטטי. נשאר מרוץ במחווה הראשונה: Flutter יכול להכריע לפני שתשובת ה-DOM חוזרת, כמו ש-@Y-PLONI שחזר. ערך ישן `false` מעביר כרטיסייה מעל תוכן גולל, וערך ישן `true` חוסם מעבר מעל תוכן סטטי.
