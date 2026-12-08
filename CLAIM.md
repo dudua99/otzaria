@@ -1,1 +1,1 @@
-claim fix-5903r at 2026-12-08T11:39:38Z: fix 5903r per FIX.md (re-queued with report data)
+done: prbody/5903r-fix ef753ff1b396c98aa09ae44230e96f0dde1375e3 (NOT REPRODUCIBLE: real-app measurement on dev (engine 7.6.0, v41): reporter's query with prefixes+spelling, distance 7 → 1-4 s, 7 results)
