@@ -11,5 +11,4 @@
 6802b — NOT READY: PDF complete (9/9 pages, 23/23 lines); only the 'עד' picker misleads — awaiting owner decision/reporter questions
 - 6806t — NOT READY (7.12 10:13Z): the measured blink matches the native splash fade, not TextBookLoading; waits for the owner's answer (Windows observation). Branch fix/text-book-open-blink-6806t @ f0e4a6050 kept, no PR. Workers: do NOT touch 6806t.
 - 6806 — DONE 8.12: Otzaria/pdfrx#24 merged 7.12 22:26Z; Y-PLONI bumped the app pin in #6863 (merged). Nothing left for workers.
-6836 — fix READY on fix/expand-collapse-all-shortcut-6836 but it ADDS a new shortcut setting (ShortcutValidator.toggleAllCommentariesKey + a tile in the shortcuts settings screen) — owner rule: no new-setting PRs; waits for the owner's decision. Do NOT QA.
 6837 — OWNER DECISION: new setting (optional PDF go-to-page shortcut); Y-PLONI suggests closing. Do NOT fix or QA.
