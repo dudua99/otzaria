@@ -1,1 +1,1 @@
-2026-12-08T13:19:00Z claimed fix-2467v2: rebuild #6094 on feat/retire-previous-semantic-generation-2467-v2 from upstream/dev
+2026-12-08T16:33:01Z done: prbody/2467v2-fix feat/retire-previous-semantic-generation-2467-v2 6833a12f5
