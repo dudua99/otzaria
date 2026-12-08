@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 6822 feature   (7.12: milestone 0.9.99, from-app report; palmoni5: "מסתמא כדאי רק תאריך עברי" — notes date filter picks HEBREW dates only, no toggle; notes/6822.md)
+6778 bug   (8.12: added to milestone 0.9.99 on 7.12; links for citations starting with 'דלעיל'; text+comments: notes/6778-input.md)
 6524 bug   (7.12 refill: assigned dudua99, Linux 'ג'יבריש'; text+comments: notes/6524-input.md)
 6708 bug   (7.12 refill: assigned dudua99, 'לפעמים עם מקף ולפעמים בלי'; text+comments: notes/6708-input.md)
 6793 bug   (7.12 refill: sending reports from the app; text+comments: notes/6793-input.md)
