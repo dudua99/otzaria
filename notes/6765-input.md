@@ -1,6 +1,5 @@
 # #6765 [דיווח מהתוכנה] ספר אישי שלא עולה לי
-filed: 2026-12-06 by app/otzaria-bot | labels: bug,from-app,platform:windows | milestone: 0.9.99
-(collected locally 6.12.2026 — api.github.com is blocked in the cloud; app-report links are admin-only; screenshots: do NOT open images)
+author: app/otzaria-bot  assignees: dudua99
 
 ### תיאור
 
@@ -19,9 +18,46 @@ filed: 2026-12-06 by app/otzaria-bot | labels: bug,from-app,platform:windows | m
 
 ### צילומי מסך
 
-[image]
+![צילום מסך 1](https://otzaria.org/api/app-reports/images/5zimz6dWRVqvdw6YbOpW3kwWQ8wSdnsQ)
 
 [הדוח המלא והקבצים (למפתחים)](https://otzaria.org/library/admin/app-reports/656c31cb-ea7b-4f91-b407-3f9203ed2cb5)
 
 <!-- app-report: 656c31cb-ea7b-4f91-b407-3f9203ed2cb5 -->
 <!-- app-labels: from-app, bug, platform:windows -->
+
+---
+**otzaria-bot** 2026-12-06T18:57
+**נשלח מייל למדווח**
+
+נושא: שאלה על הדיווח — #6765
+
+> שלום, ותודה על הדיווח!
+> 
+> כדי שנוכל להבין למה הספר לא נפתח, נשמח לדעת:
+> 1. איזה ספר לא נפתח? אם אפשר, את שם הקובץ.
+> 2. האם אותו קובץ נפתח בתוכנת PDF אחרת, למשל Edge או Acrobat?
+> 3. האם שולחן העבודה מסונכרן ל-OneDrive? אם כן, האם הקובץ מסומן כ"זמין רק באינטרנט"?
+> 4. האם הקובץ הועבר, שונה שמו או הוחלף מאז שהוספת אותו?
+> 5. האם הלחיצה על "נסה שוב" משנה משהו?
+> 
+> אפשר פשוט להשיב למייל הזה. תודה רבה!
+
+[report link removed]
+
+<!-- app-report-contact: 656c31cb-ea7b-4f91-b407-3f9203ed2cb5 -->
+
+---
+**otzaria-bot** 2026-12-07T07:55
+**תשובת המדווח במייל**
+
+> א. ספר פרטי שאני הכנסתי לפני כמה חודשים לספריה האישית.(ילקוט יוסף חנוכה)
+> ב. נפתח לי במחשב ללא אוצריא ובאמת משם העתקתי לאוצריא ככל שאר הספרים שהעתקתי
+> בזמנו.
+> ג.הקובץ זמין תמיד כאמור ככל שאר הספרים שהורדתי יחד.
+> ד. לא.
+> ה. לא.
+> תודה רבה.
+
+[report link removed]
+
+<!-- app-report-reply: 656c31cb-ea7b-4f91-b407-3f9203ed2cb5 -->
