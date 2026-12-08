@@ -1,1 +1,1 @@
-claim qa-6836 at 2026-12-08T11:53:18Z: independent QA of 6836 fix per QA.md
+done: prbody/6836-qa 2d488a8488847aad4729b372a1156ca5562bccbf (NOT READY: OWNER DECISION new setting; technically QA'd)
