@@ -1,1 +1,1 @@
-claim fix-6854 at 2026-12-08T10:57:54Z: fix 6854 per FIX.md (queue sweep)
+done: prbody/6854-fix 1c0366d6bb977be602264d9aa6b62fe681538cd2 (maintainer decision: network everyStep(partial) vs onceOnLastStep(full) is deliberate in #6586; needs timing data)
