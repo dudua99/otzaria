@@ -1,1 +1,1 @@
-claim fix-5922r at 2026-12-08T11:42:47Z: fix 5922r per FIX.md (re-queued with report data)
+done: prbody/5922r-fix c3a5b606a89a3b44cc0baa9658325b012b631158 (NEEDS REPORTER: report lacks PDF/page/link target and any commentary-load error; library version null)
