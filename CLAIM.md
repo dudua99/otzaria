@@ -1,1 +1,1 @@
-claim fix-6828 at 2026-12-08T10:21:00Z: fix #6828 per FIX.md
+done: prbody/6828-fix c1cf9daf2 (2026-12-08T10:21:38Z)
