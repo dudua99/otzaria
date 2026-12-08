@@ -1,1 +1,1 @@
-claim fix-6517 at 2026-12-08T10:18:36Z: FIX.md flow (sweep recheck first)
+done: prbody/6517-fix c72d7dfe95c9ac28959db4d34493d35182ce849b
