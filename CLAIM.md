@@ -1,1 +1,1 @@
-claim fix-6833 at 2026-12-08T10:22:23Z: fix #6833 per FIX.md
+done: prbody/6833-fix 81c5f3b20 (2026-12-08T10:22:43Z)
