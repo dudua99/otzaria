@@ -1,1 +1,1 @@
-claim fix-6014r at 2026-12-08T11:43:36Z: fix 6014r per FIX.md (re-queued with report data)
+done: prbody/6014r-fix aab827ec90b3a43be75542952643ec64055873da (CLOSE per palmoni5: report has no book/query/result; reporter says it stopped happening)
