@@ -1,1 +1,1 @@
-claim fix-6775 at 2026-12-08T10:19:20Z: FIX.md flow (sweep recheck first)
+done: prbody/6775-fix ebcfbd00aa2e7df29170dc6b2fd75291b38b05ea
