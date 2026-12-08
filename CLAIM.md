@@ -1,1 +1,1 @@
-claim fix-6877 at 2026-12-08T10:59:07Z: fix 6877 per FIX.md (queue sweep)
+done: prbody/6877-fix b6b9b1c6b218b36721fe78d38c662531b6fda090 (READY, branch feat/find-ref-death-year-order-6877 @ 78416b8fd)
