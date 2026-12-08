@@ -1,1 +1,1 @@
-2026-12-08T14:13:09Z claimed qa-5594c: QA of fix/scrollbar-drag-quarter-screen-5594c
+2026-12-08T14:39:19Z done: prbody/5594c-qa 2b566cf2975e9a85f0bd1ac371e1d43eb3227259 (branch head a2d3408d5)
