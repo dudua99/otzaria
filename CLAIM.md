@@ -1,1 +1,1 @@
-claim fix-6821 at 2026-12-08T10:20:06Z: fix 6821 per FIX.md (queue sweep)
+done: prbody/6821-fix d58fd253b (READY, branch fix/search-tree-smaller-indent-6821 @ 9e3f30801)
