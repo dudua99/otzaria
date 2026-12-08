@@ -1,1 +1,1 @@
-claim fix-6892 at 2026-12-08T12:36:45Z: fix 6892 per FIX.md (queue sweep)
+done: prbody/6892-fix 2ba731169f0992137f7f121ca136a6724a0ba523 (covered by Y-PLONI's open PR #6909 (8.12 11:49Z))
