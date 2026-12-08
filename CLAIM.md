@@ -1,1 +1,1 @@
-claim fix-6318 at 2026-12-08T10:18:06Z: fix 6318 per FIX.md (queue sweep)
+done: prbody/6318-fix beafe126a1f1bf3904ac9ac63ec8aaf3765f0dda (already fixed upstream by #6341 (90fcca372); issue closed)
