@@ -1,1 +1,1 @@
-claim fix-6843 at 2026-12-08T10:57:36Z: fix 6843 per FIX.md (queue sweep)
+done: prbody/6843-fix b8c5963771c637cef59e4028eca84bdbfe2e8a38 (already fixed per reporter; mixing tools+plugins rejected by palmoni5)
