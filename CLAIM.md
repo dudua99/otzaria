@@ -1,1 +1,1 @@
-claim fix-5969r at 2026-12-08T11:43:14Z: fix 5969r per FIX.md (re-queued with report data)
+done: prbody/5969r-fix d84dd7f0ea5fdab3c54faedf77846ab29817ca84 (NEEDS REPORTER: report has no file/query/result; #5833 merged after reporter's version)
