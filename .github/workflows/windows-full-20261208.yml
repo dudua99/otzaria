@@ -1,0 +1,762 @@
+name: Windows Full - original installer and library 37b9a7e
+'on':
+  push:
+    branches:
+    - build/windows-full-20261208-37b9a7e
+    paths:
+    - .github/workflows/windows-full-20261208.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: build-windows-full-20261208-37b9a7e
+  cancel-in-progress: false
+jobs:
+  package_windows_full:
+    runs-on: windows-2025
+    timeout-minutes: 180
+    env:
+      SIGN_WINDOWS: 'false'
+      GH_TOKEN: ${{ github.token }}
+      LIBRARY_DB_RELEASE_TAG: v42-20261206004418
+    steps:
+    - name: Check out the exact unchanged upstream source
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: Otzaria/otzaria
+        ref: 37b9a7e8e4ee80db3a8459443e56b3909cae64a9
+        persist-credentials: false
+    - name: Verify exact source commit and clean checkout
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        if ((git rev-parse HEAD).Trim() -cne '37b9a7e8e4ee80db3a8459443e56b3909cae64a9') { throw 'Unexpected app source commit' }
+        if (git status --porcelain) { throw 'App source checkout is not clean' }
+    - name: Download the verified original app installer
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Installer-EXE
+        run-id: 48080076547
+        repository: dudua99/otzaria
+        github-token: ${{ github.token }}
+        path: ${{ runner.temp }}/app-installer
+    - name: Download its original build evidence
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Build-Evidence
+        run-id: 48080076547
+        repository: dudua99/otzaria
+        github-token: ${{ github.token }}
+        path: ${{ runner.temp }}/app-evidence
+    - name: Recover the exact verified application files using the original installer
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $sourceSha = '37b9a7e8e4ee80db3a8459443e56b3909cae64a9'
+        $setupSha = 'a7d0cd5785b1194ae16de35b7c295fffdd60bc13667cbd8d42a1b93ac8b0b928'
+        $setupBytes = 64446590L
+        $projectRoot = (Get-Location).Path
+        $reportDir = Join-Path $env:RUNNER_TEMP 'otzaria-full-checks'
+        $setup = Join-Path $env:RUNNER_TEMP 'app-installer/otzaria-0.9.98-windows.exe'
+        $evidence = Join-Path $env:RUNNER_TEMP 'app-evidence'
+        $sourceInstall = Join-Path $env:RUNNER_TEMP 'otzaria-original-app-extracted'
+        $releaseDir = Join-Path $projectRoot 'build/windows/x64/runner/Release'
+        New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+
+        function Get-Sha256Lower([string]$Path) {
+            (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+
+        function Assert-FileRecord([string]$Path, $Record) {
+            if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Missing file: $Path" }
+            $item = Get-Item -LiteralPath $Path -Force
+            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Unexpected reparse point: $Path" }
+            if ($item.Length -ne [long]$Record.bytes) { throw "File size differs: $Path" }
+            if ((Get-Sha256Lower $Path) -cne $Record.sha256) { throw "SHA-256 differs: $Path" }
+        }
+
+        function Resolve-RelativeFile([string]$Root, [string]$Relative) {
+            if ([IO.Path]::IsPathRooted($Relative) -or $Relative.Contains('\') -or $Relative.Contains(':') -or @($Relative.Split('/') | Where-Object { $_ -in @('', '.', '..') }).Count) {
+                throw "Unexpected manifest path: $Relative"
+            }
+            Join-Path $Root ($Relative.Replace('/', [IO.Path]::DirectorySeparatorChar))
+        }
+
+        if ((git rev-parse HEAD).Trim() -cne $sourceSha) { throw 'The upstream checkout is not the pinned app source' }
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot read the source commit' }
+        Assert-FileRecord $setup @{ bytes = $setupBytes; sha256 = $setupSha }
+        $provenance = Get-Content -LiteralPath (Join-Path $evidence '_temp/otzaria-installer-checks/Build-Provenance.json') -Raw | ConvertFrom-Json
+        if ($provenance.sourceCommit -cne $sourceSha -or $provenance.buildRunId -ne '48080076547' -or $provenance.sha256 -cne $setupSha -or [long]$provenance.sizeBytes -ne $setupBytes) {
+            throw 'The original installer provenance does not identify the expected build'
+        }
+        $integration = Get-Content -LiteralPath (Join-Path $evidence '_temp/otzaria-release-verification-x64/integration-result.json') -Raw | ConvertFrom-Json
+        if ($integration.passed -ne $true -or $integration.appCommit -cne $sourceSha -or $integration.sourceAfter.trackedConfigurationChanges.Count -ne 0) {
+            throw 'The original app integrity evidence did not pass for the unchanged pinned source'
+        }
+        $inventory = Get-Content -LiteralPath (Join-Path $evidence '_temp/otzaria-release-verification-x64/release-files.json') -Raw | ConvertFrom-Json -AsHashtable
+        if ($inventory.Count -ne 146) { throw "Expected 146 original release files, found $($inventory.Count)" }
+        foreach ($entry in $inventory.GetEnumerator()) {
+            if ($entry.Value.sha256 -cnotmatch '^[0-9a-f]{64}$' -or [long]$entry.Value.bytes -lt 0) { throw "Invalid inventory entry: $($entry.Key)" }
+            $null = Resolve-RelativeFile $sourceInstall $entry.Key
+        }
+        $setupFolder = Split-Path -Parent $setup
+        if ((Test-Path -LiteralPath (Join-Path $setupFolder 'semantic-import')) -or @(Get-ChildItem -LiteralPath $setupFolder -Filter 'zmanenu-offline.tar.zst*' -File).Count) {
+            throw 'The regular installer must be restored without external content beside it'
+        }
+        if (Test-Path -LiteralPath $sourceInstall) { throw 'The original app extraction directory must be fresh' }
+        if ((Test-Path -LiteralPath $releaseDir) -and @(Get-ChildItem -LiteralPath $releaseDir -Force).Count) { throw 'The reconstructed Release directory must be empty' }
+
+        . ./tool/signing/tests/windows_install_helpers.ps1
+        $complete = $false
+        try {
+            Invoke-Setup -Exe $setup -Arguments @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', '/PORTABLE', '/NOLAUNCH=1', ('/DIR="{0}"' -f $sourceInstall), ('/LOG="{0}"' -f (Join-Path $reportDir 'original-app-extraction.log')))
+            Stop-AppUnder -Dir $sourceInstall
+            if (-not (Test-Path -LiteralPath (Join-Path $sourceInstall 'portable.marker'))) { throw 'The source restoration did not use the official portable mode' }
+            if (Test-Path -LiteralPath (Join-Path $sourceInstall 'unins000.exe')) { throw 'Unexpected uninstaller in portable source restoration' }
+
+            New-Item -ItemType Directory -Path $releaseDir -Force | Out-Null
+            $manifest = [ordered]@{}
+            foreach ($entry in @($inventory.GetEnumerator() | Sort-Object Key)) {
+                $source = Resolve-RelativeFile $sourceInstall $entry.Key
+                Assert-FileRecord $source $entry.Value
+                $target = Resolve-RelativeFile $releaseDir $entry.Key
+                New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+                Copy-Item -LiteralPath $source -Destination $target
+                $manifest[$entry.Key] = [ordered]@{ bytes = [long]$entry.Value.bytes; sha256 = $entry.Value.sha256 }
+            }
+            $extraRecords = [ordered]@{}
+            foreach ($name in @('otzaria-release.json', 'otzaria_updater.exe', 'zstd.exe')) {
+                $source = Join-Path $sourceInstall $name
+                if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "Missing official post-build output in the verified original installer: $name" }
+                $item = Get-Item -LiteralPath $source
+                if ($item.Length -le 0) { throw "Empty official post-build output: $name" }
+                $record = [ordered]@{ bytes = [long]$item.Length; sha256 = Get-Sha256Lower $source }
+                $manifest[$name] = $record
+                $extraRecords[$name] = $record
+                Copy-Item -LiteralPath $source -Destination (Join-Path $releaseDir $name)
+            }
+            $stamp = Get-Content -LiteralPath (Join-Path $releaseDir 'otzaria-release.json') -Raw | ConvertFrom-Json
+            if ($stamp.schemaVersion -ne 1 -or $stamp.releaseVersion -cne '0.9.98' -or $stamp.platform -cne 'windows' -or $stamp.architecture -cne 'x64' -or [string]::IsNullOrWhiteSpace($stamp.releaseTag)) {
+                throw 'The original installed release stamp is not the expected Windows x64 stamp'
+            }
+            & ./tool/signing/windows/stage_third_party.ps1 -Destination $releaseDir -Tool zstd.exe -VerifyOnly
+            if ($LASTEXITCODE -ne 0) { throw 'The recovered zstd.exe differs from the official pinned tool' }
+            foreach ($entry in $manifest.GetEnumerator()) { Assert-FileRecord (Resolve-RelativeFile $releaseDir $entry.Key) $entry.Value }
+            $actualFiles = @(Get-ChildItem -LiteralPath $releaseDir -File -Recurse -Force)
+            if ($manifest.Count -ne 149 -or $actualFiles.Count -ne 149) { throw 'The reconstructed tree does not contain exactly the 149 official application files' }
+            if (Test-Path -LiteralPath (Join-Path $releaseDir 'portable.marker')) { throw 'A portable marker must not be embedded into the Full installer' }
+            $manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $reportDir 'reconstruction-manifest.json') -Encoding utf8
+            [ordered]@{
+                sourceCommit = $sourceSha
+                originalBuildRunId = '48080076547'
+                originalInstallerSha256 = $setupSha
+                originalInstallerBytes = $setupBytes
+                originalInventoryFilesVerified = 146
+                postBuildFilesRecoveredFromOriginalInstaller = $extraRecords
+                reconstructedApplicationFiles = 149
+                originalReleaseStampPreserved = $stamp
+                libraryContentReused = $false
+                bundledPluginsReused = $false
+                passed = $true
+            } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $reportDir 'reconstruction-result.json') -Encoding utf8
+            git diff --exit-code HEAD
+            if ($LASTEXITCODE -ne 0) { throw 'Reconstruction changed tracked upstream source' }
+            $complete = $true
+            Write-Host 'Recovered and verified 149 unchanged application files from the original official installer.'
+        } finally {
+            Stop-AppUnder -Dir $sourceInstall
+            if ($complete -and (Test-Path -LiteralPath $sourceInstall)) { Remove-Item -LiteralPath $sourceInstall -Recurse -Force }
+        }
+    - name: Install Inno Setup
+      shell: pwsh
+      run: |
+        .\installer\install_inno_setup.ps1
+        $iscc = Get-ChildItem "C:\Program Files*\Inno Setup 6\ISCC.exe" -Recurse |
+          Select-Object -First 1 -ExpandProperty FullName
+        if (-not $iscc) { throw 'ISCC.exe not found after installation' }
+        "ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Append
+    - name: Download official bundled plugins
+      shell: pwsh
+      run: .\installer\download_bundled_plugins.ps1 -Platform windows
+    - name: Record and verify current official library releases
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $reportDir = Join-Path $env:RUNNER_TEMP 'otzaria-full-checks'
+        $headers = @{ Authorization = "Bearer $env:GH_TOKEN" }
+        $expected = @{
+          'Otzaria/SeforimLibrary' = 'v42-20261206004418'
+          'Otzaria/otzar-HB_catalog' = 'db-v10'
+          'Otzaria/SeforimMagicIndexer' = 'v0.4.1'
+        }
+        $releases = [ordered]@{}
+        foreach ($repo in $expected.Keys) {
+          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers $headers
+          if ($release.tag_name -cne $expected[$repo]) { throw "Latest official release changed for ${repo}: $($release.tag_name)" }
+          $releases[$repo] = $release
+        }
+        $releases | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $reportDir 'upstream-releases-before.json') -Encoding utf8
+        $manifestPath = Join-Path $reportDir 'seforim-schema7.db.zst.manifest.json'
+        Invoke-WebRequest -Uri 'https://github.com/Otzaria/SeforimLibrary/releases/download/v42-20261206004418/seforim-schema7.db.zst.manifest.json' -OutFile $manifestPath
+        if ((Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne 'b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa') { throw 'Official library manifest checksum mismatch' }
+        Get-PSDrive -PSProvider FileSystem | Select-Object Name, Used, Free | Format-Table
+    - name: Download Full inputs using the unchanged official downloader
+      shell: pwsh
+      run: |
+        .\installer\download_full_installer_assets.ps1
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    - name: Verify compressed assets and all decompressed database bytes
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $reportDir = Join-Path $env:RUNNER_TEMP 'otzaria-full-checks'
+        $headers = @{ Authorization = "Bearer $env:GH_TOKEN" }
+        $before = Get-Content -LiteralPath (Join-Path $reportDir 'upstream-releases-before.json') -Raw | ConvertFrom-Json -AsHashtable
+        $after = [ordered]@{}
+        foreach ($repo in $before.Keys) {
+          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers $headers
+          if ($release.id -ne $before[$repo].id -or $release.tag_name -cne $before[$repo].tag_name) { throw "Official release changed while downloading: $repo" }
+          $after[$repo] = $release
+        }
+        $after | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $reportDir 'upstream-releases-after.json') -Encoding utf8
+        @'
+        import hashlib, json, os, pathlib, subprocess
+        report = pathlib.Path(os.environ['RUNNER_TEMP']) / 'otzaria-full-checks'
+        root = pathlib.Path('installer/library_db')
+        manifest = json.loads((report / 'seforim-schema7.db.zst.manifest.json').read_text(encoding='utf-8-sig'))
+        def measure(path):
+            h = hashlib.sha256()
+            with path.open('rb') as f:
+                for chunk in iter(lambda: f.read(4 * 1024 * 1024), b''): h.update(chunk)
+            return {'bytes': path.stat().st_size, 'sha256': h.hexdigest()}
+        compressed = {p.name: measure(p) for p in root.glob('*.zst')}
+        assert compressed['seforim.db.zst']['bytes'] == manifest['size'] == 2362063196
+        assert compressed['seforim.db.zst']['sha256'] == manifest['sha256'] == 'bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115'
+        assert compressed['otzar-HB_catalog.db.zst']['sha256'] == '89fe6d51eeb9205fd12cd99c05db05047d36db568b3650e7a11a3de662fa07fc'
+        assert compressed['otzar-HB_catalog.db.zst']['bytes'] == 6042798
+        databases = {}
+        for path in sorted(root.glob('*.zst')):
+            h, size, header = hashlib.sha256(), 0, b''
+            p = subprocess.Popen([str(pathlib.Path('installer/zstd.exe').resolve()), '-q', '-d', '--long=31', '-c', str(path)], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            with p.stdout:
+                for chunk in iter(lambda: p.stdout.read(4 * 1024 * 1024), b''):
+                    if not header: header = chunk[:16]
+                    h.update(chunk); size += len(chunk)
+            stderr = p.stderr.read().decode('utf-8', errors='replace')
+            if p.wait() != 0: raise RuntimeError(stderr)
+            assert header == b'SQLite format 3\0', (path.name, header)
+            databases[path.name.removesuffix('.zst')] = {'bytes': size, 'sha256': h.hexdigest()}
+            print(path.name, size, h.hexdigest(), flush=True)
+        assert databases['seforim.db']['bytes'] == 4623663104
+        assert databases['otzar-HB_catalog.db']['bytes'] == 37556224
+        assert databases['lexical.db']['bytes'] == 83439616
+        assert databases['lexical.db']['sha256'] == '76a622365090e2d1647ec2f489dd1edb35a0e9187cdc378a87afe60347958e84'
+        (report / 'compressed-inputs.json').write_text(json.dumps(compressed, indent=2) + '\n')
+        (report / 'database-inputs.json').write_text(json.dumps(databases, indent=2) + '\n')
+        '@ | Set-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'verify-full-inputs.py') -Encoding utf8
+        python (Join-Path $env:RUNNER_TEMP 'verify-full-inputs.py')
+        if ($LASTEXITCODE -ne 0) { throw 'Full database verification failed' }
+    - name: Download the Microsoft prerequisite specified by the original Full build
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile 'installer\MicrosoftEdgeWebview2Setup.exe'
+    - name: Build the unchanged original Full installer
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        & ./tool/release/fetch_assistant_art.ps1
+        if ($LASTEXITCODE -ne 0) { throw 'Official installer artwork preparation failed' }
+        git diff --exit-code HEAD
+        if ($LASTEXITCODE -ne 0) { throw 'Tracked original source was modified before packaging' }
+        & "$env:ISCC" @(& ./tool/signing/windows/inno_args.ps1 -Required:($env:SIGN_WINDOWS -eq 'true')) installer\otzaria_full.iss
+        if ($LASTEXITCODE -ne 0) { throw 'Original Full installer build failed' }
+        $setup = Get-Item -LiteralPath 'installer/otzaria-0.9.98-windows-full.exe'
+        $reportDir = Join-Path $env:RUNNER_TEMP 'otzaria-full-checks'
+        $hash = (Get-FileHash -LiteralPath $setup.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+        $provenance = [ordered]@{
+          sourceRepository = 'Otzaria/otzaria'
+          sourceCommit = '37b9a7e8e4ee80db3a8459443e56b3909cae64a9'
+          applicationBuildRunId = '48080076547'
+          applicationInstallerSha256 = 'a7d0cd5785b1194ae16de35b7c295fffdd60bc13667cbd8d42a1b93ac8b0b928'
+          packagingRunId = $env:GITHUB_RUN_ID
+          packagingWorkflowCommit = $env:GITHUB_SHA
+          officialInstaller = 'installer/otzaria_full.iss'
+          officialInstallerSha256 = (Get-FileHash -LiteralPath 'installer/otzaria_full.iss' -Algorithm SHA256).Hash.ToLowerInvariant()
+          fileName = $setup.Name
+          sizeBytes = $setup.Length
+          sha256 = $hash
+          libraryRelease = 'v42-20261206004418'
+          externalCatalogRelease = 'db-v10'
+          morphologyRelease = 'v0.4.1'
+          libraryIncluded = $true
+          prebuiltSearchIndexIncluded = $false
+          semanticModelIncluded = $false
+          applicationSourceModified = $false
+          installerSourceModified = $false
+          customProductComponents = $false
+          signing = 'unsigned-private-build'
+        }
+        $provenance | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $reportDir 'Build-Provenance-Full.json') -Encoding utf8
+        "$hash  $($setup.Name)" | Set-Content -LiteralPath (Join-Path $reportDir 'SHA256SUMS-Full.txt') -Encoding utf8
+        $provenance | ConvertTo-Json -Depth 8
+        Remove-Item -LiteralPath 'installer/library_db' -Recurse -Force
+    - name: Install and verify the original Full installer with its library
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $sourceSha = '37b9a7e8e4ee80db3a8459443e56b3909cae64a9'
+        $reportDir = Join-Path $env:RUNNER_TEMP 'otzaria-full-checks'
+        $installDir = Join-Path $env:RUNNER_TEMP 'otzaria-full-install'
+        $releaseDir = Join-Path (Get-Location).Path 'build/windows/x64/runner/Release'
+        $setup = Join-Path (Get-Location).Path 'installer/otzaria-0.9.98-windows-full.exe'
+        $booksDir = Join-Path $installDir 'otzaria_data/books'
+        $databaseNames = @('seforim.db', 'otzar-HB_catalog.db', 'lexical.db')
+
+        function Get-Sha256Lower([string]$Path) {
+            (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+
+        function Assert-FileRecord([string]$Path, $Record) {
+            if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Missing file: $Path" }
+            $item = Get-Item -LiteralPath $Path -Force
+            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Unexpected reparse point: $Path" }
+            if ($item.Length -ne [long]$Record.bytes) { throw "File size differs: $Path" }
+            if ((Get-Sha256Lower $Path) -cne $Record.sha256) { throw "SHA-256 differs: $Path" }
+        }
+
+        function Resolve-RelativeFile([string]$Root, [string]$Relative) {
+            if ([IO.Path]::IsPathRooted($Relative) -or $Relative.Contains('\') -or $Relative.Contains(':') -or @($Relative.Split('/') | Where-Object { $_ -in @('', '.', '..') }).Count) {
+                throw "Unexpected manifest path: $Relative"
+            }
+            Join-Path $Root ($Relative.Replace('/', [IO.Path]::DirectorySeparatorChar))
+        }
+
+        if ((git rev-parse HEAD).Trim() -cne $sourceSha) { throw 'Full QA must use the pinned upstream source' }
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot read source identity' }
+        $originalIssBlob = (git rev-parse HEAD:installer/otzaria_full.iss).Trim()
+        $actualIssBlob = (git hash-object --path=installer/otzaria_full.iss installer/otzaria_full.iss).Trim()
+        if ($LASTEXITCODE -ne 0 -or $actualIssBlob -cne $originalIssBlob) { throw 'The Full installer script differs from the original upstream blob' }
+        if ($originalIssBlob -cne 'bcaaef3d2a57b47a498fae60e5ebb1c0de1a78a2') { throw 'Unexpected original Full installer identity' }
+        if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw 'The compiled Full installer is missing' }
+        if (Test-Path -LiteralPath $installDir) { throw 'The Full installation QA directory must be fresh' }
+        $manifest = Get-Content -LiteralPath (Join-Path $reportDir 'reconstruction-manifest.json') -Raw | ConvertFrom-Json -AsHashtable
+        $databases = Get-Content -LiteralPath (Join-Path $reportDir 'database-inputs.json') -Raw | ConvertFrom-Json -AsHashtable
+        if ($manifest.Count -ne 149) { throw 'The reconstructed application manifest must contain 149 files' }
+        if ($databases.Count -ne 3 -or @(Compare-Object @($databases.Keys | Sort-Object) @($databaseNames | Sort-Object)).Count) {
+            throw 'database-inputs.json must contain exactly the three uncompressed database filenames'
+        }
+        foreach ($entry in $manifest.GetEnumerator()) {
+            if ($entry.Value.sha256 -cnotmatch '^[0-9a-f]{64}$' -or [long]$entry.Value.bytes -lt 0) { throw "Invalid application manifest record: $($entry.Key)" }
+            Assert-FileRecord (Resolve-RelativeFile $releaseDir $entry.Key) $entry.Value
+        }
+        foreach ($name in $databaseNames) {
+            if ($databases[$name].sha256 -cnotmatch '^[0-9a-f]{64}$' -or [long]$databases[$name].bytes -le 0) { throw "Invalid uncompressed database record: $name" }
+        }
+        $databaseBytes = [long](($databaseNames | ForEach-Object { [long]$databases[$_].bytes } | Measure-Object -Sum).Sum)
+        $setupBytes = (Get-Item -LiteralPath $setup).Length
+        $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($installDir))
+        $requiredFree = $databaseBytes + $setupBytes + 2GB
+        if ($drive.AvailableFreeSpace -lt $requiredFree) {
+            throw "Insufficient free space for Full install QA: need $requiredFree bytes, have $($drive.AvailableFreeSpace). The check avoids an extra decompressed reference copy."
+        }
+
+        . ./tool/signing/tests/windows_install_helpers.ps1
+        $complete = $false
+        try {
+            try {
+                Invoke-Setup -Exe $setup -Arguments @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', '/PORTABLE', ('/DIR="{0}"' -f $installDir), ('/LOG="{0}"' -f (Join-Path $reportDir 'full-installation.log'))) -TimeoutSec 1800
+            } finally {
+                # This upstream Full installer launches the app after silent installation, including with /NOLAUNCH.
+                Stop-AppUnder -Dir $installDir
+            }
+            if (-not (Test-Path -LiteralPath (Join-Path $installDir 'portable.marker'))) { throw 'The original Full installer did not write its portable marker' }
+            if (Test-Path -LiteralPath (Join-Path $installDir 'unins000.exe')) { throw 'The portable Full install unexpectedly wrote an uninstaller' }
+            foreach ($entry in $manifest.GetEnumerator()) { Assert-FileRecord (Resolve-RelativeFile $installDir $entry.Key) $entry.Value }
+
+            $installedDatabases = [ordered]@{}
+            $databaseErrors = @()
+            foreach ($name in $databaseNames) {
+                $path = Join-Path $booksDir $name
+                if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { $databaseErrors += "Missing installed database: $name"; continue }
+                $observed = [ordered]@{ bytes = [long](Get-Item -LiteralPath $path).Length; sha256 = Get-Sha256Lower $path }
+                $installedDatabases[$name] = $observed
+                if ($observed.bytes -ne [long]$databases[$name].bytes -or $observed.sha256 -cne $databases[$name].sha256) { $databaseErrors += "Installed database differs from the packaged decompressed input: $name" }
+            }
+            [ordered]@{ expected = $databases; installed = $installedDatabases; errors = $databaseErrors; automaticAppLaunchStopped = $true } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $reportDir 'database-verification.json') -Encoding utf8
+            if ($databaseErrors.Count) { throw ($databaseErrors -join '; ') }
+            $lexicalMarker = (Get-Content -LiteralPath (Join-Path $booksDir 'lexical.db.version') -Raw).Trim()
+            if ($lexicalMarker -cne $databases['lexical.db'].sha256) { throw 'The official lexical version marker differs from the installed dictionary hash' }
+
+            $app = Join-Path $installDir 'otzaria.exe'
+            $appInfo = Join-Path $reportDir 'full-app-info.json'
+            $infoProcess = Start-Process -FilePath $app -WorkingDirectory $installDir -ArgumentList @('info', 'app', ('--out="{0}"' -f $appInfo)) -PassThru
+            if (-not $infoProcess.WaitForExit(90000)) { $infoProcess.Kill(); throw 'Full installed app info command timed out' }
+            if ($infoProcess.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $appInfo)) { throw 'Full installed app info command failed' }
+            $info = Get-Content -LiteralPath $appInfo -Raw | ConvertFrom-Json
+            if ($info.app.buildCommit -cne '37b9a7e8e4ee' -or $info.app.fullVersion -cne '0.9.98+99803' -or $info.app.installType -cne 'portable') {
+                throw 'The Full installed app does not report the expected source, version, and portable mode'
+            }
+            $startup = Start-Process -FilePath $app -WorkingDirectory $installDir -PassThru
+            try {
+                Start-Sleep -Seconds 20
+                $startup.Refresh()
+                if ($startup.HasExited) { throw "The Full installed app exited during its startup check: $($startup.ExitCode)" }
+            } finally {
+                Stop-AppUnder -Dir $installDir
+            }
+            [ordered]@{
+                passed = $true
+                sourceCommit = $sourceSha
+                originalInstallerScript = 'installer/otzaria_full.iss'
+                originalInstallerGitBlob = $originalIssBlob
+                fullInstallerFileName = [IO.Path]::GetFileName($setup)
+                fullInstallerBytes = [long]$setupBytes
+                fullInstallerSha256 = Get-Sha256Lower $setup
+                unchangedApplicationFilesVerified = 149
+                unchangedDatabasesVerified = 3
+                databaseVerificationPhase = 'After stopping the automatic launch, before the explicit startup smoke check'
+                originalLexicalVersionMarkerVerified = $true
+                installedBuildCommit = $info.app.buildCommit
+                installedVersion = $info.app.fullVersion
+                installationMode = $info.app.installType
+                automaticLaunchPresentInOriginalInstaller = $true
+                startupAliveSeconds = 20
+                interactiveUiTested = $false
+                librarySearchTested = $false
+                customProductComponents = $false
+                signing = 'unsigned-private-build'
+            } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $reportDir 'full-installation-verification.json') -Encoding utf8
+            $complete = $true
+        } finally {
+            Stop-AppUnder -Dir $installDir
+            if ($complete -and (Test-Path -LiteralPath $installDir)) {
+                Remove-Item -LiteralPath $installDir -Recurse -Force
+                Set-Content -LiteralPath (Join-Path $reportDir 'full-installation-cleanup.txt') -Value 'The disposable Full installation directory was deleted after all checks passed.' -Encoding utf8
+            }
+        }
+        Write-Host 'Full installer passed unchanged app-file hashes, three database hashes, source identity, and a 20-second startup check; temporary installation removed.'
+    - name: Split for transfer using the original Otzaria script
+      shell: bash
+      run: |
+        set -euo pipefail
+        bash tool/release/split_release_asset.sh installer/otzaria-0.9.98-windows-full.exe installer/full-transfer 94371840
+        cp tool/release/assemble_split_asset.ps1 installer/full-transfer/
+        jq -e '.parts | length <= 32' installer/full-transfer/otzaria-0.9.98-windows-full.exe.manifest.json
+    - name: Record source integrity and preserve diagnostics
+      if: always()
+      shell: pwsh
+      run: |
+        $reportDir = Join-Path $env:RUNNER_TEMP 'otzaria-full-checks'
+        New-Item -ItemType Directory -Force -Path $reportDir | Out-Null
+        $diff = @(git diff HEAD)
+        [IO.File]::WriteAllText((Join-Path $reportDir 'source-diff.txt'), ($diff -join "`n"))
+        git status --porcelain | Set-Content -LiteralPath (Join-Path $reportDir 'source-status.txt') -Encoding utf8
+        if ($diff.Count -ne 0) { throw 'Tracked original source was modified' }
+    - name: Preserve Full build and installation evidence
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Evidence
+        path: ${{ runner.temp }}/otzaria-full-checks
+        retention-days: 30
+        if-no-files-found: warn
+        compression-level: 0
+    - name: Upload the official transfer manifest and assembler
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Transfer-Manifest
+        path: |-
+          installer/full-transfer/*.json
+          installer/full-transfer/assemble_split_asset.ps1
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 000
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-000') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-000
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-000
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 001
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-001') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-001
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-001
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 002
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-002') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-002
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-002
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 003
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-003') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-003
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-003
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 004
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-004') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-004
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-004
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 005
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-005') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-005
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-005
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 006
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-006') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-006
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-006
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 007
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-007') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-007
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-007
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 008
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-008') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-008
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-008
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 009
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-009') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-009
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-009
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 010
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-010') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-010
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-010
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 011
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-011') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-011
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-011
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 012
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-012') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-012
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-012
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 013
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-013') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-013
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-013
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 014
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-014') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-014
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-014
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 015
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-015') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-015
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-015
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 016
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-016') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-016
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-016
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 017
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-017') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-017
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-017
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 018
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-018') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-018
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-018
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 019
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-019') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-019
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-019
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 020
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-020') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-020
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-020
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 021
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-021') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-021
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-021
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 022
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-022') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-022
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-022
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 023
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-023') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-023
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-023
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 024
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-024') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-024
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-024
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 025
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-025') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-025
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-025
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 026
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-026') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-026
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-026
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 027
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-027') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-027
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-027
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 028
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-028') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-028
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-028
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 029
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-029') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-029
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-029
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 030
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-030') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-030
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-030
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
+    - name: Upload Full transfer part 031
+      if: ${{ success() && hashFiles('installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-031') != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: Otzaria-Windows-x64-37b9a7e-Full-Part-031
+        path: installer/full-transfer/otzaria-0.9.98-windows-full.exe.part-031
+        retention-days: 30
+        if-no-files-found: error
+        compression-level: 0
