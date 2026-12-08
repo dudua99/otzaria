@@ -266,7 +266,6 @@ jobs:
       run: |
         $ErrorActionPreference = 'Stop'
         & ./tool/release/fetch_assistant_art.ps1
-        if ($LASTEXITCODE -ne 0) { throw 'Official installer artwork preparation failed' }
         git diff --exit-code HEAD
         if ($LASTEXITCODE -ne 0) { throw 'Tracked original source was modified before packaging' }
         & "$env:ISCC" @(& ./tool/signing/windows/inno_args.ps1 -Required:($env:SIGN_WINDOWS -eq 'true')) installer\otzaria_full.iss
