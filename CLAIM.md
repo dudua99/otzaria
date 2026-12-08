@@ -1,1 +1,1 @@
-2026-12-08T13:17:42Z claimed fix-6765r: re-check 6765 with reporter answer
+done: prbody/6765r-fix ff4a39febf9fbe2124f4cfa2cddfcc2abda6d3b9
