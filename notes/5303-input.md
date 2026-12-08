@@ -96,3 +96,8 @@ author: app/otzaria-bot  assignees: palmoni5
 [report link removed]
 
 <!-- app-report-reply: 19f0b231-3e9a-4ccc-bd3f-ff5f66e4a63f -->
+
+## 8.12 coordinator: local Windows + Word test
+- palmoni5 (issue comment 8.12 14:32) independently reached the same conclusion as prbody/5303r-fix: in the Dart code there is no path where plainText keeps the gershayim and htmlText drops them; Windows/Word check needed.
+- Coordinator ran it on Windows 11 + Word 16.0 (COM, Selection.Paste): wrote CF_HTML exactly as CopyUtils.buildStyledHtml builds it (`<span dir="rtl" style="font-family: FrankRuhlCLM; font-size: 25.0px; direction: rtl;">`) + CF_UNICODETEXT, text with U+05F4 around a word (״עַד חֲצוֹת״), acronym with U+05F4 and acronym with U+0022. Variants: FrankRuhlCLM / Arial / no font-family / &#x5F4; entity, and keep-text-only. **All kept all 3 U+05F4 and the U+0022** — Word 16 does NOT drop them on import.
+- So the loss is not in Word's HTML import of what buildStyledHtml produces. Remaining suspects: what the installed 0.9.98+99803 actually puts on the clipboard (live copy automation did not work here), or the reporter's Word (AutoCorrect / older version / font without the glyph — a missing glyph would show as empty box, not vanish).
