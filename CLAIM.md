@@ -1,2 +1,1 @@
-2026-12-09T20:42:13Z
-fix 7029 (Ctrl+W deleted personal book tab)
+done: prbody/7029-fix 9fd8bb5cd417ad7bb5dd92fcf50f517ea70cbbef (NOT READY: not reproduced, NEEDS REPORT)
