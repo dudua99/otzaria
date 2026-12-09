@@ -1,6 +1,21 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+6996v2 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v2.md: 6996 item 2: offline mode still shows Google sign-in (calendar))
+6996v5 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v5.md: 6996 item 5: reader/library settings screen opens slowly (regression from the redesign))
+6994 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6994.md: markers for all commentators although only MB+BH chosen; "כשל בטעינת רשימת המפרשים" in the report)
+6976 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6976.md: an edition (חובות הלבבות, אמשטרדם 1768) shows no content — NULL version_line fallback?)
+6990 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6990.md: print/export puts notes into the body text (book 8470))
+6977 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6977.md: relevance search: exact phrase "ליישב אנשי דורו" not first)
+6978 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6978.md: MAINTAINER DECISION: swap the tab order in the notes link dialog (link tab first))
+6993 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6993.md: MAINTAINER DECISION: workspace rename selects the existing name)
+6996v6 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v6.md: 6996 item 6: rename the "כתב" setting label)
+6996v1 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v1.md: 6996 item 1: installer sets online/offline mode from the existing online check)
+6980 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6980.md: TOC pane misses headings in קובץ שיטות קמאי על ע"ז — app vs data)
+6975 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6975.md: Havruta side pane skips lines — check vs #6604 sandwich patch)
+6965 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6965.md: plugin external link: Edge "no rights" instead of an Otzaria message — trace the path)
+6997 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6997.md: smart search >1 min / fuzzy 30 s (continuation of #2509) — measure dev vs 0.9.98)
+6237v bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6237v.md: VERIFY ONLY: Y-PLONI says ordering fixed — check every complaint against library commits)
 lib6967 bug   (9.12 NEW in 0.9.99 — notes/lib6967.md: "דף" heading links in Rashi/Tosafot on Eruvin bring only the first Gemara segment; find app vs library at the root; library fix = PREPARE ONLY, no PR/push)
 6986 bug   (9.12 NEW in 0.9.99 — notes/6986.md: page shape for משנה נזיר shows Bavli defaults, commentators hidden/empty, settings have no effect; real-app repro on reporter commit vs dev)
 6985 bug   (9.12 NEW in 0.9.99 — notes/6985.md: slow touchpad scrolling in PDF; palmoni5 says probably fixed → measure reporter commit vs dev, ALREADY FIXED with evidence or fix)
