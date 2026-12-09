@@ -1,3 +1,2 @@
-claim fix-6604g
-2026-12-09 10:55:39 UTC
-worker: measure same-target sandwich rule in v42 + SeforimLibrary patch file (notes/6604g.md)
+done: prbody/6604g-fix 9c86f72fe65d62bae72a2ddad12d2c8b4b051a7a
+2026-12-09 11:03:02 UTC
