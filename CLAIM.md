@@ -1,2 +1,2 @@
-claim fix-6980
-2026-12-09T15:30:56Z UTC — worker starts fix of #6980 per notes/6980.md
+done: prbody/6980-fix 55a5b771848306dbdd3cddd09f1b46e6072594b2
+2026-12-09T15:36:05Z UTC (NOT READY: NEEDS REPORT)
