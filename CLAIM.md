@@ -1,1 +1,1 @@
-2026-12-09T15:24:03Z claim fix-6996v6: implement per notes/6996v6.md (rename the 'כתב' setting label)
+2026-12-09T16:08:38Z done: prbody/6996v6-fix 39ea54f1da6fda2504fb6e51e09faa85c797bb39 (feat/rename-script-setting-label-6996v6 @ 8452c2e23)
