@@ -1,3 +1,2 @@
-claim 6946
-2026-12-09T08:05:40Z
-fix 6946 (selection released on resize/settings) by cloud worker
+done: prbody/6946-fix 0a647d46e0ca32667d1df12e71ddae8a21e02fe9
+2026-12-09T08:48:05Z
