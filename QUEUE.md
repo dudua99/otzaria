@@ -28,7 +28,7 @@ WAIT-SHOT 6980 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6980.md: TO
 DONE closed dup-of-6604 6975 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6975.md: Havruta side pane skips lines — check vs #6604 sandwich patch)
 WAIT-MAINT 6965 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6965.md: plugin external link: Edge "no rights" instead of an Otzaria message — trace the path)
 DONE->6989s 6989 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6989.md: commentators-below mode, keep the opened paragraph in place; regression first)
-lib6991 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/lib6991.md: Hartman notes on Maharal without anchors; library fix = PREPARE ONLY, no PR/push)
+WAIT-OWNER(approve SeforimLibrary PR from prbody/lib6991-fix) lib6991 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/lib6991.md: Hartman notes on Maharal without anchors; library fix = PREPARE ONLY, no PR/push)
 DONE->6237y 6237v bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6237v.md: VERIFY ONLY: Y-PLONI says ordering fixed — check every complaint against library commits)
 lib6967 bug   (9.12 NEW in 0.9.99 — notes/lib6967.md: "דף" heading links in Rashi/Tosafot on Eruvin bring only the first Gemara segment; find app vs library at the root; library fix = PREPARE ONLY, no PR/push)
 6986 bug   (9.12 NEW in 0.9.99 — notes/6986.md: page shape for משנה נזיר shows Bavli defaults, commentators hidden/empty, settings have no effect; real-app repro on reporter commit vs dev)
