@@ -24,7 +24,7 @@ DONE->7029r 7029 bug   (9.12 NEW, assigned dudua99 — notes/7029.md: Ctrl+W doe
 WAIT-REPORTER(not reproduced twice; ask: own close-tab shortcut? plugin "צופה PDF+OCR" com.chadbedera.pdfviewer 6.3.0 installed+enabled — Ctrl+W in other PDF tabs? with it disabled?) 7029r bug   (9.12 — notes/7029r.md: REAL report data: personal PDF source "u", "הספר איננו קיים", Hebrew keyboard layout; reproduce + fix)
 7004rq refactor   (10.12 PRIORITY — independent QA on the 7004r branch: no behavior change, 11 quality/test findings to fix on the SAME branch before the PR; notes/7004rq.md)
 7003x bug   (10.12 PRIORITY — MAINTAINER REQUEST Y-PLONI on #7003: remove the free-text report option completely, all books; notes/7003x.md)
-6956v2 bug   (10.12 — Y-PLONI CLOSED our #7001 with 3 findings; v2 per his direction: router picks+raises the target, secondary only grants ASFW; Windows check is local — notes/6956v2.md)
+WAIT-OWNER(READY code+tests @ b77eff138; needs a Windows build to verify — local Flutter 3.47.2 < required 3.50.1) 6956v2 bug   (10.12 — Y-PLONI CLOSED our #7001 with 3 findings; v2 per his direction: router picks+raises the target, secondary only grants ASFW; Windows check is local — notes/6956v2.md)
 DONE(QA before PR) 7004r refactor   (10.12 — MAINTAINER REQUEST Y-PLONI on #7025: new PR unifying the text/PDF context menu, pure refactor, prove safe; notes/7004r.md)
 7033 feature   (10.12 NEW, assigned dudua99 — notes/7033.md: workspace name in the top bar (item א only; palmoni5: "א מובן"))
 7035 bug   (10.12 NEW, assigned dudua99 — notes/7035.md: links-panel search: next/prev jumps between books instead of to the hit inside the link text)
