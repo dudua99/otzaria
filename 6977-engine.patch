@@ -1,0 +1,144 @@
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index 75f2e5b..3815bb3 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -3999,7 +3999,9 @@ const FUZZY_BOOST_EXACT: Score = 1000.0;
+ /// clauses sum, so each tier outweighs every lower one combined.
+ const ADVANCED_TIER_BOOSTS: [Score; 4] = [1000.0, 100.0, 10.0, 1.0];
+ /// A relevance-ordered advanced phrase: added to the phrase score when its
+-/// words occur as typed, so such a match outranks every expanded one.
++/// words occur as typed, so such a match outranks every expanded one, and
++/// added again when they are also adjacent and in order, so the verbatim
++/// phrase outranks the same words spread over the allowed gap.
+ const ADVANCED_EXACT_PHRASE_BOOST: Score = 1000.0;
+ const FUZZY_BOOST_EXACT_REL: Score = 1.0;
+ const FUZZY_BOOST_LEXICAL: Score = 30.0;
+@@ -16722,8 +16724,10 @@ impl SearchEngine {
+ 
+     /// Ranks the occurrences of the typed words themselves (or their
+     /// alternatives) above those the expansion options added, under the same
+-    /// order and gap rules — see [`ADVANCED_EXACT_PHRASE_BOOST`]. A phrase with
+-    /// no expansions is returned as is.
++    /// order and gap rules — see [`ADVANCED_EXACT_PHRASE_BOOST`] — and, when a
++    /// gap or any order is allowed, the typed words adjacent and in order above
++    /// those (Otzaria/otzaria#6977). A strictly adjacent phrase with no
++    /// expansions is returned as is.
+     #[allow(clippy::too_many_arguments)]
+     fn with_exact_phrase_boost(
+         &self,
+@@ -16754,35 +16758,45 @@ impl SearchEngine {
+                 }
+             })
+             .collect();
+-        if exact.len() != regex_terms.len()
+-            || exact.iter().any(|p| p.branches().is_empty())
+-            || exact
+-                .iter()
+-                .zip(regex_terms)
+-                .all(|(e, r)| e.joined() == r.joined())
+-        {
++        if exact.len() != regex_terms.len() || exact.iter().any(|p| p.branches().is_empty()) {
+             return Ok(phrase);
+         }
+-        let (exact_phrase, _) = self.phrase_query_with_degrade(
+-            &exact,
+-            proximity,
+-            text_field,
+-            max_expansions,
+-            cross_line,
+-            facets_query,
+-            expansion_scope,
+-            ranges,
+-        )?;
+-        Ok(Box::new(BooleanQuery::new(vec![
+-            (Occur::Must, phrase),
+-            (
++        let expanded = exact
++            .iter()
++            .zip(regex_terms)
++            .any(|(e, r)| e.joined() != r.joined());
++        let adjacent = Proximity::adjacent(exact.len());
++        let mut tiers: Vec<&Proximity> = Vec::new();
++        if expanded {
++            tiers.push(proximity);
++        }
++        if *proximity != adjacent {
++            tiers.push(&adjacent);
++        }
++        if tiers.is_empty() {
++            return Ok(phrase);
++        }
++        let mut clauses: Vec<(Occur, Box<dyn Query>)> = vec![(Occur::Must, phrase)];
++        for tier in tiers {
++            let (exact_phrase, _) = self.phrase_query_with_degrade(
++                &exact,
++                tier,
++                text_field,
++                max_expansions,
++                cross_line,
++                facets_query,
++                expansion_scope,
++                ranges,
++            )?;
++            clauses.push((
+                 Occur::Should,
+                 Box::new(ConstScoreQuery::new(
+                     exact_phrase,
+                     ADVANCED_EXACT_PHRASE_BOOST,
+                 )),
+-            ),
+-        ])))
++            ));
++        }
++        Ok(Box::new(BooleanQuery::new(clauses)))
+     }
+ 
+     /// The ordered-phrase path (`WordDistance` + all words), with graceful
+diff --git a/rust/src/search_quality_tests.rs b/rust/src/search_quality_tests.rs
+index dd1529d..b2d2e86 100644
+--- a/rust/src/search_quality_tests.rs
++++ b/rust/src/search_quality_tests.rs
+@@ -731,6 +731,43 @@ fn typed_phrase_boost_survives_the_negative_query() {
+     assert_eq!(rel, [1, 0]);
+ }
+ 
++/// Otzaria/otzaria#6977: with a gap allowed, the typed words adjacent and in
++/// order outrank the same words spread over the gap, even on a far longer line.
++#[test]
++fn verbatim_phrase_outranks_the_gapped_words() {
++    let (engine, _dir) = engine_with(&[
++        "ליישב את אנשי דורו",
++        "ויש לומר כי משה רבינו היה מתאמץ בכל כחו להורות את העם הדרך אשר ילכו בה \
++         וכן היה דרכו של נח ליישב אנשי דורו ולהחזירם בתשובה שלמה ולא שמעו אליו עד \
++         שבא המבול ושטף את כל היקום אשר על פני האדמה",
++    ]);
++    let q = "ליישב אנשי דורו";
++    for distance in [1, 3] {
++        for flags in [&[][..], &["קידומות", "כתיב מלא/חסר"][..]] {
++            for any_order in [false, true] {
++                let ranked = |order| {
++                    ranked_ids(
++                        &engine,
++                        q,
++                        "",
++                        distance,
++                        HashMap::new(),
++                        options(q, flags),
++                        order,
++                        any_order,
++                    )
++                };
++                assert_eq!(ranked(ResultsOrder::Catalogue), [0, 1]);
++                assert_eq!(
++                    ranked(ResultsOrder::Relevance),
++                    [1, 0],
++                    "distance {distance}, options {flags:?}, any order {any_order}"
++                );
++            }
++        }
++    }
++}
++
+ /// A phrase with nothing to expand builds the very same query in both orders.
+ #[test]
+ fn plain_phrase_builds_no_exact_subquery() {
