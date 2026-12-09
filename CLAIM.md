@@ -1,1 +1,1 @@
-claimed 2026-12-09T14:52:53Z UTC: fix 6990 (print/export notes into body) per FIX.md
+done: prbody/6990-fix d033be914592dbb9d2e155a13d607eeef22f7d04 (NOT READY — maintainer decision)
