@@ -1,3 +1,2 @@
-claim qa-7004r
-2026-12-09T23:01:51Z
-QA of refactor/unified-context-menu-7004r per QA.md
+done: prbody/7004r-qa 87606d4186737790dce13ff0657dc9212fc70e85 (NOT READY: superseded by 7004rq)
+2026-12-09T23:27:20Z
