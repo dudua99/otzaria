@@ -22,6 +22,7 @@ DONE #7028 4490v check   (9.12 — notes/4490v.md: after #6666, which of the 3 r
 DONE(#7026 updated) 6989b bug   (9.12 — notes/6989b.md: draft #7026 re-scrolls on the placeholder height → paragraph jumps up and back while commentaries load; fix + reshoot)
 7029 bug   (9.12 NEW, assigned dudua99 — notes/7029.md: Ctrl+W does not close the tab of a deleted personal book)
 WAIT-REPORTER(not reproduced twice; ask: own close-tab shortcut? plugin "צופה PDF+OCR" com.chadbedera.pdfviewer 6.3.0 installed+enabled — Ctrl+W in other PDF tabs? with it disabled?) 7029r bug   (9.12 — notes/7029r.md: REAL report data: personal PDF source "u", "הספר איננו קיים", Hebrew keyboard layout; reproduce + fix)
+7003x bug   (10.12 PRIORITY — MAINTAINER REQUEST Y-PLONI on #7003: remove the free-text report option completely, all books; notes/7003x.md)
 6237y bug   (9.12 — notes/6237y.md: author year "1164 (או: 1167)" not parsed → books sorted last in the death-year sort)
 6828 bug   (9.12 assigned dudua99 — notes/6828.md: drag-select to the end of a word before a comma is nearly impossible; measure first, root fix only)
 DONE #7025 7004 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/7004.md: duplicate links in the PDF context menu; text-book fix #6619/#6697 — reuse it)
