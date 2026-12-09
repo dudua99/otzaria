@@ -1,0 +1,16 @@
+paths lib=/root/.local/share/otzaria/books
+text books 8270
+otzaria candidate מסכת עריות folder=MoreBooks
+folders {Sefaria: 55, MoreBooks: 1, DictaToOtzaria: 1, KSK: 1}
+sefaria book ברכות
+otzaria book מסכת עריות
+otzaria_book book=מסכת עריות line=1 selected="על־פי כתב"
+otzaria_book dialog=1 template=true freeOption=1 mentionsFree=[דיווח חופשי, ההצעה זהה למקור. יש לשנות את הטקסט או לבחור "מחיקת הקטע". אם אין הצעה — יש לבחור "דיווח חופשי".] unavailableMsg=0
+ready otzaria_book window=1536x864 indexing/progress widgets=indexText=0 linear=0 snack=0
+sefaria_book book=ברכות line=2 selected="קוֹרִין אֶת"
+sefaria_book dialog=1 template=true freeOption=0 mentionsFree=[] unavailableMsg=0
+ready sefaria_book window=1536x864 indexing/progress widgets=indexText=0 linear=0 snack=0
+note_fallback book=מסכת עריות line=1 selected="על־פי כתב"
+note_fallback dialog=1 template=false freeOption=0 mentionsFree=[] unavailableMsg=0
+ready note_fallback window=1536x864 indexing/progress widgets=indexText=0 linear=0 snack=0
+finished
