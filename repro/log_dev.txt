@@ -1,0 +1,203 @@
+[REPRO] phase=dev paths lib=/root/.local/share/otzaria/books
+[REPRO] custom folder /root/personal_books addToDb=false
+[REPRO] attached slug=otzarya-unofficial-books mode=AttachedLibraryMode.link placement=AttachedLibraryPlacement.mergeIntoLibrary hidden=false status=AttachedLibraryStatus.ok
+[REPRO] library books=10274 bySource={BookSource(o): 8270, BookSource(d:otzarya-unofficial-books): 2, BookSource(u): 2002}
+[REPRO] tree "אורחות צדיקים": [TextBook/BookSource(o)/id=3743]
+[REPRO] tree "מסילת ישרים": [TextBook/BookSource(o)/id=3764, TextBook/BookSource(u)/id=1]
+[REPRO] tree "מסילת ישרים מהדורה בלתי רשמית": [TextBook/BookSource(d:otzarya-unofficial-books)/id=3764]
+[REPRO] tree "שערי תשובה המבואר": [TextBook/BookSource(d:otzarya-unofficial-books)/id=3745]
+[REPRO] tree "ספר אישי לבדיקה": [TextBook/BookSource(u)/id=2]
+[REPRO] dialog opened=true editable=1
+[REPRO] query "אורחות צדיקים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(o) bookId=3743 seg=0 pdf=false
+[REPRO]   [1] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(d:otzarya-unofficial-books) bookId=3743 seg=0 pdf=false
+[REPRO]   [2] "סדר הדורות א ארחות צדיקים" title="סדר הדורות" source=BookSource(o) bookId=5822 seg=18032 pdf=false
+[REPRO] dialog opened=true editable=1
+[REPRO] query "אורחות צדיקים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(o) bookId=3743 seg=0 pdf=false
+[REPRO]   [1] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(d:otzarya-unofficial-books) bookId=3743 seg=0 pdf=false
+[REPRO]   [2] "סדר הדורות א ארחות צדיקים" title="סדר הדורות" source=BookSource(o) bookId=5822 seg=18032 pdf=false
+[REPRO] tap q="אורחות צדיקים" row=0 tiles=3 onTap=true
+[REPRO] RESULT tap q="אורחות צדיקים" row=0 "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(o) bookId=3743 seg=0 pdf=false dialogClosed=true tabs=1 current=TextBookTab "אורחות צדיקים" book=TextBook "אורחות צדיקים" source=BookSource(o)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "אורחות צדיקים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(o) bookId=3743 seg=0 pdf=false
+[REPRO]   [1] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(d:otzarya-unofficial-books) bookId=3743 seg=0 pdf=false
+[REPRO]   [2] "סדר הדורות א ארחות צדיקים" title="סדר הדורות" source=BookSource(o) bookId=5822 seg=18032 pdf=false
+[REPRO] tap q="אורחות צדיקים" row=1 tiles=3 onTap=true
+[REPRO] RESULT tap q="אורחות צדיקים" row=1 "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(d:otzarya-unofficial-books) bookId=3743 seg=0 pdf=false dialogClosed=true tabs=1 current=TextBookTab "אורחות צדיקים" book=TextBook "אורחות צדיקים" source=BookSource(d:otzarya-unofficial-books)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "אורחות צדיקים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(o) bookId=3743 seg=0 pdf=false
+[REPRO]   [1] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(d:otzarya-unofficial-books) bookId=3743 seg=0 pdf=false
+[REPRO]   [2] "סדר הדורות א ארחות צדיקים" title="סדר הדורות" source=BookSource(o) bookId=5822 seg=18032 pdf=false
+[REPRO] tap q="אורחות צדיקים" row=2 tiles=3 onTap=true
+[REPRO] RESULT tap q="אורחות צדיקים" row=2 "סדר הדורות א ארחות צדיקים" title="סדר הדורות" source=BookSource(o) bookId=5822 seg=18032 pdf=false dialogClosed=true tabs=1 current=TextBookTab "סדר הדורות" book=TextBook "סדר הדורות" source=BookSource(o)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "אורחות צדיקים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(o) bookId=3743 seg=0 pdf=false
+[REPRO]   [1] "אורחות צדיקים" title="אורחות צדיקים" source=BookSource(d:otzarya-unofficial-books) bookId=3743 seg=0 pdf=false
+[REPRO]   [2] "סדר הדורות א ארחות צדיקים" title="סדר הדורות" source=BookSource(o) bookId=5822 seg=18032 pdf=false
+[REPRO] RESULT enter q="אורחות צדיקים" dialogClosed=true tabs=1 current=TextBookTab "אורחות צדיקים" book=TextBook "אורחות צדיקים" source=BookSource(o)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "מסילת ישרים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "מסילת ישרים" title="מסילת ישרים" source=BookSource(o) bookId=3764 seg=0 pdf=false
+[REPRO]   [1] "מסילת ישרים" title="מסילת ישרים" source=BookSource(u) bookId=1 seg=0 pdf=false
+[REPRO]   [2] "מסילת ישרים מהדורה בלתי רשמית" title="מסילת ישרים מהדורה בלתי רשמית" source=BookSource(d:otzarya-unofficial-books) bookId=3764 seg=0 pdf=false
+[REPRO] dialog opened=true editable=1
+[REPRO] query "מסילת ישרים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "מסילת ישרים" title="מסילת ישרים" source=BookSource(o) bookId=3764 seg=0 pdf=false
+[REPRO]   [1] "מסילת ישרים" title="מסילת ישרים" source=BookSource(u) bookId=1 seg=0 pdf=false
+[REPRO]   [2] "מסילת ישרים מהדורה בלתי רשמית" title="מסילת ישרים מהדורה בלתי רשמית" source=BookSource(d:otzarya-unofficial-books) bookId=3764 seg=0 pdf=false
+[REPRO] tap q="מסילת ישרים" row=0 tiles=3 onTap=true
+[REPRO] RESULT tap q="מסילת ישרים" row=0 "מסילת ישרים" title="מסילת ישרים" source=BookSource(o) bookId=3764 seg=0 pdf=false dialogClosed=true tabs=1 current=TextBookTab "מסילת ישרים" book=TextBook "מסילת ישרים" source=BookSource(o)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "מסילת ישרים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "מסילת ישרים" title="מסילת ישרים" source=BookSource(o) bookId=3764 seg=0 pdf=false
+[REPRO]   [1] "מסילת ישרים" title="מסילת ישרים" source=BookSource(u) bookId=1 seg=0 pdf=false
+[REPRO]   [2] "מסילת ישרים מהדורה בלתי רשמית" title="מסילת ישרים מהדורה בלתי רשמית" source=BookSource(d:otzarya-unofficial-books) bookId=3764 seg=0 pdf=false
+[REPRO] tap q="מסילת ישרים" row=1 tiles=3 onTap=true
+[REPRO] RESULT tap q="מסילת ישרים" row=1 "מסילת ישרים" title="מסילת ישרים" source=BookSource(u) bookId=1 seg=0 pdf=false dialogClosed=true tabs=1 current=TextBookTab "מסילת ישרים" book=TextBook "מסילת ישרים" source=BookSource(u)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "מסילת ישרים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "מסילת ישרים" title="מסילת ישרים" source=BookSource(o) bookId=3764 seg=0 pdf=false
+[REPRO]   [1] "מסילת ישרים" title="מסילת ישרים" source=BookSource(u) bookId=1 seg=0 pdf=false
+[REPRO]   [2] "מסילת ישרים מהדורה בלתי רשמית" title="מסילת ישרים מהדורה בלתי רשמית" source=BookSource(d:otzarya-unofficial-books) bookId=3764 seg=0 pdf=false
+[REPRO] tap q="מסילת ישרים" row=2 tiles=3 onTap=true
+[REPRO] RESULT tap q="מסילת ישרים" row=2 "מסילת ישרים מהדורה בלתי רשמית" title="מסילת ישרים מהדורה בלתי רשמית" source=BookSource(d:otzarya-unofficial-books) bookId=3764 seg=0 pdf=false dialogClosed=true tabs=1 current=TextBookTab "מסילת ישרים מהדורה בלתי רשמית" book=TextBook "מסילת ישרים מהדורה בלתי רשמית" source=BookSource(d:otzarya-unofficial-books)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "מסילת ישרים" success=true state=FindRefSuccess refs=3
+[REPRO]   [0] "מסילת ישרים" title="מסילת ישרים" source=BookSource(o) bookId=3764 seg=0 pdf=false
+[REPRO]   [1] "מסילת ישרים" title="מסילת ישרים" source=BookSource(u) bookId=1 seg=0 pdf=false
+[REPRO]   [2] "מסילת ישרים מהדורה בלתי רשמית" title="מסילת ישרים מהדורה בלתי רשמית" source=BookSource(d:otzarya-unofficial-books) bookId=3764 seg=0 pdf=false
+[REPRO] RESULT enter q="מסילת ישרים" dialogClosed=true tabs=1 current=TextBookTab "מסילת ישרים" book=TextBook "מסילת ישרים" source=BookSource(o)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "שערי תשובה המבואר" success=true state=FindRefSuccess refs=1
+[REPRO]   [0] "שערי תשובה המבואר" title="שערי תשובה המבואר" source=BookSource(d:otzarya-unofficial-books) bookId=3745 seg=0 pdf=false
+[REPRO] dialog opened=true editable=1
+[REPRO] query "שערי תשובה המבואר" success=true state=FindRefSuccess refs=1
+[REPRO]   [0] "שערי תשובה המבואר" title="שערי תשובה המבואר" source=BookSource(d:otzarya-unofficial-books) bookId=3745 seg=0 pdf=false
+[REPRO] tap q="שערי תשובה המבואר" row=0 tiles=1 onTap=true
+[REPRO] RESULT tap q="שערי תשובה המבואר" row=0 "שערי תשובה המבואר" title="שערי תשובה המבואר" source=BookSource(d:otzarya-unofficial-books) bookId=3745 seg=0 pdf=false dialogClosed=true tabs=1 current=TextBookTab "שערי תשובה המבואר" book=TextBook "שערי תשובה המבואר" source=BookSource(d:otzarya-unofficial-books)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "שערי תשובה המבואר" success=true state=FindRefSuccess refs=1
+[REPRO]   [0] "שערי תשובה המבואר" title="שערי תשובה המבואר" source=BookSource(d:otzarya-unofficial-books) bookId=3745 seg=0 pdf=false
+[REPRO] RESULT enter q="שערי תשובה המבואר" dialogClosed=true tabs=1 current=TextBookTab "שערי תשובה המבואר" book=TextBook "שערי תשובה המבואר" source=BookSource(d:otzarya-unofficial-books)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "ספר אישי לבדיקה" success=true state=FindRefSuccess refs=1
+[REPRO]   [0] "ספר אישי לבדיקה" title="ספר אישי לבדיקה" source=BookSource(u) bookId=2 seg=0 pdf=false
+[REPRO] dialog opened=true editable=1
+[REPRO] query "ספר אישי לבדיקה" success=true state=FindRefSuccess refs=1
+[REPRO]   [0] "ספר אישי לבדיקה" title="ספר אישי לבדיקה" source=BookSource(u) bookId=2 seg=0 pdf=false
+[REPRO] tap q="ספר אישי לבדיקה" row=0 tiles=1 onTap=true
+[REPRO] RESULT tap q="ספר אישי לבדיקה" row=0 "ספר אישי לבדיקה" title="ספר אישי לבדיקה" source=BookSource(u) bookId=2 seg=0 pdf=false dialogClosed=true tabs=1 current=TextBookTab "ספר אישי לבדיקה" book=TextBook "ספר אישי לבדיקה" source=BookSource(u)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "ספר אישי לבדיקה" success=true state=FindRefSuccess refs=1
+[REPRO]   [0] "ספר אישי לבדיקה" title="ספר אישי לבדיקה" source=BookSource(u) bookId=2 seg=0 pdf=false
+[REPRO] RESULT enter q="ספר אישי לבדיקה" dialogClosed=true tabs=1 current=TextBookTab "ספר אישי לבדיקה" book=TextBook "ספר אישי לבדיקה" source=BookSource(u)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "ברכות ב" success=true state=FindRefSuccess refs=96
+[REPRO]   [0] "ברכות דף ב." title="ברכות" source=BookSource(o) bookId=103 seg=1 pdf=false
+[REPRO]   [1] "ברכות דף ב:" title="ברכות" source=BookSource(o) bookId=103 seg=16 pdf=false
+[REPRO]   [2] "משנה ברכות פרק ב" title="משנה ברכות" source=BookSource(o) bookId=40 seg=7 pdf=false
+[REPRO]   [3] "תלמוד ירושלמי ברכות פרק ב" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=96 pdf=false
+[REPRO]   [4] "תלמוד ירושלמי ברכות מאימתי דף ב." title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=9 pdf=false
+[REPRO]   [5] "תלמוד ירושלמי ברכות מאימתי דף ב:" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=13 pdf=false
+[REPRO]   [6] "תוספתא ברכות פרק ב" title="תוספתא ברכות" source=BookSource(o) bookId=179 seg=18 pdf=false
+[REPRO]   [7] "תוספתא ברכות (ליברמן) פרק ב" title="תוספתא ברכות (ליברמן)" source=BookSource(o) bookId=510 seg=17 pdf=false
+[REPRO]   [8] "רי"ף ברכות דף ב." title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=10 pdf=false
+[REPRO]   [9] "רי"ף ברכות דף ב:" title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=13 pdf=false
+[REPRO]   [10] "רש"י על ברכות דף ב." title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=2 pdf=false
+[REPRO]   [11] "רש"י על ברכות דף ב:" title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=20 pdf=false
+[REPRO] dialog opened=true editable=1
+[REPRO] query "ברכות ב" success=true state=FindRefSuccess refs=96
+[REPRO]   [0] "ברכות דף ב." title="ברכות" source=BookSource(o) bookId=103 seg=1 pdf=false
+[REPRO]   [1] "ברכות דף ב:" title="ברכות" source=BookSource(o) bookId=103 seg=16 pdf=false
+[REPRO]   [2] "משנה ברכות פרק ב" title="משנה ברכות" source=BookSource(o) bookId=40 seg=7 pdf=false
+[REPRO]   [3] "תלמוד ירושלמי ברכות פרק ב" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=96 pdf=false
+[REPRO]   [4] "תלמוד ירושלמי ברכות מאימתי דף ב." title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=9 pdf=false
+[REPRO]   [5] "תלמוד ירושלמי ברכות מאימתי דף ב:" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=13 pdf=false
+[REPRO]   [6] "תוספתא ברכות פרק ב" title="תוספתא ברכות" source=BookSource(o) bookId=179 seg=18 pdf=false
+[REPRO]   [7] "תוספתא ברכות (ליברמן) פרק ב" title="תוספתא ברכות (ליברמן)" source=BookSource(o) bookId=510 seg=17 pdf=false
+[REPRO]   [8] "רי"ף ברכות דף ב." title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=10 pdf=false
+[REPRO]   [9] "רי"ף ברכות דף ב:" title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=13 pdf=false
+[REPRO]   [10] "רש"י על ברכות דף ב." title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=2 pdf=false
+[REPRO]   [11] "רש"י על ברכות דף ב:" title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=20 pdf=false
+[REPRO] tap q="ברכות ב" row=0 tiles=4 onTap=true
+[REPRO] RESULT tap q="ברכות ב" row=0 "ברכות דף ב." title="ברכות" source=BookSource(o) bookId=103 seg=1 pdf=false dialogClosed=true tabs=1 current=TextBookTab "ברכות" book=TextBook "ברכות" source=BookSource(o)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "ברכות ב" success=true state=FindRefSuccess refs=96
+[REPRO]   [0] "ברכות דף ב." title="ברכות" source=BookSource(o) bookId=103 seg=1 pdf=false
+[REPRO]   [1] "ברכות דף ב:" title="ברכות" source=BookSource(o) bookId=103 seg=16 pdf=false
+[REPRO]   [2] "משנה ברכות פרק ב" title="משנה ברכות" source=BookSource(o) bookId=40 seg=7 pdf=false
+[REPRO]   [3] "תלמוד ירושלמי ברכות פרק ב" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=96 pdf=false
+[REPRO]   [4] "תלמוד ירושלמי ברכות מאימתי דף ב." title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=9 pdf=false
+[REPRO]   [5] "תלמוד ירושלמי ברכות מאימתי דף ב:" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=13 pdf=false
+[REPRO]   [6] "תוספתא ברכות פרק ב" title="תוספתא ברכות" source=BookSource(o) bookId=179 seg=18 pdf=false
+[REPRO]   [7] "תוספתא ברכות (ליברמן) פרק ב" title="תוספתא ברכות (ליברמן)" source=BookSource(o) bookId=510 seg=17 pdf=false
+[REPRO]   [8] "רי"ף ברכות דף ב." title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=10 pdf=false
+[REPRO]   [9] "רי"ף ברכות דף ב:" title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=13 pdf=false
+[REPRO]   [10] "רש"י על ברכות דף ב." title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=2 pdf=false
+[REPRO]   [11] "רש"י על ברכות דף ב:" title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=20 pdf=false
+[REPRO] tap q="ברכות ב" row=1 tiles=4 onTap=true
+[REPRO] RESULT tap q="ברכות ב" row=1 "ברכות דף ב:" title="ברכות" source=BookSource(o) bookId=103 seg=16 pdf=false dialogClosed=true tabs=1 current=TextBookTab "ברכות" book=TextBook "ברכות" source=BookSource(o)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "ברכות ב" success=true state=FindRefSuccess refs=96
+[REPRO]   [0] "ברכות דף ב." title="ברכות" source=BookSource(o) bookId=103 seg=1 pdf=false
+[REPRO]   [1] "ברכות דף ב:" title="ברכות" source=BookSource(o) bookId=103 seg=16 pdf=false
+[REPRO]   [2] "משנה ברכות פרק ב" title="משנה ברכות" source=BookSource(o) bookId=40 seg=7 pdf=false
+[REPRO]   [3] "תלמוד ירושלמי ברכות פרק ב" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=96 pdf=false
+[REPRO]   [4] "תלמוד ירושלמי ברכות מאימתי דף ב." title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=9 pdf=false
+[REPRO]   [5] "תלמוד ירושלמי ברכות מאימתי דף ב:" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=13 pdf=false
+[REPRO]   [6] "תוספתא ברכות פרק ב" title="תוספתא ברכות" source=BookSource(o) bookId=179 seg=18 pdf=false
+[REPRO]   [7] "תוספתא ברכות (ליברמן) פרק ב" title="תוספתא ברכות (ליברמן)" source=BookSource(o) bookId=510 seg=17 pdf=false
+[REPRO]   [8] "רי"ף ברכות דף ב." title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=10 pdf=false
+[REPRO]   [9] "רי"ף ברכות דף ב:" title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=13 pdf=false
+[REPRO]   [10] "רש"י על ברכות דף ב." title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=2 pdf=false
+[REPRO]   [11] "רש"י על ברכות דף ב:" title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=20 pdf=false
+[REPRO] tap q="ברכות ב" row=2 tiles=4 onTap=true
+[REPRO] RESULT tap q="ברכות ב" row=2 "משנה ברכות פרק ב" title="משנה ברכות" source=BookSource(o) bookId=40 seg=7 pdf=false dialogClosed=true tabs=1 current=TextBookTab "משנה ברכות" book=TextBook "משנה ברכות" source=BookSource(o)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "ברכות ב" success=true state=FindRefSuccess refs=96
+[REPRO]   [0] "ברכות דף ב." title="ברכות" source=BookSource(o) bookId=103 seg=1 pdf=false
+[REPRO]   [1] "ברכות דף ב:" title="ברכות" source=BookSource(o) bookId=103 seg=16 pdf=false
+[REPRO]   [2] "משנה ברכות פרק ב" title="משנה ברכות" source=BookSource(o) bookId=40 seg=7 pdf=false
+[REPRO]   [3] "תלמוד ירושלמי ברכות פרק ב" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=96 pdf=false
+[REPRO]   [4] "תלמוד ירושלמי ברכות מאימתי דף ב." title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=9 pdf=false
+[REPRO]   [5] "תלמוד ירושלמי ברכות מאימתי דף ב:" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=13 pdf=false
+[REPRO]   [6] "תוספתא ברכות פרק ב" title="תוספתא ברכות" source=BookSource(o) bookId=179 seg=18 pdf=false
+[REPRO]   [7] "תוספתא ברכות (ליברמן) פרק ב" title="תוספתא ברכות (ליברמן)" source=BookSource(o) bookId=510 seg=17 pdf=false
+[REPRO]   [8] "רי"ף ברכות דף ב." title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=10 pdf=false
+[REPRO]   [9] "רי"ף ברכות דף ב:" title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=13 pdf=false
+[REPRO]   [10] "רש"י על ברכות דף ב." title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=2 pdf=false
+[REPRO]   [11] "רש"י על ברכות דף ב:" title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=20 pdf=false
+[REPRO] tap q="ברכות ב" row=3 tiles=4 onTap=true
+[REPRO] RESULT tap q="ברכות ב" row=3 "תלמוד ירושלמי ברכות פרק ב" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=96 pdf=false dialogClosed=false tabs=0 current=null "null" book=-
+[REPRO] dialog opened=true editable=1
+[REPRO] query "ברכות ב" success=true state=FindRefSuccess refs=96
+[REPRO]   [0] "ברכות דף ב." title="ברכות" source=BookSource(o) bookId=103 seg=1 pdf=false
+[REPRO]   [1] "ברכות דף ב:" title="ברכות" source=BookSource(o) bookId=103 seg=16 pdf=false
+[REPRO]   [2] "משנה ברכות פרק ב" title="משנה ברכות" source=BookSource(o) bookId=40 seg=7 pdf=false
+[REPRO]   [3] "תלמוד ירושלמי ברכות פרק ב" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=96 pdf=false
+[REPRO]   [4] "תלמוד ירושלמי ברכות מאימתי דף ב." title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=9 pdf=false
+[REPRO]   [5] "תלמוד ירושלמי ברכות מאימתי דף ב:" title="תלמוד ירושלמי ברכות" source=BookSource(o) bookId=140 seg=13 pdf=false
+[REPRO]   [6] "תוספתא ברכות פרק ב" title="תוספתא ברכות" source=BookSource(o) bookId=179 seg=18 pdf=false
+[REPRO]   [7] "תוספתא ברכות (ליברמן) פרק ב" title="תוספתא ברכות (ליברמן)" source=BookSource(o) bookId=510 seg=17 pdf=false
+[REPRO]   [8] "רי"ף ברכות דף ב." title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=10 pdf=false
+[REPRO]   [9] "רי"ף ברכות דף ב:" title="רי"ף ברכות" source=BookSource(o) bookId=2460 seg=13 pdf=false
+[REPRO]   [10] "רש"י על ברכות דף ב." title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=2 pdf=false
+[REPRO]   [11] "רש"י על ברכות דף ב:" title="רש"י על ברכות" source=BookSource(o) bookId=2182 seg=20 pdf=false
+[REPRO] RESULT enter q="ברכות ב" dialogClosed=true tabs=1 current=TextBookTab "ברכות" book=TextBook "ברכות" source=BookSource(o)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "קובץ אישי 0007" success=true state=FindRefSuccess refs=1
+[REPRO]   [0] "קובץ אישי 0007" title="קובץ אישי 0007" source=BookSource(u) bookId=5 seg=0 pdf=false
+[REPRO] dialog opened=true editable=1
+[REPRO] query "קובץ אישי 0007" success=true state=FindRefSuccess refs=1
+[REPRO]   [0] "קובץ אישי 0007" title="קובץ אישי 0007" source=BookSource(u) bookId=5 seg=0 pdf=false
+[REPRO] tap q="קובץ אישי 0007" row=0 tiles=1 onTap=true
+[REPRO] RESULT tap q="קובץ אישי 0007" row=0 "קובץ אישי 0007" title="קובץ אישי 0007" source=BookSource(u) bookId=5 seg=0 pdf=false dialogClosed=true tabs=1 current=TextBookTab "קובץ אישי 0007" book=TextBook "קובץ אישי 0007" source=BookSource(u)
+[REPRO] dialog opened=true editable=1
+[REPRO] query "קובץ אישי 0007" success=true state=FindRefSuccess refs=1
+[REPRO]   [0] "קובץ אישי 0007" title="קובץ אישי 0007" source=BookSource(u) bookId=5 seg=0 pdf=false
+[REPRO] RESULT enter q="קובץ אישי 0007" dialogClosed=true tabs=1 current=TextBookTab "קובץ אישי 0007" book=TextBook "קובץ אישי 0007" source=BookSource(u)
+[REPRO] finished
