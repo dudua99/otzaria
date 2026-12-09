@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+6997b bug   (9.12 OWNER PRIORITY — notes/6997b.md: fuzzy advanced search slow only because it ran DURING a cold smart search; check cancel/serialization)
 7003s qa   (9.12 — notes/7003s.md: real shots for the ready #7003 fix, then PR from the PC)
 6996v2b bug   (9.12 — notes/6996v2b.md: offline mode still syncs Google/ICS from CalendarCubit; follow-up to #7006)
 DONE #7006 6996v2 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v2.md: 6996 item 2: offline mode still shows Google sign-in (calendar))
@@ -11,7 +12,7 @@ DONE #7009 6976 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6976.md: a
 WAIT-MAINT 6990 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6990.md: print/export puts notes into the body text (book 8470))
 DONE 6977 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6977.md: relevance search: exact phrase "ליישב אנשי דורו" not first)
 DONE #7008 6993 feature   (9.12 OWNER PRIORITY, NEW in 0.9.99, assigned dudua99 — notes/6993.md: MAINTAINER DECISION: workspace rename selects the existing name)
-6997 bug   (9.12 OWNER PRIORITY, NEW in 0.9.99, assigned dudua99 — notes/6997.md: smart search >1 min / fuzzy 30 s (continuation of #2509) — measure dev vs 0.9.98)
+DONE->6997b 6997 bug   (9.12 OWNER PRIORITY, NEW in 0.9.99, assigned dudua99 — notes/6997.md: smart search >1 min / fuzzy 30 s (continuation of #2509) — measure dev vs 0.9.98)
 DONE->7003s 7003 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/7003.md: Sefaria report dialog still says "בחר דיווח חופשי"; palmoni5 wording "יש לפרט בתיבה למטה")
 7004 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/7004.md: duplicate links in the PDF context menu; text-book fix #6619/#6697 — reuse it)
 DONE #7018 6978 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6978.md: MAINTAINER DECISION: swap the tab order in the notes link dialog (link tab first))
