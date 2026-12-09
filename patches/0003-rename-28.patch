@@ -1,0 +1,421 @@
+From ed1be2eba6c4379700539caaf98eed23538bcadb Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 12:08:42 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?=D7=99=D7=95=D7=9E=D7=9F=20=D7=94=D7=96?=
+ =?UTF-8?q?=D7=94=D7=95=D7=AA:=20=D7=90=D7=99=D7=A8=D7=95=D7=A2=D7=99=20re?=
+ =?UTF-8?q?name=20=D7=9C-28=20=D7=94=D7=A9=D7=9E=D7=95=D7=AA=20=D7=A9?=
+ =?UTF-8?q?=D7=94=D7=A9=D7=AA=D7=A0=D7=95?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ ForDB/book_info_identity.json | 392 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 392 insertions(+)
+
+diff --git a/ForDB/book_info_identity.json b/ForDB/book_info_identity.json
+index 92d4e9fa..7aa73bb4 100644
+--- a/ForDB/book_info_identity.json
++++ b/ForDB/book_info_identity.json
+@@ -90769,6 +90769,398 @@
+       },
+       "commit": null,
+       "changeSetId": "baf81a20e123be38cd7db69f"
++    },
++    {
++      "id": 6715,
++      "kind": "rename",
++      "old": {
++        "bookName": "חדושי הר\"י מיגאש על בבא בתרא",
++        "authorName": ""
++      },
++      "new": {
++        "bookName": "חידושי הר\"י מיגאש על בבא בתרא",
++        "authorName": ""
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6716,
++      "kind": "rename",
++      "old": {
++        "bookName": "חדושי הר\"י מיגאש על שבועות",
++        "authorName": ""
++      },
++      "new": {
++        "bookName": "חידושי הר\"י מיגאש על שבועות",
++        "authorName": ""
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6717,
++      "kind": "rename",
++      "old": {
++        "bookName": "חדושי הרא\"ה על כתובות",
++        "authorName": "רבנו אהרן הלוי [הרא\"ה] מברצלונה"
++      },
++      "new": {
++        "bookName": "חידושי הרא\"ה על כתובות",
++        "authorName": "רבנו אהרן הלוי [הרא\"ה] מברצלונה"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6718,
++      "kind": "rename",
++      "old": {
++        "bookName": "חדושי הרי מיגאש על בבא מציעא",
++        "authorName": ""
++      },
++      "new": {
++        "bookName": "חידושי הר״י מיגאש על בבא מציעא",
++        "authorName": ""
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6719,
++      "kind": "rename",
++      "old": {
++        "bookName": "חדושי רע״א על תלמוד בבלי",
++        "authorName": ""
++      },
++      "new": {
++        "bookName": "חידושי רע״א על תלמוד בבלי",
++        "authorName": ""
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6720,
++      "kind": "rename",
++      "old": {
++        "bookName": "חוות דעת חדושים",
++        "authorName": ""
++      },
++      "new": {
++        "bookName": "חוות דעת חידושים",
++        "authorName": ""
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6721,
++      "kind": "rename",
++      "old": {
++        "bookName": "חידושי הראה על עבודה זרה",
++        "authorName": ""
++      },
++      "new": {
++        "bookName": "חידושי הרא״ה על עבודה זרה",
++        "authorName": ""
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6722,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על בבא בתרא",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על בבא בתרא",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6723,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על בבא מציעא",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על בבא מציעא",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6724,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על בבא קמא",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על בבא קמא",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6725,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על ביצה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על ביצה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6726,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על בכורות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על בכורות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6727,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על גיטין",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על גיטין",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6728,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על הוריות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על הוריות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6729,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על חולין",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על חולין",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6730,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על יבמות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על יבמות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6731,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על מכות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על מכות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6732,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על מנחות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על מנחות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6733,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על נדרים",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על נדרים",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6734,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על סוטה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על סוטה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6735,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על סוכה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על סוכה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6736,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על סנהדרין",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על סנהדרין",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6737,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על עבודה זרה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על עבודה זרה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6738,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על פסחים",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על פסחים",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6739,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על קידושין",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על קידושין",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6740,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על ראש השנה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על ראש השנה",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6741,
++      "kind": "rename",
++      "old": {
++        "bookName": "מהרש\"א - חדושי הלכות על שבועות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "new": {
++        "bookName": "מהרש\"א - חידושי הלכות על שבועות",
++        "authorName": "רבי שמואל אליעזר [המהרש\"א] איידלס"
++      },
++      "commit": null,
++      "changeSetId": "23f75c72c106e63871898bc2"
++    },
++    {
++      "id": 6742,
++      "kind": "rename",
++      "old": {
++        "bookName": "תוספות ישנים  על כריתות",
++        "authorName": "בעלי התוספות"
++      },
++      "new": {
++        "bookName": "תוספות ישנים על כריתות",
++        "authorName": "בעלי התוספות"
++      },
++      "commit": null,
++      "changeSetId": "3809399ce82b6bd1290bc942"
+     }
+   ]
+ }
+-- 
+2.43.0
+
