@@ -1,1 +1,1 @@
-claimed 2026-12-09T10:58:22Z by cloud worker: fix 6946r (resize part, extra commit on the PR #6972 branch)
+done: prbody/6946r-fix ffba5d35691f2532c5daf1a1a66603d26e7f184a (NOT READY: resize not reproducible, NEEDS REPORT)
