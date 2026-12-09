@@ -932,28 +932,25 @@ class _LinksListViewState extends State<LinksListView> {
     final generation = _searchGeneration;
     bool isCurrent() =>
         mounted && generation == _searchGeneration && _currentResult == index;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!isCurrent() || !_itemScrollController.isAttached) return;
-      // issue #7035: התאמה בתוכן — אליה, כמו בחלונית המפרשים, ולא לראש הקישור.
-      if (match >= 0) {
-        final content = _loadedContent[buildSelectedLinkContentKey(link)];
-        final bodyKey = _bodyKeys[buildSelectedLinkInstanceKey(link)];
-        jumpToCommentarySearchMatch(
-          controller: _itemScrollController,
-          index: () => item,
-          target: commentarySearchMatchTarget(
-            renderedBody: () => bodyKey == null
-                ? null
-                : CommentarySelectionTracker.renderedBodyIn(bodyKey),
+    final content = _loadedContent[buildSelectedLinkContentKey(link)];
+    // issue #7035: התאמה בתוכן — אליה, כמו בחלונית המפרשים, ולא לראש הקישור.
+    final target = match < 0
+        ? null
+        : commentarySearchMatchTarget(
+            // קישור שזה עתה נפתח: גופו נבנה רק בפריים הגלילה.
+            renderedBody: () {
+              final bodyKey = _bodyKeys[buildSelectedLinkInstanceKey(link)];
+              return bodyKey == null
+                  ? null
+                  : CommentarySelectionTracker.renderedBodyIn(bodyKey);
+            },
             content: content == null ? null : utils.stripHtmlIfNeeded(content),
             query: _searchQuery,
             displayProfile: widget.displayProfile,
             matchIndex: match,
-          ),
-          isCurrent: isCurrent,
-        );
-        return;
-      }
+          );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!isCurrent() || !_itemScrollController.isAttached) return;
       AppMotion.scroll(
         context,
         AppTokens.animNormal,
@@ -961,8 +958,12 @@ class _LinksListViewState extends State<LinksListView> {
           index: item,
           duration: duration,
           curve: Curves.easeInOut,
+          targetRectResolver: target,
         ),
-        jump: () => _itemScrollController.jumpTo(index: item),
+        jump: () => _itemScrollController.jumpTo(
+          index: item,
+          targetRectResolver: target,
+        ),
       );
     });
   }
