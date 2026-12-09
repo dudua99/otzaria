@@ -1,0 +1,155 @@
+From 382fb8ca693d0bf8e0c7955fbfe90930c5c3f672 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 11:26:57 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90:=20=D7=91?=
+ =?UTF-8?q?=D7=93=D7=99=D7=A7=D7=94=20=E2=80=94=20=D7=A8=D7=99"=D7=A3=20?=
+ =?UTF-8?q?=D7=A9=D7=9C=20=D7=9E=D7=A1=D7=9B=D7=AA=20=D7=90=D7=97=D7=A8?=
+ =?UTF-8?q?=D7=AA=20=D7=9E=D7=A1=D7=95=D7=95=D7=92=20=D7=9B=D7=9E=D7=A4?=
+ =?UTF-8?q?=D7=A8=D7=A9=20(Otzaria/otzaria#6577)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+שורות commentary בייצוא ספריא שמקשרות כרך רי"ף לסוגיה שהוא מביא ממסכת אחרת
+(בבא בתרא קלט. ↔ רי"ף כתובות כ:) נשמרות כ-COMMENTARY, ולכן "רי"ף כתובות"
+מופיע ברשימת המפרשים של בבא בתרא. הבדיקה נכשלת על הקוד הנוכחי.
+---
+ .../SefariaRifCrossTractateTest.kt            | 126 ++++++++++++++++++
+ 1 file changed, 126 insertions(+)
+ create mode 100644 generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaRifCrossTractateTest.kt
+
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaRifCrossTractateTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaRifCrossTractateTest.kt
+new file mode 100644
+index 00000000..381cfcfa
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaRifCrossTractateTest.kt
+@@ -0,0 +1,126 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
++import co.touchlab.kermit.Logger
++import io.github.kdroidfilter.seforimlibrary.common.ids.IdAllocatorBindings
++import io.github.kdroidfilter.seforimlibrary.common.ids.InMemoryIdAllocator
++import io.github.kdroidfilter.seforimlibrary.core.models.Book
++import io.github.kdroidfilter.seforimlibrary.core.models.Category
++import io.github.kdroidfilter.seforimlibrary.core.models.Line
++import io.github.kdroidfilter.seforimlibrary.dao.repository.SeforimRepository
++import io.github.kdroidfilter.seforimlibrary.db.SeforimDb
++import kotlinx.coroutines.runBlocking
++import java.nio.file.Files
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++/**
++ * Otzaria/otzaria#6577: Sefaria types as `commentary` the rows that tie a Rif volume
++ * to a sugya it quotes from ANOTHER tractate (Bava Batra 139a:19 ↔ Rif Ketubot 20b:7,
++ * export 2026-12-03, links1.csv). Stored as COMMENTARY they list "רי"ף כתובות" among
++ * the commentators of Bava Batra. Such a row is a cross-reference; the Rif's own
++ * tractate, the commentaries on the Rif and other collectives keep their type.
++ */
++class SefariaRifCrossTractateTest {
++    @Test
++    fun rifRowsToAnotherTractateAreReferences() = runBlocking {
++        val linksDir = Files.createDirectories(Files.createTempDirectory("seforim-rif-6577").resolve("links"))
++        Files.writeString(
++            linksDir.resolve("links0.csv"),
++            """
++            |Citation 1,Citation 2,Conection Type
++            |"Ketubot 2a:1","Rif Ketubot 1a:1","commentary"
++            |"Bava Batra 139a:19","Rif Ketubot 20b:7","commentary"
++            |"Rif Ketubot 1a:1","Bava Batra 13b:2","commentary"
++            |"Mishnah Terumot 3:8","Rif Ketubot 20b:7","commentary"
++            |"Rif Ketubot 1a:1","Ran on Rif Ketubot 1a:1","commentary"
++            |"Bava Batra 13b:2","Tosafot on Ketubot 2a:1","commentary"
++            """.trimMargin()
++        )
++
++        val driver = JdbcSqliteDriver(url = "jdbc:sqlite::memory:")
++        SeforimDb.Schema.create(driver)
++        val repo = SeforimRepository(":memory:", driver)
++        val sourceId = repo.insertSource("Sefaria-Test")
++        val catId = repo.insertCategory(Category(0, null, "תלמוד", level = 0, order = 1))
++        // en title, he title, base book?
++        val books = listOf(
++            Triple("Ketubot", "כתובות", true),
++            Triple("Bava Batra", "בבא בתרא", true),
++            Triple("Rif Ketubot", "רי\"ף כתובות", false),
++            Triple("Ran on Rif Ketubot", "ר\"ן על רי\"ף כתובות", false),
++            Triple("Mishnah Terumot", "משנה תרומות", true),
++            Triple("Tosafot on Ketubot", "תוספות על כתובות", false),
++        )
++        val bookId = books.mapIndexed { i, (en, _, _) -> en to (i + 1).toLong() }.toMap()
++        for ((en, he, isBase) in books) {
++            repo.insertBook(Book(
++                id = bookId.getValue(en), categoryId = catId, sourceId = sourceId, title = he, heRef = he,
++                isBaseBook = isBase, totalLines = 2,
++            ))
++        }
++        // Two lines per book; the citation's segment picks the line.
++        val citations = listOf(
++            "Ketubot 2a:1", "Bava Batra 139a:19", "Bava Batra 13b:2", "Rif Ketubot 1a:1",
++            "Rif Ketubot 20b:7", "Ran on Rif Ketubot 1a:1", "Mishnah Terumot 3:8", "Tosafot on Ketubot 2a:1",
++        )
++        val refs = citations.map { citation ->
++            val en = books.map { it.first }.filter { citation.startsWith("$it ") }.maxBy { it.length }
++            RefEntry(citation, citation, en, 0)
++        }.groupBy { it.path }.flatMap { (_, entries) ->
++            entries.mapIndexed { index, entry -> entry.copy(lineIndex = index + 1) }
++        }
++        val lineIds = refs.withIndex().associate { (i, entry) -> entry to (100L + i) }
++        repo.insertLinesBatch(lineIds.map { (entry, id) ->
++            Line(id = id, bookId = bookId.getValue(entry.path), lineIndex = entry.lineIndex - 1,
++                content = entry.ref, heRef = entry.ref)
++        })
++
++        fun commentaryOn(vararg bases: String, collective: String) = BookMeta(
++            isBaseBook = false, categoryLevel = 1, priorityRank = null, dependence = Dependence.COMMENTARY,
++            baseTextBookIds = bases.map { bookId.getValue(it) }.toSet(),
++            sefariaDeclaredBaseTextBookIds = bases.map { bookId.getValue(it) }.toSet(),
++            collectiveTitleEn = collective,
++        )
++        val base = BookMeta(isBaseBook = true, categoryLevel = 0, priorityRank = 0)
++        val meta = mapOf(
++            bookId.getValue("Ketubot") to base,
++            bookId.getValue("Bava Batra") to base,
++            bookId.getValue("Mishnah Terumot") to base,
++            bookId.getValue("Rif Ketubot") to commentaryOn("Ketubot", collective = "Rif"),
++            bookId.getValue("Ran on Rif Ketubot") to commentaryOn("Rif Ketubot", collective = "Ran"),
++            bookId.getValue("Tosafot on Ketubot") to commentaryOn("Ketubot", collective = "Tosafot"),
++        )
++
++        val refsByCanonical = refs.groupBy { canonicalCitation(it.ref) }
++        SefariaLinksImporter(
++            repo, IdAllocatorBindings(InMemoryIdAllocator.load(path = null), repo),
++            Logger.withTag("SefariaRifCrossTractateTest"),
++        ).processLinksInParallel(
++            linksDir = linksDir,
++            refsByCanonical = refsByCanonical,
++            refsByBase = refs.associateBy { canonicalBase(it.ref) },
++            lineKeyToId = lineIds.entries.associate { (entry, id) -> (entry.path to entry.lineIndex - 1) to id },
++            lineIdToBookId = lineIds.entries.associate { (entry, id) -> id to bookId.getValue(entry.path) },
++            bookMetaById = meta,
++        )
++
++        fun types(a: String, b: String): List<String> {
++            val (x, y) = bookId.getValue(a) to bookId.getValue(b)
++            val sql = "SELECT ct.name FROM link l JOIN connection_type ct ON ct.id = l.connectionTypeId " +
++                "WHERE (l.sourceBookId = $x AND l.targetBookId = $y) OR (l.sourceBookId = $y AND l.targetBookId = $x) " +
++                "ORDER BY ct.name"
++            return driver.getConnection().createStatement().use { st ->
++                st.executeQuery(sql).use { rs -> buildList { while (rs.next()) add(rs.getString(1)) } }
++            }
++        }
++
++        assertEquals(listOf("COMMENTARY"), types("Ketubot", "Rif Ketubot"), "the Rif's own tractate")
++        assertEquals(listOf("REFERENCE", "REFERENCE"), types("Bava Batra", "Rif Ketubot"),
++            "a sugya of another tractate, in either CSV order")
++        assertEquals(listOf("REFERENCE"), types("Mishnah Terumot", "Rif Ketubot"), "a Mishnah it quotes")
++        assertEquals(listOf("COMMENTARY"), types("Rif Ketubot", "Ran on Rif Ketubot"), "a commentary on the Rif")
++        assertEquals(listOf("COMMENTARY"), types("Bava Batra", "Tosafot on Ketubot"), "other collectives unchanged")
++        repo.close()
++    }
++}
+-- 
+2.43.0
+

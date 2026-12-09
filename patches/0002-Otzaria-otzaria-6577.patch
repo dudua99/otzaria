@@ -1,0 +1,84 @@
+From 1f30e1bd1768ba9f5a84b2df7d383390ef004b2d Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 11:26:57 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90:=20=D7=A8?=
+ =?UTF-8?q?=D7=99"=D7=A3=20=D7=A9=D7=9E=D7=91=D7=99=D7=90=20=D7=A1=D7=95?=
+ =?UTF-8?q?=D7=92=D7=99=D7=94=20=D7=9E=D7=9E=D7=A1=D7=9B=D7=AA=20=D7=90?=
+ =?UTF-8?q?=D7=97=D7=A8=D7=AA=20=E2=80=94=20=D7=94=D7=A4=D7=A0=D7=99=D7=94?=
+ =?UTF-8?q?=20=D7=95=D7=9C=D7=90=20=D7=9E=D7=A4=D7=A8=D7=A9=20(Otzaria/otz?=
+ =?UTF-8?q?aria#6577)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+כל כרך רי"ף מצהיר בספריא רק על המסכת שלו (base_text_titles), אבל ייצוא ספריא
+מסמן commentary גם שורות שמקשרות אותו לסוגיה שהוא מביא ממסכת אחרת או למשנה.
+המייבא שמר אותן כ-COMMENTARY (baseProvenance=0), ובמהדורה v42 יש 473 קישורים כאלה —
+464 לבבלי ו-9 למשנה (בבא בתרא 37, בבא מציעא 12, נדה 93 ...).
+
+שורה כזו, כשהצד השני הוא ספר יסוד (בלי dependence) שהכרך לא מצהיר עליו ושגם
+לא מצהיר על הכרך, נשמרת עכשיו כ-REFERENCE. הקישורים של הרי"ף למסכת שלו
+והמפרשים על הרי"ף (ר"ן, נימוקי יוסף ...) לא משתנים.
+---
+ .../sefariasqlite/SefariaLinksImporter.kt     | 38 ++++++++++++++++++-
+ 1 file changed, 36 insertions(+), 2 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
+index 2d470914..9cdaa83e 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
+@@ -611,8 +611,14 @@ internal class SefariaLinksImporter(
+                                 mishnahEvidence = mishnahEvidence,
+                             ) ?: csvConnectionType
+                         } else {
+-                            reclassifyProvenanceConnectionType(
+-                                type = rowConnectionType,
++                            reclassifyCrossTractateRifCommentary(
++                                type = reclassifyProvenanceConnectionType(
++                                    type = rowConnectionType,
++                                    srcMeta = bookMetaById[srcBookId],
++                                    tgtMeta = bookMetaById[tgtBookId],
++                                ),
++                                srcBookId = srcBookId,
++                                tgtBookId = tgtBookId,
+                                 srcMeta = bookMetaById[srcBookId],
+                                 tgtMeta = bookMetaById[tgtBookId],
+                             )
+@@ -1413,6 +1419,34 @@ internal fun reclassifyProvenanceConnectionType(
+     return ConnectionType.COMMENTARY
+ }
+ 
++/**
++ * Sefaria types as `commentary` the rows that tie a Rif volume to a sugya it quotes
++ * from another tractate (Bava Batra 139a:19 ↔ Rif Ketubot 20b:7) or to a Mishnah it
++ * cites. Each Rif volume declares only its own tractate, so such a row is a
++ * cross-reference; as COMMENTARY it lists "רי"ף כתובות" among the commentators of
++ * Bava Batra (Otzaria#6577). Applies only to base texts (no `dependence`) that the
++ * volume does not declare and that do not declare the volume: the Rif's own tractate
++ * and the commentaries on the Rif keep their type.
++ */
++internal fun reclassifyCrossTractateRifCommentary(
++    type: ConnectionType,
++    srcBookId: Long,
++    tgtBookId: Long,
++    srcMeta: BookMeta?,
++    tgtMeta: BookMeta?,
++): ConnectionType {
++    if (type != ConnectionType.COMMENTARY) return type
++    fun quotes(rif: BookMeta?, rifId: Long, otherId: Long, other: BookMeta?) =
++        rif?.collectiveTitleEn == "Rif" && rif.sefariaDeclaredBaseTextBookIds.isNotEmpty() &&
++            otherId !in rif.baseTextBookIds &&
++            other != null && other.dependence == null && rifId !in other.baseTextBookIds
++    return if (quotes(srcMeta, srcBookId, tgtBookId, tgtMeta) || quotes(tgtMeta, tgtBookId, srcBookId, srcMeta)) {
++        ConnectionType.REFERENCE
++    } else {
++        type
++    }
++}
++
+ internal fun mapCsvConnectionType(raw: String, source: String): ConnectionType {
+     val type = ConnectionType.fromKnownStringOrNull(raw)
+         ?: error("Unmapped Sefaria connection type '$raw' in $source")
+-- 
+2.43.0
+
