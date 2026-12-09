@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 6997b bug   (9.12 OWNER PRIORITY — notes/6997b.md: fuzzy advanced search slow only because it ran DURING a cold smart search; check cancel/serialization)
+7013 feature   (9.12 NEW, palmoni5 approved, assigned dudua99 — notes/7013.md: live gematria value while typing)
 7003s qa   (9.12 — notes/7003s.md: real shots for the ready #7003 fix, then PR from the PC)
 6996v2b bug   (9.12 — notes/6996v2b.md: offline mode still syncs Google/ICS from CalendarCubit; follow-up to #7006)
 DONE #7006 6996v2 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v2.md: 6996 item 2: offline mode still shows Google sign-in (calendar))
