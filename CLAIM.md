@@ -1,3 +1,2 @@
-claim fix-6965
-2026-12-09 19:06:02 UTC
-trace plugin external link path per notes/6965.md
+done: prbody/6965-fix a87444c4978d11b29ceda14071fe5951a7408024
+2026-12-09 19:07:58 UTC
