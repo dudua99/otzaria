@@ -197,8 +197,12 @@ class ExternalActivationService {
     if (action is! OpenNewWindowAction) {
       final view = await _viewWindowTarget();
       if (_disposed) return;
-      if (view != null && await view(uriString)) return;
+      if (view != null) {
+        debugPrint('[#6956] link target: Dart window ${_lastActiveWindow()}');
+        if (await view(uriString)) return;
+      }
     }
+    debugPrint('[#6956] link target: main window');
     await _deliverHere(uriString);
   }
 

@@ -154,14 +154,19 @@ class InputFocusDiagnostics {
     'DisplayFeatureSubScreen',
   };
 
+  /// האם החלון שבחזית שייך לתהליך הזה (Windows בלבד).
+  static bool get foregroundIsApp {
+    final foreground = GetForegroundWindow();
+    return !foreground.isNull &&
+        _processOf(foreground) == GetCurrentProcessId();
+  }
+
   /// החלון שמחזיק את מקלדת המערכת: WebView של תוסף יחזיק אותה בלי ש-Flutter ידע.
   static Map<String, Object?> _nativeWin32() {
     final focused = GetFocus();
-    final foreground = GetForegroundWindow();
     return {
       'focusClass': focused.isNull ? null : _className(focused),
-      'foregroundIsApp':
-          !foreground.isNull && _processOf(foreground) == GetCurrentProcessId(),
+      'foregroundIsApp': foregroundIsApp,
       'keyboardLayout':
           '0x${GetKeyboardLayout(0).address.toRadixString(16).padLeft(8, '0')}',
     };

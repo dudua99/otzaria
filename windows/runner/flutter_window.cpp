@@ -796,11 +796,13 @@ bool FlutterWindow::OnCreate() {
           return;
         }
 
-        // מביא את החלון הזה לחזית; ראשי שהמשתמש סגר מוצג מחדש.
+        // מביא את החלון הזה לחזית; ראשי שהמשתמש סגר מוצג מחדש, וממוזער
+        // משוחזר (קישור מוורד לחלון ממוזער, #6956).
         // לפני החשיפה הראשונה אין הצגה: את זו עושה Dart כשהתוכן מוכן.
         if (call.method_name() == "raiseSelf") {
           const HWND self = GetHandle();
           if (self && !RestoreClosedWindow()) {
+            if (::IsIconic(self)) ::ShowWindow(self, SW_RESTORE);
             ::BringWindowToTop(self);
             ::SetForegroundWindow(self);
           }

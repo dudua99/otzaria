@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
+import 'package:otzaria/app_report/services/input_focus_diagnostics.dart';
 import 'package:otzaria/app_report/view/app_report_dialog.dart';
 import 'package:otzaria/app_scope/process_duties.dart';
 import 'package:otzaria/core/windowing/app_window_keys.dart';
@@ -1583,11 +1584,18 @@ class MainWindowScreenState extends State<MainWindowScreen>
     // `raiseSelf` מעלה את חלון ה-runner, כלומר את הראשי ולא חלון Dart.
     if (!_role.isViewWindow) {
       await const RunnerWindowChannel().raiseSelf();
-      return;
+    } else {
+      final window = AppWindowScope.controllerOf(context);
+      await window.show();
+      await window.focus();
     }
-    final window = AppWindowScope.controllerOf(context);
-    await window.show();
-    await window.focus();
+    if (Platform.isWindows) {
+      // האם Windows אישרה את ההעלאה, או שנעילת החזית דחתה אותה (#6956).
+      debugPrint(
+        '[#6956] raised ${_role.isViewWindow ? 'Dart' : 'main'} window: '
+        'foregroundIsApp=${InputFocusDiagnostics.foregroundIsApp}',
+      );
+    }
   }
 
   Future<void> _showPluginInstallDialog(PluginSystemState state) async {

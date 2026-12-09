@@ -1,6 +1,7 @@
 #ifndef RUNNER_ACTIVATION_GATE_H_
 #define RUNNER_ACTIVATION_GATE_H_
 
+#include <string>
 #include <string_view>
 
 #ifdef _WIN32
@@ -33,6 +34,26 @@ bool ShouldVetoViewFocus(Window target, Window active, ClassOf class_of,
   const Window root = root_of(target);
   return root && root != active && IsOtzariaTopLevel(class_of(root)) &&
          IsOtzariaTopLevel(class_of(active)) && can_keep_focus(active);
+}
+
+// מופע שני (קישור מוורד וכו', #6956) רק מעביר את ההרשאה לחזית ואת הקישור, ויוצא.
+// את יעד הקישור בוחר ומעלה המנתב במופע הקיים, אחרי שקיבל אותו; העלאה כאן
+// הייתה קודמת לניתוב ועלולה להעלות חלון אחר. בלי קישור בתור (הפעלה רגילה)
+// מציגים את הראשי, באסינכרוניות: חלון תקוע לא יעכב את היציאה.
+enum class SecondaryWindowAction { kNone, kShowMainAsync };
+
+inline SecondaryWindowAction SecondaryInstanceWindowAction(bool queued_uri) {
+  return queued_uri ? SecondaryWindowAction::kNone
+                    : SecondaryWindowAction::kShowMainAsync;
+}
+
+// שדות האבחון של קישור בתור: האם ההרשאה לחזית ניתנה, ומתי נכתב (ms מ-1970),
+// כדי שהמופע הקיים ירשום כמה זמן עבר עד הניתוב.
+inline std::string ActivationDiagnosticFields(bool foreground_granted,
+                                              long long queued_at_ms) {
+  return std::string(",\"foregroundGrant\":") +
+         (foreground_granted ? "true" : "false") + ",\"queuedAtMs\":" +
+         std::to_string(queued_at_ms);
 }
 
 #ifdef _WIN32

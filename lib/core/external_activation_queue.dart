@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:otzaria/core/app_paths.dart';
 import 'package:path/path.dart' as p;
 
@@ -70,6 +71,11 @@ class ExternalActivationQueue {
             final uri = decoded['uri'];
             if (uri is String && uri.trim().isNotEmpty) {
               uris.add(uri);
+              final diagnostics = queuedLinkDiagnostics(
+                decoded,
+                DateTime.now(),
+              );
+              if (diagnostics != null) debugPrint(diagnostics);
             }
           }
         } catch (_) {
@@ -162,4 +168,14 @@ class CoalescingDrainRunner {
       _active = null;
     }
   }
+}
+
+/// שורת האבחון של קישור שמופע שני כתב לתור (#6956): האם העביר לנו הרשאה
+/// לחזית, וכמה זמן עבר מהכתיבה עד הניקוז. null ברשומה בלי השדות האלה.
+@visibleForTesting
+String? queuedLinkDiagnostics(Map<String, dynamic> record, DateTime now) {
+  final queuedAtMs = record['queuedAtMs'];
+  if (queuedAtMs is! int) return null;
+  return '[#6956] link drained: foregroundGrant=${record['foregroundGrant']} '
+      'waitedMs=${now.millisecondsSinceEpoch - queuedAtMs}';
 }

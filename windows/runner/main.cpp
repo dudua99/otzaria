@@ -292,7 +292,7 @@ static std::wstring SingleInstanceMutexName() {
 
 // Appends a URI string to the external-activation queue file so the already-
 // running instance can pick it up.
-static bool EnqueueUri(const std::string& uri_utf8) {
+static bool EnqueueUri(const std::string& uri_utf8, bool foreground_granted) {
   const std::wstring root = DataRootPath();
   if (root.empty()) return false;
   // Must match ExternalActivationQueue: Dart watches only this directory.
@@ -312,9 +312,15 @@ static bool EnqueueUri(const std::string& uri_utf8) {
   std::ostringstream ts;
   ts << std::put_time(&utc, "%Y-%m-%dT%H:%M:%SZ");
 
+  const long long queued_at_ms =
+      std::chrono::duration_cast<std::chrono::milliseconds>(
+          now.time_since_epoch())
+          .count();
   std::string record =
       "{\"uri\":\"" + JsonEscape(uri_utf8) + "\",\"createdAt\":\"" +
-      ts.str() + "\"}";
+      ts.str() + "\"" +
+      otzaria::ActivationDiagnosticFields(foreground_granted, queued_at_ms) +
+      "}";
 
   // Append as a single JSONL line (UTF-8).
   HANDLE fh = CreateFileW(queue_path.c_str(), FILE_APPEND_DATA,
@@ -331,11 +337,12 @@ static bool EnqueueUri(const std::string& uri_utf8) {
   return false;
 }
 
-// Restores a minimized window and brings it to the foreground.
+// Restores a minimized window of the running instance and brings it to the
+// foreground. ShowWindowAsync: a hung window must not delay this exit.
 static void BringWindowToFront(HWND hwnd) {
   if (hwnd == nullptr) return;
   if (IsIconic(hwnd)) {
-    ShowWindow(hwnd, SW_RESTORE);
+    ShowWindowAsync(hwnd, SW_RESTORE);
   }
   SetForegroundWindow(hwnd);
 }
@@ -373,10 +380,11 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   if (is_second_instance) {
     const HWND running_window = FindRunningMainWindow();
     DWORD running_pid = 0;
-    if (running_window && GetWindowThreadProcessId(running_window, &running_pid)) {
-      // המופע הקיים יעלה את יעד הקישור בלי להחליף קודם את החלון הפעיל.
-      AllowSetForegroundWindow(running_pid);
-    }
+    // המופע הקיים יעלה את יעד הקישור בלי להחליף קודם את החלון הפעיל.
+    const bool foreground_granted =
+        running_window &&
+        GetWindowThreadProcessId(running_window, &running_pid) &&
+        AllowSetForegroundWindow(running_pid);
     // Enqueue any otzaria:// URIs (and .otzplugin file paths) passed on the
     // command line so the first instance can handle them via its file-watcher,
     // then exit immediately.
@@ -384,14 +392,17 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     for (const auto& arg : early_args) {
       if (arg.size() >= 8 &&
           _strnicmp(arg.c_str(), "otzaria:", 8) == 0) {
-        queued_uri |= EnqueueUri(arg);
+        queued_uri |= EnqueueUri(arg, foreground_granted);
       } else if (EndsWithIgnoreCase(arg, ".otzplugin")) {
         queued_uri |= EnqueueUri("otzaria://plugin/install-local?path=" +
-                                 UrlEncodeQueryComponent(arg));
+                                     UrlEncodeQueryComponent(arg),
+                                 foreground_granted);
       }
     }
-    // המנתב מעלה את חלון היעד; העלאת הראשי כאן דורסת את החלון הפעיל האחרון.
-    if (!queued_uri) BringWindowToFront(running_window);
+    if (otzaria::SecondaryInstanceWindowAction(queued_uri) ==
+        otzaria::SecondaryWindowAction::kShowMainAsync) {
+      BringWindowToFront(running_window);
+    }
     CloseHandle(mutex);
     return EXIT_SUCCESS;
   }
