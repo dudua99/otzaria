@@ -1,0 +1,381 @@
+From 1a19b69f07c2451d33f821c0578429a06d8bf3b7 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 19:22:10 +0000
+Subject: [PATCH 1/2] test(anchors): Hartman decimal itag labels on Maharal
+ books get no anchors (Otzaria/otzaria#6991)
+
+---
+ .../SefariaDecimalLabelAnchorsTest.kt         | 143 ++++++++++++++++++
+ 1 file changed, 143 insertions(+)
+ create mode 100644 generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaDecimalLabelAnchorsTest.kt
+
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaDecimalLabelAnchorsTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaDecimalLabelAnchorsTest.kt
+new file mode 100644
+index 0000000..144208a
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaDecimalLabelAnchorsTest.kt
+@@ -0,0 +1,143 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
++import co.touchlab.kermit.Logger
++import io.github.kdroidfilter.seforimlibrary.core.models.Book
++import io.github.kdroidfilter.seforimlibrary.core.models.Category
++import io.github.kdroidfilter.seforimlibrary.core.models.ConnectionType
++import io.github.kdroidfilter.seforimlibrary.core.models.Line
++import io.github.kdroidfilter.seforimlibrary.core.models.Link
++import io.github.kdroidfilter.seforimlibrary.dao.repository.SeforimRepository
++import io.github.kdroidfilter.seforimlibrary.db.SeforimDb
++import kotlinx.coroutines.runBlocking
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++/**
++ * Notes by Rabbi Yehoshua Hartman on most Maharal books carry label-only itags with a
++ * decimal number that runs on across the whole book (Otzaria/otzaria#6991). In v41,
++ * Derech Chaim 3:17:21 carries `data-label="2086"`…, and Sefaria links it to notes
++ * 3:17:189… which print "(2086)"…. Only Netzach Yisrael (which also has data-order)
++ * got anchors; the eight other books got none.
++ */
++class SefariaDecimalLabelAnchorsTest {
++    private val hartman = "Notes by Rabbi Yehoshua Hartman"
++
++    @Test
++    fun decimalLabelsAnchorToTheNoteThatPrintsThem() = runBlocking {
++        val anchors = generate(
++            notes = mapOf(1 to "(1898) ראשונה בפרק", 189 to "(2086) למי שזכה", 190 to "(2087) למי שזכה"),
++            linkedSegments = listOf(1, 189, 190),
++            labels = listOf("2086", "2087"),
++        )
++        assertEquals(mapOf(189 to listOf(4 to "2086"), 190 to listOf(8 to "2087")), anchors)
++    }
++
++    /** Introduction notes are one level deep like the base paragraphs. */
++    @Test
++    fun introductionNotesShareTheSingleLevelSection() = runBlocking {
++        val anchors = generate(
++            notes = mapOf(1 to "(1) מביא פסוק זה", 22 to "(22) פירוש", 23 to "(23) פירוש"),
++            linkedSegments = listOf(22, 23),
++            labels = listOf("22", "23"),
++            baseRef = "Derech Chaim, Introduction 2",
++            noteRef = { "$hartman on Derech Chaim, Introduction $it" },
++        )
++        assertEquals(mapOf(22 to listOf(4 to "22"), 23 to listOf(8 to "23")), anchors)
++    }
++
++    @Test
++    fun decimalLabelWithoutPrintedNumberIsNotGuessed() = runBlocking {
++        val anchors = generate(
++            notes = mapOf(1 to "ראשונה בפרק", 2 to "שנייה", 3 to "שלישית"),
++            linkedSegments = listOf(1, 2, 3),
++            labels = listOf("2", "3"),
++        )
++        assertEquals(emptyMap(), anchors)
++    }
++
++    /** Runs the itag pass for one base line; returns note segment -> (charStart, label). */
++    private suspend fun generate(
++        notes: Map<Int, String>,
++        linkedSegments: List<Int>,
++        labels: List<String>,
++        baseRef: String = "Derech Chaim 3:17:21",
++        noteRef: (Int) -> String = { "$hartman on Derech Chaim 3:17:$it" },
++    ): Map<Int, List<Pair<Int, String?>>> {
++        val driver = JdbcSqliteDriver(url = "jdbc:sqlite::memory:")
++        SeforimDb.Schema.create(driver)
++        val repo = SeforimRepository(":memory:", driver)
++        val sourceId = repo.insertSource("Sefaria-Test")
++        val catId = repo.insertCategory(Category(0, null, "מהר\"ל", level = 0, order = 1))
++        fun book(id: Long, title: String) = Book(
++            id = id, categoryId = catId, sourceId = sourceId, title = title, heRef = title,
++            authors = emptyList(), pubPlaces = emptyList(), pubDates = emptyList(),
++            heShortDesc = null, notesContent = null, order = id.toFloat(), topics = emptyList(),
++            isBaseBook = id == 1L, totalLines = notes.size, hasAltStructures = false,
++            hasTeamim = false, hasNekudot = false,
++        )
++        repo.insertBook(book(1, "דרך חיים"))
++        repo.insertBook(book(2, "פירושים והערות מהרב יהושע הרטמן על דרך חיים"))
++
++        // Four visible chars before each tag.
++        val words = listOf("אבג ", "דהו ")
++        val baseContent = labels.mapIndexed { i, label ->
++            words[i] + "<i data-commentator=\"$hartman\" data-label=\"$label\"></i>"
++        }.joinToString("")
++        val segments = notes.keys.sorted()
++        val noteLines = segments.map { notes.getValue(it) }
++        val noteLineId = segments.withIndex().associate { (i, segment) -> segment to 200L + i }
++        repo.insertLinesBatch(
++            listOf(Line(id = 100, bookId = 1, lineIndex = 0, content = baseContent, heRef = "דרך חיים ג:יז:כא")) +
++                segments.mapIndexed { i, segment ->
++                    Line(id = noteLineId.getValue(segment), bookId = 2, lineIndex = i, content = noteLines[i],
++                        heRef = "הרטמן ג:יז:$segment")
++                }
++        )
++        repo.insertLinksBatch(
++            linkedSegments.map { segment ->
++                val target = noteLineId.getValue(segment)
++                Link(id = target, sourceBookId = 1, targetBookId = 2, sourceLineId = 100, targetLineId = target,
++                    targetLineIndex = (target - 200).toInt(), connectionType = ConnectionType.COMMENTARY)
++            }
++        )
++        val books = listOf(
++            SefariaInlineAnchors.BookInput(
++                bookId = 1, enTitle = "Derech Chaim", bookPath = "dc",
++                lines = listOf(baseContent),
++                refsByLineIndex = mapOf(0 to RefEntry(baseRef, "דרך חיים ג:יז:כא", "dc", 1)),
++            ),
++            SefariaInlineAnchors.BookInput(
++                bookId = 2, enTitle = "$hartman on Derech Chaim", bookPath = "hartman",
++                lines = noteLines,
++                refsByLineIndex = segments.withIndex().associate { (i, segment) ->
++                    i to RefEntry(noteRef(segment), "הרטמן ג:יז:$segment", "hartman", i + 1)
++                },
++            ),
++        )
++        val bookMetaById = mapOf(
++            1L to BookMeta(isBaseBook = true, categoryLevel = 0, priorityRank = 0),
++            2L to BookMeta(
++                isBaseBook = false, categoryLevel = 0, priorityRank = null,
++                dependence = Dependence.COMMENTARY,
++                sefariaDeclaredBaseTextBookIds = setOf(1L),
++                collectiveTitleEn = hartman,
++            ),
++        )
++        val refsByCanonical = books.flatMap { input ->
++            input.refsByLineIndex.values.map { it.copy(path = input.bookPath) }
++        }.groupBy { canonicalCitation(it.ref) }
++        val lineKeyToId = mapOf("dc" to 0 to 100L) +
++            segments.indices.associate { ("hartman" to it) to 200L + it }
++
++        SefariaInlineAnchors(repo, Logger.withTag("DecimalLabelAnchorsTest")).generate(
++            books = books,
++            bookMetaById = bookMetaById,
++            refsByCanonical = refsByCanonical,
++            lineKeyToId = lineKeyToId,
++        )
++        return linkedSegments.associateWith { segment ->
++            repo.getLinkAnchors(noteLineId.getValue(segment)).map { it.charStart to it.label }
++        }.filterValues { it.isNotEmpty() }
++    }
++}
+-- 
+2.43.0
+
+
+From 48827feeb8608b33532163c6423260113aa0fb72 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 19:22:10 +0000
+Subject: [PATCH 2/2] fix(anchors): resolve decimal itag labels by the printed
+ note number (Otzaria/otzaria#6991)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Notes by Rabbi Yehoshua Hartman on eight Maharal books carry label-only itags
+with a decimal number (data-label="2086"). gematriaValue() rejects digits, so
+every one was skipped as "tag without order/label": in v41 only Netzach Yisrael
+(which also has data-order) has anchors; Derech Chaim and the other seven have 0.
+
+The number is the note's printed "(2086)" and runs on across the book, so within
+a section it is the segment plus a fixed offset read from the section's first
+comment. The comment must print that number (±3 shifts as for Hebrew labels);
+a decimal label is never trusted without it. Introduction notes, one level deep
+like the base paragraphs, use the sibling ref. Hebrew-letter labels are unchanged.
+---
+ .../sefariasqlite/SefariaInlineAnchors.kt     | 108 ++++++++++++++----
+ 1 file changed, 83 insertions(+), 25 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaInlineAnchors.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaInlineAnchors.kt
+index 14cf03d..28eb825 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaInlineAnchors.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaInlineAnchors.kt
+@@ -26,6 +26,10 @@ import io.github.kdroidfilter.seforimlibrary.dao.repository.SeforimRepository
+  *    the section has no unlabeled segment before it, so the resolved comment
+  *    must open with that same printed "(X)"; otherwise the nearest segment
+  *    that does is used.
++ *  - A decimal `data-label` ("2086", Notes by Rabbi Yehoshua Hartman on most
++ *    Maharal books) is the printed "(2086)" of the comment. Those notes run on
++ *    across a whole book, so within a section the label is the segment plus a
++ *    fixed offset, read from the section's first comment.
+  *
+  * Every anchor is double-checked against the links table: an anchor row is only
+  * written when Sefaria's own links CSV already connects the anchored base line
+@@ -211,8 +215,8 @@ internal class SefariaInlineAnchors(
+                     turCmSeifLineIndexes = it.turCmSeifLineIndexes,
+                 )
+             },
+-            printedLabelValue = { entry ->
+-                linesByPath[entry.path]?.getOrNull(entry.lineIndex - 1)?.let(::leadingPrintedLabel)
++            printedLabelValue = { entry, decimal ->
++                linesByPath[entry.path]?.getOrNull(entry.lineIndex - 1)?.let { leadingPrintedLabel(it, decimal) }
+             },
+             bookMetaById = bookMetaById,
+             refsByCanonical = refsByCanonical,
+@@ -227,18 +231,20 @@ internal class SefariaInlineAnchors(
+         refsByCanonical: Map<String, List<RefEntry>>,
+         lineKeyToId: Map<Pair<String, Int>, Long>,
+     ) {
+-        val labels = object : java.util.LinkedHashMap<Long, Int?>(512, 0.75f, true) {
+-            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Long, Int?>?): Boolean =
++        val labels = object : java.util.LinkedHashMap<Pair<Long, Boolean>, Int?>(512, 0.75f, true) {
++            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Pair<Long, Boolean>, Int?>?): Boolean =
+                 size > 512
+         }
+         generateCore(
+             books = books,
+-            printedLabelValue = label@{ entry ->
++            printedLabelValue = label@{ entry, decimal ->
+                 val lineId = lineKeyToId[entry.path to (entry.lineIndex - 1)] ?: return@label null
+-                if (labels.containsKey(lineId)) {
+-                    labels[lineId]
++                val key = lineId to decimal
++                if (labels.containsKey(key)) {
++                    labels[key]
+                 } else {
+-                    repository.getLine(lineId)?.content?.let(::leadingPrintedLabel).also { labels[lineId] = it }
++                    repository.getLine(lineId)?.content?.let { leadingPrintedLabel(it, decimal) }
++                        .also { labels[key] = it }
+                 }
+             },
+             bookMetaById = bookMetaById,
+@@ -249,7 +255,7 @@ internal class SefariaInlineAnchors(
+ 
+     private suspend fun generateCore(
+         books: List<BookRef>,
+-        printedLabelValue: suspend (RefEntry) -> Int?,
++        printedLabelValue: suspend (RefEntry, Boolean) -> Int?,
+         bookMetaById: Map<Long, BookMeta>,
+         refsByCanonical: Map<String, List<RefEntry>>,
+         lineKeyToId: Map<Pair<String, Int>, Long>,
+@@ -316,7 +322,8 @@ internal class SefariaInlineAnchors(
+                         skip("unsupported marker order") { "${itag.commentator} on $baseRef" }
+                         continue
+                     }
+-                    val order = itag.order ?: itag.label?.let { gematriaValue(it) }
++                    val decimalLabel = if (itag.order == null) itag.label?.let(::decimalLabelValue) else null
++                    val order = itag.order ?: decimalLabel ?: itag.label?.let { gematriaValue(it) }
+                     if (order == null) {
+                         skip("tag without order/label") { "${itag.commentator} on $baseRef" }
+                         continue
+@@ -343,17 +350,33 @@ internal class SefariaInlineAnchors(
+                         else -> candidates.single()
+                     }
+ 
+-                    fun commentRef(segment: Int) = buildCommentRef(
+-                        baseRef = baseRef,
+-                        baseEnTitle = book.enTitle,
+-                        commentaryEnTitle = enTitleByBookId.getValue(targetBookId),
+-                        order = segment,
+-                    )
++                    fun commentRef(segment: Int): String? {
++                        val ref = buildCommentRef(
++                            baseRef = baseRef,
++                            baseEnTitle = book.enTitle,
++                            commentaryEnTitle = enTitleByBookId.getValue(targetBookId),
++                            order = segment,
++                        )
++                        // Hartman's introduction notes are one level deep like the base paragraphs:
++                        // "Derekh Chayim, Introduction 3" carries note "…, Introduction 164".
++                        if (decimalLabel == null || ref == null || refsByCanonical.containsKey(canonicalCitation(ref))) {
++                            return ref
++                        }
++                        return buildSiblingCommentRef(
++                            baseRef, book.enTitle, enTitleByBookId.getValue(targetBookId), segment,
++                        ) ?: ref
++                    }
+                     val turCmGroup = book.enTitle == "Tur" && canonicalCitation(baseRef).startsWith("tur choshen mishpat ") &&
+                         !booksById.getValue(targetBookId).turCmSeifLineIndexes.isEmpty
++                    // A book-wide decimal note number addresses segment (label - offset of its section).
++                    val segment = if (decimalLabel == null) order else {
++                        val first = commentRef(1)?.let { refsByCanonical[canonicalCitation(it)] }?.firstOrNull()
++                        val offset = first?.let { printedLabelValue(it, true) }?.minus(1)
++                        (order - (offset ?: 0)).takeIf { it > 0 } ?: order
++                    }
+                     val targetRef = if (turCmGroup) {
+                         enTitleByBookId.getValue(targetBookId) + baseRef.removePrefix("Tur")
+-                    } else commentRef(order)
++                    } else commentRef(segment)
+                     if (targetRef == null) {
+                         skip("base ref without title prefix") { "$baseRef (base ${book.enTitle})" }
+                         continue
+@@ -377,13 +400,14 @@ internal class SefariaInlineAnchors(
+                     // data-label is the printed number, not the segment: a section opening
+                     // with an unlabeled intro (Mishnah Berurah 645) shifts every comment by one.
+                     if (itag.order == null && !turCmGroup) {
+-                        val printed = printedLabelValue(entries.first())
++                        val decimal = decimalLabel != null
++                        val printed = printedLabelValue(entries.first(), decimal)
+                         if (printed != order) {
+                             var shifted: List<RefEntry>? = null
+                             for (shift in PRINTED_LABEL_SHIFTS) {
+-                                val candidate = commentRef(order + shift)
++                                val candidate = commentRef(segment + shift)
+                                     ?.let { refsByCanonical[canonicalCitation(it)] }
+-                                if (!candidate.isNullOrEmpty() && printedLabelValue(candidate.first()) == order) {
++                                if (!candidate.isNullOrEmpty() && printedLabelValue(candidate.first(), decimal) == order) {
+                                     shifted = candidate
+                                     break
+                                 }
+@@ -393,8 +417,9 @@ internal class SefariaInlineAnchors(
+                                     entries = shifted
+                                     labelShiftsApplied++
+                                 }
+-                                // Commentaries that print no "(X)" keep the plain gematria segment.
+-                                printed == null -> Unit
++                                // Commentaries that print no "(X)" keep the plain gematria segment;
++                                // a decimal label is only trusted where the comment prints it.
++                                printed == null && !decimal -> Unit
+                                 else -> {
+                                     skip("printed label not found near segment") { "$baseRef -> $targetRef" }
+                                     continue
+@@ -464,11 +489,44 @@ private fun isReviewedInlineBase(baseTitle: String, commentaryTitle: String?): B
+ private val PRINTED_LABEL_SHIFTS = listOf(1, -1, 2, -2, 3, -3)
+ 
+ private val LEADING_PRINTED_LABEL = Regex("""^\s*\(\s*([א-ת"'׳״]{1,5})\s*\)""")
++private val LEADING_PRINTED_NUMBER = Regex("""^\s*\(\s*(\d{1,5})\s*\)""")
+ private val HTML_TAG = Regex("<[^>]*>")
+ 
+-/** Gematria of the "(כה)" that opens a comment segment, or null when it opens without one. */
+-internal fun leadingPrintedLabel(content: String): Int? =
+-    LEADING_PRINTED_LABEL.find(content.replace(HTML_TAG, ""))?.groupValues?.get(1)?.let(::gematriaValue)
++/**
++ * Gematria of the "(כה)" that opens a comment segment, or null when it opens without one.
++ * With [decimal], the value of an opening "(2086)" instead.
++ */
++internal fun leadingPrintedLabel(content: String, decimal: Boolean = false): Int? {
++    val text = content.replace(HTML_TAG, "")
++    return if (decimal) {
++        LEADING_PRINTED_NUMBER.find(text)?.groupValues?.get(1)?.let(::decimalLabelValue)
++    } else {
++        LEADING_PRINTED_LABEL.find(text)?.groupValues?.get(1)?.let(::gematriaValue)
++    }
++}
++
++/** A printed decimal note number ("2086"), or null for anything else. */
++internal fun decimalLabelValue(label: String): Int? =
++    label.trim().takeIf { it.isNotEmpty() && it.all { c -> c in '0'..'9' } }?.toIntOrNull()?.takeIf { it > 0 }
++
++/**
++ * The comment ref when base and commentary share a single-level section
++ * ("Derekh Chayim, Introduction 3" -> "Notes … on Derekh Chayim, Introduction 164").
++ * Null when the base ref has a deeper address.
++ */
++internal fun buildSiblingCommentRef(
++    baseRef: String,
++    baseEnTitle: String,
++    commentaryEnTitle: String,
++    order: Int,
++): String? {
++    if (!baseRef.startsWith(baseEnTitle)) return null
++    val remainder = baseRef.removePrefix(baseEnTitle)
++    if (':' in remainder) return null
++    val lastSpace = remainder.lastIndexOf(' ')
++    if (lastSpace <= 0) return null
++    return "$commentaryEnTitle${remainder.substring(0, lastSpace)} $order"
++}
+ 
+ /**
+  * Constructs the comment ref addressed by an itag: the base segment's ref
+-- 
+2.43.0
+
