@@ -1,1 +1,1 @@
-2026-12-09T09:04:36Z cloud worker: independent QA of prbody/6945-fix (fix/reopen-book-wording-6945)
+2026-12-09T09:12:00Z done: prbody/6945-qa fix/reopen-book-wording-6945 557446d34
