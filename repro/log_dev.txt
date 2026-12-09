@@ -1,0 +1,104 @@
+[REPRO] query "בב" success=true state=FindRefSuccess refs=29
+[REPRO]   [0] "בבא בתרא" title="בבא בתרא" source=BookSource(o) bookId=124 seg=0 pdf=false
+[REPRO]   [1] "משנה בבא בתרא" title="משנה בבא בתרא" source=BookSource(o) bookId=72 seg=0 pdf=false
+[REPRO]   [2] "תוספות על בבא בתרא" title="תוספות על בבא בתרא" source=BookSource(o) bookId=1923 seg=0 pdf=false
+[REPRO]   [3] "נחלת דוד על בבא בתרא" title="נחלת דוד על בבא בתרא" source=BookSource(o) bookId=6634 seg=0 pdf=false
+[REPRO]   [4] "תורת חיים על בבא בתרא" title="תורת חיים על בבא בתרא" source=BookSource(o) bookId=6740 seg=0 pdf=false
+[REPRO]   [5] "בבא קמא" title="בבא קמא" source=BookSource(o) bookId=122 seg=0 pdf=false
+[REPRO]   [6] "בבא מציעא" title="בבא מציעא" source=BookSource(o) bookId=123 seg=0 pdf=false
+[REPRO]   [7] "משנה בבא קמא" title="משנה בבא קמא" source=BookSource(o) bookId=70 seg=0 pdf=false
+[REPRO]   [8] "משנה בבא מציעא" title="משנה בבא מציעא" source=BookSource(o) bookId=71 seg=0 pdf=false
+[REPRO]   [9] "תלמוד ירושלמי בבא קמא" title="תלמוד ירושלמי בבא קמא" source=BookSource(o) bookId=170 seg=0 pdf=false
+[REPRO]   [10] "תלמוד ירושלמי בבא מציעא" title="תלמוד ירושלמי בבא מציעא" source=BookSource(o) bookId=171 seg=0 pdf=false
+[REPRO]   [11] "תלמוד ירושלמי בבא בתרא" title="תלמוד ירושלמי בבא בתרא" source=BookSource(o) bookId=172 seg=0 pdf=false
+[REPRO] query "בק" success=true state=FindRefSuccess refs=34
+[REPRO]   [0] "משנה בבא קמא" title="משנה בבא קמא" source=BookSource(o) bookId=70 seg=0 pdf=false
+[REPRO]   [1] "בבא קמא" title="בבא קמא" source=BookSource(o) bookId=122 seg=0 pdf=false
+[REPRO]   [2] "תוספתא בבא קמא" title="תוספתא בבא קמא" source=BookSource(o) bookId=208 seg=0 pdf=false
+[REPRO]   [3] "מאירי על בבא קמא" title="מאירי על בבא קמא" source=BookSource(o) bookId=2211 seg=0 pdf=false
+[REPRO]   [4] "פני יהושע על בבא קמא" title="פני יהושע על בבא קמא" source=BookSource(o) bookId=2689 seg=0 pdf=false
+[REPRO]   [5] "בית אהרן (בק)" title="בית אהרן (בק)" source=BookSource(o) bookId=7795 seg=0 pdf=false
+[REPRO]   [6] "בקע לגולגולת" title="בקע לגולגולת" source=BookSource(o) bookId=7046 seg=0 pdf=false
+[REPRO]   [7] "בקע לגולגולת (שוך)" title="בקע לגולגולת (שוך)" source=BookSource(o) bookId=7606 seg=0 pdf=false
+[REPRO]   [8] "בקע לגולגולת (ש״ס)" title="בקע לגולגולת (ש״ס)" source=BookSource(o) bookId=7796 seg=0 pdf=false
+[REPRO]   [9] "בקע לגולגולת (התנ״ך)" title="בקע לגולגולת (התנ״ך)" source=BookSource(o) bookId=7850 seg=0 pdf=false
+[REPRO]   [10] "בקע לגולגולת (ליקוטים)" title="בקע לגולגולת (ליקוטים)" source=BookSource(o) bookId=7884 seg=0 pdf=false
+[REPRO]   [11] "חבקוק" title="חבקוק" source=BookSource(o) bookId=22 seg=0 pdf=false
+[REPRO] query "במ" success=true state=FindRefSuccess refs=25
+[REPRO]   [0] "בבא מציעא" title="בבא מציעא" source=BookSource(o) bookId=123 seg=0 pdf=false
+[REPRO]   [1] "תוספתא בבא מציעא (ליברמן)" title="תוספתא בבא מציעא (ליברמן)" source=BookSource(o) bookId=500 seg=0 pdf=false
+[REPRO]   [2] "רי"ף בבא מציעא" title="רי"ף בבא מציעא" source=BookSource(o) bookId=2453 seg=0 pdf=false
+[REPRO]   [3] "רשב״א על בבא מציעא" title="רשב״א על בבא מציעא" source=BookSource(o) bookId=2475 seg=0 pdf=false
+[REPRO]   [4] "מהר"ם שיף על בבא מציעא" title="מהר"ם שיף על בבא מציעא" source=BookSource(o) bookId=2755 seg=0 pdf=false
+[REPRO]   [5] "חידושי חתם סופר על בבא מציעא" title="חידושי חתם סופר על בבא מציעא" source=BookSource(o) bookId=2870 seg=0 pdf=false
+[REPRO]   [6] "חידושי חתם סופר על תלמוד ירושלמי בבא מציעא" title="חידושי חתם סופר על תלמוד ירושלמי בבא מציעא" source=BookSource(o) bookId=1684 seg=0 pdf=false
+[REPRO]   [7] "אמת ליעקב על בבא מציעא" title="אמת ליעקב על בבא מציעא" source=BookSource(o) bookId=6487 seg=0 pdf=false
+[REPRO]   [8] "במדבר" title="במדבר" source=BookSource(o) bookId=4 seg=0 pdf=false
+[REPRO]   [9] "במדבר רבה" title="במדבר רבה" source=BookSource(o) bookId=259 seg=0 pdf=false
+[REPRO]   [10] "משנה יבמות" title="משנה יבמות" source=BookSource(o) bookId=63 seg=0 pdf=false
+[REPRO]   [11] "משנה בבא מציעא" title="משנה בבא מציעא" source=BookSource(o) bookId=71 seg=0 pdf=false
+[REPRO] query "ב"ב" success=true state=FindRefSuccess refs=25
+[REPRO]   [0] "בבא בתרא" title="בבא בתרא" source=BookSource(o) bookId=124 seg=0 pdf=false
+[REPRO]   [1] "משנה בבא בתרא" title="משנה בבא בתרא" source=BookSource(o) bookId=72 seg=0 pdf=false
+[REPRO]   [2] "תוספות על בבא בתרא" title="תוספות על בבא בתרא" source=BookSource(o) bookId=1923 seg=0 pdf=false
+[REPRO]   [3] "נחלת דוד על בבא בתרא" title="נחלת דוד על בבא בתרא" source=BookSource(o) bookId=6634 seg=0 pdf=false
+[REPRO]   [4] "תורת חיים על בבא בתרא" title="תורת חיים על בבא בתרא" source=BookSource(o) bookId=6740 seg=0 pdf=false
+[REPRO]   [5] "בבא קמא" title="בבא קמא" source=BookSource(o) bookId=122 seg=0 pdf=false
+[REPRO]   [6] "בבא מציעא" title="בבא מציעא" source=BookSource(o) bookId=123 seg=0 pdf=false
+[REPRO]   [7] "משנה בבא קמא" title="משנה בבא קמא" source=BookSource(o) bookId=70 seg=0 pdf=false
+[REPRO]   [8] "משנה בבא מציעא" title="משנה בבא מציעא" source=BookSource(o) bookId=71 seg=0 pdf=false
+[REPRO]   [9] "תלמוד ירושלמי בבא בתרא" title="תלמוד ירושלמי בבא בתרא" source=BookSource(o) bookId=172 seg=0 pdf=false
+[REPRO]   [10] "תלמוד ירושלמי בבא קמא" title="תלמוד ירושלמי בבא קמא" source=BookSource(o) bookId=170 seg=0 pdf=false
+[REPRO]   [11] "תלמוד ירושלמי בבא מציעא" title="תלמוד ירושלמי בבא מציעא" source=BookSource(o) bookId=171 seg=0 pdf=false
+[REPRO] query "ב"ק" success=true state=FindRefSuccess refs=27
+[REPRO]   [0] "משנה בבא קמא" title="משנה בבא קמא" source=BookSource(o) bookId=70 seg=0 pdf=false
+[REPRO]   [1] "בבא קמא" title="בבא קמא" source=BookSource(o) bookId=122 seg=0 pdf=false
+[REPRO]   [2] "תוספתא בבא קמא" title="תוספתא בבא קמא" source=BookSource(o) bookId=208 seg=0 pdf=false
+[REPRO]   [3] "מאירי על בבא קמא" title="מאירי על בבא קמא" source=BookSource(o) bookId=2211 seg=0 pdf=false
+[REPRO]   [4] "פני יהושע על בבא קמא" title="פני יהושע על בבא קמא" source=BookSource(o) bookId=2689 seg=0 pdf=false
+[REPRO]   [5] "בית אהרן (בק)" title="בית אהרן (בק)" source=BookSource(o) bookId=7795 seg=0 pdf=false
+[REPRO]   [6] "בקע לגולגולת" title="בקע לגולגולת" source=BookSource(o) bookId=7046 seg=0 pdf=false
+[REPRO]   [7] "בקע לגולגולת (שוך)" title="בקע לגולגולת (שוך)" source=BookSource(o) bookId=7606 seg=0 pdf=false
+[REPRO]   [8] "בקע לגולגולת (ש״ס)" title="בקע לגולגולת (ש״ס)" source=BookSource(o) bookId=7796 seg=0 pdf=false
+[REPRO]   [9] "בקע לגולגולת (התנ״ך)" title="בקע לגולגולת (התנ״ך)" source=BookSource(o) bookId=7850 seg=0 pdf=false
+[REPRO]   [10] "בקע לגולגולת (ליקוטים)" title="בקע לגולגולת (ליקוטים)" source=BookSource(o) bookId=7884 seg=0 pdf=false
+[REPRO]   [11] "חבקוק" title="חבקוק" source=BookSource(o) bookId=22 seg=0 pdf=false
+[REPRO] query "בבא" success=true state=FindRefSuccess refs=26
+[REPRO]   [0] "בבא קמא" title="בבא קמא" source=BookSource(o) bookId=122 seg=0 pdf=false
+[REPRO]   [1] "בבא מציעא" title="בבא מציעא" source=BookSource(o) bookId=123 seg=0 pdf=false
+[REPRO]   [2] "בבא בתרא" title="בבא בתרא" source=BookSource(o) bookId=124 seg=0 pdf=false
+[REPRO]   [3] "תלמוד ירושלמי בבא קמא" title="תלמוד ירושלמי בבא קמא" source=BookSource(o) bookId=170 seg=0 pdf=false
+[REPRO]   [4] "תלמוד ירושלמי בבא מציעא" title="תלמוד ירושלמי בבא מציעא" source=BookSource(o) bookId=171 seg=0 pdf=false
+[REPRO]   [5] "תלמוד ירושלמי בבא בתרא" title="תלמוד ירושלמי בבא בתרא" source=BookSource(o) bookId=172 seg=0 pdf=false
+[REPRO]   [6] "משנה בבא קמא" title="משנה בבא קמא" source=BookSource(o) bookId=70 seg=0 pdf=false
+[REPRO]   [7] "משנה בבא מציעא" title="משנה בבא מציעא" source=BookSource(o) bookId=71 seg=0 pdf=false
+[REPRO]   [8] "משנה בבא בתרא" title="משנה בבא בתרא" source=BookSource(o) bookId=72 seg=0 pdf=false
+[REPRO]   [9] "תוספתא בבא קמא" title="תוספתא בבא קמא" source=BookSource(o) bookId=208 seg=0 pdf=false
+[REPRO]   [10] "תוספתא בבא קמא (ליברמן)" title="תוספתא בבא קמא (ליברמן)" source=BookSource(o) bookId=502 seg=0 pdf=false
+[REPRO]   [11] "תוספתא בבא מציעא" title="תוספתא בבא מציעא" source=BookSource(o) bookId=209 seg=0 pdf=false
+[REPRO] query "בב ב" success=true state=FindRefSuccess refs=36
+[REPRO]   [0] "בבא בתרא דף ב." title="בבא בתרא" source=BookSource(o) bookId=124 seg=1 pdf=false
+[REPRO]   [1] "בבא בתרא דף ב:" title="בבא בתרא" source=BookSource(o) bookId=124 seg=8 pdf=false
+[REPRO]   [2] "תוספות על בבא בתרא דף ב." title="תוספות על בבא בתרא" source=BookSource(o) bookId=1923 seg=2 pdf=false
+[REPRO]   [3] "תוספות על בבא בתרא דף ב:" title="תוספות על בבא בתרא" source=BookSource(o) bookId=1923 seg=10 pdf=false
+[REPRO]   [4] "תורת חיים על בבא בתרא השותפין דף ב" title="תורת חיים על בבא בתרא" source=BookSource(o) bookId=6740 seg=2 pdf=false
+[REPRO]   [5] "נחלת דוד על בבא בתרא השותפין דף ב." title="נחלת דוד על בבא בתרא" source=BookSource(o) bookId=6634 seg=3 pdf=false
+[REPRO]   [6] "נחלת דוד על בבא בתרא השותפין דף ב:" title="נחלת דוד על בבא בתרא" source=BookSource(o) bookId=6634 seg=14 pdf=false
+[REPRO]   [7] "משנה בבא בתרא פרק ב" title="משנה בבא בתרא" source=BookSource(o) bookId=72 seg=8 pdf=false
+[REPRO]   [8] "בבא קמא דף ב." title="בבא קמא" source=BookSource(o) bookId=122 seg=1 pdf=false
+[REPRO]   [9] "בבא קמא דף ב:" title="בבא קמא" source=BookSource(o) bookId=122 seg=12 pdf=false
+[REPRO]   [10] "בבא מציעא דף ב." title="בבא מציעא" source=BookSource(o) bookId=123 seg=1 pdf=false
+[REPRO]   [11] "בבא מציעא דף ב:" title="בבא מציעא" source=BookSource(o) bookId=123 seg=14 pdf=false
+[REPRO] query "בק ב" success=true state=FindRefSuccess refs=65
+[REPRO]   [0] "בבא קמא דף ב." title="בבא קמא" source=BookSource(o) bookId=122 seg=1 pdf=false
+[REPRO]   [1] "בבא קמא דף ב:" title="בבא קמא" source=BookSource(o) bookId=122 seg=12 pdf=false
+[REPRO]   [2] "מאירי על בבא קמא דף ב." title="מאירי על בבא קמא" source=BookSource(o) bookId=2211 seg=6 pdf=false
+[REPRO]   [3] "מאירי על בבא קמא דף ב:" title="מאירי על בבא קמא" source=BookSource(o) bookId=2211 seg=32 pdf=false
+[REPRO]   [4] "פני יהושע על בבא קמא דף ב." title="פני יהושע על בבא קמא" source=BookSource(o) bookId=2689 seg=2 pdf=false
+[REPRO]   [5] "פני יהושע על בבא קמא דף ב:" title="פני יהושע על בבא קמא" source=BookSource(o) bookId=2689 seg=15 pdf=false
+[REPRO]   [6] "בית אהרן (בק) בבא קמא דף ב." title="בית אהרן (בק)" source=BookSource(o) bookId=7795 seg=3 pdf=false
+[REPRO]   [7] "בית אהרן (בק) בבא קמא דף ב:" title="בית אהרן (בק)" source=BookSource(o) bookId=7795 seg=10 pdf=false
+[REPRO]   [8] "משנה בבא קמא פרק ב" title="משנה בבא קמא" source=BookSource(o) bookId=70 seg=6 pdf=false
+[REPRO]   [9] "תוספתא בבא קמא פרק ב" title="תוספתא בבא קמא" source=BookSource(o) bookId=208 seg=9 pdf=false
+[REPRO]   [10] "רי"ף בבא קמא דף ב." title="רי"ף בבא קמא" source=BookSource(o) bookId=2455 seg=19 pdf=false
+[REPRO]   [11] "רי"ף בבא קמא דף ב:" title="רי"ף בבא קמא" source=BookSource(o) bookId=2455 seg=26 pdf=false
