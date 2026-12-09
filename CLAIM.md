@@ -1,1 +1,1 @@
-claimed 2026-12-09T09:15:19Z UTC — fix 6730r (wheel stops after plugin WebView process gone; admin-report data)
+done: prbody/6730r-fix ff45fbdc5f241cff61589ea3f7604ccdb06ea679 (2026-12-09T09:17:14Z UTC) — NOT READY / NEEDS REPORT
