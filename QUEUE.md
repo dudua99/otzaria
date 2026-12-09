@@ -7,7 +7,7 @@ DONE #7006 6996v2 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v2.m
 6976 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6976.md: an edition (חובות הלבבות, אמשטרדם 1768) shows no content — NULL version_line fallback?)
 WAIT-MAINT 6990 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6990.md: print/export puts notes into the body text (book 8470))
 DONE 6977 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6977.md: relevance search: exact phrase "ליישב אנשי דורו" not first)
-6993 feature   (9.12 OWNER PRIORITY, NEW in 0.9.99, assigned dudua99 — notes/6993.md: MAINTAINER DECISION: workspace rename selects the existing name)
+DONE #7008 6993 feature   (9.12 OWNER PRIORITY, NEW in 0.9.99, assigned dudua99 — notes/6993.md: MAINTAINER DECISION: workspace rename selects the existing name)
 6997 bug   (9.12 OWNER PRIORITY, NEW in 0.9.99, assigned dudua99 — notes/6997.md: smart search >1 min / fuzzy 30 s (continuation of #2509) — measure dev vs 0.9.98)
 6978 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6978.md: MAINTAINER DECISION: swap the tab order in the notes link dialog (link tab first))
 6996v6 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v6.md: 6996 item 6: rename the "כתב" setting label)
