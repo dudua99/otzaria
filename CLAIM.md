@@ -1,3 +1,2 @@
-claim fix-7003s
-2026-12-09 18:29:00 UTC
-real-app shots for #7003 fix per notes/7003s.md
+done: prbody/7003s-fix cd0bece831d0cd7df83139030eee73a7091d09c4
+2026-12-09 18:50:27 UTC
