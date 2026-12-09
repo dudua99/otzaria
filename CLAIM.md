@@ -1,3 +1,2 @@
-claim fix-6551r
-2026-12-09 10:47:19 UTC
-worker: #6551 with real report data (notes/6551r-report.md)
+done: prbody/6551r-fix b0a46e93e011e681cb3c85c0892c068f423aa389
+2026-12-09 10:55:28 UTC
