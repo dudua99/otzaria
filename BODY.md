@@ -12,7 +12,7 @@
 ## צילומים מהאפליקציה
 הצילומים מהאפליקציה האמיתית: בנייה ל-Linux שרצה על Xvfb, ממשק בעברית, ספריית v41 (‏v41-20261126162443), חלון 1280×800, הספר "שבועות" פתוח בעיון. הדיאלוג שבצילום הוא אותו `PersonalNoteLinkDialog` שכפתור "הוסף קישור" בעורך ההערה פותח, עבור הערה על הספר הפתוח.
 
-![אחרי (מימין) ולפני (משמאל)](https://github.com/dudua99/otzaria/blob/qa-shots/6978-real/side_by_side_after_before.png?raw=true)
+![אחרי (משמאל) ולפני (מימין)](https://github.com/dudua99/otzaria/blob/qa-shots/6978-real/side_by_side_after_before.png?raw=true)
 
 | לפני | אחרי |
 |---|---|
