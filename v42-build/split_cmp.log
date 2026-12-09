@@ -1,0 +1,7 @@
+tables only in v1: []
+tables only in v2: []
+line	rows 3677775->3677775	only_v1 0	only_v2 0	changed 119
+line_content	rows 3677775->3677775	only_v1 0	only_v2 0	changed 119
+link	rows 3907408->3907408	only_v1 0	only_v2 0	changed 380
+link_suppressed_side	rows 288864->288864	only_v1 2	only_v2 2	changed 0
+version_line	rows 1126611->1126611	only_v1 0	only_v2 0	changed 119

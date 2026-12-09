@@ -1,3 +1,7 @@
+READY — real build on the exact v42 inputs (second worker, 9.12): Sefaria phase + splitLineContent, main vs fix — only the 119 בית יוסף lines change (261 '%'), every edition row stays NULL (0 of 18,580 stored in full). Rest phase / producePatchAndVerify not re-run (they do not touch this book's text). Details v42-build/BUILD.md.
+Correction to the expected delta below: version_line gets 119 charCount-only updates (content stays NULL), not 0.
+
+(previous verdict of the first worker, kept for the record:)
 NOT READY
 REMAINING: only the full two-build delta (stage C, ~5h). Everything else is done and verified; the patch is ready for a PR in SeforimLibrary.
 - v42: הבעיה עדיין קיימת (בית יוסף 3900: 119 שורות / 261 '%'; ‏version_line 18,580 שורות, כולן NULL). ב-SeforimLibrary main ‏082beb37 אין תיקון.

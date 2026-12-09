@@ -1,0 +1,22 @@
+book ids v1/v2/v42: 3900 3900 3900
+v1: lines 38714, lines with stray % 119, stray % 261
+v2: lines 38714, lines with stray % 0, stray % 0
+v42: lines 38714, lines with stray % 119, stray % 261
+same line ids v1/v2: True  v1/v42: True
+v1->v2 changed lines: 119  all == v1 with stray % removed: True  removed %: 261
+v1 == v42 text for every Beit Yosef line: True
+v1 edition 'Tur Choshen Mishpat: Vilna, 1923': rows 3742, stored in full 0 (0 B), with stray % 0
+v1 edition 'Tur Even HaEzer, Vilna, 1923': rows 2858, stored in full 0 (0 B), with stray % 0
+v1 edition 'Tur Orach Chaim, Vilna, 1923': rows 6081, stored in full 0 (0 B), with stray % 0
+v1 edition 'Tur Yoreh Deah, Vilna, 1923': rows 5896, stored in full 0 (0 B), with stray % 0
+v1 edition 'בית יוסף, אורח חיים, נה, יג': rows 3, stored in full 0 (0 B), with stray % 0
+v2 edition 'Tur Choshen Mishpat: Vilna, 1923': rows 3742, stored in full 0 (0 B), with stray % 0
+v2 edition 'Tur Even HaEzer, Vilna, 1923': rows 2858, stored in full 0 (0 B), with stray % 0
+v2 edition 'Tur Orach Chaim, Vilna, 1923': rows 6081, stored in full 0 (0 B), with stray % 0
+v2 edition 'Tur Yoreh Deah, Vilna, 1923': rows 5896, stored in full 0 (0 B), with stray % 0
+v2 edition 'בית יוסף, אורח חיים, נה, יג': rows 3, stored in full 0 (0 B), with stray % 0
+v42 edition 'Tur Choshen Mishpat: Vilna, 1923': rows 3742, stored in full 0 (0 B), with stray % 0
+v42 edition 'Tur Even HaEzer, Vilna, 1923': rows 2858, stored in full 0 (0 B), with stray % 0
+v42 edition 'Tur Orach Chaim, Vilna, 1923': rows 6081, stored in full 0 (0 B), with stray % 0
+v42 edition 'Tur Yoreh Deah, Vilna, 1923': rows 5896, stored in full 0 (0 B), with stray % 0
+v42 edition 'בית יוסף, אורח חיים, נה, יג': rows 3, stored in full 0 (0 B), with stray % 0
