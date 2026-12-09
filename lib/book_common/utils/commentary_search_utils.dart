@@ -5,7 +5,7 @@ import 'package:otzaria/utils/text/text_manipulation.dart' as utils;
 import 'package:otzaria/widgets/smart_text/text_renderer_service.dart';
 import 'package:otzaria/widgets/smart_text/long_line_chunks.dart';
 import 'package:positioned_sliver_list/positioned_list.dart'
-    show TargetRectResolver;
+    show ItemScrollController, TargetRectResolver;
 
 /// מצב החיפוש במפרשים במילים; [current] -1 = עוד לא נווטה תוצאה.
 String commentarySearchCountText(int total, int current) => total == 0
@@ -102,6 +102,31 @@ TargetRectResolver? commentarySearchMatchTarget({
     }
     return null;
   };
+}
+
+/// קופץ לפריט [index] ומיישר בו את [target]. שורות ארוכות נבנות בהדרגה
+/// ומזיזות את ההתאמה, ולכן הקפיצה חוזרת עד שבנייתן הסתיימה.
+Future<void> jumpToCommentarySearchMatch({
+  required ItemScrollController controller,
+  required int? Function() index,
+  required TargetRectResolver? target,
+  required bool Function() isCurrent,
+}) async {
+  while (isCurrent()) {
+    final itemIndex = index();
+    if (itemIndex == null || !controller.isAttached) return;
+    await controller.jumpToAsync(
+      index: itemIndex,
+      alignment: 0.1,
+      targetRectResolver: target,
+    );
+    if (index() != itemIndex) continue;
+    final pixels = controller.scrollController;
+    if (pixels == null ||
+        !await longLinesBuilt(scrollController: pixels, isCurrent: isCurrent)) {
+      return;
+    }
+  }
 }
 
 String _searchableText(String content, TextDisplayProfile displayProfile) {
