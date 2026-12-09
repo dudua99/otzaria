@@ -1,1 +1,1 @@
-claimed 2026-12-09T20:17:56Z UTC by cloud worker: independent QA of prbody/6604g-fix (library patch, v42 re-measure)
+done: prbody/6604g-qa 740269f6c0d2217f86f07669c7257fa3e6c0bc6a (2026-12-09T20:23:02Z)
