@@ -1,0 +1,331 @@
+From cddeb672632ff8892d4a51408da3bd76aee6031f Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Sun, 6 Dec 2026 22:07:10 +0000
+Subject: [PATCH 1/3] =?UTF-8?q?=D7=91=D7=99=D7=AA=20=D7=99=D7=95=D7=A1?=
+ =?UTF-8?q?=D7=A3:=20=D7=94=D7=A1=D7=A8=D7=AA=20'%'=20=D7=AA=D7=95=D7=A2?=
+ =?UTF-8?q?=D7=94=20=D7=9C=D7=A4=D7=A0=D7=99=20=D7=90=D7=95=D7=AA=D7=99?=
+ =?UTF-8?q?=D7=95=D7=AA=20=D7=94=D7=A1=D7=99=D7=9E=D7=95=D7=9F=20(Otzaria/?=
+ =?UTF-8?q?otzaria#6805)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+In Sefaria's Beit Yosef (Vilna 1923 digitization, Choshen Mishpat and Even
+HaEzer) 261 printed marker letters carry a stray '%' right after their
+opening bracket: "[%א]", "(%כא וכן כתב רי"ו)", once "[(%מד"ה ...". It is a
+digitizer's flag, not text, and the reader showed it as is.
+
+SefariaStrayPercentMarkers drops only that '%' (after '[' or '(', before a
+Hebrew letter) in Beit Yosef. It runs on the stored line after the line key
+is taken, next to SefariaTurSeifMarkers, so line ids do not move.
+---
+ .../sefariasqlite/SefariaBookPayloadReader.kt |  7 ++-
+ .../SefariaStrayPercentMarkers.kt             | 23 ++++++++
+ .../SefariaStrayPercentMarkersTest.kt         | 55 +++++++++++++++++++
+ 3 files changed, 83 insertions(+), 2 deletions(-)
+ create mode 100644 generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkers.kt
+ create mode 100644 generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkersTest.kt
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index 87a4d7ae..362ed4ba 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -1187,8 +1187,11 @@ internal class SefariaBookPayloadReader(
+                     }
+                     // Only the main text: editions are joined to it by ref and keep their own wording.
+                     val stored = if (lineKeyHashOverrides != null) {
+-                        SefariaTurSeifMarkers.apply(
+-                            bookHeTitle, trimTrailingSeparators(heRefPrefix), unmarked, recordStats = !labels.repeatedWalk,
++                        SefariaStrayPercentMarkers.apply(
++                            bookEnTitle,
++                            SefariaTurSeifMarkers.apply(
++                                bookHeTitle, trimTrailingSeparators(heRefPrefix), unmarked, recordStats = !labels.repeatedWalk,
++                            ),
+                         )
+                     } else {
+                         unmarked
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkers.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkers.kt
+new file mode 100644
+index 00000000..b5945e40
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkers.kt
+@@ -0,0 +1,23 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++/**
++ * Sefaria's Beit Yosef (the Vilna 1923 digitization of Choshen Mishpat and Even HaEzer) types a
++ * stray '%' right after the opening bracket of a printed marker: "[%א]", "(%כא וכן כתב רי"ו)",
++ * and once "[(%מד"ה נמצא עד תיבת פסול ...]". It is a digitizer's flag, not part of the text, and
++ * the reader showed it as is (Otzaria/otzaria#6805). Only the '%' goes; brackets and letters stay.
++ *
++ * Applied to the stored line after its key is taken, like [SefariaTurSeifMarkers], so the line
++ * ids stay where they were.
++ */
++internal object SefariaStrayPercentMarkers {
++
++    private val BOOKS = setOf("Beit Yosef")
++
++    private val STRAY_PERCENT = Regex("""(?<=[\[(])%(?=[א-ת])""")
++
++    /** Returns [line] of [bookEnTitle] without its stray marker '%', or [line] unchanged. */
++    fun apply(bookEnTitle: String, line: String): String {
++        if (bookEnTitle !in BOOKS || '%' !in line) return line
++        return STRAY_PERCENT.replace(line, "")
++    }
++}
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkersTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkersTest.kt
+new file mode 100644
+index 00000000..0eff363c
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaStrayPercentMarkersTest.kt
+@@ -0,0 +1,55 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertSame
++
++// Otzaria/otzaria#6805: Beit Yosef's printed markers carry a stray '%' in Sefaria's text.
++class SefariaStrayPercentMarkersTest {
++
++    private fun clean(line: String) = SefariaStrayPercentMarkers.apply("Beit Yosef", line)
++
++    @Test
++    fun `drops the percent of a bracketed marker letter`() {
++        assertEquals(
++            "וכן משמע בירושלמי ע\"כ [א] ודע דאיתא תו במתניתין",
++            clean("וכן משמע בירושלמי ע\"כ [%א] ודע דאיתא תו במתניתין"),
++        )
++        assertEquals("הר\"ן בתשובה סימן ס\"פ: [ג] שפחה", clean("הר\"ן בתשובה סימן ס\"פ: [%ג] שפחה"))
++        assertEquals("ע\"כ: [יב] ומ\"ש", clean("ע\"כ: [%יב] ומ\"ש"))
++    }
++
++    @Test
++    fun `drops the percent of a parenthesized marker and keeps its words`() {
++        assertEquals("עד כאן לשונו: (כא וכן כתב רי\"ו). וכתב", clean("עד כאן לשונו: (%כא וכן כתב רי\"ו). וכתב"))
++        assertEquals("נאמן (יט ): ובתשובה", clean("נאמן (%יט ): ובתשובה"))
++    }
++
++    @Test
++    fun `keeps the parenthesis that opens the displaced passage in Even HaEzer 120`() {
++        // The '(' closes after "ואמרי לה פסול)" further on; only the '%' is noise.
++        assertEquals(
++            "נקט לה: [(מד\"ה נמצא עד תיבת פסול שייך לקמן בסמוך] נמצא",
++            clean("נקט לה: [(%מד\"ה נמצא עד תיבת פסול שייך לקמן בסמוך] נמצא"),
++        )
++    }
++
++    @Test
++    fun `keeps every marker in a line and the commentator tags around them`() {
++        val itag = """<i data-commentator="Hagahot" data-order="1"></i>"""
++        assertEquals(
++            "בתשובה (כד וכן כתב רי\"ו): $itag [ב]$itag דבר",
++            clean("בתשובה (%כד וכן כתב רי\"ו): $itag [%ב]$itag דבר"),
++        )
++    }
++
++    @Test
++    fun `leaves other percent signs and other books alone`() {
++        val other = "(%%% יח) [%] 50% (%) [% א]"
++        assertSame(other, clean(other))
++        val elsewhere = "פסקי הרא\"ש (%יהודה)"
++        assertSame(elsewhere, SefariaStrayPercentMarkers.apply("Tur", elsewhere))
++        val plain = "[א] ודע"
++        assertSame(plain, clean(plain))
++    }
++}
+-- 
+2.43.0
+
+
+From a195b1691ac2fcff2e916a4afe7f06ba2b7d7a4b Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 11:35:03 +0000
+Subject: [PATCH 2/3] =?UTF-8?q?=D7=91=D7=99=D7=AA=20=D7=99=D7=95=D7=A1?=
+ =?UTF-8?q?=D7=A3:=20=D7=91=D7=93=D7=99=D7=A7=D7=94=20=D7=A9=D7=92=D7=9D?=
+ =?UTF-8?q?=20=D7=A9=D7=95=D7=A8=D7=AA=20=D7=94=D7=9E=D7=94=D7=93=D7=95?=
+ =?UTF-8?q?=D7=A8=D7=94=20=D7=9E=D7=90=D7=91=D7=93=D7=AA=20=D7=90=D7=AA=20?=
+ =?UTF-8?q?=D7=94-'%'=20=D7=94=D7=AA=D7=95=D7=A2=D7=94=20=D7=95=D7=96?=
+ =?UTF-8?q?=D7=94=D7=94=20=D7=9C=D7=A9=D7=95=D7=A8=D7=AA=20=D7=94=D7=91?=
+ =?UTF-8?q?=D7=A1=D7=99=D7=A1=20(Otzaria/otzaria#6805)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../SefariaVersionsImportTest.kt              | 102 ++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaVersionsImportTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaVersionsImportTest.kt
+index b202ef58..1e80fff3 100644
+--- a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaVersionsImportTest.kt
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaVersionsImportTest.kt
+@@ -442,6 +442,108 @@ class SefariaVersionsImportTest {
+         assertTrue(error.message!!.contains("Other 1900"), "error should name the dropped edition")
+     }
+ 
++    /**
++     * Beit Yosef's Vilna edition carries the same stray '%' as the merged text (Otzaria/otzaria#6805).
++     * The edition line must lose it too and stay identical to the base line, or splitLineContent
++     * keeps a full copy of the old text with the '%' in version_line.
++     */
++    @Test
++    fun beitYosefEditionDropsTheStrayPercentLikeTheBase() = runBlocking {
++        val tempDir = Files.createTempDirectory("seforim-versions-percent")
++        val jsonDir = Files.createDirectories(tempDir.resolve("json"))
++        val schemaDir = Files.createDirectories(tempDir.resolve("schemas"))
++        val bookDir = Files.createDirectories(jsonDir.resolve("Beit Yosef"))
++        Files.writeString(
++            schemaDir.resolve("Beit_Yosef.json"),
++            """
++            |{
++            |  "schema": {
++            |    "title": "Beit Yosef",
++            |    "heTitle": "בית יוסף",
++            |    "sectionNames": ["Paragraph"],
++            |    "heSectionNames": ["פסקה"],
++            |    "addressTypes": ["Integer"],
++            |    "depth": 1
++            |  },
++            |  "heCategories": ["הלכה"]
++            |}
++            """.trimMargin()
++        )
++        val segments = """["כתובים בהגהות מרדכי: [%א] כתב הריב\"ש", "וזה נראה לי (%טו ). ולענין"]"""
++        Files.writeString(
++            bookDir.resolve("merged.json"),
++            """
++            |{
++            |  "title": "Beit Yosef",
++            |  "heTitle": "בית יוסף",
++            |  "language": "he",
++            |  "text": $segments,
++            |  "versions": [["Tur Choshen Mishpat: Vilna, 1923", null]]
++            |}
++            """.trimMargin()
++        )
++        Files.writeString(
++            bookDir.resolve("Tur Choshen Mishpat Vilna, 1923.json"),
++            """
++            |{
++            |  "title": "Beit Yosef",
++            |  "heTitle": "בית יוסף",
++            |  "language": "he",
++            |  "actualLanguage": "he",
++            |  "versionTitle": "Tur Choshen Mishpat: Vilna, 1923",
++            |  "text": $segments
++            |}
++            """.trimMargin()
++        )
++
++        val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
++        val logger = Logger.withTag("SefariaVersionsImportTest")
++        val reader = SefariaBookPayloadReader(json, logger)
++        val payload = reader.readBooksInParallel(jsonDir, schemaDir, reader.buildSchemaLookup(schemaDir)).single()
++        val textLines = payload.lines.filter { "כתב" in it || "ולענין" in it }
++        assertEquals(2, textLines.size, "both segments are text lines: ${payload.lines}")
++        textLines.forEach { assertFalse('%' in it, "base line keeps a stray '%': $it") }
++
++        val driver = JdbcSqliteDriver(url = "jdbc:sqlite::memory:")
++        SeforimDb.Schema.create(driver)
++        val repo = SeforimRepository(":memory:", driver)
++        val sourceId = repo.insertSource("Sefaria-Test")
++        val catId = repo.insertCategory(Category(0, null, "הלכה", level = 0, order = 1))
++        val bookPath = buildBookPath(payload.categoriesHe, payload.heTitle)
++        repo.insertBook(
++            Book(
++                id = 1L, categoryId = catId, sourceId = sourceId,
++                title = payload.heTitle, heRef = payload.heTitle,
++                authors = emptyList(), pubPlaces = emptyList(), pubDates = emptyList(),
++                heShortDesc = null, notesContent = null, order = 1f,
++                topics = emptyList(), isBaseBook = false, totalLines = payload.lines.size,
++                hasAltStructures = false, hasTeamim = false, hasNekudot = false,
++            )
++        )
++        val lineKeyToId = mutableMapOf<Pair<String, Int>, Long>()
++        repo.insertLinesBatch(
++            payload.lines.mapIndexed { idx, content ->
++                val lineId = 100L + idx
++                lineKeyToId[bookPath to idx] = lineId
++                Line(id = lineId, bookId = 1L, lineIndex = idx, content = content, heRef = null)
++            }
++        )
++        SefariaVersionsImporter(repo, InMemoryIdAllocator.load(path = null), json, reader, logger)
++            .import(listOf(SefariaVersionsImporter.BookInput(payload, bookId = 1L, bookPath = bookPath)), lineKeyToId)
++
++        val edition = mutableListOf<Pair<Long, String>>()
++        driver.getConnection().createStatement().use { st ->
++            st.executeQuery("SELECT lineId, content FROM version_line ORDER BY lineId").use { rs ->
++                while (rs.next()) edition += rs.getLong(1) to rs.getString(2)
++            }
++        }
++        repo.close()
++        assertEquals(2, edition.size, "edition rows: $edition")
++        edition.forEach { (lineId, content) ->
++            assertEquals(payload.lines[(lineId - 100L).toInt()], content, "edition line $lineId differs from the base")
++        }
++    }
++
+     /** Same fixture both ways: merged=2 segments, declared version=1, other edition=2. */
+     private suspend fun importRefGapFixture(
+         preferredVersions: SefariaPreferredVersions,
+-- 
+2.43.0
+
+
+From a5b5dee406dcb5f27357cf533cdcbaa278cf143f Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 11:35:03 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?=D7=91=D7=99=D7=AA=20=D7=99=D7=95=D7=A1?=
+ =?UTF-8?q?=D7=A3:=20=D7=94=D7=A1=D7=A8=D7=AA=20=D7=94-'%'=20=D7=94=D7=AA?=
+ =?UTF-8?q?=D7=95=D7=A2=D7=94=20=D7=92=D7=9D=20=D7=9E=D7=A9=D7=95=D7=A8?=
+ =?UTF-8?q?=D7=95=D7=AA=20=D7=94=D7=9E=D7=94=D7=93=D7=95=D7=A8=D7=94=20(Ot?=
+ =?UTF-8?q?zaria/otzaria#6805)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+הניקוי רץ רק על הטקסט הראשי. שורות המהדורות 1101/1102 (Vilna 1923) נשארו
+עם ה-'%', לא היו זהות לשורת הבסיס, ו-splitLineContent שמר 119 עותקים
+מלאים של הטקסט הישן ב-version_line. עכשיו ה-'%' יורד בשני המסלולים, ומספרי
+סימני הטור נשארים רק בטקסט הראשי כמו קודם.
+---
+ .../sefariasqlite/SefariaBookPayloadReader.kt | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index 362ed4ba..046c7ea2 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -1185,17 +1185,19 @@ internal class SefariaBookPayloadReader(
+                     } else {
+                         originalStored
+                     }
+-                    // Only the main text: editions are joined to it by ref and keep their own wording.
+-                    val stored = if (lineKeyHashOverrides != null) {
+-                        SefariaStrayPercentMarkers.apply(
+-                            bookEnTitle,
++                    // Tur seif markers only in the main text: editions are joined to it by ref and keep
++                    // their own wording. The stray '%' is dropped in editions too, so an edition with the
++                    // same wording stays identical to the base line (stored as NULL in version_line).
++                    val stored = SefariaStrayPercentMarkers.apply(
++                        bookEnTitle,
++                        if (lineKeyHashOverrides != null) {
+                             SefariaTurSeifMarkers.apply(
+                                 bookHeTitle, trimTrailingSeparators(heRefPrefix), unmarked, recordStats = !labels.repeatedWalk,
+-                            ),
+-                        )
+-                    } else {
+-                        unmarked
+-                    }
++                            )
++                        } else {
++                            unmarked
++                        },
++                    )
+                     // Reproduce the old pipeline BEFORE the dashless repair: keeping
+                     // a break can either enable or suppress that repair. Collapsing
+                     // the final rendered line cannot undo an already inserted dash.
+-- 
+2.43.0
+

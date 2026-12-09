@@ -1,0 +1,27 @@
+== 082beb37
+book=Beit Yosef lines=38714 versionsMeta=[Tur Yoreh Deah, Vilna, 1923, בית יוסף, אורח חיים, נה, יג, Tur Even HaEzer, Vilna, 1923, Tur Orach Chaim, Vilna, 1923, Tur Choshen Mishpat: Vilna, 1923]
+base lines with stray %: 119 total %: 261
+version 'Tur Choshen Mishpat: Vilna, 1923': rows=3742 differFromBase=0 withStray%=116 (%=258) differAndStray%=0
+version 'Tur Even HaEzer, Vilna, 1923': rows=2858 differFromBase=0 withStray%=3 (%=3) differAndStray%=0
+version 'Tur Orach Chaim, Vilna, 1923': rows=6081 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+version 'Tur Yoreh Deah, Vilna, 1923': rows=5896 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+version 'hi': rows=1 differFromBase=1 withStray%=0 (%=0) differAndStray%=0
+version 'בית יוסף, אורח חיים, נה, יג': rows=3 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+== cddeb672
+book=Beit Yosef lines=38714 versionsMeta=[Tur Yoreh Deah, Vilna, 1923, בית יוסף, אורח חיים, נה, יג, Tur Even HaEzer, Vilna, 1923, Tur Orach Chaim, Vilna, 1923, Tur Choshen Mishpat: Vilna, 1923]
+base lines with stray %: 0 total %: 0
+version 'Tur Choshen Mishpat: Vilna, 1923': rows=3742 differFromBase=116 withStray%=116 (%=258) differAndStray%=116
+version 'Tur Even HaEzer, Vilna, 1923': rows=2858 differFromBase=3 withStray%=3 (%=3) differAndStray%=3
+version 'Tur Orach Chaim, Vilna, 1923': rows=6081 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+version 'Tur Yoreh Deah, Vilna, 1923': rows=5896 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+version 'hi': rows=1 differFromBase=1 withStray%=0 (%=0) differAndStray%=0
+version 'בית יוסף, אורח חיים, נה, יג': rows=3 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+== a5b5dee4
+book=Beit Yosef lines=38714 versionsMeta=[Tur Yoreh Deah, Vilna, 1923, בית יוסף, אורח חיים, נה, יג, Tur Even HaEzer, Vilna, 1923, Tur Orach Chaim, Vilna, 1923, Tur Choshen Mishpat: Vilna, 1923]
+base lines with stray %: 0 total %: 0
+version 'Tur Choshen Mishpat: Vilna, 1923': rows=3742 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+version 'Tur Even HaEzer, Vilna, 1923': rows=2858 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+version 'Tur Orach Chaim, Vilna, 1923': rows=6081 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+version 'Tur Yoreh Deah, Vilna, 1923': rows=5896 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
+version 'hi': rows=1 differFromBase=1 withStray%=0 (%=0) differAndStray%=0
+version 'בית יוסף, אורח חיים, נה, יג': rows=3 differFromBase=0 withStray%=0 (%=0) differAndStray%=0
