@@ -2,9 +2,10 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 DONE #7006 6996v2 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v2.md: 6996 item 2: offline mode still shows Google sign-in (calendar))
+6994s qa   (9.12 — notes/6994s.md: real shots for the ready #6994 fix, then PR from the PC)
 6996v5 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v5.md: 6996 item 5: reader/library settings screen opens slowly (regression from the redesign))
-6994 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6994.md: markers for all commentators although only MB+BH chosen; "כשל בטעינת רשימת המפרשים" in the report)
-6976 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6976.md: an edition (חובות הלבבות, אמשטרדם 1768) shows no content — NULL version_line fallback?)
+DONE->6994s 6994 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6994.md: markers for all commentators although only MB+BH chosen; "כשל בטעינת רשימת המפרשים" in the report)
+DONE #7009 6976 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6976.md: an edition (חובות הלבבות, אמשטרדם 1768) shows no content — NULL version_line fallback?)
 WAIT-MAINT 6990 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6990.md: print/export puts notes into the body text (book 8470))
 DONE 6977 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6977.md: relevance search: exact phrase "ליישב אנשי דורו" not first)
 DONE #7008 6993 feature   (9.12 OWNER PRIORITY, NEW in 0.9.99, assigned dudua99 — notes/6993.md: MAINTAINER DECISION: workspace rename selects the existing name)
