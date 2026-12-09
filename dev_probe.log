@@ -1,0 +1,195 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Resolving dependencies...
+Downloading packages...
+! analyzer 14.7.0 (overridden)
+! android_file_picker 2.2.3-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at db4cfb in packages/file_picker_android (overridden)
+! archive 4.7.1 from git https://github.com/Otzaria/archive at 923430 (overridden)
+! bidi 2.0.13 from git https://github.com/Otzaria/bidi at e49716 (overridden)
+  bloc 9.2.2 (9.2.3 available)
+  bloc_concurrency 0.3.1 (0.3.2 available)
+  bloc_test 10.0.1 (10.0.2 available)
+  build 4.0.11 (5.0.0 available)
+  build_config 1.3.3 (1.4.0 available)
+  build_runner 2.16.2 (2.17.1 available)
+  built_collection 5.1.2 (6.0.0 available)
+! characters 1.4.2-wip from git https://github.com/Otzaria/core at 599b39 in pkgs/characters (overridden)
+! collection 1.20.0-wip from git https://github.com/Otzaria/core at b43bb2 in pkgs/collection (overridden)
+  cross_file 0.3.5+5 (0.4.0 available)
+! csslib 1.0.3-wip from git https://github.com/Otzaria/tools at 0b20d2 in pkgs/csslib (overridden)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  cupertino_ui 1.0.2 (1.1.8 available)
+  dart_pre_commit 6.1.5 (discontinued replaced by dart_test_tools)
+! device_info_plus 13.3.0 (overridden)
+! equatable 3.0.0 from git https://github.com/Otzaria/equatable.git at c2b2d6 (overridden)
+  file_picker 13.4.1 (13.6.0 available)
+! file_picker_darwin 2.5.3-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at db4cfb in packages/file_picker_darwin (overridden)
+! file_picker_linux 2.0.6-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at db4cfb in packages/file_picker_linux (overridden)
+  file_picker_platform_interface 4.3.0 (4.5.0 available)
+! file_picker_web 4.2.3-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at db4cfb in packages/file_picker_web (overridden)
+  flutter_bloc 9.1.2 (9.1.3 available)
+! flutter_inappwebview_android 1.2.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at fece9f in flutter_inappwebview_android (overridden)
+! flutter_inappwebview_ios 1.2.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at fece9f in flutter_inappwebview_ios (overridden)
+! flutter_inappwebview_linux 0.1.0-beta.1 from git https://github.com/Otzaria/flutter_inappwebview at fece9f in flutter_inappwebview_linux (overridden)
+! flutter_inappwebview_macos 1.2.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at fece9f in flutter_inappwebview_macos (overridden)
+! flutter_inappwebview_platform_interface 1.4.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at fece9f in flutter_inappwebview_platform_interface (overridden)
+! flutter_inappwebview_windows 0.7.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at fece9f in flutter_inappwebview_windows (overridden)
+  flutter_keyboard_visibility_linux 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_macos 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_platform_interface 2.0.0 (3.0.0 available)
+  flutter_keyboard_visibility_windows 1.0.0 (2.0.0 available)
+! flutter_local_notifications_windows 4.0.1 from git https://github.com/Otzaria/flutter_local_notifications at 27e9ab in flutter_local_notifications_windows (overridden)
+! flutter_widget_from_html_core 0.18.0-beta.1 from git https://github.com/Otzaria/flutter_widget_from_html at 5f505e in packages/core (overridden)
+! html 0.15.8-wip from git https://github.com/Otzaria/tools at 3ee1ef in pkgs/html (overridden)
+  injector 3.0.0 (4.0.0 available)
+! irondash_engine_context 0.6.0-dev.0 from git https://github.com/Otzaria/irondash at f7c318 in engine_context/dart (overridden)
+! markdown 7.4.1-wip from git https://github.com/Otzaria/tools at 9f2c1a in pkgs/markdown (overridden)
+! matcher 0.12.20 (overridden)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.12.0 (1.13.0 available)
+  mockito 5.8.1 (5.9.0 available)
+  native_toolchain_rust 1.1.1 (1.1.2 available)
+! pdf 3.13.2 from git https://github.com/Otzaria/dart_pdf at fb1bcb in pdf (overridden)
+! pdfium_dart 0.4.4 from git https://github.com/Otzaria/pdfrx at 862ba1 in packages/pdfium_dart (overridden)
+! pdfium_flutter 0.4.4 from git https://github.com/Otzaria/pdfrx at 862ba1 in packages/pdfium_flutter (overridden)
+! pdfrx 3.2.0 from git https://github.com/Otzaria/pdfrx at 862ba1 in packages/pdfrx (overridden)
+! pdfrx_engine 0.10.0 from git https://github.com/Otzaria/pdfrx at 862ba1 in packages/pdfrx_engine (overridden)
+! petitparser 7.1.0 from git https://github.com/petitparser/dart-petitparser.git at c5eb8c (overridden)
+! printing 5.15.2 from git https://github.com/Otzaria/dart_pdf at fb1bcb in printing (overridden)
+! provider 6.1.5+1 from git https://github.com/Otzaria/provider at bf3930 in packages/provider (overridden)
+  qr 3.0.3 (4.0.1 available)
+  screen_retriever 0.2.2 (0.4.2 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  sqlite3 3.9.2 (3.9.3 available)
+! super_native_extensions 0.10.0-dev.2 from path packages/super_native_extensions (overridden)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.6.1+1 (3.6.1+2 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+! timezone 0.11.3-wip from git https://github.com/Otzaria/labs.git at ce13b7 in pkgs/timezone (overridden)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+! windows_file_picker 2.0.2 from git https://github.com/Otzaria/flutter_file_picker at db4cfb in packages/file_picker_windows (overridden)
+! xml 7.1.0 from git https://github.com/Otzaria/dart-xml.git at 1a9c72 (overridden)
+  zstandard 1.5.0 (1.6.0 available)
+  zstandard_android 1.5.0 (1.6.0 available)
+  zstandard_ios 1.5.0 (1.6.0 available)
+  zstandard_linux 1.5.0 (1.6.0 available)
+  zstandard_macos 1.5.0 (1.6.0 available)
+  zstandard_native 1.5.0 (1.6.0 available)
+  zstandard_platform_interface 1.5.6 (1.6.0 available)
+  zstandard_web 1.5.6 (1.6.0 available)
+  zstandard_windows 1.5.0 (1.6.0 available)
+Got dependencies!
+1 package is discontinued.
+43 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/user/otzaria/integration_test/settings_open_probe_test.dart
+Building Linux application...                                   
+CMake Warning (dev) at /usr/share/cmake-3.28/Modules/FetchContent.cmake:1331 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:76 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+✓ Built build/linux/x64/debug/bundle/otzaria
+00:00 +0: settings overlay open time (6996v5)
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Initialized connection types cache: {COMMENTARY: 1, SUPER_COMMENTARY: 2, TARGUM: 3, REFERENCE: 4, SOURCE: 5, MIDRASH: 6, QUOTATION: 7, MESORAT_HASHAS: 8, EIN_MISHPAT: 9, DIBUR_HAMATCHIL: 10, PARSHANUT: 11, MISHNAH_IN_TALMUD: 12, RELATED: 13, OTHER: 14, LINKER: 15, SIFREI_MITZVOT: 16, ESSAY: 17, ALLUSION: 18, LITURGY: 19, ELUCIDATION: 20, EXPLICATION: 21, LAW: 22, SUMMARY: 23, FOOTNOTES: 24}
+Pdfrx cache directory set to: /tmp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 324ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+🔎 תאימות אינדקס: compatible (נמצא: 12, נדרש: 12)
+[BooksCache] Seeded 8270 books from catalog
+⏱️ Transaction (books+categories): 211ms (8270 books, 1444 categories)
+💾 Loaded 1443 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 43ms
+📚 [UserBooksDB] Opening user_books.db at /root/.local/share/otzaria/databases/user_books.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+📚 נקראו 0 ספרים מאונדקסים מהאינדקס
+💾 Database catalog built with 1441 categories and 8270 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 971ms
+INFO: ShamorZachorDataProvider: Loaded 8 top-level categories in isolate (386 relevant books, 8270 total books, 1444 categories).
+INFO: ShamorZachorProgressProvider: Successfully loaded progress: 0 books
+DEBUG: saved: null, returning: 0
+Window resized
+Window moved
+Window moved
+Window resized
+Window moved
+[GenerationCache] Loaded generations for 8180 books (+0 user books)
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+[AcronymsCache] Loaded 41834 acronyms for 6444 books
+[LibraryUpdate] ERROR in checkForUpdate: שגיאה בקבלת רשימת ה-releases: 403
+#0      GithubLibraryReleaseClient.fetchReleases (package:seforim_library_updater/src/services/github_library_release_client.dart:61:9)
+<asynchronous suspension>
+#1      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+<asynchronous suspension>
+#2      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+<asynchronous suspension>
+#3      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:393:18)
+<asynchronous suspension>
+#4      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:330:20)
+<asynchronous suspension>
+#5      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:277:5)
+<asynchronous suspension>
+#6      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+INFO: BackgroundSyncInitializer: Scheduling background sync in 2 seconds...
+[ReferenceBooksCache] Ready with 8270 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /root/.local/share/otzaria/databases/cache.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+INFO: BackgroundSyncInitializer: Starting background file sync...
+INFO: BackgroundSyncInitializer: Background sync completed: FileSyncResult(added: 0, updated: 0, categories: 0, skipped: 0, errors: 0, duration: 0s)
+Window resized
+Window moved
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[PROBE] books=8270
+[PROBE] LIBRARY BASELINE idle frames=23 medTotal=134.9ms medRaster=69.9ms
+[PROBE] LIBRARY elements=578 top=Semantics:43, RichText:27, SizedBox:22, AnimatedDefaultTextStyle:22, DefaultTextStyle:22, Text:19, Padding:17, Focus:15, _FocusInheritedScope:15, Builder:14, Column:14, _InkFeatures:11, Listener:11, Material:11, IconTheme:11, DefaultSelectionStyle:11, RawGestureDetector:11, NotificationListener<LayoutChangedNotification>:11, GestureDetector:11, Actions:9, _ActionsScope:9, MouseRegion:9, Center:8, LayoutBuilder:8, Icon:8
+[PROBE] LIBRARY round=1 medRaster=84.1ms tap->child=357ms frames=23 maxBuild=152.6ms maxTotal=370.6ms sumBuild=310.8ms janky(>16.7ms)=23
+[PROBE] LIBRARY round=2 medRaster=81.5ms tap->child=37ms frames=19 maxBuild=59.9ms maxTotal=230.2ms sumBuild=92.4ms janky(>16.7ms)=19
+[PROBE] LIBRARY round=3 medRaster=81.4ms tap->child=35ms frames=19 maxBuild=66.3ms maxTotal=256.8ms sumBuild=89.2ms janky(>16.7ms)=19
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[PROBE] nav try 0 screen=Screen.reading tabs=1
+[PROBE] READING BASELINE idle frames=24 medTotal=114.1ms medRaster=59.5ms
+[PROBE] READING elements=1760 top=Semantics:144, RichText:67, SizedBox:59, AnimatedDefaultTextStyle:57, DefaultTextStyle:57, Padding:49, _FocusInheritedScope:48, Focus:48, Builder:45, Text:43, Listener:38, DefaultSelectionStyle:34, IconTheme:34, RawGestureDetector:33, MouseRegion:33, Column:33, GestureDetector:31, _ActionsScope:30, Actions:30, Material:30, NotificationListener<LayoutChangedNotification>:30, _InkFeatures:30, Center:24, ExcludeSemantics:24, Icon:24
+[PROBE] READING round=1 medRaster=77.6ms tap->child=700ms frames=29 maxBuild=230.6ms maxTotal=382.6ms sumBuild=325.6ms janky(>16.7ms)=29
+[PROBE] READING round=2 medRaster=75.8ms tap->child=24ms frames=19 maxBuild=47.5ms maxTotal=219.1ms sumBuild=109.3ms janky(>16.7ms)=19
+[PROBE] READING round=3 medRaster=76.6ms tap->child=24ms frames=23 maxBuild=59.1ms maxTotal=187.0ms sumBuild=130.1ms janky(>16.7ms)=23
+[PROBE] finished
+FINE: ShamorZachorProgressProvider: Disposing ShamorZachorProgressProvider
+00:49 +1: (tearDownAll)
+00:49 +1: All tests passed!
