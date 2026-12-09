@@ -32,7 +32,7 @@ DONE->6989s 6989 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6989.
 WAIT-OWNER(approve SeforimLibrary PR from prbody/lib6991-fix) lib6991 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/lib6991.md: Hartman notes on Maharal without anchors; library fix = PREPARE ONLY, no PR/push)
 DONE->6237y 6237v bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6237v.md: VERIFY ONLY: Y-PLONI says ordering fixed — check every complaint against library commits)
 lib6967 bug   (9.12 NEW in 0.9.99 — notes/lib6967.md: "דף" heading links in Rashi/Tosafot on Eruvin bring only the first Gemara segment; find app vs library at the root; library fix = PREPARE ONLY, no PR/push)
-6986 bug   (9.12 NEW in 0.9.99 — notes/6986.md: page shape for משנה נזיר shows Bavli defaults, commentators hidden/empty, settings have no effect; real-app repro on reporter commit vs dev)
+DONE #7030 6986 bug   (9.12 NEW in 0.9.99 — notes/6986.md: page shape for משנה נזיר shows Bavli defaults, commentators hidden/empty, settings have no effect; real-app repro on reporter commit vs dev)
 6985 bug   (9.12 NEW in 0.9.99 — notes/6985.md: slow touchpad scrolling in PDF; palmoni5 says probably fixed → measure reporter commit vs dev, ALREADY FIXED with evidence or fix)
 4394d2 feature   (9.12 PRIORITY — consultation ROUND 2 on draft PR #6918 after Bshlomecha's review: spec notes/4394d2.md, review verbatim notes/4394d2-review.md; continue on the SAME branch, no force push; real-app shots incl. v42 for יכין; NO new setting)
 6877v2 bug   (9.12 PRIORITY — palmoni5 CHANGES_REQUESTED on our PR #6915: spec notes/6877v2.md, review verbatim notes/6877v2-review.md; continue on the SAME branch feat/find-ref-death-year-order-6877, no force push)
