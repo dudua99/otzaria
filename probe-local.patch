@@ -1,0 +1,88 @@
+--- a/rust/src/smart_search_bench.rs
++++ b/rust/src/smart_search_bench.rs
+@@ -1959,3 +1959,85 @@
+     println!("{} facets", counts.len());
+     Ok(())
+ }
++
++/// LOCAL ONLY (6997b): installs a downloaded release into OTZ_VECTORS.
++#[cfg(feature = "semantic-integration")]
++#[test]
++#[ignore = "local install"]
++fn zz_install_6997b() -> Result<()> {
++    use crate::api::search_engine::{SemanticCancellationToken, SemanticVectorsInstallInput};
++    let Ok(vectors) = std::env::var("OTZ_VECTORS") else { return Ok(()); };
++    let tmp = std::env::temp_dir().join("ose-install-6997b-index");
++    let _ = fs::create_dir_all(&tmp);
++    let engine = SearchEngine::new(&tmp.to_string_lossy());
++    let manifest = fs::read_to_string(std::env::var("OTZ_MANIFEST")?)?;
++    let started = Instant::now();
++    let report = engine
++        .install_semantic_vectors(
++            SemanticVectorsInstallInput {
++                vectors_dir: vectors,
++                segment_path: std::env::var("OTZ_SEGMENT")?,
++                manifest_json: manifest,
++                published_manifest_sha256: None,
++                model_identity_json: fs::read_to_string(std::env::var("OTZ_MODEL_IDENTITY")?)?,
++            },
++            &SemanticCancellationToken::new(),
++        )
++        .map_err(|error| anyhow::anyhow!("{error:?}"))?;
++    println!("installed in {:.0} ms: lib {} segs {} bytes {}", started.elapsed().as_secs_f64() * 1000.0, report.library_version, report.segments, report.bytes_on_disk);
++    Ok(())
++}
++
++/// LOCAL ONLY (6997b): a lexical search while a cold smart search runs on the same engine.
++/// OTZ_PROBE=alone|concurrent, OTZ_Q, OTZ_FACET, OTZ_DIST, OTZ_DELAY_MS, OTZ_LEX=exact|fuzzy.
++#[cfg(feature = "semantic-integration")]
++#[test]
++#[ignore = "local probe"]
++fn zz_probe_6997b() -> Result<()> {
++    use crate::api::search_engine::{
++        SemanticCancellationToken, SemanticLexicalMode, SemanticRetrievalMode,
++    };
++    let Some(config) = Config::from_env() else { return Ok(()); };
++    let probe = std::env::var("OTZ_PROBE").unwrap_or_else(|_| "concurrent".into());
++    let q = std::env::var("OTZ_Q").unwrap_or_else(|_| "מגואל בגויים".into());
++    let facets: Vec<String> = std::env::var("OTZ_FACET").ok().filter(|f| !f.is_empty()).into_iter().collect();
++    let dist: u8 = std::env::var("OTZ_DIST").ok().and_then(|d| d.parse().ok()).unwrap_or(1);
++    let delay: u64 = std::env::var("OTZ_DELAY_MS").ok().and_then(|d| d.parse().ok()).unwrap_or(500);
++    let lex = match std::env::var("OTZ_LEX").as_deref() { Ok("fuzzy") => SemanticLexicalMode::Fuzzy, _ => SemanticLexicalMode::Exact };
++    let engine = open_engine(&config)?;
++    let t0 = Instant::now();
++    let ms = |t: Instant| t.elapsed().as_secs_f64() * 1000.0;
++    let fuzzy = |label: &str| {
++        let s = Instant::now();
++        let page = engine.search_and_count_fuzzy(q.clone(), facets.clone(), 100, 0, dist, ResultsOrder::Relevance, false, false, None, Some(7), None, None);
++        let a = ms(s);
++        let s2 = Instant::now();
++        let fc = engine.get_facet_counts_fuzzy_with_status(q.clone(), facets.clone(), "/".into(), dist, false, false, None, None).map(|r| r.counts.len());
++        let b = ms(s2);
++        match page {
++            Ok(p) => println!("[{:>7.0} ms] {label}: fuzzy d={dist} search_and_count {a:.0} ms (total {} results {}), facet counts {b:.0} ms ({:?})", ms(t0), p.total_count, p.results.len(), fc.ok()),
++            Err(e) => println!("[{:>7.0} ms] {label}: fuzzy error {e:?}", ms(t0)),
++        }
++    };
++    if probe == "alone" {
++        fuzzy("alone, cold");
++        fuzzy("alone, warm");
++        return Ok(());
++    }
++    let inputs = SemanticInputs::from_env().expect("semantic inputs");
++    let open_ms = open_vectors(&engine, &inputs)?;
++    println!("[{:>7.0} ms] vectors open {open_ms:.0} ms", ms(t0));
++    std::thread::scope(|s| {
++        let h = s.spawn(|| {
++            let st = Instant::now();
++            let r = engine.search_semantic(q.clone(), facets.clone(), 20, 0, lex, 0, SemanticRetrievalMode::Hybrid, None, false, false, None, &SemanticCancellationToken::new(), None);
++            let t = r.as_ref().ok().and_then(|r| r.timings).unwrap_or_default();
++            println!("[{:>7.0} ms] smart search done in {:.0} ms ok={} (lex {:.0} emb {:?} scan {:?} res {:?})", ms(t0), ms(st), r.is_ok(), t.lexical_ms, t.embed_ms, t.scan_ms, t.resolve_ms);
++        });
++        std::thread::sleep(std::time::Duration::from_millis(delay));
++        fuzzy(&format!("during smart search (+{delay} ms)"));
++        h.join().unwrap();
++    });
++    fuzzy("after smart search");
++    Ok(())
++}
