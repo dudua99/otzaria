@@ -1,3 +1,2 @@
-claim qa-6956v2
-2026-12-09T23:38:31Z
-QA of fix/link-raises-window-6956-v2 per QA.md
+done: prbody/6956v2-qa aa7826a6b880bb66051c92078dec86a41d2d9973 (READY code+tests, branch head 9fc41375c)
+2026-12-09T23:44:45Z
