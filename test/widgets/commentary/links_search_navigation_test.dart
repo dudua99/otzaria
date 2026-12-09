@@ -396,7 +396,7 @@ void issue7035Tests() {
         index1: 2,
         path2: 'ספר1',
         index2: 1,
-        content: 'תוכן עם המילה שלום מספר 1 ${'מילוי ' * 3000}',
+        content: 'תוכן ${'מילוי ' * 3000}עם המילה שלום מספר 1',
       ),
     ]);
     await tester.enterText(find.byType(RtlTextField), 'שלום');
@@ -429,14 +429,13 @@ void issue7035Tests() {
       findsNothing,
     );
 
+    // קישור שנפתח רק עכשיו: גם בו מגיעים להתאמה ולא לראשו.
     await tester.tap(find.byTooltip('תוצאה הבאה'));
     await tester.pumpAndSettle();
-    expect(
-      find.byWidgetPredicate(
-        (widget) => widget is SmartTextWidget && widget.text.contains('מספר 1'),
-      ),
-      findsOneWidget,
-    );
+    final second = _wordRect(tester, 'מספר');
+    expect(second, isNotNull);
+    expect(second!.top, greaterThanOrEqualTo(viewport.top));
+    expect(second.bottom, lessThanOrEqualTo(viewport.bottom));
 
     await tester.tap(find.byTooltip('תוצאה קודמת'));
     await tester.pumpAndSettle();
@@ -444,5 +443,40 @@ void issue7035Tests() {
     expect(back, isNotNull);
     expect(back!.top, greaterThanOrEqualTo(viewport.top));
     expect(back.bottom, lessThanOrEqualTo(viewport.bottom));
+  });
+
+  testWidgets('מעבר מקישור שהוא שורה ארוכה מאוד לקישור הבא מסתיים', (
+    tester,
+  ) async {
+    await _pumpLinks(tester, [
+      _ContentLink(
+        heRef: 'הפניה 0',
+        index1: 1,
+        path2: 'ספר0',
+        index2: 1,
+        // מעל kLongLineMinChars: השורה נבנית במקטעים, פריים אחר פריים.
+        content: 'שלום ${'מילוי ' * 60000}שלום ${'מילוי ' * 20000}',
+      ),
+      _ContentLink(
+        heRef: 'הפניה 1',
+        index1: 2,
+        path2: 'ספר1',
+        index2: 1,
+        content: 'תוכן עם המילה שלום מספר 1',
+      ),
+    ]);
+    await tester.enterText(find.byType(RtlTextField), 'שלום');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Checkbox));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byTooltip('תוצאה הבאה'));
+      await tester.pumpAndSettle(
+        const Duration(milliseconds: 16),
+        EnginePhase.sendSemanticsUpdate,
+        const Duration(seconds: 30),
+      );
+    }
+    expect(_wordRect(tester, 'מספר'), isNotNull);
   });
 }

@@ -2,6 +2,7 @@ import 'package:otzaria/book_common/view/commentators_tab_top_bar.dart';
 import 'package:otzaria/text_book/view/reader_print_actions.dart';
 import 'package:otzaria/widgets/navigation/search_result_navigator.dart';
 import 'package:otzaria/book_common/view/commentary_panel_toolbar.dart';
+import 'package:otzaria/widgets/smart_text/long_line_chunks.dart';
 import 'package:otzaria/core/windowing/app_window_keys.dart';
 import 'package:otzaria/data/book_identity.dart';
 import 'package:otzaria/book_common/bloc/commentary_search_bloc.dart';
@@ -1642,12 +1643,26 @@ class CommentaryListBaseState extends State<CommentaryListBase>
       WidgetsBinding.instance.ensureVisualUpdate();
       await WidgetsBinding.instance.endOfFrame;
       if (!mounted || generation != _searchScrollGeneration) return;
-      await jumpToCommentarySearchMatch(
-        controller: _itemScrollController,
-        index: () => _linkFlatIndex[linkKey],
-        target: matchTarget,
-        isCurrent: () => mounted && generation == _searchScrollGeneration,
-      );
+      while (mounted && generation == _searchScrollGeneration) {
+        final index = _linkFlatIndex[linkKey];
+        if (index == null || !_itemScrollController.isAttached) return;
+        await _itemScrollController.jumpToAsync(
+          index: index,
+          alignment: 0.1,
+          targetRectResolver: matchTarget,
+        );
+        if (_linkFlatIndex[linkKey] != index) continue;
+        final pixels = _itemScrollController.scrollController;
+        if (pixels != null &&
+            await longLinesBuilt(
+              scrollController: pixels,
+              isCurrent: () => mounted && generation == _searchScrollGeneration,
+            )) {
+          if (!mounted || generation != _searchScrollGeneration) return;
+          continue;
+        }
+        return;
+      }
     } finally {
       if (_activeSearchScrollGeneration == generation) {
         _activeSearchScrollGeneration = null;
