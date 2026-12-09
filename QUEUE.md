@@ -26,7 +26,7 @@ WAIT-REPORTER(not reproduced twice; ask: own close-tab shortcut? plugin "צופ�
 7033q feature   (10.12 — independent QA on the 7033 branch: nothing blocking, 8 fixes on the SAME branch before the PR; notes/7033q.md)
 7003xq bug   (10.12 PRIORITY — independent QA on the 7003x branch: Dicta self-edit regression + always-failing menu items + dead code + lost tests; SAME branch before the PR; notes/7003xq.md)
 DONE(QA before PR) 7003x bug   (10.12 PRIORITY — MAINTAINER REQUEST Y-PLONI on #7003: remove the free-text report option completely, all books; notes/7003x.md)
-WAIT-OWNER(READY code+tests @ b77eff138; needs a Windows build to verify — local Flutter 3.47.2 < required 3.50.1) 6956v2 bug   (10.12 — Y-PLONI CLOSED our #7001 with 3 findings; v2 per his direction: router picks+raises the target, secondary only grants ASFW; Windows check is local — notes/6956v2.md)
+WAIT-OWNER(READY+QA @ 9fc41375c — QA: raise mechanism = dev except minimized restore, so it is mainly DIAGNOSTICS (debug-only); a debug Windows run decides; needs a Windows build to verify — local Flutter 3.47.2 < required 3.50.1) 6956v2 bug   (10.12 — Y-PLONI CLOSED our #7001 with 3 findings; v2 per his direction: router picks+raises the target, secondary only grants ASFW; Windows check is local — notes/6956v2.md)
 DONE(QA before PR) 7004r refactor   (10.12 — MAINTAINER REQUEST Y-PLONI on #7025: new PR unifying the text/PDF context menu, pure refactor, prove safe; notes/7004r.md)
 DONE->7033q 7033 feature   (10.12 NEW, assigned dudua99 — notes/7033.md: workspace name in the top bar (item א only; palmoni5: "א מובן"))
 7035 bug   (10.12 NEW, assigned dudua99 — notes/7035.md: links-panel search: next/prev jumps between books instead of to the hit inside the link text)
