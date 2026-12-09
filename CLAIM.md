@@ -1,1 +1,1 @@
-claimed 2026-12-09T10:54:09Z by cloud worker: QA of prbody/6730r2-fix (fork.patch for Otzaria/flutter_inappwebview)
+done: prbody/6730r2-qa 391da8efcff710f85975e9cdd08dc0f194e9dd62 (READY, Windows manual check required)
