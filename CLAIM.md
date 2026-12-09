@@ -1,3 +1,2 @@
-claim 6945
-2026-12-09T08:48:19Z
-fix 6945 (settings wording reopen book) by cloud worker
+done: prbody/6945-fix 37a543ba4b82496a642ee5990f221a9bc7bcfbf9
+2026-12-09T08:52:55Z
