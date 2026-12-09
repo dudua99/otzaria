@@ -22,7 +22,7 @@ DONE #7020 6996v6 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996
 DONE #7010 6996v1 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6996v1.md: 6996 item 1: installer sets online/offline mode from the existing online check)
 WAIT-SHOT 6980 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6980.md: TOC pane misses headings in קובץ שיטות קמאי על ע"ז — app vs data)
 DONE closed dup-of-6604 6975 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6975.md: Havruta side pane skips lines — check vs #6604 sandwich patch)
-6965 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6965.md: plugin external link: Edge "no rights" instead of an Otzaria message — trace the path)
+WAIT-MAINT 6965 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6965.md: plugin external link: Edge "no rights" instead of an Otzaria message — trace the path)
 6989 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6989.md: commentators-below mode, keep the opened paragraph in place; regression first)
 lib6991 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/lib6991.md: Hartman notes on Maharal without anchors; library fix = PREPARE ONLY, no PR/push)
 6237v bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6237v.md: VERIFY ONLY: Y-PLONI says ordering fixed — check every complaint against library commits)
