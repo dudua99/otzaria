@@ -58,29 +58,32 @@ void main() {
       );
     });
 
-    test('drain recovers entries left in processing file after a crash', () async {
-      final tempDir = await Directory.systemTemp.createTemp(
-        'external_activation_queue_',
-      );
-      addTearDown(() => tempDir.delete(recursive: true));
+    test(
+      'drain recovers entries left in processing file after a crash',
+      () async {
+        final tempDir = await Directory.systemTemp.createTemp(
+          'external_activation_queue_',
+        );
+        addTearDown(() => tempDir.delete(recursive: true));
 
-      final queuePath = p.join(tempDir.path, 'queue.jsonl');
-      final processingFile = File('$queuePath.processing');
-      await processingFile.parent.create(recursive: true);
-      await processingFile.writeAsString(
-        '{"uri":"otzaria://plugin/install?url=https://example.com/recovered.otzplugin"}\n',
-      );
+        final queuePath = p.join(tempDir.path, 'queue.jsonl');
+        final processingFile = File('$queuePath.processing');
+        await processingFile.parent.create(recursive: true);
+        await processingFile.writeAsString(
+          '{"uri":"otzaria://plugin/install?url=https://example.com/recovered.otzplugin"}\n',
+        );
 
-      final queue = ExternalActivationQueue(queueFilePath: queuePath);
+        final queue = ExternalActivationQueue(queueFilePath: queuePath);
 
-      expect(
-        await queue.drainUriStrings(),
-        [
-          'otzaria://plugin/install?url=https://example.com/recovered.otzplugin',
-        ],
-      );
-      expect(await processingFile.exists(), isFalse);
-    });
+        expect(
+          await queue.drainUriStrings(),
+          [
+            'otzaria://plugin/install?url=https://example.com/recovered.otzplugin',
+          ],
+        );
+        expect(await processingFile.exists(), isFalse);
+      },
+    );
 
     test('התור בתיקייה ייעודית ולא בשורש הנתונים (#3590)', () async {
       final dataRoot = await Directory.systemTemp.createTemp('ext_act_root_');
@@ -117,6 +120,60 @@ void main() {
       expect(await queue.drainUriStrings(), isEmpty);
       expect(await queue.drainLegacyUriStrings(), ['otzaria://legacy']);
       expect(await legacyFile.exists(), isFalse);
+    });
+  });
+
+  // #6956: מופע שני (קישור מוורד) רושם אם העביר הרשאה לחזית ומתי כתב, כדי
+  // שבדיקה ב-Windows תראה אם ההרשאה ניתנה ואם פגה עד הניתוב.
+  group('queued link diagnostics (#6956)', () {
+    test(
+      'the native record still drains, and its fields are reported',
+      () async {
+        final tempDir = await Directory.systemTemp.createTemp(
+          'external_activation_queue_',
+        );
+        addTearDown(() => tempDir.delete(recursive: true));
+        final queuePath = p.join(tempDir.path, 'queue.jsonl');
+        // בדיוק כפי שה-runner כותב (main.cpp, EnqueueUri).
+        await File(queuePath).writeAsString(
+          '{"uri":"otzaria://open/book/382?index=5387",'
+          '"createdAt":"2026-12-09T23:00:00Z",'
+          '"foregroundGrant":true,"queuedAtMs":1765321200000}\n',
+        );
+
+        expect(
+          await ExternalActivationQueue(queueFilePath: queuePath)
+              .drainUriStrings(),
+          ['otzaria://open/book/382?index=5387'],
+        );
+        expect(
+          queuedLinkDiagnostics(
+            {'foregroundGrant': true, 'queuedAtMs': 1765321200000},
+            DateTime.fromMillisecondsSinceEpoch(1765321200045),
+          ),
+          '[#6956] link drained: foregroundGrant=true waitedMs=45',
+        );
+      },
+    );
+
+    test('a refused grant is reported as such', () {
+      expect(
+        queuedLinkDiagnostics(
+          {'foregroundGrant': false, 'queuedAtMs': 1000},
+          DateTime.fromMillisecondsSinceEpoch(1300),
+        ),
+        '[#6956] link drained: foregroundGrant=false waitedMs=300',
+      );
+    });
+
+    test('records from Dart or older runners report nothing', () {
+      expect(
+        queuedLinkDiagnostics({
+          'uri': 'otzaria://library/reindex',
+          'createdAt': '2026-12-09T23:00:00Z',
+        }, DateTime.now()),
+        isNull,
+      );
     });
   });
 
