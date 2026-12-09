@@ -1,1 +1,1 @@
-claimed 2026-12-09T15:02:31Z UTC: QA of 6922 (fix/plugin-install-dialog-actions-6922) per QA.md
+done: prbody/6922-qa f124f884953d9dafd486b2bbab36d50fac37dbad (READY)
