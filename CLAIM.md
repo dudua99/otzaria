@@ -1,1 +1,1 @@
-claimed 2026-12-09T15:07:57Z UTC: fix 6997 (smart search / fuzzy search slowness: measure dev vs 0.9.98, root fix) per FIX.md
+done: prbody/6997-fix de0caf0b191c3c15145a4451124bc03c80963548 (NOT READY — NEEDS REPORT)
