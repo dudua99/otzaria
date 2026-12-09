@@ -1,1 +1,1 @@
-claimed 2026-12-09T20:23:25Z UTC by cloud worker: independent QA of prbody/lib6577-fix (patch apply, v42 recount, review, tests)
+done: prbody/lib6577-qa c03d3512205b124dcb549d6656b314c2d809cbb0 (2026-12-09T20:32:34Z)
