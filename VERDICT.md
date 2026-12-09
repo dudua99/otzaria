@@ -1,11 +1,16 @@
 READY
-6996v2b: offline mode no longer runs the background calendar sync (Google pull + ICS refresh) and resumes it on return to online mode.
-Branch: fix/offline-calendar-sync-6996v2b @ e97a17733. Stacked on #7006 (fix/offline-hide-google-calendar-6996v2 @ 02b2c9173); merge after #7006 or rebase onto dev once #7006 is in.
-PR title: תיקון issue #6996 — מצב מנותק מקפיא גם את סנכרון היומן ברקע
-Commits over #7006: failing test f3eec0a7c (2 of 2 fail on the base: 1 Google call + 1 ICS download at startup; 0 calls on resume), fix e97a17733.
-Root cause: 8e30ba341 froze only the calendar settings UI. The cubit never checked keyOfflineMode (startup sync since the Google feature, ICS refresh since b3a198783). Not a regression.
-Tests: 121 files, branch +2920 ~14 -3 vs base +2918 ~14 -3. The 3 failures are identical on both sides (2 support files with no tests, 1 root-permission test in plugin_bridge).
-analyze/format clean; ui_lint identical.
-Conflicts: none new. #6982 is built on an unrelated history and already conflicts across the whole tree against dev.
-No new setting. No visual change → no shots.
-OPEN DECISION (owner): saving/deleting an event still pushes to Google while offline (_upsertGoogleEvent/_deleteGoogleEvent). I did not skip them, because the next sync after returning online would revert offline edits and bring back offline-deleted Google events (the merge takes Google's version) — a new data bug. Options: (a) leave it like this; (b) skip offline and keep a pending queue that is pushed on resume (bigger change).
+6996v2b: במצב מנותק סנכרון היומן ברקע (משיכה מ-Google ורענון ICS) כבר לא רץ, ובחזרה למצב מקוון הוא משתלם.
+ענף: fix/offline-calendar-sync-6996v2b @ e97a17733. בנוי על #7006 (fix/offline-hide-google-calendar-6996v2 @ 02b2c9173); למזג אחרי #7006, או לבסס מחדש על dev אחרי שהוא ימוזג.
+כותרת PR: תיקון issue #6996 — מצב מנותק מקפיא גם את סנכרון היומן ברקע
+קומיטים מעל #7006:
+- בדיקה נכשלת f3eec0a7c: 2 מתוך 2 נכשלות בבסיס. בעלייה יש פנייה אחת ל-Google והורדת ICS אחת; בחזרה למקוון 0 פניות.
+- תיקון e97a17733.
+סיבת השורש: 8e30ba341 הקפיא רק את ממשק הגדרות היומן. ה-cubit מעולם לא בדק את keyOfflineMode: לא בסנכרון בעלייה, ולא ברענון ICS מאז b3a198783. אין כאן נסיגה.
+בדיקות: 121 קבצים, ענף +2920 ~14 -3 מול בסיס +2918 ~14 -3. 3 הכשלים זהים בשני הצדדים: 2 קובצי עזר בלי בדיקות, ובדיקת הרשאות אחת ב-plugin_bridge שנכשלת בגלל root.
+analyze ו-format נקיים; ui_lint זהה.
+התנגשויות: אין חדשות. #6982 בנוי על היסטוריה לא קשורה, ומתנגש כבר היום בכל העץ מול dev.
+אין הגדרה חדשה. אין שינוי ויזואלי, ולכן אין צילומים.
+החלטה פתוחה (בעלים): שמירה ומחיקה של אירוע עדיין נשלחות ל-Google במצב מנותק (_upsertGoogleEvent/_deleteGoogleEvent). לא דילגתי עליהן, כי הסנכרון הבא אחרי החזרה למקוון היה מחזיר את הגרסה הישנה של אירוע שנערך במצב מנותק, ומחזיר אירוע Google שנמחק בו (המיזוג מעדיף את Google). זה היה באג נתונים חדש.
+אפשרויות:
+(א) להשאיר כך.
+(ב) לדלג במצב מנותק ולנהל תור ממתין שנשלח בחזרה למקוון (שינוי גדול יותר).

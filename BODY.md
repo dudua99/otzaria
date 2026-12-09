@@ -19,10 +19,10 @@ Refs #6996
 - בדיקה חדשה `test/tools/calendar/bloc/calendar_offline_sync_test.dart` רצה דרך `Settings` האמיתי ו-`CalendarCubit` האמיתי, ומונה פניות ל-Google ולשרת ה-ICS:
   - במצב מנותק העלייה לא פונה ל-Google ולא מורידה ICS. לפני התיקון: פנייה אחת ל-Google והורדת ICS אחת.
   - חזרה למצב מקוון משלימה את הסנכרון. לפני התיקון: 0 פניות.
-- `flutter test -j 1` on 121 files: every test under `test/tools/calendar` plus every file that imports `CalendarCubit`.
-  - On the branch: 2920 passed, 14 skipped, 3 failed.
-  - On the base (the #7006 head, 02b2c9173): 2918 passed, 14 skipped, 3 failed.
-  - The difference is the 2 new tests. The 3 failures are the same on both sides: two support files that the list picked up although they contain no tests (`calendar_cubit_fakes.dart`, `meal_times_fixture.dart`), and one file-permission test in `plugin_bridge_adapter_test.dart` that fails because the run is as root.
-- `dart analyze` and `dart format --set-exit-if-changed` are clean on the touched files. The `ui_lint` output is identical on the branch and on the base.
+- `flutter test -j 1` על 121 קבצים: כל הבדיקות תחת `test/tools/calendar`, וכל קובץ שמייבא את `CalendarCubit`.
+  - בענף: 2920 עברו, 14 דולגו, 3 נכשלו.
+  - בבסיס (ראש #7006, 02b2c9173): 2918 עברו, 14 דולגו, 3 נכשלו.
+  - ההפרש הוא 2 הבדיקות החדשות. 3 הכשלים זהים בשני הצדדים: שני קובצי עזר שנכנסו לרשימה אף שאין בהם בדיקות (`calendar_cubit_fakes.dart`, `meal_times_fixture.dart`), ובדיקת הרשאות קבצים אחת ב-`plugin_bridge_adapter_test.dart` שנכשלת כי ההרצה היא כ-root.
+- `dart analyze` ו-`dart format --set-exit-if-changed` נקיים בקבצים שנגעתי בהם. פלט `ui_lint` זהה בענף ובבסיס.
 
 <!-- SUITE -->
