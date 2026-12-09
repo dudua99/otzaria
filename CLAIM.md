@@ -1,1 +1,1 @@
-claimed 2026-12-09T08:14:04Z UTC — fix 6944 (search book-filter: select-all checkbox for filtered list)
+done: prbody/6944-fix f545cde84; work branch feat/search-filter-select-all-matching-6944 @ a68434788 (2026-12-09T08:39:08Z)
