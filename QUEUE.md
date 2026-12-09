@@ -1,8 +1,8 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
-6997b bug   (9.12 OWNER PRIORITY — notes/6997b.md: fuzzy advanced search slow only because it ran DURING a cold smart search; check cancel/serialization)
-7003b bug   (9.12 — notes/7003b.md: one more commit on the #7023 branch: saved-report panel passes offersFreeText:false)
+DONE engine#120 6997b bug   (9.12 OWNER PRIORITY — notes/6997b.md: fuzzy advanced search slow only because it ran DURING a cold smart search; check cancel/serialization)
+DONE in #7023 7003b bug   (9.12 — notes/7003b.md: one more commit on the #7023 branch: saved-report panel passes offersFreeText:false)
 DONE #7024 7013 feature   (9.12 NEW, palmoni5 approved, assigned dudua99 — notes/7013.md: live gematria value while typing)
 DONE #7023 7003s qa   (9.12 — notes/7003s.md: real shots for the ready #7003 fix, then PR from the PC)
 DONE in #7006 6996v2b bug   (9.12 — notes/6996v2b.md: offline mode still syncs Google/ICS from CalendarCubit; follow-up to #7006)
