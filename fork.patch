@@ -1,0 +1,189 @@
+From 67e3be3c197dfccb297389616fbd0f77e8af1127 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 10:45:18 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=AA=20=D7=90?=
+ =?UTF-8?q?=D7=99=D7=9E=D7=95=D7=AA:=20=D7=97=D7=9C=D7=95=D7=9F=20WebView?=
+ =?UTF-8?q?=20=D7=A9=D7=A0=D7=94=D7=A8=D7=A1=20=D7=90=D7=95=20=D7=A9=D7=94?=
+ =?UTF-8?q?-renderer=20=D7=A9=D7=9C=D7=95=20=D7=AA=D7=A7=D7=95=D7=A2=20?=
+ =?UTF-8?q?=D7=9E=D7=97=D7=96=D7=99=D7=A8=20=D7=90=D7=AA=20=D7=94=D7=A4?=
+ =?UTF-8?q?=D7=95=D7=A7=D7=95=D7=A1=20=D7=9C-Flutter=20(Otzaria/otzaria#67?=
+ =?UTF-8?q?30)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ ...utter_inappwebview_windows_plugin_test.cpp |  4 ++
+ .../windows/test/native_focus_test_cases.h    | 40 +++++++++++++++++++
+ .../windows/test/native_focus_test_main.cpp   |  1 +
+ 3 files changed, 45 insertions(+)
+
+diff --git a/flutter_inappwebview_windows/windows/test/flutter_inappwebview_windows_plugin_test.cpp b/flutter_inappwebview_windows/windows/test/flutter_inappwebview_windows_plugin_test.cpp
+index b77f8381d..d77d0105b 100644
+--- a/flutter_inappwebview_windows/windows/test/flutter_inappwebview_windows_plugin_test.cpp
++++ b/flutter_inappwebview_windows/windows/test/flutter_inappwebview_windows_plugin_test.cpp
+@@ -300,6 +300,10 @@ TEST(NativeFocus, FocusInsideHostOnly) {
+   native_focus_test::focusInsideHostOnly();
+ }
+ 
++TEST(NativeFocus, ReleaseFocusReturnsItToTheFlutterView) {
++  native_focus_test::releaseFocusReturnsItToTheFlutterView();
++}
++
+ TEST(ModuleProbeLauncher, KeepsDllLoadedUntilCallbackReturns) {
+   module_probe_launcher_test::dllLifetime();
+ }
+diff --git a/flutter_inappwebview_windows/windows/test/native_focus_test_cases.h b/flutter_inappwebview_windows/windows/test/native_focus_test_cases.h
+index 71e7a5468..3c06db499 100644
+--- a/flutter_inappwebview_windows/windows/test/native_focus_test_cases.h
++++ b/flutter_inappwebview_windows/windows/test/native_focus_test_cases.h
+@@ -55,4 +55,44 @@ inline void focusInsideHostOnly() {
+   DestroyWindow(top);
+ }
+ 
++// A host that is destroyed or whose renderer hangs while it holds the focus
++// must hand it back to the Flutter view: otherwise the wheel and the keys keep
++// going to a window that never answers or no longer exists (#6730).
++inline void releaseFocusReturnsItToTheFlutterView() {
++  const HWND top = CreateWindowExW(WS_EX_NOACTIVATE, L"STATIC", L"", WS_POPUP,
++    0, 0, 10, 10, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
++  const HWND flutterView = child(top);
++  const HWND host = child(flutterView);
++  const HWND input = child(host);
++  const HWND otherHost = child(flutterView);
++  const HWND otherInput = child(otherHost);
++  try {
++    require(top && flutterView && host && input && otherHost && otherInput,
++      "CreateWindowEx failed");
++
++    SetFocus(input);
++    require(releaseFocusFromHost(host), "focus on the input window is released");
++    require(GetFocus() == flutterView, "and goes to the Flutter view");
++
++    SetFocus(host);
++    require(releaseFocusFromHost(host), "focus on the host itself is released");
++    require(GetFocus() == flutterView, "and goes to the Flutter view");
++
++    SetFocus(otherInput);
++    require(!releaseFocusFromHost(host), "another instance's focus is kept");
++    require(GetFocus() == otherInput, "and stays where it was");
++
++    SetFocus(flutterView);
++    require(!releaseFocusFromHost(host), "focus already on the Flutter view");
++    require(GetFocus() == flutterView, "stays on the Flutter view");
++
++    require(!releaseFocusFromHost(nullptr), "no host");
++  }
++  catch (...) {
++    if (top) DestroyWindow(top);
++    throw;
++  }
++  DestroyWindow(top);
++}
++
+ }  // namespace flutter_inappwebview_plugin::test::native_focus_test
+diff --git a/flutter_inappwebview_windows/windows/test/native_focus_test_main.cpp b/flutter_inappwebview_windows/windows/test/native_focus_test_main.cpp
+index 17c87aa9a..c0d398ce7 100644
+--- a/flutter_inappwebview_windows/windows/test/native_focus_test_main.cpp
++++ b/flutter_inappwebview_windows/windows/test/native_focus_test_main.cpp
+@@ -7,6 +7,7 @@ int main() {
+   using namespace flutter_inappwebview_plugin::test::native_focus_test;
+   try {
+     focusInsideHostOnly();
++    releaseFocusReturnsItToTheFlutterView();
+   }
+   catch (const std::exception& error) {
+     std::cerr << "native focus tests failed: " << error.what() << '\n';
+-- 
+2.43.0
+
+From b25cbc782329add486c05e86689fb3692f911f59 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 10:45:39 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=AA=D7=99=D7=A7=D7=95=D7=9F:=20renderer?=
+ =?UTF-8?q?=20=D7=AA=D7=A7=D7=95=D7=A2=20=D7=90=D7=95=20WebView=20=D7=A9?=
+ =?UTF-8?q?=D7=A0=D7=94=D7=A8=D7=A1=20=D7=9E=D7=A9=D7=90=D7=99=D7=A8=D7=99?=
+ =?UTF-8?q?=D7=9D=20=D7=90=D7=AA=20=D7=94=D7=A4=D7=95=D7=A7=D7=95=D7=A1=20?=
+ =?UTF-8?q?=D7=A9=D7=9C=20Windows=20=D7=91=D7=97=D7=9C=D7=95=D7=9F=20?=
+ =?UTF-8?q?=D7=94=D7=AA=D7=95=D7=A1=D7=A3=20(Otzaria/otzaria#6730)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+releaseFocusFromHost (native_focus.h) מחזיר את הפוקוס לחלון של Flutter
+כשהוא נמצא בחלון ה-host של ה-WebView או בחלון שמתחתיו. הפונקציה נקראת
+בשלושה מקומות:
+- RENDER_PROCESS_UNRESPONSIVE: עד עכשיו רק עבר ל-Dart (159a80187),
+  והחלון של ה-renderer התקוע נשאר עם הפוקוס.
+- ~InAppWebView, לפני Close ו-DestroyWindow: חלון ממוקד שנהרס לא מחזיר
+  את הפוקוס להורה (ab869e970).
+- syncHostWindowVisibility: אותו תנאי שהיה כתוב שם בשורות (d69ed975b),
+  עכשיו דרך הפונקציה.
+---
+ .../windows/in_app_webview/in_app_webview.cpp       | 11 ++++++-----
+ .../windows/in_app_webview/native_focus.h           | 13 +++++++++++++
+ 2 files changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/flutter_inappwebview_windows/windows/in_app_webview/in_app_webview.cpp b/flutter_inappwebview_windows/windows/in_app_webview/in_app_webview.cpp
+index c25eafd3b..2fa72b389 100644
+--- a/flutter_inappwebview_windows/windows/in_app_webview/in_app_webview.cpp
++++ b/flutter_inappwebview_windows/windows/in_app_webview/in_app_webview.cpp
+@@ -1071,6 +1071,8 @@ namespace flutter_inappwebview_plugin
+               channelDelegate->onRenderProcessGone(std::move(detail));
+             }
+             else if (kind == COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE) {
++              // A hung page must not hold the input of the whole app.
++              releaseFocusFromHost(hostWindow());
+               channelDelegate->onRenderProcessUnresponsive(getUrl());
+             }
+             else if (kind == COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED) {
+@@ -3792,11 +3794,8 @@ namespace flutter_inappwebview_plugin
+                       hostWindowPlaced_ && surfaceSize_.cx > 0 &&
+                       surfaceSize_.cy > 0;
+     if (!show) {
+-      // A hidden window keeps the keyboard focus; hand it back to Flutter.
+-      const HWND focused = GetFocus();
+-      if (focused == hostWindow_ || IsChild(hostWindow_, focused)) {
+-        SetFocus(GetParent(hostWindow_));
+-      }
++      // A hidden window keeps the keyboard focus.
++      releaseFocusFromHost(hostWindow_);
+     }
+     ShowWindow(hostWindow_, show ? SW_SHOWNOACTIVATE : SW_HIDE);
+   }
+@@ -4998,6 +4997,8 @@ namespace flutter_inappwebview_plugin
+     if (webView) {
+       failedLog(webView->Stop());
+     }
++    // A destroyed window drops the focus instead of returning it.
++    releaseFocusFromHost(hostWindow());
+     HWND parentWindow = nullptr;
+     if (webViewCompositionController && webViewController) {
+       failedLog(webViewController->get_ParentWindow(&parentWindow));
+diff --git a/flutter_inappwebview_windows/windows/in_app_webview/native_focus.h b/flutter_inappwebview_windows/windows/in_app_webview/native_focus.h
+index 7cb575a0e..e7c15a0b6 100644
+--- a/flutter_inappwebview_windows/windows/in_app_webview/native_focus.h
++++ b/flutter_inappwebview_windows/windows/in_app_webview/native_focus.h
+@@ -19,6 +19,19 @@ namespace flutter_inappwebview_plugin
+   {
+     return host && focused && ::IsChild(host, focused);
+   }
++
++  // Hands the focus back to the Flutter view when |host| or a window under it
++  // holds it. A host that is hidden, destroyed or whose renderer hangs would
++  // otherwise keep the wheel and the keys away from the whole app.
++  inline bool releaseFocusFromHost(const HWND host)
++  {
++    const HWND focused = ::GetFocus();
++    if (!host || (focused != host && !focusIsInsideHost(host, focused))) {
++      return false;
++    }
++    ::SetFocus(::GetParent(host));
++    return true;
++  }
+ }
+ 
+ #endif // FLUTTER_INAPPWEBVIEW_PLUGIN_NATIVE_FOCUS_H_
+-- 
+2.43.0
+

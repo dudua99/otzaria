@@ -1,0 +1,11 @@
+READY
+התיקון נמצא בפורק Otzaria/flutter_inappwebview ולא באפליקציה. הוא ב-fork.patch: שני קומיטים על fece9ff3e, הקומיט שאליו האפליקציה מוצמדת. קומיט ראשון: בדיקה. קומיט שני: תיקון. לפי נתוני הדוח: renderer תקוע (UNRESPONSIVE, exit 259) של תוסף המודל התלת-ממדי בסשן הקודם.
+לא נדחף ענף לאף ריפו. את PR בפורק פותח המתאם, וגם את ההעלאה של ה-pin באפליקציה: ב-pubspec.yaml כל ה-overrides של flutter_inappwebview מוצמדים ל-fece9ff3e, ויש לעדכן אותם לקומיט שימוזג.
+כותרת PR: תיקון: renderer תקוע או WebView שנהרס משאירים את הפוקוס של Windows בחלון התוסף (Otzaria/otzaria#6730)
+הקומיטים המקומיים בפורק: 67e3be3c1 (בדיקה), b25cbc782 (תיקון). ה-SHA ישתנו אחרי git am.
+מה משתנה: releaseFocusFromHost ב-native_focus.h מחזירה ל-Flutter view את הפוקוס של Win32 שנמצא ב-host או בחלון מתחתיו. היא נקראת ב-RENDER_PROCESS_UNRESPONSIVE, ב-~InAppWebView לפני Close ו-DestroyWindow, וב-syncHostWindowVisibility, שם היא מחליפה את אותו תנאי. בסך הכול 19 שורות נוספו ו-5 הוסרו בקוד, ועוד 45 שורות בבדיקה.
+בדיקות: בדיקת Win32 אמיתית NativeFocus.ReleaseFocusReturnsItToTheFlutterView. על הבסיס היא לא מתקמפלת, כי הפונקציה חסרה. עם התיקון היא מתקמפלת נקי ב-mingw-w64 עם ‎-Wall -Wextra. ההרצה לא בוצעה כאן: אין Windows, ו-Wine קורס בקונטיינר. ה-ctest ב-CI של הפורק (Windows WebView checks, windows-latest) יריץ אותה ויקמפל את in_app_webview.cpp. אין שינוי Dart.
+קונפליקטים: אין PR פתוח בפורק. הענף y-ploni/webview-4124-core-integration מתנגש גם עם הבסיס.
+החלטה פתוחה: לפי ההנחיה של WebView2 אפשר גם לטעון מחדש או לשחרר אוטומטית renderer שלא מגיב. לא עשיתי את זה: תוסף שעסוק בחישוב ארוך, כמו טעינת מודל תלת-ממדי במחשב עמוס, היה מאבד את המצב שלו, והדוגמה של WebView2 שואלת את המשתמש לפני שהיא טוענת מחדש. אם רוצים התאוששות אוטומטית, זה שינוי Dart נפרד ב-plugin_tab_page.dart (onRenderProcessUnresponsive → _onWebViewGone), ועכשיו ~InAppWebView כבר מחזיר את הפוקוס במסלול הזה.
+בדיקה ב-Windows (חובה לפני מיזוג, ה-PC): לפתוח את התוסף בלשונית וללחוץ בתוכו. להקפיא את ה-renderer: ב-DevTools להריץ while(true){}, או Suspend ב-Resource Monitor. לחכות ל-UNRESPONSIVE בלוג, לעבור לספר ולגלול. לבדוק פעם עם "Scroll inactive windows" מופעל ופעם כבוי. לבדוק גם סגירה של לשונית תוסף ממוקדת בקיצור מקלדת, ואחריה גלגלת ומקשים. על הבסיס אמור לחזור הסימפטום, ועם התיקון הגלגלת עובדת.
+אין הגדרה חדשה. אין שינוי ויזואלי, ולכן אין צילומים.
