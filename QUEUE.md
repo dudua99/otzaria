@@ -18,6 +18,7 @@ DONE->6997b 6997 bug   (9.12 OWNER PRIORITY, NEW in 0.9.99, assigned dudua99 —
 DONE->7003s 7003 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/7003.md: Sefaria report dialog still says "בחר דיווח חופשי"; palmoni5 wording "יש לפרט בתיבה למטה")
 6989s qa   (9.12 — notes/6989s.md: real shots for the ready #6989 fix + check the load-time jump, then PR from the PC)
 2467p bug   (9.12 — notes/2467p.md: smart-search install progress freezes (assembly/verify phase silent); cleanup half already merged #6961)
+4490v check   (9.12 — notes/4490v.md: after #6666, which of the 3 remaining coverage items of #4490 are still missing; add only those tests)
 6237y bug   (9.12 — notes/6237y.md: author year "1164 (או: 1167)" not parsed → books sorted last in the death-year sort)
 DONE #7025 7004 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/7004.md: duplicate links in the PDF context menu; text-book fix #6619/#6697 — reuse it)
 DONE #7018 6978 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6978.md: MAINTAINER DECISION: swap the tab order in the notes link dialog (link tab first))
