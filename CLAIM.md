@@ -1,3 +1,2 @@
-claim qa-4394d2
-2026-12-09T08:53:14Z
-QA of feat/commentary-marker-tiers-4394 round 2 by cloud worker
+done: prbody/4394d2-qa 34c8b7e07256857ac8782253dac3550f02933a6b
+2026-12-09T09:20:48Z
