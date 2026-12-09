@@ -1,1 +1,1 @@
-claimed 2026-12-09T18:32:19Z — fix 6997b (concurrent smart+fuzzy search: measure, cancel/serialization)
+done: prbody/6997b-fix c0362d0486caff58c0c892c56d1eb81aef10de4f (2026-12-09T19:08:56Z)
