@@ -19,6 +19,21 @@
 
 Closes #6989
 
+## צילומים מהאפליקציה
+אלה צילומים מבנייה אמיתית של אוצריא ל-Linux, שרצה על Xvfb עם ספרייה v41. הממשק בעברית, והחלון 1280x800.
+הספר הוא ברכות במצב "מפרשים מתחת", עם המפרשים שמוגדרים לו כברירת מחדל (רש"י ותוספות). בכל צילום לוחצים על פסקה אחת.
+בכל תמונה הצד השמאלי הוא לפני השינוי (dev), והצד הימני הוא אחרי השינוי.
+
+פסקה באמצע המסך (שורה 43, 371 פיקסלים מראש החלון). לפני השינוי היא עולה ל-161 והכרטיס מתחתיה. אחרי השינוי היא נשארת ב-371, והכרטיס נפתח מתחתיה (411–570):
+
+![פסקה באמצע המסך — לפני ואחרי](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/6989-real/compare_mid.png)
+
+פסקה בחלק התחתון (שורה 46, 573 פיקסלים). לפני השינוי היא עולה ל-123. אחרי השינוי היא עולה רק ל-473, כמה שהכרטיס צריך כדי להיכנס למסך:
+
+![פסקה בחלק התחתון — לפני ואחרי](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/6989-real/compare_low.png)
+
+חלון מלא: [לפני הלחיצה](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/6989-real/start.png) · [אמצע, לפני](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/6989-real/before_opened.png) · [אמצע, אחרי](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/6989-real/after_opened.png) · [תחתון, לפני](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/6989-real/before_opened_low.png) · [תחתון, אחרי](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/6989-real/after_opened_low.png)
+
 ## בדיקות
 - שתי בדיקות חדשות ב-`end_of_book_commentary_scroll_test.dart`. שתיהן נכשלות על dev ועוברות עם התיקון:
   - "פסקה באמצע המסך נשארת במקומה": הפסקה ב-388 פיקסלים. על dev היא עולה ל-0, ועם התיקון היא נשארת ב-388.
@@ -27,5 +42,3 @@ Closes #6989
 - הבדיקות הקיימות של #4822, של סוף הספר ושל שינוי גובה התצוגה עוברות בלי שינוי.
 - `dart analyze` ו-`dart format` נקיים. `tool/ui_lint_cli.dart` לא מוסיף הפרות (86 לפני, 86 אחרי).
 <!-- SUITE -->
-
-<!-- REAL SHOTS NEEDED: מצב "מפרשים מתחת", ספר עם מפרשים (למשל בבלי), גובה חלון רגיל. לפני (dev) ואחרי (הענף): (1) לחיצה על פסקה באמצע המסך עם מפרש קצר — לפני: הפסקה בראש המסך; אחרי: הפסקה במקומה והכרטיס מתחתיה. (2) פסקה בחצי התחתון עם מפרש ארוך — אחרי: הפסקה עולה רק כמה שהכרטיס צריך. -->
