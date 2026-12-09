@@ -22,6 +22,7 @@ DONE #7028 4490v check   (9.12 — notes/4490v.md: after #6666, which of the 3 r
 DONE(#7026 updated) 6989b bug   (9.12 — notes/6989b.md: draft #7026 re-scrolls on the placeholder height → paragraph jumps up and back while commentaries load; fix + reshoot)
 DONE->7029r 7029 bug   (9.12 NEW, assigned dudua99 — notes/7029.md: Ctrl+W does not close the tab of a deleted personal book)
 WAIT-REPORTER(not reproduced twice; ask: own close-tab shortcut? plugin "צופה PDF+OCR" com.chadbedera.pdfviewer 6.3.0 installed+enabled — Ctrl+W in other PDF tabs? with it disabled?) 7029r bug   (9.12 — notes/7029r.md: REAL report data: personal PDF source "u", "הספר איננו קיים", Hebrew keyboard layout; reproduce + fix)
+7004rq refactor   (10.12 PRIORITY — independent QA on the 7004r branch: no behavior change, 11 quality/test findings to fix on the SAME branch before the PR; notes/7004rq.md)
 7003x bug   (10.12 PRIORITY — MAINTAINER REQUEST Y-PLONI on #7003: remove the free-text report option completely, all books; notes/7003x.md)
 6956v2 bug   (10.12 — Y-PLONI CLOSED our #7001 with 3 findings; v2 per his direction: router picks+raises the target, secondary only grants ASFW; Windows check is local — notes/6956v2.md)
 DONE(QA before PR) 7004r refactor   (10.12 — MAINTAINER REQUEST Y-PLONI on #7025: new PR unifying the text/PDF context menu, pure refactor, prove safe; notes/7004r.md)
