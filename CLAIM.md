@@ -1,1 +1,1 @@
-claimed 2026-12-09T20:07:51Z UTC by cloud worker: fix 6989b (load-time jump in #7026) per notes/6989b.md
+done: prbody/6989b-fix b87035f465ee919992e3ba8316e29cb2c10e9c84; branch head bd348e16c (2026-12-09T20:31:52Z)
