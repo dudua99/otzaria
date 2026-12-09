@@ -1,0 +1,328 @@
+From 918e8ffec222a90e2100d74d557ceeeacb0e6af3 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 11:02:26 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=AA=20=D7=90?=
+ =?UTF-8?q?=D7=99=D7=9E=D7=95=D7=AA:=20=D7=A4=D7=A1=D7=A7=D7=90=D7=95?=
+ =?UTF-8?q?=D7=AA=20=D7=97=D7=91=D7=A8=D7=95=D7=AA=D7=90=20=D7=91=D7=99?=
+ =?UTF-8?q?=D7=9F=20=D7=A9=D7=A0=D7=99=20=D7=A6=D7=99=D7=98=D7=95=D7=98?=
+ =?UTF-8?q?=D7=99=D7=9D=20=D7=A9=D7=9C=20=D7=90=D7=95=D7=AA=D7=94=20=D7=A9?=
+ =?UTF-8?q?=D7=95=D7=A8=D7=AA=20=D7=92=D7=9E=D7=A8=D7=90=20=D7=A0=D7=A9?=
+ =?UTF-8?q?=D7=90=D7=A8=D7=95=D7=AA=20=D7=91=D7=9C=D7=99=20=D7=A7=D7=99?=
+ =?UTF-8?q?=D7=A9=D7=95=D7=A8=20(Otzaria/otzaria#6604)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../otzariasqlite/HavroutaSandwichRunsTest.kt | 120 ++++++++++++++++++
+ 1 file changed, 120 insertions(+)
+ create mode 100644 generator/otzariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/HavroutaSandwichRunsTest.kt
+
+diff --git a/generator/otzariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/HavroutaSandwichRunsTest.kt b/generator/otzariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/HavroutaSandwichRunsTest.kt
+new file mode 100644
+index 0000000..83d1573
+--- /dev/null
++++ b/generator/otzariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/HavroutaSandwichRunsTest.kt
+@@ -0,0 +1,120 @@
++package io.github.kdroidfilter.seforimlibrary.otzariasqlite
++
++import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
++import co.touchlab.kermit.Logger
++import io.github.kdroidfilter.seforimlibrary.db.SeforimDb
++import java.sql.Connection
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++class HavroutaSandwichRunsTest {
++    private val logger = Logger.withTag("HavroutaSandwichRunsTest")
++
++    // Yevamot 95b in library v41/v42: lines 15631 and 15638 quote "יבמות, צה:, ד" and the six
++    // paragraphs of the introduction between them had no link (otzaria#6604).
++    @Test
++    fun paragraphsBetweenTwoQuotesOfOneLineGetThatLinkAsARange() = fixture(
++        listOf("ציטוט א", "הקדמה 1", "הקדמה 2", "ציטוט א שוב"),
++        links = listOf(0 to 10, 3 to 10),
++    ) { conn ->
++        assertEquals(2, extendHavroutaSandwichRuns(conn, logger))
++        assertEquals(listOf("1|1|102|2"), rows(conn, "SELECT linkId, side, endLineId, endLineIndex FROM link_range"))
++        assertEquals(listOf("101|1|1", "102|1|1"), rows(conn, "SELECT lineId, linkId, side FROM link_coverage ORDER BY lineId"))
++        // A second run changes nothing.
++        assertEquals(0, extendHavroutaSandwichRuns(conn, logger))
++        assertEquals(2L, count(conn, "link_coverage"))
++    }
++
++    @Test
++    fun neighboursOnDifferentLinesLeaveTheRunAlone() = fixture(
++        listOf("ציטוט א", "שנינו במשנתנו", "ציטוט ב"),
++        links = listOf(0 to 10, 2 to 11),
++    ) { conn -> assertNothingExtended(conn) }
++
++    @Test
++    fun runsAtTheEdgesOfTheBookAreLeftAlone() = fixture(
++        listOf("פתיחה", "ציטוט א", "סיום"),
++        links = listOf(1 to 10),
++    ) { conn -> assertNothingExtended(conn) }
++
++    @Test
++    fun aHeadingOrAMishnahLabelInsideTheRunLeavesItAlone() {
++        for (label in listOf("<h3>דף צה:</h3>", "<b>מתניתין:</b>", "מַתְנִי׳", "משנה:")) fixture(
++            listOf("ציטוט א", "הסבר", label, "ציטוט א שוב"),
++            links = listOf(0 to 10, 3 to 10),
++        ) { conn -> assertNothingExtended(conn, label) }
++    }
++
++    @Test
++    fun differentTargetSetsOrAnExistingRangeLeaveTheRunAlone() {
++        fixture(listOf("ציטוט", "הסבר", "ציטוט"), links = listOf(0 to 10, 0 to 11, 2 to 10)) { conn ->
++            assertNothingExtended(conn)
++        }
++        fixture(listOf("ציטוט", "הסבר", "ציטוט", "עוד"), links = listOf(0 to 10, 2 to 10)) { conn ->
++            conn.createStatement().use { it.execute("INSERT INTO link_range VALUES (1, 1, 101, 1)") }
++            assertEquals(0, extendHavroutaSandwichRuns(conn, logger))
++            assertEquals(0L, count(conn, "link_coverage"))
++        }
++    }
++
++    @Test
++    fun linkerCitationsDoNotCountAsAnExplanation() = fixture(
++        listOf("ציטוט א", "הסבר עם מראה מקום", "ציטוט א שוב"),
++        links = listOf(0 to 10, 2 to 10),
++    ) { conn ->
++        conn.createStatement().use { st ->
++            st.execute(
++                "INSERT INTO link(id, sourceBookId, targetBookId, sourceLineId, targetLineId, targetLineIndex, " +
++                    "targetBookOrderIndex, connectionTypeId) VALUES (50, 2, 1, 101, 11, 1, 0, 2)",
++            )
++        }
++        assertEquals(1, extendHavroutaSandwichRuns(conn, logger))
++    }
++
++    private fun assertNothingExtended(conn: Connection, message: String? = null) {
++        assertEquals(0, extendHavroutaSandwichRuns(conn, logger), message)
++        assertEquals(0L, count(conn, "link_range"), message)
++        assertEquals(0L, count(conn, "link_coverage"), message)
++    }
++
++    /** Book 1 = the tractate (lines 10, 11), book 2 = its Havrouta (lines 100+i). [links]: (Havrouta index, Talmud line). */
++    private fun fixture(commentary: List<String>, links: List<Pair<Int, Int>>, check: (Connection) -> Unit) {
++        JdbcSqliteDriver("jdbc:sqlite::memory:").use { driver ->
++            SeforimDb.Schema.create(driver)
++            val conn = driver.getConnection()
++            conn.createStatement().use { st ->
++                st.execute("INSERT INTO source(id, name) VALUES (1, 'Sefaria'), (2, 'ToratEmet')")
++                st.execute("INSERT INTO category(id, title) VALUES (1, 'תלמוד')")
++                st.execute("INSERT INTO book(id, categoryId, sourceId, title) VALUES (1, 1, 1, 'יבמות'), (2, 1, 2, 'חברותא על יבמות')")
++                st.execute("INSERT INTO connection_type(id, name) VALUES (1, 'COMMENTARY'), (2, 'LINKER')")
++                st.execute("INSERT INTO line(id, bookId, lineIndex, content) VALUES (10, 1, 0, 'שורה א'), (11, 1, 1, 'שורה ב')")
++            }
++            conn.prepareStatement("INSERT INTO line(id, bookId, lineIndex, content) VALUES (?, 2, ?, ?)").use { st ->
++                commentary.forEachIndexed { i, text ->
++                    st.setLong(1, 100L + i); st.setInt(2, i); st.setString(3, text); st.addBatch()
++                }
++                st.executeBatch()
++            }
++            conn.createStatement().use { st ->
++                links.forEachIndexed { n, (index, base) ->
++                    st.execute(
++                        "INSERT INTO link(id, sourceBookId, targetBookId, sourceLineId, targetLineId, targetLineIndex, " +
++                            "targetBookOrderIndex, connectionTypeId) VALUES (${n + 1}, 1, 2, $base, ${100 + index}, $index, 0, 1)",
++                    )
++                }
++            }
++            check(conn)
++        }
++    }
++
++    private fun rows(conn: Connection, sql: String): List<String> = conn.createStatement().use { st ->
++        st.executeQuery(sql).use { rs ->
++            val columns = rs.metaData.columnCount
++            buildList { while (rs.next()) add((1..columns).joinToString("|") { rs.getString(it) }) }
++        }
++    }
++
++    private fun count(conn: Connection, table: String): Long = conn.createStatement().use { st ->
++        st.executeQuery("SELECT COUNT(*) FROM $table").use { rs -> rs.next(); rs.getLong(1) }
++    }
++}
+-- 
+2.43.0
+
+From af11146079a57ad079cbebf10ebb4e4299fbc897 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 11:02:26 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=97=D7=91=D7=A8=D7=95=D7=AA=D7=90:=20?=
+ =?UTF-8?q?=D7=A4=D7=A1=D7=A7=D7=90=D7=95=D7=AA=20=D7=91=D7=99=D7=9F=20?=
+ =?UTF-8?q?=D7=A9=D7=A0=D7=99=20=D7=A6=D7=99=D7=98=D7=95=D7=98=D7=99=D7=9D?=
+ =?UTF-8?q?=20=D7=A9=D7=9C=20=D7=90=D7=95=D7=AA=D7=94=20=D7=A9=D7=95=D7=A8?=
+ =?UTF-8?q?=D7=AA=20=D7=92=D7=9E=D7=A8=D7=90=20=D7=9E=D7=A7=D7=91=D7=9C?=
+ =?UTF-8?q?=D7=95=D7=AA=20=D7=90=D7=AA=20=D7=94=D7=A7=D7=99=D7=A9=D7=95?=
+ =?UTF-8?q?=D7=A8=20=D7=A9=D7=9C=D7=94=20(Otzaria/otzaria#6604)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+המתאם של GenerateHavroutaLinks מקשר רק פסקאות שמצטטות את הגמרא בהדגשה.
+הפסקאות שבין שני ציטוטים של אותה שורה מסבירות אותה, אבל נשארו בלי קישור,
+ולכן תצוגת המפרשים בצד דילגה עליהן (יבמות צה:, שורות 15632–15637).
+
+extendHavroutaSandwichRuns רצה אחרי extendCuratedHavroutaContinuations,
+ובאותה דרך: הקישור של הפסקה שלפני הרצף מקבל link_range עד סוף הרצף, ולכל
+שורה ברצף נוספת שורת link_coverage. הכלל חל רק כשהשכנה שלפני הרצף והשכנה
+שאחריו מקושרות לאותה קבוצת שורות גמרא. ברצף בקצה הספר, ברצף שהשכנות שלו
+מקושרות לשורות שונות, ברצף שיש בו כותרת או תווית משנה, או כשלקישור כבר יש
+טווח, לא נוגעים.
+---
+ .../otzariasqlite/GenerateHavroutaLinks.kt    |   1 +
+ .../otzariasqlite/HavroutaSandwichRuns.kt     | 128 ++++++++++++++++++
+ 2 files changed, 129 insertions(+)
+ create mode 100644 generator/otzariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/HavroutaSandwichRuns.kt
+
+diff --git a/generator/otzariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/GenerateHavroutaLinks.kt b/generator/otzariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/GenerateHavroutaLinks.kt
+index 37aa3ad..6a5c2f4 100644
+--- a/generator/otzariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/GenerateHavroutaLinks.kt
++++ b/generator/otzariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/GenerateHavroutaLinks.kt
+@@ -80,6 +80,7 @@ fun main(args: Array<String>) = runBlocking {
+         // appendOtzaria/processLinks would see no Havrouta anchors on a clean build.
+         DriverManager.getConnection(jdbcUrl).use { conn ->
+             extendCuratedHavroutaContinuations(conn, logger)
++            extendHavroutaSandwichRuns(conn, logger)
+         }
+ 
+         // After both steps, so flags include Hearot FOOTNOTES links.
+diff --git a/generator/otzariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/HavroutaSandwichRuns.kt b/generator/otzariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/HavroutaSandwichRuns.kt
+new file mode 100644
+index 0000000..c1bf612
+--- /dev/null
++++ b/generator/otzariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/otzariasqlite/HavroutaSandwichRuns.kt
+@@ -0,0 +1,128 @@
++package io.github.kdroidfilter.seforimlibrary.otzariasqlite
++
++import co.touchlab.kermit.Logger
++import org.jsoup.Jsoup
++import java.sql.Connection
++
++private data class HavroutaLine(val id: Long, val index: Int, val skip: Boolean)
++
++/**
++ * Extends a Havrouta explanation over the unlinked paragraphs that sit between two paragraphs
++ * linked to the same Talmud line (otzaria#6604).
++ *
++ * The bold-text matcher links only paragraphs that quote the Talmud. The paragraphs between two
++ * quotes of one Talmud line explain that line, but had no link, so the side commentary pane
++ * skipped them. Only such a "sandwich" is extended: the link of the paragraph before the run gets
++ * a range over the run, as [extendCuratedHavroutaContinuations] does for Bekhorot 52b:5.
++ *
++ * Left alone: runs at the start or end of a book, runs whose neighbours link to different Talmud
++ * lines (the run may open the next passage), runs containing a heading or a Mishnah label (a new
++ * Mishnah starts there; the following quote is sometimes anchored to the previous line), and links
++ * that already carry a range. Runs after the Havrouta links and the curated continuations exist.
++ * Requires the working database shape, before splitLineContent.
++ */
++internal fun extendHavroutaSandwichRuns(conn: Connection, logger: Logger): Int {
++    val books = conn.prepareStatement("SELECT id FROM book WHERE title LIKE 'חברותא על %' ORDER BY id").use { st ->
++        st.executeQuery().use { rs -> buildList { while (rs.next()) add(rs.getLong(1)) } }
++    }
++    check(conn.autoCommit) { "Havrouta sandwich runs require an unowned JDBC connection" }
++    conn.autoCommit = false
++    try {
++        var extended = 0
++        for (bookId in books) extended += extendBook(conn, bookId)
++        conn.commit()
++        if (extended > 0) logger.i { "Extended Havrouta explanations over $extended paragraphs between quotes of one line" }
++        return extended
++    } catch (failure: Throwable) {
++        runCatching { conn.rollback() }.exceptionOrNull()?.let(failure::addSuppressed)
++        throw failure
++    } finally {
++        conn.autoCommit = true
++    }
++}
++
++private fun extendBook(conn: Connection, bookId: Long): Int {
++    val lines = conn.prepareStatement("SELECT id, lineIndex, content FROM line WHERE bookId = ? ORDER BY lineIndex").use { st ->
++        st.setLong(1, bookId)
++        st.executeQuery().use { rs ->
++            buildList {
++                while (rs.next()) {
++                    val content = rs.getString(3).orEmpty()
++                    add(HavroutaLine(rs.getLong(1), rs.getInt(2), SANDWICH_HEADING.containsMatchIn(content) || isMishnahLabel(content)))
++                }
++            }
++        }
++    }
++    // commentary line -> (link id, Talmud line id) of its COMMENTARY links.
++    val links = HashMap<Long, MutableList<Pair<Long, Long>>>()
++    conn.prepareStatement(
++        """
++        SELECT l.targetLineId, l.id, l.sourceLineId FROM link l JOIN connection_type ct ON ct.id = l.connectionTypeId
++        WHERE l.targetBookId = ? AND ct.name = 'COMMENTARY'
++        """.trimIndent(),
++    ).use { st ->
++        st.setLong(1, bookId)
++        st.executeQuery().use { rs -> while (rs.next()) links.getOrPut(rs.getLong(1)) { mutableListOf() } += rs.getLong(2) to rs.getLong(3) }
++    }
++    val covered = conn.prepareStatement(
++        """
++        SELECT c.lineId FROM link_coverage c JOIN line ln ON ln.id = c.lineId
++        JOIN link l ON l.id = c.linkId JOIN connection_type ct ON ct.id = l.connectionTypeId
++        WHERE ln.bookId = ? AND ct.name != 'LINKER'
++        """.trimIndent(),
++    ).use { st ->
++        st.setLong(1, bookId)
++        st.executeQuery().use { rs -> buildSet { while (rs.next()) add(rs.getLong(1)) } }
++    }
++    val ranged = conn.prepareStatement(
++        "SELECT r.linkId FROM link_range r JOIN link l ON l.id = r.linkId WHERE l.targetBookId = ? AND r.side = 1",
++    ).use { st ->
++        st.setLong(1, bookId)
++        st.executeQuery().use { rs -> buildSet { while (rs.next()) add(rs.getLong(1)) } }
++    }
++    fun linked(line: HavroutaLine) = line.id in links || line.id in covered
++
++    val insertRange = conn.prepareStatement("INSERT INTO link_range(linkId, side, endLineId, endLineIndex) VALUES (?, 1, ?, ?)")
++    val insertCoverage = conn.prepareStatement("INSERT INTO link_coverage(lineId, linkId, side) VALUES (?, ?, 1)")
++    var extended = 0
++    insertRange.use { _ ->
++        insertCoverage.use { _ ->
++            var i = 0
++            while (i < lines.size) {
++                if (linked(lines[i])) { i++; continue }
++                var j = i
++                while (j < lines.size && !linked(lines[j])) j++
++                val before = lines.getOrNull(i - 1)?.let { links[it.id] }
++                val after = lines.getOrNull(j)?.let { links[it.id] }
++                val run = lines.subList(i, j)
++                val sameLine = before != null && after != null &&
++                    before.map { it.second }.toSet() == after.map { it.second }.toSet()
++                if (sameLine && run.none { it.skip } && before!!.none { it.first in ranged }) {
++                    for ((linkId, _) in before) {
++                        insertRange.setLong(1, linkId)
++                        insertRange.setLong(2, run.last().id)
++                        insertRange.setInt(3, run.last().index)
++                        insertRange.addBatch()
++                        for (line in run) {
++                            insertCoverage.setLong(1, line.id)
++                            insertCoverage.setLong(2, linkId)
++                            insertCoverage.addBatch()
++                        }
++                    }
++                    extended += run.size
++                }
++                i = j
++            }
++            insertRange.executeBatch()
++            insertCoverage.executeBatch()
++        }
++    }
++    return extended
++}
++
++private fun isMishnahLabel(content: String): Boolean =
++    MISHNAH_LABEL.containsMatchIn(Jsoup.parseBodyFragment(content).text().replace(NIQQUD, ""))
++
++private val SANDWICH_HEADING = Regex("<h[1-6](?:\\s|>)", RegexOption.IGNORE_CASE)
++private val MISHNAH_LABEL = Regex("^\\s*(?:מתני|משנה\\s*:)")
++private val NIQQUD = Regex("[\\u0591-\\u05C7]")
+-- 
+2.43.0
+
