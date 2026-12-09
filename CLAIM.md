@@ -1,2 +1,1 @@
-claimed 2026-12-09T18:29:36Z
-fix-7004: per notes/7004.md
+done: prbody/7004-fix c67dd53d15e3930057c9a4df86284b40c4293e36 (branch fix/pdf-duplicate-link-menu-7004 @ 1f5be0e5a, shots qa-shots/7004-real)
