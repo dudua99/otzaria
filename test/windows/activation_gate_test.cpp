@@ -84,19 +84,14 @@ void TestFocusPolicy() {
   Check(!veto(kNone, kMain), "clearing focus");
 }
 
-// #6956 (גרסה 2, אחרי סגירת #7001): מופע שני שקיבל קישור לא מעלה שום חלון.
+// מופע שני שקיבל קישור לא מעלה שום חלון; את היעד מעלה המנתב אחרי הניתוב.
 void TestSecondaryInstanceHandoff() {
   using otzaria::SecondaryInstanceWindowAction;
   using otzaria::SecondaryWindowAction;
-  // ממצא 1: העלאה במופע השני קדמה לניתוב, ולכן גם "חלון חדש" או קישור
-  // שהמנתב דוחה העלו חלון קיים.
   Check(SecondaryInstanceWindowAction(true) == SecondaryWindowAction::kNone,
         "a queued link raises nothing before the router parses it");
-  // ממצא 2: היעד שהמופע השני ניחש (סדר Z) שונה מזה שהמנתב בוחר
-  // (LastActiveWindow). בלי העלאה כאן, החלון היחיד שעולה הוא יעד המנתב.
   Check(SecondaryInstanceWindowAction(true) != SecondaryWindowAction::kShowMainAsync,
         "the router's target is the only window raised for a link");
-  // ממצא 3: הצגה סינכרונית מול חלון תקוע עיכבה את יציאת המופע השני.
   Check(SecondaryInstanceWindowAction(false) ==
             SecondaryWindowAction::kShowMainAsync,
         "a plain second launch shows the main window asynchronously");

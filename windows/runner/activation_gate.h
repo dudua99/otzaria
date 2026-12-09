@@ -36,10 +36,8 @@ bool ShouldVetoViewFocus(Window target, Window active, ClassOf class_of,
          IsOtzariaTopLevel(class_of(active)) && can_keep_focus(active);
 }
 
-// מופע שני (קישור מוורד וכו', #6956) רק מעביר את ההרשאה לחזית ואת הקישור, ויוצא.
-// את יעד הקישור בוחר ומעלה המנתב במופע הקיים, אחרי שקיבל אותו; העלאה כאן
-// הייתה קודמת לניתוב ועלולה להעלות חלון אחר. בלי קישור בתור (הפעלה רגילה)
-// מציגים את הראשי, באסינכרוניות: חלון תקוע לא יעכב את היציאה.
+// מופע שני עם קישור לא מעלה חלון: המנתב במופע הקיים בוחר את היעד ומעלה אותו.
+// בלי קישור מציגים את הראשי באסינכרוניות, כדי שחלון תקוע לא יעכב את היציאה.
 enum class SecondaryWindowAction { kNone, kShowMainAsync };
 
 inline SecondaryWindowAction SecondaryInstanceWindowAction(bool queued_uri) {
