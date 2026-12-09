@@ -1,0 +1,8 @@
+NOT READY
+NEEDS REPORT: בדוח 7421d300 לבדוק: (1) הגדרות הקיצורים של המשתמש — האם 'key-shortcut-close-tab' שונה מ-ctrl+w, והאם קיצור של תוסף (ShortcutValidator.pluginShortcuts) או קיצור אחר מוגדר ל-ctrl+w. בכרטיסיית PDF קיצורי תוספים נבדקים לפני "סגור כרטיסייה" (keyboard_shortcuts.dart ‏322–343); (2) באיזה מסך הייתה הלחיצה: בדוח המסך הוא settings, ושם Ctrl+W לא סוגר בכוונה (isReadingScreen); (3) האם היה דיאלוג/route פתוח, או חלון משני (רק החלון הפעיל מטפל, ‏_isActiveWindow); (4) רשימת התוספים המותקנים.
+מה נוסה, וכולם סגרו את הכרטיסייה (Linux build אמיתי על Xvfb, ספרייה v41, upstream/dev ea86a4da06):
+- נתוני הדוח: PDF אישי עם source "u" שמוצג כ"הספר איננו קיים". זה בדיוק תרחיש ד' של הריצה הקודמת: PDF מתיקיית "הספרים שלי" גם הוא source u (נרשם ב-log: BookSource(u)), ופתיחה מחדש אחרי המחיקה מציגה "הספר איננו קיים" מ-PdfBookBloc (pdf_book_bloc.dart:224). את המסך הזה מציגה כל דרך מחיקה, כי הבדיקה היא File(book.path).exists().
+- פריסה עברית (Windows): הזרקתי KeyDown ‏ctrl ואז KeyDown עם logical "'" (quote) ו-physical keyW (platform windows). חמישה מקרים: טקסט אישי שנמחק כשהוא פתוח, טקסט שנפתח מחדש, PDF שנמחק כשהוא פתוח, PDF שנפתח מחדש ("הספר איננו קיים", הפוקוס על global_keyboard_shortcuts), וספר רגיל. בכולם הכרטיסייה נסגרה.
+- פריסה לטינית עם הקשה אמיתית ב-X (xdotool ctrl+w), אותם חמישה מקרים — נסגרו (prbody/7029-fix).
+- ShortcutHelper משווה אות לפי physicalKey (shortcut_helper.dart ‏_matchesMainKey), ולכן "'" לא משנה. במסך השגיאה של ה-PDF לא נמצא handler שבולע Ctrl+'.
+לא נבדק: Windows עצמו, ו-21 כרטיסיות עם כרטיסייה משולבת כמו אצל המדווח. לפי כלל "אין ניחושים" לא שיניתי קוד, ואין ענף תיקון.
