@@ -1,3 +1,2 @@
-claim fix-7057
-2026-12-10 14:48:59 UTC
-fix per FIX.md + notes/7057.md
+done: prbody/7057-fix 9159be7508c4f91f93903d827e42ed7d4751f1b9 (NOT READY, NEEDS REPORT)
+2026-12-10 14:53:00 UTC
