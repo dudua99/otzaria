@@ -1,1 +1,1 @@
-claimed 2026-12-09T22:50:56Z UTC — fix 7035 (links-panel search next/prev)
+done: prbody/7035-fix 525b0dcd3ae472f19f07d00ec821a9289456a64c (2026-12-10T00:02:28Z UTC)
