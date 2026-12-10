@@ -1,0 +1,1 @@
+<!-- NOT READY — no PR. See VERDICT.md: copy buttons in search results already show the app's standard "הטקסט הועתק ללוח" snack on upstream/dev; a check-mark on the button is a new design for Nathaniel-260. Refs #7068 -->
