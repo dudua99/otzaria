@@ -1,3 +1,2 @@
-claim fix-7069
-2026-12-10T16:02:09Z
-worker: fix 7069
+done: prbody/7069-fix c1ffe717c3c1ee5da648ea4ec229c8a01744008e (code a39c580a1acebf388154270f7f0fc1cd1cf240e1)
+2026-12-10T16:19:22Z
