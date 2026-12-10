@@ -1,11 +1,12 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+6996v4q bug   (10.12 PRIORITY — independent QA on 6996v4: 2 MEDIUM test gaps + tour tooltip, desktop-only, alignment; SAME branch before the PR; notes/6996v4q.md)
 7051 bug   (10.12 NEW in 0.9.99 — notes/7051.md: typo-report keyboard shortcut opens the report on ANOTHER tab's text; check our 7003 PRs for regression)
 7057 bug   (10.12 NEW in 0.9.99 — notes/7057.md: 0.9.98.3 startup blocked 282 s in the "sqlite" phase after an interrupted update (quick_check failed); is it still on dev?)
 7050 bug   (10.12 NEW in 0.9.99 — notes/7050.md: library books appear then "jump" again ~1 s later on every start (dev build 9.12); bisect vs 0.9.98.3)
 6996v3 feature   (10.12 — 6996 item 3 (Y-PLONI, assigned dudua99): commentary-pane toolbar in the same row as the text controls; DRAFT PR + real shots; notes/6996v3.md)
-6996v4 feature   (10.12 — 6996 item 4 (Y-PLONI, assigned dudua99): menu button that hides/shows the desktop nav rail (session only, no setting); DRAFT PR + real shots; notes/6996v4.md)
+DONE->6996v4q 6996v4 feature   (10.12 — 6996 item 4 (Y-PLONI, assigned dudua99): menu button that hides/shows the desktop nav rail (session only, no setting); DRAFT PR + real shots; notes/6996v4.md)
 DONE #7047 6986v2q bug   (10.12 — independent QA on 6986v2: old setting not applied while the catalog loads (one-time migration), old-format writer left, save keeps old key; SAME branch before the PR; notes/6986v2q.md)
 DONE->6986v2q 6986v2 bug   (10.12 — Y-PLONI CLOSED our #7030: אחרונים still shared (הלכה/קבלה) + 462 old name keys lost on upgrade; v2 per his direction: full canonical path incl. filtered parents, unambiguous migration, reset both keys — notes/6986v2.md)
 WAIT-OWNER(READY DRAFT @ 1a532ce39; needs REAL Windows shots (WebView2 only) — same Windows-build decision as 6956v2) 6965fq bug   (10.12 — independent QA on 6965f: iframe "back" on Windows, dead "back" with no history, theme, snack rate-limit, escape test; SAME branch, still DRAFT; notes/6965fq.md)
