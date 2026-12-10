@@ -1,9 +1,10 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7057r bug   (10.12 PRIORITY — notes/7057r.md: report answers for 7057 + FAT32 4 GiB lead (DB = 2^32−16384 on E:); fix the deferred-verification race (locked ≠ corrupt) now)
 6996v4q bug   (10.12 PRIORITY — independent QA on 6996v4: 2 MEDIUM test gaps + tour tooltip, desktop-only, alignment; SAME branch before the PR; notes/6996v4q.md)
 7051 bug   (10.12 NEW in 0.9.99 — notes/7051.md: typo-report keyboard shortcut opens the report on ANOTHER tab's text; check our 7003 PRs for regression)
-7057 bug   (10.12 NEW in 0.9.99 — notes/7057.md: 0.9.98.3 startup blocked 282 s in the "sqlite" phase after an interrupted update (quick_check failed); is it still on dev?)
+DONE->7057r 7057 bug   (10.12 NEW in 0.9.99 — notes/7057.md: 0.9.98.3 startup blocked 282 s in the "sqlite" phase after an interrupted update (quick_check failed); is it still on dev?)
 7050 bug   (10.12 NEW in 0.9.99 — notes/7050.md: library books appear then "jump" again ~1 s later on every start (dev build 9.12); bisect vs 0.9.98.3)
 6996v3 feature   (10.12 — 6996 item 3 (Y-PLONI, assigned dudua99): commentary-pane toolbar in the same row as the text controls; DRAFT PR + real shots; notes/6996v3.md)
 DONE->6996v4q 6996v4 feature   (10.12 — 6996 item 4 (Y-PLONI, assigned dudua99): menu button that hides/shows the desktop nav rail (session only, no setting); DRAFT PR + real shots; notes/6996v4.md)
