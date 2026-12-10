@@ -1,0 +1,38 @@
+## r5
+[PROBE 0ms] ---- run start
+[PROBE 2312ms] App up; root=/root/.local/share/otzaria
+[PROBE 2321ms] attached at start: otzarya-unofficial-books status=ok mode=link placement=mergeIntoLibrary fp=253952/1796916134097/1 usp=true rfp=true books=2 imm=false
+[PROBE 2321ms] LibraryState isLoading=true library#338745733 top=18 emissions=1
+[PROBE 3474ms] LibraryState isLoading=false library#388302399 top=19 emissions=2
+[PROBE 4347ms] attached changes {otzarya-unofficial-books}
+[PROBE 4576ms] LibraryState isLoading=true library#388302399 top=19 emissions=2
+[PROBE 6589ms] LibraryState isLoading=false library#873633690 top=19 emissions=3
+[PROBE 17400ms] attached at end: otzarya-unofficial-books status=ok mode=link placement=mergeIntoLibrary fp=421888/1796916407704/1 usp=true rfp=true books=3383 imm=false
+[PROBE 17400ms] total library emissions=3
+## r6
+[PROBE 0ms] ---- run start
+[PROBE 2130ms] App up; root=/root/.local/share/otzaria
+[PROBE 2138ms] attached at start: otzarya-unofficial-books status=ok mode=link placement=mergeIntoLibrary fp=421888/1796916407704/1 usp=true rfp=true books=3383 imm=false
+[PROBE 2139ms] LibraryState isLoading=true library#568221657 top=18 emissions=1
+[PROBE 3296ms] LibraryState isLoading=false library#876057249 top=19 emissions=2
+[PROBE 17206ms] attached at end: otzarya-unofficial-books status=ok mode=link placement=mergeIntoLibrary fp=421888/1796916407704/1 usp=true rfp=true books=3383 imm=false
+[PROBE 17208ms] total library emissions=2
+## r8
+[PROBE 0ms] ---- run start
+[PROBE 2338ms] App up; root=/root/.local/share/otzaria
+[PROBE 2346ms] attached at start: otzarya-unofficial-books status=ok mode=link placement=mergeIntoLibrary fp=421888/1796916407704/1 usp=true rfp=true books=3383 imm=false
+[PROBE 2347ms] LibraryState isLoading=true library#31445115 top=18 emissions=1
+[PROBE 3487ms] LibraryState isLoading=false library#99426546 top=19 emissions=2
+[PROBE 4194ms] attached changes {otzarya-unofficial-books}
+[PROBE 4566ms] LibraryState isLoading=true library#99426546 top=19 emissions=2
+[PROBE 6383ms] LibraryState isLoading=false library#84241301 top=19 emissions=3
+[PROBE 17409ms] attached at end: otzarya-unofficial-books status=ok mode=link placement=mergeIntoLibrary fp=421888/1796916689163/1 usp=true rfp=true books=3383 imm=true
+[PROBE 17410ms] total library emissions=3
+## r9
+[PROBE 0ms] ---- run start
+[PROBE 2237ms] App up; root=/root/.local/share/otzaria
+[PROBE 2255ms] attached at start: otzarya-unofficial-books status=ok mode=link placement=mergeIntoLibrary fp=421888/1796916689163/1 usp=true rfp=true books=3383 imm=true
+[PROBE 2256ms] LibraryState isLoading=true library#910861402 top=18 emissions=1
+[PROBE 3501ms] LibraryState isLoading=false library#647479081 top=19 emissions=2
+[PROBE 17290ms] attached at end: otzarya-unofficial-books status=ok mode=link placement=mergeIntoLibrary fp=421888/1796916689163/1 usp=true rfp=true books=3383 imm=true
+[PROBE 17292ms] total library emissions=2
