@@ -886,6 +886,11 @@ class _PluginTabPageState extends State<PluginTabPage> with PluginWebViewHost {
             onDeepLink: (uri, action) async {
               if (currentAttempt()) await _dispatchPluginDeepLink(uri, action);
             },
+            onBlockedWebsite: (uri) {
+              if (currentAttempt()) {
+                UiSnack.show(PluginMessages.websiteBlocked(uri.host));
+              }
+            },
           ),
       shouldInterceptRequest: (controller, request) =>
           interceptPluginRequest(request),

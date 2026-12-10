@@ -38,6 +38,11 @@ abstract class PluginMessages {
       ? 'התוסף "$name" הפסיק לפעול ונטען מחדש. שינויים שלא נשמרו בו אבדו.'
       : 'התוסף "$name" הפסיק לפעול ונטען מחדש.';
 
+  // ===== ניווט חסום של דף התוסף =====
+  static String websiteBlocked(String host) =>
+      'דף התוסף לא יכול לעבור לאתר $host.';
+  static const String back = 'חזרה';
+
   // ===== התקנה והסרה =====
   static const String pluginInstalledSuccess = 'התוסף הותקן בהצלחה';
   static String safeModeChoiceSaved({required bool enabled}) => enabled

@@ -12,6 +12,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
 import 'package:otzaria/core/connectivity_status_service.dart';
+import 'package:otzaria/core/messages/plugin_messages.dart';
 import 'package:otzaria/core/diagnostics/developer_diagnostics.dart';
 import 'package:otzaria/find_ref/repository/find_ref_factory.dart';
 import 'package:otzaria/find_ref/repository/find_ref_repository.dart';
@@ -107,6 +108,22 @@ Future<void> loadPluginDevServer(
 
 WebResourceResponse _forbidden() =>
     WebResourceResponse(statusCode: 403, reasonPhrase: 'Forbidden');
+
+/// 403 עם הודעה: על 403 ריק WebView2 מציג במסמך הראשי את דף השגיאה של Edge.
+WebResourceResponse pluginBlockedWebsiteResponse(Uri uri) =>
+    WebResourceResponse(
+      statusCode: 403,
+      reasonPhrase: 'Forbidden',
+      contentType: 'text/html',
+      contentEncoding: 'utf-8',
+      data: utf8.encode(
+        '<!doctype html><html dir="rtl" lang="he"><meta charset="utf-8">'
+        '<meta name="color-scheme" content="light dark">'
+        '<body style="font-family:sans-serif;margin:2em">'
+        '<p>${htmlEscape.convert(PluginMessages.websiteBlocked(uri.host))}</p>'
+        '<p><a href="javascript:history.back()">${PluginMessages.back}</a></p>',
+      ),
+    );
 
 /// החיווט המשותף ללשונית התוסף ולמופע הרקע: ה-bridge, שערי הניווט והבקשות
 /// וקריאות ה-WebView הזהות. ההבדלים בין המופעים נשארים אצל כל אחד מהם.
@@ -789,6 +806,7 @@ mixin PluginWebViewHost<T extends StatefulWidget> on State<T> {
   Future<NavigationActionPolicy> pluginNavigationPolicy(
     NavigationAction navigationAction, {
     Future<void> Function(Uri, NavigationAction)? onDeepLink,
+    void Function(Uri)? onBlockedWebsite,
   }) async {
     try {
       final uri = navigationAction.request.url;
@@ -820,9 +838,11 @@ mixin PluginWebViewHost<T extends StatefulWidget> on State<T> {
         _logFileServerDenial(uri);
         return NavigationActionPolicy.CANCEL;
       }
-      if ((uri.scheme == 'http' || uri.scheme == 'https') &&
-          await _isNetworkUriAllowed(uri)) {
-        return NavigationActionPolicy.ALLOW;
+      if (uri.scheme == 'http' || uri.scheme == 'https') {
+        if (await _isNetworkUriAllowed(uri)) {
+          return NavigationActionPolicy.ALLOW;
+        }
+        if (navigationAction.isForMainFrame) onBlockedWebsite?.call(uri);
       }
       return NavigationActionPolicy.CANCEL;
     } catch (e) {
@@ -882,7 +902,11 @@ mixin PluginWebViewHost<T extends StatefulWidget> on State<T> {
         return _forbidden();
       }
       if (uri.scheme == 'http' || uri.scheme == 'https') {
-        return await _isNetworkUriAllowed(uri) ? null : _forbidden();
+        if (await _isNetworkUriAllowed(uri)) return null;
+        // ב-Windows isForMainFrame תמיד true, גם לבקשות משנה.
+        return request.isForMainFrame == false
+            ? _forbidden()
+            : pluginBlockedWebsiteResponse(uri);
       }
       return null;
     } catch (e) {
