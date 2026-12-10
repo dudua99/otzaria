@@ -9,6 +9,8 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
+import 'package:otzaria/core/messages/plugin_messages.dart';
+import 'package:otzaria/core/ui_snack.dart';
 import 'package:otzaria/core/windowing/app_window_controller.dart';
 import 'package:otzaria/core/windowing/app_window_keys.dart';
 import 'package:otzaria/core/windowing/app_window_scope.dart';
@@ -360,6 +362,7 @@ Widget _host(
   InstalledPlugin plugin,
   _SettingsBloc settings, {
   List<InstalledPlugin>? pages,
+  bool snacks = false,
 }) => MultiProvider(
   providers: [
     Provider<PluginSystemBloc>.value(value: _MockPluginSystemBloc()),
@@ -374,6 +377,7 @@ Widget _host(
     BlocProvider<SettingsBloc>.value(value: settings),
   ],
   child: MaterialApp(
+    navigatorKey: snacks ? navigatorKey : null,
     home: Scaffold(
       body: Stack(
         children: [
@@ -395,6 +399,7 @@ Future<void> _run(
   Future<void> Function(_FakePlatform platform) body, {
   InstalledPlugin? plugin,
   bool crashGuard = false,
+  bool snacks = false,
   Widget Function(Widget)? wrap,
 }) async {
   final previousPlatform = InAppWebViewPlatform.instance ?? _FakePlatform();
@@ -417,7 +422,7 @@ Future<void> _run(
         PluginCrashGuard.setInitialBlockedForTesting({});
       }
       try {
-        final app = _host(plugin ?? _plugin(), settings);
+        final app = _host(plugin ?? _plugin(), settings, snacks: snacks);
         await tester.pumpWidget(wrap?.call(app) ?? app);
         await tester.pump();
         await tester.runAsync(() async {});
@@ -791,6 +796,57 @@ void main() {
       );
     });
   }
+
+  testWidgets('ניווט לאתר חסום: הודעה אחת, ולא מניסיון WebView קודם', (
+    tester,
+  ) async {
+    addTearDown(UiSnack.hide);
+    final io = _EntryFileSpy('/install/')
+      ..entrypointResults.addAll([Future.value(true), Future.value(true)]);
+    await _run(
+      tester,
+      io,
+      (platform) async {
+        final oldView = platform.mountedViews.single;
+        final controller = InAppWebViewController.fromPlatform(
+          platform: platform.controller,
+        );
+        final click = NavigationAction(
+          request: URLRequest(
+            url: WebUri('https://github.com/Otzaria/otzaria'),
+          ),
+          isForMainFrame: true,
+          navigationType: NavigationType.LINK_ACTIVATED,
+        );
+        final message = find.text(PluginMessages.websiteBlocked('github.com'));
+        Future<void> clickIn(_FakeWebView view) async {
+          expect(
+            await view.params.shouldOverrideUrlLoading!(controller, click),
+            NavigationActionPolicy.CANCEL,
+          );
+          await tester.pump();
+        }
+
+        await _reload();
+        await tester.pump();
+        expect(oldView.disposals, 1);
+        await clickIn(oldView);
+        expect(message, findsNothing);
+
+        final view = platform.mountedViews.last;
+        await clickIn(view);
+        expect(message, findsOneWidget);
+
+        // דף שמנווט שוב ושוב לא מציג את ההודעה מחדש.
+        UiSnack.hide();
+        await tester.pump();
+        await clickIn(view);
+        expect(message, findsNothing);
+      },
+      plugin: _developmentPlugin(),
+      snacks: true,
+    );
+  });
 
   testWidgets('קובץ כניסה קיים מציג WebView לאחר הבדיקה', (tester) async {
     final exists = Completer<bool>();

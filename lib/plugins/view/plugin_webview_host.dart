@@ -110,20 +110,44 @@ WebResourceResponse _forbidden() =>
     WebResourceResponse(statusCode: 403, reasonPhrase: 'Forbidden');
 
 /// 403 עם הודעה: על 403 ריק WebView2 מציג במסמך הראשי את דף השגיאה של Edge.
-WebResourceResponse pluginBlockedWebsiteResponse(Uri uri) =>
-    WebResourceResponse(
-      statusCode: 403,
-      reasonPhrase: 'Forbidden',
-      contentType: 'text/html',
-      contentEncoding: 'utf-8',
-      data: utf8.encode(
-        '<!doctype html><html dir="rtl" lang="he"><meta charset="utf-8">'
-        '<meta name="color-scheme" content="light dark">'
-        '<body style="font-family:sans-serif;margin:2em">'
-        '<p>${htmlEscape.convert(PluginMessages.websiteBlocked(uri.host))}</p>'
-        '<p><a href="javascript:history.back()">${PluginMessages.back}</a></p>',
-      ),
-    );
+/// בתוך iframe אין "חזרה" (history.back שם פועל על ההיסטוריה של הדף הראשי);
+/// אם "חזרה" לא עזב את הדף (אין היסטוריה), נטען [fallback].
+WebResourceResponse pluginBlockedWebsiteResponse(
+  Uri uri, {
+  Uri? fallback,
+  Color? background,
+  Color? foreground,
+  String? fontFamily,
+}) {
+  String css(Color c) =>
+      '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+  final family = fontFamily?.replaceAll(RegExp(r'''["'\;<>&{}]'''), '');
+  final style = [
+    if (background != null) 'background:${css(background)}',
+    if (foreground != null) 'color:${css(foreground)}',
+    'font-family:${family == null || family.isEmpty ? '' : '"$family",'}'
+        'sans-serif',
+    'margin:2em',
+  ].join(';');
+  final target = jsonEncode(fallback?.toString()).replaceAll('<', r'<');
+  return WebResourceResponse(
+    statusCode: 403,
+    reasonPhrase: 'Forbidden',
+    contentType: 'text/html',
+    contentEncoding: 'utf-8',
+    data: utf8.encode(
+      '<!doctype html><html dir="rtl" lang="he"><meta charset="utf-8">'
+      '<body style="${htmlEscape.convert(style)}">'
+      '<p>${htmlEscape.convert(PluginMessages.websiteBlocked(uri.host))}</p>'
+      '<p><a id="b" href="#">${PluginMessages.websiteBlockedBack}</a></p>'
+      '<script>var b=document.getElementById("b"),f=$target;'
+      'if(top!==self)b.remove();else b.onclick=function(e){e.preventDefault();'
+      'history.back();if(f){var t=setTimeout(function(){location.replace(f)},'
+      '500);addEventListener("pagehide",function(){clearTimeout(t)})}}'
+      '</script>',
+    ),
+  );
+}
 
 /// החיווט המשותף ללשונית התוסף ולמופע הרקע: ה-bridge, שערי הניווט והבקשות
 /// וקריאות ה-WebView הזהות. ההבדלים בין המופעים נשארים אצל כל אחד מהם.
@@ -218,6 +242,7 @@ mixin PluginWebViewHost<T extends StatefulWidget> on State<T> {
   _initialWindowDependencies;
   final _confirmationDialog = PluginConfirmationDialog();
   DateTime? _lastFileServerDenialLogAt;
+  WebUri? _entrypoint;
 
   /// הסיבה לכשל האחרון ברישום ה-WebView מול הגשר, להצגה במסך השגיאה.
   String? lastAttachError;
@@ -716,6 +741,7 @@ mixin PluginWebViewHost<T extends StatefulWidget> on State<T> {
   ]) {
     try {
       webViewController = controller;
+      _entrypoint = entrypoint;
       registerPluginWebViewDiagnostics();
       PluginRuntimeDispatcher.instance.registerController(
         plugin.pluginId,
@@ -904,9 +930,15 @@ mixin PluginWebViewHost<T extends StatefulWidget> on State<T> {
       if (uri.scheme == 'http' || uri.scheme == 'https') {
         if (await _isNetworkUriAllowed(uri)) return null;
         // ב-Windows isForMainFrame תמיד true, גם לבקשות משנה.
-        return request.isForMainFrame == false
-            ? _forbidden()
-            : pluginBlockedWebsiteResponse(uri);
+        if (request.isForMainFrame == false) return _forbidden();
+        final theme = mounted ? Theme.of(context) : null;
+        return pluginBlockedWebsiteResponse(
+          uri,
+          fallback: _entrypoint,
+          background: theme?.colorScheme.surface,
+          foreground: theme?.colorScheme.onSurface,
+          fontFamily: theme?.textTheme.bodyMedium?.fontFamily,
+        );
       }
       return null;
     } catch (e) {

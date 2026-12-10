@@ -1,7 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/core/messages/plugin_messages.dart';
@@ -110,7 +109,7 @@ void main() {
       expect(html, contains('dir="rtl"'));
     });
 
-    testWidgets('בלי מידע על המסגרת (Windows): גם אז ההודעה', (tester) async {
+    testWidgets('בקשה בלי סימון מסגרת: גם אז ההודעה', (tester) async {
       final host = await _pumpHost(tester);
       final response = await tester.runAsync(
         () => host.interceptPluginRequest(WebResourceRequest(url: _github)),
@@ -179,13 +178,58 @@ void main() {
     expect(blocked, isEmpty);
   });
 
-  test('לשונית התוסף מציגה את ההודעה בניווט חסום', () {
-    final source = File(
-      'lib/plugins/view/plugin_tab_page.dart',
-    ).readAsStringSync();
-    expect(
-      source,
-      contains('UiSnack.show(PluginMessages.websiteBlocked(uri.host))'),
+  group('דף ההודעה', () {
+    String page(Uri uri, {Uri? fallback, String? fontFamily}) => utf8.decode(
+      pluginBlockedWebsiteResponse(
+        uri,
+        fallback: fallback,
+        background: const Color(0xFF101820),
+        foreground: const Color(0xFFF0E0D0),
+        fontFamily: fontFamily,
+      ).data!,
     );
+
+    test('כתובת עם תווי HTML מוצגת כטקסט', () {
+      final html = page(Uri.parse('https://a&b.com/'));
+      expect(html, contains('a&amp;b.com'));
+      expect(html, isNot(contains('a&b.com')));
+    });
+
+    test('ב-Windows גם iframe מקבל את הדף (isForMainFrame=true): '
+        'בתוך מסגרת אין "חזרה"', () {
+      final html = page(_github);
+      expect(html, contains('id="b"'));
+      expect(html, contains('if(top!==self)b.remove()'));
+    });
+
+    test('בלי היסטוריה "חזרה" טוען את דף הכניסה של התוסף', () {
+      final entry = Uri.parse('otzaria-plugin://test.plugin/index.html?a=<x>');
+      final html = page(_github, fallback: entry);
+      expect(html, contains('history.back();if(f){'));
+      expect(html, contains('location.replace(f)'));
+      expect(html, contains(jsonEncode(entry.toString())));
+      expect(page(_github), contains('f=null;'));
+    });
+
+    test('צבעי האפליקציה והגופן שלה, בלי לשבור את ה-style', () {
+      final html = page(_github, fontFamily: 'Rubik";x:1');
+      expect(html, contains('background:#101820'));
+      expect(html, contains('color:#f0e0d0'));
+      expect(html, contains('font-family:&quot;Rubikx:1&quot;,sans-serif'));
+    });
+  });
+
+  testWidgets('הדף מקבל את ערכת הנושא של אוצריא', (tester) async {
+    final host = await _pumpHost(tester);
+    final response = await tester.runAsync(
+      () => host.interceptPluginRequest(
+        WebResourceRequest(url: _github, isForMainFrame: true),
+      ),
+    );
+    final surface = Theme.of(host.context).colorScheme.surface;
+    final hex = (surface.toARGB32() & 0xFFFFFF)
+        .toRadixString(16)
+        .padLeft(6, '0');
+    expect(utf8.decode(response!.data!), contains('background:#$hex'));
   });
 }

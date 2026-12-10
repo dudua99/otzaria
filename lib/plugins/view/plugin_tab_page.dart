@@ -603,6 +603,9 @@ class _PluginTabPageState extends State<PluginTabPage> with PluginWebViewHost {
     );
   }
 
+  static const _blockedWebsiteNoticeInterval = Duration(seconds: 6);
+  DateTime? _lastBlockedWebsiteNoticeAt;
+
   WebUri get _entrypointUri =>
       pluginEntrypointUriFor(widget.plugin, localHtmlPath);
 
@@ -887,9 +890,20 @@ class _PluginTabPageState extends State<PluginTabPage> with PluginWebViewHost {
               if (currentAttempt()) await _dispatchPluginDeepLink(uri, action);
             },
             onBlockedWebsite: (uri) {
-              if (currentAttempt()) {
-                UiSnack.show(PluginMessages.websiteBlocked(uri.host));
+              if (!currentAttempt()) return;
+              // דף שמנווט בלולאה לאתר חסום לא יציף בהודעות; לחיצה אחרי
+              // שההודעה נעלמה מציגה אותה שוב.
+              final now = DateTime.now();
+              final last = _lastBlockedWebsiteNoticeAt;
+              if (last != null &&
+                  now.difference(last) < _blockedWebsiteNoticeInterval) {
+                return;
               }
+              _lastBlockedWebsiteNoticeAt = now;
+              UiSnack.show(
+                PluginMessages.websiteBlocked(uri.host),
+                duration: _blockedWebsiteNoticeInterval,
+              );
             },
           ),
       shouldInterceptRequest: (controller, request) =>
