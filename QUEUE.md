@@ -1,7 +1,8 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
-6986v2 bug   (10.12 — Y-PLONI CLOSED our #7030: אחרונים still shared (הלכה/קבלה) + 462 old name keys lost on upgrade; v2 per his direction: full canonical path incl. filtered parents, unambiguous migration, reset both keys — notes/6986v2.md)
+6986v2q bug   (10.12 — independent QA on 6986v2: old setting not applied while the catalog loads (one-time migration), old-format writer left, save keeps old key; SAME branch before the PR; notes/6986v2q.md)
+DONE->6986v2q 6986v2 bug   (10.12 — Y-PLONI CLOSED our #7030: אחרונים still shared (הלכה/קבלה) + 462 old name keys lost on upgrade; v2 per his direction: full canonical path incl. filtered parents, unambiguous migration, reset both keys — notes/6986v2.md)
 WAIT-OWNER(READY DRAFT @ 1a532ce39; needs REAL Windows shots (WebView2 only) — same Windows-build decision as 6956v2) 6965fq bug   (10.12 — independent QA on 6965f: iframe "back" on Windows, dead "back" with no history, theme, snack rate-limit, escape test; SAME branch, still DRAFT; notes/6965fq.md)
 DONE->6965fq 6965f bug   (10.12 — palmoni5 chose option 1: Otzaria message instead of Edge 403 for a blocked plugin main-frame navigation; DRAFT PR, wording for Y-PLONI/Nathaniel-260; notes/6965f.md)
 DONE engine#120 6997b bug   (9.12 OWNER PRIORITY — notes/6997b.md: fuzzy advanced search slow only because it ran DURING a cold smart search; check cancel/serialization)
