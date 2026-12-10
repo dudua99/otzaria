@@ -1,9 +1,10 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7057q bug   (10.12 PRIORITY — independent QA on 7057r: use the package checkDbHealthAfterCrashAsync instead of a copy, order test, comments; SAME branch; notes/7057q.md)
 7050r bug   (10.12 — notes/7050r.md: reporter has an attached library (3381 books, link + mergeIntoLibrary) — reproduce the second library emission with it)
 6996v3q bug   (10.12 PRIORITY — independent QA on 6996v3: HIGH nav/commentary push priority flipped at 872–1192 px + 5 MEDIUM; SAME branch before the PR; notes/6996v3q.md)
-7057r bug   (10.12 PRIORITY — notes/7057r.md: report answers for 7057 + FAT32 4 GiB lead (DB = 2^32−16384 on E:); fix the deferred-verification race (locked ≠ corrupt) now)
+DONE->7057q 7057r bug   (10.12 PRIORITY — notes/7057r.md: report answers for 7057 + FAT32 4 GiB lead (DB = 2^32−16384 on E:); fix the deferred-verification race (locked ≠ corrupt) now)
 6996v4q bug   (10.12 PRIORITY — independent QA on 6996v4: 2 MEDIUM test gaps + tour tooltip, desktop-only, alignment; SAME branch before the PR; notes/6996v4q.md)
 7051 bug   (10.12 NEW in 0.9.99 — notes/7051.md: typo-report keyboard shortcut opens the report on ANOTHER tab's text; check our 7003 PRs for regression)
 DONE->7057r 7057 bug   (10.12 NEW in 0.9.99 — notes/7057.md: 0.9.98.3 startup blocked 282 s in the "sqlite" phase after an interrupted update (quick_check failed); is it still on dev?)
