@@ -1,8 +1,9 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7069b bug   (10.12 — notes/7069b.md: per-word alternatives/spacing kept by word index leak into a NEW query in edit search; separate PR, Refs #7069)
 7067b bug   (10.12 — notes/7067b.md: add the EXISTING Ctrl+Shift+A shortcut to the tab-search button tooltip, same helper as history/bookmarks; Closes #7067)
-7069 bug   (10.12 NEW in 0.9.99 — notes/7069.md: full-text search edit dialog shows leftovers of the previous search)
+DONE #7078 7069 bug   (10.12 NEW in 0.9.99 — notes/7069.md: full-text search edit dialog shows leftovers of the previous search)
 7071 bug   (10.12 NEW in 0.9.99 — notes/7071.md: page shape shows Rashi of another daf on Bava Batra 138; NO auto-switch to Rashbam (maintainers))
 WAIT-MAINT(10.12: no bug, snack "הטקסט הועתק ללוח" already shows; ✓ on the button = new design for Nathaniel-260; commented) 7068 bug   (10.12 NEW in 0.9.99 — notes/7068.md: copy button in search results gives no feedback; reuse the app's existing copy-feedback pattern; check Nathaniel has nothing first; real shots)
 DONE->7067b 7067 feature   (10.12 NEW in 0.9.99 — notes/7067.md: shortcut for the open-tabs search button; INVESTIGATE + branch only, OWNER DECISION (new shortcut = new setting), NO PR)
