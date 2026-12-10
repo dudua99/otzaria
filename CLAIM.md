@@ -1,2 +1,2 @@
 claim qa-7051
-2026-12-10T16:02:51Z UTC: independent QA of fix/typo-report-shortcut-active-tab-7051 (PR #7070)
+done: prbody/7051-qa 7bdda7e963bc0782f1446f02e96ec13d280a93ef (2026-12-10T16:33:49Z)
