@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+6986v2 bug   (10.12 — Y-PLONI CLOSED our #7030: אחרונים still shared (הלכה/קבלה) + 462 old name keys lost on upgrade; v2 per his direction: full canonical path incl. filtered parents, unambiguous migration, reset both keys — notes/6986v2.md)
 WAIT-OWNER(READY DRAFT @ 1a532ce39; needs REAL Windows shots (WebView2 only) — same Windows-build decision as 6956v2) 6965fq bug   (10.12 — independent QA on 6965f: iframe "back" on Windows, dead "back" with no history, theme, snack rate-limit, escape test; SAME branch, still DRAFT; notes/6965fq.md)
 DONE->6965fq 6965f bug   (10.12 — palmoni5 chose option 1: Otzaria message instead of Edge 403 for a blocked plugin main-frame navigation; DRAFT PR, wording for Y-PLONI/Nathaniel-260; notes/6965f.md)
 DONE engine#120 6997b bug   (9.12 OWNER PRIORITY — notes/6997b.md: fuzzy advanced search slow only because it ran DURING a cold smart search; check cancel/serialization)
@@ -47,7 +48,7 @@ DONE->6989s 6989 feature   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6989.
 WAIT-OWNER(approve SeforimLibrary PR from prbody/lib6991-fix) lib6991 bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/lib6991.md: Hartman notes on Maharal without anchors; library fix = PREPARE ONLY, no PR/push)
 DONE->6237y 6237v bug   (9.12 NEW in 0.9.99, assigned dudua99 — notes/6237v.md: VERIFY ONLY: Y-PLONI says ordering fixed — check every complaint against library commits)
 lib6967 bug   (9.12 NEW in 0.9.99 — notes/lib6967.md: "דף" heading links in Rashi/Tosafot on Eruvin bring only the first Gemara segment; find app vs library at the root; library fix = PREPARE ONLY, no PR/push)
-DONE #7030 6986 bug   (9.12 NEW in 0.9.99 — notes/6986.md: page shape for משנה נזיר shows Bavli defaults, commentators hidden/empty, settings have no effect; real-app repro on reporter commit vs dev)
+DONE->6986v2 #7030 closed #7030 6986 bug   (9.12 NEW in 0.9.99 — notes/6986.md: page shape for משנה נזיר shows Bavli defaults, commentators hidden/empty, settings have no effect; real-app repro on reporter commit vs dev)
 WAIT-MAINT(10.12 findings posted on #6985: reporter gestures are 1–3 updates, #5689 inertia does not apply; inertia for sparse gestures = behavior decision) 6985 bug   (9.12 NEW in 0.9.99 — notes/6985.md: slow touchpad scrolling in PDF; palmoni5 says probably fixed → measure reporter commit vs dev, ALREADY FIXED with evidence or fix)
 4394d2 feature   (9.12 PRIORITY — consultation ROUND 2 on draft PR #6918 after Bshlomecha's review: spec notes/4394d2.md, review verbatim notes/4394d2-review.md; continue on the SAME branch, no force push; real-app shots incl. v42 for יכין; NO new setting)
 6877v2 bug   (9.12 PRIORITY — palmoni5 CHANGES_REQUESTED on our PR #6915: spec notes/6877v2.md, review verbatim notes/6877v2-review.md; continue on the SAME branch feat/find-ref-death-year-order-6877, no force push)
