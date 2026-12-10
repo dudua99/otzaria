@@ -1,2 +1,2 @@
-2026-12-10T14:57:41Z
-fix 7057r (cloud worker)
+2026-12-10T15:17:07Z
+done: prbody/7057r-fix 81e8e7181
