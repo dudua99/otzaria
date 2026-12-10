@@ -1,7 +1,8 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
-6965f bug   (10.12 — palmoni5 chose option 1: Otzaria message instead of Edge 403 for a blocked plugin main-frame navigation; DRAFT PR, wording for Y-PLONI/Nathaniel-260; notes/6965f.md)
+6965fq bug   (10.12 — independent QA on 6965f: iframe "back" on Windows, dead "back" with no history, theme, snack rate-limit, escape test; SAME branch, still DRAFT; notes/6965fq.md)
+DONE->6965fq 6965f bug   (10.12 — palmoni5 chose option 1: Otzaria message instead of Edge 403 for a blocked plugin main-frame navigation; DRAFT PR, wording for Y-PLONI/Nathaniel-260; notes/6965f.md)
 DONE engine#120 6997b bug   (9.12 OWNER PRIORITY — notes/6997b.md: fuzzy advanced search slow only because it ran DURING a cold smart search; check cancel/serialization)
 DONE in #7023 7003b bug   (9.12 — notes/7003b.md: one more commit on the #7023 branch: saved-report panel passes offersFreeText:false)
 DONE #7024 7013 feature   (9.12 NEW, palmoni5 approved, assigned dudua99 — notes/7013.md: live gematria value while typing)
