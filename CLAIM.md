@@ -1,2 +1,2 @@
-2026-12-10T16:25:52Z
-QA of 7069 (prbody/7069-fix, fix/edit-search-stale-dimensions-7069 @ a39c580a1) per QA.md
+2026-12-10T16:36:28Z
+done: prbody/7069-qa de9545d8937c35dc8c4fd0e17b987e8b04b66db3
