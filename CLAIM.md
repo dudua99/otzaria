@@ -1,3 +1,2 @@
-claim fix-7050
-2026-12-10 14:53:12 UTC
-fix per FIX.md + notes/7050.md
+done: prbody/7050-fix 352ead0c862bb1113610776f9b7ffa8ebf4a44dc (NOT READY, NEEDS REPORT)
+2026-12-10 15:04:35 UTC
