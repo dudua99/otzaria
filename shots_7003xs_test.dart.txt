@@ -1,0 +1,422 @@
+// Local-only helper for the #7003x real screenshots (7003xs). Never committed.
+import 'dart:async';
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:otzaria/app.dart';
+import 'package:otzaria/core/app_paths.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/main.dart' as app;
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_event.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/reports/bloc/book_report_draft_cubit.dart';
+import 'package:otzaria/reports/repository/report_draft_store.dart';
+import 'package:otzaria/services/book_details_service.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/utils/book_note_report.dart';
+import 'package:otzaria/text_book/utils/inline_notes_utils.dart'
+    as inline_notes;
+import 'package:otzaria/text_book/view/error_report_dialog.dart';
+import 'package:otzaria/tour/models/tour_steps.dart';
+import 'package:otzaria/utils/ui/context_menu_utils.dart';
+import 'package:otzaria/widgets/misc/link_preview_overlay.dart';
+import 'package:window_manager/window_manager.dart';
+
+const _dir = String.fromEnvironment('SHOTS_DIR');
+const _phase = String.fromEnvironment('PHASE');
+
+void _note(String s) {
+  // ignore: avoid_print
+  print('[SHOTS] $s');
+  File('$_dir/log.txt').writeAsStringSync('$s\n', mode: FileMode.append);
+}
+
+Future<void> _pumpFor(WidgetTester tester, Duration d) async {
+  final end = DateTime.now().add(d);
+  while (DateTime.now().isBefore(end)) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+Future<void> _waitUntil(
+  WidgetTester tester,
+  bool Function() ok, {
+  Duration timeout = const Duration(minutes: 3),
+}) async {
+  final end = DateTime.now().add(timeout);
+  while (!ok()) {
+    if (DateTime.now().isAfter(end)) throw StateError('timeout');
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
+List<String> _texts() => [
+  for (final e in find.byType(Text).evaluate())
+    if ((e.widget as Text).data case final String d) d,
+  for (final e in find.byType(RichText).evaluate())
+    (e.widget as RichText).text.toPlainText(),
+];
+
+Future<void> _shot(
+  WidgetTester tester,
+  String name, {
+  Duration settle = const Duration(seconds: 3),
+}) async {
+  await _pumpFor(tester, settle);
+  final size = await windowManager.getSize();
+  final t = _texts();
+  _note(
+    'pre-shot $name indexText=${t.where((s) => s.contains('אינדוקס')).length} '
+    'linear=${find.byType(LinearProgressIndicator).evaluate().length} '
+    'snack=${find.byType(SnackBar).evaluate().length} '
+    'dialogs=${find.byType(Dialog).evaluate().length} '
+    'reportDialog=${find.byType(TabbedReportDialog).evaluate().length}',
+  );
+  String r(Finder f) => f.evaluate().isEmpty
+      ? '-'
+      : tester.getRect(f.first).toString();
+  _note('rects $name reportDialog=${r(find.byType(TabbedReportDialog))} '
+      'dialog=${r(find.byType(Dialog))} '
+      'preview=${r(find.byType(InlineBookNotePreviewContent))} '
+      'menuCopy=${r(find.text('העתק'))} '
+      'menuReport=${r(find.text('דווח על טעות בספר'))} '
+      'unavailable=${r(find.textContaining('לא ניתן לדווח על קטע זה'))} '
+      'selfEdit=${r(find.textContaining('לחץ כאן על מנת לתקן'))}');
+  _note('ready $name window=${size.width.round()}x${size.height.round()}');
+  File('$_dir/ready_$name.txt').writeAsStringSync(name);
+  final done = File('$_dir/done_$name.txt');
+  await _waitUntil(
+    tester,
+    () => done.existsSync(),
+    timeout: const Duration(seconds: 90),
+  );
+}
+
+void _logTexts(String name, {bool all = false}) {
+  final seen = <String>{};
+  for (final s in _texts()) {
+    final v = s.trim();
+    if (v.isEmpty || !seen.add(v)) continue;
+    if (all ||
+        v.contains('דיווח') ||
+        v.contains('דווח') ||
+        v.contains('לא ניתן') ||
+        v.contains('לחץ כאן') ||
+        v.contains('השלך') ||
+        v.contains('שלח') ||
+        v.contains('הצעת') ||
+        v.contains('טיוט') ||
+        v.contains('קטע')) {
+      _note('$name text: ${v.length > 220 ? '${v.substring(0, 220)}…' : v}');
+    }
+  }
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+
+  testWidgets('7003x real shots', timeout: Timeout.none, (tester) async {
+    final prevOnError = FlutterError.onError;
+    FlutterError.onError = (d) {
+      _note('FLUTTER ERROR ${d.exceptionAsString()}');
+      prevOnError?.call(d);
+    };
+    WidgetsApp.debugAllowBannerOverride = false;
+    app.main(const <String>[]);
+    await _waitUntil(tester, () => find.byType(App).evaluate().isNotEmpty);
+    await Settings.setValue<String>(TourSteps.statusKey, TourSteps.skipped);
+    await Settings.setValue<bool>(SettingsRepository.keyAutoUpdateIndex, false);
+    await Settings.setValue<bool>(SettingsRepository.keyOfflineMode, false);
+    await Settings.setValue<String>(
+      SettingsRepository.keyErrorReportSenderEmail,
+      'reader@example.com',
+    );
+    final libPath = await AppPaths.getLibraryPath();
+    final home = Platform.environment['HOME'];
+    _note('phase=$_phase paths lib=$libPath LANG=${Platform.environment['LANG']}');
+    if (libPath != '$home/.local/share/otzaria/books') {
+      _note('ABORT: unexpected library path');
+      exit(3);
+    }
+    final ctx = tester.element(find.byType(App));
+    final tabs = ctx.read<TabsBloc>();
+    final library = await DataRepository.instance.library;
+    await _pumpFor(tester, const Duration(seconds: 10));
+    final skip = find.text('דלג — אגלה לבד');
+    if (skip.evaluate().isNotEmpty) {
+      await tester.tap(skip.first);
+      await _pumpFor(tester, const Duration(seconds: 2));
+    }
+    for (var i = 0; i < 3; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _pumpFor(tester, const Duration(milliseconds: 500));
+    }
+    tabs.add(CloseAllTabs());
+    await _pumpFor(tester, const Duration(seconds: 2));
+    await windowManager.setSize(const Size(1536, 864));
+    await windowManager.setPosition(Offset.zero);
+    await _pumpFor(tester, const Duration(seconds: 2));
+    _note(
+      'offlineMode=${Settings.getValue<bool>(SettingsRepository.keyOfflineMode)} '
+      'autoUpdateIndex=${Settings.getValue<bool>(SettingsRepository.keyAutoUpdateIndex)}',
+    );
+    _note('nav texts: ${[for (final l in ['ספרייה', 'עיון', 'חיפוש', 'הגדרות']) '$l=${find.text(l).evaluate().length}']}');
+
+    final books = library.getAllBooks().whereType<TextBook>().toList();
+    _note('text books ${books.length}');
+    TextBook pick(String title) =>
+        books.firstWhere((b) => b.title == title && b.versionTitle == null);
+    final dicta = pick('שו״ת רבי משולם איגרא');
+    final plain = pick('חברותא על ביצה');
+    final details = BookDetailsService();
+    for (final b in [dicta, plain]) {
+      final f = (await details.getBookDetails(b))['תיקיית המקור'];
+      _note('book "${b.title}" source=${b.source} folder=$f '
+          'isDicta=${ErrorReportHelper.isDictaSourceFolder(f)} '
+          'official=${b.isOfficialLibraryBook}');
+    }
+
+    Future<TextBookLoaded> open(TextBook book) async {
+      tabs.add(CloseAllTabs());
+      await _pumpFor(tester, const Duration(seconds: 2));
+      final tab = TextBookTab(book: book, index: 0);
+      tabs.add(AddTab(tab));
+      ctx.read<NavigationBloc>().add(const NavigateToScreen(Screen.reading));
+      await _waitUntil(
+        tester,
+        () => tab.bloc.state is TextBookLoaded,
+        timeout: const Duration(minutes: 2),
+      );
+      await _pumpFor(tester, const Duration(seconds: 4));
+      return tab.bloc.state as TextBookLoaded;
+    }
+
+    // The footnote preview exactly as combined_book_screen._showUrlPreview
+    // builds it for a hover/tap on a footnote marker.
+    Future<String?> openNotePreview(String name, TextBookLoaded state) async {
+      final lines = state.bookNotes.lineIndexes.toList()..sort();
+      _note('$name bookNotes lines=${state.bookNotes.lineCount} first=${lines.take(3).toList()}');
+      final line = lines.first;
+      final url = 'otzaria://book-note?line=$line&note=0';
+      final note = inline_notes.inlineNoteFromPreviewUrl(
+        state.content,
+        url,
+        dbNotes: state.bookNotes,
+      );
+      final target = bookNotePreviewReportTarget(
+        state.content,
+        url,
+        bookNotes: state.bookNotes,
+      );
+      _note('$name url=$url note=${note == null ? null : note.replaceAll(RegExp('<[^>]*>'), '').trim()} target=${target != null}');
+      if (note == null) return null;
+      tabs.state; // keep the reader as the current screen
+      final host = tester.element(find.byType(Scaffold).last);
+      ContextMenuUtils.prepareBookNotePreviewReport(state.book);
+      LinkPreviewOverlay.showContent(
+        host,
+        globalPosition: const Offset(900, 300),
+        additionalSelectionActions: (previewContext, selectedText) =>
+            ContextMenuUtils.bookNotePreviewReportActions(
+              context: previewContext,
+              book: state.book,
+              target: target,
+              selectedText: selectedText,
+              fontSize: 20,
+            ),
+        contentBuilder: (_) => InlineBookNotePreviewContent(
+          content: note,
+          removeNikud: state.removeNikud,
+          removePunctuation: state.removePunctuation,
+          maxFontSize: 20,
+        ),
+      );
+      await _pumpFor(tester, const Duration(seconds: 2));
+      final content = find.byType(InlineBookNotePreviewContent);
+      _note('$name preview shown=${content.evaluate().length}');
+      final point = tester.getCenter(content.first);
+      final mouse = await tester.createGesture(
+        kind: PointerDeviceKind.mouse,
+        buttons: kSecondaryButton,
+      );
+      await mouse.addPointer(location: point);
+      await mouse.down(point);
+      await tester.pump();
+      await mouse.up();
+      await _pumpFor(tester, const Duration(seconds: 2));
+      await mouse.removePointer();
+      _note('$name menu reportItem=${find.text('דווח על טעות בספר').evaluate().length} '
+          'copy=${find.text('העתק').evaluate().length}');
+      _logTexts('$name menu');
+      return url;
+    }
+
+    Future<void> closeAll() async {
+      for (var i = 0; i < 3; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await _pumpFor(tester, const Duration(milliseconds: 600));
+      }
+      LinkPreviewOverlay.dismiss();
+      final discard = find.byKey(const ValueKey('book-report-discard-draft'));
+      if (discard.evaluate().isNotEmpty) {
+        await tester.tap(discard.first);
+        await _pumpFor(tester, const Duration(seconds: 2));
+        final yes = find.text('השלך');
+        if (yes.evaluate().isNotEmpty) {
+          await tester.tap(yes.last);
+          await _pumpFor(tester, const Duration(seconds: 2));
+        }
+      }
+      await _pumpFor(tester, const Duration(seconds: 8));
+    }
+
+    // 1. Dicta footnote: menu, then "דווח על טעות בספר".
+    var state = await open(dicta);
+    await openNotePreview('dicta_menu', state);
+    await _shot(tester, 'dicta_menu', settle: const Duration(milliseconds: 800));
+    final item = find.text('דווח על טעות בספר');
+    if (item.evaluate().isNotEmpty) {
+      await tester.tap(item.last);
+      for (var i = 0; i < 40; i++) {
+        await _pumpFor(tester, const Duration(milliseconds: 250));
+        if (find.byType(TabbedReportDialog).evaluate().isNotEmpty) break;
+        if (_texts().any((s) => s.contains('לחץ כאן על מנת לתקן'))) break;
+      }
+      _note('dicta_note reportDialog=${find.byType(TabbedReportDialog).evaluate().length} '
+          'freeOption=${find.text('דיווח חופשי').evaluate().length} '
+          'selfEdit=${_texts().where((s) => s.contains('לחץ כאן על מנת לתקן')).length}');
+      _logTexts('dicta_note');
+      await _shot(
+        tester,
+        'dicta_note',
+        settle: find.byType(TabbedReportDialog).evaluate().isEmpty
+            ? const Duration(milliseconds: 700)
+            : const Duration(seconds: 3),
+      );
+    } else {
+      _note('dicta_note SKIPPED: no report item in menu');
+    }
+    await closeAll();
+
+    // 2. Footnote menu in a non-Dicta official book.
+    state = await open(plain);
+    await openNotePreview('plain_menu', state);
+    await _shot(tester, 'plain_menu', settle: const Duration(milliseconds: 800));
+    await closeAll();
+
+    // 2b. Same note reported from the notes column / commentary path
+    // (showErrorReportDialog with reportNote) — the "can't report" message.
+    state = await open(plain);
+    final noteLine = (state.bookNotes.lineIndexes.toList()..sort()).first;
+    final target = bookNotePreviewReportTarget(
+      state.content,
+      'otzaria://book-note?line=$noteLine&note=0',
+      bookNotes: state.bookNotes,
+    )!;
+    final reader = tester.element(find.byType(Scaffold).last);
+    unawaited(
+      ErrorReportHelper.showErrorReportDialog(
+        context: reader,
+        selectedText: target.contextText,
+        state: null,
+        fontSize: 20,
+        bookTitle: plain.title,
+        savedSelectedIndex: target.lineIndex,
+        reportBook: plain,
+        reportNote: target.contextText,
+      ),
+    );
+    for (var i = 0; i < 40; i++) {
+      await _pumpFor(tester, const Duration(milliseconds: 250));
+      if (find.byType(TabbedReportDialog).evaluate().isNotEmpty) break;
+      if (_texts().any((s) => s.startsWith('לא ניתן לדווח על קטע זה'))) break;
+    }
+    _note('note_message reportDialog=${find.byType(TabbedReportDialog).evaluate().length} '
+        'freeOption=${find.text('דיווח חופשי').evaluate().length} '
+        'unavailableMsg=${_texts().where((s) => s.startsWith('לא ניתן לדווח על קטע זה')).length}');
+    _logTexts('note_message');
+    await _shot(
+      tester,
+      'note_message',
+      settle: find.byType(TabbedReportDialog).evaluate().isEmpty
+          ? const Duration(milliseconds: 700)
+          : const Duration(seconds: 3),
+    );
+    await closeAll();
+    tabs.add(CloseAllTabs());
+
+    // 3. An old free-text draft, opened from the reports panel.
+    for (final d in await ReportDraftStore.instance.list()) {
+      await ReportDraftStore.instance.delete(d.id);
+    }
+    const passage = 'וְהָיָה כִּי יְבִיאֲךָ — הקטע שעליו נכתבה הטיוטה';
+    final legacy = BookReportDraftCubit(
+      target: {
+        'bookTitle': plain.title,
+        'selectedText': passage,
+        'fontSize': 20.0,
+        'lineNumber': 8,
+        'directReportTargetLabel': 'אוצריא',
+        'isDictaSource': false,
+        'isSefariaSource': false,
+        'contextText': passage,
+        'currentRef': '${plain.title} ב',
+        'libraryVersion': 'unknown',
+        'bookDetails': <String, String>{},
+        'source': null,
+      },
+      initialForm: const {'mode': 'freeText', 'details': ''},
+    );
+    legacy.updateForm({
+      'mode': 'freeText',
+      'details': 'חסרה כאן מילה, צ"ל "כי" ולא "כאשר".',
+    });
+    await legacy.close();
+    final drafts = await ReportDraftStore.instance.list();
+    _note('drafts=${drafts.length} kind=${drafts.map((d) => d.kind).toList()} '
+        'form=${drafts.map((d) => d.payload['form']).toList()}');
+    ctx.read<NavigationBloc>().add(const NavigateToScreen(Screen.settings));
+    await _pumpFor(tester, const Duration(seconds: 3));
+    final systemTab = find.text('מערכת');
+    _note('settings systemTab=${systemTab.evaluate().length}');
+    await tester.tap(systemTab.first);
+    await _pumpFor(tester, const Duration(seconds: 3));
+    final open0 = find.byKey(ValueKey('open-draft-${drafts.first.id}'));
+    _note('panel draftRow=${find.byKey(ValueKey('report-draft-${drafts.first.id}')).evaluate().length} open=${open0.evaluate().length}');
+    await tester.ensureVisible(open0);
+    await _pumpFor(tester, const Duration(seconds: 1));
+    _logTexts('panel');
+    await _shot(tester, 'draft_panel', settle: const Duration(seconds: 1));
+    await tester.tap(open0);
+    await _waitUntil(
+      tester,
+      () => find.byType(TabbedReportDialog).evaluate().isNotEmpty,
+      timeout: const Duration(seconds: 30),
+    );
+    await _pumpFor(tester, const Duration(seconds: 2));
+    final send = find.textContaining('שלח ישירות');
+    _note('draft reportDialog=${find.byType(TabbedReportDialog).evaluate().length} '
+        'freeOption=${find.text('דיווח חופשי').evaluate().length} '
+        'passageBox=${find.byKey(const ValueKey('report-draft-passage')).evaluate().length} '
+        'sendButtons=${send.evaluate().length}');
+    _logTexts('draft');
+    await _shot(tester, 'old_draft');
+    await closeAll();
+    _note('finished');
+    File('$_dir/finished.txt').writeAsStringSync('ok');
+  });
+}

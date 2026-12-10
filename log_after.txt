@@ -1,0 +1,66 @@
+phase=after paths lib=/root/.local/share/otzaria/books LANG=he_IL.UTF-8
+offlineMode=false autoUpdateIndex=false
+nav texts: [ספרייה=2, עיון=1, חיפוש=1, הגדרות=1]
+text books 8270
+book "שו״ת רבי משולם איגרא" source=BookSource(o) folder=DictaToOtzaria isDicta=true official=true
+book "חברותא על ביצה" source=BookSource(o) folder=ToratEmetToOtzaria isDicta=false official=true
+dicta_menu bookNotes lines=1078 first=[25, 27, 28]
+dicta_menu url=otzaria://book-note?line=25&note=0 note=(א) בפ"ג מה' ציצית הלכה ז': target=true
+dicta_menu preview shown=1
+dicta_menu menu reportItem=1 copy=1
+dicta_menu menu text: דווח על טעות בספר
+pre-shot dicta_menu indexText=0 linear=0 snack=0 dialogs=0 reportDialog=0
+rects dicta_menu reportDialog=- dialog=- preview=Rect.fromLTRB(496.0, 322.0, 884.0, 352.0) menuCopy=Rect.fromLTRB(603.0, 355.0, 640.0, 371.0) menuReport=Rect.fromLTRB(520.8, 391.0, 640.0, 407.0) unavailable=- selfEdit=-
+ready dicta_menu window=1536x864
+dicta_note reportDialog=0 freeOption=0 selfEdit=2
+dicta_note text: לא ניתן לדווח על קטע זה: דיווח על טעות נשלח רק כהצעת תיקון לשורה מזוהה במאגר הספרייה.
+dicta_note text: לחץ כאן על מנת לתקן את הספר בעצמך
+pre-shot dicta_note indexText=0 linear=0 snack=0 dialogs=0 reportDialog=0
+rects dicta_note reportDialog=- dialog=- preview=- menuCopy=- menuReport=- unavailable=Rect.fromLTRB(534.0, 712.0, 974.0, 764.0) selfEdit=Rect.fromLTRB(631.0, 772.0, 877.0, 792.0)
+ready dicta_note window=1536x864
+plain_menu bookNotes lines=502 first=[7, 8, 9]
+plain_menu url=otzaria://book-note?line=7&note=0 note=(1) כתב המאירי בתחילת המסכת: עיקר איסורו [של "מוקצה"] יצא לנו בכל המוקצים מאחד הנקרא "מוקצה למצוותו", כגון נויי סוכת מצוה, ואתרוג של מצוה לאכילה וכו' עד שקצת מפרשים מנאום ומצאום קרוב לחמישים סוגי מוקצה. ומשמע מדבריו, שלדעתו איסור מוקצה אינו משום חסרון הכנה גרידא, או מחמת דחיה משימוש בשבת, אלא הוא חלות שם של הפרשה ויחוד, שחל על הדבר שם "מוקצה", וכמו שחל שם "מוקצה למצוותו" על דבר שהוקצה למצוה. ויתכן שמפני כך אין מוקצה לחצי שבת [כו ב], שהרי רש"י [ל ב ד"ה ורב אסי] כתב שאתרוג שהופרש להשתמש בו היום, אוכלו רק למחרת אותו יום, "כיון דאיתקצאי לבין השמשות, איתקצאי לכולי יומא". ואף שלא שייך בו אלא דין מוקצה למצוה, בכל זאת צריך הפרשה ליום שלם. וכן הוא בכל מוקצה, שהפרשה למקצת היום אינה נחשבת להקצאה. [וראה נודע ביהודה תנינא יו"ד קסב שרק מוקצה התלוי בהקצאת האדם אינו חל באמצע שבת, וכן מוכח בשבת קכד א בזורק לאשפה בשבת]. אך באפיקי ים [ב יט] ביאר שדין הכנה תלוי בתחילת שבת [כפרש"י כו ב ד"ה מותר] ולכן אין מוקצה לחצי שבת, וראה מג"א [שכה י] ומחצית השקל שם ש"מיגו דאיתקצאי בין השמשות איתקצאי לכולי יומא" חמור מ"מוקצה לחצי שבת". והיינו, משום שביטול ההכנה בתחילת השבת הוא האוסר את המוקצה, אך באמצע השבת, כיון שעומד לחזור להכנתו הראשונה, אינו נחשב לביטול ההכנה הראשונה. target=true
+plain_menu preview shown=1
+plain_menu menu reportItem=0 copy=1
+pre-shot plain_menu indexText=0 linear=0 snack=0 dialogs=0 reportDialog=0
+rects plain_menu reportDialog=- dialog=- preview=Rect.fromLTRB(496.0, 322.0, 884.0, 542.0) menuCopy=Rect.fromLTRB(603.0, 450.0, 640.0, 466.0) menuReport=- unavailable=- selfEdit=-
+ready plain_menu window=1536x864
+note_message reportDialog=0 freeOption=0 unavailableMsg=2
+note_message text: לא ניתן לדווח על קטע זה: דיווח על טעות נשלח רק כהצעת תיקון לשורה מזוהה במאגר הספרייה.
+pre-shot note_message indexText=0 linear=0 snack=0 dialogs=0 reportDialog=0
+rects note_message reportDialog=- dialog=- preview=- menuCopy=- menuReport=- unavailable=Rect.fromLTRB(534.0, 740.0, 974.0, 792.0) selfEdit=-
+ready note_message window=1536x864
+drafts=1 kind=[book] form=[{mode: freeText, details: חסרה כאן מילה, צ"ל "כי" ולא "כאשר".}]
+settings systemTab=2
+panel draftRow=1 open=1
+panel text: דיווחים
+panel text: הדיווחים שלך
+panel text: אין דיווחים שמורים בתור · 0 נשלחו
+panel text: דווח על תקלה בתוכנה
+panel text: הדיווחים שלי
+panel text: טיוטות דיווחים
+panel text: הטיוטות נשמרות במחשב הזה בלבד ואינן נשלחות או מיוצאות.
+panel text: השלך טיוטה
+panel text: זהו חיפוש ניסיוני, והחיפושים בו עוזרים לשפר אותו. לכן השימוש בו מותנה בהסכמה לשליחת נתוני שימוש: מילות החיפוש, התוצאות שהוצגו ודירוגן, הקטעים שנפתחו או שסומנו (אהבתי / לא אהבתי) וזמן העיון בהם, וכן גרסת התוכנה ומערכת ההפ…
+pre-shot draft_panel indexText=0 linear=0 snack=0 dialogs=0 reportDialog=0
+rects draft_panel reportDialog=- dialog=- preview=- menuCopy=- menuReport=- unavailable=- selfEdit=-
+ready draft_panel window=1536x864
+draft reportDialog=1 freeOption=0 passageBox=1 sendButtons=1
+draft text: דיווחים
+draft text: הדיווחים שלך
+draft text: אין דיווחים שמורים בתור · 0 נשלחו
+draft text: דווח על תקלה בתוכנה
+draft text: הדיווחים שלי
+draft text: טיוטות דיווחים
+draft text: הטיוטות נשמרות במחשב הזה בלבד ואינן נשלחות או מיוצאות.
+draft text: השלך טיוטה
+draft text: זהו חיפוש ניסיוני, והחיפושים בו עוזרים לשפר אותו. לכן השימוש בו מותנה בהסכמה לשליחת נתוני שימוש: מילות החיפוש, התוצאות שהוצגו ודירוגן, הקטעים שנפתחו או שסומנו (אהבתי / לא אהבתי) וזמן העיון בהם, וכן גרסת התוכנה ומערכת ההפ…
+draft text: דיווח על טעות בספר
+draft text: טיוטה זו נשמרה בלי הצעת תיקון, ולכן אי אפשר לשלוח אותה. אפשר להעתיק ממנה את הפירוט ולהשליך אותה.
+draft text: וְהָיָה כִּי יְבִיאֲךָ — הקטע שעליו נכתבה הטיוטה
+draft text: שמור טיוטה וצא זמנית
+draft text: שלח ישירות לאוצריא
+pre-shot old_draft indexText=0 linear=0 snack=0 dialogs=1 reportDialog=1
+rects old_draft reportDialog=Rect.fromLTRB(0.0, 0.0, 1536.0, 864.0) dialog=Rect.fromLTRB(0.0, 0.0, 1536.0, 864.0) preview=- menuCopy=- menuReport=- unavailable=- selfEdit=-
+ready old_draft window=1536x864
+finished
