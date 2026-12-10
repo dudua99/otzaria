@@ -1,1 +1,1 @@
-2026-12-10T05:12:01Z fix-6986v2q: apply QA findings on fix/category-settings-full-path-6986-v2
+done: prbody/6986v2q-fix d1e79706ce7c91ef4c8575289fd297b52d55cd07 (2026-12-10T06:05:25Z)
