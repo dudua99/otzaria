@@ -1,3 +1,3 @@
 claim fix-7067
-2026-12-10T15:53:44Z
-worker: investigate 7067 (open-tabs search shortcut), branch only, no PR
+done: prbody/7067-fix 489d43b4b17b83cc209c50bc3d885f33c8dd96ce
+2026-12-10T16:02:56Z
