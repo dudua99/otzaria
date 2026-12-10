@@ -1,2 +1,2 @@
-2026-12-10T14:48:41Z
-QA of 6996v3 (prbody/6996v3-fix, feat/commentary-toolbar-in-top-row-6996 @ 9e61cc3bf) per QA.md
+2026-12-10T16:15:43Z
+done: prbody/6996v3-qa 737966aaec94900c46c2a0612a50e26e46da2079
