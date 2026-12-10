@@ -1,1 +1,1 @@
-claimed 2026-12-10T14:48:29Z UTC: fix 7051 (typo-report shortcut uses another tab's text)
+done: prbody/7051-fix 71c2bb32b (branch fix/typo-report-shortcut-active-tab-7051 @ 556c11ad6) 2026-12-10T15:14:54Z
