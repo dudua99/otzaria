@@ -1,3 +1,2 @@
-claim fix-6996v3q
-2026-12-10 15:04:51 UTC
-QA findings on 6996v3 branch per notes/6996v3q.md
+done: prbody/6996v3q-fix edca616bd36ec7386dc8af850156dad538339efa (READY, branch head a8a3404c4)
+2026-12-10 15:56:40 UTC
