@@ -1,3 +1,2 @@
-claim fix-7068
-2026-12-10T15:53:21Z
-worker: fix 7068 (copy button feedback in search results)
+done: prbody/7068-fix 68f9d7d34dfabaddd9cf16960777bb26c890c73d
+2026-12-10T16:01:59Z
