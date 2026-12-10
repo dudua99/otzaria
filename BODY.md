@@ -15,7 +15,18 @@
 
 אין הגדרה חדשה ואין מחרוזת חדשה לתרגום. השינוי חל על כל המקומות שבהם הכפתור מופיע (כותרת החלון, רצועת הכרטיסיות, חלונית הכרטיסיות שבצד).
 
-<!-- REAL SHOTS NEEDED: tooltip בריחוף מעל כפתור חיפוש הכרטיסיות (החץ בקצה רצועת הכרטיסיות) — לפני: "חיפוש כרטיסיות", אחרי: "חיפוש כרטיסיות (CTRL + SHIFT + A)" -->
+## צילומים מהאפליקציה
+
+האפליקציה האמיתית, בנייה ללינוקס על Xvfb, ספרייה v41, חלון 1280×800, ממשק בעברית. העכבר הוזז מעל כפתור חיפוש הכרטיסיות ב-xdotool (שני ספרים פתוחים). לפני = upstream/dev ‏2e78cbd90; אחרי = שני הקומיטים של הענף מעליו. בכל תמונה: למעלה לפני, למטה אחרי.
+
+בהיר — לפני: "חיפוש כרטיסיות"; אחרי: "חיפוש כרטיסיות (CTRL + SHIFT + A)":
+![compare_tooltip_light](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/7067-real/compare_tooltip_light.png)
+
+כהה:
+![compare_tooltip_dark](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/7067-real/compare_tooltip_dark.png)
+
+חלון מלא: [לפני בהיר](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/7067-real/before_tooltip_light.png) · [אחרי בהיר](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/7067-real/after_tooltip_light.png) · [לפני כהה](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/7067-real/before_tooltip_dark.png) · [אחרי כהה](https://raw.githubusercontent.com/dudua99/otzaria/qa-shots/7067-real/after_tooltip_dark.png)
+
 
 Closes #7067
 
