@@ -22,7 +22,7 @@ DONE #7028 4490v check   (9.12 — notes/4490v.md: after #6666, which of the 3 r
 DONE(#7026 updated) 6989b bug   (9.12 — notes/6989b.md: draft #7026 re-scrolls on the placeholder height → paragraph jumps up and back while commentaries load; fix + reshoot)
 DONE->7029r 7029 bug   (9.12 NEW, assigned dudua99 — notes/7029.md: Ctrl+W does not close the tab of a deleted personal book)
 WAIT-REPORTER(not reproduced twice; ask: own close-tab shortcut? plugin "צופה PDF+OCR" com.chadbedera.pdfviewer 6.3.0 installed+enabled — Ctrl+W in other PDF tabs? with it disabled?) 7029r bug   (9.12 — notes/7029r.md: REAL report data: personal PDF source "u", "הספר איננו קיים", Hebrew keyboard layout; reproduce + fix)
-7004rq refactor   (10.12 PRIORITY — independent QA on the 7004r branch: no behavior change, 11 quality/test findings to fix on the SAME branch before the PR; notes/7004rq.md)
+DONE #7043 7004rq refactor   (10.12 PRIORITY — independent QA on the 7004r branch: no behavior change, 11 quality/test findings to fix on the SAME branch before the PR; notes/7004rq.md)
 DONE #7041 7033q feature   (10.12 — independent QA on the 7033 branch: nothing blocking, 8 fixes on the SAME branch before the PR; notes/7033q.md)
 7003xq bug   (10.12 PRIORITY — independent QA on the 7003x branch: Dicta self-edit regression + always-failing menu items + dead code + lost tests; SAME branch before the PR; notes/7003xq.md)
 7035q bug   (10.12 — independent QA on 7035: long just-built link lands at the top (jumpTo path) + non-compiling middle commit → NEW clean branch -v2; notes/7035q.md)
