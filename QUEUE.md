@@ -1,6 +1,8 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+6990b bug   (11.12 PRIORITY — Y-PLONI approved changing print/export of book notes 'within schema 8'; DEFAULT = option 1 footnote block; notes/6990b.md; Closes #6990)
+6610v2 bug   (11.12 PRIORITY — Y-PLONI: 'continue yourself'; new focused PR for single render with commentator markers avoiding the 3 regressions; notes/6610v2.md)
 7069bq bug   (10.12 PRIORITY — independent QA on 7069b: remap on every keystroke loses options while typing; CI format parity; SAME branch before the PR; notes/7069bq.md)
 7071q bug   (10.12 PRIORITY — independent QA on 7071 (page shape "אין פירוש בקטע זה" instead of another daf): flicker/window edges; SAME branch before the PR; notes/7071q.md)
 DONE #7080 7067bs shots   (10.12 PRIORITY — notes/7067bs.md: real Linux shots of the tab-search tooltip before/after for 7067b, then fix BODY marker)
