@@ -40,7 +40,7 @@ abstract class PluginMessages {
 
   // ===== ניווט חסום של דף התוסף =====
   static String websiteBlocked(String host) =>
-      'דף התוסף לא יכול לעבור לאתר $host.';
+      'התוסף מנסה לגשת לאתר $host באינטרנט, והגישה חסומה.';
   static const String websiteBlockedBack = 'חזרה';
 
   // ===== התקנה והסרה =====
