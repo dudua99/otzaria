@@ -15,6 +15,7 @@
 7101s feature (13.12 PRIORITY — real-app Linux shots for READY 7101s13; notes/7101s.md; no code, no PR)
 7150s bug (13.12 PRIORITY — real-app Linux shots for READY 7150s13; notes/7150s.md; no code, no PR)
 7144s feature (13.12 PRIORITY — real-app Linux shots for READY+QA 7144s13; notes/7144s.md; no code, no PR)
+7042b bug (13.12 PRIORITY — Android cold start restores fullscreen layout without system UI mode; prove + root fix; notes/7042b.md; Refs #7042)
 7194a bug (13.12 PRIORITY — Android, Y-PLONI asked us; "database is locked" in PatchApplier after an interrupted update; notes/7194a.md; Closes #7194 only with proven root)
 7042a bug (13.12 PRIORITY — Android, Y-PLONI asked us; app turns full screen after heavy book/plugin + quick switch to another app; notes/7042a.md)
 6996s7 bug (13.12 PRIORITY — Y-PLONI answered: search "לאכול האתרוג בשמיני" gap 23 finds less than Bar-Ilan; notes/6996s7.md; Refs #6996 only)
