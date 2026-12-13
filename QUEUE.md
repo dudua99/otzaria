@@ -5,6 +5,7 @@
 6610v2 bug   (11.12 PRIORITY — Y-PLONI: 'continue yourself'; new focused PR for single render with commentator markers avoiding the 3 regressions; notes/6610v2.md)
 7069bq bug   (10.12 PRIORITY — independent QA on 7069b: remap on every keystroke loses options while typing; CI format parity; SAME branch before the PR; notes/7069bq.md)
 7071q bug   (10.12 PRIORITY — independent QA on 7071 (page shape "אין פירוש בקטע זה" instead of another daf): flicker/window edges; SAME branch before the PR; notes/7071q.md)
+6990bs bug (13.12 PRIORITY — real-app Linux shots for READY 6990b (print preview of book 8470 lines 36–38, before/after); notes/6990bs.md; no code change, no PR)
 7194a bug (13.12 PRIORITY — Android, Y-PLONI asked us; "database is locked" in PatchApplier after an interrupted update; notes/7194a.md; Closes #7194 only with proven root)
 7042a bug (13.12 PRIORITY — Android, Y-PLONI asked us; app turns full screen after heavy book/plugin + quick switch to another app; notes/7042a.md)
 6996s7 bug (13.12 PRIORITY — Y-PLONI answered: search "לאכול האתרוג בשמיני" gap 23 finds less than Bar-Ilan; notes/6996s7.md; Refs #6996 only)
