@@ -1,2 +1,1 @@
-claim fix-7100s13
-2026-12-13 09:42:17 UTC — SWEEP 13.12 #7100 commentary search snippet
+done: prbody/7100s13-fix 5ce506acb10aad5a4a5a75a7097fcff7a0d7adbf (branch fix/commentary-search-snippet-partial-7100 a8a036794)
