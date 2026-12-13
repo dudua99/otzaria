@@ -1,12 +1,12 @@
 dims hand 1.0 18
-time hand 1.0 median_us=1063 min_us=904 max_us=1652 n=20
+time hand 1.0 median_us=1145 min_us=909 max_us=2096 n=20
 dims fist 1.0 18
-time fist 1.0 median_us=1304 min_us=1022 max_us=9458 n=20
+time fist 1.0 median_us=1008 min_us=920 max_us=2921 n=20
 dims hand 1.5 27
-time hand 1.5 median_us=1086 min_us=892 max_us=3176 n=20
+time hand 1.5 median_us=959 min_us=857 max_us=1288 n=20
 dims fist 1.5 27
-time fist 1.5 median_us=1339 min_us=987 max_us=1787 n=20
+time fist 1.5 median_us=1221 min_us=897 max_us=2051 n=20
 dims hand 2.0 36
-time hand 2.0 median_us=1044 min_us=852 max_us=2879 n=20
+time hand 2.0 median_us=932 min_us=810 max_us=1233 n=20
 dims fist 2.0 36
-time fist 2.0 median_us=1044 min_us=901 max_us=4077 n=20
+time fist 2.0 median_us=923 min_us=838 max_us=1031 n=20
