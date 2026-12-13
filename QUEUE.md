@@ -11,6 +11,7 @@
 6980t bug (13.12 PRIORITY — report data for 6980s13: text book "קובץ שיטות קמאי על עבודה זרה", 21k lines, partiallyLoaded, library v38; notes/6980t.md)
 7114b bug (13.12 PRIORITY — scrollbar edge click pages a screen: fix the thumb hit test only, no design change; notes/7114b.md; Closes #7114)
 7117s bug (13.12 PRIORITY — real-app Linux shots for READY 7117s13, scope menu rows; notes/7117s.md; no code, no PR)
+7100s bug (13.12 PRIORITY — real-app Linux shots for READY 7100s13; notes/7100s.md; no code, no PR)
 7194a bug (13.12 PRIORITY — Android, Y-PLONI asked us; "database is locked" in PatchApplier after an interrupted update; notes/7194a.md; Closes #7194 only with proven root)
 7042a bug (13.12 PRIORITY — Android, Y-PLONI asked us; app turns full screen after heavy book/plugin + quick switch to another app; notes/7042a.md)
 6996s7 bug (13.12 PRIORITY — Y-PLONI answered: search "לאכול האתרוג בשמיני" gap 23 finds less than Bar-Ilan; notes/6996s7.md; Refs #6996 only)
