@@ -1,2 +1,1 @@
-claim qa-7117s13
-2026-12-13 10:18:21 UTC — independent QA of fix/scope-menu-rows-stay-7117
+done: prbody/7117s13-qa 53dc2439a7e7bad751b98fa2e30eabc9726e2839 (no branch commits; head c4e997ab9)
