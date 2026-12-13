@@ -1,0 +1,40 @@
+bid   title                         stitle                chapters  promoted  midamud  perek_in_toc
+----  ----------------------------  --------------------  --------  --------  -------  ------------
+7558  קובץ שיטות קמאי על בבא בתרא   Chapters (inherited)  10        141       5        0           
+7559  קובץ שיטות קמאי על בבא מציעא  Chapters (inherited)  10        209       8        0           
+7560  קובץ שיטות קמאי על בבא קמא    Chapters (inherited)  10        105       5        0           
+7547  קובץ שיטות קמאי על ביצה       Chapters (inherited)  5         51        2        0           
+7573  קובץ שיטות קמאי על בכורות     Chapters (inherited)  9         341       7        0           
+7545  קובץ שיטות קמאי על ברכות      Chapters (inherited)  9         454       6        0           
+7566  קובץ שיטות קמאי על גיטין                            0         0         0        2           
+7561  קובץ שיטות קמאי על הוריות     Chapters (inherited)  3         3         1        0           
+7548  קובץ שיטות קמאי על חגיגה      Chapters (inherited)  3         33        2        0           
+7574  קובץ שיטות קמאי על חולין                            0         0         0        0           
+7567  קובץ שיטות קמאי על יבמות      Chapters (inherited)  16        579       13       0           
+7549  קובץ שיטות קמאי על יומא       Chapters (inherited)  8         156       6        0           
+7575  קובץ שיטות קמאי על כריתות     Chapters (inherited)  6         140       4        0           
+7568  קובץ שיטות קמאי על כתובות     Chapters (inherited)  13        457       11       1           
+7550  קובץ שיטות קמאי על מגילה      Chapters (inherited)  4         218       2        0           
+7576  קובץ שיטות קמאי על מדות                             0         0         0        34          
+7551  קובץ שיטות קמאי על מועד קטן   Chapters (inherited)  3         39        1        0           
+7562  קובץ שיטות קמאי על מכות       Chapters (inherited)  3         77        2        0           
+7577  קובץ שיטות קמאי על מנחות      Chapters (inherited)  13        188       10       0           
+7578  קובץ שיטות קמאי על מעילה      Chapters (inherited)  6         50        3        0           
+7546  קובץ שיטות קמאי על נדה        Chapters (inherited)  10        94        4        0           
+7569  קובץ שיטות קמאי על נדרים      Chapters (inherited)  11        105       6        0           
+7570  קובץ שיטות קמאי על נזיר       Chapters (inherited)  9         82        7        1           
+7571  קובץ שיטות קמאי על סוטה       Chapters (inherited)  9         111       8        0           
+7552  קובץ שיטות קמאי על סוכה       Chapters (inherited)  5         153       4        0           
+7563  קובץ שיטות קמאי על סנהדרין    Chapters (inherited)  11        255       6        1           
+7564  קובץ שיטות קמאי על עבודה זרה  Chapters (inherited)  5         131       4        0           
+7553  קובץ שיטות קמאי על עירובין    Chapters (inherited)  10        245       8        0           
+7579  קובץ שיטות קמאי על ערכין      Chapters (inherited)  9         185       6        0           
+7554  קובץ שיטות קמאי על פסחים      Chapters (inherited)  10        336       6        1           
+7572  קובץ שיטות קמאי על קידושין    Chapters (inherited)  4         183       3        0           
+7580  קובץ שיטות קמאי על קנים                             0         0         0        15          
+7555  קובץ שיטות קמאי על ראש השנה   Chapters (inherited)  4         78        3        0           
+7565  קובץ שיטות קמאי על שבועות     Chapters (inherited)  8         298       6        0           
+7556  קובץ שיטות קמאי על שבת        Chapters (inherited)  24        515       17       0           
+7581  קובץ שיטות קמאי על תמורה      Chapters (inherited)  7         16        2        0           
+7582  קובץ שיטות קמאי על תמיד       Chapters (inherited)  7         136       5        0           
+7557  קובץ שיטות קמאי על תענית      Chapters (inherited)  4         15        1        0           
