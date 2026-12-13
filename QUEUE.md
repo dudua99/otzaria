@@ -21,6 +21,8 @@
 7041b bug (13.12 PRIORITY — our PR #7041: workspace name grayer per Nathaniel; notes/7041b.md)
 6406b bug (13.12 PRIORITY — our PR #6406: merge dev + test locking the agreed order; notes/6406b.md)
 6964b bug (13.12 PRIORITY — menu wording per Bshlomecha "הצג בספר זה מפרש יחיד"; notes/6964b.md; Closes #6964)
+7146b feature (13.12 PRIORITY — palmoni5 approved: draw a closed-hand Windows cursor + images + performance numbers; same branch fix/pdf-hand-grabbing-cursor-7146; notes/7146b.md)
+7199p bug (13.12 PRIORITY — palmoni5 on our PR #7223: measure efficiency/performance on real library v41, before/after; notes/7199p.md)
 6964s bug (13.12 PRIORITY — real-app Linux shots for READY 6964b per notes/linuxshots/SHOTS.md: branch fix/single-commentator-label-6964 @ 48500ecc74 vs upstream/dev 6f0668b34; a text book with several commentators (e.g. בראשית), open the commentators menu and show the single-commentator item before ("הצג רק מפרש אחד (נשמר לספר)") / after ("הצג בספר זה מפרש יחיד"); push qa-shots/6964-real; result prbody/6964s-fix with BODY.md = 6964b-fix BODY with the shots section filled; no code)
 6964bq bug (13.12 PRIORITY — independent QA on READY 6964b per QA.md: branch fix/single-commentator-label-6964 @ 48500ecc74; check the label against Bshlomecha on #6964 and the English string; result prbody/6964bq-qa)
 7020bq bug (13.12 PRIORITY — independent QA on READY 7020b per QA.md: draft PR #7020 branch feat/rename-script-setting-label-6996v6 @ eef82cae77; tab stays "כתב" per Bshlomecha; check every changed label against his comment; shots qa-shots/7020-real; result prbody/7020bq-qa with final BODY.md + PR title)
