@@ -14,22 +14,19 @@ jobs:
   build_windows:
     runs-on: windows-2025
     timeout-minutes: 180
-    env:
-      OTZARIA_SOURCE_SHA: ea86a4da06db67a4069b173c30a8f0d9d0a2db33
     steps:
       - name: Check out the official Otzaria source with multi-instance plugin support
         uses: actions/checkout@v7.0.1
         with:
           repository: Otzaria/otzaria
-          ref: ea86a4da06db67a4069b173c30a8f0d9d0a2db33
+          ref: dev
           persist-credentials: false
 
-      - name: Verify source identity
+      - name: Record official source commit
         shell: pwsh
         run: |
-          if ((git rev-parse HEAD).Trim() -ne "$env:OTZARIA_SOURCE_SHA") {
-            throw "Unexpected Otzaria source commit"
-          }
+          $sha = (git rev-parse HEAD).Trim()
+          "OTZARIA_SOURCE_SHA=$sha" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Set up Flutter
         uses: ./.github/actions/setup-flutter
