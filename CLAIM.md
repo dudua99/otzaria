@@ -1,1 +1,1 @@
-note: prbody/593s13-fix was written concurrently by another worker (1d71041d2b); my identical NOT-A-BUG result was not pushed
+done: prbody/593s13-fix f8a11708ff30f8eedc6614366463ed8b5459c013 — owner worker 99-U2 (claim 10:15:26Z). 99-U6 pushed a wrong result here by mistake; corrected with the same NOT READY conclusion (2026-12-13T10:16:05Z)
