@@ -25,6 +25,8 @@
 7041s bug (13.12 PRIORITY — real-app Linux shots for READY 7041b: branch feat/workspace-name-top-bar-7033 @ 14d7e4cf6 vs upstream/dev 6f0668b34; reading screen 1280 + library 1280 + reading 700, light and dark, two workspaces so the name shows; push qa-shots/7041-real; result prbody/7041s-fix with 7041b-fix BODY + shots section; no code)
 7041bq bug (13.12 PRIORITY — independent QA on READY 7041b per QA.md: PR #7041 branch feat/workspace-name-top-bar-7033 @ 14d7e4cf6; Nathaniel asked "grayer": check the contrast reasoning (outline 3:1 vs text 4.5:1); result prbody/7041bq-qa)
 6980g bug (13.12 PRIORITY — palmoni5: fix #6980 in the library generator; prepare a PATCH only, no PR anywhere; notes/6980g.md)
+7041c bug (13.12 PRIORITY — Y-PLONI on our PR #7041: gray separator between workspace name and tabs; notes/7041c.md)
+7020c bug (13.12 PRIORITY — Bshlomecha on our PR #7020: "גופן הספר" and "רוחב העמוד"; notes/7020c.md)
 7146bq feature (13.12 PRIORITY — independent QA on READY 7146b per QA.md: branch fix/pdf-hand-grabbing-cursor-7146 @ 64097779a3; check the fist glyph code path, cache by (shape, DPR), equality, fallback, the defaultTargetPlatform switch, performance numbers and images qa-shots/7146-real (pixel data only, never open images); result prbody/7146bq-qa with final BODY.md)
 7146b feature (13.12 PRIORITY — palmoni5 approved: draw a closed-hand Windows cursor + images + performance numbers; same branch fix/pdf-hand-grabbing-cursor-7146; notes/7146b.md)
 7199p bug (13.12 PRIORITY — palmoni5 on our PR #7223: measure efficiency/performance on real library v41, before/after; notes/7199p.md)
