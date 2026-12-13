@@ -1,1 +1,1 @@
-claimed 2026-12-13T10:42:47Z UTC by worker 99-U6: QA of 7060s13 (feat/find-ref-open-all-commentators-7060) by worker 99-U6
+done: prbody/7060s13-qa 9a079d132f3a596292b06c01f7d5ab015401d779 (2026-12-13T10:47:00Z)
