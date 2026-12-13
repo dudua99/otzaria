@@ -21,6 +21,7 @@
 7041b bug (13.12 PRIORITY — our PR #7041: workspace name grayer per Nathaniel; notes/7041b.md)
 6406b bug (13.12 PRIORITY — our PR #6406: merge dev + test locking the agreed order; notes/6406b.md)
 6964b bug (13.12 PRIORITY — menu wording per Bshlomecha "הצג בספר זה מפרש יחיד"; notes/6964b.md; Closes #6964)
+7020bq bug (13.12 PRIORITY — independent QA on READY 7020b per QA.md: draft PR #7020 branch feat/rename-script-setting-label-6996v6 @ eef82cae77; tab stays "כתב" per Bshlomecha; check every changed label against his comment; shots qa-shots/7020-real; result prbody/7020bq-qa with final BODY.md + PR title)
 6969bq bug (13.12 PRIORITY — independent QA on READY 6969b per QA.md: PR #6969 branch feat/search-filter-select-all-matching-6944 @ 9fc4fa0b4a; check reading (a) vs (b) in 6969b-fix VERDICT against notes/6969b.md and #933; shots qa-shots/6969-real; result prbody/6969bq-qa with final BODY.md)
 7042bq bug (13.12 PRIORITY — independent QA on READY 7042b per QA.md: branch fix/android-fullscreen-restore-7042b; keep the ANDROID-LOCAL-CHECK line from 7042b-fix on VERDICT line 2; Refs #7042)
 7146q bug (13.12 PRIORITY — independent QA on READY 7146s13 per QA.md: branch fix/pdf-hand-grabbing-cursor-7146; Refs #7146; note the Windows no-visible-change caveat stays in BODY)
