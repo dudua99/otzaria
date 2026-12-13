@@ -1,2 +1,1 @@
-claim 6964s13
-2026-12-13T10:03:10Z UTC — worker 99-U2: SWEEP 13.12 item #6964
+done: prbody/6964s13-fix ec8176031ecf99d52fa8b4cf4ca1558f94bd652f
