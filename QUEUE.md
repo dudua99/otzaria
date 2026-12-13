@@ -21,6 +21,8 @@
 7041b bug (13.12 PRIORITY — our PR #7041: workspace name grayer per Nathaniel; notes/7041b.md)
 6406b bug (13.12 PRIORITY — our PR #6406: merge dev + test locking the agreed order; notes/6406b.md)
 6964b bug (13.12 PRIORITY — menu wording per Bshlomecha "הצג בספר זה מפרש יחיד"; notes/6964b.md; Closes #6964)
+7042bq bug (13.12 PRIORITY — independent QA on READY 7042b per QA.md: branch fix/android-fullscreen-restore-7042b; keep the ANDROID-LOCAL-CHECK line from 7042b-fix on VERDICT line 2; Refs #7042)
+7146q bug (13.12 PRIORITY — independent QA on READY 7146s13 per QA.md: branch fix/pdf-hand-grabbing-cursor-7146; Refs #7146; note the Windows no-visible-change caveat stays in BODY)
 7194a bug (13.12 PRIORITY — Android, Y-PLONI asked us; "database is locked" in PatchApplier after an interrupted update; notes/7194a.md; Closes #7194 only with proven root)
 7042a bug (13.12 PRIORITY — Android, Y-PLONI asked us; app turns full screen after heavy book/plugin + quick switch to another app; notes/7042a.md)
 6996s7 bug (13.12 PRIORITY — Y-PLONI answered: search "לאכול האתרוג בשמיני" gap 23 finds less than Bar-Ilan; notes/6996s7.md; Refs #6996 only)
