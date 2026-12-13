@@ -1,1 +1,1 @@
-claimed 2026-12-13T11:04:31Z UTC by worker 99-U6: fix 7042b (Android fullscreen restored without system UI mode) by worker 99-U6
+done: prbody/7042b-fix 11613a6c4a8f3655338005c63f1e468759aceb1b (2026-12-13T11:10:40Z)
