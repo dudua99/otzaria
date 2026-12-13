@@ -1,0 +1,10 @@
+NOT READY
+NEEDS REPORT: אף אחד משלושת הכיוונים של notes/7050t.md לא הוכח — באפליקציה אין כתיבה למסד המצורף או לרישום בהפעלה. מה שחסר: שני דוחות רצופים מאותו מחשב עם settings key-attached-libraries (ה-fingerprint ‏size/modifiedMs/dbVersion נשמר שם, ובדוח האבחון הוא לא נאסף בכלל — app_info_service.dart:221-238), ו-dir /T:W של otzarya-unofficial-books.db ושל -wal/-shm לפני ואחרי הפעלה. בנוסף: איזה כלי חיצוני (תוסף / סקריפט של "מאגר ספרים לא רשמי") כותב לקובץ.
+מה נבדק (upstream/dev 6f0668b34, קוד + ניסוי SQLite אמיתי):
+1) בדיקת העדכון בהפעלה (runScheduledCheck → check, attached_library_update_service.dart:199-286): במסד לא רשמי היא רק מורידה ומאמתת מניפסט. בכשל רשת (המקרה בדוח, 9.12 ו-10.12) או כשאין גרסה חדשה — רק _set למצב בזיכרון ו-_savePending ב-Settings. אין כתיבה לקובץ המסד ואין _commit לרישום. התקנה אוטומטית רק כשהמסד רשמי (library.isOfficial), וכאן הוא imported ולא רשמי. גם adoptManualCopies ו-restorePending לא נוגעים בו: אין רשומה ב-OfficialAttachedLibraries, ו-pending לא קיים כשהבדיקה נכשלת.
+   סטטוסי העדכון ב-AttachedLibrariesBloc (_onUpdatesChanged) מפיקים רק הודעות, לא RefreshLibrary. RefreshLibrary נשלח רק מ-_onChanged, כלומר אחרי _commit שבאמת שינה את הרישום.
+2) כל פתיחה של מסד מצורף באפליקציה היא read-only (openUntrustedReadOnlyDatabase: mode=readOnly + query_only, ובמסד WAL גם immutable=1): probe, registry, external links, caches ו-DatabaseLibraryProvider. ניסוי עם SQLite אמיתי (WAL ו-DELETE): פתיחה RO, קריאה וסגירה לא שינו את גודל הקובץ ולא את ה-mtime שלו. חיבור RO לא יכול לעשות checkpoint. לכן כיוון 3 (checkpoint בסגירה) נשלל.
+3) round-trip של AttachedLibrary (toJson/fromJson מול props, attached_library.dart:296-380) שלם, כולל fingerprint. רשומה שנשמרה זהה לזו שנטענת, ולכן _refresh לא מסמן שינוי כשהקובץ לא השתנה.
+4) כיוון 2 (עדכון אמיתי בונה את כל העץ ומציג שכבת טעינה) נכון — הוכח ב-7050r (r5). אבל זה לא מסביר "בכל הפעלה" כשאין עדכון (הבדיקה נכשלה ברשת), ושינוי ההתנהגות הוא החלטת מתחזקים.
+מסקנה: "בכל הפעלה" מחייב כותב חיצוני לקובץ (או שינוי mtime ע"י Windows/אנטי-וירוס/גיבוי). בלי נתונים — לפי NO GUESSING לא נכתב תיקון.
+לא נדחף ענף קוד. אין הגדרה חדשה. Refs #7050.
