@@ -1,2 +1,1 @@
-claim qa-6610v2
-2026-12-13 09:19:00 UTC — independent QA of fix/inline-markers-single-render-6610-v3 per QA.md
+done: prbody/6610v2-qa 077a9b59b9886553a2ea60c97141ea26c0f75744 (no branch commits; head cef5af0cd)
