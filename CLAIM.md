@@ -1,1 +1,1 @@
-claimed 2026-12-13T10:59:34Z UTC by worker 99-U6: real-app/fix item 7144s (worker 99-U6)
+done: prbody/7144s-fix 40625ef67bdafc7a8842e74f36dd89075a6406f8 (shots already at qa-shots/7144-real cd69d31c6 by the QA run) (2026-12-13T11:00:10Z)
