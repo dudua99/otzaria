@@ -1,1 +1,1 @@
-claimed 2026-12-13T11:10:56Z UTC by worker 99-U6: fix 7020b (rework PR #7020 per Bshlomecha) by worker 99-U6
+done: prbody/7020b-fix acc3fb360e40b6fe739e9de76b2c71670a4c45ce (2026-12-13T11:24:27Z)
