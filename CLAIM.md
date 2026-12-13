@@ -1,1 +1,1 @@
-claimed 2026-12-13T09:21:04Z UTC by cloud worker 99-U4: SWEEP 13.12 #6980 (navigation headings missing)
+done: prbody/6980s13-fix 9c300c4945 2026-12-13T09:21:43Z UTC
