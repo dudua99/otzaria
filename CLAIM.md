@@ -1,1 +1,1 @@
-claimed 2026-12-13T11:45:19Z UTC by worker 99-U6: real-app Linux shots for 7041b (worker 99-U6)
+done: prbody/7041s-fix 54b7029eeae8161f23e32823bf542c0fe12bc9fd qa-shots/7041-real 919e502cb (2026-12-13T11:51:53Z)
