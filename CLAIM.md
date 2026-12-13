@@ -1,1 +1,1 @@
-claimed 2026-12-13T11:42:39Z UTC by cloud worker: 7146b closed-hand Windows cursor on fix/pdf-hand-grabbing-cursor-7146
+done: prbody/7146b-fix 85364d390df18abde0d50054c499b4d2b188dffc, branch fix/pdf-hand-grabbing-cursor-7146 @ 64097779a3 (2026-12-13T12:37:28Z)
