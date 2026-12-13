@@ -7,6 +7,8 @@
 7071q bug   (10.12 PRIORITY — independent QA on 7071 (page shape "אין פירוש בקטע זה" instead of another daf): flicker/window edges; SAME branch before the PR; notes/7071q.md)
 6990bs bug (13.12 PRIORITY — real-app Linux shots for READY 6990b (print preview of book 8470 lines 36–38, before/after); notes/6990bs.md; no code change, no PR)
 7050t bug (13.12 PRIORITY — report 29705a59 data for 7050s13 NEEDS REPORT: attached library with auto-update checked every launch; notes/7050t.md)
+7194b bug (13.12 PRIORITY — report data for 7194a: library internal not SD; update succeeded 80 s after in-app "clear cache" -> find the lock holder it closes; notes/7194b.md)
+6980t bug (13.12 PRIORITY — report data for 6980s13: text book "קובץ שיטות קמאי על עבודה זרה", 21k lines, partiallyLoaded, library v38; notes/6980t.md)
 7194a bug (13.12 PRIORITY — Android, Y-PLONI asked us; "database is locked" in PatchApplier after an interrupted update; notes/7194a.md; Closes #7194 only with proven root)
 7042a bug (13.12 PRIORITY — Android, Y-PLONI asked us; app turns full screen after heavy book/plugin + quick switch to another app; notes/7042a.md)
 6996s7 bug (13.12 PRIORITY — Y-PLONI answered: search "לאכול האתרוג בשמיני" gap 23 finds less than Bar-Ilan; notes/6996s7.md; Refs #6996 only)
