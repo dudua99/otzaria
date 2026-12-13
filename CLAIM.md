@@ -1,1 +1,1 @@
-claimed 2026-12-13T09:32:29Z UTC by worker 99-U6: fix 7131s13 (sweep 13.12: in-book search problem)
+done: prbody/7131s13-fix 775b16a89df68d52ffe3a27fb131236fd480f072 (2026-12-13T09:33:27Z)
