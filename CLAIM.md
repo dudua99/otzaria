@@ -1,2 +1,1 @@
-claim 3282s13
-2026-12-13T10:16:20Z UTC — worker 99-U2
+done: prbody/3282s13-fix 888e975c7cfa0ce9dbc8e91225d20c2428b950a8
