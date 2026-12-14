@@ -48,3 +48,9 @@ test/library/models/get_companion_book_test.dart | kept
 test/library/bloc/library_refresh_request_ids_test.dart | kept
 test/library/bloc/library_category_preview_state_test.dart | kept
 test/library/bloc/library_preview_navigation_test.dart | kept
+test/attached_libraries/attached_library_security_test.dart | batch ta9-5
+test/attached_libraries/attached_library_probe_test.dart | kept
+test/attached_libraries/attached_toc_lifecycle_test.dart | kept
+test/attached_libraries/attached_file_path_test.dart | kept
+test/attached_libraries/attached_library_catalog_test.dart | kept
+test/attached_libraries/attached_library_registry_test.dart | kept
