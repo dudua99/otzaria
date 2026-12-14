@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7245q bug (14.12 PRIORITY — independent QA + real-app shots for READY 7245s14; notes/7245q.md; result prbody/7245q-qa)
 7101p bug (14.12 PRIORITY — palmoni5: default width in percent, stored as fixed width; 50% of screen computed once; notes/7101p.md; Refs #7101)
 7280q bug (14.12 PRIORITY — independent QA + real-app shots for READY 7280s14; notes/7280q.md; result prbody/7280q-qa)
 7281q bug (14.12 PRIORITY — independent QA for READY 7281s14 + verify the root cause on library v43 (reporter's), report facts in notes/7281q.md; result prbody/7281q-qa)
