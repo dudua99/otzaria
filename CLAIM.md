@@ -12,3 +12,41 @@ test/text_book/toc_filter_test.dart | kept | batch ta1-1
 test/text_book/available_commentators_user_book_test.dart | skipped(open PR) | batch ta1-1
 test/text_book/commentators_closed_library_test.dart | skipped(open PR) | batch ta1-1
 test/text_book/per_book_reading_metrics_test.dart | skipped(open PR) | batch ta1-1
+test/text_book/bloc/apply_display_patch_test.dart | kept | batch ta1-2
+test/text_book/bloc/background_full_content_loading_test.dart | kept | batch ta1-2
+test/text_book/bloc/book_load_diagnostics_test.dart | kept | batch ta1-2
+test/text_book/bloc/book_sort_order_loading_test.dart | kept | batch ta1-2
+test/text_book/bloc/commentary_display_flags_test.dart | kept | batch ta1-2
+test/text_book/bloc/commentary_links_no_not_found_flash_test.dart | skipped(open PR) | batch ta1-2
+test/text_book/bloc/content_failure_toc_error_handled_test.dart | kept | batch ta1-2
+test/text_book/bloc/content_has_nikud_test.dart | kept | batch ta1-2
+test/text_book/bloc/content_warm_budget_test.dart | kept | batch ta1-2
+test/text_book/bloc/content_window_budget_test.dart | kept | batch ta1-2
+test/text_book/bloc/continuous_reading_mode_test.dart | kept | batch ta1-2
+test/text_book/bloc/deep_link_select_test.dart | kept | batch ta1-2
+test/text_book/bloc/heading_section_selection_test.dart | kept | batch ta1-2
+test/text_book/bloc/hidden_commentator_visibility_test.dart | skipped(open PR) | batch ta1-2
+test/text_book/bloc/highlight_line_when_visible_test.dart | kept | batch ta1-2
+test/text_book/bloc/initial_anchor_markers_single_render_test.dart | kept | batch ta1-2
+test/text_book/bloc/inline_notes_commentator_test.dart | skipped(open PR) | batch ta1-2
+test/text_book/bloc/links_load_coalescing_test.dart | kept | batch ta1-2
+test/text_book/bloc/links_load_failure_retry_test.dart | skipped(open PR) | batch ta1-2
+test/text_book/bloc/links_retention_test.dart | kept | batch ta1-2
+test/text_book/bloc/navigation_links_refresh_test.dart | kept | batch ta1-2
+test/text_book/bloc/page_shape_tab_layout_links_test.dart | kept | batch ta1-2
+test/text_book/bloc/per_book_commentators_save_test.dart | kept | batch ta1-2
+test/text_book/bloc/per_book_continuous_initial_load_test.dart | kept | batch ta1-2
+test/text_book/bloc/search_highlight_lifecycle_test.dart | kept | batch ta1-2
+test/text_book/bloc/search_result_lines_semantics_test.dart | kept | batch ta1-2
+test/text_book/bloc/selected_link_types_persistence_test.dart | kept | batch ta1-2
+test/text_book/bloc/smart_highlight_restore_test.dart | kept | batch ta1-2
+test/text_book/bloc/split_pane_warming_test.dart | kept | batch ta1-2
+test/text_book/bloc/text_book_bloc_test.dart | skipped(open PR) | batch ta1-2
+test/text_book/bloc/text_book_state_test.dart | kept | batch ta1-2
+test/text_book/bloc/update_links_era_preload_test.dart | kept | batch ta1-2
+test/text_book/bloc/update_links_sequential_test.dart | fixed-weak | batch ta1-2
+test/text_book/bloc/update_search_text_highlight_clear_test.dart | kept | batch ta1-2
+test/text_book/bloc/visible_indices_after_scroll_test.dart | kept | batch ta1-2
+test/text_book/bloc/visible_indices_stale_emit_test.dart | kept | batch ta1-2
+test/text_book/bloc/visible_indices_throttle_test.dart | refactor+removed-dup | batch ta1-2
+test/text_book/bloc/visible_positions_filter_test.dart | kept | batch ta1-2
