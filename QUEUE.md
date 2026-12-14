@@ -73,6 +73,7 @@ qa-ta9-13 test-qa (14.12 PRIORITY — independent QA of READY prbody/ta9-13-fix 
 6715q bug (14.12 PRIORITY — FindRef result click closes the dialog without opening a tab; new facts from the app report in notes/rep/6715.md; notes/6715q.md)
 7094fd feature-default (14.12 PRIORITY — palmoni5 milestoned #7094; implement option ב: hover on a section in the commentaries tab tree shows its full text; draft; notes/7094fd.md; Refs #7094)
 7145g feature (14.12 PRIORITY — Nathaniel approved an 'איפוס סינון' chip that resets filter+options and keeps the words; draft; notes/7145g.md; Refs #7145)
+7351w feature (14.12 — DRAFT PR for the maintainers: palmoni5 said 'לא נראה לי', Y-PLONI answered that one part is relevant: 'בדיקה בחזרה מהמזעור או מהשינה'. Implement ONLY that: when the app window returns from minimize / the system resumes from sleep, run the existing update check, throttled (no more than once per several hours, reuse the existing check), NO new setting; open as --draft with both quotes in the body; full thread notes/in/7351.md; Refs #7351)
 7334fd feature-default (14.12 — reports panel: explain pending issue instead of missing GitHub button; notes/7334fd.md; Closes #7334)
 7265fd feature-default (14.12 — Scope menu toggle; maintainers undecided → implement default as PR; notes/7265fd.md; Refs #7265)
 7049fd feature-default (14.12 — Settings language tile to System tab; maintainers undecided → implement default as draft PR; notes/7049fd.md; Refs #7049)
