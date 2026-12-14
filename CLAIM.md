@@ -1,3 +1,2 @@
-claim fix-icons11s
-2026-12-14T17:04:11Z UTC
-worker 99-U5: real-app nav-rail shots before/after (notes/icons11s.md)
+done: prbody/icons11s-shots 17d4335c7713d76b418f07b4c413df3ad485497a
+2026-12-14T17:17:02Z UTC
