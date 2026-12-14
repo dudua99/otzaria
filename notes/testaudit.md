@@ -35,6 +35,8 @@ Decide ONE verdict per test, with evidence:
 - **FIX-WEAK** — tests real behavior but would not catch a break: only `isNotNull`/type/`isNotEmpty` where the exact value is known; `findsWidgets` where the count matters; asserting before async work finished (missing pump/settle/await); timing-based flakiness; wrong subject (asserts on a fake instead of the real code). **Proof required (mutation check):** in a scratch copy of lib (git worktree; `git stash` forbidden), break the behavior with a one-line mutation → the OLD test still PASSES and the NEW test FAILS; restore. Put the mutation in the table.
 - **REFACTOR** — near-identical copies → one table-driven test or a shared helper. Every input/expected pair is preserved; no assertion is lost.
 
+**Name vs input (coordinator, 14.12):** if a test's NAME promises a behavior that really exists in lib (a fallback, an edge case, an error path) but its input does not exercise it, it is FIX-WEAK (make the input match the name, prove with a mutation), NEVER REMOVE-DUP — even if its current assertion duplicates another test.
+
 Protected — never REMOVE, only FIX-WEAK or merge:
 - a test whose name/group carries an issue tag (`issue #NNN`, `#NNN`): regression tests are run by a bot per closed issue. If two such tests are true duplicates, keep one and put ALL their issue tags in the kept test's name.
 - enforcement/meta tests (ui_lint_test.dart, anything listed in CI_ENFORCEMENT.md, tests that scan the repo sources, l10n catalog tests), `test/design_system/contracts/`, `testResponsive` scenes (AGENTS.md requires them), goldens.
