@@ -453,7 +453,11 @@ void main() {
             await chunks.close();
             await _pumpUntilFound(
               tester,
-              find.text(LibraryMessages.hebrewBookDownloadError),
+              find.text(
+                UiSnack.withoutFinalPeriod(
+                  LibraryMessages.hebrewBookDownloadError,
+                ),
+              ),
             );
             await ErrorLogFile.flushPending();
             expect(find.text('הורדת הקובץ'), findsNothing);
@@ -585,7 +589,7 @@ void main() {
         MockClient((_) async => http.Response('', 404)),
       );
 
-      expect(shown, 'שגיאה בהורדת הספר: השרת החזיר 404.');
+      expect(shown, 'שגיאה בהורדת הספר: השרת החזיר 404');
     });
   });
 

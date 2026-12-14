@@ -241,7 +241,11 @@ void main() {
         await tester.pump();
         await tester.pump();
         expect(
-          find.text(LibraryMessages.unrecognizedHebrewBooksFiles(2)),
+          find.text(
+            UiSnack.withoutFinalPeriod(
+              LibraryMessages.unrecognizedHebrewBooksFiles(2),
+            ),
+          ),
           findsOneWidget,
         );
         await tester.pump(const Duration(seconds: 10));

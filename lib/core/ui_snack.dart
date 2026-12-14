@@ -182,7 +182,7 @@ class UiSnack {
     bool showCloseButton = false,
     VoidCallback? onTap,
   }) {
-    message = withFinalPeriod(message);
+    message = withoutFinalPeriod(message);
     // החלון נקבע פעם אחת, כדי שכל ההמשך (גם אחרי פריים) יוצג באותו חלון.
     final keys = window ?? AppWindowKeys.current;
     final navigator = keys.navigator;
@@ -303,24 +303,23 @@ class UiSnack {
     _liveSlots.remove(slot);
   }
 
-  /// כל הודעה קופצת מסתיימת בסימן פיסוק (#7148): בלעדיו נוספת נקודה.
-  /// מירכאה או סוגר אחרי סימן פיסוק נחשבים כסיום; קישור או נתיב בסוף נשארים בלי נקודה.
+  /// הודעה קופצת מסתיימת בלי נקודה (#7148, החלטת Y-PLONI): נקודה אחת בסוף,
+  /// אחרי אות או אחרי מירכאה/סוגר, יורדת; נקודות פנימיות נשארות. שלוש נקודות,
+  /// מספר או גרסה, קישור או נתיב, ונקודה בתוך מירכאות/סוגריים — נשארים.
   @visibleForTesting
-  static String withFinalPeriod(String message) {
+  static String withoutFinalPeriod(String message) {
     final text = message.trimRight();
-    var end = text.length;
-    while (end > 0 && _closers.contains(text[end - 1])) {
-      end--;
-    }
-    if (end == 0 || _terminals.contains(text[end - 1])) return message;
-    // קישור או נתיב בסוף ההודעה: נקודה אחריו נראית כחלק ממנו.
+    if (text.length < 2 || !text.endsWith('.')) return message;
+    if (!_beforeFinalPeriod.hasMatch(text[text.length - 2])) return message;
     final lastWord = text.substring(text.lastIndexOf(RegExp(r'\s')) + 1);
     if (lastWord.contains('/') || lastWord.contains('\\')) return message;
-    return '$text.';
+    return text.substring(0, text.length - 1);
   }
 
-  static const _terminals = '.!?…:;؟。！？．：';
-  static const _closers = '"\')]}»”’״׳';
+  static final _beforeFinalPeriod = RegExp(
+    '[\\p{L}"\')\\]}»”’״׳]',
+    unicode: true,
+  );
 
   // ── קבועי טקסט — הערכים מרוכזים ב-CommonMessages ────────────────────────────
   static const String textCopied = CommonMessages.textCopied;

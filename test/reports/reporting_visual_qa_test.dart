@@ -674,31 +674,31 @@ void main() {
       await tester.tap(find.text('open actual report'));
       await waitForAppReportForm(tester);
       await click(tester, 'app-report-send');
-      expect(find.text('Enter a report title.'), findsOneWidget);
+      expect(find.text('Enter a report title'), findsOneWidget);
       await clearSnack(tester);
       await enter(tester, 'app-report-title', 'כותרת המשתמש נשמרת');
       await click(tester, 'app-report-send');
       expect(
-        find.text('Describe the problem so we can investigate it.'),
+        find.text('Describe the problem so we can investigate it'),
         findsOneWidget,
       );
       await clearSnack(tester);
       await enter(tester, 'app-report-description', 'תיאור המשתמש אינו מתורגם');
       await click(tester, 'app-report-send');
       expect(
-        find.text('Enter a valid email address so we can contact you.'),
+        find.text('Enter a valid email address so we can contact you'),
         findsOneWidget,
       );
       await clearSnack(tester);
       await enter(tester, 'app-report-email', 'invalid@');
       await click(tester, 'app-report-send');
-      expect(find.text('The email address is invalid.'), findsOneWidget);
+      expect(find.text('The email address is invalid'), findsOneWidget);
       await clearSnack(tester);
       await enter(tester, 'app-report-email', 'qa@example.com');
       await click(tester, 'app-report-send');
       expect(
         find.text(
-          'Sending did not finish. Your content remains in the draft and can be edited or queued.',
+          'Sending did not finish. Your content remains in the draft and can be edited or queued',
         ),
         findsOneWidget,
       );
@@ -712,7 +712,7 @@ void main() {
       expect(find.byType(AppReportDialog), findsNothing);
       expect(
         find.text(
-          'The draft was saved. It will reopen next time you open the report form.',
+          'The draft was saved. It will reopen next time you open the report form',
         ),
         findsOneWidget,
       );
@@ -728,7 +728,7 @@ void main() {
       expect(find.byType(AppReportDialog), findsNothing);
       expect(
         find.text(
-          'The report was queued. You can manage or export it in Settings.',
+          'The report was queued. You can manage or export it in Settings',
         ),
         findsOneWidget,
       );
@@ -799,7 +799,10 @@ void main() {
     );
     await pumpUntilReport(
       tester,
-      () => find.text(ReportMessages.reportUpdated).evaluate().isNotEmpty,
+      () => find
+          .text(UiSnack.withoutFinalPeriod(ReportMessages.reportUpdated))
+          .evaluate()
+          .isNotEmpty,
       reason: 'The edited report must finish redaction and be saved.',
     );
     final saved = (await tester.runAsync(service.getPendingReports))!.single;
@@ -968,7 +971,9 @@ void main() {
         );
         await tester.tap(save);
         final invalidEmail = find.text(
-          label(ReportMessages.appReportInvalidEmail),
+          UiSnack.withoutFinalPeriod(
+            label(ReportMessages.appReportInvalidEmail),
+          ),
         );
         await pumpUntilReport(
           tester,
@@ -1070,9 +1075,11 @@ void main() {
       expect(find.byType(AppDialog), findsNothing);
       expect(
         find.text(
-          resolveSettingsText(
-            ReportMessages.reportUpdated,
-            language: SettingsLanguage.english,
+          UiSnack.withoutFinalPeriod(
+            resolveSettingsText(
+              ReportMessages.reportUpdated,
+              language: SettingsLanguage.english,
+            ),
           ),
         ),
         findsOneWidget,
@@ -1099,9 +1106,11 @@ void main() {
       await nativeWork(tester);
       expect(
         find.text(
-          resolveSettingsText(
-            ReportMessages.detailsRequired,
-            language: SettingsLanguage.english,
+          UiSnack.withoutFinalPeriod(
+            resolveSettingsText(
+              ReportMessages.detailsRequired,
+              language: SettingsLanguage.english,
+            ),
           ),
         ),
         findsOneWidget,

@@ -29,7 +29,9 @@ void main() {
     BuildContext context,
   ) async {
     final message = find.text(
-      reportText(context, ReportMessages.correctionUnavailable),
+      UiSnack.withoutFinalPeriod(
+        reportText(context, ReportMessages.correctionUnavailable),
+      ),
     );
     for (var i = 0; i < 500; i++) {
       if (message.evaluate().isNotEmpty ||
@@ -208,7 +210,10 @@ void main() {
     );
 
     expect(find.byType(RegularReportTab), findsNothing);
-    expect(find.text(reportText(context, selfEdit)), findsOneWidget);
+    expect(
+      find.text(reportText(context, selfEdit)),
+      findsOneWidget,
+    );
     UiSnack.hide();
     await tester.pumpAndSettle();
   });
@@ -226,7 +231,11 @@ void main() {
     expect(find.byType(RegularReportTab), findsNothing);
     expect(find.text(reportText(context, selfEdit)), findsNothing);
     expect(
-      find.text(reportText(context, ReportMessages.correctionUnavailable)),
+      find.text(
+        UiSnack.withoutFinalPeriod(
+          reportText(context, ReportMessages.correctionUnavailable),
+        ),
+      ),
       findsOneWidget,
     );
     UiSnack.hide();
@@ -269,7 +278,11 @@ void main() {
 
     expect(find.byType(RegularReportTab), findsNothing);
     expect(
-      find.text(reportText(context, ReportMessages.correctionUnavailable)),
+      find.text(
+        UiSnack.withoutFinalPeriod(
+          reportText(context, ReportMessages.correctionUnavailable),
+        ),
+      ),
       findsOneWidget,
     );
     UiSnack.hide();

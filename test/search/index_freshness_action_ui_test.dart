@@ -135,7 +135,11 @@ void main() {
             matching: find.byType(TextButton),
           );
           final messageRect = tester.getRect(
-            find.text(LibraryMessages.searchResultContentDrifted),
+            find.text(
+              UiSnack.withoutFinalPeriod(
+                LibraryMessages.searchResultContentDrifted,
+              ),
+            ),
           );
           final actionRect = tester.getRect(action);
           expect(actionRect.top, greaterThan(messageRect.bottom));

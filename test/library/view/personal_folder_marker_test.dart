@@ -302,7 +302,9 @@ void main() {
             expect(find.text('מחק מהספרייה'), findsNothing);
             if (duringDialog) {
               expect(
-                find.text(LibraryMessages.folderRemovalBusy),
+                find.text(
+                  UiSnack.withoutFinalPeriod(LibraryMessages.folderRemovalBusy),
+                ),
                 findsOneWidget,
               );
             }

@@ -1405,7 +1405,10 @@ void main() {
 
         if (expected.isEmpty) {
           expect(harness.addedEvents, isEmpty);
-          expect(find.text(unsupportedMessage), findsOneWidget);
+          expect(
+            find.text(UiSnack.withoutFinalPeriod(unsupportedMessage)),
+            findsOneWidget,
+          );
           UiSnack.hide();
           await tester.pump();
         } else {
@@ -1530,7 +1533,10 @@ void main() {
         addTearDown(event.tab.dispose);
       }
       expect(harness.addedEvents, isEmpty);
-      expect(find.text(unsupportedMessage), findsOneWidget);
+      expect(
+        find.text(UiSnack.withoutFinalPeriod(unsupportedMessage)),
+        findsOneWidget,
+      );
       expect(
         tester
             .widget<SearchScopeMenuButton>(find.byType(SearchScopeMenuButton))
@@ -1599,7 +1605,10 @@ void main() {
         );
         verifyNever(() => harness.navigation.add(any()));
         expect(find.byType(SearchDialog), findsOneWidget);
-        expect(find.text(unsupportedMessage), findsOneWidget);
+        expect(
+          find.text(UiSnack.withoutFinalPeriod(unsupportedMessage)),
+          findsOneWidget,
+        );
         expect(
           tester
               .widget<EditableText>(find.byType(EditableText).first)
@@ -1705,7 +1714,9 @@ void main() {
         expect(find.byType(SearchDialog), findsOneWidget);
         expect(
           find.text(
-            '${raw.startsWith('@') ? LibraryMessages.emptySearchQuery : LibraryMessages.categoryOrBookNotFound(['שם חסר לגמרי'])}.',
+            raw.startsWith('@')
+                ? LibraryMessages.emptySearchQuery
+                : LibraryMessages.categoryOrBookNotFound(['שם חסר לגמרי']),
           ),
           findsOneWidget,
         );
@@ -1785,7 +1796,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(tab.options.query, 'צדקה');
       expect(tab.options.facets, ['/הלכה', '/era/ראשונים']);
-      expect(find.text(unsupportedMessage), findsOneWidget);
+      expect(
+        find.text(UiSnack.withoutFinalPeriod(unsupportedMessage)),
+        findsOneWidget,
+      );
       UiSnack.hide();
       await tester.enterText(_queryField, 'חסד@ספר רשמי');
       await tester.tap(find.byKey(const ValueKey('search-dialog-submit')));

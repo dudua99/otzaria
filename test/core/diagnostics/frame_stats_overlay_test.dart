@@ -223,7 +223,12 @@ void main() {
     });
     await tester.pump();
     await tester.pump();
-    expect(find.text(CommonMessages.diagnosticsSaveError), findsOneWidget);
+    expect(
+      find.text(
+        UiSnack.withoutFinalPeriod(CommonMessages.diagnosticsSaveError),
+      ),
+      findsOneWidget,
+    );
     expect(find.textContaining('saved:'), findsNothing);
     expect(tester.takeException(), isNull);
     UiSnack.hide();

@@ -68,7 +68,7 @@ class _Repository implements TextBookRepository {
 void _failWorkerStartup() => throw StateError('worker unavailable');
 
 const _busyMessage =
-    'סמני החלוקה והכותרות לא נטענו בגלל עומס. לחצו כדי לנסות שוב.';
+    'סמני החלוקה והכותרות לא נטענו בגלל עומס. לחצו כדי לנסות שוב';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

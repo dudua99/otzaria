@@ -543,7 +543,11 @@ void main() {
         await _pressPrint(tester);
         expect(find.byType(PrintingScreen), findsNothing);
         expect(
-          find.text(PdfMessages.printSelectionRangeUnavailable),
+          find.text(
+            UiSnack.withoutFinalPeriod(
+              PdfMessages.printSelectionRangeUnavailable,
+            ),
+          ),
           findsOneWidget,
         );
       },

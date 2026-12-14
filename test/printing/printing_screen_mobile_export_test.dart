@@ -377,7 +377,7 @@ void main() {
       expect(saved, isTrue);
       expect(staging.existsSync(), isFalse);
       expect(
-        find.text('${PdfMessages.pdfFileSavedAs('עותק חדש.pdf')}.'),
+        find.text(PdfMessages.pdfFileSavedAs('עותק חדש.pdf')),
         findsOneWidget,
       );
       await dispose(tester);
@@ -466,7 +466,7 @@ void main() {
       backend.complete(0, MobilePdfExportStatus.cancelled);
       await _waitFor(tester, () => !File(request.sourcePath).existsSync());
       expect(saved, isNull);
-      expect(find.text('${PdfMessages.pdfFileSaved}.'), findsNothing);
+      expect(find.text(PdfMessages.pdfFileSaved), findsNothing);
       expect(input.readAsBytesSync(), inputBytes);
     },
   );
@@ -491,7 +491,9 @@ void main() {
       cleanupError: 'provider refused deletion',
     );
     final warning = find.text(
-      PdfMessages.mobilePdfExportResidual('עותק חלקי.pdf'),
+      UiSnack.withoutFinalPeriod(
+        PdfMessages.mobilePdfExportResidual('עותק חלקי.pdf'),
+      ),
     );
     await _waitFor(tester, () => warning.evaluate().isNotEmpty);
     expect(warning, findsOneWidget);
@@ -521,7 +523,7 @@ void main() {
       () => !settingsBlocked(tester),
     );
     expect(closed, isFalse);
-    expect(find.text('${PdfMessages.pdfFileSaved}.'), findsOneWidget);
+    expect(find.text(PdfMessages.pdfFileSaved), findsOneWidget);
     final next = await start(tester);
     expect(next.operationId, isNot(request.operationId));
     backend.complete(1, MobilePdfExportStatus.saved);
@@ -542,7 +544,10 @@ void main() {
         tester,
         () => !settingsBlocked(tester),
       );
-      expect(find.text(PdfMessages.mobilePdfSaveFailed), findsOneWidget);
+      expect(
+        find.text(UiSnack.withoutFinalPeriod(PdfMessages.mobilePdfSaveFailed)),
+        findsOneWidget,
+      );
       expect(find.textContaining('private provider diagnostics'), findsNothing);
       expect(File(failed.sourcePath).existsSync(), isFalse);
       expect(closed, isFalse);

@@ -239,7 +239,7 @@ void main() {
     await tester.pump();
     await pumpFrames(tester);
 
-    expect(find.text('${PdfMessages.printSent}.'), findsOneWidget);
+    expect(find.text(PdfMessages.printSent), findsOneWidget);
     expect(routeResult, isTrue);
     expect(find.byType(PrintingScreen), findsNothing);
     expect(workStatus.state.items, isEmpty);
@@ -317,7 +317,7 @@ void main() {
     expect(find.text(PdfMessages.printSending), findsOneWidget);
     expect(routeResult, isNull);
     expect(workStatus.state.items, isEmpty);
-    expect(find.text('${PdfMessages.printSent}.'), findsNothing);
+    expect(find.text(PdfMessages.printSent), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await navigatorKey.currentState!.maybePop();
     await tester.pump();
@@ -329,7 +329,7 @@ void main() {
 
     expect(workStatus.state.items, isEmpty);
     expect(PrintWorkStatus.hasActiveJobs, isFalse);
-    expect(find.text('${PdfMessages.printSent}.'), findsOneWidget);
+    expect(find.text(PdfMessages.printSent), findsOneWidget);
     await closeScreen(tester);
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
@@ -351,7 +351,7 @@ void main() {
     await pumpFrames(tester);
 
     expect(find.byType(PrintingScreen), findsNothing);
-    expect(find.text('${PdfMessages.printSent}.'), findsOneWidget);
+    expect(find.text(PdfMessages.printSent), findsOneWidget);
     await closeScreen(tester);
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
@@ -374,7 +374,10 @@ void main() {
     expect(find.byType(PrintingScreen), findsOneWidget);
     expect(find.text('הדפסה'), findsOneWidget);
     expect(routeResult, isNull);
-    expect(find.text(PdfMessages.printError), findsOneWidget);
+    expect(
+      find.text(UiSnack.withoutFinalPeriod(PdfMessages.printError)),
+      findsOneWidget,
+    );
     await closeScreen(tester);
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
@@ -405,7 +408,10 @@ void main() {
 
     expect(tester.takeException(), isA<StateError>());
 
-    expect(find.text(PdfMessages.printError), findsOneWidget);
+    expect(
+      find.text(UiSnack.withoutFinalPeriod(PdfMessages.printError)),
+      findsOneWidget,
+    );
     expect(find.text('הדפסה'), findsOneWidget);
     expect(find.byType(PrintingScreen), findsOneWidget);
     expect(workStatus.state.items, isEmpty);
@@ -422,7 +428,10 @@ void main() {
     await tester.pump();
 
     expect(tester.takeException(), isA<StateError>());
-    expect(find.text(PdfMessages.printError), findsOneWidget);
+    expect(
+      find.text(UiSnack.withoutFinalPeriod(PdfMessages.printError)),
+      findsOneWidget,
+    );
     expect(find.text('הדפסה'), findsOneWidget);
     expect(find.text(PdfMessages.printPreparing), findsNothing);
     expect(find.byType(PrintingScreen), findsOneWidget);
@@ -444,7 +453,7 @@ void main() {
     expect(find.byType(PrintingScreen), findsOneWidget);
     expect(routeResult, isNull);
     expect(PrintWorkStatus.hasActiveJobs, isFalse);
-    expect(find.text('${PdfMessages.printSent}.'), findsNothing);
+    expect(find.text(PdfMessages.printSent), findsNothing);
     await tester.tap(find.text('ביטול'));
     await tester.pumpAndSettle();
     expect(routeResult ?? false, isFalse);

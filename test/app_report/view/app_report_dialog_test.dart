@@ -319,7 +319,12 @@ void main() {
     await send(tester);
 
     expect(service.sent, isEmpty);
-    expect(find.text(ReportMessages.appReportEmailRequired), findsOneWidget);
+    expect(
+      find.text(
+        UiSnack.withoutFinalPeriod(ReportMessages.appReportEmailRequired),
+      ),
+      findsOneWidget,
+    );
     expect(find.byType(AppReportDialog), findsOneWidget);
   });
 
@@ -349,7 +354,10 @@ void main() {
     expect(service.draft?.description, 'תיאור');
     expect(find.byType(AppReportDialog), findsNothing);
     expect(popped, isNull);
-    expect(find.text(ReportMessages.appReportDraftSaved), findsOneWidget);
+    expect(
+      find.text(UiSnack.withoutFinalPeriod(ReportMessages.appReportDraftSaved)),
+      findsOneWidget,
+    );
   });
 
   testSnack('טיוטה שמורה ממלאת את השדות, ומחיקתה מנקה אותם', (tester) async {
@@ -462,7 +470,10 @@ void main() {
         popped!.report.toJson(),
         service.sent.single.copyWith(schema: scenario.schema).toJson(),
       );
-      expect(find.text(scenario.message), findsOneWidget);
+      expect(
+        find.text(UiSnack.withoutFinalPeriod(scenario.message)),
+        findsOneWidget,
+      );
     });
   }
 
@@ -478,7 +489,12 @@ void main() {
       await send(tester);
       expect(find.byType(AppReportDialog), findsNothing);
       expect(service.queued.single.schema, 2);
-      expect(find.text(ReportMessages.extendedReportQueued), findsOneWidget);
+      expect(
+        find.text(
+          UiSnack.withoutFinalPeriod(ReportMessages.extendedReportQueued),
+        ),
+        findsOneWidget,
+      );
       // השרת כבר מקבל דיווחים מורחבים — אין מה לבקש מהמשתמש לגביו.
       expect(find.textContaining('שרת'), findsNothing);
     },
@@ -500,7 +516,7 @@ void main() {
     await send(tester);
     expect(
       find.text(
-        'השליחה לא הושלמה. התוכן נשאר בטיוטה וניתן לערוך אותו או לשמור בתור.',
+        'השליחה לא הושלמה. התוכן נשאר בטיוטה וניתן לערוך אותו או לשמור בתור',
       ),
       findsOneWidget,
     );

@@ -48,7 +48,12 @@ void main() {
 
     expect((await repository.loadWorkspaces()).$1, [kept]);
     expect(bloc.state.workspaces, [kept]);
-    expect(find.text(NotesMessages.workspaceCleanupFailed), findsOneWidget);
+    expect(
+      find.text(
+        UiSnack.withoutFinalPeriod(NotesMessages.workspaceCleanupFailed),
+      ),
+      findsOneWidget,
+    );
     expect(find.text(NotesMessages.workspaceDeleted), findsNothing);
     UiSnack.hide(window: keys);
     await tester.pump(const Duration(seconds: 1));
@@ -108,7 +113,9 @@ void main() {
     switched.complete();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
-    final warning = find.text(WindowMessages.workspaceOpenInOtherWindow);
+    final warning = find.text(
+      UiSnack.withoutFinalPeriod(WindowMessages.workspaceOpenInOtherWindow),
+    );
     expect(
       find.descendant(of: find.byKey(a.navigator), matching: warning),
       findsOneWidget,

@@ -149,7 +149,12 @@ void main() {
       );
       await bloc.refreshLibrary();
       await tester.pump();
-      expect(find.text(LibraryMessages.libraryRefreshDbBusy), findsOneWidget);
+      expect(
+        find.text(
+          UiSnack.withoutFinalPeriod(LibraryMessages.libraryRefreshDbBusy),
+        ),
+        findsOneWidget,
+      );
       expect(repository.checks, 0, reason: 'no library check after a failure');
       expect(bloc.state.hasCheckedLibrary, isFalse);
 

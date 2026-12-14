@@ -168,7 +168,7 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(_tick));
       await tester.pump(_tick);
     }
-    expect(find.text(message), findsOneWidget);
+    expect(find.text(UiSnack.withoutFinalPeriod(message)), findsOneWidget);
     expect(find.byType(TabbedReportDialog), findsNothing);
   }
 

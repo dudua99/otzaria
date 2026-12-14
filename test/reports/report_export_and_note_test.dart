@@ -359,7 +359,9 @@ void main() {
       );
       expect(
         find.text(
-          reportText(openContext, ReportMessages.correctionUnavailable),
+          UiSnack.withoutFinalPeriod(
+            reportText(openContext, ReportMessages.correctionUnavailable),
+          ),
         ),
         findsOneWidget,
       );

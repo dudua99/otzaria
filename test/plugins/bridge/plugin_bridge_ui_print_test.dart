@@ -830,7 +830,11 @@ void main() {
       });
       await tester.pump();
       expect(
-        find.text(PdfMessages.mobilePdfExportResidual('עותק חלקי.pdf')),
+        find.text(
+          UiSnack.withoutFinalPeriod(
+            PdfMessages.mobilePdfExportResidual('עותק חלקי.pdf'),
+          ),
+        ),
         findsOneWidget,
       );
       expect(find.textContaining('private-provider'), findsNothing);
@@ -858,7 +862,12 @@ void main() {
           'name': null,
         });
         await tester.pump();
-        expect(find.text(PdfMessages.mobilePdfSaveFailed), findsOneWidget);
+        expect(
+          find.text(
+            UiSnack.withoutFinalPeriod(PdfMessages.mobilePdfSaveFailed),
+          ),
+          findsOneWidget,
+        );
         expect(find.textContaining('private diagnostic'), findsNothing);
         expect(savedNames, isEmpty);
         expect(File(saveLocation!).existsSync(), isFalse);

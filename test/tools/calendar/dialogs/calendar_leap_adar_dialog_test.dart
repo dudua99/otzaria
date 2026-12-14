@@ -63,7 +63,7 @@ Future<CalendarEventDialogResult?> _openAndSave(
   expect(tester.takeException(), isNull);
   if (saveError != null) {
     expect(find.byType(CalendarEventDialog), findsOneWidget);
-    expect(find.text(saveError), findsOneWidget);
+    expect(find.text(UiSnack.withoutFinalPeriod(saveError)), findsOneWidget);
     UiSnack.hide();
     await tester.pumpAndSettle();
   }

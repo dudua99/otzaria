@@ -37,7 +37,12 @@ void main() {
   testWidgets('שליחה שנכשלה: הודעת שגיאה עם אייקון שגיאה', (tester) async {
     await flush(tester, sent: 0);
 
-    expect(find.text(ReportMessages.pendingFlushFailed(2)), findsOneWidget);
+    expect(
+      find.text(
+        UiSnack.withoutFinalPeriod(ReportMessages.pendingFlushFailed(2)),
+      ),
+      findsOneWidget,
+    );
     expect(find.byIcon(FluentIcons.error_circle_24_regular), findsOneWidget);
     // מרוקנים את טיימר ההודעה לפני סוף הבדיקה.
     await tester.pump(const Duration(seconds: 10));
@@ -46,7 +51,10 @@ void main() {
   testWidgets('שליחה שהצליחה: הודעת הצלחה, בלי אייקון שגיאה', (tester) async {
     await flush(tester, sent: 2);
 
-    expect(find.text(ReportMessages.pendingFlushed(2)), findsOneWidget);
+    expect(
+      find.text(UiSnack.withoutFinalPeriod(ReportMessages.pendingFlushed(2))),
+      findsOneWidget,
+    );
     expect(find.byIcon(FluentIcons.error_circle_24_regular), findsNothing);
     await tester.pump(const Duration(seconds: 10));
   });

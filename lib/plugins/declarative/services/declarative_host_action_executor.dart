@@ -48,7 +48,10 @@ class UiSnackPresenter implements DeclarativeSnackPresenter {
 
   @override
   void show(String message, String severity, {required String pluginName}) {
-    final text = PluginMessages.declarativeSnack(message, pluginName);
+    final text = PluginMessages.declarativeSnack(
+      UiSnack.withoutFinalPeriod(message),
+      pluginName,
+    );
     switch (severity) {
       case 'success':
         UiSnack.showSuccess(text);
@@ -63,7 +66,10 @@ class UiSnackPresenter implements DeclarativeSnackPresenter {
   void Function() showPending(String message, {required String pluginName}) {
     final owner = Object();
     UiSnack.showChecking(
-      PluginMessages.declarativeSnack(message, pluginName),
+      PluginMessages.declarativeSnack(
+        UiSnack.withoutFinalPeriod(message),
+        pluginName,
+      ),
       owner: owner,
     );
     return () => UiSnack.hide(owner: owner);

@@ -2529,7 +2529,12 @@ void main() {
       expect(fullscreen.state, isTrue);
       expect(geometry.calls, ['titleBar', 'fullScreen:true']);
       await tester.pump();
-      expect(find.text(WindowMessages.fullscreenToolbarHint), findsOneWidget);
+      expect(
+        find.text(
+          UiSnack.withoutFinalPeriod(WindowMessages.fullscreenToolbarHint),
+        ),
+        findsOneWidget,
+      );
 
       await tester.sendKeyEvent(LogicalKeyboardKey.f9);
       await tester.pump();

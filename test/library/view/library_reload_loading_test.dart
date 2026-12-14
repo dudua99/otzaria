@@ -265,7 +265,11 @@ void main() {
         await tester.pump();
         await tester.pump();
         expect(
-          find.text(LibraryMessages.unrecognizedHebrewBooksFiles(unrecognized)),
+          find.text(
+            UiSnack.withoutFinalPeriod(
+              LibraryMessages.unrecognizedHebrewBooksFiles(unrecognized),
+            ),
+          ),
           fromButton &&
                   unrecognized > 0 &&
                   !scanFails &&
