@@ -1,3 +1,2 @@
-claim fix-6965s
-2026-12-14T17:17:13Z UTC
-worker 99-U5: real-app shots (notes/6965s.md)
+done: prbody/6965s-shots 5ca5d391a36f147b5a8b5f94baba9c4de886f926
+2026-12-14T17:28:52Z UTC
