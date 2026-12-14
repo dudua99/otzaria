@@ -1,3 +1,2 @@
-claim qa-ta7-6
-2026-12-14T17:29:05Z UTC
-worker 99-U5: QA of prbody/ta7-6-fix per notes/testaudit.md section 4
+done: prbody/ta7-6-qa 71ce1141c7009a5b5cd43c8d57ca380e7636762b
+2026-12-14T17:35:52Z UTC
