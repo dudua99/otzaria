@@ -33,3 +33,18 @@ test/migration/seforim_repository_category_closure_test.dart | kept
 test/migration/seforim_repository_dibbur_location_test.dart | kept
 test/migration/seforim_repository_line_index_lookup_test.dart | kept
 test/migration/user_books_schema_extensions_test.dart | kept
+test/library/view/library_empty_state_widget_test.dart | batch ta9-4
+test/library/view/library_empty_state_navigation_test.dart | batch ta9-4
+test/library/view/library_update_button_test.dart | kept
+test/library/view/library_browser_preview_width_test.dart | kept
+test/library/view/library_scrollbar_side_test.dart | kept
+test/library/view/library_search_autofocus_test.dart | kept
+test/library/view/library_category_parent_path_test.dart | kept
+test/library/view/library_row_links_layout_test.dart | kept
+test/library/view/library_selection_bar_test.dart | kept
+test/library/models/category_get_all_test.dart | kept
+test/library/models/normalize_book_title_test.dart | kept
+test/library/models/get_companion_book_test.dart | kept
+test/library/bloc/library_refresh_request_ids_test.dart | kept
+test/library/bloc/library_category_preview_state_test.dart | kept
+test/library/bloc/library_preview_navigation_test.dart | kept
