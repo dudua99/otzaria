@@ -98,3 +98,4 @@ test/library/view/book_preview_search_parameters_test.dart | batch ta9-11
 test/library/view/book_preview_talmud_bavli_format_test.dart | kept
 test/library/view/book_preview_warming_test.dart | kept
 test/empty_library/library_space_estimate_test.dart | batch ta9-12
+test/attached_libraries/attached_external_links_test.dart | batch ta9-13
