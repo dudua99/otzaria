@@ -16,10 +16,11 @@ You are worker **S<k>** and you own ONLY area **ta<k>** (table below). You never
 | ta7 | pdf_book/, printing/, book_common/, tzurat_hadaf/, book_protection/, book_aliases/, divine_names/, bookmarks/, history/ | 266 |
 | ta8 | settings/, shortcuts/, theme/, design_system/, navigation/, workspaces/, app_scope/ | 259 |
 | ta9 | library/, data_providers/, data/, library_update/, attached_libraries/, empty_library/, migration/, models/ | 294 |
-| ta10 | personal_notes/, tabs/, app_report/, reports/, update/, android_update/, shamor_zachor/, user_content_import/, services/, work_status/ | 302 |
+| ta10 | tabs/, reports/, update/, shamor_zachor/, user_content_import/, services/, work_status/ (personal_notes/, app_report/, android_update/ → ta14) | 176 |
 | ta11 | core/ (carved from ta5, 14.12 evening) — worker S1 (ta1 is finished) | 141 |
 | ta12 | plugins/services/ (carved from ta2) — worker S3 (ta3 is finished) | 121 |
 | ta13 | find_ref/, semantic_search/, search_feedback/, indexing/ (carved from ta6) — worker S8 (ta8 is finished) | 150 |
+| ta14 | personal_notes/, app_report/, android_update/ (carved from ta10, 14.12 21:30Z) — worker S9 (ta9 is finished) | 130 |
 
 **Re-split 14.12 evening (coordinator):** ta1, ta3 and ta8 are fully audited, so S1/S3/S8 now own ta11/ta12/ta13. A carved area's worker first reads the ledger of the area it came from (`claim/ta5` for ta11, `claim/ta2` for ta12, `claim/ta6` for ta13) and skips every file already listed there; ta2/ta5/ta6 never touch the folders they gave away from now on (files already in their ledger stay theirs, including open batches).
 
@@ -28,6 +29,15 @@ You are worker **S<k>** and you own ONLY area **ta<k>** (table below). You never
 - No PRs, no GitHub comments, NEVER force-push, NO Co-Authored-By / AI attribution / "🤖" anywhere (commits, BODY.md, files). Hebrew commit subjects and Hebrew BODY.md. Never open or view image files (goldens included); never regenerate goldens.
 - **Tests only:** your branches change files under `test/` only — never `lib/`, tools, CI, goldens or pubspec. Code under test that seems dead goes into BODY.md (section below), not into the diff.
 - Skip entirely every file listed in `notes/testaudit-openprs.txt` (open upstream PRs edit it — touching it makes conflicts).
+
+**ta14 (14.12 21:30Z):** S9's worker first reads `claim/ta10` and skips every file listed there (and files touched by open PRs, e.g. #7256 in personal_notes/).
+
+**DEPTH RULE (coordinator, 14.12 21:30Z) — read this before anything else.** Runs on 14.12 evening stopped after 5–15 minutes with "automated scan found nothing; ~145 files scan-level only". That is NOT an audit:
+- A grep/regex scan (no-assert, isNotNull, duplicate names) only picks the ORDER of reading. It never decides a verdict.
+- A file goes into the ledger as `kept` ONLY after you READ EVERY test body in it fully and compared it with the sibling tests of the same lib unit (same folder + any other test file importing the same lib file: `git grep -l "<lib file name>" test/`). Ledger lines that say "scan-level only" / "read by name only" are NOT audited — re-audit those files first.
+- Duplicates usually hide ACROSS files (two files testing the same lib function) and in near-identical tests inside long files; look for those specifically.
+- Do not end your run while unaudited files remain in your area: check `date -u` against your start time and keep going batch after batch until about 150 minutes have passed (then push the ledger and stop). Ending early with files left is a failed run.
+- Untracked build files (.dart_tool/, platform folders) from `flutter pub get` are expected — ignore the stop hook about them; never commit them.
 
 ## 1. Ledger (your claim branch = your progress file)
 Your claim branch is `claim/ta<k>`. It is yours only — take it over whatever its age (fetch it, commit on top, push fast-forward; if missing, create it as an orphan commit). Its `CLAIM.md` holds: start time, and the LEDGER — one line per test FILE you audited: `<path> | kept | batch ta<k>-<b> | skipped(open PR)`. Read it first and continue where the last run stopped; never re-audit a file already in the ledger. Push the ledger after every batch and before stopping.
