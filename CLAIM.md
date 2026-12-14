@@ -40,3 +40,9 @@ test/tools/tikkun_korim/export/tikkun_verse_boundary_qa_test.dart | kept | batch
 test/tools/gematria/gematria_result_card_test.dart | kept | batch ta4-8
 test/tools/calendar/models/calendar_weekly_days_test.dart | kept | batch ta4-8
 test/perf/design_system_hot_paths_perf_test.dart | kept | batch ta4-8
+test/release/update_package_test.dart | batch ta4-9
+test/installer/download_assistant_cache_test.dart | kept | batch ta4-10
+test/installer/download_assistant_stream_test.dart | kept | batch ta4-10
+test/installer/linux_package_icon_test.dart | kept | batch ta4-10
+test/installer/inno_code_comments_test.dart | kept | batch ta4-10
+test/installer/runner_sources_tracked_test.dart | kept | batch ta4-10
