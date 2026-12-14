@@ -27,3 +27,18 @@ test/pdf_book/pdf_thumbnails_cache_test.dart | kept | batch ta7-6
 test/pdf_book/pdfium_preload_test.dart | kept | batch ta7-6
 test/printing/pdf_file_cleanup_test.dart | kept | batch ta7-6
 (env: flutter 3.50.1 in ~/flutter; needed apt libgtk-3-dev for native assets build; scratch worktree ../mut for mutations; weak-assertion scan /tmp/scan.py flags remaining: pdf_viewer_resize_test:156, printing_screen_output_test:493, pdf_reader_position_test:569 not yet judged)
+test/history/bloc/history_split_tab_test.dart | removed 1 dup | batch ta7-7 (branch test/audit-history-ta7-7, prbody/ta7-7-fix)
+test/pdf_book/pdf_book_bloc_test.dart | fixed 1 | batch ta7-8 (branch test/audit-pdf-book-ta7-8, prbody/ta7-8-fix)
+test/pdf_book/pdf_scrollbar_test.dart | removed 3 dup | batch ta7-9 (branch test/audit-pdf-book-ta7-9, prbody/ta7-9-fix)
+test/pdf_book/pdf_viewer_resize_test.dart | kept | batch ta7-9
+test/printing/printing_screen_output_test.dart | kept | batch ta7-9
+test/pdf_book/pdf_reader_position_test.dart | kept | batch ta7-9
+test/pdf_book/pdf_commentary_lazy_list_test.dart | kept | batch ta7-9
+test/bookmarks/bookmark_date_groups_test.dart | kept | batch ta7-9
+test/bookmarks/bookmark_date_groups_timezone_test.dart | kept | batch ta7-9
+test/pdf_book/trackpad_axis_lock_test.dart | kept | batch ta7-9
+test/pdf_book/pdf_spread_render_scale_test.dart | kept | batch ta7-9
+test/pdf_book/pdf_commentary_panel_test.dart | kept | batch ta7-9
+test/printing/printing_helpers_test.dart | kept | batch ta7-9
+test/pdf_book/pdf_search_highlight_pattern_test.dart | kept | batch ta7-9
+(run 2026-12-14 evening: env rebuilt, flutter 3.50.1 + libgtk-3-dev; /tmp/s/scan2.py (assert-less/weak), dup.py (exact bodies), sim.py (>0.9 body similarity) found nothing more in area beyond the above; high-similarity pairs reviewed above are distinct inputs/branches)
