@@ -1,0 +1,71 @@
+# Test audit (owner's request 14.12.2026) — 10 Sonnet workers S1..S10, one AREA each
+
+Owner (translated): "Go over the code and check the tests. A pointless test, a test that checks nothing, or a redundant test (because a parallel test checks the same thing) — remove it. A test that checks something but checks it badly — fix it. Refactor tests where it helps. For EVERY test you touch, find where it started (which commit/PR/issue and why), why it is redundant or why it does not really check, who uses the tested code today, how it should test, and whether a parallel test checks the same thing. Open PRs for this."
+
+You are worker **S<k>** and you own ONLY area **ta<k>** (table below). You never edit test files outside your area (you MAY cite a test outside your area as the "parallel test").
+
+| key | area (paths under test/) | files |
+|---|---|---|
+| ta1 | text_book/ | 313 |
+| ta2 | plugins/ | 304 |
+| ta3 | widgets/, tour/, text_display/, goldens/, helpers/, the top-level test/main_*_test.dart | 252 |
+| ta4 | tools/, tool/, release/, installer/, ci/, perf/, unit/, support/, macos/ | 264 |
+| ta5 | utils/, core/ | 290 |
+| ta6 | search/, semantic_search/, find_ref/, search_feedback/, indexing/ | 295 |
+| ta7 | pdf_book/, printing/, book_common/, tzurat_hadaf/, book_protection/, book_aliases/, divine_names/, bookmarks/, history/ | 266 |
+| ta8 | settings/, shortcuts/, theme/, design_system/, navigation/, workspaces/, app_scope/ | 259 |
+| ta9 | library/, data_providers/, data/, library_update/, attached_libraries/, empty_library/, migration/, models/ | 294 |
+| ta10 | personal_notes/, tabs/, app_report/, reports/, update/, android_update/, shamor_zachor/, user_content_import/, services/, work_status/ | 302 |
+
+## 0. Setup and hard rules
+- Setup exactly as the "Setup" paragraph of `FIX.md` on this branch (upstream remote, Flutter version from upstream CI, `flutter pub get`), plus GIT IDENTITY and commit signing from FIX.md. Read AGENTS.md (it overrides everything) — on Linux run tests with `tool/flutter_test_in_ram.sh <args>` instead of `flutter test <args>`.
+- No PRs, no GitHub comments, NEVER force-push, NO Co-Authored-By / AI attribution / "🤖" anywhere (commits, BODY.md, files). Hebrew commit subjects and Hebrew BODY.md. Never open or view image files (goldens included); never regenerate goldens.
+- **Tests only:** your branches change files under `test/` only — never `lib/`, tools, CI, goldens or pubspec. Code under test that seems dead goes into BODY.md (section below), not into the diff.
+- Skip entirely every file listed in `notes/testaudit-openprs.txt` (open upstream PRs edit it — touching it makes conflicts).
+
+## 1. Ledger (your claim branch = your progress file)
+Your claim branch is `claim/ta<k>`. It is yours only — take it over whatever its age (fetch it, commit on top, push fast-forward; if missing, create it as an orphan commit). Its `CLAIM.md` holds: start time, and the LEDGER — one line per test FILE you audited: `<path> | kept | batch ta<k>-<b> | skipped(open PR)`. Read it first and continue where the last run stopped; never re-audit a file already in the ledger. Push the ledger after every batch and before stopping.
+
+## 2. Audit — every test case (`test(` / `testWidgets(` / `group(`) in the file
+Decide ONE verdict per test, with evidence:
+- **KEEP** — real behavior, assertions that would fail if the behavior broke. (Most tests. Do not churn good tests.)
+- **REMOVE-NOOP** — checks nothing: no `expect`/verify; `expect(true, isTrue)`; asserts only what the test itself just set (field of a plain data object it constructed, a mock's stubbed return); pumps a widget and only finds that same widget again with no logic in between; catches the exception it should detect and passes anyway.
+- **REMOVE-DUP** — another test exercises the same code path with the same kind of input and equal-or-stronger assertions. Name it (`path:line`). Keep the stronger one; if each has a unique assertion, MERGE them into one test (that is a REFACTOR, not a removal).
+- **FIX-WEAK** — tests real behavior but would not catch a break: only `isNotNull`/type/`isNotEmpty` where the exact value is known; `findsWidgets` where the count matters; asserting before async work finished (missing pump/settle/await); timing-based flakiness; wrong subject (asserts on a fake instead of the real code). **Proof required (mutation check):** in a scratch copy of lib (git worktree; `git stash` forbidden), break the behavior with a one-line mutation → the OLD test still PASSES and the NEW test FAILS; restore. Put the mutation in the table.
+- **REFACTOR** — near-identical copies → one table-driven test or a shared helper. Every input/expected pair is preserved; no assertion is lost.
+
+Protected — never REMOVE, only FIX-WEAK or merge:
+- a test whose name/group carries an issue tag (`issue #NNN`, `#NNN`): regression tests are run by a bot per closed issue. If two such tests are true duplicates, keep one and put ALL their issue tags in the kept test's name.
+- enforcement/meta tests (ui_lint_test.dart, anything listed in CI_ENFORCEMENT.md, tests that scan the repo sources, l10n catalog tests), `test/design_system/contracts/`, `testResponsive` scenes (AGENTS.md requires them), goldens.
+- helpers/fakes/fixtures used by other test files (`git grep` before deleting any helper).
+
+For EVERY test that is not KEEP, collect (this is the owner's explicit requirement):
+1. **Origin** — the commit that added it and why: `git log --diff-filter=A --format='%h %ad %s' --date=short -S'<unique line or test name>' -- <file>` (and `git log --follow` for moved files); the PR/issue number from the subject, and one line of the stated reason.
+2. **Who uses the tested code today** — `git grep -n '<symbol>' -- lib/` (production callers, count + main one). No production caller → also list it under "קוד מת".
+3. **Why** it is redundant / checks nothing / checks badly — concrete (quote the weak line).
+4. **Parallel test** — `path:line` + name, or "אין".
+5. **How it should test** (for FIX-WEAK / REFACTOR) and what you did.
+
+## 3. Batches → one PR each
+- A batch = up to ~25 non-KEEP tests or ~800 changed lines, from one folder group. Key `ta<k>-<b>` (b = 1, 2, 3 … continue the ledger's numbering). Branch `test/audit-<folder-slug>-ta<k>-<b>` from CURRENT upstream/dev (independent of your other batches — a later batch never touches files of an earlier one).
+- Commits, Hebrew, one kind each, only the kinds you have: `בדיקות: הסרת בדיקות שלא בודקות דבר ב-<folder>` / `בדיקות: הסרת בדיקות כפולות ב-<folder>` / `בדיקות: חיזוק בדיקות חלשות ב-<folder>` / `בדיקות: איחוד בדיקות חוזרות ב-<folder>`. Commit body: one line per test (name — reason — parallel test).
+- Verification (exact numbers into BODY.md):
+  a. Every touched test file plus every other test file in the same folders: run on the branch AND on base (`git worktree add ../base upstream/dev`) — pass/fail/skip counts. Difference = exactly the removed test cases; zero new failures.
+  b. Coverage: `tool/flutter_test_in_ram.sh --coverage <those folders>` on base and on branch; compare `coverage/lcov.info` for the lib files your changed tests exercised. A lib line covered on base but not on branch must be justified in BODY.md (e.g. only the no-op test executed it and asserted nothing about it) — otherwise keep or move a real assertion so it stays covered.
+  c. `dart analyze` + `dart format --set-exit-if-changed` on touched files (watch unused imports after removals).
+  d. `git diff --stat upstream/dev...HEAD` shows only test/ files; no file from notes/testaudit-openprs.txt; every `issue #NNN` tag that appears in removed lines still exists in the branch.
+- `git push origin <branch>`, then the result branch `prbody/ta<k>-<b>-fix` (orphan; BODY.md + VERDICT.md, exactly like FIX.md OUTPUT).
+- **BODY.md** (Hebrew, it becomes the PR body): what was checked (folders, number of files and tests audited, counts per verdict); the table
+  `| # | בדיקה (קובץ:שורה, שם) | נוספה ב (קומיט, תאריך, PR/issue) | למה נוספה | הקוד הנבדק — מי משתמש בו היום | הבעיה | בדיקה מקבילה | פעולה (+ מוטציה לחיזוק) |`
+  then `## קוד מת (לא שונה ב-PR הזה)` if any (symbol, evidence, its tests), `## בדיקות` (base vs branch counts, coverage comparison, analyze/format), the line `<!-- SUITE -->`. No "Closes" (there is no issue). No AI attribution.
+- **VERDICT.md**: first line `READY` or `NOT READY`; then ≤25 Hebrew lines — branch + head SHA, PR title (Hebrew, e.g. `בדיקות <folder>: הסרת כפולות וחיזוק בדיקות חלשות`), counts, anything the coordinator must decide.
+- If a whole batch ends with only KEEP verdicts, push no branch — just record the files in the ledger.
+- Then continue with the next batch of your area. Stop after about 3 hours (push ledger first). The coordinator relaunches you to continue.
+
+## 4. QA of a test-audit result (for the regular workers: `prbody/ta*-fix` READY without `-qa`)
+Claim `qa-ta<k>-<b>`; QA.md applies EXCEPT its step 1 (there is no bug to reproduce). Instead:
+1. Every REMOVE row: read the removed test and the cited parallel test; confirm the parallel test runs the same code path with equal-or-stronger assertions, or (NOOP) that the removed test really asserted nothing. For at least 3 removals (all if fewer): mutate the lib behavior the removed test claimed to cover and show the REMAINING suite still fails.
+2. Every FIX-WEAK row: repeat the stated mutation — old test passes, new test fails.
+3. Origin / "who uses it today" / parallel-test columns are true (spot-check with git log / git grep).
+4. Only test/ changed; no file from notes/testaudit-openprs.txt; issue tags preserved; counts and coverage claims reproduce; analyze/format clean.
+Fix by NEW commits (e.g. restore a wrongly removed test) or `NOT READY` with reasons. Output `prbody/ta<k>-<b>-qa` (BODY.md + VERDICT.md) as QA.md says.
