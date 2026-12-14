@@ -4100,14 +4100,16 @@ void main() {
     test('outline entries מקבלים tocLevel=2', () async {
       final repo = buildPdfRepo(outlineBuilder: (_) => outline);
 
-      final results = await repo.findRefs('ספר אטלס');
+      // "ספר אטלס פרק" → remainingTokens=['פרק'] → שלושת הפרקים נסרקים.
+      final results = await repo.findRefs('ספר אטלס פרק');
       final chapterResults = results
-          .where((r) => r.reference != 'ספר אטלס')
+          .where((r) => r.reference.startsWith('ספר אטלס פרק'))
           .toList();
 
+      expect(chapterResults, hasLength(3));
       expect(
-        chapterResults.every((r) => r.tocLevel == 2),
-        isTrue,
+        chapterResults.map((r) => r.tocLevel),
+        everyElement(2),
         reason: 'פרקי outline מטופלים כ-TOC רמה 2',
       );
     });
@@ -4182,11 +4184,11 @@ void main() {
         getCategoryPath: (_) async => '',
       );
 
-      final results = await repo.findRefs('בראשית א');
+      final results = await repo.findRefs('בראשית');
       expect(
-        results.every((r) => r.bookId == 7),
-        isTrue,
-        reason: 'כל תוצאה לספר bookId=7 חייבת לשאת bookId=7',
+        results.map((r) => r.bookId),
+        [7],
+        reason: 'תוצאת הספר bookId=7 חייבת לשאת bookId=7',
       );
     });
 
@@ -4284,10 +4286,11 @@ void main() {
         getCategoryPath: (_) async => 'לא אמור להיקרא',
       );
 
-      final results = await repo.findRefs('אטלס מפה');
+      final results = await repo.findRefs('אטלס');
+      expect(results, hasLength(1));
       expect(
-        results.every((r) => r.bookPath.isEmpty),
-        isTrue,
+        results.single.bookPath,
+        isEmpty,
         reason: 'FS PDF עם bookId=-1 לא יכול לקבל bookPath',
       );
     });
