@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7282d bug (14.12 PRIORITY — decision: Nathaniel (asked by palmoni5) set the rule: tap opens+navigates, tap on an open row closes+navigates, both tabs; notes/7282d.md; Closes #7282)
 studys bug (14.12 PRIORITY — otzaria_icons#12: Nathaniel said the study icon 'is not enough'; real-app nav-rail shots + comparison sheets of 3 candidates A/B/C vs current and PR #12; shots only; notes/studys.md; result prbody/studys-shots)
 7121t feature (14.12 PRIORITY — Nathaniel on #7121: tear-out only after the pointer is Y px away from the strip for X ms, like Chrome; commits on feat/tab-drag-chrome-like-7121; notes/7121t.md; result prbody/7121t-fix)
 7251d bug (14.12 PRIORITY — maintainer decision: Y-PLONI chose option 3 + 'bump the row'; same TOC entry as the newest back-history row → update that row instead of adding one; notes/7251d.md; Refs #7251)
