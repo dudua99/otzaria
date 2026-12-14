@@ -69,7 +69,7 @@ test/data_providers/category_merge_targets_test.dart | kept
 test/data_providers/database_library_provider_dibburim_test.dart | kept
 test/data_providers/file_backed_link_lines_test.dart | kept
 test/data_providers/book_key_set_test.dart | kept
-test/data_providers/scan_result_test.dart | kept
+test/data_providers/scan_result_test.dart | batch ta9-10 (was kept earlier, re-audited)
 test/data_providers/pending_attached_catalog_test.dart | kept
 test/migration/database/with_transaction_test.dart | kept
 test/library/view/category_details_dialog_test.dart | kept
@@ -92,3 +92,5 @@ test/library_update/github_rate_limit_test.dart | kept
 test/library_update/library_changes_fetcher_test.dart | kept
 test/library_update/library_chain_verification_test.dart | kept
 test/data/data_providers/tantivy_data_provider_test.dart | batch ta9-9
+test/data_providers/scan_result_test.dart | batch ta9-10
+test/empty_library/pr2066_review_repro_test.dart | kept
