@@ -1,1 +1,1 @@
-claimed 2026-12-14T17:44:02Z UTC: fix 7094fd (hover shows full section text in commentaries tab, feature-default draft)
+done: prbody/7094fd-fix 0d9405369f496c26682d1e74e6e90e5930d69bd4 (work branch feat/commentaries-tab-section-hover-7094 @ 2f1c61d6c)
