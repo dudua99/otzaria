@@ -1,3 +1,3 @@
 CLAIM fix-7279s14
-UTC 2026-12-14T07:41:28Z
-worker 99-U4: sweep 13.12 rules for #7279
+UTC 2026-12-14T07:50:22Z
+done: prbody/7279s14-fix deccd66dc95c53cb82fe2c5814c4288628b87be5
