@@ -54,6 +54,7 @@ qa-ta9-13 test-qa (14.12 PRIORITY — independent QA of READY prbody/ta9-13-fix 
 qa-ta10-3 test-qa (14.12 PRIORITY — independent QA of READY prbody/ta10-3-fix per notes/testaudit.md section 4; claim qa-ta10-3; result prbody/ta10-3-qa)
 qa-ta4-9 test-qa (14.12 PRIORITY — independent QA of READY prbody/ta4-9-fix per notes/testaudit.md section 4; claim qa-ta4-9; result prbody/ta4-9-qa)
 qa-ta5-2 test-qa (14.12 PRIORITY — independent QA of READY prbody/ta5-2-fix per notes/testaudit.md section 4; claim qa-ta5-2; result prbody/ta5-2-qa)
+qa-ta11-1 test-qa (14.12 PRIORITY — independent QA of READY prbody/ta11-1-fix per notes/testaudit.md section 4; claim qa-ta11-1; result prbody/ta11-1-qa)
 2835r feature (14.12 PRIORITY — palmoni5+Nathaniel approved: chevron for commentary-below WITHOUT a setting, text tap unchanged; notes/2835r.md; Closes #2835)
 6818h bug (14.12 PRIORITY — Y-PLONI 11.12: search-results tree header 'הרחב הכל' still scrolls away; pin it; notes/6818h.md; Refs #6818)
 6484r bug (14.12 PRIORITY — palmoni5 asked: is there an official way so Word treats Otzaria paste as 'from other programs'? RESEARCH, COMMENT.md only; notes/6484r.md)
