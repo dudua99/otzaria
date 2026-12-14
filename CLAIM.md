@@ -27,3 +27,4 @@ test/user_content_import/import_lookup_cache_test.dart | kept
 test/user_content_import/user_book_versions_test.dart | kept
 
 NOTES (run 2, 14.12 15:xx): env needs `apt-get install -y libgtk-3-dev` for tests (native assets build). Flutter 3.50.1 in /home/user/flutter. Scans (no-assert tests, identical bodies) found nothing further. Next: look for overlap between other test/reports/qa_* and the non-qa files (qa_app_draft_database_test vs report_draft_store_test / app_report_draft_lifecycle_test; qa_book_delivery_revision, qa_book_source, qa_link_target_*), then tabs/, personal_notes/ (skip open-PR files).
+test/reports/qa_app_draft_database_test.dart | batch ta10-2 (REMOVE-DUP x1; branch head c52c45eee) — other 15 tests read only by name, not fully audited
