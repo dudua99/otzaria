@@ -9,6 +9,7 @@ test/utils/get_title_from_path_equivalence_test.dart | kept | fuzz vs oracle, st
 test/utils/remove_teamim_nikud_perf_test.dart | kept | oracle equivalence, not timing-based
 test/utils/file/disk_free_space_test.dart | kept | isNotNull on volumeId is weak but harmless
 test/utils/highlight_primed_cache_test.dart | skipped(open PR)
+test/utils/remove_punctuation_word_separation_test.dart | batch ta5-1 (חיזוק, 7d2479afb)
 
 ## NOTES (not yet ledgered; partially scanned)
 - scan of whole area for tests without expect: only 'flushPending בלי רשומות מסתיים מיד' (core/error_log_file_test.dart:178), 'unmap is idempotent' (utils/file/mapped_file_test.dart:47) — both fail on a thrown error / hang, so mutation proof for FIX-WEAK not achievable; leave as KEEP.
