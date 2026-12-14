@@ -14,3 +14,22 @@ test/data/book_locator_test.dart | batch ta9-2
 test/data/book_identity_test.dart | kept
 test/data/db_capabilities_test.dart | kept
 test/data/my_database_official_capabilities_test.dart | kept
+test/migration/seforim_repository_toc_cache_test.dart | batch ta9-3
+test/migration/generator_create_and_process_book_test.dart | batch ta9-3
+test/migration/rebuild_line_toc_test.dart | batch ta9-3
+test/migration/commentators_for_reference_test.dart | skipped(open PR)
+test/migration/book_generation_test.dart | kept
+test/migration/book_model_test.dart | kept
+test/migration/category_model_test.dart | kept
+test/migration/book_relations_test.dart | kept
+test/migration/book_title_to_generation_v3_test.dart | kept
+test/migration/file_cache_dao_busy_test.dart | kept
+test/migration/generator_corrupted_file_test.dart | kept
+test/migration/get_all_books_lean_test.dart | kept
+test/migration/hebrew_text_utils_test.dart | kept
+test/migration/line_ref_index_test.dart | kept
+test/migration/seforim_repository_alt_toc_test.dart | kept
+test/migration/seforim_repository_category_closure_test.dart | kept
+test/migration/seforim_repository_dibbur_location_test.dart | kept
+test/migration/seforim_repository_line_index_lookup_test.dart | kept
+test/migration/user_books_schema_extensions_test.dart | kept
