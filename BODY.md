@@ -1,0 +1,8 @@
+NOT READY
+NEEDS REPORT: בדוח 14a779f4 — ה-commit המדויק של בניית המדווח (האם כולל את 7240b0be4 = מיזוג #6403, 2.12), ובלוגים/diagnostics: מצב HardwareKeyboard (physicalKeysPressed) ואירועי המקלדת סביב Ctrl+Tab מהתוסף ו-Ctrl+Shift+Tab שנכשל, ואיזו לשונית/איזה FocusNode החזיקו בפוקוס (WebView של התוסף או מסך הספר).
+פרטים:
+- המסלול ב-dev: lib/shortcuts/keyboard_shortcuts.dart:713-724 — Ctrl+Shift+Tab מטופל רק כש-HardwareKeyboard.isControlPressed && isShiftPressed. הכשל ("לפעמים", רק אחרי מעבר מתוסף WebView, ומעבר להגדרות וחזרה "מתקן") מצביע על מצב מקשי צירוף/פוקוס native לא עקבי אחרי יציאה מ-WebView2 — אבל זו השערה; לא ניתן לשחזר ב-Linux בענן (אין WebView2/מקלדת Windows), ולכן לפי הכללים לא נכתב תיקון.
+- תיקון קרוב קיים: #6403 (13887e85d, ממוזג 7240b0be4 ב-2.12) משחרר ב-plugin_host_shortcuts.dart modifiers מיושנים אחרי קיצור שהועבר מה-WebView. גרסת המדווח 0.9.98+99803 (מספר הגרסה ב-pubspec לא השתנה מאז 2.11, לכן לא ניתן לדעת מהמספר אם הבנייה כוללת אותו; הבוט מציין ש-git_contains אומר שלא). התגיות 0.9.98+801/807/809 אינן כוללות אותו.
+- הבוט שלח למדווח שאלות (14.12 15:28Z: האם רק כשהלשונית הקודמת היא התוסף; האם נכשל גם אחרי לחיצת עכבר על הספר) — אין עדיין תשובה.
+WINDOWS-LOCAL-CHECK: בבניית dev עדכנית (כוללת 7240b0be4) ב-Windows: לפתוח רק שתי לשוניות — תוסף "עיון ההלכה" ואחריו ספר בצורת הדף (שו"ע + משנ"ב/ביאור הלכה, שעה"צ למטה). להתמקד בתיבת הכתיבה בתוסף, Ctrl+Tab (לספר), ואז Ctrl+Shift+Tab — פעמיים: (א) לשחרר Ctrl בין הקיצורים, (ב) להחזיק Ctrl ברצף ולהוסיף Shift+Tab. אם עובד בשני המקרים → לסגור כמתוקן ב-#6403. אם לא → להוסיף debugPrint של HardwareKeyboard.instance.physicalKeysPressed ו-FocusManager.instance.primaryFocus בתחילת המסלול ב-keyboard_shortcuts.dart:713 ולהחזיר את הפלט לתור.
+אין ענף קוד, אין שינוי.
