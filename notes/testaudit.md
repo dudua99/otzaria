@@ -8,15 +8,20 @@ You are worker **S<k>** and you own ONLY area **ta<k>** (table below). You never
 | key | area (paths under test/) | files |
 |---|---|---|
 | ta1 | text_book/ | 313 |
-| ta2 | plugins/ | 304 |
+| ta2 | plugins/ EXCEPT plugins/services/ (→ ta12) | 184 |
 | ta3 | widgets/, tour/, text_display/, goldens/, helpers/, the top-level test/main_*_test.dart | 252 |
 | ta4 | tools/, tool/, release/, installer/, ci/, perf/, unit/, support/, macos/ | 264 |
-| ta5 | utils/, core/ | 290 |
-| ta6 | search/, semantic_search/, find_ref/, search_feedback/, indexing/ | 295 |
+| ta5 | utils/ only (core/ → ta11) | 149 |
+| ta6 | search/ only (the rest → ta13) | 147 |
 | ta7 | pdf_book/, printing/, book_common/, tzurat_hadaf/, book_protection/, book_aliases/, divine_names/, bookmarks/, history/ | 266 |
 | ta8 | settings/, shortcuts/, theme/, design_system/, navigation/, workspaces/, app_scope/ | 259 |
 | ta9 | library/, data_providers/, data/, library_update/, attached_libraries/, empty_library/, migration/, models/ | 294 |
 | ta10 | personal_notes/, tabs/, app_report/, reports/, update/, android_update/, shamor_zachor/, user_content_import/, services/, work_status/ | 302 |
+| ta11 | core/ (carved from ta5, 14.12 evening) — worker S1 (ta1 is finished) | 141 |
+| ta12 | plugins/services/ (carved from ta2) — worker S3 (ta3 is finished) | 121 |
+| ta13 | find_ref/, semantic_search/, search_feedback/, indexing/ (carved from ta6) — worker S8 (ta8 is finished) | 150 |
+
+**Re-split 14.12 evening (coordinator):** ta1, ta3 and ta8 are fully audited, so S1/S3/S8 now own ta11/ta12/ta13. A carved area's worker first reads the ledger of the area it came from (`claim/ta5` for ta11, `claim/ta2` for ta12, `claim/ta6` for ta13) and skips every file already listed there; ta2/ta5/ta6 never touch the folders they gave away from now on (files already in their ledger stay theirs, including open batches).
 
 ## 0. Setup and hard rules
 - Setup exactly as the "Setup" paragraph of `FIX.md` on this branch (upstream remote, Flutter version from upstream CI, `flutter pub get`), plus GIT IDENTITY and commit signing from FIX.md. Read AGENTS.md (it overrides everything) — on Linux run tests with `tool/flutter_test_in_ram.sh <args>` instead of `flutter test <args>`.
