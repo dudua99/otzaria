@@ -88,3 +88,7 @@ test/data_providers/sqlite_data_provider_schema_gate_test.dart | kept
 test/data_providers/sqlite_book_lookup_test.dart | kept
 test/data_providers/sqlite_data_provider_quick_preview_test.dart | kept
 test/library/view/library_backspace_focus_test.dart | kept
+test/library_update/github_rate_limit_test.dart | kept
+test/library_update/library_changes_fetcher_test.dart | kept
+test/library_update/library_chain_verification_test.dart | kept
+test/data/data_providers/tantivy_data_provider_test.dart | batch ta9-9
