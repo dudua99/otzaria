@@ -15,3 +15,5 @@ test/tools/tikkun_korim/engine/special_tail_line_test.dart | batch ta4-4
 test/tools/tikkun_korim/engine/width_paginator_test.dart | kept | batch ta4-4
 test/tools/calendar/bloc/calendar_daily_times_test.dart | batch ta4-5
 test/tools/calendar/bloc/calendar_google_sync_test.dart | kept | batch ta4-5
+test/tools/tools_launcher_panel_test.dart | batch ta4-6
+test/tools/calendar/helpers/molad_helpers_test.dart | batch ta4-7
