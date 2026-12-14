@@ -299,7 +299,12 @@ void main() {
           await mouse.up();
           await tester.pump(const Duration(milliseconds: 350));
 
-          expect(bloc.paragraphTaps, [2]);
+          // במפרשים מתחת לטקסט הפסקה הנבחרת היא זו שהמפרשים שלה פתוחים, ורק
+          // החץ פותח אותם — לחיצה על הטקסט לא בוחרת (#2835).
+          expect(
+            bloc.paragraphTaps,
+            reader == _Reader.below ? isEmpty : [2],
+          );
           expect(_selectedText(tester), isEmpty);
           expect(tester.takeException(), isNull);
         },
