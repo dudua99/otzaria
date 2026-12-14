@@ -529,7 +529,7 @@ void main() {
     gate.complete();
     await tester.pumpAndSettle();
 
-    expect(find.text(NotesMessages.noteSaved), findsOneWidget);
+    expect(find.text('${NotesMessages.noteSaved}.'), findsOneWidget);
     expect(host.bloc.state.isCreatingNewNote, isFalse);
     expect(find.byType(InlineNoteEditor), findsNothing);
     UiSnack.hide();
@@ -549,7 +549,7 @@ void main() {
 
       expect(host.repository.notes, hasLength(1));
       expect(
-        find.text(NotesMessages.noteSavedDraftCleanupFailed),
+        find.text('${NotesMessages.noteSavedDraftCleanupFailed}.'),
         findsOneWidget,
       );
       expect(host.bloc.state.isCreatingNewNote, isFalse);
