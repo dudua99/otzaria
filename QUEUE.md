@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7101q bug (14.12 PRIORITY — our draft PR #7302: Nathaniel decided ~75–80% → set 80%; add commits to fix/text-width-default-percent-7101; notes/7101q.md)
 7033n feature (14.12 PRIORITY — our PR #7041: Nathaniel asked to join the '+' icon and the workspace name into one smooth control; add commits to feat/workspace-name-top-bar-7033; notes/7033n.md)
 6965s bug (14.12 PRIORITY — real-app shots for READY draft 6965fq (plugin link to blocked site → Otzaria message page); shots only, no PR; notes/6965s.md; result prbody/6965s-shots)
 4394d3q bug (14.12 PRIORITY — independent QA for READY 4394d3 (round 3 of our draft PR #6918); notes/4394d3q.md; result prbody/4394d3q-qa)
