@@ -1,1 +1,1 @@
-done 2026-12-14T10:17:29Z UTC: prbody/6964r-qa (READY), branch fix/remove-single-commentator-item-6964 head 3035fbe782 (no new commits)
+claimed 2026-12-14T10:17:52Z UTC: independent QA of prbody/7053r2-fix (feat/rescan-in-add-folder-row-7053 @ 075a73e08) per QA.md — worker 99-U6
