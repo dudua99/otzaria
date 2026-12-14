@@ -1,0 +1,77 @@
+paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+window=Size(1280.0, 800.0) dpr=1.0 view=Size(1280.0, 800.0)
+wid=8388611 geom=Window 8388611
+  Position: 0,0 (screen: 0)
+  Geometry: 1280x800
+calibration xdotool(640,420) -> flutter Offset(640.0, 420.0)
+candidate נדה: cats=null topics=תלמוד בבלי, סדר טהרות
+book נדה cats=null
+loaded lines=2809 split=true commentators=2 font=25.0
+plain mainRect=Rect.fromLTRB(372.0, 96.0, 1205.0, 795.0) commRect=Rect.fromLTRB(12.0, 110.0, 362.0, 785.0) paragraphs=172
+plain hits main=14 commentator=0
+plain pane=main word="אֵימָא" dir=TextDirection.rtl first=1058.3..1071.2 last=1026.0..1039.2 comma=1019.4..1026.0 next=1009.9..1019.4 " " y=192.2
+plain pane=main word="אֵימָא" sweep 1016:EMPTY 1017:WITH_COMMA 1018:WITH_COMMA 1019:EMPTY 1020:WITH_COMMA 1021:EMPTY 1022:WITH_COMMA 1023:EMPTY 1024:WORD 1025:EMPTY 1026:WORD 1027:EMPTY 1028:WORD 1029:EMPTY 1030:WORD 1031:EMPTY 1032:WORD 1033:EMPTY 1034:OTHER("אֵימָ") 1035:OTHER("אֵימָ") 1036:EMPTY 1037:OTHER("אֵימָ") 1038:EMPTY 1039:OTHER("אֵימָ") 1040:OTHER("אֵימ") 1041:EMPTY 1042:OTHER("אֵימ") 1043:EMPTY
+RESULT plain pane=main word="אֵימָא" wordOnlyRange=1024..1032 (9px) letter=13.2px comma=6.6px
+plain pane=main word="בְּעַצְמָהּ" dir=TextDirection.rtl first=626.2..637.3 last=576.4..588.6 comma=569.7..576.4 next=560.3..569.7 " " y=192.2
+plain pane=main word="בְּעַצְמָהּ" sweep 566:WITH_COMMA 567:EMPTY 568:WITH_COMMA 569:EMPTY 570:WITH_COMMA 571:EMPTY 572:WITH_COMMA 573:EMPTY 574:WORD 575:EMPTY 576:WORD 577:EMPTY 578:CUT_MARKS 579:EMPTY 580:CUT_MARKS 581:EMPTY 582:CUT_MARKS 583:EMPTY 584:OTHER("בְּעַצְמָ") 585:EMPTY 586:OTHER("בְּעַצְמָ") 587:EMPTY 588:OTHER("בְּעַצְמָ") 589:EMPTY 590:OTHER("בְּעַצְמ") 591:EMPTY 592:OTHER("בְּעַצְמ")
+RESULT plain pane=main word="בְּעַצְמָהּ" wordOnlyRange=574..576 (3px) letter=12.3px comma=6.6px
+plain pane=main word="וּלְשַׁמַּאי" dir=TextDirection.rtl first=1153.7..1161.0 last=1096.7..1101.7 comma=1090.1..1096.7 next=1082.1..1090.1 " " y=272.2
+plain pane=main word="וּלְשַׁמַּאי" sweep 1087:WITH_COMMA 1088:EMPTY 1089:WITH_COMMA 1090:EMPTY 1091:WITH_COMMA 1092:EMPTY 1093:WITH_COMMA 1094:EMPTY 1095:WORD 1096:EMPTY 1097:WORD 1098:EMPTY 1099:WORD 1100:EMPTY 1101:OTHER("וּלְשַׁמַּא") 1102:EMPTY 1103:OTHER("וּלְשַׁמַּא") 1104:EMPTY 1105:OTHER("וּלְשַׁמַּא")
+RESULT plain pane=main word="וּלְשַׁמַּאי" wordOnlyRange=1095..1099 (5px) letter=5.0px comma=6.6px
+plain pane=main word="נָמֵי" dir=TextDirection.rtl first=896.0..904.4 last=878.3..883.3 comma=871.7..878.3 next=863.7..871.7 " " y=272.2
+plain pane=main word="נָמֵי" sweep 868:WITH_COMMA 869:EMPTY 870:WITH_COMMA 871:EMPTY 872:WITH_COMMA 873:EMPTY 874:WITH_COMMA 875:WITH_COMMA 876:WITH_COMMA 877:WORD 878:WORD 879:WORD 880:WORD 881:OTHER("נָמֵ") 882:OTHER("נָמֵ") 883:OTHER("נָמֵ") 884:OTHER("נָמ") 885:OTHER("נָמ") 886:OTHER("נָמ") 887:OTHER("נָמ")
+RESULT plain pane=main word="נָמֵי" wordOnlyRange=877..880 (4px) letter=5.0px comma=6.6px
+plain pane=main word="מִיתַּעְרָא" dir=TextDirection.rtl first=753.3..765.9 last=696.2..709.4 comma=689.6..696.2 next=681.6..689.6 " " y=272.2
+plain pane=main word="מִיתַּעְרָא" sweep 686:WITH_COMMA 687:EMPTY 688:WITH_COMMA 689:EMPTY 690:WITH_COMMA 691:EMPTY 692:WITH_COMMA 693:EMPTY 694:WORD 695:EMPTY 696:WORD 697:EMPTY 698:WORD 699:EMPTY 700:WORD 701:EMPTY 702:WORD 703:EMPTY 704:OTHER("מִיתַּעְרָ") 705:EMPTY 706:OTHER("מִיתַּעְרָ") 707:EMPTY 708:OTHER("מִיתַּעְרָ") 709:EMPTY 710:OTHER("מִיתַּעְר") 711:EMPTY 712:OTHER("מִיתַּעְר") 713:EMPTY
+RESULT plain pane=main word="מִיתַּעְרָא" wordOnlyRange=694..702 (9px) letter=13.2px comma=6.6px
+search_other query="ואי" searchText="ואי" wholeWord=false
+search_other mainRect=Rect.fromLTRB(372.0, 96.0, 1205.0, 795.0) commRect=Rect.fromLTRB(12.0, 110.0, 362.0, 785.0) paragraphs=179
+search_other hits main=14 commentator=0
+search_other pane=main word="אֵימָא" dir=TextDirection.rtl first=1058.3..1071.2 last=1026.0..1039.2 comma=1019.4..1026.0 next=1009.9..1019.4 " " y=192.2
+search_other pane=main word="אֵימָא" sweep 1016:WITH_COMMA 1017:EMPTY 1018:WITH_COMMA 1019:EMPTY 1020:WITH_COMMA 1021:EMPTY 1022:WITH_COMMA 1023:EMPTY 1024:WORD 1025:EMPTY 1026:WORD 1027:EMPTY 1028:WORD 1029:EMPTY 1030:WORD 1031:EMPTY 1032:WORD 1033:EMPTY 1034:OTHER("אֵימָ") 1035:EMPTY 1036:OTHER("אֵימָ") 1037:EMPTY 1038:OTHER("אֵימָ") 1039:OTHER("אֵימָ") 1040:OTHER("אֵימ") 1041:OTHER("אֵימ") 1042:EMPTY 1043:OTHER("אֵימ")
+RESULT search_other pane=main word="אֵימָא" wordOnlyRange=1024..1032 (9px) letter=13.2px comma=6.6px
+search_other pane=main word="בְּעַצְמָהּ" dir=TextDirection.rtl first=626.2..637.3 last=576.4..588.6 comma=569.7..576.4 next=560.3..569.7 " " y=192.2
+search_other pane=main word="בְּעַצְמָהּ" sweep 566:WITH_COMMA 567:EMPTY 568:WITH_COMMA 569:EMPTY 570:WITH_COMMA 571:EMPTY 572:WITH_COMMA 573:EMPTY 574:WORD 575:EMPTY 576:WORD 577:EMPTY 578:CUT_MARKS 579:EMPTY 580:CUT_MARKS 581:EMPTY 582:CUT_MARKS 583:EMPTY 584:OTHER("בְּעַצְמָ") 585:EMPTY 586:OTHER("בְּעַצְמָ") 587:EMPTY 588:OTHER("בְּעַצְמָ") 589:EMPTY 590:OTHER("בְּעַצְמ") 591:EMPTY 592:OTHER("בְּעַצְמ")
+RESULT search_other pane=main word="בְּעַצְמָהּ" wordOnlyRange=574..576 (3px) letter=12.3px comma=6.6px
+search_other pane=main word="וּלְשַׁמַּאי" dir=TextDirection.rtl first=1153.7..1161.0 last=1096.7..1101.7 comma=1090.1..1096.7 next=1082.1..1090.1 " " y=272.2
+search_other pane=main word="וּלְשַׁמַּאי" sweep 1087:WITH_COMMA 1088:EMPTY 1089:WITH_COMMA 1090:EMPTY 1091:WITH_COMMA 1092:EMPTY 1093:WITH_COMMA 1094:EMPTY 1095:WORD 1096:EMPTY 1097:WORD 1098:EMPTY 1099:WORD 1100:EMPTY 1101:OTHER("וּלְשַׁמַּא") 1102:EMPTY 1103:OTHER("וּלְשַׁמַּא") 1104:EMPTY 1105:OTHER("וּלְשַׁמַּא")
+RESULT search_other pane=main word="וּלְשַׁמַּאי" wordOnlyRange=1095..1099 (5px) letter=5.0px comma=6.6px
+search_other pane=main word="נָמֵי" dir=TextDirection.rtl first=896.0..904.4 last=878.3..883.3 comma=871.7..878.3 next=863.7..871.7 " " y=272.2
+search_other pane=main word="נָמֵי" sweep 868:WITH_COMMA 869:WITH_COMMA 870:EMPTY 871:WITH_COMMA 872:EMPTY 873:WITH_COMMA 874:EMPTY 875:WITH_COMMA 876:WORD 877:WORD 878:WORD 879:WORD 880:WORD 881:OTHER("נָמֵ") 882:OTHER("נָמֵ") 883:OTHER("נָמֵ") 884:OTHER("נָמ") 885:OTHER("נָמ") 886:OTHER("נָמ") 887:OTHER("נָמ")
+RESULT search_other pane=main word="נָמֵי" wordOnlyRange=876..880 (5px) letter=5.0px comma=6.6px
+search_other pane=main word="מִיתַּעְרָא" dir=TextDirection.rtl first=753.3..765.9 last=696.2..709.4 comma=689.6..696.2 next=681.6..689.6 " " y=272.2
+search_other pane=main word="מִיתַּעְרָא" sweep 686:WITH_COMMA 687:EMPTY 688:WITH_COMMA 689:EMPTY 690:WITH_COMMA 691:EMPTY 692:WITH_COMMA 693:EMPTY 694:WORD 695:EMPTY 696:WORD 697:EMPTY 698:WORD 699:EMPTY 700:WORD 701:EMPTY 702:WORD 703:EMPTY 704:OTHER("מִיתַּעְרָ") 705:EMPTY 706:OTHER("מִיתַּעְרָ") 707:EMPTY 708:OTHER("מִיתַּעְרָ") 709:EMPTY 710:OTHER("מִיתַּעְר") 711:EMPTY 712:OTHER("מִיתַּעְר") 713:EMPTY
+RESULT search_other pane=main word="מִיתַּעְרָא" wordOnlyRange=694..702 (9px) letter=13.2px comma=6.6px
+search_word query="אימא" searchText="אימא" wholeWord=false
+search_word mainRect=Rect.fromLTRB(372.0, 96.0, 1205.0, 795.0) commRect=Rect.fromLTRB(12.0, 110.0, 362.0, 785.0) paragraphs=179
+search_word hits main=14 commentator=0
+search_word pane=main word="אֵימָא" dir=TextDirection.rtl first=1058.3..1071.2 last=1026.0..1039.2 comma=1019.4..1026.0 next=1009.9..1019.4 " " y=192.2
+search_word pane=main word="אֵימָא" sweep 1016:WITH_COMMA 1017:EMPTY 1018:WITH_COMMA 1019:EMPTY 1020:WITH_COMMA 1021:EMPTY 1022:WITH_COMMA 1023:EMPTY 1024:WORD 1025:EMPTY 1026:WORD 1027:EMPTY 1028:WORD 1029:EMPTY 1030:WORD 1031:WORD 1032:WORD 1033:EMPTY 1034:OTHER("אֵימָ") 1035:OTHER("אֵימָ") 1036:EMPTY 1037:OTHER("אֵימָ") 1038:OTHER("אֵימָ") 1039:OTHER("אֵימָ") 1040:OTHER("אֵימ") 1041:OTHER("אֵימ") 1042:OTHER("אֵימ") 1043:EMPTY
+RESULT search_word pane=main word="אֵימָא" wordOnlyRange=1024..1032 (9px) letter=13.2px comma=6.6px
+search_word pane=main word="בְּעַצְמָהּ" dir=TextDirection.rtl first=626.2..637.3 last=576.4..588.6 comma=569.7..576.4 next=560.3..569.7 " " y=192.2
+search_word pane=main word="בְּעַצְמָהּ" sweep 566:WITH_COMMA 567:EMPTY 568:WITH_COMMA 569:EMPTY 570:WITH_COMMA 571:EMPTY 572:WITH_COMMA 573:EMPTY 574:WORD 575:EMPTY 576:WORD 577:EMPTY 578:CUT_MARKS 579:EMPTY 580:CUT_MARKS 581:EMPTY 582:CUT_MARKS 583:EMPTY 584:OTHER("בְּעַצְמָ") 585:EMPTY 586:OTHER("בְּעַצְמָ") 587:OTHER("בְּעַצְמָ") 588:OTHER("בְּעַצְמָ") 589:EMPTY 590:OTHER("בְּעַצְמ") 591:EMPTY 592:OTHER("בְּעַצְמ")
+RESULT search_word pane=main word="בְּעַצְמָהּ" wordOnlyRange=574..576 (3px) letter=12.3px comma=6.6px
+search_word pane=main word="וּלְשַׁמַּאי" dir=TextDirection.rtl first=1153.7..1161.0 last=1096.7..1101.7 comma=1090.1..1096.7 next=1082.1..1090.1 " " y=272.2
+search_word pane=main word="וּלְשַׁמַּאי" sweep 1087:WITH_COMMA 1088:EMPTY 1089:WITH_COMMA 1090:EMPTY 1091:WITH_COMMA 1092:EMPTY 1093:WITH_COMMA 1094:EMPTY 1095:WORD 1096:EMPTY 1097:WORD 1098:EMPTY 1099:WORD 1100:EMPTY 1101:OTHER("וּלְשַׁמַּא") 1102:OTHER("וּלְשַׁמַּא") 1103:OTHER("וּלְשַׁמַּא") 1104:EMPTY 1105:OTHER("וּלְשַׁמַּא")
+RESULT search_word pane=main word="וּלְשַׁמַּאי" wordOnlyRange=1095..1099 (5px) letter=5.0px comma=6.6px
+search_word pane=main word="נָמֵי" dir=TextDirection.rtl first=896.0..904.4 last=878.3..883.3 comma=871.7..878.3 next=863.7..871.7 " " y=272.2
+search_word pane=main word="נָמֵי" sweep 868:WITH_COMMA 869:WITH_COMMA 870:WITH_COMMA 871:WITH_COMMA 872:WITH_COMMA 873:WITH_COMMA 874:WITH_COMMA 875:WITH_COMMA 876:WORD 877:WORD 878:WORD 879:WORD 880:WORD 881:OTHER("נָמֵ") 882:OTHER("נָמֵ") 883:OTHER("נָמֵ") 884:OTHER("נָמ") 885:OTHER("נָמ") 886:OTHER("נָמ") 887:OTHER("נָמ")
+RESULT search_word pane=main word="נָמֵי" wordOnlyRange=876..880 (5px) letter=5.0px comma=6.6px
+search_word pane=main word="מִיתַּעְרָא" dir=TextDirection.rtl first=753.3..765.9 last=696.2..709.4 comma=689.6..696.2 next=681.6..689.6 " " y=272.2
+search_word pane=main word="מִיתַּעְרָא" sweep 686:WITH_COMMA 687:EMPTY 688:WITH_COMMA 689:EMPTY 690:WITH_COMMA 691:EMPTY 692:WITH_COMMA 693:EMPTY 694:WORD 695:EMPTY 696:WORD 697:WORD 698:WORD 699:EMPTY 700:WORD 701:EMPTY 702:WORD 703:EMPTY 704:OTHER("מִיתַּעְרָ") 705:EMPTY 706:OTHER("מִיתַּעְרָ") 707:EMPTY 708:OTHER("מִיתַּעְרָ") 709:EMPTY 710:OTHER("מִיתַּעְר") 711:EMPTY 712:OTHER("מִיתַּעְר") 713:EMPTY
+RESULT search_word pane=main word="מִיתַּעְרָא" wordOnlyRange=694..702 (9px) letter=13.2px comma=6.6px
+no_nikud mainRect=Rect.fromLTRB(372.0, 96.0, 1205.0, 795.0) commRect=Rect.fromLTRB(12.0, 110.0, 362.0, 785.0) paragraphs=178
+no_nikud hits main=13 commentator=0
+no_nikud pane=main word="אימא" dir=TextDirection.rtl first=1058.5..1071.2 last=1026.5..1039.6 comma=1019.8..1026.5 next=1009.6..1019.8 " " y=192.2
+no_nikud pane=main word="אימא" sweep 1016:WITH_COMMA 1017:EMPTY 1018:WITH_COMMA 1019:EMPTY 1020:WITH_COMMA 1021:EMPTY 1022:WITH_COMMA 1023:EMPTY 1024:WORD 1025:EMPTY 1026:WORD 1027:EMPTY 1028:WORD 1029:EMPTY 1030:WORD 1031:EMPTY 1032:WORD 1033:EMPTY 1034:OTHER("אימ") 1035:EMPTY 1036:OTHER("אימ") 1037:EMPTY 1038:OTHER("אימ") 1039:OTHER("אימ") 1040:OTHER("אימ") 1041:OTHER("אימ") 1042:OTHER("אימ") 1043:OTHER("אימ")
+RESULT no_nikud pane=main word="אימא" wordOnlyRange=1024..1032 (9px) letter=13.2px comma=6.6px
+no_nikud pane=main word="בעצמה" dir=TextDirection.rtl first=626.1..636.8 last=577.2..589.4 comma=570.5..577.2 next=560.3..570.5 " " y=192.2
+no_nikud pane=main word="בעצמה" sweep 567:WITH_COMMA 568:EMPTY 569:WITH_COMMA 570:EMPTY 571:WITH_COMMA 572:EMPTY 573:WITH_COMMA 574:EMPTY 575:WORD 576:EMPTY 577:WORD 578:EMPTY 579:WORD 580:WORD 581:WORD 582:EMPTY 583:WORD 584:EMPTY 585:OTHER("בעצמ") 586:EMPTY 587:OTHER("בעצמ") 588:EMPTY 589:OTHER("בעצמ") 590:OTHER("בעצמ") 591:OTHER("בעצמ") 592:EMPTY 593:OTHER("בעצמ")
+RESULT no_nikud pane=main word="בעצמה" wordOnlyRange=575..583 (9px) letter=12.3px comma=6.6px
+no_nikud pane=main word="ולשמאי" dir=TextDirection.rtl first=1153.7..1161.0 last=1097.4..1102.4 comma=1090.8..1097.4 next=1082.9..1090.8 " " y=272.2
+no_nikud pane=main word="ולשמאי" sweep 1087:WITH_COMMA 1088:EMPTY 1089:WITH_COMMA 1090:EMPTY 1091:WITH_COMMA 1092:EMPTY 1093:WITH_COMMA 1094:EMPTY 1095:WORD 1096:EMPTY 1097:WORD 1098:EMPTY 1099:WORD 1100:EMPTY 1101:OTHER("ולשמא") 1102:EMPTY 1103:OTHER("ולשמא") 1104:EMPTY 1105:OTHER("ולשמא") 1106:EMPTY
+RESULT no_nikud pane=main word="ולשמאי" wordOnlyRange=1095..1099 (5px) letter=5.0px comma=6.6px
+no_nikud pane=main word="נמי" dir=TextDirection.rtl first=899.2..907.4 last=881.8..886.8 comma=875.2..881.8 next=867.2..875.2 " " y=272.2
+no_nikud pane=main word="נמי" sweep 872:WITH_COMMA 873:WITH_COMMA 874:EMPTY 875:WITH_COMMA 876:EMPTY 877:WITH_COMMA 878:WITH_COMMA 879:WORD 880:WORD 881:WORD 882:WORD 883:WORD 884:WORD 885:OTHER("נמ") 886:OTHER("נמ") 887:OTHER("נמ") 888:OTHER("נמ") 889:OTHER("נמ") 890:OTHER("נמ")
+RESULT no_nikud pane=main word="נמי" wordOnlyRange=879..884 (6px) letter=5.0px comma=6.6px
+no_nikud pane=main word="מיתערא" dir=TextDirection.rtl first=758.6..771.0 last=703.6..716.8 comma=697.0..703.6 next=689.1..697.0 " " y=272.2

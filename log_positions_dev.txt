@@ -1,0 +1,60 @@
+paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+window=Size(1280.0, 800.0) dpr=1.0 view=Size(1280.0, 800.0)
+wid=8388611 geom=Window 8388611
+  Position: 0,0 (screen: 0)
+  Geometry: 1280x800
+calibration xdotool(640,420) -> flutter Offset(640.0, 420.0)
+candidate נדה: cats=null topics=תלמוד בבלי, סדר טהרות
+book נדה cats=null
+loaded lines=2809 split=true commentators=2 font=25.0
+plain mainRect=Rect.fromLTRB(372.0, 96.0, 1205.0, 795.0) commRect=Rect.fromLTRB(12.0, 110.0, 362.0, 785.0) paragraphs=172
+plain hits main=14 commentator=0
+SPANS word="אֵימָא" cps=[5d0 5b5 5d9 5de 5b8 5d0] wordStart=14 comma=20 parts=[0-149 "אֵימָא," color=null font=null w=null bg=false]
+POS word="אֵימָא" (offset-from-wordStart; word len=6) 1017:7 1018:7 1019:7 1020:7u 1021:7u 1022:7u 1023:6 1024:6 1025:6 1026:6 1027:6u 1028:6u 1029:6u 1030:6u 1031:6u 1032:6u 1033:5 1034:5 1035:5 1036:5 1037:5 1038:5 1039:5 1040:4u 1041:4u
+SPANS word="בְּעַצְמָהּ" cps=[5d1 5b0 5bc 5e2 5b7 5e6 5b0 5de 5b8 5d4 5bc] wordStart=82 comma=93 parts=[0-149 "בְּעַצְמָהּ," color=null font=null w=null bg=false]
+POS word="בְּעַצְמָהּ" (offset-from-wordStart; word len=11) 567:12 568:12 569:12 570:12u 571:12u 572:12u 573:12u 574:11 575:11 576:11 577:10u 578:10u 579:10u 580:10u 581:10u 582:10u 583:9 584:9 585:9 586:9 587:9 588:9 589:8u 590:8u 591:8u
+SPANS word="וּלְשַׁמַּאי" cps=[5d5 5bc 5dc 5b0 5e9 5b7 5c1 5de 5b7 5bc 5d0 5d9] wordStart=0 comma=12 parts=[0-124 "וּלְשַׁמַּאי," color=null font=null w=null bg=false]
+POS word="וּלְשַׁמַּאי" (offset-from-wordStart; word len=12) 1088:13 1089:13 1090:13 1091:13u 1092:13u 1093:13u 1094:12 1095:12 1096:12 1097:12u 1098:12u 1099:12u 1100:11 1101:11 1102:11u 1103:11u 1104:11u 1105:11u 1106:11u 1107:11u 1108:11u 1109:10 1110:10 1111:10 1112:10
+SPANS word="נָמֵי" cps=[5e0 5b8 5de 5b5 5d9] wordStart=43 comma=48 parts=[0-124 "נָמֵי," color=null font=null w=null bg=false]
+POS word="נָמֵי" (offset-from-wordStart; word len=5) 869:6 870:6 871:6 872:6u 873:6u 874:6u 875:6u 876:5 877:5 878:5 879:5u 880:5u 881:4 882:4 883:4 884:3u 885:3u 886:3u 887:3u 888:3u 889:3u 890:2 891:2 892:2 893:2
+SPANS word="מִיתַּעְרָא" cps=[5de 5b4 5d9 5ea 5b7 5bc 5e2 5b0 5e8 5b8 5d0] wordStart=66 comma=77 parts=[0-124 "מִיתַּעְרָא," color=null font=null w=null bg=false]
+POS word="מִיתַּעְרָא" (offset-from-wordStart; word len=11) 687:12 688:12 689:12 690:12u 691:12u 692:12u 693:11 694:11 695:11 696:11 697:11u 698:11u 699:11u 700:11u 701:11u 702:11u 703:10 704:10 705:10 706:10 707:10 708:10 709:10 710:9u 711:9u
+search_other query="ואי" searchText="ואי" wholeWord=false
+search_other mainRect=Rect.fromLTRB(372.0, 96.0, 1205.0, 795.0) commRect=Rect.fromLTRB(12.0, 110.0, 362.0, 785.0) paragraphs=172
+search_other hits main=14 commentator=0
+SPANS word="אֵימָא" cps=[5d0 5b5 5d9 5de 5b8 5d0] wordStart=14 comma=20 parts=[5-53 "אֵימָא," color=null font=null w=null bg=false]
+POS word="אֵימָא" (offset-from-wordStart; word len=6) 1017:7 1018:7 1019:7 1020:7u 1021:7u 1022:7u 1023:6 1024:6 1025:6 1026:6 1027:6u 1028:6u 1029:6u 1030:6u 1031:6u 1032:6u 1033:5 1034:5 1035:5 1036:5 1037:5 1038:5 1039:5 1040:4u 1041:4u
+SPANS word="בְּעַצְמָהּ" cps=[5d1 5b0 5bc 5e2 5b7 5e6 5b0 5de 5b8 5d4 5bc] wordStart=82 comma=93 parts=[58-149 "בְּעַצְמָהּ," color=null font=null w=null bg=false]
+POS word="בְּעַצְמָהּ" (offset-from-wordStart; word len=11) 567:12 568:12 569:12 570:12u 571:12u 572:12u 573:12u 574:11 575:11 576:11 577:10u 578:10u 579:10u 580:10u 581:10u 582:10u 583:9 584:9 585:9 586:9 587:9 588:9 589:8u 590:8u 591:8u
+SPANS word="וּלְשַׁמַּאי" cps=[5d5 5bc 5dc 5b0 5e9 5b7 5c1 5de 5b7 5bc 5d0 5d9] wordStart=0 comma=12 parts=[0-124 "וּלְשַׁמַּאי," color=null font=null w=null bg=false]
+POS word="וּלְשַׁמַּאי" (offset-from-wordStart; word len=12) 1088:13 1089:13 1090:13 1091:13u 1092:13u 1093:13u 1094:12 1095:12 1096:12 1097:12u 1098:12u 1099:12u 1100:11 1101:11 1102:11u 1103:11u 1104:11u 1105:11u 1106:11u 1107:11u 1108:11u 1109:10 1110:10 1111:10 1112:10
+SPANS word="נָמֵי" cps=[5e0 5b8 5de 5b5 5d9] wordStart=43 comma=48 parts=[0-124 "נָמֵי," color=null font=null w=null bg=false]
+POS word="נָמֵי" (offset-from-wordStart; word len=5) 869:6 870:6 871:6 872:6u 873:6u 874:6u 875:6u 876:5 877:5 878:5 879:5u 880:5u 881:4 882:4 883:4 884:3u 885:3u 886:3u 887:3u 888:3u 889:3u 890:2 891:2 892:2 893:2
+SPANS word="מִיתַּעְרָא" cps=[5de 5b4 5d9 5ea 5b7 5bc 5e2 5b0 5e8 5b8 5d0] wordStart=66 comma=77 parts=[0-124 "מִיתַּעְרָא," color=null font=null w=null bg=false]
+POS word="מִיתַּעְרָא" (offset-from-wordStart; word len=11) 687:12 688:12 689:12 690:12u 691:12u 692:12u 693:11 694:11 695:11 696:11 697:11u 698:11u 699:11u 700:11u 701:11u 702:11u 703:10 704:10 705:10 706:10 707:10 708:10 709:10 710:9u 711:9u
+search_word query="אימא" searchText="אימא" wholeWord=false
+search_word mainRect=Rect.fromLTRB(372.0, 96.0, 1205.0, 795.0) commRect=Rect.fromLTRB(12.0, 110.0, 362.0, 785.0) paragraphs=172
+search_word hits main=14 commentator=0
+SPANS word="אֵימָא" cps=[5d0 5b5 5d9 5de 5b8 5d0] wordStart=14 comma=20 parts=[14-20 "אֵימָא" color=ffba1a1a font=null w=null bg=false] [20-149 "," color=null font=null w=null bg=false]
+POS word="אֵימָא" (offset-from-wordStart; word len=6) 1017:7 1018:7 1019:7 1020:7u 1021:7u 1022:7u 1023:6 1024:6 1025:6 1026:6 1027:6u 1028:6u 1029:6u 1030:6u 1031:6u 1032:6u 1033:5 1034:5 1035:5 1036:5 1037:5 1038:5 1039:5 1040:4u 1041:4u
+SPANS word="בְּעַצְמָהּ" cps=[5d1 5b0 5bc 5e2 5b7 5e6 5b0 5de 5b8 5d4 5bc] wordStart=82 comma=93 parts=[20-149 "בְּעַצְמָהּ," color=null font=null w=null bg=false]
+POS word="בְּעַצְמָהּ" (offset-from-wordStart; word len=11) 567:12 568:12 569:12 570:12u 571:12u 572:12u 573:12u 574:11 575:11 576:11 577:10u 578:10u 579:10u 580:10u 581:10u 582:10u 583:9 584:9 585:9 586:9 587:9 588:9 589:8u 590:8u 591:8u
+SPANS word="וּלְשַׁמַּאי" cps=[5d5 5bc 5dc 5b0 5e9 5b7 5c1 5de 5b7 5bc 5d0 5d9] wordStart=0 comma=12 parts=[0-124 "וּלְשַׁמַּאי," color=null font=null w=null bg=false]
+POS word="וּלְשַׁמַּאי" (offset-from-wordStart; word len=12) 1088:13 1089:13 1090:13 1091:13u 1092:13u 1093:13u 1094:12 1095:12 1096:12 1097:12u 1098:12u 1099:12u 1100:11 1101:11 1102:11u 1103:11u 1104:11u 1105:11u 1106:11u 1107:11u 1108:11u 1109:10 1110:10 1111:10 1112:10
+SPANS word="נָמֵי" cps=[5e0 5b8 5de 5b5 5d9] wordStart=43 comma=48 parts=[0-124 "נָמֵי," color=null font=null w=null bg=false]
+POS word="נָמֵי" (offset-from-wordStart; word len=5) 869:6 870:6 871:6 872:6u 873:6u 874:6u 875:6u 876:5 877:5 878:5 879:5u 880:5u 881:4 882:4 883:4 884:3u 885:3u 886:3u 887:3u 888:3u 889:3u 890:2 891:2 892:2 893:2
+SPANS word="מִיתַּעְרָא" cps=[5de 5b4 5d9 5ea 5b7 5bc 5e2 5b0 5e8 5b8 5d0] wordStart=66 comma=77 parts=[0-124 "מִיתַּעְרָא," color=null font=null w=null bg=false]
+POS word="מִיתַּעְרָא" (offset-from-wordStart; word len=11) 687:12 688:12 689:12 690:12u 691:12u 692:12u 693:11 694:11 695:11 696:11 697:11u 698:11u 699:11u 700:11u 701:11u 702:11u 703:10 704:10 705:10 706:10 707:10 708:10 709:10 710:9u 711:9u
+no_nikud mainRect=Rect.fromLTRB(372.0, 96.0, 1205.0, 795.0) commRect=Rect.fromLTRB(12.0, 110.0, 362.0, 785.0) paragraphs=172
+no_nikud hits main=13 commentator=0
+SPANS word="אימא" cps=[5d0 5d9 5de 5d0] wordStart=9 comma=13 parts=[0-90 "אימא," color=null font=null w=null bg=false]
+POS word="אימא" (offset-from-wordStart; word len=4) 1017:5 1018:5 1019:5 1020:5u 1021:5u 1022:5u 1023:5u 1024:4 1025:4 1026:4 1027:4u 1028:4u 1029:4u 1030:4u 1031:4u 1032:4u 1033:4u 1034:3 1035:3 1036:3 1037:3 1038:3 1039:3 1040:3u 1041:3u
+SPANS word="בעצמה" cps=[5d1 5e2 5e6 5de 5d4] wordStart=50 comma=55 parts=[0-90 "בעצמה," color=null font=null w=null bg=false]
+POS word="בעצמה" (offset-from-wordStart; word len=5) 568:6 569:6 570:6 571:6u 572:6u 573:6u 574:5 575:5 576:5 577:5 578:5u 579:5u 580:5u 581:5u 582:5u 583:5u 584:4 585:4 586:4 587:4 588:4 589:4 590:4u 591:4u 592:4u
+SPANS word="ולשמאי" cps=[5d5 5dc 5e9 5de 5d0 5d9] wordStart=0 comma=6 parts=[0-73 "ולשמאי," color=null font=null w=null bg=false]
+POS word="ולשמאי" (offset-from-wordStart; word len=6) 1088:7 1089:7 1090:7 1091:7u 1092:7u 1093:7u 1094:7u 1095:6 1096:6 1097:6 1098:6u 1099:6u 1100:5 1101:5 1102:5 1103:5u 1104:5u 1105:5u 1106:5u 1107:5u 1108:5u 1109:4 1110:4 1111:4 1112:4
+SPANS word="נמי" cps=[5e0 5de 5d9] wordStart=25 comma=28 parts=[0-73 "נמי," color=null font=null w=null bg=false]
+POS word="נמי" (offset-from-wordStart; word len=3) 873:4 874:4 875:4 876:4u 877:4u 878:4u 879:3 880:3 881:3 882:3u 883:3u 884:3u 885:2 886:2 887:2u 888:2u 889:2u 890:2u 891:2u 892:2u 893:2u 894:1 895:1 896:1 897:1
+SPANS word="מיתערא" cps=[5de 5d9 5ea 5e2 5e8 5d0] wordStart=39 comma=45 parts=[0-73 "מיתערא," color=null font=null w=null bg=false]
+POS word="מיתערא" (offset-from-wordStart; word len=6) 695:7 696:7 697:7 698:7u 699:7u 700:7u 701:6 702:6 703:6 704:6u 705:6u 706:6u 707:6u 708:6u 709:6u 710:6u 711:5 712:5 713:5 714:5 715:5 716:5 717:5u 718:5u 719:5u
+finished

@@ -1,0 +1,27 @@
+paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+window=Size(1280.0, 800.0) dpr=1.0 view=Size(1280.0, 800.0)
+wid=8388611 geom=Window 8388611
+  Position: 0,0 (screen: 0)
+  Geometry: 1280x800
+calibration xdotool(640,420) -> flutter Offset(640.0, 420.0)
+candidate נדה: cats=null topics=תלמוד בבלי, סדר טהרות
+book נדה cats=null
+loaded lines=2809 split=true commentators=2 font=25.0
+plain mainRect=Rect.fromLTRB(372.0, 96.0, 1205.0, 795.0) commRect=Rect.fromLTRB(12.0, 110.0, 362.0, 785.0) paragraphs=172
+plain hits main=14 commentator=0
+plain pane=main word="אֵימָא" dir=TextDirection.rtl first=1058.3..1071.2 last=1026.0..1039.2 comma=1019.4..1026.0 next=1009.9..1019.4 " " y=192.2
+plain pane=main word="אֵימָא" sweep 1016:WITH_COMMA 1017:WITH_COMMA 1018:EMPTY 1019:WITH_COMMA 1020:EMPTY 1021:WITH_COMMA 1022:EMPTY 1023:WORD 1024:EMPTY 1025:WORD 1026:EMPTY 1027:WORD 1028:EMPTY 1029:WORD 1030:EMPTY 1031:WORD 1032:EMPTY 1033:OTHER("אֵימָ") 1034:EMPTY 1035:OTHER("אֵימָ") 1036:OTHER("אֵימָ") 1037:OTHER("אֵימָ") 1038:OTHER("אֵימָ") 1039:OTHER("אֵימָ") 1040:OTHER("אֵימָ") 1041:EMPTY 1042:OTHER("אֵימָ") 1043:OTHER("אֵימָ")
+RESULT plain pane=main word="אֵימָא" wordOnlyRange=1023..1031 (9px) letter=13.2px comma=6.6px
+plain pane=main word="בְּעַצְמָהּ" dir=TextDirection.rtl first=626.2..637.3 last=576.4..588.6 comma=569.7..576.4 next=560.3..569.7 " " y=192.2
+plain pane=main word="בְּעַצְמָהּ" sweep 566:WITH_COMMA 567:EMPTY 568:WITH_COMMA 569:EMPTY 570:WITH_COMMA 571:EMPTY 572:WITH_COMMA 573:EMPTY 574:WORD 575:EMPTY 576:WORD 577:EMPTY 578:WORD 579:EMPTY 580:WORD 581:EMPTY 582:WORD 583:EMPTY 584:OTHER("בְּעַצְמָ") 585:EMPTY 586:OTHER("בְּעַצְמָ") 587:EMPTY 588:OTHER("בְּעַצְמָ") 589:EMPTY 590:OTHER("בְּעַצְמָ") 591:OTHER("בְּעַצְמָ") 592:OTHER("בְּעַצְמָ")
+RESULT plain pane=main word="בְּעַצְמָהּ" wordOnlyRange=574..582 (9px) letter=12.3px comma=6.6px
+plain pane=main word="וּלְשַׁמַּאי" dir=TextDirection.rtl first=1153.7..1161.0 last=1096.7..1101.7 comma=1090.1..1096.7 next=1082.1..1090.1 " " y=272.2
+plain pane=main word="וּלְשַׁמַּאי" sweep 1087:WITH_COMMA 1088:EMPTY 1089:WITH_COMMA 1090:EMPTY 1091:WITH_COMMA 1092:EMPTY 1093:WITH_COMMA 1094:WORD 1095:EMPTY 1096:WORD 1097:EMPTY 1098:WORD 1099:EMPTY 1100:OTHER("וּלְשַׁמַּא") 1101:EMPTY 1102:OTHER("וּלְשַׁמַּא") 1103:OTHER("וּלְשַׁמַּא") 1104:EMPTY 1105:OTHER("וּלְשַׁמַּא")
+RESULT plain pane=main word="וּלְשַׁמַּאי" wordOnlyRange=1094..1098 (5px) letter=5.0px comma=6.6px
+plain pane=main word="נָמֵי" dir=TextDirection.rtl first=896.0..904.4 last=878.3..883.3 comma=871.7..878.3 next=863.7..871.7 " " y=272.2
+plain pane=main word="נָמֵי" sweep 868:WITH_COMMA 869:WITH_COMMA 870:WITH_COMMA 871:WITH_COMMA 872:WITH_COMMA 873:WITH_COMMA 874:WITH_COMMA 875:WITH_COMMA 876:WORD 877:WORD 878:WORD 879:WORD 880:WORD 881:OTHER("נָמֵ") 882:OTHER("נָמֵ") 883:OTHER("נָמֵ") 884:OTHER("נָמֵ") 885:OTHER("נָמֵ") 886:OTHER("נָמֵ") 887:OTHER("נָמֵ")
+RESULT plain pane=main word="נָמֵי" wordOnlyRange=876..880 (5px) letter=5.0px comma=6.6px
+plain pane=main word="מִיתַּעְרָא" dir=TextDirection.rtl first=753.3..765.9 last=696.2..709.4 comma=689.6..696.2 next=681.6..689.6 " " y=272.2
+plain pane=main word="מִיתַּעְרָא" sweep 686:WITH_COMMA 687:EMPTY 688:WITH_COMMA 689:EMPTY 690:WITH_COMMA 691:EMPTY 692:WITH_COMMA 693:EMPTY 694:WORD 695:EMPTY 696:WORD 697:EMPTY 698:WORD 699:EMPTY 700:WORD 701:EMPTY 702:WORD 703:EMPTY 704:OTHER("מִיתַּעְרָ") 705:EMPTY 706:OTHER("מִיתַּעְרָ") 707:EMPTY 708:OTHER("מִיתַּעְרָ") 709:EMPTY 710:OTHER("מִיתַּעְרָ") 711:EMPTY 712:OTHER("מִיתַּעְרָ") 713:EMPTY
+RESULT plain pane=main word="מִיתַּעְרָא" wordOnlyRange=694..702 (9px) letter=13.2px comma=6.6px
+finished
