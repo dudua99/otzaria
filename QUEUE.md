@@ -1,6 +1,9 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+2835r feature (14.12 PRIORITY — palmoni5+Nathaniel approved: chevron for commentary-below WITHOUT a setting, text tap unchanged; notes/2835r.md; Closes #2835)
+6818h bug (14.12 PRIORITY — Y-PLONI 11.12: search-results tree header 'הרחב הכל' still scrolls away; pin it; notes/6818h.md; Refs #6818)
+6484r bug (14.12 PRIORITY — palmoni5 asked: is there an official way so Word treats Otzaria paste as 'from other programs'? RESEARCH, COMMENT.md only; notes/6484r.md)
 7278q bug (14.12 PRIORITY — independent QA + real-app shots for READY 7278s14; notes/7278q.md; result prbody/7278q-qa)
 7053rq feature (14.12 PRIORITY — independent QA for READY 7053r; notes/7053rq.md; result prbody/7053rq-qa)
 7283p feature (14.12 PRIORITY — Y-PLONI asked us: manifest network.required=false keeps the plugin visible offline; notes/7283p.md; Closes #7283)
