@@ -1,0 +1,196 @@
+// Local-only helper for the #6893 screenshots (never committed).
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:otzaria/app.dart';
+import 'package:otzaria/core/app_paths.dart';
+import 'package:otzaria/library/models/library_match_filter.dart';
+import 'package:otzaria/library/view/library_browser.dart';
+import 'package:otzaria/main.dart' as app;
+import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_event.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/settings/engine/settings_bloc.dart';
+import 'package:otzaria/settings/engine/settings_event.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tour/models/tour_steps.dart';
+import 'package:otzaria/widgets/lists/filter_chips_widget.dart';
+import 'package:window_manager/window_manager.dart';
+
+const _dir = String.fromEnvironment('SHOTS_DIR');
+
+void _note(String s) {
+  // ignore: avoid_print
+  print('[SHOTS] $s');
+  File('$_dir/log.txt').writeAsStringSync('$s\n', mode: FileMode.append);
+}
+
+Future<void> _pumpFor(WidgetTester tester, Duration d) async {
+  final end = DateTime.now().add(d);
+  while (DateTime.now().isBefore(end)) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+Future<void> _waitUntil(
+  WidgetTester tester,
+  bool Function() ok, {
+  Duration timeout = const Duration(minutes: 3),
+}) async {
+  final end = DateTime.now().add(timeout);
+  while (!ok()) {
+    if (DateTime.now().isAfter(end)) throw StateError('timeout');
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
+Future<void> _shot(WidgetTester tester, String name) async {
+  await _pumpFor(tester, const Duration(seconds: 3));
+  final size = await windowManager.getSize();
+  final busy = find.byWidgetPredicate(
+    (w) => w is Text && (w.data ?? '').contains('אינדוקס'),
+  );
+  _note(
+    'ready $name window=${size.width.round()}x${size.height.round()} '
+    'indexingTexts=${busy.evaluate().length} '
+    'progress=${find.byType(ProgressIndicator).evaluate().length}',
+  );
+  File('$_dir/ready_$name.txt').writeAsStringSync(name);
+  final done = File('$_dir/done_$name.txt');
+  await _waitUntil(
+    tester,
+    () => done.existsSync(),
+    timeout: const Duration(seconds: 90),
+  );
+}
+
+void _logFilters(WidgetTester tester, String phase) {
+  final match = find.byType(FilterChipsSelector<LibraryMatchFilter>);
+  final topics = find.byType(FilterChipsSelector<String>);
+  if (match.evaluate().isEmpty || topics.evaluate().isEmpty) {
+    _note('$phase filters missing match=${match.evaluate().length} '
+        'topics=${topics.evaluate().length}');
+    return;
+  }
+  final m = tester.getRect(match.first);
+  final t = tester.getRect(topics.first);
+  final dividers = find.byType(VerticalDivider).evaluate().where((e) {
+    final r = tester.getRect(find.byWidget(e.widget));
+    return r.center.dx >= t.right - 1 &&
+        r.center.dx <= m.left + 1 &&
+        r.top < m.bottom &&
+        r.bottom > m.top &&
+        r.height > 0;
+  }).length;
+  _note('$phase matchRect=$m topicsRect=$t sameRow=${(m.center.dy - t.center.dy).abs() < 1} '
+      'dividerBetween=$dividers');
+  final labels = [
+    for (final e in find
+        .descendant(
+          of: find.byWidgetPredicate((w) => w is FilterChipsSelector),
+          matching: find.byType(Text),
+        )
+        .evaluate())
+      (e.widget as Text).data,
+  ];
+  _note('$phase chip labels=$labels');
+  _note('$phase nav labels=${[
+    for (final l in ['ספרייה', 'איתור', 'עיון', 'חיפוש', 'כלים', 'הגדרות'])
+      '$l:${find.text(l).evaluate().length}'
+  ]}');
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+
+  testWidgets('library filter rows (#6893)', timeout: Timeout.none, (
+    tester,
+  ) async {
+    final prevOnError = FlutterError.onError;
+    FlutterError.onError = (d) {
+      _note('FLUTTER ERROR ${d.exceptionAsString()}');
+      prevOnError?.call(d);
+    };
+    WidgetsApp.debugAllowBannerOverride = false;
+    app.main(const <String>[]);
+    await _waitUntil(tester, () => find.byType(App).evaluate().isNotEmpty);
+    await Settings.setValue<String>(TourSteps.statusKey, TourSteps.skipped);
+    await Settings.setValue<bool>(SettingsRepository.keyAutoUpdateIndex, false);
+    final libPath = await AppPaths.getLibraryPath();
+    _note('paths lib=$libPath');
+    if (libPath != '${Platform.environment['HOME']}/.local/share/otzaria/books') {
+      _note('ABORT: unexpected library path');
+      exit(3);
+    }
+    final ctx = tester.element(find.byType(App));
+    await _pumpFor(tester, const Duration(seconds: 10));
+    final skip = find.text('דלג — אגלה לבד');
+    if (skip.evaluate().isNotEmpty) {
+      await tester.tap(skip.first);
+      await _pumpFor(tester, const Duration(seconds: 2));
+    }
+    for (var i = 0; i < 3; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _pumpFor(tester, const Duration(milliseconds: 500));
+    }
+    ctx.read<TabsBloc>().add(CloseAllTabs());
+    ctx.read<NavigationBloc>().add(const NavigateToScreen(Screen.library));
+    await _pumpFor(tester, const Duration(seconds: 3));
+
+    final field = find.descendant(
+      of: find.byType(LibraryBrowser),
+      matching: find.byType(TextField),
+    );
+    _note('library text fields=${field.evaluate().length}');
+
+    const queries = String.fromEnvironment('PROBE');
+    if (queries.isNotEmpty) {
+      for (final w in [1280.0, 900.0]) {
+        await windowManager.setSize(Size(w, 800));
+        await _pumpFor(tester, const Duration(seconds: 2));
+        for (final q in queries.split(',')) {
+          await tester.enterText(field.first, q);
+          await _pumpFor(tester, const Duration(seconds: 3));
+          final m = find.byType(FilterChipsSelector<LibraryMatchFilter>);
+          final t = find.byType(FilterChipsSelector<String>);
+          final col = find.byType(LibraryBrowser);
+          final mw = m.evaluate().isEmpty ? 0 : tester.getSize(m.first).width;
+          final tw = t.evaluate().isEmpty ? 0 : tester.getSize(t.first).width;
+          final avail = m.evaluate().isEmpty
+              ? 0
+              : (tester.renderObject(m.first).parent! as RenderBox).constraints;
+          _note('probe w=$w q=$q match=$mw topics=$tw sum=${mw + tw} avail=$avail browser=${tester.getSize(col).width}');
+        }
+      }
+      File('$_dir/finished.txt').writeAsStringSync('ok');
+      return;
+    }
+    await tester.enterText(field.first, const String.fromEnvironment('Q', defaultValue: 'טור'));
+    await _pumpFor(tester, const Duration(seconds: 5));
+
+    for (final dark in [false, true]) {
+      ctx.read<SettingsBloc>().add(UpdateDarkMode(dark));
+      for (final w in [1280.0, 900.0]) {
+        await windowManager.setSize(Size(w, 800));
+        await windowManager.setPosition(Offset.zero);
+        await _pumpFor(tester, const Duration(seconds: 3));
+        final name = '${dark ? 'dark' : 'light'}_${w.round()}';
+        _logFilters(tester, name);
+        await _shot(tester, name);
+      }
+    }
+    ctx.read<SettingsBloc>().add(const UpdateDarkMode(false));
+    await _pumpFor(tester, const Duration(seconds: 1));
+    _note('finished');
+    File('$_dir/finished.txt').writeAsStringSync('ok');
+  });
+}
