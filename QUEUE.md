@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7053r2 feature (14.12 PRIORITY — Y-PLONI on our PR #7296: move the info button into the 'הוסף תיקייה' row too and drop the legend row; add commits to feat/rescan-in-add-folder-row-7053; notes/7053r2.md)
 6967 bug (14.12 PRIORITY — daf heading link in Rashi/Tosafot opens only the first dibur's segment, root likely #6296 first-paragraph link; assignment auto-expires 16.12; notes/6967.md; Closes #6967)
 2835r feature (14.12 PRIORITY — palmoni5+Nathaniel approved: chevron for commentary-below WITHOUT a setting, text tap unchanged; notes/2835r.md; Closes #2835)
 6818h bug (14.12 PRIORITY — Y-PLONI 11.12: search-results tree header 'הרחב הכל' still scrolls away; pin it; notes/6818h.md; Refs #6818)
