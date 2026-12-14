@@ -1,3 +1,2 @@
-claim fix-7295s14
-2026-12-14T08:38:18Z UTC
-worker 99-U5: sweep item 7295s14 per WORKER.md SWEEP 13.12
+done: prbody/7295s14-fix 36556323fad4c17881e6c2326cdc58eb8b0e0c0a
+2026-12-14T08:40:39Z
