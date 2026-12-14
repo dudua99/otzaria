@@ -35,6 +35,8 @@ Decide ONE verdict per test, with evidence:
 - **FIX-WEAK** — tests real behavior but would not catch a break: only `isNotNull`/type/`isNotEmpty` where the exact value is known; `findsWidgets` where the count matters; asserting before async work finished (missing pump/settle/await); timing-based flakiness; wrong subject (asserts on a fake instead of the real code). **Proof required (mutation check):** in a scratch copy of lib (git worktree; `git stash` forbidden), break the behavior with a one-line mutation → the OLD test still PASSES and the NEW test FAILS; restore. Put the mutation in the table.
 - **REFACTOR** — near-identical copies → one table-driven test or a shared helper. Every input/expected pair is preserved; no assertion is lost.
 
+**Removal proof (coordinator, 14.12 — QA already caught two wrong removals: a fallback test and a performance guard of a fast path):** before ANY removal (NOOP or DUP), mutate the lib behavior the test touches (one line, scratch worktree) and run the REMAINING tests: if none fails, the test was NOT redundant → it stays (or FIX-WEAK). Performance / timing tests that guard a fast path or a cache are not "clock tests that check nothing" — keep them unless they are proven flaky (failing runs on unchanged dev) and another test guards the same path. Put the mutation and the remaining test that caught it in the table row.
+
 **Name vs input (coordinator, 14.12):** if a test's NAME promises a behavior that really exists in lib (a fallback, an edge case, an error path) but its input does not exercise it, it is FIX-WEAK (make the input match the name, prove with a mutation), NEVER REMOVE-DUP — even if its current assertion duplicates another test.
 
 Protected — never REMOVE, only FIX-WEAK or merge:
