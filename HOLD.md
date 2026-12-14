@@ -12,3 +12,5 @@
 - 6806t — NOT READY (7.12 10:13Z): the measured blink matches the native splash fade, not TextBookLoading; waits for the owner's answer (Windows observation). Branch fix/text-book-open-blink-6806t @ f0e4a6050 kept, no PR. Workers: do NOT touch 6806t.
 - 6806 — DONE 8.12: Otzaria/pdfrx#24 merged 7.12 22:26Z; Y-PLONI bumped the app pin in #6863 (merged). Nothing left for workers.
 6837 — OWNER DECISION: new setting (optional PDF go-to-page shortcut); Y-PLONI suggests closing. Do NOT fix or QA.
+2835f — Nathaniel-260 rejected 'chevron only' on PR #7307 (14.12 17:43Z: "בשום פנים ואופן לא ... עדיף לחיצה פעמיים אם כבר"). Do NOT QA prbody/2835f-fix and do NOT build on feat/commentary-chevron-no-setting-2835-b until the coordinator queues a new round.
+7145fd — Nathaniel-260 rejected option א (reset-to-defaults also clears the filter/query, 14.12 17:41Z) and asked Y-PLONI; do NOT implement 7145fd.

@@ -77,7 +77,6 @@ qa-ta9-13 test-qa (14.12 PRIORITY — independent QA of READY prbody/ta9-13-fix 
 6893fd feature-default (14.12 — Library filter rows layout; maintainers undecided → implement default as draft PR; notes/6893fd.md; Refs #6893)
 7246fd feature-default (14.12 — Clickable tab hover preview; maintainers undecided → implement default as draft PR; notes/7246fd.md; Refs #7246)
 7233fd feature-default (14.12 — In-book advanced smart search in book order; maintainers undecided → implement default as draft PR; notes/7233fd.md; Refs #7233)
-7145fd feature-default (14.12 — Reset all search state; maintainers undecided → implement default as draft PR; notes/7145fd.md; Refs #7145)
 7295s14 bug   (auto 14.12 sweep — ms 0.9.99: "[דיווח מהתוכנה] בעיה בגלילה על ידי העכבר בתצוגה מקדימה של אודות הקטגור"; full thread notes/in/7295.md; WORKER.md SWEEP 13.12 rules)
 7281s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] מגן אברהם בנוסח שונה אין תוכן"; full thread notes/in/7281.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
 7280s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] באג"; full thread notes/in/7280.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
