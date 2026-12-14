@@ -2032,6 +2032,80 @@ void main() {
       },
     );
 
+    for (final side in [true, false]) {
+      testWidgets(
+        'Alt+↓ ו-Alt+↑ בוחרים קטע, והבחירה נשארת אחרי שהגלילה נחתה '
+        '(${side ? 'מפרשים בצד' : 'מפרשים מתחת'}) (issue #7261)',
+        (tester) async {
+          final book = TextBook(title: 'ספר בדיקה');
+          final bloc = _SelectingTextBookBloc(
+            _loadedState(
+              book,
+              showSplitView: side,
+              content: List.generate(150, (i) => 'שורה $i'),
+            ).copyWith(clearSelectedIndex: true),
+          );
+          final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
+          final tabsBloc = _TestTabsBloc(
+            TabsState(tabs: [tab], currentTabIndex: 0),
+          );
+          final settingsBloc = _TestSettingsBloc(SettingsState.initial());
+
+          addTearDown(() async {
+            await tester.pumpWidget(const SizedBox.shrink());
+            await tester.pump();
+            await bloc.close();
+            await tabsBloc.close();
+            await settingsBloc.close();
+            tab.dispose();
+          });
+
+          await _setSurfaceSize(tester, const Size(1200, 900));
+          await _pumpTextBookScreen(
+            tester,
+            tab: tab,
+            textBookBloc: bloc,
+            tabsBloc: tabsBloc,
+            settingsBloc: settingsBloc,
+            focusRepository: focusRepository,
+            shamorZachorDataProvider: shamorZachorDataProvider,
+            shamorZachorProgressProvider: shamorZachorProgressProvider,
+            bookmarkBloc: bookmarkBloc,
+            personalNotesBloc: personalNotesBloc,
+            tourCubit: tourCubit,
+            isInCombinedView: false,
+            withGlobalShortcuts: true,
+          );
+          await tester.pumpAndSettle();
+
+          int? selected() => (bloc.state as TextBookLoaded).selectedIndex;
+          Future<void> altArrow(LogicalKeyboardKey key) async {
+            await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+            await tester.sendKeyEvent(key);
+            await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+            await tester.pumpAndSettle(const Duration(milliseconds: 50));
+            // ה-debounce של visibleIndices ומדידות אחרי הנחיתה.
+            await tester.pump(const Duration(seconds: 1));
+            await tester.pumpAndSettle();
+          }
+
+          for (final expected in [1, 2, 3]) {
+            await altArrow(LogicalKeyboardKey.arrowDown);
+            expect(selected(), expected, reason: 'Alt+↓ אל $expected');
+          }
+          await altArrow(LogicalKeyboardKey.arrowUp);
+          expect(selected(), 2, reason: 'Alt+↑ אל 2');
+
+          // מעבר שמרחיק את הקטע הנבחר מהמסך עדיין מבטל את הבחירה במפרשים בצד.
+          unawaited(tab.lines.jumpToLine(120));
+          await tester.pumpAndSettle();
+          await tester.pump(const Duration(seconds: 1));
+          await tester.pumpAndSettle();
+          expect(selected(), side ? isNull : 2);
+        },
+      );
+    }
+
     testWidgets('במצב רגיל אין שורת ניווט בתפריט ה-overflow', (tester) async {
       final book = TextBook(title: 'ספר בדיקה');
       final bloc = _TestTextBookBloc(_loadedState(book));
@@ -3418,6 +3492,22 @@ class _TestTextBookBloc extends Bloc<TextBookEvent, TextBookState>
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// מחיל את הבחירה כמו ה-bloc האמיתי, כדי שהמסך יראה את הקטע הנבחר.
+class _SelectingTextBookBloc extends _TestTextBookBloc {
+  _SelectingTextBookBloc(super.initialState) {
+    on<UpdateSelectedIndex>((event, emit) {
+      final current = state;
+      if (current is! TextBookLoaded) return;
+      emit(
+        current.copyWith(
+          selectedIndex: event.index,
+          clearSelectedIndex: event.index == null,
+        ),
+      );
+    });
+  }
 }
 
 class _ExportTextBookBloc extends _TestTextBookBloc {
