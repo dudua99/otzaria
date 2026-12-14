@@ -16,6 +16,7 @@
 7041cq bug (14.12 PRIORITY — independent QA on READY 7041c, our PR #7041 separator; notes/7041cq.md; result prbody/7041cq-qa)
 7020cq bug (14.12 PRIORITY — independent QA on READY 7020c, our PR #7020 labels; notes/7020cq.md; result prbody/7020cq-qa)
 7101m bug (14.12 PRIORITY — #7101 reopened: measurements + shots for the default width, COMMENT.md only; notes/7101m.md; no code, no PR)
+7295s14 bug   (auto 14.12 sweep — ms 0.9.99: "[דיווח מהתוכנה] בעיה בגלילה על ידי העכבר בתצוגה מקדימה של אודות הקטגור"; full thread notes/in/7295.md; WORKER.md SWEEP 13.12 rules)
 7281s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] מגן אברהם בנוסח שונה אין תוכן"; full thread notes/in/7281.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
 7280s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] באג"; full thread notes/in/7280.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
 7279s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] חזרה למיקום קודם"; full thread notes/in/7279.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
