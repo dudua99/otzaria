@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:otzaria/widgets/navigation/search_result_navigator.dart';
 import 'package:otzaria/core/windowing/app_window_keys.dart';
 import 'package:otzaria/data/book_identity.dart';
@@ -36,6 +37,8 @@ import 'package:otzaria/widgets/text/rtl_selection_shortcuts.dart';
 import 'package:otzaria/widgets/text/selection_copy_shortcuts.dart';
 import 'package:otzaria/widgets/misc/app_menu_exports.dart';
 import 'package:otzaria/widgets/misc/smooth_wheel_scroll.dart';
+import 'package:otzaria/widgets/controls/app_icon_button.dart';
+import 'package:otzaria/widgets/misc/expanding_chevron.dart';
 import 'package:otzaria/settings/settings_exports.dart';
 import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
@@ -354,6 +357,9 @@ final _detailsTag = RegExp(r'<details\b', caseSensitive: false);
 /// שוליים משני צדי הפריטים: בימניים מצויר סמן הבחירה והם מרחיקים את הטקסט
 /// מאזור הלחיצה של המסילה; השמאליים שומרים על מרכוז עמודת הטקסט.
 const _selectionGutter = EdgeInsets.symmetric(horizontal: kTextColumnMinMargin);
+
+/// רוחב הרצועה של חץ המפרשים בקצה הפסקה, במפרשים מתחת לטקסט (#2835).
+const _commentaryToggleWidth = 32.0;
 
 class _ChildBuilder extends StatelessWidget {
   const _ChildBuilder({required this.builder, required this.child});
@@ -1782,9 +1788,7 @@ class _CombinedViewState extends State<CombinedView> {
         removePunctuation: state.commentaryRemovePunctuation,
         maxFontSize: widget.textSize,
         openPaneEntry: showOpenLinksPaneEntry
-            ? buildOpenLinksPaneEntry(
-                onTap: openLinksPane,
-              )
+            ? buildOpenLinksPaneEntry(onTap: openLinksPane)
             : null,
         onOpenLink: (link) => openLinkTarget(link, _openTab),
       );
@@ -2860,12 +2864,16 @@ class _CombinedViewState extends State<CombinedView> {
       );
       final setting = metrics.textMaxWidth;
       // בלי הגבלה (0) כל הפריט ברוחב מלא, כולל כרטיס המפרשים — אז העמודה היא הרוחב.
+      // רצועת חץ המפרשים (#2835) שמורה תמיד ליד הטקסט, ולכן לא נכללת בו.
       double columnWidth(double width) {
+        final available = widget.showCommentaryAsExpansionTiles
+            ? width - _commentaryToggleWidth
+            : width;
         final column = resolveTextColumnMaxWidth(
           setting: setting,
-          availableWidth: width,
+          availableWidth: available,
         );
-        return column > 0 ? column : width;
+        return column > 0 ? column : available;
       }
 
       final columnWidthOrNull = widget.isPreviewMode ? null : columnWidth;
@@ -3220,287 +3228,297 @@ class _CombinedViewState extends State<CombinedView> {
           builder: (itemContext) => DecoratedBox(
             // decoration קבוע שומר על עומק הטקסט ועל מצב <details> בבחירה.
             decoration: BoxDecoration(color: backgroundColor),
-            child: Listener(
-              onPointerDown: (event) {
-                if (event.buttons != kPrimaryMouseButton) return;
-                _copyDrag = null;
-                _copyPointerId =
-                    event.kind == PointerDeviceKind.mouse &&
-                        !HardwareKeyboard.instance.isShiftPressed
-                    ? event.pointer
-                    : null;
-                _cancelCommentaryReveal();
-                final hit = hitAt(itemContext, event.position);
-                final root = context.findRenderObject();
-                _selectionPointerLineIndex = isMultiLine
-                    ? hit?.lineIndex
-                    : primaryLineIndex;
-                _selectionPointerColumn = hit != null || isMultiLine
-                    ? hit?.column
-                    : root == null
-                    ? null
-                    : renderedTextOffsetAtPosition(
-                        root: root,
-                        globalPosition: event.position,
-                      );
-                if (_selectionPointerColumn != null) {
-                  _selectionPointerColumn =
-                      _selectionPointerColumn! +
-                      _selectionBlockPrefixLength(primaryLineIndex, state);
-                }
-              },
-              onPointerUp: (event) {
-                if (_copyPointerId != event.pointer) return;
-                _copyPointerId = null;
-                if (state.protection.allowsCopyOf(_copyMatchingLineCount)) {
-                  return;
-                }
-                final root = itemContext.findRenderObject();
-                final hit = root == null
-                    ? null
-                    : readerLineAt(root, event.position);
-                if (hit == null ||
-                    hit.lineIndex != _selectionPointerLineIndex) {
-                  return;
-                }
-                _copyDrag = (
-                  revision: _copySelectionRevision,
-                  line: hit.lineIndex,
-                  fromColumn: _selectionPointerColumn,
-                  toColumn: hit.column == null
+            child: _withCommentaryToggle(
+              state: state,
+              itemLines: itemLines,
+              isExpanded:
+                  isSelected && _hasCommentaries(state, selectedLineIndex),
+              child: Listener(
+                onPointerDown: (event) {
+                  if (event.buttons != kPrimaryMouseButton) return;
+                  _copyDrag = null;
+                  _copyPointerId =
+                      event.kind == PointerDeviceKind.mouse &&
+                          !HardwareKeyboard.instance.isShiftPressed
+                      ? event.pointer
+                      : null;
+                  _cancelCommentaryReveal();
+                  final hit = hitAt(itemContext, event.position);
+                  final root = context.findRenderObject();
+                  _selectionPointerLineIndex = isMultiLine
+                      ? hit?.lineIndex
+                      : primaryLineIndex;
+                  _selectionPointerColumn = hit != null || isMultiLine
+                      ? hit?.column
+                      : root == null
                       ? null
-                      : hit.column! +
-                            _selectionBlockPrefixLength(
-                              primaryLineIndex,
-                              state,
-                            ),
-                );
-              },
-              child: EnhancedGestureDetector(
-                coordinationGroup: _commentaryStorage,
-                behavior: HitTestBehavior.translucent,
-                onDragSelectionStart: () {
-                  // בתצוגה מקדימה בחירת טקסט נשארת ב-SelectionArea,
-                  // אבל אין בחירת שורה או פס סימון שאפשר לפעול עליו.
-                  if (widget.isPreviewMode || _hasLocalCorrections) return;
-                  // כניסה למצב בחירה בגלל drag
-                  final line = lineAtPointer();
-                  if (line != null && !_selectionManager.isInSelectionMode) {
-                    _selectionManager.setAnchor(line);
-                  }
-                },
-                onSingleTap: () {
-                  if (_hasLocalCorrections) return;
-                  if (_anchorHandledCurrentTap) {
-                    _anchorHandledCurrentTap = false;
-                    return;
-                  }
-                  if (widget.isPreviewMode) {
-                    // אין בחירת שורה בתצוגה מקדימה — רק פוקוס לגלילה בחיצים.
-                    _focusNode.requestFocus();
-                    return;
-                  }
-                  final line = lineAtPointer();
-                  if (line == null) return;
-                  _focusNode.requestFocus();
-                  // מאפס את הטקסט השמור כשלוחצים על הפסקה
-                  if (mounted) {
-                    _savedSelectedText.value = null;
-                    _savedSelectedIndex.value = null;
-                    _currentSelectedIndex.value = null;
-                    _selectionLineStart = null;
-                    _selectionLineEnd = null;
-                    _selectionStartColumn = null;
-                    widget.onSelectedTextChanged?.call(null, null, null);
-                  }
-                  final selection = _textBookBloc.state;
-                  if (selection is TextBookLoaded &&
-                      selection.shouldClearSelectionOnTap(line)) {
-                    _addTextBookEventIfOpen(const UpdateSelectedIndex(null));
-                    return;
-                  }
-                  _selectParagraphForContextMenu(line);
-                  if (widget.showCommentaryAsExpansionTiles &&
-                      _hasCommentaries(state, line)) {
-                    _revealCommentaryCardBelow(line);
-                  }
-                },
-                onDoubleTap: () {
-                  if (widget.isPreviewMode || _hasLocalCorrections) return;
-                  // SelectionArea בוחר את המילה; כאן רק מצב הבחירה של השורה.
-                  final line = lineAtPointer();
-                  if (line == null) return;
-                  _focusNode.requestFocus();
-                  _selectionManager.enterDoubleClickMode(line);
-                },
-                onShiftClick: () {
-                  if (widget.isPreviewMode || _hasLocalCorrections) return;
-                  // Shift+Click → בחירת טווח; SelectionArea בוחר את הטקסט.
-                  final line = lineAtPointer();
-                  if (line == null) return;
-                  _focusNode.requestFocus();
-                  if (!_selectionManager.hasAnchor()) {
-                    _selectionManager.setAnchor(line);
-                  }
-                },
-                onCtrlClick: () {
-                  if (widget.isPreviewMode || _hasLocalCorrections) return;
-                  // Ctrl+Click → הוספה/הסרה של השורה מבחירה מרובה
-                  final line = lineAtPointer();
-                  if (line == null) return;
-                  _focusNode.requestFocus();
-                  _addTextBookEventIfOpen(
-                    UpdateSelectedIndex(line, additive: true),
-                  );
-                },
-                onSecondaryTapDown: (details) {
-                  // שומר את השורה שנלחצה לשימוש בתפריט ההקשר
-                  if (!mounted) return;
-                  final hit = hitAt(itemContext, details.globalPosition);
-                  _currentSelectedIndex.value =
-                      hit?.lineIndex ?? selectedLineIndex;
-                  final root = hit?.root ?? context.findRenderObject();
-                  final selectedText = _savedSelectedText.value;
-                  final occurrenceStart = root == null || selectedText == null
-                      ? null
-                      : renderedSelectionStartAtPosition(
+                      : renderedTextOffsetAtPosition(
                           root: root,
-                          globalPosition: details.globalPosition,
-                          selectedSegment: selectedText,
-                          lineRange: hit?.lineRange,
+                          globalPosition: event.position,
                         );
-                  if (occurrenceStart != null) {
-                    _selectionStartColumn =
-                        occurrenceStart +
+                  if (_selectionPointerColumn != null) {
+                    _selectionPointerColumn =
+                        _selectionPointerColumn! +
                         _selectionBlockPrefixLength(primaryLineIndex, state);
                   }
                 },
-                // הטקסט הנבחר נקרא בפתיחת התפריט; האזנה אליו בנתה מחדש את
-                // שכבת התפריט של כל שורה גלויה בכל שינוי בבחירה.
-                child: _ChildBuilder(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      return BlocBuilder<SettingsBloc, SettingsState>(
-                        builder: (context, settingsState) {
-                          // בתצוגה מקדימה הרוחב הזמין הוא של החלונית, לא של
-                          // אזור קריאה — הגבלת רוחב הטקסט הייתה מצרה אותו שוב.
-                          final textMaxWidth = widget.isPreviewMode
-                              ? 0.0
-                              : resolveTextColumnMaxWidth(
-                                  setting: settingsState.textMaxWidth,
-                                  availableWidth: constraints.maxWidth,
-                                );
-                          final lineContext = _readerLineContext(
-                            state,
-                            settingsState,
-                            noteMap,
-                          );
-                          final content = isMultiLine
-                              ? _buildMultiLineItem(
-                                  itemContext,
-                                  itemLines,
-                                  state,
-                                  lineContext,
-                                  settingsState,
-                                  noteMap,
-                                  commentaryAfter:
-                                      widget.showCommentaryAsExpansionTiles &&
-                                          isSelected &&
-                                          _hasCommentaries(
-                                            state,
-                                            selectedLineIndex,
-                                          )
-                                      ? selectedLineIndex
-                                      : null,
-                                )
-                              : ReaderLineBlock(
-                                  lineIndex: primaryLineIndex,
-                                  child: _lineTextWidget(
-                                    buildReaderLineSpec(
-                                      primaryLineIndex,
-                                      lineContext,
-                                    ),
-                                    state,
-                                    notesForLine,
-                                  ),
-                                );
-                          // שומרים מקום לטקסט שטרם נטען בלי להסתיר תוכן נלווה.
-                          final text = segment?.isLoaded == false
-                              ? ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    minHeight:
-                                        widget.textSize *
-                                        settingsState.lineHeightForBook(
-                                          state.lineHeight,
-                                        ),
-                                  ),
-                                  child: content,
-                                )
-                              : content;
-                          // הסמן עוטף את עמודת הטקסט, כדי שיהיה צמוד אליה גם
-                          // כשהיא ממורכזת וצרה מהפריט.
-                          final column = _withSelectionGutter(
-                            isMultiLine: isMultiLine,
-                            isSelected: isSelected,
-                            selectedLines: selectedLines,
-                            joins: joins,
-                            color: theme.colorScheme.primary,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 2.0,
+                onPointerUp: (event) {
+                  if (_copyPointerId != event.pointer) return;
+                  _copyPointerId = null;
+                  if (state.protection.allowsCopyOf(_copyMatchingLineCount)) {
+                    return;
+                  }
+                  final root = itemContext.findRenderObject();
+                  final hit = root == null
+                      ? null
+                      : readerLineAt(root, event.position);
+                  if (hit == null ||
+                      hit.lineIndex != _selectionPointerLineIndex) {
+                    return;
+                  }
+                  _copyDrag = (
+                    revision: _copySelectionRevision,
+                    line: hit.lineIndex,
+                    fromColumn: _selectionPointerColumn,
+                    toColumn: hit.column == null
+                        ? null
+                        : hit.column! +
+                              _selectionBlockPrefixLength(
+                                primaryLineIndex,
+                                state,
                               ),
-                              child: text,
-                            ),
+                  );
+                },
+                child: EnhancedGestureDetector(
+                  coordinationGroup: _commentaryStorage,
+                  behavior: HitTestBehavior.translucent,
+                  onDragSelectionStart: () {
+                    // בתצוגה מקדימה בחירת טקסט נשארת ב-SelectionArea,
+                    // אבל אין בחירת שורה או פס סימון שאפשר לפעול עליו.
+                    if (widget.isPreviewMode || _hasLocalCorrections) return;
+                    // כניסה למצב בחירה בגלל drag
+                    final line = lineAtPointer();
+                    if (line != null && !_selectionManager.isInSelectionMode) {
+                      _selectionManager.setAnchor(line);
+                    }
+                  },
+                  onSingleTap: () {
+                    if (_hasLocalCorrections) return;
+                    if (_anchorHandledCurrentTap) {
+                      _anchorHandledCurrentTap = false;
+                      return;
+                    }
+                    if (widget.isPreviewMode) {
+                      // אין בחירת שורה בתצוגה מקדימה — רק פוקוס לגלילה בחיצים.
+                      _focusNode.requestFocus();
+                      return;
+                    }
+                    final line = lineAtPointer();
+                    if (line == null) return;
+                    _focusNode.requestFocus();
+                    // מאפס את הטקסט השמור כשלוחצים על הפסקה
+                    if (mounted) {
+                      _savedSelectedText.value = null;
+                      _savedSelectedIndex.value = null;
+                      _currentSelectedIndex.value = null;
+                      _selectionLineStart = null;
+                      _selectionLineEnd = null;
+                      _selectionStartColumn = null;
+                      widget.onSelectedTextChanged?.call(null, null, null);
+                    }
+                    // במפרשים מתחת לטקסט הפסקה הנבחרת היא זו שהמפרשים שלה
+                    // פתוחים, ורק החץ פותח וסוגר אותם — לחיצה בטעות או סימון
+                    // טקסט לא ישנו אותם (#2835). הפסקה נשארת הנוכחית לתפריט.
+                    if (widget.showCommentaryAsExpansionTiles) {
+                      _currentSelectedIndex.value = line;
+                      return;
+                    }
+                    final selection = _textBookBloc.state;
+                    if (selection is TextBookLoaded &&
+                        selection.shouldClearSelectionOnTap(line)) {
+                      _addTextBookEventIfOpen(const UpdateSelectedIndex(null));
+                      return;
+                    }
+                    _selectParagraphForContextMenu(line);
+                  },
+                  onDoubleTap: () {
+                    if (widget.isPreviewMode || _hasLocalCorrections) return;
+                    // SelectionArea בוחר את המילה; כאן רק מצב הבחירה של השורה.
+                    final line = lineAtPointer();
+                    if (line == null) return;
+                    _focusNode.requestFocus();
+                    _selectionManager.enterDoubleClickMode(line);
+                  },
+                  onShiftClick: () {
+                    if (widget.isPreviewMode || _hasLocalCorrections) return;
+                    // Shift+Click → בחירת טווח; SelectionArea בוחר את הטקסט.
+                    final line = lineAtPointer();
+                    if (line == null) return;
+                    _focusNode.requestFocus();
+                    if (!_selectionManager.hasAnchor()) {
+                      _selectionManager.setAnchor(line);
+                    }
+                  },
+                  onCtrlClick: () {
+                    if (widget.isPreviewMode || _hasLocalCorrections) return;
+                    // Ctrl+Click → הוספה/הסרה של השורה מבחירה מרובה
+                    final line = lineAtPointer();
+                    if (line == null) return;
+                    _focusNode.requestFocus();
+                    _addTextBookEventIfOpen(
+                      UpdateSelectedIndex(line, additive: true),
+                    );
+                  },
+                  onSecondaryTapDown: (details) {
+                    // שומר את השורה שנלחצה לשימוש בתפריט ההקשר
+                    if (!mounted) return;
+                    final hit = hitAt(itemContext, details.globalPosition);
+                    _currentSelectedIndex.value =
+                        hit?.lineIndex ?? selectedLineIndex;
+                    final root = hit?.root ?? context.findRenderObject();
+                    final selectedText = _savedSelectedText.value;
+                    final occurrenceStart = root == null || selectedText == null
+                        ? null
+                        : renderedSelectionStartAtPosition(
+                            root: root,
+                            globalPosition: details.globalPosition,
+                            selectedSegment: selectedText,
+                            lineRange: hit?.lineRange,
                           );
-                          return textMaxWidth > 0
-                              ? Center(
-                                  child: ConstrainedBox(
-                                    constraints: BoxConstraints(
-                                      maxWidth: textMaxWidth,
+                    if (occurrenceStart != null) {
+                      _selectionStartColumn =
+                          occurrenceStart +
+                          _selectionBlockPrefixLength(primaryLineIndex, state);
+                    }
+                  },
+                  // הטקסט הנבחר נקרא בפתיחת התפריט; האזנה אליו בנתה מחדש את
+                  // שכבת התפריט של כל שורה גלויה בכל שינוי בבחירה.
+                  child: _ChildBuilder(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return BlocBuilder<SettingsBloc, SettingsState>(
+                          builder: (context, settingsState) {
+                            // בתצוגה מקדימה הרוחב הזמין הוא של החלונית, לא של
+                            // אזור קריאה — הגבלת רוחב הטקסט הייתה מצרה אותו שוב.
+                            final textMaxWidth = widget.isPreviewMode
+                                ? 0.0
+                                : resolveTextColumnMaxWidth(
+                                    setting: settingsState.textMaxWidth,
+                                    availableWidth: constraints.maxWidth,
+                                  );
+                            final lineContext = _readerLineContext(
+                              state,
+                              settingsState,
+                              noteMap,
+                            );
+                            final content = isMultiLine
+                                ? _buildMultiLineItem(
+                                    itemContext,
+                                    itemLines,
+                                    state,
+                                    lineContext,
+                                    settingsState,
+                                    noteMap,
+                                    commentaryAfter:
+                                        widget.showCommentaryAsExpansionTiles &&
+                                            isSelected &&
+                                            _hasCommentaries(
+                                              state,
+                                              selectedLineIndex,
+                                            )
+                                        ? selectedLineIndex
+                                        : null,
+                                  )
+                                : ReaderLineBlock(
+                                    lineIndex: primaryLineIndex,
+                                    child: _lineTextWidget(
+                                      buildReaderLineSpec(
+                                        primaryLineIndex,
+                                        lineContext,
+                                      ),
+                                      state,
+                                      notesForLine,
                                     ),
-                                    child: column,
-                                  ),
-                                )
-                              : column;
+                                  );
+                            // שומרים מקום לטקסט שטרם נטען בלי להסתיר תוכן נלווה.
+                            final text = segment?.isLoaded == false
+                                ? ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      minHeight:
+                                          widget.textSize *
+                                          settingsState.lineHeightForBook(
+                                            state.lineHeight,
+                                          ),
+                                    ),
+                                    child: content,
+                                  )
+                                : content;
+                            // הסמן עוטף את עמודת הטקסט, כדי שיהיה צמוד אליה גם
+                            // כשהיא ממורכזת וצרה מהפריט.
+                            final column = _withSelectionGutter(
+                              isMultiLine: isMultiLine,
+                              isSelected: isSelected,
+                              selectedLines: selectedLines,
+                              joins: joins,
+                              color: theme.colorScheme.primary,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 2.0,
+                                ),
+                                child: text,
+                              ),
+                            );
+                            return textMaxWidth > 0
+                                ? Center(
+                                    child: ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        maxWidth: textMaxWidth,
+                                      ),
+                                      child: column,
+                                    ),
+                                  )
+                                : column;
+                          },
+                        );
+                      },
+                    ),
+                    builder: (context, child) {
+                      return AppContextMenuRegion(
+                        touchLongPressBehavior: touchLongPressBehavior,
+                        // לחיצה ימנית על הטקסט המסומן (כולל הרווח שבין שורות-תצוגה של
+                        // שורת-מקור שנשברה) לא תשחרר את הבחירה; לחיצה על חלק לא-מסומן
+                        // מבטלת כרגיל.
+                        shouldPreserveSelectionOnSecondaryTap:
+                            (globalPosition) {
+                              final hit = hitAt(itemContext, globalPosition);
+                              return _shouldPreserveSelectionAt(
+                                globalPosition,
+                                hit?.lineIndex ?? selectedLineIndex,
+                                context,
+                                hit: hit,
+                              );
+                            },
+                        menuBuilder: (menuCtx, tapPos) {
+                          final hit = hitAt(itemContext, tapPos);
+                          return [
+                            ...ContextMenuUtils.buildInlineLinkContextMenuEntries(
+                              menuCtx,
+                              tapPos,
+                            ),
+                            ..._buildContextMenuForIndex(
+                              state,
+                              hit?.lineIndex ?? selectedLineIndex,
+                              menuCtx,
+                              _savedSelectedText.value,
+                              tapPos,
+                              lineRange: hit?.lineRange,
+                            ),
+                          ];
                         },
+                        child: child,
                       );
                     },
                   ),
-                  builder: (context, child) {
-                    return AppContextMenuRegion(
-                      touchLongPressBehavior: touchLongPressBehavior,
-                      // לחיצה ימנית על הטקסט המסומן (כולל הרווח שבין שורות-תצוגה של
-                      // שורת-מקור שנשברה) לא תשחרר את הבחירה; לחיצה על חלק לא-מסומן
-                      // מבטלת כרגיל.
-                      shouldPreserveSelectionOnSecondaryTap: (globalPosition) {
-                        final hit = hitAt(itemContext, globalPosition);
-                        return _shouldPreserveSelectionAt(
-                          globalPosition,
-                          hit?.lineIndex ?? selectedLineIndex,
-                          context,
-                          hit: hit,
-                        );
-                      },
-                      menuBuilder: (menuCtx, tapPos) {
-                        final hit = hitAt(itemContext, tapPos);
-                        return [
-                          ...ContextMenuUtils.buildInlineLinkContextMenuEntries(
-                            menuCtx,
-                            tapPos,
-                          ),
-                          ..._buildContextMenuForIndex(
-                            state,
-                            hit?.lineIndex ?? selectedLineIndex,
-                            menuCtx,
-                            _savedSelectedText.value,
-                            tapPos,
-                            lineRange: hit?.lineRange,
-                          ),
-                        ];
-                      },
-                      child: child,
-                    );
-                  },
                 ),
               ),
             ),
@@ -3536,6 +3554,46 @@ class _CombinedViewState extends State<CombinedView> {
       );
     }
     return paragraph(PageStorageKey('segment-$primaryLineIndex'));
+  }
+
+  /// חץ בקצה הפסקה שפותח וסוגר את המפרשים שמתחת לה (#2835). זו הדרך היחידה
+  /// לפתוח ולסגור אותם בלחיצה; הרצועה שמורה גם בלי חץ, כדי שרוחב הטקסט לא
+  /// ישתנה כשהקישורים נטענים.
+  Widget _withCommentaryToggle({
+    required TextBookLoaded state,
+    required List<int> itemLines,
+    required bool isExpanded,
+    required Widget child,
+  }) {
+    if (!widget.showCommentaryAsExpansionTiles) return child;
+    final line = isExpanded || _hasLocalCorrections || widget.isPreviewMode
+        ? null
+        : itemLines.firstWhereOrNull((line) => _hasCommentaries(state, line));
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: child),
+        SizedBox(
+          width: _commentaryToggleWidth,
+          child: isExpanded || line != null
+              ? AppIconButton(
+                  size: AppIconButtonSize.small,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  tooltip: isExpanded ? 'הסתר מפרשים' : 'הצג מפרשים',
+                  icon: ExpandingChevron(isExpanded: isExpanded),
+                  onPressed: () {
+                    if (line == null) {
+                      _addTextBookEventIfOpen(const UpdateSelectedIndex(null));
+                      return;
+                    }
+                    _selectParagraphForContextMenu(line);
+                    _revealCommentaryCardBelow(line);
+                  },
+                )
+              : null,
+        ),
+      ],
+    );
   }
 
   /// סמן הבחירה שבשוליים: לפריט של שורה אחת — לכל גובהו; לפריט רב-שורתי —
@@ -3733,10 +3791,7 @@ class _CombinedViewState extends State<CombinedView> {
         ?.itemLeadingEdge;
     final place =
         _commentaryRevealPlace ??
-        (
-          sourceTop: leading == null ? -1.0 : leading * height,
-          height: height,
-        );
+        (sourceTop: leading == null ? -1.0 : leading * height, height: height);
     // גובה השלד זמני: גלילה בשבילו מקפיצה את הפסקה וחוזרת. ממתינים לשינוי
     // הגובה בסוף הטעינה, אלא אם תחילת הכרטיס מחוץ למסך או בסוף הספר.
     if (!_commentaryRevealAtEnd &&
@@ -3978,12 +4033,7 @@ class _CombinedViewState extends State<CombinedView> {
     List<PersonalNote> notesForLine,
   ) {
     final rawText = widget.data[lineIndex];
-    var data = _decorateReaderLine(
-      rawText,
-      lineIndex,
-      state,
-      settingsState,
-    );
+    var data = _decorateReaderLine(rawText, lineIndex, state, settingsState);
     // סמן חלוקה (אות/סעיף) — תוכן גלוי, אחרי סמני העוגן.
     data = decorateSectionSource(
       html: data,
