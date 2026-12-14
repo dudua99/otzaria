@@ -27,3 +27,23 @@ test/plugins/linux_webview_dependency_test.dart | kept | batch ta2-2
 test/plugins/services/plugin_extended_validator_startup_test.dart | kept | batch ta2-2
 test/plugins/bloc/plugin_system_bloc_correction_drafts_test.dart | kept | batch ta2-2
 NOTE: run 2 (15:10-): env needs apt libgtk-3-dev for tests to build; heuristic scan of all plugins/ (no-expect, isNotNull/findsWidgets, duplicate names) found only 1 weak test; area quality is high.  remaining ~295 files not yet audited (only scan-level pass: no-expect / duplicate-name / isNotNull heuristics).
+test/plugins/bloc/plugin_system_bloc_notifications_cold_start_test.dart | kept | batch ta2-3
+test/plugins/bloc/plugin_system_bloc_reset_notifications_cold_start_test.dart | kept | batch ta2-3
+test/plugins/utils/fluent_icon_resolver_freshness_test.dart | kept | batch ta2-3
+test/plugins/view/plugin_error_views_state_test.dart | kept | batch ta2-3
+test/plugins/view/safe_mode_controls_test.dart | kept | batch ta2-3
+test/plugins/view/plugin_boot_fonts_isolate_test.dart | kept | batch ta2-3
+test/plugins/view/plugin_load_generation_test.dart | kept | batch ta2-3
+test/plugins/view/plugin_reference_resolver_wiring_test.dart | kept | batch ta2-3
+test/plugins/view/plugin_download_sdk_script_test.dart | kept | batch ta2-3
+test/plugins/view/plugin_semantic_sdk_script_test.dart | kept | batch ta2-3
+test/plugins/models/plugin_rpc_response_test.dart | kept | batch ta2-3
+test/plugins/models/plugin_install_user_initiated_test.dart | kept | batch ta2-3
+test/plugins/declarative/declarative_toolbar_template_compiler_test.dart | kept | batch ta2-3
+test/plugins/bloc/plugin_system_bloc_bulk_reload_test.dart | kept | batch ta2-3
+test/plugins/bloc/plugin_system_bloc_declarative_signature_test.dart | kept | batch ta2-3
+test/plugins/bloc/plugin_updates_cubit_test.dart | kept | batch ta2-3
+test/plugins/bloc/plugin_system_bloc_hidden_test.dart | kept | batch ta2-3
+test/plugins/models/plugin_network_allowlist_branch_sync_test.dart | kept | batch ta2-3
+test/plugins/models/plugin_install_decision_test.dart | kept | batch ta2-3
+NOTE: run 3 (20:15 UTC 14.12): fresh env (Flutter 3.50.1, libgtk-3-dev). Read the files above in full + automated scan over all 164 remaining non-services files (tests without expect/verify, tautologies, isNotNull/isA-only, duplicate names across files): no no-op or duplicate found; weak-assertion hits (isA/isNotNull) were all accompanied by value assertions. No batch branch pushed. ~145 files still only scan-level audited.
