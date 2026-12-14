@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "local.shots.blocked-link",
+  "name": "קישור חסום",
+  "version": "0.1.0",
+  "description": "local test plugin for #6965 shots",
+  "author": "local",
+  "homepage": "",
+  "entrypoint": "index.html",
+  "minAppVersion": "0.0.0",
+  "sdkVersion": "1.x",
+  "permissions": [],
+  "network": { "enabled": false, "allowlist": [] },
+  "contributes": { "toolTab": { "title": "קישור חסום", "order": 900, "defaultPinned": false } }
+}
