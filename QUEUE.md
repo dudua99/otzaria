@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+4394d4 feature (14.12 PRIORITY — round 4 of our DRAFT PR #7346 after Bshlomecha's review: Netivot one style + Ketzot bold, stronger tier tones, spacing bug around markers; notes/4394d4.md; result prbody/4394d4-fix)
 7282d bug (14.12 PRIORITY — decision: Nathaniel (asked by palmoni5) set the rule: tap opens+navigates, tap on an open row closes+navigates, both tabs; notes/7282d.md; Closes #7282)
 studys bug (14.12 PRIORITY — otzaria_icons#12: Nathaniel said the study icon 'is not enough'; real-app nav-rail shots + comparison sheets of 3 candidates A/B/C vs current and PR #12; shots only; notes/studys.md; result prbody/studys-shots)
 7121t feature (14.12 PRIORITY — Nathaniel on #7121: tear-out only after the pointer is Y px away from the strip for X ms, like Chrome; commits on feat/tab-drag-chrome-like-7121; notes/7121t.md; result prbody/7121t-fix)
