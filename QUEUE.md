@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7121s bug (14.12 PRIORITY — real-app GIF before/after for READY 7121n (Chrome-like tab drag; Nathaniel asked for a GIF); shots only; notes/7121s.md; result prbody/7121s-shots)
 7121n feature (14.12 PRIORITY — Nathaniel decided #7121: Chrome-like in-strip tab drag (only the tab header moves, nothing re-renders), tear-out unchanged; GIF in PR; notes/7121n.md; Closes #7121)
 7101q bug (14.12 PRIORITY — our draft PR #7302: Nathaniel decided ~75–80% → set 80%; add commits to fix/text-width-default-percent-7101; notes/7101q.md)
 7033n feature (14.12 PRIORITY — our PR #7041: Nathaniel asked to join the '+' icon and the workspace name into one smooth control; add commits to feat/workspace-name-top-bar-7033; notes/7033n.md)
