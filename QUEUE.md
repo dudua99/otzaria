@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7261a bug (14.12 PRIORITY — reporter: highlight vanishes after Alt+arrow with commentaries side/below; suspected deselect-on-scroll firing for the navigation's own scroll; notes/7261a.md; Refs #7261)
 5990h feature (14.12 PRIORITY — palmoni5 decided: Alt+1 next / Alt+Shift+1 previous TOP-level heading, fixed shortcuts, NO new setting; notes/5990h.md; Closes #5990)
 7148p bug (14.12 PRIORITY — Bshlomecha decided: every pop-up message ends with a period; enforce centrally in UiSnack + fix the 4 search-option tooltips; notes/7148p.md; Closes #7148)
 7116w bug (14.12 PRIORITY — Bshlomecha decided: filter hint 'חפש ספר או מחבר...', permanent, placeholder-light like search/איתור; notes/7116w.md; Closes #7116)
