@@ -69,6 +69,7 @@ qa-ta9-13 test-qa (14.12 PRIORITY — independent QA of READY prbody/ta9-13-fix 
 5908r bug (14.12 PRIORITY — Page-shape in combined tab MB | BH — wrong layout/commentators; new facts from the app report in notes/rep/5908.md; notes/5908r.md)
 7279r bug (14.12 PRIORITY — Back-to-previous-location loses forward/positions after FindRef open; new facts from the app report in notes/rep/7279.md; notes/7279r.md)
 6715q bug (14.12 PRIORITY — FindRef result click closes the dialog without opening a tab; new facts from the app report in notes/rep/6715.md; notes/6715q.md)
+7094fd feature-default (14.12 PRIORITY — palmoni5 milestoned #7094; implement option ב: hover on a section in the commentaries tab tree shows its full text; draft; notes/7094fd.md; Refs #7094)
 7334fd feature-default (14.12 — reports panel: explain pending issue instead of missing GitHub button; notes/7334fd.md; Closes #7334)
 7265fd feature-default (14.12 — Scope menu toggle; maintainers undecided → implement default as PR; notes/7265fd.md; Refs #7265)
 7049fd feature-default (14.12 — Settings language tile to System tab; maintainers undecided → implement default as draft PR; notes/7049fd.md; Refs #7049)
