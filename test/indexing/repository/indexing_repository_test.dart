@@ -101,10 +101,7 @@ void main() {
       );
       final firstDiagnostics = first.diagnostics!;
       expect(firstDiagnostics.counters[IndexingCounter.pdfPages], 1);
-      expect(
-        firstDiagnostics.counters[IndexingCounter.documents],
-        greaterThan(0),
-      );
+      expect(firstDiagnostics.counters[IndexingCounter.documents], 1);
       expect(
         firstDiagnostics.stageTimes,
         contains(IndexingStage.pdfExtraction),
