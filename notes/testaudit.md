@@ -1,6 +1,7 @@
 # Test audit (owner's request 14.12.2026) — 10 Sonnet workers S1..S10, one AREA each
 
-Owner (translated): "Go over the code and check the tests. A pointless test, a test that checks nothing, or a redundant test (because a parallel test checks the same thing) — remove it. A test that checks something but checks it badly — fix it. Refactor tests where it helps. For EVERY test you touch, find where it started (which commit/PR/issue and why), why it is redundant or why it does not really check, who uses the tested code today, how it should test, and whether a parallel test checks the same thing. Open PRs for this."
+Owner (translated): "Go over the code and check the tests. A pointless test, a test that checks nothing, or a redundant test (because a parallel test checks the same thing) — remove it. A test that checks something but checks it badly — fix it. Refactor tests where it helps. For EVERY test you touch: why it is redundant TODAY or why it does not really check, who uses the tested code today, how it should test, and whether a parallel test checks the same thing. Open PRs for this."
+**Owner, 14.12 (update): do NOT research when/where a test started (no git-history archaeology) — only why it is redundant or weak TODAY.**
 
 You are worker **S<k>** and you own ONLY area **ta<k>** (table below). You never edit test files outside your area (you MAY cite a test outside your area as the "parallel test").
 
@@ -40,11 +41,11 @@ Protected — never REMOVE, only FIX-WEAK or merge:
 - helpers/fakes/fixtures used by other test files (`git grep` before deleting any helper).
 
 For EVERY test that is not KEEP, collect (this is the owner's explicit requirement):
-1. **Origin** — the commit that added it and why: `git log --diff-filter=A --format='%h %ad %s' --date=short -S'<unique line or test name>' -- <file>` (and `git log --follow` for moved files); the PR/issue number from the subject, and one line of the stated reason.
-2. **Who uses the tested code today** — `git grep -n '<symbol>' -- lib/` (production callers, count + main one). No production caller → also list it under "קוד מת".
-3. **Why** it is redundant / checks nothing / checks badly — concrete (quote the weak line).
-4. **Parallel test** — `path:line` + name, or "אין".
-5. **How it should test** (for FIX-WEAK / REFACTOR) and what you did.
+(No origin/history research — the owner said it is unnecessary.)
+1. **Who uses the tested code today** — `git grep -n '<symbol>' -- lib/` (production callers, count + main one). No production caller → also list it under "קוד מת".
+2. **Why** it is redundant TODAY / checks nothing / checks badly — concrete (quote the weak line).
+3. **Parallel test** — `path:line` + name, or "אין".
+4. **How it should test** (for FIX-WEAK / REFACTOR) and what you did.
 
 ## 3. Batches → one PR each
 - A batch = up to ~25 non-KEEP tests or ~800 changed lines, from one folder group. Key `ta<k>-<b>` (b = 1, 2, 3 … continue the ledger's numbering). Branch `test/audit-<folder-slug>-ta<k>-<b>` from CURRENT upstream/dev (independent of your other batches — a later batch never touches files of an earlier one).
@@ -56,7 +57,7 @@ For EVERY test that is not KEEP, collect (this is the owner's explicit requireme
   d. `git diff --stat upstream/dev...HEAD` shows only test/ files; no file from notes/testaudit-openprs.txt; every `issue #NNN` tag that appears in removed lines still exists in the branch.
 - `git push origin <branch>`, then the result branch `prbody/ta<k>-<b>-fix` (orphan; BODY.md + VERDICT.md, exactly like FIX.md OUTPUT).
 - **BODY.md** (Hebrew, it becomes the PR body): what was checked (folders, number of files and tests audited, counts per verdict); the table
-  `| # | בדיקה (קובץ:שורה, שם) | נוספה ב (קומיט, תאריך, PR/issue) | למה נוספה | הקוד הנבדק — מי משתמש בו היום | הבעיה | בדיקה מקבילה | פעולה (+ מוטציה לחיזוק) |`
+  `| # | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה לחיזוק) |`
   then `## קוד מת (לא שונה ב-PR הזה)` if any (symbol, evidence, its tests), `## בדיקות` (base vs branch counts, coverage comparison, analyze/format), the line `<!-- SUITE -->`. No "Closes" (there is no issue). No AI attribution.
 - **VERDICT.md**: first line `READY` or `NOT READY`; then ≤25 Hebrew lines — branch + head SHA, PR title (Hebrew, e.g. `בדיקות <folder>: הסרת כפולות וחיזוק בדיקות חלשות`), counts, anything the coordinator must decide.
 - If a whole batch ends with only KEEP verdicts, push no branch — just record the files in the ledger.
@@ -66,6 +67,6 @@ For EVERY test that is not KEEP, collect (this is the owner's explicit requireme
 Claim `qa-ta<k>-<b>`; QA.md applies EXCEPT its step 1 (there is no bug to reproduce). Instead:
 1. Every REMOVE row: read the removed test and the cited parallel test; confirm the parallel test runs the same code path with equal-or-stronger assertions, or (NOOP) that the removed test really asserted nothing. For at least 3 removals (all if fewer): mutate the lib behavior the removed test claimed to cover and show the REMAINING suite still fails.
 2. Every FIX-WEAK row: repeat the stated mutation — old test passes, new test fails.
-3. Origin / "who uses it today" / parallel-test columns are true (spot-check with git log / git grep).
+3. The "who uses it today" and parallel-test columns are true (spot-check with git grep).
 4. Only test/ changed; no file from notes/testaudit-openprs.txt; issue tags preserved; counts and coverage claims reproduce; analyze/format clean.
 Fix by NEW commits (e.g. restore a wrongly removed test) or `NOT READY` with reasons. Output `prbody/ta<k>-<b>-qa` (BODY.md + VERDICT.md) as QA.md says.
