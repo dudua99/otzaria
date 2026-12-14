@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7281q bug (14.12 PRIORITY — independent QA for READY 7281s14 + verify the root cause on library v43 (reporter's), report facts in notes/7281q.md; result prbody/7281q-qa)
 7269q bug (14.12 PRIORITY — independent QA + real-app shots for READY 7269s14, branch fix/toc-search-expand-7269 @ cfcc8584d; notes/7269q.md; result prbody/7269q-qa)
 7279t bug (14.12 PRIORITY — report data for 7279s14: split view, partially loaded, touchpad scroll after back may clear forward history; notes/7279t.md; Closes #7279 only with proven root)
 7053r feature (14.12 PRIORITY — palmoni5 chose the reporter's suggestion: rescan button visible in the 'הוסף תיקייה' row; notes/7053r.md; Closes #7053)
