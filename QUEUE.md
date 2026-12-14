@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7121t feature (14.12 PRIORITY — Nathaniel on #7121: tear-out only after the pointer is Y px away from the strip for X ms, like Chrome; commits on feat/tab-drag-chrome-like-7121; notes/7121t.md; result prbody/7121t-fix)
 7251d bug (14.12 PRIORITY — maintainer decision: Y-PLONI chose option 3 + 'bump the row'; same TOC entry as the newest back-history row → update that row instead of adding one; notes/7251d.md; Refs #7251)
 7121s bug (14.12 PRIORITY — real-app GIF before/after for READY 7121n (Chrome-like tab drag; Nathaniel asked for a GIF); shots only; notes/7121s.md; result prbody/7121s-shots)
 7121n feature (14.12 PRIORITY — Nathaniel decided #7121: Chrome-like in-strip tab drag (only the tab header moves, nothing re-renders), tear-out unchanged; GIF in PR; notes/7121n.md; Closes #7121)
