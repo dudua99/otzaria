@@ -1497,6 +1497,9 @@ class _CombinedViewState extends State<CombinedView> {
     // אנחנו רוצים את הלוגיקה הזו רק בתצוגה המפוצלת (SimpleBookView לשעבר)
     // שבה המפרשים מוצגים בפאנל צד (כלומר: לא ExpansionTiles)
     if (widget.showCommentaryAsExpansionTiles) return;
+    // יעד ניווט שעוד לא נמדד אינו גלילה: Alt+חץ מפרסם אותו מיד אחרי שביקש
+    // לבחור את היעד, לפני שהבחירה הגיעה ל-state. המדידה אחרי הנחיתה נבדקת.
+    if (widget.tab.lines.position.value?.isTarget ?? false) return;
 
     final state = _textBookBloc.state;
     if (state is! TextBookLoaded) return;
