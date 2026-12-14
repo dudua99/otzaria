@@ -153,6 +153,13 @@ class ReadingExtentEstimates {
           }
         }
         if (!full) {
+          // טווח שאף ספירה בו לא השתנתה לא מדווח: עדכון הערכה מחליף את המדידה
+          // של פריט שנמדד ואינו בנוי, ותוכן שחזר אחרי שחרור לא השתנה.
+          var changed = hadranChanged;
+          for (var i = 0; !changed && i < length; i++) {
+            changed = _counts[range.first + i] != result.counts[cursor + i];
+          }
+          if (changed) applied.add(range);
           _counts.setRange(range.first, range.last + 1, result.counts, cursor);
         }
         cursor += length;
@@ -173,8 +180,8 @@ class ReadingExtentEstimates {
           continue;
         }
         replacedAll = true;
+        applied.addAll(ranges);
       }
-      applied.addAll(ranges);
     }
     return (
       full: replacedAll,
