@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+4394d3q bug (14.12 PRIORITY — independent QA for READY 4394d3 (round 3 of our draft PR #6918); notes/4394d3q.md; result prbody/4394d3q-qa)
 4394d3 feature (14.12 PRIORITY — round 3 of our DRAFT PR #6918: Y-PLONI decided 'שכח מזה' = keep MB/Ketzot/Netivot markers shown; give them distinct palette styles; add commits to feat/commentary-marker-tiers-4394; notes/4394d3.md)
 2835f feature (14.12 PRIORITY — our PR #7307: per palmoni5's decision text tap no longer toggles commentaries-below, only the chevron; + fix red CI (scrollbar thumb shifts when chevron appears); add commits to feat/commentary-chevron-no-setting-2835; notes/2835f.md)
 7261a bug (14.12 PRIORITY — reporter: highlight vanishes after Alt+arrow with commentaries side/below; suspected deselect-on-scroll firing for the navigation's own scroll; notes/7261a.md; Refs #7261)
