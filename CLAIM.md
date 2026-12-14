@@ -32,3 +32,16 @@ test/widgets/top_bar_field_scale_sites_test.dart | kept | batch ta3-1
 test/widgets/book_view_actions_test.dart | kept | batch ta3-1
 test/widgets/app_dropdown_field_test.dart | audited | batch ta3-1 (1 FIX-WEAK)
 test/widgets/app_top_bar_text_scale_test.dart | audited | batch ta3-1 (removed, DUP of app_top_bar_title_scale_test.dart)
+test/goldens/action_button/action_button_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/app_card/app_card_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/app_dialog/app_dialog_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/app_dropdown_field/app_dropdown_field_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/app_info_banner/app_info_banner_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/app_top_bar/app_top_bar_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/bar_button/bar_button_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/chips/chips_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/feedback_states/feedback_states_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/golden_comparator_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/nav_tree_tile/nav_tree_tile_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/rtl_text_field/rtl_text_field_golden_test.dart | kept (protected golden) | batch ta3-1
+test/goldens/segmented_control/segmented_control_golden_test.dart | kept (protected golden) | batch ta3-1
