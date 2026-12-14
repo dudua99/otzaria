@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7053rq feature (14.12 PRIORITY — independent QA for READY 7053r; notes/7053rq.md; result prbody/7053rq-qa)
 7283p feature (14.12 PRIORITY — Y-PLONI asked us: manifest network.required=false keeps the plugin visible offline; notes/7283p.md; Closes #7283)
 7245q bug (14.12 PRIORITY — independent QA + real-app shots for READY 7245s14; notes/7245q.md; result prbody/7245q-qa)
 7101p bug (14.12 PRIORITY — palmoni5: default width in percent, stored as fixed width; 50% of screen computed once; notes/7101p.md; Refs #7101)
