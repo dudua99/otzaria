@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+5990h feature (14.12 PRIORITY — palmoni5 decided: Alt+1 next / Alt+Shift+1 previous TOP-level heading, fixed shortcuts, NO new setting; notes/5990h.md; Closes #5990)
 7148p bug (14.12 PRIORITY — Bshlomecha decided: every pop-up message ends with a period; enforce centrally in UiSnack + fix the 4 search-option tooltips; notes/7148p.md; Closes #7148)
 7116w bug (14.12 PRIORITY — Bshlomecha decided: filter hint 'חפש ספר או מחבר...', permanent, placeholder-light like search/איתור; notes/7116w.md; Closes #7116)
 7053r2 feature (14.12 PRIORITY — Y-PLONI on our PR #7296: move the info button into the 'הוסף תיקייה' row too and drop the legend row; add commits to feat/rescan-in-add-folder-row-7053; notes/7053r2.md)
