@@ -1,1 +1,1 @@
-claimed 2026-12-14T09:26:56Z UTC: independent QA of prbody/6964r-fix (fix/remove-single-commentator-item-6964 @ 3035fbe782) per QA.md — worker 99-U6
+done 2026-12-14T10:17:29Z UTC: prbody/6964r-qa (READY), branch fix/remove-single-commentator-item-6964 head 3035fbe782 (no new commits)
