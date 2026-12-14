@@ -263,8 +263,25 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.byType(SearchResultSourceTag), findsWidgets);
-      expect(find.text('אוצריא'), findsWidgets);
+      final cards = find.byType(EngineResultCard);
+      final cardCount = cards.evaluate().length;
+      expect(cardCount, greaterThan(1));
+      for (var i = 0; i < cardCount; i++) {
+        expect(
+          find.descendant(
+            of: cards.at(i),
+            matching: find.byType(SearchResultSourceTag),
+          ),
+          findsOneWidget,
+          reason: 'כרטיס $i',
+        );
+        expect(
+          find.descendant(of: cards.at(i), matching: find.text('אוצריא')),
+          findsOneWidget,
+          reason: 'כרטיס $i',
+        );
+      }
+      expect(find.byType(SearchResultSourceTag), findsNWidgets(cardCount));
     });
 
     testWidgets('קפיצה לסוף אלפי תוצאות בונה רק את כרטיסי היעד '
