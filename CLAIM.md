@@ -1,1 +1,1 @@
-claimed 2026-12-14T15:55:30Z UTC: fix 2835f (PR #7307 chevron-only toggle + CI scrollbar fix)
+done: prbody/2835f-fix 18948720af952cc65de0f36b2905072a248809c7 (work branch feat/commentary-chevron-no-setting-2835-b @ 7fb7b6542)
