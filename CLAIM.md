@@ -20,4 +20,10 @@ test/plugins/services/plugin_store_link_parser_test.dart | kept | batch ta2-2
 test/plugins/view/plugin_install_screen_test.dart | kept | batch ta2-2
 test/plugins/view/plugin_background_host_test.dart | kept | batch ta2-2
 test/plugins/view/plugin_search_field_selection_test.dart | kept | batch ta2-2
-NOTE: remaining ~295 files not yet audited (only scan-level pass: no-expect / duplicate-name / isNotNull heuristics).
+test/plugins/plugin_drop_guard_script_test.dart | kept | batch ta2-2
+test/plugins/plugin_webrtc_block_script_test.dart | kept | batch ta2-2
+test/plugins/plugin_linkify_script_test.dart | kept | batch ta2-2
+test/plugins/linux_webview_dependency_test.dart | kept | batch ta2-2
+test/plugins/services/plugin_extended_validator_startup_test.dart | kept | batch ta2-2
+test/plugins/bloc/plugin_system_bloc_correction_drafts_test.dart | kept | batch ta2-2
+NOTE: run 2 (15:10-): env needs apt libgtk-3-dev for tests to build; heuristic scan of all plugins/ (no-expect, isNotNull/findsWidgets, duplicate names) found only 1 weak test; area quality is high.  remaining ~295 files not yet audited (only scan-level pass: no-expect / duplicate-name / isNotNull heuristics).
