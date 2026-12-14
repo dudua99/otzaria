@@ -17,3 +17,26 @@ test/tools/calendar/bloc/calendar_daily_times_test.dart | batch ta4-5
 test/tools/calendar/bloc/calendar_google_sync_test.dart | kept | batch ta4-5
 test/tools/tools_launcher_panel_test.dart | batch ta4-6
 test/tools/calendar/helpers/molad_helpers_test.dart | batch ta4-7
+test/release/latest_release_policy_test.dart | kept | batch ta4-8
+test/release/onnx_macos_workflow_test.dart | kept | batch ta4-8
+test/release/responsive_workflow_test.dart | kept | batch ta4-8
+test/release/updater_helper_workflow_test.dart | kept | batch ta4-8
+test/tools/calendar/services/windows_notification_cancellation_test.dart | kept | batch ta4-8
+test/tools/calendar/services/notification_timezone_init_test.dart | kept | batch ta4-8
+test/tools/biography_years_ago_test.dart | kept | batch ta4-8
+test/tools/measurement_converter_time_test.dart | kept | batch ta4-8
+test/tools/calendar/helpers/calendar_formatter_reuse_test.dart | kept | batch ta4-8
+test/tools/calendar/services/calendar_weekly_days_alerts_test.dart | kept | batch ta4-8
+test/tools/gematria/gematria_param_labels_test.dart | kept | batch ta4-8
+test/tools/aramaic_dictionary/aramaic_rows_lazy_hebrew_test.dart | kept | batch ta4-8
+test/tools/aramaic_dictionary/aramaic_result_card_vocalized_headword_test.dart | kept | batch ta4-8
+test/tools/calendar/services/notification_schedule_time_test.dart | kept | batch ta4-8
+test/tools/dictionary/laaz_commentary_wiring_test.dart | kept | batch ta4-8
+test/tools/biographies_screen_test.dart | kept | batch ta4-8
+test/tools/calendar/dialogs/calendar_color_picker_test.dart | kept | batch ta4-8
+test/tools/dictionary/acronym_index_off_ui_test.dart | kept | batch ta4-8
+test/tools/tikkun_korim/engine/normalize_for_match_test.dart | kept | batch ta4-8
+test/tools/tikkun_korim/export/tikkun_verse_boundary_qa_test.dart | kept | batch ta4-8
+test/tools/gematria/gematria_result_card_test.dart | kept | batch ta4-8
+test/tools/calendar/models/calendar_weekly_days_test.dart | kept | batch ta4-8
+test/perf/design_system_hot_paths_perf_test.dart | kept | batch ta4-8
