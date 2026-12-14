@@ -1,1 +1,2 @@
-claimed 2026-12-14T15:55:58Z UTC by cloud worker: QA of prbody/ta1-3-fix per notes/testaudit.md section 4 -> prbody/ta1-3-qa
+claimed 2026-12-14 15:55Z
+done: prbody/ta1-3-qa 37e2ed8d13950b3a8f8bc5eae4c03ff6993cebbd
