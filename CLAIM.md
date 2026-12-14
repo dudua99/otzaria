@@ -1,3 +1,2 @@
-claim qa-ta7-7
-2026-12-14T20:56:12Z UTC
-worker 99-U1: independent QA of prbody/ta7-7-fix per notes/testaudit.md section 4
+done: prbody/ta7-7-qa 10a88ec0889b127ae398e0719497b5f1f03c4cb7
+2026-12-14T21:10:10Z UTC
