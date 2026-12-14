@@ -10,3 +10,8 @@ test/support/search_engine_test_init_test.dart | kept | batch ta4-2
 test/macos/command_q_close_path_test.dart | kept | batch ta4-3
 test/macos/fullscreen_close_state_test.dart | kept | batch ta4-3
 test/ci/test_shards_test.dart | kept | batch ta4-3
+test/tools/tikkun_korim/engine/engine_behavior_test.dart | batch ta4-4
+test/tools/tikkun_korim/engine/special_tail_line_test.dart | batch ta4-4
+test/tools/tikkun_korim/engine/width_paginator_test.dart | kept | batch ta4-4
+test/tools/calendar/bloc/calendar_daily_times_test.dart | batch ta4-5
+test/tools/calendar/bloc/calendar_google_sync_test.dart | kept | batch ta4-5
