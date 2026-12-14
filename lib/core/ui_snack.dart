@@ -306,7 +306,6 @@ class UiSnack {
   /// הודעה קופצת מסתיימת בלי נקודה (#7148, החלטת Y-PLONI): נקודה אחת בסוף,
   /// אחרי אות או אחרי מירכאה/סוגר, יורדת; נקודות פנימיות נשארות. שלוש נקודות,
   /// מספר או גרסה, קישור או נתיב, ונקודה בתוך מירכאות/סוגריים — נשארים.
-  @visibleForTesting
   static String withoutFinalPeriod(String message) {
     final text = message.trimRight();
     if (text.length < 2 || !text.endsWith('.')) return message;
