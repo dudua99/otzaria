@@ -1,1 +1,1 @@
-claimed 2026-12-14T16:42:24Z UTC by worker 99-U1: QA of prbody/ta3-2-fix (notes/testaudit.md section 4)
+done: prbody/ta3-2-qa (branch test/audit-widgets-ta3-2 @ ea7566b65, no new commits) 2026-12-14T16:46:51Z
