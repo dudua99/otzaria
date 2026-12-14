@@ -631,7 +631,7 @@ class _SearchDialogState extends State<SearchDialog> {
   Widget _buildWordOrderChip(SearchState state) {
     return Tooltip(
       message: context.settingsText(
-        'כשמבוטל, מילות החיפוש נמצאות בכל סדר בתוך מגבלת המרווח.',
+        'כשמבוטל, מילות החיפוש נמצאות בכל סדר בתוך מגבלת המרווח',
       ),
       child: FilterChip(
         key: const ValueKey('search-word-order-chip'),

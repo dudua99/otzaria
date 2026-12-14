@@ -111,10 +111,10 @@ class _FuzzyDistanceState extends State<FuzzyDistance> {
               ? context.settingsText(scope.tooltip)
               : isFuzzy
               ? context.settingsText(
-                  'קובע עד כמה מותר לתוצאה להיות שונה מהמילים שהוקלדו.',
+                  'קובע עד כמה מותר לתוצאה להיות שונה מהמילים שהוקלדו',
                 )
               : context.settingsText(
-                  'קובע כמה מילים יכולות להופיע בין מילות החיפוש. כאשר מוגדרים מרווחים ידניים בין מילים, השדה הזה מושבת.',
+                  'קובע כמה מילים יכולות להופיע בין מילות החיפוש. כאשר מוגדרים מרווחים ידניים בין מילים, השדה הזה מושבת',
                 ),
           child: Focus(
             focusNode: _focusNode,
@@ -158,7 +158,7 @@ class _FuzzyDistanceState extends State<FuzzyDistance> {
         // במצב "לפחות X מילים" שדה המרווח (חסר המשמעות) מוחלף בשדה מספר
         // המילים הנדרש.
         final countBox = Tooltip(
-          message: 'מספר מילות החיפוש המזערי שחייב להופיע בכל תוצאה.',
+          message: 'מספר מילות החיפוש המזערי שחייב להופיע בכל תוצאה',
           child: Focus(
             focusNode: _focusNode,
             child: SpinBox(
@@ -262,16 +262,16 @@ class WordOrderCheckbox extends StatelessWidget {
     final String? disabledReason;
     if (advanced && state.wordMatchMode != WordMatchMode.all) {
       disabledReason = context.settingsText(
-        'סדר המילים חל רק כשכל המילים נדרשות.',
+        'סדר המילים חל רק כשכל המילים נדרשות',
       );
     } else if (advanced && state.proximityScope != SearchScope.wordDistance) {
       disabledReason = context.settingsText(
-        'סדר המילים חל רק בטווח "מרווח בין מילים".',
+        'סדר המילים חל רק בטווח "מרווח בין מילים"',
       );
     } else if (advanced &&
         SearchQueryBuilder.hasCustomSpacing(tab.spacingValues)) {
       disabledReason = context.settingsText(
-        'סדר המילים אינו חל כשמוגדרים מרווחים ידניים.',
+        'סדר המילים אינו חל כשמוגדרים מרווחים ידניים',
       );
     } else {
       disabledReason = null;
@@ -289,7 +289,7 @@ class WordOrderCheckbox extends StatelessWidget {
       message:
           disabledReason ??
           context.settingsText(
-            'כשמבוטל, מילות החיפוש נמצאות בכל סדר בתוך מגבלת המרווח.',
+            'כשמבוטל, מילות החיפוש נמצאות בכל סדר בתוך מגבלת המרווח',
           ),
       child: InkWell(
         key: const ValueKey('search-word-order-checkbox'),

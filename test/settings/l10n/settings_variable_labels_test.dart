@@ -146,7 +146,7 @@ void main() {
         catalog[nikudTooltip],
         'Search unvocalized words in vocalized lines to find their forms. '
         'Typed nekudos must appear; additional marks are allowed. Showing '
-        'nekudos in results depends on Text Display settings.',
+        'nekudos in results depends on Text Display settings',
       );
     });
 

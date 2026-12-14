@@ -27,10 +27,10 @@ extension SearchModePresentation on SearchMode {
 
   String get tooltip => switch (this) {
     SearchMode.advanced =>
-      'חיפוש מתקדם מאפשר קידומות, סיומות, מילים חילופיות ומרווחים בין מילים.',
+      'חיפוש מתקדם מאפשר קידומות, סיומות, מילים חילופיות ומרווחים בין מילים',
     SearchMode.exact =>
-      'חיפוש מדויק מחפש את המילים כפי שהוקלדו, בלי התאמות מקורבות.',
-    SearchMode.fuzzy => 'חיפוש מקורב מוצא מילים דומות בכתיב או בנטייה, לפי מרחק החיפוש. לחיפוש לפי משמעות השתמשו בחיפוש החכם.',
+      'חיפוש מדויק מחפש את המילים כפי שהוקלדו, בלי התאמות מקורבות',
+    SearchMode.fuzzy => 'חיפוש מקורב מוצא מילים דומות בכתיב או בנטייה, לפי מרחק החיפוש. לחיפוש לפי משמעות השתמשו בחיפוש החכם',
   };
 }
 
@@ -42,11 +42,11 @@ extension SearchScopePresentation on SearchScope {
   };
 
   String get tooltip => switch (this) {
-    SearchScope.wordDistance => 'המילים מופיעות עם מגבלת מילים ביניהן, לפי הסדר — אלא אם בוטל "שמור על סדר המילים המקורי".',
+    SearchScope.wordDistance => 'המילים מופיעות עם מגבלת מילים ביניהן, לפי הסדר — אלא אם בוטל "שמור על סדר המילים המקורי"',
     SearchScope.sameParagraph =>
-      'כל מילות החיפוש נמצאות באותה פסקה, בכל סדר ובכל מרחק.',
+      'כל מילות החיפוש נמצאות באותה פסקה, בכל סדר ובכל מרחק',
     SearchScope.sameSection =>
-      'כל מילות החיפוש נמצאות תחת אותה כותרת (סעיף/פרק), גם בפסקאות שונות.',
+      'כל מילות החיפוש נמצאות תחת אותה כותרת (סעיף/פרק), גם בפסקאות שונות',
   };
 }
 
@@ -59,10 +59,10 @@ extension WordMatchModePresentation on WordMatchMode {
   };
 
   String get tooltip => switch (this) {
-    WordMatchMode.all => 'כל מילות החיפוש חייבות להופיע (ברירת המחדל).',
-    WordMatchMode.anyWord => 'די בהופעה של מילה אחת ממילות החיפוש.',
-    WordMatchMode.mostWords => 'רוב מילות החיפוש מופיעות (יותר ממחצית).',
-    WordMatchMode.atLeast => 'לפחות מספר מילים שתבחר מופיעות בתוצאה.',
+    WordMatchMode.all => 'כל מילות החיפוש חייבות להופיע (ברירת המחדל)',
+    WordMatchMode.anyWord => 'די בהופעה של מילה אחת ממילות החיפוש',
+    WordMatchMode.mostWords => 'רוב מילות החיפוש מופיעות (יותר ממחצית)',
+    WordMatchMode.atLeast => 'לפחות מספר מילים שתבחר מופיעות בתוצאה',
   };
 }
 
@@ -82,11 +82,11 @@ extension ResultGroupingModePresentation on ResultGroupingMode {
   };
 
   String get tooltip => switch (this) {
-    ResultGroupingMode.none => 'כל תוצאה מוצגת בנפרד.',
+    ResultGroupingMode.none => 'כל תוצאה מוצגת בנפרד',
     ResultGroupingMode.sameSection =>
-      'תוצאות מאותו סעיף (תחת אותה כותרת) מתאחדות לכרטיס אחד עם מונה.',
+      'תוצאות מאותו סעיף (תחת אותה כותרת) מתאחדות לכרטיס אחד עם מונה',
     ResultGroupingMode.identicalText =>
-      'קטעים זהים שמופיעים בכמה ספרים מתאחדים לתוצאה אחת.',
+      'קטעים זהים שמופיעים בכמה ספרים מתאחדים לתוצאה אחת',
   };
 
   /// ערך המנוע המקביל; null במצב "ללא".
