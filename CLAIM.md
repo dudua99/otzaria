@@ -1,1 +1,1 @@
-claim qa-6967 2026-12-14T10:11:40Z: independent QA of 6967 fix/heading-link-whole-daf-6967
+done: prbody/6967-qa 813f4f2951bee90b12ee7c1eb09829517faa8e8e (branch fix/heading-link-whole-daf-6967 @ b41308b35)
