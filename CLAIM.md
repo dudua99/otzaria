@@ -16,3 +16,4 @@ test/pdf_book/pdf_commentary_links_order_test.dart | kept | batch ta7-0
 test/printing/slow_preview_hint_test.dart | kept | batch ta7-0
 (scans: no exact duplicate bodies/names and no assert-less tests in the whole ta7 area; remaining files not yet read individually)
 test/pdf_book/pdf_book_full_journey_test.dart | removed 3 dup + fixed 1 | batch ta7-2 (branch test/audit-pdf-book-ta7-2, prbody/ta7-2-fix)
+test/bookmarks/bookmark_bloc_test.dart | +fixed 1, merged 2->1 | batch ta7-3 (branch test/audit-bookmarks-ta7-3, prbody/ta7-3-fix; same file as ta7-1)
