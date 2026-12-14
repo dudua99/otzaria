@@ -54,3 +54,27 @@ test/attached_libraries/attached_toc_lifecycle_test.dart | kept
 test/attached_libraries/attached_file_path_test.dart | kept
 test/attached_libraries/attached_library_catalog_test.dart | kept
 test/attached_libraries/attached_library_registry_test.dart | kept
+test/library/bloc/library_navigation_keeps_search_test.dart | batch ta9-6
+test/library/bloc/library_state_reload_completed_test.dart | kept
+test/library/bloc/library_attached_reindex_test.dart | kept
+test/library/bloc/library_background_maintenance_test.dart | kept
+test/library/bloc/library_category_preview_state_test.dart | kept
+test/library/bloc/library_refresh_keeps_search_test.dart | kept
+test/library/bloc/library_search_category_results_test.dart | kept
+test/library/models/category_has_books_test.dart | kept
+test/library/models/library_book_selection_test.dart | kept
+test/data/repository/text_book_repository_merge_extra_links_test.dart | kept
+test/data/data_providers/scan_external_books_db_cleanup_test.dart | kept
+test/data_providers/category_merge_targets_test.dart | kept
+test/data_providers/database_library_provider_dibburim_test.dart | kept
+test/data_providers/file_backed_link_lines_test.dart | kept
+test/data_providers/book_key_set_test.dart | kept
+test/data_providers/scan_result_test.dart | kept
+test/data_providers/pending_attached_catalog_test.dart | kept
+test/migration/database/with_transaction_test.dart | kept
+test/library/view/category_details_dialog_test.dart | kept
+test/empty_library/import_folder_progress_test.dart | kept
+test/library_update/library_update_timings_test.dart | kept
+test/library_update/library_update_tag_test.dart | kept
+test/attached_libraries/external_link_sort_storage_test.dart | kept
+test/attached_libraries/external_link_index_tile_test.dart | kept
