@@ -1,6 +1,12 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7265fd feature-default (14.12 — Scope menu toggle; maintainers undecided → implement default as PR; notes/7265fd.md; Refs #7265)
+7049fd feature-default (14.12 — Settings language tile to System tab; maintainers undecided → implement default as draft PR; notes/7049fd.md; Refs #7049)
+6893fd feature-default (14.12 — Library filter rows layout; maintainers undecided → implement default as draft PR; notes/6893fd.md; Refs #6893)
+7246fd feature-default (14.12 — Clickable tab hover preview; maintainers undecided → implement default as draft PR; notes/7246fd.md; Refs #7246)
+7233fd feature-default (14.12 — In-book advanced smart search in book order; maintainers undecided → implement default as draft PR; notes/7233fd.md; Refs #7233)
+7145fd feature-default (14.12 — Reset all search state; maintainers undecided → implement default as draft PR; notes/7145fd.md; Refs #7145)
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
 4394d3q bug (14.12 PRIORITY — independent QA for READY 4394d3 (round 3 of our draft PR #6918); notes/4394d3q.md; result prbody/4394d3q-qa)
 4394d3 feature (14.12 PRIORITY — round 3 of our DRAFT PR #6918: Y-PLONI decided 'שכח מזה' = keep MB/Ketzot/Netivot markers shown; give them distinct palette styles; add commits to feat/commentary-marker-tiers-4394; notes/4394d3.md)
