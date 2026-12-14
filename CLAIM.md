@@ -16,4 +16,5 @@ test/semantic_search/semantic_dwell_tracker_test.dart | kept | batch ta6-2
 note: remaining files in ta6 not yet audited in full; heuristic scan (no-assert / isNotNull / findsWidgets / vacuous every) done for all areas
 test/search/script_boundaries_integration_test.dart | batch ta6-3 (FIX-WEAK x1, branch test/audit-search-ta6-3)
 test/search/search_completion_test.dart | batch ta6-4 (FIX-WEAK x1, branch test/audit-search-completion-ta6-4)
+test/search/tantivy_search_results_test.dart | batch ta6-5 (FIX-WEAK x1, branch test/audit-search-tantivy-results-ta6-5)
 note: S6 run 3 (14.12 evening): ta6 = test/search/ only; remaining files unaudited (heuristic scan of isNotNull/findsWidgets done; next candidates: tantivy_search_results_parasha:333/349, search_dialog:763, search_results_narrow_preview:269/346, search_dialog_scope_lazy:507/662/675, tantivy_search_results:237/266/444). Setup needs libgtk-3-dev (apt).
