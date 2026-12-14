@@ -78,3 +78,13 @@ test/library_update/library_update_timings_test.dart | kept
 test/library_update/library_update_tag_test.dart | kept
 test/attached_libraries/external_link_sort_storage_test.dart | kept
 test/attached_libraries/external_link_index_tile_test.dart | kept
+test/data_providers/personal_books_operation_queue_test.dart | batch ta9-7
+test/data_providers/library_provider_manager_title_quotes_test.dart | kept
+test/data_providers/slow_book_link_read_log_test.dart | kept
+test/data_providers/book_link_targets_forward_sql_test.dart | kept
+test/data_providers/monthly_tehillim_headings_test.dart | kept
+test/data_providers/tehillim_cycles_headings_test.dart | kept
+test/data_providers/sqlite_data_provider_schema_gate_test.dart | kept
+test/data_providers/sqlite_book_lookup_test.dart | kept
+test/data_providers/sqlite_data_provider_quick_preview_test.dart | kept
+test/library/view/library_backspace_focus_test.dart | kept
