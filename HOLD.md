@@ -14,3 +14,4 @@
 6837 — OWNER DECISION: new setting (optional PDF go-to-page shortcut); Y-PLONI suggests closing. Do NOT fix or QA.
 2835f — Nathaniel-260 rejected 'chevron only' on PR #7307 (14.12 17:43Z: "בשום פנים ואופן לא ... עדיף לחיצה פעמיים אם כבר"). Do NOT QA prbody/2835f-fix and do NOT build on feat/commentary-chevron-no-setting-2835-b until the coordinator queues a new round.
 7145fd — Nathaniel-260 rejected option א (reset-to-defaults also clears the filter/query, 14.12 17:41Z) and asked Y-PLONI; do NOT implement 7145fd (7145g = the approved alternative, OK to take).
+7121n — do NOT QA 7121n-fix on its own (no qa-7121n): Nathaniel added a tear-out threshold (14.12 18:28Z), 7121t adds commits on the same branch; QA runs once on 7121t-fix, which includes 7121n.
