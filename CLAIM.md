@@ -1,1 +1,1 @@
-claimed 2026-12-14T09:02:17Z UTC: fix 2835r (chevron for commentary-below, no setting) — worker 99-U6
+claimed 2026-12-14T09:02:28Z UTC: 6484r research (Word paste categories), COMMENT.md only — worker 99-U6
