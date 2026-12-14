@@ -1,0 +1,3 @@
+אין גוף PR: הפריט נעצר ב-NOT READY (MAINTAINER DECISION + NEEDS REPORT). ראו VERDICT.md.
+
+Refs #7022
