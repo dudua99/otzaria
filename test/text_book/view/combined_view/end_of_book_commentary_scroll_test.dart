@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otzaria/widgets/controls/app_icon_button.dart';
 import 'package:otzaria/core/focus_repository.dart';
 import 'package:otzaria/book_protection/models/book_protection.dart';
 import 'package:otzaria/text_book/utils/reading_position.dart';
@@ -200,11 +201,17 @@ void main() {
         ),
       );
     } else {
-      final target = find.byKey(ValueKey('html_${_title}_$paragraph'));
-      final rect = tester.getRect(target);
-      await tester.tapAt(
-        tapPoint?.call(rect) ?? rect.bottomCenter - const Offset(0, 10),
-        kind: PointerDeviceKind.mouse,
+      await _pressCommentaryToggle(
+        tester,
+        paragraph,
+        orElse: () async {
+          final target = find.byKey(ValueKey('html_${_title}_$paragraph'));
+          final rect = tester.getRect(target);
+          await tester.tapAt(
+            tapPoint?.call(rect) ?? rect.bottomCenter - const Offset(0, 10),
+            kind: PointerDeviceKind.mouse,
+          );
+        },
       );
     }
     await tester.pump(const Duration(milliseconds: 301));
@@ -296,7 +303,9 @@ void main() {
             openBookCallback: (_) {},
             openLeftPaneTab: (_, {searchText}) {},
             textSize: 25,
-            showCommentaryAsExpansionTiles: true,
+            // לחיצה על הטקסט בוחרת פסקה רק כשהמפרשים בצד (#2835), וכאן היא
+            // מוכיחה שהלחיצה מגיעה ל-Bloc הנוכחי.
+            showCommentaryAsExpansionTiles: false,
             tab: tab,
           ),
         ),
@@ -754,9 +763,13 @@ void main() {
           () => 'תוכן מאוחר ${'מילה ' * 300}',
         ),
         afterOpening: (tab) async {
-          await tester.tap(
-            find.byKey(ValueKey('html_${_title}_$_lastIndex')),
-            kind: PointerDeviceKind.mouse,
+          await _pressCommentaryToggle(
+            tester,
+            _lastIndex,
+            orElse: () => tester.tap(
+              find.byKey(ValueKey('html_${_title}_$_lastIndex')),
+              kind: PointerDeviceKind.mouse,
+            ),
           );
           await tester.pump(const Duration(milliseconds: 301));
           await tester.pump();
@@ -900,4 +913,19 @@ class _FixtureLink extends Link {
   String? get loadedContent => _loaded;
   @override
   Future<String> get displayReference => Future.value(heRef);
+}
+
+/// במפרשים מתחת לטקסט רק החץ ליד הפסקה פותח וסוגר אותם (#2835). בלי חץ (אין
+/// מפרשים) — לחיצה על הטקסט, כמו משתמש.
+Future<void> _pressCommentaryToggle(
+  WidgetTester tester,
+  int index, {
+  required Future<void> Function() orElse,
+}) async {
+  final button = find.descendant(
+    of: find.byKey(ValueKey('commentary_toggle_$index')),
+    matching: find.byType(AppIconButton),
+  );
+  if (button.evaluate().isEmpty) return orElse();
+  tester.widget<AppIconButton>(button).onPressed!();
 }

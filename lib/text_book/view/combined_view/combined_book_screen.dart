@@ -3574,6 +3574,7 @@ class _CombinedViewState extends State<CombinedView> {
       children: [
         Expanded(child: child),
         SizedBox(
+          key: ValueKey('commentary_toggle_${itemLines.first}'),
           width: _commentaryToggleWidth,
           child: isExpanded || line != null
               ? AppIconButton(

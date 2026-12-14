@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otzaria/widgets/controls/app_icon_button.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +19,7 @@ import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/text_book/utils/reading_segments.dart';
 import 'package:otzaria/text_book/view/combined_view/combined_book_screen.dart';
 import 'package:positioned_sliver_list/positioned_list.dart';
+
 import '../../../test_helpers/memory_cache_provider.dart';
 import '../../../test_helpers/stub_personal_notes_bloc.dart';
 import '../../../test_helpers/stub_settings_bloc.dart';
@@ -132,11 +134,33 @@ Map<int, ItemPosition> _positions(TextBookTab tab) => {
   for (final p in tab.lines.positionsListener.itemPositions.value) p.index: p,
 };
 
-Future<void> _tap(WidgetTester tester, int index) async {
-  final target = find.byKey(ValueKey('html_${_title}_$index'));
-  final r = tester.getRect(target);
-  final y = r.bottom.clamp(30.0, 850.0) - 10;
-  await tester.tapAt(Offset(r.center.dx, y), kind: PointerDeviceKind.mouse);
+Future<void> _tap(WidgetTester tester, int index) => _pressCommentaryToggle(
+  tester,
+  index,
+  orElse: () async {
+    final target = find.byKey(ValueKey('html_${_title}_$index'));
+    final r = tester.getRect(target);
+    final y = r.bottom.clamp(30.0, 850.0) - 10;
+    await tester.tapAt(
+      Offset(r.center.dx, y),
+      kind: PointerDeviceKind.mouse,
+    );
+  },
+);
+
+/// במפרשים מתחת לטקסט רק החץ ליד הפסקה פותח וסוגר אותם (#2835). בלי חץ (אין
+/// מפרשים) — לחיצה על הטקסט, כמו משתמש.
+Future<void> _pressCommentaryToggle(
+  WidgetTester tester,
+  int index, {
+  required Future<void> Function() orElse,
+}) async {
+  final button = find.descendant(
+    of: find.byKey(ValueKey('commentary_toggle_$index')),
+    matching: find.byType(AppIconButton),
+  );
+  if (button.evaluate().isEmpty) return orElse();
+  tester.widget<AppIconButton>(button).onPressed!();
 }
 
 void main() {
@@ -165,6 +189,7 @@ void main() {
       await tester.tap(summary, kind: PointerDeviceKind.mouse);
       await tester.pump();
       expect(payload, findsOneWidget);
+      await _tap(tester, 22);
       await _frames(tester, 20);
       expect(tester.state(html), same(htmlState));
       expect(h.bloc.loaded.selectedIndex, 22);
@@ -316,6 +341,7 @@ void main() {
       find.textContaining('טקסט מוסתר ארוך', findRichText: true),
       kind: PointerDeviceKind.mouse,
     );
+    await _tap(tester, 22);
     await _frames(tester, 20);
     final html = find.byKey(ValueKey('html_${_title}_22'));
     expect(tester.getSize(html).height, greaterThan(880 * .25));
