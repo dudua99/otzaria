@@ -1,3 +1,2 @@
-claim: 7314s14b
-2026-12-14T20:15:25Z UTC
-worker 99-U6 (otzaria worker run)
+done: prbody/7314s14b-fix 52675b802b493691cb6119b7006413be1bc164ef
+2026-12-14T20:25:49Z UTC
