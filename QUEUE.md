@@ -61,6 +61,7 @@ qa-ta9-13 test-qa (14.12 PRIORITY — independent QA of READY prbody/ta9-13-fix 
 7041cq bug (14.12 PRIORITY — independent QA on READY 7041c, our PR #7041 separator; notes/7041cq.md; result prbody/7041cq-qa)
 7020cq bug (14.12 PRIORITY — independent QA on READY 7020c, our PR #7020 labels; notes/7020cq.md; result prbody/7020cq-qa)
 7101m bug (14.12 PRIORITY — #7101 reopened: measurements + shots for the default width, COMMENT.md only; notes/7101m.md; no code, no PR)
+7334fd feature-default (14.12 — reports panel: explain pending issue instead of missing GitHub button; notes/7334fd.md; Closes #7334)
 7265fd feature-default (14.12 — Scope menu toggle; maintainers undecided → implement default as PR; notes/7265fd.md; Refs #7265)
 7049fd feature-default (14.12 — Settings language tile to System tab; maintainers undecided → implement default as draft PR; notes/7049fd.md; Refs #7049)
 6893fd feature-default (14.12 — Library filter rows layout; maintainers undecided → implement default as draft PR; notes/6893fd.md; Refs #6893)
