@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7053r feature (14.12 PRIORITY — palmoni5 chose the reporter's suggestion: rescan button visible in the 'הוסף תיקייה' row; notes/7053r.md; Closes #7053)
 6828t bug (14.12 PRIORITY — palmoni5 asked for testers: real-app measurement of ending a drag before a comma, reporter situation; notes/6828t.md)
 7053v bug (14.12 PRIORITY — reporter says the main library refresh button does not exist today; verify on dev + history; notes/7053v.md)
 6964r bug (14.12 PRIORITY — Y-PLONI + Nathaniel decided on #7234: REMOVE the single-commentator menu item; NEW branch from dev; notes/6964r.md; Closes #6964)
