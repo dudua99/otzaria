@@ -1,1 +1,1 @@
-claimed 2026-12-14T12:08:23Z UTC: QA of prbody/ta9-1-fix per notes/testaudit.md section 4
+done: prbody/ta9-1-qa 095245bd2 (branch test/audit-models-ta9-1 @ 3617b4135)
