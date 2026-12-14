@@ -1,6 +1,23 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+6964r bug (14.12 PRIORITY — Y-PLONI + Nathaniel decided on #7234: REMOVE the single-commentator menu item; NEW branch from dev; notes/6964r.md; Closes #6964)
+7041cq bug (14.12 PRIORITY — independent QA on READY 7041c, our PR #7041 separator; notes/7041cq.md; result prbody/7041cq-qa)
+7020cq bug (14.12 PRIORITY — independent QA on READY 7020c, our PR #7020 labels; notes/7020cq.md; result prbody/7020cq-qa)
+7101m bug (14.12 PRIORITY — #7101 reopened: measurements + shots for the default width, COMMENT.md only; notes/7101m.md; no code, no PR)
+7281s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] מגן אברהם בנוסח שונה אין תוכן"; full thread notes/in/7281.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7280s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] באג"; full thread notes/in/7280.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7279s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] חזרה למיקום קודם"; full thread notes/in/7279.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7278s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] באג בגירסה 99"; full thread notes/in/7278.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7269s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "באג | באג בפאנל הניווט"; full thread notes/in/7269.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7282s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] חוסר עקביות בניווט"; full thread notes/in/7282.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7265s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] בעיה בתצוגת חיפוש"; full thread notes/in/7265.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7261s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "גלילה עובד בצורה לא אחידה בתצוגות מפרשים שונות"; full thread notes/in/7261.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7251s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] מיקומים קודמים בספר"; full thread notes/in/7251.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7246s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] בגירסא החדשה ריחוף על הכרטיסיה מציג את החלון"; full thread notes/in/7246.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7245s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] טקסט עריכת שולחן עבודה"; full thread notes/in/7245.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7240s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] הוספת ראשי תיבות לאיתור."; full thread notes/in/7240.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
+7284s14 bug   (auto 14.12 sweep — ms 0.9.99/-: "[דיווח מהתוכנה] חיפוש / אפשרות שמור על סדר המילים"; full thread notes/in/7284.md (read its Coordinator note if any); WORKER.md SWEEP 13.12 rules)
 6990b bug   (11.12 PRIORITY — Y-PLONI approved changing print/export of book notes 'within schema 8'; DEFAULT = option 1 footnote block; notes/6990b.md; Closes #6990)
 6610v2 bug   (11.12 PRIORITY — Y-PLONI: 'continue yourself'; new focused PR for single render with commentator markers avoiding the 3 regressions; notes/6610v2.md)
 7069bq bug   (10.12 PRIORITY — independent QA on 7069b: remap on every keystroke loses options while typing; CI format parity; SAME branch before the PR; notes/7069bq.md)
