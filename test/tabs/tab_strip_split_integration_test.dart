@@ -148,6 +148,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 20));
     await gesture.moveTo(target);
     await tester.pump();
+    // מחוץ לרצועה המשיכה החוצה לאזור הקריאה מתחילה רק אחרי השתהות (#7121).
+    if (!tester.getRect(find.byKey(const Key('strip'))).contains(target)) {
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump();
+    }
     await gesture.up();
     await tester.pumpAndSettle();
   }

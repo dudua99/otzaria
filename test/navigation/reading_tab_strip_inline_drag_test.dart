@@ -155,6 +155,9 @@ void main() {
     final pane = tester.getRect(find.byKey(paneKey));
     await gesture.moveTo(pane.center);
     await tester.pump();
+    // משיכה החוצה מתחילה רק אחרי השתהות מחוץ לרצועה.
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
 
     expect(
       find.text('0'),

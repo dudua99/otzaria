@@ -108,8 +108,10 @@ void main() {
       kind: PointerDeviceKind.mouse,
     );
     await tester.pump(const Duration(milliseconds: 20));
-    // אל אזור הקריאה: בתוך הרצועה אין תצוגה צפה (#7121).
+    // אל אזור הקריאה: בתוך הרצועה אין תצוגה צפה (#7121), והיא מופיעה רק
+    // אחרי השתהות מחוץ לסף המשיכה החוצה.
     await gesture.moveTo(start + const Offset(0, 100));
+    await tester.pump(const Duration(milliseconds: 200));
     for (var i = 0; i < frames; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }

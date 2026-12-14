@@ -40,6 +40,18 @@ const double _kAutoScrollStep = 8;
 
 const Duration _kAutoScrollTick = Duration(milliseconds: 16);
 
+/// כמה רחוק מהרצועה הסמן צריך להתרחק עד שגרירת כרטיסיה עשויה להפוך
+/// למשיכה החוצה (פיצול, חלון חדש) — ולא נשארת סידור מחדש (#7121).
+///
+/// בכרום הסף הוא כ-15 פיקסלים מעבר לרצועה. כאן הוא כמעט גובה כרטיסיה:
+/// יד שגוררת לאורך הרצועה הנמוכה רועדת מעט למטה, ומשיכה בטעות היא פעולה
+/// גדולה — מוק צף, תצוגת פיצול או חלון חדש.
+const double _kTearOutDistance = 28;
+
+/// כמה זמן הסמן צריך להישאר מעבר ל-[_kTearOutDistance] עד שהמשיכה החוצה
+/// מתחילה. מעבר מהיר החוצה וחזרה אינו מהבהב את המוק.
+const Duration _kTearOutDelay = Duration(milliseconds: 200);
+
 /// רצועת כרטיסיות העיון.
 ///
 /// כל כרטיסיה היא [Draggable] של הטאב עצמו, ולכן אותה מחווה משרתת שני
@@ -173,6 +185,19 @@ class _ReadingTabStripState extends State<ReadingTabStrip> {
   /// כרטיסיה מהרצועה שנגררת מעליה: היא עוקבת אחרי הסמן והשכנות מפנות לה
   /// מקום, בלי תצוגה צפה ובלי לבנות מחדש את הכרטיסיות (#7121).
   final ValueNotifier<_InStripDrag?> _inStrip = ValueNotifier(null);
+
+  /// כרטיסיה מהרצועה שנגררת ועוד לא נמשכה החוצה.
+  ///
+  /// כל עוד היא מוחזקת, לוכד שקוף מעל החלון ([_buildCatcher]) מקבל את
+  /// הגרירה: יציאה קטנה או קצרה מהרצועה לא מגיעה לאזור הקריאה ולא מציגה
+  /// מוק, ושחרור בה נוחת בסדר הרצועה. רק אחרי [_kTearOutDelay] מעבר ל-
+  /// [_kTearOutDistance] הלוכד יורד והגרירה ממשיכה כמו היום.
+  OpenedTab? _held;
+  Timer? _tearOutTimer;
+
+  /// תנועת הסמן האחרונה של מצביע לחוץ שהתחיל ברצועה — ראו [_tearOut].
+  PointerMoveEvent? _lastMove;
+  final OverlayPortalController _catcher = OverlayPortalController();
 
   /// הכרטיסיה שהגרירה משתהה מעליה, והשעון שיפתח אותה.
   OpenedTab? _springTarget;
@@ -311,6 +336,7 @@ class _ReadingTabStripState extends State<ReadingTabStrip> {
     _externalDrag?.drag.removeListener(_onExternalDrag);
     _springTimer?.cancel();
     _autoScrollTimer?.cancel();
+    _tearOutTimer?.cancel();
     _scrollController.dispose();
     _insertIndex.dispose();
     _inStrip.dispose();
@@ -441,8 +467,19 @@ class _ReadingTabStripState extends State<ReadingTabStrip> {
     _springTarget = null;
   }
 
-  void _updateDragPosition(OpenedTab dragged, Offset globalOffset) {
-    _updateAutoScroll(dragged, globalOffset);
+  /// [overStrip] — האם הסמן מעל הרצועה עצמה. מחוץ לה, כשהכרטיסיה עדיין
+  /// מוחזקת, היא ממשיכה לעקוב אחרי הסמן לאורך הרצועה, אבל לא גוללת ולא
+  /// פותחת כרטיסיות בהשתהות.
+  void _updateDragPosition(
+    OpenedTab dragged,
+    Offset globalOffset, {
+    bool overStrip = true,
+  }) {
+    if (overStrip) {
+      _updateAutoScroll(dragged, globalOffset);
+    } else {
+      _stopAutoScroll();
+    }
 
     final box = _contentKey.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize) return;
@@ -452,7 +489,7 @@ class _ReadingTabStripState extends State<ReadingTabStrip> {
     // פתיחת כרטיסיה בהשתהות הייתה מחליפה את הטאב המוצג — ובגרירה חיצונית
     // (מחלונית מפוצלת) מפרקת את מקור הגרירה עצמו באמצע המחווה.
     if (_acceptsReorder(dragged)) {
-      _updateSpringTarget(dragged, _tabAt(localMain));
+      _updateSpringTarget(dragged, overStrip ? _tabAt(localMain) : null);
     }
 
     final insertIndex = _insertIndexFor(localMain);
@@ -492,6 +529,65 @@ class _ReadingTabStripState extends State<ReadingTabStrip> {
     return widget.isVertical ? Offset(0, shift) : Offset(shift, 0);
   }
 
+  /// מתחיל להחזיק את [tab] ברצועה — בתחילת הגרירה, ושוב כשהיא חוזרת לרצועה
+  /// אחרי שנמשכה החוצה.
+  void _hold(OpenedTab tab) {
+    if (identical(_held, tab)) return;
+    _tearOutTimer?.cancel();
+    _tearOutTimer = null;
+    _held = tab;
+    _catcher.show();
+  }
+
+  void _release() {
+    _tearOutTimer?.cancel();
+    _tearOutTimer = null;
+    _held = null;
+    if (_catcher.isShowing) _catcher.hide();
+  }
+
+  /// גרירה מוחזקת זזה: מחוץ לסף המרחק מתחיל שעון המשיכה החוצה, וחזרה
+  /// לתוכו מבטלת אותו.
+  void _updateHeldDrag(OpenedTab tab, Offset globalOffset) {
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return;
+    final band = Offset.zero & box.size;
+    final local = box.globalToLocal(globalOffset);
+    if (band.inflate(_kTearOutDistance).contains(local)) {
+      _tearOutTimer?.cancel();
+      _tearOutTimer = null;
+    } else {
+      _tearOutTimer ??= Timer(_kTearOutDelay, _tearOut);
+    }
+    _updateDragPosition(tab, globalOffset, overStrip: band.contains(local));
+  }
+
+  /// הכרטיסיה נמשכה החוצה: הלוכד יורד, והגרירה מגיעה ליעדים שמתחתיו
+  /// (פיצול, חלונית, חלון חדש) כמו בכל יציאה מהרצועה.
+  void _tearOut() {
+    _release();
+    _leaveStrip();
+    // ⚠️ Flutter בוחר מחדש את יעד הגרירה רק בתנועת סמן. סמן שעומד במקום
+    // היה נשאר "מעל" הלוכד שירד: בלי תצוגת פיצול, ושחרור לא היה עושה כלום.
+    // לכן, אחרי שהלוכד ירד מהעץ, המיקום האחרון נשלח שוב כתנועה בלי תזוזה.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final move = _lastMove;
+      if (!mounted || move == null || _held != null) return;
+      GestureBinding.instance.handlePointerEvent(
+        move.copyWith(delta: Offset.zero, synthesized: true),
+      );
+    });
+  }
+
+  void _leaveStrip() {
+    _cancelSpring();
+    _stopAutoScroll();
+    _insertIndex.value = null;
+    _inStrip.value = null;
+    // יציאה מהרצועה מאפשרת מסירה מוקדמת ל-Windows.
+    widget.onDragLeftStrip?.call();
+  }
+
   /// כרטיסיה שנמצאת ברצועה — לסידור מחדש.
   bool _acceptsReorder(OpenedTab tab) => widget.tabs.contains(tab);
 
@@ -526,6 +622,7 @@ class _ReadingTabStripState extends State<ReadingTabStrip> {
 
   void _completeReorder(OpenedTab tab) {
     final insertIndex = _insertIndex.value;
+    _release();
     _cancelSpring();
     _stopAutoScroll();
     _insertIndex.value = null;
@@ -559,39 +656,76 @@ class _ReadingTabStripState extends State<ReadingTabStrip> {
     final target = DragTarget<OpenedTab>(
       onWillAcceptWithDetails: (details) {
         if (!_accepts(details.data)) return false;
+        if (_acceptsReorder(details.data)) _hold(details.data);
         _updateDragPosition(details.data, details.offset);
         return true;
       },
       onMove: (details) {
         if (_accepts(details.data)) {
+          if (_acceptsReorder(details.data)) _hold(details.data);
           _updateDragPosition(details.data, details.offset);
         }
       },
-      onLeave: (_) {
-        _cancelSpring();
-        _stopAutoScroll();
-        _insertIndex.value = null;
-        _inStrip.value = null;
-        // יציאה מהרצועה מאפשרת מסירה מוקדמת ל-Windows.
-        widget.onDragLeftStrip?.call();
+      onLeave: (data) {
+        // הגרירה עברה ללוכד, ולא יצאה מהרצועה.
+        if (data != null && identical(data, _held)) return;
+        _leaveStrip();
       },
       onAcceptWithDetails: (details) => _completeReorder(details.data),
       builder: (_, _, _) => strip,
     );
-    if (widget.onShortDropInPlace == null) return target;
+    final caught = OverlayPortal.targetsRootOverlay(
+      controller: _catcher,
+      overlayChildBuilder: _buildCatcher,
+      child: target,
+    );
     return Listener(
       onPointerDown: (event) {
         // לחיצה בשטח הריק לא עוברת דרך ה-Listener של כרטיסיה.
         if (_tabClick?.pointer != event.pointer) _tabClick = null;
       },
-      onPointerMove: _noteTabMove,
-      onPointerCancel: (event) => _clearTabClick(event.pointer),
+      onPointerMove: (event) {
+        _lastMove = event;
+        _noteTabMove(event);
+      },
+      onPointerCancel: (event) {
+        _lastMove = null;
+        _clearTabClick(event.pointer);
+      },
       onPointerUp: (event) {
+        _lastMove = null;
         if (_tabClick?.pointer != event.pointer) return;
         // יעד הגרירה מקבל את השחרור אחרי ה-Listener.
         scheduleMicrotask(() => _clearTabClick(event.pointer));
       },
-      child: target,
+      child: caught,
+    );
+  }
+
+  /// לוכד שקוף על כל החלון, כל עוד כרטיסיה מוחזקת ברצועה — ראו [_held].
+  ///
+  /// ⚠️ יעד מעל הכל ולא הגדלת הרצועה: יעד ההפלה נקבע לפי hit-test, ו-
+  /// Flutter בוחר מחדש יעדים רק כשרשימת היעדים תחת הסמן משתנה. הורדת הלוכד
+  /// היא מה שמעביר את הגרירה לאזור הקריאה בתנועה הבאה.
+  Widget _buildCatcher(BuildContext context) {
+    return Positioned.fill(
+      child: DragTarget<OpenedTab>(
+        hitTestBehavior: HitTestBehavior.opaque,
+        onWillAcceptWithDetails: (details) {
+          if (!identical(details.data, _held)) return false;
+          _updateHeldDrag(details.data, details.offset);
+          return true;
+        },
+        onMove: (details) {
+          if (identical(details.data, _held)) {
+            _updateHeldDrag(details.data, details.offset);
+          }
+        },
+        onAcceptWithDetails: (details) {
+          if (identical(details.data, _held)) _completeReorder(details.data);
+        },
+        builder: (_, _, _) => const SizedBox.expand(),
+      ),
     );
   }
 
@@ -664,6 +798,7 @@ class _ReadingTabStripState extends State<ReadingTabStrip> {
                       _cancelSpring();
                       _stopAutoScroll();
                       if (mounted) {
+                        _release();
                         _insertIndex.value = null;
                         _inStrip.value = null;
                       }

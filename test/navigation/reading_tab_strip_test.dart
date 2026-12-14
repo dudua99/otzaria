@@ -119,6 +119,17 @@ void main() {
     );
   }
 
+  /// מחוץ לרצועה המשיכה החוצה (לאזור הקריאה) מתחילה רק אחרי השתהות (#7121).
+  Future<void> holdToTearOut(
+    WidgetTester tester,
+    TestGesture gesture,
+    Offset target,
+  ) async {
+    if (tester.getRect(find.byType(ReadingTabStrip)).contains(target)) return;
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump();
+  }
+
   /// גוררת מכרטיסיה [from] אל [target] ומשחררת.
   Future<void> dragFrom(WidgetTester tester, String from, Offset target) async {
     final gesture = await tester.startGesture(
@@ -128,6 +139,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 20));
     await gesture.moveTo(target);
     await tester.pump();
+    await holdToTearOut(tester, gesture, target);
     await gesture.up();
     await tester.pumpAndSettle();
   }
@@ -943,8 +955,11 @@ void main() {
         await gesture.moveBy(const Offset(30, 0));
         await tester.pump();
         final pane = tester.getRect(find.byKey(paneKey));
-        await gesture.moveTo(Offset(pane.right - 20, pane.center.dy));
+        // רחוק מהרצועה יותר מסף המשיכה החוצה (#7121).
+        final target = Offset(pane.right - 60, pane.center.dy);
+        await gesture.moveTo(target);
         await tester.pump();
+        await holdToTearOut(tester, gesture, target);
         await gesture.up();
         await tester.pumpAndSettle();
         expect(log.dragStarts, 1);
