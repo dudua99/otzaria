@@ -119,6 +119,48 @@ void main() {
     expect([for (final i in items) data.estimate(i, 400, metrics)], before);
   });
 
+  test(
+    'תוכן שחוזר אחרי שחרור בטאב רקע אינו מדווח כשינוי בהערכות (issue #2835)',
+    () async {
+      final identity = Object();
+      final content = [for (var i = 0; i < 3000; i++) 'א' * (1 + i % 7 * 90)];
+      final data = ReadingExtentEstimates(
+        _segments(content, identity: identity, version: 1),
+      );
+      addTearDown(data.dispose);
+      await data.refresh();
+
+      // טאב רקע משחרר את מה שמחוץ לחלון הקריאה.
+      bool kept(int i) => (i - 1500).abs() <= 50;
+      data.update(
+        _segments(
+          [for (var i = 0; i < 3000; i++) kept(i) ? content[i] : ''],
+          identity: identity,
+          version: 2,
+          flags: [for (var i = 0; i < 3000; i++) kept(i)],
+        ),
+      );
+      await data.refresh();
+
+      // בחזרה לטאב התוכן נטען שוב כדלתאות, בלי שום שינוי בשורות.
+      data.update(
+        _segments(
+          content,
+          identity: identity,
+          version: 3,
+          changes: ContentLineChanges(
+            fromVersion: 2,
+            ranges: [(first: 0, last: 1449), (first: 1551, last: 2999)],
+          ),
+        ),
+      );
+      final changed = await data.refresh();
+      // דיווח היה מחליף בהערכה את המדידה של פריטים שנמדדו ואינם בנויים.
+      expect(changed.full, isFalse);
+      expect(changed.ranges, isEmpty);
+    },
+  );
+
   test('מסיר רק סימנים משולבים ומשאיר פיסוק עברי', () {
     expect(visibleReadingCharCount('אַ֑ב־ג׀ד׃ה׆ו'), 'אב־ג׀ד׃ה׆ו'.length);
     expect(visibleReadingCharCount('e\u0301'), 1);
