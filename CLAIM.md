@@ -97,3 +97,4 @@ test/empty_library/pr2066_review_repro_test.dart | kept
 test/library/view/book_preview_search_parameters_test.dart | batch ta9-11
 test/library/view/book_preview_talmud_bavli_format_test.dart | kept
 test/library/view/book_preview_warming_test.dart | kept
+test/empty_library/library_space_estimate_test.dart | batch ta9-12
