@@ -1,1 +1,1 @@
-claim fix-7288s14b 2026-12-14T20:16:55Z worker 99-U4
+done: prbody/7288s14b-fix 6b5454dc44e2615eb215fffb65053a4f20d640b6
