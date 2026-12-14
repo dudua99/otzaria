@@ -1,0 +1,89 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/material.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:positioned_sliver_list/positioned_sliver_list.dart'
+    show SuperListView;
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/library/bloc/library_bloc.dart';
+import 'package:otzaria/library/bloc/library_event.dart';
+import 'package:otzaria/library/bloc/library_state.dart';
+import 'package:otzaria/library/models/library.dart';
+import 'package:otzaria/search/view/search_scope_menu.dart';
+
+class _MockLibraryBloc extends MockBloc<LibraryEvent, LibraryState>
+    implements LibraryBloc {}
+
+void main() {
+  testWidgets('probe', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final libraryBloc = _MockLibraryBloc();
+    whenListen(
+      libraryBloc,
+      const Stream<LibraryState>.empty(),
+      initialState: LibraryState(library: Library(categories: [])),
+    );
+    addTearDown(libraryBloc.close);
+    await tester.pumpWidget(
+      BlocProvider<LibraryBloc>.value(
+        value: libraryBloc,
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => Dialog(
+                    child: SizedBox(
+                      width: 900,
+                      height: 700,
+                      child: Column(
+                        children: [
+                          SearchScopeMenuButton(
+                            selected: const {'/'},
+                            onChanged: (_) {},
+                          ),
+                          const Spacer(),
+                          const TextField(key: ValueKey('main')),
+                          const Text('elsewhere'),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    final panel = find.byType(SuperListView);
+    await tester.tap(find.byType(TextField).first);
+    await tester.pumpAndSettle();
+    print('after tap field: ${panel.evaluate().length}');
+    await tester.tap(find.byType(TextField).first);
+    await tester.pumpAndSettle();
+    print('after 2nd tap field: ${panel.evaluate().length}');
+    await tester.tap(find.byIcon(FluentIcons.chevron_down_16_regular), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    print('after tap chevron: ${panel.evaluate().length}');
+    await tester.tap(find.byKey(const ValueKey('main')), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    print('after tap other field in dialog: ${panel.evaluate().length}');
+    await tester.tap(find.byType(TextField).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('elsewhere'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    print('after reopen + tap text elsewhere in dialog: ${panel.evaluate().length}');
+    await tester.tap(find.byType(TextField).first);
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(1100, 800));
+    await tester.pumpAndSettle();
+    print('after tap outside dialog area right-bottom: ${panel.evaluate().length} dialog=${find.byType(Dialog).evaluate().length}');
+  });
+}
