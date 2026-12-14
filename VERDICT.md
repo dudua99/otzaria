@@ -1,0 +1,6 @@
+NOT READY
+ALREADY FIXED: 3a57c650e PR #2558 (16.10, palmoni5) — ברירת מחדל קבועה ל"שמור על סדר המילים המקורי" קיימת: תפריט "⋯" בחלון החיפוש ← "קביעת ברירת מחדל לחיפוש רגיל/מתקדם" ← תיבת "שמור על סדר המילים המקורי" (מפתח key-search-default-any-order, נשמר בין הפעלות). קיים גם בגרסאות 0.9.98.2+807 ו-0.9.98.3+809.
+סיבה בקוד: SearchingTab.newSearch (lib/tabs/models/searching_tab.dart:216) פותח כל חיפוש חדש עם SearchDefaults.initialAnyOrderForNewSearch() = מצב הסשן ?? loadAnyOrderDefault() (lib/search/search_defaults.dart:383-402). הסימון בשבב עצמו נזכר רק לסשן (search_dialog.dart:1117 rememberSessionAnyOrder) — בכוונה, לפי הערת palmoni5 ב-8e219ca7be (7.7): "נשמרים לסשן הנוכחי; בהפעלה הבאה חוזרים לברירת המחדל". שמירה קבועה עוברת דרך תפריט ברירות המחדל, כמו כל אפשרויות החיפוש (וגם "קבע מצב זה כברירת מחדל" + "כולל האפשרויות הנוכחיות", #5185 45c468b5a).
+אין צורך בשינוי קוד ואין הגדרה חדשה. שינוי כך שהשבב עצמו יישמר לצמיתות = החלטת עיצוב הפוכה להחלטת palmoni5 — לא לבצע בלי החלטת מתחזק.
+אימות על upstream/dev aa2dcb38d (Flutter 3.50.1): test/tabs/models/searching_tab_new_search_test.dart + test/search/search_defaults_scope_test.dart — 17/17 עברו; search_dialog_test.dart "תפריט ברירות המחדל שומר את הטווח ואת הסדר ומחזיר אותם" — 1/1 עבר (לא דולג; התיבה שומרת key-search-default-any-order=true ומחילה על החלון הפתוח).
+תשובה מוצעת למדווח ב-BODY.md. אין ענף קוד, אין PR.
