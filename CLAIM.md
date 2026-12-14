@@ -1,3 +1,2 @@
-claim fix-7101m
-2026-12-14T07:41:14Z UTC
-worker 99-U3: measurements + shots for #7101 default width, COMMENT.md only
+done: prbody/7101m-fix 54b0cc0db6cb682b9945382c5acf197c3a73f48d
+2026-12-14T07:54:18Z UTC
