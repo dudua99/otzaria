@@ -1,3 +1,4 @@
 claim fix-7279r
-2026-12-14T18:09:56Z UTC
-worker 99-U1: 7279r (notes/7279r.md)
+worker 99-U1
+done: prbody/7279r-fix 6d4a3d0da25c8295d0d4734960922b8dd4bf0f59 (NOT READY — MAINTAINER DECISION)
+2026-12-14T18:24:20Z UTC
