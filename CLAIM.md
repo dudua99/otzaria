@@ -1,1 +1,1 @@
-claimed 2026-12-15T13:10:04Z by worker 99-U8: independent QA of ta13-2 per notes/testaudit.md section 4 -> prbody/ta13-2-qa
+done: prbody/ta13-2-qa 4ba4d9f34343c04e268af795bffb7cd2f6fb8e6f 2026-12-15T13:13:36Z
