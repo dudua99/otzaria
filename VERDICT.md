@@ -1,0 +1,9 @@
+NOT READY
+NEEDS REPORT: בדוח a8b76aa6 לבדוק: (1) ב-errors.txt/records.txt — האם יש רשומה "[AppPaths] תיקיית המסדים אינה כתיבה" ב-13/12 ומה "נפילה אל"; (2) ב-diagnostics.json — נתיב תיקיית המסדים בפועל (databasesPath / keyDatabasesPath) מול <dataRoot>/databases, והאם plugins_host.db שנפתח הוא זה שליד הספרייה או עותק ב-E:\תיקיית אוצריא\otzaria_data\databases; (3) האם יש SqliteException על plugins_host.db או PluginSystemError/"שגיאה בטעינת התוספים" באותה הפעלה; (4) גודל/קיום של plugins_host.db בשתי התיקיות אם נאספו.
+למה לא תיקון עכשיו (כלל NO GUESSING): הסימפטום תלוי סביבה (כרטיס זיכרון עם 51 שגיאות SqliteException(8714) disk I/O), והסיבה בקוד אינה נקבעת מהטקסט.
+מה כן ידוע מהקוד (upstream/dev 1b20b6096):
+- כשל בפתיחת/קריאת מסד התוספים אינו מציג רשימה ריקה: _onLoadPlugins (lib/plugins/bloc/plugin_system_bloc.dart:216) פולט PluginSystemError + UiSnack. לכן plugins: [] בדוח מעיד שנקרא מסד תקין וריק.
+- המועמד היחיד שמצאתי: AppPaths._writableDatabasesDirectory (lib/core/app_paths.dart:999, נוסף ב-a2b61009f, 17.9). כשבדיקת הכתיבה (directory_writability.dart, יצירת קובץ probe) נכשלת רגעית — על כרטיס עם שגיאות I/O זה סביר — הוא עובר ל-<dataRoot>/databases ומעתיק את המסדים; אם ההעתקה של plugins_host.db נכשלת (debugPrint בלבד), PluginSystemDatabase פותח שם מסד חדש וריק → אין תוספים. בהפעלה הבאה, כשהכרטיס תקין והנתיב המועדף כתיב, חוזרים למסד המקורי → "הוצאה והחזרה תיקנו" (תואם לדברי Y-PLONI 14.12).
+- אם זה המקרה, יש גם מלכודת המשך: העותק הריק נשאר, ובנפילה הבאה `if (exists) continue` לא יעתיק שוב — ושוב יוצגו 0 תוספים; וכשאין keyDatabasesPath שמור, getDatabasesPath מעדיף מעתה את <dataRoot>/databases (דביק).
+- תיקון אפשרי אחרי אימות: בנפילה, אם מסד אישי קיים במקור ולא הועתק — לא לפתוח במקומו מסד ריק (להשאיר את הנתיב המועדף/להודיע שהאחסון אינו זמין) במקום ליצור מסד חדש; ולא לדלג על עותק שנוצר ריק.
+לא נוצר ענף ולא נדחף קוד. #4508 (אותו תסמין, נסגר 2.12 בלי תיקון מאומת) — כנראה אותה סיבה.
