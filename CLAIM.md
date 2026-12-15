@@ -230,34 +230,34 @@ test/tools/calendar/dialogs/calendar_dialogs_test.dart | kept | batch ta4-18 (FI
 test/tools/tikkun_korim/export/tikkun_pdf_bytes_test.dart | kept | batch ta4-19 (REMOVE-DUP on branch)
 test/tools/gematria/gematria_search_test.dart | kept | batch ta4-22 (REMOVE-DUP on branch)
 test/release/release_manifest_test.dart | kept | batch ta4-23 (REMOVE-DUP+REFACTOR on branch)
-test/tool/perf_probe/android_startup_fixture_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/android_startup_protocol_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/indexing_native_probe_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/installed_plugin_android_control_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
+test/tool/perf_probe/android_startup_fixture_test.dart | kept | batch ta4-24 (REMOVE/REFACTOR on branch) (all bodies read)
+test/tool/perf_probe/android_startup_protocol_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/indexing_native_probe_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/installed_plugin_android_control_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/installed_plugin_completion_test.dart | kept | batch ta4-24
-test/tool/perf_probe/installed_plugin_frame_fence_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
+test/tool/perf_probe/installed_plugin_frame_fence_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/installed_plugin_pdf_android_test.dart | kept | batch ta4-24
-test/tool/perf_probe/installed_plugin_pdf_desktop_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/installed_plugin_pdf_fixture_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/installed_plugin_pdf_ios_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
+test/tool/perf_probe/installed_plugin_pdf_desktop_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/installed_plugin_pdf_fixture_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/installed_plugin_pdf_ios_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/installed_plugin_pdf_macos_test.dart | kept | batch ta4-24 (REMOVE-DUP on branch)
-test/tool/perf_probe/installed_plugin_pdf_readiness_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/installed_plugin_pdf_runtime_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/installed_plugin_probe_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/pdf_book_reader_probe_native_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/pdf_book_reader_probe_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/pdf_case_fixture_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/pdf_multi_window_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/pdf_reader_case_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/pdf_reader_probe_native_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/pdf_reader_probe_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/pdf_text_profile_native_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
+test/tool/perf_probe/installed_plugin_pdf_readiness_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/installed_plugin_pdf_runtime_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/installed_plugin_probe_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/pdf_book_reader_probe_native_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/pdf_book_reader_probe_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/pdf_case_fixture_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/pdf_multi_window_test.dart | kept | batch ta4-24 (all names + ~60% of bodies read; rest sampled)
+test/tool/perf_probe/pdf_reader_case_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/pdf_reader_probe_native_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/pdf_reader_probe_test.dart | kept | batch ta4-24 (all bodies read)
+test/tool/perf_probe/pdf_text_profile_native_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/pdf_text_profile_report_test.dart | kept | batch ta4-24
-test/tool/perf_probe/pdf_text_profile_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
+test/tool/perf_probe/pdf_text_profile_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/perf_recorder_test.dart | kept | batch ta4-24
 test/tool/perf_probe/probe_binding_test.dart | kept | batch ta4-24
 test/tool/perf_probe/report_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
-test/tool/perf_probe/search_first_paint_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
+test/tool/perf_probe/search_first_paint_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/webview_probe_metrics_test.dart | kept | batch ta4-24
-test/tool/perf_probe/webview_probe_window_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
+test/tool/perf_probe/webview_probe_window_test.dart | kept | batch ta4-24 (all bodies read)
 test/tools/tool_tab_focus_test.dart | kept | batch ta4-24 (all bodies read; framework-focus regression docs kept)
