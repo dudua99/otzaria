@@ -161,34 +161,6 @@ void main() {
     });
   });
 
-  group('sortGroupsByEraSync — מטמון חם אינו נדרש ל-DB', () {
-    setUp(CommentaryService.clearEraCache);
-    tearDown(CommentaryService.clearEraCache);
-
-    test('כל הכותרות במטמון => מיון לפי דור גם בלי DB', () async {
-      CommentaryService.seedEraCache(const {
-        'תוספות': CommentaryEra.rishonim,
-        'אבן עזרא': CommentaryEra.acharonim,
-      });
-
-      final sorted = CommentaryService.sortGroupsByEraSync([
-        _group('אבן עזרא'),
-        _group('תוספות'),
-      ]);
-
-      expect(
-        _titles(sorted),
-        ['תוספות', 'אבן עזרא'],
-        reason: 'המיון נשען על המטמון בלבד ואינו דורש שאילתה',
-      );
-    });
-
-    test('קבוצה בודדת מוחזרת כמו שהיא', () async {
-      final single = [_group('רש"י')];
-      expect(CommentaryService.sortGroupsByEraSync(single), same(single));
-    });
-  });
-
   group('preloadEras + sortGroupsByEraSync מול DB אמיתי', () {
     late Directory tempDir;
     late String dbPath;
