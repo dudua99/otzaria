@@ -22,3 +22,20 @@ test/semantic_search/onnx_runtime_locator_test.dart | kept
 test/semantic_search/semantic_models_test.dart | kept
 note: agent-assisted scan covered all four folders for NOOP/DUP/WEAK candidates (find_ref, indexing, search_feedback, semantic_search); unverified low-confidence candidates NOT acted on (need mutation proof): find_ref_repository_test.dart :1689/:4396/:4711/:2181 (DUP), find_ref_personal_ranking_test.dart:1000/:970 (DUP), find_ref_personal_books_test.dart:222 (DUP of :231), find_ref_dialog_view_test.dart:1978 (WEAK, mutation tried — no proof), semantic_results_screen_test.dart:1597 (WEAK), onnx_semantic_engine_adapter_test.dart:493 (cancel half), search_feedback_service_test.dart:397. Files not otherwise listed are NOT yet audited in full.
 note: pre-existing failure on dev (root): semantic_models_test 'מחיקה שנכשלה באמצע משאירה את סימן הבעלות'. Setup: apt libgtk-3-dev needed for native build.
+
+RUN 2026-12-15T07:31Z (S8 ta13, ledger update)
+Setup done (Flutter 3.50.1). Remaining ~127 files were read by 5 read-only sub-agents (not by me line-by-line); their results are RECORDED BELOW AS CANDIDATES, none verified by mutation, so no branch pushed this run. Files with no candidate are marked `agent-read` (NOT `kept` — re-read by a worker before counting as audited).
+agent-read, no candidate: all other test files under find_ref/ semantic_search/ search_feedback/ indexing/ not listed above or in the claim/ta6 ledger, except the candidate files below.
+CANDIDATES (unproven, need mutation proof; line numbers from agent reports, re-check):
+- find_ref/find_ref_commentators_test.dart:152 DUP of :479; :118 low DUP
+- find_ref/find_ref_conjunction_match_test.dart:64 DUP of :123
+- find_ref/find_ref_acronym_match_test.dart:516 WEAK (nezirut==-1||>0): exact list is [רמב"ם על משנה נזיר, משנה תורה, הלכות נזירות]; my tried mutations (drop fuzzy/secondary/variant hits in findRefs) did not distinguish — need a better mutation
+- find_ref/find_ref_book_name_match_test.dart:378 WEAK (if deep!=-1): exact list [מגילה, תוספתא מגילה, מגלה עמוקות על התורה]; same, no mutation proof yet; :98 name over-promises ("and reverse")
+- find_ref/alt_toc_flat_index_test.dart:230 WEAK tautology; attached_find_ref_worker_batch_test.dart:325 missing await; find_ref_attached_library_test.dart:405 partial DUP
+- find_ref/reference_books_cache_race_test.dart:351 NOOP, :311 WEAK(name vs assert), :287 / :194 DUP
+- find_ref/pdf_outline_prewarm_test.dart:61 NOOP; quoted_words_of_oracle_test.dart:97 DUP
+- find_ref/find_ref_preference_store_test.dart:492 NOOP+DUP (setUp sets enabled true); find_ref_dialog_view_test.dart:1978 WEAK; find_ref_dibbur_test.dart:188 WEAK, :128 DUP; find_ref_personal_ranking_test.dart:1000/:1118 DUP; find_ref_personal_books_test.dart:358 WEAK
+- indexing: indexing_lifecycle_test.dart:27 DUP; indexing_resource_policy_test.dart:67 DUP; pdf_text_timeout_test.dart:286/:337/:310 DUP; pdf_extraction_prefetcher_test.dart:165/:130 DUP; library_batch_indexing_test.dart:630; pdf_indexing_document_test.dart:507 DUP
+- semantic_search: semantic_compact_pardes_test.dart:192 DUP of settings/panels/semantic_catalog_panel_test.dart:108; semantic_model_catalog_test.dart:722 WEAK; semantic_results_restart_races_test.dart:235 DUP; semantic_search_repository_test.dart:1667 DUP of semantic_search_bloc_test.dart:50; semantic_search_repository_lifecycle_test.dart:63 DUP; semantic_search_session_test.dart:52/:37 DUP; semantic_results_screen_test.dart:1597/:1586 WEAK; smart_result_highlight_test.dart:52/:67 low DUP
+- search_feedback: search_feedback_concurrency_test.dart:75 WEAK; search_feedback_service_test.dart:576 WEAK, :397 partial DUP
+NEXT RUN: take candidates strongest-first, prove with mutation in a scratch worktree, then batch per folder.
