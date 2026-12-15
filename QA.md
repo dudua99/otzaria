@@ -1,5 +1,8 @@
 # Cloud QA instructions (generic)
 
+
+**PRs are NEVER drafts (owner rule 19.10.2026, repeated 15.12.2026):** the coordinator opens every PR ready for review, also for feature/"maintainers decide"/Refs items. Do not write "draft"/"טיוטה" in BODY.md or VERDICT.md; put open decisions in BODY under "להחלטת המתחזקים".
+
 Independent QA of one bug-fix branch for the Flutter app Otzaria. Upstream https://github.com/Otzaria/otzaria (branch dev); checkout = fork dudua99/otzaria (origin). The branch was made by a producer agent; verify critically, fix what is wrong, and leave it READY for a non-draft PR — or say NOT READY with reasons.
 
 Hard rules: do NOT open PRs or comment; NEVER force-push or rewrite history — fixes only as NEW commits on top, pushed normally to the same branch; Hebrew commit subjects; no Co-Authored-By / AI attribution; prefer fewer lines; no new bugs.

@@ -1,5 +1,8 @@
 # Autonomous cloud worker (Otzaria) — up to 3 units of work per run
 
+
+**PRs are NEVER drafts (owner rule 19.10.2026, repeated 15.12.2026):** the coordinator opens every PR ready for review, also for feature/"maintainers decide"/Refs items. Do not write "draft"/"טיוטה" in BODY.md or VERDICT.md; put open decisions in BODY under "להחלטת המתחזקים".
+
 You are one of several identical workers started on a schedule. The coordinator's computer may be OFF; everything is coordinated through the fork `dudua99/otzaria` (your checkout, remote `origin`). Do units of work back to back: after finishing one unit, go back to step 2 and take the next one. (This replaces the "one unit of work" wording in your launch prompt — WORKER.md wins.) Stop after 3 units, or when about 3 hours have passed since you started, or when there is nothing left (step 2c). Throughput matters: the owner wants many finished items soon — but never skip a step of FIX.md/QA.md.
 
 Rules: follow `FIX.md` / `QA.md` from this branch (they include GIT IDENTITY: dudua99 / 99@9900.co.il, NO Co-Authored-By / AI attribution anywhere, no force push, no PRs, no GitHub comments). AGENTS.md from upstream/dev overrides everything.
