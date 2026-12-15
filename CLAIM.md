@@ -1,3 +1,1 @@
-claim fix-7049fdq
-2026-12-15T07:32:54Z UTC
-worker 99-U9: independent QA of 7049fd per QA.md + notes/7049fdq.md
+done: prbody/7049fdq-qa 86670dc9a1035f41e7a36a6e2514cd9c8aece48d
