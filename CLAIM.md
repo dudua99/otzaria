@@ -1,1 +1,1 @@
-2026-12-15T20:39:36Z worker 00-D: recheck/fix 3386s14b (issue #3386 two-row tabs) per SWEEP rules; result prbody/3386s14b-fix
+done: prbody/3386s14b-fix 11988a642429c5e2a436718c2cc777bb4391152f (2026-12-15T20:39:59Z, NOT READY maintainer decision)
