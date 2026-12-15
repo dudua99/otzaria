@@ -2,7 +2,12 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
-7033p feature (14.12 PRIORITY — our PR #7041: Nathaniel: "+" and name ONE piece, drop the gray line, long-name behavior; pill with permanent tonal surface, full name in tooltip when truncated; shots; notes/7033p.md; result prbody/7033p-fix)
+6967b bug (15.12 PRIORITY — rework after Y-PLONI closed #7309: daf-heading range from the authoritative TOC, one resolver for click/hover/touch in both readers; notes/6967b.md; result prbody/6967b-fix)
+6232c feature (15.12 PRIORITY — Y-PLONI asked us to implement #6232 better after closing #6406: base book before its commentaries folder via book_base_text, all 5 review findings as tests; notes/6232c.md; result prbody/6232c-fix)
+7279d feature-default (15.12 PRIORITY — DRAFT: keyboard scroll/scrollbar drag keep the forward path like the wheel; notes/7279d.md; result prbody/7279d-fix)
+6351d bug (15.12 PRIORITY — DRAFT: clear message instead of silent no-match for a multi-word alternative; notes/6351d.md; result prbody/6351d-fix)
+7022d bug (15.12 PRIORITY — DRAFT: report sending continues in the background, dialog not locked; notes/7022d.md; result prbody/7022d-fix)
+DONE(#7041 merged by Y-PLONI 15.12 00:01Z) 7033p feature (14.12 PRIORITY — our PR #7041: Nathaniel: "+" and name ONE piece, drop the gray line, long-name behavior; pill with permanent tonal surface, full name in tooltip when truncated; shots; notes/7033p.md; result prbody/7033p-fix)
 7037s14bq bug (14.12 PRIORITY — independent QA of READY 7037s14b (issue #7037); notes/7037s14bq.md; result prbody/7037s14bq-qa)
 7145gq bug (14.12 PRIORITY — independent QA of READY 7145g (issue #7145); notes/7145gq.md; result prbody/7145gq-qa)
 7121tq bug (14.12 PRIORITY — independent QA of READY 7121t (issue #7121) + real-app shots; notes/7121tq.md; result prbody/7121tq-qa)
@@ -12,7 +17,7 @@ icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our f
 7246fdq bug (14.12 PRIORITY — independent QA of READY 7246fd (issue #7246) + real-app shots; notes/7246fdq.md; result prbody/7246fdq-qa)
 7282dq bug (14.12 PRIORITY — independent QA of READY 7282d (issue #7282); notes/7282dq.md; result prbody/7282dq-qa)
 7251dq bug (14.12 PRIORITY — independent QA of READY 7251d (issue #7251); notes/7251dq.md; result prbody/7251dq-qa)
-WAIT(7033p first — QA after round 3) 7033nq bug (14.12 PRIORITY — independent QA of READY 7033n (issue #7033); notes/7033nq.md; result prbody/7033nq-qa)
+DONE(#7041 merged by Y-PLONI 15.12 00:01Z) WAIT(7033p first — QA after round 3) 7033nq bug (14.12 PRIORITY — independent QA of READY 7033n (issue #7033); notes/7033nq.md; result prbody/7033nq-qa)
 7094fdq bug (14.12 PRIORITY — independent QA of READY 7094fd (issue #7094); notes/7094fdq.md; result prbody/7094fdq-qa)
 7049fdq bug (14.12 PRIORITY — independent QA of READY 7049fd (issue #7049); notes/7049fdq.md; result prbody/7049fdq-qa)
 7265fdq bug (14.12 PRIORITY — independent QA of READY 7265fd (issue #7265) + real-app shots; notes/7265fdq.md; result prbody/7265fdq-qa)
