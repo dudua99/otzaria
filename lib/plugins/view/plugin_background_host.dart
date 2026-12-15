@@ -17,6 +17,7 @@ import 'package:otzaria/plugins/plugin_constants.dart';
 import 'package:otzaria/plugins/services/plugin_asset_scheme.dart';
 import 'package:otzaria/plugins/services/plugin_download_handler.dart';
 import 'package:otzaria/plugins/services/plugin_webview_permission_gate.dart';
+import 'package:otzaria/plugins/view/plugin_runtime_permission_prompt.dart';
 import 'package:otzaria/plugins/services/plugin_headless_shell.dart';
 import 'package:otzaria/plugins/services/plugin_lazy_activation_service.dart';
 import 'package:otzaria/plugins/services/plugin_runtime_dispatcher.dart';
@@ -486,6 +487,8 @@ class _BackgroundPluginRunnerState extends State<_BackgroundPluginRunner>
             plugin: widget.plugin,
             request: request,
             registry: pluginRegistryRepository,
+            askUser: (plugin, permission) =>
+                askPluginRuntimePermission(dialogContext, plugin, permission),
           ),
       onWebViewCreated: (controller) {
         if (!attachPluginController(controller, _entrypointUri)) {
