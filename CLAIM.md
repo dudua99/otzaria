@@ -1,2 +1,1 @@
-claim 5498s14b
-2026-12-15T21:54:27Z UTC: fix-5498s14b (SWEEP recheck of freeze issue #5498)
+done: prbody/5498s14b-fix 65033b17c86c3d8a02843bbbe98440713222dfd8
