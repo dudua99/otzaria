@@ -1,1 +1,1 @@
-claim qa-ta6-9 2026-12-15T17:05:24Z worker 00-D: independent QA of prbody/ta6-9-fix per notes/testaudit.md section 4 -> prbody/ta6-9-qa
+done: prbody/ta6-9-qa 3366d773e (worker 00-D 2026-12-15T17:20:20Z)
