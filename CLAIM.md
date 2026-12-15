@@ -49,4 +49,33 @@ test/core/windowing/payload_roundtrip_test.dart | batch ta11-2 (חיזוק 4)
 test/core/windowing/mac_edit_menu_test.dart | batch ta11-2 (הסרת כפילות 2)
 test/core/windowing/mac_edit_menu_shortcuts_test.dart | kept | parallel of removed test
 test/core/windowing/mac_edit_menu_english_labels_test.dart | kept | parallel of removed test
-test/core/windowing/multiview/in_process_tab_drop_test.dart | open candidate | dups 862b/892/1003 (see notes) — pending mutation
+test/core/windowing/multiview/in_process_tab_drop_test.dart | batch ta11-3 (הסרת כפילות 3; prbody/ta11-3-fix, test/audit-core-multiview-ta11-3)
+test/core/info/app_info_cli_test.dart | batch ta11-5 (הסרת כפילות 2; prbody/ta11-5-fix, test/audit-core-info-ta11-5)
+test/core/info/app_info_report_test.dart | kept | parallel of removed tests
+test/core/diagnostics/process_tree_sampler_test.dart | batch ta11-6 (איחוד 2; prbody/ta11-6-fix, test/audit-core-diagnostics-ta11-6)
+test/core/diagnostics/process_tree_coverage_test.dart | batch ta11-6 (הסרת כפילות 2)
+test/core/sentry_event_filter_test.dart | kept
+test/core/sentry_startup_order_test.dart | kept | source-scan meta (protected)
+test/core/main_error_logging_test.dart | kept
+test/core/otzaria_capabilities_test.dart | kept
+test/core/cli_command_test.dart | kept | enforcement vs windows/runner/main.cpp (protected)
+test/core/test_profile_isolation_test.dart | kept | #1790
+test/core/installer_offline_mode_test.dart | kept | #6996
+test/core/single_instance_lock_test.dart | kept
+test/core/netfree_ca_assets_test.dart | kept | asset enforcement
+test/core/netfree_certificates_load_test.dart | kept
+test/core/job_object_status_test.dart | kept
+test/core/personal_data_missing_warning_test.dart | kept | #2610
+test/core/data_root_writability_warning_test.dart | kept
+test/core/sequential_dialog_queue_test.dart | kept
+test/core/auto_backup_startup_order_test.dart | kept | source-scan meta (protected)
+test/core/plugin_safe_mode_startup_order_test.dart | kept | source-scan meta (protected)
+test/core/webview_prewarm_startup_order_test.dart | kept | source-scan meta (protected)
+test/core/splash_screen_test.dart | kept
+test/core/app_runtime_reset_test.dart | kept
+test/core/attached_libraries_uri_test.dart | kept
+test/core/windowing/window_title_sync_test.dart | kept
+test/core/windowing/dock_progress_test.dart | kept
+test/core/windowing/new_window_placement_test.dart | kept | opener tests exercise wiring, not the same function
+test/core/windowing/runner_window_channel_test.dart | kept
+test/core/windowing/window_caption_hit_test_test.dart | kept | dismissible vs non-dismissible variants differ
