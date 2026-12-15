@@ -1,1 +1,1 @@
-2026-12-15T20:50:08Z worker 00-B: 2390s14b recheck per SWEEP 13.12, output prbody/2390s14b-fix
+2026-12-15T20:50:39Z done: prbody/2390s14b-fix d998951794a96d02215ad5eb562b87bdc9122d0f
