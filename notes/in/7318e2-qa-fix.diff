@@ -1,0 +1,94 @@
+diff --git a/rust/src/semantic_keys.rs b/rust/src/semantic_keys.rs
+index 9d4a7c0..61384a9 100644
+--- a/rust/src/semantic_keys.rs
++++ b/rust/src/semantic_keys.rs
+@@ -503,10 +503,10 @@ pub(crate) fn keyed_alone_short_at(
+     section: impl Fn(DocAddress) -> Option<u64>,
+     keyed: impl Fn(DocAddress) -> bool,
+     config: &ChunkerConfig,
+-) -> Result<Vec<bool>> {
++) -> Result<Vec<Option<bool>>> {
+     let reach = config.context_window_lines;
+-    // Per position: the window of its section around it, or `None` when it is not alone.
+-    let windows: Vec<Option<(usize, Vec<u64>)>> = positions
++    // QA FIX: Err(Some(false)) = surely not alone; Err(None) = unknown (unreadable).
++    let windows: Vec<std::result::Result<(usize, Vec<u64>), Option<bool>>> = positions
+         .iter()
+         .map(|&at| {
+             let start = at.saturating_sub(reach);
+@@ -515,20 +515,22 @@ pub(crate) fn keyed_alone_short_at(
+                 .iter()
+                 .map(|&address| section(address))
+                 .collect();
+-            let sections = sections?;
++            let Some(sections) = sections else {
++                return Err(None);
++            };
+             let own = sections[at - start];
+             let same = |near: &usize| sections[*near - start] == own;
+             let before = (start..at).rev().take_while(same);
+             let after = (at + 1..=end).take_while(same);
+             if before.chain(after).any(|near| keyed(book[near])) {
+-                return None;
++                return Err(Some(false));
+             }
+-            Some((start, sections))
++            Ok((start, sections))
+         })
+         .collect();
+     let mut wanted: Vec<usize> = Vec::new();
+     for (&at, window) in positions.iter().zip(&windows) {
+-        if let Some((start, sections)) = window {
++        if let Ok((start, sections)) = window {
+             let own = sections[at - start];
+             wanted.extend(
+                 (*start..*start + sections.len()).filter(|&near| sections[near - start] == own),
+@@ -559,8 +561,9 @@ pub(crate) fn keyed_alone_short_at(
+         .iter()
+         .zip(&windows)
+         .map(|(&at, window)| {
+-            let Some((start, sections)) = window else {
+-                return false;
++            let (start, sections) = match window {
++                Ok(window) => window,
++                Err(answer) => return *answer,
+             };
+             let own = sections[at - start];
+             let mut lines = Vec::with_capacity(sections.len());
+@@ -568,7 +571,7 @@ pub(crate) fn keyed_alone_short_at(
+                 let text = if line_section == own {
+                     match texts.get(&(start + offset)) {
+                         Some(text) => text.as_str(),
+-                        None => return false,
++                        None => return None,
+                     }
+                 } else {
+                     ""
+@@ -578,7 +581,7 @@ pub(crate) fn keyed_alone_short_at(
+                     section: line_section,
+                 });
+             }
+-            keyed_alone_short(&lines, at - start, config)
++            Some(keyed_alone_short(&lines, at - start, config))
+         })
+         .collect())
+ }
+diff --git a/rust/src/semantic_resolver.rs b/rust/src/semantic_resolver.rs
+index a3f368b..dcf6edb 100644
+--- a/rust/src/semantic_resolver.rs
++++ b/rust/src/semantic_resolver.rs
+@@ -2099,9 +2099,11 @@ impl<'a> LiveResolver<'a> {
+             let mut alone = book.alone.lock().unwrap_or_else(PoisonError::into_inner);
+             for (&position, answer) in positions.iter().zip(&mut answers) {
+                 if answer.is_none() {
+-                    let is_alone = read.next().unwrap_or(false);
+-                    alone.insert(position, is_alone);
+-                    *answer = Some(is_alone);
++                    // QA FIX: an unknown answer (unreadable text) is not kept.
++                    if let Some(is_alone) = read.next().flatten() {
++                        alone.insert(position, is_alone);
++                        *answer = Some(is_alone);
++                    }
+                 }
+             }
+         }
