@@ -1,1 +1,1 @@
-claimed 2026-12-15T12:25:43Z UTC: independent QA of prbody/6232c-fix (issue #6232) + real shots per notes/6232cq.md -> prbody/6232cq-qa
+claimed 2026-12-15T12:25:51Z UTC by worker 99-U7: fix 7279d per notes/7279d.md -> prbody/7279d-fix
