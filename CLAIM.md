@@ -200,3 +200,4 @@ test/core/windowing/multiview/window_event_log_test.dart | kept
 - app_paths_test.dart Windows-only tests use `if (!Platform.isWindows) return;` (reports green on Linux) instead of `skip:`; cosmetic.
 - connectivity_status_service_test 'התשובה אינה מתהפכת בתוך חלון הקאש' vs 'התוצאה נשמרת בתוך חלון הקאש': same mechanism, different assertion (value vs probe count); left.
 - cross_window_tab_drag_test 'סידור אופקי' (L958) vs 'סידור ברצועה האנכית' (L976): harness has no orientation switch so both exercise the same path; left (names promise orientation).
+test/core/portable_host_shortcut_test.dart | kept | all bodies read; state/create/refresh groups distinct
