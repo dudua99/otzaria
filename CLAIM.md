@@ -1,0 +1,143 @@
+# CLAIM ta14 (S9)
+start: 2026-12-15 07:31Z (run 1)
+
+NOTES: Flutter 3.50.1 at /home/user/flutter (install tarball from storage.googleapis.com, apt-get update then libgtk-3-dev; pub get needs ~3 min for git pins). Personal_notes read by 7 read-only reader subagents + me; all test bodies read; only evidence-backed findings applied.
+Pending optional candidates (not applied): app_hang_report_test.dart 'always: same signature throttled' (hang) likely dup of crash_report_flow_test 'תקיעת קוד'; inline_note_editor_test.dart:205 retry-focus weak (mutation: drop _focusRetryTimer); personal_notes_sidebar_visible_lines_test.dart:74 name/input; personal_note_editor_keyboard_fit_test.dart:259 Escape no-save assertion; bloc/personal_notes_storage_sync_test.dart:291 decorative assert; personal_note_editor_test bold/strike -> table; word_export_test דיבור המתחיל -> table.
+
+LEDGER
+test/android_update/android_release_repository_test.dart | kept | read fully in run 1
+test/android_update/android_update_bloc_test.dart | kept | read fully in run 1
+test/android_update/android_update_repository_test.dart | kept | read fully in run 1
+test/android_update/android_update_view_test.dart | kept | read fully in run 1
+test/android_update/support.dart | kept | read fully in run 1
+test/app_report/android_anr_source_test.dart | kept | read fully in run 1
+test/app_report/android_hang_monitor_test.dart | kept | read fully in run 1
+test/app_report/app_hang_report_test.dart | kept | read fully in run 1
+test/app_report/app_hang_signature_test.dart | kept | read fully in run 1
+test/app_report/app_report_collector_test.dart | kept | read fully in run 1
+test/app_report/app_report_image_sources_test.dart | kept | read fully in run 1
+test/app_report/app_report_model_test.dart | kept | read fully in run 1
+test/app_report/app_report_redactor_test.dart | kept | read fully in run 1
+test/app_report/app_report_service_test.dart | changed | batch ta14-2
+test/app_report/app_report_test_fakes.dart | kept | read fully in run 1
+test/app_report/bloc/app_report_bloc_test.dart | kept | read fully in run 1
+test/app_report/breakpad_envelope_test.dart | kept | read fully in run 1
+test/app_report/crash_report_decision_test.dart | kept | read fully in run 1
+test/app_report/crash_report_flow_test.dart | kept | read fully in run 1
+test/app_report/crash_signature_test.dart | kept | read fully in run 1
+test/app_report/flutter_engine_identity_test.dart | kept | read fully in run 1
+test/app_report/hang_report_regression_test.dart | kept | read fully in run 1
+test/app_report/index_report_snapshot_test.dart | kept | read fully in run 1
+test/app_report/input_focus_diagnostics_test.dart | kept | read fully in run 1
+test/app_report/minidump_fixture.dart | kept | read fully in run 1
+test/app_report/minidump_signature_test.dart | kept | read fully in run 1
+test/app_report/native_crash_in_page_block_test.dart | kept | read fully in run 1
+test/app_report/page_shape_sync_diagnostics_test.dart | kept | read fully in run 1
+test/app_report/recent_book_opens_test.dart | kept | read fully in run 1
+test/app_report/search_results_report_integration_test.dart | kept | read fully in run 1
+test/app_report/session_context_anr_regression_test.dart | kept | read fully in run 1
+test/app_report/session_context_snapshot_test.dart | kept | read fully in run 1
+test/app_report/system_exit_evidence_test.dart | kept | read fully in run 1
+test/app_report/unclean_exit_detector_test.dart | kept | read fully in run 1
+test/app_report/view/app_report_dialog_scroll_test.dart | kept | read fully in run 1
+test/app_report/view/app_report_dialog_shortcut_test.dart | kept | read fully in run 1
+test/app_report/view/app_report_dialog_test.dart | kept | read fully in run 1
+test/app_report/view/app_report_edit_fields_test.dart | kept | read fully in run 1
+test/app_report/view/app_report_image_viewer_test.dart | changed | batch ta14-2
+test/app_report/view/app_report_images_section_test.dart | changed | batch ta14-2
+test/app_report/view/crash_prompt_dialog_test.dart | changed | batch ta14-2
+test/personal_notes/bloc/personal_notes_creation_state_test.dart | kept | read fully in run 1
+test/personal_notes/bloc/personal_notes_database_sync_test.dart | kept | read fully in run 1
+test/personal_notes/bloc/personal_notes_error_clears_notes_test.dart | kept | read fully in run 1
+test/personal_notes/bloc/personal_notes_load_race_test.dart | kept | read fully in run 1
+test/personal_notes/bloc/personal_notes_storage_sync_test.dart | kept | read fully in run 1
+test/personal_notes/bloc/personal_notes_visible_filter_test.dart | kept | read fully in run 1
+test/personal_notes/imported_delta_preview_test.dart | kept | read fully in run 1
+test/personal_notes/note_anchor_utils_test.dart | kept | read fully in run 1
+test/personal_notes/note_collection_utils_test.dart | kept | read fully in run 1
+test/personal_notes/note_delta_preview_test.dart | kept | read fully in run 1
+test/personal_notes/note_link_detection_test.dart | kept | read fully in run 1
+test/personal_notes/note_location_edit_test.dart | kept | read fully in run 1
+test/personal_notes/note_location_ref_test.dart | kept | read fully in run 1
+test/personal_notes/note_project_line_oracle_test.dart | kept | read fully in run 1
+test/personal_notes/note_text_utils_test.dart | changed | batch ta14-1
+test/personal_notes/open_personal_notes_target_test.dart | kept | read fully in run 1
+test/personal_notes/pdf_note_document_identity_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_content_view_context_menu_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_content_view_read_only_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_content_view_test.dart | changed | batch ta14-1
+test/personal_notes/personal_note_draft_revision_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_draft_service_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_editor_dialog_fit_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_editor_keyboard_fit_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_editor_link_launch_test.dart | skipped(open PR)
+test/personal_notes/personal_note_editor_test.dart | changed | batch ta14-1
+test/personal_notes/personal_note_editor_toolbar_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_editor_word_navigation_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_highlight_contrast_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_styles_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_tags_editor_test.dart | changed | batch ta14-1
+test/personal_notes/personal_note_tags_manager_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_tags_storage_test.dart | kept | read fully in run 1
+test/personal_notes/personal_note_tags_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_anchor_note_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_backup_file_name_test.dart | skipped(open PR)
+test/personal_notes/personal_notes_book_filter_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_book_key_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_database_scope_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_engine_parity_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_export_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_file_backed_book_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_general_notes_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_global_query_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_import_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_manager_loading_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_paragraph_marker_selection_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_pdf_point_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_preview_anchors_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_query_plan_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_reposition_confirmation_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_repository_content_cache_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_repository_delete_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_results_section_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_save_timestamp_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_screen_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_search_manager_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_search_storage_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_search_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_service_anchor_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_service_empty_book_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_service_pdf_anchor_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_sort_order_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_user_book_keys_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_word_export_screen_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_word_export_test.dart | kept | read fully in run 1
+test/personal_notes/personal_notes_write_confirmation_test.dart | kept | read fully in run 1
+test/personal_notes/storage/personal_notes_changes_test.dart | kept | read fully in run 1
+test/personal_notes/storage/personal_notes_database_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/commentary_notes_section_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/create_personal_note_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/inline_note_editor_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/note_location_editor_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/note_tile_persistence_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/note_tile_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/notes_search_header_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_note_editor_dialog_keyboard_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_note_editor_lifecycle_test.dart | skipped(open PR)
+test/personal_notes/widgets/personal_note_editor_size_cap_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_note_link_dialog_line_tab_test.dart | skipped(open PR)
+test/personal_notes/widgets/personal_note_link_dialog_tab_order_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_note_list_backspace_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_note_view_dialog_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_draft_navigation_test.dart | skipped(open PR)
+test/personal_notes/widgets/personal_notes_export_dialog_dst_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_export_dialog_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_marker_visible_filter_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_open_note_link_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_sidebar_foreign_book_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_sidebar_linkable_notes_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_sidebar_mutation_confirmation_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_sidebar_reveal_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_sidebar_scrollbar_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/personal_notes_sidebar_visible_lines_test.dart | kept | read fully in run 1
