@@ -1,1 +1,1 @@
-claim fix-7385s15b 2026-12-15T16:58:37Z worker 00-D: continue 7385s15 with gesture facts (notes/in/7385-report.md) -> prbody/7385s15b-fix
+done: prbody/7385s15b-fix b9a418e77 (NOT READY, worker 00-D 2026-12-15T17:05:11Z)
