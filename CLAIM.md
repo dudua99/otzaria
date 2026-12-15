@@ -137,3 +137,153 @@ test/tzurat_hadaf/daf_reader_geometry_test.dart | kept | batch ta7-12
 (read by test names only, not yet full-body: pdf_search_submit/result_toolbar/match_centering/restored_search_pane/pending_book_path/whole_word_reload/index_restorer/error_message, history location resolver/display/search_display — rescan fully next run)
 (counts: bookmarks 117/1skip branch=base; pdf_book branch 1278 vs base 1279; book_common branch 521 vs base 522)
 (~140 files of the area still not fully audited; clock note: 08:05Z after start 07:31Z)
+
+## run 2026-12-15 12:27Z (S7, sonnet) — ta7-13/14/15 (branches test/audit-pdf-book-ta7-13, test/audit-book-common-ta7-14, test/audit-pdf-book-ta7-15; prbody/ta7-13-fix, -14-fix, -15-fix)
+(method: I read ~20 files myself; the other ~120 were read in full by 7 read-only sub-readers, no cross-file git-grep sibling check by them; I re-verified every change by mutation + run)
+test/book_common/bloc/commentary_search_bloc_test.dart | kept | batch ta7-13..15
+test/book_common/flutter_svg_assets_test.dart | kept | batch ta7-13..15
+test/book_common/range_edit/text_range_edit_test.dart | kept | batch ta7-13..15
+test/book_common/repository/book_chronology_repository_test.dart | kept | batch ta7-13..15
+test/book_common/selection/selected_text_restore_test.dart | removed 1 dup (ta7-14, mutation-proven) | batch ta7-13..15
+test/book_common/utils/category_settings_full_path_test.dart | kept | batch ta7-13..15
+test/book_common/utils/commentary_search_results_test.dart | kept | batch ta7-13..15
+test/book_common/utils/commentator_chronology_loading_test.dart | kept | batch ta7-13..15
+test/book_common/utils/commentator_group_builder_test.dart | kept | batch ta7-13..15
+test/book_common/utils/commentator_search_index_test.dart | kept | batch ta7-13..15
+test/book_common/utils/note_anchor_projection_test.dart | kept | batch ta7-13..15
+test/book_common/utils/note_marker_linker_range_test.dart | kept | batch ta7-13..15
+test/book_common/view/book_source_dialog_test.dart | kept | batch ta7-13..15
+test/book_common/view/commentary_panel_toolbar_test.dart | kept | batch ta7-13..15
+test/book_common/view/commentary_search_pane_test.dart | kept | batch ta7-13..15
+test/book_common/view/commentator_links_preview_test.dart | kept | batch ta7-13..15
+test/book_common/view/commentators_tab_top_bar_test.dart | kept | batch ta7-13..15
+test/book_common/view/parallel_editions_action_test.dart | kept | batch ta7-13..15
+test/book_protection/book_protection_repository_test.dart | kept | batch ta7-13..15
+test/book_protection/commentary_copy_guard_test.dart | kept | batch ta7-13..15
+test/bookmarks/utils/bookmark_fixed_page_test.dart | kept | batch ta7-13..15
+test/history/history_location_resolver_test.dart | kept | batch ta7-13..15
+test/history/history_multiple_places_test.dart | kept | batch ta7-13..15
+test/history/semantic_search_history_test.dart | kept | batch ta7-13..15
+test/history/view/history_location_display_test.dart | kept | batch ta7-13..15
+test/history/view/history_search_display_test.dart | kept | batch ta7-13..15
+test/pdf_book/page_turn_geometry_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_book_tab_test.dart | removed 1 dup (ta7-13, mutation-proven) | batch ta7-13..15
+test/pdf_book/pdf_book_view_current_page_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_book_view_turn_button_semantics_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_cache_extent_follows_page_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_commentary_panel_aggregation_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_commentary_panel_keys_test.dart | removed 1 noop (ta7-13, mutation-proven) | batch ta7-13..15
+test/pdf_book/pdf_commentary_panel_scrollbar_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_commentary_plugin_menu_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_commentary_search_scroll_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_commentary_state_survives_page_turn_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_commentary_type_chips_test.dart | removed 1 noop (ta7-13, mutation-proven) | batch ta7-13..15
+test/pdf_book/pdf_commentators_tab_screen_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_continuous_current_page_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_copy_shortcuts_native_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_font_fallback_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_hidden_commentary_page_turn_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_hidden_thumbnails_page_turn_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_input_gestures_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_lazy_highlights_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_link_range_index_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_location_history_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_navigation_during_page_measurement_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_navigation_history_native_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_no_custom_scroll_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_open_retry_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_outline_active_node_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_outline_lazy_list_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_outline_selection_rebuild_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_outline_target_context_menu_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_page_highlights_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_page_keys_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_page_turn_start_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_pane_resize_rest_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_per_book_layout_zoom_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_personal_commentators_menu_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_personal_note_anchor_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_personal_note_viewer_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_render_duplication_probe_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_restored_fonts_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_restored_search_pane_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_scoped_commentary_links_test.dart | removed 1 dup (ta7-13, mutation-proven) | batch ta7-13..15
+test/pdf_book/pdf_search_error_message_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_field_narrow_width_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_incremental_results_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_index_restorer_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_line_scoped_highlight_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_match_centering_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_no_text_layer_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_pending_book_path_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_result_limit_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_result_toolbar_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_screen_visual_index_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_search_submit_test.dart | merged 2->1 loop (ta7-15) | batch ta7-13..15
+test/pdf_book/pdf_search_whole_word_reload_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_shortcut_bindings_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_spread_layout_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_spread_prefetch_budget_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_streaming_copy_native_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_text_selection_actions_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_thumbnail_metadata_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_toolbar_book_title_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_trackpad_tab_swipe_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_vertical_scrollbar_gutter_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_viewer_rebuild_gating_test.dart | kept | batch ta7-13..15
+test/pdf_book/pdf_viewport_geometry_test.dart | kept | batch ta7-13..15
+test/pdf_book/trackpad_pan_recognizer_test.dart | kept | batch ta7-13..15
+test/printing/commentary_print_builder_test.dart | kept | batch ta7-13..15
+test/printing/page_shape_print_policy_test.dart | kept | batch ta7-13..15
+test/printing/pdf_export_cancellation_test.dart | kept | batch ta7-13..15
+test/printing/pdf_sheet_composer_test.dart | kept | batch ta7-13..15
+test/printing/pdf_sheet_file_output_test.dart | kept | batch ta7-13..15
+test/printing/print_pdf_file_cache_test.dart | kept | batch ta7-13..15
+test/printing/print_pdf_source_io_test.dart | kept | batch ta7-13..15
+test/printing/print_pdf_source_test.dart | kept | batch ta7-13..15
+test/printing/print_preview_controller_test.dart | kept | batch ta7-13..15
+test/printing/print_preview_qa_test.dart | kept | batch ta7-13..15
+test/printing/print_work_status_test.dart | kept | batch ta7-13..15
+test/printing/printing_screen_daf_margin_test.dart | kept | batch ta7-13..15
+test/printing/printing_screen_data_snapshot_test.dart | kept | batch ta7-13..15
+test/printing/printing_screen_divine_names_test.dart | kept | batch ta7-13..15
+test/printing/printing_screen_file_export_test.dart | kept | batch ta7-13..15
+test/printing/printing_screen_mobile_export_test.dart | kept | batch ta7-13..15
+test/printing/printing_screen_preview_failure_test.dart | kept | batch ta7-13..15
+test/printing/printing_screen_print_progress_test.dart | kept | batch ta7-13..15
+test/printing/printing_screen_word_export_test.dart | kept | batch ta7-13..15
+test/printing/safer_print_service_test.dart | kept | batch ta7-13..15
+test/printing/safer_printer_filter_test.dart | kept | batch ta7-13..15
+test/printing/schema7_stored_data_regression_test.dart | kept | batch ta7-13..15
+test/printing/shaped_text/bidi_source_mapping_test.dart | kept | batch ta7-13..15
+test/printing/shaped_text/pdf_shaped_cff_font_test.dart | kept | batch ta7-13..15
+test/printing/shaped_text/pdf_shaped_font_glyph_text_test.dart | kept | batch ta7-13..15
+test/printing/shaped_text/pdf_shaped_font_test.dart | kept | batch ta7-13..15
+test/printing/shaped_text/shaped_text_layout_test.dart | kept | batch ta7-13..15
+test/printing/shaped_text/shaper_font_repeated_lifecycle_test.dart | kept | batch ta7-13..15
+test/printing/shaped_text/shaper_font_scope_test.dart | kept | batch ta7-13..15
+test/printing/word_export_source_links_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_data_repository_lock_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_divine_names_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_print_checked_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_print_pdf_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_print_range_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_print_vector_fidelity_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_reader_connections_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_reader_interaction_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_selected_text_drag_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_selection_sources_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_source_coverage_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/daf_text_profile_reader_diff_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/talmud_daf_bloc_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/talmud_daf_real_data_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/talmud_daf_strategy_test.dart | kept | batch ta7-13..15
+test/tzurat_hadaf/talmud_daf_view_test.dart | kept | batch ta7-13..15
+(noted, NOT changed — need mutation proof / more work, candidates for next run:
+ pdf_search_field_narrow_width_test:122 tautology (dup of test/widgets/search_pane_base_test:184; no realistic mutation found);
+ pdf_trackpad_tab_swipe_test:415 dup of :267/:306, :585 name promises fling stop but asserts only zoom;
+ pdf_text_selection_actions_test:323 dup of :137 + no-op `writes isEmpty` lines 333/375/584; pdf_personal_note_anchor_test:231 dup of :193;
+ pdf_page_keys_test:1145 dup of #5790 test ~1090; shaper_font_scope_test:89 near-dup of :195; shaped_text_layout_test:208 weak byte-length assert;
+ pdf_outline_lazy_list_test:746 dark case uses AppThemeData.light; talmud_daf_view_test:756 vacuous budget disjunction; talmud_daf_bloc_test:81 name vs input;
+ print_pdf_source_test:82 dup of :116 (1,2); printing_screen_print_progress_test:433 weak routeResult; history_location_resolver_test:175 self-set assert; commentary_print_builder:124/154 refactor)
+(base-vs-branch runs: only the touched files, not whole folders; no lcov comparison)
