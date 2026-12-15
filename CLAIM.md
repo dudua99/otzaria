@@ -139,3 +139,25 @@ test/search/search_preview_keeps_clicked_card_test.dart | kept | full read (issu
 test/search/search_preview_arrow_navigation_test.dart | kept | full read (issues #1045 #5145 #6559)
 test/search/search_results_print_action_test.dart | kept | full read
 test/search/personal_notes_global_integration_test.dart | kept | full read
+# ---- run 5 (15.12 12:27Z-12:50Z, S6) ----
+ta6 = test/search/ only. Setup done (Flutter 3.50.1). Full-read audit of the remaining unaudited files; every file in test/search now has a full-read ledger line, except files of open PRs (skipped).
+test/search/search_dialog_test.dart | kept | run 5 (lines 2780-3577 read; 1-2800 read in run 4) — whole file audited
+test/search/tantivy_full_text_search_top_bar_test.dart | kept | run 5 (full read)
+test/search/scope_tree_test.dart | kept | run 5 (full read)
+test/search/magic_dictionary_downloader_test.dart | kept | run 5 (full read)
+test/search/plugin_search_results_actions_test.dart | kept | run 5 (full read)
+test/search/search_result_preview_toggle_test.dart | kept | run 5 (full read)
+test/search/tantivy_search_results_parasha_test.dart | kept | run 5 (full read)
+test/search/search_dialog_scope_lazy_test.dart | kept | run 5 (full read)
+test/search/search_result_parasha_resolver_test.dart | kept | run 5 (full read)
+test/search/in_book_search_dialog_isolation_test.dart | kept | run 5 (full read)
+test/search/search_results_export_bloc_test.dart | kept | run 5 (full read)
+test/search/search_results_export_test_support.dart | kept (helper) | run 5
+test/search/smart_in_book_search_test.dart | kept | run 5 (full read; :39 checked by mutation — fails remaining tests too, name matches input, kept)
+test/search/view/in_book_snippet_style_test.dart | batch ta6-9 (FIX-WEAK x1, branch test/audit-search-view-ta6-9, result prbody/ta6-9-fix, mutation proven)
+test/search/search_results_preferences_uninitialized_test.dart | kept | run 5 (re-audit of scan-level line, full read)
+test/search/in_book_search_preferences_test.dart | kept | run 5 (re-audit, full read)
+test/search/search_result_book_resolution_test.dart | kept | run 5 (re-audit, full read)
+test/search/snippet_builder_highlight_terms_fast_path_test.dart | kept | run 5 (re-audit, full read)
+test/search/word_option_chips_layout_test.dart | kept | run 5 (re-audit, full read)
+note run 5: cross-file scan (duplicate test names, scope-menu files) found no further duplicates. Baseline test/search on upstream/dev: 1615 pass / 0 fail / 4 skip (2:40 min with -j 4).
