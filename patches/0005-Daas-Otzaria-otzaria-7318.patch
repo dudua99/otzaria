@@ -1,0 +1,209 @@
+From 06ecc66d92351621f4d9d595cf91a43cacf951f3 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 15 Dec 2026 19:52:11 +0000
+Subject: [PATCH 5/6] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=94:=20=D7=AA?=
+ =?UTF-8?q?=D7=A9=D7=95=D7=91=D7=94=20=D7=9E=D7=98=D7=A7=D7=A1=D7=98=20?=
+ =?UTF-8?q?=D7=A9=D7=9C=D7=90=20=D7=A0=D7=A7=D7=A8=D7=90=20=D7=9C=D7=90=20?=
+ =?UTF-8?q?=D7=A0=D7=A9=D7=9E=D7=A8=D7=AA=20=D7=90=D7=97=D7=A8=D7=99=20?=
+ =?UTF-8?q?=D7=A9=D7=94=D7=95=D7=90=20=D7=A0=D7=A7=D7=A8=D7=90;=20"=D7=9C?=
+ =?UTF-8?q?=D7=91=D7=93"=20=D7=9C=D7=A4=D7=99=20=D7=94=D7=9E=D7=A4=D7=AA?=
+ =?UTF-8?q?=D7=97=20=D7=91=D7=9B=D7=9C=20=D7=9E=D7=AA=D7=9B=D7=95=D7=9F,?=
+ =?UTF-8?q?=20=D7=9B=D7=95=D7=9C=D7=9C=20=D7=A0=D7=A8=D7=9E=D7=95=D7=9C=20?=
+ =?UTF-8?q?Daas=20(Otzaria/otzaria#7318)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ rust/src/semantic_keys.rs       |  56 ++++++++++++++++
+ rust/tests/semantic_artifact.rs | 110 ++++++++++++++++++++++++++++++++
+ 2 files changed, 166 insertions(+)
+
+diff --git a/rust/src/semantic_keys.rs b/rust/src/semantic_keys.rs
+index 9d4a7c0..285c39a 100644
+--- a/rust/src/semantic_keys.rs
++++ b/rust/src/semantic_keys.rs
+@@ -1201,6 +1201,62 @@ mod tests {
+         }
+     }
+ 
++    /// Otzaria/otzaria#7318: a heading is keyed alone exactly when its key is the key of its
++    /// own text alone, under every keyed recipe, whatever its section holds beside it: a
++    /// neighbour the recipe's normalization erases (a lone "׃" or "־" under Daas) adds
++    /// nothing, and one it keeps (an RLM, a "*") does.
++    #[test]
++    fn keyed_alone_short_is_exactly_a_key_of_the_line_alone() {
++        let beside = [
++            "", "׃", "־", "׃ ־", "ְ", "\u{feff}", "&nbsp;", "<br>", "<b></b>", "\u{200f}",
++            "\u{200b}", "*",
++        ];
++        for config in keyed_chunkings() {
++            let chunker = Chunker::new(config.clone()).unwrap();
++            let key = |lines: &[LineRef<'_>], index| {
++                chunker
++                    .embedded_windows_with_notes(lines, index, &[])
++                    .first()
++                    .map(|window| ChunkKey::of(&window.text))
++            };
++            for near in beside {
++                for raw in [
++                    vec!["<h2>פרשת נשא</h2>", near],
++                    vec!["<h2>פרשת נשא</h2>", near, near],
++                    vec!["<h1>חומש</h1>", "<h2>פרשת נשא</h2>", near],
++                ] {
++                    let sections = crate::semantic_source::sections(&raw);
++                    let texts: Vec<String> = raw
++                        .iter()
++                        .map(|line| crate::semantic_source::prepare_line(line).semantic_text)
++                        .collect();
++                    let lines: Vec<LineRef<'_>> = texts
++                        .iter()
++                        .zip(&sections)
++                        .map(|(text, &section)| LineRef { text, section })
++                        .collect();
++                    let at = raw.len()
++                        - 1
++                        - raw
++                            .iter()
++                            .rev()
++                            .position(|line| line.starts_with("<h2>"))
++                            .unwrap();
++                    let own = [LineRef {
++                        text: lines[at].text,
++                        section: 0,
++                    }];
++                    assert_eq!(
++                        keyed_alone_short(&lines, at, &config),
++                        key(&lines, at) == key(&own, 0),
++                        "{near:?} in {raw:?}, normalization {}",
++                        config.normalization_version
++                    );
++                }
++            }
++        }
++    }
++
+     /// Random books of short, long, blank and padded lines across section breaks.
+     #[test]
+     fn streamed_keys_are_the_sidecar_keys() {
+diff --git a/rust/tests/semantic_artifact.rs b/rust/tests/semantic_artifact.rs
+index 6a188af..bc66fbe 100644
+--- a/rust/tests/semantic_artifact.rs
++++ b/rust/tests/semantic_artifact.rs
+@@ -6257,3 +6257,113 @@ fn short_lines_alone_timing() {
+         covered(&engine);
+     }
+ }
++
++/// Otzaria/otzaria#7318: a personal book (`uid:`) keeps its text in user_books.db. While that
++/// text cannot be read, its headings are taken as "not alone" and the book as covered. Once it
++/// can be read again, the same engine must answer as a fresh one does: no answer kept from the
++/// time it could not be read, in the coverage or in a search filtered to the book.
++#[test]
++fn an_answer_from_unreadable_text_is_not_kept_once_the_text_can_be_read() {
++    use search_engine::api::search_engine::configure_user_books_line_source;
++    const CHUMASH: &str = "/books/chumash.txt";
++    const UID: &str = "uid:1";
++    let rows = [
++        "<h1>חומש במדבר</h1>",
++        "",
++        "<h2>פרשת במדבר</h2>",
++        "",
++        "<h3>אות א</h3>",
++        "השפע הבא מן המקור הראשון טוב יותר מן השפע העובר דרך אמצעי",
++        "<h2>פרשת נשא</h2>",
++        "",
++        "<h3>אות ב</h3>",
++        "ענין אחר לגמרי שאין לו שום וקטור בסט הזה כלל ועיקר",
++    ];
++    let official = "<h1>חומש במדבר</h1>\n<h2>פרשת במדבר</h2>\n<h3>פרק א</h3>\n\
++                    וידבר יהוה אל משה במדבר סיני באהל מועד באחד לחדש השני\n\
++                    <h2>פרשת נשא</h2>\n<h3>פרק ד</h3>\nנשא את ראש בני גרשון גם הם לבית אבתם למשפחתם";
++    let db_dir = TempDir::new().unwrap();
++    let db = db_dir.path().join("user_books.db");
++    {
++        let conn = rusqlite::Connection::open(&db).unwrap();
++        conn.execute_batch(
++            "PRAGMA journal_mode=WAL;
++             CREATE TABLE line (id INTEGER PRIMARY KEY AUTOINCREMENT, bookId INTEGER NOT NULL,
++                                lineIndex INTEGER NOT NULL, content TEXT NOT NULL, heRef TEXT,
++                                tocEntryId INTEGER);
++             CREATE INDEX idx_line_book_index ON line(bookId, lineIndex);
++             CREATE TABLE zstd_dict (id INTEGER PRIMARY KEY, dict BLOB NOT NULL);",
++        )
++        .unwrap();
++        for (index, row) in rows.iter().enumerate() {
++            conn.execute(
++                "INSERT INTO line (bookId, lineIndex, content) VALUES (1, ?1, ?2)",
++                rusqlite::params![index as i64, row],
++            )
++            .unwrap();
++        }
++    }
++    let mut books = default_books();
++    books.push(("חומש", "/מקרא/חומש", CHUMASH, 2, official.to_string()));
++    let library = build_library_of(&books, false);
++    let covered = |engine: &SearchEngine| {
++        engine
++            .semantic_covered_books(
++                dir_string(&library.vectors),
++                &SemanticCancellationToken::new(),
++            )
++            .unwrap()
++            .file_paths
++    };
++    let scoped = |engine: &SearchEngine| -> Vec<(String, String)> {
++        search(
++            engine,
++            "פרשת נשא",
++            &["/אישי"],
++            SemanticRetrievalMode::SemanticOnly,
++        )
++        .results
++        .into_iter()
++        .map(|hit| (hit.file_path, hit.snippet_html))
++        .collect()
++    };
++    let db_path = db.to_string_lossy().into_owned();
++    // Readable while indexing, so the book keeps its text in the database.
++    configure_user_books_line_source(Some(db_path.clone())).unwrap();
++    let mut engine = library.engine();
++    engine.open_semantic_artifact(library.input()).unwrap();
++    engine
++        .add_text_book(
++            "ספר אישי".to_string(),
++            "/אישי".to_string(),
++            UID.to_string(),
++            rows.join("\n"),
++            None,
++            TextStorage::LibraryDb,
++            None,
++            None,
++        )
++        .unwrap();
++    engine.commit().unwrap();
++    // Unreadable for a moment (not configured yet, busy, failed): covered, as before the fix.
++    configure_user_books_line_source(None).unwrap();
++    let while_unreadable = covered(&engine);
++    configure_user_books_line_source(Some(db_path)).unwrap();
++    let after = (covered(&engine), scoped(&engine));
++    let fresh = library.engine();
++    fresh.open_semantic_artifact(library.input()).unwrap();
++    let expected = (covered(&fresh), scoped(&fresh));
++    configure_user_books_line_source(None).unwrap();
++    assert!(
++        while_unreadable.iter().any(|path| path == UID),
++        "{while_unreadable:?}"
++    );
++    assert_eq!(
++        expected,
++        (
++            [BERACHOT, CHUMASH, GENESIS].map(str::to_string).to_vec(),
++            Vec::new()
++        )
++    );
++    assert_eq!(after, expected);
++}
+-- 
+2.43.0
+
