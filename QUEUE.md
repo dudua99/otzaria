@@ -2,6 +2,8 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+6967bq bug (15.12 PRIORITY — independent QA of READY 6967b (issue #6967), shots exist; notes/6967bq.md; result prbody/6967bq-qa)
+6232cq bug (15.12 PRIORITY — independent QA of READY 6232c (issue #6232) + REAL SHOTS (fixer took none); notes/6232cq.md; result prbody/6232cq-qa)
 7233s bug (15.12 PRIORITY — real-app shots for READY draft 7233fd; vectors via github.com download URLs (not api); library v43; notes/7233s.md; result prbody/7233s-shots)
 6967b bug (15.12 PRIORITY — rework after Y-PLONI closed #7309: daf-heading range from the authoritative TOC, one resolver for click/hover/touch in both readers; notes/6967b.md; result prbody/6967b-fix)
 6232c feature (15.12 PRIORITY — Y-PLONI asked us to implement #6232 better after closing #6406: base book before its commentaries folder via book_base_text, all 5 review findings as tests; notes/6232c.md; result prbody/6232c-fix)
