@@ -116,3 +116,6 @@ test/semantic_search/semantic_staged_model_compatibility_test.dart | kept | batc
 test/semantic_search/semantic_user_book_concurrency_test.dart | kept | batch ta13-12
 test/semantic_search/smart_result_highlight_test.dart | kept | batch ta13-12 (candidate :52/:67 low-DUP: tests 1-3 are pure-Dart and run without the native engine, test 4 is engine-only — not duplicates)
 test/semantic_search/semantic_covered_books_test.dart | read 1-50, 187-251 only (partial)
+
+BATCH ta13-14 DONE (test/audit-find-ref-ta13-14 head 9b4c96252, prbody/ta13-14-fix READY; test/find_ref 1244/0/6 base vs branch; coverage: 0 lost in 2 of 3 full runs, 5 timing-dependent PDF-outline lines in 1 run — see BODY): FIX-WEAK x3 find_ref_repository_test:4218, :4314, :4149 (every(...) on an EMPTY result list — vacuous). merge-tree with ta13-11: clean.
+PATTERN #4: `expect(list.every(...), isTrue)` / `where(...).isEmpty` with no non-empty guard — check the list is really non-empty (debug print) before trusting it.
