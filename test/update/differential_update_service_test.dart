@@ -342,7 +342,10 @@ void main() {
         installedReleaseTag: _oldTag,
         zstd: const ZstdRunner(),
         fetchAssets: (_) async => const [],
-        download: (url, target, {int? expectedSize}) async => target,
+        download: (url, target, {int? expectedSize}) async {
+          downloads.add(p.basename(url));
+          return target;
+        },
       );
 
       await expectLater(
