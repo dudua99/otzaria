@@ -24,16 +24,21 @@ class PluginWebViewPermissionGate {
   ///
   /// אינה זורקת: חריגה כאן משאירה את ה-deferral של WebView2 פתוח, כלומר דף
   /// שממתין לתשובה שלא תבוא.
+  ///
+  /// [askUser]: מארח עם ממשק גלוי שואל את המשתמש על הרשאה שכבויה רק כברירת
+  /// מחדל (#6988). בלעדיו — דחייה כמו קודם.
   static Future<PermissionResponse> respond({
     required InstalledPlugin plugin,
     required PermissionRequest request,
     required PluginRegistryRepository registry,
+    Future<bool> Function(String permission)? askUser,
   }) async {
     try {
       final decision = await _decide(
         resources: request.resources,
         plugin: plugin,
         registry: registry,
+        askUser: askUser,
       );
       if (decision.granted) {
         return PermissionResponse(
@@ -58,6 +63,7 @@ class PluginWebViewPermissionGate {
     required List<PermissionResourceType> resources,
     required InstalledPlugin plugin,
     required PluginRegistryRepository registry,
+    Future<bool> Function(String permission)? askUser,
   }) async {
     // בקשה בלי משאבים אינה "הכול מותר" אלא בקשה שאין מה לאשר בה.
     if (resources.isEmpty) return const _Decision.denied(null);
@@ -68,12 +74,47 @@ class PluginWebViewPermissionGate {
       if (!declaresPermission(plugin, permission)) {
         return _Decision.denied(permission);
       }
-      if (await registry.getPermission(plugin.pluginId, permission) != true) {
+      if (await registry.getPermission(plugin.pluginId, permission) != true &&
+          !(askUser != null &&
+              await _askOnce(plugin, permission, registry, askUser))) {
         return _Decision.denied(permission);
       }
     }
     return const _Decision.granted();
   }
+
+  /// תוסף+הרשאה שהמשתמש ענה עליהם "לא עכשיו" בהפעלה הנוכחית.
+  static final Set<String> _declinedThisSession = {};
+  static final Map<String, Future<bool>> _pendingPrompts = {};
+
+  /// שואל פעם אחת על הרשאה שכבויה רק כברירת מחדל; אישור שומר אותה כמוענקת.
+  static Future<bool> _askOnce(
+    InstalledPlugin plugin,
+    String permission,
+    PluginRegistryRepository registry,
+    Future<bool> Function(String permission) askUser,
+  ) {
+    final key = '${plugin.pluginId}\u0000$permission';
+    if (_declinedThisSession.contains(key)) return Future.value(false);
+    return _pendingPrompts[key] ??= () async {
+      try {
+        if (!await registry.isUntouchedDefault(plugin, permission)) {
+          return false;
+        }
+        if (!await askUser(permission)) {
+          _declinedThisSession.add(key);
+          return false;
+        }
+        await registry.setPermission(plugin.pluginId, permission, true);
+        return true;
+      } finally {
+        _pendingPrompts.remove(key);
+      }
+    }();
+  }
+
+  @visibleForTesting
+  static void resetSessionForTesting() => _declinedThisSession.clear();
 
   /// ההרשאה שנדרשת ל-[resource], או `null` כשהיכולת אינה נפתחת לתוספים.
   @visibleForTesting

@@ -8,6 +8,13 @@ abstract class PluginMessages {
   static const String pluginGroupLoadFailed =
       'לא ניתן לטעון את קבוצות התוספים. נסה לרענן את רשימת התוספים.';
 
+  /// בקשת הרשאה שכבויה כברירת מחדל ברגע שהתוסף צריך אותה (#6988).
+  static const String runtimePermissionTitle = 'בקשת הרשאה';
+  static String runtimePermissionPrompt(String plugin, String permission) =>
+      'התוסף $plugin מבקש $permission — לאשר?';
+  static const String runtimePermissionAllow = 'אשר';
+  static const String runtimePermissionNotNow = 'לא עכשיו';
+
   static String correctionEditRejected(String message) =>
       'התיקון לא הוחל: $message';
   static String correctionRecovered({

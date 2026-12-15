@@ -920,13 +920,19 @@ class PluginSystemDatabase {
               .isNotEmpty) {
         throw const PluginInstallIdentityInUse();
       }
+      final previousRows = requireNewInstallation
+          ? const <Row>[]
+          : db.select(
+              'SELECT permission, granted, granted_at FROM plugin_permission_grant WHERE plugin_id = ?',
+              [plugin.pluginId],
+            );
       final previousGrants = {
-        if (!requireNewInstallation)
-          for (final row in db.select(
-            'SELECT permission, granted FROM plugin_permission_grant WHERE plugin_id = ?',
-            [plugin.pluginId],
-          ))
-            row['permission'] as String: row['granted'] == 1,
+        for (final row in previousRows)
+          row['permission'] as String: row['granted'] == 1,
+      };
+      final previousGrantedAt = {
+        for (final row in previousRows)
+          row['permission'] as String: row['granted_at'] as String,
       };
       // הבדיקה והכתיבה באותה טרנזקציה: הסרה או החלטת משתמש מבטלות שדרוג אוטומטי.
       if (expectedPlugin != null) {
@@ -958,9 +964,18 @@ class PluginSystemDatabase {
           plugin.manifest.permissions.contains('navigation.write') ? 1 : 0,
         ],
       );
-      final grantedAt = DateTime.now().toIso8601String();
+      final now = DateTime.now().toIso8601String();
       for (final entry in permissions.entries) {
         if (entry.key == pluginNewTabPagePermission) continue;
+        // granted_at הוא זמן ההחלטה: החלטה שלא השתנתה שומרת את זמנה, והחלטה
+        // ראשונה על הרשאה נרשמת בזמן ההתקנה — כך אפשר לדעת שהמשתמש לא שינה
+        // אותה מאז ([PluginRegistryRepository.isUntouchedDefault]).
+        final previous = previousGrants[entry.key];
+        final grantedAt = previous == entry.value
+            ? previousGrantedAt[entry.key]!
+            : previous == null
+            ? plugin.installedAt.toIso8601String()
+            : now;
         db.execute(
           'INSERT INTO plugin_permission_grant '
           '(plugin_id, permission, granted, granted_at) VALUES (?, ?, ?, ?)',

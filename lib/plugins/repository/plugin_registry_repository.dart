@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/plugins/models/plugin_group.dart';
 import 'package:otzaria/plugins/models/plugin_permission_grant.dart';
+import 'package:otzaria/plugins/models/plugin_permission_labels.dart';
 import 'package:otzaria/plugins/models/plugin_published_record.dart';
 import 'package:otzaria/plugins/models/plugin_valid_permissions.dart';
 import 'package:otzaria/plugins/storage/plugin_system_database.dart';
@@ -371,6 +372,23 @@ class PluginRegistryRepository {
     final legacy = pluginLegacyPermissionAliases[permission];
     if (legacy == null) return null;
     return _db.getPermission(pluginId, legacy);
+  }
+
+  /// האם [permission] כבויה רק מפני שזו ברירת המחדל: ההחלטה נשמרה בזמן
+  /// ההתקנה והמשתמש לא שינה אותה מאז (שינוי במסך ההרשאות או בעדכון נרשם
+  /// בזמן אחר). החלטה מלפני שהזמן נשמר כך נחשבת החלטה של המשתמש.
+  Future<bool> isUntouchedDefault(
+    InstalledPlugin plugin,
+    String permission,
+  ) async {
+    if (pluginPermissionDefaultGrant(permission, isOfflineMode: false)) {
+      return false;
+    }
+    final grants = await getPluginPermissions(plugin.pluginId);
+    final grant = grants.where((g) => g.permission == permission).firstOrNull;
+    return grant != null &&
+        !grant.granted &&
+        grant.grantedAt.isAtSameMomentAs(plugin.installedAt);
   }
 
   /// שמות ההרשאות המוענקות בפועל, כולל הרשאות הבסיס האוטומטיות.

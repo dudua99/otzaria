@@ -54,6 +54,8 @@ import 'package:otzaria/plugins/view/plugin_load_generation.dart';
 import 'package:otzaria/plugins/view/widgets/plugin_webview_focus_restorer.dart';
 import 'package:otzaria/plugins/services/plugin_download_handler.dart';
 import 'package:otzaria/plugins/services/plugin_webview_permission_gate.dart';
+import 'package:otzaria/plugins/models/plugin_permission_labels.dart';
+import 'package:otzaria/widgets/dialogs/confirmation_dialog.dart';
 import 'package:otzaria/plugins/services/plugin_webview_settings_updater.dart';
 import 'package:otzaria/settings/settings_exports.dart';
 import 'package:otzaria/utils/ui/fullscreen_helper.dart';
@@ -631,6 +633,25 @@ class _PluginTabPageState extends State<PluginTabPage> with PluginWebViewHost {
     }
   }
 
+  /// שואל את המשתמש על הרשאה שהתוסף צריך עכשיו וכבויה רק כברירת מחדל.
+  Future<bool> _askRuntimePermission(String permission) async {
+    if (!mounted) return false;
+    final info = getPermissionInfo(
+      permission,
+      manifest: widget.plugin.manifest,
+    );
+    return await showConfirmationDialog(
+          context: context,
+          title: PluginMessages.runtimePermissionTitle,
+          content:
+              '${PluginMessages.runtimePermissionPrompt(widget.plugin.name, info.label)}\n\n${info.description}',
+          confirmText: PluginMessages.runtimePermissionAllow,
+          cancelText: PluginMessages.runtimePermissionNotNow,
+          icon: info.icon,
+        ) ==
+        true;
+  }
+
   @override
   void dispose() {
     // סגירת טאב אינה קריסה. סגירת האפליקציה לא מריצה dispose; אותה מכסה
@@ -874,6 +895,7 @@ class _PluginTabPageState extends State<PluginTabPage> with PluginWebViewHost {
             plugin: widget.plugin,
             request: request,
             registry: pluginRegistryRepository,
+            askUser: _askRuntimePermission,
           ),
       // WebView2 מריץ otzaria:// דרך מטפל הפרוטוקול של המערכת אם האירוע אינו
       // מבוטל — עקיפה של המדיניות כאן. הביטול הוא רשת ביטחון בלבד: ההחלטה
