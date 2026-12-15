@@ -1,1 +1,1 @@
-claimed 2026-12-15T16:17:22Z UTC by worker 00-D: fix 7404s15 (black underline under colored text)
+done: prbody/7404s15-fix 50c21d68f0797679dd36a2a7084cfafb4db5edc7 2026-12-15T16:21:30Z
