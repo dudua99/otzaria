@@ -1,1 +1,1 @@
-claimed 2026-12-15T07:29:57Z: independent QA of prbody/7246fd-fix (issue #7246) -> prbody/7246fdq-qa
+done 2026-12-15T08:03:52Z: prbody/7246fdq-qa 8bcf8ac40e11 (shots qa-shots/7246fd-real 95f72652f)
