@@ -1,1 +1,1 @@
-claimed 2026-12-15T13:13:57Z by worker 99-U8: independent QA of ta7-9 per testaudit.md section 4 -> prbody/ta7-9-qa
+done: prbody/ta7-9-qa 60334389878c0e143ff9f5ff292472fa29d66389 2026-12-15T13:14:24Z
