@@ -1,1 +1,2 @@
-claimed 2026-12-15T17:16:28Z by worker 00-A: independent QA of prbody/ta13-12-fix per notes/testaudit.md section 4 -> prbody/ta13-12-qa
+claimed by worker 00-A
+done: prbody/ta13-12-qa b834aca60c09991a680ab13029d1a7d2907bfae7
