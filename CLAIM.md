@@ -1,3 +1,2 @@
-claim qa-7015d
-2026-12-15 14:53:42 UTC
-QA of prbody/7015d-fix (feat/tur-commentary-follow-markers-7015) per QA.md
+done: prbody/7015d-qa 3c3a1ab607 (branch head 7d7b39714)
+2026-12-15 15:54:16 UTC
