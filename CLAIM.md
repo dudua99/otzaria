@@ -79,3 +79,33 @@ test/core/windowing/dock_progress_test.dart | kept
 test/core/windowing/new_window_placement_test.dart | kept | opener tests exercise wiring, not the same function
 test/core/windowing/runner_window_channel_test.dart | kept
 test/core/windowing/window_caption_hit_test_test.dart | kept | dismissible vs non-dismissible variants differ
+test/core/window_persistence_test.dart | batch ta11-7 (חיזוק 1; prbody/ta11-7-fix, test/audit-core-ta11-7)
+test/core/window_persistence_metadata_test.dart | kept | compared with window_persistence_test (different subject)
+test/core/info/os_version_test.dart | batch ta11-8 (הסרת כפילות 1; prbody/ta11-8-fix, test/audit-core-info-ta11-8)
+test/core/info/app_install_timeline_test.dart | kept | 50 vs 63 each have a unique assertion
+test/core/user_state/user_state_startup_test.dart | kept
+test/core/user_state/workspace_mutation_restore_state_test.dart | kept
+test/core/user_state/user_state_list_store_test.dart | kept | big-list tests distinct (store vs repo layer)
+test/core/user_state/window_session_and_reports_store_test.dart | kept | PendingReportStore tests distinct
+test/core/diagnostics/frame_stats_overlay_test.dart | kept | formatFrameStats family distinct
+test/core/windowing/multiview/multi_view_host_test.dart | kept | registry.open cap guard not covered by opener test (mutation reasoning)
+test/core/windowing/dock_progress_test.dart | kept
+
+## scan-level only (NOT audited per depth rule — re-read bodies next run)
+Names read for all tests + pairwise body-similarity scan (difflib >= 0.8 inside files, >= 0.7 across files, all 1445 core tests; every pair above threshold was examined, results above) for:
+test/core/app_paths_test.dart (partially read: install-mode + index groups), test/core/connectivity_status_service_test.dart (1/3 bodies),
+test/core/error_log_file_test.dart (first half bodies), test/core/last_request_recorder_test.dart, test/core/pre_close_registry_test.dart, test/core/startup_timeline_test.dart,
+test/core/sqlite_memory_release_test.dart, test/core/foreground_work_test.dart, test/core/startup_watchdog_test.dart (source-scan meta, protected),
+test/core/window_listener_secondary_close_test.dart, test/core/window_listener_native_visibility_test.dart, test/core/portable_host_shortcut_test.dart,
+test/core/attached_library_portable_drive_test.dart, test/core/external_uri_router_test.dart (batch ta11-1 earlier),
+test/core/windowing/{app_window_controller,app_window_keys,app_window_scope,app_window_title_bar_controls,app_virtual_window_frame,snap_layouts,tab_drag_preview,tab_thumbnail_cache,tab_transfer_restore_state,window_local_ui_state,window_fullscreen_cubit,mobile_fullscreen_action(kept),dialog_owner,single_window_regression,drag_to_resize_area_rtl,quit_application_call_sites,cross_window_tab_drag,mac_menu_bar}_test.dart,
+test/core/windowing/multiview/{closed_windows_restart,view_window_close_restart,view_window_quit_restart,view_window_deferred_destroy,view_window_scope,view_window_opener,in_process_tab_drop_order,in_process_tab_drop_close,host_window_app_window_controller,gtk_view_window_native,view_window_native,cocoa_view_window_native,linux_webview_host,multiview_flag,view_focus_sync,flutter_internal_imports}_test.dart,
+test/core/info/{app_info_dialog,app_info_library_free_space,error_log_reader,info_topic,personal_folders_info,settings_snapshot,system_account_info}_test.dart,
+test/core/diagnostics/{developer_diagnostics,memory_info,memory_trend,smart_text_render_stats,ticker_census,native_incident_context}_test.dart,
+test/core/user_state/{user_state_corruption_recovery,window_session_metadata_read,window_session_store_write_queue}_test.dart,
+test/core/share/*, test/core/input/*, test/core/windowing/{app_window_id,external_tab_drag(kept earlier)}
+## notes for next run
+- Open lead (not done): in_process? cross_window_tab_drag_test.dart:504 'שחרור OLE מעל חלון המקור מבוטל' == :445 (isSelf precedes moveLoop in lib) — left alone (name promises OLE).
+- view_window_opener_test.dart:617 and :659 share the same first-frame-timeout setup with different assertions: merge candidate (REFACTOR), not done.
+- app_install_timeline_test 50/63 could merge (add installedAt assertion to 63).
+- test/core/share/, test/core/input/, test/core/messages: not opened this run except kept ones.
