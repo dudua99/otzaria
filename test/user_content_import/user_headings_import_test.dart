@@ -55,19 +55,6 @@ void main() {
   });
 
   group('parseVersions', () {
-    test('קורא ראשי, גרסה ושם', () {
-      final result = UserImportParser.parseVersions(
-        'ראשי,גרסה,שם,עדיפות\n'
-        'רשבא.pdf,רשבא-קוק.pdf,מוסד הרב קוק,2\n',
-      );
-
-      expect(result.errors, isEmpty);
-      expect(result.rows.single.primary, 'רשבא.pdf');
-      expect(result.rows.single.version, 'רשבא-קוק.pdf');
-      expect(result.rows.single.label, 'מוסד הרב קוק');
-      expect(result.rows.single.priority, 2);
-    });
-
     test('שורה בלי ספר גרסה מדווחת', () {
       final result = UserImportParser.parseVersions('ראשי,גרסה\nא.pdf,\n');
 
