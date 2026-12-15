@@ -2,6 +2,8 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7279dq bug (15.12 PRIORITY — independent QA of READY 7279d (issue #7279); notes/7279dq.md; result prbody/7279dq-qa)
+6988dq bug (15.12 PRIORITY — independent QA of READY 6988d (issue #6988); notes/6988dq.md; result prbody/6988dq-qa)
 4394d4 feature (14.12 PRIORITY — round 4 of our DRAFT PR #7346 after Bshlomecha's review: Netivot one style + Ketzot bold, stronger tier tones, spacing bug around markers; notes/4394d4.md; result prbody/4394d4-fix)
 7318e bug (15.12 PRIORITY — ENGINE fix approved by the user: context-free short heading must not mark a personal book covered nor be found as copied text; engine repo Otzaria/otzaria_search_engine, output = patches in prbody (no push/PR); notes/7318e.md; result prbody/7318e-fix)
 7022dq bug (15.12 PRIORITY — independent QA of READY 7022d (issue #7022) + REAL SHOTS with a local fake endpoint; notes/7022dq.md; result prbody/7022dq-qa)
