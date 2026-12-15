@@ -118,3 +118,22 @@ test/printing/printing_screen_requested_range_test.dart | kept | batch ta7-11 (p
 test/printing/printing_screen_whole_book_range_test.dart | kept | batch ta7-11
 test/printing/printing_screen_system_font_test.dart | kept | batch ta7-11 (partial)
 (env: flutter 3.50.1 in /home/user/flutter, scratch worktree /home/user/work; ~150 files still unaudited in the area: remaining pdf_book large files, book_common, tzurat_hadaf, printing, history views)
+test/book_common/utils/commentary_flat_items_anchor_test.dart | removed 1 dup | batch ta7-12 (branch test/audit-book-common-ta7-12, prbody/ta7-12-fix)
+test/book_common/utils/commentary_flat_items_test.dart | kept | batch ta7-12
+test/book_common/utils/book_sort_order_test.dart | kept | batch ta7-12
+test/book_common/view/book_sort_order_controls_test.dart | kept | batch ta7-12 (partial: first 170 lines)
+test/book_common/utils/commentary_type_filter_test.dart | kept | batch ta7-12 (partial: first 170 lines)
+test/book_common/utils/commentary_plugin_menu_entries_test.dart | kept | batch ta7-12
+test/pdf_book/pdf_plugin_menu_entries_test.dart | kept | batch ta7-12
+test/book_common/selection/selection_hit_test_test.dart | kept | batch ta7-12 (names only)
+test/book_common/selection/commentary_selection_test.dart | kept | batch ta7-12 (names only)
+test/book_common/selection/structural_selection_test.dart | kept | batch ta7-12 (names only)
+test/book_common/selection/selected_text_restore_stress_test.dart | kept | batch ta7-12 (names + first 90 lines)
+test/tzurat_hadaf/talmud_daf_index_map_test.dart | kept | batch ta7-12
+test/tzurat_hadaf/talmud_daf_availability_test.dart | kept | batch ta7-12
+test/tzurat_hadaf/daf_source_identity_test.dart | kept | batch ta7-12
+test/tzurat_hadaf/fixed_page_source_entry_test.dart | kept | batch ta7-12 (partial)
+test/tzurat_hadaf/daf_reader_geometry_test.dart | kept | batch ta7-12
+(read by test names only, not yet full-body: pdf_search_submit/result_toolbar/match_centering/restored_search_pane/pending_book_path/whole_word_reload/index_restorer/error_message, history location resolver/display/search_display — rescan fully next run)
+(counts: bookmarks 117/1skip branch=base; pdf_book branch 1278 vs base 1279; book_common branch 521 vs base 522)
+(~140 files of the area still not fully audited; clock note: 08:05Z after start 07:31Z)
