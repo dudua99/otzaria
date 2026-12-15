@@ -1,0 +1,325 @@
+name: Transfer original Full installer in parts
+on:
+  push:
+    branches: [build/package-windows-1b20b609]
+    paths: ['.github/workflows/transfer-existing-full.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify original artifact ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/dudua99/otzaria/actions/artifacts/16894673239 > metadata.json
+          jq -e '.name == "otzaria-windows-installer-full" and .expired == false and .size_in_bytes == 2246024259 and .digest == "sha256:a098b2c485673fc43d28e7547f09c0b061b4ba59525d7033e134767f17c0d629" and .workflow_run.id == 49564529503 and .workflow_run.head_sha == "1b20b60960734116b1d5e9aa710216046c51c59b"' metadata.json
+          curl --fail --location --silent --show-error --retry 3 --max-time 1200 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/dudua99/otzaria/actions/artifacts/16894673239/zip -o full.zip
+          test "$(stat -c %s full.zip)" = 2246024259
+          echo 'a098b2c485673fc43d28e7547f09c0b061b4ba59525d7033e134767f17c0d629  full.zip' | sha256sum -c -
+      - name: Extract the original EXE and split only for transfer
+        id: split
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import zipfile, pathlib, hashlib, json, os
+          from shutil import copyfileobj
+          with zipfile.ZipFile("full.zip") as z:
+              names = z.namelist()
+              assert len(names) == 1 and names[0].endswith("-windows-full.exe"), names
+              name = pathlib.PurePosixPath(names[0]).name
+              pathlib.Path("transfer").mkdir()
+              whole = hashlib.sha256()
+              total = 0
+              parts = []
+              with z.open(names[0]) as src:
+                  for i in range(32):
+                      data = src.read(85 * 1024 * 1024)
+                      if not data:
+                          break
+                      if i == 0:
+                          assert data[:2] == b"MZ", "not a Windows executable"
+                      whole.update(data)
+                      total += len(data)
+                      filename = f"otzaria-full.exe.part-{i:02d}"
+                      pathlib.Path("transfer", filename).write_bytes(data)
+                      parts.append(dict(name=filename, size=len(data), sha256=hashlib.sha256(data).hexdigest()))
+                  assert not src.read(1), "more than 32 parts required"
+              assert total == z.getinfo(names[0]).file_size
+          m = dict(source_commit="1b20b60960734116b1d5e9aa710216046c51c59b", source_artifact=16894673239, source_zip_sha256="a098b2c485673fc43d28e7547f09c0b061b4ba59525d7033e134767f17c0d629", file_name=name, size=total, sha256=whole.hexdigest(), parts=parts)
+          pathlib.Path("transfer/otzaria-full-transfer.json").write_text(json.dumps(m, indent=2) + "\n")
+          print(f"{name} | {total} bytes | SHA256 {whole.hexdigest()} | {len(parts)} parts")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"count={len(parts)}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(f"{name} | {total} bytes | SHA256 {whole.hexdigest()} | {len(parts)} parts\n")
+          PY
+          rm full.zip
+      - name: Upload transfer verification manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-manifest
+          path: transfer/otzaria-full-transfer.json
+          if-no-files-found: error
+      - name: Upload Full transfer part 00
+        if: steps.split.outputs.count > 0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-00
+          path: transfer/otzaria-full.exe.part-00
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 01
+        if: steps.split.outputs.count > 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-01
+          path: transfer/otzaria-full.exe.part-01
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 02
+        if: steps.split.outputs.count > 2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-02
+          path: transfer/otzaria-full.exe.part-02
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 03
+        if: steps.split.outputs.count > 3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-03
+          path: transfer/otzaria-full.exe.part-03
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 04
+        if: steps.split.outputs.count > 4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-04
+          path: transfer/otzaria-full.exe.part-04
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 05
+        if: steps.split.outputs.count > 5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-05
+          path: transfer/otzaria-full.exe.part-05
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 06
+        if: steps.split.outputs.count > 6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-06
+          path: transfer/otzaria-full.exe.part-06
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 07
+        if: steps.split.outputs.count > 7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-07
+          path: transfer/otzaria-full.exe.part-07
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 08
+        if: steps.split.outputs.count > 8
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-08
+          path: transfer/otzaria-full.exe.part-08
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 09
+        if: steps.split.outputs.count > 9
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-09
+          path: transfer/otzaria-full.exe.part-09
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 10
+        if: steps.split.outputs.count > 10
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-10
+          path: transfer/otzaria-full.exe.part-10
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 11
+        if: steps.split.outputs.count > 11
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-11
+          path: transfer/otzaria-full.exe.part-11
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 12
+        if: steps.split.outputs.count > 12
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-12
+          path: transfer/otzaria-full.exe.part-12
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 13
+        if: steps.split.outputs.count > 13
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-13
+          path: transfer/otzaria-full.exe.part-13
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 14
+        if: steps.split.outputs.count > 14
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-14
+          path: transfer/otzaria-full.exe.part-14
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 15
+        if: steps.split.outputs.count > 15
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-15
+          path: transfer/otzaria-full.exe.part-15
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 16
+        if: steps.split.outputs.count > 16
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-16
+          path: transfer/otzaria-full.exe.part-16
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 17
+        if: steps.split.outputs.count > 17
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-17
+          path: transfer/otzaria-full.exe.part-17
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 18
+        if: steps.split.outputs.count > 18
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-18
+          path: transfer/otzaria-full.exe.part-18
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 19
+        if: steps.split.outputs.count > 19
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-19
+          path: transfer/otzaria-full.exe.part-19
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 20
+        if: steps.split.outputs.count > 20
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-20
+          path: transfer/otzaria-full.exe.part-20
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 21
+        if: steps.split.outputs.count > 21
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-21
+          path: transfer/otzaria-full.exe.part-21
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 22
+        if: steps.split.outputs.count > 22
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-22
+          path: transfer/otzaria-full.exe.part-22
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 23
+        if: steps.split.outputs.count > 23
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-23
+          path: transfer/otzaria-full.exe.part-23
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 24
+        if: steps.split.outputs.count > 24
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-24
+          path: transfer/otzaria-full.exe.part-24
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 25
+        if: steps.split.outputs.count > 25
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-25
+          path: transfer/otzaria-full.exe.part-25
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 26
+        if: steps.split.outputs.count > 26
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-26
+          path: transfer/otzaria-full.exe.part-26
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 27
+        if: steps.split.outputs.count > 27
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-27
+          path: transfer/otzaria-full.exe.part-27
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 28
+        if: steps.split.outputs.count > 28
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-28
+          path: transfer/otzaria-full.exe.part-28
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 29
+        if: steps.split.outputs.count > 29
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-29
+          path: transfer/otzaria-full.exe.part-29
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 30
+        if: steps.split.outputs.count > 30
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-30
+          path: transfer/otzaria-full.exe.part-30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload Full transfer part 31
+        if: steps.split.outputs.count > 31
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-full-transfer-31
+          path: transfer/otzaria-full.exe.part-31
+          compression-level: 0
+          if-no-files-found: error
