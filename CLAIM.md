@@ -120,4 +120,9 @@ test/core/windowing/multiview/closed_windows_restart_test.dart | kept | partiall
 test/core/windowing/multiview/view_window_scope_test.dart | kept | partially read (last 3 bodies); the rest names + similarity only
 test/core/windowing/tab_thumbnail_cache_test.dart | kept | partially read (first 5 bodies)
 (the 'scan-level only' list above still applies to everything else)
-SUMMARY 15.12 run: 8 batches pushed (ta11-1..ta11-8): 17 tests removed/merged-away + 7 strengthened; each has prbody/ta11-<b>-fix READY.
+SUMMARY 15.12 run (S1): batches ta11-2..ta11-8 pushed (ta11-1 was the earlier run): 12 duplicate tests removed (3+3+1+2+2+1) and 6 weak tests strengthened (+2 tests enriched by merge); each has prbody/ta11-<b>-fix = READY. Coverage lcov diff = 0 lost lines in every batch; base/branch counts differ only by the removed tests.
+add: last_request_recorder_test, startup_timeline_test, foreground_work_test bodies read -> kept.
+
+test/core/last_request_recorder_test.dart | kept
+test/core/startup_timeline_test.dart | kept
+test/core/foreground_work_test.dart | kept
