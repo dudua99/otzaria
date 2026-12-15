@@ -15,7 +15,7 @@ test/utils/text/css_whitelist_test.dart | kept | isNotNull paired with exact isN
 test/utils/file/sfnt_metadata_reader_test.dart | kept | isNotNull is a null-guard before exact asserts
 test/utils/file/ttc_face_test.dart | kept
 test/utils/navigation/book_opening_policy_test.dart | kept
-test/utils/copy_direct_link_test.dart | kept | isNotNull guard before exact contains/startsWith
+test/utils/copy_direct_link_test.dart | batch ta5-13 (איחוד, 05f9d6849)
 test/utils/talmud_bavli_open_format_test.dart | kept
 test/utils/file/ooxml_formats_pipeline_test.dart | kept
 test/utils/remove_volwels_perf_test.dart | kept | oracle + perf guard
@@ -54,7 +54,7 @@ test/utils/file/markdown_to_otzaria_test.dart | kept | נקרא במלואו (כ
 test/utils/file/rtf_to_otzaria_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
 test/utils/file/word_xml_to_otzaria_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/file/archive_dependency_regression_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
-test/utils/file/archive_extractor_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/archive_extractor_test.dart | batch ta5-12 (הסרת כפילות, 9c6d4c603)
 test/utils/file/atomic_file_publication_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/file/atomic_text_write_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/file/desktop_save_target_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
@@ -100,9 +100,9 @@ test/utils/context_menu_optional_bloc_test.dart | batch ta5-4 (בדיקות הו
 test/utils/context_menu_target_line_links_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
 test/utils/cross_line_highlight_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/download_eta_estimator_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
-test/utils/external_action_dispatcher_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/external_action_dispatcher_test.dart | batch ta5-13 (איחוד, 6613c8527)
 test/utils/external_book_link_resolver_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
-test/utils/file_hidden_utils_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file_hidden_utils_test.dart | batch ta5-13 (איחוד, e14ab90d8)
 test/utils/highlight_link_anchor_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/highlight_match_policy_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
 test/utils/highlight_overlong_query_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
@@ -145,8 +145,8 @@ test/utils/text/heading_slug_test.dart | kept | נקרא במלואו (כל גו
 test/utils/text/html_link_handler_header_scan_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/text/html_slice_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/text/word_at_position_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
-test/utils/text_manipulation_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
-test/utils/toc_parser_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text_manipulation_test.dart | batches ta5-4 (חיזוק 3) + ta5-14 (איחוד 3→1, ראו הקומיט)
+test/utils/toc_parser_test.dart | batch ta5-13 (הסרת כפילות, d3bc6fd55)
 test/utils/toc_ref_lookup_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/toc_section_at_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/ui/commentary_pane_policy_test.dart | batch ta5-6 (איחוד, d84f97fb8)
@@ -171,3 +171,5 @@ test/utils/file/markdown_to_otzaria_test.dart | kept | L400 נבדק: מוטצי
 - 15.12 run 3 (sonnet S5): start 07:31Z. Reading was done by six reviewer passes (one per file group) + own spot checks; candidates verified with mutations in lib (restored). Batches: ta5-3 = test/utils/file/, ta5-4 = test/utils/ root + navigation/. Candidates flagged but NOT yet actioned: docx_golden (determinism/invariant tests), odt dups (L188/746/825), html_book_end_to_end (L176 weak name, L222 dup), markdown_to_otzaria L400 (weak), document_format L130-173, docx_hyperlinks L64/L162, zip_limits L587, mapped_file L37/L67 (POSIX-weak), text_encoding_detection (rule-named dup of corpus fixtures), text_encoding_test.dart (whole file dup of corpus), page_converter_cache (buildMinimalPdf unused parse), byte_size_text L15/L34, commentary_pane_policy refactor, image_decode_size L319, ref_helper L147/L272, split_by_era L115, copy_utils(text) L49.
 
 - 15.12 run 4 (sonnet S5): start 12:27Z. Setup: Flutter 3.50.1 in ~/sdk, libgtk-3-dev (apt-get update first), scratch worktrees. Finished branches ta5-3..6 verification; new batches ta5-7 (docx_golden), ta5-8 (docx_hyperlinks, mapped_file, text_encoding_detection), ta5-9 (text_encoding_test whole file), ta5-10 (ref_helper, ref_key), ta5-11 (text/copy_utils, text/html_link_handler). Note: commit c8695e215 (ref_key) cites a wrong mutation line; correct mutation: ref_key.dart:240 `return buildRefKey(suffix) ?? suffix` -> fixture row fails.
+
+- run 4 (cont.): prbody branches pushed: prbody/ta5-3-fix .. ta5-12-fix (BODY+VERDICT, READY). ta5-13 / ta5-14 bodies to follow. Verification: full test/utils on branch and base — 0 failures everywhere; coverage losses justified in BODY (html_to_otzaria 81/87/89, document_format 202-203, text_encoding BE BOM lines).
