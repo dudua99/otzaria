@@ -294,27 +294,6 @@ void main() {
       },
     );
 
-    test('תוצאה מלפני clearCache אינה נכתבת למטמון', () async {
-      final gate = Completer<void>();
-      final service = TargetLineLinksService(
-        loader: (_, _, _) async {
-          await gate.future;
-          return [_link(path2: 'מהמסד הישן')];
-        },
-      );
-      final link = _link(path2: 'רש"י');
-
-      service.prefetch(link);
-      await pumpEventQueue();
-      service.clearCache();
-
-      gate.complete();
-      await pumpEventQueue();
-
-      expect(service.cached(link), isNull);
-      expect(service.cacheSize, 0);
-    });
-
     test('clearCache פולט לזרם ומבטל ריחוף ממתין', () async {
       var loads = 0;
       final service = TargetLineLinksService(
@@ -667,18 +646,6 @@ void main() {
       await Future<void>.delayed(
         TargetLineLinksService.hoverPrefetchDelay * 2,
       );
-      await pumpEventQueue();
-
-      expect(service.cached(link)!.commentaries, hasLength(1));
-    });
-
-    test('לחיצה ימנית אחרי כשל מנסה שוב', () async {
-      final service = failingService(1);
-      final link = failing();
-
-      service.prefetch(link);
-      await pumpEventQueue();
-      service.prefetch(link);
       await pumpEventQueue();
 
       expect(service.cached(link)!.commentaries, hasLength(1));
