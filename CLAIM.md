@@ -137,7 +137,7 @@ test/plugins/models/plugin_startup_contributions_test.dart | kept | batch ta2-13
 test/plugins/models/plugin_valid_permissions_test.dart | kept | batch ta2-13
 test/plugins/models/plugin_when_condition_test.dart | kept | batch ta2-13
 test/plugins/plugin_api_reference_format_test.dart | kept | batch ta2-13
-test/plugins/plugin_method_versions_test.dart | kept | batch ta2-13
+test/plugins/plugin_method_versions_test.dart | batch ta2-14 (fixed)
 test/plugins/plugin_spec_freshness_test.dart | kept | batch ta2-13
 test/plugins/repository/plugin_registry_repository_test.dart | kept | batch ta2-13
 test/plugins/storage/plugin_correction_draft_store_test.dart | kept | batch ta2-13
@@ -198,3 +198,4 @@ test/plugins/view/widgets/plugin_webview_focus_restorer_test.dart | kept | batch
 test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart | skipped(open PR)
 test/plugins/bridge/plugin_semantic_bridge_test.dart | skipped(open PR)
 test/plugins/storage/plugin_system_database_groups_test.dart | skipped(open PR)
+NOTE: ta2-14 pushed (plugin_method_versions dup removal, verified by 2 mutations). Remaining unverified low-confidence candidates: spec_freshness:287, registry_repository_test:161/387, webview_data_folder_writable_test:72. Rejected by mutation: installed_plugin_test:160, handler_test:1455, set_fullscreen:204.
