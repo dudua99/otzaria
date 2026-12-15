@@ -1,1 +1,1 @@
-claimed 2026-12-15T19:36:48Z UTC: fix 7429s15 (plugin permission enforcement at call time)
+done: prbody/7429s15-fix 72dbf2c07 (branch fix/plugin-calendar-revoked-permission-7429 @ 27530da9a) 2026-12-15T20:10:47Z
