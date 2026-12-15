@@ -1,3 +1,1 @@
-claim fix-7033p
-2026-12-15T07:31:52Z UTC
-worker 99-U9: implement 7033p per notes/7033p.md
+done: prbody/7033p-fix fde2622f209a8aaa2b49a40c79e3e7266976b85e (NOT READY: PR #7041 merged)
