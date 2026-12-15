@@ -1,2 +1,2 @@
 claim fix-5994s14b
-2026-12-15 21:16:54 UTC worker 00-F: SWEEP recheck/fix of issue #5994 (freeze 42s)
+done: prbody/5994s14b-fix 0d0e116110aff5062317f67335f8e708527eb44c (2026-12-15 21:17:30 UTC)
