@@ -126,3 +126,4 @@ add: last_request_recorder_test, startup_timeline_test, foreground_work_test bod
 test/core/last_request_recorder_test.dart | kept
 test/core/startup_timeline_test.dart | kept
 test/core/foreground_work_test.dart | kept
+test/core/sqlite_memory_release_test.dart | kept | read (observer tests distinct, fake-clock strong)
