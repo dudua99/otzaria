@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7374s14d suggestion (15.12 PRIORITY — continue 7374s14c (NEEDS REPORT answered): report facts in notes/in/7374-report.md; read prbody/7374s14c-fix first; result prbody/7374s14d-fix)
 7443q bug (15.12 PRIORITY — independent QA of READY 7443-fix (issue #7443); notes/7443q.md; result prbody/7443q-qa)
 7318e2 bug (15.12 PRIORITY — ENGINE fix round 2 after NOT READY QA: blank line after heading still covered, 20–80× first-call cost, moved-text path untested; notes/7318e2.md + notes/in/7318e-qa.md; result prbody/7318e2-fix)
 7443 bug (15.12 PRIORITY — ms 0.9.99 new app report: tab hover thumbnail stays at the old window size after resize; notes/7443.md; result prbody/7443-fix)
