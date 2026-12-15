@@ -247,7 +247,7 @@ test/tool/perf_probe/installed_plugin_probe_test.dart | kept | batch ta4-24 (all
 test/tool/perf_probe/pdf_book_reader_probe_native_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/pdf_book_reader_probe_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/pdf_case_fixture_test.dart | kept | batch ta4-24 (all bodies read)
-test/tool/perf_probe/pdf_multi_window_test.dart | kept | batch ta4-24 (all names + ~60% of bodies read; rest sampled)
+test/tool/perf_probe/pdf_multi_window_test.dart | kept | batch ta4-24 (bodies read to line ~800 and all names; rest not read in full)
 test/tool/perf_probe/pdf_reader_case_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/pdf_reader_probe_native_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/pdf_reader_probe_test.dart | kept | batch ta4-24 (all bodies read)
@@ -256,7 +256,7 @@ test/tool/perf_probe/pdf_text_profile_report_test.dart | kept | batch ta4-24
 test/tool/perf_probe/pdf_text_profile_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/perf_recorder_test.dart | kept | batch ta4-24
 test/tool/perf_probe/probe_binding_test.dart | kept | batch ta4-24
-test/tool/perf_probe/report_test.dart | name-level only (names + assertion-shape scan, bodies not all read) | batch ta4-24 — RE-AUDIT
+test/tool/perf_probe/report_test.dart | kept | batch ta4-24 (bodies read to line ~1000 and all names; tail 1000-1297 not read in full)
 test/tool/perf_probe/search_first_paint_test.dart | kept | batch ta4-24 (all bodies read)
 test/tool/perf_probe/webview_probe_metrics_test.dart | kept | batch ta4-24
 test/tool/perf_probe/webview_probe_window_test.dart | kept | batch ta4-24 (all bodies read)
