@@ -1,1 +1,1 @@
-2026-12-15T20:17:09Z worker 00-A: independent QA + shot check of prbody/4394d4-fix per notes/4394d4q.md -> prbody/4394d4q-qa
+2026-12-15T20:50:20Z done: prbody/4394d4q-qa 25cdbe6618 (READY; pushed 9c7d69994+8966db8a9 to feat/commentary-marker-tiers-4394-c)
