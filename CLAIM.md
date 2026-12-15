@@ -21,9 +21,146 @@ test/utils/file/ooxml_formats_pipeline_test.dart | kept
 test/utils/remove_volwels_perf_test.dart | kept | oracle + perf guard
 test/utils/replace_holy_names_perf_test.dart | kept | oracle + perf guard
 
+test/utils/file/text_encoding_corpus_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/text_encoding_detection_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/text_encoding_fuzz_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/text_encoding_models_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/file/text_encoding_performance_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/text_encoding_pipeline_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/text_encoding_real_corpus_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/text_encoding_regression_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/text_encoding_tables_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text_encoding_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/cfb_reader_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/convert_document_file_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/document_format_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/docx_golden_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/docx_to_otzaria_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/file/format_registry_consistency_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/html_to_otzaria_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/legacy_word_properties_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/malformed_document_hardening_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/file/odt_to_otzaria_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/word_number_format_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/convert_document_file_async_io_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/converter_versions_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/docx_cache_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/docx_hyperlinks_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/epub_to_otzaria_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/file/html_book_end_to_end_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/legacy_word_pictures_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/legacy_word_to_otzaria_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/markdown_to_otzaria_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/rtf_to_otzaria_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/file/word_xml_to_otzaria_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/archive_dependency_regression_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/archive_extractor_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/atomic_file_publication_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/atomic_text_write_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/desktop_save_target_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/download_space_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/file_book_path_resolver_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/file_picker_dependency_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/file_picker_directory_consumers_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/file_picker_directory_history_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/mapped_file_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/mobile_pdf_export_core_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/mobile_pdf_export_models_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/mobile_pdf_export_service_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/native_font_families_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/native_sha256_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/plain_text_book_off_main_isolate_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/read_file_backed_book_text_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/file/save_file_with_extension_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/save_target_name_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/system_font_directories_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/system_font_locator_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/tar_stream_extractor_alias_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/tar_stream_extractor_limits_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/tar_stream_extractor_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/user_font_importer_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/file/user_fonts_directory_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/windows_library_preload_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/zip_entry_io_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/file/zip_extractor_service_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/zip_limits_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/zstd_library_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/zstd_patch_decoder_safety_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/zstd_patch_decoder_verified_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/zstd_source_verified_extraction_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/zstd_stream_extractor_adversarial_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/zstd_stream_extractor_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/book_format_icon_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/book_open_coordinator_mark_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/calendar_days_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/canonical_json_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/closest_toc_entry_index_equivalence_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/commentary_context_menu_pin_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/context_menu_optional_bloc_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/context_menu_target_line_links_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/cross_line_highlight_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/download_eta_estimator_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/external_action_dispatcher_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/external_book_link_resolver_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file_hidden_utils_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/highlight_link_anchor_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/highlight_match_policy_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/highlight_overlong_query_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/html_space_entities_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/http_redirect_download_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/link_helpers_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/link_target_selection_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/many_listener_value_notifier_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/move_directory_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/navigation/book_open_coordinator_batch_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/navigation/book_open_coordinator_close_return_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/navigation/book_open_coordinator_new_instance_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/navigation/otzar_utils_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/navigation/view_switch_reuses_open_tab_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/normalize_for_find_ref_match_equivalence_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/page_converter_cache_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/page_converter_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/page_map_builder_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/pdf_anchor_cache_entry_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text/html_link_handler_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/provider_devtools_dependency_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/quote_context_units_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ref_from_db_line_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ref_from_toc_list_equivalence_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ref_helper_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ref_key_mark_prefilter_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ref_key_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ref_key_title_tokens_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ref_key_tokenizer_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/reference_from_page_number_oracle_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/remove_punctuation_equivalence_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/remove_punctuation_quotes_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/split_by_era_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/talmud_bavli_library_open_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/text/byte_size_text_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text/copy_utils_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text/find_ref_text_matching_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text/global_search_helper_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text/heading_slug_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text/html_link_handler_header_scan_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text/html_slice_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text/word_at_position_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/text_manipulation_test.dart | batch ta5-4 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
+test/utils/toc_parser_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/toc_ref_lookup_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/toc_section_at_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ui/commentary_pane_policy_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ui/fullscreen_helper_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ui/fullscreen_helper_toggle_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ui/image_decode_size_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/ui/reading_left_pane_policy_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/user_regex_highlight_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+
 ## NOTES (not yet ledgered; partially scanned)
 - scan of whole area for tests without expect: only 'flushPending בלי רשומות מסתיים מיד' (core/error_log_file_test.dart:178), 'unmap is idempotent' (utils/file/mapped_file_test.dart:47) — both fail on a thrown error / hang, so mutation proof for FIX-WEAK not achievable; leave as KEEP.
 - same-named tests in external_action_dispatcher_test.dart (book vs pdf action) are different code paths — not duplicates.
 - no expect(true,..) anywhere in utils/ core/.
 
 - 14.12 run 2 (sonnet): setup needs `apt-get install libgtk-3-dev pkg-config` (rust build of super_native_extensions). Scan for tests without expect / weak isNotNull done over whole utils/: only html_link_handler needed fixing. Remaining ~130 files not individually read.
+
+- 15.12 run 3 (sonnet S5): start 07:31Z. Reading was done by six reviewer passes (one per file group) + own spot checks; candidates verified with mutations in lib (restored). Batches: ta5-3 = test/utils/file/, ta5-4 = test/utils/ root + navigation/. Candidates flagged but NOT yet actioned: docx_golden (determinism/invariant tests), odt dups (L188/746/825), html_book_end_to_end (L176 weak name, L222 dup), markdown_to_otzaria L400 (weak), document_format L130-173, docx_hyperlinks L64/L162, zip_limits L587, mapped_file L37/L67 (POSIX-weak), text_encoding_detection (rule-named dup of corpus fixtures), text_encoding_test.dart (whole file dup of corpus), page_converter_cache (buildMinimalPdf unused parse), byte_size_text L15/L34, commentary_pane_policy refactor, image_decode_size L319, ref_helper L147/L272, split_by_era L115, copy_utils(text) L49.
