@@ -1,1 +1,1 @@
-2026-12-15T20:24:55Z worker 00-A: independent QA of prbody/ta5-8-fix per notes/testaudit.md section 4
+2026-12-15T20:35:52Z worker 00-A: done: prbody/ta5-8-qa 194b2b9f6 (branch head e63beec77 unchanged)
