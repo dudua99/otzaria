@@ -2,6 +2,8 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7333s14b bug (15.12 PRIORITY — fix round 2 after NOT READY QA: tooltip still covers neighbor, compact rail regressed; notes/7333s14b.md; result prbody/7333s14b-fix)
+7153fq bug (15.12 PRIORITY — independent QA of READY 7153f (issue #7153); notes/7153fq.md; result prbody/7153fq-qa)
 7279dq bug (15.12 PRIORITY — independent QA of READY 7279d (issue #7279); notes/7279dq.md; result prbody/7279dq-qa)
 6988dq bug (15.12 PRIORITY — independent QA of READY 6988d (issue #6988); notes/6988dq.md; result prbody/6988dq-qa)
 4394d4 feature (14.12 PRIORITY — round 4 of our DRAFT PR #7346 after Bshlomecha's review: Netivot one style + Ketzot bold, stronger tier tones, spacing bug around markers; notes/4394d4.md; result prbody/4394d4-fix)
