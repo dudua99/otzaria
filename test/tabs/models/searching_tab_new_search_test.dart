@@ -70,18 +70,18 @@ void main() {
       SearchDefaults.saveAnyOrderDefault(false);
     });
 
-    test('בלי שמירה: מרווח בין מילים, כל המילים ולפי הסדר', () {
+    test('בלי שמירה: מרווח בין מילים, כל המילים ובכל סדר (issue #7284)', () {
       expect(
         SearchDefaults.loadMatchPolicyDefault(),
         SearchMatchPolicy.standard,
       );
-      expect(SearchDefaults.loadAnyOrderDefault(), isFalse);
+      expect(SearchDefaults.loadAnyOrderDefault(), isTrue);
       final config = newSearch(
         mode: SearchMode.advanced,
       ).searchBloc.state.configuration;
       expect(config.proximityScope, SearchScope.wordDistance);
       expect(config.wordMatchMode, WordMatchMode.all);
-      expect(config.anyOrder, isFalse);
+      expect(config.anyOrder, isTrue);
     });
 
     test('חיפוש חדש נפתח בטווח ובסדר השמורים', () {

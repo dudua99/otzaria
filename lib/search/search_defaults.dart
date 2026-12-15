@@ -379,12 +379,15 @@ class SearchDefaults {
 
   static const _anyOrderKey = 'key-search-default-any-order';
 
-  /// ברירת המחדל השמורה ל"בכל סדר"; בלי שמירה — לפי הסדר המקורי.
+  /// ברירת המחדל השמורה ל"בכל סדר". בלי שמירה: בספרייה — בכל סדר, כלומר
+  /// "שמור על סדר המילים המקורי" כבוי (issue #7284); בתוך ספר — לפי הסדר,
+  /// כדי שההקלדה תישאר חיפוש מקומי.
   static bool loadAnyOrderDefault({
     SearchDefaultsScope scope = SearchDefaultsScope.library,
   }) {
-    if (!Settings.isInitialized) return false;
-    return _read<bool>(_anyOrderKey, scope) ?? false;
+    final factoryDefault = scope == SearchDefaultsScope.library;
+    if (!Settings.isInitialized) return factoryDefault;
+    return _read<bool>(_anyOrderKey, scope) ?? factoryDefault;
   }
 
   /// שומר את [anyOrder] כברירת המחדל לחיפושים חדשים.

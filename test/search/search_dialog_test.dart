@@ -2068,7 +2068,7 @@ Future<void> main() async {
         expect(SearchDefaults.loadModeDefault(), SearchMode.advanced);
         expect(SearchDefaults.loadDefaults(), isEmpty);
         expect(SearchDefaults.loadDistanceDefault(SearchMode.advanced), 0);
-        expect(SearchDefaults.loadAnyOrderDefault(), isFalse);
+        expect(Settings.containsKey('key-search-default-any-order'), isFalse);
       });
 
       testWidgets('ביטול אינו שומר דבר', (tester) async {
@@ -2777,7 +2777,8 @@ Future<void> main() async {
     testWidgets('בחיפוש רגיל הסדר הוא צ\'יפ תחת "אפשרויות נוספות"', (
       WidgetTester tester,
     ) async {
-      SearchDefaults.rememberSessionAnyOrder(false);
+      // כמו ברירת המחדל של התוכנה: בכל סדר, הצ'יפ כבוי (issue #7284).
+      SearchDefaults.saveAnyOrderDefault(true);
       await openDialog(tester, mode: SearchMode.exact);
       final chip = find.byKey(const ValueKey('search-word-order-chip'));
       expect(chip, findsNothing);
@@ -2787,12 +2788,12 @@ Future<void> main() async {
       );
 
       await _openMoreOptions(tester);
-      expect(tester.widget<FilterChip>(chip).selected, isTrue);
+      expect(tester.widget<FilterChip>(chip).selected, isFalse);
       await tester.ensureVisible(chip);
       await tester.pumpAndSettle();
       await tester.tap(chip);
       await tester.pumpAndSettle();
-      expect(tester.widget<FilterChip>(chip).selected, isFalse);
+      expect(tester.widget<FilterChip>(chip).selected, isTrue);
 
       await tester.enterText(find.byType(TextField).first, 'חכמה בינה');
       await tester.pumpAndSettle();
@@ -2802,18 +2803,33 @@ Future<void> main() async {
       final tab = captured.whereType<AddTab>().single.tab as SearchingTab;
       addTearDown(tab.dispose);
       expect(tab.searchBloc.state.configuration.searchMode, SearchMode.exact);
-      expect(tab.searchBloc.state.anyOrder, isTrue);
+      expect(tab.searchBloc.state.anyOrder, isFalse);
     }, skip: !engineReady);
 
-    testWidgets('צ\'יפ "בכל סדר" פעיל פותח את "אפשרויות נוספות" מעצמו', (
+    testWidgets('צ\'יפ סדר שונה מברירת המחדל פותח את "אפשרויות נוספות" מעצמו', (
       WidgetTester tester,
     ) async {
-      SearchDefaults.rememberSessionAnyOrder(true);
+      SearchDefaults.rememberSessionAnyOrder(false);
       await openDialog(tester, mode: SearchMode.exact);
       final chip = find.byKey(const ValueKey('search-word-order-chip'));
       expect(chip, findsOneWidget);
-      expect(tester.widget<FilterChip>(chip).selected, isFalse);
+      expect(tester.widget<FilterChip>(chip).selected, isTrue);
     }, skip: !engineReady);
+
+    testWidgets(
+      'ברירת מחדל אישית "שמור על הסדר" אינה פותחת את "אפשרויות נוספות"',
+      (
+        WidgetTester tester,
+      ) async {
+        SearchDefaults.saveAnyOrderDefault(false);
+        await openDialog(tester, mode: SearchMode.exact);
+        expect(
+          find.byKey(const ValueKey('search-word-order-chip')),
+          findsNothing,
+        );
+      },
+      skip: !engineReady,
+    );
 
     testWidgets(
       'ברירות המחדל נפתחות בתת־תפריט ו־Escape משאיר את הדיאלוג פתוח',
@@ -2849,7 +2865,8 @@ Future<void> main() async {
       SearchDefaults.rememberSessionMatchPolicy(
         const SearchMatchPolicy(proximityScope: SearchScope.sameParagraph),
       );
-      SearchDefaults.rememberSessionAnyOrder(false);
+      // ברירת מחדל אישית: שמור על הסדר.
+      SearchDefaults.saveAnyOrderDefault(false);
       await openDialog(tester);
       expect(dialogKeepsOrder(tester), isTrue);
 
