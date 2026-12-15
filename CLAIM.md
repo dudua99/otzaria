@@ -1,3 +1,2 @@
-claim qa-ta4-16
-start: 2026-12-15 15:47:43 UTC
-what: independent QA of prbody/ta4-16-fix per notes/testaudit.md section 4; result prbody/ta4-16-qa
+done: prbody/ta4-16-qa 27d785304 (READY, no fix commits; branch head 09cf4a41b)
+2026-12-15 16:03:39 UTC
