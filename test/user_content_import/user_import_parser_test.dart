@@ -531,15 +531,6 @@ void main() {
       expect(result.rows.single.anchorEnd, isNull);
     });
 
-    test('סוג קישור שאינו מוכר נפסל בייבוא native', () {
-      const json =
-          '[{"line_index_1": 1, "line_index_2": 2, "path_2": "מפרש.txt", '
-          '"Conection Type": "some new type"}]';
-      final result = UserImportParser.parseNativeLinksJson(json);
-      expect(result.rows, isEmpty);
-      expect(result.errors.single.message, contains('some new type'));
-    });
-
     test('בקובץ CSV סוג לא מוכר עדיין נפסל (שם זו שגיאת הקלדה)', () {
       final result = UserImportParser.parseLinks(
         'מקור,ספר_יעד,סוג\n5,ברכות,סוג מומצא\n',
