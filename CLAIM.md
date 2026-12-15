@@ -1,3 +1,2 @@
 claim qa-7339r2
-2026-12-15 20:53:01 UTC
-QA per QA.md of fix/plugin-entrypoint-missing-message-7339 (7339r2-fix)
+done: prbody/7339r2-qa c7d6cab21b332b04c41c571d341f5d8c82ecdd86 (2026-12-15 21:14:05 UTC)
