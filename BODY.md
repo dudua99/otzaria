@@ -1,6 +1,6 @@
 ## מה השתנה
 
-קובץ אחד, `test/semantic_search/semantic_model_catalog_test.dart`: הוסרה בדיקה אחת שאינה בודקת דבר ("offline and disabled refresh never fetch a catalogue"). שאר הבדיקות בקובץ והבדיקות האחיות בתיקייה (חיפוש חכם: מאגר, דיאלוג, מסך תוצאות, התקנה מקבצים מוכנים ועוד) נבדקו מול אותו קוד ונשארו כמות שהן.
+קובץ אחד, `test/semantic_search/semantic_model_catalog_test.dart`: הוסרה בדיקה אחת שאינה בודקת דבר ("offline and disabled refresh never fetch a catalogue"). נסרקו עוד קבצים בתיקייה (בלי שינוי): `semantic_search_session_test.dart`, `semantic_search_bloc_test.dart`, `semantic_mode_gate_test.dart`, `semantic_query_options_test.dart`, `semantic_search_tab_test.dart`, `semantic_slow_search_log_test.dart`, `semantic_work_status_test.dart`, `semantic_data_ownership_test.dart`, `semantic_personal_scope_engine_test.dart`, `semantic_staged_model_compatibility_test.dart`, `semantic_user_book_concurrency_test.dart`, `semantic_legacy_model_cleanup_test.dart`, `smart_result_highlight_test.dart`.
 
 | # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה) |
 |---|---|---|---|---|---|---|
