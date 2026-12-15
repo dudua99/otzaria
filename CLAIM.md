@@ -47,3 +47,18 @@ test/plugins/bloc/plugin_system_bloc_hidden_test.dart | kept | batch ta2-3
 test/plugins/models/plugin_network_allowlist_branch_sync_test.dart | kept | batch ta2-3
 test/plugins/models/plugin_install_decision_test.dart | kept | batch ta2-3
 NOTE: run 3 (20:15 UTC 14.12): fresh env (Flutter 3.50.1, libgtk-3-dev). Read the files above in full + automated scan over all 164 remaining non-services files (tests without expect/verify, tautologies, isNotNull/isA-only, duplicate names across files): no no-op or duplicate found; weak-assertion hits (isA/isNotNull) were all accompanied by value assertions. No batch branch pushed. ~145 files still only scan-level audited.
+NOTE: run 4 (15.12 07:31Z, worker S2): 7 sub-readers read every test body of all 147 non-services files left (list: plugins/ minus ledger minus open-PR files); candidates verified by mutation before any change.
+test/plugins/utils/plugin_icon_resolver_test.dart | batch ta2-4 (fixed)
+test/plugins/models/plugin_book_identity_test.dart | batch ta2-5 (fixed)
+test/plugins/models/plugin_network_allowlist_test.dart | batch ta2-5 (fixed)
+test/plugins/storage/plugin_system_database_install_test.dart | batch ta2-6 (fixed)
+test/plugins/storage/plugin_system_database_reorder_test.dart | batch ta2-6 (fixed)
+test/plugins/bridge/plugin_bridge_adapter_test.dart | batch ta2-7 (fixed)
+test/plugins/bridge/plugin_bridge_book_details_api_test.dart | batch ta2-7 (fixed)
+test/plugins/bridge/plugin_bridge_permission_table_test.dart | batch ta2-7 (fixed)
+test/plugins/declarative/declarative_program_compiler_test.dart | batch ta2-8 (fixed)
+test/plugins/declarative/declarative_plugin_host_service_test.dart | batch ta2-8 (fixed)
+test/plugins/view/webview_environment_holder_test.dart | batch ta2-9 (fixed)
+test/plugins/view/plugin_tab_page_entrypoint_test.dart | batch ta2-9 (fixed)
+test/plugins/view/widgets/plugin_drop_zone_test.dart | batch ta2-9 (fixed)
+test/plugins/view/plugin_search_field_actions_test.dart | batch ta2-9 (fixed)
