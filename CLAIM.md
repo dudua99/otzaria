@@ -44,3 +44,65 @@ BATCH ta13-6 DONE (test/audit-indexing-ta13-6 head f2ec1ee42, prbody/ta13-6-fix)
 BATCH ta13-7 DONE (test/audit-find-ref-ta13-7 head 86367eb1a, prbody/ta13-7-fix): FIX-WEAK x3 — reference_books_cache_race_test:311, find_ref_preference_store_test:492, find_ref_dibbur_test:188 (partial files). Tried & dropped: dialog_view:1978 (old test already catches the crash), attached_find_ref_worker_batch:325 (no mutation), pdf_outline_prewarm:61 (no distinguishing mutation).
 BATCH ta13-8 DONE (test/audit-semantic-feedback-ta13-8 head 78052c5fb, prbody/ta13-8-fix): FIX-WEAK x3 — search_feedback_concurrency_test:75, semantic_results_screen_test:1586+1597 (partial files). Findings NOT acted on: semantic_model_catalog_test:722 'offline and disabled refresh never fetch a catalogue' is VACUOUS — refresh() only loads the cache, the catalogue fetch is in the download job (_refreshCatalog), and 'disabled' (dataEnabled=false) still fetches in enableAndDownload; a real fix needs a job-level offline test with the 3 offline gates mutated (lib:278,306,1497) — not proven yet. search_feedback_service_test:576 weak assertion: old test already fails under the cap mutation, so keep. NEXT: remaining candidates in the list above (commentators:152 DUP, conjunction:64 DUP, restart/session DUPs, race_test:194/287, pdf_text_timeout, library_batch:630, personal_ranking:1000/1118, personal_books:358, indexing_resource_policy:67, pdf_indexing_document:507, onnx adapter:295); then real line-by-line audit of the agent-read files.
 BATCH ta13-10 DONE (test/audit-indexing-ta13-10 head 0d4090cb6, prbody/ta13-10-fix): DUP x1 indexing_resource_policy_test:67 (file fully read by me: kept others). Checked & dropped: find_ref_commentators:152 (different input: no targetBookId), find_ref_conjunction:64 (mutation of titleMatchTokensOf does not hit it; keep).
+
+RUN 2026-12-15T12:27Z (S8 ta13, fresh worker; start 12:27Z). Files below were READ IN FULL by me (every test body), compared with same-unit siblings; ledger format `path | kept | batch`:
+test/search_feedback/search_feedback_events_test.dart | kept | batch ta13-11
+test/search_feedback/search_feedback_queue_test.dart | kept | batch ta13-11
+test/search_feedback/search_feedback_multiwindow_test.dart | kept | batch ta13-11
+test/search_feedback/search_feedback_service_test.dart | kept | batch ta13-11 (candidate :397/:576 re-checked: unique assertions, keep)
+test/search_feedback/search_feedback_concurrency_test.dart | kept | batch ta13-11 (the :75 fix is on branch ta13-8)
+test/indexing/utils/book_source_hashes_test.dart | kept | batch ta13-11
+test/indexing/utils/pending_reindex_store_test.dart | kept | batch ta13-11
+test/indexing/models/indexing_run_diagnostics_test.dart | kept | batch ta13-11
+test/indexing/utils/indexing_crash_canary_test.dart | kept | batch ta13-11
+test/indexing/services/indexing_failure_reporter_test.dart | kept | batch ta13-11
+test/indexing/services/release_index_builder_cli_test.dart | kept | batch ta13-11
+test/indexing/services/indexing_wakelock_test.dart | kept | batch ta13-11
+test/indexing/indexing_work_status_test.dart | kept | batch ta13-11
+test/indexing/utils/book_facet_metadata_cache_test.dart | kept | batch ta13-11
+test/indexing/repository/indexing_failure_classifier_test.dart | kept | batch ta13-11
+test/indexing/repository/pdf_index_setting_native_test.dart | kept | batch ta13-11
+test/indexing/repository/pdf_book_bytes_equivalence_test.dart | kept | batch ta13-11
+test/indexing/repository/text_book_bytes_equivalence_test.dart | kept | batch ta13-11
+test/indexing/repository/pdf_text_timeout_test.dart | kept | batch ta13-11 (full read; the candidate DUPs :286/:310/:337 are not duplicates — different inputs/assertions)
+test/semantic_search/semantic_search_session_test.dart | kept | batch ta13-11
+test/semantic_search/semantic_search_bloc_test.dart | kept | batch ta13-11
+test/semantic_search/semantic_query_options_test.dart | kept | batch ta13-11
+test/semantic_search/semantic_search_tab_test.dart | kept | batch ta13-11
+test/semantic_search/semantic_slow_search_log_test.dart | kept | batch ta13-11
+test/semantic_search/semantic_work_status_test.dart | kept | batch ta13-11
+test/semantic_search/semantic_legacy_model_cleanup_test.dart | kept | batch ta13-11 (names-near-duplicates 68/473, 83/484 are install-path vs removeData-path: different code)
+test/find_ref/find_ref_recent_store_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_result_subtitle_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_alt_toc_chapter_number_test.dart | kept | batch ta13-11
+test/find_ref/attached_find_ref_worker_queue_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_tractate_number_repository_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_talmud_bavli_pdf_filter_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_deep_link_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_cancellation_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_dedupe_sqlite_test.dart | kept | batch ta13-11 (test 1 is a sub-input of test 2; kept as minimal repro, no mutation proof of redundancy)
+test/find_ref/find_ref_ranking_transitivity_test.dart | kept | batch ta13-11
+test/find_ref/book_title_spelling_priority_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_named_book_before_commentaries_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_death_year_order_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_generation_era_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_tractate_number_bavli_first_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_chapter_before_section_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_masechet_prefix_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_genre_prefix_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_amud_mark_query_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_daf_citation_exact_line_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_daf_section_test.dart | kept | batch ta13-11
+test/find_ref/find_ref_volume_and_numeral_test.dart | kept | batch ta13-11
+test/find_ref/attached_find_ref_worker_background_test.dart | kept | batch ta13-11
+test/find_ref/quoted_words_of_oracle_test.dart | kept | batch ta13-11 (3rd test is a weaker twin of test 2, not removed)
+Files with changes in batch ta13-11 (branch test/audit-find-ref-ta13-11 head 650f49ebd, prbody/ta13-11-fix READY; test/find_ref 1244/0/6 base vs 1241/0/6 branch; coverage lost 0):
+test/find_ref/reference_books_cache_race_test.dart | batch ta13-11 (DUP x2; file read in full)
+test/find_ref/find_ref_attached_library_test.dart | batch ta13-11 (DUP x1; only the worker group + neighbours read: partial)
+test/find_ref/find_ref_repository_test.dart | batch ta13-11 (FIX-WEAK x3 at :1689 :2198 :3154; partial: read ~1640-2260, 3100-3260, 4600+ names only)
+test/find_ref/find_ref_book_name_match_test.dart | batch ta13-11 (FIX-WEAK x1 :378; partial: read 1-30, 335-413)
+test/find_ref/find_ref_acronym_match_test.dart | batch ta13-11 (FIX-WEAK x1 :497; partial)
+test/find_ref/find_ref_commentators_test.dart | batch ta13-11 (FIX-WEAK x2 :67/:84; read 60-200, partial)
+test/find_ref/reference_books_cache_persistent_outline_test.dart | batch ta13-11 (NOOP x1 sentinel :113; read 40-125, partial)
+Dropped this run (no proof / not real): find_ref_repository_test 'רב-מילים' ranking test (matchRank 2 hits with non-contiguous tokens are dropped by the repo, so a swap of orderIndex made it vacuous — the real token-wise path needs a different fixture); attached_library 'עבודה מאוגדת'/'עבודה תקועה' (unique); personal_ranking:1000 vs :1025 (no mutation separates them); quoted_words oracle test 3 (cheap, kept).
+PATTERN FOUND (use for remaining files): (1) conditional asserts `if (x != -1)` / `a == -1 || a > 0` that vacuously pass; (2) the expected winner already first by orderIndex/input order; (3) guard tests whose input trips two guards at once (name promises one). Look for these in the unaudited files.
