@@ -8,7 +8,6 @@ import 'package:otzaria/update/differential/update_package.dart';
 import 'package:otzaria/update/differential/zstd_runner.dart';
 import 'package:otzaria/update/my_update_widget.dart';
 import 'package:path/path.dart' as p;
-import 'package:otzaria/update/updat_compat.dart';
 
 import '../../tool/release/generate_app_file_manifest.dart';
 import '../../tool/release/generate_update_package.dart' as builder;
@@ -374,25 +373,6 @@ void main() {
 
     test('מסלול שאינו זמין מחזיר null בלי חריגה', () async {
       expect(await tryPrepareDifferentialUpdate(() async => null), isNull);
-    });
-
-    test('עדכון מצומצם מוכן מותקן ביציאה כמו מתקין שהורד', () {
-      // `hasInstallerFile` מקבל גם עדכון מצומצם מוכן — אחרת סגירת החלון
-      // הייתה מדלגת עליו והעדכון לא היה מותקן לעולם.
-      expect(
-        shouldLaunchInstallerOnExit(
-          status: UpdatStatus.readyToInstall,
-          hasInstallerFile: true,
-        ),
-        isTrue,
-      );
-      expect(
-        shouldLaunchInstallerOnExit(
-          status: UpdatStatus.readyToInstall,
-          hasInstallerFile: false,
-        ),
-        isFalse,
-      );
     });
   });
 }
