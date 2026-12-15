@@ -1,2 +1,2 @@
-2026-12-15T16:59:11Z
-qa-7318e2: worker 00-G QA of prbody/7318e2-fix (engine patches) per QA.md
+2026-12-15T17:30:50Z
+done: prbody/7318e2-qa bc1108f (engine head 69d3b35)
