@@ -1,36 +1,16 @@
-## מה היה שבור
-אחרי "חזרה למיקום הקודם" מופיע חץ הקדימה, אבל הקשה אחת על חץ למטה/למעלה, PageUp/PageDown, או גרירת פס הגלילה (גם לחיצה על המסילה) מחקה מיד את מסלול הקדימה והחץ נעלם. גלילה בגלגלת, במשטח מגע או לחיצה על שורה לא מחקו אותו. מבחינת הקורא זו אותה פעולה – המשך קריאה – ולכן "אין דרך לחזור שוב למיקום ב'" (#7279).
+## מה השתנה
+בתיקיית find_ref: בקובץ find_ref_debounce_test.dart הוסרה בדיקה אחת כפולה, ובקובץ find_ref_repository_test.dart חוזקו שלוש בדיקות שהיו עוברות גם כשההתנהגות נשברת. נבדקו הבדיקות בשני הקבצים בעזרת מוטציות בקוד.
 
-## הסיבה
-שתי החלטות שהצטרפו:
-- 7fc0322b8 / 7fbdb448d (21.10): גרירת פס הגלילה והקשות הניווט במקלדת שומרות נקודת חזרה אחת דרך `LineScrollController.beginUserNavigation`.
-- f776d3ad7 (10.11, כפתור הקדימה): כל `_rememberPosition` מוחק את `_forwardAnchors`, כמו ניווט חדש בדפדפן.
-
-כך גלילה רגילה במקלדת/בפס הגלילה נחשבה ל"ניווט חדש" ומחקה את הקדימה. ב-PDF אותו דבר: פסי הגלילה קוראים ל-`RememberPdfLocation`, ו-`PdfLocationHistory.remember` מוחק את הקדימה.
-
-## התיקון (ברירת מחדל, טיוטה)
-- `beginUserNavigation` עדיין שומר נקודת חזרה, אבל לא מוחק את מסלול הקדימה (`_rememberPosition(keepForward: true)`). זה מכסה את החצים ו-PageUp/PageDown ב-`ProgressiveScroll`, את PageUp/PageDown בצורת הדף (`simple_text_viewer`), ואת גרירת פס הגלילה והמסילה.
-- ב-PDF: פס הגלילה האנכי והאופקי שולחים `RememberPdfLocation(keepForward: true)`; קפיצות (מעבר לעמוד, תוכן עניינים, הערה אישית, חיפוש) ממשיכות למחוק את הקדימה.
-- קפיצה אמיתית (קישור, תוכן עניינים, איתור, `scrollToLine`, "הקטע הבא/הקודם") עדיין מוחקת את הקדימה, כמו היום.
-- אין הגדרה חדשה.
-
-**להחלטת המתחזקים:** האם חיצים/PageUp-PageDown/פס הגלילה אחרי "חזרה" צריכים לשמור את הקדימה (מה שמומש כאן, כמו הגלגלת), או להמשיך למחוק אותה כמו "ניווט חדש" בדפדפן. הערה: גם גלילה לכרטיס מפרש מתחת לשורה (`_revealCommentaryCardBelow`, שעוברת דרך `beginUserNavigation`) שומרת עכשיו את הקדימה.
+| # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה) |
+|---|---|---|---|---|---|---|
+| 1 | 8aa1bff15 | find_ref_debounce_test.dart:160, הקלדה חדשה במהלך ה-debounce של הקודמת — רק האחרונה מגיעה | FindRefBloc (restartable + debounce), בשימוש ב-window_scope_providers.dart | אותו מסלול ואותה קביעה (calls == ['אבגד']) כמו בבדיקה עם שלוש הקלדות | find_ref_debounce_test.dart:70 (הקלדה מהירה — רק האחרונה מגיעה) ו-:175 | הוסרה — כפילות. מוטציה: restartable()→sequential() ב-find_ref_bloc.dart:76 — שלוש הבדיקות הנותרות הרלוונטיות נכשלות (הקלדה מהירה, הקלדה חדשה תוך כדי fetch, כל הקלדה מבטלת עבודה קיימת), וגם הבדיקה שהוסרה |
+| 2 | 40687c54b | find_ref_repository_test.dart:4100, outline entries מקבלים tocLevel=2 | FindRefRepository.findRefs (מסלול outline של PDF) | השאילתה צרכה את כל הכותרת, רשימת הפרקים הייתה ריקה ו-every() על רשימה ריקה עובר תמיד | אין | חוזקה: שאילתה עם טוקן שנותר, 3 פרקים בדיוק ורמה 2. מוטציה: tocLevel 2→1 ב-find_ref_repository.dart:2503 — הישנה עוברת, החדשה נכשלת |
+| 3 | 40687c54b | find_ref_repository_test.dart:4171, bookId מועבר נכון לתוצאות ממאגר נתונים | FindRefRepository.findRefs | השאילתה 'בראשית א' עם TOC ריק מחזירה רשימה ריקה, ולכן every() ריק | find_ref_repository_test.dart:4323 (מילה בודדת — בודק רק תוצאת ספר) | חוזקה: שאילתת ספר, בדיוק [7]. מוטציה: bookId: hit.bookId→0 ב-:2029 — הישנה עוברת, החדשה נכשלת |
+| 4 | 40687c54b | find_ref_repository_test.dart:4265, FS PDF (bookId=-1) — bookPath נשאר ריק | FindRefRepository (העשרת bookPath) | 'אטלס מפה' בלי outline מחזירה ריק, every() ריק | אין | חוזקה: תוצאה אחת בדיוק ו-bookPath ריק. מוטציה: id > 0 → id > -2 בהעשרת הנתיב — הישנה עוברת, החדשה נכשלת |
 
 ## בדיקות
-- `test/text_book/utils/reading_navigation_history_test.dart`: חדשה – אחרי `goBack`, PageDown אמיתי דרך `ProgressiveScroll` שומר `forward=200` ומוסיף נקודת חזרה; `beginUserNavigation` (פס הגלילה) שומר את הקדימה; `goForward` מגיע ל-200; קפיצה חדשה (`scrollToLine`) עדיין מוחקת. נכשלת על dev (`Expected: <200> Actual: <null>`), עוברת בענף.
-- `test/pdf_book/pdf_location_history_test.dart`: `remember(..., keepForward: true)` ו-`RememberPdfLocation(keepForward: true)` דרך ה-BLoC שומרים את הקדימה; `RememberPdfLocation` רגיל עדיין מוחק.
-- חבילת הבדיקות הקשורות (223 קבצים שמייבאים את הקבצים שנגעו בהם), `flutter test -j 1`: בענף +2547 ~1 -5, על הבסיס 04dd3bb51 +2545 ~1 -5. ההפרש = 2 הבדיקות החדשות. 5 הכשלים זהים בשניהם: קבצי עזר בלי `main` שנטענים כבדיקה (`pdf_viewer_mounted`, `pdf_reader_position_fixture`, `issue6457_isolated_capture`, `issue6516_notes_marker_fixture`, `page_shape_commentary_no_links_harness`).
+הורצו כל התיקיות find_ref, indexing, semantic_search ו-search_feedback (ביחד, על הענף המאוחד של שלושת השינויים ועל dev): ב-dev — 2610 עברו, 6 דולגו, 1 נכשלה; בענף — 2609 עברו, 6 דולגו, 1 נכשלה. ההפרש הוא בדיוק הבדיקה שהוסרה בקבוצת find_ref; הכישלון (semantic_models_test: "מחיקה שנכשלה באמצע משאירה את סימן הבעלות") קיים גם ב-dev ואינו קשור לשינוי (הרצה כ-root). לא נוספו כישלונות. dart analyze נקי על הקבצים שנגעו, ו-dart format --set-exit-if-changed נקי. השינוי רק בקבצי test/.
+
+בדיקה חוזרת (QA): `flutter test -j 1 test/find_ref` — בענף 1241 עברו, 6 דולגו, 0 נכשלו; בבסיס 85421b55e — 1242 עברו, 6 דולגו, 0 נכשלו. ההפרש הוא הבדיקה שהוסרה. כל ארבע המוטציות שבטבלה שוחזרו: בשלוש הבדיקות שחוזקו הגרסה הישנה עוברת והחדשה נכשלת.
+
 <!-- SUITE -->
-- `dart analyze` ו-`dart format --set-exit-if-changed` על הקבצים שנגעו בהם: נקי. `tool/ui_lint_cli.dart`: ללא הפרות חדשות.
-
-## צילומים מהאפליקציה
-בניית Linux אמיתית על Xvfb עם הספרייה האמיתית. לפני = dev, אחרי = הענף. אחרי "חזרה" ואז PageDown אחד:
-
-| לפני (dev): חץ הקדימה נעלם | אחרי: חץ הקדימה נשאר |
-|---|---|
-| ![](https://raw.githubusercontent.com/dudua99/otzaria/64d2165894fb153fc93162259a3cf1e5ccf3b3f0/before_after_pagedown.png) | ![](https://raw.githubusercontent.com/dudua99/otzaria/64d2165894fb153fc93162259a3cf1e5ccf3b3f0/after_after_pagedown.png) |
-
-מיד אחרי "חזרה" (לפני ה-PageDown) שני המצבים זהים, וחץ הקדימה מוצג בשניהם:
-![](https://raw.githubusercontent.com/dudua99/otzaria/64d2165894fb153fc93162259a3cf1e5ccf3b3f0/after_after_back.png)
-
-Refs #7279
