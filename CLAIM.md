@@ -67,3 +67,4 @@ test/plugins/bridge/plugin_bridge_ui_message_tap_test.dart | batch ta2-10 (fixed
 test/plugins/bridge/plugin_extract_zstd_test.dart | batch ta2-10 (fixed)
 test/plugins/bridge/plugin_bridge_ui_print_test.dart | batch ta2-10 (fixed)
 test/plugins/bridge/plugin_search_api_test.dart | batch ta2-11 (fixed)
+test/plugins/storage/plugin_system_database_migration_test.dart | batch ta2-12 (fixed)
