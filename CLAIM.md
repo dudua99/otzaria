@@ -109,3 +109,15 @@ test/core/share/*, test/core/input/*, test/core/windowing/{app_window_id,externa
 - view_window_opener_test.dart:617 and :659 share the same first-frame-timeout setup with different assertions: merge candidate (REFACTOR), not done.
 - app_install_timeline_test 50/63 could merge (add installedAt assertion to 63).
 - test/core/share/, test/core/input/, test/core/messages: not opened this run except kept ones.
+
+## run 15.12 (S1) — late additions (bodies read)
+test/core/info/personal_folders_info_test.dart | kept | scanFolder vs collect layers distinct
+test/core/info/system_account_info_test.dart | kept
+test/core/share/shared_selection_test.dart | kept
+test/core/share/shared_selection_guard_test.dart | kept | text-count vs segmentCount distinct
+test/core/windowing/mobile_fullscreen_action_test.dart | kept
+test/core/windowing/multiview/closed_windows_restart_test.dart | kept | partially read (first 9 bodies)
+test/core/windowing/multiview/view_window_scope_test.dart | kept | partially read (last 3 bodies); the rest names + similarity only
+test/core/windowing/tab_thumbnail_cache_test.dart | kept | partially read (first 5 bodies)
+(the 'scan-level only' list above still applies to everything else)
+SUMMARY 15.12 run: 8 batches pushed (ta11-1..ta11-8): 17 tests removed/merged-away + 7 strengthened; each has prbody/ta11-<b>-fix READY.
