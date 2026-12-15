@@ -34,10 +34,25 @@ PermissionRequest _request(List<PermissionResourceType> resources) =>
     );
 
 class _FakeRegistry implements PluginRegistryRepository {
-  _FakeRegistry({this.grants = const {}, this.throwOnRead = false});
+  _FakeRegistry({
+    Map<String, bool> grants = const {},
+    this.throwOnRead = false,
+    this.untouched = const {},
+  }) : grants = {...grants};
 
   final Map<String, bool> grants;
   final bool throwOnRead;
+
+  /// הרשאות שכבויות רק כברירת מחדל (המשתמש לא שינה אותן).
+  final Set<String> untouched;
+
+  @override
+  Future<bool> isUntouchedDefault(InstalledPlugin plugin, String p) async =>
+      untouched.contains(p) && grants[p] == false;
+
+  @override
+  Future<void> setPermission(String id, String p, bool granted) async =>
+      grants[p] = granted;
 
   @override
   Future<bool?> getPermission(String pluginId, String permission) async {
@@ -264,6 +279,86 @@ void main() {
           legacy.key,
         ),
         isTrue,
+      );
+    });
+  });
+
+  // #6988 (palmoni5): הרשאה שכבויה רק כברירת מחדל נשאלת ברגע השימוש.
+  group('שאלה ברגע השימוש', () {
+    setUp(PluginWebViewPermissionGate.resetSessionForTesting);
+
+    Future<PermissionResponseAction?> request(
+      _FakeRegistry registry,
+      List<String> asked, {
+      bool answer = true,
+      Future<bool> Function(String permission)? askUser,
+    }) async {
+      final response = await PluginWebViewPermissionGate.respond(
+        plugin: _plugin(permissions: const [pluginClipboardReadPermission]),
+        request: _request(clipboard),
+        registry: registry,
+        askUser:
+            askUser ??
+            (permission) async {
+              asked.add(permission);
+              return answer;
+            },
+      );
+      return response.action;
+    }
+
+    test('כבויה כברירת מחדל — שואל, ואישור מעניק ושומר', () async {
+      final registry = _FakeRegistry(
+        grants: const {pluginClipboardReadPermission: false},
+        untouched: const {pluginClipboardReadPermission},
+      );
+      final asked = <String>[];
+      expect(
+        await request(registry, asked),
+        PermissionResponseAction.GRANT,
+      );
+      expect(asked, [pluginClipboardReadPermission]);
+      expect(registry.grants[pluginClipboardReadPermission], isTrue);
+    });
+
+    test('המשתמש כיבה בעצמו — נדחה בלי לשאול', () async {
+      final registry = _FakeRegistry(
+        grants: const {pluginClipboardReadPermission: false},
+      );
+      final asked = <String>[];
+      expect(
+        await request(registry, asked),
+        PermissionResponseAction.DENY,
+      );
+      expect(asked, isEmpty);
+    });
+
+    test('"לא עכשיו" — נדחה, ולא שואל שוב באותה הפעלה', () async {
+      final registry = _FakeRegistry(
+        grants: const {pluginClipboardReadPermission: false},
+        untouched: const {pluginClipboardReadPermission},
+      );
+      final asked = <String>[];
+      expect(
+        await request(registry, asked, answer: false),
+        PermissionResponseAction.DENY,
+      );
+      expect(
+        await request(registry, asked),
+        PermissionResponseAction.DENY,
+      );
+      expect(asked, [pluginClipboardReadPermission]);
+      expect(registry.grants[pluginClipboardReadPermission], isFalse);
+    });
+
+    test('בלי ממשק לשאול (מופע רקע) — נדחה כמו קודם', () async {
+      expect(
+        await _ask(
+          resources: clipboard,
+          manifest: const [pluginClipboardReadPermission],
+          grants: const {pluginClipboardReadPermission: false},
+        ),
+        PermissionResponseAction.DENY,
       );
     });
   });

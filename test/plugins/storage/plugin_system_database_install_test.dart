@@ -645,6 +645,43 @@ void main() {
       expect(_version(db), '1.0.0');
       expect(_grants(db), {'app.info.read': true});
     });
+
+    // #6988: אפשר לזהות הרשאה שהמשתמש לא שינה מאז ההתקנה בלי טבלה חדשה.
+    test('זמן ההחלטה: ההתקנה כותבת את זמן ההתקנה, ושינוי ידני נשמר בעדכון', () {
+      String grantedAt(String permission) =>
+          db.select(
+                'SELECT granted_at FROM plugin_permission_grant '
+                'WHERE permission = ?',
+                [permission],
+              ).single['granted_at']
+              as String;
+      final permissions = ['clipboard.read', 'reader.open'];
+      final installed = _plugin(version: '1.0.0', permissions: permissions);
+      final installedAt = installed.installedAt.toIso8601String();
+      PluginSystemDatabase.applyPluginInstall(db, installed, {
+        'clipboard.read': false,
+        'reader.open': true,
+      });
+      expect(grantedAt('clipboard.read'), installedAt);
+      expect(grantedAt('reader.open'), installedAt);
+
+      PluginSystemDatabase.applyPermission(
+        db,
+        installed.pluginId,
+        'reader.open',
+        false,
+      );
+      final manual = grantedAt('reader.open');
+      expect(manual, isNot(installedAt));
+
+      PluginSystemDatabase.applyPluginInstall(
+        db,
+        _plugin(version: '2.0.0', permissions: permissions),
+        {'clipboard.read': false, 'reader.open': false},
+      );
+      expect(grantedAt('clipboard.read'), installedAt);
+      expect(grantedAt('reader.open'), manual);
+    });
   });
 }
 
