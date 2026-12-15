@@ -261,3 +261,16 @@ test/tool/perf_probe/search_first_paint_test.dart | kept | batch ta4-24 (all bod
 test/tool/perf_probe/webview_probe_metrics_test.dart | kept | batch ta4-24
 test/tool/perf_probe/webview_probe_window_test.dart | kept | batch ta4-24 (all bodies read)
 test/tools/tool_tab_focus_test.dart | kept | batch ta4-24 (all bodies read; framework-focus regression docs kept)
+
+## run 2026-12-15T12:27Z (S4)
+Remaining unlisted files of area ta4 in upstream/dev (8e7cad3) are all in notes/testaudit-openprs.txt -> skipped(open PR):
+test/installer/download_assistant_linux_workflow_test.dart | skipped(open PR)
+test/installer/download_assistant_macos_workflow_test.dart | skipped(open PR)
+test/installer/installer_scripts_test.dart | skipped(open PR)
+test/installer/release_packaging_test.dart | skipped(open PR)
+test/release/release_draft_upload_test.dart | skipped(open PR)
+test/release/release_draft_workflow_test.dart | skipped(open PR)
+test/release/update_packages_workflow_test.dart | skipped(open PR)
+test/unit/settings/backup/backup_import_merge_test.dart | skipped(open PR #7242; candidate REMOVE-DUP stays unapplied)
+test/tools/tikkun_korim/engine/haazinu_lines_test.dart | kept | batch ta4-25 (REMOVE-NOOP on branch, mutation proven)
+All ta4 test files are now audited or skipped. (Note: libgtk-3-dev needed for tests: apt-get update && apt-get install -y libgtk-3-dev)
