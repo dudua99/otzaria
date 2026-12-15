@@ -1,0 +1,62 @@
+From 512cf3b73df9dd0226edc006bba09e20161e1129 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 15 Dec 2026 21:22:54 +0000
+Subject: [PATCH 7/9] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=94:=20=D7=91?=
+ =?UTF-8?q?=D7=93=D7=99=D7=A7=D7=AA=20=D7=94=D7=98=D7=A7=D7=A1=D7=98=20?=
+ =?UTF-8?q?=D7=A9=D7=9C=D7=90=20=D7=A0=D7=A7=D7=A8=D7=90=20=D7=A8=D7=A6?=
+ =?UTF-8?q?=D7=94=20=D7=91=D7=AA=D7=94=D7=9C=D7=99=D7=9A=20=D7=9E=D7=A9?=
+ =?UTF-8?q?=D7=9C=D7=94,=20=D7=9B=D7=93=D7=99=20=D7=9C=D7=90=20=D7=9C?=
+ =?UTF-8?q?=D7=90=D7=AA=D7=97=D7=9C=20=D7=97=D7=99=D7=A4=D7=95=D7=A9=D7=99?=
+ =?UTF-8?q?=D7=9D=20=D7=A9=D7=9C=20=D7=91=D7=93=D7=99=D7=A7=D7=95=D7=AA=20?=
+ =?UTF-8?q?=D7=90=D7=97=D7=A8=D7=95=D7=AA=20(Otzaria/otzaria#7318)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+הבדיקה מגדירה את מקור השורות של הספרים האישיים, שהוא גלובלי לתהליך. כל שינוי שלו
+מקדם את query_cache_generation ומאתחל כל session שמור. כשהיא רצה במקביל לשאר
+הבדיקות של semantic_artifact, ההמשך של a_text_one_book_repeats_shows_every_books_line_before_any_repeat
+התחיל מחדש: 9 כשלונות מ-30 הרצות של שתי הבדיקות יחד, ו-4 בערך מ-20 הרצות של כל הקובץ
+בעומס (בבסיס 0). עכשיו הבדיקה מריצה את הגוף שלה בתהליך נפרד (--ignored --exact), ושתי
+הבדיקות יחד עוברות 30 מ-30.
+---
+ rust/tests/semantic_artifact.rs | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/rust/tests/semantic_artifact.rs b/rust/tests/semantic_artifact.rs
+index bc66fbe..5930ed2 100644
+--- a/rust/tests/semantic_artifact.rs
++++ b/rust/tests/semantic_artifact.rs
+@@ -6262,8 +6262,29 @@ fn short_lines_alone_timing() {
+ /// text cannot be read, its headings are taken as "not alone" and the book as covered. Once it
+ /// can be read again, the same engine must answer as a fresh one does: no answer kept from the
+ /// time it could not be read, in the coverage or in a search filtered to the book.
++///
++/// It configures the process-wide personal-books line source, and each change of it restarts
++/// every kept search session of the process (`query_cache_generation`): run beside the other
++/// tests of this file, it made their continuations restart. So it runs in a process of its own.
+ #[test]
+ fn an_answer_from_unreadable_text_is_not_kept_once_the_text_can_be_read() {
++    let name = "an_answer_from_unreadable_text_in_a_process_of_its_own";
++    let output = Command::new(std::env::current_exe().unwrap())
++        .args(["--ignored", "--exact", name, "--test-threads=1"])
++        .output()
++        .unwrap();
++    let report = format!(
++        "{}{}",
++        String::from_utf8_lossy(&output.stdout),
++        String::from_utf8_lossy(&output.stderr)
++    );
++    assert!(output.status.success(), "{report}");
++    assert!(report.contains("1 passed"), "{report}");
++}
++
++#[test]
++#[ignore = "run alone by an_answer_from_unreadable_text_is_not_kept_once_the_text_can_be_read"]
++fn an_answer_from_unreadable_text_in_a_process_of_its_own() {
+     use search_engine::api::search_engine::configure_user_books_line_source;
+     const CHUMASH: &str = "/books/chumash.txt";
+     const UID: &str = "uid:1";
+-- 
+2.43.0
+

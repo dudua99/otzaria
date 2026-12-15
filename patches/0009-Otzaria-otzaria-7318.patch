@@ -1,0 +1,132 @@
+From 4b79223f8b3d43c171a78ce0d289da85740b43c8 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 15 Dec 2026 21:24:29 +0000
+Subject: [PATCH 9/9] =?UTF-8?q?=D7=97=D7=99=D7=A4=D7=95=D7=A9=20=D7=97?=
+ =?UTF-8?q?=D7=9B=D7=9D:=20=D7=91=D7=9B=D7=99=D7=A1=D7=95=D7=99,=20=D7=94?=
+ =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=9D=20=D7=A9=D7=A8=D7=A7=20=D7=A9?=
+ =?UTF-8?q?=D7=95=D7=A8=D7=95=D7=AA=20=D7=A7=D7=A6=D7=A8=D7=95=D7=AA=20?=
+ =?UTF-8?q?=D7=9C=D7=91=D7=93=20=D7=A2=D7=A9=D7=95=D7=99=D7=95=D7=AA=20?=
+ =?UTF-8?q?=D7=9C=D7=9B=D7=A1=D7=95=D7=AA=20=D7=A0=D7=91=D7=93=D7=A7=D7=99?=
+ =?UTF-8?q?=D7=9D=20=D7=91=D7=9E=D7=A7=D7=91=D7=99=D7=9C=20(Otzaria/otzari?=
+ =?UTF-8?q?a#7318)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+הסבב השלישי נבנה על הפאצ'ים של הסבב השני בלי תיקון הביצועים של ה-QA שלו, ולכן
+כל ספר כזה נבדק שוב בטור. ב-1500 ספרים אישיים קטנים (many_books_of_short_lines_alone_timing,
+Linux, dev, semantic-mock, 3 הרצות) semantic_covered_books לקח 0.99–1.02 שניות בקריאה
+הראשונה ו-0.16 בחוזרת; בבסיס 0.10 ו-0.10. אחרי השינוי: 0.28–0.29 ו-0.11. ספר אחד
+עם 3000 כותרות (short_lines_alone_timing) בלי שינוי.
+
+ההתנהגות לא השתנתה: ספר שלא נמצא, מועמד שהספר לא מחזיק, או שורה שלא נקראה — מכסים
+כמו קודם; שגיאה או ביטול חוזרים לקורא.
+---
+ rust/src/semantic_resolver.rs | 90 +++++++++++++++++++----------------
+ 1 file changed, 49 insertions(+), 41 deletions(-)
+
+diff --git a/rust/src/semantic_resolver.rs b/rust/src/semantic_resolver.rs
+index 535124e..e05638c 100644
+--- a/rust/src/semantic_resolver.rs
++++ b/rust/src/semantic_resolver.rs
+@@ -2290,48 +2290,56 @@ impl LiveResolver<'_> {
+         // Read only for a book no other line covers: its candidates together, a batch at a
+         // time, until one is more than a short line's own text — or is not known to be, as a
+         // line that cannot be read now, or one the book's lines do not hold (a book that
+-        // holds an ordinal twice keeps one document of it), covers as it did.
+-        for (name, book) in &mut books {
+-            let candidates = std::mem::take(&mut book.candidates);
+-            if candidates.is_empty() {
+-                continue;
+-            }
+-            let Some(lines) = self.book(name)? else {
+-                book.covered = true;
+-                continue;
+-            };
+-            let at: HashMap<DocAddress, usize> = lines
+-                .docs
+-                .iter()
+-                .enumerate()
+-                .map(|(position, &address)| (address, position))
+-                .collect();
+-            let Some(positions) = candidates
+-                .iter()
+-                .map(|address| at.get(address).copied())
+-                .collect::<Option<Vec<usize>>>()
+-            else {
++        // holds an ordinal twice keeps one document of it), covers as it did. The books side
++        // by side: a library of many small personal books has a few candidates in each.
++        let pending: Vec<(&String, Vec<DocAddress>)> = books
++            .iter_mut()
++            .filter(|(_, book)| !book.candidates.is_empty())
++            .map(|(name, book)| (name, std::mem::take(&mut book.candidates)))
++            .collect();
++        let covering = on_semantic_pool(|| {
++            pending
++                .par_iter()
++                .map(|(name, candidates)| {
++                    let Some(lines) = self.book(name)? else {
++                        return Ok(Some(name.to_string()));
++                    };
++                    let at: HashMap<DocAddress, usize> = lines
++                        .docs
++                        .iter()
++                        .enumerate()
++                        .map(|(position, &address)| (address, position))
++                        .collect();
++                    let Some(positions) = candidates
++                        .iter()
++                        .map(|address| at.get(address).copied())
++                        .collect::<Option<Vec<usize>>>()
++                    else {
++                        return Ok(Some(name.to_string()));
++                    };
++                    let found = positions
++                        .par_chunks(256)
++                        .map(|batch| {
++                            if cancel.is_cancelled() {
++                                return Err(ResolveError::Cancelled);
++                            }
++                            Ok(self
++                                .keyed_alone_short(&lines, batch)?
++                                .iter()
++                                .any(|answer| *answer != Some(true)))
++                        })
++                        .find_any(|covers| !matches!(covers, Ok(false)));
++                    match found {
++                        Some(Err(err)) => Err(err),
++                        Some(Ok(_)) => Ok(Some(name.to_string())),
++                        None => Ok(None),
++                    }
++                })
++                .collect::<Result<Vec<_>, ResolveError>>()
++        })?;
++        for name in covering.into_iter().flatten() {
++            if let Some(book) = books.get_mut(&name) {
+                 book.covered = true;
+-                continue;
+-            };
+-            let found = on_semantic_pool(|| {
+-                positions
+-                    .par_chunks(256)
+-                    .map(|batch| {
+-                        if cancel.is_cancelled() {
+-                            return Err(ResolveError::Cancelled);
+-                        }
+-                        Ok(self
+-                            .keyed_alone_short(&lines, batch)?
+-                            .iter()
+-                            .any(|answer| *answer != Some(true)))
+-                    })
+-                    .find_any(|covers| !matches!(covers, Ok(false)))
+-            });
+-            match found {
+-                Some(Err(err)) => return Err(err),
+-                Some(Ok(_)) => book.covered = true,
+-                None => {}
+             }
+         }
+         coverage.books_live = books.values().filter(|book| book.keyed).count() as u32;
+-- 
+2.43.0
+
