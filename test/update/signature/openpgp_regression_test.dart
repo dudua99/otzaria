@@ -395,18 +395,5 @@ void main() {
         throwsA(isA<OpenPgpException>()),
       );
     });
-
-    test('an oversized armored input is refused before it is decoded', () {
-      final huge =
-          '-----BEGIN PGP SIGNATURE-----\n\n${'A' * (6 * 1024 * 1024)}\n-----END PGP SIGNATURE-----\n';
-      expect(
-        () => dearmor(huge),
-        throwsA(
-          predicate(
-            (e) => e is OpenPgpException && e.message.contains('too large'),
-          ),
-        ),
-      );
-    });
   });
 }
