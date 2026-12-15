@@ -1,2 +1,1 @@
-claim fix-7506s16
-2026-12-15T22:39:25Z UTC: worker 00-D — fix/RECHECK per WORKER.md SWEEP 13.12
+done: prbody/7506s16-fix e09dee1950b32bc260fb7c9fda4bdb2e3d7ba9a9
