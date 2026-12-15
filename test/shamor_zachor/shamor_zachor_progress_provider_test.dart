@@ -232,6 +232,17 @@ void main() {
       final renamed = columns.firstWhere((c) => c.id == 'review1');
 
       expect(renamed.label, 'תוספות');
+      expect(
+        columns.map((c) => c.id),
+        kDefaultProgressColumns.map((c) => c.id),
+      );
+      expect(
+        columns.where((c) => c.id != 'review1').map((c) => c.label),
+        kDefaultProgressColumns
+            .where((c) => c.id != 'review1')
+            .map((c) => c.label),
+        reason: 'שאר העמודות לא משתנות',
+      );
     });
 
     test('removeColumn removes the column and clears its progress', () async {
