@@ -166,19 +166,6 @@ void main() {
       );
     });
 
-    test(
-      'a deleted SHA256SUMS.asc cannot be used to skip verification',
-      () async {
-        await expectFailure(
-          () =>
-              _Release(missing: {'SHA256SUMS.asc'})
-                  .verifier()
-                  .verifyFile(installer, 'otzaria-windows.exe'),
-          ReleaseVerificationFailure.unsigned,
-        );
-      },
-    );
-
     test('every missing signing asset blocks the update', () async {
       for (final name in _Release.names.keys) {
         await expectFailure(
