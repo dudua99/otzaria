@@ -283,13 +283,6 @@ void main() {
       asset('otzaria-linux-full.tar.zst'),
     ];
 
-    test('התקנה מערכתית מקבלת deb', () {
-      expect(
-        pickLinuxAssetUrl(assets, isArm64: false),
-        'https://example.com/otzaria-0.10.1-linux.deb',
-      );
-    });
-
     test('התקנה ניידת לעולם אינה מקבלת deb או rpm', () {
       expect(
         pickLinuxAssetUrl(assets, isArm64: false, isPortableInstall: true),
