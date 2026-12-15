@@ -1,5 +1,12 @@
-NOT DONE
-FAILED: smart search does not run on current dev in this cloud. dev's bundled catalogue (b5142f4ce) forces the "דעת" model (daas-p256-e4l8-v2); the qa491 v43 vectors from notes/7233s.md no longer match (family/chunking), and the daas v43 vectors asset names can only be read via api.github.com / the release page (both 403; add_repo SeforimLibrary refused).
-Build + Hebrew UI + library v43 + index all worked (BEFORE = dev 8e7cad385, AFTER = 797738203 local cherry-pick ready). Test file ready (in REPORT.md).
-Unblock: put the daas v43 manifest + .oxv.zst asset names into notes/7233s.md (tag vectors-daas-p256-windows-v43-20261212161059), or take the 2 shots locally on Windows.
-No PNGs, no qa-shots branch pushed.
+DONE
+Real-app shots for 7233fd (#7233), smart search WORKING with the "דעת" model (daas-p256-e4l8-v2) + vectors-daas-p256-windows-v41-20261126162443 (bda2b58a, staged in <root>/semantic-import; Linux accepted the windows-onnx family — no refusal). Library v41-20261126162443. Linux Xvfb, Hebrew UI, light theme, 1280x800, DPR 1.0.
+BEFORE = upstream/dev 1b20b6096; AFTER = 0c7d4897c (= 4fc249e74 + 52971582e cherry-picked cleanly onto the same dev; local only, never pushed).
+Book משנה ברורה (id 3860, 18119 lines), in-book pane → "הגדרות חיפוש" → smart mode, query "קריאת שמע על המיטה", includeLexical=true.
+Shots (qa-shots/7233-real @ 1e23c3aa8b2fb1cc5f7c52ad183bcde5f8c7c5e2):
+- https://raw.githubusercontent.com/dudua99/otzaria/1e23c3aa8b2fb1cc5f7c52ad183bcde5f8c7c5e2/compare_order_menu.png (left before, right after) — "סדר התוצאות" menu open. before: widget value=relevance, label "לפי רלוונטיות" selected; after: value=catalogue, "לפי סדר קטלוגי" selected. Menu items identical (catalogue/relevance/generation).
+- https://raw.githubusercontent.com/dudua99/otzaria/1e23c3aa8b2fb1cc5f7c52ad183bcde5f8c7c5e2/compare_results.png (left before, right after) — results tab, 30 items, all from משנה ברורה, morePages=true.
+  before (options.order=relevance) first 5: סימן רלט (0.6131), סימן סא (0.6072), סימן סא (0.6025), סימן רלה (0.5512), סימן עג (0.5330).
+  after (options.order=catalogue) first 5: הקדמה (0.2091), הקדמה (0.1072), הקדמה להלכות שבת (0.1015), סימן א (0.2075), סימן א (0.1755).
+- singles: https://raw.githubusercontent.com/dudua99/otzaria/1e23c3aa8b2fb1cc5f7c52ad183bcde5f8c7c5e2/before_order_menu.png https://raw.githubusercontent.com/dudua99/otzaria/1e23c3aa8b2fb1cc5f7c52ad183bcde5f8c7c5e2/after_order_menu.png https://raw.githubusercontent.com/dudua99/otzaria/1e23c3aa8b2fb1cc5f7c52ad183bcde5f8c7c5e2/before_results.png https://raw.githubusercontent.com/dudua99/otzaria/1e23c3aa8b2fb1cc5f7c52ad183bcde5f8c7c5e2/after_results.png (each 1280x800).
+OBSERVATION for the PR decision (fact, not a verdict on the code): in book order the first page starts at the book's beginning with low-similarity hits (semantic 0.10–0.21 in the הקדמה / סימן א), while relevance order starts with 0.61 in סימן רלט — the user sees the start of the book first, not the best matches. Worth stating in the draft PR body for palmoni5 / Nathaniel-260.
+Notes: coverage computation (loadCoveredBookFilePaths) took ~510 s on this 4-core VM before the smart-mode segment appeared; the first install from staged data took 1153 s. Full logs in REPORT.md.

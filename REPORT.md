@@ -1,41 +1,128 @@
-FAILED: smart-search data — current dev's smart search needs the catalog model "דעת" (daas-p256-e4l8-v2) and its v43 vectors, which cannot be located from this cloud (api.github.com 403)
+DONE
 
-# 7233s — real-app shots for READY draft 7233fd (issue #7233)
+# 7233s — real-app shots for 7233fd (issue #7233), run 2 (15.12, daas v41)
 
-## What was done
-- Environment: Ubuntu 24.04 native, Flutter 3.50.1, rustc 1.100.1, WPE 2.48.7 SDK (+ lunar libicu72/libavif15/libdav1d6, libjpeg.so.62 from libjpeg-turbo 2.1.5 WITH_SIMD=OFF), Xvfb 1920x1080 + openbox, he_IL.UTF-8, RUST_BACKTRACE unset. The Linux debug build of upstream/dev succeeded and the app ran with a Hebrew UI (nav rail he=ספרייה/איתור/עיון/חיפוש/כלים/הגדרות, en=0).
-- Library v43-20261212161059 (DB parts 000+001 → seforim.db, schema_meta db_version=43; full-text index parts 000+001 → index/, 53 files).
-- As notes/7233s.md asked: vectors `vectors-qa491-v43-20261212161059` via github.com download URLs (manifest, .oxv.zst 1,912,977,968 B sha256 daa9a302… = manifest, gates.json, validation.json) and model `model-meivin-qa491-int8-v1` (all 6 files equal to the SHA-256 pinned in semantic_model_release.dart), staged in `<root>/semantic-import/vectors/` and `<root>/semantic-import/meivin-qa491-onnx/`.
-- BEFORE = upstream/dev 8e7cad385; AFTER = local shots-after 797738203 (= 4fc249e74 + 52971582e cherry-picked cleanly onto 8e7cad385; never pushed). Only BEFORE was started.
+## Environment
+Ubuntu 24.04 native (cloud), 4 cores, 15 GB; Flutter 3.50.1; rustc 1.97.0; WPE 2.48.7 SDK + lunar libicu72/libavif15/libdav1d6 + libjpeg.so.62 (libjpeg-turbo 2.1.5 WITH_SIMD=OFF, from the github release tarball); Xvfb :99 1920x1080 + openbox; LANG=he_IL.UTF-8; RUST_BACKTRACE unset. Font: Noto Sans Hebrew.
+Library: v41-20261126162443 (DB + index parts, all sha256 verified per SHOTS.md).
+Smart-search data (staged in /root/.local/share/otzaria/semantic-import/ — app adopted them by name/size/sha256, no api.github.com needed: the release lookup 403 is a ClientException → "unreachable" → staged release used):
+- model-daas-p256-e4l8-v2 (github.com download URLs): model.onnx/tokenizer.json/model.json/LICENSE/NOTICE.md, all sha256 = assets/semantic/catalog.json, in semantic-import/meivin-qa491-onnx/.
+- vectors-daas-p256-windows-v41-20261126162443: otzaria-vectors-bda2b58a-v41-base.manifest.json (sha256 a500387b… verified) + .oxv.zst.part-000/part-001 (sha256 = manifest), in semantic-import/vectors/ (parts kept as separate files — the manifest lists them by part name; no concatenation).
+BEFORE = upstream/dev 1b20b6096; AFTER = 0c7d4897c (cherry-pick of 4fc249e74 + 52971582e onto the same dev, clean).
+Test-harness changes vs run 1 (local only): open the left pane with ToggleLeftPane(true) (the TextBookTab openLeftPane flag did not show it), wait up to 90 s for the smart-mode segment, and pre-load repo.loadCoveredBookFilePaths() (the segment appears only after coverage is known).
 
-## Why smart search could not run (exact)
-1. `assets/semantic/catalog.json` on dev (since b5142f4ce, 2.12: "Recommend Daas P256 v2 through the model catalogue") has ONE profile, `daas-p256-e4l8-v2` ("דעת"), vectorReleasePrefix `vectors-daas-p256-windows-`. `SemanticSearchRepository._loadCatalog()` always refreshes the store from the BUNDLED catalogue (`store.refresh(rawJson: await _catalogClient.bundled())`), so blocking raw.githubusercontent.com (the 6660 lesson) no longer helps: the app wants daas, not qa491. Verified: `<root>/books/semantic-model-catalog.json` written by the app = the bundled daas catalogue.
-2. The staged qa491 manifest (model otzaria/Meivin-Embed-QA491-native256, chunking 2685558872390372738) matches no candidate of the daas profile (family otzaria/Daas-P256-v1, chunking 5649720201833056504), so `SemanticStagedImport.stagedRelease` returns null, `locate()` goes online, and the error is rethrown (no "using the staged vectors" line).
-3. Online: `SemanticVectorsReleaseLocator._findLibraryTag` → `GET https://api.github.com/repos/Otzaria/SeforimLibrary/releases?per_page=100&page=1` → 403 (agent proxy). App log: `[SemanticSearch] download: ClientException: GitHub API returned 403, uri=…/releases?per_page=100&page=1`; test: `availability phase=failed … failure=network`.
-4. The daas v43 vectors asset names (`otzaria-vectors-<8 hex>-v43-base.*` under tag `vectors-daas-p256-windows-v43-20261212161059`) can't be found here: api.github.com 403; github.com release page and `releases/expanded_assets/<tag>` 403 ("GitHub access to this repository is not enabled for this session"); add_repo Otzaria/SeforimLibrary refused (needs push access). The 8-hex prefix is the identityDigest made by the release tool; a plain sha256 of the manifest identity JSON does not reproduce 0e87cbd9…, so it can't be derived.
-5. A local stand-in for the two GitHub API endpoints (local CA + api.github.com → 127.0.0.1) was stopped by the session's safety check; not attempted another way.
-
-## What unblocks it
-EITHER the coordinator writes into notes/7233s.md the daas v43 asset names (manifest + .oxv.zst; and the model-daas-p256-e4l8-v2 files are listed in assets/semantic/catalog.json) — then download them from github.com, stage them, and the same test runs;
-OR the coordinator takes the 2 shots locally on Windows (dialog in a long book → smart mode → "סדר התוצאות" open; then the results tab), BEFORE dev / AFTER feat/in-book-smart-search-book-order-7233.
-
-## Planned shots (test ready, attached below)
-Book משנה ברורה (id 3860, 18119 lines), query "קריאת שמע על המיטה", in-book search pane → "הגדרות חיפוש" → smart mode → open "סדר התוצאות" (log the AppDropdownField value + menu items) → shot `order_menu`; Esc; submit → wait for SemanticSearchTab loaded → log first 10 refs + options.order → shot `results`.
-
-## [SHOTS] log of BEFORE (until the failure)
+## [SHOTS] log BEFORE
 ```
-[SHOTS] phase=before paths portable=false root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index
-[SHOTS] tour visible: 0
-[SHOTS] env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he dark=false
-[SHOTS] before/startup navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
-[SHOTS] semantic availability at start: phase=consentRequired consent=false usable=false installedDataUsable=false staged=false hidden=null failure=null:null progress=-
-[SHOTS] consent granted via SearchFeedbackService: phase=needsDownload consent=true usable=false installedDataUsable=false staged=true hidden=null failure=null:null progress=-
-[SHOTS] semantic data not ready: running the app install job (enableAndDownload)
-[SemanticSearch] download: ClientException: GitHub API returned 403, uri=https://api.github.com/repos/Otzaria/SeforimLibrary/releases?per_page=100&page=1
-[SHOTS]   availability phase=failed consent=true usable=false installedDataUsable=false staged=false hidden=null failure=network:ClientException: GitHub API returned 403, uri=https://api.github.com/repos/Otzaria/SeforimLibrary/releases?per_page=100&page=1 progress=-
+phase=before paths portable=false root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he dark=false
+before/startup navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+semantic availability at start: phase=ready consent=true usable=true installedDataUsable=true staged=false hidden=null failure=null:null progress=-
+semantic model: modelChoice=meivin activeModelChoice=meivin
+vectors info: SemanticVectorsSummary(true, bda2b58a580d1122ce519806aaf63b225ee907fc56fe4bb482321d7c71a898a8, otzaria/Daas-P256-v1, 41, v41-20261126162443, 1, [SemanticSegmentSummary(d5c58fcbd785f6df3c6df6cf373253a8, base, 0, 41, 3593182384)], 3593182384, false, false)
+covered books loaded in 514s: count=8270 sample=[id:1, id:10, id:100] has id:3860=true
+book="משנה ברורה" id=3860 lines=18119 showLeftPane=true searchViews=1
+in-book "הגדרות חיפוש" buttons=1
+advanced in-book dialog open=true semanticBook="משנה ברורה"
+waited for smart-mode segment: found=true
+semantic mode segment found=1; tapping it
+before dialog: query="קריאת שמע על המיטה" order(widget value)=relevance includeLexical=true scopeMenus=0 texts=[חיפוש חכם (ניסיוני), תארו במילים שלכם את העניין שאתם מחפשים, , , , , שלב גם התאמה מילולית, איחוד טקסטים זהים, לפי רלוונטיות, , החיפוש מדויק יותר כשמצמצמים אותו לספרים או לקטגוריות מסוימות.]
+before order menu open: label counts={לפי רלוונטיות: 2, לפי סדר קטלוגי: 1, לפי סדר הדורות: 1} popupRoutes=3 selected(widget value)=relevance
+  menu item value=catalogue texts=[לפי סדר קטלוגי]
+  menu item value=relevance texts=[לפי רלוונטיות, ]
+  menu item value=generation texts=[לפי סדר הדורות]
+pre-shot order_menu navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=1
+ready order_menu window=1280x800 view=1280x800 dpr=1.0
+before menu closed; dialog still open=true order=relevance
+before search done in 6s status=loaded items=30 morePages=true isDebugPreview=false message=null options.order=relevance tab.options.order=relevance query="קריאת שמע על המיטה" includeLexical=true tabTitle="חיפוש חכם: קריאת שמע על המיטה"
+before result books: {משנה ברורה: 30}
+before result 1: reference="משנה ברורה, סימן רלט" id=28746216117955 source=semantic semantic=0.6131 fused=0.0164
+before result 2: reference="משנה ברורה, סימן סא" id=28746216113783 source=semantic semantic=0.6072 fused=0.0161
+before result 3: reference="משנה ברורה, סימן סא" id=28746216113793 source=semantic semantic=0.6025 fused=0.0159
+before result 4: reference="משנה ברורה, סימן רלה" id=28746216117900 source=semantic semantic=0.5512 fused=0.0156
+before result 5: reference="משנה ברורה, סימן עג" id=28746216114008 source=semantic semantic=0.5330 fused=0.0154
+before result 6: reference="משנה ברורה, סימן רלט" id=28746216117952 source=semantic semantic=0.5212 fused=0.0152
+before result 7: reference="משנה ברורה, סימן עב" id=28746216113996 source=semantic semantic=0.5190 fused=0.0149
+before result 8: reference="משנה ברורה, סימן תקעד" id=28746216127889 source=semantic semantic=0.5166 fused=0.0147
+before result 9: reference="משנה ברורה, סימן לח" id=28746216113205 source=semantic semantic=0.5127 fused=0.0145
+before result 10: reference="משנה ברורה, סימן רלט" id=28746216117954 source=semantic semantic=0.5111 fused=0.0143
+before card rank=1 titleText="משנה ברורה, סימן רלט" rect=L16 T112 R942 B432
+before card rank=2 titleText="משנה ברורה, סימן סא" rect=L16 T432 R942 B638
+before card rank=3 titleText="משנה ברורה, סימן סא" rect=L16 T638 R942 B765
+before card rank=4 titleText="משנה ברורה, סימן רלה" rect=L16 T765 R942 B1047
+before results tab: order labels on screen={לפי רלוונטיות: 0, לפי סדר קטלוגי: 0, לפי סדר הדורות: 0} tabs=[משולב: משנה ברורה | ביאור הלכה, חיפוש חכם: קריאת שמע על המיטה]
+pre-shot results navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready results window=1280x800 view=1280x800 dpr=1.0
+finished
+```
+watch.log:
+```
+15:47:40 watching /home/user/dl/shots_before
+15:57:28 captured order_menu wid=8388611 size=1280x800
+15:57:45 captured results wid=8388611 size=1280x800
+15:57:45 finished
 ```
 
-## Test file (local only, integration_test/shots_7233_test.dart)
+## [SHOTS] log AFTER
+```
+phase=after paths portable=false root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he dark=false
+after/startup navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+semantic availability at start: phase=ready consent=true usable=true installedDataUsable=true staged=false hidden=null failure=null:null progress=-
+semantic model: modelChoice=meivin activeModelChoice=meivin
+vectors info: SemanticVectorsSummary(true, bda2b58a580d1122ce519806aaf63b225ee907fc56fe4bb482321d7c71a898a8, otzaria/Daas-P256-v1, 41, v41-20261126162443, 1, [SemanticSegmentSummary(d5c58fcbd785f6df3c6df6cf373253a8, base, 0, 41, 3593182384)], 3593182384, false, false)
+covered books loaded in 505s: count=8270 sample=[id:1, id:10, id:100] has id:3860=true
+book="משנה ברורה" id=3860 lines=18119 showLeftPane=true searchViews=1
+in-book "הגדרות חיפוש" buttons=1
+advanced in-book dialog open=true semanticBook="משנה ברורה"
+waited for smart-mode segment: found=true
+semantic mode segment found=1; tapping it
+after dialog: query="קריאת שמע על המיטה" order(widget value)=catalogue includeLexical=true scopeMenus=0 texts=[חיפוש חכם (ניסיוני), תארו במילים שלכם את העניין שאתם מחפשים, , , , , שלב גם התאמה מילולית, איחוד טקסטים זהים, לפי סדר קטלוגי, , החיפוש מדויק יותר כשמצמצמים אותו לספרים או לקטגוריות מסוימות.]
+after order menu open: label counts={לפי רלוונטיות: 1, לפי סדר קטלוגי: 2, לפי סדר הדורות: 1} popupRoutes=3 selected(widget value)=catalogue
+  menu item value=catalogue texts=[לפי סדר קטלוגי, ]
+  menu item value=relevance texts=[לפי רלוונטיות]
+  menu item value=generation texts=[לפי סדר הדורות]
+pre-shot order_menu navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=1
+ready order_menu window=1280x800 view=1280x800 dpr=1.0
+after menu closed; dialog still open=true order=catalogue
+after search done in 21s status=loaded items=30 morePages=true isDebugPreview=false message=null options.order=catalogue tab.options.order=catalogue query="קריאת שמע על המיטה" includeLexical=true tabTitle="חיפוש חכם: קריאת שמע על המיטה"
+after result books: {משנה ברורה: 30}
+after result 1: reference="משנה ברורה, הקדמה" id=28746216112135 source=semantic semantic=0.2091 fused=0.0013
+after result 2: reference="משנה ברורה, הקדמה" id=28746216112137 source=semantic semantic=0.1072 fused=0.0004
+after result 3: reference="משנה ברורה, הקדמה להלכות שבת" id=28746216112152 source=semantic semantic=0.1015 fused=0.0004
+after result 4: reference="משנה ברורה, סימן א" id=28746216112157 source=semantic semantic=0.2075 fused=0.0013
+after result 5: reference="משנה ברורה, סימן א" id=28746216112158 source=semantic semantic=0.1755 fused=0.0009
+after result 6: reference="משנה ברורה, סימן א" id=28746216112159 source=semantic semantic=0.1693 fused=0.0008
+after result 7: reference="משנה ברורה, סימן א" id=28746216112160 source=semantic semantic=0.1526 fused=0.0007
+after result 8: reference="משנה ברורה, סימן א" id=28746216112161 source=semantic semantic=0.3193 fused=0.0038
+after result 9: reference="משנה ברורה, סימן א" id=28746216112164 source=semantic semantic=0.1302 fused=0.0005
+after result 10: reference="משנה ברורה, סימן א" id=28746216112165 source=semantic semantic=0.2188 fused=0.0014
+after card rank=1 titleText="משנה ברורה, הקדמה" rect=L16 T160 R942 B360
+after card rank=2 titleText="משנה ברורה, הקדמה" rect=L16 T360 R942 B560
+after card rank=3 titleText="משנה ברורה, הקדמה להלכות שבת" rect=L16 T560 R942 B842
+after results tab: order labels on screen={לפי רלוונטיות: 0, לפי סדר קטלוגי: 0, לפי סדר הדורות: 0} tabs=[משולב: משנה ברורה | ביאור הלכה, חיפוש חכם: קריאת שמע על המיטה]
+pre-shot results navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready results window=1280x800 view=1280x800 dpr=1.0
+finished
+```
+watch.log:
+```
+15:57:54 watching /home/user/dl/shots_after
+16:08:53 captured order_menu wid=8388611 size=1280x800
+16:09:25 captured results wid=8388611 size=1280x800
+16:09:25 finished
+```
+
+## PNGs (qa-shots/7233-real @ 1e23c3aa8b2fb1cc5f7c52ad183bcde5f8c7c5e2)
+- after_order_menu.png 1280x800 144520B
+- after_results.png 1280x800 202850B
+- before_order_menu.png 1280x800 144230B
+- before_results.png 1280x800 204503B
+- compare_order_menu.png 2560x800 165604B
+- compare_results.png 2560x800 371384B
+
+## Test file (integration_test/shots_7233_test.dart, never committed)
 ```dart
 // Local-only helper for the #7233 screenshots (never committed).
 // Drives the real Otzaria Linux app with a real smart (semantic) search;
@@ -77,8 +164,10 @@ import 'package:otzaria/widgets/layout/result_card_frame.dart';
 import 'package:otzaria/widgets/navigation/nav_rail_item.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
 import 'package:otzaria/models/books.dart';
+import 'package:otzaria/data/book_identity.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/bloc/text_book_event.dart';
 import 'package:otzaria/text_book/view/text_book_search_screen.dart';
 import 'package:otzaria/widgets/misc/app_dropdown_field.dart';
 import 'package:otzaria_search_engine/otzaria_search_engine.dart' show ResultsOrder;
@@ -293,6 +382,9 @@ void main() {
     _note('semantic model: modelChoice=${repo.modelChoice.name} activeModelChoice=${repo.activeModelChoice.name}');
     _note('vectors info: ${await repo.vectorsInfo()}');
 
+    final covT0 = DateTime.now();
+    final covered = await repo.loadCoveredBookFilePaths();
+    _note('covered books loaded in ${DateTime.now().difference(covT0).inSeconds}s: count=${covered?.length} sample=${covered?.take(3).toList()} has id:3860=${covered?.contains('id:3860')}');
     // ---- open the long book with its in-book search pane
     final library = await DataRepository.instance.library;
     final book = library.getAllBooks().whereType<TextBook>().firstWhere(
@@ -303,6 +395,17 @@ void main() {
     tabs.add(AddTab(tab));
     await _waitUntil(tester, () => tab.bloc.state is TextBookLoaded);
     await _pumpFor(tester, const Duration(seconds: 6));
+    if (!(tab.bloc.state as TextBookLoaded).showLeftPane) {
+      tab.bloc.add(const ToggleLeftPane(true));
+      await _pumpFor(tester, const Duration(seconds: 3));
+    }
+    if (find.byType(TextBookSearchView).evaluate().isEmpty) {
+      _note('no search view after ToggleLeftPane; tabs texts=${find.text('חיפוש').evaluate().length}; sending ctrl+F');
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await _pumpFor(tester, const Duration(seconds: 3));
+    }
     final loaded = tab.bloc.state as TextBookLoaded;
     _note('book="${loaded.book.title}" id=${book.id} lines=${loaded.content.length} showLeftPane=${loaded.showLeftPane} searchViews=${find.byType(TextBookSearchView).evaluate().length}');
     final gear = find.descendant(
@@ -318,8 +421,14 @@ void main() {
     await _pumpFor(tester, const Duration(seconds: 2));
     if (find.byType(SemanticModePanel).evaluate().isEmpty) {
       final seg = find.byKey(const ValueKey('search-dialog-semantic-mode'));
+      final segUp = await _waitUntil(tester, () => seg.evaluate().isNotEmpty, timeout: const Duration(seconds: 90), throwOnTimeout: false);
+      _note('waited for smart-mode segment: found=$segUp');
       _note('semantic mode segment found=${seg.evaluate().length}; tapping it');
-      if (seg.evaluate().isEmpty) _abort('no smart-search mode segment', 9);
+      if (seg.evaluate().isEmpty) {
+        final cov = SemanticSearchRepository.instance.coveredBookFilePaths;
+        _note('covered=${cov?.length} bookPath=${BookIdentity.indexedFilePath(book)} inCovered=${cov?.contains(BookIdentity.indexedFilePath(book))} avail=${_avail(await repo.refresh())}');
+        _abort('no smart-search mode segment', 9);
+      }
       await tester.tap(seg.first);
       await _pumpFor(tester, const Duration(seconds: 3));
     }
