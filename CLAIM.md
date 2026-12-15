@@ -1,1 +1,1 @@
-claimed 2026-12-15T07:31:59Z UTC: independent QA of 7145g (issue #7145)
+done: prbody/7145gq-qa 2e88fbfaa2e22554ace46f494519f851696a26e1 (branch head a3e3d6687)
