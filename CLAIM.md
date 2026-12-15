@@ -1,4 +1,3 @@
 claim: fix-6987s14b
-UTC: 2026-12-15T20:26:10Z
-worker: otzaria worker 00-B (cloud)
-plan: sweep item #6987 -> prbody/6987s14b-fix
+done: prbody/6987s14b-fix e7e894ebe0281e087c6c69c0a20fb4b85c1634f7 (NOT READY: active maintainer work)
+UTC: 2026-12-15T20:27:15Z
