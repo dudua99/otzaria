@@ -1,2 +1,2 @@
-2026-12-15T15:09:35Z
-fix-7233s: real-app shots for 7233fd per notes/7233s.md (UPDATE 15.12 14:50, daas v41)
+2026-12-15T16:10:31Z
+done: prbody/7233s-shots edb304337 (shots qa-shots/7233-real 1e23c3aa8)
