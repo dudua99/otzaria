@@ -1,1 +1,1 @@
-2026-12-15T12:25:55Z claimed by worker 99-U5: fix/shots for queue item 6351d per notes/6351d.md
+2026-12-15T13:12:30Z done: prbody/6351d-fix 44d5c81c2 (branch fix/multiword-alternative-message-6351 @ 20aae0e80, shots qa-shots/6351-real @ d9fa91a5c)
