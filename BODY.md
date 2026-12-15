@@ -6,7 +6,7 @@
 
 | # | קומיט | בדיקה (קובץ, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה לחיזוק) |
 |---|---|---|---|---|---|---|
-| 1 | 9c6d4c603 | `test/utils/file/archive_extractor_test.dart` — הוסרה — כפילות (1) | `utils/file/archive_extractor.dart` — 3 קבצי lib מייבאים אותו, למשל `plugins/services/plugin_installer_service.dart` | 'מחלץ את תוכן הארכיון אל תיקיית היעד' — מחלצת את אותו ארכיון tar של 16MB אל אותו יעד ומוודאת את אותן שתי הטענות (הקובץ source/big.bin קיים ובגודל הנכון) שהבדיקה שאחריה, 'קורא וכותב את קבצי הארכיון ב-isolate נפרד' (שורה ~183), מוסיפה עליהן גם IOOverrides שמכשיל I/O ב-isolate הקורא. extractArchiveFileToDisk נקראת מ-zip_extractor_service ומסלולי העדכון והייבוא בספרייה | שורה ~183 | הוסרה — כפילות. מוטציות: דילוג על החילוץ של שאינו ZIP (2 בדיקות נכשלות), חילוץ ליעד אחר (בדיקה אחת נכשלת). |
+| 1 | 9c6d4c603 | `test/utils/file/archive_extractor_test.dart` — הוסרה — כפילות (1) | `utils/file/archive_extractor.dart` — מיובא ב-3 קבצי lib, למשל `plugins/services/plugin_installer_service.dart` | 'מחלץ את תוכן הארכיון אל תיקיית היעד' — מחלצת את אותו ארכיון tar של 16MB אל אותו יעד ומוודאת את אותן שתי הטענות (הקובץ source/big.bin קיים ובגודל הנכון) שהבדיקה שאחריה, 'קורא וכותב את קבצי הארכיון ב-isolate נפרד' (שורה ~183), מוסיפה עליהן גם IOOverrides שמכשיל I/O ב-isolate הקורא. extractArchiveFileToDisk נקראת מ-zip_extractor_service ומסלולי העדכון והייבוא בספרייה | שורה ~183 | הוסרה — כפילות. מוטציות: דילוג על החילוץ של שאינו ZIP (2 בדיקות נכשלות), חילוץ ליעד אחר (בדיקה אחת נכשלת). |
 
 ## בדיקות
 
