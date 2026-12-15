@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7336n bug (15.12 PRIORITY — rework open PR #7336 (issue #7148) to maintainer rule: final period only when the message has an inner period/comma; design doc + tests; notes/7336n.md; result prbody/7336n-fix)
 7392q bug (15.12 PRIORITY — independent QA + REAL SHOTS of READY 7392s15-fix (issue #7392, library path cut once); notes/7392q.md; result prbody/7392q-qa)
 7385s15b bug (15.12 PRIORITY — continue 7385s15 (NEEDS REPORT answered): gesture facts in notes/in/7385-report.md; read prbody/7385s15-fix first; result prbody/7385s15b-fix)
 7377q feature (15.12 PRIORITY — independent QA of READY 7377s14c-fix (issue #7377, small coins in measurements); notes/7377q.md; result prbody/7377q-qa)
