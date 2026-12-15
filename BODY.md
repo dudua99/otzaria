@@ -1,6 +1,6 @@
 ## מה השתנה
 
-תיקייה אחת, `test/find_ref/`, שבעה קבצי בדיקות: נבדקו כל הבדיקות בקבצים שנגענו בהם והושוו לבדיקות האחיות באותה יחידת קוד. מתוכן שונו 11 בדיקות, בלי לגעת ב-`lib/`:
+תיקייה אחת, `test/find_ref/`, שבעה קבצי בדיקות שבהם שונו בדיקות (נסרקו והושוו לבדיקות האחיות של אותה יחידת קוד). בנוסף נסרקו, בלי שינוי, קבצים נוספים בתיקייה, בהם: `find_ref_dedupe_sqlite_test.dart`, `find_ref_cancellation_test.dart`, `find_ref_death_year_order_test.dart`, `find_ref_generation_era_test.dart`, `find_ref_chapter_before_section_test.dart`, `find_ref_masechet_prefix_test.dart`, `find_ref_genre_prefix_test.dart`, `find_ref_amud_mark_query_test.dart`, `find_ref_daf_section_test.dart`, `find_ref_volume_and_numeral_test.dart`, `find_ref_ranking_transitivity_test.dart` ו-`book_title_spelling_priority_test.dart`. שונו 11 בדיקות, בלי לגעת ב-`lib/`:
 
 - **הוסרו 3 בדיקות — כפילות** של בדיקה אחרת שבודקת את אותו מסלול בחוזק שווה או גבוה יותר (2 ב-`reference_books_cache_race_test.dart`, 1 ב-`find_ref_attached_library_test.dart`).
 - **הוסרה בדיקה אחת — לא בודקת דבר** (`reference_books_cache_persistent_outline_test.dart`): רק משווה קבוע ל-1.
