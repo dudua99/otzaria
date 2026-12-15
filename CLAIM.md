@@ -1,3 +1,2 @@
-claim fix-7318e3
-2026-12-15T19:47:40Z UTC
-worker 00-E: engine fix round 3 per notes/7318e3.md
+done: prbody/7318e3-fix 532cfa74af02a253e3519b4bf89339837540013a
+2026-12-15T20:20:14Z UTC
