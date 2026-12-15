@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7385s15b bug (15.12 PRIORITY — continue 7385s15 (NEEDS REPORT answered): gesture facts in notes/in/7385-report.md; read prbody/7385s15-fix first; result prbody/7385s15b-fix)
 7377q feature (15.12 PRIORITY — independent QA of READY 7377s14c-fix (issue #7377, small coins in measurements); notes/7377q.md; result prbody/7377q-qa)
 7397s15b bug (15.12 PRIORITY — continue 7397s15 (NEEDS REPORT answered): report facts in notes/in/7397-report.md; read prbody/7397s15-fix first; result prbody/7397s15b-fix)
 7370q bug (15.12 PRIORITY — independent QA of READY 7370s14c-fix (issue #7370, F5 in library); notes/7370q.md; result prbody/7370q-qa)
