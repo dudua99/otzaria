@@ -106,3 +106,13 @@ test/find_ref/find_ref_commentators_test.dart | batch ta13-11 (FIX-WEAK x2 :67/:
 test/find_ref/reference_books_cache_persistent_outline_test.dart | batch ta13-11 (NOOP x1 sentinel :113; read 40-125, partial)
 Dropped this run (no proof / not real): find_ref_repository_test 'רב-מילים' ranking test (matchRank 2 hits with non-contiguous tokens are dropped by the repo, so a swap of orderIndex made it vacuous — the real token-wise path needs a different fixture); attached_library 'עבודה מאוגדת'/'עבודה תקועה' (unique); personal_ranking:1000 vs :1025 (no mutation separates them); quoted_words oracle test 3 (cheap, kept).
 PATTERN FOUND (use for remaining files): (1) conditional asserts `if (x != -1)` / `a == -1 || a > 0` that vacuously pass; (2) the expected winner already first by orderIndex/input order; (3) guard tests whose input trips two guards at once (name promises one). Look for these in the unaudited files.
+
+BATCH ta13-12 DONE (test/audit-semantic-search-ta13-12 head e7fd7278a, prbody/ta13-12-fix READY; test/semantic_search 688/1/0 base vs 687/1/0 branch — the 1 failure is pre-existing semantic_models_test 'מחיקה שנכשלה באמצע...' (root/permissions); coverage lost 0): NOOP x1 semantic_model_catalog_test:722 (refresh() never fetches a catalogue; offline gate masks it; parallel :626 / :578).
+test/semantic_search/semantic_model_catalog_test.dart | batch ta13-12 (NOOP x1; read 36-60, 576-740: partial)
+test/semantic_search/semantic_mode_gate_test.dart | kept | batch ta13-12
+test/semantic_search/semantic_data_ownership_test.dart | kept | batch ta13-12
+test/semantic_search/semantic_personal_scope_engine_test.dart | kept | batch ta13-12
+test/semantic_search/semantic_staged_model_compatibility_test.dart | kept | batch ta13-12
+test/semantic_search/semantic_user_book_concurrency_test.dart | kept | batch ta13-12
+test/semantic_search/smart_result_highlight_test.dart | kept | batch ta13-12 (candidate :52/:67 low-DUP: tests 1-3 are pure-Dart and run without the native engine, test 4 is engine-only — not duplicates)
+test/semantic_search/semantic_covered_books_test.dart | read 1-50, 187-251 only (partial)
