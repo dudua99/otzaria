@@ -1,1 +1,1 @@
-2026-12-15T20:36:14Z worker 00-A: fix 4720s14b (sweep 14.12 B) per WORKER.md SWEEP 13.12 rules
+2026-12-15T20:48:45Z worker 00-A: done: prbody/4720s14b-fix d6ea09190 (branch fix/plugin-toolbar-stable-order-4720 @ 1ae53ff2e)
