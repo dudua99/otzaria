@@ -127,3 +127,76 @@ test/core/last_request_recorder_test.dart | kept
 test/core/startup_timeline_test.dart | kept
 test/core/foreground_work_test.dart | kept
 test/core/sqlite_memory_release_test.dart | kept | read (observer tests distinct, fake-clock strong)
+
+## run 15.12 12:27 UTC (S1, sonnet) — depth-rule audit, ALL remaining files read body by body
+SUMMARY: all 141 files of test/core are now audited. Batches pushed: ta11-9 (test/audit-core-ta11-9, prbody/ta11-9-fix: הסרת כפילות 2) and ta11-10 (test/audit-core-multiview-ta11-10, prbody/ta11-10-fix: חיזוק 1 + הסרת כפילות 1 + איחוד 2→1). Counts: test/core/*_test.dart base 704/2 fail(root chmod)/5 skip -> 702/2/5; multiview base 189 -> 187; lcov lost lines 0 in both.
+test/core/window_listener_close_test.dart | batch ta11-9 (הסרת כפילות 1; vs pre_close_registry_test.dart:86)
+test/core/window_listener_secondary_close_test.dart | batch ta11-9 (הסרת כפילות 1; vs the 'ריבוי תצוגות' test in same file)
+test/core/windowing/multiview/in_process_tab_drop_order_test.dart | batch ta11-10 (חיזוק 1)
+test/core/windowing/multiview/closed_windows_restart_test.dart | batch ta11-10 (הסרת כפילות 1; group carries #5495, kept in group)
+test/core/windowing/multiview/view_window_opener_test.dart | batch ta11-10 (איחוד 2 -> 1)
+test/core/pre_close_registry_test.dart | kept | all bodies read; parallel of removed test
+test/core/app_paths_test.dart | kept | all bodies read (1967 lines); Windows-only tests use `return` guards, not skip (left)
+test/core/error_log_file_test.dart | kept | all bodies read
+test/core/attached_library_portable_drive_test.dart | kept | single Windows-only test
+test/core/connectivity_status_service_test.dart | kept | all bodies read (dead local `service` in 'כמה קריאות רצופות' cosmetic)
+test/core/startup_watchdog_test.dart | kept | source-scan meta (protected), all bodies read
+test/core/window_listener_native_visibility_test.dart | kept | all 7 bodies read, distinct
+test/core/orphaned_backup_startup_test.dart | kept | source-scan meta
+test/core/messages/library_messages_test.dart | kept
+test/core/input/input_modality_test.dart | kept
+test/core/share/shared_selection_test.dart | kept
+test/core/info/app_info_dialog_test.dart | kept
+test/core/info/app_info_library_free_space_test.dart | kept
+test/core/info/error_log_reader_test.dart | kept
+test/core/info/info_topic_test.dart | kept
+test/core/info/settings_snapshot_test.dart | kept
+test/core/diagnostics/developer_diagnostics_test.dart | kept | 'toggling off a launch request' vs last 'toggling it off' each has unique assertion
+test/core/diagnostics/memory_info_test.dart | kept
+test/core/diagnostics/memory_trend_test.dart | kept
+test/core/diagnostics/native_incident_context_test.dart | kept
+test/core/diagnostics/smart_text_render_stats_test.dart | kept
+test/core/diagnostics/ticker_census_test.dart | kept
+test/core/user_state/user_state_corruption_recovery_test.dart | kept
+test/core/user_state/window_session_metadata_read_test.dart | kept
+test/core/user_state/window_session_store_write_queue_test.dart | kept | #3412/#3900 timing tests distinct ops
+test/core/windowing/app_window_controller_test.dart | kept
+test/core/windowing/app_window_id_test.dart | kept
+test/core/windowing/app_window_keys_test.dart | kept | UiSnack test vs window_local_ui_state: show vs showChecking, left
+test/core/windowing/app_window_scope_test.dart | kept
+test/core/windowing/app_window_title_bar_controls_test.dart | kept
+test/core/windowing/app_virtual_window_frame_test.dart | kept
+test/core/windowing/cross_window_tab_drag_test.dart | kept | all 1646 lines read; 445 vs 504 (OLE) left, name promises OLE
+test/core/windowing/dialog_owner_test.dart | kept
+test/core/windowing/drag_to_resize_area_rtl_test.dart | kept | #3187
+test/core/windowing/external_tab_drag_test.dart | kept
+test/core/windowing/mac_menu_bar_test.dart | kept
+test/core/windowing/mobile_fullscreen_action_test.dart | kept
+test/core/windowing/quit_application_call_sites_test.dart | kept | source-scan meta
+test/core/windowing/single_window_regression_test.dart | kept
+test/core/windowing/snap_layouts_test.dart | kept
+test/core/windowing/tab_drag_preview_test.dart | kept
+test/core/windowing/tab_thumbnail_cache_test.dart | kept | all bodies read
+test/core/windowing/tab_transfer_restore_state_test.dart | kept
+test/core/windowing/window_fullscreen_cubit_test.dart | kept | #7042
+test/core/windowing/window_local_ui_state_test.dart | kept
+test/core/windowing/multiview/cocoa_view_window_native_test.dart | kept
+test/core/windowing/multiview/flutter_internal_imports_test.dart | kept | source-scan meta
+test/core/windowing/multiview/gtk_view_window_native_test.dart | kept | macOS-only
+test/core/windowing/multiview/host_window_app_window_controller_test.dart | kept
+test/core/windowing/multiview/in_process_tab_drop_close_test.dart | kept
+test/core/windowing/multiview/linux_webview_host_test.dart | kept
+test/core/windowing/multiview/multiview_flag_test.dart | kept
+test/core/windowing/multiview/view_focus_sync_test.dart | kept
+test/core/windowing/multiview/view_window_close_restart_test.dart | kept
+test/core/windowing/multiview/view_window_deferred_destroy_test.dart | kept
+test/core/windowing/multiview/view_window_native_test.dart | kept | Windows-only
+test/core/windowing/multiview/view_window_quit_restart_test.dart | kept
+test/core/windowing/multiview/view_window_scope_test.dart | kept | all 1031 lines read
+test/core/windowing/multiview/window_event_log_test.dart | kept
+
+## open leads (not changed; need a Windows run to prove a removal)
+- app_paths_test.dart 'מצב נייד — marker גובר על system_install.marker' (Windows-only, ~L1179) is a strict subset of 'מצב נייד מנצח את המסמן גם בברירת המחדל של הספרייה' (~L1479): same inputs, detectInstallMode==perUser. Removal needs a Windows mutation run.
+- app_paths_test.dart Windows-only tests use `if (!Platform.isWindows) return;` (reports green on Linux) instead of `skip:`; cosmetic.
+- connectivity_status_service_test 'התשובה אינה מתהפכת בתוך חלון הקאש' vs 'התוצאה נשמרת בתוך חלון הקאש': same mechanism, different assertion (value vs probe count); left.
+- cross_window_tab_drag_test 'סידור אופקי' (L958) vs 'סידור ברצועה האנכית' (L976): harness has no orientation switch so both exercise the same path; left (names promise orientation).
