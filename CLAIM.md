@@ -1,1 +1,1 @@
-2026-12-15T16:08:55Z worker 00-C: QA of prbody/7443-fix (issue #7443) per notes/7443q.md -> prbody/7443q-qa
+done: prbody/7443q-qa 028b6ea7d6409d4be8c6c28432e1cf5553f2a143 (branch fix/tab-thumbnail-window-resize-7443 @ ba91ea159) 2026-12-15T16:40:21Z
