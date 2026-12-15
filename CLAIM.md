@@ -2,7 +2,7 @@
 start: 2026-12-15 07:31Z (run 1)
 
 NOTES: Flutter 3.50.1 at /home/user/flutter (install tarball from storage.googleapis.com, apt-get update then libgtk-3-dev; pub get needs ~3 min for git pins). Personal_notes read by 7 read-only reader subagents + me; all test bodies read; only evidence-backed findings applied.
-Pending optional candidates (not applied): app_hang_report_test.dart 'always: same signature throttled' (hang) likely dup of crash_report_flow_test 'תקיעת קוד'; inline_note_editor_test.dart:205 retry-focus weak (mutation: drop _focusRetryTimer); personal_notes_sidebar_visible_lines_test.dart:74 name/input; personal_note_editor_keyboard_fit_test.dart:259 Escape no-save assertion; bloc/personal_notes_storage_sync_test.dart:291 decorative assert; personal_note_editor_test bold/strike -> table; word_export_test דיבור המתחיל -> table.
+Pending optional candidates (not applied): personal_notes_sidebar_visible_lines_test.dart:74 name/input; personal_note_editor_keyboard_fit_test.dart:259 Escape no-save assertion; bloc/personal_notes_storage_sync_test.dart:291 decorative assert; personal_note_editor_test bold/strike -> table; word_export_test דיבור המתחיל -> table.
 
 LEDGER
 test/android_update/android_release_repository_test.dart | kept | read fully in run 1
@@ -12,7 +12,7 @@ test/android_update/android_update_view_test.dart | kept | read fully in run 1
 test/android_update/support.dart | kept | read fully in run 1
 test/app_report/android_anr_source_test.dart | kept | read fully in run 1
 test/app_report/android_hang_monitor_test.dart | kept | read fully in run 1
-test/app_report/app_hang_report_test.dart | kept | read fully in run 1
+test/app_report/app_hang_report_test.dart | changed | batch ta14-4
 test/app_report/app_hang_signature_test.dart | kept | read fully in run 1
 test/app_report/app_report_collector_test.dart | kept | read fully in run 1
 test/app_report/app_report_image_sources_test.dart | kept | read fully in run 1
@@ -118,7 +118,7 @@ test/personal_notes/storage/personal_notes_changes_test.dart | kept | read fully
 test/personal_notes/storage/personal_notes_database_test.dart | kept | read fully in run 1
 test/personal_notes/widgets/commentary_notes_section_test.dart | kept | read fully in run 1
 test/personal_notes/widgets/create_personal_note_test.dart | kept | read fully in run 1
-test/personal_notes/widgets/inline_note_editor_test.dart | kept | read fully in run 1
+test/personal_notes/widgets/inline_note_editor_test.dart | changed | batch ta14-3
 test/personal_notes/widgets/note_location_editor_test.dart | kept | read fully in run 1
 test/personal_notes/widgets/note_tile_persistence_test.dart | kept | read fully in run 1
 test/personal_notes/widgets/note_tile_test.dart | kept | read fully in run 1
