@@ -1,2 +1,2 @@
-claim qa-ta13-8
-2026-12-15T16:28:39Z UTC: QA of prbody/ta13-8-fix per notes/testaudit.md section 4 (worker 00-G)
+done: prbody/ta13-8-qa 8126b008efec855bbfa8bd834a92f225c85e0789
+2026-12-15T16:39:19Z
