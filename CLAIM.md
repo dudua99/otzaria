@@ -1,3 +1,2 @@
-claim qa-ta12-3
-2026-12-15 16:07:53 UTC
-QA of prbody/ta12-3-fix per notes/testaudit.md section 4
+done: prbody/ta12-3-qa ae5749094
+2026-12-15 16:25:22 UTC
