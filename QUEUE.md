@@ -11,6 +11,8 @@ icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our f
 7318r bug (15.12 PRIORITY — reporter answered: semantic-only "@personal book" gives 15 heading-only hits, no more; build 37b9a7e8e4ee; notes/7318r.md; result prbody/7318r-fix)
 7083r bug (15.12 PRIORITY — report data: advanced in-book search with typo-tolerance found 1 line but no highlight, partially loaded long book; notes/7083r.md; result prbody/7083r-fix)
 7153r bug (15.12 PRIORITY — reproduce settings-search click on the reporter build 37b9a7e8e4ee vs dev; notes/7153r.md; result prbody/7153r-fix)
+6988d feature-default (15.12 PRIORITY — DRAFT per palmoni5's own limits: prompt for a default-off runtime plugin permission at use time; notes/6988d.md; result prbody/6988d-fix)
+7015d feature-default (15.12 PRIORITY — DRAFT: commentators follow the visible inline markers inside a long Tur siman; notes/7015d.md; result prbody/7015d-fix)
 DONE(#7041 merged by Y-PLONI 15.12 00:01Z) 7033p feature (14.12 PRIORITY — our PR #7041: Nathaniel: "+" and name ONE piece, drop the gray line, long-name behavior; pill with permanent tonal surface, full name in tooltip when truncated; shots; notes/7033p.md; result prbody/7033p-fix)
 7037s14bq bug (14.12 PRIORITY — independent QA of READY 7037s14b (issue #7037); notes/7037s14bq.md; result prbody/7037s14bq-qa)
 7145gq bug (14.12 PRIORITY — independent QA of READY 7145g (issue #7145); notes/7145gq.md; result prbody/7145gq-qa)
