@@ -4,6 +4,8 @@ start: 2026-12-15 07:31Z (run 1)
 NOTES: Flutter 3.50.1 at /home/user/flutter (install tarball from storage.googleapis.com, apt-get update then libgtk-3-dev; pub get needs ~3 min for git pins). Personal_notes read by 7 read-only reader subagents + me; all test bodies read; only evidence-backed findings applied.
 Pending optional candidates (not applied): personal_notes_sidebar_visible_lines_test.dart:74 name/input; personal_note_editor_keyboard_fit_test.dart:259 Escape no-save assertion; bloc/personal_notes_storage_sync_test.dart:291 decorative assert; personal_note_editor_test bold/strike -> table; word_export_test דיבור המתחיל -> table.
 
+run 2 (2026-12-15 12:27Z): all 136 files of ta14 already in ledger (131 audited, 5 skipped for open PR #7256, still listed in openprs.txt); no scan-level lines to re-audit; nothing left to do.
+
 LEDGER
 test/android_update/android_release_repository_test.dart | kept | read fully in run 1
 test/android_update/android_update_bloc_test.dart | kept | read fully in run 1
