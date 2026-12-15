@@ -133,3 +133,9 @@ batch ta6-8 (weak+refactor, branch test/audit-search-weak-ta6-8, result branch p
 (superseded scratch branch test/audit-search-ta6-6 — contains all commits mixed; do not use)
 dead code found: ToggleSearchMode event (lib/search/bloc) — no producer in lib.
 NOT fully read (unaudited, next run): search_dialog_test (read lines 1-2800 only), tantivy_full_text_search_top_bar_test, scope_tree_test (1-500), magic_dictionary_downloader_test (partial), personal_notes_global_integration_test, plugin_search_results_actions_test (partial), search_result_preview_toggle_test (partial), search_preview_arrow_navigation_test, search_preview_keeps_clicked_card_test, search_results_print_action_test, tantivy_search_results_parasha_test (partial), search_dialog_scope_lazy_test (1-330), search_result_parasha_resolver (tail), highlight_engine ... ; open-PR files skipped: reader_highlight_retry, search_facet_filtering_book_filter, search_facet_filtering_rebuild, search_navigation_tree(+sticky_header), search_scope_menu_hint, search_scope_menu_search_actions, search_scope_menu_select_all_matches
+# ---- run 4 verification (15.12 08:35Z) ----
+batch ta6-8 verified: full test/search dev 1615/0/4 vs branch 1614/0/4; coverage lost 8 unrelated semantic_search lines (timing), gained 33; result branch prbody/ta6-8-fix pushed (READY).
+test/search/search_preview_keeps_clicked_card_test.dart | kept | full read (issue #6716)
+test/search/search_preview_arrow_navigation_test.dart | kept | full read (issues #1045 #5145 #6559)
+test/search/search_results_print_action_test.dart | kept | full read
+test/search/personal_notes_global_integration_test.dart | kept | full read
