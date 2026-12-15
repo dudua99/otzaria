@@ -1,0 +1,67 @@
+
+/// The semantic pool is one for the process: a light first search on another engine (another
+/// library, so nothing is shared but the pool), beside a heavy coverage, and beside a heavy
+/// search for reference. How long the light search waits shows whether the pool blocks it.
+#[test]
+fn qa7318c9_light_search_of_another_engine_beside_a_heavy_call() {
+    let (big, expected) = qa9_library(1500, &[3, 777, 1499]);
+    let (small, _) = qa9_library(0, &[]);
+    let light = |engine: &SearchEngine| -> (usize, std::time::Duration) {
+        let at = std::time::Instant::now();
+        let found = search(engine, "סימן 17", &[], SemanticRetrievalMode::SemanticOnly).results.len();
+        (found, at.elapsed())
+    };
+    let heavy_search = |engine: &SearchEngine| {
+        search(engine, "סימן 17", &[], SemanticRetrievalMode::SemanticOnly).results.len()
+    };
+    // Warm the files.
+    {
+        let engine = qa9_fresh(&big);
+        assert_eq!(qa9_covered(&engine, &big), expected);
+        heavy_search(&engine);
+        light(&qa9_fresh(&small));
+    }
+    let mut alone: Vec<std::time::Duration> = (0..5).map(|_| light(&qa9_fresh(&small)).1).collect();
+    alone.sort();
+    let alone_found = light(&qa9_fresh(&small)).0;
+    let coverage_alone = {
+        let engine = qa9_fresh(&big);
+        let at = std::time::Instant::now();
+        qa9_covered(&engine, &big);
+        at.elapsed()
+    };
+    let search_alone = {
+        let engine = qa9_fresh(&big);
+        let at = std::time::Instant::now();
+        heavy_search(&engine);
+        at.elapsed()
+    };
+    eprintln!(
+        "QA9 light alone: {alone:?}; heavy coverage alone {coverage_alone:?}; heavy search alone {search_alone:?}"
+    );
+    for load in ["coverage", "search"] {
+        for round in 0..3 {
+            let heavy_engine = qa9_fresh(&big);
+            let light_engine = qa9_fresh(&small);
+            let (heavy, (found, waited), light_started) = std::thread::scope(|scope| {
+                let started = std::time::Instant::now();
+                let heavy = scope.spawn(|| {
+                    if load == "coverage" {
+                        assert_eq!(qa9_covered(&heavy_engine, &big), expected);
+                    } else {
+                        heavy_search(&heavy_engine);
+                    }
+                    started.elapsed()
+                });
+                std::thread::sleep(std::time::Duration::from_millis(30));
+                let light_started = started.elapsed();
+                let light = light(&light_engine);
+                (heavy.join().unwrap(), light, light_started)
+            });
+            assert_eq!(found, alone_found);
+            eprintln!(
+                "QA9 light beside {load} round {round}: light {waited:?} (started at {light_started:?}); heavy done at {heavy:?}"
+            );
+        }
+    }
+}

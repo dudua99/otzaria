@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7318e4 bug (16.12 PRIORITY — engine #7318 round 4: plan built from unknown answers is cached on anchor-family sets (not a race); fix + isolated test + pool test; notes/7318e4.md; result prbody/7318e4-fix)
 2445s shots (16.12 PRIORITY — real-app shots with working smart search for READY 2445s14b-qa (issue #2445, heading filter); recipe = notes/7233s.md UPDATE; notes/2445s.md; result prbody/2445s-shots)
 7385nc bug (16.12 PRIORITY — root fix: Null check in _LockSelectionEdgeAction/_hitSelectionEdge when a selection edge is off-screen (36× in a user errors.txt); notes/7385nc.md; result prbody/7385nc-fix)
 7339r2s bug (15.12 PRIORITY — REAL-APP SHOTS ONLY for READY+QA'd 7339r2 (missing plugin entry file → message instead of white page); notes/7339r2s.md; result prbody/7339r2s-shots)
