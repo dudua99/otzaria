@@ -1,0 +1,638 @@
+From 6e29f6faadf9c34edee6e2638c19eb64803de38f Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 15 Dec 2026 16:03:54 +0000
+Subject: [PATCH 4/4] =?UTF-8?q?=D7=97=D7=99=D7=A4=D7=95=D7=A9=20=D7=97?=
+ =?UTF-8?q?=D7=9B=D7=9D:=20=D7=9B=D7=95=D7=AA=D7=A8=D7=AA=20=D7=A9=D7=90?=
+ =?UTF-8?q?=D7=97=D7=A8=D7=99=D7=94=20=D7=A9=D7=95=D7=A8=D7=94=20=D7=A8?=
+ =?UTF-8?q?=D7=99=D7=A7=D7=94=20=D7=9C=D7=90=20=D7=9E=D7=9B=D7=A1=D7=94=20?=
+ =?UTF-8?q?=D7=A1=D7=A4=D7=A8;=20=D7=91=D7=93=D7=99=D7=A7=D7=AA=20"=D7=A9?=
+ =?UTF-8?q?=D7=95=D7=A8=D7=94=20=D7=A7=D7=A6=D7=A8=D7=94=20=D7=9C=D7=91?=
+ =?UTF-8?q?=D7=93"=20=D7=A8=D7=A7=20=D7=9C=D7=A2=D7=A8=D7=9B=D7=99=D7=9D?=
+ =?UTF-8?q?=20=D7=A9=D7=94=D7=A1=D7=98=20=D7=9E=D7=97=D7=96=D7=99=D7=A7,?=
+ =?UTF-8?q?=20=D7=91=D7=A7=D7=A8=D7=99=D7=90=D7=94=20=D7=90=D7=97=D7=AA=20?=
+ =?UTF-8?q?=D7=9C=D7=A1=D7=A4=D7=A8=20=D7=95=D7=91=D7=9E=D7=98=D7=9E=D7=95?=
+ =?UTF-8?q?=D7=9F=20(Otzaria/otzaria#7318)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- keyed_alone_short מוגדר לפי מה שהמתכון מצרף בפועל: השורה קצרה, וכל שורות ה-section
+  שלה בחלון ההקשר (עד שבירת section) ריקות אחרי trim. שורה ריקה אחרי כותרת כבר לא
+  "שכנה" שמבטלת את הכלל.
+- arrivals: הסינון עבר ל-gather_arrivals, אחרי החיפוש בסט, ורק לערכים שהסט מחזיק
+  (drop_alone_short). ספר שאין לו כלום משותף עם הסט לא נקרא.
+- keyed_alone_short_at: קריאה אחת לכל הקבוצה (DocumentLoader אחד, קריאת טקסטים אחת),
+  עמודת ה-section של ה-resolver, ושורה ליד שורה מפותחת מאותו section נענית בלי קריאה.
+  טקסט שאי אפשר לקרוא עכשיו = לא לבד (מכסה כמו קודם), במקום כשל של כל הקריאה.
+- התשובה נשמרת ב-BookLines כל עוד הספר במטמון; הכיסוי קורא בקבוצות במקביל.
+- תיעוד: README, API_DOCUMENTATION וה-doc של semantic_covered_books.
+---
+ API_DOCUMENTATION.md          |  12 +-
+ README.md                     |   2 +-
+ rust/src/api/search_engine.rs |   8 +-
+ rust/src/semantic_keys.rs     | 177 ++++++++++++++++++++-------
+ rust/src/semantic_resolver.rs | 222 +++++++++++++++++++++++-----------
+ 5 files changed, 302 insertions(+), 119 deletions(-)
+
+diff --git a/API_DOCUMENTATION.md b/API_DOCUMENTATION.md
+index 615b388..ee85483 100644
+--- a/API_DOCUMENTATION.md
++++ b/API_DOCUMENTATION.md
+@@ -529,10 +529,14 @@ recipe embeds and those the set holds a vector for: one pass over the `chunkKey`
+ column, or, on an index without it, a read of the whole store. Only live vectors of
+ the generation the set serves count: a vector a later delta deleted covers nothing,
+ as a search returns nothing from it.
+-`semanticCoveredBooks` makes the same pass, at the same cost, and returns the
+-`filePath` of every book with a live line the set holds a vector for (`filePaths`,
+-sorted and distinct). Vectors are keyed by text, not by book, so a personal book
+-or an attached library's copy of a covered book's text is covered too. Call it
++`semanticCoveredBooks` makes the same pass and returns the `filePath` of every
++book with a live line the set holds a vector for (`filePaths`, sorted and
++distinct). Vectors are keyed by text, not by book, so a personal book or an
++attached library's copy of a covered book's text is covered too. A short line
++keyed from its own text alone — a heading followed by a sub-heading or by a blank
++line, such as "פרשת במדבר" — has the same key in every book that holds it, so it
++covers no book; for a book only such lines may cover, their text is read, once
++while the book is kept. Call it
+ off the UI thread and cache the answer. `setKey` (opaque, compare for equality)
+ changes exactly when the vectors the set serves change: any install of a base
+ or a delta, by this engine or another tool, a compaction, a fallback to
+diff --git a/README.md b/README.md
+index 3ed3812..9f5c6e7 100644
+--- a/README.md
++++ b/README.md
+@@ -379,7 +379,7 @@ Keeping the set, all on `SearchEngine` and all cheap except where noted:
+ | `compactSemanticVectors` | merges the set into one segment when its policy (`SemanticCompactionPolicy`, the sidecar's defaults) asks, or when forced; given the open index's library version, moves every record onto the line that holds its text now. Needs about the set's size free |
+ | `verifySemanticVectors` | reads every block of every segment against its checksum, the check opening leaves out; a damaged segment is marked and refused from then on. Reads the whole set |
+ | `semanticCoverage` | the live lines the recipe embeds, and how many the set holds a vector for. One pass over the `chunkKey` column, or, without it, a read of the whole store |
+-| `semanticCoveredBooks` | the `filePath` of every book with a line the set holds a vector for, a copy of a covered book's text included, and `setKey` to cache the answer by, with the lexical index's state, which the application tracks itself. The same pass as `semanticCoverage`: call it off the UI thread |
++| `semanticCoveredBooks` | the `filePath` of every book with a line the set holds a vector for, a copy of a covered book's text included, and `setKey` to cache the answer by, with the lexical index's state, which the application tracks itself. A short line keyed from its own text alone (a heading followed by a sub-heading or a blank line) covers no book. The pass of `semanticCoverage`, plus, for a book only such lines may cover, a read of those lines' text, once while the book is kept: call it off the UI thread |
+ 
+ `SemanticStatus` reports the open set's `vectorsLibraryVersion`,
+ `vectorSegments` and `needsCompaction`.
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index b2557d6..243c143 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -8147,11 +8147,15 @@ impl SearchEngine {
+     /// every book with a live line whose text the set holds a vector for, as
+     /// [`Self::semantic_coverage`] counts them, and the set's state the answer is for. A copy
+     /// of a covered book's text is covered wherever it is — a personal book, an attached
+-    /// library — since vectors are keyed by text, not by book.
++    /// library — since vectors are keyed by text, not by book. A short line keyed from its own
++    /// text alone covers no book: its key is the same in every book that holds it
++    /// ([`crate::semantic_keys::keyed_alone_short`], Otzaria/otzaria#7318).
+     ///
+     /// It costs what [`Self::semantic_coverage`] does: every key of the set read, and one pass
+     /// over the index's `chunkKey` column; on an index without the column, every book's keys
+-    /// recomputed from its stored text, which reads the whole store. Call it off the UI
++    /// recomputed from its stored text, which reads the whole store. A book that only lines
++    /// which may be such short lines cover has their text read too, once while the resolver
++    /// keeps the book. Call it off the UI
+     /// thread, and cache the answer by [`SemanticCoveredBooks::set_key`] and the state of the
+     /// lexical index: recompute it only when either changed. Cancellable; the errors are
+     /// [`Self::semantic_coverage`]'s.
+diff --git a/rust/src/semantic_keys.rs b/rust/src/semantic_keys.rs
+index cb8d932..9d4a7c0 100644
+--- a/rust/src/semantic_keys.rs
++++ b/rust/src/semantic_keys.rs
+@@ -469,67 +469,118 @@ pub fn recompute_chunk_keys_with(
+ }
+ 
+ /// Whether the line at `index` is keyed from its own short text alone: shorter than the
+-/// recipe's `min_meaningful_chars`, with no line of its section within the context window to
+-/// borrow from — a heading followed directly by a sub-heading, such as "פרשת במדבר" or
+-/// "סימן פז". Its key is then the same in every book that holds that short line, so it says
+-/// nothing of the book: such a line makes no book covered, and is not found as a text copied
+-/// into a book that no record of the set places it in. The key itself is not changed.
++/// recipe's `min_meaningful_chars`, and every line of its section the recipe would join to it
++/// as context (up to `context_window_lines` on each side, until the section ends) is blank —
++/// a heading followed directly by a sub-heading, or by a blank line, such as "פרשת במדבר" or
++/// "סימן פז". Its key is then the key of its own text alone, the same in every book that holds
++/// that short line, so it says nothing of the book: such a line makes no book covered, and is
++/// not found as a text copied into a book that no record of the set places it in. The key
++/// itself is not changed. Otzaria/otzaria#7318.
+ pub fn keyed_alone_short(lines: &[LineRef<'_>], index: usize, config: &ChunkerConfig) -> bool {
+     let line = &lines[index];
+     if line.text.trim().chars().count() >= config.min_meaningful_chars {
+         return false;
+     }
+     let reach = config.context_window_lines;
+-    let start = index.saturating_sub(reach);
+-    let end = index.saturating_add(reach).min(lines.len() - 1);
+-    (start..=end).all(|near| near == index || lines[near].section != line.section)
++    let same = |near: &usize| lines[*near].section == line.section;
++    let before = (index.saturating_sub(reach)..index).rev().take_while(same);
++    let after = (index + 1..lines.len().min(index + 1 + reach)).take_while(same);
++    before
++        .chain(after)
++        .all(|near| lines[near].text.trim().is_empty())
+ }
+ 
+-/// [`keyed_alone_short`] for each `(book, position)` of `lines`, read from the index: the line
+-/// and its neighbours on each side within the window.
++/// [`keyed_alone_short`] for each of `positions` of `book`, from the index. `section` gives a
++/// line's `sectionId`; `keyed` says a line holds a key, so its text is not blank. A line beside
++/// a keyed line of its section is answered without reading; the rest are read together, the
++/// line and its unkeyed neighbours of its section, with one loader. A line whose section or
++/// text cannot be read now is not alone: it keeps covering as it did.
+ #[cfg(feature = "semantic-integration")]
+ pub(crate) fn keyed_alone_short_at(
+     searcher: &Searcher,
+-    lines: &[(&[DocAddress], usize)],
++    book: &[DocAddress],
++    positions: &[usize],
++    section: impl Fn(DocAddress) -> Option<u64>,
++    keyed: impl Fn(DocAddress) -> bool,
+     config: &ChunkerConfig,
+ ) -> Result<Vec<bool>> {
+     let reach = config.context_window_lines;
+-    let mut section_columns: Vec<Option<crate::derived_columns::SectionIdColumn>> =
+-        vec![None; searcher.segment_readers().len()];
+-    let mut loader = crate::doc_store::DocumentLoader::new(searcher);
+-    lines
++    // Per position: the window of its section around it, or `None` when it is not alone.
++    let windows: Vec<Option<(usize, Vec<u64>)>> = positions
+         .iter()
+-        .map(|&(book, at)| {
++        .map(|&at| {
+             let start = at.saturating_sub(reach);
+             let end = at.saturating_add(reach).min(book.len() - 1);
+-            let mut documents = Vec::with_capacity(end - start + 1);
+-            let mut sections = Vec::with_capacity(end - start + 1);
+-            for &address in &book[start..=end] {
+-                let document: TantivyDocument = loader
+-                    .load(address)
+-                    .with_context(|| format!("reading the document at {address:?}"))?;
+-                documents.push((address, document));
+-                let column = match &mut section_columns[address.segment_ord as usize] {
+-                    Some(column) => column,
+-                    unopened => unopened.insert(crate::derived_columns::SectionIdColumn::open(
+-                        searcher.segment_reader(address.segment_ord),
+-                    )?),
+-                };
+-                sections.push(
+-                    column
+-                        .first(address.doc_id)
+-                        .with_context(|| format!("the document at {address:?} has no sectionId"))?,
+-                );
+-            }
+-            let texts = key_texts_for(searcher, config, &documents)?;
+-            let window: Vec<LineRef<'_>> = texts
++            let sections: Option<Vec<u64>> = book[start..=end]
+                 .iter()
+-                .zip(&sections)
+-                .map(|(text, &section)| LineRef { text, section })
++                .map(|&address| section(address))
+                 .collect();
+-            Ok(keyed_alone_short(&window, at - start, config))
++            let sections = sections?;
++            let own = sections[at - start];
++            let same = |near: &usize| sections[*near - start] == own;
++            let before = (start..at).rev().take_while(same);
++            let after = (at + 1..=end).take_while(same);
++            if before.chain(after).any(|near| keyed(book[near])) {
++                return None;
++            }
++            Some((start, sections))
+         })
+-        .collect()
++        .collect();
++    let mut wanted: Vec<usize> = Vec::new();
++    for (&at, window) in positions.iter().zip(&windows) {
++        if let Some((start, sections)) = window {
++            let own = sections[at - start];
++            wanted.extend(
++                (*start..*start + sections.len()).filter(|&near| sections[near - start] == own),
++            );
++        }
++    }
++    wanted.sort_unstable();
++    wanted.dedup();
++    let mut loader = crate::doc_store::DocumentLoader::new(searcher);
++    let documents = wanted
++        .iter()
++        .map(|&position| {
++            let address = book[position];
++            let document: TantivyDocument = loader
++                .load(address)
++                .with_context(|| format!("reading the document at {address:?}"))?;
++            Ok((address, document))
++        })
++        .collect::<Result<Vec<_>>>()?;
++    let texts: HashMap<usize, String> =
++        semantic_texts(searcher, &documents, config.embedding_text_version == 4)?
++            .into_iter()
++            .zip(&wanted)
++            .filter(|(line, _)| line.status != TextStatus::Unavailable)
++            .map(|(line, &position)| (position, line.text))
++            .collect();
++    Ok(positions
++        .iter()
++        .zip(&windows)
++        .map(|(&at, window)| {
++            let Some((start, sections)) = window else {
++                return false;
++            };
++            let own = sections[at - start];
++            let mut lines = Vec::with_capacity(sections.len());
++            for (offset, &line_section) in sections.iter().enumerate() {
++                let text = if line_section == own {
++                    match texts.get(&(start + offset)) {
++                        Some(text) => text.as_str(),
++                        None => return false,
++                    }
++                } else {
++                    ""
++                };
++                lines.push(LineRef {
++                    text,
++                    section: line_section,
++                });
++            }
++            keyed_alone_short(&lines, at - start, config)
++        })
++        .collect())
+ }
+ 
+ #[cfg(feature = "semantic-integration")]
+@@ -1034,7 +1085,7 @@ mod tests {
+     use tantivy::Index;
+     use tempfile::TempDir;
+ 
+-    /// Issue #7318: a line [`keyed_alone_short`] names is keyed from its own text alone, under
++    /// Otzaria/otzaria#7318: a line [`keyed_alone_short`] names is keyed from its own text alone, under
+     /// every keyed recipe: the same key in every book that holds the line, whatever surrounds it.
+     #[test]
+     fn a_line_keyed_alone_short_is_keyed_from_its_own_text_alone() {
+@@ -1108,6 +1159,48 @@ mod tests {
+         );
+     }
+ 
++    /// Otzaria/otzaria#7318: a blank line of a short line's section adds nothing to its key,
++    /// so the line is keyed from its own text alone still; a line with text beside it is not.
++    #[test]
++    fn a_short_line_with_only_blank_lines_of_its_section_beside_it_is_keyed_alone() {
++        let raw = [
++            "<h2>פרשת נשא</h2>",
++            "",
++            "  ",
++            "<h3>אות ב</h3>",
++            "",
++            "ענין אחר לגמרי שאין לו שום וקטור בסט הזה כלל ועיקר",
++        ];
++        let sections = crate::semantic_source::sections(&raw);
++        let texts: Vec<String> = raw
++            .iter()
++            .map(|line| crate::semantic_source::prepare_line(line).semantic_text)
++            .collect();
++        let lines: Vec<LineRef<'_>> = texts
++            .iter()
++            .zip(&sections)
++            .map(|(text, &section)| LineRef { text, section })
++            .collect();
++        let alone: Vec<bool> = (0..lines.len())
++            .map(|index| keyed_alone_short(&lines, index, &production_chunking()))
++            .collect();
++        assert_eq!(alone, [true, false, false, false, false, false]);
++        for config in keyed_chunkings() {
++            let chunker = Chunker::new(config.clone()).unwrap();
++            let own = [LineRef {
++                text: lines[0].text,
++                section: 0,
++            }];
++            let key = |lines: &[LineRef<'_>], index| {
++                chunker
++                    .embedded_windows_with_notes(lines, index, &[])
++                    .first()
++                    .map(|window| ChunkKey::of(&window.text))
++            };
++            assert_eq!(key(&lines, 0), key(&own, 0));
++        }
++    }
++
+     /// Random books of short, long, blank and padded lines across section breaks.
+     #[test]
+     fn streamed_keys_are_the_sidecar_keys() {
+diff --git a/rust/src/semantic_resolver.rs b/rust/src/semantic_resolver.rs
+index 29c1713..a3f368b 100644
+--- a/rust/src/semantic_resolver.rs
++++ b/rust/src/semantic_resolver.rs
+@@ -414,6 +414,9 @@ pub(crate) struct BookLines {
+     /// [`LiveResolver::repeats`].
+     repeats: OnceLock<HashMap<u64, Box<[u32]>>>,
+     anchors: OnceLock<AnchorPositions>,
++    /// By position, whether a line is keyed from its own short text alone, for the lines
++    /// asked so far: read once for as long as the book is kept ([`LiveResolver::keyed_alone_short`]).
++    alone: Mutex<HashMap<usize, bool>>,
+ }
+ 
+ impl BookLines {
+@@ -1155,6 +1158,7 @@ impl<'a> LiveResolver<'a> {
+             info,
+             repeats: OnceLock::new(),
+             anchors: OnceLock::new(),
++            alone: Mutex::default(),
+         });
+         self.cache
+             .lock()
+@@ -2023,12 +2027,21 @@ impl<'a> LiveResolver<'a> {
+         Ok(found)
+     }
+ 
+-    /// Whether a live document beside this one in its segment has its `sectionId`, which
+-    /// names the book too: then its line has a line of its section next to it, and is not
+-    /// keyed from its own short text alone ([`crate::semantic_keys::keyed_alone_short`]),
+-    /// without reading either. A book's lines are written in order, so this answers for
+-    /// nearly every line that is not alone in its section.
+-    fn shares_section(&self, address: DocAddress) -> bool {
++    /// Whether a line holds a key in the `chunkKey` column, so its text is not blank. `false`
++    /// without the column.
++    fn column_keyed(&self, address: DocAddress) -> bool {
++        self.columns[address.segment_ord as usize]
++            .chunk_key
++            .as_ref()
++            .and_then(|column| column.first(address.doc_id))
++            .is_some_and(|value| value != 0)
++    }
++
++    /// Whether a live line beside this one in its segment is of its section and holds a key in
++    /// the column: then this line borrows its text, and is not keyed from its own short text
++    /// alone ([`crate::semantic_keys::keyed_alone_short`]), without reading either. A book's
++    /// lines are written in order, so this answers for nearly every line that is not alone.
++    fn beside_keyed(&self, address: DocAddress) -> bool {
+         if self.chunker.config().context_window_lines == 0 {
+             return false;
+         }
+@@ -2041,22 +2054,61 @@ impl<'a> LiveResolver<'a> {
+             .into_iter()
+             .flatten()
+             .filter(|&doc| doc < reader.max_doc() && !reader.is_deleted(doc))
+-            .any(|doc| section.first(doc) == Some(own))
++            .any(|doc| {
++                section.first(doc) == Some(own)
++                    && self.column_keyed(DocAddress::new(address.segment_ord, doc))
++            })
+     }
+ 
+-    /// Whether the line at `position` of `book` is keyed from its own short text alone
+-    /// ([`crate::semantic_keys::keyed_alone_short`]): read only for a line that may be alone
+-    /// in its section.
+-    fn keyed_alone_short(&self, book: &BookLines, position: usize) -> Result<bool, ResolveError> {
+-        if self.shares_section(book.docs[position]) {
+-            return Ok(false);
++    /// Whether each line at `positions` of `book` is keyed from its own short text alone
++    /// ([`crate::semantic_keys::keyed_alone_short`]), reading together only the lines the
++    /// columns do not answer for, each once for as long as the book is kept.
++    fn keyed_alone_short(
++        &self,
++        book: &BookLines,
++        positions: &[usize],
++    ) -> Result<Vec<bool>, ResolveError> {
++        let mut answers: Vec<Option<bool>> = {
++            let alone = book.alone.lock().unwrap_or_else(PoisonError::into_inner);
++            positions
++                .iter()
++                .map(|position| alone.get(position).copied())
++                .collect()
++        };
++        let unknown: Vec<usize> = positions
++            .iter()
++            .zip(&answers)
++            .filter(|(_, answer)| answer.is_none())
++            .map(|(&position, _)| position)
++            .collect();
++        if !unknown.is_empty() {
++            let read = keyed_alone_short_at(
++                &self.searcher,
++                &book.docs,
++                &unknown,
++                |address| {
++                    self.columns[address.segment_ord as usize]
++                        .section
++                        .first(address.doc_id)
++                },
++                |address| self.column_keyed(address),
++                self.chunker.config(),
++            )
++            .map_err(index_error)?;
++            let mut read = read.into_iter();
++            let mut alone = book.alone.lock().unwrap_or_else(PoisonError::into_inner);
++            for (&position, answer) in positions.iter().zip(&mut answers) {
++                if answer.is_none() {
++                    let is_alone = read.next().unwrap_or(false);
++                    alone.insert(position, is_alone);
++                    *answer = Some(is_alone);
++                }
++            }
+         }
+-        Ok(keyed_alone_short_at(
+-            &self.searcher,
+-            &[(&book.docs, position)],
+-            self.chunker.config(),
+-        )
+-        .map_err(index_error)?[0])
++        Ok(answers
++            .into_iter()
++            .map(|answer| answer.unwrap_or(false))
++            .collect())
+     }
+ 
+     /// The book a document belongs to, and its position among the book's lines.
+@@ -2170,7 +2222,7 @@ impl LiveResolver<'_> {
+             if keys.binary_search(&value).is_ok() {
+                 coverage.covered_lines += 1;
+                 if !book.covered {
+-                    book.cover(address, !self.shares_section(address));
++                    book.cover(address, !self.beside_keyed(address));
+                 }
+             }
+         };
+@@ -2235,20 +2287,41 @@ impl LiveResolver<'_> {
+                 }
+             }
+         }
+-        // Read only for a book no other line covers: each of its candidates, until one is
+-        // more than a short line's own text.
++        // Read only for a book no other line covers: its candidates together, a batch at a
++        // time, until one is more than a short line's own text.
+         for book in books.values_mut() {
+-            for &address in &std::mem::take(&mut book.candidates) {
+-                if cancel.is_cancelled() {
+-                    return Err(ResolveError::Cancelled);
+-                }
+-                let Some((lines, position)) = self.locate(address)? else {
+-                    continue;
+-                };
+-                if !self.keyed_alone_short(&lines, position)? {
+-                    book.covered = true;
+-                    break;
+-                }
++            let candidates = std::mem::take(&mut book.candidates);
++            let Some(&first) = candidates.first() else {
++                continue;
++            };
++            let Some((lines, _)) = self.locate(first)? else {
++                continue;
++            };
++            let at: HashMap<DocAddress, usize> = lines
++                .docs
++                .iter()
++                .enumerate()
++                .map(|(position, &address)| (address, position))
++                .collect();
++            let positions: Vec<usize> = candidates
++                .iter()
++                .filter_map(|address| at.get(address).copied())
++                .collect();
++            let found = on_semantic_pool(|| {
++                positions
++                    .par_chunks(256)
++                    .map(|batch| {
++                        if cancel.is_cancelled() {
++                            return Err(ResolveError::Cancelled);
++                        }
++                        Ok(self.keyed_alone_short(&lines, batch)?.contains(&false))
++                    })
++                    .find_any(|covers| !matches!(covers, Ok(false)))
++            });
++            match found {
++                Some(Err(err)) => return Err(err),
++                Some(Ok(_)) => book.covered = true,
++                None => {}
+             }
+         }
+         coverage.books_live = books.values().filter(|book| book.keyed).count() as u32;
+@@ -2622,6 +2695,7 @@ impl LiveResolver<'_> {
+                             })
+                     })
+                     .collect();
++                self.drop_alone_short(&name, &mut found, cancel)?;
+                 found.sort_unstable();
+                 let found: Arc<[Arrival]> = found.into();
+                 view.remember_arrivals(
+@@ -2658,6 +2732,44 @@ impl LiveResolver<'_> {
+         Ok(Some((slots, arrivals)))
+     }
+ 
++    /// Drops from `found`, the texts the set holds that arrived in `book`, each held by a line
++    /// keyed from its own short text alone: that text is the same in every book that holds
++    /// it, not one that arrived here ([`crate::semantic_keys::keyed_alone_short`]). Asked only
++    /// of what the set holds, so a book that shares nothing with the set reads nothing.
++    fn drop_alone_short(
++        &self,
++        book: &str,
++        found: &mut Vec<Arrival>,
++        cancel: &CancellationToken,
++    ) -> Result<(), ResolveError> {
++        if found.is_empty() {
++            return Ok(());
++        }
++        let Some(lines) = self.book(book)? else {
++            return Ok(());
++        };
++        let mut positions: Vec<usize> = found
++            .iter()
++            .filter_map(|arrival| lines.position(arrival.ordinal))
++            .filter(|&position| !self.beside_keyed(lines.docs[position]))
++            .collect();
++        positions.sort_unstable();
++        positions.dedup();
++        let mut alone: HashSet<u32> = HashSet::new();
++        for batch in positions.chunks(1024) {
++            if cancel.is_cancelled() {
++                return Err(ResolveError::Cancelled);
++            }
++            for (&position, is_alone) in batch.iter().zip(self.keyed_alone_short(&lines, batch)?) {
++                if is_alone {
++                    alone.insert(lines.ordinals[position]);
++                }
++            }
++        }
++        found.retain(|arrival| !alone.contains(&arrival.ordinal));
++        Ok(())
++    }
++
+     /// `book`'s arrivals, when the view knows them for the book's postings — which reads
+     /// none of its lines — or for its text; otherwise the texts its live lines hold that no
+     /// live record of the set places in it, by column value, sorted, with what they were
+@@ -2692,8 +2804,8 @@ impl LiveResolver<'_> {
+         }
+         let mut text_hash: Option<u64> = None;
+         let mut one_text = true;
+-        // `(value, ordinal, document)` of every keyed live line.
+-        let mut live: Vec<(u64, u32, DocAddress)> = Vec::new();
++        // `(value, ordinal)` of every keyed live line.
++        let mut live: Vec<(u64, u32)> = Vec::new();
+         for (segment_ord, reader) in self.searcher.segment_readers().iter().enumerate() {
+             let inverted = reader.inverted_index(self.file_path).map_err(index_error)?;
+             let Some(mut postings) = inverted
+@@ -2724,11 +2836,7 @@ impl LiveResolver<'_> {
+                     if let (Some(value), Some(id)) = (value, columns.id.first(doc)) {
+                         if value != 0 {
+                             // Ids compose `bookNumber << 32` and `ordinal + 1`.
+-                            live.push((
+-                                value,
+-                                (id & 0xFFFF_FFFF).saturating_sub(1) as u32,
+-                                DocAddress::new(segment_ord as u32, doc),
+-                            ));
++                            live.push((value, (id & 0xFFFF_FFFF).saturating_sub(1) as u32));
+                         }
+                     }
+                 }
+@@ -2742,40 +2850,14 @@ impl LiveResolver<'_> {
+         }
+         // Each value once, at the first line that holds it.
+         live.sort_unstable();
+-        live.dedup_by_key(|(value, _, _)| *value);
++        live.dedup_by_key(|(value, _)| *value);
+         let mut records = Vec::new();
+         view.recorded(book, &mut records);
+         let mut recorded: Vec<u64> = records.iter().map(|(key, _)| key.column_value()).collect();
+         recorded.sort_unstable();
+-        let mut unplaced: Vec<(u64, u32, bool)> = live
+-            .into_iter()
+-            .filter(|(value, _, _)| recorded.binary_search(value).is_err())
+-            .map(|(value, ordinal, address)| (value, ordinal, !self.shares_section(address)))
+-            .collect();
+-        // A short line's own text alone is the same in every book that holds it: not a text
+-        // that arrived here (`keyed_alone_short`). Every line of such a value is one, so its
+-        // first line answers for it; only a line that may be alone in its section is read.
+-        if unplaced.iter().any(|(_, _, alone)| *alone) {
+-            if let Some(lines) = self.book(book)? {
+-                let mut kept = Vec::with_capacity(unplaced.len());
+-                for (value, ordinal, may_be_alone) in unplaced {
+-                    if cancel.is_cancelled() {
+-                        return Err(ResolveError::Cancelled);
+-                    }
+-                    let alone = match lines.position(ordinal).filter(|_| may_be_alone) {
+-                        Some(position) => self.keyed_alone_short(&lines, position)?,
+-                        None => false,
+-                    };
+-                    if !alone {
+-                        kept.push((value, ordinal, may_be_alone));
+-                    }
+-                }
+-                unplaced = kept;
+-            }
+-        }
+-        let mut values: Vec<(u64, u32)> = unplaced
++        let mut values: Vec<(u64, u32)> = live
+             .into_iter()
+-            .map(|(value, ordinal, _)| (value, ordinal))
++            .filter(|(value, _)| recorded.binary_search(value).is_err())
+             .collect();
+         // A parent anchor can already be recorded while the rest of its line changes,
+         // bringing in windows recorded only in another book (or under another parent).
+@@ -3422,7 +3504,7 @@ impl CandidateResolver for LiveResolver<'_> {
+                     {
+                         return Ok(false);
+                     }
+-                    self.keyed_alone_short(book, position)
++                    Ok(self.keyed_alone_short(book, &[position])?[0])
+                 };
+                 // As for records: a line of each book, then the books' other lines, by book
+                 // and line, while the cap lasts. Each is held to the whole key.
+-- 
+2.43.0
+
