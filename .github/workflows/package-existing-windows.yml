@@ -1,0 +1,82 @@
+name: Package existing Windows x64 build (app only)
+on:
+  push:
+    branches: [build/package-windows-1b20b609]
+    paths: ['.github/workflows/package-existing-windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: windows-2025
+    steps:
+      - name: Checkout original source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 1b20b60960734116b1d5e9aa710216046c51c59b
+          persist-credentials: false
+      - name: Verify original artifact metadata
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $a = gh api repos/dudua99/otzaria/actions/artifacts/16894298299 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $a.name -ne 'otzaria-windows-zip' -or $a.expired -or $a.workflow_run.id -ne 49564529503 -or $a.workflow_run.head_sha -ne '1b20b60960734116b1d5e9aa710216046c51c59b' -or $a.size_in_bytes -ne 69886113 -or $a.digest -ne 'sha256:189b723d9078d43abd6aefc47085bbf539afe4023f388964160eb5299afa9116') { throw 'Unexpected source artifact metadata' }
+          if ((git rev-parse HEAD).Trim() -ne '1b20b60960734116b1d5e9aa710216046c51c59b') { throw 'Unexpected checked-out source' }
+      - name: Download previously built Windows app bundle
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: otzaria-windows-zip
+          path: installer-inputs/windows
+          github-token: ${{ github.token }}
+          run-id: 49564529503
+          repository: dudua99/otzaria
+      - name: Install Inno Setup using the official script
+        shell: pwsh
+        run: |
+          .\installer\install_inno_setup.ps1
+          $iscc = Get-ChildItem "C:\Program Files*\Inno Setup 6\ISCC.exe" -Recurse | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $iscc) { throw 'ISCC.exe not found after installation' }
+          "ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Prepare official installer inputs (no library)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Get-ChildItem installer-inputs\windows\*.zip | Select-Object -First 1
+          if (-not $zip) { throw 'Windows x64 app bundle is missing' }
+          $releaseDir = "build\windows\x64\runner\Release"
+          New-Item -ItemType Directory -Path $releaseDir -Force | Out-Null
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath $releaseDir -Force
+          Remove-Item "$releaseDir\portable.marker" -Force -ErrorAction SilentlyContinue
+          foreach ($item in @('otzaria.exe', 'flutter_windows.dll', 'data')) {
+            if (-not (Test-Path (Join-Path $releaseDir $item))) { throw "Missing app input: $item" }
+          }
+          if ((Test-Path installer\library.manifest.json) -or (Test-Path installer\library_index.manifest.json)) { throw 'Unexpected library manifest in app-only packaging' }
+      - name: Download bundled plugins using the official script
+        shell: pwsh
+        run: .\installer\download_bundled_plugins.ps1 -Platform windows
+      - name: Build regular installer with unchanged official Inno Setup script
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./tool/release/fetch_assistant_art.ps1
+          git diff --exit-code -- installer/otzaria.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Official installer script was modified' }
+          & "$env:ISCC" @(& ./tool/signing/windows/inno_args.ps1 -Required:$false) "/DReleaseTag=" "/DPinnedFingerprints=" installer\otzaria.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Regular installer build failed' }
+          $files = @(Get-ChildItem installer/otzaria-*-windows.exe -File)
+          if ($files.Count -ne 1 -or $files[0].Length -lt 1000000) { throw 'Expected one complete installer EXE' }
+          $stream = [IO.File]::OpenRead($files[0].FullName)
+          try {
+            if ($stream.ReadByte() -ne 77 -or $stream.ReadByte() -ne 90) { throw 'Installer is not a Windows executable' }
+          } finally { $stream.Dispose() }
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $files[0].FullName).Hash.ToLowerInvariant()
+          "$($files[0].Name) | $($files[0].Length) bytes | SHA256 $hash" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+      - name: Upload Windows installer (regular)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: otzaria-windows-installer
+          path: installer/otzaria-*-windows.exe
+          if-no-files-found: error
