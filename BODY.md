@@ -1,0 +1,1 @@
+אין PR — NOT READY. ראו VERDICT.md: התקלה שנשארה ב-#6938 (תמונת גרירה שנתקעת אחרי גרירה דרך שורת המשימות לחלון Chromium) היא Windows בלבד, בקוד ה-OLE של super_native_extensions, ודורשת בדיקה מקומית ב-Windows לפני כל שינוי. חלק הלוח של ה-issue תוקן ב-#6950.
