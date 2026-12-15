@@ -1,1 +1,1 @@
-2026-12-15T21:10:13Z worker 00-C: RECHECK of 1498s14b per WORKER.md SWEEP 13.12 (expected NOT READY: maintainer decision / new setting) -> prbody/1498s14b-fix
+2026-12-15T21:11:02Z done: prbody/1498s14b-fix 13c433f8c1d442fba1a34ccf6d81be1ce239a3de
