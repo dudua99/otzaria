@@ -7,6 +7,7 @@ icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our f
 7279d feature-default (15.12 PRIORITY — DRAFT: keyboard scroll/scrollbar drag keep the forward path like the wheel; notes/7279d.md; result prbody/7279d-fix)
 6351d bug (15.12 PRIORITY — DRAFT: clear message instead of silent no-match for a multi-word alternative; notes/6351d.md; result prbody/6351d-fix)
 7022d bug (15.12 PRIORITY — DRAFT: report sending continues in the background, dialog not locked; notes/7022d.md; result prbody/7022d-fix)
+7284d feature-default (15.12 PRIORITY — DRAFT per Nathaniel: factory default of "keep word order" = off; personal defaults kept; notes/7284d.md; result prbody/7284d-fix)
 DONE(#7041 merged by Y-PLONI 15.12 00:01Z) 7033p feature (14.12 PRIORITY — our PR #7041: Nathaniel: "+" and name ONE piece, drop the gray line, long-name behavior; pill with permanent tonal surface, full name in tooltip when truncated; shots; notes/7033p.md; result prbody/7033p-fix)
 7037s14bq bug (14.12 PRIORITY — independent QA of READY 7037s14b (issue #7037); notes/7037s14bq.md; result prbody/7037s14bq-qa)
 7145gq bug (14.12 PRIORITY — independent QA of READY 7145g (issue #7145); notes/7145gq.md; result prbody/7145gq-qa)
