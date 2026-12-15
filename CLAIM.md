@@ -1,2 +1,3 @@
 claim qa-ta4-18
-2026-12-15T15:56:00Z worker 00-B: independent QA of prbody/ta4-18-fix (test/audit-calendar-dialogs-ta4-18) per notes/testaudit.md section 4
+started 2026-12-15T15:56:00Z
+done: prbody/ta4-18-qa b856e107b (2026-12-15T16:01:32Z)
