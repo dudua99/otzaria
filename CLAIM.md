@@ -1,2 +1,2 @@
-claim qa-ta4-25
-2026-12-15T16:39:30Z UTC: QA of prbody/ta4-25-fix per notes/testaudit.md section 4 (worker 00-G)
+done: prbody/ta4-25-qa 120006899280c7ed11546a3f89cd776af777d886
+2026-12-15T16:41:43Z
