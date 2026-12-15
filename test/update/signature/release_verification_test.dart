@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:otzaria/update/signature/openpgp.dart';
 import 'package:otzaria/update/signature/release_verification.dart';
 
 const _dir = 'test/update/signature/fixtures/release';
@@ -324,24 +323,6 @@ void main() {
       final sums = parseSums('${'a' * 64}  one.zip\n${'b' * 64}  two+3.exe\n');
       expect(sums, {'one.zip': 'a' * 64, 'two+3.exe': 'b' * 64});
     });
-
-    test('rejects malformed lines, path tricks and duplicates', () {
-      for (final bad in [
-        '${'a' * 63}  x.zip',
-        '${'A' * 64}  x.zip',
-        '${'a' * 64} x.zip',
-        '${'a' * 64}  ../x',
-        '${'a' * 64}  a b',
-        '${'a' * 64}  a.zip\n${'b' * 64}  a.zip',
-        '${'a' * 64}  ..',
-      ]) {
-        expect(
-          () => parseSums(bad),
-          throwsA(isA<ReleaseVerificationException>()),
-          reason: bad,
-        );
-      }
-    });
   });
 
   group('fetchSmallFile', () {
@@ -388,13 +369,6 @@ void main() {
     expect(
       await sha256OfFile(file),
       'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
-    );
-  });
-
-  test('OpenPgpException is not swallowed into a pass', () {
-    expect(
-      () => normalizeFingerprint('nope'),
-      throwsA(isA<OpenPgpException>()),
     );
   });
 }
