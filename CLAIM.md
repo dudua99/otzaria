@@ -1,1 +1,1 @@
-claimed 2026-12-15T13:28:43Z by worker 99-U1: fix 7373s14c (notes/in/7373.md), result prbody/7373s14c-fix
+done: prbody/7373s14c-fix a8f9486174b08da6a6e8ddb6eb73b13eeece9090 (2026-12-15T13:30:30Z)
