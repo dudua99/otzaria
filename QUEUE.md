@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7339r2s bug (15.12 PRIORITY — REAL-APP SHOTS ONLY for READY+QA'd 7339r2 (missing plugin entry file → message instead of white page); notes/7339r2s.md; result prbody/7339r2s-shots)
 7338r bug (15.12 PRIORITY — plugin DB MALFORMED (SQLite 11) after the removable data drive vanished → 0 plugins: move aside + rebuild registry from installed dirs, log + in-app notice; notes/7338r.md + notes/in/7338-report.md; result prbody/7338r-fix)
 7336nq bug (15.12 PRIORITY — independent QA + REAL SHOTS of READY 7336n-fix (open PR #7336, Nathaniel's period rule, already pushed to the PR branch); notes/7336nq.md; result prbody/7336nq-qa)
 7339r2 bug (15.12 PRIORITY — continue 7339r: reports have no plugin logs; test partial/failed update writes (reporter has I/O errors on a portable D: data folder) + self-explaining errors.txt section + missing-entrypoint message; notes/7339r2.md + notes/in/7339-report.md; result prbody/7339r2-fix)
