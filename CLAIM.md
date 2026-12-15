@@ -1,1 +1,2 @@
-claimed 2026-12-15T16:02:25Z by worker 00-A: independent QA of prbody/ta4-22-fix per notes/testaudit.md section 4 -> prbody/ta4-22-qa
+claimed by worker 00-A
+done: prbody/ta4-22-qa 48c8b958f1362fece07310f16b08929553865af3
