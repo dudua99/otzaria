@@ -3,6 +3,7 @@
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
 4394d4 feature (14.12 PRIORITY — round 4 of our DRAFT PR #7346 after Bshlomecha's review: Netivot one style + Ketzot bold, stronger tier tones, spacing bug around markers; notes/4394d4.md; result prbody/4394d4-fix)
+7318e bug (15.12 PRIORITY — ENGINE fix approved by the user: context-free short heading must not mark a personal book covered nor be found as copied text; engine repo Otzaria/otzaria_search_engine, output = patches in prbody (no push/PR); notes/7318e.md; result prbody/7318e-fix)
 7022dq bug (15.12 PRIORITY — independent QA of READY 7022d (issue #7022) + REAL SHOTS with a local fake endpoint; notes/7022dq.md; result prbody/7022dq-qa)
 7153f bug (15.12 PRIORITY — settings search offers results whose card is not shown (Android-only / no plugins / semantic hidden); notes/7153f.md; result prbody/7153f-fix)
 6967bq bug (15.12 PRIORITY — independent QA of READY 6967b (issue #6967), shots exist; notes/6967bq.md; result prbody/6967bq-qa)
