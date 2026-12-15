@@ -1,0 +1,10 @@
+NOT READY
+NEEDS REPORT: בדוח 593bad18-e6d1-4802-80ca-e8be13ef0a25 (diagnostics.json) — לקרוא את `panZoomGestures` (10 המחוות האחרונות בלוח המגע, נאסף מ-d14c18b9a, 3.12) ואת `tabSwipes`: לכל מחווה עם tab=TextBookTab בצורת הדף — dx, dy, maxStepDx/Dy, minScale/maxScale, events, swiped. (א) אם minScale/maxScale חורגים מ-1±0.001 → המחווה נדחתה כצביטה (TrackpadTabSwipeRecognizer.handleEvent, TouchPinchScaleRecognizer.trackpadScaleSlop); (ב) אם |dx| < 1.5·|dy| → נדחתה כאלכסונית (axisDominanceRatio); (ג) אם scale=1, ‏dx דומיננטי ו-swiped=false → מזהה אחר בצורת הדף ניצח בזירה — לציין מה. אם השדות חסרים, הבנייה של המדווח קודמת ל-d14c18b9a, ויש לבקש דיווח חוזר מגרסה עדכנית (בצורת הדף, אחרי 3–4 ניסיונות החלקה).
+#7385 (sweep 15.12 D): לפי תשובת המדווח (14.12 21:33Z): מעבר בין כרטיסיות בהחלקת שתי אצבעות בלוח המגע (HP Pavilion, Windows) נכשל לרוב — רק בצורת הדף; בתצוגה רגילה תמיד חלק.
+מה בדקתי (upstream/dev 1b20b6096, flutter 3.50.1):
+- בדיקת שחזור זמנית: PageShapeScreen האמיתי (עם 300 שורות ארוכות, טורי מפרשים) בתוך TabSwipeDetector + PageView כמו במסך העיון, RTL, מחוות PointerPanZoom אופקית (6 עדכונים של 12px) — ב-4 נקודות (מרכז, טור ימין, טור שמאל, למעלה) ובשני הכיוונים: 8/8 עוברות ב-dev (הגרירה מתחילה וה-PageView זז). כלומר עם זרם אירועים "נקי" אין בצורת הדף מזהה שמנצח את TrackpadTabSwipeRecognizer.
+- בצורת הדף אין InteractiveViewer / HorizontalDrag על הטקסט (רק ידיות הגודל `_HorizontalDragHandle` ברוחב 8px). talmud_daf_view (צורת הדף של הגמרא) לא רלוונטי כאן — המדווח ב"שולחן ערוך, יורה דעה" (PageShapeScreen).
+- אין טיפול ב-PointerScrollEvent אופקי למעבר כרטיסיות בשום תצוגה, ולכן ההבדל בין התצוגות אינו נובע ממסלול כזה.
+- לכן ההבדל תלוי בזרם האירועים האמיתי של לוח המגע (scale/dy) או בבנייה של המדווח (0.9.98+99803 "שפורסמה על ידי duda99", לא ידוע אם כוללת את התיקונים של 3.12). כל סיבה שאציע בלי panZoomGestures תהיה ניחוש.
+- אין PR פתוח שמכסה, לא תוקן ב-dev במפורש (אין commit שמזכיר #7385), אין החלטת מתחזק. #6807 נסגר בבקשה לפרט היכן — כאן הפירוט: צורת הדף.
+אין ענף ואין PR. עם הנתונים מהדוח — לתור מחדש; בדיקת השחזור (תבנית לעיל) מוכנה לשימוש עם הערכים האמיתיים.
