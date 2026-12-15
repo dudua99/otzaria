@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
+7339r bug (15.12 PRIORITY — plugins blank after a PLUGIN update, fixed by store reinstall (#7339 + part 2 of #7427): trace update vs install path, root fix; notes/7339r.md + notes/in/7427-report.md; result prbody/7339r-fix)
 7429q bug (15.12 PRIORITY — independent QA of READY 7429s15-fix (issue #7429, deleting a plugin calendar event also deletes it from the plugin DB); notes/7429q.md; result prbody/7429q-qa)
 4394d4q bug (15.12 PRIORITY — independent QA + shot check of READY 4394d4-fix (round 4 of #7346, Bshlomecha's points 2/3/4); notes/4394d4q.md; result prbody/4394d4q-qa)
 7318e3 bug (15.12 PRIORITY — ENGINE fix round 3 after NOT READY QA: answer from unreadable personal-book text is cached as 'not alone' → #7318 returns for the session; + docs/normalization nits; notes/7318e3.md + notes/in/7318e2-qa.md; result prbody/7318e3-fix)
@@ -281,7 +282,6 @@ DONE(cancelled 15.12 — Y-PLONI 12:48Z on #7388: "השעה״צ באמת לא מ
 6987s14b bug   (auto 14.12 sweep B — ms 0.9.99: "עדכון תלויות"; full thread notes/in/6987.md; WORKER.md SWEEP 13.12 rules; user wants a FIX PR for every open issue)
 6938s14b bug   (auto 14.12 sweep B — ms 0.9.99: "[דיווח מהתוכנה] גרירת טקסט משאיר סימנים..."; full thread notes/in/6938.md; WORKER.md SWEEP 13.12 rules; user wants a FIX PR for every open issue)
 6269s14b bug   (auto 14.12 sweep B — ms 0.9.99: "[קריסה] 0xc0000005 flutter_windows.dll+0x4e9568"; full thread notes/in/6269.md; WORKER.md SWEEP 13.12 rules; user wants a FIX PR for every open issue)
-7339s14b bug   (auto 14.12 sweep B — ms -: "[דיווח מהתוכנה] תוספים שונים אינם נפתחים"; full thread notes/in/7339.md; WORKER.md SWEEP 13.12 rules; user wants a FIX PR for every open issue)
 7338s14b bug   (auto 14.12 sweep B — ms -: "[דיווח מהתוכנה] התוספיםפ נעלמו"; full thread notes/in/7338.md; WORKER.md SWEEP 13.12 rules; user wants a FIX PR for every open issue)
 7328s14b bug   (auto 14.12 sweep B — ms -: "בקשת אישור גישת רשת לתוסף בית המדרש הערוך"; full thread notes/in/7328.md; WORKER.md SWEEP 13.12 rules; user wants a FIX PR for every open issue)
 7313s14b bug   (auto 14.12 sweep B — ms -: "[דיווח מהתוכנה] גלילה"; full thread notes/in/7313.md; WORKER.md SWEEP 13.12 rules; user wants a FIX PR for every open issue)
