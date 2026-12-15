@@ -1,1 +1,1 @@
-claimed 2026-12-15T17:28:05Z UTC: QA of prbody/7265fd-fix (feat/scope-menu-toggle-7265) per QA.md
+done: skipped — 7265fd already QA-ed as queue item 7265fdq (prbody/7265fdq-qa); no result branch written
