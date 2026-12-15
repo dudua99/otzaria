@@ -86,6 +86,7 @@ void main() {
         'blank line': '$h  one.zip\n\n',
         'empty': '',
         'NUL': '$h  one\u0000.zip\n',
+        'short digest': '${'a' * 63}  one.zip\n',
         'upper-case digest': '${'A' * 64}  one.zip\n',
         'one space': '$h one.zip\n',
         'dot dot': '$h  ..\n',
