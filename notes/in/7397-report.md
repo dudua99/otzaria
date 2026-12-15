@@ -9,3 +9,10 @@ Other facts that ARE in the reports:
 - Widget tree at report time contains InAppWebView + PluginWebViewFocusRestorer under the store tab (the Flutter widget existed; whether the native WebView2 controller was attached is not recorded). In the 2nd report recentFocus shows kind "other" on a CustomPlatformView (focus inside the platform view).
 - 17 tabs open (12 TextBookTab, 1 CommentatorsTab, 3 SearchingTab, 1 ToolTab = the store).
 Do not guess the cause from this. Decide from code + measurement (cold WebView2 environment creation while the index merge runs; prewarm skipped when no plugin was enabled at launch), and state in BODY.md what the reports could not show.
+
+## Addendum (answer to 7397s15b NEEDS REPORT)
+- These diagnostics contain NO widget tree. There is no Visibility / LoadingIndicator / _awaitingFirstBoot information, so whether the host spinner was visible is NOT recorded.
+- What exists is inputFocus.recentFocus, i.e. focus-owner chains. In ae4b89f5, during the ~70 s before the report, focus moved several times INTO the WebView: owners CustomPlatformView → InAppWebView → PluginWebViewFocusRestorer → AutoScrollBarrier → PluginTabPage, at msAgo 66816, 41267, 40913 and 32528, each followed by kind "none". In b5c5a070 the last focus is again kind "other" on CustomPlatformView.
+  So the Windows platform view existed and took keyboard focus repeatedly; the user clicked into the white area several times.
+- plugin_runtime_log (local plugin DB) is not part of the report. We have no access to the reporter's machine.
+- Next step = the WINDOWS-LOCAL-CHECK in prbody/7397s15b-fix. The coordinator runs it on Windows when the PC is free; no further cloud round until then.
