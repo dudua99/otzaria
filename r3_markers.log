@@ -1,0 +1,80 @@
+[SHOTS]   marker "(ב)" ctx="…(ב)⟦ (ב) ⟧ג [ב] …" before=[20] after=[] gapBefore=7.9 gapAfter=7.9 diff=0.0 align=justify
+[SHOTS]   marker "ג" ctx="…ב)  (ב)⟦ג ⟧[ב]  (…" before=[2009] after=[] gapBefore=7.9 gapAfter=7.9 diff=0.0 align=justify
+[SHOTS]   marker "[ב]" ctx="…  (ב) ג⟦[ב] ⟧(א)  {…" before=[2009] after=[2009] gapBefore=7.9 gapAfter=7.9 diff=0.0 align=justify
+[SHOTS]   marker "(א)" ctx="…) ג [ב]⟦ (א) ⟧{א}  […" before=[2009] after=[2009] gapBefore=7.9 gapAfter=7.9 diff=-0.0 align=justify
+[SHOTS]   marker "{א}" ctx="…ב]  (א)⟦ {א} ⟧[ג] אי…" before=[2009] after=[2009] gapBefore=7.9 gapAfter=7.9 diff=0.0 align=justify
+[SHOTS]   marker "[ג]" ctx="…א)  {א}⟦ [ג] ⟧אין דנ…" before=[2009] after=[] gapBefore=7.9 gapAfter=7.9 diff=0.0 align=justify
+[SHOTS]   marker "(ב)" ctx="…ין דנין⟦ (ב) ⟧{ב} בע…" before=[20] after=[2009] gapBefore=7.9 gapAfter=7.9 diff=-0.0 align=justify
+[SHOTS]   marker "{ב}" ctx="…ין  (ב)⟦ {ב} ⟧בע"ש ו…" before=[2009] after=[] gapBefore=7.9 gapAfter=7.9 diff=-0.0 align=justify
+[SHOTS]   marker "{ג}" ctx="… ולא בא⟦ {ג} ⟧[ג]  (…" before=[20] after=[2009] gapBefore=6.9 gapAfter=6.9 diff=-0.0 align=justify
+[SHOTS]   marker "[ג]" ctx="…בא  {ג}⟦ [ג] ⟧(ג)  (…" before=[2009] after=[2009] gapBefore=6.9 gapAfter=6.9 diff=0.0 align=justify
+[SHOTS]   marker "(ג)" ctx="…ג}  [ג]⟦ (ג) ⟧(ב)  […" before=[2009] after=[2009] gapBefore=6.9 gapAfter=6.9 diff=0.0 align=justify
+[SHOTS]   marker "(ב)" ctx="…ג]  (ג)⟦ (ב) ⟧[ד] אי…" before=[2009] after=[2009] gapBefore=6.9 gapAfter=6.9 diff=0.0 align=justify
+[SHOTS]   marker "[ד]" ctx="…ג)  (ב)⟦ [ד] ⟧אין קו…" before=[2009] after=[] gapBefore=6.9 gapAfter=6.9 diff=-0.0 align=justify
+[SHOTS]   marker "{א}" ctx="…תו: הגה⟦ {א} ⟧ויש מי…" before=[20] after=[] gapBefore=6.9 gapAfter=6.9 diff=0.0 align=justify
+[SHOTS]   marker "[ד]" ctx="…"ד הפקר⟦ [ד] ⟧אבל  {…" before=[20] after=[] gapBefore=6.5 gapAfter=6.5 diff=-0.0 align=justify
+[SHOTS]   marker "{ד}" ctx="…[ד] אבל⟦ {ד} ⟧בדבר  …" before=[20] after=[] gapBefore=6.5 gapAfter=6.5 diff=0.0 align=justify
+[SHOTS]   marker "(ד)" ctx="…ד} בדבר⟦ (ד) ⟧איסור …" before=[20] after=[] gapBefore=6.5 gapAfter=6.5 diff=0.0 align=justify
+[SHOTS]   marker "(ת" ctx="…ין להקל⟦(ת⟧"ה סי'…" before=[20] after=[] gapBefore=6.5 gapAfter=0.0 diff=6.5 align=justify
+[SHOTS]   marker "[ה]" ctx="… נוהגין⟦ [ה] ⟧ואין ק…" before=[20] after=[] gapBefore=7.1 gapAfter=7.1 diff=0.0 align=justify
+[SHOTS]   marker "(ג)" ctx="…עין זמן⟦ (ג) ⟧(ה)  […" before=[20] after=[2009] gapBefore=7.1 gapAfter=7.1 diff=0.0 align=justify
+[SHOTS]   marker "(ה)" ctx="…מן  (ג)⟦ (ה) ⟧[ה]  {…" before=[2009] after=[2009] gapBefore=7.1 gapAfter=7.1 diff=0.0 align=justify
+[SHOTS]   marker "[ה]" ctx="…ג)  (ה)⟦ [ה] ⟧{ה} בנ…" before=[2009] after=[2009] gapBefore=7.1 gapAfter=7.1 diff=0.0 align=justify
+[SHOTS]   marker "{ה}" ctx="…ה)  [ה]⟦ {ה} ⟧בניסן …" before=[2009] after=[] gapBefore=7.1 gapAfter=7.1 diff=0.0 align=justify
+[SHOTS]   marker "[ו]" ctx="…ן ותשרי⟦ [ו] ⟧{ב}  […" before=[20] after=[2009] gapBefore=7.1 gapAfter=7.1 diff=0.0 align=justify
+[SHOTS]   marker "{ב}" ctx="…רי  [ו]⟦ {ב} ⟧[ו] למ…" before=[2009] after=[2009] gapBefore=7.1 gapAfter=7.1 diff=0.0 align=justify
+[SHOTS]   marker "[ו]" ctx="…ו]  {ב}⟦ [ו] ⟧למי  {…" before=[2009] after=[] gapBefore=7.1 gapAfter=7.1 diff=0.0 align=justify
+[SHOTS]   marker "{ו}" ctx="…[ו] למי⟦ {ו} ⟧שאינו …" before=[20] after=[] gapBefore=7.1 gapAfter=7.1 diff=0.0 align=justify
+[SHOTS]   marker "(ו)" ctx="…} שאינו⟦ (ו) ⟧בעיר ל…" before=[20] after=[] gapBefore=7.1 gapAfter=7.1 diff=-0.0 align=justify
+[SHOTS]   marker "{ז}" ctx="…בא: הגה⟦ {ז} ⟧[ז]  {…" before=[20] after=[2009] gapBefore=6.8 gapAfter=6.8 diff=-0.0 align=justify
+[SHOTS]   marker "[ז]" ctx="…גה  {ז}⟦ [ז] ⟧{ג} וי…" before=[2009] after=[2009] gapBefore=6.8 gapAfter=6.8 diff=-0.0 align=justify
+[SHOTS]   marker "{ג}" ctx="…ז}  [ז]⟦ {ג} ⟧וי"א ד…" before=[2009] after=[] gapBefore=6.8 gapAfter=6.8 diff=0.0 align=justify
+[SHOTS]   marker "(ז)" ctx="…"א דאין⟦ (ז) ⟧לקבול …" before=[20] after=[] gapBefore=6.8 gapAfter=6.8 diff=-0.0 align=justify
+[SHOTS]   marker "(מרד" ctx="…ן לאלתר⟦(מרד⟧כי ר"פ…" before=[20] after=[] gapBefore=6.8 gapAfter=0.0 diff=6.8 align=justify
+[SHOTS]   marker "{ד}" ctx="…יימוני)⟦ {ד} ⟧ויש מק…" before=[20] after=[] gapBefore=6.8 gapAfter=6.8 diff=0.0 align=justify
+[SHOTS]   marker "(פסק" ctx="…וג נהוג⟦(פסק⟧י מהרא…" before=[20] after=[] gapBefore=7.9 gapAfter=0.0 diff=7.9 align=justify
+[SHOTS]   marker "(ד)" ctx="…י' ר"ז)⟦ (ד) ⟧ח (ג) …" before=[20] after=[] gapBefore=7.9 gapAfter=7.9 diff=0.0 align=justify
+[SHOTS]   marker "ח" ctx="…ז)  (ד)⟦ח ⟧(ג)  […" before=[2009] after=[] gapBefore=7.9 gapAfter=7.9 diff=-0.0 align=justify
+[SHOTS]   marker "(ג)" ctx="…  (ד) ח⟦(ג) ⟧[א]  […" before=[2009] after=[2009] gapBefore=7.9 gapAfter=7.9 diff=-0.0 align=justify
+[SHOTS]   marker "[א]" ctx="…) ח (ג)⟦ [א] ⟧[ח]  […" before=[2009] after=[2009] gapBefore=7.9 gapAfter=7.9 diff=0.0 align=justify
+[SHOTS]   marker "[ח]" ctx="…ג)  [א]⟦ [ח] ⟧[ז] אי…" before=[2009] after=[2009] gapBefore=7.9 gapAfter=7.9 diff=0.0 align=justify
+[SHOTS]   marker "ב" ctx="…ם וכו'.⟦ב ⟧[א]  {…" before=[20] after=[] gapBefore=8.0 gapAfter=2.6 diff=5.4 align=justify
+[SHOTS]   marker "[א]" ctx="…וכו'. ב⟦[א] ⟧{א}  […" before=[2009] after=[2009] gapBefore=2.6 gapAfter=5.2 diff=-2.6 align=justify
+[SHOTS]   marker "{א}" ctx="…. ב [א]⟦ {א} ⟧[א] וע…" before=[2009] after=[2009] gapBefore=5.2 gapAfter=4.9 diff=0.3 align=justify
+[SHOTS]   marker "[א]" ctx="…א]  {א}⟦ [א] ⟧ועכשיו…" before=[2009] after=[] gapBefore=4.9 gapAfter=2.3 diff=2.6 align=justify
+[SHOTS]   marker "ג" ctx="…(ב)⟦ג ⟧[*] יה…" before=[20] after=[] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "יהא" ctx="…) ג [*]⟦ יהא⟧צנוע ב…" before=[] after=[20] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "{ב}" ctx="…לה עצמו⟦ {ב} ⟧עד שיש…" before=[20] after=[] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "(א)" ctx="…שב: הגה⟦ (א) ⟧{ג}  {…" before=[20] after=[2009] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "{ג}" ctx="…גה  (א)⟦ {ג} ⟧{◆} ול…" before=[2009] after=[2009] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "ולא" ctx="…ג}  {◆}⟦ ולא⟧ילכו  …" before=[] after=[20] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "(א)" ctx="…לא ילכו⟦ (א) ⟧שני אנ…" before=[20] after=[] gapBefore=6.3 gapAfter=6.3 diff=-0.0 align=justify
+[SHOTS]   marker "(ב)" ctx="…ביחד גם⟦ (ב) ⟧(ב)  {…" before=[20] after=[2009] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "(ב)" ctx="…גם  (ב)⟦ (ב) ⟧{ד}  […" before=[2009] after=[2009] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "{ד}" ctx="…ב)  (ב)⟦ {ד} ⟧[ב] לא…" before=[2009] after=[2009] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "[ב]" ctx="…ב)  {ד}⟦ [ב] ⟧לא ידב…" before=[2009] after=[] gapBefore=6.3 gapAfter=6.3 diff=0.0 align=justify
+[SHOTS]   marker "(אור" ctx="…צניעות.⟦(אור⟧זרוע):…" before=[20] after=[20] gapBefore=6.7 gapAfter=5.6 diff=1.1 align=justify
+[SHOTS]   marker "(ג)" ctx="…אם רוצה⟦ (ג) ⟧{ה} למ…" before=[20] after=[2009] gapBefore=10.4 gapAfter=10.4 diff=0.0 align=justify
+[SHOTS]   marker "{ה}" ctx="…צה  (ג)⟦ {ה} ⟧למשמש …" before=[2009] after=[] gapBefore=10.4 gapAfter=10.4 diff=0.0 align=justify
+[SHOTS]   marker "(ג)" ctx="…ם לפתוח⟦ (ג) ⟧נקביו …" before=[20] after=[] gapBefore=10.4 gapAfter=10.4 diff=0.0 align=justify
+[SHOTS]   marker "ה" ctx="…(ד)⟦ה ⟧{◆} לא…" before=[20] after=[] gapBefore=8.0 gapAfter=2.3 diff=5.7 align=justify
+[SHOTS]   marker "לא" ctx="…) ה {◆}⟦ לא⟧יגלה ע…" before=[] after=[20] gapBefore=2.3 gapAfter=8.0 diff=-5.7 align=justify
+[SHOTS]   marker "[ב]" ctx="…ו כי אם⟦ [ב] ⟧מלאחרי…" before=[20] after=[] gapBefore=10.5 gapAfter=2.6 diff=8.0 align=justify
+[SHOTS]   marker "(ד)" ctx="…מלאחריו⟦ (ד) ⟧{ו} טפ…" before=[20] after=[2009] gapBefore=10.2 gapAfter=4.9 diff=5.4 align=justify
+[SHOTS]   marker "{ו}" ctx="…יו  (ד)⟦ {ו} ⟧טפח ומ…" before=[2009] after=[] gapBefore=4.9 gapAfter=2.6 diff=2.3 align=justify
+[SHOTS]   marker "(ד)" ctx="…ומלפניו⟦ (ד) ⟧טפחיים…" before=[20] after=[] gapBefore=10.5 gapAfter=2.6 diff=8.0 align=justify
+[SHOTS]   marker "[ג]" ctx="…ה במקום⟦ [ג] ⟧(ה)  {…" before=[20] after=[2009] gapBefore=7.7 gapAfter=7.7 diff=0.0 align=justify
+[SHOTS]   marker "(ה)" ctx="…ום  [ג]⟦ (ה) ⟧{ז} מג…" before=[2009] after=[2009] gapBefore=7.7 gapAfter=7.7 diff=-0.0 align=justify
+[SHOTS]   marker "{ז}" ctx="…ג]  (ה)⟦ {ז} ⟧מגולה …" before=[2009] after=[] gapBefore=7.7 gapAfter=7.7 diff=0.0 align=justify
+[SHOTS]   marker "{ח}" ctx="…} מגולה⟦ {ח} ⟧שאין ב…" before=[20] after=[] gapBefore=7.7 gapAfter=7.7 diff=-0.0 align=justify
+[SHOTS]   marker "(ה)" ctx="…שאין בו⟦ (ה) ⟧[ה] מח…" before=[20] after=[2009] gapBefore=7.7 gapAfter=7.7 diff=0.0 align=justify
+[SHOTS]   marker "[ה]" ctx="…בו  (ה)⟦ [ה] ⟧מחיצות…" before=[2009] after=[] gapBefore=7.7 gapAfter=7.7 diff=0.0 align=justify
+[SHOTS]   marker "(ו)" ctx="…יו פניו⟦ (ו) ⟧לדרום …" before=[20] after=[] gapBefore=7.7 gapAfter=7.7 diff=-0.0 align=justify
+[SHOTS]   marker "{ט}" ctx="…ו לצפון⟦ {ט} ⟧או איפ…" before=[20] after=[] gapBefore=7.7 gapAfter=7.7 diff=0.0 align=justify
+[SHOTS]   marker "[ד]" ctx="…ו איפכא⟦ [ד] ⟧{◆} אב…" before=[20] after=[2009] gapBefore=7.7 gapAfter=7.7 diff=0.0 align=justify
+[SHOTS]   marker "(ולה" ctx="…ר:  [*]⟦ (ולה⟧טיל מי…" before=[] after=[] gapBefore=1.9 gapAfter=0.0 diff=1.9 align=justify
+[SHOTS]   marker "(ב" ctx="…ין שרי)⟦(ב⟧"י בשם…" before=[20] after=[] gapBefore=6.7 gapAfter=0.0 diff=6.7 align=justify
+[SHOTS]   marker "ז" ctx="…(ו)⟦ז ⟧{◆} וכ…" before=[20] after=[] gapBefore=8.0 gapAfter=2.3 diff=5.7 align=justify
+[SHOTS]   marker "וכן" ctx="…) ז {◆}⟦ וכן⟧אסור ל…" before=[] after=[20] gapBefore=2.3 gapAfter=8.0 diff=-5.7 align=justify
+[SHOTS]   marker "(ז)" ctx="…ור לישן⟦ (ז) ⟧{יא} ב…" before=[20] after=[2009] gapBefore=10.5 gapAfter=5.2 diff=5.4 align=justify
+[SHOTS]   marker "{יא}" ctx="…שן  (ז)⟦ {יא} ⟧בין מז…" before=[2009] after=[] gapBefore=5.2 gapAfter=2.6 diff=2.6 align=justify

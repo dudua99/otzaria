@@ -1,0 +1,24 @@
+[SHOTS] [שולחן ערוך, חושן משפט] commentators=[כסף הקדשים על שולחן ערוך חושן משפט, אורים ותומים, אורים, אורים ותומים, תומים, באר הגולה על שולחן ערוך חושן משפט, באר היטב חשן משפט, ביאור הגר"א על שולחן ערוך חושן משפט, טורי זהב על שולחן ערוך חושן משפט, מאירת עיניים על שולחן ערוך חושן משפט, נתיבות המשפט, ביאורים על שולחן ערוך חושן משפט, נתיבות המשפט, חידושים על שולחן ערוך חושן משפט, פתחי תשובה על שולחן ערוך חושן משפט, קצות החושן על שולחן ערוך חושן משפט, משובב נתיבות על שולחן ערוך חושן משפט, שפתי כהן על שולחן ערוך חושן משפט]
+[SHOTS] [שולחן ערוך, חושן משפט] measured=388
+[SHOTS] [שולחן ערוך, חושן משפט] spaces(before|after)=20|- n=164 meanDiff=2.16 min=-0.0 max=18.7 |diff|>2px: 46
+[SHOTS] [שולחן ערוך, חושן משפט] spaces(before|after)=2009|- n=99 meanDiff=0.30 min=-0.0 max=2.6 |diff|>2px: 11
+[SHOTS] [שולחן ערוך, חושן משפט] spaces(before|after)=2009|2009 n=62 meanDiff=-0.10 min=-2.6 max=0.0 |diff|>2px: 2
+[SHOTS] [שולחן ערוך, חושן משפט] spaces(before|after)=20|2009 n=52 meanDiff=0.60 min=-0.0 max=5.7 |diff|>2px: 6
+[SHOTS] [שולחן ערוך, חושן משפט] spaces(before|after)=-|- n=5 meanDiff=0.00 min=-0.0 max=0.0 |diff|>2px: 0
+[SHOTS] [שולחן ערוך, חושן משפט] spaces(before|after)=20|20 n=1 meanDiff=-0.00 min=-0.0 max=-0.0 |diff|>2px: 0
+[SHOTS] [שולחן ערוך, חושן משפט] spaces(before|after)=-|2009 n=1 meanDiff=-1.65 min=-1.7 max=-1.7 |diff|>2px: 0
+[SHOTS] [שולחן ערוך, חושן משפט] spaces(before|after)=2009|20 n=3 meanDiff=-0.00 min=-0.0 max=0.0 |diff|>2px: 0
+[SHOTS] [שולחן ערוך, חושן משפט] spaces(before|after)=2009|202009 n=1 meanDiff=0.00 min=0.0 max=0.0 |diff|>2px: 0
+[SHOTS] [שולחן ערוך, אורח חיים] commentators=[אשל אברהם על שולחן ערוך אורח חיים, באר הגולה על שולחן ערוך אורח חיים, באר היטב אורח חיים, ביאור הגר"א על שולחן ערוך אורח חיים, בית מאיר על שולחן ערוך אורח חיים, חק יעקב על שולחן ערוך אורח חיים, טורי זהב על שולחן ערוך אורח חיים, כף החיים על שולחן ערוך אורח חיים, מגן אברהם, מטה יהונתן על שולחן ערוך אורח חיים, משנה ברורה, ביאור הלכה, עטרת זקנים על שולחן ערוך אורח חיים, שערי תשובה על שולחן ערוך אורח חיים]
+[SHOTS] [שולחן ערוך, אורח חיים] measured=244
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=20|- n=93 meanDiff=2.96 min=-0.0 max=8.0 |diff|>2px: 38
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=2009|2009 n=24 meanDiff=-0.20 min=-2.6 max=0.3 |diff|>2px: 2
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=2009|- n=54 meanDiff=0.72 min=-0.0 max=2.6 |diff|>2px: 14
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=-|20 n=9 meanDiff=-1.90 min=-5.7 max=0.0 |diff|>2px: 3
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=20|2009 n=50 meanDiff=1.35 min=-0.0 max=5.7 |diff|>2px: 13
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=20|20 n=2 meanDiff=0.53 min=0.0 max=1.1 |diff|>2px: 0
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=-|- n=7 meanDiff=4.08 min=1.7 max=7.0 |diff|>2px: 4
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=20|a02009 n=1 meanDiff=-12.78 min=-12.8 max=-12.8 |diff|>2px: 1
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=a02009|- n=1 meanDiff=12.78 min=12.8 max=12.8 |diff|>2px: 1
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=2009|20 n=2 meanDiff=-1.70 min=-3.4 max=0.0 |diff|>2px: 1
+[SHOTS] [שולחן ערוך, אורח חיים] spaces(before|after)=20|202009 n=1 meanDiff=0.00 min=0.0 max=0.0 |diff|>2px: 0
