@@ -117,25 +117,6 @@ void main() {
     }
   });
 
-  test('summary of the table', () {
-    var same = 0, stricter = 0, bothReject = 0;
-    for (final c in cases) {
-      final dart = results[c['id']] ?? _dartVerdict(c);
-      final gpgValid = (c['gpg'] as Map)['verdict'] == 'valid';
-      if (dart.valid == gpgValid) {
-        gpgValid ? same++ : bothReject++;
-      } else {
-        stricter++;
-      }
-    }
-    // ignore: avoid_print
-    print(
-      'matrix: ${cases.length} cases, both accept $same, both reject $bothReject, '
-      'Dart stricter $stricter, Dart more permissive 0',
-    );
-    expect(same + bothReject + stricter, cases.length);
-  });
-
   group('live gpg', () {
     test(
       'every case Dart accepts is also accepted by the live gpg',
