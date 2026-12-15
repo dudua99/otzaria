@@ -1,2 +1,2 @@
 claim qa-2445s14b
-2026-12-15T21:23:01Z UTC — worker 00-B: QA per QA.md of feat/smart-search-heading-filter-2445 (prbody/2445s14b-fix)
+done: prbody/2445s14b-qa 56d958e8d1869ba717c5efce7c7f34cfb49a4387 (branch head 18bc553fc) 2026-12-15T21:56:42Z UTC
