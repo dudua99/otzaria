@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:otzaria/update/differential/differential_update_service.dart';
 import 'package:otzaria/update/differential/installed_release.dart';
 import 'package:otzaria/update/differential/swap_plan.dart';
@@ -294,13 +296,29 @@ void main() {
       }
     });
 
-    test('התג המקורי מקודד ל-URL של ה-API ולא נשלח כ-+', () {
-      final url = Uri.parse(
-        'https://api.github.com/repos/$kUpdatePackagesRepository/releases/'
-        'tags/${Uri.encodeComponent(_newTag)}',
-      );
-      expect(url.toString(), endsWith('/tags/0.9.98%2B801'));
-      expect(url.pathSegments.last, _newTag);
+    test('התג המקורי מקודד ל-URL של ה-API ולא נשלח כ-+', () async {
+      Uri? requested;
+      final client = MockClient((request) async {
+        requested = request.url;
+        return http.Response(
+          jsonEncode({
+            'assets': [
+              {
+                'name': 'a.zst',
+                'browser_download_url': 'https://example.com/a.zst',
+                'size': 7,
+              },
+            ],
+          }),
+          200,
+        );
+      });
+
+      final assets = await fetchUpdatePackageAssets(_newTag, client: client);
+
+      expect(requested.toString(), endsWith('/tags/0.9.98%2B801'));
+      expect(requested!.pathSegments.last, _newTag);
+      expect(assets.single.name, 'a.zst');
     });
   });
 }
