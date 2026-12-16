@@ -310,3 +310,5 @@ test/library_update/mirror/library_mirror_companions_test.dart | still PARTIAL (
 ## T2 16.12 13:40Z: reading the rest of test/library_update/mirror/library_mirror_companions_test.dart (1–482, 1700–2767). Others: skip it.
 test/library_update/mirror/library_mirror_companions_test.dart | kept | FULLY READ (T2 16.12: 1–482 are fixtures/helpers only — no test cases; 1700–2767 read: re-check-before-swap, author-links gating, compareOnDrive unit table vs the end-to-end real-tag table (different layers), MirrorCompanionGate table + checkSource/offers error paths ('offers מנקה כשל' asserts through checkSource throwing), stalled-drive single-report group, MirrorReadMonitor (abortAll vs watchCancellation vs subscriber-leave are distinct paths). No duplicates or weak tests.)
 T2 16.12: ta9 has no partial ledger lines left.
+
+## T2 16.12 18:58Z: reading test/library/view/library_f5_refresh_test.dart (new on dev 16.12, no ledger line) and verifying the two library_mirror_companions candidates (:1240, :661) by mutation. Others: skip these.
