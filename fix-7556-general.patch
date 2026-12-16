@@ -1,0 +1,101 @@
+From 32a61b2195cddb0b518445494cfe3b692eafb4ce Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 16 Dec 2026 11:47:17 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?test(sefariasqlite):=20a=20responsa=20"Seif?=
+ =?UTF-8?q?"=20leaf=20named=20=D7=A4=D7=A1=D7=A7=D7=94=20stays=20unlettere?=
+ =?UTF-8?q?d=20(Otzaria/otzaria#7556)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Teshuvot Rashi (Sefaria: addressTypes [Siman, Seif], heSectionNames ["", פסקה])
+gets a generated "(א) " on every paragraph of a multi-paragraph responsum,
+although neither the Sefaria text nor the 1943 print letters them.
+---
+ .../sefariasqlite/SefariaIntegerLeafPrefixTest.kt    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaIntegerLeafPrefixTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaIntegerLeafPrefixTest.kt
+index ef2ba08a..499806c4 100644
+--- a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaIntegerLeafPrefixTest.kt
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaIntegerLeafPrefixTest.kt
+@@ -58,6 +58,16 @@ class SefariaIntegerLeafPrefixTest {
+         assertContains(lines, "(ב) סעיף שני")
+     }
+ 
++    // Responsa paragraphs: Sefaria addresses them as "Seif" but names them "פסקה" and
++    // the print does not letter them (Teshuvot Rashi, Otzaria/otzaria#7556).
++    @Test
++    fun paragraphSeifLeafStaysBare() {
++        val lines = readBook().lines
++        assertContains(lines, "תשובה ראשונה")
++        assertContains(lines, "תשובה שנייה")
++        assertFalse(lines.any { it.startsWith("(") && it.endsWith("תשובה ראשונה") })
++    }
++
+     @Test
+     fun sourceNumberedIntegerLeafIsNotDoubled() {
+         val lines = readBook().lines
+@@ -84,6 +94,7 @@ class SefariaIntegerLeafPrefixTest {
+                ${node("Midrash", """["Integer","Integer"]""", """["Chapter","Midrash"]""", """["פרק","מדרש"]""")},
+                ${node("Blank", """["Integer","Integer"]""", """["Chapter","Segment"]""", """["פרק",""]""")},
+                ${node("Seif", """["Siman","Seif"]""", """["Siman","Seif"]""", """["סימן","סעיף"]""")},
++               ${node("Teshuva", """["Siman","Seif"]""", """["Teshuva","Paragraph"]""", """["","פסקה"]""")},
+                ${node("Numbered", """["Integer","Integer"]""", """["Chapter","Verse"]""", """["פרק","פסוק"]""")}
+              ]}}
+         """.trimIndent()
+@@ -98,6 +109,7 @@ class SefariaIntegerLeafPrefixTest {
+               "Midrash": [["מדרש ראשון", "מדרש שני"]],
+               "Blank": [["קטע ראשון", "קטע שני"]],
+               "Seif": [["סעיף ראשון", "סעיף שני"]],
++              "Teshuva": [["תשובה ראשונה", "תשובה שנייה"]],
+               "Numbered": [["(א) ממוספר ראשון", "(ב) ממוספר שני"]]
+             }}
+         """.trimIndent()
+-- 
+2.43.0
+
+
+From b5322d265c93ad736701a056631a61ee96c6f7b3 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 16 Dec 2026 11:47:17 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?fix(sefariasqlite):=20do=20not=20letter=20p?=
+ =?UTF-8?q?aragraphs=20of=20a=20"Seif"=20leaf=20named=20=D7=A4=D7=A1=D7=A7?=
+ =?UTF-8?q?=D7=94=20(Otzaria/otzaria#7556)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+05252649 kept "(א)" off Integer leaves named פסקה, but a leaf whose address
+type is Seif bypassed that check (prefixesLeaf was true for every non-Integer
+leaf). Sefaria addresses most responsa as [Siman, Seif] and names the leaf
+פסקה: those paragraphs are Sefaria segments, not printed letters.
+
+Seif leaves named סעיף (Shulchan Arukh commentaries) and Seif leaves with
+another or a blank name keep their letters.
+---
+ .../sefariasqlite/SefariaBookPayloadReader.kt             | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index 87a4d7ae..227f418c 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -1271,7 +1271,13 @@ internal class SefariaBookPayloadReader(
+         }
+ 
+         val currentAddressType = addressTypes.getOrNull(addressTypes.size - depth)
+-        val prefixesLeaf = currentAddressType != "Integer" || numbersIntegerLeaf
++        // A "Seif" leaf Sefaria names "פסקה" is a responsum's paragraph, which the print
++        // does not letter either (Teshuvot Rashi, Otzaria/otzaria#7556).
++        val prefixesLeaf = numbersIntegerLeaf || when (currentAddressType) {
++            "Integer" -> false
++            "Seif" -> sectionName != "פסקה"
++            else -> true
++        }
+ 
+         fun childRefPrefix(idx: Int) = buildString {
+             append(refPrefix)
+-- 
+2.43.0
+
