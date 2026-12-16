@@ -19,25 +19,25 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T16:47:47Z
+## auto heartbeat 2026-12-16T17:07:52Z
 pipeline step: v1-rest
 ```
-Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 2000/10206 lines (19%)
-Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 4000/10206 lines (39%)
-Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 6000/10206 lines (58%)
-Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 8000/10206 lines (78%)
-Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 10000/10206 lines (97%)
-Info: (DatabaseGenerator) Book 5976 'שער הציון': 2000/18681 lines (10%)
-Info: (DatabaseGenerator) Book 5976 'שער הציון': 4000/18681 lines (21%)
-Info: (DatabaseGenerator) Book 5976 'שער הציון': 6000/18681 lines (32%)
-Info: (DatabaseGenerator) Book 5976 'שער הציון': 8000/18681 lines (42%)
-Info: (DatabaseGenerator) Book 5976 'שער הציון': 10000/18681 lines (53%)
-Info: (DatabaseGenerator) Book 5976 'שער הציון': 12000/18681 lines (64%)
-Info: (DatabaseGenerator) Book 5976 'שער הציון': 14000/18681 lines (74%)
-Info: (DatabaseGenerator) Book 5976 'שער הציון': 16000/18681 lines (85%)
-Info: (DatabaseGenerator) Book 5976 'שער הציון': 18000/18681 lines (96%)
-Info: (DatabaseGenerator) books 539/2967 (18.1%) · lines 901.3K · toc 189.2K · elapsed 41:13 · eta ~3:05:42
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 45000/88183 lines (51%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 54000/88183 lines (61%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 63000/88183 lines (71%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 72000/88183 lines (81%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 81000/88183 lines (91%)
+Info: (DatabaseGenerator) books 853/2967 (28.7%) · lines 1.4M · toc 302.8K · elapsed 1:01:06 · eta ~2:31:25
+Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 1000/5192 lines (19%)
+Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 2000/5192 lines (38%)
+Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 3000/5192 lines (57%)
+Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 4000/5192 lines (77%)
+Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 5000/5192 lines (96%)
+Info: (DatabaseGenerator) Book 6865 'קובץ יסודות וחקירות': 2000/15416 lines (12%)
+Info: (DatabaseGenerator) Book 6865 'קובץ יסודות וחקירות': 4000/15416 lines (25%)
+Info: (DatabaseGenerator) Book 6865 'קובץ יסודות וחקירות': 6000/15416 lines (38%)
+Info: (DatabaseGenerator) Book 6865 'קובץ יסודות וחקירות': 8000/15416 lines (51%)
                total        used        free      shared  buff/cache   available
-Mem:              15           7           1           0           6           7
+Mem:              15           8           1           0           5           7
 /dev/vda        252G   43G   27G  62% /
 ```
