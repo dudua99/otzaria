@@ -1,0 +1,105 @@
+From ebe3be9ea1c962f67c4c21191a079139f5029a5b Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 15 Dec 2026 21:22:57 +0000
+Subject: [PATCH 08/11] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=94:=20=D7=9E?=
+ =?UTF-8?q?=D7=93=D7=99=D7=93=D7=AA=20=D7=96=D7=9E=D7=A0=D7=99=D7=9D=20?=
+ =?UTF-8?q?=D7=A9=D7=9C=20=D7=9B=D7=99=D7=A1=D7=95=D7=99=20=D7=95=D7=97?=
+ =?UTF-8?q?=D7=99=D7=A4=D7=95=D7=A9=20=D7=A2=D7=9D=201500=20=D7=A1=D7=A4?=
+ =?UTF-8?q?=D7=A8=D7=99=D7=9D=20=D7=90=D7=99=D7=A9=D7=99=D7=99=D7=9D=20?=
+ =?UTF-8?q?=D7=A7=D7=98=D7=A0=D7=99=D7=9D=20(#[ignore])=20(Otzaria/otzaria?=
+ =?UTF-8?q?#7318)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+התרחיש של המדווח הוא אלפי ספרים אישיים. מדידה, לא בדיקה:
+cargo test --features semantic-mock --test semantic_artifact -- --ignored --nocapture many_books_of_short_lines_alone_timing
+---
+ rust/tests/semantic_artifact.rs | 74 +++++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+
+diff --git a/rust/tests/semantic_artifact.rs b/rust/tests/semantic_artifact.rs
+index 5930ed2..adfddd3 100644
+--- a/rust/tests/semantic_artifact.rs
++++ b/rust/tests/semantic_artifact.rs
+@@ -6388,3 +6388,77 @@ fn an_answer_from_unreadable_text_in_a_process_of_its_own() {
+     );
+     assert_eq!(after, expected);
+ }
++
++/// Otzaria/otzaria#7318: what the coverage and the first search cost with many small books
++/// that share only short lines alone in their sections with the set, as a library of personal
++/// books does. A measurement, not a check:
++/// `cargo test --features semantic-mock --test semantic_artifact -- --ignored --nocapture
++/// many_books_of_short_lines_alone_timing`.
++#[test]
++#[ignore]
++fn many_books_of_short_lines_alone_timing() {
++    const OFFICIAL: &str = "/books/timing_official.txt";
++    let mut official = String::from("<h1>ספר רשמי לבדיקה</h1>\n");
++    for i in 0..200 {
++        official.push_str(&format!(
++            "<h2>סימן {i}</h2>\n<h3>סעיף א</h3>\nתוכן רשמי ארוך של הסימן מספר {i} שיש לו וקטור בסט\n"
++        ));
++    }
++    let mut books = default_books();
++    books.push(("רשמי", "/מקרא/רשמי", OFFICIAL, 2, official));
++    let library = build_library_of(&books, false);
++    let personal: Vec<Book> = (0..1500u32)
++        .map(|book| {
++            let path: &'static str =
++                Box::leak(format!("/books/timing_personal_{book}.txt").into_boxed_str());
++            let mut text = String::from("<h1>ספר אישי</h1>\n");
++            for line in 0..4 {
++                let heading = (book * 4 + line) % 200;
++                text.push_str(&format!(
++                    "<h2>סימן {heading}</h2>\n<h3>אות</h3>\nתוכן אישי ארוך מספר {book} {line} שאין לו וקטור בסט\n"
++                ));
++            }
++            ("אישי", "/אישי", path, 10 + book, text)
++        })
++        .collect();
++    {
++        let mut engine = library.engine();
++        engine.open_semantic_artifact(library.input()).unwrap();
++        add_books(&mut engine, &personal);
++    }
++    let fresh = || {
++        let engine = library.engine();
++        engine.open_semantic_artifact(library.input()).unwrap();
++        engine
++    };
++    let engine = fresh();
++    for round in ["first", "again"] {
++        let started = std::time::Instant::now();
++        let covered = engine
++            .semantic_covered_books(
++                dir_string(&library.vectors),
++                &SemanticCancellationToken::new(),
++            )
++            .unwrap();
++        eprintln!(
++            "timing covered books {round}: {:?} ({} books)",
++            started.elapsed(),
++            covered.file_paths.len()
++        );
++    }
++    for (label, facets) in [("unscoped", &[][..]), ("scoped", &["/אישי"][..])] {
++        let engine = fresh();
++        let started = std::time::Instant::now();
++        let found = search(
++            &engine,
++            "סימן 17",
++            facets,
++            SemanticRetrievalMode::SemanticOnly,
++        );
++        eprintln!(
++            "timing {label} first: {:?} ({} results)",
++            started.elapsed(),
++            found.results.len()
++        );
++    }
++}
+-- 
+2.43.0
+
