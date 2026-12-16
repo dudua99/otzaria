@@ -121,3 +121,12 @@ BATCH ta13-14 DONE (test/audit-find-ref-ta13-14 head 9b4c96252, prbody/ta13-14-f
 PATTERN #4: `expect(list.every(...), isTrue)` / `where(...).isEmpty` with no non-empty guard — check the list is really non-empty (debug print) before trusting it.
 
 ## T2 helping (16.12 07:50Z): T2 audits test/indexing/ (6 unaudited files: models/indexing_resource_policy, repository/attached_library_index, indexing_lifecycle, library_batch_indexing, load_text_book_source, utils/pdf_extraction_prefetcher, utils/pdf_indexing_document). Other T workers: skip test/indexing/.
+test/indexing/models/indexing_resource_policy_test.dart | kept | T2 16.12 (full read)
+test/indexing/repository/load_text_book_source_test.dart | kept | T2 16.12 (full read)
+test/indexing/repository/attached_library_index_test.dart | batch ta13-15 (merge 2->1, full read)
+test/indexing/repository/indexing_lifecycle_test.dart | batch ta13-15 (DUP x1, full read)
+test/indexing/repository/library_batch_indexing_test.dart | batch ta13-15 (FIX-WEAK x1, full read)
+test/indexing/utils/pdf_extraction_prefetcher_test.dart | kept | T2 16.12 (full read)
+test/indexing/utils/pdf_indexing_document_test.dart | batch ta13-16 (DUP x1, full read)
+BATCH ta13-15 (test/audit-indexing-repository-ta13-15 fdac8c049, prbody/ta13-15-fix READY; test/indexing/repository 335/0/0 -> 333/0/0, coverage lost 0). BATCH ta13-16 (test/audit-indexing-utils-ta13-16 992f632c9, prbody/ta13-16-fix READY; test/indexing/utils 72/0/0 -> 71/0/0, coverage lost 0).
+note: Flutter 3.50.1 dart format inserts blank lines between import groups — touched files with mixed imports need a separate format commit.
