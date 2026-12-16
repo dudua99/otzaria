@@ -1,0 +1,13 @@
+WINDOWS-LOCAL-RECHECK
+בדיקה ב-Windows חובה לפני PR: Release של fix/plugin-runtime-permission-prompt-6988 @ 155a193c43 עם `--dev-plugins`, אותו תוסף פיתוח "הדבקה מהלוח" (readText), פרופיל שבו clipboard.read טרם הוחלטה (הסרה והתקנה מחדש בין ריצות). בכל ריצה: להעתיק 10 תווים, לחיצה אחת על "הדבק מהלוח", לחכות 2 ש' / 8 ש' / 15 ש' ואז "אשר". מצופה: אותה לחיצה מציגה 10 תווים בשלושת הזמנים, בלי לחיצה שנייה ובלי שגיאה. גם: "לא עכשיו" → NotAllowedError "Read permission denied." ולחיצה שנייה בסשן נדחית בלי דיאלוג; אחרי ביטול ההרשאה ב"ניהול הרשאות" → נשאל שוב בסשן חדש / נדחה בסשן עם "לא עכשיו".
+6988g: שורש ה-"" נמצא בקוד Chromium (main): ClipboardHostImpl::ReadText מחזיר u16string() כש-IsPasteAllowed() שלילי; ChromeContentBrowserClient::IsClipboardPasteAllowed מתיר רק HasRecentInteraction() (WebContentsImpl, kMaxInterval = 5 ש') או הרשאה GRANTED שמורה בפרופיל + פוקוס. ההענקה של PermissionRequested חד-פעמית (put_SavesInProfile(FALSE), in_app_webview.cpp:874 בפורק, בכוונה) → אחרי 5 ש' "" — תואם את המדידה (4.5 ש' עבד, 7.5 ש' לא). קוד ה-embedder של WebView2 סגור; המימוש של Chrome הוא המקור המצוטט, והסף שנמדד זהה.
+התיקון: ב-Windows בלבד, navigator.clipboard.readText() של דף התוסף (מסגרת ראשית) עובר ל-handler otzaria_clipboard_read_text → PluginWebViewPermissionGate.readClipboardText: אותו _decide (מניפסט, הענקה, שאלה, "לא עכשיו"), החזרת פוקוס אחרי אישור, Clipboard.getData של Flutter. אין קריאה בלי אישור; סירוב = NotAllowedError; בלי פוקוס מסמך = "Document is not focused." כמו ב-Chromium.
+לא נבחר: SavesInProfile TRUE / SetPermissionState בפרופיל — דורש שינוי C++ בפורק, וביטול במסך ההרשאות של אוצריא לא היה מגיע לדפדפן.
+מה עוד לא מכוסה (כתוב ב-BODY): navigator.clipboard.read() (ClipboardItem), iframes ותוסף רקע — נשארים במסלול הדפדפן עם מגבלת 5 ש'.
+ענף: fix/plugin-runtime-permission-prompt-6988 @ 155a193c43 (2 קומיטים חדשים מעל 3d4403c32: בדיקה ae696337e, תיקון 155a193c4; 7 מעל upstream/dev 8e7cad385). בלי force.
+כותרת PR (כמו קודם): תיקון issue #6988 — הרשאת פעולה כבויה נשאלת ברגע שהתוסף משתמש בה. Refs #6988.
+בדיקות: test/plugins + plugin_reader_location_keeps_focus_test — ענף 4999/17 דולגו/1 נכשלה; 3d4403c32 4991/17/1 (אותו כישלון root ב-plugin_bridge_adapter_test). 33/33 בקבצי השער והסקריפט. node: הסקריפט מול bridge מדומה — 5 תרחישים תקינים.
+dart analyze + dart format --set-exit-if-changed: נקי על 5 הקבצים. ui_lint: 86 = 86 בבסיס.
+התנגשויות: merge-tree מול upstream/dev c9c41a09b נקי; מבין 100 PR פתוחים רק #7522 ו-#7405 נוגעים ב-plugin_tab_page.dart — בלי התנגשות.
+BODY: נוסף סעיף הקריאה דרך המארח + שורש; הערת הצילומים עודכנה ("עוד לא נבדק ב-Windows"). אם הבדיקה מצליחה — אפשר להחליף את הצילום הרביעי בצילום של הלחיצה הראשונה אחרי אישור של 15 ש'.
+Linux בלבד כאן; Windows לא נבדק. Issue #6988 פתוח; אין הגדרה חדשה.
