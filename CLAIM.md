@@ -79,3 +79,6 @@ test/plugins/services/plugin_page_launcher_new_instance_test.dart | kept | batch
 test/plugins/services/plugin_report_service_test.dart | 1 weak fixed (0745dc55f) | batch ta12-4
 test/plugins/services/plugin_runtime_dispatcher_test.dart | 5 noop removed (340478778) | batch ta12-4
 Second-pass spot checks (no change): plugin_lazy_activation_service, plugin_extended_validator_startup (names + keepAlive block), plugin_crash_guard, plugin_download_handler.
+
+## run T3 16.12 (start 2026-12-16T07:51:38Z) — auditing the remaining 46 files (plugin_network_optional_test.dart skipped: open PR)
+test/plugins/services/plugin_network_optional_test.dart | skipped(open PR)
