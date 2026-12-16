@@ -343,3 +343,6 @@ Skip-list check (T2 16.12 15:50Z): of the 212 test files in notes/testaudit-open
   freed (still skipped): test/tzurat_hadaf/fixed_page_diagram_test.dart
 
 ## T3 helping (16.12 17:50Z): takes the 3 new tzurat_hadaf files (added to dev 16.12 16:18Z, no ledger line): daf_differing_anchor, daf_target, fixed_page_presentation. Others: skip these.
+test/tzurat_hadaf/daf_differing_anchor_test.dart | kept | T3 16.12 full read (360 lines, 7 tests + 72-case profile matrix); exact asserts; divine-name test's partial asserts (isNot(contains)/startsWith/endsWith) — no distinguishing mutation in _placeDivineNames, left
+test/tzurat_hadaf/daf_target_test.dart | kept | T3 16.12 full read (574 lines, 13 tests); :393 unit vs :413 end-to-end overlap, but :393 alone asserts book.title — kept
+test/tzurat_hadaf/fixed_page_presentation_test.dart | kept | T3 16.12 full read (414 lines, 12 tests); :346 isNotNull — fixture has one edition, no distinguishing mutation (:363 asserts the exact tract)
