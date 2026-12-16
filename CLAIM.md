@@ -20,26 +20,27 @@ running: pipeline3.sh: v1-sefaria 15:48-16:01Z (13 min); v1-rest 16:02-19:28Z (2
 next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenance; 7317: alt_toc of 5966/7919); full :sefariasqlite:jvmTest on both branches; app probes; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
+- 21:5xZ deleted in/sefaria-extract (only generateSefariaSqlite reads exportDir; re-download with dl.sh if a Sefaria phase must be re-run) to keep disk for v2 links phase
 
-## auto heartbeat 2026-12-16T21:49:18Z
+## auto heartbeat 2026-12-16T22:09:24Z
 pipeline step: v2-rest
 ```
-Info: (DatabaseGenerator) Inserted 4 link ranges (11 coverage rows) for שער יאודה
-Info: (DatabaseGenerator) Inserted 4 link ranges (11 coverage rows) for מאמר המלך
-Info: (DatabaseGenerator) Inserted 3 link ranges (6 coverage rows) for היכל מלך
-Info: (DatabaseGenerator) Inserted 10 link ranges (60 coverage rows) for בן הרמה
-Info: (DatabaseGenerator) Inserted 2 link ranges (4 coverage rows) for ימי שלמה
-Info: (DatabaseGenerator) Inserted 1 link ranges (1 coverage rows) for שלחן המלך
-Info: (DatabaseGenerator) Inserted 3 link ranges (13 coverage rows) for בנין הלכה
-Info: (DatabaseGenerator) Inserted 2 link ranges (9 coverage rows) for מרכבת המשנה (אשכנזי)
-Info: (DatabaseGenerator) Inserted 1 link ranges (2 coverage rows) for בני יהודא
-Info: (DatabaseGenerator) Inserted 1 link ranges (2 coverage rows) for חוזק יד
-Info: (DatabaseGenerator) Inserted 1210 link ranges (1210 coverage rows) for שמות
-Info: (DatabaseGenerator) Inserted 1 link ranges (1 coverage rows) for חסד לאברהם (תאומים)
-Info: (DatabaseGenerator) Inserted 1 link ranges (4 coverage rows) for עדת יעקב
-Info: (DatabaseGenerator) Inserted 1 link ranges (2 coverage rows) for אבן ישראל
-Info: (DatabaseGenerator) Inserted 2 link ranges (4 coverage rows) for מטה אשר
+Info: (BuildLineDivineNames) line_divine_name: 158012 spans over 8052626 lines (ADNUT/EXCEPTION_LIST=1, ADNUT/NIKUD_RULE=4132, EHYEH/EXCEPTION_LIST=3, EL/COLLOCATION=8022, EL/NIKUD_RULE=178, ELOAH/COLLOCATION=253, ELOAH/
+
+> Task :generateSeforimDb
+
+> Task :generator-common:splitLineContent
+Info: (SplitLineContentCli) Moved 8052626 line texts into line_content
+Info: (SplitLineContentCli) Dropped line.content
+Info: (SplitLineContentCli) Rebuilt version_line with nullable content (1126611 rows moved)
+Info: (SplitLineContentCli) line_content split done: lines=8052626 version_line=1126611 (NULL=inherit: 700091); pages 600948→604266 (peak 604266, page_size=16384), freelist 0→45565, peak journal 208559752 bytes
+Info: (SplitLineContentCli) Split /home/user/work/v2/build/seforim.db in 105460 ms
+
+> Task :generator-common:stampSchemaVersion
+Info: (StampSchemaVersionCli) Stamped /home/user/work/v2/build/seforim.db: db_version=43, db_schema_version=7
+
+> Task :generator-common:analyzeSeforimDb
                total        used        free      shared  buff/cache   available
-Mem:              15           6           1           0           7           9
-/dev/vda        252G   58G   12G  84% /
+Mem:              15           2           2           0          11          13
+/dev/vda        252G   45G   25G  65% /
 ```
