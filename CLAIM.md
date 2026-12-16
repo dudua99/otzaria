@@ -21,25 +21,25 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T21:29:09Z
+## auto heartbeat 2026-12-16T21:49:15Z
 pipeline step: v2-rest
 ```
-Info: (DatabaseGenerator) Book 7566 'קובץ שיטות קמאי על גיטין': 10000/13896 lines (71%)
-Info: (DatabaseGenerator) Book 7566 'קובץ שיטות קמאי על גיטין': 12000/13896 lines (86%)
-Info: (DatabaseGenerator) Book 7567 'קובץ שיטות קמאי על יבמות': 3000/21164 lines (14%)
-Info: (DatabaseGenerator) Book 7567 'קובץ שיטות קמאי על יבמות': 6000/21164 lines (28%)
-Info: (DatabaseGenerator) Book 7567 'קובץ שיטות קמאי על יבמות': 9000/21164 lines (42%)
-Info: (DatabaseGenerator) Book 7567 'קובץ שיטות קמאי על יבמות': 12000/21164 lines (56%)
-Info: (DatabaseGenerator) Book 7567 'קובץ שיטות קמאי על יבמות': 15000/21164 lines (70%)
-Info: (DatabaseGenerator) Book 7567 'קובץ שיטות קמאי על יבמות': 18000/21164 lines (85%)
-Info: (DatabaseGenerator) Book 7567 'קובץ שיטות קמאי על יבמות': 21000/21164 lines (99%)
-Info: (DatabaseGenerator) books 2296/2967 (77.3%) · lines 3.9M · toc 743.6K · elapsed 1:56:24 · eta ~34:01
-Info: (DatabaseGenerator) Book 7568 'קובץ שיטות קמאי על כתובות': 3000/24895 lines (12%)
-Info: (DatabaseGenerator) Book 7568 'קובץ שיטות קמאי על כתובות': 6000/24895 lines (24%)
-Info: (DatabaseGenerator) Book 7568 'קובץ שיטות קמאי על כתובות': 9000/24895 lines (36%)
-Info: (DatabaseGenerator) Book 7568 'קובץ שיטות קמאי על כתובות': 12000/24895 lines (48%)
-Info: (DatabaseGenerator) Book 7568 'קובץ שיטות קמאי על כתובות': 15000/24895 lines (60%)
+Info: (DatabaseGenerator) Inserted 4 link ranges (11 coverage rows) for שער יאודה
+Info: (DatabaseGenerator) Inserted 4 link ranges (11 coverage rows) for מאמר המלך
+Info: (DatabaseGenerator) Inserted 3 link ranges (6 coverage rows) for היכל מלך
+Info: (DatabaseGenerator) Inserted 10 link ranges (60 coverage rows) for בן הרמה
+Info: (DatabaseGenerator) Inserted 2 link ranges (4 coverage rows) for ימי שלמה
+Info: (DatabaseGenerator) Inserted 1 link ranges (1 coverage rows) for שלחן המלך
+Info: (DatabaseGenerator) Inserted 3 link ranges (13 coverage rows) for בנין הלכה
+Info: (DatabaseGenerator) Inserted 2 link ranges (9 coverage rows) for מרכבת המשנה (אשכנזי)
+Info: (DatabaseGenerator) Inserted 1 link ranges (2 coverage rows) for בני יהודא
+Info: (DatabaseGenerator) Inserted 1 link ranges (2 coverage rows) for חוזק יד
+Info: (DatabaseGenerator) Inserted 1210 link ranges (1210 coverage rows) for שמות
+Info: (DatabaseGenerator) Inserted 1 link ranges (1 coverage rows) for חסד לאברהם (תאומים)
+Info: (DatabaseGenerator) Inserted 1 link ranges (4 coverage rows) for עדת יעקב
+Info: (DatabaseGenerator) Inserted 1 link ranges (2 coverage rows) for אבן ישראל
+Info: (DatabaseGenerator) Inserted 2 link ranges (4 coverage rows) for מטה אשר
                total        used        free      shared  buff/cache   available
-Mem:              15           8           1           0           5           6
-/dev/vda        252G   53G   16G  77% /
+Mem:              15           6           1           0           7           9
+/dev/vda        252G   58G   12G  84% /
 ```
