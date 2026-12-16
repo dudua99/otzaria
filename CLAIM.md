@@ -208,3 +208,4 @@ test/find_ref/reference_books_cache_persistent_outline_test.dart | kept | T3 16.
 test/find_ref/find_ref_attached_library_test.dart | kept | T3 16.12 (full read)
 test/find_ref/find_ref_acronym_match_test.dart | kept | T3 16.12 (full read; issue-tagged groups #1310 #3933 #4933 #5077 #2431 #5599 all distinct)
 test/find_ref/find_ref_open_result_test.dart | batch ta13-18 (T3 16.12 full read; REMOVE-DUP :628 vs :697, 19d0b4d24; branch test/audit-find-ref-open-result-ta13-18, prbody/ta13-18-fix READY; merge-tree clean vs open ta13-4)
+test/semantic_search/semantic_search_dialog_test.dart | kept | T3 16.12 (full read of all 67 test defs beyond the open batch ta13-3. Notes, not acted on: :761 'בורר המצב בארבעה מקטעים אינו גולש במסך צר' overlaps the :338 responsive loop at width 320 (needs a layout mutation to prove); :1065/:1074 depend on session memory set by the earlier test :1032 (order-dependent, still catch the mutation in file order))
