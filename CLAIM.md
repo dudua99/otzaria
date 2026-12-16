@@ -8,37 +8,39 @@ build inputs (v43-20261212161059 build_provenance.json): SeforimLibrary source_c
 plan: v1 = beabce5f; v2 = beabce5f + fix (cherry-pick of fix/declared-base-per-section-7315). Sefaria phase run once (fix is in the
   post-process synthesizeSeifimAltToc stage, after the Sefaria phase), snapshot copied, then `rest` for v1 and v2, cmpdb.py, compress, producePatchAndVerify.
   Re-run: wip/lib7315 work/pipeline.sh (resumes by done.* markers) with work/run.sh, local workarounds = prbody/lib16b-seforim build/local_workarounds.diff.
+  NOTE 14:20Z: pipeline.sh replaced by work/pipeline2.sh (same steps from v1-rest on; compress in place; disk-limited machine).
 
 done so far:
-- 13:27Z inputs downloaded + verified; env workarounds applied; v1 Sefaria phase started (work/pipeline.sh, log /home/user/work/pipeline.log)
-- published v43 DB analysed: 4,197 ambiguous paragraphs reproduced exactly (ana/amb2.py); 4,040 are in books with a Seifim alt-TOC.
-  Rule (ana/predict.py): keep prov 2 on the base line matching the line's Seifim leaf (seif + siman), others -> 0;
-  GUARD: skip a leaf whose label went back to an earlier seif while the previous leaf's seif is also a candidate (label opened by a citation,
-  e.g. 3855 line 7468 "לעיל סעיף י"ז" -> leaf "סעיף יז" although the ס"ק is in יט). v43 prediction: 3,737 lines resolved, 3,970 links -> 0, 302 suspect skipped, 57 books.
-- fix pushed: dudua99/SeforimLibrary fix/declared-base-per-section-7315 = b5ad2e46 (test) + 4125f923 (fix) on otzaria 1ccca151; 8/8 new tests + ComputeSeifMarkersTest pass
-- v2 tree /home/user/work/v2 = beabce5f + cherry-pick (identical diff) + wa.diff; v2.ready touched
-- (old) draft code: wip/lib7315 patch/fix-7315-draft.diff (new DeclaredBaseSeifNarrowing.kt, called at the end of synthesizeSeifimAltToc) + tests
-next: wait for pipeline (v1 sefaria -> snapshot -> v1 rest -> v2 rest -> cmp -> compress -> patch); meanwhile run full :sefariasqlite:jvmTest on fix branch when CPU allows; then analysis vs ana/pred_v43.tsv, app-path check, PR_BODY/VERDICT/DELTA to prbody/lib7315
+- 13:27Z inputs verified; v1 Sefaria phase done 13:47Z (19 min); snapshot copied to work/snap; v1 rest running since 13:47Z (pipeline2.sh)
+- published v43 analysed: 4,197 ambiguous reproduced (ana/amb2.py). App-level preview on v43 found 2 flaws in the first rule
+  (ranged links: link_range side 1 covers several ס"ק; labels opened by citations, e.g. אליה רבה 547 'סעיף ד'), fixed in rule v2.
+- fix branch dudua99/SeforimLibrary fix/declared-base-per-section-7315 @88bd3a37 (4 commits: test, fix, test, fix) on otzaria 1ccca151;
+  11/11 DeclaredBaseSeifNarrowingTest + ComputeSeifMarkersTest pass. Kotlin on a copy of v43 == ana/predict2.py exactly:
+  4,079 ambiguous (line,base) / 3,433 resolved / 3,628 links 2->0. App probe (Flutter 3.50.1, upstream/dev a25131627) on v43+pred2:
+  3,429 labels newly linked, 0 previously linked changed, 0 lost.
+- v2 tree = beabce5f + the 4 commits (identical diff) + wa.diff; v2.ready set
+next: wait for pipeline2 (v1 rest -> v2 rest -> cmp -> compress -> producePatchAndVerify); then app probe on v1/v2 (work/app/*.dart, run in /home/user/app),
+  full :sefariasqlite:jvmTest on the fix branch, DELTA/VERDICT/PR_BODY -> prbody/lib7315
 
-## auto heartbeat 2026-12-16T13:47:38Z
+## auto heartbeat 2026-12-16T14:07:42Z
 pipeline step: v1-rest
 ```
-Info: (RenameCategories) Moved book 'ברית משה' (id=3791) -> 'הלכה/ספרי מצוות/ספר מצוות גדול/מפרשים' (catId=1667)
-Info: (RenameCategories) Created category 'ספר יראים' (id=1668 from build state, parentId=711, level=2)
-Info: (RenameCategories) Moved book 'ספר יראים' (id=3890) -> 'הלכה/ספרי מצוות/ספר יראים' (catId=1668)
-Info: (RenameCategories) Created category 'מפרשים' (id=1669 from build state, parentId=1668, level=3)
-Info: (RenameCategories) Moved book 'תועפות ראם' (id=3792) -> 'הלכה/ספרי מצוות/ספר יראים/מפרשים' (catId=1669)
-Info: (RenameCategories) Created category 'ספר מצוות קטן' (id=1670 from build state, parentId=711, level=2)
-Info: (RenameCategories) Moved book 'ספר מצוות קטן' (id=3889) -> 'הלכה/ספרי מצוות/ספר מצוות קטן' (catId=1670)
-Info: (RenameCategories) Created category 'מפרשים' (id=1671 from build state, parentId=1670, level=3)
-Info: (RenameCategories) Moved book 'הגהות רבנו פרץ על ספר מצוות קטן' (id=3787) -> 'הלכה/ספרי מצוות/ספר מצוות קטן/מפרשים' (catId=1671)
-Info: (RenameCategories) Moved book 'הגהות חדשות על ספר מצוות קטן' (id=3789) -> 'הלכה/ספרי מצוות/ספר מצוות קטן/מפרשים' (catId=1671)
-Info: (RenameCategories) Moved book 'עין יוסף על ספר המצוות' (id=3801) -> 'הלכה/ספרי מצוות/ספר המצוות/מפרשים' (catId=713)
-Info: (RenameCategories) Moved book 'מגילת אנטיוכוס' (id=3133) -> 'בית שני' (catId=40)
-Info: (RenameCategories) Book moves: applied=134
-Info: (RenameCategories) Post-process done: categories renamed=16 merged=0 moved=3; books renamed=68; books moved=134
-Info: (BuildStateVerifier) build_state verified against /home/user/work/v1/build/seforim.db: 15 counters ahead of the DB
+Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 6000/12927 lines (46%)
+Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 8000/12927 lines (61%)
+Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 10000/12927 lines (77%)
+Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 12000/12927 lines (92%)
+Info: (DatabaseGenerator) books 68/2967 (2.2%) · lines 478.6K · toc 38.4K · elapsed 14:25 · eta ~10:14:43
+Info: (DatabaseGenerator) books 97/2967 (3.2%) · lines 508.5K · toc 44.4K · elapsed 15:26 · eta ~7:36:45
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 2000/11694 lines (17%)
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 4000/11694 lines (34%)
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 6000/11694 lines (51%)
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 8000/11694 lines (68%)
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 10000/11694 lines (85%)
+Info: (DatabaseGenerator) books 128/2967 (4.3%) · lines 538.1K · toc 55.8K · elapsed 16:35 · eta ~6:07:50
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 1000/9725 lines (10%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 2000/9725 lines (20%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 3000/9725 lines (30%)
                total        used        free      shared  buff/cache   available
-Mem:              15           2           2           0          11          13
-/dev/vda        252G   57G   12G  83% /
+Mem:              15           7           2           0           5           8
+/dev/vda        252G   54G   16G  78% /
 ```
