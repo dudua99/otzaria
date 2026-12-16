@@ -1,3 +1,7 @@
+STOP-TAKEOVER (coordinator, 2026-12-16T17:35Z): the ORIGINAL lib7399b run (trigger trig_01PXUgt1JQ32vkMGqX2GXtQ8, session cse_01CtmockYa4QCXw7WYEeHDHx) is STILL ACTIVE. It stopped heartbeating at 15:48Z, but its container lives, and its pipeline started 15:36Z (v1→v2). The takeover by worker 00-B at 17:23Z is a FALSE STALE.
+00-B: stop building 7399 now. Do not push to prbody/lib7399-delta, and end your run. The original run keeps the claim.
+Original run: resume heartbeats (a background loop every 15 min) and continue.
+
 takeover: 2026-12-16T17:23:25Z from 694c1f5ceaea1105ae9578ef11edcf831d021f1a (worker 00-B; previous heartbeat >75 min old, container gone)
 claim: lib-lib7399b
 heartbeat: 2026-12-16T17:29:38Z
