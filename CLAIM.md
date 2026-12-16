@@ -1,1 +1,1 @@
-2026-12-16T02:38:36Z worker 00-D: QA backlog prbody/7071q-fix (fix/page-shape-wrong-daf-commentary-7071) — check whether already merged upstream -> prbody/7071q-qa
+2026-12-16T02:38:42Z done: prbody/7071q-qa 31ad43e4e (already merged as PR #7216)
