@@ -1,0 +1,99 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/data/data_providers/database_library_provider.dart';
+import 'package:otzaria/data/data_providers/file_system_data_provider.dart';
+import 'package:otzaria/data/data_providers/sqlite_data_provider.dart';
+import 'package:otzaria/data/repository/text_book_repository.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/models/link_types.dart';
+import 'package:otzaria/models/links.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/text_book/utils/section_source_links.dart';
+
+import 'test_helpers/memory_cache_provider.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test('probe 7315', () async {
+    await Settings.init(cacheProvider: MemoryCacheProvider());
+    await Settings.setValue<String>(
+      SettingsRepository.keyDbEffectivePath,
+      Platform.environment['PROBE_DB']!,
+    );
+    await SqliteDataProvider.instance.initialize();
+    final bookId = int.parse(Platform.environment['PROBE_BOOK'] ?? '3855');
+    final row = SqliteDataProvider.instance.repository!;
+    final b = await row.getBook(bookId);
+    final book = TextBook(
+      id: bookId,
+      title: b!.title,
+      categoryId: b.categoryId,
+      fileType: 'txt',
+    );
+    final repo = TextBookRepository(fileSystem: FileSystemData.instance);
+    final from = int.parse(Platform.environment['PROBE_FROM'] ?? '7440');
+    final to = int.parse(Platform.environment['PROBE_TO'] ?? '7475');
+    final range = await repo.getBookContentRange(
+      book,
+      startLine: from,
+      endLine: to,
+    );
+    final links = await repo.getBookLinksInRange(
+      book,
+      startIndex: from,
+      endIndex: to,
+    );
+    final byLine = <int, List<dynamic>>{};
+    for (final l in links) {
+      (byLine[l.index1] ??= []).add(l);
+    }
+    Map<int, String>? markers;
+    try {
+      final marks = await DatabaseLibraryProvider.instance
+          .getInlineSectionMarksByLineIndex(
+            book.title,
+            categoryId: book.categoryId,
+            source: book.source,
+          );
+      markers = marks?.markers;
+    } catch (e) {
+      markers = {-1: 'ERR $e'};
+    }
+    final out = StringBuffer('book ${book.title} totalLines=${range?.totalLines}\n');
+    final lines = range!.lines;
+    if (Platform.environment['PROBE_SCAN'] == '1') {
+      final cite = RegExp('(לעיל|לקמן|עיין|וע\'|ע\')\\s+(ס"[א-ת]|ס[א-ת]{1,2}"[א-ת]|סעיף|סי\'|סימן)');
+      var amb = 0, withCite = 0, labelled = 0, labelledAmb = 0;
+      final samples = StringBuffer();
+      for (var i = 0; i < lines.length; i++) {
+        final idx = range.startLine + i;
+        final ls = (byLine[idx + 1] ?? const []).cast<Link>();
+        final decl = ls.where((l) => LinkTypes.isVirtualSource(l.connectionType) && l.baseProvenance == 2).map((l) => l.index2).toSet();
+        final isLabel = (markers?[idx] != null) || (i > 0 && lines[i - 1].startsWith('<h'));
+        if (isLabel) labelled++;
+        if (decl.length > 1) {
+          amb++;
+          if (isLabel) labelledAmb++;
+          if (cite.hasMatch(lines[i])) { withCite++; } else if (samples.length < 3000) { samples.writeln('[$idx] ${lines[i].length > 200 ? lines[i].substring(0, 200) : lines[i]}'); }
+        }
+      }
+      File(Platform.environment['PROBE_OUT']!).writeAsStringSync('lines=${lines.length} labelled=$labelled ambiguous=$amb labelledAmbiguous=$labelledAmb ambiguousWithCitation=$withCite\nno-citation samples:\n$samples');
+      return;
+    }
+    for (var i = 0; i < lines.length; i++) {
+      final idx = range.startLine + i;
+      final t = lines[i];
+      out.writeln('[$idx] marker=${markers?[idx]} ${t}');
+      for (final l in byLine[idx + 1] ?? const []) {
+        out.writeln('    link ${l.connectionType} prov=${l.baseProvenance} -> ${l.path2} #${l.index2}${l.index2End == null ? '' : '-${l.index2End}'}');
+      }
+      final declared = declaredSectionSourceForLine(
+        (byLine[idx + 1] ?? const []).cast(),
+      );
+      out.writeln('    declared=${declared == null ? null : '${declared.path2} #${declared.index2}'}');
+    }
+    File(Platform.environment['PROBE_OUT']!).writeAsStringSync('$out');
+  }, timeout: const Timeout(Duration(minutes: 5)));
+}
