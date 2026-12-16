@@ -21,25 +21,25 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T19:48:43Z
+## auto heartbeat 2026-12-16T20:08:49Z
 pipeline step: v2-rest
 ```
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 2000/11694 lines (17%)
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 4000/11694 lines (34%)
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 6000/11694 lines (51%)
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 8000/11694 lines (68%)
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 10000/11694 lines (85%)
-Info: (DatabaseGenerator) books 147/2967 (4.9%) · lines 548.7K · toc 60.9K · elapsed 15:50 · eta ~5:03:51
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 1000/9725 lines (10%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 2000/9725 lines (20%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 3000/9725 lines (30%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 4000/9725 lines (41%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 5000/9725 lines (51%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 6000/9725 lines (61%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 7000/9725 lines (71%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 8000/9725 lines (82%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 9000/9725 lines (92%)
+Info: (DatabaseGenerator) Book 6004 'חק לישראל - בראשית': 1000/5523 lines (18%)
+Info: (DatabaseGenerator) Book 6004 'חק לישראל - בראשית': 2000/5523 lines (36%)
+Info: (DatabaseGenerator) Book 6004 'חק לישראל - בראשית': 3000/5523 lines (54%)
+Info: (DatabaseGenerator) Book 6004 'חק לישראל - בראשית': 4000/5523 lines (72%)
+Info: (DatabaseGenerator) Book 6004 'חק לישראל - בראשית': 5000/5523 lines (90%)
+Info: (DatabaseGenerator) books 612/2967 (20.6%) · lines 1.0M · toc 212.7K · elapsed 31:37 · eta ~2:01:38
+Info: (DatabaseGenerator) books 712/2967 (23.9%) · lines 1.0M · toc 214.3K · elapsed 31:58 · eta ~1:41:14
+Info: (DatabaseGenerator) ⏭️ Skipping already-processed priority book: מדרש/אגדה/מדרש זוטא.txt
+Info: (DatabaseGenerator) books 787/2967 (26.5%) · lines 1.0M · toc 217.1K · elapsed 32:58 · eta ~1:31:20
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 14000/135957 lines (10%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 28000/135957 lines (20%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 42000/135957 lines (30%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 56000/135957 lines (41%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 70000/135957 lines (51%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 84000/135957 lines (61%)
                total        used        free      shared  buff/cache   available
-Mem:              15           8           3           0           4           7
-/dev/vda        252G   50G   20G  72% /
+Mem:              15           8           1           0           5           6
+/dev/vda        252G   51G   19G  74% /
 ```
