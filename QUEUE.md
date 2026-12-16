@@ -6,6 +6,7 @@
 7384sh bug (16.12 PRIORITY — real-app shots for READY 7384s15, code unchanged; notes/7384sh.md; result prbody/7384sh-shots)
 7312s17 bug (16.12 PRIORITY — full category path tooltip on truncated library search cards; notes/7312s17.md; result prbody/7312s17-fix)
 7316s17 bug (16.12 PRIORITY — Zayit links open wrong Otzaria books: remove built-in path per palmoni5; notes/7316s17.md; result prbody/7316s17-fix)
+6988f bug (16.12 PRIORITY — Windows check: after "אשר" the triggering clipboard read fails (Document is not focused); restore WebView focus before grant; notes/6988f.md; result prbody/6988f-fix)
 7029r bug (16.12 PRIORITY — Ctrl+W lost after a personal PDF with a missing file; report facts; notes/7029r.md; result prbody/7029r-fix)
 7057f bug (16.12 PRIORITY — FAT32 library drive cannot hold seforim.db > 4 GiB: block update with a clear message; notes/7057f.md; result prbody/7057f-fix)
 7397r3 bug (16.12 PRIORITY — plugin store white until library update/index merge ends; notes/7397r3.md; result prbody/7397r3-fix)
