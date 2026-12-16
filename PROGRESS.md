@@ -38,3 +38,11 @@ Resume of prbody/lib16-seforim (died 08:38Z on a usage limit; no build output su
   5 Sefaria textimages (mishnat_eretz_yisrael_preface) fail with 403 here — same on every side. v1 final buildstate sha256 6a4850b1d0a866d0….
   v1 dump of the 48 Seif+"פסקה" books: 51,085 lines, **37,216** start with a generated "(אות) " (= the v43 count in seif_paragraph_books_v43.tsv).
 - 19:08Z: **v2 full build started** (seeded with v1's final buildstate, acronymizer.db 2b51ddfa… with 7240).
+- 22:18Z: **v2 done** (189 min). books 8394 / lines 8,052,626 / links 4,470,284 (= v1).
+- 22:30Z: **full SQL comparison v1↔v2** (every table, PK join, all columns; `build/cmpdb.py` → `delta/cmp-v1-v2.log`; per-book attribution `build/attrib.py` → `delta/attrib-v1-v2.tsv`). Every changed row attributed:
+  - 6805: book 3900 בית יוסף — `line` 119 (charCount), `line_content` 119 (= old text with `(?<=[\[(])%(?=[א-ת])` removed, 119/119, 261 '%'), `version_line` 119 (charCount only, content stays NULL), `book` contentHash.
+  - 7556 option A: book 5738 תשובות רש"י — `line` 339 (charCount), `line_content` 339 (= old text minus the leading "(אות) ", 339/339), `book` contentHash, `line_divine_name` 1 row re-keyed (line 7418313 charStart 1346→1342 = the removed 4-char prefix).
+  - 6604: `link_range` +15,566 and `link_coverage` +22,507, all on the 38 Gemara→חברותא pairs; per-book counts identical to the 6604g v42 measurement table (e.g. יבמות 1721, שבת 810, ברכות 97). No link row changed.
+  - 7240: `book_acronym` +2 (book 301 משנה תורה, הלכות קריאת שמע: קר"ש, רמב"ם קר"ש), `book_alias_rule` +1 (phrase קריאת שמע → קרש).
+  - `sqlite_stat1` 7 / `sqlite_stat4` 143 rows: ANALYZE statistics of the changed tables only — not data.
+  - Nothing else: 0 differences in every other table (tocEntry, line_toc, link, link_anchor, line_ref, line_dh, line_note, alt_toc_*, categories…). No line id moved (line/line_content: 0 only_v1 / 0 only_v2).

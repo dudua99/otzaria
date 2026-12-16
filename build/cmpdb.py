@@ -25,7 +25,7 @@ for t in sorted(t1 & t2):
         print(f"{t}\trows {n1}->{n2}\tonly_v1 {o1}\tonly_v2 {o2}\t(no pk, set compare)")
         if o1 or o2:
             for side, x, y in (("only_v1", "main", "v2"), ("only_v2", "v2", "main")):
-                for r in q(f'select {cl} from {x}."{t}" except select {cl} from {y}."{t}" limit 2000'):
+                for r in q(f'select {cl} from {x}."{t}" except select {cl} from {y}."{t}"'):
                     f.write(f"{t}\t{side}\t{r!r}\n")
         continue
     on = " and ".join(f'x."{c}" = y."{c}"' for c in pk)
@@ -38,13 +38,13 @@ for t in sorted(t1 & t2):
         pkl = ",".join(f'x."{c}"' for c in pk)
         rows = q(f'select {pkl}, {",".join(f"x.\"{c}\", y.\"{c}\"" for c in nonpk)} from main."{t}" x join v2."{t}" y on {on} where {diff}')
         ch = len(rows)
-        for r in rows[:5000]:
+        for r in rows:
             k = r[:len(pk)]; rest = r[len(pk):]
             chg = {nonpk[i]: (rest[2*i], rest[2*i+1]) for i in range(len(nonpk)) if rest[2*i] != rest[2*i+1]}
             f.write(f"{t}\tchanged\t{dict(zip(pk, k))!r}\t{chg!r}\n")
     for side, x, y, al, bl in (("only_v1", "main", "v2", "x", "y"), ("only_v2", "v2", "main", "y", "x")):
         if (o1 if side == "only_v1" else o2):
             on2 = " and ".join(f'{al}."{c}" = {bl}."{c}"' for c in pk)
-            for r in q(f'select * from {x}."{t}" {al} where not exists (select 1 from {y}."{t}" {bl} where {on2}) limit 2000'):
+            for r in q(f'select * from {x}."{t}" {al} where not exists (select 1 from {y}."{t}" {bl} where {on2})'):
                 f.write(f"{t}\t{side}\t{r!r}\n")
     print(f"{t}\trows {n1}->{n2}\tonly_v1 {o1}\tonly_v2 {o2}\tchanged {ch}", flush=True)
