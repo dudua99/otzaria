@@ -279,3 +279,5 @@ test/workspaces/workspace_delete_cleanup_test.dart | skipped(open PR)
 test/workspaces/workspace_switcher_dialog_test.dart | skipped(open PR)
 test/design_system/responsive/fixed_page_reader_responsive_test.dart | kept | T3 16.12 (testResponsive scene, protected; full read)
 test/workspaces/workspace_scope_test.dart | kept | T3 16.12 (full read; table of 9 id/name cases, only direct WorkspaceScope test)
+
+## T2 16.12 18:58Z: reading test/navigation/tab_thumbnail_window_resize_test.dart (new on dev 16.12, no ledger line). Others: skip it.
