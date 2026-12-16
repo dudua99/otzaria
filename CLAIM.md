@@ -11,3 +11,4 @@ next: analyze/format/ui_lint, merge-tree vs open PRs, real-app shots (notes/linu
 next: run shots before/after, push qa-shots/6818-real, squash to fix/search-tree-merge-single-folder-chain-6818, prbody/6818f-fix
 2026-12-16T13:57:18Z heartbeat: final branch fix/search-tree-merge-single-folder-chain-6818 @ cb1a6fcbd pushed; shots qa-shots/6818-real2 @ 12eeefd18. Running final test/search on head.
 next: write prbody/6818f-fix (BODY.md+VERDICT.md), done line
+2026-12-16T14:05:31Z done: prbody/6818f-fix f55924d2fa7f0396b5317c7b6a0233dd9bde0ca9 (branch fix/search-tree-merge-single-folder-chain-6818 @ cb1a6fcbd, shots qa-shots/6818-real2 @ 12eeefd18)
