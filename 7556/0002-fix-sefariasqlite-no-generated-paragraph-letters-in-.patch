@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 16 Dec 2026 11:55:41 +0000
+Subject: [PATCH 2/2] fix(sefariasqlite): no generated paragraph letters in
+ Teshuvot Rashi (Otzaria/otzaria#7556)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A "Seif" leaf is lettered whatever its Hebrew name (prefixesLeaf is true for
+every non-Integer leaf; 05252649 applied the פסקה exception to Integer
+leaves only). Other responsa with the same schema keep their letters, as
+#6106 (eb708e60) kept them in the Radbaz.
+---
+ .../sefariasqlite/SefariaBookPayloadReader.kt               | 2 +-
+ .../seforimlibrary/sefariasqlite/SefariaImportText.kt       | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index 87a4d7ae..485b49f3 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -1299,7 +1299,7 @@ internal class SefariaBookPayloadReader(
+         val selfLabeledBook = hasSelfLabeledSegments(bookEnTitle) || baseLetters != null
+         val isReferenceable = referenceableSections.getOrNull(sectionNames.size - depth) ?: true
+         val numbered = depth == 1 && isReferenceable && prefixesLeaf &&
+-            (nonEmptyCount > 1 || lettersLoneLeaf) && !selfLabeledBook
++            (nonEmptyCount > 1 || lettersLoneLeaf) && !selfLabeledBook && !hasUnletteredParagraphs(bookEnTitle)
+         val isNumberedParagraph = depth == 1 && hasNumberedParagraphs(bookEnTitle)
+ 
+         // Items that drop the generated prefix because they already carry their own
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportText.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportText.kt
+index 690a466e..a05be69a 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportText.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportText.kt
+@@ -54,6 +54,12 @@ private val SELF_LABELED_SEGMENT_BOOKS = setOf("Mishnah Berurah")
+ 
+ internal fun hasSelfLabeledSegments(bookEnTitle: String): Boolean = bookEnTitle in SELF_LABELED_SEGMENT_BOOKS
+ 
++// Responsa whose paragraphs are Sefaria segments that neither the Sefaria text nor
++// the print letters, so the generated "(letter) " label is not in the book (Otzaria/otzaria#7556).
++private val UNLETTERED_PARAGRAPH_BOOKS = setOf("Teshuvot Rashi")
++
++internal fun hasUnletteredParagraphs(bookEnTitle: String): Boolean = bookEnTitle in UNLETTERED_PARAGRAPH_BOOKS
++
+ // Books whose unnamed ("Integer") segments are the printed numbered paragraphs (אותיות)
+ // readers navigate by: each segment gets its "(letter) " label and its own TOC entry
+ // (kdroidFilter/Zayit#509).
+-- 
+2.43.0
+

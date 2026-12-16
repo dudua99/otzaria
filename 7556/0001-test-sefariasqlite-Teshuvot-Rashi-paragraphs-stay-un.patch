@@ -1,0 +1,82 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 16 Dec 2026 11:55:41 +0000
+Subject: [PATCH 1/2] test(sefariasqlite): Teshuvot Rashi paragraphs stay
+ unlettered (Otzaria/otzaria#7556)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Sefaria splits a responsum of Teshuvot Rashi into "פסקה" segments
+([Siman, Seif]); neither the Sefaria text nor the 1943 print letters them,
+yet every paragraph of a multi-paragraph responsum gets "(א) ".
+---
+ .../SefariaUnletteredParagraphsTest.kt        | 56 +++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaUnletteredParagraphsTest.kt
+
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaUnletteredParagraphsTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaUnletteredParagraphsTest.kt
+new file mode 100644
+index 00000000..f1a73fb3
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaUnletteredParagraphsTest.kt
+@@ -0,0 +1,56 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import co.touchlab.kermit.Logger
++import kotlinx.coroutines.runBlocking
++import kotlinx.serialization.json.Json
++import java.nio.file.Files
++import kotlin.test.Test
++import kotlin.test.assertContains
++import kotlin.test.assertFalse
++
++// Teshuvot Rashi: Sefaria splits a responsum into "פסקה" segments that neither its text
++// nor the 1943 print letters, so they stay bare (Otzaria/otzaria#7556). Other responsa
++// with the same schema keep their letters.
++class SefariaUnletteredParagraphsTest {
++
++    private fun readBook(title: String): BookPayload = runBlocking {
++        val tempDir = Files.createTempDirectory("seforim-test")
++        val schemaDir = Files.createDirectories(tempDir.resolve("schemas"))
++        val bookDir = Files.createDirectories(tempDir.resolve("json").resolve(title))
++        Files.writeString(schemaDir.resolve("${title.replace(' ', '_')}.json"), schemaJson(title))
++        Files.writeString(bookDir.resolve("merged.json"), mergedJson(title))
++        val reader = SefariaBookPayloadReader(
++            Json { ignoreUnknownKeys = true; coerceInputValues = true },
++            Logger.withTag("SefariaUnletteredParagraphsTest")
++        )
++        reader.readBooksInParallel(tempDir.resolve("json"), schemaDir, reader.buildSchemaLookup(schemaDir)).single()
++    }
++
++    @Test
++    fun teshuvotRashiParagraphsStayBare() {
++        val lines = readBook("Teshuvot Rashi").lines
++        assertContains(lines, "פסקה ראשונה")
++        assertContains(lines, "פסקה שנייה")
++        assertFalse(lines.any { it.startsWith("(") && it.endsWith("פסקה ראשונה") })
++    }
++
++    @Test
++    fun otherResponsaWithTheSameSchemaKeepTheirLetters() {
++        val lines = readBook("Teshuvot HaRivash").lines
++        assertContains(lines, "(א) פסקה ראשונה")
++        assertContains(lines, "(ב) פסקה שנייה")
++    }
++
++    private companion object {
++        fun schemaJson(title: String) = """
++            {"title": "$title", "heTitle": "$title",
++             "schema": {"nodeType": "JaggedArrayNode", "depth": 2, "addressTypes": ["Siman", "Seif"],
++               "sectionNames": ["Teshuva", "Paragraph"], "heSectionNames": ["", "פסקה"],
++               "title": "$title", "heTitle": "$title", "key": "$title"}}
++        """.trimIndent()
++
++        fun mergedJson(title: String) = """
++            {"title": "$title", "heTitle": "$title", "text": [["פסקה ראשונה", "פסקה שנייה"], ["תשובה בלי פסקאות"]]}
++        """.trimIndent()
++    }
++}
+-- 
+2.43.0
+

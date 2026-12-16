@@ -8,3 +8,11 @@ Resume of prbody/lib16-seforim (died 08:38Z on a usage limit; no build output su
   ForDB fordb-sha256-50e77d9b…3524; acronymizer 20261208 1175de57…f894; allocator seed v42 buildstate.zst e0d7e1ce…d01a; library_stats.json f47a2ecd….
 - Env: JDK Oracle 25.0.1, 4 vCPU / 15 GB + 16 GB swap, `build/local_workarounds.diff` (Android plugin removed, androidx @Stable stub, Maven Central mirror) — identical for v1 and v2.
 - 12:43Z: **v1 started** = SeforimLibrary beabce5f (source_commit) + SeforimMagicIndexer a5a0245b + workarounds, allocator seeded with the release's own seed (v42 buildstate), `generateSeforimDb` (full).
+- 12:50Z: v2 tree = beabce5f + `git am` 6805v2 (3) + 6604g (2) + 7556 option A (2) — **all applied cleanly** (no 3-way). + workarounds + the 7240 acronymizer.db.
+- 12:52Z: patches rebased on the CURRENT `otzaria` head **1ccca151**: 6805, 6604, 7556 each `git am` **cleanly** on its own → `6805/ 6604/ 7556/*.patch`.
+- 12:55Z: **7240** rewritten on Otzaria/SeforimAcronymizer `master` b81d29a (= release tag 20261208): test commit (alias_rules_cases.tsv +2, alias_ownership_cases.tsv +3)
+  then fix (AliasRules 84 phrase 'קריאת שמע'→'קרש', Acronyms קר"ש / רמב"ם קר"ש linked to book 1272; **no ק"ש added**, it stays קיצור שלחן ערוך's). Both with DCO `Signed-off-by` (the repo's dco.yaml requires it).
+  On master: head DB built from data/acronymizer.sql has a `.dump` identical to the released asset 1175de57. Test commit alone: alias_rules --check 2 failures, ownership 2 failures.
+  With the fix: --check ok, ownership 53/0, validate-db.sh vs release passed, export-canonical.sh round-trip byte-identical. acronymizer.db rebuilt offline (scripts/build-db.sh): sha256 **cd0de822…b181**
+  (identical to the previous run's). diff-db: +2 acronyms, +2 links, +1 alias rule. → `7240/*.patch`.
+- 12:55Z: unit tests on the v2 tree started (`:sefariasqlite:jvmTest :otzariasqlite:jvmTest`), concurrently with v1.
