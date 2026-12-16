@@ -217,3 +217,11 @@ NOTE T3 16.12: semantic_search_dialog_test :761 'בורר המצב בארבעה 
 NOTE T3 16.12 (cont.): UnconstrainedBox/OverflowBox(420px) around the selector makes BOTH the old :761 and a 4-segment version fail, so :761 does catch real overflow; a SizedBox(340) is clamped by the parent and was not a real mutation. Only the 3-vs-4-segment input/name mismatch remains — fixing it needs a mutation that overflows only with 4 segments. Left as is.
 
 ## T3 (16.12 13:30Z) takes the 6 ta13 files that no ledger lists yet: find_ref/find_ref_book_by_id, find_ref/find_ref_library_not_ready, find_ref/find_ref_line_level, search_feedback/search_feedback_identity, search_feedback/search_feedback_privacy, semantic_search/semantic_dwell_tracker. Others: skip these.
+test/search_feedback/search_feedback_privacy_test.dart | kept | T3 16.12 (full read; only test of redactSearchFeedbackQuery/EventLine, table-driven)
+test/search_feedback/search_feedback_identity_test.dart | kept | T3 16.12 (full read; RFC vector, store round-trip, lock tests distinct from service_test layer)
+test/semantic_search/semantic_dwell_tracker_test.dart | kept | T3 16.12 (full read; each test a distinct tracker path: bind/pending timeout, cap, replacement, clone, exit await)
+test/find_ref/find_ref_book_by_id_test.dart | batch ta13-20 (REMOVE-DUP :97 :117 vs :219 oracle + :53/:71; 68aa25e9a)
+test/find_ref/find_ref_library_not_ready_test.dart | batch ta13-20 (REMOVE-DUP :76 ⊂ :97, :207 vs find_ref_bloc_test:407; 8322ef346)
+test/find_ref/find_ref_line_level_test.dart | batch ta13-20 (FIX-WEAK :208 single-candidate input → 'טור שט ג' two books; 95b503a87; :311 AltToc skip proven real by mutation)
+BATCH ta13-20 DONE (test/audit-find-ref-new-files-ta13-20 head 95b503a87, prbody/ta13-20-fix READY; test/find_ref 1244/0/6 base vs 1240/0/6 branch; coverage lost 0).
+T3 16.12 ~13:55Z: every ta13 file now has a full-read ledger line (or is on the open-PR skip list).
