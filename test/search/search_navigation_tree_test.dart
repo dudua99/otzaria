@@ -1355,6 +1355,155 @@ void main() {
       expect(find.text('סדר זרעים'), findsNothing);
     });
   });
+  // #6818: אחרי "הרחב הכל" ספר בתיקיות מקוננות הציג כל רמה בשורה משלה
+  // (תנ"ך › ראשונים › אברבנאל). שרשרת תיקיות פתוחות שלכל אחת תת-תיקייה
+  // גלויה יחידה מוצגת בשורה אחת.
+  group('שרשרת תיקיות עם ילד יחיד מוצגת בשורה אחת (#6818)', () {
+    Library chainLibrary() => makeLibraryFrom([
+      makeCategory(
+        'תנ"ך',
+        subCategories: [
+          makeCategory(
+            'ראשונים',
+            subCategories: [
+              makeCategory(
+                'אברבנאל',
+                books: [
+                  makeBook(5, 'אברבנאל על התורה', '/תנ"ך/ראשונים/אברבנאל'),
+                ],
+              ),
+              makeCategory(
+                'רלב"ג',
+                subCategories: [
+                  makeCategory(
+                    'תורה',
+                    books: [
+                      makeBook(6, 'רלב"ג על התורה', '/תנ"ך/ראשונים/רלב"ג/תורה'),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    ]);
+
+    const chainCounts = {
+      '/': 5,
+      '/תנ"ך': 5,
+      '/תנ"ך/ראשונים': 5,
+      '/תנ"ך/ראשונים/אברבנאל': 3,
+      '/תנ"ך/ראשונים/אברבנאל/id:5': 3,
+      '/תנ"ך/ראשונים/רלב"ג': 2,
+      '/תנ"ך/ראשונים/רלב"ג/תורה': 2,
+      '/תנ"ך/ראשונים/רלב"ג/תורה/id:6': 2,
+    };
+
+    const allExpanded = {
+      '/תנ"ך': true,
+      '/תנ"ך/ראשונים': true,
+      '/תנ"ך/ראשונים/אברבנאל': true,
+      '/תנ"ך/ראשונים/רלב"ג': true,
+      '/תנ"ך/ראשונים/רלב"ג/תורה': true,
+    };
+
+    Finder chevron(String title) => find.descendant(
+      of: find.ancestor(
+        of: find.text(title),
+        matching: find.byType(NavTreeTile),
+      ),
+      matching: find.byType(IconButton),
+    );
+
+    testWidgets('כשהכל פתוח: שורה אחת לכל שרשרת, ובלי שורות ביניים', (
+      tester,
+    ) async {
+      await pumpTree(
+        tester,
+        library: chainLibrary(),
+        facetCounts: chainCounts,
+        expansion: allExpanded,
+      );
+
+      expect(find.text('תנ"ך › ראשונים'), findsOneWidget);
+      expect(find.text('אברבנאל'), findsOneWidget);
+      expect(find.text('רלב"ג › תורה'), findsOneWidget);
+      expect(find.text('אברבנאל על התורה'), findsOneWidget);
+      expect(find.text('רלב"ג על התורה'), findsOneWidget);
+      expect(find.text('תנ"ך'), findsNothing);
+      expect(find.text('ראשונים'), findsNothing);
+      expect(find.text('תורה'), findsNothing);
+      // 5 שורות קטגוריה וספר במקום 7.
+      expect(find.byType(NavTreeTile), findsNWidgets(5));
+    });
+
+    testWidgets('תיקייה סגורה מוצגת לבדה, כמו קודם', (tester) async {
+      await pumpTree(
+        tester,
+        library: chainLibrary(),
+        facetCounts: chainCounts,
+      );
+
+      expect(find.text('תנ"ך'), findsOneWidget);
+      expect(find.text('ראשונים'), findsNothing);
+    });
+
+    testWidgets('לחיצה על שורה משולבת מסננת לפי התיקייה האחרונה בה', (
+      tester,
+    ) async {
+      String? selected;
+      await pumpTree(
+        tester,
+        library: chainLibrary(),
+        facetCounts: chainCounts,
+        expansion: allExpanded,
+        onSetFacet: (facet) => selected = facet,
+      );
+
+      await tester.tap(find.text('רלב"ג › תורה'));
+      await tester.pump();
+
+      expect(selected, '/תנ"ך/ראשונים/רלב"ג/תורה');
+    });
+
+    testWidgets('שורה משולבת מסומנת כשאחת מתיקיותיה נבחרה', (tester) async {
+      await pumpTree(
+        tester,
+        library: chainLibrary(),
+        facetCounts: chainCounts,
+        selectedFacets: {'/תנ"ך'},
+        expansion: allExpanded,
+      );
+
+      final tile = tester.widget<NavTreeTile>(
+        find.ancestor(
+          of: find.text('תנ"ך › ראשונים'),
+          matching: find.byType(NavTreeTile),
+        ),
+      );
+      expect(tile.isSelected, isTrue);
+    });
+
+    testWidgets('החץ בשורה משולבת פתוחה סוגר את התיקייה הראשונה בשרשרת', (
+      tester,
+    ) async {
+      final toggles = <(String, bool)>[];
+      await pumpTree(
+        tester,
+        library: chainLibrary(),
+        facetCounts: chainCounts,
+        expansion: allExpanded,
+        onToggleExpand: (path, isExpanded) => toggles.add((path, isExpanded)),
+      );
+
+      await tester.tap(chevron('תנ"ך › ראשונים'));
+      await tester.pump();
+
+      expect(toggles, [('/תנ"ך', true)]);
+    });
+  });
+
   // #6821: בעץ תוצאות החיפוש ספר שבתת-תיקייה זז הרבה הצידה ושמו נחתך.
   // ההזחה לכל רמה בעץ החיפוש צריכה להיות קטנה מזו של שאר עצי הניווט.
   testWidgets('ספר בתת-תיקייה מוזח פחות מהזחת עצי הניווט הרגילה (#6821)', (
