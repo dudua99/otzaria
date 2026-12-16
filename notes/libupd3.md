@@ -60,3 +60,7 @@ The coordinator runs QA, updates the PR body, takes it out of draft and answers 
 
 ## 16.12 22:00 — avoid conflicts with PR #7414 (Y-PLONI, open)
 #7414 changes lib/attached_libraries/bloc/attached_libraries_bloc.dart, attached_libraries_state.dart, repository/attached_library_store.dart, repository/update/attached_library_update_service.dart, lib/settings/dialogs/library_setup_dialog.dart, lib/settings/engine/settings_repository.dart (new key keyPublishedOfficialLibraries; checkOfficialOffers only when the settings card opens). Do not touch the official-offer publish/visibility logic; in those files keep request-reduction edits minimal and local so both PRs merge cleanly. Mention #7414 in BODY.md.
+
+
+## 16.12 22:10 — NEW BASE: PR head is now 2c55d73bc4 (Y-PLONI)
+Y-PLONI pushed 2c55d73bc4 "רענן את מטמון הספרייה בתג שהתחלף ותקן את החרגת הגיבוי" (cached_library_release_client.dart: latestTag stored with the listing, redirect started in parallel; backup_service.dart entry; new test). Build on top of 2c55d73bc4 (fetch the PR branch head first). Never revert or rewrite his changes; if your work already started from 8512591684, rebase onto 2c55d73bc4 and keep his logic. Push to the PR branch only as a fast-forward.
