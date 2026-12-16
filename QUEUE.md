@@ -9,7 +9,6 @@ icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our f
 7316s17 bug (16.12 PRIORITY — Zayit links open wrong Otzaria books: remove built-in path per palmoni5; notes/7316s17.md; result prbody/7316s17-fix)
 7254v bug (16.12 PRIORITY — verify merged #7256 fixed all 3 note bugs; fix the rest; notes/7254v.md; result prbody/7254v-fix)
 7249v bug (16.12 PRIORITY — verify search preview highlight after #7277; notes/7249v.md; result prbody/7249v-fix)
-7442dd suggestion (16.12 PRIORITY — default option ב for the companion-book toggle label; notes/7442dd.md; result prbody/7442dd-fix)
 7157up suggestion (16.12 PRIORITY — previous-commentary arrow; notes/7157up.md; result prbody/7157up-fix)
 6155nt suggestion (16.12 PRIORITY — no auto-open nav pane for books with empty TOC; notes/6155nt.md; result prbody/6155nt-fix)
 7506dd suggestion (16.12 PRIORITY — compact category cards in the library grid; notes/7506dd.md; result prbody/7506dd-fix)
