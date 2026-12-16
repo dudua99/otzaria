@@ -1,1 +1,1 @@
-claimed 2026-12-16T07:23:14Z by worker 00-B: fix 6261m per notes/6261m.md
+done: prbody/6261m-fix 1abf5496db84a3234eddef64030325c75bdb6221 (worker 00-B, 2026-12-16T07:45:46Z)
