@@ -127,6 +127,28 @@ void main() {
           expect(field.left, greaterThanOrEqualTo(left.right - 0.5));
           expect(field.right, lessThanOrEqualTo(right.left + 0.5));
 
+          // כל גובה השדה מקבל לחיצות, גם הקצוות.
+          final fieldBox = tester.renderObject(
+            find.byType(OtzariaSearchField),
+          );
+          for (final dy in [field.top + 1, field.bottom - 1]) {
+            final path = tester
+                .hitTestOnBinding(Offset(field.center.dx, dy))
+                .path;
+            expect(
+              path.any((entry) {
+                final target = entry.target;
+                if (target is! RenderObject) return false;
+                for (RenderObject? o = target; o != null; o = o.parent) {
+                  if (o == fieldBox) return true;
+                }
+                return false;
+              }),
+              isTrue,
+              reason: 'לחיצה ב-y=$dy לא מגיעה לשדה',
+            );
+          }
+
           // הפופאפ ממשיך להיפתח מתחת לשדה.
           expect(
             tester.getRect(find.byType(FloatingPanel)).top,
