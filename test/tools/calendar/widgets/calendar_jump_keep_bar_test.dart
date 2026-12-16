@@ -94,7 +94,7 @@ void main() {
   };
 
   for (final view in CalendarView.values) {
-    for (final width in const [1100.0, 700.0, 420.0]) {
+    for (final width in const [1600.0, 1100.0, 700.0, 420.0]) {
       testWidgets(
         'פתיחת השדה משאירה את הכפתורים במקומם ($view, רוחב $width)',
         (tester) async {
@@ -106,16 +106,20 @@ void main() {
           final opened = buttonRects(tester, open: true);
 
           for (final key in closed.keys) {
-            expect(
-              opened[key]!.center.dx,
-              moreOrLessEquals(closed[key]!.center.dx, epsilon: 0.5),
-              reason: '$key זז אופקית',
-            );
-            expect(
-              opened[key]!.width,
-              moreOrLessEquals(closed[key]!.width, epsilon: 0.5),
-              reason: '$key שינה גודל',
-            );
+            final a = closed[key]!;
+            final b = opened[key]!;
+            for (final (name, x, y) in [
+              ('left', a.left, b.left),
+              ('top', a.top, b.top),
+              ('width', a.width, b.width),
+              ('height', a.height, b.height),
+            ]) {
+              expect(
+                y,
+                moreOrLessEquals(x, epsilon: 0.5),
+                reason: '$key: $name השתנה ($a -> $b)',
+              );
+            }
           }
 
           // השדה יושב במקום התאריך: בין "הקודם" ל"הבא".
@@ -155,6 +159,7 @@ void main() {
             greaterThan(field.bottom - 0.5),
           );
         },
+        variant: TargetPlatformVariant.desktop(),
       );
     }
   }

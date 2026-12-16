@@ -521,7 +521,9 @@ class _CalendarTopBarState extends State<CalendarTopBar>
             controller: _jumpDateController,
             focusNode: _jumpDateFocusNode,
             autofocus: true,
-            slim: AppDensity.of(context).isCompact,
+            // צר תמיד: השדה יושב בשורה אחת עם הכפתורים, ושדה גבוה מהם היה
+            // מכווץ את כל השורה בסרגל.
+            slim: true,
             hintText: _buildCurrentDateHint(),
             onChanged: _handleJumpDateChanged,
             onSubmitted: (_) => _submitJumpDateSearch(),
@@ -754,10 +756,8 @@ class _CalendarTopBarState extends State<CalendarTopBar>
                   children: [
                     // בגובה השדה, כדי שכל השדה יקבל לחיצות.
                     ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: isCompact
-                            ? AppInputTokens.compactHeight
-                            : AppInputTokens.regularHeight,
+                      constraints: const BoxConstraints(
+                        minHeight: AppInputTokens.compactHeight,
                       ),
                       child: Visibility(
                         visible: false,
