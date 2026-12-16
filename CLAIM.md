@@ -346,3 +346,7 @@ Skip-list check (T2 16.12 15:50Z): of the 212 test files in notes/testaudit-open
 test/tzurat_hadaf/daf_differing_anchor_test.dart | kept | T3 16.12 full read (360 lines, 7 tests + 72-case profile matrix); exact asserts; divine-name test's partial asserts (isNot(contains)/startsWith/endsWith) — no distinguishing mutation in _placeDivineNames, left
 test/tzurat_hadaf/daf_target_test.dart | kept | T3 16.12 full read (574 lines, 13 tests); :393 unit vs :413 end-to-end overlap, but :393 alone asserts book.title — kept
 test/tzurat_hadaf/fixed_page_presentation_test.dart | kept | T3 16.12 full read (414 lines, 12 tests); :346 isNotNull — fixture has one edition, no distinguishing mutation (:363 asserts the exact tract)
+
+## RUN T2 (16.12 18:47Z–19:30Z)
+QA queue: no READY -fix without -qa (ta13-22-fix is NOT READY: open-PR file); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request — coordinator decisions only.
+ta7: no unaudited test file on upstream/dev 2de93777c (all in ledger or on the skip list); no open candidates. Helped ta8/ta9 (2 new files, kept; 2 ta9 dups verified, not batched) and ta4/ta5 (capture/benchmark tools noted).
