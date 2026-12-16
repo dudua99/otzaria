@@ -15,3 +15,8 @@ done so far:
 - reproduced on dev+v43 (probe): both rows equal in all match-class keys, orderIndex 999 both; decided by specificity (סימן שח TOC level 1 in 3822 vs 2 in 8606). titleWordMatches is startsWith, nothing compares whole word vs prefix. Not a regression (c7e313d83, e7f1f116f).
 - commit 1 test test/find_ref/find_ref_whole_word_before_prefix_test.dart (fails on dev 2/3), commit 2 fix: FindRefRankQuery.wholeTitleWords + FindRefRankKey.wholeTitleWords, last key of compareFindRefMatchClass; passes 3/3
 next: before/after sample on v43 (probe test/zz_probe/probe_test.dart, not committed — recreate from benchmark), find_ref suite branch vs base, merge-tree vs open PRs (#7585), prbody
+2026-12-16T13:47:40Z progress:
+- before/after sample on v43 (77 queries, full lists): 7 queries change, all whole-word-before-prefix/absent; for single "לבוש" the relevance cap now cuts "לבושי שרד" (lower class). Tried a prefix-only penalty variant: worse (substring 'מנחות' above prefix 'נחום' for 'נח') — rejected, wip head keeps whole-word count.
+- open PRs (99): no new merge-tree conflict; #7585 and #7529 touch the same files, merge clean.
+- RUNNING: related suites (98 files: test/find_ref + importers) with 'flutter test -j 1 <files>' on branch (/home/user/otzaria) and base worktree (../base = upstream/dev); logs /root/suite-branch.log /root/suite-base.log
+next: counts, dart format/analyze/ui_lint, prbody/7584f-fix (BODY.md/VERDICT.md) + push fix/find-ref-whole-word-before-prefix-7584
