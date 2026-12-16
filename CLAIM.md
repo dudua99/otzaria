@@ -22,25 +22,25 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 - 21:5xZ deleted in/sefaria-extract (only generateSefariaSqlite reads exportDir; re-download with dl.sh if a Sefaria phase must be re-run) to keep disk for v2 links phase
 
-## auto heartbeat 2026-12-16T22:09:21Z
-pipeline step: v2-rest
+## auto heartbeat 2026-12-16T22:29:27Z
+pipeline step: compress-v2
 ```
-Info: (BuildLineDivineNames) line_divine_name: 8000000 lines, 157943 spans
-Info: (BuildLineDivineNames) line_note_divine_name: 1154 spans in 303888 note bodies
-Info: (BuildLineDivineNames) line_divine_name: 158012 spans over 8052626 lines (ADNUT/EXCEPTION_LIST=1, ADNUT/NIKUD_RULE=4132, EHYEH/EXCEPTION_LIST=3, EL/COLLOCATION=8022, EL/NIKUD_RULE=178, ELOAH/COLLOCATION=253, ELOAH/
+> Task :generator-common:processJvmMainResources SKIPPED
+> Task :core:compileKotlinJvm UP-TO-DATE
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :core:jvmJar UP-TO-DATE
+> Task :dao:compileKotlinJvm UP-TO-DATE
+> Task :dao:compileJvmMainJava NO-SOURCE
+> Task :dao:jvmMainClasses UP-TO-DATE
+> Task :dao:jvmJar UP-TO-DATE
+> Task :generator-common:compileKotlinJvm UP-TO-DATE
+> Task :generator-common:compileJvmMainJava NO-SOURCE
+> Task :generator-common:jvmMainClasses UP-TO-DATE
+> Task :generator-common:jvmJar UP-TO-DATE
 
-> Task :generateSeforimDb
-
-> Task :generator-common:splitLineContent
-Info: (SplitLineContentCli) Moved 8052626 line texts into line_content
-Info: (SplitLineContentCli) Dropped line.content
-Info: (SplitLineContentCli) Rebuilt version_line with nullable content (1126611 rows moved)
-Info: (SplitLineContentCli) line_content split done: lines=8052626 version_line=1126611 (NULL=inherit: 700091); pages 600948→604266 (peak 604266, page_size=16384), freelist 0→45565, peak journal 208559752 bytes
-Info: (SplitLineContentCli) Split /home/user/work/v2/build/seforim.db in 105460 ms
-
-> Task :generator-common:stampSchemaVersion
-Info: (StampSchemaVersionCli) Stamped /home/user/work/v2/build/seforim.db: db_version=43, db_schema_version=7
+> Task :generator-common:compressLineContent
                total        used        free      shared  buff/cache   available
-Mem:              15           2           2           0          11          13
+Mem:              15           1           1           0          12          14
 /dev/vda        252G   45G   25G  65% /
 ```
