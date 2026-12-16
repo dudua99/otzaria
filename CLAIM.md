@@ -314,3 +314,5 @@ test/text_book/view/widgets/continuous_reading_anchor_variant_test.dart | skippe
 test/text_book/view/widgets/continuous_reading_paragraph_test.dart | skipped(open PR) | batch ta1-4
 test/text_book/view/widgets/link_anchor_active_test.dart | skipped(open PR) | batch ta1-4
 test/text_book/view/widgets/selection_gutter_painter_test.dart | skipped(open PR) | batch ta1-4
+
+## T2 16.12 13:45Z: the 218 `kept(scan)` lines above are scan-level only (NOT audited per the DEPTH RULE). T2 re-audits them by full read, folder by folder; each re-audited file gets a new line below.
