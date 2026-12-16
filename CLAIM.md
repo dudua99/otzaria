@@ -163,3 +163,11 @@ test/find_ref/find_ref_structure_regression_test.dart | kept | T2 16.12 (full re
 test/find_ref/find_ref_ranking_quality_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
 test/find_ref/find_ref_exact_alias_priority_test.dart | kept | T2 16.12 (full read) — NOTE for coordinator: 'כינוי קצר אינו דוחק זיהוי ספר ארוך יותר (5 ספרים)' (:239 loop, shortMatches=true) passes ONLY because 323 is seeded first: with seedLibrary orderIndex reversed it fails (60-book variant still passes). Making the test order-independent would fail on current lib => possible lib ranking gap (long exact alias + TOC vs short alias + TOC tie broken by catalogue order). Not changed (tests-only rule); decide if an issue is wanted.
 ## T2 (16.12 ~08:00Z) next takes: test/find_ref/find_ref_conjunction_match, attached_find_ref_worker_batch, find_ref_suppress_variants_perf, reference_books_cache_era, alt_toc_flat_index, global_alt_toc_host_title, find_ref_title_heading. Others: skip these.
+test/find_ref/find_ref_conjunction_match_test.dart | kept | T2 16.12 (full read; seed-order reversal passes)
+test/find_ref/attached_find_ref_worker_batch_test.dart | kept | T2 16.12 (full read; seed-order reversal passes)
+test/find_ref/find_ref_suppress_variants_perf_test.dart | kept | T2 16.12 (full read; seed-order reversal passes)
+test/find_ref/reference_books_cache_era_test.dart | kept | T2 16.12 (full read; seed-order reversal passes)
+test/find_ref/alt_toc_flat_index_test.dart | kept | T2 16.12 (full read; seed-order reversal passes)
+test/find_ref/global_alt_toc_host_title_test.dart | kept | T2 16.12 (full read; seed-order reversal passes)
+test/find_ref/find_ref_title_heading_test.dart | kept | T2 16.12 (full read; seed-order reversal passes)
+## T2 (16.12 ~07:55Z) next takes: test/find_ref/find_ref_book_aliases, find_ref_preference_store, find_ref_db_isolate_shared_queries. Others: skip these.
