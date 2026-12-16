@@ -1,0 +1,14 @@
+connection types: {'COMMENTARY': 1, 'SUPER_COMMENTARY': 2, 'TARGUM': 3, 'REFERENCE': 4, 'SOURCE': 5, 'MIDRASH': 6, 'QUOTATION': 7, 'MESORAT_HASHAS': 8, 'EIN_MISHPAT': 9, 'DIBUR_HAMATCHIL': 10, 'PARSHANUT': 11, 'MISHNAH_IN_TALMUD': 12, 'RELATED': 13, 'OTHER': 14, 'LINKER': 15, 'SIFREI_MITZVOT': 16, 'ESSAY': 17, 'ALLUSION': 18, 'LITURGY': 19, 'ELUCIDATION': 20, 'EXPLICATION': 21, 'LAW': 22, 'SUMMARY': 23, 'FOOTNOTES': 24}
+Seifim books: 121
+lines with >1 prov2 commentary base line: 4197  in books: 62
+  of which all from one base book: 4197
+  fixed: 4038
+  no-seifim-structure: 157
+  entry-not-seif: 1
+  multi: 1
+fully resolved lines (single base book): 4038
+Traceback (most recent call last):
+  File "/home/user/work/ana/amb2.py", line 59, in <module>
+    for l in open(sys.argv[2]).read().splitlines()[1:]:
+                  ~~~~~~~~^^^
+IndexError: list index out of range
