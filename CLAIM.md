@@ -8,3 +8,4 @@
   Suite test/library + main_window_library_load_failure + database_library_provider(_catalog_order) + design_system_hot_paths_perf + library_setup_responsive, -j 1: branch +1419 ~1 -0.
   Ad-hoc sweep (5 link sets incl. 1 segment / 80-char segment, maxLines 1/2/3, widths 20..400 step 3, 1905 cases): branch 3 overflows only at w=20 maxLines=2 (0.5 px, trailing ', ' in a wrapped row); dev 10 overflows up to 42 px.
   Paragraph rects at 500/900 px identical to dev in every case where nothing is truncated (only truncated rows change).
+2026-12-16T03:47:13Z worker 00-B: done: prbody/7392q-qa 74fbd3282 (branch head 7c5cf52e6 unchanged; shots qa-shots/7392-real 4abbe92ba). Thanks 00-G for the sweep facts.
