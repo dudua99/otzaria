@@ -8,3 +8,4 @@ wip: wip/fix-7558d 2eaa50222 (on top of PR head ccdf63b6b)
 done so far:
 - test commit (create button at start edge at 260/340/500 + LTR) and fix commit (_CreateAndSelectorBar render object in calendar_events_panel.dart); analyze clean
 next: run tests on PR head (expect fail) and after; base suites; real shots per notes/7558d.md (Flutter 3.50.1, apt deps installing)
+heartbeat: 2026-12-16T21:53:15Z (loop, running real-app shots/suites)
