@@ -1,1 +1,1 @@
-2026-12-16T02:41:42Z worker 00-D: QA backlog prbody/6986v2q-fix (fix/category-settings-full-path-6986-v2) — check whether already merged upstream -> prbody/6986v2q-qa
+2026-12-16T02:41:48Z done: prbody/6986v2q-qa c3fbf55a2 (already merged as PR #7047)
