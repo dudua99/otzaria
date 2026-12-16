@@ -8,3 +8,4 @@ done so far:
 - env: flutter 3.50.1 (dev requires it), rustup toolchain 1.99.0, apt libgtk-3-dev needed for native assets in flutter test
 next: suites branch vs base 778046b94 (~/suite.sh: flutter test -j 1 test/library_update test/app_scope test/update test/search/magic_dictionary_downloader_test.dart test/tools/biographies_downloader_test.dart test/external_catalog test/empty_library); push to feat/library-update-fewer-requests-libupd; BODY/VERDICT
 - verified: new test 9/9 on fix, 4 pass/5 fail without the lib change (before = 3 API calls per repeat check, after 0); cancel regression found+fixed (abort rethrown from tryLatestStableTagViaRedirect); merge-tree vs dev clean, no open PR touches the files; format/analyze/ui_lint clean
+done: prbody/libupd2-fix 2338b5bf10f545572638f939fe077afcb20a6fcf (feat/library-update-fewer-requests-libupd @ 46e05e23a) 2026-12-16T16:54:05Z
