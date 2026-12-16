@@ -10,3 +10,9 @@ done so far:
 - Flutter 3.50.1 (CI version on dev), apt libgtk-3-dev needed for native build
 - reproduced: PR head c5343bbf2 merged locally with upstream/dev 161265224 -> 6/6 fail at line 243 (text "2 קובצי PDF ..." not found)
 next: check PR alone, bisect, root fix
+heartbeat: 2026-12-16T13:24:04Z
+wip: wip/7370ci 28e667063
+- PR branch alone (c5343bbf2) also fails 6/6; upstream/dev passes 6/6 -> cause is PR commit ba5e32541 (report tied to completedRefreshRequestIds); test mock didn't echo request id (twin of library_reload_loading_test change)
+- fix: test echoes RefreshLibrary.requestIds; pushed 28e667063 to fix/library-f5-refresh-7370 (normal push)
+running: flutter test -j 1 test/library/ on local merge with upstream/dev and on base (../base worktree)
+next: record counts, write prbody/7370ci-fix
