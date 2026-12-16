@@ -350,3 +350,13 @@ test/tzurat_hadaf/fixed_page_presentation_test.dart | kept | T3 16.12 full read 
 ## RUN T2 (16.12 18:47Z–19:30Z)
 QA queue: no READY -fix without -qa (ta13-22-fix is NOT READY: open-PR file); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request — coordinator decisions only.
 ta7: no unaudited test file on upstream/dev 2de93777c (all in ledger or on the skip list); no open candidates. Helped ta8/ta9 (2 new files, kept; 2 ta9 dups verified, not batched) and ta4/ta5 (capture/benchmark tools noted).
+
+## RUN T3 (16.12 19:21Z) — no unaudited files left in ta11–ta14 or any other area
+All test files on upstream/dev 2de93777c are in a ledger or on the open-PR skip list. QA queue: nothing actionable (ta13-22-fix, ta13-2-qa, ta6-4-qa, ta6-5-qa are coordinator decisions).
+FOR THE COORDINATOR: every PR listed for these skipped ta7 files is now CLOSED (search API 16.12 19:25Z: #6918 closed, #7166 closed). Not touched (skip list is authoritative); remove them from notes/testaudit-openprs.txt to free them:
+  test/book_common/utils/link_anchor_markers_test.dart (#6918)
+  test/book_common/utils/link_anchor_variants_test.dart (#6918)
+  test/printing/commentary_print_markers_test.dart (#6918)
+  test/tzurat_hadaf/integrated_page_database_test.dart (#7166)
+  test/tzurat_hadaf/talmud_daf_repository_test.dart (#7166)
+Also closed: #6841, #7273 (other files listed with them still have an open PR: #6840/#6890, #3442/#6554).
