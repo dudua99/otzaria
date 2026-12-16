@@ -52,3 +52,4 @@ Resume of prbody/lib16-seforim (died 08:38Z on a usage limit; no build output su
   upserts: book 2, book_acronym 2, line 458, line_content 458, link_range 15,566, link_coverage 22,507, version_line 119, line_divine_name 1; deletes: line_divine_name 1;
   `book_alias_rule` changed → shipped whole as 3 migrations (DROP/CREATE/INSERT of the 84 rules) — that is how the pipeline ships this small table. Same rows as the SQL comparison, nothing else.
 - 23:12Z: v2 DB deleted (disk); **v3 full build started** (= beabce5f + fix-7556-general, seeded with v1's final buildstate 6a4850b1…, release acronymizer.db). `build/pipeline4.sh`, log log-v3-full.log.
+- 23:14Z: first v3 attempt failed after 1 min — my disk watcher removed `sefaria-extract` too early (matched an `:otzariasqlite` compile task). Export re-downloaded (sha256 ok), watcher now waits for `appendOtzariaLines`; **v3 restarted 23:24Z** from scratch, re-seeded with v1's final buildstate (6a4850b1…).

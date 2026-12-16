@@ -3,6 +3,7 @@ For every table: row counts, rows only in v1, rows only in v2, rows with same PK
 Writes every differing row (PK + changed columns) to out.tsv (capped per table)."""
 import sqlite3, sys
 a, b, out = sys.argv[1:4]
+SKIP = set(sys.argv[4].split(",")) if len(sys.argv) > 4 else set()
 con = sqlite3.connect(f"file:{a}?mode=ro", uri=True)
 con.execute(f"ATTACH 'file:{b}?mode=ro' AS v2")
 con.execute("PRAGMA temp_store=FILE")
@@ -12,6 +13,8 @@ t2 = {r[0] for r in q("select name from v2.sqlite_master where type='table'")}
 f = open(out, "w")
 print("tables only in v1:", sorted(t1 - t2)); print("tables only in v2:", sorted(t2 - t1))
 for t in sorted(t1 & t2):
+    if t in SKIP:
+        print(f"{t}\tSKIPPED (compared by contentcmp.py)"); continue
     cols = [r[1] for r in q(f'pragma main.table_info("{t}")')]
     cols2 = [r[1] for r in q(f'pragma v2.table_info("{t}")')]
     if cols != cols2:
