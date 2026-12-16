@@ -230,3 +230,5 @@ T3 16.12 ~13:55Z: every ta13 file now has a full-read ledger line (or is on the 
 test/dependencies/super_native_extensions_native_assets_test.dart | kept | T3 16.12 (out-of-area; full read; native-asset build guard)
 test/external_catalog/external_catalog_repository_test.dart | batch ta13-21 (out-of-area; T3 full read of all 2062 lines: REMOVE-DUP :1046 vs :1655 byIds dump, f62a9a43e; FIX-WEAK :1075 empty table → row added, mutation idList.isNotEmpty, c55c73750; branch test/audit-external-catalog-ta13-21, prbody/ta13-21-fix READY; 65/0 → 64/0, coverage lost 0. Left: :118 overlaps version==3 asserts of failure tests (direct unit test, kept); :902 Windows-only `return` guard)
 NOTE T3 16.12 14:25Z: coordinator — test/external_catalog/ and test/dependencies/ are in no area of the table; now audited here.
+
+## T3 (16.12 17:30Z) takes the 3 ta13 test files no ledger lists (likely dropped off the open-PR list): find_ref/find_ref_personal_books_refresh, find_ref/find_ref_visibility, indexing/bloc/indexing_bloc; plus the 5 helper files (no tests). Others: skip these.
