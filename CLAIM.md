@@ -8,3 +8,4 @@ done so far:
 - FINDING: cached listing (_trimRelease) dropped release 'body' -> vectors locator skipped the release-notes SHA-256 check (accepted a manifest the API path rejects). test + fix committed on wip (2 commits)
 next: related suites branch vs base, analyze/format/ui_lint, push to feat/library-update-fewer-requests-libupd (ff), BODY/VERDICT
 2026-12-16T20:54:13Z heartbeat: analyze (full project) + format clean, ui_lint 638=638 0 new; base fail proof done (2+1+5 fail, cached test does not compile on base). Related suites running in /home/user/otzaria and /home/user/base (dirs in QA note: same as producer's)
+2026-12-16T21:11:19Z done: prbody/libupd3-qa b80b729 (branch head bf6567a50)
