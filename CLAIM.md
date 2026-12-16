@@ -145,3 +145,9 @@ test/personal_notes/widgets/personal_notes_sidebar_scrollbar_test.dart | kept | 
 test/personal_notes/widgets/personal_notes_sidebar_visible_lines_test.dart | kept | read fully in run 1
 
 ## T1 16.12 15:45Z — working the "Pending optional candidates" (line 5) by mutation. Others: skip them.
+test/personal_notes/personal_note_editor_keyboard_fit_test.dart | batch ta14-5 (FIX-WEAK :259 Escape no-save, e957ee7dd; + format commit)
+test/personal_notes/widgets/personal_notes_sidebar_visible_lines_test.dart | batch ta14-5 (REMOVE-DUP :74 vs :55 + linkable_notes; order unobservable, swap mutation catches nothing)
+test/personal_notes/personal_notes_word_export_test.dart | batch ta14-5 (REMOVE-DUP :400 vs :382/:418/:435)
+test/personal_notes/personal_note_editor_test.dart | batch ta14-5 (REFACTOR bold/strike -> loop)
+test/personal_notes/bloc/personal_notes_storage_sync_test.dart | kept | T1 16.12: :291 real guard (drop cancel() in close -> Bad state fails it)
+T1 16.12: line-5 pending candidates of ta14 all resolved. Branch test/audit-personal-notes-ta14-5 head 204405e6a, prbody/ta14-5-fix READY. base 982/2/0 -> branch 980/2/0, coverage lost 0.
