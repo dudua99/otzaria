@@ -772,6 +772,7 @@ class _CombinedViewState extends State<CombinedView> {
           target: () => reportTarget,
           fontSize: reportFontSize,
         ),
+        contentScrolls: true,
         contentBuilder: (_) => InlineBookNotePreviewContent(
           content: note,
           removeNikud: state.removeNikud,
@@ -793,6 +794,7 @@ class _CombinedViewState extends State<CombinedView> {
         context,
         globalPosition: globalPosition,
         hoverMode: hoverMode,
+        contentScrolls: true,
         contentBuilder: (_) => PersonalNotesListView(
           notes: notes,
           maxHeight: 220,
