@@ -130,3 +130,4 @@ test/plugins/services/plugin_highlight_registry_test.dart | batch ta12-5 (הסר
 test/plugins/services/plugin_protocol_registration_service_test.dart | batch ta12-5 (הסרת כפילות 1)
 test/plugins/services/plugin_event_divine_names_test.dart | batch ta12-5 (איחוד 2->1)
 note: plugin_crash_guard, plugin_fs_service, plugin_file_server, plugin_extended_validator_startup, plugin_highlight_ink, plugin_section_text_map_service, plugin_webview_diagnostics, plugin_webview_runtime, plugin_download_handler, plugin_store_link_parser = already in claim/ta2 ledger (stay ta2's)
+## T1: my batch key is ta12-21 (numbers 21+ are T1's; T3 keep using 5..20)
