@@ -19,25 +19,25 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T17:07:52Z
+## auto heartbeat 2026-12-16T17:27:58Z
 pipeline step: v1-rest
 ```
-Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 45000/88183 lines (51%)
-Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 54000/88183 lines (61%)
-Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 63000/88183 lines (71%)
-Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 72000/88183 lines (81%)
-Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 81000/88183 lines (91%)
-Info: (DatabaseGenerator) books 853/2967 (28.7%) · lines 1.4M · toc 302.8K · elapsed 1:01:06 · eta ~2:31:25
-Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 1000/5192 lines (19%)
-Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 2000/5192 lines (38%)
-Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 3000/5192 lines (57%)
-Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 4000/5192 lines (77%)
-Info: (DatabaseGenerator) Book 7459 'ספר משכנות הרועים': 5000/5192 lines (96%)
-Info: (DatabaseGenerator) Book 6865 'קובץ יסודות וחקירות': 2000/15416 lines (12%)
-Info: (DatabaseGenerator) Book 6865 'קובץ יסודות וחקירות': 4000/15416 lines (25%)
-Info: (DatabaseGenerator) Book 6865 'קובץ יסודות וחקירות': 6000/15416 lines (38%)
-Info: (DatabaseGenerator) Book 6865 'קובץ יסודות וחקירות': 8000/15416 lines (51%)
+Info: (DatabaseGenerator) Book 6234 'בית שערים אורח חיים': 5000/5744 lines (87%)
+Info: (DatabaseGenerator) books 1194/2967 (40.2%) · lines 1.7M · toc 356.0K · elapsed 1:13:08 · eta ~1:48:35
+Info: (DatabaseGenerator) books 1223/2967 (41.2%) · lines 1.8M · toc 360.8K · elapsed 1:14:10 · eta ~1:45:46
+Info: (DatabaseGenerator) books 1254/2967 (42.2%) · lines 1.8M · toc 365.2K · elapsed 1:15:10 · eta ~1:42:41
+Info: (DatabaseGenerator) books 1282/2967 (43.2%) · lines 1.8M · toc 369.8K · elapsed 1:16:16 · eta ~1:40:13
+Info: (DatabaseGenerator) books 1312/2967 (44.2%) · lines 1.9M · toc 373.7K · elapsed 1:17:20 · eta ~1:37:32
+Info: (DatabaseGenerator) Book 6324 'עין יצחק חלק א': 1000/5649 lines (17%)
+Info: (DatabaseGenerator) Book 6324 'עין יצחק חלק א': 2000/5649 lines (35%)
+Info: (DatabaseGenerator) Book 6324 'עין יצחק חלק א': 3000/5649 lines (53%)
+Info: (DatabaseGenerator) Book 6324 'עין יצחק חלק א': 4000/5649 lines (70%)
+Info: (DatabaseGenerator) Book 6324 'עין יצחק חלק א': 5000/5649 lines (88%)
+Info: (DatabaseGenerator) books 1338/2967 (45.0%) · lines 1.9M · toc 379.5K · elapsed 1:18:22 · eta ~1:35:24
+Info: (DatabaseGenerator) books 1372/2967 (46.2%) · lines 1.9M · toc 383.4K · elapsed 1:19:23 · eta ~1:32:16
+Info: (DatabaseGenerator) books 1404/2967 (47.3%) · lines 2.0M · toc 387.2K · elapsed 1:20:23 · eta ~1:29:28
+Info: (DatabaseGenerator) books 1437/2967 (48.4%) · lines 2.0M · toc 391.4K · elapsed 1:21:28 · eta ~1:26:45
                total        used        free      shared  buff/cache   available
 Mem:              15           8           1           0           5           7
-/dev/vda        252G   43G   27G  62% /
+/dev/vda        252G   44G   26G  64% /
 ```
