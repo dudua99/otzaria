@@ -492,12 +492,16 @@ class SearchNavigationTree extends StatelessWidget {
     final paths = <String>{
       for (final row in rows)
         if (row.isExpanded)
-          if (row.chain.isEmpty)
-            row.facet!
-          else
-            for (final folder in row.chain) _catalogue.of(folder).facet,
+          switch (row.category) {
+            final category? => _catalogue.of(category).facet,
+            null => row.facet!,
+          },
       for (final entry in expansion.entries)
         if (entry.value) entry.key,
+      // שורה מאוחדת פתוחה כשכל התיקיות בשרשרת שלה פתוחות (#6818).
+      for (final row in rows)
+        if (row.isExpanded)
+          for (final folder in row.chain) _catalogue.of(folder).facet,
     };
     for (final path in paths) {
       onToggleExpand(path, true);
