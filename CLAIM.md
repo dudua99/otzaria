@@ -341,3 +341,5 @@ Skip-list check (T2 16.12 15:50Z): of the 212 test files in notes/testaudit-open
   freed (still skipped): test/pdf_book/pdf_hand_mode_grabbing_cursor_test.dart
   freed (still skipped): test/pdf_book/pdf_toggle_commentators_pane_test.dart
   freed (still skipped): test/tzurat_hadaf/fixed_page_diagram_test.dart
+
+## T3 helping (16.12 17:50Z): takes the 3 new tzurat_hadaf files (added to dev 16.12 16:18Z, no ledger line): daf_differing_anchor, daf_target, fixed_page_presentation. Others: skip these.
