@@ -22,25 +22,25 @@ done so far:
 next: wait for pipeline2 (v1 rest -> v2 rest -> cmp -> compress -> producePatchAndVerify); then app probe on v1/v2 (work/app/*.dart, run in /home/user/app),
   full :sefariasqlite:jvmTest on the fix branch, DELTA/VERDICT/PR_BODY -> prbody/lib7315
 
-## auto heartbeat 2026-12-16T14:07:42Z
+## auto heartbeat 2026-12-16T14:27:45Z
 pipeline step: v1-rest
 ```
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 6000/12927 lines (46%)
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 8000/12927 lines (61%)
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 10000/12927 lines (77%)
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 12000/12927 lines (92%)
-Info: (DatabaseGenerator) books 68/2967 (2.2%) · lines 478.6K · toc 38.4K · elapsed 14:25 · eta ~10:14:43
-Info: (DatabaseGenerator) books 97/2967 (3.2%) · lines 508.5K · toc 44.4K · elapsed 15:26 · eta ~7:36:45
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 2000/11694 lines (17%)
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 4000/11694 lines (34%)
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 6000/11694 lines (51%)
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 8000/11694 lines (68%)
-Info: (DatabaseGenerator) Book 7001 'אור הישר': 10000/11694 lines (85%)
-Info: (DatabaseGenerator) books 128/2967 (4.3%) · lines 538.1K · toc 55.8K · elapsed 16:35 · eta ~6:07:50
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 1000/9725 lines (10%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 2000/9725 lines (20%)
-Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 3000/9725 lines (30%)
+Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 8000/19912 lines (40%)
+Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 10000/19912 lines (50%)
+Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 12000/19912 lines (60%)
+Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 14000/19912 lines (70%)
+Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 16000/19912 lines (80%)
+Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 18000/19912 lines (90%)
+Info: (DatabaseGenerator) books 586/2967 (19.7%) · lines 991.0K · toc 205.0K · elapsed 36:30 · eta ~2:28:20
+Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 2000/17411 lines (11%)
+Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 4000/17411 lines (22%)
+Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 6000/17411 lines (34%)
+Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 8000/17411 lines (45%)
+Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 10000/17411 lines (57%)
+Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 12000/17411 lines (68%)
+Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 14000/17411 lines (80%)
+Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 16000/17411 lines (91%)
                total        used        free      shared  buff/cache   available
-Mem:              15           7           2           0           5           8
-/dev/vda        252G   54G   16G  78% /
+Mem:              15           7           1           0           6           7
+/dev/vda        252G   54G   15G  79% /
 ```
