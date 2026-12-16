@@ -176,3 +176,6 @@ test/utils/file/markdown_to_otzaria_test.dart | kept | L400 נבדק: מוטצי
 
 - 16.12 run (T1): start 06:41Z. ta5-13 and ta5-14 verified (test/utils base 8e7cad385 2647/46/0 → ta5-13 2641, ta5-14 2645; coverage identical; all mutations re-run) → prbody/ta5-13-fix f505ad425, prbody/ta5-14-fix 1cabbffc8 (READY). Next: resolve flagged-but-unactioned zip_limits L587, page_converter_cache, image_decode_size L319.
 - 16.12 T1 (cont.): flagged candidates decided. zip_limits: the ODT-through-converter test passed on invalid XML, not on the limit → FIX-WEAK, batch ta5-15 (branch test/audit-utils-file-ta5-15 1f3db9a0d, prbody/ta5-15-fix READY; mutation: drop assertSafeArchive in odt_to_otzaria.dart:59). page_converter_cache: buildMinimalPdf output is needed (cache keys on the real file: stat/invalidation) → KEEP. image_decode_size: the 'L319' ref does not exist (file has 222 lines); tests are source-scan enforcement (protected) + exact-value unit tests → KEEP. ta5: no open candidates left.
+
+## T2 16.12 19:25Z (helping)
+test/utils/file/docx_to_otzaria_benchmark.dart | kept | T2 16.12: manual performance/memory benchmark (header: "אינו טסט תקינות", marked skip, run with --run-skipped); not a *_test.dart file — out of scope, no change
