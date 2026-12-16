@@ -152,3 +152,14 @@ test/find_ref/acronyms_cache_isolate_warmup_test.dart | kept | T2 16.12 (full re
 test/find_ref/pdf_outline_prewarm_test.dart | kept | T2 16.12 (full read)
 test/find_ref/find_ref_alias_coverage_regression_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked: swapping seed order of 308/5325 and 123/71 still passes — ranking is real)
 ## T2 (16.12 ~08:00Z) next takes test/find_ref/: find_ref_category_match, find_ref_dibbur, find_ref_direct_alias_foundational, find_ref_exact_alias_priority, find_ref_global_daf_alt_toc, find_ref_title_letter_partial, find_ref_substring_starvation, find_ref_toc_batch_worker, find_ref_structure_regression, find_ref_ranking_quality. Others: skip these.
+test/find_ref/find_ref_category_match_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
+test/find_ref/find_ref_dibbur_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
+test/find_ref/find_ref_direct_alias_foundational_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
+test/find_ref/find_ref_global_daf_alt_toc_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
+test/find_ref/find_ref_title_letter_partial_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
+test/find_ref/find_ref_substring_starvation_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
+test/find_ref/find_ref_toc_batch_worker_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
+test/find_ref/find_ref_structure_regression_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
+test/find_ref/find_ref_ranking_quality_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked by reversing seed orderIndex / swapping orderIndex)
+test/find_ref/find_ref_exact_alias_priority_test.dart | kept | T2 16.12 (full read) — NOTE for coordinator: 'כינוי קצר אינו דוחק זיהוי ספר ארוך יותר (5 ספרים)' (:239 loop, shortMatches=true) passes ONLY because 323 is seeded first: with seedLibrary orderIndex reversed it fails (60-book variant still passes). Making the test order-independent would fail on current lib => possible lib ranking gap (long exact alias + TOC vs short alias + TOC tie broken by catalogue order). Not changed (tests-only rule); decide if an issue is wanted.
+## T2 (16.12 ~08:00Z) next takes: test/find_ref/find_ref_conjunction_match, attached_find_ref_worker_batch, find_ref_suppress_variants_perf, reference_books_cache_era, alt_toc_flat_index, global_alt_toc_host_title, find_ref_title_heading. Others: skip these.
