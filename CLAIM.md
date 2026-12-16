@@ -1,3 +1,2 @@
 claim qa-6155nt
-2026-12-16T12:36:13Z UTC
-worker 00-D: QA of prbody/6155nt-fix (fix/nav-pane-empty-toc-text-6155) per QA.md
+done: prbody/6155nt-qa dffd5847129345679214d5ae0732b91366fe1246 (2026-12-16T13:32:44Z)
