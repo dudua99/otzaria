@@ -10,3 +10,4 @@ next: related tests branch vs base, analyze, format, ui_lint, merge-tree vs open
 heartbeat: 2026-12-16T19:03:21Z (loop) — running unit tests / real-app shots build (re-run: notes in CLAIM.md)
 2026-12-16T19:12:24Z heartbeat: branch related suite (test/book_common test/widgets/smart_text test/text_book test/printing, -j 1): +5436 ~1 -0. Base (d0783cf44) still running. Real-app shots: BEFORE run started (/root/run_shots.sh before; test = prbody/4394d4-fix REPORT test adapted: yd_91 idx858, yd_127 idx1253, tur_oc_1 idx13, dark yd).
 next: AFTER run (restore lib file from HEAD), qa-shots/4394d5-real, BODY/VERDICT
+heartbeat: 2026-12-16T19:18:26Z (loop) — running unit tests / real-app shots build (re-run: notes in CLAIM.md)
