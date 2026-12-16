@@ -15,3 +15,4 @@ done so far:
 - new tests pass (5 + panel 45/45)
 next: related suites branch vs base (test/plugins test/settings/panels), analyze/format/ui_lint, merge-tree vs open PRs, real shots of settings panel error state, prbody
 2026-12-16T18:42:58Z progress: suites running (bash /tmp/run_suites.sh); real shots env ready (/root/shots: env.sh run.sh prep.sh shots_7338_test.dart; corrupt plugins_host page 2); BEFORE run started in /home/user/shotswt
+heartbeat: 2026-12-16T18:47:11Z (loop; suites: bash /tmp/run_suites.sh)
