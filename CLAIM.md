@@ -1,6 +1,6 @@
 claim: fix-7621f
 worker: 00-C (trigger trig_0191yEooq9dFbNH3trM5cwAF) started 2026-12-16T19:20Z
-heartbeat: 2026-12-16T19:34:54Z
+heartbeat: 2026-12-16T19:41:18Z (loop)
 instructions: FIX.md + notes/7621f.md
 wip: branch fix/pdf-commentary-repeated-title-7621 416aa6d84 (clean: test 79adecd8b + fix; old wip/fix-7621f obsolete)
 done so far:
