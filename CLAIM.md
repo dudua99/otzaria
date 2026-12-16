@@ -265,3 +265,5 @@ test/widgets/work_status_overlay_test.dart | kept | run 2 (reviewed, no proven f
 test/widgets/responsive_action_bar_test.dart | audited | batch ta3-2 (1 FIX-WEAK)
 test/widgets/text/rtl_selection_shortcuts_test.dart | audited | batch ta3-2 (2 FIX-WEAK)
 test/widgets/navigation/nav_rail_tooltip_overlap_test.dart | kept | T3 16.12 (added 16.12 with #7519; full read, issue #7333 regression)
+
+## T1 16.12 16:22Z — mutation-proving the line-52 candidates (responsive_action_bar_overflow_order, rtl_icon, app_top_bar_overflow, work_status_overlay, items_list_view, font_dropdown_display_only). Others: skip them.
