@@ -9,3 +9,4 @@ done so far:
 - commit 2 fix in text_book_screen.dart post-frame callback: page-shape no longer returns early; goes through same guards + requestTabContentFocus (SimpleTextViewer requester), no outer-node fallback. File test 22/22.
 - root cause: 0c476e1ec page-shape early return; reading_screen skips when _viewBlurred (7de8d5af6)
 next: base check with _viewBlurred gate disabled (../base), related suites branch vs base, analyze/format/ui_lint, merge-tree open PRs, prbody
+2026-12-16T17:03:44Z RUNNING: related suites (114 files, /tmp/related.txt = tests importing text_book_screen/reading_screen + test/tabs + page_shape + plugin focus) with 'flutter test -j 1 -r expanded' on branch and ../base; logs /root/suite-branch.log /root/suite-base.log
