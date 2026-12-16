@@ -199,3 +199,9 @@ test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart | skipped(open PR)
 test/plugins/bridge/plugin_semantic_bridge_test.dart | skipped(open PR)
 test/plugins/storage/plugin_system_database_groups_test.dart | skipped(open PR)
 NOTE: ta2-14 pushed (plugin_method_versions dup removal, verified by 2 mutations). Remaining unverified low-confidence candidates: spec_freshness:287, registry_repository_test:161/387, webview_data_folder_writable_test:72. Rejected by mutation: installed_plugin_test:160, handler_test:1455, set_fullscreen:204.
+NOTE: 16.12 run (T1, 07:50Z): the remaining low-confidence candidates were read in full and decided — all KEEP, no batch:
+- plugin_spec_freshness_test.dart:287 'כל method בקטלוג מוכר במפרט' — guards the generator's logic (catalog vs apiMethods+undocumented); 'מעודכן מול קבועי האפליקציה' only compares the committed spec to the generator, so it would not catch a generator that drops methods after regeneration. KEEP.
+- plugin_registry_repository_test.dart:161 'every plugin reads as disabled' — safe-mode reads with the decision already resolved (2 plugins); :92 covers the pending-decision path. Different input. KEEP. :387 empty list — real edge case (max of empty). KEEP.
+- webview_data_folder_writable_test.dart:72 'override של בדיקות עוקף את הדיסק' — inside the 'issue #1031' group → protected. KEEP.
+- plugin_bridge_print_file_screen_test.dart:420 — the line `expect(await _pumpUntil(tester, () => true), isTrue)` is tautological, but the test's real assertion (preview finishes with a live PdfViewer behind) is sound; no mutation can show the old passes / new fails. KEEP.
+ta2: all files audited, no open candidates.
