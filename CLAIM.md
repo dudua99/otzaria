@@ -17,3 +17,5 @@ next: related suite test/tools/calendar branch vs base, ui_lint, merge-tree vs o
 next: real shots before/after, merge-tree, prbody
 heartbeat: 2026-12-16T19:07:01Z (loop; real-app shots build running: /tmp/shots/run.sh before|after)
 heartbeat: 2026-12-16T19:22:04Z (loop; real-app shots build running: /tmp/shots/run.sh before|after)
+
+2026-12-16T19:24:39Z done: prbody/7559f-fix e5835a65f (branch feat/calendar-jump-keep-bar-7559 @ fa22761c8; shots qa-shots/7559-real 6dc276937; report prbody/7559f-shots 48cd6c877)
