@@ -1,6 +1,7 @@
-2026-12-16T14:09:50Z worker 00-E: QA of prbody/6818f-fix (fix/search-tree-merge-single-folder-chain-6818 @ cb1a6fcbd) per QA.md
+2026-12-16T14:21:05Z worker 00-E: QA of prbody/6818f-fix (fix/search-tree-merge-single-folder-chain-6818 @ cb1a6fcbd)
 instructions: QA.md + notes/6818f.md
-wip: none (QA, no commits yet)
+wip: none (QA, no commits)
 done so far:
-- diff reviewed line by line, no issue found so far
-next: repro test on base worktree ../base (161265224), flutter test -j 1 test/search + importers on branch & base (logs /tmp/b6818.log /tmp/d6818.log), analyze/format/ui_lint, merge-tree vs 100 open PRs
+- diff reviewed, OK; new test 8/8 FAIL on base 161265224
+- analyze/format clean, ui_lint same as base (103), merge-tree vs dev clean; only #7085 new conflict (as producer said)
+next: running flutter test -j 1 test/search/ test/semantic_search/ test/design_system/responsive/search_tools_responsive_test.dart on branch+base (~20 min), then write prbody/6818f-qa
