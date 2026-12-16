@@ -353,3 +353,19 @@ test/text_book/view/widgets/nav_panel_tour_target_test.dart | batch ta1-6 (T2 fu
 test/text_book/companion/companion_book_sync_test.dart | kept | T2 16.12 full read
 test/text_book/companion/companion_books_test.dart | kept | T2 16.12 full read
 test/text_book/companion/tur_shulchan_aruch_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selected_text_drag_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selected_text_drag_region_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selected_text_drag_platforms_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/commentary_selected_text_drag_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/commentary_note_marker_copy_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selection_sync_controller_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/text_mark_link_range_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selection_drag_rebuild_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selection_drag_across_paragraphs_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selected_text_drag_release_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/short_mouse_drag_selection_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/keep_selection_on_window_blur_panes_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selection_upward_across_anchor_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selected_text_drag_preserves_selection_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selection_after_jump_test.dart | batch ta1-7 (T2 full read: REMOVE-DUP x1 :301 vs :266 (#1585), 1bb936437; branch test/audit-text-book-selection-ta1-7, prbody/ta1-7-fix READY)
+T2 16.12 NEXT (still kept(scan) in selection/): selected_text_drag_protection, enhanced_gesture_detector, selected_text_print, reader_selection_copy_registration, selected_text_print_reader, section_marks_selection; then combined_view/ (24), page_shape/ (36), view/ root (101).
