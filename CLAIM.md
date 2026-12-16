@@ -383,3 +383,18 @@ test/text_book/view/combined_view/combined_view_share_action_test.dart | kept | 
 test/text_book/view/combined_view/hidden_text_details_state_test.dart | batch ta1-8 (T2: REMOVE-NOOP x1 harness "regression" test 58f7cdb2c + FIX-WEAK x1 rewritten on real CombinedView e6944b5c5; mutation KeyedSubtree(ValueKey(backgroundColor)) around the DecoratedBox at combined_book_screen.dart:3216 — old file + all combined_view (331) pass, new fails; branch test/audit-text-book-combined-view-ta1-8, prbody/ta1-8-fix READY)
 T2 16.12 run end (14:26Z): ta1 kept(scan) still to re-read: combined_view/ 19 files (done: hidden_text_details, reader_semantics_size, notes_rebuild, side_arrow_navigation, share_action), page_shape/ 36, view/ root 101. Done this run: utils/ 21, reader_line/ 8, widgets/ 3, companion/ 3, models/ 1, selection/ 21 + 5 combined_view.
 ## T3 (16.12 14:30Z) takes test/text_book/view/page_shape/ (36 kept(scan) files) — full read. T2 keeps combined_view/ and view/ root. Others: skip page_shape/.
+test/text_book/view/page_shape/page_shape_commentary_window_navigation_test.dart | kept | T3 16.12 full read (harness expectRashiTracksWindow asserts links window)
+test/text_book/view/page_shape/page_shape_commentary_no_links_after_test.dart | kept | T3 16.12 full read (#7071, later-lines input)
+test/text_book/view/page_shape/page_shape_commentary_no_links_before_test.dart | kept | T3 16.12 full read (#7071, earlier-lines input)
+test/text_book/view/page_shape/page_shape_commentary_no_links_window_edge_test.dart | kept | T3 16.12 full read (#7071, scrolled vs opened)
+test/text_book/view/page_shape/simple_text_viewer_plugin_selection_test.dart | kept | T3 16.12 full read (only tests of buildPageShapePluginSelectionPayload)
+test/text_book/view/page_shape/page_shape_pane_sizes_test.dart | kept | T3 16.12 full read (only tests of page_shape_pane_sizes.dart; hidden-column case checked against scaling)
+test/text_book/view/page_shape/commentary_anchor_links_test.dart | kept | T3 16.12 full read (#2530; empty-result case distinct from the OTHER-excluded case)
+test/text_book/view/page_shape/page_shape_column_visibility_scope_test.dart | kept | T3 16.12 full read (#1392 scopes; reset-key test checks the stored key, not only fallback)
+test/text_book/view/page_shape/page_shape_text_width_test.dart | kept | T3 16.12 full read
+test/text_book/view/page_shape/page_shape_workspace_commentators_test.dart | kept | T3 16.12 full read (#994; :47 'שמירה לשולחן אינה מוחקת' overlaps :22 ws-1 fallback but reads with workspaceId null — left)
+test/text_book/view/page_shape/page_shape_layout_characterization_test.dart | kept | T3 16.12 full read (exact rect snapshot ×3 sizes)
+test/text_book/view/page_shape/page_shape_unloaded_line_far_jump_test.dart | kept | T3 16.12 full read
+test/text_book/view/page_shape/page_shape_background_load_keeps_place_test.dart | kept | T3 16.12 full read
+test/text_book/view/page_shape/page_shape_settings_manager_category_test.dart | kept | T3 16.12 full read
+test/text_book/view/page_shape/page_shape_selection_rebuild_test.dart | kept | T3 16.12 full read (unit shouldRebuildIgnoringSelection + 2 widget identity tests, distinct layers)
