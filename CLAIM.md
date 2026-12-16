@@ -1,1 +1,1 @@
-2026-12-16T03:04:10Z worker 00-D: QA backlog prbody/7117s-fix (fix/scope-menu-rows-stay-7117) — merged/closed check -> prbody/7117s-qa
+2026-12-16T03:04:15Z done: prbody/7117s-qa 923b89a79
