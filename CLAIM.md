@@ -240,3 +240,6 @@ QA queue: no READY -fix without -qa (ta13-22-fix is NOT READY: open-PR file); NO
 ta6: no unaudited test file on upstream/dev 2de93777c (all in ledger or on the skip list); no open candidates. Helped ta8/ta9 (2 new files, kept; 2 ta9 dups verified, not batched) and ta4/ta5 (capture/benchmark tools noted).
 
 ## T1 16.12 21:33Z — taking the 2 new unaudited files: test/search/advanced_search_multiword_alternative_test.dart, test/search/search_dialog_reset_filter_test.dart (other 4 unlisted search files are on the open-PR list)
+test/search/advanced_search_multiword_alternative_test.dart | kept | T1 16.12: single issue #6351 test, full flow (multi-word alt rejected by button + Enter, message shown, text kept, store untouched; editing clears message; single word added). No sibling covers the rejection. 1/0 (engine ready).
+test/search/search_dialog_reset_filter_test.dart | kept | T1 16.12: 4 tests (issue #7145) — hidden at defaults, facet filter shown+cleared+query kept, search options shown+restored, in-book scope hidden and library facets untouched. Each a distinct condition of the visibility/reset logic in search_dialog.dart; settings_screen_test 'איפוס חיפוש בעת מעבר טאב' is a different feature. 4/0.
+NOTE T1 16.12 21:45Z: ta6 — no unaudited file left on upstream/dev 882cb33b1 (remaining 4 unlisted files are on the open-PR list).
