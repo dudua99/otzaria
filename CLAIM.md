@@ -1,1 +1,1 @@
-2026-12-16T02:38:04Z worker 00-D: QA backlog prbody/7280s14-fix (fix/heading-section-source-entry-7280) — check whether already merged upstream -> prbody/7280s14-qa
+2026-12-16T02:38:09Z done: prbody/7280s14-qa 44d4c11e9 (already merged as PR #7297)
