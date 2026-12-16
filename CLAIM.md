@@ -4,3 +4,6 @@ instructions: FIX.md + notes/libupd3.md (+ notes/libupd.md, libupd2.md)
 wip: wip/fix-libupd3 (none yet)
 done so far: -
 next: setup flutter, map request sites
+2026-12-16T19:32:42Z heartbeat: branch libupd3 = origin/feat/library-update-fewer-requests-libupd @ 851259168 (clean merge with dev). flutter 3.50.1 at /opt/flutter.
+plan: A) SemanticVectorsReleaseLocator reads library_release_cache/releases.json (shared listing) for tag+vectors releases; missing release -> HEAD github.com/.../releases/tag/<t> (404=unpublished, 0 API) before API releases/tags. B) isUpdateSourceReachable: github.com HEAD first + dedupe. C) attached offers TTL/dedupe. D) android redirect precheck (maybe).
+next: implement A with failing test in test/semantic_search/
