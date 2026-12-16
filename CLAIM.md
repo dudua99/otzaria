@@ -175,3 +175,6 @@ test/find_ref/find_ref_book_aliases_test.dart | kept | T2 16.12 (full read; '"ר
 test/find_ref/find_ref_preference_store_test.dart | kept | T2 16.12 (full read)
 test/find_ref/find_ref_db_isolate_shared_queries_test.dart | kept | T2 16.12 (full read)
 ## T2 (16.12 ~08:00Z) next takes: test/find_ref/global_alt_toc_prune, find_ref_personal_books. Others: skip these.
+test/find_ref/global_alt_toc_prune_test.dart | kept | T2 16.12 (full read; oracle-based)
+test/find_ref/find_ref_personal_books_test.dart | kept | T2 16.12 (full read)
+## T2 (16.12 ~08:00Z) next takes: test/find_ref/find_ref_personal_ranking_test.dart. Others: skip it.
