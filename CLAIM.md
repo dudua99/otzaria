@@ -13,3 +13,4 @@ next: related suites (38 files importing search menu/dialog) branch vs base ../b
 2026-12-16T23:05:25Z heartbeat: wip/fix-7633c d95e10213
 running: related suites (bash ~/suites.sh: 37 files, branch then base ../base) + real shots BEFORE (bash ~/shots/run_phase.sh before, worktree ~/shots_wt @ upstream/dev 49c9d9cd8; test file = local only, will be in REPORT)
 next: AFTER = cherry-pick 79bd514ed fa467a053 1909f7c76 638d5b509 d95e10213 onto 49c9d9cd8, run phase after; then merge-tree vs open PRs #7534 #6969, BODY/VERDICT
+heartbeat: 2026-12-16T23:20:28Z (loop)
