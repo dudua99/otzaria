@@ -1,1 +1,1 @@
-2026-12-16T07:02:14Z worker 00-A: real-app shots for 7384s15 (issue #7384) -> prbody/7384sh-shots
+2026-12-16T07:20:06Z done: prbody/7384sh-shots 38bc21f77d3f84ca9c6f35c3c607b8a85751135b (qa-shots/7384-real a014f3312)
