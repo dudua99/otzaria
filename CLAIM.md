@@ -368,4 +368,11 @@ test/text_book/view/selection/keep_selection_on_window_blur_panes_test.dart | ke
 test/text_book/view/selection/selection_upward_across_anchor_test.dart | kept | T2 16.12 full read
 test/text_book/view/selection/selected_text_drag_preserves_selection_test.dart | kept | T2 16.12 full read
 test/text_book/view/selection/selection_after_jump_test.dart | batch ta1-7 (T2 full read: REMOVE-DUP x1 :301 vs :266 (#1585), 1bb936437; branch test/audit-text-book-selection-ta1-7, prbody/ta1-7-fix READY)
-T2 16.12 NEXT (still kept(scan) in selection/): selected_text_drag_protection, enhanced_gesture_detector, selected_text_print, reader_selection_copy_registration, selected_text_print_reader, section_marks_selection; then combined_view/ (24), page_shape/ (36), view/ root (101).
+T2 16.12 NEXT: combined_view/ (24), page_shape/ (36), view/ root (101) still kept(scan).
+test/text_book/view/selection/enhanced_gesture_detector_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selected_text_print_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/reader_selection_copy_registration_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selected_text_drag_protection_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/section_marks_selection_test.dart | kept | T2 16.12 full read
+test/text_book/view/selection/selected_text_print_reader_test.dart | kept | T2 16.12 full read (candidate, not proven: 'no selection keeps the existing whole-book print route' may be implied by 'clearing a selection restores whole-book printing' — needs a removal mutation)
+T2 16.12: test/text_book/view/selection/ — all 21 kept(scan) files now fully read.
