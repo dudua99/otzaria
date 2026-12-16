@@ -207,3 +207,4 @@ test/find_ref/find_ref_commentators_test.dart | kept | T3 16.12 (full read; :152
 test/find_ref/reference_books_cache_persistent_outline_test.dart | kept | T3 16.12 (full read; migration/file_cache_dao_busy_test covers only SQLITE_BUSY timing)
 test/find_ref/find_ref_attached_library_test.dart | kept | T3 16.12 (full read)
 test/find_ref/find_ref_acronym_match_test.dart | kept | T3 16.12 (full read; issue-tagged groups #1310 #3933 #4933 #5077 #2431 #5599 all distinct)
+test/find_ref/find_ref_open_result_test.dart | batch ta13-18 (T3 16.12 full read; REMOVE-DUP :628 vs :697, 19d0b4d24; branch test/audit-find-ref-open-result-ta13-18, prbody/ta13-18-fix READY; merge-tree clean vs open ta13-4)
