@@ -296,3 +296,11 @@ test/tzurat_hadaf/r031_artifact_compatibility_test.dart | kept | T2 16.12 (full 
 ta7 area: every test file now has a ledger line. Noted candidates above remain unverified; talmud_daf_bloc_test:81 resolved KEEP (broken-db half covered by next test :90).
 
 ## T3 (16.12 11:32Z) re-reads in full the ta7 files marked partial/names-only: book_common/selection/{selection_hit_test,commentary_selection,structural_selection}_test, book_common/utils/commentary_type_filter_test, book_common/view/book_sort_order_controls_test, history/history_place_routing_test, pdf_book/pdf_user_regex_pattern_test, pdf_book/pdf_zoom_bar_theme_test. Others: skip these.
+test/book_common/selection/selection_hit_test_test.dart | kept | T3 16.12 (full read; only file testing these hit-test functions)
+test/book_common/selection/commentary_selection_test.dart | kept | T3 16.12 (full read)
+test/book_common/selection/structural_selection_test.dart | kept | T3 16.12 (full read)
+test/book_common/utils/commentary_type_filter_test.dart | kept | T3 16.12 (full read of the rest)
+test/book_common/view/book_sort_order_controls_test.dart | kept | T3 16.12 (full read; responsive/theme scenes)
+test/history/history_place_routing_test.dart | kept | T3 16.12 (full read of the rest)
+test/pdf_book/pdf_user_regex_pattern_test.dart | kept | T3 16.12 (full read)
+test/pdf_book/pdf_zoom_bar_theme_test.dart | kept | T3 16.12 (full read; note: test 1 'seed→different color' is implied by test 2 '== AppSurfaces.card in both brightness', both tagged #1472 — merge possible, not done)
