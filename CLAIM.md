@@ -198,3 +198,5 @@ test/semantic_search/semantic_results_screen_test.dart | kept | T2 16.12 (full r
 test/find_ref/find_ref_dialog_view_test.dart | kept | T2 16.12 (full read; retry is covered by three tests with different conditions — left as-is)
 ## T2 run end (16.12 ~08:15Z): ta13 = every file in find_ref/, semantic_search/, search_feedback/, indexing/ now has a ledger line (or is on the open-PR skip list). Batches this run: ta13-15, ta13-16, ta13-17 (all READY). Open note for the coordinator: find_ref_exact_alias_priority_test 5-book variant (see above).
 test/find_ref/plugin_find_ref_dispatch_test.dart | kept | T2 16.12 (full read). Remaining unlisted ta13 files are all on the open-PR skip list (find_ref_personal_books_refresh, find_ref_visibility, indexing/bloc/indexing_bloc).
+
+## T3 (16.12 11:05Z) re-audits the PARTIAL files in full: semantic_covered_books, semantic_model_catalog, semantic_search_dialog, find_ref_open_result, find_ref_acronym_match, find_ref_book_name_match, find_ref_commentators, reference_books_cache_persistent_outline, find_ref_attached_library, find_ref_repository. Others: skip these.
