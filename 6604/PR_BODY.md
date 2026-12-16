@@ -68,6 +68,19 @@ GenerateHavroutaLinks מקשר לגמרא רק פסקאות של חברותא ש
 - `:otzariasqlite:jvmTest` על `otzaria` הנוכחי (1ccca151) עם הפאץ': 286/0, כולל HavroutaSandwichRunsTest 6/6, HavroutaCuratedContinuationsTest 4/4 ו-HavroutaWordCoverageTest 7/7. בקומיט הבדיקה לבד HavroutaSandwichRunsTest לא מתקמפל (הפונקציה נוספת בקומיט התיקון).
 - הערה: אחרי השחרור נוסף ב-`otzaria` מעבר יישור לפי כיסוי מילים (3829eab9, 961f073c, 1021eae0). מעבר הכריך רץ אחריו, ולכן על הקוד הנוכחי המספרים יכולים להיות מעט שונים מהבנייה שנמדדה כאן (קוד השחרור beabce5f).
 
-<!-- BUILD -->
+## בנייה מלאה ו-delta
+בניתי את כל הספרייה פעמיים מהקלטים המדויקים של השחרור v43-20261212161059 (לפי build_provenance.json; כל ה-sha256 נבדקו): v1 מקוד השחרור beabce5f, ו-v2 מאותו קוד עם התיקונים של #6805, #6604, #7556 ו-acronymizer.db עם #7240. ‏v2 הוזרע ב-buildstate הסופי של v1, כמו בצינור השחרור. ‏v1 זהה ל-v43 שפורסם: 8,394 ספרים ו-8,052,626 שורות.
+אחר כך `compressLineContent` על שתיהן ו-`producePatchAndVerify` מ-v1 ל-v2: **"Patch apply verified: target hash matches new"**. בנוסף השוויתי בין שתי הבניות את כל הטבלאות ב-SQL (לפי מפתח, כל העמודות), וכל שורה שהשתנתה שויכה לאחד מארבעת התיקונים. אף מזהה שורה לא זז.
+
+שורות של התיקון הזה:
+| טבלה | שורות |
+|---|---|
+| link_range | +15,566 |
+| link_coverage | +22,507 |
+| link | 0 (אין קישור חדש ואין קישור שהשתנה) |
+
+כל השורות על 38 זוגות הגמרא → חברותא, והמספרים לכל ספר זהים לטבלה שלמעלה.
+
+הפירוט: DELTA.md.
 
 Refs Otzaria/otzaria#6604

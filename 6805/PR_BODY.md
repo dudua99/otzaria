@@ -11,6 +11,18 @@ TITLE: בית יוסף: הסרת ה-'%' התועה לפני אותיות הסי�
 - `SefariaStrayPercentMarkersTest` (5) ו-`SefariaVersionsImportTest.beitYosefEditionDropsTheStrayPercentLikeTheBase`. בקומיט הבדיקה לבד הבדיקה החדשה נכשלת (`expected [א] but was [%א]`), ועם התיקון כולן עוברות.
 - `:sefariasqlite:jvmTest` על `otzaria` הנוכחי (1ccca151) עם הפאץ': 1273/0.
 
-<!-- BUILD -->
+## בנייה מלאה ו-delta
+בניתי את כל הספרייה פעמיים מהקלטים המדויקים של השחרור v43-20261212161059 (לפי build_provenance.json; כל ה-sha256 נבדקו): v1 מקוד השחרור beabce5f, ו-v2 מאותו קוד עם התיקונים של #6805, #6604, #7556 ו-acronymizer.db עם #7240. ‏v2 הוזרע ב-buildstate הסופי של v1, כמו בצינור השחרור. ‏v1 זהה ל-v43 שפורסם: 8,394 ספרים ו-8,052,626 שורות.
+אחר כך `compressLineContent` על שתיהן ו-`producePatchAndVerify` מ-v1 ל-v2: **"Patch apply verified: target hash matches new"**. בנוסף השוויתי בין שתי הבניות את כל הטבלאות ב-SQL (לפי מפתח, כל העמודות), וכל שורה שהשתנתה שויכה לאחד מארבעת התיקונים. אף מזהה שורה לא זז.
+
+שורות של התיקון הזה (ספר 3900 בית יוסף בלבד):
+| טבלה | שורות | מה |
+|---|---|---|
+| line | 119 | charCount בלבד |
+| line_content | 119 | רק ה-'%' שאחרי '[' או '(' ולפני אות יורד (261 בסך הכול); 119/119 תואמות בדיוק |
+| version_line | 119 | charCount בלבד; התוכן נשאר NULL, כלומר שורת המהדורה זהה שוב לבסיס |
+| book | 1 | contentHash |
+
+הפירוט: DELTA.md.
 
 Refs Otzaria/otzaria#6805

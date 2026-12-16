@@ -16,6 +16,16 @@ TITLE: כינויים: "קריאת שמע" נכתב גם קר"ש — כלל phra
 - `scripts/validate-db.sh` מול הגרסה 20261208 ולבד: passed. ‏export-canonical round-trip זהה בבית.
 - `scripts/diff-db.sh` מול 20261208: ‏+2 כינויים, +2 קישורים, +1 כלל.
 
-<!-- BUILD -->
+## בנייה מלאה ו-delta
+בניתי את כל הספרייה פעמיים מהקלטים המדויקים של השחרור v43-20261212161059 (לפי build_provenance.json; כל ה-sha256 נבדקו): v1 מקוד השחרור beabce5f, ו-v2 מאותו קוד עם התיקונים של #6805, #6604, #7556 ו-acronymizer.db עם #7240. ‏v2 הוזרע ב-buildstate הסופי של v1, כמו בצינור השחרור. ‏v1 זהה ל-v43 שפורסם: 8,394 ספרים ו-8,052,626 שורות.
+אחר כך `compressLineContent` על שתיהן ו-`producePatchAndVerify` מ-v1 ל-v2: **"Patch apply verified: target hash matches new"**. בנוסף השוויתי בין שתי הבניות את כל הטבלאות ב-SQL (לפי מפתח, כל העמודות), וכל שורה שהשתנתה שויכה לאחד מארבעת התיקונים. אף מזהה שורה לא זז.
+
+בבנייה המלאה של seforim.db עם acronymizer.db הזה, השינוי היחיד שלו:
+| טבלה | שורות |
+|---|---|
+| book_acronym | +2 (ספר 301 "משנה תורה, הלכות קריאת שמע": קר"ש, רמב"ם קר"ש) |
+| book_alias_rule | +1 (phrase: קריאת שמע → קרש); בפאץ' הטבלה נשלחת שלמה ב-3 migrations, כמו תמיד בטבלה הזאת |
+
+הפירוט: DELTA.md.
 
 Refs Otzaria/otzaria#7240
