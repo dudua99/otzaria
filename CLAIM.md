@@ -1,1 +1,1 @@
-claimed 2026-12-16T00:23:10Z UTC by worker 00-B: fix 7494s16 (PDF sidebar hidden at top in full screen)
+done: prbody/7494s16-fix 3b907ddc3 (NOT READY, NEEDS REPORT) 2026-12-16T00:24:43Z
