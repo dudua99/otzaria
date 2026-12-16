@@ -12,3 +12,6 @@ done so far: 5b4e33dbc fixes missing comma in backup_service (851259168 did not 
 env: apt libgtk-3-dev needed for flutter test (super_native_extensions rust build); unset RUST_BACKTRACE.
 next: C) attached-library offers manifest requests (lib/attached_libraries), D) android redirect precheck, then suites + BODY.
 heartbeat: 2026-12-16T19:59:23Z (loop)
+2026-12-16T20:03:41Z heartbeat: wip: wip/fix-libupd3 d6cec268c (12 commits over dev). C) attached libs: no change (github.com download URLs, cadence-gated, offer cached in session; 7618z overlap). D) android redirect precheck done (test+fix, 40/40).
+suite branch: 5736/76 skip/12 fail (env). analyze clean, format clean, ui_lint 638/0 new = base. conflicts: 0 new vs 86 open PRs.
+next: base suite (/tmp/run_suite.sh /home/user/base log), fail-on-base for new tests, BODY.md + VERDICT, push to feat/library-update-fewer-requests-libupd, prbody/libupd3-fix.
