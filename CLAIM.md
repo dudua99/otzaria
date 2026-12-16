@@ -1,1 +1,1 @@
-2026-12-16T03:36:41Z worker 00-C: STALE takeover (>5h, no result). QA of prbody/7384s15-fix (fix/page-shape-link-target-report-7384) per QA.md -> prbody/7384s15-qa
+2026-12-16T04:09:36Z worker 00-C: done: prbody/7384s15-qa 2cb51084205470cb0dd9257197f5ede62dc5530a (branch head 02eea9274 unchanged)
