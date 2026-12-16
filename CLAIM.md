@@ -323,3 +323,21 @@ test/printing/shaped_text/shaped_text_layout_test.dart | batch ta7-19 (T2: FIX-W
 T2 KEEP: shaper_font_scope:89 vs :195 (Dart-side dispose/shape-throws vs native refcount with an anchor — each unique).
 T2 KEEP (rest of the noted list): printing_screen_print_progress:433 (`routeResult ?? false, isFalse` still fails on a `true` result — the only outcome the name forbids); commentary_print_builder:124/154 (two different protection inputs and expected quotas; shared Link list is ~15 lines — refactor not worth a PR); pdf_page_keys:1145 vs #5790 loop :1048 (loop runs mixedWidths + widthZoom*2, :1145 uniform widths + currentZoom*2 — different input; removal unproven, kept); pdf_search_field_narrow_width:122 (no realistic mutation, as noted before).
 T2 16.12: the "noted, NOT changed" candidate list of ta7 is now fully resolved (ta7-18, ta7-19 + KEEPs above).
+
+## RUN T2 (16.12 15:47Z–15:50Z)
+test/book_aliases/support/alias_rules_fixture.dart | kept (helper, used by 3 test files)
+test/pdf_book/support/pdf_reader_font_reload_scenario.dart | kept (helper, used by 2)
+test/pdf_book/support/pdf_reader_position_fixture.dart | kept (helper, used by 2)
+test/tzurat_hadaf/integrated_page_test_support.dart | kept (helper, used by 6)
+test/tzurat_hadaf/talmud_daf_test_support.dart | kept (helper, used by 14)
+ta7: all files (tests + helpers) now in the ledger; no open candidates.
+Skip-list check (T2 16.12 15:50Z): of the 212 test files in notes/testaudit-openprs.txt, 50 _test files are touched by NO currently open upstream PR (all 100 open PRs fetched via refs/pull/N/head, diff vs merge-base; 33 of the 58 listed PRs are closed). They stay skipped until the coordinator updates notes/testaudit-openprs.txt. ta7 ones:
+  freed (still skipped): test/book_common/commentators_menu_stays_open_test.dart
+  freed (still skipped): test/history/bloc/history_bloc_test.dart
+  freed (still skipped): test/history/view/history_screen_test.dart
+  freed (still skipped): test/pdf_book/pdf_book_screen_test.dart
+  freed (still skipped): test/pdf_book/pdf_commentator_selection_persistence_test.dart
+  freed (still skipped): test/pdf_book/pdf_context_menu_pin_test.dart
+  freed (still skipped): test/pdf_book/pdf_hand_mode_grabbing_cursor_test.dart
+  freed (still skipped): test/pdf_book/pdf_toggle_commentators_pane_test.dart
+  freed (still skipped): test/tzurat_hadaf/fixed_page_diagram_test.dart
