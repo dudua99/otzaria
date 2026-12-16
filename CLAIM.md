@@ -16,3 +16,6 @@ wip: wip/7370ci 28e667063
 - fix: test echoes RefreshLibrary.requestIds; pushed 28e667063 to fix/library-f5-refresh-7370 (normal push)
 running: flutter test -j 1 test/library/ on local merge with upstream/dev and on base (../base worktree)
 next: record counts, write prbody/7370ci-fix
+heartbeat: 2026-12-16T13:41:19Z
+- first suite pass: merged and base both fail only personal_books_import_service_test 'ללא הרשאת כתיבה' (root env); rerunning for exact counts (logs /tmp/*_full.log, local)
+next: counts -> prbody/7370ci-fix READY 28e667063
