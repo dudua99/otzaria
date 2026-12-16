@@ -19,25 +19,25 @@ done so far:
 running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
 next: per-table patch.db counts; app probes on v2; jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 
-## auto heartbeat 2026-12-16T23:25:03Z
+## auto heartbeat 2026-12-16T23:45:08Z
 pipeline step: v2-full
 ```
-Info: (DatabaseGenerator) books 233/2967 (7.8%) · lines 594.5K · toc 87.7K · elapsed 17:43 · eta ~3:27:55
-Info: (DatabaseGenerator) books 276/2967 (9.3%) · lines 620.3K · toc 102.0K · elapsed 18:44 · eta ~3:02:37
-Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 2000/10566 lines (18%)
-Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 4000/10566 lines (37%)
-Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 6000/10566 lines (56%)
-Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 8000/10566 lines (75%)
-Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 10000/10566 lines (94%)
-Info: (DatabaseGenerator) books 305/2967 (10.2%) · lines 646.0K · toc 115.7K · elapsed 19:44 · eta ~2:52:16
-Info: (DatabaseGenerator) Book 7255 'רדב״ז': 1000/6797 lines (14%)
-Info: (DatabaseGenerator) Book 7255 'רדב״ז': 2000/6797 lines (29%)
-Info: (DatabaseGenerator) Book 7255 'רדב״ז': 3000/6797 lines (44%)
-Info: (DatabaseGenerator) Book 7255 'רדב״ז': 4000/6797 lines (58%)
-Info: (DatabaseGenerator) Book 7255 'רדב״ז': 5000/6797 lines (73%)
-Info: (DatabaseGenerator) Book 7255 'רדב״ז': 6000/6797 lines (88%)
-Info: (DatabaseGenerator) books 368/2967 (12.4%) · lines 675.7K · toc 131.4K · elapsed 20:55 · eta ~2:27:42
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 28000/135957 lines (20%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 42000/135957 lines (30%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 56000/135957 lines (41%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 70000/135957 lines (51%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 84000/135957 lines (61%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 98000/135957 lines (72%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 112000/135957 lines (82%)
+Info: (DatabaseGenerator) Book 6049 'אספקלריה אותיות א - מ': 126000/135957 lines (92%)
+Info: (DatabaseGenerator) books 850/2967 (28.6%) · lines 1.2M · toc 250.4K · elapsed 39:15 · eta ~1:37:46
+Info: (DatabaseGenerator) Book 6050 'אספקלריה אותיות נ - ת': 10000/90850 lines (11%)
+Info: (DatabaseGenerator) Book 6050 'אספקלריה אותיות נ - ת': 20000/90850 lines (22%)
+Info: (DatabaseGenerator) Book 6050 'אספקלריה אותיות נ - ת': 30000/90850 lines (33%)
+Info: (DatabaseGenerator) Book 6050 'אספקלריה אותיות נ - ת': 40000/90850 lines (44%)
+Info: (DatabaseGenerator) Book 6050 'אספקלריה אותיות נ - ת': 50000/90850 lines (55%)
+Info: (DatabaseGenerator) Book 6050 'אספקלריה אותיות נ - ת': 60000/90850 lines (66%)
                total        used        free      shared  buff/cache   available
-Mem:              15           7           1           0           6           8
-/dev/vda        252G   50G   20G  72% /
+Mem:              15           7           2           0           6           8
+/dev/vda        252G   46G   24G  66% /
 ```
