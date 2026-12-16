@@ -1,4 +1,4 @@
-From 3f4e35923f7e06c4109198c1c07663c5653c0467 Mon Sep 17 00:00:00 2001
+From 367fd1c077d42bc1144dcc80ed9c373198dd37b9 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
 Date: Wed, 16 Dec 2026 07:28:35 +0000
 Subject: [PATCH 2/2] =?UTF-8?q?=D7=9B=D7=99=D7=A0=D7=95=D7=99=D7=99=D7=9D:?=
@@ -24,15 +24,15 @@ Signed-off-by: dudua99 <99@9900.co.il>
  1 file changed, 5 insertions(+)
 
 diff --git a/data/acronymizer.sql b/data/acronymizer.sql
-index 701d9d1..fa18ebb 100644
+index 701d9d1..d193c93 100644
 --- a/data/acronymizer.sql
 +++ b/data/acronymizer.sql
 @@ -45148,6 +45148,8 @@ INSERT INTO Acronyms(id,acronym) VALUES(61637,'ר"ח שבת');
  INSERT INTO Acronyms(id,acronym) VALUES(61638,'ר"ח ע"ז');
  INSERT INTO Acronyms(id,acronym) VALUES(61639,'ר"ח עבודה זרה');
  INSERT INTO Acronyms(id,acronym) VALUES(61640,'ר"ח תענית');
-+INSERT INTO Acronyms(id,acronym) VALUES(61641,'קר"ש');
-+INSERT INTO Acronyms(id,acronym) VALUES(61642,'רמב"ם קר"ש');
++INSERT INTO Acronyms(id,acronym) VALUES(61690,'קר"ש');
++INSERT INTO Acronyms(id,acronym) VALUES(61691,'רמב"ם קר"ש');
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(2,1,2);
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(5,2,5);
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(8,2,8);
@@ -40,8 +40,8 @@ index 701d9d1..fa18ebb 100644
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64919,5527,61638);
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64920,5527,61639);
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64921,5528,61640);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64922,1272,61641);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64923,1272,61642);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64971,1272,61690);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64972,1272,61691);
  INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(1,'collective','רמבם על משנה','פירוש המשניות');
  INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(2,'collective','רמבם על משנה','פרוש המשניות');
  INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(3,'collective','רמבם על משנה','פיהמ');

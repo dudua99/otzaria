@@ -23,3 +23,13 @@ Resume of prbody/lib16-seforim (died 08:38Z on a usage limit; no build output su
 - 13:06–13:22Z: on the current `otzaria` head 1ccca151 (`tests/current_head_tests.log`): head alone 1547/0; r6805 `:sefariasqlite:jvmTest` 1273/0; r6604 `:otzariasqlite:jvmTest` 286/0
   (Sandwich 6/6, Curated 4/4, head's HavroutaWordCoverageTest 7/7); r7556 `:sefariasqlite:jvmTest` 1269/0.
 - 13:30Z: v1 in `appendOtzariaLines` (Sefaria phase done).
+
+## RESUME 2 (run started 2026-12-16 15:25Z, claim/lib-lib16b) — also covers option ב (former lib7556b) as build v3
+- 15:27Z: inputs re-downloaded with `build/dl.sh`, every sha256 = provenance (same as above). Release still v43-20261212161059; `otzaria` head still 1ccca151.
+- 15:29Z: trees rebuilt: v1 = beabce5f + workarounds; v2 = beabce5f + `git am` p6805 (3) + p6604 (2) + p7556a (2) — all clean; v3 = beabce5f + `git am` fix-7556-general.patch (2) — clean.
+- 15:29Z: **7240 id collision found and fixed**: SeforimAcronymizer PR #140 (dudua99 fix/talmud-bavli-tractate-aliases-7561) uses Acronyms 61641–61689 and BookAcronyms 64922–64970.
+  The previous 7240 patch used 61641/61642 and 64922/64923 (collision). Renumbered ABOVE #140: Acronyms **61690, 61691**, BookAcronyms **64971, 64972** (AliasRules 84 unchanged; #140 adds no AliasRules).
+  Re-checked: export-canonical round-trip byte-identical, alias_rules --check ok, ownership 53/0, validate-db.sh vs release + standalone passed, diff-db +2 acronyms +2 links +1 rule.
+  New acronymizer.db sha256 2b51ddfa…ab4d (used in v2). Trial merge with #140: only a textual (adjacent-line) conflict at the end of the Acronyms/BookAcronyms blocks; the union builds
+  (37,835 acronyms / 43,691 links, no PK collision). Whichever PR merges second needs a trivial rebase (keep both blocks, ids sorted). → `7240/*.patch` replaced.
+- 15:30Z: **v1 full build started** (`build/pipeline-v123.sh`: v1 full → seed v2 and v3 with v1's FINAL buildstate → v2 and v3 full builds, v3 starting 10 min after v2).
