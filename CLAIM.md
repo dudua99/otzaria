@@ -19,3 +19,4 @@ next: record counts, write prbody/7370ci-fix
 heartbeat: 2026-12-16T13:41:19Z
 - first suite pass: merged and base both fail only personal_books_import_service_test 'ללא הרשאת כתיבה' (root env); rerunning for exact counts (logs /tmp/*_full.log, local)
 next: counts -> prbody/7370ci-fix READY 28e667063
+done: prbody/7370ci-fix 651e3d26eeb2b0806e389a1af8e31978e497bb64 (fix branch head 28e667063)
