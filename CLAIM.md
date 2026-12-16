@@ -19,25 +19,25 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T19:08:31Z
-pipeline step: v1-rest
+## auto heartbeat 2026-12-16T19:28:37Z
+pipeline step: v2-rest
 ```
-Info: (DatabaseGenerator) Inserted 11 link ranges (1865 coverage rows) for תיבת גמא
-Info: (DatabaseGenerator) Inserted 32 link ranges (88 coverage rows) for באר מרים
-Info: (DatabaseGenerator) Inserted 3 link ranges (6 coverage rows) for הר המור
-Info: (DatabaseGenerator) Inserted 4 link ranges (14 coverage rows) for בני דוד
-Info: (DatabaseGenerator) Inserted 5 link ranges (28 coverage rows) for פני המלך
-Info: (DatabaseGenerator) Inserted 1 link ranges (2 coverage rows) for באר המלך
-Info: (DatabaseGenerator) Inserted 2 link ranges (5 coverage rows) for אוצר ההלכה על שולחן ערוך אורח חיים חלק ה
-Info: (DatabaseGenerator) Inserted 1 link ranges (3 coverage rows) for גושפנקא דמלכא
-Info: (DatabaseGenerator) Inserted 167 link ranges (167 coverage rows) for אסתר
-Info: (DatabaseGenerator) Inserted 1 link ranges (18 coverage rows) for דרך המלך (בן רבי)
-Info: (DatabaseGenerator) Inserted 3 link ranges (8 coverage rows) for בית המלך (בוים)
-Info: (DatabaseGenerator) Inserted 4 link ranges (9 coverage rows) for לב מבין
-Info: (DatabaseGenerator) Inserted 2 link ranges (6 coverage rows) for דובר מישרים
-Info: (DatabaseGenerator) Inserted 1323 word-level anchors for ארצות החיים
-Info: (DatabaseGenerator) Inserted 82 link ranges (380 coverage rows) for ארצות החיים
+> Task :otzariasqlite:kmpPartiallyResolvedDependenciesChecker
+> Task :core:compileKotlinJvm FROM-CACHE
+> Task :otzariasqlite:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :otzariasqlite:jvmProcessResources
+> Task :otzariasqlite:processJvmMainResources SKIPPED
+> Task :packaging:kmpPartiallyResolvedDependenciesChecker
+> Task :packaging:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :packaging:jvmProcessResources NO-SOURCE
+> Task :packaging:processJvmMainResources SKIPPED
+> Task :core:jvmJar
+> Task :dao:compileKotlinJvm FROM-CACHE
+> Task :dao:compileJvmMainJava NO-SOURCE
+> Task :dao:jvmMainClasses UP-TO-DATE
                total        used        free      shared  buff/cache   available
-Mem:              15           7           1           0           6           7
-/dev/vda        252G   50G   20G  73% /
+Mem:              15           1           3           0          11          14
+/dev/vda        252G   42G   28G  61% /
 ```
