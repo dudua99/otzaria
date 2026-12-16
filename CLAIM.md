@@ -119,3 +119,5 @@ test/semantic_search/semantic_covered_books_test.dart | read 1-50, 187-251 only 
 
 BATCH ta13-14 DONE (test/audit-find-ref-ta13-14 head 9b4c96252, prbody/ta13-14-fix READY; test/find_ref 1244/0/6 base vs branch; coverage: 0 lost in 2 of 3 full runs, 5 timing-dependent PDF-outline lines in 1 run — see BODY): FIX-WEAK x3 find_ref_repository_test:4218, :4314, :4149 (every(...) on an EMPTY result list — vacuous). merge-tree with ta13-11: clean.
 PATTERN #4: `expect(list.every(...), isTrue)` / `where(...).isEmpty` with no non-empty guard — check the list is really non-empty (debug print) before trusting it.
+
+## T2 helping (16.12 07:50Z): T2 audits test/indexing/ (6 unaudited files: models/indexing_resource_policy, repository/attached_library_index, indexing_lifecycle, library_batch_indexing, load_text_book_source, utils/pdf_extraction_prefetcher, utils/pdf_indexing_document). Other T workers: skip test/indexing/.
