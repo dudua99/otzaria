@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7323f bug (16.12 TOP PRIORITY — #7323 REPRODUCED on Windows 30/30: after Ctrl+Tab from a plugin tab, a צורת הדף tab never takes focus (native focus stays on the hidden WebView host); text_book_screen page-shape branch only unfocuses; notes/7323f.md; result prbody/7323f-fix)
 libupd2 feature (16.12 TOP PRIORITY — continue libupd on the same branch: ALL components (companions, semantic search/index, Talmud Bavli, lexical catalog) to 0 api.github.com calls on a repeat check via the releases/latest redirect; notes/libupd2.md; result prbody/libupd2-fix)
 6988g qa (16.12 TOP PRIORITY — independent QA per QA.md of prbody/6988g-fix (VERDICT WINDOWS-LOCAL-RECHECK: Windows run is done by the coordinator on the PC; you check code, root cause claims in Chromium source, tests, permission model: no read without approval, decline still rejects); claim qa-6988g; result prbody/6988g-qa)
 7370ci bug (16.12 TOP PRIORITY — CI of open PR #7488 fails 6 variants of library_reload_availability_test; notes/7370ci.md; result prbody/7370ci-fix)
