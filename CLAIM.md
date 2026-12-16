@@ -315,3 +315,5 @@ test/tzurat_hadaf/daf_divine_names_real_lines_test.dart | kept | T1 16.12 re-aud
 test/tzurat_hadaf/daf_text_profile_order_test.dart | kept | T1 16.12 re-audit (all bodies read; full profile matrix vs regular reader oracle; entity/split-run edge cases distinct from daf_page_text_profile_test)
 test/tzurat_hadaf/fixed_page_source_entry_test.dart | kept | T1 16.12 re-audit (all 16 bodies read; locator via callback vs via DafHighlightController.landsOn are different layers; daf_reader_connections_test covers the UI path)
 NOTE T1 16.12: ta7 has no partial-only ledger lines left.
+
+## RUN T2 (16.12 13:30Z-) — working the "noted, NOT changed" candidates list (lines ~283-288) by mutation. Others: skip these candidates.
