@@ -1,2 +1,2 @@
-UTC 2026-12-16T07:32:42Z
-worker T3: fixing ta7-9 per prbody/ta7-9-qa (missing commit) — in progress
+UTC 2026-12-16T07:51:17Z
+worker T3: done: fixed per -qa; test/audit-pdf-book-ta7-9 9558bcf5a, prbody/ta7-9-fix 5da407d7d — needs a NEW QA
