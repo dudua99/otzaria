@@ -5,3 +5,5 @@ next: read thread, reproduce on upstream/dev
 2026-12-16T13:10:46Z heartbeat: wip/6818f 87e1e9be5 = failing test (8/8 fail on dev). Fix = merge chain in _flattenChildren (lib/search/view/search_navigation_tree.dart), patch applied locally, not yet in wip.
 done so far: Flutter 3.50.1 + apt build deps installed; new test test/search/search_navigation_tree_single_child_chain_test.dart
 next: adapt 18 existing tests in test/search (fixtures with single-child chains), commit fix, base-vs-branch counts, shots
+2026-12-16T13:32:39Z heartbeat: wip/6818f d15f61ef9 = test + fix + existing-test updates. test/search branch +1614~4-0 vs base +1606~4-0. design_system+semantic_search: branch +3228 -1 (semantic_models_test, checking base).
+next: analyze/format/ui_lint, merge-tree vs open PRs, real-app shots (notes/linuxshots/SHOTS.md), squash into fix/search-tree-merge-single-folder-chain-6818, prbody/6818f-fix
