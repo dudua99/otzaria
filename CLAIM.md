@@ -267,3 +267,4 @@ test/widgets/text/rtl_selection_shortcuts_test.dart | audited | batch ta3-2 (2 F
 test/widgets/navigation/nav_rail_tooltip_overlap_test.dart | kept | T3 16.12 (added 16.12 with #7519; full read, issue #7333 regression)
 
 ## T1 16.12 16:22Z — mutation-proving the line-52 candidates (responsive_action_bar_overflow_order, rtl_icon, app_top_bar_overflow, work_status_overlay, items_list_view, font_dropdown_display_only). Others: skip them.
+test/widgets/navigation/responsive_action_bar_overflow_order_test.dart | batch ta3-3 (T1 16.12: FIX-WEAK x4 :336 :367 :412 :545 — three ran the exact input of :251 with weaker asserts, :336 asserted display order of hidden; new inputs match the names; mutations: plugin/search swap, search after zoom, FIFO restore, partial group restore (.take(1) — caught by no old test). b9fea3350, prbody/ta3-3-fix READY; navigation 30/0/0 base=branch, coverage lost 0)
