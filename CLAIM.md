@@ -274,3 +274,9 @@ test/release/update_packages_workflow_test.dart | skipped(open PR)
 test/unit/settings/backup/backup_import_merge_test.dart | skipped(open PR #7242; candidate REMOVE-DUP stays unapplied)
 test/tools/tikkun_korim/engine/haazinu_lines_test.dart | kept | batch ta4-25 (REMOVE-NOOP on branch, mutation proven)
 All ta4 test files are now audited or skipped. (Note: libgtk-3-dev needed for tests: apt-get update && apt-get install -y libgtk-3-dev)
+
+## T2 16.12 19:25Z (all T2 areas done; helping): the 4 files under test/support/ that contain testWidgets( but had no ledger line
+test/support/issue6457_isolated_capture.dart | kept | T2 16.12 full read: manual before/after screenshot capture tool (needs ISSUE6457_CAPTURE_PHASE/_DIR env, skip without engine); not a *_test.dart file, so not run by the suite — out of scope for the audit, no change
+test/support/issue6516_notes_marker_capture.dart | kept | T2 16.12: manual capture tool (throws unless explicit phase + private output dir); not run by the suite — out of scope
+test/support/issue6519_capture.dart | kept | T2 16.12: manual capture tool (ISSUE6519_CAPTURE_DIR/_PHASE dart-defines, output under build/issue6519); not run by the suite — out of scope
+test/support/reader_title_capture.dart | kept (helper) | T2 16.12: capture tool for #6447 (ISSUE6447_CAPTURE_* env) and imported by test/text_book/view/text_book_title_overflow_test.dart — helper, never delete
