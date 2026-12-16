@@ -225,3 +225,5 @@ test/find_ref/find_ref_library_not_ready_test.dart | batch ta13-20 (REMOVE-DUP :
 test/find_ref/find_ref_line_level_test.dart | batch ta13-20 (FIX-WEAK :208 single-candidate input → 'טור שט ג' two books; 95b503a87; :311 AltToc skip proven real by mutation)
 BATCH ta13-20 DONE (test/audit-find-ref-new-files-ta13-20 head 95b503a87, prbody/ta13-20-fix READY; test/find_ref 1244/0/6 base vs 1240/0/6 branch; coverage lost 0).
 T3 16.12 ~13:55Z: every ta13 file now has a full-read ledger line (or is on the open-PR skip list).
+
+## T3 (16.12 14:15Z): two test files belong to NO area in notes/testaudit.md and appear in no ledger: test/external_catalog/external_catalog_repository_test.dart (2062 lines), test/dependencies/super_native_extensions_native_assets_test.dart (26 lines). T3 audits them here (batch key ta13-2x). Others: skip these.
