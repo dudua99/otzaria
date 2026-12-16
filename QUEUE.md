@@ -3,6 +3,7 @@
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 7131r bug (16.12 PRIORITY: #7131 in-book search highlights not updated — report facts now in notes/7131r.md (long lines 18,620 chars, partiallyLoaded, exact 2 words); result prbody/7131r-fix)
 6261r bug (16.12 PRIORITY: #6261 slow open — report facts in notes/6261r.md (בראשית in צורת הדף with 108 commentators, 24.5 s, official build); result prbody/6261r-fix)
+7317l bug (16.12 — library PREP for #7317: SA section headings in חוות דעת derived from links; notes/7317.md; result prbody/7317l-fix; no PR)
 7514sh bug (16.12 PRIORITY: real-app shots for READY 7514dd-qa (issue #7514), code unchanged; notes/7514sh.md; result prbody/7514sh-shots)
 7558c bug (16.12 PRIORITY: new in 0.9.99, calendar events panel selector not centred when it wraps; notes/7558c.md; result prbody/7558c-fix)
 7561f bug (16.12 PRIORITY: new in 0.9.99, find-ref "תלמוד בבלי מסכת כתובות" misses the Gemara; reproduce on dev + v43 in both Bavli open formats; notes/7561f.md; result prbody/7561f-fix)
