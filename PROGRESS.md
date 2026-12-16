@@ -8,3 +8,20 @@
 - Trees: v1 = SeforimLibrary beabce5f (source_commit) + local workarounds (`build/local_workarounds.diff`); SeforimMagicIndexer a5a0245b (submodule pin). JDK 25.0.1.
 - 07:24Z: **v1 Sefaria phase started** (allocator seeded with the release's own seed, v42 buildstate: 8603 books / 8,428,793 lines / 7,321,740 links).
 - 07:26Z: v2 tree: `git am` 6805v2 (3 commits) + 6604g (2 commits) on beabce5f — **both applied cleanly** (no 3-way needed).
+- 07:30Z: **7240** (Otzaria/SeforimAcronymizer master b81d29a = release tag 20261208): acronymizer.db is built offline from `data/acronymizer.sql` (`scripts/build-db.sh`); the head build has
+  exactly the same table contents as the released asset 1175de57 (Books/Acronyms/BookAcronyms/AliasRules row hashes and schema identical). Test commit first
+  (`alias_rules_cases.tsv` 2 vectors + `alias_ownership_cases.tsv` 3 cases) — fails on master (2 + 2 failures); fix commit: AliasRules 84 `phrase 'קריאת שמע' → 'קרש'`,
+  literal `קר"ש`, `רמב"ם קר"ש` for book 1272 `משנה תורה, הלכות קריאת שמע` (via export-canonical.sh, +5 SQL lines). `--check` ok, ownership 53/0, validate-db.sh vs release: passed.
+  Fixed acronymizer.db (sha256 cd0de822…b181) is used in v2.
+- 07:33Z: **7402** root cause: Sefaria's own CSV types 316 `Tur, Choshen Mishpat N:x` ↔ `Turei Zahav on Shulchan Arukh, Choshen Mishpat N:y` rows `commentary`
+  (the same siman tie it has for Tur↔SA, which 233389df already stores as RELATED). The Taz declares only SA CM (base_text_titles), so step (1) of
+  `resolveDirectionalConnectionTypesForMeta` does not fire, and step (2) (dependence asymmetry: Tur has none, Taz is a Commentary) makes the Tur its base → COMMENTARY.
+  Not a regression of a recent commit: step (2) is as old as the resolver (521838d6); the Sefaria rows are the trigger. In v43 the Taz YD (6) / EH (5) links of v41 are already OTHER (blank rows).
+  Measured on the v43 release DB before building: the broad rule "COMMENTARY only if source ∈ book_base_text" would touch **470 pairs / 72,762 links** (Mizrachi, Gur Aryeh, Siftei Chachamim, Maharam Schiff… — legitimate, density-chained);
+  "primary source, oriented only by dependence" still **324 pairs / 15,839 links** (incl. Sifra→Malbim kept on purpose by 744e1517). Chosen rule is Tur-only:
+  exactly **3 pairs / 323 links**: טור→טורי זהב חו"מ 316, טור→הגהות רעק"א חו"מ 4, טור→הגהות אמרי ברוך חו"מ 3. Every other oriented Tur link (בית יוסף 18,376, פרישה, ב"ח, דרכי משה, דרישה) is untouched.
+  Test commit (SefariaTurOnShulchanArukhCommentaryTest: 2/4 fail on head with (COMMENTARY, SOURCE)), fix commit; 4/4 pass, SefariaParallelCodeLinksTest + SefariaLinksImporterTest pass.
+- 07:34Z: v2 tree = beabce5f + 6805v2 (3) + 6604g (2) + 7402 (2), all `git am` clean; + fixed acronymizer.db.
+- Seeding note: fresh ids come from one counter per table, and 7402 adds 323 new link keys in the Sefaria phase. Seeding v2 with v1's *post-Sefaria* buildstate (stage C) would shift
+  every fresh link id allocated in the rest phase by 323 → noise in the delta. So the definitive v2 is seeded with **v1's final buildstate** (= what the release pipeline does) and runs after v1.
+- 07:36Z: unit tests started (fix tree t, then head tree h): `:sefariasqlite:jvmTest :otzariasqlite:jvmTest`.
