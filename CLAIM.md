@@ -2,3 +2,5 @@ claim qa-7633c
 2026-12-16T23:23:23Z worker 00-B: QA per QA.md of prbody/7633c-fix (fix/search-scope-save-row-align-7633 @ d95e10213) -> prbody/7633c-qa
 instructions: QA.md + queue line 7633c qa + notes/7633*.md
 next: setup env, read fix, run tests
+2026-12-16T23:35:04Z progress: env ready (Flutter 3.50.1, gtk deps). new test: branch 11/11; dev 1778ef3a7 +4 -7; fa467a053 +7 -4. upstream/dev now 03ad28b55, merge-tree clean.
+next: rerun test on 03ad28b55, related suites branch vs base, analyze/format/ui_lint, real-app measurement
