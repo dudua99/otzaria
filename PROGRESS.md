@@ -33,3 +33,8 @@ Resume of prbody/lib16-seforim (died 08:38Z on a usage limit; no build output su
   New acronymizer.db sha256 2b51ddfa…ab4d (used in v2). Trial merge with #140: only a textual (adjacent-line) conflict at the end of the Acronyms/BookAcronyms blocks; the union builds
   (37,835 acronyms / 43,691 links, no PK collision). Whichever PR merges second needs a trivial rebase (keep both blocks, ids sorted). → `7240/*.patch` replaced.
 - 15:30Z: **v1 full build started** (`build/pipeline-v123.sh`: v1 full → seed v2 and v3 with v1's FINAL buildstate → v2 and v3 full builds, v3 starting 10 min after v2).
+- 16:20Z: disk allowance is the bottleneck (~69 GB incl. a 16 GB swap file that cannot be removed here; each build peaks at ~20 GB with seforium.db + .candidate). Plan changed to serial: v1 → v2 → (compare v1/v2, compress, patch v1→v2, drop v2) → v3 → (compare v1/v3, patch v1→v3).
+- 19:08Z: **v1 done** (217 min, BUILD SUCCESSFUL). Sanity vs published v43 `library_stats.json`: books **8394 = 8394**, lines **8,052,626 = 8,052,626** (links 4,470,284 vs 7,109,195: GPU relink not run locally; same on every side).
+  5 Sefaria textimages (mishnat_eretz_yisrael_preface) fail with 403 here — same on every side. v1 final buildstate sha256 6a4850b1d0a866d0….
+  v1 dump of the 48 Seif+"פסקה" books: 51,085 lines, **37,216** start with a generated "(אות) " (= the v43 count in seif_paragraph_books_v43.tsv).
+- 19:08Z: **v2 full build started** (seeded with v1's final buildstate, acronymizer.db 2b51ddfa… with 7240).
