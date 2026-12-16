@@ -1,0 +1,28 @@
+phase=before paths portable=false root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he dark=false platform=TargetPlatform.linux
+before/startup navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+nav "חיפוש" hit-testable: 1
+nav tap did not open the dialog; using MainWindowScreenState.openSearchDialog
+search dialog open: scopeButtons=1
+tall window=1920x1080 scrollExtents=[0.0, 2080.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+tall firstCheckbox L1260.0 T466.0 R1288.0 B494.0 center=1274.0
+tall saveIcon L1242.0 T814.0 R1258.0 B830.0 center=1250.0
+tall saveText L1060.8 T804.0 R1234.0 B824.0 subtitle L1013.6 T824.0 R1234.0 B840.0
+tall "כל הספרים" text L1166.7 T470.0 R1234.0 B490.0
+MEASURE tall saveIconCenter-checkboxCenter=-24.0 saveTextRight-rowTextRight=0.0
+pre-shot menu_tall navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=1
+ready menu_tall window=1920x1080 view=1920x1080 dpr=1.0
+low window=1920x520 scrollExtents=[0.0, 960.0, 217.25641025641028, 584.0, 0.0, 0.0, 0.0, 0.0, 168.0, 0.0]
+low firstCheckbox L1248.0 T302.0 R1276.0 B330.0 center=1262.0
+low saveIcon L1242.0 T482.0 R1258.0 B498.0 center=1250.0
+low saveText L1060.8 T472.0 R1234.0 B492.0 subtitle L1013.6 T492.0 R1234.0 B508.0
+low "כל הספרים" text L1154.7 T306.0 R1222.0 B326.0
+MEASURE low saveIconCenter-checkboxCenter=-12.0 saveTextRight-rowTextRight=12.0
+pre-shot menu_low navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=1
+ready menu_low window=1920x520 view=1920x520 dpr=1.0
+finished
+23:11:50 watching /root/shots/shots_before
+23:13:09 captured menu_tall wid=8388611 size=1920x1080
+23:13:17 captured menu_low wid=8388611 size=1920x520
+23:13:19 finished
