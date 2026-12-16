@@ -264,3 +264,4 @@ test/widgets/text/selection_copy_shortcuts_test.dart | kept | run 2 (reviewed, n
 test/widgets/work_status_overlay_test.dart | kept | run 2 (reviewed, no proven finding)
 test/widgets/responsive_action_bar_test.dart | audited | batch ta3-2 (1 FIX-WEAK)
 test/widgets/text/rtl_selection_shortcuts_test.dart | audited | batch ta3-2 (2 FIX-WEAK)
+test/widgets/navigation/nav_rail_tooltip_overlap_test.dart | kept | T3 16.12 (added 16.12 with #7519; full read, issue #7333 regression)
