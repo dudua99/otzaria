@@ -350,9 +350,12 @@ void main() {
       final secondSettled = Completer<void>();
       bloc.add(StartIndexing(library, onSettled: secondSettled.complete));
       await secondProbeStarted.future.timeout(const Duration(seconds: 2));
-      newer.complete(189 * mb);
-      await pumpEventQueue();
+      // הבדיקה הישנה חוזרת ראשונה, בזמן שהריצה החדשה פעילה — אחרת הדגל
+      // "האזהרה כבר הוצגה" היה מסתיר אותה גם בלי זיהוי הריצה הישנה.
       older.complete(102 * mb);
+      await pumpEventQueue();
+      expect(warnings, isEmpty);
+      newer.complete(189 * mb);
       await pumpEventQueue();
 
       gate.complete();
