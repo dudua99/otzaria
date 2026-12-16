@@ -56,3 +56,7 @@ Call sites found by grep on the branch (verify, and find any others — packages
 - No behaviour regression: updates still found when a release exists (prove with tests per component).
 Result prbody/libupd3-fix (VERDICT first line READY / NOT READY). BODY.md = the full updated PR body (replaces the current one).
 The coordinator runs QA, updates the PR body, takes it out of draft and answers the owner's comment. Do not comment on GitHub.
+
+
+## 16.12 22:00 — avoid conflicts with PR #7414 (Y-PLONI, open)
+#7414 changes lib/attached_libraries/bloc/attached_libraries_bloc.dart, attached_libraries_state.dart, repository/attached_library_store.dart, repository/update/attached_library_update_service.dart, lib/settings/dialogs/library_setup_dialog.dart, lib/settings/engine/settings_repository.dart (new key keyPublishedOfficialLibraries; checkOfficialOffers only when the settings card opens). Do not touch the official-offer publish/visibility logic; in those files keep request-reduction edits minimal and local so both PRs merge cleanly. Mention #7414 in BODY.md.
