@@ -1,0 +1,1 @@
+Exception in thread "main" java.lang.IllegalStateException: Secondary UNIQUE collision detected in 'alt_toc_structure' on (bookId, key): a row exists in prev with a different PK than the row being upserted. This usually means prev and new were generated from different build_state.db lineages. Sample: new_id=1997, new_bookId=8633, new_key=Chapters, prev_id=1995
