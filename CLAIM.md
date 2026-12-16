@@ -183,3 +183,54 @@ Skip-list check (T2 16.12 15:50Z): of the 212 test files in notes/testaudit-open
   freed (still skipped): test/search/reader_highlight_retry_test.dart
   freed (still skipped): test/search/search_navigation_tree_sticky_header_test.dart
   freed (still skipped): test/search/search_scope_menu_hint_test.dart
+Full list of the 50 freed skip-list test files (area file), for the coordinator:
+  ta1 test/text_book/available_commentators_user_book_test.dart
+  ta1 test/text_book/utils/commentators_context_menu_test.dart
+  ta1 test/text_book/utils/section_source_links_test.dart
+  ta1 test/text_book/view/combined_view/combined_view_context_menu_test.dart
+  ta1 test/text_book/view/combined_view/commentator_menu_below_scroll_test.dart
+  ta1 test/text_book/view/combined_view/heading_section_scroll_keeps_selection_test.dart
+  ta1 test/text_book/view/heading_section_source_entry_test.dart
+  ta1 test/text_book/view/page_shape/page_shape_sidebar_tabs_test.dart
+  ta1 test/text_book/view/page_shape/simple_text_viewer_context_menu_test.dart
+  ta1 test/text_book/view/toc_navigator_search_expansion_test.dart
+  ta1 test/text_book/view/widgets/selection_gutter_painter_test.dart
+  ta10 test/user_content_import/user_content_importer_test.dart
+  ta10 test/user_content_import/user_import_library_lifecycle_test.dart
+  ta10 test/user_content_import/user_import_library_test.dart
+  ta10 test/user_content_import/user_links_loader_test.dart
+  ta12 test/plugins/services/plugin_network_optional_test.dart
+  ta14 test/personal_notes/personal_note_editor_link_launch_test.dart
+  ta14 test/personal_notes/personal_notes_backup_file_name_test.dart
+  ta14 test/personal_notes/widgets/personal_note_editor_lifecycle_test.dart
+  ta14 test/personal_notes/widgets/personal_note_link_dialog_line_tab_test.dart
+  ta2 test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart
+  ta3 test/widgets/context_overlay_panel_test.dart
+  ta3 test/widgets/misc/app_cursors_test.dart
+  ta3 test/widgets/smart_text/selection_grapheme_boundary_test.dart
+  ta4 test/unit/settings/backup/backup_import_merge_test.dart
+  ta4 test/unit/settings/backup/backup_merge_test.dart
+  ta5 test/utils/highlight_primed_cache_test.dart
+  ta6 test/search/reader_highlight_retry_test.dart
+  ta6 test/search/search_navigation_tree_sticky_header_test.dart
+  ta6 test/search/search_scope_menu_hint_test.dart
+  ta7 test/book_common/commentators_menu_stays_open_test.dart
+  ta7 test/history/bloc/history_bloc_test.dart
+  ta7 test/history/view/history_screen_test.dart
+  ta7 test/pdf_book/pdf_book_screen_test.dart
+  ta7 test/pdf_book/pdf_commentator_selection_persistence_test.dart
+  ta7 test/pdf_book/pdf_context_menu_pin_test.dart
+  ta7 test/pdf_book/pdf_hand_mode_grabbing_cursor_test.dart
+  ta7 test/pdf_book/pdf_toggle_commentators_pane_test.dart
+  ta7 test/tzurat_hadaf/fixed_page_diagram_test.dart
+  ta8 test/navigation/faded_tab_title_test.dart
+  ta8 test/navigation/reading_tabs_side_panel_test.dart
+  ta8 test/navigation/tab_tooltip_of_test.dart
+  ta8 test/settings/services/custom_folders/custom_folders_panel_test.dart
+  ta8 test/settings/text_column_width_screen_default_test.dart
+  ta8 test/workspaces/workspace_delete_cleanup_test.dart
+  ta8 test/workspaces/workspace_switcher_dialog_test.dart
+  ta9 test/data_providers/book_version_start_line_test.dart
+  ta9 test/library/view/book_versions_dialog_test.dart
+  ta9 test/library_update/startup_recovery_check_test.dart
+  ta9 test/models/book_version_test.dart
