@@ -1,1 +1,1 @@
-2026-12-16T02:40:05Z worker 00-D: QA backlog prbody/7033n-fix (feat/workspace-name-top-bar-7033) — check whether already merged upstream -> prbody/7033n-qa
+2026-12-16T02:40:11Z done: prbody/7033n-qa 6ef5d3a14 (already merged as PR #7041)
