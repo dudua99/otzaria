@@ -1,0 +1,198 @@
+From fa41fb318d345d0fb26d28784c58bb46f8d32faa Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 16 Dec 2026 07:33:06 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=94:=20=D7=A7?=
+ =?UTF-8?q?=D7=99=D7=A9=D7=95=D7=A8=20"commentary"=20=D7=9E=D7=94=D7=98?=
+ =?UTF-8?q?=D7=95=D7=A8=20=D7=9C=D7=98"=D7=96=20=D7=A2=D7=9C=20=D7=A9?=
+ =?UTF-8?q?=D7=95"=D7=A2=20=D7=97=D7=95"=D7=9E=20=D7=90=D7=99=D7=A0=D7=95?=
+ =?UTF-8?q?=20=D7=A7=D7=99=D7=A9=D7=95=D7=A8=20=D7=A4=D7=99=D7=A8=D7=95?=
+ =?UTF-8?q?=D7=A9=20(Otzaria/otzaria#7402)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+הט"ז מצהיר רק על שולחן ערוך, חושן משפט כבסיס, ובכל זאת ספריא קושרת אליו
+את סימני הטור בשורות commentary. היום הא-סימטריה של dependence הופכת את
+הטור לבסיס שלו, והט"ז מופיע ברשימת המפרשים של הטור.
+
+הבדיקה נכשלת על otzaria: (COMMENTARY, SOURCE) במקום (RELATED, RELATED).
+היא גם מוודאת שמפרשי הטור (בית יוסף בלי base_text_titles, מפרש שמצהיר על
+הטור או שורשר אליו בצפיפות) ומלבי"ם על ויקרא מול הספרא לא משתנים.
+---
+ ...SefariaTurOnShulchanArukhCommentaryTest.kt | 77 +++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTurOnShulchanArukhCommentaryTest.kt
+
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTurOnShulchanArukhCommentaryTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTurOnShulchanArukhCommentaryTest.kt
+new file mode 100644
+index 00000000..158f940f
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTurOnShulchanArukhCommentaryTest.kt
+@@ -0,0 +1,77 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import io.github.kdroidfilter.seforimlibrary.core.models.ConnectionType
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++/**
++ * Otzaria/otzaria#7402: Sefaria ties a Tur siman to the Turei Zahav on the same
++ * Shulchan Arukh siman with a `commentary` row. The Taz declares only the Shulchan
++ * Arukh as its base, so it is not a commentary on the Tur, and the Tur must not
++ * become its base through the dependence asymmetry.
++ */
++class SefariaTurOnShulchanArukhCommentaryTest {
++    private val turId = 380L
++    private val saChoshenMishpatId = 385L
++    private val tazId = 3842L
++
++    private val tur = BookMeta(isBaseBook = true, categoryLevel = 1, priorityRank = 20, enTitle = "Tur")
++    private val taz = BookMeta(
++        isBaseBook = false,
++        categoryLevel = 2,
++        priorityRank = null,
++        dependence = Dependence.COMMENTARY,
++        baseTextBookIds = setOf(saChoshenMishpatId),
++        sefariaDeclaredBaseTextBookIds = setOf(saChoshenMishpatId),
++        enTitle = "Turei Zahav on Shulchan Arukh, Choshen Mishpat",
++    )
++
++    private fun resolve(srcId: Long, src: BookMeta, tgtId: Long, tgt: BookMeta, type: ConnectionType = ConnectionType.COMMENTARY) =
++        resolveDirectionalConnectionTypesForMeta(type, srcId, tgtId, src, tgt)
++
++    @Test
++    fun turRowToTheTazIsRelatedNotCommentary() {
++        assertEquals(ConnectionType.RELATED to ConnectionType.RELATED, resolve(turId, tur, tazId, taz))
++        // Same row with the CSV citations the other way round.
++        assertEquals(ConnectionType.RELATED to ConnectionType.RELATED, resolve(tazId, taz, turId, tur))
++    }
++
++    @Test
++    fun anyCommentaryThatDeclaresOnlyAnotherBaseIsNotOnTheTur() {
++        // הגהות רבי עקיבא איגר / הגהות אמרי ברוך על שו"ע חו"מ: same shape as the Taz.
++        val akivaEiger = taz.copy(enTitle = "Rabbi Akiva Eiger on Shulchan Arukh, Choshen Mishpat")
++        assertEquals(ConnectionType.RELATED to ConnectionType.RELATED, resolve(turId, tur, 3852L, akivaEiger))
++    }
++
++    @Test
++    fun turCommentariesKeepTheTurAsTheirBase() {
++        // Beit Yosef declares no base_text_titles: the Tur stays its base.
++        val beitYosef = BookMeta(
++            isBaseBook = false, categoryLevel = 2, priorityRank = null,
++            dependence = Dependence.COMMENTARY, enTitle = "Beit Yosef",
++        )
++        assertEquals(ConnectionType.COMMENTARY to ConnectionType.SOURCE, resolve(turId, tur, 562L, beitYosef))
++        // A commentary that declares the Tur.
++        val bach = beitYosef.copy(
++            enTitle = "Bach", baseTextBookIds = setOf(turId), sefariaDeclaredBaseTextBookIds = setOf(turId),
++        )
++        assertEquals(ConnectionType.COMMENTARY to ConnectionType.SOURCE, resolve(turId, tur, 563L, bach))
++        // A commentary chained to the Tur by link density (not declared) still counts.
++        val chained = taz.copy(baseTextBookIds = setOf(saChoshenMishpatId, turId))
++        assertEquals(ConnectionType.COMMENTARY to ConnectionType.SOURCE, resolve(turId, tur, tazId, chained))
++    }
++
++    @Test
++    fun otherPrimaryBooksAreUntouched() {
++        // Sifra -> Malbim on Leviticus (declares only Leviticus) stays oriented: the rule is the Tur's only.
++        val sifra = BookMeta(isBaseBook = true, categoryLevel = 1, priorityRank = 30, enTitle = "Sifra")
++        val malbim = taz.copy(
++            baseTextBookIds = setOf(3L), sefariaDeclaredBaseTextBookIds = setOf(3L), enTitle = "Malbim on Leviticus",
++        )
++        assertEquals(ConnectionType.COMMENTARY to ConnectionType.SOURCE, resolve(288L, sifra, 3396L, malbim))
++        // The Tur-Shulchan Arukh siman tie itself is handled by turShulchanArukhSimanRange, not here:
++        // both are base books, the resolver keeps its existing behaviour.
++        val sa = BookMeta(isBaseBook = true, categoryLevel = 1, priorityRank = 21, enTitle = "Shulchan Arukh, Choshen Mishpat")
++        assertEquals(ConnectionType.RELATED to ConnectionType.RELATED, resolve(turId, tur, saChoshenMishpatId, sa, ConnectionType.RELATED))
++    }
++}
+-- 
+2.43.0
+
+
+From 8ef9ec3ee11ba8d72b689dee3b921afec023600c Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 16 Dec 2026 07:34:09 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90:=20=D7=A7?=
+ =?UTF-8?q?=D7=99=D7=A9=D7=95=D7=A8=20"commentary"=20=D7=9E=D7=94=D7=98?=
+ =?UTF-8?q?=D7=95=D7=A8=20=D7=9C=D7=9E=D7=A4=D7=A8=D7=A9=20=D7=A9=D7=9E?=
+ =?UTF-8?q?=D7=A6=D7=94=D7=99=D7=A8=20=D7=A2=D7=9C=20=D7=91=D7=A1=D7=99?=
+ =?UTF-8?q?=D7=A1=20=D7=90=D7=97=D7=A8=20=D7=A0=D7=A9=D7=9E=D7=A8=20=D7=9B?=
+ =?UTF-8?q?=D7=A7=D7=99=D7=A9=D7=95=D7=A8=20=D7=9E=D7=A7=D7=91=D7=99=D7=9C?=
+ =?UTF-8?q?=20(Otzaria/otzaria#7402)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ספריא קושרת את סימני הטור לט"ז על שו"ע חושן משפט (316 שורות) ולהגהות רעק"א
+ואמרי ברוך על שו"ע חו"מ בשורות commentary. המפרשים האלה מצהירים רק על
+שולחן ערוך כבסיס, אבל הא-סימטריה של dependence במכוון הכיוונים (שלב 2)
+הפכה את הטור לבסיס שלהם, והט"ז הופיע ברשימת המפרשים של הטור.
+
+הטור והשו"ע הם קודקסים מקבילים (turShulchanArukhSimanRange), ולכן קישור כזה
+נשמר כ-RELATED, כמו הקישור בין הטור לשו"ע. התנאי צר: צד אחד הוא הטור, והצד
+השני הוא ספר תלוי שמצהיר על בסיסים משלו בלי הטור (לא מוצהר, לא נגזר מהשם ולא
+משורשר בצפיפות). מפרשי הטור (בית יוסף, ב"ח) לא משתנים.
+---
+ .../sefariasqlite/SefariaLinksImporter.kt     |  6 ++++
+ .../sefariasqlite/SefariaParallelCodeLinks.kt | 30 +++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
+index 6dc9268c..d519ed24 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
+@@ -1769,6 +1769,12 @@ internal fun resolveDirectionalConnectionTypesForMeta(
+         return ConnectionType.SOURCE to baseType
+     }
+ 
++    // A commentary on the Shulchan Arukh is not a commentary on the Tur, even when Sefaria
++    // types the tie `commentary` (Otzaria/otzaria#7402). Without this, (2) makes the Tur its base.
++    if (isTurTieToCommentaryOnAnotherBase(sourceBookId, sourceMeta, targetBookId, targetMeta)) {
++        return ConnectionType.RELATED to ConnectionType.RELATED
++    }
++
+     // (2) Schema `dependence` asymmetry — one side is dependant, the other isn't.
+     val sourceIsDependant = sourceMeta.dependence != null
+     val targetIsDependant = targetMeta.dependence != null
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaParallelCodeLinks.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaParallelCodeLinks.kt
+index ad392419..0ea5f190 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaParallelCodeLinks.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaParallelCodeLinks.kt
+@@ -26,3 +26,33 @@ internal fun turShulchanArukhSimanRange(
+     if (other != turSiman && !other.startsWith("$turSiman:")) return null
+     return CitationRange(startCanonical = canonical, endCanonical = "shulchan arukh $section $siman")
+ }
++
++private const val TUR_EN_TITLE = "Tur"
++
++/**
++ * Sefaria also ties Tur simanim to commentaries on the Shulchan Arukh with `commentary` rows:
++ * 316 "Tur, Choshen Mishpat" rows to the Turei Zahav on Shulchan Arukh, Choshen Mishpat, plus a
++ * few to Rabbi Akiva Eiger's and Imrei Barukh's glosses on it (Otzaria/otzaria#7402). Those
++ * commentaries declare their own base (`base_text_titles` = the Shulchan Arukh) and not the Tur,
++ * so they are not commentaries on the Tur; only the dependence asymmetry in
++ * [resolveDirectionalConnectionTypesForMeta] made the Tur their base, and they showed up in the
++ * Tur's commentator panel.
++ *
++ * True when one side is the Tur and the other a dependant that declares base texts of its own
++ * without the Tur among its bases (declared, inferred or density-chained). The caller stores the
++ * row as [ConnectionType.RELATED], like the Tur–Shulchan Arukh tie above. Commentaries on the Tur
++ * (Beit Yosef declares no base, Bach declares the Tur) are not affected.
++ */
++internal fun isTurTieToCommentaryOnAnotherBase(
++    sourceBookId: Long,
++    sourceMeta: BookMeta,
++    targetBookId: Long,
++    targetMeta: BookMeta,
++): Boolean {
++    fun tie(turId: Long, tur: BookMeta, dependant: BookMeta) =
++        tur.enTitle == TUR_EN_TITLE &&
++            dependant.dependence != null &&
++            dependant.sefariaDeclaredBaseTextBookIds.isNotEmpty() &&
++            turId !in dependant.baseTextBookIds
++    return tie(sourceBookId, sourceMeta, targetMeta) || tie(targetBookId, targetMeta, sourceMeta)
++}
+-- 
+2.43.0
+

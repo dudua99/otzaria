@@ -25,3 +25,9 @@
 - Seeding note: fresh ids come from one counter per table, and 7402 adds 323 new link keys in the Sefaria phase. Seeding v2 with v1's *post-Sefaria* buildstate (stage C) would shift
   every fresh link id allocated in the rest phase by 323 → noise in the delta. So the definitive v2 is seeded with **v1's final buildstate** (= what the release pipeline does) and runs after v1.
 - 07:36Z: unit tests started (fix tree t, then head tree h): `:sefariasqlite:jvmTest :otzariasqlite:jvmTest`.
+- 07:55Z: tests on the fix tree (6805+6604+7402): `:sefariasqlite:jvmTest` 1274/0, `:otzariasqlite:jvmTest` 202/0 (HavroutaSandwichRunsTest 6/6, HavroutaCuratedContinuationsTest 4/4,
+  SefariaTurOnShulchanArukhCommentaryTest 4/4, SefariaStrayPercentMarkersTest 5/5, SefariaVersionsImportTest 7/7). Head tree running.
+- 07:58Z: rebased onto the current `otzaria` head 1ccca151 (49 commits after beabce5f): 6805, 6604, 7402 all `git am` cleanly.
+- 08:05Z: **7402 reversed → NOT READY.** Content check of the 316 Taz lines: 48 % open with a lemma naming the Tur/רבינו/ב"י (1 % of the other 1,581 Taz CM lines),
+  266/316 have no SA link at all — the Taz on Choshen Mishpat comments on the Tur, and Sefaria's rows are right. The head's own code comment (8e705f64) says "Turei Zahav directly explains the Tur".
+  No generator change proposed (see 7402/FINDINGS.md). **v2 is built WITHOUT 7402**: v2 = beabce5f + 6805v2 + 6604g + fixed acronymizer.db (7240).
