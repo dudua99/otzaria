@@ -398,3 +398,4 @@ test/text_book/view/page_shape/page_shape_unloaded_line_far_jump_test.dart | kep
 test/text_book/view/page_shape/page_shape_background_load_keeps_place_test.dart | kept | T3 16.12 full read
 test/text_book/view/page_shape/page_shape_settings_manager_category_test.dart | kept | T3 16.12 full read
 test/text_book/view/page_shape/page_shape_selection_rebuild_test.dart | kept | T3 16.12 full read (unit shouldRebuildIgnoringSelection + 2 widget identity tests, distinct layers)
+test/text_book/view/page_shape/page_shape_columns_follow_inline_markers_test.dart | kept | T1 16.12 22:00Z: single issue #7015 test (protected): real PageShapeScreen, drag into a long paragraph with inline markers, both commentary columns follow the marker already read; hiding markers falls back to the paragraph's first target, showing restores. reading_position_test / commentary_sync_helper_test (#7015) test the helper math, not the screen. 1/0.
