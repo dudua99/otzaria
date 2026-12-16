@@ -7,3 +7,5 @@ done so far: Flutter 3.50.1 + apt build deps installed; new test test/search/sea
 next: adapt 18 existing tests in test/search (fixtures with single-child chains), commit fix, base-vs-branch counts, shots
 2026-12-16T13:32:39Z heartbeat: wip/6818f d15f61ef9 = test + fix + existing-test updates. test/search branch +1614~4-0 vs base +1606~4-0. design_system+semantic_search: branch +3228 -1 (semantic_models_test, checking base).
 next: analyze/format/ui_lint, merge-tree vs open PRs, real-app shots (notes/linuxshots/SHOTS.md), squash into fix/search-tree-merge-single-folder-chain-6818, prbody/6818f-fix
+2026-12-16T13:40:55Z heartbeat: wip/6818f see wip (tests done, conflicts: #7536 clean, #7085 one-line test conflict). Now: real-app shots env (WPE+lunar libs OK, library v41 downloading to /root/.local/share/otzaria), BEFORE build running (flutter build linux --debug on upstream/dev). Shots test in /home/user/dl/shots_6818_test.dart (copy kept in prbody report later).
+next: run shots before/after, push qa-shots/6818-real, squash to fix/search-tree-merge-single-folder-chain-6818, prbody/6818f-fix
