@@ -22,25 +22,25 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 - 21:5xZ deleted in/sefaria-extract (only generateSefariaSqlite reads exportDir; re-download with dl.sh if a Sefaria phase must be re-run) to keep disk for v2 links phase
 
-## auto heartbeat 2026-12-16T22:29:27Z
-pipeline step: compress-v2
+## auto heartbeat 2026-12-16T22:44:47Z
+pipeline step: patch
 ```
-> Task :generator-common:processJvmMainResources SKIPPED
-> Task :core:compileKotlinJvm UP-TO-DATE
-> Task :core:compileJvmMainJava NO-SOURCE
-> Task :core:jvmMainClasses UP-TO-DATE
-> Task :core:jvmJar UP-TO-DATE
-> Task :dao:compileKotlinJvm UP-TO-DATE
-> Task :dao:compileJvmMainJava NO-SOURCE
-> Task :dao:jvmMainClasses UP-TO-DATE
-> Task :dao:jvmJar UP-TO-DATE
-> Task :generator-common:compileKotlinJvm UP-TO-DATE
-> Task :generator-common:compileJvmMainJava NO-SOURCE
-> Task :generator-common:jvmMainClasses UP-TO-DATE
-> Task :generator-common:jvmJar UP-TO-DATE
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
+	... 25 more
 
-> Task :generator-common:compressLineContent
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1m 9s
+15 actionable tasks: 4 executed, 11 up-to-date
+Configuration cache entry stored.
+=== v1 :generator-common:producePatchAndVerify end rc=1 2026-12-16T22:43:19Z dur=1min
+FAIL patch
                total        used        free      shared  buff/cache   available
-Mem:              15           1           1           0          12          14
+Mem:              15           0          15           0           0          15
 /dev/vda        252G   45G   25G  65% /
 ```
