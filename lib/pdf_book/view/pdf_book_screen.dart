@@ -3999,6 +3999,9 @@ class _PdfBookScreenState extends State<PdfBookScreen>
       final outline = await document.loadOutline();
       if (!mounted) return;
       widget.tab.outline.value = outline;
+      if (widget.tab.shouldCloseLeftPaneForOutline(outline)) {
+        _setLeftPaneVisibility(false);
+      }
       unawaited(_loadChapterStarts());
       _bloc.add(
         pdf_events.DocumentReady(

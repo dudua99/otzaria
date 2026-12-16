@@ -120,6 +120,9 @@ class PdfBookTab extends OpenedTab {
   ///a flag that tells if the left pane should be shown
   late final ValueNotifier<bool> showLeftPane;
 
+  /// פתיחה חדשה: חלונית הניווט נסגרת כשמתברר שאין ל-PDF תוכן עניינים.
+  late bool _leftPaneNeedsOutline;
+
   /// counter שמתגלגל עם כל בקשה לטוגל חלונית הניווט (השמאלית) מקיצור מקלדת
   /// גלובלי. המאזין הוא [PdfBookScreen] בלבד; כל הגדלה = toggle יחיד.
   final ValueNotifier<int> toggleNavPaneNotifier = ValueNotifier<int>(0);
@@ -201,6 +204,7 @@ class PdfBookTab extends OpenedTab {
     required this.book,
     required int pageNumber,
     bool openLeftPane = false,
+    bool restoredLeftPane = false,
     this.searchText = '',
     this.searchOrigin = InBookSearchOrigin.inBook,
     this.searchTemplate,
@@ -222,11 +226,23 @@ class PdfBookTab extends OpenedTab {
       '🔧 PdfBookTab created: book=${book.title}, pageNumber=$pageNumber',
     );
     showLeftPane = ValueNotifier<bool>(openLeftPane);
+    _leftPaneNeedsOutline = openLeftPane && !restoredLeftPane;
     searchController.text = searchText;
   }
 
   @override
   OpenedTab clone() => PdfReadingSnapshot._capture(this).createTab();
+
+  /// פעם אחת, כשה-[outline] נטען: האם לסגור את חלונית הניווט שנפתחה בפתיחה
+  /// החדשה. לא בטאב משוחזר ולא כשיש חיפוש, שמוצג באותה חלונית.
+  bool shouldCloseLeftPaneForOutline(List<PdfOutlineNode>? outline) {
+    if (!_leftPaneNeedsOutline || outline == null) return false;
+    _leftPaneNeedsOutline = false;
+    return outline.isEmpty &&
+        showLeftPane.value &&
+        searchText.trim().isEmpty &&
+        searchController.text.trim().isEmpty;
+  }
 
   /// מחיל תצורת חיפוש חיצונית בלי לחשוף שאילתה לתצורה הישנה.
   void applyIncomingSearchConfiguration(
@@ -276,6 +292,7 @@ class PdfBookTab extends OpenedTab {
       book: restoredBook,
       pageNumber: pageNumber,
       openLeftPane: shouldOpenLeftPane,
+      restoredLeftPane: true,
       isPinned: json['isPinned'] ?? false,
       requiresStableLayout: json['requiresStableLayout'] ?? false,
       searchText: searchState.searchText,
@@ -386,6 +403,7 @@ class PdfReadingSnapshot {
         book: _book,
         pageNumber: _pageNumber,
         openLeftPane: _showLeftPane,
+        restoredLeftPane: true,
         searchText: search.searchText,
         searchOrigin: search.searchOrigin,
         searchTemplate: search.searchTemplate,
