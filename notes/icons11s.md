@@ -15,3 +15,5 @@ NO code change in the app, NO PR. Shots only (SHOTS.md rules, library as in SHOT
   Also one 2x zoomed crop of the nav area per shot (crop by coordinates from the widget tree/log, never by looking).
 - Push to branch qa-shots/icons-nav-real (orphan, images + REPORT.md listing each file and what it shows).
 Never open or view images. Result prbody/icons11s-shots (VERDICT.md: READY + the shots commit SHA).
+
+UPDATE 16.12 07:12Z — CANCELLED: mmichaelush closed otzaria_icons#11 and #12 (a new icon book_open_iyun for the "עיון" button went into icons 0.9.0, PR #14). Stop; no shots needed.

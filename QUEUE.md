@@ -1,7 +1,6 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
-icons11s bug (14.12 PRIORITY — real-app nav-rail shots before/after with our fixed otzaria_icons branch (Nathaniel asked on icons#11); shots only, no PR; notes/icons11s.md; result prbody/icons11s-shots)
 7385nc2 bug (16.12 PRIORITY — #7385 option ב: ALT.patch instead of swallowing the key; notes/7385nc2.md; result prbody/7385nc2-fix)
 7500sh bug (16.12 PRIORITY — real-app shots for READY 7500s16, code unchanged; notes/7500sh.md; result prbody/7500sh-shots)
 7384sh bug (16.12 PRIORITY — real-app shots for READY 7384s15, code unchanged; notes/7384sh.md; result prbody/7384sh-shots)
