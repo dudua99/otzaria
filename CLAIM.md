@@ -7,3 +7,4 @@ next: fetch PR head, read mapping, write failing test from v42 data
 next: global per-line collision scan (all base books), failing test, fix
 2026-12-16T18:38:05Z heartbeat: wip/fix-4394d5 @ 33b5a2bca — test 867f723dc (fails on d0783cf44) + fix (explicit table entries). Global v42 scan: dev 7244 colliding lines, PR head 2552, fix 0.
 next: related tests branch vs base, analyze, format, ui_lint, merge-tree vs open PRs, real shots YD 91:1 + 127:1 light/dark, BODY/VERDICT
+heartbeat: 2026-12-16T19:03:21Z (loop) — running unit tests / real-app shots build (re-run: notes in CLAIM.md)
