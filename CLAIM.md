@@ -25,3 +25,4 @@ wip: wip/fix-7584f2 9772bd223
 done so far: final design = wholeTitleWords (count of whole words at matched title position) compared in compareFindRefRelevance right AFTER orderIndex. 47/47 on the 4 key files. v43 comparison 89 queries: 10 changed, all by the rule (details in /tmp only, will be in BODY). merge-tree vs 100 open PRs: no new conflict (at f618dde17; re-check at final head).
 running: /tmp/suite.sh (103 files, branch then ../base) ~15 min
 next: counts, ui_lint, prbody
+2026-12-16T15:57:55Z done: prbody/7584f2-fix 0d45985 (branch fix/find-ref-whole-word-before-prefix-7584 @ 9772bd223c)
