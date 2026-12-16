@@ -1,1 +1,1 @@
-claimed 2026-12-16T07:38:24Z by worker 00-D: fix 7249v (verify search preview highlight after #7277)
+done: prbody/7249v-fix 1f224006a46be075f41bea4100bc4cf525f9a7c7 (2026-12-16T07:50:20Z)
