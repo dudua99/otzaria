@@ -1,0 +1,130 @@
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocPostProcess.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocPostProcess.kt
+index daf78e77..9aa7244d 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocPostProcess.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocPostProcess.kt
+@@ -35,7 +35,9 @@ import kotlin.system.exitProcess
+  * 1. books whose *declared* base text (`book_base_text`, Sefaria
+  *    `base_text_titles`) is a שולחן ערוך book; the SA gate is deliberate — on
+  *    other bases (e.g. Rashi on Torah) a per-verse marker would be noise, not
+- *    structure. Their se'if comes from the COMMENTARY links.
++ *    structure. Their se'if comes from the COMMENTARY links. The books in
++ *    [LINKED_SEIF_BOOK_TITLES] (Otzaria-typed, so no declared base) join this
++ *    group with the books whose COMMENTARY links reach them as their bases.
+  * 2. the base works listed in [HEREF_SEIF_BOOK_TITLES] (שולחן ערוך הרב, ערוך
+  *    השולחן, ערוך השולחן העתיד), which carry no ס"ק links at all and whose
+  *    se'if is read from each line's own `heRef`.
+@@ -403,9 +405,22 @@ internal fun readLinkedSeifimCandidateSnapshots(conn: Connection): List<SeifimBo
+             SELECT 1 FROM alt_toc_structure s
+             WHERE s.bookId = bbt.bookId AND s.key = '$SEIFIM_STRUCTURE_KEY'
+           )
+-        ORDER BY bbt.bookId, bbt.baseBookId
++        UNION
++        SELECT k.targetBookId, k.sourceBookId, bb.title, b.title, b.heRef, b.collectiveTitleEn
++        FROM book b
++        JOIN link k INDEXED BY idx_link_target_book ON k.targetBookId = b.id
++        JOIN connection_type c ON c.id = k.connectionTypeId
++        JOIN book bb ON bb.id = k.sourceBookId
++        WHERE b.title IN (${LINKED_SEIF_BOOK_TITLES.joinToString(",") { "?" }}) AND c.name = 'COMMENTARY'
++          AND NOT EXISTS (SELECT 1 FROM book_base_text x WHERE x.bookId = b.id)
++          AND NOT EXISTS (
++            SELECT 1 FROM alt_toc_structure s
++            WHERE s.bookId = b.id AND s.key = '$SEIFIM_STRUCTURE_KEY'
++          )
++        ORDER BY 1, 2
+         """.trimIndent(),
+     ).use { st ->
++        LINKED_SEIF_BOOK_TITLES.forEachIndexed { i, title -> st.setString(i + 1, title) }
+         st.executeQuery().use { rs ->
+             while (rs.next()) {
+                 val bookId = rs.getLong(1)
+@@ -509,6 +524,16 @@ private fun readLinkedSeifMarkers(
+     }
+ }
+ 
++/**
++ * SA commentaries typed by Otzaria volunteers: no declared base text, but
++ * their COMMENTARY links come from the שולחן ערוך (Otzaria/otzaria#7317).
++ * Exact titles; the links decide the se'if exactly as for a declared base.
++ */
++internal val LINKED_SEIF_BOOK_TITLES = listOf(
++    "חוות דעת ביאורים",
++    "חוות דעת חדושים",
++)
++
+ /**
+  * Base works whose se'if is readable from the line's own heRef: Sefaria ships
+  * them with an `Integer` leaf addressType, so neither an inline "(א)" prefix
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocTest.kt
+index 0f9a97e1..e309bd3b 100644
+--- a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocTest.kt
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocTest.kt
+@@ -637,6 +637,69 @@ class SynthesizeSeifimAltTocIntegrationTest {
+         Files.deleteIfExists(state)
+         Unit
+     }
++
++    /**
++     * An Otzaria-typed commentary, like חוות דעת (Otzaria/otzaria#7317): no
++     * declared base text, a "סימן" heading with a ס"ק heading per comment,
++     * and COMMENTARY links from the שולחן ערוך only.
++     */
++    private fun seedUndeclaredCommentary(title: String): Long = runBlocking {
++        SeforimDb.Schema.create(driver)
++        repo = SeforimRepository(dbFile.toString(), driver)
++        val catId = repo.insertCategory(Category(0, null, "הלכה", level = 0, order = 1))
++        val saId = repo.insertBook(
++            Book(categoryId = catId, sourceId = repo.insertSource("Sefaria"), title = "שולחן ערוך, יורה דעה", heRef = "שולחן ערוך, יורה דעה"),
++        )
++        val saLines = listOf("א", "ד").mapIndexed { i, seif ->
++            repo.insertLine(Line(bookId = saId, lineIndex = i, content = "סעיף $seif", heRef = "שולחן ערוך, יורה דעה, א, $seif"))
++        }
++        val bookId = repo.insertBook(
++            Book(categoryId = catId, sourceId = repo.insertSource("MoreBooks"), title = title, heRef = title),
++        )
++        val siman = repo.insertLine(Line(bookId = bookId, lineIndex = 0, content = "<h2>סימן א</h2>"))
++        val simanEntry = repo.insertTocEntry(TocEntry(bookId = bookId, parentId = null, text = "סימן א", level = 2, lineId = siman))
++        // ס"ק א ו-ב על סעיף א, ס"ק ג על סעיף ד.
++        for ((i, saLine) in listOf(saLines[0], saLines[0], saLines[1]).withIndex()) {
++            val letter = "אבג"[i].toString()
++            val heading = repo.insertLine(Line(bookId = bookId, lineIndex = 1 + 2 * i, content = "<h3>$letter</h3>"))
++            repo.insertTocEntry(TocEntry(bookId = bookId, parentId = simanEntry, text = letter, level = 3, lineId = heading))
++            val comment = repo.insertLine(Line(bookId = bookId, lineIndex = 2 + 2 * i, content = "ס\"ק $letter", heRef = "$title ${3 + 2 * i}"))
++            repo.insertLink(
++                Link(
++                    sourceBookId = saId,
++                    targetBookId = bookId,
++                    sourceLineId = saLine,
++                    targetLineId = comment,
++                    targetLineIndex = 0,
++                    connectionType = ConnectionType.COMMENTARY,
++                ),
++            )
++        }
++        bookId
++    }
++
++    @Test
++    fun `an Otzaria SA commentary without a declared base gets seif groups from its links`() = runBlocking {
++        val bookId = seedUndeclaredCommentary("חוות דעת ביאורים")
++
++        val result = DriverManager.getConnection("jdbc:sqlite:$dbFile").use { conn ->
++            val snapshot = readLinkedSeifimCandidateSnapshots(conn).single()
++            assertEquals(bookId, snapshot.bookId)
++            assertEquals(listOf("סימן א"), snapshot.headings.map { it.text })
++            assertEquals(listOf(2L to "סעיף א", 6L to "סעיף ד"), snapshot.markers.map { it.lineIndex to it.label })
++            synthesizeSeifimAltTocs(conn, listOf(snapshot))
++        }
++        assertEquals(SeifimSynthesisResult(structures = 1, leaves = 2), result)
++        assertEquals(listOf(SEIFIM_STRUCTURE_KEY), repo.getAltTocStructuresForBook(bookId).map { it.key })
++    }
++
++    @Test
++    fun `an unlisted book without a declared base is not a candidate`() = runBlocking {
++        seedUndeclaredCommentary("פירוש אחר על שולחן ערוך")
++        DriverManager.getConnection("jdbc:sqlite:$dbFile").use { conn ->
++            assertTrue(readLinkedSeifimCandidateSnapshots(conn).isEmpty())
++        }
++    }
+ }
+ 
+ /** The heRef-derived group: se'if read from the line's own heRef. */

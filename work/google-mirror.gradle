@@ -1,0 +1,16 @@
+// Local build env only: dl.google.com is blocked here (Android targets skipped) and
+// repo.maven.apache.org rate-limits (429), so Maven Central is read from Google's mirror first.
+def MIRROR = "https://maven-central.storage-download.googleapis.com/maven2/"
+def fix = { repos ->
+  repos.removeIf { r -> (r instanceof MavenArtifactRepository) && (r.url.toString().contains("dl.google.com") || r.url.toString().contains("maven.google.com")) }
+  repos.whenObjectAdded { r -> if ((r instanceof MavenArtifactRepository) && r.url.toString().contains("google.com/")) { repos.remove(r) } }
+  if (repos.findByName("CentralMirror") == null) {
+    def m = repos.maven { url = MIRROR; name = "CentralMirror" }
+    repos.remove(m); repos.addFirst(m)
+  }
+}
+settingsEvaluated { s ->
+  fix(s.pluginManagement.repositories)
+  fix(s.dependencyResolutionManagement.repositories)
+}
+allprojects { p -> fix(p.repositories); p.buildscript { fix(repositories) } }
