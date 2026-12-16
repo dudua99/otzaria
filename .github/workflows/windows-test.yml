@@ -40,6 +40,29 @@ jobs:
         with:
           arch: x64
 
+      - name: Create Google Calendar Credentials
+        shell: pwsh
+        env:
+          GOOGLE_CALENDAR_CLIENT_ID: ${{ secrets.GOOGLE_CALENDAR_CLIENT_ID }}
+          GOOGLE_CALENDAR_CLIENT_SECRET: ${{ secrets.GOOGLE_CALENDAR_CLIENT_SECRET }}
+        run: |
+          $clientId = $env:GOOGLE_CALENDAR_CLIENT_ID
+          $clientSecret = $env:GOOGLE_CALENDAR_CLIENT_SECRET
+          if ([string]::IsNullOrWhiteSpace($clientId) -or [string]::IsNullOrWhiteSpace($clientSecret)) {
+            throw "Google Calendar secrets are missing. Check GOOGLE_CALENDAR_CLIENT_ID and GOOGLE_CALENDAR_CLIENT_SECRET in repository Actions secrets."
+          }
+          # JSON string literals are also valid Dart string literals; this safely escapes the values.
+          $clientIdLiteral = ConvertTo-Json -InputObject $clientId -Compress
+          $clientSecretLiteral = ConvertTo-Json -InputObject $clientSecret -Compress
+          $credentialsContent = @"
+          class GoogleCalendarCredentials {
+            static const String clientId = $clientIdLiteral;
+            static const String clientSecret = $clientSecretLiteral;
+          }
+          "@
+          Set-Content -LiteralPath "lib/tools/calendar/services/google_calendar_credentials.dart" -Value $credentialsContent -Encoding utf8 -NoNewline
+          Write-Host "Google Calendar credentials file created"
+
       - name: Fetch biographies data
         uses: ./.github/actions/fetch-biographies
 
