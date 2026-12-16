@@ -2,7 +2,7 @@ READY
 סבב 4 של תיקון המנוע ל-Otzaria/otzaria#7318. בסיס: Otzaria/otzaria_search_engine refactor @ 14ebd78c2 (עדיין ה-head ב-16.12 04:40Z). patches/ = 11 קומיטים (dudua99 <99@9900.co.il>, בלי ייחוס). 0001–0009 זהים לסדרה של prbody/7318e3-qa (patch-id זהה), ועוד 2:
 0010 (בדיקה) a_plan_made_while_the_text_cannot_be_read_is_not_kept — נספח א של ה-QA המקומי, בדפוס הבידוד של 0007 (wrapper + גוף #[ignore] בתהליך נפרד, --exact). סט production_chunking().anchor() עם עמודה.
 0011 (תיקון) gather_arrivals מחזיר גם all_known (&= התשובה של drop_alone_short). plan_filtered ו-plan_library שומרים ב-ResolverCache רק תכנון שכל תשובות "לבד" שלו ידועות. keep_plan של החיפוש הנוכחי נשאר. 38+/25- ב-semantic_resolver.rs. זה התיקון שהוצע ב-notes/in/7318e3qa-fix-unknown-plan-not-cached.diff, הוחל בלי שינוי חוץ מניסוח ההערות.
-כשל על הבסיס: על 9 הפאצ'ים (9d66de1) הבדיקה החדשה נכשלת: מסונן ול-מסונן מחזירים ("uid:1","פרשת נשא"), ("uid:1","פרשת במדבר"), ("uid:1","חומש במדבר") במקום ריק. בענף עוברת (1 passed, הגוף בתהליך הבן).
+כשל על הבסיס: על 9 הפאצ'ים (9d66de1) הבדיקה החדשה נכשלת: מסונן ולא מסונן מחזירים ("uid:1","פרשת נשא"), ("uid:1","פרשת במדבר"), ("uid:1","חומש במדבר") במקום ריק. בענף עוברת (1 passed, הגוף בתהליך הבן).
 ממצא 1 של ה-QA תוקן: ב-VERDICT של 7318e3-qa נכתב שזה "רק במרוץ". זה לא נכון לסט anchor (discovery לא קורא טקסט); BODY עודכן בהתאם.
 CI (Linux, rustc 1.97, --no-fail-fast), refactor / 9 פאצ'ים / ענף:
 - fmt נקי. clippy default: אותן 2 אזהרות dead code. clippy mock נקי. check --features semantic-integration עובר.
