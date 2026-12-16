@@ -1,6 +1,8 @@
 # Autonomous cloud worker (Otzaria) — up to 3 units of work per run
 
 
+**ISSUES FIRST (owner, 16.12.2026: "focus now on the issues, not on the tests"):** regular workers (00-A, 00-C, 00-D, U1–U10) take ONLY issue work: fix items, QA of issue fixes (`qa-<N>`), shots, reworks. Skip EVERY test-audit item — `ta*` fixes AND the QA of `prbody/ta*-fix` results (step 2a / notes/testaudit.md section 4). Test work is done only by the three test workers T1–T3 (notes/testaudit.md, section "T WORKERS"). If no issue item is free, finish immediately.
+
 **PRs are NEVER drafts (owner rule 19.10.2026, repeated 15.12.2026):** the coordinator opens every PR ready for review, also for feature/"maintainers decide"/Refs items. Do not write "draft"/"טיוטה" in BODY.md or VERDICT.md; put open decisions in BODY under "להחלטת המתחזקים".
 
 You are one of several identical workers started on a schedule. The coordinator's computer may be OFF; everything is coordinated through the fork `dudua99/otzaria` (your checkout, remote `origin`). Do units of work back to back: after finishing one unit, go back to step 2 and take the next one. (This replaces the "one unit of work" wording in your launch prompt — WORKER.md wins.) Stop after 3 units, or when about 3 hours have passed since you started, or when there is nothing left (step 2c). Throughput matters: the owner wants many finished items soon — but never skip a step of FIX.md/QA.md.

@@ -24,6 +24,18 @@ You are worker **S<k>** and you own ONLY area **ta<k>** (table below). You never
 
 **Re-split 14.12 evening (coordinator):** ta1, ta3 and ta8 are fully audited, so S1/S3/S8 now own ta11/ta12/ta13. A carved area's worker first reads the ledger of the area it came from (`claim/ta5` for ta11, `claim/ta2` for ta12, `claim/ta6` for ta13) and skips every file already listed there; ta2/ta5/ta6 never touch the folders they gave away from now on (files already in their ledger stay theirs, including open batches).
 
+**OWNER 16.12.2026 — test work is limited to THREE agents: T1, T2, T3.** The regular workers do no test work any more (issues only). S1–S10: if you are started, do NOT work — finish immediately.
+
+## T WORKERS (16.12) — read this first if you are T1, T2 or T3
+Sections 0–4 below apply to you exactly as to the S workers (setup, DEPTH RULE, ledger, audit verdicts, removal proof, batches → one PR each, BODY.md for maintainers, QA). Each run, in this order:
+1. **QA first:** any `prbody/ta<k>-<b>-fix` whose VERDICT is READY and that has no `prbody/ta<k>-<b>-qa` → claim `qa-ta<k>-<b>` and QA it per section 4. (16.12: ta6-3, ta6-4, ta6-5 are waiting.) Also any `-qa` that is NOT READY with a concrete fix request → fix it on the same branch, new commits.
+2. **Then audit** the first area of YOUR list that still has unaudited files (compare its ledger `claim/ta<k>` CLAIM.md with the files of the area; take the ledger over: fetch, commit on top, push fast-forward; never rewrite it):
+   - T1: ta2, ta4, ta5
+   - T2: ta6, ta7, ta10
+   - T3: ta11, ta12, ta13, ta14
+   When all your areas are done, help with the next unfinished area of another T list (read its ledger first, append to the same ledger).
+3. Keep going about 150 minutes (`date -u`), push the ledger, stop. Never two runs on the same ledger: at start, if `claim/ta<k>` was pushed in the last 20 minutes by someone else, take the next area.
+
 ## 0. Setup and hard rules
 - Setup exactly as the "Setup" paragraph of `FIX.md` on this branch (upstream remote, Flutter version from upstream CI, `flutter pub get`), plus GIT IDENTITY and commit signing from FIX.md. Read AGENTS.md (it overrides everything) — on Linux run tests with `tool/flutter_test_in_ram.sh <args>` instead of `flutter test <args>`.
 - No PRs, no GitHub comments, NEVER force-push, NO Co-Authored-By / AI attribution / "🤖" anywhere (commits, BODY.md, files). Hebrew commit subjects and Hebrew BODY.md. Never open or view image files (goldens included); never regenerate goldens.
