@@ -304,3 +304,4 @@ test/book_common/view/book_sort_order_controls_test.dart | kept | T3 16.12 (full
 test/history/history_place_routing_test.dart | kept | T3 16.12 (full read of the rest)
 test/pdf_book/pdf_user_regex_pattern_test.dart | kept | T3 16.12 (full read)
 test/pdf_book/pdf_zoom_bar_theme_test.dart | kept | T3 16.12 (full read; note: test 1 'seed→different color' is implied by test 2 '== AppSurfaces.card in both brightness', both tagged #1472 — merge possible, not done)
+CORRECTION T3 16.12: pdf_zoom_bar_theme_test note above is wrong — test 2 uses only the brown seed, so a bar built from a fixed scheme would pass it; test 1 (two seeds differ) is the only seed-dependence guard. Both stay; no merge.
