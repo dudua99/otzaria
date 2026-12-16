@@ -16,3 +16,4 @@ next: related suite test/tools/calendar branch vs base, ui_lint, merge-tree vs o
 2026-12-16T18:48:34Z heartbeat: related suite running (branch+base: flutter test -j 1 test/tools/calendar + personal_tools_responsive + test_shards); shots env ready (WPE, lunar libs, libjpeg, library v41 DB); shots test at /tmp only (will go into prbody/7559f-shots REPORT)
 next: real shots before/after, merge-tree, prbody
 heartbeat: 2026-12-16T19:07:01Z (loop; real-app shots build running: /tmp/shots/run.sh before|after)
+heartbeat: 2026-12-16T19:22:04Z (loop; real-app shots build running: /tmp/shots/run.sh before|after)
