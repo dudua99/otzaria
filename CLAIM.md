@@ -1,1 +1,1 @@
-claim qa-ta10-13 2026-12-15T17:31:31Z worker 00-A: independent QA of prbody/ta10-13-fix per notes/testaudit.md section 4 -> prbody/ta10-13-qa
+claim qa-ta10-13 2026-12-16T00:47:48Z worker 00-E: TAKEOVER of stale claim (>5h, no result). Independent QA of prbody/ta10-13-fix per notes/testaudit.md section 4 -> prbody/ta10-13-qa
