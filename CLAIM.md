@@ -12,3 +12,6 @@ done so far:
 - test commit 54e32c830 (calendar_jump_keep_bar_test.dart) fails on dev 10/11 (buttons missing)
 - fix commit on top: date slot -> Stack(hidden date + field), all 11 pass; analyze/format clean
 next: related suite test/tools/calendar branch vs base, ui_lint, merge-tree vs open PRs, real shots (SHOTS.md), prbody
+
+2026-12-16T18:48:34Z heartbeat: related suite running (branch+base: flutter test -j 1 test/tools/calendar + personal_tools_responsive + test_shards); shots env ready (WPE, lunar libs, libjpeg, library v41 DB); shots test at /tmp only (will go into prbody/7559f-shots REPORT)
+next: real shots before/after, merge-tree, prbody
