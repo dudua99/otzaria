@@ -195,3 +195,5 @@ T2 run end state (16.12): ta13 still unaudited: test/find_ref/find_ref_dialog_vi
 ## T2 (16.12 08:03Z) takes test/semantic_search/semantic_results_screen_test.dart. Others: skip it.
 test/semantic_search/semantic_results_screen_test.dart | kept | T2 16.12 (full read; findsWidgets on source labels is layout-dependent with the lazy list)
 ## T2 (16.12 08:10Z) takes the last ta13 file: test/find_ref/find_ref_dialog_view_test.dart. Others: skip it.
+test/find_ref/find_ref_dialog_view_test.dart | kept | T2 16.12 (full read; retry is covered by three tests with different conditions — left as-is)
+## T2 run end (16.12 ~08:15Z): ta13 = every file in find_ref/, semantic_search/, search_feedback/, indexing/ now has a ledger line (or is on the open-PR skip list). Batches this run: ta13-15, ta13-16, ta13-17 (all READY). Open note for the coordinator: find_ref_exact_alias_priority_test 5-book variant (see above).
