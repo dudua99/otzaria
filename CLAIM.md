@@ -302,3 +302,5 @@ test/data/repository/text_book_repository_links_identity_test.dart | kept | T3 1
 test/library_update/companion_network_cancel_test.dart | kept | T3 16.12 (full read; 5 distinct downloaders)
 test/library_update/mirror/library_mirror_changes_notes_test.dart | kept | T3 16.12 (full read)
 NOTE T3 16.12: files added after this area's audit and NOT yet read: test/library_update/library_update_bloc_mirror_companions_test.dart (830), test/library_update/mirror/library_mirror_companions_integration_test.dart (439), test/library_update/mirror/library_mirror_companions_test.dart (2767).
+test/library_update/mirror/library_mirror_companions_integration_test.dart | kept | T3 16.12 (full read; real downloaders on a mirror fixture — the bloc test below uses fakes, distinct layer)
+test/library_update/library_update_bloc_mirror_companions_test.dart | kept | T3 16.12 (full read, 19 tests; nonePlan/deltaPlan message variants and StateError vs CompanionSourceUnreadable note failures are distinct paths)
