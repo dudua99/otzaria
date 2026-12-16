@@ -1,1 +1,1 @@
-2026-12-16T02:40:16Z worker 00-D: QA backlog prbody/7003s-fix (fix/sefaria-report-free-text-hint-7003) — check whether already merged upstream -> prbody/7003s-qa
+2026-12-16T02:40:27Z done: prbody/7003s-qa fa5a58bd7 (already merged as PR #7023)
