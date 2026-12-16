@@ -14,6 +14,8 @@
 7520dd suggestion (16.12 PRIORITY — Word import keeps relative font size; notes/7520dd.md; result prbody/7520dd-fix)
 6818f bug (16.12 PRIORITY — merge single-child folder chains in results tree; notes/6818f.md; result prbody/6818f-fix)
 7514dd suggestion (16.12 PRIORITY — PDF scrollbar looks like the text-book one; notes/7514dd.md; result prbody/7514dd-fix)
+7398a bug (16.12 PRIORITY — library prep: root cause + patch for missing Meiri→Gemara links, no build; notes/7398a.md; result prbody/7398a-fix)
+6778a bug (16.12 PRIORITY — linker prep: internal "דלעיל" citations, no build; notes/6778a.md; result prbody/6778a-fix)
 7417p bug (16.12 PRIORITY — PR #7417 rework: hovering the tab thumbnail peeks the tab (Nathaniel-260); notes/7417p.md; result prbody/7417p-fix)
 7436r bug (16.12 PRIORITY — PR #7436 rework: reset-filter as icon-only button in the search bar (Nathaniel-260/Y-PLONI); notes/7436r.md; result prbody/7436r-fix)
 7318e4 bug (16.12 PRIORITY — engine #7318 round 4: plan built from unknown answers is cached on anchor-family sets (not a race); fix + isolated test + pool test; notes/7318e4.md; result prbody/7318e4-fix)
