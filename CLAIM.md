@@ -14,30 +14,32 @@ done so far:
 - trees: /home/user/work/v1 = beabce5f + wa.diff + Stable.kt stub; /home/user/work/v2 = beabce5f + 7315 4 commits + 7317 2 commits (cherry-pick clean) + same workarounds
 - inputs downloaded + sha256 verified (dl.sh); seed v42 buildstate in v1/build; acronymizer placed
 - scripts: wip/lib7317 work/ (pipeline3.sh, hb2.sh)
-running: pipeline3.sh (restart 15:48Z): v1-sefaria done 16:01Z (13 min), snapshot done, v1-rest since 16:02Z. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline3.sh > pipeline.log 2>&1 &` (resumes by done.* markers)
+running: pipeline3.sh: v1-sefaria 15:48-16:01Z (13 min); v1-rest 16:02-19:28Z (206 min, rc=0); v2-rest since 19:28Z. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline3.sh > pipeline.log 2>&1 &` (resumes by done.* markers)
+- v1 check (ana/amb2.py from wip/lib7315): 4,197 ambiguous (line, base) in 62 books = same as published v43; v1 has no Seifim structure for 5966/7919 (only SimanNames)
+- app probes prepared: /home/user/app = otzaria upstream/dev c9c41a09b, Flutter 3.50.1; 7317 probe written (wip/lib7317 app/)
 next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenance; 7317: alt_toc of 5966/7919); full :sefariasqlite:jvmTest on both branches; app probes; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T19:28:37Z
+## auto heartbeat 2026-12-16T19:48:43Z
 pipeline step: v2-rest
 ```
-> Task :otzariasqlite:kmpPartiallyResolvedDependenciesChecker
-> Task :core:compileKotlinJvm FROM-CACHE
-> Task :otzariasqlite:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:compileJvmMainJava NO-SOURCE
-> Task :core:jvmMainClasses UP-TO-DATE
-> Task :otzariasqlite:jvmProcessResources
-> Task :otzariasqlite:processJvmMainResources SKIPPED
-> Task :packaging:kmpPartiallyResolvedDependenciesChecker
-> Task :packaging:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :packaging:jvmProcessResources NO-SOURCE
-> Task :packaging:processJvmMainResources SKIPPED
-> Task :core:jvmJar
-> Task :dao:compileKotlinJvm FROM-CACHE
-> Task :dao:compileJvmMainJava NO-SOURCE
-> Task :dao:jvmMainClasses UP-TO-DATE
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 2000/11694 lines (17%)
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 4000/11694 lines (34%)
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 6000/11694 lines (51%)
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 8000/11694 lines (68%)
+Info: (DatabaseGenerator) Book 7001 'אור הישר': 10000/11694 lines (85%)
+Info: (DatabaseGenerator) books 147/2967 (4.9%) · lines 548.7K · toc 60.9K · elapsed 15:50 · eta ~5:03:51
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 1000/9725 lines (10%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 2000/9725 lines (20%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 3000/9725 lines (30%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 4000/9725 lines (41%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 5000/9725 lines (51%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 6000/9725 lines (61%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 7000/9725 lines (71%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 8000/9725 lines (82%)
+Info: (DatabaseGenerator) Book 7025 'ביאור חדש מספיק': 9000/9725 lines (92%)
                total        used        free      shared  buff/cache   available
-Mem:              15           1           3           0          11          14
-/dev/vda        252G   42G   28G  61% /
+Mem:              15           8           3           0           4           7
+/dev/vda        252G   50G   20G  72% /
 ```
