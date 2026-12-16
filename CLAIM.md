@@ -16,26 +16,28 @@ done so far:
 - scripts: wip/lib7317 work/ (pipeline3.sh, hb2.sh)
 running: pipeline3.sh since 15:37Z (log /home/user/work/pipeline.log). Re-run: `cd /home/user/work && nohup setsid bash pipeline3.sh > pipeline.log 2>&1 &` (resumes by done.* markers)
 next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenance; 7317: alt_toc of 5966/7919); full :sefariasqlite:jvmTest on both branches; app probes; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
+- 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
+- t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T15:47:31Z
-pipeline step: v1-sefaria
+## auto heartbeat 2026-12-16T16:07:37Z
+pipeline step: v1-rest
 ```
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
-	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
-	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:364)
-	... 55 more
-
-
-BUILD FAILED in 9m 59s
-16 actionable tasks: 13 executed, 3 up-to-date
-Configuration cache entry reused.
-=== v1 sefaria end rc=1 2026-12-16T15:45:05Z dur=10min
-FAIL v1-sefaria
+Info: (DatabaseGenerator) Book 5849 'חזון איש, אורח חיים מועד': 6000/7373 lines (81%)
+Info: (DatabaseGenerator) Book 5849 'חזון איש, אורח חיים מועד': 7000/7373 lines (94%)
+Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 1000/7083 lines (14%)
+Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 2000/7083 lines (28%)
+Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 3000/7083 lines (42%)
+Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 4000/7083 lines (56%)
+Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 5000/7083 lines (70%)
+Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 6000/7083 lines (84%)
+Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 7000/7083 lines (98%)
+Info: (DatabaseGenerator) books 12/2967 (0.4%) · lines 23.6K · toc 5279 · elapsed 01:13 · eta ~5:03:16
+Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 1000/5325 lines (18%)
+Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 2000/5325 lines (37%)
+Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 3000/5325 lines (56%)
+Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 4000/5325 lines (75%)
+Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 5000/5325 lines (93%)
                total        used        free      shared  buff/cache   available
-Mem:              15           1          13           0           0          13
-/dev/vda        252G   27G   43G  39% /
+Mem:              15           7           1           0           6           8
+/dev/vda        252G   41G   29G  59% /
 ```
