@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+4394d5 bug (16.12 TOP PRIORITY — PR #7346: Y-PLONI's last finding before merge: חוות דעת חדושים=כרתי and חוות דעת ביאורים=הגר"א share a marker style; distinguish, no new collisions, clicks kept; fast-forward on the PR head d0783cf44; notes/4394d5.md; result prbody/4394d5-fix)
 7323f qa (16.12 TOP PRIORITY — independent QA per QA.md of prbody/7323f-fix (VERDICT WINDOWS-LOCAL-RECHECK: the Windows run of variants a/d is done by the coordinator on the PC; you check code, root cause, tests, regressions in the regular reader view and in plugin/WebView tabs, desktop+mobile focus behaviour); result prbody/7323f-qa; first VERDICT line READY / NOT READY / WINDOWS-LOCAL-RECHECK)
 7338d bug (16.12 PRIORITY: #7338 round 3 after PR #7521 was closed by Y-PLONI — NO swap/rebuild; read failure → visible message + errors.txt + retry; notes/7338d.md; result prbody/7338d-fix)
 7559f feature-default (16.12 PRIORITY: #7559 calendar jump-to-date keeps the bar buttons, input only in the date slot; real shots required; notes/7559f.md; result prbody/7559f-fix)
