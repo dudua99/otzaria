@@ -143,3 +143,5 @@ test/personal_notes/widgets/personal_notes_sidebar_mutation_confirmation_test.da
 test/personal_notes/widgets/personal_notes_sidebar_reveal_test.dart | kept | read fully in run 1
 test/personal_notes/widgets/personal_notes_sidebar_scrollbar_test.dart | kept | read fully in run 1
 test/personal_notes/widgets/personal_notes_sidebar_visible_lines_test.dart | kept | read fully in run 1
+
+## T1 16.12 15:45Z — working the "Pending optional candidates" (line 5) by mutation. Others: skip them.
