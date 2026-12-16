@@ -1,0 +1,16 @@
+=== head-full (beabce5f) 12:56:13
+rc=0
+  total 1460 failed 0
+=== t6805 (3e1491f3b5a5478f49184809729a79c6d4b70461) 13:02:58
+rc=1
+  FAIL: SefariaVersionsImportTest[jvm] 1/7
+  total 12 failed 1
+=== t6604 (60677f2590b29ef58390e408b79d7824121f50d2) 13:03:46
+rc=1
+grep: generator/*/build/test-results/jvmTest/*.xml: No such file or directory
+  total  failed 
+=== t7556 (64710299d8924024de32d34e4ebbf23e15e0c64b) 13:04:11
+rc=1
+  FAIL: SefariaUnletteredParagraphsTest[jvm] 1/2
+  total 2 failed 1
+ALLDONE

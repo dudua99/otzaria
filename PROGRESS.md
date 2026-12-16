@@ -16,3 +16,10 @@ Resume of prbody/lib16-seforim (died 08:38Z on a usage limit; no build output su
   With the fix: --check ok, ownership 53/0, validate-db.sh vs release passed, export-canonical.sh round-trip byte-identical. acronymizer.db rebuilt offline (scripts/build-db.sh): sha256 **cd0de822…b181**
   (identical to the previous run's). diff-db: +2 acronyms, +2 links, +1 alias rule. → `7240/*.patch`.
 - 12:55Z: unit tests on the v2 tree started (`:sefariasqlite:jvmTest :otzariasqlite:jvmTest`), concurrently with v1.
+- 13:01Z: tests on the v2 tree (beabce5f + 6805 + 6604 + 7556A): `:sefariasqlite:jvmTest` **1272/0**, `:otzariasqlite:jvmTest` **202/0** (SefariaStrayPercentMarkersTest 5/5, SefariaVersionsImportTest 7/7,
+  SefariaUnletteredParagraphsTest 2/2, HavroutaSandwichRunsTest 6/6, HavroutaCuratedContinuationsTest 4/4). Release commit beabce5f alone: 1264 + 196 = 1460/0 → the fix tree adds exactly its 14 new tests.
+- 13:03–13:05Z: test-only commits on beabce5f (`tests/release_commit_tests.log`): 6805 test commit → SefariaVersionsImportTest **1/7 fails** (edition keeps '%');
+  6604 test commit → HavroutaSandwichRunsTest **does not compile** (calls `extendHavroutaSandwichRuns`, added by the fix commit); 7556 test commit → SefariaUnletteredParagraphsTest **1/2 fails**.
+- 13:06–13:22Z: on the current `otzaria` head 1ccca151 (`tests/current_head_tests.log`): head alone 1547/0; r6805 `:sefariasqlite:jvmTest` 1273/0; r6604 `:otzariasqlite:jvmTest` 286/0
+  (Sandwich 6/6, Curated 4/4, head's HavroutaWordCoverageTest 7/7); r7556 `:sefariasqlite:jvmTest` 1269/0.
+- 13:30Z: v1 in `appendOtzariaLines` (Sefaria phase done).

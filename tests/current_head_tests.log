@@ -1,0 +1,33 @@
+=== rhead-full (1ccca151) 13:06:03
+rc=0
+   HavroutaCuratedContinuationsTest[jvm] 4/4
+   HavroutaFormattingWarningTest[jvm] 15/15
+   HavroutaRealignTest[jvm] 12/12
+   HavroutaUnmatchedTractateTest[jvm] 2/2
+   HavroutaWordCoverageCorpusProbe[jvm] 1/1
+   HavroutaWordCoverageTest[jvm] 7/7
+   HavroutaYerushalmiTest[jvm] 7/7
+   SefariaVersionsImportTest[jvm] 6/6
+  total 1547 failed 0
+=== r6805 (78a88846) 13:14:16
+rc=0
+   SefariaStrayPercentMarkersTest[jvm] 5/5
+   SefariaVersionsImportTest[jvm] 7/7
+  total 1273 failed 0
+=== r6604 (3cadcaba) 13:18:39
+rc=0
+   HavroutaCuratedContinuationsTest[jvm] 4/4
+   HavroutaFormattingWarningTest[jvm] 15/15
+   HavroutaRealignTest[jvm] 12/12
+   HavroutaSandwichRunsTest[jvm] 6/6
+   HavroutaUnmatchedTractateTest[jvm] 2/2
+   HavroutaWordCoverageCorpusProbe[jvm] 1/1
+   HavroutaWordCoverageTest[jvm] 7/7
+   HavroutaYerushalmiTest[jvm] 7/7
+  total 286 failed 0
+=== r7556 (b535a130) 13:20:16
+rc=0
+   SefariaUnletteredParagraphsTest[jvm] 2/2
+   SefariaVersionsImportTest[jvm] 6/6
+  total 1269 failed 0
+ALLDONE
