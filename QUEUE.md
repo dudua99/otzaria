@@ -1,9 +1,11 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7558c bug (16.12 PRIORITY: new in 0.9.99, calendar events panel selector not centred when it wraps; notes/7558c.md; result prbody/7558c-fix)
 6155sh bug (16.12 PRIORITY: real-app shots for READY 6155nt (issue #6155), code unchanged; notes/6155sh.md; result prbody/6155sh-shots)
 7029r2 bug (16.12 PRIORITY: continue 7029r, which tested only with focus on global shortcuts; reproduce primaryFocus==null after the focused plugin-tab subtree detaches, then a missing-file PDF tab + ctrl+w; notes/7029r2.md; result prbody/7029r2-fix)
 7315a bug (16.12 PRIORITY: SA-commentary section labels not linked (book 3855 idx 7458, "סעיף נ"); diagnose on v43 whether app or library; app → root fix; notes/7315a.md; result prbody/7315a-fix)
+7556a bug (16.12: library prep, "תשובות רש"י" letter headings inside simanim, source vs ours; notes/7556a.md; result prbody/7556a-fix)
 6778b bug (16.12 PRIORITY: linker, plain "דלעיל (דף X)" in a single-tractate commentary → same tractate; reporter examples 7541/315 and 2162/4554; notes/6778b.md; result prbody/6778b-fix)
 7385nc2 bug (16.12 PRIORITY — #7385 option ב: ALT.patch instead of swallowing the key; notes/7385nc2.md; result prbody/7385nc2-fix)
 7500sh bug (16.12 PRIORITY — real-app shots for READY 7500s16, code unchanged; notes/7500sh.md; result prbody/7500sh-shots)
