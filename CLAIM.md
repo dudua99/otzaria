@@ -1,2 +1,1 @@
-claim qa-7514dd
-2026-12-16T10:38:12Z UTC: worker 00-D QA of prbody/7514dd-fix (fix/pdf-scrollbar-text-look-7514 @ c16a1ecdc) per QA.md
+done: prbody/7514dd-qa 29640e089dec3811e0ee5a23255907eecd0649a6 (branch head 96337f3e7)
