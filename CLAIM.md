@@ -1,1 +1,1 @@
-2026-12-16T07:22:57Z worker 00-C: fix 7397r3 (#7397 plugin store white until library update/index merge ends) per notes/7397r3.md -> prbody/7397r3-fix
+2026-12-16T07:25:24Z done: prbody/7397r3-fix 185db6fba0832f5a259e36d366b7619cf10aa69d (NOT READY, Windows-only)
