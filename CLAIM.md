@@ -360,3 +360,5 @@ FOR THE COORDINATOR: every PR listed for these skipped ta7 files is now CLOSED (
   test/tzurat_hadaf/integrated_page_database_test.dart (#7166)
   test/tzurat_hadaf/talmud_daf_repository_test.dart (#7166)
 Also closed: #6841, #7273 (other files listed with them still have an open PR: #6840/#6890, #3442/#6554).
+
+## T1 16.12 21:46Z — taking the 3 new unaudited files: test/book_common/utils/link_anchor_round4_test.dart, test/pdf_book/pdf_missing_file_focus_test.dart, test/pdf_book/pdf_scrollbar_text_look_test.dart
