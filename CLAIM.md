@@ -19,25 +19,25 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T16:27:43Z
+## auto heartbeat 2026-12-16T16:47:49Z
 pipeline step: v1-rest
 ```
-Info: (DatabaseGenerator) Book 5874 'קיצור ש״ע ילקוט יוסף החדש - יורה דעה': 8000/8637 lines (92%)
-Info: (DatabaseGenerator) Book 7453 'שמירת שבת כהלכתה - א': 1000/5301 lines (18%)
-Info: (DatabaseGenerator) Book 7453 'שמירת שבת כהלכתה - א': 2000/5301 lines (37%)
-Info: (DatabaseGenerator) Book 7453 'שמירת שבת כהלכתה - א': 3000/5301 lines (56%)
-Info: (DatabaseGenerator) Book 7453 'שמירת שבת כהלכתה - א': 4000/5301 lines (75%)
-Info: (DatabaseGenerator) Book 7453 'שמירת שבת כהלכתה - א': 5000/5301 lines (94%)
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 2000/12927 lines (15%)
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 4000/12927 lines (30%)
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 6000/12927 lines (46%)
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 8000/12927 lines (61%)
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 10000/12927 lines (77%)
-Info: (DatabaseGenerator) Book 7595 'שמירת שבת כהלכתה - מפתחות': 12000/12927 lines (92%)
-Info: (DatabaseGenerator) books 66/2967 (2.2%) · lines 476.7K · toc 37.5K · elapsed 19:18 · eta ~14:08:52
-Info: (DatabaseGenerator) books 87/2967 (2.9%) · lines 499.9K · toc 42.5K · elapsed 20:24 · eta ~11:15:18
-Info: (DatabaseGenerator) books 114/2967 (3.8%) · lines 522.4K · toc 46.9K · elapsed 21:26 · eta ~8:56:44
+Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 2000/10206 lines (19%)
+Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 4000/10206 lines (39%)
+Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 6000/10206 lines (58%)
+Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 8000/10206 lines (78%)
+Info: (DatabaseGenerator) Book 7920 'מהרא״ח': 10000/10206 lines (97%)
+Info: (DatabaseGenerator) Book 5976 'שער הציון': 2000/18681 lines (10%)
+Info: (DatabaseGenerator) Book 5976 'שער הציון': 4000/18681 lines (21%)
+Info: (DatabaseGenerator) Book 5976 'שער הציון': 6000/18681 lines (32%)
+Info: (DatabaseGenerator) Book 5976 'שער הציון': 8000/18681 lines (42%)
+Info: (DatabaseGenerator) Book 5976 'שער הציון': 10000/18681 lines (53%)
+Info: (DatabaseGenerator) Book 5976 'שער הציון': 12000/18681 lines (64%)
+Info: (DatabaseGenerator) Book 5976 'שער הציון': 14000/18681 lines (74%)
+Info: (DatabaseGenerator) Book 5976 'שער הציון': 16000/18681 lines (85%)
+Info: (DatabaseGenerator) Book 5976 'שער הציון': 18000/18681 lines (96%)
+Info: (DatabaseGenerator) books 539/2967 (18.1%) · lines 901.3K · toc 189.2K · elapsed 41:13 · eta ~3:05:42
                total        used        free      shared  buff/cache   available
-Mem:              15           7           1           0           6           8
-/dev/vda        252G   42G   28G  61% /
+Mem:              15           8           1           0           6           7
+/dev/vda        252G   43G   27G  62% /
 ```
