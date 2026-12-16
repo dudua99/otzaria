@@ -10,3 +10,6 @@ next: apt deps (libgtk-3-dev) for native assets -> run test fail/pass, commit fi
 done so far:
 - 1909f7c76 test (fails on fa467a053: 4 cases), 638d5b509 fix (11/11 pass), d95e10213 ui_lint dead baseline entry removed; analyze/format/ui_lint --check clean
 next: related suites (38 files importing search menu/dialog) branch vs base ../base upstream/dev: flutter test -j 1 $(cat list) ; then real shots per SHOTS.md (library download running ~/dl)
+2026-12-16T23:05:25Z heartbeat: wip/fix-7633c d95e10213
+running: related suites (bash ~/suites.sh: 37 files, branch then base ../base) + real shots BEFORE (bash ~/shots/run_phase.sh before, worktree ~/shots_wt @ upstream/dev 49c9d9cd8; test file = local only, will be in REPORT)
+next: AFTER = cherry-pick 79bd514ed fa467a053 1909f7c76 638d5b509 d95e10213 onto 49c9d9cd8, run phase after; then merge-tree vs open PRs #7534 #6969, BODY/VERDICT
