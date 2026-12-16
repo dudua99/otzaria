@@ -178,3 +178,5 @@ test/find_ref/find_ref_db_isolate_shared_queries_test.dart | kept | T2 16.12 (fu
 test/find_ref/global_alt_toc_prune_test.dart | kept | T2 16.12 (full read; oracle-based)
 test/find_ref/find_ref_personal_books_test.dart | kept | T2 16.12 (full read)
 ## T2 (16.12 ~08:00Z) next takes: test/find_ref/find_ref_personal_ranking_test.dart. Others: skip it.
+test/find_ref/find_ref_personal_ranking_test.dart | kept | T2 16.12 (full read; :1000 'ספר מועדף שאינו בתוצאות' is subsumed in intent by :1025 'מאגר ריק או העדפות לספרים אחרים' — left as-is, see earlier run's note)
+## T2 (16.12 ~08:05Z) next takes: test/semantic_search/semantic_model_upgrade done; now in_book_semantic_search_dialog, semantic_passage_model_download. Others: skip these.
