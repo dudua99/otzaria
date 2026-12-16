@@ -286,20 +286,36 @@ class SearchNavigationTree extends StatelessWidget {
     for (final sub in projection.orderedSubCategories) {
       final subPath = _catalogue.of(sub).facet;
       final count = facetCounts[subPath] ?? 0;
-      final leadsToSelection = _leadsToSelection(subPath, selectedPaths);
       if (count == 0 && !_isPinned(subPath, pinnedPaths)) continue;
-      // ספירה שמקורה רק בספק חיצוני (היברובוקס) יכולה לשבת על קטגוריה שאין
-      // תחתיה שום שורה נראית — הענף העמוק אינו בקטלוג המקומי, או שהספר אינו
-      // ספר ספרייה. בלי ילדים נראים אין חץ הרחבה; הלחיצה על השורה עצמה
-      // מסננת ומציגה את התוצאות.
-      final hasChildren = _hasVisibleChildren(sub, pinnedPaths);
-      final isExpanded =
-          hasChildren && (expansion[subPath] ?? leadsToSelection);
+      final isExpanded = _isExpanded(sub, selectedPaths, pinnedPaths);
+      // תיקייה פתוחה שכל תוכנה הגלוי הוא תת-תיקייה פתוחה אחת מוצגת יחד
+      // איתה בשורה אחת ("תנ"ך › ראשונים"), כדי ש"הרחב הכל" לא יציג גם
+      // תיקייה וגם את תוכנה היחיד (#6818).
+      final chain = [sub];
+      while (isExpanded) {
+        final only = _singleVisibleSubCategory(chain.last, pinnedPaths);
+        if (only == null || !_isExpanded(only, selectedPaths, pinnedPaths)) {
+          break;
+        }
+        chain.add(only);
+      }
       rows.add(
-        _FlatRow.category(sub, level + 1, count, isExpanded, hasChildren),
+        _FlatRow.category(
+          chain,
+          level + 1,
+          count,
+          isExpanded,
+          _hasVisibleChildren(sub, pinnedPaths),
+        ),
       );
       if (isExpanded) {
-        _flattenChildren(sub, level + 1, rows, selectedPaths, pinnedPaths);
+        _flattenChildren(
+          chain.last,
+          level + 1,
+          rows,
+          selectedPaths,
+          pinnedPaths,
+        );
       }
     }
     for (final book in projection.orderedBooks) {
@@ -308,6 +324,20 @@ class SearchNavigationTree extends StatelessWidget {
       if (count == 0 && !pinnedPaths.contains(facet)) continue;
       rows.add(_FlatRow.book(book, facet, count, level + 1));
     }
+  }
+
+  // ספירה שמקורה רק בספק חיצוני (היברובוקס) יכולה לשבת על קטגוריה שאין
+  // תחתיה שום שורה נראית — הענף העמוק אינו בקטלוג המקומי, או שהספר אינו
+  // ספר ספרייה. בלי ילדים נראים אין חץ הרחבה; הלחיצה על השורה עצמה
+  // מסננת ומציגה את התוצאות.
+  bool _isExpanded(
+    Category category,
+    _FacetPathIndex selectedPaths,
+    _FacetPathIndex pinnedPaths,
+  ) {
+    final facet = _catalogue.of(category).facet;
+    return _hasVisibleChildren(category, pinnedPaths) &&
+        (expansion[facet] ?? _leadsToSelection(facet, selectedPaths));
   }
 
   /// האם לקטגוריה יש לפחות שורה נראית אחת מתחתיה — אותם תנאים בדיוק
@@ -363,11 +393,11 @@ class SearchNavigationTree extends StatelessWidget {
           context,
           row,
           KeyedSubtree(
-            key: ValueKey(_catalogue.of(row.category!).path),
+            key: ValueKey(_catalogue.of(row.chain.first).path),
             // level-1: תיקיות עליונות מתחילות ב-0 (השורש הוא כותרת, לא רמה).
             child: _buildCategoryHeader(
               context,
-              row.category!,
+              row.chain,
               row.level - 1,
               row.count,
               isExpanded: row.isExpanded,
@@ -477,10 +507,11 @@ class SearchNavigationTree extends StatelessWidget {
     final paths = <String>{
       for (final row in rows)
         if (row.isExpanded)
-          switch (row.category) {
-            final category? => _catalogue.of(category).facet,
-            null => row.facet!,
-          },
+          // כל התיקיות בשורה משולבת פתוחות.
+          if (row.chain.isEmpty)
+            row.facet!
+          else
+            for (final category in row.chain) _catalogue.of(category).facet,
       for (final entry in expansion.entries)
         if (entry.value) entry.key,
     };
@@ -533,7 +564,7 @@ class SearchNavigationTree extends StatelessWidget {
 
   Widget _buildCategoryHeader(
     BuildContext context,
-    Category category,
+    List<Category> chain,
     int level,
     int count, {
     required bool isExpanded,
@@ -547,9 +578,12 @@ class SearchNavigationTree extends StatelessWidget {
           )
         : null;
 
-    final facet = _catalogue.of(category).facet;
+    // בשורה משולבת הסינון הוא לפי התיקייה האחרונה, או לפי תיקייה בשרשרת
+    // שכבר נבחרה — כך Ctrl+לחיצה מבטלת אותה.
+    final facets = [for (final c in chain) _catalogue.of(c).facet];
+    final facet = facets.firstWhere(_isSelected, orElse: () => facets.last);
     return NavTreeTile.category(
-      title: category.title,
+      title: chain.map((c) => c.title).join(' › '),
       level: level,
       indentPerLevel: _indentPerLevel,
       isSelected: _isSelected(facet),
@@ -559,7 +593,8 @@ class SearchNavigationTree extends StatelessWidget {
       trailing: loadingTrailing,
       onTap: () =>
           _isMultiSelectPressed() ? onToggleFacet(facet) : onSetFacet(facet),
-      onToggleExpand: () => _toggleExpand(category, isExpanded),
+      // הפתיחה של התיקייה הראשונה יורדת בשרשרת, והסגירה שלה סוגרת את השורה.
+      onToggleExpand: () => _toggleExpand(chain.first, isExpanded),
     );
   }
 
@@ -839,7 +874,9 @@ enum _FlatRowKind { rootHeader, category, book, extraCategory, extraBook }
 /// המקובץ (פינות מעוגלות בקצוות ומפריד בין שורות), כמו במסך הספרייה.
 class _FlatRow {
   final _FlatRowKind kind;
-  final Category? category;
+
+  /// התיקיות שבשורת קטגוריה, מהעליונה לאחרונה (יותר מאחת בשורה משולבת).
+  final List<Category> chain;
   final Book? book;
   final String? facet;
   final String? extraTitle;
@@ -852,7 +889,7 @@ class _FlatRow {
 
   _FlatRow._({
     required this.kind,
-    this.category,
+    this.chain = const [],
     this.book,
     this.facet,
     this.extraTitle,
@@ -866,14 +903,14 @@ class _FlatRow {
     : this._(kind: _FlatRowKind.rootHeader, count: count);
 
   _FlatRow.category(
-    Category category,
+    List<Category> chain,
     int level,
     int count,
     bool isExpanded,
     bool hasChildren,
   ) : this._(
         kind: _FlatRowKind.category,
-        category: category,
+        chain: chain,
         level: level,
         count: count,
         isExpanded: isExpanded,

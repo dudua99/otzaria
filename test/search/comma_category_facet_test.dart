@@ -279,7 +279,8 @@ Future<void> main() async {
       },
       onToggleExpand: (path, isExpanded) => toggles.add((path, isExpanded)),
     );
-    expect(find.text('סימנים'), findsOneWidget);
+    // כל הענף פתוח אל הבחירה ומוצג בשורה אחת שמסתיימת בסימנים (#6818).
+    expect(find.textContaining(RegExp(r'› סימנים$')), findsOneWidget);
 
     await tester.tap(find.byTooltip('כווץ הכל'));
     await tester.pump();
