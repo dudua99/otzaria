@@ -287,3 +287,10 @@ test/tzurat_hadaf/talmud_daf_view_test.dart | kept | batch ta7-13..15
  pdf_outline_lazy_list_test:746 dark case uses AppThemeData.light; talmud_daf_view_test:756 vacuous budget disjunction; talmud_daf_bloc_test:81 name vs input;
  print_pdf_source_test:82 dup of :116 (1,2); printing_screen_print_progress_test:433 weak routeResult; history_location_resolver_test:175 self-set assert; commentary_print_builder:124/154 refactor)
 (base-vs-branch runs: only the touched files, not whole folders; no lcov comparison)
+
+## RUN T2 (16.12 06:51Z-)
+test/tzurat_hadaf/daf_selection_actions_test.dart | kept | T2 16.12 (full read, 36 cases; :219 isNot(8) is implied by lib:484 null column, :655 asserts isNull)
+test/tzurat_hadaf/daf_selection_host_view_test.dart | batch ta7-16 (FIX-WEAK x1 :399 greaterThan(5)->11, branch test/audit-tzurat-hadaf-ta7-16, prbody/ta7-16-fix READY)
+test/tzurat_hadaf/integrated_shared_fonts_test.dart | kept | T2 16.12 (full read)
+test/tzurat_hadaf/r031_artifact_compatibility_test.dart | kept | T2 16.12 (full read; opt-in corpus test, skipped without OTZARIA_R031_ROOT)
+ta7 area: every test file now has a ledger line. Noted candidates above remain unverified; talmud_daf_bloc_test:81 resolved KEEP (broken-db half covered by next test :90).
