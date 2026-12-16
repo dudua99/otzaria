@@ -1,2 +1,2 @@
-UTC 2026-12-16T12:51:11Z
-worker T2: new QA of ta7-9 (branch head 9558bcf5a) — in progress
+UTC 2026-12-16T13:16:25Z
+worker T2: done: QA ta7-9 READY (branch 9558bcf5a), prbody/ta7-9-qa 72935f32c
