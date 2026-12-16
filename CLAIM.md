@@ -22,25 +22,25 @@ done so far:
 next: wait for pipeline2 (v1 rest -> v2 rest -> cmp -> compress -> producePatchAndVerify); then app probe on v1/v2 (work/app/*.dart, run in /home/user/app),
   full :sefariasqlite:jvmTest on the fix branch, DELTA/VERDICT/PR_BODY -> prbody/lib7315
 
-## auto heartbeat 2026-12-16T14:27:45Z
+## auto heartbeat 2026-12-16T14:47:48Z
 pipeline step: v1-rest
 ```
-Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 8000/19912 lines (40%)
-Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 10000/19912 lines (50%)
-Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 12000/19912 lines (60%)
-Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 14000/19912 lines (70%)
-Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 16000/19912 lines (80%)
-Info: (DatabaseGenerator) Book 5994 'דברי יואל על המועדים': 18000/19912 lines (90%)
-Info: (DatabaseGenerator) books 586/2967 (19.7%) · lines 991.0K · toc 205.0K · elapsed 36:30 · eta ~2:28:20
-Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 2000/17411 lines (11%)
-Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 4000/17411 lines (22%)
-Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 6000/17411 lines (34%)
-Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 8000/17411 lines (45%)
-Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 10000/17411 lines (57%)
-Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 12000/17411 lines (68%)
-Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 14000/17411 lines (80%)
-Info: (DatabaseGenerator) Book 5995 'דברי יואל על התורה': 16000/17411 lines (91%)
+Info: (DatabaseGenerator) books 851/2967 (28.6%) · lines 1.3M · toc 269.3K · elapsed 53:11 · eta ~2:12:12
+Info: (DatabaseGenerator) Book 8110 'מדרש תלפיות חלק א': 1000/7155 lines (13%)
+Info: (DatabaseGenerator) Book 8110 'מדרש תלפיות חלק א': 2000/7155 lines (27%)
+Info: (DatabaseGenerator) Book 8110 'מדרש תלפיות חלק א': 3000/7155 lines (41%)
+Info: (DatabaseGenerator) Book 8110 'מדרש תלפיות חלק א': 4000/7155 lines (55%)
+Info: (DatabaseGenerator) Book 8110 'מדרש תלפיות חלק א': 5000/7155 lines (69%)
+Info: (DatabaseGenerator) Book 8110 'מדרש תלפיות חלק א': 6000/7155 lines (83%)
+Info: (DatabaseGenerator) Book 8110 'מדרש תלפיות חלק א': 7000/7155 lines (97%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 9000/88183 lines (10%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 18000/88183 lines (20%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 27000/88183 lines (30%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 36000/88183 lines (40%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 45000/88183 lines (51%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 54000/88183 lines (61%)
+Info: (DatabaseGenerator) Book 7414 'מיקרופדיה תלמודית': 63000/88183 lines (71%)
                total        used        free      shared  buff/cache   available
 Mem:              15           7           1           0           6           7
-/dev/vda        252G   54G   15G  79% /
+/dev/vda        252G   55G   15G  79% /
 ```
