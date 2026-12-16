@@ -19,25 +19,25 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T18:08:10Z
+## auto heartbeat 2026-12-16T18:28:16Z
 pipeline step: v1-rest
 ```
-Info: (DatabaseGenerator) Book 7997 'שלמי כהן בבא בתרא': 14000/16300 lines (85%)
-Info: (DatabaseGenerator) Book 7997 'שלמי כהן בבא בתרא': 16000/16300 lines (98%)
-Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 2000/12346 lines (16%)
-Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 4000/12346 lines (32%)
-Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 6000/12346 lines (48%)
-Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 8000/12346 lines (64%)
-Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 10000/12346 lines (80%)
-Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 12000/12346 lines (97%)
-Info: (DatabaseGenerator) books 2187/2967 (73.7%) · lines 3.2M · toc 592.4K · elapsed 2:01:38 · eta ~43:22
-Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 2000/12870 lines (15%)
-Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 4000/12870 lines (31%)
-Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 6000/12870 lines (46%)
-Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 8000/12870 lines (62%)
-Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 10000/12870 lines (77%)
-Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 12000/12870 lines (93%)
+Info: (DatabaseGenerator) Book 7556 'קובץ שיטות קמאי על שבת': 15000/29186 lines (51%)
+Info: (DatabaseGenerator) Book 7556 'קובץ שיטות קמאי על שבת': 18000/29186 lines (61%)
+Info: (DatabaseGenerator) Book 7556 'קובץ שיטות קמאי על שבת': 21000/29186 lines (71%)
+Info: (DatabaseGenerator) Book 7556 'קובץ שיטות קמאי על שבת': 24000/29186 lines (82%)
+Info: (DatabaseGenerator) Book 7556 'קובץ שיטות קמאי על שבת': 27000/29186 lines (92%)
+Info: (DatabaseGenerator) books 2285/2967 (77.0%) · lines 3.7M · toc 670.7K · elapsed 2:20:52 · eta ~42:02
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 1000/5091 lines (19%)
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 2000/5091 lines (39%)
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 3000/5091 lines (58%)
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 4000/5091 lines (78%)
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 5000/5091 lines (98%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 4000/33158 lines (12%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 8000/33158 lines (24%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 12000/33158 lines (36%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 16000/33158 lines (48%)
                total        used        free      shared  buff/cache   available
 Mem:              15           8           1           0           5           7
-/dev/vda        252G   45G   25G  65% /
+/dev/vda        252G   45G   24G  66% /
 ```
