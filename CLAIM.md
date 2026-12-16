@@ -1,2 +1,2 @@
-claim fix-7556a
-2026-12-16T11:27:01Z worker 00-C: library prep #7556 per notes/7556a.md
+done: prbody/7556a-fix 52775ba66a0ef1d462c974d605ad5e1b60156ec1
+2026-12-16T12:09:07Z worker 00-C
