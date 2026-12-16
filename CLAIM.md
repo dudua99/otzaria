@@ -138,3 +138,16 @@ test/plugins/services/plugin_lazy_activation_service_test.dart | kept | T3 16.12
 test/plugins/services/plugin_startup_contributions_service_test.dart | kept | T3 16.12 (all bodies read)
 test/plugins/services/plugin_correction_recovery_test.dart | batch ta12-5 (הסרת כפילות 1)
 T3 16.12: all 121 files of ta12 are now in a ledger (this one or claim/ta2) — ta12 audit COMPLETE.
+## T1 (16.12, 08:35Z) — results for my 12 files
+test/plugins/services/plugin_text_occurrence_service_test.dart | kept | T1 (full read)
+test/plugins/services/plugin_text_reader_registry_test.dart | kept | T1 (full read)
+test/plugins/services/plugin_toolbar_registry_test.dart | kept | T1 (full read)
+test/plugins/services/plugin_when_condition_filtering_test.dart | kept | T1 (full read)
+test/plugins/services/reader_location_tracker_pdf_page_test.dart | kept | T1 (full read)
+test/plugins/services/reader_location_tracker_test.dart | kept | T1 (full read)
+test/plugins/services/reader_selection_service_test.dart | kept | T1 (full read)
+test/plugins/services/reader_section_content_tracker_test.dart | batch ta12-21 (FIX-WEAK forgetBook, 7925f71bb; forgetBook is dead code)
+test/plugins/services/text_source_map_engine_test.dart | batch ta12-21 (REMOVE-DUP :56 vs text_source_map_service_test:28, efbf75d62)
+test/plugins/services/webview2_creation_diagnostics_test.dart | batch ta12-21 (FIX-WEAK :103 hasLength(2), 60c067abf)
+NOTE T1: batch ta12-21 → branch test/audit-plugins-services-ta12-21 @60c067abf, prbody/ta12-21-fix READY. Flaky on clean dev: webview2_creation_diagnostics_test 'record logged folder conflict adds a holders entry after it' (fails ~2/4 runs on base). test/plugins/services coverage on base is non-deterministic (~170 lines in lib/search, tantivy_data_provider).
+RELEASED by T1 (not audited, free to take): test/plugins/services/plugin_suspend_confirmation_test.dart, test/plugins/services/plugin_zstd_extraction_test.dart
