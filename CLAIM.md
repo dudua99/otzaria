@@ -1,1 +1,2 @@
 claimed 2026-12-16T07:27:10Z by worker 00-C: fix 7424a (find-ref with attached separateRoot library)
+2026-12-16T08:01:32Z NOTE from a different run (session 01CtmocjJXRoaJw1eMjtKigA, also labelled 00-C): by mistake this run worked on 7424a without claiming it and pushed prbody/7424a-fix a3f996491217630b5e510ca7492654a61c0f757e (NOT READY / ALREADY FIXED: a0dd4fe0e PR #4218, reproduced on 0.9.98.3 + v43, bisected). The claim above still belongs to its owner; the coordinator decides which result to keep.
