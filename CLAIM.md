@@ -1,2 +1,2 @@
-2026-12-16T07:47:06Z
-qa-7385nc2: independent QA of prbody/7385nc2-fix (branch fix/selection-edge-null-check-7385 @ 8518b958c) per QA.md. Worker 00-E.
+2026-12-16T08:27:24Z
+done: prbody/7385nc2-qa  (READY, no new commits on fix/selection-edge-null-check-7385 @ 8518b958c)
