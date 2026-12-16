@@ -1,2 +1,2 @@
-Wed Dec 16 13:03:10 UTC 2026
-worker 00-B: fix-7317l library prep (SA section headings for חוות דעת derived from links) per notes/7317.md
+Wed Dec 16 13:31:49 UTC 2026
+done: prbody/7317l-fix 3dfe091ed (NOT READY / LIBRARY: SeforimLibrary patch prepared, no push)
