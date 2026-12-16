@@ -1,0 +1,145 @@
+lib=/root/.local/share/otzaria/books
+config {left: משנה ברורה, right: ביאור הלכה, bottom: שער הציון, bottomRight: null}
+tabs=2 current=0
+none#0 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+none#1 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+none#2 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+none#3 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+none#4 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+none#5 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+none#6 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+none#7 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+none#8 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+none#9 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#0 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#1 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#2 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#3 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#4 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#5 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#6 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#7 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#8 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+hold#9 viewers=0 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=FocusNode#4c546([PRIMARY FOCUS])(context: Focus, PRIMARY FOCUS) ev=| hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#0 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#1 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#2 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#3 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#4 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#5 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#6 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#7 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#8 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+c0#9 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#0 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#1 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#2 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#3 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#4 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#5 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#6 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#7 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#8 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+c1#9 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#0 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#1 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#2 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#3 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#4 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#5 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#6 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#7 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#8 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+c2#9 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#0 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#1 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#2 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#3 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#4 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#5 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#6 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#7 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#8 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target משנה ברורה rect=Rect.fromLTRB(1252.6, 96.0, 1501.0, 736.3)
+dragc0#9 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#0 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#1 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#2 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#3 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#4 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#5 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#6 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#7 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#8 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target ביאור הלכה rect=Rect.fromLTRB(24.0, 96.0, 272.4, 736.3)
+dragc1#9 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#0 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#1 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#2 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#3 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#4 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#5 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#6 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#7 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#8 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+  target שער הציון rect=Rect.fromLTRB(0.0, 752.3, 1501.0, 995.0)
+dragc2#9 viewers=3 afterCtrlTab=1 afterCtrlShiftTab=0 OK pf=PageShapeContentFocus ev=hw:KeyDownEvent:c1s0 late:c1s0 hw:KeyUpEvent:c1s0 | hw:KeyDownEvent:c1s1 late:c1s1 hw:KeyUpEvent:c1s1
+MATRIX {none: 10/10, hold: 10/10, c0: 10/10, c1: 10/10, c2: 10/10, dragc0: 10/10, dragc1: 10/10, dragc2: 10/10}
+finished
