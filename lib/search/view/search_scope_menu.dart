@@ -732,7 +732,7 @@ class _ScopeMenuPanelState extends State<_ScopeMenuPanel> {
 
   /// כמה הרשימה צרה מהתפריט בכל צד (רצועת פס הגלילה, כשיש מה לגלול).
   /// שורת השמירה שמתחתיה מקבלת אותו ריווח, כדי שתתיישר לשורות שמעליה.
-  EdgeInsets _listInset = EdgeInsets.zero;
+  EdgeInsetsDirectional _listInset = EdgeInsetsDirectional.zero;
 
   bool _onListMetrics(ScrollMetricsNotification notification) {
     if (notification.depth != 0) return false;
@@ -741,12 +741,15 @@ class _ScopeMenuPanelState extends State<_ScopeMenuPanel> {
     if (panel is! RenderBox || viewport is! RenderBox) return false;
     final panelLeft = panel.localToGlobal(Offset.zero).dx;
     final viewportLeft = viewport.localToGlobal(Offset.zero).dx;
-    final inset = EdgeInsets.only(
-      left: math.max(0, viewportLeft - panelLeft),
-      right: math.max(
-        0,
-        panelLeft + panel.size.width - viewportLeft - viewport.size.width,
-      ),
+    final left = math.max(0.0, viewportLeft - panelLeft);
+    final right = math.max(
+      0.0,
+      panelLeft + panel.size.width - viewportLeft - viewport.size.width,
+    );
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final inset = EdgeInsetsDirectional.only(
+      start: rtl ? right : left,
+      end: rtl ? left : right,
     );
     if (inset != _listInset) setState(() => _listInset = inset);
     return false;
@@ -1322,7 +1325,7 @@ class _ScopeMenuPanelState extends State<_ScopeMenuPanel> {
           ),
           const Divider(height: 1),
           Padding(
-            padding: showsList ? _listInset : EdgeInsets.zero,
+            padding: showsList ? _listInset : EdgeInsetsDirectional.zero,
             child: _buildRow(
               context,
               _saveItem(),
