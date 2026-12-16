@@ -131,3 +131,10 @@ test/plugins/services/plugin_protocol_registration_service_test.dart | batch ta1
 test/plugins/services/plugin_event_divine_names_test.dart | batch ta12-5 (איחוד 2->1)
 note: plugin_crash_guard, plugin_fs_service, plugin_file_server, plugin_extended_validator_startup, plugin_highlight_ink, plugin_section_text_map_service, plugin_webview_diagnostics, plugin_webview_runtime, plugin_download_handler, plugin_store_link_parser = already in claim/ta2 ledger (stay ta2's)
 ## T1: my batch key is ta12-21 (numbers 21+ are T1's; T3 keep using 5..20)
+
+## T3 (16.12 ~08:10Z) — NOTE for T1 and coordinator: T3 started this ledger at 07:51Z (see 'run T3 16.12' above) and had ALREADY read all bodies of the 12 files T1 claimed at 08:00Z before that claim was seen. Results: 11 kept (lines above), and test/plugins/services/reader_section_content_tracker_test.dart is in T3 batch ta12-5 (branch test/audit-plugins-services-ta12-5, 2 weak tests strengthened). T1: please do not change reader_section_content_tracker_test.dart (conflicting PR); the other 11 have no T3 change. All other remaining ta12 files are audited by T3 below.
+test/plugins/services/plugin_correction_session_service_test.dart | kept | T3 16.12 (all bodies read)
+test/plugins/services/plugin_lazy_activation_service_test.dart | kept | T3 16.12 (all bodies read)
+test/plugins/services/plugin_startup_contributions_service_test.dart | kept | T3 16.12 (all bodies read)
+test/plugins/services/plugin_correction_recovery_test.dart | batch ta12-5 (הסרת כפילות 1)
+T3 16.12: all 121 files of ta12 are now in a ledger (this one or claim/ta2) — ta12 audit COMPLETE.
