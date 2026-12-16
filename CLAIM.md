@@ -10,3 +10,4 @@ done so far:
 - root cause: 0c476e1ec page-shape early return; reading_screen skips when _viewBlurred (7de8d5af6)
 next: base check with _viewBlurred gate disabled (../base), related suites branch vs base, analyze/format/ui_lint, merge-tree open PRs, prbody
 2026-12-16T17:03:44Z RUNNING: related suites (114 files, /tmp/related.txt = tests importing text_book_screen/reading_screen + test/tabs + page_shape + plugin focus) with 'flutter test -j 1 -r expanded' on branch and ../base; logs /root/suite-branch.log /root/suite-base.log
+2026-12-16T17:20:05Z done: prbody/7323f-fix edd4205e5b0159d496da831d3d5ea42bcc884f5d (WINDOWS-LOCAL-RECHECK, branch fix/page-shape-tab-focus-7323 @ 2ac34eb79)
