@@ -24,3 +24,4 @@ next: counts, dart format/analyze/ui_lint, prbody/7584f-fix (BODY.md/VERDICT.md)
 - suite round 1 (branch 1822/~6/-2 vs base 1823/~6/-1): new failure global_alt_toc_prune_test 'מכסת תת-המחרוזת נשמרת מעבר לתקרה' — whole word anywhere promoted 'על נח' (substring tail #839). Fixed by commit 3: first query word counts only as title's first word. Sample now 8 changed queries, all OK.
 - RUNNING: branch suite again (/root/suite-branch2.log), base result kept (/root/suite-base.log)
 next: compare per-test names, write prbody/7584f-fix, push fix/find-ref-whole-word-before-prefix-7584
+2026-12-16T14:10:02Z done: prbody/7584f-fix 3daad20b61d9f112b51295c1a474f3eb8f1904f4 (branch fix/find-ref-whole-word-before-prefix-7584 @ 665c95de49)
