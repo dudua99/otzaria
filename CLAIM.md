@@ -175,3 +175,11 @@ test/search/snippet_builder_test.dart | batch ta6-6 (full read, run 4; changes c
 test/search/tantivy_search_results_empty_state_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
 test/search/text_painter_direction_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
 test/search/typing_layout_fix_suggestion_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+
+## RUN T2 (16.12 15:47Z–15:50Z)
+QA queue: every prbody/ta*-fix READY has a -qa; no -qa NOT READY → nothing to QA.
+ta6: every test/search file has a full-read ledger line or is on the open-PR skip list; no open candidates. Nothing to do.
+Skip-list check (T2 16.12 15:50Z): of the 212 test files in notes/testaudit-openprs.txt, 50 _test files are touched by NO currently open upstream PR (all 100 open PRs fetched via refs/pull/N/head, diff vs merge-base; 33 of the 58 listed PRs are closed). They stay skipped until the coordinator updates notes/testaudit-openprs.txt. ta6 ones:
+  freed (still skipped): test/search/reader_highlight_retry_test.dart
+  freed (still skipped): test/search/search_navigation_tree_sticky_header_test.dart
+  freed (still skipped): test/search/search_scope_menu_hint_test.dart
