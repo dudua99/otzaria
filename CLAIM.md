@@ -281,3 +281,4 @@ test/design_system/responsive/fixed_page_reader_responsive_test.dart | kept | T3
 test/workspaces/workspace_scope_test.dart | kept | T3 16.12 (full read; table of 9 id/name cases, only direct WorkspaceScope test)
 
 ## T2 16.12 18:58Z: reading test/navigation/tab_thumbnail_window_resize_test.dart (new on dev 16.12, no ledger line). Others: skip it.
+test/navigation/tab_thumbnail_window_resize_test.dart | kept | T2 16.12 full read (1 test, issue #7443, protected): end-to-end — leave reader wide → landscape thumbnail; resize → cache cleared (cloneFor null, bytes 0); leave again → portrait. Sibling test/core/windowing/tab_thumbnail_cache_test.dart:330 (#7443) is the unit case "resize while capturing" — different path (mid-capture vs after capture). Base: pass.
