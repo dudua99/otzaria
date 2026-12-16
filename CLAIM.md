@@ -1,1 +1,1 @@
-2026-12-16T04:38:32Z worker 00-D: QA of prbody/6965fq-fix (fix/plugin-blocked-navigation-message-6965 @ 1a532ce399) per QA.md -> prbody/6965fq-qa
+2026-12-16T04:39:03Z released by worker 00-D: no QA — branch already opened as PR #7405 and advanced 3 commits (wording per review) past 6965fq's 1a532ce39; a QA of the 6965fq state is moot. Coordinator: queue a fresh item if a QA of the PR head is wanted.
