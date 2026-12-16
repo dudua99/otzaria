@@ -11,3 +11,4 @@ done so far:
 - open-PR merge-tree: no NEW conflicts (5 PRs touch files: 7583 7530 7528 clean; 6554 3036 conflict same as on dev); analyze/format clean; ui_lint same as base
 - related suites (68 files): base 1021 pass/0 fail; branch run1 1025/1 (#844 lazy threshold: same-ref fixture → fixed in 86ef238ae: distinct refs; file 23/23)
 next: BEFORE shots run (base worktree = dev 2de93777c, /home/user/work/run_phase.sh), then AFTER on branch 86ef238ae; branch suite rerun /tmp/rel_branch2.log; then BODY/VERDICT + qa-shots/7621-real
+done: prbody/7621f-fix 92463a81d (branch fix/pdf-commentary-repeated-title-7621 @ 86ef238ae, shots qa-shots/7621-real deb89a3ee) 2026-12-16T19:49:24Z
