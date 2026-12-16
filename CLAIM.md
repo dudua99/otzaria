@@ -238,3 +238,5 @@ Full list of the 50 freed skip-list test files (area file), for the coordinator:
 ## RUN T2 (16.12 18:47Z–19:30Z)
 QA queue: no READY -fix without -qa (ta13-22-fix is NOT READY: open-PR file); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request — coordinator decisions only.
 ta6: no unaudited test file on upstream/dev 2de93777c (all in ledger or on the skip list); no open candidates. Helped ta8/ta9 (2 new files, kept; 2 ta9 dups verified, not batched) and ta4/ta5 (capture/benchmark tools noted).
+
+## T1 16.12 21:33Z — taking the 2 new unaudited files: test/search/advanced_search_multiword_alternative_test.dart, test/search/search_dialog_reset_filter_test.dart (other 4 unlisted search files are on the open-PR list)
