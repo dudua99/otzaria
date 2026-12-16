@@ -199,3 +199,16 @@ batches: ta10-17 tabs/models (test/audit-tabs-models-ta10-17 4bdaf79cc: searchin
 resolved KEEP after reading (do not redo): searching_tab_json_config:237 vs :51 (:237 has the saved preference set — different input); tab_decoder:63 vs pdf_tab_from_preserves_state:57 (each has a unique assertion: pageNumber via OpenedTab.fromJson vs savedLayoutMode; merging across files not worth it); tab_strip_split_integration:281/:316 vs reading_screen_split_drop:178 (fake leaves vs real PdfCommentatorsTabScreen, close-sibling path); reading_screen_move_tab_state:931 vs tab_swipe_detector:105 (real ReadingScreen vs bare detector); tab_swipe_detector:538 (timestamped 2-step pinch, could not prove redundant cheaply), :712 (part of log test); my_update_widget:223/:232 (invariants that survive a deliberate change of :216 values — kept as intent guards); link_target_report_dialog:940 (en locale run of the same identity checks); user_book_versions_catalog:675 (API choice per book kind); shamor data_provider:598/:625 (two different merge paths BackupImportMerge vs BackupMerge); openpgp_test:252 (different tamper input, crypto).
 STILL PENDING: none.
 test/reports/qa_app_draft_database_test.dart | kept | T3 16.12 (full read of the 15 remaining tests: each is a distinct durable-draft/queue scenario on the real DB; no overlap with report_draft_store_test / app_report_draft_lifecycle_test beyond setup)
+
+## RUN T2 (16.12 15:47Z–15:50Z)
+test/reports/fixtures/legacy_backup_gate.dart | kept (CI probe: copied by .github/workflows/reporting_qa.yml:229 into the legacy checkout)
+test/reports/reporting_test_pump.dart | kept (helper, used by 12)
+test/shamor_zachor/helpers/mishnah_tracking_fixture.dart | kept (helper, used by 5)
+test/update/signature/support/gpg_oracle.dart | kept (helper, used by 2)
+test/update/signature/support/pgp_forge.dart | kept (helper, used by 3)
+ta10: all files (tests + helpers) now in the ledger; no open candidates.
+Skip-list check (T2 16.12 15:50Z): of the 212 test files in notes/testaudit-openprs.txt, 50 _test files are touched by NO currently open upstream PR (all 100 open PRs fetched via refs/pull/N/head, diff vs merge-base; 33 of the 58 listed PRs are closed). They stay skipped until the coordinator updates notes/testaudit-openprs.txt. ta10 ones:
+  freed (still skipped): test/user_content_import/user_content_importer_test.dart
+  freed (still skipped): test/user_content_import/user_import_library_lifecycle_test.dart
+  freed (still skipped): test/user_content_import/user_import_library_test.dart
+  freed (still skipped): test/user_content_import/user_links_loader_test.dart
