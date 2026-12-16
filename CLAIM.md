@@ -83,7 +83,7 @@ test/utils/file/user_fonts_directory_test.dart | kept | נקרא במלואו (�
 test/utils/file/windows_library_preload_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/file/zip_entry_io_test.dart | batch ta5-3 (בדיקות הוחלפו/הוסרו, ראו הקומיטים)
 test/utils/file/zip_extractor_service_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
-test/utils/file/zip_limits_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
+test/utils/file/zip_limits_test.dart | batch ta5-15 (חיזוק, 1f3db9a0d)
 test/utils/file/zstd_library_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/file/zstd_patch_decoder_safety_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
 test/utils/file/zstd_patch_decoder_verified_test.dart | kept | נקרא במלואו (כל גוף בדיקה) והושווה לאחיות; אם סומנו מועמדים שלא בוצעו — ראו הערה בסוף
@@ -175,3 +175,4 @@ test/utils/file/markdown_to_otzaria_test.dart | kept | L400 נבדק: מוטצי
 - run 4 (cont.): prbody branches pushed: prbody/ta5-3-fix .. ta5-12-fix (BODY+VERDICT, READY). ta5-13 / ta5-14 bodies to follow. Verification: full test/utils on branch and base — 0 failures everywhere; coverage losses justified in BODY (html_to_otzaria 81/87/89, document_format 202-203, text_encoding BE BOM lines).
 
 - 16.12 run (T1): start 06:41Z. ta5-13 and ta5-14 verified (test/utils base 8e7cad385 2647/46/0 → ta5-13 2641, ta5-14 2645; coverage identical; all mutations re-run) → prbody/ta5-13-fix f505ad425, prbody/ta5-14-fix 1cabbffc8 (READY). Next: resolve flagged-but-unactioned zip_limits L587, page_converter_cache, image_decode_size L319.
+- 16.12 T1 (cont.): flagged candidates decided. zip_limits: the ODT-through-converter test passed on invalid XML, not on the limit → FIX-WEAK, batch ta5-15 (branch test/audit-utils-file-ta5-15 1f3db9a0d, prbody/ta5-15-fix READY; mutation: drop assertSafeArchive in odt_to_otzaria.dart:59). page_converter_cache: buildMinimalPdf output is needed (cache keys on the real file: stat/invalidation) → KEEP. image_decode_size: the 'L319' ref does not exist (file has 222 lines); tests are source-scan enforcement (protected) + exact-value unit tests → KEEP. ta5: no open candidates left.
