@@ -82,3 +82,16 @@ Second-pass spot checks (no change): plugin_lazy_activation_service, plugin_exte
 
 ## run T3 16.12 (start 2026-12-16T07:51:38Z) — auditing the remaining 46 files (plugin_network_optional_test.dart skipped: open PR)
 test/plugins/services/plugin_network_optional_test.dart | skipped(open PR)
+## T1 (16.12 08:02Z) takes these 12 files (the END of the remaining list) — T3 and others: skip them:
+- test/plugins/services/plugin_suspend_confirmation_test.dart
+- test/plugins/services/plugin_text_occurrence_service_test.dart
+- test/plugins/services/plugin_text_reader_registry_test.dart
+- test/plugins/services/plugin_toolbar_registry_test.dart
+- test/plugins/services/plugin_when_condition_filtering_test.dart
+- test/plugins/services/plugin_zstd_extraction_test.dart
+- test/plugins/services/reader_location_tracker_pdf_page_test.dart
+- test/plugins/services/reader_location_tracker_test.dart
+- test/plugins/services/reader_section_content_tracker_test.dart
+- test/plugins/services/reader_selection_service_test.dart
+- test/plugins/services/text_source_map_engine_test.dart
+- test/plugins/services/webview2_creation_diagnostics_test.dart
