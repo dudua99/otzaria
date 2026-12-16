@@ -171,3 +171,7 @@ test/find_ref/alt_toc_flat_index_test.dart | kept | T2 16.12 (full read; seed-or
 test/find_ref/global_alt_toc_host_title_test.dart | kept | T2 16.12 (full read; seed-order reversal passes)
 test/find_ref/find_ref_title_heading_test.dart | kept | T2 16.12 (full read; seed-order reversal passes)
 ## T2 (16.12 ~07:55Z) next takes: test/find_ref/find_ref_book_aliases, find_ref_preference_store, find_ref_db_isolate_shared_queries. Others: skip these.
+test/find_ref/find_ref_book_aliases_test.dart | kept | T2 16.12 (full read; '"רמבן מב"' depends on catalogue order on purpose — three equal TOC matches, Bereshit first in the real catalogue)
+test/find_ref/find_ref_preference_store_test.dart | kept | T2 16.12 (full read)
+test/find_ref/find_ref_db_isolate_shared_queries_test.dart | kept | T2 16.12 (full read)
+## T2 (16.12 ~08:00Z) next takes: test/find_ref/global_alt_toc_prune, find_ref_personal_books. Others: skip these.
