@@ -12,3 +12,4 @@ next: related suites branch vs base (53a49fd6b), analyze/format/ui_lint, merge-t
 2026-12-16T20:54:34Z progress: branch suites (126 files, -j 4) all passed +1479; base run in progress. merge-tree vs 73 open PRs: no new conflicts; no open PR touches the 3 files.
 real shots: worktree /home/user/shotwt (BEFORE=53a49fd6b), test = book ברכות, states link_hover (LinkPreviewOverlay.show) + menu_link (right-click > קישורים > hover link) — building.
 next: base counts, analyze/format/ui_lint, AFTER shots, push qa-shots/7500-real3, BODY/VERDICT
+2026-12-16T21:08:45Z done: prbody/7500b-fix 4dbcd55fccbe28dae5a67abbe6d7ed1a9c7492f3 (branch fix/popup-scrollbar-gutter-7500 @ e350cacc6; shots qa-shots/7500-real3 @ 60c8e1c75)
