@@ -232,3 +232,12 @@ test/external_catalog/external_catalog_repository_test.dart | batch ta13-21 (out
 NOTE T3 16.12 14:25Z: coordinator — test/external_catalog/ and test/dependencies/ are in no area of the table; now audited here.
 
 ## T3 (16.12 17:30Z) takes the 3 ta13 test files no ledger lists (likely dropped off the open-PR list): find_ref/find_ref_personal_books_refresh, find_ref/find_ref_visibility, indexing/bloc/indexing_bloc; plus the 5 helper files (no tests). Others: skip these.
+test/find_ref/find_ref_personal_books_refresh_test.dart | kept | T3 16.12 full read (13 race/refresh tests, each a distinct scenario with exact asserts)
+test/find_ref/find_ref_visibility_test.dart | kept | T3 16.12 full read (17); :518 AltToc filter proven real (mutation find_ref_repository.dart:1052). Gap noted: isOfficial gate find_ref_visibility.dart:28 caught by no test in the file
+test/indexing/bloc/indexing_bloc_test.dart | batch ta13-22 (T3 16.12 full read: FIX-WEAK :328 stale disk probe — newer probe answered first so the shown-once flag masked the workId guard; mutation indexing_bloc.dart:372; 46eb384a1, branch test/audit-indexing-bloc-ta13-22, prbody/ta13-22-fix READY; 81/0 base=branch, coverage lost 0; #6283 also touches the file — no new conflict, coordinator note)
+test/find_ref/support/seeded_reference_library.dart | kept | helper, no tests
+test/search_feedback/search_feedback_test_support.dart | kept | helper, no tests
+test/search_feedback/support/queue_writer.dart | kept | helper, no tests
+test/semantic_search/semantic_test_support.dart | kept | helper, no tests
+test/semantic_search/semantic_ui_test_support.dart | kept | helper, no tests
+T3 16.12 18:15Z: ta13 has no unaudited file left.
