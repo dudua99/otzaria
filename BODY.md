@@ -1,20 +1,22 @@
 ## מה השתנה
-בקובץ `test/pdf_book/pdf_scrollbar_test.dart` הוסרו שלוש בדיקות שהן כפילות של לולאת "כל הכיוונים" שבסוף אותו קובץ. לא נגעתי בקוד ייצור.
+בקובץ `test/pdf_book/pdf_scrollbar_test.dart` הוסרו שלוש בדיקות שהגוף שלהן זהה לבדיקות שבלולאת "כל הכיוונים" שבסוף אותו קובץ. לא נגעתי בקוד ייצור.
 
-נבדק כל הקובץ (38 בדיקות): 35 נשארו, 3 הוסרו (כפילות).
+נבדק כל הקובץ (38 מקרי בדיקה): 35 נשארו, 3 הוסרו (כפילות).
 
-| # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה מיותרת | בדיקה מקבילה | פעולה |
+| # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה מיותרת כיום | בדיקה מקבילה | פעולה |
 |---|---|---|---|---|---|---|
-| 1 | 520e7967f | `pdf_scrollbar_test.dart:244` — "גלילה אנכית (ברירת מחדל) לא קורסת לפני חיבור" | `PdfScrollbar` (`lib/pdf_book/view/pdf_scrollbar.dart`) — 2 שימושים בייצור: `pdf_book_screen.dart:5016`, `book_preview_panel.dart:1051` | מרנדרת `PdfScrollbar(controller: PdfViewerController(), orientation: right)` ובודקת `takeException() == null` — בדיוק מה שהלולאה עושה ל-right. השם מטעה: ל-`orientation` אין ברירת מחדל (`required`) | `pdf_scrollbar_test.dart:~930` "כיוון ScrollbarOrientation.right לא קורס" | הוסרה |
-| 2 | 520e7967f | `pdf_scrollbar_test.dart:259` — "גלילה אנכית שמאל לא קורסת לפני חיבור" | כנ"ל | אותו קלט ואותה טענה עבור left | "כיוון ScrollbarOrientation.left לא קורס" באותה לולאה | הוסרה |
-| 3 | 520e7967f | `pdf_scrollbar_test.dart:365` — "PdfScrollbar (תחתון) לא קורס כאשר isReady=true אבל visibleRect זורק" | כנ"ל | `_UnreadyController` + bottom + pump אחד + `takeException() == null` — כמו הלולאה | "כיוון ScrollbarOrientation.bottom עם _UnreadyController לא קורס" | הוסרה |
+| 1 | 9558bcf5a | `pdf_scrollbar_test.dart:244` — "גלילה אנכית (ברירת מחדל) לא קורסת לפני חיבור" | `PdfScrollbar` (`lib/pdf_book/view/pdf_scrollbar.dart`) — שני שימושים בייצור: `pdf_book_screen.dart:5004`, `book_preview_panel.dart:1053` | מרנדרת `PdfScrollbar(controller: PdfViewerController(), orientation: right)` ובודקת `takeException()` ריק — בדיוק מה שהלולאה עושה ל-right. גם השם מטעה: ל-`orientation` אין ברירת מחדל (הפרמטר חובה). | `pdf_scrollbar_test.dart:945` "כיוון ScrollbarOrientation.right לא קורס" | הוסרה — כפילות |
+| 2 | 9558bcf5a | `pdf_scrollbar_test.dart:259` — "גלילה אנכית שמאל לא קורסת לפני חיבור" | כנ"ל | אותו קלט ואותה טענה עבור left | `:945` "כיוון ScrollbarOrientation.left לא קורס" | הוסרה — כפילות |
+| 3 | 9558bcf5a | `pdf_scrollbar_test.dart:365` — "PdfScrollbar (תחתון) לא קורס כאשר isReady=true אבל visibleRect זורק" | כנ"ל | `_UnreadyController` + bottom + `pump` אחד + `takeException()` ריק — גוף זהה לבדיקה בלולאה | `:960` "כיוון ScrollbarOrientation.bottom עם _UnreadyController לא קורס" | הוסרה — כפילות |
 
-הוכחת הסרה: בעותק עבודה בוטלה בדיקת `isReady` והוחלף ה-`catch` ב-`rethrow` ב-`pdf_scrollbar.dart` (שורות 202, 206, 547, 555) — הבדיקות שנשארו בקובץ נכשלות (17 כשלים, כולל כל ארבעת הכיוונים).
+הוכחת הסרה (בעותק עבודה של הקוד, הקובץ החדש):
+- ב-`pdf_scrollbar.dart` נמחקה בדיקת `isReady` (שורה 202) וה-`catch` (שורה 206) הוחלף ב-`rethrow`: שתי הבדיקות 1–2 נכשלות בקובץ הישן, ובקובץ החדש נכשלות הבדיקות המקבילות "כיוון right/left לא קורס" (יחד עם כל ארבעת הכיוונים).
+- רק ה-`catch` בשורה 206 → `rethrow`: הבדיקות "כיוון bottom/left/right/top עם _UnreadyController לא קורס" נכשלות בקובץ החדש — כלומר המסלול של בדיקה 3 עדיין שמור.
 
 ## בדיקות
-- תיקיית `test/pdf_book` על base: 1280 עברו, 0 נכשלו. על הענף: 1277 עברו, 0 נכשלו (ההפרש = שלוש הבדיקות שהוסרו).
-- כיסוי (`pdf_scrollbar_test.dart`): 907 שורות מכוסות בבסיס ו-907 בענף — אותה קבוצה בדיוק.
+- תיקיית `test/pdf_book` כולה, Flutter 3.50.1: בבסיס (upstream/dev 7ebeda0f2) 1275 עברו, 0 נכשלו. בענף 1272 עברו, 0 נכשלו. ההפרש = שלוש הבדיקות שהוסרו.
+- כיסוי (`--coverage` על `pdf_scrollbar_test.dart`): 913 שורות lib מכוסות בבסיס ו-913 בענף — אותה קבוצה בדיוק, אף שורה לא איבדה כיסוי.
 - `dart analyze` ו-`dart format --set-exit-if-changed` על הקובץ: נקיים.
-- `git diff --stat upstream/dev...HEAD`: קובץ אחד תחת `test/`.
+- השינוי רק ב-test/ (קובץ אחד, 49 שורות נמחקו). אין תגי issue בבדיקות שהוסרו.
 
 <!-- SUITE -->
