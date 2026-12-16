@@ -193,3 +193,5 @@ test/semantic_search/semantic_search_repository_test.dart | batch ta13-17 (merge
 BATCH ta13-17 (test/audit-semantic-repo-ta13-17 7ba7c8a3c, prbody/ta13-17-fix READY; test/semantic_search 688/1 base = 688/1 branch, the 1 = pre-existing semantic_models_test root-permission failure; coverage lost 0).
 T2 run end state (16.12): ta13 still unaudited: test/find_ref/find_ref_dialog_view_test.dart (2133 lines), test/semantic_search/semantic_results_screen_test.dart (1925 lines). Everything else in test/indexing, test/semantic_search and test/find_ref has a full-read ledger line.
 ## T2 (16.12 08:03Z) takes test/semantic_search/semantic_results_screen_test.dart. Others: skip it.
+test/semantic_search/semantic_results_screen_test.dart | kept | T2 16.12 (full read; findsWidgets on source labels is layout-dependent with the lazy list)
+## T2 (16.12 08:10Z) takes the last ta13 file: test/find_ref/find_ref_dialog_view_test.dart. Others: skip it.
