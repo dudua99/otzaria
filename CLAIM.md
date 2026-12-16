@@ -15,3 +15,10 @@ done so far:
 - measured (fake GitHub, MockClient): stock 40 releases = 41 req per check every time; cached: 41 first, then 1 conditional (304) and 0 manifests
 - env: needs apt libgtk-3-dev for flutter test (super_native_extensions native asset)
 next: flutter test -j 1 test/library_update on branch + base worktree (/tmp/base); analyze/format/ui_lint; merge-tree vs open PRs; write prbody/libupd-fix
+2026-12-16T15:57:57Z heartbeat
+wip: wip/fix-libupd 87916858f
+done so far:
+- REDESIGN: ETag dropped — PR #3913 measured anonymous 304 IS counted (that's why #3850 closed). Now: HEAD github.com/<repo>/releases/latest redirect (not counted) -> reuse cached trimmed listing if tag in cache, fetched >=1h after publish, <24h old; manifest disk cache by asset key
+- final branch local: feat/library-update-fewer-requests-libupd = fd69efe81 (test) + 778046b94 (fix), 9/9 new tests pass
+- open PR merge-tree: no new conflicts (100 PRs)
+next: suites branch (/tmp/branch2.log) vs base (/tmp/base_tests.log: test/library_update test/app_scope), push branch, write prbody/libupd-fix
