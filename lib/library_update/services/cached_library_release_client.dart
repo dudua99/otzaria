@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:otzaria/core/app_paths.dart';
+import 'package:otzaria/update/latest_release_redirect.dart';
 import 'package:path/path.dart' as p;
 import 'package:seforim_library_updater/seforim_library_updater.dart';
 
@@ -11,27 +12,32 @@ import 'github_rate_limit.dart';
 
 /// לקוח ה-releases של הספרייה שחוסך בקשות ל-GitHub בין בדיקה לבדיקה.
 ///
-/// - רשימת ה-releases נשלפת עם `If-None-Match`; תשובת 304 אינה נספרת במכסת
-///   ה-API (60 לשעה לכל IP, ומאחורי NetFree משתמשים רבים חולקים IP).
-/// - מניפסט דלתא אינו משתנה כל עוד הנכס שלו לא הוחלף, ולכן נקרא מהמטמון
-///   כשהמזהה, מועד העדכון, הגודל וה-digest של הנכס ברשימה זהים לשמורים.
+/// - רשימת ה-releases (api.github.com, 60 בקשות לשעה לכל IP, ומאחורי NetFree
+///   משתמשים רבים חולקים IP) נקראת מהעותק השמור כשההפניה של
+///   `github.com/<repo>/releases/latest` מצביעה על release שכבר בעותק. ההפניה
+///   אינה נספרת במכסה; בקשה מותנית (ETag) כן נספרת, ולכן לא נבחרה (#3913).
+/// - מניפסט דלתא נקרא מהמטמון כשהמזהה, מועד העדכון, הגודל וה-digest של הנכס
+///   ברשימה זהים לשמורים; נכס שהוחלף יורד מחדש.
 ///
-/// כל הבקשות נשארות ישירות מול GitHub; כשל בקריאת המטמון או בכתיבתו רק
-/// מחזיר לבקשה הרגילה.
+/// כל הבקשות נשארות ישירות מול GitHub; כשל בהפניה או במטמון מחזיר לבקשה
+/// הרגילה.
 class CachedLibraryReleaseClient extends GithubLibraryReleaseClient {
   factory CachedLibraryReleaseClient({
     http.Client? httpClient,
     Future<String> Function()? cacheDirectory,
+    DateTime Function()? now,
   }) => CachedLibraryReleaseClient._(
     httpClient ?? GithubRateLimitAwareClient(),
     ownsClient: httpClient == null,
     cacheDirectory: cacheDirectory ?? _defaultCacheDirectory,
+    now: now ?? DateTime.now,
   );
 
   CachedLibraryReleaseClient._(
     http.Client client, {
     required bool ownsClient,
     required this._cacheDirectory,
+    required this._now,
   }) : _http = client,
        _ownsHttp = ownsClient,
        super(httpClient: client);
@@ -39,11 +45,17 @@ class CachedLibraryReleaseClient extends GithubLibraryReleaseClient {
   final http.Client _http;
   final bool _ownsHttp;
   final Future<String> Function() _cacheDirectory;
+  final DateTime Function() _now;
 
-  static const int _perPage = 100;
-  static const int _maxPages = 20;
+  /// אחרי זמן זה הרשימה נשלפת מחדש גם בלי release חדש — למקרה שנכס נוסף
+  /// ל-release קיים או ש-release חדש פורסם בלי לסמנו כאחרון.
+  static const Duration maxListingAge = Duration(hours: 24);
 
-  /// מפתח הנכס לפי כתובת ההורדה, מהרשימה האחרונה שנשלפה.
+  /// נכסים מועלים אחרי פרסום ה-release; רשימה שנשלפה מוקדם מזה עלולה להיות
+  /// חסרה, ואינה משמשת לדילוג.
+  static const Duration releaseSettleTime = Duration(hours: 1);
+
+  /// מפתח הנכס לפי כתובת ההורדה, מהרשימה האחרונה.
   final Map<String, String> _assetKeys = {};
 
   static Future<String> _defaultCacheDirectory() async =>
@@ -51,17 +63,67 @@ class CachedLibraryReleaseClient extends GithubLibraryReleaseClient {
 
   @override
   Future<List<LibraryRelease>> fetchReleases() async {
+    final file = File(p.join(await _cacheDirectory(), 'releases.json'));
+    final cached = await _readJsonMap(file);
+    var releases = await _reusableListing(cached);
+    if (releases == null) {
+      final fetchedAt = _now().toUtc();
+      final json = await _fetchListingJson();
+      releases = json.map(LibraryRelease.fromJson).toList();
+      await _writeJson(file, {
+        'fetchedAt': fetchedAt.toIso8601String(),
+        'releases': json,
+      });
+    }
+    _assetKeys
+      ..clear()
+      ..addAll({
+        for (final release in releases)
+          for (final asset in release.assets) asset.downloadUrl: ?_keyOf(asset),
+      });
+    return releases;
+  }
+
+  /// הרשימה השמורה, כשההפניה מראה שאין release חדש ממנה; אחרת null.
+  Future<List<LibraryRelease>?> _reusableListing(
+    Map<String, dynamic>? cached,
+  ) async {
+    try {
+      final fetchedAt = DateTime.parse(cached!['fetchedAt'] as String);
+      if (_now().toUtc().difference(fetchedAt) > maxListingAge) return null;
+      final releases = (cached['releases'] as List)
+          .cast<Map<String, dynamic>>()
+          .map(LibraryRelease.fromJson)
+          .toList();
+      final tag = await fetchLatestStableTagViaRedirect(
+        owner: owner,
+        repository: repository,
+        client: _http,
+        timeout: timeout,
+      );
+      final latest = releases
+          .where((r) => r.tag == tag && !r.isDraft && !r.isPrerelease)
+          .firstOrNull;
+      final publishedAt = latest?.publishedAt;
+      if (publishedAt == null ||
+          fetchedAt.isBefore(publishedAt.add(releaseSettleTime))) {
+        return null;
+      }
+      return releases;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// כל עמודי `/releases`, מצומצמים לשדות ש-[LibraryRelease.fromJson] קורא.
+  Future<List<Map<String, dynamic>>> _fetchListingJson() async {
     final messages = LibraryUpdaterMessages.current;
-    final pagesFile = File(p.join(await _cacheDirectory(), 'releases.json'));
-    final pages = await _readJsonMap(pagesFile) ?? <String, dynamic>{};
-    final all = <LibraryRelease>[];
+    final all = <Map<String, dynamic>>[];
     for (var page = 1; page <= _maxPages; page++) {
       final url = Uri.parse(
         'https://api.github.com/repos/$owner/$repository/releases'
         '?per_page=$_perPage&page=$page',
       );
-      final cached = pages[url.toString()];
-      final etag = cached is Map ? cached['etag'] as String? : null;
       final response = await _http
           .get(
             url,
@@ -69,45 +131,49 @@ class CachedLibraryReleaseClient extends GithubLibraryReleaseClient {
               'Accept': 'application/vnd.github+json',
               'X-GitHub-Api-Version': '2022-11-28',
               'User-Agent': userAgent,
-              'If-None-Match': ?etag,
             },
           )
           .timeout(timeout);
-      final String body;
-      if (response.statusCode == 304 && cached is Map) {
-        body = cached['body'] as String;
-      } else if (response.statusCode == 200) {
-        body = utf8.decode(response.bodyBytes);
-        final newEtag = response.headers['etag'];
-        pages[url.toString()] = newEtag == null
-            ? null
-            : {'etag': newEtag, 'body': body};
-      } else {
+      if (response.statusCode != 200) {
         throw LibraryHttpException.fromResponse(
           response,
           uri: url,
           message: messages.releasesRequestFailed(response.statusCode),
         );
       }
-      final decoded = jsonDecode(body);
+      final decoded = jsonDecode(utf8.decode(response.bodyBytes));
       if (decoded is! List) {
         throw FormatException(messages.releasesResponseNotList);
       }
-      all.addAll(
-        decoded.whereType<Map<String, dynamic>>().map(LibraryRelease.fromJson),
-      );
+      all.addAll(decoded.whereType<Map<String, dynamic>>().map(_trimRelease));
       if (decoded.length < _perPage) break;
     }
-    pages.removeWhere((_, value) => value == null);
-    await _writeJson(pagesFile, pages);
-    _assetKeys
-      ..clear()
-      ..addAll({
-        for (final release in all)
-          for (final asset in release.assets) asset.downloadUrl: ?_keyOf(asset),
-      });
     return all;
   }
+
+  static const int _perPage = 100;
+  static const int _maxPages = 20;
+
+  static Map<String, dynamic> _trimRelease(Map<String, dynamic> release) => {
+    for (final key in const ['tag_name', 'prerelease', 'draft', 'published_at'])
+      key: release[key],
+    'assets': [
+      for (final asset in (release['assets'] as List?) ?? const [])
+        if (asset is Map<String, dynamic>)
+          {
+            for (final key in const [
+              'id',
+              'name',
+              'browser_download_url',
+              'size',
+              'updated_at',
+              'digest',
+              'state',
+            ])
+              key: asset[key],
+          },
+    ],
+  };
 
   @override
   Future<DeltaManifest> fetchManifest(String url) async {

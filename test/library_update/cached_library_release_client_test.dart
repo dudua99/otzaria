@@ -12,33 +12,46 @@ import 'package:seforim_library_updater/seforim_library_updater.dart';
 class _FakeGithub {
   _FakeGithub({required this.releaseCount});
 
-  final int releaseCount;
-  final requests = <http.Request>[];
+  /// v2..v(releaseCount+1); כל release מכיל patch מהגרסה הקודמת.
+  int releaseCount;
+  final requests = <http.BaseRequest>[];
 
   /// מועד העדכון של נכס המניפסט לפי גרסת היעד — שינוי מדמה נכס שהוחלף.
   final updatedAt = <int, String>{};
 
+  /// `false` — ההפניה של releases/latest אינה מגיעה (למשל דף חסימה).
+  bool redirectWorks = true;
+
+  static final published = DateTime.utc(2026, 1, 1);
+
   int get apiCalls =>
       requests.where((r) => r.url.host == 'api.github.com').length;
+  int get redirectCalls =>
+      requests.where((r) => r.url.path.endsWith('/releases/latest')).length;
   int get manifestCalls =>
       requests.where((r) => r.url.path.endsWith('.manifest.json')).length;
+
+  int get latest => releaseCount + 1;
 
   String _manifestUrl(int to) =>
       'https://github.com/Otzaria/SeforimLibrary/releases/download/'
       'v$to/patch-v${to - 1}-v$to.db.zst.manifest.json';
 
   List<Map<String, Object>> get _releases => [
-    for (var to = releaseCount + 1; to >= 2; to--)
+    for (var to = latest; to >= 2; to--)
       {
         'tag_name': 'v$to',
         'prerelease': false,
         'draft': false,
+        'published_at': published.add(Duration(days: to)).toIso8601String(),
+        'body': 'x' * 200,
         'assets': [
           {
             'id': to * 10,
             'name': 'patch-v${to - 1}-v$to.db.zst.manifest.json',
             'browser_download_url': _manifestUrl(to),
             'size': 300,
+            'state': 'uploaded',
             'updated_at': updatedAt[to] ?? '2026-01-01T00:00:00Z',
           },
           {
@@ -48,18 +61,12 @@ class _FakeGithub {
                 'https://github.com/Otzaria/SeforimLibrary/releases/download/'
                 'v$to/patch-v${to - 1}-v$to.db.zst',
             'size': 1000,
+            'state': 'uploaded',
             'updated_at': '2026-01-01T00:00:00Z',
           },
         ],
       },
   ];
-
-  String _page(int page) =>
-      jsonEncode(_releases.skip((page - 1) * 100).take(100).toList());
-
-  String _etag(String body) => 'W/"${sha(body)}"';
-
-  static String sha(String s) => s.hashCode.toRadixString(16);
 
   Map<String, dynamic> _manifest(int to) => {
     'fromVersion': to - 1,
@@ -84,19 +91,29 @@ class _FakeGithub {
     requests.add(request);
     final url = request.url;
     if (url.host == 'api.github.com') {
-      final body = _page(int.parse(url.queryParameters['page']!));
-      final etag = _etag(body);
-      if (request.headers['If-None-Match'] == etag) {
-        return http.Response('', 304, headers: {'etag': etag});
-      }
+      final page = int.parse(url.queryParameters['page']!);
       return http.Response(
-        body,
+        jsonEncode(_releases.skip((page - 1) * 100).take(100).toList()),
         200,
-        headers: {'etag': etag, 'content-type': 'application/json'},
+        headers: {'x-ratelimit-remaining': '59'},
       );
     }
-    final match = RegExp(r'patch-v\d+-v(\d+)\.db\.zst\.manifest\.json$')
-        .firstMatch(url.path);
+    if (url.path == '/Otzaria/SeforimLibrary/releases/latest') {
+      expect(request.method, 'HEAD');
+      expect(request.followRedirects, isFalse);
+      if (!redirectWorks) return http.Response('blocked', 200);
+      return http.Response(
+        '',
+        302,
+        headers: {
+          'location':
+              'https://github.com/Otzaria/SeforimLibrary/releases/tag/v$latest',
+        },
+      );
+    }
+    final match = RegExp(
+      r'patch-v\d+-v(\d+)\.db\.zst\.manifest\.json$',
+    ).firstMatch(url.path);
     if (match != null) {
       return http.Response(
         jsonEncode(_manifest(int.parse(match.group(1)!))),
@@ -109,9 +126,11 @@ class _FakeGithub {
 
 void main() {
   late Directory temp;
+  late DateTime now;
 
   setUp(() async {
     temp = await Directory.systemTemp.createTemp('libupd_cache_test');
+    now = DateTime.utc(2026, 12, 16, 12);
   });
 
   tearDown(() async {
@@ -120,58 +139,55 @@ void main() {
 
   /// ריצת בדיקה אחת כמו בכפתור "עדכן ספרייה": לקוח חדש, אותה תיקיית מטמון.
   Future<LibraryDiscoveryResult> check(_FakeGithub github) {
+    github.requests.clear();
     final client = CachedLibraryReleaseClient(
       httpClient: GithubRateLimitAwareClient(github.client()),
       cacheDirectory: () async => temp.path,
+      now: () => now,
     );
     return LibraryUpdateDiscovery(
       client: client,
     ).discover(allowPrerelease: false);
   }
 
-  test(
-    'בדיקה חוזרת בלי releases חדשים: בקשת API מותנית אחת ואפס מניפסטים',
-    () async {
-      final github = _FakeGithub(releaseCount: 40);
+  test('בדיקה חוזרת בלי release חדש: אפס בקשות API ואפס מניפסטים', () async {
+    final github = _FakeGithub(releaseCount: 40);
 
-      final first = await check(github);
-      expect(first.edges, hasLength(40));
-      expect(github.apiCalls, 1);
-      expect(github.manifestCalls, 40);
+    final first = await check(github);
+    expect(first.edges, hasLength(40));
+    expect(github.apiCalls, 1);
+    expect(github.manifestCalls, 40);
 
-      github.requests.clear();
-      final second = await check(github);
-      expect(second.latestVersion, first.latestVersion);
-      expect(
-        second.edges.map((e) => e.manifest).toList(),
-        first.edges.map((e) => e.manifest).toList(),
-      );
-      expect(github.requests, hasLength(1));
-      expect(github.requests.single.headers['If-None-Match'], isNotNull);
-      expect(github.manifestCalls, 0);
-    },
-  );
+    now = now.add(const Duration(hours: 2));
+    final second = await check(github);
+    expect(second.latestVersion, first.latestVersion);
+    expect(
+      second.edges.map((e) => e.manifest).toList(),
+      first.edges.map((e) => e.manifest).toList(),
+    );
+    expect(github.apiCalls, 0);
+    expect(github.manifestCalls, 0);
+    expect(github.requests, hasLength(1));
+    expect(github.redirectCalls, 1);
+  });
 
-  test('יותר מעמוד אחד: כל עמוד נבדק בבקשה מותנית', () async {
+  test('יותר מעמוד אחד: כל העמודים נשמרים יחד', () async {
     final github = _FakeGithub(releaseCount: 150);
     await check(github);
     expect(github.apiCalls, 2);
     expect(github.manifestCalls, 150);
 
-    github.requests.clear();
     final result = await check(github);
     expect(result.edges, hasLength(150));
-    expect(github.requests, hasLength(2));
-    expect(
-      github.requests.map((r) => r.headers['If-None-Match']),
-      everyElement(isNotNull),
-    );
+    expect(github.apiCalls, 0);
+    expect(github.manifestCalls, 0);
   });
 
-  test('release חדש: רק המניפסט החדש יורד', () async {
-    await check(_FakeGithub(releaseCount: 40));
+  test('release חדש: הרשימה נשלפת, ורק המניפסט החדש יורד', () async {
+    final github = _FakeGithub(releaseCount: 40);
+    await check(github);
 
-    final github = _FakeGithub(releaseCount: 41);
+    github.releaseCount = 41;
     final result = await check(github);
     expect(result.latestVersion, 42);
     expect(github.apiCalls, 1);
@@ -187,13 +203,49 @@ void main() {
     await check(github);
 
     github.updatedAt[3] = '2026-02-02T00:00:00Z';
-    github.requests.clear();
+    now = now.add(const Duration(days: 2));
     await check(github);
+    expect(github.apiCalls, 1);
     expect(github.manifestCalls, 1);
     expect(
       github.requests.last.url.path,
       endsWith('patch-v2-v3.db.zst.manifest.json'),
     );
+  });
+
+  test('רשימה ישנה מ-24 שעות נשלפת מחדש גם בלי release חדש', () async {
+    final github = _FakeGithub(releaseCount: 3);
+    await check(github);
+
+    now = now.add(
+      CachedLibraryReleaseClient.maxListingAge + const Duration(minutes: 1),
+    );
+    await check(github);
+    expect(github.apiCalls, 1);
+    expect(github.manifestCalls, 0);
+  });
+
+  test('רשימה שנשלפה סמוך לפרסום ה-release האחרון אינה משמשת לדילוג', () async {
+    final github = _FakeGithub(releaseCount: 3);
+    now = _FakeGithub.published.add(
+      Duration(days: github.latest, minutes: 10),
+    );
+    await check(github);
+
+    now = now.add(const Duration(hours: 3));
+    await check(github);
+    expect(github.apiCalls, 1);
+  });
+
+  test('הפניה שנכשלה (דף חסימה): חוזרים לרשימה מה-API', () async {
+    final github = _FakeGithub(releaseCount: 3);
+    await check(github);
+
+    github.redirectWorks = false;
+    final result = await check(github);
+    expect(result.edges, hasLength(3));
+    expect(github.apiCalls, 1);
+    expect(github.manifestCalls, 0);
   });
 
   test('מטמון פגום אינו מכשיל: חוזרים לבקשות הרגילות', () async {
@@ -203,10 +255,9 @@ void main() {
       file.writeAsStringSync('{not json');
     }
 
-    github.requests.clear();
     final result = await check(github);
     expect(result.edges, hasLength(3));
-    expect(github.requests.first.headers['If-None-Match'], isNull);
+    expect(github.apiCalls, 1);
     expect(github.manifestCalls, 3);
   });
 
