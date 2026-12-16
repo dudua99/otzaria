@@ -557,6 +557,129 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
+  group('כותרת זהה לקודמת מוסתרת בחלונית המפרשים של PDF (#7621)', () {
+    // אותו כלל של התצוגה הטקסטואלית (#5098): הראשון ברצף שומר את כותרתו.
+    Future<PdfBookTab> pumpTitles(
+      WidgetTester tester,
+      List<({int group, String ref, int? anchor})> entries,
+    ) async {
+      final tab = PdfBookTab(
+        book: PdfBook(title: 'ספר בדיקה', path: '/books/ספר בדיקה.pdf'),
+        pageNumber: 1,
+      );
+      addTearDown(tab.dispose);
+      tab.currentTextLineNumber = 10;
+      tab.currentTextLineNumberEnd = 40;
+      tab.links = [
+        for (final (i, entry) in entries.indexed)
+          Link(
+            heRef: '${_title(entry.group)}, ${entry.ref}',
+            index1: 12,
+            path2: '${_title(entry.group)}.txt',
+            index2: i + 1,
+            connectionType: 'COMMENTARY',
+            targetCategoryId: 1,
+            targetFileType: 'txt',
+            anchorStart: entry.anchor,
+            anchorLabel: entry.anchor == null ? null : 'ז',
+          ),
+      ];
+      final groupIds = {for (final entry in entries) entry.group};
+      tab.activeCommentators = {for (final g in groupIds) _title(g)};
+      await tester.pumpWidget(
+        _wrap(
+          PdfCommentaryPanel(
+            tab: tab,
+            linksCount: tab.links.length,
+            openBookCallback: (_) {},
+            fontSize: 16,
+            commentaryGroupsLoader: (links) async => [
+              for (final g in groupIds)
+                LinkGroup(
+                  bookTitle: _title(g),
+                  links: [
+                    for (final link in links)
+                      if (link.path2 == '${_title(g)}.txt') link,
+                  ],
+                ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return tab;
+    }
+
+    Finder itemTitle(int group, String ref) =>
+        find.text('${_title(group)}, $ref');
+
+    testWidgets('שלושה קטעים רצופים באותה כתובת — כותרת אחת', (tester) async {
+      await pumpTitles(tester, [
+        (group: 41, ref: 'ל', anchor: null),
+        (group: 41, ref: 'ל', anchor: null),
+        (group: 41, ref: 'ל', anchor: null),
+      ]);
+      expect(find.byType(CommentaryContent), findsNWidgets(3));
+      expect(itemTitle(41, 'ל'), findsOneWidget);
+    });
+
+    testWidgets('כתובת שונה מוצגת, וחזרה לכתובת קודמת מוצגת שוב', (
+      tester,
+    ) async {
+      await pumpTitles(tester, [
+        (group: 42, ref: 'ל', anchor: null),
+        (group: 42, ref: 'ל', anchor: null),
+        (group: 42, ref: 'לא', anchor: null),
+        (group: 42, ref: 'ל', anchor: null),
+      ]);
+      expect(itemTitle(42, 'ל'), findsNWidgets(2));
+      expect(itemTitle(42, 'לא'), findsOneWidget);
+    });
+
+    testWidgets('מפרש אחר — הקטע הראשון שלו תמיד עם כותרת', (tester) async {
+      await pumpTitles(tester, [
+        (group: 43, ref: 'ל', anchor: null),
+        (group: 43, ref: 'ל', anchor: null),
+        (group: 44, ref: 'ל', anchor: null),
+        (group: 44, ref: 'ל', anchor: null),
+      ]);
+      expect(itemTitle(43, 'ל'), findsOneWidget);
+      expect(itemTitle(44, 'ל'), findsOneWidget);
+    });
+
+    testWidgets('כותרת מוסתרת משאירה את אות העוגן', (tester) async {
+      await pumpTitles(tester, [
+        (group: 45, ref: 'ל', anchor: null),
+        (group: 45, ref: 'ל', anchor: 3),
+      ]);
+      expect(itemTitle(45, 'ל'), findsOneWidget);
+      expect(
+        find.textContaining('${_title(45)}, ל'),
+        findsOneWidget,
+        reason: 'הכותרת המלאה אינה חוזרת גם לצד אות העוגן',
+      );
+      expect(find.text('(ז)'), findsOneWidget);
+    });
+
+    testWidgets('העתקת הכל כוללת את הכותרת החוזרת פעם אחת בלבד', (
+      tester,
+    ) async {
+      final clipboard = _ClipboardCapture(tester);
+      await pumpTitles(tester, [
+        (group: 46, ref: 'ל', anchor: null),
+        (group: 46, ref: 'ל', anchor: null),
+        (group: 46, ref: 'ל', anchor: null),
+        (group: 46, ref: 'לא', anchor: null),
+      ]);
+      clipboard.selectAll();
+      await clipboard.copy();
+      final copied = clipboard.text!;
+      expect('טָהוֹר'.allMatches(copied), hasLength(4));
+      expect('${_title(46)}, ל\n'.allMatches(copied), hasLength(1));
+      expect(copied, contains('${_title(46)}, לא'));
+    });
+  });
+
   group('רשימת המפרשים של PDF בונה רק את מה שעל המסך (#844)', () {
     testWidgets('קבוצה גדולה ופתוחה אינה בונה את כל הקטעים', (tester) async {
       tester.view.physicalSize = const Size(600, 900);
