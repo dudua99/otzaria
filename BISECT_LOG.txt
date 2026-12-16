@@ -1,0 +1,26 @@
+# fixed: [8c30349b757e72359f11345ec8e36b257af6659f] Merge pull request #7066 from yom-chadash/feat/auto-ltr-lines
+# broken: [59e35707c9495c45de93c0cf409905f8e0bc1717] הכרזה: נתיב אירוע ה-release במשתנה RELEASE_EVENT_PATH
+git bisect start '--first-parent' '--term-old=broken' '--term-new=fixed' '8c30349b75' '59e35707c9495c45de93c0cf409905f8e0bc1717'
+# fixed: [9813df729c2066fdc8aec4c120cbf8e47efe83f0] Merge pull request #5487 from Otzaria/codex/refactor-pdf-viewer-lifecycle-policy
+git bisect fixed 9813df729c2066fdc8aec4c120cbf8e47efe83f0
+# fixed: [010098009b74f39f04902c96270ac672de60b1d1] Merge pull request #4811 from Otzaria/ci/auto-draft-failed-ci-20261110
+git bisect fixed 010098009b74f39f04902c96270ac672de60b1d1
+# fixed: [d3932cce61a03ea5b028603899c8278d33aba463] Merge pull request #4420 from Otzaria/fix/personal-notes-save-and-lists-20261106
+git bisect fixed d3932cce61a03ea5b028603899c8278d33aba463
+# fixed: [d3932cce61a03ea5b028603899c8278d33aba463] Merge pull request #4420 from Otzaria/fix/personal-notes-save-and-lists-20261106
+git bisect fixed d3932cce61a03ea5b028603899c8278d33aba463
+# broken: [54540037503353e38d7b67cfbe1d075542f4bdd7] Merge pull request #4360 from dudua99/refactor/unused-rust-bridge-dev-dependency
+git bisect broken 54540037503353e38d7b67cfbe1d075542f4bdd7
+# fixed: [78fd67c63a795009d66514b772649a53c2ca5f54] Merge pull request #4371 from Otzaria/perf/campaign-005-skip-stale-catalog-entries
+git bisect fixed 78fd67c63a795009d66514b772649a53c2ca5f54
+# broken: [cd95e88b40f5e4c4f3f692cce1560f897a8a6aa1] Merge pull request #4244 from Otzaria/fix/4225-user-state-read-off-ui
+git bisect broken cd95e88b40f5e4c4f3f692cce1560f897a8a6aa1
+# fixed: [85900f653f86ed6af49b1b7b58cd0da8b0f34c71] Merge pull request #4224 from Otzaria/palmoni5/fix-inbook-search-layout-pdf-20261105
+git bisect fixed 85900f653f86ed6af49b1b7b58cd0da8b0f34c71
+# fixed: [a0dd4fe0e452817083789f1d95b10b83b321e1f6] Merge pull request #4218 from Otzaria/fix/milestone-6-source-locator
+git bisect fixed a0dd4fe0e452817083789f1d95b10b83b321e1f6
+# broken: [cff305ed6d5a7feb13359c0ec24dc229dd3bb301] Merge pull request #4222 from Otzaria/palmoni5/fix-search-highlight-lifecycle-3638-20261105
+git bisect broken cff305ed6d5a7feb13359c0ec24dc229dd3bb301
+# broken: [4138d53b73815445a2327d4a7676550f71d20ed0] Merge pull request #4296 from Otzaria/fix/remove-phone-report-3615
+git bisect broken 4138d53b73815445a2327d4a7676550f71d20ed0
+# first fixed commit: [a0dd4fe0e452817083789f1d95b10b83b321e1f6] Merge pull request #4218 from Otzaria/fix/milestone-6-source-locator
