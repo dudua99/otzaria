@@ -376,3 +376,8 @@ test/text_book/view/selection/selected_text_drag_protection_test.dart | kept | T
 test/text_book/view/selection/section_marks_selection_test.dart | kept | T2 16.12 full read
 test/text_book/view/selection/selected_text_print_reader_test.dart | kept | T2 16.12 full read (candidate, not proven: 'no selection keeps the existing whole-book print route' may be implied by 'clearing a selection restores whole-book printing' — needs a removal mutation)
 T2 16.12: test/text_book/view/selection/ — all 21 kept(scan) files now fully read.
+test/text_book/view/combined_view/reader_semantics_size_test.dart | kept | T2 16.12 full read
+test/text_book/view/combined_view/combined_view_notes_rebuild_test.dart | kept | T2 16.12 full read
+test/text_book/view/combined_view/side_arrow_navigation_test.dart | kept | T2 16.12 full read
+test/text_book/view/combined_view/combined_view_share_action_test.dart | kept | T2 16.12 full read
+test/text_book/view/combined_view/hidden_text_details_state_test.dart | CANDIDATE (T2 16.12 full read, not acted on): both tests pump a TEST-LOCAL _Harness whose stableDecoration flag picks old/new behaviour; lib combined_book_screen.dart:3216-3218 (constant DecoratedBox that keeps <details> state) is never exercised, so neither test guards it. Test 1 asserts the old broken Flutter behaviour (checks nothing in the app). Real-code coverage of <details> state: commentary_opening_state_test.dart:146+. Proof needed: a structural mutation (DecoratedBox only when backgroundColor != null — 'decoration: null' does not compile) + run commentary_opening_state_test; then REMOVE-NOOP the file, or rewrite against the real CombinedView.
