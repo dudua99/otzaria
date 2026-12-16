@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+7577s shots (16.12 PRIORITY — designer request on PR #7577: larger real shots of the WHOLE calendar events panel, before/after, DPR 2, narrow light+dark, wide light, + full window with the panel outlined; notes/7577s.md; result prbody/7577s-shots)
 4394d5 qa (16.12 TOP PRIORITY — independent QA per QA.md of prbody/4394d5-fix: the commit already fast-forwarded onto the PR #7346 head; verify חוו"ד חדושים vs כרתי and חוו"ד ביאורים vs הגר"א differ, no new marker collisions (global check), clicks kept, CI-relevant tests; result prbody/4394d5-qa; first VERDICT line READY / NOT READY)
 7338d qa (16.12 PRIORITY — independent QA per QA.md of prbody/7338d-fix: NO swap/rebuild; read failure → visible message + נסה שוב + errors.txt; Refs #7338; check real shots qa-shots/7338-real; result prbody/7338d-qa; first VERDICT line READY / NOT READY)
 7559f qa (16.12 PRIORITY — independent QA per QA.md of prbody/7559f-fix: calendar bar keeps its buttons, input only in the date slot; desktop+mobile widths; check real shots qa-shots/7559-real; result prbody/7559f-qa; first VERDICT line READY / NOT READY)
