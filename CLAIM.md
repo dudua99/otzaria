@@ -308,3 +308,10 @@ CORRECTION T3 16.12: pdf_zoom_bar_theme_test note above is wrong — test 2 uses
 NOTE T1 16.12 12:51Z: auditing test/tzurat_hadaf/daf_highlights_test.dart (new on dev 16.12, not in ledger) — in progress
 test/tzurat_hadaf/daf_highlights_test.dart | batch ta7-17 (T1 16.12: full read of all 39 tests; siblings daf_reader_connections_test / fixed_page_source_entry_test use the controller at other layers; 1 REMOVE-DUP ':275 חלק ממילה' (dup of 'קידומות, סיומות…', mutation partialWordHighlight: main caught by 2 remaining tests); 38 kept; branch test/audit-tzurat-hadaf-highlights-ta7-17 43dd966a5, prbody/ta7-17-fix READY; tzurat_hadaf base 494/0/8 → branch 493/0/8, coverage identical 12756)
 NOTE T1 16.12 13:01Z: re-auditing (full read) the partial-only files: printing/pdf_file_stream, printing/printing_screen_requested_range, printing/printing_screen_system_font, tzurat_hadaf/daf_divine_names_real_lines, tzurat_hadaf/daf_text_profile_order, tzurat_hadaf/fixed_page_source_entry
+test/printing/pdf_file_stream_test.dart | kept | T1 16.12 re-audit (all 9 bodies read; sibling pdf_file_native_test tests the native path; byte-parity/patch/cancel/failure each distinct)
+test/printing/printing_screen_requested_range_test.dart | kept | T1 16.12 re-audit (all 5 bodies read; exact selected-count labels, limit, chips)
+test/printing/printing_screen_system_font_test.dart | kept | T1 16.12 re-audit (all 4 bodies read; book range vs prebuilt commentary blocks are different paths; CFF + missing-file fallbacks; #3589)
+test/tzurat_hadaf/daf_divine_names_real_lines_test.dart | kept | T1 16.12 re-audit (all 4 bodies read; fixture oracles vs package word count)
+test/tzurat_hadaf/daf_text_profile_order_test.dart | kept | T1 16.12 re-audit (all bodies read; full profile matrix vs regular reader oracle; entity/split-run edge cases distinct from daf_page_text_profile_test)
+test/tzurat_hadaf/fixed_page_source_entry_test.dart | kept | T1 16.12 re-audit (all 16 bodies read; locator via callback vs via DafHighlightController.landsOn are different layers; daf_reader_connections_test covers the UI path)
+NOTE T1 16.12: ta7 has no partial-only ledger lines left.
