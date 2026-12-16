@@ -1,0 +1,467 @@
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocPostProcess.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocPostProcess.kt
+index daf78e77..0fc82fde 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocPostProcess.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SynthesizeSeifimAltTocPostProcess.kt
+@@ -54,7 +54,8 @@ import kotlin.system.exitProcess
+  * (structure_id, ancestor_path) with the path built from per-parent ordinals.
+  *
+  * Runs AFTER all book- and link-writing stages (Sefaria links carry the
+- * COMMENTARY rows this reads).
++ * COMMENTARY rows this reads). Then [narrowDeclaredBasesToSeif] keeps the
++ * declared-base provenance only on the link of each ס"ק's se'if.
+  *
+  * Usage:
+  *   ./gradlew :sefariasqlite:synthesizeSeifimAltToc -PseforimDb=/path/to/seforim.db
+@@ -85,6 +86,11 @@ fun main(args: Array<String>) {
+             logger.i { "Candidates with derivable seif markers: ${snapshots.size}" }
+             val result = synthesizeSeifimAltTocs(conn, snapshots, stableIds)
+             logger.i { "Seifim alt-TOC done: structures=${result.structures} leaves=${result.leaves}" }
++            val narrowed = narrowDeclaredBasesToSeif(conn)
++            logger.i {
++                "Declared bases narrowed to the se'if: ambiguous lines=${narrowed.ambiguousLines} " +
++                    "resolved=${narrowed.resolvedLines} links set to 0=${narrowed.demotedLinks}"
++            }
+         }
+         // This stage mutates the ATTACHed build state in place, so no snapshotTo
+         // verifies it. Meta is left to the stage that wrote it; counters are ours.
+@@ -331,7 +337,7 @@ internal fun computeSeifMarkers(
+ 
+ // A printed section heading takes precedence over an inline anchor when the
+ // two might disagree. A suffix or incidental cross-reference does not veto it.
+-private val EXPLICIT_SEIF_OPENING = Regex("""^\s*(?:<[^>]*>\s*)*\(?\s*(?:<[^>]*>\s*)*סעיף(?:\s|&nbsp;)""")
++internal val EXPLICIT_SEIF_OPENING = Regex("""^\s*(?:<[^>]*>\s*)*\(?\s*(?:<[^>]*>\s*)*סעיף(?:\s|&nbsp;)""")
+ 
+ private fun findInlineSeif(
+     candidates: List<SeifLinkRow>,
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/DeclaredBaseSeifNarrowing.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/DeclaredBaseSeifNarrowing.kt
+new file mode 100644
+index 00000000..f31f70ee
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/DeclaredBaseSeifNarrowing.kt
+@@ -0,0 +1,252 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import io.github.kdroidfilter.seforimlibrary.common.db.LineContentShape
++import java.sql.Connection
++
++/**
++ * Keeps `baseProvenance = 2` (declared base) only on the link that belongs to the
++ * se'if of its ס"ק (Otzaria/otzaria#7315).
++ *
++ * [computeBaseProvenance] decides 2 per book pair: every COMMENTARY link from a
++ * book the commentary declares in `base_text_titles` gets it. A ס"ק that cites
++ * another se'if ("כדלקמן סכ"ה") therefore has two declared bases, and the app
++ * (declaredSectionSourceForLine) leaves its se'if label unlinked. In v43 that is
++ * 4,197 paragraphs in 62 Shulchan Aruch commentaries.
++ *
++ * The Seifim alt-TOC already assigns each ס"ק to one se'if. For every commentary
++ * line with more than one declared-base line from the same שולחן ערוך book, the
++ * link whose base heRef is that se'if (and siman, when the leaf hangs under a
++ * "סימן" entry) keeps 2; the others get 0, the provenance of a lateral citation.
++ * No link is removed, so the commentary panel still shows them.
++ *
++ * Nothing changes when the line has no Seifim leaf, the leaf is not a se'if
++ * number, no candidate or more than one candidate matches, or the leaf's label
++ * itself came from a citation (see [isCitationOpenedLeaf]).
++ *
++ * Runs at the end of synthesizeSeifimAltToc: it needs both the links and the
++ * Seifim leaves. A second run finds no ambiguous line and changes nothing.
++ */
++internal fun narrowDeclaredBasesToSeif(conn: Connection): DeclaredBaseNarrowingResult {
++    check(conn.autoCommit) { "narrowDeclaredBasesToSeif requires an unowned JDBC connection" }
++    val structures = conn.prepareStatement(
++        "SELECT id, bookId FROM alt_toc_structure WHERE key = ? ORDER BY bookId",
++    ).use { st ->
++        st.setString(1, SEIFIM_STRUCTURE_KEY)
++        st.executeQuery().use { rs -> buildList { while (rs.next()) add(rs.getLong(1) to rs.getLong(2)) } }
++    }
++    val split = LineContentShape.isSplit(conn)
++    var lines = 0
++    var resolved = 0
++    val demoted = ArrayList<Long>()
++    conn.prepareStatement(
++        "SELECT ${LineContentShape.contentExpr(split)} FROM line l ${LineContentShape.contentJoin(split)} WHERE l.id = ?",
++    ).use { textStatement ->
++        val readText: (Long) -> String? = { lineId ->
++            textStatement.setLong(1, lineId)
++            textStatement.executeQuery().use { rs -> if (rs.next()) rs.getString(1) else null }
++        }
++        for ((structureId, bookId) in structures) {
++            val groups = readDeclaredBaseGroups(conn, bookId)
++            if (groups.isEmpty()) continue
++            val plan = planSeifNarrowing(
++                entries = readSeifimEntries(conn, structureId),
++                entryOfLine = readLineEntries(conn, structureId),
++                groups = groups,
++                readText = readText,
++            )
++            lines += plan.ambiguousLines
++            resolved += plan.resolvedLines
++            demoted += plan.demotedLinkIds
++        }
++    }
++    if (demoted.isNotEmpty()) {
++        conn.autoCommit = false
++        try {
++            conn.prepareStatement("UPDATE link SET baseProvenance = 0 WHERE id = ? AND baseProvenance = 2").use { st ->
++                for (chunk in demoted.chunked(1000)) {
++                    for (id in chunk) {
++                        st.setLong(1, id)
++                        st.addBatch()
++                    }
++                    st.executeBatch()
++                }
++            }
++            conn.commit()
++        } catch (failure: Throwable) {
++            runCatching { conn.rollback() }.exceptionOrNull()?.let(failure::addSuppressed)
++            throw failure
++        } finally {
++            conn.autoCommit = true
++        }
++    }
++    return DeclaredBaseNarrowingResult(lines, resolved, demoted.size)
++}
++
++internal data class DeclaredBaseNarrowingResult(val ambiguousLines: Int, val resolvedLines: Int, val demotedLinks: Int)
++
++/** A Seifim alt-TOC entry; [anchorLineId] is the line its label is shown on. */
++internal data class SeifimEntry(val id: Long, val parentId: Long?, val text: String, val anchorLineId: Long?, val anchorLineIndex: Long?)
++
++/** A COMMENTARY link with provenance 2 from a שולחן ערוך line to a commentary line. */
++internal data class DeclaredBaseLink(val linkId: Long, val baseLineId: Long, val baseHeRef: String?)
++
++/** The declared-base links of one commentary line from one base book. */
++internal data class DeclaredBaseGroup(val lineId: Long, val baseBookId: Long, val links: List<DeclaredBaseLink>)
++
++internal data class SeifNarrowingPlan(val ambiguousLines: Int, val resolvedLines: Int, val demotedLinkIds: List<Long>)
++
++/**
++ * Decides, for one book, which declared-base links lie outside their line's se'if.
++ * [groups] may hold unambiguous groups too; they are ignored.
++ */
++internal fun planSeifNarrowing(
++    entries: List<SeifimEntry>,
++    entryOfLine: Map<Long, Long>,
++    groups: List<DeclaredBaseGroup>,
++    readText: (Long) -> String? = { null },
++): SeifNarrowingPlan {
++    val byId = entries.associateBy { it.id }
++    val previousSibling = HashMap<Long, SeifimEntry>()
++    entries.filter { it.anchorLineIndex != null }
++        .groupBy { it.parentId }
++        .values
++        .forEach { siblings ->
++            siblings.sortedBy { it.anchorLineIndex }.zipWithNext { a, b -> previousSibling[b.id] = a }
++        }
++    val ambiguous = groups.filter { group -> group.links.map { it.baseLineId }.distinct().size > 1 }
++    val groupByLine = ambiguous.associateBy { it.lineId to it.baseBookId }
++    val demoted = ArrayList<Long>()
++    var resolved = 0
++    for (group in ambiguous) {
++        val entry = entryOfLine[group.lineId]?.let(byId::get) ?: continue
++        val seif = seifOfLeaf(entry.text) ?: continue
++        if (isCitationOpenedLeaf(entry, seif, previousSibling[entry.id], group.baseBookId, groupByLine, readText)) continue
++        val siman = simanAbove(entry, byId)
++        val outside = linksOutsideSeif(group.links, seif, siman)
++        if (outside.isEmpty()) continue
++        resolved++
++        demoted += outside
++    }
++    return SeifNarrowingPlan(ambiguous.size, resolved, demoted)
++}
++
++/**
++ * The links of [links] outside se'if [seif] of siman [siman] (any siman when
++ * null), provided exactly one base line is inside it; otherwise none.
++ */
++internal fun linksOutsideSeif(links: List<DeclaredBaseLink>, seif: Int, siman: Int?): List<Long> {
++    if (links.map { it.baseLineId }.distinct().size < 2) return emptyList()
++    val inside = links.filter { link ->
++        val address = seifAddressOfHeRef(link.baseHeRef) ?: return@filter false
++        address.second == seif && (siman == null || address.first == siman)
++    }.map { it.baseLineId }.toSet()
++    if (inside.size != 1) return emptyList()
++    return links.filter { it.baseLineId !in inside }.map { it.linkId }
++}
++
++/**
++ * computeSeifMarkers opens a leaf with a multi-linked line's first link. When that
++ * goes back to an earlier se'if while the previous leaf's se'if is still one of
++ * the anchor line's declared bases, the earlier se'if is a citation ("לעיל סעיף
++ * י"ז") and the ס"ק continues the previous se'if, so the label cannot decide.
++ * A printed "סעיף" at the start of the anchor line is a deliberate move back.
++ */
++internal fun isCitationOpenedLeaf(
++    entry: SeifimEntry,
++    seif: Int,
++    previous: SeifimEntry?,
++    baseBookId: Long,
++    groupByLine: Map<Pair<Long, Long>, DeclaredBaseGroup>,
++    readText: (Long) -> String?,
++): Boolean {
++    val anchor = entry.anchorLineId ?: return false
++    val previousSeif = previous?.let { seifOfLeaf(it.text) } ?: return false
++    if (seif >= previousSeif) return false
++    val anchorGroup = groupByLine[anchor to baseBookId] ?: return false
++    if (anchorGroup.links.none { seifAddressOfHeRef(it.baseHeRef)?.second == previousSeif }) return false
++    return readText(anchor)?.let { EXPLICIT_SEIF_OPENING.containsMatchIn(it) } != true
++}
++
++private val SEIF_LEAF = Regex("""(?:סעיף\s+)?([א-ת"'׳״]{1,6})""")
++private val SIMAN_ENTRY = Regex("""סימן\s+([א-ת"'׳״]{1,6})""")
++
++/** "סעיף יח" or a bare "יח" → 18; anything else → null. */
++internal fun seifOfLeaf(text: String): Int? =
++    SEIF_LEAF.matchEntire(text.trim())?.let { gematriaValue(it.groupValues[1]) }
++
++private fun simanAbove(entry: SeifimEntry, byId: Map<Long, SeifimEntry>): Int? {
++    var parent = entry.parentId?.let(byId::get)
++    while (parent != null) {
++        SIMAN_ENTRY.matchEntire(parent.text.trim())?.let { return gematriaValue(it.groupValues[1]) }
++        parent = parent.parentId?.let(byId::get)
++    }
++    return null
++}
++
++/** "שולחן ערוך, יורה דעה, קפט, יח" → (189, 18). */
++internal fun seifAddressOfHeRef(heRef: String?): Pair<Int, Int>? {
++    val segments = heRef?.split(',')?.map { it.trim() } ?: return null
++    if (segments.size < 3) return null
++    val siman = gematriaValue(segments[segments.size - 2]) ?: return null
++    val seif = gematriaValue(segments.last()) ?: return null
++    return siman to seif
++}
++
++private fun readDeclaredBaseGroups(conn: Connection, bookId: Long): List<DeclaredBaseGroup> {
++    val links = LinkedHashMap<Pair<Long, Long>, MutableList<DeclaredBaseLink>>()
++    conn.prepareStatement(
++        """
++        SELECT k.id, k.targetLineId, k.sourceBookId, k.sourceLineId, bl.heRef
++        FROM link k
++        JOIN connection_type c ON c.id = k.connectionTypeId
++        JOIN book sb ON sb.id = k.sourceBookId
++        JOIN line bl ON bl.id = k.sourceLineId
++        WHERE k.targetBookId = ? AND k.baseProvenance = 2 AND c.name = 'COMMENTARY'
++          AND sb.title LIKE 'שולחן ערוך%'
++        ORDER BY k.targetLineId, k.sourceBookId, k.id
++        """.trimIndent(),
++    ).use { st ->
++        st.setLong(1, bookId)
++        st.executeQuery().use { rs ->
++            while (rs.next()) {
++                links.getOrPut(rs.getLong(2) to rs.getLong(3)) { mutableListOf() } +=
++                    DeclaredBaseLink(rs.getLong(1), rs.getLong(4), rs.getString(5))
++            }
++        }
++    }
++    return links.map { (key, value) -> DeclaredBaseGroup(key.first, key.second, value) }
++}
++
++private fun readSeifimEntries(conn: Connection, structureId: Long): List<SeifimEntry> =
++    conn.prepareStatement(
++        """
++        SELECT e.id, e.parentId, t.text, e.lineId, l.lineIndex
++        FROM alt_toc_entry e
++        JOIN tocText t ON t.id = e.textId
++        LEFT JOIN line l ON l.id = e.lineId
++        WHERE e.structureId = ?
++        """.trimIndent(),
++    ).use { st ->
++        st.setLong(1, structureId)
++        st.executeQuery().use { rs ->
++            buildList {
++                while (rs.next()) {
++                    add(
++                        SeifimEntry(
++                            id = rs.getLong(1),
++                            parentId = rs.getLong(2).takeUnless { rs.wasNull() },
++                            text = rs.getString(3),
++                            anchorLineId = rs.getLong(4).takeUnless { rs.wasNull() },
++                            anchorLineIndex = rs.getLong(5).takeUnless { rs.wasNull() },
++                        ),
++                    )
++                }
++            }
++        }
++    }
++
++private fun readLineEntries(conn: Connection, structureId: Long): Map<Long, Long> =
++    conn.prepareStatement("SELECT lineId, altTocEntryId FROM line_alt_toc WHERE structureId = ?").use { st ->
++        st.setLong(1, structureId)
++        st.executeQuery().use { rs -> buildMap { while (rs.next()) put(rs.getLong(1), rs.getLong(2)) } }
++    }
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/DeclaredBaseSeifNarrowingTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/DeclaredBaseSeifNarrowingTest.kt
+new file mode 100644
+index 00000000..3d05b885
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/DeclaredBaseSeifNarrowingTest.kt
+@@ -0,0 +1,168 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import java.nio.file.Files
++import java.sql.Connection
++import java.sql.DriverManager
++import kotlin.test.AfterTest
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertTrue
++
++/** Otzaria/otzaria#7315: a cited se'if is not the ס"ק's declared base. */
++class DeclaredBaseSeifNarrowingTest {
++
++    private fun yd189(linkId: Long, seif: String) =
++        DeclaredBaseLink(linkId = linkId, baseLineId = 1873L + gematriaValue(seif)!!, baseHeRef = "שולחן ערוך, יורה דעה, קפט, $seif")
++
++    @Test
++    fun `two declared bases and the se'if matches one - only that one stays declared`() {
++        // ש"ך יו"ד קפט ס"ק נ (v43 line 7458): "סעיף יח", the text cites "כדלקמן סכ"ה".
++        val links = listOf(yd189(1891, "יח"), yd189(1898, "כה"))
++        assertEquals(listOf(1898L), linksOutsideSeif(links, seif = 18, siman = 189))
++    }
++
++    @Test
++    fun `a single declared base is unchanged`() {
++        assertEquals(emptyList(), linksOutsideSeif(listOf(yd189(1891, "יח")), seif = 18, siman = 189))
++    }
++
++    @Test
++    fun `no candidate in the se'if, or two, leaves the line unchanged`() {
++        val links = listOf(yd189(1891, "יח"), yd189(1898, "כה"))
++        assertEquals(emptyList(), linksOutsideSeif(links, seif = 19, siman = 189))
++        val twoSimanim = listOf(
++            DeclaredBaseLink(1, 10, "שולחן ערוך, יורה דעה, קפט, יח"),
++            DeclaredBaseLink(2, 20, "שולחן ערוך, יורה דעה, קצ, יח"),
++        )
++        assertEquals(emptyList(), linksOutsideSeif(twoSimanim, seif = 18, siman = null))
++        assertEquals(listOf(2L), linksOutsideSeif(twoSimanim, seif = 18, siman = 189))
++    }
++
++    @Test
++    fun `a line with no Seifim leaf is unchanged`() {
++        val group = DeclaredBaseGroup(lineId = 7458, baseBookId = 383, links = listOf(yd189(1891, "יח"), yd189(1898, "כה")))
++        val plan = planSeifNarrowing(entries = shachYd189Entries(), entryOfLine = emptyMap(), groups = listOf(group))
++        assertEquals(SeifNarrowingPlan(ambiguousLines = 1, resolvedLines = 0, demotedLinkIds = emptyList()), plan)
++    }
++
++    // ש"ך יו"ד סימן קפט, v43 lines 7448-7470: the Seifim leaves and declared bases as
++    // the release has them (probe-3855-7440-7475.txt of Otzaria/otzaria#7315).
++    private fun shachYd189Entries() = listOf(
++        SeifimEntry(1, null, "סימן קפט", 7000, 7000),
++        SeifimEntry(16, 1, "סעיף טז", 7448, 7448),
++        SeifimEntry(17, 1, "סעיף יז", 7452, 7452),
++        SeifimEntry(18, 1, "סעיף יח", 7458, 7458),
++        SeifimEntry(19, 1, "סעיף יט", 7460, 7460),
++        // Opened by the first link of 7468, "לעיל סעיף י"ז": a citation.
++        SeifimEntry(20, 1, "סעיף יז", 7468, 7468),
++        SeifimEntry(21, 1, "סעיף יט", 7470, 7470),
++    )
++
++    private val shachYd189Lines = mapOf(
++        7448L to 16L, 7450L to 16L, 7452L to 17L, 7454L to 17L, 7456L to 17L, 7458L to 18L,
++        7460L to 19L, 7462L to 19L, 7468L to 20L, 7470L to 21L,
++    )
++
++    private fun group(line: Long, vararg links: DeclaredBaseLink) = DeclaredBaseGroup(line, 383, links.toList())
++
++    private val shachYd189Groups = listOf(
++        group(7448, yd189(100, "טז")),
++        group(7452, yd189(101, "יז"), yd189(102, "יח")),
++        group(7454, yd189(103, "יז"), yd189(104, "יח")),
++        group(7456, yd189(105, "יז"), yd189(106, "כו")),
++        group(7458, yd189(107, "יח"), yd189(108, "כה")),
++        group(7460, yd189(109, "יט")),
++        group(7468, yd189(110, "יז"), yd189(111, "יט")),
++        group(7470, yd189(112, "יט"), yd189(113, "כא")),
++    )
++
++    @Test
++    fun `Shach Yoreh De'ah 189 - each ס"ק keeps the base of its se'if`() {
++        val plan = planSeifNarrowing(shachYd189Entries(), shachYd189Lines, shachYd189Groups)
++        assertEquals(6, plan.ambiguousLines)
++        assertEquals(5, plan.resolvedLines)
++        // 7452/7454/7456 → יז, 7458 → יח, 7470 → יט.
++        assertEquals(listOf(102L, 104L, 106L, 108L, 113L), plan.demotedLinkIds)
++    }
++
++    @Test
++    fun `a leaf opened by a citation of an earlier se'if does not decide`() {
++        val plan = planSeifNarrowing(shachYd189Entries(), shachYd189Lines, shachYd189Groups)
++        // 7468 continues סעיף יט; its "סעיף יז" label came from the citation, so neither link changes.
++        assertTrue(110L !in plan.demotedLinkIds && 111L !in plan.demotedLinkIds)
++    }
++
++    @Test
++    fun `a printed se'if at the start of the line is a deliberate move back`() {
++        val plan = planSeifNarrowing(shachYd189Entries(), shachYd189Lines, shachYd189Groups) { lineId ->
++            if (lineId == 7468L) "<small>סעיף יז</small> <b>ה\"ז וסת.</b>" else "<b>ה\"ז וסת.</b>"
++        }
++        assertTrue(111L in plan.demotedLinkIds)
++    }
++
++    private val dbFile = Files.createTempFile("declared-base-seif", ".db")
++
++    @AfterTest
++    fun tearDown() {
++        Files.deleteIfExists(dbFile)
++    }
++
++    private fun Connection.exec(vararg sql: String) = createStatement().use { st -> sql.forEach(st::executeUpdate) }
++
++    private fun seedDb(conn: Connection) {
++        conn.exec(
++            "CREATE TABLE book (id INTEGER PRIMARY KEY, title TEXT NOT NULL)",
++            "CREATE TABLE line (id INTEGER PRIMARY KEY, bookId INTEGER NOT NULL, lineIndex INTEGER NOT NULL, heRef TEXT, content TEXT)",
++            "CREATE TABLE connection_type (id INTEGER PRIMARY KEY, name TEXT NOT NULL)",
++            "CREATE TABLE link (id INTEGER PRIMARY KEY, sourceBookId INTEGER NOT NULL, targetBookId INTEGER NOT NULL, " +
++                "sourceLineId INTEGER NOT NULL, targetLineId INTEGER NOT NULL, connectionTypeId INTEGER NOT NULL, " +
++                "baseProvenance INTEGER NOT NULL DEFAULT 0)",
++            "CREATE TABLE tocText (id INTEGER PRIMARY KEY, text TEXT NOT NULL UNIQUE)",
++            "CREATE TABLE alt_toc_structure (id INTEGER PRIMARY KEY, bookId INTEGER NOT NULL, key TEXT NOT NULL)",
++            "CREATE TABLE alt_toc_entry (id INTEGER PRIMARY KEY, structureId INTEGER NOT NULL, parentId INTEGER, " +
++                "textId INTEGER NOT NULL, level INTEGER NOT NULL, lineId INTEGER)",
++            "CREATE TABLE line_alt_toc (lineId INTEGER NOT NULL, structureId INTEGER NOT NULL, altTocEntryId INTEGER NOT NULL, " +
++                "PRIMARY KEY (lineId, structureId))",
++            "INSERT INTO connection_type VALUES (1, 'COMMENTARY'), (2, 'REFERENCE')",
++            "INSERT INTO book VALUES (383, 'שולחן ערוך, יורה דעה'), (3855, 'שפתי כהן על שולחן ערוך יורה דעה'), (900, 'ספר אחר')",
++            // Base lines: קפט, יח (1891) / כה (1898); a non-SA base line (9001).
++            "INSERT INTO line VALUES (1891, 383, 1891, 'שולחן ערוך, יורה דעה, קפט, יח', 'בסיס'), " +
++                "(1898, 383, 1898, 'שולחן ערוך, יורה דעה, קפט, כה', 'בסיס'), (9001, 900, 1, 'ספר אחר, א', 'אחר'), " +
++                "(9002, 900, 2, 'ספר אחר, ב', 'אחר')",
++            // Commentary lines: 7458 (ambiguous, in סעיף יח), 7600 (ambiguous, no Seifim leaf).
++            "INSERT INTO line VALUES (7458, 3855, 7458, NULL, 'וחוששת לכל פעם כו'' כדלקמן סכ\"ה'), (7600, 3855, 7600, NULL, 'אחר')",
++            "INSERT INTO tocText VALUES (1, 'סימן קפט'), (2, 'סעיף יח')",
++            "INSERT INTO alt_toc_structure VALUES (50, 3855, 'Seifim')",
++            "INSERT INTO alt_toc_entry VALUES (500, 50, NULL, 1, 0, NULL), (501, 50, 500, 2, 1, 7458)",
++            "INSERT INTO line_alt_toc VALUES (7458, 50, 501)",
++            "INSERT INTO link VALUES " +
++                "(1, 383, 3855, 1891, 7458, 1, 2), (2, 383, 3855, 1898, 7458, 1, 2), " +
++                "(3, 383, 3855, 1891, 7600, 1, 2), (4, 383, 3855, 1898, 7600, 1, 2), " +
++                "(5, 900, 3855, 9001, 7458, 1, 2), (6, 900, 3855, 9002, 7458, 1, 2), " +
++                "(7, 383, 3855, 1898, 7458, 2, 0)",
++        )
++    }
++
++    private fun provenance(conn: Connection): Map<Long, Int> =
++        conn.createStatement().use { st ->
++            st.executeQuery("SELECT id, baseProvenance FROM link ORDER BY id").use { rs ->
++                buildMap { while (rs.next()) put(rs.getLong(1), rs.getInt(2)) }
++            }
++        }
++
++    @Test
++    fun `the build step changes only the cited link's provenance and is idempotent`() {
++        DriverManager.getConnection("jdbc:sqlite:$dbFile").use { conn ->
++            seedDb(conn)
++            val first = narrowDeclaredBasesToSeif(conn)
++            assertEquals(DeclaredBaseNarrowingResult(ambiguousLines = 2, resolvedLines = 1, demotedLinks = 1), first)
++            // Only link 2 (קפט, כה cited from 7458) changes. 7600 has no Seifim leaf; links
++            // from a book that is not שולחן ערוך and the REFERENCE link are not considered.
++            assertEquals(mapOf(1L to 2, 2L to 0, 3L to 2, 4L to 2, 5L to 2, 6L to 2, 7L to 0), provenance(conn))
++
++            val second = narrowDeclaredBasesToSeif(conn)
++            assertEquals(DeclaredBaseNarrowingResult(ambiguousLines = 1, resolvedLines = 0, demotedLinks = 0), second)
++            assertEquals(mapOf(1L to 2, 2L to 0, 3L to 2, 4L to 2, 5L to 2, 6L to 2, 7L to 0), provenance(conn))
++        }
++    }
++}
