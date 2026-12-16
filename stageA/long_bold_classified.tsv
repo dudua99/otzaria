@@ -1,0 +1,63 @@
+50	הר בשן	{'A:after-bold-run (<b>x</b><b> long</b>)': 48, 'L:whole line starts bold': 2}
+43	תבונה	{'A:after-bold-run (<b>x</b><b> long</b>)': 39, 'O:other': 3, 'P:after gray span': 1}
+22	תמר שלמה	{'L:whole line starts bold': 5, 'A:after-bold-run (<b>x</b><b> long</b>)': 14, 'O:other': 3}
+22	משנה כסף	{'A:after-bold-run (<b>x</b><b> long</b>)': 22}
+17	טהרת ישראל	{'A:after-bold-run (<b>x</b><b> long</b>)': 17}
+15	באר מרים	{'L:whole line starts bold': 15}
+15	טורי אבן רוקח	{'A:after-bold-run (<b>x</b><b> long</b>)': 15}
+15	תורת המלך	{'L:whole line starts bold': 15}
+15	משאת המלך	{'O:other': 15}
+12	יד מלך	{'L:whole line starts bold': 12}
+11	זבחים שלמים	{'A:after-bold-run (<b>x</b><b> long</b>)': 11}
+10	פרי חיים	{'L:whole line starts bold': 10}
+9	אורה ושמחה	{'A:after-bold-run (<b>x</b><b> long</b>)': 6, 'L:whole line starts bold': 3}
+9	אבן ישראל	{'L:whole line starts bold': 9}
+9	פרי האדמה	{'A:after-bold-run (<b>x</b><b> long</b>)': 2, 'L:whole line starts bold': 7}
+9	דברי לוי	{'L:whole line starts bold': 9}
+8	ברכת שלמה	{'L:whole line starts bold': 8}
+8	ביאור חדש מספיק	{'A:after-bold-run (<b>x</b><b> long</b>)': 7, 'L:whole line starts bold': 1}
+7	רבינו חיים הלוי	{'L:whole line starts bold': 7}
+6	מעשה רב (הכהן)	{'A:after-bold-run (<b>x</b><b> long</b>)': 6}
+6	מטה אשר	{'L:whole line starts bold': 6}
+6	לחקרי הלכות	{'O:other': 6}
+5	אוצר המלך	{'L:whole line starts bold': 5}
+5	נרות אהרן	{'O:other': 1, 'L:whole line starts bold': 3, 'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+5	תורת ישראל	{'O:other': 5}
+4	שלל דוד	{'A:after-bold-run (<b>x</b><b> long</b>)': 4}
+4	בית לוי	{'A:after-bold-run (<b>x</b><b> long</b>)': 4}
+4	עיטור בכורים	{'L:whole line starts bold': 4}
+4	דגל יהודה	{'O:other': 4}
+4	נר שמואל ח''א	{'O:other': 4}
+4	יד המלך (לנדא)	{'L:whole line starts bold': 4}
+4	פרשת המלך	{'O:other': 1, 'L:whole line starts bold': 3}
+3	מרכבת המשנה (אשכנזי)	{'A:after-bold-run (<b>x</b><b> long</b>)': 3}
+3	הלכה למשה	{'A:after-bold-run (<b>x</b><b> long</b>)': 3}
+3	כתר המלך	{'A:after-bold-run (<b>x</b><b> long</b>)': 3}
+3	בקע לגולגולת	{'O:other': 3}
+2	חלקו של יוסף	{'A:after-bold-run (<b>x</b><b> long</b>)': 2}
+2	לשונות הרמבם	{'A:after-bold-run (<b>x</b><b> long</b>)': 2}
+2	נאם דוד	{'A:after-bold-run (<b>x</b><b> long</b>)': 2}
+2	עזוז חייל	{'A:after-bold-run (<b>x</b><b> long</b>)': 2}
+2	חיבור על כלאים (דת אש)	{'L:whole line starts bold': 2}
+2	תפארת מנחם	{'A:after-bold-run (<b>x</b><b> long</b>)': 2}
+2	בארות המים	{'A:after-bold-run (<b>x</b><b> long</b>)': 2}
+2	זכרון מלך	{'A:after-bold-run (<b>x</b><b> long</b>)': 2}
+2	מרפא לשון	{'L:whole line starts bold': 2}
+2	דברי שמואל	{'A:after-bold-run (<b>x</b><b> long</b>)': 2}
+2	באר יהודא	{'A:after-bold-run (<b>x</b><b> long</b>)': 2}
+2	הליכות אליהו	{'L:whole line starts bold': 2}
+1	אשר לשלמה (יפה)	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	קרית מלך רב	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	כתר תורה (ר לוי מקדאני)	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	זכר ישעיהו	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	בני יהודא	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	שי למלך	{'O:other': 1}
+1	משה ידבר	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	קרבן חגיגה	{'L:whole line starts bold': 1}
+1	נתיבות החיים	{'O:other': 1}
+1	מלך שלם	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	בית המלך (בוים)	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	עבודת לוי	{'O:other': 1}
+1	מכתם לדוד	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	בנין יהושע	{'A:after-bold-run (<b>x</b><b> long</b>)': 1}
+1	דברי יוסף	{'O:other': 1}

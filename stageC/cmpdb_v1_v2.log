@@ -1,0 +1,52 @@
+=== cmpdb start 2026-12-16T22:08:01Z
+tables only in v1: []
+tables only in v2: []
+alt_toc_entry	rows 484392->484392	only_v1 0	only_v2 0	changed 0
+alt_toc_entry_number	rows 9417->9417	only_v1 0	only_v2 0	changed 0
+alt_toc_structure	rows 1984->1984	only_v1 0	only_v2 0	changed 0
+author	rows 1200->1200	only_v1 0	only_v2 0	changed 0
+banner	rows 118->118	only_v1 0	only_v2 0	changed 0
+book	rows 8394->8394	only_v1 0	only_v2 0	changed 1
+book_acronym	rows 41559->41559	only_v1 0	only_v2 0	changed 0
+book_alias_rule	rows 83->83	only_v1 0	only_v2 0	changed 0
+book_author	rows 7535->7535	only_v1 0	only_v2 0	changed 0
+book_banner	rows 846->846	only_v1 0	only_v2 0	changed 0
+book_base_text	rows 5437->5437	only_v1 0	only_v2 0	changed 0
+book_generation	rows 8306->8306	only_v1 0	only_v2 0	changed 0
+book_has_links	rows 8394->8394	only_v1 0	only_v2 0	changed 0
+book_protection	rows 66->66	only_v1 0	only_v2 0	changed 0
+book_pub_date	rows 6643->6643	only_v1 0	only_v2 0	changed 0
+book_pub_place	rows 1202->1202	only_v1 0	only_v2 0	changed 0
+book_topic	rows 5144->5144	only_v1 0	only_v2 0	changed 0
+book_version	rows 6733->6733	only_v1 0	only_v2 0	changed 0
+category	rows 1493->1493	only_v1 0	only_v2 0	changed 0
+category_closure	rows 5758->5758	only_v1 0	only_v2 0	changed 0
+connection_type	rows 24->24	only_v1 0	only_v2 0	changed 0
+default_commentator	rows 730->730	only_v1 0	only_v2 0	changed 0
+default_targum	rows 5->5	only_v1 0	only_v2 0	changed 0
+generation	rows 6->6	only_v1 0	only_v2 0	changed 0
+line	rows 8052626->8052626	only_v1 336	only_v2 336	changed 0
+line_alt_toc	rows 2654454->2654454	only_v1 0	only_v2 0	changed 0
+line_content	rows 8052626->8052626	only_v1 336	only_v2 336	changed 0
+line_dh	rows 1278255->1278255	only_v1 0	only_v2 0	changed 0
+line_divine_name	rows 158012->158012	only_v1 0	only_v2 0	changed 0
+line_note	rows 303888->303888	only_v1 0	only_v2 0	changed 0
+line_note_divine_name	rows 1154->1154	only_v1 0	only_v2 0	changed 0
+line_ref	rows 7049610->7049610	only_v1 0	only_v2 0	changed 0
+line_toc	rows 8052597->8052597	only_v1 336	only_v2 336	changed 0
+link	rows 4470284->4470284	only_v1 336	only_v2 336	changed 0
+link_anchor	rows 519910->519910	only_v1 0	only_v2 0	changed 0
+link_coverage	rows 1037277->1037277	only_v1 2	only_v2 2	changed 0
+link_range	rows 124693->124693	only_v1 1	only_v2 1	changed 0
+link_suppressed_side	rows 288714->288714	only_v1 0	only_v2 0	changed 0
+pub_date	rows 444->444	only_v1 0	only_v2 0	changed 0
+pub_place	rows 149->149	only_v1 0	only_v2 0	changed 0
+schema_meta	rows 43->43	only_v1 0	only_v2 0	changed 1
+source	rows 17->17	only_v1 0	only_v2 0	changed 0
+sqlite_stat1	rows 99->99	only_v1 0	only_v2 0	(no pk, set compare)
+sqlite_stat4	rows 2096->2096	only_v1 98	only_v2 98	(no pk, set compare)
+tocEntry	rows 1710152->1710152	only_v1 0	only_v2 0	changed 0
+tocText	rows 256538->256538	only_v1 0	only_v2 0	changed 0
+topic	rows 292->292	only_v1 0	only_v2 0	changed 0
+version_line	rows 1126611->1126611	only_v1 0	only_v2 0	changed 0
+=== cmpdb end 2026-12-16T22:10:41Z

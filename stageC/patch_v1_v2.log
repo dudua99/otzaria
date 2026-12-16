@@ -1,0 +1,28 @@
+=== compress build/seforim.db.v1 start 2026-12-16T22:51:13Z
+22:52:15 Info: (CompressLineContentCli) line_content: 0 rows compressed (0 frames reused)
+22:52:16 Info: (CompressLineContentCli) version_line: 0 rows compressed (0 frames reused)
+22:52:16 Info: (CompressLineContentCli) line_note: 0 rows compressed (0 frames reused)
+22:52:32 Info: (CompressLineContentCli) line text compression already in place (validated): line_content=0 version_line=0 line_note=0 rows, 0 → 0 bytes (0 frames encoded, 0 reused), 8783034 frames decoded
+22:52:32 Info: (CompressLineContentCli) Compressed /home/user/work/sl/build/seforim.db.v1 in 38500 ms
+=== compress build/seforim.db.v1 end rc=0 2026-12-16T22:52:33Z dur=1min
+=== compress build/seforim.db start 2026-12-16T22:52:33Z
+22:52:52 Info: (CompressLineContentCli) line_content: 0 rows compressed (0 frames reused)
+22:52:52 Info: (CompressLineContentCli) version_line: 0 rows compressed (0 frames reused)
+22:52:52 Info: (CompressLineContentCli) line_note: 0 rows compressed (0 frames reused)
+22:53:22 Info: (CompressLineContentCli) line text compression already in place (validated): line_content=0 version_line=0 line_note=0 rows, 0 → 0 bytes (0 frames encoded, 0 reused), 8783034 frames decoded
+22:53:22 Info: (CompressLineContentCli) Compressed /home/user/work/sl/build/seforim.db in 36856 ms
+=== compress build/seforim.db end rc=0 2026-12-16T22:53:24Z dur=0min
+=== patch start 2026-12-16T22:53:26Z
+22:53:40 Info: (PatchPipelineCli) Producing patch /home/user/work/sl/build/seforim.db.v1 → /home/user/work/sl/build/seforim.db at /home/user/work/sl/build/patch-v1-v2.db (v1 → v2, schema 7 → 7)
+22:54:27 Info: (PatchPipelineCli) Shipping 99 sqlite_stat1 row(s) as stat1_snapshot
+22:54:27 Info: (PatchPipelineCli) Produced patch.db at /home/user/work/sl/build/patch-v1-v2.db — upserts=1349, deletes=1347 (from v1 to v2)
+22:54:27 Info: (PatchPipelineCli) patch.db produced — upserts=1349, deletes=1347
+22:54:27 Info: (PatchPipelineCli)   upserts by table: {book=1, line=336, line_content=336, line_toc=336, link=336, link_range=1, link_coverage=2, schema_meta=1}
+22:54:27 Info: (PatchPipelineCli)   deletes by table: {line=336, line_content=336, line_toc=336, link=336, link_range=1, link_coverage=2}
+22:54:27 Info: (PatchPipelineCli) Patch size within budget: patch.db 1622016 B is 0.0% of the new seforim.db (9848422400 B); limit is 100000.0%
+22:58:24 Info: (PatchPipelineCli) Patch applied — migrations=0, upserts={source=0, author=0, topic=0, pub_place=0, pub_date=0, connection_type=0, tocText=0, generation=0, category=0, category_closure=0, book=1, book_author=0, book_base_text=0, book_topic=0, book_pub_place=0, book_pub_date=0, book_acronym=0, book_generation=0, tocEntry=0, line=336, line_content=336, zstd_dict=0, line_toc=336, lin
+22:58:24 Info: (PatchPipelineCli) ✅ Patch apply verified: target hash matches new (d54a70ccfec537de7bdcd89539e6158b9724662ec48a76159bcd6b144ed6b8cb)
+22:58:28 Info: (PatchPipelineCli) no catalog.pb produced by this pipeline — patch ships without a catalog blob and its manifest omits catalogBlobName, which is the supported shape
+22:58:29 Info: (PatchPipelineCli) Compressed patch.db (zstd L22): 1622016 → 788044 bytes (48.6%)
+22:59:48 Info: (PatchPipelineCli) Manifest written: /home/user/work/sl/build/patch-v1-v2.db.zst.manifest.json
+=== patch end rc=0 2026-12-16T22:59:50Z dur=6min

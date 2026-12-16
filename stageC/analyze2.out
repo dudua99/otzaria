@@ -1,0 +1,12 @@
+line: 336 rows re-keyed, all bookId 6016; heRef/tocEntryId/charCount identical: True; new ids 8052627..8052962
+line_content: 336 rows; stripped text identical 336/336; old/new == book file line[lineIndex] before/after fix 336/336
+  lineIndex set == the 336 changed file lines: True
+line_toc: 336 rows, same tocEntryId under the new line id: True
+link: 336 rows re-keyed; every one touches a re-keyed line: True; same row after id remap: 336/336; (srcBook,tgtBook): {(296, 6016): 10, (297, 6016): 4, (298, 6016): 4, (299, 6016): 33, (300, 6016): 3, (301, 6016): 3, (302, 6016): 6, (303, 6016): 8, (304, 6016): 6, (305, 6016): 3, (306, 6016): 10, (308, 6016): 19, (309, 6016): 4, (316, 6016): 3, (315, 6016): 7, (317, 6016): 25, (314, 6016): 12, (310, 6016): 2, (311, 6016): 5, (312, 6016): 1, (313, 6016): 5, (318, 6016): 69, (319, 6016): 33, (320, 6016): 9, (322, 6016): 5, (321, 6016): 4, (325, 6016): 14, (323, 6016): 20, (324, 6016): 9}
+link_range: 1 rows, same after link/line id remap: True
+link_coverage: 2 rows, same after remap: True
+book 6016: contentHash (-4293287443193243735, 4470653327050137593)
+schema_meta db_version ('1', '2')
+sqlite_stat4: 98/98 ANALYZE sample rows differ (indexes: ['book_acronym.sqlite_autoindex_book_acronym_1', 'line.idx_line_toc', 'link.idx_link_target_line', 'link.idx_link_type_target_line', 'link_coverage.idx_link_coverage_link', 'link_coverage.sqlite_autoindex_link_coverage_1', 'link_range.idx_link_range_end_line', 'link_range.sqlite_autoindex_link_range_1'])
+book 6016 lines in v1: 1251; kept their id: 915
+UNEXPECTED: none
