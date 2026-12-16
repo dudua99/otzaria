@@ -3,3 +3,5 @@ instructions: QA.md + notes/7621f.md
 wip: wip/qa-7621f (none yet)
 done so far: claim
 next: setup flutter, fetch fix branch, verify test fails on base
+2026-12-16T20:04:43Z heartbeat: done so far: flutter 3.50.1 ok; new 5 tests fail on base (18p/5f), branch 23/23 pass; diff reviewed (no issues so far)
+next: related tests branch vs base (files importing touched files), analyze/format/ui_lint, merge-tree
