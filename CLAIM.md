@@ -1,1 +1,1 @@
-claimed 2026-12-16T08:03:49Z by worker 00-B: 6778a linker prep (internal דלעיל citations) per notes/6778a.md
+done: prbody/6778a-fix 0f9f99c13f5f5e9c4ef4c469c45ad7a1f2beed80 2026-12-16T08:05:23Z
