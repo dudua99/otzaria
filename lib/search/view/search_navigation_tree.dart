@@ -393,7 +393,7 @@ class SearchNavigationTree extends StatelessWidget {
           context,
           row,
           KeyedSubtree(
-            key: ValueKey(_catalogue.of(row.chain.first).path),
+            key: ValueKey(_catalogue.of(row.category!).path),
             // level-1: תיקיות עליונות מתחילות ב-0 (השורש הוא כותרת, לא רמה).
             child: _buildCategoryHeader(
               context,
@@ -507,13 +507,17 @@ class SearchNavigationTree extends StatelessWidget {
     final paths = <String>{
       for (final row in rows)
         if (row.isExpanded)
-          // כל התיקיות בשורה משולבת פתוחות.
-          if (row.chain.isEmpty)
-            row.facet!
-          else
-            for (final category in row.chain) _catalogue.of(category).facet,
+          switch (row.category) {
+            final category? => _catalogue.of(category).facet,
+            null => row.facet!,
+          },
       for (final entry in expansion.entries)
         if (entry.value) entry.key,
+      // גם שאר התיקיות בשורה משולבת פתוחות (#6818).
+      for (final row in rows)
+        if (row.isExpanded)
+          for (final category in row.chain.skip(1))
+            _catalogue.of(category).facet,
     };
     for (final path in paths) {
       onToggleExpand(path, true);
@@ -874,9 +878,7 @@ enum _FlatRowKind { rootHeader, category, book, extraCategory, extraBook }
 /// המקובץ (פינות מעוגלות בקצוות ומפריד בין שורות), כמו במסך הספרייה.
 class _FlatRow {
   final _FlatRowKind kind;
-
-  /// התיקיות שבשורת קטגוריה, מהעליונה לאחרונה (יותר מאחת בשורה משולבת).
-  final List<Category> chain;
+  final Category? category;
   final Book? book;
   final String? facet;
   final String? extraTitle;
@@ -884,12 +886,16 @@ class _FlatRow {
   final int count;
   final bool isExpanded;
   final bool hasChildren;
+
+  /// התיקיות שבשורת קטגוריה, מ-[category] ועד האחרונה (יותר מאחת בשורה
+  /// משולבת).
+  final List<Category> chain;
   bool isGroupStart = false;
   bool isGroupEnd = false;
 
   _FlatRow._({
     required this.kind,
-    this.chain = const [],
+    this.category,
     this.book,
     this.facet,
     this.extraTitle,
@@ -897,6 +903,7 @@ class _FlatRow {
     this.count = 0,
     this.isExpanded = false,
     this.hasChildren = false,
+    this.chain = const [],
   });
 
   _FlatRow.rootHeader(int count)
@@ -910,6 +917,7 @@ class _FlatRow {
     bool hasChildren,
   ) : this._(
         kind: _FlatRowKind.category,
+        category: chain.first,
         chain: chain,
         level: level,
         count: count,
