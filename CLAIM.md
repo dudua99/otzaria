@@ -183,3 +183,6 @@ test/find_ref/find_ref_personal_ranking_test.dart | kept | T2 16.12 (full read; 
 test/semantic_search/in_book_semantic_search_dialog_test.dart | kept | T2 16.12 (full read)
 test/semantic_search/semantic_passage_model_download_test.dart | kept | T2 16.12 (full read)
 ## T2 (16.12 ~08:10Z) next takes: test/semantic_search/engine/onnx_semantic_engine_adapter, semantic_release_locator. Others: skip these.
+test/semantic_search/engine/onnx_semantic_engine_adapter_test.dart | kept | T2 16.12 (full read)
+test/semantic_search/semantic_release_locator_test.dart | kept | T2 16.12 (full read)
+## T2 (16.12 ~08:15Z) next takes: test/semantic_search/semantic_staged_import, semantic_results_bloc. Others: skip these.
