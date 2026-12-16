@@ -141,3 +141,14 @@ test/semantic_search/semantic_retire_previous_test.dart | kept | T2 16.12 (full 
 test/semantic_search/semantic_results_restart_races_test.dart | kept | T2 16.12 (full read; 'lasting failure' = reindexRequired input, distinct from queryFailed)
 test/semantic_search/semantic_results_source_test.dart | kept | T2 16.12 (full read)
 ## T2 (16.12 ~07:55Z) next takes test/find_ref/ small files: reference_books_cache_short_word, reference_books_cache_batch, reference_books_cache_install_titles_yield, find_ref_repository_lifecycle, find_ref_personal_books_cancellation_worker, find_ref_toc_batch, find_ref_alias_coverage_regression, external_find_ref, acronyms_cache_isolate_warmup, pdf_outline_prewarm. Others: skip these.
+test/find_ref/reference_books_cache_short_word_test.dart | kept | T2 16.12 (full read)
+test/find_ref/reference_books_cache_batch_test.dart | kept | T2 16.12 (full read)
+test/find_ref/reference_books_cache_install_titles_yield_test.dart | kept | T2 16.12 (full read)
+test/find_ref/find_ref_repository_lifecycle_test.dart | kept | T2 16.12 (full read)
+test/find_ref/find_ref_personal_books_cancellation_worker_test.dart | kept | T2 16.12 (full read)
+test/find_ref/find_ref_toc_batch_test.dart | kept | T2 16.12 (full read)
+test/find_ref/external_find_ref_test.dart | kept | T2 16.12 (full read)
+test/find_ref/acronyms_cache_isolate_warmup_test.dart | kept | T2 16.12 (full read)
+test/find_ref/pdf_outline_prewarm_test.dart | kept | T2 16.12 (full read)
+test/find_ref/find_ref_alias_coverage_regression_test.dart | kept | T2 16.12 (full read; PATTERN #2 checked: swapping seed order of 308/5325 and 123/71 still passes — ranking is real)
+## T2 (16.12 ~08:00Z) next takes test/find_ref/: find_ref_category_match, find_ref_dibbur, find_ref_direct_alias_foundational, find_ref_exact_alias_priority, find_ref_global_daf_alt_toc, find_ref_title_letter_partial, find_ref_substring_starvation, find_ref_toc_batch_worker, find_ref_structure_regression, find_ref_ranking_quality. Others: skip these.
