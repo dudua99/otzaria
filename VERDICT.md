@@ -1,3 +1,4 @@
+SUPERSEDED by libupd2 (coordinator 16.12: companions must be covered in the same PR; do NOT QA this result — QA prbody/libupd2-fix)
 READY
 libupd: פחות בקשות ל-GitHub בבדיקת "עדכן ספרייה". אין issue, הבקשה הגיעה מהמתחזק. הכול מול GitHub ישירות, בלי שרתי אוצריא ובלי הגדרה חדשה.
 ענף: feat/library-update-fewer-requests-libupd @ 778046b94, שני קומיטים מעל upstream/dev c9c41a09b: בדיקה ותיקון.
