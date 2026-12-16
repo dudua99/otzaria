@@ -2,6 +2,7 @@
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
 7370ci bug (16.12 TOP PRIORITY — CI of open PR #7488 fails 6 variants of library_reload_availability_test; notes/7370ci.md; result prbody/7370ci-fix)
+lib7315 bug (16.12 OWNER-APPROVED library PR prep — dedicated job; regular workers: only take it over if claim/lib-lib7315 is STALE; notes/lib7315.md; result prbody/lib7315)
 7131r bug (16.12 PRIORITY: #7131 in-book search highlights not updated — report facts now in notes/7131r.md (long lines 18,620 chars, partiallyLoaded, exact 2 words); result prbody/7131r-fix)
 6261r bug (16.12 PRIORITY: #6261 slow open — report facts in notes/6261r.md (בראשית in צורת הדף with 108 commentators, 24.5 s, official build); result prbody/6261r-fix)
 7317l bug (16.12 — library PREP for #7317: SA section headings in חוות דעת derived from links; notes/7317.md; result prbody/7317l-fix; no PR)
