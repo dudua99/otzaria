@@ -1,1 +1,1 @@
-2026-12-16T02:39:00Z worker 00-D: QA backlog prbody/7067bs-fix (fix/tab-search-tooltip-shortcut-7067) — check whether already merged upstream -> prbody/7067bs-qa
+2026-12-16T02:39:14Z done: prbody/7067bs-qa c0715d0bb (already merged as PR #7080)
