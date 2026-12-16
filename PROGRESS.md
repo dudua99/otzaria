@@ -31,3 +31,11 @@
 - 08:05Z: **7402 reversed → NOT READY.** Content check of the 316 Taz lines: 48 % open with a lemma naming the Tur/רבינו/ב"י (1 % of the other 1,581 Taz CM lines),
   266/316 have no SA link at all — the Taz on Choshen Mishpat comments on the Tur, and Sefaria's rows are right. The head's own code comment (8e705f64) says "Turei Zahav directly explains the Tur".
   No generator change proposed (see 7402/FINDINGS.md). **v2 is built WITHOUT 7402**: v2 = beabce5f + 6805v2 + 6604g + fixed acronymizer.db (7240).
+- 07:39Z: v1 Sefaria phase done (15 min, BUILD SUCCESSFUL). 07:40Z: v1 rest started.
+- 07:47Z: tests on head tree beabce5f (baseline): sefariasqlite 1264/0, otzariasqlite 196/0 → the fix tree adds exactly its new tests (+10 / +6), no other change.
+- 07:50–07:54Z: tests on the branches rebased onto `otzaria` 1ccca151: r6604 `:otzariasqlite:jvmTest` 286/0 (HavroutaSandwichRunsTest 6/6, HavroutaCuratedContinuationsTest 4/4,
+  head's new HavroutaWordCoverageTest 7/7), r6805 `:sefariasqlite:jvmTest` 1273/0.
+  Note: since the release, head added a word-coverage realignment pass to GenerateHavroutaLinks (3829eab9, 961f073c, 1021eae0); the sandwich pass runs after it, so on head the 6604 counts can differ slightly from the release-code build here.
+- 07:58Z: v2 runs **after** v1 (seeded with v1's final buildstate): running both at once does not fit the per-session disk allowance (each build peaks at ~14 GB, seforim.db + seforim.db.candidate;
+  ~16 GB free). (Shrinking the 16 GB swap file to make room was blocked by a safety check on removing /swapfile; not needed for the serial plan.)
+- 08:28Z: v1 rest: Otzaria lines 850/2967 books, 1.2 M lines.

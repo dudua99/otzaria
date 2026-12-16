@@ -1,0 +1,56 @@
+From 7d79748894024c9aac4981d5312a1e4a81417f9c Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 9 Dec 2026 11:35:03 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?=D7=91=D7=99=D7=AA=20=D7=99=D7=95=D7=A1?=
+ =?UTF-8?q?=D7=A3:=20=D7=94=D7=A1=D7=A8=D7=AA=20=D7=94-'%'=20=D7=94=D7=AA?=
+ =?UTF-8?q?=D7=95=D7=A2=D7=94=20=D7=92=D7=9D=20=D7=9E=D7=A9=D7=95=D7=A8?=
+ =?UTF-8?q?=D7=95=D7=AA=20=D7=94=D7=9E=D7=94=D7=93=D7=95=D7=A8=D7=94=20(Ot?=
+ =?UTF-8?q?zaria/otzaria#6805)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+הניקוי רץ רק על הטקסט הראשי. שורות המהדורות 1101/1102 (Vilna 1923) נשארו
+עם ה-'%', לא היו זהות לשורת הבסיס, ו-splitLineContent שמר 119 עותקים
+מלאים של הטקסט הישן ב-version_line. עכשיו ה-'%' יורד בשני המסלולים, ומספרי
+סימני הטור נשארים רק בטקסט הראשי כמו קודם.
+---
+ .../sefariasqlite/SefariaBookPayloadReader.kt | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index 362ed4ba..046c7ea2 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -1185,17 +1185,19 @@ internal class SefariaBookPayloadReader(
+                     } else {
+                         originalStored
+                     }
+-                    // Only the main text: editions are joined to it by ref and keep their own wording.
+-                    val stored = if (lineKeyHashOverrides != null) {
+-                        SefariaStrayPercentMarkers.apply(
+-                            bookEnTitle,
++                    // Tur seif markers only in the main text: editions are joined to it by ref and keep
++                    // their own wording. The stray '%' is dropped in editions too, so an edition with the
++                    // same wording stays identical to the base line (stored as NULL in version_line).
++                    val stored = SefariaStrayPercentMarkers.apply(
++                        bookEnTitle,
++                        if (lineKeyHashOverrides != null) {
+                             SefariaTurSeifMarkers.apply(
+                                 bookHeTitle, trimTrailingSeparators(heRefPrefix), unmarked, recordStats = !labels.repeatedWalk,
+-                            ),
+-                        )
+-                    } else {
+-                        unmarked
+-                    }
++                            )
++                        } else {
++                            unmarked
++                        },
++                    )
+                     // Reproduce the old pipeline BEFORE the dashless repair: keeping
+                     // a break can either enable or suppress that repair. Collapsing
+                     // the final rendered line cannot undo an already inserted dash.
+-- 
+2.43.0
+

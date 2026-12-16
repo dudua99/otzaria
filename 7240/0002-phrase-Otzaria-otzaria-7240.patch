@@ -1,0 +1,54 @@
+From 6ebbcbf74b3011fb5afbcebb471968f0e30009b4 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 16 Dec 2026 07:28:35 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=9B=D7=99=D7=A0=D7=95=D7=99=D7=99=D7=9D:?=
+ =?UTF-8?q?=20"=D7=A7=D7=A8=D7=99=D7=90=D7=AA=20=D7=A9=D7=9E=D7=A2"=20?=
+ =?UTF-8?q?=D7=A0=D7=9B=D7=AA=D7=91=20=D7=92=D7=9D=20=D7=A7=D7=A8"=D7=A9?=
+ =?UTF-8?q?=20=E2=80=94=20=D7=9B=D7=9C=D7=9C=20phrase=20=D7=95=D7=9B=D7=99?=
+ =?UTF-8?q?=D7=A0=D7=95=D7=99=D7=99=D7=9D=20=D7=9C=D7=A1=D7=A4=D7=A8=20?=
+ =?UTF-8?q?=D7=94=D7=9C=D7=9B=D7=95=D7=AA=20=D7=A7=D7=A8=D7=99=D7=90=D7=AA?=
+ =?UTF-8?q?=20=D7=A9=D7=9E=D7=A2=20(Otzaria/otzaria#7240)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- AliasRules 84: phrase "קריאת שמע" -> "קרש". חל על כל 24 הספרים שבכותרתם
+  "קריאת שמע" (הלכות קריאת שמע ומפרשיו) ועל ספרים עתידיים, כמו "תלמוד תורה" -> "תת".
+- כינויים מפורשים ל"משנה תורה, הלכות קריאת שמע" (1272): קר"ש, רמב"ם קר"ש
+  (כמו הקיימים "קריאת שמע", "רמב"ם קריאת שמע").
+- לא נוסף ק"ש: הוא כבר כינוי של קיצור שלחן ערוך.
+---
+ data/acronymizer.sql | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/data/acronymizer.sql b/data/acronymizer.sql
+index 701d9d1..fa18ebb 100644
+--- a/data/acronymizer.sql
++++ b/data/acronymizer.sql
+@@ -45148,6 +45148,8 @@ INSERT INTO Acronyms(id,acronym) VALUES(61637,'ר"ח שבת');
+ INSERT INTO Acronyms(id,acronym) VALUES(61638,'ר"ח ע"ז');
+ INSERT INTO Acronyms(id,acronym) VALUES(61639,'ר"ח עבודה זרה');
+ INSERT INTO Acronyms(id,acronym) VALUES(61640,'ר"ח תענית');
++INSERT INTO Acronyms(id,acronym) VALUES(61641,'קר"ש');
++INSERT INTO Acronyms(id,acronym) VALUES(61642,'רמב"ם קר"ש');
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(2,1,2);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(5,2,5);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(8,2,8);
+@@ -88789,6 +88791,8 @@ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64918,5526,61637);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64919,5527,61638);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64920,5527,61639);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64921,5528,61640);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64922,1272,61641);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(64923,1272,61642);
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(1,'collective','רמבם על משנה','פירוש המשניות');
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(2,'collective','רמבם על משנה','פרוש המשניות');
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(3,'collective','רמבם על משנה','פיהמ');
+@@ -88872,4 +88876,5 @@ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(80,'phrase','חלק 
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(81,'phrase','חלק ב','חב');
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(82,'phrase','חלק ג','חג');
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(83,'phrase','חלק ד','חד');
++INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(84,'phrase','קריאת שמע','קרש');
+ COMMIT;
+-- 
+2.43.0
+
