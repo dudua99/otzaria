@@ -1,5 +1,5 @@
 claim: lib-lib7399b
-heartbeat: 2026-12-16T22:12:13Z
+heartbeat: 2026-12-16T22:51:16Z
 instructions: cloud-notes LIB_BUILD.md (RESUMABLE, PRIVATE REPOS) + LIB_BUILD_RESUME2.md workarounds + notes/lib7399b.md
 inputs: v43-20261212161059 build_provenance (SeforimLibrary beabce5f, SeforimMagicIndexer a5a0245b, sefaria 2026-12-11_03-13-48688316753-1, otzaria library-links-48692331114-1-640ae774b3d8, fordb 50e77d9b, acronymizer 20261208); v2 = v1 tree + book file from dudua99/otzaria-library@19800ed7 (sha256 47231fc0) + files_manifest.json hash
 pipeline: prbody/lib7399-delta stageB/pipeline.sh (all|v1|v2|patch); log /home/user/work/pipeline.log; run: nohup setsid bash pipeline.sh all > pipeline.log 2>&1 &
@@ -11,4 +11,5 @@ done so far:
 - 15:58Z pushed prbody/lib7399-delta 45a3334 (PROGRESS + rebased patch). post.sh (/home/user/work/post.sh) kills pipeline.sh at v2 start, waits v2, runs stageC cmpdb on uncompressed v1/v2, then pipeline.sh patch
 - 19:14Z v1 done (219 min; books 8394/lines 8,052,626 = v43; book local id 6016), at build/seforim.db.v1; v2 started 19:14Z; pushed prbody 'v1 built'
 - 22:10Z v2 done; full cmpdb: only book 6016 336 lines (+ re-keyed line_toc/link/link_range/link_coverage, contentHash) — pushed stageC/ to prbody; compress+patch running
-next: wait producePatchAndVerify (post.log), then count patch.db tables, write DELTA/VERDICT/PR_BODY
+- 22:44Z worker restart killed v2 compress mid-run (DBs quick_check ok); 22:52Z re-running pipeline.sh patch (compress validates/redoes, then producePatchAndVerify), log /home/user/work/patch.log
+next: wait pipeline.sh patch (patch.log), then count patch.db tables, write DELTA/VERDICT/PR_BODY
