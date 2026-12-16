@@ -338,3 +338,15 @@ test/text_book/utils/reading_segment_cache_test.dart | kept | T2 16.12 full read
 test/text_book/utils/section_search_worker_test.dart | batch ta1-5 (T2 full read: REMOVE-DUP x1 :459 vs :427, a48955e5f)
 test/text_book/utils/text_book_export_divine_names_test.dart | kept | T2 16.12 full read
 batch ta1-5: branch test/audit-text-book-utils-ta1-5 a48955e5f, prbody/ta1-5-fix READY. test/text_book/utils kept(scan) lines: all 21 now fully read.
+test/text_book/models/book_notes_test.dart | kept | T2 16.12 full read
+test/text_book/view/reader_line/continuous_line_interaction_test.dart | kept | T2 16.12 full read
+test/text_book/view/reader_line/continuous_selection_restore_test.dart | kept | T2 16.12 full read
+test/text_book/view/reader_line/partial_word_highlight_test.dart | kept | T2 16.12 full read
+test/text_book/view/reader_line/reader_block_line_test.dart | kept | T2 16.12 full read
+test/text_book/view/reader_line/reader_line_marks_test.dart | kept | T2 16.12 full read
+test/text_book/view/reader_line/reader_lines_ticker_free_test.dart | kept | T2 16.12 full read
+test/text_book/view/reader_line/reader_paragraph_line_index_test.dart | kept | T2 16.12 full read
+test/text_book/view/reader_line/reader_selection_paragraphs_test.dart | kept | T2 16.12 full read (probe: 49 block checks for 50 lines — the ≤ bound is real)
+test/text_book/view/widgets/book_source_banner_test.dart | kept | T2 16.12 full read
+test/text_book/view/widgets/continuous_reading_link_cache_test.dart | kept | T2 16.12 full read
+test/text_book/view/widgets/nav_panel_tour_target_test.dart | batch ta1-6 (T2 full read: REMOVE-DUP x1 :100 vs :81, 1faf4e416; branch test/audit-text-book-widgets-ta1-6, prbody/ta1-6-fix READY)
