@@ -212,3 +212,7 @@ Skip-list check (T2 16.12 15:50Z): of the 212 test files in notes/testaudit-open
   freed (still skipped): test/user_content_import/user_import_library_lifecycle_test.dart
   freed (still skipped): test/user_content_import/user_import_library_test.dart
   freed (still skipped): test/user_content_import/user_links_loader_test.dart
+
+## RUN T2 (16.12 18:47Z–19:30Z)
+QA queue: no READY -fix without -qa (ta13-22-fix is NOT READY: open-PR file); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request — coordinator decisions only.
+ta10: no unaudited test file on upstream/dev 2de93777c (all in ledger or on the skip list); no open candidates. Helped ta8/ta9 (2 new files, kept; 2 ta9 dups verified, not batched) and ta4/ta5 (capture/benchmark tools noted).
