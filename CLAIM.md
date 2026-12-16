@@ -19,24 +19,24 @@ next: when done: analyze cmp_rows.tsv + patch.db per table (7315: link provenanc
 - 15:45Z v1-sefaria OOM-killed because I ran jvmTest in parallel (my mistake); jvmTest postponed until after the pipeline; restarted pipeline3.sh at 15:48Z (buildstate untouched, partial db removed)
 - t15 (7315 branch) jvmTest ran partly under memory pressure: 1278 tests, 2 failed (SefariaCanonicalAuthorImportTest x2) — to re-check vs 1ccca151 after the build
 
-## auto heartbeat 2026-12-16T17:48:04Z
+## auto heartbeat 2026-12-16T18:08:10Z
 pipeline step: v1-rest
 ```
-Info: (DatabaseGenerator) books 2053/2967 (69.1%) · lines 2.6M · toc 470.1K · elapsed 1:39:19 · eta ~44:12
-Info: (DatabaseGenerator) Book 8423 'שפתי חכמים (ברכות)': 1000/6230 lines (16%)
-Info: (DatabaseGenerator) Book 8423 'שפתי חכמים (ברכות)': 2000/6230 lines (32%)
-Info: (DatabaseGenerator) Book 8423 'שפתי חכמים (ברכות)': 3000/6230 lines (48%)
-Info: (DatabaseGenerator) Book 8423 'שפתי חכמים (ברכות)': 4000/6230 lines (64%)
-Info: (DatabaseGenerator) Book 8423 'שפתי חכמים (ברכות)': 5000/6230 lines (80%)
-Info: (DatabaseGenerator) Book 8423 'שפתי חכמים (ברכות)': 6000/6230 lines (96%)
-Info: (DatabaseGenerator) books 2090/2967 (70.4%) · lines 2.6M · toc 475.1K · elapsed 1:40:23 · eta ~42:07
-Info: (DatabaseGenerator) Book 8666 'ציונים והערות בבא קמא': 1000/6091 lines (16%)
-Info: (DatabaseGenerator) Book 8666 'ציונים והערות בבא קמא': 2000/6091 lines (32%)
-Info: (DatabaseGenerator) Book 8666 'ציונים והערות בבא קמא': 3000/6091 lines (49%)
-Info: (DatabaseGenerator) Book 8666 'ציונים והערות בבא קמא': 4000/6091 lines (65%)
-Info: (DatabaseGenerator) Book 8666 'ציונים והערות בבא קמא': 5000/6091 lines (82%)
-Info: (DatabaseGenerator) Book 8666 'ציונים והערות בבא קמא': 6000/6091 lines (98%)
-Info: (DatabaseGenerator) books 2106/2967 (70.9%) · lines 2.7M · toc 481.7K · elapsed 1:41:24 · eta ~41:27
+Info: (DatabaseGenerator) Book 7997 'שלמי כהן בבא בתרא': 14000/16300 lines (85%)
+Info: (DatabaseGenerator) Book 7997 'שלמי כהן בבא בתרא': 16000/16300 lines (98%)
+Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 2000/12346 lines (16%)
+Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 4000/12346 lines (32%)
+Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 6000/12346 lines (48%)
+Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 8000/12346 lines (64%)
+Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 10000/12346 lines (80%)
+Info: (DatabaseGenerator) Book 7998 'שלמי כהן בבא מציעא': 12000/12346 lines (97%)
+Info: (DatabaseGenerator) books 2187/2967 (73.7%) · lines 3.2M · toc 592.4K · elapsed 2:01:38 · eta ~43:22
+Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 2000/12870 lines (15%)
+Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 4000/12870 lines (31%)
+Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 6000/12870 lines (46%)
+Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 8000/12870 lines (62%)
+Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 10000/12870 lines (77%)
+Info: (DatabaseGenerator) Book 7999 'שלמי כהן בבא קמא': 12000/12870 lines (93%)
                total        used        free      shared  buff/cache   available
 Mem:              15           8           1           0           5           7
 /dev/vda        252G   45G   25G  65% /
