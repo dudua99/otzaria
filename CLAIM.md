@@ -1,1 +1,1 @@
-2026-12-16T00:39:56Z worker 00-D: TAKEOVER of stale claim (>5h, no result). QA of prbody/ta13-11-fix per notes/testaudit.md section 4 -> prbody/ta13-11-qa
+2026-12-16T01:12:48Z worker 00-D: done: prbody/ta13-11-qa 247f0f60b (branch test/audit-find-ref-ta13-11 @ 71d1fa897)
