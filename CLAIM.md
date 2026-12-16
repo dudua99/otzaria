@@ -161,3 +161,17 @@ test/search/search_result_book_resolution_test.dart | kept | run 5 (re-audit, fu
 test/search/snippet_builder_highlight_terms_fast_path_test.dart | kept | run 5 (re-audit, full read)
 test/search/word_option_chips_layout_test.dart | kept | run 5 (re-audit, full read)
 note run 5: cross-file scan (duplicate test names, scope-menu files) found no further duplicates. Baseline test/search on upstream/dev: 1615 pass / 0 fail / 4 skip (2:40 min with -j 4).
+# ---- T1 16.12: ledger lines for files audited in batch ta6-6 (S6 run 4, full read) but never given their own line; their ta6-6 changes went out as ta6-7/ta6-8 ----
+test/search/book_facet_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/facet_filter_banner_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/fuzzy_distance_range_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/hebrew_layout_suggestion_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/index_freshness_warner_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/nikud_search_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/search_bloc_facet_counts_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/search_facet_filter_query_sync_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/search_query_builder_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/snippet_builder_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/tantivy_search_results_empty_state_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/text_painter_direction_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
+test/search/typing_layout_fix_suggestion_test.dart | batch ta6-6 (full read, run 4; changes carried by ta6-7/ta6-8)
