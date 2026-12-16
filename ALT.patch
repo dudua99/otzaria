@@ -1,0 +1,13 @@
+--- a/lib/widgets/text/rtl_selection_shortcuts.dart (upstream/dev 4a51d40eb)
++++ b/lib/widgets/text/rtl_selection_shortcuts.dart (option B: fall back to Flutter, per notes/7385nc.md step 3)
+@@ ({RenderParagraph paragraph, Offset local})? _hitSelectionEdge(
+   final point = points[index].point;
+   final other = points[1 - index].point;
+-  final height = index == 0 ? state.startGlyphHeight : state.endGlyphHeight;
++  final double height;
++  try {
++    height = index == 0 ? state.startGlyphHeight : state.endGlyphHeight;
++  } on TypeError {
++    // קצה שנגלל מחוץ לתצוגה אין לו נקודת בחירה: "לא נפגע", ו-Flutter מטפל.
++    return null;
++  }
