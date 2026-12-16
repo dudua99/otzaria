@@ -11,3 +11,4 @@ next: implement A with failing test in test/semantic_search/
 done so far: 5b4e33dbc fixes missing comma in backup_service (851259168 did not compile!); A) locator shared listing + github.com probe (e4ec67287 test, 6fe7b0958 fix; 55 locator tests pass); B) reachability github.com first (test + fix, 8/8).
 env: apt libgtk-3-dev needed for flutter test (super_native_extensions rust build); unset RUST_BACKTRACE.
 next: C) attached-library offers manifest requests (lib/attached_libraries), D) android redirect precheck, then suites + BODY.
+heartbeat: 2026-12-16T19:59:23Z (loop)
