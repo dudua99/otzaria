@@ -32,3 +32,8 @@ Push an orphan branch `prbody/library-v38-delta` to **dudua99/otzaria-library** 
 - `DELTA.md`: full per-table counts and sample rows (ids, old→new values, ≤10 per table).
 - `BODY_2766.md`, `BODY_3468.md`, `BODY_3775.md`: PR bodies in plain Hebrew for otzaria-library: what was wrong (with the Otzaria/otzaria issue link `https://github.com/Otzaria/otzaria/issues/N`), why the fix belongs in this file, what changed, the build/delta evidence (which rows changed, nothing else), and validators run. No AI attribution, no "🤖".
 Final answer: short Hebrew summary.
+
+**HEARTBEAT LOOP (16.12, after a false-stale takeover of lib7399b):** an agent that waits on a long build tends to miss its 20-minute heartbeats. Before starting any build or step expected to take over 15 minutes, start a detached loop that keeps the claim fresh while the container is alive:
+`nohup setsid bash -c 'while sleep 900; do cd <claim worktree> && git pull -q --rebase && date -u +"heartbeat: %FT%TZ (loop)" >> CLAIM.md && git commit -qam "heartbeat loop" && git push -q; done' >/dev/null 2>&1 &`
+Kill it when the job ends.
+Before a TAKEOVER, read CLAIM.md: if it has a `STOP-TAKEOVER` line, do not take over.

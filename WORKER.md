@@ -57,3 +57,8 @@ Your result branch (`prbody/<N>-fix` or `prbody/<N>-qa`, orphan, BODY.md + VERDI
 If you hit a usage limit or an unrecoverable environment problem, push whatever you have to `wip/K`, update CLAIM.md with `interrupted: <reason>` plus `next:` and stop — the next run takes it over immediately (step 2.0) and continues from there.
 
 **PRIVATE REPOS (16.12):** content of private repositories (e.g. Otzaria/book-sources, Otzaria/books_db, any repo whose visibility is not public) must NEVER be pushed to the public forks (dudua99/otzaria, including cloud-notes and prbody/*) or quoted in any comment. Files you author yourself are fine. Diff context lines, excerpts and copies of private files are NOT. Describe such a change in prose (file, function, what changes), and put the patch only in a file that has no private context lines (new files only), or report that the patch exists and let the coordinator fetch it privately.
+
+**HEARTBEAT LOOP (16.12, after a false-stale takeover of lib7399b):** an agent that waits on a long build tends to miss its 20-minute heartbeats. Before starting any build or step expected to take over 15 minutes, start a detached loop that keeps the claim fresh while the container is alive:
+`nohup setsid bash -c 'while sleep 900; do cd <claim worktree> && git pull -q --rebase && date -u +"heartbeat: %FT%TZ (loop)" >> CLAIM.md && git commit -qam "heartbeat loop" && git push -q; done' >/dev/null 2>&1 &`
+Kill it when the job ends.
+Before a TAKEOVER, read CLAIM.md: if it has a `STOP-TAKEOVER` line, do not take over.
