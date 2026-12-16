@@ -12,3 +12,11 @@ next: full test/find_ref + importers on branch vs upstream/dev (+new test), 77-q
 wip: wip/fix-7584f2 d4dcbf977 (merged upstream/dev into branch, clean)
 running: /tmp/suite.sh = flutter test -j 1 on 103 files (test/find_ref + importers) on branch and on ../base (upstream/dev + new test); v43 seforim-schema7.db.zst download for the 77-query comparison (release v43-20261212161059, 2 parts per manifest)
 next: compare suite counts; 77-query comparison dev vs branch (previous list in prbody/7584f-fix BODY); merge-tree vs open PRs; prbody
+2026-12-16T15:41:43Z heartbeat
+wip: wip/fix-7584f2 f618dde17
+done so far:
+- prefix-only key BEFORE orderIndex broke find_ref_exact_alias_priority_test "במ ב" (content-only AltToc row beat name-prefix book). Proved no scalar key before orderIndex satisfies #7584+#5741+#839+that test.
+- moved key AFTER orderIndex (before specificity) in compareFindRefRelevance; לבוש החור/לבושי שרד both orderIndex 999 in v43. seedLibrary got optional orderIndexes; new test seeds 999. 4 key test files 47/47 on branch; new test fails on dev (1 of 3).
+- v43 seforim.db at /tmp/lib43 (sha verified), comparison test = scratchpad zz_cmp_test.dart (89 queries) copied into test/find_ref (NOT committed)
+running: /tmp/cmp.sh (branch vs ../base outputs /tmp/cmp_*.txt)
+next: diff comparison, full suites (103 files) branch vs base, merge-tree vs open PRs, prbody
