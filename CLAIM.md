@@ -280,3 +280,5 @@ test/support/issue6457_isolated_capture.dart | kept | T2 16.12 full read: manual
 test/support/issue6516_notes_marker_capture.dart | kept | T2 16.12: manual capture tool (throws unless explicit phase + private output dir); not run by the suite — out of scope
 test/support/issue6519_capture.dart | kept | T2 16.12: manual capture tool (ISSUE6519_CAPTURE_DIR/_PHASE dart-defines, output under build/issue6519); not run by the suite — out of scope
 test/support/reader_title_capture.dart | kept (helper) | T2 16.12: capture tool for #6447 (ISSUE6447_CAPTURE_* env) and imported by test/text_book/view/text_book_title_overflow_test.dart — helper, never delete
+test/tools/measurement_converter_coins_test.dart | kept | T1 16.12 21:50Z — 5 tests read in full: factor table vs dinar values (every pair), gram factors per opinion, widget: default unit stays דינרים, 1 dinar→192 prutot via UI, 24 isarim→grams via UI (exercises _normalizeUnitName mapping). No sibling covers coins (screen_test only checks field height). Passes 5/0.
+NOTE T1 16.12 21:50Z: ta4 — all 264 files audited.
