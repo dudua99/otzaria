@@ -6,3 +6,8 @@ wip: wip/qa-7338d (none yet)
 done so far:
 - claimed
 next: setup flutter, QA steps 1-7
+heartbeat: 2026-12-16T19:11:58Z
+- flutter 3.50.1 at /home/user/flutter (+ apt libgtk-3-dev for native assets); base worktree /home/user/base @5275ee458
+- fail-on-base verified: db test 2/2 fail, bloc 2 of 3 fail (raw SqliteException / list emptied), panel test needs fix strings
+- code review: main connection not held across awaits; isolate reads/writes use secondary connections → dropping _database is safe
+next: branch new tests + analyze/format/ui_lint, related suite branch vs base, merge-tree vs open PRs
