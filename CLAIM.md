@@ -1,1 +1,1 @@
-2026-12-16T02:41:33Z worker 00-D: QA backlog prbody/6989-fix (fix/commentary-below-keep-paragraph-6989) — check whether already merged upstream -> prbody/6989-qa
+2026-12-16T02:41:40Z done: prbody/6989-qa 46a37f8c1 (already merged as PR #7026)
