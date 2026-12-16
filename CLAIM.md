@@ -22,3 +22,4 @@ done so far:
 - final branch local: feat/library-update-fewer-requests-libupd = fd69efe81 (test) + 778046b94 (fix), 9/9 new tests pass
 - open PR merge-tree: no new conflicts (100 PRs)
 next: suites branch (/tmp/branch2.log) vs base (/tmp/base_tests.log: test/library_update test/app_scope), push branch, write prbody/libupd-fix
+2026-12-16T16:03:13Z done: prbody/libupd-fix c38847915 (branch feat/library-update-fewer-requests-libupd @ 778046b94)
