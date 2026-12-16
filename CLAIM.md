@@ -7,3 +7,7 @@ next: setup flutter, map request sites
 2026-12-16T19:32:42Z heartbeat: branch libupd3 = origin/feat/library-update-fewer-requests-libupd @ 851259168 (clean merge with dev). flutter 3.50.1 at /opt/flutter.
 plan: A) SemanticVectorsReleaseLocator reads library_release_cache/releases.json (shared listing) for tag+vectors releases; missing release -> HEAD github.com/.../releases/tag/<t> (404=unpublished, 0 API) before API releases/tags. B) isUpdateSourceReachable: github.com HEAD first + dedupe. C) attached offers TTL/dedupe. D) android redirect precheck (maybe).
 next: implement A with failing test in test/semantic_search/
+2026-12-16T19:42:06Z heartbeat: wip: wip/fix-libupd3 5a48bfce8
+done so far: 5b4e33dbc fixes missing comma in backup_service (851259168 did not compile!); A) locator shared listing + github.com probe (e4ec67287 test, 6fe7b0958 fix; 55 locator tests pass); B) reachability github.com first (test + fix, 8/8).
+env: apt libgtk-3-dev needed for flutter test (super_native_extensions rust build); unset RUST_BACKTRACE.
+next: C) attached-library offers manifest requests (lib/attached_libraries), D) android redirect precheck, then suites + BODY.
