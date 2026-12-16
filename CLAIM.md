@@ -1,2 +1,2 @@
 claim qa-7282d
-2026-12-16T01:15:28Z UTC: QA of fix/toc-tap-toggle-navigate-7282 per QA.md (worker 00-F)
+done: prbody/7282d-qa 4cf6882 (PR #7435 already open; QA skipped)
