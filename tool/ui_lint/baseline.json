@@ -620,7 +620,6 @@
         {"scope":"_SearchDialogState._buildFooter","fp":"1509e529","n":1}
       ],
       "lib/search/view/search_scope_menu.dart": [
-        {"scope":"_ScopeMenuPanelState._buildRow","fp":"05882f6f","n":1},
         {"scope":"_SearchScopeMenuButtonState._buildActiveChips","fp":"1d673b69","n":1}
       ],
       "lib/search/view/tantivy_full_text_search.dart": [
