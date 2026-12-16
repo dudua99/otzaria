@@ -132,3 +132,12 @@ BATCH ta13-15 (test/audit-indexing-repository-ta13-15 fdac8c049, prbody/ta13-15-
 note: Flutter 3.50.1 dart format inserts blank lines between import groups — touched files with mixed imports need a separate format commit.
 
 ## T2 (16.12 07:50Z) now takes test/semantic_search/: semantic_tokenizer_zip, semantic_model_upgrade, semantic_search_repository_lifecycle, semantic_compact_pardes, semantic_update_frequency, semantic_retire_previous, semantic_results_restart_races, semantic_results_source. Others: skip these.
+test/semantic_search/semantic_tokenizer_zip_test.dart | kept | T2 16.12 (full read)
+test/semantic_search/semantic_model_upgrade_test.dart | kept | T2 16.12 (full read)
+test/semantic_search/semantic_search_repository_lifecycle_test.dart | kept | T2 16.12 (full read; 'retry must redownload…' = hashes OK, differs from 'retry verifies hashes…' = hash mismatch)
+test/semantic_search/semantic_compact_pardes_test.dart | kept | T2 16.12 (full read)
+test/semantic_search/semantic_update_frequency_test.dart | kept | T2 16.12 (full read; lastVectorsUpdate isNotNull also guarded by semantic_staged_import_test:551 isAfter)
+test/semantic_search/semantic_retire_previous_test.dart | kept | T2 16.12 (full read)
+test/semantic_search/semantic_results_restart_races_test.dart | kept | T2 16.12 (full read; 'lasting failure' = reindexRequired input, distinct from queryFailed)
+test/semantic_search/semantic_results_source_test.dart | kept | T2 16.12 (full read)
+## T2 (16.12 ~07:55Z) next takes test/find_ref/ small files: reference_books_cache_short_word, reference_books_cache_batch, reference_books_cache_install_titles_yield, find_ref_repository_lifecycle, find_ref_personal_books_cancellation_worker, find_ref_toc_batch, find_ref_alias_coverage_regression, external_find_ref, acronyms_cache_isolate_warmup, pdf_outline_prewarm. Others: skip these.
