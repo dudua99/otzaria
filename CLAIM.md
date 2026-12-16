@@ -1,1 +1,1 @@
-2026-12-16T02:39:49Z worker 00-D: QA backlog prbody/7042bq-fix (fix/android-fullscreen-restore-7042b) — check whether already merged upstream -> prbody/7042bq-qa
+2026-12-16T02:39:55Z done: prbody/7042bq-qa 0f0cb6242 (already merged as PR #7235)
