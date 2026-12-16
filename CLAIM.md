@@ -268,3 +268,10 @@ test/widgets/navigation/nav_rail_tooltip_overlap_test.dart | kept | T3 16.12 (ad
 
 ## T1 16.12 16:22Z — mutation-proving the line-52 candidates (responsive_action_bar_overflow_order, rtl_icon, app_top_bar_overflow, work_status_overlay, items_list_view, font_dropdown_display_only). Others: skip them.
 test/widgets/navigation/responsive_action_bar_overflow_order_test.dart | batch ta3-3 (T1 16.12: FIX-WEAK x4 :336 :367 :412 :545 — three ran the exact input of :251 with weaker asserts, :336 asserted display order of hidden; new inputs match the names; mutations: plugin/search swap, search after zoom, FIFO restore, partial group restore (.take(1) — caught by no old test). b9fea3350, prbody/ta3-3-fix READY; navigation 30/0/0 base=branch, coverage lost 0)
+test/widgets/app_top_bar_overflow_test.dart | batch ta3-4 (T1 16.12: FIX-WEAK :243 per-side folding — mutation maxTrailingWidth ignores leading; :275 flexible finite width KEEP — assertion matches name)
+test/widgets/work_status_overlay_test.dart | batch ta3-4 (T1 16.12: FIX-WEAK :451 overlay re-shown asserted on widget; only test of cubit reset at work_status_cubit.dart:154 → kept)
+test/widgets/font_dropdown_display_only_test.dart | batch ta3-4 (T1 16.12: FIX-WEAK :215 x4 statuses — failure result now has a family so only result.succeeded gates; mutation if(true))
+ta3-4: branch test/audit-widgets-ta3-4 head 57d4915e2, prbody/ta3-4-fix READY; test/widgets (80 files) 908/0/0 base=branch, coverage lost 0.
+test/widgets/lists/items_list_view_test.dart | batch ta3-5 (T1 16.12: FIX-WEAK :387 sort order on screen — deleting entries.sort was caught by no test; 8a77eb999, prbody/ta3-5-fix READY; lists 159/0/0 base=branch, coverage lost 0)
+test/widgets/rtl_icon_test.dart | kept | T1 16.12: line-52 "DUPs" checked — search/settings and book/text_align_distributed pairs guard different data entries of the map/flip sets; LTR test catches an ancestor Transform the loop cannot. No change.
+T1 16.12: line-52 candidate list of ta3 fully resolved (ta3-3, ta3-4, ta3-5 + rtl_icon KEEP).
