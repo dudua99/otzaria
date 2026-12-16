@@ -6,3 +6,7 @@ done so far:
 - test commit 1909f7c76 (save icon center == checkbox center, RTL/LTR x 420/900)
 - fix drafted locally: save row icon centered in 28px checkbox slot, text stays at other rows text start; keeps fa467a053 gutter commit
 next: apt deps (libgtk-3-dev) for native assets -> run test fail/pass, commit fix, related suites, then real shots per SHOTS.md
+2026-12-16T23:03:31Z heartbeat: wip/fix-7633c d95e10213
+done so far:
+- 1909f7c76 test (fails on fa467a053: 4 cases), 638d5b509 fix (11/11 pass), d95e10213 ui_lint dead baseline entry removed; analyze/format/ui_lint --check clean
+next: related suites (38 files importing search menu/dialog) branch vs base ../base upstream/dev: flutter test -j 1 $(cat list) ; then real shots per SHOTS.md (library download running ~/dl)
