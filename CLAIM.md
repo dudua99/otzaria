@@ -350,3 +350,6 @@ test/text_book/view/reader_line/reader_selection_paragraphs_test.dart | kept | T
 test/text_book/view/widgets/book_source_banner_test.dart | kept | T2 16.12 full read
 test/text_book/view/widgets/continuous_reading_link_cache_test.dart | kept | T2 16.12 full read
 test/text_book/view/widgets/nav_panel_tour_target_test.dart | batch ta1-6 (T2 full read: REMOVE-DUP x1 :100 vs :81, 1faf4e416; branch test/audit-text-book-widgets-ta1-6, prbody/ta1-6-fix READY)
+test/text_book/companion/companion_book_sync_test.dart | kept | T2 16.12 full read
+test/text_book/companion/companion_books_test.dart | kept | T2 16.12 full read
+test/text_book/companion/tur_shulchan_aruch_test.dart | kept | T2 16.12 full read
