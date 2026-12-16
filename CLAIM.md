@@ -316,3 +316,25 @@ test/text_book/view/widgets/link_anchor_active_test.dart | skipped(open PR) | ba
 test/text_book/view/widgets/selection_gutter_painter_test.dart | skipped(open PR) | batch ta1-4
 
 ## T2 16.12 13:45Z: the 218 `kept(scan)` lines above are scan-level only (NOT audited per the DEPTH RULE). T2 re-audits them by full read, folder by folder; each re-audited file gets a new line below.
+test/text_book/utils/book_note_report_test.dart | kept | T2 16.12 full read
+test/text_book/utils/book_versions_action_test.dart | kept | T2 16.12 full read
+test/text_book/utils/commentary_search_count_test.dart | kept | T2 16.12 full read
+test/text_book/utils/commentators_context_menu_source_test.dart | kept | T2 16.12 full read
+test/text_book/utils/hadran_spacing_test.dart | kept | T2 16.12 full read
+test/text_book/utils/he_categories_enricher_test.dart | batch ta1-5 (T2 full read: FIX-WEAK x1 :116 resolvedId isNotNull → exact id, a833ee6b9)
+test/text_book/utils/heading_section_links_test.dart | kept | T2 16.12 full read
+test/text_book/utils/link_target_report_context_test.dart | kept | T2 16.12 full read
+test/text_book/utils/long_line_jump_test.dart | kept | T2 16.12 full read
+test/text_book/utils/match_fraction_engine_highlight_test.dart | kept | T2 16.12 full read
+test/text_book/utils/note_inline_render_test.dart | kept | T2 16.12 full read
+test/text_book/utils/paragraph_commentator_links_test.dart | kept | T2 16.12 full read
+test/text_book/utils/reader_paragraph_copy_test.dart | kept | T2 16.12 full read
+test/text_book/utils/reader_plugin_menu_entries_test.dart | kept | T2 16.12 full read
+test/text_book/utils/reading_anchor_target_rect_test.dart | kept | T2 16.12 full read
+test/text_book/utils/reading_awaiting_cancel_test.dart | kept | T2 16.12 full read
+test/text_book/utils/reading_navigation_structure_test.dart | kept | T2 16.12 full read
+test/text_book/utils/reading_relayout_first_frame_test.dart | kept | T2 16.12 full read
+test/text_book/utils/reading_segment_cache_test.dart | kept | T2 16.12 full read
+test/text_book/utils/section_search_worker_test.dart | batch ta1-5 (T2 full read: REMOVE-DUP x1 :459 vs :427, a48955e5f)
+test/text_book/utils/text_book_export_divine_names_test.dart | kept | T2 16.12 full read
+batch ta1-5: branch test/audit-text-book-utils-ta1-5 a48955e5f, prbody/ta1-5-fix READY. test/text_book/utils kept(scan) lines: all 21 now fully read.
