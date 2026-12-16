@@ -20,3 +20,7 @@ next: before/after sample on v43 (probe test/zz_probe/probe_test.dart, not commi
 - open PRs (99): no new merge-tree conflict; #7585 and #7529 touch the same files, merge clean.
 - RUNNING: related suites (98 files: test/find_ref + importers) with 'flutter test -j 1 <files>' on branch (/home/user/otzaria) and base worktree (../base = upstream/dev); logs /root/suite-branch.log /root/suite-base.log
 next: counts, dart format/analyze/ui_lint, prbody/7584f-fix (BODY.md/VERDICT.md) + push fix/find-ref-whole-word-before-prefix-7584
+2026-12-16T14:01:30Z progress: wip: wip/fix-7584f 665c95de4
+- suite round 1 (branch 1822/~6/-2 vs base 1823/~6/-1): new failure global_alt_toc_prune_test 'מכסת תת-המחרוזת נשמרת מעבר לתקרה' — whole word anywhere promoted 'על נח' (substring tail #839). Fixed by commit 3: first query word counts only as title's first word. Sample now 8 changed queries, all OK.
+- RUNNING: branch suite again (/root/suite-branch2.log), base result kept (/root/suite-base.log)
+next: compare per-test names, write prbody/7584f-fix, push fix/find-ref-whole-word-before-prefix-7584
