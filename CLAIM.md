@@ -294,3 +294,5 @@ test/tzurat_hadaf/daf_selection_host_view_test.dart | batch ta7-16 (FIX-WEAK x1 
 test/tzurat_hadaf/integrated_shared_fonts_test.dart | kept | T2 16.12 (full read)
 test/tzurat_hadaf/r031_artifact_compatibility_test.dart | kept | T2 16.12 (full read; opt-in corpus test, skipped without OTZARIA_R031_ROOT)
 ta7 area: every test file now has a ledger line. Noted candidates above remain unverified; talmud_daf_bloc_test:81 resolved KEEP (broken-db half covered by next test :90).
+
+## T3 (16.12 11:32Z) re-reads in full the ta7 files marked partial/names-only: book_common/selection/{selection_hit_test,commentary_selection,structural_selection}_test, book_common/utils/commentary_type_filter_test, book_common/view/book_sort_order_controls_test, history/history_place_routing_test, pdf_book/pdf_user_regex_pattern_test, pdf_book/pdf_zoom_bar_theme_test. Others: skip these.
