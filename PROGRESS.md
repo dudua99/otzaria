@@ -46,3 +46,9 @@ Resume of prbody/lib16-seforim (died 08:38Z on a usage limit; no build output su
   - 7240: `book_acronym` +2 (book 301 משנה תורה, הלכות קריאת שמע: קר"ש, רמב"ם קר"ש), `book_alias_rule` +1 (phrase קריאת שמע → קרש).
   - `sqlite_stat1` 7 / `sqlite_stat4` 143 rows: ANALYZE statistics of the changed tables only — not data.
   - Nothing else: 0 differences in every other table (tocEntry, line_toc, link, link_anchor, line_ref, line_dh, line_note, alt_toc_*, categories…). No line id moved (line/line_content: 0 only_v1 / 0 only_v2).
+- 22:24Z: worker process restarted (machine kept its files); resumed.
+- 22:26–23:04Z: `compressLineContent` on v1 and v2 (19 min each; 8,052,626 line_content + 426,520 version_line + 303,888 line_note frames).
+- 23:04–23:12Z: **`producePatchAndVerify` v1→v2: ✅ "Patch apply verified: target hash matches new" (960900f6d52ed862…)**. patch.db 2,174,976 B → 683,445 B zstd (`delta/patch-v1-v2.db.zst`, log `delta/log-patch-v1-v2.log`).
+  upserts: book 2, book_acronym 2, line 458, line_content 458, link_range 15,566, link_coverage 22,507, version_line 119, line_divine_name 1; deletes: line_divine_name 1;
+  `book_alias_rule` changed → shipped whole as 3 migrations (DROP/CREATE/INSERT of the 84 rules) — that is how the pipeline ships this small table. Same rows as the SQL comparison, nothing else.
+- 23:12Z: v2 DB deleted (disk); **v3 full build started** (= beabce5f + fix-7556-general, seeded with v1's final buildstate 6a4850b1…, release acronymizer.db). `build/pipeline4.sh`, log log-v3-full.log.
