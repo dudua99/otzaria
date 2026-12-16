@@ -1,3 +1,2 @@
 claim qa-7029r2
-2026-12-16T13:33:34Z UTC
-worker 00-D: QA of prbody/7029r2-fix (fix/pdf-missing-file-focus-7029) per QA.md
+done: prbody/7029r2-qa 89d92b437b4ffb563e4668ae59a771ac58623cf5 (2026-12-16T14:12:17Z)
