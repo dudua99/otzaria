@@ -200,3 +200,10 @@ test/find_ref/find_ref_dialog_view_test.dart | kept | T2 16.12 (full read; retry
 test/find_ref/plugin_find_ref_dispatch_test.dart | kept | T2 16.12 (full read). Remaining unlisted ta13 files are all on the open-PR skip list (find_ref_personal_books_refresh, find_ref_visibility, indexing/bloc/indexing_bloc).
 
 ## T3 (16.12 11:05Z) re-audits the PARTIAL files in full: semantic_covered_books, semantic_model_catalog, semantic_search_dialog, find_ref_open_result, find_ref_acronym_match, find_ref_book_name_match, find_ref_commentators, reference_books_cache_persistent_outline, find_ref_attached_library, find_ref_repository. Others: skip these.
+test/semantic_search/semantic_covered_books_test.dart | kept | T3 16.12 (full read; all 13 tests distinct invalidation/consent/session paths; no other test file covers loadCoveredBookFilePaths)
+test/semantic_search/semantic_model_catalog_test.dart | kept | T3 16.12 (full read of the rest; only change is the open batch ta13-12 removal)
+test/find_ref/find_ref_book_name_match_test.dart | kept | T3 16.12 (full read; vs book_title_spelling_priority_test — distinct)
+test/find_ref/find_ref_commentators_test.dart | kept | T3 16.12 (full read; :152 era sort has shuffled input — the era-batch tests :479+ feed rows already in expected order, so :152 is the only sort guard; key-field cache tests each guard a different key part)
+test/find_ref/reference_books_cache_persistent_outline_test.dart | kept | T3 16.12 (full read; migration/file_cache_dao_busy_test covers only SQLITE_BUSY timing)
+test/find_ref/find_ref_attached_library_test.dart | kept | T3 16.12 (full read)
+test/find_ref/find_ref_acronym_match_test.dart | kept | T3 16.12 (full read; issue-tagged groups #1310 #3933 #4933 #5077 #2431 #5599 all distinct)
