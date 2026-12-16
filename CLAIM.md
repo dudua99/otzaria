@@ -19,25 +19,25 @@ done so far:
 running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
 next: per-table patch.db counts; app probes on v2; jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 
-## auto heartbeat 2026-12-16T23:04:57Z
+## auto heartbeat 2026-12-16T23:25:03Z
 pipeline step: v2-full
 ```
-Info: (DatabaseGenerator) Book 5849 'חזון איש, אורח חיים מועד': 7000/7373 lines (94%)
-Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 1000/7083 lines (14%)
-Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 2000/7083 lines (28%)
-Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 3000/7083 lines (42%)
-Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 4000/7083 lines (56%)
-Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 5000/7083 lines (70%)
-Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 6000/7083 lines (84%)
-Info: (DatabaseGenerator) Book 5850 'חזון איש, זרעים': 7000/7083 lines (98%)
-Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 1000/5325 lines (18%)
-Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 2000/5325 lines (37%)
-Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 3000/5325 lines (56%)
-Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 4000/5325 lines (75%)
-Info: (DatabaseGenerator) Book 7589 'חזון איש, חושן משפט נזיקין': 5000/5325 lines (93%)
-Info: (DatabaseGenerator) books 13/2967 (0.4%) · lines 28.9K · toc 6695 · elapsed 01:01 · eta ~3:52:02
-Info: (DatabaseGenerator) Book 5851 'חזון איש, טהרות': 1000/8790 lines (11%)
+Info: (DatabaseGenerator) books 233/2967 (7.8%) · lines 594.5K · toc 87.7K · elapsed 17:43 · eta ~3:27:55
+Info: (DatabaseGenerator) books 276/2967 (9.3%) · lines 620.3K · toc 102.0K · elapsed 18:44 · eta ~3:02:37
+Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 2000/10566 lines (18%)
+Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 4000/10566 lines (37%)
+Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 6000/10566 lines (56%)
+Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 8000/10566 lines (75%)
+Info: (DatabaseGenerator) Book 7163 'מרכבת המשנה (אשכנזי)': 10000/10566 lines (94%)
+Info: (DatabaseGenerator) books 305/2967 (10.2%) · lines 646.0K · toc 115.7K · elapsed 19:44 · eta ~2:52:16
+Info: (DatabaseGenerator) Book 7255 'רדב״ז': 1000/6797 lines (14%)
+Info: (DatabaseGenerator) Book 7255 'רדב״ז': 2000/6797 lines (29%)
+Info: (DatabaseGenerator) Book 7255 'רדב״ז': 3000/6797 lines (44%)
+Info: (DatabaseGenerator) Book 7255 'רדב״ז': 4000/6797 lines (58%)
+Info: (DatabaseGenerator) Book 7255 'רדב״ז': 5000/6797 lines (73%)
+Info: (DatabaseGenerator) Book 7255 'רדב״ז': 6000/6797 lines (88%)
+Info: (DatabaseGenerator) books 368/2967 (12.4%) · lines 675.7K · toc 131.4K · elapsed 20:55 · eta ~2:27:42
                total        used        free      shared  buff/cache   available
-Mem:              15           6           1           0           7           8
-/dev/vda        252G   49G   21G  71% /
+Mem:              15           7           1           0           6           8
+/dev/vda        252G   50G   20G  72% /
 ```
