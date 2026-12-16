@@ -9,3 +9,6 @@ next: write failing tests test/widgets/misc/link_preview_scrollbar_edge_test.dar
 2026-12-16T20:48:55Z progress: wip: wip/fix-7500b-clean e350cacc6 (clean: test 6bfea095e + fix e350cacc6 on PR head 53a49fd6b; wip/fix-7500b is the obsolete draft)
 done: test/widgets/misc/link_preview_scrollbar_edge_test.dart fails on 53a49fd6b (thumb 18/14/14 px from edge) and passes after (2 px).
 next: related suites branch vs base (53a49fd6b), analyze/format/ui_lint, merge-tree, real shots (notes/linuxshots/SHOTS.md), BODY/VERDICT
+2026-12-16T20:54:34Z progress: branch suites (126 files, -j 4) all passed +1479; base run in progress. merge-tree vs 73 open PRs: no new conflicts; no open PR touches the 3 files.
+real shots: worktree /home/user/shotwt (BEFORE=53a49fd6b), test = book ברכות, states link_hover (LinkPreviewOverlay.show) + menu_link (right-click > קישורים > hover link) — building.
+next: base counts, analyze/format/ui_lint, AFTER shots, push qa-shots/7500-real3, BODY/VERDICT
