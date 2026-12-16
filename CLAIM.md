@@ -9,3 +9,5 @@ next: adapt 18 existing tests in test/search (fixtures with single-child chains)
 next: analyze/format/ui_lint, merge-tree vs open PRs, real-app shots (notes/linuxshots/SHOTS.md), squash into fix/search-tree-merge-single-folder-chain-6818, prbody/6818f-fix
 2026-12-16T13:40:55Z heartbeat: wip/6818f see wip (tests done, conflicts: #7536 clean, #7085 one-line test conflict). Now: real-app shots env (WPE+lunar libs OK, library v41 downloading to /root/.local/share/otzaria), BEFORE build running (flutter build linux --debug on upstream/dev). Shots test in /home/user/dl/shots_6818_test.dart (copy kept in prbody report later).
 next: run shots before/after, push qa-shots/6818-real, squash to fix/search-tree-merge-single-folder-chain-6818, prbody/6818f-fix
+2026-12-16T13:57:18Z heartbeat: final branch fix/search-tree-merge-single-folder-chain-6818 @ cb1a6fcbd pushed; shots qa-shots/6818-real2 @ 12eeefd18. Running final test/search on head.
+next: write prbody/6818f-fix (BODY.md+VERDICT.md), done line
