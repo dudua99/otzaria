@@ -5,3 +5,10 @@ instructions: FIX.md + notes/7559f.md
 doing: feature-default — calendar jump-to-date input only in date slot, keep bar buttons; real shots
 wip: wip/fix-7559f (none yet)
 next: setup flutter, failing widget test
+
+2026-12-16T18:42:28Z progress
+wip: wip/fix-7559f 2525eeebf
+done so far:
+- test commit 54e32c830 (calendar_jump_keep_bar_test.dart) fails on dev 10/11 (buttons missing)
+- fix commit on top: date slot -> Stack(hidden date + field), all 11 pass; analyze/format clean
+next: related suite test/tools/calendar branch vs base, ui_lint, merge-tree vs open PRs, real shots (SHOTS.md), prbody
