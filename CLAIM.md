@@ -2,3 +2,8 @@ claimed 2026-12-16T20:36:21Z by worker 00-D: independent QA per QA.md of prbody/
 instructions: QA.md + QUEUE line 'libupd3 qa' + notes/libupd3.md
 wip: wip/qa-libupd3 (none yet)
 next: setup flutter, verify tests fail on base / pass on branch, review diff
+2026-12-16T20:45:15Z wip: wip/qa-libupd3 bf6567a50
+done so far:
+- review of round 3 diff (2c55d73bc..bd05c98ba): 2c55d73bc intact; merge-tree clean vs upstream/dev and pr-7414
+- FINDING: cached listing (_trimRelease) dropped release 'body' -> vectors locator skipped the release-notes SHA-256 check (accepted a manifest the API path rejects). test + fix committed on wip (2 commits)
+next: related suites branch vs base, analyze/format/ui_lint, push to feat/library-update-fewer-requests-libupd (ff), BODY/VERDICT
