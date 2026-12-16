@@ -20,3 +20,8 @@ done so far:
 - v43 seforim.db at /tmp/lib43 (sha verified), comparison test = scratchpad zz_cmp_test.dart (89 queries) copied into test/find_ref (NOT committed)
 running: /tmp/cmp.sh (branch vs ../base outputs /tmp/cmp_*.txt)
 next: diff comparison, full suites (103 files) branch vs base, merge-tree vs open PRs, prbody
+2026-12-16T15:44:40Z heartbeat
+wip: wip/fix-7584f2 9772bd223
+done so far: final design = wholeTitleWords (count of whole words at matched title position) compared in compareFindRefRelevance right AFTER orderIndex. 47/47 on the 4 key files. v43 comparison 89 queries: 10 changed, all by the rule (details in /tmp only, will be in BODY). merge-tree vs 100 open PRs: no new conflict (at f618dde17; re-check at final head).
+running: /tmp/suite.sh (103 files, branch then ../base) ~15 min
+next: counts, ui_lint, prbody
