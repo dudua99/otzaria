@@ -1,5 +1,5 @@
 claim: lib-lib16b
-heartbeat: 2026-12-16T23:23:20Z
+heartbeat: 2026-12-16T23:34:40Z
 instructions: cloud-notes LIB_BUILD.md + notes/lib16b.md
 result/wip: prbody/lib16b-seforim (append commits); build scripts in its build/ (dl.sh, run.sh, pipeline-v123.sh)
 done so far:
