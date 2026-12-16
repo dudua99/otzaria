@@ -1,7 +1,11 @@
 claim fix-7506dd
 worker: 00-F
-started: 2026-12-16T12:53:28Z
+updated: 2026-12-16T13:12:23Z
 instructions: FIX.md + notes/7506dd.md
-wip: wip/fix-7506dd (none yet)
-done so far: -
-next: setup flutter, read thread notes/in/7506.md + prbody/7506s16-fix
+wip: wip/fix-7506dd f6af88fec
+done so far:
+- failing test ffe9803a0 (library_grid_keyboard_focus_test '#7506': 148 vs 68 on dev)
+- fix ec4223dd6: leadingCategoryCount always (library_browser) + drop width<800 cond in MyGridView; search folders-only grid banded too
+- test expectation updates f6af88fec; 3 related files pass (89)
+- chosen: narrow band (68px, full card with menu) not compact style (compact drops icon/actions menu)
+next: flutter test -j1 test/library/view + importers on branch and base(../base), analyze/format/ui_lint, merge-tree, real shots (notes/linuxshots/SHOTS.md), prbody
