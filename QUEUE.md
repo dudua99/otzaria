@@ -1,6 +1,7 @@
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
+libupd3 feature (16.12 TOP PRIORITY — OWNER REQUEST: PR #7613 round 3 — fewest network requests in EVERY update path: semantic vectors/model, companions, attached DBs, app/plugin updates, reachability; 0 api.github.com steady state; conditional requests, shared tag, TTL, dedupe; no Otzaria servers; notes/libupd3.md; result prbody/libupd3-fix)
 4394d5 bug (16.12 TOP PRIORITY — PR #7346: Y-PLONI's last finding before merge: חוות דעת חדושים=כרתי and חוות דעת ביאורים=הגר"א share a marker style; distinguish, no new collisions, clicks kept; fast-forward on the PR head d0783cf44; notes/4394d5.md; result prbody/4394d5-fix)
 7323f qa (16.12 TOP PRIORITY — independent QA per QA.md of prbody/7323f-fix (VERDICT WINDOWS-LOCAL-RECHECK: the Windows run of variants a/d is done by the coordinator on the PC; you check code, root cause, tests, regressions in the regular reader view and in plugin/WebView tabs, desktop+mobile focus behaviour); result prbody/7323f-qa; first VERDICT line READY / NOT READY / WINDOWS-LOCAL-RECHECK)
 7621f bug (16.12 PRIORITY: new in 0.9.99 — PDF commentary panel repeats the same section title on every item; port the text-view repeatsPrevious rule; real shots; notes/7621f.md; result prbody/7621f-fix)
