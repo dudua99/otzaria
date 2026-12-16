@@ -298,3 +298,7 @@ test/migration/sync/file_sync_service_prune_test.dart | kept (scan: no-assert / 
 test/migration/sync/file_sync_text_encodings_test.dart | kept (scan: no-assert / dup / weak-matcher / near-dup; flagged candidates read)
 test/models/book_version_test.dart | skipped(open PR)
 # run 2 (S9) 2026-12-14 20:20 UTC: no batch needed - zero REMOVE/FIX verdicts
+test/data/repository/text_book_repository_links_identity_test.dart | kept | T3 16.12 (full read)
+test/library_update/companion_network_cancel_test.dart | kept | T3 16.12 (full read; 5 distinct downloaders)
+test/library_update/mirror/library_mirror_changes_notes_test.dart | kept | T3 16.12 (full read)
+NOTE T3 16.12: files added after this area's audit and NOT yet read: test/library_update/library_update_bloc_mirror_companions_test.dart (830), test/library_update/mirror/library_mirror_companions_integration_test.dart (439), test/library_update/mirror/library_mirror_companions_test.dart (2767).
