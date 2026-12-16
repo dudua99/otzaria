@@ -1,1 +1,1 @@
-2026-12-16T01:36:07Z worker 00-D: QA of prbody/7278s14-fix (fix/heading-section-scroll-keeps-mark-7278) per QA.md
+done: prbody/7278s14-qa 47817ac0b41c734ae266e9b38347cbd8c59581d1 (already merged #7303)
