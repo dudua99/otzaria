@@ -68,3 +68,4 @@ heartbeat: 2026-12-17T12:06:46Z (loop) step=v2-full last: > Task :otzariasqlite:
 heartbeat: 2026-12-17T12:21:48Z (loop) step=v2-full last: > Task :otzariasqlite:appendOtzariaLines
 heartbeat: 2026-12-17T12:36:51Z (loop) step=v2-full last: > Task :otzariasqlite:appendOtzariaLines
 heartbeat: 2026-12-17T12:51:54Z (loop) step=v2-full last: > Task :otzariasqlite:appendOtzariaLines
+heartbeat: 2026-12-17T13:06:57Z (loop) step=v2-full last: > Task :otzariasqlite:appendOtzariaLinks
