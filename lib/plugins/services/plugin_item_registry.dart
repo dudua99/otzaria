@@ -4,6 +4,7 @@ import 'package:otzaria/plugins/models/plugin_registry_item.dart';
 import 'package:otzaria/plugins/models/plugin_when_condition.dart';
 import 'package:otzaria/plugins/plugin_constants.dart';
 import 'package:otzaria/plugins/services/plugin_condition_evaluator.dart';
+import 'package:otzaria/plugins/services/plugin_ui_components_policy.dart';
 
 /// הבסיס המשותף לרישומי הפריטים של התוספים: רישום לפי מופע, עדכון, הסרה,
 /// תצוגה מאוחדת וולידציה של השדות המשותפים.
@@ -15,14 +16,28 @@ abstract class PluginItemRegistry<T extends PluginRegistryItem>
   /// המוכרים, כדי שרשימה מלאה תתקבל.
   static const int maxBookFilterValues = 32;
 
-  PluginItemRegistry({this.evaluator}) {
+  PluginItemRegistry({this.evaluator, this.uiPolicy}) {
     evaluator?.addListener(notifyListeners);
+    uiPolicy?.addListener(notifyListeners);
   }
 
   @protected
   final Map<PluginInstanceKey, List<T>> items = {};
   @protected
   final PluginConditionEvaluator? evaluator;
+
+  /// רכיבים שהמשתמש כיבה — מסוננים מכל מה שמוצג או מופעל.
+  @protected
+  final PluginUiComponentsPolicy? uiPolicy;
+
+  /// הרשאת האזור של הרישום — המפתח של [uiPolicy].
+  @protected
+  String get uiArea;
+
+  /// האם המשתמש כיבה את הפריט העליון [itemId] של [pluginId].
+  @protected
+  bool isBlocked(String pluginId, String itemId) =>
+      uiPolicy?.isBlocked(pluginId, uiArea, itemId) ?? false;
 
   /// מקום קבוע לכל (pluginId, itemId) לפי הפעם הראשונה שנרשם. נשמר גם אחרי
   /// סגירת המופע, כדי שפתיחה וסגירה של תוסף לא יערבבו את סדר הפקדים.
@@ -51,6 +66,7 @@ abstract class PluginItemRegistry<T extends PluginRegistryItem>
   @override
   void dispose() {
     evaluator?.removeListener(notifyListeners);
+    uiPolicy?.removeListener(notifyListeners);
     super.dispose();
   }
 
@@ -159,6 +175,7 @@ abstract class PluginItemRegistry<T extends PluginRegistryItem>
       for (final item in entry.value) {
         final dedupeKey = (pluginId, item.id);
         rememberPosition(pluginId, item.id);
+        if (isBlocked(pluginId, item.id)) continue;
         if (!(evaluator?.isVisible(pluginId, item.when) ?? true)) continue;
         if (!deduped.containsKey(dedupeKey) ||
             entry.key.instanceId != PluginInstanceIds.pluginLevel) {
@@ -170,6 +187,15 @@ abstract class PluginItemRegistry<T extends PluginRegistryItem>
       ..sort((a, b) => _positions[a]!.compareTo(_positions[b]!));
     return List.unmodifiable([for (final key in keys) deduped[key]!]);
   }
+
+  /// הפריטים העליונים של [pluginId] (מזהה → כותרת), כולל פריטים שהמשתמש
+  /// כיבה — הקלט לרשימת הרכיבים במסך ההרשאות.
+  Map<String, String> componentsOf(String pluginId) => {
+    for (final entry in items.entries)
+      if (entry.key.pluginId == pluginId)
+        for (final item in entry.value)
+          item.id: item.toJson()['title'] as String? ?? item.id,
+  };
 
   /// מזהי המופעים שרשמו את [itemId] (כולל בתוך פריטי ילדים), בסדר הרישום —
   /// הקלט לניתוב הלחיצה למופע הנכון.
