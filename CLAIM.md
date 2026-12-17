@@ -53,3 +53,6 @@ heartbeat: 2026-12-17T09:36:16Z (loop) step=v1-full last: > Task :otzariasqlite:
 heartbeat: 2026-12-17T09:51:19Z (loop) step=v1-full last: > Task :otzariasqlite:appendOtzariaLines
 heartbeat: 2026-12-17T10:06:22Z (loop) step=v1-full last: > Task :otzariasqlite:appendOtzariaLinks
 heartbeat: 2026-12-17T10:21:25Z (loop) step=v1-full last: > Task :sefariasqlite:buildTiferetYisraelAltToc
+heartbeat: 2026-12-17T10:28:09Z
+- v1 full (616a2ab9) done rc=0 in 181 min (07:26-10:27Z). v2 full (fa5f5523, seeded with v1 final buildstate) running since 10:27Z, same log/re-run command (done.v1 marker makes pipeline.sh skip v1).
+next: wait for v2 (~3 h), then cmp/compress/patch, ana.py (per-book ambiguous lines + links 2->0), DELTA.md, PR_BODY.md, VERDICT.md
