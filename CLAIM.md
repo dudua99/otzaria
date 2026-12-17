@@ -6,3 +6,4 @@ done so far:
 - claimed
 next: setup flutter, read search_navigation_tree.dart, write failing test
 2026-12-17T20:09:30Z progress: design = click on a category/book inside the current filter (with engine count>0) scrolls results to its first result (SearchBloc.firstLoadedResultIndexIn + TantivySearchResultsState.scrollToFacet, loads pages until found); else old SetFacet. Fix patch drafted (lib only, analyze clean), next: failing test, then commit to wip/fix-7625
+2026-12-17T20:24:07Z progress: test file test/search/search_tree_click_scrolls_results_test.dart written (3 tests: scroll loaded / load-more then scroll / outside filter still SetFacet); first flutter test run building native assets (needs apt libgtk-3-dev). Not yet pushed to wip.
