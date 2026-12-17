@@ -12,3 +12,4 @@ done so far: new test fails 6/6 on dev 796a8aa69, passes 6/6 on branch badfdf9b0
 running: flutter test -j 1 related (find_ref+migration+importers, ~list in ~/probe/related.txt) branch & base
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, prbody/7703-qa
 2026-12-17T23:33:47Z done: prbody/7703-qa c16b31bf40f2e107be161cd7720f6db4966cf7c2 (READY; branch fix/zohar-daf-volume-7703 @ badfdf9b0 unchanged)
+2026-12-17T23:34:04Z reopened: QUEUE line asks for >=100 non-Zohar A/B + 7721 check; extending, will fast-forward prbody/7703-qa
