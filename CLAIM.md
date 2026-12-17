@@ -11,3 +11,9 @@ done so far:
 - code reading: otzaria links get baseProvenance 0 (Generator.kt insertLinkStable default), so 5966/7919 links are never narrowed; synthesizeSeifimAltToc mustRunAfter seedAllMetadata; #6029 adds Tur to Taz CM (3842) bases
 running: :sefariasqlite:jvmTest in /home/user/work/t (log /home/user/work/test_fix.log)
 next: test counts; before-fix failures; decide rebuild (likely yes: newest inputs needed for #225)
+heartbeat: 2026-12-17T03:05:15Z
+done so far:
+- :sefariasqlite:jvmTest on 58047717: 1320 passed / 0 failed / 0 skipped. Test commits a60cc294 and 1b331476 fail before their fix (compile errors against old API), same as lib7315.
+- rebuild decided: v43 inputs lack ForDB book_base_texts.csv, so #225 cannot act; #6029 adds Tur to Taz CM 3842 (a narrowed book). Inputs: sefaria 2026-12-11_03-13-48688316753-1, otzaria library-links-48692331114-1-640ae774b3d8, ForDB fordb-sha256-d6a67aca7b1de6e3d48519dd862a8ae0493ac703e730e7b29be85585422ea652 (otzaria-library 45bef9c, has book_base_texts.csv), acronymizer 20261208, v1 seed = v43 seforim.db.buildstate.zst (a9b58b3d...). v1 = 616a2ab9, v2 = 58047717.
+running: /home/user/work/pipeline.sh (log /home/user/work/pipeline.log): v1 full -> v2 full seeded with v1 final buildstate -> cmpdb -> compress -> producePatchAndVerify. Scripts as in wip/lib7315 work/ (dl.sh/run.sh/pipeline.sh, local workarounds wa.diff + @Stable stub). ~8 h.
+next: while building, add interplay tests (ForDB-declared book with prov-0 links; Tur declared base ignored) to the fork branch; then analyse delta and write prbody/lib7315r
