@@ -21,3 +21,4 @@ next: AFTER shots rerun, BEFORE = lib files from c7a1d5b04, compare, push qa-sho
 heartbeat: 2026-12-17T12:52:34Z (loop)
 heartbeat: 2026-12-17T13:07:37Z (loop)
 heartbeat: 2026-12-17T13:22:40Z (loop)
+done: prbody/4394g-fix cc215b13111aa9361a520bc2ce6cbafa377f7808 (PR branch feat/commentary-marker-spacing-4394f @ eefcaacf3, shots qa-shots/4394g-real @ 2074c411f) 2026-12-17T13:23:52Z
