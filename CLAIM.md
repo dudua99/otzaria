@@ -3,3 +3,7 @@ wip: wip/fix-7635 (not yet)
 instructions: FIX.md + notes/7635.md
 done so far: claim only
 next: reproduce on upstream/dev
+2026-12-17T19:50:55Z progress
+wip: wip/fix-7635 b28e73d1a (test 8f9494013 fails on dev: Down from the single tool -> p4 instead of p0; fix b28e73d1a)
+done so far: failing widget test + root fix (root cause 1119322bf flat ±columns across separate SliverGrids); tools_launcher_panel_test 150/150 on branch; analyze/format clean
+next: related suites branch vs base, ui_lint, merge-tree vs open PRs, real shots (notes/linuxshots/SHOTS.md) -> qa-shots/7635-real, prbody/7635-fix
