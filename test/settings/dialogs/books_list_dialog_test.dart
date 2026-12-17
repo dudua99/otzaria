@@ -1,15 +1,21 @@
+import 'dart:io';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:otzaria/core/windowing/dialog_owner.dart';
 import 'package:otzaria/models/book_source.dart';
 import 'package:otzaria/models/books.dart';
 import 'package:otzaria/settings/dialogs/books_list_dialog.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
 void main() {
   List<Book> buildBooks(int count) => List.generate(
@@ -439,4 +445,67 @@ void main() {
       ]);
     });
   });
+  // #7667: שם הקובץ המוצע בעברית עם התאריך העברי, כמו גיבוי ההערות (#7253).
+  testWidgets('ייצוא ל-CSV מציע שם עברי עם התאריך העברי', (tester) async {
+    final names = <String>[];
+    final picker = FilePickerPlatform.instance;
+    final pathProvider = PathProviderPlatform.instance;
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    const channel = MethodChannel('miguelruivo.flutter.plugins.filepicker');
+    FilePickerPlatform.instance = _RecordingPicker(names);
+    PathProviderPlatform.instance = _DownloadsProvider();
+    DialogOwner.mainWindowHwnd = 1;
+    if (Platform.isMacOS) {
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        names.add((call.arguments as Map)['fileName'] as String);
+        return null;
+      });
+    }
+    addTearDown(() {
+      FilePickerPlatform.instance = picker;
+      PathProviderPlatform.instance = pathProvider;
+      DialogOwner.resetForTest();
+      messenger.setMockMethodCallHandler(channel, null);
+    });
+    await openDialog(tester, buildBooks(3));
+    await tester.tap(find.text('ייצוא ל-CSV'));
+    await tester.pumpAndSettle();
+    expect(names, hasLength(1));
+    expect(
+      names.single,
+      matches(
+        RegExp(r'^רשימת ספרי אוצריא [\u05D0-\u05EA\u05F3\u05F4 ]+\.csv$'),
+      ),
+    );
+  });
+}
+
+class _DownloadsProvider extends PathProviderPlatform {
+  @override
+  Future<String?> getDownloadsPath() async => null;
+}
+
+class _RecordingPicker extends FilePickerPlatform {
+  _RecordingPicker(this.names);
+
+  final List<String> names;
+
+  @override
+  Future<Uri?> saveFile({
+    required String fileName,
+    required Uint8List bytes,
+    String mimeType = 'application/octet-stream',
+    String? dialogTitle,
+    String? initialDirectory,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileSaving,
+    DarwinOptions darwinOptions = const DarwinOptions(),
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
+  }) async {
+    names.add(fileName);
+    return null;
+  }
 }
