@@ -33,6 +33,7 @@ import 'package:seforim_library_updater/seforim_library_updater.dart'
     hide StreamingPatchDownloader;
 import 'package:otzaria/settings/engine/settings_repository.dart';
 import 'package:otzaria/utils/file/disk_free_space.dart';
+import 'package:otzaria/empty_library/services/library_space_estimate.dart';
 import 'package:otzaria/utils/file/zstd_stream_extractor_io.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart' as sqlite3;
@@ -2447,6 +2448,84 @@ void main() {
     );
   });
 
+  group('כונן FAT32 בהחלת דלתא (issue #7057)', () {
+    const oneGb = 1 << 30;
+    late String dbPath;
+    late String patchPath;
+    late String limitLog;
+    late LibraryUpdatePlan plan;
+
+    setUp(() {
+      dbPath = p.join(tmp.path, DatabaseConstants.databaseFileName);
+      patchPath = p.join(tmp.path, 'patch-1-2.db');
+      limitLog = p.join(tmp.path, 'limit.log');
+      final expectedPath = p.join(tmp.path, 'expected.db');
+      _writeSchema4SourceDb(dbPath, version: 1, sourceName: 'old');
+      _writeSchema4SourceDb(expectedPath, version: 2, sourceName: 'new');
+      _writeSourcePatch(
+        patchPath,
+        fromVersion: 1,
+        toVersion: 2,
+        sourceName: 'new',
+      );
+      plan = _schema4DeltaPlan([
+        _schema4Edge(
+          fromVersion: 1,
+          toVersion: 2,
+          patchName: 'patch-1-2.db',
+          toHash: _logicalHash(expectedPath),
+        ),
+      ]);
+      AppPaths.debugOverrideDataRootPath(tmp.path);
+    });
+
+    tearDown(() => AppPaths.debugOverrideDataRootPath(null));
+
+    LibraryUpdateRepository buildRepository(DiskSpaceInfo volume) =>
+        LibraryUpdateRepository(
+          fullDbSizeProbe: (_) async => null,
+          plans: NetworkLibraryUpdatePlans(_unusedDiscovery()),
+          downloader: _PatchMapDownloader({'patch-1-2.db': patchPath}),
+          refreshService: _NoopRefreshService(),
+          dbPathProvider: () => dbPath,
+          dataRootProvider: () async => tmp.path,
+          nowTimestamp: () => '2026-12-17T00:00:00Z',
+          diskSpaceProvider: (_) async => volume,
+          applierProvider: () async => _SizeLimitApplier(limitLog),
+        );
+
+    test('בכונן FAT32 ההחלה מוגבלת ל-4GiB-1, וחריגה מוצגת כמו בהורדה '
+        'מלאה', () async {
+      await expectLater(
+        buildRepository(
+          const DiskSpaceInfo(
+            volumeId: 'E:',
+            freeBytes: 100 * oneGb,
+            supportsLargeFiles: false,
+          ),
+        ).applyDeltaPlan(plan),
+        throwsA(
+          isA<LibraryUpdateFileSizeLimitException>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('FAT32'), contains('4GiB'), contains('NTFS')),
+          ),
+        ),
+      );
+      expect(File(limitLog).readAsStringSync(), '$fat32MaxFileBytes\n');
+      expect(const LocalDbVersionReader().read(dbPath).dbVersion, 1);
+      expect(_readSourceName(dbPath), 'old');
+    });
+
+    test('כונן שתומך בקבצים גדולים מחיל בלי מגבלה', () async {
+      await buildRepository(
+        const DiskSpaceInfo(volumeId: 'E:', freeBytes: 100 * oneGb),
+      ).applyDeltaPlan(plan);
+      expect(File(limitLog).readAsStringSync(), 'null\n');
+      expect(const LocalDbVersionReader().read(dbPath).dbVersion, 2);
+    });
+  });
+
   group('הבאה מקדימה של ה-patch הבא', () {
     late String dbPath;
     late String patch12;
@@ -4830,6 +4909,7 @@ class _BusyApplier extends PatchApplier {
     int? verifyTotalBytesHint,
     Map<String, int>? verifyTableBytesHint,
     bool enablePartialTableVerification = false,
+    int? maxDatabaseBytes,
   }) {
     if (busyToVersion != null && manifest.toVersion != busyToVersion) {
       return super.apply(
@@ -4845,6 +4925,7 @@ class _BusyApplier extends PatchApplier {
         verifyTotalBytesHint: verifyTotalBytesHint,
         verifyTableBytesHint: verifyTableBytesHint,
         enablePartialTableVerification: enablePartialTableVerification,
+        maxDatabaseBytes: maxDatabaseBytes,
       );
     }
     onStage?.call('upserts');
@@ -4863,6 +4944,54 @@ class _BusyApplier extends PatchApplier {
         ..close();
     }
     throw StateError('המתחרה היה אמור להיכשל ב-SQLITE_BUSY');
+  }
+}
+
+/// מתעד את maxDatabaseBytes שהגיע מהריפוזיטורי (ה-apply רץ ב-isolate).
+/// כשיש מגבלה הוא מדמה חריגה ממנה, כמו ה-updater כשה-DB היה עובר אותה;
+/// בלי מגבלה הוא מחיל כרגיל.
+class _SizeLimitApplier extends PatchApplier {
+  const _SizeLimitApplier(this.logPath);
+
+  final String logPath;
+
+  @override
+  PatchApplyResult apply({
+    required String dbPath,
+    required String patchPath,
+    required DeltaManifest manifest,
+    bool verifyFromHash = true,
+    bool checkForeignKeys = true,
+    bool verifyToHash = true,
+    void Function(String stage)? onStage,
+    void Function(int hashedBytes, int totalBytes)? onVerifyProgress,
+    void Function(int rowsDone, int rowsTotal)? onApplyProgress,
+    int? verifyTotalBytesHint,
+    Map<String, int>? verifyTableBytesHint,
+    bool enablePartialTableVerification = false,
+    int? maxDatabaseBytes,
+  }) {
+    File(logPath).writeAsStringSync('$maxDatabaseBytes\n');
+    if (maxDatabaseBytes != null) {
+      throw PatchApplyDatabaseSizeLimitException(
+        'database or disk is full',
+        maxDatabaseBytes: maxDatabaseBytes,
+      );
+    }
+    return super.apply(
+      dbPath: dbPath,
+      patchPath: patchPath,
+      manifest: manifest,
+      verifyFromHash: verifyFromHash,
+      checkForeignKeys: checkForeignKeys,
+      verifyToHash: verifyToHash,
+      onStage: onStage,
+      onVerifyProgress: onVerifyProgress,
+      onApplyProgress: onApplyProgress,
+      verifyTotalBytesHint: verifyTotalBytesHint,
+      verifyTableBytesHint: verifyTableBytesHint,
+      enablePartialTableVerification: enablePartialTableVerification,
+    );
   }
 }
 
@@ -4886,6 +5015,7 @@ class _RecordingApplier extends PatchApplier {
     int? verifyTotalBytesHint,
     Map<String, int>? verifyTableBytesHint,
     bool enablePartialTableVerification = false,
+    int? maxDatabaseBytes,
   }) {
     File(logPath).writeAsStringSync(
       '${manifest.toVersion} from=$verifyFromHash to=$verifyToHash '
@@ -4905,6 +5035,7 @@ class _RecordingApplier extends PatchApplier {
       verifyTotalBytesHint: verifyTotalBytesHint,
       verifyTableBytesHint: verifyTableBytesHint,
       enablePartialTableVerification: enablePartialTableVerification,
+      maxDatabaseBytes: maxDatabaseBytes,
     );
   }
 }
