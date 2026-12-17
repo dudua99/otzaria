@@ -14,3 +14,4 @@ heartbeat: 2026-12-17T13:10:57Z
 wip: wip/fix-7665 (fix done, test adjusted for narrow widths)
 local final branch feat/reader-forward-next-to-back-7665 = 2 clean commits (test, fix) built from wip tree
 next: fail-on-base check, suites test/text_book test/pdf_book test/widgets/navigation branch vs base, ui_lint, shots
+heartbeat: 2026-12-17T13:11:40Z — running suites (detached): flutter test -j 1 $(cat suite_files.txt) on branch (/home/user/otzaria) and base (/home/user/base)
