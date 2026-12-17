@@ -1,0 +1,39 @@
+
+## [SHOTS] log before
+phase=before paths portable=false root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+tour visible: 1
+env LANG=he_IL.UTF-8 GDK_SCALE=2 platformLocale=he settingsLanguage=he dark=false
+book="בראשית"
+scrollbars=1 rects=[L0.0 T96.0 R1205.0 B795.0]
+track=L1193.0 T96.0 R1205.0 B795.0
+hover at 1199.0,340.6
+pre-shot 1_light navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+1_light label text="בראשית, פרק כא" rect=L1082.1 T329.6 R1189.0 B351.6 bg=Color(alpha: 1.0000, red: 0.2118, green: 0.1843, blue: 0.1529, colorSpace: ColorSpace.sRGB) border=null textColor=Color(alpha: 1.0000, red: 0.9882, green: 0.9373, blue: 0.8863, colorSpace: ColorSpace.sRGB) themeInverseSurface=Color(alpha: 1.0000, red: 0.2118, green: 0.1843, blue: 0.1529, colorSpace: ColorSpace.sRGB) themeSurfaceContainerHigh=Color(alpha: 1.0000, red: 0.9529, green: 0.9020, blue: 0.8549, colorSpace: ColorSpace.sRGB) brightness=Brightness.light
+ready 1_light window=1280x800 view=2560x1600 dpr=2.0
+dark=true
+scrollbars=1 rects=[L0.0 T96.0 R1205.0 B795.0]
+track=L1193.0 T96.0 R1205.0 B795.0
+hover at 1199.0,340.6
+pre-shot 2_dark navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+2_dark label text="בראשית, פרק כא" rect=L1082.1 T329.6 R1189.0 B351.6 bg=Color(alpha: 1.0000, red: 0.9294, green: 0.8784, blue: 0.8314, colorSpace: ColorSpace.sRGB) border=null textColor=Color(alpha: 1.0000, red: 0.2118, green: 0.1843, blue: 0.1529, colorSpace: ColorSpace.sRGB) themeInverseSurface=Color(alpha: 1.0000, red: 0.9294, green: 0.8784, blue: 0.8314, colorSpace: ColorSpace.sRGB) themeSurfaceContainerHigh=Color(alpha: 1.0000, red: 0.1843, green: 0.1608, blue: 0.1294, colorSpace: ColorSpace.sRGB) brightness=Brightness.dark
+ready 2_dark window=1280x800 view=2560x1600 dpr=2.0
+finished
+## after
+phase=after paths portable=false root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+tour visible: 0
+env LANG=he_IL.UTF-8 GDK_SCALE=2 platformLocale=he settingsLanguage=he dark=false
+book="בראשית"
+scrollbars=1 rects=[L0.0 T96.0 R1205.0 B795.0]
+track=L1193.0 T96.0 R1205.0 B795.0
+hover at 1199.0,340.6
+pre-shot 1_light navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+1_light label text="בראשית, פרק כא" rect=L1080.1 T328.6 R1189.0 B352.6 bg=Color(alpha: 1.0000, red: 0.9529, green: 0.9020, blue: 0.8549, colorSpace: ColorSpace.sRGB) border=Border.all(BorderSide(color: Color(alpha: 1.0000, red: 0.8275, green: 0.7686, blue: 0.7059, colorSpace: ColorSpace.sRGB))) textColor=Color(alpha: 1.0000, red: 0.1255, green: 0.1059, blue: 0.0745, colorSpace: ColorSpace.sRGB) themeInverseSurface=Color(alpha: 1.0000, red: 0.2118, green: 0.1843, blue: 0.1529, colorSpace: ColorSpace.sRGB) themeSurfaceContainerHigh=Color(alpha: 1.0000, red: 0.9529, green: 0.9020, blue: 0.8549, colorSpace: ColorSpace.sRGB) brightness=Brightness.light
+ready 1_light window=1280x800 view=2560x1600 dpr=2.0
+dark=true
+scrollbars=1 rects=[L0.0 T96.0 R1205.0 B795.0]
+track=L1193.0 T96.0 R1205.0 B795.0
+hover at 1199.0,340.6
+pre-shot 2_dark navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+2_dark label text="בראשית, פרק כא" rect=L1080.1 T328.6 R1189.0 B352.6 bg=Color(alpha: 1.0000, red: 0.1843, green: 0.1608, blue: 0.1294, colorSpace: ColorSpace.sRGB) border=Border.all(BorderSide(color: Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB))) textColor=Color(alpha: 1.0000, red: 0.9294, green: 0.8784, blue: 0.8314, colorSpace: ColorSpace.sRGB) themeInverseSurface=Color(alpha: 1.0000, red: 0.9294, green: 0.8784, blue: 0.8314, colorSpace: ColorSpace.sRGB) themeSurfaceContainerHigh=Color(alpha: 1.0000, red: 0.1843, green: 0.1608, blue: 0.1294, colorSpace: ColorSpace.sRGB) brightness=Brightness.dark
+ready 2_dark window=1280x800 view=2560x1600 dpr=2.0
+finished
