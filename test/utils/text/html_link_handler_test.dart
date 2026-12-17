@@ -310,4 +310,45 @@ void main() {
       expect(launcher.launched, isEmpty);
     });
   });
+
+  group('קישור שהקורא יודע לפתוח (issue #7617)', () {
+    test('canFollow מכיר בדיוק את הקישורים ש-handleLink פותח', () {
+      const followable = [
+        'otzaria://inline-link?path=a.txt&index=3&ref=x',
+        'otzaria://anchor?ref=3_0',
+        'otzaria://anchor?ref=3_1&range=1',
+        'otzaria://note?line=4',
+        'otzaria://note-marker?line=4',
+        'otzaria://book-note?line=4',
+        'otzaria://open/book/12',
+        'otzaria://open/pdf/12',
+        '#footnote-1',
+        '#דף ב',
+        'book://ברכות',
+        'book://ברכות#דף ב',
+        'https://example.com/a',
+        'http://example.com',
+        'mailto:a@example.com',
+      ];
+      const notFollowable = [
+        '/Talmud_Eser_HaSefirot,_Section_I,_Table_of_Questions_on_the_Meaning_of_Words.1',
+        '/Kaf_HaChayim_on_Shulchan_Arukh,_Orach_Chayim.1.1',
+        'relative/path.html',
+        '',
+        '   ',
+        '//example.com/a',
+        'https:/no-authority',
+        'javascript:alert(1)',
+        'file:///etc/passwd',
+        'otzaria://settings',
+        'ftp://example.com',
+      ];
+      for (final url in followable) {
+        expect(HtmlLinkHandler.canFollow(url), isTrue, reason: url);
+      }
+      for (final url in notFollowable) {
+        expect(HtmlLinkHandler.canFollow(url), isFalse, reason: url);
+      }
+    });
+  });
 }
