@@ -155,6 +155,26 @@ void main() {
     ]);
   });
 
+  test('תוסף שלא בוטלה לו אף הרשאה אינו מופיע בהתראה', () async {
+    hibernation.next = [
+      // אחרי 30 יום, אבל ההפעלה בעלייה לא הייתה מופעלת — לא הוקפא דבר.
+      (
+        pluginId: 'a',
+        level: PluginHibernationLevel.startupRevoked,
+        revoked: [],
+      ),
+      (
+        pluginId: 'b',
+        level: PluginHibernationLevel.allRevoked,
+        revoked: ['reader.toolbar'],
+      ),
+    ];
+    final bloc = createBloc()..add(LoadPlugins());
+    await expectLater(bloc.stream, emitsThrough(isA<PluginSystemLoaded>()));
+
+    expect(notices.expand((n) => n).map((n) => n.plugin.pluginId), ['b']);
+  });
+
   test('ההקפאה נאכפת בתשתית: הרשאה שבוטלה מסירה את מה שהתוסף רשם', () async {
     PluginToolbarRegistry.instance.register('b', toolbarItem);
     hibernation.next = [
