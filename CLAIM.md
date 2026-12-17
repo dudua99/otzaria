@@ -4,3 +4,4 @@ wip: wip/qa-6893n (none yet)
 instructions: QA.md + notes/6893n.md
 done so far: nothing
 next: setup flutter, checkout branch, verify test fails on dev
+2026-12-17T08:23:05Z heartbeat: base fails 3/3 new tests (verified). next: branch tests + related suites + edge cases
