@@ -1138,7 +1138,9 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
     final byId = {for (final plugin in plugins) plugin.pluginId: plugin};
     onPluginsHibernated?.call([
       for (final change in changes)
-        if (byId[change.pluginId] case final plugin?)
+        // בלי הרשאה שבוטלה (למשל אין הפעלה בעלייה) לא הוקפא דבר.
+        if (byId[change.pluginId] case final plugin?
+            when change.revoked.isNotEmpty)
           (plugin: plugin, level: change.level, revoked: change.revoked),
     ]);
   }

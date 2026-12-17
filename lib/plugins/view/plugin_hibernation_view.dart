@@ -152,13 +152,8 @@ class _PluginHibernationNoticeListState
                     'את התוסף.',
                     args: {'days': pluginHibernationAllDays},
                   )
-                : notice.revoked.contains(pluginRunOnStartupPermission)
-                ? context.settingsText(
-                    'לא היה בשימוש {days} ימים: ההפעלה בעליית התוכנה בוטלה.',
-                    args: {'days': pluginHibernationStartupDays},
-                  )
                 : context.settingsText(
-                    'לא היה בשימוש {days} ימים.',
+                    'לא היה בשימוש {days} ימים: ההפעלה בעליית התוכנה בוטלה.',
                     args: {'days': pluginHibernationStartupDays},
                   ),
             actions: _handled.contains(notice.plugin.pluginId)
