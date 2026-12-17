@@ -16,3 +16,4 @@ heartbeat: 2026-12-17T03:19:19Z
 - tests so far: h6805 sefariasqlite 1315/0/0, h7556 sefariasqlite 1311/0/0; h6604 running
 - data check (v43 inputs): no bare '<' in the 38 Havruta books (otzaria_latest.zip f8095103) nor in any Sefaria Bavli tractate / Yerushalmi Shekalim file (SefariaExport 2026-12-11_03-13-48688316753-1) -> #232 does not change Havruta pair inputs; no rebuild needed so far
 next: finish tests, write PR bodies into wip/lib16r then prbody/lib16r
+done: prbody/lib16r 4c4e1864 (2026-12-17T03:29:49Z) — 6805 READY, 6604 READY, 7556 READY; no rebuild (no interplay change)
