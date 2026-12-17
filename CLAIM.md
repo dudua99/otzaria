@@ -19,25 +19,25 @@ done so far:
 running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
 next: per-table patch.db counts; app probes on v2; jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 
-## auto heartbeat 2026-12-17T00:25:23Z
+## auto heartbeat 2026-12-17T00:45:28Z
 pipeline step: v2-full
 ```
-Info: (DatabaseGenerator) Book 8411 'מלא הרועים חלק א': 4000/5572 lines (71%)
-Info: (DatabaseGenerator) Book 8411 'מלא הרועים חלק א': 5000/5572 lines (89%)
-Info: (DatabaseGenerator) books 1890/2967 (63.7%) · lines 2.5M · toc 450.7K · elapsed 1:18:54 · eta ~44:57
-Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 1000/5633 lines (17%)
-Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 2000/5633 lines (35%)
-Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 3000/5633 lines (53%)
-Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 4000/5633 lines (71%)
-Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 5000/5633 lines (88%)
-Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 1000/5295 lines (18%)
-Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 2000/5295 lines (37%)
-Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 3000/5295 lines (56%)
-Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 4000/5295 lines (75%)
-Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 5000/5295 lines (94%)
-Info: (DatabaseGenerator) books 1937/2967 (65.2%) · lines 2.5M · toc 459.3K · elapsed 1:20:01 · eta ~42:33
-Info: (DatabaseGenerator) books 1974/2967 (66.5%) · lines 2.6M · toc 463.2K · elapsed 1:21:07 · eta ~40:47
+Info: (DatabaseGenerator) Book 8540 'משנתם סדורה - בבא מציעא פרק איזהו נשך': 4000/7010 lines (57%)
+Info: (DatabaseGenerator) Book 8540 'משנתם סדורה - בבא מציעא פרק איזהו נשך': 5000/7010 lines (71%)
+Info: (DatabaseGenerator) Book 8540 'משנתם סדורה - בבא מציעא פרק איזהו נשך': 6000/7010 lines (85%)
+Info: (DatabaseGenerator) Book 8540 'משנתם סדורה - בבא מציעא פרק איזהו נשך': 7000/7010 lines (99%)
+Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 1000/5805 lines (17%)
+Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 2000/5805 lines (34%)
+Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 3000/5805 lines (51%)
+Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 4000/5805 lines (68%)
+Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 5000/5805 lines (86%)
+Info: (DatabaseGenerator) books 2172/2967 (73.2%) · lines 3.1M · toc 566.0K · elapsed 1:40:45 · eta ~36:52
+Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 1000/5762 lines (17%)
+Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 2000/5762 lines (34%)
+Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 3000/5762 lines (52%)
+Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 4000/5762 lines (69%)
+Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 5000/5762 lines (86%)
                total        used        free      shared  buff/cache   available
 Mem:              15           7           1           0           6           7
-/dev/vda        252G   47G   22G  69% /
+/dev/vda        252G   48G   22G  69% /
 ```
