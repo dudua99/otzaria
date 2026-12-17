@@ -5,3 +5,5 @@ wip: wip/fix-7663b (none yet)
 next: setup flutter, find toolbar marker toggle + per-book storage
 2026-12-17T19:56:46Z progress: test af7146159 on wip/fix-7663b (fails on dev 2/5); fix in progress (panel persistToBook for anchorMarkers, persistPerBookDisplayPatch keeps anchorMarkers when setting off, LoadContent perBookOpeningDisplayLayer, clearPerBookDisplayLayer clears markers). Note: needs apt libgtk-3-dev for flutter test native build.
 next: debug test hang after fix, then related tests
+2026-12-17T20:06:23Z progress: branch fix/marker-toggle-remember-7663 = wip/fix-7663b-r2 655594322 (test ae26f139b fails on base 2/5, passes 5/5). Running related suites (list /tmp/rel.txt: test/text_book test/text_display + importers) on branch and ../base.
+next: compare counts, analyze, ui_lint, merge-tree vs open PRs, real shots (SHOTS.md), prbody
