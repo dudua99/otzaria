@@ -3,3 +3,5 @@ claim fix-7664 — worker 00-C
 instructions: FIX.md + notes/7664.md
 wip: wip/fix-7664 (not yet)
 next: read notes, recheck
+2026-12-17T12:54:21Z progress: wip/fix-7664 7762ca36e5 (test e08fec056 fails on dev at 220/260; fix 7762ca36e). running: related suites branch vs base (flutter test -j 1 $(cat list), ~77 files + test/settings)
+next: counts, analyze/format/ui_lint, conflicts, real shots (SHOTS.md), prbody
