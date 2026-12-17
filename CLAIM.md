@@ -9,3 +9,4 @@ done so far:
 - diff reviewed: no nesting of AppSelectionArea under the commentary list drag region (notesFooter lives in PersonalNotesSidebar tab)
 next: related suite (tests importing touched files + test/personal_notes) on branch and base, -j 1; analyze/format/ui_lint; merge-tree vs open PRs
 heartbeat: 2026-12-17T14:48:15Z (loop)
+heartbeat: 2026-12-17T15:03:18Z (loop)
