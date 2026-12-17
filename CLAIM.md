@@ -22,3 +22,5 @@ wip: wip/qa-7625 507d4fc21 (= feat/search-nav-scroll-7625 head)
 done so far: +507d4fc21 incremental scan for large result sets; merge-tree clean vs dev 48208cfd8 and vs #7085 #7524 #7599 #7654
 running: flutter test -j 1 (test/search test/semantic_search + importers) branch /tmp/branch.log, base worktree e9d50c3de /tmp/base.log
 next: compare counts, write prbody/7625-qa
+
+done: prbody/7625-qa eecd33b (branch head 507d4fc21) 2026-12-17T21:36:28Z
