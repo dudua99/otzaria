@@ -15,3 +15,13 @@ done so far:
 running: flutter test test/plugins -j 1 on branch (/home/user/otzaria) and base worktree (/home/user/base), logs /tmp/w/suite-*.log
 next: suite counts; store patch (clone Otzaria/otzaria-plugins-store, notice near install buttons + en.js), real shots per notes/linuxshots/SHOTS.md, prbody
 heartbeat: 2026-12-17T12:59:47Z (loop)
+
+--- 2026-12-17T13:04:27Z
+wip: wip/fix-7673c 152d63de6 (branch feat/plugin-install-disclaimer-7673 same head); store commit on wip/fix-7673c-store (base 2e1d6f3)
+done so far:
+- suites test/plugins -j 1: branch 4987 pass / 17 skip / 1 fail; dev e0293da15 4980/17/1 — same fail (plugin_bridge_adapter_test fs 'כשל באמצע הכתיבה', root perms)
+- merge-tree vs 56 open PRs: 0 new conflicts; none touch the files
+- store: patch + 2 playwright tests (fail on main, pass after); npm test 31/1 vs main 29/1 (same pre-existing fail); shots qa-shots/7673c-store @ 82484da03
+- STORE_PR_BODY drafted (/tmp only)
+running: subagent real-app Linux shots -> qa-shots/7673c-real + prbody/7673c-shots
+next: when shots done -> write BODY.md/VERDICT.md + STORE.patch + STORE_PR_BODY.md + STORE_BASE -> push prbody/7673c-fix
