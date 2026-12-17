@@ -6,3 +6,4 @@ next: read notes + diff, verify test fails on base
 next: compare counts, check l10n catalog sync, merge-tree vs open PRs, decide on notice wording for empty-revoked plugins, write prbody/7673a-qa
 2026-12-17T13:57:33Z heartbeat: pushed 65bd78898 (test) + 7fe83fadf (fix: notice only for plugins with a revoked permission) to feat/plugin-permission-hibernation-7673. Suites test/plugins running (branch at 1df5a08f9 in /home/user/otzaria, base in /home/user/base).
 next: suite counts; rerun hibernation tests + test/settings/l10n at new head; ui_lint; write prbody/7673a-qa
+2026-12-17T14:16:24Z done: prbody/7673a-qa 11f28986429d9627af99bb0cd835011d5a96c83b (READY; branch feat/plugin-permission-hibernation-7673 @ 7fe83fadf)
