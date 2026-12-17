@@ -7,3 +7,8 @@ heartbeat 2026-12-17T13:10:33Z
 wip: wip/fix-7662 6c31a4339 (implementation only, on upstream/dev e0293da15)
 done so far: buttons in PersonalNoteEditorDialog (onMoveToSidePanel, savedResult) + InlineNoteEditor (onMoveToDialog); wired in create_personal_note (panel closed + openNotesPanel), sidebar new-note inline, note_tile edit
 next: tests (dialog<->inline both directions, draft kept, save from both), then split commits tests-first, real shots
+
+heartbeat 2026-12-17T13:14:01Z
+branch pushed: feat/note-editor-move-7662 7065dceb4 (tests cc3146c91 + fix). 4 new tests fail on dev, pass on branch. analyze/format/ui_lint clean.
+running: related suites (32 files importing touched files) branch vs base /home/user/base
+next: real shots per SHOTS.md (qa-shots/7662-real), BODY/VERDICT
