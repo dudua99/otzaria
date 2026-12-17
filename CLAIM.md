@@ -242,3 +242,7 @@ test/semantic_search/semantic_test_support.dart | kept | helper, no tests
 test/semantic_search/semantic_ui_test_support.dart | kept | helper, no tests
 T3 16.12 17:35Z: ta13 has no unaudited file left.
 CORRECTION T3 16.12 17:45Z: the 3 files above (find_ref_personal_books_refresh #6319/#6368/#6385, find_ref_visibility #6283, indexing_bloc #6283) ARE on notes/testaudit-openprs.txt (lines are "path #PR"; my exact-line match missed them). Status = skipped(open PR), read in full by T3 anyway (findings above stay valid). prbody/ta13-22-fix changed to NOT READY (FILE TOUCHED BY OPEN PR), branch kept for the coordinator's decision.
+
+## RUN T3 (17.12 01:20Z–01:55Z)
+QA: ta8-1 READY (prbody/ta8-1-qa, no commits added). Other NOT READY -fix/-qa (ta6-3/4/5 fix, ta6-4/5 qa, ta13-2 qa, ta13-22 fix) are coordinator decisions, no fix request.
+upstream/dev 03ad28b55: every *_test.dart under test/ is in some ledger or on the open-PR skip list; ta11/ta12/ta13/ta14 and all T-list areas have no unaudited file. Nothing left to audit.
