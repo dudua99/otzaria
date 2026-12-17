@@ -7,3 +7,5 @@ next: setup flutter, find toolbar marker toggle + per-book storage
 next: debug test hang after fix, then related tests
 2026-12-17T20:06:23Z progress: branch fix/marker-toggle-remember-7663 = wip/fix-7663b-r2 655594322 (test ae26f139b fails on base 2/5, passes 5/5). Running related suites (list /tmp/rel.txt: test/text_book test/text_display + importers) on branch and ../base.
 next: compare counts, analyze, ui_lint, merge-tree vs open PRs, real shots (SHOTS.md), prbody
+2026-12-17T20:08:47Z progress: restructured to avoid textual conflict with open PR #7528 (YMP112 per-workspace per-book). branch head 40af2b-amended pushed as wip/fix-7663b-r3. merge-tree: no new conflict vs 72 open PRs. Related suites running: /tmp/runrel.sh (branch then ../base), logs /tmp/rel_*.log
+next: counts, analyze, ui_lint, real shots, prbody
