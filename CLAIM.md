@@ -18,3 +18,4 @@ next: note ב (square/rashi pairs table, separate commit) using v42 DB in ~/lib4
 2026-12-17T07:40:38Z heartbeat (00-B): note ב — v42 DB at ~/lib42/seforim.db; per-base commentator list ~/sa_comm.txt + line co-occurrence ~/cooc.txt computed (local only). Designing table now.
 2026-12-17T07:50:03Z progress (00-B): wip/fix-4394f edd28b029 — 4 commits: a682c4b06 test א, b24724b82 fix א, 7ef6e532d test ב, edd28b029 fix ב (table). Global scan v42: 0 collisions (18,364 lines). book_common/printing/smart_text/divine_names green.
 next: suites branch vs base (test/book_common test/widgets/smart_text test/text_book test/printing -j1) with base worktree ../base; analyze/format/ui_lint; merge-tree vs open PRs; real shots; BODY/VERDICT
+heartbeat: 2026-12-17T08:05:22Z (loop, suites running)
