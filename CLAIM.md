@@ -8,3 +8,4 @@ heartbeat: 2026-12-16T23:50:18Z (loop)
 2026-12-16T23:53:40Z progress: suites 77 files branch +1845 -0, base dev 03ad28b55 +1838 -7 (all in new test). new test fails on dev(1778ef3a7) 7/11, fa467a053 4/11; adhoc textScale1.3 x widths 260..1100 alignment OK. analyze/format/ui_lint clean.
 next: real-app measurement (integration test /tmp/rt/qa_7633_measure_test.dart, kept in wip if needed) BEFORE c9bf1d832 / AFTER d95e10213, then BODY/VERDICT
 heartbeat: 2026-12-17T00:05:21Z (loop)
+2026-12-17T00:30:24Z done: prbody/7633c-qa f32512be4 (READY; branch head d95e10213 unchanged)
