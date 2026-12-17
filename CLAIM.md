@@ -24,3 +24,4 @@ next: push qa-shots/4394f-real, prbody/4394f-shots? (REPORT inside prbody/4394f-
 heartbeat: 2026-12-17T08:20:25Z (loop, suites running)
 2026-12-17T08:33:25Z progress (00-B): FINAL branch feat/commentary-marker-spacing-4394f @ eee79591b pushed (4 commits: 7044006f1 test א, 1dd642a98 fix א incl. 2 text_book test updates, 4be4e1a05 test ב, eee79591b fix ב). Shots pushed qa-shots/4394f-real @ 0e11288f8. First branch suite (pre test-updates) +5475 ~1 -5 (the 5 = 2 files now updated). Running final suite ~/br_suite2.log; base suite ~/base_suite.log.
 next: collect counts, write prbody/4394f-fix (BODY/VERDICT/REPORT + scan files), done line
+heartbeat: 2026-12-17T08:35:28Z (loop, suites running)
