@@ -13,3 +13,4 @@ next: suite counts, analyze/format/ui_lint, merge-tree vs dev & open PRs, check 
 2026-12-17T21:08:50Z progress: analyze/format clean, ui_lint 0 new, merge-tree clean vs dev 48208cfd8; open PRs >=7550 touching link_anchor_markers.dart: only #7669 itself (=970cafade). Finding (pre-existing, not a blocker): on Tur או"ח SA links (hash style 3 = [x] Mekorot) now look like ב"ח (on base they looked like ב"י, also 3); on Tur אבה"ע SA (30) no longer equals ב"ח. Plan: READY + note in BODY להחלטת המתחזקים.
 next: suite counts (logs /home/user/suite_*.log), BODY/VERDICT -> prbody/4394h-qa
 heartbeat: 2026-12-17T21:20:13Z (loop)
+heartbeat: 2026-12-17T21:35:17Z (loop)
