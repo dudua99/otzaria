@@ -8,3 +8,4 @@ done so far:
 - new tests pass on branch (+3); fail on dev: AppSelectionArea 2 fail (no region), Quill test does not compile; behavioral probe on dev: 0 SelectedTextDragRegion in PersonalNoteContentView
 - diff reviewed: no nesting of AppSelectionArea under the commentary list drag region (notesFooter lives in PersonalNotesSidebar tab)
 next: related suite (tests importing touched files + test/personal_notes) on branch and base, -j 1; analyze/format/ui_lint; merge-tree vs open PRs
+heartbeat: 2026-12-17T14:48:15Z (loop)
