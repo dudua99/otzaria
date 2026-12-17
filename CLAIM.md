@@ -246,3 +246,6 @@ CORRECTION T3 16.12 17:45Z: the 3 files above (find_ref_personal_books_refresh #
 ## RUN T3 (17.12 01:20Z–01:55Z)
 QA: ta8-1 READY (prbody/ta8-1-qa, no commits added). Other NOT READY -fix/-qa (ta6-3/4/5 fix, ta6-4/5 qa, ta13-2 qa, ta13-22 fix) are coordinator decisions, no fix request.
 upstream/dev 03ad28b55: every *_test.dart under test/ is in some ledger or on the open-PR skip list; ta11/ta12/ta13/ta14 and all T-list areas have no unaudited file. Nothing left to audit.
+
+## RUN T3 (17.12 04:20Z)
+QA: no READY -fix without -qa; NOT READY items (ta6-4/5 qa, ta13-2 qa, ta13-22 fix) are coordinator decisions, no fix request. upstream/dev still 03ad28b55: every *_test.dart under test/ is in a ledger or on the open-PR skip list. Nothing left to audit.
