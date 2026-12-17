@@ -41,3 +41,4 @@ done so far (resume):
 - env rebuilt: JDK 25.0.1+8, mirror init script, generatorHeap=10g, local workarounds (prbody/lib7315r local_workarounds.diff + Stable stub) applied in v1 (616a2ab9) and v2 (fa5f5523) worktrees; inputs re-downloaded by dl.sh, all sha256 OK; acronymizer.db placed in both trees
 running: pipeline v1-full started 2026-12-17T07:27:03Z (log /home/user/work/pipeline.log). Re-run: cd /home/user/work && nohup setsid bash pipeline.sh > pipeline.log 2>&1 &  (scripts on prbody/lib7315r; pipeline now also copies acronymizer.db; unzip of otzaria zip exits 1 on filename warnings only)
 next: wait (~8 h), then cmp/patch analysis, DELTA.md, PR_BODY.md, VERDICT.md
+heartbeat: 2026-12-17T07:35:52Z (loop) step=v1-full last: > Task :sefariasqlite:generateSefariaSqlite
