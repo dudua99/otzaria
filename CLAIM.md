@@ -16,3 +16,4 @@ done so far:
 - running related suite (136 test files from git grep of touched files/SelectableRegion) branch + base (../base worktree), logs /tmp/rel-branch.log /tmp/rel-base.log
 next: compare counts, ui_lint, merge-tree vs open PRs, write prbody/7731-fix
 heartbeat: 2026-12-17T22:52:10Z (loop)
+heartbeat: 2026-12-17T23:07:13Z (loop)
