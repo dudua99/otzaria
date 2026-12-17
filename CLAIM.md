@@ -16,3 +16,4 @@ heartbeat: 2026-12-17T12:18:27Z
 - wip/fix-7670: test efa08f10b (fails on dev: error at 9s), fix 4d9e716ccf (stuck ceiling 60s before document opened); pdf_book_bloc_test 83/83 on branch
 next: suites test/pdf_book branch vs base (worktree ../base), analyze/format/ui_lint, merge-tree vs open PRs, prbody
 heartbeat: 2026-12-17T12:47:30Z (loop, suites test/pdf_book+test/app_report running: bash /tmp/suite.sh <dir> <log>)
+done: prbody/7670-fix 603eecb (branch fix/pdf-load-watchdog-7670 4d9e716cc) 2026-12-17T12:55:15Z
