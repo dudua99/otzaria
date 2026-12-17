@@ -301,6 +301,16 @@ class PluginSystemDatabase {
         position INTEGER NOT NULL
       )
     ''');
+    // רכיבי ממשק שהמשתמש כיבה (#7673). טבלה נפרדת מההרשאות, כי עדכון תוסף
+    // כותב את ההרשאות מחדש — והבחירה צריכה לשרוד אותו.
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS plugin_ui_component_block (
+        plugin_id TEXT NOT NULL,
+        area TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        PRIMARY KEY (plugin_id, area, item_id)
+      )
+    ''');
   }
 
   static String _memberTable(PluginGroupSection section) => switch (section) {
@@ -1097,6 +1107,7 @@ class PluginSystemDatabase {
     ('DELETE FROM plugin_group_member WHERE plugin_id = ?', [pluginId]),
     ('DELETE FROM plugin_installation WHERE plugin_id = ?', [pluginId]),
     ('DELETE FROM plugin_permission_grant WHERE plugin_id = ?', [pluginId]),
+    ('DELETE FROM plugin_ui_component_block WHERE plugin_id = ?', [pluginId]),
     ..._pluginDataDeletes(pluginId),
   ]);
 
@@ -1233,6 +1244,48 @@ class PluginSystemDatabase {
       }
     });
   }
+
+  // --- רכיבי ממשק כבויים (#7673) ---
+
+  Future<List<(String, String, String)>> getBlockedUiComponents() async =>
+      readBlockedUiComponents(await database);
+
+  @visibleForTesting
+  static List<(String, String, String)> readBlockedUiComponents(Database db) =>
+      [
+        for (final row in db.select(
+          'SELECT plugin_id, area, item_id FROM plugin_ui_component_block',
+        ))
+          (
+            row['plugin_id'] as String,
+            row['area'] as String,
+            row['item_id'] as String,
+          ),
+      ];
+
+  Future<void> setUiComponentBlocked(
+    String pluginId,
+    String area,
+    String itemId,
+    bool blocked,
+  ) async =>
+      applyUiComponentBlocked(await database, pluginId, area, itemId, blocked);
+
+  @visibleForTesting
+  static void applyUiComponentBlocked(
+    Database db,
+    String pluginId,
+    String area,
+    String itemId,
+    bool blocked,
+  ) => db.execute(
+    blocked
+        ? 'INSERT OR IGNORE INTO plugin_ui_component_block '
+              '(plugin_id, area, item_id) VALUES (?, ?, ?)'
+        : 'DELETE FROM plugin_ui_component_block '
+              'WHERE plugin_id = ? AND area = ? AND item_id = ?',
+    [pluginId, area, itemId],
+  );
 
   Future<void> clearNewTabPageRegistration(String pluginId) async {
     final db = await database;

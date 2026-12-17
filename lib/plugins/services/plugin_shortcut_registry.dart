@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:otzaria/plugins/models/plugin_shortcut.dart';
+import 'package:otzaria/plugins/services/plugin_ui_components_policy.dart';
 import 'package:otzaria/shortcuts/shortcut_helper.dart';
 
 /// רישום קיצורי המקלדת שתוספים מצהירים עליהם — מהמניפסט
@@ -14,10 +15,28 @@ import 'package:otzaria/shortcuts/shortcut_helper.dart';
 class PluginShortcutRegistry extends ChangeNotifier {
   static const int maxShortcutsPerPlugin = 32;
   static final PluginShortcutRegistry instance = PluginShortcutRegistry._();
-  PluginShortcutRegistry._();
+  PluginShortcutRegistry._() : _uiPolicy = PluginUiComponentsPolicy.instance {
+    _uiPolicy?.addListener(notifyListeners);
+  }
 
   @visibleForTesting
-  PluginShortcutRegistry.forTesting();
+  PluginShortcutRegistry.forTesting({this._uiPolicy}) {
+    _uiPolicy?.addListener(notifyListeners);
+  }
+
+  static const String uiArea = 'app.shortcuts';
+
+  /// קיצורים שהמשתמש כיבה אינם מוחזרים ולכן אינם נרשמים למקלדת.
+  final PluginUiComponentsPolicy? _uiPolicy;
+
+  bool _isBlocked(String pluginId, String id) =>
+      _uiPolicy?.isBlocked(pluginId, uiArea, id) ?? false;
+
+  @override
+  void dispose() {
+    _uiPolicy?.removeListener(notifyListeners);
+    super.dispose();
+  }
 
   final Map<String, Map<String, PluginShortcut>> _byPlugin = {};
 
@@ -90,11 +109,19 @@ class PluginShortcutRegistry extends ChangeNotifier {
   List<(String pluginId, PluginShortcut shortcut)> getAll() {
     return List.unmodifiable([
       for (final entry in _byPlugin.entries)
-        for (final shortcut in entry.value.values) (entry.key, shortcut),
+        for (final shortcut in entry.value.values)
+          if (!_isBlocked(entry.key, shortcut.id)) (entry.key, shortcut),
     ]);
   }
 
-  PluginShortcut? find(String pluginId, String id) => _byPlugin[pluginId]?[id];
+  PluginShortcut? find(String pluginId, String id) =>
+      _isBlocked(pluginId, id) ? null : _byPlugin[pluginId]?[id];
+
+  /// כל הקיצורים של [pluginId] (מזהה → תווית), כולל כבויים.
+  Map<String, String> componentsOf(String pluginId) => {
+    for (final shortcut in _byPlugin[pluginId]?.values ?? <PluginShortcut>[])
+      shortcut.id: shortcut.label,
+  };
 
   PluginShortcut _validate(String pluginId, PluginShortcut shortcut) {
     if (shortcut.id.isEmpty || shortcut.label.isEmpty) {

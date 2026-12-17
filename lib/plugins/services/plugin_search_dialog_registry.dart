@@ -3,6 +3,7 @@ import 'package:otzaria/plugins/models/plugin_search_dialog_item.dart';
 import 'package:otzaria/plugins/plugin_constants.dart';
 import 'package:otzaria/plugins/services/plugin_condition_evaluator.dart';
 import 'package:otzaria/plugins/services/plugin_external_search_service.dart';
+import 'package:otzaria/plugins/services/plugin_ui_components_policy.dart';
 
 /// רישום שורות חיפוש סטטיות של תוספים.
 ///
@@ -13,26 +14,40 @@ class PluginSearchDialogRegistry extends ChangeNotifier {
       PluginSearchDialogRegistry._();
   PluginSearchDialogRegistry._() {
     _attachEvaluator(PluginConditionEvaluator.instance);
+    _attachUiPolicy(PluginUiComponentsPolicy.instance);
   }
 
   @visibleForTesting
-  PluginSearchDialogRegistry.forTesting({PluginConditionEvaluator? evaluator}) {
+  PluginSearchDialogRegistry.forTesting({
+    PluginConditionEvaluator? evaluator,
+    PluginUiComponentsPolicy? uiPolicy,
+  }) {
     if (evaluator != null) _attachEvaluator(evaluator);
+    if (uiPolicy != null) _attachUiPolicy(uiPolicy);
   }
 
   PluginSearchDialogRegistry.detached();
 
   final Map<PluginInstanceKey, List<PluginSearchDialogItem>> _items = {};
   PluginConditionEvaluator? _evaluator;
+  PluginUiComponentsPolicy? _uiPolicy;
+
+  static const String uiArea = 'search.dialog';
 
   void _attachEvaluator(PluginConditionEvaluator evaluator) {
     _evaluator = evaluator;
     evaluator.addListener(notifyListeners);
   }
 
+  void _attachUiPolicy(PluginUiComponentsPolicy policy) {
+    _uiPolicy = policy;
+    policy.addListener(notifyListeners);
+  }
+
   @override
   void dispose() {
     _evaluator?.removeListener(notifyListeners);
+    _uiPolicy?.removeListener(notifyListeners);
     super.dispose();
   }
 
@@ -101,6 +116,7 @@ class PluginSearchDialogRegistry extends ChangeNotifier {
     for (final entry in _items.entries) {
       final pluginId = entry.key.pluginId;
       for (final item in entry.value) {
+        if (_uiPolicy?.isBlocked(pluginId, uiArea, item.id) ?? false) continue;
         if (!(_evaluator?.isVisible(pluginId, item.when) ?? true)) continue;
         final dedupeKey = (pluginId, item.id);
         if (!deduped.containsKey(dedupeKey) ||
@@ -111,4 +127,11 @@ class PluginSearchDialogRegistry extends ChangeNotifier {
     }
     return List.unmodifiable(deduped.values);
   }
+
+  /// השורות של [pluginId] (מזהה → כותרת), כולל שורות שהמשתמש כיבה.
+  Map<String, String> componentsOf(String pluginId) => {
+    for (final entry in _items.entries)
+      if (entry.key.pluginId == pluginId)
+        for (final item in entry.value) item.id: item.title,
+  };
 }

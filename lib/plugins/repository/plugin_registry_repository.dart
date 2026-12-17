@@ -342,6 +342,17 @@ class PluginRegistryRepository {
     }
   }
 
+  /// רכיבי ממשק שהמשתמש כיבה: (pluginId, area, itemId).
+  Future<List<(String, String, String)>> getBlockedUiComponents() =>
+      _db.getBlockedUiComponents();
+
+  Future<void> setUiComponentBlocked(
+    String pluginId,
+    String area,
+    String itemId,
+    bool blocked,
+  ) => _db.setUiComponentBlocked(pluginId, area, itemId, blocked);
+
   Future<void> clearNewTabPageRegistration(String pluginId) =>
       _db.clearNewTabPageRegistration(pluginId);
 
