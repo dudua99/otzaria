@@ -33,3 +33,4 @@ progress 2026-12-17T21:58:59Z:
 - test-before-fix: 82d439f4 and f143dc20 each fail to compile against the code before their fix
 - phase now: v2 full running since 21:56Z (log /home/user/work/v2.full.log), pipeline pipe_v2.sh continues with cmp, ana, compress, patch
 heartbeat: 2026-12-17T22:03:27Z (loop)
+heartbeat: 2026-12-17T22:18:30Z (loop)
