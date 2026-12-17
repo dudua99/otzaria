@@ -21,3 +21,4 @@ heartbeat: 2026-12-17T19:40:27Z
 - finding: PR_BODY "118 in books without Seifim" — TSV gives 157 in the 5 untouched books (no Seifim in v43 release)
 running: before-fix DeclaredBase tests (seq.sh)
 next: write VERDICT.md, push prbody/lib7315r-qa
+done: prbody/lib7315r-qa c4bf57787334d46cbb9bb4262fb7d45f0b241d12 (2026-12-17T19:44:08Z)
