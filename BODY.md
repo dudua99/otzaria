@@ -2,7 +2,7 @@
 
 שני קבצים בתיקייה `test/user_content_import/`, ובכל אחד הוסרה בדיקה כפולה אחת. כל אחת מהשתיים בודקת קלט שבדיקה אחרת באותו קובץ כבר מריצה, ובאותן בדיקות או ביותר. אין שינוי בקוד האפליקציה.
 
-נבדקו במלואם ארבעה קבצים: `user_import_library_test.dart`, `user_content_importer_test.dart`, `user_links_loader_test.dart` ו-`user_import_library_lifecycle_test.dart`. בסך הכול 101 בדיקות. 99 מהן נשארו.
+נבדקו במלואם ארבעה קבצים: `user_import_library_test.dart`, `user_content_importer_test.dart`, `user_links_loader_test.dart` ו-`user_import_library_lifecycle_test.dart`. בסך הכול 106 בדיקות. 104 מהן נשארו.
 
 | # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק ומי משתמש בו היום | למה היא מיותרת היום | בדיקה מקבילה | פעולה |
 |---|---|---|---|---|---|---|
