@@ -9,3 +9,4 @@ done so far:
 - test 1c27acb48 fails on dev (8 fails), fix 4ed979855: tooltip beside rail, one line, all platforms; 19/19 pass
 - root cause 7a3f93289 (#7519) centred balloon on item; confinement 6f492a45c unnecessary since #6882 (fork #81 cuts HWND around tooltips)
 next: related suite branch vs base, ui_lint, merge-tree vs open PRs, real shots, prbody
+2026-12-17T22:30:30Z progress: suite branch 890/0 base 886/0; ui_lint ok; no new conflicts (67 open PRs). Now real shots (Linux build, library v41) — test /tmp/shots/shots_7727_test.dart (will be in prbody). If interrupted: next = run shots per SHOTS.md (BEFORE=upstream/dev 796a8aa69, AFTER=wip/fix-7727), then prbody/7727-fix.
