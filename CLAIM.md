@@ -268,3 +268,6 @@ QA: nothing pending (no READY -fix without -qa; ta13-22 fix / ta13-2, ta6-4, ta6
 
 ## RUN T3 17.12 16:20Z upstream/dev e0293da15 (unchanged)
 QA: nothing pending (ta13-23 now has a READY -qa; ta13-22 fix / ta13-2, ta6-4, ta6-5 qa NOT READY = coordinator decisions, no fix request). All 2914 *_test.dart under test/ are in a ledger or on the open-PR skip list. Nothing left to audit.
+
+## RUN T3 17.12 19:20Z upstream/dev e9d50c3de (only a CI commit since e0293da15, no test/ change)
+QA: nothing pending (no READY -fix without -qa; ta13-22 fix / ta13-2, ta6-4, ta6-5 qa NOT READY = coordinator decisions, no fix request). All 2914 *_test.dart under test/ are in a ledger or on the open-PR skip list. Nothing left to audit.
