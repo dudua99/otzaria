@@ -8,10 +8,14 @@ v1 = upstream Otzaria/SeforimLibrary otzaria @ 82a05b19 (+ local_workarounds.dif
 done so far:
 - app form: otzaria://inline-link?path=<title>.txt&index=<lineIndex+1>&ref=<heRef> (app since <=0.9.80+576 2026-01-12 .. 0.9.98.3+809; library already ships it in שמירת שבת כהלכתה - מפתחות)
 - export scan: TES 6252, Kaf HaChaim OC 77 / YD 72 (-> 'Kol Yaakov'), Tosafot BK 1 (section ref), Drashot Maharal 1 (href 'Derashat_Shabbat_HaGadol'), Mishnat Eretz Yisrael Avot 21 (check if imported)
-- code pushed (UNTESTED yet, no test run while a build runs = OOM risk): dudua99/SeforimLibrary fix/inline-sefaria-links-7617 = 82a05b19 + 82d439f4 (test) + 25b6a2c5 (fix: SefariaInlineRefLinks.kt, importer collects+resolves, GenerateSefariaSqlite applies after Peri Megadim split)
+- code pushed (UNTESTED yet, no test run while a build runs = OOM risk): dudua99/SeforimLibrary fix/inline-sefaria-links-7617 @ ba7108d8 = 82a05b19 + 82d439f4 test + 25b6a2c5 fix + f143dc20 test (titleVariant alias) + ba7108d8 fix
+- prbody/lib7617 pushed with VERDICT IN PROGRESS + expected counts (offline simulation on v1 sidecar)
 - local env: run.sh compiles first then kills KotlinCompileDaemon and runs with -Dorg.gradle.jvmargs=-Xmx3g + in-process kotlin (first v1 attempt OOM-killed); ~/.gradle/init.d/no-google.gradle strips google() repos
 - phase: v1 full RUNNING since 19:40Z, log /home/user/work/v1.log, cmd: bash /home/user/work/pipe_v1.sh
 next:
-- after v1: :sefariasqlite:jvmTest on the fix branch (and on 82d439f4 to show it fails), then v2 full seeded with v1 FINAL buildstate, cmp, compress, producePatchAndVerify
+- /home/user/work/pipe_v2.sh (log pipe_v2.log, resumable via done.* markers) is RUNNING: waits for done.v1, then tests, test-before-fix compile checks, v2 full, cmp, compress, patch
+- then: analysis (count rows per table/book, resolved vs stripped, stripped refs), DELTA.md, PR_BODY.md, VERDICT READY
+- old plan: after v1: :sefariasqlite:jvmTest on the fix branch (and on 82d439f4 to show it fails), then v2 full seeded with v1 FINAL buildstate, cmp, compress, producePatchAndVerify
 heartbeat: 2026-12-17T19:43:06Z
 heartbeat: 2026-12-17T19:48:00Z (loop)
+heartbeat: 2026-12-17T19:49:06Z
