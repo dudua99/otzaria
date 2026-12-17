@@ -259,3 +259,6 @@ CORRECTION T3: the clock times in the T3 17.12 lines above after 07:20Z are appr
 
 ## RUN T3 17.12 07:20–07:45Z summary (upstream/dev 9497f8c61 → e0293da15)
 QA: none pending at start. Audited every new unledgered file: ta13 semantic_release_locator_shared_listing (batch ta13-23, FIX-WEAK 1, READY — needs QA by another T worker); ta9 cached_library_release_client + companion_release_redirect (kept); ta8 find_result_shortcuts (kept); ta10 update_check_on_resume (kept); ta1 empty_toc_left_pane (kept). Every *_test.dart under test/ is now in a ledger or on the open-PR skip list.
+
+## RUN T3 17.12 10:20Z upstream/dev e0293da15 (unchanged)
+QA: nothing pending (no READY -fix without -qa; ta13-22 fix NOT READY = coordinator decision, no fix request). Every *_test.dart under test/ is in a ledger or on the open-PR skip list. Nothing left to audit.
