@@ -1,0 +1,7 @@
+READY
+lib7317 (#7317) — Otzaria/SeforimLibrary PR from dudua99/SeforimLibrary fix/seifim-undeclared-sa-commentaries-7317 @26cf6dd1 (2 commits: test, fix) on upstream otzaria 1ccca151 (current head; the prep patch applied with git am, no rebase needed). Title and body: PR_BODY.md.
+- Full build + delta (SHARED with lib7315, v43 inputs, v2 seeded with v1's final buildstate): producePatchAndVerify verified, upserts=8428 deletes=0. This change's rows are ONLY upsert_alt_toc_structure 2 (2027 = 5966 Seifim, 2028 = 7919 Seifim, new ids), upsert_alt_toc_entry 920 (506 + 414; leaves 442 + 342 = prep), upsert_line_alt_toc 3,874 (2,413 + 1,461). Everything else in the delta is #7315 (link provenance). Full SQL compare: no line_content, no links, no existing structure changed.
+- App path (upstream/dev c9c41a09b sidebar API): 5966/7919 now offer "סעיפים" like 3855. 40/40 sampled leaves open the right line (the SA YD link of that line = the leaf's siman + se'if).
+- Tests: :sefariasqlite:jvmTest 1,269 passed / 0 failed / 0 skipped. The new integration test fails on the test commit (1 of 13) and passes with the fix (13/13).
+- For the maintainers to decide (in PR_BODY): explicit list vs a general rule (about 26 more books in v43, listed), and moving the list to ForDB.
+- Not checked: inline "סעיף X" markers in the text view on COMPRESSED DBs (the flutter test env lacks the zstd plugin). Their data (line_alt_toc rows) is in the delta.
