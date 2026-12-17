@@ -7,3 +7,4 @@ next: app branch fix/library-update-fat32-delta-limit-7057 on upstream/dev 389c1
 2026-12-17T08:15:26Z progress: app commits on upstream/dev 389c137e4: test ffd98bc05 (fails on dev with patched updater) + fix 5e7a31926 -> wip/fix-7057a. Local-only pubspec_overrides.yaml -> /home/user/updater-pin (pin 1ad7567a3 + patch). Updater suite: branch 1071/~10/-2, main 1068/~10/-2 (same 2 root-only failures).
 running: flutter test -j 1 test/library_update test/empty_library (branch w/ override vs base upstream/dev orig pin)
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, UPDATER_PR_BODY.md, BODY/VERDICT, push fix branch + prbody/7057a-fix
+done: prbody/7057a-fix e4069ca31d4b4e48ab833d12ec830903a0acff26 (branch fix/library-update-fat32-delta-limit-7057 @ cddc4ab04; wip/fix-7057a-2 = same; wip/fix-7057a holds the pre-reorder commits) 2026-12-17T08:22:19Z — VERDICT READY
