@@ -3,3 +3,5 @@ claim qa-7730
 instructions: QA.md + notes/7730.md
 wip: wip/qa-7730 (none yet)
 next: setup flutter, fail-on-base check
+2026-12-17T23:32:11Z progress: fail-on-base OK (dev 319b6c27a: 2 fail; branch 2 pass); merge-tree vs dev clean.
+next: suites test/settings test/tour branch vs base (running), analyze/format/ui_lint, open-PR conflicts, BODY/VERDICT -> prbody/7730-qa
