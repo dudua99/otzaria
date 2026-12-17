@@ -76,3 +76,4 @@ running: pipeline step cmp (cmpdb.py, log /home/user/work/cmp.log), then compres
 heartbeat: 2026-12-17T13:37:03Z (loop) step=cmp last: ##### STEP cmp 2026-12-17T13:35:48Z
 heartbeat: 2026-12-17T13:52:06Z (loop) step=compress-v1 last: > Task :generator-common:compressLineContent
 heartbeat: 2026-12-17T14:07:09Z (loop) step=compress-v2 last: > Task :generator-common:compressLineContent
+heartbeat: 2026-12-17T14:22:12Z (loop) step=patch last: > Task :generator-common:producePatchAndVerify
