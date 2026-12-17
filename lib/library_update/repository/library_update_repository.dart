@@ -26,6 +26,7 @@ import 'package:otzaria/empty_library/services/library_space_estimate.dart'
     show
         estimatedDatabaseExtractedSize,
         exceedsFat32FileLimit,
+        fat32MaxFileBytes,
         isSameVolume,
         withSafetyMargin;
 import 'package:seforim_library_updater/seforim_library_updater.dart'
@@ -116,10 +117,15 @@ typedef FullDbExtractor = Future<void> Function(
   void Function(double progress)? onProgress,
 });
 
-/// כונן הספרייה אינו יכול להחזיק את המסד המחולץ בהורדה מלאה.
+/// כונן הספרייה אינו יכול להחזיק את המסד המעודכן, בהורדה מלאה או בהחלת דלתא.
 class LibraryUpdateFileSizeLimitException implements Exception {
   final String message;
   const LibraryUpdateFileSizeLimitException(this.message);
+
+  const LibraryUpdateFileSizeLimitException.fat32()
+    : message =
+          'כונן הספרייה מפורמט ב-FAT32. גודל קובץ הספרייה המעודכן חורג ממגבלת '
+          '4GiB לקובץ. יש להעביר את הספרייה לכונן NTFS או exFAT.';
 
   @override
   String toString() => message;
@@ -1396,10 +1402,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
     // חריגה כבר ב-frame הראשון מוכיחה שהמסד לא ייכנס בכונן.
     if (!extractInfo.supportsLargeFiles &&
         exceedsFat32FileLimit(firstFrameSize)) {
-      throw const LibraryUpdateFileSizeLimitException(
-        'כונן הספרייה מפורמט ב-FAT32. גודל קובץ הספרייה המעודכן חורג ממגבלת '
-        '4GiB לקובץ. יש להעביר את הספרייה לכונן NTFS או exFAT.',
-      );
+      throw const LibraryUpdateFileSizeLimitException.fat32();
     }
     final archiveInfo = await diskSpaceProvider(p.dirname(archivePath));
     String gb(int bytes) => (bytes / (1 << 30)).toStringAsFixed(1);
@@ -1682,6 +1685,9 @@ class LibraryUpdateRepository implements LibraryUpdateService {
             () => _markUnverified(markerPath, step.toVersion),
           );
         }
+        // בכונן FAT32 ה-updater עוצר בתוך ה-transaction החלה שהייתה מגדילה
+        // את המסד מעבר ל-4GiB-1, במקום כשל כתיבה באמצע ה-COMMIT או ה-checkpoint.
+        final volume = await diskSpaceProvider(p.dirname(dbPath));
         final booksTouched = await timings.measure(
           '$label PatchApplier isolate',
           () => _applyPatchInIsolate(
@@ -1689,6 +1695,9 @@ class LibraryUpdateRepository implements LibraryUpdateService {
             dbPath: dbPath,
             patchPath: patchPath,
             verification: verification,
+            maxDatabaseBytes: volume.supportsLargeFiles
+                ? null
+                : fat32MaxFileBytes,
             verifyTotalBytesHint: verifyTotalBytesHint,
             verifyTableBytesHint: verifyTableBytesHint,
             onStage: (stage) {
@@ -1718,6 +1727,9 @@ class LibraryUpdateRepository implements LibraryUpdateService {
         }
         if (error is sqlite3.SqliteException && error.resultCode == 8) {
           throw LibraryUpdateReadOnlyException(p.dirname(dbPath));
+        }
+        if (error is PatchApplyDatabaseSizeLimitException) {
+          throw const LibraryUpdateFileSizeLimitException.fat32();
         }
         final sqliteError = sqliteBusyCause(error);
         busyFailure = switch (error) {
@@ -1947,6 +1959,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
     void Function(String stage)? onStage,
     void Function(int done, int total)? onVerifyProgress,
     void Function(int rowsDone, int rowsTotal)? onApplyProgress,
+    int? maxDatabaseBytes,
   }) async {
     final port = ReceivePort();
     final sub = port.listen((msg) {
@@ -1971,6 +1984,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
         partialVerification: verification.partial,
         verifyTotalBytesHint: verifyTotalBytesHint,
         verifyTableBytesHint: verifyTableBytesHint,
+        maxDatabaseBytes: maxDatabaseBytes,
         sendPort: port.sendPort,
       );
     } finally {
@@ -1993,6 +2007,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
     required SendPort sendPort,
     int? verifyTotalBytesHint,
     Map<String, int>? verifyTableBytesHint,
+    int? maxDatabaseBytes,
   }) {
     return Isolate.run(
       () => applier.apply(
@@ -2016,6 +2031,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
         onVerifyProgress: (done, total) => sendPort.send((done, total)),
         onApplyProgress: (rowsDone, rowsTotal) =>
             sendPort.send((_applyProgressTag, rowsDone, rowsTotal)),
+        maxDatabaseBytes: maxDatabaseBytes,
       ),
     );
   }
