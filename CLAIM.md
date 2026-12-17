@@ -224,3 +224,7 @@ Full check on upstream/dev 882cb33b1 (unchanged since T1's 21:38Z run): every *_
 ## RUN T2 (17.12 00:47Z–00:58Z)
 QA queue: no READY -fix without -qa (ta13-22-fix NOT READY = coordinator decision); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request.
 upstream/dev 03ad28b55: ta6/ta7/ta10 have no unaudited test file (outside the open-PR skip list). Dev added 8 test files since 882cb33b1; 5 were already in ledgers, the other 3 audited by T2 and kept (ledgers ta1, ta3, ta8; 16/0). Every *_test.dart under test/ is now in a ledger or on the skip list.
+
+## RUN T2 (17.12 03:47Z–03:55Z)
+QA queue: no READY -fix without -qa (ta13-22-fix NOT READY = coordinator decision); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request.
+upstream/dev 03ad28b55 (unchanged since the 00:47Z run); notes/testaudit-openprs.txt unchanged. All 2908 *_test.dart under test/ are in a ledger or on the skip list. ta6/ta7/ta10 and every other area: nothing left.
