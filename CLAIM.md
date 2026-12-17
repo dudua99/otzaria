@@ -12,3 +12,4 @@ next: (QA commit e579e1876 pushed: 62s boundary assertion) suites running (flutt
 heartbeat: 2026-12-17T13:06:36Z
 heartbeat: 2026-12-17T13:10:37Z
 heartbeat: 2026-12-17T13:14:22Z
+done: prbody/7670-qa d8fb86c9e (READY; branch head e579e1876) 2026-12-17T13:33:22Z
