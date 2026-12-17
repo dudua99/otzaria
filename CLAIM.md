@@ -16,3 +16,8 @@ takeover: 2026-12-17T07:09:14Z from ab408bd13795775d8c1b06554e5b5abc01f4a5e7 (wo
 instructions: FIX.md + notes/7022e.md
 wip: wip/fix-7022e-b ef6d5ac38
 next: verify wip on current upstream/dev, related suites branch vs base, ui_lint, merge-tree vs open PRs, BODY/VERDICT
+
+2026-12-17T07:19:18Z heartbeat 00-C
+wip: wip/fix-7022e-c 0437f6516 (rebased onto upstream/dev 389c137e4, clean)
+done so far: new tests branch 6/6 pass; base 2 pass / 4 fail
+next: related suites test/app_report test/reports + callers' tests branch vs base, analyze/format/ui_lint, merge-tree, BODY/VERDICT; branch name fix/report-send-owned-operation-7022
