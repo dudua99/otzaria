@@ -1,3 +1,4 @@
+4394h feature (17.12 TOP PRIORITY — our open PR #7669: @Bshlomecha 13:19Z notes on the pairs table: ב"י/ב"ח = parallel pair like מג"א/ט"ז, ב"ח never curly; דרכי משה half a tier below ב"י, Mekorot; הגר"א either; same branch fast-forward; notes/4394h.md; result prbody/4394h-fix)
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
 # bug = regular bug fix (FIX.md flow) per notes/<N>.md
