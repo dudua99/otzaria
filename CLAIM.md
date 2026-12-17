@@ -7,3 +7,4 @@ next: setup flutter, fetch branch, run fail-on-base
 next: suites branch vs base (-j 1 test/book_common test/widgets/smart_text test/text_book test/printing), review regressions, analyze/format/ui_lint, merge-tree.
 2026-12-17T09:27:28Z progress: analyze/format/ui_lint clean, merge-tree clean (no new conflicts vs 51 open PRs). Finding: table contradicts Bshlomecha 7.12 (notes/4394-input.md, notes/4394d.md item 2): "מג"א מרובע, ט"ז רש"י" — branch has ט"ז square, מג"א Mekorot. Plan: QA commits (test + fix) swap MA/TZ and forced ש"ך/סמ"ע; BH/ST pair → open decision; re-shoot oc/yd/cm per SHOTS.md -> qa-shots/4394f-real2.
 next: wait suites (/tmp/suite_*.log), commit swap, shots env.
+2026-12-17T09:38:18Z progress: QA commits on local branch qa-swap (worktree /home/user/qa2): 2e4f5fff5 test + c7a1d5b04 fix (MA/ש"ך square, TZ/סמ"ע Mekorot); related tests +781 -0. Pushing to wip/qa-4394f. next: scan, suites, shots real2
