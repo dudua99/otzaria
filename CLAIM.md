@@ -21,3 +21,6 @@ heartbeat: 2026-12-17T03:08:00Z
 - NOTE: fork branch fix/declared-base-per-section-7315r head db988713 accidentally contains local build workarounds (build.gradle.kts/core/dao Android removal) in its 5th commit. Not force-pushed. CLEAN branch = fix/declared-base-per-section-7315r2 @fa5f5523 (4 cherry-picked commits + 1 test commit). Use 7315r2 only.
 - running: full :sefariasqlite:jvmTest on fa5f5523 (log /home/user/work/test_final.log) in parallel with the v1 build
 heartbeat: 2026-12-17T03:20:20Z (loop) step=v1-full last: === v1 full end rc=1 2026-12-17T03:19:39Z dur=13min
+heartbeat: 2026-12-17T03:26:20Z
+- v1 run 1 failed after 13 min (appendOtzariaLines: acronymizer.db not at generator/otzariasqlite/build/acronymizer/). Placed it in v1/v2 trees; pipeline restarted 2026-12-17T03:26:20Z. Re-run: cd /home/user/work && nohup setsid bash pipeline.sh > pipeline.log 2>&1 &
+- partial result pushed: prbody/lib7315r (VERDICT IN PROGRESS, INTERPLAY.md, scripts)
