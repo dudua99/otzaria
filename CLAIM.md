@@ -20,3 +20,4 @@ next: while building, add interplay tests (ForDB-declared book with prov-0 links
 heartbeat: 2026-12-17T03:08:00Z
 - NOTE: fork branch fix/declared-base-per-section-7315r head db988713 accidentally contains local build workarounds (build.gradle.kts/core/dao Android removal) in its 5th commit. Not force-pushed. CLEAN branch = fix/declared-base-per-section-7315r2 @fa5f5523 (4 cherry-picked commits + 1 test commit). Use 7315r2 only.
 - running: full :sefariasqlite:jvmTest on fa5f5523 (log /home/user/work/test_final.log) in parallel with the v1 build
+heartbeat: 2026-12-17T03:20:20Z (loop) step=v1-full last: === v1 full end rc=1 2026-12-17T03:19:39Z dur=13min
