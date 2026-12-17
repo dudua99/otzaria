@@ -1,0 +1,59 @@
+diff --git a/index.html b/index.html
+index 1a7a90d..35a3922 100644
+--- a/index.html
++++ b/index.html
+@@ -1668,15 +1668,14 @@
+     hide('grid'); hide('empty'); hide('error'); hide('home'); hide('view-title'); hide('detail-page');
+     show('loading');
+     try {
+-      const [catalogRes, installedRes, homeRes] = await Promise.all([
+-        apiFetch(withAppVersion(API)),
++      const [catalog, installedRes, homeRes] = await Promise.all([
++        fetchCatalog(),
+         Otzaria.call('plugin.listInstalled', {}),
+         // דף הבית האצור — כשל בו אינו מפיל את החנות (נופלים ל"כל התוספים")
+         apiFetch(withAppVersion(BASE + '/api/plugins/store-home')).catch(() => null),
+       ]);
+       if (seq !== reloadSeq) return;
+-      if (catalogRes.status !== 200) throw new Error(`HTTP ${catalogRes.status}`);
+-      const rawCatalog = JSON.parse(catalogRes.body);
++      const rawCatalog = catalog;
+       // לכל תוסף בוחרים את הגרסה הגבוהה ביותר התואמת לגרסת אוצריא של המשתמש
+       // (לא בהכרח האחרונה). תוסף שאין לו אף גרסה תואמת — מוסר מהרשימה. כך
+       // המשתמש רואה ומתעדכן לגרסה התומכת גם אם הגרסה האחרונה אינה תואמת אצלו.
+@@ -1795,6 +1794,23 @@
+     });
+   } catch {}
+ 
++  // הקטלוג מהשרת. תשובה קטועה (JSON או UTF-8 חלקי) או 5xx הן לרוב תקלה רגעית
++  // בשרת או בדרך אליו (#7716) — מנסים פעם נוספת לפני שמציגים שגיאה.
++  async function fetchCatalog() {
++    for (let attempt = 0; ; attempt++) {
++      try {
++        const res = await apiFetch(withAppVersion(API));
++        if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
++        return JSON.parse(res.body);
++      } catch (e) {
++        const msg = String((e && e.message) || '');
++        const transient = e instanceof SyntaxError || /^HTTP 5\d\d$|FormatException/.test(msg);
++        if (attempt >= 1 || !transient) throw e;
++        await new Promise(resolve => setTimeout(resolve, 1500));
++      }
++    }
++  }
++
+   // ── טעינה ראשונית ────────────────────────────────────────────────
+   async function loadPlugins() {
+     if (!Otzaria._booted) {
+@@ -2641,7 +2657,10 @@
+     } else {
+       box.classList.remove('offline');
+       icon.innerHTML = ERROR_ICON;
+-      body.innerHTML = `<p class="state-title">${esc(t('שגיאה בטעינת התוספים: {msg}', { msg: (e && e.message) || '' }))}</p>`;
++      body.innerHTML =
++        `<p class="state-title">${esc(t('שגיאה בטעינת התוספים: {msg}', { msg: (e && e.message) || '' }))}</p>` +
++        `<button class="btn btn-md btn-filled error-retry" type="button">${esc(t('נסו שוב'))}</button>`;
++      body.querySelector('.error-retry').addEventListener('click', () => reload());
+     }
+     show('error');
+   }
