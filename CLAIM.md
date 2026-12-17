@@ -226,3 +226,6 @@ Run summary T1 17.12 15:21–15:30Z: QA queue empty (only NOT READY coordinator 
 Run summary T1 17.12 18:21–18:30Z: QA queue empty (only NOT READY coordinator decisions: ta13-22-fix, ta13-2/ta6-4/ta6-5 -qa). upstream/dev unchanged (e0293da15): 2914 test files vs all ledgers + open-PR list → 0 unaudited. Nothing left to audit.
 
 Run summary T1 17.12 21:21–21:35Z: QA queue empty (only NOT READY coordinator decisions: ta13-22-fix, ta13-2/ta6-4/ta6-5 -qa). upstream/dev moved to 48208cfd8 (13 test files changed since e0293da15, all already in ledgers; no new test file): 2914 test files vs all ledgers + open-PR list → 0 unaudited. Nothing left to audit.
+
+## T3 17.12 22:55Z — new file on upstream/dev 796a8aa69 (T1's area; T1 last pushed 21:24Z)
+test/plugins/view/plugin_runtime_permission_prompt_test.dart | kept | T3 17.12 (all 6 bodies read; exact bool results + dialog text. Distinct paths of askPluginRuntimePermission: null context, safer-mode block, context unmounted before "אשר", אשר/לא עכשיו, barrier dismiss (null). Mutation `approved == true` → `!= false` → only the dismiss test fails (so it is not a dup of "לא עכשיו"). plugin_tab_page_entrypoint_test 'אישור אחרי הסתרת טאב' covers the hidden-tab isCurrent gate in plugin_tab_page.dart, a different path. 6/6 on dev.)
