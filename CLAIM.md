@@ -13,3 +13,5 @@ next: counts, analyze, ui_lint, real shots, prbody
 next: AFTER phase, push qa-shots/7663-real, prbody/7663b-fix
 heartbeat: 2026-12-17T20:21:37Z (loop)
 heartbeat: 2026-12-17T20:36:40Z (loop)
+2026-12-17T20:38:36Z progress: branch fix/marker-toggle-remember-7663 @ c44385898 pushed (3 commits). Found+fixed: awaited file read in LoadContent broke fake-async widget tests -> read now parallel + ApplySavedAnchorMarkers. shots pushed qa-shots/7663-real 9d0cd6840 (BEFORE e9d50c3de / AFTER = first 2 commits; 3rd commit only changes timing). Related suites running: /tmp/runrel.sh <dir> <log> on branch and ../base.
+next: counts, merge-tree recheck, prbody/7663b-fix
