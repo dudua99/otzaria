@@ -1,0 +1,183 @@
+From 7b6e2eb57ce0b3272581cbd7277d6aefc6a8e7a1 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 17 Dec 2026 12:46:45 +0000
+Subject: [PATCH] =?UTF-8?q?2.15.0=20=E2=80=94=20=D7=94=D7=91=D7=94=D7=A8?=
+ =?UTF-8?q?=D7=AA=20"=D7=9C=D7=AA=D7=A9=D7=95=D7=9E=D7=AA=20=D7=9C=D7=99?=
+ =?UTF-8?q?=D7=91=D7=9B=D7=9D!"=20=D7=91=D7=A8=D7=90=D7=A9=20=D7=94=D7=97?=
+ =?UTF-8?q?=D7=A0=D7=95=D7=AA?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+הודעה קבועה בראש החנות (מעל הרשימה ובדף התוסף, ליד כפתורי ההתקנה):
+התוספים מפותחים על ידי מפתחים עצמאיים ואינם חלק רשמי מתוכנת אוצריא,
+בנוסח שאושר ב-issue. אותו נוסח מוצג גם בחלון אישור ההתקנה באוצריא.
+בעיצוב ההודעה הקיים של החנות (detail-notice, גווני אזהרה), עם תרגום
+לאנגלית ב-i18n/en.js ובדיקה ב-tests/disclaimer.test.cjs.
+
+Refs Otzaria/otzaria#7673
+---
+ i18n/en.js                | 10 ++++++++
+ index.html                | 18 ++++++++++++++
+ manifest.json             |  2 +-
+ package.json              |  2 +-
+ tests/README.md           |  2 ++
+ tests/disclaimer.test.cjs | 50 +++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 82 insertions(+), 2 deletions(-)
+ create mode 100644 tests/disclaimer.test.cjs
+
+diff --git a/i18n/en.js b/i18n/en.js
+index 6c817f6..11bed60 100644
+--- a/i18n/en.js
++++ b/i18n/en.js
+@@ -5,6 +5,16 @@
+ window.TRANSLATIONS = window.TRANSLATIONS || {};
+ window.TRANSLATIONS.en = {
+   'לא ניתן להתחיל את הפעולה כרגע. נסו שוב': 'Cannot start the operation right now. Please try again.',
++  // ── הבהרה בראש החנות (Otzaria/otzaria#7673) ──
++  'לתשומת ליבכם!': 'Please note!',
++  'התוספים מפותחים על ידי מפתחים עצמאיים ואינם חלק רשמי מתוכנת אוצריא.':
++    'Plugins are developed by independent developers and are not an official part of Otzaria.',
++  'התקנה מרובה של תוספים עלולה להכביד על התוכנה, ליצור התנגשויות בין תוספים ולפגוע בחוויית השימוש.':
++    'Installing many plugins may slow the app down, cause conflicts between plugins and harm the user experience.',
++  'מומלץ להתקין רק תוספים הנחוצים לכם ולהסיר תוספים שאינם בשימוש.':
++    'Install only the plugins you need, and remove plugins you no longer use.',
++  'בכל תקלה הנובעת מתוסף, יש לפנות למפתח התוסף. התקנת התוספים והשימוש בהם הם באחריות המשתמש.':
++    "For any problem caused by a plugin, contact the plugin's developer. Installing and using plugins is at the user's own responsibility.",
+   // ── סרגל הכותרת והפילטרים ──
+   'חנות תוספים': 'Plugin Store',
+   'רענן רשימה': 'Refresh list',
+diff --git a/index.html b/index.html
+index 1a7a90d..78631a0 100644
+--- a/index.html
++++ b/index.html
+@@ -827,6 +827,13 @@
+     }
+     .detail-notice svg { width: 20px; height: 20px; margin-top: 1px; }
+ 
++    /* הבהרה קבועה בראש החנות: התוספים אינם חלק רשמי מאוצריא (Otzaria/otzaria#7673).
++       אותו נוסח מוצג גם בחלון אישור ההתקנה שבאוצריא. */
++    .store-disclaimer { margin: 16px 20px 0; }
++    .store-disclaimer p { margin: 0; }
++    .store-disclaimer p + p { margin-top: 4px; }
++    .store-disclaimer strong { display: block; margin-bottom: 2px; }
++
+     /* גוף העמוד — אזורים עם כותרת וקישוט, ברווח אחד קבוע ביניהם */
+     .detail-sections { display: flex; flex-direction: column; gap: 40px; margin-top: 40px; }
+     .detail-section { min-width: 0; }
+@@ -1070,6 +1077,17 @@
+ 
+ <main class="app-content" id="app-content">
+ 
++<div id="store-disclaimer" class="detail-notice store-disclaimer" role="note">
++  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
++  <div>
++    <strong data-t="לתשומת ליבכם!">לתשומת ליבכם!</strong>
++    <p data-t="התוספים מפותחים על ידי מפתחים עצמאיים ואינם חלק רשמי מתוכנת אוצריא.">התוספים מפותחים על ידי מפתחים עצמאיים ואינם חלק רשמי מתוכנת אוצריא.</p>
++    <p data-t="התקנה מרובה של תוספים עלולה להכביד על התוכנה, ליצור התנגשויות בין תוספים ולפגוע בחוויית השימוש.">התקנה מרובה של תוספים עלולה להכביד על התוכנה, ליצור התנגשויות בין תוספים ולפגוע בחוויית השימוש.</p>
++    <p data-t="מומלץ להתקין רק תוספים הנחוצים לכם ולהסיר תוספים שאינם בשימוש.">מומלץ להתקין רק תוספים הנחוצים לכם ולהסיר תוספים שאינם בשימוש.</p>
++    <p data-t="בכל תקלה הנובעת מתוסף, יש לפנות למפתח התוסף. התקנת התוספים והשימוש בהם הם באחריות המשתמש.">בכל תקלה הנובעת מתוסף, יש לפנות למפתח התוסף. התקנת התוספים והשימוש בהם הם באחריות המשתמש.</p>
++  </div>
++</div>
++
+ <div id="filters">
+   <div class="search-field">
+     <svg class="field-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+diff --git a/manifest.json b/manifest.json
+index f95d027..683cb75 100644
+--- a/manifest.json
++++ b/manifest.json
+@@ -2,7 +2,7 @@
+   "schemaVersion": 1,
+   "id": "otzaria.plugins_directory",
+   "name": "חנות תוספים",
+-  "version": "2.14.1",
++  "version": "2.15.0",
+   "description": "מציג את חנות התוספים הרשמי של אוצריא (otzaria.org/plugins) ישירות בתוך האפליקציה.",
+   "author": "אוצריא",
+   "homepage": "https://otzaria.org/plugins",
+diff --git a/package.json b/package.json
+index 274ea7d..0cd46fa 100644
+--- a/package.json
++++ b/package.json
+@@ -2,7 +2,7 @@
+   "name": "otzaria-plugins-store-tests",
+   "private": true,
+   "scripts": {
+-    "test": "node --test --test-concurrency=1 tests/foreground-restore.test.cjs"
++    "test": "node --test --test-concurrency=1 tests/foreground-restore.test.cjs tests/disclaimer.test.cjs"
+   },
+   "devDependencies": {
+     "playwright": "1.62.1"
+diff --git a/tests/README.md b/tests/README.md
+index 4ab0dbc..78e5bd5 100644
+--- a/tests/README.md
++++ b/tests/README.md
+@@ -27,6 +27,8 @@ npm test
+ - מצב שאין בו דיווח סיום אמין: טוקן חסר, דיווח חסר, timeout או תשובת RPC
+   שאבדה. במקרה כזה המסמך הנוכחי ממשיך להיות פטור מפינוי אוטומטי עד
+   לסגירתו או לטעינתו מחדש, גם אם המשתמש ממשיך לנווט בחנות.
++- הבהרת "לתשומת ליבכם!" (`tests/disclaimer.test.cjs`): מוצגת מילה במילה מעל
++  הרשימה ובדף התוסף, ומתורגמת בהחלפת שפה חיה (Otzaria/otzaria#7673).
+ 
+ `plugin.requestInstall` מאשר שיגור של בקשת התקנה. הדיווח בשרת הוא שמאשר
+ את סיומה. ההגנה לכן מקיפה את הפעולה כולה ואת האצווה, וממתינה לאישור
+diff --git a/tests/disclaimer.test.cjs b/tests/disclaimer.test.cjs
+new file mode 100644
+index 0000000..93146d7
+--- /dev/null
++++ b/tests/disclaimer.test.cjs
+@@ -0,0 +1,50 @@
++'use strict';
++
++// הבהרה בראש החנות: התוספים אינם חלק רשמי מאוצריא (Otzaria/otzaria#7673).
++const assert = require('node:assert/strict');
++const { before, after, test } = require('node:test');
++const { startBrowser, openStore } = require('./fixture.cjs');
++
++let runtime;
++before(async () => { runtime = await startBrowser(); });
++after(async () => { if (runtime) await runtime.close(); });
++
++const HEBREW = [
++  'לתשומת ליבכם!',
++  'התוספים מפותחים על ידי מפתחים עצמאיים ואינם חלק רשמי מתוכנת אוצריא.',
++  'התקנה מרובה של תוספים עלולה להכביד על התוכנה, ליצור התנגשויות בין תוספים ולפגוע בחוויית השימוש.',
++  'מומלץ להתקין רק תוספים הנחוצים לכם ולהסיר תוספים שאינם בשימוש.',
++  'בכל תקלה הנובעת מתוסף, יש לפנות למפתח התוסף. התקנת התוספים והשימוש בהם הם באחריות המשתמש.',
++];
++
++const disclaimerLines = page => page.locator('#store-disclaimer strong, #store-disclaimer p').allTextContents();
++
++test('the disclaimer is shown verbatim above the list and on a plugin page', { timeout: 20000 }, async () => {
++  const store = await openStore(runtime);
++  try {
++    await store.ready();
++    const disclaimer = store.page.locator('#store-disclaimer');
++    assert.ok(await disclaimer.isVisible());
++    assert.equal(await disclaimer.getAttribute('role'), 'note');
++    assert.deepEqual(await disclaimerLines(store.page), HEBREW);
++
++    await store.page.locator('.cat-chip[data-key="all"]').click();
++    await store.page.locator('#grid .card-link').first().click();
++    await store.page.locator('#detail-page:not(.hidden) .detail-install-btn').waitFor();
++    assert.ok(await disclaimer.isVisible());
++  } finally { await store.close(); }
++});
++
++test('the disclaimer follows a live language change', { timeout: 20000 }, async () => {
++  const store = await openStore(runtime);
++  try {
++    await store.ready();
++    await store.page.evaluate(() => window.dispatchEvent(new CustomEvent('settings.changed', {
++      detail: { key: 'key-settings-language', newValue: 'en' },
++    })));
++    const lines = await disclaimerLines(store.page);
++    assert.equal(lines[0], 'Please note!');
++    assert.equal(lines.length, 5);
++    for (const line of lines) assert.doesNotMatch(line, /[\u0590-\u05FF]/);
++  } finally { await store.close(); }
++});
+-- 
+2.43.0
+
