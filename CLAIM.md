@@ -248,3 +248,7 @@ CORRECTION T1: the clock times written in T1's 16.12 lines above (21:45Z–22:00
 ## RUN T2 17.12 09:47Z–09:48Z
 QA queue: every prbody/ta*-fix READY already has -qa (ta13-22-fix is NOT READY = open-PR file, coordinator decision); no NOT READY -qa with a fix request.
 Audit: upstream/dev e0293da15 — ta6, ta7, ta10 and all other areas (ta1–ta14): 0 test files outside the ledgers and the open-PR skip list. Remaining unlisted files in ta6/ta7/ta10 (7/12/13) are all on notes/testaudit-openprs.txt. Nothing left to audit.
+
+## RUN T2 17.12 18:47Z–18:55Z
+QA queue: no READY -fix without -qa (ta13-22-fix NOT READY = coordinator decision); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request.
+upstream/dev e9d50c3de (moved since e0293da15, no new test files). All 2914 *_test.dart under test/ are in a ledger or on the skip list. The 15 unlisted files (ta6/ta7/ta10: 15) are still blocked by open PRs (#3442 #6554 #6368 #6385 #7085 #6969 #6840 #6890 all open; checked via search API). Nothing left to audit.
