@@ -3,3 +3,9 @@ claim fix-7664b
 instructions: FIX.md + notes/7664b.md
 wip: wip/fix-7664b (none yet)
 next: read notes + PR #7709 branch
+2026-12-17T22:51:19Z progress
+wip: wip/fix-7664b cdb75dca7 (on fix/settings-tile-narrow-stack-7664 ef39ee830, fast-forward)
+done so far:
+- option (a): switch stays beside text; below 276 the row drops the leading icon, title 2 lines; stacking + disabled-grey of round 1 removed; segmented part of round 1 kept
+- tests a647811e9: on ef39ee830 7 pass 4 fail; on cdb75dca7 11/11
+next: suites (round-1 file list) branch vs ef39ee830, ui_lint, real shots 220/252/300/350 (BEFORE=ef39ee830 AFTER=cdb75dca7, also dev), prbody/7664b-fix
