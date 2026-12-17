@@ -11,3 +11,4 @@ next: compare counts, analyze, ui_lint, merge-tree vs open PRs, real shots (SHOT
 next: counts, analyze, ui_lint, real shots, prbody
 2026-12-17T20:13:54Z progress: real shots running: /home/user/shots/run.sh before|after in worktree /home/user/shotwt (BEFORE=upstream/dev e9d50c3de; AFTER = cherry-pick fix commits). Library v41 (sha verified). Test file in prbody later. Related suites still running (/tmp/runrel.sh).
 next: AFTER phase, push qa-shots/7663-real, prbody/7663b-fix
+heartbeat: 2026-12-17T20:21:37Z (loop)
