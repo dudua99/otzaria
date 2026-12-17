@@ -5,3 +5,4 @@ wip: wip/qa-7673b (none yet)
 done so far: -
 next: read diff, fail-on-dev check
 heartbeat 2026-12-17T14:06:21Z: diff read (services/bloc/db/ui). running suites detached: /tmp/suite2.sh (branch then base, 378 files: test/plugins + importers of touched lib files). next: counts, fail-on-dev, analyze/format/ui_lint, merge-tree, prbody/7673b-qa.
+heartbeat: 2026-12-17T14:21:24Z (loop)
