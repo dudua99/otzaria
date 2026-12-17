@@ -2,3 +2,5 @@
 instructions: FIX.md + notes/7715.md
 wip: wip/fix-7715 (none yet)
 next: setup flutter, read code, failing test
+2026-12-17T23:05:16Z heartbeat: wip/fix-7715 a530f935c = failing tests (6 fail on dev 796a8aa69: test/navigation/tab_context_menu_test.dart group #7715, test/core/windowing/multiview/in_process_tab_drop_test.dart group #7715). branch fix/close-emptied-window-7715
+next: fix — InProcessTabDrops.removeMovedTabs(source,bloc,tabs) closes emptied view window (requestClose after removal); single tab draggable in view window strip (buildTabsReadingTabStrip); CrossWindowTabDrag: single tab of view window never opens new window
