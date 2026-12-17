@@ -9,3 +9,4 @@ wip: feat/text-drag-out-all-views-7659 26d3cf26e (test 77ffa9474 + fix; wip/fix-
 done so far: tests fail on dev (2 assertion fails + quill test compile fail: new @visibleForTesting getter), pass on branch (3/3); analyze+format clean
 next: related suites branch vs base (/home/user/base worktree), ui_lint, merge-tree vs open PRs, BODY/VERDICT
 env: flutter 3.50.1, rustup toolchain 1.99.0, apt libgtk-3-dev (native assets of super_native_extensions)
+heartbeat: 2026-12-17T13:37:37Z (loop; suites running: bash /tmp/runsuites.sh = flutter test -j 1 on related files branch then base)
