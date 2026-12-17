@@ -16,7 +16,7 @@ Check:
 2. Root fix, not a wrapper; the claimed root-cause commit is right (git log -S/-p). Could it be done with fewer lines?
 3. No regressions: read the diff line by line; think of every caller, setting, view, platform.
 4. Related tests (listed in the extra notes + anything importing the touched files): `flutter test -j 1` on branch and on base — exact pass/fail/skip counts for both.
-5. `dart analyze` + `dart format --set-exit-if-changed` on touched files clean; if tool/ui_lint exists run it — baseline must not grow.
+5. `dart analyze` + `dart format --set-exit-if-changed` on touched files clean; if tool/ui_lint exists run it — baseline must not grow. If tool/ui_lint/baseline.json changed at all (even shrank), update the counts in docs/design-system/CI_ENFORCEMENT.md (the rule's §3.3 baseline cell and the `- baseline:` line of the ui-lint-status block) and run `flutter test test/design_system/ci_enforcement_catalog_test.dart` (PR #7638 failed CI on this).
    ‼ FORMAT (14.12, PR #7363): `dart format` covers the WHOLE file you touched. If it reformats lines you did not change (dev has unformatted code), KEEP it as a separate commit ("פורמט: dart format על <file>") — NEVER revert it. CI 'Reporting QA' (and other gates) run `dart format` on every changed Dart file and fail on any diff; reverting the formatter's changes is exactly what failed #7363. Before the result, the whole touched file must pass `dart format --output=none --set-exit-if-changed` at the branch head.
 6. `git merge-tree` vs current upstream/dev clean; for every open PR (`git fetch upstream pull/<n>/head:pr-<n>`) no NEW conflict compared with upstream/dev.
 7. If upstream/dev moved and the branch conflicts, merge upstream/dev with a merge commit (Hebrew message).
