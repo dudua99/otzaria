@@ -239,3 +239,8 @@ upstream/dev e0293da15 (unchanged since the 09:47Z run); notes/testaudit-openprs
 
 ## RUN T2 17.12 21:47Z — the 4 "freed (still skipped)" user_content_import files
 Their only skip-list PR #7286 is CLOSED (search API) and none of the 71 open PRs touches them (heads fetched, diffs read). Changing the earlier "stay skipped" decision: T2 audits them now (batch ta10-20 if non-KEEP), with a note in VERDICT for the coordinator.
+test/user_content_import/user_import_library_test.dart | batch ta10-20 (T2 17.12 full read, 30 tests: REMOVE-DUP x1 :215 'removeAll מרוקן' ⊂ :238 lock variant; mutations DELETE user_import_file / clearAllUserContent caught)
+test/user_content_import/user_content_importer_test.dart | batch ta10-20 (T2 17.12 full read, 48 tests: REMOVE-DUP x1 :246 textual ref via resolveRef ⊂ :65 same ref+resolver; mutations targetLineIndex=0 / targetRef=null caught). Dead code: UserContentImporter.importFiles (no lib caller; tests only).
+test/user_content_import/user_links_loader_test.dart | kept | T2 17.12 full read (24): one-way linker, range windows both ways, attached-db side, SOURCE shown as commentary, #7088 deleted user book, separate read connection, #4852 group (protected), read lifecycle x2 entries, dedupeUserLinks.
+test/user_content_import/user_import_library_lifecycle_test.dart | kept | T2 17.12 (4): close waits for active import, queued op cancelled, close from restore queue, new op during close cancelled.
+batch ta10-20: branch test/audit-user-content-import-ta10-20 b869d4fac, prbody/ta10-20-fix READY (skip-list note). test/user_content_import 271→269/0, coverage 0 lost.
