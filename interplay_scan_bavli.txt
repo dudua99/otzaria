@@ -1,0 +1,2 @@
+files scanned 341
+1 ./json/Talmud/Bavli/Guides/Introductions to the Babylonian Talmud/merged.json ['קלט כתובים במקומות אחדים במקרא<״sup>1</sup><i class=״footnot']
