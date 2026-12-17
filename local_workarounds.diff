@@ -1,0 +1,12 @@
+diff --git a/core/build.gradle.kts b/core/build.gradle.kts
+index cba5a466..15abbbc6 100644
+--- a/core/build.gradle.kts
++++ b/core/build.gradle.kts
+@@ -17,7 +17,6 @@ kotlin {
+             implementation(libs.kotlinx.serialization.json)
+             implementation(libs.kotlinx.serialization.protobuf)
+             // Compose runtime for @Stable annotation (used by consuming Compose apps)
+-            compileOnly(files("/home/user/work/stub/compose-stable-stub.jar"))
+         }
+ 
+         commonTest.dependencies {
