@@ -73,3 +73,4 @@ heartbeat: 2026-12-17T13:22:00Z (loop) step=v2-full last: > Task :otzariasqlite:
 heartbeat: 2026-12-17T13:36:07Z
 - v2 full done rc=0 in 178 min (10:37-13:35Z). Narrowing log: ambiguous lines=4079 resolved=3436 links set to 0=3632 (identical to the v43 run).
 running: pipeline step cmp (cmpdb.py, log /home/user/work/cmp.log), then compress v1/v2, producePatchAndVerify. Re-run: same pipeline.sh (done.* markers skip finished steps).
+heartbeat: 2026-12-17T13:37:03Z (loop) step=cmp last: ##### STEP cmp 2026-12-17T13:35:48Z
