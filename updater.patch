@@ -1,0 +1,273 @@
+From 41a9d64889c5eadc67fd7b44564d56b6d9779772 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 17 Dec 2026 08:10:03 +0000
+Subject: [PATCH] PatchApplier: optional maxDatabaseBytes stops an apply that
+ would outgrow the volume's file size limit
+
+An apply on a FAT32 volume that grows seforim.db past 4 GiB - 1 used to fail
+in the middle of writing: in WAL mode the COMMIT succeeded and the checkpoint
+then failed, leaving the new data only in -wal; in DELETE mode it left a hot
+journal that is rolled back on the next open (Otzaria/otzaria#7057).
+
+maxDatabaseBytes sets PRAGMA max_page_count on the apply connection before
+BEGIN. SQLite then refuses the page that would cross the cap with SQLITE_FULL
+inside the transaction, the transaction rolls back, and the database file,
+journal and WAL stay as they were. That failure is thrown as
+PatchApplyDatabaseSizeLimitException. A SQLITE_FULL while the volume has no
+free space stays the original SqliteException.
+---
+ CHANGELOG.md                        |  9 ++++
+ lib/seforim_library_updater.dart    |  1 +
+ lib/src/services/patch_applier.dart | 59 +++++++++++++++++++++++-
+ test/patch_applier_test.dart        | 70 +++++++++++++++++++++++++++++
+ 4 files changed, 138 insertions(+), 1 deletion(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2486e4f..c3b5328 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,15 @@
+ 
+ ## Unreleased
+ 
++- `PatchApplier.apply(maxDatabaseBytes: ...)` caps the size of the database
++  file, e.g. at 4 GiB − 1 on a FAT32 volume. The cap is set with
++  `PRAGMA max_page_count` on the apply connection before `BEGIN`, so an apply
++  that would grow the file past it stops before writing beyond the cap, rolls
++  back, and leaves the database, its journal and its WAL as they were. The
++  failure is thrown as `PatchApplyDatabaseSizeLimitException` (a
++  `PatchApplyException`). A full download does not help in that case. Without
++  the argument nothing changes.
++
+ - `PatchApplier(deferWalCheckpoint: true)` lets an app keep reading
+   during a WAL update without the apply connection flushing the main DB at
+   commit or close. The caller can close its readers and checkpoint later.
+diff --git a/lib/seforim_library_updater.dart b/lib/seforim_library_updater.dart
+index 357b658..21cf4be 100644
+--- a/lib/seforim_library_updater.dart
++++ b/lib/seforim_library_updater.dart
+@@ -82,6 +82,7 @@ export 'src/services/patch_applier.dart'
+         PatchApplier,
+         PatchApplyResult,
+         PatchApplyException,
++        PatchApplyDatabaseSizeLimitException,
+         PatchHashMismatchStage,
+         hashTableOrderForSchemaVersion,
+         hashRowOrderForSchemaVersion,
+diff --git a/lib/src/services/patch_applier.dart b/lib/src/services/patch_applier.dart
+index 8878d53..35d6888 100644
+--- a/lib/src/services/patch_applier.dart
++++ b/lib/src/services/patch_applier.dart
+@@ -5,6 +5,7 @@ import 'package:seforim_library_updater/src/sqlite/sqlite3_api.dart' as sqlite3;
+ import '../messages/library_updater_messages.dart';
+ import '../models/delta_manifest.dart';
+ import '../models/patch_table_spec.dart';
++import 'disk_space_probe.dart';
+ import 'logical_content_hasher.dart';
+ 
+ /// הטבלאות ששינוי בהן ממופה למזהי ספרים ב-[PatchApplyResult.booksTouched].
+@@ -46,6 +47,10 @@ const String kPatchStat1SnapshotTable = 'stat1_snapshot';
+ 
+ /// `SQLITE_CONSTRAINT` — קוד התוצאה הבסיסי של כל הפרת אילוץ.
+ const int _sqliteConstraint = 19;
++const int _sqliteFull = 13;
++
++/// מקום פנוי שמעיד ש-SQLITE_FULL הגיע מ-`maxDatabaseBytes` ולא מדיסק מלא.
++const int _minFreeBytesForLimit = 1 << 20;
+ 
+ /// SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE; אין לו קבוע בחבילת sqlite3.
+ const int _sqliteDbConfigNoCheckpointOnClose = 1006;
+@@ -195,6 +200,20 @@ class PatchApplyException implements Exception {
+   String toString() => message;
+ }
+ 
++/// ה-DB היה גדל מעבר ל-`maxDatabaseBytes` של [PatchApplier.apply]. SQLite עצר
++/// את הכתיבה בתוך ה-transaction, ה-transaction בוטל וה-DB לא שונה. הורדה מלאה
++/// לא תעזור: גם היא חורגת מאותה מגבלה.
++class PatchApplyDatabaseSizeLimitException extends PatchApplyException {
++  /// המגבלה שהועברה ל-[PatchApplier.apply].
++  final int maxDatabaseBytes;
++
++  const PatchApplyDatabaseSizeLimitException(
++    super.message, {
++    required this.maxDatabaseBytes,
++    super.cause,
++  });
++}
++
+ /// בוחר את סדר ה-hash לפי גרסת הסכמה, מתוך [kHashTableOrderBySchemaVersion].
+ /// סכמה שאין לה סדר → זריקה (fail loudly).
+ List<String> hashTableOrderForSchemaVersion(int schemaVersion) {
+@@ -291,6 +310,11 @@ class PatchApplier {
+   /// הקוראים עליו להריץ `PRAGMA wal_checkpoint(TRUNCATE)` בחיבור כתיבה
+   /// ולוודא שעמודת `busy` היא 0 לפני העתקת קובץ ה-DB לבדו.
+   /// ברירת המחדל משאירה את מדיניות ה-checkpoint הרגילה של SQLite.
++  ///
++  /// [maxDatabaseBytes] — גודל קובץ ה-DB המרבי, למשל 4GiB−1 בכונן FAT32.
++  /// נאכף ב-`PRAGMA max_page_count` לפני ה-transaction, כך שהחלה שהייתה
++  /// מגדילה את ה-DB מעבר לו נעצרת לפני הכתיבה לקובץ, מתגלגלת אחורה
++  /// ונזרקת כ-[PatchApplyDatabaseSizeLimitException]. null — בלי מגבלה.
+   PatchApplyResult apply({
+     required String dbPath,
+     required String patchPath,
+@@ -304,7 +328,9 @@ class PatchApplier {
+     int? verifyTotalBytesHint,
+     Map<String, int>? verifyTableBytesHint,
+     bool enablePartialTableVerification = false,
++    int? maxDatabaseBytes,
+   }) {
++    assert(maxDatabaseBytes == null || maxDatabaseBytes > 0);
+     // ── preflight: שני סדרי ה-hash נפתרים לפני כל פתיחה/כתיבה — גרסת סכמה
+     // לא מוכרת (from או to) זורקת כאן, גם כש-verifyFromHash כבוי.
+     final fromOrder =
+@@ -326,6 +352,7 @@ class PatchApplier {
+     final db = sqlite3.sqlite3.open(dbPath, uri: true);
+     var attached = false;
+     var inTransaction = false;
++    int? maxPages;
+     try {
+       db.execute('PRAGMA busy_timeout = 5000');
+       // אכיפת FK פעילה (כמו צד הייצור). מחוץ ל-transaction — לא ניתן לשינוי
+@@ -387,6 +414,13 @@ class PatchApplier {
+ 
+       final progress = _ApplyProgress(_planPatchChunks(db), onApplyProgress);
+ 
++      // מגבלה לחיבור הזה בלבד; SQLite מחזיר SQLITE_FULL כשדף חדש היה חורג.
++      if (maxDatabaseBytes != null) {
++        final pageSize = db.select('PRAGMA main.page_size').single.values[0];
++        maxPages = maxDatabaseBytes ~/ (pageSize as int);
++        db.execute('PRAGMA main.max_page_count = $maxPages');
++      }
++
+       // ── transaction ──
+       db.execute('BEGIN');
+       inTransaction = true;
+@@ -497,7 +531,19 @@ class PatchApplier {
+         deferredTables: deferredTables,
+         verifyTableBytes: verifyTableBytes,
+       );
+-    } catch (_) {
++    } catch (error, stackTrace) {
++      // SQLite מחזיר אותו SQLITE_FULL גם כשהדיסק מלא, ומספר הדפים כבר חזר
++      // לערכו שלפני הפקודה שנכשלה. דיסק מלא אמיתי משאיר בשלב הזה (לפני
++      // ה-ROLLBACK, כשה-journal או ה-WAL עוד תופסים מקום) פחות מדף פנוי,
++      // ולכן מקום פנוי ידוע של 1MiB ומעלה מעיד שהמגבלה היא שעצרה. מקום לא
++      // ידוע משאיר את השגיאה המקורית.
++      final full = error is sqlite3.SqliteException &&
++              error.resultCode == _sqliteFull &&
++              maxPages != null &&
++              inTransaction &&
++              (DiskSpaceProbe.freeBytesFor(dbPath) ?? 0) >= _minFreeBytesForLimit
++          ? error
++          : null;
+       if (inTransaction) {
+         try {
+           db.execute('ROLLBACK');
+@@ -508,12 +554,23 @@ class PatchApplier {
+           db.execute('DETACH DATABASE patch');
+         } catch (_) {}
+       }
++      if (full != null) {
++        Error.throwWithStackTrace(
++          PatchApplyDatabaseSizeLimitException(
++            full.message,
++            maxDatabaseBytes: maxDatabaseBytes!,
++            cause: error,
++          ),
++          stackTrace,
++        );
++      }
+       rethrow;
+     } finally {
+       db.close();
+     }
+   }
+ 
++
+   /// מאמת את [tables] ב-DB שב-[dbPath] (חיבור קריאה-בלבד) מול [expected],
+   /// ומחזיר את שמות הטבלאות שלא תאמו (ריק = הכול תואם).
+   List<String> verifyTableHashes({
+diff --git a/test/patch_applier_test.dart b/test/patch_applier_test.dart
+index 764e8d0..4a5bf7b 100644
+--- a/test/patch_applier_test.dart
++++ b/test/patch_applier_test.dart
+@@ -673,6 +673,76 @@ void main() {
+     });
+   });
+ 
++  group('maxDatabaseBytes (כונן FAT32)', () {
++    // 300 שורות של 4000 תווים: ה-DB גדל בכ-1.2MB, הרבה מעבר למגבלה.
++    final bigRows = [
++      for (var i = 2; i < 302; i++) [i, 'x' * 4000],
++    ];
++
++    for (final journalMode in ['WAL', 'DELETE']) {
++      test('$journalMode: חריגה נעצרת בתוך ה-transaction וה-DB לא משתנה', () {
++        final base = buildBaseDb(version: 1, sourceRows: [
++          [1, 'a'],
++        ]);
++        final setup = sqlite3.sqlite3.open(base);
++        setup.execute('PRAGMA journal_mode = $journalMode');
++        setup.close();
++        final beforeHash = _hashOf(base);
++        final beforeSize = File(base).lengthSync();
++        final patch = buildPatchDb(from: 1, to: 2, upsertSource: bigRows);
++        final manifest = _manifest(
++          from: 1,
++          to: 2,
++          fromHash: beforeHash,
++          toHash: 'not-reached',
++        );
++        final limit = beforeSize + 16 * 1024;
++
++        expect(
++          () => _applier.apply(
++            dbPath: base,
++            patchPath: patch,
++            manifest: manifest,
++            maxDatabaseBytes: limit,
++          ),
++          throwsA(isA<PatchApplyDatabaseSizeLimitException>()
++              .having((e) => e.maxDatabaseBytes, 'maxDatabaseBytes', limit)
++              .having((e) => e.isContentMismatch, 'isContentMismatch', isFalse)
++              .having((e) => e.cause, 'cause', isA<api.SqliteException>())),
++        );
++        // לפני _hashOf: חיבור קריאה-בלבד ל-WAL משאיר -wal בסגירה.
++        expect(File('$base-journal').existsSync(), isFalse);
++        expect(File('$base-wal').existsSync(), isFalse);
++        expect(File(base).lengthSync(), beforeSize);
++        expect(_hashOf(base), beforeHash);
++      });
++    }
++
++    test('מגבלה שה-DB נכנס בה אינה משנה את ההחלה', () {
++      final base = buildBaseDb(version: 1, sourceRows: [
++        [1, 'a'],
++      ]);
++      final patch = buildPatchDb(from: 1, to: 2, upsertSource: bigRows);
++      final manifest = _manifest(
++        from: 1,
++        to: 2,
++        fromHash: _hashOf(base),
++        toHash: 'unused',
++      );
++
++      final result = _applier.apply(
++        dbPath: base,
++        patchPath: patch,
++        manifest: manifest,
++        verifyToHash: false,
++        maxDatabaseBytes: 64 * 1024 * 1024,
++      );
++
++      expect(result.upserts['source'], bigRows.length);
++      expect(File(base).lengthSync(), greaterThan(1024 * 1024));
++    });
++  });
++
+   group('שדרוג סכמה 2→3 (link_suppressed_side)', () {
+     // המסלול האמיתי של שלב 2: ה-DB המקומי בסכמה 2, ה-patch מביא CREATE TABLE
+     // כמיגרציה ומאכלס אותה. ה-from-hash חייב להיחשב בסדר סכמה-2 וה-to-hash
+-- 
+2.43.0
+
