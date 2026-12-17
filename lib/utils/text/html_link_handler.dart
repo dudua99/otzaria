@@ -14,6 +14,7 @@ import 'package:otzaria/tabs/bloc/tabs_event.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/utils/link_preview_utils.dart';
 
 import 'package:otzaria/utils/text/heading_slug.dart';
 import 'package:otzaria/utils/text/otzaria_markup.dart';
@@ -115,6 +116,16 @@ class HtmlLinkHandler {
   static bool opensAnotherBook(String url) =>
       url.startsWith('otzaria://inline-link') || url.startsWith('book://');
 
+  /// האם הקורא יודע לפתוח את [url]: הקישורים שהקורא מוסיף בעצמו (עוגנים,
+  /// הערות, inline-link) ומה ש-[handleLink] פותח. קישור אחר — למשל נתיב יחסי
+  /// של ספריא שהועתק לטקסט הספר (#7617) — מוצג כטקסט רגיל.
+  static bool canFollow(String url) =>
+      isPreviewHoverableUrl(url) ||
+      url.startsWith('#') ||
+      url.startsWith('book://') ||
+      isOtzariaBookLink(url) ||
+      externalUriFor(url) != null;
+
   /// יעד חיצוני שמותר לפתוח מחומר שהגיע מתוך מסמך.
   @visibleForTesting
   static Uri? externalUriFor(String url) {
@@ -170,6 +181,7 @@ class HtmlLinkHandler {
     String url,
     Function(TextBookTab) openBookCallback,
   ) async {
+    if (!canFollow(url)) return false;
     try {
       // בדיקה אם זה קישור מבוסס תווים (inline-link)
       if (url.startsWith('otzaria://inline-link')) {

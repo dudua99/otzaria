@@ -5,6 +5,7 @@ import 'package:html/parser.dart' as html_parser;
 import 'package:otzaria/core/diagnostics/smart_text_render_stats.dart';
 import 'package:otzaria/divine_names/utils/divine_name_markers.dart';
 import 'package:otzaria/text_book/utils/inline_notes_utils.dart' as notes;
+import 'package:otzaria/utils/text/html_link_handler.dart';
 import 'package:otzaria/utils/text/numeral_formats.dart';
 import 'package:otzaria/utils/text/text_manipulation.dart' as utils;
 import 'package:otzaria/widgets/smart_text/line_direction.dart';
@@ -140,7 +141,25 @@ class TextRendererService {
       processed = utils.formatTextWithParentheses(processed);
     }
 
-    return settings.sourceHighlight?.apply(processed) ?? processed;
+    return _dropUnfollowableHrefs(
+      settings.sourceHighlight?.apply(processed) ?? processed,
+    );
+  }
+
+  static final _anchorHref = RegExp(
+    r"""(<a\b[^>]*?)\s+href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""",
+    caseSensitive: false,
+  );
+
+  /// `<a>` שהקורא אינו יודע לפתוח ([HtmlLinkHandler.canFollow]) מאבד את ה-href
+  /// ומוצג כטקסט רגיל בכל מסלולי הרינדור — בלי צבע קישור, קו תחתון ולחיצה
+  /// שאינה עושה דבר (#7617). הטקסט והעיצוב שבתוכו לא משתנים.
+  static String _dropUnfollowableHrefs(String html) {
+    if (!html.contains('href')) return html;
+    return html.replaceAllMapped(_anchorHref, (match) {
+      final href = match[2] ?? match[3] ?? match[4]!;
+      return HtmlLinkHandler.canFollow(href) ? match[0]! : match[1]!;
+    });
   }
 
   static String _highlight(
