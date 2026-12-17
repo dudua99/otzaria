@@ -114,11 +114,30 @@ jobs:
           Write-Host "Created installer: $installer"
           Write-Host "Size: $([math]::Round((Get-Item $installer).Length / 1MB, 1)) MB"
 
-      - name: Upload Windows installer
+      - name: Generate and verify installer SHA-256
+        shell: pwsh
+        run: |
+          $installer = "installer\\otzaria-0.9.99-windows.exe"
+          $checksumFile = "installer\\otzaria-0.9.99-windows.exe.sha256"
+          if (-not (Test-Path -LiteralPath $installer)) {
+            throw "Installer is missing; refusing to publish an artifact."
+          }
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash.ToLowerInvariant()
+          "$hash  otzaria-0.9.99-windows.exe" | Set-Content -LiteralPath $checksumFile -Encoding ascii -NoNewline
+          $expected = ((Get-Content -LiteralPath $checksumFile -Raw).Trim() -split '\\s+')[0]
+          $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) {
+            throw "Installer SHA-256 verification failed; refusing to publish an artifact."
+          }
+          Write-Host "Installer SHA-256 verified: $actual"
+
+      - name: Upload verified Windows installer and SHA-256
         uses: actions/upload-artifact@v7.0.2
         with:
           name: otzaria-windows-0.9.99-test-installer
-          path: installer/otzaria-0.9.99-windows.exe
+          path: |
+            installer/otzaria-0.9.99-windows.exe
+            installer/otzaria-0.9.99-windows.exe.sha256
           retention-days: 14
           compression-level: 6
           if-no-files-found: error
