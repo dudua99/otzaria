@@ -26,3 +26,5 @@ next: related suites test/app_report test/reports + callers' tests branch vs bas
 wip: wip/fix-7022e-c 73c1601b4
 done so far: QA commit (unawaited bloc.close: 3 app_report_dialog_test failures; 2 qa_app_draft_database_test adapted to finding 2); analyze/format/ui_lint clean; merge-tree vs 52 open PRs: no new conflict
 next: full related suites branch vs base (test/app_report test/reports test/settings/panels personal_tools_responsive keyboard_shortcuts), BODY/VERDICT
+
+done: prbody/7022e-fix 32d49fdbac2f1521444c3b9beef7319a579e48bd (branch fix/report-send-owned-operation-7022 @ 73c1601b4) 2026-12-17T07:39:20Z
