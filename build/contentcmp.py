@@ -4,6 +4,8 @@ import sqlite3, sys, zstandard
 a, b, out = sys.argv[1:4]
 def opendb(p):
     c = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+    if not c.execute("select 1 from sqlite_master where name='zstd_dict'").fetchone():
+        return c, (lambda x: x)
     d = c.execute("select dict from zstd_dict").fetchone()[0]
     dd = zstandard.ZstdDecompressor(dict_data=zstandard.ZstdCompressionDict(d))
     return c, (lambda x: dd.decompress(x).decode("utf-8") if isinstance(x, bytes) else x)
