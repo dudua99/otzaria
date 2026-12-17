@@ -1,7 +1,7 @@
 ## מה השתנה
 קובץ אחד: `test/navigation/reading_tab_strip_inline_drag_test.dart`. שתי בדיקות שבדקו את אותו מסלול אוחדו לבדיקה אחת (בדיקה אחת פחות, אף בדיקה לא אבדה).
 
-נבדקו בסבב הזה 5 קבצי בדיקה חדשים ב-dev (40 מקרי בדיקה): `test/navigation/reading_tab_strip_inline_drag_test.dart`, `test/widgets/misc/link_preview_scrollbar_edge_test.dart`, `test/text_book/utils/reading_history_same_heading_test.dart`, ובנפרד גם שלושה קבצים חדשים של מסד התוספים ושל סרגל הלוח (נשארו כמות שהם). כל גופי הבדיקות נקראו והושוו לבדיקות האחיות של אותו קוד. בדיקה אחת אוחדה; כל השאר נשארו.
+נבדקו כל 8 הבדיקות בקובץ והושוו לבדיקות האחיות של רצועת הכרטיסיות (`reading_tab_strip_test.dart`, `reading_tab_strip_mini_preview_test.dart`, `reading_tab_strip_drag_preview_test.dart`). 7 נשארו כמות שהן, אחת אוחדה.
 
 | # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה) |
 |---|---|---|---|---|---|---|
