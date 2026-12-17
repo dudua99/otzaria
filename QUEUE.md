@@ -1,3 +1,4 @@
+7384u feature (17.12 TOP PRIORITY — maintainer request on our PR #7539 (Y-PLONI 18:04Z + Nathaniel "לאחד"): NEW PR — merge the two context-menu rows "דווח על טעות בספר" + "דווח על יעד הקישור" into ONE row with a submenu in EVERY place (regular reading, page shape, PDF, commentary…); shared builder; patches for #7539/#7704; notes/7384u.md; result prbody/7384u-fix)
 4394h feature (17.12 TOP PRIORITY — our open PR #7669: @Bshlomecha 13:19Z notes on the pairs table: ב"י/ב"ח = parallel pair like מג"א/ט"ז, ב"ח never curly; דרכי משה half a tier below ב"י, Mekorot; הגר"א either; same branch fast-forward; notes/4394h.md; result prbody/4394h-fix)
 # Work queue (top = next). One line per item: <issue> <kind> [note]
 # kind: feature = FEATURE in milestone 0.9.99 (implement per notes/<N>.md); feature-default = maintainers undecided, implement the DEFAULT option written in notes/<N>.md and say so clearly in BODY.md
