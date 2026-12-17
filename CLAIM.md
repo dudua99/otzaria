@@ -27,3 +27,8 @@ heartbeat: 2026-12-17T21:03:15Z (loop)
 heartbeat: 2026-12-17T21:18:18Z (loop)
 heartbeat: 2026-12-17T21:33:21Z (loop)
 heartbeat: 2026-12-17T21:48:24Z (loop)
+progress 2026-12-17T21:58:59Z:
+- v1 DONE 131 min (/home/user/work/v1/build/seforim.db)
+- :sefariasqlite:jvmTest on ba7108d8: 1332 passed / 0 failed / 0 skipped (11 in SefariaInlineRefLinksTest)
+- test-before-fix: 82d439f4 and f143dc20 each fail to compile against the code before their fix
+- phase now: v2 full running since 21:56Z (log /home/user/work/v2.full.log), pipeline pipe_v2.sh continues with cmp, ana, compress, patch
