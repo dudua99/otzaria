@@ -296,3 +296,4 @@ test/navigation/reading_tab_strip_inline_drag_test.dart | kept | T2 17.12 full r
 ## T3 17.12 07:37Z — new file on upstream/dev 9497f8c61 with no ledger line: test/shortcuts/find_result_shortcuts_test.dart. T3 reads it. Others: skip it.
 test/shortcuts/find_result_shortcuts_test.dart | kept | T3 17.12 full read (1 macOS test, #7440 widget): F3 caught before the reader binding, settings change applies at once (f8), alt+a with Option character left to the text field (handled false, focus kept, book binding not fired). Only test of FindResultShortcuts. Gap noted (not a weak test): onPrevious / shift+F3 path has no test
 T3 17.12 07:47Z: no unaudited test file left in ta8.
+CORRECTION T3: the clock times in the T3 17.12 lines above after 07:20Z are approximate; real times = commit times (run 07:20–07:40Z).
