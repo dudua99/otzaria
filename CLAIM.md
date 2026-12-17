@@ -16,3 +16,4 @@ local final branch feat/reader-forward-next-to-back-7665 = 2 clean commits (test
 next: fail-on-base check, suites test/text_book test/pdf_book test/widgets/navigation branch vs base, ui_lint, shots
 heartbeat: 2026-12-17T13:11:40Z — running suites (detached): flutter test -j 1 $(cat suite_files.txt) on branch (/home/user/otzaria) and base (/home/user/base)
 heartbeat: 2026-12-17T13:18:01Z — suites running; real-app shots BEFORE build running (worktree /home/user/shotwt @ upstream/dev, test file shots_7665_test.dart saved below)
+heartbeat: 2026-12-17T13:26:43Z (loop)
