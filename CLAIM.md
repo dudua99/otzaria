@@ -10,3 +10,4 @@ heartbeat: 2026-12-17T14:28:29Z (loop, suites running)
 heartbeat: 2026-12-17T14:43:32Z (loop, suites running)
 heartbeat: 2026-12-17T14:58:34Z (loop, suites running)
 heartbeat: 2026-12-17T15:13:38Z (loop, suites running)
+done: prbody/7666-qa de7608f4d3c38bfa11372051899bc361b883f079 (2026-12-17T15:25:29Z) — READY, no commits pushed to the fix branch
