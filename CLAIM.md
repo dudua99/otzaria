@@ -280,3 +280,5 @@ test/widgets/misc/link_preview_scrollbar_edge_test.dart | kept | T1 17.12 (4 bod
 
 ## T2 17.12 00:50Z — new file on upstream/dev 03ad28b55
 test/widgets/misc/link_preview_scrollbar_edge_test.dart | kept | T2 17.12 full read (4 tests, #7500 protected): hover preview, beside-menu preview, multi-commentator beside-menu — thumb at panel edge (exact scrollbarMargin), text/divider padding exact, thumb clear of text; loading indicator centred. Parallel combined_book_screen_test:990 covers the note panels (other content builders); link_hover_preview_expand_test:274 checks indicator size, not position. No dup. 3/0 widget + 1 loading = 4/0.
+
+## T2 17.12 22:50Z — freed skip-list file (PR #7305 closed; no open PR touches it). T2 audits: test/widgets/smart_text/selection_grapheme_boundary_test.dart. Others: skip it.
