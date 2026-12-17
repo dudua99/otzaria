@@ -1,0 +1,17 @@
+diff --git a/metadata.json b/metadata.json
+index 2909cd0..2c85471 100644
+--- a/metadata.json
++++ b/metadata.json
+@@ -9487,9 +9487,9 @@
+ {"title":"הערות על ציונים והערות יומא פרק יום הכיפורים","author":"אבינועם פלרבאום","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":null},
+ {"title":"ציונים והערות קידושין","author":"אבינועם פלרבאום","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":null},
+ {"title":"הערות על ציונים והערות קידושין","author":"אבינועם פלרבאום","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":null},
+-{"title":"שות הרשבא חלק א","author":"רבנו שלמה אבן אדרת [הרשב\"א]","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":null},
+-{"title":"שות הרשבא חלק ב","author":"רבנו שלמה אבן אדרת [הרשב\"א]","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":null},
+-{"title":"שות הרשבא חלק ג","author":"רבנו שלמה אבן אדרת [הרשב\"א]","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":null},
++{"title":"שות הרשבא חלק א","author":"רבנו שלמה אבן אדרת [הרשב\"א]","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":1.0},
++{"title":"שות הרשבא חלק ב","author":"רבנו שלמה אבן אדרת [הרשב\"א]","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":2.0},
++{"title":"שות הרשבא חלק ג","author":"רבנו שלמה אבן אדרת [הרשב\"א]","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":3.0},
+ {"title":"ים של שלמה על בבא קמא","author":"רבי שלמה לוריא [המהרש\"ל]","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":null},
+ {"title":"תוספות רבנו פרץ על בבא קמא","author":"רבנו פרץ [הר\"פ] מקורביל","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":null},
+ {"title":"מרומי שדה על מסכת פסחים","author":"רבי נפתלי צבי יהודה ברלין [הנצי\"ב]","pubDate":null,"pubPlace":null,"compPlace":null,"compDate":null,"תיאור_חדש":null,"heShortDesc":null,"heDesc":null,"Unnamed: 9":null,"order":null},
