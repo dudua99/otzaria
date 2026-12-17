@@ -1,0 +1,59 @@
+[SHOTS] paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+[SHOTS] tour visible: 0
+[SHOTS] nav labels: [ספרייה, ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] calendar open, cards: [עלות השחר=1, סוף זמן ק"ש=1, סוף זמן תפילה=1]
+[SHOTS] light_wide align "72 דק׳ (מעלות)" time="05:15.." labelX=272.4 digitsX=272.5 offset=0.04
+[SHOTS] light_wide align "90 דק׳ (מעלות)" time="04:57.." labelX=111.9 digitsX=112.0 offset=0.04
+[SHOTS] light_wide align "מג"א" time="08:16.." labelX=272.5 digitsX=272.5 offset=0.02
+[SHOTS] light_wide align "מג"א" time="09:22::" labelX=272.5 digitsX=272.5 offset=0.02
+[SHOTS] light_wide align "גר"א" time="09:04.." labelX=111.9 digitsX=112.0 offset=0.02
+[SHOTS] light_wide align "גר"א" time="09:54::" labelX=111.9 digitsX=112.0 offset=0.02
+[SHOTS] light_wide align "גר"א" time="14:32.." labelX=276.2 digitsX=276.2 offset=0.02
+[SHOTS] light_wide align "גר"א" time="15:35.." labelX=108.2 digitsX=108.2 offset=0.02
+[SHOTS] ready light_wide window=1600x1000 indexing/progress widgets=0
+[SHOTS] light_narrow align "72 דק׳ (מעלות)" time="05:15.." labelX=272.4 digitsX=272.5 offset=0.04
+[SHOTS] light_narrow align "90 דק׳ (מעלות)" time="04:57.." labelX=111.9 digitsX=112.0 offset=0.04
+[SHOTS] light_narrow align "מג"א" time="08:16.." labelX=272.5 digitsX=272.5 offset=0.02
+[SHOTS] light_narrow align "מג"א" time="09:22::" labelX=272.5 digitsX=272.5 offset=0.02
+[SHOTS] light_narrow align "גר"א" time="09:04.." labelX=111.9 digitsX=112.0 offset=0.02
+[SHOTS] light_narrow align "גר"א" time="09:54::" labelX=111.9 digitsX=112.0 offset=0.02
+[SHOTS] light_narrow align "גר"א" time="14:32.." labelX=276.2 digitsX=276.2 offset=0.02
+[SHOTS] light_narrow align "גר"א" time="15:35.." labelX=108.2 digitsX=108.2 offset=0.02
+[SHOTS] ready light_narrow window=1280x900 indexing/progress widgets=0
+[SHOTS] light_mobile align "72 דק׳ (מעלות)" time="05:15.." labelX=449.2 digitsX=449.2 offset=0.02
+[SHOTS] light_mobile align "90 דק׳ (מעלות)" time="04:57.." labelX=274.2 digitsX=274.2 offset=0.02
+[SHOTS] light_mobile align "מג"א" time="08:16.." labelX=449.2 digitsX=449.2 offset=0.02
+[SHOTS] light_mobile align "מג"א" time="09:22::" labelX=449.2 digitsX=449.2 offset=0.02
+[SHOTS] light_mobile align "גר"א" time="09:04.." labelX=274.2 digitsX=274.2 offset=0.02
+[SHOTS] light_mobile align "גר"א" time="09:54::" labelX=274.2 digitsX=274.2 offset=0.02
+[SHOTS] light_mobile align "גר"א" time="14:32.." labelX=409.2 digitsX=409.2 offset=0.02
+[SHOTS] light_mobile align "גר"א" time="15:35.." labelX=139.2 digitsX=139.2 offset=0.02
+[SHOTS] ready light_mobile window=560x1000 indexing/progress widgets=0
+[SHOTS] dark_wide align "72 דק׳ (מעלות)" time="05:15.." labelX=272.4 digitsX=272.5 offset=0.04
+[SHOTS] dark_wide align "90 דק׳ (מעלות)" time="04:57.." labelX=111.9 digitsX=112.0 offset=0.04
+[SHOTS] dark_wide align "מג"א" time="08:16.." labelX=272.5 digitsX=272.5 offset=0.02
+[SHOTS] dark_wide align "מג"א" time="09:22::" labelX=272.5 digitsX=272.5 offset=0.02
+[SHOTS] dark_wide align "גר"א" time="09:04.." labelX=111.9 digitsX=112.0 offset=0.02
+[SHOTS] dark_wide align "גר"א" time="09:54::" labelX=111.9 digitsX=112.0 offset=0.02
+[SHOTS] dark_wide align "גר"א" time="14:32.." labelX=276.2 digitsX=276.2 offset=0.02
+[SHOTS] dark_wide align "גר"א" time="15:35.." labelX=108.2 digitsX=108.2 offset=0.02
+[SHOTS] ready dark_wide window=1600x1000 indexing/progress widgets=0
+[SHOTS] dark_narrow align "72 דק׳ (מעלות)" time="05:15.." labelX=272.4 digitsX=272.5 offset=0.04
+[SHOTS] dark_narrow align "90 דק׳ (מעלות)" time="04:57.." labelX=111.9 digitsX=112.0 offset=0.04
+[SHOTS] dark_narrow align "מג"א" time="08:16.." labelX=272.5 digitsX=272.5 offset=0.02
+[SHOTS] dark_narrow align "מג"א" time="09:22::" labelX=272.5 digitsX=272.5 offset=0.02
+[SHOTS] dark_narrow align "גר"א" time="09:04.." labelX=111.9 digitsX=112.0 offset=0.02
+[SHOTS] dark_narrow align "גר"א" time="09:54::" labelX=111.9 digitsX=112.0 offset=0.02
+[SHOTS] dark_narrow align "גר"א" time="14:32.." labelX=276.2 digitsX=276.2 offset=0.02
+[SHOTS] dark_narrow align "גר"א" time="15:35.." labelX=108.2 digitsX=108.2 offset=0.02
+[SHOTS] ready dark_narrow window=1280x900 indexing/progress widgets=0
+[SHOTS] dark_mobile align "72 דק׳ (מעלות)" time="05:15.." labelX=449.2 digitsX=449.2 offset=0.02
+[SHOTS] dark_mobile align "90 דק׳ (מעלות)" time="04:57.." labelX=274.2 digitsX=274.2 offset=0.02
+[SHOTS] dark_mobile align "מג"א" time="08:16.." labelX=449.2 digitsX=449.2 offset=0.02
+[SHOTS] dark_mobile align "מג"א" time="09:22::" labelX=449.2 digitsX=449.2 offset=0.02
+[SHOTS] dark_mobile align "גר"א" time="09:04.." labelX=274.2 digitsX=274.2 offset=0.02
+[SHOTS] dark_mobile align "גר"א" time="09:54::" labelX=274.2 digitsX=274.2 offset=0.02
+[SHOTS] dark_mobile align "גר"א" time="14:32.." labelX=409.2 digitsX=409.2 offset=0.02
+[SHOTS] dark_mobile align "גר"א" time="15:35.." labelX=139.2 digitsX=139.2 offset=0.02
+[SHOTS] ready dark_mobile window=560x1000 indexing/progress widgets=0
+[SHOTS] finished
