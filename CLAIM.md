@@ -11,3 +11,4 @@ done so far:
 next: related suite branch vs base, ui_lint, merge-tree vs open PRs, real shots, prbody
 2026-12-17T22:30:30Z progress: suite branch 890/0 base 886/0; ui_lint ok; no new conflicts (67 open PRs). Now real shots (Linux build, library v41) — test /tmp/shots/shots_7727_test.dart (will be in prbody). If interrupted: next = run shots per SHOTS.md (BEFORE=upstream/dev 796a8aa69, AFTER=wip/fix-7727), then prbody/7727-fix.
 heartbeat: 2026-12-17T22:45:33Z (loop)
+2026-12-17T22:46:21Z done: prbody/7727-fix 4b715e13f796c36dada594423f0ecf8f5cb18153 (branch fix/nav-rail-tooltip-beside-icon-7727 @ 4ed979855; shots qa-shots/7727-real fba00d963)
