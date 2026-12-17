@@ -9,3 +9,4 @@ done so far:
 - design: buildReportMenuEntry() in lib/book_common/utils/reader_context_menu.dart: row 'דווח' with children 'על טעות בספר'/'על יעד הקישור', unavailable one disabled, null if none
 - new test fails on base 3/4 (verified)
 next: real shots running (integration_test/shots_7384u_test.dart, local only; BEFORE build at upstream/dev e9d50c3de, log /tmp/run_before.log); then AFTER on branch; base suite 258 pass/3 fail (new test), branch 261/261; p7539/p7704 patches made in /tmp; then BODY/VERDICT
+done: prbody/7384u-fix 15c26671bd228fa7aff829a50486d1d3c83f280e (2026-12-17T20:04:37Z); branch feat/unified-report-menu-7384u 1f638d4d5; shots qa-shots/7384u-real 44c8e36b9
