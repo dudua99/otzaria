@@ -6,3 +6,4 @@ next: setup flutter, verify test change, suites
 2026-12-17T10:49:39Z progress: test fails at 73c1601b4, passes at 5b442b93c; mutations (panel _refresh ignores result; showAppReportDialog returns null at L75+L78) both fail it. Running suites test/settings test/app_report test/reports branch(/home/user/otzaria) vs base(/home/user/base upstream/dev e0293da15) via /home/user/qa_suite.sh -> logs /home/user/suite_{branch,base}.log
 next: counts, analyze/format/ui_lint, merge-tree vs dev + open PRs, prbody/7022f-qa
 heartbeat: 2026-12-17T11:04:41Z (loop)
+heartbeat: 2026-12-17T11:19:44Z (loop)
