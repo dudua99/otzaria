@@ -9,3 +9,6 @@ wip: wip/fix-7730 d1cb52246
 done so far:
 - test commit + fix commit (about divider -> OtzariaIcons.book_24_regular; tour card + settings tour tile -> FluentIcons.lightbulb_24_regular); new test fails on dev (sparkle found), passes on fix
 next: ui_lint, suites test/settings test/tour branch vs base, merge-tree vs open PRs, real shots (About tab, tour card)
+heartbeat: 2026-12-17T22:51:56Z
+- branch suite test/settings test/tour: +1481 ~2 -2 (2 root-permission tests); base running in /home/user/base7730 -> /tmp/cw/base7730.log
+next: base counts, merge-tree, real shots
