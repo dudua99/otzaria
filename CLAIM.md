@@ -5,3 +5,5 @@ instructions: FIX.md + notes/7676c.md
 done so far:
 - claimed
 next: setup upstream/dev + Flutter, write failing test
+2026-12-17T21:23:43Z progress: branch fix/indexed-paths-read-failure-7676 from upstream/dev 48208cfd8; Flutter 3.50.1 at /home/user/flutter; apt libgtk-3-dev needed for native build; running first flutter test (native build ~20+ min): flutter test test/data/data_providers/tantivy_data_provider_init_io_test.dart
+next: failing test in tantivy_data_provider_init_io_test-style (real engine) for getIndexedFilePaths throwing; fix in TantivyDataProvider._initAll/_loadIndexedFilePaths
