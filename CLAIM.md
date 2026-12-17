@@ -8,4 +8,6 @@ done so far:
 - fix = remove spring-open entirely (onSpringOpen, timer, _tabAt, tabIndexAt; tab_context_menu onSpringOpen: activateTab)
 - tests: custom_title_bar_test '...(issue #7690)' + reading_tabs_side_panel_test '...(issue #7690)'
 - env: needs apt libgtk-3-dev for super_native_extensions native build
-next: exact suite counts branch vs base (base running in ../base, branch rerun after), then BODY/VERDICT -> prbody/7690-fix
+next: none (done)
+
+done: prbody/7690-fix 66d759e (branch fix/tab-drag-no-activate-7690 286767250) 2026-12-17T19:59:48Z
