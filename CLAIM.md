@@ -11,3 +11,10 @@ done so far:
 next: read seforim_library_updater PatchApplier (git dep) for commit/checkpoint; write failing test through _applyStepInQueue with a size-limited volume
 takeover: 2026-12-17T07:17:07Z from dc1225e374aa18c3165253cbe9a850deb706ae9a (worker 00-D)
 next: re-read notes/7057d.md, verify findings on current upstream/dev, read PatchApplier, write failing test
+2026-12-17T07:23:10Z progress (00-D):
+instructions: FIX.md + notes/7057d.md
+done so far:
+- upstream/dev 389c137e4; Flutter 3.50.1 ~/sdk/flutter; branch fix/library-update-fat32-delta-7057 local
+- confirmed: PatchApplier (otzaria_library_updater 1ad7567a3) has no pre-COMMIT hook; DeltaManifest has no target DB size; app does NOT pass deferWalCheckpoint (default autocheckpoint after COMMIT)
+- ypl ee562cd25 removed delta upper-bound pre-check on purpose -> notes' part 1a contradicts a maintainer decision
+next: reproduce under RLIMIT_FSIZE (python sqlite + dart setJournalMode/normalizeJournalModeForReadOnly) the post-COMMIT checkpoint failure + startup cost; then decide READY fix vs NOT READY/MAINTAINER DECISION
