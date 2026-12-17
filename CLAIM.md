@@ -15,3 +15,4 @@ wip: wip/fix-4394f b24724b82 (a682c4b06 failing spacing test + b24724b82 fix not
 done so far:
 - note א: root = Skia justify gives EVERY breaking space (U+0020/2009/2005) the same width; only NBSP keeps width. Fix: trailing gap after marker = U+00A0 in marker element; anchor on the space before a word moves onto the word (_movePointsOntoNextWord). test/book_common/utils/link_anchor_marker_spacing_test.dart (real fonts) fails on dev 7/12, passes. Updated old tests (round4, markers, tiers, print, display contract). book_common+printing+smart_text+divine_names green.
 next: note ב (square/rashi pairs table, separate commit) using v42 DB in ~/lib42 (downloading), then suites branch vs base, shots, BODY/VERDICT
+2026-12-17T07:40:38Z heartbeat (00-B): note ב — v42 DB at ~/lib42/seforim.db; per-base commentator list ~/sa_comm.txt + line co-occurrence ~/cooc.txt computed (local only). Designing table now.
