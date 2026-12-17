@@ -11,3 +11,7 @@ done so far:
 - fix implemented locally (markCommentaryHeadLetter in link_anchor_markers.dart; RaisedMarker.paintText; smart_text_css; formatTextWithParentheses head skip; CommentaryContent.headLetterLikeMarker <- showAnchorMarker)
 - env: apt CI deps, WPE /opt/wpe-sdk + lunar libs + libjpeg62 done; v42 db at ~/lib42/seforim.db
 next: run tests, commit fix, suites branch vs base, then real-app shots (template = shots test in prbody/4394f-fix:REPORT.md)
+2026-12-17T12:22:36Z progress:
+- clean commits on wip/fix-4394g-clean: 316d46e49 (tests) + 3684cc00a (fix) on top of c7a1d5b04 (PR #7669 branch head). New tests pass (23 unit + 7 widget).
+- running (detached): flutter test -j 1 test/book_common test/widgets test/text_book test/printing test/utils test/pdf_book on branch (/home/user/otzaria, log /tmp/suite_branch.log) and base c7a1d5b04 (worktree ../base, /tmp/suite_base.log)
+next: suite counts; real-app shots (oc_1 + yd_91, light+dark; before=c7a1d5b04 after=3684cc00a); BODY/VERDICT; FF push to feat/commentary-marker-spacing-4394f
