@@ -252,3 +252,6 @@ Audit: upstream/dev e0293da15 — ta6, ta7, ta10 and all other areas (ta1–ta14
 ## RUN T2 17.12 18:47Z–18:55Z
 QA queue: no READY -fix without -qa (ta13-22-fix NOT READY = coordinator decision); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request.
 upstream/dev e9d50c3de (moved since e0293da15, no new test files). All 2914 *_test.dart under test/ are in a ledger or on the skip list. The 15 unlisted files (ta6/ta7/ta10: 15) are still blocked by open PRs (#3442 #6554 #6368 #6385 #7085 #6969 #6840 #6890 all open; checked via search API). Nothing left to audit.
+
+## RUN T2 17.12 21:47Z — CLAIM
+upstream/dev 48208cfd8: all 2914 test files are in a ledger or the skip list. But many skip-list PRs are now CLOSED (6841 6918 7166 7242 7262 7273 7277 7286 7289 7308 7310 7311; checked via search API) and the current 71 open PRs (heads fetched, diffs read) touch none of these files except link_anchor_markers_test + commentary_print_markers_test (#7669). Freed files are audited now, starting with ta6: test/search/reader_highlight_retry_test.dart, test/search/search_navigation_tree_sticky_header_test.dart, test/search/search_scope_menu_hint_test.dart; then ta7 and ta10 freed files.
