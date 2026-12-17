@@ -16,28 +16,30 @@ done so far:
   * 7317: candidates 63->65, leaves 116,291->117,075 (+342 ביאורים 7919, +442 חדושים 5966). ID-independent alt-toc compare (ana/altcmp.py): 1,984 of 1,986 structures identical in content, only (5966,Seifim) and (7919,Seifim) new
   * producePatchAndVerify FAILED: "Secondary UNIQUE collision in alt_toc_structure on (bookId,key)" — 32 later 'Chapters (inherited)' structures shifted id by 2. Cause = my methodology: v2 was not seeded with v1's FINAL buildstate (snapshot held the pre-rest buildstate), unlike delta-real-diff-test.yml.
 - v1 app probes done (appprobe/out/*_v1.tsv); v1 = published v43 for 7315 (4,197 ambiguous in 62 books)
-running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
-next: per-table patch.db counts; app probes on v2; jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
+- RUN 2 DONE (v2 full 190 min): producePatchAndVerify OK, verified hash f33ba221…; patch.db upserts=8428 deletes=0: upsert_link 3632 (prov 2->0 only, same ids as run 1), upsert_alt_toc_structure 2 (2027 5966 Seifim, 2028 7919 Seifim), upsert_alt_toc_entry 920 (506+414; leaves 442+342), upsert_line_alt_toc 3874 (2413+1461); cmpdb: nothing else (line_content identical)
+- app probes v2 (compressed): 3,432 labels newly resolved, all to the se'if of the nearest marker; 0 previously resolved changed; 7317 sample 40/40 leaves -> right SA YD siman/seif. (flutter test env lacks libzstandard plugin -> inline markers unreadable on compressed DBs; markers taken from v1 pre-compress probe, alt-toc tables identical)
+was running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
+next: jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 
-## auto heartbeat 2026-12-17T02:25:57Z
-pipeline step: patch
+## auto heartbeat 2026-12-17T02:46:03Z
+pipeline step: DONE
 ```
-> Task :dao:jvmMainClasses UP-TO-DATE
-> Task :dao:jvmJar UP-TO-DATE
-> Task :generator-common:compileKotlinJvm UP-TO-DATE
-> Task :generator-common:compileJvmMainJava NO-SOURCE
-> Task :generator-common:jvmMainClasses UP-TO-DATE
-> Task :generator-common:jvmJar UP-TO-DATE
-
-> Task :generator-common:producePatchAndVerify
-Info: (PatchPipelineCli) Producing patch /home/user/work/v1/build/seforim.db → /home/user/work/v2/build/seforim.db at /home/user/work/patch.db (v1 → v2, schema 7 → 7)
-Info: (PatchPipelineCli) Shipping 99 sqlite_stat1 row(s) as stat1_snapshot
-Info: (PatchPipelineCli) Produced patch.db at /home/user/work/patch.db — upserts=8428, deletes=0 (from v1 to v2)
-Info: (PatchPipelineCli) patch.db produced — upserts=8428, deletes=0
-Info: (PatchPipelineCli)   upserts by table: {link=3632, alt_toc_structure=2, alt_toc_entry=920, line_alt_toc=3874}
-Info: (PatchPipelineCli)   deletes by table: {}
 Info: (PatchPipelineCli) Patch size within budget: patch.db 872448 B is 0.0% of the new seforim.db (9900359680 B); limit is 30.0%
+Info: (PatchPipelineCli) Patch applied — migrations=0, upserts={source=0, author=0, topic=0, pub_place=0, pub_date=0, connection_type=0, tocText=0, generation=0, category=0, category_closure=0, book=0, book_author=0, b
+Info: (PatchPipelineCli) ✅ Patch apply verified: target hash matches new (f33ba2211e4f2fc7eb0cfac04a1efe83c06c07aaa410a2a3b8afd05f0b1cb618)
+Info: (PatchPipelineCli) no catalog.pb produced by this pipeline — patch ships without a catalog blob and its manifest omits catalogBlobName, which is the supported shape
+Info: (PatchPipelineCli) Compressed patch.db (zstd L22): 872448 → 77265 bytes (8.9%)
+Info: (PatchPipelineCli) Manifest written: /home/user/work/patch.db.zst.manifest.json
+
+BUILD SUCCESSFUL in 12m 12s
+12 actionable tasks: 4 executed, 8 up-to-date
+Configuration cache entry reused.
+=== v1 :generator-common:producePatchAndVerify end rc=0 2026-12-17T02:27:40Z dur=12min
+##### STEP cmp 2026-12-17T02:27:40Z
+cmp rc=0
+##### STEP DONE 2026-12-17T02:29:20Z
+PIPELINE-DONE
                total        used        free      shared  buff/cache   available
-Mem:              15           1           1           0          12          14
-/dev/vda        252G   54G   16G  78% /
+Mem:              15           0          13           0           1          15
+/dev/vda        252G   45G   25G  65% /
 ```
