@@ -12,3 +12,5 @@ heartbeat 2026-12-17T13:14:01Z
 branch pushed: feat/note-editor-move-7662 7065dceb4 (tests cc3146c91 + fix). 4 new tests fail on dev, pass on branch. analyze/format/ui_lint clean.
 running: related suites (32 files importing touched files) branch vs base /home/user/base
 next: real shots per SHOTS.md (qa-shots/7662-real), BODY/VERDICT
+
+heartbeat 0.000000Theartbeat 2026-12-17T13:21:24Z: shots env ready (apt, WPE, lunar libs, libjpeg62, library v41 verified); running unit suites
