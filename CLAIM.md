@@ -19,3 +19,4 @@ progress 2026-12-17T23:24:53Z:
 final branch: fix/caret-mixed-line-edge-tap-7733 @ 65e744e50 (dac3fc8c5 test, 65e744e50 fix). (fix/caret-mixed-direction-line-end-7733 @ e71e9d889 is an abandoned earlier version using TextField.onTap — conflicted with our PR #7534; ignore it.)
 new test 14/14 branch, 10 fail/4 pass dev; merged with 7734 branch: 25/25. merge-tree vs 67 open PRs: no new conflict.
 running: related suites (49 files) branch+base
+2026-12-17T23:35:01Z done: prbody/7733-fix (READY; branch fix/caret-mixed-line-edge-tap-7733 @ 2596478f3)
