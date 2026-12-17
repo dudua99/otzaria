@@ -14,3 +14,4 @@ done so far: fail-on-dev OK (toolbar test from branch on dev e0293da15: +0 -13; 
 running: suites in /home/user/m (merge dev+qa, local only) and /home/user/base (dev): flutter test -j 1 test/book_common test/pdf_book test/text_book/view test/settings/l10n
 next: compare counts, analyze/format/ui_lint, merge-tree vs open PRs, write prbody/7157rm-qa
 heartbeat: 2026-12-17T08:35:04Z (loop)
+heartbeat: 2026-12-17T08:50:06Z (loop)
