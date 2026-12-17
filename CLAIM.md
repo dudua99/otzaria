@@ -16,3 +16,4 @@ heartbeat 2026-12-17T23:28:11Z
 suites: branch 1254/0/0 (87 files), base 1253/0/0 (86). analyze/format/ui_lint clean; merge-tree vs 68 open PRs: no new conflict.
 running: real shots BEFORE (upstream/dev) via /tmp/run_phase.sh before (SHOTS.md env set up natively)
 next: AFTER shots on fix branch, qa-shots/7699-real, prbody/7699-fix
+heartbeat: 2026-12-17T23:31:17Z (loop)
