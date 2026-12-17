@@ -9,3 +9,4 @@ done so far: failing widget test + root fix (root cause 1119322bf flat ±columns
 next: related suites branch vs base, ui_lint, merge-tree vs open PRs, real shots (notes/linuxshots/SHOTS.md) -> qa-shots/7635-real, prbody/7635-fix
 2026-12-17T19:58:37Z heartbeat: env ready (WPE+lunar libs, library v41 + index), BEFORE build ok in /home/user/shots7635; next: run shots before/after (test /home/user/shots/shots_7635_test.dart)
 2026-12-17T20:06:35Z heartbeat: real shots done qa-shots/7635-real 3ce7df8f3 (before: Down -> p3 at another column; after: p0 directly below). suites running: bash /home/user/suite.sh (branch then base)
+2026-12-17T20:09:51Z done: prbody/7635-fix abaae54389a3ec0f065ad501f5ccad3213827940 (READY; branch fix/tools-panel-vertical-arrows-7635 @ b28e73d1a; shots qa-shots/7635-real 3ce7df8f3)
