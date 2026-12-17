@@ -1,0 +1,16 @@
+paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+tour visible: 1
+book נזיר topics=תלמוד בבלי, סדר נשים
+rail labels: {ספרייה, עיון, חיפוש, כלים, הגדרות}
+viewer main=false title=null rect=Rect.fromLTRB(987.0, 96.0, 1181.0, 795.0)
+viewer main=true title=null rect=Rect.fromLTRB(226.0, 96.0, 979.0, 795.0)
+viewer main=false title=null rect=Rect.fromLTRB(24.0, 96.0, 218.0, 795.0)
+side column rect=Rect.fromLTRB(987.0, 96.0, 1181.0, 795.0)
+paragraph rect=Rect.fromLTRB(1003.0, 183.0, 1153.0, 327.0)
+pointer at Offset(1068.0, 219.0) -> [Offset(90.6, 111.0), Offset(78.8, 135.0)]
+pointer at Offset(1006.0, 219.0) -> [Offset(90.6, 111.0), Offset(20.7, 135.0)]
+pointer at Offset(999.0, 219.0) -> [Offset(90.6, 111.0), Offset(166.0, 111.0)]
+pointer at Offset(979.0, 219.0) -> [Offset(90.6, 111.0), Offset(166.0, 111.0)]
+after release [Offset(90.6, 111.0), Offset(166.0, 111.0)]
+ready side_column_drag window=1280x800
+finished
