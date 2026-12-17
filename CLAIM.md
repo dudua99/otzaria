@@ -10,3 +10,5 @@ heartbeat 2026-12-17T12:53:53Z: wip: wip/fix-7673b-2 25075143c (2 commits: tests
 next: suites branch vs base: flutter test -j 1 test/plugins test/search test/tools test/shortcuts (logs /tmp/suite_*.log), then analyze/format/ui_lint, merge-tree, real shots
 heartbeat 2026-12-17T13:06:06Z: wip: wip/fix-7673b-3 706685465 (bloc read made non-fatal: 26 bloc test fakes lack the new repo method). Suites restarted (/tmp/run_suites.sh). Real shots env ready (/root/work: WPE+lunar libs+libjpeg62, v41 lib+index); BEFORE run started (/root/work/run_phase.sh before), test file /root/work/shots_7673b_test.dart.
 next: AFTER run (cherry-pick 2 commits on dev), push qa-shots/7673b-real, prbody/7673b-fix
+heartbeat 2026-12-17T13:19:03Z: real shots DONE: qa-shots/7673b-real 801c80bd8 (before e0293da15 / after c3877dba8, 8 PNG + 2 composites, log facts OK). flutter analyze whole project clean. Suites: branch run near end, base run next.
+next: compare suite counts, write prbody/7673b-shots REPORT + prbody/7673b-fix BODY/VERDICT, push feat/plugin-ui-component-permissions-7673
