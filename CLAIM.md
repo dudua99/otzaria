@@ -249,3 +249,7 @@ upstream/dev 03ad28b55: every *_test.dart under test/ is in some ledger or on th
 
 ## RUN T3 (17.12 04:20Z)
 QA: no READY -fix without -qa; NOT READY items (ta6-4/5 qa, ta13-2 qa, ta13-22 fix) are coordinator decisions, no fix request. upstream/dev still 03ad28b55: every *_test.dart under test/ is in a ledger or on the open-PR skip list. Nothing left to audit.
+
+## RUN T3 (17.12 07:20Z) upstream/dev 9497f8c61
+QA: nothing pending (no READY -fix without -qa; ta13-22 fix NOT READY = coordinator decision).
+T3 takes the new file test/semantic_search/semantic_release_locator_shared_listing_test.dart (added 17.12). Others: skip it.
