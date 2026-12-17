@@ -244,3 +244,7 @@ test/search/advanced_search_multiword_alternative_test.dart | kept | T1 16.12: s
 test/search/search_dialog_reset_filter_test.dart | kept | T1 16.12: 4 tests (issue #7145) — hidden at defaults, facet filter shown+cleared+query kept, search options shown+restored, in-book scope hidden and library facets untouched. Each a distinct condition of the visibility/reset logic in search_dialog.dart; settings_screen_test 'איפוס חיפוש בעת מעבר טאב' is a different feature. 4/0.
 NOTE T1 16.12 21:45Z: ta6 — no unaudited file left on upstream/dev 882cb33b1 (remaining 4 unlisted files are on the open-PR list).
 CORRECTION T1: the clock times written in T1's 16.12 lines above (21:45Z–22:00Z) are wrong; the real time is the commit time (21:25–21:37Z). Run summary T1 16.12 21:21–21:38Z: QA queue empty (ta13-22-fix NOT READY = coordinator decision); all T-list areas plus ta1/ta3/ta8/ta9 now have no unaudited file outside the open-PR skip list on upstream/dev 882cb33b1; 9 new files audited this run, all kept.
+
+## RUN T2 17.12 09:47Z–09:48Z
+QA queue: every prbody/ta*-fix READY already has -qa (ta13-22-fix is NOT READY = open-PR file, coordinator decision); no NOT READY -qa with a fix request.
+Audit: upstream/dev e0293da15 — ta6, ta7, ta10 and all other areas (ta1–ta14): 0 test files outside the ledgers and the open-PR skip list. Remaining unlisted files in ta6/ta7/ta10 (7/12/13) are all on notes/testaudit-openprs.txt. Nothing left to audit.
