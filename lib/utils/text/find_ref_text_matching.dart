@@ -132,6 +132,7 @@ const List<Set<String>> _structureWordGroups = [
   {'שער', 'כלל', 'מאמר'},
   {'סעיף', 'סק', 'סעי', 'סע'},
   {'הלכה', 'דין', 'אות', 'פסקה'},
+  {'חלק', 'כרך'},
 ];
 
 /// שם היחידה בציטוטים של ספר שתוכן העניינים שלו קורא לה אחרת: הש"ך מצטט
@@ -335,6 +336,17 @@ Iterable<({String unit, int number, int index})> findRefVolumes(
             : 0);
     if (number > 0) yield (unit: unit, number: number, index: i);
   }
+}
+
+/// האם כל כרך מ-[volumes] מצוין ב-[pathTokens] באותו מספר. "חלק" ו"כרך" שקולים:
+/// ציון "ח"א" מגיע לכותרת "כרך א".
+bool findRefVolumesMatch(
+  List<({String unit, int number, int index})> volumes,
+  List<String> pathTokens,
+) {
+  if (volumes.isEmpty) return true;
+  final numbers = {for (final v in findRefVolumes(pathTokens)) v.number};
+  return volumes.every((v) => numbers.contains(v.number));
 }
 
 /// האם [token] כתוב ב-[tokens] במפורש, ולא רק נגזר ממספר סודר שאחריו ("פרק ראשון" ל-"א").

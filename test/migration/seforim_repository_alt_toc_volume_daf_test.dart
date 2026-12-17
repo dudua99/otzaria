@@ -109,6 +109,13 @@ void main() {
     ]);
   });
 
+  test('"ח"ג ב." — כרך וציון דף בלי המילה "דף"', () async {
+    final bookId = await buildZohar();
+    expect(await refs(bookId, ['חלק', 'ג', 'ב', 'א']), [
+      'כרך ג ויקרא דף ב.',
+    ]);
+  });
+
   test('פרשה לפני "דף" עדיין נבדקת בנתיב', () async {
     final bookId = await buildZohar();
     expect(await refs(bookId, ['שמות', 'דף', 'ב', 'א']), [
