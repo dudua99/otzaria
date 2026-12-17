@@ -12,3 +12,5 @@ heartbeat 2026-12-17T13:06:06Z: wip: wip/fix-7673b-3 706685465 (bloc read made n
 next: AFTER run (cherry-pick 2 commits on dev), push qa-shots/7673b-real, prbody/7673b-fix
 heartbeat 2026-12-17T13:19:03Z: real shots DONE: qa-shots/7673b-real 801c80bd8 (before e0293da15 / after c3877dba8, 8 PNG + 2 composites, log facts OK). flutter analyze whole project clean. Suites: branch run near end, base run next.
 next: compare suite counts, write prbody/7673b-shots REPORT + prbody/7673b-fix BODY/VERDICT, push feat/plugin-ui-component-permissions-7673
+heartbeat 2026-12-17T13:32:42Z: final head 36716fb77 (wip/fix-7673b-4; only change vs shots build: separators/untitled items not listed as components). prbody/7673b-shots f39b27cfb pushed. Suites: base running (/tmp/suite_base2.log), branch re-run at final head (/tmp/suite_branch2.log). First branch run (706685465): +7274 ~20 -5 (4 non-test fixture files + 1 fs bridge test).
+next: compare counts, push feat/plugin-ui-component-permissions-7673 and prbody/7673b-fix
