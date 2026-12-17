@@ -19,3 +19,4 @@ next: AFTER = cherry-pick bb48fa83f+ea4d42d37 on 389c137e4, rerun; push qa-shots
 heartbeat: 2026-12-17T07:24:38Z (loop)
 2026-12-17T07:28:35Z progress (00-A): shots done -> qa-shots/7157-real2 e98ebdba2 (before/after light/dark 1280x800 + toolbar crops). Branch pushed fix/remove-commentator-arrow-7157 @ ea4d42d37. next: suites counts, BODY/VERDICT
 heartbeat: 2026-12-17T07:39:41Z (loop)
+heartbeat: 2026-12-17T07:54:44Z (loop)
