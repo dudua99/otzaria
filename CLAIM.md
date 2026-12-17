@@ -411,3 +411,7 @@ test/text_book/bloc/empty_toc_left_pane_test.dart | kept | T3 17.12 full read (5
 T3 17.12: no unaudited test file left in ta1 (upstream/dev e0293da15).
 
 ## T2 17.12 22:50Z — freed skip-list files (PRs #7293 #7297 #7303 closed; no open PR touches them). T2 audits: test/text_book/view/combined_view/heading_section_scroll_keeps_selection_test.dart, test/text_book/view/heading_section_source_entry_test.dart, test/text_book/view/toc_navigator_search_expansion_test.dart. Others: skip them.
+test/text_book/view/toc_navigator_search_expansion_test.dart | kept | T2 17.12 full read: 2 tests issue #7269 — search opens branch under saved collapse level / under manual collapse, clearing restores the user's tree. Distinct collapse sources.
+test/text_book/view/heading_section_source_entry_test.dart | kept | T2 17.12 full read: 3 tests × 2 viewers (issue #7280) — heading menu shows section source + siblings, source from query when outside window (then siblings open), plain paragraph keeps own source.
+test/text_book/view/combined_view/heading_section_scroll_keeps_selection_test.dart | kept | T2 17.12 full read: #7278 scroll hiding only the heading keeps section selected (regular + continuous), scrolling past section end clears it. 3 tests.
+(4 freed files run together: 16/0)
