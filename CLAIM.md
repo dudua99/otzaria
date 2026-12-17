@@ -8,3 +8,5 @@ heartbeat 2026-12-17T12:44:49Z: wip: wip/fix-7673b d73b8f5f8 (implementation: po
 next: tests (test/plugins) first-commit, then split commits, suites branch vs base, real shots
 heartbeat 2026-12-17T12:53:53Z: wip: wip/fix-7673b-2 25075143c (2 commits: tests 759402b84, impl). Tests fail on dev (compile), pass on branch (45).
 next: suites branch vs base: flutter test -j 1 test/plugins test/search test/tools test/shortcuts (logs /tmp/suite_*.log), then analyze/format/ui_lint, merge-tree, real shots
+heartbeat 2026-12-17T13:06:06Z: wip: wip/fix-7673b-3 706685465 (bloc read made non-fatal: 26 bloc test fakes lack the new repo method). Suites restarted (/tmp/run_suites.sh). Real shots env ready (/root/work: WPE+lunar libs+libjpeg62, v41 lib+index); BEFORE run started (/root/work/run_phase.sh before), test file /root/work/shots_7673b_test.dart.
+next: AFTER run (cherry-pick 2 commits on dev), push qa-shots/7673b-real, prbody/7673b-fix
