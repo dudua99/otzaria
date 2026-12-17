@@ -236,3 +236,6 @@ T3 17.12: no unaudited test file left in ta10 (upstream/dev e0293da15).
 ## RUN T2 17.12 12:47Z–12:55Z
 QA queue: no READY -fix without -qa (ta13-22-fix NOT READY = coordinator decision); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request.
 upstream/dev e0293da15 (unchanged since the 09:47Z run); notes/testaudit-openprs.txt unchanged since 16.12. All 2914 *_test.dart under test/ are in a ledger or on the skip list. ta6/ta7/ta10 and every other area: nothing left.
+
+## RUN T2 17.12 21:47Z — the 4 "freed (still skipped)" user_content_import files
+Their only skip-list PR #7286 is CLOSED (search API) and none of the 71 open PRs touches them (heads fetched, diffs read). Changing the earlier "stay skipped" decision: T2 audits them now (batch ta10-20 if non-KEEP), with a note in VERDICT for the coordinator.
