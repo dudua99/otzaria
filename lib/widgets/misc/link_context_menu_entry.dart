@@ -238,9 +238,36 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
     if (!identical(area, _selectionArea)) _registerProtection(area);
   }
 
+  /// האם הכותרת חוזרת על כותרת [LinkHoverPreviewContent.previousLink];
+  /// `null` — אין קטע קודם.
+  Future<bool>? _repeatsPrevious;
+
+  void _updateRepeatsPrevious() {
+    final previous = widget.previousLink;
+    _repeatsPrevious = previous == null
+        ? null
+        : Future.wait([previous.displayReference, link.displayReference]).then(
+            (titles) => commentaryTitleRepeatsPrevious(
+              displayTitle: titles[1],
+              previousLink: previous,
+              previousDisplayTitle: titles[0],
+            ),
+          );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _updateRepeatsPrevious();
+  }
+
   @override
   void didUpdateWidget(LinkHoverPreviewContent oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.link, widget.link) ||
+        !identical(oldWidget.previousLink, widget.previousLink)) {
+      _updateRepeatsPrevious();
+    }
     if (!identical(oldWidget.link, widget.link) ||
         oldWidget.selectionSource?.scope != widget.selectionSource?.scope) {
       _registerProtection(_selectionArea);
@@ -281,64 +308,67 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
         final scrollPadding = LinkPreviewOverlay.scrollPaddingOf(context);
         Widget padded(Widget child) =>
             Padding(padding: scrollPadding, child: child);
-        final previousLink = widget.previousLink;
         final title = FutureBuilder<String>(
-          future: previousLink?.displayReference,
-          builder: (context, previous) => FutureBuilder<String>(
-            future: link.displayReference,
-            builder: (context, snapshot) {
-              var title = snapshot.data ?? link.fallbackDisplayReference;
-              if (commentaryTitleRepeatsPrevious(
-                displayTitle: title,
-                previousLink: previousLink,
-                previousDisplayTitle: previous.data,
-              )) {
-                return const SizedBox.shrink();
-              }
-              if (profile.replaceHolyNames) {
-                title = utils.replaceHolyNames(
-                  title,
-                  style: profile.holyNameStyle,
-                );
-              }
-              final titleStyle = TextStyle(
-                fontSize: compactPreviewTitleFontSize(fontSize),
-                fontWeight: FontWeight.bold,
-                fontFamily: AppFonts.renderFontFamily(
-                  settingsState.commentatorsFontFamily,
-                ),
-                color: colorScheme.primary,
+          future: link.displayReference,
+          builder: (context, snapshot) {
+            var title = snapshot.data ?? link.fallbackDisplayReference;
+            if (profile.replaceHolyNames) {
+              title = utils.replaceHolyNames(
+                title,
+                style: profile.holyNameStyle,
               );
-              final titleText = compact
-                  ? Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: titleStyle,
-                    )
-                  : OverflowTooltipText(
-                      text: title,
-                      maxLines: 2,
-                      style: titleStyle,
-                    );
-              if (onOpen == null) return titleText;
-              return InkWell(
-                onTap: onOpen,
-                child: Row(
-                  children: [
-                    Expanded(child: titleText),
-                    const SizedBox(width: AppTokens.spaceSM),
-                    Icon(
-                      FluentIcons.open_24_regular,
-                      size: compact ? AppTokens.iconXS : AppTokens.iconSM,
-                      color: colorScheme.primary,
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
+            }
+            final titleStyle = TextStyle(
+              fontSize: compactPreviewTitleFontSize(fontSize),
+              fontWeight: FontWeight.bold,
+              fontFamily: AppFonts.renderFontFamily(
+                settingsState.commentatorsFontFamily,
+              ),
+              color: colorScheme.primary,
+            );
+            final titleText = compact
+                ? Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: titleStyle,
+                  )
+                : OverflowTooltipText(
+                    text: title,
+                    maxLines: 2,
+                    style: titleStyle,
+                  );
+            if (onOpen == null) return titleText;
+            return InkWell(
+              onTap: onOpen,
+              child: Row(
+                children: [
+                  Expanded(child: titleText),
+                  const SizedBox(width: AppTokens.spaceSM),
+                  Icon(
+                    FluentIcons.open_24_regular,
+                    size: compact ? AppTokens.iconXS : AppTokens.iconSM,
+                    color: colorScheme.primary,
+                  ),
+                ],
+              ),
+            );
+          },
         );
+        final repeatsPrevious = _repeatsPrevious;
+        final shownTitle = repeatsPrevious == null
+            ? title
+            : FutureBuilder<bool>(
+                future: repeatsPrevious,
+                // עד שהכתובות נטענות משווים את החלופיות, כדי שלא תהבהב כותרת.
+                initialData: commentaryTitleRepeatsPrevious(
+                  displayTitle: link.fallbackDisplayReference,
+                  previousLink: widget.previousLink,
+                  previousDisplayTitle: null,
+                ),
+                builder: (context, repeats) =>
+                    repeats.data ?? false ? const SizedBox.shrink() : title,
+              );
         return LayoutBuilder(
           builder: (context, constraints) => Column(
             mainAxisSize: MainAxisSize.min,
@@ -352,11 +382,11 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                   child: SingleChildScrollView(
                     primary: false,
                     padding: scrollPadding,
-                    child: title,
+                    child: shownTitle,
                   ),
                 )
               else
-                padded(title),
+                padded(shownTitle),
               padded(
                 Divider(
                   height: compact ? AppTokens.spaceSM : AppTokens.spaceMD,
