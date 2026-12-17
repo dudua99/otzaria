@@ -5,6 +5,16 @@
 window.TRANSLATIONS = window.TRANSLATIONS || {};
 window.TRANSLATIONS.en = {
   'לא ניתן להתחיל את הפעולה כרגע. נסו שוב': 'Cannot start the operation right now. Please try again.',
+  // ── הבהרה בראש החנות (Otzaria/otzaria#7673) ──
+  'לתשומת ליבכם!': 'Please note!',
+  'התוספים מפותחים על ידי מפתחים עצמאיים ואינם חלק רשמי מתוכנת אוצריא.':
+    'Plugins are developed by independent developers and are not an official part of Otzaria.',
+  'התקנה מרובה של תוספים עלולה להכביד על התוכנה, ליצור התנגשויות בין תוספים ולפגוע בחוויית השימוש.':
+    'Installing many plugins may slow the app down, cause conflicts between plugins and harm the user experience.',
+  'מומלץ להתקין רק תוספים הנחוצים לכם ולהסיר תוספים שאינם בשימוש.':
+    'Install only the plugins you need, and remove plugins you no longer use.',
+  'בכל תקלה הנובעת מתוסף, יש לפנות למפתח התוסף. התקנת התוספים והשימוש בהם הם באחריות המשתמש.':
+    "For any problem caused by a plugin, contact the plugin's developer. Installing and using plugins is at the user's own responsibility.",
   // ── סרגל הכותרת והפילטרים ──
   'חנות תוספים': 'Plugin Store',
   'רענן רשימה': 'Refresh list',

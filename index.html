@@ -827,6 +827,13 @@
     }
     .detail-notice svg { width: 20px; height: 20px; margin-top: 1px; }
 
+    /* הבהרה קבועה בראש החנות: התוספים אינם חלק רשמי מאוצריא (Otzaria/otzaria#7673).
+       אותו נוסח מוצג גם בחלון אישור ההתקנה שבאוצריא. */
+    .store-disclaimer { margin: 16px 20px 0; }
+    .store-disclaimer p { margin: 0; }
+    .store-disclaimer p + p { margin-top: 4px; }
+    .store-disclaimer strong { display: block; margin-bottom: 2px; }
+
     /* גוף העמוד — אזורים עם כותרת וקישוט, ברווח אחד קבוע ביניהם */
     .detail-sections { display: flex; flex-direction: column; gap: 40px; margin-top: 40px; }
     .detail-section { min-width: 0; }
@@ -1069,6 +1076,17 @@
 </header>
 
 <main class="app-content" id="app-content">
+
+<div id="store-disclaimer" class="detail-notice store-disclaimer" role="note">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+  <div>
+    <strong data-t="לתשומת ליבכם!">לתשומת ליבכם!</strong>
+    <p data-t="התוספים מפותחים על ידי מפתחים עצמאיים ואינם חלק רשמי מתוכנת אוצריא.">התוספים מפותחים על ידי מפתחים עצמאיים ואינם חלק רשמי מתוכנת אוצריא.</p>
+    <p data-t="התקנה מרובה של תוספים עלולה להכביד על התוכנה, ליצור התנגשויות בין תוספים ולפגוע בחוויית השימוש.">התקנה מרובה של תוספים עלולה להכביד על התוכנה, ליצור התנגשויות בין תוספים ולפגוע בחוויית השימוש.</p>
+    <p data-t="מומלץ להתקין רק תוספים הנחוצים לכם ולהסיר תוספים שאינם בשימוש.">מומלץ להתקין רק תוספים הנחוצים לכם ולהסיר תוספים שאינם בשימוש.</p>
+    <p data-t="בכל תקלה הנובעת מתוסף, יש לפנות למפתח התוסף. התקנת התוספים והשימוש בהם הם באחריות המשתמש.">בכל תקלה הנובעת מתוסף, יש לפנות למפתח התוסף. התקנת התוספים והשימוש בהם הם באחריות המשתמש.</p>
+  </div>
+</div>
 
 <div id="filters">
   <div class="search-field">
