@@ -3,3 +3,9 @@ claim: fix-7057d — worker 00-F
 instructions: FIX.md + notes/7057d.md
 wip: wip/fix-7057d (none yet)
 next: setup + read #7057/#7073/#7549
+2026-12-17T04:55:40Z progress:
+done so far:
+- branch fix/library-update-fat32-delta-7057 from upstream/dev 03ad28b55 (local, nothing to save yet); Flutter 3.50.1 in ~/sdk
+- finding: ypl ee562cd25 (16.12) REMOVED the delta FAT32 pre-check on purpose ("patch size alone does not block delta"); only the full-download block remains
+- finding (python sqlite3 + RLIMIT_FSIZE simulating FAT32): in WAL mode the delta COMMIT succeeds (frames in -wal), checkpoint fails with disk I/O error, journal_mode=DELETE fails, DB stays WAL with committed data; on dev _applyStepInQueue only logs the DELETE failure → update reported as success, and every startup normalizeJournalModeForReadOnly retries the full checkpoint (slow) and fails
+next: read seforim_library_updater PatchApplier (git dep) for commit/checkpoint; write failing test through _applyStepInQueue with a size-limited volume
