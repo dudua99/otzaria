@@ -3,3 +3,4 @@ wip: wip/fix-7673b (not yet)
 instructions: FIX.md + notes/7673b.md + notes/7673_issue.md
 done so far: nothing yet
 next: map plugin permission/contribution infrastructure, write failing tests
+heartbeat 2026-12-17T12:40:29Z: design — area toggles already exist as permissions (reader.toolbar/reader.context_menu/app.shortcuts/search.dialog/search.field_actions); adding new host table plugin_ui_component_block (kept on upgrade, deleted on uninstall) + PluginUiComponentsPolicy (ChangeNotifier) filtered in registries getAll/actionsFor; UI: card "רכיבי ממשק" in PluginSettingsScreen with area tiles + per-component switches (>=2 components).
