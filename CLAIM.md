@@ -17,3 +17,4 @@ heartbeat: 2026-12-17T20:36:40Z (loop)
 next: counts, merge-tree recheck, prbody/7663b-fix
 heartbeat: 2026-12-17T20:51:44Z (loop)
 heartbeat: 2026-12-17T21:06:47Z (loop)
+2026-12-17T21:09:35Z done: prbody/7663b-fix 89939ac9ae506acfe348d62e5e68084ba0209593 (READY; branch fix/marker-toggle-remember-7663 @ c44385898; shots qa-shots/7663-real 61c8371ba)
