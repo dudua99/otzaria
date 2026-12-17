@@ -10,3 +10,8 @@ wip: wip/fix-4394f (none yet)
 next: setup flutter, read #7346/#4394 threads + notes 4394d4/d5, failing spacing test
 2026-12-17T07:24:13Z progress (00-B): flutter 3.50.1 in ~/sdk; branch feat/commentary-marker-spacing-4394f from upstream/dev 389c137e4 (local). Measured space widths of all bundled fonts (TextPainter). Downloading library v42 DB to ~/lib42.
 next: decide gap design for note א (marker always before following word; trailing gap = marker-element space), failing layout test, fix; then note ב table
+2026-12-17T07:37:21Z progress (00-B):
+wip: wip/fix-4394f b24724b82 (a682c4b06 failing spacing test + b24724b82 fix note א)
+done so far:
+- note א: root = Skia justify gives EVERY breaking space (U+0020/2009/2005) the same width; only NBSP keeps width. Fix: trailing gap after marker = U+00A0 in marker element; anchor on the space before a word moves onto the word (_movePointsOntoNextWord). test/book_common/utils/link_anchor_marker_spacing_test.dart (real fonts) fails on dev 7/12, passes. Updated old tests (round4, markers, tiers, print, display contract). book_common+printing+smart_text+divine_names green.
+next: note ב (square/rashi pairs table, separate commit) using v42 DB in ~/lib42 (downloading), then suites branch vs base, shots, BODY/VERDICT
