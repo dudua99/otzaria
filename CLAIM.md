@@ -9,3 +9,4 @@ next: suites test/find_ref test/migration test/book_aliases test/data_providers 
 2026-12-17T23:45:16Z progress: wip/fix-7721b 4659972d9 (fix + Expando token-set cache, 4/4 new tests pass; merge-tree clean vs dev 319b6c27a and 67 open PRs)
 running: flutter test -j 1 test/find_ref test/migration test/book_aliases test/data_providers test/user_content_import (branch in /home/user/otzaria, base in ../base @319b6c27a) — rerun if lost
 next: counts, ui_lint, final branch fix/toc-spelling-fallback-7721 (2 commits), BODY/VERDICT -> prbody/7721b-fix
+2026-12-17T23:52:07Z done: prbody/7721b-fix 3e6ca5c788f29d8411f4893bdbddf78036d9bf07 (READY, fix/toc-spelling-fallback-7721 @ 1d3a386cc)
