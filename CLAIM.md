@@ -3,3 +3,7 @@ claim qa-7734
 wip: wip/qa-7734 (none yet)
 instructions: QA.md + notes/7734.md
 next: setup flutter, verify test fails on dev
+2026-12-17T23:14:53Z progress:
+done so far: flutter 3.50.1 + libgtk-3-dev + rustup 1.99.0; new test file fails on dev (5 fail/6 pass), passes on branch 11/11.
+finding: REGRESSION — End key on an EMPTY line (text 'a\n\nb', caret on empty line) moves caret to end of previous line on the branch (base: first End stays). Tap past line end and End on empty line give the same (offset-after-\n, upstream) value, so fix via an Action override for ExtendSelectionToLineBreakIntent (no move when extent line is empty).
+next: implement + test, then related suites branch vs base.
