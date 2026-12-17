@@ -258,3 +258,11 @@ upstream/dev 48208cfd8: all 2914 test files are in a ledger or the skip list. Bu
 test/search/reader_highlight_retry_test.dart | kept | T2 17.12 (full read): 6 tests, each one branch of retainReaderHighlightPattern (lib/search/reader_highlight_pattern.dart; callers text_book_bloc, book_preview_panel): fresh engine per retry + 1s/3s delays, cap 3 attempts, close during fetch hands prep to the other reader + cancels request id, close during delay cancels timer (pending-timer check), settled-null not retried, engine-fetch error not retried. No other test file imports it. 6/0.
 test/search/search_navigation_tree_sticky_header_test.dart | kept | T2 17.12 (full read): 7 tests (issue #6818) — pinned header + collapse-all after scroll, left scrollbar gutter, no gutter on mobile, wheel over header scrolls, PageDown/arrow focus, tiny viewport reachability, scroll offset kept across filter. search_navigation_tree_test / _scroll_jump_test cover facets/filtering/jumps, not the header. 7/0.
 test/search/search_scope_menu_hint_test.dart | kept | T2 17.12 (full read): issue #7116, light+dark, fixed hint text + hint colour equals theme hint colour + not replaced on focus; no other test asserts this hint. 2/0.
+
+## RUN T2 17.12 21:47Z–22:50Z (summary)
+QA queue: nothing actionable (ta13-22-fix NOT READY = coordinator decision; ta6-4/ta6-5/ta13-2 -qa NOT READY carry no fix request).
+upstream/dev 48208cfd8: no test file outside ledgers + skip list. NEW: 12 skip-list PRs are closed now and none of the 71 open PRs touches 23 skip-list files → T2 audited all 23 (full read):
+- ta6: 3 files kept (lines above). ta7: 14 files — 13 kept, batch ta7-21 (pdf_book_screen_test REMOVE-DUP x16; prbody/ta7-21-fix READY). ta10: 4 files — 2 kept, batch ta10-20 (REMOVE-DUP x2; prbody/ta10-20-fix READY). Helped ta1 (3 kept) and ta3 (1 kept).
+- Both VERDICTs carry a note: the file is on notes/testaudit-openprs.txt but its PR is closed and no open PR touches it — coordinator may prefer to refresh the list first.
+- Still skipped: link_anchor_markers_test + commentary_print_markers_test (open #7669) and every file whose listed PR is still open (3442 6368 6385 6554 6840 6890 6969 7085).
+Next run: QA ta7-21 and ta10-20 (made by T2 → QA by T1/T3 preferred).
