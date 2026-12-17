@@ -19,25 +19,25 @@ done so far:
 running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
 next: per-table patch.db counts; app probes on v2; jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 
-## auto heartbeat 2026-12-17T00:05:17Z
+## auto heartbeat 2026-12-17T00:25:23Z
 pipeline step: v2-full
 ```
-Info: (DatabaseGenerator) Book 7464 'שו״ת בית יצחק': 2000/5310 lines (37%)
-Info: (DatabaseGenerator) Book 7464 'שו״ת בית יצחק': 3000/5310 lines (56%)
-Info: (DatabaseGenerator) Book 7464 'שו״ת בית יצחק': 4000/5310 lines (75%)
-Info: (DatabaseGenerator) Book 7464 'שו״ת בית יצחק': 5000/5310 lines (94%)
-Info: (DatabaseGenerator) books 1168/2967 (39.3%) · lines 1.7M · toc 352.2K · elapsed 55:44 · eta ~1:25:50
-Info: (DatabaseGenerator) Book 6234 'בית שערים אורח חיים': 1000/5744 lines (17%)
-Info: (DatabaseGenerator) Book 6234 'בית שערים אורח חיים': 2000/5744 lines (34%)
-Info: (DatabaseGenerator) Book 6234 'בית שערים אורח חיים': 3000/5744 lines (52%)
-Info: (DatabaseGenerator) Book 6234 'בית שערים אורח חיים': 4000/5744 lines (69%)
-Info: (DatabaseGenerator) Book 6234 'בית שערים אורח חיים': 5000/5744 lines (87%)
-Info: (DatabaseGenerator) books 1193/2967 (40.2%) · lines 1.7M · toc 355.9K · elapsed 56:44 · eta ~1:24:21
-Info: (DatabaseGenerator) books 1222/2967 (41.1%) · lines 1.8M · toc 360.6K · elapsed 57:47 · eta ~1:22:30
-Info: (DatabaseGenerator) books 1253/2967 (42.2%) · lines 1.8M · toc 365.2K · elapsed 58:47 · eta ~1:20:23
-Info: (DatabaseGenerator) books 1281/2967 (43.1%) · lines 1.8M · toc 369.4K · elapsed 59:47 · eta ~1:18:40
-Info: (DatabaseGenerator) books 1310/2967 (44.1%) · lines 1.9M · toc 372.8K · elapsed 1:00:49 · eta ~1:16:54
+Info: (DatabaseGenerator) Book 8411 'מלא הרועים חלק א': 4000/5572 lines (71%)
+Info: (DatabaseGenerator) Book 8411 'מלא הרועים חלק א': 5000/5572 lines (89%)
+Info: (DatabaseGenerator) books 1890/2967 (63.7%) · lines 2.5M · toc 450.7K · elapsed 1:18:54 · eta ~44:57
+Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 1000/5633 lines (17%)
+Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 2000/5633 lines (35%)
+Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 3000/5633 lines (53%)
+Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 4000/5633 lines (71%)
+Info: (DatabaseGenerator) Book 6631 'משמרות כהונה חלק א': 5000/5633 lines (88%)
+Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 1000/5295 lines (18%)
+Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 2000/5295 lines (37%)
+Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 3000/5295 lines (56%)
+Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 4000/5295 lines (75%)
+Info: (DatabaseGenerator) Book 6632 'משמרות כהונה חלק ג': 5000/5295 lines (94%)
+Info: (DatabaseGenerator) books 1937/2967 (65.2%) · lines 2.5M · toc 459.3K · elapsed 1:20:01 · eta ~42:33
+Info: (DatabaseGenerator) books 1974/2967 (66.5%) · lines 2.6M · toc 463.2K · elapsed 1:21:07 · eta ~40:47
                total        used        free      shared  buff/cache   available
-Mem:              15           7           1           0           6           8
-/dev/vda        252G   46G   23G  67% /
+Mem:              15           7           1           0           6           7
+/dev/vda        252G   47G   22G  69% /
 ```
