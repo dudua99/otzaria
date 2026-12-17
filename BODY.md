@@ -23,7 +23,7 @@ Closes #7664
 חלונית צרה, כהה:
 ![חלונית צרה, כהה: לפני משמאל, אחרי מימין](https://raw.githubusercontent.com/dudua99/otzaria/f20f4f4d8951e5479def57a02ee5d28564720364/panel_before_left_after_right_3_narrow_dark.png)
 
-רוחב ברירת המחדל (350): ללא שינוי. רק 29 פיקסלים שונים, בפס פס הגלילה בקצה החלונית:
+רוחב ברירת המחדל (350): ללא שינוי. רק 29 פיקסלים שונים, בפס הגלילה בקצה החלונית:
 ![רוחב ברירת המחדל: לפני משמאל, אחרי מימין](https://raw.githubusercontent.com/dudua99/otzaria/f20f4f4d8951e5479def57a02ee5d28564720364/panel_before_left_after_right_1_default_light.png)
 
 ## בדיקות
@@ -35,5 +35,8 @@ Closes #7664
   - library_release_network_message ו-library_setup_dialog נכשלו בריצה המלאה תחת עומס (בבסיס בווריאנט אחר). כשמריצים אותן לבד הן עוברות בשני הצדדים: 52/52.
   - בבסיס נכשלות גם שתי הבדיקות החדשות.
 - `dart analyze` ו-`dart format` נקיים, ו-`dart tool/ui_lint_cli.dart` בלי הפרות חדשות.
+
+## להחלטת המתחזקים
+שדות הבחירה של המפרשים והגופן בפאנל עדיין מקצרים את הערך ב"..." ברוחב 220, כמו כל שדה בחירה. התיקון הזה לא נוגע בהם.
 
 <!-- SUITE -->
