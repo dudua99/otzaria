@@ -7,3 +7,4 @@ done so far:
 - table: ב"י [א] מרובע, ב"ח [א] מקורות, ד"מ (א) מקורות; collision check v42: 18364 lines, only נתיבות המשפט (as before)
 next: related suites -j1 on branch & eefcaacf3, analyze/format/ui_lint; then real shots; BODY
 heartbeat: 2026-12-17T19:34:46Z
+heartbeat: 2026-12-17T19:50:09Z (loop)
