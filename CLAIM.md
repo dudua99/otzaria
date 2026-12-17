@@ -17,3 +17,5 @@ next: wait suites + shots; build final branch (rebase --autosquash), push feat/p
 heartbeat: 2026-12-17T13:11:01Z (loop; suites running: /home/user/work/run_suite.sh <dir> <log> on branch + ../base)
 heartbeat: 2026-12-17T13:26:04Z (loop; suites running: /home/user/work/run_suite.sh <dir> <log> on branch + ../base)
 heartbeat: 2026-12-17T13:41:08Z (loop; suites running: /home/user/work/run_suite.sh <dir> <log> on branch + ../base)
+
+done: prbody/7673a-fix 82d0641c1bea3490c2218096460cc571ac702661 (branch feat/plugin-permission-hibernation-7673 @ 1df5a08f9, VERDICT READY; shots qa-shots/7673-real 37333e023, prbody/7673a-shots e1fe0e3a0) 2026-12-17T13:42:22Z
