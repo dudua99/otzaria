@@ -4,7 +4,9 @@ set -o pipefail
 W=/home/user/work; cd $W
 step(){ echo "##### STEP $1 $(date -u +%FT%TZ)"; echo "$1" > $W/STEP; }
 while ! grep -q EXTRACT-DONE extract.log; do sleep 30; done
+grep -q ALL-DONE dl.log || { echo FAIL download; exit 1; }
 rm -f in/sefaria-archive.tar.zst in/otzaria_latest.zip
+for t in v1 v2; do mkdir -p $t/generator/otzariasqlite/build/acronymizer; cp in/acronymizer.db $t/generator/otzariasqlite/build/acronymizer/acronymizer.db || exit 1; done
 if [ ! -f done.v1 ]; then step v1-full; rm -rf v1/build; mkdir -p v1/build; zstd -dq in/seed.buildstate.zst -o v1/build/seforim.db.buildstate || exit 1
   bash run.sh v1 full || { echo FAIL v1; exit 1; }; touch done.v1; fi
 if [ ! -f done.v2 ]; then step v2-full; rm -rf v2/build; mkdir -p v2/build; cp v1/build/seforim.db.buildstate v2/build/seforim.db.buildstate || exit 1

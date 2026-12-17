@@ -1,0 +1,50 @@
+tables only in v1: []
+tables only in v2: []
+alt_toc_entry	rows 485144->485144	only_v1 0	only_v2 0	changed 0
+alt_toc_entry_number	rows 9408->9408	only_v1 0	only_v2 0	changed 0
+alt_toc_structure	rows 1986->1986	only_v1 0	only_v2 0	changed 0
+author	rows 1199->1199	only_v1 0	only_v2 0	changed 0
+banner	rows 118->118	only_v1 0	only_v2 0	changed 0
+book	rows 8394->8394	only_v1 0	only_v2 0	changed 0
+book_acronym	rows 41578->41578	only_v1 0	only_v2 0	changed 0
+book_alias_rule	rows 83->83	only_v1 0	only_v2 0	changed 0
+book_author	rows 7535->7535	only_v1 0	only_v2 0	changed 0
+book_banner	rows 845->845	only_v1 0	only_v2 0	changed 0
+book_base_text	rows 5447->5447	only_v1 0	only_v2 0	changed 0
+book_generation	rows 8305->8305	only_v1 0	only_v2 0	changed 0
+book_has_links	rows 8394->8394	only_v1 0	only_v2 0	changed 0
+book_protection	rows 66->66	only_v1 0	only_v2 0	changed 0
+book_pub_date	rows 6643->6643	only_v1 0	only_v2 0	changed 0
+book_pub_place	rows 1202->1202	only_v1 0	only_v2 0	changed 0
+book_topic	rows 5144->5144	only_v1 0	only_v2 0	changed 0
+book_version	rows 6732->6732	only_v1 0	only_v2 0	changed 0
+category	rows 1494->1494	only_v1 0	only_v2 0	changed 0
+category_closure	rows 5761->5761	only_v1 0	only_v2 0	changed 0
+connection_type	rows 24->24	only_v1 0	only_v2 0	changed 0
+default_commentator	rows 730->730	only_v1 0	only_v2 0	changed 0
+default_targum	rows 5->5	only_v1 0	only_v2 0	changed 0
+generation	rows 6->6	only_v1 0	only_v2 0	changed 0
+line	rows 8052626->8052626	only_v1 0	only_v2 0	changed 0
+line_alt_toc	rows 2657806->2657806	only_v1 0	only_v2 0	changed 0
+line_content	rows 8052626->8052626	only_v1 0	only_v2 0	changed 0
+line_dh	rows 1277583->1277583	only_v1 0	only_v2 0	changed 0
+line_divine_name	rows 157946->157946	only_v1 0	only_v2 0	changed 0
+line_note	rows 303888->303888	only_v1 0	only_v2 0	changed 0
+line_note_divine_name	rows 1154->1154	only_v1 0	only_v2 0	changed 0
+line_ref	rows 7049610->7049610	only_v1 0	only_v2 0	changed 0
+line_toc	rows 8052597->8052597	only_v1 0	only_v2 0	changed 0
+link	rows 4503982->4503982	only_v1 0	only_v2 0	changed 3632
+link_anchor	rows 520105->520105	only_v1 0	only_v2 0	changed 0
+link_coverage	rows 1037277->1037277	only_v1 0	only_v2 0	changed 0
+link_range	rows 124693->124693	only_v1 0	only_v2 0	changed 0
+link_suppressed_side	rows 288714->288714	only_v1 0	only_v2 0	changed 0
+pub_date	rows 444->444	only_v1 0	only_v2 0	changed 0
+pub_place	rows 149->149	only_v1 0	only_v2 0	changed 0
+schema_meta	rows 44->44	only_v1 0	only_v2 0	changed 0
+source	rows 17->17	only_v1 0	only_v2 0	changed 0
+sqlite_stat1	rows 99->99	only_v1 0	only_v2 0	(no pk, set compare)
+sqlite_stat4	rows 2096->2096	only_v1 92	only_v2 92	(no pk, set compare)
+tocEntry	rows 1709226->1709226	only_v1 0	only_v2 0	changed 0
+tocText	rows 255690->255690	only_v1 0	only_v2 0	changed 0
+topic	rows 292->292	only_v1 0	only_v2 0	changed 0
+version_line	rows 1126611->1126611	only_v1 0	only_v2 0	changed 0
