@@ -409,3 +409,5 @@ test/text_book/utils/reading_history_same_heading_test.dart | kept | T2 17.12 fu
 ## T3 17.12 07:38Z — new file on upstream/dev e0293da15 with no ledger line: test/text_book/bloc/empty_toc_left_pane_test.dart. T3 reads it. Others: skip it.
 test/text_book/bloc/empty_toc_left_pane_test.dart | kept | T3 17.12 full read (5 tests, issue #6155): new open without TOC → pane closed; with TOC → open; imported headings (alt-TOC structures) → open; open from search → open; restored tab + clone keep saved pane state. One test per branch of text_book_bloc.dart:1207-1212 / restoredLeftPane; only test of this logic in test/
 T3 17.12: no unaudited test file left in ta1 (upstream/dev e0293da15).
+
+## T2 17.12 22:50Z — freed skip-list files (PRs #7293 #7297 #7303 closed; no open PR touches them). T2 audits: test/text_book/view/combined_view/heading_section_scroll_keeps_selection_test.dart, test/text_book/view/heading_section_source_entry_test.dart, test/text_book/view/toc_navigator_search_expansion_test.dart. Others: skip them.
