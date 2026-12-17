@@ -84,7 +84,10 @@ void main() {
         '<a class="link-anchor" href="otzaria://anchor?ref=3_0">(א)</a> '
         '<a href="otzaria://note?line=7">הערה</a> '
         '<a href="otzaria://inline-link?path=x&amp;index=2&amp;ref=y">ג</a> '
-        '<a href="#footnote-1">1</a> <a href=\'https://example.com\'>א</a>';
+        '<a href="#footnote-1">1</a> <a href=\'https://example.com\'>א</a> '
+        // סמן מקור מוזרק עובר HtmlEscape, שמקודד גם את "/".
+        '<a class="section-source" '
+        'href="otzaria:&#47;&#47;anchor?sourceBook=x&amp;sourceLine=3">[א]</a>';
     expect(
       TextRendererService.processText(
         injected,

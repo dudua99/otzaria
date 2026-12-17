@@ -157,7 +157,7 @@ class TextRendererService {
   static String _dropUnfollowableHrefs(String html) {
     if (!html.contains('href')) return html;
     return html.replaceAllMapped(_anchorHref, (match) {
-      final href = match[2] ?? match[3] ?? match[4]!;
+      final href = utils.decodeHtmlEntities(match[2] ?? match[3] ?? match[4]!);
       return HtmlLinkHandler.canFollow(href) ? match[0]! : match[1]!;
     });
   }
