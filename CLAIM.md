@@ -5,3 +5,4 @@ instructions: QA.md + notes/6893n.md
 done so far: nothing
 next: setup flutter, checkout branch, verify test fails on dev
 2026-12-17T08:23:05Z heartbeat: base fails 3/3 new tests (verified). next: branch tests + related suites + edge cases
+2026-12-17T08:25:34Z heartbeat: branch new tests + 8 extra edge sizes pass. running related suites (list: test/library/view + importers of grid_items/library_browser) branch then base (~/base worktree @9497f8c61)
