@@ -9,3 +9,9 @@ instructions: FIX.md + notes/7731.md
 done so far:
 - test commit 86cece0de: shared helper test/test_helpers/selected_text_drag_keeps_selection.dart + 4 new tests (commentary list, links, PDF panel x2) FAIL on dev 796a8aa69 (selection null after press); 27 existing pass
 next: replace SelectionArea with DragPreservingSelectionArea in commentary_list_base.dart:2496, links_list_view.dart:1249, pdf_commentary_panel.dart:~1292; run related tests branch+base
+2026-12-17T22:37:00Z progress
+wip: wip/fix-7731 bc335b7d8 (test 86cece0de + helper 574018235 + fix bc335b7d8)
+done so far:
+- fix bc335b7d8 (SelectionArea -> DragPreservingSelectionArea in 3 panels); new + existing tests in the 3 files: 31/31 pass on branch
+- running related suite (136 test files from git grep of touched files/SelectableRegion) branch + base (../base worktree), logs /tmp/rel-branch.log /tmp/rel-base.log
+next: compare counts, ui_lint, merge-tree vs open PRs, write prbody/7731-fix
