@@ -77,3 +77,4 @@ heartbeat: 2026-12-17T13:37:03Z (loop) step=cmp last: ##### STEP cmp 2026-12-17T
 heartbeat: 2026-12-17T13:52:06Z (loop) step=compress-v1 last: > Task :generator-common:compressLineContent
 heartbeat: 2026-12-17T14:07:09Z (loop) step=compress-v2 last: > Task :generator-common:compressLineContent
 heartbeat: 2026-12-17T14:22:12Z (loop) step=patch last: > Task :generator-common:producePatchAndVerify
+done: prbody/lib7315r 0d9334d (2026-12-17T14:27:00Z) — VERDICT READY; delta unchanged vs prbody/lib7315 (link 3632 prov 2->0 only, verified). heartbeat loop stopped.
