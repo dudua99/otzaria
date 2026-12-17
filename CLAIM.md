@@ -14,3 +14,8 @@ progress 2026-12-17T23:21:25Z:
 final branch: fix/caret-mixed-direction-line-end-7733 @ e71e9d889 (b53a84c48 test, e71e9d889 fix). new test 10/10 on branch, 6 fail/4 pass on dev; merged with fix/caret-hard-break-end-7734: both test files 21/21.
 running: flutter test -j 1 (files in: grep -rlE "RtlTextField|rtl_text_field.dart|rtl_hard_break_workaround" test) on branch + base worktree ../base (+ new test copied)
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT → prbody/7733-fix
+
+progress 2026-12-17T23:24:53Z:
+final branch: fix/caret-mixed-line-edge-tap-7733 @ 65e744e50 (dac3fc8c5 test, 65e744e50 fix). (fix/caret-mixed-direction-line-end-7733 @ e71e9d889 is an abandoned earlier version using TextField.onTap — conflicted with our PR #7534; ignore it.)
+new test 14/14 branch, 10 fail/4 pass dev; merged with 7734 branch: 25/25. merge-tree vs 67 open PRs: no new conflict.
+running: related suites (49 files) branch+base
