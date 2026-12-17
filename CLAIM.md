@@ -23,3 +23,4 @@ final branch: fix/zohar-daf-volume-7703 @ badfdf9b0 (bfca0ce47 test, badfdf9b0 f
 running: flutter test -j 1 $(related2: 200+ files) on branch (/home/user/otzaria) and base (../base = upstream/dev 796a8aa69 + new test file); logs /tmp/lib43/t2_*.log (local only)
 next: counts → BODY/VERDICT → prbody/7703-fix
 heartbeat: 2026-12-17T23:07:54Z (loop)
+2026-12-17T23:07:58Z done: prbody/7703-fix e4dd70d14 (READY; branch fix/zohar-daf-volume-7703 @ badfdf9b0)
