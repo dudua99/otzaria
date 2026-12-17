@@ -9,3 +9,5 @@ next: debug test hang after fix, then related tests
 next: compare counts, analyze, ui_lint, merge-tree vs open PRs, real shots (SHOTS.md), prbody
 2026-12-17T20:08:47Z progress: restructured to avoid textual conflict with open PR #7528 (YMP112 per-workspace per-book). branch head 40af2b-amended pushed as wip/fix-7663b-r3. merge-tree: no new conflict vs 72 open PRs. Related suites running: /tmp/runrel.sh (branch then ../base), logs /tmp/rel_*.log
 next: counts, analyze, ui_lint, real shots, prbody
+2026-12-17T20:13:54Z progress: real shots running: /home/user/shots/run.sh before|after in worktree /home/user/shotwt (BEFORE=upstream/dev e9d50c3de; AFTER = cherry-pick fix commits). Library v41 (sha verified). Test file in prbody later. Related suites still running (/tmp/runrel.sh).
+next: AFTER phase, push qa-shots/7663-real, prbody/7663b-fix
