@@ -232,3 +232,7 @@ upstream/dev 03ad28b55 (unchanged since the 00:47Z run); notes/testaudit-openprs
 ## T3 17.12 07:38Z — new file on upstream/dev e0293da15 with no ledger line: test/update/update_check_on_resume_test.dart. T3 reads it. Others: skip it.
 test/update/update_check_on_resume_test.dart | kept | T3 17.12 full read (7 tests, #7351 in file doc): resume after 7h re-checks; throttle (30m/2.5h no, 7.5h yes, resume check restarts wait); successful resume cancels offline retry timer; failed Latest counts for throttle but does not block recovery; weekly frequency respected; offline mode blocks; shouldCheckForUpdateOnResume table (interval edge, clock back, not due, 5 busy statuses). Note: :145 (7h → check, status upToDate) is covered jointly by :161 (count) + :221 (status after success) but by no single test — left (headline #7351 scenario, no single stronger parallel)
 T3 17.12: no unaudited test file left in ta10 (upstream/dev e0293da15).
+
+## RUN T2 17.12 12:47Z–12:55Z
+QA queue: no READY -fix without -qa (ta13-22-fix NOT READY = coordinator decision); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request.
+upstream/dev e0293da15 (unchanged since the 09:47Z run); notes/testaudit-openprs.txt unchanged since 16.12. All 2914 *_test.dart under test/ are in a ledger or on the skip list. ta6/ta7/ta10 and every other area: nothing left.
