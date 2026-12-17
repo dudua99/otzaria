@@ -1,0 +1,12 @@
+NOT READY
+NEEDS REPORT: אין בדוח 478cc1ad (0.9.98.3) שום רישום שמבחין בין המסלולים. צריך מהמדווח: (1) רשימת התיקיות ב-C:\ProgramData\otzaria — האם יש index_corrupted_* או index_new_* ליד index, ומה תאריכי היצירה שלהן (12.12 / 16.12 / כל הפעלה); (2) האם הקובץ C:\ProgramData\otzaria\.engine_init_started קיים ומה תוכנו; (3) האם ב-index יש otzaria_index_meta.json ו-meta.json ומה גודל התיקייה; (4) האם החיפוש עובד מיד כשהאינדוקס מסתיים, ונשבר רק אחרי סגירה ופתיחה; (5) האם ב-16.12 הוא לחץ בעצמו על "בניית אינדקס"; (6) האם על אותו מחשב רצה גם גרסה אחרת של אוצריא (0.9.99 / בנייה עצמית מ-dev) על אותה ספרייה ב-ProgramData. הכי טוב: דוח מגרסה 0.9.99 (dev), שבה יש Search Index Open Failure ב-errors.txt וחלק TantivyDataProvider ב-diagnostics (temporaryFallback, compatibility, indexedBooksStatus, load).
+
+מה הוכח מהקוד של 0.9.98.3+809 (בלי ניחוש):
+- ב-0.9.98.3 שום כשל פתיחה, הסגר (_corrupted_ / _new_), סטטוס תאימות או כשל קריאת ספרים לא נכתב ל-errors.txt. רק ריצת אינדוקס איטית נרשמת (IndexingFailureReporter.write). לכן "רק שתי רשומות" לא שולל אף מסלול. רישום Open Failure נוסף רק ב-15579347f, ו-diagnostics של המנוע רק ב-cbe5e8a25. שניהם אחרי 0.9.98.3.
+- ריצה 2 (16.12, הושלמה, 8270/8270) לא רצה על אינדקס זמני: indexAll עוצר ב-requiresManualReindex וב-_blockIndexingOnTempFallback (indexing_repository.dart:446-461) לפני כל כתיבה. היא גם עיבדה את כל 8270 הספרים, וזה קורה רק כש-isBookIndexed=false לכולם. כלומר בתחילת 16.12 המנוע נפתח על תיקייה אמיתית בדיסק, וקריאת הספרים ממנה החזירה ריק.
+- זה מצמצם לשלושה מסלולים: (א) האינדקס הוזז ל-index_corrupted_* אחרי שני כשלי פתיחה ברצף (סנטינל), ונבנה מחדש בתיקייה ריקה; (ב) השינוי של השם נכשל ונפתח index_new_<זמן> חדש (נתיב חדש, ריק); (ג) engine.getIndexedFilePaths זרק חריגה. _loadIndexedFilePaths מחזיר false, אבל _initAll מתעלם מזה ומדליק isInitialized, ולכן isSearchBlockedByMissingIndex חוסם.
+- מסלול (ג) קיים גם ב-upstream/dev 48208cfd8: הקריאה שנכשלה נרשמת רק ב-indexedBooksStatus=failed. הפגם הזה אמיתי, אבל אין ראיה שהוא הסיבה כאן. לכן לא תיקנתי לפי ניחוש.
+- נשללו: הרשאות ProgramData (המתקין נותן users-modify ל-index, ומריץ את ההשקה עם runasoriginaluser — otzaria.iss:129,186). נשלל גם נתיב שמשתנה (_getDefaultIndexPath מחזיר ProgramData\otzaria\index בשני הענפים).
+
+לא נוצר ענף (אין קוד). Refs #7676.
+אחרי התשובות: (א)/(ב) → בדיקה למה הפתיחה נכשלת פעמיים, למשל נעילת אנטי-וירוס על .tantivy-writer.lock. (ג) → תיקון: קריאה שנכשלה לא נחשבת "אין אינדקס", ניסיון חוזר ורישום ל-errors.txt.
