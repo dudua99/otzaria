@@ -11,3 +11,8 @@ heartbeat: 2026-12-17T21:18:35Z
 done so far: flutter 3.50.1 + gtk deps installed; new test fails on base (2/3) passes on branch (3/3)
 finding: load-more error while a facet scroll is pending -> endless LoadMoreResults retry loop (listener re-calls _scrollToPendingFacet, results unchanged, hasMore true)
 next: add failing test + fix in tantivy_search_results.dart, then suites base vs branch
+
+heartbeat: 2026-12-17T21:20:56Z
+wip: wip/qa-7625 46fecdbc2 (also pushed to feat/search-nav-scroll-7625)
+done so far: QA fix commit 46fecdbc2 (no-progress load-more stops pending scroll) + 4th test; analyze/format/ui_lint clean
+next: suites -j 1 branch vs base (test/search test/semantic_search + importers), merge-tree, then prbody/7625-qa
