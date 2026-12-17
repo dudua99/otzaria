@@ -14,3 +14,4 @@ next: full analyze; suites test/plugins + test/settings/l10n + touched dirs bran
 - suites: base (upstream/dev) running in /home/user/base -> /home/user/work/suite_base.log; branch (6fec0962d) in /home/user/wt7673 -> /home/user/work/suite_branch.log; file list /home/user/work/suite_files.txt (test/plugins + 102 importers of touched files), script /home/user/work/run_suite.sh
 - shots: a sub-run builds the Linux app in /home/user/shots_* -> qa-shots/7673-real + prbody/7673a-shots
 next: wait suites + shots; build final branch (rebase --autosquash), push feat/plugin-permission-hibernation-7673, prbody/7673a-fix
+heartbeat: 2026-12-17T13:11:01Z (loop; suites running: /home/user/work/run_suite.sh <dir> <log> on branch + ../base)
