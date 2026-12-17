@@ -13,3 +13,4 @@ next: suite counts, merge-tree vs open PRs, BODY/VERDICT, push branch fast-forwa
 heartbeat: 2026-12-17T20:05:12Z (loop)
 heartbeat: 2026-12-17T20:20:15Z (loop)
 heartbeat: 2026-12-17T20:35:18Z (loop)
+2026-12-17T20:49:13Z done: prbody/4394h-fix 775925afb341cb3e1dfd59b8946bdbced17bfcb7 (branch feat/commentary-marker-spacing-4394f @ 970cafade, shots qa-shots/4394h-real 0156fc6bd)
