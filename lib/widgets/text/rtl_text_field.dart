@@ -346,6 +346,7 @@ class _RtlTextFieldState extends State<RtlTextField> {
       defaultTargetPlatform == TargetPlatform.android;
 
   PointerDeviceKind? _lastPointerKind;
+  Offset? _lastPointerPosition;
   final _verticalCaret = _DefaultVerticalCaretAction();
 
   @override
@@ -389,6 +390,7 @@ class _RtlTextFieldState extends State<RtlTextField> {
       onSubmitted: _hardBreakWorkaroundActive
           ? _handleRawOnSubmitted
           : widget.onSubmitted,
+      onTap: isRtl ? _snapTapPastLineEdge : null,
       autofocus: shouldUseAutofocus,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
@@ -543,6 +545,7 @@ class _RtlTextFieldState extends State<RtlTextField> {
     return Listener(
       onPointerDown: (event) {
         _lastPointerKind = event.kind;
+        _lastPointerPosition = event.position;
         if (event.buttons == 2) {
           _showContextMenu(context, event.position);
         }
@@ -809,6 +812,42 @@ class _RtlTextFieldState extends State<RtlTextField> {
       offset: forward ? grapheme.end : grapheme.start,
       affinity: forward ? TextAffinity.upstream : TextAffinity.downstream,
     );
+  }
+
+  /// לחיצה מעבר לקצה החזותי של שורה עם טקסט RTL מציבה את הסמן בקצה הלוגי
+  /// שלה: משמאל — סוף השורה, מימין — תחילתה. בקצה של שורה שמתחילה או
+  /// מסתיימת במילה LTR המנוע מחזיר את קצה המילה (flutter/flutter#196327),
+  /// והקלדה נכנסת לפניה (issue #7733).
+  void _snapTapPastLineEdge() {
+    final point = _lastPointerPosition;
+    final editable = _editable;
+    final selection = _boundController.selection;
+    if (point == null || editable == null || !selection.isCollapsed) return;
+    final render = editable.renderEditable;
+    final text = _boundController.text;
+    final line = render.getLineAtOffset(selection.extent);
+    var end = line.end;
+    while (end > line.start &&
+        (text.codeUnitAt(end - 1) == 10 || text.codeUnitAt(end - 1) == 13)) {
+      end--;
+    }
+    final boxes = render.getBoxesForSelection(
+      TextSelection(baseOffset: line.start, extentOffset: end),
+    );
+    if (!boxes.any((box) => box.direction == TextDirection.rtl)) return;
+    final x = render.globalToLocal(point).dx;
+    final TextSelection target;
+    if (boxes.every((box) => x < box.left)) {
+      target = TextSelection.collapsed(
+        offset: end,
+        affinity: TextAffinity.upstream,
+      );
+    } else if (boxes.every((box) => x > box.right)) {
+      target = TextSelection.collapsed(offset: line.start);
+    } else {
+      return;
+    }
+    if (target != selection) _boundController.selection = target;
   }
 
   /// מרכז הסמן ב-[position] בקואורדינטות של [render], כולל הגלילה.
