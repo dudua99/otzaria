@@ -294,3 +294,5 @@ test/navigation/reading_tab_strip_inline_drag_test.dart | kept | T2 17.12 full r
 ## T3 17.12 01:55Z — QA ta8-1 READY (prbody/ta8-1-qa): the merge in batch ta8-1 is valid (both mutations reproduced; test/navigation 752/1 → 751/1, coverage lost 0). T2's "kept" line for reading_tab_strip_inline_drag_test.dart above was written on the dev version in parallel; batch ta8-1 supersedes it.
 
 ## T3 17.12 07:37Z — new file on upstream/dev 9497f8c61 with no ledger line: test/shortcuts/find_result_shortcuts_test.dart. T3 reads it. Others: skip it.
+test/shortcuts/find_result_shortcuts_test.dart | kept | T3 17.12 full read (1 macOS test, #7440 widget): F3 caught before the reader binding, settings change applies at once (f8), alt+a with Option character left to the text field (handled false, focus kept, book binding not fired). Only test of FindResultShortcuts. Gap noted (not a weak test): onPrevious / shift+F3 path has no test
+T3 17.12 07:47Z: no unaudited test file left in ta8.
