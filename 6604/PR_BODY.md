@@ -63,7 +63,7 @@ GenerateHavroutaLinks מקשר לגמרא רק פסקאות של חברותא ש
 - נבדקו 12 רצפים מספרים שונים, וכולם הסבר של אותה שורת גמרא.
 - ב-7 מקומות תווית "מתניתין:" יושבת בין שני קישורים לאותה שורה, כי הפסקה שאחריה עוגנה בטעות לגמרא הקודמת. לכן רצף עם תווית משנה לא מורחב.
 
-- `:otzariasqlite:jvmTest` על הענף (בסיס `otzaria` 616a2ab9): 287 עברו, 0 נכשלו, 0 דולגו, כולל HavroutaSandwichRunsTest 6/6, HavroutaCuratedContinuationsTest ו-HavroutaWordCoverageTest. בקומיט הבדיקה לבד HavroutaSandwichRunsTest לא מתקמפל (`Unresolved reference 'extendHavroutaSandwichRuns'`; הפונקציה נוספת בקומיט התיקון).
+- `:otzariasqlite:jvmTest` על הענף (בסיס `otzaria` 616a2ab9): 287 עברו, 0 נכשלו, 0 דולגו, כולל HavroutaSandwichRunsTest 6/6, HavroutaCuratedContinuationsTest 4/4, HavroutaWordCoverageTest 7/7 ו-HavroutaRealignTest 12/12. בקומיט הבדיקה לבד HavroutaSandwichRunsTest לא מתקמפל (`Unresolved reference 'extendHavroutaSandwichRuns'`; הפונקציה נוספת בקומיט התיקון).
 
 ## מול השינויים האחרונים ב-`otzaria`
 - מאז 1ccca151 לא השתנה הקוד שיוצר את קישורי החברותא (`GenerateHavroutaLinks.kt`, `HavroutaCuratedContinuations.kt`). השינוי היחיד ב-otzariasqlite הוא #232: '<' שאינו תגית נשמר כ-`&lt;`. בדקתי בקלטים של v43: אין '<' כזה באף אחד מ-38 ספרי החברותא, ולא בשום קובץ של מסכתות הבבלי ושל ירושלמי שקלים בייצוא ספריא. לכן הקלט של יצירת הקישורים לא משתנה.
