@@ -1,8 +1,9 @@
-claim fix-7666 by worker 00-D (started 2026-12-17T12:3xZ)
+claim fix-7666 by worker 00-D
 instructions: FIX.md + notes/7666.md
-wip: wip/fix-7666 0932e9d3d
+wip: wip/fix-7666 c93c60d5c (test 0932e9d3d + fix c93c60d5c on upstream/dev e0293da15)
 done so far:
-- reproduced: Flutter SelectionUtils.adjustDragOffset maps a point level with a line but beside the text to the paragraph start/end (LTR-biased: RTL left-of-text -> paragraph start). Narrow panel: padding 16px so the pointer leaves the text quickly.
-- failing tests committed 0932e9d3d: simple_text_viewer_test 'issue #7666' (mouse+stylus) + selection_drag_beside_line_test (rtl+ltr)
-next: fix in lib/text_book/view/selection/drag_preserving_selection.dart (_DeferredSelectable: clamp SelectionEdgeUpdateEvent x into the text row of the RenderParagraph at that y), suites, shots
-heartbeat: 2026-12-17T12:37:36Z
+- root cause: Flutter SelectionUtils.adjustDragOffset maps a point level with a line but beside the text to paragraph start/end (RTL left -> paragraph start)
+- fix: lib/widgets/selection/selection_edge_row_clamp.dart clampEdgeToTextRow, used in DragPreservingSelectableRegion (_DeferredSelectable) and PenSelectionGestures; new tests pass (4)
+- running: suites branch vs base: /home/user/work/suite.sh <dir> <log> over test/text_book test/widgets test/pdf_book test/tzurat_hadaf test/book_common -j 1
+next: suite counts, ui_lint, merge-tree vs open PRs, real shots per notes/linuxshots/SHOTS.md, prbody/7666-fix
+heartbeat: 2026-12-17T12:42:33Z
