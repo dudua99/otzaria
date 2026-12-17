@@ -1662,6 +1662,25 @@ void main() {
       );
 
       blocTest<IndexingBloc, IndexingState>(
+        'ריצה שמתחילה מציגה את הבחירה השמורה גם לפני החלפת המנוע',
+        build: _FakeIndexingBloc.new,
+        act: (bloc) async {
+          await chooseMode(IndexingResourceMode.economy);
+          bloc.add(StartIndexing(libraryWithBooks(2)));
+        },
+        expect: () => [
+          const IndexingInProgress(
+            booksProcessed: 0,
+            totalBooks: 2,
+            isCreatingIndex: false,
+            isEconomy: true,
+          ),
+          const IndexingComplete(),
+        ],
+        verify: (bloc) => expect(repositoryOf(bloc).economyValues, isEmpty),
+      );
+
+      blocTest<IndexingBloc, IndexingState>(
         '"אוטומטי" משאיר את מצב המנוע',
         seed: () => inProgress,
         build: _FakeIndexingBloc.new,
