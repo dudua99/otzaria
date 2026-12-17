@@ -271,3 +271,7 @@ QA: nothing pending (ta13-23 now has a READY -qa; ta13-22 fix / ta13-2, ta6-4, t
 
 ## RUN T3 17.12 19:20Z upstream/dev e9d50c3de (only a CI commit since e0293da15, no test/ change)
 QA: nothing pending (no READY -fix without -qa; ta13-22 fix / ta13-2, ta6-4, ta6-5 qa NOT READY = coordinator decisions, no fix request). All 2914 *_test.dart under test/ are in a ledger or on the open-PR skip list. Nothing left to audit.
+
+## RUN T3 17.12 22:20Z upstream/dev 796a8aa69 (60 commits since e9d50c3de; 3 new test files: 1 in ta13, 1 in ta2, 1 in ta4)
+QA: nothing pending (no READY -fix without -qa; ta13-22 fix NOT READY = coordinator decision).
+test/find_ref/find_ref_whole_word_before_prefix_test.dart | kept | T3 17.12 (all 3 bodies read; exact-order asserts; no other test names #7584 / לבוש החור. Mutations in find_ref_ranking.dart compareFindRefRelevance: drop `if (wholeCmp != 0) return wholeCmp;` → only test 1 fails (tests 2/3 still pass: a later key gives the same order for "לבוש" alone; "לבושי" decided by match class); reverse the wholeCmp direction → tests 1+2 fail. Test 3 is the opposite-direction guard (לבוש החור is in its results). 3/3 on dev.)
