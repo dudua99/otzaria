@@ -15,3 +15,9 @@ heartbeat: 2026-12-17T19:35:04Z
 - patch.db verified: only upsert_link 3632 (all baseProvenance 0), 57 target books, 3435 target lines; other tables empty
 - v43 release DB downloaded (sha a571e895... ok), decompressing to /home/user/qa/rel for spot-checks
 running: /tmp/claude-0/-home-user-otzaria/a48f58a3-45e6-5050-b22e-df10b065ff96/scratchpad/seq.sh (DeclaredBase tests at a60cc294,178203a5,1b331476,58047717), then jvmTest on rebased scratch (82a05b19 + 5)
+heartbeat: 2026-12-17T19:40:27Z
+- rebased (82a05b19 + 5 cherry-picks, local only): :sefariasqlite:jvmTest 1334/0/0
+- spot-check 20 random patch links on v43 release DB: all 20 same link row in v43, prov 2, base se'if != Seifim leaf, the leaf's se'if link stays 2. 3855 lines confirmed.
+- finding: PR_BODY "118 in books without Seifim" — TSV gives 157 in the 5 untouched books (no Seifim in v43 release)
+running: before-fix DeclaredBase tests (seq.sh)
+next: write VERDICT.md, push prbody/lib7315r-qa
