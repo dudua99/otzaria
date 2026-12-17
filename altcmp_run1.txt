@@ -1,0 +1,3 @@
+structures (bookId,key): 1986; identical content 1984 (of which structure id changed: 32); different 2
+DIFFERENT: (5966, 'Seifim') v1 entries 0 v2 entries 506 v1 leaves 0 v2 leaves 442 line_alt_toc 0 -> 2413
+DIFFERENT: (7919, 'Seifim') v1 entries 0 v2 entries 414 v1 leaves 0 v2 leaves 342 line_alt_toc 0 -> 1461

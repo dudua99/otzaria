@@ -1,0 +1,9 @@
+READY
+lib7315 (#7315) — Otzaria/SeforimLibrary PR from dudua99/SeforimLibrary fix/declared-base-per-section-7315 @88bd3a37 (4 commits: test, fix, test, fix) on upstream otzaria 1ccca151 (current head). Title and body: PR_BODY.md.
+- Root cause: computeBaseProvenance (SefariaLinksImporter.kt) sets 2 per book pair (base_text_titles), not per line. It has been like this since 95796c04 (14.7.2026). So an in-text citation of another se'if is also a "declared base", and the app (#6296) leaves the label unlinked.
+- Full build + delta (SHARED with lib7317, v43 inputs, v2 seeded with v1's final buildstate): producePatchAndVerify verified, upserts=8428 deletes=0. This change's rows are ONLY upsert_link 3,632, baseProvenance 2->0, every other column equal (57 SA commentaries, 3,435 lines). Everything else in the delta is #7317 alt_toc of 5966/7919. Full SQL compare of every table: nothing else.
+- Ambiguous paragraphs: 4,197 / 62 books -> 762 / 27 books. The 762 are left by the conservative rules (118 in books without Seifim; citation-opened leaves; ranges; no single match).
+- App path (upstream/dev c9c41a09b): 3,432 labels newly linked, 3,432/3,432 to the marker's se'if; 0 previously-linked changed or lost. 3855: 7452/7454/7456/7458/7470 resolve to the marker's section; 7468 stays unlinked by design (citation-opened leaf).
+- Tests: :sefariasqlite:jvmTest 1,278 passed / 0 failed / 0 skipped (11 new). Each test commit fails before its fix (does not compile against the old API).
+- Not checked: app line text/inline markers on COMPRESSED DBs (the flutter test env lacks the zstd plugin). Markers were taken from v1 before compression; the alt-toc tables are identical. Upstream main was not run alone; its count is derived (1,267).
+- Run 1 (discarded, methodology error: v2 not seeded with v1's final buildstate) is described in DELTA.md.
