@@ -16,6 +16,8 @@ import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/tool_tab.dart';
 import 'package:otzaria/tools/tool_catalog_entry.dart';
 import 'package:otzaria/tools/tool_query.dart';
+import 'package:otzaria/plugins/services/plugin_hibernation.dart';
+import 'package:otzaria/tools/built_in_tools_catalog.dart';
 
 export 'package:otzaria/tabs/models/tool_tab.dart'
     show
@@ -32,6 +34,7 @@ void openToolTab(
   ToolCatalogEntry entry, {
   ToolQuery? query,
 }) {
+  if (entry.plugin != null) PluginUsageTracker.record(entry.toolId);
   context.read<TabsBloc>().add(
     OpenOrFocusTab(
       ToolTab(toolId: entry.toolId, title: entry.label, query: query),
@@ -150,6 +153,7 @@ String _dispatchInstanceTab(
   bool inBackground = false,
   bool anchorClone = false,
 }) {
+  PluginUsageTracker.record(tab.toolId);
   final tabsBloc = context.read<TabsBloc>();
   if (adjacentTo == null) {
     tabsBloc.add(OpenOrFocusTab(tab, insertAdjacent: insertAdjacent));
@@ -192,6 +196,7 @@ void openToolTabById(
     case ToolAvailable(:final entry):
       openToolTab(context, entry, query: query);
     case ToolUnavailable(reason: ToolUnavailableReason.loading):
+      if (!isBuiltInToolId(toolId)) PluginUsageTracker.record(toolId);
       context.read<TabsBloc>().add(
         OpenOrFocusTab(
           ToolTab(

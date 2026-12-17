@@ -13,6 +13,7 @@ import 'package:otzaria/plugins/services/plugin_runtime_dispatcher.dart';
 import 'package:otzaria/plugins/utils/plugin_icon_resolver.dart';
 import 'package:otzaria/widgets/misc/app_popup_menu.dart';
 import 'package:provider/provider.dart';
+import 'package:otzaria/plugins/services/plugin_hibernation.dart';
 
 /// ביצוע פעולת host דקלרטיבית של פריט תפריט הקשר (`item.action`) —
 /// מסופק ע"י DeclarativePluginHost, בלי להעיר את מנוע התוסף.
@@ -209,25 +210,33 @@ AppContextMenuEntry _buildEntry({
           label: color.label,
           icon: pluginIconFromName(color.icon),
           selected: color.selected,
-          onTap: () => withSelection(
-            (selection) => dispatcher.dispatchEventToPlugin(
-              pluginId,
-              item.onColorClickEvent ?? 'contextMenu.colorClicked',
-              {
-                'itemId': item.id,
-                'colorId': color.id,
-                'color': color.color,
-                'selection': PluginDivineNamesPayload.select(
-                  selection,
-                  raw: item.rawDivineNames,
+          onTap: () => withSelection((selection) {
+            PluginUsageTracker.record(pluginId);
+            unawaited(
+              dispatcher.dispatchEventToPlugin(
+                pluginId,
+                item.onColorClickEvent ?? 'contextMenu.colorClicked',
+                {
+                  'itemId': item.id,
+                  'colorId': color.id,
+                  'color': color.color,
+                  'selection': PluginDivineNamesPayload.select(
+                    selection,
+                    raw: item.rawDivineNames,
+                  ),
+                },
+                preferBackground: true,
+                viewId: viewId,
+                windowKeys: windowKeys,
+                instanceId: _targetInstanceId(
+                  dispatcher,
+                  pluginId,
+                  item,
+                  viewId,
                 ),
-              },
-              preferBackground: true,
-              viewId: viewId,
-              windowKeys: windowKeys,
-              instanceId: _targetInstanceId(dispatcher, pluginId, item, viewId),
-            ),
-          ),
+              ),
+            );
+          }),
         ),
     ]);
   }
@@ -332,6 +341,7 @@ Future<void> dispatchPluginContextMenuItemClick({
   required Map<String, dynamic> selection,
   PluginSelectionActionDispatcher? selectionActionDispatcher,
 }) async {
+  PluginUsageTracker.record(pluginId);
   final payload = _clickPayload(item: item, selection: selection);
   if (item.action case final action?) {
     await selectionActionDispatcher?.call(pluginId, action, payload);

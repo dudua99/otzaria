@@ -38,6 +38,7 @@ import 'package:otzaria/plugins/services/plugin_condition_evaluator.dart';
 import 'package:otzaria/plugins/services/plugin_in_book_search_service.dart';
 import 'package:otzaria/plugins/services/plugin_library_books_registry.dart';
 import 'package:otzaria/plugins/services/plugin_install_report_service.dart';
+import 'package:otzaria/plugins/services/plugin_hibernation.dart';
 import 'package:otzaria/tools/built_in_tools_catalog.dart' show isBuiltInToolId;
 import 'package:otzaria/plugins/services/plugin_install_results_log.dart';
 import 'package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart';
@@ -89,6 +90,14 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
   bool get _isProcessOwner =>
       (processDuties ?? ProcessDuties.current).isProcessOwner;
 
+  /// הקפאת הרשאות של תוספים שאינם בשימוש (#7673). `null` — כבוי (בדיקות).
+  final PluginHibernationService? hibernation;
+
+  /// מציג התראה אחת לכל התוספים שהוקפאו באותה בדיקה.
+  final void Function(List<PluginHibernationNotice> notices)?
+  onPluginsHibernated;
+  Timer? _hibernationDayTimer;
+
   /// התקנות מקישור install-local שממתינות להחלטת המשתמש, לפי תיקיית ה-temp.
   final Map<String, ({String path, String pluginId, String version})>
   _pendingLocalInstalls = {};
@@ -111,6 +120,8 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
     PluginInstallResultsLog? installResultsLog,
     CalendarAlertsClient? alertsClient,
     this.processDuties,
+    this.hibernation,
+    this.onPluginsHibernated,
   }) : _alertsOverride = alertsClient,
        _installResultsLog =
            installResultsLog ?? PluginInstallResultsLog.instance,
@@ -147,6 +158,10 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
       _onSetPluginPermissionRequested,
       transformer: sequential(),
     );
+    on<PluginHibernationEvent>(
+      _onPluginHibernationEvent,
+      transformer: sequential(),
+    );
     on<RefreshPlugins>((event, emit) => add(LoadPlugins()));
     on<LoadDevelopmentPluginRequested>(_onLoadDevelopmentPluginRequested);
     on<DetachDevelopmentPluginRequested>(_onDetachDevelopmentPluginRequested);
@@ -179,6 +194,7 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
       _downloadService.dispose();
     } finally {
       PluginShortcutRegistry.instance.removeListener(_onPluginShortcutsChanged);
+      _hibernationDayTimer?.cancel();
       await _devWatchSub?.cancel();
       await _readerStateSub?.cancel();
       await _groupChangesSub?.cancel();
@@ -237,6 +253,8 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
         emit(_loadedWithGroups(plugins));
         return;
       }
+      // לפני כל רישום: הרשאה שהוקפאה לא תספיק להפעיל את התוסף בעלייה.
+      await _applyHibernation(plugins);
       await PluginNewTabPageService.instance.syncOwner(repository);
       devWatchService.syncWatchers(
         plugins.where((plugin) => plugin.isDevelopment).toList(),
@@ -1091,61 +1109,154 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
           event.granted,
         );
       }
-      if (!event.granted) {
-        if (event.permission == 'navigation.write' ||
-            event.permission == pluginNewTabPagePermission) {
-          PluginNewTabPageRegistry.instance.remove(event.pluginId);
-        }
-        if (event.permission == 'reader.local_edit') {
-          PluginCorrectionSessionService.instance.removeOwner(event.pluginId);
-        }
-        if (event.permission == 'reader.open') {
-          _removeSearchProviders(event.pluginId);
-        } else if (event.permission == 'search.dialog' ||
-            event.permission == pluginStartupContributionsPermission) {
-          PluginExternalSearchService.instance.removePlugin(event.pluginId);
-        }
-        if (event.permission == 'fs.user_files.read') {
-          PluginFileServer.instance.revokeAllForPlugin(event.pluginId);
-        }
-        if (event.permission == 'reader.toolbar') {
-          PluginToolbarRegistry.instance.removeAll(event.pluginId);
-        }
-        if (event.permission == 'reader.context_menu') {
-          ContextMenuRegistry.instance.removeAll(event.pluginId);
-        }
-        if (event.permission == 'app.shortcuts') {
-          PluginShortcutRegistry.instance.removeAll(event.pluginId);
-        }
-        if (event.permission == pluginSearchFieldActionsPermission) {
-          PluginSearchFieldActionsRegistry.instance.removeAll(event.pluginId);
-          PluginSearchFieldSessionService.instance.removePlugin(event.pluginId);
-        }
-        if (event.permission == 'reader.highlight') {
-          PluginHighlightRegistry.instance.removePlugin(event.pluginId);
-        }
-        if (event.permission == pluginRunOnStartupPermission ||
-            event.permission == pluginStartupContributionsPermission) {
-          PluginLazyActivationService.instance.removePlugin(event.pluginId);
-        }
-      }
-      PluginRuntimeDispatcher.instance.invalidatePlugin(event.pluginId);
-      if (event.permission.startsWith('network.')) {
-        PluginNetworkPolicy.notifyChanged(event.pluginId);
-      }
-      final grantedPermissions = await repository.getGrantedPermissionNames(
+      await _afterPermissionChanged(
         event.pluginId,
-      );
-      // ההרשאות של התוסף הזה בלבד — לתוספים אחרים אין מה לדעת עליהן.
-      PluginRuntimeDispatcher.instance.dispatchStateEventToPlugin(
-        event.pluginId,
-        'plugin.permissions_changed',
-        {'permissions': grantedPermissions},
+        event.permission,
+        event.granted,
       );
       add(LoadPlugins());
     } catch (e) {
       UiSnack.showError(PluginMessages.updatePermissionError(e));
     }
+  }
+
+  /// סופר את יום השימוש באוצריא ומקפיא תוספים שעברו את הסף. ההקפאה מבטלת את
+  /// ההרשאות עצמן במסד, כך שהגשר, ה-Dispatcher ותרומות העלייה אוכפים אותה.
+  Future<void> _applyHibernation(List<InstalledPlugin> plugins) async {
+    final service = hibernation;
+    if (service == null || !_isProcessOwner) return;
+    _scheduleNextActiveDay();
+    final List<PluginHibernationChange> changes;
+    try {
+      changes = await service.recordActiveDay(plugins);
+    } catch (error) {
+      debugPrint('Plugin hibernation check failed: $error');
+      return;
+    }
+    if (changes.isEmpty) return;
+    await _afterHibernationChanges(changes);
+    final byId = {for (final plugin in plugins) plugin.pluginId: plugin};
+    onPluginsHibernated?.call([
+      for (final change in changes)
+        if (byId[change.pluginId] case final plugin?)
+          (plugin: plugin, level: change.level),
+    ]);
+  }
+
+  Future<void> _afterHibernationChanges(
+    List<PluginHibernationChange> changes,
+  ) async {
+    for (final change in changes) {
+      if (change.revoked.isNotEmpty) _removeDeclarative(change.pluginId);
+      for (final permission in change.revoked) {
+        // אותו מסלול כמו כיבוי ידני: גם גישה לקבצים ולחיפוש החכם נשללת.
+        await repository.setPermission(change.pluginId, permission, false);
+        await _afterPermissionChanged(change.pluginId, permission, false);
+      }
+    }
+  }
+
+  /// אוצריא שנשארת פתוחה אחרי חצות — היום החדש נספר בלי הפעלה מחדש.
+  void _scheduleNextActiveDay() {
+    _hibernationDayTimer?.cancel();
+    final now = DateTime.now();
+    final nextDay = DateTime(now.year, now.month, now.day + 1, 0, 1);
+    _hibernationDayTimer = Timer(nextDay.difference(now), () {
+      if (!isClosed) add(LoadPlugins());
+    });
+  }
+
+  Future<void> _onPluginHibernationEvent(
+    PluginHibernationEvent event,
+    Emitter<PluginSystemState> emit,
+  ) async {
+    final service = hibernation;
+    if (service == null) return;
+    try {
+      switch (event) {
+        case RestorePluginPermissionsRequested(:final pluginId):
+          for (final permission in await service.restore(pluginId)) {
+            add(
+              SetPluginPermissionRequested(
+                pluginId: pluginId,
+                permission: permission,
+                granted: true,
+              ),
+            );
+          }
+        case RevokeRemainingPluginPermissionsRequested(:final pluginId):
+          if (await service.revokeAll(pluginId) case final change?) {
+            await _afterHibernationChanges([change]);
+          }
+        case SetPluginHibernationExcludedRequested(
+          :final pluginId,
+          :final excluded,
+        ):
+          await service.setExcluded(pluginId, excluded);
+      }
+      add(LoadPlugins());
+    } catch (e) {
+      UiSnack.showError(PluginMessages.updatePermissionError(e));
+    }
+  }
+
+  /// מנקה את מה שההרשאה אפשרה ומודיע לתוסף — אחרי שההחלטה נכתבה למסד.
+  Future<void> _afterPermissionChanged(
+    String pluginId,
+    String permission,
+    bool granted,
+  ) async {
+    if (!granted) {
+      if (permission == 'navigation.write' ||
+          permission == pluginNewTabPagePermission) {
+        PluginNewTabPageRegistry.instance.remove(pluginId);
+      }
+      if (permission == 'reader.local_edit') {
+        PluginCorrectionSessionService.instance.removeOwner(pluginId);
+      }
+      if (permission == 'reader.open') {
+        _removeSearchProviders(pluginId);
+      } else if (permission == 'search.dialog' ||
+          permission == pluginStartupContributionsPermission) {
+        PluginExternalSearchService.instance.removePlugin(pluginId);
+      }
+      if (permission == 'fs.user_files.read') {
+        PluginFileServer.instance.revokeAllForPlugin(pluginId);
+      }
+      if (permission == 'reader.toolbar') {
+        PluginToolbarRegistry.instance.removeAll(pluginId);
+      }
+      if (permission == 'reader.context_menu') {
+        ContextMenuRegistry.instance.removeAll(pluginId);
+      }
+      if (permission == 'app.shortcuts') {
+        PluginShortcutRegistry.instance.removeAll(pluginId);
+      }
+      if (permission == pluginSearchFieldActionsPermission) {
+        PluginSearchFieldActionsRegistry.instance.removeAll(pluginId);
+        PluginSearchFieldSessionService.instance.removePlugin(pluginId);
+      }
+      if (permission == 'reader.highlight') {
+        PluginHighlightRegistry.instance.removePlugin(pluginId);
+      }
+      if (permission == pluginRunOnStartupPermission ||
+          permission == pluginStartupContributionsPermission) {
+        PluginLazyActivationService.instance.removePlugin(pluginId);
+      }
+    }
+    PluginRuntimeDispatcher.instance.invalidatePlugin(pluginId);
+    if (permission.startsWith('network.')) {
+      PluginNetworkPolicy.notifyChanged(pluginId);
+    }
+    final grantedPermissions = await repository.getGrantedPermissionNames(
+      pluginId,
+    );
+    // ההרשאות של התוסף הזה בלבד — לתוספים אחרים אין מה לדעת עליהן.
+    PluginRuntimeDispatcher.instance.dispatchStateEventToPlugin(
+      pluginId,
+      'plugin.permissions_changed',
+      {'permissions': grantedPermissions},
+    );
   }
 
   Future<void> _onLoadDevelopmentPluginRequested(

@@ -1,5 +1,15 @@
 /// ריכוז הודעות המערכת (UiSnack) של מערכת התוספים.
 abstract class PluginMessages {
+  /// התראה משותפת על תוספים שהרשאותיהם הוקפאו (#7673).
+  static String pluginsHibernated(List<String> names) => names.length == 1
+      ? 'ההרשאות של התוסף "${names.single}" הוקפאו כי לא השתמשת בו זמן רב.'
+      : 'ההרשאות של ${names.length} תוספים הוקפאו כי לא השתמשת בהם זמן רב: '
+            '${names.join(', ')}.';
+  static const String pluginsHibernatedDetails = 'פרטים';
+  static String hibernatedPluginUsed(String name) =>
+      'ההרשאות של התוסף "$name" מוקפאות כי לא השתמשת בו זמן רב.';
+  static const String restorePermissions = 'שחזר הרשאות';
+
   static const String fileExportIncomplete =
       'שמירת הקובץ לא הושלמה. ייתכן שנשאר קובץ חלקי במיקום שנבחר; בדוק אותו לפני ניסיון נוסף.';
 

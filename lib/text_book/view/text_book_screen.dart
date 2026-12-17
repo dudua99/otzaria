@@ -128,6 +128,7 @@ import 'package:otzaria/widgets/navigation/nav_panel_search.dart';
 import 'package:otzaria/widgets/layout/side_pane_specs.dart';
 import 'package:otzaria/widgets/navigation/nav_side_panel.dart';
 import 'package:otzaria/widgets/navigation/app_top_bar.dart';
+import 'package:otzaria/plugins/services/plugin_hibernation.dart';
 
 /// המקום המינימלי לתוכן הספר כדי שחלונית הניווט תידחק ליד התוכן. מתחת לזה
 /// היא נפתחת כ-overlay.
@@ -3539,6 +3540,7 @@ Future<void> _dispatchPluginShortcut({
   required int? selectedLineIndex,
   required int? selectedColumn,
 }) async {
+  PluginUsageTracker.record(target.pluginId);
   if (target.contextMenuItemId != null) {
     await _dispatchContextMenuShortcut(
       context: context,

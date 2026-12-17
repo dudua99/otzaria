@@ -45,6 +45,7 @@ import 'package:otzaria/plugins/services/plugin_runtime_dispatcher.dart';
 import 'package:otzaria/widgets/misc/middle_click_autoscroll.dart';
 import 'package:otzaria/widgets/text/rtl_selection_shortcuts.dart';
 import 'package:otzaria/widgets/dialogs/dialog_teardown.dart';
+import 'package:otzaria/plugins/services/plugin_hibernation.dart';
 
 class KeyboardShortcuts extends StatefulWidget {
   final Widget child;
@@ -330,6 +331,7 @@ class _KeyboardShortcutsState extends State<KeyboardShortcuts> {
             target.command != null &&
             shortcut.isNotEmpty &&
             ShortcutHelper.matchesShortcut(event, shortcut)) {
+          PluginUsageTracker.record(target.pluginId);
           unawaited(
             PluginRuntimeDispatcher.instance.dispatchEventToPlugin(
               target.pluginId,
