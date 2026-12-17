@@ -4,7 +4,7 @@
 
 ## מה בדקתי
 
-מצב dev הנוכחי (46018b839): הקוביות בפאנל הכלים מצוירות ב-`ToolTile._buildSurface` שב-`lib/tools/view/tools_launcher_panel.dart`. כשקובייה לא מסומנת היא שקופה (`Colors.transparent`) ואין לה קו. קו (`AppCard.shape`) ורקע `selectedRow` מופיעים רק בקובייה המסומנת (בחירה במקלדת). בריחוף מופיע רק ה-hover של `InkWell`.
+מצב dev הנוכחי (e0293da15): הקוביות בפאנל הכלים מצוירות ב-`ToolTile._buildSurface` שב-`lib/tools/view/tools_launcher_panel.dart`. כשקובייה לא מסומנת היא שקופה (`Colors.transparent`) ואין לה קו. קו (`AppCard.shape`) ורקע `selectedRow` מופיעים רק בקובייה המסומנת (בחירה במקלדת). בריחוף מופיע רק ה-hover של `InkWell`.
 
 ההיסטוריה:
 1. 56f11c4e2 של Y-PLONI (27.11, PR #6041, ‏"distinguish individual launchers from personal folders"): תוסף בודד מצויר בלי מסגרת, כדי להבדיל אותו מתיקייה אישית. הכלים המובנים והתיקיות נשארו ב-`AppCard` עם קו `outlineVariant` ברוחב 1 ורדיוס 8.
