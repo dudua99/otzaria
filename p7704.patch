@@ -1,0 +1,24 @@
+diff --git a/lib/settings/l10n/settings_catalogs.g.dart b/lib/settings/l10n/settings_catalogs.g.dart
+index a15185494..e0daaeaba 100644
+--- a/lib/settings/l10n/settings_catalogs.g.dart
++++ b/lib/settings/l10n/settings_catalogs.g.dart
+@@ -369,6 +369,7 @@ const Map<String, Map<String, String>> kSettingsCatalogs = {
+     'דוגמאות': 'Examples',
+     'דווח': 'Report',
+     'דווח על טעות בספר': 'Report an Error in the Book',
++    'דווח על יעד הקישור': 'Report the link target',
+     'דווח על תקלה בתוכנה': 'Report an App Problem',
+     'דורות': 'Generations',
+     'דורות, קישורים, כותרות וגרסאות': 'Seder Hadoros, Links, Headings and Versions',
+diff --git a/lib/settings/l10n/settings_en.arb b/lib/settings/l10n/settings_en.arb
+index face2cc9f..5f7c99399 100644
+--- a/lib/settings/l10n/settings_en.arb
++++ b/lib/settings/l10n/settings_en.arb
+@@ -661,6 +661,7 @@
+   "בית הספרייה": "Library home",
+   "חזרה לשורש הספרייה, ניקוי החיפוש וכיווץ הקטגוריות": "Back to the library root, clearing the search and collapsing categories",
+   "הוספת הערה": "Add a Note",
++  "דווח על יעד הקישור": "Report the link target",
+   "דווח": "Report",
+   "על טעות בספר": "An error in the book",
+   "על יעד הקישור": "The link target",
