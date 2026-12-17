@@ -27,3 +27,4 @@ next: collect counts, write prbody/4394f-fix (BODY/VERDICT/REPORT + scan files),
 heartbeat: 2026-12-17T08:35:28Z (loop, suites running)
 heartbeat: 2026-12-17T08:50:31Z (loop, suites running)
 heartbeat: 2026-12-17T09:05:34Z (loop, suites running)
+2026-12-17T09:12:14Z done: prbody/4394f-fix df3d38c82 (branch feat/commentary-marker-spacing-4394f @ eee79591b, READY)
