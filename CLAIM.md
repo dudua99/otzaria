@@ -8,3 +8,6 @@ next: read notes, write failing tests
 wip: wip/fix-7022e 795fd1b02 (commit 1 = 6 failing/guard tests; dev: 4 fail, 2 guards pass)
 done so far: Flutter 3.50.1 in ~/sdk; apt libgtk-3-dev needed for native assets; tests test/app_report/view/app_report_send_operation_test.dart + test/app_report/app_report_draft_in_delivery_test.dart
 next: fix = bloc exposes delivery future; showAppReportDialog owns bloc (captures source window, waits delivery, reopens dialog on draftFinalize); service registry of drafts in delivery (loadDraft skips them)
+2026-12-17T04:54:12Z heartbeat
+wip: wip/fix-7022e-b ef6d5ac38 (history re-cut; wip/fix-7022e is obsolete) — test commit + fix commit, 6/6 new tests pass
+next: related suites branch vs base (git worktree ../base upstream/dev), ui_lint, merge-tree vs open PRs, BODY/VERDICT
