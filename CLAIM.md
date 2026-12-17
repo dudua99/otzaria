@@ -11,3 +11,5 @@ next: read QA.md, notes/7632.md, BODY; review diff; run new test on dev (must fa
 - shots: sub-run producing qa-shots/7632-real + prbody/7632-shots
 next: counts, write prbody/7632-qa (BODY = producer body + shots + QA counts)
 heartbeat: 2026-12-17T13:59:26Z (loop; suites run_suite2.sh qa7632 + base, files /home/user/work/qa7632_files.txt)
+
+done: prbody/7632-qa 14b9b8f1b75b42e5025a3155b1a25218eabbee65 (VERDICT READY; branch unchanged 4c6c9bf30; shots qa-shots/7632-real 74575329b) 2026-12-17T14:12:03Z
