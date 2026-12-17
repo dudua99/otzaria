@@ -11,3 +11,4 @@ next: wait suites (/tmp/suite_*.log), commit swap, shots env.
 2026-12-17T09:43:38Z progress: global scan v42 with swap = 0 collisions; table 17 square rows / 68,530 (35%). Running: final suite in /home/user/qa3 (qa-swap c7a1d5b04) -> /tmp/suite_final.log; base suite /home/user/base; real AFTER shots build /home/user/qa2 (/tmp/shots/run_after.sh). next: real2 shots push, BODY/VERDICT, push commits to feat/commentary-marker-spacing-4394f
 heartbeat: 2026-12-17T09:58:52Z (loop)
 heartbeat: 2026-12-17T10:13:55Z (loop)
+2026-12-17T10:23:46Z done: prbody/4394f-qa 9091e927b (READY; pushed 2e4f5fff5+c7a1d5b04 to feat/commentary-marker-spacing-4394f, head c7a1d5b04; shots qa-shots/4394f-real2 cb1c622ea)
