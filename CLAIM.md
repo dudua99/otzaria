@@ -36,3 +36,8 @@ heartbeat: 2026-12-17T05:35:46Z (loop) step=v1-full last: > Task :otzariasqlite:
 takeover: 2026-12-17T07:20:45Z from 04a4f81f416803d83ada5e676c5b5b40a3eb75e3 (previous run stopped by usage limit ~05:06Z; sandbox gone, v1 build lost)
 resumed: new session; rebuilding env (JDK 25, fork fa5f5523 / base 616a2ab9, same inputs per prbody/lib7315r dl.sh) then pipeline.sh from scratch
 next: env setup + downloads, then nohup pipeline (v1 full -> v2 full -> cmp -> compress -> patch)
+heartbeat: 2026-12-17T07:27:03Z
+done so far (resume):
+- env rebuilt: JDK 25.0.1+8, mirror init script, generatorHeap=10g, local workarounds (prbody/lib7315r local_workarounds.diff + Stable stub) applied in v1 (616a2ab9) and v2 (fa5f5523) worktrees; inputs re-downloaded by dl.sh, all sha256 OK; acronymizer.db placed in both trees
+running: pipeline v1-full started 2026-12-17T07:27:03Z (log /home/user/work/pipeline.log). Re-run: cd /home/user/work && nohup setsid bash pipeline.sh > pipeline.log 2>&1 &  (scripts on prbody/lib7315r; pipeline now also copies acronymizer.db; unzip of otzaria zip exits 1 on filename warnings only)
+next: wait (~8 h), then cmp/patch analysis, DELTA.md, PR_BODY.md, VERDICT.md
