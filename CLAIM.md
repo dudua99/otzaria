@@ -289,3 +289,4 @@ NOTE T1 17.12: env needs apt libgtk-3-dev (super_native_extensions rust build) b
 
 ## T3 17.12 22:45Z — new file on upstream/dev 796a8aa69 (T1's area; T1 last pushed 00:35Z). Claimed by T3 as batch ta4-26; others skip it.
 test/tools/calendar/widgets/calendar_events_selector_centered_test.dart | in progress T3 (batch ta4-26: 2 REMOVE-DUP candidates proven by mutation)
+test/tools/calendar/widgets/calendar_events_selector_centered_test.dart | batch ta4-26 (T3 17.12: REMOVE-DUP x2 — :203 RTL/500/no-Google ⊂ loop 'פאנל צר (500.0)' :152 (+LTR :184), mutations top=0 / selector at end caught by them; :232 overflow at 260 with Google = same input as loop 'פאנל צר (260.0)', Wrap→Row overflow caught by it. d48b27bad, branch test/audit-tools-calendar-widgets-ta4-26, prbody/ta4-26-fix READY; calendar/widgets 148/0/0 → 146/0/0, coverage lost 0)
