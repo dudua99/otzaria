@@ -11,3 +11,4 @@ done so far:
 - diff reviewed (lib 4 files): mutate serialized per book; no new setting; footer string hard-coded like the existing one
 - new test anchor_markers_per_book_test: base e9d50c3de +3 -2 (2 verification tests fail), branch c44385898 +5
 next: related suites test/text_book + test/text_display on branch (/home/user/otzaria) and base worktree (../base), -j 1; then analyze/format/ui_lint, merge-tree
+heartbeat: 2026-12-17T21:44:43Z (loop; suites running: flutter test -j 1 test/text_book test/text_display on branch+base)
