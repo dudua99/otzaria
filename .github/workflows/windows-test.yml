@@ -120,5 +120,5 @@ jobs:
           name: otzaria-windows-0.9.99-test-installer
           path: installer/otzaria-0.9.99-windows.exe
           retention-days: 14
-          compression-level: 0
+          compression-level: 6
           if-no-files-found: error
