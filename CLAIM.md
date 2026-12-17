@@ -4,3 +4,4 @@ started: 2026-12-17T12:47:28Z
 instructions: QA.md + notes/7668.md
 target: fix/acronym-grammatical-prefix-7668 @ 8656bc093
 next: setup flutter, run QA
+heartbeat: 2026-12-17T12:54:13Z — flutter 3.50.1 + libgtk-3-dev installed; running base/branch test suites (18 files from grep of dictionary_lookup_repository/context menu)
