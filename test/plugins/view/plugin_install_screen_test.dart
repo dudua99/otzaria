@@ -196,7 +196,7 @@ void main() {
   testWidgets('PluginInstallScreen מציג מחבר וגרסה', (tester) async {
     await _openDialog(tester, bloc, _manifest());
 
-    expect(find.text('מחבר: בודק'), findsOneWidget);
+    expect(find.text('מפתח: בודק'), findsOneWidget);
     expect(find.text('גרסה 1.0.0'), findsOneWidget);
   });
 

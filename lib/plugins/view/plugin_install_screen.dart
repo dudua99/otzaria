@@ -12,6 +12,7 @@ import 'package:otzaria/plugins/models/plugin_valid_permissions.dart';
 import 'package:otzaria/plugins/services/plugin_install_report_service.dart';
 import 'package:otzaria/widgets/controls/action_buttons.dart';
 import 'package:otzaria/settings/widgets/settings_card.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:otzaria/widgets/dialogs/app_dialog_frame.dart';
 import 'package:otzaria/widgets/feedback/app_info_banner.dart';
 
@@ -216,16 +217,25 @@ class _PluginInstallScreenState extends State<PluginInstallScreen> {
                 ),
               SettingsActionTile.text(
                 icon: OtzariaIcons.person_24_regular,
-                title: 'מחבר: ${widget.manifest.author}',
+                title: 'מפתח: ${_authorLabel(widget.manifest)}',
                 subtitle: isUpdate
                     ? 'עדכון גרסה ${widget.previousVersion}  ←  ${widget.manifest.version}'
                     : 'גרסה ${widget.manifest.version}',
                 subtitleLtr: true,
               ),
+              // בהתקנה בלבד, כמו ההבהרה שמתחת: בעדכון החלון נשאר קומפקטי.
+              if (!isUpdate) _DeveloperContactTile(manifest: widget.manifest),
             ],
           ),
 
           const SizedBox(height: 16),
+
+          // ===== הבהרה: תוסף אינו חלק רשמי מאוצריא (issue #7673) =====
+          // בהתקנה בלבד; בעדכון המשתמש כבר אישר את ההודעה בהתקנה.
+          if (!isUpdate) ...[
+            const _ThirdPartyDisclaimerBanner(),
+            const SizedBox(height: 16),
+          ],
 
           // ===== באנר בולט: בקשת טעינה אוטומטית עם עליית האפליקציה =====
           if (_requestsRunOnStartup) ...[
@@ -306,6 +316,73 @@ class _PluginInstallScreenState extends State<PluginInstallScreen> {
           const SizedBox(height: 32),
         ],
       ),
+    );
+  }
+}
+
+String _authorLabel(PluginManifest manifest) {
+  final author = manifest.author.trim();
+  return author.isEmpty ? 'לא צוין' : author;
+}
+
+/// דף התוסף שהמפתח הצהיר עליו ב-`homepage`, אם הוא כתובת http/https.
+/// המניפסט מגיע ממקור לא מהימן — כל סכמה אחרת אינה נפתחת.
+Uri? pluginDeveloperContactUri(PluginManifest manifest) {
+  final uri = Uri.tryParse(manifest.homepage.trim());
+  if (uri == null || uri.host.isEmpty) return null;
+  final scheme = uri.scheme.toLowerCase();
+  return scheme == 'http' || scheme == 'https' ? uri : null;
+}
+
+/// קישור לדיווח על תקלות: למניפסט אין שדה ייעודי לכך, ולכן הקישור הוא דף
+/// התוסף (`homepage`), שהמפתח מצהיר עליו כמקום הרשמי לפנייה. כשאין — נאמר
+/// במפורש, בלי להמציא כתובת.
+class _DeveloperContactTile extends StatelessWidget {
+  final PluginManifest manifest;
+
+  const _DeveloperContactTile({required this.manifest});
+
+  @override
+  Widget build(BuildContext context) {
+    final uri = pluginDeveloperContactUri(manifest);
+    return SettingsActionTile.text(
+      icon: FluentIcons.link_24_regular,
+      title: 'דיווח על תקלות ופנייה למפתח',
+      subtitle: uri?.toString() ?? 'המפתח לא ציין כתובת לפנייה',
+      subtitleLtr: uri != null,
+      onTap: uri == null ? null : () => _open(uri),
+    );
+  }
+
+  Future<void> _open(Uri uri) async {
+    // בלי canLaunchUrl — באנדרואיד 11+ הוא מחזיר false ל-https.
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      debugPrint('Could not launch $uri: $e');
+    }
+  }
+}
+
+/// הודעת ההבהרה מ-issue #7673, בנוסח שאושר.
+class _ThirdPartyDisclaimerBanner extends StatelessWidget {
+  const _ThirdPartyDisclaimerBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return const AppInfoBanner(
+      tone: AppInfoBannerTone.warning,
+      icon: FluentIcons.warning_24_filled,
+      title: 'לתשומת ליבכם!',
+      message:
+          'התוספים מפותחים על ידי מפתחים עצמאיים ואינם חלק רשמי מתוכנת '
+          'אוצריא.\n\n'
+          'התקנה מרובה של תוספים עלולה להכביד על התוכנה, ליצור התנגשויות '
+          'בין תוספים ולפגוע בחוויית השימוש.\n\n'
+          'מומלץ להתקין רק תוספים הנחוצים לכם ולהסיר תוספים שאינם בשימוש.'
+          '\n\n'
+          'בכל תקלה הנובעת מתוסף, יש לפנות למפתח התוסף. התקנת התוספים '
+          'והשימוש בהם הם באחריות המשתמש.',
     );
   }
 }
