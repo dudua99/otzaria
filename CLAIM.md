@@ -11,3 +11,8 @@ next: fix = bloc exposes delivery future; showAppReportDialog owns bloc (capture
 2026-12-17T04:54:12Z heartbeat
 wip: wip/fix-7022e-b ef6d5ac38 (history re-cut; wip/fix-7022e is obsolete) — test commit + fix commit, 6/6 new tests pass
 next: related suites branch vs base (git worktree ../base upstream/dev), ui_lint, merge-tree vs open PRs, BODY/VERDICT
+
+takeover: 2026-12-17T07:09:14Z from ab408bd13795775d8c1b06554e5b5abc01f4a5e7 (worker 00-C)
+instructions: FIX.md + notes/7022e.md
+wip: wip/fix-7022e-b ef6d5ac38
+next: verify wip on current upstream/dev, related suites branch vs base, ui_lint, merge-tree vs open PRs, BODY/VERDICT
