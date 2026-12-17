@@ -9,3 +9,5 @@ done so far:
 - finding: ypl ee562cd25 (16.12) REMOVED the delta FAT32 pre-check on purpose ("patch size alone does not block delta"); only the full-download block remains
 - finding (python sqlite3 + RLIMIT_FSIZE simulating FAT32): in WAL mode the delta COMMIT succeeds (frames in -wal), checkpoint fails with disk I/O error, journal_mode=DELETE fails, DB stays WAL with committed data; on dev _applyStepInQueue only logs the DELETE failure → update reported as success, and every startup normalizeJournalModeForReadOnly retries the full checkpoint (slow) and fails
 next: read seforim_library_updater PatchApplier (git dep) for commit/checkpoint; write failing test through _applyStepInQueue with a size-limited volume
+takeover: 2026-12-17T07:17:07Z from dc1225e374aa18c3165253cbe9a850deb706ae9a (worker 00-D)
+next: re-read notes/7057d.md, verify findings on current upstream/dev, read PatchApplier, write failing test
