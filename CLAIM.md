@@ -18,3 +18,4 @@ done so far:
 - confirmed: PatchApplier (otzaria_library_updater 1ad7567a3) has no pre-COMMIT hook; DeltaManifest has no target DB size; app does NOT pass deferWalCheckpoint (default autocheckpoint after COMMIT)
 - ypl ee562cd25 removed delta upper-bound pre-check on purpose -> notes' part 1a contradicts a maintainer decision
 next: reproduce under RLIMIT_FSIZE (python sqlite + dart setJournalMode/normalizeJournalModeForReadOnly) the post-COMMIT checkpoint failure + startup cost; then decide READY fix vs NOT READY/MAINTAINER DECISION
+2026-12-17T07:25:38Z done: prbody/7057d-fix 292aa53dd9b5ea672c49bc2c3aabe07b5acffd45 (NOT READY / MAINTAINER DECISION; repro via RLIMIT_FSIZE, no code)
