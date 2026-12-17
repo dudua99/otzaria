@@ -15,3 +15,4 @@ next: compare suite counts, write prbody/7673b-shots REPORT + prbody/7673b-fix B
 heartbeat 2026-12-17T13:32:42Z: final head 36716fb77 (wip/fix-7673b-4; only change vs shots build: separators/untitled items not listed as components). prbody/7673b-shots f39b27cfb pushed. Suites: base running (/tmp/suite_base2.log), branch re-run at final head (/tmp/suite_branch2.log). First branch run (706685465): +7274 ~20 -5 (4 non-test fixture files + 1 fs bridge test).
 next: compare counts, push feat/plugin-ui-component-permissions-7673 and prbody/7673b-fix
 heartbeat: 2026-12-17T13:47:29Z suites near end (base ~5577, branch ~5138)
+2026-12-17T14:02:51Z done: prbody/7673b-fix 9e65eefbf (READY; branch feat/plugin-ui-component-permissions-7673 @ 36716fb77; shots qa-shots/7673b-real 801c80bd8, report prbody/7673b-shots f39b27cfb)
