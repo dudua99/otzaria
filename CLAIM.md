@@ -16,3 +16,4 @@ done so far:
 - merge-tree vs 72 open PRs: no new conflicts
 - shots env: WPE+lunar libs+libjpeg in /opt/wpe-sdk, library v43 (sha verified), book 7502 lines 616/618 'לשאלה' dead links; real link: שמירת שבת כהלכתה - מפתחות lines 40-44
 next: branch suite rerun (/home/user/branch2.log), BEFORE shots running (scripts/run_phase.sh before /home/user/base), then AFTER, push qa-shots/7617-real, final branch fix/unsupported-link-plain-text-7617, prbody/7617b-fix
+heartbeat: 2026-12-17T19:49:16Z (loop)
