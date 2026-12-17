@@ -11,3 +11,9 @@ done so far:
 - reader already shows the דפים tab (AltTocSidebarView). find-ref on dev 796a8aa69: "זוהר בראשית דף לו", "זוהר נח דף סה" OK; "זוהר ח\"א דף ב." / "זוהר חלק א דף ב" / "זוהר ח\"ב צה ע\"א" = 0 results; "זוהר כרך א דף ב" ranks כרך ב שמות דף ב. first (citePrefix tokens checked in any order; amud א of 'ב.' supplies 'א').
 - probe: test/_scratch/zohar_probe_test.dart (copy of find_ref_toc_batch_real_db_benchmark_test.dart printing top results; OTZARIA_BENCH_DB, Q_FILE, OTZARIA_BENCH_OUT)
 next: try a bounded app fix (ח"X→חלק X locator abbreviation + volume number must match adjacent unit in daf citePrefix + ספר הזהר כרך≈חלק heading alias); else NOT READY with findings
+
+progress 2026-12-17T22:52:39Z:
+wip: wip/fix-7703 6eb5ce032 (51064bb24 test + 6eb5ce032 fix; branch to publish: fix/zohar-daf-volume-7703)
+done so far: failing test test/migration/seforim_repository_alt_toc_volume_daf_test.dart (5 tests, all fail on dev); fix in ref_key.dart (ח"X→חלק X), find_ref_text_matching.dart (findRefVolumesMatch + {חלק,כרך} group), seforim_repository.dart _searchAltTocTokens. Real-DB probe (/tmp, not saved; copy of find_ref_toc_batch_real_db_benchmark_test.dart) : "זוהר ח\"א דף ב." → ספר הזהר כרך א הקדמה דף ב. first.
+running: flutter test -j 1 $(cat related list: test/find_ref, test/migration, tests importing ref_key/find_ref_text_matching/seforim_repository; 190 files) on branch and on base worktree ../base
+next: counts, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
