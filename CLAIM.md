@@ -8,3 +8,4 @@ done so far:
 - analyze/format clean, ui_lint --check 0 new; merge-tree clean vs dev and all 72 open PRs (only #7577 touches file, clean)
 - env: apt libgtk-3-dev needed for super_native_extensions
 next: real shots per notes/linuxshots/SHOTS.md (building env now), then prbody/7657-fix
+heartbeat: 2026-12-17T20:13:43Z building BEFORE app (flutter test integration_test/shots_7657_test.dart -d linux in /home/user/base, test file saved in prbody later)
