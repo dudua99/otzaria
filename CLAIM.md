@@ -277,3 +277,6 @@ test/widgets/rtl_icon_test.dart | kept | T1 16.12: line-52 "DUPs" checked — se
 T1 16.12: line-52 candidate list of ta3 fully resolved (ta3-3, ta3-4, ta3-5 + rtl_icon KEEP).
 ## T1 17.12 00:40Z (helping; T1 list done) — new file on upstream/dev 03ad28b55
 test/widgets/misc/link_preview_scrollbar_edge_test.dart | kept | T1 17.12 (4 bodies read: three entry points — LinkPreviewOverlay.show, showBesideMenuItem+LinkHoverPreviewContent, showBesideMenuItem+CommentatorLinksPreview — each with exact thumb/padding/divider geometry; loading indicator centered. Sibling link_hover_preview_expand_test:274 checks the loading widget type, not its centering → different assertion.)
+
+## T2 17.12 00:50Z — new file on upstream/dev 03ad28b55
+test/widgets/misc/link_preview_scrollbar_edge_test.dart | kept | T2 17.12 full read (4 tests, #7500 protected): hover preview, beside-menu preview, multi-commentator beside-menu — thumb at panel edge (exact scrollbarMargin), text/divider padding exact, thumb clear of text; loading indicator centred. Parallel combined_book_screen_test:990 covers the note panels (other content builders); link_hover_preview_expand_test:274 checks indicator size, not position. No dup. 3/0 widget + 1 loading = 4/0.
