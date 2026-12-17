@@ -19,25 +19,25 @@ done so far:
 running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
 next: per-table patch.db counts; app probes on v2; jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 
-## auto heartbeat 2026-12-17T00:45:25Z
+## auto heartbeat 2026-12-17T01:05:31Z
 pipeline step: v2-full
 ```
-Info: (DatabaseGenerator) Book 8540 'משנתם סדורה - בבא מציעא פרק איזהו נשך': 4000/7010 lines (57%)
-Info: (DatabaseGenerator) Book 8540 'משנתם סדורה - בבא מציעא פרק איזהו נשך': 5000/7010 lines (71%)
-Info: (DatabaseGenerator) Book 8540 'משנתם סדורה - בבא מציעא פרק איזהו נשך': 6000/7010 lines (85%)
-Info: (DatabaseGenerator) Book 8540 'משנתם סדורה - בבא מציעא פרק איזהו נשך': 7000/7010 lines (99%)
-Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 1000/5805 lines (17%)
-Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 2000/5805 lines (34%)
-Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 3000/5805 lines (51%)
-Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 4000/5805 lines (68%)
-Info: (DatabaseGenerator) Book 8542 'משנתם סדורה - ביצה מלאכות יום טוב': 5000/5805 lines (86%)
-Info: (DatabaseGenerator) books 2172/2967 (73.2%) · lines 3.1M · toc 566.0K · elapsed 1:40:45 · eta ~36:52
-Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 1000/5762 lines (17%)
-Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 2000/5762 lines (34%)
-Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 3000/5762 lines (52%)
-Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 4000/5762 lines (69%)
-Info: (DatabaseGenerator) Book 8550 'משנתם סדורה - כתובות פרק ראשון': 5000/5762 lines (86%)
+Info: (DatabaseGenerator) Book 7556 'קובץ שיטות קמאי על שבת': 24000/29186 lines (82%)
+Info: (DatabaseGenerator) Book 7556 'קובץ שיטות קמאי על שבת': 27000/29186 lines (92%)
+Info: (DatabaseGenerator) books 2285/2967 (77.0%) · lines 3.7M · toc 670.7K · elapsed 2:00:15 · eta ~35:53
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 1000/5091 lines (19%)
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 2000/5091 lines (39%)
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 3000/5091 lines (58%)
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 4000/5091 lines (78%)
+Info: (DatabaseGenerator) Book 7557 'קובץ שיטות קמאי על תענית': 5000/5091 lines (98%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 4000/33158 lines (12%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 8000/33158 lines (24%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 12000/33158 lines (36%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 16000/33158 lines (48%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 20000/33158 lines (60%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 24000/33158 lines (72%)
+Info: (DatabaseGenerator) Book 7558 'קובץ שיטות קמאי על בבא בתרא': 28000/33158 lines (84%)
                total        used        free      shared  buff/cache   available
 Mem:              15           7           1           0           6           7
-/dev/vda        252G   48G   22G  69% /
+/dev/vda        252G   48G   22G  70% /
 ```
