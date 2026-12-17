@@ -12,3 +12,6 @@ findings:
 - why lately: 4f2e99668 (#6568, 2.12, not in 0.9.98.3) moved font prep (loadPagesProgressively of all pages + dispose/reopen when fonts missing) before publish => inside the 9s window
 - plan: no timer failure before document opened; slow msg at 3s, error only after a long stuck ceiling (60s); opened-not-ready autoRetry path unchanged
 next: flutter (~/flutter 3.50.1) pub get, failing fake-clock test in test/pdf_book/pdf_book_bloc_test.dart, fix bloc
+heartbeat: 2026-12-17T12:18:27Z
+- wip/fix-7670: test efa08f10b (fails on dev: error at 9s), fix 4d9e716ccf (stuck ceiling 60s before document opened); pdf_book_bloc_test 83/83 on branch
+next: suites test/pdf_book branch vs base (worktree ../base), analyze/format/ui_lint, merge-tree vs open PRs, prbody
