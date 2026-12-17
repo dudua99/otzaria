@@ -19,25 +19,25 @@ done so far:
 running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
 next: per-table patch.db counts; app probes on v2; jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 
-## auto heartbeat 2026-12-17T01:25:40Z
+## auto heartbeat 2026-12-17T01:45:45Z
 pipeline step: v2-full
 ```
-Info: (DatabaseGenerator) Book 8173 'תורת המנחה': 1000/6260 lines (15%)
-Info: (DatabaseGenerator) Book 8173 'תורת המנחה': 2000/6260 lines (31%)
-Info: (DatabaseGenerator) Book 8173 'תורת המנחה': 3000/6260 lines (47%)
-Info: (DatabaseGenerator) Book 8173 'תורת המנחה': 4000/6260 lines (63%)
-Info: (DatabaseGenerator) Book 8173 'תורת המנחה': 5000/6260 lines (79%)
-Info: (DatabaseGenerator) Book 8173 'תורת המנחה': 6000/6260 lines (95%)
-Info: (DatabaseGenerator) Book 8594 'עבד המלך על דברים': 1000/6302 lines (15%)
-Info: (DatabaseGenerator) Book 8594 'עבד המלך על דברים': 2000/6302 lines (31%)
-Info: (DatabaseGenerator) Book 8594 'עבד המלך על דברים': 3000/6302 lines (47%)
-Info: (DatabaseGenerator) Book 8594 'עבד המלך על דברים': 4000/6302 lines (63%)
-Info: (DatabaseGenerator) Book 8594 'עבד המלך על דברים': 5000/6302 lines (79%)
-Info: (DatabaseGenerator) Book 8594 'עבד המלך על דברים': 6000/6302 lines (95%)
-Info: (DatabaseGenerator) Book 8596 'עבד המלך על ויקרא': 1000/5222 lines (19%)
-Info: (DatabaseGenerator) Book 8596 'עבד המלך על ויקרא': 2000/5222 lines (38%)
-Info: (DatabaseGenerator) Book 8596 'עבד המלך על ויקרא': 3000/5222 lines (57%)
+Info: (IdAllocator) IdAllocator snapshot: connection_type(reused=26, fresh=0), link(reused=213631, fresh=0)
+Info: (GenerateHavroutaLinks) build_state verified against /home/user/work/v2/build/seforim.db: 15 counters ahead of the DB
+
+> Task :sefariasqlite:seedGenerations
+Info: (SeedGenerations) Seeding generations in /home/user/work/v2/build/seforim.db
+Info: (SeedGenerations) Reading pinned ForDB archive /home/user/work/in/fordb_latest.zip (sha256=50e77d9bf9c7f0b3e08ab17f957f99bd73a642c178896be59f2f358d2d183524)
+Warn: (SeedGenerations) book_info.csv: 2 book(s) have rows with different generations; using 'נתיבות עולם' → אחרונים (אחרונים/ראשונים), 'ספרי דאגדתא על מגילת אסתר' �
+Warn: (SeedGenerations) Generation CSV has 243 unmatched book title(s) (skipped): אם הבנים שמחה, אם למקרא, בעל שם טוב, הערות על אוצר ההלכה על שולחן ערוך אורח חי�
+Info: (SeedGenerations) Generations done: seeded=6 book links=8306 unmatched=243
+
+> Task :sefariasqlite:seedAllMetadata
+Info: (SeedAllMetadata) Seeding all-metadata in /home/user/work/v2/build/seforim.db
+Info: (SeedAllMetadata) Reading pinned ForDB archive /home/user/work/in/fordb_latest.zip (sha256=50e77d9bf9c7f0b3e08ab17f957f99bd73a642c178896be59f2f358d2d183524)
+Info: (IdAllocator) Loaded build_state without line/toc/alt-toc/link keys: 8699 books, 19 aliases, 8624 sourceHashes
+Info: (SeedAllMetadata) Category description overrides: records=1249, updates=1249, unchanged=0
                total        used        free      shared  buff/cache   available
-Mem:              15           8           1           0           6           7
-/dev/vda        252G   49G   21G  71% /
+Mem:              15           1           9           0           5          14
+/dev/vda        252G   46G   24G  66% /
 ```
