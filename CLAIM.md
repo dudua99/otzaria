@@ -11,3 +11,4 @@ heartbeat: 2026-12-17T19:50:09Z (loop)
 2026-12-17T19:52:12Z progress: real shots pushed qa-shots/4394h-real 0156fc6bd (tur_1, tur_1_bach, oc_1, dark; oc_1 pixel-identical). Suites running: /home/user/otzaria (branch) + /home/user/base (eefcaacf3), cmd: flutter test -j 1 test/book_common test/widgets test/text_book test/printing test/utils test/pdf_book
 next: suite counts, merge-tree vs open PRs, BODY/VERDICT, push branch fast-forward to feat/commentary-marker-spacing-4394f, prbody/4394h-fix
 heartbeat: 2026-12-17T20:05:12Z (loop)
+heartbeat: 2026-12-17T20:20:15Z (loop)
