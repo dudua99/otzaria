@@ -14,3 +14,4 @@ next: suite counts branch vs base, push fix/page-shape-selection-drag-outside-76
 heartbeat: 2026-12-17T13:12:36Z (loop, suites running)
 heartbeat: 2026-12-17T13:27:39Z (loop, suites running)
 heartbeat: 2026-12-17T13:42:42Z (loop, suites running)
+done: prbody/7666-fix fa24496090e8c21dcf58011fef987fc0ae3ff191 (branch fix/page-shape-selection-drag-outside-7666 @ c825101ed, shots qa-shots/7666-real 1cc72c71b) 2026-12-17T13:57:22Z
