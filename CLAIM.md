@@ -13,3 +13,4 @@ heartbeat: 2026-12-17T04:59:56Z (loop)
 takeover: 2026-12-17T07:02:22Z from 43e21a54f1954c235b523e05784ac9788cfdd47a (worker 00-A)
 2026-12-17T07:03:26Z progress (00-A): rebased the 2 WIP commits onto upstream/dev 389c137e4 (clean) -> bb48fa83f + ea4d42d37, saved as wip/fix-7157rm-r (wip/fix-7157rm kept unchanged, no force). Removal verified complete vs 3f21f242d/de07ed0bc (git grep clean).
 next: flutter 3.50.1 pub get, analyze/format/ui_lint, suites branch vs base (test/book_common test/pdf_book test/text_book/view), real shots, BODY/VERDICT
+2026-12-17T07:09:37Z running suites: flutter test -j 1 test/book_common test/pdf_book test/text_book/view test/settings/l10n (branch /home/user/otzaria, base worktree ../base upstream/dev 389c137e4); heartbeat loop on
