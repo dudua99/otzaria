@@ -253,3 +253,5 @@ QA: no READY -fix without -qa; NOT READY items (ta6-4/5 qa, ta13-2 qa, ta13-22 f
 ## RUN T3 (17.12 07:20Z) upstream/dev 9497f8c61
 QA: nothing pending (no READY -fix without -qa; ta13-22 fix NOT READY = coordinator decision).
 T3 takes the new file test/semantic_search/semantic_release_locator_shared_listing_test.dart (added 17.12). Others: skip it.
+test/semantic_search/semantic_release_locator_shared_listing_test.dart | batch ta13-23 (T3 17.12 full read of 16 tests: FIX-WEAK :268 delta chain never reached tagOf — cached-list tag seeding (locator:129) unguarded; mutation [...?cached]→[] old passes/new fails; 2f8df97c3, branch test/audit-semantic-shared-listing-ta13-23, prbody/ta13-23-fix READY; test/semantic_search 700/1 base = branch; coverage lost 0)
+T3 17.12 ~08:05Z: ta13 has no unaudited file left. Next: new unledgered files outside T areas — test/library_update/cached_library_release_client_test, companion_release_redirect_test (ledger claim/ta9), test/shortcuts/find_result_shortcuts_test (claim/ta8).
