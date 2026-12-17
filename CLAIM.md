@@ -220,3 +220,5 @@ test/plugins/storage/plugin_system_database_read_failure_test.dart | kept | T1 1
 Run summary T1 17.12 09:21–09:35Z: QA ta13-23 READY (prbody/ta13-23-qa, branch unchanged 2f8df97c3). Ledger check vs upstream/dev e0293da15: ta1–ta14 + dependencies/external_catalog — 0 unaudited test files (open-PR files excluded). Nothing left to audit.
 
 Run summary T1 17.12 12:21–12:35Z: QA queue empty (ta13-22-fix is NOT READY — coordinator decision on open PR #6283; ta13-2/ta6-4/ta6-5 -qa NOT READY = coordinator decisions, no concrete fix request). upstream/dev unchanged (e0293da15): 0 unaudited test files in ta1–ta14 (open-PR files excluded). Nothing left to audit.
+
+Run summary T1 17.12 15:21–15:30Z: QA queue empty (only NOT READY coordinator decisions: ta13-22-fix, ta13-2/ta6-4/ta6-5 -qa). upstream/dev unchanged (e0293da15): 2914 test files vs all ledgers + open-PR list → 0 unaudited. Nothing left to audit.
