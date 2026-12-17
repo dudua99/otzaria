@@ -1,8 +1,10 @@
-2026-12-17T19:58:31Z worker 00-E: fix #7657 (calendar dual-time cards: digits not centered under sub-label)
-wip: wip/fix-7657 7cd866f97
+2026-12-17T20:09:02Z worker 00-E: fix #7657 (calendar dual-time cards: digits not centered under sub-label)
+wip: wip/fix-7657 7cd866f97 (test 9de13a8a6 + fix 7cd866f97, on upstream/dev e9d50c3de)
 instructions: FIX.md + notes/7657.md (cloud-notes)
 done so far:
 - root cause: seconds marker (9eac33c22) is part of the centered time string; label centered alone (589e3f452). Test offset = half marker width.
-- test test/tools/calendar/widgets/calendar_zman_time_centered_test.dart fails on dev (8px FlutterTest font), passes after fix (phantom transparent marker on the other side in _timeText)
-- env: needs apt libgtk-3-dev for super_native_extensions
-next: related suites (test/tools/calendar) branch vs base, analyze/format/ui_lint, merge-tree, real shots per notes/linuxshots/SHOTS.md, prbody
+- test test/tools/calendar/widgets/calendar_zman_time_centered_test.dart fails on dev 3/3 (8px FlutterTest font), passes after
+- suites: test/tools/calendar branch 642/0 fail/12 skip vs base 639/0/12; personal_tools_responsive + test_shards 263 pass both
+- analyze/format clean, ui_lint --check 0 new; merge-tree clean vs dev and all 72 open PRs (only #7577 touches file, clean)
+- env: apt libgtk-3-dev needed for super_native_extensions
+next: real shots per notes/linuxshots/SHOTS.md (building env now), then prbody/7657-fix
