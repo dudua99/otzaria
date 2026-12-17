@@ -275,3 +275,5 @@ ta3-4: branch test/audit-widgets-ta3-4 head 57d4915e2, prbody/ta3-4-fix READY; t
 test/widgets/lists/items_list_view_test.dart | batch ta3-5 (T1 16.12: FIX-WEAK :387 sort order on screen — deleting entries.sort was caught by no test; 8a77eb999, prbody/ta3-5-fix READY; lists 159/0/0 base=branch, coverage lost 0)
 test/widgets/rtl_icon_test.dart | kept | T1 16.12: line-52 "DUPs" checked — search/settings and book/text_align_distributed pairs guard different data entries of the map/flip sets; LTR test catches an ancestor Transform the loop cannot. No change.
 T1 16.12: line-52 candidate list of ta3 fully resolved (ta3-3, ta3-4, ta3-5 + rtl_icon KEEP).
+## T1 17.12 00:40Z (helping; T1 list done) — new file on upstream/dev 03ad28b55
+test/widgets/misc/link_preview_scrollbar_edge_test.dart | kept | T1 17.12 (4 bodies read: three entry points — LinkPreviewOverlay.show, showBesideMenuItem+LinkHoverPreviewContent, showBesideMenuItem+CommentatorLinksPreview — each with exact thumb/padding/divider geometry; loading indicator centered. Sibling link_hover_preview_expand_test:274 checks the loading widget type, not its centering → different assertion.)
