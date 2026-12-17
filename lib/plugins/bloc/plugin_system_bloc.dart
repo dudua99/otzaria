@@ -24,6 +24,7 @@ import 'package:otzaria/plugins/services/plugin_text_reader_registry.dart';
 import 'package:otzaria/plugins/services/plugin_highlight_registry.dart';
 import 'package:otzaria/plugins/services/plugin_correction_session_service.dart';
 import 'package:otzaria/plugins/services/plugin_startup_contributions_service.dart';
+import 'package:otzaria/plugins/services/plugin_ui_components_policy.dart';
 import 'package:otzaria/plugins/services/plugin_lazy_activation_service.dart';
 import 'package:otzaria/plugins/services/plugin_dev_loader_service.dart';
 import 'package:otzaria/plugins/services/plugin_dev_watch_service.dart';
@@ -246,6 +247,15 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
           grantedPermissions[pluginId] ??= List<String>.unmodifiable(
             await repository.getGrantedPermissionNames(pluginId),
           );
+      try {
+        PluginUiComponentsPolicy.instance.replaceAll(
+          await repository.getBlockedUiComponents(),
+        );
+      } catch (e) {
+        // טבלת עזר (#7673): כשל בקריאתה אינו מונע את טעינת התוספים, והבחירות
+        // שכבר נטענו נשארות בתוקף.
+        debugPrint('Failed to read blocked plugin UI components: $e');
+      }
       await PluginTextReaderRegistry.instance.sync(plugins, repository);
       _registerPluginShortcuts(plugins);
       await PluginStartupContributionsService.instance.sync(
