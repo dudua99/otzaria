@@ -126,11 +126,12 @@ class _CategoryBooksGridState extends State<CategoryBooksGrid> {
                 if (widget.category!.subcategories != null &&
                     widget.category!.subcategories!.isNotEmpty) {
                   // אם כל הספרים סוננו (אין תוצאות בפילטר) - הצג חיווי במקום עץ ריק
+                  final allBooks = _getAllBooksRecursive(
+                    widget.category!,
+                    effectiveTopLevelName,
+                  );
                   final allFiltered = _filterBooks(
-                    _getAllBooksRecursive(
-                      widget.category!,
-                      effectiveTopLevelName,
-                    ),
+                    allBooks,
                     progressProvider,
                     dataProvider,
                   );
@@ -140,13 +141,16 @@ class _CategoryBooksGridState extends State<CategoryBooksGrid> {
                   return ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
-                      // אב-טיפוס #7496: סיכום ההתקדמות של כל הקטגוריה.
-                      _buildCategoryProgress(
-                        'סה"כ ${widget.category!.name}',
-                        allFiltered,
-                        progressProvider,
-                      ),
-                      const SizedBox(height: 24),
+                      // אב-טיפוס #7496: סיכום ההתקדמות של כל הקטגוריה
+                      // (לא ב"כל הספרים": יחידות שונות — דפים, פרקים).
+                      if (!isAllBooksVirtual) ...[
+                        _buildCategoryProgress(
+                          'סה"כ ${widget.category!.name}',
+                          allBooks,
+                          progressProvider,
+                        ),
+                        const SizedBox(height: 24),
+                      ],
                       // 1. Direct books in this category (only if NOT "All Books")
                       if (!isAllBooksVirtual)
                         Builder(
@@ -179,7 +183,7 @@ class _CategoryBooksGridState extends State<CategoryBooksGrid> {
                               children: [
                                 _buildSectionHeader(
                                   'ספרים ב${widget.category!.name}',
-                                  filtered,
+                                  directBooks,
                                   progressProvider,
                                 ),
                                 if (!_collapsed.contains(
@@ -220,7 +224,7 @@ class _CategoryBooksGridState extends State<CategoryBooksGrid> {
                           children: [
                             _buildSectionHeader(
                               sub.name,
-                              filtered,
+                              subBooks,
                               progressProvider,
                             ),
                             if (!_collapsed.contains(sub.name))
