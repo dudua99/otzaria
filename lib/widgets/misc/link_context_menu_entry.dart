@@ -15,6 +15,7 @@ import 'package:otzaria/book_protection/models/book_protection.dart';
 import 'package:otzaria/book_protection/repository/book_protection_repository.dart';
 import 'package:otzaria/models/links.dart';
 import 'package:otzaria/settings/settings_exports.dart';
+import 'package:otzaria/text_book/utils/commentary_title_visibility.dart';
 import 'package:otzaria/text_book/utils/inline_notes_utils.dart';
 import 'package:otzaria/text_display/text_display_exports.dart';
 import 'package:otzaria/utils/text/text_manipulation.dart' as utils;
@@ -196,6 +197,9 @@ class LinkHoverPreviewContent extends StatefulWidget {
   final ({Object scope, Widget Function(Widget, RenderSettings) wrapBody})?
   selectionSource;
 
+  /// הקטע שמעליו ברצף קטעים; כותרת זהה לשלו אינה חוזרת (#7729, כמו #4616).
+  final Link? previousLink;
+
   const LinkHoverPreviewContent({
     super.key,
     required this.link,
@@ -207,6 +211,7 @@ class LinkHoverPreviewContent extends StatefulWidget {
     this.removePunctuation,
     this.maxFontSize,
     this.selectionSource,
+    this.previousLink,
   });
 
   @override
@@ -276,52 +281,63 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
         final scrollPadding = LinkPreviewOverlay.scrollPaddingOf(context);
         Widget padded(Widget child) =>
             Padding(padding: scrollPadding, child: child);
+        final previousLink = widget.previousLink;
         final title = FutureBuilder<String>(
-          future: link.displayReference,
-          builder: (context, snapshot) {
-            var title = snapshot.data ?? link.fallbackDisplayReference;
-            if (profile.replaceHolyNames) {
-              title = utils.replaceHolyNames(
-                title,
-                style: profile.holyNameStyle,
+          future: previousLink?.displayReference,
+          builder: (context, previous) => FutureBuilder<String>(
+            future: link.displayReference,
+            builder: (context, snapshot) {
+              var title = snapshot.data ?? link.fallbackDisplayReference;
+              if (commentaryTitleRepeatsPrevious(
+                displayTitle: title,
+                previousLink: previousLink,
+                previousDisplayTitle: previous.data,
+              )) {
+                return const SizedBox.shrink();
+              }
+              if (profile.replaceHolyNames) {
+                title = utils.replaceHolyNames(
+                  title,
+                  style: profile.holyNameStyle,
+                );
+              }
+              final titleStyle = TextStyle(
+                fontSize: compactPreviewTitleFontSize(fontSize),
+                fontWeight: FontWeight.bold,
+                fontFamily: AppFonts.renderFontFamily(
+                  settingsState.commentatorsFontFamily,
+                ),
+                color: colorScheme.primary,
               );
-            }
-            final titleStyle = TextStyle(
-              fontSize: compactPreviewTitleFontSize(fontSize),
-              fontWeight: FontWeight.bold,
-              fontFamily: AppFonts.renderFontFamily(
-                settingsState.commentatorsFontFamily,
-              ),
-              color: colorScheme.primary,
-            );
-            final titleText = compact
-                ? Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: titleStyle,
-                  )
-                : OverflowTooltipText(
-                    text: title,
-                    maxLines: 2,
-                    style: titleStyle,
-                  );
-            if (onOpen == null) return titleText;
-            return InkWell(
-              onTap: onOpen,
-              child: Row(
-                children: [
-                  Expanded(child: titleText),
-                  const SizedBox(width: AppTokens.spaceSM),
-                  Icon(
-                    FluentIcons.open_24_regular,
-                    size: compact ? AppTokens.iconXS : AppTokens.iconSM,
-                    color: colorScheme.primary,
-                  ),
-                ],
-              ),
-            );
-          },
+              final titleText = compact
+                  ? Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: titleStyle,
+                    )
+                  : OverflowTooltipText(
+                      text: title,
+                      maxLines: 2,
+                      style: titleStyle,
+                    );
+              if (onOpen == null) return titleText;
+              return InkWell(
+                onTap: onOpen,
+                child: Row(
+                  children: [
+                    Expanded(child: titleText),
+                    const SizedBox(width: AppTokens.spaceSM),
+                    Icon(
+                      FluentIcons.open_24_regular,
+                      size: compact ? AppTokens.iconXS : AppTokens.iconSM,
+                      color: colorScheme.primary,
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
         );
         return LayoutBuilder(
           builder: (context, constraints) => Column(
