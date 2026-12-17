@@ -11,3 +11,4 @@ done so far:
 - fix 0c5abf957: _HardBreakController snaps collapsed upstream offset right after a hard break to before it; 10/10 pass
 - suspected cause: Flutter 3.47.7->3.50 upgrade (df7df3ac1); verifying with mini project in scratchpad
 next: related suites branch vs base, analyze, ui_lint, merge-tree, prbody
+2026-12-17T23:01:38Z done: prbody/7734-fix 3e148f0e5b3b5534375c1620bf4b6c0625094c67 (branch fix/caret-hard-break-end-7734 @ c7dfa88b6a, READY)
