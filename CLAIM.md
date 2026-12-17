@@ -13,3 +13,4 @@ next: suites branch vs base (test/text_book/view test/widgets test/reports), ui_
 heartbeat: 2026-12-17T13:15:22Z (loop; suites: bash /tmp/suite2.sh <dir> <log>; shots setup)
 heartbeat: 2026-12-17T13:30:25Z (loop; suites: bash /tmp/suite2.sh <dir> <log>; shots setup)
 heartbeat: 2026-12-17T13:45:27Z (loop; suites: bash /tmp/suite2.sh <dir> <log>; shots setup)
+done: prbody/7631-fix 6e526e6 (branch fix/link-preview-report-target-7631 713a8922f, shots qa-shots/7631-real 961e2b237) 2026-12-17T13:47:17Z
