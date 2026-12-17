@@ -33,3 +33,6 @@ heartbeat: 2026-12-17T04:50:37Z (loop) step=v1-full last: > Task :otzariasqlite:
 heartbeat: 2026-12-17T05:05:40Z (loop) step=v1-full last: > Task :otzariasqlite:appendOtzariaLines
 heartbeat: 2026-12-17T05:20:43Z (loop) step=v1-full last: > Task :otzariasqlite:appendOtzariaLines
 heartbeat: 2026-12-17T05:35:46Z (loop) step=v1-full last: > Task :otzariasqlite:appendOtzariaLines
+takeover: 2026-12-17T07:20:45Z from 04a4f81f416803d83ada5e676c5b5b40a3eb75e3 (previous run stopped by usage limit ~05:06Z; sandbox gone, v1 build lost)
+resumed: new session; rebuilding env (JDK 25, fork fa5f5523 / base 616a2ab9, same inputs per prbody/lib7315r dl.sh) then pipeline.sh from scratch
+next: env setup + downloads, then nohup pipeline (v1 full -> v2 full -> cmp -> compress -> patch)
