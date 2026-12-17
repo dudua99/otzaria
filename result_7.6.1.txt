@@ -1,0 +1,7 @@
+issue #7671: personal books 17,578, affixed forms per word 8789
+issue #7671: "וסת המורכב" affixes=false: total=1 official_found=true truncated=false
+issue #7671: "וסת המורכב" affixes=true: total=8790 official_found=true truncated=false
+issue #7671: "וסת" affixes=false: total=1 official_found=true truncated=false
+issue #7671: "וסת" affixes=true: total=8791 official_found=true truncated=false
+issue #7671: "עשרה בטבת" affixes=false: total=1 official_found=true truncated=false
+issue #7671: "עשרה בטבת" affixes=true: total=1 official_found=true truncated=false
