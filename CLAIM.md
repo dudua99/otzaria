@@ -11,3 +11,4 @@ heartbeat: 2026-12-17T13:00:12Z
 - reporter link verified in v41 DB: link 12203416 LINKER מלכים ב א,יג -> בראשית לז,א (DB link, so covered); library v41 at ~/.local/share/otzaria/books
 next: suites branch vs base (test/text_book/view test/widgets test/reports), ui_lint, merge-tree, real shots per SHOTS.md
 heartbeat: 2026-12-17T13:15:22Z (loop; suites: bash /tmp/suite2.sh <dir> <log>; shots setup)
+heartbeat: 2026-12-17T13:30:25Z (loop; suites: bash /tmp/suite2.sh <dir> <log>; shots setup)
