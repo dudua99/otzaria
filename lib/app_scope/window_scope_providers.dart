@@ -43,6 +43,8 @@ import 'package:otzaria/work_status/work_status_cubit.dart';
 import 'package:otzaria/workspaces/bloc/workspace_bloc.dart';
 import 'package:otzaria/workspaces/bloc/workspace_event.dart';
 import 'package:otzaria/workspaces/workspace_repository.dart';
+import 'package:otzaria/plugins/services/plugin_hibernation.dart';
+import 'package:otzaria/plugins/view/plugin_hibernation_view.dart';
 
 /// ספקים של חלון אחד: כל מה שמחזיק מצב של החלון. נשען על [AppScopeProviders]
 /// שמעליו; הכיוון ההפוך (ספק תהליך שקורא ספק חלון) אסור.
@@ -313,6 +315,9 @@ PluginSystemBloc _createPluginSystemBloc(
       'Declarative plugin host [$pluginId]: $error\n$stackTrace',
     ),
   );
+  // מעקב השימוש בתוספים משותף לכל החלונות בתהליך (#7673).
+  PluginUsageTracker.service = PluginHibernationService.instance;
+  PluginUsageTracker.onHibernatedPluginUsed = offerPluginPermissionRestore;
   return PluginSystemBloc(
       repository: repository,
       alertsClient: CalendarAlertsClient.forCurrentWindow(),
@@ -321,6 +326,8 @@ PluginSystemBloc _createPluginSystemBloc(
       readerStates: tabsBloc.stream,
       initialReaderState: tabsBloc.state,
       processDuties: duties,
+      hibernation: PluginHibernationService.instance,
+      onPluginsHibernated: showPluginHibernationNotice,
     )
     ..add(const SeedBundledPlugins())
     ..add(LoadPlugins());

@@ -17,6 +17,7 @@ import 'package:otzaria/plugins/models/plugin_valid_permissions.dart';
 import 'package:otzaria/plugins/models/plugin_permission_grant.dart';
 import 'package:otzaria/plugins/models/plugin_published_record.dart';
 import 'package:otzaria/migration/database/sqlite3_utils.dart';
+import 'package:otzaria/plugins/services/plugin_hibernation.dart';
 import 'package:otzaria/plugins/storage/plugin_correction_draft_store.dart';
 
 /// מזהה שכבר משויך להתקנה או לנתונים שמורים של תוסף.
@@ -294,6 +295,7 @@ class PluginSystemDatabase {
       'ON plugin_group_member(group_id, position)',
     );
     // טבלה נפרדת: תוסף רשאי לשאת מזהה זהה לכלי מובנה, וכל אחד בקבוצה משלו.
+    PluginHibernationStore.createSchema(db);
     db.execute('''
       CREATE TABLE IF NOT EXISTS builtin_tool_group_member (
         tool_id TEXT PRIMARY KEY,
@@ -1097,6 +1099,7 @@ class PluginSystemDatabase {
     ('DELETE FROM plugin_group_member WHERE plugin_id = ?', [pluginId]),
     ('DELETE FROM plugin_installation WHERE plugin_id = ?', [pluginId]),
     ('DELETE FROM plugin_permission_grant WHERE plugin_id = ?', [pluginId]),
+    ('DELETE FROM plugin_hibernation WHERE plugin_id = ?', [pluginId]),
     ..._pluginDataDeletes(pluginId),
   ]);
 
@@ -1207,7 +1210,7 @@ class PluginSystemDatabase {
     applyPermission(db, pluginId, permission, granted);
   }
 
-  @visibleForTesting
+  /// גם הקפאת תוסף שאינו בשימוש כותבת דרכה (PluginHibernationStore).
   static void applyPermission(
     Database db,
     String pluginId,

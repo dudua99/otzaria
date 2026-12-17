@@ -8,9 +8,11 @@ import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/plugins/models/plugin_permission_labels.dart';
 import 'package:otzaria/plugins/models/plugin_valid_permissions.dart';
 import 'package:otzaria/plugins/repository/plugin_registry_repository.dart';
+import 'package:otzaria/plugins/services/plugin_hibernation.dart';
 import 'package:otzaria/plugins/services/plugin_trusted_link_targets.dart';
 import 'package:otzaria/plugins/services/plugin_user_folder_grants.dart';
 import 'package:otzaria/plugins/services/plugin_new_tab_page_registry.dart';
+import 'package:otzaria/plugins/view/plugin_hibernation_view.dart';
 import 'package:otzaria/plugins/view/plugin_new_tab_page_choice.dart';
 import 'package:otzaria/plugins/services/plugin_new_tab_page_service.dart';
 import 'package:otzaria/core/messages/plugin_messages.dart';
@@ -360,6 +362,14 @@ class _PluginSettingsScreenState extends State<PluginSettingsScreen> {
                         subtitle: 'תוסף זה אינו מבקש גישה למשאבים רגישים',
                       ),
                     ],
+                  ),
+                ],
+                if (PluginUsageTracker.service case final hibernation?
+                    when !currentPlugin.isDevelopment) ...[
+                  const SizedBox(height: AppTokens.spaceMD),
+                  PluginHibernationCard(
+                    plugin: currentPlugin,
+                    service: hibernation,
                   ),
                 ],
                 if (_userFolders.isNotEmpty) ...[

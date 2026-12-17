@@ -204,6 +204,37 @@ class SetPluginPermissionRequested extends PluginSystemEvent {
   List<Object?> get props => [pluginId, permission, granted];
 }
 
+/// פעולות המשתמש על הקפאת ההרשאות של תוסף שאינו בשימוש (#7673).
+sealed class PluginHibernationEvent extends PluginSystemEvent {
+  final String pluginId;
+  const PluginHibernationEvent(this.pluginId);
+
+  @override
+  List<Object?> get props => [runtimeType, pluginId];
+}
+
+/// שחזור ההרשאות שההקפאה ביטלה — אחרי אישור המשתמש. נתוני התוסף לא נגעים.
+class RestorePluginPermissionsRequested extends PluginHibernationEvent {
+  const RestorePluginPermissionsRequested(super.pluginId);
+}
+
+/// "הסר את שאר ההרשאות" מההתראה אחרי 30 יום.
+class RevokeRemainingPluginPermissionsRequested extends PluginHibernationEvent {
+  const RevokeRemainingPluginPermissionsRequested(super.pluginId);
+}
+
+/// החרגת תוסף ממנגנון ההקפאה, או ביטול ההחרגה.
+class SetPluginHibernationExcludedRequested extends PluginHibernationEvent {
+  final bool excluded;
+  const SetPluginHibernationExcludedRequested(
+    super.pluginId, {
+    required this.excluded,
+  });
+
+  @override
+  List<Object?> get props => [...super.props, excluded];
+}
+
 class PinPluginToNavRailRequested extends PluginSystemEvent {
   final String pluginId;
   const PinPluginToNavRailRequested(this.pluginId);

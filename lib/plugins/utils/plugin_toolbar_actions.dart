@@ -8,6 +8,7 @@ import 'package:otzaria/plugins/services/plugin_runtime_dispatcher.dart';
 import 'package:otzaria/plugins/utils/plugin_icon_resolver.dart';
 import 'package:otzaria/widgets/misc/app_popup_menu.dart';
 import 'package:otzaria/widgets/navigation/responsive_action_bar.dart';
+import 'package:otzaria/plugins/services/plugin_hibernation.dart';
 
 typedef PluginHostActionDispatcher = Future<void> Function(
   String pluginId,
@@ -230,6 +231,7 @@ Future<void> _dispatchItemClick({
   required Future<Map<String, dynamic>> Function() locationPayload,
   required PluginHostActionDispatcher? hostActionDispatcher,
 }) async {
+  PluginUsageTracker.record(pluginId);
   final hostAction = item.hostAction;
   if (hostAction != null) {
     await hostActionDispatcher?.call(pluginId, hostAction);
