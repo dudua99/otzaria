@@ -16,3 +16,5 @@ branch pushed: feat/hebrew-export-file-names-7667 b6cf3cc79 (3 commits: tests 5d
 done so far: 7 assertions fail on dev (old English names), pass on branch; format/analyze/ui_lint clean
 running: related suites branch vs base: flutter test -j 1 $(cat suite list: tests importing touched files + test/settings/l10n) in /home/user/otzaria and /home/user/base
 next: counts, merge-tree vs open PRs, real shots? (no visual change — file name only), BODY/VERDICT
+
+done: prbody/7667-fix bb17d3ecf (branch feat/hebrew-export-file-names-7667 @ b6cf3cc79) 2026-12-17T13:06:44Z
