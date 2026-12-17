@@ -13,3 +13,4 @@ progress 2026-12-17T13:11:57Z: real shots DONE qa-shots/7666-real 1cc72c71b (bef
 next: suite counts branch vs base, push fix/page-shape-selection-drag-outside-7666, prbody/7666-fix
 heartbeat: 2026-12-17T13:12:36Z (loop, suites running)
 heartbeat: 2026-12-17T13:27:39Z (loop, suites running)
+heartbeat: 2026-12-17T13:42:42Z (loop, suites running)
