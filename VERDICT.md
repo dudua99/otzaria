@@ -1,0 +1,4 @@
+IN PROGRESS
+lib7617 (#7617) — fork dudua99/SeforimLibrary `fix/inline-sefaria-links-7617` @ ba7108d8 on upstream `otzaria` 82a05b19 (4 commits: test, fix, test, fix). Not yet tested (no test run while the v1 build holds ~10 GB); v1 full build running since 19:40Z.
+- Form: `otzaria://inline-link?path=<title>.txt&index=<lineIndex+1>&ref=<heRef>` (app releases 0.9.80+576 … 0.9.98.3+809 handle it; the library already ships this form in שמירת שבת כהלכתה - מפתחות).
+- Offline expectation (v1 sidecar + export): TES 6,252 linked (3,126 exact + 3,126 section refs); Kaf HaChaim OC 77 linked and YD 58 linked / 14 stripped (via titleVariant "Kol Yaakov" -> Kol Yaakov on Shulchan Arukh; YD siman 282 not in the import); Tosafot BK 1 linked (section ref 22b:2); Drashot Maharal 1 stripped (Derashat_Shabbat_HaGadol). Mishnat Eretz Yisrael on Pirkei Avot (21) is not imported.
