@@ -19,16 +19,9 @@ done so far:
 running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
 next: per-table patch.db counts; app probes on v2; jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 
-## auto heartbeat 2026-12-17T02:05:48Z
-pipeline step: compress-v2
+## auto heartbeat 2026-12-17T02:25:54Z
+pipeline step: patch
 ```
-> Task :generator-common:processJvmMainResources SKIPPED
-> Task :core:compileKotlinJvm UP-TO-DATE
-> Task :core:compileJvmMainJava NO-SOURCE
-> Task :core:jvmMainClasses UP-TO-DATE
-> Task :core:jvmJar UP-TO-DATE
-> Task :dao:compileKotlinJvm UP-TO-DATE
-> Task :dao:compileJvmMainJava NO-SOURCE
 > Task :dao:jvmMainClasses UP-TO-DATE
 > Task :dao:jvmJar UP-TO-DATE
 > Task :generator-common:compileKotlinJvm UP-TO-DATE
@@ -36,8 +29,15 @@ pipeline step: compress-v2
 > Task :generator-common:jvmMainClasses UP-TO-DATE
 > Task :generator-common:jvmJar UP-TO-DATE
 
-> Task :generator-common:compressLineContent
+> Task :generator-common:producePatchAndVerify
+Info: (PatchPipelineCli) Producing patch /home/user/work/v1/build/seforim.db → /home/user/work/v2/build/seforim.db at /home/user/work/patch.db (v1 → v2, schema 7 → 7)
+Info: (PatchPipelineCli) Shipping 99 sqlite_stat1 row(s) as stat1_snapshot
+Info: (PatchPipelineCli) Produced patch.db at /home/user/work/patch.db — upserts=8428, deletes=0 (from v1 to v2)
+Info: (PatchPipelineCli) patch.db produced — upserts=8428, deletes=0
+Info: (PatchPipelineCli)   upserts by table: {link=3632, alt_toc_structure=2, alt_toc_entry=920, line_alt_toc=3874}
+Info: (PatchPipelineCli)   deletes by table: {}
+Info: (PatchPipelineCli) Patch size within budget: patch.db 872448 B is 0.0% of the new seforim.db (9900359680 B); limit is 30.0%
                total        used        free      shared  buff/cache   available
-Mem:              15           1           2           0          11          14
-/dev/vda        252G   45G   25G  65% /
+Mem:              15           1           1           0          12          14
+/dev/vda        252G   54G   16G  78% /
 ```
