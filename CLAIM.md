@@ -5,3 +5,4 @@ wip: none (QA)
 next: verify test fails on dev, review diff, suites
 2026-12-17T13:50:50Z progress: new tests fail 2/2 on dev e0293da15 (button missing), diff reviewed. running suites: flutter test -j 1 test/text_book/view test/widgets test/reports test/book_common/view on branch (/tmp/s2b.log) then base (/tmp/s2d.log)
 next: counts, analyze/format/ui_lint, merge-tree (known conflict with #7535), prbody/7631-qa
+heartbeat: 2026-12-17T14:05:53Z (loop)
