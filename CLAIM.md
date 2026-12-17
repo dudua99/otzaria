@@ -8,3 +8,4 @@ done so far:
 next: suite counts, ui_lint, merge-tree vs open PRs, real shots per notes/linuxshots/SHOTS.md, prbody/7666-fix
 heartbeat: 2026-12-17T12:42:33Z
 progress 2026-12-17T12:48:26Z: ui_lint 0 new, format ok, merge-tree vs 56 open PRs no new conflicts. Real shots: worktree /home/user/shotwt, run script /home/user/work/shots/run.sh <before|after>, test integration_test/shots_7666_test.dart (pushed later to prbody/7666-shots). BEFORE build running.
+heartbeat: 2026-12-17T12:57:33Z (loop, suites running)
