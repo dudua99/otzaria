@@ -25,3 +25,6 @@ done so far:
 - STORE_PR_BODY drafted (/tmp only)
 running: subagent real-app Linux shots -> qa-shots/7673c-real + prbody/7673c-shots
 next: when shots done -> write BODY.md/VERDICT.md + STORE.patch + STORE_PR_BODY.md + STORE_BASE -> push prbody/7673c-fix
+
+--- 2026-12-17T13:08:30Z
+done: prbody/7673c-fix ba50e40cc (app branch feat/plugin-install-disclaimer-7673 @ 152d63de6; shots qa-shots/7673c-real @ ffbcccb38, qa-shots/7673c-store @ 82484da03)
