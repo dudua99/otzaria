@@ -14,6 +14,7 @@ import 'package:otzaria/plugins/view/plugin_settings_screen.dart';
 import 'package:otzaria/settings/l10n/settings_l10n_exports.dart';
 import 'package:otzaria/settings/widgets/settings_card.dart';
 import 'package:otzaria/theme/theme_exports.dart';
+import 'package:otzaria/widgets/controls/action_buttons.dart';
 import 'package:otzaria/widgets/dialogs/dialogs_exports.dart';
 
 BuildContext? _navigatorContext() =>
@@ -158,7 +159,8 @@ class _PluginHibernationNoticeListState
                 ? const []
                 : [
                     if (notice.level == PluginHibernationLevel.startupRevoked)
-                      TextButton(
+                      ActionButton.neutral(
+                        text: context.settingsText('הסר את שאר ההרשאות'),
                         onPressed: () {
                           context.read<PluginSystemBloc>().add(
                             RevokeRemainingPluginPermissionsRequested(
@@ -167,11 +169,9 @@ class _PluginHibernationNoticeListState
                           );
                           setState(() => _handled.add(notice.plugin.pluginId));
                         },
-                        child: Text(
-                          context.settingsText('הסר את שאר ההרשאות'),
-                        ),
                       ),
-                    TextButton(
+                    ActionButton.warning(
+                      text: context.settingsText('הסר התקנה'),
                       onPressed: () async {
                         if (await showDeletePluginDialog(
                               context,
@@ -181,7 +181,6 @@ class _PluginHibernationNoticeListState
                           setState(() => _handled.add(notice.plugin.pluginId));
                         }
                       },
-                      child: Text(context.settingsText('הסר התקנה')),
                     ),
                   ],
           ),
