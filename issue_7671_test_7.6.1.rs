@@ -22,7 +22,7 @@ fn issue_7671_page(engine: &SearchEngine, query: &str, affixes: bool) -> SearchP
             query.into(),
             String::new(),
             vec!["/".to_string()],
-            100,
+            10_000,
             0,
             0,
             0,
@@ -102,7 +102,9 @@ fn issue_7671_all_books_search_with_many_personal_books() {
         ("עשרה בטבת", true),
     ] {
         let page = issue_7671_page(&engine, query, affixes);
-        let official = page.results.iter().any(|r| r.id == 1);
+        let rank = page.results.iter().position(|r| r.id == 1);
+        let official = rank.is_some();
+        eprintln!("issue #7671: {query:?} affixes={affixes}: official rank={rank:?} of {}", page.results.len());
         eprintln!(
             "issue #7671: {query:?} affixes={affixes}: total={} official_found={official} truncated={}",
             page.total_count, page.truncated

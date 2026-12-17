@@ -1,3 +1,4 @@
+#[cfg(test)]
 mod issue_7671_measure {
     use super::*;
 
@@ -21,7 +22,7 @@ mod issue_7671_measure {
         };
         engine
             .search_and_count_advanced(
-                query.into(), String::new(), vec!["/".to_string()], 100, 0, 0, 0,
+                query.into(), String::new(), vec!["/".to_string()], 10_000, 0, 0, 0,
                 HashMap::new(), HashMap::new(), HashMap::new(), HashMap::new(),
                 options, HashMap::new(), ResultsOrder::Relevance, false, false,
                 SearchScope::WordDistance, SearchScope::WordDistance,
@@ -71,7 +72,9 @@ mod issue_7671_measure {
             ("וסת", true), ("עשרה בטבת", false), ("עשרה בטבת", true),
         ] {
             let p = page(&engine, query, affixes);
-            let official = p.results.iter().any(|r| r.title == "רשמי");
+            let rank = p.results.iter().position(|r| r.title == "רשמי");
+            let official = rank.is_some();
+            eprintln!("issue #7671 (7.0.1): {query:?} affixes={affixes}: official rank={rank:?} of {}", p.results.len());
             eprintln!(
                 "issue #7671 (7.0.1): {query:?} affixes={affixes}: total={} official_found={official} truncated={}",
                 p.total_count, p.truncated

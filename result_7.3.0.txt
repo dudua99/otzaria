@@ -1,0 +1,14 @@
+issue #7671 (7.0.1): personal books 17,578, affixed forms per word 8789
+issue #7671 (7.0.1): "וסת המורכב" affixes=false: official rank=Some(0) of 1
+issue #7671 (7.0.1): "וסת המורכב" affixes=false: total=1 official_found=true truncated=false
+issue #7671 (7.0.1): "וסת המורכב" affixes=true: official rank=Some(0) of 8790
+issue #7671 (7.0.1): "וסת המורכב" affixes=true: total=8790 official_found=true truncated=false
+issue #7671 (7.0.1): "וסת" affixes=false: official rank=Some(0) of 1
+issue #7671 (7.0.1): "וסת" affixes=false: total=1 official_found=true truncated=false
+issue #7671 (7.0.1): "וסת" affixes=true: official rank=Some(0) of 8791
+issue #7671 (7.0.1): "וסת" affixes=true: total=8791 official_found=true truncated=false
+issue #7671 (7.0.1): "עשרה בטבת" affixes=false: official rank=Some(0) of 1
+issue #7671 (7.0.1): "עשרה בטבת" affixes=false: total=1 official_found=true truncated=false
+issue #7671 (7.0.1): "עשרה בטבת" affixes=true: official rank=Some(0) of 1
+issue #7671 (7.0.1): "עשרה בטבת" affixes=true: total=1 official_found=true truncated=false
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 986 filtered out; finished in 1.00s
