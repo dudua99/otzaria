@@ -10,3 +10,4 @@ next: read QA.md, notes/7632.md, BODY; review diff; run new test on dev (must fa
 - suites: /home/user/work/run_suite2.sh on /home/user/qa7632 and /home/user/base with /home/user/work/qa7632_files.txt (111 files) -> qa7632_branch.log / qa7632_base.log
 - shots: sub-run producing qa-shots/7632-real + prbody/7632-shots
 next: counts, write prbody/7632-qa (BODY = producer body + shots + QA counts)
+heartbeat: 2026-12-17T13:59:26Z (loop; suites run_suite2.sh qa7632 + base, files /home/user/work/qa7632_files.txt)
