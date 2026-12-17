@@ -2344,13 +2344,18 @@ extension BookAcronymRepository on SeforimRepository {
         : exact;
   }
 
+  /// מילות הכותרות של כל ספר — נבנות פעם אחת לכל קאש TOC.
+  static final _tocBookTokens = Expando<Set<String>>();
+
   /// [queryTokens] כשמילה שאינה בכותרות הספר מופיעה בהן בכתיב מלא/חסר אחד
   /// ([AltTocQueryWord]) — אותה מילה בכתיב שבספר; null אם אין שינוי.
   static List<String>? _tocSpellingVariants(
     _TocBookCache cache,
     List<String> queryTokens,
   ) {
-    final bookTokens = {for (final e in cache.all) ...e.ownTokens};
+    final bookTokens = _tocBookTokens[cache] ??= {
+      for (final e in cache.all) ...e.ownTokens,
+    };
     List<String>? spelled;
     for (final (i, token) in queryTokens.indexed) {
       if (bookTokens.contains(token)) continue;
