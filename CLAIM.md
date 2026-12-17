@@ -17,3 +17,5 @@ heartbeat: 2026-12-17T22:55:31Z
 - base suite running /tmp/cw/base7730.log
 next: after shots, prbody
 heartbeat: 2026-12-17T23:10:34Z (loop)
+done: prbody/7730-fix 5b126237dc3021d260db850335769ffd5cf174b3 (READY; branch fix/neutral-icon-about-tour-7730 @ 53444a19a; shots qa-shots/7730-real 92eab373c)
+2026-12-17T23:21:09Z
