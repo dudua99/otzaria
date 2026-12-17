@@ -19,25 +19,25 @@ done so far:
 running: RUN 2 since 22:46Z: pipeline4.sh = v2 FULL generateSeforimDb seeded with v1's final buildstate (as delta-real-diff-test.yml), compress v2, producePatchAndVerify, cmpdb. Log /home/user/work/pipeline.log. Re-run: `cd /home/user/work && nohup setsid bash pipeline4.sh > pipeline.log 2>&1 &`
 next: per-table patch.db counts; app probes on v2; jvmTest both branches on idle machine; DELTA/VERDICT/PR_BODY -> prbody/lib7315 + prbody/lib7317
 
-## auto heartbeat 2026-12-17T01:45:45Z
-pipeline step: v2-full
+## auto heartbeat 2026-12-17T02:05:51Z
+pipeline step: compress-v2
 ```
-Info: (IdAllocator) IdAllocator snapshot: connection_type(reused=26, fresh=0), link(reused=213631, fresh=0)
-Info: (GenerateHavroutaLinks) build_state verified against /home/user/work/v2/build/seforim.db: 15 counters ahead of the DB
+> Task :generator-common:processJvmMainResources SKIPPED
+> Task :core:compileKotlinJvm UP-TO-DATE
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :core:jvmJar UP-TO-DATE
+> Task :dao:compileKotlinJvm UP-TO-DATE
+> Task :dao:compileJvmMainJava NO-SOURCE
+> Task :dao:jvmMainClasses UP-TO-DATE
+> Task :dao:jvmJar UP-TO-DATE
+> Task :generator-common:compileKotlinJvm UP-TO-DATE
+> Task :generator-common:compileJvmMainJava NO-SOURCE
+> Task :generator-common:jvmMainClasses UP-TO-DATE
+> Task :generator-common:jvmJar UP-TO-DATE
 
-> Task :sefariasqlite:seedGenerations
-Info: (SeedGenerations) Seeding generations in /home/user/work/v2/build/seforim.db
-Info: (SeedGenerations) Reading pinned ForDB archive /home/user/work/in/fordb_latest.zip (sha256=50e77d9bf9c7f0b3e08ab17f957f99bd73a642c178896be59f2f358d2d183524)
-Warn: (SeedGenerations) book_info.csv: 2 book(s) have rows with different generations; using 'נתיבות עולם' → אחרונים (אחרונים/ראשונים), 'ספרי דאגדתא על מגילת אסתר' �
-Warn: (SeedGenerations) Generation CSV has 243 unmatched book title(s) (skipped): אם הבנים שמחה, אם למקרא, בעל שם טוב, הערות על אוצר ההלכה על שולחן ערוך אורח חי�
-Info: (SeedGenerations) Generations done: seeded=6 book links=8306 unmatched=243
-
-> Task :sefariasqlite:seedAllMetadata
-Info: (SeedAllMetadata) Seeding all-metadata in /home/user/work/v2/build/seforim.db
-Info: (SeedAllMetadata) Reading pinned ForDB archive /home/user/work/in/fordb_latest.zip (sha256=50e77d9bf9c7f0b3e08ab17f957f99bd73a642c178896be59f2f358d2d183524)
-Info: (IdAllocator) Loaded build_state without line/toc/alt-toc/link keys: 8699 books, 19 aliases, 8624 sourceHashes
-Info: (SeedAllMetadata) Category description overrides: records=1249, updates=1249, unchanged=0
+> Task :generator-common:compressLineContent
                total        used        free      shared  buff/cache   available
-Mem:              15           1           9           0           5          14
-/dev/vda        252G   46G   24G  66% /
+Mem:              15           1           2           0          11          14
+/dev/vda        252G   45G   25G  65% /
 ```
