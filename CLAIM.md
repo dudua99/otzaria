@@ -3,3 +3,4 @@ claim fix-7728
 wip: wip/fix-7728 (none yet)
 instructions: FIX.md + notes/7728.md
 next: read notes, write failing test
+2026-12-17T22:39:10Z wip: wip/fix-7728 75808b124a; done: failing test cffb0ce019 (fails on dev 2/2), fix 75808b124a (passes 2/2); next: related suites branch vs base (/tmp/rel7728.txt list), ui_lint, merge-tree, real shots
