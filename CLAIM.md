@@ -265,3 +265,6 @@ QA: nothing pending (no READY -fix without -qa; ta13-22 fix NOT READY = coordina
 
 ## RUN T3 17.12 13:20Z upstream/dev e0293da15 (unchanged)
 QA: nothing pending (no READY -fix without -qa; ta13-22 fix / ta13-2, ta6-4, ta6-5 qa NOT READY = coordinator decisions, no fix request). Every *_test.dart under test/ is in a ledger or on the open-PR skip list. Skip list: 33 of its 58 PRs are closed now (same as T2 16.12 15:50Z report) — those files stay skipped until the coordinator updates notes/testaudit-openprs.txt. Nothing left to audit.
+
+## RUN T3 17.12 16:20Z upstream/dev e0293da15 (unchanged)
+QA: nothing pending (ta13-23 now has a READY -qa; ta13-22 fix / ta13-2, ta6-4, ta6-5 qa NOT READY = coordinator decisions, no fix request). All 2914 *_test.dart under test/ are in a ledger or on the open-PR skip list. Nothing left to audit.
