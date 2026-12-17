@@ -17,3 +17,4 @@ done so far:
 next: compare counts, ui_lint, merge-tree vs open PRs, write prbody/7731-fix
 heartbeat: 2026-12-17T22:52:10Z (loop)
 heartbeat: 2026-12-17T23:07:13Z (loop)
+2026-12-17T23:14:11Z done: prbody/7731-fix 5980355d92a1c4c5fd4193c50c38a4a880fc433a (VERDICT READY; branch fix/drag-selection-panels-7731 @ f38242d2b). heartbeat loop stopped.
