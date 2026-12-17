@@ -57,3 +57,5 @@ heartbeat: 2026-12-17T10:28:09Z
 - v1 full (616a2ab9) done rc=0 in 181 min (07:26-10:27Z). v2 full (fa5f5523, seeded with v1 final buildstate) running since 10:27Z, same log/re-run command (done.v1 marker makes pipeline.sh skip v1).
 next: wait for v2 (~3 h), then cmp/compress/patch, ana.py (per-book ambiguous lines + links 2->0), DELTA.md, PR_BODY.md, VERDICT.md
 heartbeat: 2026-12-17T10:36:28Z (loop) step=v2-full last: > Task :sefariasqlite:generateSefariaSqlite
+heartbeat: 2026-12-17T10:37:30Z
+- v2 run 1 OOM-killed at 10:36Z in generateSefariaSqlite (java 11.5 GB RSS + a concurrent sqlite query of mine). Restarted v2 at 2026-12-17T10:37:30Z with generatorHeap=9g, no concurrent queries. v1 DB/buildstate kept.
