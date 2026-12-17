@@ -8,3 +8,4 @@ done so far:
 - root: 3f70aa615 _ordinalNumeral strips ה only from the ordinal, not from the unit word
 - test in seforim_repository_toc_cache_test ('#7694') fails on dev (only 'הבית השביעי השער השלישי' works), passes with fix
 next: suites branch+base running (/tmp/t2_br.log, /tmp/t2_base.log); then real-library probe (integration_test/probe_7694_test.dart local); BODY draft /tmp/BODY2.md
+done: prbody/7694-fix 8792bcf0cb2ab5da74a3f6e998a93df39f4662ff (2026-12-17T20:29:26Z); branch fix/find-ref-ordinal-word-headings-7694 adcd794f9
