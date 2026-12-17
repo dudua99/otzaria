@@ -9,3 +9,4 @@ done so far:
 - env: apt libgtk-3-dev needed for super_native_extensions
 next: real shots per notes/linuxshots/SHOTS.md (building env now), then prbody/7657-fix
 heartbeat: 2026-12-17T20:13:43Z building BEFORE app (flutter test integration_test/shots_7657_test.dart -d linux in /home/user/base, test file saved in prbody later)
+done: 2026-12-17T20:23:04Z prbody/7657-fix 1082da89f7b27b82481753bf9f00b9631c032efa (branch fix/zmanim-dual-time-centered-7657 @ 7cd866f97, shots qa-shots/7657-real @ 21212a79a)
