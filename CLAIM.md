@@ -4,3 +4,8 @@ wip: wip/fix-7659 (none yet)
 next: read notes, verify on current upstream/dev
 2026-12-17T13:10:52Z heartbeat: plan = AppSelectionArea (DragPreservingSelectionArea + SelectedTextDragRegion with its protection) + Quill note body (customSelection). Test test/widgets/misc/app_selection_area_drag_test.dart written (not pushed yet). Running flutter test (native assets build: needs rustup toolchain 1.99.0).
 next: commit test -> wip/fix-7659, implement
+2026-12-17T13:22:18Z heartbeat
+wip: feat/text-drag-out-all-views-7659 26d3cf26e (test 77ffa9474 + fix; wip/fix-7659 bbe2591c8 is an obsolete first test draft)
+done so far: tests fail on dev (2 assertion fails + quill test compile fail: new @visibleForTesting getter), pass on branch (3/3); analyze+format clean
+next: related suites branch vs base (/home/user/base worktree), ui_lint, merge-tree vs open PRs, BODY/VERDICT
+env: flutter 3.50.1, rustup toolchain 1.99.0, apt libgtk-3-dev (native assets of super_native_extensions)
