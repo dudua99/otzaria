@@ -14,3 +14,4 @@ done so far:
 - format/analyze/ui_lint clean
 running: flutter test test/plugins -j 1 on branch (/home/user/otzaria) and base worktree (/home/user/base), logs /tmp/w/suite-*.log
 next: suite counts; store patch (clone Otzaria/otzaria-plugins-store, notice near install buttons + en.js), real shots per notes/linuxshots/SHOTS.md, prbody
+heartbeat: 2026-12-17T12:59:47Z (loop)
