@@ -9,3 +9,4 @@ next: suites branch vs base (-j 1 test/book_common test/widgets/smart_text test/
 next: wait suites (/tmp/suite_*.log), commit swap, shots env.
 2026-12-17T09:38:18Z progress: QA commits on local branch qa-swap (worktree /home/user/qa2): 2e4f5fff5 test + c7a1d5b04 fix (MA/ש"ך square, TZ/סמ"ע Mekorot); related tests +781 -0. Pushing to wip/qa-4394f. next: scan, suites, shots real2
 2026-12-17T09:43:38Z progress: global scan v42 with swap = 0 collisions; table 17 square rows / 68,530 (35%). Running: final suite in /home/user/qa3 (qa-swap c7a1d5b04) -> /tmp/suite_final.log; base suite /home/user/base; real AFTER shots build /home/user/qa2 (/tmp/shots/run_after.sh). next: real2 shots push, BODY/VERDICT, push commits to feat/commentary-marker-spacing-4394f
+heartbeat: 2026-12-17T09:58:52Z (loop)
