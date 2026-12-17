@@ -21,3 +21,4 @@ next: suites branch vs base (test/book_common test/widgets/smart_text test/text_
 heartbeat: 2026-12-17T08:05:22Z (loop, suites running)
 2026-12-17T08:07:57Z progress (00-B): suites running (branch ~/br_suite.log, base ../base ~/base_suite.log: flutter_test_in_ram.sh -j 1 test/book_common test/widgets/smart_text test/text_book test/printing). Real shots running in worktree /home/user/shotswt (integration_test/shots_4394f_test.dart, local; based on prbody/4394d5-fix REPORT test), env OK (note: lunar libavif15/libdav1d6 are in pool/universe). analyze/format/ui_lint clean; no open PR touches the files; merge with dev clean. BODY draft in progress.
 next: push qa-shots/4394f-real, prbody/4394f-shots? (REPORT inside prbody/4394f-fix), BODY/VERDICT, final branch feat/commentary-marker-spacing-4394f
+heartbeat: 2026-12-17T08:20:25Z (loop, suites running)
