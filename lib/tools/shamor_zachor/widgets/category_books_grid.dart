@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:logging/logging.dart';
 import 'package:otzaria/core/messages/tools_messages.dart';
 import 'package:otzaria/core/ui_snack.dart';
+import 'package:otzaria/theme/theme_exports.dart';
 import 'package:otzaria/widgets/dialogs/dialogs_exports.dart';
 
 import '../providers/shamor_zachor_data_provider.dart';
@@ -139,6 +140,13 @@ class _CategoryBooksGridState extends State<CategoryBooksGrid> {
                   return ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
+                      // אב-טיפוס #7496: סיכום ההתקדמות של כל הקטגוריה.
+                      _buildCategoryProgress(
+                        'סה"כ ${widget.category!.name}',
+                        allFiltered,
+                        progressProvider,
+                      ),
+                      const SizedBox(height: 24),
                       // 1. Direct books in this category (only if NOT "All Books")
                       if (!isAllBooksVirtual)
                         Builder(
@@ -171,13 +179,18 @@ class _CategoryBooksGridState extends State<CategoryBooksGrid> {
                               children: [
                                 _buildSectionHeader(
                                   'ספרים ב${widget.category!.name}',
-                                ),
-                                _buildBooksGrid(
                                   filtered,
                                   progressProvider,
-                                  dataProvider,
-                                  shrinkWrap: true,
                                 ),
+                                if (!_collapsed.contains(
+                                  'ספרים ב${widget.category!.name}',
+                                ))
+                                  _buildBooksGrid(
+                                    filtered,
+                                    progressProvider,
+                                    dataProvider,
+                                    shrinkWrap: true,
+                                  ),
                                 const SizedBox(height: 24),
                               ],
                             );
@@ -205,13 +218,18 @@ class _CategoryBooksGridState extends State<CategoryBooksGrid> {
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _buildSectionHeader(sub.name),
-                            _buildBooksGrid(
+                            _buildSectionHeader(
+                              sub.name,
                               filtered,
                               progressProvider,
-                              dataProvider,
-                              shrinkWrap: true,
                             ),
+                            if (!_collapsed.contains(sub.name))
+                              _buildBooksGrid(
+                                filtered,
+                                progressProvider,
+                                dataProvider,
+                                shrinkWrap: true,
+                              ),
                             const SizedBox(height: 32),
                           ],
                         );
@@ -273,26 +291,138 @@ class _CategoryBooksGridState extends State<CategoryBooksGrid> {
     }
   }
 
-  Widget _buildSectionHeader(String title) {
+  /// אב-טיפוס #7496: קטגוריות מקופלות (רק השורה המצטברת מוצגת).
+  final Set<String> _collapsed = {};
+
+  Widget _buildSectionHeader(
+    String title,
+    List<Map<String, dynamic>> books,
+    ShamorZachorProgressProvider progressProvider,
+  ) {
+    final collapsed = _collapsed.contains(title);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        children: [
-          Icon(
-            FluentIcons.folder_24_regular,
-            color: Theme.of(context).colorScheme.primary,
-            size: 20,
-          ),
-          const SizedBox(width: 8),
-          Text(
-            title,
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-          ),
-          const Expanded(child: Divider(indent: 16)),
-        ],
+      child: InkWell(
+        onTap: () => setState(
+          () => collapsed ? _collapsed.remove(title) : _collapsed.add(title),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  collapsed
+                      ? FluentIcons.chevron_left_24_regular
+                      : FluentIcons.chevron_down_24_regular,
+                  size: 20,
+                ),
+                const SizedBox(width: 4),
+                Icon(
+                  FluentIcons.folder_24_regular,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const Expanded(child: Divider(indent: 16)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            _progressRow(books, progressProvider),
+          ],
+        ),
       ),
+    );
+  }
+
+  /// אב-טיפוס #7496: שורת סיכום לכל הקטגוריה, באותו סגנון של כרטיס ספר.
+  Widget _buildCategoryProgress(
+    String title,
+    List<Map<String, dynamic>> books,
+    ShamorZachorProgressProvider progressProvider,
+  ) {
+    final cs = Theme.of(context).colorScheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: cs.primary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            _progressRow(books, progressProvider),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// סכום הפריטים שנלמדו (העמודה הראשונה, כמו בכרטיס הספר) מכל הספרים.
+  Widget _progressRow(
+    List<Map<String, dynamic>> books,
+    ShamorZachorProgressProvider progressProvider,
+  ) {
+    var done = 0;
+    var total = 0;
+    var started = 0;
+    for (final book in books) {
+      final details = book['details'] as BookDetails;
+      final id = details.id;
+      if (id == null) continue;
+      final items = progressProvider
+          .bookDetailsForTracking(details)
+          .totalLearnableItems;
+      final learned =
+          (progressProvider.getLearnProgressPercentageById(id, details) * items)
+              .round();
+      total += items;
+      done += learned;
+      if (learned > 0) started++;
+    }
+    final value = total == 0 ? 0.0 : done / total;
+    final percent = (value * 100).toStringAsFixed(value < 0.1 ? 1 : 0);
+    final small = Theme.of(context).textTheme.bodySmall;
+    final cs = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: AppTokens.borderRadiusAll,
+                child: LinearProgressIndicator(
+                  minHeight: 8,
+                  value: value,
+                  backgroundColor: cs.onSurface.withValues(alpha: 0.08),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Text(
+              '$percent%',
+              style: small?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          '$done מתוך $total · $started מתוך ${books.length} ספרים בלימוד',
+          style: small?.copyWith(color: cs.onSurface.withValues(alpha: 0.7)),
+        ),
+      ],
     );
   }
 
