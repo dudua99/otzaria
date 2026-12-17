@@ -228,3 +228,5 @@ upstream/dev 03ad28b55: ta6/ta7/ta10 have no unaudited test file (outside the op
 ## RUN T2 (17.12 03:47Z–03:55Z)
 QA queue: no READY -fix without -qa (ta13-22-fix NOT READY = coordinator decision); NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request.
 upstream/dev 03ad28b55 (unchanged since the 00:47Z run); notes/testaudit-openprs.txt unchanged. All 2908 *_test.dart under test/ are in a ledger or on the skip list. ta6/ta7/ta10 and every other area: nothing left.
+
+## T3 17.12 07:38Z — new file on upstream/dev e0293da15 with no ledger line: test/update/update_check_on_resume_test.dart. T3 reads it. Others: skip it.
