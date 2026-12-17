@@ -295,6 +295,19 @@ void main() {
         await tester.tap(find.text('מעבר קדימה'));
         await tester.pumpAndSettle();
       } else {
+        // #7665: "קדימה" צמוד ל"חזרה" בצד ההתחלה, ולא בין פעולות הסיום.
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('responsive_actions')),
+            matching: toolbarForward,
+          ),
+          findsNothing,
+        );
+        final back = tester.getRect(
+          find.byKey(const ValueKey('reader-back-location')),
+        );
+        final forward = tester.getRect(toolbarForward);
+        expect(back.left - forward.right, inInclusiveRange(0, 12));
         await tester.tap(toolbarForward);
         await tester.pumpAndSettle();
       }
