@@ -24,3 +24,4 @@ heartbeat: 2026-12-17T03:20:20Z (loop) step=v1-full last: === v1 full end rc=1 2
 heartbeat: 2026-12-17T03:26:20Z
 - v1 run 1 failed after 13 min (appendOtzariaLines: acronymizer.db not at generator/otzariasqlite/build/acronymizer/). Placed it in v1/v2 trees; pipeline restarted 2026-12-17T03:26:20Z. Re-run: cd /home/user/work && nohup setsid bash pipeline.sh > pipeline.log 2>&1 &
 - partial result pushed: prbody/lib7315r (VERDICT IN PROGRESS, INTERPLAY.md, scripts)
+heartbeat: 2026-12-17T03:35:23Z (loop) step=v1-full last: > Task :sefariasqlite:generateSefariaSqlite
