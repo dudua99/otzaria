@@ -14,3 +14,4 @@ done so far:
 next:
 - after v1: :sefariasqlite:jvmTest on the fix branch (and on 82d439f4 to show it fails), then v2 full seeded with v1 FINAL buildstate, cmp, compress, producePatchAndVerify
 heartbeat: 2026-12-17T19:43:06Z
+heartbeat: 2026-12-17T19:48:00Z (loop)
