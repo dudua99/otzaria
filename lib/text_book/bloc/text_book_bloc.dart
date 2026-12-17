@@ -1117,11 +1117,11 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
             SettingsRepository.keyEnablePerBookSettings,
           ) ??
           false;
+      final savedPerBookSettings = await TextBookPerBookSettings.load(book);
       final perBookSettings = perBookSettingsEnabled
-          ? await TextBookPerBookSettings.load(book)
+          ? savedPerBookSettings
           : null;
-      final bookDisplayLayer =
-          perBookSettings?.effectiveDisplayLayer ?? TextDisplayLayer.empty;
+      final bookDisplayLayer = perBookOpeningDisplayLayer(savedPerBookSettings);
       // שינוי הגדרות ניקוד/פיסוק גלובלי מפיל את העקיפה הזמנית של הגוף באותו
       // שדה כדי שהערך החדש ייראה; שינוי גופן בלבד משמר את בחירת המשתמש.
       // עקיפות כרטיסיית המפרשים נשמרות תמיד.

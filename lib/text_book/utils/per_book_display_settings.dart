@@ -184,7 +184,8 @@ Future<void> savePerBookDisplayPatch(
 }
 
 /// גרסה ללא BuildContext של [savePerBookDisplayPatch] — לבלוק ולקיצורים.
-/// כש-[checkEnabled] פעיל בודקת בעצמה את "שמירת התאמות לכל ספר".
+/// כש-[checkEnabled] פעיל ו"שמירת התאמות לכל ספר" כבויה, נשמרים רק ציוני
+/// המפרשים (#7663).
 Future<void> persistPerBookDisplayPatch({
   required Book book,
   required bool isTanach,
@@ -193,10 +194,9 @@ Future<void> persistPerBookDisplayPatch({
   required TextDisplayPatch patch,
   bool checkEnabled = true,
 }) async {
-  if (checkEnabled &&
-      !(Settings.getValue<bool>(SettingsRepository.keyEnablePerBookSettings) ??
-          false)) {
-    return;
+  if (checkEnabled && !_perBookSettingsEnabled) {
+    patch = TextDisplayPatch(anchorMarkers: patch.anchorMarkers);
+    if (patch.isEmpty) return;
   }
 
   await TextBookPerBookSettings.mutate(book, (existingSettings) {
@@ -260,11 +260,9 @@ TextBookPerBookSettings _withDisplayFields(
 }
 
 /// מוחק את שכבת התצוגה של הספר (כל החריצים). שאר ההגדרות הפר-ספריות נשמרות.
+/// כש"שמירת התאמות לכל ספר" כבויה נמחקים רק ציוני המפרשים (#7663).
 Future<void> clearPerBookDisplayLayer(Book book) async {
-  final enabled =
-      Settings.getValue<bool>(SettingsRepository.keyEnablePerBookSettings) ??
-      false;
-  if (!enabled) return;
+  final enabled = _perBookSettingsEnabled;
   await TextBookPerBookSettings.mutate(book, (existing) {
     if (existing == null) return null;
     return _withDisplayFields(
@@ -274,7 +272,25 @@ Future<void> clearPerBookDisplayLayer(Book book) async {
       lineHeight: existing.lineHeight,
       commentatorsBelow: existing.commentatorsBelow,
       continuousReadingMode: existing.continuousReadingMode,
-      displayLayer: null,
+      displayLayer: enabled
+          ? null
+          : existing.effectiveDisplayLayer.mapPatches(
+              (_, patch) => patch.copyWith(clearAnchorMarkers: true),
+            ),
     );
   });
 }
+
+/// השכבה הפר-ספרית שחלה בפתיחת הספר: כולה כש"שמירת התאמות לכל ספר" דלוקה,
+/// ורק ציוני המפרשים כשהיא כבויה (#7663).
+TextDisplayLayer perBookOpeningDisplayLayer(TextBookPerBookSettings? settings) {
+  final layer = settings?.effectiveDisplayLayer ?? TextDisplayLayer.empty;
+  if (_perBookSettingsEnabled) return layer;
+  return layer.mapPatches(
+    (_, patch) => TextDisplayPatch(anchorMarkers: patch.anchorMarkers),
+  );
+}
+
+bool get _perBookSettingsEnabled =>
+    Settings.getValue<bool>(SettingsRepository.keyEnablePerBookSettings) ??
+    false;
