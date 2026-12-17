@@ -4,15 +4,20 @@ import 'package:otzaria/plugins/declarative/models/declarative_program.dart';
 import 'package:otzaria/plugins/models/plugin_context_menu_item.dart';
 import 'package:otzaria/plugins/services/plugin_condition_evaluator.dart';
 import 'package:otzaria/plugins/services/plugin_item_registry.dart';
+import 'package:otzaria/plugins/services/plugin_ui_components_policy.dart';
 
 class ContextMenuRegistry extends PluginItemRegistry<PluginContextMenuItem> {
   static const maxNestingDepth = 2;
   static const maxChildren = 30;
   static final ContextMenuRegistry instance = ContextMenuRegistry._();
-  ContextMenuRegistry._() : super(evaluator: PluginConditionEvaluator.instance);
+  ContextMenuRegistry._()
+    : super(
+        evaluator: PluginConditionEvaluator.instance,
+        uiPolicy: PluginUiComponentsPolicy.instance,
+      );
 
   @visibleForTesting
-  ContextMenuRegistry.forTesting({super.evaluator});
+  ContextMenuRegistry.forTesting({super.evaluator, super.uiPolicy});
 
   /// מופע מנותק לפרסינג-יבש בוולידציה (אריזה/התקנה) — לא נוגע ב-UI.
   ContextMenuRegistry.detached();
@@ -20,6 +25,8 @@ class ContextMenuRegistry extends PluginItemRegistry<PluginContextMenuItem> {
   @override
   Exception exception(String code, String message) =>
       PluginContextMenuException(code, message);
+  @override
+  String get uiArea => 'reader.context_menu';
   @override
   String get tooManyItemsMessage =>
       'a plugin can register at most 2 top-level context menu items';
@@ -40,11 +47,13 @@ class ContextMenuRegistry extends PluginItemRegistry<PluginContextMenuItem> {
       'title': patch['label'],
   };
 
-  /// מחזיר פריט לפי [itemId], כולל פריטי משנה בתוך תת-תפריט.
+  /// מחזיר פריט לפי [itemId], כולל פריטי משנה בתוך תת-תפריט. פריט שהמשתמש
+  /// כיבה אינו נמצא — גם קיצור מקלדת לא יפעיל אותו.
   PluginContextMenuItem? findItem(String pluginId, String itemId) {
     for (final entry in items.entries) {
       if (entry.key.pluginId != pluginId) continue;
       for (final item in entry.value) {
+        if (isBlocked(pluginId, item.id)) continue;
         final found = _findInTree(item, itemId);
         if (found != null) return found;
       }
@@ -69,6 +78,7 @@ class ContextMenuRegistry extends PluginItemRegistry<PluginContextMenuItem> {
     for (final entry in items.entries) {
       if (entry.key.pluginId != pluginId) continue;
       for (final item in entry.value) {
+        if (isBlocked(pluginId, item.id)) continue;
         if (_isVisibleInTree(pluginId, item, itemId)) return true;
       }
     }

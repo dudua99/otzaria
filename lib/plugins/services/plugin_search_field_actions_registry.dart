@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:otzaria/plugins/models/plugin_search_field_action.dart';
 import 'package:otzaria/plugins/services/plugin_library_books_registry.dart';
+import 'package:otzaria/plugins/services/plugin_ui_components_policy.dart';
 
 /// רישום כפתורי התוספים בשדות החיפוש — מהמניפסט בלבד, בלי מנוע JS.
 ///
@@ -9,10 +10,34 @@ import 'package:otzaria/plugins/services/plugin_library_books_registry.dart';
 class PluginSearchFieldActionsRegistry extends ChangeNotifier {
   static final PluginSearchFieldActionsRegistry instance =
       PluginSearchFieldActionsRegistry._();
-  PluginSearchFieldActionsRegistry._();
+  PluginSearchFieldActionsRegistry._()
+    : _uiPolicy = PluginUiComponentsPolicy.instance {
+    _uiPolicy?.addListener(_onPolicyChanged);
+  }
 
   @visibleForTesting
-  PluginSearchFieldActionsRegistry.forTesting();
+  PluginSearchFieldActionsRegistry.forTesting({this._uiPolicy}) {
+    _uiPolicy?.addListener(_onPolicyChanged);
+  }
+
+  static const String uiArea = 'search.field_actions';
+
+  /// כפתורים שהמשתמש כיבה אינם מוצגים ואינם נמצאים להפעלה.
+  final PluginUiComponentsPolicy? _uiPolicy;
+
+  bool _isBlocked(String pluginId, String actionId) =>
+      _uiPolicy?.isBlocked(pluginId, uiArea, actionId) ?? false;
+
+  void _onPolicyChanged() {
+    _dropOrphanedSourceFilter();
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _uiPolicy?.removeListener(_onPolicyChanged);
+    super.dispose();
+  }
 
   /// מגבלה על מספר הכפתורים בשדה אחד, מכל התוספים יחד — כדי שהשדה לא
   /// יידחק לטובת כפתורים.
@@ -69,6 +94,7 @@ class PluginSearchFieldActionsRegistry extends ChangeNotifier {
   }
 
   PluginSearchFieldAction? find(String pluginId, String actionId) {
+    if (_isBlocked(pluginId, actionId)) return null;
     for (final action in _actions[pluginId] ?? const []) {
       if (action.id == actionId) return action;
     }
@@ -82,7 +108,9 @@ class PluginSearchFieldActionsRegistry extends ChangeNotifier {
     final result = <(String, PluginSearchFieldAction)>[];
     for (final entry in _actions.entries) {
       for (final action in entry.value) {
-        if (!action.showsIn(field)) continue;
+        if (!action.showsIn(field) || _isBlocked(entry.key, action.id)) {
+          continue;
+        }
         result.add((entry.key, action));
         if (result.length == maxActionsPerField) return result;
       }
@@ -90,6 +118,15 @@ class PluginSearchFieldActionsRegistry extends ChangeNotifier {
     return result;
   }
 
-  bool hasActionsFor(PluginSearchField field) =>
-      _actions.values.any((list) => list.any((a) => a.showsIn(field)));
+  bool hasActionsFor(PluginSearchField field) => _actions.entries.any(
+    (entry) => entry.value.any(
+      (a) => a.showsIn(field) && !_isBlocked(entry.key, a.id),
+    ),
+  );
+
+  /// הכפתורים של [pluginId] (מזהה → כותרת), כולל כפתורים שהמשתמש כיבה.
+  Map<String, String> componentsOf(String pluginId) => {
+    for (final action in _actions[pluginId] ?? <PluginSearchFieldAction>[])
+      action.id: action.title,
+  };
 }
