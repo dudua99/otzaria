@@ -17,3 +17,4 @@ suites: branch 1254/0/0 (87 files), base 1253/0/0 (86). analyze/format/ui_lint c
 running: real shots BEFORE (upstream/dev) via /tmp/run_phase.sh before (SHOTS.md env set up natively)
 next: AFTER shots on fix branch, qa-shots/7699-real, prbody/7699-fix
 heartbeat: 2026-12-17T23:31:17Z (loop)
+done: prbody/7699-fix 8331d2bef (branch fix/page-shape-unavailable-commentators-7699 @ 708de3ab6, shots qa-shots/7699-real 22785648c, report prbody/7699-shots c41bee5c1) 2026-12-17T23:45:24Z
