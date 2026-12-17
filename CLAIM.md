@@ -59,3 +59,4 @@ next: wait for v2 (~3 h), then cmp/compress/patch, ana.py (per-book ambiguous li
 heartbeat: 2026-12-17T10:36:28Z (loop) step=v2-full last: > Task :sefariasqlite:generateSefariaSqlite
 heartbeat: 2026-12-17T10:37:30Z
 - v2 run 1 OOM-killed at 10:36Z in generateSefariaSqlite (java 11.5 GB RSS + a concurrent sqlite query of mine). Restarted v2 at 2026-12-17T10:37:30Z with generatorHeap=9g, no concurrent queries. v1 DB/buildstate kept.
+heartbeat: 2026-12-17T10:51:31Z (loop) step=v2-full last: > Task :otzariasqlite:appendOtzariaLines
