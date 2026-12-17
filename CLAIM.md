@@ -14,3 +14,4 @@ running: related suites (32 files importing touched files) branch vs base /home/
 next: real shots per SHOTS.md (qa-shots/7662-real), BODY/VERDICT
 
 heartbeat 0.000000Theartbeat 2026-12-17T13:21:24Z: shots env ready (apt, WPE, lunar libs, libjpeg62, library v41 verified); running unit suites
+heartbeat 2026-12-17T13:24:34Z: suites branch +806/-1 base +802/-1 (same support-file load failure). Building real app BEFORE (base worktree) under Xvfb; test /tmp/claude-0/shots/shots_7662_test.dart; re-run: flutter test integration_test/shots_7662_test.dart -d linux --dart-define=SHOTS_DIR=/tmp/claude-0/shots/s_before
