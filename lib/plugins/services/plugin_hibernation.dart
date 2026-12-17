@@ -87,6 +87,7 @@ typedef PluginHibernationChange = ({
 typedef PluginHibernationNotice = ({
   InstalledPlugin plugin,
   PluginHibernationLevel level,
+  List<String> revoked,
 });
 
 /// מונה ימי השימוש וההקפאה במסד התוספים. כל הפעולות סטטיות על [Database],

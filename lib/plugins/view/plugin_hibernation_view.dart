@@ -9,6 +9,7 @@ import 'package:otzaria/plugins/bloc/plugin_system_event.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/plugins/models/plugin_permission_labels.dart';
+import 'package:otzaria/plugins/models/plugin_valid_permissions.dart';
 import 'package:otzaria/plugins/services/plugin_hibernation.dart';
 import 'package:otzaria/plugins/view/plugin_settings_screen.dart';
 import 'package:otzaria/settings/l10n/settings_l10n_exports.dart';
@@ -151,8 +152,13 @@ class _PluginHibernationNoticeListState
                     'את התוסף.',
                     args: {'days': pluginHibernationAllDays},
                   )
-                : context.settingsText(
+                : notice.revoked.contains(pluginRunOnStartupPermission)
+                ? context.settingsText(
                     'לא היה בשימוש {days} ימים: ההפעלה בעליית התוכנה בוטלה.',
+                    args: {'days': pluginHibernationStartupDays},
+                  )
+                : context.settingsText(
+                    'לא היה בשימוש {days} ימים.',
                     args: {'days': pluginHibernationStartupDays},
                   ),
             actions: _handled.contains(notice.plugin.pluginId)
@@ -243,10 +249,15 @@ class _PluginHibernationCardState extends State<PluginHibernationCard> {
               colorScheme.primary,
             ),
             PluginHibernationLevel.startupRevoked => (
-              context.settingsText(
-                'ההפעלה בעליית התוכנה הוקפאה ({days} ימים ללא שימוש)',
-                args: {'days': pluginHibernationStartupDays},
-              ),
+              record.revokedPermissions.contains(pluginRunOnStartupPermission)
+                  ? context.settingsText(
+                      'ההפעלה בעליית התוכנה הוקפאה ({days} ימים ללא שימוש)',
+                      args: {'days': pluginHibernationStartupDays},
+                    )
+                  : context.settingsText(
+                      'לא היה בשימוש {days} ימים.',
+                      args: {'days': pluginHibernationStartupDays},
+                    ),
               AppSurfaces.warning(context),
             ),
             PluginHibernationLevel.allRevoked => (

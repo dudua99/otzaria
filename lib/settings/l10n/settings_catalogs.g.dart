@@ -1197,6 +1197,7 @@ const Map<String, Map<String, String>> kSettingsCatalogs = {
     'כתיב מלא/חסר': 'Full/defective spelling',
     'לא בוצע חיפוש': 'No search was run',
     'לא הוגדר': 'Not set',
+    'לא היה בשימוש {days} ימים.': 'Not used for {days} days.',
     'לא היה בשימוש {days} ימים: ההפעלה בעליית התוכנה בוטלה.': 'Not used for {days} days: running at startup was revoked.',
     'לא היה בשימוש {days} ימים: כל ההרשאות בוטלו. מומלץ להסיר את התוסף.': 'Not used for {days} days: all permissions were revoked. Uninstalling the plugin is recommended.',
     'לא הצלחנו לאתר את הספר "{query}"': 'We couldn\'t find the book "{query}"',

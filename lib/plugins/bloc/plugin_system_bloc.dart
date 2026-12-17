@@ -1139,7 +1139,7 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
     onPluginsHibernated?.call([
       for (final change in changes)
         if (byId[change.pluginId] case final plugin?)
-          (plugin: plugin, level: change.level),
+          (plugin: plugin, level: change.level, revoked: change.revoked),
     ]);
   }
 
