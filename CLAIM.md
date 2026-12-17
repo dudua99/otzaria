@@ -286,3 +286,6 @@ CORRECTION T1: the clock times written in T1's 16.12 lines above (21:45Z–22:00
 ## T1 17.12 00:21Z — new file on upstream/dev 03ad28b55
 test/tools/calendar/widgets/calendar_jump_keep_bar_test.dart | kept | T1 17.12 (all bodies read: 60 layout cases (5 views × 4 widths × desktop variant) with exact rects, hit-test and popup position; 'הקודם' with field open; Escape in the field. Siblings calendar_jump_popover_test / calendar_top_bar_focus_test cover the popup's own Escape (different CallbackShortcuts). Mutations: drop the inline field's Escape binding → only 'Escape בשדה' fails (popover file stays green); drop the close call in _withClose → only 'הקודם … סוגר' fails (whole calendar/widgets folder run). 44/0 with the 2 plugin files.)
 NOTE T1 17.12: env needs apt libgtk-3-dev (super_native_extensions rust build) before any flutter test.
+
+## T3 17.12 22:45Z — new file on upstream/dev 796a8aa69 (T1's area; T1 last pushed 00:35Z). Claimed by T3 as batch ta4-26; others skip it.
+test/tools/calendar/widgets/calendar_events_selector_centered_test.dart | in progress T3 (batch ta4-26: 2 REMOVE-DUP candidates proven by mutation)
