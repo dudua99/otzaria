@@ -1,6 +1,9 @@
-IN PROGRESS
-lib7315r — full v1/v2 rebuild running (started 2026-12-17T03:06Z, ~8 h). Partial results:
-- Fork dudua99/SeforimLibrary `fix/declared-base-per-section-7315r2` @fa5f5523 = the 4 commits of 88bd3a37 cherry-picked cleanly onto upstream `otzaria` 616a2ab9 (a60cc294 test, 178203a5 fix, 1b331476 test, 58047717 fix) + fa5f5523 test (interplay #225/#6029).
-  `fix/declared-base-per-section-7315r` (db988713) must NOT be used: its 5th commit accidentally contains my local build workarounds. Not force-pushed; 7315r2 is the clean branch.
-- :sefariasqlite:jvmTest on fa5f5523: 1,322 passed / 0 failed / 0 skipped (13 in DeclaredBaseSeifNarrowingTest). a60cc294 and 1b331476 each fail before their fix (compile errors against the old API).
-- Interplay: see INTERPLAY.md.
+READY
+lib7315r (#7315 rebased) — Otzaria/SeforimLibrary PR from dudua99/SeforimLibrary `fix/declared-base-per-section-7315r2` @ fa5f5523 onto upstream `otzaria` 616a2ab9 (still the head on 17.12). Title and body: PR_BODY.md.
+- Commits: a60cc294 test, 178203a5 fix, 1b331476 test, 58047717 fix (the 4 commits of 88bd3a37, cherry-picked cleanly) + fa5f5523 test (#225 / #6029 interplay, test only). Do NOT use `fix/declared-base-per-section-7315r` (db988713): its 5th commit contains local build workarounds; it was not force-pushed.
+- Tests: :sefariasqlite:jvmTest on fa5f5523 = 1,322 passed / 0 failed / 0 skipped (13 in DeclaredBaseSeifNarrowingTest; measured by the first lib7315r run). a60cc294 and 1b331476 each fail before their fix (compile errors against the old API).
+- Interplay (INTERPLAY.md, confirmed on the built DBs): #225 books 5966/7919 get Seifim in v1 and v2 but their links are prov 0 and untouched; #6029 Tur links of 3842 (316, prov 2) untouched, 3842 still loses 187 SA links as in v43; phase order OK.
+- Full rebuild (newest inputs, v1 = 616a2ab9 seeded with v43 buildstate 181 min; v2 = fa5f5523 seeded with v1 FINAL buildstate 178 min): producePatchAndVerify verified (hash 29ff55d2…), upserts=3632 all `link`, deletes=0. All 3,632 rows are baseProvenance 2->0 only. Full SQL compare: nothing else differs (sqlite_stat4 only).
+- Numbers vs prbody/lib7315 (v43 inputs, base 1ccca151): UNCHANGED — 3,632 links, 57 books, 3,435 lines, ambiguous 4,197/62 -> 762/27, identical per book (book 3832 title spelling changed in the inputs only). Same link ids. So the old app-path check (3,432 labels newly linked, 0 changed/lost) applies to the same rows; it was not re-run on these DBs (no Flutter env here).
+- 3855 lines 7452/7454/7456/7458/7470 keep prov 2 only on the marker's se'if; 7468 unchanged by design (citation-opened leaf).
+- Machine notes: one v2 attempt OOM-killed (my concurrent sqlite query + 10g heap); rerun with generatorHeap 9g. Local workarounds only (local_workarounds.diff, maven mirror, acronymizer by hand). Files: DELTA.md, cmp.log, link_per_book.tsv, ambiguous-per-book-v1-v2.tsv, patch.db.zst (+manifest), pipeline_summary.txt, scripts.

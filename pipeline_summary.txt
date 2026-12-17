@@ -1,0 +1,47 @@
+##### STEP v1-full 2026-12-17T07:25:59Z
+=== v1 full start 2026-12-17T07:26:01Z
+BUILD SUCCESSFUL in 3h 1m 41s
+=== v1 full end rc=0 2026-12-17T10:27:43Z dur=181min
+##### STEP v2-full 2026-12-17T10:27:43Z
+=== v2 full start 2026-12-17T10:27:44Z
+> Task :sefariasqlite:generateSefariaSqlite FAILED
+FAILURE: Build failed with an exception.
+> Process 'command '/home/user/jdk/jdk-25.0.1+8/bin/java'' finished with non-zero exit value 137 (this value may indicate that the process was terminated with the SIGKILL signal, which is often caused by the system running out of memory)
+Caused by: org.gradle.process.ProcessExecutionException: Process 'command '/home/user/jdk/jdk-25.0.1+8/bin/java'' finished with non-zero exit value 137 (this value may indicate that the process was terminated with the SIGKILL signal, which is often caused by the system running out of memory)
+BUILD FAILED in 9m 13s
+=== v2 full end rc=1 2026-12-17T10:36:58Z dur=9min
+FAIL v2
+--- v2 run 2 ---
+##### STEP v2-full 2026-12-17T10:37:24Z
+=== v2 full start 2026-12-17T10:37:30Z
+Info: (SynthesizeSeifimAltToc) Declared bases narrowed to the se'if: ambiguous lines=4079 resolved=3436 links set to 0=3632
+BUILD SUCCESSFUL in 2h 58m 17s
+=== v2 full end rc=0 2026-12-17T13:35:48Z dur=178min
+##### STEP cmp 2026-12-17T13:35:48Z
+##### STEP compress-v1 2026-12-17T13:39:58Z
+=== v1 :generator-common:compressLineContent start 2026-12-17T13:39:58Z
+BUILD SUCCESSFUL in 18m 26s
+=== v1 :generator-common:compressLineContent end rc=0 2026-12-17T13:58:24Z dur=18min
+##### STEP compress-v2 2026-12-17T13:58:24Z
+=== v1 :generator-common:compressLineContent start 2026-12-17T13:58:24Z
+BUILD SUCCESSFUL in 20m 2s
+=== v1 :generator-common:compressLineContent end rc=0 2026-12-17T14:18:27Z dur=20min
+##### STEP patch 2026-12-17T14:18:27Z
+=== v1 :generator-common:producePatchAndVerify start 2026-12-17T14:18:27Z
+Calculating task graph as no cached configuration is available for tasks: :generator-common:producePatchAndVerify
+> Task :generator-common:producePatchAndVerify
+Info: (PatchPipelineCli) Producing patch /home/user/work/v1/build/seforim.db → /home/user/work/v2/build/seforim.db at /home/user/work/patch.db (v1 → v2, schema 7 → 7)
+Info: (PatchPipelineCli) Shipping 99 sqlite_stat1 row(s) as stat1_snapshot
+Info: (PatchPipelineCli) Produced patch.db at /home/user/work/patch.db — upserts=3632, deletes=0 (from v1 to v2)
+Info: (PatchPipelineCli) patch.db produced — upserts=3632, deletes=0
+Info: (PatchPipelineCli)   upserts by table: {link=3632}
+Info: (PatchPipelineCli)   deletes by table: {}
+Info: (PatchPipelineCli) Patch size within budget: patch.db 720896 B is 0.0% of the new seforim.db (9905143808 B); limit is 30.0%
+Info: (PatchPipelineCli) Patch applied — migrations=0, upserts={source=0, author=0, topic=0, pub_place=0, pub_date=0, connection_type=0, tocText=0, generation=0, category=0, category_closure=0, book=0, book_author=0, book_base_text=0, book_topic=0, book_pub_place=0, book_pub_date=0, book_acronym=0, book_generation=0, tocEntry=0, line=0, line_content=0, zstd_dict=0, line_toc=0, line_ref=0, line_dh=0, link=3632, link_anchor=0, link_range=0, link_coverage=0, link_suppressed_side=0, book_has_links=0, book_version=0, version_line=0, alt_toc_structure=0, alt_toc_entry=0, line_alt_toc=0, default_commentator=0, default_targum=0, banner=0, book_banner=0, book_protection=0, line_divine_name=0, line_note=0, line_note_divine_name=0, schema_meta=0}, deletes={schema_meta=0, line_note_divine_name=0, line_note=0, line_divine_name=0, book_protection=0, book_banner=0, banner=0, default_targum=0, default_commentator=0, line_alt_toc=0, alt_toc_entry=0, alt_toc_structure=0, version_line=0, book_version=0, book_has_links=0, link_suppressed_side=0, link_coverage=0, link_range=0, link_anchor=0, link=0, line_dh=0, line_ref=0, line_toc=0, zstd_dict=0, line_content=0, line=0, tocEntry=0, book_generation=0, book_acronym=0, book_pub_date=0, book_pub_place=0, book_topic=0, book_base_text=0, book_author=0, book=0, category_closure=0, category=0, generation=0, tocText=0, connection_type=0, pub_date=0, pub_place=0, topic=0, author=0, source=0}
+Info: (PatchPipelineCli) ✅ Patch apply verified: target hash matches new (29ff55d2ce6263ec4a96443b746915276bc776bfca2083ab359106403f90e0c3)
+Info: (PatchPipelineCli) no catalog.pb produced by this pipeline — patch ships without a catalog blob and its manifest omits catalogBlobName, which is the supported shape
+Info: (PatchPipelineCli) Compressed patch.db (zstd L22): 720896 → 43120 bytes (6.0%)
+Info: (PatchPipelineCli) Manifest written: /home/user/work/patch.db.zst.manifest.json
+BUILD SUCCESSFUL in 6m 36s
+=== v1 :generator-common:producePatchAndVerify end rc=0 2026-12-17T14:25:03Z dur=6min
+##### STEP DONE 2026-12-17T14:25:03Z
