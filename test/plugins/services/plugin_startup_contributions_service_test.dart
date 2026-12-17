@@ -21,6 +21,7 @@ import 'package:otzaria/plugins/services/plugin_search_field_session_service.dar
 import 'package:otzaria/plugins/services/plugin_shortcut_registry.dart';
 import 'package:otzaria/plugins/services/plugin_startup_contributions_service.dart';
 import 'package:otzaria/plugins/services/plugin_toolbar_registry.dart';
+import 'package:otzaria/plugins/services/plugin_ui_components_policy.dart';
 
 class _FakeRepo implements PluginRegistryRepository {
   final Map<String, Set<String>> grantedByPlugin = {};
@@ -240,6 +241,51 @@ void main() {
       externalEditionsRegistry: externalEditions,
       libraryBooksRegistry: libraryBooks,
     );
+  });
+
+  test('רכיב מניפסט שהמשתמש כיבה אינו מוצג בשום אזור (#7673)', () async {
+    final policy = PluginUiComponentsPolicy.forTesting();
+    final blockedToolbar = PluginToolbarRegistry.forTesting(uiPolicy: policy);
+    final blockedMenu = ContextMenuRegistry.forTesting(uiPolicy: policy);
+    final blockedShortcuts = PluginShortcutRegistry.forTesting(
+      uiPolicy: policy,
+    );
+    final blockedDialog = PluginSearchDialogRegistry.forTesting(
+      uiPolicy: policy,
+    );
+    final policyService = PluginStartupContributionsService.forTesting(
+      toolbarRegistry: blockedToolbar,
+      contextMenuRegistry: blockedMenu,
+      activationService: activation,
+      shortcutRegistry: blockedShortcuts,
+      searchDialogRegistry: blockedDialog,
+      externalEditionsRegistry: externalEditions,
+      libraryBooksRegistry: libraryBooks,
+    );
+    final startup = _fullStartup();
+    startup['toolbarItems'] = [
+      ...startup['toolbarItems'] as List,
+      {'id': 'b2', 'title': 'כפתור שני', 'icon': 'apps_24_regular'},
+    ];
+    repo.grantedByPlugin['p1'] = _allPermissions;
+    policy
+      ..setBlocked('p1', 'reader.toolbar', 'b1', true)
+      ..setBlocked('p1', 'reader.context_menu', 'm1', true)
+      ..setBlocked('p1', 'app.shortcuts', 's1', true)
+      ..setBlocked('p1', 'search.dialog', 'include-external', true);
+
+    await policyService.sync([_plugin(startup: startup)], repo);
+
+    expect(blockedToolbar.getAll().map((r) => r.$2.id), ['b2']);
+    expect(blockedMenu.getAll(), isEmpty);
+    expect(blockedMenu.findItem('p1', 'm1'), isNull);
+    expect(blockedShortcuts.getAll(), isEmpty);
+    expect(blockedShortcuts.find('p1', 's1'), isNull);
+    expect(blockedDialog.getAll(), isEmpty);
+
+    // הפעלה מחדש חלה מיד, בלי סנכרון נוסף ובלי הפעלה מחדש של התוכנה.
+    policy.setBlocked('p1', 'reader.toolbar', 'b1', false);
+    expect(blockedToolbar.getAll().map((r) => r.$2.id), ['b1', 'b2']);
   });
 
   test(
