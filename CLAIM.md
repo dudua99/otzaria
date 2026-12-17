@@ -405,3 +405,5 @@ test/text_book/utils/reading_history_same_heading_test.dart | kept | T1 17.12 (4
 
 ## T2 17.12 00:50Z — new file on upstream/dev 03ad28b55
 test/text_book/utils/reading_history_same_heading_test.dart | kept | T2 17.12 full read (4 tests, #7251 protected): same-heading places collapse to one entry (newer place), equal-text different headings stay separate, before first heading and no-TOC fallbacks unchanged — exact back-stack lists. Siblings reading_history_selection_test / reader_back_history_menu_test never set a TOC (historyEntryOf path untested elsewhere). No dup. 4/0.
+
+## T3 17.12 07:38Z — new file on upstream/dev e0293da15 with no ledger line: test/text_book/bloc/empty_toc_left_pane_test.dart. T3 reads it. Others: skip it.
