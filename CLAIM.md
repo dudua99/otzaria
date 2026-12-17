@@ -16,3 +16,5 @@ next: run tests, commit fix, suites branch vs base, then real-app shots (templat
 - running (detached): flutter test -j 1 test/book_common test/widgets test/text_book test/printing test/utils test/pdf_book on branch (/home/user/otzaria, log /tmp/suite_branch.log) and base c7a1d5b04 (worktree ../base, /tmp/suite_base.log)
 next: suite counts; real-app shots (oc_1 + yd_91, light+dark; before=c7a1d5b04 after=3684cc00a); BODY/VERDICT; FF push to feat/commentary-marker-spacing-4394f
 heartbeat: 2026-12-17T12:37:31Z (loop)
+2026-12-17T12:38:23Z: real-app finding: pane wraps head "(א)" in link-anchor-range (linked anchor) -> regex now allows that wrapper. Clean commits now on wip/fix-4394g-clean2: 0126f7b16 (tests) + eefcaacf3 (fix). Shots worktree /home/user/shots (test integration_test/shots_4394g_test.dart, runner /tmp/claude-0/inv/run_shots.sh <phase>); commentaryPaneOpen:true + UpdateSelectedIndex needed to show the pane.
+next: AFTER shots rerun, BEFORE = lib files from c7a1d5b04, compare, push qa-shots/4394g-real, BODY/VERDICT, FF push PR branch
