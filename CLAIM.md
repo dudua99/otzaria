@@ -1,1 +1,2 @@
 2026-12-17T20:18:18Z worker 00-F: fix #7681 per FIX.md + notes/7681.md
+2026-12-17T20:19:50Z done: prbody/7681-fix 36f7b2313f00e9e3696f9954288edd1fb9773c18 (NOT READY — MAINTAINER DECISION; no code pushed)
