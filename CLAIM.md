@@ -17,3 +17,8 @@ wip: wip/fix-7703 6eb5ce032 (51064bb24 test + 6eb5ce032 fix; branch to publish: 
 done so far: failing test test/migration/seforim_repository_alt_toc_volume_daf_test.dart (5 tests, all fail on dev); fix in ref_key.dart (ח"X→חלק X), find_ref_text_matching.dart (findRefVolumesMatch + {חלק,כרך} group), seforim_repository.dart _searchAltTocTokens. Real-DB probe (/tmp, not saved; copy of find_ref_toc_batch_real_db_benchmark_test.dart) : "זוהר ח\"א דף ב." → ספר הזהר כרך א הקדמה דף ב. first.
 running: flutter test -j 1 $(cat related list: test/find_ref, test/migration, tests importing ref_key/find_ref_text_matching/seforim_repository; 190 files) on branch and on base worktree ../base
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
+
+progress 2026-12-17T22:58:06Z:
+final branch: fix/zohar-daf-volume-7703 @ badfdf9b0 (bfca0ce47 test, badfdf9b0 fix). wip/fix-7703 is an older draft (superseded; the {חלק,כרך} structure group variant was dropped because it added noise rows in unrelated queries).
+running: flutter test -j 1 $(related2: 200+ files) on branch (/home/user/otzaria) and base (../base = upstream/dev 796a8aa69 + new test file); logs /tmp/lib43/t2_*.log (local only)
+next: counts → BODY/VERDICT → prbody/7703-fix
