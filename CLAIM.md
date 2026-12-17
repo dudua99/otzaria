@@ -15,3 +15,4 @@ done so far:
 - fix bc335b7d8 (SelectionArea -> DragPreservingSelectionArea in 3 panels); new + existing tests in the 3 files: 31/31 pass on branch
 - running related suite (136 test files from git grep of touched files/SelectableRegion) branch + base (../base worktree), logs /tmp/rel-branch.log /tmp/rel-base.log
 next: compare counts, ui_lint, merge-tree vs open PRs, write prbody/7731-fix
+heartbeat: 2026-12-17T22:52:10Z (loop)
