@@ -12,3 +12,7 @@ next: ui_lint, suites test/settings test/tour branch vs base, merge-tree vs open
 heartbeat: 2026-12-17T22:51:56Z
 - branch suite test/settings test/tour: +1481 ~2 -2 (2 root-permission tests); base running in /home/user/base7730 -> /tmp/cw/base7730.log
 next: base counts, merge-tree, real shots
+heartbeat: 2026-12-17T22:55:31Z
+- shots: env ready (apt+WPE+compat libs), library v42 at ~/.local/share/otzaria/books; BEFORE build running: /root/shots/run.sh before (worktree /root/shots/app @ upstream/dev, test integration_test/shots_7730_test.dart = /root/shots/t). AFTER = cherry-pick 3918b9516 53444a19a onto it.
+- base suite running /tmp/cw/base7730.log
+next: after shots, prbody
