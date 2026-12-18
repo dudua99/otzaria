@@ -291,3 +291,9 @@ test/search/search_facet_filtering_book_filter_test.dart | skipped(open PR #7085
 test/search/search_facet_filtering_rebuild_test.dart | skipped(open PR #7085)
 test/search/search_navigation_tree_test.dart | skipped(open PR #7085)
 test/search/search_scope_menu_search_actions_test.dart | skipped(open PR #6969)
+
+## RUN T2 18.12 15:47Z–17:00Z (summary)
+Port: ta10 → group branch test/audit-ta10 @ a191f9b73 (8 batches, 14 clean cherry-picks), prbody/ta10-g-fix IN PROGRESS (only reading_snapshot_test blocked by open #3442; coordinator may write CLOSE ta10). ta6-3: already on dev (c4be98e89) → nothing to port, no ta6 group branch.
+QA (whole group branches, all READY, no fix commits needed): prbody/ta11-g-qa (15 mutations re-run; BODY "who uses" fixed in 3 rows), prbody/ta4-g-qa (1 removal, proof re-run), prbody/ta2-g-qa (7 strengthening mutations re-run; BODY counts/lines fixed), prbody/ta5-g-qa (12 strengthening/merge mutations + 6 removal mutations; row 6 mutation corrected — stated one also broke the old test; row 11 callers fixed). ta13-g QA was T3's.
+Audit: upstream/dev 12f37c22c — all 2939 *_test.dart are in a ledger or on the skip list; blocking PRs (#3442 #6554 #6368 #6385 #6969 #7085 #7669) all still open. Nothing left to audit.
+Env: Flutter 3.50.1 in ~/flutter, apt libgtk-3-dev needed for native assets; root-only failures (openpgp_matrix live gpg, verified_artifact 0700, app_paths read-only) are identical on base.
