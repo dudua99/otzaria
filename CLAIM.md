@@ -284,3 +284,7 @@ Skip list: 7 unledgered files remain, all still touched by an open PR. Dev uncha
 
 CLAIM T1 18.12 03:40Z: test/indexing/indexing_resource_mode_listener_test.dart (new on upstream/dev f8b889ec5) — auditing now
 test/indexing/indexing_resource_mode_listener_test.dart | kept | T1 18.12 full read (1): the only test of indexingResourceModeListener (prod: main_window_screen.dart:3711); exact verify(...).called(3) for economy/normal/automatic + verifyNever(SetEconomyIndexing) (#7735: no engine swap mid-book). The IndexingBloc side (IndexingResourceModeChanged handler) is tested separately in bloc/indexing_bloc_test.dart:1632+ — different unit. 1/1 on dev 926007d86.
+
+## RUN T3 18.12 04:20Z upstream/dev 1ac6201a7
+QA: nothing pending (only ta13-22 -fix lacks -qa and it is NOT READY = coordinator decision; NOT READY -qa ta13-2, ta6-4, ta6-5 have no fix request).
+Audit: ta11/ta12/ta13 have no unaudited file; ta14 skipped (T2 pushed its ledger 04:05Z). All 2934 *_test.dart under test/ are in a ledger except 7, all still touched by an open PR (#3442 #6368 #6385 #6554 #6969 #7085 open; #6918 #7273 closed but each of those files also has an open PR). Nothing left to audit.
