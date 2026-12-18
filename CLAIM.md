@@ -16,3 +16,4 @@ done so far: fix applied locally (provider indexedBooksReady + repo gates), tant
 next: flutter analyze, fake providers needing indexedBooksReady override, related suites branch vs base
 heartbeat: 2026-12-18T08:55:59Z (loop; running related suites 124 files -j 1)
 heartbeat: 2026-12-18T09:11:02Z (loop; running related suites 124 files -j 1)
+heartbeat: 2026-12-18T09:26:04Z (loop; running related suites 124 files -j 1)
