@@ -621,3 +621,5 @@ test/text_book/view/tabbed_commentary_panel_test.dart | kept | batch ta1-16
 test/text_book/view/commentary_anchor_scroll_test.dart | kept | batch ta1-16
 STILL PARTIAL for next run (expects read, not every body): toc_navigator_screen_test (bodies read to :530 + :966-1125 + :1258 + :1743; candidate NOT proven: ':210 ספר עם TOC > סף' is stale — no threshold any more, overlaps ':336' — mutation minCacheExtent:1e9 did not bite, kept), selected_line_links_view_test (bodies :738-780, :1118-1272, :1839-1886 read), note_error_report_test, section_source_link_test, text_book_title_overflow_test, text_book_search_screen_test. NOT STARTED: text_book_search_engine_route_test, text_book_screen_actions_test.
 T1 run end 18.12 16:30Z: text_book_search_screen_test bodies read to :500 (all kept so far). Next run: finish the PARTIAL list above, then the 2 not-started files; then ta1 READY.
+
+T3 18.12 17:05Z: CLAIM — T3 (helping) audits test/text_book/view/text_book_search_engine_route_test.dart + test/text_book/bloc/anchor_markers_per_book_test.dart (upstream/dev 12f37c22c). T1: skip these two.
