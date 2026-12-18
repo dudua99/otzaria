@@ -13,3 +13,6 @@ wip: wip/fix-7665r3 e1a298944
 - failing test cbe7da681 (pdf_page_keys_test 'שדה מספר הדף נשאר נלחץ'), fix committed; 7665 tests 5/5 pass
 next: related suites branch vs d03495da6, ui_lint, merge-tree, shots, prbody
 heartbeat: 2026-12-18T13:59:15Z (loop; suites running: /tmp/runsuite.sh on branch+base with /tmp/suite.txt)
+heartbeat: 2026-12-18T14:10:51Z
+- real shots done: qa-shots/7665r3 @ 6d1fd6846 (AE=0 all 4; split pane has no page field: isInCombinedView)
+next: wait suites (logs /home/user/suite_*.log), write prbody/7665r3-fix + prbody/7665r3-shots
