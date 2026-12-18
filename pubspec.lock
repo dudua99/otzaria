@@ -1223,11 +1223,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "252787989c3aa68684a4997af34c8c8c1d0ff7a3"
-      resolved-ref: "252787989c3aa68684a4997af34c8c8c1d0ff7a3"
+      ref: "75f597e1969a04eec9cef8df917fa426af6d8c73"
+      resolved-ref: "75f597e1969a04eec9cef8df917fa426af6d8c73"
       url: "https://github.com/Otzaria/otzaria_icons"
     source: git
-    version: "0.8.0"
+    version: "0.9.0"
   otzaria_mekorot:
     dependency: "direct main"
     description:
@@ -1643,8 +1643,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "1ad7567a3ca2a30e0c7b7d1ee0f68c7337389d5c"
-      resolved-ref: "1ad7567a3ca2a30e0c7b7d1ee0f68c7337389d5c"
+      ref: "50439e67b771cf29fe98c7e24af516bc51aa18a8"
+      resolved-ref: "50439e67b771cf29fe98c7e24af516bc51aa18a8"
       url: "https://github.com/Otzaria/otzaria_library_updater"
     source: git
     version: "0.10.0"
