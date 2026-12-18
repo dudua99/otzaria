@@ -7,3 +7,4 @@ next: read notes, setup flutter, failing test
 2026-12-18T10:55:04Z wip: wip/fix-7781b 35a03d9ae (branch fix/default-commentators-by-generation-7781)
 done so far: test 5c6d68a40 + fix 35a03d9ae (getBaseCommentators -> orderDefaultCommentatorsForReading: era, then death year in place for dated items); new test passes on branch. Library scan: changes only 83 Mishneh Torah books + שו"ע או"ח (ט"ז/באר הגולה before מג"א by death year).
 next: fail-on-base proof, related tests branch vs base, analyze/format/ui_lint, merge-tree, real shots, prbody
+2026-12-18T11:02:28Z heartbeat: related tests running (branch then base, /tmp/claude-0/scan/run.sh); real-app BEFORE build+shot running in worktree at upstream/dev (integration_test/shots_7781_test.dart, kept in prbody later). Fail-on-base proven (MT test fails on dev, others pass). merge-tree vs 74 open PRs: no new conflicts.
