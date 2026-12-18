@@ -2597,64 +2597,6 @@ void main() {
   });
 
   group('בחירה וגרירת-סידור של טאבים', () {
-    testWidgets('גרירת טאב בוחרת אותו (כמו כרום) ושולחת MoveTab לסידור מחדש', (
-      tester,
-    ) async {
-      final first = _makeTextTab('ספר א');
-      final second = _makeTextTab('ספר ב');
-      final tabsBloc = _TestTabsBloc(
-        TabsState(tabs: [first, second], currentTabIndex: 0),
-      );
-      final navigationBloc = _TestNavigationBloc(
-        const NavigationState(currentScreen: Screen.reading),
-      );
-      final settingsBloc = _TestSettingsBloc(SettingsState.initial());
-
-      addTearDown(() async {
-        first.dispose();
-        second.dispose();
-        await tabsBloc.close();
-        await navigationBloc.close();
-        await settingsBloc.close();
-      });
-
-      await _setSurfaceSize(tester, const Size(1200, 800));
-      await _pumpTitleBar(
-        tester,
-        tabsBloc: tabsBloc,
-        navigationBloc: navigationBloc,
-        settingsBloc: settingsBloc,
-      );
-      await tester.pumpAndSettle();
-
-      // הבחירה מתבצעת ב-onPointerDown — תחילת גרירה (כמו לחיצה) בוחרת את הטאב.
-      await tester.tap(find.text('ספר ב'), warnIfMissed: false);
-      await tester.pumpAndSettle();
-      expect(
-        tabsBloc.addedEvents.whereType<SetCurrentTab>().map((e) => e.index),
-        contains(1),
-        reason: 'תחילת גרירה בוחרת את הטאב הנגרר (אינדקס 1)',
-      );
-
-      // סימולציית multidrag מלאה אינה אמינה בבדיקת widget (recognizers של
-      // תפריט ההקשר/הגלילה מתחרים ב-arena). בודקים ישירות את לוגיקת
-      // האפליקציה: הרצועה ממפה את יעד הגרירה ושולחת MoveTab.
-      final strip = tester.widget<ReadingTabStrip>(
-        find.byType(ReadingTabStrip),
-      );
-      strip.onReorder(second, 0);
-      await tester.pump();
-
-      final moves = tabsBloc.addedEvents.whereType<MoveTab>().toList();
-      expect(moves, isNotEmpty, reason: 'reorder צריך לשלוח MoveTab');
-      expect(
-        moves.last.tab,
-        same(second),
-        reason: 'הטאב שמועבר הוא הטאב שנגרר',
-      );
-      expect(moves.last.newIndex, 0, reason: 'היעד הוא אינדקס 0');
-    });
-
     testWidgets('גרירת כרטיסיה אינה מעבירה את התצוגה אליה', (tester) async {
       final first = _makeTextTab('ספר א');
       final second = _makeTextTab('ספר ב');
@@ -2917,7 +2859,9 @@ void main() {
       await tester.pump();
 
       final events = tabsBloc.addedEvents;
-      expect(events.whereType<MoveTab>(), isNotEmpty);
+      final move = events.whereType<MoveTab>().single;
+      expect(move.tab, same(second), reason: 'הטאב שמועבר הוא הטאב שנגרר');
+      expect(move.newIndex, 0, reason: 'היעד הוא אינדקס 0');
       // הבחירה בכרטיסיה הנגררת היא חלק מ-MoveTab עצמו, לא אירוע נפרד.
       expect(events.whereType<SetCurrentTab>(), isEmpty);
     });
