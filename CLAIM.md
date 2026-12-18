@@ -9,3 +9,4 @@ done so far: env setup running (apt, WPE SDK + lunar libs + libjpeg62, Flutter 3
 facts: reporter build 37b9a7e8e4ee; tag 0.9.98.3+809 pubspec version is also 0.9.98+99803; tag needs Flutter 3.47.7, readableDbSchemaVersion 7 (dev 8) -> v41 schema7 used for both.
 next: flutter drive --profile -d linux on tag and on upstream/dev, compare; bisect only if dev clearly slower
 heartbeat: 2026-12-18T10:28:21Z (loop)
+heartbeat: 2026-12-18T10:43:26Z (loop)
