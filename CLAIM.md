@@ -477,3 +477,5 @@ test/library/view/library_f5_refresh_test.dart | kept | T3 18.12 full read (7, #
 
 ## RUN T3 18.12 17:00Z
 test/data/data_providers/tantivy_indexed_books_read_failure_test.dart | kept | T3 18.12 full read (7 tests, new on dev ed9b8b5aa/f27a5cc28 for issue #7676; tags in names): the only file that injects readIndexedFilePaths failures (transient, persistent, clear/dispose during retry, IndexingBloc/IndexingRepository startup paths); tantivy_data_provider_init_io_test:94/125 and index_report_snapshot_test:66 check only the loaded/unavailable/notLoaded statuses. All kept.
+
+CLAIM T2 18.12 19:05Z: freed files (no open PR touches them; notes/testaudit-openprs-fresh.txt) — data_providers/book_version_start_line_test, library/view/book_versions_dialog_test, library_update/startup_recovery_check_test, models/book_version_test. Read-only audit. Others: skip.
