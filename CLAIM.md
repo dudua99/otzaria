@@ -9,3 +9,8 @@ done so far:
 - test/text_book/view/selection/selected_text_drag_preview_test.dart: 4 pass on branch, compile-fail on dev
 - env: Flutter 3.50.1 /opt/flutter, apt libgtk-3-dev needed for native assets
 next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, Linux shots of old/new preview -> qa-shots/7771, prbody/7771-fix
+2026-12-18T10:57:23Z progress
+wip: wip/fix-7771 96a9be5ee (3 commits)
+done so far: related suites branch 306/0/0 vs base 302/0/0; ui_lint clean (new AppSurfaces.dragPreviewBackground); merge-tree vs 73 open PRs: no new conflicts; qa-shots/7771 8341a01 pushed
+running: flutter test -j 1 test/theme test/design_system on branch then base
+next: write BODY/VERDICT, push fix/drag-preview-follows-cursor-7771 + prbody/7771-fix
