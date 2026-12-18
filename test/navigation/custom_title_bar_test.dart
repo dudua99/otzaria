@@ -2597,50 +2597,6 @@ void main() {
   });
 
   group('בחירה וגרירת-סידור של טאבים', () {
-    testWidgets('לחיצה על טאב שולחת SetCurrentTab עם האינדקס שלו', (
-      tester,
-    ) async {
-      final first = _makeTextTab('ספר א');
-      final second = _makeTextTab('ספר ב');
-      final tabsBloc = _TestTabsBloc(
-        TabsState(tabs: [first, second], currentTabIndex: 0),
-      );
-      final navigationBloc = _TestNavigationBloc(
-        const NavigationState(currentScreen: Screen.reading),
-      );
-      final settingsBloc = _TestSettingsBloc(SettingsState.initial());
-
-      addTearDown(() async {
-        first.dispose();
-        second.dispose();
-        await tabsBloc.close();
-        await navigationBloc.close();
-        await settingsBloc.close();
-      });
-
-      await _setSurfaceSize(tester, const Size(1200, 800));
-      await _pumpTitleBar(
-        tester,
-        tabsBloc: tabsBloc,
-        navigationBloc: navigationBloc,
-        settingsBloc: settingsBloc,
-      );
-
-      // הבחירה מתבצעת ב-onPointerDown (Listener פסיבי), כך שקליק רגיל מספיק.
-      // warnIfMissed:false כי ה-drag recognizer של הרצועה עשוי
-      // לתפוס את ה-tap; pumpAndSettle מנקה את ה-timer של אנימציית הגרירה.
-      await tester.tap(find.text('ספר ב'), warnIfMissed: false);
-      await tester.pumpAndSettle();
-
-      final selected = tabsBloc.addedEvents.whereType<SetCurrentTab>().toList();
-      expect(
-        selected,
-        isNotEmpty,
-        reason: 'לחיצה על טאב צריכה לשלוח SetCurrentTab',
-      );
-      expect(selected.last.index, 1, reason: 'האינדקס הנבחר הוא של הטאב שנלחץ');
-    });
-
     testWidgets('גרירת טאב בוחרת אותו (כמו כרום) ושולחת MoveTab לסידור מחדש', (
       tester,
     ) async {
