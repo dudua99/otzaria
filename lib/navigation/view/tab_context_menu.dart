@@ -152,7 +152,6 @@ ReadingTabStrip buildTabsReadingTabStrip(
             session,
           )
         : null,
-    onSpringOpen: activateTab,
     tabBuilder: tabBuilder,
   );
 }

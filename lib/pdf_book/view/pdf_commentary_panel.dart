@@ -1289,7 +1289,7 @@ class PdfCommentaryPanelState extends State<PdfCommentaryPanel>
     return SelectionCopyShortcuts(
       onCopy: _copyFormattedText,
       child: RtlSelectionShortcuts(
-        child: SelectionArea(
+        child: DragPreservingSelectionArea(
           contextMenuBuilder: (context, _) => const SizedBox.shrink(),
           onSelectionChanged: _onSelectionChanged,
           // עט בוחר בגרירה כמו עכבר (SelectableRegion מתייחס אליו כאל אצבע).
@@ -1530,7 +1530,7 @@ class PdfCommentaryPanelState extends State<PdfCommentaryPanel>
       focusNode: _searchFocusNode,
       controller: _searchController,
       hintText: 'חפש בתוך המפרשים המוצגים...',
-      icon: OtzariaIcons.search_in_library_24_regular,
+      icon: OtzariaIcons.search_in_book_24_regular,
       // Enter moves to the next match and keeps focus in the field; selecting
       // all on focus would erase the query on the next key.
       selectAllOnFocus: false,

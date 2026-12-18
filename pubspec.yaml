@@ -68,7 +68,7 @@ dependencies:
   otzaria_icons:
     git:
       url: https://github.com/Otzaria/otzaria_icons
-      ref: 252787989c3aa68684a4997af34c8c8c1d0ff7a3
+      ref: 75f597e1969a04eec9cef8df917fa426af6d8c73
   file_picker_darwin: ^2.5.2
   file_picker: ^13.6.3
   # FilePickerWindowsOptions: בעלים מפורש לדיאלוג (חלון Dart ולא החלון שבחזית).
@@ -127,7 +127,7 @@ dependencies:
   seforim_library_updater:
     git:
       url: https://github.com/Otzaria/otzaria_library_updater
-      ref: 1ad7567a3ca2a30e0c7b7d1ee0f68c7337389d5c
+      ref: 50439e67b771cf29fe98c7e24af516bc51aa18a8
   # הפורק מסנן הודעות חלון לפי HWND, כדי שמצב החלון הראשי לא יחול על חלונות
   # נוספים, ומקבע את קצוות שינוי הגודל לפי המסך תחת RTL (#3187).
   # תיקוני כפתורי הכותרת (ציור, ריחוף, נגישות ומטמון אייקונים) נשארים על 0.5.2.
