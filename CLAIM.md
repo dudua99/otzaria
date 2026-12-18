@@ -17,3 +17,6 @@ progress 2026-12-18T10:14:09Z:
 - wip/fix-7786 c3323a75b: test + fix (fix in MainWindowScreen._handleFindRefOpen: rememberSelectionBeforePageHide before dialog, restoreSelectionAfterPageShow after). Test passes on branch, fails on dev.
 - running related suites (-j 1) on branch then base (/home/user/base): cmd bash /tmp/runrel.sh <dir> <log> over test files importing main_window_screen/reading_screen/find_ref_dialog + test/find_ref
 next: counts, ui_lint, merge-tree vs open PRs, real shots per SHOTS.md, final branch fix/find-ref-keep-selection-7786 (test commit then fix commit), prbody/7786-fix
+progress 2026-12-18T10:22:27Z:
+- shots env ready (WPE/lunar libs/libjpeg, library v41 DB verified); worktree /home/user/shotwt (detached upstream/dev) with integration_test/shots_7786_test.dart (local only; copy at /home/user/shots)
+- running BEFORE shots: bash /home/user/shots/run_phase.sh before (log /home/user/shots/run_before.log); then checkout c3323a75b in shotwt and run 'after'
