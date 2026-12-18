@@ -257,3 +257,11 @@ test/update/signed_ready_to_install_reset_test.dart | kept | T2 18.12 (1 e2e, re
 test/update/swap_recovery_guard_test.dart | kept | T2 18.12 full read (10): interrupted swap blocks plan/backup overwrite, new swap over backup aborted, recovery then new update, give-up not blocking, rollback, re-run after failure at each step, blocked while failing, two-process lock x3.
 test/update/update_trust_regression_test.dart | kept | T2 18.12 full read (6): hash on worker isolate + error propagation, fixed Windows dir keeps plan/backup and clears leftovers, cleared without swap, one manifest per update, no update while swap unfinished.
 batch ta10-21: branch test/audit-update-ta10-21 7539d10fe (base upstream/dev 5af2c4187), prbody/ta10-21-fix READY (skip-list note). test/update 555/44/2 → 552/44/2 (2 env failures same on base), coverage 0 lost.
+
+## RUN T2 18.12 00:47Z–01:22Z (summary)
+QA: qa-ta10-20 → prbody/ta10-20-qa READY (4 mutations reproduced, 271→269/0, coverage 0 lost; only note: BODY coverage wording "150/150" fixed to "150 of 157"). qa-ta7-21 is T1's (claimed 00:38Z). NOT READY -qa (ta6-4, ta6-5, ta13-2) carry no fix request; ta13-22-fix NOT READY = coordinator decision.
+Freed skip-list files: #6841 and #6890 closed, #6840 (open) rebased and now touches only test/installer → 8 test/update files audited: batch ta10-21 (prbody/ta10-21-fix READY: 3 REMOVE-DUP + 1 FIX-WEAK), 5 kept.
+New files on upstream/dev 5af2c4187 with no ledger line: 2 in text_book (ta1, batch ta1-9: 1 merge, prbody/ta1-9-fix READY), 1 in utils (T1 did it, ta5 ledger 01:06Z).
+Now every *_test.dart on upstream/dev 5af2c4187 is in a ledger or touched by a currently open PR (69 open; heads fetched, diffs read). Nothing left to audit in ta6/ta7/ta10 or elsewhere.
+Env notes: Flutter 3.50.1 at /opt/flutter, apt libgtk-3-dev for native assets. Run as root: verified_artifact_test 'a 0700 directory that cannot be written…' fails (skip checks $USER only) and openpgp_matrix 'live gpg…' fails — both same on base.
+Next run: QA ta10-21 and ta1-9 (made by T2 → T1/T3 preferred).
