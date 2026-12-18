@@ -64,3 +64,4 @@ heartbeat: 2026-12-18T04:39:33Z (loop)
 - now: pipe_v2.sh rerunning tests (+tbf for 436d328e) then staged v2 from scratch; it stops at V2-READY-FOR-CMP; next: decode-aware cmp + ana, compress v2, producePatchAndVerify, results.
 heartbeat: 2026-12-18T04:54:36Z (loop)
 - 2026-12-18T05:08:40Z: tests 1333/0/0 on 3e9d93c7 (12 in SefariaInlineRefLinksTest); tbf 82d439f4/f143dc20/436d328e all fail before fix. v2 staged rebuild: sefaria phase done (lines 6388 linked/15 stripped; editions 6392/14). appendOtzariaLines running. After V2-READY-FOR-CMP run: nohup setsid bash /home/user/work/pipe_post.sh > /home/user/work/pipe_post.log 2>&1 &
+heartbeat: 2026-12-18T05:09:39Z (loop)
