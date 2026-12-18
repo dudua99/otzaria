@@ -22,3 +22,4 @@ progress 2026-12-18T09:34:07Z: head a3cc6fe4d on wip/fix-7665r2-b (3rd commit: t
 running: related suites (102 files) on a3cc6fe4d -> /tmp/rel_branch2.log (base dev 1772/0/2; previous head 1777/0/2)
 next: push feat/reader-forward-next-to-back-7665-r2, prbody/7665r2-fix
 heartbeat: 2026-12-18T09:39:41Z (loop)
+done: prbody/7665r2-fix b39f92d424b3a6c30256faa6f9a21d60fe2cfea8 (branch feat/reader-forward-next-to-back-7665-r2 @ a3cc6fe4d, shots qa-shots/7665-real2 aebdecec01fc2e8836bb9913e96d2caba877f786) at 2026-12-18T09:53:50Z
