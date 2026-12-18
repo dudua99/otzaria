@@ -151,3 +151,5 @@ test/personal_notes/personal_notes_word_export_test.dart | batch ta14-5 (REMOVE-
 test/personal_notes/personal_note_editor_test.dart | batch ta14-5 (REFACTOR bold/strike -> loop)
 test/personal_notes/bloc/personal_notes_storage_sync_test.dart | kept | T1 16.12: :291 real guard (drop cancel() in close -> Bad state fails it)
 T1 16.12: line-5 pending candidates of ta14 all resolved. Branch test/audit-personal-notes-ta14-5 head 204405e6a, prbody/ta14-5-fix READY. base 982/2/0 -> branch 980/2/0, coverage lost 0.
+
+CLAIM T1 18.12 03:45Z: test/app_report/app_report_draft_in_delivery_test.dart, test/app_report/view/app_report_send_operation_test.dart (new on upstream/dev) — auditing now
