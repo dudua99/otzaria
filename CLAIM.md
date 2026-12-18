@@ -415,3 +415,5 @@ test/text_book/view/toc_navigator_search_expansion_test.dart | kept | T2 17.12 f
 test/text_book/view/heading_section_source_entry_test.dart | kept | T2 17.12 full read: 3 tests × 2 viewers (issue #7280) — heading menu shows section source + siblings, source from query when outside window (then siblings open), plain paragraph keeps own source.
 test/text_book/view/combined_view/heading_section_scroll_keeps_selection_test.dart | kept | T2 17.12 full read: #7278 scroll hiding only the heading keeps section selected (regular + continuous), scrolling past section end clears it. 3 tests.
 (4 freed files run together: 16/0)
+
+## RUN T2 18.12 01:16Z — CLAIM: 2 new text_book files on upstream/dev 5af2c4187 (no ledger line, no open PR touches them): test/text_book/utils/daf_heading_range_test.dart, test/text_book/view/selection/selection_drag_beside_line_test.dart. T2 reads them; others skip.
