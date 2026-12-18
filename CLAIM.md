@@ -17,3 +17,4 @@ heartbeat: 2026-12-18T14:10:51Z
 - real shots done: qa-shots/7665r3 @ 6d1fd6846 (AE=0 all 4; split pane has no page field: isInCombinedView)
 next: wait suites (logs /home/user/suite_*.log), write prbody/7665r3-fix + prbody/7665r3-shots
 heartbeat: 2026-12-18T14:14:18Z (loop; suites running: /tmp/runsuite.sh on branch+base with /tmp/suite.txt)
+done: prbody/7665r3-fix 9228ad79a (READY; branch feat/reader-forward-next-to-back-7665-r2 @ e1a298944; shots qa-shots/7665r3 6d1fd6846, prbody/7665r3-shots cec99db63) 2026-12-18T14:21:08Z
