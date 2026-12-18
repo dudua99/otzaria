@@ -1,5 +1,5 @@
 NOT READY
-NEEDS REPORT: בדוח/ב-errors.txt של המדווח (אחרי הבנייה מחדש עם "5 שגיאות") לקרוא את הקטע "=== Indexing failures …" של אותה ריצה: לכל כשל Kind / Retryable / Book / Path / Error. ובנוסף ב-records.txt ו-errors.txt מ-12.12 ועד הבנייה מחדש: ריצות "Indexing failures" קודמות (במיוחד Kind=crashedApp/unreadableDocument/permissionDenied, כי ספר כזה מקבל סמן ריק ולא נבדק שוב), "Search Index Books Read Failure", "Search Index Open Failure", וריצות שבוטלו או נקטעו.
+NEEDS REPORT: בדוח/ב-errors.txt של המדווח (אחרי הבנייה מחדש עם "5 שגיאות") לקרוא את הקטע "=== Indexing failures …" של אותה ריצה: לכל כשל Kind / Retryable / Book / Path / Error. ובנוסף ב-records.txt ו-errors.txt מ-12.12 ועד הבנייה מחדש: ריצות "Indexing failures" קודמות (במיוחד Kind=crashedApp/unreadableDocument/permissionDenied, כי ספר כזה מקבל סמן ריק ולא נבדק שוב), "Search Index Open Failure", וריצות שבוטלו או נקטעו.
 
 מחקר על upstream/dev a30fecf4d ועל 0.9.98.3+809. לא נמצא מסלול קוד מוכח שבו ספר רשמי תקין נשאר חסר באינדקס בלי שגיאה, ולכן אין תיקון.
 (ב) מה הן "5 השגיאות" ואיפה הן מוצגות: אלה כשלי אינדוקס פר-ספר (IndexingFailure). המקור הוא indexing_run_result.dart: partialPdf, passwordProtected, pdfUnsupported, permissionDenied, unreadableDocument, crashedApp, timeout, engineWrite, unknown.

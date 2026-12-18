@@ -20,7 +20,7 @@
 3. אצוות ספרייה (_indexLibraryBatch): ספר שהמנוע החזיר עבורו missing/unavailable/failed עובר למסלול ספר-ספר. שם כשל נרשם כ-IndexingFailure.
 4. קריסה: IndexingCrashCanary. אחרי קריסה האינדוקס עובר ספר-ספר, ורק הספר האשם מקבל crashedApp, שהוא כשל קבוע עם סמן ריק.
 5. רשימת הספרים לא נקראה: #7676 / PR #7788 על אותו פרופיל מחשב (allUsers, ProgramData, Build 26300). שם, כשל בקריאה הפך ל"אינדקס לא קיים" או למצב לא עקבי.
-אף אחד מהמסלולים לא מוכח אצל המדווח. 4 ו-5 משאירים עקבות ב-errors.txt ("Indexing failures" עם crashedApp, או "Search Index Books Read Failure" ב-dev).
+אף אחד מהמסלולים לא מוכח אצל המדווח. מסלול 4 משאיר עקבות ב-errors.txt ("Indexing failures" עם crashedApp). כשל בקריאת הרשימה (5) מקבל כותרת יומן משלו ("Search Index Books Read Failure") רק עם PR #7788. ב-dev עדיין אין לו כותרת כזו.
 
 ## מה יכריע
 - errors.txt מהדוח החדש (5 הכשלים: Kind/Book) וכל רשומות האינדוקס מ-12.12.
