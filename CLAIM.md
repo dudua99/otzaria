@@ -307,3 +307,9 @@ Helped with the FREED list (notes/testaudit-openprs-fresh.txt), read-only becaus
 - Proven candidates if the coordinator lifts these files: highlight_primed_cache_test ':44' and ':79' ⊂ ':102' (+':24'); reading_tabs_side_panel_test ':524' ⊂ ':532'. Mutations in the ledger lines (claim/ta5, claim/ta8).
 The 5 remaining freed ta1 files are claimed by T1 (19:05Z). Nothing else unaudited on upstream/dev.
 Env: Flutter 3.50.1 in ~/flutter; apt libgtk-3-dev needed for native assets.
+
+## RUN T2 18.12 21:48Z–21:58Z (summary)
+No change since the 18:47Z run: upstream/dev still 12f37c22c (0 new commits); 55 open PRs, none new; blocking PRs #3442 #6554 #6368 #6385 #6969 #7085 #7669 all still open.
+Port: nothing (ta6-3 already on dev; ta10 on test/audit-ta10 @ a191f9b73; ta7 batches went out as PRs). QA: every READY -g-fix has a READY -g-qa; ta10-g-fix stays IN PROGRESS (only reading_snapshot_test, blocked by #3442).
+Audit: all 2939 *_test.dart of upstream/dev appear in a claim/ta* ledger. Nothing left.
+For the coordinator: prbody/ta8-2-fix (T1, READY 13:07Z, branch test/audit-navigation-title-bar-ta8-2 @ 28d98eabf) has no -qa and no ta8 group branch; ta8 is on no T list — needs a decision (QA + group branch, or a PR from it).
