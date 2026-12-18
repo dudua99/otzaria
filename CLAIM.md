@@ -281,3 +281,5 @@ Run summary T3 17.12 22:20–23:00Z (upstream/dev 796a8aa69): 3 new test files, 
 QA: ta10-21 READY (prbody/ta10-21-qa; its 3 files were on the skip list, verified #6841/#6890 closed and #6840 head 895392361 no longer touches test/update; coordinator: update notes/testaudit-openprs.txt), ta1-9 READY (prbody/ta1-9-qa). Both branches unchanged.
 Audit: ta11–ta14 have no unaudited file. 5 new test files merged to dev 01:27–01:30Z, all audited and ledgered: ta3 scrollbar_target_label (kept), ta4 calendar_zman_time_centered (kept), ta8 about_tour_neutral_icons (kept), ta9 shelf_order (kept), ta9 book_dao_leads_shelf (2 proven REMOVE-DUP of official_catalog_off_ui_test:143/:153 + dead `$leadsShelf` in the file-columns SELECT — not batched, ta9 not on a T list; details in claim/ta9).
 Skip list: 7 unledgered files remain, all still touched by an open PR. Dev unchanged 02:00–02:30Z. Nothing left to audit.
+
+CLAIM T1 18.12 03:40Z: test/indexing/indexing_resource_mode_listener_test.dart (new on upstream/dev f8b889ec5) — auditing now
