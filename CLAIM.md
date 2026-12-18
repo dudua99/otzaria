@@ -14,3 +14,4 @@ done so far:
 - tests 86eb09830: 3 of 4 new tests FAIL on old head e7a52f166 (+merge), all pass after fix bb425e9ea; round-1 suites (in_process_tab_drop_test, tab_context_menu_test) pass
 next: flutter analyze + related suites -j1 (test/core/windowing test/navigation test/tabs) on branch vs upstream/dev worktree ../base; ui_lint; merge-tree with #7417/#7074; then prbody/7715r2-fix
 heartbeat: 2026-12-18T08:51:42Z (loop)
+2026-12-18T08:57:49Z done: prbody/7715r2-fix f7455372f8fb73c89c85eb0a76b1e3249b9786b4 (READY; branch fix/close-emptied-window-7715-r2 @ bb425e9ea1f7d9fd36ae0959cf8be97e488b4a67)
