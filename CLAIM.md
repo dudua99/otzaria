@@ -243,3 +243,5 @@ Run summary T1 18.12 12:21–13:08Z: QA queue empty (ta13-22-fix NOT READY = coo
 ## RUN T1 18.12 15:21Z (one PR per group)
 ported → ta2-g: ta2-4 (f35e53dec → 221eb7e38), ta2-5 (bf314449b 5b7c7f7eb → f48851b2c 533be0273), ta2-6 (b38087394 0ef7d5016 → ef1139b23 b3b62b2a9) on test/audit-ta2 (base upstream/dev 1f3cddd86). plugins/utils+models+storage 548/0/0 base and branch.
 Group verified: test/audit-ta2 b3b62b2a9, coverage 0 lines lost, analyze/format clean, no open upstream PR (55 checked) touches its files → prbody/ta2-g-fix READY (needs group QA: qa-ta2-g).
+
+T2 18.12 18:52Z: CLAIM — T2 audits the freed file test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart (no open PR touches it; cloud-notes notes/testaudit-openprs-fresh.txt). Read-only unless a change is clearly needed. Others: skip.
