@@ -26,7 +26,7 @@ Before taking any item: `git show FETCH_HEAD:HOLD.md` (if it exists) and skip ev
 
 **NO GUESSING (owner, 1.12: "we don't guess, we check for real"):** many issues come from app reports whose diagnostics/errors/minidump are admin-only and NOT available to you. If finding the cause depends on that data (crashes, freezes, "it doesn't work" without steps, environment-specific symptoms), do NOT infer a cause from the text — stop with VERDICT `NOT READY` and second line `NEEDS REPORT: <exactly what to look for in diagnostics/errors/minidump>`; the coordinator reads the real report locally and re-queues it with the findings.
 
-**TEST AUDIT 14.12:** results `prbody/ta<k>-<b>-fix` come from dedicated Sonnet workers (notes/testaudit.md). Never take `ta*` work as a fix. Their QA (step 2a) follows section 4 of notes/testaudit.md instead of QA.md step 1; output `prbody/ta<k>-<b>-qa`.
+**TEST AUDIT (14.12; ONE PR PER GROUP from 18.12):** test-audit results come only from the test workers T1–T3 (notes/testaudit.md) — since 18.12 one group result `prbody/ta<k>-g-fix` per area, not one per batch. Never take `ta*` work, never its QA.
 
 ## 0. Setup
 `git fetch origin cloud-notes && git show FETCH_HEAD:FIX.md > /tmp/FIX.md && git show FETCH_HEAD:QA.md > /tmp/QA.md && git show FETCH_HEAD:QUEUE.md > /tmp/QUEUE.md`; set the git identity now.

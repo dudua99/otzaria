@@ -26,15 +26,18 @@ You are worker **S<k>** and you own ONLY area **ta<k>** (table below). You never
 
 **OWNER 16.12.2026 — test work is limited to THREE agents: T1, T2, T3.** The regular workers do no test work any more (issues only). S1–S10: if you are started, do NOT work — finish immediately.
 
-## T WORKERS (16.12) — read this first if you are T1, T2 or T3
-Sections 0–4 below apply to you exactly as to the S workers (setup, DEPTH RULE, ledger, audit verdicts, removal proof, batches → one PR each, BODY.md for maintainers, QA). Each run, in this order:
-1. **QA first:** any `prbody/ta<k>-<b>-fix` whose VERDICT is READY and that has no `prbody/ta<k>-<b>-qa` → claim `qa-ta<k>-<b>` and QA it per section 4. (16.12: ta6-3, ta6-4, ta6-5 are waiting.) Also any `-qa` that is NOT READY with a concrete fix request → fix it on the same branch, new commits.
-2. **Then audit** the first area of YOUR list that still has unaudited files (compare its ledger `claim/ta<k>` CLAIM.md with the files of the area; take the ledger over: fetch, commit on top, push fast-forward; never rewrite it):
-   - T1: ta2, ta4, ta5
+## T WORKERS (16.12, updated 18.12) — read this first if you are T1, T2 or T3
+**OWNER 18.12.2026 — ONE PR PER GROUP.** The owner's words, translated: "From today, all test changes go in ONE PR per group, not many. Every PR must pass green CI, so many PRs cost more computing power and another review of all the changed code." So section 3 now builds ONE branch and ONE result per group ta<k>. Read section 3 before anything else.
+
+Sections 0–4 below apply to you exactly as to the S workers (setup, DEPTH RULE, ledger, audit verdicts, removal proof, group branch, BODY.md for maintainers, QA). Each run, in this order:
+1. **Port first (section 3a):** for every group of YOUR list that has unported batches in section 3a, port them onto the group branch. Takes priority over QA and over new audit.
+2. **QA:** any `prbody/ta<k>-g-fix` whose VERDICT is READY and that has no `prbody/ta<k>-g-qa` → claim `qa-ta<k>-g` and QA the WHOLE group branch per section 4. Also a `-g-qa` that is NOT READY with a concrete fix request → fix it on the group branch, new commits, then update the `-g-fix` result.
+3. **Then audit** the first area of YOUR list that still has unaudited files (compare its ledger `claim/ta<k>` CLAIM.md with the files of the area; take the ledger over: fetch, commit on top, push fast-forward; never rewrite it). New batches are commits on the group branch (section 3).
+   - T1: ta1, ta2, ta4, ta5
    - T2: ta6, ta7, ta10
    - T3: ta11, ta12, ta13, ta14
    When all your areas are done, help with the next unfinished area of another T list (read its ledger first, append to the same ledger).
-3. Keep going about 150 minutes (`date -u`), push the ledger, stop. Never two runs on the same ledger: at start, if `claim/ta<k>` was pushed in the last 20 minutes by someone else, take the next area.
+4. Keep going about 150 minutes (`date -u`), push the ledger and the group branch, update the group result, stop. Never two runs on the same ledger: at start, if `claim/ta<k>` was pushed in the last 20 minutes by someone else, take the next area.
 
 ## 0. Setup and hard rules
 - Setup exactly as the "Setup" paragraph of `FIX.md` on this branch (upstream remote, Flutter version from upstream CI, `flutter pub get`), plus GIT IDENTITY and commit signing from FIX.md. Read AGENTS.md (it overrides everything) — on Linux run tests with `tool/flutter_test_in_ram.sh <args>` instead of `flutter test <args>`.
@@ -78,28 +81,46 @@ For EVERY test that is not KEEP, collect (this is the owner's explicit requireme
 3. **Parallel test** — `path:line` + name, or "אין".
 4. **How it should test** (for FIX-WEAK / REFACTOR) and what you did.
 
-## 3. Batches → one PR each
-- **Many small PRs (owner, 14.12: "orderly commits so that if something breaks we know where it started, and several separate PRs").** A batch = ONE folder (one directory, e.g. `test/text_book/view/`), at most ~15 non-KEEP tests or ~400 changed lines; a bigger folder is split into several batches by file. Key `ta<k>-<b>` (b = 1, 2, 3 … continue the ledger's numbering). Branch `test/audit-<folder-slug>-ta<k>-<b>` from CURRENT upstream/dev (independent of your other batches — a later batch never touches files of an earlier one).
-- **Commits: ONE test file × ONE kind per commit** — never mix two files or two kinds in a commit, so any failure can be traced to (and reverted by) exactly one commit. Subject (Hebrew): `בדיקות <path under test/>: <kind> (<n>)`, kind ∈ `הסרת בדיקות שלא בודקות דבר` / `הסרת כפילות` / `חיזוק בדיקה חלשה` / `איחוד בדיקות חוזרות`. Body: one line per test — name — why (today) — parallel test path:line (or the mutation for a strengthening). After EVERY commit run that file's tests: each commit must leave them green (`git rebase -x` is not needed — just run before committing). In BODY.md give every table row the short SHA of its commit.
+## 3. ONE PR PER GROUP (owner, 18.12.2026 — replaces "one PR per batch")
+- **Group branch:** `test/audit-ta<k>` on origin, created ONCE from CURRENT upstream/dev (if it exists, fetch it and continue on top). ALL test changes of area ta<k> are commits on this one branch. Never force-push. To catch up with dev, `git merge upstream/dev` into it (a merge commit, not a rebase).
+- **Batches stay the unit of WORK and of the ledger** (a batch = ONE folder, ≤ ~15 non-KEEP tests or ~400 changed lines; key `ta<k>-<b>`, continue the ledger's numbering), but a batch is now a run of commits on the group branch, not a branch or a PR of its own. Never create `test/audit-<folder>-ta<k>-<b>` branches or `prbody/ta<k>-<b>-fix` results any more.
+- **Commits: ONE test file × ONE kind per commit** — never mix two files or two kinds in a commit, so any failure can be traced to (and reverted by) exactly one commit. Subject (Hebrew): `בדיקות <path under test/>: <kind> (<n>)`, kind ∈ `הסרת בדיקות שלא בודקות דבר` / `הסרת כפילות` / `חיזוק בדיקה חלשה` / `איחוד בדיקות חוזרות`. Body: one line per test — name — why (today) — parallel test path:line (or the mutation for a strengthening). After EVERY commit run that file's tests: each commit must leave them green. In BODY.md give every table row the short SHA of its commit.
+- **The group result** is ONE branch `prbody/ta<k>-g-fix` (orphan; BODY.md + VERDICT.md, exactly like FIX.md OUTPUT). After every batch you add, update it with a new commit (fast-forward, never rewrite): BODY.md describes the WHOLE group branch (`git diff upstream/dev...test/audit-ta<k>`), not only the last batch.
+  - VERDICT.md first line is `IN PROGRESS` while the area still has unaudited files and the coordinator has not written `CLOSE ta<k>` in QUEUE.md. `IN PROGRESS` is never picked up for a PR.
+  - First line `READY` only when (a) every file of the area is in the ledger, or (b) QUEUE.md has a line `CLOSE ta<k>` from the coordinator — then finish the current batch, run the verification below on the whole branch and write READY.
+- **Already opened PRs are left alone:** a batch that is already in a PR (open or merged) is never copied to the group branch. The coordinator opens exactly one PR per group, from `prbody/ta<k>-g-qa` (READY).
+
+### 3a. Unported batches (READY, never opened as a PR) — port them first
+Port = cherry-pick the batch branch's own commits (oldest first: `git log --reverse --format=%H $(git merge-base upstream/dev <batch branch>)..<batch branch>`) onto the group branch. On a conflict or a failing test, the file changed on dev since: drop that cherry-pick and re-audit the file on current dev as a new batch (never force the old change). Run the touched files' tests after each ported batch. Its BODY.md rows (from `prbody/<key>-fix` / `-qa`) go into the group BODY.md with the NEW commit SHAs. Record `ported → ta<k>-g` in the ledger.
+- ta1: ta1-4 (QA never finished), ta1-15 (no QA yet). (ta1-13, ta1-14 are open PRs #7779, #7782 — leave them.)
+- ta2: ta2-4, ta2-5, ta2-6
+- ta4: ta4-25
+- ta5: ta5-3, ta5-4, ta5-10, ta5-12
+- ta6: ta6-3 (QA READY). NOT ta6-4 / ta6-5 (duplicates of #7489 — dropped).
+- ta10: ta10-4, ta10-6, ta10-7, ta10-8, ta10-10, ta10-11, ta10-12, ta10-14
+- ta11: ta11-2, ta11-4, ta11-5, ta11-9, ta11-10
+- ta13: ta13-1, ta13-3, ta13-4, ta13-12. NOT ta13-2 / ta13-22 (file of open PR #6283 — dropped).
+Branches: the `ענף:` line of each `prbody/<key>-fix` VERDICT.md (all still on origin).
+
 - Verification (exact numbers into BODY.md):
   a. Every touched test file plus every other test file in the same folders: run on the branch AND on base (`git worktree add ../base upstream/dev`) — pass/fail/skip counts. Difference = exactly the removed test cases; zero new failures.
   b. Coverage: `tool/flutter_test_in_ram.sh --coverage <those folders>` on base and on branch; compare `coverage/lcov.info` for the lib files your changed tests exercised. A lib line covered on base but not on branch must be justified in BODY.md (e.g. only the no-op test executed it and asserted nothing about it) — otherwise keep or move a real assertion so it stays covered.
   c. `dart analyze` + `dart format --set-exit-if-changed` on touched files (watch unused imports after removals).
      ‼ FORMAT (14.12, PR #7363): `dart format` covers the WHOLE file you touched. If it reformats lines you did not change (dev has unformatted code), KEEP it as a separate commit ("פורמט: dart format על <file>") — NEVER revert it. CI 'Reporting QA' (and other gates) run `dart format` on every changed Dart file and fail on any diff; reverting the formatter's changes is exactly what failed #7363. Before the result, the whole touched file must pass `dart format --output=none --set-exit-if-changed` at the branch head.
   d. `git diff --stat upstream/dev...HEAD` shows only test/ files; no file from notes/testaudit-openprs.txt; every `issue #NNN` tag that appears in removed lines still exists in the branch.
-- `git push origin <branch>`, then the result branch `prbody/ta<k>-<b>-fix` (orphan; BODY.md + VERDICT.md, exactly like FIX.md OUTPUT).
+- `git push origin test/audit-ta<k>`, then update the group result `prbody/ta<k>-g-fix` (see above).
 - **BODY.md** (Hebrew, it becomes the PR body): what was checked (folders, number of files and tests audited, counts per verdict); the table
   `| # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה לחיזוק) |`
   then `## קוד מת (לא שונה ב-PR הזה)` if any (symbol, evidence, its tests), `## בדיקות` (base vs branch counts, coverage comparison, analyze/format), the line `<!-- SUITE -->`. No "Closes" (there is no issue). No AI attribution.
 - **BODY.md is read by the Otzaria maintainers, not by us (coordinator, 14.12):** no internal keys or jargon — never write ta<k>, batch numbers, "area", "ledger", `notes/…` paths, "testaudit-openprs", or the English verdict labels (KEEP / REMOVE-NOOP / REMOVE-DUP / FIX-WEAK / REFACTOR); say it in plain Hebrew (נשארה / הוסרה — לא בודקת דבר / הוסרה — כפילות של … / חוזקה / אוחדה). Open with "## מה השתנה" (which file(s), how many tests changed and how). Keep the table, the mutation proof and "## בדיקות". If one commit undid another, say only the net change.
-- **VERDICT.md**: first line `READY` or `NOT READY`; then ≤25 Hebrew lines — branch + head SHA, PR title (Hebrew, e.g. `בדיקות <folder>: הסרת כפולות וחיזוק בדיקות חלשות`), counts, anything the coordinator must decide.
-- If a whole batch ends with only KEEP verdicts, push no branch — just record the files in the ledger.
+- **VERDICT.md**: first line `IN PROGRESS`, `READY` or `NOT READY`; then ≤25 Hebrew lines — branch `test/audit-ta<k>` + head SHA, PR title (Hebrew, e.g. `בדיקות <area>: הסרת כפולות וחיזוק בדיקות חלשות`), counts per folder, anything the coordinator must decide.
+- If a whole batch ends with only KEEP verdicts, add no commits — just record the files in the ledger.
 - Then continue with the next batch of your area. Stop after about 3 hours (push ledger first). The coordinator relaunches you to continue.
 
-## 4. QA of a test-audit result (for the regular workers: `prbody/ta*-fix` READY without `-qa`)
-Claim `qa-ta<k>-<b>`; QA.md applies EXCEPT its step 1 (there is no bug to reproduce). Instead:
+## 4. QA of a group result (`prbody/ta<k>-g-fix` READY without `-qa`)
+Claim `qa-ta<k>-g`; QA covers the WHOLE group branch diff. In step 1 mutate at least 3 removals PER FOLDER touched (all if fewer). QA.md applies EXCEPT its step 1 (there is no bug to reproduce). Instead:
 1. Every REMOVE row: read the removed test and the cited parallel test; confirm the parallel test runs the same code path with equal-or-stronger assertions, or (NOOP) that the removed test really asserted nothing. For at least 3 removals (all if fewer): mutate the lib behavior the removed test claimed to cover and show the REMAINING suite still fails.
 2. Every FIX-WEAK row: repeat the stated mutation — old test passes, new test fails.
 3. The "who uses it today" and parallel-test columns are true (spot-check with git grep).
 4. Only test/ changed; no file from notes/testaudit-openprs.txt; issue tags preserved; counts and coverage claims reproduce; analyze/format clean.
-Fix by NEW commits (e.g. restore a wrongly removed test) or `NOT READY` with reasons. Output `prbody/ta<k>-<b>-qa` (BODY.md + VERDICT.md) as QA.md says.
+Fix by NEW commits (e.g. restore a wrongly removed test) or `NOT READY` with reasons. Output `prbody/ta<k>-g-qa` (BODY.md + VERDICT.md) as QA.md says.
