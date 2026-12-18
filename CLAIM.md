@@ -415,3 +415,5 @@ test/migration/dao/daos/line_dh_dao_test.dart | kept | T3 18.12 full read (11+):
 test/data/cache/acronyms_bigram_index_test.dart | kept | T3 18.12 full read: superset invariant over all substrings, descending seed, rare-bigram choice, reseed, edge cases (null = full scan) — exact.
 test/library/hidden/hidden_library_filter_test.dart | kept | T3 18.12 full read (10, #1448): filtered tree, original untouched, parents, hidden titles, offTreeBooks kept for indexing.
 RELEASED by T3 (claimed, NOT read in full — free to take): test/library/services/hebrew_books_tree_merge_test.dart, test/library_update/library_changes_store_test.dart, test/data_providers/db_read_worker_compressed_test.dart
+
+## T3 18.12 09:12Z — CLAIMS the next 10 ta9 scan-level files: file_sync_text_encodings_test.dart library_update_pipeline_race_test.dart docx_text_cache_test.dart official_catalog_off_ui_test.dart grid_items_plugin_book_test.dart companion_assets_service_test.dart book_composite_key_test.dart torah_aliyot_headings_test.dart library_card_alignment_test.dart attached_update_manifest_test.dart 
