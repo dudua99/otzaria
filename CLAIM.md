@@ -10,3 +10,7 @@ done so far:
 - local branch fix/indexed-paths-read-failure-7676-r2 = old head 5c29eff9f + merge upstream/dev 1ac6201a7
 - design: revert round-1 close+throw; engine stays open when book-list read fails; isInitialized only after list read; new provider gate indexedBooksEngine (retries read, throws IndexedBooksUnavailable); hasUnindexedBooks -> false when unavailable; runIndexing gate after pending store save; dropHidden/dropUserBook/dropOrphaned use gate
 next: tests for 3 regressions (bloc CheckIndexStatus, DeferIndexing saves changed existing book, startup library update) failing on 5c29eff9f
+heartbeat: 2026-12-18T08:39:02Z
+wip: wip/fix-7676r2 d04947de5 (test commit, fails on old head: 3 new tests [E])
+done so far: fix applied locally (provider indexedBooksReady + repo gates), tantivy_indexed_books_read_failure_test 5/5 pass
+next: flutter analyze, fake providers needing indexedBooksReady override, related suites branch vs base
