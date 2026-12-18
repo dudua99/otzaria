@@ -101,6 +101,7 @@ Port = cherry-pick the batch branch's own commits (oldest first: `git log --reve
 - ta11: ta11-2, ta11-4, ta11-5, ta11-9, ta11-10
 - ta13: ta13-1, ta13-3, ta13-4, ta13-12. NOT ta13-2 / ta13-22 (file of open PR #6283 — dropped).
 Branches: the `ענף:` line of each `prbody/<key>-fix` VERDICT.md (all still on origin).
+- Also port any `prbody/ta<k>-<b>-fix` READY that appears AFTER 18.12 12:50Z (a run that started under the old rule) — unless the coordinator already opened a PR for it (check `gh`-free: QUEUE.md line `DONE(PR #…) ta<k>-<b>`).
 
 - Verification (exact numbers into BODY.md):
   a. Every touched test file plus every other test file in the same folders: run on the branch AND on base (`git worktree add ../base upstream/dev`) — pass/fail/skip counts. Difference = exactly the removed test cases; zero new failures.
