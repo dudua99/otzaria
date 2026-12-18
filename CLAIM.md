@@ -447,3 +447,5 @@ test/text_book/utils/dibburim_structure_test.dart | kept | T2 18.12 full read (1
 test/text_book/utils/inline_notes_utils_test.dart | batch ta1-10 | T2 18.12 full read (53): FIX-WEAK x3 stripInlineNotes :322/:333/:348 contains-only → exact (mut: write ' ' per removed body)
 test/text_book/utils/user_regex_in_book_search_test.dart | kept | T2 18.12 full read (17)
 batch ta1-10: branch test/audit-text-book-utils-ta1-10 38c466796 (base 1ac6201a7), prbody/ta1-10-fix READY. text_book/utils 784→782/0/0, coverage 0 lost. All 24 utils/ kept(skim) lines now fully read.
+
+## RUN T2 18.12 07:33Z — combined_view/ (19) read in full → batch ta1-11 in progress. T2 now CLAIMS view/page_shape/ (the 23 files still kept(scan); T3 16.12 claim unfinished, 2 days old). Others: skip page_shape/; view/ root (101) is free.
