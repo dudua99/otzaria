@@ -60,3 +60,5 @@ heartbeat: 2026-12-18T03:54:24Z (loop)
 heartbeat: 2026-12-18T04:09:27Z (loop)
 heartbeat: 2026-12-18T04:24:30Z (loop)
 heartbeat: 2026-12-18T04:39:33Z (loop)
+- 2026-12-18T04:44:49Z: first staged v2 finished; full compare found version_line 6,401 changed rows (editions kept raw anchors, stopped inheriting the line) + 5 edition-only anchors (Kaf HaChaim OC 'Kol Yaakov References'). Added 436d328e (test) + 3e9d93c7 (fix: rewrite version_line too), pushed. v1 is now COMPRESSED (done.compress.v1) -> cmp/ana must decode zstd line_content (python zstandard installed).
+- now: pipe_v2.sh rerunning tests (+tbf for 436d328e) then staged v2 from scratch; it stops at V2-READY-FOR-CMP; next: decode-aware cmp + ana, compress v2, producePatchAndVerify, results.
