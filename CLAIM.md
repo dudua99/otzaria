@@ -153,3 +153,6 @@ NOTE T1: batch ta12-21 → branch test/audit-plugins-services-ta12-21 @60c067abf
 RELEASED by T1 (not audited, free to take): test/plugins/services/plugin_suspend_confirmation_test.dart, test/plugins/services/plugin_zstd_extraction_test.dart
 test/plugins/services/webview2_creation_diagnostics_test.dart | batch ta12-22 (T3 16.12: FIX-WEAK flaky :413 — waited one event but _record redacts in Isolate.run before queueing; fails 5/8 on dev, 8/8 pass on branch; 3fdae1dee, branch test/audit-plugins-services-flaky-ta12-22, prbody/ta12-22-fix READY; merge-tree clean vs ta12-21 / ta12-5)
 test/plugins/services/reader_location_tracker_test.mocks.dart | kept | T3 16.12: generated Mockito mocks (no tests), used by reader_location_tracker_test.dart
+
+## RUN T3 18.12 (freed file — its only listed PR #7301 is closed; read-only, nothing changed)
+test/plugins/services/plugin_network_optional_test.dart | kept | T3 18.12 full read (6, issue #7283): manifest network.required default/false round-trip, validation error, offline catalogue keeps optional-network plugin, offline gate toggles, offline during allowlist load, localhost still allowed — exact decisions/prefixes. tools/tool_catalog_test.dart:135 covers only network vs no-network plugins, not required:false. All kept.
