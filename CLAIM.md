@@ -28,3 +28,4 @@ progress 2026-12-18T10:41:03Z:
 - base suite running (log /tmp/rel_base.log)
 next: base counts, write prbody/7786-fix
 heartbeat: 2026-12-18T10:44:12Z (loop)
+done: prbody/7786-fix ad8111ccf (2026-12-18T10:47:36Z); branch fix/find-ref-keep-selection-7786 @ 08d1a6745; shots qa-shots/7786-real 62b185d3e
