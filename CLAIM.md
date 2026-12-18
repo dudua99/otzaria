@@ -471,3 +471,27 @@ test/text_book/view/combined_view/unloaded_line_far_jump_test.dart | kept | T2 1
 batch ta1-11: branch test/audit-text-book-combined-view-ta1-11 1af56ccd6 (base 1ac6201a7), prbody/ta1-11-fix READY. combined_view + 2 parallel files 422→418/0/0, coverage 0 lost. All 19 combined_view/ kept(scan) lines now fully read.
 
 ## RUN T2 18.12 07:43Z — page_shape/ (23) read in full → batch ta1-12 in progress. T2 now CLAIMS these 20 view/ root kept(scan) files (the smallest): alt_toc_sidebar_structure_order_test.dart commentators_tab_initial_chapter_test.dart segment_arrows_passthrough_test.dart alt_toc_sidebar_match_text_test.dart commentary_notes_font_size_test.dart initial_links_cover_test.dart commentators_duplicate_chapter_child_test.dart left_pane_search_focus_test.dart commentary_expansion_prune_test.dart selected_line_links_view_closed_pane_test.dart text_correction_html_contract_test.dart toc_navigator_holy_names_test.dart commentators_list_view_type_chips_test.dart reader_top_bar_title_scale_test.dart text_book_export_dialog_test.dart splited_view_reader_rebuild_test.dart page_shape_note_listener_predicate_test.dart text_book_search_result_navigation_test.dart commentary_collapse_survives_tab_switch_test.dart reader_paragraph_run_section_rebuild_test.dart . Others: skip them; the other 81 view/ root files are free.
+test/text_book/view/page_shape/default_commentators_map_test.dart | batch ta1-12 | T2 18.12 full read (23): REMOVE-DUP :319 'בחירה שמורה לא-ריקה' (dup of :246 #866-group, 2 muts)
+test/text_book/view/page_shape/page_shape_closed_pane_selection_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_commentary_retry_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_commentary_shift_arrow_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_commentators_wait_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_config_loaded_once_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_narrow_width_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_notes_column_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_right_pane_follows_main_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_same_commentator_both_sides_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_screen_settings_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_settings_panel_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_show_hidden_columns_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_super_commentary_wait_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_switch_commentator_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_sync_diagnostics_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_tab_scope_panel_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/page_shape_tab_scope_screen_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/simple_text_viewer_copy_after_right_click_test.dart | kept | T2 18.12 full read (overlaps dynamic_copy null/shared; mutation _isWithinSecondaryTapWindow→false caught by neither → not removed)
+test/text_book/view/page_shape/simple_text_viewer_dynamic_copy_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/simple_text_viewer_notes_sync_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape/simple_text_viewer_test.dart | batch ta1-12 | T2 18.12 read (72; harness boilerplate skimmed): REMOVE-DUP :1932 'Shift לחוץ' (= :1899 + :1952, 2 muts). Open candidates NOT proven: :2216 menu-focus test stays green without the _isMenuFocused guard (:1100) — may not exercise the steal path; :635 (#2956) asserts only pixels>0.
+test/text_book/view/page_shape/super_commentary_links_test.dart | kept | T2 18.12 full read
+batch ta1-12: branch test/audit-text-book-page-shape-ta1-12 8caefa6d0 (base 1ac6201a7), prbody/ta1-12-fix READY. page_shape 387→385/0/0, coverage 0 lost. All 23 page_shape/ kept(scan) lines now read.
