@@ -11,3 +11,4 @@ done so far:
 next: VM harness (flutter test) measuring TextBookBloc/repository open of book 8042 on tag vs dev, fresh and after 30 opens
 heartbeat: 2026-12-18T10:34:16Z — running VM harness test/perf7789/open_7789_test.dart (source in prbody later) on dev worktree
 heartbeat: 2026-12-18T10:37:09Z — dev harness done (range<60ms, full 0.7-1.0s, no growth after 30 opens); running tag
+done: prbody/7789-fix 6cd7479c3de032e64342586e98d2bd47d04e0b8c (2026-12-18T10:39:54Z) — VERDICT NOT READY / NEEDS REPORT; no regression or leak in data path (tag vs dev identical)
