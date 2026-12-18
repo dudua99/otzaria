@@ -1,0 +1,38 @@
+[7789] init 78 ms
+[7789] fresh#0 {range: 67, toc: 178, tocN: 1, rangeN: 181, fullText: 840, split: 953, lines: 118905, chars: 18413888, rssMb: 568}
+[7789] fresh#1 {range: 3, toc: 29, tocN: 1, rangeN: 181, fullText: 672, split: 767, lines: 118905, chars: 18413888, rssMb: 558}
+[7789] fresh#2 {range: 15, toc: 38, tocN: 1, rangeN: 181, fullText: 697, split: 815, lines: 118905, chars: 18413888, rssMb: 591}
+[7789] other דור המלקטים על אורח חיים 190453 lines total 1223 ms rss 673
+[7789] other אספקלריה אותיות א - מ 135957 lines total 1474 ms rss 768
+[7789] other אספקלריה אותיות נ - ת 90850 lines total 1015 ms rss 696
+[7789] other מיקרופדיה תלמודית 88183 lines total 969 ms rss 657
+[7789] other כף החיים על שולחן ערוך אורח חיים 60015 lines total 588 ms rss 616
+[7789] other בית יוסף 38714 lines total 692 ms rss 600
+[7789] other הסולם על ספר הזהר 36578 lines total 419 ms rss 613
+[7789] other פרישה 36304 lines total 405 ms rss 636
+[7789] other קובץ שיטות קמאי על מנחות 35105 lines total 774 ms rss 689
+[7789] other שיעורי רבי דוד פוברסקי על בבא בתרא 34264 lines total 290 ms rss 604
+[7789] other קובץ שיטות קמאי על בבא בתרא 33158 lines total 639 ms rss 672
+[7789] other קובץ שיטות קמאי על חולין 31364 lines total 574 ms rss 653
+[7789] other קובץ שיטות קמאי על שבת 29186 lines total 458 ms rss 621
+[7789] other מחוקקי יהודה יהל אור 28301 lines total 212 ms rss 641
+[7789] other ערוך השולחן 27681 lines total 629 ms rss 640
+[7789] other ב"ח 26775 lines total 476 ms rss 633
+[7789] other איזהו מקומן על חולין 26147 lines total 218 ms rss 666
+[7789] other קובץ שיטות קמאי על פסחים 25331 lines total 560 ms rss 606
+[7789] other קובץ שיטות קמאי על כתובות 24895 lines total 455 ms rss 628
+[7789] other איזהו מקומן על שבת 24207 lines total 189 ms rss 651
+[7789] other פרי מגדים על אורח חיים 23141 lines total 305 ms rss 578
+[7789] other מראי מקומות הערות וציונים על לקוטי תורה 22851 lines total 115 ms rss 586
+[7789] other סדר הדורות 22728 lines total 223 ms rss 568
+[7789] other קובץ שיטות קמאי על בבא מציעא 22472 lines total 404 ms rss 608
+[7789] other סליחות נוסח ליטא עברי אנגלי 22429 lines total 62 ms rss 613
+[7789] other שו״ת פרי עץ חיים 21920 lines total 451 ms rss 639
+[7789] other שיעורי רבי דוד פוברסקי על בבא מציעא 21562 lines total 194 ms rss 667
+[7789] other אור החמה על ספר הזהר 21255 lines total 364 ms rss 621
+[7789] other קובץ שיטות קמאי על יבמות 21164 lines total 464 ms rss 602
+[7789] other קובץ שיטות קמאי על עבודה זרה 21076 lines total 393 ms rss 604
+[7789] others done in 15280 ms
+[7789] after#0 {range: 8, toc: 30, tocN: 1, rangeN: 181, fullText: 651, split: 723, lines: 118905, chars: 18413888, rssMb: 664}
+[7789] after#1 {range: 2, toc: 20, tocN: 1, rangeN: 181, fullText: 657, split: 752, lines: 118905, chars: 18413888, rssMb: 600}
+[7789] after#2 {range: 4, toc: 30, tocN: 1, rangeN: 181, fullText: 671, split: 778, lines: 118905, chars: 18413888, rssMb: 602}
