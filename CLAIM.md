@@ -656,3 +656,6 @@ test/text_book/view/combined_view/heading_section_scroll_keeps_selection_test.da
 test/text_book/view/heading_section_source_entry_test.dart | kept | T3 18.12 full read (3×2 readers, #7280): heading menu source of the section, source from query outside load window, plain paragraph keeps its own source. (freed file, read-only)
 test/text_book/view/page_shape/page_shape_sidebar_tabs_test.dart | kept | T3 18.12 full read (7): handle opens 3 tabs, links tab content, external notes request, #7254 user-book draft opens notes, out-of-range index clamps, Ctrl+Shift+C toggle, temporary commentator visibility does not change saved selection. (freed file, read-only)
 (The 4 "NOT YET AUDITED" freed files above are now audited. Still NOT STARTED (freed): commentators_context_menu_test, section_source_links_test, combined_view_context_menu_test, commentator_menu_below_scroll_test, simple_text_viewer_context_menu_test.)
+
+## T1 18.12 19:05Z — read-only audit of the freed ta1 files (still on the old skip list; test/audit-ta1 is READY+QA, nothing changed there)
+T1 CLAIM: combined_view_context_menu_test, simple_text_viewer_context_menu_test, commentator_menu_below_scroll_test, section_source_links_test, commentators_context_menu_test (T3: skip).
