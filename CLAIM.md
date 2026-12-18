@@ -300,3 +300,4 @@ CORRECTION T3: the clock times in the T3 17.12 lines above after 07:20Z are appr
 
 ## T3 18.12 01:55Z — new file on upstream/dev e6d8b90c9
 test/settings/tabs/about_tour_neutral_icons_test.dart | kept | T3 18.12 full read (2, #7730 in file comment): About tab — no sparkle, exactly one OtzariaIcons.book_24_regular (about_settings_tab.dart:625); TourTooltipCard — no sparkle, one lightbulb (tour_tooltip_card.dart:85). Other AboutSettingsTab/TourTooltipCard tests (offline_donation_dialog, tour_cards_direction, tour_overlay_short_window, tour_welcome_card_narrow) assert no icons. No dup.
+CLAIM T1 18.12 12:48Z: test/navigation/custom_title_bar_test.dart — skip-list PR closed, no open PR head edits it; auditing now.
