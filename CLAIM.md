@@ -1,8 +1,13 @@
 claim: lib-lib7611
-started: 2026-12-18T07:21:52Z
-instructions: LIB_BUILD.md + notes/lib7611.md (cloud-notes); recipe prbody/lib7315r
-wip: (fork dudua99/SeforimLibrary branch fix/boaz-sequential-labels-7611 when pushed); partial results -> prbody/lib7611 (VERDICT first line IN PROGRESS)
+started: 2026-12-18T07:22Z
+instructions: cloud-notes LIB_BUILD.md + notes/lib7611.md; recipe prbody/lib7315r (dl.sh/run.sh/pipeline.sh/local_workarounds.diff)
+result: prbody/lib7611 (dudua99/otzaria); code: dudua99/SeforimLibrary fix/boaz-sequential-labels-7611 (from upstream otzaria 7d8ebd84)
+build inputs: identical to prbody/lib7315r dl.sh (sefaria 2026-12-11_03-13-48688316753-1, otzaria library-links-48692331114-1-640ae774b3d8, fordb d6a67aca, acronymizer 20261208, seed v43 buildstate)
+v1 = upstream Otzaria/SeforimLibrary otzaria @ 7d8ebd84 (+ local_workarounds.diff minus the 'new file' line, Stable stub, ~/.gradle/init.d/no-google.gradle removing google.com repos, LANG=C.UTF-8); run.sh adds -PgeneratorHeap=8g -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process
 done so far:
-- read instructions
+- findings: Sefaria Yachin text has NO printed Boaz markers (419 '(X)' in Yachin, only 5 of 1474 linked Boaz notes coincide; no itags, no charLevelData on the 1588 Boaz<->Yachin links). So the Yachin anchor goes at the END of the linked Yachin line (consistent rule).
+- app (Otzaria dev link_anchor_markers.dart): side-0 anchor in the Yachin (source) line, label stored or heRef tail of the Boaz note.
+- phase: v1 full RUNNING since 07:33Z, log /home/user/work/v1.log, cmd: nohup setsid bash /home/user/work/pipe_v1.sh > /home/user/work/pipe_v1.log 2>&1 &
 next:
-- set up SeforimLibrary checkout, read TiferetYisraelAltTocPostProcess + link_anchor mechanism, write tests + fix
+- code: TiferetYisraelAltTocPostProcess: Boaz leaf = sequential number (heRef tail), structure title renamed; Yachin side-0 link_anchor at end of linked Yachin line, label = Boaz number. Tests first (fail before), then fix; push to fork.
+- then v2 full seeded with v1 FINAL buildstate, cmp, compress both, producePatchAndVerify, counts.
