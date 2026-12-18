@@ -638,3 +638,4 @@ test/text_book/view/text_book_search_screen_test.dart | T3 18.12 finished from :
 T3 17:16Z: prbody/ta1-g-fix updated (rows 22–23). Left: toc_navigator_screen_test (T3 next), selected_line_links_view_test (PARTIAL, free).
 test/text_book/view/toc_navigator_screen_test.dart | T3 18.12 finished the unread regions (T1 had :1-530, :966-1125, :1258, :1743) — 1 commit on test/audit-ta1: 660c5f146 strengthen 'דפדוף בחיצים בין תוצאות איתור כותרת…' (exact rows ספר→alef→ספר; mutation start 0 instead of -1 in _moveHighlight). 39/39, coverage 2512=2512 vs previous branch version. Rest kept.
 T3 17:21Z: prbody/ta1-g-fix updated (row 24). Only selected_line_links_view_test (PARTIAL) left in ta1.
+T3 17:21Z: CLAIM — T3 takes selected_line_links_view_test (T1: skip).
