@@ -265,3 +265,15 @@ New files on upstream/dev 5af2c4187 with no ledger line: 2 in text_book (ta1, ba
 Now every *_test.dart on upstream/dev 5af2c4187 is in a ledger or touched by a currently open PR (69 open; heads fetched, diffs read). Nothing left to audit in ta6/ta7/ta10 or elsewhere.
 Env notes: Flutter 3.50.1 at /opt/flutter, apt libgtk-3-dev for native assets. Run as root: verified_artifact_test 'a 0700 directory that cannot be written…' fails (skip checks $USER only) and openpgp_matrix 'live gpg…' fails — both same on base.
 Next run: QA ta10-21 and ta1-9 (made by T2 → T1/T3 preferred).
+
+## RUN T2 18.12 15:47Z — port to group branch (owner 18.12: one PR per group)
+ta10-4 ported → ta10-g (5812075b7 8169c64e4)
+ta10-6 ported → ta10-g (7d8767da8 dc7b9f4cf)
+ta10-7 ported → ta10-g (8ecaf4e18)
+ta10-8 ported → ta10-g (724209aea)
+ta10-10 ported → ta10-g (51b0171a0 ebcc14905 15e2c5804)
+ta10-11 ported → ta10-g (fcea5a5af fe30735ad eefaec7a9)
+ta10-12 ported → ta10-g (8d100ea2f)
+ta10-14 ported → ta10-g (a191f9b73)
+Group branch test/audit-ta10 @ a191f9b73 on upstream/dev 1f3cddd86: all 14 cherry-picks clean (no file changed on dev since). Verification on the whole branch: services+update+user_content_import+shamor_zachor base 1207/54/2 → branch 1194/54/2 (-13 = removals; 2 env failures same both sides), coverage 0 lost +20, analyze/format clean, no open PR (55) touches the 12 files.
+prbody/ta10-g-fix: IN PROGRESS — only unaudited file test/tabs/models/reading_snapshot_test.dart is blocked by open #3442 (checked 16:20Z). Coordinator: write CLOSE ta10 to make it READY.
