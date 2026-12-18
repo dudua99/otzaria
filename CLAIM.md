@@ -11,3 +11,4 @@ wip: wip/qa-7781b d56c82c7b (QA fix: deathYearsByTitle via id table + test)
 done so far: fail-on-base proven (MT case fails on dev 1ac6201a7, 2 pass); branch tests pass; analyze/format clean
 running: /tmp/run.sh otzaria then base = flutter test -j 1 over 186 related files (importers of touched files + test/text_book/bloc + test/pdf_book)
 next: compare counts, ui_lint, merge-tree vs open PRs, push branch, write prbody/7781b-qa
+heartbeat: 2026-12-18T12:02:30Z (loop)
