@@ -1,0 +1,38 @@
+name: Launch official Windows x64 build 0.9.98.3+9901
+on:
+  push:
+    branches: [build/windows-0.9.98.3-9901]
+    paths: ['.github/workflows/launch-windows-9901.yml']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: dudua99/otzaria
+      SOURCE_SHA: 1ac6201a72814dddf3e185c1d57625a6595b57ff
+      TAG: '0.9.98.3+9901'
+    steps:
+      - name: Create and verify the requested source tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh api "repos/$REPO/git/ref/tags/$TAG" > existing.json 2>/dev/null; then
+            test "$(jq -r '.object.sha' existing.json)" = "$SOURCE_SHA"
+            test "$(jq -r '.object.type' existing.json)" = commit
+          else
+            gh api --method POST "repos/$REPO/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$SOURCE_SHA"
+          fi
+          gh api "repos/$REPO/git/ref/tags/$TAG" | jq -e --arg sha "$SOURCE_SHA" '.object.type == "commit" and .object.sha == $sha'
+      - name: Dispatch unchanged official workflow on the source tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh api "repos/$REPO/actions/workflows/196850533/runs?event=workflow_dispatch&head_sha=$SOURCE_SHA&per_page=100" | jq -e --arg tag "$TAG" 'any(.workflow_runs[]; .head_branch == $tag)' > /dev/null; then
+            echo "A run on this tag already exists; not dispatching twice."
+            exit 0
+          fi
+          gh workflow run build-and-announce.yml --repo "$REPO" --ref "$TAG" -f build_windows=true -f build_windows_full=true -f build_windows_arm64=false -f build_linux=false -f build_android=false -f build_macos=false -f create_release=false -f announce_release=false -f signing_validation=false -f draft_only=false
+          echo "Official Windows x64 regular and Full workflow dispatched on $TAG ($SOURCE_SHA)"
