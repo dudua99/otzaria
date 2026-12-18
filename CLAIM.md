@@ -449,3 +449,23 @@ test/text_book/utils/user_regex_in_book_search_test.dart | kept | T2 18.12 full 
 batch ta1-10: branch test/audit-text-book-utils-ta1-10 38c466796 (base 1ac6201a7), prbody/ta1-10-fix READY. text_book/utils 784→782/0/0, coverage 0 lost. All 24 utils/ kept(skim) lines now fully read.
 
 ## RUN T2 18.12 07:33Z — combined_view/ (19) read in full → batch ta1-11 in progress. T2 now CLAIMS view/page_shape/ (the 23 files still kept(scan); T3 16.12 claim unfinished, 2 days old). Others: skip page_shape/; view/ root (101) is free.
+test/text_book/view/combined_view/alt_toc_marker_initial_position_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/combined_book_screen_test.dart | batch ta1-11 | T2 18.12 full read (56): REMOVE-DUP x4 (:1223 = #674 :1236; group 'תרחישים חוצי-טאב' :1492/:1503/:1513 = commentators_context_menu_test:790 + :1148; 6 muts), FIX-WEAK :2014 name 'all prefs' but nikud-only input (3 muts). Dead code noted: applyDisplayTextPreferences (@visibleForTesting wrapper, 0 callers).
+test/text_book/view/combined_view/combined_view_note_entry_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/combined_view_text_margins_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/commentary_card_nested_scroll_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/commentary_opening_state_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/continuous_commentary_split_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/continuous_line_navigation_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/continuous_measured_line_position_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/continuous_reflow_keeps_place_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/end_of_book_commentary_scroll_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/pdf_to_text_daf_position_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/prev_segment_keeps_selection_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/preview_mode_scrollbar_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/section_heading_paragraph_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/section_marker_admission_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/selection_item_rebuild_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/selection_line_cache_test.dart | kept | T2 18.12 full read
+test/text_book/view/combined_view/unloaded_line_far_jump_test.dart | kept | T2 18.12 full read
+batch ta1-11: branch test/audit-text-book-combined-view-ta1-11 1af56ccd6 (base 1ac6201a7), prbody/ta1-11-fix READY. combined_view + 2 parallel files 422→418/0/0, coverage 0 lost. All 19 combined_view/ kept(scan) lines now fully read.
