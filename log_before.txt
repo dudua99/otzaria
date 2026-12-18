@@ -1,0 +1,45 @@
+phase=before lib=/root/.local/share/otzaria/books
+autoHideToolbar setting=true
+before/text_window window=1280x800 at 0,0 wmFullScreen=false cubit=false view=1280x800 dpr=1.0 padding=Instance of 'FakeViewPadding' viewPadding=Instance of 'FakeViewPadding'
+before/text_window navRail(ספרייה)=1 CustomTitleBar=1
+before/text_window AppTopBar rects=[L0.0 T40.0 R1205.0 B96.0]
+before/text_window AppTopBarLayout rects=[L0.0 T40.0 R1205.0 B800.0]
+before/text_window NavSidePanel rects=[L0.0 T96.0 R1205.0 B800.0]
+before/text_window NavPanelTabHeader rects=[L905.0 T96.0 R1205.0 B140.0]
+before/text_window tab "ניווט" rects=[L1143.5 T117.5 R1166.5 B133.5]
+before/text_window tab "חיפוש" rects=[L940.6 T117.5 R969.4 B133.5]
+before/text_window hit at 1055,96.5 -> [RenderPointerListener, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations, RenderMergeSemantics, _TabLabelBarRenderer]
+before/text_window hit at 1055,100.0 -> [RenderPointerListener, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations, RenderMergeSemantics, _TabLabelBarRenderer]
+before/text_window hit at 1055,106.0 -> [TextSpan, RenderParagraph, RenderPositionedBox, RenderConstrainedBox, RenderExcludeSemantics, RenderSemanticsAnnotations]
+before/text_fullscreen window=1920x1080 at 0,0 wmFullScreen=true cubit=true view=1920x1080 dpr=1.0 padding=Instance of 'FakeViewPadding' viewPadding=Instance of 'FakeViewPadding'
+before/text_fullscreen navRail(ספרייה)=0 CustomTitleBar=0
+before/text_fullscreen AppTopBar rects=[L0.0 T-56.0 R1920.0 B0.0]
+before/text_fullscreen AppTopBarLayout rects=[L0.0 T0.0 R1920.0 B1080.0]
+before/text_fullscreen NavSidePanel rects=[L0.0 T0.0 R1920.0 B1080.0]
+before/text_fullscreen NavPanelTabHeader rects=[L1620.0 T0.0 R1920.0 B44.0]
+before/text_fullscreen tab "ניווט" rects=[L1858.5 T21.5 R1881.5 B37.5]
+before/text_fullscreen tab "חיפוש" rects=[L1655.6 T21.5 R1684.4 B37.5]
+before/text_fullscreen hit at 1770,0.5 -> [RenderPointerListener, RenderMouseRegion, RenderPointerListener, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations]
+before/text_fullscreen hit at 1770,4.0 -> [RenderPointerListener, RenderMouseRegion, RenderPointerListener, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations]
+before/text_fullscreen hit at 1770,10.0 -> [TextSpan, RenderParagraph, RenderPositionedBox, RenderConstrainedBox, RenderExcludeSemantics, RenderSemanticsAnnotations]
+before/pdf_fullscreen window=1920x1080 at 0,0 wmFullScreen=true cubit=true view=1920x1080 dpr=1.0 padding=Instance of 'FakeViewPadding' viewPadding=Instance of 'FakeViewPadding'
+before/pdf_fullscreen navRail(ספרייה)=0 CustomTitleBar=0
+before/pdf_fullscreen AppTopBar rects=[L0.0 T-56.0 R1920.0 B0.0]
+before/pdf_fullscreen AppTopBarLayout rects=[L0.0 T0.0 R1920.0 B1080.0]
+before/pdf_fullscreen NavSidePanel rects=[L0.0 T0.0 R1920.0 B1080.0]
+before/pdf_fullscreen NavPanelTabHeader rects=[L1620.0 T0.0 R1920.0 B44.0]
+before/pdf_fullscreen tab "ניווט" rects=[L1858.5 T21.5 R1881.5 B37.5]
+before/pdf_fullscreen tab "חיפוש" rects=[L1755.6 T21.5 R1784.4 B37.5]
+before/pdf_fullscreen tab "דפים" rects=[L1658.5 T21.5 R1681.5 B37.5]
+before/pdf_fullscreen hit at 1770,0.5 -> [RenderPointerListener, RenderMouseRegion, RenderPointerListener, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations]
+before/pdf_fullscreen hit at 1770,4.0 -> [RenderPointerListener, RenderMouseRegion, RenderPointerListener, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations]
+before/pdf_fullscreen hit at 1770,10.0 -> [TextSpan, RenderParagraph, RenderPositionedBox, RenderConstrainedBox, RenderExcludeSemantics, RenderSemanticsAnnotations]
+before/pdf_window window=1280x800 at 0,0 wmFullScreen=false cubit=false view=1280x800 dpr=1.0 padding=Instance of 'FakeViewPadding' viewPadding=Instance of 'FakeViewPadding'
+before/pdf_window navRail(ספרייה)=1 CustomTitleBar=1
+before/pdf_window AppTopBar rects=[LNaN TNaN RNaN BNaN, L0.0 T40.0 R1205.0 B96.0]
+before/pdf_window AppTopBarLayout rects=[LNaN TNaN RNaN BNaN, L0.0 T40.0 R1205.0 B800.0]
+before/pdf_window NavSidePanel rects=[LNaN TNaN RNaN BNaN, L0.0 T96.0 R1205.0 B800.0]
+before/pdf_window NavPanelTabHeader rects=[LNaN TNaN RNaN BNaN, L905.0 T96.0 R1205.0 B140.0]
+before/pdf_window tab "ניווט" rects=[LNaN TNaN RNaN BNaN, L1143.5 T117.5 R1166.5 B133.5]
+before/pdf_window tab "חיפוש" rects=[LNaN TNaN RNaN BNaN, L1040.6 T117.5 R1069.4 B133.5]
+before/pdf_window tab "דפים" rects=[L943.5 T117.5 R966.5 B133.5]
