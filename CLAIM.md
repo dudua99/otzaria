@@ -15,3 +15,4 @@ done so far: env ready (/home/user/work: Xvfb :99, WPE, lib v41 + index v41). de
 running: old tag build+measure (Flutter 3.47.7) -> /home/user/work/out/old1.log
 next: compare old1 vs dev (rerun dev reps 3 after old), check idle-frame source; bisect only if regression is clear
 heartbeat: 2026-12-18T10:58:31Z (loop)
+heartbeat: 2026-12-18T11:13:36Z (loop)
