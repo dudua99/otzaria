@@ -403,3 +403,8 @@ NOTE T2 18.12: ta7 has no partial-only ledger lines left (source-scan protected 
 T1 18.12 12:23Z: CLAIM — T1 audits test/book_common/utils/link_anchor_markers_test.dart + test/printing/commentary_print_markers_test.dart (their only skip-list PR #6918 is closed; upstream/dev 1df72681d).
 test/book_common/utils/link_anchor_markers_test.dart | skipped(open PR #7669) | T1 18.12 full read (55) before finding #7669 (skip list says only #6918, closed; #7669 open, edits this file +25/-12). Candidates for after #7669: :370 'activeIndex מסמן…' = same 2 expects as text_book/view/widgets/link_anchor_active_test:38; :713 'ציטוט לינקר בשורה רגילה נשאר' (contains only) ⊂ :546 exact; :573 ⊂ :680 exact + :310 loop; :640 wrapVisibleRange ⊂ fuzz :829. Rest kept.
 test/printing/commentary_print_markers_test.dart | skipped(open PR #7669) | T1 18.12 full read (6): all distinct paths of withPrintCommentaryMarkers (only test file of it) — nothing to change anyway.
+
+## RUN T3 18.12 16:45Z (helping T2's list)
+test/tzurat_hadaf/fixed_page_reader_cache_test.dart | kept | T3 18.12 full read (9 tests, dev 1837086c9): debugPageReads/trimMemory/closeAllReaders/profiledPage are tested only here; the coverageJson='[7]' cases in fixed_page_presentation_test:207 and talmud_daf_availability_test:277 test other paths (print pages / availability), holdForLibraryWrite in integrated_page_database_test:43/73 tests the read hold, not reader reuse. All kept.
+test/book_common/utils/commentator_name_matching_test.dart | skipped(open PR #3442/#6554/#7273)
+test/printing/printing_screen_export_profile_test.dart | skipped(open PR #6368/#6385/#6918)
