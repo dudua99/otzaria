@@ -582,3 +582,11 @@ test/text_book/view/splited_view_toggle_commentators_pane_test.dart | kept | T2 
 batch ta1-14: branch test/audit-text-book-view-ta1-14 241e88eb0 (base 1ac6201a7), prbody/ta1-14-fix READY. 105 view/ root files 1464→1463/0/0 (2 runs); coverage of touched code identical; calendar-alerts coverage varies run-to-run (toc_navigator_expansion_menu_test alone: 62 vs 98 lines).
 
 ## RUN T2 18.12 08:41Z — T2 CLAIMS 6 more view/ root files: splited_view_commentary_restore_test.dart text_book_search_content_cache_test.dart text_book_font_size_settings_sync_test.dart pen_selection_readers_test.dart reader_search_footnote_selection_test.dart toc_navigator_internals_test.dart . Others: skip them; remaining 22 view/ root files are free.
+
+## RUN T2 18.12 end — the 6 claimed view/ root files read in full, all kept (candidates below NOT proven, not changed). T2 stops here; remaining 22 view/ root files are free.
+test/text_book/view/splited_view_commentary_restore_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_search_content_cache_test.dart | kept | T2 18.12 full read (candidate: 'חיפוש ב-worker אחרי חזרה מהרקע טוען תוכן עדכני' does not change the content, so cannot prove freshness; 'חיפוש ליטרלי אחרי חזרה מהרקע רואה שינוי בתוכן הספר' does — name/input mismatch, fixing it makes it a dup; needs a maintainer decision)
+test/text_book/view/text_book_font_size_settings_sync_test.dart | kept | T2 18.12 full read
+test/text_book/view/pen_selection_readers_test.dart | kept | T2 18.12 full read
+test/text_book/view/reader_search_footnote_selection_test.dart | kept | T2 18.12 full read
+test/text_book/view/toc_navigator_internals_test.dart | kept | T2 18.12 full read (candidates: 'ילד שני של רמה 1 לא מורחב מעצמו' — name says not expanded but input's 'second' is level 1 and is expected expanded (name/input mismatch, output same shape as 'הסדר תואם DFS מקדים'); 'isExpanded=true → הילדים מופיעים מיד אחרי האב' and 'isExpanded בפלט משקף את המצב בפועל' use the same tree with overlapping asserts)
