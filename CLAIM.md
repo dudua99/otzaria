@@ -613,3 +613,10 @@ PARTIAL (T1 18.12; every expect read, setups/fixtures not fully read — next ru
 NOT STARTED: text_book_search_engine_route_test.dart, text_book_screen_actions_test.dart (only names/flagged lines seen).
 Open-PR check (55 open upstream PR heads fetched): none touches any file of test/audit-ta1/ta2/ta4/ta5.
 Group: test/audit-ta1 9e5a21bc3; prbody/ta1-g-fix IN PROGRESS. view/ root+page_shape+widgets 1999 → 1984/0/0; coverage 0 lost.
+T1 18.12 16:40Z — finished full read (all bodies) of these PARTIAL files, all remaining tests kept:
+test/text_book/view/commentary_item_title_visibility_test.dart | kept | batch ta1-16
+test/text_book/view/text_correction_editor_test.dart | kept | batch ta1-16
+test/text_book/view/commentary_search_focus_test.dart | kept | batch ta1-16
+test/text_book/view/tabbed_commentary_panel_test.dart | kept | batch ta1-16
+test/text_book/view/commentary_anchor_scroll_test.dart | kept | batch ta1-16
+STILL PARTIAL for next run (expects read, not every body): toc_navigator_screen_test (bodies read to :530 + :966-1125 + :1258 + :1743; candidate NOT proven: ':210 ספר עם TOC > סף' is stale — no threshold any more, overlaps ':336' — mutation minCacheExtent:1e9 did not bite, kept), selected_line_links_view_test (bodies :738-780, :1118-1272, :1839-1886 read), note_error_report_test, section_source_link_test, text_book_title_overflow_test, text_book_search_screen_test. NOT STARTED: text_book_search_engine_route_test, text_book_screen_actions_test.
