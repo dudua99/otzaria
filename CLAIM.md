@@ -643,3 +643,4 @@ test/text_book/view/selected_line_links_view_test.dart | T3 18.12 full read (119
 test/text_book/utils/literal_pattern_test_helper.dart | helper (no test cases) — not audited as tests
 test/text_book/view/page_shape/page_shape_commentary_no_links_harness.dart | helper (no test cases) — not audited as tests
 T3 17:28Z: all ta1 files are in the ledger. Whole-group verification running.
+T3 17:55Z: group verification test/audit-ta1 @ 8d3c19e2b — view/+page_shape+widgets (156 files) dev 1999/0/0 → branch 1978/0/0; coverage 47390→47432 (1 line flip in plugin_system_database background open, timing); analyze/format clean; merge-tree vs dev 12f37c22c clean. prbody/ta1-g-fix → READY. Needs QA (qa-ta1-g) by a worker other than T3.
