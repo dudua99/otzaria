@@ -1,0 +1,5 @@
+Produced patch.db at /home/user/work/patch.db — upserts=3051, deletes=13 (from v1 to v2)
+  upserts by table: {link_anchor=1483, alt_toc_structure=58, alt_toc_entry=1462, line_alt_toc=48}
+  deletes by table: {tocText=11, alt_toc_entry=2}
+Patch size within budget: patch.db 704512 B is 0.0% of the new seforim.db (9906421760 B); limit is 30.0%
+✅ Patch apply verified: target hash matches new (84e149fc3959ebf939af9358131898bbadd2488f91880fccbb5bf458d4d43098)
