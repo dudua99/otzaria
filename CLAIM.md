@@ -5,3 +5,5 @@ wip: wip/qa-7771 (none yet)
 done so far:
 - claimed
 next: setup flutter, read fix, reproduce on dev
+- 2026-12-18T11:24:49Z fail-on-base proven (compile: API missing), 4/4 pass on branch 96a9be5ee; gtk dev libs installed (apt libgtk-3-dev) for native assets
+next: perf probe huge selection, analyze/format/ui_lint, related suites branch vs base, merge-tree
