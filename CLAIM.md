@@ -3,3 +3,9 @@ item: 7494 bug (fullscreen side pane cut at top / under nav rail) per FIX.md + Q
 wip: wip/fix-7494 (none yet)
 instructions: FIX.md + QUEUE line 7494 (+ notes/7494*.md if any)
 next: setup flutter, read issue input, reproduce
+2026-12-18T13:24:55Z progress:
+done so far:
+- issue reread via search API (comments API + issue page blocked); reporter answer known only from QUEUE line.
+- previous round prbody/7494s16-fix: NOT READY NEEDS REPORT.
+- code read: AppTopBarLayout overlay (body at y=0, 8px reveal strip), PdfBookScreen NavSidePanel inside body; window_manager 181407ed SetFullScreen + WM_NCCALCSIZE (fullscreen: frameless->adjustNCCALCSIZE, maximized-before -> client=window=monitor).
+next: Linux real-app build per notes/linuxshots/SHOTS.md, capture fullscreen PDF + text book with side pane open (dev), log geometry of pane header vs window top.
