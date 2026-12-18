@@ -12,3 +12,4 @@ running: /tmp/run.sh otzaria|base = flutter test -j 1 over 200 test files import
 next: compare counts, merge-tree vs open PRs, write prbody/7771-qa
 heartbeat: 2026-12-18T11:39:43Z suites still running (branch ~965 tests in); merge-tree vs 77 open PRs: no new conflicts; issue #7771 open, 0 comments, no PR
 heartbeat: 2026-12-18T11:54:52Z suites running (base ~2289)
+done: prbody/7771-qa 7f7fc8805d2468900c4cb050ae8f4663026ef3f8 (READY; branch fix/drag-preview-follows-cursor-7771 @ 5b2eec0c1)
