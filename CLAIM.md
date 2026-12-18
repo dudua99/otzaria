@@ -292,3 +292,10 @@ Audit: ta11/ta12/ta13 have no unaudited file; ta14 skipped (T2 pushed its ledger
 ## RUN T3 18.12 10:20Z upstream/dev 1ac6201a7 (unchanged since previous run)
 QA: nothing pending (only ta13-22 -fix lacks -qa and it is NOT READY = coordinator decision; NOT READY -qa ta13-2, ta6-4, ta6-5 have no fix request).
 Audit: all 2934 *_test.dart under test/ are in a ledger or on the open-PR skip list. Nothing left to audit.
+
+## T3 18.12 13:21Z — port to group branch test/audit-ta13 (one PR per group)
+CLAIM T3 18.12: porting ta13-1, ta13-3, ta13-4, ta13-12 onto test/audit-ta13 (from upstream/dev a30fecf4d).
+ta13-1 ported → ta13-g (8aa1bff15→eed2bf072). 40687c54b (find_ref_repository_test, 3 strengthenings) DROPPED: cherry-pick conflicts — dev already carries the same strengthening (outline :4327 hasLength(3); bookId :4397 query 'בראשית פרק' + isNotEmpty; FS PDF hasLength(1)). Nothing left to port for that file.
+ta13-3 ported → ta13-g (52c79356a→8d00e10fa)
+ta13-4 ported → ta13-g (2452b20df→8103244b3)
+ta13-12 ported → ta13-g (e7fd7278a→e1a4a8484; subject says "הסרת כפילות" as its QA corrected)
