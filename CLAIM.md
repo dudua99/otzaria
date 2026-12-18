@@ -293,3 +293,6 @@ test/tools/calendar/widgets/calendar_events_selector_centered_test.dart | batch 
 
 ## T3 18.12 01:55Z — new file on upstream/dev e6d8b90c9 (T1's area; ledger idle since 17.12 22:41Z)
 test/tools/calendar/widgets/calendar_zman_time_centered_test.dart | kept | T3 18.12 full read (4: width loop 300/420/640 + Hebrew night label; #7657 in file comment). Exact glyph-center closeTo(0.5) and exact plain text. Mutations in calendar_times_panel.dart _timeText: `if (marker != null)` → never → the 3 width tests fail; drop `^` from the marker RegExp → only the night-label test fails. Siblings (calendar_composite_entries_test, calendar_screen_responsive_test) assert other layout facts, no centering of the seconds marker. 4/4 on dev.
+
+## T2 18.12 13:06Z — new file on upstream/dev a30fecf4d (T1 area; ledger idle since 01:52Z). Claimed by T2; others skip it.
+test/tools/calendar/services/calendar_google_outbox_test.dart | in progress T2
