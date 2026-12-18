@@ -629,3 +629,4 @@ T3 17:04Z: prbody/ta1-g-fix updated (rows 19–20, still IN PROGRESS). Left for 
 T3 17:04Z: CLAIM — T3 now also audits test/text_book/view/text_book_screen_actions_test.dart (T1: skip it).
 test/text_book/view/text_book_screen_actions_test.dart | T3 18.12 full read (63 tests / 76 cases) — 1 commit on test/audit-ta1: 3b20d1a76 merge ':2144 במצב רגיל אין שורת ניווט בתפריט ה-overflow' into ':2194 במצב רגיל כפתורי הניווט גלויים…' (same setup; overflow assertions appended). 76→75, coverage 17227=17227. Considered and kept: ':1952 התפריט נשאר פתוח' (#3708 test covers it only implicitly), Ctrl+B ':3224' vs ':3230' (#2231 group, different line), ':1594' vs ':1386' (combined view input differs). Rest kept.
 T3 17:08Z: prbody/ta1-g-fix updated (row 21, still IN PROGRESS — the PARTIAL list is T1's).
+T3 17:09Z: CLAIM — T3 also takes PARTIAL files note_error_report_test, section_source_link_test, text_book_title_overflow_test (T1: skip).
