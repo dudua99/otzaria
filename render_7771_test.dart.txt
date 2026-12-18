@@ -1,0 +1,76 @@
+// local only, not committed: renders old (dev) and new drag previews with real fonts
+import 'dart:io';
+import 'dart:ui' as ui;
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/text_book/view/selection/selected_text_drag.dart';
+import 'package:otzaria/theme/app_surfaces.dart';
+import 'package:otzaria/theme/app_theme_data.dart';
+
+Future<void> load(String family, String path) async {
+  final l = FontLoader(family)..addFont(Future.value(ByteData.sublistView(File(path).readAsBytesSync())));
+  await l.load();
+}
+
+const text = 'בראשית ברא אלהים את השמים ואת הארץ. והארץ היתה תהו ובהו וחשך על פני תהום ורוח אלהים מרחפת על פני המים. ויאמר אלהים יהי אור ויהי אור. וירא אלהים את האור כי טוב ויבדל אלהים בין האור ובין החשך. ויקרא אלהים לאור יום ולחשך קרא לילה ויהי ערב ויהי בקר יום אחד.';
+
+Future<ui.Image> oldPreview(ColorScheme colors, double dpr) async {
+  // dev 1ac6201a7 _preview(): fixed 240x44, one line, toImage(240, 44) at 1x
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  final rect = Rect.fromLTWH(0, 0, 240, 44);
+  canvas.drawRRect(RRect.fromRectAndRadius(rect.deflate(1), const Radius.circular(8)), Paint()..color = colors.surface);
+  final painter = TextPainter(
+    text: TextSpan(text: text.replaceAll('\n', ' '), style: TextStyle(fontFamily: 'Rubik', fontSize: 14, color: colors.onSurface)),
+    maxLines: 1, ellipsis: '…', textDirection: TextDirection.rtl)..layout(maxWidth: 216);
+  painter.paint(canvas, const Offset(12, 10));
+  return recorder.endRecording().toImage(240, 44);
+}
+
+/// What the OS shows: the image drawn at its pixel size (Windows SHDRAGIMAGE),
+/// over a page background, with the cursor anchor marked by a small cross.
+Future<void> save(String name, ui.Image img, Offset anchorPx, Color page) async {
+  const pad = 40.0;
+  final rec = ui.PictureRecorder();
+  final c = Canvas(rec);
+  final w = img.width + 2 * pad, h = img.height + 2 * pad;
+  c.drawRect(Rect.fromLTWH(0, 0, w, h), Paint()..color = page);
+  c.drawImage(img, const Offset(pad, pad), Paint());
+  final a = anchorPx + const Offset(pad, pad);
+  final p = Paint()..color = const Color(0xFFE53935)..strokeWidth = 2;
+  c.drawLine(a - const Offset(8, 0), a + const Offset(8, 0), p);
+  c.drawLine(a - const Offset(0, 8), a + const Offset(0, 8), p);
+  final out = await rec.endRecording().toImage(w.ceil(), h.ceil());
+  final bytes = await out.toByteData(format: ui.ImageByteFormat.png);
+  File('/tmp/shots7771/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+}
+
+void main() {
+  testWidgets('render', (t) async {
+    await t.runAsync(() async {
+      Directory('/tmp/shots7771').createSync(recursive: true);
+      await load('Rubik', 'fonts/Rubik-VariableFont_wght.ttf');
+      await load('FrankRuhlCLM', 'fonts/FrankRuehlCLM-Medium.ttf');
+      for (final dark in [false, true]) {
+        final cs = ColorScheme.fromSeed(seedColor: const Color(0xFF795548), brightness: dark ? Brightness.dark : Brightness.light);
+        final page = dark ? const Color(0xFF1E1E1E) : const Color(0xFFF5F0E6);
+        final tag = dark ? 'dark' : 'light';
+        for (final dpr in [1.0, 2.0]) {
+          final o = await oldPreview(cs, dpr);
+          await save('old_${tag}_${dpr.toInt()}x', o, const Offset(12, 20), page);
+          final n = await buildSelectedTextDragPreview(
+            text: text,
+            style: TextStyle(fontFamily: 'FrankRuhlCLM', fontSize: 22, color: cs.onSurface),
+            selectionColor: AppThemeData.textSelection(cs),
+            backgroundColor: AppSurfaces.dragPreviewBackground(cs),
+            devicePixelRatio: dpr,
+          );
+          await save('new_${tag}_${dpr.toInt()}x', n.image, n.anchor * dpr, page);
+          // ignore: avoid_print
+          print('new $tag ${dpr}x logical=${n.size} px=${n.image.width}x${n.image.height} anchor=${n.anchor}');
+        }
+      }
+    });
+  });
+}
