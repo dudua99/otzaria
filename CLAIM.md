@@ -580,3 +580,5 @@ test/text_book/view/commentary_list_base_empty_state_test.dart | kept | T2 18.12
 test/text_book/view/text_book_screen_user_book_reload_test.dart | kept | T2 18.12 full read (:136 name says 'same position', not asserted; strengthening tried — tab index resets to 0 in widget env; clone() covered in test/tabs/models)
 test/text_book/view/splited_view_toggle_commentators_pane_test.dart | kept | T2 18.12 full read
 batch ta1-14: branch test/audit-text-book-view-ta1-14 241e88eb0 (base 1ac6201a7), prbody/ta1-14-fix READY. 105 view/ root files 1464→1463/0/0 (2 runs); coverage of touched code identical; calendar-alerts coverage varies run-to-run (toc_navigator_expansion_menu_test alone: 62 vs 98 lines).
+
+## RUN T2 18.12 08:41Z — T2 CLAIMS 6 more view/ root files: splited_view_commentary_restore_test.dart text_book_search_content_cache_test.dart text_book_font_size_settings_sync_test.dart pen_selection_readers_test.dart reader_search_footnote_selection_test.dart toc_navigator_internals_test.dart . Others: skip them; remaining 22 view/ root files are free.
