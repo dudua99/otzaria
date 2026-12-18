@@ -15,3 +15,4 @@ next: related tests branch vs base, ui_lint, merge-tree vs open PRs, shots, prbo
 - branch fix/filter-tree-keep-at-scopes-7441 @ b190be0bd (3 commits: test, fix, narrowing to avoid conflict with #7599); test fails on dev line 239, passes on branch; ui_lint exit 0; merge-tree clean vs dev, #7599, #7085
 running: /tmp/w/suite.sh <repo> <log> = flutter test -j 1 test/search test/semantic_search test/design_system/responsive/search_tools_responsive_test.dart on branch then base (../base worktree with the new test copied)
 next: counts, shots (notes/linuxshots/SHOTS.md) -> qa-shots/7441, prbody/7441-fix
+heartbeat: 2026-12-18T14:20:38Z (loop)
