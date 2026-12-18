@@ -7,3 +7,4 @@ wip: none (QA; no commits yet)
 done so far:
 - read diff 3700c6b57 vs db6b83975; logic ok
 next: test file on branch + on old head c44385898 (worktree ../old7663), related suites test/text_book test/text_display -j1 branch vs ../base, analyze/format/ui_lint, merge-tree (#6368 #7528)
+heartbeat: 2026-12-18T09:14:08Z (loop)
