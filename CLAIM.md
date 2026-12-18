@@ -266,3 +266,8 @@ upstream/dev 48208cfd8: no test file outside ledgers + skip list. NEW: 12 skip-l
 - Both VERDICTs carry a note: the file is on notes/testaudit-openprs.txt but its PR is closed and no open PR touches it — coordinator may prefer to refresh the list first.
 - Still skipped: link_anchor_markers_test + commentary_print_markers_test (open #7669) and every file whose listed PR is still open (3442 6368 6385 6554 6840 6890 6969 7085).
 Next run: QA ta7-21 and ta10-20 (made by T2 → QA by T1/T3 preferred).
+
+## RUN T2 18.12 03:47Z–04:10Z (summary)
+QA: prbody/ta7-22-qa READY (3 mutations re-run, 540→539 and coverage 0-lost reproduced; BODY fixed: "who uses it" column — only caller is buildCommentaryContextMenu, used by commentary_list_items/links_list_view/pdf_commentary_panel; folder has 37 files not 9). ta6-4/ta6-5/ta13-2/ta13-22 still wait for coordinator (no fix request).
+Audit: ta6/ta7/ta10 have no unaudited file left except 9 files blocked by OPEN PRs (rechecked 18.12): search_facet_filtering_book_filter/_rebuild + search_navigation_tree (#7085), search_scope_menu_search_actions (#6969), commentator_name_matching (#3442 #6554), link_anchor_markers + commentary_print_markers (#7669 touches both; #6918 closed), printing_screen_export_profile (#6368 #6385), reading_snapshot (#3442).
+Helped (new files on upstream/dev): ta14 personal_note_content_drag_test kept, ta9 seforim_repository_alt_toc_volume_daf_test kept, ta3 app_selection_area_drag_test kept. upstream/dev 1ac6201a7: no other test file outside ledgers except open-PR-blocked ones.
