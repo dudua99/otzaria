@@ -43,3 +43,4 @@ heartbeat: 2026-12-17T23:48:46Z (loop)
 - 2026-12-17T23:55:03Z: container restart killed v2 at buildTiferetYisraelAltToc (v2 log showed 6388 linked / 15 stripped as predicted); v2 full RE-RUN from scratch via pipe_v2.sh
 heartbeat: 2026-12-18T00:10:02Z (loop)
 heartbeat: 2026-12-18T00:25:05Z (loop)
+heartbeat: 2026-12-18T00:40:07Z (loop)
