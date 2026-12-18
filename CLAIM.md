@@ -21,3 +21,4 @@ heartbeat: 2026-12-18T09:24:38Z (loop)
 progress 2026-12-18T09:34:07Z: head a3cc6fe4d on wip/fix-7665r2-b (3rd commit: text menu row label = tooltip, like dev). Shots done: qa-shots/7665-real2 aebdecec01fc2e8836bb9913e96d2caba877f786, report prbody/7665r2-shots. BODY drafted.
 running: related suites (102 files) on a3cc6fe4d -> /tmp/rel_branch2.log (base dev 1772/0/2; previous head 1777/0/2)
 next: push feat/reader-forward-next-to-back-7665-r2, prbody/7665r2-fix
+heartbeat: 2026-12-18T09:39:41Z (loop)
