@@ -14,3 +14,4 @@ next: compare counts, ui_lint, merge-tree vs open PRs, push branch, write prbody
 heartbeat: 2026-12-18T12:02:30Z (loop)
 heartbeat: 2026-12-18T12:17:33Z (loop)
 heartbeat: 2026-12-18T12:32:36Z (loop)
+2026-12-18T12:34:02Z done: prbody/7781b-qa eee672775 (READY; branch fix/default-commentators-by-generation-7781 @ d56c82c7b, QA fix: years via id table, no bundle retention)
