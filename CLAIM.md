@@ -189,3 +189,5 @@ ported → ta5-g: ta5-3 (11 commits), ta5-4 (7 of 8), ta5-10 (2), ta5-12 (1) on 
 test/utils/context_menu_optional_bloc_test.dart | batch ta5-16 (re-audit after port conflict)
 test/utils 2620/46/0 base → 2599/46/0 branch (−21 = 19 removed + 2 merged).
 Group verified: test/audit-ta5 498ccfd1c, coverage 0 lines lost, analyze/format clean, no open upstream PR (55 checked) touches its files → prbody/ta5-g-fix READY (needs group QA: qa-ta5-g).
+
+T2 18.12 18:52Z: CLAIM — T2 audits the freed file test/utils/highlight_primed_cache_test.dart (no open PR touches it; notes/testaudit-openprs-fresh.txt). Others: skip.
