@@ -284,3 +284,10 @@ QA queue after this run: nothing actionable (ta13-22-fix NOT READY = coordinator
 ## RUN T2 18.12 15:47Z — port (owner 18.12: one PR per group)
 ta6-3 NOT ported → nothing to port: the same strengthening is already on upstream/dev (c4be98e89, 16.12, identical subject; cherry-pick of 7875acdb1 conflicts only with dev's own version, which asserts exact (start,end) for anchor and located). test/search/script_boundaries_integration_test.dart re-read on dev 1f3cddd86: 7 tests, all kept.
 ta6 group: no batch left to port → no test/audit-ta6 branch and no prbody/ta6-g-fix (nothing to change). Remaining unaudited ta6 files are blocked by open PRs (#7085, #6969).
+
+## RUN T3 18.12 16:45Z (helping T2's list)
+test/search/search_scope_menu_save_row_align_test.dart | kept | T3 18.12 full read (11 cases, new on dev for issue #7633, tag in group name — protected): exact geometric alignment (moreOrLessEquals epsilon 0.5) per language/height, no parallel test. All kept.
+test/search/search_facet_filtering_book_filter_test.dart | skipped(open PR #7085)
+test/search/search_facet_filtering_rebuild_test.dart | skipped(open PR #7085)
+test/search/search_navigation_tree_test.dart | skipped(open PR #7085)
+test/search/search_scope_menu_search_actions_test.dart | skipped(open PR #6969)
