@@ -21,3 +21,9 @@ progress 2026-12-18T10:22:27Z:
 - shots env ready (WPE/lunar libs/libjpeg, library v41 DB verified); worktree /home/user/shotwt (detached upstream/dev) with integration_test/shots_7786_test.dart (local only; copy at /home/user/shots)
 - running BEFORE shots: bash /home/user/shots/run_phase.sh before (log /home/user/shots/run_before.log); then checkout c3323a75b in shotwt and run 'after'
 heartbeat: 2026-12-18T10:29:09Z (loop)
+progress 2026-12-18T10:41:03Z:
+- branch pushed: fix/find-ref-keep-selection-7786 @ 08d1a6745 (d595a224e test, 08d1a6745 fix) — same tree as wip c3323a75b
+- branch suite: +1912 ~6 -0. ui_lint --check clean. merge-tree vs 71 open PRs: no new conflicts.
+- shots: qa-shots/7786-real @ 62b185d3e (before selection 68->0 on open; after 68 kept open+closed)
+- base suite running (log /tmp/rel_base.log)
+next: base counts, write prbody/7786-fix
