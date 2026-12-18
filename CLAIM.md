@@ -463,3 +463,5 @@ test/library_update/mirror/library_mirror_test.dart | kept | T3 18.12 full read 
 test/library/view/library_reload_loading_test.dart | kept | T3 18.12 full read (6 via scenario loop, #2964): loading overlay only for button reload, sidecar/scan errors, unrecognized-files toast; optional golden capture only under OTZARIA_CAPTURE_UI.
 test/data_providers/database_library_provider_book_notes_test.dart | kept | T3 18.12 full read (20 incl. loops): capability probes, notes by line/order, zstd bodies, marker reconstruction + mismatch errors, body divine names, bad name rows drop only that layer.
 test/library_update/mirror/library_mirror_patch_downloader_test.dart | kept | T3 18.12 full read (12): direct extraction from mirror == copy path, progress, archive/output sha+size checks, damaged archive, cancel, source changed mid-read, non-mirror URL.
+
+## T3 18.12 09:14Z — CLAIMS: library_changes_dialog_test.dart library_extraction_controls_test.dart attached_engine_line_source_test.dart cache_database_holder_compaction_test.dart library_update_work_status_test.dart library_browser_flat_tree_test.dart incoming_links_range_test.dart library_f5_refresh_test.dart 
