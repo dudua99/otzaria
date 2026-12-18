@@ -422,3 +422,28 @@ test/text_book/view/selection/selection_drag_beside_line_test.dart | kept | T2 1
 batch ta1-9: branch test/audit-text-book-utils-ta1-9 d0d2cb5d0 (base 5af2c4187), prbody/ta1-9-fix READY. text_book/utils + section_source_link 831→830/0, coverage 0 lost.
 
 ## RUN T2 18.12 07:06Z — DEPTH RULE: 167 ta1 files still carry only `kept(scan)`/`kept(skim)` (never re-read): utils/ 24 (skim, batch ta1-3), view/combined_view/ 19, view/page_shape/ 23 (T3's 16.12 claim, unfinished), view/ root 101. T2 CLAIMS now: test/text_book/utils/ (the 24 skim files), then view/combined_view/ (19). Others: skip these; page_shape/ and view/ root are free.
+test/text_book/utils/commentary_title_without_book_test.dart | kept | T2 18.12 full read (8, only tests of commentaryTitleWithoutBook)
+test/text_book/utils/toc_unit_label_test.dart | kept | T2 18.12 full read (7)
+test/text_book/utils/link_preview_utils_test.dart | batch ta1-10 | T2 18.12 full read (3): FIX-WEAK :24 hoverable only inline-link checked → all 5 prefixes + book:// (mut: drop anchor prefix)
+test/text_book/utils/reading_navigation_epoch_test.dart | kept | T2 18.12 full read (2)
+test/text_book/utils/reading_extent_worker_queue_test.dart | kept | T2 18.12 full read (2)
+test/text_book/utils/reading_user_input_cancel_test.dart | kept | T2 18.12 full read (1 widget)
+test/text_book/utils/text_book_export_utils_test.dart | kept | T2 18.12 full read (4)
+test/text_book/utils/reader_menu_share_test.dart | kept | T2 18.12 full read (3)
+test/text_book/utils/inline_section_markers_test.dart | kept | T2 18.12 full read (33)
+test/text_book/utils/reader_menu_entries_test.dart | batch ta1-10 | T2 18.12 full read (47): REMOVE-DUP :48 quote (dup of :32 graphemes; 4 muts), FIX-WEAK :509 links menu hasLength only (mut: isEmpty || isLoading)
+test/text_book/utils/link_processing_test.dart | batch ta1-10 | T2 18.12 full read (34): REMOVE-DUP :278 'מקבץ קישורים לפי index1' (dup of naive property :290; 3 muts)
+test/text_book/utils/reading_segments_test.dart | batch ta1-10 | T2 18.12 full read (37): FIX-WEAK :393 name "subset" but full window → added middle-third case [2..7] (muts endOffset=lineCount / startOffset=0)
+test/text_book/utils/numbered_note_markers_test.dart | kept | T2 18.12 full read (27)
+test/text_book/utils/reading_extent_estimates_test.dart | kept | T2 18.12 full read (15)
+test/text_book/utils/reading_layout_test.dart | kept | T2 18.12 full read (15)
+test/text_book/utils/reading_position_test.dart | kept | T2 18.12 full read (18; two 'אין פריט שחוצה' share _crossingViewportFraction but groups tagged #7015/#4798 → protected)
+test/text_book/utils/reading_history_selection_test.dart | kept | T2 18.12 full read (15; 'choice after disposal' has no expect but is a real no-throw guard: drop `_disposed ||` line_scroll_controller.dart:254 → fails)
+test/text_book/utils/reading_segment_navigation_test.dart | kept | T2 18.12 full read (14)
+test/text_book/utils/reading_navigation_history_test.dart | kept | T2 18.12 full read (9)
+test/text_book/utils/text_mark_selection_test.dart | kept | T2 18.12 full read (13)
+test/text_book/utils/heading_section_range_test.dart | kept | T2 18.12 full read (13)
+test/text_book/utils/dibburim_structure_test.dart | kept | T2 18.12 full read (18; truncateDibbur short/long overlap the legacy-equivalence test but are the only spec examples)
+test/text_book/utils/inline_notes_utils_test.dart | batch ta1-10 | T2 18.12 full read (53): FIX-WEAK x3 stripInlineNotes :322/:333/:348 contains-only → exact (mut: write ' ' per removed body)
+test/text_book/utils/user_regex_in_book_search_test.dart | kept | T2 18.12 full read (17)
+batch ta1-10: branch test/audit-text-book-utils-ta1-10 38c466796 (base 1ac6201a7), prbody/ta1-10-fix READY. text_book/utils 784→782/0/0, coverage 0 lost. All 24 utils/ kept(skim) lines now fully read.
