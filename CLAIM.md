@@ -13,3 +13,4 @@ done so far:
 - suites branch +2745 ~4 -1 / base(1f3cddd86) +2744 ~4 -2 (semantic_models env + 7441 test)
 - pushed f2c52c870 (test robust vs #7599 merge) to fix/filter-tree-keep-at-scopes-7441
 next: check merge with #7085, write prbody/7441-qa
+done: prbody/7441-qa 3dbce93a8 (2026-12-18T15:09:24Z)
