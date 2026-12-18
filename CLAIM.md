@@ -22,3 +22,4 @@ done so far: Linux profile, Impeller/llvmpipe, lib v41, 1280x800. median of 3: o
 running: cb75f8faa (first commit after 3.50.1 bump) measure -> out/bump.log; Mekorot 1.4.1 vs 1.4.2 para probe next
 next: write prbody/7777-fix (expected NOT READY + NEEDS REPORT unless bump split shows app regression)
 heartbeat: 2026-12-18T11:28:39Z (loop)
+2026-12-18T11:36:14Z done: prbody/7777-fix 2e3a616aa345aaf88d5750fe54472353c160f71b (NOT READY + NEEDS REPORT: Mekorot 1.4.1 font / engine verdict; no app-code regression found)
