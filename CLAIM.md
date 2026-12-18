@@ -417,3 +417,6 @@ test/text_book/view/combined_view/heading_section_scroll_keeps_selection_test.da
 (4 freed files run together: 16/0)
 
 ## RUN T2 18.12 01:16Z — CLAIM: 2 new text_book files on upstream/dev 5af2c4187 (no ledger line, no open PR touches them): test/text_book/utils/daf_heading_range_test.dart, test/text_book/view/selection/selection_drag_beside_line_test.dart. T2 reads them; others skip.
+test/text_book/utils/daf_heading_range_test.dart | batch ta1-9 (T2 18.12 full read, 8 tests, group issue #6967: REFACTOR x1 — :69 Rashi + :74 Tosafot יז: merged into one test (same heading/TOC/expected; dafHeadingSourceRange never reads the link's own line); rest kept: Rashba ב. (name promises source-line independence), last page via lineCountOf, non-daf heading, non-Bavli/unknown page, stale answer + cancel, heading href carries line / marker does not)
+test/text_book/view/selection/selection_drag_beside_line_test.dart | kept | T2 18.12 full read: issue #7666 × rtl/ltr, drag past line end equals drag to line end (ItemSelectionContainer unit; simple_text_viewer_test:3373 covers the viewer in a narrow pane).
+batch ta1-9: branch test/audit-text-book-utils-ta1-9 d0d2cb5d0 (base 5af2c4187), prbody/ta1-9-fix READY. text_book/utils + section_source_link 831→830/0, coverage 0 lost.
