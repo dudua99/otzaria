@@ -1,6 +1,6 @@
-claim fix-7781 by worker 00-B
-started: 2026-12-18T10:23:48Z
-instructions: FIX.md + notes/7781.md (cloud-notes)
-wip: wip/fix-7781 (none yet)
+claim fix-7789 by worker 00-B
+started: 2026-12-18T10:23:59Z
+instructions: FIX.md + notes/7789.md (cloud-notes)
+wip: wip/fix-7789 (none yet)
 done so far: (nothing yet)
-next: recheck on upstream/dev; trace commentator order (commentator_group_builder, book_sort_order) for משנה תורה איסורי ביאה
+next: read notes/7789.md; set up flutter + library; measure open time 0.9.98.3 vs dev
