@@ -499,3 +499,61 @@ batch ta1-12: branch test/audit-text-book-page-shape-ta1-12 8caefa6d0 (base 1ac6
 ## RUN T2 18.12 07:53Z — the 20 claimed view/ root files read → batch ta1-13 in progress. T2 also CLAIMS the next 20 by size: commentators_tab_position_test.dart text_book_search_result_selection_rebuild_test.dart alt_toc_sidebar_siman_names_expand_test.dart commentary_list_plugin_menu_test.dart text_book_search_truncation_test.dart toc_navigator_amud_search_test.dart reader_top_bar_merged_menu_test.dart reader_rail_gap_test.dart page_shape_commentary_selection_test.dart commentary_list_notes_sync_test.dart text_book_open_from_search_tab_test.dart text_book_ctrl_f_refocus_test.dart alt_toc_sidebar_search_test.dart commentary_long_list_scroll_up_test.dart commentators_list_scroll_rebuild_test.dart commentary_search_notes_count_test.dart alt_toc_sidebar_gemara_dapim_test.dart page_shape_toggle_commentators_pane_test.dart reader_back_history_menu_test.dart commentators_tab_selection_memory_test.dart . Others: skip them; remaining 61 view/ root files are free.
 
 ## RUN T2 18.12 07:55Z — second 20 view/ root files read (all kept). T2 CLAIMS the next 15 by size: commentary_search_match_scroll_test.dart toc_navigator_expansion_menu_test.dart commentators_tab_multi_select_test.dart text_book_search_typing_echo_test.dart note_preview_report_menu_test.dart text_book_screen_alt_titles_restore_test.dart commentary_list_content_width_test.dart heading_section_anchor_markers_test.dart plugin_reader_location_keeps_focus_test.dart text_correction_rendering_test.dart tzevaot_alias_consumer_test.dart text_book_left_pane_focus_width_test.dart commentary_list_notes_layout_test.dart splited_view_closed_pane_scroll_test.dart toc_target_context_menu_test.dart . Others: skip them; remaining 46 view/ root files are free.
+
+## RUN T2 18.12 08:12Z — the 55 claimed view/ root files read in full (2 changed → batch ta1-13, 53 kept). T2 now CLAIMS the next 10 by size: alt_toc_sidebar_dibburim_test.dart commentary_list_base_external_type_selection_test.dart commentary_list_base_collapse_all_test.dart reader_page_keys_test.dart source_link_context_menu_test.dart commentary_panel_compact_spacing_test.dart text_book_toolbar_overflow_test.dart alt_toc_sidebar_linkless_toggle_test.dart commentary_list_compact_toolbar_test.dart text_book_escape_clears_search_test.dart . Others: skip them; remaining 36 view/ root files are free.
+test/text_book/view/alt_toc_sidebar_structure_order_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentators_tab_initial_chapter_test.dart | kept | T2 18.12 full read
+test/text_book/view/segment_arrows_passthrough_test.dart | kept | T2 18.12 full read
+test/text_book/view/alt_toc_sidebar_match_text_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_notes_font_size_test.dart | kept | T2 18.12 full read
+test/text_book/view/initial_links_cover_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentators_duplicate_chapter_child_test.dart | kept | T2 18.12 full read
+test/text_book/view/left_pane_search_focus_test.dart | batch ta1-13 | T2 18.12 full read: REMOVE-DUP dev :15 + :24 (both = :68 'סגירה ופתיחה מחדש', 4 muts)
+test/text_book/view/commentary_expansion_prune_test.dart | kept | T2 18.12 full read
+test/text_book/view/selected_line_links_view_closed_pane_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_correction_html_contract_test.dart | kept | T2 18.12 full read
+test/text_book/view/toc_navigator_holy_names_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentators_list_view_type_chips_test.dart | kept | T2 18.12 full read
+test/text_book/view/reader_top_bar_title_scale_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_export_dialog_test.dart | kept | T2 18.12 full read
+test/text_book/view/splited_view_reader_rebuild_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape_note_listener_predicate_test.dart | batch ta1-13 | T2 18.12 full read: FIX-WEAK ×5 — tested a copy of _shouldOpenSidebar; rewritten to pump PageShapeScreen (3 muts in page_shape_screen.dart caught only by new)
+test/text_book/view/text_book_search_result_navigation_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_collapse_survives_tab_switch_test.dart | kept | T2 18.12 full read
+test/text_book/view/reader_paragraph_run_section_rebuild_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentators_tab_position_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_search_result_selection_rebuild_test.dart | kept | T2 18.12 full read
+test/text_book/view/alt_toc_sidebar_siman_names_expand_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_list_plugin_menu_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_search_truncation_test.dart | kept | T2 18.12 full read
+test/text_book/view/toc_navigator_amud_search_test.dart | kept | T2 18.12 full read
+test/text_book/view/reader_top_bar_merged_menu_test.dart | kept | T2 18.12 full read
+test/text_book/view/reader_rail_gap_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape_commentary_selection_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_list_notes_sync_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_open_from_search_tab_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_ctrl_f_refocus_test.dart | kept | T2 18.12 full read
+test/text_book/view/alt_toc_sidebar_search_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_long_list_scroll_up_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentators_list_scroll_rebuild_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_search_notes_count_test.dart | kept | T2 18.12 full read
+test/text_book/view/alt_toc_sidebar_gemara_dapim_test.dart | kept | T2 18.12 full read
+test/text_book/view/page_shape_toggle_commentators_pane_test.dart | kept | T2 18.12 full read
+test/text_book/view/reader_back_history_menu_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentators_tab_selection_memory_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_search_match_scroll_test.dart | kept | T2 18.12 full read
+test/text_book/view/toc_navigator_expansion_menu_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentators_tab_multi_select_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_search_typing_echo_test.dart | kept | T2 18.12 full read
+test/text_book/view/note_preview_report_menu_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_screen_alt_titles_restore_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_list_content_width_test.dart | kept | T2 18.12 full read
+test/text_book/view/heading_section_anchor_markers_test.dart | kept | T2 18.12 full read
+test/text_book/view/plugin_reader_location_keeps_focus_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_correction_rendering_test.dart | kept | T2 18.12 full read
+test/text_book/view/tzevaot_alias_consumer_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_left_pane_focus_width_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_list_notes_layout_test.dart | kept | T2 18.12 full read
+test/text_book/view/splited_view_closed_pane_scroll_test.dart | kept | T2 18.12 full read
+test/text_book/view/toc_target_context_menu_test.dart | kept | T2 18.12 full read
+batch ta1-13: branch test/audit-text-book-view-ta1-13 541400d9d (base 1ac6201a7), prbody/ta1-13-fix READY. 105 view/ root files 1464→1462/0/0, coverage 0 lost (+445).
