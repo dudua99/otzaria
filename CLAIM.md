@@ -1,0 +1,7 @@
+claim: 2026-12-18T11:13:30Z worker 00-B
+task: QA of prbody/7771-fix (fix/drag-preview-follows-cursor-7771 @ 96a9be5ee) per QA.md -> prbody/7771-qa
+instructions: QA.md + notes/7771.md (if exists) + prbody/7771-fix
+wip: wip/qa-7771 (none yet)
+done so far:
+- claimed
+next: setup flutter, read fix, reproduce on dev
