@@ -3,3 +3,8 @@ worker: 00-D
 started: 2026-12-18T13:25:09Z
 instructions: FIX.md + QUEUE.md line 7665r3 (+ notes/7665*.md)
 plan: fix fold threshold for 'קדימה' in PDF toolbar on feat/reader-forward-next-to-back-7665-r2 @ d03495da60; result prbody/7665r3-fix
+heartbeat: 2026-12-18T13:29:54Z
+done so far:
+- flutter 3.50.1 at /home/user/flutter, pub get ok, branch checked out at d03495da6
+- analysis: _AdaptiveTopBarLayout lays out leading (incl. foldable forward) without middleReserve; ReaderNavCenter shows 4 arrows when center>=navButtonsWidth leaving page field ~0
+next: probe widget test at 248..264, then failing test + fix
