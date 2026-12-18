@@ -8,3 +8,7 @@ done so far:
 - flutter 3.50.1 at /home/user/flutter, pub get ok, branch checked out at d03495da6
 - analysis: _AdaptiveTopBarLayout lays out leading (incl. foldable forward) without middleReserve; ReaderNavCenter shows 4 arrows when center>=navButtonsWidth leaving page field ~0
 next: probe widget test at 248..264, then failing test + fix
+heartbeat: 2026-12-18T13:43:46Z
+wip: wip/fix-7665r3 e1a298944
+- failing test cbe7da681 (pdf_page_keys_test 'שדה מספר הדף נשאר נלחץ'), fix committed; 7665 tests 5/5 pass
+next: related suites branch vs d03495da6, ui_lint, merge-tree, shots, prbody
