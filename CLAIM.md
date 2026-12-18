@@ -10,3 +10,4 @@ next: perf probe huge selection, analyze/format/ui_lint, related suites branch v
 - 2026-12-18T11:29:03Z pushed QA commit 5b2eec0c1 (preview: layout only first 1000 chars; 1.24M-char selection 2983ms->33ms, dev 2205ms) to branch + wip/qa-7771; analyze/format clean, ui_lint 0 new
 running: /tmp/run.sh otzaria|base = flutter test -j 1 over 200 test files importing the touched importers
 next: compare counts, merge-tree vs open PRs, write prbody/7771-qa
+heartbeat: 2026-12-18T11:39:43Z suites still running (branch ~965 tests in); merge-tree vs 77 open PRs: no new conflicts; issue #7771 open, 0 comments, no PR
