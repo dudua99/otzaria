@@ -1241,17 +1241,13 @@ void main() {
         kind: PointerDeviceKind.mouse,
       );
       await tester.pump();
-      // אמצע ב' ב-150: 10 פיקסלים מעבר לו עדיין אינם מחליפים מקום.
-      await mouse.moveTo(at(160));
-      await tester.pump();
-      expect(tester.getCenter(find.text('ב')).dx, moreOrLessEquals(home));
-
-      await mouse.moveTo(at(170));
+      // אמצע ב' ב-150: חציה שלו מחליפה מקום מיד.
+      await mouse.moveTo(at(155));
       await tester.pump();
       final shifted = tester.getCenter(find.text('ב')).dx;
       expect(shifted, moreOrLessEquals(home - tabWidth));
 
-      // חזרה של 5 פיקסלים אל מעבר לאמצע אינה מחזירה אותה.
+      // רעד של 10 פיקסלים בחזרה אל מעבר לאמצע אינו מחזיר אותה.
       await mouse.moveTo(at(145));
       await tester.pump();
       expect(tester.getCenter(find.text('ב')).dx, moreOrLessEquals(shifted));
