@@ -644,3 +644,10 @@ test/text_book/utils/literal_pattern_test_helper.dart | helper (no test cases) �
 test/text_book/view/page_shape/page_shape_commentary_no_links_harness.dart | helper (no test cases) — not audited as tests
 T3 17:28Z: all ta1 files are in the ledger. Whole-group verification running.
 T3 17:55Z: group verification test/audit-ta1 @ 8d3c19e2b — view/+page_shape+widgets (156 files) dev 1999/0/0 → branch 1978/0/0; coverage 47390→47432 (1 line flip in plugin_system_database background open, timing); analyze/format clean; merge-tree vs dev 12f37c22c clean. prbody/ta1-g-fix → READY. Needs QA (qa-ta1-g) by a worker other than T3.
+
+## T3 18.12 — files freed from the open-PR skip list (their listed PRs are closed; see cloud-notes notes/testaudit-openprs-fresh.txt). Read-only; nothing changed on test/audit-ta1.
+test/text_book/view/widgets/selection_gutter_painter_test.dart | kept | T3 18.12 full read (5): exact rect/radius/merge/join values and seam alpha.
+test/text_book/view/toc_navigator_search_expansion_test.dart | kept | T3 18.12 full read (2, issue #7269): exact visible-title lists before/after search with saved collapse level and manual collapse.
+NOT YET AUDITED (names + expects only, bodies not compared — next run): test/text_book/available_commentators_user_book_test.dart (6), test/text_book/view/combined_view/heading_section_scroll_keeps_selection_test.dart (2+loop, #7278), test/text_book/view/heading_section_source_entry_test.dart (3×2), test/text_book/view/page_shape/page_shape_sidebar_tabs_test.dart (7).
+NOT STARTED (freed): test/text_book/utils/commentators_context_menu_test.dart (41), test/text_book/utils/section_source_links_test.dart (22), test/text_book/view/combined_view/combined_view_context_menu_test.dart (6), test/text_book/view/combined_view/commentator_menu_below_scroll_test.dart (20), test/text_book/view/page_shape/simple_text_viewer_context_menu_test.dart (15).
+NOTE: ta1 group result stays READY for its current diff; these freed files are a follow-up only if the coordinator lifts them from testaudit-openprs.txt.
