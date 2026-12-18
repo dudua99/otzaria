@@ -183,3 +183,8 @@ test/utils/file/docx_to_otzaria_benchmark.dart | kept | T2 16.12: manual perform
 ## T1 18.12 00:21Z
 test/utils/file/hebrew_dated_file_name_test.dart | kept | T1 18.12: new file (#7667). 3 tests read: exact Hebrew-date name (KEEP); backup name via the same helper (#7253 tag → protected; exact backup string is pinned by personal_notes/personal_notes_backup_file_name_test.dart:6, ta14) (KEEP); Windows-forbidden chars over 400 days incl. control chars + trailing space — stronger than personal_notes_backup_file_name_test.dart:13 (every 7th day, ta14 area — candidate dup for ta14, not touched here) (KEEP). No batch.
 ta5: all 151 *_test.dart files of test/utils (upstream/dev 5af2c4187) are in the ledger.
+
+## RUN T1 18.12 15:21Z (one PR per group)
+ported → ta5-g: ta5-3 (11 commits), ta5-4 (7 of 8), ta5-10 (2), ta5-12 (1) on test/audit-ta5 (base upstream/dev 1f3cddd86). ta5-4's 950c61dc3 (context_menu_optional_bloc_test) conflicted (file changed on dev: report entry is now a submenu) → dropped and re-audited on current dev as batch ta5-16: same removal ('נבנה בהצלחה גם כשאין TextBookBloc בעץ'), mutation buildCommentaryContextMenu → [] fails 2 remaining tests → commit 498ccfd1c.
+test/utils/context_menu_optional_bloc_test.dart | batch ta5-16 (re-audit after port conflict)
+test/utils 2620/46/0 base → 2599/46/0 branch (−21 = 19 removed + 2 merged).
