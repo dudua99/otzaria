@@ -3,3 +3,6 @@ claim fix-7690d — worker 00-A
 instructions: FIX.md + notes/7690d.md
 wip: wip/fix-7690d (none yet)
 next: setup flutter, read reading_tab_strip.dart, failing tests
+2026-12-18T00:09:37Z progress: branch fix/tab-drag-chromium-gaps-7690 from 286767250 (local, nothing pushed yet). Flutter 3.50.1 + pub get OK.
+findings: (1) mouse slop: custom_title_bar GestureDetector onPanStart (window move, pan slop 2px) wraps the strip -> a recognizer that only resolves at 10px would LOSE to the pan; design = win arena at 1px as today, defer starter until 10px (pattern of flutter _DelayedPointerState); click selection is the title-bar Listener pointer-up (_pendingTabSelection), not the arena. (2) cancel: _TearOutGate.cancel already sets tornOut false -> crossWindowDrag._leftStrip false -> handleDroppedOutside returns early; so app-level cancel already reverts; strip-level contract still calls onDroppedOutside -> flag from Listener onPointerCancel. (3) Esc: HardwareKeyboard handler only while dragging -> _cancelDrag. (4) hysteresis 16px in _updateDragPosition vs previous _insertIndex. Neighbour animation: skip.
+next: tests in test/navigation/reading_tab_strip_test.dart, then fix
