@@ -639,3 +639,7 @@ T3 17:16Z: prbody/ta1-g-fix updated (rows 22–23). Left: toc_navigator_screen_t
 test/text_book/view/toc_navigator_screen_test.dart | T3 18.12 finished the unread regions (T1 had :1-530, :966-1125, :1258, :1743) — 1 commit on test/audit-ta1: 660c5f146 strengthen 'דפדוף בחיצים בין תוצאות איתור כותרת…' (exact rows ספר→alef→ספר; mutation start 0 instead of -1 in _moveHighlight). 39/39, coverage 2512=2512 vs previous branch version. Rest kept.
 T3 17:21Z: prbody/ta1-g-fix updated (row 24). Only selected_line_links_view_test (PARTIAL) left in ta1.
 T3 17:21Z: CLAIM — T3 takes selected_line_links_view_test (T1: skip).
+test/text_book/view/selected_line_links_view_test.dart | T3 18.12 full read (119 cases) — 2 commits on test/audit-ta1: 8e08da6d2 remove 3 dups (':554 סוגים מובחנים…' = :519 full order; ':860 פאנל צר — נשברים…' = :721 narrower; ':1425 מפתח מיושן…' = :1408 + unit :588), 8d3c19e2b strengthen ':1659 קישור חופף…' (single overlapping link, exact list). 119→116, coverage 3410=3410. Rest kept.
+test/text_book/utils/literal_pattern_test_helper.dart | helper (no test cases) — not audited as tests
+test/text_book/view/page_shape/page_shape_commentary_no_links_harness.dart | helper (no test cases) — not audited as tests
+T3 17:28Z: all ta1 files are in the ledger. Whole-group verification running.
