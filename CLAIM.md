@@ -9,3 +9,5 @@ next: setup flutter, reproduce on dev, verify branch
 - found regression: library screen -> איתור -> Esc -> עיון loses selection (dev keeps it); fixed + test, pushed 01b82a32a to fix/find-ref-keep-selection-7786 and wip/qa-7786
 next: related suites -j 1 branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, write prbody/7786-qa
 heartbeat: 2026-12-18T11:16:03Z (loop, related suites running)
+done: prbody/7786-qa ed8cb5a01 (2026-12-18T11:22:32Z) — READY; branch head 01b82a32a (QA fix: restore only own stash, library-screen regression)
+next: none
