@@ -4,3 +4,6 @@ instructions: QA.md + notes/7665.md
 wip: wip/qa-7665r3 (none yet)
 done so far: -
 next: setup flutter, check out branch, reproduce
+2026-12-18T14:36:30Z heartbeat
+done so far: flutter 3.50.1 + libgtk-3-dev; branch e1a298944 test/pdf_book/pdf_page_keys_test.dart 33/33 pass; code review: fold threshold only (keepFoldedItemsIf), ok so far
+next: fail-on-base (worktrees ../base3 = d03495da6 + branch test file, ../basedev = upstream/dev), related suites, analyze/format/ui_lint, merge-tree
