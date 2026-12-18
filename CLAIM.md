@@ -13,3 +13,4 @@ done so far:
 next: install flutter 3.50.1 (/home/user/flutter), on branch fix/first-run-window-fits-work-area-7688 add twin test (fails at PR head 36882f4c5) + generalize clamp to both center() calls; run related tests branch vs base; write prbody/7688r-fix.
 2026-12-18T12:12:53Z: wip: wip/fix-7688r 20552d4db (also pushed to fix/first-run-window-fits-work-area-7688). twin test a168aae93 fails at PR head 36882f4c5 (1600x900 vs 1092x582), passes after 20552d4db.
 next: related suites -j 1 on branch / PR head / base, then prbody/7688r-fix.
+2026-12-18T12:21:22Z done: prbody/7688r-fix 33da132 (branch fix/first-run-window-fits-work-area-7688 @ 20552d4db)
