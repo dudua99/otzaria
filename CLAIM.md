@@ -10,3 +10,4 @@ next: tests in test/navigation/reading_tab_strip_test.dart, then fix
 running: related suites branch vs base (../base7690 @ 286767250)
 next: counts, analyze/format/ui_lint, merge-tree vs dev + open PRs, branch fix/tab-drag-chromium-gaps-7690 push, prbody/7690d-fix
 heartbeat: 2026-12-18T00:41:18Z (loop)
+2026-12-18T00:43:24Z done: prbody/7690d-fix 4a17f2bb97dd60fee2ac0a4eb1e1b4c23a25bb83 (branch fix/tab-drag-chromium-gaps-7690 @ cbd760880)
