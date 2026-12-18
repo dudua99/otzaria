@@ -14,3 +14,4 @@ next:
 - after v1: full :sefariasqlite:jvmTest on 5d19027d (not concurrently with a build)
 - then v2 full seeded with v1 FINAL buildstate, cmp, compress both, producePatchAndVerify, counts.
 progress 2026-12-18T07:39:23Z: code pushed, v1 running
+heartbeat: 2026-12-18T07:48:31Z (loop)
