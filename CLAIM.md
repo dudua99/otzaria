@@ -394,3 +394,5 @@ Still skipped (open PR #7669): link_anchor_markers_test.dart, printing/commentar
 
 CLAIM T1 18.12 03:23Z: test/book_common/report_menu_entry_test.dart (new on upstream/dev 1c7b571a1) — auditing now
 test/book_common/report_menu_entry_test.dart | batch ta7-22 | T1 18.12 full read (4): 3 kept (submenu labels/order/enabled + onTap wiring; disabled-in-place [false,true]/[true,false]; real menu submenu opens). 'no report row when neither action is available' removed as dup of context_menu_optional_bloc_test:127 + commentary_right_click_selection_test:421 (mutation: drop `return null` at reader_context_menu.dart:93 → both fail). 'stays in place, disabled' overlaps link_target_report_dialog_test:1188 but asserts the full ordered enabled list (that one uses isNot(isTrue)) → kept. Branch test/audit-book-common-report-menu-ta7-22 951899000, prbody/ta7-22-fix READY.
+
+## RUN T2 18.12 06:55Z — CLAIM: full re-read of the last partial-only ta7 files: divine_names/divine_name_markers_test, bookmarks/bookmark_group_test, book_common/selection/selected_text_restore_stress_test. Others: skip these.
