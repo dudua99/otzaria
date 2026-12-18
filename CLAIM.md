@@ -17,3 +17,4 @@ next: flutter analyze, fake providers needing indexedBooksReady override, relate
 heartbeat: 2026-12-18T08:55:59Z (loop; running related suites 124 files -j 1)
 heartbeat: 2026-12-18T09:11:02Z (loop; running related suites 124 files -j 1)
 heartbeat: 2026-12-18T09:26:04Z (loop; running related suites 124 files -j 1)
+done: prbody/7676r2-fix 7fe911314654a56c7bbf8b4d690a0147beeed445 (branch fix/indexed-paths-read-failure-7676-r2 @ bd489aea0) 2026-12-18T09:29:20Z — VERDICT READY
