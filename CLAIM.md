@@ -10,3 +10,7 @@ facts: reporter build 37b9a7e8e4ee; tag 0.9.98.3+809 pubspec version is also 0.9
 next: flutter drive --profile -d linux on tag and on upstream/dev, compare; bisect only if dev clearly slower
 heartbeat: 2026-12-18T10:28:21Z (loop)
 heartbeat: 2026-12-18T10:43:26Z (loop)
+2026-12-18T10:51:33Z progress:
+done so far: env ready (/home/user/work: Xvfb :99, WPE, lib v41 + index v41). dev 1ac6201a7 profile runs OK (flutter drive --profile -d linux, driver test_driver/perf_driver.dart = integrationDriver()). Harness fixed: scrolling via tab.lines.offsetController.animateScroll (wheel events did not move the reader), no forced pumps. Observation to verify on old: dev produces ~10 frames/s while idle in the reader (raster ~100ms each, software GL).
+running: old tag build+measure (Flutter 3.47.7) -> /home/user/work/out/old1.log
+next: compare old1 vs dev (rerun dev reps 3 after old), check idle-frame source; bisect only if regression is clear
