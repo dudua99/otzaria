@@ -7,3 +7,9 @@ done so far:
 - claimed
 next:
 - setup flutter, read notes, write failing test
+progress 2026-12-18T10:07:59Z:
+- wip: wip/fix-7786 c5b57b03e (test only)
+- failing test: test/navigation/find_ref_selection_keep_test.dart fails on dev at the 'כשהאיתור פתוח' expect (selection '' once dialog opens)
+- env: needs apt libgtk-3-dev for super_native_extensions native asset build; flutter 3.50.1 at /home/user/flutter
+- plan: reuse ReadingScreen.rememberSelectionBeforePageHide/restoreSelectionAfterPageShow (#6946) in MainWindowScreen._handleFindRefOpen
+next: implement fix in lib/navigation/view/main_window_screen.dart _handleFindRefOpen
