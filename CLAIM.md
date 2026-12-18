@@ -33,3 +33,4 @@ progress 2026-12-18T11:20Z:
 - :sefariasqlite:jvmTest on 5d19027d: 1348 passed / 0 failed / 0 skipped
 - phase now: v2 full RUNNING since 11:15Z (log /home/user/work/v2.log) via /home/user/work/pipe_rest.sh (resumable via done.* markers; rerun: nohup setsid bash /home/user/work/pipe_rest.sh > /home/user/work/pipe_rest.log 2>&1 &); then cmp, compress v1/v2, producePatchAndVerify
 - next after pipeline: python3 -I /home/user/work/ana/ana7611.py on v1/v2 (NOTE: cmp/ana need plain DBs -> ana must run BEFORE compress or decode zstd), DELTA.md, BODY_SL.md, VERDICT READY
+heartbeat: 2026-12-18T11:19:12Z (loop)
