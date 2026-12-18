@@ -10,3 +10,4 @@ next: test file on branch + on old head c44385898 (worktree ../old7663), related
 heartbeat: 2026-12-18T09:14:08Z (loop)
 heartbeat: 2026-12-18T09:29:10Z (loop)
 heartbeat: 2026-12-18T09:44:13Z (loop)
+2026-12-18T09:54:26Z done: prbody/7663r2-qa 52b201afe4134977732b7ae89fcebe9069f63b5b (READY; branch head 3700c6b57 unchanged)
