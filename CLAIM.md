@@ -1,2 +1,2 @@
-claim qa-ta4-26 by T1
-2026-12-18T00:22:20Z
+done: prbody/ta4-26-qa 0ae52f3dfc8822ef8981c534da5397db02c33e50
+2026-12-18T00:38:31Z
