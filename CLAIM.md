@@ -300,3 +300,4 @@ test/tools/calendar/services/calendar_google_outbox_test.dart | kept | T2 18.12 
 
 ## RUN T1 18.12 15:21Z (one PR per group)
 ported → ta4-g: ta4-25 (e589d78db → cf333c452) on test/audit-ta4 (base upstream/dev 1f3cddd86). tools/tikkun_korim/engine 222 → 221/0/0.
+Group verified: test/audit-ta4 cf333c452, coverage 0 lines lost, analyze/format clean, no open upstream PR (55 checked) touches its files → prbody/ta4-g-fix READY (needs group QA: qa-ta4-g).
