@@ -2,3 +2,5 @@ claimed 2026-12-18T00:47:36Z by worker 00-E: QA per QA.md of prbody/7690d-fix (f
 instructions: QA.md + notes/7690d.md
 wip: wip/qa-7690d (none yet)
 next: setup flutter, fail-on-base check
+progress 2026-12-18T00:57:09Z: flutter 3.50.1 ok (needs apt libgtk-3-dev for super_native_extensions). fail-on-base OK: reading_tab_strip_test base 286767250 +44 -5 (5 new fail), branch cbd760880 +49 -0. Diff reviewed (mouse threshold/cancel/Esc/hysteresis) — no issue found yet.
+next: related suites -j1 on branch (~/otzaria) and base (~/base worktree at 286767250), analyze/format/ui_lint, merge-tree vs dev + open PRs, then prbody/7690d-qa
