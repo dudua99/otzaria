@@ -280,3 +280,7 @@ Audit: upstream/dev 1ac6201a7 (unchanged since last run): 2934 *_test.dart; all 
 QA: prbody/ta1-15-qa READY (no fix commits). All 8 rows re-read; 7 lib mutations re-run in a scratch worktree (justify default, inline color, variant colour, cache key, cache DOM without tags, transparent anchor glyph, active-bold only with hideRaisedMarkers → old loop passes / new loop fails). 153→145 and coverage 2790/2790 (0 lost) reproduced; analyze/format clean; #6918 closed and none of 70 open PRs touches the 3 files; merge-tree vs a30fecf4d clean.
 Audit: ta6/ta7/ta10 still complete. upstream/dev a30fecf4d: 2935 *_test.dart; outside ledgers only 7 open-PR-blocked files (same list as before; #7273 now closed but commentator_name_matching still blocked by open #3442/#6554) + one NEW file test/tools/calendar/services/calendar_google_outbox_test.dart → audited by T2 in claim/ta4 (9 kept).
 QA queue after this run: nothing actionable (ta13-22-fix NOT READY = coordinator decision).
+
+## RUN T2 18.12 15:47Z — port (owner 18.12: one PR per group)
+ta6-3 NOT ported → nothing to port: the same strengthening is already on upstream/dev (c4be98e89, 16.12, identical subject; cherry-pick of 7875acdb1 conflicts only with dev's own version, which asserts exact (start,end) for anchor and located). test/search/script_boundaries_integration_test.dart re-read on dev 1f3cddd86: 7 tests, all kept.
+ta6 group: no batch left to port → no test/audit-ta6 branch and no prbody/ta6-g-fix (nothing to change). Remaining unaudited ta6 files are blocked by open PRs (#7085, #6969).
