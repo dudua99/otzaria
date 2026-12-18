@@ -14,3 +14,4 @@ heartbeat: 2026-12-18T08:39:02Z
 wip: wip/fix-7676r2 d04947de5 (test commit, fails on old head: 3 new tests [E])
 done so far: fix applied locally (provider indexedBooksReady + repo gates), tantivy_indexed_books_read_failure_test 5/5 pass
 next: flutter analyze, fake providers needing indexedBooksReady override, related suites branch vs base
+heartbeat: 2026-12-18T08:55:59Z (loop; running related suites 124 files -j 1)
