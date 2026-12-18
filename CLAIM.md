@@ -16,3 +16,4 @@ heartbeat: 2026-12-18T13:59:15Z (loop; suites running: /tmp/runsuite.sh on branc
 heartbeat: 2026-12-18T14:10:51Z
 - real shots done: qa-shots/7665r3 @ 6d1fd6846 (AE=0 all 4; split pane has no page field: isInCombinedView)
 next: wait suites (logs /home/user/suite_*.log), write prbody/7665r3-fix + prbody/7665r3-shots
+heartbeat: 2026-12-18T14:14:18Z (loop; suites running: /tmp/runsuite.sh on branch+base with /tmp/suite.txt)
