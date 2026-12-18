@@ -557,3 +557,5 @@ test/text_book/view/commentary_list_notes_layout_test.dart | kept | T2 18.12 ful
 test/text_book/view/splited_view_closed_pane_scroll_test.dart | kept | T2 18.12 full read
 test/text_book/view/toc_target_context_menu_test.dart | kept | T2 18.12 full read
 batch ta1-13: branch test/audit-text-book-view-ta1-13 541400d9d (base 1ac6201a7), prbody/ta1-13-fix READY. 105 view/ root files 1464→1462/0/0, coverage 0 lost (+445).
+
+## RUN T2 18.12 08:14Z — T2 also CLAIMS the next 8 view/ root files by size: alt_toc_sidebar_shared_line_test.dart alt_toc_sidebar_structure_chips_test.dart heading_section_context_menu_test.dart reader_mishnah_progress_test.dart commentators_tab_nav_test.dart commentary_list_base_empty_state_test.dart text_book_screen_user_book_reload_test.dart splited_view_toggle_commentators_pane_test.dart . Others: skip them; remaining 28 view/ root files are free.
