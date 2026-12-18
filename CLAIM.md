@@ -179,3 +179,7 @@ test/utils/file/markdown_to_otzaria_test.dart | kept | L400 נבדק: מוטצי
 
 ## T2 16.12 19:25Z (helping)
 test/utils/file/docx_to_otzaria_benchmark.dart | kept | T2 16.12: manual performance/memory benchmark (header: "אינו טסט תקינות", marked skip, run with --run-skipped); not a *_test.dart file — out of scope, no change
+
+## T1 18.12 00:21Z
+test/utils/file/hebrew_dated_file_name_test.dart | kept | T1 18.12: new file (#7667). 3 tests read: exact Hebrew-date name (KEEP); backup name via the same helper (#7253 tag → protected; exact backup string is pinned by personal_notes/personal_notes_backup_file_name_test.dart:6, ta14) (KEEP); Windows-forbidden chars over 400 days incl. control chars + trailing space — stronger than personal_notes_backup_file_name_test.dart:13 (every 7th day, ta14 area — candidate dup for ta14, not touched here) (KEEP). No batch.
+ta5: all 151 *_test.dart files of test/utils (upstream/dev 5af2c4187) are in the ledger.
