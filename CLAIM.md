@@ -4,3 +4,5 @@ wip: wip/qa-7690d (none yet)
 next: setup flutter, fail-on-base check
 progress 2026-12-18T00:57:09Z: flutter 3.50.1 ok (needs apt libgtk-3-dev for super_native_extensions). fail-on-base OK: reading_tab_strip_test base 286767250 +44 -5 (5 new fail), branch cbd760880 +49 -0. Diff reviewed (mouse threshold/cancel/Esc/hysteresis) — no issue found yet.
 next: related suites -j1 on branch (~/otzaria) and base (~/base worktree at 286767250), analyze/format/ui_lint, merge-tree vs dev + open PRs, then prbody/7690d-qa
+progress 2026-12-18T01:08:28Z: QA commits pushed to fix/tab-drag-chromium-gaps-7690: c1b3e8110 (test: crowded strip, tabs 7px, slot unreachable with fixed 16px hysteresis), ef12a9ddb (threshold = min(16, narrowest/2)). Suites on cbd760880: branch +1034 -1, base(with new tests) +1029 -6 (env failure navigation_repository root + 5 new). analyze/format/ui_lint clean, merge-tree clean vs dev 5af2c4187 + 69 open PRs.
+next: re-run related 55 files on ef12a9ddb, then prbody/7690d-qa
