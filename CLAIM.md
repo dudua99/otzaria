@@ -12,3 +12,4 @@ done so far: fail-on-base OK: new test 0/2 on d03495da6 (field not hittable at 2
 next: compare suite counts, analyze/format/ui_lint, merge-tree vs open PRs, write prbody/7665r3-qa
 heartbeat: 2026-12-18T15:00:44Z (loop)
 heartbeat: 2026-12-18T15:15:47Z (loop)
+done: prbody/7665r3-qa 6b5c78a77 (2026-12-18T15:27:17Z) — NOT READY: fold threshold uses center estimate with trailing at minimum; folds forward at 424–472 where round 2 had it inline with field 72–94
