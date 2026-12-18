@@ -21,3 +21,4 @@ wip: wip/fix-7777 6a5da56 (harness perf_7777_test.dart + driver + scripts + logs
 done so far: Linux profile, Impeller/llvmpipe, lib v41, 1280x800. median of 3: old 0.9.98.3 (F3.47.7) raster/frame ~83ms scroll 7.6s; pre=bb9980872 (2.12, F3.47.9) ~75ms 7.0s; dev 1ac6201a7 (F3.50.1) ~101ms 9.1s; open load/paint +~50ms on dev. Stock-engine para probe: 40k-char highlighted paragraph ~27ms (no style blow-up). Leads for report: engine verdict (official build ships palmoni5/flutter skia-style patch #5906), reader font (Mekorot 1.4.1 slow GPOS, fixed 1.4.2 #6984 9.12 after reporter commit 37b9a7e8e 8.12).
 running: cb75f8faa (first commit after 3.50.1 bump) measure -> out/bump.log; Mekorot 1.4.1 vs 1.4.2 para probe next
 next: write prbody/7777-fix (expected NOT READY + NEEDS REPORT unless bump split shows app regression)
+heartbeat: 2026-12-18T11:28:39Z (loop)
