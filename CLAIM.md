@@ -20,3 +20,4 @@ next: counts, ui_lint, merge-tree vs open PRs, real shots per SHOTS.md, final br
 progress 2026-12-18T10:22:27Z:
 - shots env ready (WPE/lunar libs/libjpeg, library v41 DB verified); worktree /home/user/shotwt (detached upstream/dev) with integration_test/shots_7786_test.dart (local only; copy at /home/user/shots)
 - running BEFORE shots: bash /home/user/shots/run_phase.sh before (log /home/user/shots/run_before.log); then checkout c3323a75b in shotwt and run 'after'
+heartbeat: 2026-12-18T10:29:09Z (loop)
