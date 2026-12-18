@@ -1,0 +1,3 @@
+Ref1,Ref2,Type,bucket,est_precision,method,unique_shared_bigrams,first_match_pos,rivals,heRef1,heRef2,meiri_start,gemara_start
+Meiri on Sanhedrin 88b:9,Sanhedrin 88b:17,commentary,B,0.887,shared-bigrams-same-amud,4,1,0,"מאירי על סנהדרין,  פח:, ט","סנהדרין, פח:, יז",מה שכתבנו בלולב שמאחר שאין צריך אגד אם הוסיף בו מין חמישי לא נעשה,"בלולב, מאי סבירא לן? אי סבירא לן דלולב אין צריך אגד, האי לחודיה קאי"
+Meiri on Sanhedrin 88b:11,Sanhedrin 88b:17,commentary,D,0.466,shared-bigrams-same-amud,1,45,0,"מאירי על סנהדרין,  פח:, יא","סנהדרין, פח:, יז",גדולי המפרשים נוטים לומר שבכלם כל המוסיף פסל ואפילו הזקן נהרג עליה ולא נאמרה,"בלולב, מאי סבירא לן? אי סבירא לן דלולב אין צריך אגד, האי לחודיה קאי"

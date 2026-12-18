@@ -1,0 +1,3 @@
+Ref1,Ref2,Type,bucket,est_precision,method,unique_shared_bigrams,first_match_pos,rivals,heRef1,heRef2,meiri_start,gemara_start
+Meiri on Gittin 50b:2,Gittin 50b:7,commentary,C,0.739,shared-bigrams-same-amud,3,7,0,"מאירי על גיטין,  נ:, ב","גיטין, נ:, ז","ומ""מ לענין ביאור סוגיא הם תירצוה בבעלי חוב ותנו בחובי קאמר ויצא עליהם שטר",הכא במאי עסקינן – בבעל חוב. והא ״תנו״ קאמר! ״תנו״ בחובי.
+Meiri on Gittin 50b:3,Gittin 50b:4,commentary,C,0.739,shared-bigrams-same-amud,2,12,0,"מאירי על גיטין,  נ:, ג","גיטין, נ:, ד",ויש מי שכתב לדעת זו דדוקא בתנו קרקע שוה מאתים וכו' אבל אם אמר,"אמר ליה מר קשישא בריה דרב חסדא לרב אשי, תא שמע, שכיב מרע שאמר:"
