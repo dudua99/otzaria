@@ -16,3 +16,4 @@ next: related tests branch vs base, ui_lint, merge-tree vs open PRs, shots, prbo
 running: /tmp/w/suite.sh <repo> <log> = flutter test -j 1 test/search test/semantic_search test/design_system/responsive/search_tools_responsive_test.dart on branch then base (../base worktree with the new test copied)
 next: counts, shots (notes/linuxshots/SHOTS.md) -> qa-shots/7441, prbody/7441-fix
 heartbeat: 2026-12-18T14:20:38Z (loop)
+2026-12-18T14:33:49Z done: prbody/7441-fix fc11c04a644c22c047e92d18f75c712bfbb68f5c (branch fix/filter-tree-keep-at-scopes-7441 @ b190be0bd, shots qa-shots/7441 @ 6d1a15fcf)
