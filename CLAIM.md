@@ -46,3 +46,4 @@ heartbeat: 2026-12-18T00:25:05Z (loop)
 heartbeat: 2026-12-18T00:40:07Z (loop)
 heartbeat: 2026-12-18T00:55:10Z (loop)
 heartbeat: 2026-12-18T01:10:13Z (loop)
+- 2026-12-18T01:24:04Z: container rebooted AGAIN (v2 killed at 73% of appendOtzariaLines). Switched to /home/user/work/stage_v2.sh: one gradle task at a time (-x all others), checkpoint copy of v2/build to /home/user/work/v2ckpt after each task >=4 min, markers in /home/user/work/v2stage. AFTER A REBOOT: just rerun 'nohup setsid bash /home/user/work/pipe_v2.sh > /home/user/work/pipe_v2.log 2>&1 &' (it resumes; stage_v2 restores the checkpoint if a task was interrupted) and restart the heartbeat loop.
