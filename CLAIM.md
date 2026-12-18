@@ -10,3 +10,4 @@ wip: wip/fix-7663r2 3700c6b57
 done so far:
 - merged upstream/dev e9d50c3de into c44385898 (db6b83975); tests 336b67c77 fail on old code (2 new); fix 3700c6b57 -> file passes 7/7
 next: related suites branch vs base, analyze/format/ui_lint, merge-tree with #6368/#7528, BODY/VERDICT
+heartbeat: 2026-12-18T08:42:26Z (loop; related suites running: /tmp/branch.log, /tmp/base.log)
