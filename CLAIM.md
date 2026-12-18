@@ -8,3 +8,8 @@ done so far:
 - branch = e7a52f166 (old PR head) + merge upstream/dev 1ac6201a7 (9fe0b8a69), + test commit (4 tests in in_process_tab_drop_close_test.dart group #7715)
 - env: apt install libgtk-3-dev needed for super_native_extensions build hook
 next: run tests on old head (expect 3 fail), then fix: conditional close (onlyIf) through ViewWindowEntry.requestClose -> closeHandler -> ViewWindowCloseFlow.run, re-checked after queue/confirm/flush right before endSession; condition = same bloc not closed, tabs empty, no pending AddTab/OpenOrFocusTab (TabsBloc.hasPendingOpens)
+2026-12-18T08:36:40Z progress
+wip: wip/fix-7715r2 bb425e9ea
+done so far:
+- tests 86eb09830: 3 of 4 new tests FAIL on old head e7a52f166 (+merge), all pass after fix bb425e9ea; round-1 suites (in_process_tab_drop_test, tab_context_menu_test) pass
+next: flutter analyze + related suites -j1 (test/core/windowing test/navigation test/tabs) on branch vs upstream/dev worktree ../base; ui_lint; merge-tree with #7417/#7074; then prbody/7715r2-fix
