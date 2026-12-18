@@ -11,3 +11,7 @@ next: failing test (tree/filtering), fix default expansion to include scope face
 - reproduced: test/search/search_tree_at_scope_selection_test.dart fails on dev (רשב"א row gone after tapping בית יוסף; counts intact) — cause: auto-expansion only by currentFacets (a0e6846a3)
 - fix pushed: fix/filter-tree-keep-at-scopes-7441 @ e821533df77c799f55f5f361a8c9961379679d5b (wip/fix-7441 holds an older draft, ignore)
 next: related tests branch vs base, ui_lint, merge-tree vs open PRs, shots, prbody
+2026-12-18T14:05:35Z progress:
+- branch fix/filter-tree-keep-at-scopes-7441 @ b190be0bd (3 commits: test, fix, narrowing to avoid conflict with #7599); test fails on dev line 239, passes on branch; ui_lint exit 0; merge-tree clean vs dev, #7599, #7085
+running: /tmp/w/suite.sh <repo> <log> = flutter test -j 1 test/search test/semantic_search test/design_system/responsive/search_tools_responsive_test.dart on branch then base (../base worktree with the new test copied)
+next: counts, shots (notes/linuxshots/SHOTS.md) -> qa-shots/7441, prbody/7441-fix
