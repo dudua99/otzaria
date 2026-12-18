@@ -443,3 +443,5 @@ test/attached_libraries/update/attached_update_artifact_planner_test.dart | kept
 test/data_providers/database_library_provider_has_book_test.dart | kept | T3 18.12 full read (5): hasBook official cache, user cache, user DB fallback, official DB fallback, not found.
 RELEASED by T3 (claimed, NOT read — free to take): test/data_providers/db_read_admission_test.dart test/library/services/parallel_editions_service_test.dart test/library/view/library_reload_availability_test.dart test/library/view/book_preview_pdf_scrollbar_test.dart 
 ## T3 18.12 09:13Z — run end. This run in ta9: 73 scan-level files read in full (all kept; findings above); 13 claimed files released; ~116 still scan-level only.
+
+## T3 18.12 09:13Z — run continues (previous "run end" lines were premature); CLAIMS (re-takes the 4 released): db_read_admission_test.dart parallel_editions_service_test.dart library_reload_availability_test.dart book_preview_pdf_scrollbar_test.dart enable_wal_best_effort_test.dart library_list_row_white_selected_test.dart line_content_encoder_test.dart attached_update_delta_applier_test.dart 
