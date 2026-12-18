@@ -437,3 +437,9 @@ RELEASED by T3 (claimed, NOT read — free to take): test/library/view/library_b
 ## T3 18.12 09:12Z — run end (final). 69 ta9 scan-level files read in full this run; 9 claimed files released; ~120 ta9 files still scan-level only.
 
 ## T3 18.12 09:13Z — (time left; run continues) CLAIMS: book_title_search_diagnostics_test.dart library_refresh_settlement_test.dart attached_update_artifact_planner_test.dart database_library_provider_has_book_test.dart db_read_admission_test.dart parallel_editions_service_test.dart library_reload_availability_test.dart book_preview_pdf_scrollbar_test.dart 
+test/data/repository/book_title_search_diagnostics_test.dart | kept | T3 18.12 full read (9): fake-async stage timing, stall log + resolved, single stall record for concurrent stalls, bounded sample + one timer, unsampled activity, empty catalog once, failure counted.
+test/library/bloc/library_refresh_settlement_test.dart | kept | T3 18.12 full read (5, #4609): merged refresh settles ids separately, close cancels queued, failure id only, recovery rebuilds, userContentChanged carried.
+test/attached_libraries/update/attached_update_artifact_planner_test.dart | kept | T3 18.12 full read (15 incl. loop): delta choice/version/hashing once/fallbacks/32-bit/ceiling/cache invalidation/retry after failed hash.
+test/data_providers/database_library_provider_has_book_test.dart | kept | T3 18.12 full read (5): hasBook official cache, user cache, user DB fallback, official DB fallback, not found.
+RELEASED by T3 (claimed, NOT read — free to take): test/data_providers/db_read_admission_test.dart test/library/services/parallel_editions_service_test.dart test/library/view/library_reload_availability_test.dart test/library/view/book_preview_pdf_scrollbar_test.dart 
+## T3 18.12 09:13Z — run end. This run in ta9: 73 scan-level files read in full (all kept; findings above); 13 claimed files released; ~116 still scan-level only.
