@@ -288,3 +288,7 @@ test/indexing/indexing_resource_mode_listener_test.dart | kept | T1 18.12 full r
 ## RUN T3 18.12 04:20Z upstream/dev 1ac6201a7
 QA: nothing pending (only ta13-22 -fix lacks -qa and it is NOT READY = coordinator decision; NOT READY -qa ta13-2, ta6-4, ta6-5 have no fix request).
 Audit: ta11/ta12/ta13 have no unaudited file; ta14 skipped (T2 pushed its ledger 04:05Z). All 2934 *_test.dart under test/ are in a ledger except 7, all still touched by an open PR (#3442 #6368 #6385 #6554 #6969 #7085 open; #6918 #7273 closed but each of those files also has an open PR). Nothing left to audit.
+
+## RUN T3 18.12 10:20Z upstream/dev 1ac6201a7 (unchanged since previous run)
+QA: nothing pending (only ta13-22 -fix lacks -qa and it is NOT READY = coordinator decision; NOT READY -qa ta13-2, ta6-4, ta6-5 have no fix request).
+Audit: all 2934 *_test.dart under test/ are in a ledger or on the open-PR skip list. Nothing left to audit.
