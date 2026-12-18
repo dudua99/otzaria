@@ -559,3 +559,24 @@ test/text_book/view/toc_target_context_menu_test.dart | kept | T2 18.12 full rea
 batch ta1-13: branch test/audit-text-book-view-ta1-13 541400d9d (base 1ac6201a7), prbody/ta1-13-fix READY. 105 view/ root files 1464→1462/0/0, coverage 0 lost (+445).
 
 ## RUN T2 18.12 08:14Z — T2 also CLAIMS the next 8 view/ root files by size: alt_toc_sidebar_shared_line_test.dart alt_toc_sidebar_structure_chips_test.dart heading_section_context_menu_test.dart reader_mishnah_progress_test.dart commentators_tab_nav_test.dart commentary_list_base_empty_state_test.dart text_book_screen_user_book_reload_test.dart splited_view_toggle_commentators_pane_test.dart . Others: skip them; remaining 28 view/ root files are free.
+
+## RUN T2 18.12 08:41Z — the 18 claimed view/ root files read in full → batch ta1-14.
+test/text_book/view/alt_toc_sidebar_dibburim_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_list_base_external_type_selection_test.dart | batch ta1-14 | T2 18.12 full read: FIX-WEAK :106 (name promised the empty-type message; input had a matching link) — now type linked only on another line; mut: SizedBox instead of message
+test/text_book/view/commentary_list_base_collapse_all_test.dart | kept | T2 18.12 full read
+test/text_book/view/reader_page_keys_test.dart | kept | T2 18.12 full read
+test/text_book/view/source_link_context_menu_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_panel_compact_spacing_test.dart | kept | T2 18.12 full read (name 'חמש פעולות' stale since #7157 — 4 actions; wrap path still caught on touch)
+test/text_book/view/text_book_toolbar_overflow_test.dart | kept | T2 18.12 full read
+test/text_book/view/alt_toc_sidebar_linkless_toggle_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentary_list_compact_toolbar_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_escape_clears_search_test.dart | kept | T2 18.12 full read
+test/text_book/view/alt_toc_sidebar_shared_line_test.dart | kept | T2 18.12 full read
+test/text_book/view/alt_toc_sidebar_structure_chips_test.dart | kept | T2 18.12 full read
+test/text_book/view/heading_section_context_menu_test.dart | kept | T2 18.12 full read
+test/text_book/view/reader_mishnah_progress_test.dart | kept | T2 18.12 full read
+test/text_book/view/commentators_tab_nav_test.dart | batch ta1-14 | T2 18.12 full read: REMOVE-DUP :335 'הלוך-ושוב סימטרי' (= :194 + :201, 3 muts)
+test/text_book/view/commentary_list_base_empty_state_test.dart | kept | T2 18.12 full read
+test/text_book/view/text_book_screen_user_book_reload_test.dart | kept | T2 18.12 full read (:136 name says 'same position', not asserted; strengthening tried — tab index resets to 0 in widget env; clone() covered in test/tabs/models)
+test/text_book/view/splited_view_toggle_commentators_pane_test.dart | kept | T2 18.12 full read
+batch ta1-14: branch test/audit-text-book-view-ta1-14 241e88eb0 (base 1ac6201a7), prbody/ta1-14-fix READY. 105 view/ root files 1464→1463/0/0 (2 runs); coverage of touched code identical; calendar-alerts coverage varies run-to-run (toc_navigator_expansion_menu_test alone: 62 vs 98 lines).
