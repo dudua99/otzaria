@@ -13,3 +13,7 @@ progress 2026-12-18T10:07:59Z:
 - env: needs apt libgtk-3-dev for super_native_extensions native asset build; flutter 3.50.1 at /home/user/flutter
 - plan: reuse ReadingScreen.rememberSelectionBeforePageHide/restoreSelectionAfterPageShow (#6946) in MainWindowScreen._handleFindRefOpen
 next: implement fix in lib/navigation/view/main_window_screen.dart _handleFindRefOpen
+progress 2026-12-18T10:14:09Z:
+- wip/fix-7786 c3323a75b: test + fix (fix in MainWindowScreen._handleFindRefOpen: rememberSelectionBeforePageHide before dialog, restoreSelectionAfterPageShow after). Test passes on branch, fails on dev.
+- running related suites (-j 1) on branch then base (/home/user/base): cmd bash /tmp/runrel.sh <dir> <log> over test files importing main_window_screen/reading_screen/find_ref_dialog + test/find_ref
+next: counts, ui_lint, merge-tree vs open PRs, real shots per SHOTS.md, final branch fix/find-ref-keep-selection-7786 (test commit then fix commit), prbody/7786-fix
