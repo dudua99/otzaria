@@ -7,3 +7,6 @@ done so far:
 next: setup flutter, read fix, reproduce on dev
 - 2026-12-18T11:24:49Z fail-on-base proven (compile: API missing), 4/4 pass on branch 96a9be5ee; gtk dev libs installed (apt libgtk-3-dev) for native assets
 next: perf probe huge selection, analyze/format/ui_lint, related suites branch vs base, merge-tree
+- 2026-12-18T11:29:03Z pushed QA commit 5b2eec0c1 (preview: layout only first 1000 chars; 1.24M-char selection 2983ms->33ms, dev 2205ms) to branch + wip/qa-7771; analyze/format clean, ui_lint 0 new
+running: /tmp/run.sh otzaria|base = flutter test -j 1 over 200 test files importing the touched importers
+next: compare counts, merge-tree vs open PRs, write prbody/7771-qa
