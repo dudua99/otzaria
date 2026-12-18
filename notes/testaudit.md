@@ -92,7 +92,7 @@ For EVERY test that is not KEEP, collect (this is the owner's explicit requireme
 
 ### 3a. Unported batches (READY, never opened as a PR) — port them first
 Port = cherry-pick the batch branch's own commits (oldest first: `git log --reverse --format=%H $(git merge-base upstream/dev <batch branch>)..<batch branch>`) onto the group branch. On a conflict or a failing test, the file changed on dev since: drop that cherry-pick and re-audit the file on current dev as a new batch (never force the old change). Run the touched files' tests after each ported batch. Its BODY.md rows (from `prbody/<key>-fix` / `-qa`) go into the group BODY.md with the NEW commit SHAs. Record `ported → ta<k>-g` in the ledger.
-- ta1: ta1-4 (QA never finished), ta1-15 (no QA yet). (ta1-13, ta1-14 are open PRs #7779, #7782 — leave them.)
+- ta1: ta1-4 (QA never finished), ta1-15 (QA READY 18.12 13:07Z, branch test/audit-text-book-widgets-ta1-15 @ 21aa42a7b). (ta1-13, ta1-14 are open PRs #7779, #7782 — leave them.)
 - ta2: ta2-4, ta2-5, ta2-6
 - ta4: ta4-25
 - ta5: ta5-3, ta5-4, ta5-10, ta5-12
