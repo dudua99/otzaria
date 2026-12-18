@@ -9,3 +9,4 @@ next: tests in test/navigation/reading_tab_strip_test.dart, then fix
 2026-12-18T00:26:00Z progress: wip/fix-7690d b2b9bc206 (test ed17e9d79 fails on 286767250: 5 of 7 new; fix passes; reading_tab_strip+custom_title_bar+side_panel 315/0 on branch). Design: mouse wins arena at 1px, starts drag at 10px, release before threshold = start+drop in same event; custom_title_bar pending selection deferred to microtask; hysteresis = Chromium movement threshold 16 since last swap (first swap exempt); Esc via HardwareKeyboard handler while dragging; _pointerCanceled replaces touchDrag.canceled.
 running: related suites branch vs base (../base7690 @ 286767250)
 next: counts, analyze/format/ui_lint, merge-tree vs dev + open PRs, branch fix/tab-drag-chromium-gaps-7690 push, prbody/7690d-fix
+heartbeat: 2026-12-18T00:41:18Z (loop)
