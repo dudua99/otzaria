@@ -9,3 +9,4 @@ next: merge upstream/dev into old branch -> feat/note-editor-move-7662-r2; write
 next: fix — dialog move callback returns bool (destination accepts; refuses when sidebar/tile target changed → dialog stays open); tile accepts live snapshot; sidebar captures categoryId for save; P3 passes live result to dialog; tags-only draft saved on move.
 - 2026-12-18T08:30:00Z fix committed 37bb29477 on wip/fix-7662r2; 26/26 in the 2 test files pass.
 next: related suites test/personal_notes (+ importers) branch vs base (upstream/dev 1ac6201a7 worktree /root/base), ui_lint, full flutter analyze, merge-tree vs open PRs, then prbody.
+done: prbody/7662r2-fix a6ab676b1 (branch feat/note-editor-move-7662-r2 @ 37bb29477713dea16931ca6f660ed1660920c58c) 2026-12-18T08:44:34Z
