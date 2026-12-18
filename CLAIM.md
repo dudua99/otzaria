@@ -10,3 +10,4 @@ done so far:
 - code read: AppTopBarLayout overlay (body at y=0, 8px reveal strip), PdfBookScreen NavSidePanel inside body; window_manager 181407ed SetFullScreen + WM_NCCALCSIZE (fullscreen: frameless->adjustNCCALCSIZE, maximized-before -> client=window=monitor).
 next: Linux real-app build per notes/linuxshots/SHOTS.md, capture fullscreen PDF + text book with side pane open (dev), log geometry of pane header vs window top.
 2026-12-18T13:30:01Z running: Linux real-app build + integration_test/shots_7494_test.dart (local only; logs /root/w/run_before.log) on upstream/dev a30fecf4d. env per SHOTS.md done (WPE+lunar libs, lib v41 DB).
+heartbeat: 2026-12-18T13:45:03Z (loop)
