@@ -283,3 +283,6 @@ test/widgets/misc/link_preview_scrollbar_edge_test.dart | kept | T2 17.12 full r
 
 ## T2 17.12 22:50Z — freed skip-list file (PR #7305 closed; no open PR touches it). T2 audits: test/widgets/smart_text/selection_grapheme_boundary_test.dart. Others: skip it.
 test/widgets/smart_text/selection_grapheme_boundary_test.dart | kept | T2 17.12 full read (5): #6828 drag over last letter selects it with its nikud (protected), engine positions snap to letter+mark cluster, flat-text cache across drags (perf guard), multi-box grapheme centre (incl. wrapped), mark after WidgetSpan. Siblings selection_fill_text_test / selection_hard_break_regression_test cover other cases.
+
+## T3 18.12 01:55Z — new file on upstream/dev e6d8b90c9
+test/widgets/feedback/scrollbar_target_label_test.dart | kept | T3 18.12 full read (1 test × light/dark): label Container decoration == theme.tooltipTheme.decoration and text color == tooltipTheme.textStyle.color (scrollbar_target_label.dart:61-69). Only test importing ScrollbarTargetLabelController; no parallel.
