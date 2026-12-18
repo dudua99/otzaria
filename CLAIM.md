@@ -244,3 +244,7 @@ test/user_content_import/user_content_importer_test.dart | batch ta10-20 (T2 17.
 test/user_content_import/user_links_loader_test.dart | kept | T2 17.12 full read (24): one-way linker, range windows both ways, attached-db side, SOURCE shown as commentary, #7088 deleted user book, separate read connection, #4852 group (protected), read lifecycle x2 entries, dedupeUserLinks.
 test/user_content_import/user_import_library_lifecycle_test.dart | kept | T2 17.12 (4): close waits for active import, queued op cancelled, close from restore queue, new op during close cancelled.
 batch ta10-20: branch test/audit-user-content-import-ta10-20 b869d4fac, prbody/ta10-20-fix READY (skip-list note). test/user_content_import 271→269/0, coverage 0 lost.
+
+## RUN T2 18.12 00:47Z — CLAIM (freed test/update files)
+QA: qa-ta10-20 done (prbody/ta10-20-qa READY). upstream/dev 5af2c4187.
+#6890 and #6841 are CLOSED (search API) and open #6840 (head 895392361, rebased) now touches only test/installer/*; none of the 69 open PRs (heads fetched, diffs read) touches these 8 skip-listed files → T2 audits them now: test/update/{latest_release,linux_installer,private_directory_check,signed_ready_to_install_reset,swap_recovery_guard,swap_recovery,update_trust_regression,verified_artifact}_test.dart.
