@@ -385,3 +385,18 @@ test/attached_libraries/update/attached_update_host_policy_test.dart | kept | T3
 test/empty_library/library_database_validation_test.dart | kept | T3 18.12 full read (6 incl. loop): requireHealthyDatabase legacy/supported/future/non-SQLite/truncated/damaged + raw import keeps installed DB.
 
 ## T3 18.12 08:53Z — CLAIMS the next 15 ta9 scan-level files: books_cache_seed_test.dart database_library_provider_divine_names_test.dart library_access_gate_test.dart book_search_match_kinds_test.dart book_preview_link_open_test.dart file_sync_service_compaction_test.dart wal_fallback_connection_test.dart database_compaction_test.dart library_breadcrumb_bar_test.dart library_narrow_category_cards_test.dart library_sync_button_checking_test.dart attached_update_source_pin_test.dart book_search_worker_test.dart text_book_repository_toc_source_test.dart zstd_archive_size_test.dart 
+test/data/cache/books_cache_seed_test.dart | kept | T3 18.12 full read (8): seedFromRows mapping/no-op/partial row/generation/clear/null categoryId/immutable list — distinct.
+test/data_providers/database_library_provider_divine_names_test.dart | kept | T3 18.12 full read (8): capability probe variants, spans by lineIndex, malformed span/cell fail loud, real wrapper logs+empty.
+test/library_update/library_access_gate_test.dart | kept | T3 18.12 full read (6; one Windows-only skip): exclusive run, idempotent resume, body/suspend failures release the gate.
+test/data/repository/book_search_match_kinds_test.dart | kept | T3 18.12 full read (9): per-kind match bits + LibraryMatchFilter showsBook/showsFolders/present — exact sets.
+test/library/view/book_preview_link_open_test.dart | kept | T3 18.12 full read (1, #2020): preview link opens target tab + navigates to reading.
+test/migration/sync/file_sync_service_compaction_test.dart | kept | T3 18.12 full read (4): compaction after addToDatabase off / folder delete / prune; no compaction when nothing removed. Different entry points from database_compaction_test (compactSqliteFile itself).
+test/migration/database/wal_fallback_connection_test.dart | kept | T3 18.12 full read (8 incl. loops). Note: 'מסד מצב משתמש קיים ומוגן כתיבה עדיין נקרא' relies on chmod 444 — under a root test runner the INSERT is not blocked (CI is not root).
+test/migration/database/database_compaction_test.dart | kept | T3 18.12 full read (8): thresholds, missing file, busy checkpoint returns false, retry shrinks, RO untouched, writable via wrapper.
+test/library/view/library_breadcrumb_bar_test.dart | kept | T3 18.12 full read (6): full/short chain, tap mid/home, current not tappable, narrow ellipsis, wide full, monotonic with 1/3 cap.
+test/library/view/library_narrow_category_cards_test.dart | kept | T3 18.12 full read (4): narrow card heights/positions with real font, text scale, wide unchanged.
+test/library/view/library_sync_button_checking_test.dart | kept | T3 18.12 full read (2 via brightness loop): checking state keeps the idle background, tooltip shown.
+test/attached_libraries/update/attached_update_source_pin_test.dart | kept | T3 18.12 full read (7): probe reads source, invalid source null, pin+JSON, mismatch on key/url/removal, TOFU for legacy, no source.
+test/data/repository/book_search_worker_test.dart | kept | T3 18.12 full read (7): worker == in-process ordering, FIFO, upload-once, supersede, dispose fallbacks.
+test/data/repository/text_book_repository_toc_source_test.dart | kept | T3 18.12 full read (1): official TOC cached, empty-once fallback, personal collision stays fresh — single end-to-end scenario.
+test/empty_library/zstd_archive_size_test.dart | kept | T3 18.12 full read (6+): multi-frame/split parts, skippable frames, no FCS/truncated, overflow, probe ceiling/FAT32, Talmud folder space.
