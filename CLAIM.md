@@ -217,3 +217,4 @@ ta11-4 ported → ta11-g (3eb7c8ee8→d4e0b7201)
 ta11-9 ported → ta11-g (b8ce6e656→44bc20126; a7edcc08f NOT picked: identical diff to ta11-4's 3eb7c8ee8, same test removed)
 ta11-5 ported → ta11-g (bd4639f04→f7a3419b1, picked last)
 ta11-10 ported → ta11-g (7bd8e02ce→e3fdb24f0, 6c01918cf→28938f582, 516a1e291→fc0c698cf)
+T3 18.12 14:20Z: group branch test/audit-ta11 @ f7a3419b1 pushed (10 commits). test/core dev 1511/10/2 → branch 1502/10/2; coverage 16838 = 16838, 0 lost; analyze/format clean. prbody/ta11-g-fix READY (all 142 files in ledger).
