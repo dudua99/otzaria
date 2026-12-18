@@ -300,3 +300,4 @@ ta13-3 ported → ta13-g (52c79356a→8d00e10fa)
 ta13-4 ported → ta13-g (2452b20df→8103244b3)
 ta13-12 ported → ta13-g (e7fd7278a→e1a4a8484; subject says "הסרת כפילות" as its QA corrected)
 T3 18.12 14:25Z: group branch test/audit-ta13 @ e1a4a8484 pushed (4 commits). find_ref+semantic_search dev 1954/6/1 → branch 1951/6/1; coverage 24885 = 24885, 0 lost; analyze/format clean; both dialog tests pass alone. prbody/ta13-g-fix READY (all files in ledger).
+CORRECTION T3: the '14:25Z' above is wrong; actual time 14:04Z.
