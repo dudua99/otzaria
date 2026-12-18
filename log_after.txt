@@ -1,0 +1,15 @@
+lib=/root/.local/share/otzaria/books
+dpr=2.0 platform=TargetPlatform.windows rail labels: [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+light search "CTRL + SHIFT + F": pointer=(1243.0,262.0) button L1216.4 T243.0 R1269.6 B281.0 bubble L1116.8 T215.0 R1270.0 B242.0 containsPointer=false overlapsButton=false lines=1.06x16 above: עיון button L1216.4 T177.0 R1269.6 B215.0 overlap=false label L1233.7 T218.0 R1252.3 B234.0 covered=16.0px | below: כלים button L1216.4 T309.0 R1269.6 B347.0 overlap=false label L1231.1 T350.0 R1254.9 B366.0 covered=0px
+indexing texts=0
+ready search_light window=1280x800
+light study "CTRL + R": pointer=(1243.0,196.0) button L1216.4 T177.0 R1269.6 B215.0 bubble L1173.7 T149.0 R1270.0 B176.0 containsPointer=false overlapsButton=false lines=1.06x16 above: איתור button L1216.4 T111.0 R1269.6 B149.0 overlap=false label L1228.6 T152.0 R1257.4 B168.0 covered=16.0px | below: חיפוש button L1216.4 T243.0 R1269.6 B281.0 overlap=false label L1227.6 T284.0 R1258.4 B300.0 covered=0px
+indexing texts=0
+ready study_light window=1280x800
+light library "CTRL + L": pointer=(1243.0,64.0) button L1215.0 T44.0 R1271.0 B84.0 bubble L1174.8 T17.0 R1270.0 B44.0 containsPointer=false overlapsButton=false lines=1.06x16 above: none | below: איתור button L1216.4 T111.0 R1269.6 B149.0 overlap=false label L1228.6 T152.0 R1257.4 B168.0 covered=0px
+indexing texts=0
+ready library_light window=1280x800
+dark search "CTRL + SHIFT + F": pointer=(1243.0,262.0) button L1216.4 T243.0 R1269.6 B281.0 bubble L1116.8 T215.0 R1270.0 B242.0 containsPointer=false overlapsButton=false lines=1.06x16 above: עיון button L1216.4 T177.0 R1269.6 B215.0 overlap=false label L1233.7 T218.0 R1252.3 B234.0 covered=16.0px | below: כלים button L1216.4 T309.0 R1269.6 B347.0 overlap=false label L1231.1 T350.0 R1254.9 B366.0 covered=0px
+indexing texts=0
+ready search_dark window=1280x800
+finished
