@@ -2,3 +2,10 @@
 instructions: FIX.md + notes/7771.md
 done so far: claimed
 next: flutter setup, read selected_text_drag.dart + super_native_extensions windows drag image
+2026-12-18T10:39:15Z progress
+wip: wip/fix-7771 b8f566def (2 commits on upstream/dev 1ac6201a7)
+done so far:
+- Windows path: packages/super_native_extensions/rust/src/win32/drag.rs:184-212 (combined image, SHDRAGIMAGE size = image px, ptOffset*dpr) + lib/src/drag_internal.dart:20-48 (scale = image.devicePixelRatio ?? 1)
+- test/text_book/view/selection/selected_text_drag_preview_test.dart: 4 pass on branch, compile-fail on dev
+- env: Flutter 3.50.1 /opt/flutter, apt libgtk-3-dev needed for native assets
+next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, Linux shots of old/new preview -> qa-shots/7771, prbody/7771-fix
