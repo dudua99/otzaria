@@ -283,3 +283,4 @@ Audit: ta11–ta14 have no unaudited file. 5 new test files merged to dev 01:27�
 Skip list: 7 unledgered files remain, all still touched by an open PR. Dev unchanged 02:00–02:30Z. Nothing left to audit.
 
 CLAIM T1 18.12 03:40Z: test/indexing/indexing_resource_mode_listener_test.dart (new on upstream/dev f8b889ec5) — auditing now
+test/indexing/indexing_resource_mode_listener_test.dart | kept | T1 18.12 full read (1): the only test of indexingResourceModeListener (prod: main_window_screen.dart:3711); exact verify(...).called(3) for economy/normal/automatic + verifyNever(SetEconomyIndexing) (#7735: no engine swap mid-book). The IndexingBloc side (IndexingResourceModeChanged handler) is tested separately in bloc/indexing_bloc_test.dart:1632+ — different unit. 1/1 on dev 926007d86.
