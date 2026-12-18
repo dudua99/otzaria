@@ -28,3 +28,8 @@ heartbeat: 2026-12-18T10:19:00Z (loop)
 heartbeat: 2026-12-18T10:34:03Z (loop)
 heartbeat: 2026-12-18T10:49:07Z (loop)
 heartbeat: 2026-12-18T11:04:09Z (loop)
+progress 2026-12-18T11:20Z:
+- v1 DONE 218 min (/home/user/work/v1/build/seforim.db; log: TY 'Boaz books=58 leaves=1472, Yachin books=63 leaves=4179')
+- :sefariasqlite:jvmTest on 5d19027d: 1348 passed / 0 failed / 0 skipped
+- phase now: v2 full RUNNING since 11:15Z (log /home/user/work/v2.log) via /home/user/work/pipe_rest.sh (resumable via done.* markers; rerun: nohup setsid bash /home/user/work/pipe_rest.sh > /home/user/work/pipe_rest.log 2>&1 &); then cmp, compress v1/v2, producePatchAndVerify
+- next after pipeline: python3 -I /home/user/work/ana/ana7611.py on v1/v2 (NOTE: cmp/ana need plain DBs -> ana must run BEFORE compress or decode zstd), DELTA.md, BODY_SL.md, VERDICT READY
