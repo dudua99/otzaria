@@ -297,3 +297,6 @@ test/navigation/reading_tab_strip_inline_drag_test.dart | kept | T2 17.12 full r
 test/shortcuts/find_result_shortcuts_test.dart | kept | T3 17.12 full read (1 macOS test, #7440 widget): F3 caught before the reader binding, settings change applies at once (f8), alt+a with Option character left to the text field (handled false, focus kept, book binding not fired). Only test of FindResultShortcuts. Gap noted (not a weak test): onPrevious / shift+F3 path has no test
 T3 17.12 07:47Z: no unaudited test file left in ta8.
 CORRECTION T3: the clock times in the T3 17.12 lines above after 07:20Z are approximate; real times = commit times (run 07:20–07:40Z).
+
+## T3 18.12 01:55Z — new file on upstream/dev e6d8b90c9
+test/settings/tabs/about_tour_neutral_icons_test.dart | kept | T3 18.12 full read (2, #7730 in file comment): About tab — no sparkle, exactly one OtzariaIcons.book_24_regular (about_settings_tab.dart:625); TourTooltipCard — no sparkle, one lightbulb (tour_tooltip_card.dart:85). Other AboutSettingsTab/TourTooltipCard tests (offline_donation_dialog, tour_cards_direction, tour_overlay_short_window, tour_welcome_card_narrow) assert no icons. No dup.
