@@ -1,0 +1,332 @@
+# Test files touched by OPEN upstream PRs — rebuilt by T3 18.12 17:56Z from git (refs/pull/N/head of the 55 open PRs, diff vs merge-base with upstream/dev 12f37c22c).
+# Format like testaudit-openprs.txt: '<path> #<PR>'. The old list still blocks files of closed PRs (#6918, #7073, #7241-7243, #7256, #7259, #7262, #7273-7277, #7286, #7289, #7293, #7294, #7296-7298, #7301-7305, #7307-7311 ...).
+# Files freed (listed in testaudit-openprs.txt, no open PR touches them now, not yet audited in any claim/ta* ledger) are at the end.
+
+test/app_scope/external_activation_service_test.dart #6319
+test/app_scope/external_activation_service_test.dart #6368
+test/app_scope/external_activation_service_test.dart #6385
+test/attached_libraries/attached_library_folder_location_panel_test.dart #6385
+test/attached_libraries/attached_library_folder_location_test.dart #6385
+test/attached_libraries/attached_library_location_panel_test.dart #6385
+test/attached_libraries/attached_library_location_test.dart #6385
+test/attached_libraries/attached_library_portability_test.dart #6385
+test/book_common/commentary_opening_action_test.dart #6220
+test/book_common/reader_highlights_test.dart #3036
+test/book_common/repository/book_chronology_repository_test.dart #7801
+test/book_common/selection/selection_hit_test_test.dart #3036
+test/book_common/utils/commentator_identity_2704_test.dart #3442
+test/book_common/utils/commentator_name_matching_test.dart #3442
+test/book_common/utils/commentator_name_matching_test.dart #6554
+test/book_common/utils/default_commentators_reading_order_test.dart #7801
+test/book_common/utils/link_anchor_commentator_tiers_test.dart #7669
+test/book_common/utils/link_anchor_head_letter_test.dart #7669
+test/book_common/utils/link_anchor_marker_pairs_test.dart #7669
+test/book_common/utils/link_anchor_marker_spacing_test.dart #7669
+test/book_common/utils/link_anchor_markers_test.dart #7669
+test/book_common/utils/link_anchor_round4_test.dart #7669
+test/core/external_uri_router_test.dart #3036
+test/data_providers/db_read_worker_test.dart #3442
+test/data_providers/seforim_optional_tables_test.dart #3442
+test/data_providers/sqlite_schema_gate_index_test.dart #6283
+test/design_system/responsive/search_tools_responsive_test.dart #7792
+test/find_ref/find_ref_format_choice_test.dart #7655
+test/find_ref/find_ref_format_safety_test.dart #7655
+test/find_ref/find_ref_format_visual_test.dart #7655
+test/find_ref/find_ref_personal_books_refresh_test.dart #6319
+test/find_ref/find_ref_personal_books_refresh_test.dart #6368
+test/find_ref/find_ref_personal_books_refresh_test.dart #6385
+test/find_ref/find_ref_visibility_test.dart #6283
+test/find_ref/helpers/find_ref_format_harness.dart #7655
+test/fixtures/mikra_structure_vectors.json #2788
+test/fixtures/mikra_structure_vectors.json #6355
+test/fixtures/mikra_structure_vectors.json #6356
+test/flutter_test_config.dart #7799
+test/indexing/bloc/indexing_bloc_test.dart #6283
+test/indexing/repository/indexing_repository_test.dart #6283
+test/indexing/repository/search_exclusions_native_test.dart #6283
+test/installer/download_assistant_macos_workflow_test.dart #6319
+test/installer/download_assistant_macos_workflow_test.dart #6368
+test/installer/download_assistant_macos_workflow_test.dart #6385
+test/installer/installer_scripts_test.dart #6319
+test/installer/installer_scripts_test.dart #6368
+test/installer/installer_scripts_test.dart #6385
+test/installer/installer_scripts_test.dart #6840
+test/installer/installer_scripts_test.dart #7792
+test/installer/product_identity_test.dart #6840
+test/installer/product_identity_version_test.dart #6840
+test/installer/release_packaging_test.dart #6319
+test/installer/release_packaging_test.dart #6368
+test/installer/release_packaging_test.dart #6385
+test/library/hidden/hidden_library_store_test.dart #6283
+test/library/view/grid_items_test.dart #6147
+test/library/view/shelf_description_test.dart #6147
+test/library_update/library_chain_verification_test.dart #7375
+test/library_update/library_update_bloc_mirror_companions_test.dart #7763
+test/library_update/library_update_bloc_mirror_test.dart #7763
+test/library_update/library_update_bloc_test.dart #7763
+test/library_update/library_update_repository_test.dart #7375
+test/library_update/mirror/library_mirror_companions_integration_test.dart #7763
+test/library_update/mirror/library_mirror_semantic_vectors_test.dart #7763
+test/library_update/mirror/library_mirror_update_coordinator_test.dart #7763
+test/marker/marker_book_cache_test.dart #3036
+test/marker/marker_display_variants_test.dart #3036
+test/marker/marker_legacy_import_test.dart #3036
+test/marker/marker_notes_section_test.dart #3036
+test/marker/marker_paint_test.dart #3036
+test/marker/marker_palette_test.dart #3036
+test/marker/marker_pdf_test.dart #3036
+test/marker/marker_range_edit_test.dart #3036
+test/marker/marker_reader_menu_test.dart #3036
+test/marker/marker_repository_test.dart #3036
+test/marker/marker_screen_test.dart #3036
+test/marker/marker_selection_test.dart #3036
+test/marker/marker_test_helpers.dart #3036
+test/marker/marker_text_format_test.dart #3036
+test/migration/commentators_for_reference_test.dart #3442
+test/navigation/bottom_nav_labels_test.dart #7792
+test/navigation/find_ref_selection_keep_test.dart #7796
+test/navigation/main_window_attached_book_reveal_test.dart #6319
+test/navigation/main_window_attached_book_reveal_test.dart #6368
+test/navigation/main_window_attached_book_reveal_test.dart #6385
+test/navigation/main_window_library_load_failure_test.dart #7792
+test/navigation/small_screens/small_screens_chrome_navigation_test.dart #7074
+test/navigation/small_screens/small_screens_fixture.dart #7792
+test/navigation/tab_thumbnail_tooltip_test.dart #7417
+test/navigation/tools_launcher_close_on_nav_test.dart #7792
+test/pdf_book/pdf_page_keys_test.dart #7793
+test/personal_notes/widgets/commentary_notes_section_test.dart #3036
+test/plugins/bloc/plugin_system_bloc_install_local_results_test.dart #7792
+test/plugins/bloc/plugin_system_bloc_install_permissions_test.dart #7792
+test/plugins/bloc/plugin_system_bloc_local_downgrade_test.dart #7792
+test/plugins/bloc/plugin_system_bloc_remote_close_test.dart #7792
+test/plugins/bloc/plugin_updates_cubit_test.dart #7792
+test/plugins/bridge/plugin_semantic_bridge_test.dart #6319
+test/plugins/bridge/plugin_semantic_bridge_test.dart #6368
+test/plugins/bridge/plugin_semantic_bridge_test.dart #6385
+test/plugins/models/plugin_store_trust_test.dart #7792
+test/plugins/plugin_audio_suspend_script_test.dart #7780
+test/plugins/services/bundled_plugin_seed_service_test.dart #7792
+test/plugins/services/plugin_archive_extractor_test.dart #7792
+test/plugins/services/plugin_fonts_test.dart #7684
+test/plugins/services/plugin_highlight_renderer_test.dart #3036
+test/plugins/services/plugin_installer_service_test.dart #7792
+test/plugins/services/plugin_trust_store_test.dart #7792
+test/plugins/services/plugin_trust_token_test.dart #7792
+test/plugins/services/plugin_trust_token_test_support.dart #7792
+test/plugins/services/plugin_update_check_service_test.dart #7792
+test/plugins/services/text_source_map_engine_test.dart #3036
+test/plugins/services/text_source_map_service_test.dart #3036
+test/plugins/storage/plugin_system_database_groups_test.dart #6368
+test/plugins/storage/plugin_system_database_groups_test.dart #6385
+test/plugins/view/plugin_correction_editing_test.dart #6601
+test/plugins/view/plugin_trust_dot_test.dart #7792
+test/plugins/view/plugin_update_chip_test.dart #7792
+test/printing/commentary_print_markers_test.dart #7669
+test/printing/printing_screen_export_profile_test.dart #6368
+test/printing/printing_screen_export_profile_test.dart #6385
+test/printing/printing_screen_file_export_test.dart #7800
+test/printing/printing_screen_output_test.dart #7800
+test/printing/printing_screen_print_progress_test.dart #7800
+test/printing/printing_screen_system_font_test.dart #7800
+test/printing/safer_print_service_test.dart #7800
+test/printing/shaped_text/pdf_shaped_font_test.dart #7800
+test/release/android_release_workflow_test.dart #6319
+test/release/android_release_workflow_test.dart #6368
+test/release/android_release_workflow_test.dart #6385
+test/release/release_draft_workflow_test.dart #6319
+test/release/release_draft_workflow_test.dart #6368
+test/release/release_draft_workflow_test.dart #6385
+test/search/comma_category_facet_test.dart #7599
+test/search/scope_tree_test.dart #6969
+test/search/search_dialog_test.dart #7533
+test/search/search_facet_filtering_book_filter_test.dart #7085
+test/search/search_facet_filtering_book_filter_test.dart #7599
+test/search/search_facet_filtering_rebuild_test.dart #7085
+test/search/search_navigation_tree_single_child_chain_test.dart #7599
+test/search/search_navigation_tree_test.dart #7085
+test/search/search_navigation_tree_test.dart #7599
+test/search/search_scope_menu_search_actions_test.dart #6969
+test/search/search_scope_menu_select_all_matches_test.dart #6969
+test/search/search_scope_menu_toggle_test.dart #7534
+test/search/search_tree_click_scrolls_results_test.dart #7737
+test/semantic_search/engine/onnx_semantic_engine_adapter_test.dart #7763
+test/semantic_search/semantic_data_paths_test.dart #6207
+test/semantic_search/semantic_drive_files_test.dart #7763
+test/semantic_search/semantic_mirror_update_test.dart #7763
+test/semantic_search/semantic_model_catalog_test.dart #7763
+test/semantic_search/semantic_release_locator_test.dart #7763
+test/semantic_search/semantic_search_repository_test.dart #7763
+test/semantic_search/semantic_test_support.dart #7763
+test/settings/engine/settings_repository_all_keys_test.dart #6319
+test/settings/engine/settings_repository_all_keys_test.dart #6368
+test/settings/engine/settings_repository_all_keys_test.dart #6385
+test/settings/l10n/settings_variable_labels_test.dart #7792
+test/settings/panels/hidden_books_panel_test.dart #6283
+test/settings/panels/semantic_data_panel_folder_actions_test.dart #6207
+test/settings/panels/semantic_data_panel_paths_test.dart #6207
+test/settings/panels/tools_management_panel_test.dart #7792
+test/settings/services/backup_import_merge_service_test.dart #3036
+test/settings/services/backup_restore_advanced_test.dart #3036
+test/settings/services/backup_service_test.dart #3036
+test/settings/services/backup_service_test.dart #6283
+test/settings/services/backup_service_test.dart #7792
+test/settings/services/category_commentators_service_test.dart #3442
+test/settings/services/per_book_commentary_open_test.dart #6220
+test/settings/services/per_book_settings_workspace_test.dart #7528
+test/settings/settings_repository_test.dart #7684
+test/settings/tabs/search_exclusions_visual_test.dart #6283
+test/settings/text_settings_scope_test.dart #7020
+test/settings/widgets/switch_settings_tile_test.dart #7709
+test/shortcuts/shortcut_validator_test.dart #3036
+test/support/recording_drive.dart #7763
+test/support/zstd_test_lib.dart #7799
+test/tabs/models/reading_snapshot_test.dart #3442
+test/tabs/models/searching_tab_new_search_test.dart #7533
+test/tabs/reading_screen_tab_peek_test.dart #7417
+test/text_book/bloc/commentary_links_no_not_found_flash_test.dart #3442
+test/text_book/bloc/hidden_commentator_visibility_test.dart #3442
+test/text_book/bloc/inline_notes_commentator_test.dart #3442
+test/text_book/bloc/links_load_failure_retry_test.dart #3442
+test/text_book/bloc/per_book_settings_reload_test.dart #6220
+test/text_book/bloc/text_book_bloc_test.dart #3442
+test/text_book/bloc/text_book_bloc_test.dart #7791
+test/text_book/bloc/text_book_bloc_test.dart #7799
+test/text_book/commentators_closed_library_test.dart #3442
+test/text_book/per_book_reading_metrics_test.dart #6319
+test/text_book/utils/mikra_dorot_test.dart #6356
+test/text_book/utils/mikra_selection_test.dart #2788
+test/text_book/utils/mikra_selection_test.dart #6355
+test/text_book/utils/mikra_selection_test.dart #6356
+test/text_book/utils/mikra_songs_test.dart #2788
+test/text_book/utils/mikra_songs_test.dart #6355
+test/text_book/utils/mikra_songs_test.dart #6356
+test/text_book/utils/mikra_structure_test.dart #2788
+test/text_book/utils/mikra_structure_test.dart #6355
+test/text_book/utils/mikra_structure_test.dart #6356
+test/text_book/utils/mikra_vectors_test.dart #2788
+test/text_book/utils/mikra_vectors_test.dart #6355
+test/text_book/utils/mikra_vectors_test.dart #6356
+test/text_book/utils/per_book_display_settings_test.dart #2788
+test/text_book/utils/per_book_display_settings_test.dart #6319
+test/text_book/utils/per_book_display_settings_test.dart #6355
+test/text_book/utils/per_book_display_settings_test.dart #6356
+test/text_book/utils/split_book_parts_test.dart #7691
+test/text_book/utils/view_mode_preferences_test.dart #7799
+test/text_book/view/combined_view/bookmark_highlight_layout_test.dart #6220
+test/text_book/view/combined_view/combined_book_screen_test.dart #7704
+test/text_book/view/combined_view/rashi_laaz_text_width_test.dart #6319
+test/text_book/view/commentary_list_base_available_order_test.dart #6554
+test/text_book/view/commentators_section_full_text_test.dart #7421
+test/text_book/view/commentators_tab_section_hover_test.dart #7421
+test/text_book/view/error_report_dialog_test.dart #6570
+test/text_book/view/page_shape/page_shape_category_commentator_matching_test.dart #3442
+test/text_book/view/page_shape/page_shape_settings_manager_category_test.dart #3442
+test/text_book/view/page_shape/page_shape_settings_panel_narrow_test.dart #7709
+test/text_book/view/page_shape/page_shape_settings_panel_test.dart #7684
+test/text_book/view/page_shape/page_shape_text_width_test.dart #6319
+test/text_book/view/page_shape/page_shape_unavailable_category_commentators_test.dart #7755
+test/text_book/view/page_shape/simple_text_viewer_menu_entries_test.dart #7669
+test/text_book/view/per_book_commentary_opening_test.dart #6220
+test/text_book/view/reader_line/mikra_reader_test.dart #2788
+test/text_book/view/reader_line/mikra_reader_test.dart #6355
+test/text_book/view/reader_line/mikra_reader_test.dart #6356
+test/text_book/view/selection/selected_text_copy_test.dart #7669
+test/text_book/view/split_book_edge_scroll_test.dart #7691
+test/text_book/view/text_book_bookmarks_navigation_test.dart #6316
+test/text_book/view/text_book_screen_actions_test.dart #7793
+test/text_book/view/text_book_screen_actions_test.dart #7799
+test/text_book/view/text_book_toolbar_overflow_test.dart #7791
+test/text_book/view/text_book_toolbar_overflow_test.dart #7799
+test/text_display/text_display_global_settings_test.dart #6368
+test/theme/app_surface_colors_test.dart #7792
+test/theme/contrast_matrix_test.dart #7792
+test/tools/author_lineage_test.dart #7623
+test/tools/biography_life_event_corpus_test.dart #6452
+test/tools/biography_life_event_display_test.dart #6452
+test/tools/biography_life_event_formatter_test.dart #6452
+test/tools/biography_life_event_layout_test.dart #6452
+test/tools/calendar/dialogs/calendar_print_dialog_options_test.dart #7655
+test/tools/calendar/dialogs/calendar_print_dialog_test.dart #7655
+test/tools/calendar/helpers/calendar_print_layouts_test.dart #7655
+test/tools/measurement_converter_coins_test.dart #7644
+test/tools/plugin_group_launcher_test.dart #7792
+test/tools/tool_catalog_test.dart #3036
+test/tools/tool_sort_mode_test.dart #6319
+test/tools/tool_sort_mode_test.dart #6368
+test/tools/tool_sort_mode_test.dart #6385
+test/tools/tools_launcher_panel_test.dart #6319
+test/tools/tools_launcher_panel_test.dart #6368
+test/tools/tools_launcher_panel_test.dart #6385
+test/tools/tools_launcher_panel_test.dart #7792
+test/tools/tools_launcher_safer_mode_test.dart #7792
+test/tzurat_hadaf/daf_data_repository_lock_test.dart #7799
+test/tzurat_hadaf/daf_reader_connections_test.dart #7791
+test/tzurat_hadaf/daf_reader_connections_test.dart #7799
+test/tzurat_hadaf/daf_selection_sources_test.dart #7799
+test/tzurat_hadaf/daf_source_coverage_resolver_test.dart #7799
+test/tzurat_hadaf/daf_source_coverage_test.dart #7799
+test/tzurat_hadaf/daf_target_test.dart #7799
+test/tzurat_hadaf/fixed_page_diagram_test.dart #7799
+test/tzurat_hadaf/fixed_page_presentation_test.dart #7799
+test/tzurat_hadaf/fixed_page_reader_cache_test.dart #7799
+test/tzurat_hadaf/fixed_page_source_entry_test.dart #7799
+test/tzurat_hadaf/fixed_page_unavailable_test.dart #7791
+test/tzurat_hadaf/fixed_page_unavailable_test.dart #7799
+test/tzurat_hadaf/integrated_page_test_support.dart #7799
+test/tzurat_hadaf/talmud_daf_availability_test.dart #7799
+test/tzurat_hadaf/talmud_daf_bloc_test.dart #7799
+test/tzurat_hadaf/talmud_daf_repository_test.dart #7799
+test/tzurat_hadaf/talmud_daf_strategy_test.dart #7799
+test/tzurat_hadaf/talmud_daf_test_support.dart #7799
+test/tzurat_hadaf/talmud_daf_view_test.dart #7791
+test/tzurat_hadaf/talmud_daf_view_test.dart #7799
+test/widgets/adaptive_side_pane_test.dart #2860
+test/widgets/commentary/commentary_head_letter_test.dart #7669
+test/widgets/lists/commentators_selection_panel_category_button_test.dart #3442
+test/widgets/misc/copy_with_link_test.dart #7705
+test/widgets/nav_rail_item_test.dart #7742
+test/widgets/navigation/nav_rail_tooltip_overlap_test.dart #7742
+test/widgets/smart_text/anchor_marker_display_contract_test.dart #7669
+test/widgets/smart_text/book_body_display_test.dart #6601
+test/widgets/smart_text/heading_levels_test.dart #7197
+test/widgets/smart_text/smart_text_highlight_whitespace_test.dart #3036
+
+## FREED (not audited yet) — 38 files
+test/data_providers/book_version_start_line_test.dart
+test/library/view/book_versions_dialog_test.dart
+test/library_update/startup_recovery_check_test.dart
+test/models/book_version_test.dart
+test/navigation/faded_tab_title_test.dart
+test/navigation/reading_tabs_side_panel_test.dart
+test/navigation/tab_tooltip_of_test.dart
+test/personal_notes/personal_note_editor_link_launch_test.dart
+test/personal_notes/personal_notes_backup_file_name_test.dart
+test/personal_notes/widgets/personal_note_editor_lifecycle_test.dart
+test/personal_notes/widgets/personal_note_link_dialog_line_tab_test.dart
+test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart
+test/plugins/services/plugin_network_optional_test.dart
+test/settings/services/custom_folders/custom_folders_panel_test.dart
+test/settings/text_column_width_screen_default_test.dart
+test/text_book/available_commentators_user_book_test.dart
+test/text_book/utils/commentators_context_menu_test.dart
+test/text_book/utils/section_source_links_test.dart
+test/text_book/view/combined_view/combined_view_context_menu_test.dart
+test/text_book/view/combined_view/commentator_menu_below_scroll_test.dart
+test/text_book/view/combined_view/heading_section_scroll_keeps_selection_test.dart
+test/text_book/view/heading_section_source_entry_test.dart
+test/text_book/view/page_shape/page_shape_sidebar_tabs_test.dart
+test/text_book/view/page_shape/simple_text_viewer_context_menu_test.dart
+test/text_book/view/toc_navigator_search_expansion_test.dart
+test/text_book/view/widgets/selection_gutter_painter_test.dart
+test/unit/settings/backup/backup_import_merge_test.dart
+test/unit/settings/backup/backup_merge_test.dart
+test/user_content_import/user_content_importer_test.dart
+test/user_content_import/user_import_library_lifecycle_test.dart
+test/user_content_import/user_import_library_test.dart
+test/user_content_import/user_links_loader_test.dart
+test/utils/highlight_primed_cache_test.dart
+test/widgets/context_overlay_panel_test.dart
+test/widgets/misc/app_cursors_test.dart
+test/widgets/smart_text/selection_grapheme_boundary_test.dart
+test/workspaces/workspace_delete_cleanup_test.dart
+test/workspaces/workspace_switcher_dialog_test.dart
