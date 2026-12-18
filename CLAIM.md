@@ -188,3 +188,4 @@ ta5: all 151 *_test.dart files of test/utils (upstream/dev 5af2c4187) are in the
 ported → ta5-g: ta5-3 (11 commits), ta5-4 (7 of 8), ta5-10 (2), ta5-12 (1) on test/audit-ta5 (base upstream/dev 1f3cddd86). ta5-4's 950c61dc3 (context_menu_optional_bloc_test) conflicted (file changed on dev: report entry is now a submenu) → dropped and re-audited on current dev as batch ta5-16: same removal ('נבנה בהצלחה גם כשאין TextBookBloc בעץ'), mutation buildCommentaryContextMenu → [] fails 2 remaining tests → commit 498ccfd1c.
 test/utils/context_menu_optional_bloc_test.dart | batch ta5-16 (re-audit after port conflict)
 test/utils 2620/46/0 base → 2599/46/0 branch (−21 = 19 removed + 2 merged).
+Group verified: test/audit-ta5 498ccfd1c, coverage 0 lines lost, analyze/format clean, no open upstream PR (55 checked) touches its files → prbody/ta5-g-fix READY (needs group QA: qa-ta5-g).
