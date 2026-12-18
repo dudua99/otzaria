@@ -11,3 +11,4 @@ next: perf probe huge selection, analyze/format/ui_lint, related suites branch v
 running: /tmp/run.sh otzaria|base = flutter test -j 1 over 200 test files importing the touched importers
 next: compare counts, merge-tree vs open PRs, write prbody/7771-qa
 heartbeat: 2026-12-18T11:39:43Z suites still running (branch ~965 tests in); merge-tree vs 77 open PRs: no new conflicts; issue #7771 open, 0 comments, no PR
+heartbeat: 2026-12-18T11:54:52Z suites running (base ~2289)
