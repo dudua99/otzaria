@@ -27,3 +27,4 @@ progress 2026-12-18T10:41:03Z:
 - shots: qa-shots/7786-real @ 62b185d3e (before selection 68->0 on open; after 68 kept open+closed)
 - base suite running (log /tmp/rel_base.log)
 next: base counts, write prbody/7786-fix
+heartbeat: 2026-12-18T10:44:12Z (loop)
