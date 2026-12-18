@@ -286,3 +286,5 @@ test/widgets/smart_text/selection_grapheme_boundary_test.dart | kept | T2 17.12 
 
 ## T3 18.12 01:55Z — new file on upstream/dev e6d8b90c9
 test/widgets/feedback/scrollbar_target_label_test.dart | kept | T3 18.12 full read (1 test × light/dark): label Container decoration == theme.tooltipTheme.decoration and text color == tooltipTheme.textStyle.color (scrollbar_target_label.dart:61-69). Only test importing ScrollbarTargetLabelController; no parallel.
+
+CLAIM T1 18.12 03:41Z: test/widgets/app_popup_submenu_hover_test.dart, test/widgets/text/rtl_text_field_mixed_line_end_tap_test.dart (new on upstream/dev) — auditing now
