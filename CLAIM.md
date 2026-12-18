@@ -12,3 +12,5 @@ next: counts, analyze/format/ui_lint, merge-tree, shots check, BODY/VERDICT → 
 
 progress 2026-12-17T23:50:27Z: QA commit 91597291d pushed to fix/settings-tile-narrow-stack-7664 (comment fix). analyze/format clean, ui_lint 0 new, merge-tree clean vs dev 5af2c4187 and all open PRs. Related suites (539 files) were killed by a worker restart at ~5224 tests (branch and base each 1 identical failure plugin_bridge_adapter_test); re-running detached: logs /tmp/qa64_*.log
 next: counts → BODY/VERDICT → prbody/7664b-qa
+
+progress 2026-12-18T00:21:27Z: REGRESSION found+fixed: settings_title_lines_test (2 SegmentedTile tests) failed on 73a4a8a70 (narrowHost:true for whole narrow mode → 3 lines at window 360). QA commit 524371aa6 pushed (narrowHost only when tile < 276). full suites still running (/tmp/qa64_*.log); then re-run test/settings/widgets + page_shape on 524371aa6
