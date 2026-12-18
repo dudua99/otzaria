@@ -217,3 +217,4 @@ WAIT-USER(18.12 NOT READY: no regression/leak in book-open data path, dev ≈ 0.
 WAIT-MAINT(18.12 10:18Z palmoni5 asked Y-PLONI + Nathaniel-260 whether to allow capture/recording from the report window; GIF already supported; no decision — do NOT implement) 7775 feature (#7775: screen recording in the report form)
 WAIT-MAINT(18.12 — already exists in dev: right-click "מעבר למקור: <ref>" in a commentary book (f8ca34e906, 17.11; headings #7280); answered palmoni5 on #7794 comment 7838731926; visible toolbar button only if maintainers want it) 7794 feature (#7794: way to go from a commentary to the base text)
 WAIT-MAINT(18.12 11:50Z Y-PLONI on PR #7796: "ההתנהגות הנוכחית תקינה" → waiting palmoni5; if rejected → close PR + issue) 7786-decision (#7786 / PR #7796)
+WAIT-MAINT(18.12 11:59Z Y-PLONI on PR #7755: worried about a wave of "my commentator was replaced" reports, asked palmoni5 — no action until palmoni5 decides) 7699-decision (#7699 / PR #7755)
