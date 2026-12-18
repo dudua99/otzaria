@@ -7,3 +7,4 @@ next: setup flutter, read QA_NOTES, run tests
 next: counts, fail-on-base, analyze/format/ui_lint, merge-tree, real shots per SHOTS.md
 2026-12-18T04:20:10Z progress: shots env ready (/root/shots: apt, WPE+lunar+libjpeg62, lib v41 verified); worktree /root/shots/app = upstream/dev 1ac6201a7; shots test integration_test/shots_7384v_test.dart (will be in prbody); BEFORE run started (bash /root/shots/run.sh before); related tests branch/base running
 next: AFTER = cherry-pick 65b411e7d on 1ac6201a7, run.sh after; then qa-shots/7384v-real + prbody/7384v-qa
+2026-12-18T04:37:45Z done: prbody/7384v-qa 34feb9af455df1c29c137bcbdf06b68a6dee0973 (READY; shots qa-shots/7384v-real 3f9aad19d; branch head 65b411e7d unchanged)
