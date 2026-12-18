@@ -599,3 +599,17 @@ Branch test/audit-text-book-widgets-ta1-15 21aa42a7b, prbody/ta1-15-fix READY. w
 ## RUN T1 18.12 15:21Z (one PR per group)
 ported → ta1-g: ta1-4 (2725d7202 → 742ea5282), ta1-15 (3f1ea3cd0 b1bb2480a 21aa42a7b → c124a0fbb fff67e932 0209c4974) on test/audit-ta1 (base upstream/dev 1f3cddd86). Touched files 154/0/0 green; page_shape+widgets base 538 → branch 530/0/0.
 CLAIM T1 18.12 15:50Z: the last 22 view/ root kept(scan) files (T2 left them free): commentary_anchor_scroll_test.dart commentary_item_title_visibility_test.dart commentary_list_base_open_filter_test.dart commentary_list_base_type_filter_test.dart commentary_list_scroll_reset_test.dart commentary_list_selection_sync_test.dart commentary_right_click_selection_test.dart commentary_search_focus_test.dart commentators_tab_zoom_test.dart note_error_report_test.dart search_result_in_note_test.dart section_source_link_test.dart selected_line_links_view_test.dart tabbed_commentary_panel_test.dart text_book_nav_panel_preserved_test.dart text_book_screen_actions_test.dart text_book_search_engine_route_test.dart text_book_search_screen_test.dart text_book_title_overflow_test.dart text_correction_editor_test.dart toc_navigator_screen_test.dart visible_indices_rebuild_gate_test.dart — full read now, new batches on test/audit-ta1. Others: skip them.
+## RUN T1 18.12 — batch ta1-16 (view/ root, on test/audit-ta1; base upstream/dev 1f3cddd86)
+test/text_book/view/commentators_tab_zoom_test.dart | kept | batch ta1-16
+test/text_book/view/visible_indices_rebuild_gate_test.dart | kept | batch ta1-16
+test/text_book/view/commentary_list_scroll_reset_test.dart | kept | batch ta1-16 (candidate NOT proven: 'הטעינה הראשונה אינה מאפסת - נכבד initialScrollIndex' cannot fail — first build always at index 0; making it bite needs an initial anchor scroll fixture)
+test/text_book/view/search_result_in_note_test.dart | kept | batch ta1-16
+test/text_book/view/text_book_nav_panel_preserved_test.dart | kept | batch ta1-16
+test/text_book/view/commentary_list_selection_sync_test.dart | batch ta1-16 (1 dup removed, e23184323)
+test/text_book/view/commentary_right_click_selection_test.dart | batch ta1-16 (2 dups of test/utils/context_menu_optional_bloc_test removed, d7156fdb3)
+test/text_book/view/commentary_list_base_type_filter_test.dart | batch ta1-16 (1 dup removed 96d26af76 + format 49ce43d1d)
+test/text_book/view/commentary_list_base_open_filter_test.dart | batch ta1-16 (1 dup removed, e1cf78dc3)
+PARTIAL (T1 18.12; every expect read, setups/fixtures not fully read — next run: finish, no ledger status yet): toc_navigator_screen_test.dart (1 strengthened 15dcc728c, 1 no-op removed 9e5a21bc3; read in full up to :420), selected_line_links_view_test.dart (1 dup removed, 6f4851867), text_correction_editor_test.dart, commentary_item_title_visibility_test.dart, note_error_report_test.dart, commentary_anchor_scroll_test.dart, tabbed_commentary_panel_test.dart, commentary_search_focus_test.dart, section_source_link_test.dart, text_book_title_overflow_test.dart, text_book_search_screen_test.dart.
+NOT STARTED: text_book_search_engine_route_test.dart, text_book_screen_actions_test.dart (only names/flagged lines seen).
+Open-PR check (55 open upstream PR heads fetched): none touches any file of test/audit-ta1/ta2/ta4/ta5.
+Group: test/audit-ta1 9e5a21bc3; prbody/ta1-g-fix IN PROGRESS. view/ root+page_shape+widgets 1999 → 1984/0/0; coverage 0 lost.
