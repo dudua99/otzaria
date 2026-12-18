@@ -17,3 +17,4 @@ progress 2026-12-18T09:00:11Z: analyze (full flutter analyze clean), format, ui_
 running: related suites (102 files) branch vs base; real shots BEFORE build in /home/user/shots (integration_test/shots_7665r2_test.dart — copy is in scratch, based on prbody/7665-shots test + split pane 210/360 via OpenTabInSidePane+UpdateSplitRatio, window 1000; 1200 = window 1280)
 next: AFTER shots (checkout bd81adae7 in shots worktree), push qa-shots/7665-real2, BODY/VERDICT
 heartbeat: 2026-12-18T09:09:35Z (loop)
+heartbeat: 2026-12-18T09:24:38Z (loop)
