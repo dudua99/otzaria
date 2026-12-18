@@ -8,6 +8,9 @@ done so far:
 - findings: Sefaria Yachin text has NO printed Boaz markers (419 '(X)' in Yachin, only 5 of 1474 linked Boaz notes coincide; no itags, no charLevelData on the 1588 Boaz<->Yachin links). So the Yachin anchor goes at the END of the linked Yachin line (consistent rule).
 - app (Otzaria dev link_anchor_markers.dart): side-0 anchor in the Yachin (source) line, label stored or heRef tail of the Boaz note.
 - phase: v1 full RUNNING since 07:33Z, log /home/user/work/v1.log, cmd: nohup setsid bash /home/user/work/pipe_v1.sh > /home/user/work/pipe_v1.log 2>&1 &
+- code DONE + pushed: dudua99/SeforimLibrary fix/boaz-sequential-labels-7611 @ 5d19027d (93f76b05 test fails before: leaves 8!=10, anchors 0!=9; 5d19027d fix; TY tests 10/10)
+- prbody/lib7611 pushed with VERDICT IN PROGRESS
 next:
-- code: TiferetYisraelAltTocPostProcess: Boaz leaf = sequential number (heRef tail), structure title renamed; Yachin side-0 link_anchor at end of linked Yachin line, label = Boaz number. Tests first (fail before), then fix; push to fork.
+- after v1: full :sefariasqlite:jvmTest on 5d19027d (not concurrently with a build)
 - then v2 full seeded with v1 FINAL buildstate, cmp, compress both, producePatchAndVerify, counts.
+progress 2026-12-18T07:39:23Z: code pushed, v1 running
