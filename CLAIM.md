@@ -35,3 +35,4 @@ progress 2026-12-18T11:20Z:
 - next after pipeline: python3 -I /home/user/work/ana/ana7611.py on v1/v2 (NOTE: cmp/ana need plain DBs -> ana must run BEFORE compress or decode zstd), DELTA.md, BODY_SL.md, VERDICT READY
 heartbeat: 2026-12-18T11:19:12Z (loop)
 heartbeat: 2026-12-18T11:34:15Z (loop)
+heartbeat: 2026-12-18T11:49:18Z (loop)
