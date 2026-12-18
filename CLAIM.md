@@ -8,3 +8,4 @@ next: setup flutter, read review, run tests
 next: test file on branch, then on old head 5c29eff9f+dev (copy test), related suites branch vs dev
 2026-12-18T09:41:34Z progress: 3 regression tests FAIL on 8b260a76d(old head+dev) lib, 5/5 PASS on branch bd489aea0. running related suites (/tmp/rel.txt: grep test for tantivy_data_provider|indexing_repository|indexing_bloc|indexing_warning) -j 1 on branch then dev
 heartbeat: 2026-12-18T09:56:35Z (loop)
+2026-12-18T10:00:14Z done: prbody/7676r2-qa 58d821bf8 (READY; branch head bd489aea0 unchanged, no commits pushed)
