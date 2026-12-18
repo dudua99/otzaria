@@ -8,8 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/find_ref/bloc/find_ref_bloc.dart';
 import 'package:otzaria/find_ref/repository/find_ref_repository.dart';
 import 'package:otzaria/find_ref/view/find_ref_dialog.dart';
-import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/models/books.dart';
 import 'package:otzaria/navigation/view/main_window_screen.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/text_book/view/selection/selected_text_copy.dart';
 import 'package:otzaria/text_book/view/text_book_screen.dart';
@@ -170,5 +172,36 @@ void main() {
     await shortcut(LogicalKeyboardKey.keyC);
     expect(copied, hasLength(2));
     expect(copied.last, copied.first);
+
+    // פתיחת תוצאה בטאב אחר: הדיאלוג נסגר והתוצאה נפתחת בטאב חדש. בחזרה
+    // לטאב המקורי הבחירה עדיין שם.
+    final tabs = tester.element(find.byType(MainWindowScreen)).read<TabsBloc>();
+    final original = tabs.state.currentTab! as TextBookTab;
+    await tester.tap(navButton('איתור'));
+    await settle();
+    expect(find.byType(FindRefDialog), findsOneWidget);
+    expect(selected(), before, reason: 'באיתור שנפתח שוב');
+    Navigator.of(tester.element(find.byType(FindRefDialog))).pop();
+    final result = TextBookTab(
+      book: TextBook(title: 'שמות'),
+      index: 0,
+      blocOverride: original.bloc,
+    );
+    // ה-TabsBloc של ה-fixture הוא Cubit מזויף שמתעלם מ-AddTab.
+    // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+    tabs.emit(
+      tabs.state.copyWith(tabs: [original, result], currentTabIndex: 1),
+    );
+    await settle();
+    expect(find.byType(FindRefDialog), findsNothing);
+    expect(tabs.state.currentTabIndex, 1);
+    expect(selected(), before, reason: 'אחרי פתיחת התוצאה בטאב אחר');
+    expect(owner.hasFocus, isFalse);
+
+    // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+    tabs.emit(tabs.state.copyWith(currentTabIndex: 0));
+    await settle();
+    expect(selected(), before, reason: 'בחזרה לטאב המקורי');
+    expect(owner.hasFocus, isTrue);
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 }
