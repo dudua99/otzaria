@@ -391,3 +391,5 @@ test/tzurat_hadaf/fixed_page_diagram_test.dart | kept | T2 17.12: v2 figure load
 test/tzurat_hadaf/talmud_daf_repository_test.dart | kept | T2 17.12 full read (19): font loader (assets, faces, extras, bold families, page faces, shared Rashi, retry, fallback) + repository open/version/list/identity/acquire/retry.
 test/tzurat_hadaf/integrated_page_database_test.dart | kept | T2 17.12 full read (80): holds/drain, index/edition validity, malformed-edition isolation, load-time checks, format 2 anchors, edition fonts. Load-time coverage tests (:661/:669/:678) overlap daf_source_coverage_test:44 at unit level but are the only guards of the DB load wiring (integrated_page_database.dart:489).
 Still skipped (open PR #7669): link_anchor_markers_test.dart, printing/commentary_print_markers_test.dart.
+
+CLAIM T1 18.12 03:23Z: test/book_common/report_menu_entry_test.dart (new on upstream/dev 1c7b571a1) — auditing now
