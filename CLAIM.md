@@ -623,3 +623,6 @@ STILL PARTIAL for next run (expects read, not every body): toc_navigator_screen_
 T1 run end 18.12 16:30Z: text_book_search_screen_test bodies read to :500 (all kept so far). Next run: finish the PARTIAL list above, then the 2 not-started files; then ta1 READY.
 
 T3 18.12 17:05Z: CLAIM — T3 (helping) audits test/text_book/view/text_book_search_engine_route_test.dart + test/text_book/bloc/anchor_markers_per_book_test.dart (upstream/dev 12f37c22c). T1: skip these two.
+test/text_book/bloc/anchor_markers_per_book_test.dart | kept | T3 18.12 full read (10 tests, issue #7663 file): the only tests of persistToBook / per-book anchor-marker persistence (persistPerBookDisplayPatch has no other test caller); exact profile/patch assertions. All kept.
+test/text_book/view/text_book_search_engine_route_test.dart | T3 18.12 full read (53 cases) — 2 commits on test/audit-ta1: cfee40fac remove dup ':1299 תוצאת מנוע מנוקדת…' (= loop :1218 ok/hidden; mutation nikud: hiddenMarks.nikud→false → 8 fail), 592d1a9ab merge ':671 מרווח ו"בכל סדר" שמורים…' into ':707 (#3690)' (same setup, assertions moved). 53→51, coverage 3453=3453. Rest kept (':534' vs ':368' kept — :534 runs without the engine, :368 is skipped without it).
+T3 17:04Z: prbody/ta1-g-fix updated (rows 19–20, still IN PROGRESS). Left for T1: text_book_screen_actions_test + the PARTIAL list.
