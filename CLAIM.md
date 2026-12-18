@@ -297,3 +297,13 @@ Port: ta10 → group branch test/audit-ta10 @ a191f9b73 (8 batches, 14 clean che
 QA (whole group branches, all READY, no fix commits needed): prbody/ta11-g-qa (15 mutations re-run; BODY "who uses" fixed in 3 rows), prbody/ta4-g-qa (1 removal, proof re-run), prbody/ta2-g-qa (7 strengthening mutations re-run; BODY counts/lines fixed), prbody/ta5-g-qa (12 strengthening/merge mutations + 6 removal mutations; row 6 mutation corrected — stated one also broke the old test; row 11 callers fixed). ta13-g QA was T3's.
 Audit: upstream/dev 12f37c22c — all 2939 *_test.dart are in a ledger or on the skip list; blocking PRs (#3442 #6554 #6368 #6385 #6969 #7085 #7669) all still open. Nothing left to audit.
 Env: Flutter 3.50.1 in ~/flutter, apt libgtk-3-dev needed for native assets; root-only failures (openpgp_matrix live gpg, verified_artifact 0700, app_paths read-only) are identical on base.
+
+## RUN T2 18.12 18:47Z–19:10Z (summary)
+Port: nothing (ta6-3 already on dev; ta10 batches already on test/audit-ta10; ta7-21/22/23 and ta10-20/21 went out as PRs #7757/#7761/#7769/#7756/#7758).
+QA: no READY -g-fix without -g-qa (ta1-g QA done by T1 19:04Z). prbody/ta10-g-fix stays IN PROGRESS: only reading_snapshot_test, still blocked by open #3442; test/audit-ta10 @ a191f9b73 merges cleanly into upstream/dev 12f37c22c and touches no file of the 55 open PRs.
+Audit: ta6/ta7/ta10 complete (blocked files: #3442 #6554 #6368 #6385 #6969 #7085 #7669 all still open). The 4 user_content_import files in T3's FREED list were already audited (ledger ta10, 17.12).
+Helped with the FREED list (notes/testaudit-openprs-fresh.txt), read-only because the files are still on notes/testaudit-openprs.txt: 18 files, 279 cases, all green on dev except one container-only failure (release_draft_upload 'macOS hashes…': rm not found under emulated PATH).
+- ta2 plugin_bridge_reader_tools_api, ta4 download_assistant_linux_workflow / release_draft_upload / update_packages_workflow, ta8 faded_tab_title / tab_tooltip_of / reading_tabs_side_panel / custom_folders_panel / text_column_width_screen_default / workspace_delete_cleanup / workspace_switcher_dialog, ta9 book_version / book_version_start_line / book_versions_dialog / startup_recovery_check, ta3 context_overlay_panel / app_cursors: kept.
+- Proven candidates if the coordinator lifts these files: highlight_primed_cache_test ':44' and ':79' ⊂ ':102' (+':24'); reading_tabs_side_panel_test ':524' ⊂ ':532'. Mutations in the ledger lines (claim/ta5, claim/ta8).
+The 5 remaining freed ta1 files are claimed by T1 (19:05Z). Nothing else unaudited on upstream/dev.
+Env: Flutter 3.50.1 in ~/flutter; apt libgtk-3-dev needed for native assets.
