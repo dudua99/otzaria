@@ -1,0 +1,17 @@
+[PARA] styled=false groups=400 chars=10000 lines=72 layout_ms=10.2
+[PARA] styled=false groups=400 chars=10000 lines=72 layout_ms=1.0
+[PARA] styled=false groups=800 chars=20000 lines=143 layout_ms=13.1
+[PARA] styled=false groups=800 chars=20000 lines=143 layout_ms=11.5
+[PARA] styled=false groups=1600 chars=40000 lines=286 layout_ms=27.6
+[PARA] styled=false groups=1600 chars=40000 lines=286 layout_ms=25.8
+[PARA] styled=false groups=3200 chars=80000 lines=572 layout_ms=74.9
+[PARA] styled=false groups=3200 chars=80000 lines=572 layout_ms=69.1
+[PARA] styled=true groups=400 chars=10000 lines=72 layout_ms=6.5
+[PARA] styled=true groups=400 chars=10000 lines=72 layout_ms=6.2
+[PARA] styled=true groups=800 chars=20000 lines=143 layout_ms=10.2
+[PARA] styled=true groups=800 chars=20000 lines=143 layout_ms=10.9
+[PARA] styled=true groups=1600 chars=40000 lines=286 layout_ms=28.4
+[PARA] styled=true groups=1600 chars=40000 lines=286 layout_ms=26.8
+[PARA] styled=true groups=3200 chars=80000 lines=572 layout_ms=71.9
+[PARA] styled=true groups=3200 chars=80000 lines=572 layout_ms=70.8
+00:00 +1: All tests passed!

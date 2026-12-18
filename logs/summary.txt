@@ -1,0 +1,20 @@
+== /home/user/work/out/old1.log
+משכנות יעקב  q=      load=87.0 paint=214.0 obuild=95.0 oraster=84.8 swall=7446.0 sbuild=2.4 sraster=78.8  load_all=[68, 96, 87] paint_all=[268, 133, 214]
+משכנות יעקב  q=יעקב  load=108.0 paint=156.0 obuild=159.0 oraster=87.5 swall=7655.0 sbuild=2.0 sraster=83.2  load_all=[61, 133, 108] paint_all=[156, 241, 109]
+שבת          q=      load=64.0 paint=141.0 obuild=129.0 oraster=87.1 swall=7778.0 sbuild=6.0 sraster=83.5  load_all=[64, 97, 35] paint_all=[141, 201, 36]
+שבת          q=שבת   load=75.0 paint=194.0 obuild=174.0 oraster=89.7 swall=7919.0 sbuild=5.1 sraster=85.1  load_all=[99, 75, 59] paint_all=[196, 194, 61]
+== /home/user/work/out/pre.log
+משכנות יעקב  q=      load=94.0 paint=140.0 obuild=63.0 oraster=73.7 swall=6872.0 sbuild=2.2 sraster=72.1  load_all=[204, 85, 94] paint_all=[205, 140, 139]
+משכנות יעקב  q=יעקב  load=91.0 paint=159.0 obuild=81.0 oraster=81.5 swall=7012.0 sbuild=2.0 sraster=75.3  load_all=[76, 91, 115] paint_all=[159, 170, 116]
+שבת          q=      load=85.0 paint=137.0 obuild=146.0 oraster=78.3 swall=7100.0 sbuild=6.1 sraster=74.7  load_all=[85, 145, 47] paint_all=[137, 221, 52]
+שבת          q=שבת   load=78.0 paint=156.0 obuild=175.0 oraster=76.9 swall=7247.0 sbuild=5.1 sraster=77.3  load_all=[41, 78, 117] paint_all=[156, 199, 119]
+== /home/user/work/out/bump.log
+משכנות יעקב  q=      load=180.0 paint=311.0 obuild=112.0 oraster=117.0 swall=9816.0 sbuild=2.9 sraster=109.5  load_all=[186, 180, 118] paint_all=[340, 311, 119]
+משכנות יעקב  q=יעקב  load=79.0 paint=175.0 obuild=101.0 oraster=117.2 swall=9510.0 sbuild=2.2 sraster=105.3  load_all=[79, 184, 49] paint_all=[175, 324, 50]
+שבת          q=      load=122.0 paint=260.0 obuild=152.0 oraster=103.4 swall=9763.0 sbuild=6.3 sraster=107.1  load_all=[110, 150, 122] paint_all=[280, 260, 123]
+שבת          q=שבת   load=65.0 paint=231.0 obuild=168.0 oraster=106.5 swall=9556.0 sbuild=6.8 sraster=105.4  load_all=[65, 88, 45] paint_all=[231, 239, 52]
+== /home/user/work/out/dev4.log
+משכנות יעקב  q=      load=128.0 paint=247.0 obuild=225.0 oraster=109.1 swall=9100.0 sbuild=2.3 sraster=101.6  load_all=[149, 119, 128] paint_all=[278, 247, 129]
+משכנות יעקב  q=יעקב  load=94.0 paint=181.0 obuild=257.0 oraster=98.0 swall=9184.0 sbuild=2.2 sraster=100.8  load_all=[94, 72, 112] paint_all=[232, 181, 113]
+שבת          q=      load=153.0 paint=284.0 obuild=157.0 oraster=101.2 swall=9170.0 sbuild=6.0 sraster=100.9  load_all=[121, 169, 153] paint_all=[301, 284, 154]
+שבת          q=שבת   load=181.0 paint=267.0 obuild=135.0 oraster=95.7 swall=9585.0 sbuild=6.9 sraster=106.2  load_all=[181, 183, 177] paint_all=[267, 267, 178]

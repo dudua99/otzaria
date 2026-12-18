@@ -1,0 +1,36 @@
+nikud=false [PARA] font=/root/.pub-cache/git/mekorot-8a68a6cf427a725bb289d4fb9475b328f103bc6b/package/lib/Mekorot-Light.ttf
+nikud=false [PARA] styled=false groups=400 chars=10000 lines=67 layout_ms=336.9
+nikud=false [PARA] styled=false groups=400 chars=10000 lines=67 layout_ms=1.0
+nikud=false [PARA] styled=false groups=1600 chars=40000 lines=267 layout_ms=952.5
+nikud=false [PARA] styled=false groups=1600 chars=40000 lines=267 layout_ms=721.1
+nikud=false [PARA] styled=true groups=400 chars=10000 lines=67 layout_ms=194.8
+nikud=false [PARA] styled=true groups=400 chars=10000 lines=67 layout_ms=239.3
+nikud=false [PARA] styled=true groups=1600 chars=40000 lines=267 layout_ms=920.4
+nikud=false [PARA] styled=true groups=1600 chars=40000 lines=267 layout_ms=1106.3
+nikud=true [PARA] font=/root/.pub-cache/git/mekorot-8a68a6cf427a725bb289d4fb9475b328f103bc6b/package/lib/Mekorot-Light.ttf
+nikud=true [PARA] styled=false groups=400 chars=15600 lines=67 layout_ms=249.4
+nikud=true [PARA] styled=false groups=400 chars=15600 lines=67 layout_ms=1.4
+nikud=true [PARA] styled=false groups=1600 chars=62400 lines=267 layout_ms=991.4
+nikud=true [PARA] styled=false groups=1600 chars=62400 lines=267 layout_ms=987.6
+nikud=true [PARA] styled=true groups=400 chars=15600 lines=67 layout_ms=178.0
+nikud=true [PARA] styled=true groups=400 chars=15600 lines=67 layout_ms=175.7
+nikud=true [PARA] styled=true groups=1600 chars=62400 lines=267 layout_ms=906.3
+nikud=true [PARA] styled=true groups=1600 chars=62400 lines=267 layout_ms=886.6
+nikud=false [PARA] font=/root/.pub-cache/git/mekorot-9a6e62ef3e66a152873955f54ce85a3bcfe4e0e6/package/lib/Mekorot-Light.ttf
+nikud=false [PARA] styled=false groups=400 chars=10000 lines=67 layout_ms=8.7
+nikud=false [PARA] styled=false groups=400 chars=10000 lines=67 layout_ms=5.1
+nikud=false [PARA] styled=false groups=1600 chars=40000 lines=267 layout_ms=29.4
+nikud=false [PARA] styled=false groups=1600 chars=40000 lines=267 layout_ms=33.3
+nikud=false [PARA] styled=true groups=400 chars=10000 lines=67 layout_ms=6.9
+nikud=false [PARA] styled=true groups=400 chars=10000 lines=67 layout_ms=7.2
+nikud=false [PARA] styled=true groups=1600 chars=40000 lines=267 layout_ms=39.1
+nikud=false [PARA] styled=true groups=1600 chars=40000 lines=267 layout_ms=30.4
+nikud=true [PARA] font=/root/.pub-cache/git/mekorot-9a6e62ef3e66a152873955f54ce85a3bcfe4e0e6/package/lib/Mekorot-Light.ttf
+nikud=true [PARA] styled=false groups=400 chars=15600 lines=67 layout_ms=36.4
+nikud=true [PARA] styled=false groups=400 chars=15600 lines=67 layout_ms=3.2
+nikud=true [PARA] styled=false groups=1600 chars=62400 lines=267 layout_ms=137.1
+nikud=true [PARA] styled=false groups=1600 chars=62400 lines=267 layout_ms=133.7
+nikud=true [PARA] styled=true groups=400 chars=15600 lines=67 layout_ms=32.7
+nikud=true [PARA] styled=true groups=400 chars=15600 lines=67 layout_ms=32.5
+nikud=true [PARA] styled=true groups=1600 chars=62400 lines=267 layout_ms=180.3
+nikud=true [PARA] styled=true groups=1600 chars=62400 lines=267 layout_ms=173.4
