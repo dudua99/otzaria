@@ -209,3 +209,11 @@ test/core/connectivity_status_service_test.dart | batch ta11-12 (T1 16.12: REFAC
 T1 16.12: ta11 open leads all decided (ta11-11, ta11-12, orientation left as documented gap, app_paths needs Windows).
 ## T3 16.12 22:20Z — run on upstream/dev 49c9d9cd8: ta11/ta12/ta13/ta14 have no unaudited file except one new file in ta11 (added 16.12 for issue #7148)
 test/core/ui_snack_final_period_test.dart | kept | T3 16.12 (all 15 bodies read; exact-value asserts; only direct test of UiSnack.normalizeFinalPeriod — other files use it only as an oracle; mutation: skip normalize in UiSnack._show L185 → 2 widget tests fail; 18/18 pass with icon test)
+
+## T3 18.12 13:21Z — port to group branch test/audit-ta11 (one PR per group)
+CLAIM T3 18.12: porting ta11-2, ta11-4, ta11-5, ta11-9, ta11-10 onto test/audit-ta11 (from upstream/dev a30fecf4d).
+ta11-2 ported → ta11-g (ca1018901→e5d668ae1, dca706d23→907780fc3, d43ebfc5e→4e5274531, 05b92420c→c35c16e5a)
+ta11-4 ported → ta11-g (3eb7c8ee8→d4e0b7201)
+ta11-9 ported → ta11-g (b8ce6e656→44bc20126; a7edcc08f NOT picked: identical diff to ta11-4's 3eb7c8ee8, same test removed)
+ta11-5 ported → ta11-g (bd4639f04 — see next line)
+ta11-10 ported → ta11-g (7bd8e02ce→e3fdb24f0, 6c01918cf→28938f582, 516a1e291→fc0c698cf)
