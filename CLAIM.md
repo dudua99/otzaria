@@ -3,3 +3,4 @@ claim qa-7688r
 instructions: QA.md + notes/7688.md
 wip: wip/qa-7688r (none yet)
 next: read QA.md, notes, fetch branch
+2026-12-18T12:27:23Z heartbeat: history/native/DPI claims verified (da3a6580f, 89dfcd89c, bc6ef0edc, main.cpp 240x240, PerMonitorV2, screen_retriever rcWork/scale). next: fail-on-base + related suites branch/base/PR-head
