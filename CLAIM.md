@@ -3,3 +3,5 @@ claim qa-7699b
 instructions: QA.md + notes/7699.md + notes/7699b.md + prbody/7699-qa:VERDICT.md
 wip: none
 next: read notes, fail-on-base, suites
+2026-12-18T00:26:09Z progress: new test fails on dev 796a8aa69 (round-1 part) and on 708de3ab6 (round-2 part; switch-only and showHidden-only variants also fail), passes on branch 66712f88c. Code review OK. Running suites (files referencing page_shape) branch vs 796a8aa69, logs /tmp/s2_*.log.
+next: analyze/format/ui_lint, merge-tree, prbody/7699b-qa
