@@ -7,3 +7,4 @@ wip: wip/fix-7496p 2f861f774 (= proto/category-progress-7496)
 done so far: prototype in lib/tools/shamor_zachor/widgets/category_books_grid.dart (aggregate card + per-subcategory progress row, collapsible headers), analyze clean, pushed.
 running: env setup (/root/shots/setup.sh: apt+WPE+lunar libs+libjpeg62) and library v41 download — per SHOTS.md
 next: shots test integration_test/shots_7496_test.dart, before=upstream/dev 796a8aa69? after=2f861f774, light+dark, push qa-shots/7496p-real + prbody/7496p-proto
+heartbeat: 2026-12-18T00:11:07Z (loop)
