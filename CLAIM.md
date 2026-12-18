@@ -158,3 +158,4 @@ test/app_report/view/app_report_send_operation_test.dart | kept | T1 18.12 full 
 
 CLAIM T2 18.12 04:04Z: test/personal_notes/personal_note_content_drag_test.dart (new on upstream/dev, ff7db7e9d) — auditing now
 test/personal_notes/personal_note_content_drag_test.dart | kept | T2 18.12 full read (1, issue #7659): drag-out of selected text from the Quill note body — no selection → null, full/partial selection → exact plain+html text, margin/unselected word/outside body → null. No sibling test uses SelectedTextDragRegion/captureAtPointerDown on PersonalNoteContentView (personal_notes/*content_view* tests cover menu/read-only only). 1/1 on dev 546f08dc0.
+CLAIM T1 18.12 12:27Z: test/personal_notes/widgets/personal_notes_draft_navigation_test.dart — its skip-list PR is closed and no open PR edits it now (checked all 70 open PR heads); auditing now.
