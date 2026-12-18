@@ -5,3 +5,5 @@ wip: wip/fix-7662r2 (not yet)
 done so far:
 - claimed 2026-12-18T08:18:44Z; old head 60603365ff; upstream/dev 1ac6201a7
 next: merge upstream/dev into old branch -> feat/note-editor-move-7662-r2; write 4 failing tests (tag-before-content, emptying existing note, category change 37->99 save, return-to-panel after category update)
+- 2026-12-18T08:27:12Z wip/fix-7662r2 @ 4a39a2ca5: branch = old head + merge upstream/dev 1ac6201a7 + tests commit. 4 new tests FAIL on old code (tags [] / 99 / dialog closed / 'תוכן קודם'). env needs apt libgtk-3-dev etc + unset RUST_BACKTRACE.
+next: fix — dialog move callback returns bool (destination accepts; refuses when sidebar/tile target changed → dialog stays open); tile accepts live snapshot; sidebar captures categoryId for save; P3 passes live result to dialog; tags-only draft saved on move.
