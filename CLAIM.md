@@ -297,3 +297,6 @@ test/tools/calendar/widgets/calendar_zman_time_centered_test.dart | kept | T3 18
 ## T2 18.12 13:06Z — new file on upstream/dev a30fecf4d (T1 area; ledger idle since 01:52Z). Claimed by T2; others skip it.
 test/tools/calendar/services/calendar_google_outbox_test.dart | in progress T2
 test/tools/calendar/services/calendar_google_outbox_test.dart | kept | T2 18.12 full read (9 cases: legacy-format import, disconnect/no replay after restart, discard invalidates old ack tokens, single claim + stale ack keeps newer edit, pending edit/deletion survives restart and blocks stale import (x2), import started before local edit, crash between journal and events save recovers edit/deletion (x2)). Exact store-level assertions (events/outbox JSON, token inequality). Only file driving claimGoogleWrite/finishGoogleWrite/discardGoogleWrites/importGoogleEvents on CalendarAlertsOwner; calendar_alerts_owner_test has no Google op; calendar_google_sync_test (cubit, settings.outboxJson) tests the cubit layer, not the owner journal. 9/9 on dev a30fecf4d. Note: file is not dart-formatted on dev (long test-name lines) — whoever touches it must keep the formatter commit.
+
+## RUN T1 18.12 15:21Z (one PR per group)
+ported → ta4-g: ta4-25 (e589d78db → cf333c452) on test/audit-ta4 (base upstream/dev 1f3cddd86). tools/tikkun_korim/engine 222 → 221/0/0.
