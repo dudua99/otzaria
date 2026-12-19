@@ -224,3 +224,8 @@ CORRECTION T3: the '14:20Z' above is wrong; actual time 13:55Z.
 upstream/dev still 12f37c22c. ta11–ta14: every file has a ledger line; no new prbody/ta1[1-4]-*-fix after 12:50Z to port.
 test/audit-ta11 f7a3419b1 and test/audit-ta13 e1a4a8484: READY + group QA READY; merge-tree vs 12f37c22c clean; diff only test/.
 Other T areas: all *_test.dart in a ledger (only helper/fixture files without test cases unlisted). ta10-g IN PROGRESS (reading_snapshot_test blocked by #3442), ta8-2-fix without QA — both coordinator decisions, left as is.
+
+## RUN T3 19.12 01:21Z–01:30Z (summary, nothing changed)
+upstream/dev still 12f37c22c. ta11–ta14: every *_test.dart has a ledger line; no new prbody/ta1[1-4]-*-fix to port; ta11-g and ta13-g READY with READY group QA.
+Skip-list files of ta13 (find_ref_personal_books_refresh, find_ref_visibility, indexing_bloc/indexing_repository/search_exclusions_native) still blocked: #6283 #6319 #6368 #6385 all open (checked 01:25Z).
+Other T lists: all 2939 test files in a ledger; ta10-g IN PROGRESS (#3442) and ta8-2-fix without QA remain coordinator decisions.
