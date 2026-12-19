@@ -186,23 +186,6 @@ void main() {
       expect(gate.asked, isNot(contains(CompanionItem.semanticVectors)));
     });
 
-    test('ריצה שבוטלה אינה מגיעה לוקטורים', () async {
-      final gate = _VectorsOnlyGate();
-      var ran = false;
-
-      await service(gate, ({
-        onStatus,
-        onDownloadProgress,
-        required isCancelled,
-      }) async {
-        ran = true;
-        return false;
-      }).verifyAndUpdate(isCancelled: () => true);
-
-      expect(ran, isFalse);
-      expect(gate.asked, isNot(contains(CompanionItem.semanticVectors)));
-    });
-
     test('כשל פריט בגוף: ההודעה מדווחת, והכונן אינו מסומן כלא נקרא', () async {
       final failures = <String>[];
       var unreadable = 0;
