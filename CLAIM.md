@@ -173,3 +173,6 @@ upstream/dev still 12f37c22c. Port: nothing (section 3a lists no ta14 batches; t
 
 ## RUN T3 19.12 13:20Z–13:30Z (summary)
 No change since the 10:20Z run: upstream/dev still 12f37c22c; cloud-notes unchanged (5037ffc10, QUEUE.md last change 18.12). Port: nothing for ta11–ta14. QA: ta11/ta12/ta13 -g-fix READY each with READY -g-qa; ta14 has no group branch (all its batches merged upstream). Audit: nothing left in ta11–ta14; other T lists also have nothing open (T2 12:47Z summary confirms ta6/ta7/ta10; ta10 waits for CLOSE ta10, blocked by #3442). Open for the coordinator (unchanged): CLOSE ta10; prbody/ta8-2-fix READY without -qa (ta8 on no T list).
+
+## RUN T3 19.12 16:21Z–16:30Z (summary)
+upstream/dev moved 12f37c22c → 908713f73 (19.12 16:09Z). New test files: none in ta11–ta14. Helped other T lists with the 3 new files: test/text_book/utils/view_mode_preferences_test.dart and test/text_book/view/page_shape/page_shape_unavailable_category_commentators_test.dart → claim/ta1 (kept); test/tzurat_hadaf/fixed_page_unavailable_test.dart → claim/ta7 (kept; its claim line says 16:35Z — correct time ~16:27Z). Port: nothing (only prbody/ta*-fix newer than 18.12 19:00Z is ta12-g-fix, READY with READY -g-qa). QA: nothing open. No branch commits. Open for the coordinator (unchanged): CLOSE ta10; prbody/ta8-2-fix READY without -qa.
