@@ -670,3 +670,7 @@ T1 run summary 18.12 18:21–19:08Z: QA of the whole group branch test/audit-ta1
 
 ## T1 run 18.12 21:21Z — nothing to do
 Port: none pending (ta1-4/ta1-15, ta2-4..6, ta4-25, ta5-3/4/10/12 already on group branches). QA: ta1/ta2/ta4/ta5 -g-fix READY all have -g-qa READY; ta10-g-fix still IN PROGRESS (not QA-able). Audit: on upstream/dev 12f37c22c every *_test.dart of ta1/ta2/ta4/ta5 (and ta6/7/10/11/12/13/14) is in a ledger or on the skip list; unlisted files are helpers with no test cases. Open upstream PRs: 55; none closed since the 17:56Z fresh list (new #6015/#6252/#7797 touch no test files) — no blocked file freed (#3442 still open → ta10 reading_snapshot_test stays blocked).
+
+## T1 run 19.12 00:21Z — nothing to do
+upstream/dev still 12f37c22c (0 new commits); open upstream PRs: same 55 (none closed since 18.12 16:03Z) — no blocked file freed (#3442 #6554 #6368 #6385 #6969 #7085 #7669 still open).
+Port: none pending. QA: ta1/ta2/ta4/ta5 -g-fix READY all have -g-qa READY; ta10-g-fix still IN PROGRESS (reading_snapshot_test blocked by #3442; needs CLOSE ta10 from the coordinator). Audit: nothing unaudited in any T area.
