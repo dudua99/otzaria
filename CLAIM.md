@@ -229,3 +229,6 @@ Other T areas: all *_test.dart in a ledger (only helper/fixture files without te
 upstream/dev still 12f37c22c. ta11–ta14: every *_test.dart has a ledger line; no new prbody/ta1[1-4]-*-fix to port; ta11-g and ta13-g READY with READY group QA.
 Skip-list files of ta13 (find_ref_personal_books_refresh, find_ref_visibility, indexing_bloc/indexing_repository/search_exclusions_native) still blocked: #6283 #6319 #6368 #6385 all open (checked 01:25Z).
 Other T lists: all 2939 test files in a ledger; ta10-g IN PROGRESS (#3442) and ta8-2-fix without QA remain coordinator decisions.
+
+## RUN T3 19.12 04:21Z–04:30Z (summary, nothing changed)
+upstream/dev still 12f37c22c. All 2939 test/*_test.dart files are in a ledger. No new prbody/ta*-fix since 18.12 19:04Z; ta11-g and ta13-g READY with READY group QA (no NOT READY -g-qa). ta13 skip-list PRs #6283 #6319 #6368 #6385 still open (checked 04:27Z).
