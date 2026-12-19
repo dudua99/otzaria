@@ -10,3 +10,5 @@ wip: wip/fix-6965g 21cb67b93 (test 5faf26ed5 + fix 21cb67b93 on upstream/dev 908
 design: blocked DOCUMENT request (Accept contains text/html) -> 204 (Chromium aborts nav, page+history stay; verified in Playwright Chromium); other requests -> empty 403; snack via AppWindowKeys.of(context), 6s dedupe across both gates. No message page, no back link/timer, no entry URL.
 done so far: tests 11/11 blocked_website, 36/36 tab_page_entrypoint on branch
 next: confirm tests fail on efc16fa88 (worktree ../old7405), related suite branch vs base, analyze/format/ui_lint, merge-tree, BODY/VERDICT
+2026-12-19T17:11:36Z heartbeat: tests fail on efc16fa88 (blocked_website 6/11 fail: fetch/image/stylesheet/no-headers/lowercase/document; tab window test fails "found 0" on efc lib applied onto dev). Running related suite (53 files = test/plugins/view + importers) branch vs base: bash /tmp/w6965/suite.sh <otzaria|base6965>
+next: suite counts, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
