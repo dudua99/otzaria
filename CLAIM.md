@@ -8,3 +8,4 @@ next: implement two-pass layout in AppTopBar (_AdaptiveTopBarLayout render box: 
 next: probe widths on fix vs d03495da6, run related suite branch vs e1a298944, analyze/format/ui_lint, merge-tree, shots 256/448 x1.3 to qa-shots/7665r4, push to feat branch, prbody/7665r4-fix
 2026-12-19T17:07:46Z running: related suite (106 files from git grep of AppTopBar/ReaderNavCenter/ResponsiveActionBar/pdf/text_book screens) flutter test -j 1 on branch (c8ca56a08) and on worktree e1a298944; logs local only.
 2026-12-19T17:20:51Z progress: probe on fix == d03495da6 for every width 312–520 (x1.0,x1.3); differs only 256–304 where r2 field<48. merge-tree vs upstream/dev 13c2e9f95 clean; 52 open PRs: no new conflict. format/analyze/ui_lint clean. Shots env set up (SHOTS.md recipe); BEFORE build (e1a298944) running with shots_7665r4_test.dart (r3 test adapted: split 256 x1.3 + single window 448 x1.3).
+heartbeat: 2026-12-19T17:22:49Z (loop)
