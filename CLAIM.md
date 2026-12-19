@@ -313,3 +313,7 @@ No change since the 18:47Z run: upstream/dev still 12f37c22c (0 new commits); 55
 Port: nothing (ta6-3 already on dev; ta10 on test/audit-ta10 @ a191f9b73; ta7 batches went out as PRs). QA: every READY -g-fix has a READY -g-qa; ta10-g-fix stays IN PROGRESS (only reading_snapshot_test, blocked by #3442).
 Audit: all 2939 *_test.dart of upstream/dev appear in a claim/ta* ledger. Nothing left.
 For the coordinator: prbody/ta8-2-fix (T1, READY 13:07Z, branch test/audit-navigation-title-bar-ta8-2 @ 28d98eabf) has no -qa and no ta8 group branch; ta8 is on no T list — needs a decision (QA + group branch, or a PR from it).
+
+## RUN T2 19.12 00:47Z–00:55Z (summary)
+No change since the 21:48Z run: upstream/dev still 12f37c22c (0 new commits); blocking PRs #3442 #6554 #6368 #6385 #6969 #7085 #7669 all still open.
+Port: nothing. QA: every READY -g-fix (ta1, ta2, ta4, ta5, ta11, ta13) has a READY -g-qa; ta10-g-fix stays IN PROGRESS (only reading_snapshot_test, blocked by #3442; no CLOSE ta10 in QUEUE.md). Audit: nothing left in ta6/ta7/ta10.
