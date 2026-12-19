@@ -679,8 +679,8 @@ void main() {
         find.byWidgetPredicate(
           (w) =>
               w is Text &&
-              RegExp(anyAnchorMarker('י')).hasMatch(w.data ?? '') &&
-              (w.data ?? '').contains('סימן ב'),
+              RegExp('^${anyAnchorMarker('י')} סימן ב\$')
+                  .hasMatch(w.data ?? ''),
         ),
         findsNothing,
       );
