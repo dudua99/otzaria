@@ -9,3 +9,4 @@ done so far:
 - env for real shots ready (apt CI deps, WPE 2.48.7 + lunar libicu72/libavif15 (pool/universe)/libdav1d6 (pool/universe)/libjpeg62, library v41 + index in ~/.local/share/otzaria)
 - shot test: /home/user/shots/integration_test/shots_7664r3_test.dart = prbody/7664-shots REPORT test adapted: widths 300/252/232/200 light, 200/232/252/300 dark
 next: related tests running (logs /tmp/cl/branch.log, /tmp/cl/base.log - lost if container dies; re-run cmd: flutter test -j 1 test/settings test/text_book/view/page_shape test/design_system test/widgets test/plugins/view test/tools test/text_display on branch vs 524371aa6); linux build in worktree ../shots; shots before=524371aa6 after=b83714837; then qa-shots/7664r3-real + prbody/7664r3-fix
+heartbeat: 2026-12-19T17:19:35Z (loop)
