@@ -158,3 +158,11 @@ test/plugins/services/reader_location_tracker_test.mocks.dart | kept | T3 16.12:
 test/plugins/services/plugin_network_optional_test.dart | kept | T3 18.12 full read (6, issue #7283): manifest network.required default/false round-trip, validation error, offline catalogue keeps optional-network plugin, offline gate toggles, offline during allowlist load, localhost still allowed — exact decisions/prefixes. tools/tool_catalog_test.dart:135 covers only network vs no-network plugins, not required:false. All kept.
 
 run T3 2026-12-19 07:30Z: 7 files new on dev (12f37c22c) not in ledger — auditing them; group branch test/audit-ta12.
+T3 19.12 (group branch test/audit-ta12, base upstream/dev 12f37c22c). MISTAKE noted: these 7 files are in claim/ta2 (ta2-1/ta2-2, 14.12, "kept"/fixed) — my cross-check left claim/ta2 out. Re-audit already done for 6 before I noticed; findings are mutation-proven, so they stay on test/audit-ta12 (ta2 group is already QA READY, not disturbed); coordinator decides (see prbody/ta12-g-fix VERDICT). Stopped re-auditing at that point.
+test/plugins/services/plugin_highlight_ink_test.dart | kept | T3 19.12 full read (6 tests; ink logic only here, renderer test only checks 'color: rgba' for line-marker)
+test/plugins/services/plugin_webview_diagnostics_test.dart | kept | T3 19.12 full read (12)
+test/plugins/services/plugin_section_text_map_service_test.dart | kept | T3 19.12 full read (9)
+test/plugins/services/plugin_crash_guard_test.dart | batch ta12-23 (group) | 4 dup removed (06c88bd45), 1 strengthened (25f1c9096)
+test/plugins/services/plugin_fs_service_test.dart | batch ta12-23 (group) | 1 strengthened (648eed704)
+test/plugins/services/plugin_file_server_test.dart | batch ta12-23 (group) | 2 dup removed (e60104e10), 1 strengthened (9aafc254e)
+test/plugins/services/plugin_extended_validator_startup_test.dart | skipped (ta2 ledger: kept, ta2-2) | not re-audited
