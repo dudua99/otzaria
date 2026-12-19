@@ -11,3 +11,4 @@ done so far:
 next: related tests running (logs /tmp/cl/branch.log, /tmp/cl/base.log - lost if container dies; re-run cmd: flutter test -j 1 test/settings test/text_book/view/page_shape test/design_system test/widgets test/plugins/view test/tools test/text_display on branch vs 524371aa6); linux build in worktree ../shots; shots before=524371aa6 after=b83714837; then qa-shots/7664r3-real + prbody/7664r3-fix
 heartbeat: 2026-12-19T17:19:35Z (loop)
 heartbeat: 2026-12-19T17:34:38Z (loop)
+done: prbody/7664r3-fix 382e164d1 (branch fix/settings-tile-narrow-stack-7664 @ b83714837, shots qa-shots/7664r3-real @ b00316fef) 2026-12-19T17:49:36Z
