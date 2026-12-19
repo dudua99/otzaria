@@ -693,3 +693,6 @@ ta1/ta2/ta4/ta5/ta11/ta12/ta13: ‏-g-fix ו--g-qa כולם READY; אין אצו
 ## ריצת T1 19.12 15:21Z — אין עבודה פתוחה
 upstream/dev עדיין 12f37c22c; cloud-notes ללא שינוי (5037ffc10); 55 PR פתוחים.
 ta1/ta2/ta4/ta5/ta11/ta12/ta13: ‏-g-fix ו--g-qa כולם READY; אין אצוות להעברה (אין prbody חדש אחרי 18.12 19:04Z) ואין קבצים שלא נבדקו. ta10-g-fix נשאר IN PROGRESS (אין CLOSE ta10 ב-QUEUE.md). prbody/ta8-2-fix READY בלי -qa — ta8 לא ברשימת T, נשאר לרכז.
+
+## RUN T3 19.12 16:25Z (helping T1 list; new files on upstream/dev 908713f73)
+CLAIM T3 19.12 16:25Z: test/text_book/utils/view_mode_preferences_test.dart, test/text_book/view/page_shape/page_shape_unavailable_category_commentators_test.dart — auditing now
