@@ -2,3 +2,8 @@
 instructions: FIX.md + notes/7824.md
 wip: wip/fix-7824 (none yet)
 next: verify on upstream/dev, root cause in commentary_list_items.dart
+2026-12-19T20:48:07Z progress: wip: wip/fix-7824 304078034ce9fc9ce3be290084d3baed41d9b2a5 (= local fix/shaar-hatziyun-double-marker-7824 @ 6dddcd152: test 4cd897231 + fix)
+done so far:
+- v41 DB verified: all שער הציון targets start with "(letter)" = link_anchor label; side=1 anchor 0-3 on target
+- tests fail on dev bebdeb97c (2 text-panel + 1 pdf), pass on branch
+next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs + #7669, real shots, BODY/VERDICT
