@@ -681,3 +681,7 @@ Port: none pending. QA: ta1/ta2/ta4/ta5 -g-fix READY all have -g-qa READY; ta10-
 
 ## ריצת T1 19.12 06:21Z — אין עבודה פתוחה
 upstream/dev עדיין 12f37c22c; ה-PR החוסמים #3442 #6554 #6368 #6385 #6969 #7085 #7669 עדיין פתוחים (55 PR פתוחים). ta1/ta2/ta4/ta5: ‏-g-fix ו--g-qa כולם READY; אין אצוות להעברה; אין קבצים שלא נבדקו. ta10-g-fix נשאר IN PROGRESS (רק reading_snapshot_test, חסום ב-#3442; אין CLOSE ta10 ב-QUEUE.md).
+
+## ריצת T1 19.12 09:21Z
+QA לקבוצה ta12 (‏prbody/ta12-g-fix READY מ-07:55Z, בלי -qa): נתפס qa-ta12-g, ונבדק כל הענף test/audit-ta12 @ 9aafc254e → prbody/ta12-g-qa READY, בלי קומיטים לתיקון. 9 מוטציות שוחזרו. test/plugins/services: ‏2265/0/12 → 2259/0/12. כיסוי: 0 שורות אבדו. 55 ה-PR הפתוחים לא נוגעים בקבצים. תוקנו שני דברים ב-BODY: עמודת "בדיקה מקבילה" בשורה 5, ומספרי הכיסוי.
+upstream/dev עדיין 12f37c22c; ה-PR החוסמים (#3442 #6554 #6368 #6385 #6969 #7085 #7669) עדיין פתוחים. ta1/ta2/ta4/ta5: אין קבצים שלא נבדקו ואין אצוות להעברה. ta10-g-fix נשאר IN PROGRESS (אין CLOSE ta10).
