@@ -8,3 +8,4 @@ done so far:
 running: related suites (50 files) branch+base (/tmp/runrel.sh); real shots BEFORE build (Linux Xvfb, v41) — test file at /tmp/env/shots/shots_7496_test.dart (not pushed; local only)
 next: AFTER shots, push qa-shots/7496i2-real, push commits to feat/category-progress-7496, prbody/7496i2-fix
 heartbeat: 2026-12-19T19:57:03Z
+heartbeat: 2026-12-19T20:08:18Z (loop)
