@@ -678,3 +678,6 @@ Port: none pending. QA: ta1/ta2/ta4/ta5 -g-fix READY all have -g-qa READY; ta10-
 ## T1 run 19.12 03:21Z — nothing to do
 upstream/dev still 12f37c22c; open upstream PRs: same 55 (none of the open-PR list closed since 18.12 17:56Z) — no blocked file freed.
 Port: none pending. QA: ta1/ta2/ta4/ta5 -g-fix READY all have -g-qa READY; ta10-g-fix still IN PROGRESS (needs CLOSE ta10 from the coordinator). Audit: nothing unaudited in any T area.
+
+## ריצת T1 19.12 06:21Z — אין עבודה פתוחה
+upstream/dev עדיין 12f37c22c; ה-PR החוסמים #3442 #6554 #6368 #6385 #6969 #7085 #7669 עדיין פתוחים (55 PR פתוחים). ta1/ta2/ta4/ta5: ‏-g-fix ו--g-qa כולם READY; אין אצוות להעברה; אין קבצים שלא נבדקו. ta10-g-fix נשאר IN PROGRESS (רק reading_snapshot_test, חסום ב-#3442; אין CLOSE ta10 ב-QUEUE.md).
