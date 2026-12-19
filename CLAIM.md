@@ -6,3 +6,4 @@ next: setup flutter, read r3 QA
 next: implement two-pass layout in AppTopBar (_AdaptiveTopBarLayout render box: lay out with foldable kept, measure real centre, if centerFits false -> fold one more via gate in folding row and relayout); replace keepFoldedItemsIf with gate
 2026-12-19T16:58:51Z progress: fix commit c8ca56a08 on wip/fix-7665r4 (two-pass in _RenderAdaptiveTopBar via invokeLayoutCallback + AppTopBarFoldGate; keepFoldedItemsIf removed). pdf_page_keys_test 35/35 pass.
 next: probe widths on fix vs d03495da6, run related suite branch vs e1a298944, analyze/format/ui_lint, merge-tree, shots 256/448 x1.3 to qa-shots/7665r4, push to feat branch, prbody/7665r4-fix
+2026-12-19T17:07:46Z running: related suite (106 files from git grep of AppTopBar/ReaderNavCenter/ResponsiveActionBar/pdf/text_book screens) flutter test -j 1 on branch (c8ca56a08) and on worktree e1a298944; logs local only.
