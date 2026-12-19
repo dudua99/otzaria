@@ -176,3 +176,10 @@ No change since the 10:20Z run: upstream/dev still 12f37c22c; cloud-notes unchan
 
 ## RUN T3 19.12 16:21Z–16:30Z (summary)
 upstream/dev moved 12f37c22c → 908713f73 (19.12 16:09Z). New test files: none in ta11–ta14. Helped other T lists with the 3 new files: test/text_book/utils/view_mode_preferences_test.dart and test/text_book/view/page_shape/page_shape_unavailable_category_commentators_test.dart → claim/ta1 (kept); test/tzurat_hadaf/fixed_page_unavailable_test.dart → claim/ta7 (kept; its claim line says 16:35Z — correct time ~16:27Z). Port: nothing (only prbody/ta*-fix newer than 18.12 19:00Z is ta12-g-fix, READY with READY -g-qa). QA: nothing open. No branch commits. Open for the coordinator (unchanged): CLOSE ta10; prbody/ta8-2-fix READY without -qa.
+
+## RUN T3 19.12 19:20Z–19:50Z (summary)
+upstream/dev moved 908713f73 → a5ed2ae40 (#7763, mirror semantic vectors). New test files: 4, none in ta14. Port: nothing for ta11–ta14. QA: no READY -g-fix without -g-qa (ta7/ta10 -g-fix are IN PROGRESS).
+- ta13: semantic_drive_files_test + semantic_mirror_update_test audited (89 tests) → NEW group branch test/audit-ta13b @ b4df6ddf9 (1 removal, 1 merge, 3 strengthened; test/audit-ta13 is merged #7810 and was not touched). prbody/ta13b-g-fix READY, needs QA (qa-ta13b-g).
+- ta9 (helped): library_mirror_semantic_vectors_test audited (21) → NEW group branch test/audit-ta9 @ de5df7477 (1 removal). prbody/ta9-g-fix READY, needs QA (qa-ta9-g).
+- ta4 (helped): test/support/recording_drive.dart helper kept.
+Every *_test.dart on upstream/dev a5ed2ae40 is now in some claim/ta* ledger. Open for the coordinator: QA of ta13b-g and ta9-g (another worker; I wrote them); CLOSE ta10; prbody/ta8-2-fix READY without -qa.
