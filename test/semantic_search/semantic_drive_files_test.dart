@@ -106,7 +106,8 @@ void main() {
 
   test('קובץ שחסר או תיקייה אינם תואמים', () async {
     expect(await matches(at: p.join(dir.path, 'missing')), isFalse);
-    expect(await matches(at: dir.path, size: 0), isFalse);
+    // גודל התיקייה עצמה, כדי שרק בדיקת הסוג תדחה אותה (בלינוקס הוא 4096).
+    expect(await matches(at: dir.path, size: dir.statSync().size), isFalse);
   });
 
   test('ביטול לפני ההתחלה נזרק כביטול', () async {
@@ -173,6 +174,8 @@ void main() {
       );
 
       expect(reported, isNotEmpty);
+      // מספר הבתים המצטבר שנקרא, ולא גודל הקטע האחרון.
+      expect(reported.last, greaterThan(big.length - 1024 * 1024));
       expect(reported.last, lessThanOrEqualTo(big.length));
     });
 
