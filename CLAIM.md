@@ -408,3 +408,6 @@ test/printing/commentary_print_markers_test.dart | skipped(open PR #7669) | T1 1
 test/tzurat_hadaf/fixed_page_reader_cache_test.dart | kept | T3 18.12 full read (9 tests, dev 1837086c9): debugPageReads/trimMemory/closeAllReaders/profiledPage are tested only here; the coverageJson='[7]' cases in fixed_page_presentation_test:207 and talmud_daf_availability_test:277 test other paths (print pages / availability), holdForLibraryWrite in integrated_page_database_test:43/73 tests the read hold, not reader reuse. All kept.
 test/book_common/utils/commentator_name_matching_test.dart | skipped(open PR #3442/#6554/#7273)
 test/printing/printing_screen_export_profile_test.dart | skipped(open PR #6368/#6385/#6918)
+
+## RUN T3 19.12 16:35Z (helping T2 list; new file on upstream/dev 908713f73)
+CLAIM T3 19.12 16:35Z: test/tzurat_hadaf/fixed_page_unavailable_test.dart — auditing now
