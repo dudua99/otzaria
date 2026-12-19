@@ -1299,12 +1299,15 @@ void main() {
     await settle(tester);
     expect(shownStem(tester), 'ב-א');
 
-    // גלילה רציפה: רווח מתקדם מסך, ולכן אחרי כמה מסכים העמוד מתחלף.
-    for (var i = 0; i < 3; i++) {
+    // גלילה רציפה: רווח מתקדם מסך ולא עמוד, ולכן רק אחרי כמה מסכים העמוד מתחלף.
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await settle(tester);
+    expect(shownStem(tester), 'ב-א');
+    for (var i = 0; i < 2; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.space);
       await settle(tester);
     }
-    expect(shownStem(tester), isNot('ב-א'));
+    expect(shownStem(tester), 'ב-ב');
     await tester.sendKeyEvent(LogicalKeyboardKey.home);
     await settle(tester);
 
