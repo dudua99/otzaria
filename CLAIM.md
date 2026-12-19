@@ -10,3 +10,4 @@ wip: wip/7496i-c (clean; -b is pre-amend 2 commits: test 65781f571 + fix; local 
 done so far: test fails on dev (3 of 4 fail, all-books guard passes), passes on branch 4/4; analyze/format clean; ui_lint no new.
 running: related suites (50 files) branch+base via /tmp/run_suites.sh; real shots BEFORE build in worktree /tmp/shots (Linux, Xvfb, lib v41).
 next: AFTER shots, push qa-shots/7496i-real, push feat/category-progress-7496, prbody/7496i-fix
+2026-12-19T17:23:18Z done: prbody/7496i-fix f732986 (READY; branch feat/category-progress-7496 @ e4bf5d3d6; shots qa-shots/7496i-real 1ecbda154)
