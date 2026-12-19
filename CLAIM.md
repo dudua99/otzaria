@@ -689,3 +689,7 @@ upstream/dev עדיין 12f37c22c; ה-PR החוסמים (#3442 #6554 #6368 #6385
 ## ריצת T1 19.12 12:21Z — אין עבודה פתוחה
 upstream/dev עדיין 12f37c22c; cloud-notes ללא שינוי (5037ffc10); 55 PR פתוחים, החוסמים #3442 #6554 #6368 #6385 #6969 #7085 #7669 עדיין פתוחים.
 ta1/ta2/ta4/ta5/ta11/ta12/ta13: ‏-g-fix ו--g-qa כולם READY; אין אצוות להעברה ואין קבצים שלא נבדקו. ta10-g-fix נשאר IN PROGRESS (reading_snapshot_test חסום ב-#3442; אין CLOSE ta10 ב-QUEUE.md). prbody/ta8-2-fix READY בלי -qa — ta8 לא ברשימת T, נשאר לרכז.
+
+## ריצת T1 19.12 15:21Z — אין עבודה פתוחה
+upstream/dev עדיין 12f37c22c; cloud-notes ללא שינוי (5037ffc10); 55 PR פתוחים.
+ta1/ta2/ta4/ta5/ta11/ta12/ta13: ‏-g-fix ו--g-qa כולם READY; אין אצוות להעברה (אין prbody חדש אחרי 18.12 19:04Z) ואין קבצים שלא נבדקו. ta10-g-fix נשאר IN PROGRESS (אין CLOSE ta10 ב-QUEUE.md). prbody/ta8-2-fix READY בלי -qa — ta8 לא ברשימת T, נשאר לרכז.
