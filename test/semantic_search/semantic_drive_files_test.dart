@@ -117,15 +117,6 @@ void main() {
     );
   });
 
-  test('ביטול באמצע החישוב נקטע ואינו אימות', () async {
-    final cancel = SemanticCancelHandle();
-    final result = matches(cancel: cancel, hasher: _stuckHasher);
-
-    cancel.cancel();
-
-    await expectLater(result, throwsA(isA<PatchDownloadCancelled>()));
-  });
-
   test('כונן תקוע: נקטע אחרי זמן בלי התקדמות', () async {
     await expectLater(
       matches(stall: const Duration(milliseconds: 50), hasher: _stuckHasher),
@@ -296,7 +287,7 @@ void main() {
       );
     });
 
-    test('ביטול באמצע hash מסתיים תוך פחות מ-2 שניות', () async {
+    test('ביטול באמצע החישוב נקטע ואינו אימות, תוך פחות מ-2 שניות', () async {
       final cancel = SemanticCancelHandle();
       final running = Completer<void>();
       final result = semanticFileMatches(
