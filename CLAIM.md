@@ -11,3 +11,4 @@ done so far:
 next: tests 281 files (/tmp/run2.sh: test/settings, page_shape, design_system, tikkun_korim, attached_libraries + importers of settings_card) branch vs 524371aa6+new tests; then fail-on-upstream/dev check
 heartbeat: 2026-12-19T18:11:21Z branch tests running (b2.log)
 heartbeat: 2026-12-19T18:21:08Z branch 5401/16/2 done; base run (base2.log) in progress
+heartbeat: 2026-12-19T18:30:46Z base run (base2.log) in progress
