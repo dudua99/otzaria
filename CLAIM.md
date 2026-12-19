@@ -333,3 +333,7 @@ Port: nothing. QA: every READY -g-fix (ta1, ta2, ta4, ta5, ta11, ta12, ta13) has
 ## RUN T2 19.12 12:47Z–12:55Z (summary)
 No change since the 09:47Z run: upstream/dev still 12f37c22c (0 new commits); cloud-notes unchanged (5037ffc10); blocking PRs #3442 #6554 #6368 #6385 #6969 #7085 #7669 all still open (search API).
 Port: nothing. QA: every READY -g-fix (ta1, ta2, ta4, ta5, ta11, ta12, ta13) has a READY -g-qa; ta10-g-fix stays IN PROGRESS (only reading_snapshot_test, blocked by #3442; no CLOSE ta10 in QUEUE.md). Still open for the coordinator: prbody/ta8-2-fix READY without -qa (ta8 on no T list). Audit: nothing left in ta6/ta7/ta10.
+
+## RUN T2 19.12 15:47Z–15:55Z (summary)
+No change since the 12:47Z run: upstream/dev still 12f37c22c (0 new commits); cloud-notes unchanged (5037ffc10); blocking PRs #3442 #6554 #6368 #6385 #6969 #7085 #7669 all still open (search API).
+Port: nothing. QA: every READY -g-fix (ta1, ta2, ta4, ta5, ta11, ta12, ta13) has a -g-qa; ta10-g-fix stays IN PROGRESS (only reading_snapshot_test, blocked by #3442; no CLOSE ta10 in QUEUE.md). No new prbody/ta6|ta7|ta10-<b>-fix without -qa. Still open for the coordinator: prbody/ta8-2-fix READY without -qa (ta8 on no T list). Audit: nothing left in ta6/ta7/ta10.
