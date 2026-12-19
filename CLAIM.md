@@ -10,3 +10,4 @@ done so far:
 - code read on upstream/dev 13c2e9f95: plugin_system_database.dart (connections, lockForStorageMove quiesce), installer _finalizeInstall (.release- createTemp, DB row = only commit proof), runner mutex (installed copy: fixed name, portable: per data root), Linux lock per exe.
 conclusion so far: no small safe fix -> design write-up (research), no code.
 next: dart file-lock experiment (shared/exclusive across processes and isolates), then BODY.md/VERDICT.md -> prbody/7339c-fix
+done: prbody/7339c-fix 708e7256d (2026-12-19T16:58:24Z) — research READY, no code
