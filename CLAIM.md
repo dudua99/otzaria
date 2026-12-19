@@ -674,3 +674,7 @@ Port: none pending (ta1-4/ta1-15, ta2-4..6, ta4-25, ta5-3/4/10/12 already on gro
 ## T1 run 19.12 00:21Z — nothing to do
 upstream/dev still 12f37c22c (0 new commits); open upstream PRs: same 55 (none closed since 18.12 16:03Z) — no blocked file freed (#3442 #6554 #6368 #6385 #6969 #7085 #7669 still open).
 Port: none pending. QA: ta1/ta2/ta4/ta5 -g-fix READY all have -g-qa READY; ta10-g-fix still IN PROGRESS (reading_snapshot_test blocked by #3442; needs CLOSE ta10 from the coordinator). Audit: nothing unaudited in any T area.
+
+## T1 run 19.12 03:21Z — nothing to do
+upstream/dev still 12f37c22c; open upstream PRs: same 55 (none of the open-PR list closed since 18.12 17:56Z) — no blocked file freed.
+Port: none pending. QA: ta1/ta2/ta4/ta5 -g-fix READY all have -g-qa READY; ta10-g-fix still IN PROGRESS (needs CLOSE ta10 from the coordinator). Audit: nothing unaudited in any T area.
