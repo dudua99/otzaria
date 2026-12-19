@@ -411,3 +411,4 @@ test/printing/printing_screen_export_profile_test.dart | skipped(open PR #6368/#
 
 ## RUN T3 19.12 16:35Z (helping T2 list; new file on upstream/dev 908713f73)
 CLAIM T3 19.12 16:35Z: test/tzurat_hadaf/fixed_page_unavailable_test.dart — auditing now
+test/tzurat_hadaf/fixed_page_unavailable_test.dart | kept | T3 19.12 full read (2, dev 908713f73): (1) back callback fires + offerLibraryUpdate without a LibraryUpdateBloc shows no update button — the back tap is also exercised end-to-end by text_book/bloc/text_book_bloc_test.dart:182 (TalmudDafBookView missing db), but the no-bloc → no update button assertion exists only here; (2) no onBackToText → no back button, asserted nowhere else (talmud_daf_strategy_test:151 only counts the noFixedPage title). Both kept. Gap (not a change here): the update-button path with a LibraryUpdateBloc (busy / _requested message) has no test.
