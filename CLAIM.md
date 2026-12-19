@@ -5,3 +5,8 @@ instructions: QA.md + notes/7665*.md + prbody/7665r4-fix
 wip: wip/qa-7665r4 (none yet)
 done so far: -
 next: setup flutter, checkout branch, verify test fails on e1a298944 lib
+heartbeat 2026-12-19T18:06:48Z
+done so far:
+- new sweep test fails on e1a298944 (pdf_page_keys 33/2), branch passes
+- probe (dynamic pane resize 240-720-240, x1.0/x1.3) branch == d03495da6 at >=308, == dev field widths below; stable across frames; overflow at 244/248 pre-existing on dev
+next: related suite on branch vs e1a298944, analyze/format/ui_lint, merge-tree vs open PRs, write prbody/7665r4-qa
