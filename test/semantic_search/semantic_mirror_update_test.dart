@@ -950,6 +950,8 @@ void main() {
 
       expect(progress, isNotEmpty);
       expect(progress.every((p) => p.$2 == big.length), isTrue);
+      // הבתים שאומתו עד כה, ולא ערך קבוע.
+      expect(progress.last.$1, greaterThan(big.length - 1024 * 1024));
     });
 
     test(
