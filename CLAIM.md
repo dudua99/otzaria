@@ -4,3 +4,6 @@ wip: wip/qa-6965g (QA fix commits go to the fix branch itself)
 instructions: QA.md + notes/6965*.md + QUEUE line 6965g
 done so far: (none)
 next: setup flutter 3.50.1, fetch branch, verify test fails on dev
+2026-12-19T17:27:04Z progress
+done so far: flutter 3.50.1 at /home/user/flutter; branch head 73f467e0d checked out as 'qa' in /home/user/otzaria. Finding under review: on Windows the fork maps a failed NavigationCompleted with HttpStatusCode<400 (204) to onReceivedError(url=webView Source=plugin asset page, isForMainFrame=true) -> PluginTabPage sets _hasError (error screen). dev's 403 goes to onReceivedHttpError (ignored).
+next: fail-on-dev check, related suite branch vs base, decide on finding
