@@ -170,3 +170,6 @@ test/personal_notes/widgets/personal_note_editor_lifecycle_test.dart | kept | T3
 
 ## RUN T3 19.12 10:20Z–10:30Z (summary)
 upstream/dev still 12f37c22c. Port: nothing (section 3a lists no ta14 batches; ta14-1..5 were merged upstream as #7448 #7449 #7450 #7452 #7604). QA: ta11/ta12/ta13 -g-fix all READY with READY -g-qa; nothing to fix. Audit: every *_test.dart of ta11–ta14 on upstream/dev is in a ledger (only test/semantic_search/fixtures/catalog_profile.json, a JSON fixture, is unlisted). Other T lists: ta1/ta6/ta7 complete; ta2/ta4/ta5/ta10 miss only helper files with no test cases. Open for the coordinator (unchanged): CLOSE ta10 (reading_snapshot_test blocked by #3442), prbody/ta8-2-fix READY without -qa (ta8 on no T list).
+
+## RUN T3 19.12 13:20Z–13:30Z (summary)
+No change since the 10:20Z run: upstream/dev still 12f37c22c; cloud-notes unchanged (5037ffc10, QUEUE.md last change 18.12). Port: nothing for ta11–ta14. QA: ta11/ta12/ta13 -g-fix READY each with READY -g-qa; ta14 has no group branch (all its batches merged upstream). Audit: nothing left in ta11–ta14; other T lists also have nothing open (T2 12:47Z summary confirms ta6/ta7/ta10; ta10 waits for CLOSE ta10, blocked by #3442). Open for the coordinator (unchanged): CLOSE ta10; prbody/ta8-2-fix READY without -qa (ta8 on no T list).
