@@ -90,10 +90,11 @@ For EVERY test that is not KEEP, collect (this is the owner's explicit requireme
   - First line `READY` only when (a) every file of the area is in the ledger, or (b) QUEUE.md has a line `CLOSE ta<k>` from the coordinator — then finish the current batch, run the verification below on the whole branch and write READY.
 - **Already opened PRs are left alone:** a batch that is already in a PR (open or merged) is never copied to the group branch. The coordinator opens exactly one PR per group, from `prbody/ta<k>-g-qa` (READY).
 
-### 3b. Group PRs OPEN (coordinator, 19.12.2026) — these groups are CLOSED
-ta1 → PR #7804, ta2 → #7805, ta4 → #7806, ta5 → #7807, ta11 → #7808, ta12 → #7809, ta13 → #7810 (all opened 19.12 from `prbody/ta<k>-g-qa` READY).
-- Never push to `test/audit-ta<k>` of these groups, never update their `-g-fix`/`-g-qa` results, and do not QA them again: the branch is now a PR under review. Only the coordinator adds commits there (CI red or a maintainer's request).
-- Their areas count as finished. A T worker whose list has only closed groups left helps the next unfinished area of another list (ta6, ta7, ta10, ta14), as in step 3 above.
+### 3b. MERGED 19.12 + ONE PR FOR ALL TEST FIXES (maintainer Y-PLONI, 19.12.2026)
+ta1 #7804, ta2 #7805, ta4 #7806, ta5 #7807, ta11 #7808, ta12 #7809, ta13 #7810 — all MERGED into dev by Y-PLONI 19.12 16:50Z. These areas are finished: never push to their `test/audit-ta<k>` branches again and never update their `-g-fix`/`-g-qa` results.
+- **Y-PLONI on #7810, 19.12 16:47Z (verbatim): "אני מורה לך שמכאן ואילך - אתה פותח pr אחד גדול לכל התיקונים לtestים."** — from now on ALL test fixes go in ONE big PR, not one per group.
+- For you (T workers) nothing changes in HOW you work: keep one group branch `test/audit-ta<k>` per remaining area (ta6, ta7, ta10, ta14, and any area still unaudited), created from CURRENT upstream/dev, the same ledger, the same `prbody/ta<k>-g-fix` / `-g-qa` results. Only the coordinator combines the READY+QA groups into ONE branch (`test/audit-all-<date>`, merge commits only) and opens the single PR. Never open or prepare per-group PR bodies as if each were its own PR: BODY.md of a group is ONE SECTION of the combined body (start it with `## <area paths>`).
+- While a combined PR is open and under review, do not push to the group branches that are already in it; new work goes to new commits on a group branch that is NOT in it, and waits for the next combined PR.
 
 ### 3a. Unported batches (READY, never opened as a PR) — port them first
 Port = cherry-pick the batch branch's own commits (oldest first: `git log --reverse --format=%H $(git merge-base upstream/dev <batch branch>)..<batch branch>`) onto the group branch. On a conflict or a failing test, the file changed on dev since: drop that cherry-pick and re-audit the file on current dev as a new batch (never force the old change). Run the touched files' tests after each ported batch. Its BODY.md rows (from `prbody/<key>-fix` / `-qa`) go into the group BODY.md with the NEW commit SHAs. Record `ported → ta<k>-g` in the ledger.
