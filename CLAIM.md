@@ -304,3 +304,5 @@ CORRECTION T3: the '14:25Z' above is wrong; actual time 14:04Z.
 
 ## RUN T3 18.12 16:20Z
 test/find_ref/find_ref_toc_spelling_fallback_test.dart | kept | T3 18.12 full read (4 tests, new on dev bd9863158 for issue #7721): exact reference lists via real SeforimRepository TOC; "דינים אינו דיינים" covers the main-TOC path, global_alt_toc_host_title_test:391 covers only AltToc — not a duplicate. All kept.
+
+CLAIM T3 19.12 19:45Z: test/semantic_search/semantic_drive_files_test.dart, test/semantic_search/semantic_mirror_update_test.dart (new on upstream/dev a5ed2ae40) — auditing now. ta13 group (#7810) is merged, so changes go to a NEW group branch test/audit-ta13b + prbody/ta13b-g-fix.
