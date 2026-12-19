@@ -69,6 +69,11 @@ class AppWindowKeys {
 
   /// החלון [id] קיבל פוקוס: מסומן כפעיל אחרון, ואם הוא רשום — הופך ל-[current].
   static void activateWindow(AppWindowId id) {
+    // TODO(#6956): אבחון זמני — להסיר לפני מיזוג.
+    debugPrint(
+      '[#6956] activateWindow ${id.value} (was ${LastActiveWindow.id.value}) '
+      'from ${StackTrace.current.toString().split('\n').skip(1).take(3).join(' | ')}',
+    );
     LastActiveWindow.markActive(id);
     final keys = _windows[id];
     if (keys != null) _current = keys;

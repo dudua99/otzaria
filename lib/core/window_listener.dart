@@ -708,6 +708,8 @@ class AppWindowListener extends WindowListener {
 
   @override
   void onWindowFocus() {
+    // TODO(#6956): אבחון זמני — להסיר לפני מיזוג.
+    debugPrint('[#6956] main onWindowFocus windowId=${windowId.value}');
     // מקש שהוחזק במעבר חלון ושוחרר בחוץ נשאר "תקוע" (אין KeyUpEvent) וגורם
     // ל-assertion במקש הבא. משחררים אותו דרך מסלול האירועים הרגיל — לא
     // clearState(), שמוחק את כל ה-handlers (קיצורי המפרשים, issue #1071).

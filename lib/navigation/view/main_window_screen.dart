@@ -1569,8 +1569,15 @@ class MainWindowScreenState extends State<MainWindowScreen>
         await _bringWindowToFront();
       }
       if (!mounted) return false;
-      return await _dispatchExternalUriAction(action);
+      final handled = await _dispatchExternalUriAction(action);
+      // TODO(#6956): אבחון זמני — להסיר לפני מיזוג.
+      debugPrint(
+        '[#6956] window ${_windowKeys.id.value} view=${_role.isViewWindow} '
+        'dispatched ${action.runtimeType} handled=$handled',
+      );
+      return handled;
     } catch (e, stackTrace) {
+      debugPrint('[#6956] window ${_windowKeys.id.value} threw $e');
       debugPrint(
         'Failed to process external activation "$uriString": $e\n$stackTrace',
       );

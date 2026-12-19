@@ -96,6 +96,11 @@ class _ViewWindowScopeState extends State<ViewWindowScope>
     );
     // לא לפי מעבר: ב-WA_INACTIVE החלון עוד ב-foreground, ומעבר שנבלע שם
     // השאיר את הראשי פעיל כשהמשתמש חזר לכאן (ESC סגר תפריט בראשי).
+    // TODO(#6956): אבחון זמני — להסיר לפני מיזוג.
+    debugPrint(
+      '[#6956] view ${_entry.id.value} changed: activated=${_entry.handle.isActivated} '
+      'current=${AppWindowKeys.current.id.value}',
+    );
     if (_entry.handle.isActivated && AppWindowKeys.current.id != _entry.id) {
       AppWindowKeys.activateWindow(_entry.id);
     }

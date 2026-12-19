@@ -92,6 +92,8 @@ class ExternalActivationService {
     await _channelSub?.cancel();
     if (_disposed) return;
     _channelSub = _channel.uriStrings.listen((uriString) {
+      // TODO(#6956): אבחון זמני — להסיר לפני מיזוג.
+      debugPrint('[#6956] channel -> main directly: $uriString');
       unawaited(_deliverHere(uriString));
     });
 
@@ -194,12 +196,20 @@ class ExternalActivationService {
     final uri = Uri.tryParse(uriString);
     final action = uri == null ? null : ExternalUriRouter.parseUri(uri);
     // "חלון חדש" לא ביקש חלון קיים — אין למי להפנות.
+    // TODO(#6956): אבחון זמני — להסיר לפני מיזוג.
+    debugPrint(
+      '[#6956] drained $uriString action=${action.runtimeType} '
+      'last=${_lastActiveWindow().value} views=${_views.keys.map((id) => id.value).toList()}',
+    );
     if (action is! OpenNewWindowAction) {
       final view = await _viewWindowTarget();
       if (_disposed) return;
-      if (view != null && await view(uriString)) return;
+      final handled = view != null && await view(uriString);
+      debugPrint('[#6956] view target=${view != null} handled=$handled');
+      if (handled) return;
     }
-    await _deliverHere(uriString);
+    final handledHere = await _deliverHere(uriString);
+    debugPrint('[#6956] main handled=$handledHere');
   }
 
   /// החלון הגלוי שהיה פעיל אחרון. ראשי מוסתר אינו מוחזר כל עוד חלון אחר
@@ -207,7 +217,12 @@ class ExternalActivationService {
   Future<ExternalUriHandler?> _viewWindowTarget() async {
     if (_views.isEmpty) return null;
     final last = _views[_lastActiveWindow()];
-    if (last != null && await last.isVisible()) return last.handler;
+    final lastVisible = last != null && await last.isVisible();
+    // TODO(#6956): אבחון זמני — להסיר לפני מיזוג.
+    debugPrint(
+      '[#6956] target: lastRegistered=${last != null} lastVisible=$lastVisible',
+    );
+    if (lastVisible) return last.handler;
     if (await _windowVisible()) return null;
     for (final view in _views.values.toList().reversed) {
       if (await view.isVisible()) return view.handler;
