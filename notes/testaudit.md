@@ -90,6 +90,11 @@ For EVERY test that is not KEEP, collect (this is the owner's explicit requireme
   - First line `READY` only when (a) every file of the area is in the ledger, or (b) QUEUE.md has a line `CLOSE ta<k>` from the coordinator — then finish the current batch, run the verification below on the whole branch and write READY.
 - **Already opened PRs are left alone:** a batch that is already in a PR (open or merged) is never copied to the group branch. The coordinator opens exactly one PR per group, from `prbody/ta<k>-g-qa` (READY).
 
+### 3b. Group PRs OPEN (coordinator, 19.12.2026) — these groups are CLOSED
+ta1 → PR #7804, ta2 → #7805, ta4 → #7806, ta5 → #7807, ta11 → #7808, ta12 → #7809, ta13 → #7810 (all opened 19.12 from `prbody/ta<k>-g-qa` READY).
+- Never push to `test/audit-ta<k>` of these groups, never update their `-g-fix`/`-g-qa` results, and do not QA them again: the branch is now a PR under review. Only the coordinator adds commits there (CI red or a maintainer's request).
+- Their areas count as finished. A T worker whose list has only closed groups left helps the next unfinished area of another list (ta6, ta7, ta10, ta14), as in step 3 above.
+
 ### 3a. Unported batches (READY, never opened as a PR) — port them first
 Port = cherry-pick the batch branch's own commits (oldest first: `git log --reverse --format=%H $(git merge-base upstream/dev <batch branch>)..<batch branch>`) onto the group branch. On a conflict or a failing test, the file changed on dev since: drop that cherry-pick and re-audit the file on current dev as a new batch (never force the old change). Run the touched files' tests after each ported batch. Its BODY.md rows (from `prbody/<key>-fix` / `-qa`) go into the group BODY.md with the NEW commit SHAs. Record `ported → ta<k>-g` in the ledger.
 - ta1: ta1-4 (QA never finished), ta1-15 (QA READY 18.12 13:07Z, branch test/audit-text-book-widgets-ta1-15 @ 21aa42a7b). (ta1-13, ta1-14 are open PRs #7779, #7782 — leave them.)
