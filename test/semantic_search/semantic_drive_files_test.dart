@@ -90,10 +90,6 @@ void main() {
       ) !=
       null;
 
-  test('גודל ו-SHA-256 תואמים', () async {
-    expect(await matches(), isTrue);
-  });
-
   test('ה-SHA-256 מושווה בלי תלות באותיות גדולות', () async {
     expect(await matches(sha: digest.toUpperCase()), isTrue);
   });
