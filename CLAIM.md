@@ -337,3 +337,8 @@ Port: nothing. QA: every READY -g-fix (ta1, ta2, ta4, ta5, ta11, ta12, ta13) has
 ## RUN T2 19.12 15:47Z–15:55Z (summary)
 No change since the 12:47Z run: upstream/dev still 12f37c22c (0 new commits); cloud-notes unchanged (5037ffc10); blocking PRs #3442 #6554 #6368 #6385 #6969 #7085 #7669 all still open (search API).
 Port: nothing. QA: every READY -g-fix (ta1, ta2, ta4, ta5, ta11, ta12, ta13) has a -g-qa; ta10-g-fix stays IN PROGRESS (only reading_snapshot_test, blocked by #3442; no CLOSE ta10 in QUEUE.md). No new prbody/ta6|ta7|ta10-<b>-fix without -qa. Still open for the coordinator: prbody/ta8-2-fix READY without -qa (ta8 on no T list). Audit: nothing left in ta6/ta7/ta10.
+
+## RUN T2 19.12 18:47Z–19:15Z (summary)
+upstream/dev moved 12f37c22c → 82a2d5085 (104 commits; ta1/2/4/5/11/12/13 merged 16:50Z). No test changes in test/search (ta6) or the ta10 folders; ta7 got new cases in 4 files + 1 new file (T3 audited it).
+Port: nothing. QA: no READY -g-fix without -g-qa. ta10-g-fix stays IN PROGRESS (#3442 still open; test/audit-ta10 a191f9b73 merges cleanly into 82a2d5085).
+Audit: ta7 new cases — 5 kept, 1 strengthened (talmud_daf_view_test Home/End/space; mutation proven). New group branch test/audit-ta7 @ b9bef6ff2 + prbody/ta7-g-fix IN PROGRESS (4 ledger files skipped for open PRs #7669 #3442/#6554 #6368/#6385 — coordinator: CLOSE ta7 or wait). Nothing else unaudited in ta6/ta7/ta10.
