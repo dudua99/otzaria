@@ -8,3 +8,4 @@ done so far:
 - finding: CategoryProgressSection collapsed icon = FluentIcons.chevron_left_24_regular (matchTextDirection:true) → renders pointing RIGHT in RTL; sibling add_books_to_tracking_dialog.dart:306 uses chevron_right (→ left in RTL)
 - needs libgtk-3-dev for flutter test native assets (apt-get install libgtk-3-dev)
 next: related tests (grep -rl shamor_zachor test, 53 files) branch vs base 13c2e9f95 running via /tmp/runtests.sh; then decide chevron fix
+done: prbody/7496i-qa fb4a78cb3 (2026-12-19T17:52:35Z) — READY, no new commits; branch head e4bf5d3d6
