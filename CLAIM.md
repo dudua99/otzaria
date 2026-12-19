@@ -4,3 +4,8 @@ instructions: QA.md + queue line 7664r3 + notes/7664b.md
 wip: none
 done so far: (none)
 next: fetch branch, diff 524371aa6..b83714837, tests branch vs 524371aa6
+heartbeat: 2026-12-19T17:54:26Z
+done so far:
+- diff 524371aa6..b83714837 reviewed (stacked before responsiveActions: no caller combines stacked:true+responsiveActions:false; disabled greying only affects column layout with enabled:false — none of the stacked/columnBelowWidth callers)
+- analyze/format clean, ui_lint 0 new, merge-tree vs upstream/dev 82a2d5085 clean, no NEW conflicts vs 52 open PRs (6147/7528 conflict with dev itself)
+next: tests 281 files (/tmp/run2.sh: test/settings, page_shape, design_system, tikkun_korim, attached_libraries + importers of settings_card) branch vs 524371aa6+new tests; then fail-on-upstream/dev check
