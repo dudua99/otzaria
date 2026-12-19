@@ -485,3 +485,8 @@ test/library/view/book_versions_dialog_test.dart | kept | T2 18.12 full read (11
 test/library_update/startup_recovery_check_test.dart | kept | T2 18.12 full read (15 incl. loop): deferred quick_check, no marker, pass/undeletable/corrupt/stale-corrupt/BUSY, #7057 source scan (protected), new marker invalidates cache, unverified marker, throwing prefs, backup restore, .old/sidecars untouched, WAL kept. Only test file of StartupRecoveryCheck. Freed file, read-only.
 
 CLAIM T3 19.12 19:45Z: test/library_update/mirror/library_mirror_semantic_vectors_test.dart (new on upstream/dev a5ed2ae40) — auditing now; a change goes to group branch test/audit-ta9.
+CORRECTION T3: the claim time '19:45Z' above is wrong; actual ~19:43Z.
+test/library_update/mirror/library_mirror_semantic_vectors_test.dart | batch ta9-14 | T3 19.12 full read (21): REMOVE-DUP :189 'ריצה שבוטלה אינה מגיעה לוקטורים' (always-cancelled run stops after catalog, never reaches the vectors guard; vs :160 mid-run cancel; mutation drop '&& !cancelled()' → :189 green, :160 red), commit de5df7477. Rest kept (gate offer/marker/error mapping, run order+progress, item/source failure routing, wiring, local-source wrappers — distinct).
+test/empty_library/library_package_test_support.dart | kept | T3 19.12: helper, no test cases
+test/empty_library/library_release_test_support.dart | kept | T3 19.12: helper, no test cases
+T3 19.12 19:55Z: NEW group branch test/audit-ta9 @ de5df7477 (1 commit). library_update/mirror dev 327/0/0 → branch 326/0/0; coverage 3918 = 3918; analyze/format clean. prbody/ta9-g-fix READY (every ta9 file in ledger).
