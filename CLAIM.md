@@ -14,3 +14,4 @@ next: continue from wip/fix-7824 304078034: related suites, analyze/format/ui_li
 next: continue from wip/fix-7824 304078034: related suites, analyze/format/ui_lint, merge-tree, shots, BODY/VERDICT
 2026-12-20T09:18:06Z progress: rebased on upstream/dev 7658a5566 -> branch head 7e9955b2f; wip: wip/fix-7824 7e9955b2f99908ee15707b99bdf6e3677b042ca5
 next: related suites -j1 branch vs base, analyze/format/ui_lint, merge-tree, shots, BODY/VERDICT
+2026-12-20T09:20:42Z heartbeat: related suites (49+ files, flutter test -j 1 --no-pub $(list)) running branch then base; apt deps (libgtk-3-dev etc) were needed for super_native_extensions native asset build
