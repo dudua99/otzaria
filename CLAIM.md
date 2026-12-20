@@ -7,3 +7,5 @@ done so far:
 - v41 DB verified: all שער הציון targets start with "(letter)" = link_anchor label; side=1 anchor 0-3 on target
 - tests fail on dev bebdeb97c (2 text-panel + 1 pdf), pass on branch
 next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs + #7669, real shots, BODY/VERDICT
+2026-12-20T09:14:08Z takeover: worker 99-U9 from 3a7c8e735b44c75165a081ca49367e541b053ad8 (no commit for 12h)
+next: continue from wip/fix-7824 304078034: related suites, analyze/format/ui_lint, merge-tree vs open PRs + #7669, shots, BODY/VERDICT
