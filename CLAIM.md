@@ -3,3 +3,5 @@ claim qa-6944n
 instructions: WORKER.md + QA.md + notes/6944n.md
 done so far: -
 next: read notes + VERDICT/BODY, set up worktree
+
+2026-12-20T10:04:55Z progress: fail-on-base confirmed (843e57f58: 3 widget tests fail + scope_tree_test compile error); branch 53/53 on the 3 files. running test/search -j1 branch then base (/tmp/env/suite6944.sh). next: merge-tree dev+open PRs, perf 7500, analyze/format/ui_lint, shots check, prbody/6944n-qa
