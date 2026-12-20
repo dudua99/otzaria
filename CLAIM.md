@@ -17,3 +17,4 @@ done so far:
 - pushed QA commit 2c7148be6 on fix/companion-initial-align-7827: sub-heading falls back within its parent; census now 0 wrong, 0 regressions
 running: suites again on 2c7148be6
 next: counts, ReadingScreen real-DB check optional, merge-tree vs dev + open PRs, write prbody/7827-qa
+done: prbody/7827-qa 6485136 (2026-12-20T13:45:13Z); branch fix/companion-initial-align-7827 @ 2c7148be6
