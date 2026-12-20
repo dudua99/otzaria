@@ -76,18 +76,18 @@ Map<String, String>? smartTextElementCss(
     return {'text-decoration': 'none', 'color': linkColorCss};
   }
   // תג הסעיף של הטור: רק האות נראית — מודגשת (<b>), מעט גדולה ובכתב מרובע.
-  // הרווח המוסתר שאחרי "סעיף" אינו נשבר, ולכן אינו נמתח ביישור לשני הצדדים.
   if (tag == 'b' && classes.contains(kTurSeifClass)) {
     return const {
       'font-size': '${kHtmlLargerFontScale}em',
       'font-family': kLinkAnchorSquareFont,
-      'white-space': 'nowrap',
     };
   }
+  // הרווח המוסתר שאחרי "סעיף" אינו נשבר, ולכן אינו נמתח ביישור לשני הצדדים.
   if (tag == 'span' && classes.contains(kTurSeifHiddenClass)) {
     return const {
       'font-size': '${kTurSeifHiddenScale}em',
       'color': 'transparent',
+      'white-space': 'nowrap',
     };
   }
   // ציון עלייה בחומש: עדין — בגופן הטקסט, קטן ובאפור, כדי שלא ייראה ככותרת.

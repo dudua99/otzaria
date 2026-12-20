@@ -1351,6 +1351,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
   }) async {
     final bookName = widget.documentTitle ?? widget.bookId;
     final blocks = _mapPrebuiltBlocks(widget.prebuiltBlocks ?? const []);
+    PrintingScreen.debugOnPrintBlocks?.call(blocks);
     return _renderBlocksToPdf(
       blocks: blocks,
       format: format,
