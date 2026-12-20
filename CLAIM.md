@@ -13,3 +13,7 @@ next: setup, inventory of data-otzaria-tur-seif variants in v42, failing tests o
 next: implement, suites, shots
 2026-12-20T09:46:16Z progress: branch local feat/commentary-marker-spacing-4394f = 5a8fcbe2c (test) + 6c314cd1a (fix); wip/fix-4394j 7fa53703a. Running related suites (113 files /tmp list: grep text_renderer_service|smart_text_css|inline_section_markers|smart_text_widget|tur in test + test/widgets/smart_text) branch then base. leftover branch wip4394j-tmp (delete refused 403)
 next: suites, analyze/ui_lint, real shots Tur (v42), BODY
+
+takeover: 2026-12-20T09:48:21Z from 077ad27138549b1668221733f02e1a04f255aadd (worker 99-U1)
+instructions: WORKER.md + FIX.md + QUEUE line 4394j + notes/4394i.md + prbody/4394i-fix
+next: read notes, find seif tag variants in the Tur
