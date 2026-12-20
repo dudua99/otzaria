@@ -22,3 +22,4 @@ next: related suites branch vs base (../base4394 = ff26065e3), analyze/format/ui
 head feat/commentary-marker-spacing-4394f 312d97d05 (3rd commit avoids conflict with open PR #3036)
 running: suites branch vs base (/tmp/claude-0/scr/branch.log, base.log); real shots BEFORE build in worktree /home/user/shots4394 (script /tmp/claude-0/scr/env/shoot.sh, integration_test/shots_4394k_test.dart local only)
 next: AFTER shots (checkout 312d97d05 in shots worktree), push qa-shots/4394k-real, BODY/VERDICT/REPLY
+heartbeat: 2026-12-20T13:07:15Z (loop)
