@@ -17,3 +17,8 @@ next: write failing tests (gap measurement both paths, copy, print blocks), comm
 2026-12-20T12:46:12Z progress
 commits on feat/commentary-marker-spacing-4394f: 77d2b0287 (test) c90bbeb30 (fix) pushed (ff)
 next: related suites branch vs base (../base4394 = ff26065e3), analyze/format/ui_lint, merge-tree, real shots, BODY/VERDICT/REPLY
+---
+2026-12-20T12:52:12Z progress
+head feat/commentary-marker-spacing-4394f 312d97d05 (3rd commit avoids conflict with open PR #3036)
+running: suites branch vs base (/tmp/claude-0/scr/branch.log, base.log); real shots BEFORE build in worktree /home/user/shots4394 (script /tmp/claude-0/scr/env/shoot.sh, integration_test/shots_4394k_test.dart local only)
+next: AFTER shots (checkout 312d97d05 in shots worktree), push qa-shots/4394k-real, BODY/VERDICT/REPLY
