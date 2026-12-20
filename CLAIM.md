@@ -10,3 +10,10 @@ done so far:
 - new tests fail on dev ba5afee60 (0 / 30 instead of 70), unit file does not compile on dev
 running: flutter test -j 1 test/text_book/companion test/tabs test/text_book/view/text_book_screen_actions_test.dart test/text_book/view/text_book_screen_alt_titles_restore_test.dart test/text_book/view/text_book_screen_user_book_reload_test.dart on branch and base
 next: compare counts, real-DB census of 697 simanim + other pairs, analyze/format/ui_lint, merge-tree
+heartbeat: 2026-12-20T13:39:16Z
+done so far:
+- suites before my change: branch 1140 pass/1 skip, base 1134/1, 0 fail
+- real-DB census (test kept only in scratch) all link-synced pairs: branch had 0 wrong but 118 seif sub-headings regressed ok->none (BH->MB 15, CD 87+16)
+- pushed QA commit 2c7148be6 on fix/companion-initial-align-7827: sub-heading falls back within its parent; census now 0 wrong, 0 regressions
+running: suites again on 2c7148be6
+next: counts, ReadingScreen real-DB check optional, merge-tree vs dev + open PRs, write prbody/7827-qa
