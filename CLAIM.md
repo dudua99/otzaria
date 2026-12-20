@@ -17,3 +17,5 @@ next: suites, analyze/ui_lint, real shots Tur (v42), BODY
 takeover: 2026-12-20T09:48:21Z from 077ad27138549b1668221733f02e1a04f255aadd (worker 99-U1)
 instructions: WORKER.md + FIX.md + QUEUE line 4394j + notes/4394i.md + prbody/4394i-fix
 next: read notes, find seif tag variants in the Tur
+2026-12-20T09:52:15Z progress: plan = render-time transform in TextRendererService.processText: inside <b data-otzaria-tur-seif> wrap "[סעיף "/"]" text runs in <span class="tur-seif-frame"> (font-size 0em, text kept -> offsets/copy/selection unchanged), b gets class tur-seif (bold, kHtmlLargerFontScale); same styling in continuous_reading_paragraph. Real shots: helper agent in this container building env (prbody/4394j-shots, qa-shots/4394j-real).
+next: implement + tests on local branch feat/commentary-marker-spacing-4394f (worktree /home/user/w4394), push wip/fix-4394j
