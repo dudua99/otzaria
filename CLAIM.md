@@ -13,3 +13,4 @@ wip: wip/fix-6956v5 31db6c123 (on diag 35c7f4356: test 9bb5c7463 + fix 31db6c123
 clean branch: fix/view-window-click-activates-6956 af60cb3aa on upstream/dev e928f85bb (test 14cb67e25 + fix af60cb3aa)
 done so far: failing test 'לחיצה בחלון Dart מפעילה אותו גם בלי הודעת הפעלה מהבקר' fails on dev, passes with fix (view_window_scope_test 20/20)
 next: run test/core/windowing + test/app_scope -j 1 on branch and base worktree ../base6956; analyze/format/ui_lint; merge-tree vs open PRs; push diag fast-forward; prbody/6956v5-fix
+done: prbody/6956v5-fix aab5a25 (2026-12-20T15:38:18Z); branch fix/view-window-click-activates-6956; diag ff 31db6c123
