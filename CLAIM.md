@@ -9,3 +9,4 @@ next: related suites -j1 branch vs base (73f467e0da), analyze/format/ui_lint, me
 2026-12-20T09:28:32Z progress: ui_lint 0 new; analyze/format clean; merge-tree vs upstream/dev clean; fork 003e12add NavigationCompleted identical to c5aa84dee
 running: 52-file suite -j1 branch then base (/tmp/w/base = 73f467e0da + new test); re-run: flutter test -j 1 <files from WORKER: test/plugins/view + importers of plugin_tab_page/webview_host/background_host/plugin_messages>
 next: BODY/VERDICT prbody/6965g2-fix, push branch fix/plugin-blocked-website-message-6965g (ff)
+2026-12-20T09:37:25Z done: prbody/6965g2-fix a5eda5840 (branch fix/plugin-blocked-website-message-6965g @ c77f1358d)
