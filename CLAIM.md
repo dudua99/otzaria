@@ -7,3 +7,4 @@ next: read branch code, failing tests
 done so far: ScopeTree.deselectFacets + _matchesToggleItem; new tests fail on 843e57f58, pass on branch; perf 7500 matches clear 21ms/select 11ms; #933 test adjusted (designer rule)
 running: flutter test -j 1 test/search branch vs 843e57f58 (/tmp/w/*.log)
 next: analyze/format/ui_lint, merge-tree vs upstream/dev + open PRs, real shots (4 states), BODY/VERDICT
+2026-12-20T09:45:19Z heartbeat: analyze/format(touched)/ui_lint --check clean; merge-tree vs upstream/dev 7658a5566 clean; test/search suites still running branch+base; shots env ready (/root/shots/app = dev + branch merge, integration_test/shots_6944_test.dart local only)
