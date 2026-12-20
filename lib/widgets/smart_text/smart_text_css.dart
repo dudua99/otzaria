@@ -84,7 +84,7 @@ Map<String, String>? smartTextElementCss(
   }
   if (tag == 'span' && classes.contains(kTurSeifHiddenClass)) {
     return const {
-      'font-size': '0.01em',
+      'font-size': '${kTurSeifHiddenScale}em',
       'color': 'transparent',
     };
   }

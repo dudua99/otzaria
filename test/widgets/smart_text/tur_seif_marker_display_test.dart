@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/text_book/view/widgets/continuous_reading_paragraph.dart';
 import 'package:otzaria/widgets/smart_text/render_settings.dart';
 import 'package:otzaria/widgets/smart_text/smart_text_widget.dart';
+import 'package:otzaria/widgets/smart_text/text_renderer_service.dart';
 
 import 'inline_parity_harness.dart';
 
@@ -36,6 +38,35 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  group('קריאה רציפה: תג הסעיף מוצג כאות בלבד (#4394)', () {
+    const base = TextStyle(fontSize: 20, fontFamily: 'FrankRuhlCLM');
+    const settings = RenderSettings(fontSize: 20, fontFamily: 'FrankRuhlCLM');
+
+    List<InlineSpan> spansOf(String html) => buildInlineHtmlSpans(
+      TextRendererService.processText(html, settings),
+      base,
+      onTapUrl: (_) async => true,
+      linkStyle: const TextStyle(color: Color(0xFF805610)),
+    );
+
+    test('האות מודגשת וגדולה; "[", "סעיף " ו-"]" זעירים ושקופים', () {
+      final spans = spansOf('לפני ${_seif('סעיף א')} אחרי');
+      final letter = _spanStyle(spans, 'א', base)!;
+      expect(letter.fontWeight, FontWeight.bold);
+      expect(letter.fontSize, greaterThan(base.fontSize!));
+      expect(letter.color?.a, isNot(0));
+      for (final hidden in ['[', 'סעיף ', ']']) {
+        final style = _spanStyle(spans, hidden, base)!;
+        expect(style.color?.a, 0, reason: hidden);
+        expect(style.fontSize, lessThan(1), reason: hidden);
+      }
+      expect(
+        spans.map((span) => span.toPlainText()).join(),
+        'לפני [סעיף א] אחרי',
+      );
+    });
+  });
 
   group('תג הסעיף בטור מוצג כאות בלבד (#4394)', () {
     testWidgets('"[סעיף א]": רק האות נראית, מודגשת וגדולה, בצבע הקישור', (
@@ -129,6 +160,26 @@ TextStyle? _styleOf(WidgetTester tester, String needle, {bool exact = false}) {
   for (final richText in tester.widgetList<RichText>(find.byType(RichText))) {
     visit(richText.text, const TextStyle());
     if (found != null) break;
+  }
+  return found;
+}
+
+TextStyle? _spanStyle(List<InlineSpan> spans, String needle, TextStyle base) {
+  TextStyle? found;
+  void visit(InlineSpan span, TextStyle inherited) {
+    if (found != null || span is! TextSpan) return;
+    final style = span.style == null ? inherited : inherited.merge(span.style);
+    if (span.text == needle) {
+      found = style;
+      return;
+    }
+    for (final child in span.children ?? const <InlineSpan>[]) {
+      visit(child, style);
+    }
+  }
+
+  for (final span in spans) {
+    visit(span, base);
   }
   return found;
 }

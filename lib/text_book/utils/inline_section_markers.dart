@@ -29,6 +29,9 @@ const String kTurSeifClass = 'tur-seif';
 /// לחיפוש ולעוגני המפרשים, שנמדדים בתווים גלויים — אבל זעירים ושקופים.
 const String kTurSeifHiddenClass = 'tur-seif-hidden';
 
+/// גודל התווים המוסתרים של תג הסעיף ביחס לטקסט שסביבם.
+const double kTurSeifHiddenScale = 0.01;
+
 const String _turSeifOpen = '<b data-otzaria-tur-seif="true">';
 final RegExp _turSeifTag = RegExp(
   '${RegExp.escape(_turSeifOpen)}(.*?)</b>',
@@ -56,8 +59,9 @@ String _markTurSeifText(String text) {
   final out = StringBuffer();
   var written = 0;
   void visible(int end) {
-    if (end > written)
+    if (end > written) {
       out.write('<span>${text.substring(written, end)}</span>');
+    }
   }
 
   for (final hidden in _turSeifHidden.allMatches(text)) {
