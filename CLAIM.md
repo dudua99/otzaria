@@ -8,3 +8,8 @@ heartbeat: 2026-12-20T14:45:43Z
 done so far:
 - v44 seforim.db (v44-20261218123905, source_commit 3850004d, sefaria_tag 2026-12-17_17-12-50085246524-1) scanned: mixed chumash level-1 headings in exactly 3 books 3263, 3401, 3414 (all Sefaria); 95 books level-1 plain, 3 level-1 "ספר X"
 next: find where Sefaria schema heTitles become tocEntry in SeforimLibrary/generator/sefariasqlite; check Sefaria export for these 3 books; prepare patch
+heartbeat: 2026-12-20T14:53:55Z
+- source: Sefaria schema node heTitles (export 2026-12-17_17-12-50085246524-1, schemas/Divrei_David_on_Rashi.json etc.): Genesis 'בראשית', Exodus 'ספר שמות', ...
+- fix (local /tmp/sl branch fix/chumash-heading-consistency-7854 on SeforimLibrary 3850004d): SefariaChumashNodeTitles.renames + hook in SefariaBookPayloadReader.processNode (level 1, heading only, heRef unchanged) + SefariaChumashNodeTitlesTest
+- build note: JDK25 temurin from github releases; dl.google.com blocked → gradle init script redirect to maven.google.com
+next: run tests (fail before/pass after), push wip patch, write BODY/VERDICT
