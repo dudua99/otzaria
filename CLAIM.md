@@ -13,3 +13,4 @@ done so far:
 - diff read: print paths (book/preview/PDF, prebuilt=selected/commentaries/search, commentary content) covered; Word keepHtml + txt export unchanged
 next: related suites -j 1 branch vs base (test/printing test/widgets/smart_text test/text_book), analyze/format/ui_lint, merge-tree
 heartbeat: 2026-12-20T13:52:22Z (loop, suites running /tmp/w/run.sh)
+done: prbody/4394k-qa 4318cd0d4 (2026-12-20T13:57:54Z) READY, branch head unchanged 312d97d05
