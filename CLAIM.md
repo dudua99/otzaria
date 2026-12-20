@@ -23,3 +23,4 @@ head feat/commentary-marker-spacing-4394f 312d97d05 (3rd commit avoids conflict 
 running: suites branch vs base (/tmp/claude-0/scr/branch.log, base.log); real shots BEFORE build in worktree /home/user/shots4394 (script /tmp/claude-0/scr/env/shoot.sh, integration_test/shots_4394k_test.dart local only)
 next: AFTER shots (checkout 312d97d05 in shots worktree), push qa-shots/4394k-real, BODY/VERDICT/REPLY
 heartbeat: 2026-12-20T13:07:15Z (loop)
+heartbeat: 2026-12-20T13:22:18Z (loop)
