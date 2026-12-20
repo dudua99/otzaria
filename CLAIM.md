@@ -9,3 +9,6 @@ done so far:
 next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs + #7669, real shots, BODY/VERDICT
 2026-12-20T09:14:08Z takeover: worker 99-U9 from 3a7c8e735b44c75165a081ca49367e541b053ad8 (no commit for 12h)
 next: continue from wip/fix-7824 304078034: related suites, analyze/format/ui_lint, merge-tree vs open PRs + #7669, shots, BODY/VERDICT
+
+2026-12-20T09:14:13Z takeover: 2026-12-20T09:14:13Z from 71fef8c2db11c57f16ee1e5630c3a98a3a7ded2f (worker 99-U8; previous worker silent 12h)
+next: continue from wip/fix-7824 304078034: related suites, analyze/format/ui_lint, merge-tree, shots, BODY/VERDICT
