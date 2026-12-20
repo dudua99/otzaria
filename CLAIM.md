@@ -3,3 +3,5 @@ claim qa-6965g2 — worker 99-U9
 instructions: WORKER.md + QA.md + prbody/6965g2-fix + QUEUE line 6965g2
 wip: none
 next: read QA.md, diff, run tests branch vs base, mutation checks
+2026-12-20T10:02:53Z progress: repro test fails on 73f467e0da, passes on c77f1358d; analyze/format/ui_lint clean; merge-tree vs dev 7658a5566 clean; no open PR touches the files. running: flutter test -j 1 test/plugins branch vs 73f467e0da (/tmp/w/qa_*.log)
+next: counts, BODY review, prbody/6965g2-qa
