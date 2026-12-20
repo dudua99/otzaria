@@ -12,3 +12,5 @@ next: shamor_zachor suites branch vs base, analyze/format/ui_lint, merge-tree, r
 
 2026-12-20T09:42:14Z progress: real-app shots env ready (apt+WPE+lunar libs+libjpeg62, lib v41 sha OK). Running BEFORE phase build: bash /tmp/env/run_phase.sh before at aaaad7d8d (= #7819 head rebased); test integration_test/shots_7496r_test.dart (local only; copy kept in prbody later). next: AFTER at 47660018b, qa-shots/7496r-real, prbody
 heartbeat: 2026-12-20T09:52:29Z (loop; real-app shots env/build running)
+
+2026-12-20T09:59:34Z done: prbody/7496r-fix 9d8c77c7 — READY; branch feat/category-progress-7496v2 @ 47660018b; shots qa-shots/7496r-real 841a4bd5
