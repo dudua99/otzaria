@@ -64,3 +64,8 @@ The most likely cause is data: in library v44 the row for book 2463 exists but h
 - Possible app-side improvement, needing a decision first: a text book that loads with 0 lines shows a blank page with `outcome: loaded` instead of an error or offer.
 
 No duplicate found; #2803 only mentioned this book in a search context. Not assigned; no PR.
+
+## Coordinator check (20.12)
+- Release-level v44 seforim.db (db_version 44): book 2463 = 'חידושי הר"י מיגאש על שבועות', source Sefaria, **660 lines**.
+- v41 seforim.db: book 2463 = 'חדושי הר"י מיגאש על שבועות' (title spelled חדושי), Sefaria, 660 lines.
+- So the full v44 DB has the lines; the reporter's DB after the IN-APP delta update 43→44 has 0. Suspect the delta path: the title changed (חדושי→חידושי) — check whether a renamed book is applied as delete+insert of the book row with its lines dropped (or lines deleted by bookId after re-insert). Decide app bug vs. delta-package bug from the code + the published 43→44 delta (if downloadable). If the delta package itself is wrong → NOT READY with evidence (library repo, not ours).
