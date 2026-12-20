@@ -8,3 +8,4 @@ done so far: ScopeTree.deselectFacets + _matchesToggleItem; new tests fail on 84
 running: flutter test -j 1 test/search branch vs 843e57f58 (/tmp/w/*.log)
 next: analyze/format/ui_lint, merge-tree vs upstream/dev + open PRs, real shots (4 states), BODY/VERDICT
 2026-12-20T09:45:19Z heartbeat: analyze/format(touched)/ui_lint --check clean; merge-tree vs upstream/dev 7658a5566 clean; test/search suites still running branch+base; shots env ready (/root/shots/app = dev + branch merge, integration_test/shots_6944_test.dart local only)
+2026-12-20T09:57:38Z done: prbody/6944n-fix b5c69f019185c9ae265d3e7804cbf3aebe03be2f (branch ed0d71dc4 pushed ff, shots qa-shots/6944-real2)
