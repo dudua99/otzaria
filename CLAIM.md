@@ -3,3 +3,7 @@ claim fix-6944n — worker 99-U9
 instructions: WORKER.md + FIX.md + notes/6944n.md
 wip: wip/fix-6944n (none yet)
 next: read branch code, failing tests
+2026-12-20T09:38:30Z progress: wip: wip/fix-6944n ed0d71dc4 (test da162a826 + fix ed0d71dc4 on 843e57f58)
+done so far: ScopeTree.deselectFacets + _matchesToggleItem; new tests fail on 843e57f58, pass on branch; perf 7500 matches clear 21ms/select 11ms; #933 test adjusted (designer rule)
+running: flutter test -j 1 test/search branch vs 843e57f58 (/tmp/w/*.log)
+next: analyze/format/ui_lint, merge-tree vs upstream/dev + open PRs, real shots (4 states), BODY/VERDICT
