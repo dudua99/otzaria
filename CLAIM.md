@@ -1,0 +1,5 @@
+claim qa-4394j — worker 99-U9
+2026-12-20T10:18:06Z claimed: independent QA per QA.md of prbody/4394j-fix (feat/commentary-marker-spacing-4394f @ ff26065e3)
+instructions: WORKER.md + QA.md + prbody/4394j-fix + notes/4394i.md
+wip: none
+next: diff review, tests branch vs 970cafade
