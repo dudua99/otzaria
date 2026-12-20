@@ -6,3 +6,7 @@ wip: wip/fix-7827 (none yet)
 done so far:
 - claimed
 next: read notes, reproduce, find regression commit
+heartbeat: 2026-12-20T11:59:37Z
+done so far:
+- Flutter 3.50.1 + v41 library DB set up; diag widget test (ReadingScreen + real DB, MB 3860 at line 6000 + BH 3859) shows BH DOES align (line 2104) on a fresh open, also with companion loading late and with initialReadingAnchor
+next: test hypothesis: OpenOrFocusTab on an existing MB+BH tab while BH pane was active -> MB navigates before role swap, new sync alignNow:false records the new line -> BH never aligns until MB scrolls
