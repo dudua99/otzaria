@@ -9,3 +9,5 @@ next: read notes, set up env
 branch: local feat/category-progress-7496v2 = 4a5d0bfe6 rebased on upstream/dev 7658a5566 + test ef42c811c + fix 47660018b
 done so far: 3 fixes (title LayoutBuilder+ConstrainedBox, <0.1% + LTR FittedBox ring label, Space ignored→ActivateIntent / repeats handled); new tests fail on rebased base, pass on branch; repeat mutation verified
 next: shamor_zachor suites branch vs base, analyze/format/ui_lint, merge-tree, real shots, prbody
+
+2026-12-20T09:42:14Z progress: real-app shots env ready (apt+WPE+lunar libs+libjpeg62, lib v41 sha OK). Running BEFORE phase build: bash /tmp/env/run_phase.sh before at aaaad7d8d (= #7819 head rebased); test integration_test/shots_7496r_test.dart (local only; copy kept in prbody later). next: AFTER at 47660018b, qa-shots/7496r-real, prbody
