@@ -11,6 +11,8 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/text_book/utils/inline_notes_utils.dart';
+import 'package:otzaria/text_book/utils/inline_section_markers.dart'
+    show turSeifLettersOnly;
 import 'package:otzaria/text_book/repository/book_notes_repository.dart';
 import 'package:otzaria/text_book/models/book_notes.dart';
 import 'package:otzaria/text_book/utils/reading_layout.dart';
@@ -1375,6 +1377,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
   }) async {
     final bookName = widget.documentTitle ?? widget.bookId;
     final blocks = _mapPrebuiltBlocks(widget.prebuiltBlocks ?? const []);
+    PrintingScreen.debugOnPrintBlocks?.call(blocks);
     return _renderBlocksToPdf(
       blocks: blocks,
       format: format,
@@ -1491,14 +1494,18 @@ class _PrintingScreenState extends State<PrintingScreen> {
           result.add({
             'kind': 'commentary',
             'text': stripHtml(
-              _applyTextTransforms(block.text, commentary: true),
+              turSeifLettersOnly(
+                _applyTextTransforms(block.text, commentary: true),
+              ),
             ),
           });
         case PrintBlockKind.heading:
         case PrintBlockKind.text:
           result.add({
             'kind': 'text',
-            'text': stripHtml(_applyTextTransforms(block.text)),
+            'text': stripHtml(
+              turSeifLettersOnly(_applyTextTransforms(block.text)),
+            ),
           });
       }
     }
@@ -1893,7 +1900,9 @@ class _PrintingScreenState extends State<PrintingScreen> {
           : bookNotesForExport(line);
       final text = keepHtml
           ? line
-          : stripHtmlIfNeeded(stripBookNotesForExport(line, notes));
+          : stripHtmlIfNeeded(
+              turSeifLettersOnly(stripBookNotesForExport(line, notes)),
+            );
 
       // כמו בקורא: שורה מאותו פריט מצטרפת לפסקה, חתוכה ואחרי רווח; שורת
       // בלוק (כותרת, הדרן, שורה ממורכזת) עומדת לבדה וחוצה את הפסקה.
@@ -2509,7 +2518,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
       commentary: true,
     );
     if (!keepHtml) {
-      text = stripHtmlIfNeeded(text);
+      text = stripHtmlIfNeeded(turSeifLettersOnly(text));
     }
 
     _commentaryContentCache[key] = text;
