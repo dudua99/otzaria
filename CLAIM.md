@@ -17,3 +17,4 @@ done so far:
 - test 77c193ce7 fails on dev (0 / 30 vs 70); fix 4e2eed485 (stop at heading, go forward through the section); companion tests 78 pass
 - census v41 697 simanim: dev 0 correct/276 wrong/421 stay; fix 507/524 correct, 0 wrong
 next: verify census on final code, run related suites branch+base, ui_lint, merge-tree vs open PRs, write prbody
+done: prbody/7827-fix 37fdb092d (2026-12-20T12:26:11Z); branch fix/companion-initial-align-7827 @ 4e2eed485
