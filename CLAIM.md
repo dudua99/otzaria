@@ -3,3 +3,4 @@ claim qa-4394j — worker 99-U9
 instructions: WORKER.md + QA.md + prbody/4394j-fix + notes/4394i.md
 wip: none
 next: diff review, tests branch vs 970cafade
+2026-12-20T10:24:31Z heartbeat: diff reviewed; analyze/format/ui_lint clean; running 96 related files branch vs 970cafade (/tmp/w/qa4_*.log)
