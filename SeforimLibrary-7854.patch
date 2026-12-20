@@ -1,0 +1,135 @@
+From 972d97e7519016cf0bb7fc2a42d2f40694c3c0bf Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Sun, 20 Dec 2026 15:05:46 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90:=20=D7=9B=D7=95?=
+ =?UTF-8?q?=D7=AA=D7=A8=D7=95=D7=AA=20=D7=97=D7=95=D7=9E=D7=A9=D7=99=D7=9D?=
+ =?UTF-8?q?=20=D7=90=D7=97=D7=99=D7=93=D7=95=D7=AA=20=D7=91=D7=A1=D7=A4?=
+ =?UTF-8?q?=D7=A8=20=D7=A9=D7=9E=D7=A2=D7=A8=D7=91=D7=91=20'=D7=A1=D7=A4?=
+ =?UTF-8?q?=D7=A8=20X'=20=D7=95-'X'=20(Otzaria/otzaria#7854)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../sefariasqlite/SefariaBookPayloadReader.kt |  6 ++-
+ .../sefariasqlite/SefariaChumashNodeTitles.kt | 27 ++++++++++
+ .../SefariaChumashNodeTitlesTest.kt           | 49 +++++++++++++++++++
+ 3 files changed, 81 insertions(+), 1 deletion(-)
+ create mode 100644 generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaChumashNodeTitles.kt
+ create mode 100644 generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaChumashNodeTitlesTest.kt
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index f3b692e5..bb5d8eec 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -878,6 +878,10 @@ internal class SefariaBookPayloadReader(
+         authors.forEach { output += it }
+         headings += Heading(title = bookHeTitle, level = 0, lineIndex = 0)
+ 
++        val chumashRenames = SefariaChumashNodeTitles.renames(
++            schemaObj["nodes"]?.jsonArray.orEmpty().mapNotNull { (it as? JsonObject)?.get("heTitle")?.stringOrNull() },
++        )
++
+         fun processNode(
+             node: JsonObject,
+             text: JsonElement?,
+@@ -888,7 +892,7 @@ internal class SefariaBookPayloadReader(
+             val empty = text.isTriviallyEmpty()
+             val nodeTitle = node["heTitle"]?.stringOrNull()?.takeIf { it.isNotBlank() }?.let {
+                 if (bookHeTitle == "שני לוחות הברית" && it == "'בית ה") "בית ה'" else it
+-            }
++            }?.let { if (level == 1) chumashRenames[it] ?: it else it }
+                 ?: node["title"]?.stringOrNull()?.takeIf { it.isNotBlank() }
+             val hasTitle = nodeTitle != null
+             if (hasTitle && level > 0) {
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaChumashNodeTitles.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaChumashNodeTitles.kt
+new file mode 100644
+index 00000000..256e3684
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaChumashNodeTitles.kt
+@@ -0,0 +1,27 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++/**
++ * Top-level Sefaria schema nodes of a book on the Torah that name the five
++ * books inconsistently — some as "ספר X", some as plain "X" — e.g. Divrei
++ * David on Rashi ships בראשית, ספר שמות, ספר ויקרא, במדבר, ספר דברים.
++ *
++ * When one book mixes both forms, its TOC headings use the plain form, which
++ * is the form the same book already uses for the others and the form almost
++ * every other book in the library uses. A book that names all of them
++ * "ספר X" is left as Sefaria ships it. Only the heading changes; the
++ * references (heRef) keep Sefaria's node names.
++ */
++internal object SefariaChumashNodeTitles {
++
++    private val CHUMASH = setOf("בראשית", "שמות", "ויקרא", "במדבר", "דברים")
++    private const val SEFER = "ספר "
++
++    /** Old top-level heading → heading to show, for the given top-level node titles. */
++    fun renames(topLevelHeTitles: List<String>): Map<String, String> {
++        val titles = topLevelHeTitles.map { it.trim() }
++        val hasPlain = titles.any { it in CHUMASH }
++        val prefixed = titles.filter { it.startsWith(SEFER) && it.removePrefix(SEFER) in CHUMASH }
++        if (!hasPlain || prefixed.isEmpty()) return emptyMap()
++        return prefixed.associateWith { it.removePrefix(SEFER) }
++    }
++}
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaChumashNodeTitlesTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaChumashNodeTitlesTest.kt
+new file mode 100644
+index 00000000..e63224f6
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaChumashNodeTitlesTest.kt
+@@ -0,0 +1,49 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import co.touchlab.kermit.Logger
++import kotlinx.serialization.json.Json
++import kotlinx.serialization.json.jsonObject
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertTrue
++
++class SefariaChumashNodeTitlesTest {
++
++    @Test
++    fun mixedBookGetsThePlainForm() {
++        // Divrei David on Rashi, Sefaria export 2026-12-17.
++        val renames = SefariaChumashNodeTitles.renames(
++            listOf("הקדמה", "בראשית", "ספר שמות", "ספר ויקרא", "במדבר", "ספר דברים"),
++        )
++        assertEquals(mapOf("ספר שמות" to "שמות", "ספר ויקרא" to "ויקרא", "ספר דברים" to "דברים"), renames)
++    }
++
++    @Test
++    fun uniformBooksAreLeftAlone() {
++        assertEquals(emptyMap(), SefariaChumashNodeTitles.renames(listOf("ספר בראשית", "ספר שמות", "ספר ויקרא")))
++        assertEquals(emptyMap(), SefariaChumashNodeTitles.renames(listOf("הקדמה", "בראשית", "שמות")))
++        // "ספר" followed by something that is not one of the five books is not touched.
++        assertEquals(emptyMap(), SefariaChumashNodeTitles.renames(listOf("בראשית", "ספר הזהר")))
++    }
++
++    @Test
++    fun onlyTopLevelHeadingsChangeAndRefsKeepSefariaNames() {
++        val reader = SefariaBookPayloadReader(Json, Logger.withTag("SefariaChumashNodeTitlesTest"))
++        val schema = Json.parseToJsonElement(
++            """{"nodes":[
++                {"title":"Genesis","heTitle":"בראשית","key":"Genesis","depth":1},
++                {"title":"Exodus","heTitle":"ספר שמות","key":"Exodus","depth":1}
++            ]}"""
++        ).jsonObject
++        val text = Json.parseToJsonElement("""{"Genesis":["א"],"Exodus":["ב"]}""")
++
++        val payload = reader.walkTextWithSchema(schema, text, "דברי דוד על רש״י", "Divrei David on Rashi")
++
++        assertTrue(payload.lines.contains("<h2>בראשית</h2>"))
++        assertTrue(payload.lines.contains("<h2>שמות</h2>"))
++        assertTrue(payload.lines.none { it == "<h2>ספר שמות</h2>" })
++        assertTrue(payload.headings.any { it.title == "שמות" && it.level == 1 })
++        assertTrue(payload.headings.none { it.title == "ספר שמות" })
++        assertTrue(payload.refs.any { it.heRef.startsWith("דברי דוד על רש״י, ספר שמות, ") })
++    }
++}
+-- 
+2.43.0
+
