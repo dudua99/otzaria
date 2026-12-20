@@ -3,3 +3,5 @@ claim qa-7496r — worker 99-U8
 instructions: QA.md + notes/7496r.md + prbody/7496r-fix
 wip: none yet
 next: setup, fail-on-base, review diff, suites
+2026-12-20T10:14:40Z progress: diff reviewed; base worktree aaaad7d8d (#7819 head rebased) + branch tests; running 51 related test files branch then base
+next: counts, analyze/format/ui_lint, merge-tree, prbody/7496r-qa
