@@ -18,3 +18,4 @@ wip: wip/lib7854 9d85b9d (SeforimLibrary-7854.patch = commit 972d97e7 on SL 3850
 - tests: SefariaChumashNodeTitlesTest 3/3 + SefariaBookPayloadReaderTest 6/6 pass; without the hook 1 fails. Real export: only 8 <h2> heading lines change (3 books), line counts + heRefs identical. Whole export: rule touches exactly these 3 schemas of 6674.
 - running: full :sefariasqlite:jvmTest (log /tmp/sl-full.log; local-only build tweak: android plugin/compose stubs removed because dl.google.com blocked)
 next: full suite result, then BODY.md/VERDICT.md → prbody/lib7854-fix
+done: prbody/lib7854-fix 7822de6 (2026-12-20T15:11:25Z)
