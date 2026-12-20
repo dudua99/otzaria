@@ -9,3 +9,4 @@ done so far:
 - v40/v43/v44 full DBs + patches 40-41..43-44 chained: 191 id-matched renames (134 in 43-44); chain == v43 DB and == v44 DB. Table extended (commit ba8ac979f), test test/data_providers/official_book_title_renames_v44_test.dart fails on dev (2 of 3), passes on fix.
 next: related tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, prbody.
 heartbeat: 2026-12-20T11:56:27Z
+done: prbody/7831-fix 372f1fdad (fix branch fix/renamed-book-titles-v44-7831 @ ba8ac979f) 2026-12-20T12:02:18Z
