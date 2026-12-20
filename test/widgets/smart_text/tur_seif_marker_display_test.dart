@@ -84,7 +84,7 @@ void main() {
         'לפני <b data-otzaria-tur-seif="true">[סעיף ב]</b> אחרי',
       );
       expect(_styleOf(tester, 'ב', exact: true)!.fontWeight, FontWeight.bold);
-      expect(_styleOf(tester, '[סעיף ', exact: true)!.color?.a, 0);
+      expect(_styleOf(tester, 'סעיף ', exact: true)!.color?.a, 0);
       expect(_plainText(tester), 'לפני [סעיף ב] אחרי');
     });
 
