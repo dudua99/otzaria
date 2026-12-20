@@ -16,3 +16,4 @@ next: continue from wip/fix-7824 304078034: related suites, analyze/format/ui_li
 next: related suites -j1 branch vs base, analyze/format/ui_lint, merge-tree, shots, BODY/VERDICT
 2026-12-20T09:20:42Z heartbeat: related suites (49+ files, flutter test -j 1 --no-pub $(list)) running branch then base; apt deps (libgtk-3-dev etc) were needed for super_native_extensions native asset build
 2026-12-20T09:24:29Z heartbeat: suites still running (branch); real-app shots BEFORE build running in /home/user/shots7824 (integration_test/shots_7824_test.dart: משנה ברורה line 36 split view, שער הציון)
+2026-12-20T09:36:46Z done: prbody/7824-fix 136a6c7b5cc3619af9a3db984ea7134bddfa0ffc (READY; branch fix/shaar-hatziyun-double-marker-7824 @ 7e9955b2f; shots qa-shots/7824-real @ 4831d481f)
