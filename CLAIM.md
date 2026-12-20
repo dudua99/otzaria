@@ -12,3 +12,5 @@ next: continue from wip/fix-7824 304078034: related suites, analyze/format/ui_li
 
 2026-12-20T09:14:13Z takeover: 2026-12-20T09:14:13Z from 71fef8c2db11c57f16ee1e5630c3a98a3a7ded2f (worker 99-U8; previous worker silent 12h)
 next: continue from wip/fix-7824 304078034: related suites, analyze/format/ui_lint, merge-tree, shots, BODY/VERDICT
+2026-12-20T09:18:06Z progress: rebased on upstream/dev 7658a5566 -> branch head 7e9955b2f; wip: wip/fix-7824 7e9955b2f99908ee15707b99bdf6e3677b042ca5
+next: related suites -j1 branch vs base, analyze/format/ui_lint, merge-tree, shots, BODY/VERDICT
