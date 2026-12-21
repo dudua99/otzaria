@@ -1,0 +1,10 @@
+NOT READY
+NEEDS REAL-APP REPRO: לא שוחזר בבדיקת widget. צריך את האפליקציה האמיתית עם ספריית v44 (ערכין, שו"ע או"ח, שבת). בכל אחד משלושת התרחישים לרשום אחרי הקפיצה: tab.lines.position.value (topLine, visibleLines, isTarget), את itemPositions של 8 הפריטים העליונים, ואת state.visibleIndices ו-state.currentTitle של ה-TextBookBloc.
+מה נבדק (dev a1ec75174): probe ב-wip/fix-7961 @ 9fb59174d (test/tmp7961/jump_probe_test.dart). הוא מריץ CombinedView אמיתי + LineScrollController עם בלוק stub שמעביר visibleLines ל-visibleIndices, כמו _onReadingPosition.
+- קפיצה עם kReadingAnchorAlignment (0.05): שורת היעד נוחתת על 0.047–0.049. הבדיקה רצה על פסקאות ארוכות ועל שורות קצרות, בגדלים 800x600, ‏1200x900 ו-1600x2000. בכל המקרים topLine = היעד, ו-visibleLines מתחיל ביעד.
+- מעל קו ה-5% נראים חלקים מהקטע הקודם, וזה בכוונה (kReadingAnchorAlignment, reading_segment_navigation.dart:10). בחלון בגובה 2000px אלה 4 שורות קצרות, כמו "4 השורות האחרונות של לג:" בתרחיש א. כלומר, החלק החזותי של א' יכול להיות פשוט התכנון. מה שלא מוסבר הוא שהכותרת מראה את הקטע הקודם.
+- קפיצת תוצאת חיפוש (alignment 0.35, kSearchResultAnchorAlignment): גם כאן topLine = היעד ו-visibleLines מתחיל ביעד, אף שמעליו נראות שורות. ב-harness תרחיש ג' לא משתחזר.
+- הכותרת, הטולטיפ של הכרטיסייה וכפתור "טור" נגזרים כולם מ-state.visibleIndices.first (refFromTocList ב-_onUpdateVisibleIndecies, וגם _buildTitleContent). ה-visibleIndices מגיע מ-ReadingPosition.visibleLines, שכבר מסנן שיירים מעל קו העוגן (isRemnantAbovePositionAnchor).
+מסקנה: הנחיתה והסינון נכונים במסלול LineScrollController + CombinedView. הבאג בא ממשהו שקיים באפליקציה האמיתית ולא ב-harness. מועמדים, בלי ניחוש: הבלוק האמיתי (_hasMeaningfulVisibleIndicesChange, ה-debounce, _classifyRawPositionsDuringInitialPageShapeVisibleSync), פתיחת כרטיסייה חדשה באינדקס (דף יומי, תוצאת חיפוש בכרטיסייה חדשה), כותרות שמוצגות כבלוק בפריסת הגמרא, או יישור מאוחר (_positionCommentaryCard עם 0.15, בחירת קטע כותרת).
+לא נדחף שום קוד ל-PR. אין ענף fix.
+הצעד הבא: להריץ את 3 התרחישים באפליקציה האמיתית עם הלוג שלמעלה (אפשר כ-integration test לפי notes/linuxshots/SHOTS.md), ולתור מחדש עם הממצאים.
