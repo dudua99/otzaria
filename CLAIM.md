@@ -11,3 +11,4 @@ next: run test on base (fail), commit test, then fix (hide when commentatorsLoad
 
 takeover: 2026-12-21T16:04:20Z from d809631 by 99-U9
 next: fetch wip/fix-7847, run test on base, fix
+takeover: 2026-12-21T16:04:34Z from d809631 (worker 99-U10 run 2)
