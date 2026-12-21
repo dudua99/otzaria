@@ -8,3 +8,4 @@ next: CommentatorNotesPreview in commentator_links_preview.dart + previewNotes p
 progress 2026-12-21T12:58:25Z: fix 169539e88 on wip/fix-7926; running suites test/book_common test/text_book test/widgets/misc on /tmp/w7881 (branch) and /tmp/b7927 (base + new tests) -> /tmp/br7926.log /tmp/base7926.log
 next: counts, ui_lint, merge-tree, prbody
 heartbeat 2026-12-21T13:09:10Z: suites running (branch +1490 -0, base +1481 -1)
+heartbeat 2026-12-21T13:18:37Z: suites running (branch +2466 -0, base +2462 -3 = new tests)
