@@ -16,3 +16,5 @@ wip: wip/fix-7861b bbf9b531e (4 commits)
 - widget test combined_view_edition_hidden_lines_test fails w/o view change, passes with
 - running related suites (/tmp only) then real shots (BEFORE dev, AFTER bbf9b531e) with harness shots_7861b_test
 next: prbody/7861b-fix
+
+done: prbody/7861b-fix 245fd733b60d2c88be0a04ee7e39192a83c9c473 (branch fix/edition-hide-empty-sections-7861 @ 4d4cc5f0f, shots qa-shots/7861b-real df07a4aa8) 2026-12-21T12:11:27Z
