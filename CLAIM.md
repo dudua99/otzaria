@@ -14,3 +14,4 @@ done so far: fail-on-base OK (dev: visibleLines [33..42] no 31; branch passes). 
 running: flutter test -j 1 test/text_book test/tabs on branch and base (~15 min)
 next: extra probe (wheel scroll after landing does not keep stale _landed), then prbody/7261r-qa
 heartbeat: 2026-12-21T18:38:14Z suites still running (~4100 tests done)
+done: prbody/7261r-qa 0423f6dc74cb56d89bd1d9a6b0923fdc27aab75b (2026-12-21T18:43:06Z) READY
