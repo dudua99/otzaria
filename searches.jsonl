@@ -22,3 +22,5 @@
 {"step": "F10", "tool": "חיפוש כללי", "query": "האופה", "scope": "כל הספרייה", "n_results": 1264, "target_rank": null, "clicks_to_open": null, "found": false, "note": "סינון 'תלמוד בבלי' -> 459, פסחים ראשון; הגמרא בשבת לא ברשימת הספרים"}
 {"step": "F10", "tool": "חיפוש כללי", "query": "שבת (איתור ספר בעץ הסינון)", "scope": "תוצאות 'האופה'", "n_results": 20, "target_rank": null, "clicks_to_open": null, "found": false, "note": "רק מפרשים 'על שבת' — הגמרא עצמה חסרה כי בה כתוב 'והאופה'"}
 {"step": "F10", "tool": "חיפוש כללי", "query": "והאופה", "scope": "כל הספרייה (הסינון התאפס)", "n_results": 290, "target_rank": 3, "clicks_to_open": 2, "found": true, "note": "1 משנה שבת ז, 2 שבת עג., 3 שבת עד: — דאבל-קליק פתח לשונית חדשה"}
+{"step": "F11", "tool": "איתור", "query": "שולחן ערוך אורח חיים שיט", "scope": "איתור מקורות", "n_results": 13, "target_rank": 1, "clicks_to_open": 1, "found": true, "note": "Enter לא פתח; קליק פתח לשונית חדשה בשיט"}
+{"step": "F11", "tool": "other", "query": "שבת (חפש בתוך הקישורים)", "scope": "קישורים שו\"ע שיט,א", "n_results": 10, "target_rank": 1, "clicks_to_open": 2, "found": true, "note": "שבת עד. ראשון; רמב\"ם אחרי גלילה"}
