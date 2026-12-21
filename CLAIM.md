@@ -10,3 +10,4 @@ next: fix in lib/search/view/search_dialog.dart _buildModeSelector showFuzzy + a
 wip: wip/fix-7686a 4da49b2c6 (test ada91555c + fix 4da49b2c6); 6/6 new tests pass on branch
 running: related suites (list: grep -rl SearchDialog test + test/text_book/*search*) -j 1 on branch and ../base (dev a1ec75174 + new tests)
 next: counts -> analyze/format/ui_lint -> merge-tree vs open PRs -> fix branch fix/in-book-fuzzy-mode-7686 -> prbody/7686a-fix (no shots? visual = selector change; shots per SHOTS.md)
+done: prbody/7686a-fix 87e7f35 (fix/in-book-fuzzy-mode-7686 @ 4da49b2c6) 2026-12-21T06:52:15Z
