@@ -1,276 +1,3 @@
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-[UX] 12:27:55 CMD {"op":"tap","node":1252} => tap #1252 "משנה ברורה"
-[UX] 12:27:57 CMD {"op":"tap","node":1280} => tap #1280 ""
-[UX] 12:27:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 187 | focused: #476 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:28:02 CMD {"op":"tap","node":1234} => tap #1234 ""
-[UX] 12:28:03 CMD {"op":"dump"} => == screen 1536x864 | nodes 175 | focused: #476 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:28:06 CMD {"op":"texts","filter":""} => TEXTS (81):
-[UX] 12:28:15 CMD {"op":"shot","name":"CS1-oc-baseline"} => shot CS1-oc-baseline saved
-[UX] 12:28:17 CMD {"op":"tap","text":"איתור"} => tap #20 "איתור" [exact visible text; 1 match(es)]
-[UX] 12:28:23 CMD {"op":"type","text":"שולחן ערוך יורה דעה סימן פז","clear":false} => typed "שולחן ערוך יורה דעה סימן פז" -> field now "שולחן ערוך יורה דעה סימן פז"
-DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
-PluginRuntimeDispatcher: Dispatching reader.current_book_changed
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
-📁 File does not exist
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-DEBUG: saved: null, returning: 0
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
-📁 File does not exist
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-[UX] 12:28:31 CMD {"op":"tap","node":1602} => tap #1602 "שולחן ערוך, יורה דעה סימן פז ⏎ הלכה, שול…(+7)"
-[UX] 12:28:32 CMD {"op":"dump"} => == screen 1536x864 | nodes 159 | focused: #1641 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
-[UX] 12:28:33 CMD {"op":"texts","filter":""} => TEXTS (52):
-[UX] 12:28:39 CMD {"op":"shot","name":"CS1-yd-opened"} => shot CS1-yd-opened saved
-[UX] 12:28:39 CMD {"op":"dump"} => == screen 1536x864 | nodes 159 | focused: #1641 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-[UX] 12:28:44 CMD {"op":"tap","node":1829} => tap #1829 "(א)"
-[UX] 12:28:45 CMD {"op":"texts","filter":""} => TEXTS (68):
-[UX] 12:28:51 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #2129 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:28:51 CMD {"op":"dump"} => == screen 1536x864 | nodes 175 | focused: #1641 [FOCUSED,NO-TEXT] @372,96 1089x763
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
-📁 File does not exist
-📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
-📄 JSON content: {"activeCommentators":["שפתי כהן על שולחן ערוך יורה דעה","טורי זהב על שולחן ערוך יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה"]}
-✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-[UX] 12:28:57 CMD {"op":"tap","node":2225} => tap #2225 "באר הגולה על שולחן ערוך יורה דעה"
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
-📄 JSON content: {"activeCommentators":["שפתי כהן על שולחן ערוך יורה דעה","טורי זהב על שולחן ערוך יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה"]}
-✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
-📄 JSON content: {"activeCommentators":["שפתי כהן על שולחן ערוך יורה דעה","טורי זהב על שולחן ערוך יורה דעה"]}
-✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
-[UX] 12:28:59 CMD {"op":"tap","node":2227} => tap #2227 "ביאור הגר"א על שולחן ערוך יורה דעה"
-[UX] 12:28:59 CMD {"op":"dump"} => == screen 1536x864 | nodes 128 | focused: #1641 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:29:05 CMD {"op":"tap","text":"סינון מפרשים..."} => tap #2213 "סינון מפרשים..." [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:29:07 CMD {"op":"type","text":"פתחי","clear":false} => typed "פתחי" -> field now "פתחי"
-[UX] 12:29:07 CMD {"op":"dump"} => == screen 1536x864 | nodes 115 | focused: #2249 [field,FOCUSED] value="פתחי" icon=search @48,264 300x48
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
-📄 JSON content: {"activeCommentators":["שפתי כהן על שולחן ערוך יורה דעה","טורי זהב על שולחן ערוך יורה דעה"]}
-✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
-📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
-📄 JSON content: {"activeCommentators":["פתחי תשובה על שולחן ערוך יורה דעה","שפתי כהן על שולחן ערוך יורה דעה","טורי זהב על שולחן ערוך יורה דעה"]}
-✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
-[UX] 12:29:13 CMD {"op":"tap","node":2221} => tap #2221 "פתחי תשובה על שולחן ערוך יורה דעה"
-[UX] 12:29:15 CMD {"op":"tap","text":"סגור חיפוש"} => tap #2250 "סגור חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:29:17 CMD {"op":"tap","text":"חזרה למפרשים"} => tap #2205 "חזרה למפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:29:18 CMD {"op":"texts","filter":""} => TEXTS (68):
-[UX] 12:29:20 CMD {"op":"shot","name":"CS1-yd-ready"} => shot CS1-yd-ready saved
-[UX] 12:29:26 CMD {"op":"scroll","x":180.0,"y":500.0,"dy":600.0} => scroll down x1 at point (180,500)
-[UX] 12:29:27 CMD {"op":"texts","filter":""} => TEXTS (65):
-[UX] 12:29:30 CMD {"op":"scroll","x":180.0,"y":500.0,"dy":-3000.0} => scroll up x1 at point (180,500)
-[UX] 12:29:34 CMD {"op":"dump"} => == screen 1536x864 | nodes 110 | focused: #1641 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:29:36 CMD {"op":"tap","text":"כווץ את כל המפרשים"} => tap #2281 "כווץ את כל המפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:29:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 106 | focused: #1641 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:29:42 CMD {"op":"dump"} => == screen 1536x864 | nodes 106 | focused: #1641 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:29:48 CMD {"op":"tap","node":2281} => tap #2281 ""
-[UX] 12:29:51 CMD {"op":"tap","text":"איתור"} => tap #20 "איתור" [exact visible text; 1 match(es)]
-[UX] 12:29:56 CMD {"op":"type","text":"רמב\"ם הלכות חנוכה פרק ג","clear":false} => typed "רמב"ם הלכות חנוכה פרק ג" -> field now "רמב"ם הלכות חנוכה פרק ג"
-DEBUG: הוספת טאב חדש - משנה תורה, הלכות מגילה וחנוכה
-PluginRuntimeDispatcher: Dispatching reader.current_book_changed
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_03fd68dfdeac3a569b53b4d250ba71f9324abd24.json
-📁 File does not exist
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-DEBUG: saved: null, returning: 0
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_03fd68dfdeac3a569b53b4d250ba71f9324abd24.json
-📁 File does not exist
-[UX] 12:30:02 CMD {"op":"tap","node":2377} => tap #2377 "משנה תורה, הלכות מגילה וחנוכה פרק ג ⏎ הל…(+24)"
-[UX] 12:30:04 CMD {"op":"texts","filter":""} => TEXTS (53):
-[UX] 12:30:04 CMD {"op":"dump"} => == screen 1536x864 | nodes 52 | focused: #2414 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
-[UX] 12:30:07 CMD {"op":"shot","name":"CS2-rambam-opened"} => shot CS2-rambam-opened saved
-[UX] 12:30:10 CMD {"op":"right","text":"בְבַיִת שֵׁנִי"} => FAILED: NOT FOUND on screen: "בְבַיִת שֵׁנִי"
-[UX] 12:30:13 CMD {"op":"dump"} => == screen 1536x864 | nodes 52 | focused: #2414 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
-[UX] 12:30:18 CMD {"op":"right","node":2430} => right #2430 "(א) בְבַיִת שֵׁנִי כְּשֶׁמַּלְכֵי יָוָן …(+582)"
-[UX] 12:30:23 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #2497 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-[UX] 12:30:29 CMD {"op":"tap","text":"פתח את חלונית המפרשים"} => tap #2513 "פתח את חלונית המפרשים" [exact visible text; 1 match(es)]
-[UX] 12:30:30 CMD {"op":"dump"} => == screen 1536x864 | nodes 58 | focused: -
-[UX] 12:30:30 CMD {"op":"texts","filter":""} => TEXTS (63):
-[UX] 12:30:36 CMD {"op":"shot","name":"CS2-rambam-empty-panel"} => shot CS2-rambam-empty-panel saved
-[UX] 12:30:38 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #2555 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:30:38 CMD {"op":"dump"} => == screen 1536x864 | nodes 83 | focused: -
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_03fd68dfdeac3a569b53b4d250ba71f9324abd24.json
-📁 File does not exist
-📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_03fd68dfdeac3a569b53b4d250ba71f9324abd24.json
-📄 JSON content: {"activeCommentators":["מגיד משנה על משנה תורה, הלכות מגילה וחנוכה","כסף משנה על משנה תורה, הלכות מגילה וחנוכה"]}
-✅ Saved per-book settings for: o__48__משנה תורה, הלכות מגילה וחנוכה
-[UX] 12:30:46 CMD {"op":"tap","node":2587} => tap #2587 "השגות הראב"ד על משנה תורה, הלכות מגילה ו…(+5)"
-[UX] 12:30:48 CMD {"op":"tap","text":"חזרה למפרשים"} => tap #2567 "חזרה למפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:30:48 CMD {"op":"texts","filter":""} => TEXTS (63):
-[UX] 12:30:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 58 | focused: -
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-[UX] 12:30:57 CMD {"op":"tap","node":2432} => tap #2432 "(ג) וּמִפְּנֵי זֶה הִתְקִינוּ חֲכָמִים ש…(+443)"
-[UX] 12:30:58 CMD {"op":"texts","filter":""} => TEXTS (65):
-[UX] 12:30:59 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #2414 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:31:07 CMD {"op":"shot","name":"CS2-rambam-ready"} => shot CS2-rambam-ready saved
-PluginRuntimeDispatcher: Dispatching reader.current_book_changed
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-[UX] 12:31:10 CMD {"op":"tap","text":"שולחן ערוך, אורח חיים"} => tap #455 "שולחן ערוך, אורח חיים" [exact visible text; 1 match(es)]
-[UX] 12:31:11 CMD {"op":"texts","filter":""} => TEXTS (85):
-[UX] 12:31:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 179 | focused: #476 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:31:17 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #1513 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:31:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 191 | focused: #476 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:31:19 CMD {"op":"tap","text":"חזרה למפרשים"} => tap #2997 "חזרה למפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:31:25 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #3043 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:31:27 CMD {"op":"scroll","x":180.0,"y":600.0,"dy":400.0} => scroll down x1 at point (180,600)
-[UX] 12:31:27 CMD {"op":"dump"} => == screen 1536x864 | nodes 194 | focused: #476 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:31:33 CMD {"op":"scroll","x":180.0,"y":600.0,"dy":1200.0} => scroll down x1 at point (180,600)
-[UX] 12:31:34 CMD {"op":"dump"} => == screen 1536x864 | nodes 191 | focused: #476 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:31:34 CMD {"op":"dump","mode":"text","filter":"משנה ברורה"} => == screen 1536x864 | nodes 191 | focused: #476 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:31:40 CMD {"op":"tap","text":"סינון מפרשים..."} => tap #3155 "סינון מפרשים..." [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:31:42 CMD {"op":"type","text":"משנה","clear":false} => typed "משנה" -> field now "משנה"
-[UX] 12:31:42 CMD {"op":"dump"} => == screen 1536x864 | nodes 178 | focused: #3180 [field,FOCUSED] value="משנה" icon=search @48,264 300x48
-[UX] 12:31:44 CMD {"op":"tap","text":"סגור חיפוש"} => tap #3181 "סגור חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:31:47 CMD {"op":"tap","text":"חזרה למפרשים"} => tap #3094 "חזרה למפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-PluginRuntimeDispatcher: Dispatching reader.current_book_changed
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-[UX] 12:31:54 CMD {"op":"tap","text":"סגור כרטיסייה (CTRL + W)"} => tap #456 "סגור כרטיסייה (CTRL + W)" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:31:56 CMD {"op":"tap","text":"איתור"} => tap #20 "איתור" [exact visible text; 1 match(es)]
-[UX] 12:32:02 CMD {"op":"type","text":"שולחן ערוך אורח חיים רלה","clear":false} => typed "שולחן ערוך אורח חיים רלה" -> field now "שולחן ערוך אורח חיים רלה"
-DEBUG: הוספת טאב חדש - שולחן ערוך, אורח חיים
-PluginRuntimeDispatcher: Dispatching reader.current_book_changed
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_0528a9b52c032dc59bee7111853d50a484e017cd.json
-📄 JSON content: {"activeCommentators":["משנה ברורה","מגן אברהם","טורי זהב על שולחן ערוך אורח חיים","באר הגולה על שולחן ערוך אורח חיים","ביאור הגר\"א על שולחן ערוך אורח חיים"]}
-✅ Loaded per-book settings for: o__61__שולחן ערוך, אורח חיים
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-DEBUG: saved: null, returning: 0
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
-[UX] 12:32:09 CMD {"op":"tap","node":3398} => tap #3398 "שולחן ערוך, אורח חיים סימן רלה ⏎ הלכה, ש…(+9)"
-[UX] 12:32:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 196 | focused: #3437 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
-[UX] 12:32:13 CMD {"op":"dump","mode":"text","filter":"(א)"} => == screen 1536x864 | nodes 196 | focused: #3437 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-[UX] 12:32:18 CMD {"op":"tap","node":3676} => tap #3676 "(א)"
-[UX] 12:32:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 177 | focused: #3437 [FOCUSED,NO-TEXT] icon=open+error_circle @372,96 1089x763
-[UX] 12:32:24 CMD {"op":"tap","text":"כווץ את כל המפרשים"} => tap #3993 "כווץ את כל המפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:32:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 175 | focused: #3437 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:32:27 CMD {"op":"shot","name":"CS3-oc-reopened"} => shot CS3-oc-reopened saved
-[UX] 12:32:37 CMD {"op":"tap","text":"הרחב את כל המפרשים"} => tap #3993 "הרחב את כל המפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-PluginRuntimeDispatcher: Dispatching reader.current_book_changed
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-[UX] 12:32:39 CMD {"op":"tap","text":"משנה תורה, הלכות מגילה וחנוכה"} => tap #2394 "משנה תורה, הלכות מגילה וחנוכה" [exact visible text; 1 match(es)]
-[UX] 12:32:43 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #2616 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-[UX] 12:32:46 CMD {"op":"hover","text":"קבע כמפרשים קבועים לקטגוריה"} => hover #4166 "קבע כמפרשים קבועים לקטגוריה" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_03fd68dfdeac3a569b53b4d250ba71f9324abd24.json
-📄 JSON content: {"activeCommentators":["מגיד משנה על משנה תורה, הלכות מגילה וחנוכה","כסף משנה על משנה תורה, הלכות מגילה וחנוכה"]}
-✅ Loaded per-book settings for: o__48__משנה תורה, הלכות מגילה וחנוכה
 📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_03fd68dfdeac3a569b53b4d250ba71f9324abd24.json
 📄 JSON content: {"activeCommentators":["מגיד משנה על משנה תורה, הלכות מגילה וחנוכה","השגות הראב\"ד על משנה תורה, הלכות מגילה וחנוכה","חידושי ופירושי מהרי״ק","כסף משנה על משנה תורה, הלכות מגילה וחנוכה","אבן האזל על משנה תורה, הלכות מגילה וחנוכה","אבן ישראל","אבני שהם","אדמת יהודה","אדני יד החזקה","אהלי יאודה","אור הישר","אור יקרות","אור שמח על משנה תורה, הלכות מגילה וחנוכה","בגדי ישע","בד קודש","ביאור חדש מספיק","בית ישחק","בן אריה על משנה תורה, הלכות מגילה וחנוכה","בן הרמה","בני בנימין על משנה תורה, הלכות מגילה וחנוכה","בני דוד","בני יהודא","בני שמואל","בנין יהושע","בנין שלמה","גור אריה","דברי ירמיהו על משנה תורה, הלכות מגילה וחנוכה","דובר מישרים","דרך המלך (בן רבי)","דרך המלך (חוידנסקי)","דרך המלך (ראפפורט)","היכל מלך","המאיר לארץ","זכור לאברהם","זרע יצחק","חידושים ומקורים מבעל מנחת חינוך על משנה תורה, הלכות מגילה וחנוכה","חיים ומלך","חלק יעקב","חפץ חיים על הרמב״ם","יד המלך (לנדא)","יד המלך (פאלומבו)","ידי אליהו","יוסף חי","ימי שלמה","יצחק ירנן על משנה תורה, הלכות מגילה וחנוכה","ישועות מלכו","כבוד יו״ט","כרוב ממשח","כתר המלך","לב מבין","לב שלם על משנה תורה, הלכות מגילה וחנוכה","לחם משנה על משנה תורה, הלכות מגילה וחנוכה","ליקוטי חבר בן חיים","לשד השמן","מאמר המלך","מחנה יהודה","מחנה ישראל (ישראל)","מטה אפרים (ארדיט)","מירא דכייא","מכתם לדוד","מלך שלם","מעשה נסים","מעשה רקח על הלכות מגילה וחנוכה","מראה הנוגה","מרכבת המשנה (אלפאנדרי)","מרכבת המשנה (אשכנזי)","משאת המלך","משנה למלך על משנה תורה, הלכות מגילה","משרת משה","נוה צדק","נחל איתן על משנה תורה, הלכות מגילה וחנוכה","נימוקי הגרי״ב","נרות אהרן","נתיב מאיר","סוכת דוד","עטרת טוביה","עין תרשיש","עץ חיים (אבולעפיה)","פני הבית (בית אב)","פרי האדמה","פרשת המלך","ציוני מהר\"ן על משנה תורה, הלכות מגילה וחנוכה","צפנת פענח על משנה תורה, הלכות מגילה וחנוכה","צרור החיים","קובץ על היד החזקה על משנה תורה, הלכות מגילה וחנוכה","קול בן לוי","קרבן אשה","קרית ספר על משנה תורה, הלכות מגילה וחנוכה","רוח אליהו","שארית נתן","שביתת יו״ט","שדה הארץ","שורשי הים על משנה תורה, הלכות מגילה וחנוכה","שלחן המלך","שלל דוד","שם יוסף","שמחת עולם","שער המלך על משנה תורה, הלכות מגילה וחנוכה","תבונה","תורת משה"]}
 ✅ Saved per-book settings for: o__48__משנה תורה, הלכות מגילה וחנוכה
@@ -298,3 +25,276 @@ PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
 [UX] 12:33:21 CMD {"op":"tap","text":"פתח את חלונית המפרשים"} => tap #4387 "פתח את חלונית המפרשים" [exact visible text; 1 match(es)]
 [UX] 12:33:24 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #4452 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
 [UX] 12:33:25 CMD {"op":"dump"} => == screen 1536x864 | nodes 82 | focused: -
+PluginRuntimeDispatcher: Dispatching workspace.changed
+[UX] 12:34:26 CMD {"op":"tap","node":11} => tap #11 ""
+[UX] 12:34:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 9 | focused: #4538 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+[UX] 12:34:31 CMD {"op":"shot","name":"CS4-workspaces"} => shot CS4-workspaces saved
+[UX] 12:34:38 CMD {"op":"tap","node":4544} => tap #4544 "שולחן עבודה חדש"
+[UX] 12:34:38 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: -
+DEBUG: החלפת כל הטאבים - 0 טאבים חדשים
+PluginRuntimeDispatcher: Dispatching workspace.changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[UX] 12:34:44 CMD {"op":"tap","node":4546} => tap #4546 "שולחן עבודה 2"
+[UX] 12:34:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 135 | focused: #44 [field,FOCUSED] value="שולחן ערוך אורח חיים" icon=search_in_library+dismiss @531,48 400x40
+[UX] 12:34:51 CMD {"op":"tap","text":"איתור"} => tap #20 "איתור" [exact visible text; 1 match(es)]
+[UX] 12:34:56 CMD {"op":"type","text":"רמב\"ם הלכות חנוכה פרק ג","clear":false} => typed "רמב"ם הלכות חנוכה פרק ג" -> field now "רמב"ם הלכות חנוכה פרק ג"
+DEBUG: הוספת טאב חדש - משנה תורה, הלכות מגילה וחנוכה
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_03fd68dfdeac3a569b53b4d250ba71f9324abd24.json
+📄 JSON content: {"activeCommentators":["מגיד משנה על משנה תורה, הלכות מגילה וחנוכה","השגות הראב\"ד על משנה תורה, הלכות מגילה וחנוכה","חידושי ופירושי מהרי״ק","כסף משנה על משנה תורה, הלכות מגילה וחנוכה","אבן האזל על משנה תורה, הלכות מגילה וחנוכה","אבן ישראל","אבני שהם","אדמת יהודה","אדני יד החזקה","אהלי יאודה","אור הישר","אור יקרות","אור שמח על משנה תורה, הלכות מגילה וחנוכה","בגדי ישע","בד קודש","ביאור חדש מספיק","בית ישחק","בן אריה על משנה תורה, הלכות מגילה וחנוכה","בן הרמה","בני בנימין על משנה תורה, הלכות מגילה וחנוכה","בני דוד","בני יהודא","בני שמואל","בנין יהושע","בנין שלמה","גור אריה","דברי ירמיהו על משנה תורה, הלכות מגילה וחנוכה","דובר מישרים","דרך המלך (בן רבי)","דרך המלך (חוידנסקי)","דרך המלך (ראפפורט)","היכל מלך","המאיר לארץ","זכור לאברהם","זרע יצחק","חידושים ומקורים מבעל מנחת חינוך על משנה תורה, הלכות מגילה וחנוכה","חיים ומלך","חלק יעקב","חפץ חיים על הרמב״ם","יד המלך (לנדא)","יד המלך (פאלומבו)","ידי אליהו","יוסף חי","ימי שלמה","יצחק ירנן על משנה תורה, הלכות מגילה וחנוכה","ישועות מלכו","כבוד יו״ט","כרוב ממשח","כתר המלך","לב מבין","לב שלם על משנה תורה, הלכות מגילה וחנוכה","לחם משנה על משנה תורה, הלכות מגילה וחנוכה","ליקוטי חבר בן חיים","לשד השמן","מאמר המלך","מחנה יהודה","מחנה ישראל (ישראל)","מטה אפרים (ארדיט)","מירא דכייא","מכתם לדוד","מלך שלם","מעשה נסים","מעשה רקח על הלכות מגילה וחנוכה","מראה הנוגה","מרכבת המשנה (אלפאנדרי)","מרכבת המשנה (אשכנזי)","משאת המלך","משנה למלך על משנה תורה, הלכות מגילה","משרת משה","נוה צדק","נחל איתן על משנה תורה, הלכות מגילה וחנוכה","נימוקי הגרי״ב","נרות אהרן","נתיב מאיר","סוכת דוד","עטרת טוביה","עין תרשיש","עץ חיים (אבולעפיה)","פני הבית (בית אב)","פרי האדמה","פרשת המלך","ציוני מהר\"ן על משנה תורה, הלכות מגילה וחנוכה","צפנת פענח על משנה תורה, הלכות מגילה וחנוכה","צרור החיים","קובץ על היד החזקה על משנה תורה, הלכות מגילה וחנוכה","קול בן לוי","קרבן אשה","קרית ספר על משנה תורה, הלכות מגילה וחנוכה","רוח אליהו","שארית נתן","שביתת יו״ט","שדה הארץ","שורשי הים על משנה תורה, הלכות מגילה וחנוכה","שלחן המלך","שלל דוד","שם יוסף","שמחת עולם","שער המלך על משנה תורה, הלכות מגילה וחנוכה","תבונה","תורת משה"]}
+✅ Loaded per-book settings for: o__48__משנה תורה, הלכות מגילה וחנוכה
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_03fd68dfdeac3a569b53b4d250ba71f9324abd24.json
+📄 JSON content: {"activeCommentators":["מגיד משנה על משנה תורה, הלכות מגילה וחנוכה","השגות הראב\"ד על משנה תורה, הלכות מגילה וחנוכה","חידושי ופירושי מהרי״ק","כסף משנה על משנה תורה, הלכות מגילה וחנוכה","אבן האזל על משנה תורה, הלכות מגילה וחנוכה","אבן ישראל","אבני שהם","אדמת יהודה","אדני יד החזקה","אהלי יאודה","אור הישר","אור יקרות","אור שמח על משנה תורה, הלכות מגילה וחנוכה","בגדי ישע","בד קודש","ביאור חדש מספיק","בית ישחק","בן אריה על משנה תורה, הלכות מגילה וחנוכה","בן הרמה","בני בנימין על משנה תורה, הלכות מגילה וחנוכה","בני דוד","בני יהודא","בני שמואל","בנין יהושע","בנין שלמה","גור אריה","דברי ירמיהו על משנה תורה, הלכות מגילה וחנוכה","דובר מישרים","דרך המלך (בן רבי)","דרך המלך (חוידנסקי)","דרך המלך (ראפפורט)","היכל מלך","המאיר לארץ","זכור לאברהם","זרע יצחק","חידושים ומקורים מבעל מנחת חינוך על משנה תורה, הלכות מגילה וחנוכה","חיים ומלך","חלק יעקב","חפץ חיים על הרמב״ם","יד המלך (לנדא)","יד המלך (פאלומבו)","ידי אליהו","יוסף חי","ימי שלמה","יצחק ירנן על משנה תורה, הלכות מגילה וחנוכה","ישועות מלכו","כבוד יו״ט","כרוב ממשח","כתר המלך","לב מבין","לב שלם על משנה תורה, הלכות מגילה וחנוכה","לחם משנה על משנה תורה, הלכות מגילה וחנוכה","ליקוטי חבר בן חיים","לשד השמן","מאמר המלך","מחנה יהודה","מחנה ישראל (ישראל)","מטה אפרים (ארדיט)","מירא דכייא","מכתם לדוד","מלך שלם","מעשה נסים","מעשה רקח על הלכות מגילה וחנוכה","מראה הנוגה","מרכבת המשנה (אלפאנדרי)","מרכבת המשנה (אשכנזי)","משאת המלך","משנה למלך על משנה תורה, הלכות מגילה","משרת משה","נוה צדק","נחל איתן על משנה תורה, הלכות מגילה וחנוכה","נימוקי הגרי״ב","נרות אהרן","נתיב מאיר","סוכת דוד","עטרת טוביה","עין תרשיש","עץ חיים (אבולעפיה)","פני הבית (בית אב)","פרי האדמה","פרשת המלך","ציוני מהר\"ן על משנה תורה, הלכות מגילה וחנוכה","צפנת פענח על משנה תורה, הלכות מגילה וחנוכה","צרור החיים","קובץ על היד החזקה על משנה תורה, הלכות מגילה וחנוכה","קול בן לוי","קרבן אשה","קרית ספר על משנה תורה, הלכות מגילה וחנוכה","רוח אליהו","שארית נתן","שביתת יו״ט","שדה הארץ","שורשי הים על משנה תורה, הלכות מגילה וחנוכה","שלחן המלך","שלל דוד","שם יוסף","שמחת עולם","שער המלך על משנה תורה, הלכות מגילה וחנוכה","תבונה","תורת משה"]}
+✅ Loaded per-book settings for: o__48__משנה תורה, הלכות מגילה וחנוכה
+DEBUG: saved: null, returning: 0
+[UX] 12:34:58 CMD {"op":"tap","text":"משנה תורה, הלכות מגילה וחנוכה פרק ג"} => tap #4607 "משנה תורה, הלכות מגילה וחנוכה פרק ג ⏎ הל…(+24)" [visible text (contains); 5 match(es)]
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:34:59 CMD {"op":"dump"} => == screen 1536x864 | nodes 49 | focused: -
+[UX] 12:35:05 CMD {"op":"right","node":4667} => right #4667 "(ג) וּמִפְּנֵי זֶה הִתְקִינוּ חֲכָמִים ש…(+443)"
+[UX] 12:35:07 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #4732 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:35:09 CMD {"op":"tap","text":"פתח את חלונית המפרשים"} => tap #4748 "פתח את חלונית המפרשים" [exact visible text; 1 match(es)]
+[UX] 12:35:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 57 | focused: -
+PluginRuntimeDispatcher: Dispatching workspace.changed
+[UX] 12:35:12 CMD {"op":"tap","node":11} => tap #11 (last known position) ""
+[UX] 12:35:12 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #4860 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+DEBUG: החלפת כל הטאבים - 4 טאבים חדשים
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_54b8188dc45bfefde85f53724384c99c5ac8fb21.json
+📁 File does not exist
+📄 JSON content: {"activeCommentators":["פתחי תשובה על שולחן ערוך יורה דעה","שפתי כהן על שולחן ערוך יורה דעה","טורי זהב על שולחן ערוך יורה דעה"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+[UX] 12:35:20 CMD {"op":"tap","node":4862} => tap #4862 "4 כרטיסיות ⏎ שולחן עבודה 1"
+[UX] 12:35:21 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #4919 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:35:24 CMD {"op":"shot","name":"CS4-back-ws1"} => shot CS4-back-ws1 saved
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+[UX] 12:35:44 CMD {"op":"tap","text":"חיפוש"} => tap #24 "חיפוש" [exact visible text; 1 match(es)]
+[UX] 12:35:48 CMD {"op":"dump"} => == screen 1536x864 | nodes 27 | focused: #5013 [field,FOCUSED] "חיפוש ⏎ הקלד מילות חיפוש · לצמצום: מצה@ר…(+8)" (tooltip-on-hover="הקלד מילות חיפוש ולחץ Enter או על סמל החיפוש כדי לבצע חיפוש.") icon=search+history+dismiss @440,190 656x48
+[UX] 12:35:50 CMD {"op":"shot","name":"C08-search-dialog"} => shot C08-search-dialog saved
+[UX] 12:35:58 CMD {"op":"type","text":"דרך ארץ קדמה לתורה","clear":false} => typed "דרך ארץ קדמה לתורה" -> field now "דרך ארץ קדמה לתורה"
+DEBUG: הוספת טאב חדש - חיפוש: דרך ארץ קדמה לתורה
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:36:00 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:36:02 CMD {"op":"texts","filter":""} => TEXTS (108):
+[UX] 12:36:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 69 | focused: #5045 [FOCUSED] "חיפוש ⏎ 81/81 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+[UX] 12:36:16 CMD {"op":"shot","name":"C08-results-exact"} => shot C08-results-exact saved
+[UX] 12:36:18 CMD {"op":"tap","node":5075} => tap #5075 "משנה ⏎ (14)"
+[UX] 12:36:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 69 | focused: #5045 [FOCUSED] "חיפוש ⏎ 14/14 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+[UX] 12:36:25 CMD {"op":"tap","node":5047} => tap #5047 ""
+[UX] 12:36:28 CMD {"op":"type","text":"קדמה לתורה","clear":true} => typed "קדמה לתורה" -> field now "קדמה לתורה"
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:36:29 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:36:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 73 | focused: #5045 [FOCUSED] "חיפוש ⏎ 100/138 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:36:37 CMD {"op":"tap","node":5151} => tap #5151 "מדרש ⏎ (3)"
+[UX] 12:36:37 CMD {"op":"dump"} => == screen 1536x864 | nodes 71 | focused: #5045 [FOCUSED] "חיפוש ⏎ 3/3 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+[UX] 12:36:46 CMD {"op":"tap","node":5047} => tap #5047 ""
+[UX] 12:36:49 CMD {"op":"tap","text":"מקורב"} => tap #5200 "מקורב" [exact visible text; 1 match(es)]
+[UX] 12:36:53 CMD {"op":"type","text":"דרך ארץ קדמה לתורה","clear":true} => typed "דרך ארץ קדמה לתורה" -> field now "דרך ארץ קדמה לתורה"
+ℹ️ אין מילון מורפולוגי (/root/.local/share/otzaria/books/lexical.db) — חיפוש מקורב ללא הרחבה
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:36:55 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:36:58 CMD {"op":"dump"} => == screen 1536x864 | nodes 82 | focused: #5045 [FOCUSED] "חיפוש ⏎ 100/1150928 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+[UX] 12:37:06 CMD {"op":"shot","name":"C08-approx-huge"} => shot C08-approx-huge saved
+[UX] 12:37:09 CMD {"op":"tap","node":5047} => tap #5047 ""
+[UX] 12:37:11 CMD {"op":"tap","text":"מדויק"} => tap #5302 "מדויק" [exact visible text; 1 match(es)]
+[UX] 12:37:14 CMD {"op":"type","text":"דרך ארץ קדמה","clear":true} => typed "דרך ארץ קדמה" -> field now "דרך ארץ קדמה"
+[UX] 12:37:15 CMD {"op":"dump"} => == screen 1536x864 | nodes 27 | focused: #5310 [field,FOCUSED] "חיפוש" value="דרך ארץ קדמה" (tooltip-on-hover="הקלד מילות חיפוש ולחץ Enter או על סמל החיפוש כדי לבצע חיפוש.") icon=search+history+dismiss @440,190 656x48
+[UX] 12:37:20 CMD {"op":"tap","node":5321} => tap #5321 ""
+[UX] 12:37:23 CMD {"op":"tap","node":5321} => tap #5321 ""
+[UX] 12:37:26 CMD {"op":"tap","node":5321} => tap #5321 ""
+[UX] 12:37:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 30 | focused: #5315 [field,FOCUSED] "חפש ספר או מחבר..." icon=filter+chevron_down @804,258 300x40
+[UX] 12:37:29 CMD {"op":"tap","text":"חפש"} => tap #5315 "חפש ספר או מחבר..." [visible text (contains); 1 match(es)]
+[UX] 12:37:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: #5315 [field,FOCUSED] "חפש ספר או מחבר..." icon=filter+chevron_down @804,258 300x40
+[UX] 12:37:34 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: #5315 [field,FOCUSED] "חפש ספר או מחבר..." icon=filter+chevron_down @804,258 300x40
+[UX] 12:37:40 CMD {"op":"tap","x":768.0,"y":278.0} => tap point (768,278)
+[UX] 12:37:43 CMD {"op":"tap","x":768.0,"y":278.0} => tap point (768,278)
+[UX] 12:37:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 30 | focused: -
+[UX] 12:37:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 30 | focused: -
+[UX] 12:37:48 CMD {"op":"dump"} => == screen 1536x864 | nodes 30 | focused: -
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:37:54 CMD {"op":"tap","text":"עדכן חיפוש"} => tap #5325 "עדכן חיפוש" [exact visible text; 1 match(es)]
+[UX] 12:37:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 70 | focused: #5045 [FOCUSED] "חיפוש ⏎ 100/138 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+[UX] 12:38:04 CMD {"op":"shot","name":"C08-gap3-results"} => shot C08-gap3-results saved
+DEBUG: הוספת טאב חדש - ויקרא רבה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_94bfd4950ef4a935e867c392f3d862c3461a90f9.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+📚 TextBookSearch: rawResults=1, filteredResults=1, title="ויקרא רבה"
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_94bfd4950ef4a935e867c392f3d862c3461a90f9.json
+📁 File does not exist
+[UX] 12:38:08 CMD {"op":"dbl","node":5385} => dbl #5385 "1 ⏎ ויקרא רבה ⏎ ויקרא רבה, פרק ט ⏎ אֲמַר…(+721)"
+[UX] 12:38:09 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #5431 [field,FOCUSED] "נמצאו 1 תוצאות ⏎ 1/1" value="דרך ארץ קדמה" icon=search+dismiss+booklet @1161,140 300x724
+[UX] 12:38:09 CMD {"op":"texts","filter":""} => TEXTS (71):
+[UX] 12:38:16 CMD {"op":"shot","name":"C08-vr-opened"} => shot C08-vr-opened saved
+[UX] 12:38:16 CMD {"op":"texts","filter":""} => TEXTS (71):
+[UX] 12:38:44 CMD {"op":"tap","text":"חיפוש"} => tap #24 "חיפוש" [exact visible text; 1 match(es)]
+[UX] 12:38:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 27 | focused: #5678 [field,FOCUSED] "חיפוש" value="דרך ארץ קדמה לתורה" (tooltip-on-hover="הקלד מילות חיפוש ולחץ Enter או על סמל החיפוש כדי לבצע חיפוש.") icon=search+history+dismiss @440,190 656x48
+[UX] 12:38:53 CMD {"op":"type","text":"לָמָּה פָּרָשָׁה זוֹ סְתוּמָה","clear":true} => typed "לָמָּה פָּרָשָׁה זוֹ סְתוּמָה" -> field now "לָמָּה פָּרָשָׁה זוֹ סְתוּמָה"
+DEBUG: הוספת טאב חדש - חיפוש: למה פרשה זו סתומה
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:38:54 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:38:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 79 | focused: #5710 [FOCUSED] "חיפוש ⏎ 87/87 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+[UX] 12:38:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 79 | focused: #5710 [FOCUSED] "חיפוש ⏎ 87/87 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+[UX] 12:39:04 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5712 "ערוך חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:39:07 CMD {"op":"type","text":"כתב הרמב\"ן","clear":true} => typed "כתב הרמב"ן" -> field now "כתב הרמב"ן"
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:39:09 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:39:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 79 | focused: #5710 [FOCUSED] "חיפוש ⏎ 100/7389 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+[UX] 12:39:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 79 | focused: #5710 [FOCUSED] "חיפוש ⏎ 100/7389 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+[UX] 12:39:13 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5861 "ערוך חיפוש" [exact visible text; 1 match(es)]
+[UX] 12:39:15 CMD {"op":"type","text":"כתב הרמבן","clear":true} => NO FOCUSED TEXT FIELD — click a field first
+[UX] 12:39:16 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:39:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: -
+[UX] 12:39:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: -
+[UX] 12:39:21 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5712 "ערוך חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:39:25 CMD {"op":"type","text":"למה פרשה זו סטומה","clear":true} => typed "למה פרשה זו סטומה" -> field now "למה פרשה זו סטומה"
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:39:27 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:39:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: -
+[UX] 12:39:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: -
+[UX] 12:39:31 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5909 "ערוך חיפוש" [exact visible text; 2 match(es)]
+[UX] 12:39:33 CMD {"op":"type","text":"למה פרשה זו סתומא","clear":true} => NO FOCUSED TEXT FIELD — click a field first
+[UX] 12:39:34 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:39:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: -
+[UX] 12:39:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: -
+[UX] 12:39:43 CMD {"op":"shot","name":"C09-typo-zero"} => shot C09-typo-zero saved
+[UX] 12:39:43 CMD {"op":"texts","filter":""} => TEXTS (57):
+[UX] 12:39:49 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5907 "ערוך חיפוש" [exact visible text; 1 match(es)]
+[UX] 12:39:51 CMD {"op":"tap","text":"מקורב"} => tap #5924 "מקורב" [exact visible text; 1 match(es)]
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:39:53 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:39:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 85 | focused: -
+[UX] 12:39:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 85 | focused: -
+[UX] 12:40:03 CMD {"op":"shot","name":"C09-typo-approx"} => shot C09-typo-approx saved
+[UX] 12:40:06 CMD {"op":"tap","text":"מיון ⏎ לפי סדר הדורות"} => tap #5717 "מיון ⏎ לפי סדר הדורות" [exact visible text; 1 match(es)]
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:40:12 CMD {"op":"tap","text":"לפי רלוונטיות"} => tap #6018 "לפי רלוונטיות" [exact visible text; 1 match(es)]
+[UX] 12:40:16 CMD {"op":"dump"} => == screen 1536x864 | nodes 81 | focused: #5717 [btn,FOCUSED] "מיון ⏎ לפי רלוונטיות" icon=chevron_down @215,52 167x32
+[UX] 12:40:16 CMD {"op":"dump"} => == screen 1536x864 | nodes 81 | focused: #5717 [btn,FOCUSED] "מיון ⏎ לפי רלוונטיות" icon=chevron_down @215,52 167x32
+[UX] 12:40:23 CMD {"op":"shot","name":"C09-approx-relevance"} => shot C09-approx-relevance saved
+[UX] 12:40:26 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5712 "ערוך חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:40:28 CMD {"op":"tap","text":"חיפוש חכם"} => tap #6053 "חיפוש חכם" [exact visible text; 1 match(es)]
+[UX] 12:40:32 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 15 | focused: -
+[UX] 12:40:32 CMD {"op":"texts","filter":""} => TEXTS (146):
+[UX] 12:40:40 CMD {"op":"shot","name":"C09-smart-consent"} => shot C09-smart-consent saved
+[UX] 12:40:43 CMD {"op":"tap","text":"לא עכשיו"} => tap #6076 "לא עכשיו" [exact visible text; 1 match(es)]
+[UX] 12:40:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 20 | focused: -
+[UX] 12:40:51 CMD {"op":"tap","text":"מדויק"} => tap #6047 "מדויק" [exact visible text; 1 match(es)]
+[UX] 12:40:55 CMD {"op":"type","text":"למה פרשה זו סתומה","clear":true} => typed "למה פרשה זו סתומה" -> field now "למה פרשה זו סתומה"
+[UX] 12:40:57 CMD {"op":"tap","text":"חפש ספר או מחבר..."} => tap #6082 "חפש ספר או מחבר..." [exact visible text; 1 match(es)]
+[UX] 12:41:03 CMD {"op":"shot","name":"C09-scope-dropdown"} => shot C09-scope-dropdown saved
+[UX] 12:41:07 CMD {"op":"type","text":"רש\"י על התורה","clear":false} => typed "רש"י על התורה" -> field now "רש"י על התורה"
+[UX] 12:41:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 30 | focused: #6082 [field,FOCUSED] value="רש"י על התורה" icon=filter+dismiss @804,258 300x40
+[UX] 12:41:17 CMD {"op":"type","text":"רש\"י","clear":true} => typed "רש"י" -> field now "רש"י"
+[UX] 12:41:17 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #6082 [field,FOCUSED] value="רש"י" icon=filter+dismiss @804,258 300x40
+[UX] 12:41:20 CMD {"op":"type","text":"רשי על","clear":true} => typed "רשי על" -> field now "רשי על"
+[UX] 12:41:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #6082 [field,FOCUSED] value="רשי על" icon=filter+dismiss @804,258 300x40
+[UX] 12:41:27 CMD {"op":"type","text":"רש\"י","clear":true} => typed "רש"י" -> field now "רש"י"
+[UX] 12:41:30 CMD {"op":"tap","text":"רש״י ⏎ תנ״ך/ראשונים/רש״י"} => tap #6158 "רש״י ⏎ תנ״ך/ראשונים/רש״י" [exact visible text; 1 match(es)]
+[UX] 12:41:30 CMD {"op":"dump"} => == screen 1536x864 | nodes 51 | focused: #6082 [field,FOCUSED] value="רש"י" icon=filter+dismiss+arrow_reset @804,254 300x76
+[UX] 12:41:34 CMD {"op":"texts","filter":""} => TEXTS (202):
+[UX] 12:41:39 CMD {"op":"key","combo":"esc"} => key esc
+[UX] 12:41:40 CMD {"op":"dump"} => == screen 1536x864 | nodes 31 | focused: -
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:41:43 CMD {"op":"tap","text":"עדכן חיפוש"} => tap #6070 "עדכן חיפוש" [exact visible text; 1 match(es)]
+[UX] 12:41:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 76 | focused: #5717 [btn,FOCUSED] "מיון ⏎ לפי רלוונטיות" icon=chevron_down @215,52 167x32
+[UX] 12:41:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 76 | focused: #5717 [btn,FOCUSED] "מיון ⏎ לפי רלוונטיות" icon=chevron_down @215,52 167x32
+[UX] 12:41:52 CMD {"op":"shot","name":"C09-scope-excluded"} => shot C09-scope-excluded saved
+[UX] 12:41:53 CMD {"op":"dump"} => == screen 1536x864 | nodes 76 | focused: #5717 [btn,FOCUSED] "מיון ⏎ לפי רלוונטיות" icon=chevron_down @215,52 167x32
+[UX] 12:41:53 CMD {"op":"texts","filter":""} => TEXTS (127):
+[UX] 12:41:58 CMD {"op":"texts","filter":""} => TEXTS (127):
+[UX] 12:42:05 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5712 "ערוך חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:42:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 30 | focused: #6283 [field,FOCUSED] "חיפוש" value="למה פרשה זו סתומה" (tooltip-on-hover="הקלד מילות חיפוש ולחץ Enter או על סמל החיפוש כדי לבצע חיפוש.") icon=search+arrow_reset+history @440,190 656x48
+[UX] 12:42:09 CMD {"op":"hover","x":1030.0,"y":307.0} => hover point (1030,307)
+[UX] 12:42:16 CMD {"op":"tap","text":"חפש ספר או מחבר..."} => tap #6289 "חפש ספר או מחבר..." [exact visible text; 1 match(es)]
+[UX] 12:42:19 CMD {"op":"type","text":"רש\"י","clear":false} => typed "רש"י" -> field now "רש"י"
+[UX] 12:42:19 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 49 | focused: #6289 [field,FOCUSED] value="רש"י" icon=filter+dismiss+arrow_reset @804,254 300x76
+[UX] 12:42:19 CMD {"op":"texts","filter":""} => TEXTS (202):
+[UX] 12:42:23 CMD {"op":"dump"} => == screen 1536x864 | nodes 49 | focused: #6289 [field,FOCUSED] value="רש"י" icon=filter+dismiss+arrow_reset @804,254 300x76
+[UX] 12:42:30 CMD {"op":"tap","text":"נקה הכל"} => tap #6314 "נקה הכל" [exact visible text; 1 match(es)]
+[UX] 12:42:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 49 | focused: #6289 [field,FOCUSED] value="רש"י" icon=filter+dismiss+checkbox_checked @804,254 300x76
+[UX] 12:42:39 CMD {"op":"tap","text":"בחר הכל"} => tap #6314 "בחר הכל" [exact visible text; 1 match(es)]
+[UX] 12:42:40 CMD {"op":"type","text":"","clear":true} => typed "" -> field now "רש"י"
+[UX] 12:42:40 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #6289 [field,FOCUSED] value="רש"י" icon=filter+dismiss @804,258 300x40
+[UX] 12:42:45 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #6289 [field,FOCUSED] value="רש"י" icon=filter+dismiss @804,258 300x40
+[UX] 12:42:48 CMD {"op":"tap","text":"נקה"} => tap #6314 "נקה הכל" [visible text (contains); 1 match(es)]
+[UX] 12:42:48 CMD {"op":"dump"} => == screen 1536x864 | nodes 49 | focused: #6289 [field,FOCUSED] value="רש"י" icon=filter+dismiss+checkbox_checked @804,254 300x76
+[UX] 12:42:53 CMD {"op":"dump"} => == screen 1536x864 | nodes 49 | focused: #6289 [field,FOCUSED] value="רש"י" icon=filter+dismiss+checkbox_checked @804,254 300x76
+[UX] 12:43:01 CMD {"op":"tap","x":822.0,"y":270.0} => tap point (822,270)
+[UX] 12:43:01 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: #6289 [field,FOCUSED] "חפש ספר או מחבר..." icon=filter+chevron_down+arrow_reset @804,254 300x76
+[UX] 12:43:08 CMD {"op":"tap","text":"נקה הכל"} => tap #6314 "נקה הכל" [exact visible text; 1 match(es)]
+[UX] 12:43:08 CMD {"op":"dump"} => == screen 1536x864 | nodes 44 | focused: #6289 [field,FOCUSED] "חפש ספר או מחבר..." icon=filter+chevron_down @804,258 300x40
+[UX] 12:43:17 CMD {"op":"type","text":"רש\"י","clear":false} => typed "רש"י" -> field now "רש"י"
+[UX] 12:43:17 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #6289 [field,FOCUSED] value="רש"י" icon=filter+dismiss @804,258 300x40
+[UX] 12:43:20 CMD {"op":"tap","text":"רש״י ⏎ תנ״ך/ראשונים/רש״י"} => tap #6319 "רש״י ⏎ תנ״ך/ראשונים/רש״י" [exact visible text; 1 match(es)]
+[UX] 12:43:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 51 | focused: #6289 [field,FOCUSED] value="רש"י" icon=filter+dismiss+arrow_reset @804,254 300x76
+[UX] 12:43:25 CMD {"op":"key","combo":"esc"} => key esc
+[UX] 12:43:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 31 | focused: -
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:43:28 CMD {"op":"tap","text":"עדכן חיפוש"} => tap #6308 "עדכן חיפוש" [exact visible text; 1 match(es)]
+[UX] 12:43:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 54 | focused: #5717 [btn,FOCUSED] "מיון ⏎ לפי רלוונטיות" icon=chevron_down @215,52 167x32
+[UX] 12:43:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 54 | focused: #5717 [btn,FOCUSED] "מיון ⏎ לפי רלוונטיות" icon=chevron_down @215,52 167x32
+[UX] 12:43:42 CMD {"op":"shot","name":"C09-scope-only-rashi"} => shot C09-scope-only-rashi saved
+[UX] 12:43:43 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:43:45 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5712 "ערוך חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:43:47 CMD {"op":"tap","x":1000.0,"y":315.0} => tap point (1000,315)
+[UX] 12:43:48 CMD {"op":"dump"} => == screen 1536x864 | nodes 30 | focused: -
+[UX] 12:43:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 30 | focused: -
+[UX] 12:43:56 CMD {"op":"tap","node":6418} => tap #6418 ""
+[UX] 12:43:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 28 | focused: -
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:43:59 CMD {"op":"tap","text":"עדכן חיפוש"} => tap #6435 "עדכן חיפוש" [exact visible text; 1 match(es)]
+[UX] 12:44:01 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #5717 [btn,FOCUSED] "מיון ⏎ לפי רלוונטיות" icon=chevron_down @215,52 167x32
+[UX] 12:44:09 CMD {"op":"tap","text":"איתור ספר…"} => tap #5721 "איתור ספר…" [exact visible text; 1 match(es)]
+[UX] 12:44:11 CMD {"op":"type","text":"רש\"י","clear":false} => typed "רש"י" -> field now "רש"י"
+[UX] 12:44:12 CMD {"op":"dump"} => == screen 1536x864 | nodes 53 | focused: #5721 [field,FOCUSED] value="רש"י" icon=search+dismiss @1230,104 217x48
+[UX] 12:44:12 CMD {"op":"dump"} => == screen 1536x864 | nodes 53 | focused: #5721 [field,FOCUSED] value="רש"י" icon=search+dismiss @1230,104 217x48
+[UX] 12:44:15 CMD {"op":"texts","filter":""} => TEXTS (78):
+[UX] 12:44:18 CMD {"op":"texts","filter":""} => TEXTS (78):
+[UX] 12:44:24 CMD {"op":"tap","text":"רש\"י על בראשית"} => tap #6456 "רש"י על בראשית ⏎ רש״י ⏎ (1)" [visible text (contains); 1 match(es)]
+[UX] 12:44:25 CMD {"op":"dump"} => == screen 1536x864 | nodes 45 | focused: -
+[UX] 12:44:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 45 | focused: -
+[UX] 12:44:34 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5712 "ערוך חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:44:37 CMD {"op":"type","text":"למה פרשה זו סתומה@רשי","clear":true} => typed "למה פרשה זו סתומה@רשי" -> field now "למה פרשה זו סתומה@רשי"
+PluginRuntimeDispatcher: Dispatching search.completed
+[UX] 12:44:39 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:44:41 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: -
+[UX] 12:44:42 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: -
+[UX] 12:44:42 CMD {"op":"texts","filter":""} => TEXTS (65):
+[UX] 12:44:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: -
+[UX] 12:44:48 CMD {"op":"shot","name":"C09-at-syntax"} => shot C09-at-syntax saved
+[UX] 12:44:54 CMD {"op":"tap","x":1415.0,"y":164.0} => tap point (1415,164)
+[UX] 12:44:55 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #5721 [field,FOCUSED] value="רש"י" icon=search+dismiss @1230,140 217x48
+[UX] 12:44:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #5721 [field,FOCUSED] value="רש"י" icon=search+dismiss @1230,140 217x48
+[UX] 12:44:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #5721 [field,FOCUSED] value="רש"י" icon=search+dismiss @1230,140 217x48
+[UX] 12:45:02 CMD {"op":"key","combo":"ctrl+a"} => key ctrl+a
+[UX] 12:45:03 CMD {"op":"key","combo":"backspace"} => key backspace
+[UX] 12:45:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 57 | focused: #5721 [field,FOCUSED] "איתור ספר…" icon=search @1230,140 217x48
+[UX] 12:45:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 57 | focused: #5721 [field,FOCUSED] "איתור ספר…" icon=search @1230,140 217x48
+[UX] 12:45:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 57 | focused: #5721 [field,FOCUSED] "איתור ספר…" icon=search @1230,140 217x48
