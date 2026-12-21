@@ -9,3 +9,5 @@ wip: wip/qa-4394l 88312a65c (QA test file test/widgets/smart_text/tur_seif_gap_l
 finding: 6/901 widths (452-457) letter mid-line with shrunk gap (tag pulled back to previous line) - margins flush, extra gap missing; acceptable, document
 selection survives rebuild + width change (tested)
 next: base 400d1e63a fail-check of branch tests; related suites -j1 branch vs base; analyze/format/ui_lint; merge-tree dev + #7905
+running 2026-12-21T07:53:11Z: suites -j1 'flutter test -j 1 test/widgets test/printing test/text_book test/book_common' in /tmp/w/br (a2faca247+QA test) and /tmp/w/base (400d1e63a + branch tests), logs /tmp/w/suite_{br,base}.log
+verified: base fails 5 + line_start no-compile; branch without _fitTurSeifGaps -> 2 line_start + 6 QA fail
