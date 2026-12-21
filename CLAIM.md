@@ -6,3 +6,5 @@ wip: wip/fix-7625r 7ebcbdc7c
 done so far:
 - branch feat/search-nav-scroll-7625r = upstream/dev a1ec75174 + cherry-pick of the 5 old commits (clean)
 next: tests for findings 1,2,4 + release list; engine investigation for per-facet first offset
+2026-12-21T06:18:27Z progress: wip 542f36e34 — findings 1,2,4 + list release done; 4 new tests fail on old code (with getter shim), 7/7+1 pass
+next: finding 3 engine investigation (per-facet first offset) in /tmp clone of otzaria_search_engine v7.6.2
