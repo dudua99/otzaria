@@ -20,3 +20,9 @@ done so far:
 - fix 9472d27a1 (line_scroll_controller.dart + text_tab.dart openingReadingAnchor -> lines.openedAt)
 - real-app env ready (WPE /opt/wpe-sdk, ~/shotwt worktree, harness = wip/shots-7961r shots_7961r_test.dart, v44 db+index)
 next: suites -j1 branch vs 29622028f, AFTER shots SCEN=AC (BEFORE = qa-shots/7961r-real @ 02a677281), BODY/VERDICT
+
+heartbeat: 2026-12-21T22:53:09Z
+wip: wip/fix-7961b 17612ba64 (tree = fix head 845e9e259, stacked on 29622028f)
+done: real shots qa-shots/7961-real @ 3aca4392d (A: דף לד. / 1239, C: דף עד: / 1853), analyze/format/ui_lint clean, merge-tree clean
+running: suites -j1 in ~/shotwt (branch) and ~/base7995 (list: tests importing line_scroll_controller/reading_position + combined_view + utils + tabs)
+next: counts -> BODY/VERDICT (draft ready), push fix/jump-location-target-7961 + prbody/7961b-fix
