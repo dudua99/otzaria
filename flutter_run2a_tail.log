@@ -1,0 +1,300 @@
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_d5fb01ae5c4f9e23ff66dc9cab9d713a4992a47f.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_600013363c5212024aa14bdee19329dbd0f793cc.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_4847b598eb4db42f71e1219d082f7065fedc865b.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_d4ecd83d1a89abf77524bf08e4ddcd610ad57aeb.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_ddab6036aa12a46b97388240de632d8a0a73c344.json
+📁 File does not exist
+📁 File does not exist
+📁 File does not exist
+📁 File does not exist
+📁 File does not exist
+📁 File does not exist
+📁 File does not exist
+📄 JSON content: {"fontSize":36.0,"activeCommentators":["רש\"י על ברכות","תוספות על ברכות","מאירי על ברכות"]}
+✅ Loaded per-book settings for: o__13__ברכות
+📚 [UserBooksDB] Opening user_books.db at /root/.local/share/otzaria/databases/user_books.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+[SqliteDataProvider] getBookTocFromDb failed for "בבא מציעא": DbReadWorkerSuspended
+#0      MyDatabase._checkNotRetired (package:otzaria/migration/database/daos/database.dart:525:24)
+#1      MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:57:5)
+#2      SeforimRepository.getBookByTitleAndCategory (package:otzaria/migration/database/repository/seforim_repository.dart:771:24)
+#3      BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:251:26)
+#4      BookDatabaseResolver.resolveBookInCandidates (package:otzaria/data/data_providers/book_database_resolver.dart:196:26)
+#5      BookDatabaseResolver.resolveBook (package:otzaria/data/data_providers/book_database_resolver.dart:112:12)
+<asynchronous suspension>
+#6      SqliteDataProvider._resolveBookRecord (package:otzaria/data/data_providers/sqlite_data_provider.dart:711:12)
+<asynchronous suspension>
+#7      SqliteDataProvider.getBookTocFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:622:28)
+<asynchronous suspension>
+#8      DatabaseLibraryProvider.getBookToc (package:otzaria/data/data_providers/database_library_provider.dart:3846:12)
+<asynchronous suspension>
+#9      LibraryProviderManager.getBookToc (package:otzaria/data/data_providers/library_provider_manager.dart:459:16)
+<asynchronous suspension>
+#10     TextBookRepository.getTableOfContents (package:otzaria/data/repository/text_book_repository.dart:518:17)
+<asynchronous suspension>
+#11     TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1117:13)
+<asynchronous suspension>
+#12     Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+[SqliteDataProvider] getBookTocFromDb failed for "שבת": DbReadWorkerSuspended
+#0      MyDatabase._checkNotRetired (package:otzaria/migration/database/daos/database.dart:525:24)
+#1      MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:57:5)
+#2      SeforimRepository.getBookByTitleAndCategory (package:otzaria/migration/database/repository/seforim_repository.dart:771:24)
+#3      BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:251:26)
+#4      BookDatabaseResolver.resolveBookInCandidates (package:otzaria/data/data_providers/book_database_resolver.dart:196:26)
+#5      BookDatabaseResolver.resolveBook (package:otzaria/data/data_providers/book_database_resolver.dart:112:12)
+<asynchronous suspension>
+#6      SqliteDataProvider._resolveBookRecord (package:otzaria/data/data_providers/sqlite_data_provider.dart:711:12)
+<asynchronous suspension>
+#7      SqliteDataProvider.getBookTocFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:622:28)
+<asynchronous suspension>
+#8      DatabaseLibraryProvider.getBookToc (package:otzaria/data/data_providers/database_library_provider.dart:3846:12)
+<asynchronous suspension>
+#9      LibraryProviderManager.getBookToc (package:otzaria/data/data_providers/library_provider_manager.dart:459:16)
+<asynchronous suspension>
+#10     TextBookRepository.getTableOfContents (package:otzaria/data/repository/text_book_repository.dart:518:17)
+<asynchronous suspension>
+#11     TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1117:13)
+<asynchronous suspension>
+#12     Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+[SqliteDataProvider] getBookTocFromDb failed for "משנה ברורה": DbReadWorkerSuspended
+#0      MyDatabase._checkNotRetired (package:otzaria/migration/database/daos/database.dart:525:24)
+#1      MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:57:5)
+#2      SeforimRepository.getBookByTitleAndCategory (package:otzaria/migration/database/repository/seforim_repository.dart:771:24)
+#3      BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:251:26)
+#4      BookDatabaseResolver.resolveBookInCandidates (package:otzaria/data/data_providers/book_database_resolver.dart:196:26)
+#5      BookDatabaseResolver.resolveBook (package:otzaria/data/data_providers/book_database_resolver.dart:112:12)
+<asynchronous suspension>
+#6      SqliteDataProvider._resolveBookRecord (package:otzaria/data/data_providers/sqlite_data_provider.dart:711:12)
+<asynchronous suspension>
+#7      SqliteDataProvider.getBookTocFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:622:28)
+<asynchronous suspension>
+#8      DatabaseLibraryProvider.getBookToc (package:otzaria/data/data_providers/database_library_provider.dart:3846:12)
+<asynchronous suspension>
+#9      LibraryProviderManager.getBookToc (package:otzaria/data/data_providers/library_provider_manager.dart:459:16)
+<asynchronous suspension>
+#10     TextBookRepository.getTableOfContents (package:otzaria/data/repository/text_book_repository.dart:518:17)
+<asynchronous suspension>
+#11     TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1117:13)
+<asynchronous suspension>
+#12     Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+[SqliteDataProvider] getBookTocFromDb failed for "ביאור הלכה": DbReadWorkerSuspended
+#0      MyDatabase._checkNotRetired (package:otzaria/migration/database/daos/database.dart:525:24)
+#1      MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:57:5)
+#2      SeforimRepository.getBookByTitleAndCategory (package:otzaria/migration/database/repository/seforim_repository.dart:771:24)
+#3      BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:251:26)
+#4      BookDatabaseResolver.resolveBookInCandidates (package:otzaria/data/data_providers/book_database_resolver.dart:196:26)
+#5      BookDatabaseResolver.resolveBook (package:otzaria/data/data_providers/book_database_resolver.dart:112:12)
+<asynchronous suspension>
+#6      SqliteDataProvider._resolveBookRecord (package:otzaria/data/data_providers/sqlite_data_provider.dart:711:12)
+<asynchronous suspension>
+#7      SqliteDataProvider.getBookTocFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:622:28)
+<asynchronous suspension>
+#8      DatabaseLibraryProvider.getBookToc (package:otzaria/data/data_providers/database_library_provider.dart:3846:12)
+<asynchronous suspension>
+#9      LibraryProviderManager.getBookToc (package:otzaria/data/data_providers/library_provider_manager.dart:459:16)
+<asynchronous suspension>
+#10     TextBookRepository.getTableOfContents (package:otzaria/data/repository/text_book_repository.dart:518:17)
+<asynchronous suspension>
+#11     TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1117:13)
+<asynchronous suspension>
+#12     Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+[SqliteDataProvider] getBookTocFromDb failed for "יומא": DbReadWorkerSuspended
+#0      MyDatabase._checkNotRetired (package:otzaria/migration/database/daos/database.dart:525:24)
+#1      MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:57:5)
+#2      SeforimRepository.getBookByTitleAndCategory (package:otzaria/migration/database/repository/seforim_repository.dart:771:24)
+#3      BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:251:26)
+#4      BookDatabaseResolver.resolveBookInCandidates (package:otzaria/data/data_providers/book_database_resolver.dart:196:26)
+#5      BookDatabaseResolver.resolveBook (package:otzaria/data/data_providers/book_database_resolver.dart:112:12)
+<asynchronous suspension>
+#6      SqliteDataProvider._resolveBookRecord (package:otzaria/data/data_providers/sqlite_data_provider.dart:711:12)
+<asynchronous suspension>
+#7      SqliteDataProvider.getBookTocFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:622:28)
+<asynchronous suspension>
+#8      DatabaseLibraryProvider.getBookToc (package:otzaria/data/data_providers/database_library_provider.dart:3846:12)
+<asynchronous suspension>
+#9      LibraryProviderManager.getBookToc (package:otzaria/data/data_providers/library_provider_manager.dart:459:16)
+<asynchronous suspension>
+#10     TextBookRepository.getTableOfContents (package:otzaria/data/repository/text_book_repository.dart:518:17)
+<asynchronous suspension>
+#11     TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1117:13)
+<asynchronous suspension>
+#12     Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+[SqliteDataProvider] getBookTocFromDb failed for "ראש השנה": DbReadWorkerSuspended
+#0      MyDatabase._checkNotRetired (package:otzaria/migration/database/daos/database.dart:525:24)
+#1      MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:57:5)
+#2      SeforimRepository.getBookByTitleAndCategory (package:otzaria/migration/database/repository/seforim_repository.dart:771:24)
+#3      BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:251:26)
+#4      BookDatabaseResolver.resolveBookInCandidates (package:otzaria/data/data_providers/book_database_resolver.dart:196:26)
+#5      BookDatabaseResolver.resolveBook (package:otzaria/data/data_providers/book_database_resolver.dart:112:12)
+<asynchronous suspension>
+#6      SqliteDataProvider._resolveBookRecord (package:otzaria/data/data_providers/sqlite_data_provider.dart:711:12)
+<asynchronous suspension>
+#7      SqliteDataProvider.getBookTocFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:622:28)
+<asynchronous suspension>
+#8      DatabaseLibraryProvider.getBookToc (package:otzaria/data/data_providers/database_library_provider.dart:3846:12)
+<asynchronous suspension>
+#9      LibraryProviderManager.getBookToc (package:otzaria/data/data_providers/library_provider_manager.dart:459:16)
+<asynchronous suspension>
+#10     TextBookRepository.getTableOfContents (package:otzaria/data/repository/text_book_repository.dart:518:17)
+<asynchronous suspension>
+#11     TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1117:13)
+<asynchronous suspension>
+#12     Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+[SqliteDataProvider] getBookTocFromDb failed for "סוכה": DbReadWorkerSuspended
+#0      MyDatabase._checkNotRetired (package:otzaria/migration/database/daos/database.dart:525:24)
+#1      MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:57:5)
+#2      SeforimRepository.getBookByTitleAndCategory (package:otzaria/migration/database/repository/seforim_repository.dart:771:24)
+#3      BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:251:26)
+[UX] 12:45:06 CMD {"op":"tap","text":"אפס"} => tap #4182 "אפס" [exact visible text; 1 match(es)]
+#4      BookDatabaseResolver.resolveBookInCandidates (package:otzaria/data/data_providers/book_database_resolver.dart:196:26)
+#5      BookDatabaseResolver.resolveBook (package:otzaria/data/data_providers/book_database_resolver.dart:112:12)
+<asynchronous suspension>
+#6      SqliteDataProvider._resolveBookRecord (package:otzaria/data/data_providers/sqlite_data_provider.dart:711:12)
+<asynchronous suspension>
+#7      SqliteDataProvider.getBookTocFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:622:28)
+<asynchronous suspension>
+#8      DatabaseLibraryProvider.getBookToc (package:otzaria/data/data_providers/database_library_provider.dart:3846:12)
+<asynchronous suspension>
+#9      LibraryProviderManager.getBookToc (package:otzaria/data/data_providers/library_provider_manager.dart:459:16)
+<asynchronous suspension>
+#10     TextBookRepository.getTableOfContents (package:otzaria/data/repository/text_book_repository.dart:518:17)
+<asynchronous suspension>
+#11     TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1117:13)
+<asynchronous suspension>
+#12     Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+[SqliteDataProvider] getBookTocFromDb failed for "ברכות": DbReadWorkerSuspended
+#0      MyDatabase._checkNotRetired (package:otzaria/migration/database/daos/database.dart:525:24)
+#1      MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:57:5)
+#2      SeforimRepository.getBookByTitleAndCategory (package:otzaria/migration/database/repository/seforim_repository.dart:771:24)
+#3      BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:251:26)
+#4      BookDatabaseResolver.resolveBookInCandidates (package:otzaria/data/data_providers/book_database_resolver.dart:196:26)
+#5      BookDatabaseResolver.resolveBook (package:otzaria/data/data_providers/book_database_resolver.dart:112:12)
+<asynchronous suspension>
+#6      SqliteDataProvider._resolveBookRecord (package:otzaria/data/data_providers/sqlite_data_provider.dart:711:12)
+<asynchronous suspension>
+#7      SqliteDataProvider.getBookTocFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:622:28)
+<asynchronous suspension>
+#8      DatabaseLibraryProvider.getBookToc (package:otzaria/data/data_providers/database_library_provider.dart:3846:12)
+<asynchronous suspension>
+#9      LibraryProviderManager.getBookToc (package:otzaria/data/data_providers/library_provider_manager.dart:459:16)
+<asynchronous suspension>
+#10     TextBookRepository.getTableOfContents (package:otzaria/data/repository/text_book_repository.dart:518:17)
+<asynchronous suspension>
+#11     TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1117:13)
+<asynchronous suspension>
+#12     Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+💾 Database cache cleared
+🔄 All provider caches cleared
+Book cache cleared
+💾 Database cache cleared
+🔄 LibraryProviderManager runtime state reset
+FINE: ShamorZachorProgressProvider: Disposing ShamorZachorProgressProvider
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Initialized connection types cache: {COMMENTARY: 1, SUPER_COMMENTARY: 2, TARGUM: 3, REFERENCE: 4, SOURCE: 5, MIDRASH: 6, QUOTATION: 7, MESORAT_HASHAS: 8, EIN_MISHPAT: 9, DIBUR_HAMATCHIL: 10, PARSHANUT: 11, MISHNAH_IN_TALMUD: 12, RELATED: 13, OTHER: 14, LINKER: 15, SIFREI_MITZVOT: 16, ESSAY: 17, ALLUSION: 18, LITURGY: 19, ELUCIDATION: 20, EXPLICATION: 21, LAW: 22, SUMMARY: 23, FOOTNOTES: 24}
+Pdfrx cache directory set to: /tmp
+INFO: BackupService: Creating backup at: /root/.local/share/otzaria/backups/otzaria_backup_2026-12-21T12-45-07.487909.json
+INFO: BackupService: Backup directory: /root/.local/share/otzaria/backups
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📄 JSON content: {"fontSize":36.0,"activeCommentators":["רש\"י על ברכות","תוספות על ברכות","מאירי על ברכות"]}
+✅ Loaded per-book settings for: o__13__ברכות
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+[BooksCache] Loaded 8372 books into shared cache
+INFO: ShamorZachorDataProvider: Loaded 8 top-level categories in isolate (386 relevant books, 8372 total books, 1498 categories).
+INFO: ShamorZachorProgressProvider: Successfully loaded progress: 0 books
+INFO: BackupService: Writing backup data (21 keys)...
+[UX] 12:45:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 4 | focused: -
+INFO: BackupService: JSON size: 12977 characters
+INFO: BackupService: Backup file written successfully
+INFO: BackupService: File exists: true, Size: 14266 bytes
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+⏱️ Metadata + providers init: 14ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+⏱️ Transaction (books+categories): 416ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+Window moved
+⏱️ Category tree build: 707ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 1684ms
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /root/.local/share/otzaria/databases/cache.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+[UX] 12:45:17 CMD {"op":"shot","name":"D06-after-reset-welcome"} => shot D06-after-reset-welcome saved
+[LibraryUpdate] ERROR in checkForUpdate: שגיאה בקבלת רשימת ה-releases: 403
+#0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+<asynchronous suspension>
+#1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+<asynchronous suspension>
+#2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+<asynchronous suspension>
+#3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+<asynchronous suspension>
+#4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:408:18)
+<asynchronous suspension>
+#5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+<asynchronous suspension>
+#6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+<asynchronous suspension>
+#7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+INFO: BackgroundSyncInitializer: Scheduling background sync in 2 seconds...
+[UX] 12:45:19 CMD {"op":"tap","text":"דלג — אגלה לבד"} => tap #4218 "דלג — אגלה לבד" [exact visible text; 1 match(es)]
+[UX] 12:45:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #4340 [FOCUSED,NO-TEXT] @372,96 1089x763
+INFO: BackgroundSyncInitializer: Starting background file sync...
+INFO: BackgroundSyncInitializer: Background sync completed: FileSyncResult(added: 0, updated: 0, categories: 0, skipped: 0, errors: 0, duration: 0s)
+[UX] 12:45:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #4340 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:45:29 CMD {"op":"tap","text":"הגדרות"} => tap #4270 "הגדרות" [exact visible text; 1 match(es)]
+[UX] 12:45:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 38 | focused: -
+[UX] 12:45:31 CMD {"op":"tap","text":"חיפוש בהגדרות"} => tap #4404 "חיפוש בהגדרות" [exact visible text; 1 match(es)]
+[UX] 12:45:33 CMD {"op":"type","text":"מפרשים","clear":false} => typed "מפרשים" -> field now "מפרשים"
+[UX] 12:45:36 CMD {"op":"tap","text":"הצגת המפרשים בחלונית בצד"} => tap #4458 "הצגת המפרשים בחלונית בצד ⏎ מפרשים בחלוני…(+29)" [visible text (contains); 1 match(es)]
+[UX] 12:45:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 40 | focused: -
+[UX] 12:45:39 CMD {"op":"tap","text":"כתב"} => tap #4397 "כתב" [exact visible text; 1 match(es)]
+[UX] 12:45:39 CMD {"op":"dump"} => == screen 1536x864 | nodes 58 | focused: #4394 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+[UX] 12:45:41 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":800.0} => scroll down x1 at point (600,500)
+[UX] 12:45:42 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":800.0} => scroll down x1 at point (600,500)
+[UX] 12:45:44 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":800.0} => scroll down x1 at point (600,500)
+[UX] 12:45:46 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":800.0} => scroll down x1 at point (600,500)
+[UX] 12:45:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: #4394 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+[UX] 12:45:53 CMD {"op":"tap","text":"עיון"} => tap #4262 "עיון" [exact visible text; 1 match(es)]
+[UX] 12:45:55 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #4314 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:45:58 CMD {"op":"shot","name":"D06-after-reset-verified"} => shot D06-after-reset-verified saved
+[UX] 12:46:17 CMD {"op":"quit"} => bye
+FINE: ShamorZachorProgressProvider: Disposing ShamorZachorProgressProvider
+20:30 +1: (tearDownAll)
+20:30 +1: All tests passed!

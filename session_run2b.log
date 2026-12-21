@@ -342,3 +342,53 @@
 12:44:09 CMD {"op":"tap","text":"ברכות דף ב."} => tap #4026 "ברכות דף ב. ⏎ תלמוד בבלי, סדר זרעים" [visible text (contains); 1 match(es)]
 12:44:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 65 | focused: #4090 [FOCUSED,NO-TEXT] @372,96 1089x763
 12:44:31 CMD {"op":"shot","name":"DS4-berakhot-reopened-zoom-kept"} => shot DS4-berakhot-reopened-zoom-kept saved
+12:44:44 CMD {"op":"tap","text":"הגדרות"} => tap #30 "הגדרות" [exact visible text; 1 match(es)]
+12:44:47 CMD {"op":"tap","text":"מערכת"} => tap #128 "מערכת" [exact visible text; 1 match(es)]
+12:44:49 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":700.0} => scroll down x1 at point (600,500)
+12:44:51 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":700.0} => scroll down x1 at point (600,500)
+12:44:53 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":700.0} => scroll down x1 at point (600,500)
+12:44:55 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":700.0} => scroll down x1 at point (600,500)
+12:44:55 CMD {"op":"dump"} => == screen 1536x864 | nodes 45 | focused: #121 [FOCUSED] "הגדרות ⏎ מערכת" @0,40 1461x824
+12:44:58 CMD {"op":"tap","text":"אפס הגדרות"} => tap #4168 "אפס הגדרות" [exact visible text; 1 match(es)]
+12:45:03 CMD {"op":"shot","name":"D06-reset-confirm"} => shot D06-reset-confirm saved
+12:45:06 CMD {"op":"tap","text":"אפס"} => tap #4182 "אפס" [exact visible text; 1 match(es)]
+12:45:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 4 | focused: -
+12:45:17 CMD {"op":"shot","name":"D06-after-reset-welcome"} => shot D06-after-reset-welcome saved
+12:45:19 CMD {"op":"tap","text":"דלג — אגלה לבד"} => tap #4218 "דלג — אגלה לבד" [exact visible text; 1 match(es)]
+12:45:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #4340 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:45:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #4340 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:45:29 CMD {"op":"tap","text":"הגדרות"} => tap #4270 "הגדרות" [exact visible text; 1 match(es)]
+12:45:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 38 | focused: -
+12:45:31 CMD {"op":"tap","text":"חיפוש בהגדרות"} => tap #4404 "חיפוש בהגדרות" [exact visible text; 1 match(es)]
+12:45:33 CMD {"op":"type","text":"מפרשים","clear":false} => typed "מפרשים" -> field now "מפרשים"
+12:45:36 CMD {"op":"tap","text":"הצגת המפרשים בחלונית בצד"} => tap #4458 "הצגת המפרשים בחלונית בצד ⏎ מפרשים בחלוני…(+29)" [visible text (contains); 1 match(es)]
+12:45:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 40 | focused: -
+12:45:39 CMD {"op":"tap","text":"כתב"} => tap #4397 "כתב" [exact visible text; 1 match(es)]
+12:45:39 CMD {"op":"dump"} => == screen 1536x864 | nodes 58 | focused: #4394 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:45:41 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":800.0} => scroll down x1 at point (600,500)
+12:45:42 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":800.0} => scroll down x1 at point (600,500)
+12:45:44 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":800.0} => scroll down x1 at point (600,500)
+12:45:46 CMD {"op":"scroll","x":600.0,"y":500.0,"dy":800.0} => scroll down x1 at point (600,500)
+12:45:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: #4394 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:45:53 CMD {"op":"tap","text":"עיון"} => tap #4262 "עיון" [exact visible text; 1 match(es)]
+12:45:55 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #4314 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:45:58 CMD {"op":"shot","name":"D06-after-reset-verified"} => shot D06-after-reset-verified saved
+12:46:17 CMD {"op":"quit"} => bye
+12:46:44 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index tour=skip
+12:46:53 READY
+12:47:00 CMD {"op":"dump"} => == screen 1536x864 | nodes 75 | focused: #131 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:47:06 CMD {"op":"tap","text":"ברכות"} => tap #45 "ברכות" [exact visible text; 2 match(es)]
+12:47:09 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #105 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:47:12 CMD {"op":"key","combo":"ctrl+w"} => key ctrl+w
+12:47:14 CMD {"op":"tap","text":"איתור"} => tap #57 "איתור" [exact visible text; 1 match(es)]
+12:47:17 CMD {"op":"type","text":"ברכות ב.","clear":true} => typed "ברכות ב." -> field now "ברכות ב."
+12:47:20 CMD {"op":"wait","ms":1500} => waited
+12:47:23 CMD {"op":"tap","text":"ברכות דף ב."} => tap #418 "ברכות דף ב. ⏎ תלמוד בבלי, סדר זרעים" [visible text (contains); 1 match(es)]
+12:47:26 CMD {"op":"tap","text":"בחירת מפרשים"} => FAILED: NOT FOUND on screen: "בחירת מפרשים"
+12:47:33 CMD {"op":"right","node":451} => right #451 "רַבָּן גַּמְלִיאֵל אוֹמֵר עַד שֶׁיַּעֲלֶ…(+20)"
+12:47:35 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #513 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
+12:47:37 CMD {"op":"tap","text":"פתח את חלונית המפרשים"} => tap #529 "פתח את חלונית המפרשים" [exact visible text; 1 match(es)]
+12:47:39 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #563 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:48:41 CMD {"op":"shot","name":"DS5-after-restart-berakhot-set"} => shot DS5-after-restart-berakhot-set: TIMEOUT (is shot_watch.sh running?)
+12:48:52 CMD {"op":"errors"} => app errors: 0
+12:50:36 CMD {"op":"quit"} => bye
