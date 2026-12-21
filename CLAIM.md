@@ -13,3 +13,4 @@ heartbeat: 2026-12-21T18:20:09Z
 done so far: fail-on-base OK (dev: visibleLines [33..42] no 31; branch passes). analyze/format clean, ui_lint 0 new. merge-tree clean vs dev and 182 recent PR heads (no PR touches line_scroll_controller.dart).
 running: flutter test -j 1 test/text_book test/tabs on branch and base (~15 min)
 next: extra probe (wheel scroll after landing does not keep stale _landed), then prbody/7261r-qa
+heartbeat: 2026-12-21T18:38:14Z suites still running (~4100 tests done)
