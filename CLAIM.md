@@ -14,3 +14,5 @@ next: app branch (pin bump + Dart gates + tests)
 
 2026-12-21T05:54:20Z wip: wip/fix-6965h 3f7aba85a (Dart+tests+pin, not yet run)
 next: flutter pub get, run tests on dev (fail) and branch (pass), split into test/fix commits
+
+2026-12-21T06:02:40Z running related suite (/tmp/suite.txt list = test/plugins/view + importers of touched files) branch+base, flutter test -j 1
