@@ -106,6 +106,10 @@ void _record(WidgetTester tester, BuildContext ctx, String tag, {int? target}) {
   // ignore: invalid_use_of_internal_member
   final items = tab.lines.positionsListener.itemPositions.value.toList()
     ..sort((a, b) => a.itemLeadingEdge.compareTo(b.itemLeadingEdge));
+  final st0 = tab.bloc.state;
+  final lastItem = items.isEmpty ? null : items.last;
+  _note('$tag: last visible item ${lastItem?.index}:${lastItem?.itemLeadingEdge.toStringAsFixed(3)}..${lastItem?.itemTrailingEdge.toStringAsFixed(3)} '
+      'bookLines=${st0 is TextBookLoaded ? st0.content.length : null} (last line index ${st0 is TextBookLoaded ? st0.content.length - 1 : null})');
   _note('$tag: itemPositions(top 8)=${items.take(8).map((i) => '${i.index}:${i.itemLeadingEdge.toStringAsFixed(3)}..${i.itemTrailingEdge.toStringAsFixed(3)}').toList()}');
   final st = tab.bloc.state;
   if (st is TextBookLoaded) {
@@ -177,6 +181,72 @@ Future<void> _waitBookLoaded(WidgetTester tester, BuildContext ctx, String title
   _note('book "$title" loaded=$ok tabs=${[for (final t in ctx.read<TabsBloc>().state.tabs) '${t.runtimeType}:${t.title}']}');
 }
 
+
+Future<void> _probeToc(BuildContext ctx, String needle) async {
+  final tab = _currentTab(ctx);
+  if (tab == null) return;
+  final book = tab.book;
+  final provToc = flattenToc(await book.tableOfContents);
+  final st = tab.bloc.state;
+  final stateToc = st is TextBookLoaded ? flattenToc(st.tableOfContents) : const <TocEntry>[];
+  final lines = (await book.text).split('\n');
+  String strip(String s) => s.replaceAll(RegExp('<[^>]*>'), '').trim();
+  _note('PROBE ${book.title}: lines=${lines.length} providerToc=${provToc.length} stateToc=${stateToc.length} '
+      'stateContent=${st is TextBookLoaded ? st.content.length : null}');
+  for (final (name, toc) in [('provider', provToc), ('state', stateToc)]) {
+    final hist = <int, int>{};
+    var shown = 0;
+    for (final e in toc) {
+      if (e.text.trim().isEmpty || e.index < 0) continue;
+      int? off;
+      for (var d = 0; d <= 12 && off == null; d++) {
+        for (final k in [e.index + d, e.index - d]) {
+          if (k >= 0 && k < lines.length && strip(lines[k]) == strip(e.text)) { off = k - e.index; break; }
+        }
+      }
+      hist[off ?? 999] = (hist[off ?? 999] ?? 0) + 1;
+      if ((off ?? 999) != 0 && shown < 6) {
+        shown++;
+        _note('PROBE $name mismatch: "${e.text}" index=${e.index} level=${e.level} line@index="${e.index < lines.length ? _cut(lines[e.index]) : '-'}" realOffset=$off');
+      }
+    }
+    _note('PROBE $name offset histogram (heading line - toc index): $hist');
+    for (final e in toc.where((e) => e.text.contains(needle))) {
+      _note('PROBE $name entry "${e.text}" index=${e.index} level=${e.level} parent="${e.parent?.text}"');
+    }
+  }
+  for (var i = 1230; i < 1242 && i < lines.length && needle == 'לד'; i++) {
+    _note('PROBE line[$i]="${_cut(lines[i], 50)}"');
+  }
+}
+
+
+Future<void> _trace(WidgetTester tester, BuildContext ctx, String tag, String title, int tgt) async {
+  final start = DateTime.now();
+  String? last;
+  while (DateTime.now().difference(start) < const Duration(milliseconds: 4500)) {
+    await tester.pump(const Duration(milliseconds: 5));
+    final tab = _currentTab(ctx);
+    if (tab == null || !tab.book.title.contains(title)) continue;
+    final p = tab.lines.position.value;
+    // ignore: invalid_use_of_internal_member
+    final items = tab.lines.positionsListener.itemPositions.value.toList()
+      ..sort((a, b) => a.itemLeadingEdge.compareTo(b.itemLeadingEdge));
+    final st = tab.bloc.state;
+    final at005 = items.where((i) => i.itemLeadingEdge <= 0.05 && i.itemTrailingEdge > 0.05).map((i) => i.index).firstOrNull;
+    final line = 'state=${st.runtimeType} tab.index=${tab.index} pos=${p?.topLine}/${p?.isTarget} pending=${tab.lines.hasPendingTarget} nav=${tab.lines.isNavigating} '
+        'itemAt5%=$at005 first=${items.isEmpty ? null : '${items.first.index}:${items.first.itemLeadingEdge.toStringAsFixed(3)}'} '
+        'vis=${st is TextBookLoaded ? st.visibleIndices.take(3).toList() : null} title=${st is TextBookLoaded ? st.currentTitle : null} '
+        'loaded=${st is TextBookLoaded ? '${st.isContentLineLoaded(at005 ?? 0)}' : null} '
+        'tgt$tgt=${items.where((i) => i.index == tgt).map((i) => i.itemLeadingEdge.toStringAsFixed(3)).firstOrNull} '
+        'items=${items.length} leftPane=${st is TextBookLoaded ? st.showLeftPane : null} size=${tester.view.physicalSize}';
+    if (line != last) {
+      _note('$tag +${DateTime.now().difference(start).inMilliseconds}ms $line');
+      last = line;
+    }
+  }
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
@@ -223,7 +293,7 @@ void main() {
       final dafTip = find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').startsWith('פתח דף יומי'));
       _note('A: daf yomi tooltips=${dafTip.evaluate().map((e) => (e.widget as Tooltip).message).toList()}');
       final tip = dafTip.evaluate().isEmpty ? '' : (dafTip.evaluate().first.widget as Tooltip).message!;
-      if (tip.isNotEmpty) {
+      if (tip.isNotEmpty && !const bool.fromEnvironment('SKIPA1')) {
         await tester.tap(find.descendant(of: dafTip.first, matching: find.byType(InkWell)).first, warnIfMissed: false);
         await _waitBookLoaded(tester, ctx, '');
         await _settleAndRecord(tester, ctx, 'A[$tip]');
@@ -235,10 +305,12 @@ void main() {
         ctx.read<NavigationBloc>().add(const NavigateToScreen(Screen.library));
         await _pumpFor(tester, const Duration(seconds: 3));
         final w = tester.widget<LibraryDafYomi>(find.byType(LibraryDafYomi).first);
-        _note('A2: calling LibraryDafYomi.onDafYomiTap("ערכין", "לד.") (same callback as the button)');
-        w.onDafYomiTap('ערכין', 'לד.');
+        _note('A2: calling LibraryDafYomi.onDafYomiTap("ערכין", "לד") (same callback as the button)');
+        w.onDafYomiTap('ערכין', 'לד');
+        await _trace(tester, ctx, 'TRACE A2', 'ערכין', 1239);
         await _waitBookLoaded(tester, ctx, 'ערכין');
         await _settleAndRecord(tester, ctx, 'A2[ערכין לד.]');
+        await _probeToc(ctx, 'לד');
         await _shot(tester, 'A_arachin_34');
       }
     }
@@ -322,12 +394,12 @@ void main() {
         final ink = find.ancestor(of: card.first, matching: find.byType(InkWell));
         _note('C: InkWell ancestors=${ink.evaluate().length} doubleTap=${ink.evaluate().map((e) => (e.widget as InkWell).onDoubleTap != null).toList()}');
         final target = ink.evaluate().firstWhere((e) => (e.widget as InkWell).onDoubleTap != null, orElse: () => ink.evaluate().first);
-        final center = tester.getCenter(find.byElementPredicate((e) => identical(e, target)));
-        await tester.tapAt(center);
-        await tester.pump(const Duration(milliseconds: 60));
-        await tester.tapAt(center);
+        _note('C: invoking the card InkWell.onDoubleTap (the double-click callback, _openResultLocation)');
+        (target.widget as InkWell).onDoubleTap!();
+        await _trace(tester, ctx, 'TRACE C', 'שבת', 1853);
         await _waitBookLoaded(tester, ctx, 'שבת');
         await _settleAndRecord(tester, ctx, 'C[שבת עד:]');
+        await _probeToc(ctx, 'עד');
         await _shot(tester, 'C_after_jump');
       }
     }
@@ -339,7 +411,14 @@ void main() {
 Future<void> _openByTitle(WidgetTester tester, BuildContext ctx, String title) async {
   // פתיחה מתוך הספרייה דרך openBook, כמו לחיצה על ספר בעץ הספרייה.
   final library = await DataRepository.instance.library;
-  final books = library.getAllBooks().whereType<TextBook>().where((b) => b.title == title).toList();
+  final all = library.getAllBooks().whereType<TextBook>().toList();
+  var books = all.where((b) => b.title == title).toList();
+  if (books.isEmpty) {
+    final words = title.split(' ');
+    books = all.where((b) => words.every(b.title.contains)).toList()
+      ..sort((a, b) => a.title.length.compareTo(b.title.length));
+    _note('open "$title": candidates=${books.take(8).map((b) => '${b.title}#${b.id}').toList()}');
+  }
   _note('open "$title": ${books.length} ids=${books.map((b) => b.id).toList()}');
   if (!ctx.mounted) return;
   openBook(ctx, books.first, 0, '');
