@@ -26,3 +26,9 @@ wip: wip/fix-7961b 17612ba64 (tree = fix head 845e9e259, stacked on 29622028f)
 done: real shots qa-shots/7961-real @ 3aca4392d (A: דף לד. / 1239, C: דף עד: / 1853), analyze/format/ui_lint clean, merge-tree clean
 running: suites -j1 in ~/shotwt (branch) and ~/base7995 (list: tests importing line_scroll_controller/reading_position + combined_view + utils + tabs)
 next: counts -> BODY/VERDICT (draft ready), push fix/jump-location-target-7961 + prbody/7961b-fix
+
+heartbeat: 2026-12-21T23:32:27Z
+wip: wip/fix-7961b 98172b43a (tree = fix head b5ca84544, stacked on 29622028f)
+done: fixed 2 regressions found by suite (simple_text_viewer anchor precision; #3708 whole-book-on-screen); shots final qa-shots/7961-real @ 106d8abf0; base 29622028f suite: 3115 pass 1 skip 3 helper-load errors
+running: final branch suite in ~/shotwt (/tmp/b61.log)
+next: counts -> push fix/jump-location-target-7961 (b5ca84544) + prbody/7961b-fix
