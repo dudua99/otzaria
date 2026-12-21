@@ -1,0 +1,6 @@
+claim qa-6965h
+time: 2026-12-21T06:16:52Z
+worker: 99-U7
+what: independent QA per QA.md of prbody/6965h-fix (fix/plugin-blocked-website-6965h a1f73887c)
+instructions: QA.md + notes/6965h.md
+next: read VERDICT/BODY/notes, setup
