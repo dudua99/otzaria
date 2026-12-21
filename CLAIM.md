@@ -32,3 +32,4 @@ wip: wip/fix-7961b 98172b43a (tree = fix head b5ca84544, stacked on 29622028f)
 done: fixed 2 regressions found by suite (simple_text_viewer anchor precision; #3708 whole-book-on-screen); shots final qa-shots/7961-real @ 106d8abf0; base 29622028f suite: 3115 pass 1 skip 3 helper-load errors
 running: final branch suite in ~/shotwt (/tmp/b61.log)
 next: counts -> push fix/jump-location-target-7961 (b5ca84544) + prbody/7961b-fix
+done: prbody/7961b-fix 68b36eb732bd5b620df213a1c3d5311dc3435f2a (2026-12-21T23:55:28Z) READY; branch fix/jump-location-target-7961 @ b5ca84544 (stacked on #7995 29622028f)
