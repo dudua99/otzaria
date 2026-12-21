@@ -540,24 +540,26 @@ class LineScrollController {
               viewHint: current.viewHint,
             );
     }
-    // היעד שנחת עדיין במקומו: העוגן שלו, ולא השורה שעל קו 5% (#7961).
-    final landed = _landed;
-    if (landed != null &&
-        _position.value?.topLine == landed.line &&
-        _holds(segments, landed)) {
-      return landed.anchor;
-    }
     final measuredSegments = _measuredSegments;
     if (_measuredAnchor != null &&
         measuredSegments != null &&
         !measuredSegments.layout.hasSameStructure(segments.layout)) {
       return _measuredAnchor;
     }
-    return readingAnchorFromItems(
+    final measured = readingAnchorFromItems(
       segments,
       positionsListener.itemPositions.value,
       measure: itemBoxes.lineExtent,
     );
+    // היעד שנחת עדיין במקומו ושורה אחרת על קו 5%: העוגן של היעד (#7961).
+    final landed = _landed;
+    if (landed != null &&
+        measured?.line != landed.line &&
+        _position.value?.topLine == landed.line &&
+        _holds(segments, landed)) {
+      return landed.anchor;
+    }
+    return measured;
   }
 
   /// ממיר את סבילות הסיווג סביב קו העוגן לשבר מגובה שורת מקור.
