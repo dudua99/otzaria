@@ -1,0 +1,77 @@
+[CMDBG] _openContextMenu at Offset(731.0, 191.0) kind=null trigger=PointerDownEvent region=74689367 mounted=true wasOpen=false
+[CMDBG] open entries=12 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, deferred, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(731.0, 191.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(216.1, 340.0) offset=Offset(731.0, 191.0)
+[CMDBG] after-reposition visible=true offset=Offset(514.9, 191.0) anchorX=731.0 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(731.0, 191.0, 947.1, 531.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(514.9, 191.0, 731.0, 531.0)
+[CMDBG] close region=730950538 open=true
+[CMDBG] _openContextMenu at Offset(731.0, 191.0) kind=null trigger=PointerDownEvent region=101658144 mounted=true wasOpen=false
+[CMDBG] open entries=11 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(731.0, 191.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(216.1, 340.0) offset=Offset(731.0, 191.0)
+[CMDBG] after-reposition visible=true offset=Offset(514.9, 191.0) anchorX=731.0 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(731.0, 191.0, 947.1, 531.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(514.9, 191.0, 731.0, 531.0)
+[CMDBG] close region=101658144 open=true
+[CMDBG] _openContextMenu at Offset(731.0, 191.0) kind=null trigger=PointerDownEvent region=101658144 mounted=true wasOpen=false
+[CMDBG] open entries=11 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(731.0, 191.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(216.1, 340.0) offset=Offset(731.0, 191.0)
+[CMDBG] after-reposition visible=true offset=Offset(514.9, 191.0) anchorX=731.0 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(731.0, 191.0, 947.1, 531.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(514.9, 191.0, 731.0, 531.0)
+[CMDBG] close region=101658144 open=true
+[CMDBG] _openContextMenu at Offset(731.0, 191.0) kind=null trigger=PointerDownEvent region=101658144 mounted=true wasOpen=false
+[CMDBG] open entries=11 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(731.0, 191.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(216.1, 340.0) offset=Offset(731.0, 191.0)
+[CMDBG] after-reposition visible=true offset=Offset(514.9, 191.0) anchorX=731.0 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(731.0, 191.0, 947.1, 531.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(514.9, 191.0, 731.0, 531.0)
+[CMDBG] close region=101658144 open=true
+[CMDBG] _openContextMenu at Offset(731.0, 191.0) kind=null trigger=PointerDownEvent region=101658144 mounted=true wasOpen=false
+[CMDBG] open entries=11 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(731.0, 191.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(216.1, 340.0) offset=Offset(731.0, 191.0)
+[CMDBG] after-reposition visible=true offset=Offset(514.9, 191.0) anchorX=731.0 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(731.0, 191.0, 947.1, 531.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(514.9, 191.0, 731.0, 531.0)
+[CMDBG] close region=101658144 open=true
+[CMDBG] _openContextMenu at Offset(730.5, 191.1) kind=null trigger=PointerDownEvent region=101658144 mounted=true wasOpen=false
+[CMDBG] open entries=11 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(730.5, 191.1)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(216.1, 340.0) offset=Offset(730.5, 191.1)
+[CMDBG] after-reposition visible=true offset=Offset(514.4, 191.1) anchorX=730.5 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(730.5, 191.1, 946.6, 531.1)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(514.4, 191.1, 730.5, 531.1)
+[CMDBG] close region=101658144 open=true
+[CMDBG] _openContextMenu at Offset(731.0, 290.0) kind=null trigger=PointerDownEvent region=434066914 mounted=true wasOpen=false
+[CMDBG] open entries=12 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, deferred, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(731.0, 290.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(216.1, 340.0) offset=Offset(731.0, 290.0)
+[CMDBG] after-reposition visible=true offset=Offset(514.9, 290.0) anchorX=731.0 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(731.0, 290.0, 947.1, 630.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(514.9, 290.0, 731.0, 630.0)
+[CMDBG] close region=434066914 open=true
+[CMDBG] _openContextMenu at Offset(581.0, 396.0) kind=null trigger=PointerDownEvent region=414468241 mounted=true wasOpen=false
+[CMDBG] open entries=13 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, מעבר למקור: בראשית, מז, כח, מפרשים נוספים על בראשית, מז, כח, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(581.0, 396.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(306.5, 412.0) offset=Offset(581.0, 396.0)
+[CMDBG] after-reposition visible=true offset=Offset(274.5, 396.0) anchorX=581.0 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(581.0, 396.0, 887.5, 808.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(274.5, 396.0, 563.0, 808.0)
+[CMDBG] close region=906072763 open=true
+[CMDBG] _openContextMenu at Offset(581.0, 396.0) kind=null trigger=PointerDownEvent region=906072763 mounted=true wasOpen=false
+[CMDBG] open entries=13 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, מעבר למקור: בראשית, מז, כח, מפרשים נוספים על בראשית, מז, כח, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(581.0, 396.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(306.5, 412.0) offset=Offset(581.0, 396.0)
+[CMDBG] after-reposition visible=true offset=Offset(274.5, 396.0) anchorX=581.0 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(581.0, 396.0, 887.5, 808.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(274.5, 396.0, 581.0, 808.0)
+[CMDBG] close region=906072763 open=true
+[CMDBG] _openContextMenu at Offset(581.0, 396.0) kind=null trigger=PointerDownEvent region=906072763 mounted=true wasOpen=false
+[CMDBG] open entries=13 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, מעבר למקור: בראשית, מז, כח, מפרשים נוספים על בראשית, מז, כח, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(581.0, 396.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(306.5, 412.0) offset=Offset(581.0, 396.0)
+[CMDBG] after-reposition visible=true offset=Offset(274.5, 396.0) anchorX=581.0 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(581.0, 396.0, 887.5, 808.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(274.5, 396.0, 581.0, 808.0)
+[CMDBG] close region=906072763 open=true
+[CMDBG] _openContextMenu at Offset(580.5, 396.0) kind=null trigger=PointerDownEvent region=906072763 mounted=true wasOpen=false
+[CMDBG] open entries=13 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, מעבר למקור: בראשית, מז, כח, מפרשים נוספים על בראשית, מז, כח, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] overlayPos=Offset(580.5, 396.0)
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(306.5, 412.0) offset=Offset(580.5, 396.0)
+[CMDBG] after-reposition visible=true offset=Offset(274.0, 396.0) anchorX=580.5 overlay=Size(1536.0, 864.0) panelGlobal=Rect.fromLTRB(580.5, 396.0, 887.0, 808.0)
+[CMDBG] frame+2 open=true visible=true entry=true panelGlobal=Rect.fromLTRB(274.0, 396.0, 580.5, 808.0)
+[CMDBG] close region=906072763 open=true
