@@ -1027,8 +1027,9 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
           : repository.getTableOfContents(book);
       // אם טעינת התוכן נכשלת לפני ההמתנה לו, שגיאתו לא תיזרק כלא-מטופלת.
       tocFuture?.ignore();
-      final editionHiddenLinesFuture = repository.getEditionHiddenLines(book)
-        ..ignore();
+      final editionHiddenLinesFuture = book.versionTitle == null
+          ? null
+          : (repository.getEditionHiddenLines(book)..ignore());
 
       List<String>? contentLines;
       List<bool>? loadedLineFlags;
@@ -1114,7 +1115,8 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
 
       // Markdown מוצג מ-HTML מומר, ולכן ה-TOC שלו נגזר מאותן שורות מוצגות;
       // TOC שמור מתייחס לשורות המקור ולא יוכל לנווט בתוכן הזה.
-      final editionHiddenLines = await editionHiddenLinesFuture;
+      final editionHiddenLines =
+          await editionHiddenLinesFuture ?? const <int>{};
       // כותרת מוסתרת אינה ממה שבמהדורה, ולכן גם לא ב-TOC שלה.
       final tableOfContents = tocWithoutLines(
         requiresRenderedToc
