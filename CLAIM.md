@@ -16,3 +16,4 @@ heartbeat: 2026-12-21T16:18:57Z env: apt+WPE 2.48.7+lunar libs+libjpeg62 done, v
 next: build linux debug + write integration probe (side/below, Alt+Down/Up, quick double, long paragraphs, chapter heading, key repeat, continuous mode)
 progress 2026-12-21T16:32:27Z: run2 on dev a1ec75174 (real Linux app, v41, real Alt+arrow key events linux+windows keydata): selection KEPT in all A-J + K-Q (side/below/plain/pageShape; slow, fast double, held repeat, cross chapter heading, continuous mode, long paragraphs in מיקרופדיה תלמודית + רמב"ם שבת). Run3 checks SelectionGutterPainter bar painted.
 next: if bar painted -> NOT-REPRODUCED prbody + REPLY.md
+heartbeat: 2026-12-21T16:36:26Z (loop, probe build/run)
