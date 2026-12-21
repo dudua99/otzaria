@@ -854,8 +854,11 @@ class LineScrollController {
         (edge - target.alignment).abs() <= kAnchorLandingEpsilon;
   }
 
-  /// סוף הספר בתצוגה והיעד מתחת לקו היישור: הרשימה לא יכלה לגלול עוד.
+  /// סוף הספר בתצוגה והיעד מתחת לקו היישור: הרשימה לא יכלה לגלול עוד. ספר
+  /// שכולו בתצוגה לא זז כלל, והמיקום בו נשאר לפי קו העוגן.
   bool _clampedAtBookEnd(ReadingSegments segments, _Target target) {
+    final first = _positionOf(0);
+    if (first != null && first.itemLeadingEdge >= 0) return false;
     final last = _positionOf(segments.length - 1);
     final edge = _edgeOf(segments, target);
     return last != null &&
