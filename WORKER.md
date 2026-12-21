@@ -28,6 +28,8 @@ Before taking any item: `git show FETCH_HEAD:HOLD.md` (if it exists) and skip ev
 
 **TEST AUDIT (14.12; from 19.12 ONE PR FOR ALL TEST FIXES — maintainer Y-PLONI, see notes/testaudit.md §3b):** test-audit results come only from the test workers T1–T3 (notes/testaudit.md) — since 18.12 one group result `prbody/ta<k>-g-fix` per area, not one per batch. Never take `ta*` work, never its QA.
 
+**pubspec.lock (21.12, PR #7910 went to Draft):** never commit `pubspec.lock` unless the same change edits `pubspec.yaml`. `flutter pub get` with another pub version rewrites quoting (`ref: "…"`) and the CI Lockfile Guard fails, which turns the PR into a Draft. Before EVERY commit (fix and QA): `git checkout <base> -- pubspec.lock` if `git diff --cached --name-only` lists it without pubspec.yaml.
+
 ## 0. Setup
 `git fetch origin cloud-notes && git show FETCH_HEAD:FIX.md > /tmp/FIX.md && git show FETCH_HEAD:QA.md > /tmp/QA.md && git show FETCH_HEAD:QUEUE.md > /tmp/QUEUE.md`; set the git identity now.
 List remote branches once: `git ls-remote origin 'refs/heads/prbody/*' 'refs/heads/claim/*'`.
