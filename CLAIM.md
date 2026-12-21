@@ -10,3 +10,4 @@ done so far:
 next: related tests branch vs base running (test/tools/ + 5 files), merge-tree, ui_lint, real shots (behavior only - probably not needed), BODY/VERDICT
 heartbeat: 2026-12-21T12:16:54Z
 heartbeat: 2026-12-21T12:26:41Z (related tests running)
+done: prbody/7922-fix 69e22b2e381da1bd885a65b6e70cb55549b4d95b (branch feat/tools-group-leave-on-background-tap-7922 @ 47f194040) 2026-12-21T12:44:49Z
