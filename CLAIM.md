@@ -7,3 +7,4 @@ done so far:
 - fix committed; root cause 1cf95493c (#4394)
 next: related suites branch vs base, analyze, ui_lint, merge-tree, prbody
 heartbeat: 2026-12-21T20:11:43Z
+heartbeat: 2026-12-21T20:26:59Z (loop, suites running)
