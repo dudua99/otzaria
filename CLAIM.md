@@ -9,3 +9,8 @@ done so far:
 - plan: on edit SUBMIT (_applyEditToTarget) save last typing + remember session state; keystrokes/cancel unchanged
 - tests added to test/search/search_dialog_test.dart group 'Enter על פקד ... (issue #1910)'
 next: run failing tests on base, commit test, implement fix
+heartbeat: 2026-12-21T19:32:14Z
+wip: wip/fix-7966 72470e37d (test b0f4a1e3b + fix 72470e37d) — branch fix/rail-search-last-query-7966
+done so far: test fails on base (lastTyping stays first query), passes with fix; search_dialog_test 78/78; ui_lint clean; merge-tree vs 52 open PRs clean (only #7916 touches file, no conflict)
+running: related suites branch (log /tmp scratch), then base in ../base worktree
+next: base suite run, BODY/VERDICT, prbody/7966-fix
