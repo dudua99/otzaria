@@ -13,3 +13,4 @@ heartbeat: 2026-12-21T21:19:22Z
 - FIX committed: branch fix/find-ref-numeral-location-7955 @ 570cf47df (test 2f310a4f2 fails on base 1/3 pass, branch 3/3). _detectBooks demotes numeral-prefix hits (_numeralTailLocatesShorterName) + FindRefRankQuery.numeralsLocateNamedBook.
 - real v44 probe 109 queries base vs fix: only דברים טו*, משלי י (fixed too), דברים נח, counts of שמות/ויקרא/במדבר/בראשית רב changed (tops same).
 next: related suites -j1 branch+base (test/find_ref), analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
+done: prbody/7955-fix b6255e28d (branch fix/find-ref-numeral-location-7955 @ 570cf47df) 2026-12-21T21:28:21Z
