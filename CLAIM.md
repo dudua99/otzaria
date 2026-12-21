@@ -18,3 +18,4 @@ wip: wip/fix-7973 46c1439ce (test 13080ee92 fails on dev, fix 46c1439ce)
 - running: real-app fr5 on fix, suites test/find_ref + importers (paths /tmp/w/paths73.txt) branch vs dev
 next: table + prbody/7973-fix (Refs #7973: b/a/c/f ok on dev, e untested, חזוא אוח = alias data)
 heartbeat: 2026-12-21T23:19:16Z (loop)
+done: prbody/7973-fix 063d93b315225f5a029cfd8ab6afa3e177ee0404 (2026-12-21T23:28:02Z) READY (Refs); branch fix/find-ref-acronym-initials-tail-7973 @ 46c1439ce; shots qa-shots/7973-real 400d411a9
