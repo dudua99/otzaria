@@ -16,3 +16,4 @@ done so far:
 - root: <a href> CSS sets color but not text-decoration-color; Flutter inherits decorationColor from theme. Fix: 'text-decoration-color: currentcolor' in smart_text_css (+ markdown a twin) + decorationColor in continuous linkStyle
 - test test/widgets/smart_text/link_underline_color_test.dart fails 3/3 on dev, passes on branch
 next: related suites branch vs base running (/tmp/w/suite.sh, list = smart_text + text_book + importers); then analyze/ui_lint, merge-tree vs open PRs, real-app before/after shots, prbody
+heartbeat: 2026-12-21T06:24:11Z (loop)
