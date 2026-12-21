@@ -17,3 +17,5 @@ next: run test on base (fail) + branch (pass), related suites -j1, analyze/forma
 note 2026-12-21T16:13:30Z 99-U9: yields fix-7847 to 99-U10 (double takeover). FYI verified: #7847 test fails on a1ec75174 (2 fail, overflow + menu), passes on 16edfcc33 (2 pass).
 progress 2026-12-21T16:16:35Z 99-U10: test #7847 PASSES on 16edfcc33 (2/2), FAILS on d0305bec9 (0/2). Running related suites (29 files importing text_book_screen.dart) -j1 on branch and dev a1ec75174; logs /tmp/w/rel-{fix,base}.log
 next: compare counts, analyze/format/ui_lint, merge-tree, shots
+progress 2026-12-21T16:22:32Z: analyze/format clean, ui_lint exit 0 no new; merge-tree: no new conflicts vs 41 open PRs (6220/6283/6319 conflict on dev too). Related suites still running. Shots env: /tmp/w/scripts/setup.sh (apt+WPE+lunar libs+libjpeg62+v41 DB) running; harness /tmp/w/harness/shots_7847_test.dart (adapted from prbody/7861b-shots)
+next: suites counts, find a book with 0 commentators in DB, run shots before (a1ec75174)/after (16edfcc33)
