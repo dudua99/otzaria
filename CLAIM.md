@@ -22,3 +22,7 @@ next: related suites (test/widgets/smart_text test/printing test/book_common tes
 heartbeat 2026-12-21T06:34:08Z
 done: suite test/widgets/smart_text test/printing test/book_common test/text_book = +5654 ~1 -0 on cc5a75aab; merge-tree clean vs dev a1ec75174 and #7905 e8bd257bb
 next: real-app shots (Linux/Xvfb, v42 at /root/.local/share/otzaria) with /home/user/shots/shots_4394l_test.dart, before=400d1e63a after=cc5a75aab; then BODY/REPLY/VERDICT
+heartbeat 2026-12-21T06:51:46Z
+FINDING (real app, v42, Tur OC line 13, 1000px window): tag DOES open a wrapped line ("כלל [סעיף א]", "הממעיט [סעיף ד]"); static-only fix indented it 8.8px -> restored render-time shrink (tur_seif_gap_fit.dart + _RenderSelectionFillParagraph) -> 835.02/837 like round ו
+wip: wip/fix-4394l-v2 (test 5270a8ffc + fix amended)
+next: suite2 running (test/widgets test/printing test/book_common test/text_book), then shots before/after with /home/user/shots/run.sh, BODY
