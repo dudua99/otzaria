@@ -9,3 +9,4 @@ progress 2026-12-21T11:57:18Z: fix on wip/fix-7927 @ 301bd5d3f (test eb0181e88 f
 next: counts, analyze/format/ui_lint, merge-tree, shots, prbody
 heartbeat 2026-12-21T12:11:32Z: suites still running (branch +2723 -0 so far; base -3 = the new test)
 heartbeat 2026-12-21T12:37:42Z: lists+text_book/view: branch 2872/0, base 2869/-3(new test). rerunning pdf_book+book_common/view (/tmp/br7927b.log, /tmp/base7927b.log)
+done: prbody/7927-fix 2847d05 (READY, branch fix/commentators-panel-empty-message-7927 @ 301bd5d3f)
