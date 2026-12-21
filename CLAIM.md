@@ -13,3 +13,7 @@ update 2026-12-21T23:27:33Z:
 done so far: harness /tmp/w/base/integration_test/shots_7965b_test.dart runs real app 1536x864 with xdotool real clicks; C04 first right-click on selected (find-ref selectLine, idx 52) = full menu 12 entries; links→שבת כא: opened; tab-header click closes Rambam tab (investigating)
 next: finish C04 back x4 + C07, collect CMDBG; push harness to wip/fix-7965b
 heartbeat: 2026-12-21T23:34:56Z (loop)
+
+update 2026-12-21T23:37:34Z:
+done so far: wip: wip/fix-7965b a220bec65. NOT reproduced at 1536x864 with real X11 (xdotool) right-clicks: C04 (find-ref → ד,א selectedIndex=52 → rc → קישורים → שבת כא: → back via tab click → rc x4 + synthetic) and C07 (search → real double-click רש"י → rc x3 + synthetic): menu visible each time, 11-13 entries, panel on-screen
+next: run r8 with semantics enabled (accessibility tree check), then write prbody/7965b-fix NOT READY
