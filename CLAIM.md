@@ -17,3 +17,4 @@ wip: wip/fix-7973 46c1439ce (test 13080ee92 fails on dev, fix 46c1439ce)
 - ROOT CAUSE d: _acronymSectionTokens (f2e34a53e) treats alias tail 'בק' of 'תוספות בק' (book 'תוספות על בבא קמא') as a section; TOC query [בק,עד,ב], 'בק' reversed (hebrewTokenAlternatives) = daf קב. Fix: tail that is the initials of the rest of the title (after 'על') is not a section.
 - running: real-app fr5 on fix, suites test/find_ref + importers (paths /tmp/w/paths73.txt) branch vs dev
 next: table + prbody/7973-fix (Refs #7973: b/a/c/f ok on dev, e untested, חזוא אוח = alias data)
+heartbeat: 2026-12-21T23:19:16Z (loop)
