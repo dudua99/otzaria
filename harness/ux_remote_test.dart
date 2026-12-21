@@ -154,14 +154,21 @@ List<_N> _collect() {
 /// never the tooltip.
 List<(Rect, String)> _icons() {
   final out = <(Rect, String)>[];
-  for (final e in find.byType(Icon).hitTestable().evaluate()) {
+  Iterable<Element> els;
+  try {
+    els = find.byType(Icon).hitTestable().evaluate().toList();
+  } catch (_) {
+    els = find.byType(Icon).evaluate().toList();
+    _log('icons: hit test failed, listing all icons');
+  }
+  for (final e in els) {
     final ro = e.renderObject;
     if (ro is! RenderBox || !ro.attached || !ro.hasSize) continue;
     final ic = (e.widget as Icon).icon;
     if (ic == null) continue;
     final hex = ic.codePoint.toRadixString(16).toLowerCase();
     final name = _iconNames['${ic.fontFamily}:$hex'] ??
-        _iconNames[hex] ??
+        ((ic.fontFamily == null || ic.fontFamily == 'MaterialIcons') ? _iconNames[hex] : null) ??
         'U+$hex/${ic.fontFamily ?? '?'}';
     out.add((ro.localToGlobal(Offset.zero) & ro.size, name));
   }
@@ -260,12 +267,12 @@ String _dump({String mode = 'compact', String? filter, int cap = 140}) {
 
 // ------------------------------------------------------------- texts diff
 
-Set<String> _allTexts() {
+Set<String> _allTexts({int maxLen = 160}) {
   final s = <String>{};
   void visit(RenderObject ro) {
     if (ro is RenderParagraph) {
       final t = ro.text.toPlainText().trim();
-      if (t.isNotEmpty && t.length <= 160) s.add(t);
+      if (t.isNotEmpty && t.length <= maxLen) s.add(t);
     }
     ro.visitChildren(visit);
   }
@@ -274,6 +281,26 @@ Set<String> _allTexts() {
     visit(v);
   }
   return s;
+}
+
+List<(String, Rect)> _paragraphs() {
+  final out = <(String, Rect)>[];
+  final screen = Offset.zero & _screen;
+  void visit(RenderObject ro) {
+    if (ro is RenderParagraph && ro.attached && ro.hasSize) {
+      final t = ro.text.toPlainText().trim();
+      if (t.isNotEmpty) {
+        final r = ro.localToGlobal(Offset.zero) & ro.size;
+        if (r.overlaps(screen) && r.width > 1 && r.height > 1) out.add((t, r));
+      }
+    }
+    ro.visitChildren(visit);
+  }
+
+  for (final v in RendererBinding.instance.renderViews) {
+    visit(v);
+  }
+  return out;
 }
 
 String _diffTexts() {
@@ -310,10 +337,22 @@ Future<void> _moveTo(Offset p) async {
   _mousePos = p;
 }
 
+Future<void> _freshMouse(Offset p) async {
+  // A real mouse gets a new pointer id on every press; reusing one id breaks double-click.
+  if (_left != null) {
+    await _left!.removePointer(timeStamp: _now);
+    _left = null;
+  }
+  final g = await _t.createGesture(kind: PointerDeviceKind.mouse);
+  await g.addPointer(location: p, timeStamp: _now);
+  _left = g;
+}
+
 Future<void> _click(Offset p, {int count = 1}) async {
   await _moveTo(p);
-  final g = await _mouse();
   for (var i = 0; i < count; i++) {
+    await _freshMouse(p);
+    final g = _left!;
     await g.down(p, timeStamp: _now);
     await _t.pump(const Duration(milliseconds: 40));
     await g.up(timeStamp: _now);
@@ -323,6 +362,10 @@ Future<void> _click(Offset p, {int count = 1}) async {
 
 Future<void> _rightClick(Offset p) async {
   await _moveTo(p);
+  if (_left != null) {
+    await _left!.removePointer(timeStamp: _now);
+    _left = null;
+  }
   final g = await _t.createGesture(
     kind: PointerDeviceKind.mouse,
     buttons: kSecondaryMouseButton,
@@ -332,6 +375,7 @@ Future<void> _rightClick(Offset p) async {
   await _t.pump(const Duration(milliseconds: 40));
   await g.up(timeStamp: _now);
   await g.removePointer(timeStamp: _now);
+  await _freshMouse(p);
 }
 
 Future<void> _drag(Offset a, Offset b) async {
@@ -352,7 +396,7 @@ Future<void> _wheel(Offset p, double dy) async {
   await _moveTo(p);
   var wp = _wheelPointer;
   if (wp == null) {
-    wp = TestPointer(77, PointerDeviceKind.mouse);
+    wp = TestPointer(77, PointerDeviceKind.mouse, 77);
     await _t.sendEventToBinding(wp.addPointer(location: p, timeStamp: _now));
     _wheelPointer = wp;
   }
@@ -510,8 +554,8 @@ Future<String> _type(String text, {bool clear = false}) async {
     return (p, 'point (${p.dx.round()},${p.dy.round()})');
   }
   final nodes = _collect();
-  if (c['id'] != null) {
-    final id = (c['id'] as num).toInt();
+  if (c['node'] != null) {
+    final id = (c['node'] as num).toInt();
     _N? n;
     for (final x in nodes) {
       if (x.id == id) {
@@ -543,6 +587,14 @@ Future<String> _type(String text, {bool clear = false}) async {
         n.rect.center,
         '#${n.id} "${_short(n.label.isEmpty ? n.tooltip : n.label, 40)}" [$how; ${list.length} match(es)]',
       );
+    }
+  }
+  final paras = _paragraphs().where((e) => e.$1 == text).toList();
+  final parasC = _paragraphs().where((e) => e.$1.contains(text)).toList();
+  for (final (list, how) in [(paras, 'paragraph text (exact, not a semantics node)'), (parasC, 'paragraph text (contains, not a semantics node)')]) {
+    if (list.length >= nth) {
+      final e = list[nth - 1];
+      return (e.$2.center, '"${_short(e.$1, 40)}" [$how; ${list.length} match(es)]');
     }
   }
   return (null, 'NOT FOUND on screen: "$text"');
@@ -625,6 +677,25 @@ Future<String> _exec(Map<String, dynamic> c) async {
         ((c['h'] ?? _winH) as num).toDouble(),
       ));
       head = 'resized';
+    case 'texts':
+      final f = (c['filter'] ?? '') as String;
+      final all = _paragraphs().where((e) => f.isEmpty || e.$1.contains(f)).toList();
+      return 'TEXTS (${all.length}):\n${all.map((e) => '  ${_short(e.$1.replaceAll('\n', ' ⏎ '), 200)} @${e.$2.left.round()},${e.$2.top.round()} ${e.$2.width.round()}x${e.$2.height.round()}').join('\n')}';
+    case 'followers':
+      final b = StringBuffer();
+      void v(RenderObject ro) {
+        if (ro is RenderFollowerLayer) {
+          final t = ro.getCurrentTransform();
+          final bad = t.storage.any((x) => x.isNaN);
+          b.writeln('${bad ? 'NaN ' : ''}${ro.debugCreator.toString().split('\n').first.substring(0, 0)}'
+              '${(ro.debugCreator is DebugCreator) ? (ro.debugCreator as DebugCreator).element.debugGetCreatorChain(12) : ro.runtimeType}');
+        }
+        ro.visitChildren(v);
+      }
+      for (final rv in RendererBinding.instance.renderViews) {
+        v(rv);
+      }
+      return 'FOLLOWERS:\n$b';
     case 'errors':
       return 'app errors: $_errors\n${_errorFirstLines.join('\n')}';
     case 'quit':
@@ -700,7 +771,7 @@ void main() {
         _log('BAD CMD $raw');
         continue;
       }
-      final id = '${cmd['cmd_id'] ?? DateTime.now().microsecondsSinceEpoch}';
+      final id = '${cmd['id'] ?? DateTime.now().microsecondsSinceEpoch}';
       String out;
       try {
         out = await _exec(cmd);

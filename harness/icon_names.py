@@ -18,7 +18,7 @@ for pat in ('hosted/*/fluentui_system_icons-*/lib/**/*.dart',
 # icon packages vendored inside the repo (path dependencies)
 roots += glob.glob('packages/**/lib/**/*icons*.dart', recursive=True)
 
-decl = re.compile(r'(?:static\s+const\s+(?:IconData\s+)?)?(\w+)\s*=\s*(?:const\s+)?(\w*IconData)\(\s*(0x[0-9a-fA-F]+|\d+)([^)]*)\)')
+decl = re.compile(r'(?:static\s+const\s+(?:IconData\s+)?)?(\w+)\s*=\s*(?:const\s+)?(\w*IconData)\(\s*0x([0-9a-fA-F]+)([^)]*)\)')
 fam_re = re.compile(r"fontFamily:\s*['\"]([^'\"]+)['\"]")
 names = {}
 for f in roots:
@@ -35,10 +35,17 @@ for f in roots:
         fam = fm.group(1) if fm else (default_fam or ('MaterialIcons' if 'material' in f else ''))
         short = re.sub(r'_(\d+)_(regular|filled|light|outlined|rounded|sharp)$', '', name)
         short = re.sub(r'_(outlined|rounded|sharp|filled|regular)$', '', short)
-        hx = format(int(hx, 0), 'x')
-        key = f'{fam}:{hx}'
+        key = f'{fam}:{hx.lower()}'
         names.setdefault(key, short)
-        if fam in ('MaterialIcons', ''):
-            names.setdefault(hx, short)
+        names.setdefault(hx.lower(), short)
+dec = re.compile(r"(\w+)\s*=\s*IconData\(\s*(\d+)\s*,\s*fontFamily:\s*'([^']+)'")
+for f in roots:
+    try:
+        src = open(f, encoding='utf-8', errors='ignore').read()
+    except OSError:
+        continue
+    for name, num, fam in dec.findall(src):
+        short = re.sub(r'_(\d+)_(regular|filled|light|outlined|rounded|sharp)$', '', name)
+        names.setdefault(f'{fam}:{int(num):x}', short)
 json.dump(names, open(out, 'w', encoding='utf-8'), ensure_ascii=False)
 print(f'{len(names)} icon names from {len(roots)} files -> {out}')
