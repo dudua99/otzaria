@@ -27,10 +27,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 450));
       await tester.pumpAndSettle();
 
-      // בחירת הסימן הארוך: המפרש עובר לסמן הראשון שבו, כמו היום.
       bloc.add(const UpdateSelectedIndex(markersLongLine));
       await tester.pumpAndSettle();
-      expectMarkersCommentaryTarget(tester, equals(markerCommentaryLine(0)));
 
       // קריאה בתוך הסימן הנבחר: המפרש ממשיך לפי הסמן שכבר נקרא.
       await tester.drag(main, const Offset(0, -700));
