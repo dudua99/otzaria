@@ -4,3 +4,7 @@ worker: 99-U8
 task: independent QA per QA.md of prbody/7686a-fix
 instructions: QA.md + notes/7686.md + prbody/7686a-fix
 next: read VERDICT/BODY, fetch branch fix/in-book-fuzzy-mode-7686
+wip: none (QA, no fix commits yet)
+done so far:
+- base a1ec75174: 4 new #7686 tests fail
+next: related suites (test files using SearchDialog) branch vs base -j 1
