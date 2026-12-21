@@ -13,3 +13,9 @@ done so far:
 - wip 3d83563d9: gap span (U+00A0, text size, transparent) after hidden סעיף; _RenderSelectionFillParagraph refits (lib/widgets/smart_text/tur_seif_gap_fit.dart) shrinking gaps whose letter starts a line
 - finding: Skia justify gives all breakable spaces equal width; letterSpacing/en-space useless; static extra always lands on a margin
 next: update tur_seif tests + add line-start layout test, full related suites
+heartbeat 2026-12-21T06:20:24Z
+wip: wip/fix-4394l cc5a75aab (NOTE: I pushed wip with -f once by mistake, wip only)
+done so far:
+- test 5a4cf9aa4 (fails before: 5 + compile), fix cc5a75aab; static approach: gap span only when visible text before the tag in the line
+- finding: Skia never breaks between the word before the tag and tiny "[סעיף" -> tag never opens a wrapped line (scan 300-700px both paths)
+next: related suites (test/widgets/smart_text test/printing test/book_common test/text_book), analyze, merge-tree vs #7905, BODY/REPLY
