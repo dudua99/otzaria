@@ -18,3 +18,5 @@ progress 2026-12-21T16:32:27Z: run2 on dev a1ec75174 (real Linux app, v41, real 
 next: if bar painted -> NOT-REPRODUCED prbody + REPLY.md
 heartbeat: 2026-12-21T16:36:26Z (loop, probe build/run)
 heartbeat: 2026-12-21T16:51:29Z (loop, probe build/run)
+progress 2026-12-21T16:53:52Z: REPRODUCED a real defect in the real app (below view): after Alt+Down the landed short line is dropped from visibleLines on the next re-measure (commentary expands under it) -> next Alt+Down skips a segment / Alt+Up stuck; same path clears selection in side view on any re-measure. Root: landed correction in LineScrollController._measure only at landing (3ca4b15f97) + measured-line remnant filter (8a314373f3). wip/fix-7261r: test 1de4c240b7 (fails on dev: visibleLines [33..42]) + fix (sticky _landed).
+next: related suites branch vs base, analyze/ui_lint, real-app probe AFTER, merge-tree, prbody
