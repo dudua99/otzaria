@@ -7,3 +7,4 @@ progress 2026-12-21T18:43:12Z: diff reviewed; running 5 changed test files on ba
 next: broader suites (importers of context_menu_region / simple_text_viewer / app_selection_area), analyze/format/ui_lint, merge-tree
 progress 2026-12-21T18:49:04Z: fail-on-base OK (base 108/9 fail, branch 117/0 on the 5 changed files); analyze/format clean, ui_lint 0 new; merge-tree clean vs dev + 52 open PRs. Reviewed hosts (commentary list/links list/PDF commentary): clear is sync via onSelectionChanged. Running suites test/text_book test/widgets test/pdf_book + packages/otzaria_context_menu on branch (/tmp/sh/s_br.log) and base (/tmp/sh/s_base.log). next: counts → prbody/7928b-qa
 heartbeat 2026-12-21T19:02:13Z: suites at ~2050 tests each side
+heartbeat 2026-12-21T19:19:59Z: suites at ~5900 each side (branch 0 fail; base 9 fail = the new/changed tests)
