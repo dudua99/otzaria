@@ -528,11 +528,6 @@ class LineScrollController {
   ReadingAnchor? captureAnchor() {
     final target = _pending ?? _activeTarget ?? _awaitingLoad;
     if (target != null) return target.anchor;
-    // היעד שנחת הוא עדיין המיקום: העוגן שלו, ולא השורה שעל קו 5% (#7961).
-    final landed = _landed;
-    if (landed != null && _position.value?.topLine == landed.line) {
-      return landed.anchor;
-    }
     final segments = _segments;
     if (segments == null || _external != null) {
       if (_external == null && _measuredAnchor != null) return _measuredAnchor;
@@ -544,6 +539,13 @@ class LineScrollController {
               intraLineFraction: current.intraLineFraction,
               viewHint: current.viewHint,
             );
+    }
+    // היעד שנחת עדיין במקומו: העוגן שלו, ולא השורה שעל קו 5% (#7961).
+    final landed = _landed;
+    if (landed != null &&
+        _position.value?.topLine == landed.line &&
+        _holds(segments, landed)) {
+      return landed.anchor;
     }
     final measuredSegments = _measuredSegments;
     if (_measuredAnchor != null &&
@@ -800,9 +802,7 @@ class LineScrollController {
     if (landed != null &&
         position.topLine != landed.line &&
         (_restsAt(segments, landed) ||
-            position.topLine < landed.line &&
-                (_restsAtOrAbove(segments, landed) ||
-                    _clampedAtBookEnd(segments, landed)))) {
+            position.topLine < landed.line && _holds(segments, landed))) {
       position = ReadingPosition(
         topLine: landed.line,
         intraLineFraction: landed.intraLineFraction,
@@ -838,6 +838,12 @@ class LineScrollController {
     return edges.leading >= 0 &&
         edges.leading <= target.alignment + kAnchorLandingEpsilon;
   }
+
+  /// היעד במקום שבו נחת: על קו היישור, מעליו בראש הספר או מתחתיו בסופו.
+  bool _holds(ReadingSegments segments, _Target target) =>
+      _restsAt(segments, target) ||
+      _restsAtOrAbove(segments, target) ||
+      _clampedAtBookEnd(segments, target);
 
   /// נקודת היעד (השורה וחלקה, למשל מילה מתוצאת חיפוש) יושבת על קו היישור.
   bool _restsAt(ReadingSegments segments, _Target target) {
