@@ -1,0 +1,15 @@
+{"step":"F01","tool":"חיפוש בספרייה","query":"שולחן ערוך אורח חיים","scope":"library","n_results":"38 by name","target_rank":1,"clicks_to_open":null,"found":true,"note":"first card"}
+{"step":"F01","tool":"איתור כותרת","query":"בורר","scope":"ניווט tab of שו\"ע או\"ח","n_results":0,"target_rank":null,"clicks_to_open":null,"found":false,"note":"nav titles are only סימן numbers"}
+{"step":"F01","tool":"איתור כותרת","query":"בורר","scope":"כותרות tab","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":"סימן שיט heading"}
+{"step":"F02","tool":"other","query":"(קישורים tab on שיט,א)","scope":"links of se'if","n_results":7,"target_rank":1,"clicks_to_open":2,"found":true,"note":"שבת עד. — expand then click preview -> new tab"}
+{"step":"F03","tool":"חיפוש ברשימת המפרשים","query":"רי\"ף","scope":"בחירת מפרשים על שבת","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":"filter icon only, no label"}
+{"step": "F03", "tool": "חיפוש ברשימת המפרשים", "query": "רא\"ש", "scope": "בחירת מפרשים על שבת", "n_results": 1, "target_rank": 1, "clicks_to_open": 1, "found": true, "note": "פסקי הרא\"ש"}
+{"step": "F03", "tool": "חיפוש ברשימת המפרשים", "query": "ר\"ן", "scope": "בחירת מפרשים על שבת", "n_results": 2, "target_rank": 1, "clicks_to_open": 1, "found": true, "note": "ASCII quote matched ״; two books + 1 acharon"}
+{"step": "F03", "tool": "חיפוש ברשימת המפרשים", "query": "רשב\"א", "scope": "בחירת מפרשים על שבת", "n_results": 1, "target_rank": 1, "clicks_to_open": 1, "found": true, "note": ""}
+{"step": "F03", "tool": "חיפוש ברשימת המפרשים", "query": "ריטב\"א", "scope": "בחירת מפרשים על שבת", "n_results": 1, "target_rank": 1, "clicks_to_open": 1, "found": true, "note": "only \"חידושי הר״ן [מיוחס להריטב״א]\""}
+{"step": "F03", "tool": "חיפוש ברשימת המפרשים", "query": "מאירי", "scope": "בחירת מפרשים על שבת", "n_results": 2, "target_rank": 1, "clicks_to_open": 1, "found": true, "note": "+בית מאיר (אחרונים)"}
+{"step":"F04","tool":"other","query":"מסנן תורה שבכתב בקישורים","scope":"קישורים של שבת עד. פסקה","n_results":0,"target_rank":null,"clicks_to_open":null,"found":false,"note":"לא נמצאו קישורים מהסוגים שנבחרו"}
+{"step":"F04","tool":"חיפוש כללי","query":"מלאכת המשכן","scope":"כל הספרייה, מדויק","n_results":1555,"target_rank":null,"clicks_to_open":null,"found":false,"note":"too many; תנ\"ך 422, בבלי 169"}
+{"step":"F04","tool":"חיפוש כללי","query":"מלאכת המשכן → סינון תלמוד בבלי","scope":"תלמוד בבלי","n_results":169,"target_rank":1,"clicks_to_open":3,"found":true,"note":"רש\"י שבת מט: ראשון; קליק יחיד לא פתח, דאבל-קליק פתח"}
+{"step":"F04","tool":"other","query":"קישורים > תורה שבכתב על פסקאות שבת מט:","scope":"links","n_results":2,"target_rank":null,"clicks_to_open":null,"found":false,"note":"רק פסוקים שמצוטטים בגמרא (בראשית לט, שמות לו) — לא הפסוק של סמיכות שבת למשכן"}
+{"step":"F04","tool":"חיפוש כללי","query":"שבת למלאכת המשכן","scope":"כל הספרייה, מדויק (הסינון לבבלי התאפס)","n_results":163,"target_rank":1,"clicks_to_open":2,"found":true,"note":"תוצאה 1: קיצור בעל הטורים על שמות לא,יג; משם right-click > מעבר למקור > שמות לא"}
