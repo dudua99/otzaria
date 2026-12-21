@@ -1,0 +1,152 @@
+From a3b3e166fac6c935de84a934d35db68783dd4197 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Mon, 21 Dec 2026 23:34:37 +0000
+Subject: [PATCH] =?UTF-8?q?fix(tiferet-yisrael):=20Yachin=20letters=20?=
+ =?UTF-8?q?=E2=80=94=20truncated=20full-spelling=20words,=20short=20varian?=
+ =?UTF-8?q?ts=20that=20jump=20the=20next=20comments=20(Otzaria/otzaria#798?=
+ =?UTF-8?q?9)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../common/anchors/DibburMatcher.kt           | 46 ++++++++++++++++--
+ .../common/anchors/DibburMatcherOrderTest.kt  | 48 +++++++++++++++++++
+ 2 files changed, 90 insertions(+), 4 deletions(-)
+ create mode 100644 generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatcherOrderTest.kt
+
+diff --git a/generator/common/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatcher.kt b/generator/common/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatcher.kt
+index c1e10c45..2f2907b1 100644
+--- a/generator/common/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatcher.kt
++++ b/generator/common/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatcher.kt
+@@ -226,13 +226,25 @@ internal object DibburMatcher {
+                 val plural = expandPlural && words[from].abbreviatedPlural && token.letters == word + "ת"
+                 if (plural || plainMatches(token.letters, word, near)) listOf(from + 1) else emptyList()
+             }
+-            is Token.Truncated -> if (word.startsWith(token.letters)) listOf(from + 1) else emptyList()
++            is Token.Truncated -> if (truncatedMatches(token.letters, word)) listOf(from + 1) else emptyList()
+             // The base may print the same abbreviation (`אלפ"א`) as one word.
+             is Token.Abbreviation ->
+                 if (word == token.head + token.tail) listOf(from + 1) else abbreviationEnds(token, words, from)
+         }
+     }
+ 
++    /**
++     * A truncated word is a prefix of the base word, also when it ends in a full-spelling ו/י that
++     * the base spells defectively: `אפי'` is `אפלו` (Otzaria/otzaria#7989). Three letters or more,
++     * so `ר'`/`רי'` keep their plain prefix rule.
++     */
++    private fun truncatedMatches(letters: String, word: String): Boolean {
++        if (word.startsWith(letters)) return true
++        if (letters.length < 3 || (letters.last() != 'ו' && letters.last() != 'י')) return false
++        val stem = letters.dropLast(1)
++        return word.length > stem.length && word.startsWith(stem) && word[stem.length] != letters.last()
++    }
++
+     private fun abbreviationEnds(token: Token.Abbreviation, words: List<Word>, from: Int): List<Int> {
+         val ends = ArrayList<Int>()
+         fun head(pos: Int, wordIndex: Int) {
+@@ -306,17 +318,43 @@ internal object DibburMatcher {
+         var fromWord = 0
+         var minEnd = 0
+         var requireUnique = false
+-        return dibburim.map { tokens ->
+-            val match = findCandidate(tokens, words, fromWord, minEnd, requireUnique)
++        return dibburim.mapIndexed { i, tokens ->
++            val found = findCandidate(tokens, words, fromWord, minEnd, requireUnique)
++            // A spelling variant that jumps over the next two comments, both quoted exactly and
++            // uniquely before it, is not this comment's place (#7989: `באהלין` for the base's
++            // `כאהלין` took the later `באהל`). It is dropped, not guessed, and the next comments
++            // are searched as before it.
++            val jumped = found != null && jumpsOverNext(found, tokens, dibburim, i, words, fromWord, minEnd)
++            val match = if (jumped) null else found
+             if (match != null) {
+                 fromWord = match.firstWord
+                 minEnd = match.lastWord + 2
+             }
+-            requireUnique = match == null
++            requireUnique = match == null && !jumped
+             match
+         }
+     }
+ 
++    private fun jumpsOverNext(
++        match: Match, tokens: List<Token>, dibburim: List<List<Token>>, i: Int,
++        words: List<Word>, fromWord: Int, minEnd: Int,
++    ): Boolean {
++        // Only a short quotation (one or two words) is weak enough to give way.
++        if (i + 2 >= dibburim.size || tokens.size > 2 || isLiteral(tokens, words, match.firstWord)) return false
++        // Up to its last word: the next comment may quote the very word the variant took.
++        val before = words.subList(0, match.lastWord + 1)
++        var from = fromWord
++        var end = minEnd
++        for (next in dibburim.subList(i + 1, i + 3)) {
++            if (next.isEmpty()) return false
++            val m = findCandidate(next, before, from, end, requireUnique = true) ?: return false
++            if (m.quality != Quality.EXACT) return false
++            from = m.firstWord
++            end = m.lastWord + 2
++        }
++        return true
++    }
++
+     /**
+      * Positions at which a printed sign can precede the quotation. All spelling-equivalent
+      * occurrences remain candidates. Use a fuzzy match only when it is unique in the line.
+diff --git a/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatcherOrderTest.kt b/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatcherOrderTest.kt
+new file mode 100644
+index 00000000..86d47ad2
+--- /dev/null
++++ b/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatcherOrderTest.kt
+@@ -0,0 +1,48 @@
++package io.github.kdroidfilter.seforimlibrary.common.anchors
++
++import org.junit.Test
++import kotlin.test.assertEquals
++
++/** Tiferet Yisrael's letters in Mishnah Ohalot 7:1–2 (Otzaria/otzaria#7989). */
++class DibburMatcherOrderTest {
++    private fun ends(line: String, vararg dibburim: String): List<String?> {
++        val matches = DibburMatcher.matchInOrder(DibburMatcher.words(line), dibburim.map { DibburMatcher.tokens(it) })
++        // The base text up to each anchor's point: where the printed letter stands.
++        return matches.map { m -> m?.let { line.substring(0, it.visEnd).substringAfterLast(", ").substringAfterLast(". ") } }
++    }
++
++    @Test
++    fun `a truncated word in full spelling matches the base's defective spelling`() {
++        val line = "כל העליות שעל גבה, אפלו הן עשר, טמאות. היתה עליה אחת. סמך לה סכות, טמאות."
++        assertEquals(
++            listOf("כל העליות שעל גבה", "אפלו הן עשר", "טמאות", "היתה עליה אחת"),
++            ends(line, "כל העליות שעל גבה", "אפי' הן עשר", "טמאות", "היתה עלייה אחת"),
++        )
++    }
++
++    @Test
++    fun `a short spelling variant does not jump over the next comments quoted before it`() {
++        val line = "כל שפועי אהלין, כאהלין. אהל שהוא שופע ויורד, וכלה עד כאצבע, טמאה באהל, כלים שתחת השפוע, טמאים."
++        assertEquals(
++            // באהלין (the base's כאהלין) must not take באהל: the next comments quote it and the words before it.
++            listOf(null, "וכלה עד כאצבע", "טמאה באהל", "כלים שתחת השפוע"),
++            ends(line, "באהלין", "וכלה עד כאצבע", "טומאה באהל", "כלים שתחת השיפוע"),
++        )
++    }
++
++    @Test
++    fun `a longer spelling variant keeps its place after earlier repetitions of the next comments`() {
++        val line = "מקצת טמאה בבית ומקצתה כנגד ארבה, הבית טמא, וכנגד הטמאה טמא, דברי רבי מאיר. " +
++            "רבי יהודה אומר, הבית טמא, כנגד הטמאה טהור. רבי יוסי אומר, אם יש בטמאה כדי שתחלק " +
++            "ותטמא את הבית ותטמא כנגד הטמאה, טמא. ואם לאו, הבית טמא, כנגד הטמאה טהור:"
++        val m = DibburMatcher.matchInOrder(
++            DibburMatcher.words(line),
++            listOf("מקצת טומאה בבית ומקצתה כנגד ארובה", "וכנגד הטומאה טמא", "ותטמא כנגד הטומאה", "טמא", "כנגד הטומאה טהור")
++                .map { DibburMatcher.tokens(it) },
++        )
++        val yosi = line.indexOf("רבי יוסי")
++        assertEquals(listOf(true, true, true, true, true), m.map { it != null })
++        // R. Yossi's clause, not R. Yehuda's identical words before it.
++        assertEquals(true, m.drop(2).all { it!!.visEnd > yosi })
++    }
++}
+-- 
+2.43.0
+
