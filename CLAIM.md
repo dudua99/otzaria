@@ -8,3 +8,4 @@ done so far:
 next: tests for findings 1,2,4 + release list; engine investigation for per-facet first offset
 2026-12-21T06:18:27Z progress: wip 542f36e34 — findings 1,2,4 + list release done; 4 new tests fail on old code (with getter shim), 7/7+1 pass
 next: finding 3 engine investigation (per-facet first offset) in /tmp clone of otzaria_search_engine v7.6.2
+2026-12-21T06:18:28Z progress: wip/fix-7625r 542f36e34 — findings 1,2,4 + list release done (tests: 4 new fail on old code with getter shim, pass after). next: finding 3 engine investigation (per-facet first offset), otzaria_search_engine v7.6.2
