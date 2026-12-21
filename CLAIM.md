@@ -12,3 +12,8 @@ next: find tail computation (find_ref_repository remainingTokens), decide fix vs
 heartbeat: 2026-12-21T23:08:41Z
 - debug (local print in _multiWordResults): correct hit 'תוספות על בבא קמא' rank=3 tail=[עד,ב]; competing hits via 'תוספות'/'רשבא' rank=1 tail=[בק,עד,ב] -> בק reversed (hebrewTokenAlternatives 2-letter swap) = daf קב. Checking full refs list (bloc state) whether correct result exists below.
 next: write prbody/7973-fix research verdict (table)
+heartbeat: 2026-12-21T23:14:41Z
+wip: wip/fix-7973 46c1439ce (test 13080ee92 fails on dev, fix 46c1439ce)
+- ROOT CAUSE d: _acronymSectionTokens (f2e34a53e) treats alias tail 'בק' of 'תוספות בק' (book 'תוספות על בבא קמא') as a section; TOC query [בק,עד,ב], 'בק' reversed (hebrewTokenAlternatives) = daf קב. Fix: tail that is the initials of the rest of the title (after 'על') is not a section.
+- running: real-app fr5 on fix, suites test/find_ref + importers (paths /tmp/w/paths73.txt) branch vs dev
+next: table + prbody/7973-fix (Refs #7973: b/a/c/f ok on dev, e untested, חזוא אוח = alias data)
