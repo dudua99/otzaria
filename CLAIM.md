@@ -8,3 +8,4 @@ running: /tmp/cl/suite25.sh fob + 80 related files branch then base
 next: merge-tree, analyze/format/ui_lint, shots report check, BODY/VERDICT/REPLY
 heartbeat: 2026-12-21T17:07:38Z branch suite running
 heartbeat: 2026-12-21T17:14:41Z branch suite running (pdf tests slow)
+heartbeat: 2026-12-21T17:22:44Z
