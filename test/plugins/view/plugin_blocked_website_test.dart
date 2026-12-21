@@ -91,7 +91,8 @@ NavigationAction _navigation(WebUri url, {required bool mainFrame}) =>
 /// כך מגיעה בקשה מה-fork של Windows אחרי 6965h: `isForMainFrame: true` רק לבקשת
 /// המסמך העליון של ניווט המסגרת הראשית (NavigationStarting), ו-false ל-iframe,
 /// ל-fetch/XHR ולמשאבי משנה — גם כשהם מבקשים HTML.
-const _htmlAccept = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
+const _htmlAccept =
+    'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
 
 WebResourceRequest _request(WebUri url, {required bool? mainFrame}) =>
     WebResourceRequest(
