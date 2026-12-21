@@ -7,3 +7,4 @@ heartbeat 2026-12-21T17:45:01Z: fail-on-base OK (base +16 -1, branch +17); suite
 next: real-app open-time 3 runs each
 heartbeat 2026-12-21T18:01:47Z: suites done test/tools+responsive branch 2374/0/~19 base 2373/0/~19; timing round1 (with suite load) done; round2 (no load, base4/5 branch4/5) running -> /tmp/cl/time/out.txt; merge-tree clean dev + open PRs; analyze/format/ui_lint clean
 next: BODY/VERDICT/REPLY
+done: prbody/7872-qa 794b0041dc29554baac80214859669029393fc39 (READY, no QA commits, branch @ c155f0f572)
