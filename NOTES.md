@@ -1,3 +1,3 @@
-- ux_remote_test.dart, ux.sh, shot_watch.sh: unchanged — compiled and ran as-is on Flutter 3.50.1 / dev a1ec751.
-- icon_names.py: Fluent icons declare codepoints in DECIMAL (IconData(57344, fontFamily: 'FluentSystemIcons-Regular')), so the 0x-only regex missed all of them and every Fluent icon was named after an unrelated Material icon with the same hex. Now parses decimal too, normalises to hex.
-- icon_names.py: bare-hex fallback keys only for MaterialIcons/'' (so a Fluent icon is never named by a Material glyph).
+1. Based on ux/harness-D.
+2. New op `icons [filter]` (ux.sh + ux_remote_test.dart): lists visible icons by shape with their rects (needed to find the 18px "הצג מפרשים" chevron whose semantics node covers the whole text area).
+3. Note: shot_watch.sh exits after `ux quit` (finished.txt) — restart it after every app restart.

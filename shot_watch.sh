@@ -15,12 +15,12 @@ while [ ! -f "$D/finished.txt" ]; do
     [ -f "$D/done_$n.txt" ] && continue
     f="$O/${P}_$n.png"
     # The app's top-level window; fall back to the whole screen.
-    wid=$(xdotool search --onlyvisible --classname otzaria 2>/dev/null | tail -1)
-    [ -n "$wid" ] || wid=$(xdotool search --onlyvisible --class otzaria 2>/dev/null | tail -1)
+    wid=$(timeout 5 xdotool search --onlyvisible --classname otzaria 2>/dev/null | tail -1)
+    [ -n "$wid" ] || wid=$(timeout 5 xdotool search --onlyvisible --class otzaria 2>/dev/null | tail -1)
     if [ -n "$wid" ]; then
-      import -window "$wid" "$f" 2>>"$D/watch.log"
+      timeout 15 import -window "$wid" "$f" 2>>"$D/watch.log"
     else
-      import -window root "$f" 2>>"$D/watch.log"
+      timeout 15 import -window root "$f" 2>>"$D/watch.log"
     fi
     log "captured $n wid=${wid:-root} size=$(identify -format '%wx%h' "$f" 2>/dev/null)"
     : > "$D/done_$n.txt"

@@ -26,7 +26,7 @@ python3 - "$id" "$@" > "$D/cmd.tmp" <<'EOF'
 import json, re, sys
 id, op, args = sys.argv[1], sys.argv[2], sys.argv[3:]
 def target(s):
-    if re.fullmatch(r'#\d+', s): return {'id': int(s[1:])}
+    if re.fullmatch(r'#\d+', s): return {'node': int(s[1:])}
     m = re.fullmatch(r'(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)', s)
     if m: return {'x': float(m.group(1)), 'y': float(m.group(2))}
     if s == 'center': return {}
@@ -57,6 +57,10 @@ elif op == 'drag':
     c = {'op': 'drag', 'x1': float(x1), 'y1': float(y1), 'x2': float(x2), 'y2': float(y2)}
 elif op == 'shot':
     c = {'op': 'shot', 'name': args[0]}
+elif op == 'icons':
+    c = {'op': 'icons', 'filter': args[0] if args else ''}
+elif op == 'texts':
+    c = {'op': 'texts', 'filter': args[0] if args else ''}
 elif op == 'wait':
     c = {'op': 'wait', 'ms': int(args[0]) if args else 1000}
 elif op == 'resize':
