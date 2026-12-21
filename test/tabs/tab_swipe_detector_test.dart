@@ -773,6 +773,73 @@ void main() {
     expect(bloc.state.currentTabIndex, 1);
     expect(TabSwipeLog.of(bloc), isEmpty);
   });
+
+  // #7385: ב-pageShape כל ההחלקות נגמרו במהירות 0 (פער של >40ms בין העדכון
+  // האחרון לסוף המחווה). מחווה רציפה של ~720px ברוחב 1280 עם פער כזה בסוף.
+  for (final gapMs in [0, 70]) {
+    testWidgets(
+      'החלקת לוח מגע ארוכה עם פער $gapMs ms בסוף מעבירה טאב (#7385)',
+      (
+        tester,
+      ) async {
+        await tester.binding.setSurfaceSize(const Size(1280, 800));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final tabs = [
+          for (var i = 0; i < 2; i++)
+            PdfBookTab(
+              book: PdfBook(title: '$i', path: '/tmp/$i.pdf'),
+              pageNumber: 1,
+            ),
+        ];
+        final bloc = TabsBloc(repository: _FakeTabsRepository());
+        addTearDown(bloc.close);
+        bloc.emit(TabsState(tabs: tabs, currentTabIndex: 0));
+        final controller = PageController();
+        addTearDown(controller.dispose);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: BlocProvider.value(
+              value: bloc,
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: TabSwipeDetector(
+                  controller: controller,
+                  onActiveChanged: (_) {},
+                  child: PageView(
+                    controller: controller,
+                    physics: const NeverScrollableScrollPhysics(),
+                    children: const [SizedBox.expand(), SizedBox.expand()],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        final center = tester.getCenter(find.byType(PageView));
+        final gesture = await tester.createGesture(
+          kind: PointerDeviceKind.trackpad,
+        );
+        await gesture.panZoomStart(center, timeStamp: Duration.zero);
+        const events = 25;
+        for (var i = 1; i <= events; i++) {
+          await gesture.panZoomUpdate(
+            center,
+            pan: Offset(723.0 * i / events, 39.0 * i / events),
+            timeStamp: Duration(milliseconds: i * 15),
+          );
+          await tester.pump(const Duration(milliseconds: 15));
+        }
+        await gesture.panZoomEnd(
+          timeStamp: Duration(milliseconds: events * 15 + gapMs),
+        );
+        await tester.pumpAndSettle();
+        final log = TabSwipeLog.of(bloc).last;
+        // ignore: avoid_print
+        print('gap=$gapMs log=$log');
+        expect(bloc.state.currentTabIndex, 1);
+      },
+    );
+  }
 }
 
 class _FakeTabsRepository implements TabsRepository {
