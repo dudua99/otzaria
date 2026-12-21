@@ -9,3 +9,4 @@ done so far: env ready (Flutter 3.50.1, WPE+lunar libs, v41 DB+index, qa491 mode
 running: BEFORE build+run on upstream/dev a1ec75174 (flutter test -d linux), then AFTER a1903d47a
 next: shots smart_inbook + nosmart_inbook both phases, then qa-shots/7686a-real + prbody/7686a-shots
 heartbeat: 2026-12-21T07:48:33Z (loop)
+heartbeat: 2026-12-21T08:03:35Z (loop)
