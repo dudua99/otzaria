@@ -10,3 +10,4 @@ next: read full log; then BODY/VERDICT
 done: prbody/7877-fix 03e313c55fe8f967cee238aa3bd06f0882be4504 2026-12-21T11:33:39Z (NOT READY — external + NEEDS REPORT; full v44 indexing RSS measurements)
 heartbeat: 2026-12-21T11:35:41Z (loop)
 heartbeat: 2026-12-21T11:50:44Z (loop)
+heartbeat: 2026-12-21T12:05:47Z (loop)
