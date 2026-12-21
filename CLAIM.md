@@ -16,3 +16,5 @@ heartbeat: 2026-12-21T13:32:40Z branch related 2496/19 skip/0 fail; base running
 takeover: 2026-12-21T16:04:28Z from 23aa17f6e8b37472dd9471ab865d631ff6b23914 (worker 99-U1; stale >2h)
 wip: branch feat/tools-group-leave-on-background-tap-7922 @ ec8959ca7 (QA fix commit already pushed)
 next: re-run base related tests, merge-tree, write BODY/VERDICT/REPLY
+heartbeat: 2026-12-21T16:16:59Z — 99-U1: env ready; fail-on-base verified (base a1ec75174: 2 fail [background tap, fling]; 47f194040: 1 fail [fling]; ec8959ca7: 40/40); merge-tree clean vs dev, 41 open PRs: only #6319 touches the file, same 7 conflicts as dev
+next: related suites branch vs base running (test/tools + 5 files), logs /home/user/rel-*.log; then prbody
