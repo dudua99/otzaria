@@ -11,3 +11,4 @@ next: finding 3 engine investigation (per-facet first offset) in /tmp clone of o
 2026-12-21T06:18:28Z progress: wip/fix-7625r 542f36e34 — findings 1,2,4 + list release done (tests: 4 new fail on old code with getter shim, pass after). next: finding 3 engine investigation (per-facet first offset), otzaria_search_engine v7.6.2
 2026-12-21T06:18:56Z running: related suites -j 1 branch then base (/tmp/w/suite.sh; list in CLAIM: test/search test/semantic_search + 6 importers)
 2026-12-21T06:34:06Z heartbeat (loop)
+2026-12-21T06:49:32Z done: prbody/7625r-fix e9801cf4b1 (NOT READY: maintainer decision on finding 3; branch feat/search-nav-scroll-7625r @ 542f36e34)
