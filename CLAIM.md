@@ -10,3 +10,4 @@ done so far:
 - root cause: kept-alive offscreen page gets zero paint transform (RenderSliverMultiBoxAdaptor.applyPaintTransform setZero); SelectionOverlay.showToolbar builder computes -localToGlobal(0)=NaN when rebuilt offscreen (trigger in test: MaterialApp theme rebuild)
 - fix: lib/widgets/selection/offscreen_selection_toolbar.dart guard (ContextMenuController.removeAny when page becomes offscreen) used in main_window excludeOffscreenPagesFromFocus + reading_screen tab pages
 next: suites branch vs base, analyze/format/ui_lint, merge-tree, BODY/VERDICT
+heartbeat: 2026-12-21T20:23:39Z — running suites test/navigation test/tabs test/widgets/selection test/text_book/view/selection -j 1 on branch and base (../base worktree)
