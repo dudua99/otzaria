@@ -9,3 +9,4 @@ progress 2026-12-21T18:49:04Z: fail-on-base OK (base 108/9 fail, branch 117/0 on
 heartbeat 2026-12-21T19:02:13Z: suites at ~2050 tests each side
 heartbeat 2026-12-21T19:19:59Z: suites at ~5900 each side (branch 0 fail; base 9 fail = the new/changed tests)
 heartbeat 2026-12-21T19:32:09Z: suites ~7300 (pdf_book)
+done: prbody/7928b-qa eb2092dea (READY, no new commits, branch head 39ab2d948) 2026-12-21T19:41:47Z
