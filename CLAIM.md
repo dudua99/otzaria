@@ -12,3 +12,8 @@ done so far:
 - test 9df06dc1a fails on 49b44b8a2 (expects panel_right_contract_20 / expand_20), passes after fix
 - fix: custom_title_bar RtlIcon(panel_left_contract/expand_20_regular) + RtlIcon map entries
 next: related tests branch vs base (running), ui_lint, real-app shots per SHOTS.md, prbody
+
+update 2026-12-21T11:18:37Z:
+- related tests: branch 371 pass; base 49b44b8a2 370 pass (same files). ui_lint 0 new. analyze/format clean.
+- building real Linux app for shots (BEFORE=49b44b8a2, AFTER=wip head); harness /tmp-only (copy in prbody report later)
+next: shots after, qa-shots/7074i-real, prbody/7074i-fix (BODY section "## אייקון (21.12)", REPLY.md)
