@@ -6,3 +6,8 @@ wip: none yet
 next: read fix, review diff, run tests
 heartbeat: 2026-12-21T13:05:38Z — flutter env ready (needed apt libgtk-3-dev for super_native_extensions rust build); running plugin_group_launcher_test on branch/base
 next: base fail proof, fling-stop edge case on touch, related tests, analyze/format/merge-tree
+heartbeat: 2026-12-21T13:15:03Z
+done so far:
+- found regression: touch tap that stops a fling leaves folder (verified on 47f194040, not on dev); fixed in ec8959ca7 (+test, fails on 47f194040)
+- analyze/format/ui_lint clean
+next: related tests branch vs base (test/tools + 5 files) running: /tmp/cl/rb.log /tmp/cl/rbase.log; then merge-tree, BODY/VERDICT
