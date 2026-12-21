@@ -680,13 +680,13 @@ class ContextMenuRegionState extends State<ContextMenuRegion> {
             final original = event.original ?? event;
             if (event.buttons == kSecondaryButton &&
                 !identical(original, _menuOpenedForEvent)) {
-              _clearSelectionOutsideClick(event.position);
               widget.onSecondaryTapDown?.call(
                 TapDownDetails(
                   globalPosition: event.position,
                   localPosition: event.localPosition,
                 ),
               );
+              _clearSelectionOutsideClick(event.position);
               _openContextMenu(event.position, trigger: original);
             }
           },
