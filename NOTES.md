@@ -1,0 +1,3 @@
+- ux_remote_test.dart, ux.sh, shot_watch.sh: unchanged — compiled and ran as-is on Flutter 3.50.1 / dev a1ec751.
+- icon_names.py: Fluent icons declare codepoints in DECIMAL (IconData(57344, fontFamily: 'FluentSystemIcons-Regular')), so the 0x-only regex missed all of them and every Fluent icon was named after an unrelated Material icon with the same hex. Now parses decimal too, normalises to hex.
+- icon_names.py: bare-hex fallback keys only for MaterialIcons/'' (so a Fluent icon is never named by a Material glyph).
