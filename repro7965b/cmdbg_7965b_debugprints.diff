@@ -1,0 +1,160 @@
+diff --git a/packages/otzaria_context_menu/lib/src/context_menu_region.dart b/packages/otzaria_context_menu/lib/src/context_menu_region.dart
+index 4b0e4abfb..bf83b3147 100644
+--- a/packages/otzaria_context_menu/lib/src/context_menu_region.dart
++++ b/packages/otzaria_context_menu/lib/src/context_menu_region.dart
+@@ -262,6 +262,7 @@ class ContextMenuRegionState extends State<ContextMenuRegion> {
+   }
+ 
+   void _closeContextMenu() {
++    debugPrint('[CMDBG] close region=${widget.hashCode} open=$_isMenuOpen\n${StackTrace.current.toString().split('\n').skip(1).take(4).join(' | ')}');
+     _cancelPendingMenu();
+     _removeContextMenuOverlay();
+     if (_isMenuOpen && mounted) {
+@@ -446,6 +447,7 @@ class ContextMenuRegionState extends State<ContextMenuRegion> {
+   }) async {
+     _pendingMenu?.region._cancelPendingMenu();
+     final request = ++_openRequest;
++    debugPrint('[CMDBG] _openContextMenu at $globalPosition kind=$kind trigger=${trigger?.runtimeType} region=${widget.hashCode} mounted=$mounted wasOpen=$_isMenuOpen');
+     final prepare = widget.prepareMenu;
+     if (prepare != null) {
+       _menuOpenedForEvent = trigger;
+@@ -467,6 +469,7 @@ class ContextMenuRegionState extends State<ContextMenuRegion> {
+     final entries = _normalizeEntries(
+       widget.menuBuilder(context, globalPosition),
+     );
++    debugPrint('[CMDBG] open entries=${entries.length} labels=${entries.map((e) => e.isDivider ? '-' : (e.deferredEntry != null ? 'deferred' : e.label)).toList()}');
+     if (entries.isEmpty) return;
+     _menuOpenedForEvent = trigger;
+ 
+@@ -477,11 +480,13 @@ class ContextMenuRegionState extends State<ContextMenuRegion> {
+     final overlay = Overlay.of(context, rootOverlay: true);
+     final overlayRenderObject = overlay.context.findRenderObject();
+     if (overlayRenderObject is! RenderBox || !overlayRenderObject.hasSize) {
++      debugPrint('[CMDBG] EARLY-RETURN overlay no size');
+       return;
+     }
+ 
+     final overlayPosition = overlayRenderObject.globalToLocal(globalPosition);
+-    if (!overlayPosition.dx.isFinite || !overlayPosition.dy.isFinite) return;
++    if (!overlayPosition.dx.isFinite || !overlayPosition.dy.isFinite) { debugPrint('[CMDBG] EARLY-RETURN nonfinite $overlayPosition'); return; }
++    debugPrint('[CMDBG] overlayPos=$overlayPosition');
+     _menuAnchorX = overlayPosition.dx;
+     _fingerAnchor = kind == PointerDeviceKind.touch ? overlayPosition : null;
+     final metrics = presentation.metrics;
+@@ -602,8 +607,24 @@ class ContextMenuRegionState extends State<ContextMenuRegion> {
+     overlay.insert(_menuOverlayEntry!);
+     _unregisterEscape = widget.registerEscape(_handleKey);
+     WidgetsBinding.instance.addPostFrameCallback((_) {
++      final ro = _menuPanelKey.currentContext?.findRenderObject();
++      debugPrint('[CMDBG] postframe mounted=$mounted open=$_isMenuOpen entry=${_menuOverlayEntry != null} ctx=${_menuPanelKey.currentContext != null} ro=${ro.runtimeType} hasSize=${ro is RenderBox ? ro.hasSize : null} size=${ro is RenderBox && ro.hasSize ? ro.size : null} offset=$_currentMenuOffset');
+       if (!mounted || !_isMenuOpen) return;
+       _repositionContextMenuWithinOverlay(overlayRenderObject.size);
++      final ro2 = _menuPanelKey.currentContext?.findRenderObject();
++      Rect? gr;
++      if (ro2 is RenderBox && ro2.hasSize && ro2.attached) {
++        try { gr = MatrixUtils.transformRect(ro2.getTransformTo(null), Offset.zero & ro2.size); } catch (e) { debugPrint('[CMDBG] rect err $e'); }
++      }
++      debugPrint('[CMDBG] after-reposition visible=$_isMenuVisible offset=$_currentMenuOffset anchorX=$_menuAnchorX overlay=${overlayRenderObject.size} panelGlobal=$gr');
++      WidgetsBinding.instance.addPostFrameCallback((_) {
++        final ro3 = _menuPanelKey.currentContext?.findRenderObject();
++        Rect? gr3;
++        if (ro3 is RenderBox && ro3.hasSize && ro3.attached) {
++          try { gr3 = MatrixUtils.transformRect(ro3.getTransformTo(null), Offset.zero & ro3.size); } catch (e) { debugPrint('[CMDBG] rect3 err $e'); }
++        }
++        debugPrint('[CMDBG] frame+2 open=$_isMenuOpen visible=$_isMenuVisible entry=${_menuOverlayEntry != null} panelGlobal=$gr3');
++      });
+     });
+   }
+ 
+diff --git a/pubspec.lock b/pubspec.lock
+index 8e6494e76..4bcf7e0d5 100644
+--- a/pubspec.lock
++++ b/pubspec.lock
+@@ -527,8 +527,8 @@ packages:
+     dependency: "direct main"
+     description:
+       path: flutter_inappwebview
+-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+-      resolved-ref: 003e12add002f63d366134ac9df8d931846dc6e3
++      ref: "003e12add002f63d366134ac9df8d931846dc6e3"
++      resolved-ref: "003e12add002f63d366134ac9df8d931846dc6e3"
+       url: "https://github.com/Otzaria/flutter_inappwebview"
+     source: git
+     version: "6.2.0-beta.3"
+@@ -536,8 +536,8 @@ packages:
+     dependency: "direct overridden"
+     description:
+       path: flutter_inappwebview_android
+-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+-      resolved-ref: 003e12add002f63d366134ac9df8d931846dc6e3
++      ref: "003e12add002f63d366134ac9df8d931846dc6e3"
++      resolved-ref: "003e12add002f63d366134ac9df8d931846dc6e3"
+       url: "https://github.com/Otzaria/flutter_inappwebview"
+     source: git
+     version: "1.2.0-beta.3"
+@@ -553,8 +553,8 @@ packages:
+     dependency: "direct overridden"
+     description:
+       path: flutter_inappwebview_ios
+-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+-      resolved-ref: 003e12add002f63d366134ac9df8d931846dc6e3
++      ref: "003e12add002f63d366134ac9df8d931846dc6e3"
++      resolved-ref: "003e12add002f63d366134ac9df8d931846dc6e3"
+       url: "https://github.com/Otzaria/flutter_inappwebview"
+     source: git
+     version: "1.2.0-beta.3"
+@@ -562,8 +562,8 @@ packages:
+     dependency: "direct main"
+     description:
+       path: flutter_inappwebview_linux
+-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+-      resolved-ref: 003e12add002f63d366134ac9df8d931846dc6e3
++      ref: "003e12add002f63d366134ac9df8d931846dc6e3"
++      resolved-ref: "003e12add002f63d366134ac9df8d931846dc6e3"
+       url: "https://github.com/Otzaria/flutter_inappwebview"
+     source: git
+     version: "0.1.0-beta.1"
+@@ -571,8 +571,8 @@ packages:
+     dependency: "direct overridden"
+     description:
+       path: flutter_inappwebview_macos
+-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+-      resolved-ref: 003e12add002f63d366134ac9df8d931846dc6e3
++      ref: "003e12add002f63d366134ac9df8d931846dc6e3"
++      resolved-ref: "003e12add002f63d366134ac9df8d931846dc6e3"
+       url: "https://github.com/Otzaria/flutter_inappwebview"
+     source: git
+     version: "1.2.0-beta.3"
+@@ -580,8 +580,8 @@ packages:
+     dependency: "direct overridden"
+     description:
+       path: flutter_inappwebview_platform_interface
+-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+-      resolved-ref: 003e12add002f63d366134ac9df8d931846dc6e3
++      ref: "003e12add002f63d366134ac9df8d931846dc6e3"
++      resolved-ref: "003e12add002f63d366134ac9df8d931846dc6e3"
+       url: "https://github.com/Otzaria/flutter_inappwebview"
+     source: git
+     version: "1.4.0-beta.3"
+@@ -589,8 +589,8 @@ packages:
+     dependency: transitive
+     description:
+       path: flutter_inappwebview_web
+-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+-      resolved-ref: 003e12add002f63d366134ac9df8d931846dc6e3
++      ref: "003e12add002f63d366134ac9df8d931846dc6e3"
++      resolved-ref: "003e12add002f63d366134ac9df8d931846dc6e3"
+       url: "https://github.com/Otzaria/flutter_inappwebview"
+     source: git
+     version: "1.2.0-beta.3"
+@@ -598,8 +598,8 @@ packages:
+     dependency: "direct main"
+     description:
+       path: flutter_inappwebview_windows
+-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+-      resolved-ref: 003e12add002f63d366134ac9df8d931846dc6e3
++      ref: "003e12add002f63d366134ac9df8d931846dc6e3"
++      resolved-ref: "003e12add002f63d366134ac9df8d931846dc6e3"
+       url: "https://github.com/Otzaria/flutter_inappwebview"
+     source: git
+     version: "0.7.0-beta.3"

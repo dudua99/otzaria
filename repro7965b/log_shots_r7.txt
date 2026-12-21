@@ -1,0 +1,43 @@
+scen=C lib=/root/.local/share/otzaria/books dpr=1.0
+view size=Size(1536.0, 864.0) window=Size(1536.0, 864.0)
+xdotool window=12582915 geom=Window 12582915   Position: 0,0 (screen: 0)   Geometry: 1536x864 
+C04: find-ref dialog open=true
+C04: dialog texts=[איתור מקורות, הקלד מקור מדויק והספר ייפתח במקומו, מה לאתר, מקור, לדוגמה: בראשית פרק א, כלול ספרים אישיים, 21 מקורות, משנה תורה, הלכות מגילה וחנוכה, ד, א, הלכה, משנה תורה, ספר זמנים, משנה תורה, הלכות מגילה וחנוכה פרק ד, הלכה, משנה תורה, ספר זמנים, המיקום המדויק לא נמצא – מוצג הקרוב ביותר, מגיד משנה על משנה תורה, הלכות מגילה וחנוכה פרק ד הלכה א, הלכה, משנה תורה, מפרשים, מגיד משנה, ספר זמנים, השגות הראב"ד על משנה תורה, הלכות מגילה וחנוכה פרק ד, הלכה, משנה תורה, מפרשים, השגות הראב״ד, ספר זמנים, המיקום המדויק לא נמצא – מוצג הקרוב ביותר, בני בנימין על משנה תורה, הלכות מגילה וחנוכה פרק ד הלכה א, הלכה, משנה תורה, מפרשים, בני בנימין, ספר זמנים, Enter פותח את המקור המסומן, מקשי החצים מנווטים בין התוצאות]
+C04: opened by Return
+book "מגילה" loaded=true tabs=[TextBookTab:משנה תורה, הלכות מגילה וחנוכה]
+C04 opened: book="משנה תורה, הלכות מגילה וחנוכה" selectedIndex=52 highlightedLine=null highlightText="" range=null pinpoint=null searchText="" visible=[52, 53, 54, 55, 56, 57] sel=""
+C04: selected line [52]="(א) כַּמָּה נֵרוֹת" next="(ב) כֵּיצַד. הֲרֵי"
+C04: rows h1=[Rect.fromLTRB(44.0, 134.1, 1417.0, 248.1)]
+ready C04_opened window=1536x864
+C04 rc0 (first, on selected): XDOTOOL right-click at Offset(730.5, 191.1)
+C04 rc0 (first, on selected): MenuItemButtons(5)=[העתק כ...@Offset(514.9, 247.0), חיפוש@Offset(514.9, 291.0), הוסף סימניה לקטע זה@Offset(514.9, 407.0), דווח על טעות בספר@Offset(514.9, 443.0), העתק את כל הפסקה@Offset(514.9, 487.0)] menuVisibilityWidgets=[visible=true] overlays=1
+ready C04_rc0 window=1536x864
+C04: קישורים=1
+C04 links submenu: MenuItemButtons(16)=[העתק כ...@Offset(514.9, 247.0), חיפוש@Offset(514.9, 291.0), פתח קישורים בחלונית צד@Offset(194.9, 363.0), שבת, דף כא.@Offset(194.9, 408.0), שבת, דף כא:@Offset(194.9, 444.0), טור, אורח חיים, סימן תרעא@Offset(194.9, 480.0), משנה תורה, הלכות מגילה וחנוכה, ג, ד@Offset(194.9, 516.0), ספר מצוות גדול, עשין, מצות עשה ה@Offset(194.9, 552.0), רי"ף שבת, דף ט.@Offset(194.9, 588.0), רי"ף שבת, דף ט:@Offset(194.9, 624.0), כף החיים על שולחן ערוך אורח חיים, סימן תרעא, סעיף קטן טז@Offset(194.9, 660.0), משנה ברורה, תרעא, ט@Offset(194.9, 696.0), שולחן ערוך, אורח חיים, תרעא, ב@Offset(194.9, 732.0), הוסף סימניה לקטע זה@Offset(514.9, 407.0), דווח על טעות בספר@Offset(514.9, 443.0), העתק את כל הפסקה@Offset(514.9, 487.0)] menuVisibilityWidgets=[visible=true] overlays=1
+C04: shabbat items=[שבת, דף כא.@Rect.fromLTRB(412.5, 418.0, 490.9, 434.0), שבת, דף כא:@Rect.fromLTRB(412.2, 454.0, 490.9, 470.0)]
+ready C04_links window=1536x864
+C04: tabs=[TextBookTab:משנה תורה, הלכות מגילה וחנוכה, TextBookTab:שבת] current=1
+C04: tab headers=[Rect.fromLTRB(1191.5, 12.0, 1390.0, 28.0)]
+C04: header hit path=[TextSpan, RenderParagraph, RenderPositionedBox, RenderConstrainedBox, RenderExcludeSemantics, RenderSemanticsAnnotations, RenderSemanticsAnnotations, RenderPositionedBox, RenderPadding, RenderPointerListener, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations, RenderPointerListener, _RenderExclusiveMouseRegion, RenderSemanticsAnnotations, _RenderLayoutSurrogateProxyBox, _RenderInkFeatures, RenderCustomPaint, RenderPhysicalShape, RenderConstrainedBox, _RenderInputPadding, RenderSemanticsAnnotations, RenderMetaData, RenderMetaData, RenderFlex, RenderPadding, RenderPositionedBox]
+C04: tooltip at header: "סגור כרטיסייה" Rect.fromLTRB(1273.0, 7.5, 1298.0, 32.5)
+C04 back: book="משנה תורה, הלכות מגילה וחנוכה" selectedIndex=52 highlightedLine=null highlightText="" range=null pinpoint=null searchText="" visible=[52, 53, 54, 55, 56, 57] sel=""
+C04: rows h1 back=[Rect.fromLTRB(44.0, 134.1, 1417.0, 248.1)]
+C04 back rc1 (halacha 1): XDOTOOL right-click at Offset(730.5, 191.1)
+C04 back rc1 (halacha 1): MenuItemButtons(5)=[העתק כ...@Offset(514.9, 247.0), חיפוש@Offset(514.9, 291.0), הוסף סימניה לקטע זה@Offset(514.9, 407.0), דווח על טעות בספר@Offset(514.9, 443.0), העתק את כל הפסקה@Offset(514.9, 487.0)] menuVisibilityWidgets=[visible=true] overlays=1
+ready C04_back_rc1 window=1536x864
+C04 back rc1: book="משנה תורה, הלכות מגילה וחנוכה" selectedIndex=52 highlightedLine=null highlightText="" range=null pinpoint=null searchText="" visible=[52, 53, 54, 55, 56, 57] sel=""
+C04 back rc2 (halacha 1): XDOTOOL right-click at Offset(730.5, 191.1)
+C04 back rc2 (halacha 1): MenuItemButtons(5)=[העתק כ...@Offset(514.9, 247.0), חיפוש@Offset(514.9, 291.0), הוסף סימניה לקטע זה@Offset(514.9, 407.0), דווח על טעות בספר@Offset(514.9, 443.0), העתק את כל הפסקה@Offset(514.9, 487.0)] menuVisibilityWidgets=[visible=true] overlays=1
+C04 back rc2: book="משנה תורה, הלכות מגילה וחנוכה" selectedIndex=52 highlightedLine=null highlightText="" range=null pinpoint=null searchText="" visible=[52, 53, 54, 55, 56, 57] sel=""
+C04 back rc3 (halacha 1): XDOTOOL right-click at Offset(730.5, 191.1)
+C04 back rc3 (halacha 1): MenuItemButtons(5)=[העתק כ...@Offset(514.9, 247.0), חיפוש@Offset(514.9, 291.0), הוסף סימניה לקטע זה@Offset(514.9, 407.0), דווח על טעות בספר@Offset(514.9, 443.0), העתק את כל הפסקה@Offset(514.9, 487.0)] menuVisibilityWidgets=[visible=true] overlays=1
+C04 back rc3: book="משנה תורה, הלכות מגילה וחנוכה" selectedIndex=52 highlightedLine=null highlightText="" range=null pinpoint=null searchText="" visible=[52, 53, 54, 55, 56, 57] sel=""
+C04 back rc4 (halacha 1): XDOTOOL right-click at Offset(730.5, 191.1)
+C04 back rc4 (halacha 1): MenuItemButtons(5)=[העתק כ...@Offset(514.9, 247.0), חיפוש@Offset(514.9, 291.0), הוסף סימניה לקטע זה@Offset(514.9, 407.0), דווח על טעות בספר@Offset(514.9, 443.0), העתק את כל הפסקה@Offset(514.9, 487.0)] menuVisibilityWidgets=[visible=true] overlays=1
+C04 back rc4: book="משנה תורה, הלכות מגילה וחנוכה" selectedIndex=52 highlightedLine=null highlightText="" range=null pinpoint=null searchText="" visible=[52, 53, 54, 55, 56, 57] sel=""
+C04 back syn (halacha 1): SYNTHETIC mouse right-click at Offset(730.5, 191.1)
+C04 back syn (halacha 1): MenuItemButtons(5)=[העתק כ...@Offset(514.4, 247.1), חיפוש@Offset(514.4, 291.1), הוסף סימניה לקטע זה@Offset(514.4, 407.1), דווח על טעות בספר@Offset(514.4, 443.1), העתק את כל הפסקה@Offset(514.4, 487.1)] menuVisibilityWidgets=[visible=true] overlays=1
+C04 back rc (halacha 2): XDOTOOL right-click at Offset(730.5, 290.1)
+C04 back rc (halacha 2): MenuItemButtons(6)=[העתק כ...@Offset(514.9, 346.0), חיפוש@Offset(514.9, 390.0), קישורים@Offset(514.9, 462.0), הוסף סימניה לקטע זה@Offset(514.9, 506.0), דווח על טעות בספר@Offset(514.9, 542.0), העתק את כל הפסקה@Offset(514.9, 586.0)] menuVisibilityWidgets=[visible=true] overlays=1
+ready C04_back_h2 window=1536x864
+finished

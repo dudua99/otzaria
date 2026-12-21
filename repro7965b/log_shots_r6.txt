@@ -1,0 +1,49 @@
+scen=CS lib=/root/.local/share/otzaria/books dpr=1.0
+view size=Size(1536.0, 864.0) window=Size(1536.0, 864.0)
+xdotool window=12582915 geom=Window 12582915   Position: 0,0 (screen: 0)   Geometry: 1536x864 
+C04: find-ref dialog open=true
+C04: dialog texts=[איתור מקורות, הקלד מקור מדויק והספר ייפתח במקומו, מה לאתר, מקור, לדוגמה: בראשית פרק א, כלול ספרים אישיים, 21 מקורות, משנה תורה, הלכות מגילה וחנוכה, ד, א, הלכה, משנה תורה, ספר זמנים, משנה תורה, הלכות מגילה וחנוכה פרק ד, הלכה, משנה תורה, ספר זמנים, המיקום המדויק לא נמצא – מוצג הקרוב ביותר, מגיד משנה על משנה תורה, הלכות מגילה וחנוכה פרק ד הלכה א, הלכה, משנה תורה, מפרשים, מגיד משנה, ספר זמנים, השגות הראב"ד על משנה תורה, הלכות מגילה וחנוכה פרק ד, הלכה, משנה תורה, מפרשים, השגות הראב״ד, ספר זמנים, המיקום המדויק לא נמצא – מוצג הקרוב ביותר, בני בנימין על משנה תורה, הלכות מגילה וחנוכה פרק ד הלכה א, הלכה, משנה תורה, מפרשים, בני בנימין, ספר זמנים, Enter פותח את המקור המסומן, מקשי החצים מנווטים בין התוצאות]
+C04: opened by Return
+book "מגילה" loaded=true tabs=[TextBookTab:משנה תורה, הלכות מגילה וחנוכה]
+C04 opened: book="משנה תורה, הלכות מגילה וחנוכה" selectedIndex=52 highlightedLine=null highlightText="" range=null pinpoint=null searchText="" visible=[52, 53, 54, 55, 56, 57] sel=""
+C04: selected line [52]="(א) כַּמָּה נֵרוֹת" next="(ב) כֵּיצַד. הֲרֵי"
+C04: rows h1=[Rect.fromLTRB(44.0, 134.1, 1417.0, 248.1)]
+ready C04_opened window=1536x864
+C04 rc0 (first, on selected): XDOTOOL right-click at Offset(730.5, 191.1)
+C04 rc0 (first, on selected): MenuItemButtons(5)=[העתק כ...@Offset(514.9, 247.0), חיפוש@Offset(514.9, 291.0), הוסף סימניה לקטע זה@Offset(514.9, 407.0), דווח על טעות בספר@Offset(514.9, 443.0), העתק את כל הפסקה@Offset(514.9, 487.0)] menuVisibilityWidgets=[visible=true] overlays=1
+ready C04_rc0 window=1536x864
+C04: קישורים=1
+C04 links submenu: MenuItemButtons(16)=[העתק כ...@Offset(514.9, 247.0), חיפוש@Offset(514.9, 291.0), פתח קישורים בחלונית צד@Offset(194.9, 363.0), שבת, דף כא.@Offset(194.9, 408.0), שבת, דף כא:@Offset(194.9, 444.0), טור, אורח חיים, סימן תרעא@Offset(194.9, 480.0), משנה תורה, הלכות מגילה וחנוכה, ג, ד@Offset(194.9, 516.0), ספר מצוות גדול, עשין, מצות עשה ה@Offset(194.9, 552.0), רי"ף שבת, דף ט.@Offset(194.9, 588.0), רי"ף שבת, דף ט:@Offset(194.9, 624.0), כף החיים על שולחן ערוך אורח חיים, סימן תרעא, סעיף קטן טז@Offset(194.9, 660.0), משנה ברורה, תרעא, ט@Offset(194.9, 696.0), שולחן ערוך, אורח חיים, תרעא, ב@Offset(194.9, 732.0), הוסף סימניה לקטע זה@Offset(514.9, 407.0), דווח על טעות בספר@Offset(514.9, 443.0), העתק את כל הפסקה@Offset(514.9, 487.0)] menuVisibilityWidgets=[visible=true] overlays=1
+C04: shabbat items=[שבת, דף כא.@Rect.fromLTRB(412.5, 418.0, 490.9, 434.0), שבת, דף כא:@Rect.fromLTRB(412.2, 454.0, 490.9, 470.0)]
+ready C04_links window=1536x864
+C04: tabs=[TextBookTab:משנה תורה, הלכות מגילה וחנוכה, TextBookTab:שבת] current=1
+C04: tab headers=[Rect.fromLTRB(1191.5, 12.0, 1390.0, 28.0)]
+C04: header hit path=[TextSpan, RenderParagraph, RenderPositionedBox, RenderConstrainedBox, RenderExcludeSemantics, RenderSemanticsAnnotations, RenderSemanticsAnnotations, RenderPositionedBox, RenderPadding, RenderPointerListener, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations, RenderMouseRegion, RenderSemanticsAnnotations, RenderPointerListener, _RenderExclusiveMouseRegion, RenderSemanticsAnnotations, _RenderLayoutSurrogateProxyBox, _RenderInkFeatures, RenderCustomPaint, RenderPhysicalShape, RenderConstrainedBox, _RenderInputPadding, RenderSemanticsAnnotations, RenderMetaData, RenderMetaData, RenderFlex, RenderPadding, RenderPositionedBox]
+C04: tooltip at header: "סגור כרטיסייה" Rect.fromLTRB(1273.0, 7.5, 1298.0, 32.5)
+C04: header click did not switch (current=0 tabs=[TextBookTab:שבת] screen=Screen.reading); clicking again with focus
+C04: still not switched; SetCurrentTab
+C04 back: no loaded tab (Null)
+C04: rows h1 back=[]
+C07: search dialog open=true
+C07: tabs=[SearchingTab:חיפוש: למה פרשה זו סתומה] screen texts=[למה פרשה זו סתומה, ספרייה, איתור, עיון, חיפוש, כלים, הרחבות, הגדרות, חיפוש, 87/87 תוצאות, לפי סדר הדורות, ללא איחוד, איתור ספר…, ספריית אוצריא, תנ״ך, (27), מדרש, (7), משנה, (2), תלמוד בבלי, (1), תלמוד ירושלמי, (1), הלכה, (1), שו״ת, (4), קבלה, (5), מחשבת ישראל, (4), חסידות, (27), לימוד יומי, (2), ספרות עזר, (6), 1, מדרש שכל טוב]
+C07: texts with רש"י=[רש"י על בראשית@Rect.fromLTRB(44.0, 786.0, 1162.0, 808.0), רש"י על בראשית@Rect.fromLTRB(44.0, 786.0, 1162.0, 808.0), רש"י על בראשית, פרק מז, פסוק כח · פרשת ויחי@Rect.fromLTRB(922.4, 811.0, 1194.0, 830.0), רש"י על בראשית, פרק מז, פסוק כח · פרשת ו@Rect.fromLTRB(922.4, 811.0, 1194.0, 830.0)]
+C07: cards texts=[רש"י על בראשית@Rect.fromLTRB(44.0, 786.0, 1162.0, 808.0), רש"י על בראשית@Rect.fromLTRB(44.0, 786.0, 1162.0, 808.0), רש"י על בראשית, פרק מז, פסוק כח · פרשת ויחי@Rect.fromLTRB(922.4, 811.0, 1194.0, 830.0), רש"י על בראשית, פרק מז, פסוק כח · פרשת ויחי@Rect.fromLTRB(922.4, 811.0, 1194.0, 830.0)]
+C07: rashi cards=[Rect.fromLTRB(44.0, 786.0, 1162.0, 808.0), Rect.fromLTRB(44.0, 786.0, 1162.0, 808.0), Rect.fromLTRB(922.4, 811.0, 1194.0, 830.0), Rect.fromLTRB(922.4, 811.0, 1194.0, 830.0)]
+book "רש"י" loaded=true tabs=[SearchingTab:חיפוש: למה פרשה זו סתומה, TextBookTab:רש"י על בראשית]
+C07 opened: book="רש"י על בראשית" selectedIndex=null highlightedLine=null highlightText="" range=null pinpoint=null searchText="למה פרשה זו סתומה" visible=[2910, 2911, 2912, 2913, 2914, 2915] sel=""
+C07: selected/highlighted=null ""
+C07: rows=[Rect.fromLTRB(44.0, 358.0, 1117.0, 434.0) "ויחי יעקב. לָמָּה פָּרָשָׁה זו"]
+ready C07_opened window=1536x864
+C07 rc1: XDOTOOL right-click at Offset(580.5, 396.0)
+C07 rc1: MenuItemButtons(6)=[העתק כ...@Offset(274.5, 452.0), חיפוש@Offset(274.5, 496.0), מעבר למקור: בראשית, מז, כח@Offset(274.5, 604.0), הוסף סימניה לקטע זה@Offset(274.5, 684.0), דווח על טעות בספר@Offset(274.5, 720.0), העתק את כל הפסקה@Offset(274.5, 764.0)] menuVisibilityWidgets=[visible=true] overlays=1
+ready C07_rc1 window=1536x864
+C07 rc1: book="רש"י על בראשית" selectedIndex=null highlightedLine=null highlightText="" range=null pinpoint=null searchText="למה פרשה זו סתומה" visible=[2910, 2911, 2912, 2913, 2914, 2915] sel=""
+C07 rc2: XDOTOOL right-click at Offset(580.5, 396.0)
+C07 rc2: MenuItemButtons(6)=[העתק כ...@Offset(274.5, 452.0), חיפוש@Offset(274.5, 496.0), מעבר למקור: בראשית, מז, כח@Offset(274.5, 604.0), הוסף סימניה לקטע זה@Offset(274.5, 684.0), דווח על טעות בספר@Offset(274.5, 720.0), העתק את כל הפסקה@Offset(274.5, 764.0)] menuVisibilityWidgets=[visible=true] overlays=1
+C07 rc2: book="רש"י על בראשית" selectedIndex=null highlightedLine=null highlightText="" range=null pinpoint=null searchText="למה פרשה זו סתומה" visible=[2910, 2911, 2912, 2913, 2914, 2915] sel=""
+C07 rc3: XDOTOOL right-click at Offset(580.5, 396.0)
+C07 rc3: MenuItemButtons(6)=[העתק כ...@Offset(274.5, 452.0), חיפוש@Offset(274.5, 496.0), מעבר למקור: בראשית, מז, כח@Offset(274.5, 604.0), הוסף סימניה לקטע זה@Offset(274.5, 684.0), דווח על טעות בספר@Offset(274.5, 720.0), העתק את כל הפסקה@Offset(274.5, 764.0)] menuVisibilityWidgets=[visible=true] overlays=1
+C07 rc3: book="רש"י על בראשית" selectedIndex=null highlightedLine=null highlightText="" range=null pinpoint=null searchText="למה פרשה זו סתומה" visible=[2910, 2911, 2912, 2913, 2914, 2915] sel=""
+C07 syn: SYNTHETIC mouse right-click at Offset(580.5, 396.0)
+C07 syn: MenuItemButtons(6)=[העתק כ...@Offset(274.0, 452.0), חיפוש@Offset(274.0, 496.0), מעבר למקור: בראשית, מז, כח@Offset(274.0, 604.0), הוסף סימניה לקטע זה@Offset(274.0, 684.0), דווח על טעות בספר@Offset(274.0, 720.0), העתק את כל הפסקה@Offset(274.0, 764.0)] menuVisibilityWidgets=[visible=true] overlays=1
+finished
