@@ -15,3 +15,4 @@ done so far:
 - fix commit 597ee4b10 (DialogBodyKeyboardScroll + AppDialogFrame/AppDialog.scrollBodyWithKeys, used by changelog + hebrewDefaultDialog); new tests pass
 next: related tests branch vs base (running: flutter test -j 1 <dialog/settings/update/design_system tests>), ui_lint, merge-tree vs open PRs, BODY/VERDICT
 heartbeat: 2026-12-21T11:45:35Z
+heartbeat: 2026-12-21T12:05:35Z — branch related suite 2972/0/2 skip; base suite running (/tmp/base.log)
