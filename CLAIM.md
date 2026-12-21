@@ -16,3 +16,4 @@ running: related suites branch (log /tmp scratch), then base in ../base worktree
 next: base suite run, BODY/VERDICT, prbody/7966-fix
 heartbeat: 2026-12-21T20:10:16Z (loop, base suite running)
 heartbeat: 2026-12-21T20:25:20Z (loop, base suite running)
+done: prbody/7966-fix ea4780de0 (READY, branch fix/rail-search-last-query-7966 @ 72470e37d) 2026-12-21T20:37:08Z
