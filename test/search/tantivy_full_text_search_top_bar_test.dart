@@ -36,6 +36,7 @@ import 'package:otzaria/search/view/search_results_export.dart';
 import 'package:otzaria/search/view/tantivy_search_results.dart';
 import 'package:otzaria/search/view/plugin_search_results_actions.dart';
 import 'package:otzaria/search/view/tantivy_full_text_search.dart';
+import 'package:otzaria/search/view/search_dialog.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/settings/engine/settings_event.dart';
 import 'package:otzaria/settings/engine/settings_state.dart';
@@ -1081,6 +1082,129 @@ Future<void> main() async {
             .showPreviewPane,
         available,
       );
+    });
+  }
+
+  // מחקר #7974: דרך מקלדת קיימת ל"ערוך חיפוש" במצב "אין תוצאות".
+  for (final width in [1400.0, 700.0]) {
+    for (final rtl in [false, true]) testWidgets('7974 מחקר: Tab מגיע ל"ערוך חיפוש" ו-Enter פותח עריכה ($width rtl=$rtl)', (
+      tester,
+    ) async {
+      await pumpSearch(
+        tester,
+        width: width,
+        externalProvider: false,
+        textScale: rtl ? 1.0001 : 1,
+        state: const SearchState(
+          searchQuery: 'בדיקה',
+          totalResults: 0,
+          results: [],
+        ),
+      );
+      await tester.pump();
+      expect(find.text('אין תוצאות'), findsOneWidget);
+      String describe() {
+        final node = FocusManager.instance.primaryFocus;
+        final ctx = node?.context;
+        if (ctx == null) return 'null';
+        String? label;
+        ctx.visitAncestorElements((e) {
+          final w = e.widget;
+          if (w is ActionButton) {
+            label = 'ActionButton(${w.text})';
+            return false;
+          }
+          if (w is OtzariaSearchDisplayBar) {
+            label = 'DisplayBar(${w.tooltip})';
+            return false;
+          }
+          if (w is Tooltip) {
+            label = 'Tooltip(${w.message})';
+            return false;
+          }
+          return true;
+        });
+        return '${node!.debugLabel ?? node.runtimeType} ${label ?? ''}';
+      }
+
+      // ignore: avoid_print
+      print('[$width] start focus: ${describe()}');
+      int? barAt;
+      int? buttonAt;
+      // Ctrl+F (קיצור "חיפוש בספר הפתוח") במסך החיפוש
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      // ignore: avoid_print
+      print('[$width] Ctrl+F opened SearchDialog: ${find.byType(SearchDialog).evaluate().isNotEmpty}; focus ${describe()}');
+      // שלב א: Tab עד שורת השאילתה (Tooltip "ערוך חיפוש" בסרגל) ו-Enter עליה.
+      for (var i = 1; i <= 10; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        if (describe().contains('Tooltip(ערוך חיפוש)')) {
+          barAt = i;
+          break;
+        }
+      }
+      // ignore: avoid_print
+      print('[$width] query bar reached after $barAt Tab: ${describe()}');
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      tester.takeException();
+      // ignore: avoid_print
+      print('[$width] Enter on query bar opened SearchDialog: ${find.byType(SearchDialog).evaluate().isNotEmpty}');
+      expect(find.byType(SearchDialog), findsOneWidget);
+      Navigator.of(tester.element(find.byType(SearchDialog))).pop();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      tester.takeException();
+      // ignore: avoid_print
+      print('[$width] focus after closing dialog: ${describe()}');
+      FocusManager.instance.primaryFocus?.unfocus();
+      tester.state<State>(find.byType(TantivyFullTextSearch));
+      Focus.of(tester.element(find.byType(Scaffold).last)).requestFocus();
+      await tester.pump();
+      // ignore: avoid_print
+      print('[$width] restart focus: ${describe()}');
+      for (var i = 1; i <= 40; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        final d = describe();
+        // ignore: avoid_print
+        print('[$width] tab $i: $d');
+        if (d.contains('DisplayBar(') && barAt == null) barAt = i;
+        if (d.contains('ActionButton(ערוך חיפוש)') && buttonAt == null) {
+          buttonAt = i;
+          break;
+        }
+      }
+      // ignore: avoid_print
+      print('[$width] RESULT barAt=$barAt buttonAt=$buttonAt');
+      expect(buttonAt, isNotNull);
+      for (final key in [LogicalKeyboardKey.enter, LogicalKeyboardKey.space]) {
+        // ignore: avoid_print
+        print('[$width] pressing $key on ${describe()}');
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        final opened = find.byType(SearchDialog).evaluate().isNotEmpty;
+        // ignore: avoid_print
+        print('[$width] $key opened SearchDialog: $opened');
+        // ignore: avoid_print
+        print('[$width] exception: ${tester.takeException()}');
+        expect(opened, isTrue);
+        Navigator.of(tester.element(find.byType(SearchDialog))).pop();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        // חזרה לכפתור
+        while (!describe().contains('ActionButton(ערוך חיפוש)')) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+          await tester.pump();
+        }
+      }
     });
   }
 }
