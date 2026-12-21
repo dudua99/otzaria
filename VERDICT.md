@@ -1,0 +1,13 @@
+READY
+WINDOWS-LOCAL-CHECK: לבנות ב-Windows (MSVC) את fix/plugin-blocked-website-6965h ‏@ a1f73887c (ההצמדה ל-dudua99/flutter_inappwebview 05f85ef6b). תוסף פיתוח בלי הרשאות רשת. למדוד, עם לוג זמני ב-fork או דרך CDP: (א) NavigationStarting של המסמך מגיע לפני WebResourceRequested שלו, וה-URI של שניהם שווה אחרי normalize; (ב) ל-NavigationCompleted של ה-204 יש אותו NavigationId, ו-IsSuccess=false; (ג) בהפניה 302 מאתר מותר ל-github: NavigationStarting חוזר עם אותו id ו-WebResourceRequested עולה גם לבקשה אחרי ההפניה (אם לא, ההפניה תקבל 403 כמו ב-dev, בלי נסיגה). אחר כך התרחישים 1–6 מ-prbody/6965h-fix, וגם: (7) iframe חסום בזמן הטעינה הראשונה של התוסף: onLoadStop מגיע, והתוסף לא נשאר ב"טוען". ואז הצילומים מ-REAL SHOTS NEEDED.
+QA 6965h (worker 99-U7), ראש הענף a1f73887c, בלי קומיטים חדשים (לא נמצא מה לתקן).
+כותרת PR: תיקון issue #6965 — ניווט של תוסף לאתר חסום משאיר את דף התוסף ומציג הודעה של אוצריא בחלון שלו. ‏Fixes #6965.
+נכשל על הבסיס: על dev ‏a1ec75174 קובץ הבדיקה (בלי onBlockedWebsite) נכשל ב-2 בדיקות, 403 במקום 204 ובלי דיווח משער הניווט. מול #7882 ‏(c77f1358d) נכשלות 2 בדיקות: בליעת כשל לפי זמן, ו-null+Accept שקיבל 204. כך בדיוק כפי שנטען.
+סוויטה קשורה, ‎-j 1‎, ‏Flutter 3.50.1: בענף 53 קבצים, 791 עברו, 4 דולגו, 0 נכשלו. ב-dev ‏52 קבצים, 781/4/0. זהה לנתוני המחבר.
+fork: main_frame_navigation_tracker_test.cpp עובר ב-g++ ‏-Wall -Wextra -Werror עם ASan/UBSan.
+analyze נקי, dart format נקי (5 קבצים), ui_lint --check: אפס חדשות. ‏pub get לא שינה את pubspec.lock. אין הגדרה חדשה.
+merge-tree מול dev נקי. מול 35 ה-PR שלא מוזגו (מעל 7700): התנגשות חדשה רק עם #7843 (pubspec) ועם #7882 הסגור.
+ממצאי #7882 טופלו: (1) isForMainFrame=true רק לבקשת DOCUMENT שתואמת ל-NavigationStarting. ‏iframe, fetch ומשאבי משנה מקבלים 403, ואין זיהוי לפי Accept. (2) ביטול משויך ל-NavigationId, ואין חלון זמן. החלון היחיד הוא הגבלת קצב של ההודעה, שהסקירה אישרה. ההודעה מוצגת רק בחלון של הלשונית ורק מהניסיון הנוכחי.
+סקירת ה-C++: כל האירועים וה-callbacks רצים ב-UI thread. ה-callbacks מוגנים ב-aliveToken, והסימון נעשה לפני put_Response/Complete. ‏clear() נקרא ב-dispose. ‏id שסומן אחרי שהניווט שלו כבר הסתיים נשאר ב-set עד dispose. זו דליפה זניחה, כי ה-ids ייחודיים.
+הערה לא חוסמת: במסלול Fetch ‏(shouldOverrideUrlLoading) הביטול מסומן לפי pendingNavigationId() בלי השוואת כתובת. אם pageFrameId_ עדיין ריק (לפני ש-Page.getFrameTree חוזר), ביטול של מסמך iframe יסמן את הניווט הראשי, ו-onLoadStop שלו יוסתר. החלון קצר מאוד. אפשר להקשיח בהשוואת normalize(url) מול ה-uri של ה-pending, ובדיקה (7) מכסה את זה.
+להחלטת המתחזקים: מיזוג ה-fork (צריך אישור בעלים, לא נפתח PR) והחזרת ה-url ל-Otzaria; הסדר מול #7843; ההודעה החדשה ב-Android/macOS.
