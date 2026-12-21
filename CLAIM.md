@@ -9,3 +9,6 @@ heartbeat: 2026-12-21T23:04:15Z (loop)
 heartbeat: 2026-12-21T23:05:52Z
 - probe2: 'תוספות ב"ק עד ב', 'תוספות על בק עד ב', 'רשבא בק עד ב', 'מאירי בק עד ב', 'רשבא במ עד ב' all -> daf קב/מב (book right or wrong, 'exact location not found'); 'תוספות בבא קמא עד ב' OK; 'תוספות בק' OK. Hypothesis: alias token בק stays in the location tail, reversed alt קב read as daf.
 next: find tail computation (find_ref_repository remainingTokens), decide fix vs NOT READY research
+heartbeat: 2026-12-21T23:08:41Z
+- debug (local print in _multiWordResults): correct hit 'תוספות על בבא קמא' rank=3 tail=[עד,ב]; competing hits via 'תוספות'/'רשבא' rank=1 tail=[בק,עד,ב] -> בק reversed (hebrewTokenAlternatives 2-letter swap) = daf קב. Checking full refs list (bloc state) whether correct result exists below.
+next: write prbody/7973-fix research verdict (table)
