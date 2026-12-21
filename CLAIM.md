@@ -9,3 +9,4 @@ done so far:
 - env: Ubuntu 24.04 native, deps per SHOTS.md (script /tmp/w/sh/setup.sh, WPE-OK), v44 DB in ~/.local/share/otzaria/books (no index, autoUpdateIndex off)
 - harness integration_test/probe_7963b_test.dart (local only; SCEN=a/b/c per notes/7963b.md) on dev a1ec75174
 next: build+run SCEN=a, b, c; record states
+heartbeat: 2026-12-21T21:45:44Z (loop) real-app probe runs
