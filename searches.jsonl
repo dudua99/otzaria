@@ -18,3 +18,19 @@
 {"step":"E03","tool":"חיפוש בתוך הספר","query":"בורר","scope":"פסקי הרא\"ש על שבת","n_results":4,"target_rank":3,"clicks_to_open":1,"found":true,"note":""}
 {"step":"E03","tool":"איתור","query":"ריטב\"א שבת","scope":"כל המקורות","n_results":3,"target_rank":null,"clicks_to_open":null,"found":false,"note":"רק המיוחס וקובץ שיטות קמאי על מנחות"}
 {"step":"E03","tool":"איתור","query":"ר\"ן שבת עד","scope":"כל המקורות","n_results":4,"target_rank":null,"clicks_to_open":null,"found":false,"note":"ר\"ן על הרי\"ף לא נמצא לפי דף הגמרא (רק חידושי הר\"ן)"}
+{"step":"E04","tool":"other","query":"קישורים: מסנן עין משפט","scope":"פסקה בשבת עד.","n_results":0,"target_rank":null,"clicks_to_open":null,"found":false,"note":"על הברייתא אין; נמצא על הפסקה הבאה (3 נסיונות)"}
+{"step":"E04","tool":"חיפוש ברשימת המפרשים","query":"השגות","scope":"מפרשי הלכות שבת","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":"לא מופיע על הלכה יב"}
+{"step":"E04","tool":"חיפוש ברשימת המפרשים","query":"לחם","scope":"מפרשי הלכות שבת","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":"ניסיון ראשון הלך לאיבוד (מיקוד)"}
+{"step":"E04","tool":"חיפוש ברשימת המפרשים","query":"מרכבת","scope":"מפרשי הלכות שבת","n_results":2,"target_rank":1,"clicks_to_open":1,"found":true,"note":"שתי מהדורות"}
+{"step":"E04","tool":"איתור","query":"רמבם שבת ח יב","scope":"כל המקורות","n_results":3,"target_rank":1,"clicks_to_open":1,"found":true,"note":"מהיר, אבל דורש לדעת את הכתובת"}
+{"step":"E05","tool":"חיפוש ברשימת המפרשים","query":"דרכי","scope":"מפרשי הטור","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
+{"step":"E06","tool":"חיפוש ברשימת המפרשים","query":"משנה ברורה","scope":"מפרשי שו\"ע או\"ח","n_results":1,"target_rank":1,"clicks_to_open":2,"found":true,"note":""}
+{"step":"E06","tool":"חיפוש ברשימת המפרשים","query":"ביאור הלכה","scope":"מפרשי שו\"ע או\"ח","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
+{"step":"E06","tool":"חיפוש ברשימת המפרשים","query":"שער / ציון","scope":"מפרשי שו\"ע או\"ח","n_results":1,"target_rank":null,"clicks_to_open":null,"found":false,"note":"רק 'שערי תשובה'; שער הציון לא מופיע כמפרש נפרד"}
+{"step":"E06","tool":"איתור","query":"ערוך השולחן או\"ח שיט","scope":"כל המקורות","n_results":3,"target_rank":1,"clicks_to_open":1,"found":true,"note":"ראשי תיבות או\"ח עובדים"}
+{"step":"E06","tool":"איתור","query":"חיי אדם בורר","scope":"כל המקורות","n_results":0,"target_rank":null,"clicks_to_open":null,"found":false,"note":""}
+{"step":"E06","tool":"איתור כותרת","query":"בורר","scope":"חיי אדם","n_results":0,"target_rank":null,"clicks_to_open":null,"found":false,"note":"כותרות לפי כלל בלבד"}
+{"step":"E06","tool":"חיפוש בתוך הספר","query":"בורר","scope":"חיי אדם","n_results":72,"target_rank":null,"clicks_to_open":null,"found":false,"note":"72 הופעות ב-53 מקומות - לא שימושי"}
+{"step":"E06","tool":"חיפוש בתוך הספר","query":"מלאכת בורר","scope":"חיי אדם","n_results":12,"target_rank":2,"clicks_to_open":1,"found":true,"note":"תוצאות מקובצות לפי 'שבת ומועדים, כלל יג/יד/יז'"}
+{"step":"E06","tool":"איתור","query":"אגלי טל","scope":"כל המקורות","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
+{"step":"E06","tool":"איתור כותרת","query":"בורר","scope":"אגלי טל","n_results":2,"target_rank":1,"clicks_to_open":1,"found":true,"note":"כותרת 'מלאכת בורר'"}
