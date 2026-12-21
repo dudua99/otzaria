@@ -13,3 +13,6 @@ done so far:
 next: related tests branch vs base (test/tools + 5 files) running: /tmp/cl/rb.log /tmp/cl/rbase.log; then merge-tree, BODY/VERDICT
 heartbeat: 2026-12-21T13:25:22Z (related tests branch running, ~1700/2500)
 heartbeat: 2026-12-21T13:32:40Z branch related 2496/19 skip/0 fail; base running /tmp/cl/rbase.log; BODY drafted
+takeover: 2026-12-21T16:04:28Z from 23aa17f6e8b37472dd9471ab865d631ff6b23914 (worker 99-U1; stale >2h)
+wip: branch feat/tools-group-leave-on-background-tap-7922 @ ec8959ca7 (QA fix commit already pushed)
+next: re-run base related tests, merge-tree, write BODY/VERDICT/REPLY
