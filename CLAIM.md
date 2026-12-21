@@ -15,3 +15,6 @@ heartbeat: 2026-12-21T08:04:58Z (loop)
 heartbeat: 2026-12-21T08:20:01Z (loop)
 takeover: 2026-12-21T17:09:18Z from 4068c7ef1f0b8b7d93a26a8cfc5a9f40467b1f12 (worker 99-U1; stale ~8.8h, no result)
 next: fetch wip/qa-4394l, re-run base fail-check + related suites, analyze/format/ui_lint, merge-tree, write prbody/4394l-qa
+heartbeat: 2026-12-21T17:14:30Z — 99-U1 resumed. wip/qa-4394l 88312a65c QA test: branch 27/27 in the 4 tur_seif files; base 400d1e63a: 5 fail + line_start & QA file no-compile (re-verified).
+running: suites -j1 'test/widgets test/printing test/text_book test/book_common' in /home/user/q4394 (88312a65c) and /home/user/b4394 (400d1e63a + branch tests + QA test); logs /home/user/s4394-{br,base}.log
+next: analyze/format/ui_lint, merge-tree dev + #7905 + temp-merge tests, commit QA test to PR branch (ff), prbody/4394l-qa
