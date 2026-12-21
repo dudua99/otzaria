@@ -1,0 +1,67 @@
+[0s] start | rssMb=467 hwmMb=467 anonMb=247 fileMb=219 threads=?
+[0s] catalog books=8372 | rssMb=506 hwmMb=518 anonMb=284 fileMb=222 threads=?
+[0s] engine open | rssMb=512 hwmMb=518 anonMb=284 fileMb=228 threads=?
+[15s] sample | rssMb=764 hwmMb=764 anonMb=526 fileMb=238 threads=?
+[27s] progress 500/8372 | rssMb=752 hwmMb=779 anonMb=514 fileMb=238 threads=?
+[30s] sample | rssMb=772 hwmMb=779 anonMb=533 fileMb=238 threads=?
+[45s] sample | rssMb=810 hwmMb=822 anonMb=550 fileMb=260 threads=?
+[60s] sample | rssMb=830 hwmMb=858 anonMb=577 fileMb=252 threads=?
+[72s] progress 1000/8372 | rssMb=837 hwmMb=885 anonMb=598 fileMb=238 threads=?
+[75s] sample | rssMb=841 hwmMb=891 anonMb=603 fileMb=238 threads=?
+[85s] progress 1500/8372 | rssMb=868 hwmMb=933 anonMb=629 fileMb=238 threads=?
+[90s] sample | rssMb=906 hwmMb=951 anonMb=646 fileMb=259 threads=?
+[105s] sample | rssMb=904 hwmMb=951 anonMb=663 fileMb=240 threads=?
+[120s] sample | rssMb=927 hwmMb=951 anonMb=686 fileMb=240 threads=?
+[135s] sample | rssMb=915 hwmMb=951 anonMb=674 fileMb=240 threads=?
+[150s] sample | rssMb=917 hwmMb=959 anonMb=676 fileMb=240 threads=?
+[165s] sample | rssMb=987 hwmMb=1044 anonMb=746 fileMb=240 threads=?
+[171s] progress 2000/8372 | rssMb=960 hwmMb=1044 anonMb=695 fileMb=264 threads=?
+[180s] sample | rssMb=947 hwmMb=1044 anonMb=706 fileMb=240 threads=?
+[195s] sample | rssMb=1020 hwmMb=1086 anonMb=777 fileMb=243 threads=?
+[210s] sample | rssMb=1021 hwmMb=1086 anonMb=778 fileMb=243 threads=?
+[214s] progress 2500/8372 | rssMb=1021 hwmMb=1086 anonMb=778 fileMb=243 threads=?
+[222s] progress 3000/8372 | rssMb=979 hwmMb=1086 anonMb=736 fileMb=243 threads=?
+[225s] sample | rssMb=985 hwmMb=1086 anonMb=742 fileMb=243 threads=?
+[227s] progress 3500/8372 | rssMb=985 hwmMb=1086 anonMb=720 fileMb=264 threads=?
+[235s] progress 4000/8372 | rssMb=978 hwmMb=1086 anonMb=734 fileMb=243 threads=?
+[240s] sample | rssMb=978 hwmMb=1086 anonMb=734 fileMb=243 threads=?
+[255s] sample | rssMb=1002 hwmMb=1086 anonMb=758 fileMb=243 threads=?
+[270s] sample | rssMb=1004 hwmMb=1086 anonMb=760 fileMb=243 threads=?
+[271s] progress 4500/8372 | rssMb=1006 hwmMb=1086 anonMb=763 fileMb=243 threads=?
+[282s] progress 5000/8372 | rssMb=1013 hwmMb=1086 anonMb=766 fileMb=246 threads=?
+[284s] progress 5500/8372 | rssMb=1012 hwmMb=1086 anonMb=766 fileMb=246 threads=?
+[285s] sample | rssMb=1012 hwmMb=1086 anonMb=766 fileMb=246 threads=?
+[288s] progress 6000/8372 | rssMb=1016 hwmMb=1086 anonMb=770 fileMb=246 threads=?
+[292s] progress 6500/8372 | rssMb=1016 hwmMb=1086 anonMb=770 fileMb=246 threads=?
+[300s] sample | rssMb=1017 hwmMb=1086 anonMb=770 fileMb=246 threads=?
+[315s] sample | rssMb=1020 hwmMb=1086 anonMb=774 fileMb=246 threads=?
+[330s] sample | rssMb=1020 hwmMb=1086 anonMb=774 fileMb=246 threads=?
+[345s] sample | rssMb=1020 hwmMb=1086 anonMb=774 fileMb=246 threads=?
+[360s] sample | rssMb=1053 hwmMb=1086 anonMb=793 fileMb=259 threads=?
+[362s] progress 7000/8372 | rssMb=1039 hwmMb=1095 anonMb=793 fileMb=246 threads=?
+[375s] sample | rssMb=1041 hwmMb=1105 anonMb=793 fileMb=248 threads=?
+[390s] sample | rssMb=1041 hwmMb=1105 anonMb=793 fileMb=248 threads=?
+[405s] sample | rssMb=1047 hwmMb=1105 anonMb=798 fileMb=248 threads=?
+[420s] sample | rssMb=1034 hwmMb=1105 anonMb=786 fileMb=248 threads=?
+[435s] sample | rssMb=1034 hwmMb=1105 anonMb=786 fileMb=248 threads=?
+[450s] sample | rssMb=1210 hwmMb=1210 anonMb=929 fileMb=281 threads=?
+[454s] progress 7500/8372 | rssMb=1168 hwmMb=1241 anonMb=876 fileMb=292 threads=?
+[465s] sample | rssMb=1116 hwmMb=1241 anonMb=856 fileMb=259 threads=?
+[480s] sample | rssMb=1686 hwmMb=1686 anonMb=944 fileMb=741 threads=?
+[490s] progress 8000/8372 | rssMb=1998 hwmMb=1998 anonMb=953 fileMb=1045 threads=?
+[495s] sample | rssMb=2129 hwmMb=2129 anonMb=954 fileMb=1174 threads=?
+[510s] sample | rssMb=2516 hwmMb=2516 anonMb=947 fileMb=1569 threads=?
+[525s] sample | rssMb=1178 hwmMb=3000 anonMb=905 fileMb=272 threads=?
+[540s] sample | rssMb=1110 hwmMb=3000 anonMb=870 fileMb=240 threads=?
+[555s] sample | rssMb=1112 hwmMb=3000 anonMb=868 fileMb=243 threads=?
+[564s] progress 8372/8372 | rssMb=1323 hwmMb=3000 anonMb=887 fileMb=435 threads=?
+[564s] finalizing | rssMb=1323 hwmMb=3000 anonMb=887 fileMb=435 threads=?
+[570s] sample | rssMb=1517 hwmMb=3000 anonMb=895 fileMb=621 threads=?
+[571s] indexing done in 570s completed=true clean=true indexed=8372 | rssMb=1107 hwmMb=3000 anonMb=865 fileMb=241 threads=?
+[576s] idle after run +5s (writer still open, as in the app) | rssMb=1107 hwmMb=3000 anonMb=865 fileMb=241 threads=?
+[601s] idle after run +30s (writer still open, as in the app) | rssMb=1107 hwmMb=3000 anonMb=865 fileMb=241 threads=?
+[656s] idle after run +60s (writer still open, as in the app) | rssMb=1107 hwmMb=3000 anonMb=865 fileMb=241 threads=?
+[656s] closeIndexWriter took 3ms | rssMb=1107 hwmMb=3000 anonMb=865 fileMb=241 threads=?
+[676s] +20s after closeIndexWriter | rssMb=1107 hwmMb=3000 anonMb=865 fileMb=241 threads=?
+[676s] engine dispose took 9ms | rssMb=1103 hwmMb=3000 anonMb=865 fileMb=238 threads=?
+[696s] +20s after dispose | rssMb=1103 hwmMb=3000 anonMb=865 fileMb=238 threads=?
