@@ -1,178 +1,300 @@
-   Woah! You appear to be trying to run flutter as root.
-   We strongly recommend running the flutter tool without superuser privileges.
-  /
-📎
-00:00 +0: loading /home/user/otzaria/integration_test/ux_remote_test.dart
-Building Linux application...                                   
-CMake Warning (dev) at /usr/share/cmake-3.28/Modules/FetchContent.cmake:1331 (message):
-  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
-  not set.  The policy's OLD behavior will be used.  When using a URL
-  download, the timestamps of extracted files should preferably be that of
-  the time of extraction, otherwise code that depends on the extracted
-  contents might not be rebuilt if the URL changes.  The OLD behavior
-  preserves the timestamps from the archive instead, but this is usually not
-  what you want.  Update your project to the NEW behavior or specify the
-  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
-  robustness issue.
-Call Stack (most recent call first):
-  CMakeLists.txt:76 (FetchContent_Declare)
-This warning is for project developers.  Use -Wno-dev to suppress it.
-
-✓ Built build/linux/x64/debug/bundle/otzaria
-00:00 +0: ux remote
-INFO: SeforimRepository: Initializing SeforimRepository
-INFO: SeforimRepository: Initialized connection types cache: {COMMENTARY: 1, SUPER_COMMENTARY: 2, TARGUM: 3, REFERENCE: 4, SOURCE: 5, MIDRASH: 6, QUOTATION: 7, MESORAT_HASHAS: 8, EIN_MISHPAT: 9, DIBUR_HAMATCHIL: 10, PARSHANUT: 11, MISHNAH_IN_TALMUD: 12, RELATED: 13, OTHER: 14, LINKER: 15, SIFREI_MITZVOT: 16, ESSAY: 17, ALLUSION: 18, LITURGY: 19, ELUCIDATION: 20, EXPLICATION: 21, LAW: 22, SUMMARY: 23, FOOTNOTES: 24}
-Pdfrx cache directory set to: /tmp
-💾 DatabaseLibraryProvider initialized
-✅ Initialized provider: מסד נתונים
-📁 FileSystemLibraryProvider initialized
-✅ Initialized provider: קבצים
-📚 LibraryProviderManager initialized with 2 providers
-Library providers initialized in FileSystemData
-[UX] 12:40:09 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index tour=skip
-🔎 תאימות אינדקס: compatible (נמצא: 10, נדרש: 12)
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_867efe10f934376a4c9011b98eacc9a7b02ee10e.json
-📁 File does not exist
-📚 [UserBooksDB] Opening user_books.db at /root/.local/share/otzaria/databases/user_books.db
-INFO: SeforimRepository: Initializing SeforimRepository
-INFO: SeforimRepository: Database contains 0 books
-INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
-📚 נקראו 8372 ספרים מאונדקסים מהאינדקס
-INFO: ShamorZachorDataProvider: Loaded 8 top-level categories in isolate (386 relevant books, 8372 total books, 1498 categories).
-INFO: ShamorZachorProgressProvider: Successfully loaded progress: 0 books
-⏱️ Metadata + providers init: 48ms
-📚 Building catalog from מסד נתונים
-💾 Building library catalog from database...
-[BooksCache] Seeded 8372 books from catalog
-⏱️ Transaction (books+categories): 334ms (8372 books, 1498 categories)
-Window resized
-Window moved
-Window moved
-Window resized
-💾 Loaded 1497 categories
-💾 Found 16 root categories
-Window moved
-⏱️ Category tree build: 696ms
-PluginRuntimeDispatcher: Dispatching reader.current_book_changed
-PluginRuntimeDispatcher: Dispatching workspace.changed
-PluginRuntimeDispatcher: Dispatching calendar.date_changed
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-💾 Database catalog built with 1495 categories and 8372 books from DB
-✅ Library catalog built with 16 top-level categories
-⏱️ Total getLibrary: 3118ms
-[GenerationCache] Loaded generations for 8285 books (+0 user books)
-[AcronymsCache] Loaded 41579 acronyms for 6459 books
-💾 Found 11812 links for book "אוצר לעזי רש"י"
-[LibraryUpdate] ERROR in checkForUpdate: שגיאה בקבלת רשימת ה-releases: 403
-#0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
-<asynchronous suspension>
-#1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
-<asynchronous suspension>
-#2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
-<asynchronous suspension>
-#3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
-<asynchronous suspension>
-#4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:408:18)
-<asynchronous suspension>
-#5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
-<asynchronous suspension>
-#6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
-<asynchronous suspension>
-#7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
-<asynchronous suspension>
-
-INFO: BackgroundSyncInitializer: Scheduling background sync in 2 seconds...
-[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
-🗂️ [CacheDB] Opening cache.db at /root/.local/share/otzaria/databases/cache.db
-INFO: SeforimRepository: Initializing SeforimRepository
-INFO: SeforimRepository: Database contains 0 books
-INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
-[UX] 12:40:17 READY
-INFO: BackgroundSyncInitializer: Starting background file sync...
-INFO: BackgroundSyncInitializer: Background sync completed: FileSyncResult(added: 0, updated: 0, categories: 0, skipped: 0, errors: 0, duration: 0s)
-[UX] 12:40:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #117 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:43:16 CMD {"op":"key","combo":"backspace"} => key backspace
+[UX] 12:43:18 CMD {"op":"tap","text":"מראה"} => tap #1031 "מראה" [exact visible text; 1 match(es)]
+[UX] 12:43:18 CMD {"op":"texts","filter":"בפתיחה רגילה"} => TEXTS (1):
+[UX] 12:43:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 51 | focused: #1029 [FOCUSED] "הגדרות ⏎ מראה" @0,40 1461x824
+[UX] 12:43:23 CMD {"op":"scroll","x":700.0,"y":500.0,"dy":300.0} => scroll down x1 at point (700,500)
+[UX] 12:43:25 CMD {"op":"tap","text":"פתיחת פאנל המפרשים בפתיחת ספר"} => tap #1318 "פתיחת פאנל המפרשים בפתיחת ספר ⏎ פאנל המפ…(+33)" [visible text (contains); 1 match(es)]
+[UX] 12:43:27 CMD {"op":"tap","text":"איתור"} => tap #42 "איתור" [exact visible text; 1 match(es)]
+[FindRef] relevance-tie cap truncated 711 → 100
+[UX] 12:43:29 CMD {"op":"type","text":"שבת ב","clear":false} => typed "שבת ב" -> field now "שבת ב"
+[UX] 12:43:31 CMD {"op":"wait","ms":800} => waited
+DEBUG: הוספת טאב חדש - שבת
+PluginRuntimeDispatcher: Dispatching navigation.changed
 PluginRuntimeDispatcher: Dispatching reader.current_book_changed
 PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
-📁 File does not exist
-[UX] 12:40:27 CMD {"op":"tap","node":27} => tap #27 "בבא מציעא"
-[UX] 12:40:29 CMD {"op":"tap","x":271.0,"y":182.0} => tap point (271,182)
-[UX] 12:40:31 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":-5000.0} => scroll up x1 at point (200,600)
-[UX] 12:40:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 87 | focused: #267 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:40:31 CMD {"op":"texts","filter":""} => TEXTS (94):
-[UX] 12:40:32 CMD {"op":"texts","filter":""} => TEXTS (94):
-[UX] 12:40:34 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:40:34 CMD {"op":"dump"} => == screen 1536x864 | nodes 88 | focused: #267 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:40:34 CMD {"op":"texts","filter":""} => TEXTS (105):
-[UX] 12:40:36 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:40:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 88 | focused: #267 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:40:38 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:40:39 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #267 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:40:40 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:40:41 CMD {"op":"dump"} => == screen 1536x864 | nodes 87 | focused: #267 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:40:41 CMD {"op":"texts","filter":""} => TEXTS (105):
-[UX] 12:40:43 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:40:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 87 | focused: #267 [FOCUSED,NO-TEXT] @372,96 1089x763
-[UX] 12:40:43 CMD {"op":"texts","filter":""} => TEXTS (104):
-[UX] 12:40:45 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:40:47 CMD {"op":"tap","x":334.0,"y":182.0} => tap point (334,182)
-[UX] 12:40:49 CMD {"op":"shot","name":"AS7-after-restart-bm"} => shot AS7-after-restart-bm saved
-PluginRuntimeDispatcher: Dispatching workspace.changed
-[UX] 12:40:52 CMD {"op":"tap","node":21} => tap #21 "בבא מציעא עיון"
-DEBUG: החלפת כל הטאבים - 1 טאבים חדשים
-PluginRuntimeDispatcher: Dispatching reader.current_book_changed
-PluginRuntimeDispatcher: Dispatching workspace.changed
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
-📁 File does not exist
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-[UX] 12:40:56 CMD {"op":"tap","text":"ברכות"} => tap #473 "כרטיסייה אחת ⏎ ברכות" [visible text (contains); 1 match(es)]
-[UX] 12:40:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 77 | focused: #564 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:40:58 CMD {"op":"tap","x":271.0,"y":182.0} => tap point (271,182)
-[UX] 12:41:00 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":-5000.0} => scroll up x1 at point (200,600)
-[UX] 12:41:00 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #564 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:00 CMD {"op":"texts","filter":""} => TEXTS (98):
-[UX] 12:41:01 CMD {"op":"texts","filter":""} => TEXTS (98):
-[UX] 12:41:03 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:03 CMD {"op":"dump"} => == screen 1536x864 | nodes 91 | focused: #564 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:05 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 90 | focused: #564 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:07 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:07 CMD {"op":"dump"} => == screen 1536x864 | nodes 91 | focused: #564 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:09 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:09 CMD {"op":"dump"} => == screen 1536x864 | nodes 90 | focused: #564 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:11 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #564 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:13 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:15 CMD {"op":"tap","x":334.0,"y":182.0} => tap point (334,182)
-[UX] 12:41:21 CMD {"op":"tap","text":"איתור"} => tap #42 "איתור" [exact visible text; 1 match(es)]
-[UX] 12:41:24 CMD {"op":"type","text":"סנהדרין ב","clear":false} => typed "סנהדרין ב" -> field now "סנהדרין ב"
-[UX] 12:41:26 CMD {"op":"wait","ms":800} => waited
-DEBUG: הוספת טאב חדש - סנהדרין
-PluginRuntimeDispatcher: Dispatching reader.current_book_changed
-PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_745e18ce49573072834a0da6896b63d07cd1ff69.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
 📁 File does not exist
 PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
 DEBUG: saved: null, returning: 0
-📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_745e18ce49573072834a0da6896b63d07cd1ff69.json
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
 📁 File does not exist
-[UX] 12:41:29 CMD {"op":"tap","text":"סנהדרין דף ב."} => tap #801 "סנהדרין דף ב. ⏎ תלמוד בבלי, סדר נזיקין" [visible text (contains); 1 match(es)]
-[UX] 12:41:31 CMD {"op":"tap","x":10.0,"y":212.0} => tap point (10,212)
-[UX] 12:41:33 CMD {"op":"tap","x":271.0,"y":182.0} => tap point (271,182)
-[UX] 12:41:35 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":-5000.0} => scroll up x1 at point (200,600)
-[UX] 12:41:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 92 | focused: #887 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:36 CMD {"op":"texts","filter":""} => TEXTS (99):
-[UX] 12:41:36 CMD {"op":"texts","filter":""} => TEXTS (99):
-[UX] 12:41:38 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:38 CMD {"op":"dump"} => == screen 1536x864 | nodes 93 | focused: #887 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:40 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:40 CMD {"op":"dump"} => == screen 1536x864 | nodes 94 | focused: #887 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:42 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:42 CMD {"op":"dump"} => == screen 1536x864 | nodes 93 | focused: #887 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:44 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 92 | focused: #887 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:46 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 92 | focused: #887 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
-[UX] 12:41:48 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
-[UX] 12:41:50 CMD {"op":"tap","x":334.0,"y":182.0} => tap point (334,182)
-[UX] 12:41:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 66 | focused: #887 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
+[UX] 12:43:34 CMD {"op":"tap","text":"שבת דף ב."} => tap #1381 "שבת דף ב. ⏎ תלמוד בבלי, סדר מועד" [visible text (contains); 3 match(es)]
+[UX] 12:43:37 CMD {"op":"wait","ms":800} => waited
+[UX] 12:43:37 CMD {"op":"dump"} => == screen 1536x864 | nodes 71 | focused: #1483 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
+[UX] 12:43:37 CMD {"op":"texts","filter":"לא נמצאו"} => TEXTS (1):
+[UX] 12:43:43 CMD {"op":"shot","name":"DEF1-shabbat-panel-auto-open"} => shot DEF1-shabbat-panel-auto-open saved
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[UX] 12:43:45 CMD {"op":"tap","text":"הגדרות"} => tap #52 "הגדרות" [exact visible text; 1 match(es)]
+[UX] 12:43:47 CMD {"op":"tap","text":"כתב"} => tap #1032 "כתב" [exact visible text; 1 match(es)]
+[UX] 12:43:47 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1029 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+[UX] 12:43:52 CMD {"op":"shot","name":"DEF2-font-settings"} => shot DEF2-font-settings saved
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+[UX] 12:43:54 CMD {"op":"tap","node":1507} => tap #1507 "גודל גופן הספר ⏎ 25"
+[UX] 12:43:54 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1029 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+[UX] 12:43:58 CMD {"op":"key","combo":"left"} => key left
+[UX] 12:43:59 CMD {"op":"key","combo":"left"} => key left
+[UX] 12:44:00 CMD {"op":"key","combo":"left"} => key left
+[UX] 12:44:01 CMD {"op":"key","combo":"left"} => key left
+[UX] 12:44:02 CMD {"op":"key","combo":"left"} => key left
+[UX] 12:44:03 CMD {"op":"key","combo":"left"} => key left
+[UX] 12:44:04 CMD {"op":"key","combo":"left"} => key left
+[UX] 12:44:05 CMD {"op":"key","combo":"left"} => key left
+[UX] 12:44:06 CMD {"op":"key","combo":"left"} => key left
+[UX] 12:44:07 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1029 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+[UX] 12:44:11 CMD {"op":"tap","x":900.0,"y":240.0} => tap point (900,240)
+[UX] 12:44:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1029 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+[UX] 12:44:14 CMD {"op":"tap","x":940.0,"y":240.0} => tap point (940,240)
+[UX] 12:44:14 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1029 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+[UX] 12:44:18 CMD {"op":"tap","x":905.0,"y":240.0} => tap point (905,240)
+[UX] 12:44:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1029 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+[UX] 12:44:18 CMD {"op":"tap","text":"שבת, דף ב."} => FAILED: NOT FOUND on screen: "שבת, דף ב."
+[UX] 12:44:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1029 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+[UX] 12:44:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1029 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+[UX] 12:44:21 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1029 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[UX] 12:44:25 CMD {"op":"tap","text":"עיון"} => tap #44 "עיון" [exact visible text; 1 match(es)]
+[UX] 12:44:25 CMD {"op":"dump"} => == screen 1536x864 | nodes 69 | focused: #1483 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
+[UX] 12:44:27 CMD {"op":"shot","name":"DEF2-shabbat-font29"} => shot DEF2-shabbat-font29 saved
+[FindRef] relevance-tie cap truncated 711 → 100
+[UX] 12:44:58 CMD {"op":"tap","text":"איתור"} => tap #42 "איתור" [exact visible text; 1 match(es)]
+[FindRef] relevance-tie cap truncated 503 → 100
+[UX] 12:45:01 CMD {"op":"type","text":"בבא בתרא ב","clear":false} => typed "בבא בתרא ב" -> field now "בבא בתרא ב"
+[UX] 12:45:02 CMD {"op":"wait","ms":800} => waited
+DEBUG: הוספת טאב חדש - בבא בתרא
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_ea0ab41a9eb67998678810260cb1cecb4fa45ed0.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_ea0ab41a9eb67998678810260cb1cecb4fa45ed0.json
+📁 File does not exist
+[UX] 12:45:06 CMD {"op":"tap","text":"בבא בתרא דף ב."} => tap #1687 "בבא בתרא דף ב. ⏎ תלמוד בבלי, סדר נזיקין" [visible text (contains); 2 match(es)]
+[UX] 12:45:08 CMD {"op":"wait","ms":800} => waited
+[UX] 12:45:08 CMD {"op":"dump"} => == screen 1536x864 | nodes 66 | focused: #1768 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:45:10 CMD {"op":"scroll","x":800.0,"y":400.0,"dy":200.0} => scroll down x1 at point (800,400)
+[UX] 12:45:12 CMD {"op":"wait","ms":500} => waited
+[UX] 12:45:14 CMD {"op":"tap","x":215.0,"y":182.0} => tap point (215,182)
+[UX] 12:45:15 CMD {"op":"wait","ms":600} => waited
+[UX] 12:45:15 CMD {"op":"dump"} => == screen 1536x864 | nodes 70 | focused: #1768 [FOCUSED,NO-TEXT] icon=dismiss+checkmark @372,96 1089x763
+[UX] 12:45:18 CMD {"op":"shot","name":"AS8-bb-auto-set"} => shot AS8-bb-auto-set saved
+[UX] 12:45:28 CMD {"op":"errors"} => app errors: 0
+[UX] 12:46:45 CMD {"op":"quit"} => bye
+FINE: ShamorZachorProgressProvider: Disposing ShamorZachorProgressProvider
+06:39 +1: (tearDownAll)
+06:39 +1: All tests passed!
