@@ -21,3 +21,5 @@ update 2026-12-21T13:07:05Z:
 - focused suites: branch 1421/1/1 vs base 1417/1/1 (same root-perm failure)
 - real shots BEFORE done (/tmp), AFTER running
 next: qa-shots/7923-real, prbody/7923-fix
+
+done: prbody/7923-fix 403a8527cff1b5bdc2b0b7421f48a0db89de7825 (branch fix/group-import-errors-7923 @ f8e49134c, shots qa-shots/7923-real 06558d64f) 2026-12-21T13:12:42Z
