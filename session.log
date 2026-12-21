@@ -700,3 +700,276 @@
 13:14:24 CMD {"op":"shot","name":"E08-tabs-side"} => shot E08-tabs-side saved
 13:14:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
 13:14:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:15:01 CMD {"op":"tap","text":"שבת ⏎ שבת, דף עד."} => tap #10696 "שבת ⏎ שבת, דף עד." [exact visible text; 1 match(es)]
+13:15:02 CMD {"op":"dump"} => == screen 1536x864 | nodes 107 | focused: -
+13:15:04 CMD {"op":"tap","node":8899} => tap #8899 ""
+13:15:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 112 | focused: #1069 [field,FOCUSED] "נמצאו 1 תוצאות ⏎ 1/1" value="היו לפניו מיני אוכלין" icon=search+dismiss+alef_mix @941,140 300x724
+13:15:07 CMD {"op":"tap","node":946} => tap #946 "חיפוש ⏎ כרטיסייה 3 מתוך 3"
+13:15:08 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: -
+13:15:12 CMD {"op":"tap","node":1069} => tap #1069 "נמצאו 1 תוצאות ⏎ 1/1"
+13:15:14 CMD {"op":"type","text":"האופה","clear":true} => typed "האופה" -> field now "האופה"
+13:15:15 CMD {"op":"key","combo":"enter"} => key enter
+13:15:17 CMD {"op":"wait","ms":600} => waited
+13:15:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: -
+13:15:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: -
+13:15:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: -
+13:15:25 CMD {"op":"tap","x":1120.0,"y":165.0} => tap point (1120,165)
+13:15:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: #1069 [field,FOCUSED] "נמצאו 1 תוצאות ⏎ 1/1" value="היו לפניו מיני אוכלין" icon=search+dismiss+alef_mix @941,140 300x724
+13:15:28 CMD {"op":"type","text":"האופה","clear":true} => typed "האופה" -> field now "האופה"
+13:15:29 CMD {"op":"key","combo":"enter"} => key enter
+13:15:31 CMD {"op":"wait","ms":600} => waited
+13:15:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 113 | focused: #1069 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:15:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 113 | focused: #1069 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:15:36 CMD {"op":"tap","node":10805} => tap #10805 "והלש והאופה. אמר רב פפא: שבק תנא דידן בי…(+58)"
+13:15:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: -
+13:15:37 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: -
+13:15:39 CMD {"op":"shot","name":"E10-gemara-ofeh"} => shot E10-gemara-ofeh saved
+13:15:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: -
+13:15:45 CMD {"op":"tap","node":10781} => tap #10781 "וְהַלָּשׁ וְהָאוֹפֶה. אָמַר רַב פָּפָּא:…(+122)"
+13:15:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 115 | focused: #1323 [FOCUSED,NO-TEXT] @371,96 428x763
+13:15:52 CMD {"op":"tap","node":10869} => tap #10869 "משנה תורה, הלכות שבת ⏎ משנה תורה, הלכות …(+9)"
+13:15:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 115 | focused: #1323 [FOCUSED,NO-TEXT] @371,96 428x763
+13:15:54 CMD {"op":"dump"} => == screen 1536x864 | nodes 115 | focused: #1323 [FOCUSED,NO-TEXT] @371,96 428x763
+13:15:57 CMD {"op":"scroll","x":120.0,"y":700.0,"dy":400.0} => scroll down x1 at point (120,700)
+13:15:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 114 | focused: #1323 [FOCUSED,NO-TEXT] @371,96 428x763
+13:15:59 CMD {"op":"dump"} => == screen 1536x864 | nodes 114 | focused: #1323 [FOCUSED,NO-TEXT] @371,96 428x763
+13:16:03 CMD {"op":"tap","node":10876} => tap #10876 "(ו) הַמַּתִּיךְ אֶחָד מִמִּינֵי מַתָּכוֹ…(+456)"
+13:16:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 75 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:16:06 CMD {"op":"dump"} => == screen 1536x864 | nodes 75 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:16:08 CMD {"op":"shot","name":"E10-rambam-reused-tab"} => shot E10-rambam-reused-tab saved
+13:16:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 75 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:16:13 CMD {"op":"tap","node":10894} => tap #10894 "(ו) הַמַּתִּיךְ אֶחָד מִמִּינֵי מַתָּכוֹ…(+456)"
+13:16:13 CMD {"op":"texts","filter":""} => TEXTS (70):
+13:16:15 CMD {"op":"scroll","x":150.0,"y":500.0,"dy":600.0} => scroll down x1 at point (150,500)
+13:16:16 CMD {"op":"texts","filter":""} => TEXTS (73):
+13:16:17 CMD {"op":"scroll","x":150.0,"y":500.0,"dy":600.0} => scroll down x1 at point (150,500)
+13:16:18 CMD {"op":"texts","filter":""} => TEXTS (71):
+13:16:20 CMD {"op":"scroll","x":150.0,"y":500.0,"dy":600.0} => scroll down x1 at point (150,500)
+13:16:20 CMD {"op":"texts","filter":""} => TEXTS (67):
+13:16:22 CMD {"op":"scroll","x":150.0,"y":500.0,"dy":600.0} => scroll down x1 at point (150,500)
+13:17:41 icons: hit test failed, listing all icons
+13:17:41 CMD {"op":"tap","node":10698} => tap #10698 "שולחן ערוך, אורח חיים ⏎ שולחן ערוך, אורח…(+5)"
+13:17:41 icons: hit test failed, listing all icons
+13:17:41 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:17:41 CMD {"op":"tap","node":10986} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
+13:17:42 icons: hit test failed, listing all icons
+13:17:42 CMD {"op":"type","text":"שיח","clear":false} => NO FOCUSED TEXT FIELD — click a field first
+13:17:43 CMD {"op":"texts","filter":""} => TEXTS (76):
+13:17:44 icons: hit test failed, listing all icons
+13:17:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:17:45 CMD {"op":"texts","filter":""} => TEXTS (76):
+13:17:48 icons: hit test failed, listing all icons
+13:17:48 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:17:48 CMD {"op":"tap","node":10698} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
+13:17:49 icons: hit test failed, listing all icons
+13:17:49 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:17:49 CMD {"op":"tap","node":10986} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
+13:17:50 icons: hit test failed, listing all icons
+13:17:50 CMD {"op":"type","text":"שיח","clear":false} => NO FOCUSED TEXT FIELD — click a field first
+13:17:50 CMD {"op":"texts","filter":""} => TEXTS (76):
+13:17:52 icons: hit test failed, listing all icons
+13:17:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:17:52 icons: hit test failed, listing all icons
+13:17:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:17:56 icons: hit test failed, listing all icons
+13:17:56 CMD {"op":"wait","ms":1000} => waited
+13:17:57 icons: hit test failed, listing all icons
+13:17:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:17:57 CMD {"op":"errors"} => app errors: 0
+13:18:02 CMD {"op":"shot","name":"E10-sa-tab-shows-rambam"} => shot E10-sa-tab-shows-rambam saved
+13:18:02 icons: hit test failed, listing all icons
+13:18:02 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:18:02 CMD {"op":"tap","node":10700} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
+13:18:04 icons: hit test failed, listing all icons
+13:18:04 CMD {"op":"wait","ms":500} => waited
+13:18:04 icons: hit test failed, listing all icons
+13:18:04 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:18:05 icons: hit test failed, listing all icons
+13:18:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:18:05 CMD {"op":"tap","node":10698} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
+13:18:06 icons: hit test failed, listing all icons
+13:18:06 CMD {"op":"wait","ms":500} => waited
+13:18:07 icons: hit test failed, listing all icons
+13:18:07 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:18:10 icons: hit test failed, listing all icons
+13:18:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:18:14 CMD {"op":"tap","x":1300.0,"y":172.0} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
+13:18:16 icons: hit test failed, listing all icons
+13:18:16 CMD {"op":"wait","ms":500} => waited
+13:18:16 icons: hit test failed, listing all icons
+13:18:16 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:18:17 CMD {"op":"tap","x":1300.0,"y":115.0} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
+13:18:18 icons: hit test failed, listing all icons
+13:18:18 CMD {"op":"wait","ms":500} => waited
+13:18:19 icons: hit test failed, listing all icons
+13:18:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #5864 [FOCUSED,NO-TEXT] @372,96 869x763
+13:18:26 icons: hit test failed, listing all icons
+13:18:26 CMD {"op":"wait","ms":3000} => waited
+13:18:26 CMD {"op":"tap","x":1300.0,"y":153.0} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
+13:18:49 CMD {"op":"quit"} => bye
+13:19:17 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index tour=skip
+13:19:25 READY
+13:19:27 CMD {"op":"dump"} => == screen 1536x864 | nodes 174 | focused: #110 [FOCUSED,NO-TEXT] @372,96 869x763
+13:19:27 CMD {"op":"dump"} => == screen 1536x864 | nodes 174 | focused: #110 [FOCUSED,NO-TEXT] @372,96 869x763
+13:19:30 CMD {"op":"dump"} => == screen 1536x864 | nodes 174 | focused: #110 [FOCUSED,NO-TEXT] @372,96 869x763
+13:19:30 CMD {"op":"dump"} => == screen 1536x864 | nodes 174 | focused: #110 [FOCUSED,NO-TEXT] @372,96 869x763
+13:19:34 CMD {"op":"tap","node":64} => tap #64 ""
+13:19:36 CMD {"op":"type","text":"שיח","clear":false} => typed "שיח" -> field now "שיח"
+13:19:36 CMD {"op":"texts","filter":""} => TEXTS (82):
+13:19:41 CMD {"op":"tap","text":"סימן שיח"} => tap #904 "סימן שיח" [exact visible text; 1 match(es)]
+13:19:41 CMD {"op":"dump"} => == screen 1536x864 | nodes 152 | focused: -
+13:19:42 CMD {"op":"dump"} => == screen 1536x864 | nodes 152 | focused: -
+13:19:44 CMD {"op":"right","node":1062} => right #1062 "אבל אם היה קשור באבוס ורוצה לקשרו בפרה א…(+36)"
+13:19:44 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => FAILED: NOT FOUND on screen: "מפרשים על פסקה זו"
+13:19:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 152 | focused: -
+13:19:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 152 | focused: -
+13:19:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 152 | focused: -
+13:19:48 CMD {"op":"dump"} => == screen 1536x864 | nodes 152 | focused: -
+13:19:53 CMD {"op":"dump"} => == screen 1536x864 | nodes 152 | focused: -
+13:19:53 CMD {"op":"dump"} => == screen 1536x864 | nodes 152 | focused: -
+13:19:55 CMD {"op":"right","node":1070} => right #1070 "(א)"
+13:19:57 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #1445 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
+13:19:58 CMD {"op":"dump"} => == screen 1536x864 | nodes 202 | focused: -
+13:20:02 CMD {"op":"key","combo":"esc"} => key esc
+13:20:03 CMD {"op":"key","combo":"esc"} => key esc
+13:21:05 CMD {"op":"shot","name":"E10-sa-318"} => shot E10-sa-318: TIMEOUT (is shot_watch.sh running?)
+13:21:08 CMD {"op":"tap","node":578} => tap #578 "טור"
+13:21:32 CMD {"op":"dump"} => == screen 1536x864 | nodes 130 | focused: #1564 [FOCUSED,NO-TEXT] @372,96 869x763
+13:21:35 CMD {"op":"tap","node":20} => tap #20 ""
+13:21:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 9 | focused: #1898 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:22:40 CMD {"op":"shot","name":"E11-workspaces-dialog"} => shot E11-workspaces-dialog: TIMEOUT (is shot_watch.sh running?)
+13:22:42 CMD {"op":"tap","node":1901} => tap #1901 ""
+13:22:45 CMD {"op":"type","text":"בורר","clear":true} => typed "בורר" -> field now "בורר"
+13:22:46 CMD {"op":"key","combo":"enter"} => key enter
+13:22:48 CMD {"op":"dump"} => == screen 1536x864 | nodes 9 | focused: #1907 [field,FOCUSED] value="בורר" @949,322 143x36
+13:22:53 CMD {"op":"tap","node":1902} => tap #1902 ""
+13:22:53 CMD {"op":"dump"} => == screen 1536x864 | nodes 9 | focused: #1900 [FOCUSED] "10 כרטיסיות ⏎ בורר" (tooltip-on-hover="שבת שולחן ערוך, אורח חיים טור משנה תורה, הלכות שבת מאירי על …(+62)") icon=lectern+edit+delete @891,194 213x178
+13:22:55 CMD {"op":"tap","text":"שולחן עבודה חדש"} => tap #1904 "שולחן עבודה חדש" [exact visible text; 1 match(es)]
+13:23:00 CMD {"op":"tap","node":1912} => tap #1912 ""
+13:23:01 CMD {"op":"type","text":"אופה","clear":true} => NO FOCUSED TEXT FIELD — click a field first
+13:23:01 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #1900 [FOCUSED] "10 כרטיסיות ⏎ בורר" (tooltip-on-hover="שבת שולחן ערוך, אורח חיים טור משנה תורה, הלכות שבת מאירי על …(+62)") icon=lectern+edit+delete @891,194 213x178
+13:23:03 CMD {"op":"tap","node":1913} => tap #1913 ""
+13:23:04 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #1911 [FOCUSED] "שולחן עבודה 2" icon=lectern+edit+delete @661,194 213x178
+13:23:04 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #1911 [FOCUSED] "שולחן עבודה 2" icon=lectern+edit+delete @661,194 213x178
+13:23:06 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #1911 [FOCUSED] "שולחן עבודה 2" icon=lectern+edit+delete @661,194 213x178
+13:23:06 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #1911 [FOCUSED] "שולחן עבודה 2" icon=lectern+edit+delete @661,194 213x178
+13:23:08 CMD {"op":"tap","node":1921} => tap #1921 ""
+13:23:13 CMD {"op":"tap","node":1924} => tap #1924 ""
+13:23:14 CMD {"op":"type","text":"אופה","clear":true} => typed "אופה" -> field now "אופה"
+13:23:14 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #1924 [field,FOCUSED] value="אופה" @719,322 143x36
+13:23:17 CMD {"op":"tap","node":1913} => tap #1913 ""
+13:23:17 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #1911 [FOCUSED] "אופה" icon=lectern+edit+delete @661,194 213x178
+13:23:21 CMD {"op":"tap","node":1911} => tap #1911 "אופה"
+13:23:27 CMD {"op":"tap","text":"איתור"} => tap #32 "איתור" [exact visible text; 1 match(es)]
+13:23:30 CMD {"op":"type","text":"שבת עד:","clear":false} => typed "שבת עד:" -> field now "שבת עד:"
+13:23:32 CMD {"op":"wait","ms":600} => waited
+13:23:32 CMD {"op":"dump"} => == screen 1536x864 | nodes 22 | focused: #2000 [field,FOCUSED] "מקור" value="שבת עד:" icon=search+dismiss @441,230 654x48
+13:23:48 CMD {"op":"tap","node":2020} => tap #2020 "שבת דף עד: ⏎ תלמוד בבלי, סדר מועד"
+13:23:52 CMD {"op":"wait","ms":600} => waited
+13:23:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 63 | focused: #2100 [FOCUSED,NO-TEXT] @232,96 777x763
+13:23:59 CMD {"op":"tap","text":"איתור"} => tap #32 "איתור" [exact visible text; 1 match(es)]
+13:24:02 CMD {"op":"type","text":"רמבם שבת ט ו","clear":false} => typed "רמבם שבת ט ו" -> field now "רמבם שבת ט ו"
+13:24:03 CMD {"op":"wait","ms":700} => waited
+13:24:04 CMD {"op":"dump"} => == screen 1536x864 | nodes 20 | focused: #3744 [field,FOCUSED] "מקור" value="רמבם שבת ט ו" icon=search+dismiss @441,230 654x48
+13:24:04 CMD {"op":"dump"} => == screen 1536x864 | nodes 20 | focused: #3744 [field,FOCUSED] "מקור" value="רמבם שבת ט ו" icon=search+dismiss @441,230 654x48
+13:24:07 CMD {"op":"tap","node":3798} => tap #3798 "משנה תורה, הלכות שבת, ט, ו ⏎ הלכה, משנה …(+15)"
+13:24:09 CMD {"op":"tap","text":"איתור"} => tap #32 "איתור" [exact visible text; 1 match(es)]
+13:24:12 CMD {"op":"type","text":"שוע או\"ח שיח","clear":false} => typed "שוע או"ח שיח" -> field now "שוע או"ח שיח"
+13:24:14 CMD {"op":"wait","ms":700} => waited
+13:24:14 CMD {"op":"dump"} => == screen 1536x864 | nodes 19 | focused: #3883 [field,FOCUSED] "מקור" value="שוע או"ח שיח" icon=search+dismiss @441,230 654x48
+13:24:14 CMD {"op":"dump"} => == screen 1536x864 | nodes 19 | focused: #3883 [field,FOCUSED] "מקור" value="שוע או"ח שיח" icon=search+dismiss @441,230 654x48
+13:24:17 CMD {"op":"tap","node":3936} => tap #3936 "שולחן ערוך, אורח חיים סימן שיח ⏎ הלכה, ש…(+9)"
+13:24:19 CMD {"op":"tap","text":"איתור"} => tap #32 "איתור" [exact visible text; 1 match(es)]
+13:24:22 CMD {"op":"type","text":"טור או\"ח שיח","clear":false} => typed "טור או"ח שיח" -> field now "טור או"ח שיח"
+13:24:24 CMD {"op":"wait","ms":700} => waited
+13:24:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 16 | focused: #4631 [field,FOCUSED] "מקור" value="טור או"ח שיח" icon=search+dismiss @441,230 654x48
+13:24:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 16 | focused: #4631 [field,FOCUSED] "מקור" value="טור או"ח שיח" icon=search+dismiss @441,230 654x48
+13:24:27 CMD {"op":"tap","node":4681} => tap #4681 "טור אורח חיים סימן שיח ⏎ הלכה, טור"
+13:24:27 CMD {"op":"dump"} => == screen 1536x864 | nodes 122 | focused: #4712 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:25:32 CMD {"op":"shot","name":"E11-ofeh-workspace"} => shot E11-ofeh-workspace: TIMEOUT (is shot_watch.sh running?)
+13:25:34 CMD {"op":"tap","text":"אופה"} => tap #1935 "אופה" [exact visible text; 1 match(es)]
+13:25:37 CMD {"op":"tap","text":"10 כרטיסיות ⏎ בורר"} => tap #5114 "10 כרטיסיות ⏎ בורר" [exact visible text; 1 match(es)]
+13:25:41 CMD {"op":"dump"} => == screen 1536x864 | nodes 130 | focused: #5186 [FOCUSED,NO-TEXT] @372,96 869x763
+13:25:41 CMD {"op":"dump"} => == screen 1536x864 | nodes 130 | focused: #5186 [FOCUSED,NO-TEXT] @372,96 869x763
+13:25:44 CMD {"op":"tap","node":5167} => tap #5167 ""
+13:25:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 140 | focused: #5186 [FOCUSED,NO-TEXT] @372,96 869x763
+13:25:47 CMD {"op":"dump"} => == screen 1536x864 | nodes 140 | focused: #5186 [FOCUSED,NO-TEXT] @372,96 869x763
+13:25:51 CMD {"op":"tap","node":5128} => tap #5128 "שולחן ערוך, אורח חיים ⏎ שולחן ערוך, אורח…(+5)"
+13:25:51 CMD {"op":"dump"} => == screen 1536x864 | nodes 167 | focused: #5882 [field,FOCUSED] "איתור כותרת" icon=search_in_titles @945,148 282x48
+13:25:54 CMD {"op":"tap","node":5950} => tap #5950 ""
+13:25:54 CMD {"op":"dump"} => == screen 1536x864 | nodes 163 | focused: -
+13:25:54 CMD {"op":"dump"} => == screen 1536x864 | nodes 163 | focused: -
+13:25:57 CMD {"op":"tap","node":5133} => tap #5133 "משנה תורה, הלכות שבת ⏎ משנה תורה, הלכות …(+3)"
+13:25:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 76 | focused: #6835 [FOCUSED,NO-TEXT] @372,96 869x763
+13:25:59 CMD {"op":"tap","node":6889} => tap #6889 ""
+13:25:59 CMD {"op":"dump"} => == screen 1536x864 | nodes 82 | focused: #6835 [FOCUSED,NO-TEXT] @372,96 869x763
+13:26:00 CMD {"op":"dump"} => == screen 1536x864 | nodes 82 | focused: #6835 [FOCUSED,NO-TEXT] @372,96 869x763
+13:26:05 CMD {"op":"tap","node":5126} => tap #5126 "שבת ⏎ שבת, דף עד:"
+13:26:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 98 | focused: #7029 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:26:07 CMD {"op":"tap","node":7040} => tap #7040 ""
+13:26:07 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: -
+13:27:13 CMD {"op":"shot","name":"E11-borer-restored"} => shot E11-borer-restored: TIMEOUT (is shot_watch.sh running?)
+13:27:13 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: -
+13:27:14 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: -
+13:27:16 CMD {"op":"tap","node":1935} => tap #1935 "בורר"
+13:27:16 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #8169 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:27:19 CMD {"op":"tap","node":8175} => tap #8175 "4 כרטיסיות ⏎ אופה"
+13:27:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 114 | focused: #8211 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 114 | focused: #8211 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 114 | focused: #8211 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 116 | focused: #8211 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:22 CMD {"op":"tap","node":1935} => tap #1935 "אופה"
+13:27:23 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #8609 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:27:27 CMD {"op":"tap","node":8611} => tap #8611 "10 כרטיסיות ⏎ בורר"
+13:27:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #8654 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:27:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #8654 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:27:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #8654 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:27:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #8654 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:27:30 CMD {"op":"tap","node":1935} => tap #1935 "בורר"
+13:27:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #9734 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:27:34 CMD {"op":"tap","node":9740} => tap #9740 "4 כרטיסיות ⏎ אופה"
+13:27:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 116 | focused: #9776 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 116 | focused: #9776 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 116 | focused: #9776 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 116 | focused: #9776 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:38 CMD {"op":"tap","node":1935} => tap #1935 "אופה"
+13:27:38 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #10174 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:27:43 CMD {"op":"tap","node":10176} => tap #10176 "10 כרטיסיות ⏎ בורר"
+13:27:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #10219 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:27:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #10219 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:27:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #10219 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:27:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #10219 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:27:46 CMD {"op":"tap","node":1935} => tap #1935 "בורר"
+13:27:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #11297 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:27:49 CMD {"op":"tap","node":11303} => tap #11303 "4 כרטיסיות ⏎ אופה"
+13:27:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 114 | focused: #11339 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 114 | focused: #11339 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 116 | focused: #11339 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:51 CMD {"op":"dump"} => == screen 1536x864 | nodes 116 | focused: #11339 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:27:53 CMD {"op":"tap","node":1935} => tap #1935 "אופה"
+13:27:53 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #11737 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:27:57 CMD {"op":"tap","node":11739} => tap #11739 "10 כרטיסיות ⏎ בורר"
+13:27:58 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #11782 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:27:58 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #11782 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:28:02 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #11782 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:28:02 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #11782 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:28:04 CMD {"op":"tap","node":1935} => tap #1935 "בורר"
+13:28:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #12862 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:28:08 CMD {"op":"tap","node":12868} => tap #12868 "4 כרטיסיות ⏎ אופה"
+13:28:08 CMD {"op":"dump"} => == screen 1536x864 | nodes 114 | focused: #12904 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:28:12 CMD {"op":"quit"} => bye
+13:28:33 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index tour=skip
+13:28:41 READY
+13:28:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 122 | focused: #79 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:28:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 122 | focused: #79 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:28:47 CMD {"op":"dump"} => == screen 1536x864 | nodes 122 | focused: #79 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1241x763
+13:28:49 CMD {"op":"tap","node":21} => tap #21 "אופה"
+13:28:49 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #479 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:28:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #479 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+13:28:57 CMD {"op":"tap","node":481} => tap #481 "10 כרטיסיות ⏎ בורר"
+13:28:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 97 | focused: #524 [field,FOCUSED] "נמצאו 2 תוצאות ⏎ 2/2" value="האופה" icon=search+dismiss+alef_mix @941,140 300x724
+13:29:59 CMD {"op":"shot","name":"E11-after-restart"} => shot E11-after-restart: TIMEOUT (is shot_watch.sh running?)
+13:30:01 CMD {"op":"shot","name":"E11-after-restart"} => shot E11-after-restart saved
+13:30:13 CMD {"op":"tap","text":"שולחן ערוך, אורח חיים ⏎ שולחן ערוך, אורח חיים"} => tap #496 "שולחן ערוך, אורח חיים ⏎ שולחן ערוך, אורח…(+5)" [exact visible text; 1 match(es)]
+13:30:13 CMD {"op":"dump"} => == screen 1536x864 | nodes 168 | focused: #1618 [field,FOCUSED] "איתור כותרת" icon=search_in_titles @945,148 282x48
+13:30:26 CMD {"op":"shot","name":"E11-after-restart"} => shot E11-after-restart saved

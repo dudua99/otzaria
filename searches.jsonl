@@ -34,3 +34,10 @@
 {"step":"E06","tool":"חיפוש בתוך הספר","query":"מלאכת בורר","scope":"חיי אדם","n_results":12,"target_rank":2,"clicks_to_open":1,"found":true,"note":"תוצאות מקובצות לפי 'שבת ומועדים, כלל יג/יד/יז'"}
 {"step":"E06","tool":"איתור","query":"אגלי טל","scope":"כל המקורות","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
 {"step":"E06","tool":"איתור כותרת","query":"בורר","scope":"אגלי טל","n_results":2,"target_rank":1,"clicks_to_open":1,"found":true,"note":"כותרת 'מלאכת בורר'"}
+{"step":"E10","tool":"חיפוש בתוך הספר","query":"האופה","scope":"שבת","n_results":2,"target_rank":2,"clicks_to_open":1,"found":true,"note":"עג. (המשנה) ועד: (הסוגיה)"}
+{"step":"E10","tool":"other","query":"קישורים: עין משפט (נשאר דלוק)","scope":"פסקת האופה","n_results":4,"target_rank":4,"clicks_to_open":2,"found":true,"note":"רמב\"ם ט, ו; השו\"ע לא הופיע ברשימה"}
+{"step":"E10","tool":"איתור כותרת","query":"שיח","scope":"שו\"ע או\"ח","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
+{"step":"E11","tool":"איתור","query":"שבת עד:","scope":"כל המקורות","n_results":3,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
+{"step":"E11","tool":"איתור","query":"רמבם שבת ט ו","scope":"כל המקורות","n_results":3,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
+{"step":"E11","tool":"איתור","query":"שוע או\"ח שיח","scope":"כל המקורות","n_results":3,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
+{"step":"E11","tool":"איתור","query":"טור או\"ח שיח","scope":"כל המקורות","n_results":3,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
