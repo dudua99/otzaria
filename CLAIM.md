@@ -1,5 +1,3 @@
 claim fix-7676s
 worker: 99-U9
-start: 2026-12-21T18:11:47Z
-instructions: FIX.md + notes/7676s.md + notes/in/7676.md (research; OCR text only)
-next: download screenshot, OCR heb+eng, match to code
+done: prbody/7676s-fix 1e0813b632906a958bbd5444aa4ac6f6d9f24627 (NOT READY: otzaria.org blocked in cloud, OCR needed locally; candidates mapped)
