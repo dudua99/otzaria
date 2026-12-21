@@ -18,3 +18,4 @@ update 2026-12-21T23:37:34Z:
 done so far: wip: wip/fix-7965b a220bec65. NOT reproduced at 1536x864 with real X11 (xdotool) right-clicks: C04 (find-ref → ד,א selectedIndex=52 → rc → קישורים → שבת כא: → back via tab click → rc x4 + synthetic) and C07 (search → real double-click רש"י → rc x3 + synthetic): menu visible each time, 11-13 entries, panel on-screen
 next: run r8 with semantics enabled (accessibility tree check), then write prbody/7965b-fix NOT READY
 done: prbody/7965b-fix d5365796b (NOT READY: not reproduced; wip/fix-7965b 4c17089ad)
+heartbeat: 2026-12-21T23:49:58Z (loop)
