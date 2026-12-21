@@ -11,3 +11,4 @@ done so far:
 - found regression: touch tap that stops a fling leaves folder (verified on 47f194040, not on dev); fixed in ec8959ca7 (+test, fails on 47f194040)
 - analyze/format/ui_lint clean
 next: related tests branch vs base (test/tools + 5 files) running: /tmp/cl/rb.log /tmp/cl/rbase.log; then merge-tree, BODY/VERDICT
+heartbeat: 2026-12-21T13:25:22Z (related tests branch running, ~1700/2500)
