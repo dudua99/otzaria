@@ -26,3 +26,6 @@ heartbeat 2026-12-21T06:51:46Z
 FINDING (real app, v42, Tur OC line 13, 1000px window): tag DOES open a wrapped line ("כלל [סעיף א]", "הממעיט [סעיף ד]"); static-only fix indented it 8.8px -> restored render-time shrink (tur_seif_gap_fit.dart + _RenderSelectionFillParagraph) -> 835.02/837 like round ו
 wip: wip/fix-4394l-v2 (test 5270a8ffc + fix amended)
 next: suite2 running (test/widgets test/printing test/book_common test/text_book), then shots before/after with /home/user/shots/run.sh, BODY
+heartbeat 2026-12-21T07:19:08Z
+pushed feat/commentary-marker-spacing-4394f 312d97d05..a2faca247 (merge 400d1e63a, test 5270a8ffc, fix a2faca247); shots qa-shots/4394l-real f46c30aec, report prbody/4394l-shots
+next: suite4 (printing/book_common/text_book on a2faca247), then prbody/4394l-fix
