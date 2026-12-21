@@ -12,3 +12,7 @@ done so far (code reading on upstream/dev a1ec75174):
 interrupted: 2026-12-21T21:04:37Z worker U10 stopped (run time budget)
 next: widget test (TextBookScreen toolbar or ResponsiveActionBar with the companion action selected, maxWidth 220) that throws the RenderFlex overflow on base; then the fix above; check other toolbarWidth constants (git grep -n "toolbarWidth:" lib).
 resumed: 2026-12-21T21:04:51Z worker U10 (same worker, time left) — continuing from next:
+heartbeat: 2026-12-21T21:10:55Z
+wip: wip/fix-7967 e0df57eab (branch fix/action-bar-narrow-overflow-7967 pushed)
+running: suites (test/widgets + importers of text_book_screen/bar_button/responsive_action_bar, 58 paths) branch vs ../base
+next: counts, ui_lint, prbody/7967-fix
