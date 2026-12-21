@@ -10,3 +10,9 @@ wip: wip/fix-7923 (local final branch fix/group-import-errors-7923 4 commits)
 - running suites core/user_content_import/settings/library branch vs base
 next: shots? (error snack real app), prbody
 wip moved: wip/fix-7923-2 3903952c6 (history rewritten locally before any final push; wip/fix-7923 obsolete)
+
+update 2026-12-21T12:41:57Z:
+wip: wip/fix-7923-2 f8e49134c
+- ui_snack: no timer for list errors (fix of pending-timer in library_reload_loading_test)
+- running focused suites branch vs base: /tmp/w/run5.sh
+next: prbody (REAL SHOTS NEEDED if no time; harness ready in claim notes)
