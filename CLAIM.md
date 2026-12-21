@@ -19,3 +19,5 @@ progress 2026-12-21T16:16:35Z 99-U10: test #7847 PASSES on 16edfcc33 (2/2), FAIL
 next: compare counts, analyze/format/ui_lint, merge-tree, shots
 progress 2026-12-21T16:22:32Z: analyze/format clean, ui_lint exit 0 no new; merge-tree: no new conflicts vs 41 open PRs (6220/6283/6319 conflict on dev too). Related suites still running. Shots env: /tmp/w/scripts/setup.sh (apt+WPE+lunar libs+libjpeg62+v41 DB) running; harness /tmp/w/harness/shots_7847_test.dart (adapted from prbody/7861b-shots)
 next: suites counts, find a book with 0 commentators in DB, run shots before (a1ec75174)/after (16edfcc33)
+progress 2026-12-21T16:29:31Z: related suites (29 files) branch 421 pass/0 fail, dev 419 pass/0 fail. Shots env OK (Xvfb :99, scripts /tmp/w/scripts/run_phase.sh). BEFORE run OK: יסוד היראה (id 3746, 0 commentators) menu shows entry=1; בראשית available=115 entry=1. Indexing toast visible → downloading v41 index, then rerun both phases. Draft BODY at /tmp/w/out_body/BODY.md (local)
+next: AFTER run, index install, final runs, push qa-shots/7847-real + prbody/7847-shots + fix branch + prbody/7847-fix
