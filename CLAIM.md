@@ -29,3 +29,4 @@ next: suite2 running (test/widgets test/printing test/book_common test/text_book
 heartbeat 2026-12-21T07:19:08Z
 pushed feat/commentary-marker-spacing-4394f 312d97d05..a2faca247 (merge 400d1e63a, test 5270a8ffc, fix a2faca247); shots qa-shots/4394l-real f46c30aec, report prbody/4394l-shots
 next: suite4 (printing/book_common/text_book on a2faca247), then prbody/4394l-fix
+done: prbody/4394l-fix d4b2dd1e6 (branch feat/commentary-marker-spacing-4394f @ a2faca247) 2026-12-21T07:30:28Z
