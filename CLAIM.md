@@ -13,3 +13,5 @@ running 2026-12-21T07:53:11Z: suites -j1 'flutter test -j 1 test/widgets test/pr
 verified: base fails 5 + line_start no-compile; branch without _fitTurSeifGaps -> 2 line_start + 6 QA fail
 heartbeat: 2026-12-21T08:04:58Z (loop)
 heartbeat: 2026-12-21T08:20:01Z (loop)
+takeover: 2026-12-21T17:09:18Z from 4068c7ef1f0b8b7d93a26a8cfc5a9f40467b1f12 (worker 99-U1; stale ~8.8h, no result)
+next: fetch wip/qa-4394l, re-run base fail-check + related suites, analyze/format/ui_lint, merge-tree, write prbody/4394l-qa
