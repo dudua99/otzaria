@@ -8,3 +8,4 @@ done so far:
 - env: Flutter 3.50.1 /opt/flutter, WPE SDK + lunar libs per SHOTS.md, library v41 in ~/.local/share/otzaria/books
 - code reading: default seed = AppSeedColors.darkBrown (brown theme by default); headings use onSurfaceVariant; links readerLink + underline; no explicit decorationColor found yet
 next: real-app probe (integration_test/probe_7404_test.dart, local only) on upstream/dev a1ec75174: open book 418 at 'דף טו', log every underlined span (color/decorationColor) + bordered boxes, sample pixels
+heartbeat: 2026-12-21T06:09:08Z (loop)
