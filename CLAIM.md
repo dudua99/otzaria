@@ -8,3 +8,4 @@ heartbeat 2026-12-21T07:33:31Z
 done so far: env ready (Flutter 3.50.1, WPE+lunar libs, v41 DB+index, qa491 model+vectors staged in semantic-import, all sha256 OK); test integration_test/shots_7686_test.dart written (local only, will be in REPORT)
 running: BEFORE build+run on upstream/dev a1ec75174 (flutter test -d linux), then AFTER a1903d47a
 next: shots smart_inbook + nosmart_inbook both phases, then qa-shots/7686a-real + prbody/7686a-shots
+heartbeat: 2026-12-21T07:48:33Z (loop)
