@@ -2,219 +2,6 @@ Another exception was thrown: Matrix4 entries must be finite.
 Another exception was thrown: Matrix4 entries must be finite.
 Another exception was thrown: Matrix4 entries must be finite.
 Another exception was thrown: Matrix4 entries must be finite.
-[UX] 12:37:18 icons: hit test failed, listing all icons
-[UX] 12:37:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 61 | focused: #3869 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-[UX] 12:37:24 icons: hit test failed, listing all icons
-[UX] 12:37:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 61 | focused: #3869 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-[UX] 12:37:26 CMD {"op":"shot","name":"B07-stuck-transition"} => shot B07-stuck-transition saved
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-[UX] 12:37:26 CMD {"op":"tap","text":"עיון"} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-[UX] 12:37:29 icons: hit test failed, listing all icons
-[UX] 12:37:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 61 | focused: #3869 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-[UX] 12:37:36 CMD {"op":"followers"} => FOLLOWERS:
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
-Another exception was thrown: Matrix4 entries must be finite.
 Another exception was thrown: Matrix4 entries must be finite.
 Another exception was thrown: Matrix4 entries must be finite.
 Another exception was thrown: Matrix4 entries must be finite.
@@ -298,3 +85,218 @@ PluginRuntimeDispatcher: Dispatching settings.changed
 PluginRuntimeDispatcher: Dispatching navigation.changed
 [UX] 12:39:01 CMD {"op":"tap","text":"עיון"} => tap #22 "עיון" [exact visible text; 1 match(es)]
 [UX] 12:39:03 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #276 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:39:37 CMD {"op":"tap","text":"כלים"} => tap #26 "כלים" [exact visible text; 1 match(es)]
+[UX] 12:39:38 CMD {"op":"dump"} => == screen 1536x864 | nodes 104 | focused: #4311 [field,FOCUSED] "חיפוש כלי או תוסף" icon=search @1127,123 308x48
+[UX] 12:39:40 CMD {"op":"dump"} => == screen 1536x864 | nodes 104 | focused: #4311 [field,FOCUSED] "חיפוש כלי או תוסף" icon=search @1127,123 308x48
+DEBUG: הוספת טאב חדש - תיקון קוראים
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+[UX] 12:39:49 CMD {"op":"tap","text":"תיקון קוראים"} => tap #4326 "תיקון קוראים" [exact visible text; 1 match(es)]
+[UX] 12:39:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 54 | focused: #4353 [FOCUSED] "עמוד ⏎ מתוך 245" (tooltip-on-hover="הזן מספר עמוד") @0,40 1461x824
+[UX] 12:39:57 CMD {"op":"shot","name":"B08-tikkun-vayechi"} => shot B08-tikkun-vayechi saved
+[UX] 12:39:59 CMD {"op":"tap","text":"כל הפרשה"} => tap #4358 "כל הפרשה" [exact visible text; 1 match(es)]
+[UX] 12:40:00 CMD {"op":"key","combo":"esc"} => key esc
+[UX] 12:40:05 CMD {"op":"tap","text":"כלים"} => tap #26 "כלים" [exact visible text; 1 match(es)]
+DEBUG: הוספת טאב חדש - גימטריה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+[UX] 12:40:09 CMD {"op":"tap","text":"גימטריה"} => tap #4443 "גימטריה" [exact visible text; 1 match(es)]
+[UX] 12:40:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 34 | focused: #4462 [field,FOCUSED] "חפש גימטריה..." icon=search_in_numbered_list+settings+calculator @0,40 1461x824
+[UX] 12:40:15 CMD {"op":"type","text":"ויחי","clear":false} => typed "ויחי" -> field now "ויחי"
+[UX] 12:40:16 CMD {"op":"key","combo":"enter"} => key enter
+[UX] 12:40:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 36 | focused: #4462 [field,FOCUSED] value="ויחי" icon=search_in_numbered_list+dismiss+settings @0,40 1461x824
+[UX] 12:40:25 CMD {"op":"tap","node":4463} => tap #4463 ""
+[UX] 12:40:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 54 | focused: #4462 [field,FOCUSED] "ערך גימטריה ⏎ 34 ⏎ הוגבל ל-100 תוצאות ⏎ …(+13)" value="ויחי" icon=search_in_numbered_list+dismiss+settings @0,40 1461x824
+[UX] 12:40:31 CMD {"op":"shot","name":"B08-gimatria"} => shot B08-gimatria saved
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+[UX] 12:40:37 CMD {"op":"tap","text":"בראשית"} => tap #4289 "בראשית" [exact visible text; 1 match(es)]
+[UX] 12:40:39 CMD {"op":"tap","text":"עיון"} => tap #22 "עיון" [exact visible text; 1 match(es)]
+[UX] 12:40:42 CMD {"op":"right","node":268} => right #268 "(כח) וַיְחִ֤י יַעֲקֹב֙ בְּאֶ֣רֶץ מִצְרַ֔…(+121)"
+[UX] 12:40:45 CMD {"op":"tap","text":"הוסף סימניה לקטע זה"} => tap #4578 "הוסף סימניה לקטע זה" [exact visible text; 1 match(es)]
+[UX] 12:40:45 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: -
+[UX] 12:40:47 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: -
+[UX] 12:40:52 CMD {"op":"wait","ms":1500} => waited
+[UX] 12:40:54 CMD {"op":"tap","node":10} => tap #10 ""
+[UX] 12:40:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 10 | focused: #4596 [field,FOCUSED] "חפש בסימניות..." icon=search_in_bookmarks+bookmark_multiple+arrow_sort @424,138 688x645
+[UX] 12:41:00 CMD {"op":"right","node":4601} => right #4601 "בראשית ⏎ (כח) ויחי יעקב בארץ מצרים שבע ע…(+3)"
+[UX] 12:41:04 CMD {"op":"tap","text":"ערוך תיאור"} => tap #4607 "ערוך תיאור" [exact visible text; 1 match(es)]
+[UX] 12:41:07 CMD {"op":"type","text":"פרשת השבוע","clear":true} => typed "פרשת השבוע" -> field now "פרשת השבוע"
+[UX] 12:41:09 CMD {"op":"tap","text":"שמור"} => tap #4621 "שמור" [exact visible text; 1 match(es)]
+[UX] 12:41:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 10 | focused: -
+[UX] 12:41:13 CMD {"op":"shot","name":"B08-bookmark-renamed"} => shot B08-bookmark-renamed saved
+[UX] 12:41:14 CMD {"op":"key","combo":"esc"} => key esc
+[UX] 12:41:17 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: -
+[UX] 12:41:18 CMD {"op":"right","node":205} => right #205 "(כט) וַיִּקְרְב֣וּ יְמֵֽי־יִשְׂרָאֵל֮ לָ…(+204)"
+[UX] 12:41:21 CMD {"op":"tap","text":"הערה"} => tap #4627 "הערה" [exact visible text; 1 match(es)]
+[UX] 12:41:22 CMD {"op":"dump"} => == screen 1536x864 | nodes 20 | focused: -
+[UX] 12:41:26 CMD {"op":"tap","text":"כתוב כאן... (CTRL + Enter לשמירה)"} => tap #4671 "כתוב כאן... (CTRL + Enter לשמירה)" [exact visible text; 1 match(es)]
+[UX] 12:41:28 CMD {"op":"type","text":"לזכור: חסד של אמת","clear":false} => NO FOCUSED TEXT FIELD — click a field first
+[UX] 12:41:30 CMD {"op":"tap","text":"שמור"} => tap #4673 "שמור" [exact visible text; 1 match(es)]
+[UX] 12:41:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 19 | focused: -
+[UX] 12:41:33 CMD {"op":"shot","name":"B08-note-saved"} => shot B08-note-saved saved
+[UX] 12:41:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 19 | focused: -
+[UX] 12:41:44 CMD {"op":"tap","text":"כתוב כאן... (CTRL + Enter לשמירה)"} => tap #4671 "כתוב כאן... (CTRL + Enter לשמירה)" [exact visible text; 1 match(es)]
+[UX] 12:41:45 CMD {"op":"dump"} => == screen 1536x864 | nodes 19 | focused: -
+17:35 +0 -1: loading /home/user/otzaria/integration_test/ux_remote_test.dart [E]
+  Failed to load "/home/user/otzaria/integration_test/ux_remote_test.dart": 'package:flutter/src/services/hardware_keyboard.dart': Failed assertion: line 1108 pos 16: 'data.physical != 0 && data.logical != 0': is not true.
+  dart:core                                                    _AssertionError._throwNew
+  package:flutter/src/services/hardware_keyboard.dart 1108:16  KeyEventManager.handleKeyData
+  
+17:35 +0 -1: ux remote - did not complete [E]
+17:35 +0 -1: (tearDownAll) - did not complete [E]
+17:35 +0 -1: Some tests failed.
+
+Failing tests:
+  /home/user/otzaria/integration_test/ux_remote_test.dart: (tearDownAll) (did not complete)
+  /home/user/otzaria/integration_test/ux_remote_test.dart: loading /home/user/otzaria/integration_test/ux_remote_test.dart
+  /home/user/otzaria/integration_test/ux_remote_test.dart: ux remote (did not complete)
+=== run 2 (after harness crash)
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+[UX] 12:46:04 CMD {"op":"tap","text":"הגדל את גודל הטקסט (CTRL + =‎)"} => tap #484 "הגדל את גודל הטקסט (CTRL + =‎)" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:46:06 CMD {"op":"shot","name":"B09-before-close"} => shot B09-before-close saved
+Window close requested
+01:57 +0: ux remote - did not complete [E]
+01:57 +0: (tearDownAll) - did not complete [E]
+01:57 +0: Some tests failed.
+
+Failing tests:
+  /home/user/otzaria/integration_test/ux_remote_test.dart: (tearDownAll) (did not complete)
+  /home/user/otzaria/integration_test/ux_remote_test.dart: ux remote (did not complete)
+No tests were found.
+=== run 3 (after window close / restart)
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+[UX] 12:58:18 CMD {"op":"tap","x":932.0,"y":237.0} => tap point (932,237)
+[UX] 12:58:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 59 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[UX] 12:58:21 CMD {"op":"tap","text":"עיון"} => tap #61 "עיון" [exact visible text; 1 match(es)]
+[UX] 12:58:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 84 | focused: -
+[UX] 12:58:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 84 | focused: -
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_156862b0de71eda0a72c71362a7c8ec8faea7d76.json
+📄 JSON content: {"activeCommentators":["רד\"ק על מלכים א׳","רלב\"ג על מלכים א","מצודת דוד על מלכים א"]}
+✅ Loaded per-book settings for: o__3__מלכים א
+[UX] 12:58:38 CMD {"op":"tap","node":2865} => tap #2865 "מלכים א"
+[UX] 12:58:40 CMD {"op":"dump"} => == screen 1536x864 | nodes 82 | focused: #2990 [FOCUSED,NO-TEXT] @372,96 1089x763
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_0efa131b3ee03a2a752d5a36c8e1762ee7c8054b.json
+📄 JSON content: {"activeCommentators":["ברטנורא על משנה ברכות","תוספות יום טוב על משנה ברכות"]}
+✅ Loaded per-book settings for: o__6__משנה ברכות
+[UX] 12:58:44 CMD {"op":"tap","node":2866} => tap #2866 ""
+[UX] 12:58:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 83 | focused: -
+[UX] 12:58:46 CMD {"op":"hover","node":9} => FAILED: NO NODE #9 on screen
+[UX] 12:58:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 83 | focused: -
+[UX] 12:58:49 CMD {"op":"tap","node":18} => tap #18 ""
+[UX] 12:58:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 15 | focused: #3096 [field,FOCUSED] "חפש בהיסטוריה..." icon=search_in_history+document_text+delete @424,138 688x645
+[UX] 12:58:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 15 | focused: #3096 [field,FOCUSED] "חפש בהיסטוריה..." icon=search_in_history+document_text+delete @424,138 688x645
+DEBUG: הוספת טאב חדש - מלכים א
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_156862b0de71eda0a72c71362a7c8ec8faea7d76.json
+📄 JSON content: {"activeCommentators":["רד\"ק על מלכים א׳","רלב\"ג על מלכים א","מצודת דוד על מלכים א"]}
+✅ Loaded per-book settings for: o__3__מלכים א
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:58:55 CMD {"op":"tap","node":3100} => tap #3100 "מלכים א ⏎ פרק ב"
+[UX] 12:58:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #3209 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+[UX] 12:58:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #3209 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+[UX] 12:58:59 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #3209 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+[UX] 12:59:02 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #3209 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+[UX] 12:59:04 CMD {"op":"right","node":3155} => right #3155 "(ב) אָנֹכִ֣י הֹלֵ֔ךְ בְּדֶ֖רֶךְ כׇּל־הָא…(+40)"
+[UX] 12:59:06 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #3222 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:59:08 CMD {"op":"tap","text":"פתח את חלונית המפרשים"} => tap #3238 "פתח את חלונית המפרשים" [exact visible text; 1 match(es)]
+[UX] 12:59:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 83 | focused: -
+[UX] 12:59:12 CMD {"op":"tap","node":3282} => tap #3282 ""
+[UX] 12:59:13 CMD {"op":"dump"} => == screen 1536x864 | nodes 79 | focused: -
+[UX] 12:59:16 CMD {"op":"shot","name":"BS5-haftara-from-history"} => shot BS5-haftara-from-history saved
+[UX] 13:00:39 CMD {"op":"quit"} => bye
+FINE: ShamorZachorProgressProvider: Disposing ShamorZachorProgressProvider
+12:12 +1: (tearDownAll)
+12:12 +1: All tests passed!

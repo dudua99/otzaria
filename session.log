@@ -1025,3 +1025,51 @@
 12:56:56 CMD {"op":"tap","node":2324} => tap #2324 "חזור לברירת המחדל"
 12:56:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 43 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
 12:56:59 CMD {"op":"tap","text":"עיון"} => tap #61 "עיון" [exact visible text; 1 match(es)]
+12:57:28 CMD {"op":"tap","text":"הגדרות"} => tap #69 "הגדרות" [exact visible text; 1 match(es)]
+12:57:30 CMD {"op":"dump"} => == screen 1536x864 | nodes 43 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:57:32 CMD {"op":"tap","node":2180} => tap #2180 "חיפוש בהגדרות"
+12:57:34 CMD {"op":"type","text":"גודל","clear":true} => typed "גודל" -> field now "גודל"
+12:57:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 31 | focused: #2180 [field,FOCUSED] value="גודל" icon=search_in_settings+dismiss @212,69 260x36
+12:57:39 CMD {"op":"tap","node":2505} => tap #2505 "גודל גופן הספר ⏎ גודל הכתב בספרים ⏎ כתב"
+12:57:40 CMD {"op":"dump"} => == screen 1536x864 | nodes 59 | focused: -
+12:57:46 CMD {"op":"tap","node":2636} => tap #2636 "גודל גופן הספר ⏎ 25"
+12:57:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 59 | focused: -
+12:57:47 CMD {"op":"key","combo":"right"} => key right
+12:57:49 CMD {"op":"key","combo":"right"} => key right
+12:57:50 CMD {"op":"key","combo":"right"} => key right
+12:57:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 59 | focused: #67 [btn,FOCUSED] "הרחבות" icon=puzzle_piece @1462,374 74x58
+12:57:55 CMD {"op":"tap","text":"עיון"} => tap #61 "עיון" [exact visible text; 1 match(es)]
+12:57:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 76 | focused: -
+12:58:00 CMD {"op":"shot","name":"B12-font-38"} => shot B12-font-38 saved
+12:58:06 CMD {"op":"tap","text":"הגדרות"} => tap #69 "הגדרות" [exact visible text; 1 match(es)]
+12:58:10 CMD {"op":"tap","x":980.0,"y":237.0} => tap point (980,237)
+12:58:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 59 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:58:13 CMD {"op":"tap","x":940.0,"y":237.0} => tap point (940,237)
+12:58:13 CMD {"op":"dump"} => == screen 1536x864 | nodes 59 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:58:18 CMD {"op":"tap","x":932.0,"y":237.0} => tap point (932,237)
+12:58:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 59 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:58:21 CMD {"op":"tap","text":"עיון"} => tap #61 "עיון" [exact visible text; 1 match(es)]
+12:58:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 84 | focused: -
+12:58:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 84 | focused: -
+12:58:38 CMD {"op":"tap","node":2865} => tap #2865 "מלכים א"
+12:58:40 CMD {"op":"dump"} => == screen 1536x864 | nodes 82 | focused: #2990 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:58:44 CMD {"op":"tap","node":2866} => tap #2866 ""
+12:58:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 83 | focused: -
+12:58:46 CMD {"op":"hover","node":9} => FAILED: NO NODE #9 on screen
+12:58:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 83 | focused: -
+12:58:49 CMD {"op":"tap","node":18} => tap #18 ""
+12:58:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 15 | focused: #3096 [field,FOCUSED] "חפש בהיסטוריה..." icon=search_in_history+document_text+delete @424,138 688x645
+12:58:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 15 | focused: #3096 [field,FOCUSED] "חפש בהיסטוריה..." icon=search_in_history+document_text+delete @424,138 688x645
+12:58:55 CMD {"op":"tap","node":3100} => tap #3100 "מלכים א ⏎ פרק ב"
+12:58:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #3209 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+12:58:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #3209 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+12:58:59 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #3209 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+12:59:02 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #3209 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+12:59:04 CMD {"op":"right","node":3155} => right #3155 "(ב) אָנֹכִ֣י הֹלֵ֔ךְ בְּדֶ֖רֶךְ כׇּל־הָא…(+40)"
+12:59:06 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #3222 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
+12:59:08 CMD {"op":"tap","text":"פתח את חלונית המפרשים"} => tap #3238 "פתח את חלונית המפרשים" [exact visible text; 1 match(es)]
+12:59:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 83 | focused: -
+12:59:12 CMD {"op":"tap","node":3282} => tap #3282 ""
+12:59:13 CMD {"op":"dump"} => == screen 1536x864 | nodes 79 | focused: -
+12:59:16 CMD {"op":"shot","name":"BS5-haftara-from-history"} => shot BS5-haftara-from-history saved
+13:00:39 CMD {"op":"quit"} => bye
