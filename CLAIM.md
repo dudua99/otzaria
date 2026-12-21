@@ -17,3 +17,5 @@ update 2026-12-21T11:18:37Z:
 - related tests: branch 371 pass; base 49b44b8a2 370 pass (same files). ui_lint 0 new. analyze/format clean.
 - building real Linux app for shots (BEFORE=49b44b8a2, AFTER=wip head); harness /tmp-only (copy in prbody report later)
 next: shots after, qa-shots/7074i-real, prbody/7074i-fix (BODY section "## אייקון (21.12)", REPLY.md)
+
+done: prbody/7074i-fix 4ccf2103a (branch feat/nav-rail-toggle-6996v4 @ 1b49d43f4, shots qa-shots/7074i-real 96a50f966) 2026-12-21T11:32:29Z
