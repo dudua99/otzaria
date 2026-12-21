@@ -15,3 +15,4 @@ note 2026-12-21T20:40:23Z: 7928b is now upstream PR #7999 (dudua99) — it touch
 takeover: 2026-12-21T21:56:36Z from 73199eb91928507ca34688da37d8021e061a6cec by worker 99-U8
 next: read notes, real-app repro setup per SHOTS.md
 heartbeat: 2026-12-21T21:58:46Z 99-U8 — env setup running (/tmp/w/env/setup.sh: apt+WPE+lunar libs; flutter 3.50.1 at /opt/flutter OK; library v44 download /tmp/w/lib/dl.sh with manifest sha). Plan: real-app harness integration_test/shots_7965_test.dart based on wip/shots-7961r (scenario C = search + double-tap result) → right-click the highlighted line, log FlutterError + menu panel state.
+heartbeat: 2026-12-21T22:03:39Z 99-U8 — first real-app build+run: bash /tmp/w/run.sh r1 S (harness integration_test/shots_7965_test.dart + local [CMDBG] debugPrints in context_menu_region.dart)
