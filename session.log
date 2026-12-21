@@ -337,3 +337,140 @@
 12:45:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 57 | focused: #5721 [field,FOCUSED] "איתור ספר…" icon=search @1230,140 217x48
 12:45:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 57 | focused: #5721 [field,FOCUSED] "איתור ספר…" icon=search @1230,140 217x48
 12:45:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 57 | focused: #5721 [field,FOCUSED] "איתור ספר…" icon=search @1230,140 217x48
+12:45:48 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #5712 "ערוך חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:45:50 CMD {"op":"tap","text":"ברירות מחדל לחיפוש"} => tap #6595 "ברירות מחדל לחיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:45:56 CMD {"op":"shot","name":"C11-search-defaults-menu"} => shot C11-search-defaults-menu saved
+12:45:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 33 | focused: -
+12:45:59 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 33 | focused: -
+12:46:04 CMD {"op":"tap","text":"קביעת ברירת מחדל לחיפוש רגיל"} => tap #6605 "קביעת ברירת מחדל לחיפוש רגיל" [exact visible text; 1 match(es)]
+12:46:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 33 | focused: #6605 [collapsed,FOCUSED] "קביעת ברירת מחדל לחיפוש רגיל" icon=options+arrow_right @834,658 278x36
+12:46:12 CMD {"op":"hover","text":"קביעת ברירת מחדל לחיפוש רגיל"} => hover #6605 "קביעת ברירת מחדל לחיפוש רגיל" [exact visible text; 1 match(es)]
+12:46:12 CMD {"op":"texts","filter":""} => TEXTS (139):
+12:46:18 CMD {"op":"shot","name":"C11-search-defaults-sub"} => shot C11-search-defaults-sub saved
+12:46:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 40 | focused: #6605 [expanded,FOCUSED] "קביעת ברירת מחדל לחיפוש רגיל" icon=options+arrow_right @834,658 278x36
+12:46:26 CMD {"op":"tap","node":6647} => tap #6647 "שגיאות כתיב"
+12:46:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 30 | focused: -
+12:46:33 CMD {"op":"tap","text":"סגור"} => tap #6562 "סגור" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:46:35 CMD {"op":"tap","text":"חיפוש"} => tap #24 "חיפוש" [exact visible text; 1 match(es)]
+12:46:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 27 | focused: #6676 [field,FOCUSED] "חיפוש" value="לָמָּה פָּרָשָׁה זוֹ סְתוּמָה" (tooltip-on-hover="הקלד מילות חיפוש ולחץ Enter או על סמל החיפוש כדי לבצע חיפוש.") icon=search+history+dismiss @440,190 656x48
+12:46:38 CMD {"op":"type","text":"למה פרשה זו סתומא","clear":true} => typed "למה פרשה זו סתומא" -> field now "למה פרשה זו סתומא"
+12:46:40 CMD {"op":"key","combo":"enter"} => key enter
+12:46:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 49 | focused: #6702 [FOCUSED] "חיפוש ⏎ 0/0 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+12:46:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 49 | focused: #6702 [FOCUSED] "חיפוש ⏎ 0/0 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+12:46:50 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #6724 "ערוך חיפוש" [exact visible text; 1 match(es)]
+12:46:52 CMD {"op":"tap","text":"ברירות מחדל לחיפוש"} => tap #6767 "ברירות מחדל לחיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:46:56 CMD {"op":"hover","text":"קביעת ברירת מחדל לחיפוש רגיל"} => hover #6777 "קביעת ברירת מחדל לחיפוש רגיל" [exact visible text; 1 match(es)]
+12:46:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 37 | focused: #6777 [expanded,FOCUSED] "קביעת ברירת מחדל לחיפוש רגיל" icon=options+arrow_right @834,658 278x36
+12:46:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 37 | focused: #6777 [expanded,FOCUSED] "קביעת ברירת מחדל לחיפוש רגיל" icon=options+arrow_right @834,658 278x36
+12:47:03 CMD {"op":"tap","x":700.0,"y":596.0} => tap point (700,596)
+12:47:05 CMD {"op":"tap","text":"ברירות מחדל לחיפוש"} => tap #6767 "ברירות מחדל לחיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:47:09 CMD {"op":"hover","text":"קביעת ברירת מחדל לחיפוש רגיל"} => hover #6811 "קביעת ברירת מחדל לחיפוש רגיל" [exact visible text; 1 match(es)]
+12:47:09 CMD {"op":"dump"} => == screen 1536x864 | nodes 37 | focused: #6811 [expanded,FOCUSED] "קביעת ברירת מחדל לחיפוש רגיל" icon=options+arrow_right @834,658 278x36
+12:47:09 CMD {"op":"dump"} => == screen 1536x864 | nodes 37 | focused: #6811 [expanded,FOCUSED] "קביעת ברירת מחדל לחיפוש רגיל" icon=options+arrow_right @834,658 278x36
+12:47:16 CMD {"op":"key","combo":"left"} => key left
+12:47:17 CMD {"op":"key","combo":"down"} => key down
+12:47:18 CMD {"op":"key","combo":"down"} => key down
+12:47:19 CMD {"op":"key","combo":"down"} => key down
+12:47:20 CMD {"op":"key","combo":"down"} => key down
+12:47:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 37 | focused: #6830 [unchecked,FOCUSED] "שגיאות כתיב" @566,578 268x36
+12:47:25 CMD {"op":"key","combo":"enter"} => key enter
+12:47:27 CMD {"op":"tap","text":"ברירות מחדל לחיפוש"} => tap #6767 "ברירות מחדל לחיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:47:27 CMD {"op":"hover","text":"קביעת ברירת מחדל לחיפוש רגיל"} => FAILED: NOT FOUND on screen: "קביעת ברירת מחדל לחיפוש רגיל"
+12:47:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 33 | focused: -
+12:47:34 CMD {"op":"key","combo":"esc"} => key esc
+12:47:34 CMD {"op":"dump"} => == screen 1536x864 | nodes 48 | focused: -
+12:47:34 CMD {"op":"tap","text":"עדכן חיפוש"} => FAILED: NOT FOUND on screen: "עדכן חיפוש"
+12:47:38 CMD {"op":"dump"} => == screen 1536x864 | nodes 48 | focused: -
+12:47:38 CMD {"op":"dump"} => == screen 1536x864 | nodes 48 | focused: -
+12:47:43 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #6724 "ערוך חיפוש" [exact visible text; 1 match(es)]
+12:47:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 28 | focused: #6864 [field,FOCUSED] "חיפוש" value="למה פרשה זו סתומא" (tooltip-on-hover="הקלד מילות חיפוש ולחץ Enter או על סמל החיפוש כדי לבצע חיפוש.") icon=search+arrow_reset+history @440,190 656x48
+12:47:49 CMD {"op":"tap","text":"אפשרויות נוספות"} => tap #6883 "אפשרויות נוספות" [exact visible text; 1 match(es)]
+12:47:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 34 | focused: -
+12:47:57 CMD {"op":"tap","node":6896} => tap #6896 "שגיאות כתיב"
+12:47:59 CMD {"op":"tap","text":"עדכן חיפוש"} => tap #6887 "עדכן חיפוש" [exact visible text; 1 match(es)]
+12:48:02 CMD {"op":"dump"} => == screen 1536x864 | nodes 79 | focused: -
+12:48:03 CMD {"op":"dump"} => == screen 1536x864 | nodes 79 | focused: -
+12:48:10 CMD {"op":"shot","name":"C11-typo-fixed"} => shot C11-typo-fixed saved
+12:48:11 CMD {"op":"key","combo":"ctrl+w"} => key ctrl+w
+12:48:14 CMD {"op":"tap","text":"חיפוש"} => tap #24 "חיפוש" [exact visible text; 1 match(es)]
+12:48:16 CMD {"op":"tap","text":"אפשרויות נוספות"} => tap #6984 "אפשרויות נוספות" [exact visible text; 1 match(es)]
+12:48:16 CMD {"op":"dump"} => == screen 1536x864 | nodes 27 | focused: -
+12:48:17 CMD {"op":"dump"} => == screen 1536x864 | nodes 27 | focused: -
+12:48:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 27 | focused: -
+12:48:25 CMD {"op":"tap","text":"אפשרויות נוספות"} => tap #6984 "אפשרויות נוספות" [exact visible text; 1 match(es)]
+12:48:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 33 | focused: -
+12:48:33 CMD {"op":"tap","node":6998} => tap #6998 "שגיאות כתיב"
+12:48:37 CMD {"op":"type","text":"דרך ארץ קדמה לתורה","clear":true} => typed "דרך ארץ קדמה לתורה" -> field now "דרך ארץ קדמה לתורה"
+12:48:39 CMD {"op":"tap","x":768.0,"y":278.0} => tap point (768,278)
+12:48:41 CMD {"op":"tap","x":768.0,"y":278.0} => tap point (768,278)
+12:48:44 CMD {"op":"tap","x":768.0,"y":278.0} => tap point (768,278)
+12:48:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 36 | focused: -
+12:48:46 CMD {"op":"tap","text":"חפש"} => tap #6994 "חפש" [exact visible text; 1 match(es)]
+12:48:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #7013 [FOCUSED] "חיפוש ⏎ 100/107 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+12:48:50 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #7013 [FOCUSED] "חיפוש ⏎ 100/107 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+12:48:54 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #7013 [FOCUSED] "חיפוש ⏎ 100/107 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+12:48:57 CMD {"op":"tap","text":"מדרש"} => tap #7028 "מדרש ⏎ (1)" [visible text (contains); 1 match(es)]
+12:48:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 71 | focused: #7013 [FOCUSED] "חיפוש ⏎ 1/1 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+12:49:05 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #7015 "ערוך חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:49:07 CMD {"op":"tap","text":"ברירות מחדל לחיפוש"} => tap #7116 "ברירות מחדל לחיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:49:11 CMD {"op":"hover","text":"קביעת ברירת מחדל לחיפוש רגיל"} => hover #7126 "קביעת ברירת מחדל לחיפוש רגיל" [exact visible text; 1 match(es)]
+12:49:12 CMD {"op":"key","combo":"left"} => key left
+12:49:13 CMD {"op":"key","combo":"down"} => key down
+12:49:14 CMD {"op":"key","combo":"down"} => key down
+12:49:15 CMD {"op":"key","combo":"down"} => key down
+12:49:16 CMD {"op":"key","combo":"down"} => key down
+12:49:16 CMD {"op":"dump"} => == screen 1536x864 | nodes 40 | focused: #7145 [checked,FOCUSED] "שגיאות כתיב" @566,578 268x36
+12:49:21 CMD {"op":"key","combo":"enter"} => key enter
+12:49:21 CMD {"op":"dump"} => == screen 1536x864 | nodes 40 | focused: #7145 [unchecked,FOCUSED] "שגיאות כתיב" @566,578 268x36
+12:49:22 CMD {"op":"key","combo":"esc"} => key esc
+12:49:24 CMD {"op":"key","combo":"esc"} => key esc
+12:49:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 71 | focused: #7013 [FOCUSED] "חיפוש ⏎ 1/1 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+12:52:20 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index tour=skip
+12:52:29 READY
+12:52:33 CMD {"op":"tap","text":"הגדרות"} => tap #70 "הגדרות" [exact visible text; 1 match(es)]
+12:52:33 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: -
+12:52:39 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: -
+12:52:45 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: -
+12:52:56 CMD {"op":"tap","text":"עיון"} => tap #62 "עיון" [exact visible text; 1 match(es)]
+12:52:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 71 | focused: #75 [FOCUSED] "חיפוש ⏎ 1/1 תוצאות" (tooltip-on-hover="מיון") @0,40 1461x824
+12:53:05 CMD {"op":"tap","node":207} => tap #207 "שולחן ערוך, אורח חיים"
+12:53:07 CMD {"op":"dump"} => == screen 1536x864 | nodes 190 | focused: #266 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:53:12 CMD {"op":"tap","text":"כווץ את כל המפרשים"} => tap #239 "כווץ את כל המפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:53:13 CMD {"op":"dump"} => == screen 1536x864 | nodes 181 | focused: #266 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:53:15 CMD {"op":"tap","text":"הרחב את כל המפרשים"} => tap #239 "הרחב את כל המפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:53:17 CMD {"op":"shot","name":"CS5-after-restart"} => shot CS5-after-restart saved
+12:53:25 CMD {"op":"tap","text":"הגדרות"} => tap #70 "הגדרות" [exact visible text; 1 match(es)]
+12:53:27 CMD {"op":"tap","text":"חיפוש בהגדרות"} => tap #143 "חיפוש בהגדרות" [exact visible text; 1 match(es)]
+12:53:29 CMD {"op":"type","text":"תוצאות","clear":false} => typed "תוצאות" -> field now "תוצאות"
+12:53:30 CMD {"op":"texts","filter":""} => TEXTS (58):
+12:53:36 CMD {"op":"tap","text":"חיפוש בהגדרות"} => tap "חיפוש בהגדרות" [paragraph text (exact, not a semantics node); 1 match(es)]
+12:53:39 CMD {"op":"type","text":"תצוגה מקדימה","clear":true} => typed "תצוגה מקדימה" -> field now "תצוגה מקדימה"
+12:53:41 CMD {"op":"texts","filter":""} => TEXTS (43):
+12:53:43 CMD {"op":"tap","text":"חיפוש בהגדרות"} => tap "חיפוש בהגדרות" [paragraph text (exact, not a semantics node); 1 match(es)]
+12:53:44 CMD {"op":"type","text":"לחיצה","clear":true} => typed "לחיצה" -> field now "לחיצה"
+12:53:46 CMD {"op":"texts","filter":""} => TEXTS (41):
+12:53:47 CMD {"op":"tap","text":"חיפוש בהגדרות"} => tap "חיפוש בהגדרות" [paragraph text (exact, not a semantics node); 1 match(es)]
+12:53:49 CMD {"op":"type","text":"מיון","clear":true} => typed "מיון" -> field now "מיון"
+12:53:50 CMD {"op":"texts","filter":""} => TEXTS (43):
+12:54:24 CMD {"op":"tap","text":"חיפוש"} => tap #64 "חיפוש" [exact visible text; 1 match(es)]
+12:54:27 CMD {"op":"type","text":"אבות סימן לבנים@תנחומא","clear":true} => typed "אבות סימן לבנים@תנחומא" -> field now "אבות סימן לבנים@תנחומא"
+12:54:29 CMD {"op":"key","combo":"enter"} => key enter
+12:54:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 53 | focused: #942 [FOCUSED] "חיפוש ⏎ 0/0 תוצאות ⏎ החיפוש הוגבל לקטגור…(+11)" (tooltip-on-hover="מיון") @0,40 1461x824
+12:54:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 53 | focused: #942 [FOCUSED] "חיפוש ⏎ 0/0 תוצאות ⏎ החיפוש הוגבל לקטגור…(+11)" (tooltip-on-hover="מיון") @0,40 1461x824
+12:54:37 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #965 "ערוך חיפוש" [exact visible text; 1 match(es)]
+12:54:41 CMD {"op":"type","text":"סימן לבנים@תנחומא","clear":true} => typed "סימן לבנים@תנחומא" -> field now "סימן לבנים@תנחומא"
+12:54:42 CMD {"op":"key","combo":"enter"} => key enter
+12:54:44 CMD {"op":"dump"} => == screen 1536x864 | nodes 60 | focused: -
+12:54:45 CMD {"op":"dump"} => == screen 1536x864 | nodes 60 | focused: -
+12:54:52 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #944 "ערוך חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:54:55 CMD {"op":"type","text":"לאבות סימן@תנחומא","clear":true} => typed "לאבות סימן@תנחומא" -> field now "לאבות סימן@תנחומא"
+12:54:56 CMD {"op":"key","combo":"enter"} => key enter
+12:54:58 CMD {"op":"dump"} => == screen 1536x864 | nodes 53 | focused: -
+12:54:59 CMD {"op":"dump"} => == screen 1536x864 | nodes 53 | focused: -
+12:55:04 CMD {"op":"tap","text":"ערוך חיפוש"} => tap #1124 "ערוך חיפוש" [exact visible text; 2 match(es)]
+12:55:05 CMD {"op":"type","text":"סימן לבניו@תנחומא","clear":true} => NO FOCUSED TEXT FIELD — click a field first
+12:55:06 CMD {"op":"key","combo":"enter"} => key enter
+12:55:09 CMD {"op":"dump"} => == screen 1536x864 | nodes 52 | focused: -
+12:55:09 CMD {"op":"dump"} => == screen 1536x864 | nodes 52 | focused: -
+12:55:12 CMD {"op":"shot","name":"C06b-tanchuma"} => shot C06b-tanchuma saved
+12:55:34 CMD {"op":"errors"} => app errors: 0
