@@ -9,3 +9,4 @@ heartbeat: 2026-12-21T19:44:17Z
 heartbeat: 2026-12-21T19:44:20Z (loop) QA 7990 running suites + shots
 heartbeat: 2026-12-21T19:59:23Z (loop) QA 7990 running suites + shots
 heartbeat: 2026-12-21T20:14:27Z (loop) QA 7990 running suites + shots
+done: prbody/7990-qa 6d0a510 (branch @ 905885ef5, shots qa-shots/7990-real 8fb186e6b) 2026-12-21T20:17:37Z
