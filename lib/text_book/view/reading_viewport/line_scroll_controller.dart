@@ -293,6 +293,10 @@ class LineScrollController {
 
   /// העוגן מהמדידה האחרונה — נשמר כמספר שורה, כי הפריסה עשויה להשתנות אחריה.
   ReadingAnchor? _measuredAnchor;
+
+  /// היעד שהניווט האחרון נחת בו. נשאר המיקום גם במדידות שאחרי הנחיתה (שינוי
+  /// גובה של פריט, מפרשים שנפתחים מתחתיו) כל עוד הוא במקום שבו נחת (#7261).
+  _Target? _landed;
   bool _userScrollActive = false;
   bool _disposed = false;
 
@@ -381,6 +385,7 @@ class LineScrollController {
   Future<void> _navigate(_Target target) {
     _navigationEpoch.value++;
     _activeTarget = target;
+    _landed = null;
     _awaitingLoad = null;
     _publish(
       ReadingPosition.target(
@@ -445,6 +450,13 @@ class LineScrollController {
     _pending = target;
   }
 
+  /// הרשימה נבנית כשהיא פתוחה ב-[anchor] (פתיחת טאב במקום מסוים): המקום הזה
+  /// הוא יעד שנחת, כמו אחרי ניווט.
+  void openedAt(ReadingAnchor anchor) {
+    if (_pending != null || _activeTarget != null || _landed != null) return;
+    _landed = _Target.anchor(anchor);
+  }
+
   /// מיקום שדווח מקורא חיצוני; [viewHint] נשמר בעוגן (ראו [ReadingAnchor.viewHint]).
   void reportExternalLine(
     int line, {
@@ -467,6 +479,7 @@ class LineScrollController {
   void _forgetMeasured() {
     _measuredSegments = null;
     _measuredAnchor = null;
+    _landed = null;
   }
 
   /// לעטיפת רשימת הקורא: מבחין בין גלילת משתמש לבין ניווט ושינויי גובה.
@@ -515,6 +528,11 @@ class LineScrollController {
   ReadingAnchor? captureAnchor() {
     final target = _pending ?? _activeTarget ?? _awaitingLoad;
     if (target != null) return target.anchor;
+    // היעד שנחת הוא עדיין המיקום: העוגן שלו, ולא השורה שעל קו 5% (#7961).
+    final landed = _landed;
+    if (landed != null && _position.value?.topLine == landed.line) {
+      return landed.anchor;
+    }
     final segments = _segments;
     if (segments == null || _external != null) {
       if (_external == null && _measuredAnchor != null) return _measuredAnchor;
@@ -660,7 +678,8 @@ class LineScrollController {
         return;
       }
     }
-    _measure(landed: target);
+    _landed = target;
+    _measure();
   }
 
   ItemPosition? _positionOf(int item) => positionsListener.itemPositions.value
@@ -760,10 +779,11 @@ class LineScrollController {
     _measuredSegments = segments;
   }
 
-  /// [landed] — יעד שהניווט נחת בו הוא המיקום, גם כשנעצר מעל קו העוגן (ראש
+  /// [_landed] — יעד שהניווט נחת בו הוא המיקום, גם כשנעצר מעל קו העוגן (ראש
   /// הספר, שורה קצרה שיושרה ל-0), מתחתיו (סוף הספר) או חולק שורת תצוגה עם
   /// שורות קודמות.
-  void _measure({_Target? landed}) {
+  void _measure() {
+    final landed = _landed;
     final segments = _segments;
     if (segments == null || segments.isEmpty) return;
     final positions = positionsListener.itemPositions.value.toList();

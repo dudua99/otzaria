@@ -22,8 +22,8 @@ import '../../../test_helpers/reading_toc.dart';
 import '../../../test_helpers/stub_personal_notes_bloc.dart';
 import '../../../test_helpers/stub_settings_bloc.dart';
 
-/// issue #7961 — אחרי קפיצה, המיקום הנוכחי (כותרת, tab.index) הוא היעד ולא
-/// הקטע שלפניו: גם כשהיעד בסוף הספר ולא הגיע לקו העוגן, וגם כשקפיצה
+/// issue #7961 — אחרי קפיצה, המיקום הנוכחי (כותרת, tab.index, העוגן להיסטוריה)
+/// הוא היעד ולא הקטע שלפניו: גם כשהיעד בסוף הספר ולא הגיע לקו העוגן, וגם כשקפיצה
 /// מתוצאת חיפוש מיישרת את המילה ל-0.35 ומעליה נשארות שורות של הקטע הקודם.
 const int _chapters = 30;
 const int _verses = 10;
@@ -152,27 +152,57 @@ void main() {
     await Settings.init(cacheProvider: MemoryCacheProvider());
   });
 
+  Future<void> searchJump(
+    _Fixture fixture,
+    WidgetTester tester,
+    int line,
+  ) async {
+    final navigation = fixture.lines.scrollToLine(
+      line,
+      alignment: kSearchResultAnchorAlignment,
+      intraLineFraction: 0.5,
+    );
+    await tester.pumpAndSettle();
+    await navigation;
+  }
+
+  void expectAtTarget(_Fixture fixture, int target) {
+    expect(fixture.lines.position.value?.topLine, target);
+    expect(fixture.tab.index, target);
+    expect(fixture.lines.captureAnchor()?.line, target);
+  }
+
   for (final continuous in [false, true]) {
     final mode = continuous ? 'רציף' : 'רגיל';
+    final last = _line(_chapters, 0);
+
+    testWidgets('טאב שנפתח בפרק האחרון, הקצר ממסך: המיקום הוא היעד ($mode)', (
+      tester,
+    ) async {
+      final fixture = await _mount(
+        tester,
+        _state(continuous: continuous),
+        index: last,
+      );
+
+      expect(
+        _lineEdge(fixture, last)!,
+        greaterThan(kReadingAnchorAlignment + 0.01),
+        reason: 'סוף הספר: היעד לא מגיע לקו העוגן',
+      );
+      expectAtTarget(fixture, last);
+    });
 
     testWidgets('קפיצה לפרק האחרון, הקצר ממסך: המיקום הוא היעד ($mode)', (
       tester,
     ) async {
       final fixture = await _mount(tester, _state(continuous: continuous));
-      final target = _line(_chapters, 0);
 
-      final navigation = fixture.lines.scrollToLine(target);
+      final navigation = fixture.lines.scrollToLine(last);
       await tester.pumpAndSettle();
       await navigation;
 
-      final edge = _lineEdge(fixture, target)!;
-      expect(
-        edge,
-        greaterThan(kReadingAnchorAlignment + 0.01),
-        reason: 'סוף הספר: היעד לא מגיע לקו העוגן',
-      );
-      expect(fixture.lines.position.value?.topLine, target);
-      expect(fixture.tab.index, target);
+      expectAtTarget(fixture, last);
     });
 
     testWidgets(
@@ -183,20 +213,20 @@ void main() {
         final fixture = await _mount(tester, _state(continuous: continuous));
         final target = _line(21, 1);
 
-        final navigation = fixture.lines.scrollToLine(
-          target,
-          alignment: kSearchResultAnchorAlignment,
-          intraLineFraction: 0.5,
-        );
-        await tester.pumpAndSettle();
-        await navigation;
+        await searchJump(fixture, tester, target);
 
         expect(
           _lineEdge(fixture, target),
           lessThan(kSearchResultAnchorAlignment),
         );
-        expect(fixture.lines.position.value?.topLine, target);
-        expect(fixture.tab.index, target);
+        expectAtTarget(fixture, target);
+
+        // מדידה נוספת בלי גלילה (פריסה חדשה) משאירה את היעד.
+        fixture.bloc.emitForTest(
+          _state(continuous: continuous).copyWith(contentVersion: 2),
+        );
+        await tester.pumpAndSettle();
+        expectAtTarget(fixture, target);
       },
     );
 
@@ -205,13 +235,7 @@ void main() {
     ) async {
       final fixture = await _mount(tester, _state(continuous: continuous));
       final target = _line(21, 1);
-      final navigation = fixture.lines.scrollToLine(
-        target,
-        alignment: kSearchResultAnchorAlignment,
-        intraLineFraction: 0.5,
-      );
-      await tester.pumpAndSettle();
-      await navigation;
+      await searchJump(fixture, tester, target);
 
       await tester.drag(
         find.byType(ScrollablePositionedList),
@@ -222,6 +246,7 @@ void main() {
       final top = fixture.lines.position.value!.topLine;
       expect(top, lessThan(target), reason: 'השורה שעל קו העוגן, מעל היעד');
       expect(fixture.tab.index, top);
+      expect(fixture.lines.captureAnchor()?.line, top);
     });
   }
 }
