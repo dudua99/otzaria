@@ -12,3 +12,4 @@ heartbeat: 2026-12-21T22:17:28Z
 - real app v44 1536x864: dev a1ec75174 narrow bar overflow 9.4 (1 'overflowed' line); branch 251cb6c42 no overflow (bar 185.4/220, 0 lines). shots qa-shots/7967-real @ 034086b50
 - analyze/format clean, ui_lint table identical to dev (0 new)
 next: suites -j 1 branch vs base (/home/user/qa, /home/user/base), text-scale check, merge-tree, result prbody/7967-qa
+heartbeat: 2026-12-21T22:19:11Z (loop)
