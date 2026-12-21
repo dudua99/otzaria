@@ -8,3 +8,4 @@ done so far:
 next: flutter analyze (whole), related suites -j 1 branch vs base, ui_lint, merge-tree, prbody
 heartbeat: 2026-12-21T19:09:39Z (loop; suites: flutter test -j 1 $(cat tests3.txt) on branch then base)
 heartbeat: 2026-12-21T19:24:42Z (loop; suites: flutter test -j 1 $(cat tests3.txt) on branch then base)
+done: prbody/7990-fix 4d508b2b498c0076a18433e533b458f885c6c42a (branch fix/safer-mode-external-links-7990 @ 3d13a8bb528d88916d8ee509f50c6dc5c17fcdbe) 2026-12-21T19:28:48Z
