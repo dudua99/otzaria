@@ -1,8 +1,8 @@
 scen=AC height=900 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
 A: daf yomi tooltips=[פתח דף יומי: תמורה ב]
 A2: calling LibraryDafYomi.onDafYomiTap("ערכין", "לד") (same callback as the button)
-TRACE A2 +460ms state=TextBookLoading tab.index=1239 pos=null/null pending=false nav=false itemAt5%=null first=null vis=null title=null loaded=null tgt1239=null items=0 leftPane=null size=Size(1400.0, 900.0)
-TRACE A2 +1201ms state=TextBookLoaded tab.index=1239 pos=1239/false pending=false nav=false itemAt5%=1235 first=1234:-0.049 vis=[1239, 1240, 1241] title=דף לד. loaded=true tgt1239=0.215 items=15 leftPane=false size=Size(1400.0, 900.0)
+TRACE A2 +323ms state=TextBookLoading tab.index=1239 pos=null/null pending=false nav=false itemAt5%=null first=null vis=null title=null loaded=null tgt1239=null items=0 leftPane=null size=Size(1400.0, 900.0)
+TRACE A2 +948ms state=TextBookLoaded tab.index=1239 pos=1239/false pending=false nav=false itemAt5%=1235 first=1234:-0.049 vis=[1239, 1240, 1241] title=דף לד. loaded=true tgt1239=0.215 items=15 leftPane=false size=Size(1400.0, 900.0)
 book "ערכין" loaded=true tabs=[TextBookTab:ערכין]
 A2[ערכין לד.]@1.5s: book="ערכין" view=CombinedView+SplitedViewScreen tab.index=1239 target=null readingAnchor=(line 1239, frac 0.000, align 0.05)
 A2[ערכין לד.]@1.5s: position topLine=1239 frac=0.000 visibleLines=[1239, 1240, 1241, 1242, 1243, 1244, 1245, 1246] isTarget=false hint=null window=1234..1248
@@ -53,11 +53,11 @@ C: search dialog open=true
 C: tabs=[SearchingTab:חיפוש: והאופה] cards with "שבת, דף עד:"=2
 C: InkWell ancestors=1 doubleTap=[true]
 C: invoking the card InkWell.onDoubleTap (the double-click callback, _openResultLocation)
-TRACE C +366ms state=TextBookInitial tab.index=1853 pos=null/null pending=false nav=false itemAt5%=null first=null vis=null title=null loaded=null tgt1853=null items=0 leftPane=null size=Size(1400.0, 900.0)
-TRACE C +587ms state=TextBookLoading tab.index=1853 pos=null/null pending=false nav=false itemAt5%=null first=null vis=null title=null loaded=null tgt1853=null items=0 leftPane=null size=Size(1400.0, 900.0)
-TRACE C +1663ms state=TextBookLoaded tab.index=1853 pos=1853/true pending=false nav=true itemAt5%=1849 first=1848:-0.085 vis=[1853] title=דף עד: loaded=true tgt1853=0.343 items=11 leftPane=true size=Size(1400.0, 900.0)
-TRACE C +2185ms state=TextBookLoaded tab.index=1853 pos=1853/false pending=false nav=false itemAt5%=1849 first=1848:-0.085 vis=[1853] title=דף עד: loaded=true tgt1853=0.343 items=11 leftPane=true size=Size(1400.0, 900.0)
-TRACE C +2528ms state=TextBookLoaded tab.index=1853 pos=1853/false pending=false nav=false itemAt5%=1849 first=1848:-0.085 vis=[1853, 1854, 1855] title=דף עד: loaded=true tgt1853=0.343 items=11 leftPane=true size=Size(1400.0, 900.0)
+TRACE C +357ms state=TextBookInitial tab.index=1853 pos=null/null pending=false nav=false itemAt5%=null first=null vis=null title=null loaded=null tgt1853=null items=0 leftPane=null size=Size(1400.0, 900.0)
+TRACE C +522ms state=TextBookLoading tab.index=1853 pos=null/null pending=false nav=false itemAt5%=null first=null vis=null title=null loaded=null tgt1853=null items=0 leftPane=null size=Size(1400.0, 900.0)
+TRACE C +1131ms state=TextBookLoaded tab.index=1853 pos=1853/true pending=false nav=true itemAt5%=1849 first=1848:-0.085 vis=[1853] title=דף עד: loaded=true tgt1853=0.343 items=11 leftPane=true size=Size(1400.0, 900.0)
+TRACE C +1478ms state=TextBookLoaded tab.index=1853 pos=1853/false pending=false nav=false itemAt5%=1849 first=1848:-0.085 vis=[1853] title=דף עד: loaded=true tgt1853=0.343 items=11 leftPane=true size=Size(1400.0, 900.0)
+TRACE C +1670ms state=TextBookLoaded tab.index=1853 pos=1853/false pending=false nav=false itemAt5%=1849 first=1848:-0.085 vis=[1853, 1854, 1855] title=דף עד: loaded=true tgt1853=0.343 items=11 leftPane=true size=Size(1400.0, 900.0)
 book "שבת" loaded=true tabs=[SearchingTab:חיפוש: והאופה, TextBookTab:שבת]
 C[שבת עד:]@1.5s: book="שבת" view=CombinedView+SplitedViewScreen tab.index=1853 target=null readingAnchor=(line 1853, frac 0.051, align 0.35)
 C[שבת עד:]@1.5s: position topLine=1853 frac=0.051 visibleLines=[1853, 1854, 1855, 1856, 1857] isTarget=false hint=null window=1848..1858
