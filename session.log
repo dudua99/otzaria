@@ -912,3 +912,116 @@
 12:51:36 CMD {"op":"tap","node":1290} => tap #1290 "פתיחת פאנל המפרשים בפתיחת ספר ⏎ פאנל המפ…(+62)"
 12:51:37 CMD {"op":"dump"} => == screen 1536x864 | nodes 45 | focused: #1290 [btn,off,FOCUSED] "פתיחת פאנל המפרשים בפתיחת ספר ⏎ פאנל המפ…(+33)" icon=panel_left @196,653 860x64
 12:51:39 CMD {"op":"tap","text":"עיון"} => tap #61 "עיון" [exact visible text; 1 match(es)]
+12:52:19 CMD {"op":"hover","node":11} => FAILED: NO NODE #11 on screen
+12:52:20 CMD {"op":"tap","node":11} => FAILED: NO NODE #11 on screen
+12:52:22 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #614 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:52:27 CMD {"op":"hover","node":20} => hover #20 ""
+12:52:29 CMD {"op":"tap","node":20} => tap #20 ""
+12:52:33 CMD {"op":"tap","node":1347} => tap #1347 ""
+12:52:38 CMD {"op":"type","text":"פרשת השבוע","clear":true} => typed "פרשת השבוע" -> field now "פרשת השבוע"
+12:52:39 CMD {"op":"key","combo":"enter"} => key enter
+12:52:41 CMD {"op":"tap","text":"שולחן עבודה חדש"} => tap #1350 "שולחן עבודה חדש" [exact visible text; 1 match(es)]
+12:52:44 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 18 | focused: -
+12:52:45 CMD {"op":"texts","filter":""} => TEXTS (115):
+12:52:51 CMD {"op":"tap","text":"שולחן עבודה 2"} => tap #1355 "שולחן עבודה 2" [exact visible text; 1 match(es)]
+12:52:54 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1413 [field,FOCUSED] "איתור ספר או מחבר בספריית אוצריא" icon=search_in_library @531,48 400x40
+12:52:54 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1413 [field,FOCUSED] "איתור ספר או מחבר בספריית אוצריא" icon=search_in_library @531,48 400x40
+12:53:02 CMD {"op":"tap","text":"איתור"} => tap #59 "איתור" [exact visible text; 1 match(es)]
+12:53:06 CMD {"op":"type","text":"משנה ברכות א א","clear":false} => typed "משנה ברכות א א" -> field now "משנה ברכות א א"
+12:53:07 CMD {"op":"dump"} => == screen 1536x864 | nodes 25 | focused: #1431 [field,FOCUSED] "מקור" value="משנה ברכות א א" icon=search+dismiss @441,230 654x48
+12:53:10 CMD {"op":"tap","node":1468} => tap #1468 "משנה ברכות, א, א ⏎ משנה, סדר זרעים"
+12:53:12 CMD {"op":"dump"} => == screen 1536x864 | nodes 58 | focused: -
+12:53:12 CMD {"op":"dump"} => == screen 1536x864 | nodes 58 | focused: -
+12:53:14 CMD {"op":"right","node":1514} => right #1514 "(א) מֵאֵימָתַי קוֹרִין אֶת שְׁמַע בְּעַר…(+743)"
+12:53:17 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #1563 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
+12:53:19 CMD {"op":"tap","text":"פתח את חלונית המפרשים"} => tap #1579 "פתח את חלונית המפרשים" [exact visible text; 1 match(es)]
+12:53:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 70 | focused: -
+12:53:21 CMD {"op":"tap","node":1632} => tap #1632 ""
+12:53:24 CMD {"op":"tap","text":"סינון מפרשים..."} => tap #1693 "סינון מפרשים..." [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:53:25 CMD {"op":"type","text":"יכין","clear":false} => typed "יכין" -> field now "יכין"
+12:53:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 77 | focused: #1729 [field,FOCUSED] value="יכין" icon=search @48,264 300x48
+12:53:27 CMD {"op":"tap","text":"=="} => FAILED: NOT FOUND on screen: "=="
+12:53:29 CMD {"op":"tap","text":"סגור חיפוש"} => tap #1730 "סגור חיפוש" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:53:31 CMD {"op":"tap","text":"חזרה למפרשים"} => tap #1681 "חזרה למפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:53:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 70 | focused: -
+12:53:33 CMD {"op":"tap","node":1762} => tap #1762 ""
+12:53:34 CMD {"op":"dump"} => == screen 1536x864 | nodes 65 | focused: -
+12:53:38 CMD {"op":"tap","text":"שולחן עבודה 2"} => tap #1367 "שולחן עבודה 2" [exact visible text; 1 match(es)]
+12:53:40 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 18 | focused: #1800 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+12:53:42 CMD {"op":"dump"} => == screen 1536x864 | nodes 18 | focused: #1800 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+12:53:47 CMD {"op":"tap","node":1803} => tap #1803 ""
+12:53:49 CMD {"op":"type","text":"חומש","clear":true} => typed "חומש" -> field now "חומש"
+12:53:51 CMD {"op":"tap","text":"שולחנות עבודה"} => tap #1797 "שולחנות עבודה" [exact visible text; 2 match(es)]
+12:53:52 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 18 | focused: -
+12:53:54 CMD {"op":"tap","node":1807} => tap #1807 ""
+12:53:56 CMD {"op":"type","text":"משנה","clear":true} => typed "משנה" -> field now "משנה"
+12:53:57 CMD {"op":"key","combo":"enter"} => key enter
+12:53:58 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 18 | focused: #1817 [field,FOCUSED] value="משנה" @719,322 143x36
+12:54:01 CMD {"op":"dump"} => == screen 1536x864 | nodes 18 | focused: #1817 [field,FOCUSED] value="משנה" @719,322 143x36
+12:54:05 CMD {"op":"key","combo":"esc"} => key esc
+12:54:06 CMD {"op":"dump"} => == screen 1536x864 | nodes 65 | focused: #1510 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:54:06 CMD {"op":"tap","text":"icon=window_overlap"} => FAILED: NOT FOUND on screen: "icon=window_overlap"
+12:54:07 CMD {"op":"dump"} => == screen 1536x864 | nodes 65 | focused: #1510 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:54:09 CMD {"op":"tap","node":1367} => tap #1367 "שולחן עבודה 2"
+12:54:09 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 18 | focused: #1829 [field,FOCUSED] "חיפוש שולחן עבודה" icon=search @432,138 672x48
+12:54:19 CMD {"op":"tap","node":1831} => tap #1831 "9 כרטיסיות ⏎ שולחן עבודה 1"
+12:54:21 CMD {"op":"dump"} => == screen 1536x864 | nodes 90 | focused: #1953 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:54:23 CMD {"op":"tap","text":"בראשית"} => tap #1845 "פרק מז" [TOOLTIP ONLY — this text is NOT visible without hovering; 2 match(es)]
+12:54:25 CMD {"op":"dump"} => == screen 1536x864 | nodes 92 | focused: #2017 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:54:27 CMD {"op":"tap","node":2097} => tap #2097 ""
+12:54:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #2017 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:54:30 CMD {"op":"shot","name":"BS4-workspace-chumash"} => shot BS4-workspace-chumash saved
+12:54:54 CMD {"op":"tap","text":"הגדרות"} => tap #69 "הגדרות" [exact visible text; 1 match(es)]
+12:54:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #2017 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:54:57 CMD {"op":"tap","text":""} => tap #1845 "פרק מז" [exact visible text; 89 match(es)]
+12:54:58 CMD {"op":"type","text":"תרגום","clear":true} => NO FOCUSED TEXT FIELD — click a field first
+12:55:00 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #2017 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:55:01 CMD {"op":"type","text":"תנ\"ך","clear":true} => NO FOCUSED TEXT FIELD — click a field first
+12:55:02 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #2017 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:55:08 CMD {"op":"tap","text":"הגדרות"} => tap #69 "הגדרות" [exact visible text; 1 match(es)]
+12:55:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #2017 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:55:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #2017 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:55:17 CMD {"op":"shot","name":"B11-tip-covers-settings"} => shot B11-tip-covers-settings saved
+12:55:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: #2017 [FOCUSED,NO-TEXT] icon=dismiss @372,96 1089x763
+12:55:20 CMD {"op":"tap","text":"הבנתי"} => tap #1050 "הבנתי" [exact visible text; 1 match(es)]
+12:55:23 CMD {"op":"tap","text":"הגדרות"} => tap #69 "הגדרות" [exact visible text; 1 match(es)]
+12:55:25 CMD {"op":"dump"} => == screen 1536x864 | nodes 41 | focused: #287 [FOCUSED] "הגדרות ⏎ מראה" @0,40 1461x824
+12:55:29 CMD {"op":"tap","node":1220} => tap #1220 "חיפוש בהגדרות"
+12:55:31 CMD {"op":"type","text":"תרגום","clear":false} => typed "תרגום" -> field now "תרגום"
+12:55:32 CMD {"op":"dump"} => == screen 1536x864 | nodes 27 | focused: #1220 [field,FOCUSED] value="תרגום" icon=search_in_settings+dismiss @212,69 260x36
+12:55:34 CMD {"op":"type","text":"תנך","clear":true} => typed "תנך" -> field now "תנך"
+12:55:35 CMD {"op":"dump"} => == screen 1536x864 | nodes 28 | focused: #1220 [field,FOCUSED] value="תנך" icon=search_in_settings+dismiss @212,69 260x36
+12:55:41 CMD {"op":"tap","node":2166} => tap #2166 "תצוגת הטקסט ⏎ ניקוד, טעמים, פיסוק, שם הו…(+49)"
+12:55:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 48 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:55:45 CMD {"op":"tap","node":2298} => tap #2298 "התאמות נוספות ⏎ מפרשים, העתקה, ייצוא והד…(+22)"
+12:55:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:55:48 CMD {"op":"dump"} => == screen 1536x864 | nodes 46 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:55:51 CMD {"op":"scroll","x":600.0,"y":600.0,"dy":500.0} => scroll down x1 at point (600,600)
+12:55:51 CMD {"op":"dump"} => == screen 1536x864 | nodes 39 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:55:53 CMD {"op":"texts","filter":""} => TEXTS (86):
+12:55:58 CMD {"op":"tap","text":"בהעתקה"} => tap #2300 "בהעתקה ⏎ כמו בתצוגה" [visible text (contains); 1 match(es)]
+12:56:01 CMD {"op":"texts","filter":""} => TEXTS (91):
+12:56:01 CMD {"op":"dump"} => == screen 1536x864 | nodes 43 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:56:08 CMD {"op":"tap","node":2310} => tap #2310 "טעמי המקרא"
+12:56:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 43 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:56:12 CMD {"op":"shot","name":"B11-copy-settings"} => shot B11-copy-settings saved
+12:56:15 CMD {"op":"tap","text":"עיון"} => tap #61 "עיון" [exact visible text; 1 match(es)]
+12:56:19 CMD {"op":"tap","text":"בראשית, פרק מז"} => tap #2345 "פרק מז" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+12:56:20 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #2017 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:56:22 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #2017 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:56:22 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #2017 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:56:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #2017 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:56:24 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 78 | focused: #2017 [FOCUSED,NO-TEXT] @372,96 1089x763
+12:56:29 CMD {"op":"right","node":2051} => right #2051 "(ל) וְשָֽׁכַבְתִּי֙ עִם־אֲבֹתַ֔י וּנְשָׂ…(+96)"
+12:56:31 CMD {"op":"tap","text":"העתק את כל הפסקה"} => tap #2397 "העתק את כל הפסקה" [exact visible text; 1 match(es)]
+12:56:31 CMD {"op":"clip"} => CLIPBOARD (123 chars):
+12:56:35 CMD {"op":"tap","text":"הגדרות"} => tap #69 "הגדרות" [exact visible text; 1 match(es)]
+12:56:37 CMD {"op":"dump"} => == screen 1536x864 | nodes 43 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:56:42 CMD {"op":"tap","node":2310} => tap #2310 "טעמי המקרא"
+12:56:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 43 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:56:45 CMD {"op":"tap","text":"עיון"} => tap #61 "עיון" [exact visible text; 1 match(es)]
+12:56:49 CMD {"op":"tap","text":"הגדרות"} => tap #69 "הגדרות" [exact visible text; 1 match(es)]
+12:56:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 43 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:56:56 CMD {"op":"tap","node":2324} => tap #2324 "חזור לברירת המחדל"
+12:56:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 43 | focused: #287 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+12:56:59 CMD {"op":"tap","text":"עיון"} => tap #61 "עיון" [exact visible text; 1 match(es)]

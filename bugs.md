@@ -13,3 +13,14 @@ assertion (`transform.getRow(2) == Vector4(0,0,1,0)`), i.e. nothing can be click
 selection toolbar (`_SelectionToolbarWrapper` → `CompositedTransformFollower` with NaN transform) whose leader is no
 longer on screen. Pressing Esc clears the selection and everything works again (a beginner would not guess Esc).
 In a release build the assertions are off — the visible effect there was not verified.
+
+## B-3 (B11) The "הידעת?" tip covers the Settings button of the navigation rail
+The tip card (bottom corner, ~@1179..1501 × 595..829 at 1536×864) lies over "הגדרות" in the rail (@1462,802). A click on
+"הגדרות" lands on the tip and nothing happens (no feedback). Only after "הבנתי" does "הגדרות" work.
+
+## B-4 (BS4) Renaming a workspace does not save
+"שולחנות עבודה" → pencil "שנה שם" → type a new name → Enter (also tried: click outside, Esc) → the card shows the old
+name "שולחן עבודה 1" again. No confirm button found. (Typed with the harness; could be a harness limit — not verified.)
+
+## B-5 (B03b/B11) "טעמי המקרא — כמו הניקוד" stays off after turning טעמים off and on again
+Both in the reader menu and in Settings › בהעתקה. "חזור לברירת המחדל" restores it.
