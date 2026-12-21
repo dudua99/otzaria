@@ -8,3 +8,4 @@ done so far:
 - files: DictaToOtzaria/ערוך/ספרים/אוצריא/תלמוד בבלי/ראשונים/רן/סדר מועד/חידושי הרן על שבת [מיוחס להריטבא].txt ; metadata.json line 17217 (author = Ritva)
 next: v44 DB (downloading /home/user/lib, release v44-20261218123905) → book ids/authors; write prbody/lib7975-fix
 heartbeat: 2026-12-21T23:09:38Z
+done: prbody/lib7975-fix 8f65d19 (2026-12-21T23:12:40Z)
