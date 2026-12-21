@@ -7,3 +7,4 @@ wip: wip/shots-7962 (none yet)
 done so far: env already set (flutter 3.50.1 /opt/fl, WPE, library v44 installed)
 next: read prbody/7962-qa, write harness
 heartbeat: 2026-12-21T22:01:51Z — writing harness (CommentatorsFilterButton -> CommentatorsSelectionPanel -> category dialog)
+heartbeat: 2026-12-21T22:10:23Z — harness at /home/user/base/integration_test/shots_7962_test.dart; BEFORE run: bash /tmp/w/run62.sh before /home/user/base; AFTER worktree /home/user/after @6c44321a7 prepared
