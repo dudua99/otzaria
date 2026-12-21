@@ -12,3 +12,5 @@ next: run test on base (fail), commit test, then fix (hide when commentatorsLoad
 takeover: 2026-12-21T16:04:20Z from d809631 by 99-U9
 next: fetch wip/fix-7847, run test on base, fix
 takeover: 2026-12-21T16:04:34Z from d809631 (worker 99-U10 run 2)
+progress 2026-12-21T16:10:21Z: wip/fix-7847 16edfcc33 has test d0305bec9 + fix 16edfcc33 (from 99-U7). Flutter 3.50.1 at /opt/fl. Left pane 'מפרשים' (split view) shows 'אין מפרשים לספר זה' (commentary_list_base.dart ~2282). PDF button already disabled w/o companion text book.
+next: run test on base (fail) + branch (pass), related suites -j1, analyze/format/ui_lint, shots
