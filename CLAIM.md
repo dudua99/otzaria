@@ -1,0 +1,6 @@
+claim: qa-7922
+worker: 99-U7
+started: 2026-12-21T12:57:14Z
+instructions: QA.md + prbody/7922-fix + notes/7922.md
+wip: none yet
+next: read fix, review diff, run tests
