@@ -8,3 +8,4 @@ next: probe test test/probe7927, then failing widget test + fix (empty state whe
 progress 2026-12-21T11:57:18Z: fix on wip/fix-7927 @ 301bd5d3f (test eb0181e88 fails 3/4 on dev, passes 4/4 on fix). Real v44 probe: 5777 rare={רש"י על יבמות, תוספות על יבמות} (1 link each), 5795 rare={רש"י על קידושין}. running: flutter test -j 1 test/widgets/lists test/text_book/view test/pdf_book test/book_common/view on /tmp/w7881 (branch) and /tmp/b7927 (base)
 next: counts, analyze/format/ui_lint, merge-tree, shots, prbody
 heartbeat 2026-12-21T12:11:32Z: suites still running (branch +2723 -0 so far; base -3 = the new test)
+heartbeat 2026-12-21T12:37:42Z: lists+text_book/view: branch 2872/0, base 2869/-3(new test). rerunning pdf_book+book_common/view (/tmp/br7927b.log, /tmp/base7927b.log)
