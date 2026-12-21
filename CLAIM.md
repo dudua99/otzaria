@@ -25,3 +25,4 @@ progress 2026-12-21T17:13:15Z: real-app AFTER probe on 1aa33d0208: below view no
 next: suite counts, prbody/7261r-fix READY (Refs #7261) + REPLY.md
 heartbeat: 2026-12-21T17:21:36Z (loop, probe build/run)
 heartbeat: 2026-12-21T17:36:40Z (loop, probe build/run)
+done: prbody/7261r-fix ea8bfcbd33c7536514d7d9b965e5b7fe5f46a26b (READY, branch fix/alt-arrow-landed-segment-7261 @ 29622028f9)
