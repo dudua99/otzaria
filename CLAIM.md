@@ -16,3 +16,4 @@ heartbeat: 2026-12-21T22:16:33Z
 - suites -j1 (80 files importing simple_text_viewer/text_book_search_screen/page_shape_screen + 2 edition tests): branch 1080 pass / PR head 1075 pass, both 2 helper load errors. analyze/format clean, ui_lint 0 new, merge-tree no new conflict (62 open PRs).
 - running real-app shots BEFORE=1881c127d (integration_test/shots_7861c_test.dart from prbody/7861b-shots harness + TogglePageShapeView), AFTER next
 next: AFTER shots, qa-shots/7861c-real, BODY/VERDICT/REPLY
+done: prbody/7861c-fix e99d9262b (READY; branch fix/edition-hide-empty-sections-7861 ff 1881c127d->2d9e8a0bf; shots qa-shots/7861c-real 7082775a4) 2026-12-21T22:27:04Z
