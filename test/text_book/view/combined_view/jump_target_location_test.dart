@@ -22,8 +22,8 @@ import '../../../test_helpers/reading_toc.dart';
 import '../../../test_helpers/stub_personal_notes_bloc.dart';
 import '../../../test_helpers/stub_settings_bloc.dart';
 
-/// issue #7961 — אחרי קפיצה, המיקום הנוכחי (כותרת, tab.index, היסטוריה) הוא
-/// היעד ולא הקטע שלפניו: גם כשהיעד בסוף הספר ולא הגיע לקו העוגן, וגם כשקפיצה
+/// issue #7961 — אחרי קפיצה, המיקום הנוכחי (כותרת, tab.index) הוא היעד ולא
+/// הקטע שלפניו: גם כשהיעד בסוף הספר ולא הגיע לקו העוגן, וגם כשקפיצה
 /// מתוצאת חיפוש מיישרת את המילה ל-0.35 ומעליה נשארות שורות של הקטע הקודם.
 const int _chapters = 30;
 const int _verses = 10;
@@ -173,7 +173,6 @@ void main() {
       );
       expect(fixture.lines.position.value?.topLine, target);
       expect(fixture.tab.index, target);
-      expect(fixture.lines.captureAnchor()?.line, target);
     });
 
     testWidgets(
@@ -198,14 +197,6 @@ void main() {
         );
         expect(fixture.lines.position.value?.topLine, target);
         expect(fixture.tab.index, target);
-        expect(fixture.lines.captureAnchor()?.line, target);
-
-        // מדידה נוספת בלי גלילה (שינוי פריסה, טעינה) משאירה את היעד.
-        fixture.bloc.emitForTest(
-          _state(continuous: continuous).copyWith(contentVersion: 2),
-        );
-        await tester.pumpAndSettle();
-        expect(fixture.tab.index, target, reason: 'אחרי מדידה חוזרת');
       },
     );
 
