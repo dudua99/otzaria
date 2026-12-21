@@ -10,3 +10,8 @@ done so far:
 - env: flutter 3.50.1 at /root/flutter; needs apt libgtk-3-dev for super_native_extensions native asset
 next: shared opt-in on AppDialogFrame/AppDialog (Focus wrapper scrolls first vertical Scrollable of body on Up/Down/PgUp/PgDn/Home/End), use in changelog + hebrewDefaultDialog
 heartbeat: 2026-12-21T11:43:32Z
+wip: wip/fix-7878 597ee4b10
+done so far:
+- fix commit 597ee4b10 (DialogBodyKeyboardScroll + AppDialogFrame/AppDialog.scrollBodyWithKeys, used by changelog + hebrewDefaultDialog); new tests pass
+next: related tests branch vs base (running: flutter test -j 1 <dialog/settings/update/design_system tests>), ui_lint, merge-tree vs open PRs, BODY/VERDICT
+heartbeat: 2026-12-21T11:45:35Z
