@@ -24,3 +24,6 @@
 {"step": "F10", "tool": "חיפוש כללי", "query": "והאופה", "scope": "כל הספרייה (הסינון התאפס)", "n_results": 290, "target_rank": 3, "clicks_to_open": 2, "found": true, "note": "1 משנה שבת ז, 2 שבת עג., 3 שבת עד: — דאבל-קליק פתח לשונית חדשה"}
 {"step": "F11", "tool": "איתור", "query": "שולחן ערוך אורח חיים שיט", "scope": "איתור מקורות", "n_results": 13, "target_rank": 1, "clicks_to_open": 1, "found": true, "note": "Enter לא פתח; קליק פתח לשונית חדשה בשיט"}
 {"step": "F11", "tool": "other", "query": "שבת (חפש בתוך הקישורים)", "scope": "קישורים שו\"ע שיט,א", "n_results": 10, "target_rank": 1, "clicks_to_open": 2, "found": true, "note": "שבת עד. ראשון; רמב\"ם אחרי גלילה"}
+{"step": "F12", "tool": "חיפוש כללי", "query": "והאופה", "scope": "כל הספרייה, מדויק", "n_results": 290, "target_rank": 3, "clicks_to_open": 2, "found": true, "note": "F12 ניסוי 2: עם פאנל מפרשים אוטומטי"}
+{"step": "F12", "tool": "חיפוש כללי", "query": "האופה", "scope": "כל הספרייה, מקורב", "n_results": 1563034, "target_rank": null, "clicks_to_open": null, "found": false, "note": "F12 ניסוי 3: בראשית ראשון; בלתי שמיש"}
+{"step": "F12", "tool": "איתור כותרת", "query": "מבשל", "scope": "ניווט > לשונית 'ניווט' (נפתחה אוטומטית)", "n_results": 0, "target_rank": null, "clicks_to_open": null, "found": false, "note": "F12 ניסוי 4: הלשונית הראשונה לא מחפשת שמות סימנים"}
