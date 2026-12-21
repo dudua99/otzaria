@@ -9,3 +9,4 @@ next: merge-tree, analyze/format/ui_lint, shots report check, BODY/VERDICT/REPLY
 heartbeat: 2026-12-21T17:07:38Z branch suite running
 heartbeat: 2026-12-21T17:14:41Z branch suite running (pdf tests slow)
 heartbeat: 2026-12-21T17:22:44Z
+heartbeat: 2026-12-21T17:37:51Z base suite running /tmp/cl/s25_base.log
