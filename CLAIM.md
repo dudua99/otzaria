@@ -12,3 +12,5 @@ next: counts, analyze/format/ui_lint, merge-tree, finding-3 measurement, BODY/VE
 heartbeat: 2026-12-21T07:26:01Z (loop)
 progress 2026-12-21T07:30:54Z: suites branch +3135 ~5 -1 / dev +3127 ~5 -1 (same 1 root-perm failure). pushed QA commits 8824d788f (test) 01c1d60c7 (twin: Ctrl on child of selected parent) to feat/search-nav-scroll-7625r
 next: finding-3 measurement with real v41 index (/root/idx/x/index, scratch test test/zz_measure/far_category_cost_test.dart, NOT committed), then rerun suites, BODY/VERDICT/REPLY
+progress 2026-12-21T07:31:58Z: measurement done (v41 index; engine: 'אמר רבי' 67,902 results, חסידות first at offset 34,693 = 346 pages 2.3s engine / 2.7s bloc; logs /tmp/measure*.log local only). running: suite rerun on 01c1d60c7 (same list).
+next: BODY.md/VERDICT.md/REPLY.md -> prbody/7625r-qa
