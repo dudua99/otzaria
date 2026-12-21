@@ -9,3 +9,4 @@ done so far:
 - harness integration_test/shots_7968_test.dart written (local, not pushed; will be in REPORT)
 - env setup running (apt deps, WPE SDK, lunar libs, libjpeg 2.1.5, library v41 download)
 next: build + BEFORE run (a1ec75174), AFTER run (ce33d094c), push qa-shots/7968-real + prbody/7968-shots
+heartbeat: 2026-12-21T20:40:11Z — env ready (WPE+lunar libs+libjpeg62, library v41 db+index sha verified); BEFORE build/run running: /tmp/claude-0/sh/run.sh before (flutter test integration_test/shots_7968_test.dart -d linux)
