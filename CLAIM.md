@@ -4,3 +4,5 @@ claimed: 2026-12-21T17:36:03Z
 instructions: FIX.md + notes/7928b.md + notes/in/7928.md
 wip: wip/fix-7928b (not yet)
 next: reproduce with widget test on reader screen (stale selection in context menu after right-click outside)
+progress 2026-12-21T17:48:02Z: wip/fix-7928b 31077fd35. Root: ContextMenuRegion (packages/otzaria_context_menu) builds the menu at secondary pointer-down, BEFORE SelectableRegion's right-click (tap-down in the arena) collapses the selection → menu acts on stale text. Fix: in onPointerDown, if shouldPreserveSelectionOnSecondaryTap(p)==false → ancestor SelectableRegionState.clearSelection() before building the menu. Tests: test/widgets/misc/app_selection_area_right_click_outside_test.dart (same paragraph, other word) + combined_book_screen_test '#7928' (tooltip 'חיפוש "ראשונה"' stale on dev). Both fail on dev, pass with fix.
+next: simple_text_viewer (page shape) falls back to savedTextAtBuild (stale) → needs flag; then suites, analyze, merge-tree, BODY
