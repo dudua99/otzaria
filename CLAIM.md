@@ -8,3 +8,4 @@ progress 2026-12-21T08:03:13Z: env ready (Flutter 3.50.1, WPE+lunar+libjpeg62, v
 next: build linux debug + run probe on upstream/dev a1ec75174
 progress 2026-12-21T08:19:30Z: probe on dev a1ec75174 runs A-J (side/below/plain/pageShape, Alt+Down/Up slow+fast, real tap + sendKeyDown/Up altLeft+arrow, linux AND windows key data): selection KEPT in all, bar painted at the landed segment. Running edge scenarios K-Q (cross chapter heading, held key repeat, continuous mode, long paragraphs)
 next: if still kept -> NOT-REPRODUCED prbody + REPLY.md
+heartbeat: 2026-12-21T08:20:10Z (loop)
