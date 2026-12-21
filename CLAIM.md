@@ -24,3 +24,4 @@ heartbeat: 2026-12-21T17:06:33Z (loop, probe build/run)
 progress 2026-12-21T17:13:15Z: real-app AFTER probe on 1aa33d0208: below view no skip (10->11->12->11, top==sel). merge-tree clean vs dev + 42 open PRs; ui_lint no new. Related suites (464 files, -j1) running: /tmp/cl/rb.log (branch) /tmp/cl/rbase.log (base a1ec75174); rerun: flutter test -j 1 $(cat related list: test/text_book/** + tests importing line_scroll_controller|reading_position|text_tab|combined_book_screen|text_book_screen)
 next: suite counts, prbody/7261r-fix READY (Refs #7261) + REPLY.md
 heartbeat: 2026-12-21T17:21:36Z (loop, probe build/run)
+heartbeat: 2026-12-21T17:36:40Z (loop, probe build/run)
