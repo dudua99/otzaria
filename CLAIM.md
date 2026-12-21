@@ -12,3 +12,5 @@ done so far:
 interrupted: 2026-12-21T20:31:38Z worker U10 stopped (run time budget); needs a REAL-APP reproduction (Linux build per notes/linuxshots/SHOTS.md) of both repro paths, then check which of the 3 conditions above fails (debugPrint in _repositionContextMenuWithinOverlay).
 next: real-app repro on dev a1ec75174; then the same on fix/right-click-cleared-selection-menu-7928 @ 39ab2d948
 note 2026-12-21T20:40:23Z: 7928b is now upstream PR #7999 (dudua99) — it touches packages/otzaria_context_menu/lib/src/context_menu_region.dart; re-test 7965 on pr/7999 too and merge-tree with it.
+takeover: 2026-12-21T21:56:36Z from 73199eb91928507ca34688da37d8021e061a6cec by worker 99-U8
+next: read notes, real-app repro setup per SHOTS.md
