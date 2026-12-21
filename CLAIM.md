@@ -11,3 +11,4 @@ done so far (code reading on upstream/dev a1ec75174):
 - fix idea (not done): compute the labelled-button width from the label (TextPainter with the same TextStyle incl. bold, + icon + FilledButton padding + outerHorizontalPadding), e.g. a static BarButton.labeledToolbarWidth(...), and use it in both twins instead of 132; or reserve the bold width. Verify the 9.4 in a widget test with maxWidth 220 and the real actions (test fonts differ from real fonts — assert no overflow exception rather than the exact number).
 interrupted: 2026-12-21T21:04:37Z worker U10 stopped (run time budget)
 next: widget test (TextBookScreen toolbar or ResponsiveActionBar with the companion action selected, maxWidth 220) that throws the RenderFlex overflow on base; then the fix above; check other toolbarWidth constants (git grep -n "toolbarWidth:" lib).
+resumed: 2026-12-21T21:04:51Z worker U10 (same worker, time left) — continuing from next:
