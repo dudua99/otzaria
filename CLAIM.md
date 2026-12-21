@@ -13,3 +13,4 @@ heartbeat: 2026-12-21T22:17:28Z
 - analyze/format clean, ui_lint table identical to dev (0 new)
 next: suites -j 1 branch vs base (/home/user/qa, /home/user/base), text-scale check, merge-tree, result prbody/7967-qa
 heartbeat: 2026-12-21T22:19:11Z (loop)
+done: prbody/7967-qa 7dcf0699feebc1b648a614be02134c6e19760d58 (2026-12-21T22:32:27Z) READY; shots qa-shots/7967-real 034086b50
