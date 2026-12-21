@@ -1,7 +1,9 @@
 claim: fix-7960
 worker: 99-U7
-started: 2026-12-21T20:00:47Z
 instructions: FIX.md + notes/7960.md + notes/in/7960.md
-wip: wip/fix-7960 (none yet)
-done so far: claimed
-next: read notes, reproduce on dev
+wip: wip/fix-7960 3720a3168
+done so far:
+- test acfd76e61 fails on base (3 fail/60 pass), passes with fix
+- fix committed; root cause 1cf95493c (#4394)
+next: related suites branch vs base, analyze, ui_lint, merge-tree, prbody
+heartbeat: 2026-12-21T20:11:43Z
