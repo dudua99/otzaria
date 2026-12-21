@@ -15,3 +15,4 @@ next: finding-3 measurement with real v41 index (/root/idx/x/index, scratch test
 progress 2026-12-21T07:31:58Z: measurement done (v41 index; engine: 'אמר רבי' 67,902 results, חסידות first at offset 34,693 = 346 pages 2.3s engine / 2.7s bloc; logs /tmp/measure*.log local only). running: suite rerun on 01c1d60c7 (same list).
 next: BODY.md/VERDICT.md/REPLY.md -> prbody/7625r-qa
 heartbeat: 2026-12-21T07:41:04Z (loop)
+done: prbody/7625r-qa 8b6dfbc (branch feat/search-nav-scroll-7625r @ 01c1d60c7) 2026-12-21T07:50:54Z
