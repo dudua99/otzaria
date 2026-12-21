@@ -3,3 +3,11 @@ item: 7965 bug — right-click on highlighted paragraph opens empty menu
 instructions: FIX.md + notes/7965.md
 wip: wip/fix-fix-7965 (none yet)
 next: read notes, reproduce on dev
+heartbeat: 2026-12-21T20:31:38Z
+wip: wip/fix-7965 2a9feaec8 (test/text_book/view/combined_view/highlighted_line_context_menu_test.dart — harness copied from combined_view_note_entry_test)
+done so far:
+- symptom mechanism: packages/otzaria_context_menu/lib/src/context_menu_region.dart _openContextMenu inserts the overlay (transparent barrier = the two SizedBox.expand layers) with the panel inside Visibility(visible: _isMenuVisible). _isMenuVisible becomes true ONLY in _repositionContextMenuWithinOverlay (post-frame). It stays false -> "barrier without items" when: post-frame sees !mounted || !_isMenuOpen, OR _menuPanelKey.currentContext has no sized RenderBox (panel build threw / duplicate GlobalKey), OR _menuOverlayEntry == null.
+- NOT reproduced in widget harness (CombinedView + stub bloc): highlightText+permanentHighlightLine, + highlightRange(1,1,5,9), + selectedIndex=1, continuous false/true -> menu 'הערה' visible (4/4 pass on dev a1ec75174).
+- not tried: Rashi as MAIN book (isRashiTitle -> LaazCommentarySubBlock under lines), state after a link opened from the 'קישורים' submenu and returning to the tab (Rambam path), real search-result open path (book_open_coordinator highlightRange + pinpoint), 7928b branch.
+interrupted: 2026-12-21T20:31:38Z worker U10 stopped (run time budget); needs a REAL-APP reproduction (Linux build per notes/linuxshots/SHOTS.md) of both repro paths, then check which of the 3 conditions above fails (debugPrint in _repositionContextMenuWithinOverlay).
+next: real-app repro on dev a1ec75174; then the same on fix/right-click-cleared-selection-menu-7928 @ 39ab2d948
