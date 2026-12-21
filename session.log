@@ -1,0 +1,3 @@
+12:24:20 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index tour=skip
+12:24:29 READY
+12:24:36 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #44 [field,FOCUSED] "איתור ספר או מחבר בספריית אוצריא" icon=search_in_library @531,48 400x40
