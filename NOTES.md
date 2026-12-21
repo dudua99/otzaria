@@ -1,0 +1,3 @@
+- ux.sh + ux_remote_test.dart: the command id was written to key `id`, which is also the target key (`ux tap '#123'`) — every text/#id tap crashed ("String is not a subtype of num") and #id taps lost their target. Command id is now `cmd_id` (ux.sh line 66, dart line 703).
+- icon_names.py: taken from ux/harness-A (decimal Fluent codepoints).
+- shot_watch.sh: unchanged.
