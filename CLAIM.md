@@ -23,3 +23,4 @@ done so far:
 - branch fix/tur-markers-follow-selected-7846 pushed: ef2070213 test (fails on dev: commentary stays at 300) + ca2b8be5c fix (page_shape_screen.dart: _markerOffset no selectedIndex guard; _onMainPositionsChanged syncs when the selected line has markers; animate only when selection changes)
 - test harness moved to page_shape_inline_markers_harness.dart (2nd test in same file hangs in load)
 next: related suites test/text_book/view/page_shape + test/text_book -j 1 branch vs base (/tmp/cl/base), analyze, ui_lint, merge-tree, prbody
+heartbeat: 2026-12-21T16:41:38Z branch suite +559 0 fail (page_shape dir + 7 related); base suite running (/tmp/cl/suite_base.log); prbody draft ready
