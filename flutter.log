@@ -1,0 +1,300 @@
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:26:55 CMD {"op":"tap","text":"בבא מציעא דף ב."} => tap #1016 "בבא מציעא דף ב. ⏎ תלמוד בבלי, סדר נזיקין" [visible text (contains); 1 match(es)]
+[UX] 12:26:56 CMD {"op":"icons","filter":"chevron_right"} => ICONS (2):
+[UX] 12:26:58 CMD {"op":"tap","x":10.0,"y":212.0} => tap point (10,212)
+[UX] 12:27:00 CMD {"op":"shot","name":"AS3-bm-opened-panel"} => shot AS3-bm-opened-panel saved
+[UX] 12:27:00 CMD {"op":"texts","filter":""} => TEXTS (68):
+[UX] 12:27:04 CMD {"op":"tap","x":271.0,"y":182.0} => tap point (271,182)
+[UX] 12:27:05 CMD {"op":"texts","filter":""} => TEXTS (93):
+[UX] 12:27:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 87 | focused: #1099 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:27:07 CMD {"op":"dump"} => == screen 1536x864 | nodes 87 | focused: #1099 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:27:09 CMD {"op":"tap","text":"סינון מפרשים..."} => tap #1132 "סינון מפרשים..." [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:27:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 86 | focused: #1170 [field,FOCUSED] "סינון מפרשים..." icon=search @48,264 300x48
+[UX] 12:27:13 CMD {"op":"type","text":"רשב\"א","clear":false} => typed "רשב"א" -> field now "רשב"א"
+[UX] 12:27:13 CMD {"op":"texts","filter":""} => TEXTS (81):
+[UX] 12:27:14 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #1170 [field,FOCUSED] value="רשב"א" icon=search @48,264 300x48
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📁 File does not exist
+📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["רשב״א על בבא מציעא","רש\"י על בבא מציעא","תוספות על בבא מציעא"]}
+✅ Saved per-book settings for: o__16__בבא מציעא
+[UX] 12:27:19 CMD {"op":"tap","x":54.0,"y":545.0} => tap point (54,545)
+[UX] 12:27:20 CMD {"op":"tap","node":1170} => tap #1170 ""
+[UX] 12:27:22 CMD {"op":"type","text":"ריטב\"א","clear":true} => typed "ריטב"א" -> field now "ריטב"א"
+[UX] 12:27:23 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:27:23 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #1170 [field,FOCUSED] value="ריטב"א" icon=search @48,264 300x48
+[UX] 12:27:25 CMD {"op":"tap","node":1170} => tap #1170 ""
+[UX] 12:27:28 CMD {"op":"type","text":"נמוקי יוסף","clear":true} => typed "נמוקי יוסף" -> field now "נמוקי יוסף"
+[UX] 12:27:28 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:27:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #1170 [field,FOCUSED] value="נמוקי יוסף" icon=search @48,264 300x48
+[UX] 12:27:30 CMD {"op":"tap","node":1170} => tap #1170 ""
+[UX] 12:27:33 CMD {"op":"type","text":"שיטה מקובצת","clear":true} => typed "שיטה מקובצת" -> field now "שיטה מקובצת"
+[UX] 12:27:33 CMD {"op":"texts","filter":""} => TEXTS (81):
+[UX] 12:27:33 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #1170 [field,FOCUSED] value="שיטה מקובצת" icon=search @48,264 300x48
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["רשב״א על בבא מציעא","רש\"י על בבא מציעא","תוספות על בבא מציעא"]}
+✅ Loaded per-book settings for: o__16__בבא מציעא
+📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["שיטה מקובצת על בבא מציעא","רשב״א על בבא מציעא","רש\"י על בבא מציעא","תוספות על בבא מציעא"]}
+✅ Saved per-book settings for: o__16__בבא מציעא
+[UX] 12:27:38 CMD {"op":"tap","x":54.0,"y":545.0} => tap point (54,545)
+[UX] 12:27:40 CMD {"op":"tap","node":1170} => tap #1170 ""
+[UX] 12:27:42 CMD {"op":"type","text":"ריטב","clear":true} => typed "ריטב" -> field now "ריטב"
+[UX] 12:27:42 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:27:44 CMD {"op":"tap","node":1170} => tap #1170 ""
+[UX] 12:27:46 CMD {"op":"type","text":"נימוקי","clear":true} => typed "נימוקי" -> field now "נימוקי"
+[UX] 12:27:46 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:27:48 CMD {"op":"tap","node":1170} => tap #1170 ""
+[UX] 12:27:49 CMD {"op":"type","text":"יוסף","clear":true} => typed "יוסף" -> field now "יוסף"
+[UX] 12:27:50 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:27:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #1170 [field,FOCUSED] value="יוסף" icon=search @48,264 300x48
+[UX] 12:27:52 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:27:55 CMD {"op":"type","text":"","clear":true} => typed "" -> field now "יוסף"
+[UX] 12:27:56 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:27:58 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:27:58 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:28:00 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:00 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:28:01 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:02 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:28:03 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:04 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:28:05 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:05 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:28:07 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:08 CMD {"op":"dump"} => == screen 1536x864 | nodes 68 | focused: #1170 [field,FOCUSED] value="יוסף" icon=search @48,264 300x48
+[UX] 12:28:12 CMD {"op":"key","combo":"ctrl+a"} => key ctrl+a
+[UX] 12:28:13 CMD {"op":"key","combo":"backspace"} => key backspace
+[UX] 12:28:13 CMD {"op":"dump"} => == screen 1536x864 | nodes 86 | focused: #1170 [field,FOCUSED] "סינון מפרשים..." icon=search @48,264 300x48
+[UX] 12:28:13 CMD {"op":"texts","filter":""} => TEXTS (93):
+[UX] 12:28:15 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:16 CMD {"op":"texts","filter":""} => TEXTS (103):
+[UX] 12:28:17 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:18 CMD {"op":"texts","filter":""} => TEXTS (104):
+[UX] 12:28:20 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:20 CMD {"op":"texts","filter":""} => TEXTS (106):
+[UX] 12:28:22 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:22 CMD {"op":"texts","filter":""} => TEXTS (102):
+[UX] 12:28:24 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:24 CMD {"op":"texts","filter":""} => TEXTS (102):
+[UX] 12:28:26 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:26 CMD {"op":"texts","filter":""} => TEXTS (102):
+[UX] 12:28:28 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:28:34 CMD {"op":"tap","x":334.0,"y":182.0} => tap point (334,182)
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:28:36 CMD {"op":"scroll","x":700.0,"y":400.0,"dy":300.0} => scroll down x1 at point (700,400)
+[UX] 12:28:38 CMD {"op":"tap","node":1131} => tap #1131 (last known position) ""
+[UX] 12:28:39 CMD {"op":"texts","filter":""} => TEXTS (73):
+[UX] 12:28:43 CMD {"op":"tap","x":215.0,"y":182.0} => tap point (215,182)
+[UX] 12:28:43 CMD {"op":"dump"} => == screen 1536x864 | nodes 65 | focused: -
+[UX] 12:28:48 CMD {"op":"shot","name":"AS3-order-last-added-first"} => shot AS3-order-last-added-first saved
+[UX] 12:28:50 CMD {"op":"tap","x":271.0,"y":182.0} => tap point (271,182)
+[UX] 12:28:52 CMD {"op":"tap","text":"מיון ספרים ומפרשים"} => tap #1506 "מיון ספרים ומפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:28:56 CMD {"op":"tap","text":"לפי שנת פטירת המחברים"} => tap #1550 "לפי שנת פטירת המחברים" [exact visible text; 1 match(es)]
+[UX] 12:28:58 CMD {"op":"tap","x":334.0,"y":182.0} => tap point (334,182)
+[UX] 12:28:58 CMD {"op":"dump"} => == screen 1536x864 | nodes 65 | focused: #1099 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:29:03 CMD {"op":"drag","x1":150.0,"y1":288.0,"x2":150.0,"y2":420.0} => drag 150,288 -> 150,420
+[UX] 12:29:04 CMD {"op":"dump"} => == screen 1536x864 | nodes 65 | focused: -
+[UX] 12:29:05 CMD {"op":"right","x":150.0,"y":236.0} => right point (150,236)
+[UX] 12:29:09 CMD {"op":"dump"} => == screen 1536x864 | nodes 65 | focused: -
+[UX] 12:29:09 CMD {"op":"texts","filter":""} => TEXTS (76):
+[UX] 12:29:13 CMD {"op":"right","x":900.0,"y":210.0} => right point (900,210)
+[UX] 12:29:16 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #1580 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
+[UX] 12:29:17 CMD {"op":"texts","filter":""} => TEXTS (114):
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["שיטה מקובצת על בבא מציעא","רשב״א על בבא מציעא","רש\"י על בבא מציעא","תוספות על בבא מציעא"]}
+✅ Loaded per-book settings for: o__16__בבא מציעא
+📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["שיטה מקובצת על בבא מציעא","רשב״א על בבא מציעא","רש\"י על בבא מציעא","תוספות על בבא מציעא"]}
+✅ Saved per-book settings for: o__16__בבא מציעא
+[UX] 12:29:22 CMD {"op":"tap","x":580.0,"y":517.0} => tap point (580,517)
+[UX] 12:29:23 CMD {"op":"key","combo":"esc"} => key esc
+[UX] 12:29:24 CMD {"op":"key","combo":"esc"} => key esc
+[UX] 12:29:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 65 | focused: -
+[UX] 12:29:27 CMD {"op":"tap","x":215.0,"y":182.0} => tap point (215,182)
+[UX] 12:29:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 70 | focused: -
+[UX] 12:29:30 CMD {"op":"texts","filter":"על בבא מציעא"} => TEXTS (2):
+[UX] 12:29:30 CMD {"op":"dump"} => == screen 1536x864 | nodes 70 | focused: -
+[UX] 12:29:34 CMD {"op":"scroll","x":180.0,"y":500.0,"dy":-3000.0} => scroll up x1 at point (180,500)
+[UX] 12:29:34 CMD {"op":"texts","filter":"על בבא מציעא"} => TEXTS (2):
+[UX] 12:29:39 CMD {"op":"wait","ms":1500} => waited
+[UX] 12:29:39 CMD {"op":"dump"} => == screen 1536x864 | nodes 73 | focused: -
+[UX] 12:29:45 CMD {"op":"tap","x":271.0,"y":182.0} => tap point (271,182)
+[UX] 12:29:45 CMD {"op":"texts","filter":"רש\"י על"} => TEXTS (1):
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["שיטה מקובצת על בבא מציעא","רשב״א על בבא מציעא","רש\"י על בבא מציעא","תוספות על בבא מציעא"]}
+✅ Loaded per-book settings for: o__16__בבא מציעא
+📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["תוספות על בבא מציעא","רשב״א על בבא מציעא","שיטה מקובצת על בבא מציעא"]}
+✅ Saved per-book settings for: o__16__בבא מציעא
+[UX] 12:29:49 CMD {"op":"tap","x":66.0,"y":485.0} => tap point (66,485)
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["תוספות על בבא מציעא","רשב״א על בבא מציעא","שיטה מקובצת על בבא מציעא"]}
+✅ Loaded per-book settings for: o__16__בבא מציעא
+📁 Saving to file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["רש\"י על בבא מציעא","תוספות על בבא מציעא","רשב״א על בבא מציעא","שיטה מקובצת על בבא מציעא"]}
+✅ Saved per-book settings for: o__16__בבא מציעא
+[UX] 12:29:51 CMD {"op":"tap","x":66.0,"y":485.0} => tap point (66,485)
+[UX] 12:29:52 CMD {"op":"dump"} => == screen 1536x864 | nodes 88 | focused: -
+[UX] 12:29:53 CMD {"op":"tap","x":334.0,"y":182.0} => tap point (334,182)
+[UX] 12:29:55 CMD {"op":"tap","x":215.0,"y":182.0} => tap point (215,182)
+[UX] 12:29:57 CMD {"op":"wait","ms":800} => waited
+[UX] 12:29:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 63 | focused: -
+[UX] 12:30:03 CMD {"op":"tap","x":271.0,"y":182.0} => tap point (271,182)
+[UX] 12:30:03 CMD {"op":"texts","filter":""} => TEXTS (95):
+[UX] 12:30:04 CMD {"op":"dump"} => == screen 1536x864 | nodes 88 | focused: -
+[UX] 12:30:08 CMD {"op":"dump"} => == screen 1536x864 | nodes 88 | focused: -
+[UX] 12:30:08 CMD {"op":"texts","filter":""} => TEXTS (95):
+[UX] 12:30:08 CMD {"op":"texts","filter":""} => TEXTS (95):
+[UX] 12:30:10 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:30:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: -
+[UX] 12:30:11 CMD {"op":"texts","filter":""} => TEXTS (106):
+[UX] 12:30:13 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:30:13 CMD {"op":"dump"} => == screen 1536x864 | nodes 89 | focused: -
+[UX] 12:30:15 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:30:15 CMD {"op":"dump"} => == screen 1536x864 | nodes 90 | focused: -
+[UX] 12:30:17 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:30:17 CMD {"op":"dump"} => == screen 1536x864 | nodes 88 | focused: -
+[UX] 12:30:17 CMD {"op":"texts","filter":""} => TEXTS (106):
+[UX] 12:30:19 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:30:23 CMD {"op":"tap","x":334.0,"y":182.0} => tap point (334,182)
+[UX] 12:30:25 CMD {"op":"wait","ms":600} => waited
+[UX] 12:30:26 CMD {"op":"scroll","x":180.0,"y":500.0,"dy":-5000.0} => scroll up x1 at point (180,500)
+[UX] 12:30:28 CMD {"op":"wait","ms":600} => waited
+[UX] 12:30:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 63 | focused: -
+[UX] 12:30:28 CMD {"op":"texts","filter":"על בבא מציעא"} => TEXTS (2):
+[UX] 12:30:37 CMD {"op":"tap","text":"איתור"} => tap #38 "איתור" [exact visible text; 1 match(es)]
+[UX] 12:30:40 CMD {"op":"type","text":"ריטבא בבא מציעא","clear":false} => typed "ריטבא בבא מציעא" -> field now "ריטבא בבא מציעא"
+[UX] 12:30:42 CMD {"op":"wait","ms":800} => waited
+[UX] 12:30:42 CMD {"op":"texts","filter":""} => TEXTS (90):
+[UX] 12:30:43 CMD {"op":"key","combo":"ctrl+a"} => key ctrl+a
+[UX] 12:30:47 CMD {"op":"type","text":"נמוקי יוסף בבא מציעא","clear":false} => typed "נמוקי יוסף בבא מציעא" -> field now "נמוקי יוסף בבא מציעא"
+[UX] 12:30:49 CMD {"op":"wait","ms":800} => waited
+[UX] 12:30:49 CMD {"op":"texts","filter":""} => TEXTS (90):
+[UX] 12:30:50 CMD {"op":"key","combo":"esc"} => key esc
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:31:18 CMD {"op":"tap","node":473} => tap #473 "ברכות, דף כו."
+[UX] 12:31:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #546 [FOCUSED,NO-TEXT] @372,96 1089x763
+DEBUG: Tab changed to 0, showSplitView: true
+DEBUG: NOT saving tab (split view mode)
+DEBUG: Using initialTabIndex: 0
+[UX] 12:31:22 CMD {"op":"tap","node":549} => tap #549 "מפרשים ⏎ כרטיסייה 1 מתוך 3"
+[UX] 12:31:24 CMD {"op":"tap","x":271.0,"y":182.0} => tap point (271,182)
+[UX] 12:31:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 85 | focused: #546 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:31:25 CMD {"op":"texts","filter":""} => TEXTS (94):
+[UX] 12:31:25 CMD {"op":"texts","filter":""} => TEXTS (94):
+[UX] 12:31:27 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:31:27 CMD {"op":"dump"} => == screen 1536x864 | nodes 87 | focused: #546 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:31:29 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:31:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 86 | focused: #546 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:31:31 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:31:31 CMD {"op":"dump"} => == screen 1536x864 | nodes 87 | focused: #546 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:31:33 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:31:33 CMD {"op":"dump"} => == screen 1536x864 | nodes 86 | focused: #546 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:31:35 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:31:40 CMD {"op":"tap","x":334.0,"y":182.0} => tap point (334,182)
+[UX] 12:31:40 CMD {"op":"dump"} => == screen 1536x864 | nodes 66 | focused: #546 [FOCUSED,NO-TEXT] @372,96 1089x763
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:31:44 CMD {"op":"tap","node":474} => tap #474 ""
+[UX] 12:31:46 CMD {"op":"tap","node":27} => tap #27 ""
+[UX] 12:31:46 CMD {"op":"dump"} => == screen 1536x864 | nodes 60 | focused: -
+[UX] 12:31:48 CMD {"op":"tap","node":18} => tap #18 ""
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:31:53 CMD {"op":"tap","text":"ברכות"} => tap #2204 "ברכות ⏎ דף כו." [visible text (contains); 2 match(es)]
+[UX] 12:31:53 CMD {"op":"dump"} => == screen 1536x864 | nodes 51 | focused: #2291 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+[UX] 12:31:53 CMD {"op":"icons","filter":"chevron_right"} => ICONS (2):
+[UX] 12:31:58 CMD {"op":"tap","x":10.0,"y":212.0} => tap point (10,212)
+[UX] 12:32:00 CMD {"op":"tap","x":271.0,"y":182.0} => tap point (271,182)
+[UX] 12:32:01 CMD {"op":"dump"} => == screen 1536x864 | nodes 85 | focused: #2291 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:32:01 CMD {"op":"texts","filter":""} => TEXTS (93):
+[UX] 12:32:01 CMD {"op":"texts","filter":""} => TEXTS (93):
+[UX] 12:32:03 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:32:03 CMD {"op":"dump"} => == screen 1536x864 | nodes 87 | focused: #2291 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:32:05 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:32:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 86 | focused: #2291 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:32:07 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:32:08 CMD {"op":"dump"} => == screen 1536x864 | nodes 87 | focused: #2291 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:32:09 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:32:10 CMD {"op":"dump"} => == screen 1536x864 | nodes 86 | focused: #2291 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:32:11 CMD {"op":"scroll","x":200.0,"y":600.0,"dy":450.0} => scroll down x1 at point (200,600)
+[UX] 12:32:13 CMD {"op":"tap","x":334.0,"y":182.0} => tap point (334,182)
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:32:16 CMD {"op":"tap","text":"בבא מציעא"} => tap #1041 "בבא מציעא" [exact visible text; 1 match(es)]
+[UX] 12:32:16 CMD {"op":"dump"} => == screen 1536x864 | nodes 61 | focused: -
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:32:20 CMD {"op":"tap","node":1042} => tap #1042 ""
+[UX] 12:32:22 CMD {"op":"tap","node":18} => tap #18 ""
+[UX] 12:32:22 CMD {"op":"texts","filter":""} => TEXTS (91):
+[UX] 12:32:25 CMD {"op":"dump"} => == screen 1536x864 | nodes 11 | focused: #2639 [field,FOCUSED] "חפש בהיסטוריה..." icon=search_in_history+document_text+delete @424,138 688x645
+DEBUG: הוספת טאב חדש - בבא מציעא
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📄 JSON content: {"activeCommentators":["רש\"י על בבא מציעא","תוספות על בבא מציעא","רשב״א על בבא מציעא","שיטה מקובצת על בבא מציעא"]}
+✅ Loaded per-book settings for: o__16__בבא מציעא
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:32:30 CMD {"op":"tap","node":2643} => tap #2643 "בבא מציעא ⏎ ב."
+[UX] 12:32:30 CMD {"op":"icons","filter":"chevron_right"} => ICONS (2):
+[UX] 12:32:32 CMD {"op":"tap","x":10.0,"y":212.0} => tap point (10,212)
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:32:34 CMD {"op":"scroll","x":700.0,"y":400.0,"dy":300.0} => scroll down x1 at point (700,400)
+[UX] 12:32:36 CMD {"op":"wait","ms":600} => waited
+[UX] 12:32:38 CMD {"op":"tap","x":215.0,"y":182.0} => tap point (215,182)
+[UX] 12:32:39 CMD {"op":"wait","ms":600} => waited
+[UX] 12:32:40 CMD {"op":"dump"} => == screen 1536x864 | nodes 62 | focused: #2720 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:32:42 CMD {"op":"shot","name":"AS4-bm-reopened-set-kept"} => shot AS4-bm-reopened-set-kept saved
