@@ -16,3 +16,4 @@ done so far:
 next: related tests branch vs base (running: flutter test -j 1 <dialog/settings/update/design_system tests>), ui_lint, merge-tree vs open PRs, BODY/VERDICT
 heartbeat: 2026-12-21T11:45:35Z
 heartbeat: 2026-12-21T12:05:35Z — branch related suite 2972/0/2 skip; base suite running (/tmp/base.log)
+done: prbody/7878-fix a5b20f9af18c6cb903bb0f1140b0a828fac61bea (branch fix/readonly-dialog-arrow-scroll-7878 @ 597ee4b10) 2026-12-21T12:13:21Z
