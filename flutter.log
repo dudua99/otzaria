@@ -1,0 +1,300 @@
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+[UX] 12:37:18 icons: hit test failed, listing all icons
+[UX] 12:37:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 61 | focused: #3869 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+[UX] 12:37:24 icons: hit test failed, listing all icons
+[UX] 12:37:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 61 | focused: #3869 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+[UX] 12:37:26 CMD {"op":"shot","name":"B07-stuck-transition"} => shot B07-stuck-transition saved
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+[UX] 12:37:26 CMD {"op":"tap","text":"עיון"} => HARNESS ERROR 'package:flutter/src/gestures/hit_test.dart': Failed assertion: line 227 pos 7: '_debugVectorMoreOrLessEquals(transform.getRow(2), Vector4(0, 0, 1, 0)) &&
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+[UX] 12:37:29 icons: hit test failed, listing all icons
+[UX] 12:37:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 61 | focused: #3869 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+[UX] 12:37:36 CMD {"op":"followers"} => FOLLOWERS:
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+Another exception was thrown: Matrix4 entries must be finite.
+[UX] 12:37:45 CMD {"op":"key","combo":"esc"} => key esc
+[UX] 12:37:47 CMD {"op":"followers"} => FOLLOWERS:
+[UX] 12:37:49 CMD {"op":"tap","text":"עיון"} => tap #22 "עיון" [exact visible text; 1 match(es)]
+[UX] 12:37:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 75 | focused: -
+[UX] 12:37:57 CMD {"op":"dump"} => == screen 1536x864 | nodes 75 | focused: -
+[UX] 12:37:59 CMD {"op":"right","node":205} => right #205 "(כט) וַיִּקְרְב֣וּ יְמֵֽי־יִשְׂרָאֵל֮ לָ…(+204)"
+CopyUtils: Final path from CONTENT (strict, full scan): "פרק מז"
+[UX] 12:38:01 CMD {"op":"tap","text":"העתק את כל הפסקה"} => tap #4086 "העתק את כל הפסקה" [exact visible text; 1 match(es)]
+[UX] 12:38:02 CMD {"op":"clip"} => CLIPBOARD (261 chars):
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:38:07 CMD {"op":"tap","node":205} => tap #205 "(כט) וַיִּקְרְב֣וּ יְמֵֽי־יִשְׂרָאֵל֮ לָ…(+204)"
+[UX] 12:38:09 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #276 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:38:12 CMD {"op":"right","node":4099} => right #4099 "ויקרא לבנו ליוסף. לְמִי שֶׁהָיָה יְכֹלֶת…(+20)"
+CopyUtils: Final path (TOC strict): "פרק מז, פסוק כט"
+[UX] 12:38:16 CMD {"op":"tap","text":"העתק את כל הפסקה"} => tap #4122 "העתק את כל הפסקה" [exact visible text; 1 match(es)]
+[UX] 12:38:16 CMD {"op":"clip"} => CLIPBOARD (94 chars):
+[UX] 12:38:19 CMD {"op":"dump"} => == screen 1536x864 | nodes 75 | focused: -
+[UX] 12:38:25 CMD {"op":"drag","x1":1428.0,"y1":245.0,"x2":420.0,"y2":375.0} => drag 1428,245 -> 420,375
+[UX] 12:38:27 CMD {"op":"right","x":900.0,"y":300.0} => right point (900,300)
+[UX] 12:38:27 CMD {"op":"dump"} => == screen 1536x864 | nodes 86 | focused: #276 [FOCUSED,NO-TEXT] icon=library+copy+note_add @372,96 1089x763
+_copyFormattedText called with: "
+(כח) וַיְחִ֤י יַעֲקֹב֙ בְּאֶ֣רֶץ מִצְרַ֔יִם שְׁבַ֥ע עֶשְׂרֵ֖ה שָׁנָ֑ה וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת שָׁנָֽה׃
+(כט) וַיִּקְרְב֣וּ יְמֵֽי־יִשְׂרָאֵל֮ לָמוּת֒ וַיִּקְרָ֣א ׀ לִבְנ֣וֹ לְיוֹסֵ֗ף וַיֹּ֤אמֶר לוֹ֙ אִם־נָ֨א מָצָ֤אתִי חֵן֙ בְּעֵינֶ֔יךָ שִֽׂים־נָ֥א יָדְךָ֖ תַּ֣חַת יְרֵכִ֑י וְעָשִׂ֤יתָ עִמָּדִי֙ חֶ֣סֶד וֶאֱמֶ֔ת אַל־נָ֥א תִקְבְּרֵ֖נִי בְּמִצְרָֽיִם׃
+(ל) וְשָֽׁכַבְתִּי֙ עִם־אֲבֹתַ֔י וּנְשָׂאתַ֙נִי֙ מִמִּצְרַ֔יִם וּקְבַרְתַּ֖נִי בִּקְבֻרָתָ֑ם וַיֹּאמַ֕ר אָנֹכִ֖י אֶֽעֱשֶׂ֥ה כִדְבָרֶֽךָ׃"
+_currentSelectedIndex: 1497
+CopyUtils: Final path from CONTENT (strict, full scan): "פרק מז"
+[UX] 12:38:29 CMD {"op":"tap","text":"העתקה"} => tap #4142 "העתקה" [exact visible text; 1 match(es)]
+[UX] 12:38:30 CMD {"op":"clip"} => CLIPBOARD (560 chars):
+[UX] 12:38:31 CMD {"op":"key","combo":"esc"} => key esc
+[UX] 12:38:37 CMD {"op":"drag","x1":1428.0,"y1":245.0,"x2":420.0,"y2":260.0} => drag 1428,245 -> 420,260
+_copyFormattedText called with: "
+(כח) וַיְחִ֤י יַעֲקֹב֙ בְּאֶ֣רֶץ מִצְרַ֔יִם שְׁבַ֥ע עֶשְׂרֵ֖ה שָׁנָ֑ה וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת שָׁנָֽה׃"
+_currentSelectedIndex: 1496
+CopyUtils: Final path from CONTENT (strict, full scan): "פרק מז"
+[UX] 12:38:39 CMD {"op":"key","combo":"ctrl+c"} => key ctrl+c
+[UX] 12:38:39 CMD {"op":"clip"} => CLIPBOARD (178 chars):
+[UX] 12:38:40 CMD {"op":"key","combo":"esc"} => key esc
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[UX] 12:38:46 CMD {"op":"tap","text":"הגדרות"} => tap #30 "הגדרות" [exact visible text; 1 match(es)]
+[UX] 12:38:47 CMD {"op":"dump"} => == screen 1536x864 | nodes 49 | focused: #3869 [FOCUSED] "הגדרות ⏎ כתב" @0,40 1461x824
+[UX] 12:38:49 CMD {"op":"tap","node":3949} => tap #3949 "חיפוש בהגדרות"
+[UX] 12:38:51 CMD {"op":"type","text":"העתק","clear":true} => typed "העתק" -> field now "העתק"
+[UX] 12:38:55 CMD {"op":"tap","text":"העתקת הכותרת"} => tap #4171 "העתקת הכותרת ⏎ העתקת הטקסט עם שם הספר וכ…(+11)" [visible text (contains); 1 match(es)]
+PluginRuntimeDispatcher: Dispatching settings.changed
+[UX] 12:38:59 CMD {"op":"tap","text":"ללא"} => tap #4275 "ללא" [exact visible text; 1 match(es)]
+[UX] 12:38:59 CMD {"op":"dump"} => == screen 1536x864 | nodes 47 | focused: -
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[UX] 12:39:01 CMD {"op":"tap","text":"עיון"} => tap #22 "עיון" [exact visible text; 1 match(es)]
+[UX] 12:39:03 CMD {"op":"dump"} => == screen 1536x864 | nodes 74 | focused: #276 [FOCUSED,NO-TEXT] @372,96 1089x763
