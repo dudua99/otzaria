@@ -146,7 +146,7 @@ void main() {
         final items = tab.lines.positionsListener.itemPositions.value.toList()
           ..sort((a, b) => a.index.compareTo(b.index));
         debugPrint(
-          'TARGET $target size=$size top=${pos.topLine} vis=${pos.visibleLines}',
+          'TARGET $target size=$size top=${pos.topLine} isTarget=${pos.isTarget} vis=${pos.visibleLines}',
         );
         for (final p in items.take(8)) {
           debugPrint(
