@@ -21,3 +21,4 @@ progress 2026-12-21T16:22:32Z: analyze/format clean, ui_lint exit 0 no new; merg
 next: suites counts, find a book with 0 commentators in DB, run shots before (a1ec75174)/after (16edfcc33)
 progress 2026-12-21T16:29:31Z: related suites (29 files) branch 421 pass/0 fail, dev 419 pass/0 fail. Shots env OK (Xvfb :99, scripts /tmp/w/scripts/run_phase.sh). BEFORE run OK: יסוד היראה (id 3746, 0 commentators) menu shows entry=1; בראשית available=115 entry=1. Indexing toast visible → downloading v41 index, then rerun both phases. Draft BODY at /tmp/w/out_body/BODY.md (local)
 next: AFTER run, index install, final runs, push qa-shots/7847-real + prbody/7847-shots + fix branch + prbody/7847-fix
+done: prbody/7847-fix 248cd439e (branch fix/hide-open-commentators-tab-7847 @ 16edfcc33; shots qa-shots/7847-real 69e2de71b, prbody/7847-shots 713e40176) 2026-12-21T16:41:13Z
