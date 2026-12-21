@@ -19,3 +19,6 @@ done so far:
 - test 5a4cf9aa4 (fails before: 5 + compile), fix cc5a75aab; static approach: gap span only when visible text before the tag in the line
 - finding: Skia never breaks between the word before the tag and tiny "[סעיף" -> tag never opens a wrapped line (scan 300-700px both paths)
 next: related suites (test/widgets/smart_text test/printing test/book_common test/text_book), analyze, merge-tree vs #7905, BODY/REPLY
+heartbeat 2026-12-21T06:34:08Z
+done: suite test/widgets/smart_text test/printing test/book_common test/text_book = +5654 ~1 -0 on cc5a75aab; merge-tree clean vs dev a1ec75174 and #7905 e8bd257bb
+next: real-app shots (Linux/Xvfb, v42 at /root/.local/share/otzaria) with /home/user/shots/shots_4394l_test.dart, before=400d1e63a after=cc5a75aab; then BODY/REPLY/VERDICT
