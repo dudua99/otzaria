@@ -8,3 +8,7 @@ heartbeat: 2026-12-21T22:34:51Z
 - cross-book numbers re-derived independently (python on v44): 1537/627, 323/157, 185/130 + all examples match
 - running real-app page-shape check BEFORE=1881c127d AFTER=2d9e8a0bf (harness from prbody/7861b-shots + showPageShapeView)
 next: suites -j1 (fixer's 80 files) branch vs 1881c127d, analyze/format/ui_lint, merge-tree, result prbody/7861c-qa
+heartbeat: 2026-12-21T22:46:15Z
+- real app page-shape b61/a61 match fixer; my PNGs AE=0 vs pinned 7082775a4 (all 6)
+- suite branch 1080 / -2 helper load errors; analyze/format clean; ui_lint same table; merge-tree no new conflicts
+next: base suite count, then prbody/7861c-qa (VERDICT only)
