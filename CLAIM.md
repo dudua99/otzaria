@@ -15,3 +15,4 @@ heartbeat 2026-12-21T07:20:47Z
 wip: wip/fix-7681a 1b31210e4 (3rd commit: remember only DocumentConversionException; I/O errors retried; +1 chmod test)
 done so far: base suite (150 files) 3747/5/4 (4 = chmod/readonly tests failing as root, same on branch); merge-tree clean vs dev and PRs >7300
 next: branch suite rerun on final code (/tmp/w/b7681b.log); non-root run of permission tests (user tst); analyze; prbody/7681a-fix (squash fix commits on final branch)
+done: prbody/7681a-fix 5cfbd6f (2026-12-21T07:41:02Z) READY, branch fix/remember-scan-failures-7681 c2cbadd57
