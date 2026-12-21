@@ -16,3 +16,5 @@ next: app branch (pin bump + Dart gates + tests)
 next: flutter pub get, run tests on dev (fail) and branch (pass), split into test/fix commits
 
 2026-12-21T06:02:40Z running related suite (/tmp/suite.txt list = test/plugins/view + importers of touched files) branch+base, flutter test -j 1
+
+done: prbody/6965h-fix d78f632 (2026-12-21T06:14:22Z) — app fix/plugin-blocked-website-6965h a1f73887c, fork dudua99/flutter_inappwebview fix/blocked-nav-cancel-6965h 05f85ef6b
