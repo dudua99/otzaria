@@ -1,0 +1,331 @@
+diff --git a/lib/book_common/utils/reader_context_menu.dart b/lib/book_common/utils/reader_context_menu.dart
+--- a/lib/book_common/utils/reader_context_menu.dart
++++ b/lib/book_common/utils/reader_context_menu.dart
+@@ -127,14 +127,15 @@ AppContextMenuEntry buildReaderActionsRow({
+ }
+ 
+ /// האייקון "קישור" בשורת האייקונים: העתקת קישור ישיר לשורה [index] בספר
+-/// [bookId].
++/// [bookId]. [onCopyWithLink] — ראה [buildDirectLinkSubmenuActions].
+ AppContextMenuIconAction buildReaderDirectLinkAction({
+   required int bookId,
+   required BookSource source,
+   required int index,
+   required String? selectedText,
+   TextMarkSelection? markSelection,
+   required Future<BookProtection> Function() protection,
++  Future<void> Function(String link)? onCopyWithLink,
+ }) {
+   return AppContextMenuIconAction(
+     label: 'קישור',
+@@ -146,6 +147,7 @@ AppContextMenuIconAction buildReaderDirectLinkAction({
+       selectedText: selectedText,
+       markSelection: markSelection,
+       protection: protection,
++      onCopyWithLink: onCopyWithLink,
+     ),
+   );
+ }
+
+diff --git a/lib/text_book/utils/reader_menu_entries.dart b/lib/text_book/utils/reader_menu_entries.dart
+--- a/lib/text_book/utils/reader_menu_entries.dart
++++ b/lib/text_book/utils/reader_menu_entries.dart
+@@ -163,6 +163,7 @@ class ReaderMenuSelection {
+ 
+ /// שורת האייקונים של הטקסט הראשי; שיתוף מוצג כש-[onShare] ניתן (מובייל).
+ /// [selectedText] מועתק כפי שהוצג; [sourceSelectedText] משמש להדגשה במקור.
++/// [onCopyWithLink] — "העתק עם קישור" בתת-התפריט "קישור" (#7632).
+ AppContextMenuEntry buildTextBookActionsRow({
+   required BuildContext context,
+   required ReaderMenuSelection selection,
+@@ -175,6 +176,7 @@ AppContextMenuEntry buildTextBookActionsRow({
+   required VoidCallback onAddNote,
+   BookProtection protection = BookProtection.none,
+   VoidCallback? onShare,
++  Future<void> Function(String link)? onCopyWithLink,
+ }) {
+   final bookId = book.id;
+   return buildReaderActionsRow(
+@@ -194,6 +196,7 @@ AppContextMenuEntry buildTextBookActionsRow({
+             selectedText: sourceSelectedText,
+             markSelection: markSelection,
+             protection: () async => protection,
++            onCopyWithLink: onCopyWithLink,
+           ),
+   );
+ }
+
+diff --git a/lib/text_book/view/combined_view/combined_book_screen.dart b/lib/text_book/view/combined_view/combined_book_screen.dart
+--- a/lib/text_book/view/combined_view/combined_book_screen.dart
++++ b/lib/text_book/view/combined_view/combined_book_screen.dart
+@@ -1842,6 +1842,8 @@ class _CombinedViewState extends State<CombinedView> {
+         ),
+         protection: state.protection,
+         onCopy: () => _copyFormattedText(selectedText),
++        onCopyWithLink: (link) =>
++            _copyFormattedText(selectedText, false, null, false, link),
+         onAddNote: () => _showNoteEditor(
+           selectedText,
+           _currentSelectedIndex.value ?? paragraphIndex,
+@@ -2081,6 +2083,7 @@ class _CombinedViewState extends State<CombinedView> {
+     bool removeNikud = false,
+     TextDisplayProfile? profile,
+     bool plainTextOnly = false,
++    String? link,
+   ]) async {
+     final plainText = capturedText ?? _savedSelectedText.value;
+ 
+@@ -2146,6 +2149,7 @@ class _CombinedViewState extends State<CombinedView> {
+         copyTarget: TextTarget.body,
+         source: _sourceSelection,
+         plainTextOnly: plainTextOnly,
++        link: link,
+       );
+     } catch (e) {
+       if (mounted) {
+
+diff --git a/lib/text_book/view/page_shape/simple_text_viewer.dart b/lib/text_book/view/page_shape/simple_text_viewer.dart
+--- a/lib/text_book/view/page_shape/simple_text_viewer.dart
++++ b/lib/text_book/view/page_shape/simple_text_viewer.dart
+@@ -2380,6 +2380,8 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
+             ),
+             protection: state.protection,
+             onCopy: () => _copyFormattedText(capturedText),
++            onCopyWithLink: (link) =>
++                _copyFormattedText(capturedText, false, null, false, link),
+             onAddNote: () => _createNoteForCurrentLine(index, capturedText),
+             onShare: DeviceChrome.isMobile
+                 ? () => shareSelectedText(
+@@ -3208,6 +3210,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
+     bool removeNikud = false,
+     TextDisplayProfile? profile,
+     bool plainTextOnly = false,
++    String? link,
+   ]) async {
+     // מפרש כבר טיפל בהעתקה - לא נדרוס
+     if (widget.isMainText && _commentaryCopyHandled) return;
+@@ -3264,6 +3267,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
+             ? textBookState.bookNotes
+             : sourceWidget.anchorBookNotes,
+         plainTextOnly: plainTextOnly,
++        link: link,
+       );
+     } catch (e) {
+       if (mounted) {
+
+diff --git a/lib/text_book/view/selection/selected_text_copy.dart b/lib/text_book/view/selection/selected_text_copy.dart
+--- a/lib/text_book/view/selection/selected_text_copy.dart
++++ b/lib/text_book/view/selection/selected_text_copy.dart
+@@ -187,6 +187,7 @@ String resolveHtmlTextForSelection({
+ /// [copyTarget] — בלי [copyProfile], ערוץ ההעתקה של היעד הזה חל על העותק.
+ /// [source] — הבחירה בלי ציוני המפרשים, לפרופיל שמסתיר אותם.
+ /// [plainTextOnly] — טקסט פשוט בלבד, בלי HTML מעוצב.
++/// [link] — "העתק עם קישור" (#7632): הקישור מצורף לעותק, ראה [CopyUtils.withLink].
+ /// [protection] — הגבלת המו"ל של מקור הטקסט; ברירת המחדל היא של
+ /// [textBookState]. [segmentCount] — מספר שורות המקור שבבחירה, כשידוע.
+ Future<void> copySelectedTextForBook({
+@@ -208,6 +209,7 @@ Future<void> copySelectedTextForBook({
+   SourceSelection? source,
+   BookNotes? sourceBookNotes,
+   bool plainTextOnly = false,
++  String? link,
+   BookProtection? protection,
+   int? segmentCount,
+ }) async {
+@@ -240,16 +242,19 @@ Future<void> copySelectedTextForBook({
+     fontFamily: fontFamily,
+     fontSize: fontSize,
+     plainTextOnly: plainTextOnly,
++    link: link,
+   );
+ }
+ 
+-/// כותב ללוח תוכן מ-[buildSelectedTextCopy].
++/// כותב ללוח תוכן מ-[buildSelectedTextCopy], עם [link] כשניתן.
+ Future<void> writeSelectedTextCopy(
+   ({String plainText, String htmlText}) content, {
+   required String fontFamily,
+   required double fontSize,
+   bool plainTextOnly = false,
++  String? link,
+ }) async {
++  if (link != null) content = CopyUtils.withLink(content, link);
+   final handler = debugSelectedTextCopyHandler;
+   if (handler != null) return handler(content);
+   await CopyUtils.copyStyledToClipboard(
+
+diff --git a/lib/utils/text/copy_utils.dart b/lib/utils/text/copy_utils.dart
+--- a/lib/utils/text/copy_utils.dart
++++ b/lib/utils/text/copy_utils.dart
+@@ -1,3 +1,5 @@
++import 'dart:convert';
++
+ import 'package:flutter/foundation.dart';
+ import 'package:flutter/services.dart';
+ import 'package:html/dom.dart' as html_dom;
+@@ -281,6 +283,25 @@ class CopyUtils {
+     return buffer.toString();
+   }
+ 
++  /// "העתק עם קישור" (#7632): בטקסט הפשוט הקישור בשורה נפרדת אחרי הטקסט,
++  /// וב-HTML כל שורה עטופה בו — הדבקה ב-Word נותנת טקסט מקושר. העטיפה היא
++  /// לכל שורה בנפרד כי [buildStyledHtml] הופך כל שורה לבלוק משלה.
++  static ({String plainText, String htmlText}) withLink(
++    ({String plainText, String htmlText}) content,
++    String link,
++  ) {
++    final href = const HtmlEscape(HtmlEscapeMode.attribute).convert(link);
++    return (
++      plainText: '${content.plainText.trimRight()}\n$link',
++      htmlText: content.htmlText
++          .split('\n')
++          .map(
++            (line) => line.trim().isEmpty ? line : '<a href="$href">$line</a>',
++          )
++          .join('\n'),
++    );
++  }
++
+   /// פריט לוח: טקסט פשוט, ובלי [plainTextOnly] גם HTML מעוצב לפי הגופן.
+   static DataWriterItem buildClipboardItem({
+     required String plainText,
+
+diff --git a/lib/widgets/misc/direct_link_menu_entries.dart b/lib/widgets/misc/direct_link_menu_entries.dart
+--- a/lib/widgets/misc/direct_link_menu_entries.dart
++++ b/lib/widgets/misc/direct_link_menu_entries.dart
+@@ -23,13 +23,16 @@ IconData _iconFor(DirectLinkKind kind) => switch (kind) {
+ /// [AppContextMenuSubAction] עם האייקון של סוג הקישור וקריאה ל-
+ /// [copyLinkToClipboard].
+ /// [protection] — הגבלת המו"ל של הספר: הטקסט שבקישור עם הדגשה מוגבל כמו העתקה.
++/// [onCopyWithLink] — "העתק עם קישור" (#7632): מעתיק את הטקסט המסומן יחד עם
++/// הקישור למקטע שהוא מקבל; מוצג רק כשיש טקסט מסומן.
+ List<AppContextMenuSubAction> buildDirectLinkSubmenuActions({
+   required int bookId,
+   BookSource source = BookSource.official,
+   required int index,
+   required String? selectedText,
+   TextMarkSelection? markSelection,
+   Future<BookProtection> Function()? protection,
++  Future<void> Function(String link)? onCopyWithLink,
+ }) {
+   final entries = buildDirectLinkSubmenuEntries(
+     bookId: bookId,
+@@ -77,6 +80,15 @@ List<AppContextMenuSubAction> buildDirectLinkSubmenuActions({
+                 },
+         ),
+       )
++      .followedBy([
++        if (onCopyWithLink != null && selectedText?.trim().isNotEmpty == true)
++          AppContextMenuSubAction(
++            label: 'העתק עם קישור',
++            icon: OtzariaIcons.link_copy_24_regular,
++            onTap: () =>
++                onCopyWithLink(buildSectionLink(bookId, index, source: source)),
++          ),
++      ])
+       .toList();
+ }
+ 
+
+diff --git a/test/widgets/misc/copy_with_link_test.dart b/test/widgets/misc/copy_with_link_test.dart
+new file mode 100644
+--- /dev/null
++++ b/test/widgets/misc/copy_with_link_test.dart
+@@ -0,0 +1,97 @@
++import 'package:flutter_test/flutter_test.dart';
++import 'package:otzaria/text_book/view/selection/selected_text_copy.dart';
++import 'package:otzaria/utils/book_link_builder.dart';
++import 'package:otzaria/utils/text/copy_utils.dart';
++import 'package:otzaria/widgets/misc/direct_link_menu_entries.dart';
++
++/// "העתק עם קישור" (#7632): הטקסט המסומן יחד עם קישור למקטע שלו.
++void main() {
++  group('CopyUtils.withLink', () {
++    const link = 'otzaria://open/book/12?index=4';
++
++    test('טקסט פשוט: הטקסט ואחריו הקישור בשורה נפרדת', () {
++      final result = CopyUtils.withLink((
++        plainText: 'בראשית ברא\n',
++        htmlText: 'בראשית ברא',
++      ), link);
++      expect(result.plainText, 'בראשית ברא\n$link');
++    });
++
++    test('HTML: כל שורה עטופה בקישור, ושורה ריקה נשארת ריקה', () {
++      final result = CopyUtils.withLink((
++        plainText: 'א\n\nב',
++        htmlText: '<b>א</b>\n\nב',
++      ), link);
++      expect(
++        result.htmlText,
++        '<a href="$link"><b>א</b></a>\n\n<a href="$link">ב</a>',
++      );
++    });
++
++    test('קישור עם & ומרכאות מקודד בתוך המאפיין', () {
++      final result = CopyUtils.withLink((
++        plainText: 'א',
++        htmlText: 'א',
++      ), 'otzaria://open/book/1?source=user&index=2"x');
++      expect(
++        result.htmlText,
++        '<a href="otzaria://open/book/1?source=user&amp;index=2&quot;x">א</a>',
++      );
++    });
++  });
++
++  group('תת-התפריט "קישור"', () {
++    List<String> labels(List<dynamic> actions) =>
++        actions.map((a) => a.label as String).toList();
++
++    test(
++      'עם טקסט מסומן ופעולה — "העתק עם קישור" אחרון ומעביר את קישור המקטע',
++      () async {
++        String? copied;
++        final actions = buildDirectLinkSubmenuActions(
++          bookId: 12,
++          index: 4,
++          selectedText: 'בראשית',
++          onCopyWithLink: (link) async => copied = link,
++        );
++        expect(labels(actions).last, 'העתק עם קישור');
++        actions.last.onTap!();
++        await Future<void>.delayed(Duration.zero);
++        expect(copied, buildSectionLink(12, 4));
++      },
++    );
++
++    test('בלי טקסט מסומן או בלי פעולה — אין "העתק עם קישור"', () {
++      final noText = buildDirectLinkSubmenuActions(
++        bookId: 12,
++        index: 4,
++        selectedText: '  ',
++        onCopyWithLink: (_) async {},
++      );
++      final noAction = buildDirectLinkSubmenuActions(
++        bookId: 12,
++        index: 4,
++        selectedText: 'בראשית',
++      );
++      expect(labels(noText), isNot(contains('העתק עם קישור')));
++      expect(labels(noAction), isNot(contains('העתק עם קישור')));
++    });
++  });
++
++  test('writeSelectedTextCopy עם link כותב את הטקסט עם הקישור', () async {
++    final copies = <({String plainText, String htmlText})>[];
++    debugSelectedTextCopyHandler = copies.add;
++    addTearDown(() => debugSelectedTextCopyHandler = null);
++    const link = 'otzaria://open/book/12?index=4';
++
++    await writeSelectedTextCopy(
++      (plainText: 'בראשית', htmlText: 'בראשית'),
++      fontFamily: 'Arial',
++      fontSize: 20,
++      link: link,
++    );
++
++    expect(copies.single.plainText, 'בראשית\n$link');
++    expect(copies.single.htmlText, '<a href="$link">בראשית</a>');
++  });
++}

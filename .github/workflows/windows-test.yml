@@ -22,6 +22,22 @@ jobs:
           ref: dev
           persist-credentials: false
 
+      - name: Check out the fork patch
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: my9101866-source/otzaria
+          ref: sync/official-dev-before-copy-link
+          path: custom-patches
+          persist-credentials: false
+
+      - name: Apply copy-with-link patch to official source
+        shell: pwsh
+        run: |
+          git apply --check "custom-patches/.github/patches/copy-with-link-7632.patch"
+          if ($LASTEXITCODE -ne 0) { throw "The copy-with-link patch no longer applies cleanly to official dev; refusing to build." }
+          git apply "custom-patches/.github/patches/copy-with-link-7632.patch"
+          if ($LASTEXITCODE -ne 0) { throw "Applying the copy-with-link patch failed." }
+
       - name: Record official source commit
         shell: pwsh
         run: |
