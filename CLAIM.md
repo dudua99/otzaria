@@ -16,3 +16,8 @@ wip: wip/fix-7923-2 f8e49134c
 - ui_snack: no timer for list errors (fix of pending-timer in library_reload_loading_test)
 - running focused suites branch vs base: /tmp/w/run5.sh
 next: prbody (REAL SHOTS NEEDED if no time; harness ready in claim notes)
+
+update 2026-12-21T13:07:05Z:
+- focused suites: branch 1421/1/1 vs base 1417/1/1 (same root-perm failure)
+- real shots BEFORE done (/tmp), AFTER running
+next: qa-shots/7923-real, prbody/7923-fix
