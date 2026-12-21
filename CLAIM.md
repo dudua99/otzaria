@@ -12,3 +12,9 @@ next: confirm fail on dev, fix _markerOffset/_onMainPositionsChanged in page_sha
 takeover: 2026-12-21T16:04:58Z from f12a9f462 by worker 99-U8
 instructions: FIX.md + notes/7846.md + notes/in/7846.md
 next: no wip pushed by previous owner -> start from scratch on upstream/dev
+heartbeat: 2026-12-21T16:21:06Z
+branch: fix/tur-markers-follow-selected-7846 (local, from upstream/dev a1ec75174)
+done so far:
+- failing test added to test/text_book/view/page_shape/page_shape_columns_follow_inline_markers_test.dart ('issue #7846': select line 18, drag inside it, commentary must follow markers; line 30 without markers still pins)
+- env: flutter 3.50.1 in /opt/flutter, apt libgtk-3-dev needed for super_native_extensions rust build (first build slow)
+next: confirm fail on dev; fix: _markerOffset drop selectedIndex guard, _onMainPositionsChanged follow when selected line has markers; glide (not animate) when selection unchanged
