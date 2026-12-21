@@ -8,3 +8,6 @@ done so far:
 - find_ref_dialog menu already only appears with commentators; PDF button already disabled without companion text book
 - failing widget test added in test/text_book/view/text_book_screen_actions_test.dart ('#7847')
 next: run test on base (fail), commit test, then fix (hide when commentatorsLoaded && availableCommentators.isEmpty)
+
+takeover: 2026-12-21T16:04:20Z from d809631 by 99-U9
+next: fetch wip/fix-7847, run test on base, fix
