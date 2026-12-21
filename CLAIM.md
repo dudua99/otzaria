@@ -14,3 +14,4 @@ done so far:
 - fix committed (readUserBookLines + repo.storedBookLines/storedBookOfFile; importer + sidecar). test/user_content_import all pass
 next: related suites branch vs base running (/tmp/T3.txt list: test/user_content_import/ test/migration/ + 9 files), merge-tree, ui_lint, BODY/VERDICT
 heartbeat: 2026-12-21T12:49:04Z
+done: prbody/7924-fix ef42482710ea2b07cec2230bfc03c6bc7b86cc53 (branch fix/headings-import-db-stored-book-7924 @ 1aba93a24) 2026-12-21T12:56:22Z
