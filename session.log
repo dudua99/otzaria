@@ -86,3 +86,29 @@
 15:18:29 CMD {"op":"shot","name":"F05-sa-shabbat-side"} => shot F05-sa-shabbat-side saved
 15:18:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 110 | focused: #4832 [FOCUSED,NO-TEXT] @1109,100 348x755
 15:18:29 CMD {"op":"dump"} => == screen 1536x864 | nodes 110 | focused: #4832 [FOCUSED,NO-TEXT] @1109,100 348x755
+15:19:07 CMD {"op":"tap","node":4797} => tap #4797 "אֶלָּא אָמַר רַב חִסְדָּא: בּוֹרֵר וְאוֹ…(+423)"
+15:19:11 CMD {"op":"scroll","x":360.0,"y":500.0,"dy":400.0} => scroll down x1 at point (360,500)
+15:19:12 CMD {"op":"dump"} => == screen 1536x864 | nodes 113 | focused: #4834 [FOCUSED,NO-TEXT] icon=chevron_right @4,100 719x755
+15:19:12 CMD {"op":"dump"} => == screen 1536x864 | nodes 113 | focused: #4834 [FOCUSED,NO-TEXT] icon=chevron_right @4,100 719x755
+15:19:17 CMD {"op":"tap","node":4658} => tap #4658 "הבורר אוכל מתוך פסולת או שהיו לפניו שני …(+30)"
+15:19:18 CMD {"op":"dump"} => == screen 1536x864 | nodes 113 | focused: #4832 [FOCUSED,NO-TEXT] @1109,100 348x755
+15:19:24 CMD {"op":"scroll","x":900.0,"y":500.0,"dy":800.0} => scroll down x1 at point (900,500)
+15:19:24 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: #4832 [FOCUSED,NO-TEXT] @1109,100 348x755
+15:19:28 CMD {"op":"scroll","x":900.0,"y":500.0,"dy":1500.0} => scroll down x1 at point (900,500)
+15:19:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 111 | focused: #4832 [FOCUSED,NO-TEXT] @1109,100 348x755
+15:19:32 CMD {"op":"tap","text":"כווץ את כל המפרשים"} => tap #4762 "כווץ את כל המפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+15:19:33 CMD {"op":"dump"} => == screen 1536x864 | nodes 113 | focused: #4832 [FOCUSED,NO-TEXT] @1109,100 348x755
+15:19:38 CMD {"op":"tap","node":4894} => tap #4894 "משנה ברורה"
+15:19:40 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 115 | focused: -
+15:19:42 CMD {"op":"shot","name":"F06-back-sa-mb"} => shot F06-back-sa-mb saved
+15:19:44 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 115 | focused: -
+15:19:50 CMD {"op":"tap","node":9} => tap #9 ""
+15:19:53 CMD {"op":"key","combo":"esc"} => key esc
+15:19:53 CMD {"op":"dump"} => == screen 1536x864 | nodes 116 | focused: -
+15:19:57 CMD {"op":"tap","node":9} => tap #9 ""
+15:20:00 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 13 | focused: #4944 [field,FOCUSED] "חפש בהיסטוריה..." icon=search_in_history+document_text+delete @424,138 688x645
+15:20:03 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #4944 [field,FOCUSED] "חפש בהיסטוריה..." icon=search_in_history+document_text+delete @424,138 688x645
+15:20:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 13 | focused: #4944 [field,FOCUSED] "חפש בהיסטוריה..." icon=search_in_history+document_text+delete @424,138 688x645
+15:20:09 CMD {"op":"tap","node":4946} => tap #4946 "שולחן ערוך, אורח חיים ⏎ סימן שיט"
+15:20:11 CMD {"op":"dump"} => == screen 1536x864 | nodes 115 | focused: -
+15:20:11 CMD {"op":"dump","mode":"text"} => == screen 1536x864 | nodes 115 | focused: -

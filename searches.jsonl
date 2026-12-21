@@ -13,3 +13,4 @@
 {"step":"F04","tool":"חיפוש כללי","query":"מלאכת המשכן → סינון תלמוד בבלי","scope":"תלמוד בבלי","n_results":169,"target_rank":1,"clicks_to_open":3,"found":true,"note":"רש\"י שבת מט: ראשון; קליק יחיד לא פתח, דאבל-קליק פתח"}
 {"step":"F04","tool":"other","query":"קישורים > תורה שבכתב על פסקאות שבת מט:","scope":"links","n_results":2,"target_rank":null,"clicks_to_open":null,"found":false,"note":"רק פסוקים שמצוטטים בגמרא (בראשית לט, שמות לו) — לא הפסוק של סמיכות שבת למשכן"}
 {"step":"F04","tool":"חיפוש כללי","query":"שבת למלאכת המשכן","scope":"כל הספרייה, מדויק (הסינון לבבלי התאפס)","n_results":163,"target_rank":1,"clicks_to_open":2,"found":true,"note":"תוצאה 1: קיצור בעל הטורים על שמות לא,יג; משם right-click > מעבר למקור > שמות לא"}
+{"step": "F06", "tool": "other", "query": "היסטוריה (אייקון שעון)", "scope": "history", "n_results": 4, "target_rank": 1, "clicks_to_open": 2, "found": true, "note": "שו\"ע 'סימן שיט' — בלי סעיף; עובר ללשונית הקיימת"}
