@@ -8,3 +8,4 @@ heartbeat: 2026-12-21T16:37:11Z — code review done (no blocker yet); running r
 next: fail-on-base, suites counts, merge-tree, real shots per SHOTS.md, prbody/7926-qa
 heartbeat: 2026-12-21T16:47:53Z — real shots DONE: qa-shots/7926-real 28c8be222, prbody/7926-shots ee87de5 (after: preview shown, 3 notes + הצג עוד (1)). analyze/format/ui_lint clean; merge-tree vs dev + 41 open PRs: no new conflicts.
 next: wait suites (/home/user/rel7926-*.log), fail-on-base single files, write prbody/7926-qa
+heartbeat: 2026-12-21T16:52:22Z (loop)
