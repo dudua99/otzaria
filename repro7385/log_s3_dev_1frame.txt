@@ -1,0 +1,102 @@
+book "שולחן ערוך אורח חיים" candidates=[שולחן ערוך, אורח חיים, חק יעקב על שולחן ערוך אורח חיים, בית מאיר על שולחן ערוך אורח חיים, טורי זהב על שולחן ערוך אורח חיים, כף החיים על שולחן ערוך אורח חיים]
+book "שולחן ערוך, אורח חיים" loaded=true tabs=[TextBookTab:שולחן ערוך, אורח חיים]
+book "בראשית" loaded=true tabs=[TextBookTab:שולחן ערוך, אורח חיים, TextBookTab:בראשית]
+[regular] view=CombinedView+SplitedViewScreen showPageShapeView=false commentators=4
+[regular#0] 25x15ms: controller=true page=0.0 viewport=1205.0 current=0
+[regular#0] 25x15ms: wall ms=3992 real gaps between updates(ms)=[107, 132, 143, 142, 140, 157, 148, 160, 172, 124, 185, 122, 191, 132, 177, 177, 151, 142, 132, 172, 142, 209, 176, 196, 190]
+[regular#0] 25x15ms: page progress=[1:0.024, 2:0.048, 3:0.072, 4:0.096, 5:0.120, 6:0.144, 7:0.168, 8:0.192, 9:0.216, 10:0.240, 11:0.264, 12:0.288, 13:0.312, 14:0.336, 15:0.360, 16:0.384, 17:0.408, 18:0.432, 19:0.456, 20:0.480, 21:0.504, 22:0.528, 23:0.552, 24:0.576, 25:0.600]
+[regular#0] 25x15ms: bloc emissions during gesture=[3986ms idx=1 uc=0 same=true]
+[regular#0] 25x15ms: position activity changes=[55ms 29 IdleScrollActivity, 4994ms 825 DrivenScrollActivity]
+[regular#0] 25x15ms: tabSwipes new=[{kind: trackpad, tab: TextBookTab, from: 0, to: 1, tabs: 2, dx: 723, dy: 39, velocity: 0, startPage: 0.0, page: 0.6}]
+[regular#0] 25x15ms: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3966, swiped: true}]
+[regular#0] 25x15ms: current after=1
+[regular#0] 25x15ms gap70: controller=true page=0.0 viewport=1205.0 current=0
+[regular#0] 25x15ms gap70: wall ms=3913 real gaps between updates(ms)=[223, 293, 89, 175, 153, 121, 135, 173, 134, 100, 172, 105, 184, 146, 126, 206, 106, 118, 157, 158, 93, 190, 142, 132, 153]
+[regular#0] 25x15ms gap70: page progress=[1:0.024, 2:0.044, 3:0.068, 4:0.092, 5:0.116, 6:0.140, 7:0.164, 8:0.188, 9:0.212, 10:0.236, 11:0.260, 12:0.284, 13:0.308, 14:0.332, 15:0.356, 16:0.380, 17:0.404, 18:0.428, 19:0.452, 20:0.476, 21:0.500, 22:0.524, 23:0.548, 24:0.572, 25:0.596]
+[regular#0] 25x15ms gap70: bloc emissions during gesture=[3911ms idx=1 uc=0 same=true]
+[regular#0] 25x15ms gap70: position activity changes=[24ms 29 IdleScrollActivity, 482ms 53 BallisticScrollActivity, 521ms 82 IdleScrollActivity, 3894ms 976 BallisticScrollActivity, 4741ms 1068 DrivenScrollActivity]
+[regular#0] 25x15ms gap70: tabSwipes new=[{kind: trackpad, tab: TextBookTab, from: 0, to: 1, tabs: 2, dx: 723, dy: 39, velocity: 0, startPage: 0.0, page: 0.81}]
+[regular#0] 25x15ms gap70: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3908, swiped: true}]
+[regular#0] 25x15ms gap70: current after=1
+[regular#1] 25x15ms: controller=true page=0.0 viewport=1205.0 current=0
+[regular#1] 25x15ms: wall ms=3540 real gaps between updates(ms)=[151, 231, 81, 135, 160, 147, 135, 161, 103, 181, 134, 123, 128, 154, 173, 87, 186, 160, 117, 157, 102, 133, 121, 160, 97]
+[regular#1] 25x15ms: page progress=[1:0.024, 2:0.015, 3:0.039, 4:0.063, 5:0.087, 6:0.111, 7:0.135, 8:0.159, 9:0.183, 10:0.207, 11:0.231, 12:0.255, 13:0.279, 14:0.303, 15:0.327, 16:0.351, 17:0.375, 18:0.399, 19:0.423, 20:0.447, 21:0.471, 22:0.495, 23:0.519, 24:0.543, 25:0.567]
+[regular#1] 25x15ms: bloc emissions during gesture=[3539ms idx=1 uc=0 same=true]
+[regular#1] 25x15ms: position activity changes=[2ms 29 IdleScrollActivity, 365ms 18 BallisticScrollActivity, 389ms 47 IdleScrollActivity, 4197ms 893 DrivenScrollActivity]
+[regular#1] 25x15ms: tabSwipes new=[{kind: trackpad, tab: TextBookTab, from: 0, to: 1, tabs: 2, dx: 723, dy: 39, velocity: 0, startPage: 0.0, page: 0.57}]
+[regular#1] 25x15ms: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3532, swiped: true}]
+[regular#1] 25x15ms: current after=1
+[regular#1] 25x15ms gap70: controller=true page=0.0 viewport=1205.0 current=0
+[regular#1] 25x15ms gap70: wall ms=3637 real gaps between updates(ms)=[125, 214, 164, 127, 154, 128, 131, 155, 118, 142, 147, 125, 104, 175, 144, 154, 129, 137, 102, 148, 126, 144, 135, 129, 141]
+[regular#1] 25x15ms gap70: page progress=[1:0.024, 2:0.033, 3:0.057, 4:0.081, 5:0.105, 6:0.129, 7:0.153, 8:0.177, 9:0.201, 10:0.225, 11:0.249, 12:0.273, 13:0.297, 14:0.321, 15:0.345, 16:0.369, 17:0.393, 18:0.417, 19:0.441, 20:0.465, 21:0.489, 22:0.513, 23:0.537, 24:0.561, 25:0.585]
+[regular#1] 25x15ms gap70: bloc emissions during gesture=[3634ms idx=1 uc=0 same=true]
+[regular#1] 25x15ms gap70: position activity changes=[3ms 29 IdleScrollActivity, 321ms 40 BallisticScrollActivity, 343ms 69 IdleScrollActivity, 3618ms 970 BallisticScrollActivity, 4224ms 1101 DrivenScrollActivity]
+[regular#1] 25x15ms gap70: tabSwipes new=[{kind: trackpad, tab: TextBookTab, from: 0, to: 1, tabs: 2, dx: 723, dy: 39, velocity: 0, startPage: 0.0, page: 0.8}]
+[regular#1] 25x15ms gap70: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3631, swiped: true}]
+[regular#1] 25x15ms gap70: current after=1
+[regular#2] 25x15ms: controller=true page=0.0 viewport=1205.0 current=0
+[regular#2] 25x15ms: wall ms=3545 real gaps between updates(ms)=[184, 256, 155, 92, 132, 140, 122, 120, 139, 103, 152, 124, 115, 113, 110, 167, 123, 157, 139, 157, 126, 132, 151, 149, 142]
+[regular#2] 25x15ms: page progress=[1:0.024, 2:0.044, 3:0.068, 4:0.092, 5:0.116, 6:0.140, 7:0.164, 8:0.188, 9:0.212, 10:0.236, 11:0.260, 12:0.284, 13:0.308, 14:0.332, 15:0.356, 16:0.380, 17:0.404, 18:0.428, 19:0.452, 20:0.476, 21:0.500, 22:0.524, 23:0.548, 24:0.572, 25:0.596]
+[regular#2] 25x15ms: bloc emissions during gesture=[3542ms idx=1 uc=0 same=true]
+[regular#2] 25x15ms: position activity changes=[18ms 29 IdleScrollActivity, 417ms 53 BallisticScrollActivity, 456ms 82 IdleScrollActivity, 4203ms 914 DrivenScrollActivity]
+[regular#2] 25x15ms: tabSwipes new=[{kind: trackpad, tab: TextBookTab, from: 0, to: 1, tabs: 2, dx: 723, dy: 39, velocity: 0, startPage: 0.0, page: 0.6}]
+[regular#2] 25x15ms: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3525, swiped: true}]
+[regular#2] 25x15ms: current after=1
+[regular#2] 25x15ms gap70: controller=true page=0.0 viewport=1205.0 current=0
+[regular#2] 25x15ms gap70: wall ms=3369 real gaps between updates(ms)=[87, 142, 233, 50, 103, 144, 151, 134, 146, 116, 96, 112, 137, 117, 97, 112, 162, 116, 172, 145, 106, 125, 147, 136, 144]
+[regular#2] 25x15ms gap70: page progress=[1:0.024, 2:0.048, 3:0.072, 4:0.096, 5:0.120, 6:0.144, 7:0.168, 8:0.192, 9:0.216, 10:0.240, 11:0.264, 12:0.288, 13:0.312, 14:0.336, 15:0.360, 16:0.384, 17:0.408, 18:0.432, 19:0.456, 20:0.480, 21:0.504, 22:0.528, 23:0.552, 24:0.576, 25:0.600]
+[regular#2] 25x15ms gap70: bloc emissions during gesture=[3366ms idx=1 uc=0 same=true]
+[regular#2] 25x15ms gap70: position activity changes=[6ms 29 IdleScrollActivity, 3337ms 979 BallisticScrollActivity, 4054ms 1105 DrivenScrollActivity]
+[regular#2] 25x15ms gap70: tabSwipes new=[]
+[regular#2] 25x15ms gap70: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3355, swiped: true}]
+[regular#2] 25x15ms gap70: current after=1
+[pageShape] view=CombinedView+SplitedViewScreen showPageShapeView=true commentators=4
+[pageShape#0] 25x15ms: controller=true page=0.0 viewport=1205.0 current=0
+[pageShape#0] 25x15ms: wall ms=3885 real gaps between updates(ms)=[410, 112, 242, 191, 199, 121, 106, 103, 183, 133, 111, 119, 138, 159, 156, 139, 150, 142, 96, 158, 122, 158, 108, 161, 129]
+[pageShape#0] 25x15ms: page progress=[1:0.024, 2:0.048, 3:0.072, 4:0.096, 5:0.049, 6:0.073, 7:0.097, 8:0.121, 9:0.145, 10:0.169, 11:0.193, 12:0.217, 13:0.241, 14:0.265, 15:0.289, 16:0.313, 17:0.337, 18:0.361, 19:0.385, 20:0.409, 21:0.433, 22:0.457, 23:0.481, 24:0.505, 25:0.529]
+[pageShape#0] 25x15ms: bloc emissions during gesture=[3872ms idx=1 uc=0 same=true]
+[pageShape#0] 25x15ms: position activity changes=[2ms 29 IdleScrollActivity, 1130ms 59 BallisticScrollActivity, 1181ms 88 IdleScrollActivity, 4667ms 955 DrivenScrollActivity]
+[pageShape#0] 25x15ms: tabSwipes new=[]
+[pageShape#0] 25x15ms: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3860, swiped: true}]
+[pageShape#0] 25x15ms: current after=1
+[pageShape#0] 25x15ms gap70: controller=true page=0.0 viewport=1205.0 current=0
+[pageShape#0] 25x15ms gap70: wall ms=3829 real gaps between updates(ms)=[93, 325, 71, 98, 178, 127, 174, 134, 140, 151, 172, 154, 98, 131, 174, 134, 148, 160, 136, 135, 136, 144, 156, 124, 135]
+[pageShape#0] 25x15ms gap70: page progress=[1:0.024, 2:0.048, 3:0.072, 4:0.096, 5:0.120, 6:0.144, 7:0.168, 8:0.192, 9:0.216, 10:0.240, 11:0.264, 12:0.288, 13:0.312, 14:0.336, 15:0.360, 16:0.384, 17:0.408, 18:0.432, 19:0.456, 20:0.480, 21:0.504, 22:0.528, 23:0.552, 24:0.576, 25:0.600]
+[pageShape#0] 25x15ms gap70: bloc emissions during gesture=[3824ms idx=1 uc=0 same=true]
+[pageShape#0] 25x15ms gap70: position activity changes=[5ms 29 IdleScrollActivity, 3792ms 1033 BallisticScrollActivity, 4363ms 1150 DrivenScrollActivity]
+[pageShape#0] 25x15ms gap70: tabSwipes new=[]
+[pageShape#0] 25x15ms gap70: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3809, swiped: true}]
+[pageShape#0] 25x15ms gap70: current after=1
+[pageShape#1] 25x15ms: controller=true page=0.0 viewport=1205.0 current=0
+[pageShape#1] 25x15ms: wall ms=3546 real gaps between updates(ms)=[91, 316, 58, 91, 122, 143, 131, 167, 119, 135, 121, 191, 129, 150, 111, 170, 137, 151, 129, 137, 157, 164, 89, 150, 148]
+[pageShape#1] 25x15ms: page progress=[1:0.024, 2:0.048, 3:0.072, 4:0.096, 5:0.120, 6:0.144, 7:0.168, 8:0.192, 9:0.216, 10:0.240, 11:0.264, 12:0.288, 13:0.312, 14:0.336, 15:0.360, 16:0.384, 17:0.408, 18:0.432, 19:0.456, 20:0.480, 21:0.504, 22:0.528, 23:0.552, 24:0.576, 25:0.600]
+[pageShape#1] 25x15ms: bloc emissions during gesture=[3537ms idx=1 uc=0 same=true]
+[pageShape#1] 25x15ms: position activity changes=[8ms 29 IdleScrollActivity, 4058ms 917 DrivenScrollActivity]
+[pageShape#1] 25x15ms: tabSwipes new=[]
+[pageShape#1] 25x15ms: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3527, swiped: true}]
+[pageShape#1] 25x15ms: current after=1
+[pageShape#1] 25x15ms gap70: controller=true page=0.0 viewport=1205.0 current=0
+[pageShape#1] 25x15ms gap70: wall ms=3913 real gaps between updates(ms)=[408, 94, 226, 95, 125, 160, 137, 96, 176, 154, 97, 193, 168, 116, 140, 163, 123, 127, 144, 146, 125, 119, 114, 171, 126]
+[pageShape#1] 25x15ms gap70: page progress=[1:0.024, 2:0.048, 3:0.072, 4:0.096, 5:0.120, 6:0.144, 7:0.168, 8:0.192, 9:0.216, 10:0.240, 11:0.264, 12:0.288, 13:0.312, 14:0.336, 15:0.360, 16:0.384, 17:0.408, 18:0.432, 19:0.456, 20:0.480, 21:0.504, 22:0.528, 23:0.552, 24:0.576, 25:0.600]
+[pageShape#1] 25x15ms gap70: bloc emissions during gesture=[3910ms idx=1 uc=0 same=true]
+[pageShape#1] 25x15ms gap70: position activity changes=[13ms 29 IdleScrollActivity, 3885ms 947 BallisticScrollActivity, 4539ms 1091 DrivenScrollActivity]
+[pageShape#1] 25x15ms gap70: tabSwipes new=[]
+[pageShape#1] 25x15ms gap70: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3896, swiped: true}]
+[pageShape#1] 25x15ms gap70: current after=1
+[pageShape#2] 25x15ms: controller=true page=0.0 viewport=1205.0 current=0
+[pageShape#2] 25x15ms: wall ms=3626 real gaps between updates(ms)=[217, 206, 136, 122, 172, 95, 153, 125, 131, 125, 137, 125, 171, 118, 139, 187, 125, 159, 132, 151, 147, 122, 121, 155, 129]
+[pageShape#2] 25x15ms: page progress=[1:0.024, 2:0.017, 3:0.041, 4:0.065, 5:0.089, 6:0.113, 7:0.137, 8:0.161, 9:0.185, 10:0.209, 11:0.233, 12:0.257, 13:0.281, 14:0.305, 15:0.329, 16:0.353, 17:0.377, 18:0.401, 19:0.425, 20:0.449, 21:0.473, 22:0.497, 23:0.521, 24:0.545, 25:0.569]
+[pageShape#2] 25x15ms: bloc emissions during gesture=[3624ms idx=1 uc=0 same=true]
+[pageShape#2] 25x15ms: position activity changes=[2ms 29 IdleScrollActivity, 409ms 21 BallisticScrollActivity, 425ms 50 IdleScrollActivity, 4255ms 895 DrivenScrollActivity]
+[pageShape#2] 25x15ms: tabSwipes new=[]
+[pageShape#2] 25x15ms: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3615, swiped: true}]
+[pageShape#2] 25x15ms: current after=1
+[pageShape#2] 25x15ms gap70: controller=true page=0.0 viewport=1205.0 current=0
+[pageShape#2] 25x15ms gap70: wall ms=3633 real gaps between updates(ms)=[88, 258, 69, 126, 111, 181, 139, 150, 125, 152, 154, 84, 175, 76, 158, 113, 155, 167, 155, 128, 152, 128, 151, 141, 155]
+[pageShape#2] 25x15ms gap70: page progress=[1:0.024, 2:0.048, 3:0.072, 4:0.096, 5:0.120, 6:0.144, 7:0.168, 8:0.192, 9:0.216, 10:0.240, 11:0.264, 12:0.288, 13:0.312, 14:0.336, 15:0.360, 16:0.384, 17:0.408, 18:0.432, 19:0.456, 20:0.480, 21:0.504, 22:0.528, 23:0.552, 24:0.576, 25:0.600]
+[pageShape#2] 25x15ms gap70: bloc emissions during gesture=[3629ms idx=1 uc=0 same=true]
+[pageShape#2] 25x15ms gap70: position activity changes=[2ms 29 IdleScrollActivity, 3610ms 1007 BallisticScrollActivity, 4281ms 1087 DrivenScrollActivity]
+[pageShape#2] 25x15ms gap70: tabSwipes new=[]
+[pageShape#2] 25x15ms gap70: panZoom new=[{tab: TextBookTab, dx: 723, dy: 39, maxStepDx: 29, maxStepDy: 2, minScale: 1.0, maxScale: 1.0, events: 25, ms: 3625, swiped: true}]
+[pageShape#2] 25x15ms gap70: current after=1
+finished
