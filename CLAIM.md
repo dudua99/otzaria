@@ -12,3 +12,5 @@ heartbeat: 2026-12-21T08:20:10Z (loop)
 
 takeover: 2026-12-21T16:13:51Z from 7144ddd19 by 99-U9 (no wip, probe file was local only — redo probe on current dev; K-Q edge scenarios pending)
 next: setup per SHOTS.md, rewrite probe
+heartbeat: 2026-12-21T16:18:57Z env: apt+WPE 2.48.7+lunar libs+libjpeg62 done, v41 DB at ~/.local/share/otzaria/books; widget-level check: long segment (>viewport) Alt+Down keeps selection (position isTarget covers it)
+next: build linux debug + write integration probe (side/below, Alt+Down/Up, quick double, long paragraphs, chapter heading, key repeat, continuous mode)
