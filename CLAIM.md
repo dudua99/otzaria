@@ -1,5 +1,10 @@
 claim fix-7847
 worker: 99-U7
 claimed: 2026-12-21T08:09:18Z
-instructions: FIX.md + notes/7847.md + notes/7847in/7847.md
-next: read notes, reproduce
+instructions: FIX.md + notes/7847.md + notes/in/7847.md
+heartbeat: 2026-12-21T08:16:25Z
+done so far:
+- root: lib/text_book/view/text_book_screen.dart builds 'פתח כרטיסיית מפרשים' unconditionally (dropdown entries + overflow submenu); state has commentatorsLoaded + availableCommentators
+- find_ref_dialog menu already only appears with commentators; PDF button already disabled without companion text book
+- failing widget test added in test/text_book/view/text_book_screen_actions_test.dart ('#7847')
+next: run test on base (fail), commit test, then fix (hide when commentatorsLoaded && availableCommentators.isEmpty)
