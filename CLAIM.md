@@ -9,3 +9,4 @@ progress 2026-12-21T12:58:25Z: fix 169539e88 on wip/fix-7926; running suites tes
 next: counts, ui_lint, merge-tree, prbody
 heartbeat 2026-12-21T13:09:10Z: suites running (branch +1490 -0, base +1481 -1)
 heartbeat 2026-12-21T13:18:37Z: suites running (branch +2466 -0, base +2462 -3 = new tests)
+heartbeat 2026-12-21T13:28:12Z: suites running (branch +3420 -0, base +3405 -3)
