@@ -9,3 +9,4 @@ next: broad suite running (test/core test/settings library_reload_loading_test t
 heartbeat: 2026-12-21T16:28:13Z
 branch suite done: +3198 ~12 -4 (4 = root write-permission tests app_paths x2, personal_books_import_service, orphan_library_service). merge-tree clean vs dev + 41 open PRs + 7924 branch. ui_lint 0 new.
 next: base suite running (/tmp/suite.sh), then write prbody/7923-qa
+done: prbody/7923-qa cab4d2822 (READY, no commits on branch) 2026-12-21T16:42:16Z
