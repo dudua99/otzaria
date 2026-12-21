@@ -7,3 +7,4 @@ done so far: diff review; regression found+fixed (openInstaller on window close 
 next: suites branch vs base, real shots (safer mode on -> לחנות התוספים), prbody/7990-qa
 heartbeat: 2026-12-21T19:44:17Z
 heartbeat: 2026-12-21T19:44:20Z (loop) QA 7990 running suites + shots
+heartbeat: 2026-12-21T19:59:23Z (loop) QA 7990 running suites + shots
