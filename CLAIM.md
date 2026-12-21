@@ -18,3 +18,5 @@ wip: branch feat/tools-group-leave-on-background-tap-7922 @ ec8959ca7 (QA fix co
 next: re-run base related tests, merge-tree, write BODY/VERDICT/REPLY
 heartbeat: 2026-12-21T16:16:59Z — 99-U1: env ready; fail-on-base verified (base a1ec75174: 2 fail [background tap, fling]; 47f194040: 1 fail [fling]; ec8959ca7: 40/40); merge-tree clean vs dev, 41 open PRs: only #6319 touches the file, same 7 conflicts as dev
 next: related suites branch vs base running (test/tools + 5 files), logs /home/user/rel-*.log; then prbody
+heartbeat: 2026-12-21T16:24:19Z — 99-U1: found regression #2: mouse click (no drag) on the desktop scrollbar thumb inside a folder left it (thumb drag recognizer rejects on up → background tap wins; dev: nothing). Fixed b913c7b4c (+test 'a click on the scrollbar thumb...', fails on ec8959ca7). Pushed to feat/tools-group-leave-on-background-tap-7922.
+next: related suites branch(b913c7b4c) vs base running: /home/user/rel-branch.log /home/user/rel-base.log; then prbody/7922-qa
