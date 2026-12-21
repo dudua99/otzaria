@@ -63,7 +63,7 @@ elif op == 'resize':
     w, h = args[0].split(','); c = {'op': 'resize', 'w': int(w), 'h': int(h)}
 else:
     c = {'op': op}
-c['id'] = id
+c['cmd_id'] = id
 print(json.dumps(c, ensure_ascii=False))
 EOF
 mv "$D/cmd.tmp" "$D/cmd.json"

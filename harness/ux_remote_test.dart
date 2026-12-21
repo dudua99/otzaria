@@ -700,7 +700,7 @@ void main() {
         _log('BAD CMD $raw');
         continue;
       }
-      final id = '${cmd['id'] ?? DateTime.now().microsecondsSinceEpoch}';
+      final id = '${cmd['cmd_id'] ?? DateTime.now().microsecondsSinceEpoch}';
       String out;
       try {
         out = await _exec(cmd);
