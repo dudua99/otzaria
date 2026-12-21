@@ -1,0 +1,6 @@
+[CMDBG] open entries=13 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, מעבר למקור: בראשית, מז, כח, מפרשים נוספים על בראשית, מז, כח, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(306.5, 412.0) offset=Offset(512.5, 408.6)
+[CMDBG] open entries=13 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, מעבר למקור: בראשית, מז, כח, מפרשים נוספים על בראשית, מז, כח, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(306.5, 412.0) offset=Offset(512.5, 408.6)
+[CMDBG] open entries=13 labels=[null, העתק כ..., -, חיפוש, מפרשים על פסקה זו, קישורים, מעבר למקור: בראשית, מז, כח, מפרשים נוספים על בראשית, מז, כח, -, הוסף סימניה לקטע זה, דווח על טעות בספר, -, העתק את כל הפסקה]
+[CMDBG] postframe mounted=true open=true entry=true ctx=true ro=RenderSemanticsAnnotations hasSize=true size=Size(306.5, 412.0) offset=Offset(512.5, 408.6)

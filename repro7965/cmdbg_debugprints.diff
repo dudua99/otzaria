@@ -1,0 +1,21 @@
+diff --git a/packages/otzaria_context_menu/lib/src/context_menu_region.dart b/packages/otzaria_context_menu/lib/src/context_menu_region.dart
+index 4b0e4abfb..bb9dbb79c 100644
+--- a/packages/otzaria_context_menu/lib/src/context_menu_region.dart
++++ b/packages/otzaria_context_menu/lib/src/context_menu_region.dart
+@@ -467,6 +467,7 @@ class ContextMenuRegionState extends State<ContextMenuRegion> {
+     final entries = _normalizeEntries(
+       widget.menuBuilder(context, globalPosition),
+     );
++    debugPrint('[CMDBG] open entries=${entries.length} labels=${entries.map((e) => e.isDivider ? '-' : (e.deferredEntry != null ? 'deferred' : e.label)).toList()}');
+     if (entries.isEmpty) return;
+     _menuOpenedForEvent = trigger;
+ 
+@@ -602,6 +603,8 @@ class ContextMenuRegionState extends State<ContextMenuRegion> {
+     overlay.insert(_menuOverlayEntry!);
+     _unregisterEscape = widget.registerEscape(_handleKey);
+     WidgetsBinding.instance.addPostFrameCallback((_) {
++      final ro = _menuPanelKey.currentContext?.findRenderObject();
++      debugPrint('[CMDBG] postframe mounted=$mounted open=$_isMenuOpen entry=${_menuOverlayEntry != null} ctx=${_menuPanelKey.currentContext != null} ro=${ro.runtimeType} hasSize=${ro is RenderBox ? ro.hasSize : null} size=${ro is RenderBox && ro.hasSize ? ro.size : null} offset=$_currentMenuOffset');
+       if (!mounted || !_isMenuOpen) return;
+       _repositionContextMenuWithinOverlay(overlayRenderObject.size);
+     });

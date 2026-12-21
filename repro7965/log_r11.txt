@@ -1,0 +1,54 @@
+scen=S paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+S: search dialog open=true
+S: tabs=[SearchingTab:חיפוש: למה פרשה זו סתומה] rashi cards=[רש"י על בראשית, רש"י על בראשית, רש"י על בראשית, פרק מז, פסוק כח · פרשת ויחי, רש"י על בראשית, פרק מז, פסוק כח · פרשת ויחי]
+S: invoking result InkWell.onDoubleTap
+book "רש"י" loaded=true tabs=[SearchingTab:חיפוש: למה פרשה זו סתומה, TextBookTab:רש"י על בראשית]
+S opened: book="רש"י על בראשית" highlightText="" highlightRange=null highlightedLine=null selectedIndex=null pinpoint=null/"null" searchText="למה פרשה זו סתומה" visible=[2910, 2911, 2912, 2913, 2914, 2915]
+S: RichText Offset(1074.4, 298.0) Size(224.6, 20.0) "רש"י על בראשית, פרק מז, פסוק כח"
+S: RichText Offset(1051.0, 338.0) Size(248.0, 123.0) "ויחי יעקב. לָמָּה פָּרָשָׁה זוֹ סְתוּמָה? לְפִי שׁ"
+S: content[2910]="פסוק כז"
+S: content[2911]="וישב ישראל בארץ מצרים. וְהֵיכָן? בְּאֶרֶץ גֹּשֶׁן שֶׁהִיא מֵאֶרֶץ מִצְ"
+S: content[2912]="(ויאחזו בה. לְשׁוֹן אֲחֻזָּה):"
+S: content[2913]="פסוק כח"
+S: content[2914]="ויחי יעקב. לָמָּה פָּרָשָׁה זוֹ סְתוּמָה? לְפִי שֶׁכֵּיוָן שֶׁנִּפְטַר"
+S: content[2915]="פסוק כט"
+S: content[2916]="ויקרבו ימי ישראל למות. כָּל מִי שֶׁנֶּאֱמְרָה בּוֹ קְרִיבָה לָמוּת, לֹ"
+S: content[2917]="ויקרא לבנו ליוסף. לְמִי שֶׁהָיָה יְכֹלֶת בְּיָדוֹ לַעֲשׂוֹת:"
+S: SmartText Rect.fromLTRB(44.0, 95.6, 981.0, 133.6) "לחק. שֶׁלֹּא יַעֲבֹר:" rt=0
+S: SmartText Rect.fromLTRB(44.0, 137.6, 981.0, 184.6) "פסוק כז" rt=0
+S: SmartText Rect.fromLTRB(44.0, 188.6, 981.0, 226.6) "וישב ישראל בארץ מצרים. וְהֵיכָן? בְּאֶרֶ" rt=0
+S: SmartText Rect.fromLTRB(44.0, 230.6, 981.0, 268.6) "(ויאחזו בה. לְשׁוֹן אֲחֻזָּה):" rt=0
+S: SmartText Rect.fromLTRB(44.0, 270.6, 981.0, 317.6) "פרשת ויחי" rt=0
+S: SmartText Rect.fromLTRB(44.0, 319.6, 981.0, 366.6) "פסוק כח" rt=0
+S: SmartText Rect.fromLTRB(44.0, 370.6, 981.0, 446.6) "ויחי יעקב. לָמָּה פָּרָשָׁה זוֹ סְתוּמָה" rt=0
+S: SmartText Rect.fromLTRB(44.0, 450.6, 981.0, 497.6) "פסוק כט" rt=0
+S: SmartText Rect.fromLTRB(44.0, 501.6, 981.0, 577.6) "ויקרבו ימי ישראל למות. כָּל מִי שֶׁנֶּאֱ" rt=0
+S: SmartText Rect.fromLTRB(44.0, 581.6, 981.0, 619.6) "ויקרא לבנו ליוסף. לְמִי שֶׁהָיָה יְכֹלֶת" rt=0
+S: SmartText Rect.fromLTRB(44.0, 623.6, 981.0, 661.6) "שים נא ידך. וְהִשָּׁבַע:" rt=0
+S: SmartText Rect.fromLTRB(44.0, 665.6, 981.0, 703.6) "חסד ואמת. חֶסֶד שֶׁעוֹשִׂין עִם הַמֵּתִי" rt=0
+S: SmartText Rect.fromLTRB(44.0, 707.6, 981.0, 783.6) "אל נא תקברני במצרים. סוֹפָהּ לִהְיוֹת עֲ" rt=0
+S: SmartText Rect.fromLTRB(44.0, 787.6, 981.0, 834.6) "פסוק ל" rt=0
+S: SmartText Rect.fromLTRB(44.0, 838.6, 981.0, 990.6) "ושכבתי עם אבותי. וָי"ו זוֹ מְחֻבָּר לְמַ" rt=0
+S: hit path=[RenderCtrlWheelZoom, _RenderWheelSignalInterceptor, _RenderSelectionFillParagraph, RenderMouseRegion, RenderConstrainedBox, RenderReaderLineBlock, RenderPadding, RenderCustomPaint, RenderConstrainedBox, RenderPositionedBox, _RenderLayoutBuilder, RenderPointerListener, RenderPointerListener, RenderSemanticsGestureHandler, RenderPointerListener, RenderSemanticsGestureHandler, RenderPointerListener, RenderPointerListener, RenderDecoratedBox, RenderFlex, RenderRepaintBoundary, RenderReaderItemBox, RenderRepaintBoundary, RenderIndexedSemantics, RenderSuperSliverList, RenderSliverPadding, RenderViewport, RenderIgnorePointer, RenderSemanticsAnnotations, RenderPointerListener, RenderSemanticsGestureHandler, RenderPointerListener, _RenderScrollSemantics, RenderPointerListener, _RenderLayoutBuilder, RenderPointerListener, RenderFlex, RenderPointerListener, _RenderLayoutBuilder, RenderSemanticsAnnotations]
+S: rows with "סתומה"=[Rect.fromLTRB(44.0, 370.6, 981.0, 446.6) "ויחי יעקב. לָמָּה פָּרָשָׁה זוֹ סְתוּמָה? לְפִי שֶׁכֵּיוָן ש"]
+S rc1: hover then right-click at Offset(512.5, 408.6)
+S rc1: overlays before click: tooltips/popups texts=1
+S rc1: menu-like texts=[העתקה@Offset(367.2, 442.6), העתק כ...@Offset(400.3, 474.6), העתק את כל הפסקה@Offset(332.1, 786.6), הערה@Offset(319.7, 442.6), קישורים@Offset(415.4, 590.6), מפרשים על פסקה זו@Offset(338.4, 554.6), מפרשים נוספים על בראשית, מז, כח@Offset(248.0, 662.6)]
+S_rc1: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+ready S_rc1 window=1400x900
+S after esc: book="רש"י על בראשית" highlightText="" highlightRange=null highlightedLine=null selectedIndex=null pinpoint=null/"null" searchText="למה פרשה זו סתומה" visible=[2910, 2911, 2912, 2913, 2914, 2915]
+S rc2: hover then right-click at Offset(512.5, 408.6)
+S rc2: overlays before click: tooltips/popups texts=1
+S rc2: menu-like texts=[העתקה@Offset(367.2, 442.6), העתק כ...@Offset(400.3, 474.6), העתק את כל הפסקה@Offset(332.1, 786.6), הערה@Offset(319.7, 442.6), קישורים@Offset(415.4, 590.6), מפרשים על פסקה זו@Offset(338.4, 554.6), מפרשים נוספים על בראשית, מז, כח@Offset(248.0, 662.6)]
+S after left-click elsewhere: book="רש"י על בראשית" highlightText="" highlightRange=null highlightedLine=null selectedIndex=2911 pinpoint=null/"null" searchText="למה פרשה זו סתומה" visible=[2910, 2911, 2912, 2913, 2914, 2915]
+S rc3: hover then right-click at Offset(512.5, 408.6)
+S rc3: overlays before click: tooltips/popups texts=1
+S rc3: menu-like texts=[העתקה@Offset(367.2, 442.6), העתק כ...@Offset(400.3, 474.6), העתק את כל הפסקה@Offset(332.1, 786.6), הערה@Offset(319.7, 442.6), קישורים@Offset(415.4, 590.6), מפרשים על פסקה זו@Offset(338.4, 554.6), מפרשים נוספים על בראשית, מז, כח@Offset(248.0, 662.6)]
+S after drag-select: book="רש"י על בראשית" highlightText="" highlightRange=null highlightedLine=null selectedIndex=2911 pinpoint=null/"null" searchText="למה פרשה זו סתומה" visible=[2910, 2911, 2912, 2913, 2914, 2915]
+S: selectedTextForNote="חי יעקב. לָמָּה פָּרָשָׁה זוֹ סְת" start=2 end=35
+S rc4 (on selection): hover then right-click at Offset(841.0, 382.6)
+S rc4 (on selection): overlays before click: tooltips/popups texts=1
+S rc4 (on selection): menu-like texts=[העתקה@Offset(695.7, 416.6), העתק כ...@Offset(728.8, 448.6), העתק את כל הפסקה@Offset(660.6, 760.6), הערה@Offset(648.2, 416.6), קישורים@Offset(743.9, 564.6), מפרשים על פסקה זו@Offset(666.9, 528.6), מפרשים נוספים על בראשית, מז, כח@Offset(576.5, 636.6)]
+S_rc4: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+ready S_rc4 window=1400x900
+finished
