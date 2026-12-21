@@ -9,3 +9,8 @@ done so far:
 - failing tests (group "issue #7924" in test/user_content_import/user_sidecar_sync_test.dart): folder כותרות.csv, per-book sidecar, menu import — all fail with "לא נמצא בספרייה האישית"
 next: fix — read lines from DB (lineDao.selectContentByBookId, joined+split) when book.filePath is null; per-book sidecar: match DB-stored book by title+fileSize+lastModified
 heartbeat: 2026-12-21T12:47:12Z
+wip: wip/fix-7924 1aba93a24
+done so far:
+- fix committed (readUserBookLines + repo.storedBookLines/storedBookOfFile; importer + sidecar). test/user_content_import all pass
+next: related suites branch vs base running (/tmp/T3.txt list: test/user_content_import/ test/migration/ + 9 files), merge-tree, ui_lint, BODY/VERDICT
+heartbeat: 2026-12-21T12:49:04Z
