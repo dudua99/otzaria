@@ -134,6 +134,28 @@ void main() {
     );
   });
 
+  test(
+    'כשל קריאה (הרשאות) לא נזכר: הקובץ נסרק שוב גם בלי שהשתנה',
+    () async {
+      final file = File(path.join(booksDir.path, 'ספר.docx'))
+        ..writeAsBytesSync(buildDocx(document: documentXml(para('שלום'))));
+      try {
+        expect((await Process.run('chmod', ['000', file.path])).exitCode, 0);
+        await expectLater(
+          file.readAsBytes(),
+          throwsA(isA<FileSystemException>()),
+        );
+        expect((await sync()).errors, hasLength(1));
+        expect((await sync()).errors, hasLength(1));
+        expect(await failurePaths(), isEmpty);
+      } finally {
+        await Process.run('chmod', ['600', file.path]);
+      }
+      expect((await sync()).addedBooks, 1);
+    },
+    skip: Platform.isWindows,
+  );
+
   test('מסד מגרסה קודמת, בלי הטבלה, מקבל אותה בפתיחה', () async {
     (await database.database).execute('DROP TABLE IF EXISTS user_scan_failure');
     database.close();

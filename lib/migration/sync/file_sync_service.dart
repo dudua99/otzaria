@@ -14,6 +14,7 @@ import '../generator/generator.dart';
 import '../services/external_book_import.dart';
 import '../models/book.dart';
 import '../../utils/file/file_hidden_utils.dart';
+import '../../utils/file/document_conversion_exceptions.dart';
 import '../../utils/file/document_converter.dart';
 import '../../utils/file/document_format.dart';
 import '../../user_content_import/services/user_link_ref_resolver.dart';
@@ -611,7 +612,8 @@ class FileSyncService {
       }
     }
 
-    // קובץ שנכשל ולא השתנה מאז לא נסרק שוב, ולכן גם לא מדווח שוב (#7681).
+    // קובץ שתוכנו לא ניתן להמרה ולא השתנה מאז לא נסרק שוב, ולכן גם לא מדווח
+    // שוב (#7681). כשל קלט/פלט (קובץ נעול, הרשאות) לא נזכר ונוסה שוב.
     final fileState = (stat.size, stat.modified.millisecondsSinceEpoch);
     if ((await caches.scanFailures(_customFoldersRepo))[filePath] ==
         fileState) {
@@ -620,7 +622,7 @@ class FileSyncService {
     Future<T> rememberFailure<T>(Future<T> Function() read) async {
       try {
         return await read();
-      } catch (_) {
+      } on DocumentConversionException {
         await caches.setScanFailure(_customFoldersRepo, filePath, fileState);
         rethrow;
       }
