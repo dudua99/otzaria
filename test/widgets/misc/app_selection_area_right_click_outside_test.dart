@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/text_book/view/selection/selected_text_drag.dart';
 import 'package:otzaria/widgets/misc/app_selection_area.dart';
@@ -47,9 +48,23 @@ void main() {
       .widget<SelectedTextDragRegion>(find.byType(SelectedTextDragRegion))
       .selectedText();
 
-  /// לחיצה כפולה בעכבר בוחרת מילה בפסקה הראשונה.
+  /// מרכז המילה [word] בפסקה המצוירת שמכילה אותה.
+  Offset wordCenter(WidgetTester tester, String word) {
+    final paragraph = tester.allRenderObjects
+        .whereType<RenderParagraph>()
+        .firstWhere((p) => p.text.toPlainText().contains(word));
+    final start = paragraph.text.toPlainText().indexOf(word);
+    final box = paragraph
+        .getBoxesForSelection(
+          TextSelection(baseOffset: start, extentOffset: start + word.length),
+        )
+        .first;
+    return paragraph.localToGlobal(box.toRect().center);
+  }
+
+  /// לחיצה כפולה בעכבר בוחרת את המילה "ראשונה".
   Future<void> selectWordInFirstParagraph(WidgetTester tester) async {
-    final at = tester.getCenter(find.text('פסקה ראשונה'));
+    final at = wordCenter(tester, 'ראשונה');
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     await mouse.addPointer(location: at);
     await mouse.down(at);
@@ -81,14 +96,15 @@ void main() {
       await selectWordInFirstParagraph(tester);
       final selected = selectedText(tester);
       expect(selected, isNotNull);
-      expect('פסקה ראשונה', contains(selected!.trim()));
+      expect(selected!.trim(), 'ראשונה');
 
-      await rightClick(tester, tester.getCenter(find.text('פסקה שנייה')));
+      // באותה פסקה, על המילה שלא נבחרה: SelectableRegion מבטל את הבחירה.
+      await rightClick(tester, wordCenter(tester, 'פסקה'));
 
       expect(find.text('חיפוש'), findsOneWidget, reason: 'התפריט נפתח');
       expect(
-        selectedText(tester),
-        isNull,
+        selectedText(tester)?.trim() ?? '',
+        isEmpty,
         reason: 'לחיצה מחוץ לבחירה מבטלת אותה (ההתנהגות הקיימת)',
       );
       expect(
@@ -110,7 +126,7 @@ void main() {
       final selected = selectedText(tester);
       expect(selected, isNotNull);
 
-      await rightClick(tester, tester.getCenter(find.text('פסקה ראשונה')));
+      await rightClick(tester, wordCenter(tester, 'ראשונה'));
 
       expect(find.text('חיפוש'), findsOneWidget);
       expect(selectedText(tester), selected);
