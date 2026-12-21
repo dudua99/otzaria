@@ -1,0 +1,294 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/user/otzaria/integration_test/ux_remote_test.dart
+Building Linux application...                                   
+CMake Warning (dev) at /usr/share/cmake-3.28/Modules/FetchContent.cmake:1331 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:76 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+✓ Built build/linux/x64/debug/bundle/otzaria
+00:00 +0: ux remote
+Non-fatal initialization error in Settings.init with HiveCache: FileSystemException: lock failed, path = '/root/.local/share/otzaria/app_preferences.lock' (OS Error: Resource temporarily unavailable, errno = 11)
+#0      _checkForErrorResponse (dart:io/common.dart:58:9)
+#1      _RandomAccessFile.lock.<anonymous closure> (dart:io/file_impl.dart:1116:7)
+#2      StackZoneSpecification._registerUnaryCallback.<anonymous closure>.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:36)
+#3      StackZoneSpecification._run (package:stack_trace/src/stack_zone_specification.dart:207:15)
+#4      StackZoneSpecification._registerUnaryCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:127:24)
+<asynchronous suspension>
+#5      StorageBackendVm.initialize (package:hive_ce/src/backend/vm/storage_backend_vm.dart:126:5)
+<asynchronous suspension>
+#6      HiveImpl._openBox (package:hive_ce/src/hive_impl.dart:140:9)
+<asynchronous suspension>
+#7      HiveImpl.openBox (package:hive_ce/src/hive_impl.dart:178:12)
+<asynchronous suspension>
+#8      HiveCache.init (package:otzaria/data/data_providers/hive_data_provider.dart:69:22)
+<asynchronous suspension>
+#9      Settings.init (package:otzaria/settings/engine/app_settings_store.dart:66:5)
+<asynchronous suspension>
+#10     _initializeProcessSingletons.initSettingsAndWindow (package:otzaria/main.dart:706:7)
+<asynchronous suspension>
+#11     Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+<asynchronous suspension>
+#12     _initializeProcessSingletons.<anonymous closure> (package:otzaria/main.dart:753:5)
+<asynchronous suspension>
+#13     StartupTimeline.phase (package:otzaria/core/startup_timeline.dart:63:14)
+<asynchronous suspension>
+#14     _initializeProcessSingletons (package:otzaria/main.dart:752:3)
+<asynchronous suspension>
+#15     _ensureBootstrapInitialized.<anonymous closure> (package:otzaria/main.dart:1478:13)
+<asynchronous suspension>
+#16     _ensureBootstrapInitialized.<anonymous closure> (package:otzaria/main.dart:1479:13)
+<asynchronous suspension>
+#17     _AppBootstrapState.initState.<anonymous closure> (package:otzaria/main.dart:1664:15)
+<asynchronous suspension>
+
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Initialized connection types cache: {COMMENTARY: 1, SUPER_COMMENTARY: 2, TARGUM: 3, REFERENCE: 4, SOURCE: 5, MIDRASH: 6, QUOTATION: 7, MESORAT_HASHAS: 8, EIN_MISHPAT: 9, DIBUR_HAMATCHIL: 10, PARSHANUT: 11, MISHNAH_IN_TALMUD: 12, RELATED: 13, OTHER: 14, LINKER: 15, SIFREI_MITZVOT: 16, ESSAY: 17, ALLUSION: 18, LITURGY: 19, ELUCIDATION: 20, EXPLICATION: 21, LAW: 22, SUMMARY: 23, FOOTNOTES: 24}
+Pdfrx cache directory set to: /tmp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 684ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+[UX] 12:26:14 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index tour=skip
+[BooksCache] Seeded 8372 books from catalog
+⏱️ Transaction (books+categories): 670ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+🔎 תאימות אינדקס: compatible (נמצא: 10, נדרש: 12)
+⏱️ Category tree build: 577ms
+📚 נקראו 8372 ספרים מאונדקסים מהאינדקס
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 2245ms
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+Window resized
+Window moved
+Window moved
+Window resized
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+Window moved
+📚 [UserBooksDB] Opening user_books.db at /root/.local/share/otzaria/databases/user_books.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+PluginRuntimeDispatcher: Dispatching workspace.changed
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+[LibraryUpdate] ERROR in checkForUpdate: שגיאה בקבלת רשימת ה-releases: 403
+#0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+<asynchronous suspension>
+#1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+<asynchronous suspension>
+#2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+<asynchronous suspension>
+#3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+<asynchronous suspension>
+#4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:408:18)
+<asynchronous suspension>
+#5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+<asynchronous suspension>
+#6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+<asynchronous suspension>
+#7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+INFO: BackupService: Creating backup at: /root/.local/share/otzaria/backups/otzaria_backup_2026-12-21T12-26-21.033090.json
+INFO: BackupService: Backup directory: /root/.local/share/otzaria/backups
+WARNING: BackupService: _backupSettings: Hive box not open — falling back to declared keys
+[UX] 12:26:23 READY
+INFO: BackgroundSyncInitializer: Scheduling background sync in 2 seconds...
+WARNING: BackupService: _backupShamorZachor: Hive box not open — skipping (partial backup)
+INFO: BackupService: Writing backup data (22 keys)...
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+INFO: BackupService: JSON size: 3183 characters
+INFO: BackupService: Backup file written successfully
+🗂️ [CacheDB] Opening cache.db at /root/.local/share/otzaria/databases/cache.db
+INFO: BackupService: File exists: true, Size: 3200 bytes
+WARNING: BackupService: Auto-backup partial — skipped: settings, shamorZachor — will retry after 60min cooldown
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+INFO: BackgroundSyncInitializer: Starting background file sync...
+INFO: BackgroundSyncInitializer: Background sync completed: FileSyncResult(added: 0, updated: 0, categories: 0, skipped: 0, errors: 0, duration: 0s)
+00:17 +0 -1: loading /home/user/otzaria/integration_test/ux_remote_test.dart [E]
+  Bad state: Cannot close sink while adding stream.
+  package:stream_channel/src/guarantee_channel.dart 180:7      _GuaranteeSink.close
+  package:flutter_tools/src/test/flutter_platform.dart 773:43  FlutterPlatform._startTest
+  
+ary catalog from database...
+🔎 תאימות אינדקס: compatible (נמצא: 10, נדרש: 12)
+[UX] 12:25:51 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index tour=skip
+📚 נקראו 8372 ספרים מאונדקסים מהאינדקס
+[BooksCache] Seeded 8372 books from catalog
+⏱️ Transaction (books+categories): 649ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 355ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 1785ms
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+Window resized
+Window moved
+Window moved
+Window resized
+Window moved
+PluginRuntimeDispatcher: Dispatching workspace.changed
+INFO: BackupService: Creating backup at: /root/.local/share/otzaria/backups/otzaria_backup_2026-12-21T12-26-00.385040.json
+INFO: BackupService: Backup directory: /root/.local/share/otzaria/backups
+[UX] 12:26:01 READY
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+INFO: BackupService: Writing backup data (20 keys)...
+🗂️ [CacheDB] Opening cache.db at /root/.local/share/otzaria/databases/cache.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+INFO: BackupService: JSON size: 2902 characters
+INFO: BackupService: Backup file written successfully
+INFO: BackupService: File exists: true, Size: 2919 bytes
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+[UX] 12:26:05 CMD {"op":"dump"} => == screen 1536x864 | nodes 78 | focused: #44 [field,FOCUSED] "איתור ספר או מחבר בספריית אוצריא" icon=search_in_library @531,48 400x40
+[LibraryUpdate] ERROR in checkForUpdate: שגיאה בקבלת רשימת ה-releases: 403
+#0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+<asynchronous suspension>
+#1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+<asynchronous suspension>
+#2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+<asynchronous suspension>
+#3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+<asynchronous suspension>
+#4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:408:18)
+<asynchronous suspension>
+#5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+<asynchronous suspension>
+#6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+<asynchronous suspension>
+#7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+INFO: BackgroundSyncInitializer: Scheduling background sync in 2 seconds...
+[UX] 12:26:14 CMD {"op":"tap","text":"דלג — אגלה לבד"} => tap #117 "דלג — אגלה לבד" [exact visible text; 1 match(es)]
+INFO: BackgroundSyncInitializer: Starting background file sync...
+PluginRuntimeDispatcher: Dispatching navigation.changed
+INFO: BackgroundSyncInitializer: Background sync completed: FileSyncResult(added: 0, updated: 0, categories: 0, skipped: 0, errors: 0, duration: 0s)
+[UX] 12:26:18 CMD {"op":"tap","text":"הגדרות"} => tap #30 "הגדרות" [exact visible text; 1 match(es)]
+[UX] 12:26:28 CMD {"op":"dump"} => == screen 1536x864 | nodes 45 | focused: -
+[UX] 12:26:35 CMD {"op":"tap","text":"חיפוש בהגדרות"} => tap #131 "חיפוש בהגדרות" [exact visible text; 1 match(es)]
+[UX] 12:26:38 CMD {"op":"type","text":"מפרשים","clear":true} => typed "מפרשים" -> field now "מפרשים"
+[UX] 12:26:41 CMD {"op":"shot","name":"DS1-search-מפרשים"} => shot DS1-search-מפרשים saved
+[UX] 12:26:45 CMD {"op":"type","text":"ברירת מחדל מפרשים","clear":true} => typed "ברירת מחדל מפרשים" -> field now "ברירת מחדל מפרשים"
+[UX] 12:26:47 CMD {"op":"shot","name":"DS1-search-ברירת_מחדל_מפרשים"} => shot DS1-search-ברירת_מחדל_מפרשים saved
+[UX] 12:26:51 CMD {"op":"type","text":"לזכור מפרשים","clear":true} => typed "לזכור מפרשים" -> field now "לזכור מפרשים"
+[UX] 12:26:53 CMD {"op":"shot","name":"DS1-search-לזכור_מפרשים"} => shot DS1-search-לזכור_מפרשים saved
+[UX] 12:26:58 CMD {"op":"tap","text":"הצגת המפרשים בחלונית בצד"} => FAILED: NOT FOUND on screen: "הצגת המפרשים בחלונית בצד"
+[UX] 12:27:04 CMD {"op":"type","text":"מפרשים","clear":true} => typed "מפרשים" -> field now "מפרשים"
+[UX] 12:27:07 CMD {"op":"tap","text":"הצגת המפרשים בחלונית בצד"} => tap #233 "הצגת המפרשים בחלונית בצד ⏎ מפרשים בחלוני…(+29)" [visible text (contains); 1 match(es)]
+[UX] 12:27:09 CMD {"op":"shot","name":"DS1-mareh-commentary-section"} => shot DS1-mareh-commentary-section saved
+[UX] 12:27:35 CMD {"op":"tap","text":"איתור"} => tap #20 "איתור" [exact visible text; 1 match(es)]
+📚 [UserBooksDB] Opening user_books.db at /root/.local/share/otzaria/databases/user_books.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+[UX] 12:27:38 CMD {"op":"type","text":"ברכות","clear":false} => typed "ברכות" -> field now "ברכות"
+[UX] 12:27:43 CMD {"op":"type","text":" ב","clear":false} => typed " ב" -> field now "ברכות ב"
+[UX] 12:27:48 CMD {"op":"type","text":".","clear":false} => typed "." -> field now "ברכות ב."
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+INFO: ShamorZachorDataProvider: Loaded 8 top-level categories in isolate (386 relevant books, 8372 total books, 1498 categories).
+INFO: ShamorZachorProgressProvider: Successfully loaded progress: 0 books
+[UX] 12:27:54 CMD {"op":"tap","text":"ברכות דף ב."} => tap #356 "ברכות דף ב. ⏎ תלמוד בבלי, סדר זרעים" [visible text (contains); 1 match(es)]
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+[UX] 12:27:56 CMD {"op":"dump"} => == screen 1536x864 | nodes 51 | focused: #442 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+[UX] 12:28:03 CMD {"op":"shot","name":"DS2-berakhot-open-default"} => shot DS2-berakhot-open-default saved
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:28:05 CMD {"op":"tap","text":"הצג מפרשים"} => tap #390 "הצג מפרשים" [exact visible text; 1 match(es)]
+[UX] 12:28:08 CMD {"op":"texts","filter":"מפרש"} => TEXTS (0):
+[UX] 12:28:09 CMD {"op":"dump","mode":"text","filter":"הצג מפרשים"} => == screen 1536x864 | nodes 51 | focused: #442 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+[UX] 12:28:15 CMD {"op":"hover","x":10.0,"y":480.0} => hover point (10,480)
+[UX] 12:28:17 CMD {"op":"tap","x":10.0,"y":480.0} => tap point (10,480)
+[UX] 12:28:21 CMD {"op":"tap","text":"גְּמָ׳ תַּנָּא הֵיכָא"} => FAILED: NOT FOUND on screen: "גְּמָ׳ תַּנָּא הֵיכָא"
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:28:25 CMD {"op":"tap","node":399} => tap #399 "גְּמָ׳ תַּנָּא הֵיכָא קָאֵי דְּקָתָנֵי ״…(+12)"
+[UX] 12:28:30 CMD {"op":"tap","node":441} => tap #441 ""
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+[UX] 12:28:35 CMD {"op":"tap","text":"מפרשים בצד"} => tap #448 "מפרשים בצד" [exact visible text; 1 match(es)]
+[UX] 12:28:41 CMD {"op":"right","node":399} => right #399 "גְּמָ׳ תַּנָּא הֵיכָא קָאֵי דְּקָתָנֵי ״…(+12)"
+[UX] 12:28:47 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #464 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
+[UX] 12:28:54 CMD {"op":"shot","name":"DS2-berakhot-paragraph-commentary-menu"} => shot DS2-berakhot-paragraph-commentary-menu saved
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:28:56 CMD {"op":"tap","text":"פתח את חלונית המפרשים"} => tap #480 "פתח את חלונית המפרשים" [exact visible text; 1 match(es)]
+💾 Found 11812 links for book "אוצר לעזי רש"י"
+[UX] 12:28:58 CMD {"op":"shot","name":"DS2-berakhot-panel-default"} => shot DS2-berakhot-panel-default saved
+[UX] 12:29:04 CMD {"op":"tap","node":520} => tap #520 ""
+[UX] 12:29:10 CMD {"op":"shot","name":"DS2-berakhot-chooser-default"} => shot DS2-berakhot-chooser-default saved
+[UX] 12:29:13 CMD {"op":"tap","text":"איתור"} => tap #20 "איתור" [exact visible text; 1 match(es)]
+[UX] 12:29:17 CMD {"op":"type","text":"בבא מציעא ב.","clear":false} => typed "בבא מציעא ב." -> field now "בבא מציעא ב."
+DEBUG: הוספת טאב חדש - בבא מציעא
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_a654ffbc82b6afd5c66aa46ebf2c8526a756dfad.json
+📁 File does not exist
+[UX] 12:29:24 CMD {"op":"tap","text":"בבא מציעא דף ב."} => tap #644 "בבא מציעא דף ב. ⏎ תלמוד בבלי, סדר נזיקין" [visible text (contains); 1 match(es)]
+[UX] 12:29:26 CMD {"op":"dump"} => == screen 1536x864 | nodes 50 | focused: #722 [FOCUSED,NO-TEXT] icon=chevron_right @0,96 1461x763
+[UX] 12:29:33 CMD {"op":"right","node":676} => right #676 "הָיוּ שְׁנַיִם רוֹכְבִין עַל גַּבֵּי בְּ…(+235)"
+[UX] 12:29:35 CMD {"op":"tap","text":"מפרשים על פסקה זו"} => tap #735 "מפרשים על פסקה זו" [exact visible text; 1 match(es)]
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:29:41 CMD {"op":"tap","text":"פתח את חלונית המפרשים"} => tap #751 "פתח את חלונית המפרשים" [exact visible text; 1 match(es)]
+[UX] 12:29:44 CMD {"op":"tap","text":"בחירת מפרשים"} => tap #791 "בחירת מפרשים" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:29:46 CMD {"op":"shot","name":"DS2-bm-chooser-default"} => shot DS2-bm-chooser-default saved
+[UX] 12:29:48 CMD {"op":"tap","text":"בחר תצוגה"} => tap #721 "בחר תצוגה" [TOOLTIP ONLY — this text is NOT visible without hovering; 1 match(es)]
+[UX] 12:29:50 CMD {"op":"key","combo":"esc"} => key esc
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[UX] 12:30:19 CMD {"op":"tap","text":"הגדרות"} => tap #30 "הגדרות" [exact visible text; 1 match(es)]
+[UX] 12:30:21 CMD {"op":"tap","text":"חיפוש בהגדרות"} => tap #131 "חיפוש בהגדרות" [exact visible text; 1 match(es)]
+[UX] 12:30:24 CMD {"op":"type","text":"מפרשים","clear":false} => typed "מפרשים" -> field now "מפרשים"
+[UX] 12:30:27 CMD {"op":"tap","text":"הצגת המפרשים בחלונית בצד"} => tap #896 "הצגת המפרשים בחלונית בצד ⏎ מפרשים בחלוני…(+29)" [visible text (contains); 1 match(es)]
+[UX] 12:30:29 CMD {"op":"tap","text":"פתיחת פאנל המפרשים בפתיחת ספר"} => tap #981 "פתיחת פאנל המפרשים בפתיחת ספר ⏎ פאנל המפ…(+33)" [visible text (contains); 1 match(es)]
+[UX] 12:30:32 CMD {"op":"shot","name":"DS3-toggle-on"} => shot DS3-toggle-on saved
+[UX] 12:30:34 CMD {"op":"tap","text":"איתור"} => tap #20 "איתור" [exact visible text; 1 match(es)]
+[UX] 12:30:36 CMD {"op":"type","text":"שבת ב.","clear":false} => typed "שבת ב." -> field now "שבת ב."
+DEBUG: הוספת טאב חדש - שבת
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+[UX] 12:30:43 CMD {"op":"tap","text":"שבת דף ב."} => tap #1040 "שבת דף ב. ⏎ תלמוד בבלי, סדר מועד" [visible text (contains); 2 match(es)]
+📁 Looking for file: /root/.local/share/otzaria/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
+📁 File does not exist
+[UX] 12:30:45 CMD {"op":"dump"} => == screen 1536x864 | nodes 64 | focused: #1136 [FOCUSED,NO-TEXT] @372,96 1089x763
+[UX] 12:30:47 CMD {"op":"shot","name":"DS3-shabbat-after-toggle"} => shot DS3-shabbat-after-toggle saved
+[UX] 12:30:51 CMD {"op":"texts","filter":""} => TEXTS (71):
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[UX] 12:30:57 CMD {"op":"tap","node":1083} => tap #1083 "מַתְנִי׳ יְצִיאוֹת הַשַּׁבָּת, שְׁתַּיִם…(+64)"
+[UX] 12:31:14 CMD {"op":"shot","name":"DS3-shabbat-rashi-tosafot"} => shot DS3-shabbat-rashi-tosafot saved
