@@ -10,3 +10,4 @@ heartbeat: 2026-12-21T21:31:07Z — setup running (apt/WPE: /tmp/w/env/setup.sh;
 heartbeat: 2026-12-21T21:34:35Z — env ready, library v44 verified+installed, first build+run started: bash /tmp/w/run.sh r1 ABC 900 (harness /home/user/base/integration_test/shots_7961r_test.dart, not pushed yet)
 heartbeat: 2026-12-21T21:47:59Z — FINDINGS so far: A reproduced (ערכין לד: lands topLine 1236, "דף לד." is line 1239, TOC index correct 1239, title "דף לג:"); B not reproduced fresh (lands 2722 "סימן שיט", Tur opens שיט). Running r4 (trace + C via onDoubleTap). Logs /tmp/w/shots_r*/log.txt
 heartbeat: 2026-12-21T21:54:49Z — A cause: ערכין לד is the last daf; list clamped at book end (1400x2000 lands 1216). C reproduced: search jump lands 1853@0.35 (title דף עד:) then reading position recomputed from 5% line 1849 -> title דף עד. ; B not reproduced. Final run: bash /tmp/w/run.sh final ABC 900
+done: prbody/7961r-shots 64b575e + qa-shots/7961r-real 02a677281 (2026-12-21T22:00:44Z)
