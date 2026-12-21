@@ -10,3 +10,5 @@ done so far:
 running: suites test/search test/semantic_search + test/design_system/responsive/search_tools_responsive_test.dart test/navigation/custom_title_bar_test.dart test/navigation/search_tab_running_indicator_test.dart test/navigation/small_screens/small_screens_chrome_navigation_test.dart test/navigation/small_screens/small_screens_fixture.dart test/personal_notes/personal_notes_query_plan_test.dart test/support/personal_notes_search_host.dart test/tool/perf_probe/search_first_paint_test.dart  on branch (qa @ 542f36e34) and ../base (upstream/dev a1ec75174)
 next: counts, analyze/format/ui_lint, merge-tree, finding-3 measurement, BODY/VERDICT/REPLY
 heartbeat: 2026-12-21T07:26:01Z (loop)
+progress 2026-12-21T07:30:54Z: suites branch +3135 ~5 -1 / dev +3127 ~5 -1 (same 1 root-perm failure). pushed QA commits 8824d788f (test) 01c1d60c7 (twin: Ctrl on child of selected parent) to feat/search-nav-scroll-7625r
+next: finding-3 measurement with real v41 index (/root/idx/x/index, scratch test test/zz_measure/far_category_cost_test.dart, NOT committed), then rerun suites, BODY/VERDICT/REPLY
