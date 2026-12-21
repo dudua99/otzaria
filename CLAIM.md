@@ -12,3 +12,4 @@ done so far:
 - analyze/format/ui_lint clean
 next: related tests branch vs base (test/tools + 5 files) running: /tmp/cl/rb.log /tmp/cl/rbase.log; then merge-tree, BODY/VERDICT
 heartbeat: 2026-12-21T13:25:22Z (related tests branch running, ~1700/2500)
+heartbeat: 2026-12-21T13:32:40Z branch related 2496/19 skip/0 fail; base running /tmp/cl/rbase.log; BODY drafted
