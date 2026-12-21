@@ -10,3 +10,4 @@ running: BEFORE build+run on upstream/dev a1ec75174 (flutter test -d linux), the
 next: shots smart_inbook + nosmart_inbook both phases, then qa-shots/7686a-real + prbody/7686a-shots
 heartbeat: 2026-12-21T07:48:33Z (loop)
 heartbeat: 2026-12-21T08:03:35Z (loop)
+done: prbody/7686a-shots 0f3798ab6 + qa-shots/7686a-real d2ae09a93 (2026-12-21T08:08:37Z)
