@@ -38,6 +38,7 @@ target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_MAJOR=${FLUTT
 target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_MINOR=${FLUTTER_VERSION_MINOR}")
 target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_PATCH=${FLUTTER_VERSION_PATCH}")
 target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_BUILD=${FLUTTER_VERSION_BUILD}")
+otzaria_apply_version_info(${BINARY_NAME})
 
 # ה-commit בדוחות התקיעה. `flutter build`/`run` מריצים configure בכל בנייה,
 # ולכן הערך עדכני; רק הקבצים שמקבלים אותו מקומפלים מחדש כשהוא משתנה.
@@ -55,7 +56,8 @@ if(GIT_FOUND)
     OUTPUT_VARIABLE OTZARIA_BUILD_CHANGES
     OUTPUT_STRIP_TRAILING_WHITESPACE
     ERROR_QUIET)
-  if(OTZARIA_BUILD_COMMIT AND OTZARIA_BUILD_CHANGES)
+  # שלבי ההכנה ב-CI משנים קבצים במעקב, ושם "שינויים" אינם עבודה מקומית.
+  if(OTZARIA_BUILD_COMMIT AND OTZARIA_BUILD_CHANGES AND NOT DEFINED ENV{GITHUB_ACTIONS})
     string(APPEND OTZARIA_BUILD_COMMIT "-dirty")
   endif()
 endif()
@@ -63,7 +65,7 @@ if(OTZARIA_BUILD_COMMIT)
   set_property(SOURCE "startup_watchdog.cpp" "crash_record.cpp" APPEND PROPERTY
     COMPILE_DEFINITIONS "OTZARIA_BUILD_COMMIT=\"${OTZARIA_BUILD_COMMIT}\"")
 endif()
-# בניית CI תמיד dirty (ה-workflow משנה קבצים), ולכן המקור נכתב בנפרד.
+# מקור ה-build מזהה את ריצת ה-CI שהפיקה אותו.
 if(DEFINED ENV{GITHUB_RUN_ID} AND NOT "$ENV{GITHUB_RUN_ID}" STREQUAL "")
   set(OTZARIA_BUILD_SOURCE "ci-$ENV{GITHUB_RUN_ID}")
 else()
@@ -71,6 +73,11 @@ else()
 endif()
 set_property(SOURCE "startup_watchdog.cpp" "crash_record.cpp" APPEND PROPERTY
   COMPILE_DEFINITIONS "OTZARIA_BUILD_SOURCE=\"${OTZARIA_BUILD_SOURCE}\"")
+
+if("$ENV{OTZARIA_DISTRIBUTION_BUILD}" STREQUAL "true")
+  set_property(SOURCE "crash_record.cpp" APPEND PROPERTY
+    COMPILE_DEFINITIONS "$<$<CONFIG:Release>:OTZARIA_DISTRIBUTION_BUILD>")
+endif()
 
 # Disable Windows macros that collide with C++ standard library functions.
 target_compile_definitions(${BINARY_NAME} PRIVATE "NOMINMAX")

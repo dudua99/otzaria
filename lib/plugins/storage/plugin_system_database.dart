@@ -1027,6 +1027,13 @@ class PluginSystemDatabase {
       final grantedAt = DateTime.now().toIso8601String();
       for (final entry in permissions.entries) {
         if (entry.key == pluginNewTabPagePermission) continue;
+        // הרשאת פעולה שנשארה כבויה ולא הוחלט עליה קודם — אין רשומה, וכך היא
+        // נשאלת ברגע השימוש. סירוב שנשמר קודם נשאר סירוב.
+        if (!entry.value &&
+            pluginRuntimePromptPermissions.contains(entry.key) &&
+            !previousGrants.containsKey(entry.key)) {
+          continue;
+        }
         db.execute(
           'INSERT INTO plugin_permission_grant '
           '(plugin_id, permission, granted, granted_at) VALUES (?, ?, ?, ?)',
@@ -1207,6 +1214,43 @@ class PluginSystemDatabase {
     applyPermission(db, pluginId, permission, granted);
   }
 
+  Future<bool> grantPromptedPermission(
+    InstalledPlugin plugin,
+    String permission, {
+    bool Function()? isCurrent,
+  }) async {
+    final db = await database;
+    return isCurrent?.call() != false &&
+        applyPromptedPermissionGrant(db, plugin, permission);
+  }
+
+  /// תשובה מדיאלוג שחלף לא תחליף החלטה או הרשאה של התקנה אחרת.
+  @visibleForTesting
+  static bool applyPromptedPermissionGrant(
+    Database db,
+    InstalledPlugin plugin,
+    String permission,
+  ) {
+    db.execute(
+      '''
+      INSERT INTO plugin_permission_grant (plugin_id, permission, granted, granted_at)
+      SELECT plugin_id, ?, 1, ? FROM plugin_installation
+      WHERE plugin_id = ? AND enabled = 1 AND install_path = ?
+        AND installed_at = ? AND updated_at = ?
+      ON CONFLICT (plugin_id, permission) DO NOTHING
+      ''',
+      [
+        permission,
+        DateTime.now().toIso8601String(),
+        plugin.pluginId,
+        plugin.installPath,
+        plugin.installedAt.toIso8601String(),
+        plugin.updatedAt.toIso8601String(),
+      ],
+    );
+    return db.updatedRows == 1;
+  }
+
   @visibleForTesting
   static void applyPermission(
     Database db,
@@ -1270,6 +1314,7 @@ class PluginSystemDatabase {
     required bool allowPreviouslyDenied,
     required String? expectedOwner,
     required void Function() onGranted,
+    bool? newTab,
   }) async {
     final db = await database;
     final granted = applyNewTabPageGrant(
@@ -1277,6 +1322,7 @@ class PluginSystemDatabase {
       pluginId,
       allowPreviouslyDenied: allowPreviouslyDenied,
       expectedOwner: expectedOwner,
+      newTab: newTab,
     );
     // אין await בין החלטת ההרשאה לבעלות הפעילה: שלילה מקבילה תנקה את שתיהן.
     if (granted) onGranted();
@@ -1289,6 +1335,7 @@ class PluginSystemDatabase {
     String pluginId, {
     bool allowPreviouslyDenied = true,
     String? expectedOwner,
+    bool? newTab,
   }) {
     return _inSavepoint(db, 'sp_plugin_new_tab', () {
       final eligible = db.select(
@@ -1317,15 +1364,21 @@ class PluginSystemDatabase {
         'UPDATE plugin_permission_grant SET granted = 0 WHERE permission = ?',
         [pluginNewTabPagePermission],
       );
+      final updatedAt = DateTime.now().toIso8601String();
       db.execute(
         'INSERT OR REPLACE INTO plugin_permission_grant '
         '(plugin_id, permission, granted, granted_at) VALUES (?, ?, 1, ?)',
-        [
+        [pluginId, pluginNewTabPagePermission, updatedAt],
+      );
+      if (newTab != null) {
+        db.execute(_setPluginKVSql, [
           pluginId,
           pluginNewTabPagePermission,
-          DateTime.now().toIso8601String(),
-        ],
-      );
+          pluginNewTabPagePreferenceKey,
+          newTab.toString(),
+          updatedAt,
+        ]);
+      }
       return true;
     });
   }
@@ -1361,6 +1414,9 @@ class PluginSystemDatabase {
 
   // --- CRUD for KV Store ---
 
+  static const _setPluginKVSql =
+      'INSERT OR REPLACE INTO plugin_kv_store (plugin_id, namespace, key, value_json, updated_at) VALUES (?, ?, ?, ?, ?)';
+
   Future<void> setPluginKV(
     String pluginId,
     String namespace,
@@ -1368,7 +1424,7 @@ class PluginSystemDatabase {
     String valueJson,
   ) async {
     return _enqueueWrite(
-      'INSERT OR REPLACE INTO plugin_kv_store (plugin_id, namespace, key, value_json, updated_at) VALUES (?, ?, ?, ?, ?)',
+      _setPluginKVSql,
       [pluginId, namespace, key, valueJson, DateTime.now().toIso8601String()],
     );
   }
