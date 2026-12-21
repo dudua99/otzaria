@@ -1,0 +1,20 @@
+{"step":"E01","tool":"חיפוש בספרייה","query":"שבת","scope":"כל הספרייה","n_results":148,"target_rank":1,"clicks_to_open":3,"found":true,"note":"כרטיס 'שבת' של הבבלי ראשון; לחיצה אחת = תצוגה מקדימה בלבד, לחיצה כפולה פותחת"}
+{"step":"E01","tool":"איתור כותרת","query":"עג","scope":"שבת","n_results":2,"target_rank":1,"clicks_to_open":1,"found":true,"note":"שדה 'איתור כותרת' ממוקד מיד כשנפתחת חלונית הניווט"}
+{"step":"E01","tool":"חיפוש בתוך הספר","query":"היו לפניו מיני אוכלין","scope":"שבת","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":"בלי ניקוד מוצא טקסט מנוקד; לשונית 3 בחלונית הניווט"}
+{"step":"E01","tool":"איתור","query":"שבת עד","scope":"כל המקורות","n_results":38,"target_rank":1,"clicks_to_open":1,"found":true,"note":"מזהה שהספר כבר פתוח ומציע 'עבור לכרטיסייה הפתוחה'"}
+{"step":"E03","tool":"חיפוש ברשימת המפרשים","query":"ריטב","scope":"מפרשים על שבת","n_results":1,"target_rank":null,"clicks_to_open":null,"found":false,"note":"רק 'חידושי הר\"ן [מיוחס להריטב\"א]'; אין ריטב\"א על שבת"}
+{"step":"E03","tool":"חיפוש ברשימת המפרשים","query":"רשב","scope":"מפרשים על שבת","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":"סומן, אבל לא מופיע ליד פסקאות עד."}
+{"step":"E03","tool":"חיפוש ברשימת המפרשים","query":"מאירי","scope":"מפרשים על שבת","n_results":2,"target_rank":1,"clicks_to_open":1,"found":true,"note":"סומן, לא מופיע ליד פסקאות עד."}
+{"step":"E03","tool":"חיפוש ברשימת המפרשים","query":"ראש","scope":"מפרשים על שבת","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":"מתעלם מהגרשיים - טוב"}
+{"step":"E03","tool":"חיפוש ברשימת המפרשים","query":"ריף","scope":"מפרשים על שבת","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":"מופיע ליד פסקה אחת של הסוגיה"}
+{"step":"E03","tool":"חיפוש ברשימת המפרשים","query":"הרן","scope":"מפרשים על שבת","n_results":2,"target_rank":1,"clicks_to_open":1,"found":true,"note":"שני ספרי חידושי הר\"ן"}
+{"step":"E03","tool":"איתור","query":"מאירי שבת עד","scope":"כל המקורות","n_results":4,"target_rank":1,"clicks_to_open":1,"found":true,"note":"כרטיסייה חדשה בדף עד."}
+{"step":"E03","tool":"איתור","query":"רשבא שבת עד","scope":"כל המקורות","n_results":0,"target_rank":null,"clicks_to_open":null,"found":false,"note":"גם 'רשב\"א שבת עד' ו'רשבא על שבת' = 0"}
+{"step":"E03","tool":"איתור","query":"רשבא שבת","scope":"כל המקורות","n_results":3,"target_rank":1,"clicks_to_open":1,"found":true,"note":"נפתח בתחילת הספר; אין כותרת עד (רק עג:/עה:)"}
+{"step":"E03","tool":"איתור כותרת","query":"עד","scope":"רשב\"א על שבת","n_results":0,"target_rank":null,"clicks_to_open":null,"found":false,"note":"'לא נמצאו תוצאות'"}
+{"step":"E03","tool":"איתור","query":"ראש שבת","scope":"כל המקורות","n_results":2,"target_rank":1,"clicks_to_open":1,"found":true,"note":"'ראש שבת עד' = 0"}
+{"step":"E03","tool":"איתור כותרת","query":"כלל גדול","scope":"פסקי הרא\"ש על שבת","n_results":0,"target_rank":null,"clicks_to_open":null,"found":false,"note":"הכותרות הן 'פרק ז' ו'הלכה N'"}
+{"step":"E03","tool":"איתור כותרת","query":"פרק ז","scope":"פסקי הרא\"ש על שבת","n_results":1,"target_rank":1,"clicks_to_open":1,"found":true,"note":""}
+{"step":"E03","tool":"חיפוש בתוך הספר","query":"בורר","scope":"פסקי הרא\"ש על שבת","n_results":4,"target_rank":3,"clicks_to_open":1,"found":true,"note":""}
+{"step":"E03","tool":"איתור","query":"ריטב\"א שבת","scope":"כל המקורות","n_results":3,"target_rank":null,"clicks_to_open":null,"found":false,"note":"רק המיוחס וקובץ שיטות קמאי על מנחות"}
+{"step":"E03","tool":"איתור","query":"ר\"ן שבת עד","scope":"כל המקורות","n_results":4,"target_rank":null,"clicks_to_open":null,"found":false,"note":"ר\"ן על הרי\"ף לא נמצא לפי דף הגמרא (רק חידושי הר\"ן)"}
