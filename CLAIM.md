@@ -9,3 +9,4 @@ done so far:
 - failing test 83c406e80 (test/tools/plugin_group_launcher_test.dart "a tap on the empty background leaves the folder"), fix: GestureDetector(onTap: activeGroup==null?null:_leaveGroup) around grid area
 next: related tests branch vs base running (test/tools/ + 5 files), merge-tree, ui_lint, real shots (behavior only - probably not needed), BODY/VERDICT
 heartbeat: 2026-12-21T12:16:54Z
+heartbeat: 2026-12-21T12:26:41Z (related tests running)
