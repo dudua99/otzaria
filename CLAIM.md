@@ -11,3 +11,12 @@ done so far:
 - test 2c018df06 test/text_book/view/combined_view/jump_target_location_test.dart: base 2 pass 4 fail, branch 6/6
 - fix a42723c51 LineScrollController._measure: landed target kept (edge incl. intraLineFraction, end-of-book clamp, persists until its edge moves); captureAnchor returns it
 next: related suites -j1 branch vs base (tests importing line_scroll_controller / text_book view), analyze/format/ui_lint, merge-tree, real shots (A ערכין לד, C והאופה) or REAL SHOTS NEEDED marker
+
+heartbeat: 2026-12-21T22:41:29Z
+wip: wip/fix-7961b e47fc59ed (tree = local fix/jump-location-target-7961 @ 9472d27a1: STACKED on our PR #7995 branch fix/alt-arrow-landed-segment-7261 @ 29622028f, which adds LineScrollController._landed)
+key findings: real app A path = tab opened at index via initialScrollIndex (no _run) -> needs openedAt(); C = _restsAt ignored intraLineFraction
+done so far:
+- test fe013c06b jump_target_location_test.dart: upstream/dev 2 pass 6 fail, 29622028f 2 pass 6 fail, branch 8/8
+- fix 9472d27a1 (line_scroll_controller.dart + text_tab.dart openingReadingAnchor -> lines.openedAt)
+- real-app env ready (WPE /opt/wpe-sdk, ~/shotwt worktree, harness = wip/shots-7961r shots_7961r_test.dart, v44 db+index)
+next: suites -j1 branch vs 29622028f, AFTER shots SCEN=AC (BEFORE = qa-shots/7961r-real @ 02a677281), BODY/VERDICT
