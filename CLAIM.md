@@ -10,3 +10,4 @@ done so far:
 - harness integration_test/probe_7963b_test.dart (local only; SCEN=a/b/c per notes/7963b.md) on dev a1ec75174
 next: build+run SCEN=a, b, c; record states
 heartbeat: 2026-12-21T21:45:44Z (loop) real-app probe runs
+done: prbody/7963b-fix 0502ac35a (NOT READY: not reproduced in 4 real-app runs a/a2/b/c on dev a1ec75174 v44) 2026-12-21T21:53:00Z
