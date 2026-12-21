@@ -14,3 +14,4 @@ next: real-app repro on dev a1ec75174; then the same on fix/right-click-cleared-
 note 2026-12-21T20:40:23Z: 7928b is now upstream PR #7999 (dudua99) — it touches packages/otzaria_context_menu/lib/src/context_menu_region.dart; re-test 7965 on pr/7999 too and merge-tree with it.
 takeover: 2026-12-21T21:56:36Z from 73199eb91928507ca34688da37d8021e061a6cec by worker 99-U8
 next: read notes, real-app repro setup per SHOTS.md
+heartbeat: 2026-12-21T21:58:46Z 99-U8 — env setup running (/tmp/w/env/setup.sh: apt+WPE+lunar libs; flutter 3.50.1 at /opt/flutter OK; library v44 download /tmp/w/lib/dl.sh with manifest sha). Plan: real-app harness integration_test/shots_7965_test.dart based on wip/shots-7961r (scenario C = search + double-tap result) → right-click the highlighted line, log FlutterError + menu panel state.
