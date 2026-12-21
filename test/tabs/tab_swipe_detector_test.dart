@@ -838,7 +838,9 @@ void main() {
         await tester.pump(const Duration(milliseconds: 16));
       }
       expect(controller.page, moreOrLessEquals(723 / 1280, epsilon: 0.005));
-      await gesture.panZoomEnd(timeStamp: time + const Duration(milliseconds: 70));
+      await gesture.panZoomEnd(
+        timeStamp: time + const Duration(milliseconds: 70),
+      );
       await tester.pumpAndSettle();
       expect(TabSwipeLog.of(bloc).last['page'], 0.56);
       expect(bloc.state.currentTabIndex, 1);
