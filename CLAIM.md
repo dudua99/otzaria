@@ -3,3 +3,7 @@ what: 7965b real-app repro at 1536x864 (C04/C07)
 wip: wip/fix-7965b (none yet)
 instructions: FIX.md + notes/7965b.md
 next: setup flutter + SHOTS.md env
+
+update 2026-12-21T23:02:43Z:
+done so far: env ready on this container: flutter 3.50.1, WPE+lunar libs, library v44 (all sha256 match manifests) + index; base=upstream/dev 96f094866 with extended CMDBG prints
+next: write harness shots_7965b_test.dart (1536x864, find-ref C04 with selectLine, C07 double-click, xdotool real right-clicks) and run
