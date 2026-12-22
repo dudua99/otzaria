@@ -170,6 +170,86 @@ void main() {
     await tester.pump();
     expect(line('דבר ראשון'), '(א) דבר ראשון');
   });
+
+  testWidgets('אות הראש אינה מזיזה את ציוני מפרש-העל שבאותה שורה', (
+    tester,
+  ) async {
+    const line = '(א) שלום עולם';
+    final ownLink = Link(
+      heRef: 'שער הציון א',
+      index1: 1,
+      path2: 'שער הציון.txt',
+      index2: 1,
+      connectionType: LinkTypes.commentary,
+      anchorStart: line.indexOf('עולם'),
+      anchorLabel: 'ב',
+    );
+    final baseLink = Link(
+      heRef: 'מגן אברהם א',
+      index1: 1,
+      path2: '$_commentator.txt',
+      index2: 1,
+      connectionType: LinkTypes.commentary,
+      anchorStart: 2,
+      anchorLabel: 'א',
+    );
+    final book = TextBook(title: 'שולחן ערוך, אורח חיים');
+    final bloc = _TestTextBookBloc(_state(book, const [_commentator]));
+    final settings = StubSettingsBloc(SettingsState.initial());
+    final notes = StubPersonalNotesBloc(const PersonalNotesState.initial());
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await bloc.close();
+      await settings.close();
+      await notes.close();
+    });
+
+    Future<String> render({required bool headLetter}) async {
+      await tester.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider<TextBookBloc>.value(value: bloc),
+            BlocProvider<SettingsBloc>.value(value: settings),
+            BlocProvider<PersonalNotesBloc>.value(value: notes),
+          ],
+          child: MaterialApp(
+            home: Scaffold(
+              body: SimpleTextViewer(
+                key: ValueKey(headLetter),
+                content: const [line],
+                fontSize: 18,
+                openBookCallback: (_) {},
+                bookTitle: _commentator,
+                anchorLinksByLine: {
+                  1: [ownLink],
+                },
+                headLetterLinksByLine: headLetter
+                    ? {
+                        0: [baseLink],
+                      }
+                    : null,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return tester
+          .widgetList<SmartTextWidget>(find.byType(SmartTextWidget))
+          .map((widget) => widget.text)
+          .firstWhere((text) => text.contains('שלום'));
+    }
+
+    String afterHead(String html) =>
+        html.substring(html.indexOf('(א)') + '(א)'.length);
+
+    final plain = await render(headLetter: false);
+    final marked = await render(headLetter: true);
+    expect(plain, contains('otzaria://anchor?ref=0_0'));
+    expect(marked, contains('link-anchor-head'));
+    // ציון שער הציון לפני "עולם" — באותו מקום עם אות הראש ובלעדיה.
+    expect(afterHead(marked).replaceFirst('</span>', ''), afterHead(plain));
+  });
 }
 
 /// טעינת טור מפרש עוברת דרך Isolate.run, ולכן ממתינים בזמן אמת עד לתנאי.
