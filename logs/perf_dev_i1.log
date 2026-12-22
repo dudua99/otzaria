@@ -1,0 +1,64 @@
+label=x lib=/root/.local/share/otzaria/books mode=release impeller=1
+after warmup
+textbooks=8270
+OPEN משכנות יעקב|q=|rep=0 loaded=162ms painted=332ms maxPara=4622 | open+3s frames=38 janky>16.7=38 build[avg=5.6 p90=26.3 max=74.0 sum=214] raster[avg=95.4 p90=112.7 max=137.2 sum=3627] total[avg=186.8 p90=210.8 max=317.1 sum=7097]
+IDLE משכנות יעקב|q=|rep=0 idle2s frames=13 janky>16.7=13 build[avg=0.1 p90=0.2 max=0.2 sum=2] raster[avg=93.2 p90=112.4 max=119.1 sum=1211] total[avg=179.4 p90=207.5 max=219.8 sum=2332]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL משכנות יעקב|q=|rep=0 wall=8429ms | scroll frames=92 janky>16.7=92 build[avg=2.2 p90=5.2 max=19.3 sum=202] raster[avg=92.0 p90=108.9 max=112.3 sum=8460] total[avg=176.9 p90=200.6 max=220.8 sum=16271]
+OPEN משכנות יעקב|q=יעקב|rep=0 loaded=138ms painted=224ms maxPara=4622 | open+3s frames=36 janky>16.7=36 build[avg=4.7 p90=22.8 max=64.5 sum=168] raster[avg=99.0 p90=116.9 max=130.7 sum=3565] total[avg=191.5 p90=210.3 max=235.9 sum=6893]
+IDLE משכנות יעקב|q=יעקב|rep=0 idle2s frames=13 janky>16.7=13 build[avg=0.1 p90=0.2 max=0.2 sum=2] raster[avg=93.2 p90=109.9 max=114.5 sum=1211] total[avg=181.1 p90=195.9 max=219.2 sum=2355]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL משכנות יעקב|q=יעקב|rep=0 wall=8339ms | scroll frames=92 janky>16.7=92 build[avg=1.8 p90=3.3 max=8.9 sum=162] raster[avg=91.4 p90=107.4 max=114.0 sum=8413] total[avg=175.3 p90=201.4 max=215.7 sum=16130]
+OPEN שבת|q=|rep=0 loaded=174ms painted=362ms maxPara=427 | open+3s frames=26 janky>16.7=26 build[avg=4.3 p90=17.9 max=31.7 sum=111] raster[avg=91.8 p90=103.9 max=114.2 sum=2386] total[avg=179.1 p90=199.7 max=231.6 sum=4658]
+IDLE שבת|q=|rep=0 idle2s frames=27 janky>16.7=27 build[avg=0.1 p90=0.2 max=0.2 sum=4] raster[avg=88.1 p90=109.7 max=129.2 sum=2380] total[avg=169.5 p90=199.5 max=225.3 sum=4577]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL שבת|q=|rep=0 wall=8111ms | scroll frames=96 janky>16.7=96 build[avg=6.1 p90=19.4 max=35.0 sum=588] raster[avg=87.7 p90=99.4 max=123.9 sum=8416] total[avg=169.1 p90=185.6 max=231.7 sum=16233]
+OPEN שבת|q=שבת|rep=0 loaded=143ms painted=173ms maxPara=427 | open+3s frames=41 janky>16.7=41 build[avg=2.8 p90=14.4 max=20.6 sum=117] raster[avg=88.2 p90=98.3 max=114.6 sum=3616] total[avg=170.5 p90=190.8 max=202.5 sum=6992]
+IDLE שבת|q=שבת|rep=0 idle2s frames=27 janky>16.7=27 build[avg=0.1 p90=0.2 max=0.2 sum=4] raster[avg=86.4 p90=105.6 max=116.0 sum=2334] total[avg=166.5 p90=194.6 max=208.9 sum=4494]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL שבת|q=שבת|rep=0 wall=8208ms | scroll frames=92 janky>16.7=92 build[avg=4.8 p90=12.1 max=22.4 sum=443] raster[avg=89.5 p90=108.9 max=129.1 sum=8232] total[avg=171.3 p90=197.0 max=218.2 sum=15757]
+OPEN משכנות יעקב|q=|rep=1 loaded=132ms painted=248ms maxPara=4622 | open+3s frames=39 janky>16.7=39 build[avg=4.0 p90=14.7 max=56.2 sum=156] raster[avg=93.3 p90=111.8 max=122.6 sum=3641] total[avg=182.9 p90=210.1 max=248.9 sum=7132]
+IDLE משכנות יעקב|q=|rep=1 idle2s frames=26 janky>16.7=26 build[avg=0.1 p90=0.2 max=0.2 sum=3] raster[avg=91.6 p90=103.3 max=110.3 sum=2383] total[avg=177.2 p90=196.1 max=203.0 sum=4607]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL משכנות יעקב|q=|rep=1 wall=8247ms | scroll frames=92 janky>16.7=92 build[avg=2.2 p90=5.0 max=25.3 sum=201] raster[avg=90.5 p90=105.4 max=120.9 sum=8327] total[avg=173.7 p90=192.0 max=213.0 sum=15977]
+OPEN משכנות יעקב|q=יעקב|rep=1 loaded=116ms painted=249ms maxPara=4622 | open+3s frames=38 janky>16.7=38 build[avg=5.6 p90=25.9 max=81.9 sum=214] raster[avg=93.7 p90=114.0 max=116.4 sum=3560] total[avg=183.1 p90=215.3 max=262.9 sum=6958]
+IDLE משכנות יעקב|q=יעקב|rep=1 idle2s frames=26 janky>16.7=26 build[avg=0.2 p90=0.2 max=0.5 sum=4] raster[avg=90.6 p90=105.3 max=108.8 sum=2356] total[avg=174.0 p90=197.5 max=202.8 sum=4523]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL משכנות יעקב|q=יעקב|rep=1 wall=7951ms | scroll frames=82 janky>16.7=82 build[avg=2.1 p90=3.4 max=14.7 sum=174] raster[avg=86.8 p90=97.2 max=113.2 sum=7118] total[avg=165.8 p90=184.0 max=199.0 sum=13592]
+OPEN שבת|q=|rep=1 loaded=152ms painted=153ms maxPara=427 | open+3s frames=25 janky>16.7=25 build[avg=5.1 p90=14.8 max=37.7 sum=129] raster[avg=96.7 p90=116.7 max=127.8 sum=2418] total[avg=187.3 p90=217.7 max=231.8 sum=4683]
+IDLE שבת|q=|rep=1 idle2s frames=26 janky>16.7=26 build[avg=0.2 p90=0.2 max=0.3 sum=4] raster[avg=92.5 p90=105.8 max=107.9 sum=2406] total[avg=176.6 p90=198.3 max=202.4 sum=4591]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL שבת|q=|rep=1 wall=8533ms | scroll frames=90 janky>16.7=90 build[avg=5.9 p90=13.1 max=31.1 sum=527] raster[avg=93.6 p90=109.4 max=133.2 sum=8424] total[avg=179.2 p90=208.1 max=237.0 sum=16131]
+OPEN שבת|q=שבת|rep=1 loaded=139ms painted=205ms maxPara=427 | open+3s frames=39 janky>16.7=39 build[avg=4.0 p90=15.1 max=39.1 sum=158] raster[avg=91.5 p90=107.2 max=124.1 sum=3568] total[avg=177.7 p90=201.3 max=235.3 sum=6930]
+IDLE שבת|q=שבת|rep=1 idle2s frames=25 janky>16.7=25 build[avg=0.1 p90=0.2 max=0.2 sum=4] raster[avg=93.4 p90=109.5 max=115.5 sum=2335] total[avg=178.2 p90=193.6 max=221.5 sum=4456]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL שבת|q=שבת|rep=1 wall=8359ms | scroll frames=91 janky>16.7=91 build[avg=6.0 p90=18.1 max=26.1 sum=551] raster[avg=91.5 p90=106.9 max=115.0 sum=8329] total[avg=175.6 p90=194.7 max=210.8 sum=15983]
+OPEN משכנות יעקב|q=|rep=2 loaded=151ms painted=249ms maxPara=4622 | open+3s frames=27 janky>16.7=27 build[avg=5.8 p90=31.1 max=52.4 sum=157] raster[avg=88.0 p90=97.0 max=109.6 sum=2377] total[avg=171.0 p90=191.7 max=212.6 sum=4616]
+IDLE משכנות יעקב|q=|rep=2 idle2s frames=26 janky>16.7=26 build[avg=0.1 p90=0.2 max=0.2 sum=3] raster[avg=93.5 p90=110.1 max=130.1 sum=2431] total[avg=179.8 p90=198.1 max=231.1 sum=4675]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL משכנות יעקב|q=|rep=2 wall=8451ms | scroll frames=89 janky>16.7=89 build[avg=2.7 p90=7.0 max=48.1 sum=241] raster[avg=92.9 p90=110.1 max=119.4 sum=8272] total[avg=178.6 p90=199.8 max=213.4 sum=15895]
+OPEN משכנות יעקב|q=יעקב|rep=2 loaded=58ms painted=202ms maxPara=4622 | open+3s frames=36 janky>16.7=36 build[avg=5.7 p90=13.6 max=98.7 sum=205] raster[avg=101.9 p90=121.0 max=136.6 sum=3669] total[avg=200.3 p90=225.1 max=255.8 sum=7212]
+IDLE משכנות יעקב|q=יעקב|rep=2 idle2s frames=25 janky>16.7=25 build[avg=0.1 p90=0.2 max=0.2 sum=3] raster[avg=98.1 p90=111.5 max=118.1 sum=2453] total[avg=188.9 p90=214.1 max=226.0 sum=4721]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL משכנות יעקב|q=יעקב|rep=2 wall=8617ms | scroll frames=90 janky>16.7=90 build[avg=2.0 p90=3.4 max=15.1 sum=181] raster[avg=94.3 p90=110.3 max=117.2 sum=8491] total[avg=181.6 p90=207.7 max=218.8 sum=16342]
+OPEN שבת|q=|rep=2 loaded=179ms painted=250ms maxPara=427 | open+3s frames=39 janky>16.7=39 build[avg=3.2 p90=7.7 max=58.6 sum=126] raster[avg=91.7 p90=110.0 max=116.3 sum=3577] total[avg=177.0 p90=205.3 max=283.3 sum=6901]
+IDLE שבת|q=|rep=2 idle2s frames=27 janky>16.7=27 build[avg=0.2 p90=0.2 max=0.2 sum=4] raster[avg=89.8 p90=104.1 max=114.7 sum=2425] total[avg=173.4 p90=187.1 max=219.2 sum=4681]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL שבת|q=|rep=2 wall=8278ms | scroll frames=92 janky>16.7=92 build[avg=5.3 p90=11.0 max=30.9 sum=486] raster[avg=90.8 p90=103.5 max=122.1 sum=8352] total[avg=174.7 p90=194.9 max=214.0 sum=16072]
+OPEN שבת|q=שבת|rep=2 loaded=137ms painted=259ms maxPara=427 | open+3s frames=39 janky>16.7=39 build[avg=4.1 p90=19.6 max=35.0 sum=161] raster[avg=88.7 p90=105.1 max=117.6 sum=3460] total[avg=171.2 p90=199.7 max=221.9 sum=6676]
+IDLE שבת|q=שבת|rep=2 idle2s frames=28 janky>16.7=28 build[avg=0.2 p90=0.2 max=0.3 sum=4] raster[avg=85.9 p90=95.0 max=100.0 sum=2405] total[avg=164.8 p90=180.7 max=191.3 sum=4615]
+BEFORE scrollable=Scrollable/null size=1205x760 px=760 max=1520
+AFTER scrollable=Scrollable/null size=1205x760 px=760 max=1520
+SCROLL שבת|q=שבת|rep=2 wall=8310ms | scroll frames=93 janky>16.7=93 build[avg=5.5 p90=13.1 max=41.5 sum=516] raster[avg=90.6 p90=102.9 max=119.8 sum=8424] total[avg=174.2 p90=193.8 max=203.7 sum=16198]
+finished

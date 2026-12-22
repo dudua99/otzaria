@@ -1,0 +1,19 @@
+17:17:18 start old_s1
+17:20:34 end old_s1 exit 0
+17:20:34 start rep_s1
+17:23:27 end rep_s1 exit 0
+17:23:27 start dev_s1
+17:26:21 end dev_s1 exit 0
+17:26:21 start old_i1
+17:29:49 end old_i1 exit 0
+17:29:49 start rep_i1
+17:33:31 end rep_i1 exit 0
+17:33:31 start dev_i1
+17:37:09 end dev_i1 exit 0
+17:37:09 start old_s2
+17:39:58 end old_s2 exit 0
+17:39:58 start rep_s2
+17:42:47 end rep_s2 exit 0
+17:42:47 start dev_s2
+17:45:35 end dev_s2 exit 0
+ALLDONE
