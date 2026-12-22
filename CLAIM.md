@@ -5,3 +5,7 @@ task: #7783 measure advanced search slowness (notes/7783b.md)
 instructions: FIX.md + notes/7783b.md
 wip: wip/fix-7783b (none yet)
 next: read prior verdict, locate engine/app store code
+done so far: v41 index downloaded to /tmp (schema 11, 8 segments, 7.93M docs); idx copy for 7.0.1 = meta without stored-only noteSpans + schema_version 10.
+  bench: rust/examples/bench7783.rs (stream_with_counts via *_cb copy of the 3 stream fns), building e701 (v7.0.1) and e762 (v7.6.2)
+next: run bench both versions; then synthetic personal books
+heartbeat: 2026-12-22T12:02:06Z
