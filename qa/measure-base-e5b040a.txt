@@ -1,0 +1,11 @@
+plain         q=י"א            count=  108658 count_ms=     0.0 search100_cat_ms=     2.3 search100_rel_ms=     2.3
+single-alt    q=י"א            count=  217747 count_ms=     0.0 search100_cat_ms=     2.3 search100_rel_ms=     2.4
+multi-alt     q=י"א            count=  108658 count_ms=     0.0 search100_cat_ms=     2.5 search100_rel_ms=     2.4
+phrase-only   q=אחד עשר        count=    4258 count_ms=     0.0 search100_cat_ms=     4.7 search100_rel_ms=     4.8
+plain2        q=שנת י"א        count=      73 count_ms=     0.0 search100_cat_ms=     5.8 search100_rel_ms=     5.6
+multi-alt2    q=שנת י"א        count=      73 count_ms=     0.0 search100_cat_ms=     5.4 search100_rel_ms=     5.7
+phrase-only2  q=שנת אחד עשר    count=       5 count_ms=     0.0 search100_cat_ms=     1.6 search100_rel_ms=     1.5
+plain3        q=אמר ר"ע        count=    1128 count_ms=     0.0 search100_cat_ms=     5.9 search100_rel_ms=     5.4
+single-alt3   q=אמר ר"ע        count=    1163 count_ms=     0.0 search100_cat_ms=     6.5 search100_rel_ms=     6.0
+multi-alt3    q=אמר ר"ע        count=    1128 count_ms=     0.0 search100_cat_ms=     6.2 search100_rel_ms=     6.0
+phrase-only3  q=אמר רבי עקיבא  count=    1179 count_ms=     0.0 search100_cat_ms=     6.7 search100_rel_ms=     5.3
