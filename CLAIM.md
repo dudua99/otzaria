@@ -10,3 +10,4 @@ done so far:
 - merged lib 221e46ed2 read: isForMainFrame true/false/null; 204 cancel suppressed per NavigationId; CDP cancel path marks too -> no app change needed. Residual: document request with Sec-Fetch-Dest=document but no unique NavigationStarting match -> isForMainFrame=true, 204 not marked -> onReceivedError (rare)
 running: flutter test -j 1 test/plugins on branch then base (/tmp/w/plug.sh)
 next: counts, fail-on-dev of new tests, analyze/format/ui_lint, merge-tree, prbody
+2026-12-22T08:13:17Z done: prbody/6965k-fix dc9d947af (branch fix/plugin-blocked-website-6965k @ 6e5055671)
