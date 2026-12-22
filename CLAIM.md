@@ -11,3 +11,4 @@ heartbeat: 2026-12-22T16:38:46Z
 done so far: pushed ce3d2aed8 to fix/close-disabled-plugin-tabs-7883 (CombinedTab panes closed via ClosePane, tests: dev 10/3fail, branch 13/0). analyze/format/ui_lint clean.
 running: related suite (test/tools + importers of open_tool_tab/main_window_screen + test/tabs/bloc) flutter test -j 1, branch then base
 next: write prbody/7883z-qa
+heartbeat: 2026-12-22T16:48:27Z suite branch running (+1509 at 9min)
