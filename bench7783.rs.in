@@ -1,0 +1,117 @@
+//! 7783b: speed of the app's first-screen engine call (stream with counts, limit 100, chunk 50)
+//! per search kind. Same file for 7.0.1 and 7.6.2 (XA = trailing args added in 7.6).
+use search_engine::api::search_engine::{ResultsOrder, SearchEngine, SearchScope};
+use std::collections::HashMap;
+use std::time::Instant;
+
+fn opts(q: &str, names: &[&str]) -> HashMap<String, HashMap<String, bool>> {
+    let mut m = HashMap::new();
+    if names.is_empty() { return m; }
+    for (i, w) in q.split_whitespace().enumerate() {
+        let mut o = HashMap::new();
+        for n in names { o.insert(n.to_string(), true); }
+        m.insert(format!("{w}_{i}"), o);
+    }
+    m
+}
+
+#[derive(Clone)]
+enum Kind { Exact, Adv { dist: u32, names: Vec<&'static str>, alts: bool }, Fuzzy(u8) }
+
+fn run(e: &SearchEngine, q: &str, k: &Kind, facets: &[String]) -> (f64, f64, f64, u32, usize) {
+    let t = Instant::now();
+    let mut first = -1.0; let mut first_chunk = -1.0; let mut total = 0u32; let mut n = 0usize;
+    let mut cb = |u: search_engine::api::search_engine::SearchStreamUpdate| {
+        let ms = t.elapsed().as_secs_f64() * 1000.0;
+        if let Some(c) = u.total_count { total = c; first = ms; }
+        if !u.results.is_empty() && first_chunk < 0.0 { first_chunk = ms; }
+        n += u.results.len();
+        true
+    };
+    let order = ResultsOrder::Generation;
+    match k {
+        Kind::Exact => e.search_exact_stream_with_counts_cb(q.into(), facets.to_vec(), 100, 0, order, false, false, 50, None, None, &mut cb XA).unwrap(),
+        Kind::Fuzzy(d) => e.search_fuzzy_stream_with_counts_cb(q.into(), facets.to_vec(), 100, 0, *d, order, false, false, 50, None, None, &mut cb XA).unwrap(),
+        Kind::Adv { dist, names, alts } => {
+            let mut alt = HashMap::new();
+            if *alts { alt.insert(0u32, vec!["אומר".to_string(), "דיבר".to_string()]); }
+            e.search_advanced_stream_with_counts_cb(q.into(), String::new(), facets.to_vec(), 100, 0, *dist, *dist,
+                HashMap::new(), HashMap::new(), alt, HashMap::new(), opts(q, names), HashMap::new(), order, false, false,
+                SearchScope::WordDistance, SearchScope::WordDistance, 50, None, None, None, None, None, &mut cb XA).unwrap()
+        }
+    }
+    let done = t.elapsed().as_secs_f64() * 1000.0;
+    (first, first_chunk, done, total, n)
+}
+
+fn hl(e: &SearchEngine, q: &str, k: &Kind, facets: &[String]) -> (f64, usize, f64) {
+    let t = Instant::now();
+    let pat = match k {
+        Kind::Exact => return (0.0, 0, 0.0),
+        Kind::Fuzzy(d) => e.generate_index_fuzzy_highlight_pattern(q.into(), *d, None XB).unwrap(),
+        Kind::Adv { dist, names, alts } => {
+            let mut alt = HashMap::new();
+            if *alts { alt.insert(0u32, vec!["אומר".to_string(), "דיבר".to_string()]); }
+            e.generate_index_highlight_pattern(q.into(), *dist, HashMap::new(), alt, opts(q, names), None, None XB).unwrap()
+        }
+    };
+    let gen_ms = t.elapsed().as_secs_f64() * 1000.0;
+    let Some(pat) = pat else { return (gen_ms, 0, 0.0) };
+    let size = pat.combined_pattern.len() + pat.word_patterns.iter().map(|w| w.len()).sum::<usize>();
+    // match the pattern over 100 result lines, as rendering a page of rows would
+    let mut texts = vec![];
+    let order = ResultsOrder::Generation;
+    let mut cb = |u: search_engine::api::search_engine::SearchStreamUpdate| { for r in u.results { texts.push(r.text); } true };
+    e.search_exact_stream_with_counts_cb(q.split_whitespace().next().unwrap().into(), facets.to_vec(), 100, 0, order, false, false, 50, None, None, &mut cb XA).unwrap();
+    let t2 = Instant::now();
+    let mut m = 0;
+    if let Some(matcher) = &pat.matcher {
+        for tx in &texts { m += matcher.find_matches(tx.clone(), pat.word_boundary_eligible.clone()).len(); }
+    }
+    let _ = m;
+    (gen_ms, size, t2.elapsed().as_secs_f64() * 1000.0)
+}
+
+fn main() {
+    let index = std::env::args().nth(1).expect("index dir");
+    let reps: usize = std::env::args().nth(2).map(|s| s.parse().unwrap()).unwrap_or(5);
+    let only: Option<String> = std::env::args().nth(3);
+    let facets = vec!["/".to_string()];
+    let queries = ["אמר", "ירושלים", "אמר רבי", "קל וחומר", "משה רבנו עליו השלום"];
+    let kinds: Vec<(&str, Kind)> = vec![
+        ("exact", Kind::Exact),
+        ("adv-plain", Kind::Adv { dist: 0, names: vec![], alts: false }),
+        ("adv-dist3", Kind::Adv { dist: 3, names: vec![], alts: false }),
+        ("adv-prefix", Kind::Adv { dist: 0, names: vec!["קידומות"], alts: false }),
+        ("adv-suffix", Kind::Adv { dist: 0, names: vec!["סיומות"], alts: false }),
+        ("adv-gram-pre+suf", Kind::Adv { dist: 0, names: vec!["קידומות דקדוקיות", "סיומות דקדוקיות"], alts: false }),
+        ("adv-full-spelling", Kind::Adv { dist: 0, names: vec!["כתיב מלא/חסר"], alts: false }),
+        ("adv-part-of-word", Kind::Adv { dist: 0, names: vec!["חלק ממילה"], alts: false }),
+        ("adv-typo", Kind::Adv { dist: 0, names: vec!["שגיאות כתיב"], alts: false }),
+        ("adv-alternatives", Kind::Adv { dist: 0, names: vec![], alts: true }),
+        ("fuzzy1", Kind::Fuzzy(1)),
+        ("fuzzy2", Kind::Fuzzy(2)),
+    ];
+    // per rep: a fresh engine, one unrelated warm-up search, then every (kind, query) once:
+    // a NEW query on an open engine (no page-cache hit), as when the user types searches one after another.
+    let mut all: std::collections::BTreeMap<(usize, usize), Vec<(f64, f64, f64, u32, usize)>> = Default::default();
+    for rep in 0..reps {
+        let e = SearchEngine::new(&index);
+        let w = run(&e, "שלום", &Kind::Exact, &facets);
+        println!("WARMUP rep={rep} first_call_ms={:.1}", w.2);
+        for (ki, (kn, k)) in kinds.iter().enumerate() {
+            if let Some(o) = &only { if !kn.contains(o.as_str()) { continue; } }
+            for (qi, q) in queries.iter().enumerate() {
+                let a = run(&e, q, k, &facets);
+                if std::env::var("HL").is_ok() { let h = hl(&e, q, k, &facets); println!("HL rep={rep} kind={kn} q={q} gen_ms={:.1} pattern_bytes={} match100_ms={:.2}", h.0, h.1, h.2); }
+                println!("RAW rep={rep} kind={kn} q={q} counts_ms={:.1} first_chunk_ms={:.1} done_ms={:.1} total={} n={}", a.0, a.1, a.2, a.3, a.4);
+                all.entry((ki, qi)).or_default().push(a);
+            }
+        }
+    }
+    let med = |mut v: Vec<f64>| { v.sort_by(|a, b| a.partial_cmp(b).unwrap()); v[v.len() / 2] };
+    for ((ki, qi), v) in all {
+        println!("MED kind={} q={} counts_ms={:.1} first_chunk_ms={:.1} done_ms={:.1} total={} n={}", kinds[ki].0, queries[qi],
+            med(v.iter().map(|x| x.0).collect()), med(v.iter().map(|x| x.1).collect()), med(v.iter().map(|x| x.2).collect()), v[0].3, v[0].4);
+    }
+}

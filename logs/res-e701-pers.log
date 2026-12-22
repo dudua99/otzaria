@@ -1,0 +1,410 @@
+WARMUP rep=0 first_call_ms=48.5
+RAW rep=0 kind=exact q=אמר counts_ms=61.8 first_chunk_ms=65.9 done_ms=68.7 total=1018971 n=100
+RAW rep=0 kind=exact q=ירושלים counts_ms=24.7 first_chunk_ms=28.7 done_ms=32.1 total=38822 n=100
+RAW rep=0 kind=exact q=אמר רבי counts_ms=102.8 first_chunk_ms=105.9 done_ms=108.7 total=125080 n=100
+RAW rep=0 kind=exact q=קל וחומר counts_ms=430.4 first_chunk_ms=432.8 done_ms=435.0 total=11845 n=100
+RAW rep=0 kind=exact q=משה רבנו עליו השלום counts_ms=89.7 first_chunk_ms=94.9 done_ms=99.1 total=431 n=100
+RAW rep=0 kind=adv-plain q=אמר counts_ms=59.0 first_chunk_ms=62.5 done_ms=66.0 total=1018971 n=100
+RAW rep=0 kind=adv-plain q=ירושלים counts_ms=23.4 first_chunk_ms=26.2 done_ms=28.5 total=38822 n=100
+RAW rep=0 kind=adv-plain q=אמר רבי counts_ms=99.8 first_chunk_ms=103.2 done_ms=105.1 total=125080 n=100
+RAW rep=0 kind=adv-plain q=קל וחומר counts_ms=49.4 first_chunk_ms=52.9 done_ms=56.0 total=11845 n=100
+RAW rep=0 kind=adv-plain q=משה רבנו עליו השלום counts_ms=88.0 first_chunk_ms=94.8 done_ms=99.7 total=431 n=100
+RAW rep=0 kind=adv-dist3 q=אמר counts_ms=0.6 first_chunk_ms=4.3 done_ms=7.5 total=1018971 n=100
+RAW rep=0 kind=adv-dist3 q=ירושלים counts_ms=0.3 first_chunk_ms=3.0 done_ms=5.4 total=38822 n=100
+RAW rep=0 kind=adv-dist3 q=אמר רבי counts_ms=182.9 first_chunk_ms=185.8 done_ms=187.6 total=138173 n=100
+RAW rep=0 kind=adv-dist3 q=קל וחומר counts_ms=72.5 first_chunk_ms=74.7 done_ms=76.9 total=11884 n=100
+RAW rep=0 kind=adv-dist3 q=משה רבנו עליו השלום counts_ms=166.0 first_chunk_ms=171.6 done_ms=175.6 total=433 n=100
+RAW rep=0 kind=adv-prefix q=אמר counts_ms=124.0 first_chunk_ms=131.6 done_ms=133.5 total=1911857 n=100
+RAW rep=0 kind=adv-prefix q=ירושלים counts_ms=55.5 first_chunk_ms=59.0 done_ms=61.7 total=63004 n=100
+RAW rep=0 kind=adv-prefix q=אמר רבי counts_ms=451.0 first_chunk_ms=536.4 done_ms=538.2 total=146416 n=100
+[2026-12-22T12:19:28Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-prefix q=קל וחומר counts_ms=388.5 first_chunk_ms=518.9 done_ms=521.2 total=16765 n=100
+RAW rep=0 kind=adv-prefix q=משה רבנו עליו השלום counts_ms=530.5 first_chunk_ms=656.2 done_ms=659.8 total=543 n=100
+RAW rep=0 kind=adv-suffix q=אמר counts_ms=78.5 first_chunk_ms=84.2 done_ms=87.0 total=1475095 n=100
+RAW rep=0 kind=adv-suffix q=ירושלים counts_ms=23.2 first_chunk_ms=26.1 done_ms=28.3 total=39134 n=100
+RAW rep=0 kind=adv-suffix q=אמר רבי counts_ms=222.2 first_chunk_ms=231.4 done_ms=233.2 total=130149 n=100
+[2026-12-22T12:19:29Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-suffix q=קל וחומר counts_ms=59.8 first_chunk_ms=70.3 done_ms=72.5 total=11867 n=100
+[2026-12-22T12:19:29Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-suffix q=משה רבנו עליו השלום counts_ms=93.8 first_chunk_ms=106.0 done_ms=109.9 total=431 n=100
+RAW rep=0 kind=adv-gram-pre+suf q=אמר counts_ms=104.4 first_chunk_ms=110.8 done_ms=113.2 total=1877033 n=100
+RAW rep=0 kind=adv-gram-pre+suf q=ירושלים counts_ms=31.9 first_chunk_ms=35.1 done_ms=37.5 total=63003 n=100
+RAW rep=0 kind=adv-gram-pre+suf q=אמר רבי counts_ms=422.8 first_chunk_ms=451.8 done_ms=453.7 total=146554 n=100
+RAW rep=0 kind=adv-gram-pre+suf q=קל וחומר counts_ms=58.3 first_chunk_ms=64.1 done_ms=66.6 total=11845 n=100
+RAW rep=0 kind=adv-gram-pre+suf q=משה רבנו עליו השלום counts_ms=129.3 first_chunk_ms=155.6 done_ms=159.6 total=543 n=100
+RAW rep=0 kind=adv-full-spelling q=אמר counts_ms=68.0 first_chunk_ms=71.7 done_ms=75.2 total=1249311 n=100
+RAW rep=0 kind=adv-full-spelling q=ירושלים counts_ms=24.5 first_chunk_ms=26.7 done_ms=28.3 total=46039 n=100
+RAW rep=0 kind=adv-full-spelling q=אמר רבי counts_ms=124.1 first_chunk_ms=128.4 done_ms=130.1 total=125751 n=100
+RAW rep=0 kind=adv-full-spelling q=קל וחומר counts_ms=49.9 first_chunk_ms=54.6 done_ms=57.0 total=12891 n=100
+RAW rep=0 kind=adv-full-spelling q=משה רבנו עליו השלום counts_ms=100.7 first_chunk_ms=111.4 done_ms=114.1 total=2028 n=100
+RAW rep=0 kind=adv-part-of-word q=אמר counts_ms=154.1 first_chunk_ms=172.1 done_ms=174.0 total=2439604 n=100
+RAW rep=0 kind=adv-part-of-word q=ירושלים counts_ms=33.9 first_chunk_ms=39.3 done_ms=42.3 total=63097 n=100
+[2026-12-22T12:19:32Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+[2026-12-22T12:19:32Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-part-of-word q=אמר רבי counts_ms=999.4 first_chunk_ms=1102.1 done_ms=1104.8 total=160122 n=100
+[2026-12-22T12:19:32Z INFO  search_engine::api::search_engine] phrase expansions exceed the exact RegexPhraseQuery ceiling (8192) in at least one segment; serving the term-list degrade path
+[2026-12-22T12:19:32Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+[2026-12-22T12:19:32Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-part-of-word q=קל וחומר counts_ms=236.2 first_chunk_ms=310.4 done_ms=314.0 total=16795 n=100
+[2026-12-22T12:19:32Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-part-of-word q=משה רבנו עליו השלום counts_ms=331.1 first_chunk_ms=411.7 done_ms=416.1 total=543 n=100
+RAW rep=0 kind=adv-typo q=אמר counts_ms=66.2 first_chunk_ms=71.2 done_ms=80.5 total=1022360 n=100
+RAW rep=0 kind=adv-typo q=ירושלים counts_ms=35.3 first_chunk_ms=38.2 done_ms=39.7 total=67911 n=100
+RAW rep=0 kind=adv-typo q=אמר רבי counts_ms=109.3 first_chunk_ms=116.1 done_ms=118.0 total=125086 n=100
+RAW rep=0 kind=adv-typo q=קל וחומר counts_ms=72.6 first_chunk_ms=85.9 done_ms=89.1 total=13044 n=100
+RAW rep=0 kind=adv-typo q=משה רבנו עליו השלום counts_ms=162.7 first_chunk_ms=193.4 done_ms=196.4 total=2030 n=100
+RAW rep=0 kind=adv-alternatives q=אמר counts_ms=68.4 first_chunk_ms=71.9 done_ms=75.0 total=1255314 n=100
+RAW rep=0 kind=adv-alternatives q=ירושלים counts_ms=42.9 first_chunk_ms=45.2 done_ms=46.5 total=412080 n=100
+RAW rep=0 kind=adv-alternatives q=אמר רבי counts_ms=122.9 first_chunk_ms=128.1 done_ms=130.6 total=125791 n=100
+RAW rep=0 kind=adv-alternatives q=קל וחומר counts_ms=56.6 first_chunk_ms=61.7 done_ms=64.2 total=11846 n=100
+RAW rep=0 kind=adv-alternatives q=משה רבנו עליו השלום counts_ms=90.2 first_chunk_ms=97.8 done_ms=102.6 total=431 n=100
+RAW rep=0 kind=fuzzy1 q=אמר counts_ms=141.2 first_chunk_ms=151.0 done_ms=152.9 total=2778101 n=100
+RAW rep=0 kind=fuzzy1 q=ירושלים counts_ms=28.9 first_chunk_ms=36.3 done_ms=37.7 total=67911 n=100
+RAW rep=0 kind=fuzzy1 q=אמר רבי counts_ms=116.0 first_chunk_ms=144.8 done_ms=150.1 total=1232427 n=100
+RAW rep=0 kind=fuzzy1 q=קל וחומר counts_ms=58.2 first_chunk_ms=77.2 done_ms=79.5 total=194915 n=100
+RAW rep=0 kind=fuzzy1 q=משה רבנו עליו השלום counts_ms=48.3 first_chunk_ms=84.5 done_ms=89.5 total=15233 n=100
+RAW rep=0 kind=fuzzy2 q=אמר counts_ms=330.7 first_chunk_ms=342.7 done_ms=344.3 total=6738544 n=100
+RAW rep=0 kind=fuzzy2 q=ירושלים counts_ms=47.3 first_chunk_ms=86.1 done_ms=87.8 total=193812 n=100
+RAW rep=0 kind=fuzzy2 q=אמר רבי counts_ms=416.9 first_chunk_ms=428.2 done_ms=432.1 total=5669468 n=100
+RAW rep=0 kind=fuzzy2 q=קל וחומר counts_ms=301.9 first_chunk_ms=319.6 done_ms=321.9 total=1866774 n=100
+RAW rep=0 kind=fuzzy2 q=משה רבנו עליו השלום counts_ms=356.6 first_chunk_ms=377.3 done_ms=380.3 total=1414262 n=100
+WARMUP rep=1 first_call_ms=49.4
+RAW rep=1 kind=exact q=אמר counts_ms=70.3 first_chunk_ms=74.0 done_ms=77.0 total=1018971 n=100
+RAW rep=1 kind=exact q=ירושלים counts_ms=25.5 first_chunk_ms=29.5 done_ms=32.2 total=38822 n=100
+RAW rep=1 kind=exact q=אמר רבי counts_ms=101.2 first_chunk_ms=108.0 done_ms=112.7 total=125080 n=100
+RAW rep=1 kind=exact q=קל וחומר counts_ms=53.4 first_chunk_ms=55.5 done_ms=57.9 total=11845 n=100
+RAW rep=1 kind=exact q=משה רבנו עליו השלום counts_ms=89.1 first_chunk_ms=94.1 done_ms=98.4 total=431 n=100
+RAW rep=1 kind=adv-plain q=אמר counts_ms=61.9 first_chunk_ms=67.7 done_ms=70.7 total=1018971 n=100
+RAW rep=1 kind=adv-plain q=ירושלים counts_ms=24.5 first_chunk_ms=27.4 done_ms=30.2 total=38822 n=100
+RAW rep=1 kind=adv-plain q=אמר רבי counts_ms=110.1 first_chunk_ms=113.9 done_ms=115.6 total=125080 n=100
+RAW rep=1 kind=adv-plain q=קל וחומר counts_ms=45.2 first_chunk_ms=50.1 done_ms=52.5 total=11845 n=100
+RAW rep=1 kind=adv-plain q=משה רבנו עליו השלום counts_ms=86.0 first_chunk_ms=93.0 done_ms=97.3 total=431 n=100
+RAW rep=1 kind=adv-dist3 q=אמר counts_ms=0.6 first_chunk_ms=4.3 done_ms=7.1 total=1018971 n=100
+RAW rep=1 kind=adv-dist3 q=ירושלים counts_ms=0.3 first_chunk_ms=3.3 done_ms=5.8 total=38822 n=100
+RAW rep=1 kind=adv-dist3 q=אמר רבי counts_ms=203.3 first_chunk_ms=206.3 done_ms=208.2 total=138173 n=100
+RAW rep=1 kind=adv-dist3 q=קל וחומר counts_ms=73.2 first_chunk_ms=75.7 done_ms=78.3 total=11884 n=100
+RAW rep=1 kind=adv-dist3 q=משה רבנו עליו השלום counts_ms=176.1 first_chunk_ms=181.8 done_ms=186.0 total=433 n=100
+RAW rep=1 kind=adv-prefix q=אמר counts_ms=134.6 first_chunk_ms=141.6 done_ms=143.6 total=1911857 n=100
+RAW rep=1 kind=adv-prefix q=ירושלים counts_ms=60.2 first_chunk_ms=63.6 done_ms=66.1 total=63004 n=100
+RAW rep=1 kind=adv-prefix q=אמר רבי counts_ms=461.3 first_chunk_ms=563.3 done_ms=567.2 total=146416 n=100
+[2026-12-22T12:19:38Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=1 kind=adv-prefix q=קל וחומר counts_ms=393.0 first_chunk_ms=533.6 done_ms=536.2 total=16765 n=100
+RAW rep=1 kind=adv-prefix q=משה רבנו עליו השלום counts_ms=535.7 first_chunk_ms=671.5 done_ms=675.4 total=543 n=100
+RAW rep=1 kind=adv-suffix q=אמר counts_ms=79.8 first_chunk_ms=91.4 done_ms=94.1 total=1475095 n=100
+RAW rep=1 kind=adv-suffix q=ירושלים counts_ms=24.8 first_chunk_ms=30.7 done_ms=35.2 total=39134 n=100
+RAW rep=1 kind=adv-suffix q=אמר רבי counts_ms=224.7 first_chunk_ms=234.2 done_ms=235.9 total=130149 n=100
+[2026-12-22T12:19:39Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=1 kind=adv-suffix q=קל וחומר counts_ms=56.0 first_chunk_ms=67.0 done_ms=69.4 total=11867 n=100
+[2026-12-22T12:19:39Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=1 kind=adv-suffix q=משה רבנו עליו השלום counts_ms=88.4 first_chunk_ms=100.6 done_ms=104.6 total=431 n=100
+RAW rep=1 kind=adv-gram-pre+suf q=אמר counts_ms=98.0 first_chunk_ms=105.5 done_ms=108.0 total=1877033 n=100
+RAW rep=1 kind=adv-gram-pre+suf q=ירושלים counts_ms=28.1 first_chunk_ms=31.3 done_ms=33.8 total=63003 n=100
+RAW rep=1 kind=adv-gram-pre+suf q=אמר רבי counts_ms=411.7 first_chunk_ms=436.4 done_ms=438.4 total=146554 n=100
+RAW rep=1 kind=adv-gram-pre+suf q=קל וחומר counts_ms=55.9 first_chunk_ms=61.6 done_ms=64.1 total=11845 n=100
+RAW rep=1 kind=adv-gram-pre+suf q=משה רבנו עליו השלום counts_ms=124.8 first_chunk_ms=151.0 done_ms=154.8 total=543 n=100
+RAW rep=1 kind=adv-full-spelling q=אמר counts_ms=73.6 first_chunk_ms=77.4 done_ms=80.5 total=1249311 n=100
+RAW rep=1 kind=adv-full-spelling q=ירושלים counts_ms=26.1 first_chunk_ms=28.3 done_ms=29.6 total=46039 n=100
+RAW rep=1 kind=adv-full-spelling q=אמר רבי counts_ms=121.0 first_chunk_ms=125.0 done_ms=126.9 total=125751 n=100
+RAW rep=1 kind=adv-full-spelling q=קל וחומר counts_ms=53.0 first_chunk_ms=57.6 done_ms=60.2 total=12891 n=100
+RAW rep=1 kind=adv-full-spelling q=משה רבנו עליו השלום counts_ms=97.8 first_chunk_ms=112.0 done_ms=114.4 total=2028 n=100
+RAW rep=1 kind=adv-part-of-word q=אמר counts_ms=155.0 first_chunk_ms=173.3 done_ms=175.4 total=2439604 n=100
+RAW rep=1 kind=adv-part-of-word q=ירושלים counts_ms=37.8 first_chunk_ms=41.2 done_ms=43.7 total=63097 n=100
+[2026-12-22T12:19:42Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+[2026-12-22T12:19:42Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=1 kind=adv-part-of-word q=אמר רבי counts_ms=977.3 first_chunk_ms=1082.1 done_ms=1084.6 total=160122 n=100
+[2026-12-22T12:19:42Z INFO  search_engine::api::search_engine] phrase expansions exceed the exact RegexPhraseQuery ceiling (8192) in at least one segment; serving the term-list degrade path
+[2026-12-22T12:19:42Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+[2026-12-22T12:19:42Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=1 kind=adv-part-of-word q=קל וחומר counts_ms=254.3 first_chunk_ms=319.6 done_ms=325.1 total=16795 n=100
+[2026-12-22T12:19:43Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=1 kind=adv-part-of-word q=משה רבנו עליו השלום counts_ms=321.3 first_chunk_ms=404.5 done_ms=408.6 total=543 n=100
+RAW rep=1 kind=adv-typo q=אמר counts_ms=66.5 first_chunk_ms=70.3 done_ms=73.8 total=1022360 n=100
+RAW rep=1 kind=adv-typo q=ירושלים counts_ms=31.1 first_chunk_ms=33.8 done_ms=35.2 total=67911 n=100
+RAW rep=1 kind=adv-typo q=אמר רבי counts_ms=100.0 first_chunk_ms=108.3 done_ms=110.6 total=125086 n=100
+RAW rep=1 kind=adv-typo q=קל וחומר counts_ms=73.5 first_chunk_ms=84.5 done_ms=87.5 total=13044 n=100
+RAW rep=1 kind=adv-typo q=משה רבנו עליו השלום counts_ms=157.4 first_chunk_ms=185.2 done_ms=192.3 total=2030 n=100
+RAW rep=1 kind=adv-alternatives q=אמר counts_ms=75.7 first_chunk_ms=83.0 done_ms=86.0 total=1255314 n=100
+RAW rep=1 kind=adv-alternatives q=ירושלים counts_ms=41.8 first_chunk_ms=43.9 done_ms=45.3 total=412080 n=100
+RAW rep=1 kind=adv-alternatives q=אמר רבי counts_ms=118.9 first_chunk_ms=122.9 done_ms=124.8 total=125791 n=100
+RAW rep=1 kind=adv-alternatives q=קל וחומר counts_ms=49.3 first_chunk_ms=54.7 done_ms=57.3 total=11846 n=100
+RAW rep=1 kind=adv-alternatives q=משה רבנו עליו השלום counts_ms=83.7 first_chunk_ms=96.6 done_ms=100.7 total=431 n=100
+RAW rep=1 kind=fuzzy1 q=אמר counts_ms=138.7 first_chunk_ms=151.1 done_ms=153.5 total=2778101 n=100
+RAW rep=1 kind=fuzzy1 q=ירושלים counts_ms=29.7 first_chunk_ms=37.0 done_ms=38.6 total=67911 n=100
+RAW rep=1 kind=fuzzy1 q=אמר רבי counts_ms=112.8 first_chunk_ms=130.7 done_ms=132.8 total=1232427 n=100
+RAW rep=1 kind=fuzzy1 q=קל וחומר counts_ms=64.0 first_chunk_ms=78.9 done_ms=81.4 total=194915 n=100
+RAW rep=1 kind=fuzzy1 q=משה רבנו עליו השלום counts_ms=41.8 first_chunk_ms=80.3 done_ms=83.0 total=15233 n=100
+RAW rep=1 kind=fuzzy2 q=אמר counts_ms=315.3 first_chunk_ms=326.9 done_ms=328.6 total=6738544 n=100
+RAW rep=1 kind=fuzzy2 q=ירושלים counts_ms=54.0 first_chunk_ms=90.4 done_ms=91.8 total=193812 n=100
+RAW rep=1 kind=fuzzy2 q=אמר רבי counts_ms=421.0 first_chunk_ms=432.8 done_ms=434.7 total=5669468 n=100
+RAW rep=1 kind=fuzzy2 q=קל וחומר counts_ms=305.4 first_chunk_ms=324.6 done_ms=327.0 total=1866774 n=100
+RAW rep=1 kind=fuzzy2 q=משה רבנו עליו השלום counts_ms=355.1 first_chunk_ms=375.5 done_ms=378.5 total=1414262 n=100
+WARMUP rep=2 first_call_ms=46.6
+RAW rep=2 kind=exact q=אמר counts_ms=61.4 first_chunk_ms=70.2 done_ms=76.2 total=1018971 n=100
+RAW rep=2 kind=exact q=ירושלים counts_ms=22.9 first_chunk_ms=25.9 done_ms=28.3 total=38822 n=100
+RAW rep=2 kind=exact q=אמר רבי counts_ms=106.7 first_chunk_ms=108.9 done_ms=110.7 total=125080 n=100
+RAW rep=2 kind=exact q=קל וחומר counts_ms=45.9 first_chunk_ms=48.0 done_ms=50.3 total=11845 n=100
+RAW rep=2 kind=exact q=משה רבנו עליו השלום counts_ms=86.2 first_chunk_ms=91.2 done_ms=95.4 total=431 n=100
+RAW rep=2 kind=adv-plain q=אמר counts_ms=62.3 first_chunk_ms=65.8 done_ms=68.6 total=1018971 n=100
+RAW rep=2 kind=adv-plain q=ירושלים counts_ms=22.2 first_chunk_ms=27.9 done_ms=30.2 total=38822 n=100
+RAW rep=2 kind=adv-plain q=אמר רבי counts_ms=100.8 first_chunk_ms=104.7 done_ms=106.6 total=125080 n=100
+RAW rep=2 kind=adv-plain q=קל וחומר counts_ms=55.4 first_chunk_ms=58.7 done_ms=61.2 total=11845 n=100
+RAW rep=2 kind=adv-plain q=משה רבנו עליו השלום counts_ms=87.3 first_chunk_ms=94.1 done_ms=98.3 total=431 n=100
+RAW rep=2 kind=adv-dist3 q=אמר counts_ms=0.5 first_chunk_ms=3.8 done_ms=6.5 total=1018971 n=100
+RAW rep=2 kind=adv-dist3 q=ירושלים counts_ms=0.3 first_chunk_ms=3.2 done_ms=5.5 total=38822 n=100
+RAW rep=2 kind=adv-dist3 q=אמר רבי counts_ms=208.3 first_chunk_ms=211.0 done_ms=212.9 total=138173 n=100
+RAW rep=2 kind=adv-dist3 q=קל וחומר counts_ms=78.9 first_chunk_ms=83.9 done_ms=86.2 total=11884 n=100
+RAW rep=2 kind=adv-dist3 q=משה רבנו עליו השלום counts_ms=213.9 first_chunk_ms=220.1 done_ms=224.1 total=433 n=100
+RAW rep=2 kind=adv-prefix q=אמר counts_ms=129.7 first_chunk_ms=136.6 done_ms=138.9 total=1911857 n=100
+RAW rep=2 kind=adv-prefix q=ירושלים counts_ms=58.5 first_chunk_ms=64.7 done_ms=67.6 total=63004 n=100
+RAW rep=2 kind=adv-prefix q=אמר רבי counts_ms=500.2 first_chunk_ms=594.6 done_ms=596.7 total=146416 n=100
+[2026-12-22T12:19:48Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=2 kind=adv-prefix q=קל וחומר counts_ms=423.2 first_chunk_ms=560.0 done_ms=569.1 total=16765 n=100
+RAW rep=2 kind=adv-prefix q=משה רבנו עליו השלום counts_ms=535.1 first_chunk_ms=669.7 done_ms=674.3 total=543 n=100
+RAW rep=2 kind=adv-suffix q=אמר counts_ms=79.1 first_chunk_ms=85.3 done_ms=88.2 total=1475095 n=100
+RAW rep=2 kind=adv-suffix q=ירושלים counts_ms=25.0 first_chunk_ms=28.0 done_ms=31.3 total=39134 n=100
+RAW rep=2 kind=adv-suffix q=אמר רבי counts_ms=223.6 first_chunk_ms=232.8 done_ms=234.7 total=130149 n=100
+[2026-12-22T12:19:49Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=2 kind=adv-suffix q=קל וחומר counts_ms=58.3 first_chunk_ms=70.3 done_ms=73.7 total=11867 n=100
+[2026-12-22T12:19:49Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=2 kind=adv-suffix q=משה רבנו עליו השלום counts_ms=86.5 first_chunk_ms=100.6 done_ms=105.5 total=431 n=100
+RAW rep=2 kind=adv-gram-pre+suf q=אמר counts_ms=98.9 first_chunk_ms=107.0 done_ms=113.5 total=1877033 n=100
+RAW rep=2 kind=adv-gram-pre+suf q=ירושלים counts_ms=27.6 first_chunk_ms=30.9 done_ms=33.2 total=63003 n=100
+RAW rep=2 kind=adv-gram-pre+suf q=אמר רבי counts_ms=408.4 first_chunk_ms=433.1 done_ms=435.0 total=146554 n=100
+RAW rep=2 kind=adv-gram-pre+suf q=קל וחומר counts_ms=55.2 first_chunk_ms=61.2 done_ms=64.2 total=11845 n=100
+RAW rep=2 kind=adv-gram-pre+suf q=משה רבנו עליו השלום counts_ms=122.8 first_chunk_ms=150.0 done_ms=153.8 total=543 n=100
+RAW rep=2 kind=adv-full-spelling q=אמר counts_ms=68.2 first_chunk_ms=71.7 done_ms=74.9 total=1249311 n=100
+RAW rep=2 kind=adv-full-spelling q=ירושלים counts_ms=28.1 first_chunk_ms=30.4 done_ms=32.3 total=46039 n=100
+RAW rep=2 kind=adv-full-spelling q=אמר רבי counts_ms=117.3 first_chunk_ms=122.1 done_ms=124.1 total=125751 n=100
+RAW rep=2 kind=adv-full-spelling q=קל וחומר counts_ms=49.1 first_chunk_ms=53.8 done_ms=56.2 total=12891 n=100
+RAW rep=2 kind=adv-full-spelling q=משה רבנו עליו השלום counts_ms=98.5 first_chunk_ms=109.2 done_ms=112.8 total=2028 n=100
+RAW rep=2 kind=adv-part-of-word q=אמר counts_ms=170.2 first_chunk_ms=190.3 done_ms=192.3 total=2439604 n=100
+RAW rep=2 kind=adv-part-of-word q=ירושלים counts_ms=45.0 first_chunk_ms=48.5 done_ms=50.9 total=63097 n=100
+[2026-12-22T12:19:52Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+[2026-12-22T12:19:52Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=2 kind=adv-part-of-word q=אמר רבי counts_ms=991.2 first_chunk_ms=1092.8 done_ms=1095.1 total=160122 n=100
+[2026-12-22T12:19:52Z INFO  search_engine::api::search_engine] phrase expansions exceed the exact RegexPhraseQuery ceiling (8192) in at least one segment; serving the term-list degrade path
+[2026-12-22T12:19:52Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+[2026-12-22T12:19:52Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=2 kind=adv-part-of-word q=קל וחומר counts_ms=238.5 first_chunk_ms=304.0 done_ms=307.5 total=16795 n=100
+[2026-12-22T12:19:53Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=2 kind=adv-part-of-word q=משה רבנו עליו השלום counts_ms=319.5 first_chunk_ms=399.7 done_ms=403.9 total=543 n=100
+RAW rep=2 kind=adv-typo q=אמר counts_ms=58.9 first_chunk_ms=63.2 done_ms=68.9 total=1022360 n=100
+RAW rep=2 kind=adv-typo q=ירושלים counts_ms=29.1 first_chunk_ms=31.7 done_ms=33.2 total=67911 n=100
+RAW rep=2 kind=adv-typo q=אמר רבי counts_ms=104.8 first_chunk_ms=109.8 done_ms=111.5 total=125086 n=100
+RAW rep=2 kind=adv-typo q=קל וחומר counts_ms=68.9 first_chunk_ms=79.6 done_ms=82.5 total=13044 n=100
+RAW rep=2 kind=adv-typo q=משה רבנו עליו השלום counts_ms=160.1 first_chunk_ms=185.6 done_ms=188.1 total=2030 n=100
+RAW rep=2 kind=adv-alternatives q=אמר counts_ms=71.6 first_chunk_ms=75.1 done_ms=78.0 total=1255314 n=100
+RAW rep=2 kind=adv-alternatives q=ירושלים counts_ms=41.8 first_chunk_ms=45.0 done_ms=47.1 total=412080 n=100
+RAW rep=2 kind=adv-alternatives q=אמר רבי counts_ms=119.9 first_chunk_ms=123.9 done_ms=125.8 total=125791 n=100
+RAW rep=2 kind=adv-alternatives q=קל וחומר counts_ms=55.6 first_chunk_ms=60.2 done_ms=62.9 total=11846 n=100
+RAW rep=2 kind=adv-alternatives q=משה רבנו עליו השלום counts_ms=83.7 first_chunk_ms=91.9 done_ms=100.3 total=431 n=100
+RAW rep=2 kind=fuzzy1 q=אמר counts_ms=139.6 first_chunk_ms=149.3 done_ms=151.2 total=2778101 n=100
+RAW rep=2 kind=fuzzy1 q=ירושלים counts_ms=26.7 first_chunk_ms=39.8 done_ms=41.4 total=67911 n=100
+RAW rep=2 kind=fuzzy1 q=אמר רבי counts_ms=117.4 first_chunk_ms=135.1 done_ms=137.0 total=1232427 n=100
+RAW rep=2 kind=fuzzy1 q=קל וחומר counts_ms=54.7 first_chunk_ms=68.7 done_ms=71.8 total=194915 n=100
+RAW rep=2 kind=fuzzy1 q=משה רבנו עליו השלום counts_ms=45.9 first_chunk_ms=67.5 done_ms=70.4 total=15233 n=100
+RAW rep=2 kind=fuzzy2 q=אמר counts_ms=308.4 first_chunk_ms=319.7 done_ms=321.3 total=6738544 n=100
+RAW rep=2 kind=fuzzy2 q=ירושלים counts_ms=53.1 first_chunk_ms=89.4 done_ms=91.0 total=193812 n=100
+RAW rep=2 kind=fuzzy2 q=אמר רבי counts_ms=423.0 first_chunk_ms=434.9 done_ms=436.5 total=5669468 n=100
+RAW rep=2 kind=fuzzy2 q=קל וחומר counts_ms=296.8 first_chunk_ms=313.1 done_ms=315.1 total=1866774 n=100
+RAW rep=2 kind=fuzzy2 q=משה רבנו עליו השלום counts_ms=323.8 first_chunk_ms=344.0 done_ms=346.6 total=1414262 n=100
+WARMUP rep=3 first_call_ms=47.8
+RAW rep=3 kind=exact q=אמר counts_ms=67.1 first_chunk_ms=71.0 done_ms=73.7 total=1018971 n=100
+RAW rep=3 kind=exact q=ירושלים counts_ms=24.3 first_chunk_ms=27.4 done_ms=29.8 total=38822 n=100
+RAW rep=3 kind=exact q=אמר רבי counts_ms=98.0 first_chunk_ms=100.3 done_ms=102.3 total=125080 n=100
+RAW rep=3 kind=exact q=קל וחומר counts_ms=47.6 first_chunk_ms=50.5 done_ms=53.8 total=11845 n=100
+RAW rep=3 kind=exact q=משה רבנו עליו השלום counts_ms=85.3 first_chunk_ms=90.5 done_ms=95.2 total=431 n=100
+RAW rep=3 kind=adv-plain q=אמר counts_ms=59.7 first_chunk_ms=63.5 done_ms=66.5 total=1018971 n=100
+RAW rep=3 kind=adv-plain q=ירושלים counts_ms=24.9 first_chunk_ms=27.8 done_ms=32.4 total=38822 n=100
+RAW rep=3 kind=adv-plain q=אמר רבי counts_ms=107.5 first_chunk_ms=110.9 done_ms=112.6 total=125080 n=100
+RAW rep=3 kind=adv-plain q=קל וחומר counts_ms=47.6 first_chunk_ms=50.8 done_ms=53.2 total=11845 n=100
+RAW rep=3 kind=adv-plain q=משה רבנו עליו השלום counts_ms=88.0 first_chunk_ms=95.0 done_ms=98.9 total=431 n=100
+RAW rep=3 kind=adv-dist3 q=אמר counts_ms=0.5 first_chunk_ms=3.9 done_ms=7.6 total=1018971 n=100
+RAW rep=3 kind=adv-dist3 q=ירושלים counts_ms=0.6 first_chunk_ms=3.5 done_ms=5.8 total=38822 n=100
+RAW rep=3 kind=adv-dist3 q=אמר רבי counts_ms=219.8 first_chunk_ms=222.8 done_ms=224.6 total=138173 n=100
+RAW rep=3 kind=adv-dist3 q=קל וחומר counts_ms=83.1 first_chunk_ms=86.0 done_ms=88.9 total=11884 n=100
+RAW rep=3 kind=adv-dist3 q=משה רבנו עליו השלום counts_ms=172.1 first_chunk_ms=178.0 done_ms=181.7 total=433 n=100
+RAW rep=3 kind=adv-prefix q=אמר counts_ms=130.7 first_chunk_ms=137.5 done_ms=139.3 total=1911857 n=100
+RAW rep=3 kind=adv-prefix q=ירושלים counts_ms=58.4 first_chunk_ms=64.1 done_ms=66.9 total=63004 n=100
+RAW rep=3 kind=adv-prefix q=אמר רבי counts_ms=477.8 first_chunk_ms=570.4 done_ms=572.5 total=146416 n=100
+[2026-12-22T12:19:58Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=3 kind=adv-prefix q=קל וחומר counts_ms=421.8 first_chunk_ms=558.5 done_ms=560.9 total=16765 n=100
+RAW rep=3 kind=adv-prefix q=משה רבנו עליו השלום counts_ms=545.2 first_chunk_ms=682.6 done_ms=686.7 total=543 n=100
+RAW rep=3 kind=adv-suffix q=אמר counts_ms=78.1 first_chunk_ms=84.3 done_ms=87.2 total=1475095 n=100
+RAW rep=3 kind=adv-suffix q=ירושלים counts_ms=24.8 first_chunk_ms=28.8 done_ms=31.0 total=39134 n=100
+RAW rep=3 kind=adv-suffix q=אמר רבי counts_ms=229.8 first_chunk_ms=239.2 done_ms=241.1 total=130149 n=100
+[2026-12-22T12:19:59Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=3 kind=adv-suffix q=קל וחומר counts_ms=52.6 first_chunk_ms=63.9 done_ms=66.4 total=11867 n=100
+[2026-12-22T12:19:59Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=3 kind=adv-suffix q=משה רבנו עליו השלום counts_ms=87.3 first_chunk_ms=99.0 done_ms=103.1 total=431 n=100
+RAW rep=3 kind=adv-gram-pre+suf q=אמר counts_ms=98.4 first_chunk_ms=105.2 done_ms=107.6 total=1877033 n=100
+RAW rep=3 kind=adv-gram-pre+suf q=ירושלים counts_ms=28.4 first_chunk_ms=31.6 done_ms=33.9 total=63003 n=100
+RAW rep=3 kind=adv-gram-pre+suf q=אמר רבי counts_ms=423.3 first_chunk_ms=447.9 done_ms=450.0 total=146554 n=100
+RAW rep=3 kind=adv-gram-pre+suf q=קל וחומר counts_ms=54.6 first_chunk_ms=60.2 done_ms=62.9 total=11845 n=100
+RAW rep=3 kind=adv-gram-pre+suf q=משה רבנו עליו השלום counts_ms=128.0 first_chunk_ms=155.6 done_ms=159.8 total=543 n=100
+RAW rep=3 kind=adv-full-spelling q=אמר counts_ms=73.3 first_chunk_ms=77.5 done_ms=80.7 total=1249311 n=100
+RAW rep=3 kind=adv-full-spelling q=ירושלים counts_ms=29.0 first_chunk_ms=31.0 done_ms=32.3 total=46039 n=100
+RAW rep=3 kind=adv-full-spelling q=אמר רבי counts_ms=117.3 first_chunk_ms=121.3 done_ms=123.4 total=125751 n=100
+RAW rep=3 kind=adv-full-spelling q=קל וחומר counts_ms=49.1 first_chunk_ms=53.5 done_ms=56.2 total=12891 n=100
+RAW rep=3 kind=adv-full-spelling q=משה רבנו עליו השלום counts_ms=92.6 first_chunk_ms=102.6 done_ms=105.2 total=2028 n=100
+RAW rep=3 kind=adv-part-of-word q=אמר counts_ms=155.0 first_chunk_ms=175.1 done_ms=177.0 total=2439604 n=100
+RAW rep=3 kind=adv-part-of-word q=ירושלים counts_ms=34.3 first_chunk_ms=37.9 done_ms=40.3 total=63097 n=100
+[2026-12-22T12:20:02Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+[2026-12-22T12:20:02Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=3 kind=adv-part-of-word q=אמר רבי counts_ms=963.9 first_chunk_ms=1064.3 done_ms=1066.8 total=160122 n=100
+[2026-12-22T12:20:02Z INFO  search_engine::api::search_engine] phrase expansions exceed the exact RegexPhraseQuery ceiling (8192) in at least one segment; serving the term-list degrade path
+[2026-12-22T12:20:02Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+[2026-12-22T12:20:02Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=3 kind=adv-part-of-word q=קל וחומר counts_ms=231.8 first_chunk_ms=298.4 done_ms=301.7 total=16795 n=100
+[2026-12-22T12:20:03Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=3 kind=adv-part-of-word q=משה רבנו עליו השלום counts_ms=297.5 first_chunk_ms=375.6 done_ms=380.1 total=543 n=100
+RAW rep=3 kind=adv-typo q=אמר counts_ms=58.8 first_chunk_ms=62.7 done_ms=65.8 total=1022360 n=100
+RAW rep=3 kind=adv-typo q=ירושלים counts_ms=28.1 first_chunk_ms=30.7 done_ms=32.1 total=67911 n=100
+RAW rep=3 kind=adv-typo q=אמר רבי counts_ms=102.4 first_chunk_ms=107.1 done_ms=108.8 total=125086 n=100
+RAW rep=3 kind=adv-typo q=קל וחומר counts_ms=68.4 first_chunk_ms=80.3 done_ms=83.3 total=13044 n=100
+RAW rep=3 kind=adv-typo q=משה רבנו עליו השלום counts_ms=151.4 first_chunk_ms=177.7 done_ms=180.3 total=2030 n=100
+RAW rep=3 kind=adv-alternatives q=אמר counts_ms=71.7 first_chunk_ms=75.3 done_ms=78.4 total=1255314 n=100
+RAW rep=3 kind=adv-alternatives q=ירושלים counts_ms=41.3 first_chunk_ms=43.9 done_ms=45.3 total=412080 n=100
+RAW rep=3 kind=adv-alternatives q=אמר רבי counts_ms=117.6 first_chunk_ms=121.2 done_ms=123.0 total=125791 n=100
+RAW rep=3 kind=adv-alternatives q=קל וחומר counts_ms=49.8 first_chunk_ms=54.1 done_ms=56.7 total=11846 n=100
+RAW rep=3 kind=adv-alternatives q=משה רבנו עליו השלום counts_ms=80.4 first_chunk_ms=88.0 done_ms=91.8 total=431 n=100
+RAW rep=3 kind=fuzzy1 q=אמר counts_ms=128.5 first_chunk_ms=137.5 done_ms=139.2 total=2778101 n=100
+RAW rep=3 kind=fuzzy1 q=ירושלים counts_ms=26.1 first_chunk_ms=33.0 done_ms=34.4 total=67911 n=100
+RAW rep=3 kind=fuzzy1 q=אמר רבי counts_ms=109.4 first_chunk_ms=127.0 done_ms=128.9 total=1232427 n=100
+RAW rep=3 kind=fuzzy1 q=קל וחומר counts_ms=54.6 first_chunk_ms=69.0 done_ms=71.1 total=194915 n=100
+RAW rep=3 kind=fuzzy1 q=משה רבנו עליו השלום counts_ms=40.7 first_chunk_ms=61.2 done_ms=63.8 total=15233 n=100
+RAW rep=3 kind=fuzzy2 q=אמר counts_ms=305.9 first_chunk_ms=317.3 done_ms=319.0 total=6738544 n=100
+RAW rep=3 kind=fuzzy2 q=ירושלים counts_ms=46.1 first_chunk_ms=82.1 done_ms=83.4 total=193812 n=100
+RAW rep=3 kind=fuzzy2 q=אמר רבי counts_ms=418.2 first_chunk_ms=429.4 done_ms=431.3 total=5669468 n=100
+RAW rep=3 kind=fuzzy2 q=קל וחומר counts_ms=301.0 first_chunk_ms=317.5 done_ms=319.5 total=1866774 n=100
+RAW rep=3 kind=fuzzy2 q=משה רבנו עליו השלום counts_ms=325.2 first_chunk_ms=345.4 done_ms=348.3 total=1414262 n=100
+WARMUP rep=4 first_call_ms=46.7
+RAW rep=4 kind=exact q=אמר counts_ms=60.5 first_chunk_ms=64.5 done_ms=67.6 total=1018971 n=100
+RAW rep=4 kind=exact q=ירושלים counts_ms=24.5 first_chunk_ms=27.5 done_ms=29.9 total=38822 n=100
+RAW rep=4 kind=exact q=אמר רבי counts_ms=100.4 first_chunk_ms=102.6 done_ms=104.5 total=125080 n=100
+RAW rep=4 kind=exact q=קל וחומר counts_ms=45.9 first_chunk_ms=47.7 done_ms=49.8 total=11845 n=100
+RAW rep=4 kind=exact q=משה רבנו עליו השלום counts_ms=85.7 first_chunk_ms=90.6 done_ms=94.9 total=431 n=100
+RAW rep=4 kind=adv-plain q=אמר counts_ms=57.2 first_chunk_ms=60.6 done_ms=63.7 total=1018971 n=100
+RAW rep=4 kind=adv-plain q=ירושלים counts_ms=21.7 first_chunk_ms=24.5 done_ms=26.9 total=38822 n=100
+RAW rep=4 kind=adv-plain q=אמר רבי counts_ms=94.7 first_chunk_ms=97.7 done_ms=99.6 total=125080 n=100
+RAW rep=4 kind=adv-plain q=קל וחומר counts_ms=44.1 first_chunk_ms=46.7 done_ms=48.9 total=11845 n=100
+RAW rep=4 kind=adv-plain q=משה רבנו עליו השלום counts_ms=83.0 first_chunk_ms=89.2 done_ms=93.1 total=431 n=100
+RAW rep=4 kind=adv-dist3 q=אמר counts_ms=0.5 first_chunk_ms=3.8 done_ms=6.6 total=1018971 n=100
+RAW rep=4 kind=adv-dist3 q=ירושלים counts_ms=0.3 first_chunk_ms=3.1 done_ms=5.3 total=38822 n=100
+RAW rep=4 kind=adv-dist3 q=אמר רבי counts_ms=180.7 first_chunk_ms=183.7 done_ms=185.4 total=138173 n=100
+RAW rep=4 kind=adv-dist3 q=קל וחומר counts_ms=88.3 first_chunk_ms=90.8 done_ms=93.4 total=11884 n=100
+RAW rep=4 kind=adv-dist3 q=משה רבנו עליו השלום counts_ms=182.2 first_chunk_ms=187.8 done_ms=191.8 total=433 n=100
+RAW rep=4 kind=adv-prefix q=אמר counts_ms=124.4 first_chunk_ms=131.1 done_ms=132.9 total=1911857 n=100
+RAW rep=4 kind=adv-prefix q=ירושלים counts_ms=54.0 first_chunk_ms=58.4 done_ms=61.1 total=63004 n=100
+RAW rep=4 kind=adv-prefix q=אמר רבי counts_ms=450.8 first_chunk_ms=544.4 done_ms=546.7 total=146416 n=100
+[2026-12-22T12:20:08Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=4 kind=adv-prefix q=קל וחומר counts_ms=387.6 first_chunk_ms=522.9 done_ms=526.4 total=16765 n=100
+RAW rep=4 kind=adv-prefix q=משה רבנו עליו השלום counts_ms=528.7 first_chunk_ms=662.8 done_ms=666.8 total=543 n=100
+RAW rep=4 kind=adv-suffix q=אמר counts_ms=77.5 first_chunk_ms=83.2 done_ms=86.2 total=1475095 n=100
+RAW rep=4 kind=adv-suffix q=ירושלים counts_ms=22.5 first_chunk_ms=25.4 done_ms=27.8 total=39134 n=100
+RAW rep=4 kind=adv-suffix q=אמר רבי counts_ms=216.4 first_chunk_ms=226.0 done_ms=228.2 total=130149 n=100
+[2026-12-22T12:20:09Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=4 kind=adv-suffix q=קל וחומר counts_ms=54.9 first_chunk_ms=66.2 done_ms=68.8 total=11867 n=100
+[2026-12-22T12:20:09Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=4 kind=adv-suffix q=משה רבנו עליו השלום counts_ms=89.3 first_chunk_ms=102.1 done_ms=106.1 total=431 n=100
+RAW rep=4 kind=adv-gram-pre+suf q=אמר counts_ms=97.4 first_chunk_ms=104.0 done_ms=107.5 total=1877033 n=100
+RAW rep=4 kind=adv-gram-pre+suf q=ירושלים counts_ms=32.9 first_chunk_ms=36.4 done_ms=38.8 total=63003 n=100
+RAW rep=4 kind=adv-gram-pre+suf q=אמר רבי counts_ms=411.6 first_chunk_ms=436.8 done_ms=438.9 total=146554 n=100
+RAW rep=4 kind=adv-gram-pre+suf q=קל וחומר counts_ms=55.9 first_chunk_ms=62.0 done_ms=64.8 total=11845 n=100
+RAW rep=4 kind=adv-gram-pre+suf q=משה רבנו עליו השלום counts_ms=129.3 first_chunk_ms=155.5 done_ms=159.7 total=543 n=100
+RAW rep=4 kind=adv-full-spelling q=אמר counts_ms=71.9 first_chunk_ms=75.4 done_ms=78.6 total=1249311 n=100
+RAW rep=4 kind=adv-full-spelling q=ירושלים counts_ms=24.9 first_chunk_ms=27.0 done_ms=28.5 total=46039 n=100
+RAW rep=4 kind=adv-full-spelling q=אמר רבי counts_ms=125.5 first_chunk_ms=129.8 done_ms=131.7 total=125751 n=100
+RAW rep=4 kind=adv-full-spelling q=קל וחומר counts_ms=46.3 first_chunk_ms=50.5 done_ms=53.1 total=12891 n=100
+RAW rep=4 kind=adv-full-spelling q=משה רבנו עליו השלום counts_ms=96.8 first_chunk_ms=106.3 done_ms=109.2 total=2028 n=100
+RAW rep=4 kind=adv-part-of-word q=אמר counts_ms=150.1 first_chunk_ms=167.9 done_ms=170.0 total=2439604 n=100
+RAW rep=4 kind=adv-part-of-word q=ירושלים counts_ms=34.7 first_chunk_ms=38.5 done_ms=41.1 total=63097 n=100
+[2026-12-22T12:20:12Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+[2026-12-22T12:20:12Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=4 kind=adv-part-of-word q=אמר רבי counts_ms=962.6 first_chunk_ms=1058.4 done_ms=1060.5 total=160122 n=100
+[2026-12-22T12:20:12Z INFO  search_engine::api::search_engine] phrase expansions exceed the exact RegexPhraseQuery ceiling (8192) in at least one segment; serving the term-list degrade path
+[2026-12-22T12:20:12Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+[2026-12-22T12:20:12Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=4 kind=adv-part-of-word q=קל וחומר counts_ms=226.9 first_chunk_ms=294.0 done_ms=297.2 total=16795 n=100
+[2026-12-22T12:20:12Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=4 kind=adv-part-of-word q=משה רבנו עליו השלום counts_ms=296.3 first_chunk_ms=374.3 done_ms=378.3 total=543 n=100
+RAW rep=4 kind=adv-typo q=אמר counts_ms=58.1 first_chunk_ms=61.7 done_ms=64.7 total=1022360 n=100
+RAW rep=4 kind=adv-typo q=ירושלים counts_ms=27.5 first_chunk_ms=30.1 done_ms=31.5 total=67911 n=100
+RAW rep=4 kind=adv-typo q=אמר רבי counts_ms=96.7 first_chunk_ms=101.7 done_ms=103.5 total=125086 n=100
+RAW rep=4 kind=adv-typo q=קל וחומר counts_ms=64.5 first_chunk_ms=75.2 done_ms=77.8 total=13044 n=100
+RAW rep=4 kind=adv-typo q=משה רבנו עליו השלום counts_ms=147.8 first_chunk_ms=173.9 done_ms=176.6 total=2030 n=100
+RAW rep=4 kind=adv-alternatives q=אמר counts_ms=67.5 first_chunk_ms=71.3 done_ms=74.2 total=1255314 n=100
+RAW rep=4 kind=adv-alternatives q=ירושלים counts_ms=40.9 first_chunk_ms=42.9 done_ms=44.0 total=412080 n=100
+RAW rep=4 kind=adv-alternatives q=אמר רבי counts_ms=116.6 first_chunk_ms=120.1 done_ms=122.0 total=125791 n=100
+RAW rep=4 kind=adv-alternatives q=קל וחומר counts_ms=49.3 first_chunk_ms=53.5 done_ms=56.0 total=11846 n=100
+RAW rep=4 kind=adv-alternatives q=משה רבנו עליו השלום counts_ms=80.5 first_chunk_ms=87.5 done_ms=91.1 total=431 n=100
+RAW rep=4 kind=fuzzy1 q=אמר counts_ms=128.3 first_chunk_ms=137.5 done_ms=139.2 total=2778101 n=100
+RAW rep=4 kind=fuzzy1 q=ירושלים counts_ms=27.0 first_chunk_ms=33.9 done_ms=35.3 total=67911 n=100
+RAW rep=4 kind=fuzzy1 q=אמר רבי counts_ms=114.3 first_chunk_ms=131.4 done_ms=133.0 total=1232427 n=100
+RAW rep=4 kind=fuzzy1 q=קל וחומר counts_ms=54.6 first_chunk_ms=68.8 done_ms=70.9 total=194915 n=100
+RAW rep=4 kind=fuzzy1 q=משה רבנו עליו השלום counts_ms=40.8 first_chunk_ms=62.8 done_ms=65.7 total=15233 n=100
+RAW rep=4 kind=fuzzy2 q=אמר counts_ms=306.0 first_chunk_ms=317.7 done_ms=319.2 total=6738544 n=100
+RAW rep=4 kind=fuzzy2 q=ירושלים counts_ms=46.8 first_chunk_ms=83.9 done_ms=85.8 total=193812 n=100
+RAW rep=4 kind=fuzzy2 q=אמר רבי counts_ms=427.8 first_chunk_ms=439.1 done_ms=441.2 total=5669468 n=100
+RAW rep=4 kind=fuzzy2 q=קל וחומר counts_ms=300.7 first_chunk_ms=317.4 done_ms=319.4 total=1866774 n=100
+RAW rep=4 kind=fuzzy2 q=משה רבנו עליו השלום counts_ms=330.4 first_chunk_ms=351.1 done_ms=354.5 total=1414262 n=100
+MED kind=exact q=אמר counts_ms=61.8 first_chunk_ms=70.2 done_ms=73.7 total=1018971 n=100
+MED kind=exact q=ירושלים counts_ms=24.5 first_chunk_ms=27.5 done_ms=29.9 total=38822 n=100
+MED kind=exact q=אמר רבי counts_ms=101.2 first_chunk_ms=105.9 done_ms=108.7 total=125080 n=100
+MED kind=exact q=קל וחומר counts_ms=47.6 first_chunk_ms=50.5 done_ms=53.8 total=11845 n=100
+MED kind=exact q=משה רבנו עליו השלום counts_ms=86.2 first_chunk_ms=91.2 done_ms=95.4 total=431 n=100
+MED kind=adv-plain q=אמר counts_ms=59.7 first_chunk_ms=63.5 done_ms=66.5 total=1018971 n=100
+MED kind=adv-plain q=ירושלים counts_ms=23.4 first_chunk_ms=27.4 done_ms=30.2 total=38822 n=100
+MED kind=adv-plain q=אמר רבי counts_ms=100.8 first_chunk_ms=104.7 done_ms=106.6 total=125080 n=100
+MED kind=adv-plain q=קל וחומר counts_ms=47.6 first_chunk_ms=50.8 done_ms=53.2 total=11845 n=100
+MED kind=adv-plain q=משה רבנו עליו השלום counts_ms=87.3 first_chunk_ms=94.1 done_ms=98.3 total=431 n=100
+MED kind=adv-dist3 q=אמר counts_ms=0.5 first_chunk_ms=3.9 done_ms=7.1 total=1018971 n=100
+MED kind=adv-dist3 q=ירושלים counts_ms=0.3 first_chunk_ms=3.2 done_ms=5.5 total=38822 n=100
+MED kind=adv-dist3 q=אמר רבי counts_ms=203.3 first_chunk_ms=206.3 done_ms=208.2 total=138173 n=100
+MED kind=adv-dist3 q=קל וחומר counts_ms=78.9 first_chunk_ms=83.9 done_ms=86.2 total=11884 n=100
+MED kind=adv-dist3 q=משה רבנו עליו השלום counts_ms=176.1 first_chunk_ms=181.8 done_ms=186.0 total=433 n=100
+MED kind=adv-prefix q=אמר counts_ms=129.7 first_chunk_ms=136.6 done_ms=138.9 total=1911857 n=100
+MED kind=adv-prefix q=ירושלים counts_ms=58.4 first_chunk_ms=63.6 done_ms=66.1 total=63004 n=100
+MED kind=adv-prefix q=אמר רבי counts_ms=461.3 first_chunk_ms=563.3 done_ms=567.2 total=146416 n=100
+MED kind=adv-prefix q=קל וחומר counts_ms=393.0 first_chunk_ms=533.6 done_ms=536.2 total=16765 n=100
+MED kind=adv-prefix q=משה רבנו עליו השלום counts_ms=535.1 first_chunk_ms=669.7 done_ms=674.3 total=543 n=100
+MED kind=adv-suffix q=אמר counts_ms=78.5 first_chunk_ms=84.3 done_ms=87.2 total=1475095 n=100
+MED kind=adv-suffix q=ירושלים counts_ms=24.8 first_chunk_ms=28.0 done_ms=31.0 total=39134 n=100
+MED kind=adv-suffix q=אמר רבי counts_ms=223.6 first_chunk_ms=232.8 done_ms=234.7 total=130149 n=100
+MED kind=adv-suffix q=קל וחומר counts_ms=56.0 first_chunk_ms=67.0 done_ms=69.4 total=11867 n=100
+MED kind=adv-suffix q=משה רבנו עליו השלום counts_ms=88.4 first_chunk_ms=100.6 done_ms=105.5 total=431 n=100
+MED kind=adv-gram-pre+suf q=אמר counts_ms=98.4 first_chunk_ms=105.5 done_ms=108.0 total=1877033 n=100
+MED kind=adv-gram-pre+suf q=ירושלים counts_ms=28.4 first_chunk_ms=31.6 done_ms=33.9 total=63003 n=100
+MED kind=adv-gram-pre+suf q=אמר רבי counts_ms=411.7 first_chunk_ms=436.8 done_ms=438.9 total=146554 n=100
+MED kind=adv-gram-pre+suf q=קל וחומר counts_ms=55.9 first_chunk_ms=61.6 done_ms=64.2 total=11845 n=100
+MED kind=adv-gram-pre+suf q=משה רבנו עליו השלום counts_ms=128.0 first_chunk_ms=155.5 done_ms=159.6 total=543 n=100
+MED kind=adv-full-spelling q=אמר counts_ms=71.9 first_chunk_ms=75.4 done_ms=78.6 total=1249311 n=100
+MED kind=adv-full-spelling q=ירושלים counts_ms=26.1 first_chunk_ms=28.3 done_ms=29.6 total=46039 n=100
+MED kind=adv-full-spelling q=אמר רבי counts_ms=121.0 first_chunk_ms=125.0 done_ms=126.9 total=125751 n=100
+MED kind=adv-full-spelling q=קל וחומר counts_ms=49.1 first_chunk_ms=53.8 done_ms=56.2 total=12891 n=100
+MED kind=adv-full-spelling q=משה רבנו עליו השלום counts_ms=97.8 first_chunk_ms=109.2 done_ms=112.8 total=2028 n=100
+MED kind=adv-part-of-word q=אמר counts_ms=155.0 first_chunk_ms=173.3 done_ms=175.4 total=2439604 n=100
+MED kind=adv-part-of-word q=ירושלים counts_ms=34.7 first_chunk_ms=39.3 done_ms=42.3 total=63097 n=100
+MED kind=adv-part-of-word q=אמר רבי counts_ms=977.3 first_chunk_ms=1082.1 done_ms=1084.6 total=160122 n=100
+MED kind=adv-part-of-word q=קל וחומר counts_ms=236.2 first_chunk_ms=304.0 done_ms=307.5 total=16795 n=100
+MED kind=adv-part-of-word q=משה רבנו עליו השלום counts_ms=319.5 first_chunk_ms=399.7 done_ms=403.9 total=543 n=100
+MED kind=adv-typo q=אמר counts_ms=58.9 first_chunk_ms=63.2 done_ms=68.9 total=1022360 n=100
+MED kind=adv-typo q=ירושלים counts_ms=29.1 first_chunk_ms=31.7 done_ms=33.2 total=67911 n=100
+MED kind=adv-typo q=אמר רבי counts_ms=102.4 first_chunk_ms=108.3 done_ms=110.6 total=125086 n=100
+MED kind=adv-typo q=קל וחומר counts_ms=68.9 first_chunk_ms=80.3 done_ms=83.3 total=13044 n=100
+MED kind=adv-typo q=משה רבנו עליו השלום counts_ms=157.4 first_chunk_ms=185.2 done_ms=188.1 total=2030 n=100
+MED kind=adv-alternatives q=אמר counts_ms=71.6 first_chunk_ms=75.1 done_ms=78.0 total=1255314 n=100
+MED kind=adv-alternatives q=ירושלים counts_ms=41.8 first_chunk_ms=43.9 done_ms=45.3 total=412080 n=100
+MED kind=adv-alternatives q=אמר רבי counts_ms=118.9 first_chunk_ms=122.9 done_ms=124.8 total=125791 n=100
+MED kind=adv-alternatives q=קל וחומר counts_ms=49.8 first_chunk_ms=54.7 done_ms=57.3 total=11846 n=100
+MED kind=adv-alternatives q=משה רבנו עליו השלום counts_ms=83.7 first_chunk_ms=91.9 done_ms=100.3 total=431 n=100
+MED kind=fuzzy1 q=אמר counts_ms=138.7 first_chunk_ms=149.3 done_ms=151.2 total=2778101 n=100
+MED kind=fuzzy1 q=ירושלים counts_ms=27.0 first_chunk_ms=36.3 done_ms=37.7 total=67911 n=100
+MED kind=fuzzy1 q=אמר רבי counts_ms=114.3 first_chunk_ms=131.4 done_ms=133.0 total=1232427 n=100
+MED kind=fuzzy1 q=קל וחומר counts_ms=54.7 first_chunk_ms=69.0 done_ms=71.8 total=194915 n=100
+MED kind=fuzzy1 q=משה רבנו עליו השלום counts_ms=41.8 first_chunk_ms=67.5 done_ms=70.4 total=15233 n=100
+MED kind=fuzzy2 q=אמר counts_ms=308.4 first_chunk_ms=319.7 done_ms=321.3 total=6738544 n=100
+MED kind=fuzzy2 q=ירושלים counts_ms=47.3 first_chunk_ms=86.1 done_ms=87.8 total=193812 n=100
+MED kind=fuzzy2 q=אמר רבי counts_ms=421.0 first_chunk_ms=432.8 done_ms=434.7 total=5669468 n=100
+MED kind=fuzzy2 q=קל וחומר counts_ms=301.0 first_chunk_ms=317.5 done_ms=319.5 total=1866774 n=100
+MED kind=fuzzy2 q=משה רבנו עליו השלום counts_ms=330.4 first_chunk_ms=351.1 done_ms=354.5 total=1414262 n=100
