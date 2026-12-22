@@ -42,8 +42,10 @@ fn main() {
         ("generation", ResultsOrder::Generation),
         ("relevance", ResultsOrder::Relevance),
     ];
-    let groupings: [(&str, Option<ResultGrouping>); 2] =
-        [("flat", None), ("unified", Some(ResultGrouping::IdenticalText))];
+    let groupings: [(&str, Option<ResultGrouping>); 2] = [
+        ("flat", None),
+        ("unified", Some(ResultGrouping::IdenticalText)),
+    ];
     // חימום: קובצי האינדקס בזיכרון.
     for q in queries {
         let t = Instant::now();
@@ -54,7 +56,15 @@ fn main() {
     }
     for (name, facet) in targets {
         let n = engine
-            .count_exact("אמר".into(), vec![facet.into()], false, false, None, None, None)
+            .count_exact(
+                "אמר".into(),
+                vec![facet.into()],
+                false,
+                false,
+                None,
+                None,
+                None,
+            )
             .unwrap();
         println!("facet {name} {facet}: hits for 'אמר' = {n}");
     }
@@ -76,6 +86,8 @@ fn main() {
                             false,
                             false,
                             grouping,
+                            None,
+                            None,
                             None,
                         )
                         .unwrap();
@@ -120,15 +132,30 @@ fn main() {
                         page_ms = t.elapsed().as_secs_f64() * 1000.0;
                         let want = filtered.results.first().map(|r| r.id);
                         let got = page.first().map(|r| {
-                            (r.id, r.merged.iter().map(|m| m.id).collect::<Vec<_>>(), r.merged_count)
+                            (
+                                r.id,
+                                r.merged.iter().map(|m| m.id).collect::<Vec<_>>(),
+                                r.merged_count,
+                            )
                         });
-                        let ok = if grouping.is_some() { "grouped" } else { match (want, &got) {
-                            (Some(w), Some((id, merged, _))) => {
-                                if *id == w || merged.contains(&w) { "yes" } else { "NO" }
+                        let ok = if grouping.is_some() {
+                            "grouped"
+                        } else {
+                            match (want, &got) {
+                                (Some(w), Some((id, merged, _))) => {
+                                    if *id == w || merged.contains(&w) {
+                                        "yes"
+                                    } else {
+                                        "NO"
+                                    }
+                                }
+                                _ => "n/a",
                             }
-                            _ => "n/a",
-                        } };
-                        check = format!(" first-of-filter-at-offset={ok} filtered_total={}", filtered.total_count);
+                        };
+                        check = format!(
+                            " first-of-filter-at-offset={ok} filtered_total={}",
+                            filtered.total_count
+                        );
                     }
                     println!(
                         "| {q} | {tname} | {gname} | {oname} | {locate_ms:.1} | {located:?} | {filter_ms:.1} | {page_ms:.1} | {:.1} |{check}",

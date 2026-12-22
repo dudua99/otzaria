@@ -1,9 +1,9 @@
 From fefb19ca03f513b038ac6e7673e057197edd2729 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
 Date: Tue, 22 Dec 2026 07:36:14 +0000
-Subject: [PATCH] =?UTF-8?q?locate=5Ffacet=5Fexact:=20=D7=9E=D7=99=D7=A7?=
- =?UTF-8?q?=D7=95=D7=9D=20=D7=A7=D7=98=D7=92=D7=95=D7=A8=D7=99=D7=94=20?=
- =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A8=D7=95=D7=92,=20=D7=9B=D7=95=D7=9C?=
+Subject: [PATCH 1/2] =?UTF-8?q?locate=5Ffacet=5Fexact:=20=D7=9E=D7=99?=
+ =?UTF-8?q?=D7=A7=D7=95=D7=9D=20=D7=A7=D7=98=D7=92=D7=95=D7=A8=D7=99=D7=94?=
+ =?UTF-8?q?=20=D7=91=D7=93=D7=99=D7=A8=D7=95=D7=92,=20=D7=9B=D7=95=D7=9C?=
  =?UTF-8?q?=D7=9C=20=D7=97=D7=91=D7=A8=D7=95=D7=AA=20=D7=9E=D7=90=D7=95?=
  =?UTF-8?q?=D7=97=D7=93=D7=95=D7=AA=20(issue=20#7625)?=
 MIME-Version: 1.0
@@ -453,6 +453,552 @@ index ad2cc84..dcbe17a 100644
 +                );
 +            }
 +        }
++    }
++}
+-- 
+2.43.0
+
+
+From a947b358df75bc95aa80f236a202fbc1a861acc6 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 08:13:43 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?locate=5Ffacet:=20=D7=92=D7=A8=D7=A1=D7=90?=
+ =?UTF-8?q?=D7=95=D7=AA=20=D7=9E=D7=AA=D7=A7=D7=93=D7=9D,=20=D7=9E=D7=A7?=
+ =?UTF-8?q?=D7=95=D7=A8=D7=91=20=D7=95=D7=91=D7=99=D7=98=D7=95=D7=99=20?=
+ =?UTF-8?q?=D7=A8=D7=92=D7=95=D7=9C=D7=A8=D7=99,=20=D7=95=D7=90=D7=95?=
+ =?UTF-8?q?=D7=AA=D7=9D=20=D7=A4=D7=A8=D7=9E=D7=98=D7=A8=D7=99=D7=9D=20?=
+ =?UTF-8?q?=D7=9B=D7=9E=D7=95=20=D7=91=D7=97=D7=99=D7=A4=D7=95=D7=A9=20(is?=
+ =?UTF-8?q?sue=20#7625)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ rust/src/api/search_engine.rs       | 208 +++++++++++++++++++++-
+ rust/src/api/search_engine_tests.rs | 258 ++++++++++++++++++++++++++--
+ 2 files changed, 446 insertions(+), 20 deletions(-)
+
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index 8ece8fd..75022d8 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -14372,8 +14372,8 @@ impl SearchEngine {
+     }
+ 
+     /// מיקום התוצאה (או הקבוצה) הראשונה מתוך [target_facets] בדירוג של
+-    /// חיפוש מדויק על [facets] — בלי לטעון את העמודים שלפניה. ראו
+-    /// [`Self::locate_in`].
++    /// חיפוש מדויק על [facets] — בלי לטעון את העמודים שלפניה. אותם פרמטרים
++    /// כמו [`Self::search_exact`], בלי limit/offset. ראו [`Self::locate_in`].
+     #[allow(clippy::too_many_arguments)]
+     pub fn locate_facet_exact(
+         &self,
+@@ -14385,20 +14385,212 @@ impl SearchEngine {
+         match_taamim: bool,
+         grouping: Option<ResultGrouping>,
+         cancel_request_id: Option<u32>,
++        bold_only: Option<bool>,
++        line_ranges: Option<Vec<BookLineRange>>,
++    ) -> Result<Option<u32>> {
++        let ranges =
++            crate::line_ranges::LineRanges::new(line_ranges.as_deref().unwrap_or_default())?;
++        let voc = SearchText::new(match_nikud, match_taamim).in_bold(bold_only);
++        self.search_text_field(&voc)?;
++        self.locate_with(
++            cancel_request_id,
++            &facets,
++            &target_facets,
++            &order,
++            grouping.as_ref(),
++            |facets| Ok(self.build_exact_query(&query, facets, &voc, &ranges)?.0),
++        )
++    }
++
++    /// כמו [`Self::locate_facet_exact`], לחיפוש המתקדם: אותם פרמטרים כמו
++    /// [`Self::search_advanced`], בלי limit/offset.
++    #[allow(clippy::too_many_arguments)]
++    pub fn locate_facet_advanced(
++        &self,
++        query: String,
++        negative_query: String,
++        facets: Vec<String>,
++        target_facets: Vec<String>,
++        distance: u32,
++        negative_distance: u32,
++        custom_spacing: HashMap<String, String>,
++        negative_custom_spacing: HashMap<String, String>,
++        alternative_words: HashMap<u32, Vec<String>>,
++        negative_alternative_words: HashMap<u32, Vec<String>>,
++        search_options: HashMap<String, HashMap<String, bool>>,
++        negative_search_options: HashMap<String, HashMap<String, bool>>,
++        order: ResultsOrder,
++        match_nikud: bool,
++        match_taamim: bool,
++        scope: SearchScope,
++        negative_scope: SearchScope,
++        grouping: Option<ResultGrouping>,
++        word_match_mode: Option<WordMatchMode>,
++        word_match_count: Option<u32>,
++        any_order: Option<bool>,
++        cancel_request_id: Option<u32>,
++        bold_only: Option<bool>,
++        line_ranges: Option<Vec<BookLineRange>>,
++    ) -> Result<Option<u32>> {
++        let ranges =
++            crate::line_ranges::LineRanges::new(line_ranges.as_deref().unwrap_or_default())?;
++        let voc = SearchText::new(match_nikud, match_taamim).in_bold(bold_only);
++        self.search_text_field(&voc)?;
++        let match_mode = WordMatch::from_api(word_match_mode, word_match_count);
++        self.locate_with(
++            cancel_request_id,
++            &facets,
++            &target_facets,
++            &order,
++            grouping.as_ref(),
++            |facets| {
++                let plan = self.advanced_plan(query_plan::AdvancedRequest {
++                    query: &query,
++                    negative_query: &negative_query,
++                    facets,
++                    distance,
++                    negative_distance,
++                    custom_spacing: &custom_spacing,
++                    negative_custom_spacing: &negative_custom_spacing,
++                    alternative_words: &alternative_words,
++                    negative_alternative_words: &negative_alternative_words,
++                    search_options: &search_options,
++                    negative_search_options: &negative_search_options,
++                    voc,
++                    scope: &scope,
++                    negative_scope: &negative_scope,
++                    match_mode: &match_mode,
++                    any_order: any_order.unwrap_or(false),
++                    rank: matches!(order, ResultsOrder::Relevance),
++                    ranges: &ranges,
++                })?;
++                Ok(plan.query())
++            },
++        )
++    }
++
++    /// כמו [`Self::locate_facet_exact`], לחיפוש המקורב: אותם פרמטרים כמו
++    /// [`Self::search_fuzzy`], בלי limit/offset.
++    #[allow(clippy::too_many_arguments)]
++    pub fn locate_facet_fuzzy(
++        &self,
++        query: String,
++        facets: Vec<String>,
++        target_facets: Vec<String>,
++        max_distance: u8,
++        order: ResultsOrder,
++        match_nikud: bool,
++        match_taamim: bool,
++        grouping: Option<ResultGrouping>,
++        cancel_request_id: Option<u32>,
++        bold_only: Option<bool>,
++        line_ranges: Option<Vec<BookLineRange>>,
++    ) -> Result<Option<u32>> {
++        let ranges =
++            crate::line_ranges::LineRanges::new(line_ranges.as_deref().unwrap_or_default())?;
++        let voc = SearchText::new(match_nikud, match_taamim).in_bold(bold_only);
++        let field = self.search_text_field(&voc)?;
++        if voc.any() {
++            return self.locate_with(
++                cancel_request_id,
++                &facets,
++                &target_facets,
++                &order,
++                grouping.as_ref(),
++                |facets| {
++                    Ok(self
++                        .build_fuzzy_query_vocalized(&query, facets, max_distance, &voc, &ranges)?
++                        .0)
++                },
++            );
++        }
++        let token_texts = self.index_token_texts(&query)?;
++        let phrases = self.quoted_phrase_token_groups(&query)?;
++        let rank = matches!(order, ResultsOrder::Relevance);
++        self.locate_with(
++            cancel_request_id,
++            &facets,
++            &target_facets,
++            &order,
++            grouping.as_ref(),
++            |facets| {
++                self.build_fuzzy_search_query(
++                    &token_texts,
++                    &phrases,
++                    facets,
++                    max_distance,
++                    rank,
++                    field,
++                    &ranges,
++                )
++            },
++        )
++    }
++
++    /// כמו [`Self::locate_facet_exact`], לביטוי רגולרי (`/…/`): אותם פרמטרים
++    /// כמו [`Self::search_user_regex_stream`], בלי limit/offset. ביטוי שנבדק
++    /// שורה-שורה (`RegexKind::Line`) אינו שאילתת אינדקס, ומחזיר `None`.
++    pub fn locate_facet_user_regex(
++        &self,
++        raw: String,
++        facets: Vec<String>,
++        target_facets: Vec<String>,
++        order: ResultsOrder,
++        cancellation: &UserRegexCancellationToken,
++        bold_only: Option<bool>,
++        line_ranges: Option<Vec<BookLineRange>>,
++    ) -> Result<Option<u32>> {
++        let ranges =
++            crate::line_ranges::LineRanges::new(line_ranges.as_deref().unwrap_or_default())?;
++        let regex = Self::user_regex(&raw)?;
++        if regex.kind == crate::user_regex::RegexKind::Line {
++            return Ok(None);
++        }
++        let searcher = self.index_reader.searcher();
++        let build = |facets: &[String]| -> Result<Box<dyn Query>> {
++            Ok(self
++                .user_regex_term_query(
++                    &searcher,
++                    &regex,
++                    facets,
++                    &cancellation.flag,
++                    bold_only.unwrap_or(false),
++                    &ranges,
++                )?
++                .0)
++        };
++        let all: Box<dyn Query> = build(&facets)?;
++        let target: Box<dyn Query> = build(&target_facets)?;
++        let located = self.locate_in(&searcher, &*all, &*target, &order, None);
++        anyhow::ensure!(
++            !cancellation.flag.load(Ordering::Relaxed),
++            crate::user_regex::CANCELLED
++        );
++        located
++    }
++
++    /// [`Self::locate_in`] על שאילתה ש-[build] בונה פעם על [facets] (הדירוג)
++    /// ופעם על [target_facets] (הקטגוריה המבוקשת), עם ביטול כמו בחיפוש.
++    fn locate_with(
++        &self,
++        cancel_request_id: Option<u32>,
++        facets: &[String],
++        target_facets: &[String],
++        order: &ResultsOrder,
++        grouping: Option<&ResultGrouping>,
++        build: impl Fn(&[String]) -> Result<Box<dyn Query>>,
+     ) -> Result<Option<u32>> {
+         let request = self.lexical_cancellations.begin(cancel_request_id);
+         request.scope(|| {
+-            let ranges = crate::line_ranges::LineRanges::new(&[])?;
+-            let voc = SearchText::new(match_nikud, match_taamim);
+-            let (all, _) = self.build_exact_query(&query, &facets, &voc, &ranges)?;
+-            let (target, _) = self.build_exact_query(&query, &target_facets, &voc, &ranges)?;
++            let all = build(facets)?;
++            let target = build(target_facets)?;
+             let searcher = self.index_reader.searcher();
+             self.locate_in(
+                 &searcher,
+                 &*request.wrap(all),
+                 &*request.wrap(target),
+-                &order,
+-                grouping.as_ref(),
++                order,
++                grouping,
+             )
+         })
+     }
+diff --git a/rust/src/api/search_engine_tests.rs b/rust/src/api/search_engine_tests.rs
+index dcbe17a..35b54ba 100644
+--- a/rust/src/api/search_engine_tests.rs
++++ b/rust/src/api/search_engine_tests.rs
+@@ -17374,6 +17374,8 @@ fn locate(
+             false,
+             grouping,
+             None,
++            None,
++            None,
+         )
+         .unwrap()
+ }
+@@ -17476,20 +17478,22 @@ fn locate_finds_categories_merged_beyond_the_sibling_cap() {
+     );
+ }
+ 
+-/// המיקום שווה למיקום שהעמודים עצמם מחזירים — בכל סדר, שטוח ומקובץ.
+-#[test]
+-fn locate_matches_the_paged_ranking() {
+-    let (mut engine, _dir) = make_engine();
++/// ספרים בקטגוריות, שורות שונות וחלקן זהות, וסדרי קטלוג/דורות הפוכים לסדר
++/// ההוספה — הדירוג שהמיקום צריך להתאים לו.
++const RANKING_BOOKS: [(u64, &str); 6] = [
++    (1, "/root/a"),
++    (2, "/root/b/x"),
++    (3, "/root/a"),
++    (4, "/root/c"),
++    (5, "/root/b/y"),
++    (6, "/root/c"),
++];
++
++fn ranking_fixture() -> (SearchEngine, TempDir) {
++    let (mut engine, dir) = make_engine();
+     let shared = "אמר רבי עקיבא כל ישראל יש להם חלק לעולם הבא";
+     // ספר → קטגוריה; שורות שונות, חלקן זהות בין ספרים, ספירות שונות לציון.
+-    let books: [(u64, &str); 6] = [
+-        (1, "/root/a"),
+-        (2, "/root/b/x"),
+-        (3, "/root/a"),
+-        (4, "/root/c"),
+-        (5, "/root/b/y"),
+-        (6, "/root/c"),
+-    ];
++    let books = RANKING_BOOKS;
+     let mut line = 0u64;
+     for (book, topic) in books {
+         for n in 0..(book % 3 + 1) {
+@@ -17523,6 +17527,14 @@ fn locate_matches_the_paged_ranking() {
+                 .collect(),
+         )
+         .unwrap();
++    (engine, dir)
++}
++
++/// המיקום שווה למיקום שהעמודים עצמם מחזירים — בכל סדר, שטוח ומקובץ.
++#[test]
++fn locate_matches_the_paged_ranking() {
++    let (engine, _dir) = ranking_fixture();
++    let books = RANKING_BOOKS;
+     let category_of = |file_path: &str| -> &str {
+         let book: u64 = file_path.trim_start_matches("book:").parse().unwrap();
+         books.iter().find(|(b, _)| *b == book).unwrap().1
+@@ -17567,3 +17579,225 @@ fn locate_matches_the_paged_ranking() {
+         }
+     }
+ }
++
++fn ranking_inside(file_path: &str, target: &str) -> bool {
++    let book: u64 = file_path.trim_start_matches("book:").parse().unwrap();
++    let category = RANKING_BOOKS.iter().find(|(b, _)| *b == book).unwrap().1;
++    category == target || category.starts_with(&format!("{target}/"))
++}
++
++fn expected_position(results: &[SearchResult], target: &str) -> Option<u32> {
++    results
++        .iter()
++        .position(|r| {
++            ranking_inside(&r.file_path, target)
++                || r.merged.iter().any(|s| ranking_inside(&s.file_path, target))
++        })
++        .map(|i| i as u32)
++}
++
++const RANKING_TARGETS: [&str; 5] = ["/root/a", "/root/b", "/root/b/y", "/root/c", "/root/d"];
++const RANKING_GROUPINGS: [Option<ResultGrouping>; 3] = [
++    None,
++    Some(ResultGrouping::IdenticalText),
++    Some(ResultGrouping::SameSection),
++];
++const RANKING_ORDERS: [ResultsOrder; 3] = [
++    ResultsOrder::Catalogue,
++    ResultsOrder::Generation,
++    ResultsOrder::Relevance,
++];
++
++/// המקורב והמתקדם: המיקום שווה למיקום בעמודים של אותו סוג חיפוש.
++#[test]
++fn locate_fuzzy_and_advanced_match_their_paged_ranking() {
++    let (engine, _dir) = ranking_fixture();
++    for order in RANKING_ORDERS {
++        for grouping in RANKING_GROUPINGS {
++            let fuzzy = engine
++                .search_fuzzy(
++                    "עקיבה".into(),
++                    vec![],
++                    1000,
++                    0,
++                    1,
++                    order,
++                    false,
++                    false,
++                    grouping,
++                    None,
++                    None,
++                    None,
++                )
++                .unwrap();
++            assert!(!fuzzy.is_empty());
++            let advanced = engine
++                .search_advanced(
++                    "עקיבא".into(),
++                    String::new(),
++                    vec![],
++                    1000,
++                    0,
++                    0,
++                    0,
++                    HashMap::new(),
++                    HashMap::new(),
++                    HashMap::new(),
++                    HashMap::new(),
++                    HashMap::new(),
++                    HashMap::new(),
++                    order,
++                    false,
++                    false,
++                    SearchScope::WordDistance,
++                    SearchScope::WordDistance,
++                    grouping,
++                    None,
++                    None,
++                    None,
++                    None,
++                    None,
++                    None,
++                )
++                .unwrap();
++            assert!(!advanced.is_empty());
++            for target in RANKING_TARGETS {
++                let label = format!("{target} {order:?} grouped={}", grouping.is_some());
++                assert_eq!(
++                    engine
++                        .locate_facet_fuzzy(
++                            "עקיבה".into(),
++                            vec![],
++                            vec![target.into()],
++                            1,
++                            order,
++                            false,
++                            false,
++                            grouping,
++                            None,
++                            None,
++                            None,
++                        )
++                        .unwrap(),
++                    expected_position(&fuzzy, target),
++                    "fuzzy {label}"
++                );
++                assert_eq!(
++                    engine
++                        .locate_facet_advanced(
++                            "עקיבא".into(),
++                            String::new(),
++                            vec![],
++                            vec![target.into()],
++                            0,
++                            0,
++                            HashMap::new(),
++                            HashMap::new(),
++                            HashMap::new(),
++                            HashMap::new(),
++                            HashMap::new(),
++                            HashMap::new(),
++                            order,
++                            false,
++                            false,
++                            SearchScope::WordDistance,
++                            SearchScope::WordDistance,
++                            grouping,
++                            None,
++                            None,
++                            None,
++                            None,
++                            None,
++                            None,
++                        )
++                        .unwrap(),
++                    expected_position(&advanced, target),
++                    "advanced {label}"
++                );
++            }
++        }
++    }
++}
++
++/// ביטוי רגולרי (`/…/`, שאילתת מונחים): המיקום שווה למיקום בזרם התוצאות;
++/// ביטוי שורה מחזיר None; ביטול הוא שגיאה.
++#[test]
++fn locate_user_regex_matches_its_stream_and_honours_cancel() {
++    let (engine, _dir) = ranking_fixture();
++    for order in RANKING_ORDERS {
++        let mut results = Vec::new();
++        engine
++            .user_regex_stream_into(
++                "/עקיב./",
++                &[],
++                1000,
++                0,
++                &order,
++                100,
++                &Arc::default(),
++                &mut |update| {
++                    results.extend(update.results);
++                    true
++                },
++                false,
++                &Arc::default(),
++            )
++            .unwrap();
++        assert!(!results.is_empty());
++        for target in RANKING_TARGETS {
++            assert_eq!(
++                engine
++                    .locate_facet_user_regex(
++                        "/עקיב./".into(),
++                        vec![],
++                        vec![target.into()],
++                        order,
++                        &UserRegexCancellationToken::new(),
++                        None,
++                        None,
++                    )
++                    .unwrap(),
++                expected_position(&results, target),
++                "{target} {order:?}"
++            );
++        }
++    }
++    let cancelled = UserRegexCancellationToken::new();
++    cancelled.cancel();
++    assert!(engine
++        .locate_facet_user_regex(
++            "/עקיב./".into(),
++            vec![],
++            vec!["/root/a".into()],
++            ResultsOrder::Catalogue,
++            &cancelled,
++            None,
++            None,
++        )
++        .is_err());
++}
++
++/// מעל תקרת הקבוצות הדירוג המקובץ חלקי, ולכן אין מיקום מדויק: None.
++#[test]
++fn locate_grouped_is_none_above_the_group_cap() {
++    let (mut engine, _dir) = make_engine();
++    for line in 0..=(GROUP_COLLECTOR_MAX_GROUPS as u64) {
++        add_with_facets(
++            &mut engine,
++            (1 << 32) + line,
++            &format!("עקיבא שורה מספר {line} {}", line * 7919),
++            "/root/a",
++            "book:1",
++            &[],
++        );
++    }
++    engine.commit().unwrap();
++    for order in RANKING_ORDERS {
++        assert_eq!(
++            locate(&engine, "עקיבא", "/root/a", order, Some(ResultGrouping::IdenticalText)),
++            None,
++            "{order:?}"
++        );
++        assert_eq!(locate(&engine, "עקיבא", "/root/a", order, None), Some(0));
 +    }
 +}
 -- 

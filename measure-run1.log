@@ -1,0 +1,214 @@
+   Compiling memchr v2.8.3
+   Compiling cfg-if v1.0.4
+   Compiling serde_core v1.0.229
+   Compiling libc v0.2.189
+   Compiling zerocopy v0.8.55
+   Compiling regex-syntax v0.8.11
+   Compiling futures-sink v0.3.33
+   Compiling futures-core v0.3.33
+   Compiling pin-project-lite v0.2.17
+   Compiling futures-channel v0.3.33
+   Compiling slab v0.4.12
+   Compiling byteorder v1.5.0
+   Compiling once_cell v1.21.4
+   Compiling serde v1.0.229
+   Compiling futures-io v0.3.33
+   Compiling futures-task v0.3.33
+   Compiling futures-util v0.3.33
+   Compiling deranged v0.5.8
+   Compiling crossbeam-utils v0.8.22
+   Compiling aho-corasick v1.1.4
+   Compiling typenum v1.20.1
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling stable_deref_trait v1.2.1
+   Compiling powerfmt v0.2.0
+   Compiling log v0.4.33
+   Compiling time v0.3.54
+   Compiling ownedbytes v0.9.0 (https://github.com/Otzaria/tantivy?rev=08766af6c9bcc07e380d9e369e0489d3ef6b71d2#08766af6)
+   Compiling regex-automata v0.4.16
+   Compiling generic-array v0.14.7
+   Compiling getrandom v0.3.4
+   Compiling crunchy v0.2.4
+   Compiling zstd-sys v2.1.2+zstd.1.5.7
+   Compiling bitflags v2.13.1
+   Compiling either v1.17.0
+   Compiling tantivy-common v0.27.0 (https://github.com/Otzaria/tantivy?rev=08766af6c9bcc07e380d9e369e0489d3ef6b71d2#08766af6)
+   Compiling zstd-safe v8.2.0
+   Compiling bitpacking v0.9.3
+   Compiling rand_core v0.9.5
+   Compiling crossbeam-epoch v0.9.20
+   Compiling zmij v1.0.23
+   Compiling ppv-lite86 v0.2.21
+   Compiling linux-raw-sys v0.12.1
+   Compiling adler2 v2.0.1
+   Compiling itoa v1.0.18
+   Compiling utf8-ranges v1.0.5
+   Compiling gimli v0.32.3
+   Compiling tantivy-fst v0.5.0 (/root/e7625/engine/rust/vendor/tantivy-fst)
+   Compiling serde_json v1.0.151
+   Compiling addr2line v0.25.1
+   Compiling rustix v1.1.4
+   Compiling miniz_oxide v0.8.9
+   Compiling rand_chacha v0.9.0
+   Compiling crossbeam-deque v0.8.7
+   Compiling num-traits v0.2.19
+   Compiling zstd v0.14.3
+   Compiling ahash v0.8.12
+   Compiling typeid v1.0.3
+   Compiling getrandom v0.4.3
+   Compiling object v0.37.3
+   Compiling tantivy-bitpacker v0.27.0 (https://github.com/Otzaria/tantivy?rev=08766af6c9bcc07e380d9e369e0489d3ef6b71d2#08766af6)
+   Compiling itertools v0.14.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling regex v1.13.1
+   Compiling minimal-lexical v0.2.1
+   Compiling foldhash v0.2.0
+   Compiling murmurhash32 v0.4.0
+   Compiling rustc-demangle v0.1.28
+   Compiling smallvec v1.15.2
+   Compiling utf8parse v0.2.2
+   Compiling anstyle-parse v1.0.0
+   Compiling backtrace v0.3.76
+   Compiling tantivy-stacker v0.27.0 (https://github.com/Otzaria/tantivy?rev=08766af6c9bcc07e380d9e369e0489d3ef6b71d2#08766af6)
+   Compiling hashbrown v0.17.2
+   Compiling nom v7.1.3
+   Compiling thiserror v2.0.19
+   Compiling digest v0.10.7
+   Compiling tantivy-sstable v0.27.0 (https://github.com/Otzaria/tantivy?rev=08766af6c9bcc07e380d9e369e0489d3ef6b71d2#08766af6)
+   Compiling erased-serde v0.4.10
+   Compiling hashbrown v0.14.5
+   Compiling ordered-float v5.3.0
+   Compiling rayon-core v1.13.0
+   Compiling rand v0.9.5
+   Compiling crc32fast v1.5.0
+   Compiling anyhow v1.0.104
+   Compiling futures-executor v0.3.33
+   Compiling num_cpus v1.17.0
+   Compiling memmap2 v0.9.11
+   Compiling cpufeatures v0.2.17
+   Compiling fastdivide v0.4.2
+   Compiling fastrand v2.5.0
+   Compiling colorchoice v1.0.5
+   Compiling anstyle-query v1.1.5
+   Compiling inventory v0.3.24
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling jiff-core v0.1.0
+   Compiling foldhash v0.1.5
+   Compiling atomic v0.5.3
+   Compiling equivalent v1.0.2
+   Compiling anstyle v1.0.14
+   Compiling fnv v1.0.7
+   Compiling downcast-rs v2.0.2
+   Compiling allocator-api2 v0.2.21
+   Compiling tinyvec v1.13.3
+   Compiling hashbrown v0.15.5
+   Compiling unicode-normalization v0.1.26
+   Compiling jiff v0.2.35
+   Compiling tantivy-columnar v0.27.0 (https://github.com/Otzaria/tantivy?rev=08766af6c9bcc07e380d9e369e0489d3ef6b71d2#08766af6)
+   Compiling anstream v1.0.0
+   Compiling tantivy-query-grammar v0.27.0 (https://github.com/Otzaria/tantivy?rev=08766af6c9bcc07e380d9e369e0489d3ef6b71d2#08766af6)
+   Compiling allo-isolate v0.1.27
+   Compiling typetag v0.2.23
+   Compiling tempfile v3.27.0
+   Compiling sha2 v0.10.9
+   Compiling threadpool v1.8.1
+   Compiling futures v0.3.33
+   Compiling libsqlite3-sys v0.30.1
+   Compiling rayon v1.12.0
+   Compiling hashlink v0.9.1
+   Compiling bon v3.9.3
+   Compiling dart-sys v4.1.5
+   Compiling lru v0.18.5
+   Compiling portable-atomic v1.14.0
+   Compiling env_filter v2.0.0
+   Compiling uuid v1.24.0
+   Compiling fs4 v0.13.1
+   Compiling arc-swap v1.9.2
+   Compiling measure_time v0.9.0
+   Compiling crossbeam-channel v0.5.16
+   Compiling tantivy-tokenizer-api v0.7.0 (https://github.com/Otzaria/tantivy?rev=08766af6c9bcc07e380d9e369e0489d3ef6b71d2#08766af6)
+   Compiling serde-tuple-vec-map v1.0.1
+   Compiling sketches-ddsketch v0.4.0
+   Compiling tokio v1.53.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling lz4_flex v0.14.2
+   Compiling levenshtein_automata v0.2.1
+   Compiling htmlescape v0.3.1
+   Compiling datasketches v0.5.0
+   Compiling oneshot v0.1.13
+   Compiling census v0.4.2
+   Compiling base64 v0.23.1
+   Compiling fallible-iterator v0.3.0
+   Compiling lazy_static v1.5.0
+   Compiling rustc-hash v2.1.3
+   Compiling unwrap-infallible v1.0.0
+   Compiling tantivy v0.27.0 (https://github.com/Otzaria/tantivy?rev=08766af6c9bcc07e380d9e369e0489d3ef6b71d2#08766af6)
+   Compiling rusqlite v0.32.1
+   Compiling flutter_rust_bridge v2.13.0
+   Compiling env_logger v0.11.11
+   Compiling otzaria-semantic-search v0.1.0 (https://github.com/Otzaria/otzaria-semantic-search?rev=05693cf9276e15c9bf670f7041004fd894b48408#05693cf9)
+   Compiling lru v0.12.5
+   Compiling unicode-segmentation v1.13.3
+   Compiling fancy-regex v0.14.0
+   Compiling unicode-normalization-alignments v0.1.12
+   Compiling search_engine v7.6.2 (/root/e7625/engine/rust)
+    Finished `release` profile [optimized] target(s) in 2m 34s
+     Running `target/release/examples/locate_measure /root/.local/share/otzaria/index`
+warmup count 'אמר' = 838779 in 15 ms
+warmup count 'אמר רבי' = 67902 in 67 ms
+facet near /תנ״ך/תורה: hits for 'אמר' = 84
+facet mid /הלכה: hits for 'אמר' = 119431
+facet far /שו״ת: hits for 'אמר' = 81132
+facet farthest /ספרות עזר: hits for 'אמר' = 55905
+| query | target | grouping | order | locate ms | located | filter-query ms | page@offset ms | locate peak MB (+rss) |
+|---|---|---|---|---|---|---|---|---|
+| אמר | near | flat | catalogue | 99.4 | Some(0) | 6.5 | 16.0 | 43.2 | first-of-filter-at-offset=yes filtered_total=84
+| אמר | near | flat | generation | 78.5 | Some(0) | 2.3 | 12.3 | 37.4 | first-of-filter-at-offset=yes filtered_total=84
+| אמר | near | flat | relevance | 108.2 | Some(4883) | 4.6 | 18.9 | 32.3 | first-of-filter-at-offset=yes filtered_total=84
+| אמר | near | unified | catalogue | 119.7 | None | 2.9 | NaN | 70.1 |
+| אמר | near | unified | generation | 102.7 | None | 3.2 | NaN | 5.1 |
+| אמר | near | unified | relevance | 103.5 | None | 3.1 | NaN | 0.0 |
+| אמר | mid | flat | catalogue | 112.7 | Some(480292) | 11.2 | 60.9 | 37.6 | first-of-filter-at-offset=yes filtered_total=119431
+| אמר | mid | flat | generation | 93.7 | Some(57435) | 9.3 | 17.7 | 37.5 | first-of-filter-at-offset=yes filtered_total=119431
+| אמר | mid | flat | relevance | 106.3 | Some(127) | 18.3 | 8.5 | 3.7 | first-of-filter-at-offset=yes filtered_total=119431
+| אמר | mid | unified | catalogue | 116.1 | None | 39.1 | NaN | 0.0 |
+| אמר | mid | unified | generation | 117.3 | None | 38.0 | NaN | 0.0 |
+| אמר | mid | unified | relevance | 130.1 | None | 44.4 | NaN | 2.7 |
+| אמר | far | flat | catalogue | 107.6 | Some(599723) | 9.1 | 79.9 | 37.4 | first-of-filter-at-offset=yes filtered_total=81132
+| אמר | far | flat | generation | 99.4 | Some(252411) | 9.7 | 34.7 | 37.5 | first-of-filter-at-offset=yes filtered_total=81132
+| אמר | far | flat | relevance | 110.7 | Some(7) | 13.0 | 9.4 | 3.5 | first-of-filter-at-offset=yes filtered_total=81132
+| אמר | far | unified | catalogue | 121.5 | None | 29.9 | NaN | 5.2 |
+| אמר | far | unified | generation | 120.3 | None | 30.9 | NaN | 0.0 |
+| אמר | far | unified | relevance | 138.7 | None | 32.7 | NaN | 0.0 |
+| אמר | farthest | flat | catalogue | 123.1 | Some(782714) | 6.6 | 79.6 | 37.6 | first-of-filter-at-offset=yes filtered_total=55905
+| אמר | farthest | flat | generation | 95.9 | Some(268403) | 4.8 | 34.5 | 37.7 | first-of-filter-at-offset=yes filtered_total=55905
+| אמר | farthest | flat | relevance | 104.6 | Some(12) | 12.0 | 5.0 | 0.3 | first-of-filter-at-offset=yes filtered_total=55905
+| אמר | farthest | unified | catalogue | 108.4 | None | 17.3 | NaN | 1.3 |
+| אמר | farthest | unified | generation | 113.2 | None | 22.4 | NaN | 0.0 |
+| אמר | farthest | unified | relevance | 113.5 | None | 22.3 | NaN | 0.0 |
+| אמר רבי | near | flat | catalogue | 7.7 | None | 4.7 | NaN | 6.0 |
+| אמר רבי | near | flat | generation | 4.3 | None | 4.4 | NaN | 0.0 |
+| אמר רבי | near | flat | relevance | 4.6 | None | 3.8 | NaN | 0.0 |
+| אמר רבי | near | unified | catalogue | 11.2 | None | 5.8 | NaN | 0.0 |
+| אמר רבי | near | unified | generation | 4.4 | None | 4.3 | NaN | 0.0 |
+| אמר רבי | near | unified | relevance | 4.3 | None | 4.5 | NaN | 0.0 |
+| אמר רבי | mid | flat | catalogue | 403.7 | Some(40310) | 18.6 | 42.6 | 153.1 | first-of-filter-at-offset=yes filtered_total=3835
+| אמר רבי | mid | flat | generation | 91.3 | Some(15677) | 22.9 | 42.0 | 0.0 | first-of-filter-at-offset=yes filtered_total=3835
+| אמר רבי | mid | flat | relevance | 105.5 | Some(32) | 24.1 | 52.9 | 0.0 | first-of-filter-at-offset=yes filtered_total=3835
+| אמר רבי | mid | unified | catalogue | 79.0 | None | 19.8 | NaN | 0.0 |
+| אמר רבי | mid | unified | generation | 69.5 | None | 19.4 | NaN | 0.0 |
+| אמר רבי | mid | unified | relevance | 68.7 | None | 20.6 | NaN | 0.0 |
+| אמר רבי | far | flat | catalogue | 94.7 | Some(44145) | 15.3 | 45.1 | 0.0 | first-of-filter-at-offset=yes filtered_total=1589
+| אמר רבי | far | flat | generation | 92.2 | Some(34122) | 16.1 | 49.2 | 0.0 | first-of-filter-at-offset=yes filtered_total=1589
+| אמר רבי | far | flat | relevance | 93.9 | Some(278) | 19.3 | 47.3 | 0.0 | first-of-filter-at-offset=yes filtered_total=1589
+| אמר רבי | far | unified | catalogue | 67.7 | None | 14.8 | NaN | 0.0 |
+| אמר רבי | far | unified | generation | 64.8 | None | 15.8 | NaN | 0.0 |
+| אמר רבי | far | unified | relevance | 65.4 | None | 14.8 | NaN | 0.0 |
+| אמר רבי | farthest | flat | catalogue | 95.6 | Some(58686) | 12.8 | 43.1 | 0.0 | first-of-filter-at-offset=yes filtered_total=9215
+| אמר רבי | farthest | flat | generation | 99.6 | Some(35476) | 10.5 | 43.1 | 0.0 | first-of-filter-at-offset=yes filtered_total=9215
+| אמר רבי | farthest | flat | relevance | 91.8 | Some(63) | 13.1 | 7.0 | 0.3 | first-of-filter-at-offset=yes filtered_total=9215
+| אמר רבי | farthest | unified | catalogue | 74.8 | None | 13.8 | NaN | 0.0 |
+| אמר רבי | farthest | unified | generation | 66.5 | None | 12.5 | NaN | 0.0 |
+| אמר רבי | farthest | unified | relevance | 67.9 | None | 13.0 | NaN | 0.0 |
