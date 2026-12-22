@@ -15,3 +15,4 @@ done so far:
 - found gap: commentator loaded (heading section / forceLoadAll) but not shown in body (#6994 shownCommentators) -> copy injects its marker, slice fails, HTML plain. test ff103bfd7 (fails on 98f37045a), fix 511b26ed7 (isBodyAnchorLink shared with bodyAnchorLinksAt)
 running: flutter test -j 1 $(cat /tmp/w/tests.txt) on qa and base (49 files from grep selected_text_copy|reader_paragraph_copy|link_anchor_markers|bodyAnchorLinksAt|shownCommentators|buildSelectedTextCopy)
 next: counts, merge-tree vs dev + open PRs (#7669), push to fix/copy-rema-small-7945, prbody
+2026-12-22T08:29:16Z done: prbody/7945-qa 4cfdcbb; branch fix/copy-rema-small-7945 @ 511b26ed7
