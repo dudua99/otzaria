@@ -21,3 +21,9 @@ done so far:
 - FINDING: flat catalogue locate on "אמר" heap peak 348 MB per call (counting allocator), first phrase locate 518 ms / 216 MB; cause TopNComputer 2*top_n per segment with top_n=total. Fix report said <=43 MB (RSS based).
 running: cargo install flutter_rust_bridge_codegen 2.13.0 (FRB reproducibility)
 next: FRB regen diff, write prbody/7625e-qa (likely NOT READY: PERF two-pass)
+2026-12-22T09:06:26Z heartbeat
+done so far:
+- QA fix in /tmp/w/eng (uncommitted yet): locate_in flat+book order = two passes (top-1 of query AND target, then RankedBeforeCollector count). Real index: 90/90 OK; "אמר" flat cat 348MB/150ms -> 1.5MB/27ms
+- outlier 403ms explained: first facet-filtered phrase search in a process costs ~460ms also without locate (pre-existing warm-up)
+running: cargo test --release --lib with the fix
+next: commit fix to engine, regenerate engine-7625e.patch (5 commits), push wip/7625e ff, FRB check, prbody/7625e-qa
