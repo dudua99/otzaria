@@ -199,7 +199,9 @@ void main() {
       // מקביל למג"א — אותם סוגריים; מג"א בכתב מרובע, ט"ז במקורות.
       'טורי זהב על שולחן ערוך אורח חיים': (LinkAnchorTier.primary, p),
       'באר היטב אורח חיים': (LinkAnchorTier.secondary, p),
-      'שערי תשובה על שולחן ערוך אורח חיים': (LinkAnchorTier.secondary, b),
+      // מקביל לבאר היטב — אותם סוגריים (#4394, 7.12).
+      'שערי תשובה על שולחן ערוך אורח חיים': (LinkAnchorTier.secondary, p),
+      'ביאור הלכה': (LinkAnchorTier.secondary, b),
       'שער הציון': (LinkAnchorTier.secondary, p),
       'באר הגולה על שולחן ערוך אורח חיים': (LinkAnchorTier.tertiary, none),
       'יכין ברכות': (LinkAnchorTier.tertiary, none),
