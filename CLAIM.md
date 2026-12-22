@@ -5,3 +5,8 @@ instructions: QA.md + prbody/7986-fix + issue #7986
 done so far:
 - claimed
 next: review diff, fail-on-base, suites, real shots with mixed-size PDF
+heartbeat: 2026-12-22T06:45:05Z
+- fail-on-base: book_view_mixed_sizes_test dev 0/5, book_view_layout_scale_test (updated) dev 7/8; branch 13/13
+- scale test history: expectation from ypl 0bbd5d43f (doc width = max page.right); 300+6+700 keeps that intent
+running: suites (t86 list) on ../q86 and ../base-dev
+next: harness for mixed-size PDF (PdfBook(path), SetLayoutMode bookView/bookViewNoCover via context.read<PdfBookBloc>), shots before/after
