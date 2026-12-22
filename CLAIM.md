@@ -8,3 +8,8 @@ done so far:
 - commits cfb515ecd (tests, test/reports/link_target_report_dialog_test.dart) + 571617666 (fix) pushed to wip.
 next: test file branch vs base (/tmp/w/*_t.log), related suites, ui_lint, shots, prbody
 heartbeat: 2026-12-22T17:04:45Z
+heartbeat: 2026-12-22T17:18:14Z
+wip: wip/fix-7976c-v2 da860ab4e8 (history rebuilt: test commit 8f636018fa now scrolls the choice into view; wip/fix-7976c is obsolete)
+done so far: new tests 4/4 pass on branch (3 fail on dev); ui_lint 0 new; analyze/format clean. Real shots: separate agent -> qa-shots/7976c-real + prbody/7976c-shots.
+running: related suite (30 files in /tmp/w/related.txt = importers of error_report_dialog/report_messages/l10n) branch then base (worktree /home/user/base7976)
+next: counts, conflicts vs open PRs, push branch feat/link-report-no-target-7976, prbody/7976c-fix
