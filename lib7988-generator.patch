@@ -1,0 +1,148 @@
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index fa2c6f1..4e0e881 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -1468,6 +1468,12 @@ internal class SefariaBookPayloadReader(
+             if (isNumberedParagraph && output.size > lineCountBefore) {
+                 headings += Heading(title = "אות $letter", level = level, lineIndex = lineCountBefore)
+             }
++            // A dictionary entry's TOC entry is its headword, on the entry line itself.
++            if (depth == 1 && output.size > lineCountBefore) {
++                entryHeadword(bookEnTitle, output[lineCountBefore])?.let { headword ->
++                    headings += Heading(title = headword, level = level, lineIndex = lineCountBefore)
++                }
++            }
+         }
+     }
+ 
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportText.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportText.kt
+index a05be69..7436dda 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportText.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportText.kt
+@@ -78,6 +78,19 @@ private val NUMBERED_PARAGRAPH_BOOKS = setOf(
+ 
+ internal fun hasNumberedParagraphs(bookEnTitle: String): Boolean = bookEnTitle in NUMBERED_PARAGRAPH_BOOKS
+ 
++// Dictionaries whose segments are entries opening with their bold, enlarged headword
++// ("<b><big>אב</big></b> [פאטר] ..."): each entry gets a TOC entry on its own line, so
++// it can be found from Find-ref and the in-book heading search (Otzaria/otzaria#7988).
++private val HEADWORD_ENTRY_BOOKS = setOf("Sefer HeArukh")
++private val ENTRY_HEADWORD_REGEX = Regex("""^<b><big>(.+?)</big></b>""")
++
++/** The headword an entry line of a [HEADWORD_ENTRY_BOOKS] book opens with, or null. */
++internal fun entryHeadword(bookEnTitle: String, line: String): String? {
++    if (bookEnTitle !in HEADWORD_ENTRY_BOOKS) return null
++    val raw = ENTRY_HEADWORD_REGEX.find(line)?.groupValues?.get(1) ?: return null
++    return raw.replace(Regex("<[^>]+>"), "").replace('\u00A0', ' ').trim().ifEmpty { null }
++}
++
+ // Some simanim of the Mishnah Berurah (494-529) mark the seif katan as "{א}"
+ // instead of the printed "(א)".
+ private val BRACED_SEGMENT_MARKER_REGEX = Regex("""^\{([א-ת]{1,4})\}""")
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaHeadwordEntriesTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaHeadwordEntriesTest.kt
+new file mode 100644
+index 0000000..57bcfdd
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaHeadwordEntriesTest.kt
+@@ -0,0 +1,101 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import co.touchlab.kermit.Logger
++import kotlinx.coroutines.runBlocking
++import kotlinx.serialization.json.Json
++import java.nio.file.Files
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNull
++
++/**
++ * Otzaria/otzaria#7988: the entries (ערכים) of Sefer HeArukh had no TOC entries, so
++ * Find-ref and the in-book heading search could not reach them.
++ */
++class SefariaHeadwordEntriesTest {
++    @Test
++    fun arukhEntriesGetTocEntryOnTheirOwnLine() {
++        val payload = readBook("Sefer HeArukh", "ספר הערוך")
++
++        // No line is added or changed: line ids, links and bookmarks stay.
++        assertEquals(
++            listOf(
++                "<h1>ספר הערוך</h1>",
++                "<h2>פרק א</h2>",
++                "<b>אות אלף</b>",
++                "<b><big>אא</big></b>   [דאס איזט]",
++                "<b><big>אבוב רועה</big></b> פי' כלי זמר",
++                "<h2>פרק ב</h2>",
++                "<b><big>בא</big></b> ויבא",
++            ),
++            payload.lines,
++        )
++        assertEquals(
++            listOf(
++                Heading("ספר הערוך", 0, 0),
++                Heading("פרק א", 1, 1),
++                Heading("אא", 2, 3),
++                Heading("אבוב רועה", 2, 4),
++                Heading("פרק ב", 1, 5),
++                Heading("בא", 2, 6),
++            ),
++            payload.headings,
++        )
++    }
++
++    @Test
++    fun otherBooksKeepBoldOpeningsAsText() {
++        val payload = readBook("FakeBook", "ספר")
++
++        assertEquals(listOf(0, 1, 1), payload.headings.map { it.level })
++        assertNull(entryHeadword("FakeBook", "<b><big>אא</big></b> טקסט"))
++    }
++
++    @Test
++    fun headwordIsTheBoldEnlargedOpeningOnly() {
++        assertEquals("אב", entryHeadword("Sefer HeArukh", "<b><big>אב\u00A0</big></b> [פאטר]"))
++        assertNull(entryHeadword("Sefer HeArukh", "<b>אות אלף</b>"))
++        assertNull(entryHeadword("Sefer HeArukh", "טקסט <b><big>אב</big></b>"))
++    }
++
++    private fun readBook(title: String, heTitle: String) = runBlocking {
++        val tempDir = Files.createTempDirectory("seforim-headword-entries")
++        val schemaDir = Files.createDirectories(tempDir.resolve("schemas"))
++        val bookDir = Files.createDirectories(tempDir.resolve("json").resolve(title))
++        Files.writeString(schemaDir.resolve("${title.replace(' ', '_')}.json"), schemaJson(title, heTitle))
++        Files.writeString(bookDir.resolve("merged.json"), mergedJson(title, heTitle))
++
++        val reader = SefariaBookPayloadReader(
++            Json { ignoreUnknownKeys = true; coerceInputValues = true },
++            Logger.withTag("SefariaHeadwordEntriesTest"),
++        )
++        val schemaLookup = reader.buildSchemaLookup(schemaDir)
++        reader.readBooksInParallel(tempDir.resolve("json"), schemaDir, schemaLookup).single()
++    }
++
++    private fun schemaJson(title: String, heTitle: String) = """
++        {
++          "title": "$title",
++          "heTitle": "$heTitle",
++          "schema": {
++            "nodeType": "JaggedArrayNode",
++            "depth": 2,
++            "addressTypes": ["Perek", "Integer"],
++            "sectionNames": ["Chapter", "Paragraph"],
++            "title": "$title",
++            "heTitle": "$heTitle"
++          }
++        }
++    """.trimIndent()
++
++    private fun mergedJson(title: String, heTitle: String) = """
++        {
++          "title": "$title",
++          "heTitle": "$heTitle",
++          "text": [
++            ["<b>אות אלף</b>", "<b><big>אא</big></b>   [דאס איזט]", "<b><big>אבוב רועה</big></b> פי' כלי זמר"],
++            ["<b><big>בא</big></b> ויבא"]
++          ]
++        }
++    """.trimIndent()
++}
