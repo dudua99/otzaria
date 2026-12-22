@@ -16,3 +16,4 @@ next: shots v44, BODY/REPLY/VERDICT, push branch --force-with-lease (rebase allo
 2026-12-22T05:57:15Z heartbeat: suites still running; shots BEFORE run (worktree /home/user/sh @79794952a, harness integration_test/shots_4394m_test.dart, run script run_phase.sh, logs /tmp/shots)
 2026-12-22T06:14:35Z progress: real shots done qa-shots/4394m-real @ 5b036b354 (before 48/151 widths alone, after 0/151; v44, טור או"ח א). suites still running (/tmp/s_new.log /tmp/s_old.log). next: BODY/REPLY/VERDICT/REPORT, push branch with --force-with-lease, prbody
 2026-12-22T06:19:11Z heartbeat: BODY/REPLY/REPORT drafted locally; waiting for suites (~4700/7600)
+2026-12-22T06:28:54Z heartbeat: suites ~5600/7600
