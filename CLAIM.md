@@ -7,3 +7,5 @@ done so far: diff read; 7 files analyze/format clean, 77/77; mutations caught (d
 next: suites branch vs pr-8022 head, merge-tree, result
 heartbeat: 2026-12-22T18:47:48Z
 heartbeat: 2026-12-22T18:58:07Z (suites running: ~/q8022_branch.log, ~/q8022_base.log)
+done: prbody/8022t-qa 0ee644a
+at: 2026-12-22T19:02:09Z
