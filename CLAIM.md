@@ -3,3 +3,8 @@ claim qa-7945
 instructions: QA.md + prbody/7945-fix + notes/7945*.md
 wip: wip/qa-7945 (none yet)
 next: read prbody/7945-fix, checkout branch, run tests
+2026-12-22T07:57:47Z heartbeat
+wip: none (QA, no code changes yet)
+done so far:
+- read prbody/7945-fix + diff; reviewing marker injection vs reader (bodyAnchorLinksAt/shownCommentators)
+next: flutter 3.50.1 install, run new test on base/branch, probe shownCommentators case, suites
