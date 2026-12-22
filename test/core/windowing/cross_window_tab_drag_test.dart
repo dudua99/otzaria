@@ -1273,6 +1273,24 @@ void main() {
 
       expect(runner.systemDragCalls, 1);
     });
+
+    test(
+      'יציאה מטה וחזרה לרצועה שבראש המסך נשארת סידור (issue #7119)',
+      () async {
+        // בחלון ממוקסם הרצועה יושבת בתוך אזור ההתקרבות לראש המסך. החזרת
+        // כרטיסיה לרצועה אחרי יציאה מטה אינה נמסרת ל-Windows.
+        final cancelled = await startDragAt(firstTab(), 100, leftStrip: true);
+        runner.cursorY = 400;
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+        drag.setPointerLeftStrip(false, session);
+        moveToTop(20);
+        await Future<void>.delayed(settle);
+
+        expect(runner.systemDragCalls, 0, reason: 'החזרה לרצועה נחטפה');
+        expect(cancelled(), isFalse, reason: 'גרירת Flutter בוטלה');
+        expect(tabsBloc.events, isEmpty);
+      },
+    );
   });
 
   group('כרטיסיה שאינה שורדת סריאליזציה', () {
