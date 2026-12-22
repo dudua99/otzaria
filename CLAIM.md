@@ -16,3 +16,5 @@ running: suites (see previous heartbeat)
 next: wait suites; analyze/format/ui_lint; merge-tree vs open PRs; write prbody/7949-qa (REAL SHOTS NEEDED)
 heartbeat: 2026-12-22T10:20:41Z (suites still running)
 heartbeat: 2026-12-22T10:30:36Z (suites ~7.7k tests, still running)
+done: prbody/7949-qa 55b89b35f82f36e062c2db9a63308166b6831660 (READY, REAL SHOTS NEEDED)
+time: 2026-12-22T10:56:09Z
