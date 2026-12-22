@@ -14,3 +14,4 @@ heartbeat: 2026-12-22T15:05:23Z
 - real v41 check (scratch test, not committed): branch finds personal book for 'ראשונים בענין' (era path returns 'תשובות רבנו יעקב - בענין תפלה' only on dev)
 - merge-tree vs 45 open PRs: no new conflict
 next: wait suites (/tmp/w/suite.sh branch+base), base scratch run, write BODY/VERDICT, push fix/find-ref-personal-title-prefix-7973 + prbody/7973b-fix
+done: prbody/7973b-fix bfb8c8ff6 (2026-12-22T15:15:51Z)
