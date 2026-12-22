@@ -1,0 +1,9 @@
+NOT READY
+NEEDS REPORT: דוח מהתוכנה מגרסה שכוללת d14c18b9a1 (3.12, אבחון לוח מגע; עדיין אין תג שחרור שמכיל אותו — רק בניות 0.9.99), שנשלח מיד אחרי "ריצה" בגלילה בתצוגה רגילה. בדוח לחפש context.panZoomGestures (10 המחוות האחרונות): dy, events, ms, maxStepDy. מחווה עם מעט אירועים בזמן קצר (למשל events≤3, ms≤20, dy≈100) = תנופת framework חזקה; מחווה ארוכה עם dy גדול = לא זה.
+- המנוע (Flutter 3.50.1, engine/src/flutter/shell/platform/windows/direct_manipulation.cc:65-160): ב-RUNNING→INERTIA נשלח PointerPanZoomEnd, ובזמן INERTIA לא נשלח שום עדכון (OnContentUpdated בודק !during_inertia_); בסוף האינרציה נשלח רק ScrollInertiaCancel. כלומר אין שני מקורות תנופה — התנופה היחידה היא fling של ה-framework מהמהירות ברגע ההרמה. "ממשיך לגלול אחרי הרמת האצבעות" = ההתנהגות המתוכננת של Flutter (ClampingScrollSimulation, כמו Android).
+- מהירות: VelocityTracker.withKind ב-Windows (scroll_configuration.dart:213-225), _minSampleSize=3, עצירה אחרי פער 40ms (velocity_tracker.dart:142,145). התחלה + 2 עדכונים בהפרש 8ms מספיקים ל-fling של ~6000px/s.
+- שחזור (probe_fling_test.dart בענף הזה, לא קוד לאפליקציה): פריטים 60/2500px, מחוות trackpad אמיתית (TestPointer trackpad panZoomStart/Update/End):
+  150px ב-10 עדכונים/150ms → 344px; 300px/150ms → 947px; 100px ב-2 עדכונים/16ms → 4781px (פי 48); 300px עם פערי 50ms → 300px (אין fling).
+  ListView רגיל ו-ScrollablePositionedList של האפליקציה (positioned_sliver_list 0.2.5) — אותן תוצאות סופיות בדיוק. כלומר הקוד של האפליקציה (רשימת הספר, TabSwipeDetector/TabContentVerticalDragRecognizer, AppScrollbar שמטפל רק ברצועת הפס) לא מוסיף תנופה.
+- מסקנה: אין באג מוכח בקוד שלנו; אם הדוח יראה מחוות קצרות-מהירות, זו שאלת עוצמת ה-fling של trackpad ב-Windows (framework). תיקון אפשרי אז (בלי הגדרה): VelocityTracker/פיזיקה ייעודיים ל-PointerDeviceKind.trackpad ב-EdgeScrollbarBehavior — החלטת מתחזקים, לא ניחוש.
+- אין ענף תיקון, אין שינוי קוד. אין הגדרה חדשה.
