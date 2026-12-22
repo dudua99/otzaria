@@ -1,0 +1,115 @@
+From 585f68721767e8c4eb58b27866e413b16268f7dc Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 12:11:22 +0000
+Subject: [PATCH 5/6] =?UTF-8?q?=D7=94=D7=93=D7=92=D7=A9=D7=94=20=D7=91-PDF?=
+ =?UTF-8?q?:=20=D7=97=D7=9C=D7=95=D7=A4=D7=94=20=D7=A8=D7=91-=D7=9E=D7=99?=
+ =?UTF-8?q?=D7=9C=D7=99=D7=AA=20=D7=A6=D7=95=D7=91=D7=A2=D7=AA=20=D7=90?=
+ =?UTF-8?q?=D7=AA=20=D7=94=D7=9E=D7=99=D7=9C=D7=99=D7=9D=20(Otzaria/otzari?=
+ =?UTF-8?q?a#6351)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+PreparedHighlightMatcher::from_alternatives בונה קבוצות בלי pdf_word_slots,
+ולכן find_pdf_word_matches החזיר רשימה ריקה. במסך החיפוש של PDF לא נצבע
+דבר, גם לא המילה שהוקלדה. עכשיו כל קבוצה נבדקת עם המילים שלה.
+
+Signed-off-by: dudua99 <99@9900.co.il>
+---
+ rust/src/api/search_engine.rs |  2 +-
+ rust/src/display_highlight.rs | 31 +++++++++++++++++++++++++++++++
+ rust/src/highlight_matcher.rs | 22 +++++++++++++++++++++-
+ 3 files changed, 53 insertions(+), 2 deletions(-)
+
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index f598e7e..49adb46 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -3789,7 +3789,7 @@ impl HighlightMatcher {
+         convert_highlight_matches(self.plan.find_pdf_word_matches(
+             &data,
+             &require_token_boundaries,
+-            |word_count| mode.min_words(word_count),
++            &|word_count| mode.min_words(word_count),
+         ))
+     }
+ }
+diff --git a/rust/src/display_highlight.rs b/rust/src/display_highlight.rs
+index 266333a..7365667 100644
+--- a/rust/src/display_highlight.rs
++++ b/rust/src/display_highlight.rs
+@@ -1720,6 +1720,37 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn multi_word_alternative_paints_pdf_words() {
++        // מסך החיפוש ב-PDF צובע מילים דרך find_pdf_word_matches: גם המילה
++        // שהוקלדה וגם הביטוי החלופי נצבעים (Otzaria/otzaria#6351).
++        let hl = build_display_highlight_from_terms(
++            "בשנת י\"א למלכו",
++            0,
++            &HashMap::new(),
++            &HashMap::from([(1u32, vec!["אחד עשר".to_string()])]),
++            &HashMap::new(),
++            &[
++                vec!["בשנת".to_string()],
++                vec!["י\"א".to_string()],
++                vec!["למלכו".to_string()],
++            ],
++            false,
++        )
++        .unwrap();
++        let all = |n: usize| n;
++        let typed =
++            hl.matcher
++                .find_pdf_word_matches("בשנת י\"א למלכו", &hl.word_boundary_eligible, &all);
++        assert_eq!(typed.len(), 3);
++        let phrase = hl.matcher.find_pdf_word_matches(
++            "בשנת אחד עשר למלכו",
++            &hl.word_boundary_eligible,
++            &all,
++        );
++        assert_eq!(phrase.len(), 4);
++    }
++
+     #[test]
+     fn multi_word_alternative_paints_with_matched_terms_too() {
+         let hl = build_display_highlight_from_terms(
+diff --git a/rust/src/highlight_matcher.rs b/rust/src/highlight_matcher.rs
+index e9c6df3..512d2d8 100644
+--- a/rust/src/highlight_matcher.rs
++++ b/rust/src/highlight_matcher.rs
+@@ -340,8 +340,28 @@ impl PreparedHighlightMatcher {
+         &self,
+         data: &str,
+         require_boundaries: &[bool],
+-        min_words: impl FnOnce(usize) -> usize,
++        min_words: &dyn Fn(usize) -> usize,
+     ) -> Vec<Match> {
++        // חלופות-ביטוי: לכל שכתוב מילים משלו, וצובעים כל קבוצה שנמצאה.
++        if self.any_group {
++            let mut offset = 0;
++            let mut ranges = Vec::new();
++            for group in &self.groups {
++                let end = offset + group.boundary_eligible.len();
++                let boundaries = require_boundaries.get(offset..end).unwrap_or(&[]);
++                ranges.extend(
++                    group
++                        .find_pdf_word_matches(data, boundaries, min_words)
++                        .into_iter()
++                        .map(|m| Range {
++                            start: m.start,
++                            end: m.end,
++                        }),
++                );
++                offset = end;
++            }
++            return Self::word_matches(ranges);
++        }
+         let mut text = MappedText::default();
+         let mut line_ends = Vec::new();
+         let mut end = 0;
+-- 
+2.43.0
+
