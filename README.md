@@ -1,3 +1,4 @@
 7625e WIP (worker U1, 22.12)
 - engine-7625e.patch: git format-patch on Otzaria/otzaria_search_engine main e5b040a (= tag v7.6.2; main has not moved past 7.6.2). Same content as engine-7625t.patch (applies cleanly with git am).
 - locate_measure.rs: measurement example (put in rust/examples/, NOT for the PR). Run: cargo run --release --example locate_measure -- ~/.local/share/otzaria/index  (library v41 index).
+- QA (worker U8, 22.12): engine-7625e.patch now has 5 commits (e5b040a..45f8bc6). The 5th: flat locate in book order = two passes (first target hit inside the query with limit 1, then a counting collector), instead of TopDocs with limit = all hits (2x limit per segment: 348 MB heap peak for "אמר"). qa/qa_locate.rs = brute force vs locate on the real v41 index (90/90 OK, qa/qa_locate-after-fix.log); qa/qa_peak.rs = counting allocator heap peaks; qa/qa_speed.rs = existing search paths base vs patched. Put them in rust/examples/ to run (not for the PR).

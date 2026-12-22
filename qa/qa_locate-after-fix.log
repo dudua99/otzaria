@@ -1,0 +1,93 @@
+query 'אמר רבי' total=67902
+LOC q='אמר רבי' target=/הלכה n_target=3835 flat cat locate=Some(40310) brute=Some(40310) scanned=40310 locate_ms=93.3 => OK
+LOC q='אמר רבי' target=/הלכה n_target=3835 flat gen locate=Some(15677) brute=Some(15677) scanned=15677 locate_ms=100.7 => OK
+LOC q='אמר רבי' target=/הלכה n_target=3835 flat rel locate=Some(32) brute=Some(32) scanned=32 locate_ms=130.7 => OK
+LOC q='אמר רבי' target=/הלכה n_target=3835 identical cat locate=Some(10976) brute=Some(10976) scanned=10976 locate_ms=104.2 => OK
+LOC q='אמר רבי' target=/הלכה n_target=3835 identical gen locate=Some(581) brute=Some(581) scanned=581 locate_ms=112.0 => OK
+LOC q='אמר רבי' target=/הלכה n_target=3835 identical rel locate=Some(32) brute=Some(32) scanned=32 locate_ms=104.1 => OK
+LOC q='אמר רבי' target=/הלכה n_target=3835 section cat locate=Some(23861) brute=Some(23861) scanned=23861 locate_ms=93.4 => OK
+LOC q='אמר רבי' target=/הלכה n_target=3835 section gen locate=Some(6647) brute=Some(6647) scanned=6647 locate_ms=94.8 => OK
+LOC q='אמר רבי' target=/הלכה n_target=3835 section rel locate=Some(32) brute=Some(32) scanned=32 locate_ms=95.2 => OK
+LOC q='אמר רבי' target=/שו״ת n_target=1589 flat cat locate=Some(44145) brute=Some(44145) scanned=44145 locate_ms=81.1 => OK
+LOC q='אמר רבי' target=/שו״ת n_target=1589 flat gen locate=Some(34122) brute=Some(34122) scanned=34122 locate_ms=82.2 => OK
+LOC q='אמר רבי' target=/שו״ת n_target=1589 flat rel locate=Some(278) brute=Some(278) scanned=278 locate_ms=127.1 => OK
+LOC q='אמר רבי' target=/שו״ת n_target=1589 identical cat locate=Some(10807) brute=Some(10807) scanned=10807 locate_ms=91.6 => OK
+LOC q='אמר רבי' target=/שו״ת n_target=1589 identical gen locate=Some(412) brute=Some(412) scanned=412 locate_ms=98.8 => OK
+LOC q='אמר רבי' target=/שו״ת n_target=1589 identical rel locate=Some(266) brute=Some(266) scanned=266 locate_ms=102.9 => OK
+LOC q='אמר רבי' target=/שו״ת n_target=1589 section cat locate=Some(27119) brute=Some(27119) scanned=27119 locate_ms=108.8 => OK
+LOC q='אמר רבי' target=/שו״ת n_target=1589 section gen locate=Some(17703) brute=Some(17703) scanned=17703 locate_ms=96.8 => OK
+LOC q='אמר רבי' target=/שו״ת n_target=1589 section rel locate=Some(267) brute=Some(267) scanned=267 locate_ms=93.9 => OK
+LOC q='אמר רבי' target=/ספרות עזר n_target=9215 flat cat locate=Some(58686) brute=Some(58686) scanned=58686 locate_ms=100.3 => OK
+LOC q='אמר רבי' target=/ספרות עזר n_target=9215 flat gen locate=Some(35476) brute=Some(35476) scanned=35476 locate_ms=94.8 => OK
+LOC q='אמר רבי' target=/ספרות עזר n_target=9215 flat rel locate=Some(63) brute=Some(63) scanned=63 locate_ms=132.3 => OK
+LOC q='אמר רבי' target=/ספרות עזר n_target=9215 identical cat locate=Some(13207) brute=Some(13207) scanned=13207 locate_ms=112.8 => OK
+LOC q='אמר רבי' target=/ספרות עזר n_target=9215 identical gen locate=Some(2813) brute=Some(2813) scanned=2813 locate_ms=107.0 => OK
+LOC q='אמר רבי' target=/ספרות עזר n_target=9215 identical rel locate=Some(61) brute=Some(61) scanned=61 locate_ms=102.3 => OK
+LOC q='אמר רבי' target=/ספרות עזר n_target=9215 section cat locate=Some(33533) brute=Some(33533) scanned=33533 locate_ms=91.0 => OK
+LOC q='אמר רבי' target=/ספרות עזר n_target=9215 section gen locate=Some(18422) brute=Some(18422) scanned=18422 locate_ms=122.0 => OK
+LOC q='אמר רבי' target=/ספרות עזר n_target=9215 section rel locate=Some(62) brute=Some(62) scanned=62 locate_ms=96.8 => OK
+LOC q='אמר רבי' target=/תלמוד בבלי n_target=22865 flat cat locate=Some(10708) brute=Some(10708) scanned=10708 locate_ms=123.0 => OK
+LOC q='אמר רבי' target=/תלמוד בבלי n_target=22865 flat gen locate=Some(296) brute=Some(296) scanned=296 locate_ms=117.4 => OK
+LOC q='אמר רבי' target=/תלמוד בבלי n_target=22865 flat rel locate=Some(0) brute=Some(0) scanned=0 locate_ms=143.5 => OK
+LOC q='אמר רבי' target=/תלמוד בבלי n_target=22865 identical cat locate=Some(3872) brute=Some(3872) scanned=3872 locate_ms=120.8 => OK
+LOC q='אמר רבי' target=/תלמוד בבלי n_target=22865 identical gen locate=Some(296) brute=Some(296) scanned=296 locate_ms=124.5 => OK
+LOC q='אמר רבי' target=/תלמוד בבלי n_target=22865 identical rel locate=Some(0) brute=Some(0) scanned=0 locate_ms=127.0 => OK
+LOC q='אמר רבי' target=/תלמוד בבלי n_target=22865 section cat locate=Some(5766) brute=Some(5766) scanned=5766 locate_ms=117.4 => OK
+LOC q='אמר רבי' target=/תלמוד בבלי n_target=22865 section gen locate=Some(215) brute=Some(215) scanned=215 locate_ms=122.4 => OK
+LOC q='אמר רבי' target=/תלמוד בבלי n_target=22865 section rel locate=Some(0) brute=Some(0) scanned=0 locate_ms=116.9 => OK
+LOC q='אמר רבי' target=/תנ״ך/תורה n_target=0 flat cat locate=None brute=None scanned=67902 locate_ms=22.6 => OK
+LOC q='אמר רבי' target=/תנ״ך/תורה n_target=0 flat gen locate=None brute=None scanned=67902 locate_ms=19.8 => OK
+LOC q='אמר רבי' target=/תנ״ך/תורה n_target=0 flat rel locate=None brute=None scanned=67902 locate_ms=8.5 => OK
+LOC q='אמר רבי' target=/תנ״ך/תורה n_target=0 identical cat locate=None brute=None scanned=50000 locate_ms=8.3 => OK
+LOC q='אמר רבי' target=/תנ״ך/תורה n_target=0 identical gen locate=None brute=None scanned=50000 locate_ms=11.5 => OK
+LOC q='אמר רבי' target=/תנ״ך/תורה n_target=0 identical rel locate=None brute=None scanned=50000 locate_ms=10.7 => OK
+LOC q='אמר רבי' target=/תנ״ך/תורה n_target=0 section cat locate=None brute=None scanned=37877 locate_ms=12.5 => OK
+LOC q='אמר רבי' target=/תנ״ך/תורה n_target=0 section gen locate=None brute=None scanned=37877 locate_ms=11.4 => OK
+LOC q='אמר רבי' target=/תנ״ך/תורה n_target=0 section rel locate=None brute=None scanned=37877 locate_ms=12.5 => OK
+query 'קל וחומר' total=7963
+LOC q='קל וחומר' target=/הלכה n_target=746 flat cat locate=Some(4721) brute=Some(4721) scanned=4721 locate_ms=25.6 => OK
+LOC q='קל וחומר' target=/הלכה n_target=746 flat gen locate=Some(588) brute=Some(588) scanned=588 locate_ms=34.3 => OK
+LOC q='קל וחומר' target=/הלכה n_target=746 flat rel locate=Some(173) brute=Some(173) scanned=173 locate_ms=31.9 => OK
+LOC q='קל וחומר' target=/הלכה n_target=746 identical cat locate=Some(1900) brute=Some(1900) scanned=1900 locate_ms=27.6 => OK
+LOC q='קל וחומר' target=/הלכה n_target=746 identical gen locate=Some(588) brute=Some(588) scanned=588 locate_ms=26.9 => OK
+LOC q='קל וחומר' target=/הלכה n_target=746 identical rel locate=Some(183) brute=Some(183) scanned=183 locate_ms=26.7 => OK
+LOC q='קל וחומר' target=/הלכה n_target=746 section cat locate=Some(3810) brute=Some(3810) scanned=3810 locate_ms=30.5 => OK
+LOC q='קל וחומר' target=/הלכה n_target=746 section gen locate=Some(436) brute=Some(436) scanned=436 locate_ms=35.9 => OK
+LOC q='קל וחומר' target=/הלכה n_target=746 section rel locate=Some(170) brute=Some(170) scanned=170 locate_ms=32.4 => OK
+LOC q='קל וחומר' target=/שו״ת n_target=521 flat cat locate=Some(5467) brute=Some(5467) scanned=5467 locate_ms=19.2 => OK
+LOC q='קל וחומר' target=/שו״ת n_target=521 flat gen locate=Some(2575) brute=Some(2575) scanned=2575 locate_ms=27.9 => OK
+LOC q='קל וחומר' target=/שו״ת n_target=521 flat rel locate=Some(104) brute=Some(104) scanned=104 locate_ms=26.2 => OK
+LOC q='קל וחומר' target=/שו״ת n_target=521 identical cat locate=Some(4606) brute=Some(4606) scanned=4606 locate_ms=22.8 => OK
+LOC q='קל וחומר' target=/שו״ת n_target=521 identical gen locate=Some(2257) brute=Some(2257) scanned=2257 locate_ms=20.7 => OK
+LOC q='קל וחומר' target=/שו״ת n_target=521 identical rel locate=Some(112) brute=Some(112) scanned=112 locate_ms=25.1 => OK
+LOC q='קל וחומר' target=/שו״ת n_target=521 section cat locate=Some(4490) brute=Some(4490) scanned=4490 locate_ms=24.2 => OK
+LOC q='קל וחומר' target=/שו״ת n_target=521 section gen locate=Some(2273) brute=Some(2273) scanned=2273 locate_ms=29.0 => OK
+LOC q='קל וחומר' target=/שו״ת n_target=521 section rel locate=Some(103) brute=Some(103) scanned=103 locate_ms=25.5 => OK
+LOC q='קל וחומר' target=/ספרות עזר n_target=1068 flat cat locate=Some(6895) brute=Some(6895) scanned=6895 locate_ms=20.7 => OK
+LOC q='קל וחומר' target=/ספרות עזר n_target=1068 flat gen locate=Some(2798) brute=Some(2798) scanned=2798 locate_ms=22.1 => OK
+LOC q='קל וחומר' target=/ספרות עזר n_target=1068 flat rel locate=Some(6) brute=Some(6) scanned=6 locate_ms=26.7 => OK
+LOC q='קל וחומר' target=/ספרות עזר n_target=1068 identical cat locate=Some(6564) brute=Some(6564) scanned=6564 locate_ms=21.3 => OK
+LOC q='קל וחומר' target=/ספרות עזר n_target=1068 identical gen locate=Some(2480) brute=Some(2480) scanned=2480 locate_ms=20.7 => OK
+LOC q='קל וחומר' target=/ספרות עזר n_target=1068 identical rel locate=Some(6) brute=Some(6) scanned=6 locate_ms=20.1 => OK
+LOC q='קל וחומר' target=/ספרות עזר n_target=1068 section cat locate=Some(5709) brute=Some(5709) scanned=5709 locate_ms=32.6 => OK
+LOC q='קל וחומר' target=/ספרות עזר n_target=1068 section gen locate=Some(2467) brute=Some(2467) scanned=2467 locate_ms=23.0 => OK
+LOC q='קל וחומר' target=/ספרות עזר n_target=1068 section rel locate=Some(5) brute=Some(5) scanned=5 locate_ms=20.3 => OK
+LOC q='קל וחומר' target=/תלמוד בבלי n_target=3349 flat cat locate=Some(1241) brute=Some(1241) scanned=1241 locate_ms=28.1 => OK
+LOC q='קל וחומר' target=/תלמוד בבלי n_target=3349 flat gen locate=Some(0) brute=Some(0) scanned=0 locate_ms=26.9 => OK
+LOC q='קל וחומר' target=/תלמוד בבלי n_target=3349 flat rel locate=Some(0) brute=Some(0) scanned=0 locate_ms=30.2 => OK
+LOC q='קל וחומר' target=/תלמוד בבלי n_target=3349 identical cat locate=Some(1241) brute=Some(1241) scanned=1241 locate_ms=28.1 => OK
+LOC q='קל וחומר' target=/תלמוד בבלי n_target=3349 identical gen locate=Some(0) brute=Some(0) scanned=0 locate_ms=28.0 => OK
+LOC q='קל וחומר' target=/תלמוד בבלי n_target=3349 identical rel locate=Some(0) brute=Some(0) scanned=0 locate_ms=40.2 => OK
+LOC q='קל וחומר' target=/תלמוד בבלי n_target=3349 section cat locate=Some(1061) brute=Some(1061) scanned=1061 locate_ms=36.3 => OK
+LOC q='קל וחומר' target=/תלמוד בבלי n_target=3349 section gen locate=Some(0) brute=Some(0) scanned=0 locate_ms=35.7 => OK
+LOC q='קל וחומר' target=/תלמוד בבלי n_target=3349 section rel locate=Some(0) brute=Some(0) scanned=0 locate_ms=32.9 => OK
+LOC q='קל וחומר' target=/תנ״ך/תורה n_target=0 flat cat locate=None brute=None scanned=7963 locate_ms=11.5 => OK
+LOC q='קל וחומר' target=/תנ״ך/תורה n_target=0 flat gen locate=None brute=None scanned=7963 locate_ms=8.8 => OK
+LOC q='קל וחומר' target=/תנ״ך/תורה n_target=0 flat rel locate=None brute=None scanned=7963 locate_ms=5.8 => OK
+LOC q='קל וחומר' target=/תנ״ך/תורה n_target=0 identical cat locate=None brute=None scanned=7622 locate_ms=6.2 => OK
+LOC q='קל וחומר' target=/תנ״ך/תורה n_target=0 identical gen locate=None brute=None scanned=7622 locate_ms=6.8 => OK
+LOC q='קל וחומר' target=/תנ״ך/תורה n_target=0 identical rel locate=None brute=None scanned=7622 locate_ms=5.9 => OK
+LOC q='קל וחומר' target=/תנ״ך/תורה n_target=0 section cat locate=None brute=None scanned=6586 locate_ms=7.0 => OK
+LOC q='קל וחומר' target=/תנ״ך/תורה n_target=0 section gen locate=None brute=None scanned=6586 locate_ms=7.2 => OK
+LOC q='קל וחומר' target=/תנ״ך/תורה n_target=0 section rel locate=None brute=None scanned=6586 locate_ms=6.7 => OK
+BAD=0
