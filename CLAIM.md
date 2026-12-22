@@ -13,3 +13,5 @@ heartbeat: 2026-12-22T18:17:51Z
 attempt2 (SIGSTOP 5 min + drop_caches): after-wake searches 11-17 ms - no stall.
 attempt3 (whole process swapped out via memory cgroup: RSS 28MB, anon 40kB, swap 337MB; then CONT): first search 348 ms, then 41/154/27/25 ms. Now running: title search every 5 s during full runIndexing, 2 CPUs, 4G cgroup (~15 min). Re-run: ~/run2.sh + ~/drive2.sh (in wip).
 heartbeat: 2026-12-22T18:24:01Z
+done: prbody/7877z-fix 3252717 (wip/fix-7877z bbb0f6b)
+at: 2026-12-22T18:31:11Z
