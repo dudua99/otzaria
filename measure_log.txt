@@ -1,0 +1,111 @@
+# dev run
+[J] settings[first] wheel4: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[first] wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] settings[first] wheel50: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[first] wheel50: frames=144 moved=450.50 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=36 delta[min=0.500 max=50.000 n=10]
+[J] settings[first] trackpad0.5: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[first] trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] settings[first] trackpad0.3: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[first] trackpad0.3: frames=150 moved=45.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=137 delta[min=0.300 max=0.300 n=150]
+[J] settings[תצוגה] wheel4: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[תצוגה] wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] settings[תצוגה] wheel50: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[תצוגה] wheel50: frames=144 moved=450.50 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=36 delta[min=0.500 max=50.000 n=10]
+[J] settings[תצוגה] trackpad0.5: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[תצוגה] trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] settings[תצוגה] trackpad0.3: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[תצוגה] trackpad0.3: frames=150 moved=45.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=137 delta[min=0.300 max=0.300 n=150]
+[J] settings[ספרייה] wheel4: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[ספרייה] wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] settings[ספרייה] wheel50: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[ספרייה] wheel50: frames=144 moved=450.50 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=36 delta[min=0.500 max=50.000 n=10]
+[J] settings[ספרייה] trackpad0.5: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[ספרייה] trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] settings[ספרייה] trackpad0.3: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[ספרייה] trackpad0.3: frames=150 moved=45.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=137 delta[min=0.300 max=0.300 n=150]
+[J] settings tab "כללי" not found
+[J] settings[מערכת] wheel4: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=951.5 texts=8 dpr=1.0
+[J] settings[מערכת] wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] settings[מערכת] wheel50: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=951.5 texts=8 dpr=1.0
+[J] settings[מערכת] wheel50: frames=144 moved=600.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=50.000 max=50.000 n=12]
+[J] settings[מערכת] trackpad0.5: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=951.5 texts=8 dpr=1.0
+[J] settings[מערכת] trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] settings[מערכת] trackpad0.3: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=951.5 texts=8 dpr=1.0
+[J] settings[מערכת] trackpad0.3: frames=150 moved=45.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=137 delta[min=0.300 max=0.300 n=150]
+[J] settings tab "קיצורי מקלדת" not found
+[J] reading panel scrollables=1
+[J] readingPanel wheel4: viewport=Rect.fromLTRB(26.0, 107.0, 344.0, 740.0) maxExtent=1131.0 texts=8 dpr=1.0
+[J] readingPanel wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] readingPanel wheel50: viewport=Rect.fromLTRB(26.0, 107.0, 344.0, 740.0) maxExtent=1131.0 texts=8 dpr=1.0
+[J] readingPanel wheel50: frames=144 moved=600.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=50.000 max=50.000 n=12]
+[J] readingPanel trackpad0.5: viewport=Rect.fromLTRB(26.0, 107.0, 344.0, 740.0) maxExtent=1131.0 texts=8 dpr=1.0
+[J] readingPanel trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] pdf ready=true
+[J] pdf start zoom=2.093 tx=0.00 ty=0.00 viewer=Rect.fromLTRB(0.0, 96.0, 1279.0, 768.0)
+[J] pdf ZoomIn#0: zoom=1.100 tx=303.45 ty=0.00 movingFrames=0 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=0.00
+[J] pdf ZoomIn#1: zoom=1.210 tx=269.84 ty=-33.60 movingFrames=2 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=20.03
+[J] pdf ZoomIn#2: zoom=1.331 tx=232.88 ty=-70.56 movingFrames=2 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=22.03
+[J] pdf ctrlWheelZoom#0: zoom=1.436 tx=200.79 ty=-102.65 movingFrames=7 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=16.01
+[J] pdf ctrlWheelZoom#1: zoom=1.549 tx=166.16 ty=-137.27 movingFrames=7 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=27.63
+[J] pdf wheel4 x60: zoom=1.549 tx=166.16 ty=-137.27 movingFrames=0 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=0.00
+[J] pdf wheel4.0 x40: zoom=1.549 tx=166.16 ty=-297.27 reversalsY=0 maxStepY=3.66
+[J] pdf wheel50.0 x40: zoom=1.549 tx=166.16 ty=-2297.27 reversalsY=0 maxStepY=44.84
+[J] pdf trackpad end fling: zoom=1.549 tx=166.16 ty=-2372.27 movingFrames=1 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=0.10
+[J] pdf trackpad0.5 x150: zoom=1.549 tx=166.16 ty=-2372.27 reversalsY=0 maxStepY=3.59
+[J] finished
+
+# fix run
+[J] settings[first] wheel4: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[first] wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] settings[first] wheel50: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[first] wheel50: frames=144 moved=450.50 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=36 delta[min=0.500 max=50.000 n=10]
+[J] settings[first] trackpad0.5: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[first] trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] settings[first] trackpad0.3: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[first] trackpad0.3: frames=150 moved=45.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=137 delta[min=0.300 max=0.300 n=150]
+[J] settings[תצוגה] wheel4: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[תצוגה] wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] settings[תצוגה] wheel50: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[תצוגה] wheel50: frames=144 moved=450.50 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=36 delta[min=0.500 max=50.000 n=10]
+[J] settings[תצוגה] trackpad0.5: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[תצוגה] trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] settings[תצוגה] trackpad0.3: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[תצוגה] trackpad0.3: frames=150 moved=45.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=137 delta[min=0.300 max=0.300 n=150]
+[J] settings[ספרייה] wheel4: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[ספרייה] wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] settings[ספרייה] wheel50: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[ספרייה] wheel50: frames=144 moved=450.50 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=36 delta[min=0.500 max=50.000 n=10]
+[J] settings[ספרייה] trackpad0.5: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[ספרייה] trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] settings[ספרייה] trackpad0.3: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=450.5 texts=8 dpr=1.0
+[J] settings[ספרייה] trackpad0.3: frames=150 moved=45.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=137 delta[min=0.300 max=0.300 n=150]
+[J] settings tab "כללי" not found
+[J] settings[מערכת] wheel4: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=951.5 texts=8 dpr=1.0
+[J] settings[מערכת] wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] settings[מערכת] wheel50: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=951.5 texts=8 dpr=1.0
+[J] settings[מערכת] wheel50: frames=144 moved=600.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=50.000 max=50.000 n=12]
+[J] settings[מערכת] trackpad0.5: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=951.5 texts=8 dpr=1.0
+[J] settings[מערכת] trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] settings[מערכת] trackpad0.3: viewport=Rect.fromLTRB(0.0, 108.0, 1081.0, 768.0) maxExtent=951.5 texts=8 dpr=1.0
+[J] settings[מערכת] trackpad0.3: frames=150 moved=45.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=137 delta[min=0.300 max=0.300 n=150]
+[J] settings tab "קיצורי מקלדת" not found
+[J] reading panel scrollables=1
+[J] readingPanel wheel4: viewport=Rect.fromLTRB(26.0, 107.0, 344.0, 740.0) maxExtent=1131.0 texts=8 dpr=1.0
+[J] readingPanel wheel4: frames=120 moved=240.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=4.000 max=4.000 n=60]
+[J] readingPanel wheel50: viewport=Rect.fromLTRB(26.0, 107.0, 344.0, 740.0) maxExtent=1131.0 texts=8 dpr=1.0
+[J] readingPanel wheel50: frames=144 moved=600.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=0 delta[min=50.000 max=50.000 n=12]
+[J] readingPanel trackpad0.5: viewport=Rect.fromLTRB(26.0, 107.0, 344.0, 740.0) maxExtent=1131.0 texts=8 dpr=1.0
+[J] readingPanel trackpad0.5: frames=150 moved=75.00 reversals=0 textMismatchFrames=0 maxMismatch=0.000 leftShiftFrames=0 maxLeftShift=0.000 extentChanges=0 fractionalPhysPixFrames=75 delta[min=0.500 max=0.500 n=150]
+[J] pdf ready=true
+[J] pdf start zoom=2.093 tx=0.00 ty=0.00 viewer=Rect.fromLTRB(0.0, 96.0, 1279.0, 768.0)
+[J] pdf ZoomIn#0: zoom=2.303 tx=-63.95 ty=-33.60 movingFrames=2 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=32.77
+[J] pdf ZoomIn#1: zoom=2.533 tx=-134.30 ty=-70.56 movingFrames=1 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=36.96
+[J] pdf ZoomIn#2: zoom=2.786 tx=-211.67 ty=-111.22 movingFrames=1 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=40.66
+[J] pdf ctrlWheelZoom#0: zoom=3.006 tx=-278.86 ty=-146.51 movingFrames=3 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=35.14
+[J] pdf ctrlWheelZoom#1: zoom=3.243 tx=-351.34 ty=-184.60 movingFrames=5 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=32.93
+[J] pdf wheel4 x60: zoom=3.243 tx=-351.34 ty=-184.60 movingFrames=0 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=0.00
+[J] pdf wheel4.0 x40: zoom=3.243 tx=-351.34 ty=-344.60 reversalsY=0 maxStepY=2.72
+[J] pdf wheel50.0 x40: zoom=3.243 tx=-351.34 ty=-2344.60 reversalsY=0 maxStepY=49.98
+[J] pdf trackpad end fling: zoom=3.243 tx=-351.34 ty=-2419.60 movingFrames=1 reversalsY=0 reversalsX=0 scaleReversals=0 maxStepY=0.03
+[J] pdf trackpad0.5 x150: zoom=3.243 tx=-351.34 ty=-2419.60 reversalsY=0 maxStepY=4.61
+[J] finished
