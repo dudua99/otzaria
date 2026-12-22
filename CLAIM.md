@@ -11,3 +11,4 @@ heartbeat: 2026-12-22T05:58:49Z
 - Alt+Right default: removed by ypl 394738c9d (11.11) "preserve shortcuts..." — test 'קיצור קדימה אופציונלי שומר על Alt+Right שהוקצה להתאמת PDF' (users who assigned Alt+Right to fit-PDF keep it, no conflict). Do not change.
 running: suite 172 files on ../q87 (combo) and ../base-dev
 next: analyze/format/ui_lint, merge-tree vs open PRs, real-app: settings shortcuts rows before/after + Alt+Left in text book
+heartbeat: 2026-12-22T06:13:58Z (loop)
