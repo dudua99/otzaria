@@ -13,3 +13,4 @@ heartbeat: 2026-12-22T16:05:38Z
 running: /tmp CI script (fmt, clippy default+mock, cargo test --all-targets default+mock) ~30-60 min; re-run: see rust-quality.yml
 next: 100x loop of new tests under load, measurement with proto bench adapted, merge-tree vs engine PRs #123 #125 #126, prbody/7783e-fix
 heartbeat: 2026-12-22T16:20:41Z (loop)
+done: prbody/7783e-fix 18a9322 (engine branch feat/compaction-without-engine-lock-7783 @ 7165cac, patches 0001-0005)
