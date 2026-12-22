@@ -8,3 +8,4 @@ next: read notes, reproduce
 next: write lib/core/windowing/windows_touch_keyboard.dart + test, runner touch_keyboard.cpp
 2026-12-22T18:10:44Z heartbeat: wip/fix-6563z 37acb37ec (test cda832589 fails on dev: missing WindowsTouchKeyboard; 10/10 pass on fix). touch_keyboard.cpp syntax-checked with mingw + SDK stub (mingw lacks inputpaneinterop.h). Flutter at /root/flutter, rust 1.99.0 + libgtk-3-dev needed for flutter test.
 next: related suites test/core/windowing + test/installer branch vs base (/root/wt/base), ui_lint, merge-tree, prbody/6563z-fix with WINDOWS-LOCAL-CHECK
+2026-12-22T18:19:04Z done: prbody/6563z-fix 1abeb9b (READY + WINDOWS-LOCAL-CHECK; branch fix/windows-touch-keyboard-6563 @ 37acb37ec6)
