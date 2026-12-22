@@ -1,0 +1,215 @@
+[SHOTS] scen=AC height=900 paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+[SHOTS] A: daf yomi tooltips=[פתח דף יומי: תמורה ב]
+[SHOTS] book "" loaded=true tabs=[TextBookTab:תמורה]
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s: book="תמורה" view=CombinedView+SplitedViewScreen tab.index=1 target=null readingAnchor=(line 1, frac 0.000, align 0.05006257822277847)
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s: position topLine=1 frac=0.000 visibleLines=[1, 2, 3, 4, 5, 6, 7, 8] isTarget=false hint=null window=0..15
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s: last visible item 15:0.924..1.024 bookLines=1216 (last line index 1215)
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s: itemPositions(top 8)=[0:-0.051..0.048, 1:0.048..0.123, 2:0.123..0.175, 3:0.175..0.228, 4:0.228..0.280, 5:0.280..0.380, 6:0.380..0.433, 7:0.433..0.486]
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s: bloc visibleIndices=[1, 2, 3, 4, 5, 6, 7, 8] currentTitle="דף ב." showLeftPane=false showSplitView=true
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s:   content[1]="דף ב."
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s:   content[2]="מַתְנִי׳ הַכֹּל מְמִירִין, אֶחָד אֲנָשִׁים וְאֶחָד"
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s:   content[3]="גְּמָ׳ הָא גוּפָא קַשְׁיָא: אָמְרַתְּ ״הַכֹּל מְמִ"
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s:   content[4]="וְתִיסְבְּרָא ״הַכֹּל מְמִירִין״ — לְכַתְּחִילָּה?"
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s:   content[5]="אֶלָּא אָמַר רַב יְהוּדָה: הָכִי קָתָנֵי — הַכֹּל "
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s:   content[6]="הַכׇּל לְאֵיתוֹיֵי מַאי? לְאֵיתוֹיֵי יוֹרֵשׁ, וּדְ"
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s: top bar title texts=[תמורה, , דף ב.]
+[SHOTS] A[פתח דף יומי: תמורה ב]@1.5s: tooltips with book title={}
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s: book="תמורה" view=CombinedView+SplitedViewScreen tab.index=1 target=null readingAnchor=(line 1, frac 0.000, align 0.05006257822277847)
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s: position topLine=1 frac=0.000 visibleLines=[1, 2, 3, 4, 5, 6, 7, 8] isTarget=false hint=null window=0..15
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s: last visible item 15:0.924..1.024 bookLines=1216 (last line index 1215)
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s: itemPositions(top 8)=[0:-0.051..0.048, 1:0.048..0.123, 2:0.123..0.175, 3:0.175..0.228, 4:0.228..0.280, 5:0.280..0.380, 6:0.380..0.433, 7:0.433..0.486]
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s: bloc visibleIndices=[1, 2, 3, 4, 5, 6, 7, 8] currentTitle="דף ב." showLeftPane=false showSplitView=true
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s:   content[1]="דף ב."
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s:   content[2]="מַתְנִי׳ הַכֹּל מְמִירִין, אֶחָד אֲנָשִׁים וְאֶחָד"
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s:   content[3]="גְּמָ׳ הָא גוּפָא קַשְׁיָא: אָמְרַתְּ ״הַכֹּל מְמִ"
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s:   content[4]="וְתִיסְבְּרָא ״הַכֹּל מְמִירִין״ — לְכַתְּחִילָּה?"
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s:   content[5]="אֶלָּא אָמַר רַב יְהוּדָה: הָכִי קָתָנֵי — הַכֹּל "
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s:   content[6]="הַכׇּל לְאֵיתוֹיֵי מַאי? לְאֵיתוֹיֵי יוֹרֵשׁ, וּדְ"
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s: top bar title texts=[תמורה, , דף ב.]
+[SHOTS] A[פתח דף יומי: תמורה ב]@4s: tooltips with book title={}
+[SHOTS] A_after_jump: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready A_after_jump window=1400x900
+[SHOTS] A2: calling LibraryDafYomi.onDafYomiTap("ערכין", "לד") (same callback as the button)
+[SHOTS] TRACE A2 +284ms state=TextBookLoading tab.index=1239 pos=null/null pending=false nav=false itemAt5%=null first=null vis=null title=null loaded=null tgt1239=null items=0 leftPane=null size=Size(1400.0, 900.0)
+[SHOTS] TRACE A2 +947ms state=TextBookLoaded tab.index=1239 pos=1239/false pending=false nav=false itemAt5%=1235 first=1234:-0.049 vis=[1239, 1240, 1241] title=דף לד. loaded=true tgt1239=0.215 items=15 leftPane=false size=Size(1400.0, 900.0)
+[SHOTS] book "ערכין" loaded=true tabs=[TextBookTab:ערכין]
+[SHOTS] A2[ערכין לד.]@1.5s: book="ערכין" view=CombinedView+SplitedViewScreen tab.index=1239 target=null readingAnchor=(line 1239, frac 0.000, align 0.05)
+[SHOTS] A2[ערכין לד.]@1.5s: position topLine=1239 frac=0.000 visibleLines=[1239, 1240, 1241, 1242, 1243, 1244, 1245, 1246] isTarget=false hint=null window=1234..1248
+[SHOTS] A2[ערכין לד.]@1.5s: last visible item 1248:0.901..1.000 bookLines=1249 (last line index 1248)
+[SHOTS] A2[ערכין לד.]@1.5s: itemPositions(top 8)=[1234:-0.049..0.005, 1235:0.005..0.058, 1236:0.058..0.110, 1237:0.110..0.163, 1238:0.163..0.215, 1239:0.215..0.290, 1240:0.290..0.390, 1241:0.390..0.491]
+[SHOTS] A2[ערכין לד.]@1.5s: bloc visibleIndices=[1239, 1240, 1241, 1242, 1243, 1244, 1245, 1246] currentTitle="דף לד." showLeftPane=false showSplitView=true
+[SHOTS] A2[ערכין לד.]@1.5s:   content[1239]="דף לד."
+[SHOTS] A2[ערכין לד.]@1.5s:   content[1240]="הֵן וּמִגְרְשֵׁיהֶן, הֵן וּמִגְרְשֵׁיהֶן לְמִיסְתּ"
+[SHOTS] A2[ערכין לד.]@1.5s:   content[1241]="תָּנוּ רַבָּנַן: ״כִּשְׂדֵה הַחֵרֶם לַכֹּהֵן תִּהְ"
+[SHOTS] A2[ערכין לד.]@1.5s:   content[1242]="וְדִין הוּא: בְּשֶׁל אֲחֵרִים אֲנִי זוֹכֶה, בְּשֶׁ"
+[SHOTS] A2[ערכין לד.]@1.5s:   content[1243]="וְכִי מָה לָמַדְנוּ מִשְּׂדֵה הַחֵרֶם מֵעַתָּה? הֲ"
+[SHOTS] A2[ערכין לד.]@1.5s:   content[1244]="אָמַר מָר: בְּשֶׁל אֲחֵרִים אֲנִי זוֹכֶה. מִי דָּמ"
+[SHOTS] A2[ערכין לד.]@1.5s: top bar title texts=[ערכין, , דף לד.]
+[SHOTS] A2[ערכין לד.]@1.5s: tooltips with book title={}
+[SHOTS] A2[ערכין לד.]@1.5s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] A2[ערכין לד.]@4s: book="ערכין" view=CombinedView+SplitedViewScreen tab.index=1239 target=null readingAnchor=(line 1239, frac 0.000, align 0.05)
+[SHOTS] A2[ערכין לד.]@4s: position topLine=1239 frac=0.000 visibleLines=[1239, 1240, 1241, 1242, 1243, 1244, 1245, 1246] isTarget=false hint=null window=1234..1248
+[SHOTS] A2[ערכין לד.]@4s: last visible item 1248:0.901..1.000 bookLines=1249 (last line index 1248)
+[SHOTS] A2[ערכין לד.]@4s: itemPositions(top 8)=[1234:-0.049..0.005, 1235:0.005..0.058, 1236:0.058..0.110, 1237:0.110..0.163, 1238:0.163..0.215, 1239:0.215..0.290, 1240:0.290..0.390, 1241:0.390..0.491]
+[SHOTS] A2[ערכין לד.]@4s: bloc visibleIndices=[1239, 1240, 1241, 1242, 1243, 1244, 1245, 1246] currentTitle="דף לד." showLeftPane=false showSplitView=true
+[SHOTS] A2[ערכין לד.]@4s:   content[1239]="דף לד."
+[SHOTS] A2[ערכין לד.]@4s:   content[1240]="הֵן וּמִגְרְשֵׁיהֶן, הֵן וּמִגְרְשֵׁיהֶן לְמִיסְתּ"
+[SHOTS] A2[ערכין לד.]@4s:   content[1241]="תָּנוּ רַבָּנַן: ״כִּשְׂדֵה הַחֵרֶם לַכֹּהֵן תִּהְ"
+[SHOTS] A2[ערכין לד.]@4s:   content[1242]="וְדִין הוּא: בְּשֶׁל אֲחֵרִים אֲנִי זוֹכֶה, בְּשֶׁ"
+[SHOTS] A2[ערכין לד.]@4s:   content[1243]="וְכִי מָה לָמַדְנוּ מִשְּׂדֵה הַחֵרֶם מֵעַתָּה? הֲ"
+[SHOTS] A2[ערכין לד.]@4s:   content[1244]="אָמַר מָר: בְּשֶׁל אֲחֵרִים אֲנִי זוֹכֶה. מִי דָּמ"
+[SHOTS] A2[ערכין לד.]@4s: top bar title texts=[ערכין, , דף לד.]
+[SHOTS] A2[ערכין לד.]@4s: tooltips with book title={}
+[SHOTS] A2[ערכין לד.]@4s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] PROBE ערכין: lines=1249 providerToc=66 stateToc=66 stateContent=1249
+[SHOTS] PROBE provider offset histogram (heading line - toc index): {0: 66}
+[SHOTS] PROBE provider entry "דף לד." index=1239 level=1 parent="ערכין"
+[SHOTS] PROBE state offset histogram (heading line - toc index): {0: 66}
+[SHOTS] PROBE state entry "דף לד." index=1239 level=1 parent="ערכין"
+[SHOTS] PROBE line[1230]="הַכֹּהֲנִים וְהַלְוִיִּם מוֹכְרִין לְעוֹלָם וְגוֹא"
+[SHOTS] PROBE line[1231]="לְפִי שֶׁנֶּאֱמַר: ״וְהָיָה הַשָּׂדֶה בְּצֵאתוֹ בַ"
+[SHOTS] PROBE line[1232]="לְפִי שֶׁנֶּאֱמַר: ״וְקָם הַבַּיִת אֲשֶׁר בָּעִיר "
+[SHOTS] PROBE line[1233]="בִּשְׁלָמָא הָנֵי תַּרְתֵּי לְחַיֵּי, אֶלָּא בָּתּ"
+[SHOTS] PROBE line[1234]="אָמַר רַב כָּהֲנָא: לָא קַשְׁיָא, כָּאן — שֶׁהוּקּ"
+[SHOTS] PROBE line[1235]="וְכִי הַאי גַּוְונָא מִי הָוְיָא חוֹמָה? וְהָתַנְי"
+[SHOTS] PROBE line[1236]="יָכוֹל אֲפִילּוּ הִקִּיפוּהָ יִשְׂרָאֵל? נֶאֱמַר כ"
+[SHOTS] PROBE line[1237]="יָכוֹל אֲפִילּוּ הִקִּיפוּהָ גּוֹיִם לְאַחַר מִכֵּ"
+[SHOTS] PROBE line[1238]="תַּרְגְּמַהּ רַב יוֹסֵף בְּרֵיהּ דְּרַב סַלָּא חֲס"
+[SHOTS] PROBE line[1239]="דף לד."
+[SHOTS] PROBE line[1240]="הֵן וּמִגְרְשֵׁיהֶן, הֵן וּמִגְרְשֵׁיהֶן לְמִיסְתּ"
+[SHOTS] PROBE line[1241]="תָּנוּ רַבָּנַן: ״כִּשְׂדֵה הַחֵרֶם לַכֹּהֵן תִּהְ"
+[SHOTS] A_arachin_34: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready A_arachin_34 window=1400x900
+[SHOTS] wheel dy=-150.0 at Offset(656.5, 495.5)
+[SHOTS] A2-wheel-up-150@1.5s: book="ערכין" view=CombinedView+SplitedViewScreen tab.index=1233 target=null readingAnchor=(line 1233, frac 0.078, align 0.05)
+[SHOTS] A2-wheel-up-150@1.5s: position topLine=1233 frac=0.078 visibleLines=[1233, 1234, 1235, 1236, 1237, 1238, 1239, 1240] isTarget=false hint=null window=1232..1247
+[SHOTS] A2-wheel-up-150@1.5s: last visible item 1247:0.989..1.088 bookLines=1249 (last line index 1248)
+[SHOTS] A2-wheel-up-150@1.5s: itemPositions(top 8)=[1232:-0.014..0.040, 1233:0.040..0.140, 1234:0.140..0.193, 1235:0.193..0.245, 1236:0.245..0.298, 1237:0.298..0.350, 1238:0.350..0.403, 1239:0.403..0.478]
+[SHOTS] A2-wheel-up-150@1.5s: bloc visibleIndices=[1233, 1234, 1235, 1236, 1237, 1238, 1239, 1240] currentTitle="דף לג:" showLeftPane=false showSplitView=true
+[SHOTS] A2-wheel-up-150@1.5s:   content[1233]="בִּשְׁלָמָא הָנֵי תַּרְתֵּי לְחַיֵּי, אֶלָּא בָּתּ"
+[SHOTS] A2-wheel-up-150@1.5s:   content[1234]="אָמַר רַב כָּהֲנָא: לָא קַשְׁיָא, כָּאן — שֶׁהוּקּ"
+[SHOTS] A2-wheel-up-150@1.5s:   content[1235]="וְכִי הַאי גַּוְונָא מִי הָוְיָא חוֹמָה? וְהָתַנְי"
+[SHOTS] A2-wheel-up-150@1.5s:   content[1236]="יָכוֹל אֲפִילּוּ הִקִּיפוּהָ יִשְׂרָאֵל? נֶאֱמַר כ"
+[SHOTS] A2-wheel-up-150@1.5s:   content[1237]="יָכוֹל אֲפִילּוּ הִקִּיפוּהָ גּוֹיִם לְאַחַר מִכֵּ"
+[SHOTS] A2-wheel-up-150@1.5s:   content[1238]="תַּרְגְּמַהּ רַב יוֹסֵף בְּרֵיהּ דְּרַב סַלָּא חֲס"
+[SHOTS] A2-wheel-up-150@1.5s: top bar title texts=[ערכין, , דף לג:]
+[SHOTS] A2-wheel-up-150@1.5s: tooltips with book title={}
+[SHOTS] A2-wheel-up-150@1.5s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] A2-wheel-up-150@4s: book="ערכין" view=CombinedView+SplitedViewScreen tab.index=1233 target=null readingAnchor=(line 1233, frac 0.078, align 0.05)
+[SHOTS] A2-wheel-up-150@4s: position topLine=1233 frac=0.078 visibleLines=[1233, 1234, 1235, 1236, 1237, 1238, 1239, 1240] isTarget=false hint=null window=1232..1247
+[SHOTS] A2-wheel-up-150@4s: last visible item 1247:0.989..1.088 bookLines=1249 (last line index 1248)
+[SHOTS] A2-wheel-up-150@4s: itemPositions(top 8)=[1232:-0.014..0.040, 1233:0.040..0.140, 1234:0.140..0.193, 1235:0.193..0.245, 1236:0.245..0.298, 1237:0.298..0.350, 1238:0.350..0.403, 1239:0.403..0.478]
+[SHOTS] A2-wheel-up-150@4s: bloc visibleIndices=[1233, 1234, 1235, 1236, 1237, 1238, 1239, 1240] currentTitle="דף לג:" showLeftPane=false showSplitView=true
+[SHOTS] A2-wheel-up-150@4s:   content[1233]="בִּשְׁלָמָא הָנֵי תַּרְתֵּי לְחַיֵּי, אֶלָּא בָּתּ"
+[SHOTS] A2-wheel-up-150@4s:   content[1234]="אָמַר רַב כָּהֲנָא: לָא קַשְׁיָא, כָּאן — שֶׁהוּקּ"
+[SHOTS] A2-wheel-up-150@4s:   content[1235]="וְכִי הַאי גַּוְונָא מִי הָוְיָא חוֹמָה? וְהָתַנְי"
+[SHOTS] A2-wheel-up-150@4s:   content[1236]="יָכוֹל אֲפִילּוּ הִקִּיפוּהָ יִשְׂרָאֵל? נֶאֱמַר כ"
+[SHOTS] A2-wheel-up-150@4s:   content[1237]="יָכוֹל אֲפִילּוּ הִקִּיפוּהָ גּוֹיִם לְאַחַר מִכֵּ"
+[SHOTS] A2-wheel-up-150@4s:   content[1238]="תַּרְגְּמַהּ רַב יוֹסֵף בְּרֵיהּ דְּרַב סַלָּא חֲס"
+[SHOTS] A2-wheel-up-150@4s: top bar title texts=[ערכין, , דף לג:]
+[SHOTS] A2-wheel-up-150@4s: tooltips with book title={}
+[SHOTS] A2-wheel-up-150@4s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] C: search dialog open=true
+[SHOTS] C: tabs=[SearchingTab:חיפוש: והאופה] cards with "שבת, דף עד:"=2
+[SHOTS] C: InkWell ancestors=1 doubleTap=[true]
+[SHOTS] C: invoking the card InkWell.onDoubleTap (the double-click callback, _openResultLocation)
+[SHOTS] TRACE C +280ms state=TextBookInitial tab.index=1853 pos=null/null pending=false nav=false itemAt5%=null first=null vis=null title=null loaded=null tgt1853=null items=0 leftPane=null size=Size(1400.0, 900.0)
+[SHOTS] TRACE C +526ms state=TextBookLoading tab.index=1853 pos=null/null pending=false nav=false itemAt5%=null first=null vis=null title=null loaded=null tgt1853=null items=0 leftPane=null size=Size(1400.0, 900.0)
+[SHOTS] TRACE C +1280ms state=TextBookLoaded tab.index=1853 pos=1853/true pending=false nav=true itemAt5%=1849 first=1848:-0.085 vis=[1853] title=דף עד: loaded=true tgt1853=0.343 items=11 leftPane=true size=Size(1400.0, 900.0)
+[SHOTS] TRACE C +1744ms state=TextBookLoaded tab.index=1853 pos=1853/false pending=false nav=false itemAt5%=1849 first=1848:-0.085 vis=[1853] title=דף עד: loaded=true tgt1853=0.343 items=11 leftPane=true size=Size(1400.0, 900.0)
+[SHOTS] TRACE C +1992ms state=TextBookLoaded tab.index=1853 pos=1853/false pending=false nav=false itemAt5%=1849 first=1848:-0.085 vis=[1853, 1854, 1855] title=דף עד: loaded=true tgt1853=0.343 items=11 leftPane=true size=Size(1400.0, 900.0)
+[SHOTS] book "שבת" loaded=true tabs=[SearchingTab:חיפוש: והאופה, TextBookTab:שבת]
+[SHOTS] C[שבת עד:]@1.5s: book="שבת" view=CombinedView+SplitedViewScreen tab.index=1853 target=null readingAnchor=(line 1853, frac 0.051, align 0.35)
+[SHOTS] C[שבת עד:]@1.5s: position topLine=1853 frac=0.051 visibleLines=[1853, 1854, 1855, 1856, 1857] isTarget=false hint=null window=1848..1858
+[SHOTS] C[שבת עד:]@1.5s: last visible item 1858:0.986..1.229 bookLines=4091 (last line index 4090)
+[SHOTS] C[שבת עד:]@1.5s: itemPositions(top 8)=[1848:-0.085..0.015, 1849:0.015..0.115, 1850:0.115..0.190, 1851:0.190..0.243, 1852:0.243..0.343, 1853:0.343..0.443, 1854:0.443..0.591, 1855:0.591..0.691]
+[SHOTS] C[שבת עד:]@1.5s: bloc visibleIndices=[1853, 1854, 1855, 1856, 1857] currentTitle="דף עד:" showLeftPane=true showSplitView=true
+[SHOTS] C[שבת עד:]@1.5s:   content[1853]="וְהַלָּשׁ וְהָאוֹפֶה. אָמַר רַב פָּפָּא: שְׁבַק תּ"
+[SHOTS] C[שבת עד:]@1.5s:   content[1854]="אָמַר רַב אַחָא בַּר רַב עַוִּירָא: הַאי מַאן דִּש"
+[SHOTS] C[שבת עד:]@1.5s:   content[1855]="אָמַר רָבָא: הַאי מַאן דַּעֲבַד חָבִיתָא — חַיָּיב"
+[SHOTS] C[שבת עד:]@1.5s:   content[1856]="הַגּוֹזֵז אֶת הַצֶּמֶר וְהַמְלַבְּנוֹ. אָמַר רַבָּ"
+[SHOTS] C[שבת עד:]@1.5s:   content[1857]="תָּנוּ רַבָּנַן: הַתּוֹלֵשׁ אֶת הַכָּנָף וְהַקּוֹט"
+[SHOTS] C[שבת עד:]@1.5s: top bar title texts=[שבת, , דף עד:]
+[SHOTS] C[שבת עד:]@1.5s: tooltips with book title={}
+[SHOTS] C[שבת עד:]@1.5s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] C[שבת עד:]@4s: book="שבת" view=CombinedView+SplitedViewScreen tab.index=1853 target=null readingAnchor=(line 1853, frac 0.051, align 0.35)
+[SHOTS] C[שבת עד:]@4s: position topLine=1853 frac=0.051 visibleLines=[1853, 1854, 1855, 1856, 1857] isTarget=false hint=null window=1848..1858
+[SHOTS] C[שבת עד:]@4s: last visible item 1858:0.986..1.229 bookLines=4091 (last line index 4090)
+[SHOTS] C[שבת עד:]@4s: itemPositions(top 8)=[1848:-0.085..0.015, 1849:0.015..0.115, 1850:0.115..0.190, 1851:0.190..0.243, 1852:0.243..0.343, 1853:0.343..0.443, 1854:0.443..0.591, 1855:0.591..0.691]
+[SHOTS] C[שבת עד:]@4s: bloc visibleIndices=[1853, 1854, 1855, 1856, 1857] currentTitle="דף עד:" showLeftPane=true showSplitView=true
+[SHOTS] C[שבת עד:]@4s:   content[1853]="וְהַלָּשׁ וְהָאוֹפֶה. אָמַר רַב פָּפָּא: שְׁבַק תּ"
+[SHOTS] C[שבת עד:]@4s:   content[1854]="אָמַר רַב אַחָא בַּר רַב עַוִּירָא: הַאי מַאן דִּש"
+[SHOTS] C[שבת עד:]@4s:   content[1855]="אָמַר רָבָא: הַאי מַאן דַּעֲבַד חָבִיתָא — חַיָּיב"
+[SHOTS] C[שבת עד:]@4s:   content[1856]="הַגּוֹזֵז אֶת הַצֶּמֶר וְהַמְלַבְּנוֹ. אָמַר רַבָּ"
+[SHOTS] C[שבת עד:]@4s:   content[1857]="תָּנוּ רַבָּנַן: הַתּוֹלֵשׁ אֶת הַכָּנָף וְהַקּוֹט"
+[SHOTS] C[שבת עד:]@4s: top bar title texts=[שבת, , דף עד:]
+[SHOTS] C[שבת עד:]@4s: tooltips with book title={}
+[SHOTS] C[שבת עד:]@4s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] PROBE שבת: lines=4091 providerToc=313 stateToc=313 stateContent=4091
+[SHOTS] PROBE provider offset histogram (heading line - toc index): {0: 313}
+[SHOTS] PROBE provider entry "דף עד." index=1842 level=1 parent="שבת"
+[SHOTS] PROBE provider entry "דף עד:" index=1850 level=1 parent="שבת"
+[SHOTS] PROBE state offset histogram (heading line - toc index): {0: 313}
+[SHOTS] PROBE state entry "דף עד." index=1842 level=1 parent="שבת"
+[SHOTS] PROBE state entry "דף עד:" index=1850 level=1 parent="שבת"
+[SHOTS] C_after_jump: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready C_after_jump window=1400x900
+[SHOTS] wheel dy=-150.0 at Offset(506.5, 495.5)
+[SHOTS] C-wheel-up-150@1.5s: book="שבת" view=CombinedView+SplitedViewScreen tab.index=1847 target=null readingAnchor=(line 1847, frac 0.473, align 0.05)
+[SHOTS] C-wheel-up-150@1.5s: position topLine=1847 frac=0.473 visibleLines=[1847, 1848, 1849, 1850, 1851, 1852, 1853, 1854] isTarget=false hint=null window=1846..1856
+[SHOTS] C-wheel-up-150@1.5s: last visible item 1856:0.879..1.074 bookLines=4091 (last line index 4090)
+[SHOTS] C-wheel-up-150@1.5s: itemPositions(top 8)=[1846:-0.240..0.003, 1847:0.003..0.103, 1848:0.103..0.203, 1849:0.203..0.303, 1850:0.303..0.378, 1851:0.378..0.431, 1852:0.431..0.531, 1853:0.531..0.631]
+[SHOTS] C-wheel-up-150@1.5s: bloc visibleIndices=[1847, 1848, 1849, 1850, 1851, 1852, 1853, 1854] currentTitle="דף עד." showLeftPane=true showSplitView=true
+[SHOTS] C-wheel-up-150@1.5s:   content[1847]="הָיוּ לְפָנָיו שְׁנֵי מִינֵי אוֹכָלִין, וּבֵירַר ו"
+[SHOTS] C-wheel-up-150@1.5s:   content[1848]="כִּי אֲתָא רַב דִּימִי, אָמַר: שַׁבְּתָא דְּרַב בּ"
+[SHOTS] C-wheel-up-150@1.5s:   content[1849]="חִזְקִיָּה אָמַר: הַבּוֹרֵר תּוּרְמוֹסִים מִתּוֹךְ"
+[SHOTS] C-wheel-up-150@1.5s:   content[1850]="דף עד:"
+[SHOTS] C-wheel-up-150@1.5s:   content[1851]="דְּשָׁלְקִי לֵיהּ שִׁבְעָא זִימְנֵי, וְאִי לָא שָׁ"
+[SHOTS] C-wheel-up-150@1.5s:   content[1852]="וְהַטּוֹחֵן. אָמַר רַב פָּפָּא: הַאי מַאן דְּפָרֵי"
+[SHOTS] C-wheel-up-150@1.5s: top bar title texts=[שבת, , דף עד.]
+[SHOTS] C-wheel-up-150@1.5s: tooltips with book title={}
+[SHOTS] C-wheel-up-150@1.5s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] C-wheel-up-150@4s: book="שבת" view=CombinedView+SplitedViewScreen tab.index=1847 target=null readingAnchor=(line 1847, frac 0.473, align 0.05)
+[SHOTS] C-wheel-up-150@4s: position topLine=1847 frac=0.473 visibleLines=[1847, 1848, 1849, 1850, 1851, 1852, 1853, 1854] isTarget=false hint=null window=1846..1856
+[SHOTS] C-wheel-up-150@4s: last visible item 1856:0.879..1.074 bookLines=4091 (last line index 4090)
+[SHOTS] C-wheel-up-150@4s: itemPositions(top 8)=[1846:-0.240..0.003, 1847:0.003..0.103, 1848:0.103..0.203, 1849:0.203..0.303, 1850:0.303..0.378, 1851:0.378..0.431, 1852:0.431..0.531, 1853:0.531..0.631]
+[SHOTS] C-wheel-up-150@4s: bloc visibleIndices=[1847, 1848, 1849, 1850, 1851, 1852, 1853, 1854] currentTitle="דף עד." showLeftPane=true showSplitView=true
+[SHOTS] C-wheel-up-150@4s:   content[1847]="הָיוּ לְפָנָיו שְׁנֵי מִינֵי אוֹכָלִין, וּבֵירַר ו"
+[SHOTS] C-wheel-up-150@4s:   content[1848]="כִּי אֲתָא רַב דִּימִי, אָמַר: שַׁבְּתָא דְּרַב בּ"
+[SHOTS] C-wheel-up-150@4s:   content[1849]="חִזְקִיָּה אָמַר: הַבּוֹרֵר תּוּרְמוֹסִים מִתּוֹךְ"
+[SHOTS] C-wheel-up-150@4s:   content[1850]="דף עד:"
+[SHOTS] C-wheel-up-150@4s:   content[1851]="דְּשָׁלְקִי לֵיהּ שִׁבְעָא זִימְנֵי, וְאִי לָא שָׁ"
+[SHOTS] C-wheel-up-150@4s:   content[1852]="וְהַטּוֹחֵן. אָמַר רַב פָּפָּא: הַאי מַאן דְּפָרֵי"
+[SHOTS] C-wheel-up-150@4s: top bar title texts=[שבת, , דף עד.]
+[SHOTS] C-wheel-up-150@4s: tooltips with book title={}
+[SHOTS] C-wheel-up-150@4s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] wheel dy=300.0 at Offset(506.5, 495.5)
+[SHOTS] C-wheel-down-300@1.5s: book="שבת" view=CombinedView+SplitedViewScreen tab.index=1852 target=null readingAnchor=(line 1852, frac 0.000, align 0.057571964956195244)
+[SHOTS] C-wheel-down-300@1.5s: position topLine=1852 frac=0.000 visibleLines=[1852, 1853, 1854, 1855, 1856, 1857, 1858] isTarget=false hint=null window=1850..1858
+[SHOTS] C-wheel-down-300@1.5s: last visible item 1858:0.798..1.041 bookLines=4091 (last line index 4090)
+[SHOTS] C-wheel-down-300@1.5s: itemPositions(top 8)=[1850:-0.073..0.003, 1851:0.003..0.055, 1852:0.055..0.155, 1853:0.155..0.255, 1854:0.255..0.403, 1855:0.403..0.503, 1856:0.503..0.698, 1857:0.698..0.798]
+[SHOTS] C-wheel-down-300@1.5s: bloc visibleIndices=[1852, 1853, 1854, 1855, 1856, 1857, 1858] currentTitle="דף עד:" showLeftPane=true showSplitView=true
+[SHOTS] C-wheel-down-300@1.5s:   content[1852]="וְהַטּוֹחֵן. אָמַר רַב פָּפָּא: הַאי מַאן דְּפָרֵי"
+[SHOTS] C-wheel-down-300@1.5s:   content[1853]="וְהַלָּשׁ וְהָאוֹפֶה. אָמַר רַב פָּפָּא: שְׁבַק תּ"
+[SHOTS] C-wheel-down-300@1.5s:   content[1854]="אָמַר רַב אַחָא בַּר רַב עַוִּירָא: הַאי מַאן דִּש"
+[SHOTS] C-wheel-down-300@1.5s:   content[1855]="אָמַר רָבָא: הַאי מַאן דַּעֲבַד חָבִיתָא — חַיָּיב"
+[SHOTS] C-wheel-down-300@1.5s:   content[1856]="הַגּוֹזֵז אֶת הַצֶּמֶר וְהַמְלַבְּנוֹ. אָמַר רַבָּ"
+[SHOTS] C-wheel-down-300@1.5s:   content[1857]="תָּנוּ רַבָּנַן: הַתּוֹלֵשׁ אֶת הַכָּנָף וְהַקּוֹט"
+[SHOTS] C-wheel-down-300@1.5s: top bar title texts=[שבת, , דף עד:]
+[SHOTS] C-wheel-down-300@1.5s: tooltips with book title={}
+[SHOTS] C-wheel-down-300@1.5s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] C-wheel-down-300@4s: book="שבת" view=CombinedView+SplitedViewScreen tab.index=1852 target=null readingAnchor=(line 1852, frac 0.000, align 0.057571964956195244)
+[SHOTS] C-wheel-down-300@4s: position topLine=1852 frac=0.000 visibleLines=[1852, 1853, 1854, 1855, 1856, 1857, 1858] isTarget=false hint=null window=1850..1858
+[SHOTS] C-wheel-down-300@4s: last visible item 1858:0.798..1.041 bookLines=4091 (last line index 4090)
+[SHOTS] C-wheel-down-300@4s: itemPositions(top 8)=[1850:-0.073..0.003, 1851:0.003..0.055, 1852:0.055..0.155, 1853:0.155..0.255, 1854:0.255..0.403, 1855:0.403..0.503, 1856:0.503..0.698, 1857:0.698..0.798]
+[SHOTS] C-wheel-down-300@4s: bloc visibleIndices=[1852, 1853, 1854, 1855, 1856, 1857, 1858] currentTitle="דף עד:" showLeftPane=true showSplitView=true
+[SHOTS] C-wheel-down-300@4s:   content[1852]="וְהַטּוֹחֵן. אָמַר רַב פָּפָּא: הַאי מַאן דְּפָרֵי"
+[SHOTS] C-wheel-down-300@4s:   content[1853]="וְהַלָּשׁ וְהָאוֹפֶה. אָמַר רַב פָּפָּא: שְׁבַק תּ"
+[SHOTS] C-wheel-down-300@4s:   content[1854]="אָמַר רַב אַחָא בַּר רַב עַוִּירָא: הַאי מַאן דִּש"
+[SHOTS] C-wheel-down-300@4s:   content[1855]="אָמַר רָבָא: הַאי מַאן דַּעֲבַד חָבִיתָא — חַיָּיב"
+[SHOTS] C-wheel-down-300@4s:   content[1856]="הַגּוֹזֵז אֶת הַצֶּמֶר וְהַמְלַבְּנוֹ. אָמַר רַבָּ"
+[SHOTS] C-wheel-down-300@4s:   content[1857]="תָּנוּ רַבָּנַן: הַתּוֹלֵשׁ אֶת הַכָּנָף וְהַקּוֹט"
+[SHOTS] C-wheel-down-300@4s: top bar title texts=[שבת, , דף עד:]
+[SHOTS] C-wheel-down-300@4s: tooltips with book title={}
+[SHOTS] C-wheel-down-300@4s:   screen y=759 x=985 "בכל ספר פתוח אפשר ללחוץ על "אודות הספר" "
+[SHOTS] finished
