@@ -32,4 +32,6 @@ GIT IDENTITY (mandatory, before any commit): commits must be authored by the for
 
 **Commit signing (owner decision 23.11):** before the first commit run `git config commit.gpgsign false && git config tag.gpgsign false` in every repo you commit to, so commits are unsigned (the cloud signing key is unknown to GitHub and shows "Unverified").
 
+**NEVER point pubspec.yaml / pubspec.lock at a personal fork (dudua99/...) (Y-PLONI 21.12, PR #7946 was closed for it):** a branch meant for an app PR may only pin Otzaria repos, at commits that are already merged there. If the fix needs a library change: put the library patch on a branch in our fork, keep the app branch free of any pin change, and write `NEEDS LIBRARY MERGE: <branch sha>` on VERDICT line 2 (READY only after the library PR is merged and dev has the new pin). A local pin for your own testing is fine, never committed.
+
 **pubspec.lock (21.12, PR #7910 went to Draft):** never commit `pubspec.lock` unless the same change edits `pubspec.yaml`. `flutter pub get` with another pub version rewrites quoting (`ref: "…"`) and the CI Lockfile Guard fails, which turns the PR into a Draft. Before EVERY commit (fix and QA): `git checkout <base> -- pubspec.lock` if `git diff --cached --name-only` lists it without pubspec.yaml.

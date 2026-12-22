@@ -28,6 +28,8 @@ Before taking any item: `git show FETCH_HEAD:HOLD.md` (if it exists) and skip ev
 
 **TEST AUDIT (14.12; from 19.12 ONE PR FOR ALL TEST FIXES — maintainer Y-PLONI, see notes/testaudit.md §3b):** test-audit results come only from the test workers T1–T3 (notes/testaudit.md) — since 18.12 one group result `prbody/ta<k>-g-fix` per area, not one per batch. Never take `ta*` work, never its QA.
 
+**NEVER point pubspec.yaml / pubspec.lock at a personal fork (dudua99/...) (Y-PLONI 21.12, PR #7946 was closed for it):** a branch meant for an app PR may only pin Otzaria repos, at commits that are already merged there. If the fix needs a library change: put the library patch on a branch in our fork, keep the app branch free of any pin change, and write `NEEDS LIBRARY MERGE: <branch sha>` on VERDICT line 2 (READY only after the library PR is merged and dev has the new pin). A local pin for your own testing is fine, never committed.
+
 **pubspec.lock (21.12, PR #7910 went to Draft):** never commit `pubspec.lock` unless the same change edits `pubspec.yaml`. `flutter pub get` with another pub version rewrites quoting (`ref: "…"`) and the CI Lockfile Guard fails, which turns the PR into a Draft. Before EVERY commit (fix and QA): `git checkout <base> -- pubspec.lock` if `git diff --cached --name-only` lists it without pubspec.yaml.
 
 ## 0. Setup
