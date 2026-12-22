@@ -10,3 +10,10 @@ done so far:
 - glyph heights/em (fontTools): Frank .538, David .538, Keter .557, Ashkenaz .589, NotoSerif .647
 - exactLineHeightStrut caps runs at 1.2 -> a bigger letter needs a targeted exception; LineMetrics.height lies with forced strut, use baseline spacing
 next: test tur_seif_letter_size_test.dart (scale 1.3), fix: seif <b> opaque to square-bracket pass + kTurSeifLetterScale 1.3 + strut exception
+2026-12-22T09:51:20Z heartbeat
+wip: wip/fix-4394n 2842e61d7 (401ab4eee test, 13d09a184 fix, 2842e61d7 test update) on PR head 1e6481a85 - NOT yet pushed to feat/commentary-marker-spacing-4394f
+done so far:
+- real shots v44 qa-shots/4394n-real d21c42cdf (before 27.50, after 32.50, cand 30/32.5/35; spacing 38 everywhere)
+- analyze/format/ui_lint clean, merge-tree clean
+running: flutter test -j 1 test/widgets test/printing test/book_common test/text_book test/utils -> /tmp/s4394_branch.log and base (1e6481a85 + new test) /tmp/s4394_base.log
+next: when suites pass: git push origin 2842e61d7:feat/commentary-marker-spacing-4394f (ff), prbody/4394n-fix (BODY full, REPLY, VERDICT), prbody/4394n-shots
