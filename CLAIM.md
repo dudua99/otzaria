@@ -10,3 +10,6 @@ findings: reporter build 0.9.98+99803 = tag 0.9.98.3 (lib/main.dart _latestRelea
 attempt1 (v44, 2 CPU, SIGSTOP 5 min then SIGCONT): first title searches after wake 45/43/23/15/16 ms (before 11-19 ms) - no stall.
 probe: test/probe/probe_7877_wake_test.dart (local, will be on wip/fix-7877z)
 heartbeat: 2026-12-22T18:17:51Z
+attempt2 (SIGSTOP 5 min + drop_caches): after-wake searches 11-17 ms - no stall.
+attempt3 (whole process swapped out via memory cgroup: RSS 28MB, anon 40kB, swap 337MB; then CONT): first search 348 ms, then 41/154/27/25 ms. Now running: title search every 5 s during full runIndexing, 2 CPUs, 4G cgroup (~15 min). Re-run: ~/run2.sh + ~/drive2.sh (in wip).
+heartbeat: 2026-12-22T18:24:01Z
