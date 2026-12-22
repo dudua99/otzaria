@@ -11,3 +11,4 @@ next: install gtk deps, run test fail-on-base/pass, suites test/plugins, analyze
 done so far: new test fails on 61a147647 (3 fail/1 pass), passes on 1ef941da9; test/plugins+settings_plugins_responsive branch 5357 pass/17 skip/1 fail (plugin_bridge_adapter atomic-write, root?); analyze/format/ui_lint clean; merge-tree vs 31 open PRs: no new conflicts
 running: base suite in ../base; real-app BEFORE build (integration_test/shots_7943_test.dart local harness, env per SHOTS.md, library v41 at ~/.local/share/otzaria)
 next: AFTER shots, qa-shots/7943-real, prbody/7943-fix
+2026-12-22T07:29:25Z done: prbody/7943-fix f5dfcf023 (fix branch fix/plugin-permissions-dialog-fixed-size-7943 @ 1ef941da9, shots qa-shots/7943-real @ 911243d16)
