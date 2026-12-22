@@ -131,6 +131,7 @@ import 'package:otzaria/tabs/models/semantic_search_tab.dart';
 import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/tabs/models/pdf_tab.dart';
+import 'package:otzaria/tabs/services/windows_jump_list_service.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_bloc.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_event.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
@@ -168,6 +169,7 @@ import 'package:otzaria/tools/calendar/helpers/calendar_date_helpers.dart'
 import 'package:otzaria/tools/calendar/helpers/daf_yomi_navigation.dart'
     show openDafYomiBook;
 import 'package:otzaria/widgets/dialogs/dialog_teardown.dart';
+import 'package:otzaria/widgets/selection/offscreen_selection_toolbar.dart';
 
 /// פריט מאוחד לסרגל הניווט הראשי — מייצג תוסף או כלי-מובנה שהוצמד לסרגל.
 ///
@@ -283,6 +285,20 @@ bool externalActionRaisesWindow(
   ExternalUriAction action, {
   required bool canOpenWindows,
 }) => action is! OpenNewWindowAction || !canOpenWindows;
+
+/// הכרטיסיה שקישור `open/tab` מבקש, לפי זהות או לפי מיקום בקישור הישן.
+@visibleForTesting
+int? resolveSwitchToTabIndex(
+  List<OpenedTab> tabs, {
+  required int? index,
+  String? key,
+}) {
+  if (key == null) {
+    return index != null && index >= 0 && index < tabs.length ? index : null;
+  }
+  final found = tabs.indexWhere((tab) => tab.runtimeId == key);
+  return found < 0 ? null : found;
+}
 
 /// האם למקד אוטומטית את שדה החיפוש בכניסה למסך הספרייה — במובייל המקלדת
 /// הייתה נפתחת בכל כניסה, כולל בחזרה מההגדרות, ומכסה חצי מסך.
@@ -811,6 +827,14 @@ class MainWindowScreenState extends State<MainWindowScreen>
           _windowKeys.id,
           _handleExternalActivationUriString,
           isVisible: AppWindowScope.controllerOf(context).isVisible,
+        );
+      }
+
+      // כרטיסיות שנטענו לפני שהמאזין נרשם לא היו מגיעות ל-Jump List.
+      if (mounted) {
+        WindowsJumpListService.instance.updateWindow(
+          _windowKeys.id,
+          context.read<TabsBloc>().state.tabs,
         );
       }
 
@@ -1582,6 +1606,17 @@ class MainWindowScreenState extends State<MainWindowScreen>
         return false;
       }
 
+      // פריט ישן ב-Jump List שאין לו כרטיסיה תואמת לא מקפיץ את החלון לחינם.
+      if (action case SwitchToTabAction(:final index, :final key)
+          when resolveSwitchToTabIndex(
+                context.read<TabsBloc>().state.tabs,
+                index: index,
+                key: key,
+              ) ==
+              null) {
+        return false;
+      }
+
       // קישור פנימי לכרטיס כבר התקבל בחלון שבו נלחץ.
       final isLocalCard =
           fromSourceWindow &&
@@ -1758,12 +1793,15 @@ class MainWindowScreenState extends State<MainWindowScreen>
       case OpenToolsLauncherAction():
         ToolsLauncherController.instance.open();
         return true;
-      case SwitchToTabAction(:final index):
+      case SwitchToTabAction(:final index, :final key):
         final tabsBloc = context.read<TabsBloc>();
-        if (index < 0 || index >= tabsBloc.state.tabs.length) {
-          return false;
-        }
-        tabsBloc.add(SetCurrentTab(index));
+        final target = resolveSwitchToTabIndex(
+          tabsBloc.state.tabs,
+          index: index,
+          key: key,
+        );
+        if (target == null) return false;
+        tabsBloc.add(SetCurrentTab(target, targetTabId: key));
         context.read<NavigationBloc>().add(
           const NavigateToScreen(Screen.reading),
         );
@@ -2077,6 +2115,7 @@ class MainWindowScreenState extends State<MainWindowScreen>
     _externalActivationService
       ?..detachWindow(_handleExternalActivationUriString)
       ..detachViewWindow(_windowKeys.id, _handleExternalActivationUriString);
+    WindowsJumpListService.instance.removeWindowTabs(_windowKeys.id);
     _calendarCubit.close();
     _removeTourOverlay();
     if (LibraryChangesNotes.instance.beforeAutoShow == _tourFinished) {
@@ -2304,7 +2343,8 @@ class MainWindowScreenState extends State<MainWindowScreen>
   }
 
   /// עמוד חי מחוץ למסך אסור שיקבל פוקוס: מעבר Tab שנחת בו גלל אליו את
-  /// ה-PageView, והספרייה/ההגדרות הוצגו בתוך מסך העיון.
+  /// ה-PageView, והספרייה/ההגדרות הוצגו בתוך מסך העיון. גם סרגל הבחירה שלו
+  /// מוסר (issue #7959).
   @visibleForTesting
   static List<Widget> excludeOffscreenPagesFromFocus(
     List<Widget> pages,
@@ -2314,7 +2354,10 @@ class MainWindowScreenState extends State<MainWindowScreen>
       ExcludeFocus(
         key: pages[i].key,
         excluding: i != currentIndex,
-        child: pages[i],
+        child: OffscreenSelectionToolbarGuard(
+          offscreen: i != currentIndex,
+          child: pages[i],
+        ),
       ),
   ];
 
@@ -3862,6 +3905,13 @@ class MainWindowScreenState extends State<MainWindowScreen>
                 }
               }
             },
+          ),
+          // הכרטיסיות של החלון ב-Jump List של שורת המשימות (Windows; #7933).
+          BlocListener<TabsBloc, TabsState>(
+            listenWhen: (previous, current) =>
+                !identical(previous.tabs, current.tabs),
+            listener: (context, state) => WindowsJumpListService.instance
+                .updateWindow(_windowKeys.id, state.tabs),
           ),
           // המטמון שייך לחלון ומקבל שינויי רשימה גם כשעמוד הכרטיסיות מוסתר.
           BlocListener<TabsBloc, TabsState>(

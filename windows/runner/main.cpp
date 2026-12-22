@@ -19,6 +19,7 @@
 #include "splash_window.h"
 #include "hang_monitor.h"
 #include "startup_watchdog.h"
+#include "taskbar_concealer.h"
 #include "utils.h"
 #include "webview_backend.h"
 
@@ -408,12 +409,6 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   ::SetCurrentProcessExplicitAppUserModelID(
       IsPortable(ExeDir()) ? L"Otzaria.Otzaria.Portable" : L"Otzaria.Otzaria");
 
-  // משימות ה-Jump List נרשמות פעם אחת לתהליך, ורק אחרי ה-AppUserModelID —
-  // אחרת הרשימה נקשרת למזהה אחר ולא מופיעה תחת הסמל המוצמד.
-  if (!is_cli_invocation) {
-    jump_list::AddUserTasksAsync();
-  }
-
   // Show the independent, non-activating splash before loading the engine.
   // Dart closes it via "otzaria/splash" when the main window is revealed.
   if (!is_cli_invocation) {
@@ -510,6 +505,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
 
   hang_monitor::Stop();
   startup_watchdog::Stop();
+  // ביציאה בלי WM_DESTROY ה-ITaskbarList2 חייב להשתחרר לפני CoUninitialize.
+  taskbar_concealer::Stop();
   jump_list::WaitForPendingTasks(200);
   if (mutex) CloseHandle(mutex);
   ::CoUninitialize();
