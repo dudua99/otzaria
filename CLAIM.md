@@ -9,3 +9,5 @@ done so far:
 next: related tests branch vs base, ui_lint, merge-tree, write prbody
 heartbeat 2026-12-22T09:23:55Z: branch suite running (284 files importing touched files, flutter test -j 1, log /tmp only); merge-tree vs 37 open PRs: no new conflicts; ui_lint exit 0
 next: base suite, prbody
+heartbeat 2026-12-22T09:50:15Z: branch suite done (+4243 ~3 -8; -8 = 7 non-test helper files + plugin_bridge_adapter fs test); base suite running in checkout (detached upstream/dev); linux shots env prepared (WPE sdk in /opt, lunar libs, libjpeg62); harness integration_test/shots_7848_test.dart local only
+next: base counts, then real shots BEFORE/AFTER, prbody
