@@ -9,3 +9,4 @@ done so far:
 - new test fails 3/5 on base f4a5074dc
 running: 54 related test files branch then base (/tmp/w/b7855.log, /tmp/w/d7855.log)
 next: analyze/format/ui_lint, merge-tree vs dev + open PRs, prbody
+2026-12-22T09:48:25Z done: prbody/7855-qa 8783cec (READY, no commits to branch)
