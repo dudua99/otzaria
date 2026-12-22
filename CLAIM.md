@@ -13,5 +13,7 @@ done so far:
 - app: dart format/analyze clean, ui_lint --check ok
 - combo 6351e+7625e (7625e on top, only trivial append conflict in search_engine_tests.rs): 1240/0/36 incl. new qa_locate_with_multi_word_alternative_matches_the_stream
 - e2e Dart test (scratch, wip qa_tmp_dart): QA lib -> search t1,t2 + PDF typed 3/phrase 4; original patch lib -> PDF typed 0/phrase 0
-next: app suites on branch running (log /tmp/w/app_branch.log); then measure on real v41 index (alt_measure example in wip qa/ — base vs branch, idle CPU); then app suites on upstream/dev; write prbody/6351e-qa (READY + OWNER DECISION engine PR)
-heartbeat: 2026-12-22T13:06:50Z (app suite branch at +2894 ~4 -1; the -1 = search_engine_library_test binary stamp, artifact of OTZARIA_SEARCH_ENGINE_LIBRARY_PATH)
+- app branch suites with QA lib: 3741 passed ~5 skipped -1 (search_engine_library_test binary stamp)
+- real v41 index measured (wip qa/measure-*.txt)
+next: app suites on upstream/dev running (log /tmp/w/app_base.log; flutter test -j 1 test/search test/pdf_book test/history test/library/view, no env var); BODY+VERDICT drafted (in wip after this); then push prbody/6351e-qa
+heartbeat: 2026-12-22T13:15:35Z
