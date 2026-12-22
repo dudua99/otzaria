@@ -5,3 +5,4 @@ wip: wip/fix-5303s (none yet)
 done so far:
 - claimed
 next: enumerate copy paths, code points for Berakhot 2a line
+done: prbody/5303s-fix 309c563 (NOT READY: NEEDS REPORT, code-point table)
