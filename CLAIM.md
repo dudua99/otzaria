@@ -3,3 +3,8 @@ claim qa-7625e
 instructions: QA.md + notes/7625e.md + prbody/7625e-fix
 wip: wip/qa-7625e (none yet)
 next: read prbody/7625e-fix + notes
+2026-12-22T08:31:04Z heartbeat
+done so far:
+- code review of locate_in vs collect_page/collect_grouped/finalize_grouped/BoundedGroups: same collectors, same group ordering tuple, top-k property holds -> locate index consistent
+running: cargo test --release --lib (patched) in /tmp/w/eng/rust; download of v41 index to /tmp/w/dl
+next: base test counts (e5b040a), measure harness base vs patched (grouped/flat search speed, outlier 403ms/153MB), FRB reproducibility
