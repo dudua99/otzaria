@@ -159,12 +159,15 @@ const Map<String, LinkAnchorVariant> kLinkAnchorCommentatorVariants = {
     delimiter: LinkAnchorDelimiter.brackets,
     square: true,
   ),
-  // נושאי כלים שניים.
-  'באר היטב': LinkAnchorVariant(LinkAnchorTier.secondary),
-  'שערי תשובה': LinkAnchorVariant(
+  // נושאי כלים שניים. באו"ח באר היטב ושערי תשובה — מקבילים, כמו מג"א וט"ז:
+  // עגולים, באר היטב בכתב מרובע ("באר היטב מרובע, שערי תשובה רש"י" —
+  // Bshlomecha ב-#4394). בשאר החלקים באר היטב במקורות.
+  'באר היטב אורח חיים': LinkAnchorVariant(
     LinkAnchorTier.secondary,
-    delimiter: LinkAnchorDelimiter.brackets,
+    square: true,
   ),
+  'באר היטב': LinkAnchorVariant(LinkAnchorTier.secondary),
+  'שערי תשובה': LinkAnchorVariant(LinkAnchorTier.secondary),
   'פתחי תשובה': LinkAnchorVariant(
     LinkAnchorTier.secondary,
     delimiter: LinkAnchorDelimiter.brackets,
@@ -177,7 +180,18 @@ const Map<String, LinkAnchorVariant> kLinkAnchorCommentatorVariants = {
     LinkAnchorTier.secondary,
     delimiter: LinkAnchorDelimiter.braces,
   ),
-  'חק יעקב': LinkAnchorVariant(LinkAnchorTier.secondary, square: true),
+  // חק יעקב באו"ח — מסולסלים: העגולים בכתב מרובע לבאר היטב.
+  'חק יעקב': LinkAnchorVariant(
+    LinkAnchorTier.secondary,
+    delimiter: LinkAnchorDelimiter.braces,
+    square: true,
+  ),
+  // ביאור הלכה באו"ח — חלק מספר אחד עם משנה ברורה: אותו גופן, סוגריים
+  // אחרים. בלי שורה כאן הגיבוב נותן לו הדגשה.
+  'ביאור הלכה': LinkAnchorVariant(
+    LinkAnchorTier.secondary,
+    delimiter: LinkAnchorDelimiter.brackets,
+  ),
   'אשל אברהם': LinkAnchorVariant(
     LinkAnchorTier.secondary,
     delimiter: LinkAnchorDelimiter.brackets,

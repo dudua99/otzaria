@@ -28,6 +28,7 @@ String _visible(String html) => html.replaceAll(RegExp(r'<[^>]+>'), '');
 final _mga = _link('מגן אברהם', 'א');
 final _taz = _link('טורי זהב על שולחן ערוך אורח חיים', 'ב');
 final _shaarei = _link('שערי תשובה על שולחן ערוך אורח חיים', 'ג');
+final _eshel = _link('אשל אברהם על שולחן ערוך אורח חיים', 'ג');
 final _mb = _link('משנה ברורה', 'ז');
 final _beerHagolah = _link('באר הגולה על שולחן ערוך חושן משפט', 'כ');
 
@@ -59,16 +60,22 @@ void main() {
     });
 
     test('סוגריים אחרים מבגוף הספר — הצורה של גוף הספר מצוירת', () {
-      // שערי תשובה בגוף הספר במרובעים: [ג]; בטקסט המפרש (ג).
-      final marked = markCommentaryHeadLetter(
-        '(ג) <b>מותר</b>. עבה"ט',
-        _shaarei,
-      );
-      final index = linkAnchorStyleIndexFor(_shaarei.path2);
+      // אשל אברהם בגוף הספר במרובעים: [ג]; בטקסט המפרש (ג).
+      final marked = markCommentaryHeadLetter('(ג) <b>מותר</b>. עבה"ט', _eshel);
+      final index = linkAnchorStyleIndexFor(_eshel.path2);
       expect(
         marked,
         '<span class="link-anchor-head link-anchor-$index" data-marker="[ג]">'
         '(ג)</span> <b>מותר</b>. עבה"ט',
+      );
+    });
+
+    test('שערי תשובה: (ג) בגוף הספר כבטקסט המפרש — בלי צורה חלופית', () {
+      final index = linkAnchorStyleIndexFor(_shaarei.path2);
+      expect(
+        markCommentaryHeadLetter('(ג) <b>מותר</b>. עבה"ט', _shaarei),
+        '<span class="link-anchor-head link-anchor-$index">(ג)</span>'
+        ' <b>מותר</b>. עבה"ט',
       );
     });
 
@@ -196,7 +203,7 @@ void main() {
   });
 
   group('הטקסט של הקטע אינו משתנה', () {
-    final marked = markCommentaryHeadLetter('(ג) <b>מותר</b>. עבה"ט', _shaarei);
+    final marked = markCommentaryHeadLetter('(ג) <b>מותר</b>. עבה"ט', _eshel);
 
     test('העתקה: האות אינה ציון מוזרק, ונשארת בטקסט', () {
       final line = renderSelectionLineWithMarkers(
@@ -216,7 +223,7 @@ void main() {
       final markers = RaisedMarkers.extract(marked);
       expect(markers, hasLength(1));
       final marker = markers.single;
-      final index = linkAnchorStyleIndexFor(_shaarei.path2);
+      final index = linkAnchorStyleIndexFor(_eshel.path2);
       expect(marker.text, '(ג)');
       expect(marker.paintText, '[ג]');
       expect(marker.variantIndex, index);
