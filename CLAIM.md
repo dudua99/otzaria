@@ -8,4 +8,4 @@ done so far:
 - code review lib diff: OK (identity unchanged for old bookmarks; backup merge by identity; only bookmark_screen opens bookmarks)
 - running: 85 importer test files branch (/tmp/br7985.log) then base f25feaa3b; setup script /tmp/sh/setup.sh (apt, WPE SDK, lunar libs, libjpeg62, library v41) for real shots
 next: shots per notes/linuxshots/SHOTS.md (before=dev f25feaa3b, after=a0e4f5b79), then prbody/7985-qa
-heartbeat: 2026-12-22T05:44:28Z (linux build running: /tmp/sh/build.sh in worktree ../shots @ dev f25feaa3b; harness /tmp/sh/shots_7985_test.dart)
+heartbeat: 2026-12-22T06:07:40Z BEFORE shots done (/tmp/out), AFTER run going
