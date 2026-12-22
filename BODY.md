@@ -25,7 +25,7 @@ Fixes #7834
 ## בדיקות
 
 - `test/book_common/utils/category_settings_gershayim_7834_test.dart` (חדש, 5 בדיקות, עם שמות הקטגוריות האמיתיים מ-v44): נכשלות 5/5 ב-upstream/dev ועוברות 5/5 עם התיקון. הן בודקות סינון `תנ״ך`/`שו״ת`; בחירה בנביאים לא נטענת בדברים (צורת הדף ומפרשים קבועים); העברת בחירה ישנה לכל התנ"ך לכל ענף כולל הטורים המוסתרים, ושמירה בחומש אחריה לא משנה את נביאים; העברה לא דורסת בחירה קיימת של ענף.
-- כל קובצי הבדיקה שמייבאים את הקבצים הרלוונטיים (231 קבצים: category_settings_utils, page_shape_settings_manager/panel/screen, category_commentators_service/dialog, commentators_selection_panel, view_mode_preferences, default_commentators, data_repository), :
+- כל קובצי הבדיקה שמייבאים את הקבצים הרלוונטיים (231 קבצים: category_settings_utils, page_shape_settings_manager/panel/screen, category_commentators_service/dialog, commentators_selection_panel, view_mode_preferences, default_commentators, data_repository), `flutter test -j 1`:
   - בענף: 3818 עברו, 6 דולגו, 6 נכשלו.
   - ב-upstream/dev (בלי הקובץ החדש): 3813 עברו, 6 דולגו, 6 נכשלו.
   - אותם 6 כישלונות בשני הצדדים: 4 קובצי עזר בלי `main` (small_screens_fixture, personal_notes_search_host, page_shape_commentary_no_links_harness, page_shape_inline_markers_harness), ו-2 בדיקות הרשאות קבצים שנכשלות כשרצים כ-root (navigation_repository_test #1483, plugin_bridge_adapter_test).
