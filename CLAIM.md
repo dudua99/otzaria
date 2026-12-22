@@ -27,3 +27,4 @@ done so far:
 - outlier 403ms explained: first facet-filtered phrase search in a process costs ~460ms also without locate (pre-existing warm-up)
 running: cargo test --release --lib with the fix
 next: commit fix to engine, regenerate engine-7625e.patch (5 commits), push wip/7625e ff, FRB check, prbody/7625e-qa
+2026-12-22T09:28:32Z done: prbody/7625e-qa 85483ea (READY + OWNER DECISION; QA fix 45f8bc6 in engine-7625e.patch, wip/7625e @ 42ac0b894)
