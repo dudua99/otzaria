@@ -3,3 +3,8 @@ key: fix-7783e
 instructions: notes/7783e.md + prbody/7783d-fix + wip/fix-7783d
 wip: none yet
 next: read prototype, clone engine
+wip: wip/fix-7783e 0c3a42a (format-patch 0001 tests, 0002 code on engine e5b040a)
+done so far:
+- API: begin_compaction(&mut)->bool / compaction_step(&self)->bool / end_compaction(&mut); compaction_pending dropped (begin returns false); shared next_compaction with optimize; writes during compaction -> clear error; end without begin no-op; end after close keeps closed
+- 9 tests pass (cargo test --lib compaction)
+next: FRB regen (codegen 2.13.0 + cargo-expand 1.0.127 + flutter 3.47.7 dart format), Dart API/CHANGELOG, fmt/clippy/full tests, 100x loop, measurement
