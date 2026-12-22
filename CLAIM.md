@@ -3,3 +3,9 @@ claim fix-7982
 instructions: FIX.md + notes/7982.md + notes/in/7982.md
 wip: wip/fix-7982 (none yet)
 next: read notes, recheck, reproduce on dev
+2026-12-22T06:55:58Z heartbeat
+wip: wip/fix-7982 f854917a4
+done so far:
+- test 995975a54 fails on dev (single-note book card 431px of 1318; no expand button)
+- fix f854917a4: short book groups span the row; per-card expand (chevron 'פתח'/'סגור'); personal_notes_screen_test 33/33 on branch
+next: base counts, ui_lint, merge-tree vs open PRs, real-app shots (SHOTS.md), prbody
