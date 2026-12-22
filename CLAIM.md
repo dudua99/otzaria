@@ -11,3 +11,4 @@ next: suites, analyze, real shots (SHOTS.md), result
 heartbeat: 2026-12-22T15:10:29Z
 next: real shots env setup running (/tmp env_setup.sh per SHOTS.md), then integration test shots_4394p on OC 1:1 with BH/ST/חק יעקב (Pesach siman) before=4dffc26bd after=3a88bc6c6
 heartbeat: 2026-12-22T15:31:34Z (loop)
+done: prbody/4394p-fix 270a896 branch feat/oc-beer-heitev-shaarei-teshuva-4394p 3a88bc6c6 shots qa-shots/4394p-real bc5d3e682 (2026-12-22T15:36:14Z)
