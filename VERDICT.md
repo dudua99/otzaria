@@ -1,0 +1,3 @@
+NOT READY
+NEEDS REPORTER: מה בדיוק "לא עובד טוב" ב-PDF (גלילה בשתי אצבעות / הקשה-לחיצה / סימון / זום), באיזה קובץ, ודגם לוח המגע + מנהל ההתקן (Precision Touchpad של Windows או Synaptics/ELAN ישן: הגדרות > Bluetooth והתקנים > לוח מגע — האם מופיעה השורה "למחשב שלך יש לוח מגע מדויק"). בדוח עצמו (admin) לבדוק: באיזה commit נבנתה 0.9.99+99900 (אינה גרסת pubspec של dev) והאם הוא כולל את 9a71d359dc/5439acd26e (#6985, 13.12); diagnostics.json מראה SemanticSearchTab פעיל, כלומר הדוח לא נשלח מתוך PDF.
+upstream/dev f4a5074dc; 4 ניסיונות שחזור חדשים (repro_7560_test.dart בענף הזה) + 92 בדיקות קיימות של קלט PDF — הכול עובר, לא נמצא פגם.
