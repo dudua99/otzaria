@@ -7,3 +7,4 @@ done so far:
 - test 8a447f050 test/widgets/lists/nav_tree_level_guides_test.dart: dev 1/5 pass (4 fail), branch 5/5
 - fix: NavTreeTile.heading draws a thin outlineVariant line per ancestor level (painter in _NavTreeRowSurface); merge-tree vs PR #8033 clean
 next: suites branch/base, ui_lint, real Linux shots per notes/linuxshots/SHOTS.md (light/dark, 3+ levels), result prbody/7855b-fix
+heartbeat: 2026-12-22T15:20:54Z (loop; shots build/run /tmp/w/shots/run.sh)
