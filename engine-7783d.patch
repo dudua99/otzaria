@@ -1,0 +1,242 @@
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index 55ff73f..e74df87 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -6175,6 +6175,8 @@ pub struct SearchEngine {
+     index: Index,
+     index_writer: Option<IndexWriter>,
+     writer_closed: bool,
++    /// Prototype 7783d: the no-merge writer of a stepwise compaction, merged under `&self`.
++    compaction_writer: std::sync::Mutex<Option<IndexWriter>>,
+     // This handle may read an app-owned index but can never create a writer or
+     // mutate index/order/vector files, even if a caller invokes a write API.
+     read_only: bool,
+@@ -6421,6 +6423,7 @@ impl SearchEngine {
+             index,
+             index_writer,
+             writer_closed: false,
++            compaction_writer: std::sync::Mutex::new(None),
+             read_only: false,
+             writer_heap_size: DEFAULT_WRITER_HEAP_SIZE,
+             economy_indexing: false,
+@@ -6543,6 +6546,7 @@ impl SearchEngine {
+             index,
+             index_writer: None,
+             writer_closed: false,
++            compaction_writer: std::sync::Mutex::new(None),
+             read_only: true,
+             writer_heap_size: DEFAULT_WRITER_HEAP_SIZE,
+             economy_indexing: false,
+@@ -13744,6 +13748,70 @@ impl SearchEngine {
+         self.schema.get_field(bold_text::TEXT_FIELD).is_ok()
+     }
+ 
++    /// Prototype 7783d — whether [`Self::optimize`] would merge anything now. Reads only
++    /// the committed metas; opens no writer.
++    pub fn compaction_pending(&self) -> Result<bool> {
++        let metas = self.index.searchable_segment_metas()?;
++        let sized_metas = sized_segment_metas(&self.index_path, metas)?;
++        let max_docs =
++            crate::memory_budget::merge_doc_limit(crate::memory_budget::merge_memory());
++        Ok(select_segments_to_compact(&sized_metas, max_docs).is_some())
++    }
++
++    /// Prototype 7783d — stepwise compaction, part 1 (short, exclusive): commit pending
++    /// changes and park the writer; a no-merge maintenance writer takes its place.
++    pub fn begin_compaction(&mut self) -> Result<bool> {
++        self.ensure_write_access()?;
++        if !self.compaction_pending()? {
++            return Ok(false);
++        }
++        let mut writer = self.take_writer()?;
++        let prepared = (|| -> Result<IndexWriter> {
++            writer.commit()?;
++            writer.wait_merging_threads()?;
++            self.open_writer_no_merge()
++        })();
++        match prepared {
++            Ok(maintenance) => {
++                *self.compaction_writer.lock().unwrap() = Some(maintenance);
++                Ok(true)
++            }
++            Err(err) => {
++                self.restore_writer()?;
++                Err(err)
++            }
++        }
++    }
++
++    /// Prototype 7783d — part 2 (`&self`: searches keep running on the current snapshot):
++    /// one merge of the level `optimize` would pick. `false` when nothing is left.
++    pub fn compaction_step(&self) -> Result<bool> {
++        let mut guard = self.compaction_writer.lock().unwrap();
++        let writer = guard.as_mut().context("begin_compaction was not called")?;
++        let metas = self.index.searchable_segment_metas()?;
++        let sized_metas = sized_segment_metas(&self.index_path, metas)?;
++        let max_docs =
++            crate::memory_budget::merge_doc_limit(crate::memory_budget::merge_memory());
++        let Some(ids) = select_segments_to_compact(&sized_metas, max_docs) else {
++            return Ok(false);
++        };
++        writer.merge(&ids).wait()?;
++        Ok(true)
++    }
++
++    /// Prototype 7783d — part 3 (short, exclusive): restore the writer and publish.
++    pub fn end_compaction(&mut self) -> Result<()> {
++        let maintenance = self.compaction_writer.lock().unwrap().take();
++        if let Some(writer) = maintenance {
++            writer.wait_merging_threads()?;
++        }
++        self.restore_writer()?;
++        self.index_reader.reload()?;
++        self.retain_current_snapshot();
++        self.collect_garbage_after_optimize();
++        Ok(())
++    }
++
+     pub fn get_segment_count(&self) -> Result<u32> {
+         Ok(self.index.searchable_segment_ids()?.len() as u32)
+     }
+diff --git a/rust/src/api/search_engine_tests.rs b/rust/src/api/search_engine_tests.rs
+index ad2cc84..e2f61bf 100644
+--- a/rust/src/api/search_engine_tests.rs
++++ b/rust/src/api/search_engine_tests.rs
+@@ -17354,3 +17354,137 @@ fn crop_uses_source_extent_when_position_order_differs_from_offsets() {
+     assert_eq!(shifted, ranges);
+     assert!(crop_around_first_occurrence(text, &ranges, 2, 16).is_none());
+ }
++
++// ── Prototype 7783d: search latency during optimize vs stepwise compaction ──
++#[cfg(test)]
++fn proto7783_build(path: &str, big: u32, mids: u32, per_mid: u32) -> SearchEngine {
++    let letters: Vec<char> = "אבגדהוזחטיכלמנסעפצקרשת".chars().collect();
++    let mut seed: u64 = 7783;
++    let mut rnd = move |n: u64| {
++        seed ^= seed << 13;
++        seed ^= seed >> 7;
++        seed ^= seed << 17;
++        seed % n
++    };
++    let vocab: Vec<String> = (0..6000)
++        .map(|_| (0..(3 + rnd(3))).map(|_| letters[rnd(22) as usize]).collect())
++        .collect();
++    let mut line = |rnd: &mut dyn FnMut(u64) -> u64| {
++        (0..20).map(|_| vocab[rnd(6000) as usize].as_str()).collect::<Vec<_>>().join(" ")
++    };
++    let mut engine = SearchEngine::new(path);
++    engine.open_index_writer().unwrap();
++    engine.set_bulk_indexing(true).unwrap();
++    let mut ordinal = 0u32;
++    let mut add = |engine: &mut SearchEngine, n: u32, book: u32| {
++        for seg in 0..n {
++            let text = line(&mut rnd);
++            engine
++                .add_document(ordinal, &format!("ספר {book}"), "שורה", &format!("/root/{}", book % 40),
++                    &text, u64::from(seg), false, &format!("db:unoff:{book}"), Some(seg), None)
++                .unwrap();
++            ordinal += 1;
++        }
++    };
++    for b in 0..(big / 1000) {
++        add(&mut engine, 1000, 100_000 + b);
++    }
++    engine.commit().unwrap();
++    // The shipped v41 index has a lone 824-doc segment: the background policy then merges nothing.
++    add(&mut engine, 824, 999_999);
++    engine.commit().unwrap();
++    for m in 0..mids {
++        for b in 0..(per_mid / 1000) {
++            add(&mut engine, 1000, m * 1000 + b);
++        }
++        engine.commit().unwrap();
++    }
++    engine.set_bulk_indexing(false).unwrap();
++    engine
++}
++
++#[cfg(test)]
++fn proto7783_probe(engine: &SearchEngine) -> u32 {
++    // A new prefix pair on every call: no page/plan cache hit.
++    static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++    let letters: Vec<char> = "אבגדהוזחטיכלמנסעפצקרשת".chars().collect();
++    let i = NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++    let a = format!("{}{}.*", letters[i % 22], letters[(i / 22) % 22]);
++    let b = format!("{}.*", letters[(i * 7 + 3) % 22]);
++    engine.count(vec![a, b], &["/".to_string()], 0, 100, None).unwrap()
++}
++
++#[test]
++#[ignore]
++fn proto7783_search_latency_during_compaction() {
++    use std::sync::{Arc, RwLock};
++    use std::time::{Duration, Instant};
++    let env = |k: &str, d: u32| std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d);
++    let (big, mids, per_mid) = (env("BIG", 200_000), env("MIDS", 34), env("PER_MID", 20_000));
++    let mode = std::env::var("MODE").unwrap_or_else(|_| "optimize".into());
++    let dir = tempfile::tempdir().unwrap();
++    let t = Instant::now();
++    let engine = proto7783_build(dir.path().to_str().unwrap(), big, mids, per_mid);
++    eprintln!("P7783 built in {:?}: segs={} docs={}", t.elapsed(), engine.get_segment_count().unwrap(), engine.get_document_count());
++    let mut idle = vec![];
++    for _ in 0..10 {
++        let s = Instant::now();
++        proto7783_probe(&engine);
++        idle.push(s.elapsed().as_millis());
++    }
++    let pt = Instant::now();
++    let pending = engine.compaction_pending().unwrap();
++    let pending_cost = pt.elapsed();
++    let st = Instant::now();
++    let segs = engine.get_segment_count().unwrap();
++    eprintln!("P7783 idle probe ms={idle:?} pending={pending} ({pending_cost:?}) segs={segs} ({:?})", st.elapsed());
++    let engine = Arc::new(RwLock::new(engine)); // what FRB does for RustAutoOpaque
++    let done = Arc::new(std::sync::atomic::AtomicBool::new(false));
++    let worker = {
++        let engine = Arc::clone(&engine);
++        let done = Arc::clone(&done);
++        let mode = mode.clone();
++        std::thread::spawn(move || {
++            let s = Instant::now();
++            if mode == "optimize" {
++                engine.write().unwrap().optimize().unwrap();
++                eprintln!("P7783 optimize (exclusive) {:?}", s.elapsed());
++            } else {
++                let b = Instant::now();
++                let began = engine.write().unwrap().begin_compaction().unwrap();
++                eprintln!("P7783 begin (exclusive) {:?} began={began}", b.elapsed());
++                let mut steps = 0;
++                loop {
++                    let st = Instant::now();
++                    let more = engine.read().unwrap().compaction_step().unwrap();
++                    if !more { break; }
++                    steps += 1;
++                    eprintln!("P7783 step {steps} (shared) {:?} segs={}", st.elapsed(), engine.read().unwrap().get_segment_count().unwrap());
++                }
++                let e = Instant::now();
++                engine.write().unwrap().end_compaction().unwrap();
++                eprintln!("P7783 end (exclusive) {:?}; total {:?} steps={steps}", e.elapsed(), s.elapsed());
++            }
++            done.store(true, std::sync::atomic::Ordering::SeqCst);
++        })
++    };
++    std::thread::sleep(Duration::from_millis(300));
++    let mut lat = vec![];
++    while !done.load(std::sync::atomic::Ordering::SeqCst) {
++        let s = Instant::now();
++        let c = proto7783_probe(&engine.read().unwrap());
++        lat.push((s.elapsed().as_millis(), c));
++        std::thread::sleep(Duration::from_millis(100));
++    }
++    worker.join().unwrap();
++    let max = lat.iter().map(|(ms, _)| *ms).max().unwrap_or(0);
++    eprintln!("P7783 mode={mode} probes during compaction: n={} max={max}ms all={:?}", lat.len(), lat.iter().map(|(ms, _)| *ms).collect::<Vec<_>>());
++    let e = engine.read().unwrap();
++    let mut after = vec![];
++    for _ in 0..10 {
++        let s = Instant::now();
++        proto7783_probe(&e);
++        after.push(s.elapsed().as_millis());
++    }
++    eprintln!("P7783 after: segs={} docs={} probe ms={after:?} count={}", e.get_segment_count().unwrap(), e.get_document_count(), proto7783_probe(&e));
++}

@@ -1,0 +1,6 @@
+P7783 built in 21.19133655s: segs=36 docs=880824
+P7783 idle probe ms=[88, 56, 69, 78, 86, 74, 129, 59, 97, 71] pending=true (3.291358ms) segs=36 (185.353µs)
+P7783 optimize (exclusive) 4.783288323s
+P7783 mode=optimize probes during compaction: n=1 max=4543ms all=[4543]
+P7783 after: segs=8 docs=880824 probe ms=[46, 54, 55, 65, 51, 52, 61, 49, 59, 50] count=1583
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1255 filtered out; finished in 27.65s

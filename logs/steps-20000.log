@@ -1,0 +1,8 @@
+P7783 built in 21.618528954s: segs=36 docs=880824
+P7783 idle probe ms=[72, 59, 65, 67, 84, 73, 70, 54, 62, 61] pending=true (1.226672ms) segs=36 (116.029µs)
+P7783 begin (exclusive) 16.888751ms began=true
+P7783 step 1 (shared) 3.30809385s segs=8
+P7783 end (exclusive) 213.338404ms; total 3.539013575s steps=1
+P7783 mode=steps probes during compaction: n=20 max=102ms all=[51, 54, 48, 50, 71, 58, 60, 68, 66, 78, 62, 61, 98, 70, 92, 74, 54, 73, 102, 101]
+P7783 after: segs=8 docs=880824 probe ms=[70, 52, 45, 56, 49, 56, 61, 57, 61, 54] count=1416
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1255 filtered out; finished in 26.72s
