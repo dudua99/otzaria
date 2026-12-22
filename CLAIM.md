@@ -10,3 +10,4 @@ next: failing test for that, fix = split only titles that the old exact match mi
 heartbeat: 2026-12-22T16:05:19Z
 done so far: QA commits a003a4771 (test, 2 new tests fail on 5733ce7e7, pass on dev) + 19ff7789d (fix: split only gershayim titles + skip categories with direct books) pushed to wip/qa-7834z. 5 producer tests fail on dev (verified). flutter at /root/sdk/flutter (3.50.1), libgtk-3-dev needed.
 next: related suites (files in test/ importing category_settings_utils/page_shape_settings_manager/category_commentators_*) branch vs base worktree /root/base, analyze/format/ui_lint, merge-tree vs open PRs, push to fix branch, prbody/7834z-qa
+done: prbody/7834z-qa e51f94bbc (READY; fix branch at 19ff7789d) 2026-12-22T16:16:44Z
