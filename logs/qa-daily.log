@@ -1,0 +1,92 @@
+QA 13:51:05 open segs=8 docs=[824, 18123, 21299, 22465, 22623, 24787, 165646, 7659102] probe=7985
+QA 13:51:05 day0 add+commit=91ms OPTIMIZE ms=38 written=0.5MB peakRssDelta=3MB rssBefore=576MB du 2367->2367MB bigSegKept=true
+   before segs=9 docs=[824, 1251, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=8 docs=[2075, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:05 day1 add+commit=69ms OPTIMIZE ms=65 written=0.8MB peakRssDelta=2MB rssBefore=592MB du 2367->2367MB bigSegKept=true
+   before segs=9 docs=[887, 2075, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=8 docs=[2962, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:05 day2 add+commit=82ms OPTIMIZE ms=81 written=1.0MB peakRssDelta=1MB rssBefore=597MB du 2368->2367MB bigSegKept=true
+   before segs=9 docs=[1325, 2962, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=8 docs=[4287, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:06 day3 add+commit=78ms OPTIMIZE ms=128 written=1.3MB peakRssDelta=3MB rssBefore=607MB du 2368->2368MB bigSegKept=true
+   before segs=9 docs=[991, 4287, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=8 docs=[5278, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:06 day4 add+commit=68ms OPTIMIZE ms=6 written=0.0MB peakRssDelta=0MB rssBefore=610MB du 2368->2368MB bigSegKept=true
+   before segs=9 docs=[640, 5278, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[640, 5278, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:06 day5 add+commit=78ms OPTIMIZE ms=175 written=2.1MB peakRssDelta=2MB rssBefore=619MB du 2368->2368MB bigSegKept=true
+   before segs=10 docs=[640, 840, 5278, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=8 docs=[6758, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:06 day6 add+commit=94ms OPTIMIZE ms=152 written=1.9MB peakRssDelta=1MB rssBefore=632MB du 2369->2368MB bigSegKept=true
+   before segs=9 docs=[1358, 6758, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=8 docs=[8116, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:06 day7 add+commit=93ms OPTIMIZE ms=6 written=0.0MB peakRssDelta=0MB rssBefore=630MB du 2369->2369MB bigSegKept=true
+   before segs=9 docs=[1322, 8116, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[1322, 8116, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:06 day8 add+commit=42ms OPTIMIZE ms=6 written=0.0MB peakRssDelta=0MB rssBefore=628MB du 2369->2369MB bigSegKept=true
+   before segs=10 docs=[156, 1322, 8116, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=10 docs=[156, 1322, 8116, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:06 day9 add+commit=37ms OPTIMIZE ms=13 written=0.1MB peakRssDelta=0MB rssBefore=627MB du 2369->2369MB bigSegKept=true
+   before segs=11 docs=[53, 156, 1322, 8116, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=10 docs=[209, 1322, 8116, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:07 day10 add+commit=37ms OPTIMIZE ms=266 written=3.1MB peakRssDelta=5MB rssBefore=628MB du 2369->2369MB bigSegKept=true
+   before segs=11 docs=[113, 209, 1322, 8116, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=8 docs=[9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:07 day11 add+commit=36ms OPTIMIZE ms=6 written=0.0MB peakRssDelta=0MB rssBefore=631MB du 2369->2369MB bigSegKept=true
+   before segs=9 docs=[51, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[51, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:07 day12 add+commit=32ms OPTIMIZE ms=11 written=0.1MB peakRssDelta=0MB rssBefore=635MB du 2369->2369MB bigSegKept=true
+   before segs=10 docs=[51, 60, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[111, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:07 day13 add+commit=37ms OPTIMIZE ms=13 written=0.1MB peakRssDelta=-0MB rssBefore=636MB du 2369->2369MB bigSegKept=true
+   before segs=10 docs=[57, 111, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[168, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:07 day14 add+commit=40ms OPTIMIZE ms=17 written=0.1MB peakRssDelta=0MB rssBefore=628MB du 2369->2369MB bigSegKept=true
+   before segs=10 docs=[90, 168, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[258, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:07 day15 add+commit=118ms OPTIMIZE ms=7 written=0.0MB peakRssDelta=0MB rssBefore=630MB du 2369->2369MB bigSegKept=true
+   before segs=10 docs=[258, 2678, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=10 docs=[258, 2678, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:08 day16 add+commit=63ms OPTIMIZE ms=346 written=4.2MB peakRssDelta=9MB rssBefore=632MB du 2370->2369MB bigSegKept=true
+   before segs=11 docs=[258, 947, 2678, 9760, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=8 docs=[13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:08 day17 add+commit=39ms OPTIMIZE ms=6 written=0.0MB peakRssDelta=0MB rssBefore=639MB du 2369->2369MB bigSegKept=true
+   before segs=9 docs=[126, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[126, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:08 day18 add+commit=41ms OPTIMIZE ms=17 written=0.1MB peakRssDelta=-0MB rssBefore=639MB du 2370->2369MB bigSegKept=true
+   before segs=10 docs=[126, 235, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[361, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:08 day19 add+commit=38ms OPTIMIZE ms=23 written=0.1MB peakRssDelta=-0MB rssBefore=630MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[160, 361, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[521, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:08 day20 add+commit=43ms OPTIMIZE ms=31 written=0.3MB peakRssDelta=-0MB rssBefore=630MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[178, 521, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[699, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:08 day21 add+commit=57ms OPTIMIZE ms=40 written=0.4MB peakRssDelta=2MB rssBefore=631MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[370, 699, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[1069, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:08 day22 add+commit=59ms OPTIMIZE ms=54 written=0.5MB peakRssDelta=0MB rssBefore=633MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[291, 1069, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[1360, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:08 day23 add+commit=78ms OPTIMIZE ms=75 written=0.7MB peakRssDelta=0MB rssBefore=648MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[973, 1360, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[2333, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:09 day24 add+commit=82ms OPTIMIZE ms=382 written=4.7MB peakRssDelta=7MB rssBefore=635MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[859, 2333, 13643, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=8 docs=[16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:09 day25 add+commit=43ms OPTIMIZE ms=7 written=0.0MB peakRssDelta=0MB rssBefore=637MB du 2370->2370MB bigSegKept=true
+   before segs=9 docs=[67, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[67, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:09 day26 add+commit=42ms OPTIMIZE ms=19 written=0.1MB peakRssDelta=1MB rssBefore=637MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[67, 78, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[145, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:09 day27 add+commit=45ms OPTIMIZE ms=21 written=0.1MB peakRssDelta=0MB rssBefore=639MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[61, 145, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[206, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:09 day28 add+commit=44ms OPTIMIZE ms=23 written=0.1MB peakRssDelta=0MB rssBefore=639MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[87, 206, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[293, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:09 day29 add+commit=44ms OPTIMIZE ms=30 written=0.2MB peakRssDelta=1MB rssBefore=638MB du 2370->2370MB bigSegKept=true
+   before segs=10 docs=[100, 293, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+   after  segs=9 docs=[393, 16835, 18123, 21299, 22465, 22623, 24787, 165646, 7659102]
+QA 13:51:09 probe end=7985

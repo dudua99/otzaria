@@ -1,0 +1,5 @@
+QA 13:53:46 open segs=12 docs=[824, 18123, 21299, 22465, 22623, 24787, 40863, 42690, 47082, 47288, 165646, 7659102] probe=8401
+QA 13:53:47 opt OPTIMIZE ms=1442 written=34.7MB peakRssDelta=40MB rssBefore=566MB du 2418->2414MB bigSegKept=true searchDuringOpt=1140ms(started 300ms in, count=8401, optimize still running=yes)
+   before segs=12 docs=[824, 18123, 21299, 22465, 22623, 24787, 40863, 42690, 47082, 47288, 165646, 7659102]
+   after  segs=8 docs=[824, 24787, 40863, 42690, 47288, 131592, 165646, 7659102]
+QA 13:53:47 probe after=8401
