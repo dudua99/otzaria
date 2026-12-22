@@ -7,3 +7,8 @@ next: read notes, recheck
 wip: wip/fix-4394m 79794952a (branch rebased onto upstream/dev f25feaa3b, selected_text_copy_test resolved to 'רבי $marker יוחנן'; old head 88312a65c)
 plan: glue seif tag to next word — markTurSeifTags emits U+00A0 for the space right after </b>; withTurSeifSpaces restores it on copy
 next: failing sweep test (300-1200), fix, suites, shots v44
+2026-12-22T05:46:37Z progress:
+wip: wip/fix-4394m 1e6481a85
+done so far: rebase onto dev f25feaa3b (79794952a); test cbe3b4d66 tur_seif_letter_glue_test (fails on 79794952a: 37/118 widths); fix 1e6481a85 (U+00A0 after </b> in markTurSeifTags + withTurSeifSpaces restores on copy; justified/marker_display expectations updated). Measured old vs new 300-1200: alone 37->0, line-start letterRight identical, 12/901 widths letter mid-line w/o extra gap (old: 6)
+running: flutter test -j 1 test/widgets test/printing test/book_common test/text_book on branch and old head 79794952a (worktree ../old), logs /tmp/s_new.log /tmp/s_old.log
+next: shots v44, BODY/REPLY/VERDICT, push branch --force-with-lease (rebase allowed this round)
