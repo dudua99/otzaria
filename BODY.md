@@ -28,10 +28,10 @@ Refs #4394
 
 - או"ח א, א: ![](https://raw.githubusercontent.com/dudua99/otzaria/bc5d3e682de26c6428bed5058c789535238e7a25/cmp_oc_1_before_top_after_bottom.png)
 - או"ח תנז, א (כל עשרת המפרשים): ![](https://raw.githubusercontent.com/dudua99/otzaria/bc5d3e682de26c6428bed5058c789535238e7a25/cmp_oc_457_before_top_after_bottom.png)
-- או"ח תנז, ב (חק יעקב, באר היטב ושערי תשובה באותו מקום): ![](https://raw.githubusercontent.com/dudua99/otzaria/bc5d3e682de26c6428bed5058c789535238e7a25/cmp_oc_457_tnz_a_before_top_after_bottom.png)
+- או"ח תנח, א, בתחתית אותו מסך (חק יעקב, באר היטב ושערי תשובה באותו מקום): ![](https://raw.githubusercontent.com/dudua99/otzaria/bc5d3e682de26c6428bed5058c789535238e7a25/cmp_oc_457_tnz_a_before_top_after_bottom.png)
 - מסכים מלאים: [לפני א,א](https://raw.githubusercontent.com/dudua99/otzaria/bc5d3e682de26c6428bed5058c789535238e7a25/before_oc_1.png) · [אחרי א,א](https://raw.githubusercontent.com/dudua99/otzaria/bc5d3e682de26c6428bed5058c789535238e7a25/after_oc_1.png) · [לפני תנז](https://raw.githubusercontent.com/dudua99/otzaria/bc5d3e682de26c6428bed5058c789535238e7a25/before_oc_457.png) · [אחרי תנז](https://raw.githubusercontent.com/dudua99/otzaria/bc5d3e682de26c6428bed5058c789535238e7a25/after_oc_457.png)
 
-מה מוצג, לפי עץ הווידג'טים (תנז, ב, מקום 41): לפני: באר היטב "(א)" מקורות, שערי תשובה "[א]" מקורות, חק יעקב "(א)" כתב מרובע (מקום 37). אחרי: באר היטב "(א)" כתב מרובע, שערי תשובה "(א)" מקורות, חק יעקב "{א}" כתב מרובע. אין שגיאות Flutter באף אחת מההרצות.
+מה מוצג, לפי עץ הווידג'טים (תנח, א, מקום 41): לפני: באר היטב "(א)" מקורות, שערי תשובה "[א]" מקורות, חק יעקב "(א)" כתב מרובע (מקום 37). אחרי: באר היטב "(א)" כתב מרובע, שערי תשובה "(א)" מקורות, חק יעקב "{א}" כתב מרובע. אין שגיאות Flutter באף אחת מההרצות.
 
 ## להחלטת המתחזקים
 
