@@ -1673,7 +1673,7 @@ jobs:
           echo "Google Calendar credentials file created"
 
       - name: Install Rust (stable) with rustup
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           toolchain: stable
 
@@ -2603,7 +2603,7 @@ jobs:
           flutter-version: 3.50.1
 
       - name: Install Rust (stable)
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           toolchain: stable
 
@@ -3098,7 +3098,7 @@ jobs:
 
       # התקנת Rust יציבה לפני flutter build
       - name: Install Rust (stable)
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           toolchain: stable
 
@@ -4242,6 +4242,15 @@ jobs:
           ARM64_RESULT: ${{ needs.build_windows_arm64.result }}
         run: |
           set -euo pipefail
+          # Re-running failed jobs after the release was published reuses this release id. The check below
+          # deletes every asset that no job of this run reported, i.e. the signed metadata of the previous
+          # attempt, so it must never run against a published release.
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID")
+          if ! jq -e --arg id "$RELEASE_ID" \
+              'type == "object" and (.id | tostring) == $id and .draft == true' <<<"$release" >/dev/null; then
+            echo "::error::release $RELEASE_ID is no longer a draft or its response is invalid; refusing to change assets" >&2
+            exit 1
+          fi
           required=(library windows windows-installer android android-full macos)
           for target in deb rpm raw full; do
             for arch in x86_64 aarch64; do

@@ -74,6 +74,7 @@ dependencies:
   # FilePickerWindowsOptions: בעלים מפורש לדיאלוג (חלון Dart ולא החלון שבחזית).
   windows_file_picker: ^2.2.0
   provider: ^6.1.5+1
+  image: ^4.13.1
   printing: ^6.0.0
   pdf: ^3.13.1
   # OpenType shaping, so nikud and te'amim reach a PDF as vector text
@@ -166,7 +167,7 @@ dependencies:
   flutter_inappwebview:
     git:
       url: https://github.com/Otzaria/flutter_inappwebview
-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+      ref: 221e46ed214e6d37082b17771df943acf94c7e77
       path: flutter_inappwebview
   # נדרש ישירות עבור WindowsFileDropManager (גרירת קבצים אל החלון).
   flutter_inappwebview_windows: any
@@ -221,6 +222,13 @@ dependency_overrides:
       url: https://github.com/Otzaria/dart_pdf
       ref: 9e813a5be3b063e90a7870299d91b990e998e06e
       path: pdf
+  # TODO: לחזור ל-pub.dev אחרי מיזוג ושחרור espresso3389/pdfrx#933 (#7931).
+  # בסיס upstream 3.8.1: עצירת גלילה ושמירת תמונות העמודים בהחלפת מסמך באותו מפתח.
+  pdfrx:
+    git:
+      url: https://github.com/Otzaria/pdfrx
+      ref: b6f53307731e6d0701d014f0f1c810ae341b1036
+      path: packages/pdfrx
   # TODO: להסיר כש-pdf יתיר bidi 3 (כרגע `^2.0.10`); 3.0.0 כולל את כל תיקוני הפורק.
   bidi: 3.0.0
   # TODO: לחזור ל-pub.dev אחרי מיזוג ושחרור daohoangson/flutter_widget_from_html#1658, #1659,
@@ -268,33 +276,33 @@ dependency_overrides:
   flutter_inappwebview_windows:
     git:
       url: https://github.com/Otzaria/flutter_inappwebview
-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+      ref: 221e46ed214e6d37082b17771df943acf94c7e77
       path: flutter_inappwebview_windows
   flutter_inappwebview_platform_interface:
     git:
       url: https://github.com/Otzaria/flutter_inappwebview
-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+      ref: 221e46ed214e6d37082b17771df943acf94c7e77
       path: flutter_inappwebview_platform_interface
   flutter_inappwebview_ios:
     git:
       url: https://github.com/Otzaria/flutter_inappwebview
-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+      ref: 221e46ed214e6d37082b17771df943acf94c7e77
       path: flutter_inappwebview_ios
   flutter_inappwebview_macos:
     git:
       url: https://github.com/Otzaria/flutter_inappwebview
-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+      ref: 221e46ed214e6d37082b17771df943acf94c7e77
       path: flutter_inappwebview_macos
   flutter_inappwebview_linux:
     git:
       url: https://github.com/Otzaria/flutter_inappwebview
-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+      ref: 221e46ed214e6d37082b17771df943acf94c7e77
       path: flutter_inappwebview_linux
   # הגרסה שב-pub.dev קוראת ל-setStatusBarColor שהוצא משימוש ב-Android 15.
   flutter_inappwebview_android:
     git:
       url: https://github.com/Otzaria/flutter_inappwebview
-      ref: 003e12add002f63d366134ac9df8d931846dc6e3
+      ref: 221e46ed214e6d37082b17771df943acf94c7e77
       path: flutter_inappwebview_android
 
   # TODO: לחזור ל-pub.dev עם file_picker 14 (שגיאות Darwin/Linux: vicajilau/flutter_file_picker#2299, #2301).
