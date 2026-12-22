@@ -17,3 +17,4 @@ heartbeat: 2026-12-22T07:01:35Z
 - draft BODY in /tmp/w/pb86 (local)
 running: suites t86 (139 files) branch vs dev, ~half done
 next: counts into BODY, VERDICT, push prbody/7986-qa
+done: prbody/7986-qa 16a28872288947de0ed509644fbb7f2619921c09 (READY; branch unchanged 54ee5282d; shots qa-shots/7986-real eab9615dc) 2026-12-22T07:08:06Z
