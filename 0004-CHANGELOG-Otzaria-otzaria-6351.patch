@@ -1,0 +1,39 @@
+From f37815dd167859cf95100a305744c5c7e03297b8 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 10:36:20 +0000
+Subject: [PATCH 4/4] =?UTF-8?q?CHANGELOG:=20=D7=97=D7=9C=D7=95=D7=A4=D7=94?=
+ =?UTF-8?q?=20=D7=A8=D7=91-=D7=9E=D7=99=D7=9C=D7=99=D7=AA=20(Otzaria/otzar?=
+ =?UTF-8?q?ia#6351)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: dudua99 <99@9900.co.il>
+---
+ CHANGELOG.md | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 008a250..490dc32 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,16 @@
+ # Changelog
+ 
++## Unreleased
++
++### Fixed
++
++- An advanced-search alternative that tokenizes to several words (`אחד עשר` for
++  `י"א`) matches as an adjacent, ordered phrase in place of its word, also inside
++  a longer query: per-pair spacing, the other words' alternatives and options
++  move with the words after it. Search, counts, facets, the negative query,
++  result snippets and the in-book display highlight all use the same rewrite.
++  Single-word alternatives are unchanged. Otzaria/otzaria#6351
++
+ ## 7.6.2 – 2026-12-19
+ 
+ ### Fixed
+-- 
+2.43.0
+
