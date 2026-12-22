@@ -1,0 +1,65 @@
+From 76d6bdcfbc4387ccd99f928a0ba04276b4c15e5c Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 09:29:48 +0000
+Subject: [PATCH 2/3] =?UTF-8?q?fix(links):=20=D7=91=D7=A1=D7=99=D7=A1=20?=
+ =?UTF-8?q?=D7=A9=D7=94=D7=95=D7=A6=D7=94=D7=A8=20=D7=91-ForDB=20=D7=A0?=
+ =?UTF-8?q?=D7=95=D7=AA=D7=9F=20=D7=9C=D7=A7=D7=99=D7=A9=D7=95=D7=A8=D7=99?=
+ =?UTF-8?q?=D7=9D=20baseProvenance=202,=20=D7=9B=D7=9E=D7=95=20base=5Ftext?=
+ =?UTF-8?q?=5Ftitles=20(Otzaria/otzaria#7850)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+book_base_texts.csv (#225) כתב רק את book_base_text, וקישורי אוצריא של
+הספרים האלה (חוות דעת חדושים/ביאורים) נשארו עם baseProvenance 0. האפליקציה
+מקשרת תווית סעיף רק מבסיס מוצהר (2), ולכן הציונים לשו"ע בחוות דעת לא קושרו.
+---
+ .../sefariasqlite/BookBaseTexts.kt            | 27 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/BookBaseTexts.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/BookBaseTexts.kt
+index b12d4677..f12cda16 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/BookBaseTexts.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/BookBaseTexts.kt
+@@ -77,13 +77,15 @@ internal suspend fun applyBookBaseTexts(
+         }
+         // Sefaria's own declaration wins; rows of this file for the same book add up.
+         val before = basesBefore.getOrPut(bookId) { repository.getBaseBooks(bookId).map { it.id }.toSet() }
+-        if (baseId in before) continue
+-        if (before.isNotEmpty()) {
+-            skipped++
+-            continue
++        if (baseId !in before) {
++            if (before.isNotEmpty()) {
++                skipped++
++                continue
++            }
++            repository.insertBookBaseText(bookId, baseId)
++            inserted++
+         }
+-        repository.insertBookBaseText(bookId, baseId)
+-        inserted++
++        markDeclaredBaseLinks(repository, baseBookId = baseId, bookId = bookId)
+     }
+     if (skipped > 0) {
+         logger.w { "$BOOK_BASE_TEXTS_FILE: $skipped row(s) name a book that already declares a base; kept it" }
+@@ -97,3 +99,16 @@ internal suspend fun applyBookBaseTexts(
+     logger.i { "$BOOK_BASE_TEXTS_FILE: inserted=$inserted skipped=$skipped unmatched=${unmatched.size}" }
+     return BookBaseTextsResult(inserted, skipped, unmatched.size)
+ }
++
++/**
++ * Links from a declared base get the provenance that [computeBaseProvenance] gives a Sefaria
++ * `base_text_titles` pair (2), keyed on the book pair in the same way. The Otzaria links of these
++ * books are written with 0, so without this the app does not treat their base as declared and
++ * leaves the se'if labels unlinked (Otzaria/otzaria#7850). Idempotent.
++ */
++private suspend fun markDeclaredBaseLinks(repository: SeforimRepository, baseBookId: Long, bookId: Long) {
++    repository.executeRawQuery(
++        "UPDATE link SET baseProvenance = 2 " +
++            "WHERE sourceBookId = $baseBookId AND targetBookId = $bookId AND baseProvenance != 2",
++    )
++}
+-- 
+2.43.0
+

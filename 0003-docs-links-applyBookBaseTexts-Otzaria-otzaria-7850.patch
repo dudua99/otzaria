@@ -1,0 +1,32 @@
+From f0550c61f8e100d0246e48b117c6ec46096de4c6 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 10:14:07 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?docs(links):=20=D7=AA=D7=99=D7=A2=D7=95?=
+ =?UTF-8?q?=D7=93=20applyBookBaseTexts=20=D7=9E=D7=96=D7=9B=D7=99=D7=A8=20?=
+ =?UTF-8?q?=D7=90=D7=AA=20=D7=A1=D7=99=D7=9E=D7=95=D7=9F=20=D7=94=D7=A7?=
+ =?UTF-8?q?=D7=99=D7=A9=D7=95=D7=A8=D7=99=D7=9D=20(Otzaria/otzaria#7850)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../kdroidfilter/seforimlibrary/sefariasqlite/BookBaseTexts.kt | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/BookBaseTexts.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/BookBaseTexts.kt
+index f12cda16..cd8fafeb 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/BookBaseTexts.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/BookBaseTexts.kt
+@@ -39,7 +39,8 @@ internal fun parseBookBaseTexts(lines: List<String>): List<BookBaseTextRow> {
+  * Writes the declared relations by exact title. A book that already has a declared
+  * base (from Sefaria) keeps it and is skipped; a title that matches no book or more
+  * than one is skipped with a warning, as the ForDB files cover the whole library.
+- * Idempotent: a pair already present is left as it is, so a rerun changes nothing.
++ * The links from each declared base get provenance 2 ([markDeclaredBaseLinks]).
++ * Idempotent: a pair already present is not inserted again, so a rerun changes nothing.
+  */
+ internal suspend fun applyBookBaseTexts(
+     repository: SeforimRepository,
+-- 
+2.43.0
+
