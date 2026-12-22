@@ -12,3 +12,4 @@ done so far:
 - 'ראש' bare stays on 8 other books, 'רש' on 4 others; 'רא"ש על נדה' normalizes equal to 'ראש על נדה' (redundant but matches other tractates)
 running: download v44 seforim-schema7.db.zst parts + flutter 3.50.1 to /opt, for independent real find-ref run (probe wip/7849 3045c2ac3)
 next: run probe on dev with v44 before/after applying patch rows to book_acronym copy
+done: prbody/7849-qa 9a217ba3710aa25f5b8b6eccfd99f3139e995b2e (2026-12-22T10:08:55Z)
