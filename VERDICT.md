@@ -1,0 +1,2 @@
+READY
+PATCH: 0001-tests-locate_.patch (git format-patch on top of feat/locate-facet-7625 @ 47e2ba3, commit 59eb6a302, test-only, +5 lines in rust/src/api/search_engine_tests.rs). APP-CALLER: the page and the locate are separate requests on a live reader (OnCommitWithDelay + background reclaim merges): after locate, check that the result at the returned position belongs to the target facet, and if not (index changed: indexing / merge / book update) re-run locate once instead of trusting the number.

@@ -1,0 +1,47 @@
+From 59eb6a3021194501abe2f0753c329660c21248c6 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 14:06:45 +0000
+Subject: [PATCH] =?UTF-8?q?tests:=20locate=5F=20=E2=80=94=20=D7=91=D7=9C?=
+ =?UTF-8?q?=D7=99=20=D7=9E=D7=99=D7=96=D7=95=D7=92=20=D7=91=D7=A8=D7=A7?=
+ =?UTF-8?q?=D7=A2=20=D7=91=D7=99=D7=9F=20=D7=94=D7=A2=D7=9E=D7=95=D7=93=20?=
+ =?UTF-8?q?=D7=9C=D7=90=D7=99=D7=AA=D7=95=D7=A8?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+מיזוג רקע שמנקה מסמכים מחוקים (SizeAwareMergePolicy, reclaim) כותב
+סגמנטים חדשים, והקורא (OnCommitWithDelay) נטען מחדש באמצע הלולאה.
+העמוד והאיתור קראו אז שתי תמונות אינדקס שונות (סדר סגמנטים ונתוני BM25),
+והבדיקה across_segments_and_deletes נכשלה לסירוגין ב-CI (semantic-mock).
+NoMergePolicy בבדיקה ובמתקן ranking_fixture, כמו disable_auto_merge
+בבדיקות אחרות.
+---
+ rust/src/api/search_engine_tests.rs | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/rust/src/api/search_engine_tests.rs b/rust/src/api/search_engine_tests.rs
+index 04ac2fd..b37db85 100644
+--- a/rust/src/api/search_engine_tests.rs
++++ b/rust/src/api/search_engine_tests.rs
+@@ -17491,6 +17491,8 @@ const RANKING_BOOKS: [(u64, &str); 6] = [
+ 
+ fn ranking_fixture() -> (SearchEngine, TempDir) {
+     let (mut engine, dir) = make_engine();
++    // העמוד והאיתור צריכים לקרוא את אותה תמונת אינדקס.
++    disable_auto_merge(&mut engine);
+     let shared = "אמר רבי עקיבא כל ישראל יש להם חלק לעולם הבא";
+     // ספר → קטגוריה; שורות שונות, חלקן זהות בין ספרים, ספירות שונות לציון.
+     let books = RANKING_BOOKS;
+@@ -17618,6 +17620,9 @@ const RANKING_ORDERS: [ResultsOrder; 3] = [
+ #[test]
+ fn locate_matches_the_paged_ranking_across_segments_and_deletes() {
+     let (mut engine, _dir) = make_engine();
++    // בלי מיזוג ברקע: מיזוג שמנקה את המחוקים משנה את תמונת האינדקס בין העמוד
++    // לאיתור (סדר הסגמנטים ונתוני BM25), והבדיקה משווה שתי תמונות שונות.
++    disable_auto_merge(&mut engine);
+     let shared = "אמר רבי עקיבא כל ישראל יש להם חלק לעולם הבא";
+     for (book, topic) in RANKING_BOOKS {
+         for n in 1..=3u64 {
+-- 
+2.43.0
+
