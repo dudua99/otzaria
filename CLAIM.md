@@ -8,3 +8,8 @@ wip: wip/7625e ddb0fc8
 done so far: engine main = v7.6.2 e5b040a (no move); 7625t patch applies cleanly; measurement harness written
 running: cargo test --release --lib locate_ (first build of the engine, ~15+ min)
 next: run measurement on library v41 index (~/.local/share/otzaria/index, see SHOTS.md for download) ; then variants advanced/fuzzy/regex + FRB codegen
+2026-12-22T08:15:03Z progress:
+wip: wip/7625e 596b5c3 (engine-7625e.patch = 3 commits on otzaria_search_engine e5b040a: fefb19c locate_facet_exact, a947b35 variants, 3db50c9 FRB codegen + cargo fmt)
+done so far: main=v7.6.2 (no rebase needed); variants advanced/fuzzy/user_regex + locate_with helper, same params as search_* ; 6 locate tests pass; FRB 2.13.0 codegen done; measurement on v41 index (measure-run1.log)
+running: cargo test --release --lib (full) + repo_hygiene
+next: full-suite counts; BODY/VERDICT; step 4 (app prototype) maybe left for next worker
