@@ -10,3 +10,4 @@ done so far:
 - app: startup with nothing unindexed -> CheckIndexStatus only (no run, no writer); ypl 89a3260e5: startup cleanup deliberately does not request heavy optimize. optimize opens the writer lazily (ensure_writer) and leaves it open.
 next: prototype engine split compaction (begin(&mut)/step(&self)/end(&mut)) in /tmp/otzaria_search_engine, Rust test measuring search latency during compaction vs optimize on a synthetic 40-segment index
 2026-12-22T15:14:51Z heartbeat: prototype in /tmp/otzaria_search_engine (base e5b040a): compaction_pending/begin_compaction/compaction_step(&self)/end_compaction + #[ignore] test proto7783_search_latency_during_compaction (Arc<RwLock> like FRB; MODE=optimize|steps). Building: cargo build --tests --release (long). Patch will be pushed to wip/fix-7783d.
+2026-12-22T15:43:06Z done: prbody/7783d-fix 11fffd47e11c53706aef5af9eb0029246ecdaea8 (wip/fix-7783d bfe9de5)
