@@ -4,3 +4,4 @@ wip: wip/qa-4453p (none yet)
 next: read prbody/4453p-fix, test fails on base, review
 2026-12-22T17:09:24Z heartbeat: diff reviewed (mirrors text_book_screen 9fc4b15df/0f0f3bf8c); running base-fail test in /home/user/base4453, then branch test + related suite. next: suites, prbody/4453p-qa
 2026-12-22T17:12:57Z heartbeat: fail-on-base confirmed (3/4 fail on dev f4a5074dc). Added 2 QA tests (pages tab kept on show/hide; workspace switch) -> 6/6 on branch, not yet committed. running related suite ($(cat /root/rel4453.txt)) branch then base -> /root/suite_*.log. next: commit QA tests to fix/pdf-bookmarks-tab-4453, prbody/4453p-qa
+2026-12-22T17:25:56Z heartbeat: QA tests pushed 248d79be4 to fix/pdf-bookmarks-tab-4453 (6/6). lint 0 new, analyze/format clean, conflicts: only 7710 (already conflicts with dev) and 8072 (clean). suite branch running (+626).
