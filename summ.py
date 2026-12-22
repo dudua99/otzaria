@@ -14,11 +14,13 @@ def load(f):
 def med(v):
     v=[x for x in v if x is not None]
     return statistics.median(v) if v else None
+import os
+NAMES=os.environ.get('NAMES','dev,0.9.98.3,dev 2 cores').split(',')
 files=sys.argv[1:]
 ds=[load(f) for f in files]
 keys=list(ds[0].keys())
 def f(x): return '-' if x is None else f'{x:.0f}'
-print('| kind | query | '+' | '.join(f'{n} first/done/hl' for n in ['dev','0.9.98.3','dev 2 cores'][:len(files)])+' |')
+print('| kind | query | '+' | '.join(f'{n} first/done/hl' for n in NAMES[:len(files)])+' |')
 print('|---|---|'+'---|'*len(files))
 for k in keys:
     cells=[]

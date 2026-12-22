@@ -1,0 +1,113 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/user/otzaria/test/perf/attach_index_7783c_test.dart
+00:00 +0: index attached
+Shell: [2026-12-22T13:11:43Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+Shell: [2026-12-22T13:11:44Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 47288 docs in 1.191017536s (enqueue 394.693686ms)
+Shell: [2026-12-22T13:11:46Z INFO  search_engine::api::search_engine] commit: 1.138192566s (reader reload 414.554µs)
+BATCH 0 ok=100 t=2s
+Shell: [2026-12-22T13:11:48Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 42690 docs in 1.977478239s (enqueue 834.916908ms)
+Shell: [2026-12-22T13:11:48Z INFO  search_engine::api::search_engine] commit: 792.189418ms (reader reload 377.573µs)
+BATCH 100 ok=200 t=5s
+Shell: [2026-12-22T13:11:51Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 40863 docs in 2.335904778s (enqueue 737.793772ms)
+Shell: [2026-12-22T13:11:51Z INFO  search_engine::api::search_engine] commit: 668.30493ms (reader reload 474.87µs)
+BATCH 200 ok=300 t=8s
+Shell: [2026-12-22T13:11:52Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 47082 docs in 728.684717ms (enqueue 139.393099ms)
+Shell: [2026-12-22T13:11:52Z INFO  search_engine::api::search_engine] commit: 315.153491ms (reader reload 472.768µs)
+BATCH 300 ok=400 t=9s
+Shell: [2026-12-22T13:11:53Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 31562 docs in 527.674305ms (enqueue 2.866021ms)
+Shell: [2026-12-22T13:11:53Z INFO  search_engine::api::search_engine] commit: 487.129414ms (reader reload 409.441µs)
+BATCH 400 ok=500 t=10s
+Shell: [2026-12-22T13:11:54Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 24423 docs in 445.741185ms (enqueue 2.277396ms)
+Shell: [2026-12-22T13:11:54Z INFO  search_engine::api::search_engine] commit: 412.926441ms (reader reload 513.52µs)
+BATCH 500 ok=600 t=11s
+Shell: [2026-12-22T13:11:56Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 48712 docs in 1.231639667s (enqueue 447.915465ms)
+Shell: [2026-12-22T13:11:56Z INFO  search_engine::api::search_engine] commit: 575.757603ms (reader reload 519.928µs)
+BATCH 600 ok=700 t=12s
+Shell: [2026-12-22T13:11:57Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 50885 docs in 983.645365ms (enqueue 207.496563ms)
+Shell: [2026-12-22T13:11:58Z INFO  search_engine::api::search_engine] commit: 431.248037ms (reader reload 510.007µs)
+BATCH 700 ok=800 t=14s
+Shell: [2026-12-22T13:11:59Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 56324 docs in 1.369004282s (enqueue 243.090412ms)
+Shell: [2026-12-22T13:11:59Z INFO  search_engine::api::search_engine] commit: 599.657653ms (reader reload 663.837µs)
+BATCH 800 ok=900 t=16s
+Shell: [2026-12-22T13:12:01Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 75755 docs in 1.664320003s (enqueue 386.840996ms)
+Shell: [2026-12-22T13:12:02Z INFO  search_engine::api::search_engine] commit: 668.459738ms (reader reload 539.147µs)
+BATCH 900 ok=1000 t=18s
+Shell: [2026-12-22T13:12:03Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 43311 docs in 883.190779ms (enqueue 3.779094ms)
+Shell: [2026-12-22T13:12:03Z INFO  search_engine::api::search_engine] commit: 579.732759ms (reader reload 625.514µs)
+BATCH 1000 ok=1100 t=20s
+Shell: [2026-12-22T13:12:05Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 34064 docs in 1.225460236s (enqueue 516.154246ms)
+Shell: [2026-12-22T13:12:05Z INFO  search_engine::api::search_engine] commit: 452.42265ms (reader reload 589.738µs)
+BATCH 1100 ok=1200 t=21s
+Shell: [2026-12-22T13:12:06Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 43623 docs in 1.522421389s (enqueue 241.785402ms)
+Shell: [2026-12-22T13:12:07Z INFO  search_engine::api::search_engine] commit: 797.745328ms (reader reload 811.98µs)
+BATCH 1200 ok=1300 t=24s
+Shell: [2026-12-22T13:12:09Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 58945 docs in 1.721508865s (enqueue 314.971067ms)
+Shell: [2026-12-22T13:12:10Z INFO  search_engine::api::search_engine] commit: 755.596142ms (reader reload 599.813µs)
+BATCH 1300 ok=1400 t=26s
+Shell: [2026-12-22T13:12:12Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 86067 docs in 2.45162352s (enqueue 856.975977ms)
+Shell: [2026-12-22T13:12:13Z INFO  search_engine::api::search_engine] commit: 1.141759848s (reader reload 666.114µs)
+BATCH 1400 ok=1500 t=30s
+Shell: [2026-12-22T13:12:15Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 86318 docs in 1.94312892s (enqueue 724.957492ms)
+Shell: [2026-12-22T13:12:16Z INFO  search_engine::api::search_engine] commit: 686.521857ms (reader reload 838.174µs)
+BATCH 1500 ok=1600 t=32s
+Shell: [2026-12-22T13:12:17Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 61342 docs in 1.418347925s (enqueue 445.633857ms)
+Shell: [2026-12-22T13:12:18Z INFO  search_engine::api::search_engine] commit: 688.162291ms (reader reload 584.985µs)
+BATCH 1600 ok=1700 t=34s
+Shell: [2026-12-22T13:12:21Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 85330 docs in 2.708447896s (enqueue 926.55721ms)
+Shell: [2026-12-22T13:12:22Z INFO  search_engine::api::search_engine] commit: 1.087641034s (reader reload 604.074µs)
+BATCH 1700 ok=1800 t=38s
+Shell: [2026-12-22T13:12:24Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 48730 docs in 1.761660969s (enqueue 469.207131ms)
+Shell: [2026-12-22T13:12:24Z INFO  search_engine::api::search_engine] commit: 698.392324ms (reader reload 737.828µs)
+BATCH 1800 ok=1900 t=41s
+Shell: [2026-12-22T13:12:25Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 32231 docs in 794.960669ms (enqueue 2.912153ms)
+Shell: [2026-12-22T13:12:26Z INFO  search_engine::api::search_engine] commit: 515.5745ms (reader reload 786.213µs)
+BATCH 1900 ok=2000 t=42s
+Shell: [2026-12-22T13:12:26Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 14329 docs in 608.887313ms (enqueue 1.881268ms)
+Shell: [2026-12-22T13:12:27Z INFO  search_engine::api::search_engine] commit: 385.838465ms (reader reload 717.483µs)
+BATCH 2000 ok=2100 t=43s
+Shell: [2026-12-22T13:12:27Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 15935 docs in 444.483597ms (enqueue 1.657695ms)
+Shell: [2026-12-22T13:12:27Z INFO  search_engine::api::search_engine] commit: 293.1639ms (reader reload 757.526µs)
+BATCH 2100 ok=2200 t=44s
+Shell: [2026-12-22T13:12:32Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 87038 docs in 4.27757217s (enqueue 1.527738688s)
+Shell: [2026-12-22T13:12:33Z INFO  search_engine::api::search_engine] commit: 1.236379624s (reader reload 773.81µs)
+BATCH 2200 ok=2300 t=49s
+Shell: [2026-12-22T13:12:37Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 76548 docs in 3.587131588s (enqueue 1.18729386s)
+Shell: [2026-12-22T13:12:38Z INFO  search_engine::api::search_engine] commit: 1.199653944s (reader reload 885.622µs)
+BATCH 2300 ok=2400 t=54s
+Shell: [2026-12-22T13:12:43Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 95778 docs in 5.514488449s (enqueue 2.025916355s)
+Shell: [2026-12-22T13:12:45Z INFO  search_engine::api::search_engine] commit: 1.504357851s (reader reload 794.26µs)
+BATCH 2400 ok=2500 t=61s
+Shell: [2026-12-22T13:12:49Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 81136 docs in 4.016451553s (enqueue 1.13020035s)
+Shell: [2026-12-22T13:12:50Z INFO  search_engine::api::search_engine] commit: 1.192242746s (reader reload 808.051µs)
+BATCH 2500 ok=2600 t=66s
+Shell: [2026-12-22T13:12:52Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 66581 docs in 2.414143872s (enqueue 562.315652ms)
+Shell: [2026-12-22T13:12:53Z INFO  search_engine::api::search_engine] commit: 758.822174ms (reader reload 973.164µs)
+BATCH 2600 ok=2700 t=69s
+Shell: [2026-12-22T13:12:56Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 55789 docs in 3.261327194s (enqueue 799.74018ms)
+Shell: [2026-12-22T13:12:58Z INFO  search_engine::api::search_engine] commit: 1.211464984s (reader reload 888.788µs)
+BATCH 2700 ok=2800 t=74s
+Shell: [2026-12-22T13:13:01Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 46924 docs in 3.213131467s (enqueue 622.745738ms)
+Shell: [2026-12-22T13:13:02Z INFO  search_engine::api::search_engine] commit: 1.106807053s (reader reload 1.108285ms)
+BATCH 2800 ok=2900 t=78s
+Shell: [2026-12-22T13:13:08Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 99650 docs in 5.682295937s (enqueue 1.233976084s)
+Shell: [2026-12-22T13:13:09Z INFO  search_engine::api::search_engine] commit: 1.596164578s (reader reload 1.129292ms)
+BATCH 2900 ok=3000 t=86s
+Shell: [2026-12-22T13:13:14Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 86246 docs in 5.025539925s (enqueue 1.512121063s)
+Shell: [2026-12-22T13:13:16Z INFO  search_engine::api::search_engine] commit: 1.646184704s (reader reload 904.991µs)
+BATCH 3000 ok=3100 t=92s
+Shell: [2026-12-22T13:13:20Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 78110 docs in 3.759127509s (enqueue 1.158020253s)
+Shell: [2026-12-22T13:13:21Z INFO  search_engine::api::search_engine] commit: 1.234448087s (reader reload 948.016µs)
+BATCH 3100 ok=3200 t=97s
+Shell: [2026-12-22T13:13:25Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 77946 docs in 4.167680178s (enqueue 1.395677167s)
+Shell: [2026-12-22T13:13:27Z INFO  search_engine::api::search_engine] commit: 1.519231029s (reader reload 1.018657ms)
+BATCH 3200 ok=3300 t=103s
+Shell: [2026-12-22T13:13:32Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 107341 docs in 5.293043568s (enqueue 1.675969537s)
+Shell: [2026-12-22T13:13:33Z INFO  search_engine::api::search_engine] commit: 1.136169677s (reader reload 1.038704ms)
+BATCH 3300 ok=3400 t=109s
+Shell: [2026-12-22T13:13:33Z INFO  search_engine::api::search_engine] commit: 2.694816ms (reader reload 879.329µs)
+DONE books=3400 t=109s statuses={Instance of 'LibraryBookResult': 3400}
+01:50 +1: (tearDownAll)
+01:50 +1: All tests passed!

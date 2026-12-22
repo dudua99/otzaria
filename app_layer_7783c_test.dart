@@ -57,7 +57,7 @@ const queries = ['אמר', 'ירושלים', 'אמר רבי', 'קל וחומר',
 
 SearchEngineRequest requestFor(Kind k, String q, int id) => SearchEngineRequest(
   query: q,
-  facets: const ['/'],
+  facets: [Platform.environment['FACET7783'] ?? '/'],
   limit: 100,
   distance: k.distance,
   searchMode: k.mode,
@@ -89,6 +89,11 @@ Future<void> main() async {
       await configureLineSource(dbPath: db);
       // ignore: avoid_print
       print('LINESOURCE host=$ok status=${await lineSourceStatus()}');
+    }
+    final att = Platform.environment['ATT7783'];
+    if (att != null) {
+      await configureAttachedLineSource(
+          slug: 'unoff', dbPath: att, immutable: true);
     }
     final engine = await SearchEngine.newInstance(path: idx);
     final repo = SearchRepository(
@@ -128,7 +133,8 @@ Future<void> main() async {
             n += u.results.length;
             for (final r in u.results) {
               texts.add(r.text);
-              statuses[r.textStatus.name] = (statuses[r.textStatus.name] ?? 0) + 1;
+              final key = '${r.filePath.startsWith('db:') ? 'att' : 'lib'}-${r.textStatus.name}';
+              statuses[key] = (statuses[key] ?? 0) + 1;
             }
           }
           final done = sw.elapsedMicroseconds / 1000;

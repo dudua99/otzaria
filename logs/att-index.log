@@ -1,0 +1,79 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/user/otzaria/test/perf/attach_index_7783c_test.dart
+00:00 +0: index attached
+Shell: [2026-12-22T13:06:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+Shell: [2026-12-22T13:06:20Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 47288 docs in 1.203435551s (enqueue 423.143165ms)
+BATCH 0 ok=100 t=1s
+Shell: [2026-12-22T13:06:23Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 42690 docs in 2.558891676s (enqueue 1.454405807s)
+BATCH 100 ok=200 t=3s
+Shell: [2026-12-22T13:06:25Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 40863 docs in 2.414385365s (enqueue 766.16989ms)
+BATCH 200 ok=300 t=6s
+Shell: [2026-12-22T13:06:26Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 47082 docs in 1.20211218s (enqueue 554.969371ms)
+BATCH 300 ok=400 t=7s
+Shell: [2026-12-22T13:06:27Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 31562 docs in 577.018952ms (enqueue 49.793497ms)
+BATCH 400 ok=500 t=8s
+Shell: [2026-12-22T13:06:28Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 24423 docs in 853.054821ms (enqueue 299.329423ms)
+BATCH 500 ok=600 t=8s
+Shell: [2026-12-22T13:06:30Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 48712 docs in 1.888375941s (enqueue 936.14792ms)
+BATCH 600 ok=700 t=10s
+Shell: [2026-12-22T13:06:31Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 50885 docs in 1.419638005s (enqueue 569.945323ms)
+BATCH 700 ok=800 t=12s
+Shell: [2026-12-22T13:06:33Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 56324 docs in 2.009972729s (enqueue 719.342284ms)
+BATCH 800 ok=900 t=14s
+Shell: [2026-12-22T13:06:35Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 75755 docs in 2.126019795s (enqueue 749.505315ms)
+BATCH 900 ok=1000 t=16s
+Shell: [2026-12-22T13:06:37Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 43311 docs in 1.400382717s (enqueue 457.494923ms)
+BATCH 1000 ok=1100 t=17s
+Shell: [2026-12-22T13:06:39Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 34064 docs in 2.066990236s (enqueue 1.25259161s)
+BATCH 1100 ok=1200 t=19s
+Shell: [2026-12-22T13:06:44Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 43623 docs in 5.01848775s (enqueue 3.491913956s)
+BATCH 1200 ok=1300 t=24s
+Shell: [2026-12-22T13:06:46Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 58945 docs in 2.401917477s (enqueue 807.342392ms)
+BATCH 1300 ok=1400 t=27s
+Shell: [2026-12-22T13:06:50Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 86067 docs in 3.387362305s (enqueue 1.311048499s)
+BATCH 1400 ok=1500 t=30s
+Shell: [2026-12-22T13:06:52Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 86318 docs in 2.649000925s (enqueue 1.250456982s)
+BATCH 1500 ok=1600 t=33s
+Shell: [2026-12-22T13:06:54Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 61342 docs in 2.088040049s (enqueue 1.018719007s)
+BATCH 1600 ok=1700 t=35s
+Shell: [2026-12-22T13:06:58Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 85330 docs in 3.582429882s (enqueue 1.60681692s)
+BATCH 1700 ok=1800 t=38s
+Shell: [2026-12-22T13:07:00Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 48730 docs in 2.266919057s (enqueue 861.639449ms)
+BATCH 1800 ok=1900 t=41s
+Shell: [2026-12-22T13:07:01Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 32231 docs in 1.21538709s (enqueue 361.322656ms)
+BATCH 1900 ok=2000 t=42s
+Shell: [2026-12-22T13:07:02Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 14329 docs in 765.283049ms (enqueue 72.562846ms)
+BATCH 2000 ok=2100 t=43s
+Shell: [2026-12-22T13:07:03Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 15935 docs in 828.948062ms (enqueue 345.607914ms)
+BATCH 2100 ok=2200 t=44s
+Shell: [2026-12-22T13:07:11Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 87038 docs in 7.717698748s (enqueue 4.782195891s)
+BATCH 2200 ok=2300 t=51s
+Shell: [2026-12-22T13:07:15Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 76548 docs in 4.471347205s (enqueue 1.796350213s)
+BATCH 2300 ok=2400 t=56s
+Shell: [2026-12-22T13:07:22Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 95778 docs in 6.363315935s (enqueue 2.573754809s)
+BATCH 2400 ok=2500 t=62s
+Shell: [2026-12-22T13:07:27Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 81136 docs in 5.186979364s (enqueue 2.12755101s)
+BATCH 2500 ok=2600 t=67s
+Shell: [2026-12-22T13:07:32Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 66581 docs in 5.45828275s (enqueue 3.533579446s)
+BATCH 2600 ok=2700 t=73s
+Shell: [2026-12-22T13:07:36Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 55789 docs in 3.711813848s (enqueue 1.08632066s)
+BATCH 2700 ok=2800 t=76s
+Shell: [2026-12-22T13:07:40Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 46924 docs in 3.789440491s (enqueue 1.417703451s)
+BATCH 2800 ok=2900 t=80s
+Shell: [2026-12-22T13:07:46Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 99650 docs in 6.208596491s (enqueue 1.898527834s)
+BATCH 2900 ok=3000 t=86s
+Shell: [2026-12-22T13:07:55Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 86246 docs in 8.584709248s (enqueue 5.036269397s)
+BATCH 3000 ok=3100 t=95s
+Shell: [2026-12-22T13:07:59Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 78110 docs in 4.373074205s (enqueue 1.851997308s)
+BATCH 3100 ok=3200 t=99s
+Shell: [2026-12-22T13:08:04Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 77946 docs in 4.763977525s (enqueue 1.9470068s)
+BATCH 3200 ok=3300 t=104s
+Shell: [2026-12-22T13:08:10Z INFO  search_engine::library_indexing] add_library_books: 100 books, 100 indexed, 107341 docs in 6.185493229s (enqueue 2.67824409s)
+BATCH 3300 ok=3400 t=110s
+Shell: [2026-12-22T13:08:12Z INFO  search_engine::api::search_engine] commit: 2.608919523s (reader reload 876.887µs)
+DONE books=3400 t=113s statuses={Instance of 'LibraryBookResult': 3400}
+01:53 +1: (tearDownAll)
+01:53 +1: All tests passed!
