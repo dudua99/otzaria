@@ -14,3 +14,10 @@ done so far:
 - v41 index extracted at /tmp/w/dl/idx/index (sha ok)
 - harness /tmp/w/qa7625/qa_locate.rs (brute force vs locate) + qa_speed.rs (existing paths base vs patched)
 next: run harnesses (cp to rust/examples, cargo run --release --example ...)
+2026-12-22T08:54:29Z heartbeat
+done so far:
+- real-index brute force (qa_locate.rs): 90/90 cases locate == first target in full paged ranking (2 queries x 5 targets x flat/identical/section x 3 orders), BAD=0
+- existing paths speed base vs patched: within -3%..0%, same counts
+- FINDING: flat catalogue locate on "אמר" heap peak 348 MB per call (counting allocator), first phrase locate 518 ms / 216 MB; cause TopNComputer 2*top_n per segment with top_n=total. Fix report said <=43 MB (RSS based).
+running: cargo install flutter_rust_bridge_codegen 2.13.0 (FRB reproducibility)
+next: FRB regen diff, write prbody/7625e-qa (likely NOT READY: PERF two-pass)
