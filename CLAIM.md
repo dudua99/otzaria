@@ -24,3 +24,4 @@ running: suite 360 files on ../merged @ a03bac30f251865eda4ce71669935fb6463516c3
 next: compare suites, push a03bac30f251865eda4ce71669935fb6463516c3 to fix/jump-location-target-7961 (ff), real-app re-check A/C if possible, prbody/7961b-qa
 heartbeat: 2026-12-22T05:25:36Z (loop, suites running)
 heartbeat: 2026-12-22T05:33:59Z real-app A/C on final head a03bac30f OK (title דף לד./דף עד:); running wheel-scroll probe; suites still running
+heartbeat: 2026-12-22T05:40:39Z (loop, suites running)
