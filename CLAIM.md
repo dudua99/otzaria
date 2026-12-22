@@ -9,3 +9,4 @@ done so far:
 - test 995975a54 fails on dev (single-note book card 431px of 1318; no expand button)
 - fix f854917a4: short book groups span the row; per-card expand (chevron 'פתח'/'סגור'); personal_notes_screen_test 33/33 on branch
 next: base counts, ui_lint, merge-tree vs open PRs, real-app shots (SHOTS.md), prbody
+2026-12-22T07:09:10Z heartbeat: branch tests test/personal_notes + personal_tools_responsive = 1258 pass 2 skip; ui_lint no new; no open PR touches the files. Now: base counts + real-app shots env (SHOTS.md; harness in prbody later)
