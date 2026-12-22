@@ -16,4 +16,4 @@ done so far:
 - app branch suites with QA lib: 3741 passed ~5 skipped -1 (search_engine_library_test binary stamp)
 - real v41 index measured (wip qa/measure-*.txt)
 next: app suites on upstream/dev running (log /tmp/w/app_base.log; flutter test -j 1 test/search test/pdf_book test/history test/library/view, no env var); BODY+VERDICT drafted (in wip after this); then push prbody/6351e-qa
-heartbeat: 2026-12-22T13:15:35Z
+heartbeat: 2026-12-22T13:27:48Z (base app suite running)
