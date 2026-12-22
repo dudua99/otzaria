@@ -10,3 +10,5 @@ done so far:
 - test test/widgets/lists/nav_tree_tile_compact_density_test.dart: base 2/3 fail, fix 5/5 pass
 - fix in lib/widgets/lists/nav_tree_tile.dart (followsDensity on heading)
 next: related tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, real shots, prbody
+2026-12-22T09:14:21Z heartbeat
+running: real-app shots build in /home/user/shotsw (upstream/dev f4a5074dc, flutter build linux --debug), harness /root/shots/h/shots_7855_test.dart (book דור המלקטים - מידות, shots 1_regular 2_compact)
