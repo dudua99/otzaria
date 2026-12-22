@@ -1,0 +1,21 @@
+phase=repro7254 lib=/root/.local/share/otzaria/books
+book="בראשית" bookId=בראשית lines=1584
+dotted before notes: {}
+existing notes: 0
+added note line=3 word="רֵאשִׁ֖ית" format=PersonalNoteContentFormat.quillDelta notes=1
+added note line=4 word="הָיְתָ֥ה" format=PersonalNoteContentFormat.quillDelta notes=2
+added note line=5 word="אֱלֹהִ֖ים" format=PersonalNoteContentFormat.quillDelta notes=3
+added note line=6 word="אֱלֹהִ֛ים" format=PersonalNoteContentFormat.plain notes=4
+added note line=7 word="אֱלֹהִ֤ים&thinsp;" format=PersonalNoteContentFormat.plain notes=5
+note line=3 end=null anchor="ראשית" start=18 status=PersonalNoteStatus.located
+note line=4 end=null anchor="היתה" start=15 status=PersonalNoteStatus.located
+note line=5 end=null anchor="אלהים" start=15 status=PersonalNoteStatus.located
+note line=6 end=null anchor="אלהים" start=14 status=PersonalNoteStatus.located
+note line=7 end=null anchor="null" start=null status=PersonalNoteStatus.located
+dotted after notes (paragraph index -> chars): {26: 9, 27: 8, 28: 9, 29: 9}
+  p26 len=69 dotted=9 text="(א) בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת "
+  p27 len=124 dotted=8 text="(ב) וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנ"
+  p28 len=53 dotted=9 text="(ג) וַיֹּ֥אמֶר אֱלֹהִ֖ים יְהִ֣י א֑וֹר וַֽיְהִי־אֽוֹר׃"
+  p29 len=104 dotted=9 text="(ד) וַיַּ֧רְא אֱלֹהִ֛ים אֶת־הָא֖וֹר כִּי־ט֑וֹב וַיַּבְדֵּ֣ל "
+ready book_with_notes window=1400x900
+finished
