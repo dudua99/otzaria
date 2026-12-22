@@ -6,3 +6,4 @@ wip: wip/fix-7834z (none yet)
 next: read notes, set up flutter
 progress 2026-12-22T15:08:15Z: cause PROVEN (v44 category titles תנ״ך/שו״ת U+05F4 vs ASCII tooGeneralCategories). branch fix/category-settings-gershayim-7834 @ 5733ce7e7 pushed (test 31b8a23ff fails on dev 5/5, passes after). 
 next: related suites branch vs base, analyze/format/ui_lint, merge-tree, prbody
+heartbeat: 2026-12-22T15:23:41Z (loop, related suites running: flutter test -j 1 $(files importing category_settings_utils & co))
