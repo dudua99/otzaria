@@ -9,3 +9,4 @@ done so far:
 - test 0d30fd6f4 + fix on wip (BH-OC (א)מרובע, ST (א)מקורות, חק יעקב {א}מרובע, ביאור הלכה [א]מקורות)
 next: suites, analyze, real shots (SHOTS.md), result
 heartbeat: 2026-12-22T15:10:29Z
+next: real shots env setup running (/tmp env_setup.sh per SHOTS.md), then integration test shots_4394p on OC 1:1 with BH/ST/חק יעקב (Pesach siman) before=4dffc26bd after=3a88bc6c6
