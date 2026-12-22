@@ -1,0 +1,7 @@
+LANG=C LC_ALL=C localeName=C
+screen=Screen.find editable=1 textfield=1 hit=0
+screen=Screen.find focused=true text="שלום עולם abc" units=[05e9 05dc 05d5 05dd 0020 05e2 05d5 05dc 05dd 0020 0061 0062 0063]
+screen=Screen.search editable=0 textfield=0 hit=0
+screen=Screen.library editable=1 textfield=1 hit=0
+screen=Screen.library focused=true text="" units=[]
+finished

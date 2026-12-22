@@ -1,0 +1,7 @@
+LANG=he_IL.UTF-8 LC_ALL=he_IL.UTF-8 localeName=he_IL
+screen=Screen.find editable=1 textfield=1 hit=0
+screen=Screen.find focused=true text="שום עולם abc" units=[05e9 05d5 05dd 0020 05e2 05d5 05dc 05dd 0020 0061 0062 0063]
+screen=Screen.search editable=0 textfield=0 hit=0
+screen=Screen.library editable=1 textfield=1 hit=0
+screen=Screen.library focused=true text="" units=[]
+finished
