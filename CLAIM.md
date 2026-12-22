@@ -13,3 +13,4 @@ done so far: rebase onto dev f25feaa3b (79794952a); test cbe3b4d66 tur_seif_lett
 running: flutter test -j 1 test/widgets test/printing test/book_common test/text_book on branch and old head 79794952a (worktree ../old), logs /tmp/s_new.log /tmp/s_old.log
 next: shots v44, BODY/REPLY/VERDICT, push branch --force-with-lease (rebase allowed this round)
 2026-12-22T05:49:59Z heartbeat: suites running (logs /tmp/s_new.log /tmp/s_old.log); shots env setup running (apt/WPE/lunar/libjpeg/v44 DB); harness = prbody/4394l-shots harness adapted (sweep 800..1400 step 4, alone letters)
+2026-12-22T05:57:15Z heartbeat: suites still running; shots BEFORE run (worktree /home/user/sh @79794952a, harness integration_test/shots_4394m_test.dart, run script run_phase.sh, logs /tmp/shots)
