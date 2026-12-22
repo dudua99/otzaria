@@ -15,3 +15,4 @@ done so far:
 - new tests 11 fail on dev, all 141 in 3 files pass on branch
 next: regression suite running (129 files, -j 1, logs /tmp/reg_branch.log + /tmp/reg_base.log on base worktree); then push feat/text-book-location-shortcuts-7987 + prbody/7987-fix
 heartbeat: 2026-12-22T05:32:51Z (conflicts checked: no NEW conflicts vs open PRs >=7500)
+done: prbody/7987-fix a8384d9 (branch feat/text-book-location-shortcuts-7987 @ 5eb4b6022) 2026-12-22T05:52:44Z
