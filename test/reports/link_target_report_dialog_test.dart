@@ -768,6 +768,108 @@ void main() {
     },
   );
 
+  // #7976 סעיף 3: אפשר לדווח שקישור שגוי בלי לדעת את היעד הנכון.
+  for (final (choice, expectedTarget) in [
+    ('זה לא קישור', 'זה לא קישור — יש להסיר את הקישור.'),
+    ('קישור לא נכון', 'הקישור לא נכון — היעד הנכון אינו ידוע למדווח.'),
+  ]) {
+    reportTest('"$choice" is queued without a proposed target', (
+      tester,
+      harness,
+    ) async {
+      await Settings.setValue<bool>(SettingsRepository.keyOfflineMode, true);
+      await Settings.setValue<String>(
+        SettingsRepository.keyErrorReportSenderEmail,
+        'qa@example.com',
+      );
+      await harness.open(_capture());
+      final send = find.widgetWithText(ActionButton, 'שמור בתור לאוצריא');
+      expect(tester.widget<ActionButton>(send).onPressed, isNull);
+
+      await tester.tap(find.text(choice));
+      await tester.pump();
+      expect(
+        find.byKey(const ValueKey('link-proposed-target-field')),
+        findsNothing,
+        reason: 'A target is asked only for "set the right target"',
+      );
+      expect(tester.widget<ActionButton>(send).onPressed, isNotNull);
+      await tester.ensureVisible(send);
+      await tester.tap(send);
+      await finishReportDialog(
+        tester,
+        dialog: find.byType(TabbedReportDialog),
+        reporting: harness.pendingReports.last,
+      );
+      final queued = (await reportIo(
+        tester,
+        () => DirectErrorReportService().getPendingReports(),
+      )).single;
+      expect(queued.reportKind, DirectErrorReportKind.linkTarget);
+      expect(queued.linkTarget!.proposedTarget, expectedTarget);
+      expect(queued.linkTarget!.context['targetLines']['last'], 13);
+    });
+  }
+
+  reportTest('the right-target choice still requires a target', (
+    tester,
+    harness,
+  ) async {
+    await Settings.setValue<bool>(SettingsRepository.keyOfflineMode, true);
+    await Settings.setValue<String>(
+      SettingsRepository.keyErrorReportSenderEmail,
+      'qa@example.com',
+    );
+    await harness.open(_capture());
+    final send = find.widgetWithText(ActionButton, 'שמור בתור לאוצריא');
+    await tester.tap(find.text('זה לא קישור'));
+    await tester.pump();
+    await tester.tap(find.text('הגדרת היעד הנכון'));
+    await tester.pump();
+    expect(tester.widget<ActionButton>(send).onPressed, isNull);
+    await tester.enterText(
+      find.byKey(const ValueKey('link-proposed-target-field')),
+      'יעד אחר, סעיף ג',
+    );
+    await tester.pump();
+    expect(tester.widget<ActionButton>(send).onPressed, isNotNull);
+    await harness.saveAndClose();
+  });
+
+  reportTest('the link problem choice survives draft restore', (
+    tester,
+    harness,
+  ) async {
+    final dialog = await harness.open(_capture());
+    final id = dialog.draft!.id;
+    await tester.enterText(
+      find.byKey(const ValueKey('link-proposed-target-field')),
+      'יעד שנכתב קודם',
+    );
+    await tester.tap(find.text('קישור לא נכון'));
+    await tester.pump();
+    await harness.saveAndClose();
+    final saved = (await reportIo(
+      tester,
+      () => ReportDraftStore.instance.read(id),
+    ))!;
+    final restored = await harness.resume(saved);
+    expect(restored.draft!.state.form['linkProblem'], 'wrongTarget');
+    expect(
+      find.byKey(const ValueKey('link-proposed-target-field')),
+      findsNothing,
+    );
+    await tester.tap(find.text('הגדרת היעד הנכון'));
+    await tester.pump();
+    final input = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byKey(const ValueKey('link-proposed-target-field')),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(input.controller.text, 'יעד שנכתב קודם');
+  });
+
   reportTest(
     'future queue records stay visible while a link proposal is edited',
     (tester, harness) async {
