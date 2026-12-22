@@ -12,3 +12,4 @@ heartbeat: 2026-12-22T16:05:38Z
 - commits on engine branch feat/stepwise-compaction-7783: tests 8886ab0, code bac7efe, generated 22c53b4 (FRB 2.13.0 + cargo-expand 1.0.127 + flutter 3.47.7; regen on base = no diff), docs eb57b7a
 running: /tmp CI script (fmt, clippy default+mock, cargo test --all-targets default+mock) ~30-60 min; re-run: see rust-quality.yml
 next: 100x loop of new tests under load, measurement with proto bench adapted, merge-tree vs engine PRs #123 #125 #126, prbody/7783e-fix
+heartbeat: 2026-12-22T16:20:41Z (loop)
