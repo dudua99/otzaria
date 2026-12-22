@@ -13,3 +13,8 @@ wip: wip/7625e 596b5c3 (engine-7625e.patch = 3 commits on otzaria_search_engine 
 done so far: main=v7.6.2 (no rebase needed); variants advanced/fuzzy/user_regex + locate_with helper, same params as search_* ; 6 locate tests pass; FRB 2.13.0 codegen done; measurement on v41 index (measure-run1.log)
 running: cargo test --release --lib (full) + repo_hygiene
 next: full-suite counts; BODY/VERDICT; step 4 (app prototype) maybe left for next worker
+2026-12-22T08:20:18Z progress:
+wip: wip/7625e 4169b9a (engine-7625e.patch = 4 commits on e5b040a, head 90bbb62)
+done so far: variants + FRB + exact-above-cap (BoundedGroups keeps the best 50k) ; 6 locate tests ok; measure-run2.log (all flat checks yes)
+running: full cargo test --release --lib + repo_hygiene (logs ~/e7625 local)
+next: BODY/VERDICT prbody/7625e-fix; step 4 app prototype NOT started (design only)
