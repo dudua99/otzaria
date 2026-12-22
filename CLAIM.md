@@ -12,3 +12,4 @@ next: flutter test -j 1 test/pdf_book on branch + base, analyze/format/ui_lint, 
 wip: final branch fix/pdf-book-view-spine-7986 54ee5282d (clean: test c13165a0d + fix); wip/fix-7986 has an older draft (vertical centering dropped: breaks pdfTopmostVisiblePage row grouping, pdf_reader_position_test failed)
 running: flutter test -j 1 test/pdf_book + attached_external_links_test + panes_behavior_test on branch then base (logs /tmp/w/*.log local)
 next: counts, ui_lint, write prbody/7986-fix (REAL SHOTS NEEDED marker)
+2026-12-22T06:18:53Z heartbeat: branch suite 1379 pass; base suite running
