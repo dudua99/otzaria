@@ -3,3 +3,9 @@ claim: fix-7783d — worker 99-U10
 instructions: WORKER.md + FIX.md + notes/7783d.md
 wip: wip/fix-7783d (none yet)
 next: read notes
+2026-12-22T15:03:14Z heartbeat
+done so far:
+- engine 7.6.2: optimize(&mut self) = take writer + merge loop (select_level_to_compact) under FRB write lock -> searches wait (QA 7783c: 19.2s). getSegmentCount() exists in Dart API. No stepwise/cancellable API.
+- tantivy (Otzaria/tantivy 08766af) IndexWriter::merge(&mut self) returns FutureResult; the merge itself runs on the segment-updater pool -> engine can start merges under &mut and wait under &self.
+- app: startup with nothing unindexed -> CheckIndexStatus only (no run, no writer); ypl 89a3260e5: startup cleanup deliberately does not request heavy optimize. optimize opens the writer lazily (ensure_writer) and leaves it open.
+next: prototype engine split compaction (begin(&mut)/step(&self)/end(&mut)) in /tmp/otzaria_search_engine, Rust test measuring search latency during compaction vs optimize on a synthetic 40-segment index
