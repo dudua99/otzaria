@@ -1,3 +1,4 @@
+7625f fix (22.12 TOP PRIORITY 0.9.99 — CI failure of our open engine PR otzaria_search_engine#125: racy new test. Read notes/7625f.md FIRST. Result prbody/7625f-fix with a patch. NO new PR.)
 7783c qa (22.12 PRIORITY 0.9.99 — independent QA of fix/index-compact-after-new-books-7783 @ 9e8ff3119, mainly the COST of optimize. Read notes/7783q.md FIRST. Result prbody/7783c-qa. NO PR.)
 DONE(22.12 cause candidate: index segments pile up -> 7783c qa) 7783c research (22.12 PRIORITY 0.9.99 — #7783: measure the APP layer of non-basic searches, real app + real index. Read notes/7783c.md FIRST. Result prbody/7783c-fix. NO PR.)
 WAIT-RELEASE(22.12 not reproduced with the real engine; check the folder at library 44->45 on Windows) 7845b bug (22.12 PRIORITY 0.9.99 — #7845: old smart-search segments stay on disk after an update; the reporter gave the right path. Read notes/7845b.md FIRST. Result prbody/7845b-fix. NO PR.)
