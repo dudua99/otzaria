@@ -460,6 +460,10 @@ class SimpleTextViewer extends StatefulWidget {
   /// הערות השוליים (`line_note`) של ספר המפרש, שעליהן נמדדים [anchorLinksByLine].
   final BookNotes anchorBookNotes;
 
+  /// בטור מפרש: הקישורים מגוף הספר לכל שורה (מפתח: אינדקס 0-based), שאות
+  /// הציון שבראש הקטע מעוצבת לפיהם כמו בחלונית המפרשים (#4394).
+  final Map<int, List<Link>>? headLetterLinksByLine;
+
   const SimpleTextViewer({
     super.key,
     required this.content,
@@ -494,6 +498,7 @@ class SimpleTextViewer extends StatefulWidget {
     this.onCommentatorPicked,
     this.anchorLinksByLine,
     this.anchorBookNotes = BookNotes.empty,
+    this.headLetterLinksByLine,
   });
 
   /// האם חלונית מפרש זה עתה טיפלה בקיצור "הוסף הערה".
@@ -759,9 +764,13 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
               notes: widget.anchorBookNotes.notesAt(lineIndex),
             )
           : rawLine;
-      return widget.anchorLinksByLine == null
-          ? decorated
-          : _injectOwnAnchorMarkers(decorated, lineIndex, state);
+      return _markHeadLetter(
+        widget.anchorLinksByLine == null
+            ? decorated
+            : _injectOwnAnchorMarkers(decorated, lineIndex, state),
+        lineIndex,
+        state,
+      );
     }
     final inlineLinks = state.book.versionTitle == null
         ? (state.linksByLine[lineIndex + 1] ?? const <Link>[])
@@ -783,6 +792,20 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
       chavrutaBerakhot: hasChavrutaPlainNoteMarkers(state.book),
     );
     return _injectBodyAnchorMarkers(decorated, lineIndex, state);
+  }
+
+  /// אות הציון שבראש קטע המפרש, בצורת הציון בגוף הספר — כמו בחלונית
+  /// המפרשים, וכשגוף הספר מציג את הציונים (#4394).
+  String _markHeadLetter(String html, int lineIndex, TextBookLoaded state) {
+    final links = widget.headLetterLinksByLine?[lineIndex];
+    if (links == null || !state.bodyDisplayProfile.showAnchorMarkers) {
+      return html;
+    }
+    for (final link in links) {
+      final marked = markCommentaryHeadLetter(html, link);
+      if (!identical(marked, html)) return marked;
+    }
+    return html;
   }
 
   /// [note] — גוף ההערה ה-[note] של השורה במקום השורה עצמה.
