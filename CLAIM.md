@@ -5,3 +5,4 @@ wip: wip/fix-7948 (none yet)
 done so far:
 - claimed
 next: read PR #7915, analyse part 1, reproduce part 2 count jump
+done: prbody/7948-fix 008d248 (NOT READY: NEEDS REPORT + MAINTAINER DECISION)
