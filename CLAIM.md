@@ -14,3 +14,4 @@ heartbeat: 2026-12-22T09:59:54Z
 done so far: fail-on-base: 2 of 3 new tests fail on dev (Expected <1> Actual <0>; MenuAnchor item still found). Probe wip/qa-7949 @ 0fa35a97e (SearchDialog under MiddleClickAutoScroll, mouse, windows): dev -> scope menu stays OPEN on empty dialog area + search field; fix -> CLOSED, dialog stays.
 running: suites (see previous heartbeat)
 next: wait suites; analyze/format/ui_lint; merge-tree vs open PRs; write prbody/7949-qa (REAL SHOTS NEEDED)
+heartbeat: 2026-12-22T10:20:41Z (suites still running)
