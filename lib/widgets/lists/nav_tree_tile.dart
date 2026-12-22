@@ -182,6 +182,7 @@ class NavTreeTile extends StatelessWidget {
 
   /// שורת כותרת בתוכן עניינים (TOC) של ספר (טקסט או PDF) — טקסט בלבד,
   /// וההזחה לפי [level] בלבד, כדי שכותרות באותה רמה ייושרו לאותו קו.
+  /// 24 לרמה (כמו לפני e9f64c5f4): בלי אייקונים, ההזחה היא סימן הרמה היחיד (#7855).
   factory NavTreeTile.heading({
     Key? key,
     required String title,
@@ -217,6 +218,7 @@ class NavTreeTile extends StatelessWidget {
       onToggleExpand: onToggleExpand,
       focusOnTap: focusOnTap,
       extraIndent: 0,
+      indentPerLevel: 24,
       fontWeight: level == 0
           ? FontWeight.w700
           : (level == 1 ? FontWeight.w600 : FontWeight.w500),
