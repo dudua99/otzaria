@@ -1,0 +1,33 @@
+### PER_MID=20000 MODE=optimize
+P7783 built in 11.023621259s: segs=36 docs=880824
+P7783 idle probe ms=[43, 34, 38, 33, 43, 39, 38, 31, 35, 33] pending=true (32ns) segs=36 (171.059µs)
+P7783 optimize (exclusive) 1.156683373s
+P7783 mode=optimize probes during compaction: n=1 max=888ms all=[888]
+P7783 after: segs=8 docs=880824 probe ms=[31, 33, 28, 33, 30, 29, 40, 28, 35, 29] count=1583
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1264 filtered out; finished in 13.10s
+### PER_MID=20000 MODE=steps
+P7783 built in 10.95559083s: segs=36 docs=880824
+P7783 idle probe ms=[52, 29, 32, 32, 35, 38, 38, 32, 38, 35] pending=true (34ns) segs=36 (154.615µs)
+P7783 begin (exclusive) 6.411893ms began=true
+P7783 step 1 (shared) 1.110526824s segs=8
+P7783 end (exclusive) 89.785013ms; total 1.207135178s steps=1
+P7783 mode=steps probes during compaction: n=7 max=125ms all=[35, 29, 36, 34, 40, 41, 125]
+P7783 after: segs=8 docs=880824 probe ms=[41, 31, 41, 33, 42, 48, 39, 38, 40, 34] count=1933
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1264 filtered out; finished in 13.17s
+### PER_MID=60000 MODE=optimize
+P7783 built in 28.363946977s: segs=36 docs=2240824
+P7783 idle probe ms=[78, 62, 74, 74, 88, 68, 68, 72, 73, 87] pending=true (28ns) segs=36 (141.783µs)
+P7783 optimize (exclusive) 3.344008242s
+P7783 mode=optimize probes during compaction: n=1 max=3134ms all=[3134]
+P7783 after: segs=8 docs=2240824 probe ms=[92, 95, 74, 97, 80, 82, 111, 94, 111, 96] count=3970
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1264 filtered out; finished in 33.82s
+### PER_MID=60000 MODE=steps
+P7783 built in 29.784335078s: segs=36 docs=2240824
+P7783 idle probe ms=[84, 76, 68, 80, 81, 78, 70, 61, 75, 69] pending=true (35ns) segs=36 (176.106µs)
+P7783 begin (exclusive) 6.63444ms began=true
+P7783 step 1 (shared) 3.777760885s segs=8
+P7783 end (exclusive) 174.605653ms; total 3.959405875s steps=1
+P7783 mode=steps probes during compaction: n=21 max=267ms all=[72, 66, 59, 69, 97, 73, 64, 84, 68, 105, 67, 68, 80, 68, 70, 83, 70, 83, 82, 64, 267]
+P7783 after: segs=8 docs=2240824 probe ms=[106, 94, 91, 89, 96, 120, 88, 95, 104, 98] count=5651
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1264 filtered out; finished in 35.95s
+BENCH-DONE

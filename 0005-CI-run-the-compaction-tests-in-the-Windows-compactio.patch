@@ -1,0 +1,30 @@
+From 7165cacd9103bcd64d74ec1d18aa10f71a190686 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 16:14:17 +0000
+Subject: [PATCH 5/5] CI: run the compaction tests in the Windows compaction
+ step
+
+---
+ .github/workflows/rust-quality.yml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/.github/workflows/rust-quality.yml b/.github/workflows/rust-quality.yml
+index d7e1cf0..b888111 100644
+--- a/.github/workflows/rust-quality.yml
++++ b/.github/workflows/rust-quality.yml
+@@ -306,9 +306,11 @@ jobs:
+       # The GC regression is platform-sensitive: Windows cannot unlink files
+       # still held by a searcher. These tests all create and compact temporary
+       # indexes, so run them serially to avoid concurrent file cleanup on Windows.
++      # `compaction` adds beginCompaction/compactionStep/endCompaction: a merge
++      # while a search holds the old segments, and a compaction cut short.
+       - name: Test compaction and file cleanup on Windows
+         if: matrix.os == 'windows-2022'
+-        run: cargo test --manifest-path rust/Cargo.toml --locked --lib optimize_ -- --test-threads=1
++        run: cargo test --manifest-path rust/Cargo.toml --locked --lib -- optimize_ compaction --test-threads=1
+ 
+       - name: Test normal writer merge policy on Windows
+         if: matrix.os == 'windows-2022'
+-- 
+2.43.0
+
