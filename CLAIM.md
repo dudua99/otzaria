@@ -13,3 +13,7 @@ heartbeat: 2026-12-22T12:59:32Z
 done so far: 5-rep dev run (h3) + 2-core run (h4): app path = engine time + 5-30ms in every mode; no mode-specific app cost. wip/7783c f6a9b61 (harness + logs h1-h3)
 running: same harness on tag 0.9.98.3 (worktree /opt/wt0983, engine 7.0.1, index copy /opt/dl/idx10 with schema 10 meta) -> /opt/dl/h5-0983.log
 next: compare, write prbody/7783c-fix (NOT READY with table unless a stage is proven slow)
+heartbeat: 2026-12-22T13:08:54Z
+done so far: 0.9.98.3 run (flutter 3.47.7, engine 7.0.1, idx10): same as dev. wip/7783c 90bf4ad has table.md. Attached DB: /opt/dl/attached-unoff.db (hardlink of seforim.db) + 3,400 books db:unoff:<id> LibraryDb indexed into /opt/dl/idxatt (test/perf/attach_index_7783c_test.dart, 113 s)
+running: /opt/dl/runatt.sh -> h6 (facet /) and h7 (facet /מאגר לא רשמי), 3 reps
+next: table, prbody/7783c-fix NOT READY
