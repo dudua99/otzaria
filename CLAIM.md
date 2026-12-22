@@ -8,3 +8,4 @@ done so far:
 - added unit test in test/core/windowing/cross_window_tab_drag_test.dart
 next: run test on dev, run equivalent on 36909a0a5^ (expect handoff), write VERDICT
 heartbeat: 2026-12-22T14:57:05Z
+done: prbody/7119z-fix 337ed13 (2026-12-22T15:01:36Z)
