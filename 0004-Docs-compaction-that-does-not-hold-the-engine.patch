@@ -1,0 +1,50 @@
+From fdfde581ccf5e585527899aa8023f96ad3527b2e Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 16:05:24 +0000
+Subject: [PATCH 4/5] Docs: compaction that does not hold the engine
+
+---
+ API_DOCUMENTATION.md |  3 +++
+ CHANGELOG.md         | 13 +++++++++++++
+ 2 files changed, 16 insertions(+)
+
+diff --git a/API_DOCUMENTATION.md b/API_DOCUMENTATION.md
+index 615b388..fa695df 100644
+--- a/API_DOCUMENTATION.md
++++ b/API_DOCUMENTATION.md
+@@ -307,6 +307,9 @@ Future<void> upsertDocumentsBatch({required List<DocumentInput> docs})
+ Future<void> deleteDocumentById({required BigInt id})
+ Future<void> rollback()                           // discard writes since last commit
+ Future<void> optimize()                           // commit pending + merge all segments
++Future<bool> beginCompaction()                    // optimize without holding the engine: commit, park the writer; false = nothing to merge
++Future<bool> compactionStep()                     // one merge while searches run; false = done
++Future<void> endCompaction()                      // restore the writer, publish, remove merged files
+ Future<BigInt> getDocumentCount()
+ Future<int> getSegmentCount()
+ Future<List<FacetCount>> getFacetCounts({...})    // per-child facet counts for a prefix
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 008a250..4b20319 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,18 @@
+ # Changelog
+ 
++## Unreleased
++
++### Added
++
++- `beginCompaction`, `compactionStep` and `endCompaction` merge the index like
++  `optimize`, without holding the engine while they merge (Otzaria/otzaria#7783).
++  `beginCompaction` and `endCompaction` are short and exclusive; `compactionStep`
++  runs one merge under a shared borrow, so searches keep running on the current
++  snapshot. `beginCompaction` returns `false` when nothing needs merging. Until
++  `endCompaction`, writes, `commit` and `optimize` fail with an error that names
++  the compaction. Merges, memory limit and disk use are those of `optimize`, which
++  is unchanged.
++
+ ## 7.6.2 – 2026-12-19
+ 
+ ### Fixed
+-- 
+2.43.0
+
