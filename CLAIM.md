@@ -9,3 +9,4 @@ next: implement same pattern in PDF screen; widget test test/pdf_book/pdf_bookma
 heartbeat: 2026-12-22T16:32:14Z
 done so far: wip/fix-4453p accc0ca73 (test, 3/4 fail on dev) + c8acbfaab (fix) pushed. Related suites running (/root/s3_*.log, list = tests importing pdf_book_screen/bookmark_screen). Real shots: separate agent in worktree /root/shots_wt -> qa-shots/4453p-real + prbody/4453p-shots.
 next: suite counts, ui_lint, push branch fix/pdf-bookmarks-tab-4453, prbody/4453p-fix
+heartbeat: 2026-12-22T16:56:39Z suites still running
