@@ -1,7 +1,7 @@
 From b89bd30ac6055ee4ac129d61328aaa8aa72c6bfa Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
 Date: Tue, 22 Dec 2026 10:15:03 +0000
-Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=94:=20=D7=97?=
+Subject: [PATCH 1/3] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=94:=20=D7=97?=
  =?UTF-8?q?=D7=9C=D7=95=D7=A4=D7=94=20=D7=A8=D7=91-=D7=9E=D7=99=D7=9C?=
  =?UTF-8?q?=D7=99=D7=AA=20=D7=A0=D7=9E=D7=A6=D7=90=D7=AA=20=D7=9B=D7=91?=
  =?UTF-8?q?=D7=99=D7=98=D7=95=D7=99=20=D7=A6=D7=9E=D7=95=D7=93=20(Otzaria/?=
@@ -180,7 +180,7 @@ index ad2cc84..0a69151 100644
 From 293ec414b6c644881e64cd12b3e85d43c0cb82f3 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
 Date: Tue, 22 Dec 2026 10:19:08 +0000
-Subject: [PATCH 2/2] =?UTF-8?q?=D7=97=D7=9C=D7=95=D7=A4=D7=94=20=D7=A8?=
+Subject: [PATCH 2/3] =?UTF-8?q?=D7=97=D7=9C=D7=95=D7=A4=D7=94=20=D7=A8?=
  =?UTF-8?q?=D7=91-=D7=9E=D7=99=D7=9C=D7=99=D7=AA=20=D7=A0=D7=91=D7=A0?=
  =?UTF-8?q?=D7=99=D7=AA=20=D7=9B=D7=91=D7=99=D7=98=D7=95=D7=99=20=D7=A6?=
  =?UTF-8?q?=D7=9E=D7=95=D7=93=20=D7=91=D7=9E=D7=A7=D7=95=D7=9D=20=D7=94?=
@@ -526,6 +526,251 @@ index 7bc0cb0..4179257 100644
  // ── Public entry point ─────────────────────────────────────────────────────
  
  /// Builds the regex terms, phrase slop, and max-expansions for an advanced
+-- 
+2.43.0
+
+From 3fa8c31649fb8f3841c6f74735ef6337b1ca5422 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 10:32:17 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?=D7=94=D7=93=D7=92=D7=A9=D7=94=20=D7=91?=
+ =?UTF-8?q?=D7=A1=D7=A4=D7=A8:=20=D7=97=D7=9C=D7=95=D7=A4=D7=94=20=D7=A8?=
+ =?UTF-8?q?=D7=91-=D7=9E=D7=99=D7=9C=D7=99=D7=AA=20=D7=A0=D7=A6=D7=91?=
+ =?UTF-8?q?=D7=A2=D7=AA=20=D7=9B=D7=91=D7=99=D7=98=D7=95=D7=99=20(Otzaria/?=
+ =?UTF-8?q?otzaria#6351)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+build_display_highlight ו-build_display_highlight_from_terms משתמשים באותו
+שכתוב כמו החיפוש: קבוצה לשאילתה שהוקלדה וקבוצה לכל ביטוי, והמתאם
+(PreparedHighlightMatcher::from_alternatives) צובע כל קבוצה שנמצאה.
+
+Signed-off-by: dudua99 <99@9900.co.il>
+---
+ rust/src/display_highlight.rs | 136 ++++++++++++++++++++++++++++++++++
+ rust/src/highlight_matcher.rs |  16 +++-
+ 2 files changed, 151 insertions(+), 1 deletion(-)
+
+diff --git a/rust/src/display_highlight.rs b/rust/src/display_highlight.rs
+index 72d79ad..266333a 100644
+--- a/rust/src/display_highlight.rs
++++ b/rust/src/display_highlight.rs
+@@ -429,6 +429,25 @@ pub fn build_display_highlight(
+     search_options: &HashMap<String, HashMap<String, bool>>,
+     any_order: bool,
+ ) -> Option<DisplayHighlight> {
++    // חלופה רב-מילית: אותו שכתוב כמו בחיפוש — כל ביטוי הוא קבוצה שלמה
++    // משלו, והמתאם מאחד את הקבוצות (Otzaria/otzaria#6351).
++    if let Some((singles, variants)) = crate::hebrew_query::phrase_alternative_variants(
++        query,
++        custom_spacing,
++        alternative_words,
++        search_options,
++        true,
++    ) {
++        let main = build_display_highlight(
++            query,
++            distance,
++            custom_spacing,
++            &singles,
++            search_options,
++            any_order,
++        );
++        return with_phrase_alternatives(main, &variants, distance, any_order);
++    }
+     let words = split_query_words(query);
+     if words.is_empty() {
+         return None;
+@@ -520,6 +539,47 @@ fn assemble_display_highlight(
+     })
+ }
+ 
++/// `main` (the typed query, single-word alternatives only) together with the
++/// query-shape highlight of every multi-word alternative's rewrite, as one
++/// matcher that paints whichever phrase occurs (Otzaria/otzaria#6351).
++fn with_phrase_alternatives(
++    main: Option<DisplayHighlight>,
++    variants: &[crate::hebrew_query::PhraseVariant],
++    distance: u32,
++    any_order: bool,
++) -> Option<DisplayHighlight> {
++    let groups: Vec<DisplayHighlight> = main
++        .into_iter()
++        .chain(variants.iter().filter_map(|variant| {
++            build_display_highlight(
++                &variant.query,
++                distance,
++                &variant.custom_spacing,
++                &variant.alternative_words,
++                &variant.search_options,
++                any_order,
++            )
++        }))
++        .collect();
++    if groups.len() <= 1 {
++        return groups.into_iter().next();
++    }
++    let mut word_patterns = Vec::new();
++    let mut word_boundary_eligible = Vec::new();
++    let mut matchers = Vec::new();
++    for group in groups {
++        word_patterns.extend(group.word_patterns);
++        word_boundary_eligible.extend(group.word_boundary_eligible);
++        matchers.push(group.matcher);
++    }
++    Some(DisplayHighlight {
++        combined_pattern: "(?!)".to_string(),
++        word_patterns,
++        word_boundary_eligible,
++        matcher: crate::highlight_matcher::PreparedHighlightMatcher::from_alternatives(matchers),
++    })
++}
++
+ // ── Matched-terms entry point ──────────────────────────────────────────────
+ 
+ /// Longest-first charwise branches for a set of matched index terms.
+@@ -610,6 +670,24 @@ pub fn build_display_highlight_from_terms(
+     per_word_terms: &[Vec<String>],
+     any_order: bool,
+ ) -> Option<DisplayHighlight> {
++    if let Some((singles, variants)) = crate::hebrew_query::phrase_alternative_variants(
++        query,
++        custom_spacing,
++        alternative_words,
++        search_options,
++        false,
++    ) {
++        let main = build_display_highlight_from_terms(
++            query,
++            distance,
++            custom_spacing,
++            &singles,
++            search_options,
++            per_word_terms,
++            any_order,
++        );
++        return with_phrase_alternatives(main, &variants, distance, any_order);
++    }
+     let normalized = normalize_for_index(query);
+     let words = split_query_words(&normalized);
+     if words.is_empty() {
+@@ -1608,6 +1686,64 @@ mod tests {
+             .contains(&charwise_display_pattern("חכם")));
+     }
+ 
++    #[test]
++    fn multi_word_alternative_paints_the_adjacent_phrase() {
++        // Otzaria/otzaria#6351: "אחד עשר" כחלופה ל-י"א, גם בתוך שאילתה.
++        let alternatives = HashMap::from([(1u32, vec!["אחד עשר".to_string()])]);
++        let hl = build_display_highlight(
++            "בשנת י\"א למלכו",
++            0,
++            &HashMap::new(),
++            &alternatives,
++            &HashMap::new(),
++            false,
++        )
++        .unwrap();
++        assert_eq!(hl.matcher.find_matches("בשנת אחד עשר למלכו", &[]).len(), 1);
++        assert_eq!(hl.matcher.find_matches("בשנת י\"א למלכו", &[]).len(), 1);
++        assert!(hl
++            .matcher
++            .find_matches("בשנת אחד ועשר למלכו", &[])
++            .is_empty());
++        let single = build_display_highlight(
++            "י\"א",
++            0,
++            &HashMap::new(),
++            &HashMap::from([(0u32, vec!["אחד עשר".to_string()])]),
++            &HashMap::new(),
++            false,
++        )
++        .unwrap();
++        assert_eq!(
++            single.matcher.find_matches("ויהי אחד עשר יום", &[]).len(),
++            1
++        );
++    }
++
++    #[test]
++    fn multi_word_alternative_paints_with_matched_terms_too() {
++        let hl = build_display_highlight_from_terms(
++            "בשנת י\"א למלכו",
++            0,
++            &HashMap::new(),
++            &HashMap::from([(1u32, vec!["אחד עשר".to_string()])]),
++            &HashMap::new(),
++            &[
++                vec!["בשנת".to_string()],
++                vec!["י\"א".to_string()],
++                vec!["למלכו".to_string()],
++            ],
++            false,
++        )
++        .unwrap();
++        assert_eq!(hl.matcher.find_matches("בשנת אחד עשר למלכו", &[]).len(), 1);
++        assert_eq!(hl.matcher.find_matches("בשנת י\"א למלכו", &[]).len(), 1);
++        assert!(hl
++            .matcher
++            .find_matches("בשנת אחד ועשר למלכו", &[])
++            .is_empty());
++    }
++
+     #[test]
+     fn empty_and_nikud_only_queries_yield_none() {
+         for query in ["", "   ", "ְָ"] {
+diff --git a/rust/src/highlight_matcher.rs b/rust/src/highlight_matcher.rs
+index 0943e3b..e9c6df3 100644
+--- a/rust/src/highlight_matcher.rs
++++ b/rust/src/highlight_matcher.rs
+@@ -21,6 +21,9 @@ pub(crate) struct PreparedHighlightMatcher {
+     boundary_eligible: Vec<bool>,
+     pdf_word_slots: Vec<usize>,
+     groups: Vec<Self>,
++    /// The groups are alternatives (a multi-word alternative's rewrites,
++    /// Otzaria/otzaria#6351): a phrase match needs any one of them, not all.
++    any_group: bool,
+     cross_line: bool,
+ }
+ 
+@@ -114,6 +117,7 @@ impl PreparedHighlightMatcher {
+             boundary_eligible,
+             pdf_word_slots: (0..word_count).collect(),
+             groups: Vec::new(),
++            any_group: false,
+             cross_line: true,
+         })
+     }
+@@ -130,10 +134,20 @@ impl PreparedHighlightMatcher {
+                 .collect(),
+             pdf_word_slots: Vec::new(),
+             groups,
++            any_group: false,
+             cross_line,
+         }
+     }
+ 
++    /// Like [`Self::from_groups`], but each group is an alternative phrase:
++    /// the matches of every group that matches are painted.
++    pub(crate) fn from_alternatives(groups: Vec<Self>) -> Self {
++        Self {
++            any_group: true,
++            ..Self::from_groups(groups, true)
++        }
++    }
++
+     pub(crate) fn allows_cross_line(&self) -> bool {
+         self.cross_line
+     }
+@@ -221,7 +235,7 @@ impl PreparedHighlightMatcher {
+         allowed: Option<&[std::ops::Range<usize>]>,
+     ) -> Vec<Match> {
+         if !self.groups.is_empty() {
+-            return self.find_group_matches(data, require_boundaries, true, allowed);
++            return self.find_group_matches(data, require_boundaries, !self.any_group, allowed);
+         }
+         if self.words.is_empty() || data.is_empty() {
+             return Vec::new();
 -- 
 2.43.0
 
