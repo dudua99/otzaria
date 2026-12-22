@@ -1,18 +1,18 @@
-From 8886ab0d0e140a2f66f3b9986b8158d74aa0e735 Mon Sep 17 00:00:00 2001
+From 481f8d22cc6a5fde6910fd148b8bc39f53705596 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
-Date: Tue, 22 Dec 2026 16:03:06 +0000
-Subject: [PATCH 1/2] Tests: compaction that does not hold the engine
+Date: Tue, 22 Dec 2026 16:16:41 +0000
+Subject: [PATCH 1/5] Tests: compaction that does not hold the engine
  (Otzaria/otzaria#7783)
 
 ---
- rust/src/api/search_engine_tests.rs | 222 ++++++++++++++++++++++++++++
- 1 file changed, 222 insertions(+)
+ rust/src/api/search_engine_tests.rs | 244 ++++++++++++++++++++++++++++
+ 1 file changed, 244 insertions(+)
 
 diff --git a/rust/src/api/search_engine_tests.rs b/rust/src/api/search_engine_tests.rs
-index ad2cc84..2c73a3c 100644
+index ad2cc84..a90ca00 100644
 --- a/rust/src/api/search_engine_tests.rs
 +++ b/rust/src/api/search_engine_tests.rs
-@@ -7796,6 +7796,228 @@ fn test_optimize_noop_when_single_segment() {
+@@ -7796,6 +7796,250 @@ fn test_optimize_noop_when_single_segment() {
      assert_eq!(search_ids(&mut engine, "עולם"), vec![2]);
  }
  
@@ -212,6 +212,28 @@ index ad2cc84..2c73a3c 100644
 +    let mut engine = engine.write().unwrap();
 +    engine.end_compaction().unwrap();
 +    assert_eq!(search_ids(&mut engine, "שלום"), expected);
++}
++
++#[test]
++fn compaction_keeps_the_segments_a_searcher_still_holds() {
++    let (mut engine, dir) = fragmented_engine();
++    // A search that started before the compaction still holds the old segments
++    // when end_compaction collects garbage (on Windows they cannot be unlinked).
++    let old = engine.corpus_searcher();
++    let before = old.segment_readers().len();
++
++    compact(&mut engine);
++
++    assert_eq!(old.num_docs(), 12);
++    assert_eq!(old.segment_readers().len(), before);
++    assert_eq!(engine.get_document_count(), 12);
++    drop(old);
++    // The next cleanup removes them.
++    engine.optimize().unwrap();
++    assert_eq!(
++        count_idx_files(&dir),
++        engine.get_segment_count().unwrap() as usize
++    );
 +}
 +
 +#[test]

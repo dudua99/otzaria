@@ -1,7 +1,7 @@
-From bac7efe4a68ca727abc228b705e53253b626b736 Mon Sep 17 00:00:00 2001
+From 8c47a72f1b8b8f35fdadd0cafb584292ed14af05 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
 Date: Tue, 22 Dec 2026 16:03:06 +0000
-Subject: [PATCH 2/2] Compaction that does not hold the engine while it merges
+Subject: [PATCH 2/5] Compaction that does not hold the engine while it merges
  (Otzaria/otzaria#7783)
 
 begin_compaction (&mut, short) commits and parks the writer behind a no-merge maintenance writer; compaction_step (&self) runs one merge of the level optimize would pick while searches keep their snapshot; end_compaction (&mut, short) restores the writer, reloads and collects the merged-away files like optimize. optimize and the compaction share next_compaction, so both pick the same merges under the same memory limit. While a compaction is in progress the writer cannot be reopened: writes, commit and optimize fail with an error that names it.
