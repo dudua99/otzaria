@@ -6,3 +6,5 @@ next: read fix + QA.md, verify test fails on base
 done so far: diff read; 10/10 pass on branch, also 10/10 with TargetPlatformVariant windows; native links windowsapp, COM STA ok
 next: base fail proof, suites test/core/windowing test/installer branch vs base, analyze/format/ui_lint, merge-tree
 heartbeat: 2026-12-22T18:36:16Z
+done: prbody/6563z-qa aeadc97
+at: 2026-12-22T18:43:20Z
