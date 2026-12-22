@@ -3,7 +3,7 @@
 DONE(22.12 PR #8033) 7855 qa (22.12 PRIORITY 0.9.99 — independent QA of prbody/7855-fix: branch fix/toc-heading-compact-density-7855 @ d6da43fda; shots in prbody/7855-shots. QA.md flow; Refs only. Result prbody/7855-qa.)
 DONE(22.12 PR #8034) 7860 qa (22.12 PRIORITY 0.9.99 — independent QA of prbody/7860-fix: branch fix/semantic-edit-last-typing-7860 @ 84b8744f4. QA.md flow. Result prbody/7860-qa.)
 6351e feature (22.12 PRIORITY 0.9.99 — #6351: multi-word alternative as a phrase in the search engine; our fork only, NO PR. Read notes/6351e.md FIRST. Result prbody/6351e-fix.)
-7849 qa (22.12 0.9.99 LIBRARY — read notes/libq-2212.md. NO PR. Result prbody/7849-qa.)
+DONE(22.12 QA READY; WAIT-USER: library PR approval, SeforimAcronymizer) 7849 qa (22.12 0.9.99 LIBRARY — read notes/libq-2212.md. NO PR. Result prbody/7849-qa.)
 7850 qa (22.12 0.9.99 LIBRARY — read notes/libq-2212.md. NO PR. Result prbody/7850-qa.)
 DONE(22.12 READY + Windows 7/7 -> PR #8029) 6965k qa (22.12 TOP PRIORITY 0.9.99 — independent QA of prbody/6965k-fix: branch fix/plugin-blocked-website-6965k @ 6e5055671. QA.md flow. pubspec.yaml/lock diff vs dev must stay EMPTY. Read the merged library 221e46ed2 yourself; re-check every finding of the reviews on #7405/#7882/#7946 against the code. The Windows runtime check is done by the coordinator — do not wait for it. Result prbody/6965k-qa. No PR, no comments.)
 DONE(22.12 fix READY 6e5055671 -> 6965k qa + coordinator Windows check) 6965k fix (22.12 TOP PRIORITY, 0.9.99 — #6965: resubmit the app part of closed PR #7946 with NO pubspec change; the library part is merged and pinned in dev. Read notes/6965k.md FIRST. FIX.md flow; no new setting. Result prbody/6965k-fix. No PR, no comments.)
