@@ -4,3 +4,9 @@ wip: none yet
 done so far:
 - nothing
 next: read notes/4394n.md, PR #7669 branch
+2026-12-22T09:34:09Z heartbeat
+done so far:
+- current letter: FrankRuhlCLM bold, css 1.2em BUT wrapped by #7853 square-bracket span 11/12 -> effective 1.1 (27.5 at 25). Root cause of "not larger".
+- glyph heights/em (fontTools): Frank .538, David .538, Keter .557, Ashkenaz .589, NotoSerif .647
+- exactLineHeightStrut caps runs at 1.2 -> a bigger letter needs a targeted exception; LineMetrics.height lies with forced strut, use baseline spacing
+next: test tur_seif_letter_size_test.dart (scale 1.3), fix: seif <b> opaque to square-bracket pass + kTurSeifLetterScale 1.3 + strut exception
