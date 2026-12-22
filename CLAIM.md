@@ -9,3 +9,4 @@ done so far:
 - patch written in SeforimLibrary (SefariaImportText.kt entryHeadword + reader 6 lines) + SefariaHeadwordEntriesTest.kt (local clone /tmp/w/lib)
 running: gradle :sefariasqlite:jvmTest (local build copy without Android plugin; dl.google.com blocked)
 next: test result, write prbody/lib7988-fix with patch file
+2026-12-22T06:53:30Z progress: patch tests pass (3+2), new arukh test fails without the reader lines; running full :sefariasqlite:jvmTest (local SLbuild copy: Android plugin + compose stub removed, JDK 25 Temurin, LC_ALL=C.UTF-8)
