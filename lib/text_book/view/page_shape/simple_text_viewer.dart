@@ -460,6 +460,11 @@ class SimpleTextViewer extends StatefulWidget {
   /// הערות השוליים (`line_note`) של ספר המפרש, שעליהן נמדדים [anchorLinksByLine].
   final BookNotes anchorBookNotes;
 
+  /// בעמודת מפרש: הקישורים מהספר שהעמודה מלווה אל השורה [index] (0-based).
+  /// אות הציון שבראש השורה מעוצבת כציון הקישור בגוף הספר
+  /// ([markCommentaryHeadLetter], #4394), כמו בחלונית המפרשים.
+  final Iterable<Link> Function(int index)? headLetterLinksForIndex;
+
   const SimpleTextViewer({
     super.key,
     required this.content,
@@ -494,6 +499,7 @@ class SimpleTextViewer extends StatefulWidget {
     this.onCommentatorPicked,
     this.anchorLinksByLine,
     this.anchorBookNotes = BookNotes.empty,
+    this.headLetterLinksForIndex,
   });
 
   /// האם חלונית מפרש זה עתה טיפלה בקיצור "הוסף הערה".
@@ -745,6 +751,20 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
     );
   }
 
+  /// אות הציון שבראש שורת המפרש, בצורת הציון שלה בגוף הספר — רק כשגוף
+  /// הספר מציג את הציונים, כמו בחלונית המפרשים.
+  String _markHeadLetter(String rawLine, int lineIndex, TextBookLoaded state) {
+    final links = widget.headLetterLinksForIndex;
+    if (links == null || !state.bodyDisplayProfile.showAnchorMarkers) {
+      return rawLine;
+    }
+    for (final link in links(lineIndex)) {
+      final marked = markCommentaryHeadLetter(rawLine, link);
+      if (marked != rawLine) return marked;
+    }
+    return rawLine;
+  }
+
   String _decorateReaderLine(
     String rawLine,
     int lineIndex,
@@ -752,13 +772,14 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
     SettingsState settingsState,
   ) {
     if (!widget.isMainText) {
+      final line = _markHeadLetter(rawLine, lineIndex, state);
       final decorated = hasChavrutaPlainNoteMarkers(widget.reportBook)
           ? markChavrutaPlainNoteMarkers(
-              rawLine,
+              line,
               sourceLine: rawLine,
               notes: widget.anchorBookNotes.notesAt(lineIndex),
             )
-          : rawLine;
+          : line;
       return widget.anchorLinksByLine == null
           ? decorated
           : _injectOwnAnchorMarkers(decorated, lineIndex, state);

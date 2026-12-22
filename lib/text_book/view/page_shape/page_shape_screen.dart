@@ -2187,6 +2187,8 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
       ScrollOffsetController();
   List<Link> _relevantLinks = const [];
   CommentarySyncIndex _syncIndex = CommentarySyncIndex.empty();
+  // קישורים עם ציון בגוף הספר, לפי שורת היעד בעמודה (0-based) — לאות הראש.
+  Map<int, List<Link>> _headLetterLinks = const {};
   SuperCommentaryLinkLoader? _superLinks;
 
   // עוגני מפרשי-המפרש (שער הציון וכד') והלינקר בתוך טקסט המפרש — נטענים
@@ -2570,6 +2572,11 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
     if (identical(_relevantLinks, links)) return;
     _relevantLinks = links;
     _syncIndex = CommentarySyncIndex(links);
+    _headLetterLinks = {};
+    for (final link in links) {
+      if (link.anchorStart == null) continue;
+      (_headLetterLinks[link.index2 - 1] ??= []).add(link);
+    }
   }
 
   void _refreshRelevantLinks(TextBookLoaded state) {
@@ -3392,6 +3399,9 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
                 sourceIndexForIndex: _isNotesColumn
                     ? (index) => _relevantLinks[index].index1 - 1
                     : null,
+                headLetterLinksForIndex: _isNotesColumn
+                    ? null
+                    : (index) => _headLetterLinks[index] ?? const [],
               ),
             );
           },
