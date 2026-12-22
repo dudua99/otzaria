@@ -15,3 +15,4 @@ done so far:
 - probes (test/zz_qa scratch, not committed): 360/800/1280, dark, padded, expand/collapse, scroll away+back: no exceptions
 running: branch+base suites (logs /tmp/w/branch.log, /tmp/w/base.log)
 next: counts, fail-on-base of 2 new tests, open-PR conflicts, prbody
+2026-12-22T08:28:58Z done: prbody/7982-qa 9e34b44 (READY, no commits to branch)
