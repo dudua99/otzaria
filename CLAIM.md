@@ -17,3 +17,7 @@ heartbeat: 2026-12-22T13:08:54Z
 done so far: 0.9.98.3 run (flutter 3.47.7, engine 7.0.1, idx10): same as dev. wip/7783c 90bf4ad has table.md. Attached DB: /opt/dl/attached-unoff.db (hardlink of seforim.db) + 3,400 books db:unoff:<id> LibraryDb indexed into /opt/dl/idxatt (test/perf/attach_index_7783c_test.dart, 113 s)
 running: /opt/dl/runatt.sh -> h6 (facet /) and h7 (facet /מאגר לא רשמי), 3 reps
 next: table, prbody/7783c-fix NOT READY
+heartbeat: 2026-12-22T13:19:28Z
+KEY FINDING: non-basic cost grows with SEGMENT COUNT: same 3,400 attached books in 13 segs vs 42 segs -> exact/plain same, prefix 2.3x (קל וחומר 708->1602ms), part-of-word 1.5-1.8x, fuzzy/gram/typo 1.3-2x (/opt/dl/h6 vs h8 logs).
+ROOT CAUSE (engine 7.6.2 SizeAwareMergePolicy::compute_merge_candidates -> select_smallest_level): only the smallest size level is considered; v41 release index has a lone 824-doc segment -> singleton smallest level -> background never merges; app calls optimize() only in release_index_builder_cli. Proven: 42-seg index + open writer + 6 commits over 3 min -> still 42 (test/perf/merge_7783c_test.dart).
+next: clone otzaria_search_engine, engine unit test (fails on 7.6.2), patch background policy to the select_level_to_compact rule, measure segments + timings with patched lib
