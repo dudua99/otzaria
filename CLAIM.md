@@ -12,3 +12,4 @@ progress 08:30Z:
 - engine already keeps the FULL ordering: flat in page_cache (full.slice), grouped in grouped_cache (finalize_grouped(...,u32::MAX,0), ~19637).
 - API design: locate_facets(request, facets) -> [ {facet, first_index} ]. Flat: run Q AND F, take the address set, return the first index in the full ordering. Grouped: run Q AND F with the group key, take the key set, return the first index in the sorted groups.
 next: prototype the Rust API + a Rust test (13 books / 13 categories / one identical line), save the patch on wip/fix-7625t, then VERDICT NOT READY + NEEDS ENGINE.
+heartbeat 2026-12-22T07:36:33Z: engine prototype written in a scratch copy of otzaria_search_engine 7.6.2: locate_facet_exact + locate_in + GroupKeyCollector + 2 rust tests. Running: cargo test --lib locate_ (long first compile). Patch goes to wip/fix-7625t as engine-7625t.patch
