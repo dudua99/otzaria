@@ -13,3 +13,4 @@ wip: wip/fix-7976c-v2 da860ab4e8 (history rebuilt: test commit 8f636018fa now sc
 done so far: new tests 4/4 pass on branch (3 fail on dev); ui_lint 0 new; analyze/format clean. Real shots: separate agent -> qa-shots/7976c-real + prbody/7976c-shots.
 running: related suite (30 files in /tmp/w/related.txt = importers of error_report_dialog/report_messages/l10n) branch then base (worktree /home/user/base7976)
 next: counts, conflicts vs open PRs, push branch feat/link-report-no-target-7976, prbody/7976c-fix
+heartbeat: 2026-12-22T17:24:47Z wip/fix-7976c-v3 718d09e23e (en label shortened to 'Correct target' for the 16-char segmented test). base suite 628/4fail (the 4 new). final branch suite running -> /tmp/w/suite_branch2.log. next: push feat/link-report-no-target-7976 + prbody/7976c-fix; shots agent running
