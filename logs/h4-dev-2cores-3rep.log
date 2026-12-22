@@ -1,0 +1,123 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/user/otzaria/test/perf/app_layer_7783c_test.dart
+00:00 +0: 7783c app layer
+LINESOURCE host=true status=Instance of 'LineSourceStatus'
+RAW rep=0 kind=exact q=אמר counts=78.448 first=81.076 done=84.489 emits=4 n=100 hlReady=- hl100=16.961 ranges=101 status={ok: 100}
+RAW rep=0 kind=exact q=ירושלים counts=35.461 first=41.313 done=59.662 emits=4 n=100 hlReady=- hl100=16.238 ranges=122 status={ok: 100}
+RAW rep=0 kind=exact q=אמר רבי counts=501.091 first=503.163 done=513.208 emits=4 n=100 hlReady=- hl100=12.257 ranges=220 status={ok: 100}
+RAW rep=0 kind=exact q=קל וחומר counts=64.847 first=66.929 done=80.562 emits=4 n=100 hlReady=- hl100=10.746 ranges=226 status={ok: 100}
+RAW rep=0 kind=exact q=משה רבנו עליו השלום counts=116.062 first=130.324 done=205.116 emits=4 n=100 hlReady=- hl100=12.959 ranges=408 status={ok: 100}
+RAW rep=0 kind=adv-plain q=אמר counts=65.302 first=66.04 done=78.721 emits=4 n=100 hlReady=77.902 hl100=7.906 ranges=101 status={ok: 100}
+RAW rep=0 kind=adv-plain q=ירושלים counts=25.783 first=27.394 done=40.404 emits=4 n=100 hlReady=37.634 hl100=6.941 ranges=122 status={ok: 100}
+RAW rep=0 kind=adv-plain q=אמר רבי counts=86.57 first=87.868 done=98.017 emits=4 n=100 hlReady=93.862 hl100=9.571 ranges=220 status={ok: 100}
+RAW rep=0 kind=adv-plain q=קל וחומר counts=37.935 first=39.077 done=49.369 emits=4 n=100 hlReady=46.945 hl100=5.884 ranges=226 status={ok: 100}
+RAW rep=0 kind=adv-plain q=משה רבנו עליו השלום counts=75.291 first=78.332 done=108.03 emits=4 n=100 hlReady=87.975 hl100=9.048 ranges=412 status={ok: 100}
+RAW rep=0 kind=adv-prefix q=אמר counts=271.31 first=271.842 done=274.133 emits=4 n=100 hlReady=302.229 hl100=6.636 ranges=112 status={ok: 100}
+RAW rep=0 kind=adv-prefix q=ירושלים counts=75.897 first=76.601 done=112.684 emits=4 n=100 hlReady=111.69 hl100=6.809 ranges=122 status={ok: 100}
+RAW rep=0 kind=adv-prefix q=אמר רבי counts=783.441 first=785.361 done=853.592 emits=4 n=100 hlReady=850.454 hl100=10.381 ranges=218 status={ok: 100}
+Shell: [2026-12-22T12:58:40Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-prefix q=קל וחומר counts=768.304 first=791.266 done=853.323 emits=4 n=100 hlReady=891.508 hl100=6.547 ranges=234 status={ok: 100}
+RAW rep=0 kind=adv-prefix q=משה רבנו עליו השלום counts=769.431 first=789.729 done=916.736 emits=4 n=100 hlReady=914.338 hl100=8.869 ranges=404 status={ok: 100}
+RAW rep=0 kind=adv-part-of-word q=אמר counts=181.097 first=181.976 done=215.995 emits=4 n=100 hlReady=218.307 hl100=5.449 ranges=108 status={ok: 100}
+RAW rep=0 kind=adv-part-of-word q=ירושלים counts=46.958 first=49.45 done=66.369 emits=4 n=100 hlReady=66.881 hl100=4.024 ranges=121 status={ok: 100}
+Shell: [2026-12-22T12:58:42Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+Shell: [2026-12-22T12:58:42Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-part-of-word q=אמר רבי counts=1110.266 first=1111.464 done=1170.071 emits=4 n=100 hlReady=1167.726 hl100=7.805 ranges=220 status={ok: 100}
+Shell: [2026-12-22T12:58:43Z INFO  search_engine::api::search_engine] phrase expansions exceed the exact RegexPhraseQuery ceiling (8192) in at least one segment; serving the term-list degrade path
+Shell: [2026-12-22T12:58:43Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+Shell: [2026-12-22T12:58:43Z WARN  search_engine::api::search_engine] term collection truncated at 1024 terms (caps: 1024 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+Shell: [2026-12-22T12:58:43Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-part-of-word q=קל וחומר counts=349.241 first=350.102 done=396.475 emits=4 n=100 hlReady=400.74 hl100=6.621 ranges=234 status={ok: 100}
+Shell: [2026-12-22T12:58:44Z WARN  search_engine::api::search_engine] term collection truncated at 512 terms (caps: 512 terms,                  18446744073709551615 postings); serving the highest-ranked terms
+RAW rep=0 kind=adv-part-of-word q=משה רבנו עליו השלום counts=383.63 first=395.154 done=473.048 emits=4 n=100 hlReady=476.551 hl100=8.143 ranges=404 status={ok: 100}
+RAW rep=0 kind=fuzzy1 q=אמר counts=155.387 first=156.174 done=162.075 emits=4 n=100 hlReady=192.375 hl100=4.503 ranges=109 status={ok: 100}
+RAW rep=0 kind=fuzzy1 q=ירושלים counts=37.707 first=38.396 done=48.602 emits=4 n=100 hlReady=75.002 hl100=4.13 ranges=0 status={ok: 100}
+RAW rep=0 kind=fuzzy1 q=אמר רבי counts=145.569 first=146.376 done=154.032 emits=4 n=100 hlReady=192.878 hl100=4.528 ranges=4 status={ok: 100}
+RAW rep=0 kind=fuzzy1 q=קל וחומר counts=82.954 first=83.993 done=104.131 emits=4 n=100 hlReady=131.587 hl100=5.295 ranges=30 status={ok: 100}
+RAW rep=0 kind=fuzzy1 q=משה רבנו עליו השלום counts=78.035 first=87.9 done=146.175 emits=4 n=100 hlReady=186.811 hl100=7.725 ranges=0 status={ok: 100}
+RAW rep=1 kind=exact q=אמר counts=82.341 first=82.958 done=93.077 emits=4 n=100 hlReady=- hl100=4.854 ranges=101 status={ok: 100}
+RAW rep=1 kind=exact q=ירושלים counts=27.584 first=29.456 done=37.996 emits=4 n=100 hlReady=- hl100=6.747 ranges=122 status={ok: 100}
+RAW rep=1 kind=exact q=אמר רבי counts=89.903 first=91.421 done=100.813 emits=4 n=100 hlReady=- hl100=5.781 ranges=220 status={ok: 100}
+RAW rep=1 kind=exact q=קל וחומר counts=44.448 first=46.011 done=53.549 emits=4 n=100 hlReady=- hl100=5.172 ranges=226 status={ok: 100}
+RAW rep=1 kind=exact q=משה רבנו עליו השלום counts=85.205 first=88.656 done=113.086 emits=4 n=100 hlReady=- hl100=7.537 ranges=408 status={ok: 100}
+RAW rep=1 kind=adv-plain q=אמר counts=70.04 first=71.184 done=80.181 emits=4 n=100 hlReady=77.839 hl100=2.122 ranges=101 status={ok: 100}
+RAW rep=1 kind=adv-plain q=ירושלים counts=24.636 first=26.111 done=41.04 emits=4 n=100 hlReady=36.99 hl100=3.074 ranges=122 status={ok: 100}
+RAW rep=1 kind=adv-plain q=אמר רבי counts=97.776 first=98.279 done=112.257 emits=4 n=100 hlReady=107.159 hl100=5.57 ranges=220 status={ok: 100}
+RAW rep=1 kind=adv-plain q=קל וחומר counts=49.821 first=53.264 done=63.476 emits=4 n=100 hlReady=63.952 hl100=3.855 ranges=226 status={ok: 100}
+RAW rep=1 kind=adv-plain q=משה רבנו עליו השלום counts=89.576 first=91.511 done=122.004 emits=4 n=100 hlReady=109.57 hl100=5.11 ranges=412 status={ok: 100}
+RAW rep=1 kind=adv-prefix q=אמר counts=169.701 first=170.105 done=204.445 emits=4 n=100 hlReady=201.164 hl100=2.574 ranges=112 status={ok: 100}
+RAW rep=1 kind=adv-prefix q=ירושלים counts=74.894 first=76.897 done=128.575 emits=4 n=100 hlReady=127.587 hl100=4.866 ranges=122 status={ok: 100}
+RAW rep=1 kind=adv-prefix q=אמר רבי counts=582.415 first=585.746 done=671.452 emits=4 n=100 hlReady=672.378 hl100=5.127 ranges=218 status={ok: 100}
+RAW rep=1 kind=adv-prefix q=קל וחומר counts=536.367 first=538.297 done=633.552 emits=4 n=100 hlReady=678.539 hl100=4.118 ranges=234 status={ok: 100}
+RAW rep=1 kind=adv-prefix q=משה רבנו עליו השלום counts=634.884 first=638.484 done=782.339 emits=4 n=100 hlReady=781.352 hl100=4.76 ranges=404 status={ok: 100}
+RAW rep=1 kind=adv-part-of-word q=אמר counts=209.812 first=210.35 done=211.459 emits=4 n=100 hlReady=252.551 hl100=2.196 ranges=108 status={ok: 100}
+RAW rep=1 kind=adv-part-of-word q=ירושלים counts=46.694 first=48.557 done=67.837 emits=4 n=100 hlReady=69.709 hl100=3.765 ranges=121 status={ok: 100}
+RAW rep=1 kind=adv-part-of-word q=אמר רבי counts=1209.852 first=1212.681 done=1293.254 emits=4 n=100 hlReady=1301.233 hl100=4.326 ranges=220 status={ok: 100}
+Shell: [2026-12-22T12:58:55Z INFO  search_engine::api::search_engine] phrase expansions exceed the exact RegexPhraseQuery ceiling (8192) in at least one segment; serving the term-list degrade path
+Shell: [2026-12-22T12:58:55Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+Shell: [2026-12-22T12:58:55Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+RAW rep=1 kind=adv-part-of-word q=קל וחומר counts=337.308 first=337.982 done=376.783 emits=4 n=100 hlReady=392.757 hl100=3.833 ranges=234 status={ok: 100}
+RAW rep=1 kind=adv-part-of-word q=משה רבנו עליו השלום counts=414.844 first=418.954 done=502.468 emits=4 n=100 hlReady=495.238 hl100=4.931 ranges=404 status={ok: 100}
+RAW rep=1 kind=fuzzy1 q=אמר counts=155.163 first=159.684 done=168.851 emits=4 n=100 hlReady=199.848 hl100=2.019 ranges=109 status={ok: 100}
+RAW rep=1 kind=fuzzy1 q=ירושלים counts=36.534 first=37.369 done=43.66 emits=4 n=100 hlReady=66.972 hl100=5.556 ranges=0 status={ok: 100}
+RAW rep=1 kind=fuzzy1 q=אמר רבי counts=142.526 first=143.967 done=154.578 emits=4 n=100 hlReady=183.901 hl100=2.114 ranges=4 status={ok: 100}
+RAW rep=1 kind=fuzzy1 q=קל וחומר counts=71.726 first=72.32 done=94.611 emits=4 n=100 hlReady=141.046 hl100=5.776 ranges=30 status={ok: 100}
+RAW rep=1 kind=fuzzy1 q=משה רבנו עליו השלום counts=59.841 first=65.146 done=104.812 emits=4 n=100 hlReady=161.867 hl100=7.402 ranges=0 status={ok: 100}
+RAW rep=2 kind=exact q=אמר counts=69.502 first=69.989 done=75.963 emits=4 n=100 hlReady=- hl100=2.662 ranges=101 status={ok: 100}
+RAW rep=2 kind=exact q=ירושלים counts=30.632 first=33.015 done=42.33 emits=4 n=100 hlReady=- hl100=4.167 ranges=122 status={ok: 100}
+RAW rep=2 kind=exact q=אמר רבי counts=93.237 first=97.064 done=106.295 emits=4 n=100 hlReady=- hl100=5.785 ranges=220 status={ok: 100}
+RAW rep=2 kind=exact q=קל וחומר counts=51.565 first=54.834 done=62.747 emits=4 n=100 hlReady=- hl100=8.461 ranges=226 status={ok: 100}
+RAW rep=2 kind=exact q=משה רבנו עליו השלום counts=91.177 first=95.973 done=122.436 emits=4 n=100 hlReady=- hl100=8.595 ranges=408 status={ok: 100}
+RAW rep=2 kind=adv-plain q=אמר counts=57.74 first=58.653 done=70.608 emits=4 n=100 hlReady=66.124 hl100=4.62 ranges=101 status={ok: 100}
+RAW rep=2 kind=adv-plain q=ירושלים counts=28.562 first=29.975 done=49.156 emits=4 n=100 hlReady=44.948 hl100=3.034 ranges=122 status={ok: 100}
+RAW rep=2 kind=adv-plain q=אמר רבי counts=101.67 first=105.356 done=118.369 emits=4 n=100 hlReady=116.138 hl100=3.083 ranges=220 status={ok: 100}
+RAW rep=2 kind=adv-plain q=קל וחומר counts=45.891 first=47.523 done=58.87 emits=4 n=100 hlReady=59.393 hl100=2.585 ranges=226 status={ok: 100}
+RAW rep=2 kind=adv-plain q=משה רבנו עליו השלום counts=84.514 first=88.181 done=118.553 emits=4 n=100 hlReady=110.143 hl100=4.147 ranges=412 status={ok: 100}
+RAW rep=2 kind=adv-prefix q=אמר counts=137.267 first=137.954 done=164.058 emits=4 n=100 hlReady=166.126 hl100=1.54 ranges=112 status={ok: 100}
+RAW rep=2 kind=adv-prefix q=ירושלים counts=68.363 first=69.091 done=112.275 emits=4 n=100 hlReady=112.974 hl100=3.175 ranges=122 status={ok: 100}
+RAW rep=2 kind=adv-prefix q=אמר רבי counts=539.549 first=541.411 done=607.999 emits=4 n=100 hlReady=602.908 hl100=5.231 ranges=218 status={ok: 100}
+RAW rep=2 kind=adv-prefix q=קל וחומר counts=485.6 first=486.641 done=552.746 emits=4 n=100 hlReady=587.132 hl100=3.859 ranges=234 status={ok: 100}
+RAW rep=2 kind=adv-prefix q=משה רבנו עליו השלום counts=714.447 first=718.764 done=855.692 emits=4 n=100 hlReady=853.899 hl100=7.114 ranges=404 status={ok: 100}
+RAW rep=2 kind=adv-part-of-word q=אמר counts=183.405 first=184.071 done=215.133 emits=4 n=100 hlReady=221.635 hl100=1.386 ranges=108 status={ok: 100}
+RAW rep=2 kind=adv-part-of-word q=ירושלים counts=40.536 first=42.264 done=61.275 emits=4 n=100 hlReady=59.566 hl100=2.862 ranges=121 status={ok: 100}
+RAW rep=2 kind=adv-part-of-word q=אמר רבי counts=1026.878 first=1027.989 done=1095.938 emits=4 n=100 hlReady=1101.632 hl100=3.008 ranges=220 status={ok: 100}
+Shell: [2026-12-22T12:59:06Z INFO  search_engine::api::search_engine] phrase expansions exceed the exact RegexPhraseQuery ceiling (8192) in at least one segment; serving the term-list degrade path
+Shell: [2026-12-22T12:59:06Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+Shell: [2026-12-22T12:59:06Z WARN  search_engine::api::search_engine] term collection truncated at 8192 terms (caps: 8192 terms,                  20000000 postings); serving the highest-ranked terms
+RAW rep=2 kind=adv-part-of-word q=קל וחומר counts=285.548 first=287.504 done=323.945 emits=4 n=100 hlReady=343.258 hl100=2.743 ranges=234 status={ok: 100}
+RAW rep=2 kind=adv-part-of-word q=משה רבנו עליו השלום counts=411.584 first=414.651 done=494.271 emits=4 n=100 hlReady=484.741 hl100=4.868 ranges=404 status={ok: 100}
+RAW rep=2 kind=fuzzy1 q=אמר counts=138.254 first=138.974 done=146.386 emits=4 n=100 hlReady=172.796 hl100=2.067 ranges=109 status={ok: 100}
+RAW rep=2 kind=fuzzy1 q=ירושלים counts=40.239 first=41.03 done=58.75 emits=4 n=100 hlReady=79.937 hl100=1.428 ranges=0 status={ok: 100}
+RAW rep=2 kind=fuzzy1 q=אמר רבי counts=128.004 first=128.645 done=139.377 emits=4 n=100 hlReady=183.095 hl100=2.694 ranges=4 status={ok: 100}
+RAW rep=2 kind=fuzzy1 q=קל וחומר counts=63.486 first=64.793 done=75.781 emits=4 n=100 hlReady=113.373 hl100=3.965 ranges=30 status={ok: 100}
+RAW rep=2 kind=fuzzy1 q=משה רבנו עליו השלום counts=52.715 first=61.343 done=107.904 emits=4 n=100 hlReady=157.915 hl100=8.778 ranges=0 status={ok: 100}
+MED exact|אמר counts=78.4 first=81.1 done=84.5 hlReady=-1.0 hl100=4.9
+MED exact|ירושלים counts=30.6 first=33.0 done=42.3 hlReady=-1.0 hl100=6.7
+MED exact|אמר רבי counts=93.2 first=97.1 done=106.3 hlReady=-1.0 hl100=5.8
+MED exact|קל וחומר counts=51.6 first=54.8 done=62.7 hlReady=-1.0 hl100=8.5
+MED exact|משה רבנו עליו השלום counts=91.2 first=96.0 done=122.4 hlReady=-1.0 hl100=8.6
+MED adv-plain|אמר counts=65.3 first=66.0 done=78.7 hlReady=77.8 hl100=4.6
+MED adv-plain|ירושלים counts=25.8 first=27.4 done=41.0 hlReady=37.6 hl100=3.1
+MED adv-plain|אמר רבי counts=97.8 first=98.3 done=112.3 hlReady=107.2 hl100=5.6
+MED adv-plain|קל וחומר counts=45.9 first=47.5 done=58.9 hlReady=59.4 hl100=3.9
+MED adv-plain|משה רבנו עליו השלום counts=84.5 first=88.2 done=118.6 hlReady=109.6 hl100=5.1
+MED adv-prefix|אמר counts=169.7 first=170.1 done=204.4 hlReady=201.2 hl100=2.6
+MED adv-prefix|ירושלים counts=74.9 first=76.6 done=112.7 hlReady=113.0 hl100=4.9
+MED adv-prefix|אמר רבי counts=582.4 first=585.7 done=671.5 hlReady=672.4 hl100=5.2
+MED adv-prefix|קל וחומר counts=536.4 first=538.3 done=633.6 hlReady=678.5 hl100=4.1
+MED adv-prefix|משה רבנו עליו השלום counts=714.4 first=718.8 done=855.7 hlReady=853.9 hl100=7.1
+MED adv-part-of-word|אמר counts=183.4 first=184.1 done=215.1 hlReady=221.6 hl100=2.2
+MED adv-part-of-word|ירושלים counts=46.7 first=48.6 done=66.4 hlReady=66.9 hl100=3.8
+MED adv-part-of-word|אמר רבי counts=1110.3 first=1111.5 done=1170.1 hlReady=1167.7 hl100=4.3
+MED adv-part-of-word|קל וחומר counts=337.3 first=338.0 done=376.8 hlReady=392.8 hl100=3.8
+MED adv-part-of-word|משה רבנו עליו השלום counts=411.6 first=414.7 done=494.3 hlReady=484.7 hl100=4.9
+MED fuzzy1|אמר counts=155.2 first=156.2 done=162.1 hlReady=192.4 hl100=2.1
+MED fuzzy1|ירושלים counts=37.7 first=38.4 done=48.6 hlReady=75.0 hl100=4.1
+MED fuzzy1|אמר רבי counts=142.5 first=144.0 done=154.0 hlReady=183.9 hl100=2.7
+MED fuzzy1|קל וחומר counts=71.7 first=72.3 done=94.6 hlReady=131.6 hl100=5.3
+MED fuzzy1|משה רבנו עליו השלום counts=59.8 first=65.1 done=107.9 hlReady=161.9 hl100=7.7
+00:36 +1: (tearDownAll)
+00:36 +1: All tests passed!
