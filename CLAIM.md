@@ -17,3 +17,4 @@ heartbeat: 2026-12-22T06:19:52Z
 - analyze/format clean, ui_lint 0 new, no new conflicts vs 32 open PRs, no open PR uses Alt+Left/Right
 running: suites 172 files on combo (q87 = branch + #7995) and dev
 next: settings shots before/after, push qa-shots/7987-real, prbody/7987-qa
+heartbeat: 2026-12-22T06:29:00Z (loop)
