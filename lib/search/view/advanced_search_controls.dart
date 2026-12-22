@@ -80,10 +80,6 @@ class AdvancedSearchControls extends StatefulWidget {
   State<AdvancedSearchControls> createState() => _AdvancedSearchControlsState();
 }
 
-/// ההודעה שמוצגת כשמוקלדות כמה מילים בשדה המילה החילופית (#6351).
-const String kMultiWordAlternativeMessage =
-    'מילה חילופית יכולה להיות מילה אחת בלבד';
-
 class _AdvancedSearchControlsState extends State<AdvancedSearchControls> {
   final TextEditingController _alternativeWordController =
       TextEditingController();
@@ -91,9 +87,6 @@ class _AdvancedSearchControlsState extends State<AdvancedSearchControls> {
   final Map<String, FocusNode> _spacingFocusNodes = {};
   final FocusNode _alternativeWordFocusNode = FocusNode();
   final List<String> _currentAlternatives = [];
-
-  /// הודעה ליד שדה המילה החילופית, כשהוקלדו בו כמה מילים (#6351).
-  String? _alternativeError;
 
   String? _currentWord;
   int? _wordIndex;
@@ -543,7 +536,6 @@ class _AdvancedSearchControlsState extends State<AdvancedSearchControls> {
                 decoration: InputDecoration(
                   labelText: 'מילה חילופית',
                   hintText: 'הקלד מילה...',
-                  errorText: _alternativeError,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 8,
@@ -556,11 +548,6 @@ class _AdvancedSearchControlsState extends State<AdvancedSearchControls> {
                 ),
                 style: const TextStyle(fontSize: 14),
                 textAlign: TextAlign.start,
-                onChanged: (_) {
-                  if (_alternativeError != null) {
-                    setState(() => _alternativeError = null);
-                  }
-                },
                 onSubmitted: (text) {
                   if (text.trim().isNotEmpty) {
                     _addAlternative();
@@ -617,12 +604,6 @@ class _AdvancedSearchControlsState extends State<AdvancedSearchControls> {
   void _addAlternative() {
     final text = _alternativeWordController.text.trim();
     if (text.isEmpty || _wordIndex == null) return;
-    // המנוע מחפש חלופה כמונח יחיד, ולכן חלופה של כמה מילים לא הייתה
-    // נמצאת לעולם — בלי שום הודעה (#6351).
-    if (SearchQueryBuilder.hasMultipleWords(text)) {
-      setState(() => _alternativeError = kMultiWordAlternativeMessage);
-      return;
-    }
 
     setState(() {
       if (!_currentAlternatives.contains(text)) {
