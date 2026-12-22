@@ -1,0 +1,52 @@
+From eba2f2796592bd311c62a1c0fde7cc131d200add Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 15:03:10 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=9B=D7=99=D7=A0=D7=95=D7=99=D7=99=D7=9D:?=
+ =?UTF-8?q?=20'=D7=97=D7=96=D7=95"=D7=90=20=D7=90=D7=95"=D7=97',=20'=D7=97?=
+ =?UTF-8?q?=D7=96=D7=95"=D7=90=20=D7=90=D7=95"=D7=97=20=D7=9E=D7=95=D7=A2?=
+ =?UTF-8?q?=D7=93'=20=D7=95'=D7=97=D7=96=D7=95=D7=9F=20=D7=90=D7=99=D7=A9?=
+ =?UTF-8?q?=20=D7=90=D7=95"=D7=97'=20=D7=9C=D7=97=D7=96=D7=95=D7=9F=20?=
+ =?UTF-8?q?=D7=90=D7=99=D7=A9,=20=D7=90=D7=95=D7=A8=D7=97=20=D7=97=D7=99?=
+ =?UTF-8?q?=D7=99=D7=9D=20=D7=9E=D7=95=D7=A2=D7=93=20(Otzaria/otzaria#7973?=
+ =?UTF-8?q?)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+באיתור באוצריא "חזוא אוח", "חזו"א או"ח" ו"חזוא אוח מועד" לא החזירו אף תוצאה,
+ו"חזון איש אוח סימן ב" לא מצא את הסימן, כי לחזון איש, אורח חיים מועד היו רק
+'חזון איש או"ח מועד' ו'חזוא, אורח חיים מועד'. עכשיו כמו בחזון איש, יורה דעה
+('חזון איש יו"ד', 'חזו"א יו"ד'). שאר הכרכים כבר נמצאים גם ב"חזוא X" וגם ב"חזון איש X".
+
+Signed-off-by: dudua99 <99@9900.co.il>
+---
+ data/acronymizer.sql | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/data/acronymizer.sql b/data/acronymizer.sql
+index 947adb5..137de6e 100644
+--- a/data/acronymizer.sql
++++ b/data/acronymizer.sql
+@@ -45160,6 +45160,9 @@ INSERT INTO Acronyms(id,acronym) VALUES(61746,'משניות נידה');
+ INSERT INTO Acronyms(id,acronym) VALUES(61750,'עוקצים משניות');
+ INSERT INTO Acronyms(id,acronym) VALUES(61751,'קיצר שלחן ערוך');
+ INSERT INTO Acronyms(id,acronym) VALUES(61752,'קצור שלחן ערוך');
++INSERT INTO Acronyms(id,acronym) VALUES(61753,'חזו"א או"ח');
++INSERT INTO Acronyms(id,acronym) VALUES(61754,'חזו"א או"ח מועד');
++INSERT INTO Acronyms(id,acronym) VALUES(61755,'חזון איש או"ח');
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(2,1,2);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(5,2,5);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(8,2,8);
+@@ -88813,6 +88816,9 @@ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65027,239,61746);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65031,244,61750);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65032,202,61751);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65033,202,61752);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65034,2208,61753);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65035,2208,61754);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65036,2208,61755);
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(1,'collective','רמבם על משנה','פירוש המשניות');
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(2,'collective','רמבם על משנה','פרוש המשניות');
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(3,'collective','רמבם על משנה','פיהמ');
+-- 
+2.43.0
+
