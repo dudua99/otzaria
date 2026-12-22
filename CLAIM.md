@@ -11,3 +11,4 @@ next: suites -j 1 running (/tmp/w/qasuite.sh: test/find_ref + importers on branc
 update 2026-12-21T23:58:39Z:
 done so far: fail-on-base OK; merge-tree clean; analyze/format clean; ui_lint same as dev; suite branch 1445/~6/-0; alias-rule audit on v44: 860 aliases/572 books, all book-identity tails
 next: base suite (running), then prbody/7973-qa READY
+done: prbody/7973-qa ee9f6df2741f5ce3f67572d607d24f67b3cd0084 (READY)
