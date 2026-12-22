@@ -9,3 +9,5 @@ next: run the probe test, find which outside taps do not close the menu
 heartbeat: 2026-12-22T09:10:56Z
 done so far: probe test (wip a9febdf34) run on dev f4a5074dc — ALL outside taps close the menu (dialog empty area, search field, title, footer, barrier, frame corners); only tap inside the menu keeps it open. Needs apt libgtk-3-dev for native hooks.
 next: run the same probe on 60c4127d6^ (before onTapOutside moved from overlay TapRegion to field TapRegion) to see if pre-fix code fails
+done: prbody/7949-fix 5e417eb6b2430577d56161fd2a2626db68bed174 (NOT READY, NEEDS REPORT; probe also passes on 60c4127d6^)
+time: 2026-12-22T09:14:32Z
