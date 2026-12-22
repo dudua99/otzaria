@@ -8,3 +8,4 @@ progress 2026-12-22T11:59:34Z:
 - app: semantic_search_repository.dart _compact/_shouldRetirePrevious (bae402b4e) calls retirePreviousOpenedSemanticGeneration once per generation
 - running: cargo test --features semantic-mock --test semantic_artifact (build in /tmp/w/engine/rust) to reproduce A->B->C with a session open
 next: add rust test: install A, open session, install B (reload), retire; list segments/ PREVIOUS
+done: prbody/7845b-fix 8e4f97b (NOT READY, NEEDS REPORT + WINDOWS-LOCAL-CHECK)
