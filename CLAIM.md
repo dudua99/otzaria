@@ -14,3 +14,4 @@ done so far:
 - BUG: line spacing 1.2 (setting 1.0-3.0, step 0.1): maxSeifFontSize=min(1.3,lh) drops the strut -> lines with a letter taller (regression vs 1e6481a85); 1.0/1.1 pre-existing. Fix: seif max independent of lh. test cace04839 (12 fail on 2842e61d7), fix 4dffc26bd (24/24)
 running: suites -j 1 test/widgets test/printing test/book_common test/text_book test/utils on head and on /home/user/base (2842e61d7 + new test) logs /tmp/s_head.log /tmp/s_base.log
 next: suites compare, merge-tree vs dev + open PRs, push ff to feat/commentary-marker-spacing-4394f, prbody/4394n-qa (BODY update from prbody/4394n-fix)
+heartbeat: 2026-12-22T10:48:28Z (loop)
