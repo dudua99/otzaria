@@ -1,0 +1,2 @@
+NOT READY
+COVERED BY Otzaria/LinkerToOtzaria#31 (Y-PLONI, open, head 91049f0 22.12 16:36Z, "fix(linker): תיקוני issues של הלינקר ב-v44") — it fixes the reported line (3c49d46, 182f6f2, d4897a6) and decides options א/ב/ג from the 18.12 comment: ב yes (Sefaria only, +97 links), ג no (KSK stays excluded), א no (no NER-miss fallback). Nothing for a worker; the issue closes after #31 merges + full relink + library import.
