@@ -4,3 +4,9 @@ wip: wip/fix-7855 (none yet)
 done so far:
 - nothing
 next: investigate NavTreeTile.heading density on upstream/dev
+2026-12-22T09:09:13Z heartbeat
+wip: branch fix/toc-heading-compact-density-7855 d6da43fda (wip/fix-7855 = old test-only draft, superseded)
+done so far:
+- test test/widgets/lists/nav_tree_tile_compact_density_test.dart: base 2/3 fail, fix 5/5 pass
+- fix in lib/widgets/lists/nav_tree_tile.dart (followsDensity on heading)
+next: related tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, real shots, prbody
