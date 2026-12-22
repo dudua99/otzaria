@@ -1,0 +1,5 @@
+18:09:01 STOP 6389 cycle a
+18:14:01 CONT
+18:14:02 STOP 6389 cycle b
+18:14:03 drop_caches done
+18:19:03 CONT

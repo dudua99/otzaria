@@ -1,0 +1,67 @@
+[wall 0ms mono 0ms] start | rss=467 anon=248 file=219
+[wall 894ms mono 894ms] catalog books=8372 | rss=507 anon=284 file=222
+[wall 2538ms mono 2538ms] cold search "משנה ברורה" 1641ms books=3 | rss=550 anon=322 file=228
+[wall 2596ms mono 2596ms] cold search "שו"ע" 54ms books=112 | rss=550 anon=322 file=228
+[wall 2643ms mono 2643ms] cold search "רמב"ם הלכות שבת" 46ms books=37 | rss=551 anon=323 file=228
+[wall 2663ms mono 2663ms] cold search "סוכה" 17ms books=113 | rss=551 anon=323 file=228
+[wall 2692ms mono 2692ms] cold search "בית יוסף" 27ms books=113 | rss=551 anon=323 file=228
+[wall 2722ms mono 2722ms] warm search "משנה ברורה" 28ms books=3 | rss=551 anon=323 file=228
+[wall 2742ms mono 2742ms] warm search "שו"ע" 18ms books=112 | rss=551 anon=323 file=228
+[wall 2766ms mono 2766ms] warm search "רמב"ם הלכות שבת" 21ms books=37 | rss=551 anon=323 file=228
+[wall 2788ms mono 2788ms] warm search "סוכה" 20ms books=113 | rss=551 anon=323 file=228
+[wall 2813ms mono 2812ms] warm search "בית יוסף" 22ms books=113 | rss=551 anon=323 file=228
+[wall 2815ms mono 2815ms] READY c (pid 6935) — waiting for go_c | rss=551 anon=323 file=228
+[wall 0ms mono 0ms] start | rss=474 anon=255 file=219
+[wall 461ms mono 461ms] catalog books=8372 | rss=512 anon=290 file=222
+[wall 1365ms mono 1364ms] cold search "משנה ברורה" 901ms books=3 | rss=555 anon=327 file=227
+[wall 1388ms mono 1388ms] cold search "שו"ע" 22ms books=112 | rss=556 anon=328 file=227
+[wall 1407ms mono 1406ms] cold search "רמב"ם הלכות שבת" 17ms books=37 | rss=556 anon=328 file=227
+[wall 1423ms mono 1422ms] cold search "סוכה" 15ms books=113 | rss=556 anon=328 file=227
+[wall 1441ms mono 1441ms] cold search "בית יוסף" 17ms books=113 | rss=556 anon=328 file=227
+[wall 1460ms mono 1460ms] warm search "משנה ברורה" 17ms books=3 | rss=556 anon=328 file=227
+[wall 1475ms mono 1475ms] warm search "שו"ע" 13ms books=112 | rss=557 anon=329 file=227
+[wall 1490ms mono 1490ms] warm search "רמב"ם הלכות שבת" 13ms books=37 | rss=557 anon=329 file=227
+[wall 1506ms mono 1506ms] warm search "סוכה" 15ms books=113 | rss=557 anon=329 file=227
+[wall 1524ms mono 1524ms] warm search "בית יוסף" 17ms books=113 | rss=557 anon=329 file=227
+[wall 1527ms mono 1527ms] READY c (pid 6974) — waiting for go_c | rss=557 anon=329 file=227
+[wall 211449ms mono 211450ms] GO c | rss=30 anon=2 file=27
+[wall 211870ms mono 211870ms] after-c search "משנה ברורה" 348ms books=3 | rss=67 anon=40 file=27
+[wall 211914ms mono 211914ms] after-c search "שו"ע" 41ms books=112 | rss=70 anon=43 file=27
+[wall 212071ms mono 212071ms] after-c search "רמב"ם הלכות שבת" 154ms books=37 | rss=88 anon=61 file=27
+[wall 212101ms mono 212101ms] after-c search "סוכה" 27ms books=113 | rss=89 anon=61 file=27
+[wall 212128ms mono 212128ms] after-c search "בית יוסף" 25ms books=113 | rss=90 anon=62 file=27
+[wall 212531ms mono 212531ms] during-indexing search "משנה ברורה" 216ms books=3 | rss=135 anon=99 file=36
+[wall 217590ms mono 217590ms] during-indexing search "שו"ע" 56ms books=112 | rss=341 anon=296 file=44
+[wall 222617ms mono 222616ms] during-indexing search "רמב"ם הלכות שבת" 19ms books=37 | rss=350 anon=305 file=45
+[wall 227644ms mono 227644ms] during-indexing search "סוכה" 25ms books=113 | rss=367 anon=322 file=45
+[wall 232714ms mono 232714ms] during-indexing search "בית יוסף" 66ms books=113 | rss=392 anon=347 file=45
+[wall 237752ms mono 237752ms] during-indexing search "משנה ברורה" 34ms books=3 | rss=395 anon=350 file=45
+[wall 237756ms mono 237756ms] progress 500/8372 | rss=395 anon=350 file=45
+[wall 242809ms mono 242809ms] during-indexing search "שו"ע" 54ms books=112 | rss=412 anon=367 file=45
+[wall 247863ms mono 247863ms] during-indexing search "רמב"ם הלכות שבת" 51ms books=37 | rss=415 anon=370 file=45
+[wall 252915ms mono 252915ms] during-indexing search "סוכה" 46ms books=113 | rss=415 anon=370 file=45
+[wall 257952ms mono 257952ms] during-indexing search "בית יוסף" 29ms books=113 | rss=427 anon=382 file=45
+[wall 262991ms mono 262991ms] during-indexing search "משנה ברורה" 33ms books=3 | rss=428 anon=382 file=45
+[wall 268070ms mono 268070ms] during-indexing search "שו"ע" 75ms books=112 | rss=453 anon=382 file=70
+[wall 273106ms mono 273105ms] during-indexing search "רמב"ם הלכות שבת" 28ms books=37 | rss=429 anon=384 file=45
+[wall 278136ms mono 278136ms] during-indexing search "סוכה" 24ms books=113 | rss=430 anon=384 file=45
+[wall 283167ms mono 283167ms] during-indexing search "בית יוסף" 27ms books=113 | rss=430 anon=384 file=45
+[wall 288225ms mono 288225ms] during-indexing search "משנה ברורה" 52ms books=3 | rss=431 anon=385 file=45
+[wall 293263ms mono 293263ms] during-indexing search "שו"ע" 32ms books=112 | rss=458 anon=412 file=45
+[wall 298316ms mono 298316ms] during-indexing search "רמב"ם הלכות שבת" 48ms books=37 | rss=464 anon=418 file=45
+[wall 303354ms mono 303354ms] during-indexing search "סוכה" 34ms books=113 | rss=512 anon=429 file=83
+[wall 308381ms mono 308381ms] during-indexing search "בית יוסף" 25ms books=113 | rss=462 anon=414 file=47
+[wall 313430ms mono 313430ms] during-indexing search "משנה ברורה" 47ms books=3 | rss=467 anon=420 file=47
+[wall 318481ms mono 318481ms] during-indexing search "שו"ע" 47ms books=112 | rss=473 anon=425 file=47
+[wall 323502ms mono 323502ms] during-indexing search "רמב"ם הלכות שבת" 14ms books=37 | rss=475 anon=427 file=47
+[wall 325839ms mono 325839ms] progress 1000/8372 | rss=484 anon=436 file=47
+[wall 328542ms mono 328542ms] during-indexing search "סוכה" 36ms books=113 | rss=492 anon=444 file=47
+[wall 333572ms mono 333572ms] during-indexing search "בית יוסף" 27ms books=113 | rss=504 anon=456 file=47
+[wall 338611ms mono 338611ms] during-indexing search "משנה ברורה" 36ms books=3 | rss=505 anon=457 file=47
+[wall 343645ms mono 343644ms] during-indexing search "שו"ע" 30ms books=112 | rss=507 anon=459 file=47
+[wall 345329ms mono 345328ms] progress 1500/8372 | rss=512 anon=464 file=47
+[wall 348701ms mono 348701ms] during-indexing search "רמב"ם הלכות שבת" 53ms books=37 | rss=519 anon=472 file=47
+[wall 353726ms mono 353726ms] during-indexing search "סוכה" 21ms books=113 | rss=523 anon=475 file=47
+[wall 358792ms mono 358792ms] during-indexing search "בית יוסף" 59ms books=113 | rss=545 anon=475 file=70
+[wall 363816ms mono 363816ms] during-indexing search "משנה ברורה" 21ms books=3 | rss=523 anon=475 file=47
+[wall 368864ms mono 368864ms] during-indexing search "שו"ע" 43ms books=112 | rss=514 anon=467 file=47
