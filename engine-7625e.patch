@@ -1,7 +1,7 @@
 From fefb19ca03f513b038ac6e7673e057197edd2729 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
 Date: Tue, 22 Dec 2026 07:36:14 +0000
-Subject: [PATCH 1/2] =?UTF-8?q?locate=5Ffacet=5Fexact:=20=D7=9E=D7=99?=
+Subject: [PATCH 1/4] =?UTF-8?q?locate=5Ffacet=5Fexact:=20=D7=9E=D7=99?=
  =?UTF-8?q?=D7=A7=D7=95=D7=9D=20=D7=A7=D7=98=D7=92=D7=95=D7=A8=D7=99=D7=94?=
  =?UTF-8?q?=20=D7=91=D7=93=D7=99=D7=A8=D7=95=D7=92,=20=D7=9B=D7=95=D7=9C?=
  =?UTF-8?q?=D7=9C=20=D7=97=D7=91=D7=A8=D7=95=D7=AA=20=D7=9E=D7=90=D7=95?=
@@ -462,7 +462,7 @@ index ad2cc84..dcbe17a 100644
 From a947b358df75bc95aa80f236a202fbc1a861acc6 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
 Date: Tue, 22 Dec 2026 08:13:43 +0000
-Subject: [PATCH 2/2] =?UTF-8?q?locate=5Ffacet:=20=D7=92=D7=A8=D7=A1=D7=90?=
+Subject: [PATCH 2/4] =?UTF-8?q?locate=5Ffacet:=20=D7=92=D7=A8=D7=A1=D7=90?=
  =?UTF-8?q?=D7=95=D7=AA=20=D7=9E=D7=AA=D7=A7=D7=93=D7=9D,=20=D7=9E=D7=A7?=
  =?UTF-8?q?=D7=95=D7=A8=D7=91=20=D7=95=D7=91=D7=99=D7=98=D7=95=D7=99=20?=
  =?UTF-8?q?=D7=A8=D7=92=D7=95=D7=9C=D7=A8=D7=99,=20=D7=95=D7=90=D7=95?=
@@ -1001,6 +1001,2574 @@ index dcbe17a..35b54ba 100644
 +        assert_eq!(locate(&engine, "עקיבא", "/root/a", order, None), Some(0));
 +    }
 +}
+-- 
+2.43.0
+
+
+From 3db50c99e442b55413e8de9b7e910d870e3690e7 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 08:14:52 +0000
+Subject: [PATCH 3/4] =?UTF-8?q?FRB:=20=D7=A7=D7=95=D7=93=20=D7=92=D7=A9?=
+ =?UTF-8?q?=D7=A8=20=D7=9C-locate=5Ffacet=5F*?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ lib/src/rust/api/search_engine.dart |  80 ++-
+ lib/src/rust/frb_generated.dart     | 796 ++++++++++++++++++++++++----
+ rust/src/api/search_engine.rs       |   3 +-
+ rust/src/api/search_engine_tests.rs |  17 +-
+ rust/src/frb_generated.rs           | 576 ++++++++++++++++----
+ 5 files changed, 1259 insertions(+), 213 deletions(-)
+
+diff --git a/lib/src/rust/api/search_engine.dart b/lib/src/rust/api/search_engine.dart
+index 7b393a7..5b8c6bd 100644
+--- a/lib/src/rust/api/search_engine.dart
++++ b/lib/src/rust/api/search_engine.dart
+@@ -8,9 +8,9 @@ import 'library_indexing.dart';
+ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+ import 'search_lexicons.dart';
+ 
+-// These functions are ignored because they are not marked as `pub`: `acquire`, `acronym_alternatives`, `add_entry`, `add_pdf_pages`, `add_stored_text`, `add_text_book_impl`, `add`, `admit_indexing_preparation`, `advanced_highlight_plan_for_scope`, `advanced_highlight_plan`, `all_fields`, `apply_advanced_negative_query`, `automaton_highlight_terms_complete`, `automaton_highlight_terms`, `automaton_terms_in_field`, `automaton_terms`, `bold_indexer`, `bold_snippet_html`, `book_fingerprint`, `book_number`, `bounded_display_snippet`, `bounded_plain_snippet`, `bounded_snippet_source`, `build_advanced_query_ranked`, `build_advanced_query`, `build_automaton_highlight_query`, `build_exact_query_vocalized`, `build_exact_query_with`, `build_exact_query`, `build_fuzzy_count_query`, `build_fuzzy_highlight_query`, `build_fuzzy_highlight`, `build_fuzzy_query_from_terms`, `build_fuzzy_query_vocalized`, `build_fuzzy_query`, `build_fuzzy_search_query`, `build_grouped_results_with_generator`, `build_grouped_results`, `build_lexical_fuzzy_highlight_query`, `build_lexical_fuzzy_query`, `build_query_from_patterns`, `build_query`, `build_results_batch`, `build_results_with_generator`, `build_results`, `build_smart_exact_query`, `build_smart_fuzzy_alternatives`, `build_smart_fuzzy_query`, `build_vocalized_exact_patterns`, `cached_page`, `can_reclaim_segment`, `cancelled`, `check_index_compatibility_path`, `check_legacy_tantivy_metadata`, `check_sidecar_metadata`, `checked_source_bold_ranges`, `chunk_key_recipe`, `claim_reclaim`, `clear`, `collect_garbage_after_optimize`, `collect_grouped`, `collect_page`, `collect_ranked`, `combine_fingerprint`, `compatibility`, `compute_index_fuzzy_highlight_pattern`, `compute_index_highlight_pattern`, `compute_index_smart_highlight_pattern`, `content_fingerprint`, `convert_highlight_matches`, `count_on`, `count_smart_exact`, `count_smart_fuzzy`, `crop_around_first_occurrence`, `cross_line_next_lines`, `cross_line_snippet_html`, `current_schema`, `default`, `display_notes`, `document_at`, `documents`, `enqueue`, `ensure_current_index_metadata`, `ensure_write_access`, `ensure_writer`, `estimated_deleted_bytes`, `exact_highlight_plan`, `exact_phrase_boost`, `exact_phrase`, `exact_rank_clauses`, `facet_filter_query`, `feed_field`, `feed_metadata`, `feed`, `feed`, `fetch_merged_sibling`, `finalize_grouped`, `finish`, `finish`, `first`, `flush`, `from_api`, `from_library_row`, `from_read_only_index`, `fuzzy_automaton`, `fuzzy_highlight_plan`, `get`, `glued_punctuation`, `group_cache_key`, `group_sort`, `has_pdf_layout_markers`, `highlight_pattern_stats`, `id_base`, `in_bold`, `including_next_line`, `index_metadata_path`, `index_metadata`, `index_schema_of_version`, `index_schema`, `index_token_texts_with`, `index_token_texts`, `indexed_texts`, `inferred_legacy_schema_version`, `init_engine_logger`, `insert_capped`, `insert_group`, `is_delete_heavy`, `layout_line_starts`, `layout_lines_as_spaces`, `lenient`, `lexical_fuzzy_phrase_query`, `lexical_fuzzy_phrase_terms`, `lexical_phrase_per_word_terms`, `library_preparation_policy`, `library_storage_or_fallback`, `line_count`, `line_dedup_hash`, `line_source_book`, `live_chunk_key_field`, `make_snippet_generator`, `materialize_term_set_in_scope`, `materialize_term_set`, `metadata_fingerprint`, `min_words`, `new_index_settings`, `new`, `new`, `new`, `new`, `new`, `new`, `new`, `new`, `none`, `normal_fast_preparation`, `note_indexer`, `of`, `of`, `of`, `open_or_create_index`, `open_semantic_artifact_impl`, `open_with`, `open_writer_no_merge`, `open_writer`, `optimize_committed_segments`, `or`, `order_epoch`, `order_sort`, `order_tables`, `page_counts`, `paging_fingerprint`, `paint_ranges`, `pdf_page_snippet_html`, `pdf_pages_fingerprint`, `pdf_pages_from_bytes`, `phrase_exceeds_max_expansions`, `phrase_filtered_snippet`, `phrase_occurrences_in_layout`, `phrase_occurrences_in_scope`, `phrase_occurrences_with_layout`, `phrase_occurrences`, `phrase_per_word_terms`, `phrase_query_with_degrade`, `plain`, `preparation_directory`, `prepare_highlights`, `prepare_text_book_buffer`, `prepare_text_book_fast`, `prepare_text_book_reader`, `prepare_text_book`, `prune_paging_identities`, `push_limited_unique`, `push`, `put`, `query_word_ranges`, `quoted_phrase_token_groups`, `quoteless_variant`, `ranked_page`, `ranked_term_query`, `read_index_metadata`, `read`, `readable_schema_version`, `refresh_book_order`, `refuse_library_storage`, `register_hebrew_tokenizers_with`, `require_library_book_id`, `resolve_highlight`, `resolve_hit_texts_into`, `resolve_hit_texts`, `resolve`, `restore_writer`, `result_chunks`, `result_for_document`, `retain_current_snapshot`, `retain_snapshot`, `run_count_by_book`, `run_count`, `run_facet_counts`, `run_search_and_count`, `run_search_stream_with_counts`, `run_search_stream`, `run_search`, `schema_of_version`, `scoped_words_query`, `search_and_count_smart_exact`, `search_and_count_smart_fuzzy`, `search_executor_threads`, `search_semantic_in_session_inner`, `search_semantic_in_session`, `search_text_field`, `segment_disk_bytes`, `select_deleted_to_reclaim`, `select_level_to_compact`, `select_segments_to_compact`, `select_smallest_level`, `semantic_closed_status`, `semantic_disabled_diff`, `semantic_disabled_status`, `semantic_lexical_error`, `semantic_lexical_fallback_response`, `semantic_not_in_build`, `semantic_notes`, `semantic_texts`, `set_chunk_key`, `set_economy_indexing_with_reload`, `set_search_executor`, `single_input`, `single_regex_term_query`, `size_aware_merge_policy`, `size_levels`, `sized_segment_metas`, `slice`, `smart_exact_highlight_plan`, `smart_fuzzy_highlight_plan`, `snippet_html`, `snippet_pieces`, `sorted_by_size`, `stamp_book`, `stored_schema_mismatch`, `stored_text_fields`, `surface_stream_error`, `take_from_level`, `take_hits`, `take_writer`, `take`, `term_bytes`, `term_expansion_scope`, `term_list_phrase_query`, `terms_query_from_word_sets`, `text_index_analyzer`, `to_api`, `translation_alternatives`, `unavailable`, `update_reference_trail`, `user_regex_checked`, `user_regex_line_outcome`, `user_regex_line_search`, `user_regex_stream_into`, `user_regex_term_query`, `user_regex_term_stream`, `user_regex`, `variants`, `vocalized_variant_branches`, `whole_query_quoted`, `with_cross_line`, `with_exact_phrase_boost`, `with_field`, `with_pdf_layout`, `with_ranges`, `word_end_after`, `word_start_before`, `write_index_metadata`, `write_inputs_with`, `write_inputs`, `writer_merge_policy`, `writer_mut`
+-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `ActiveReclaim`, `BookCountCollector`, `BookCountSegmentCollector`, `BookFingerprintCollector`, `BookFingerprintSegmentCollector`, `BookOrderState`, `BoundedGroups`, `CachedGroups`, `CachedOrderTables`, `CachedTermSet`, `CallbackSink`, `Fnv`, `GroupAcc`, `GroupCache`, `GroupCollector`, `GroupKeyColumn`, `GroupSegmentCollector`, `GroupSort`, `GroupedHits`, `GroupedPage`, `GroupedRep`, `HighlightPlan`, `HitRendering`, `HitText`, `Ids`, `IndexMetadata`, `IndexedText`, `LineDedupHasher`, `NextLine`, `PageCounts`, `PageMiss`, `PdfPageText`, `PhraseHighlight`, `PreparedTextBook`, `RankedPage`, `SearchText`, `SemanticPagingIdentity`, `SemanticPagingLease`, `SemanticPagingSlot`, `SharedGroupedAcc`, `SiblingFields`, `SingleBookFingerprintCollector`, `SingleBookFingerprintSegmentCollector`, `SizeAwareMergePolicy`, `SnippetGenerator`, `StampFields`, `Stamping`, `Stamps`, `StoredTextFields`, `TermCacheKey`, `TermExpansionScope`, `TextBookMeta`, `WordMatch`
+-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `cmp`, `collect`, `collect`, `collect`, `collect`, `compute_merge_candidates`, `deref`, `deref`, `deref`, `drop`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `for_segment`, `for_segment`, `for_segment`, `for_segment`, `from`, `from`, `harvest`, `harvest`, `harvest`, `harvest`, `hash`, `hash`, `hash`, `hash`, `merge_fruits`, `merge_fruits`, `merge_fruits`, `merge_fruits`, `partial_cmp`, `requires_scoring`, `requires_scoring`, `requires_scoring`, `requires_scoring`
++// These functions are ignored because they are not marked as `pub`: `acquire`, `acronym_alternatives`, `add_entry`, `add_pdf_pages`, `add_stored_text`, `add_text_book_impl`, `add`, `admit_indexing_preparation`, `advanced_highlight_plan_for_scope`, `advanced_highlight_plan`, `all_fields`, `apply_advanced_negative_query`, `automaton_highlight_terms_complete`, `automaton_highlight_terms`, `automaton_terms_in_field`, `automaton_terms`, `bold_indexer`, `bold_snippet_html`, `book_fingerprint`, `book_number`, `bounded_display_snippet`, `bounded_plain_snippet`, `bounded_snippet_source`, `build_advanced_query_ranked`, `build_advanced_query`, `build_automaton_highlight_query`, `build_exact_query_vocalized`, `build_exact_query_with`, `build_exact_query`, `build_fuzzy_count_query`, `build_fuzzy_highlight_query`, `build_fuzzy_highlight`, `build_fuzzy_query_from_terms`, `build_fuzzy_query_vocalized`, `build_fuzzy_query`, `build_fuzzy_search_query`, `build_grouped_results_with_generator`, `build_grouped_results`, `build_lexical_fuzzy_highlight_query`, `build_lexical_fuzzy_query`, `build_query_from_patterns`, `build_query`, `build_results_batch`, `build_results_with_generator`, `build_results`, `build_smart_exact_query`, `build_smart_fuzzy_alternatives`, `build_smart_fuzzy_query`, `build_vocalized_exact_patterns`, `cached_page`, `can_reclaim_segment`, `cancelled`, `check_index_compatibility_path`, `check_legacy_tantivy_metadata`, `check_sidecar_metadata`, `checked_source_bold_ranges`, `chunk_key_recipe`, `claim_reclaim`, `clear`, `collect_garbage_after_optimize`, `collect_grouped`, `collect_page`, `collect_ranked`, `combine_fingerprint`, `compatibility`, `compute_index_fuzzy_highlight_pattern`, `compute_index_highlight_pattern`, `compute_index_smart_highlight_pattern`, `content_fingerprint`, `convert_highlight_matches`, `count_on`, `count_smart_exact`, `count_smart_fuzzy`, `crop_around_first_occurrence`, `cross_line_next_lines`, `cross_line_snippet_html`, `current_schema`, `default`, `display_notes`, `document_at`, `documents`, `enqueue`, `ensure_current_index_metadata`, `ensure_write_access`, `ensure_writer`, `estimated_deleted_bytes`, `exact_highlight_plan`, `exact_phrase_boost`, `exact_phrase`, `exact_rank_clauses`, `facet_filter_query`, `feed_field`, `feed_metadata`, `feed`, `feed`, `fetch_merged_sibling`, `finalize_grouped`, `finish`, `finish`, `first`, `flush`, `from_api`, `from_library_row`, `from_read_only_index`, `fuzzy_automaton`, `fuzzy_highlight_plan`, `get`, `glued_punctuation`, `group_cache_key`, `group_key`, `group_sort`, `has_pdf_layout_markers`, `highlight_pattern_stats`, `id_base`, `in_bold`, `including_next_line`, `index_metadata_path`, `index_metadata`, `index_schema_of_version`, `index_schema`, `index_token_texts_with`, `index_token_texts`, `indexed_texts`, `inferred_legacy_schema_version`, `init_engine_logger`, `insert_capped`, `insert_group`, `is_current`, `is_delete_heavy`, `known_text`, `layout_line_starts`, `layout_lines_as_spaces`, `lenient`, `lexical_fuzzy_phrase_query`, `lexical_fuzzy_phrase_terms`, `lexical_phrase_per_word_terms`, `library_preparation_policy`, `library_storage_or_fallback`, `line_count`, `line_dedup_hash`, `line_source_book`, `live_chunk_key_field`, `locate_in`, `locate_with`, `make_snippet_generator`, `materialize_term_set_in_scope`, `materialize_term_set`, `metadata_fingerprint`, `min_words`, `new_index_settings`, `new`, `new`, `new`, `new`, `new`, `new`, `new`, `new`, `none`, `normal_fast_preparation`, `note_indexer`, `of`, `of`, `of`, `open_or_create_index`, `open_semantic_artifact_impl`, `open_with`, `open_writer_no_merge`, `open_writer`, `optimize_committed_segments`, `or`, `order_epoch`, `order_sort`, `order_tables`, `page_counts`, `paging_fingerprint`, `paint_ranges`, `pdf_page_snippet_html`, `pdf_pages_fingerprint`, `pdf_pages_from_bytes`, `phrase_exceeds_max_expansions`, `phrase_filtered_snippet`, `phrase_occurrences_in_layout`, `phrase_occurrences_in_scope`, `phrase_occurrences_with_layout`, `phrase_occurrences`, `phrase_per_word_terms`, `phrase_query_with_degrade`, `phrase_query_with_extension`, `plain`, `preparation_directory`, `prepare_highlights`, `prepare_text_book_buffer`, `prepare_text_book_fast`, `prepare_text_book_reader`, `prepare_text_book`, `prune_paging_identities`, `push_limited_unique`, `push_worst`, `push`, `put`, `query_word_ranges`, `quoted_phrase_token_groups`, `quoteless_variant`, `ranked_page`, `ranked_term_query`, `read_index_metadata`, `read`, `readable_schema_version`, `refresh_book_order`, `refuse_library_storage`, `register_hebrew_tokenizers_with`, `require_library_book_id`, `resolve_highlight`, `resolve_hit_texts_into`, `resolve_hit_texts`, `resolve`, `restore_writer`, `result_chunks`, `result_for_document`, `retain_current_snapshot`, `retain_snapshot`, `run_count_by_book`, `run_count`, `run_facet_counts`, `run_search_and_count`, `run_search_stream_with_counts`, `run_search_stream`, `run_search`, `scan_analyzer_name`, `schema_of_version`, `scoped_words_query`, `search_and_count_smart_exact`, `search_and_count_smart_fuzzy`, `search_executor_threads`, `search_semantic_in_session_inner`, `search_semantic_in_session`, `search_text_field`, `segment_disk_bytes`, `select_deleted_to_reclaim`, `select_level_to_compact`, `select_segments_to_compact`, `select_smallest_level`, `semantic_closed_status`, `semantic_disabled_diff`, `semantic_disabled_status`, `semantic_lexical_error`, `semantic_lexical_fallback_response`, `semantic_not_in_build`, `semantic_notes`, `semantic_texts`, `set_chunk_key`, `set_economy_indexing_with_reload`, `set_search_executor`, `single_input`, `single_regex_term_query`, `size_aware_merge_policy`, `size_levels`, `sized_segment_metas`, `slice`, `smart_exact_highlight_plan`, `smart_fuzzy_highlight_plan`, `snippet_html`, `snippet_pieces`, `sorted_by_size`, `stamp_book`, `stored_schema_mismatch`, `stored_text_fields`, `surface_stream_error`, `take_from_level`, `take_hits`, `take_writer`, `take`, `term_bytes`, `term_expansion_scope`, `term_list_phrase_query`, `terms_query_from_word_sets`, `text_index_analyzer`, `to_api`, `translation_alternatives`, `unavailable`, `update_reference_trail`, `user_regex_checked`, `user_regex_line_outcome`, `user_regex_line_search`, `user_regex_stream_into`, `user_regex_term_query`, `user_regex_term_stream`, `user_regex`, `variants`, `vocalized_variant_branches`, `whole_query_quoted`, `with_cross_line`, `with_exact_phrase_boost`, `with_field`, `with_pdf_layout`, `with_ranges`, `word_end_after`, `word_start_before`, `write_index_metadata`, `write_inputs_with`, `write_inputs`, `writer_merge_policy`, `writer_mut`
++// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `ActiveReclaim`, `BookCountCollector`, `BookCountSegmentCollector`, `BookFingerprintCollector`, `BookFingerprintSegmentCollector`, `BookOrderState`, `BoundedGroups`, `CachedGroups`, `CachedOrderTables`, `CachedTermSet`, `CallbackSink`, `Fnv`, `GroupAcc`, `GroupCache`, `GroupCollector`, `GroupKeyCollector`, `GroupKeyColumn`, `GroupKeySegmentCollector`, `GroupSegmentCollector`, `GroupSort`, `GroupedHits`, `GroupedPage`, `GroupedRep`, `HighlightPlan`, `HitRendering`, `HitText`, `Ids`, `IndexMetadata`, `IndexedText`, `LineDedupHasher`, `NextLine`, `PageCounts`, `PageMiss`, `PdfPageText`, `PhraseExtension`, `PhraseHighlight`, `PreparedTextBook`, `RankedPage`, `SearchText`, `SemanticPagingIdentity`, `SemanticPagingLease`, `SemanticPagingSlot`, `SharedGroupedAcc`, `SiblingFields`, `SingleBookFingerprintCollector`, `SingleBookFingerprintSegmentCollector`, `SizeAwareMergePolicy`, `SnippetGenerator`, `StampFields`, `Stamping`, `Stamps`, `StoredTextFields`, `TermCacheKey`, `TermExpansionScope`, `TextBookMeta`, `WordMatch`
++// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `cmp`, `collect`, `collect`, `collect`, `collect`, `collect`, `compute_merge_candidates`, `deref`, `deref`, `deref`, `drop`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `for_segment`, `for_segment`, `for_segment`, `for_segment`, `for_segment`, `from`, `from`, `harvest`, `harvest`, `harvest`, `harvest`, `harvest`, `hash`, `hash`, `hash`, `hash`, `merge_fruits`, `merge_fruits`, `merge_fruits`, `merge_fruits`, `merge_fruits`, `partial_cmp`, `requires_scoring`, `requires_scoring`, `requires_scoring`, `requires_scoring`, `requires_scoring`
+ // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `default`, `default`, `default`, `default`, `open_read_only`, `refresh_line_source`, `refresh_reader`, `search_semantic_voted`, `search_semantic_with_pagination_session`, `search_semantic`, `semantic_nearest`
+ // These functions are ignored (category: IgnoreBecauseOwnerTyShouldIgnore): `default`, `default`, `default`, `default`
+ 
+@@ -1241,6 +1241,80 @@ abstract class SearchEngine implements RustOpaqueInterface {
+   /// the engine lock and worker queue, even during indexing or a busy search.
+   Future<LexicalCancellationHandle> lexicalCancellationHandle();
+ 
++  /// כמו [`Self::locate_facet_exact`], לחיפוש המתקדם: אותם פרמטרים כמו
++  /// [`Self::search_advanced`], בלי limit/offset.
++  Future<int?> locateFacetAdvanced({
++    required String query,
++    required String negativeQuery,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required int distance,
++    required int negativeDistance,
++    required Map<String, String> customSpacing,
++    required Map<String, String> negativeCustomSpacing,
++    required Map<int, List<String>> alternativeWords,
++    required Map<int, List<String>> negativeAlternativeWords,
++    required Map<String, Map<String, bool>> searchOptions,
++    required Map<String, Map<String, bool>> negativeSearchOptions,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    required SearchScope scope,
++    required SearchScope negativeScope,
++    ResultGrouping? grouping,
++    WordMatchMode? wordMatchMode,
++    int? wordMatchCount,
++    bool? anyOrder,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  });
++
++  /// מיקום התוצאה (או הקבוצה) הראשונה מתוך [target_facets] בדירוג של
++  /// חיפוש מדויק על [facets] — בלי לטעון את העמודים שלפניה. אותם פרמטרים
++  /// כמו [`Self::search_exact`], בלי limit/offset. ראו [`Self::locate_in`].
++  Future<int?> locateFacetExact({
++    required String query,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    ResultGrouping? grouping,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  });
++
++  /// כמו [`Self::locate_facet_exact`], לחיפוש המקורב: אותם פרמטרים כמו
++  /// [`Self::search_fuzzy`], בלי limit/offset.
++  Future<int?> locateFacetFuzzy({
++    required String query,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required int maxDistance,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    ResultGrouping? grouping,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  });
++
++  /// כמו [`Self::locate_facet_exact`], לביטוי רגולרי (`/…/`): אותם פרמטרים
++  /// כמו [`Self::search_user_regex_stream`], בלי limit/offset. ביטוי שנבדק
++  /// שורה-שורה (`RegexKind::Line`) אינו שאילתת אינדקס, ומחזיר `None`.
++  Future<int?> locateFacetUserRegex({
++    required String raw,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required ResultsOrder order,
++    required UserRegexCancellationToken cancellation,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  });
++
+   // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+   /// Deliberately **not** `#[frb(sync)]` — opening the index mmaps and reads every
+   /// segment footer; a synchronous binding blocks the calling Dart isolate throughout.
+diff --git a/lib/src/rust/frb_generated.dart b/lib/src/rust/frb_generated.dart
+index 571d743..9b49b30 100644
+--- a/lib/src/rust/frb_generated.dart
++++ b/lib/src/rust/frb_generated.dart
+@@ -71,7 +71,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
+   String get codegenVersion => '2.13.0';
+ 
+   @override
+-  int get rustContentHash => 758040337;
++  int get rustContentHash => -1195608007;
+ 
+   static const kDefaultExternalLibraryLoaderConfig =
+       ExternalLibraryLoaderConfig(
+@@ -770,6 +770,74 @@ abstract class RustLibApi extends BaseApi {
+     required SearchEngine that,
+   });
+ 
++  Future<int?> crateApiSearchEngineSearchEngineLocateFacetAdvanced({
++    required SearchEngine that,
++    required String query,
++    required String negativeQuery,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required int distance,
++    required int negativeDistance,
++    required Map<String, String> customSpacing,
++    required Map<String, String> negativeCustomSpacing,
++    required Map<int, List<String>> alternativeWords,
++    required Map<int, List<String>> negativeAlternativeWords,
++    required Map<String, Map<String, bool>> searchOptions,
++    required Map<String, Map<String, bool>> negativeSearchOptions,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    required SearchScope scope,
++    required SearchScope negativeScope,
++    ResultGrouping? grouping,
++    WordMatchMode? wordMatchMode,
++    int? wordMatchCount,
++    bool? anyOrder,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  });
++
++  Future<int?> crateApiSearchEngineSearchEngineLocateFacetExact({
++    required SearchEngine that,
++    required String query,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    ResultGrouping? grouping,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  });
++
++  Future<int?> crateApiSearchEngineSearchEngineLocateFacetFuzzy({
++    required SearchEngine that,
++    required String query,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required int maxDistance,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    ResultGrouping? grouping,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  });
++
++  Future<int?> crateApiSearchEngineSearchEngineLocateFacetUserRegex({
++    required SearchEngine that,
++    required String raw,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required ResultsOrder order,
++    required UserRegexCancellationToken cancellation,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  });
++
+   Future<SearchEngine> crateApiSearchEngineSearchEngineNew({
+     required String path,
+   });
+@@ -5998,6 +6066,392 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+         argNames: ["that"],
+       );
+ 
++  @override
++  Future<int?> crateApiSearchEngineSearchEngineLocateFacetAdvanced({
++    required SearchEngine that,
++    required String query,
++    required String negativeQuery,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required int distance,
++    required int negativeDistance,
++    required Map<String, String> customSpacing,
++    required Map<String, String> negativeCustomSpacing,
++    required Map<int, List<String>> alternativeWords,
++    required Map<int, List<String>> negativeAlternativeWords,
++    required Map<String, Map<String, bool>> searchOptions,
++    required Map<String, Map<String, bool>> negativeSearchOptions,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    required SearchScope scope,
++    required SearchScope negativeScope,
++    ResultGrouping? grouping,
++    WordMatchMode? wordMatchMode,
++    int? wordMatchCount,
++    bool? anyOrder,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  }) {
++    return handler.executeNormal(
++      NormalTask(
++        callFfi: (port_) {
++          final serializer = SseSerializer(generalizedFrbRustBinding);
++          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSearchEngine(
++            that,
++            serializer,
++          );
++          sse_encode_String(query, serializer);
++          sse_encode_String(negativeQuery, serializer);
++          sse_encode_list_String(facets, serializer);
++          sse_encode_list_String(targetFacets, serializer);
++          sse_encode_u_32(distance, serializer);
++          sse_encode_u_32(negativeDistance, serializer);
++          sse_encode_Map_String_String_None(customSpacing, serializer);
++          sse_encode_Map_String_String_None(negativeCustomSpacing, serializer);
++          sse_encode_Map_u_32_list_String_None(alternativeWords, serializer);
++          sse_encode_Map_u_32_list_String_None(
++            negativeAlternativeWords,
++            serializer,
++          );
++          sse_encode_Map_String_Map_String_bool_None_None(
++            searchOptions,
++            serializer,
++          );
++          sse_encode_Map_String_Map_String_bool_None_None(
++            negativeSearchOptions,
++            serializer,
++          );
++          sse_encode_results_order(order, serializer);
++          sse_encode_bool(matchNikud, serializer);
++          sse_encode_bool(matchTaamim, serializer);
++          sse_encode_search_scope(scope, serializer);
++          sse_encode_search_scope(negativeScope, serializer);
++          sse_encode_opt_box_autoadd_result_grouping(grouping, serializer);
++          sse_encode_opt_box_autoadd_word_match_mode(wordMatchMode, serializer);
++          sse_encode_opt_box_autoadd_u_32(wordMatchCount, serializer);
++          sse_encode_opt_box_autoadd_bool(anyOrder, serializer);
++          sse_encode_opt_box_autoadd_u_32(cancelRequestId, serializer);
++          sse_encode_opt_box_autoadd_bool(boldOnly, serializer);
++          sse_encode_opt_list_book_line_range(lineRanges, serializer);
++          pdeCallFfi(
++            generalizedFrbRustBinding,
++            serializer,
++            funcId: 79,
++            port: port_,
++          );
++        },
++        codec: SseCodec(
++          decodeSuccessData: sse_decode_opt_box_autoadd_u_32,
++          decodeErrorData: sse_decode_AnyhowException,
++        ),
++        constMeta:
++            kCrateApiSearchEngineSearchEngineLocateFacetAdvancedConstMeta,
++        argValues: [
++          that,
++          query,
++          negativeQuery,
++          facets,
++          targetFacets,
++          distance,
++          negativeDistance,
++          customSpacing,
++          negativeCustomSpacing,
++          alternativeWords,
++          negativeAlternativeWords,
++          searchOptions,
++          negativeSearchOptions,
++          order,
++          matchNikud,
++          matchTaamim,
++          scope,
++          negativeScope,
++          grouping,
++          wordMatchMode,
++          wordMatchCount,
++          anyOrder,
++          cancelRequestId,
++          boldOnly,
++          lineRanges,
++        ],
++        apiImpl: this,
++      ),
++    );
++  }
++
++  TaskConstMeta
++  get kCrateApiSearchEngineSearchEngineLocateFacetAdvancedConstMeta =>
++      const TaskConstMeta(
++        debugName: "SearchEngine_locate_facet_advanced",
++        argNames: [
++          "that",
++          "query",
++          "negativeQuery",
++          "facets",
++          "targetFacets",
++          "distance",
++          "negativeDistance",
++          "customSpacing",
++          "negativeCustomSpacing",
++          "alternativeWords",
++          "negativeAlternativeWords",
++          "searchOptions",
++          "negativeSearchOptions",
++          "order",
++          "matchNikud",
++          "matchTaamim",
++          "scope",
++          "negativeScope",
++          "grouping",
++          "wordMatchMode",
++          "wordMatchCount",
++          "anyOrder",
++          "cancelRequestId",
++          "boldOnly",
++          "lineRanges",
++        ],
++      );
++
++  @override
++  Future<int?> crateApiSearchEngineSearchEngineLocateFacetExact({
++    required SearchEngine that,
++    required String query,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    ResultGrouping? grouping,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  }) {
++    return handler.executeNormal(
++      NormalTask(
++        callFfi: (port_) {
++          final serializer = SseSerializer(generalizedFrbRustBinding);
++          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSearchEngine(
++            that,
++            serializer,
++          );
++          sse_encode_String(query, serializer);
++          sse_encode_list_String(facets, serializer);
++          sse_encode_list_String(targetFacets, serializer);
++          sse_encode_results_order(order, serializer);
++          sse_encode_bool(matchNikud, serializer);
++          sse_encode_bool(matchTaamim, serializer);
++          sse_encode_opt_box_autoadd_result_grouping(grouping, serializer);
++          sse_encode_opt_box_autoadd_u_32(cancelRequestId, serializer);
++          sse_encode_opt_box_autoadd_bool(boldOnly, serializer);
++          sse_encode_opt_list_book_line_range(lineRanges, serializer);
++          pdeCallFfi(
++            generalizedFrbRustBinding,
++            serializer,
++            funcId: 80,
++            port: port_,
++          );
++        },
++        codec: SseCodec(
++          decodeSuccessData: sse_decode_opt_box_autoadd_u_32,
++          decodeErrorData: sse_decode_AnyhowException,
++        ),
++        constMeta: kCrateApiSearchEngineSearchEngineLocateFacetExactConstMeta,
++        argValues: [
++          that,
++          query,
++          facets,
++          targetFacets,
++          order,
++          matchNikud,
++          matchTaamim,
++          grouping,
++          cancelRequestId,
++          boldOnly,
++          lineRanges,
++        ],
++        apiImpl: this,
++      ),
++    );
++  }
++
++  TaskConstMeta
++  get kCrateApiSearchEngineSearchEngineLocateFacetExactConstMeta =>
++      const TaskConstMeta(
++        debugName: "SearchEngine_locate_facet_exact",
++        argNames: [
++          "that",
++          "query",
++          "facets",
++          "targetFacets",
++          "order",
++          "matchNikud",
++          "matchTaamim",
++          "grouping",
++          "cancelRequestId",
++          "boldOnly",
++          "lineRanges",
++        ],
++      );
++
++  @override
++  Future<int?> crateApiSearchEngineSearchEngineLocateFacetFuzzy({
++    required SearchEngine that,
++    required String query,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required int maxDistance,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    ResultGrouping? grouping,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  }) {
++    return handler.executeNormal(
++      NormalTask(
++        callFfi: (port_) {
++          final serializer = SseSerializer(generalizedFrbRustBinding);
++          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSearchEngine(
++            that,
++            serializer,
++          );
++          sse_encode_String(query, serializer);
++          sse_encode_list_String(facets, serializer);
++          sse_encode_list_String(targetFacets, serializer);
++          sse_encode_u_8(maxDistance, serializer);
++          sse_encode_results_order(order, serializer);
++          sse_encode_bool(matchNikud, serializer);
++          sse_encode_bool(matchTaamim, serializer);
++          sse_encode_opt_box_autoadd_result_grouping(grouping, serializer);
++          sse_encode_opt_box_autoadd_u_32(cancelRequestId, serializer);
++          sse_encode_opt_box_autoadd_bool(boldOnly, serializer);
++          sse_encode_opt_list_book_line_range(lineRanges, serializer);
++          pdeCallFfi(
++            generalizedFrbRustBinding,
++            serializer,
++            funcId: 81,
++            port: port_,
++          );
++        },
++        codec: SseCodec(
++          decodeSuccessData: sse_decode_opt_box_autoadd_u_32,
++          decodeErrorData: sse_decode_AnyhowException,
++        ),
++        constMeta: kCrateApiSearchEngineSearchEngineLocateFacetFuzzyConstMeta,
++        argValues: [
++          that,
++          query,
++          facets,
++          targetFacets,
++          maxDistance,
++          order,
++          matchNikud,
++          matchTaamim,
++          grouping,
++          cancelRequestId,
++          boldOnly,
++          lineRanges,
++        ],
++        apiImpl: this,
++      ),
++    );
++  }
++
++  TaskConstMeta
++  get kCrateApiSearchEngineSearchEngineLocateFacetFuzzyConstMeta =>
++      const TaskConstMeta(
++        debugName: "SearchEngine_locate_facet_fuzzy",
++        argNames: [
++          "that",
++          "query",
++          "facets",
++          "targetFacets",
++          "maxDistance",
++          "order",
++          "matchNikud",
++          "matchTaamim",
++          "grouping",
++          "cancelRequestId",
++          "boldOnly",
++          "lineRanges",
++        ],
++      );
++
++  @override
++  Future<int?> crateApiSearchEngineSearchEngineLocateFacetUserRegex({
++    required SearchEngine that,
++    required String raw,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required ResultsOrder order,
++    required UserRegexCancellationToken cancellation,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  }) {
++    return handler.executeNormal(
++      NormalTask(
++        callFfi: (port_) {
++          final serializer = SseSerializer(generalizedFrbRustBinding);
++          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSearchEngine(
++            that,
++            serializer,
++          );
++          sse_encode_String(raw, serializer);
++          sse_encode_list_String(facets, serializer);
++          sse_encode_list_String(targetFacets, serializer);
++          sse_encode_results_order(order, serializer);
++          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUserRegexCancellationToken(
++            cancellation,
++            serializer,
++          );
++          sse_encode_opt_box_autoadd_bool(boldOnly, serializer);
++          sse_encode_opt_list_book_line_range(lineRanges, serializer);
++          pdeCallFfi(
++            generalizedFrbRustBinding,
++            serializer,
++            funcId: 82,
++            port: port_,
++          );
++        },
++        codec: SseCodec(
++          decodeSuccessData: sse_decode_opt_box_autoadd_u_32,
++          decodeErrorData: sse_decode_AnyhowException,
++        ),
++        constMeta:
++            kCrateApiSearchEngineSearchEngineLocateFacetUserRegexConstMeta,
++        argValues: [
++          that,
++          raw,
++          facets,
++          targetFacets,
++          order,
++          cancellation,
++          boldOnly,
++          lineRanges,
++        ],
++        apiImpl: this,
++      ),
++    );
++  }
++
++  TaskConstMeta
++  get kCrateApiSearchEngineSearchEngineLocateFacetUserRegexConstMeta =>
++      const TaskConstMeta(
++        debugName: "SearchEngine_locate_facet_user_regex",
++        argNames: [
++          "that",
++          "raw",
++          "facets",
++          "targetFacets",
++          "order",
++          "cancellation",
++          "boldOnly",
++          "lineRanges",
++        ],
++      );
++
+   @override
+   Future<SearchEngine> crateApiSearchEngineSearchEngineNew({
+     required String path,
+@@ -6010,7 +6464,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 79,
++            funcId: 83,
+             port: port_,
+           );
+         },
+@@ -6044,7 +6498,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 80,
++            funcId: 84,
+             port: port_,
+           );
+         },
+@@ -6082,7 +6536,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 81,
++            funcId: 85,
+             port: port_,
+           );
+         },
+@@ -6120,7 +6574,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 82,
++            funcId: 86,
+             port: port_,
+           );
+         },
+@@ -6156,7 +6610,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 83,
++            funcId: 87,
+             port: port_,
+           );
+         },
+@@ -6194,7 +6648,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 84,
++            funcId: 88,
+             port: port_,
+           );
+         },
+@@ -6235,7 +6689,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 85,
++            funcId: 89,
+             port: port_,
+           );
+         },
+@@ -6274,7 +6728,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 86,
++            funcId: 90,
+             port: port_,
+           );
+         },
+@@ -6319,7 +6773,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 87,
++            funcId: 91,
+             port: port_,
+           );
+         },
+@@ -6360,7 +6814,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 88,
++            funcId: 92,
+             port: port_,
+           );
+         },
+@@ -6398,7 +6852,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 89,
++            funcId: 93,
+             port: port_,
+           );
+         },
+@@ -6454,7 +6908,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 90,
++            funcId: 94,
+             port: port_,
+           );
+         },
+@@ -6573,7 +7027,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 91,
++            funcId: 95,
+             port: port_,
+           );
+         },
+@@ -6734,7 +7188,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+             pdeCallFfi(
+               generalizedFrbRustBinding,
+               serializer,
+-              funcId: 92,
++              funcId: 96,
+               port: port_,
+             );
+           },
+@@ -6903,7 +7357,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+             pdeCallFfi(
+               generalizedFrbRustBinding,
+               serializer,
+-              funcId: 93,
++              funcId: 97,
+               port: port_,
+             );
+           },
+@@ -7021,7 +7475,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 94,
++            funcId: 98,
+             port: port_,
+           );
+         },
+@@ -7141,7 +7595,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 95,
++            funcId: 99,
+             port: port_,
+           );
+         },
+@@ -7255,7 +7709,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 96,
++            funcId: 100,
+             port: port_,
+           );
+         },
+@@ -7343,7 +7797,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 97,
++            funcId: 101,
+             port: port_,
+           );
+         },
+@@ -7431,7 +7885,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 98,
++            funcId: 102,
+             port: port_,
+           );
+         },
+@@ -7520,7 +7974,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+             pdeCallFfi(
+               generalizedFrbRustBinding,
+               serializer,
+-              funcId: 99,
++              funcId: 103,
+               port: port_,
+             );
+           },
+@@ -7618,7 +8072,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+             pdeCallFfi(
+               generalizedFrbRustBinding,
+               serializer,
+-              funcId: 100,
++              funcId: 104,
+               port: port_,
+             );
+           },
+@@ -7712,7 +8166,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 101,
++            funcId: 105,
+             port: port_,
+           );
+         },
+@@ -7805,7 +8259,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+             pdeCallFfi(
+               generalizedFrbRustBinding,
+               serializer,
+-              funcId: 102,
++              funcId: 106,
+               port: port_,
+             );
+           },
+@@ -7907,7 +8361,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+             pdeCallFfi(
+               generalizedFrbRustBinding,
+               serializer,
+-              funcId: 103,
++              funcId: 107,
+               port: port_,
+             );
+           },
+@@ -7995,7 +8449,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 104,
++            funcId: 108,
+             port: port_,
+           );
+         },
+@@ -8094,7 +8548,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 105,
++            funcId: 109,
+             port: port_,
+           );
+         },
+@@ -8213,7 +8667,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 106,
++            funcId: 110,
+             port: port_,
+           );
+         },
+@@ -8314,7 +8768,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 107,
++            funcId: 111,
+             port: port_,
+           );
+         },
+@@ -8379,7 +8833,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 108,
++            funcId: 112,
+             port: port_,
+           );
+         },
+@@ -8438,7 +8892,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+             pdeCallFfi(
+               generalizedFrbRustBinding,
+               serializer,
+-              funcId: 109,
++              funcId: 113,
+               port: port_,
+             );
+           },
+@@ -8530,7 +8984,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+             pdeCallFfi(
+               generalizedFrbRustBinding,
+               serializer,
+-              funcId: 110,
++              funcId: 114,
+               port: port_,
+             );
+           },
+@@ -8601,7 +9055,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 111,
++            funcId: 115,
+             port: port_,
+           );
+         },
+@@ -8646,7 +9100,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 112,
++            funcId: 116,
+             port: port_,
+           );
+         },
+@@ -8693,7 +9147,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 113,
++            funcId: 117,
+             port: port_,
+           );
+         },
+@@ -8732,7 +9186,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 114,
++            funcId: 118,
+             port: port_,
+           );
+         },
+@@ -8769,7 +9223,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 115,
++            funcId: 119,
+             port: port_,
+           );
+         },
+@@ -8814,7 +9268,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 116,
++            funcId: 120,
+             port: port_,
+           );
+         },
+@@ -8863,7 +9317,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 117,
++            funcId: 121,
+             port: port_,
+           );
+         },
+@@ -8904,7 +9358,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 118,
++            funcId: 122,
+             port: port_,
+           );
+         },
+@@ -8942,7 +9396,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 119,
++            funcId: 123,
+             port: port_,
+           );
+         },
+@@ -8981,7 +9435,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 120,
++            funcId: 124,
+             port: port_,
+           );
+         },
+@@ -9021,7 +9475,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 121,
++            funcId: 125,
+             port: port_,
+           );
+         },
+@@ -9061,7 +9515,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 122,
++            funcId: 126,
+             port: port_,
+           );
+         },
+@@ -9099,7 +9553,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 123,
++            funcId: 127,
+             port: port_,
+           );
+         },
+@@ -9137,7 +9591,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 124,
++            funcId: 128,
+             port: port_,
+           );
+         },
+@@ -9176,7 +9630,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 125,
++            funcId: 129,
+             port: port_,
+           );
+         },
+@@ -9216,7 +9670,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 126,
++            funcId: 130,
+             port: port_,
+           );
+         },
+@@ -9254,7 +9708,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 127,
++            funcId: 131,
+             port: port_,
+           );
+         },
+@@ -9312,7 +9766,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 128,
++            funcId: 132,
+             port: port_,
+           );
+         },
+@@ -9374,7 +9828,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 129,
++            funcId: 133,
+             port: port_,
+           );
+         },
+@@ -9420,7 +9874,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 130,
++            funcId: 134,
+             port: port_,
+           );
+         },
+@@ -9458,7 +9912,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 131,
++            funcId: 135,
+             port: port_,
+           );
+         },
+@@ -9494,7 +9948,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 132,
++            funcId: 136,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9531,7 +9985,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 133,
++            funcId: 137,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9562,7 +10016,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 134,
++            funcId: 138,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9599,7 +10053,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 135,
++            funcId: 139,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9636,7 +10090,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 136,
++            funcId: 140,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9668,7 +10122,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 137,
++            funcId: 141,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9707,7 +10161,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 138,
++            funcId: 142,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9746,7 +10200,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 139,
++            funcId: 143,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9779,7 +10233,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 140,
++            funcId: 144,
+             port: port_,
+           );
+         },
+@@ -9812,7 +10266,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 141,
++            funcId: 145,
+             port: port_,
+           );
+         },
+@@ -9851,7 +10305,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 142,
++            funcId: 146,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9887,7 +10341,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 143,
++            funcId: 147,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9918,7 +10372,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 144,
++            funcId: 148,
+           )!;
+         },
+         codec: SseCodec(
+@@ -9950,7 +10404,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 145,
++            funcId: 149,
+             port: port_,
+           );
+         },
+@@ -9988,7 +10442,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 146,
++            funcId: 150,
+             port: port_,
+           );
+         },
+@@ -10021,7 +10475,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 147,
++            funcId: 151,
+             port: port_,
+           );
+         },
+@@ -10054,7 +10508,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 148,
++            funcId: 152,
+             port: port_,
+           );
+         },
+@@ -10091,7 +10545,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 149,
++            funcId: 153,
+             port: port_,
+           );
+         },
+@@ -10121,7 +10575,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 150,
++            funcId: 154,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10163,7 +10617,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 151,
++            funcId: 155,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10209,7 +10663,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 152,
++            funcId: 156,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10245,7 +10699,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 153,
++            funcId: 157,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10278,7 +10732,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 154,
++            funcId: 158,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10316,7 +10770,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 155,
++            funcId: 159,
+             port: port_,
+           );
+         },
+@@ -10348,7 +10802,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 156,
++            funcId: 160,
+             port: port_,
+           );
+         },
+@@ -10375,7 +10829,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 157,
++            funcId: 161,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10404,7 +10858,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 158,
++            funcId: 162,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10436,7 +10890,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 159,
++            funcId: 163,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10467,7 +10921,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 160,
++            funcId: 164,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10499,7 +10953,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 161,
++            funcId: 165,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10529,7 +10983,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 162,
++            funcId: 166,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10563,7 +11017,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 163,
++            funcId: 167,
+             port: port_,
+           );
+         },
+@@ -10597,7 +11051,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 164,
++            funcId: 168,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10630,7 +11084,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 165,
++            funcId: 169,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10656,7 +11110,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 166,
++            funcId: 170,
+             port: port_,
+           );
+         },
+@@ -10686,7 +11140,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 167,
++            funcId: 171,
+             port: port_,
+           );
+         },
+@@ -10716,7 +11170,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 168,
++            funcId: 172,
+             port: port_,
+           );
+         },
+@@ -10743,7 +11197,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 169,
++            funcId: 173,
+             port: port_,
+           );
+         },
+@@ -10771,7 +11225,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 170,
++            funcId: 174,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10798,7 +11252,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 171,
++            funcId: 175,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10829,7 +11283,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 172,
++            funcId: 176,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10860,7 +11314,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 173,
++            funcId: 177,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10890,7 +11344,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 174,
++            funcId: 178,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10921,7 +11375,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 175,
++            funcId: 179,
+             port: port_,
+           );
+         },
+@@ -10952,7 +11406,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 176,
++            funcId: 180,
+           )!;
+         },
+         codec: SseCodec(
+@@ -10978,7 +11432,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           return pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 177,
++            funcId: 181,
+           )!;
+         },
+         codec: SseCodec(
+@@ -11004,7 +11458,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 178,
++            funcId: 182,
+             port: port_,
+           );
+         },
+@@ -11034,7 +11488,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 179,
++            funcId: 183,
+             port: port_,
+           );
+         },
+@@ -11064,7 +11518,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+           pdeCallFfi(
+             generalizedFrbRustBinding,
+             serializer,
+-            funcId: 180,
++            funcId: 184,
+             port: port_,
+           );
+         },
+@@ -21183,6 +21637,142 @@ class SearchEngineImpl extends RustOpaque implements SearchEngine {
+       .api
+       .crateApiSearchEngineSearchEngineLexicalCancellationHandle(that: this);
+ 
++  /// כמו [`Self::locate_facet_exact`], לחיפוש המתקדם: אותם פרמטרים כמו
++  /// [`Self::search_advanced`], בלי limit/offset.
++  Future<int?> locateFacetAdvanced({
++    required String query,
++    required String negativeQuery,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required int distance,
++    required int negativeDistance,
++    required Map<String, String> customSpacing,
++    required Map<String, String> negativeCustomSpacing,
++    required Map<int, List<String>> alternativeWords,
++    required Map<int, List<String>> negativeAlternativeWords,
++    required Map<String, Map<String, bool>> searchOptions,
++    required Map<String, Map<String, bool>> negativeSearchOptions,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    required SearchScope scope,
++    required SearchScope negativeScope,
++    ResultGrouping? grouping,
++    WordMatchMode? wordMatchMode,
++    int? wordMatchCount,
++    bool? anyOrder,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  }) =>
++      RustLib.instance.api.crateApiSearchEngineSearchEngineLocateFacetAdvanced(
++        that: this,
++        query: query,
++        negativeQuery: negativeQuery,
++        facets: facets,
++        targetFacets: targetFacets,
++        distance: distance,
++        negativeDistance: negativeDistance,
++        customSpacing: customSpacing,
++        negativeCustomSpacing: negativeCustomSpacing,
++        alternativeWords: alternativeWords,
++        negativeAlternativeWords: negativeAlternativeWords,
++        searchOptions: searchOptions,
++        negativeSearchOptions: negativeSearchOptions,
++        order: order,
++        matchNikud: matchNikud,
++        matchTaamim: matchTaamim,
++        scope: scope,
++        negativeScope: negativeScope,
++        grouping: grouping,
++        wordMatchMode: wordMatchMode,
++        wordMatchCount: wordMatchCount,
++        anyOrder: anyOrder,
++        cancelRequestId: cancelRequestId,
++        boldOnly: boldOnly,
++        lineRanges: lineRanges,
++      );
++
++  /// מיקום התוצאה (או הקבוצה) הראשונה מתוך [target_facets] בדירוג של
++  /// חיפוש מדויק על [facets] — בלי לטעון את העמודים שלפניה. אותם פרמטרים
++  /// כמו [`Self::search_exact`], בלי limit/offset. ראו [`Self::locate_in`].
++  Future<int?> locateFacetExact({
++    required String query,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    ResultGrouping? grouping,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  }) => RustLib.instance.api.crateApiSearchEngineSearchEngineLocateFacetExact(
++    that: this,
++    query: query,
++    facets: facets,
++    targetFacets: targetFacets,
++    order: order,
++    matchNikud: matchNikud,
++    matchTaamim: matchTaamim,
++    grouping: grouping,
++    cancelRequestId: cancelRequestId,
++    boldOnly: boldOnly,
++    lineRanges: lineRanges,
++  );
++
++  /// כמו [`Self::locate_facet_exact`], לחיפוש המקורב: אותם פרמטרים כמו
++  /// [`Self::search_fuzzy`], בלי limit/offset.
++  Future<int?> locateFacetFuzzy({
++    required String query,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required int maxDistance,
++    required ResultsOrder order,
++    required bool matchNikud,
++    required bool matchTaamim,
++    ResultGrouping? grouping,
++    int? cancelRequestId,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  }) => RustLib.instance.api.crateApiSearchEngineSearchEngineLocateFacetFuzzy(
++    that: this,
++    query: query,
++    facets: facets,
++    targetFacets: targetFacets,
++    maxDistance: maxDistance,
++    order: order,
++    matchNikud: matchNikud,
++    matchTaamim: matchTaamim,
++    grouping: grouping,
++    cancelRequestId: cancelRequestId,
++    boldOnly: boldOnly,
++    lineRanges: lineRanges,
++  );
++
++  /// כמו [`Self::locate_facet_exact`], לביטוי רגולרי (`/…/`): אותם פרמטרים
++  /// כמו [`Self::search_user_regex_stream`], בלי limit/offset. ביטוי שנבדק
++  /// שורה-שורה (`RegexKind::Line`) אינו שאילתת אינדקס, ומחזיר `None`.
++  Future<int?> locateFacetUserRegex({
++    required String raw,
++    required List<String> facets,
++    required List<String> targetFacets,
++    required ResultsOrder order,
++    required UserRegexCancellationToken cancellation,
++    bool? boldOnly,
++    List<BookLineRange>? lineRanges,
++  }) =>
++      RustLib.instance.api.crateApiSearchEngineSearchEngineLocateFacetUserRegex(
++        that: this,
++        raw: raw,
++        facets: facets,
++        targetFacets: targetFacets,
++        order: order,
++        cancellation: cancellation,
++        boldOnly: boldOnly,
++        lineRanges: lineRanges,
++      );
++
+   /// Opens the writer on demand, but fails after [`Self::close_index_writer`].
+   /// [`Self::add_library_books`] does not open it itself.
+   Future<void> openIndexWriter() => RustLib.instance.api
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index 75022d8..d1db6b6 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -24587,7 +24587,8 @@ impl SegmentCollector for GroupKeySegmentCollector {
+ 
+     fn collect(&mut self, doc_id: DocId, _score: Score) {
+         let id = self.id_col.first(doc_id).unwrap_or_default();
+-        self.keys.insert(group_key(self.mode, &self.key_col, doc_id, id));
++        self.keys
++            .insert(group_key(self.mode, &self.key_col, doc_id, id));
+     }
+ 
+     fn harvest(self) -> Self::Fruit {
+diff --git a/rust/src/api/search_engine_tests.rs b/rust/src/api/search_engine_tests.rs
+index 35b54ba..c163ebf 100644
+--- a/rust/src/api/search_engine_tests.rs
++++ b/rust/src/api/search_engine_tests.rs
+@@ -17501,7 +17501,10 @@ fn ranking_fixture() -> (SearchEngine, TempDir) {
+             let text = if n == 0 && book % 2 == 0 {
+                 shared.to_string()
+             } else {
+-                format!("עקיבא {} עקיבא בשורה {line} של ספר {book}", "ודרש ".repeat(n as usize))
++                format!(
++                    "עקיבא {} עקיבא בשורה {line} של ספר {book}",
++                    "ודרש ".repeat(n as usize)
++                )
+             };
+             add_with_facets(
+                 &mut engine,
+@@ -17591,7 +17594,9 @@ fn expected_position(results: &[SearchResult], target: &str) -> Option<u32> {
+         .iter()
+         .position(|r| {
+             ranking_inside(&r.file_path, target)
+-                || r.merged.iter().any(|s| ranking_inside(&s.file_path, target))
++                || r.merged
++                    .iter()
++                    .any(|s| ranking_inside(&s.file_path, target))
+         })
+         .map(|i| i as u32)
+ }
+@@ -17794,7 +17799,13 @@ fn locate_grouped_is_none_above_the_group_cap() {
+     engine.commit().unwrap();
+     for order in RANKING_ORDERS {
+         assert_eq!(
+-            locate(&engine, "עקיבא", "/root/a", order, Some(ResultGrouping::IdenticalText)),
++            locate(
++                &engine,
++                "עקיבא",
++                "/root/a",
++                order,
++                Some(ResultGrouping::IdenticalText)
++            ),
+             None,
+             "{order:?}"
+         );
+diff --git a/rust/src/frb_generated.rs b/rust/src/frb_generated.rs
+index ba3ab1e..f66f1c4 100644
+--- a/rust/src/frb_generated.rs
++++ b/rust/src/frb_generated.rs
+@@ -43,7 +43,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
+     default_rust_auto_opaque = RustAutoOpaqueMoi,
+ );
+ pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
+-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 758040337;
++pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1195608007;
+ 
+ // Section: executor
+ 
+@@ -4669,6 +4669,372 @@ fn wire__crate__api__search_engine__SearchEngine_lexical_cancellation_handle_imp
+         },
+     )
+ }
++fn wire__crate__api__search_engine__SearchEngine_locate_facet_advanced_impl(
++    port_: flutter_rust_bridge::for_generated::MessagePort,
++    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
++    rust_vec_len_: i32,
++    data_len_: i32,
++) {
++    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
++        flutter_rust_bridge::for_generated::TaskInfo {
++            debug_name: "SearchEngine_locate_facet_advanced",
++            port: Some(port_),
++            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
++        },
++        move || {
++            let message = unsafe {
++                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
++                    ptr_,
++                    rust_vec_len_,
++                    data_len_,
++                )
++            };
++            let mut deserializer =
++                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
++            let api_that = <RustOpaqueMoi<
++                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SearchEngine>,
++            >>::sse_decode(&mut deserializer);
++            let api_query = <String>::sse_decode(&mut deserializer);
++            let api_negative_query = <String>::sse_decode(&mut deserializer);
++            let api_facets = <Vec<String>>::sse_decode(&mut deserializer);
++            let api_target_facets = <Vec<String>>::sse_decode(&mut deserializer);
++            let api_distance = <u32>::sse_decode(&mut deserializer);
++            let api_negative_distance = <u32>::sse_decode(&mut deserializer);
++            let api_custom_spacing =
++                <std::collections::HashMap<String, String>>::sse_decode(&mut deserializer);
++            let api_negative_custom_spacing =
++                <std::collections::HashMap<String, String>>::sse_decode(&mut deserializer);
++            let api_alternative_words =
++                <std::collections::HashMap<u32, Vec<String>>>::sse_decode(&mut deserializer);
++            let api_negative_alternative_words =
++                <std::collections::HashMap<u32, Vec<String>>>::sse_decode(&mut deserializer);
++            let api_search_options = <std::collections::HashMap<
++                String,
++                std::collections::HashMap<String, bool>,
++            >>::sse_decode(&mut deserializer);
++            let api_negative_search_options = <std::collections::HashMap<
++                String,
++                std::collections::HashMap<String, bool>,
++            >>::sse_decode(&mut deserializer);
++            let api_order =
++                <crate::api::search_engine::ResultsOrder>::sse_decode(&mut deserializer);
++            let api_match_nikud = <bool>::sse_decode(&mut deserializer);
++            let api_match_taamim = <bool>::sse_decode(&mut deserializer);
++            let api_scope = <crate::api::search_engine::SearchScope>::sse_decode(&mut deserializer);
++            let api_negative_scope =
++                <crate::api::search_engine::SearchScope>::sse_decode(&mut deserializer);
++            let api_grouping =
++                <Option<crate::api::search_engine::ResultGrouping>>::sse_decode(&mut deserializer);
++            let api_word_match_mode =
++                <Option<crate::api::search_engine::WordMatchMode>>::sse_decode(&mut deserializer);
++            let api_word_match_count = <Option<u32>>::sse_decode(&mut deserializer);
++            let api_any_order = <Option<bool>>::sse_decode(&mut deserializer);
++            let api_cancel_request_id = <Option<u32>>::sse_decode(&mut deserializer);
++            let api_bold_only = <Option<bool>>::sse_decode(&mut deserializer);
++            let api_line_ranges =
++                <Option<Vec<crate::api::search_engine::BookLineRange>>>::sse_decode(
++                    &mut deserializer,
++                );
++            deserializer.end();
++            move |context| {
++                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
++                    (move || {
++                        let mut api_that_guard = None;
++                        let decode_indices_ =
++                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
++                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
++                                    &api_that, 0, false,
++                                )],
++                            );
++                        for i in decode_indices_ {
++                            match i {
++                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
++                                _ => unreachable!(),
++                            }
++                        }
++                        let api_that_guard = api_that_guard.unwrap();
++                        let output_ok =
++                            crate::api::search_engine::SearchEngine::locate_facet_advanced(
++                                &*api_that_guard,
++                                api_query,
++                                api_negative_query,
++                                api_facets,
++                                api_target_facets,
++                                api_distance,
++                                api_negative_distance,
++                                api_custom_spacing,
++                                api_negative_custom_spacing,
++                                api_alternative_words,
++                                api_negative_alternative_words,
++                                api_search_options,
++                                api_negative_search_options,
++                                api_order,
++                                api_match_nikud,
++                                api_match_taamim,
++                                api_scope,
++                                api_negative_scope,
++                                api_grouping,
++                                api_word_match_mode,
++                                api_word_match_count,
++                                api_any_order,
++                                api_cancel_request_id,
++                                api_bold_only,
++                                api_line_ranges,
++                            )?;
++                        std::result::Result::Ok(output_ok)
++                    })(),
++                )
++            }
++        },
++    )
++}
++fn wire__crate__api__search_engine__SearchEngine_locate_facet_exact_impl(
++    port_: flutter_rust_bridge::for_generated::MessagePort,
++    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
++    rust_vec_len_: i32,
++    data_len_: i32,
++) {
++    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
++        flutter_rust_bridge::for_generated::TaskInfo {
++            debug_name: "SearchEngine_locate_facet_exact",
++            port: Some(port_),
++            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
++        },
++        move || {
++            let message = unsafe {
++                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
++                    ptr_,
++                    rust_vec_len_,
++                    data_len_,
++                )
++            };
++            let mut deserializer =
++                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
++            let api_that = <RustOpaqueMoi<
++                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SearchEngine>,
++            >>::sse_decode(&mut deserializer);
++            let api_query = <String>::sse_decode(&mut deserializer);
++            let api_facets = <Vec<String>>::sse_decode(&mut deserializer);
++            let api_target_facets = <Vec<String>>::sse_decode(&mut deserializer);
++            let api_order =
++                <crate::api::search_engine::ResultsOrder>::sse_decode(&mut deserializer);
++            let api_match_nikud = <bool>::sse_decode(&mut deserializer);
++            let api_match_taamim = <bool>::sse_decode(&mut deserializer);
++            let api_grouping =
++                <Option<crate::api::search_engine::ResultGrouping>>::sse_decode(&mut deserializer);
++            let api_cancel_request_id = <Option<u32>>::sse_decode(&mut deserializer);
++            let api_bold_only = <Option<bool>>::sse_decode(&mut deserializer);
++            let api_line_ranges =
++                <Option<Vec<crate::api::search_engine::BookLineRange>>>::sse_decode(
++                    &mut deserializer,
++                );
++            deserializer.end();
++            move |context| {
++                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
++                    (move || {
++                        let mut api_that_guard = None;
++                        let decode_indices_ =
++                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
++                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
++                                    &api_that, 0, false,
++                                )],
++                            );
++                        for i in decode_indices_ {
++                            match i {
++                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
++                                _ => unreachable!(),
++                            }
++                        }
++                        let api_that_guard = api_that_guard.unwrap();
++                        let output_ok =
++                            crate::api::search_engine::SearchEngine::locate_facet_exact(
++                                &*api_that_guard,
++                                api_query,
++                                api_facets,
++                                api_target_facets,
++                                api_order,
++                                api_match_nikud,
++                                api_match_taamim,
++                                api_grouping,
++                                api_cancel_request_id,
++                                api_bold_only,
++                                api_line_ranges,
++                            )?;
++                        std::result::Result::Ok(output_ok)
++                    })(),
++                )
++            }
++        },
++    )
++}
++fn wire__crate__api__search_engine__SearchEngine_locate_facet_fuzzy_impl(
++    port_: flutter_rust_bridge::for_generated::MessagePort,
++    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
++    rust_vec_len_: i32,
++    data_len_: i32,
++) {
++    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
++        flutter_rust_bridge::for_generated::TaskInfo {
++            debug_name: "SearchEngine_locate_facet_fuzzy",
++            port: Some(port_),
++            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
++        },
++        move || {
++            let message = unsafe {
++                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
++                    ptr_,
++                    rust_vec_len_,
++                    data_len_,
++                )
++            };
++            let mut deserializer =
++                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
++            let api_that = <RustOpaqueMoi<
++                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SearchEngine>,
++            >>::sse_decode(&mut deserializer);
++            let api_query = <String>::sse_decode(&mut deserializer);
++            let api_facets = <Vec<String>>::sse_decode(&mut deserializer);
++            let api_target_facets = <Vec<String>>::sse_decode(&mut deserializer);
++            let api_max_distance = <u8>::sse_decode(&mut deserializer);
++            let api_order =
++                <crate::api::search_engine::ResultsOrder>::sse_decode(&mut deserializer);
++            let api_match_nikud = <bool>::sse_decode(&mut deserializer);
++            let api_match_taamim = <bool>::sse_decode(&mut deserializer);
++            let api_grouping =
++                <Option<crate::api::search_engine::ResultGrouping>>::sse_decode(&mut deserializer);
++            let api_cancel_request_id = <Option<u32>>::sse_decode(&mut deserializer);
++            let api_bold_only = <Option<bool>>::sse_decode(&mut deserializer);
++            let api_line_ranges =
++                <Option<Vec<crate::api::search_engine::BookLineRange>>>::sse_decode(
++                    &mut deserializer,
++                );
++            deserializer.end();
++            move |context| {
++                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
++                    (move || {
++                        let mut api_that_guard = None;
++                        let decode_indices_ =
++                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
++                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
++                                    &api_that, 0, false,
++                                )],
++                            );
++                        for i in decode_indices_ {
++                            match i {
++                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
++                                _ => unreachable!(),
++                            }
++                        }
++                        let api_that_guard = api_that_guard.unwrap();
++                        let output_ok =
++                            crate::api::search_engine::SearchEngine::locate_facet_fuzzy(
++                                &*api_that_guard,
++                                api_query,
++                                api_facets,
++                                api_target_facets,
++                                api_max_distance,
++                                api_order,
++                                api_match_nikud,
++                                api_match_taamim,
++                                api_grouping,
++                                api_cancel_request_id,
++                                api_bold_only,
++                                api_line_ranges,
++                            )?;
++                        std::result::Result::Ok(output_ok)
++                    })(),
++                )
++            }
++        },
++    )
++}
++fn wire__crate__api__search_engine__SearchEngine_locate_facet_user_regex_impl(
++    port_: flutter_rust_bridge::for_generated::MessagePort,
++    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
++    rust_vec_len_: i32,
++    data_len_: i32,
++) {
++    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
++        flutter_rust_bridge::for_generated::TaskInfo {
++            debug_name: "SearchEngine_locate_facet_user_regex",
++            port: Some(port_),
++            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
++        },
++        move || {
++            let message = unsafe {
++                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
++                    ptr_,
++                    rust_vec_len_,
++                    data_len_,
++                )
++            };
++            let mut deserializer =
++                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
++            let api_that = <RustOpaqueMoi<
++                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SearchEngine>,
++            >>::sse_decode(&mut deserializer);
++            let api_raw = <String>::sse_decode(&mut deserializer);
++            let api_facets = <Vec<String>>::sse_decode(&mut deserializer);
++            let api_target_facets = <Vec<String>>::sse_decode(&mut deserializer);
++            let api_order =
++                <crate::api::search_engine::ResultsOrder>::sse_decode(&mut deserializer);
++            let api_cancellation = <RustOpaqueMoi<
++                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<UserRegexCancellationToken>,
++            >>::sse_decode(&mut deserializer);
++            let api_bold_only = <Option<bool>>::sse_decode(&mut deserializer);
++            let api_line_ranges =
++                <Option<Vec<crate::api::search_engine::BookLineRange>>>::sse_decode(
++                    &mut deserializer,
++                );
++            deserializer.end();
++            move |context| {
++                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
++                    (move || {
++                        let mut api_that_guard = None;
++                        let mut api_cancellation_guard = None;
++                        let decode_indices_ =
++                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
++                                vec![
++                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
++                                        &api_that, 0, false,
++                                    ),
++                                    flutter_rust_bridge::for_generated::LockableOrderInfo::new(
++                                        &api_cancellation,
++                                        1,
++                                        false,
++                                    ),
++                                ],
++                            );
++                        for i in decode_indices_ {
++                            match i {
++                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
++                                1 => {
++                                    api_cancellation_guard =
++                                        Some(api_cancellation.lockable_decode_sync_ref())
++                                }
++                                _ => unreachable!(),
++                            }
++                        }
++                        let api_that_guard = api_that_guard.unwrap();
++                        let api_cancellation_guard = api_cancellation_guard.unwrap();
++                        let output_ok =
++                            crate::api::search_engine::SearchEngine::locate_facet_user_regex(
++                                &*api_that_guard,
++                                api_raw,
++                                api_facets,
++                                api_target_facets,
++                                api_order,
++                                &*api_cancellation_guard,
++                                api_bold_only,
++                                api_line_ranges,
++                            )?;
++                        std::result::Result::Ok(output_ok)
++                    })(),
++                )
++            }
++        },
++    )
++}
+ fn wire__crate__api__search_engine__SearchEngine_new_impl(
+     port_: flutter_rust_bridge::for_generated::MessagePort,
+     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+@@ -13045,77 +13411,81 @@ fn pde_ffi_dispatcher_primary_impl(
+ 76 => wire__crate__api__search_engine__SearchEngine_install_search_lexicons_impl(port, ptr, rust_vec_len, data_len),
+ 77 => wire__crate__api__search_engine__SearchEngine_install_semantic_vectors_impl(port, ptr, rust_vec_len, data_len),
+ 78 => wire__crate__api__search_engine__SearchEngine_lexical_cancellation_handle_impl(port, ptr, rust_vec_len, data_len),
+-79 => wire__crate__api__search_engine__SearchEngine_new_impl(port, ptr, rust_vec_len, data_len),
+-80 => wire__crate__api__search_engine__SearchEngine_open_index_writer_impl(port, ptr, rust_vec_len, data_len),
+-81 => wire__crate__api__search_engine__SearchEngine_open_semantic_artifact_impl(port, ptr, rust_vec_len, data_len),
+-82 => wire__crate__api__search_engine__SearchEngine_optimize_impl(port, ptr, rust_vec_len, data_len),
+-83 => wire__crate__api__search_engine__SearchEngine_release_memory_impl(port, ptr, rust_vec_len, data_len),
+-84 => wire__crate__api__search_engine__SearchEngine_remove_documents_by_title_impl(port, ptr, rust_vec_len, data_len),
+-85 => wire__crate__api__search_engine__SearchEngine_remove_semantic_books_impl(port, ptr, rust_vec_len, data_len),
+-86 => wire__crate__api__search_engine__SearchEngine_reset_semantic_index_impl(port, ptr, rust_vec_len, data_len),
+-87 => wire__crate__api__search_engine__SearchEngine_retire_previous_opened_semantic_generation_impl(port, ptr, rust_vec_len, data_len),
+-88 => wire__crate__api__search_engine__SearchEngine_retire_previous_semantic_generation_impl(port, ptr, rust_vec_len, data_len),
+-89 => wire__crate__api__search_engine__SearchEngine_rollback_impl(port, ptr, rust_vec_len, data_len),
+-90 => wire__crate__api__search_engine__SearchEngine_search_impl(port, ptr, rust_vec_len, data_len),
+-91 => wire__crate__api__search_engine__SearchEngine_search_advanced_impl(port, ptr, rust_vec_len, data_len),
+-92 => wire__crate__api__search_engine__SearchEngine_search_advanced_stream_impl(port, ptr, rust_vec_len, data_len),
+-93 => wire__crate__api__search_engine__SearchEngine_search_advanced_stream_with_counts_impl(port, ptr, rust_vec_len, data_len),
+-94 => wire__crate__api__search_engine__SearchEngine_search_and_count_impl(port, ptr, rust_vec_len, data_len),
+-95 => wire__crate__api__search_engine__SearchEngine_search_and_count_advanced_impl(port, ptr, rust_vec_len, data_len),
+-96 => wire__crate__api__search_engine__SearchEngine_search_and_count_exact_impl(port, ptr, rust_vec_len, data_len),
+-97 => wire__crate__api__search_engine__SearchEngine_search_and_count_fuzzy_impl(port, ptr, rust_vec_len, data_len),
+-98 => wire__crate__api__search_engine__SearchEngine_search_exact_impl(port, ptr, rust_vec_len, data_len),
+-99 => wire__crate__api__search_engine__SearchEngine_search_exact_stream_impl(port, ptr, rust_vec_len, data_len),
+-100 => wire__crate__api__search_engine__SearchEngine_search_exact_stream_with_counts_impl(port, ptr, rust_vec_len, data_len),
+-101 => wire__crate__api__search_engine__SearchEngine_search_fuzzy_impl(port, ptr, rust_vec_len, data_len),
+-102 => wire__crate__api__search_engine__SearchEngine_search_fuzzy_stream_impl(port, ptr, rust_vec_len, data_len),
+-103 => wire__crate__api__search_engine__SearchEngine_search_fuzzy_stream_with_counts_impl(port, ptr, rust_vec_len, data_len),
+-104 => wire__crate__api__search_engine__SearchEngine_search_fuzzy_terms_impl(port, ptr, rust_vec_len, data_len),
+-105 => wire__crate__api__search_engine__SearchEngine_search_semantic_ordered_impl(port, ptr, rust_vec_len, data_len),
+-106 => wire__crate__api__search_engine__SearchEngine_search_semantic_with_lexical_count_impl(port, ptr, rust_vec_len, data_len),
+-107 => wire__crate__api__search_engine__SearchEngine_search_smart_lexical_impl(port, ptr, rust_vec_len, data_len),
+-108 => wire__crate__api__search_engine__SearchEngine_search_snapshot_impl(port, ptr, rust_vec_len, data_len),
+-109 => wire__crate__api__search_engine__SearchEngine_search_stream_impl(port, ptr, rust_vec_len, data_len),
+-110 => wire__crate__api__search_engine__SearchEngine_search_user_regex_stream_impl(port, ptr, rust_vec_len, data_len),
+-111 => wire__crate__api__search_engine__SearchEngine_semantic_coverage_impl(port, ptr, rust_vec_len, data_len),
+-112 => wire__crate__api__search_engine__SearchEngine_semantic_covered_books_impl(port, ptr, rust_vec_len, data_len),
+-113 => wire__crate__api__search_engine__SearchEngine_semantic_embed_impl(port, ptr, rust_vec_len, data_len),
+-114 => wire__crate__api__search_engine__SearchEngine_semantic_index_books_impl(port, ptr, rust_vec_len, data_len),
+-115 => wire__crate__api__search_engine__SearchEngine_semantic_index_diff_impl(port, ptr, rust_vec_len, data_len),
+-116 => wire__crate__api__search_engine__SearchEngine_semantic_nearest_with_book_paths_impl(port, ptr, rust_vec_len, data_len),
+-117 => wire__crate__api__search_engine__SearchEngine_semantic_passage_highlights_impl(port, ptr, rust_vec_len, data_len),
+-118 => wire__crate__api__search_engine__SearchEngine_semantic_query_tokens_impl(port, ptr, rust_vec_len, data_len),
+-119 => wire__crate__api__search_engine__SearchEngine_semantic_status_impl(port, ptr, rust_vec_len, data_len),
+-120 => wire__crate__api__search_engine__SearchEngine_semantic_vectors_info_impl(port, ptr, rust_vec_len, data_len),
+-121 => wire__crate__api__search_engine__SearchEngine_set_acronyms_dictionary_path_impl(port, ptr, rust_vec_len, data_len),
+-122 => wire__crate__api__search_engine__SearchEngine_set_book_order_impl(port, ptr, rust_vec_len, data_len),
+-123 => wire__crate__api__search_engine__SearchEngine_set_bulk_indexing_impl(port, ptr, rust_vec_len, data_len),
+-124 => wire__crate__api__search_engine__SearchEngine_set_economy_indexing_impl(port, ptr, rust_vec_len, data_len),
+-125 => wire__crate__api__search_engine__SearchEngine_set_magic_dictionary_path_impl(port, ptr, rust_vec_len, data_len),
+-126 => wire__crate__api__search_engine__SearchEngine_set_translation_dictionary_path_impl(port, ptr, rust_vec_len, data_len),
+-127 => wire__crate__api__search_engine__SearchEngine_supports_bold_text_search_impl(port, ptr, rust_vec_len, data_len),
+-128 => wire__crate__api__search_engine__SearchEngine_upsert_document_impl(port, ptr, rust_vec_len, data_len),
+-129 => wire__crate__api__search_engine__SearchEngine_upsert_documents_batch_impl(port, ptr, rust_vec_len, data_len),
+-130 => wire__crate__api__search_engine__SearchEngine_verify_semantic_vectors_impl(port, ptr, rust_vec_len, data_len),
+-131 => wire__crate__api__search_engine__SearchEngine_warm_book_order_impl(port, ptr, rust_vec_len, data_len),
+-140 => wire__crate__api__search_engine__attached_line_source_status_impl(port, ptr, rust_vec_len, data_len),
+-141 => wire__crate__api__search_engine__check_index_compatibility_impl(port, ptr, rust_vec_len, data_len),
+-145 => wire__crate__api__search_engine__compute_content_fingerprint_bytes_impl(port, ptr, rust_vec_len, data_len),
+-146 => wire__crate__api__search_engine__configure_attached_line_source_impl(port, ptr, rust_vec_len, data_len),
+-147 => wire__crate__api__search_engine__configure_line_source_impl(port, ptr, rust_vec_len, data_len),
+-148 => wire__crate__api__search_engine__configure_user_books_line_source_impl(port, ptr, rust_vec_len, data_len),
+-149 => wire__crate__api__diagnostics__engine_highlight_pattern_stats_impl(port, ptr, rust_vec_len, data_len),
+-155 => wire__crate__api__library_indexing__library_book_content_fingerprint_impl(port, ptr, rust_vec_len, data_len),
+-156 => wire__crate__api__search_engine__line_source_status_impl(port, ptr, rust_vec_len, data_len),
+-163 => wire__crate__api__search_lexicons__prepare_search_lexicons_impl(port, ptr, rust_vec_len, data_len),
+-166 => wire__crate__api__search_engine__resume_line_source_impl(port, ptr, rust_vec_len, data_len),
+-167 => wire__crate__api__search_engine__resume_line_source_owned_impl(port, ptr, rust_vec_len, data_len),
+-168 => wire__crate__api__diagnostic_test__run_diagnostic_test_impl(port, ptr, rust_vec_len, data_len),
+-169 => wire__crate__api__focused_benchmark__run_focused_benchmark_impl(port, ptr, rust_vec_len, data_len),
+-175 => wire__crate__api__search_engine__source_bold_ranges_for_lines_impl(port, ptr, rust_vec_len, data_len),
+-178 => wire__crate__api__search_engine__suspend_line_source_impl(port, ptr, rust_vec_len, data_len),
+-179 => wire__crate__api__search_engine__suspend_line_source_owned_impl(port, ptr, rust_vec_len, data_len),
+-180 => wire__crate__api__diagnostics__take_engine_traces_impl(port, ptr, rust_vec_len, data_len),
++79 => wire__crate__api__search_engine__SearchEngine_locate_facet_advanced_impl(port, ptr, rust_vec_len, data_len),
++80 => wire__crate__api__search_engine__SearchEngine_locate_facet_exact_impl(port, ptr, rust_vec_len, data_len),
++81 => wire__crate__api__search_engine__SearchEngine_locate_facet_fuzzy_impl(port, ptr, rust_vec_len, data_len),
++82 => wire__crate__api__search_engine__SearchEngine_locate_facet_user_regex_impl(port, ptr, rust_vec_len, data_len),
++83 => wire__crate__api__search_engine__SearchEngine_new_impl(port, ptr, rust_vec_len, data_len),
++84 => wire__crate__api__search_engine__SearchEngine_open_index_writer_impl(port, ptr, rust_vec_len, data_len),
++85 => wire__crate__api__search_engine__SearchEngine_open_semantic_artifact_impl(port, ptr, rust_vec_len, data_len),
++86 => wire__crate__api__search_engine__SearchEngine_optimize_impl(port, ptr, rust_vec_len, data_len),
++87 => wire__crate__api__search_engine__SearchEngine_release_memory_impl(port, ptr, rust_vec_len, data_len),
++88 => wire__crate__api__search_engine__SearchEngine_remove_documents_by_title_impl(port, ptr, rust_vec_len, data_len),
++89 => wire__crate__api__search_engine__SearchEngine_remove_semantic_books_impl(port, ptr, rust_vec_len, data_len),
++90 => wire__crate__api__search_engine__SearchEngine_reset_semantic_index_impl(port, ptr, rust_vec_len, data_len),
++91 => wire__crate__api__search_engine__SearchEngine_retire_previous_opened_semantic_generation_impl(port, ptr, rust_vec_len, data_len),
++92 => wire__crate__api__search_engine__SearchEngine_retire_previous_semantic_generation_impl(port, ptr, rust_vec_len, data_len),
++93 => wire__crate__api__search_engine__SearchEngine_rollback_impl(port, ptr, rust_vec_len, data_len),
++94 => wire__crate__api__search_engine__SearchEngine_search_impl(port, ptr, rust_vec_len, data_len),
++95 => wire__crate__api__search_engine__SearchEngine_search_advanced_impl(port, ptr, rust_vec_len, data_len),
++96 => wire__crate__api__search_engine__SearchEngine_search_advanced_stream_impl(port, ptr, rust_vec_len, data_len),
++97 => wire__crate__api__search_engine__SearchEngine_search_advanced_stream_with_counts_impl(port, ptr, rust_vec_len, data_len),
++98 => wire__crate__api__search_engine__SearchEngine_search_and_count_impl(port, ptr, rust_vec_len, data_len),
++99 => wire__crate__api__search_engine__SearchEngine_search_and_count_advanced_impl(port, ptr, rust_vec_len, data_len),
++100 => wire__crate__api__search_engine__SearchEngine_search_and_count_exact_impl(port, ptr, rust_vec_len, data_len),
++101 => wire__crate__api__search_engine__SearchEngine_search_and_count_fuzzy_impl(port, ptr, rust_vec_len, data_len),
++102 => wire__crate__api__search_engine__SearchEngine_search_exact_impl(port, ptr, rust_vec_len, data_len),
++103 => wire__crate__api__search_engine__SearchEngine_search_exact_stream_impl(port, ptr, rust_vec_len, data_len),
++104 => wire__crate__api__search_engine__SearchEngine_search_exact_stream_with_counts_impl(port, ptr, rust_vec_len, data_len),
++105 => wire__crate__api__search_engine__SearchEngine_search_fuzzy_impl(port, ptr, rust_vec_len, data_len),
++106 => wire__crate__api__search_engine__SearchEngine_search_fuzzy_stream_impl(port, ptr, rust_vec_len, data_len),
++107 => wire__crate__api__search_engine__SearchEngine_search_fuzzy_stream_with_counts_impl(port, ptr, rust_vec_len, data_len),
++108 => wire__crate__api__search_engine__SearchEngine_search_fuzzy_terms_impl(port, ptr, rust_vec_len, data_len),
++109 => wire__crate__api__search_engine__SearchEngine_search_semantic_ordered_impl(port, ptr, rust_vec_len, data_len),
++110 => wire__crate__api__search_engine__SearchEngine_search_semantic_with_lexical_count_impl(port, ptr, rust_vec_len, data_len),
++111 => wire__crate__api__search_engine__SearchEngine_search_smart_lexical_impl(port, ptr, rust_vec_len, data_len),
++112 => wire__crate__api__search_engine__SearchEngine_search_snapshot_impl(port, ptr, rust_vec_len, data_len),
++113 => wire__crate__api__search_engine__SearchEngine_search_stream_impl(port, ptr, rust_vec_len, data_len),
++114 => wire__crate__api__search_engine__SearchEngine_search_user_regex_stream_impl(port, ptr, rust_vec_len, data_len),
++115 => wire__crate__api__search_engine__SearchEngine_semantic_coverage_impl(port, ptr, rust_vec_len, data_len),
++116 => wire__crate__api__search_engine__SearchEngine_semantic_covered_books_impl(port, ptr, rust_vec_len, data_len),
++117 => wire__crate__api__search_engine__SearchEngine_semantic_embed_impl(port, ptr, rust_vec_len, data_len),
++118 => wire__crate__api__search_engine__SearchEngine_semantic_index_books_impl(port, ptr, rust_vec_len, data_len),
++119 => wire__crate__api__search_engine__SearchEngine_semantic_index_diff_impl(port, ptr, rust_vec_len, data_len),
++120 => wire__crate__api__search_engine__SearchEngine_semantic_nearest_with_book_paths_impl(port, ptr, rust_vec_len, data_len),
++121 => wire__crate__api__search_engine__SearchEngine_semantic_passage_highlights_impl(port, ptr, rust_vec_len, data_len),
++122 => wire__crate__api__search_engine__SearchEngine_semantic_query_tokens_impl(port, ptr, rust_vec_len, data_len),
++123 => wire__crate__api__search_engine__SearchEngine_semantic_status_impl(port, ptr, rust_vec_len, data_len),
++124 => wire__crate__api__search_engine__SearchEngine_semantic_vectors_info_impl(port, ptr, rust_vec_len, data_len),
++125 => wire__crate__api__search_engine__SearchEngine_set_acronyms_dictionary_path_impl(port, ptr, rust_vec_len, data_len),
++126 => wire__crate__api__search_engine__SearchEngine_set_book_order_impl(port, ptr, rust_vec_len, data_len),
++127 => wire__crate__api__search_engine__SearchEngine_set_bulk_indexing_impl(port, ptr, rust_vec_len, data_len),
++128 => wire__crate__api__search_engine__SearchEngine_set_economy_indexing_impl(port, ptr, rust_vec_len, data_len),
++129 => wire__crate__api__search_engine__SearchEngine_set_magic_dictionary_path_impl(port, ptr, rust_vec_len, data_len),
++130 => wire__crate__api__search_engine__SearchEngine_set_translation_dictionary_path_impl(port, ptr, rust_vec_len, data_len),
++131 => wire__crate__api__search_engine__SearchEngine_supports_bold_text_search_impl(port, ptr, rust_vec_len, data_len),
++132 => wire__crate__api__search_engine__SearchEngine_upsert_document_impl(port, ptr, rust_vec_len, data_len),
++133 => wire__crate__api__search_engine__SearchEngine_upsert_documents_batch_impl(port, ptr, rust_vec_len, data_len),
++134 => wire__crate__api__search_engine__SearchEngine_verify_semantic_vectors_impl(port, ptr, rust_vec_len, data_len),
++135 => wire__crate__api__search_engine__SearchEngine_warm_book_order_impl(port, ptr, rust_vec_len, data_len),
++144 => wire__crate__api__search_engine__attached_line_source_status_impl(port, ptr, rust_vec_len, data_len),
++145 => wire__crate__api__search_engine__check_index_compatibility_impl(port, ptr, rust_vec_len, data_len),
++149 => wire__crate__api__search_engine__compute_content_fingerprint_bytes_impl(port, ptr, rust_vec_len, data_len),
++150 => wire__crate__api__search_engine__configure_attached_line_source_impl(port, ptr, rust_vec_len, data_len),
++151 => wire__crate__api__search_engine__configure_line_source_impl(port, ptr, rust_vec_len, data_len),
++152 => wire__crate__api__search_engine__configure_user_books_line_source_impl(port, ptr, rust_vec_len, data_len),
++153 => wire__crate__api__diagnostics__engine_highlight_pattern_stats_impl(port, ptr, rust_vec_len, data_len),
++159 => wire__crate__api__library_indexing__library_book_content_fingerprint_impl(port, ptr, rust_vec_len, data_len),
++160 => wire__crate__api__search_engine__line_source_status_impl(port, ptr, rust_vec_len, data_len),
++167 => wire__crate__api__search_lexicons__prepare_search_lexicons_impl(port, ptr, rust_vec_len, data_len),
++170 => wire__crate__api__search_engine__resume_line_source_impl(port, ptr, rust_vec_len, data_len),
++171 => wire__crate__api__search_engine__resume_line_source_owned_impl(port, ptr, rust_vec_len, data_len),
++172 => wire__crate__api__diagnostic_test__run_diagnostic_test_impl(port, ptr, rust_vec_len, data_len),
++173 => wire__crate__api__focused_benchmark__run_focused_benchmark_impl(port, ptr, rust_vec_len, data_len),
++179 => wire__crate__api__search_engine__source_bold_ranges_for_lines_impl(port, ptr, rust_vec_len, data_len),
++182 => wire__crate__api__search_engine__suspend_line_source_impl(port, ptr, rust_vec_len, data_len),
++183 => wire__crate__api__search_engine__suspend_line_source_owned_impl(port, ptr, rust_vec_len, data_len),
++184 => wire__crate__api__diagnostics__take_engine_traces_impl(port, ptr, rust_vec_len, data_len),
+                         _ => unreachable!(),
+                     }
+ }
+@@ -13178,131 +13548,131 @@ fn pde_ffi_dispatcher_sync_impl(
+             rust_vec_len,
+             data_len,
+         ),
+-        132 => wire__crate__api__search_engine__SemanticCancellationToken_cancel_impl(
++        136 => wire__crate__api__search_engine__SemanticCancellationToken_cancel_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        133 => wire__crate__api__search_engine__SemanticCancellationToken_is_cancelled_impl(
++        137 => wire__crate__api__search_engine__SemanticCancellationToken_is_cancelled_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        134 => wire__crate__api__search_engine__SemanticCancellationToken_new_impl(
++        138 => wire__crate__api__search_engine__SemanticCancellationToken_new_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        135 => wire__crate__api__search_engine__UserRegexCancellationToken_cancel_impl(
++        139 => wire__crate__api__search_engine__UserRegexCancellationToken_cancel_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        136 => wire__crate__api__search_engine__UserRegexCancellationToken_is_cancelled_impl(
++        140 => wire__crate__api__search_engine__UserRegexCancellationToken_is_cancelled_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        137 => wire__crate__api__search_engine__UserRegexCancellationToken_new_impl(
++        141 => wire__crate__api__search_engine__UserRegexCancellationToken_new_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        138 => wire__crate__api__search_engine__UserRegexMatcher_find_matches_impl(
++        142 => wire__crate__api__search_engine__UserRegexMatcher_find_matches_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        139 => wire__crate__api__search_engine__UserRegexMatcher_find_matches_in_bold_impl(
++        143 => wire__crate__api__search_engine__UserRegexMatcher_find_matches_in_bold_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        142 => wire__crate__api__search_engine__compute_book_fingerprint_impl(
++        146 => wire__crate__api__search_engine__compute_book_fingerprint_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        143 => wire__crate__api__search_engine__compute_book_metadata_fingerprint_impl(
++        147 => wire__crate__api__search_engine__compute_book_metadata_fingerprint_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        144 => wire__crate__api__search_engine__compute_content_fingerprint_impl(
++        148 => wire__crate__api__search_engine__compute_content_fingerprint_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        150 => {
++        154 => {
+             wire__crate__api__diagnostics__engine_tracing_enabled_impl(ptr, rust_vec_len, data_len)
+         }
+-        151 => wire__crate__api__search_engine__generate_highlight_pattern_impl(
++        155 => wire__crate__api__search_engine__generate_highlight_pattern_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        152 => wire__crate__api__search_engine__generate_literal_highlight_pattern_impl(
++        156 => wire__crate__api__search_engine__generate_literal_highlight_pattern_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        153 => wire__crate__api__search_engine__generate_smart_highlight_pattern_impl(
++        157 => wire__crate__api__search_engine__generate_smart_highlight_pattern_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        154 => wire__crate__api__search_engine__is_probably_garbage_pdf_text_impl(
++        158 => wire__crate__api__search_engine__is_probably_garbage_pdf_text_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        157 => wire__crate__api__build_info__native_build_info_impl(ptr, rust_vec_len, data_len),
+-        158 => wire__crate__api__search_engine__normalize_pdf_text_for_indexing_impl(
++        161 => wire__crate__api__build_info__native_build_info_impl(ptr, rust_vec_len, data_len),
++        162 => wire__crate__api__search_engine__normalize_pdf_text_for_indexing_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        159 => wire__crate__api__search_engine__normalize_pdf_texts_for_indexing_impl(
++        163 => wire__crate__api__search_engine__normalize_pdf_texts_for_indexing_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        160 => wire__crate__api__search_engine__normalize_text_for_indexing_impl(
++        164 => wire__crate__api__search_engine__normalize_text_for_indexing_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        161 => wire__crate__api__search_engine__normalize_texts_for_indexing_impl(
++        165 => wire__crate__api__search_engine__normalize_texts_for_indexing_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        162 => wire__crate__api__search_engine__parse_user_regex_impl(ptr, rust_vec_len, data_len),
+-        164 => wire__crate__api__search_engine__prepare_user_regex_matcher_impl(
++        166 => wire__crate__api__search_engine__parse_user_regex_impl(ptr, rust_vec_len, data_len),
++        168 => wire__crate__api__search_engine__prepare_user_regex_matcher_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        165 => wire__crate__api__search_engine__query_word_spans_impl(ptr, rust_vec_len, data_len),
+-        170 => wire__crate__api__search_engine__sanitize_query_impl(ptr, rust_vec_len, data_len),
+-        171 => wire__crate__api__search_engine__semantic_compaction_policy_defaults_impl(
++        169 => wire__crate__api__search_engine__query_word_spans_impl(ptr, rust_vec_len, data_len),
++        174 => wire__crate__api__search_engine__sanitize_query_impl(ptr, rust_vec_len, data_len),
++        175 => wire__crate__api__search_engine__semantic_compaction_policy_defaults_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        172 => wire__crate__api__search_engine__semantic_ranking_options_defaults_impl(
++        176 => wire__crate__api__search_engine__semantic_ranking_options_defaults_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        173 => wire__crate__api__diagnostics__set_engine_tracing_impl(ptr, rust_vec_len, data_len),
+-        174 => wire__crate__api__search_engine__set_vocalized_snippets_impl(
++        177 => wire__crate__api__diagnostics__set_engine_tracing_impl(ptr, rust_vec_len, data_len),
++        178 => wire__crate__api__search_engine__set_vocalized_snippets_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+         ),
+-        176 => wire__crate__api__search_engine__split_query_words_impl(ptr, rust_vec_len, data_len),
+-        177 => wire__crate__api__search_engine__sqlite_host_entry_address_impl(
++        180 => wire__crate__api__search_engine__split_query_words_impl(ptr, rust_vec_len, data_len),
++        181 => wire__crate__api__search_engine__sqlite_host_entry_address_impl(
+             ptr,
+             rust_vec_len,
+             data_len,
+-- 
+2.43.0
+
+
+From 90bbb62164a87523e313ebad6cdac6f1bd42acb0 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 08:20:08 +0000
+Subject: [PATCH 4/4] =?UTF-8?q?locate=5Ffacet:=20=D7=9E=D7=99=D7=A7=D7=95?=
+ =?UTF-8?q?=D7=9D=20=D7=9E=D7=93=D7=95=D7=99=D7=A7=20=D7=92=D7=9D=20=D7=9E?=
+ =?UTF-8?q?=D7=A2=D7=9C=20=D7=AA=D7=A7=D7=A8=D7=AA=20=D7=94=D7=A7=D7=91?=
+ =?UTF-8?q?=D7=95=D7=A6=D7=95=D7=AA,=20=D7=9B=D7=A9=D7=94=D7=A7=D7=91?=
+ =?UTF-8?q?=D7=95=D7=A6=D7=94=20=D7=91=D7=99=D7=9F=20=D7=94=D7=98=D7=95?=
+ =?UTF-8?q?=D7=91=D7=95=D7=AA=20=D7=A9=D7=A0=D7=A9=D7=9E=D7=A8=D7=95?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ rust/src/api/search_engine.rs       | 10 ++--
+ rust/src/api/search_engine_tests.rs | 75 ++++++++++++++++++++++++-----
+ 2 files changed, 68 insertions(+), 17 deletions(-)
+
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index d1db6b6..b821130 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -20290,7 +20290,8 @@ impl SearchEngine {
+     /// (limit/offset) מחזירים אותו: אינדקס התוצאה בחיפוש שטוח, ואינדקס
+     /// הקבוצה בחיפוש מקובץ — גם כשהמופע של [target] הוא חבר מאוחד שמעבר
+     /// ל-[`MERGED_SIBLINGS_CAP`] (issue #7625). `None` כשאין ל-[target]
+-    /// תוצאות, או כשתקרת הקבוצות נחצתה והמיקום אינו מדויק.
++    /// תוצאות, או כשהקבוצה הראשונה שלו מחוץ ל-[`GROUP_COLLECTOR_MAX_GROUPS`]
++    /// הקבוצות הטובות (שם גם העמודים נקצצים).
+     ///
+     /// אותם אוספים כמו בדפדוף, ולכן הסדר (כולל שוויונות) זהה בהגדרה.
+     fn locate_in(
+@@ -20319,11 +20320,12 @@ impl SearchEngine {
+                 .map(best)
+                 .min()
+             else {
++                // מעל התקרה: הקבוצה מחוץ ל-GROUP_COLLECTOR_MAX_GROUPS הטובות,
++                // וגם העמודים לא מגיעים אליה.
+                 return Ok(None);
+             };
+-            if hits.truncated {
+-                return Ok(None);
+-            }
++            // גם כשהתקרה נחצתה: BoundedGroups שומרת בדיוק את הקבוצות הטובות
++            // ביותר, עם הנציג הטוב האמיתי, וכל קבוצה שלפני היעד ביניהן.
+             let before = hits.groups.values().filter(|acc| best(acc) < first).count();
+             return Ok(Some(before as u32));
+         }
+diff --git a/rust/src/api/search_engine_tests.rs b/rust/src/api/search_engine_tests.rs
+index c163ebf..7a2d7c0 100644
+--- a/rust/src/api/search_engine_tests.rs
++++ b/rust/src/api/search_engine_tests.rs
+@@ -17782,10 +17782,19 @@ fn locate_user_regex_matches_its_stream_and_honours_cancel() {
+         .is_err());
+ }
+ 
+-/// מעל תקרת הקבוצות הדירוג המקובץ חלקי, ולכן אין מיקום מדויק: None.
++/// מעל תקרת הקבוצות: קבוצה בין הטובות ביותר מקבלת מיקום מדויק (כמו בעמודים),
++/// וקבוצה שנקצצה מחוץ לתקרה — None.
+ #[test]
+-fn locate_grouped_is_none_above_the_group_cap() {
++fn locate_grouped_above_the_group_cap() {
+     let (mut engine, _dir) = make_engine();
++    add_with_facets(
++        &mut engine,
++        (3 << 32) + 1,
++        "עקיבא בראש",
++        "/root/c",
++        "book:3",
++        &[],
++    );
+     for line in 0..=(GROUP_COLLECTOR_MAX_GROUPS as u64) {
+         add_with_facets(
+             &mut engine,
+@@ -17796,19 +17805,59 @@ fn locate_grouped_is_none_above_the_group_cap() {
+             &[],
+         );
+     }
++    add_with_facets(
++        &mut engine,
++        (2 << 32) + 1,
++        "עקיבא בסוף",
++        "/root/b",
++        "book:2",
++        &[],
++    );
+     engine.commit().unwrap();
+-    for order in RANKING_ORDERS {
+-        assert_eq!(
+-            locate(
+-                &engine,
+-                "עקיבא",
+-                "/root/a",
++    engine
++        .set_book_order(
++            [(3u64, 0u32), (1, 1), (2, 2)]
++                .iter()
++                .map(|(book, order)| BookOrderEntry {
++                    file_path: format!("book:{book}"),
++                    catalogue_order: *order,
++                    generation_order: *order,
++                })
++                .collect(),
++        )
++        .unwrap();
++    for order in [ResultsOrder::Catalogue, ResultsOrder::Generation] {
++        let grouping = Some(ResultGrouping::IdenticalText);
++        let page = engine
++            .search_and_count_exact(
++                "עקיבא".into(),
++                vec![],
++                3,
++                0,
+                 order,
+-                Some(ResultGrouping::IdenticalText)
+-            ),
+-            None,
+-            "{order:?}"
++                false,
++                false,
++                grouping,
++                None,
++                None,
++                None,
++            )
++            .unwrap();
++        assert!(page.truncated, "{order:?}");
++        assert_eq!(page.results[0].file_path, "book:3");
++        assert_eq!(page.results[1].file_path, "book:1");
++        assert_eq!(
++            locate(&engine, "עקיבא", "/root/c", order, grouping),
++            Some(0)
++        );
++        assert_eq!(
++            locate(&engine, "עקיבא", "/root/a", order, grouping),
++            Some(1)
++        );
++        assert_eq!(locate(&engine, "עקיבא", "/root/b", order, grouping), None);
++        assert_eq!(
++            locate(&engine, "עקיבא", "/root/b", order, None),
++            Some(GROUP_COLLECTOR_MAX_GROUPS as u32 + 2)
+         );
+-        assert_eq!(locate(&engine, "עקיבא", "/root/a", order, None), Some(0));
+     }
+ }
 -- 
 2.43.0
 

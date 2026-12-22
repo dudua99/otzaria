@@ -1,0 +1,59 @@
+   Compiling search_engine v7.6.2 (/root/e7625/engine/rust)
+    Finished `release` profile [optimized] target(s) in 1m 13s
+     Running `target/release/examples/locate_measure /root/.local/share/otzaria/index`
+warmup count 'אמר' = 838779 in 4 ms
+warmup count 'אמר רבי' = 67902 in 45 ms
+facet near /תנ״ך/תורה: hits for 'אמר' = 84
+facet mid /הלכה: hits for 'אמר' = 119431
+facet far /שו״ת: hits for 'אמר' = 81132
+facet farthest /ספרות עזר: hits for 'אמר' = 55905
+| query | target | grouping | order | locate ms | located | filter-query ms | page@offset ms | locate peak MB (+rss) |
+|---|---|---|---|---|---|---|---|---|
+| אמר | near | flat | catalogue | 99.1 | Some(0) | 6.2 | 15.1 | 42.8 | first-of-filter-at-offset=yes filtered_total=84
+| אמר | near | flat | generation | 86.3 | Some(0) | 2.5 | 14.8 | 37.4 | first-of-filter-at-offset=yes filtered_total=84
+| אמר | near | flat | relevance | 105.9 | Some(4883) | 2.6 | 16.2 | 32.1 | first-of-filter-at-offset=yes filtered_total=84
+| אמר | near | unified | catalogue | 111.3 | Some(0) | 3.1 | 105.5 | 69.5 | first-of-filter-at-offset=grouped filtered_total=84
+| אמר | near | unified | generation | 110.0 | Some(0) | 3.4 | 113.9 | 0.0 | first-of-filter-at-offset=grouped filtered_total=84
+| אמר | near | unified | relevance | 120.0 | Some(4470) | 3.1 | 136.4 | 0.0 | first-of-filter-at-offset=grouped filtered_total=84
+| אמר | mid | flat | catalogue | 112.4 | Some(480292) | 10.4 | 66.8 | 37.3 | first-of-filter-at-offset=yes filtered_total=119431
+| אמר | mid | flat | generation | 108.6 | Some(57435) | 12.3 | 23.8 | 37.4 | first-of-filter-at-offset=yes filtered_total=119431
+| אמר | mid | flat | relevance | 119.0 | Some(127) | 12.4 | 4.6 | 16.8 | first-of-filter-at-offset=yes filtered_total=119431
+| אמר | mid | unified | catalogue | 135.7 | Some(6621) | 49.6 | 107.2 | 0.0 | first-of-filter-at-offset=grouped filtered_total=119431
+| אמר | mid | unified | generation | 138.8 | Some(2312) | 44.6 | 116.0 | 0.0 | first-of-filter-at-offset=grouped filtered_total=119431
+| אמר | mid | unified | relevance | 154.7 | Some(237) | 49.4 | 127.2 | 0.0 | first-of-filter-at-offset=grouped filtered_total=119431
+| אמר | far | flat | catalogue | 107.0 | Some(599723) | 7.2 | 70.6 | 37.4 | first-of-filter-at-offset=yes filtered_total=81132
+| אמר | far | flat | generation | 96.1 | Some(252411) | 7.0 | 40.2 | 37.5 | first-of-filter-at-offset=yes filtered_total=81132
+| אמר | far | flat | relevance | 105.7 | Some(7) | 9.6 | 4.9 | 3.5 | first-of-filter-at-offset=yes filtered_total=81132
+| אמר | far | unified | catalogue | 124.0 | None | 32.4 | NaN | 8.6 |
+| אמר | far | unified | generation | 125.0 | Some(1399) | 31.3 | 119.5 | 0.0 | first-of-filter-at-offset=grouped filtered_total=81132
+| אמר | far | unified | relevance | 145.2 | Some(9) | 34.2 | 132.2 | 0.0 | first-of-filter-at-offset=grouped filtered_total=81132
+| אמר | farthest | flat | catalogue | 114.1 | Some(782714) | 5.2 | 91.1 | 37.5 | first-of-filter-at-offset=yes filtered_total=55905
+| אמר | farthest | flat | generation | 99.2 | Some(268403) | 5.2 | 36.8 | 37.5 | first-of-filter-at-offset=yes filtered_total=55905
+| אמר | farthest | flat | relevance | 103.7 | Some(12) | 6.5 | 3.8 | 0.3 | first-of-filter-at-offset=yes filtered_total=55905
+| אמר | farthest | unified | catalogue | 132.9 | Some(43283) | 19.8 | 112.4 | 0.7 | first-of-filter-at-offset=grouped filtered_total=55905
+| אמר | farthest | unified | generation | 127.8 | Some(1465) | 18.4 | 120.5 | 0.0 | first-of-filter-at-offset=grouped filtered_total=55905
+| אמר | farthest | unified | relevance | 137.7 | Some(16) | 25.0 | 136.1 | 0.0 | first-of-filter-at-offset=grouped filtered_total=55905
+| אמר רבי | near | flat | catalogue | 6.4 | None | 5.1 | NaN | 1.0 |
+| אמר רבי | near | flat | generation | 4.7 | None | 4.4 | NaN | 0.0 |
+| אמר רבי | near | flat | relevance | 3.9 | None | 3.6 | NaN | 0.0 |
+| אמר רבי | near | unified | catalogue | 4.3 | None | 4.3 | NaN | 0.0 |
+| אמר רבי | near | unified | generation | 4.4 | None | 4.6 | NaN | 0.0 |
+| אמר רבי | near | unified | relevance | 4.3 | None | 5.4 | NaN | 0.0 |
+| אמר רבי | mid | flat | catalogue | 403.4 | Some(40310) | 16.8 | 43.4 | 153.1 | first-of-filter-at-offset=yes filtered_total=3835
+| אמר רבי | mid | flat | generation | 92.9 | Some(15677) | 17.9 | 44.1 | 0.1 | first-of-filter-at-offset=yes filtered_total=3835
+| אמר רבי | mid | flat | relevance | 96.4 | Some(32) | 18.7 | 45.6 | 0.0 | first-of-filter-at-offset=yes filtered_total=3835
+| אמר רבי | mid | unified | catalogue | 73.7 | Some(10976) | 25.9 | 58.3 | 0.0 | first-of-filter-at-offset=grouped filtered_total=3835
+| אמר רבי | mid | unified | generation | 70.4 | Some(581) | 28.8 | 60.4 | 0.0 | first-of-filter-at-offset=grouped filtered_total=3835
+| אמר רבי | mid | unified | relevance | 70.0 | Some(32) | 22.5 | 68.4 | 0.0 | first-of-filter-at-offset=grouped filtered_total=3835
+| אמר רבי | far | flat | catalogue | 93.8 | Some(44145) | 15.8 | 51.9 | 0.0 | first-of-filter-at-offset=yes filtered_total=1589
+| אמר רבי | far | flat | generation | 99.8 | Some(34122) | 16.6 | 47.7 | 0.0 | first-of-filter-at-offset=yes filtered_total=1589
+| אמר רבי | far | flat | relevance | 94.1 | Some(278) | 18.4 | 49.0 | 0.0 | first-of-filter-at-offset=yes filtered_total=1589
+| אמר רבי | far | unified | catalogue | 71.6 | Some(10807) | 17.8 | 64.3 | 0.0 | first-of-filter-at-offset=grouped filtered_total=1589
+| אמר רבי | far | unified | generation | 69.5 | Some(412) | 14.7 | 61.6 | 0.0 | first-of-filter-at-offset=grouped filtered_total=1589
+| אמר רבי | far | unified | relevance | 74.9 | Some(266) | 14.7 | 71.4 | 0.0 | first-of-filter-at-offset=grouped filtered_total=1589
+| אמר רבי | farthest | flat | catalogue | 97.6 | Some(58686) | 12.2 | 46.4 | 0.0 | first-of-filter-at-offset=yes filtered_total=9215
+| אמר רבי | farthest | flat | generation | 96.3 | Some(35476) | 11.6 | 48.2 | 0.0 | first-of-filter-at-offset=yes filtered_total=9215
+| אמר רבי | farthest | flat | relevance | 97.2 | Some(63) | 13.1 | 4.7 | 0.0 | first-of-filter-at-offset=yes filtered_total=9215
+| אמר רבי | farthest | unified | catalogue | 73.7 | Some(13207) | 16.8 | 68.4 | 0.0 | first-of-filter-at-offset=grouped filtered_total=9215
+| אמר רבי | farthest | unified | generation | 72.0 | Some(2813) | 12.9 | 61.8 | 0.0 | first-of-filter-at-offset=grouped filtered_total=9215
+| אמר רבי | farthest | unified | relevance | 75.7 | Some(61) | 15.8 | 71.2 | 0.0 | first-of-filter-at-offset=grouped filtered_total=9215
