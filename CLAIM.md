@@ -6,3 +6,7 @@ instructions: QA.md + notes/7949q.md + notes/linuxshots/SHOTS.md
 wip: -
 done so far: -
 next: read diff, fail-on-base, items 1-5 by reading, suites, then real-app shots
+heartbeat: 2026-12-22T09:51:58Z
+done so far: read diff + app.dart wrappers (item 1 OK: VirtualWindowFrame/DragToResizeArea, AppVirtualWindowFrame, FrameStatsOverlay put child first, overlays above; nothing behind wrapper). opaque:false from 25babc85c (6.12 palmoni5). item 4: other opaque:false (pane_drag_handle, talmud_daf_view, pdf_book_screen x2) are local under Material -> no outside-tap loss; adaptive_side_pane documents the trap (01bd8cd5c). item 5: only 7949/7265 in notes/in.
+running: suites branch (/tmp/qa7949_branch.log) + dev worktree /root/base7949 (/tmp/qa7949_base.log), flutter test -j 2 test/{widgets,search,navigation,shortcuts,text_book,pdf_book}
+next: fail-on-base for the 3 new tests, then real-app shots per SHOTS.md
