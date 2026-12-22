@@ -12,3 +12,4 @@ next (new attempts per DIG22 #5, not tried before): (1) attached DB on a slow/re
 2026-12-22T16:56:51Z takeover: from 916ac4b4e62c845e487a8a10c9017707dc367e15 (U10). instructions: WORKER.md + FIX.md + notes/DIG22.md + notes/in/7050.md; continuing from next: (1)-(3)
 2026-12-22T16:58:43Z heartbeat (U10): base upstream/dev f4a5074dc. Thread: assigned YMP112; Y-PLONI 19.12 tagged @Rivka-Or @YMP112 (no comment since). Running scratch repository experiments (not committed): locked/busy attached DB during rescan, probe slower than probeTimeout, WAL writer between starts. Window reveal path (cloak+maximize, main.dart presentMainWindow) read: reflow happens under cloak.
 next: write prbody/7050z-fix (NOT READY + WINDOWS-LOCAL-CHECK) with results
+2026-12-22T17:05:34Z done: prbody/7050z-fix 9846308 (NOT READY, WINDOWS-LOCAL-CHECK)
