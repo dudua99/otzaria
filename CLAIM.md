@@ -13,5 +13,5 @@ done so far:
 - app: dart format/analyze clean, ui_lint --check ok
 - combo 6351e+7625e (7625e on top, only trivial append conflict in search_engine_tests.rs): 1240/0/36 incl. new qa_locate_with_multi_word_alternative_matches_the_stream
 - e2e Dart test (scratch, wip qa_tmp_dart): QA lib -> search t1,t2 + PDF typed 3/phrase 4; original patch lib -> PDF typed 0/phrase 0
-next: app suites running on branch (flutter test -j 1 test/search test/pdf_book test/history test/library/view with OTZARIA_SEARCH_ENGINE_LIBRARY_PATH=lib from wip series; needs apt libgtk-3-dev) then same on upstream/dev; then write prbody/6351e-qa
-heartbeat: 2026-12-22T12:37:53Z
+next: app suites on branch running (log /tmp/w/app_branch.log); then measure on real v41 index (alt_measure example in wip qa/ — base vs branch, idle CPU); then app suites on upstream/dev; write prbody/6351e-qa (READY + OWNER DECISION engine PR)
+heartbeat: 2026-12-22T12:44:59Z
