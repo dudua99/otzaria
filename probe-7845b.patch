@@ -1,0 +1,194 @@
+diff --git a/rust/tests/semantic_artifact.rs b/rust/tests/semantic_artifact.rs
+index 2c10724..dc3279d 100644
+--- a/rust/tests/semantic_artifact.rs
++++ b/rust/tests/semantic_artifact.rs
+@@ -5982,3 +5982,189 @@ fn semantic_embed_vectors_round_trip_through_nearest_for_each_role() {
+         }
+     }
+ }
++
++// ---- #7845 reproduction (worker probe) ----
++
++fn probe_listing(vectors: &Path) -> String {
++    let mut out = Vec::new();
++    for entry in std::fs::read_dir(vectors).unwrap().flatten() {
++        out.push(entry.file_name().to_string_lossy().to_string());
++    }
++    out.sort();
++    let mut segs = Vec::new();
++    if let Ok(dir) = std::fs::read_dir(vectors.join("segments")) {
++        for entry in dir.flatten() {
++            segs.push(entry.file_name().to_string_lossy().to_string());
++        }
++    }
++    segs.sort();
++    format!("top={out:?} segments={segs:?}")
++}
++
++fn probe_mapped(vectors: &Path) -> Vec<String> {
++    let maps = std::fs::read_to_string("/proc/self/maps").unwrap();
++    let dir = vectors.join("segments").to_string_lossy().to_string();
++    let mut found: Vec<String> = maps
++        .lines()
++        .filter(|line| line.contains(&dir))
++        .map(|line| line.split_whitespace().skip(5).collect::<Vec<_>>().join(" "))
++        .map(|path| path.rsplit('/').next().unwrap_or_default().to_string())
++        .collect();
++    found.sort();
++    found.dedup();
++    found
++}
++
++fn probe_next_package(library: &Library, engine: &mut SearchEngine, step: u32) -> PathBuf {
++    replace_book(
++        engine,
++        (
++            "בראשית",
++            "/מקרא/תורה",
++            GENESIS,
++            0,
++            format!("שורה חדשה מספר {step} בראש הספר\n{GENESIS_TEXT}"),
++        ),
++    );
++    let next = library.package.with_file_name(format!("package-{step}"));
++    build_package(
++        &library.index,
++        &library.work,
++        &library.model_file,
++        LIBRARY_VERSION + step,
++        &format!("v{}-2026110{}000000", LIBRARY_VERSION + step, step),
++        &next,
++        None,
++    );
++    next
++}
++
++/// The app's path: a session open on the old generation, a base of the next library
++/// installed under it (staged adoption = install_semantic_vectors), warm-up search, then
++/// retire_previous_opened_semantic_generation as `_compact` does.
++#[test]
++fn probe_7845_update_with_session_open() {
++    let library = build_library();
++    let mut engine = library.engine();
++    let token = SemanticCancellationToken::new();
++    engine.open_semantic_artifact(library.input()).unwrap();
++    search(&engine, PROBE_LINE, &[], SemanticRetrievalMode::SemanticOnly);
++    search(&engine, PROBE_LINE, &["/מקרא"], SemanticRetrievalMode::SemanticOnly);
++    eprintln!("A open: {} mapped={:?}", probe_listing(&library.vectors), probe_mapped(&library.vectors));
++    for step in 1..=2 {
++        let next = probe_next_package(&library, &mut engine, step);
++        let (segment, manifest, digest) = release(&next);
++        engine
++            .install_semantic_vectors(
++                library.install_input(&library.vectors, &segment, &manifest, Some(digest)),
++                &token,
++            )
++            .unwrap();
++        eprintln!("step {step} installed: {} mapped={:?}", probe_listing(&library.vectors), probe_mapped(&library.vectors));
++        search(&engine, PROBE_LINE, &[], SemanticRetrievalMode::SemanticOnly);
++        search(&engine, PROBE_LINE, &["/מקרא"], SemanticRetrievalMode::SemanticOnly);
++        let _ = engine.semantic_vectors_info(dir_string(&library.vectors));
++        eprintln!("step {step} searched: {} mapped={:?}", probe_listing(&library.vectors), probe_mapped(&library.vectors));
++        let report = engine
++            .retire_previous_opened_semantic_generation(dir_string(&library.vectors), &token)
++            .unwrap();
++        eprintln!(
++            "step {step} retire: retired={} gen={} prev={:?} freed={} | {} mapped={:?}",
++            report.retired,
++            report.generation,
++            report.retired_generation,
++            report.bytes_freed,
++            probe_listing(&library.vectors),
++            probe_mapped(&library.vectors)
++        );
++    }
++}
++
++/// Update with no session open (offline adoption at startup before smart search is used),
++/// then the session opens, warms up, and retires.
++#[test]
++fn probe_7845_update_then_open() {
++    let library = build_library();
++    let mut engine = library.engine();
++    let token = SemanticCancellationToken::new();
++    let next = probe_next_package(&library, &mut engine, 1);
++    let (segment, manifest, digest) = release(&next);
++    engine
++        .install_semantic_vectors(
++            library.install_input(&library.vectors, &segment, &manifest, Some(digest)),
++            &token,
++        )
++        .unwrap();
++    eprintln!("installed, no session: {}", probe_listing(&library.vectors));
++    engine.open_semantic_artifact(library.input()).unwrap();
++    search(&engine, PROBE_LINE, &[], SemanticRetrievalMode::SemanticOnly);
++    search(&engine, PROBE_LINE, &["/מקרא"], SemanticRetrievalMode::SemanticOnly);
++    eprintln!("opened+searched: {} mapped={:?}", probe_listing(&library.vectors), probe_mapped(&library.vectors));
++    let report = engine
++        .retire_previous_opened_semantic_generation(dir_string(&library.vectors), &token)
++        .unwrap();
++    eprintln!(
++        "retire: retired={} freed={} | {} mapped={:?}",
++        report.retired,
++        report.bytes_freed,
++        probe_listing(&library.vectors),
++        probe_mapped(&library.vectors)
++    );
++}
++
++/// Leftovers with no pointer (an older app's orphan, a crash between the flip and the
++/// collection) and the adoption with the app closed before any retirement.
++#[test]
++fn probe_7845_orphans_and_closed_app() {
++    let library = build_library();
++    let mut engine = library.engine();
++    let token = SemanticCancellationToken::new();
++    let next = probe_next_package(&library, &mut engine, 1);
++    let (segment, manifest, digest) = release(&next);
++    engine
++        .install_semantic_vectors(
++            library.install_input(&library.vectors, &segment, &manifest, Some(digest)),
++            &token,
++        )
++        .unwrap();
++    // app closed right after the adoption: a new process opens.
++    drop(engine);
++    let segs = library.vectors.join("segments");
++    std::fs::write(segs.join("0123456789abcdef0123456789abcdef.oxv"), vec![0u8; 4096]).unwrap();
++    std::fs::create_dir_all(library.vectors.join("gen-000099")).unwrap();
++    eprintln!("closed, orphans planted: {}", probe_listing(&library.vectors));
++    let engine = library.engine();
++    engine.open_semantic_artifact(library.input()).unwrap();
++    eprintln!("next launch opened: {}", probe_listing(&library.vectors));
++    search(&engine, PROBE_LINE, &[], SemanticRetrievalMode::SemanticOnly);
++    let report = engine
++        .retire_previous_opened_semantic_generation(dir_string(&library.vectors), &token)
++        .unwrap();
++    eprintln!("retired={} | {}", report.retired, probe_listing(&library.vectors));
++}
++
++/// A second process (a second app instance) still serving the old generation while the
++/// first one retires: the old segment stays mapped there (Windows cannot delete it).
++#[test]
++fn probe_7845_second_reader_holds_old() {
++    let library = build_library();
++    let mut engine = library.engine();
++    let token = SemanticCancellationToken::new();
++    let other = library.engine();
++    other.open_semantic_artifact(library.input()).unwrap();
++    search(&other, PROBE_LINE, &[], SemanticRetrievalMode::SemanticOnly);
++    engine.open_semantic_artifact(library.input()).unwrap();
++    let next = probe_next_package(&library, &mut engine, 1);
++    let (segment, manifest, digest) = release(&next);
++    engine
++        .install_semantic_vectors(
++            library.install_input(&library.vectors, &segment, &manifest, Some(digest)),
++            &token,
++        )
++        .unwrap();
++    search(&engine, PROBE_LINE, &[], SemanticRetrievalMode::SemanticOnly);
++    let report = engine
++        .retire_previous_opened_semantic_generation(dir_string(&library.vectors), &token)
++        .unwrap();
++    eprintln!("retired={} | {} mapped={:?}", report.retired, probe_listing(&library.vectors), probe_mapped(&library.vectors));
++}
