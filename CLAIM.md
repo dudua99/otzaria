@@ -10,3 +10,4 @@ done so far:
 running: gradle :sefariasqlite:jvmTest (local build copy without Android plugin; dl.google.com blocked)
 next: test result, write prbody/lib7988-fix with patch file
 2026-12-22T06:53:30Z progress: patch tests pass (3+2), new arukh test fails without the reader lines; running full :sefariasqlite:jvmTest (local SLbuild copy: Android plugin + compose stub removed, JDK 25 Temurin, LC_ALL=C.UTF-8)
+2026-12-22T06:56:44Z done: prbody/lib7988-fix 0347d64d0732172934f526b45ad745409eb2cb48
