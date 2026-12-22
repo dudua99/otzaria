@@ -127,7 +127,7 @@ void main() {
 
         expect(padding0WithChildren.start, equals(12.0));
         expect(padding0WithoutChildren.start, equals(12.0));
-        expect(padding1.start, equals(24.0)); // 12 + 1 * 12
+        expect(padding1.start, equals(36.0)); // 12 + 1 * 24 (#7855)
 
         // בדיקת לחיצה על צ'ברון הרחבה
         await tester.tap(find.byType(IconButton));

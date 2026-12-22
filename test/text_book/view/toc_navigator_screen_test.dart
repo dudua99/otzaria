@@ -415,6 +415,14 @@ Future<void> main() async {
       await tester.pumpAndSettle();
     }
 
+    // #7855: כותרות בעץ מוזחות 24 פיקסלים לכל רמה, כמו לפני e9f64c5f4.
+    testWidgets('כל רמה בעץ הכותרות מוזחת 24 פיקסלים (#7855)', (tester) async {
+      await pumpToc(tester, rootedToc());
+      double start(String title) => tester.getTopRight(find.text(title)).dx;
+      expect(start('שורש') - start('פרק 0'), 24);
+      expect(start('פרק 0') - start('דף 0-0'), 24);
+    });
+
     testWidgets('נפתח עם ענפים פתוחים: "כווץ הכל"', (tester) async {
       await pumpToc(tester, _buildLargeToc(simanim: 3, seifim: 2));
       expectButton('כווץ הכל');

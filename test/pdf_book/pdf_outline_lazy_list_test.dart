@@ -197,6 +197,19 @@ void main() {
     );
   }
 
+  // #7855: כותרות במתאר ה-PDF מוזחות 24 פיקסלים לכל רמה, כמו בתוכן העניינים.
+  testWidgets('כל רמה במתאר מוזחת 24 פיקסלים (#7855)', (tester) async {
+    outline = [
+      _node('חלק', 1, [
+        _node('סימן', 2, [_node('סעיף', 3)]),
+      ]),
+    ];
+    await pumpOutline(tester);
+    double start(String title) => tester.getTopRight(find.text(title)).dx;
+    expect(start('חלק') - start('סימן'), 24);
+    expect(start('סימן') - start('סעיף'), 24);
+  });
+
   testWidgets('עץ של אלף צמתים בונה רק את השורות שבתצוגה', (tester) async {
     await pumpOutline(tester);
     expect(find.byType(NavTreeTile).evaluate().length, lessThan(60));
