@@ -12,3 +12,4 @@ done so far:
 next: related tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, real shots, prbody
 2026-12-22T09:14:21Z heartbeat
 running: real-app shots build in /home/user/shotsw (upstream/dev f4a5074dc, flutter build linux --debug), harness /root/shots/h/shots_7855_test.dart (book דור המלקטים - מידות, shots 1_regular 2_compact)
+done: prbody/7855-fix 0af878268 (branch fix/toc-heading-compact-density-7855 @ d6da43fda, shots qa-shots/7855-real ad5d55cf0, prbody/7855-shots 0b3ce74fb) 2026-12-22T09:27:42Z
