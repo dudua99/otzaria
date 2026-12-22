@@ -12,3 +12,4 @@ heartbeat: 2026-12-22T12:02:06Z
 done: base bench (5 reps) 6.0.0/7.0.1/7.6.2 on v41 index -> no engine regression, all kinds 30-1150 ms (4 cores)
 running: add 3400 synthetic personal books (InIndex) to hardlinked copy idxp (add_personal7783 example)
 heartbeat: 2026-12-22T12:17:05Z
+done: prbody/7783b-fix 3972434 (NOT READY, engine cleared), wip/fix-7783b fe84fb4 2026-12-22T12:26:08Z
