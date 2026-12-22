@@ -12,3 +12,4 @@ branch feat/offline-send-all-reports-7873 @ 6f3e28850 (test 4cec62664, fix 185a8
 done so far: fail-on-base ok; suites done (branch 4636/10/5 -> after plugin test fix all pass except 2 root-perm + flaky library_release_network_message (passes alone)); analyze/format/ui_lint clean; merge-tree: new conflict only with #7919 (plugin_reports_panel export callback)
 running: real-app shots (local harness ~/shotenv/shots_7873_test.dart, not in repo)
 next: shots before/after, qa-shots/7873-real, prbody/7873-fix
+2026-12-22T07:59:26Z done: prbody/7873-fix fc2f9f85e (branch feat/offline-send-all-reports-7873 @ 6f3e28850, shots qa-shots/7873-real @ 390276e79)
