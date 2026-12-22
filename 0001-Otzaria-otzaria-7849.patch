@@ -1,0 +1,33 @@
+From 9e10787171513d36efdabddc391f5ee2f72ee55a Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 22 Dec 2026 09:18:09 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=AA=20=D7=91?=
+ =?UTF-8?q?=D7=A2=D7=9C=D7=95=D7=AA:=20'=D7=A8=D7=90=D7=A9=20=D7=A0=D7=93?=
+ =?UTF-8?q?=D7=94'=20=D7=95'=D7=A8=D7=90"=D7=A9=20=D7=A2=D7=9C=20=D7=A0?=
+ =?UTF-8?q?=D7=93=D7=94'=20=D7=A9=D7=99=D7=99=D7=9B=D7=99=D7=9D=20=D7=9C?=
+ =?UTF-8?q?=D7=A4=D7=A1=D7=A7=D7=99=20=D7=94=D7=A8=D7=90"=D7=A9=20=D7=A2?=
+ =?UTF-8?q?=D7=9C=20=D7=A0=D7=93=D7=94=20(Otzaria/otzaria#7849)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: dudua99 <99@9900.co.il>
+---
+ data/alias_ownership_cases.tsv | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/data/alias_ownership_cases.tsv b/data/alias_ownership_cases.tsv
+index ce20857..1f39236 100644
+--- a/data/alias_ownership_cases.tsv
++++ b/data/alias_ownership_cases.tsv
+@@ -52,3 +52,7 @@
+ קר"ש	משנה תורה, הלכות קריאת שמע
+ רמב"ם קר"ש	משנה תורה, הלכות קריאת שמע
+ ק"ש	קיצור שלחן ערוך
++ראש נדה	פסקי הראש על נדה
++רא"ש על נדה	פסקי הראש על נדה
++פסקי הראש נדה	פסקי הראש על נדה
++תוספות הראש נדה	תוספות הראש על מסכת נדה
+-- 
+2.43.0
+
