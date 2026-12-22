@@ -12,3 +12,4 @@ wip: wip/fix-4394m 1e6481a85
 done so far: rebase onto dev f25feaa3b (79794952a); test cbe3b4d66 tur_seif_letter_glue_test (fails on 79794952a: 37/118 widths); fix 1e6481a85 (U+00A0 after </b> in markTurSeifTags + withTurSeifSpaces restores on copy; justified/marker_display expectations updated). Measured old vs new 300-1200: alone 37->0, line-start letterRight identical, 12/901 widths letter mid-line w/o extra gap (old: 6)
 running: flutter test -j 1 test/widgets test/printing test/book_common test/text_book on branch and old head 79794952a (worktree ../old), logs /tmp/s_new.log /tmp/s_old.log
 next: shots v44, BODY/REPLY/VERDICT, push branch --force-with-lease (rebase allowed this round)
+2026-12-22T05:49:59Z heartbeat: suites running (logs /tmp/s_new.log /tmp/s_old.log); shots env setup running (apt/WPE/lunar/libjpeg/v44 DB); harness = prbody/4394l-shots harness adapted (sweep 800..1400 step 4, alone letters)
