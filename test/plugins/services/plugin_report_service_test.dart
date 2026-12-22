@@ -601,18 +601,20 @@ void main() {
     });
   });
 
-  group('PluginReportService.buildOfflineSendScript', () {
+  group('PluginReportService.offlineSendBatch', () {
     test('סקריפט Windows נבנה עם CRLF ומכיל את ה-payload והמזהה', () {
       final service = buildService(
         client: MockClient((_) async => http.Response('{}', 200)),
       );
 
-      final script = service.buildOfflineSendScript(
-        [_buildRecord('s-1')],
+      final script = buildOfflineReportScript(
         target: OfflineSendScriptTarget.windows,
+        batches: [
+          service.offlineSendBatch([_buildRecord('s-1')]),
+        ],
       );
 
-      expect(script.fileName, 'otzaria_send_plugin_reports.bat');
+      expect(script.fileName, 'otzaria_send_reports.bat');
       expect(script.content, contains('\r\n'));
       // cmd.exe דורש CRLF — אסור שיישאר \n בודד ללא \r לפניו.
       expect(RegExp(r'[^\r]\n').hasMatch(script.content), isFalse);
@@ -627,12 +629,14 @@ void main() {
         client: MockClient((_) async => http.Response('{}', 200)),
       );
 
-      final script = service.buildOfflineSendScript(
-        [_buildRecord('s-2')],
+      final script = buildOfflineReportScript(
         target: OfflineSendScriptTarget.unix,
+        batches: [
+          service.offlineSendBatch([_buildRecord('s-2')]),
+        ],
       );
 
-      expect(script.fileName, 'otzaria_send_plugin_reports.sh');
+      expect(script.fileName, 'otzaria_send_reports.sh');
       expect(script.content, isNot(contains('\r')));
       expect(script.content, contains("'s-2'"));
     });
