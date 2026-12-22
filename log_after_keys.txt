@@ -1,0 +1,35 @@
+[SHOTS] scen=SKP paths lib=/root/.local/share/otzaria/books
+[SHOTS] shortcuts prev=alt+arrowleft next=""
+[SHOTS] S: settings tab label found=1
+[SHOTS] S: rows with "למיקום"/"(PDF)" = [התאם לרוחב / לעמוד שלם (PDF), חזרה למיקום הקודם]
+[SHOTS] S: rect "חזרה למיקום הקודם" = Rect.fromLTRB(794.6, 109.0, 935.5, 132.0)
+[SHOTS] settings_shortcuts: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready settings_shortcuts window=1400x900
+[SHOTS] open "בראשית": 1 ids=[1]
+[SHOTS] book "בראשית" loaded=true tabs=[TextBookTab:בראשית]
+[SHOTS] K view=CombinedView+SplitedViewScreen top=0 index=0 title="" back=null forward=null focus=Focus
+[SHOTS] K1 after jump 600: top=600 index=600 title="פרק כג" back=0 forward=null focus=Focus
+[SHOTS] K1 after Alt+Left: top=0 index=0 title="" back=null forward=600 focus=Focus
+[SHOTS] K1 after Alt+Right (forward unset): top=0 index=0 title="" back=null forward=600 focus=Focus
+[SHOTS] K2 reader rect=Rect.fromLTRB(0.0, 96.0, 1313.0, 895.0)
+[SHOTS] K2 focus-in-text, after jump 900: top=900 index=900 title="פרק ל" back=0 forward=null focus=Focus
+[SHOTS] K2 after Alt+Left: top=0 index=0 title="" back=null forward=900 focus=Focus
+[SHOTS] K3 after drag-select, jump 1200: top=1200 index=1200 title="פרק לט" back=0 forward=null focus=Focus
+[SHOTS] K3 after Alt+Left: top=0 index=0 title="" back=null forward=1200 focus=Focus
+[SHOTS] K4 forward=alt+arrowright, after Alt+Right: top=1200 index=1200 title="פרק לט" back=0 forward=null focus=Focus
+[SHOTS] K5 prev=ctrl+alt+arrowleft, after plain Alt+Left: top=1500 index=1500 title="פרק מח" back=1200 forward=null focus=Focus
+[SHOTS] K5 after Ctrl+Alt+Left: top=1200 index=1200 title="פרק לט" back=0 forward=1500 focus=Focus
+[SHOTS] K6 Alt+Down segment: before {top=1200 index=1200 title="פרק לט" back=0 forward=1500 focus=Focus} after {top=1201 index=1201 title="פרק לט" back=1200 forward=null focus=Focus}
+[SHOTS] K7 text fields on screen=0
+[SHOTS] K7 editable texts=1
+[SHOTS] K7 in field: caret=8 top=300 index=300 title="פרק יא" back=1202 forward=null focus=Focus
+[SHOTS] K7 after Alt+Left in field: caret=0 text="אבג דהו זחט" top=300 index=300 title="פרק יא" back=1202 forward=null focus=Focus
+[SHOTS] text_book_after_keys: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready text_book_after_keys window=1400x900
+[SHOTS] open "ברכות": 1 ids=[103]
+[SHOTS] book "ברכות" loaded=true tabs=[TextBookTab:ברכות]
+[SHOTS] P view=PageShapeScreen top=400 index=400 title="דף ט." back=0 forward=null focus=PageShapeContentFocus
+[SHOTS] P after jump 400: top=400 index=400 title="דף ט." back=400 forward=null focus=PageShapeContentFocus
+[SHOTS] P after Alt+Left: top=400 index=400 title="דף ט." back=0 forward=null focus=PageShapeContentFocus
+[SHOTS] P after Alt+Right (unset): top=400 index=400 title="דף ט." back=0 forward=null focus=PageShapeContentFocus
+[SHOTS] finished

@@ -1,0 +1,18 @@
+[SHOTS] scen=SP paths lib=/root/.local/share/otzaria/books
+[SHOTS] shortcuts prev=alt+arrowleft next=""
+[SHOTS] S: settings tab label found=1
+[SHOTS] S: rows with "למיקום"/"(PDF)" = [התאם לרוחב / לעמוד שלם (PDF), חזרה למיקום הקודם]
+[SHOTS] S: rect "חזרה למיקום הקודם" = Rect.fromLTRB(794.6, 109.0, 935.5, 132.0)
+[SHOTS] settings_shortcuts: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready settings_shortcuts window=1400x900
+[SHOTS] S2: rect "חזרה למיקום הקודם" = Rect.fromLTRB(794.6, -580.0, 935.5, -557.0)
+[SHOTS] S2: section texts=[פעולות זמינות לקיצור, 21 פעולות זמינות]
+[SHOTS] settings_forward: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready settings_forward window=1400x900
+[SHOTS] open "ברכות": 1 ids=[103]
+[SHOTS] book "ברכות" loaded=true tabs=[TextBookTab:ברכות]
+[SHOTS] P view=PageShapeScreen top=400 index=400 title="דף ט." back=0 forward=null focus=PageShapeContentFocus
+[SHOTS] P after jump 800: top=800 index=800 title="דף טז." back=400 forward=null focus=PageShapeContentFocus
+[SHOTS] P after Alt+Left: top=400 index=400 title="דף ט." back=0 forward=800 focus=PageShapeContentFocus
+[SHOTS] P after Alt+Right (unset): top=400 index=400 title="דף ט." back=0 forward=800 focus=PageShapeContentFocus
+[SHOTS] finished

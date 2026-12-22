@@ -1,0 +1,16 @@
+[SHOTS] scen=S paths lib=/root/.local/share/otzaria/books
+[SHOTS] shortcuts prev=alt+arrowleft next=""
+[SHOTS] S: settings tab label found=1
+[SHOTS] S: rows with "למיקום"/"(PDF)" = [התאם לרוחב / לעמוד שלם (PDF), חזרה למיקום הקודם (PDF)]
+[SHOTS] S: rect "חזרה למיקום הקודם (PDF)" = Rect.fromLTRB(745.7, 109.0, 935.5, 132.0)
+[SHOTS] settings_shortcuts: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready settings_shortcuts window=1400x900
+[SHOTS] S2: add buttons=1
+[SHOTS] S2: ActionButton ancestors=1
+[SHOTS] S2: pick dialog open=1
+[SHOTS] S2: rect "חזרה למיקום הקודם (PDF)" = Rect.fromLTRB(745.7, -580.0, 935.5, -557.0)
+[SHOTS] S2: rect "מעבר קדימה למיקום הבא (PDF)" = Rect.fromLTRB(584.0, 140.5, 848.0, 164.5)
+[SHOTS] S2: dialogs=1 texts with (PDF)=[התאם לרוחב / לעמוד שלם (PDF), חזרה למיקום הקודם (PDF), מעבר קדימה למיקום הבא (PDF)]
+[SHOTS] settings_forward: indexing=[] dialogs=1 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready settings_forward window=1400x900
+[SHOTS] finished
