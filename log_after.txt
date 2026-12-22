@@ -1,0 +1,139 @@
+[SHOTS] pdf loaded=true tabs=[PdfBookTab:mixed sizes]
+[SHOTS] cover: state=PdfBookLoaded mode=PdfLayoutMode.bookView ready=true page=1 tab.page=1 zoom=0.777
+[SHOTS] cover: documentSize=Size(1690.0, 4901.0)
+[SHOTS] cover:   page 1: L=247.0 T=0.0 R=842.0 B=842.0
+[SHOTS] cover:   page 2: L=848.0 T=858.0 R=1268.0 B=1453.0
+[SHOTS] cover:   page 3: L=247.0 T=858.0 R=842.0 B=1700.0
+[SHOTS] cover:   page 4: L=848.0 T=1716.0 R=1690.0 B=2311.0
+[SHOTS] cover:   page 5: L=422.0 T=1716.0 R=842.0 B=2311.0
+[SHOTS] cover:   page 6: L=848.0 T=2327.0 R=1443.0 B=3169.0
+[SHOTS] cover:   page 7: L=0.0 T=2327.0 R=842.0 B=2922.0
+[SHOTS] cover:   page 8: L=848.0 T=3185.0 R=1443.0 B=4027.0
+[SHOTS] cover:   page 9: L=422.0 T=3185.0 R=842.0 B=3780.0
+[SHOTS] cover:   page 10: L=848.0 T=4043.0 R=1443.0 B=4885.0
+[SHOTS] cover:   row T=0: single L=247.0 R=842.0
+[SHOTS] cover:   row T=858: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover:   row T=1716: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover:   row T=2327: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover:   row T=3185: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover:   row T=4043: single L=848.0 R=1443.0
+[SHOTS] cover@goTo1: state=PdfBookLoaded mode=PdfLayoutMode.bookView ready=true page=1 tab.page=1 zoom=0.777
+[SHOTS] cover@goTo1: documentSize=Size(1690.0, 4901.0)
+[SHOTS] cover@goTo1:   page 1: L=247.0 T=0.0 R=842.0 B=842.0
+[SHOTS] cover@goTo1:   page 2: L=848.0 T=858.0 R=1268.0 B=1453.0
+[SHOTS] cover@goTo1:   page 3: L=247.0 T=858.0 R=842.0 B=1700.0
+[SHOTS] cover@goTo1:   page 4: L=848.0 T=1716.0 R=1690.0 B=2311.0
+[SHOTS] cover@goTo1:   page 5: L=422.0 T=1716.0 R=842.0 B=2311.0
+[SHOTS] cover@goTo1:   page 6: L=848.0 T=2327.0 R=1443.0 B=3169.0
+[SHOTS] cover@goTo1:   page 7: L=0.0 T=2327.0 R=842.0 B=2922.0
+[SHOTS] cover@goTo1:   page 8: L=848.0 T=3185.0 R=1443.0 B=4027.0
+[SHOTS] cover@goTo1:   page 9: L=422.0 T=3185.0 R=842.0 B=3780.0
+[SHOTS] cover@goTo1:   page 10: L=848.0 T=4043.0 R=1443.0 B=4885.0
+[SHOTS] cover@goTo1:   row T=0: single L=247.0 R=842.0
+[SHOTS] cover@goTo1:   row T=858: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo1:   row T=1716: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo1:   row T=2327: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo1:   row T=3185: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo1:   row T=4043: single L=848.0 R=1443.0
+[SHOTS] cover_p1: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready cover_p1 window=1400x900
+[SHOTS] cover@goTo2: state=PdfBookLoaded mode=PdfLayoutMode.bookView ready=true page=2 tab.page=2 zoom=0.777
+[SHOTS] cover@goTo2: documentSize=Size(1690.0, 4901.0)
+[SHOTS] cover@goTo2:   page 1: L=247.0 T=0.0 R=842.0 B=842.0
+[SHOTS] cover@goTo2:   page 2: L=848.0 T=858.0 R=1268.0 B=1453.0
+[SHOTS] cover@goTo2:   page 3: L=247.0 T=858.0 R=842.0 B=1700.0
+[SHOTS] cover@goTo2:   page 4: L=848.0 T=1716.0 R=1690.0 B=2311.0
+[SHOTS] cover@goTo2:   page 5: L=422.0 T=1716.0 R=842.0 B=2311.0
+[SHOTS] cover@goTo2:   page 6: L=848.0 T=2327.0 R=1443.0 B=3169.0
+[SHOTS] cover@goTo2:   page 7: L=0.0 T=2327.0 R=842.0 B=2922.0
+[SHOTS] cover@goTo2:   page 8: L=848.0 T=3185.0 R=1443.0 B=4027.0
+[SHOTS] cover@goTo2:   page 9: L=422.0 T=3185.0 R=842.0 B=3780.0
+[SHOTS] cover@goTo2:   page 10: L=848.0 T=4043.0 R=1443.0 B=4885.0
+[SHOTS] cover@goTo2:   row T=0: single L=247.0 R=842.0
+[SHOTS] cover@goTo2:   row T=858: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo2:   row T=1716: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo2:   row T=2327: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo2:   row T=3185: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo2:   row T=4043: single L=848.0 R=1443.0
+[SHOTS] cover_p2: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready cover_p2 window=1400x900
+[SHOTS] cover@goTo4: state=PdfBookLoaded mode=PdfLayoutMode.bookView ready=true page=4 tab.page=4 zoom=0.777
+[SHOTS] cover@goTo4: documentSize=Size(1690.0, 4901.0)
+[SHOTS] cover@goTo4:   page 1: L=247.0 T=0.0 R=842.0 B=842.0
+[SHOTS] cover@goTo4:   page 2: L=848.0 T=858.0 R=1268.0 B=1453.0
+[SHOTS] cover@goTo4:   page 3: L=247.0 T=858.0 R=842.0 B=1700.0
+[SHOTS] cover@goTo4:   page 4: L=848.0 T=1716.0 R=1690.0 B=2311.0
+[SHOTS] cover@goTo4:   page 5: L=422.0 T=1716.0 R=842.0 B=2311.0
+[SHOTS] cover@goTo4:   page 6: L=848.0 T=2327.0 R=1443.0 B=3169.0
+[SHOTS] cover@goTo4:   page 7: L=0.0 T=2327.0 R=842.0 B=2922.0
+[SHOTS] cover@goTo4:   page 8: L=848.0 T=3185.0 R=1443.0 B=4027.0
+[SHOTS] cover@goTo4:   page 9: L=422.0 T=3185.0 R=842.0 B=3780.0
+[SHOTS] cover@goTo4:   page 10: L=848.0 T=4043.0 R=1443.0 B=4885.0
+[SHOTS] cover@goTo4:   row T=0: single L=247.0 R=842.0
+[SHOTS] cover@goTo4:   row T=858: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo4:   row T=1716: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo4:   row T=2327: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo4:   row T=3185: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] cover@goTo4:   row T=4043: single L=848.0 R=1443.0
+[SHOTS] cover_p4: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready cover_p4 window=1400x900
+[SHOTS] cover: arrowLeft page 4 -> 6
+[SHOTS] cover: arrowRight -> 4
+[SHOTS] nocover: state=PdfBookLoaded mode=PdfLayoutMode.bookViewNoCover ready=true page=3 tab.page=3 zoom=0.777
+[SHOTS] nocover: documentSize=Size(1690.0, 4290.0)
+[SHOTS] nocover:   page 1: L=848.0 T=0.0 R=1443.0 B=842.0
+[SHOTS] nocover:   page 2: L=422.0 T=0.0 R=842.0 B=595.0
+[SHOTS] nocover:   page 3: L=848.0 T=858.0 R=1443.0 B=1700.0
+[SHOTS] nocover:   page 4: L=0.0 T=858.0 R=842.0 B=1453.0
+[SHOTS] nocover:   page 5: L=848.0 T=1716.0 R=1268.0 B=2311.0
+[SHOTS] nocover:   page 6: L=247.0 T=1716.0 R=842.0 B=2558.0
+[SHOTS] nocover:   page 7: L=848.0 T=2574.0 R=1690.0 B=3169.0
+[SHOTS] nocover:   page 8: L=247.0 T=2574.0 R=842.0 B=3416.0
+[SHOTS] nocover:   page 9: L=848.0 T=3432.0 R=1268.0 B=4027.0
+[SHOTS] nocover:   page 10: L=247.0 T=3432.0 R=842.0 B=4274.0
+[SHOTS] nocover:   row T=0: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover:   row T=858: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover:   row T=1716: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover:   row T=2574: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover:   row T=3432: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover@goTo1: state=PdfBookLoaded mode=PdfLayoutMode.bookViewNoCover ready=true page=1 tab.page=1 zoom=0.777
+[SHOTS] nocover@goTo1: documentSize=Size(1690.0, 4290.0)
+[SHOTS] nocover@goTo1:   page 1: L=848.0 T=0.0 R=1443.0 B=842.0
+[SHOTS] nocover@goTo1:   page 2: L=422.0 T=0.0 R=842.0 B=595.0
+[SHOTS] nocover@goTo1:   page 3: L=848.0 T=858.0 R=1443.0 B=1700.0
+[SHOTS] nocover@goTo1:   page 4: L=0.0 T=858.0 R=842.0 B=1453.0
+[SHOTS] nocover@goTo1:   page 5: L=848.0 T=1716.0 R=1268.0 B=2311.0
+[SHOTS] nocover@goTo1:   page 6: L=247.0 T=1716.0 R=842.0 B=2558.0
+[SHOTS] nocover@goTo1:   page 7: L=848.0 T=2574.0 R=1690.0 B=3169.0
+[SHOTS] nocover@goTo1:   page 8: L=247.0 T=2574.0 R=842.0 B=3416.0
+[SHOTS] nocover@goTo1:   page 9: L=848.0 T=3432.0 R=1268.0 B=4027.0
+[SHOTS] nocover@goTo1:   page 10: L=247.0 T=3432.0 R=842.0 B=4274.0
+[SHOTS] nocover@goTo1:   row T=0: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover@goTo1:   row T=858: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover@goTo1:   row T=1716: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover@goTo1:   row T=2574: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover@goTo1:   row T=3432: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover_p1: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready nocover_p1 window=1400x900
+[SHOTS] nocover@goTo3: state=PdfBookLoaded mode=PdfLayoutMode.bookViewNoCover ready=true page=3 tab.page=3 zoom=0.777
+[SHOTS] nocover@goTo3: documentSize=Size(1690.0, 4290.0)
+[SHOTS] nocover@goTo3:   page 1: L=848.0 T=0.0 R=1443.0 B=842.0
+[SHOTS] nocover@goTo3:   page 2: L=422.0 T=0.0 R=842.0 B=595.0
+[SHOTS] nocover@goTo3:   page 3: L=848.0 T=858.0 R=1443.0 B=1700.0
+[SHOTS] nocover@goTo3:   page 4: L=0.0 T=858.0 R=842.0 B=1453.0
+[SHOTS] nocover@goTo3:   page 5: L=848.0 T=1716.0 R=1268.0 B=2311.0
+[SHOTS] nocover@goTo3:   page 6: L=247.0 T=1716.0 R=842.0 B=2558.0
+[SHOTS] nocover@goTo3:   page 7: L=848.0 T=2574.0 R=1690.0 B=3169.0
+[SHOTS] nocover@goTo3:   page 8: L=247.0 T=2574.0 R=842.0 B=3416.0
+[SHOTS] nocover@goTo3:   page 9: L=848.0 T=3432.0 R=1268.0 B=4027.0
+[SHOTS] nocover@goTo3:   page 10: L=247.0 T=3432.0 R=842.0 B=4274.0
+[SHOTS] nocover@goTo3:   row T=0: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover@goTo3:   row T=858: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover@goTo3:   row T=1716: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover@goTo3:   row T=2574: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover@goTo3:   row T=3432: leftPage.right=842.0 rightPage.left=848.0 gap=6.0
+[SHOTS] nocover_p3: indexing=[] dialogs=0 nav labels [ספרייה, איתור, עיון, חיפוש, כלים, הגדרות]
+[SHOTS] ready nocover_p3 window=1400x900
+[SHOTS] nocover: arrowLeft page 3 -> 5
+[SHOTS] nocover: arrowRight -> 3
+[SHOTS] finished
