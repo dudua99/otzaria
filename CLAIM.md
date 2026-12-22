@@ -8,3 +8,4 @@ progress 2026-12-22T15:08:15Z: cause PROVEN (v44 category titles תנ״ך/שו״
 next: related suites branch vs base, analyze/format/ui_lint, merge-tree, prbody
 heartbeat: 2026-12-22T15:23:41Z (loop, related suites running: flutter test -j 1 $(files importing category_settings_utils & co))
 heartbeat: 2026-12-22T15:38:44Z (loop, related suites running: flutter test -j 1 $(files importing category_settings_utils & co))
+done: prbody/7834z-fix 2493a06 (branch fix/category-settings-gershayim-7834 @ 5733ce7e7) 2026-12-22T15:49:32Z
