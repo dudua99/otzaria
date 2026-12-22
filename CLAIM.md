@@ -16,3 +16,4 @@ wip: wip/fix-6351e 383f80fbe0ca8ba6a9d4e4ec00b36503558a1b09 (engine-6351e.patch:
 done so far: 4 search tests fail on e5b040a/pass; display tests (2) fail before 3fa8c31/pass; branch full lib suite after 293ec41: 1223 passed 0 failed 36 ignored
 running: full cargo test --release --lib (branch 3fa8c31) -> /tmp/w/eng_branch2.log, clippy; app widget test
 next: base suite on e5b040a, prbody/6351e-fix (BODY = Hebrew engine PR body, VERDICT NOT READY: owner OK / engine release + pin needed)
+done: prbody/6351e-fix 92ee13c43af71b61406293c31137f19b91854129 (2026-12-22T10:41:57Z); wip/6351e 8bf80748f; app feat/phrase-alternative-6351e a0cd6ec3a
