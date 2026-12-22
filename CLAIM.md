@@ -7,3 +7,5 @@ done so far:
 - failing test 40be013ff7 (merge collapses Tur siman rows on dev)
 - fix 730e48aa08 (turSeifAtAnchor + historyEntryOf(anchor) record + describeReadingAnchor)
 next: related tests branch vs base, ui_lint, merge-tree, write prbody
+heartbeat 2026-12-22T09:23:55Z: branch suite running (284 files importing touched files, flutter test -j 1, log /tmp only); merge-tree vs 37 open PRs: no new conflicts; ui_lint exit 0
+next: base suite, prbody
