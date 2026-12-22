@@ -11,5 +11,7 @@ done so far:
 - base e5b040a suite 1219/0/36; branch+QA 1233/0/36; clippy 2 pre-existing warnings only; fmt ok
 - PDF regression proven: typed word 3 matches on e5b040a, 0 with 0001-0004
 - app: dart format/analyze clean, ui_lint --check ok
-next: combo run (7625e on top: only test-file append conflict) in progress -> app flutter tests with OTZARIA_SEARCH_ENGINE_LIBRARY_PATH=lib built from wip series; write prbody/6351e-qa
-heartbeat: 2026-12-22T12:27:47Z
+- combo 6351e+7625e (7625e on top, only trivial append conflict in search_engine_tests.rs): 1240/0/36 incl. new qa_locate_with_multi_word_alternative_matches_the_stream
+- e2e Dart test (scratch, wip qa_tmp_dart): QA lib -> search t1,t2 + PDF typed 3/phrase 4; original patch lib -> PDF typed 0/phrase 0
+next: app suites running on branch (flutter test -j 1 test/search test/pdf_book test/history test/library/view with OTZARIA_SEARCH_ENGINE_LIBRARY_PATH=lib from wip series; needs apt libgtk-3-dev) then same on upstream/dev; then write prbody/6351e-qa
+heartbeat: 2026-12-22T12:37:53Z
