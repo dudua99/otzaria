@@ -2,3 +2,4 @@
 instructions: WORKER.md + FIX.md + notes/DIG22.md + notes/in/6938.md
 wip: wip/fix-6938z (none yet)
 next: read notes
+2026-12-22T18:00:00Z done: prbody/6938z-fix 077bf981bc
