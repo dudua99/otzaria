@@ -8,5 +8,8 @@ done so far:
 - FOUND BUG: PDF word highlight (HighlightMatcher.find_pdf_word_matches via generate_index_highlight_pattern) returns NOTHING when a multi-word alternative exists (from_alternatives has no pdf_word_slots) -> fixed in 0005 + test multi_word_alternative_paints_pdf_words
 - QA tests (0006): global slop, any_order (limitation confirmed), word in phrase+query, two phrase positions, options shift, count, single-word identical: all pass
 - app branch feat/phrase-alternative-6351e a0cd6ec3a = exact revert of 20aae0e80 (#7444)
-next: full suite + clippy running (logs /tmp, rerun: cd rust && cargo test --release --lib); base e5b040a suite + fail-on-base of 0005 test; apply 7625e patch together; app flutter tests; write prbody/6351e-qa
-heartbeat: 2026-12-22T12:11:37Z
+- base e5b040a suite 1219/0/36; branch+QA 1233/0/36; clippy 2 pre-existing warnings only; fmt ok
+- PDF regression proven: typed word 3 matches on e5b040a, 0 with 0001-0004
+- app: dart format/analyze clean, ui_lint --check ok
+next: combo run (7625e on top: only test-file append conflict) in progress -> app flutter tests with OTZARIA_SEARCH_ENGINE_LIBRARY_PATH=lib built from wip series; write prbody/6351e-qa
+heartbeat: 2026-12-22T12:27:47Z
