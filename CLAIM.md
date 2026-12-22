@@ -14,3 +14,4 @@ running: flutter test -j 1 test/widgets test/printing test/book_common test/text
 next: shots v44, BODY/REPLY/VERDICT, push branch --force-with-lease (rebase allowed this round)
 2026-12-22T05:49:59Z heartbeat: suites running (logs /tmp/s_new.log /tmp/s_old.log); shots env setup running (apt/WPE/lunar/libjpeg/v44 DB); harness = prbody/4394l-shots harness adapted (sweep 800..1400 step 4, alone letters)
 2026-12-22T05:57:15Z heartbeat: suites still running; shots BEFORE run (worktree /home/user/sh @79794952a, harness integration_test/shots_4394m_test.dart, run script run_phase.sh, logs /tmp/shots)
+2026-12-22T06:14:35Z progress: real shots done qa-shots/4394m-real @ 5b036b354 (before 48/151 widths alone, after 0/151; v44, טור או"ח א). suites still running (/tmp/s_new.log /tmp/s_old.log). next: BODY/REPLY/VERDICT/REPORT, push branch with --force-with-lease, prbody
