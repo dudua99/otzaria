@@ -10,3 +10,4 @@ heartbeat: 2026-12-22T06:45:05Z
 - scale test history: expectation from ypl 0bbd5d43f (doc width = max page.right); 300+6+700 keeps that intent
 running: suites (t86 list) on ../q86 and ../base-dev
 next: harness for mixed-size PDF (PdfBook(path), SetLayoutMode bookView/bookViewNoCover via context.read<PdfBookBloc>), shots before/after
+heartbeat: 2026-12-22T07:00:07Z (loop)
