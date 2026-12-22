@@ -11,3 +11,9 @@ heartbeat: 2026-12-22T06:45:05Z
 running: suites (t86 list) on ../q86 and ../base-dev
 next: harness for mixed-size PDF (PdfBook(path), SetLayoutMode bookView/bookViewNoCover via context.read<PdfBookBloc>), shots before/after
 heartbeat: 2026-12-22T07:00:07Z (loop)
+heartbeat: 2026-12-22T07:01:35Z
+- real app done: qa-shots/7986-real @ eab9615dc (before dev / after 54ee5282d, mixed_sizes.pdf + harness inside). before gaps -169/428/-241/181, after 6.0 all rows, spine x 842..848
+- analyze/format clean, ui_lint 0 new, no new conflicts vs 36 open PRs
+- draft BODY in /tmp/w/pb86 (local)
+running: suites t86 (139 files) branch vs dev, ~half done
+next: counts into BODY, VERDICT, push prbody/7986-qa
