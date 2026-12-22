@@ -12,3 +12,8 @@ heartbeat: 2026-12-22T05:58:49Z
 running: suite 172 files on ../q87 (combo) and ../base-dev
 next: analyze/format/ui_lint, merge-tree vs open PRs, real-app: settings shortcuts rows before/after + Alt+Left in text book
 heartbeat: 2026-12-22T06:13:58Z (loop)
+heartbeat: 2026-12-22T06:19:52Z
+- real app (Linux Xvfb, lib v44) BEFORE dev f25feaa3b vs AFTER 5eb4b6022: Alt+Left back works on branch (normal, focus-in-text, after drag-select, page shape), Alt+Right only when set, custom ctrl+alt+left honoured, Alt+Down segment intact, text field caret keeps Alt+Left; dev = no-op. Harness /tmp/w/h87 (local) -> will be in prbody REPORT
+- analyze/format clean, ui_lint 0 new, no new conflicts vs 32 open PRs, no open PR uses Alt+Left/Right
+running: suites 172 files on combo (q87 = branch + #7995) and dev
+next: settings shots before/after, push qa-shots/7987-real, prbody/7987-qa
