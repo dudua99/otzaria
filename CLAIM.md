@@ -15,3 +15,5 @@ next: gradle test (needs LANG=C.UTF-8), fail-on-base, run applyBookBaseTexts on 
 heartbeat: 2026-12-22T10:13:44Z
 done so far: gradle (LANG=C.UTF-8, JDK25 /tmp) BookBaseTextsTest 6/6 on patch; on test-only (fix reverted) 6 tests 1 fail (expected {1=[2,2,2],4=[0]} was {1=[0,0,0],4=[0]}). Real applyBookBaseTexts on v44 copy (+leadsShelf column) with real csv: +1878 p2 (1181+697), rerun no change, 76ms. check7_provenance PASS before/after (5346->5348 pairs). narrowDeclaredBasesToSeif on patched copy: demoted 0 for these books. All 1878 links: siman of commentary Seifim entry == SA siman.
 next: app path probe (wip/7850 zz_probe_7850_test.dart) on patched copy with Flutter 3.50.1, then write prbody/7850-qa
+done: prbody/7850-qa c7526309941cb2b3dda246328b45a12de68dbc77
+time: 2026-12-22T10:22:46Z
