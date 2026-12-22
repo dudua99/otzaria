@@ -3,3 +3,8 @@ claim fix-7625e
 instructions: notes/7625e.md + notes/7625t.md + prbody/7625t-fix
 wip: wip/7625e (none yet)
 next: clone otzaria_search_engine main, apply engine-7625t.patch from wip/fix-7625t
+2026-12-22T08:01:50Z progress:
+wip: wip/7625e ddb0fc8
+done so far: engine main = v7.6.2 e5b040a (no move); 7625t patch applies cleanly; measurement harness written
+running: cargo test --release --lib locate_ (first build of the engine, ~15+ min)
+next: run measurement on library v41 index (~/.local/share/otzaria/index, see SHOTS.md for download) ; then variants advanced/fuzzy/regex + FRB codegen
