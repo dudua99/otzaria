@@ -6,3 +6,6 @@ instructions: QA.md + notes/7860.md + notes/in/7860.md
 wip: -
 done so far: -
 next: read QA.md, fetch branch, verify fail-on-base / suite / analyze / merge-tree
+heartbeat: 2026-12-22T09:39:19Z
+done so far: fail-on-base: 2 of 3 new tests fail on dev f4a5074dc (Expected חסד Actual צדקה), 1 passes
+next: 24 related files on branch + base (running)
