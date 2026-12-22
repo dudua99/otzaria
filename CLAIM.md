@@ -18,3 +18,4 @@ next: shots v44, BODY/REPLY/VERDICT, push branch --force-with-lease (rebase allo
 2026-12-22T06:19:11Z heartbeat: BODY/REPLY/REPORT drafted locally; waiting for suites (~4700/7600)
 2026-12-22T06:28:54Z heartbeat: suites ~5600/7600
 2026-12-22T06:38:43Z heartbeat: suites ~6560/7600, no failures on branch so far
+2026-12-22T06:44:21Z done: prbody/4394m-fix 008f134 (READY; branch feat/commentary-marker-spacing-4394f force-with-lease 88312a65c -> 1e6481a85; shots qa-shots/4394m-real @ 5b036b354)
