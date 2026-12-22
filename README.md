@@ -1,0 +1,1 @@
+engine-7625t.patch: git format-patch on otzaria_search_engine 7.6.2 (pub.dev tarball, own commit as base). Apply: unpack 7.6.2, git init + commit, git am engine-7625t.patch. Test: cd rust && cargo test --release --lib locate_
