@@ -1,0 +1,30 @@
+From dbc9af4d2a95d6c96772ae8bac5d9b99b503f2a7 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 12:23:55 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=AA=20=D7=9B?=
+ =?UTF-8?q?=D7=99=D7=A0=D7=95=D7=99:=20'=D7=A8=D7=9F=20=D7=A2"=D7=96'=20?=
+ =?UTF-8?q?=D7=A9=D7=99=D7=99=D7=9A=20=D7=92=D7=9D=20=D7=9C=D7=A8"=D7=9F?=
+ =?UTF-8?q?=20=D7=A2=D7=9C=20=D7=A2=D7=91=D7=95=D7=93=D7=94=20=D7=96=D7=A8?=
+ =?UTF-8?q?=D7=94=20(Otzaria/otzaria#8089)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: dudua99 <99@9900.co.il>
+---
+ data/literal_alias_cases.tsv | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/data/literal_alias_cases.tsv b/data/literal_alias_cases.tsv
+index 47a551c..4d3b7a4 100644
+--- a/data/literal_alias_cases.tsv
++++ b/data/literal_alias_cases.tsv
+@@ -220,3 +220,5 @@
+ לבושי מרדכי על חושן משפט	לבושי מרדכי חו"מ
+ לבושי מרדכי על יורה דעה	לבושי מרדכי יו"ד
+ שולחן ערוך, אבן העזר	שולחן ערוך אה"ע
++רן על עבודה זרה	רן ע"ז
++חידושי הרן על עבודה זרה	רן ע"ז
+-- 
+2.43.0
+

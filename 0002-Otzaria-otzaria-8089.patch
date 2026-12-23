@@ -1,0 +1,36 @@
+From 7010062d391bb2d85f877877777d9ce54813b100 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 12:24:03 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=9B=D7=99=D7=A0=D7=95=D7=99=D7=99=D7=9D:?=
+ =?UTF-8?q?=20'=D7=A8=D7=9F=20=D7=A2"=D7=96'=20=D7=92=D7=9D=20=D7=9C=D7=A8?=
+ =?UTF-8?q?"=D7=9F=20=D7=A2=D7=9C=20=D7=A2=D7=91=D7=95=D7=93=D7=94=20?=
+ =?UTF-8?q?=D7=96=D7=A8=D7=94=20(Otzaria/otzaria#8089)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+'רן ע"ז' היה שייך רק לחידושי הר"ן על עבודה זרה, ולר"ן על עבודה זרה היה רק
+'רן על ע"ז'. באוצריא כינוי מדויק של ספר אחד גובר על כינוי של ספר אחר בלי
+מילת הקישור "על", ולכן איתור "רן עז לה" לא מצא את הר"ן על עבודה זרה כלל,
+והציג רק ר"ן על נדרים דף עז. הכינוי משותף עכשיו לשני הספרים, כמו 'רן על ע"ז'.
+
+Signed-off-by: dudua99 <99@9900.co.il>
+---
+ data/acronymizer.sql | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/data/acronymizer.sql b/data/acronymizer.sql
+index 2379af5..befcd9e 100644
+--- a/data/acronymizer.sql
++++ b/data/acronymizer.sql
+@@ -88821,6 +88821,7 @@ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65036,4876,61755);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65037,2208,61756);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65038,2208,61757);
+ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65039,2208,61758);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65040,5706,33151);
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(1,'collective','רמבם על משנה','פירוש המשניות');
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(2,'collective','רמבם על משנה','פרוש המשניות');
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(3,'collective','רמבם על משנה','פיהמ');
+-- 
+2.43.0
+
