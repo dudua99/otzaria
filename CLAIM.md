@@ -18,3 +18,4 @@ next: same experiment through the REAL attached-DB engine batch path (LibraryLin
 - fix branch fix/attached-library-double-index-8045 @ 39e6d275b (test 2dbb7e420 + fix: skip reopen in LibraryBloc refresh while isIndexing)
 - experiments on wip/fix-8045j 3e88abe84
 next: related tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
+2026-12-23T14:04:30Z heartbeat: branch suite done (3796 pass/1 skip/5 fail incl 3 support files); base suite running: bash /tmp/w/env/t8045.sh (second half)
