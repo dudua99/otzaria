@@ -4,6 +4,7 @@ import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'bindings.dart';
 import 'errors.dart';
@@ -195,6 +196,11 @@ class ShaperFont {
   int? _fieldsPerGlyph;
   final Map<String, (Pointer<Uint8>, int)> _encodedStrings = {};
   bool _disposed = false;
+
+  /// Bytes of native scratch this font keeps between [shape] calls.
+  @visibleForTesting
+  int get retainedScratchBytes =>
+      _textCapacity * 2 + _outCapacityRecords * (_fieldsPerGlyph ?? 0) * 4;
 
   /// Shapes one run of text.
   ///
