@@ -5,3 +5,9 @@ what: #8037/#6826 round 2 — thumb must not move when only the height estimate 
 instructions: FIX.md + notes/8037r.md (+ prbody/8037s-fix, wip/fix-8037s)
 wip: wip/fix-8037r (none yet)
 next: read 8037s results, set up env
+heartbeat: 2026-12-23T14:01:30Z
+wip: wip/fix-8037r a84a4b239
+done so far:
+- failing test bb679ed0b (2 tests '#8037' in test/widgets/scrollable_positioned_list_scrollbar_test.dart) fails on dev 5d9aabf7e
+- fix in _updateMetrics/_shownProgress: metrics-only change (no scroll this frame, anchor same) keeps the shown ratio; movement = proportional toward edges; drag/viewport change = physical. all 65 tests pass
+next: extra tests (wheel after open, track click, Home/End, resize), then real-app measurement attempt, analyze/format/ui_lint, merge-tree
