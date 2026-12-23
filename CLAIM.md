@@ -14,3 +14,4 @@ next: temp checks of jumpTo index / scrollTo after deviation, related suite bran
 update 2026-12-23T15:25:09Z (99-U10): FOUND+FIXED 2nd defect: with a large deviation (Tur 114px) a click just below the thumb moved the text BACK (test: 2000->1888). commits a2e79ef0f test + 91b2007c2 fix (track position mapped through the deviation; identity without deviation). branch head 91b2007c2, scrollbar file 76/76. analyze/format clean, ui_lint 0 new, merge-tree vs 39 open PRs: no new conflict.
 RUNNING: bash /tmp/w/suite.sh (218 related files, branch then base, -j 2). list = grep of the scrollbar users in test/.
 next: suite counts, prbody/8037t-qa (BODY from prbody/8037r-fix + the 2 QA fixes)
+heartbeat: 2026-12-23T15:33:19Z (loop, related suite running)
