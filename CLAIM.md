@@ -8,3 +8,4 @@ next: install flutter /opt/flutter 3.50.1, write failing tests on 5e3b3bbf1 (mer
 progress 2026-12-23T23:19:44Z: tests commit 8b1bbc25e (fail on base: 8), fix commit 0f20488c2 on wip/fix-7883s; 7 targeted files pass.
 next: related suite (test/tools test/tabs test/workspaces test/plugins test/navigation test/core/windowing), then real app shots, then prbody
 heartbeat: 2026-12-23T23:34:53Z (loop)
+progress 0.000000Tprogress 2026-12-23T23:42:00Z: fix on wip/fix-7883s cb0bebf8f; full related suites running (branch /tmp/w7883 and base upstream/dev: flutter test -j 2 test/tools test/tabs test/workspaces test/plugins test/navigation test/core/windowing test/settings/panels). Linux app env ready. next: compare suites, real-app run before=c34388b53 after=head, write prbody/7883s-fix
