@@ -54,3 +54,4 @@ running: 144 related files (/tmp/w/related2.txt = 35 + importers of combined_boo
 next: counts, analyze/ui_lint, conflicts with open PRs, BODY/VERDICT
 heartbeat: 2026-12-23T14:34:15Z waiting for 144-file run
 heartbeat: 2026-12-23T14:46:34Z waiting for 144-file run; BODY/VERDICT drafted
+done: prbody/8036a-fix a8e55f61f0cbe31daa0ef36d12f37924dd99f6d8 (branch fix/first-arrow-selects-passage-8036 @ 0b8a44a67, READY)
