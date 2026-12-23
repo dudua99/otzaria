@@ -8,6 +8,7 @@ import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
 import 'package:otzaria/text_book/bloc/text_book_event.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
+
 import '../../helpers/memory_settings_cache.dart';
 
 class _StubTextBookBloc extends Bloc<TextBookEvent, TextBookState>
