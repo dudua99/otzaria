@@ -9,3 +9,4 @@ done so far:
 plan: keep dev's detection/TOC plan/global search; extra step in _multiWordResults: shorter exact name (namesBookExactly) + numeral tail -> separate TOC request; add only full (non-partial, all tokens) locations, ranking key verifiedLocation after directNameMatch; skip when detection has exact title/alias
 next: final real-DB run (gone must be 0; was 0 after cap fix), timing alternating, suites -j1 branch+base, ui_lint, BODY/VERDICT
 heartbeat: 2026-12-23T23:30:22Z
+heartbeat: 2026-12-23T23:47:25Z (loop, suites running)
