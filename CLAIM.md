@@ -18,3 +18,5 @@ heartbeat: 2026-12-23T15:33:19Z (loop, related suite running)
 heartbeat: 2026-12-23T15:40:09Z (loop, related suite /tmp/w/suite.sh running)
 heartbeat: 2026-12-23T15:48:22Z (loop, related suite running)
 heartbeat: 2026-12-23T15:55:12Z (loop, related suite /tmp/w/suite.sh running)
+
+done: prbody/8037t-qa daf4afe2a (READY; branch fix/scrollbar-thumb-stable-on-estimate-8037 @ 91b2007c2, 2 QA fixes) 2026-12-23T15:56:44Z
