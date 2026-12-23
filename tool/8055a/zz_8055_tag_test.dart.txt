@@ -1,0 +1,225 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/book_protection/models/book_protection.dart';
+import 'package:otzaria/core/app_paths.dart';
+import 'package:otzaria/data/data_providers/book_composite_key.dart';
+import 'package:otzaria/data/data_providers/file_system_data_provider.dart';
+import 'package:otzaria/data/data_providers/file_system_library_provider.dart';
+import 'package:otzaria/data/data_providers/library_provider.dart';
+import 'package:otzaria/data/data_providers/library_provider_manager.dart';
+import 'package:otzaria/data/repository/text_book_repository.dart';
+import 'package:otzaria/library/models/library.dart';
+import 'package:otzaria/models/book_source.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/models/link_types.dart';
+import 'package:otzaria/models/links.dart';
+import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_event.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/personal_notes/bloc/personal_notes_bloc.dart';
+import 'package:otzaria/personal_notes/bloc/personal_notes_event.dart';
+import 'package:otzaria/personal_notes/bloc/personal_notes_state.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/settings/engine/settings_bloc.dart';
+import 'package:otzaria/settings/engine/settings_event.dart';
+import 'package:otzaria/settings/engine/settings_state.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/bloc/tabs_state.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
+import 'package:otzaria/text_book/bloc/text_book_event.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/models/book_notes.dart';
+import 'package:otzaria/text_book/utils/reading_position.dart';
+import 'package:otzaria/text_book/view/page_shape/page_shape_screen.dart';
+import 'package:otzaria/text_book/view/page_shape/simple_text_viewer.dart';
+import 'package:otzaria/text_book/view/page_shape/utils/commentary_sync_helper.dart';
+
+import '../../../test_helpers/memory_cache_provider.dart';
+
+final _fx = jsonDecode(File(Platform.environment['EH_FIXTURE']!).readAsStringSync()) as Map<String, dynamic>;
+final _texts = (_fx['texts'] as Map<String, dynamic>).map((k, v) => MapEntry(k, (v as List).cast<String>()));
+const _mainTitle = 'שולחן ערוך, אבן העזר';
+const _left = 'חלקת מחוקק';
+const _right = 'בית שמואל';
+const _bottom = 'באר הגולה על שולחן ערוך אבן העזר';
+const _all = [_left, _right, _bottom];
+final _content = _texts[_mainTitle]!;
+final _links = [
+  for (final l in (_fx['links'] as List))
+    Link(heRef: '', index1: (l[0] as int) + 1, path2: '${l[1]}.txt', index2: (l[2] as int) + 1,
+      connectionType: LinkTypes.commentary, targetCategoryId: 1, targetFileType: 'txt'),
+];
+
+Finder _commentaryViewer() => find.byWidgetPredicate((w) => w is SimpleTextViewer && !w.isMainText);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() => Settings.init(cacheProvider: MemoryCacheProvider()));
+
+  testWidgets('8055 real data on 0.9.98.3', (tester) async {
+    final root = Directory.systemTemp.createTempSync('8055t-');
+    AppPaths.debugOverrideDataRootPath(root.path);
+    LibraryProviderManager.instance.resetForTesting();
+    FileSystemLibraryProvider.instance.seedKeyToPathForTesting(keyToPath: const {}, libraryPath: root.path);
+    tester.view.physicalSize = const Size(1920, 1020);
+    tester.view.devicePixelRatio = 1.25;
+    addTearDown(tester.view.reset);
+    final provider = _FakeProvider();
+    LibraryProviderManager.instance.seedMappingsForTesting(
+      mapping: {for (final t in _all) BookCompositeKey.create(title: t, categoryId: 1, fileType: 'txt'): provider},
+      providers: [provider],
+    );
+    final book = TextBook(title: _mainTitle);
+    final rp = ValueNotifier<ReadingPosition?>(null);
+    final bloc = TextBookBloc(
+      readingPosition: rp,
+      initialState: TextBookInitial.named(book, 0, false, _all, showPageShapeView: true),
+      repository: _Repo(),
+      protectionLoader: (_) async => BookProtection.none,
+      bookNotesLoader: (_) async => BookNotes.empty,
+      quickPreviewLoader: (_, _, {categoryId, fileType, preferSource = BookSource.official}) async => null,
+    );
+    final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
+    tab.lines.position.addListener(() => rp.value = tab.lines.position.value);
+    final settings = _S(SettingsState.initial());
+    final notes = _N(const PersonalNotesState.initial());
+    final tabs = _T(TabsState(tabs: [tab], currentTabIndex: 0));
+    final nav = _Nav(const NavigationState(currentScreen: Screen.reading));
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await bloc.close();
+      AppPaths.debugOverrideDataRootPath(null);
+      LibraryProviderManager.instance.resetForTesting();
+    });
+    await tester.pumpWidget(MultiBlocProvider(
+      providers: [
+        BlocProvider<TextBookBloc>.value(value: bloc),
+        BlocProvider<SettingsBloc>.value(value: settings),
+        BlocProvider<PersonalNotesBloc>.value(value: notes),
+        BlocProvider<TabsBloc>.value(value: tabs),
+        BlocProvider<NavigationBloc>.value(value: nav),
+      ],
+      child: MaterialApp(home: Scaffold(body: PageShapeScreen(
+        openBookCallback: (_) {},
+        tab: tab,
+        defaultsLoader: (book, available) async => (
+          commentators: const <String, String?>{'left': _left, 'right': _right, 'bottom': _bottom, 'bottomRight': null},
+          visibility: const <String, bool>{'left': true, 'right': true, 'bottom': true, 'bottomRight': false},
+        ),
+      ))),
+    ));
+    bloc.add(const LoadContent(fontSize: 18, showSplitView: false, removeNikud: false, loadCommentators: false));
+    await _pumpUntil(tester, () => bloc.state is TextBookLoaded);
+    bloc.add(const UpdateAvailableCommentators(_all, []));
+    await _pumpUntil(tester, () => _commentaryViewer().evaluate().length == 3);
+    expect(_commentaryViewer(), findsNWidgets(3));
+    final main = find.byWidgetPredicate((w) => w is SimpleTextViewer && w.isMainText);
+    final failures = <String>[];
+    final targets = [1500, 1640, 1700, 1800, 1900, 2000, 2100, 2200, 2300];
+    for (var step = 0; step < targets.length; step++) {
+      unawaited(tab.lines.jumpToLine(targets[step]));
+      for (var i = 0; i < 10; i++) { await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30))); await tester.pump(const Duration(milliseconds: 100)); }
+      final st = bloc.state as TextBookLoaded;
+      final sorted = [...st.visibleIndices]..sort();
+      final reference = st.selectedIndex ?? sorted[(sorted.length / 3).floor()];
+      final mp = tester.widget<SimpleTextViewer>(main).positionsListener?.itemPositions.value.map((p) => p.index).toList();
+      final row = StringBuffer('step=$step ref=$reference vis=${st.visibleIndices} sel=${st.selectedIndex} mainpos=$mp');
+      for (final name in _all) {
+        final expected = CommentarySyncHelper.getCommentaryTargetIndex(
+          linksForCommentary: _links.where((l) => l.path2 == '$name.txt').toList(),
+          logicalMainIndex: CommentarySyncHelper.getLogicalIndex(reference, _content));
+        final viewer = tester.widgetList<SimpleTextViewer>(_commentaryViewer()).where((w) => w.bookTitle == name).firstOrNull;
+        if (viewer == null) { row.write(' | $name exp=$expected NO-VIEWER'); continue; }
+        final positions = viewer.positionsListener!.itemPositions.value
+            .where((p) => p.itemLeadingEdge < 1 && p.itemTrailingEdge > 0).map((p) => p.index).toList()..sort();
+        final ok = expected == null || positions.contains(expected);
+        row.write(' | $name exp=$expected vis=${positions.isEmpty ? '-' : '${positions.first}..${positions.last}'}${ok ? '' : ' MISS'}');
+        if (!ok) failures.add('step $step $name ref=$reference exp=$expected vis=$positions');
+      }
+      // ignore: avoid_print
+      print(row);
+    }
+    expect(failures, isEmpty);
+  });
+}
+
+Future<void> _pumpUntil(WidgetTester tester, bool Function() done) async {
+  for (var i = 0; i < 400 && !done(); i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
+class _Repo extends TextBookRepository {
+  _Repo() : super(fileSystem: FileSystemData.instance);
+  @override
+  Future<String> getBookContent(TextBook book) async => _content.join('\n');
+  @override
+  Future<BookContentRange?> getBookContentRange(TextBook book, {required int startLine, required int endLine, int? maxChars, bool budgetFromEnd = false}) async => null;
+  @override
+  Future<bool> supportsContinuousReadingMode(TextBook book) async => false;
+  @override
+  Future<List<TocEntry>> getTableOfContents(TextBook book) async => const [];
+  @override
+  Future<List<Link>> getBookLinksInRange(TextBook book, {required int startIndex, required int endIndex, Iterable<String>? targetBookTitles}) async => _links;
+}
+
+class _FakeProvider implements LibraryProvider {
+  @override
+  String get displayName => 'Fake';
+  @override
+  bool get isInitialized => true;
+  @override
+  int get priority => 0;
+  @override
+  String get providerId => 'fake';
+  @override
+  String get sourceIndicator => 'T';
+  @override
+  Future<Library> buildLibraryCatalog(Map<String, Map<String, dynamic>> metadata, String rootPath) async => throw UnimplementedError();
+  @override
+  Future<List<Link>> getAllLinksForBook(String title, int categoryId, String fileType) async => const [];
+  @override
+  Future<Set<String>> getAvailableBookTitles() async => {for (final t in _all) '$t|1|txt'};
+  @override
+  Future<String?> getBookText(String title, int categoryId, String fileType, {BookSource preferSource = BookSource.official}) async => _texts[title]!.join('\n');
+  @override
+  Future<List<TocEntry>?> getBookToc(String title, int categoryId, String fileType, {BookSource preferSource = BookSource.official}) async => const [];
+  @override
+  Future<String> getLinkContent(Link link) async => '';
+  @override
+  Future<bool> hasBook(String title, int categoryId, String fileType) async => true;
+  @override
+  Future<void> initialize() async {}
+  @override
+  Future<Map<String, List<Book>>> loadBooks(Map<String, Map<String, dynamic>> metadata) async => const {};
+}
+
+class _S extends Bloc<SettingsEvent, SettingsState> implements SettingsBloc {
+  _S(super.s) { on<SettingsEvent>((e, emit) {}); }
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+class _N extends Bloc<PersonalNotesEvent, PersonalNotesState> implements PersonalNotesBloc {
+  _N(super.s) { on<PersonalNotesEvent>((e, emit) {}); }
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+class _T extends Bloc<TabsEvent, TabsState> implements TabsBloc {
+  _T(super.s) { on<TabsEvent>((e, emit) {}); }
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+class _Nav extends Bloc<NavigationEvent, NavigationState> implements NavigationBloc {
+  _Nav(super.s) { on<NavigationEvent>((e, emit) {}); }
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
