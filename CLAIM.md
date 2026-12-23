@@ -19,3 +19,6 @@ next: (1) ui_lint + merge-tree vs dev and vs PR #7801 (branch fix/default-commen
 
 takeover: 2026-12-23T14:43:14Z from a9f5fe701badff8780b7982b714a8203999d7561 by worker 99-U7
 next: continue from next: (1) above
+
+update 2026-12-23T14:43:58Z (99-U7): rebased wip onto upstream/dev 21adc85ec cleanly (local branch fix/sibling-commentators-by-year-8012 560712bae); merge-tree vs PR #7801 head clean (no file overlap). installing flutter.
+next: tests+analyze+ui_lint on rebased, then shots per SHOTS.md, then prbody.
