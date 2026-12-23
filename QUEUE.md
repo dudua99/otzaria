@@ -1,6 +1,6 @@
 7372x qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 7372w: link_problem field + "קישור חסר כאן" (#7372, #7976), contract vs the site PRs. Read notes/7372x.md FIRST. Result prbody/7372x-qa. No PR, no comments.)
 8054p qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8054o, small: the title of a commentator preview opens the book. Read notes/8054p.md FIRST. Result prbody/8054p-qa. No PR, no comments.)
-8052q qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8052i: official books removed from the library are removed from the index; risk = mass deletion. Read notes/8052q.md FIRST. Result prbody/8052q-qa. No PR, no comments.)
+DONE 8052q qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8052i: official books removed from the library are removed from the index; risk = mass deletion. Read notes/8052q.md FIRST. Result prbody/8052q-qa. No PR, no comments.) [PR #8109]
 8045j bug (23.12 TOP PRIORITY 0.9.99 — #8045 round 2: the attached library was indexed 5 times, runs chained with 0 s between; reproduce on the tag. Read notes/8045j.md FIRST. Result prbody/8045j-fix. No PR, no comments.)
 DONE(23.12 NOT READY -> 8045j) 8045i bug (23.12 TOP PRIORITY 0.9.99 — #8045 slow indexing: the attached library was indexed twice in a row. Read notes/new2312b.md section 8045i FIRST. Result prbody/8045i-fix. No PR, no comments.)
 DONE(23.12 already fixed by #7213; issue closed) 8061n bug (23.12 TOP PRIORITY 0.9.99 — #8061 print: notes cannot be included. Read notes/new2312b.md section 8061n FIRST. Result prbody/8061n-fix. No PR, no comments.)
