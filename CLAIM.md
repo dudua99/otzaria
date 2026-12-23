@@ -27,3 +27,5 @@ update 2026-12-23T12:41:53Z (99-U8): patch written in /tmp/w/sl (SefariaSiddurSo
 update 2026-12-23T12:51:08Z (99-U8): SefariaSiddurSongOfSongsLayoutTest 6/6 + SefariaMekhiltaTextCorrectionTest 9/9 pass (gradle :sefariasqlite:jvmTest, JDK25, LC_ALL=C.UTF-8, -I /tmp/w/mirror.init.gradle). next: run on real v44 lines 969-984 (temp test), full sefariasqlite suite, format-patch, prbody
 
 update 2026-12-23T12:52:50Z (99-U8): real v44 lines 969-984 through the Kotlin code: 9 verse lines changed, +98 <br>, 3 K/Q spans, plain text identical in all 16 lines. Export check (Sefaria-Export-Archive@3f10136 schemas/Siddur_Edot_HaMizrach.json): node "Song of Songs" JaggedArray depth 1, 16 segments. RUNNING full suite: cd /tmp/w/sl && ./gradlew -I mirror.init.gradle :sefariasqlite:jvmTest (log /tmp/w/gradle_full.log). next: format-patch + prbody
+
+done: prbody/lib1559-fix 3e46b2a49d5ac18f3e2aa79e7f7992d6e3838a91 (2026-12-23T12:57:54Z, 99-U8)
