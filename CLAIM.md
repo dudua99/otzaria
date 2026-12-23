@@ -26,3 +26,4 @@ progress 2026-12-23T21:08:16Z:
 - real app on fix: A 3/3 KEPT, B 3/3 KEPT, C 2/3 KEPT (C1: focus stayed in dialog, 2 keys of 456 dropped under CPU load -> rerun C4 queued), N 2/2 READER, D(tab-bar) runs INVALID (C runs left 1 saved tab) -> setup + D_KEY runs queued in /home/user/runs/after.sh, then dev nodelay SAO + dev AB on same tree.
 - suites: core branch 1530/-2 vs dev 1526/-2 (same app_paths root failures), navigation 768/-1 both (same root failure).
 - BODY draft at /home/user/runs/BODY.md (container only)
+heartbeat: 2026-12-23T21:15:07Z (loop)
