@@ -20,3 +20,8 @@ update 2026-12-23T12:34:24Z:
 wip: wip/fix-8086a a45e5a322 (= branch fix/find-ref-eiger-talmud-work-8086 pushed to origin; test c7abda680 + fix a45e5a322 on upstream/dev 5d9aabf7e)
 done so far: new test test/find_ref/find_ref_whole_talmud_work_test.dart: 2/3 fail on dev, 3/3 pass on branch; test 3 also fails if the global-AltToc exclusion is removed.
 next: suites -j 1 (test/find_ref + importers) branch vs base worktree /tmp/w/base; analyze/format/ui_lint; merge-tree vs open PRs (#8068 esp.); BODY/VERDICT
+
+update 2026-12-23T12:41:49Z:
+wip: wip/fix-8086a 88d9952b9 (branch fix/find-ref-eiger-talmud-work-8086 same head)
+done so far: suite run1 branch 1447/~6/-1: find_ref_acronym_match_test "זהר שמות" fixture had every book in fake section 'ספרייה' -> added real category paths (commit 88d9952b9; passes on dev and branch). merge-tree vs 30 open PRs: no new conflict. analyze/format clean, ui_lint 0 new. Old tag 0.9.98.3+809 measured with flutter 3.47.7 (/tmp/w/cmp_old.txt).
+next: suite rerun branch (running) vs base (running), real-DB "זהר שמות" check, BODY/VERDICT -> prbody/8086a-fix
