@@ -1,5 +1,5 @@
-claimed: 2026-12-23T09:18:28Z by worker 99-U9
-what: lib7989b — DibburMatcher patch (prbody/lib7989-fix) to PR quality: rebase, full tests, effect on ביאור הלכה/מנחת חינוך, משניות removed/moved letters
-wip: wip/fix-lib7989b (none yet)
-instructions: WORKER.md + notes/olib23.md section lib7989b + notes/lib7989.md
-next: read prbody/lib7989-fix, clone SeforimLibrary
+claimed: 2026-12-23T09:18:37Z by worker 99-U9
+what: lib2514 — otzaria-library#2514 OCR suspects, start with שו"ת ושב הכהן (נ→ל)
+wip: wip/fix-lib2514 (none yet)
+instructions: WORKER.md + notes/olib23.md section lib2514 + notes/in/otzaria-library_2514.md
+next: fetch CSV gist + sparse clone otzaria-library
