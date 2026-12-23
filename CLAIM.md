@@ -11,3 +11,4 @@ done so far:
 - shots env: flutter 3.50.1 /opt/flutter, WPE /opt/wpe-sdk (+icu72/avif15/dav1d6/libjpeg62), library v41
 running: linux build + real shots BEFORE (upstream/dev 4ba95a19d) / AFTER (dev + 3 PR commits cherry-picked)
 next: shots, test/plugins suite, analyze/format, BODY/VERDICT -> prbody/8074s-fix
+heartbeat: 2026-12-23T15:30:14Z (loop)
