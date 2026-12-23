@@ -16,3 +16,5 @@ next: apply patch-v42-v44 to v42 with 0.9.98.3 PatchApplier, simulate WAL-left s
 - repro of the reporter's order (real PatchApplier 05d6585, flags as 0.9.98.3, v42 copy, WAL, FindRef-like reader open, leave-WAL skipped): normalize fails 'database is locked', WAL 1.65GB stays in session; links: same session 101321 / after restart 101321 = identical per book to clean v44; link/link_anchor/link_range/link_coverage/book_has_links/connection_type counts = v44; deferred tables [connection_type, generation, zstd_dict, default_targum] equal v44.
 - => the failed cleanup does NOT lose links (DB content = v44). Still a dev bug: LibraryDbNotReleased in leave-WAL after COMMIT makes the step throw -> no refresh, no deferred verify, BLoC error + hasUpdate=false/changedBookIds empty (changed books not reindexed).
 next: decide fix of the dev bug (test first) vs NOT READY; write BODY/VERDICT
+2026-12-23T15:31:41Z wip: wip/fix-7876b a159628a6 (test 28debbd3c fails on dev, fix a159628a6 passes)
+next: related suites branch vs base (/home/user/base), ui_lint, merge-tree vs open PRs, BODY/VERDICT
