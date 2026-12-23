@@ -195,11 +195,11 @@ void main() {
     );
     final lines = (paragraph.size.height / lineHeight).round();
 
-    // התיבה: הקופסה המעוצבת שעוטפת את הפסקה.
+    // התיבה: מה שהריחוף מציג בהופעה ההדרגתית שלו (FadeTransition).
     var boxRect = Rect.zero;
     RenderObject? node = paragraph;
     while (node != null) {
-      if (node is RenderDecoratedBox) {
+      if (node is RenderAnimatedOpacity) {
         final box = node;
         boxRect = box.localToGlobal(Offset.zero) & box.size;
         break;
