@@ -12,3 +12,7 @@ done so far:
 - test/text_book/view/commentators_tab_section_hover_limit_test.dart (11 tests, 9 fail on 4472bf50c) + updated hover test
 - fix: NavTreeTile._HoverPreviewText (WidgetSpan Text maxLines<=16, fitted to (H-68)/2), Semantics tooltip, sectionFullText 1000
 next: regression tests base vs branch, analyze/format/ui_lint, then real shots (env prep running: apt + library v41 download in /root/lib)
+---
+heartbeat: 2026-12-23T18:06:15Z
+done so far: final local commits 467fa93c3 (tests) 22b15eebb (fix: _LongTextTooltip on RawTooltip, no UIL-026); tree in wip/fix-7421t
+next: related suite on branch; real shots (Linux build), BEFORE=4472bf50c AFTER=22b15eebb, Tur סימן שא, משנה תורה, longest = דור המלקטים על אורח חיים סימן שח (1.36M chars, 8687 lines)
