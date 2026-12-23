@@ -1,0 +1,398 @@
+From 4494a1000dcb1e98d42d91dd8cd578061e84717e Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 10:53:42 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=AA=D7=95=D7=9B=D7=A0=D7=95=D7=AA=20=D7=A0?=
+ =?UTF-8?q?=D7=95=D7=A1=D7=A4=D7=95=D7=AA:=20=D7=94=D7=92=D7=91=D7=9C?=
+ =?UTF-8?q?=D7=AA=20=D7=91=D7=A7=D7=A9=D7=95=D7=AA=20=D7=A9=D7=9C=20=D7=92?=
+ =?UTF-8?q?=D7=99=D7=98=D7=94=D7=90=D7=91=20=D7=90=D7=99=D7=A0=D7=94=20"?=
+ =?UTF-8?q?=D7=90=D7=99=D7=9F=20=D7=97=D7=99=D7=91=D7=95=D7=A8=20=D7=9C?=
+ =?UTF-8?q?=D7=A8=D7=A9=D7=AA"=20(#414)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+בדיקה ברשת שנכשלה כי גיטהאב הגביל זמנית את הבקשות הוצגה כ"אין חיבור
+לרשת כרגע", והסיכום אמר "כנראה אין חיבור לרשת" — אף שהמחשב מחובר.
+עכשיו נשמרת הסיבה המוכרת (knownFailureText) ומוצגת בדף התוכנה ובסיכום
+של "בדיקה לכולן" ו"הורדת כל העדכונים". כשל רשת רגיל נשאר כמו שהיה.
+
+בנוסף, "הורדת כל העדכונים" בודקת שוב תוכנה שהבדיקה הקודמת שלה נכשלה,
+במקום לענות "לא נבדק" על מחשב שהתחבר בינתיים.
+---
+ .../controllers/custom_apps_controller.dart   |  48 +++++-
+ .../custom_apps/custom_app_status.dart        |   4 +-
+ .../custom_apps/custom_apps_screen.dart       |  20 ++-
+ launcher_app/test/custom_apps_test.dart       | 158 ++++++++++++++++++
+ 4 files changed, 217 insertions(+), 13 deletions(-)
+
+diff --git a/launcher_app/lib/src/controllers/custom_apps_controller.dart b/launcher_app/lib/src/controllers/custom_apps_controller.dart
+index 50909e2..5c177c4 100644
+--- a/launcher_app/lib/src/controllers/custom_apps_controller.dart
++++ b/launcher_app/lib/src/controllers/custom_apps_controller.dart
+@@ -3,6 +3,7 @@ import 'dart:io';
+ 
+ import 'package:custom_apps_manager/custom_apps_manager.dart';
+ import 'package:flutter/foundation.dart';
++import 'package:otzaria_l10n/otzaria_l10n.dart';
+ import 'package:otzaria_manager/otzaria_manager.dart';
+ import 'package:path/path.dart' as p;
+ 
+@@ -392,6 +393,24 @@ class CustomAppsController extends ChangeNotifier
+   /// מצב שגיאה שיש להתריע עליו — במחשב המנותק הוא הנורמה.
+   final Set<String> onlineUnavailable = {};
+ 
++  /// הסיבה המוכרת לכשל בבדיקה, כשאינה "אין רשת" — למשל גיטהאב שהגביל את
++  /// מספר הבקשות (#414). מחשב מחובר שגיטהאב חסם זמנית אינו "בלי רשת".
++  final Map<String, String> _onlineFailureTexts = {};
++
++  /// מה לומר על תוכנה שב-[onlineUnavailable]: הסיבה המוכרת, או `null`
++  /// כשזה כשל רשת רגיל.
++  String? onlineFailureText(String id) =>
++      onlineUnavailable.contains(id) ? _onlineFailureTexts[id] : null;
++
++  /// הסיבה המוכרת הראשונה מבין התוכנות שהבדיקה שלהן נכשלה, לסיכום של
++  /// פעולה מרוכזת — במקום "כנראה אין חיבור לרשת".
++  String? get onlineFailureSummary {
++    for (final app in _onlineApps) {
++      if (onlineFailureText(app.descriptor.id) case final text?) return text;
++    }
++    return null;
++  }
++
+   /// התוכנות שנבדקות ברשת ברגע זה — בדיקה שנייה לאותה תוכנה אינה יוצאת.
+   final Set<String> checkingIds = {};
+ 
+@@ -467,6 +486,7 @@ class CustomAppsController extends ChangeNotifier
+     _onlineReleases.remove(id);
+     onlineVersions.remove(id);
+     onlineUnavailable.remove(id);
++    _onlineFailureTexts.remove(id);
+   }
+ 
+   /// מזיז תוכנה אחת ברשימה. הסדר נשמר ל-`apps/order.json` ונוסע על הכונן
+@@ -537,6 +557,7 @@ class CustomAppsController extends ChangeNotifier
+       CustomAppDownloadCancelled.check(isCancelled);
+       if (!_isCurrentSource(descriptor.id, source)) return;
+       onlineUnavailable.remove(descriptor.id);
++      _onlineFailureTexts.remove(descriptor.id);
+       if (release != null) {
+         onlineVersions[descriptor.id] = release.version;
+         _onlineReleases[descriptor.id] = (source: source, release: release);
+@@ -546,10 +567,17 @@ class CustomAppsController extends ChangeNotifier
+       }
+     } on CustomAppDownloadCancelled {
+       rethrow;
+-    } catch (_) {
++    } catch (error) {
+       if (!_isCurrentSource(descriptor.id, source)) return;
+       onlineUnavailable.add(descriptor.id);
+       _onlineReleases.remove(descriptor.id);
++      // כשל רשת רגיל שומר על הטקסט "אין חיבור לרשת" של הכרטיס.
++      final known = knownFailureText(error);
++      if (known == null || known == AppL10n.strings.common.failureNetwork) {
++        _onlineFailureTexts.remove(descriptor.id);
++      } else {
++        _onlineFailureTexts[descriptor.id] = known;
++      }
+     } finally {
+       checkingIds.remove(descriptor.id);
+       if (!isDisposed) notifyListeners();
+@@ -679,7 +707,8 @@ class CustomAppsController extends ChangeNotifier
+   ///
+   /// תוכנה שטרם נבדקה בהרצה הזו נבדקת כאן תחילה, אחרת "אין מה להוריד"
+   /// היה נאמר על מה שאיש לא בדק. מה שכבר נבדק אינו נבדק שוב — הכרטיס
+-  /// מציג את אותה תשובה.
++  /// מציג את אותה תשובה. בדיקה שנכשלה אינה תשובה, ולכן נבדקת שוב: המחשב
++  /// שהיה מנותק בבדיקה הקודמת אולי מחובר עכשיו (#414).
+   ///
+   /// הורדה אחת בכל רגע, מאותה סיבה שב-[download]: כולן חולקות את אותו
+   /// רוחב פס, ובמקביל הן רק היו מאטות זו את זו.
+@@ -702,18 +731,25 @@ class CustomAppsController extends ChangeNotifier
+     try {
+       final unchecked = [
+         for (final app in online)
+-          if (!onlineVersions.containsKey(app.descriptor.id) &&
+-              !onlineUnavailable.contains(app.descriptor.id))
++          if (!onlineVersions.containsKey(app.descriptor.id) ||
++              onlineUnavailable.contains(app.descriptor.id))
+             app,
+       ];
+       final checkedNow = unchecked.isEmpty
+           ? 0
+           : await _checkEach(unchecked, isCancelled: isCancelled);
++      // מה שהביטול עצר לפני שנבדק אינו נספר כ"נבדק".
++      final notReached = {
++        for (final app in unchecked.skip(checkedNow)) app.descriptor.id,
++      };
+       final notChecked = online
+           .where((app) => onlineUnavailable.contains(app.descriptor.id))
+           .length;
+-      final checked =
+-          online.length - notChecked - (unchecked.length - checkedNow);
++      final checked = online
++          .where((app) =>
++              !onlineUnavailable.contains(app.descriptor.id) &&
++              !notReached.contains(app.descriptor.id))
++          .length;
+       if (isCancelled()) {
+         return (
+           checked: checked,
+diff --git a/launcher_app/lib/src/screens/custom_apps/custom_app_status.dart b/launcher_app/lib/src/screens/custom_apps/custom_app_status.dart
+index c634734..2ecdd2e 100644
+--- a/launcher_app/lib/src/screens/custom_apps/custom_app_status.dart
++++ b/launcher_app/lib/src/screens/custom_apps/custom_app_status.dart
+@@ -95,7 +95,9 @@ String? customAppOnlineLabel(
+   final t = context.strings.customApps;
+   final id = app.descriptor.id;
+ 
+-  if (controller.onlineUnavailable.contains(id)) return t.onlineUnavailable;
++  if (controller.onlineUnavailable.contains(id)) {
++    return controller.onlineFailureText(id) ?? t.onlineUnavailable;
++  }
+   final online = controller.onlineVersions[id];
+   if (online == null) return null;
+   return customAppOnlineIsNewer(online, app.storedInstaller?.version)
+diff --git a/launcher_app/lib/src/screens/custom_apps/custom_apps_screen.dart b/launcher_app/lib/src/screens/custom_apps/custom_apps_screen.dart
+index e323bef..4f6e39e 100644
+--- a/launcher_app/lib/src/screens/custom_apps/custom_apps_screen.dart
++++ b/launcher_app/lib/src/screens/custom_apps/custom_apps_screen.dart
+@@ -396,9 +396,10 @@ class _CustomAppsScreenState extends State<CustomAppsScreen> {
+     if (result.checked == 0) return;
+     final t = AppL10n.strings.customApps;
+ 
+-    // כולן נכשלו = אין רשת. זו התשובה השלמה, ואין מה להוסיף עליה.
++    // כולן נכשלו = אין רשת, אלא אם ידוע למה (גיטהאב הגביל בקשות, #414).
++    final reason = _c.onlineFailureSummary;
+     if (result.failed == result.checked) {
+-      UiSnack.showError(t.checkAllOnlineAllFailed);
++      UiSnack.showError(reason ?? t.checkAllOnlineAllFailed);
+       return;
+     }
+     final summary = result.updates > 0
+@@ -406,7 +407,9 @@ class _CustomAppsScreenState extends State<CustomAppsScreen> {
+         : t.checkAllOnlineNoUpdates(result.checked);
+     // "אין עדכונים" על תוכנות שכלל לא נבדקו הוא בדיוק מה שמטעה.
+     final text = result.failed > 0
+-        ? '$summary ${t.checkAllOnlineSomeFailed(result.failed)}'
++        ? [summary, t.checkAllOnlineSomeFailed(result.failed), reason]
++            .nonNulls
++            .join(' ')
+         : summary;
+     if (result.updates > 0) {
+       UiSnack.show(text);
+@@ -441,14 +444,19 @@ class _CustomAppsScreenState extends State<CustomAppsScreen> {
+     }
+     if (result.checked == 0 && result.notChecked == 0) return;
+ 
+-    // לא נבדקה אף אחת = אין רשת. אין טעם לומר "אין מה להוריד" על כך.
++    // לא נבדקה אף אחת = אין רשת, אלא אם ידוע למה (גיטהאב הגביל בקשות,
++    // #414). אין טעם לומר "אין מה להוריד" על כך.
++    final reason = _c.onlineFailureSummary;
+     if (result.checked == 0) {
+-      UiSnack.showError(t.checkAllOnlineAllFailed);
++      UiSnack.showError(reason ?? t.checkAllOnlineAllFailed);
+       return;
+     }
+     // מה שלא נבדק נאמר בכל מקרה: "הכול מעודכן" על תוכנות שלא נבדקו מטעה.
+     final notChecked = result.notChecked > 0
+-        ? ' ${t.checkAllOnlineSomeFailed(result.notChecked)}'
++        ? ' ${[
++            t.checkAllOnlineSomeFailed(result.notChecked),
++            reason
++          ].nonNulls.join(' ')}'
+         : '';
+     if (result.downloaded == 0 && result.failed == 0) {
+       UiSnack.showSuccess(
+diff --git a/launcher_app/test/custom_apps_test.dart b/launcher_app/test/custom_apps_test.dart
+index 3e9bf3e..98e17ef 100644
+--- a/launcher_app/test/custom_apps_test.dart
++++ b/launcher_app/test/custom_apps_test.dart
+@@ -29,6 +29,8 @@ import 'package:launcher_app/src/services/app_logger.dart';
+ import 'package:launcher_app/src/services/byte_size.dart';
+ import 'package:launcher_app/src/services/custom_app_detection_snapshot.dart';
+ import 'package:launcher_app/src/widgets/widgets_exports.dart';
++import 'package:otzaria_downloads/otzaria_downloads.dart'
++    show GithubRateLimitException;
+ import 'package:otzaria_l10n/otzaria_l10n.dart';
+ import 'package:otzaria_manager/otzaria_manager.dart';
+ import 'package:path/path.dart' as p;
+@@ -2366,6 +2368,158 @@ void main() {
+       expect(result.downloaded, 1);
+     });
+ 
++    // #414: מחשב מחובר שגיטהאב הגביל זמנית את הבקשות ממנו אינו "בלי רשת".
++    GithubRateLimitException rateLimited() => GithubRateLimitException(
++          uri: Uri.parse('https://api.github.com/repos/someone/their-app'),
++          statusCode: 403,
++          retryAfter: const Duration(minutes: 29),
++        );
++
++    Widget detailOf(CustomAppsController c) => CustomAppDetailView(
++          controller: c,
++          app: c.apps.first,
++          readOnly: false,
++          onInstall: () {},
++          onLaunch: () {},
++          onDownload: () {},
++          onPickLocation: () {},
++          onCategorySelected: (_) {},
++        );
++
++    testWidgets(
++        '#414: הגבלת בקשות של גיטהאב מוצגת בדף התוכנה ובסיכום, לא "אין רשת"',
++        (tester) async {
++      final t = stringsOf().customApps;
++      final limit = rateLimited();
++      late CustomAppsController c;
++      await tester.runAsync(() async {
++        final built = await fakeController({'a': '2.0'}, ids: ['a', 'b']);
++        c = built.controller;
++        built.fake.failWith['a'] = limit;
++        built.fake.failWith['b'] = limit;
++      });
++      addTearDown(c.dispose);
++      useViewSize(tester, const Size(1400, 2800));
++      await tester.pumpWidget(wrap(
++        CustomAppsScreen(controller: c),
++        navigatorKey: navigatorKey,
++      ));
++
++      await tester.tap(find.text(t.checkAllOnlineButton));
++      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
++      await tester.pump();
++      await tester.pump();
++
++      expect(limit.message, contains('29'));
++      expect(c.onlineUnavailable, {'a', 'b'});
++      expect(c.onlineFailureText('a'), limit.message);
++      expect(find.text(t.checkAllOnlineAllFailed), findsNothing);
++      expect(find.text(limit.message), findsOneWidget);
++      await tester.pump(const Duration(seconds: 6));
++
++      // דף התוכנה: שורת "ברשת" ובדיקה יחידה אומרות אותו דבר.
++      await tester.pumpWidget(wrap(detailOf(c), navigatorKey: navigatorKey));
++      expect(find.text(t.onlineUnavailable), findsNothing);
++      expect(find.text(limit.message), findsOneWidget);
++      await tester.tap(find.text(t.checkOnlineButton));
++      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
++      await tester.pump();
++      await tester.pump();
++      expect(find.text(limit.message), findsNWidgets(2));
++      await tester.pump(const Duration(seconds: 6));
++    });
++
++    testWidgets('#414: כשל רשת אמיתי שומר על "אין חיבור לרשת"', (tester) async {
++      final t = stringsOf().customApps;
++      late CustomAppsController c;
++      await tester.runAsync(() async {
++        final built = await fakeController({}, ids: ['a']);
++        c = built.controller;
++        built.fake.failFor.add('a');
++      });
++      addTearDown(c.dispose);
++      useViewSize(tester, const Size(1400, 2800));
++      await tester.pumpWidget(wrap(
++        CustomAppsScreen(controller: c),
++        navigatorKey: navigatorKey,
++      ));
++
++      await tester.tap(find.text(t.checkAllOnlineButton));
++      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
++      await tester.pump();
++      await tester.pump();
++
++      expect(c.onlineFailureText('a'), isNull);
++      expect(c.onlineFailureSummary, isNull);
++      expect(find.text(t.checkAllOnlineAllFailed), findsOneWidget);
++      await tester.pump(const Duration(seconds: 6));
++
++      await pumpScreen(tester, detailOf(c));
++      expect(find.text(t.onlineUnavailable), findsOneWidget);
++    });
++
++    testWidgets('#414: הגבלה בתוכנה אחת מתווספת לסיכום של "לא נבדקו"', (
++      tester,
++    ) async {
++      final t = stringsOf().customApps;
++      final limit = rateLimited();
++      late CustomAppsController c;
++      await tester.runAsync(() async {
++        final built = await fakeController(
++          {'ok': '1.4.2'},
++          ids: ['ok', 'limited'],
++        );
++        c = built.controller;
++        built.fake.failWith['limited'] = limit;
++      });
++      addTearDown(c.dispose);
++      useViewSize(tester, const Size(1400, 2800));
++      await tester.pumpWidget(wrap(
++        CustomAppsScreen(controller: c),
++        navigatorKey: navigatorKey,
++      ));
++
++      await tester.tap(find.text(t.downloadAllButton));
++      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
++      await tester.pump();
++      await tester.pump();
++
++      expect(
++        find.text('${t.downloadAllNothingNew(1)} '
++            '${t.checkAllOnlineSomeFailed(1)} ${limit.message}'),
++        findsOneWidget,
++      );
++      await tester.pump(const Duration(seconds: 6));
++    });
++
++    // #414: בדיקה שנכשלה (המחשב היה מנותק) אינה תשובה — "הורדת כל העדכונים"
++    // בודקת אותה שוב, ולא עונה "לא נבדק" על מחשב שכבר מחובר.
++    testWidgets('#414: הורדה מרוכזת בודקת שוב תוכנה שהבדיקה שלה נכשלה', (
++      tester,
++    ) async {
++      late CustomAppsBatchDownloadResult result;
++      late _FakeManager fake;
++      late Set<String> unavailableBefore;
++      await tester.runAsync(() async {
++        final built = await fakeController({'a': '2.0.0'}, ids: ['a']);
++        fake = built.fake;
++        fake.failFor.add('a');
++        await built.controller.load();
++        await built.controller.checkAllOnline();
++        unavailableBefore = {...built.controller.onlineUnavailable};
++        fake.failFor.clear(); // המחשב התחבר.
++        result = await built.controller.downloadAllOutdated();
++        built.controller.dispose();
++      });
++
++      expect(unavailableBefore, {'a'});
++      expect(fake.peeked, ['a', 'a']);
++      expect(fake.downloaded, ['a']);
++      expect(result.notChecked, 0);
++      expect(result.checked, 1);
++      expect(result.downloaded, 1);
++    });
++
+     testWidgets('ההורדה מקבלת את ה-release שהבדיקה מצאה ואינה שואלת שוב', (
+       tester,
+     ) async {
+@@ -3341,6 +3495,9 @@ class _FakeManager extends CustomAppsManager {
+   /// מזהים שהבדיקה שלהם תיכשל — כמו מחשב בלי רשת.
+   final Set<String> failFor = {};
+ 
++  /// מזהים שהבדיקה שלהם תיכשל בחריג מסוים — למשל הגבלת בקשות של גיטהאב.
++  final Map<String, Object> failWith = {};
++
+   /// מה שהורד בפועל. זו הטענה שנבדקת: רק מה שיש בו חדש.
+   final List<String> downloaded = [];
+ 
+@@ -3367,6 +3524,7 @@ class _FakeManager extends CustomAppsManager {
+     if (peekGate case final gate?) await gate.future;
+     CustomAppDownloadCancelled.check(isCancelled);
+     if (failFor.contains(descriptor.id)) throw const SocketException('אין רשת');
++    if (failWith[descriptor.id] case final error?) throw error;
+     final version = online[descriptor.id];
+     return version == null
+         ? null
+-- 
+2.43.0
+
