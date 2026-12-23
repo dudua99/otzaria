@@ -3296,8 +3296,8 @@ void main() {
       }
       await tester.pumpAndSettle();
 
-      // הראשונה בוחרת את קטע 0 שבראש התצוגה, ותשע הבאות מתקדמות.
-      expect(tab.index, 9);
+      // קטע 0 נבחר ועל המסך: כל לחיצה מתקדמת ממנו קטע אחד.
+      expect(tab.index, 10);
       expect(state.content, hasLength(200));
     });
 
@@ -3317,6 +3317,7 @@ void main() {
       expect(tab.index, 41);
 
       tab.navPreviousSegmentNotifier.value++;
+      await tester.pump();
       tab.navPreviousSegmentNotifier.value++;
       await tester.pumpAndSettle();
       expect(tab.index, 39);
@@ -3356,6 +3357,9 @@ void main() {
           }
           await tester.tap(find.byType(ScrollablePositionedList).first);
           await tester.pump(kDoubleTapTimeout);
+          // ההקשה בוחרת את הקטע שתחתיה, כמו ב-bloc האמיתי; ממנו ממשיכים.
+          final tapped = (tab.bloc.state as TextBookLoaded).selectedIndex!;
+          expect(tapped, greaterThanOrEqualTo(100));
 
           // חזרת מקלדת של Windows: כ-30 בשנייה, שני פריימים בין חזרה לחזרה.
           if (!startsOutsideReader) {
@@ -3368,8 +3372,7 @@ void main() {
           }
           await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowLeft);
           await tester.pumpAndSettle();
-          // הלחיצה הראשונה בוחרת את 100 עצמו (issue #8036).
-          expect(tab.index, startsOutsideReader ? 119 : 120);
+          expect(tab.index, tapped + (startsOutsideReader ? 20 : 21));
 
           Future<int> back() async {
             final navigation = tab.lines.goBack();
@@ -3419,9 +3422,6 @@ void main() {
     testWidgets('גלילה ידנית מבטלת יעד ניווט ממתין', (tester) async {
       final (tab, state) = await pumpLongBook(tester);
 
-      // הראשונה בוחרת את קטע 0; השנייה יוצאת לקטע 1 ונשארת ממתינה.
-      tab.navNextSegmentNotifier.value++;
-      await tester.pump(const Duration(milliseconds: 100));
       tab.navNextSegmentNotifier.value++;
       await tester.pump(const Duration(milliseconds: 100));
       await tester.drag(
