@@ -53,7 +53,7 @@ class _WorkspaceBloc extends Cubit<WorkspaceState> implements WorkspaceBloc {
 const _pluginId = 'test.plugin';
 const _disableWarning =
     'שים לב: נמצאו כרטיסיות פתוחות של התוסף "תוסף בדיקה". הן ייסגרו.';
-const _deleteWarning = 'שים לב: נמצאו כרטיסיות פתוחות של התוסף. הן ייסגרו.';
+const _deleteWarning = _disableWarning;
 
 InstalledPlugin _plugin({bool enabled = true}) => InstalledPlugin(
   pluginId: _pluginId,
