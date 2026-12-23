@@ -10,3 +10,9 @@ update 2026-12-23T13:47:53Z: wip: wip/fix-8012s d438bab3d2 (test 3a, fix). test 
 update 2026-12-23T13:57:58Z: wip/fix-8012s ff0eb5c763: warm-up awaited only in sortLinksByEra (fake-async widget tests stalled when awaited in preloadErasForLinks). RUNNING related suite (180 files, /tmp/w/qa/t8012.txt) -j6 branch then base.
 
 update 2026-12-23T14:12:18Z: wip 05c26d0bb3: year lookup reads cache only after a successful warm-up (sync sort never starts loading; Settings-less widget tests broke). RUNNING full related suite again.
+
+update 2026-12-23T14:20:11Z (99-U8):
+wip: wip/fix-8012s 05c26d0bb3eea6b8959e8537e8dde863f206537d (base upstream/dev 5d9aabf7e; 4 commits: test cc103caf4, fix d438bab3d + 2 fix-ups)
+done so far: fix + 4 tests (main test fails on dev). related suite 180 files -j6: branch +3138 ~2 -1 (plugin_bridge_adapter 'כשל באמצע הכתיבה', also fails on dev as root), dev +3134 ~2 -2. analyze/format clean on the 2 files. Real-DB before/after lists: menus-8012.txt (ברכות, שבת, שו"ע או"ח, בראשית; script menu.py + years.py here, bio bundle = toldot-gedolei-yisrael latest release biographies-app.json.gz + otzaria-library author_biographies.json, DB v44). BODY draft: BODY-draft.md here.
+interrupted: time budget of worker 99-U8 (3 units/3h); everything verified so far is saved here and in wip/fix-8012s.
+next: (1) ui_lint + merge-tree vs dev and vs PR #7801 (branch fix/default-commentators-by-generation-7781) — no file overlap expected (this touches only lib/services/commentary_service.dart + new test); (2) real before/after shots of the "מפרשים נוספים" menu on ברכות ב. per notes/linuxshots/SHOTS.md (dev vs branch) -> qa-shots/8012s-real; NOTE the app needs assets/bio/biographies-app.json.gz (CI action fetch-biographies) or no years show; (3) create clean branch fix/sibling-commentators-by-year-8012 from wip/fix-8012s, push, write prbody/8012s-fix (BODY from BODY-draft.md + 3 tables + shots, VERDICT).
