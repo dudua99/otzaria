@@ -17,3 +17,5 @@ update 2026-12-23T13:16:15Z: pushed QA test commit eeacfd6 on fix/find-ref-eiger
 update 2026-12-23T13:16:48Z: fail-on-base: whole_talmud test -2/4 on dev 5d9aabf (the 2 author tests), +4 on branch. fixture of acronym test = real v44 paths (checked). RUNNING suites -j1 branch then base (list /tmp/w/qa/tests.txt)
 
 update 2026-12-23T13:29:31Z: suites -j1 (91 files): branch 1449/~6/-0, base 1445/~6/-0. next: combined merge with #8068 + #8014, analyze/format/ui_lint, merge-tree
+
+done: prbody/8086q-qa de02d5d3eaabed8459cbbdd79915b6f676a2fff2 (2026-12-23T13:43:26Z, 99-U8); branch head eeacfd6f0
