@@ -1,0 +1,96 @@
+From 3aa45ad7146abe4fb7929d381bd53ce45e712935 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 10:55:44 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=97=D7=99=D7=A4=D7=95=D7=A9=20=D7=97=D7=9B?=
+ =?UTF-8?q?=D7=9D:=20=D7=91=D7=93=D7=99=D7=A7=D7=94=20=D7=A9=D7=91=D7=A1?=
+ =?UTF-8?q?=D7=99=D7=A1=20=D7=A4=D7=92=D7=95=D7=9D=20=D7=91=D7=9B=D7=95?=
+ =?UTF-8?q?=D7=A0=D7=9F=20=D7=A0=D7=93=D7=97=D7=94,=20=D7=99=D7=95=D7=A8?=
+ =?UTF-8?q?=D7=93=20=D7=A9=D7=95=D7=91=20=D7=91=D7=9E=D7=97=D7=A9=D7=91=20?=
+ =?UTF-8?q?=D7=94=D7=9E=D7=97=D7=95=D7=91=D7=A8=20=D7=95=D7=9E=D7=95=D7=AA?=
+ =?UTF-8?q?=D7=A7=D7=9F=20(#435)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+הדיווח ב-#435 (גרסה 0.30): המחשב הלא מחובר דחה את
+otzaria-vectors-...-v42-base.oxv.zst בגלל sha256, ואחר כך המשיך לומר
+שהחיפוש החכם חסר בכונן.
+
+הבדיקה מריצה את הסדר הזה מקצה לקצה, בהתקנה ישירה ובהתקנה דרך העתקה
+לדיסק המקומי: בסיס בגודל הנכון ובתוכן פגום -> ההתקנה נכשלת עם הודעת
+הקובץ הפגום -> הקובץ נמחק והמצב הוא needsDriveDownload/driveIncomplete ->
+הבדיקה ברשת (peekPending) מתכננת אותו שוב -> sync מוריד אותו -> ההתקנה
+הבאה מצליחה. אין שינוי בקוד.
+---
+ .../test/semantic_source_validation_test.dart | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+
+diff --git a/library_manager/test/semantic_source_validation_test.dart b/library_manager/test/semantic_source_validation_test.dart
+index 4bdef40..fa39675 100644
+--- a/library_manager/test/semantic_source_validation_test.dart
++++ b/library_manager/test/semantic_source_validation_test.dart
+@@ -130,6 +130,61 @@ void main() {
+     expect(await Directory(vectors).exists(), isFalse);
+   });
+ 
++  // Otzaria_Offline_update#435: the offline computer rejects a same-size
++  // damaged base; the online computer that uses the same drive must plan the
++  // smart-search files again, and the next install must succeed.
++  for (final staged in [false, true]) {
++    test('a damaged base rejected offline is downloaded again online '
++        '(${staged ? 'staged' : 'direct'} install)', () async {
++      removable = staged;
++      freeBytes = staged ? 10 << 30 : null;
++      final tag = libraryTagOf(version);
++      final source = sources['vectors']!;
++      final good = await source.readAsBytes();
++      final bad = [...good]..[0] ^= 1;
++      await source.writeAsBytes(bad);
++
++      await expectLater(
++        install(),
++        throwsA(
++          localFailure(
++            AppL10n.strings.libraryDomain.localFileHashMismatch(source.path),
++          ),
++        ),
++      );
++      expect(engine.installs, isEmpty);
++      final status = await assets.assess(
++        mirrorDir: mirror,
++        dbPath: db,
++        libraryVersion: version,
++      );
++      expect(status.state, SmartSearchState.needsDriveDownload);
++      expect(status.reason, SmartSearchReason.driveIncomplete);
++
++      final github = FakeVectorsGithub()..base(version);
++      final online = SemanticSearchAssets(httpClient: github.client);
++      try {
++        expect(
++          await online.peekPending(mirrorDir: mirror, libraryTag: tag),
++          isTrue,
++          reason: 'the online check must plan the smart search again',
++        );
++        await online.sync(mirrorDir: mirror, libraryTag: tag);
++      } finally {
++        online.dispose();
++        github.client.close();
++      }
++      expect(
++        github.downloads.where((url) => url.endsWith(p.basename(source.path))),
++        isNotEmpty,
++      );
++      expect(await source.readAsBytes(), good);
++
++      await install();
++      expect(engine.installs, hasLength(1));
++    });
++  }
++
+   test('a read-only mirror keeps a same-size damaged source', () async {
+     assets.dispose();
+     assets = offline(readOnly: true);
+-- 
+2.43.0
+

@@ -1,0 +1,57 @@
+diff --git a/library_manager/test/semantic_generations_test.dart b/library_manager/test/semantic_generations_test.dart
+index 2edd8e1..e98998d 100644
+--- a/library_manager/test/semantic_generations_test.dart
++++ b/library_manager/test/semantic_generations_test.dart
+@@ -182,6 +182,52 @@ void main() {
+     });
+   });
+ 
++  group('offE #435 probe', () {
++    test('damaged qa491 base rejected offline, then online peek', () async {
++      github.qa491Base(30);
++      await sync(SemanticFleet([_machine(_qa491)]));
++      final base = File(p.join(mirror, libraryTagOf(30), 'vectors',
++          'otzaria-vectors-qa491a-v30-base.oxv.zst'));
++      final dirs = Directory(p.join(mirror, libraryTagOf(30)))
++          .listSync(recursive: true).map((e) => e.path).toList();
++      print('MIRROR ${dirs.join('\n')}');
++      final seg = dirs.firstWhere((x) => x.endsWith('-base.oxv.zst'));
++      final good = File(seg).readAsBytesSync();
++      final bad = [...good]..[0] ^= 1;
++      File(seg).writeAsBytesSync(bad);
++      final engine = FakeVectorsEngine();
++      Object? err;
++      try {
++        await assets(engine: engine).install(
++          mirrorDir: mirror, dbPath: db, libraryVersion: 30,
++          vectorsRootPath: p.dirname(vectors), generation: _qa491);
++      } catch (e) { err = e; }
++      print('INSTALL ERR $err');
++      print('SEG EXISTS ${File(seg).existsSync()} base=${base.path == seg}');
++      final st = await assess(_app(_qa491));
++      print('OFFLINE STATUS $st');
++      github.legacyBase(30);
++      for (final entry in {
++        'recorded qa491 machine': SemanticFleet([_machine(_qa491)]),
++        'no machine, no installer (default round2)': const SemanticFleet(),
++        'no machine, qa491 installer': SemanticFleet([
++          SemanticMachineState(supportsWindows: false, family: null,
++              generation: _qa491)
++        ], [_qa491]),
++      }.entries) {
++        final subject = assets();
++        final pending = await subject.peekPending(
++            mirrorDir: mirror, libraryTag: libraryTagOf(30), fleet: entry.value);
++        print('PEEK ${entry.key}: $pending bytes=${subject.peekedPendingBytes}');
++        if (pending && entry.value.machines.isEmpty) {
++          await assets().sync(mirrorDir: mirror, libraryTag: libraryTagOf(30), fleet: entry.value, libraryTagFor: libraryTagOf);
++          print('AFTER SYNC qa491 base exists: ${File(seg).existsSync()}');
++          print('AFTER SYNC OFFLINE ${await assess(_app(_qa491))}');
++        }
++      }
++    });
++  });
++
+   group('one generation at a time', () {
+     test(
+       'QA491 only: drive, models and vectors follow the application',
