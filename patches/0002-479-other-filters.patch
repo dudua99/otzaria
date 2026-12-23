@@ -1,0 +1,153 @@
+From 8a8ae30bfe9338ce2df47dd9a975d9df122391ea Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 10:49:18 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=97=D7=A0=D7=95=D7=AA=20=D7=94=D7=AA?=
+ =?UTF-8?q?=D7=95=D7=A1=D7=A4=D7=99=D7=9D:=20=D7=9E=D7=95=D7=A0=D7=94=20?=
+ =?UTF-8?q?=D7=94=D7=A9=D7=91=D7=91=20=D7=A1=D7=95=D7=A4=D7=A8=20=D7=92?=
+ =?UTF-8?q?=D7=9D=20=D7=9C=D7=A4=D7=99=20=D7=94=D7=AA=D7=92=D7=99=D7=AA,?=
+ =?UTF-8?q?=20=D7=94=D7=99=D7=A6=D7=99=D7=91=D7=95=D7=AA=20=D7=95=D7=94?=
+ =?UTF-8?q?=D7=9E=D7=95=D7=AA=D7=A7=D7=A0=D7=99=D7=9D=20(#479)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+המונה ספר רק את החיפוש, כך שעם תגית או "יציבים בלבד" שבב עדיין הבטיח
+תוספים שהלחיצה עליו לא הציגה. המונה והרשימה משתמשים עכשיו באותו סינון
+(_matching), והמונה הוא בדיוק מה שהלחיצה על השבב תציג.
+---
+ .../plugins_module_controller.dart            | 37 +++++++-------
+ launcher_app/test/plugin_store_test.dart      | 51 +++++++++++++++++++
+ 2 files changed, 71 insertions(+), 17 deletions(-)
+
+diff --git a/launcher_app/lib/src/controllers/plugins_module_controller.dart b/launcher_app/lib/src/controllers/plugins_module_controller.dart
+index 3635e4f..62adf1e 100644
+--- a/launcher_app/lib/src/controllers/plugins_module_controller.dart
++++ b/launcher_app/lib/src/controllers/plugins_module_controller.dart
+@@ -1668,15 +1668,25 @@ class PluginsModuleController extends ChangeNotifier
+               : PluginStoreSection.verified)
+           .length;
+ 
+-  List<StorePlugin> _filterIn(PluginStoreSection shown) {
++  List<StorePlugin> _filterIn(PluginStoreSection shown) => _sorted(
++        _matching(
++          shown,
++          categoryFilter == null ? null : categoryBySlug(categoryFilter!),
++        ).toList(growable: false),
++      );
++
++  /// מה שהסינון הנוכחי מציג בלשונית [shown] כשהקטגוריה היא [category]
++  /// (`null` = "הכול"): חיפוש, מותקנים, יציבות ותגית.
++  Iterable<StorePlugin> _matching(
++    PluginStoreSection shown,
++    PluginStoreCategory? category,
++  ) {
+     final query = normalizeStoreQuery(search);
+-    final category =
+-        categoryFilter == null ? null : categoryBySlug(categoryFilter!);
+     final members = category?.pluginIds.toSet();
+     final newIds = installFilter == PluginInstallFilter.newOnes
+         ? _newForStoreIds
+         : const <String>{};
+-    return _sorted(plugins.where((plugin) {
++    return plugins.where((plugin) {
+       if (hasSections && plugin.section != shown) return false;
+       if (members != null && !members.contains(plugin.id)) return false;
+       if (!_passesInstallFilter(plugin, newIds)) return false;
+@@ -1692,7 +1702,7 @@ class PluginsModuleController extends ChangeNotifier
+         return false;
+       }
+       return query.isEmpty || _matchesQuery(plugin, query);
+-    }).toList(growable: false));
++    });
+   }
+ 
+   /// מיון יורד לפי תאריך; תוסף בלי תאריך (קטלוג ישן) בסוף. שוויון שומר על
+@@ -1721,18 +1731,11 @@ class PluginsModuleController extends ChangeNotifier
+           if (pluginsIn(category).any(inActiveSection)) category,
+       ];
+ 
+-  /// המונה שעל שבב קטגוריה (`null` = "הכול"): תוספי הלשונית שעונים גם
+-  /// לחיפוש. בלי החיפוש השבב הבטיח תוצאות שהלחיצה עליו לא מציגה (#479).
+-  int countIn(PluginStoreCategory? category) {
+-    final query = normalizeStoreQuery(search);
+-    return (category == null ? plugins : pluginsIn(category))
+-        .where(
+-          (plugin) =>
+-              inActiveSection(plugin) &&
+-              (query.isEmpty || _matchesQuery(plugin, query)),
+-        )
+-        .length;
+-  }
++  /// המונה שעל שבב קטגוריה (`null` = "הכול"): כמה תוספים הלחיצה עליו תציג
++  /// עם החיפוש ושאר המסננים. בלעדיהם השבב הבטיח תוצאות שהלחיצה לא מציגה
++  /// (#479).
++  int countIn(PluginStoreCategory? category) =>
++      _matching(section, category).length;
+ 
+   PluginStoreCategory? categoryBySlug(String slug) {
+     for (final category in categories) {
+diff --git a/launcher_app/test/plugin_store_test.dart b/launcher_app/test/plugin_store_test.dart
+index 95590ee..68943ce 100644
+--- a/launcher_app/test/plugin_store_test.dart
++++ b/launcher_app/test/plugin_store_test.dart
+@@ -565,6 +565,57 @@ void main() {
+     expect(count('כלים'), 1);
+   });
+ 
++  testWidgets('מוני השבבים סופרים גם לפי התגית והיציבות שנבחרו (#479)',
++      (tester) async {
++    await seed(
++      tester,
++      catalog: [
++        storePlugin('a', name: 'ביוגרפיות חכמים', tags: ['היסטוריה']),
++        storePlugin('b', name: 'לוח שנה', status: 'beta'),
++        storePlugin('c', name: 'מפרשים'),
++      ],
++      categories: const [
++        PluginStoreCategory(
++          slug: 'study',
++          name: 'כלי לימוד',
++          pluginIds: ['a', 'c'],
++        ),
++        PluginStoreCategory(
++          slug: 'tools',
++          name: 'כלים',
++          pluginIds: ['b'],
++        ),
++      ],
++    );
++
++    await pumpScreen(tester, PluginsScreen(controller: plugins));
++    await tester.pumpAndSettle();
++
++    int? count(String label) => tester
++        .widget<StoreCategoryChip>(
++            find.widgetWithText(StoreCategoryChip, label))
++        .count;
++
++    plugins.setTagFilter('היסטוריה');
++    await tester.pumpAndSettle();
++    expect(count('כלי לימוד'), 1);
++    expect(count('כלים'), 0);
++    expect(count(t.filterAll), 1);
++
++    plugins
++      ..setTagFilter(null)
++      ..setStatusFilter(PluginStatusFilter.stable);
++    await tester.pumpAndSettle();
++    expect(count('כלי לימוד'), 2);
++    expect(count('כלים'), 0);
++    expect(count(t.filterAll), 2);
++
++    plugins.setCategory('tools');
++    await tester.pumpAndSettle();
++    expect(plugins.filtered, isEmpty);
++    expect(count('כלים'), plugins.filtered.length);
++  });
++
+   // ── שפה ──────────────────────────────────────────────────────────────────
+ 
+   testWidgets('הכרום מתורגם והתוכן מהאתר נשאר כמות שהוא', (tester) async {
+-- 
+2.43.0
+
