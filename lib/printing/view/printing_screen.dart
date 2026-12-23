@@ -1116,10 +1116,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
 
   /// חתימת כל הפרמטרים שמשפיעים על תוכן ה-base PDF. מספר העמודים בגיליון
   /// נכלל רק דרך גודל עמוד הטקסט, וטווח עמודים ב-PDF חיצוני בכוונה אינו נכלל.
-  String _baseCacheKey(
-    PdfPageFormat format, {
-    PdfPageFormat? sourceFormat,
-  }) {
+  String _baseCacheKey(PdfPageFormat format, {PdfPageFormat? sourceFormat}) {
     if (_isPdfSource) {
       final margin = widget.createPdfOverrideWithMargin;
       return 'override|${identityHashCode(widget.createPdfOverride ?? margin)}|${margin == null ? '' : pageMargin}|${orientation.name}|${format.width}x${format.height}';
@@ -1568,14 +1565,11 @@ class _PrintingScreenState extends State<PrintingScreen> {
               header: (pw.Context context) {
                 return pw.Container(
                   alignment: pw.Alignment.topCenter,
-                  margin: const pw.EdgeInsets.only(
-                    top: 1.0 * PdfPageFormat.cm,
-                  ),
+                  margin: const pw.EdgeInsets.only(top: 1.0 * PdfPageFormat.cm),
                   child: pw.Text(
                     bookName,
-                    style: pw.Theme.of(
-                      context,
-                    ).defaultTextStyle.copyWith(color: PdfColors.grey),
+                    style: pw.Theme.of(context).defaultTextStyle
+                        .copyWith(color: PdfColors.grey),
                   ),
                 );
               },
@@ -1722,9 +1716,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
       if (!seen.add(link.targetIdentityKey)) continue;
       final title = getTitleFromPath(link.path2);
       protections[title] = (protections[title] ?? BookProtection.none)
-          .strictest(
-            await BookProtectionRepository.instance.forLink(link),
-          );
+          .strictest(await BookProtectionRepository.instance.forLink(link));
     }
     if (!mounted || mapEquals(protections, _commentatorProtection)) return;
     setState(() {
@@ -1816,10 +1808,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
             );
             if (content.trim().isEmpty) continue;
             printedLinks.add(link);
-            commentaryBlocks.add({
-              'kind': 'commentary',
-              'text': content,
-            });
+            commentaryBlocks.add({'kind': 'commentary', 'text': content});
           }
         }
       }
@@ -1839,20 +1828,21 @@ class _PrintingScreenState extends State<PrintingScreen> {
       final notes = keepHtml
           ? const <PrintBookNote>[]
           : bookNotesForExport(line);
-      final text = keepHtml
-          ? line
-          : stripHtmlIfNeeded(stripBookNotesForExport(line, notes));
+      blocks.add({
+        'kind': 'text',
+        'text': keepHtml
+            ? line
+            : stripHtmlIfNeeded(stripBookNotesForExport(line, notes)),
+      });
+
+      // כמו בקורא: שורה מאותו פריט מצטרפת לפסקה, חתוכה ואחרי רווח.
       final item = layout?.itemForLine(i);
-      if (item != null && paragraph != null && item == paragraphItem) {
-        // כמו בקורא: השורות נחתכות ומחוברות ברווח.
-        paragraph['text'] = '${paragraph['text']} ${text.trim()}';
-      } else {
-        paragraph = {
-          'kind': 'text',
-          'text': layout == null ? text : text.trim(),
-        };
+      if (item != null && item == paragraphItem && paragraph != null) {
+        final text = blocks.removeLast()['text']!.trim();
+        paragraph['text'] = '${paragraph['text']} $text';
+      } else if (item != null) {
+        paragraph = blocks.last..update('text', (text) => text.trim());
         paragraphItem = item;
-        blocks.add(paragraph);
       }
       final blocksBeforeExtras = blocks.length;
       if (notes.isNotEmpty) {
@@ -2063,9 +2053,8 @@ class _PrintingScreenState extends State<PrintingScreen> {
       padding: kPrintingRowPadding,
       child: Text(
         text,
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-        ),
+        style: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(color: colorScheme.onSurfaceVariant),
       ),
     );
   }
@@ -2728,10 +2717,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
               enableSearch: true,
               entries: List.generate(
                 _pdfEndPage,
-                (i) => AppMenuEntry(
-                  value: i + 1,
-                  label: _labelForPage(i + 1),
-                ),
+                (i) => AppMenuEntry(value: i + 1, label: _labelForPage(i + 1)),
               ),
               onSelected: (int? value) {
                 if (value == null) return;
@@ -2754,9 +2740,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
                 _totalPdfPages - _pdfStartPage + 1,
                 (i) => AppMenuEntry(
                   value: _pdfStartPage + i,
-                  label: _labelForPage(
-                    _pdfStartPage + i,
-                  ),
+                  label: _labelForPage(_pdfStartPage + i),
                 ),
               ),
               onSelected: (int? value) {
@@ -2964,15 +2948,11 @@ class _PrintingScreenState extends State<PrintingScreen> {
             child: AppDropdownField<String>(
               value: fontName,
               enableSearch: true,
-              decoration: const InputDecoration(
-                hintText: 'חיפוש גופן',
-              ),
+              decoration: const InputDecoration(hintText: 'חיפוש גופן'),
               entries: fontNames.entries
                   .map(
-                    (entry) => AppMenuEntry(
-                      value: entry.key,
-                      label: entry.value,
-                    ),
+                    (entry) =>
+                        AppMenuEntry(value: entry.key, label: entry.value),
                   )
                   .toList(),
               onSelected: (value) {
@@ -3010,26 +2990,11 @@ class _PrintingScreenState extends State<PrintingScreen> {
           child: AppDropdownField<HolyNameDisplay>(
             value: _holyName,
             entries: [
-              AppMenuEntry(
-                value: HolyNameDisplay.asIs,
-                label: 'ככתבו',
-              ),
-              AppMenuEntry(
-                value: HolyNameDisplay.kufKuf,
-                label: 'יקוק',
-              ),
-              AppMenuEntry(
-                value: HolyNameDisplay.daletDalet,
-                label: 'ידוד',
-              ),
-              AppMenuEntry(
-                value: HolyNameDisplay.hehApostrophe,
-                label: "ה'",
-              ),
-              AppMenuEntry(
-                value: HolyNameDisplay.doubleYod,
-                label: 'יי',
-              ),
+              AppMenuEntry(value: HolyNameDisplay.asIs, label: 'ככתבו'),
+              AppMenuEntry(value: HolyNameDisplay.kufKuf, label: 'יקוק'),
+              AppMenuEntry(value: HolyNameDisplay.daletDalet, label: 'ידוד'),
+              AppMenuEntry(value: HolyNameDisplay.hehApostrophe, label: "ה'"),
+              AppMenuEntry(value: HolyNameDisplay.doubleYod, label: 'יי'),
             ],
             onSelected: (value) {
               if (value == null) return;
@@ -3068,10 +3033,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
             value: format,
             entries: formats.entries
                 .map(
-                  (entry) => AppMenuEntry(
-                    value: entry.key,
-                    label: entry.value,
-                  ),
+                  (entry) => AppMenuEntry(value: entry.key, label: entry.value),
                 )
                 .toList(),
             onSelected: (PdfPageFormat? value) {
@@ -3158,9 +3120,8 @@ class _PrintingScreenState extends State<PrintingScreen> {
                 children: [
                   Text(
                     'בחר יעד הדפסה',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 8),
                   AppDropdownField<_PrintDestination>(
@@ -3233,9 +3194,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
                       const SizedBox(height: 16),
                       Text(
                         'מכין תצוגה מקדימה...',
-                        style: TextStyle(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                        style: TextStyle(color: colorScheme.onSurfaceVariant),
                       ),
                       const SlowPreviewHint(),
                     ],
@@ -3265,12 +3224,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
               separatorBuilder: (_, _) => const SizedBox(height: 16),
               itemBuilder: (context, index) {
                 return Center(
-                  child: _buildSheet(
-                    index,
-                    rows,
-                    cols,
-                    colorScheme,
-                  ),
+                  child: _buildSheet(index, rows, cols, colorScheme),
                 );
               },
             ),
@@ -3286,11 +3240,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
                     ? Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          _buildThumbnailsPane(
-                            rows,
-                            cols,
-                            colorScheme,
-                          ),
+                          _buildThumbnailsPane(rows, cols, colorScheme),
                           VerticalDivider(
                             width: 1,
                             color: colorScheme.outlineVariant,
@@ -3352,9 +3302,8 @@ class _PrintingScreenState extends State<PrintingScreen> {
         const SizedBox(width: 12),
         Text(
           'עמוד',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-          ),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: colorScheme.onSurfaceVariant),
         ),
         const SizedBox(width: AppTokens.spaceSM),
         SizedBox(
@@ -3389,11 +3338,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
 
   /// חלונית תצוגות מוקטנות של הגיליונות כפי שיודפסו (כולל פריסת N-up); לחיצה
   /// מנווטת לגיליון.
-  Widget _buildThumbnailsPane(
-    int rows,
-    int cols,
-    ColorScheme colorScheme,
-  ) {
+  Widget _buildThumbnailsPane(int rows, int cols, ColorScheme colorScheme) {
     final cells = rows * cols;
     final sheetCount = cells <= 1
         ? _preview.pageCount
