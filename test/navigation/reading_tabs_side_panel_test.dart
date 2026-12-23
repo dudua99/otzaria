@@ -1,5 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:otzaria/core/windowing/app_window_controller.dart';
+import 'package:otzaria/core/windowing/app_window_scope.dart';
+import 'package:otzaria/core/windowing/window_manager_app_window_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -64,6 +67,7 @@ void main() {
     List<OpenedTab>? withTabs,
     int currentTabIndex = 0,
     ThemeData? theme,
+    AppWindowController? window,
   }) async {
     tabs =
         withTabs ?? [_StubTab('ספר א'), _StubTab('ספר ב'), _StubTab('ספר ג')];
@@ -88,26 +92,30 @@ void main() {
     });
 
     await tester.pumpWidget(
-      MultiBlocProvider(
-        providers: [
-          BlocProvider<TabsBloc>.value(value: tabsBloc),
-          BlocProvider<SettingsBloc>.value(value: settingsBloc),
-          BlocProvider<HistoryBloc>.value(value: historyBloc),
-          BlocProvider<WorkspaceBloc>.value(value: workspaceBloc),
-        ],
-        child: MaterialApp(
-          theme: theme,
-          home: Builder(
-            builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(textScale)),
-              child: Directionality(
-                textDirection: TextDirection.rtl,
-                child: Scaffold(
-                  body: ReadingTabsSidePanel(
-                    show: show,
-                    child: const SizedBox.expand(key: ValueKey('content')),
+      AppWindowScope(
+        controller: window ?? const WindowManagerAppWindowController(),
+        geometry: const WindowManagerAppWindowController(),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider<TabsBloc>.value(value: tabsBloc),
+            BlocProvider<SettingsBloc>.value(value: settingsBloc),
+            BlocProvider<HistoryBloc>.value(value: historyBloc),
+            BlocProvider<WorkspaceBloc>.value(value: workspaceBloc),
+          ],
+          child: MaterialApp(
+            theme: theme,
+            home: Builder(
+              builder: (context) => MediaQuery(
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(textScaler: TextScaler.linear(textScale)),
+                child: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Scaffold(
+                    body: ReadingTabsSidePanel(
+                      show: show,
+                      child: const SizedBox.expand(key: ValueKey('content')),
+                    ),
                   ),
                 ),
               ),
@@ -1378,6 +1386,44 @@ void main() {
       reason: 'RtlIcon ממיר את האייקון לגרסה ההפוכה ב-RTL',
     );
   });
+
+  group('גרירת הכרטיסייה היחידה של החלון הראשי מזיזה את החלון (#8035)', () {
+    Future<_RecordingWindow> dragFirstTab(
+      WidgetTester tester,
+      List<OpenedTab> withTabs,
+    ) async {
+      final window = _RecordingWindow();
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      await pumpPanel(tester, withTabs: withTabs, window: window);
+      final start = tester.getCenter(find.text('ספר א'));
+      final gesture = await tester.startGesture(
+        start,
+        kind: PointerDeviceKind.mouse,
+        buttons: kPrimaryMouseButton,
+      );
+      for (var i = 1; i <= 4; i++) {
+        await gesture.moveTo(start + Offset(10.0 * i, 30.0 * i));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await gesture.up();
+      await tester.pumpAndSettle();
+      debugDefaultTargetPlatformOverride = null;
+      return window;
+    }
+
+    testWidgets('כרטיסייה אחת: הגרירה מזיזה את החלון', (tester) async {
+      final window = await dragFirstTab(tester, [_StubTab('ספר א')]);
+      expect(window.drags, 1);
+    });
+
+    testWidgets('שתי כרטיסיות: הגרירה אינה מזיזה את החלון', (tester) async {
+      final window = await dragFirstTab(tester, [
+        _StubTab('ספר א'),
+        _StubTab('ספר ב'),
+      ]);
+      expect(window.drags, 0);
+    });
+  });
 }
 
 Rect _panelRect(WidgetTester tester) {
@@ -1430,4 +1476,11 @@ class _TestHistoryBloc extends Cubit<HistoryState> implements HistoryBloc {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _RecordingWindow extends Fake implements AppWindowController {
+  int drags = 0;
+
+  @override
+  Future<void> startDragging() async => drags++;
 }
