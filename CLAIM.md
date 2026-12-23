@@ -11,3 +11,8 @@ done so far:
 - plugins #443/#444/#421/#445: v0.30.0 = 60-day retention only; main ca3f721/e54950c (#335, 27.11, unreleased) prunes covered builds after 7 days. otzaria.org/api/plugins blocked -> cannot measure real store.
 - #427: mirror keeps 10 releases by design (recentReleases); #386 (292cc1f, main) dropped jump patches; full-DB route exists.
 next: implement retire call in library_manager semantic _install + test; flutter at /tmp/w/flutter
+
+heartbeat: 2026-12-23T10:36:03Z
+wip: wip/offB 2e86947 (upstream Otzaria_Offline_update main 3dd8c81 + #436 fix commit)
+done so far: #436 fix + 3 tests (fail before, pass after); real native engine scratch check OK (compact->PREVIOUS doubles, retire frees). library_manager analyze clean.
+next: full library_manager test run; plugins rule check (#443 group) on main; write VERDICT/BODY/REPLY
