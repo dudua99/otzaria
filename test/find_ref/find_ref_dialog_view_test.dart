@@ -22,6 +22,7 @@ import 'package:otzaria/find_ref/find_ref_preference_store.dart';
 import 'package:otzaria/find_ref/find_ref_personal_books_setting.dart';
 import 'package:otzaria/find_ref/bloc/find_ref_bloc.dart';
 import 'package:otzaria/find_ref/bloc/find_ref_event.dart';
+import 'package:otzaria/find_ref/bloc/find_ref_state.dart';
 import 'package:otzaria/find_ref/find_ref_recent_store.dart';
 import 'package:otzaria/find_ref/repository/db_commentator_entry.dart';
 import 'package:otzaria/find_ref/repository/db_reference_result.dart';
@@ -257,6 +258,7 @@ Future<void> _pumpDialog(
   String query = '',
   PluginFindRefService? externalService,
   bool queryFromLink = false,
+  FindRefBloc? existingBloc,
 }) async {
   if (screenSize != null) {
     tester.view.physicalSize = screenSize;
@@ -269,19 +271,26 @@ Future<void> _pumpDialog(
   addTearDown(historyBloc.close);
   final navigationBloc = _IgnoringNavigationBloc();
   addTearDown(navigationBloc.close);
-  FocusRepository().findRefSearchController.text = query;
-  final bloc = FindRefBloc(
-    findRefRepository: repository ?? _FakeRepository(results, error: error),
-    externalService: externalService,
-  );
+  // פתיחה חוזרת על אותו bloc משאירה בשדה את הטקסט מהפתיחה הקודמת.
+  if (existingBloc == null) {
+    FocusRepository().findRefSearchController.text = query;
+  }
+  final bloc =
+      existingBloc ??
+      FindRefBloc(
+        findRefRepository: repository ?? _FakeRepository(results, error: error),
+        externalService: externalService,
+      );
   // כמו runDetectionDeepLink: האיתור נשלח לפני שהדיאלוג נפתח.
   if (queryFromLink) bloc.add(SearchRefRequested(query));
-  addTearDown(() async {
-    // Dispose the dialog and deliver its cancellation before closing the Bloc.
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-    await bloc.close();
-  });
+  if (existingBloc == null) {
+    addTearDown(() async {
+      // Dispose the dialog and deliver its cancellation before closing the Bloc.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await bloc.close();
+    });
+  }
 
   // עץ ריק ביניים מכריח יצירה מחדש של ה-State — פתיחה חדשה של הדיאלוג,
   // ולא עדכון של הקיים.
@@ -319,6 +328,35 @@ Future<void> _pumpDialog(
     ),
   );
   await tester.pump();
+}
+
+/// המצבים שה-bloc פלט ומה שהרשימה הציגה בכל פריים, מהפתיחה החוזרת ועד
+/// שהאיתור (והספק החיצוני) היו מסיימים. שורה חסרה מופיעה כ"-".
+Future<({List<FindRefState> states, List<String> rows})> _reopenFrames(
+  WidgetTester tester,
+  FindRefBloc bloc, {
+  required List<String> rows,
+}) async {
+  final states = <FindRefState>[];
+  final subscription = bloc.stream.listen(states.add);
+  final shown = <String>[];
+  String frame() => [
+    for (final row in rows) find.text(row).evaluate().isEmpty ? '-' : row,
+  ].join(' + ');
+  shown.add(frame());
+  for (var i = 0; i < 30; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+    shown.add(frame());
+  }
+  await subscription.cancel();
+  return (states: states, rows: shown);
+}
+
+/// גם כשבדיקה נכשלת: סגירת הדיאלוג והרצת הטיימרים של ה-bloc, אחרת סגירתו
+/// ממתינה לאיתור שלא יסתיים.
+Future<void> _drainReopen(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pump(const Duration(seconds: 2));
 }
 
 TextStyle? _titleStyleOf(WidgetTester tester, String reference) =>
@@ -687,6 +725,123 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(_pastDebounce);
     });
+
+    // issue #8038: פתיחה חוזרת של האיתור הציגה את התוצאות השמורות, ואחרי
+    // רגע טענה אותן שוב (הבהוב), כי הסגירה ניקתה את התוצאות כשיש ספק-איתור.
+    testWidgets('פתיחה חוזרת בלי שינוי אינה מאתרת שוב ואינה מהבהבת (#8038)', (
+      tester,
+    ) async {
+      final repo = _FakeRepository([_ref('בראשית פרק א')]);
+      await _pumpDialog(tester, repository: repo, externalService: service);
+      await search(tester);
+      respond();
+      await tester.pumpAndSettle();
+      final bloc = tester
+          .element(find.byType(FindRefDialog))
+          .read<FindRefBloc>();
+      final requests = events
+          .where((e) => e.topic == PluginFindRefService.requestTopic)
+          .length;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(_pastDebounce);
+
+      await _pumpDialog(tester, existingBloc: bloc);
+      final frames = await _reopenFrames(
+        tester,
+        bloc,
+        rows: ['בראשית פרק א', 'בראשית א ב — חיצוני'],
+      );
+      await _drainReopen(tester);
+
+      expect(frames.states, isEmpty);
+      expect(frames.rows.toSet(), {'בראשית פרק א + בראשית א ב — חיצוני'});
+      expect(repo.calls, 1);
+      expect(
+        events.where((e) => e.topic == PluginFindRefService.requestTopic),
+        hasLength(requests),
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(_pastDebounce);
+    });
+
+    testWidgets('ספק-איתור שהשתנה מאתר שוב, והרשימה נשארת עד התוצאה (#8038)', (
+      tester,
+    ) async {
+      var providers = [provider];
+      final changing = PluginFindRefService.forTesting(
+        providers: () => providers,
+        dispatch: (_, topic, data) async {
+          events.add((topic: topic, data: data));
+        },
+      );
+      final repo = _FakeRepository([_ref('בראשית פרק א')]);
+      await _pumpDialog(tester, repository: repo, externalService: changing);
+      await search(tester);
+      await tester.pumpAndSettle();
+      final bloc = tester
+          .element(find.byType(FindRefDialog))
+          .read<FindRefBloc>();
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(_pastDebounce);
+      providers = [
+        provider,
+        const PluginLibraryBookProvider(
+          pluginId: 'other',
+          id: 'refs',
+          provider: 'otherrefs',
+          title: 'אחר',
+          referenceSearch: true,
+        ),
+      ];
+
+      await _pumpDialog(tester, existingBloc: bloc);
+      final frames = await _reopenFrames(
+        tester,
+        bloc,
+        rows: ['בראשית פרק א'],
+      );
+      await _drainReopen(tester);
+
+      expect(repo.calls, 2);
+      expect(frames.rows.toSet(), {'בראשית פרק א'});
+      expect(frames.states.whereType<FindRefLoading>(), isEmpty);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(_pastDebounce);
+    });
+  });
+
+  // issue #8038: פתיחת תוצאה משנה את הסדר הנלמד (#5168), ולכן בפתיחה הבאה
+  // האיתור רץ שוב (497609df2). הרשימה המוצגת נשארת עד שהחדשה מוכנה.
+  testWidgets('סדר נלמד שהשתנה מאתר שוב בלי להעלים את הרשימה (#8038)', (
+    tester,
+  ) async {
+    await FindRefPreferenceStore.setEnabled(true);
+    FindRefPreferenceStore.clear();
+    addTearDown(FindRefPreferenceStore.clear);
+    final repo = _FakeRepository([_ref('בראשית פרק א'), _ref('בראשית פרק ב')]);
+    await _pumpDialog(tester, repository: repo);
+    await tester.enterText(find.byType(TextField), 'בראשית');
+    await tester.pump(_pastDebounce);
+    await tester.pumpAndSettle();
+    final bloc = tester.element(find.byType(FindRefDialog)).read<FindRefBloc>();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(_pastDebounce);
+    await FindRefPreferenceStore.recordOpen((key: 'o|1', title: 'בראשית'));
+
+    await _pumpDialog(tester, existingBloc: bloc);
+    final frames = await _reopenFrames(
+      tester,
+      bloc,
+      rows: ['בראשית פרק א', 'בראשית פרק ב'],
+    );
+    await _drainReopen(tester);
+
+    expect(repo.calls, 2);
+    expect(repo.preferencesCalls.last, isNotNull);
+    expect(frames.rows.toSet(), {'בראשית פרק א + בראשית פרק ב'});
+    expect(frames.states.whereType<FindRefLoading>(), isEmpty);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(_pastDebounce);
   });
 
   testWidgets(
