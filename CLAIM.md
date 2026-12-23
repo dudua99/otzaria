@@ -53,3 +53,4 @@ real app (Linux, Xvfb, DB v41, 'מסילת ישרים' library ↓+Enter): dev: 
 running: 144 related files (/tmp/w/related2.txt = 35 + importers of combined_book_screen/initial_links_cover/CombinedView/focus_repository) on branch /tmp/w/final and base /tmp/w/base
 next: counts, analyze/ui_lint, conflicts with open PRs, BODY/VERDICT
 heartbeat: 2026-12-23T14:34:15Z waiting for 144-file run
+heartbeat: 2026-12-23T14:46:34Z waiting for 144-file run; BODY/VERDICT drafted
