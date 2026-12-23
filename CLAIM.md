@@ -18,3 +18,4 @@ done so far (2):
 - ROOT: SefariaExport 2026-12-17 links CSV: 189:18 <-> Shach 189:50:1 type 'commentary'; 189:25 <-> same, type BLANK (citation 'כדלקמן סכ"ה'). SefariaLinksImporter.inferBlankConnectionType promotes blank same-siman rows to COMMENTARY (prov 2).
 - CSV: 4366 blank same-siman rows whose dependant ref has a typed commentary home elsewhere; 1196 blank same-siman rows without any typed home (leave).
 next: map DB links -> CSV type, verify rule precision (comment cites the blank seif?), lines left without link = 0; then patch inferBlankConnectionType + test.
+done: prbody/lib8042-fix bd8cf42d8f7c80d67e235d33d40bbabe4a83e184 (2026-12-23T09:24:19Z)
