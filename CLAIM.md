@@ -16,3 +16,5 @@ next: base test/plugins counts, linux build + shots before/after, push qa-shots/
 
 heartbeat: 2026-12-23T13:17:36Z
 branch test/plugins: +5141 ~17 -1 (root-only fs test); base run in progress; real shots: harness issue — install screen not shown on InstallPluginRequested, debugging
+
+done: prbody/8074t-fix ab8ff6181 (READY; branch fix/startup-permission-wording-8074 4f01e633e; shots qa-shots/8074-real bd2b218e1) 2026-12-23T13:32:27Z
