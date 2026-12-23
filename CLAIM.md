@@ -47,3 +47,8 @@ ROOT CAUSE part 2 (real app, debug prints): opening a book with commentary marke
 wip: wip/fix-8036a-v2 853b28b3bb: CombinedView._focusReaderAfterInitialLinks (post-frame when awaiting true->false; only if primary focus is a non-scope ancestor of the reader) + widget test 'ספר שנפתח בהמתנה לציוני המפרשים' (fails without, passes with).
 running: real-app re-check with the fix (/tmp/w/app)
 next: real-app result; rerun 35 related + cover tests; split commits (test first); BODY/VERDICT
+update 2026-12-23T14:24:15Z:
+final branch pushed: fix/first-arrow-selects-passage-8036 @ 0b8a44a679 (3 commits: test 9ef4ed3c5 fails on dev 5/6; fix _scrollByLines 985eb040e; fix focus after cover 0b8a44a67).
+real app (Linux, Xvfb, DB v41, 'מסילת ישרים' library ↓+Enter): dev: ← ← → selected null->null; branch: null->0->1->0. Logs /tmp/w/before_run.log, after_run.log.
+running: 144 related files (/tmp/w/related2.txt = 35 + importers of combined_book_screen/initial_links_cover/CombinedView/focus_repository) on branch /tmp/w/final and base /tmp/w/base
+next: counts, analyze/ui_lint, conflicts with open PRs, BODY/VERDICT
