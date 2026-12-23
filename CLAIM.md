@@ -24,3 +24,6 @@ next: fix the hang, verify the 3 tests fail on dev and pass with the fix, implem
 
 takeover: 2026-12-23T15:27:29Z from 50e362a9ae0cd01eccf901bd04defe5671852ae4 by worker 99-U7
 next: continue from next: above (fix the hang first)
+
+update 2026-12-23T15:50:11Z (99-U7): the WIP test hang (existingBloc in find_ref_dialog_view_test) was abandoned: new tests in test/find_ref/find_ref_open_result_test.dart (reopen via the "open" button harness, _FakeRepository.searchTime 300ms, auto-responding provider): 3 tests all FAIL on dev 21adc85ec (rows vanish "- + -"). commit 74592a9fc on wip/fix-8038f-r (base dev 21adc85ec).
+next: fix (dialog seeds _shownRefs from the bloc state; dispose clears only a pending external search; bloc tracks providers behind shown results, refresh keeps external rows when providers unchanged).
