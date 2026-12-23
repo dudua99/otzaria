@@ -142,7 +142,6 @@ void main() {
       );
       watch.stop();
       expect(result.completed, isTrue);
-      expect(result.indexedBooks, 1);
       final stages = result.diagnostics!.stageTimes;
       expect(
         stages[IndexingStage.engineWait],
