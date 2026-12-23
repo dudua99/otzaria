@@ -25,3 +25,4 @@ done so far:
 - real app (Linux/Xvfb, DB v41): dev thumb moves with fixed anchor (יבמות 294.6->282.8, טור 294->408); fix: 0 moves in 6 openings. logs /tmp/w/before_log.txt (copied into BODY)
 - branch 160 related test files: +1940 -4 (4 = helper files without main)
 next: base run of the same 160 files (/home/user/base, log /tmp/w/base.log), then push prbody/8037r-fix
+heartbeat: 2026-12-23T14:41:20Z (loop) — real-app measurement build/run in /home/user/app (/tmp/w/env/run.sh)
