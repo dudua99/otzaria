@@ -16,3 +16,5 @@ done so far:
 - otzaria-library from_export scripts/books_metadata.json are stale (newest book 2024-12-22) and not the live path; live path = SeforimLibrary generator/sefariasqlite
 next: download v44 seforim-schema7.db.zst parts, check book table; read SefariaDirectImporter filters
 heartbeat: 2026-12-23T11:03:49Z
+done: prbody/lib2199-fix 397d82f86078381280c76d1257b771962426ec3f (NOT READY: already in DB v44 book 420)
+time: 2026-12-23T11:09:56Z
