@@ -2035,7 +2035,7 @@ class _LibraryBrowserState extends State<LibraryBrowser>
           if (settingsState.libraryViewMode == 'grid') {
             final displayLimit = min(displayBooks.length, _kSearchGridBooksCap);
             return SingleChildScrollView(
-              key: PageStorageKey(state.currentCategory),
+              key: PageStorageKey(state.currentCategory!.path),
               child: Column(
                 children: [
                   ?filtersHeader,
@@ -2080,7 +2080,9 @@ class _LibraryBrowserState extends State<LibraryBrowser>
           );
 
     final grid = MyGridView.builder(
-      key: PageStorageKey(category),
+      // נתיב ולא האובייקט: רענון בונה עותק חדש של העץ (שלב היברובוקס השני
+      // בכל הפעלה), ומפתח לפי אובייקט היה יוצר את הרשת מחדש ומאפס גלילה (#7050).
+      key: PageStorageKey(category.path),
       itemCount: shelf.length,
       itemBuilder: (_, index) {
         // הפריט הראשון ברשת מקבל את צומת הפוקוס לכניסה מהחיפוש.
@@ -3831,7 +3833,7 @@ class _LibraryBrowserState extends State<LibraryBrowser>
         if (category != null) {
           final content = _shelfOrder(category);
           return CategoryPreviewPanel(
-            key: ObjectKey(category),
+            key: ValueKey(category.path),
             category: category,
             parentPath: categoryParentPath(category),
             content: content,
