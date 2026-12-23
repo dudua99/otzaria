@@ -3,3 +3,7 @@ what: #8054/#8048 title of the commentator hover preview opens the commentator's
 instructions: FIX.md + notes/new2312b.md section 8054o
 wip: wip/fix-8054o (none yet)
 next: read commentators_menu.dart / commentator_links_preview.dart, failing test
+heartbeat 2026-12-23T12:57:09Z
+wip: wip/fix-8054o f8a64102c (test commit + fix commit)
+done so far: tests fail on dev (compile: no onOpenLink / onOpen(link)); fix passes 57/57 in the 2 files
+next: related suites branch vs base; merge-tree; real shots (env ready in /tmp/w/shots worktree if container alive)
