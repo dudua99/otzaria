@@ -9,3 +9,5 @@ done so far:
 - FOUND: patch imports package:flutter/foundation in lib -> 'dart run tool/lifecycle_probe.dart' (README) no longer compiles (dart:ui). Reworked: top-level retainedScratchBytes() hidden from barrel export
 next: format/analyze/test with font, probe run, write prbody/ots12-qa
 heartbeat: 2026-12-23T11:32:18Z
+done: prbody/ots12-qa acd7114b112afc9ee88d606fec300ecbc94e5aa7 (READY + 0002 no-flutter-import fix for PR #15)
+time: 2026-12-23T11:35:07Z
