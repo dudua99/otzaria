@@ -514,7 +514,11 @@ class _ErrorReportsPanelState extends State<ErrorReportsPanel> {
   String _reportSummary(BuildContext context, DirectErrorReport report) {
     if (report.linkTarget case final link?) {
       return [
-        context.settingsText('הצעת יעד מדויק לקישור'),
+        context.settingsText(
+          link.isMissingLink
+              ? LinkProblem.missingLink.label
+              : 'הצעת יעד מדויק לקישור',
+        ),
         report.currentRef,
         link.proposedTarget ?? context.settingsText(LinkProblem.of(link).label),
         if (report.rejectionReason != null)
@@ -659,7 +663,7 @@ class _PendingReportEditFieldsState extends State<_PendingReportEditFields> {
         correctionDraft: _draft,
         proposedTarget: widget.linkTarget == null
             ? null
-            : _linkProblem == LinkProblem.correctTarget
+            : _linkProblem.asksTarget
             ? _targetController.text
             : null,
         linkProblem: widget.linkTarget == null ? null : _linkProblem,
@@ -681,14 +685,15 @@ class _PendingReportEditFieldsState extends State<_PendingReportEditFields> {
             const SizedBox(height: AppTokens.spaceSM),
             Text(widget.initialValues.contextText),
             const SizedBox(height: AppTokens.spaceMD),
-            LinkProblemChoice(
-              value: _linkProblem,
-              onChanged: (problem) {
-                setState(() => _linkProblem = problem);
-                _notifyChanged();
-              },
-            ),
-            if (_linkProblem == LinkProblem.correctTarget) ...[
+            if (_linkProblem != LinkProblem.missingLink)
+              LinkProblemChoice(
+                value: _linkProblem,
+                onChanged: (problem) {
+                  setState(() => _linkProblem = problem);
+                  _notifyChanged();
+                },
+              ),
+            if (_linkProblem.asksTarget) ...[
               const SizedBox(height: AppTokens.spaceMD),
               RtlTextField(
                 key: const ValueKey('book-report-edit-proposed-target'),
@@ -697,7 +702,11 @@ class _PendingReportEditFieldsState extends State<_PendingReportEditFields> {
                 maxLines: 4,
                 onChanged: (_) => _notifyChanged(),
                 decoration: InputDecoration(
-                  labelText: context.settingsText('היעד המדויק המוצע (חובה)'),
+                  labelText: context.settingsText(
+                    _linkProblem == LinkProblem.missingLink
+                        ? 'לאן הקישור צריך להוביל (רשות)'
+                        : 'היעד המדויק המוצע (חובה)',
+                  ),
                 ),
               ),
             ],
