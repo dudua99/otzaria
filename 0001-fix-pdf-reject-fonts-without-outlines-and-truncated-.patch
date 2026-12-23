@@ -1,0 +1,180 @@
+From 62a0f4b0b524d378fec16279f02c7046c82bd338 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 11:22:59 +0000
+Subject: [PATCH] fix(pdf): reject fonts without outlines and truncated hmtx
+
+A font with neither a glyf/loca pair nor a CFF/CFF2 table passed the
+subsetter and was written out with no outlines at all. A TrueType font
+whose hmtx is shorter than numberOfHMetrics and maxp require was written
+out truncated, because the metric pass stopped where the table ended.
+Both now throw FormatException, so the PDF writer uses its fallback.
+
+Fixes #11
+---
+ lib/src/font_subset.dart             | 16 +++++
+ test/font_subset_malformed_test.dart | 96 +++++++++++++++++++++++++++-
+ 2 files changed, 111 insertions(+), 1 deletion(-)
+
+diff --git a/lib/src/font_subset.dart b/lib/src/font_subset.dart
+index e68bc47..3cdbc7f 100644
+--- a/lib/src/font_subset.dart
++++ b/lib/src/font_subset.dart
+@@ -81,9 +81,13 @@ Uint8List subsetFontForPdf(
+   if ((glyf == null) != (loca == null)) {
+     throw const FormatException('The TrueType outline tables are incomplete.');
+   }
++  if (glyf == null && !kept.containsKey('CFF ') && !kept.containsKey('CFF2')) {
++    throw const FormatException('The font has no glyph outlines.');
++  }
+   if (glyf != null && loca != null) {
+     final head = ByteData.sublistView(kept['head']!);
+     final numGlyphs = ByteData.sublistView(kept['maxp']!).getUint16(4);
++    _checkMetrics(kept['hmtx']!, kept['hhea']!, numGlyphs);
+     final longOffsets = head.getInt16(50) == 1;
+     final (newGlyf, newLoca, newLong, keep) = _subsetGlyf(
+       glyf,
+@@ -158,6 +162,18 @@ Map<String, _TableRecord> _readDirectory(ByteData data, int faceIndex) {
+   return tables;
+ }
+ 
++/// `hmtx` holds `numberOfHMetrics` long records, then one short record for
++/// every remaining glyph. Extra bytes after them are padding and allowed.
++void _checkMetrics(Uint8List hmtx, Uint8List hhea, int numGlyphs) {
++  final longCount = ByteData.sublistView(hhea).getUint16(34);
++  if (longCount < 1 || longCount > numGlyphs) {
++    throw const FormatException('The hhea metric count does not match maxp.');
++  }
++  if (hmtx.length < longCount * 4 + (numGlyphs - longCount) * 2) {
++    throw const FormatException('The hmtx table is shorter than maxp says.');
++  }
++}
++
+ /// Zero advances for dropped glyphs compress to nothing; the PDF declares the
+ /// widths it uses in `/W` and never reads these.
+ Uint8List _zeroDroppedMetrics(Uint8List hmtx, Uint8List hhea, Set<int> keep) {
+diff --git a/test/font_subset_malformed_test.dart b/test/font_subset_malformed_test.dart
+index 6c1ca1d..f2ca6ac 100644
+--- a/test/font_subset_malformed_test.dart
++++ b/test/font_subset_malformed_test.dart
+@@ -76,6 +76,7 @@ void main() {
+     ]);
+     final data = ByteData.sublistView(bytes);
+     data.setUint16(offsets['maxp']! + 4, 1);
++    data.setUint16(offsets['hhea']! + 34, 1);
+     // A single 12-byte outline (short loca offsets count 2-byte words).
+     data.setUint16(offsets['loca']! + 2, 6);
+     // Negative contour count denotes a composite. Its two-byte trailing
+@@ -88,16 +89,109 @@ void main() {
+     final (bytes, offsets) = _fontWithTables(const [
+       ('head', 54),
+       ('hhea', 36),
+-      ('hmtx', 4),
++      ('hmtx', 8),
+       ('maxp', 6),
+       ('glyf', 8),
+       ('loca', 6),
+     ]);
+     final data = ByteData.sublistView(bytes);
+     data.setUint16(offsets['maxp']! + 4, 2);
++    data.setUint16(offsets['hhea']! + 34, 2);
+     // Short loca offsets count 2-byte words: 0, 8, 4 is invalid.
+     data.setUint16(offsets['loca']! + 2, 4);
+     data.setUint16(offsets['loca']! + 4, 2);
+     expect(() => subsetFontForPdf(bytes, const []), throwsFormatException);
+   });
++
++  test('a font without glyf/loca or CFF outlines throws FormatException', () {
++    final (bytes, _) = _fontWithTables(const [
++      ('head', 54),
++      ('hhea', 36),
++      ('hmtx', 4),
++      ('maxp', 6),
++    ]);
++    expect(() => subsetFontForPdf(bytes, const []), throwsFormatException);
++  });
++
++  test('a CFF font without glyf/loca is still accepted', () {
++    final (bytes, _) = _fontWithTables(const [
++      ('CFF ', 4),
++      ('head', 54),
++      ('hhea', 36),
++      ('hmtx', 4),
++      ('maxp', 6),
++    ]);
++    expect(subsetFontForPdf(bytes, const []), isNotEmpty);
++  });
++
++  /// A TrueType font of `numGlyphs` empty glyphs with the given metrics.
++  Uint8List trueTypeWithMetrics({
++    required int numGlyphs,
++    required int longMetrics,
++    required int hmtxLength,
++  }) {
++    final (bytes, offsets) = _fontWithTables([
++      ('head', 54),
++      ('hhea', 36),
++      ('hmtx', hmtxLength),
++      ('maxp', 6),
++      ('glyf', 0),
++      // Short offsets, all zero: every glyph is empty.
++      ('loca', (numGlyphs + 1) * 2),
++    ]);
++    ByteData.sublistView(bytes)
++      ..setUint16(offsets['maxp']! + 4, numGlyphs)
++      ..setUint16(offsets['hhea']! + 34, longMetrics);
++    return bytes;
++  }
++
++  test('a truncated hmtx table throws FormatException', () {
++    // The case of the issue: four long metrics need 16 bytes, not 4.
++    final bytes = trueTypeWithMetrics(
++      numGlyphs: 4,
++      longMetrics: 4,
++      hmtxLength: 4,
++    );
++    expect(() => subsetFontForPdf(bytes, const []), throwsFormatException);
++    // Two long and two short metrics need 2 * 4 + 2 * 2 = 12 bytes.
++    expect(
++      () => subsetFontForPdf(
++        trueTypeWithMetrics(numGlyphs: 4, longMetrics: 2, hmtxLength: 11),
++        const [],
++      ),
++      throwsFormatException,
++    );
++  });
++
++  test('a metric count outside 1..numGlyphs throws FormatException', () {
++    for (final longMetrics in const [0, 5]) {
++      expect(
++        () => subsetFontForPdf(
++          trueTypeWithMetrics(
++            numGlyphs: 4,
++            longMetrics: longMetrics,
++            hmtxLength: 20,
++          ),
++          const [],
++        ),
++        throwsFormatException,
++        reason: 'numberOfHMetrics $longMetrics',
++      );
++    }
++  });
++
++  test('an exact or padded hmtx table is accepted', () {
++    for (final hmtxLength in const [12, 14]) {
++      final bytes = trueTypeWithMetrics(
++        numGlyphs: 4,
++        longMetrics: 2,
++        hmtxLength: hmtxLength,
++      );
++      expect(
++        subsetFontForPdf(bytes, const [1]),
++        isNotEmpty,
++        reason: 'hmtx length $hmtxLength',
++      );
++    }
++  });
+ }
+-- 
+2.43.0
+
