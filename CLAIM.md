@@ -12,3 +12,4 @@ next: base suite run in ../base worktree, then real shots (integration_test/shot
 heartbeat: 2026-12-23T19:11:47Z (loop)
 progress 2026-12-23T19:18:16Z: real shots done: qa-shots/8126-real eaf28647c7a617f34663d1f436eb4d575bb3f025 (before/after side 1280x800+1024x700, after-only below mode). BODY draft in session. Waiting: related suites branch (/tmp/w/branch.log) + base (../base).
 next: fill suite counts, push fix branch feat/jump-to-commentator-8126 + prbody/8126-fix.
+heartbeat: 2026-12-23T19:26:50Z (loop)
