@@ -4,9 +4,11 @@ DONE 8074s change (23.12 TOP PRIORITY 0.9.99 — PR #8105: the maintainer says t
 WAIT-WINLOCAL 8035q qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8035d: dragging the only tab of the main window drags the window. Read notes/8035q.md FIRST. Result prbody/8035q-qa. No PR, no comments.) [READY @ 8a0c06c24, PR after the local Windows check]
 8036b qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8036a: the first arrow press selects the passage at the reading position. Read notes/8036b.md FIRST. Result prbody/8036b-qa. No PR, no comments.)
 8012t qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8012s: more commentators inside a generation by death year. Read notes/8012t.md FIRST. Result prbody/8012t-qa. No PR, no comments.)
-8045k qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8045j: a library refresh must not reopen the engine during an indexing run. Read notes/8045k.md FIRST. Result prbody/8045k-qa. No PR, no comments.)
-8051q qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8051f: the focus stays in the search / find-ref dialog. Read notes/8051q.md FIRST. Result prbody/8051q-qa. No PR, no comments.)
+DONE 8045k qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8045j: a library refresh must not reopen the engine during an indexing run. Read notes/8045k.md FIRST. Result prbody/8045k-qa. No PR, no comments.) [READY → PR #8117]
+DONE 8051q qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8051f: the focus stays in the search / find-ref dialog. Read notes/8051q.md FIRST. Result prbody/8051q-qa. No PR, no comments.) [READY]
 lib8094 lib (23.12 — #8094 aliyot division also for Onkelos and the Mikra books: library data only. Read notes/lib8094.md FIRST. Result prbody/lib8094-fix. No PR, no comments.)
+8045m bug (23.12 TOP PRIORITY 0.9.99 — #8045 part 3: why a run of 4 books takes 5 minutes; measure the fixed cost of a small run in a big library. Read notes/8045m.md FIRST. Result prbody/8045m-fix. No PR, no comments.)
+WAIT-WINLOCAL 8051 (coordinator — Windows check of fix/search-dialog-focus-8051 @ 16f1d9b97 together with 8035, then PR)
 WAIT-MERGE(after #8079 is merged and Otzaria_Website#417 deployed: rebase feat/report-missing-link-7372 @ 55393a38d, open PR, Fixes #7372, text prbody/7372x-qa:BODY-D.md) 7372d feature (0.9.99 — #7372 the app side is ready.)
 DONE 7372x qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 7372w: link_problem field + "קישור חסר כאן" (#7372, #7976), contract vs the site PRs. Read notes/7372x.md FIRST. Result prbody/7372x-qa. No PR, no comments.) [C pushed to #8079, D → 7372d]
 DONE 8054p qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8054o, small: the title of a commentator preview opens the book. Read notes/8054p.md FIRST. Result prbody/8054p-qa. No PR, no comments.) [PR #8114]
