@@ -10,3 +10,4 @@ plan: keep dev's detection/TOC plan/global search; extra step in _multiWordResul
 next: merged (dev+8068+8106) real-DB compare running; suite rerun; then push fix branch FF + prbody/7955s-fix
 heartbeat: 2026-12-23T23:50:05Z
 heartbeat: 2026-12-23T23:50:05Z
+done: prbody/7955s-fix 6e54a8d (READY; fix/find-ref-numeral-location-7955 @ 756118f1e) 2026-12-23T23:59:29Z
