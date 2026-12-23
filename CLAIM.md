@@ -10,3 +10,4 @@ done so far:
 - running test/text_book (+2 focus files) branch vs base (/tmp/w/run3.sh), fail-on-dev check in /home/user/app
 next: collect counts, analyze/format/ui_lint, merge-tree, write prbody/8036b-qa
 heartbeat: 2026-12-23T15:35:40Z suites running ~1700; analyze/format/ui_lint clean; merge-tree clean vs dev + 39 PRs; fail-on-dev confirmed (5/6 new + 3 changed), focus commit needed alone
+heartbeat: 2026-12-23T15:47:48Z suites ~3000
