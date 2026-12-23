@@ -1,0 +1,2 @@
+DONE (supplement)
+Second shots run for #7421 on the Tur: a 2000-char section is ~600 px tall; with the row mid-window the tooltip runs 323-392 px off the bottom of the window (1280x800 and 1024x700). The other run (prbody/7421s-shots, Mishneh Torah) said it always stays on screen — use REPLY.md here as an addendum/correction. Proposal (no code change): limit 1000 chars. Images pinned: qa-shots/7421s-real2 @ 8d08f804b.
