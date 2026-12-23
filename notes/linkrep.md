@@ -1,0 +1,19 @@
+# linkrep — server side of link reports: Otzaria/Otzaria_Website (public, base = master) + the app side
+Decisions: palmoni5 on #7372 (23.12 12:21Z): "open a PR to the Otzaria site too, what is the problem?". Y-PLONI on PR #8079 (22.12): "I am holding the PR until a matching PR in the server" (the PR is a draft because of that). So the server work is approved; do it well and small.
+Read first: notes/in/7372.md, the body of PR #8079 = prbody/7976c-fix:BODY.md, prbody/7372a-fix:VERDICT.md; in the site docs/text-corrections/CONTRACT.md §1.3, §2.1–2.6, §4, src/lib/corrections/{intake,payload,ocj1,link-target,reporting-handler,relocate-backlog,report-email,worker}.js, src/models/ErrorReport.js, src/lib/errorReportLogic.js, the admin pages that show link_target_review, link-target*.test.mjs; in the app packages/otzaria_report_contract, lib/models/link_target_report.dart, lib/text_book/utils/link_target_report.dart, direct_error_report_service.dart, error_report_dialog.dart, error_reports_panel.dart. History of link_target in both repositories (#4614) = the pattern to follow.
+
+DESIGN (one extension of the existing kind `link_target`, NOT a new kind, unless the code proves that this is worse; then say why): an optional field `link_problem`: "target" (default = today), "not_a_link", "wrong_target", "missing_link".
+ - "target": exactly as today; a request without the field must give byte-for-byte the same digest, the same saved document and the same answer (old apps!). Test it with the existing fixture.
+ - "not_a_link"/"wrong_target": `proposed_target` may be empty.
+ - "missing_link": there is no existing link, so the target part of link_context is absent; required: source book, source lines, selected text; `proposed_target` optional. Always goes to the Otzaria team, never to Sefaria (as link_target does today).
+ - the answer to the app: a capability flag in the pattern of `link_target_supported` (e.g. `link_problem_supported: true`), so that a report is never marked as sent against an old server; limits, idempotency digest (field in the signed object only when it is not "target"), rate limits, validation errors in the existing style; e-mail text and admin screen show the problem type in plain Hebrew; the pull/verify service and the volunteers' list must not receive these reports, as today.
+STAGES, each with failing tests first, each a separate commit series:
+ A. site-1: `link_problem` target/not_a_link/wrong_target (matching PR for #8079, #7976 item 3). Patch files 000x-site1-*.patch on master.
+ B. site-2, on top of A: "missing_link" (#7372). Patch files 000x-site2-*.patch.
+ C. app, on top of the branch of #8079 (feat/link-report-no-target-7976; do NOT push to it): send the structured field, fixed text only as a fallback against a server without the flag. Branch feat/link-report-problem-field-7976s.
+ D. app: "קישור חסר כאן" for selected text in the menu "דווח על שגיאה" (no setting), optional target + explanation, offline queue, backup, send scripts, editing in the saved reports. Branch feat/report-missing-link-7372 on top of C, `Fixes #7372`.
+ Do A+B in one run and publish the result, then C+D as the second item.
+Checks for the site: its own test command + lint + build, on master and on the patch; a real local run of the API with a test DB (mongodb-memory-server or what the tests use): old payload, the three new ones, a bad one, twice the same one (idempotency). Pictures of the admin screen only if it changes (real page, invented data, never real reports).
+Fixtures shared between the repositories must be byte-identical.
+Security: public endpoint → strict whitelist of the value, length limits, no HTML from the user into the mail/admin page.
+Results: prbody/7976s-fix (A+B: patches, BODY-site1.md, BODY-site2.md in plain Hebrew; `Refs Otzaria/otzaria#7976` / `Refs Otzaria/otzaria#7372`, since app code of ours still comes) and prbody/7372w-fix (C+D). No PR, no comments, no real report to the real server.
