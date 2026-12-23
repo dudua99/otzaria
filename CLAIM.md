@@ -10,3 +10,10 @@ progress 2026-12-23T09:33:33Z:
 - running: ./gradlew allTests --continue (log /tmp/w/all.log)
 - v44 DB downloaded (/tmp/w/db/seforim.db, split+zstd line_content)
 next: harness = small unsplit DB (books 3859/382, 3886/3891, all יכין/משנה) -> buildDibburMatchedAnchors old vs new -> diff
+progress 2026-12-23T09:39:33Z:
+wip: wip/fix-lib7989b 2d4ec31 (narrowed patch + harness scripts)
+- REAL step harness (buildDibburMatchedAnchors on small unsplit DB from v44, harness/mkdb.py + HarnessDump.kt): base reproduces release (32149 vs 32148 anchors, 0 position diffs)
+- result old->new: יכין +49 / -2 / 0 moved; ביאור הלכה 0; מנחת חינוך 0. All 49 added + 2 removed read by hand: correct.
+- narrowed truncatedMatches (word.length > letters.length, טמאי' != טמאה); same real result; OrderTest 4/4, base 2 fail.
+- running: per-module allTests (/tmp/w/runall.sh, results /tmp/w/mods.txt)
+next: python CI suites, then BODY/VERDICT -> prbody/lib7989b-fix
