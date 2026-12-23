@@ -5,3 +5,5 @@ instructions: WORKER.md + FIX.md + notes/8126.md
 plan: implement #8126 (go to commentator button)
 progress 2026-12-23T18:47:09Z: design: CommentatorsSelectionPanel gets onJumpToCommentator + jumpTargets (selected commentators only; disabled+tooltip when no text in current section). Wiring: CommentaryListBase filter (side) -> close filter + scrollToCommentator; commentators tab -> _commentaryKey.scrollToCommentator; below mode -> CommentatorsListView -> TabbedCommentaryPanel -> SplitedViewScreen notifier -> CombinedView reuses onCommentatorPicked path (_revealCommentaryCardBelow). branch feat/jump-to-commentator-8126 (local, not yet pushed)
 next: write panel widget test (fails on dev), then implement.
+progress 2026-12-23T18:54:45Z: wip: wip/fix-8126 7b286c78f (commit1 tests f7d09bfdc, commit2 fix). New tests pass (panel 5, list-base 2, helper 2). Env: apt libgtk-3-dev + rustup 1.99.0 needed for flutter test (super_native_extensions).
+next: run related tests branch vs base, ui_lint, merge-tree vs open PRs (#8118 #7801), real shots (notes/linuxshots/SHOTS.md), then prbody.
