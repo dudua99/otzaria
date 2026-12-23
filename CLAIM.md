@@ -5,3 +5,5 @@ instructions: QA.md + notes/new2312c.md section 8086q + notes/8086a.md + prbody/
 what: independent QA of prbody/8086a-fix (fix/find-ref-eiger-talmud-work-8086 @ 88d9952b9)
 wip: none yet
 next: read QA.md, 8086a result, set up flutter + v44 DB
+
+update 2026-12-23T13:00:25Z: flutter 3.50.1 at /tmp/w/flutter, v44 DB /tmp/w/db/seforim.db, branch checked out as qa in /home/user/otzaria. next: real-DB harness dev vs branch
