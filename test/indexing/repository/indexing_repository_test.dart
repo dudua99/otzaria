@@ -5010,7 +5010,17 @@ void main() {
       io.File(nestedLibraryPdf)
         ..createSync(recursive: true)
         ..writeAsStringSync('');
-      library.books.addAll([officialBook, personalText, personalPdf]);
+      final officialExternal = PdfBook(
+        title: 'רשמי חיצוני',
+        path: r'C:\lib\חיצוני.pdf',
+        externalLibraryId: 'abc',
+      );
+      library.books.addAll([
+        officialBook,
+        officialExternal,
+        personalText,
+        personalPdf,
+      ]);
       provider.indexedFilePaths.addAll({
         'id:7',
         'ext:abc',
