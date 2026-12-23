@@ -13,3 +13,4 @@ done so far:
 - new test in test/pdf_book/pdf_bookmarks_navigation_test.dart (fails with reversed order: page 1 instead of 3; passes now). 10/10 in that file pass.
 next: run related suites on branch + base, analyze/format/ui_lint, range-diff, write prbody/8022u-fix (VERDICT+REPLY+BODY)
 env note: native assets need apt libgtk-3-dev
+done: prbody/8022u-fix 346d293ed (branch feat/book-bookmark-last-position-7985-r23 @ fb881c79e) 2026-12-23T07:06:00Z
