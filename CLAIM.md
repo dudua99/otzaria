@@ -33,3 +33,5 @@ next: counts, ui_lint, merge-tree vs open PRs, real shots? (provider-less learne
 
 update 2026-12-23T16:12:16Z (99-U7): branch fix/find-ref-reopen-flicker-8038 @ 0dbb71a1c pushed (test, format, fix; refresh no longer emits Loading). real app dev: reopen after opening a result -> rows=0 + spinner ~0.9s; branch: rows=5 every frame. RUNNING branch suite again (bloc changed).
 next: rerun AFTER real app with final code, push qa-shots/8038-real, prbody/8038f-fix.
+
+done: prbody/8038f-fix 6985059fecf78be32b99ad0a67af6e50182c6168 (READY; branch fix/find-ref-reopen-flicker-8038 0dbb71a1c7a2d5ddceb23a2e7657ac3879e8f212; shots qa-shots/8038-real dbdef1318) 2026-12-23T16:20:59Z
