@@ -12,3 +12,9 @@ done so far:
 - tag 0.9.98.3+809 (version 0.9.98+99803): IndexingBloc sequential(); queued RunIndexing recomputes the work list at run start via isBookIndexed(indexedFilePaths) -> a repeat of the same new books writes nothing; a full re-write needs check (StampChangeDetector says changed) or pending/changed keys
 - dev experiment test/indexing/attached_queue_8045j_test.dart (in-memory text path, real engine): A 50 written, queued B same books -> 0, queued C check of 50 -> 0 changed
 next: same experiment through the REAL attached-DB engine batch path (LibraryLineSource.ensureHostSqlite + AttachedLibraryRegistry with SeforimFixtureDb + enableEngineSources), then restart (new engine instance on same dir), then tag if feasible
+---
+2026-12-23T13:40:17Z progress
+- MECHANISM REPRODUCED (tag + dev, real engine): RefreshLibrary during a run -> reopenIndex closes writer/disposes engine -> uncommitted writes lost, indexedFilePaths reloaded from disk -> next queued run rewrites the books
+- fix branch fix/attached-library-double-index-8045 @ 39e6d275b (test 2dbb7e420 + fix: skip reopen in LibraryBloc refresh while isIndexing)
+- experiments on wip/fix-8045j 3e88abe84
+next: related tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
