@@ -124,3 +124,19 @@ test('link problem: the e-mail names the problem type in plain Hebrew and says w
   assert.match(wrong.html, /&lt;b&gt;ברכות&lt;\/b&gt;/);
   assert.doesNotMatch(wrong.html, /<b>ברכות<\/b>/);
 });
+
+const problemFixtures = JSON.parse(readFileSync(new URL('../../../docs/text-corrections/fixtures/link_problem_reports_schema2.json', import.meta.url), 'utf8'));
+
+test('link problem: the shared fixture cases validate with their exact digest input, canonical form and hash', () => {
+  assert.equal(problemFixtures.spec, 'OCJ-1');
+  assert.ok(problemFixtures.cases.length >= 3);
+  for (const { name, payload, digestInput, canonical, sha256 } of problemFixtures.cases) {
+    const result = validateIntakePayload(structuredClone(payload));
+    assert.equal(result.ok, true, `${name}: ${result.error}`);
+    assert.equal(result.linkProblem, payload.link_problem, name);
+    assert.deepEqual(contentDigestInput(payload), digestInput, name);
+    assert.equal(canonicalJson(digestInput), canonical, name);
+    assert.equal(sha256Hex(canonical), sha256, name);
+    assert.equal(result.contentDigest, sha256, name);
+  }
+});
