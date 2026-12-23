@@ -1,5 +1,96 @@
 DONE
 
+## CORRECTION (08:05Z) — read this first
+The first version of this report (Rambam, הלכות יסודי התורה) UNDERESTIMATES the tooltip: that text is fully vocalized, and the nikud marks count toward the 2000-char limit but take no width, so 2000 chars = only ~370 px. On unvocalized text (Tur) 2000 chars = ~600 px, and the tooltip LEAVES THE SCREEN. A second worker (claim/shots-7421s) found this first: **use prbody/7421s-shots2 (qa-shots/7421s-real2) for the reply to Nathaniel.** My own Tur re-run (same build, harness integration_test/shots_7421t_test.dart, included) independently confirms it, numbers from the widget tree:
+| case | window | tooltip | row | tooltip rect | placement | off-screen |
+|---|---|---|---|---|---|---|
+| cut (סימן רצח, 1998 incl. …) | 1280x800 | 480x599 | T352–B394 | T397–B996 | below | 196 px past the bottom |
+| longest not cut (סימן תקב, 1991) | 1280x800 | 480x618 | T724–B766 | T103–B721 | above | none |
+| cut row at the bottom | 1280x800 | 480x599 | T752–B794 | T150–B749 | above | none |
+| cut (סימן רצח) | 1024x700 | 480x599 | T352–B394 | T397–B996 | below | 296 px past the bottom |
+| longest not cut (סימן תקב) | 1024x700 | 480x618 | T324–B366 | T369–B987 | below | 287 px past the bottom |
+| cut row at the bottom | 1024x700 | 480x599 | T652–B694 | T50–B649 | above | none |
+Mechanism: Flutter's Tooltip puts the box below when it fits neither above nor below the row (preferBelow), with no clamping, so a row in the middle of the window gets a box that runs off the bottom. The tooltip never covers the row or the cursor (3 px gap).
+Proposal in numbers (no code change): unvocalized text takes ~0.295 px of height per char at 446 px text width. A box fits on one side of ANY row when its height is at most (H − 42)/2 − ~20 px: 309 px at H=700, 359 px at H=800. So a limit of ~1000 chars (box ≈ 305 px) always fits at 1024x700; ~1150 chars at 1280x800. Vocalized text at 1000 chars is ≈ 190 px.
+Caveat on my Rambam images: my harness did NOT dismiss the 'הידעת?' live tips (shots2 found one covering the row at 1024x700 in an earlier run of theirs); the widget-tree numbers are unaffected, but my 1024x700 images were not checked for that card. Prefer the shots2 images.
+Tur PNGs of my re-run were not pushed (qa-shots/7421s-real2 was taken by shots2 a minute earlier; the same cases are there).
+
+## [SHOTS] log — Tur re-run (1280x800 run, then the 1024x700 run)
+```
+lib=/root/.local/share/otzaria/books
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+tabs at start: 0
+window 1280x800 navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+open "טור" at 633: lines=7874 line.len=18410
+nav pane closed; toggles=1
+nav pane opened: tiles=13
+opened סימן שא: tiles=15 withTooltip=15 tooltipLens=[1507, 1402, 1620, 1126, 1998, 1997, 88, 2001, 1998, 1995, 739, 1997, 1472, 2001, 1997]
+7421s_tur_1280x800_1_cut row title="סימן רצח" titleLen=8 tooltipLen=1998 cut=true tooltipLines=2 rowRect=L899 T352 R1179 B394 (280x42) navListRect=L885 T200 R1205 B800 (320x600) screen=1280x800
+7421s_tur_1280x800_1_cut TOOLTIP rect=L774 T397 R1254 B996 (480x599) text=L791 T402 R1237 B991 (446x589) insideScreen=false outTop=-397 outBottom=196 above=false below=true coversRow=false coversCursor=false screenAreaCovered=18.9% heightOfScreen=74.9%
+pre-shot 7421s_tur_1280x800_1_cut navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 7421s_tur_1280x800_1_cut window=1280x800 view=1280x800 dpr=1.0
+open "טור" at 1038: lines=7874 line.len=3675
+nav pane closed; toggles=1
+nav pane opened: tiles=13
+opened סימן תקב: tiles=15 withTooltip=15 tooltipLens=[1999, 2000, 363, 312, 853, 595, 1341, 764, 1809, 2001, 1044, 1087, 1572, 1991, 550]
+7421s_tur_1280x800_2_longest_not_cut row title="סימן תקב" titleLen=8 tooltipLen=1991 cut=false tooltipLines=2 rowRect=L899 T724 R1179 B766 (280x42) navListRect=L885 T200 R1205 B800 (320x600) screen=1280x800
+7421s_tur_1280x800_2_longest_not_cut TOOLTIP rect=L774 T103 R1254 B721 (480x618) text=L791 T108 R1237 B716 (446x608) insideScreen=true outTop=-103 outBottom=-79 above=true below=false coversRow=false coversCursor=false screenAreaCovered=29.0% heightOfScreen=77.3%
+pre-shot 7421s_tur_1280x800_2_longest_not_cut navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 7421s_tur_1280x800_2_longest_not_cut window=1280x800 view=1280x800 dpr=1.0
+open "טור" at 633: lines=7874 line.len=18410
+nav pane closed; toggles=1
+nav pane opened: tiles=13
+opened סימן שא: tiles=15 withTooltip=15 tooltipLens=[1507, 1402, 1620, 1126, 1998, 1997, 88, 2001, 1998, 1995, 739, 1997, 1472, 2001, 1997]
+bottom scroll step 0 row=L899 T352 R1179 B394 (280x42) list=L885 T200 R1205 B800 (320x600) delta=-400
+bottom scroll step 1 row=L899 T752 R1179 B794 (280x42) list=L885 T200 R1205 B800 (320x600) delta=0
+7421s_tur_1280x800_3_bottom_row row title="סימן רצח" titleLen=8 tooltipLen=1998 cut=true tooltipLines=2 rowRect=L899 T752 R1179 B794 (280x42) navListRect=L885 T200 R1205 B800 (320x600) screen=1280x800
+7421s_tur_1280x800_3_bottom_row TOOLTIP rect=L774 T150 R1254 B749 (480x599) text=L791 T155 R1237 B744 (446x589) insideScreen=true outTop=-150 outBottom=-51 above=true below=false coversRow=false coversCursor=false screenAreaCovered=28.1% heightOfScreen=74.9%
+pre-shot 7421s_tur_1280x800_3_bottom_row navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 7421s_tur_1280x800_3_bottom_row window=1280x800 view=1280x800 dpr=1.0
+window 1024x700 navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+open "טור" at 633: lines=7874 line.len=18410
+nav pane closed; toggles=1
+nav pane opened: tiles=11
+tile titles: [אורח חיים, כל הפיסקה, הקדמה, סימן א, סימן ב, סימן ג, סימן ד, סימן ה, סימן ו, סימן ז, סימן ח] screenTexts=[ניווט, סינון מפרשים, חיפוש, איתור כותרת, טור, אורח חיים, כל הפיסקה, הקדמה, סימן א, סימן ב, סימן ג, סימן ד, סימן ה, סימן ו, סימן ז, סימן ח, בית יוסף, אורח חיים, סימן שא, סעיף קטן א, אורח חיים, סימן שא, סעיף קטן ב, אורח חיים, סימן שא, סעיף קטן ג, מפרשים על טור, אורח חיים, סימן שא]
+ABORT: chapter tile סימן שא not found
+lib=/root/.local/share/otzaria/books
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+tabs at start: 0
+window 1024x700 navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+open "טור" at 633: lines=7874 line.len=18410
+nav pane closed; toggles=1
+nav pane opened: tiles=11
+opened סימן שא: tiles=13 withTooltip=13 tooltipLens=[1507, 1402, 1620, 1126, 1998, 1997, 88, 2001, 1998, 1995, 739, 1997, 1472]
+7421s_tur_1024x700_1_cut row title="סימן רצח" titleLen=8 tooltipLen=1998 cut=true tooltipLines=2 rowRect=L643 T352 R923 B394 (280x42) navListRect=L629 T200 R949 B700 (320x500) screen=1024x700
+7421s_tur_1024x700_1_cut TOOLTIP rect=L518 T397 R998 B996 (480x599) text=L535 T402 R981 B991 (446x589) insideScreen=false outTop=-397 outBottom=296 above=false below=true coversRow=false coversCursor=false screenAreaCovered=20.3% heightOfScreen=85.6%
+pre-shot 7421s_tur_1024x700_1_cut navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 7421s_tur_1024x700_1_cut window=1024x700 view=1024x700 dpr=1.0
+open "טור" at 1038: lines=7874 line.len=3675
+nav pane closed; toggles=1
+nav pane opened: tiles=11
+opened סימן תקב: tiles=12 withTooltip=12 tooltipLens=[1044, 1087, 1572, 1991, 550, 686, 201, 1187, 1953, 222, 844, 1417]
+7421s_tur_1024x700_2_longest_not_cut row title="סימן תקב" titleLen=8 tooltipLen=1991 cut=false tooltipLines=2 rowRect=L643 T324 R923 B366 (280x42) navListRect=L629 T200 R949 B700 (320x500) screen=1024x700
+7421s_tur_1024x700_2_longest_not_cut TOOLTIP rect=L518 T369 R998 B987 (480x618) text=L535 T374 R981 B982 (446x608) insideScreen=false outTop=-369 outBottom=287 above=false below=true coversRow=false coversCursor=false screenAreaCovered=22.2% heightOfScreen=88.3%
+pre-shot 7421s_tur_1024x700_2_longest_not_cut navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 7421s_tur_1024x700_2_longest_not_cut window=1024x700 view=1024x700 dpr=1.0
+open "טור" at 633: lines=7874 line.len=18410
+nav pane closed; toggles=1
+nav pane opened: tiles=11
+opened סימן שא: tiles=13 withTooltip=13 tooltipLens=[1507, 1402, 1620, 1126, 1998, 1997, 88, 2001, 1998, 1995, 739, 1997, 1472]
+bottom scroll step 0 row=L643 T352 R923 B394 (280x42) list=L629 T200 R949 B700 (320x500) delta=-300
+bottom scroll step 1 row=L643 T652 R923 B694 (280x42) list=L629 T200 R949 B700 (320x500) delta=0
+7421s_tur_1024x700_3_bottom_row row title="סימן רצח" titleLen=8 tooltipLen=1998 cut=true tooltipLines=2 rowRect=L643 T652 R923 B694 (280x42) navListRect=L629 T200 R949 B700 (320x500) screen=1024x700
+7421s_tur_1024x700_3_bottom_row TOOLTIP rect=L518 T50 R998 B649 (480x599) text=L535 T55 R981 B644 (446x589) insideScreen=true outTop=-50 outBottom=-51 above=true below=false coversRow=false coversCursor=false screenAreaCovered=40.1% heightOfScreen=85.6%
+pre-shot 7421s_tur_1024x700_3_bottom_row navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 7421s_tur_1024x700_3_bottom_row window=1024x700 view=1024x700 dpr=1.0
+finished
+```
+
+---
+## Original report (Rambam with nikud — underestimates, see above)
+
 # Real-app screenshots for PR #7421 (#7094) — section hover on very long sections — Linux
 
 Task: notes/pr23.md section 7421s (Nathaniel-260: "מה יקרה בקטע ארוך מאוד? תן לי תמונה"). Captured from the real Otzaria Linux desktop binary (`flutter test integration_test/shots_7421_test.dart -d linux`, GTK runner on Xvfb :99 + openbox, window captured with ImageMagick `import -window` by notes/linuxshots/shot_watch.sh). No widget-test rendering. Real library v41. No app code changed; the harness file is local only (included below).
