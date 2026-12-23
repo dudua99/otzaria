@@ -14,3 +14,4 @@ progress 2026-12-23T19:18:16Z: real shots done: qa-shots/8126-real eaf28647c7a61
 next: fill suite counts, push fix branch feat/jump-to-commentator-8126 + prbody/8126-fix.
 heartbeat: 2026-12-23T19:26:50Z (loop)
 heartbeat: 2026-12-23T19:41:52Z (loop)
+done: prbody/8126-fix 57c55c0b4 (READY; branch feat/jump-to-commentator-8126 @ dd035a92e; shots qa-shots/8126-real eaf28647c) 2026-12-23T19:45:55Z
