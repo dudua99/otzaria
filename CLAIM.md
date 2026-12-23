@@ -15,3 +15,5 @@ update 2026-12-23T13:12:05Z: runs done: base/branch x norm/root (/tmp/w/qa/*.jso
 update 2026-12-23T13:16:15Z: pushed QA test commit eeacfd6 on fix/find-ref-eiger-talmud-work-8086. timing: full warm +2..4ms median (2 runs), typing no diff. next: fail-on-base, suites branch vs base, merge with #8068/#8014, analyze/format/ui_lint, merge-tree, prbody
 
 update 2026-12-23T13:16:48Z: fail-on-base: whole_talmud test -2/4 on dev 5d9aabf (the 2 author tests), +4 on branch. fixture of acronym test = real v44 paths (checked). RUNNING suites -j1 branch then base (list /tmp/w/qa/tests.txt)
+
+update 2026-12-23T13:29:31Z: suites -j1 (91 files): branch 1449/~6/-0, base 1445/~6/-0. next: combined merge with #8068 + #8014, analyze/format/ui_lint, merge-tree
