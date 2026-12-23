@@ -4,6 +4,7 @@ import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'bindings.dart';
 import 'errors.dart';
@@ -196,6 +197,11 @@ class ShaperFont {
   final Map<String, (Pointer<Uint8>, int)> _encodedStrings = {};
   bool _disposed = false;
 
+  /// Bytes of native scratch this font keeps between [shape] calls.
+  @visibleForTesting
+  int get retainedScratchBytes =>
+      _textCapacity * 2 + _outCapacityRecords * (_fieldsPerGlyph ?? 0) * 4;
+
   /// Shapes one run of text.
   ///
   /// `script` is an ISO 15924 tag such as `hebr`; leaving it empty lets the
@@ -243,6 +249,42 @@ class ShaperFont {
   }
 
   ShapedRun _shapeUncached(
+    String text,
+    bool rtl,
+    String script,
+    String? language,
+    String? features,
+  ) {
+    try {
+      return _shapeIntoScratch(text, rtl, script, language, features);
+    } finally {
+      _releaseLargeScratch();
+    }
+  }
+
+  /// Scratch for runs up to this many UTF-16 units is kept for the next call,
+  /// the same length past which the native side stops reusing its buffer.
+  static const int _retainedRunUnits = 4096;
+
+  /// A longer run is rare (a whole paragraph shaped at once), and its buffers
+  /// would otherwise stay allocated until [dispose]: about 100 bytes per code
+  /// unit, outside the cache budget. They are freed once the run is copied out.
+  void _releaseLargeScratch() {
+    if (_textCapacity > _retainedRunUnits * 2) {
+      final text = _textBuffer;
+      _textBuffer = null;
+      _textCapacity = 0;
+      if (text != null) calloc.free(text);
+    }
+    if (_outCapacityRecords > _retainedRunUnits * 4) {
+      final out = _outBuffer;
+      _outBuffer = null;
+      _outCapacityRecords = 0;
+      if (out != null) calloc.free(out);
+    }
+  }
+
+  ShapedRun _shapeIntoScratch(
     String text,
     bool rtl,
     String script,
