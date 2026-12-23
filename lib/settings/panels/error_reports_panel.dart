@@ -335,6 +335,10 @@ class _ErrorReportsPanelState extends State<ErrorReportsPanel> {
       contextText: report.contextText,
       senderEmail: report.senderEmail,
       proposedTarget: report.linkTarget?.proposedTarget,
+      linkProblem: switch (report.linkTarget) {
+        final link? => LinkProblem.of(link),
+        null => null,
+      },
     );
     final hasChanges = ValueNotifier(false);
     final emailField = GlobalKey<ReportSenderEmailFieldState>();
@@ -353,9 +357,9 @@ class _ErrorReportsPanelState extends State<ErrorReportsPanel> {
         if (report.linkTarget case final link?) {
           try {
             final updated = report.copyWith(
-              linkTarget: LinkTargetReportData(
-                context: link.context,
-                proposedTarget: editValues.proposedTarget ?? '',
+              linkTarget: editValues.linkProblem!.data(
+                link.context,
+                editValues.proposedTarget ?? '',
               ),
               errorDetails: editValues.errorDetails,
             );
@@ -395,6 +399,9 @@ class _ErrorReportsPanelState extends State<ErrorReportsPanel> {
                   values.contextText != report.contextText ||
                   values.senderEmail.trim() != report.senderEmail ||
                   values.proposedTarget != report.linkTarget?.proposedTarget ||
+                  (report.linkTarget != null &&
+                      values.linkProblem !=
+                          LinkProblem.of(report.linkTarget!)) ||
                   (draft != null && draft.correction != report.correction);
             },
           ),
@@ -434,9 +441,9 @@ class _ErrorReportsPanelState extends State<ErrorReportsPanel> {
           correction: draft?.correction,
           linkTarget: report.linkTarget == null
               ? null
-              : LinkTargetReportData(
-                  context: report.linkTarget!.context,
-                  proposedTarget: editValues.proposedTarget!,
+              : editValues.linkProblem!.data(
+                  report.linkTarget!.context,
+                  editValues.proposedTarget ?? '',
                 ),
           clearRejectionReason: true,
         ),
@@ -509,7 +516,7 @@ class _ErrorReportsPanelState extends State<ErrorReportsPanel> {
       return [
         context.settingsText('הצעת יעד מדויק לקישור'),
         report.currentRef,
-        link.proposedTarget,
+        link.proposedTarget ?? context.settingsText(LinkProblem.of(link).label),
         if (report.rejectionReason != null)
           reportFeedbackText(context, report.rejectionReason!),
       ].join(' · ');
@@ -566,6 +573,7 @@ class _PendingReportEditValues {
   final String senderEmail;
   final TextCorrectionDraft? correctionDraft;
   final String? proposedTarget;
+  final LinkProblem? linkProblem;
 
   const _PendingReportEditValues({
     required this.selectedText,
@@ -574,6 +582,7 @@ class _PendingReportEditValues {
     required this.senderEmail,
     this.correctionDraft,
     this.proposedTarget,
+    this.linkProblem,
   });
 }
 
@@ -623,10 +632,10 @@ class _PendingReportEditFieldsState extends State<_PendingReportEditFields> {
     _emailController = TextEditingController(
       text: widget.initialValues.senderEmail,
     );
-    final target = widget.initialValues.proposedTarget;
-    _linkProblem = LinkProblem.ofTarget(target);
+    _linkProblem =
+        widget.initialValues.linkProblem ?? LinkProblem.correctTarget;
     _targetController = TextEditingController(
-      text: _linkProblem == LinkProblem.correctTarget ? target : '',
+      text: widget.initialValues.proposedTarget ?? '',
     );
   }
 
@@ -650,7 +659,10 @@ class _PendingReportEditFieldsState extends State<_PendingReportEditFields> {
         correctionDraft: _draft,
         proposedTarget: widget.linkTarget == null
             ? null
-            : _linkProblem.targetFor(_targetController.text),
+            : _linkProblem == LinkProblem.correctTarget
+            ? _targetController.text
+            : null,
+        linkProblem: widget.linkTarget == null ? null : _linkProblem,
       ),
     );
   }
