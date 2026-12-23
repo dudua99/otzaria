@@ -21,3 +21,4 @@ progress 2026-12-23T20:40:46Z:
 - RUNNING /home/user/runs/routes.sh fix (AB, C x3, D x3, N, nodelay SAO x5). Unit suites running too (branch core: 2 app_paths failures, env/root — compare dev).
 next: collect logs -> table; dev nodelay SAO for comparison; ui_lint; BODY/VERDICT; push to fix/search-dialog-focus-8051 + prbody/8051g-fix
 heartbeat: 2026-12-23T20:45:01Z (loop)
+heartbeat: 2026-12-23T21:00:04Z (loop)
