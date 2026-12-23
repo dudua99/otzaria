@@ -12,3 +12,6 @@ done so far:
 - #470 #454 #302 #417: NEEDS REPORT (diagnostics fields identified); #454 message is the Otzaria app's PluginSystemBloc catch (lib/plugins/bloc/plugin_system_bloc.dart:285)
 - #471: store app Otzaria/otzaria-plugin-store strings.js is Hebrew-only by decision since fde2354, in v6 AND v7 -> DECISION / question
 next: run flutter test for the new test (fail on base, pass after), analyze, format-patch, write prbody/offA-fix
+
+done: prbody/offA479-fix 3385f9aff0120e06351eed6772c213995acf9688 (only #479 patch; prbody/offA-fix by the worker of claim/fix-offA holds the group analysis)
+note: my claim key should have been claim/fix-offA (WORKER 2b) - parallel duplicate run
