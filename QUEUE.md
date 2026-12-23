@@ -1,3 +1,5 @@
+8089a bug (23.12 TOP PRIORITY 0.9.99 — #8089 find-ref "רן עז לה": measure on dev with the real DB; fixed already? / missing book? / bug → fix. Read notes/8089a.md FIRST. Result prbody/8089a-fix. No PR, no comments.)
+8088w bug (23.12 TOP PRIORITY 0.9.99 — #8088 wording of "הצג עד רמה 2" in the headings menu, small. Read notes/8088w.md FIRST. Result prbody/8088w-fix. No PR, no comments.)
 7119n feature (23.12 TOP PRIORITY 0.9.99 — #7119, decided by palmoni5: a tab released inside the window opens a new window; split stays only near the side edges. Read notes/7119n.md FIRST. Result prbody/7119n-fix. No PR, no comments.)
 8068q bug (23.12 TOP PRIORITY — question of palmoni5 on PR #8068: does the fix hurt other users? measure on the real DB. Read notes/8068q.md FIRST. Result prbody/8068q-fix. No PR, no comments.)
 WAIT-MAINT(23.12 policy question about a book in the library; palmoni5 asked Y-PLONI; do not touch, do not assign) 8085 #8085
