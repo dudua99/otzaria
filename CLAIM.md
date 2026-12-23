@@ -11,3 +11,8 @@ next: read delta apply code at tag 0.9.98 vs dev, linksRange fallback caching
 - downloading v42 db parts + patch-v42-v44 (64MB) + v44 to /home/user/data (asset names seforim-schema7.db.zst.part-000/001)
 next: apply patch-v42-v44 to v42 with 0.9.98.3 PatchApplier, simulate WAL-left state, compare link tables vs v44
 2026-12-23T15:21:39Z heartbeat: running repro (0.9.98.3 worktree /home/user/old, test/zz/repro_test.dart, local harness): v42 + patch-v42-v44 in WAL, cleanup skipped, probe links. probe of 0.9.98.3 code on clean v42 vs v44 (68 books): no drop.
+2026-12-23T15:25:03Z findings (verified):
+- 0.9.98.3 code (worktree of f6921637a, Flutter 3.47.7) reading clean v42 vs v44, 68 books (12 named + 56 random with links), lines 0-400: v42 100186 links, v44 101321, no book dropped >30%.
+- repro of the reporter's order (real PatchApplier 05d6585, flags as 0.9.98.3, v42 copy, WAL, FindRef-like reader open, leave-WAL skipped): normalize fails 'database is locked', WAL 1.65GB stays in session; links: same session 101321 / after restart 101321 = identical per book to clean v44; link/link_anchor/link_range/link_coverage/book_has_links/connection_type counts = v44; deferred tables [connection_type, generation, zstd_dict, default_targum] equal v44.
+- => the failed cleanup does NOT lose links (DB content = v44). Still a dev bug: LibraryDbNotReleased in leave-WAL after COMMIT makes the step throw -> no refresh, no deferred verify, BLoC error + hasUpdate=false/changedBookIds empty (changed books not reindexed).
+next: decide fix of the dev bug (test first) vs NOT READY; write BODY/VERDICT
