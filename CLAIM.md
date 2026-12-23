@@ -7,4 +7,4 @@ done so far:
 - C done + tests (contract 107 dart tests; service/dialog flutter tests green)
 - D in progress: LinkTargetReportContext.missingLink, dialog mode (no choice, optional target), menu 'דווח על שגיאה' > 'קישור חסר כאן' in main reader (combined_book_screen), saved-report edit; tests in link_target_report_dialog_test + report_menu_entry_test pass
 - env: apt libgtk-3-dev etc needed for flutter test
-next: commit D series, broad flutter test (reports/services/settings/book_common/text_book), real Linux shots (SHOTS.md) of the menu + dialog, BODY/VERDICT
+next: (running) linux debug build in /tmp/w/lshots for shots (harness integration_test/shots_7372_test.dart, from 7976c harness); tests base/C/D running; then BODY/VERDICT
