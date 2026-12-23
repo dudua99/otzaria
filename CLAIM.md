@@ -11,3 +11,8 @@ done so far:
 - FocusAttachment.detach() does NOT clear node.context -> use node.parent != null (Flutter's exact deferral condition) instead of node.context != null.
 - tests added to test/text_book/view/text_book_screen_actions_test.dart group '#8051' (real TextBookScreen, loading->loaded, _FocusDialog with DialogFocusRestorerMixin)
 next: apt gtk deps installing; run the group on branch (expect fail), then fix in focus_repository.dart requestBookContentFocus
+progress 2026-12-23T20:29:58Z:
+wip: wip/fix-8051g c599b3203c82df9502c3ca540bd02b4fa98ef7b6
+- test commit e36ea5a11 (fails on branch: 2/3 — dialog case + attached-under-dialog), fix commit on top (3/3 pass). Fix: requestBookContentFocus: if (requestFocus && node.parent != null && !_dialogOwnsFocus).
+- RUNNING: /home/user/runs/suite.sh (test/core navigation text_book/view find_ref search, -j 1) on branch and on upstream/dev worktree. Re-run: same command list.
+next: compare suite counts; ui_lint; real-app harness of 8051r (integration_test/focus_8051_test.dart from prbody/8051r-qa) if setup fits; BODY/VERDICT; push commits to fix/search-dialog-focus-8051
