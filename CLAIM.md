@@ -18,3 +18,4 @@ done so far:
 - running related tests (160 files from /tmp list: importers of the scrollbar/text views) branch vs base
 - Linux env setup running (/tmp/w/env/setup.sh: apt, WPE, lunar libs, libjpeg62, v41 DB)
 next: real-app measurement harness (integration_test, local only) opening יבמות/שבת/טור/בראשית in the middle, log thumb top per frame for 10 s, before/after
+heartbeat: 2026-12-23T14:26:18Z (loop) — real-app measurement build/run in /home/user/app (/tmp/w/env/run.sh)
