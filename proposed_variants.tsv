@@ -1,0 +1,92 @@
+commentaryBookId	linkId	saLineIndex	commentaryLineIndex	label	kind	dibbur
+7919	12286473	716	136	ב	unique:exact+geresh	אפילו אין בו הראש.
+7919	12286479	723	149	ה	unique:exact+geresh+male	אפי' ע"ג בישרא.
+7919	12286515	869	230	ה	unique:exact+male	ושאר הקדרה מותר.
+7919	12286523	872	246	יג	unique:exact+male	טפת חלב.
+7919	12286524	872	248	יד	unique:exact+male	והוא מפעפעת בדופן הקדרה.
+7919	12286559	890	320	יח	unique:exact+male	בישלו דבש.
+7919	12286573	902	350	א	unique:exact+male	צריך שישים.
+7919	12286612	934	428	ה	unique:exact+male	שאסור מתחלת ברייתו.
+7919	12286621	946	447	ז	unique:exact+male	אם הוא של איסור.
+7919	12286656	977	521	יג	unique:exact+geresh	אפי' אם נצלו.
+7919	12286670	995	551	א	unique:exact+male	לשפות ב' קדרות.
+7919	12286671	1004	566	א	unique:exact+male	שאינו נבלל.
+7919	12286728	1558	690	ג	unique:exact+male	ופירש בשביל שילויהו.
+7919	12286741	1572	716	טז	unique:exact+geresh	אלא בראי'.
+7919	12286758	1592	751	ד	unique:exact+male	או ילויהו לו.
+7919	12286776	1609	790	ב	unique:exact+male	שיעור התוספות.
+7919	12286802	1628	843	יג	unique:exact+male	דמותר ליתן לכתחילה.
+7919	12286803	1629	845	יד	unique:exact+male	אם הישראל פודיהו.
+7919	12286808	1632	855	יט	unique:exact+male	על משכונו.
+7919	12286818	1633	875	כט	unique:male	תחילת הלוואה.
+7919	12286831	1638	900	מא	unique:exact+male	תחבולת רשעים.
+7919	12286838	1650	915	ב	unique:exact+male	לא ידחנו.
+7919	12286861	1664	962	א	unique:exact+male	מותר למוכרו ביוקר.
+7919	12286864	1667	968	ד	unique:exact+male	למכור לאחר בפחות.
+7919	12286869	1669	978	ט	unique:exact+male	ולי נראה מדברי האשר"י.
+7919	12286872	1671	984	יב	unique:exact+male	כשהיו בני אמה.
+7919	12286873	1672	986	יג	unique:exact+male	לחלוב עיזיו.
+7919	12286880	1676	1000	כ	unique:exact+male	ואם יחמוץ.
+7919	12286881	1677	1002	כא	unique:exact+male	חביות של יין.
+7919	12286902	1705	1046	ב	unique:exact+geresh	יש מתירין אפילו כו'.
+7919	12286912	1718	1067	ה	unique:exact+male	וכשבאו לחשבון לא רצה.
+7919	12286939	1823	1123	ב	unique:exact+male	ולא משאר קורבות.
+7919	12286951	1832	1147	יד	unique:exact+geresh	עד שישאלנה.
+7919	12286959	1839	1164	ז	unique:exact+male	נועץ צפרניו וכו'.
+7919	12287013	1884	1269	יא	unique:exact+male	מפני שהפסקת החודש השני.
+7919	12287015	1885	1273	יג	unique:exact+geresh	חוששת לא' באייר.
+7919	12287027	1890	1297	כה	unique:exact+male	חוששת לכל פעם שתקפוץ.
+7919	12287031	1895	1305	כט	unique:exact+geresh	דברי' חמים.
+7919	12287032	1896	1307	ל	unique:exact+geresh	אינה אסורה אלא בסופו.
+7919	12287054	1927	1352	יג	unique:exact+geresh	תולה בבנה ובבעלה.
+7919	12287091	1968	1427	א	unique:exact+male	תבועה לינשא כו'.
+7919	12287095	1970	1435	ה	unique:exact+male	אם דחו הנישואין.
+7919	12287102	2013	1451	א	unique:exact+geresh	ובדיעבד אפי' לא בדקה עצמה רק שחרית וכו'.
+7919	13666610	1853	1203	יא	unique:exact+geresh	אינה תול׳ במכתה.
+7919	13666613	1858	1221	כ	unique:exact+male	ג"פ רצופין אחור לידה לא תלינן בלידה.
+7919	13736020	1869	1244	ו	unique:exact+male	שום ליחלוח דם טומאה.
+7919	13736021	1885	1271	יב	unique:exact+male	האשה שראתה חוששת לוסת החודש.
+5966	11971862	682	45	כא	unique:exact+male	אין צריך לחזור ולמלוח.
+5966	11971971	715	273	יא	unique:exact+male	מותר ואין חילוק.
+5966	11971985	720	301	ח	unique:exact+geresh	אפי' נמלחה.
+5966	11972002	728	336	ב	unique:exact+male	שלא לבשלו.
+5966	11972066	868	470	ג	unique:exact+male	בענין ס'.
+5966	11972088	872	502	יג	unique:exact+male	נגד הטפה.
+5966	11972094	873	514	יט	unique:exact+geresh	אפי' יש ס'.
+5966	11972152	894	632	ח	unique:exact+geresh	אפילו אינו בן יומו.
+5966	11972263	946	860	יז	unique:exact+male	ואם היא של איסור.
+5966	11972409	1012	1159	יח	unique:male	חתיכת הטריפה.
+5966	11972479	1578	1378	א	unique:exact+male	אסור ללות בתוספות.
+5966	11972491	1585	1402	יג	unique:exact+male	צריך להחזירו לו.
+5966	11972507	1595	1435	יב	unique:exact+male	ישבע הלווה.
+5966	11972526	1609	1476	ו	unique:exact+male	כל התוספות.
+5966	11972538	1617	1502	ב	unique:exact+male	התנה עמו מתחלה.
+5966	11972548	1624	1523	ט	unique:exact+male	דמיחזי כרבית .
+5966	11972556	1628	1539	יז	unique:exact+male	הרשת בידו.
+5966	11972561	1630	1549	כב	unique:exact+male	יכול לזכות.
+5966	11972566	1632	1559	כז	unique:exact+male	ברבית על משכונו.
+5966	11972570	1632	1567	לא	unique:exact+geresh	תהי' שלוחי להחזיר.
+5966	11972573	1632	1573	לד	unique:exact+geresh	ואפי' עדים.
+5966	11972581	1635	1589	מב	unique:exact+male	בהולכה או בהובאה.
+5966	11972625	1658	1680	יא	unique:exact+male	אינה נפדת לחצאין.
+5966	11972626	1658	1682	יב	unique:exact+male	בחוב קודם.
+5966	11972629	1659	1688	טו	unique:exact+geresh	בדמי' אלו.
+5966	11972631	1660	1692	יז	unique:exact+male	שיחזר לו.
+5966	11972636	1664	1703	ב	unique:exact+male	למוכרו ביוקר.
+5966	11972690	1707	1814	ד	unique:exact+male	כלים כאלו.
+5966	11972696	1710	1826	י	unique:exact+geresh	סי' קע"ז.
+5966	11972698	1715	1831	ב	unique:exact+male	הלוואה כלל.
+5966	11972735	1743	1904	לח	unique:exact+geresh	דברים אחרים.
+5966	11972753	1823	1942	ה	unique:exact+male	משאר קורבות.
+5966	11972775	1830	1986	כז	unique:exact+male	עד שתבדק.
+5966	11972777	1831	1990	כט	unique:exact+male	רק בדברי ריצוי.
+5966	11972780	1832	1996	לב	unique:exact+geresh	עד שישאלנה.
+5966	11972781	1832	1998	לג	unique:exact+geresh	יבא עליה.
+5966	11972790	1838	2017	ה	unique:exact+male	ושוכבת אצלו.
+5966	11972822	1858	2083	כו	unique:exact+male	להקל ולהתירה.
+5966	11972825	1861	2089	כט	unique:exact+geresh	עד שתשמ'.
+5966	11972858	1885	2156	כ	unique:exact+male	חוששת לוסת החודש.
+5966	11972880	1897	2200	מא	unique:exact+male	כל עונות הוסת.
+5966	11972885	1899	2210	מו	unique:exact+male	ראייה ראשונה.
+5966	11972970	1965	2382	ח*	unique:exact+male	שלוש פעמים.
+5966	13284935	1885	2158	כ (2)	unique:exact+geresh	לא' באייר.
