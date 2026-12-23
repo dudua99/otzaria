@@ -1,6 +1,7 @@
 8074s change (23.12 TOP PRIORITY 0.9.99 — PR #8105: the maintainer says the text is too long; shorten it + new screenshots. Read notes/8074s.md FIRST. Result prbody/8074s-fix. No PR, no comments.)
 8037t qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8037r: the scrollbar thumb stays when only the estimate changes. Read notes/8037t.md FIRST. Result prbody/8037t-qa. No PR, no comments.)
 8035q qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8035d: dragging the only tab of the main window drags the window. Read notes/8035q.md FIRST. Result prbody/8035q-qa. No PR, no comments.)
+8036b qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8036a: the first arrow press selects the passage at the reading position. Read notes/8036b.md FIRST. Result prbody/8036b-qa. No PR, no comments.)
 8045k qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8045j: a library refresh must not reopen the engine during an indexing run. Read notes/8045k.md FIRST. Result prbody/8045k-qa. No PR, no comments.)
 8051q qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8051f: the focus stays in the search / find-ref dialog. Read notes/8051q.md FIRST. Result prbody/8051q-qa. No PR, no comments.)
 WAIT-MERGE(after #8079 is merged and Otzaria_Website#417 deployed: rebase feat/report-missing-link-7372 @ 55393a38d, open PR, Fixes #7372, text prbody/7372x-qa:BODY-D.md) 7372d feature (0.9.99 — #7372 the app side is ready.)
@@ -16,7 +17,7 @@ DONE 8052i bug (23.12 TOP PRIORITY 0.9.99 — #8052 a result cannot be opened ("
 DONE 8037r bug (23.12 TOP PRIORITY 0.9.99 — #8037 + #6826 round 2: keep the pixel model, the thumb must not move when only the height estimate changes. Read notes/8037r.md FIRST. Result prbody/8037r-fix. No PR, no comments.) [READY → QA 8037t]
 DONE 8037s bug (23.12 TOP PRIORITY 0.9.99 — #8037 + #6826 the scrollbar moves back and forth for seconds after a book is opened. Read notes/new2312d.md section 8037s FIRST. Result prbody/8037s-fix. No PR, no comments.) [NOT READY → 8037r]
 8012s bug (23.12 TOP PRIORITY 0.9.99 — #8012 "מפרשים נוספים" by generation and death year, not alphabetic. Read notes/new2312d.md section 8012s FIRST. Result prbody/8012s-fix. No PR, no comments.)
-8036a bug (23.12 TOP PRIORITY 0.9.99 — #8036 the first arrow press after opening a book selects the first passage. Read notes/new2312d.md section 8036a FIRST. Result prbody/8036a-fix. No PR, no comments.)
+DONE 8036a bug (23.12 TOP PRIORITY 0.9.99 — #8036 the first arrow press after opening a book selects the first passage. Read notes/new2312d.md section 8036a FIRST. Result prbody/8036a-fix. No PR, no comments.) [READY → QA 8036b]
 WAIT-MAINT 8002p bug (23.12 TOP PRIORITY 0.9.99 — #8002 second part: switching text → PDF leaves two tabs. Read notes/new2312d.md section 8002p FIRST. Result prbody/8002p-fix. No PR, no comments.) [comment posted, options]
 DONE 8051f bug (23.12 TOP PRIORITY 0.9.99 — #8051 the search/find-ref field does not always get the focus. Read notes/new2312c.md section 8051f FIRST. Result prbody/8051f-fix. No PR, no comments.) [READY → QA 8051q + WINDOWS-LOCAL-CHECK]
 8038f bug (23.12 TOP PRIORITY 0.9.99 — #8038 find-ref reloads the same results after opening (flicker). Read notes/new2312c.md section 8038f FIRST. Result prbody/8038f-fix. No PR, no comments.)
