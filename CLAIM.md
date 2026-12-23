@@ -9,3 +9,4 @@ progress 2026-12-23T07:13:33Z: env ready (WPE+lunar libs+libjpeg62, v44 lib veri
 heartbeat 2026-12-23T07:26:34Z: run1 done (B1 OK all configs; B2/B3 finder bug). run2 running with scoped finders + ignoreHistory: bash /tmp/w/run.sh dev --dart-define=VIEWS=regular,pageshape
 heartbeat 2026-12-23T07:35:50Z: harness fixed (enterText). single config regular@100% B1/B2/B3 all OK on dev. Running full matrix: bash /tmp/w/run.sh dev --dart-define=VIEWS=regular,pageshape (≈20 min). harness copy will be in prbody/7961c-fix
 heartbeat 2026-12-23T07:45:58Z: full run part 1 = regular 100/125/150 + pageshape 100: 24/24 OK (Xvfb died at 30 min). running part 2: bash /tmp/w/run.sh full2 --dart-define=VIEWS=pageshape --dart-define=SIZES=1.25,1.5
+done: prbody/7961c-fix 351b4d741 (qa-shots/7961c-real 16c70f103) 2026-12-23T07:51:13Z
