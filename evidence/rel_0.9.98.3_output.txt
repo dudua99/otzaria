@@ -1,0 +1,11 @@
+00:00 +0: REL A: panel
+REL rif default scope=CommentatorSaveScope.book
+REL rif after tap scope=CommentatorSaveScope.category category=תלמוד בבלי choices=[תלמוד בבלי, ראשונים, רי״ף, סדר מועד]
+[REL after rif category] page_shape_bottom_font=FrankRuhlCLM ; page_shape_category_תלמוד בבלי=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_category_תלמוד בבלי_hidden_columns= ; page_shape_global_highlight=false
+REL turei default scope=CommentatorSaveScope.category category=תלמוד בבלי choices=[תלמוד בבלי, אחרונים]
+[REL after turei hide] page_shape_bottom_font=FrankRuhlCLM ; page_shape_category_תלמוד בבלי=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_category_תלמוד בבלי_hidden_columns=left ; page_shape_global_highlight=false
+REL rif visibility now={left: false, right: true, bottom: true, bottomRight: true}
+00:01 +1: REL live path inputs
+REL live: rif active=null parent=תלמוד בבלי parse=[תלמוד בבלי, ראשונים, רי״ף, סדר מועד]
+REL live: turei parent=תלמוד בבלי
+00:01 +2: All tests passed!

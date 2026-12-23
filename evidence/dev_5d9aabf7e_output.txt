@@ -1,0 +1,15 @@
+rif default scope=CommentatorSaveScope.book
+rif after tap: scope=CommentatorSaveScope.category category=תלמוד בבלי choices=[תלמוד בבלי, תלמוד בבלי, ראשונים, תלמוד בבלי, ראשונים, רי״ף, תלמוד בבלי, ראשונים, רי״ף, סדר מועד]
+[after rif category] page_shape_category_תלמוד בבלי=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_category_תלמוד בבלי_hidden_columns=
+rif config: key=page_shape_category_תלמוד בבלי {left: נמוקי יוסף, right: null, bottom: null, bottomRight: null} vis={left: true, right: true, bottom: true, bottomRight: true}
+turei default scope=CommentatorSaveScope.category category=תלמוד בבלי choices=[תלמוד בבלי, תלמוד בבלי, אחרונים]
+[after opening turei panel (no change)] page_shape_category_תלמוד בבלי=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_category_תלמוד בבלי_hidden_columns=
+[after turei hide column] page_shape_category_תלמוד בבלי=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_category_תלמוד בבלי_hidden_columns=left
+rif config after turei: key=page_shape_category_תלמוד בבלי {left: נמוקי יוסף, right: null, bottom: null, bottomRight: null} vis={left: false, right: true, bottom: true, bottomRight: true}
+B rif category=תלמוד בבלי, ראשונים, רי״ף
+[B after rif narrow] page_shape_category_תלמוד בבלי=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_category_תלמוד בבלי, ראשונים, רי״ף=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_category_תלמוד בבלי, ראשונים, רי״ף_hidden_columns= ; page_shape_category_תלמוד בבלי_hidden_columns=
+B turei default scope=CommentatorSaveScope.category category=תלמוד בבלי
+[B after turei hide] page_shape_category_תלמוד בבלי=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_category_תלמוד בבלי, ראשונים, רי״ף=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_category_תלמוד בבלי, ראשונים, רי״ף_hidden_columns= ; page_shape_category_תלמוד בבלי_hidden_columns=left
+C turei default scope=CommentatorSaveScope.book
+[C] page_shape_book_רי"ף שבת=left|נמוקי יוסף||right|null||bottom|null||bottomRight|null ; page_shape_book_רי"ף שבת_hidden_columns=left
+00:03 +3: All tests passed!
