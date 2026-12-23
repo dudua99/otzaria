@@ -8,3 +8,5 @@ done so far:
 - both dialogs register FocusRepository.registerActiveRestorer in initState (find_ref_dialog.dart:268, search_dialog.dart:484) = candidate single point
 next: related suite running (test/core test/plugins/services test/find_ref test/search test/tabs) on branch + base; then push fix/search-dialog-focus-8051 + prbody/8051f-fix (BODY drafted)
 - root causes found: (1) requestTabContentFocus / pending tab focus steal focus from an open dialog (test fails on dev); (2) native WebView keyboard reclaimed only for plugin-forwarded shortcut -> now in registerActiveRestorer (returnKeyboardToFlutter, Windows)
+
+done: prbody/8051f-fix f29c3ff01 (branch fix/search-dialog-focus-8051 16f1d9b97)
