@@ -16,3 +16,8 @@ next: continue from 'next:' above (confirm v44 DB lines, links/TOC, then prbody/
 update 2026-12-23T12:31:06Z (99-U8):
 done so far: v44 DB (v44-20261218123905) decompressed at /tmp/w/db; book 1400 'סידור נוסח עדות המזרח' source=Sefaria, שיר השירים = lineIndex 969..986 (h2 + 2 intro <small> lines + 16 paragraph lines; verses only separated by ׃, paragraphs by <br><br>; K/Q as '(K) Q' plain). Tanakh book 31: one verse per line '(א) ...', K/Q as span mam-kq '(K) [Q]'.
 next: links/TOC into lines 969-986, other siddurim, SeforimLibrary override mechanism, then prbody
+
+update 2026-12-23T12:33:23Z (99-U8):
+done so far: letters of siddur lines 972-980 == Tanakh שיר השירים letters exactly, except the repeated last verse (ח,יג) in <small> in line 980 (python difflib on letters only). 118 sof-pasuq = 117 verses + repeat. Other siddurim: 1399 סידור ספרד לשבת = verse per line '(א) ...'; 1401 סידור ספרד = chapter per line, verses run together (like Edot). Char data in lines 969-984: 0 link anchors, divine names built post-process from DB (BuildLineDivineNames). SeforimLibrary@81d2a2d49 has per-book text corrections (SefariaMekhiltaTextCorrection, applied in SefariaImportModels.storedLines + SefariaVersionsImporter). JDK25 at /tmp/w/jdk (temurin github download).
+plan: SeforimLibrary patch: new correction for Siddur Edot HaMizrach / Song of Songs: <br> after each verse + K/Q as mam-kq '(K) [Q]' like Tanakh; unit test; no line count change (15 links into Tanakh keep their lines).
+next: verify Sefaria ref name of the node in the export, write the Kotlin correction + test
