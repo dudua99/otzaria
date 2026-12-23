@@ -3,3 +3,5 @@ item: 8068q — measure find-ref personal-prefix fix on real DB v44
 instructions: FIX.md + notes/8068q.md
 wip: wip/fix-8068q
 next: setup flutter, DB v44, measurement test
+progress 2026-12-23T11:52:24Z: flutter 3.50.1 + DB v44 (seforim-schema7 from SeforimLibrary v44-20261218123905) ready; temp harness test/find_ref/meas_8068q_test.dart (factory wiring + injected personal books/TOC, sets none/a/b/c/d, 366 queries era x masechet/SA/words, both orders, 3 runs). Compare devwt=5d9aabf7e vs m8068 = dev + branch lib diff.
+next: run harness both trees, compare with python
