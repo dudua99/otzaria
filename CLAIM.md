@@ -34,3 +34,7 @@ update 2026-12-23T13:40:48Z:
 wip: wip/fix-8036a-v2 0d661bd18 — decision: adapt old-rule tests (#1516 group uses _SelectingTextBookBloc that applies UpdateSelectedIndex like the real bloc; #3909 expects tapped+21; #6022 off-screen selected -> [top]). #1516 group: 10/10 pass.
 running: 35 related files (git grep -l 'text_book_screen.dart|navNextSegment|navPreviousSegment|_scrollByLines' -- test) on branch and base (worktree of upstream/dev)
 next: counts; part 2 focus check (library search field focused -> open -> arrow); BODY/VERDICT
+update 2026-12-23T13:46:48Z:
+running: real-app focus check (part 2): Linux build of wip head 0d661bd18 in a worktree + harness integration_test/focus_8036_test.dart (scenarios: Enter in library search field / double click card / single click; then ← ← → and log selectedIndex+focus). Env per notes/linuxshots/SHOTS.md (WPE SDK + lunar libs + libjpeg62, clang-14, DB v41). Re-run: flutter test integration_test/focus_8036_test.dart -d linux --dart-define=SHOTS_DIR=/tmp/w/shots
+also running: 35 related unit test files branch/base
+next: read [F8036] log; BODY/VERDICT
