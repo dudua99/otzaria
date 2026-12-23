@@ -13,3 +13,4 @@ wip: wip/qa-8126q 8ac5fcf7a (4 QA commits on top of dd035a92e)
 done so far: + tab fix (book without TOC: panel used [] while list uses selection) with test commentators_tab_jump_test.dart; merge-tree vs dev and 7 open PRs touching the files: no new conflict
 running: flutter test -j 1 test/text_book test/widgets/lists test/book_common (branch, log /tmp/suite_branch.log) and same on upstream/dev 4ba95a19d
 next: suite counts, push 4 commits to feat/jump-to-commentator-8126 (fast-forward), prbody/8126q-qa
+heartbeat: 2026-12-23T20:16:02Z running: real Linux app check of commentators tab (worktree /tmp/app @ 8ac5fcf7a, harness integration_test/shots_8126q_test.dart local only) + suites
