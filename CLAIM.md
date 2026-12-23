@@ -13,3 +13,4 @@ progress 2026-12-23T19:45:30Z: real data checks done (harness: /root/q/harness, 
 running: flutter test -j 1 test/printing + 7 related files, branch then dev worktree (/root/base). Re-run: same command.
 next: counts, merge-tree vs dev + open PRs, push fix commit to feat/print-continuous-text-8108, prbody/8108q-qa
 done: prbody/8108q-qa e3def6cbeb51aed3a87865899ba7ff0aaafc5e61 (READY, fix 04e1e2887 pushed to feat/print-continuous-text-8108) 2026-12-23T19:59:56Z
+heartbeat: 2026-12-23T20:00:32Z (loop)
