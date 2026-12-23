@@ -1,3 +1,4 @@
+7876b bug (23.12 TOP PRIORITY 0.9.99 — #7876 the links vanished in most books after the v44 update; the log shows a failed closeForExternalWrite after the delta and linksRange fallbacks. Read notes/7876b.md FIRST. Result prbody/7876b-fix. No PR, no comments.)
 8074s change (23.12 TOP PRIORITY 0.9.99 — PR #8105: the maintainer says the text is too long; shorten it + new screenshots. Read notes/8074s.md FIRST. Result prbody/8074s-fix. No PR, no comments.)
 8037t qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8037r: the scrollbar thumb stays when only the estimate changes. Read notes/8037t.md FIRST. Result prbody/8037t-qa. No PR, no comments.)
 8035q qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8035d: dragging the only tab of the main window drags the window. Read notes/8035q.md FIRST. Result prbody/8035q-qa. No PR, no comments.)
