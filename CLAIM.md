@@ -27,3 +27,4 @@ progress 2026-12-23T21:08:16Z:
 - suites: core branch 1530/-2 vs dev 1526/-2 (same app_paths root failures), navigation 768/-1 both (same root failure).
 - BODY draft at /home/user/runs/BODY.md (container only)
 heartbeat: 2026-12-23T21:15:07Z (loop)
+heartbeat: 2026-12-23T21:30:10Z (loop)
