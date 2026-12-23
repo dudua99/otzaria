@@ -4,3 +4,9 @@ worker: 99-U8 (session 01P7Ah)
 independent QA of prbody/7050h-fix (fix/library-hebrewbooks-second-phase-7050 @ ea55de908) per QA.md
 instructions: FIX.md + notes
 next: start
+heartbeat: 2026-12-23T07:21:34Z
+instructions: QA.md + notes/7050h.md + prbody/7050h-fix
+done so far:
+- diff read: books keep identity (ObjectKey(book) stable), CategoryPreviewPanel stateless, currentCategory! is guarded by _buildContent
+- suspect: search-results SingleChildScrollView and category grid now both PageStorageKey<String>(path) (before <Category?> vs <Category>, distinct) -> search grid may restore category grid offset; scratch test test/library/view/library_search_grid_scroll_qa_test.dart
+next: run scratch test on branch and base; if real, fix with a distinct search key + test; then tests branch vs base, analyze/format/ui_lint, conflicts
