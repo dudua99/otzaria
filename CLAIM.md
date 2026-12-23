@@ -29,3 +29,4 @@ progress 2026-12-23T21:08:16Z:
 heartbeat: 2026-12-23T21:15:07Z (loop)
 heartbeat: 2026-12-23T21:30:10Z (loop)
 heartbeat: 2026-12-23T21:45:13Z (loop)
+done: prbody/8051g-fix 7e78d9969764cbe7d24edc6e30cf16ccbc5883d8 (READY; branch fix/search-dialog-focus-8051 @ c599b3203) 2026-12-23T21:51:17Z
