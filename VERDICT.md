@@ -1,0 +1,2 @@
+NOT READY
+SOURCE: Sefaria's own Zohar index (alt struct "Daf", export 2026-11-30) has no 116a/116b and no 302a/302b in כרך ג (also no 269b/270a in כרך ב); the text is NOT missing — the paragraphs before/after each gap are consecutive and end/start a section. The generator (SefariaAltTocBuilder.computeAddressValue) follows the source exactly. Nothing to fix in otzaria-library/SeforimLibrary without a print source that places these pages; no patch.
