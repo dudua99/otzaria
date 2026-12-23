@@ -275,14 +275,18 @@ List<ToolTab> orphanedPluginToolTabsForState(
 /// החיות (גם מוצמדות וחלוניות בטאב מפוצל) בלי לרשום אותן בהיסטוריית הסגירות,
 /// מוציא מההיסטוריה רשומות ישנות של אותם תוספים, ומוציא אותן גם משולחנות
 /// העבודה השמורים — כדי שהפעלה מחדש של התוסף לא תחזיר אותן.
-void closeUninstalledPluginTabs(BuildContext context) {
+///
+/// [pluginsRemoved]: תוסף יצא עכשיו מהרשימה (הושבת או הוסר), ולכן גם בלי
+/// כרטיסייה חיה שלו ייתכן שנשארה לו רשומה בהיסטוריית הסגירות.
+void closeUninstalledPluginTabs(
+  BuildContext context, {
+  bool pluginsRemoved = false,
+}) {
   final kept = keptPluginIdsForState(context.read<PluginSystemBloc>().state);
   if (kept == null) return;
   final tabsBloc = context.read<TabsBloc>();
-  if (orphanedPluginToolTabs([
-    ...tabsBloc.state.tabs,
-    ...tabsBloc.recentlyClosedTabs,
-  ], kept).isNotEmpty) {
+  if (pluginsRemoved ||
+      orphanedPluginToolTabs(tabsBloc.state.tabs, kept).isNotEmpty) {
     tabsBloc.add(PrunePluginTabs(kept));
   }
   final workspaces = context.read<WorkspaceBloc?>();

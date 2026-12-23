@@ -352,6 +352,11 @@ class MainWindowScreenState extends State<MainWindowScreen>
   /// הסתרת הסרגלים בגלילה בטלפון (סרגל הקורא והסרגל התחתון).
   final _chromeAutoHide = ChromeAutoHideController();
 
+  /// התוספים שהכרטיסיות שלהם נשארו פתוחות בטעינה האחרונה של רשימת התוספים.
+  /// תוסף שיוצא מהם (הושבת או הוסר) מוציא גם את הרשומות שלו מהיסטוריית
+  /// הסגירות (#7883).
+  Set<String>? _keptPluginIds;
+
   /// המסך, הכרטיסיה והחלונית שבהם הסרגלים הוסתרו.
   Object? _chromeAutoHideKey;
 
@@ -735,6 +740,9 @@ class MainWindowScreenState extends State<MainWindowScreen>
     _duties = ProcessDuties.of(context);
     _prevSettingsState = context.read<SettingsBloc>().state;
     _indexUpdateMode = _prevSettingsState.indexUpdateMode;
+    _keptPluginIds = keptPluginIdsForState(
+      context.read<PluginSystemBloc>().state,
+    );
     // מאזין לזרם סטטי בלבד: המאגר הסמנטי לא נוצר עד שמשתמשים בו.
     _semanticWorkStatusSub = SemanticSearchRepository.sharedAvailabilityChanges
         .listen((availability) {
@@ -3982,8 +3990,17 @@ class MainWindowScreenState extends State<MainWindowScreen>
           // מכמה מסכים, ולכן מגיבים לרשימה המעודכנת ולא לאירוע עצמו.
           BlocListener<PluginSystemBloc, PluginSystemState>(
             listenWhen: (_, current) => current is PluginSystemLoaded,
-            listener: (context, _) {
-              closeUninstalledPluginTabs(context);
+            listener: (context, state) {
+              final kept = keptPluginIdsForState(state);
+              final previous = _keptPluginIds;
+              _keptPluginIds = kept;
+              closeUninstalledPluginTabs(
+                context,
+                pluginsRemoved:
+                    previous != null &&
+                    kept != null &&
+                    !kept.containsAll(previous),
+              );
               retitleFallbackPluginTabs(context);
             },
           ),

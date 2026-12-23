@@ -199,7 +199,8 @@ void main() {
     env,
   ) async {
     env.plugins.set(PluginSystemLoaded([_plugin(enabled: false)]));
-    closeUninstalledPluginTabs(env.context());
+    // כמו המאזין של החלון: התוסף יצא עכשיו מרשימת התוספים הפעילים.
+    closeUninstalledPluginTabs(env.context(), pluginsRemoved: true);
     await settle(tester);
     // המאזין רץ שוב על כל שינוי ברשימת הכרטיסיות.
     closeUninstalledPluginTabs(env.context());
