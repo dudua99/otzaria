@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:library_manager/src/services/atomic_file.dart' as atomic;
 import 'package:library_manager/src/services/semantic_catalog_store.dart';
 import 'package:library_manager/src/services/semantic_search_assets.dart';
+import 'package:otzaria_search_engine/otzaria_search_engine.dart'
+    show SemanticError, SemanticErrorKind;
 import 'package:path/path.dart' as p;
 import 'package:seforim_library_updater/seforim_library_updater.dart'
     show DownloadScheduler;
@@ -692,6 +694,52 @@ void main() {
         expect(status.state, SmartSearchState.readyOnDrive);
       },
     );
+
+    test(
+      'a completed install gives up the previous set the engine keeps (#436)',
+      () async {
+        await sync();
+        final engine = FakeVectorsEngine();
+
+        final installed = await assets(
+          engine: engine,
+        ).install(mirrorDir: mirror, dbPath: dbPath, libraryVersion: version);
+
+        expect(installed, isTrue);
+        expect(engine.retirements, [p.join(temp.path, 'Otzaria', 'vectors')]);
+      },
+    );
+
+    test('a refused retirement does not fail the install (#436)', () async {
+      await sync();
+      final engine = FakeVectorsEngine(
+        retireError: const SemanticError(
+          kind: SemanticErrorKind.vectorsBusy,
+          message: 'the set is busy',
+        ),
+      );
+
+      final installed = await assets(
+        engine: engine,
+      ).install(mirrorDir: mirror, dbPath: dbPath, libraryVersion: version);
+
+      expect(installed, isTrue);
+      expect(engine.installs, hasLength(1));
+      expect(engine.retirements, hasLength(1));
+    });
+
+    test('a refused install retires nothing (#436)', () async {
+      await sync();
+      final engine = FakeVectorsEngine(refuse: true);
+
+      await expectLater(
+        assets(
+          engine: engine,
+        ).install(mirrorDir: mirror, dbPath: dbPath, libraryVersion: version),
+        throwsA(isA<SemanticError>()),
+      );
+      expect(engine.retirements, isEmpty);
+    });
 
     test(
       'install without a stored catalogue asks for a drive download',

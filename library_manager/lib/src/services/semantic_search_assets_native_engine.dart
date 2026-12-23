@@ -54,6 +54,14 @@ class _NativeVectorsEngine implements SemanticVectorsEngine {
     });
   }
 
+  @override
+  Future<bool> retirePrevious(String vectorsDir) async {
+    final report = await _engine.retirePreviousSemanticGeneration(
+      vectorsDir: vectorsDir,
+    );
+    return report.retired;
+  }
+
   Future<T> _withCancellation<T>(
     bool Function()? isCancelled,
     Future<T> Function(SemanticCancellationToken) operation,

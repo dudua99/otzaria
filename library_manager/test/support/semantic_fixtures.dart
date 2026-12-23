@@ -382,6 +382,7 @@ class FakeVectorsEngine implements SemanticVectorsEngine {
     this.error,
     this.infoError,
     this.verifyError,
+    this.retireError,
     this.onInstall,
   });
 
@@ -391,7 +392,9 @@ class FakeVectorsEngine implements SemanticVectorsEngine {
   final bool refuse;
   final SemanticError? error;
   final SemanticError? verifyError;
+  final SemanticError? retireError;
   final verifications = <String>[];
+  final retirements = <String>[];
   final SemanticError? infoError;
   final void Function(SemanticVectorsInstallInput input)? onInstall;
   final installs = <SemanticVectorsInstallInput>[];
@@ -432,6 +435,14 @@ class FakeVectorsEngine implements SemanticVectorsEngine {
     version =
         (jsonDecode(input.manifestJson) as Map)['toLibraryVersion'] as int;
     return (libraryVersion: version, alreadyApplied: false);
+  }
+
+  @override
+  Future<bool> retirePrevious(String vectorsDir) async {
+    retirements.add(vectorsDir);
+    final failure = retireError;
+    if (failure != null) throw failure;
+    return true;
   }
 
   @override

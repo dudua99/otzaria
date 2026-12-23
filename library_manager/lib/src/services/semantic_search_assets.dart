@@ -2083,6 +2083,19 @@ class SemanticSearchAssets {
           AppL10n.strings.libraryDomain.semanticStatusDriveUnreadable,
         );
       }
+      // The engine keeps the generation the install replaced as a fallback
+      // until the next install; after a base that is a whole second set of
+      // ~2GB in the vectors folder (#436). An Otzaria without
+      // Otzaria/otzaria#2467 never gives it up. The new set is live now.
+      try {
+        await timedInstallStage(
+          'semantic.retirePrevious',
+          () => engine!.retirePrevious(vectorsDir),
+        );
+      } on SemanticError {
+        // Busy or not opening: the fallback stays for the next install, and
+        // the install itself has succeeded.
+      }
       return true;
     } on FileSystemException catch (error, stack) {
       throwStorageAware(error, stack, vectorsDir);

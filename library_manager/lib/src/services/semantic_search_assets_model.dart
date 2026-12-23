@@ -176,6 +176,12 @@ abstract interface class SemanticVectorsEngine {
     bool Function()? isCancelled,
   });
 
+  /// Gives up the generation the set at [vectorsDir] keeps as a fallback
+  /// beside the live one; `true` when one was removed. The engine opens and
+  /// verifies the live generation first and keeps the fallback when it does
+  /// not open.
+  Future<bool> retirePrevious(String vectorsDir);
+
   void dispose();
 }
 
