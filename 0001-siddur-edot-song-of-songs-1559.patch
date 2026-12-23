@@ -1,0 +1,224 @@
+From 8dcd281fa4bae253adfc6c862691820cb7ff41e5 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 12:56:26 +0000
+Subject: [PATCH] =?UTF-8?q?fix(sefariasqlite):=20=D7=A1=D7=99=D7=93=D7=95?=
+ =?UTF-8?q?=D7=A8=20=D7=A2=D7=93=D7=95=D7=AA=20=D7=94=D7=9E=D7=96=D7=A8?=
+ =?UTF-8?q?=D7=97,=20=D7=A9=D7=99=D7=A8=20=D7=94=D7=A9=D7=99=D7=A8=D7=99?=
+ =?UTF-8?q?=D7=9D=20=E2=80=94=20=D7=A9=D7=95=D7=A8=D7=94=20=D7=9C=D7=9B?=
+ =?UTF-8?q?=D7=9C=20=D7=A4=D7=A1=D7=95=D7=A7,=20=D7=A7=D7=A8=D7=99=20?=
+ =?UTF-8?q?=D7=95=D7=9B=D7=AA=D7=99=D7=91=20=D7=9B=D7=9E=D7=95=20=D7=91?=
+ =?UTF-8?q?=D7=AA=D7=A0"=D7=9A?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+בספריא שיר השירים בסידור נוסח עדות המזרח שמור בפסקאות ארוכות: הפסוקים
+רצים זה אחר זה ומופרדים רק בסוף פסוק ורווח, ושלושת מקומות הקרי והכתיב
+כתובים "(כתיב) קרי" בלי סימון.
+
+תיקון פריסה בלבד, בלי לשנות אות, ניקוד או טעם ובלי להוסיף או להסיר שורה:
+- אחרי כל סוף פסוק שאחריו פסוק נוסף באותה שורה נוסף <br> (הרווח נשאר);
+- שלושת מקומות הקרי והכתיב (א,יז; ב,יג; ד,ט) מסומנים כמו בשיר השירים
+  שבתנ"ך: mam-kq-k לכתיב, והקרי בסוגריים מרובעים ב-mam-kq-q.
+
+רק פסקאות הצומת Song of Songs של Siddur Edot HaMizrach מושפעות, בשורה
+הראשית ובמהדורות. מפתחות השורות והקישורים לא משתנים.
+
+Otzaria/otzaria-library#1559
+---
+ .../sefariasqlite/SefariaImportModels.kt      |  2 +-
+ .../SefariaSiddurSongOfSongsLayout.kt         | 75 +++++++++++++++++++
+ .../sefariasqlite/SefariaVersionsImporter.kt  |  2 +-
+ .../SefariaSiddurSongOfSongsLayoutTest.kt     | 72 ++++++++++++++++++
+ 4 files changed, 149 insertions(+), 2 deletions(-)
+ create mode 100644 generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaSiddurSongOfSongsLayout.kt
+ create mode 100644 generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaSiddurSongOfSongsLayoutTest.kt
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportModels.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportModels.kt
+index db9ab3a..ecd23d7 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportModels.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaImportModels.kt
+@@ -303,7 +303,7 @@ private fun BookPayload.storedLines(refsByLineIndex: Map<Int, RefEntry>): Stored
+         val corrected = SefariaMekhiltaTextCorrection.apply(
+             content, enTitle, sourceVersionTitle, refsByLineIndex[idx]?.ref,
+             cleanShiftByLineIndex[idx], generatedInsertionByLineIndex[idx],
+-        )
++        ).let { SefariaSiddurSongOfSongsLayout.apply(it, enTitle, refsByLineIndex[idx]?.ref) }
+         // Editorial "<…>" is stored as text; the char count already counts it.
+         val visible = encodeBareAngleBrackets(corrected)
+         val bolded = if (boldDashDibburim) SefariaTalmudDibburBold.bold(visible) else visible
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaSiddurSongOfSongsLayout.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaSiddurSongOfSongsLayout.kt
+new file mode 100644
+index 0000000..435d170
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaSiddurSongOfSongsLayout.kt
+@@ -0,0 +1,75 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++/**
++ * Layout of שיר השירים in סידור נוסח עדות המזרח (Otzaria/otzaria-library#1559).
++ *
++ * Sefaria stores the song as a few long paragraphs: the verses run on, separated only
++ * by a sof pasuq and a space, and the three ketiv/qere places read "(K) Q" with nothing
++ * that sets the qere apart. The same verses in שיר השירים of the library (one verse per
++ * line, `mam-kq` spans) are easy to read in prayer.
++ *
++ * Without changing one letter, mark or line:
++ * - after every sof pasuq that another verse follows on the same line, a `<br>` is added
++ *   (the space stays, so copied and indexed text is unchanged);
++ * - the three reviewed ketiv/qere places get the markup of the library's Tanakh:
++ *   `(K)` in `mam-kq-k`, the qere in square brackets in `mam-kq-q`.
++ *
++ * Only paragraphs of this node are touched. The lines, their keys and their links stay
++ * as they are (call it where [SefariaMekhiltaTextCorrection] is called).
++ */
++internal object SefariaSiddurSongOfSongsLayout {
++    private const val BOOK = "Siddur Edot HaMizrach"
++    private val NODE_PREFIX = canonicalCitation("$BOOK, Song of Songs") + " "
++
++    private const val SOF_PASUQ = '\u05C3'
++    private const val VERSE_BREAK = "<br>"
++
++    /** Ketiv/qere places of the song, as Sefaria writes them in this siddur. */
++    private val KETIV_QERE = listOf(
++        "רחיטנו" to "רַהִיטֵ֖נוּ", // א, יז
++        "לכי" to "לָ֛ךְ", // ב, יג
++        "באחד" to "בְּאַחַ֣ת", // ד, ט
++    )
++
++    fun apply(content: String, bookTitle: String, ref: String?): String {
++        if (bookTitle != BOOK || ref == null) return content
++        if (!canonicalCitation(ref).startsWith(NODE_PREFIX)) return content
++        val marked = markKetivQere(content)
++        val broken = breakVerses(marked)
++        return if (broken == content) content else broken
++    }
++
++    private fun markKetivQere(content: String): String {
++        var result = content
++        for ((ketiv, qere) in KETIV_QERE) {
++            val plain = "($ketiv) $qere"
++            val start = result.indexOf(plain)
++            if (start < 0 || start != result.lastIndexOf(plain)) continue
++            val marked = "<span class=\"mam-kq\"><span class=\"mam-kq-k\">($ketiv)</span> " +
++                "<span class=\"mam-kq-q\">[$qere]</span></span>"
++            result = result.replaceRange(start, start + plain.length, marked)
++        }
++        return result
++    }
++
++    /** "׃ " followed by more text on the line, and not already by a line break. */
++    private fun breakVerses(content: String): String {
++        val sb = StringBuilder(content.length + 64)
++        var i = 0
++        while (i < content.length) {
++            val c = content[i]
++            sb.append(c)
++            if (c == SOF_PASUQ && i + 1 < content.length && content[i + 1] == ' ') {
++                val next = i + 2
++                val rest = content.substring(next)
++                if (rest.isNotBlank() && !rest.startsWith(VERSE_BREAK) && !rest.startsWith("</")) {
++                    sb.append(' ').append(VERSE_BREAK)
++                    i = next
++                    continue
++                }
++            }
++            i++
++        }
++        return sb.toString()
++    }
++}
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaVersionsImporter.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaVersionsImporter.kt
+index ede506d..df48471 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaVersionsImporter.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaVersionsImporter.kt
+@@ -250,7 +250,7 @@ internal class SefariaVersionsImporter(
+             val content = SefariaMekhiltaTextCorrection.apply(
+                 sourceContent, input.enTitle, versionTitle, ref.ref,
+                 walk.cleanShifts[ref.lineIndex - 1], walk.generatedInsertions[ref.lineIndex - 1],
+-            )
++            ).let { SefariaSiddurSongOfSongsLayout.apply(it, input.enTitle, ref.ref) }
+             rows += VersionLine(
+                 versionId = 0,
+                 lineId = lineId,
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaSiddurSongOfSongsLayoutTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaSiddurSongOfSongsLayoutTest.kt
+new file mode 100644
+index 0000000..418fdab
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaSiddurSongOfSongsLayoutTest.kt
+@@ -0,0 +1,72 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertSame
++import kotlin.test.assertTrue
++
++/** Otzaria/otzaria-library#1559: verses and ketiv/qere of שיר השירים in סידור עדות המזרח. */
++class SefariaSiddurSongOfSongsLayoutTest {
++    private val book = "Siddur Edot HaMizrach"
++    private val ref = "$book, Song of Songs 5"
++
++    // Two excerpts of the paragraph "Song of Songs 5" as stored in library 44 (seforim.db v44).
++    private val raw = "הִנְּךָ֨ יָפֶ֤ה דוֹדִי֙ אַ֣ף נָעִ֔ים אַף־עַרְשֵׂ֖נוּ רַעֲנָנָֽה׃ קֹר֤וֹת בָּתֵּ֙ינוּ֙ אֲרָזִ֔ים (רחיטנו) רַהִיטֵ֖נוּ בְּרוֹתִֽים׃ אֲנִי֙ חֲבַצֶּ֣לֶת הַשָּׁר֔וֹן שֽׁוֹשַׁנַּ֖ת הָעֲמָקִֽים׃ " +
++        "הִשְׁבַּ֨עְתִּי אֶתְכֶ֜ם בְּנ֤וֹת יְרוּשָׁלַ֙\u200Dִם֙ בִּצְבָא֔וֹת א֖וֹ בְּאַיְל֣וֹת הַשָּׂדֶ֑ה אִם־תָּעִ֧ירוּ\u2009׀\u2009וְֽאִם־תְּע֥וֹרְר֛וּ אֶת־הָאַהֲבָ֖ה עַ֥ד שֶׁתֶּחְפָּֽץ׃ <br><br><b>ק֣וֹל</b> דּוֹדִ֔י הִנֵּה־זֶ֖ה בָּ֑א מְדַלֵּג֙ עַל־הֶ֣הָרִ֔ים מְקַפֵּ֖ץ עַל־הַגְּבָעֽוֹת׃ "
++
++    @Test
++    fun breaksBetweenVersesAndMarksKetivQereLikeTheTanakh() {
++        val expected = "הִנְּךָ֨ יָפֶ֤ה דוֹדִי֙ אַ֣ף נָעִ֔ים אַף־עַרְשֵׂ֖נוּ רַעֲנָנָֽה׃ <br>קֹר֤וֹת בָּתֵּ֙ינוּ֙ אֲרָזִ֔ים <span class=\"mam-kq\"><span class=\"mam-kq-k\">(רחיטנו)</span> <span class=\"mam-kq-q\">[רַהִיטֵ֖נוּ]</span></span> בְּרוֹתִֽים׃ <br>אֲנִי֙ חֲבַצֶּ֣לֶת הַשָּׁר֔וֹן שֽׁוֹשַׁנַּ֖ת הָעֲמָקִֽים׃ <br>" +
++            "הִשְׁבַּ֨עְתִּי אֶתְכֶ֜ם בְּנ֤וֹת יְרוּשָׁלַ֙\u200Dִם֙ בִּצְבָא֔וֹת א֖וֹ בְּאַיְל֣וֹת הַשָּׂדֶ֑ה אִם־תָּעִ֧ירוּ\u2009׀\u2009וְֽאִם־תְּע֥וֹרְר֛וּ אֶת־הָאַהֲבָ֖ה עַ֥ד שֶׁתֶּחְפָּֽץ׃ <br><br><b>ק֣וֹל</b> דּוֹדִ֔י הִנֵּה־זֶ֖ה בָּ֑א מְדַלֵּג֙ עַל־הֶ֣הָרִ֔ים מְקַפֵּ֖ץ עַל־הַגְּבָעֽוֹת׃ "
++        assertEquals(expected, SefariaSiddurSongOfSongsLayout.apply(raw, book, ref))
++    }
++
++    @Test
++    fun changesNoLetterOrMarkOfTheText() {
++        val laidOut = SefariaSiddurSongOfSongsLayout.apply(raw, book, ref)
++        assertEquals(textOnly(raw), textOnly(laidOut).replace("[", "").replace("]", ""))
++        // The space after each verse stays, so copied and indexed text keeps its words apart.
++        assertEquals(plain(raw), plain(laidOut).replace("[", "").replace("]", ""))
++    }
++
++    @Test
++    fun allThreeReviewedKetivQerePlaces() {
++        for ((k, q) in listOf("רחיטנו" to "רַהִיטֵ֖נוּ", "לכי" to "לָ֛ךְ", "באחד" to "בְּאַחַ֣ת")) {
++            val laidOut = SefariaSiddurSongOfSongsLayout.apply("א֥ ($k) $q ב֥", book, ref)
++            assertTrue("<span class=\"mam-kq-k\">($k)</span> <span class=\"mam-kq-q\">[$q]</span>" in laidOut, laidOut)
++        }
++    }
++
++    @Test
++    fun touchesOnlyTheSongOfThisSiddur() {
++        assertSame(raw, SefariaSiddurSongOfSongsLayout.apply(raw, book, null))
++        assertSame(raw, SefariaSiddurSongOfSongsLayout.apply(raw, book, "$book, Kabbalat Shabbat 5"))
++        assertSame(raw, SefariaSiddurSongOfSongsLayout.apply(raw, "Siddur Sefard", ref))
++        assertSame(raw, SefariaSiddurSongOfSongsLayout.apply(raw, "Song of Songs", "Song of Songs 1"))
++        // The default node's address as the reader writes it.
++        assertEquals(
++            SefariaSiddurSongOfSongsLayout.apply(raw, book, ref),
++            SefariaSiddurSongOfSongsLayout.apply(raw, book, "$book, Song of Songs,  5"),
++        )
++    }
++
++    @Test
++    fun leavesTheIntroductionAndTheLastVerseOfALineAlone() {
++        // Line 971 (library 44): the introduction has no sof pasuq, and a name in parentheses.
++        val intro = "<small>לְיַחֲדָא שֵׁם יוֹ”ד קֵ”א בְּוָא”ו קֵ”א בְּיִחוּדָא שְׁלִים (יהוה). בְּשֵׁם כָּל־יִשְׂרָאֵל. הִנֵּה אֲנַחְנוּ בָּאִים לְשׁוֹרֵר</small>"
++        assertSame(intro, SefariaSiddurSongOfSongsLayout.apply(intro, book, ref))
++        val last = "אֶשְׁכֹּ֨ל הַכֹּ֤פֶר ׀ דּוֹדִי֙ לִ֔י בְּכַרְמֵ֖י עֵ֥ין גֶּֽדִי׃ "
++        assertSame(last, SefariaSiddurSongOfSongsLayout.apply(last, book, ref))
++        val beforeSmall = "בְשָׂמִֽים׃ </small>"
++        assertSame(beforeSmall, SefariaSiddurSongOfSongsLayout.apply(beforeSmall, book, ref))
++    }
++
++    @Test
++    fun isIdempotent() {
++        val once = SefariaSiddurSongOfSongsLayout.apply(raw, book, ref)
++        assertSame(once, SefariaSiddurSongOfSongsLayout.apply(once, book, ref))
++    }
++
++    private fun plain(s: String) = s.replace(Regex("<[^>]+>"), "")
++    private fun textOnly(s: String) = plain(s).filter { !it.isWhitespace() }
++}
+-- 
+2.43.0
+

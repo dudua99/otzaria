@@ -1,0 +1,6 @@
+READY
+LIBRARY: Otzaria/SeforimLibrary (branch otzaria, base 81d2a2d4). Patch: 0001-siddur-edot-song-of-songs-1559.patch, one commit, author dudua99, apply with git am. Refs otzaria-library#1559. Nothing in otzaria-library.
+lib1559 (takeover by worker 99-U8 from 99-U7, 23.12). The text comes from Sefaria (Siddur Edot HaMizrach → "Song of Songs", 16 segments = lines 969–984 in v44). The letters are identical to שיר השירים in the Tanakh (book 31), apart from the repeated verse ח,יג. Layout fix only, in the generator, next to SefariaMekhiltaTextCorrection: a <br> after every sof pasuq that another verse follows, and the 3 ketiv/qere places marked mam-kq "(K) [Q]" as in the Tanakh. No letter or line changes, the keys and the links stay.
+Checked: the real Kotlin code run on the 16 real v44 lines changes 9 lines (+98 <br>, 3 K/Q) and the plain text is identical. New test 6/6. Full :sefariasqlite:jvmTest 1400/1400.
+Not checked: the full DB build and the display in the app (the same markup is already shown in the Tanakh). Local build only: Android/compose stripped because dl.google.com is blocked; not in the patch.
+For the maintainers to decide: verse numbers (not added: the source has none, and סידור ספרד does not show them either). No app code, no new setting.
