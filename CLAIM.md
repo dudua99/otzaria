@@ -15,3 +15,4 @@ done so far:
 - local harness /root/shots7421/integration_test/shots_7421_test.dart works: book רמב"ם הלכות יסודי התורה, commentators tab, nav pane opened by its toggle; ד,ב tooltip 2001 (cut), ה,ד 1869 (not cut), ז,ו 1994 (bottom row)
 next: full run at 1280x800 + 1024x700, push qa-shots/7421s-real + prbody/7421s-shots (REPORT.md + REPLY.md)
 done: prbody/7421s-shots 32d6300df27f4dcee44533743025069e85d1c1bc (shots qa-shots/7421s-real f7a58962f) 2026-12-23T07:17:28Z
+2026-12-23T07:34:03Z reopened: another worker (claim/shots-7421s) reports Tur OC tooltip ~600px and off-screen; my Rambam text has nikud (narrow). Adding Tur scenarios (integration_test/shots_7421t_test.dart), will update prbody/7421s-shots (fast-forward) + qa-shots/7421s-real2
