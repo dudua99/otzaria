@@ -4,3 +4,7 @@ will do: notes/pr23.md section 8073b (confirm dialog when disabling/uninstalling
 instructions: FIX.md + notes/pr23.md section 8073b
 wip: wip/fix-8073b (not yet)
 next: read PR branch, find plugin disable/uninstall code
+--- 2026-12-23T06:58:52Z
+wip: wip/fix-8073b 978042b9a (on pr-8073 ce3d2aed8; test 27afd1610 + fix 978042b9a)
+done so far: dialog in togglePluginEnabled + batch disable (tools_management_panel) + warning line in both delete dialogs; 12 new tests + 3 panel tests pass
+next: prove tests fail on 27afd1610 (worktree), regression suites, ui_lint, real shots
