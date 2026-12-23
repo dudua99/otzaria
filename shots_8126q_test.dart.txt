@@ -1,0 +1,206 @@
+// Local-only harness for the 8126q QA (never committed): commentators tab,
+// "סינון מפרשים" side list, "עבור ל..." button states and the jump.
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:otzaria/app.dart';
+import 'package:otzaria/core/app_paths.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/main.dart' as app;
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_event.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/models/commentators_tab.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/text_book/bloc/text_book_event.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/view/commentary_list_base.dart';
+import 'package:otzaria/tour/models/tour_steps.dart';
+import 'package:otzaria/widgets/navigation/nav_side_panel.dart';
+import 'package:window_manager/window_manager.dart';
+
+const _dir = String.fromEnvironment('SHOTS_DIR');
+
+void _note(String s) {
+  // ignore: avoid_print
+  print('[SHOTS] $s');
+  File('$_dir/log.txt').writeAsStringSync('$s\n', mode: FileMode.append);
+}
+
+Future<void> _pumpFor(WidgetTester tester, Duration d) async {
+  final end = DateTime.now().add(d);
+  while (DateTime.now().isBefore(end)) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+Future<void> _waitUntil(
+  WidgetTester tester,
+  bool Function() ok, {
+  Duration timeout = const Duration(minutes: 3),
+}) async {
+  final end = DateTime.now().add(timeout);
+  while (!ok()) {
+    if (DateTime.now().isAfter(end)) throw StateError('timeout');
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
+Future<void> _shot(WidgetTester tester, String name) async {
+  await _pumpFor(tester, const Duration(seconds: 3));
+  final size = await windowManager.getSize();
+  final busy = find.textContaining('אינדוקס').evaluate().length;
+  _note('ready $name window=${size.width.round()}x${size.height.round()} indexingTexts=$busy');
+  File('$_dir/ready_$name.txt').writeAsStringSync(name);
+  final done = File('$_dir/done_$name.txt');
+  await _waitUntil(tester, () => done.existsSync(),
+      timeout: const Duration(seconds: 90));
+}
+
+List<String> _tooltips(String prefix) => [
+      for (final e in find.byType(Tooltip).evaluate())
+        if (((e.widget as Tooltip).message ?? '').startsWith(prefix))
+          (e.widget as Tooltip).message!,
+    ];
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+
+  testWidgets('8126q commentators tab', timeout: Timeout.none, (tester) async {
+    final prevOnError = FlutterError.onError;
+    FlutterError.onError = (d) {
+      _note('FLUTTER ERROR ${d.exceptionAsString()}');
+      prevOnError?.call(d);
+    };
+    WidgetsApp.debugAllowBannerOverride = false;
+    app.main(const <String>[]);
+    await _waitUntil(tester, () => find.byType(App).evaluate().isNotEmpty);
+    await Settings.setValue<String>(TourSteps.statusKey, TourSteps.skipped);
+    await Settings.setValue<bool>(SettingsRepository.keyAutoUpdateIndex, false);
+    final libPath = await AppPaths.getLibraryPath();
+    _note('lib=$libPath');
+    if (!libPath.endsWith('.local/share/otzaria/books')) {
+      _note('ABORT: unexpected library path');
+      exit(3);
+    }
+    final ctx = tester.element(find.byType(App));
+    final tabs = ctx.read<TabsBloc>();
+    final library = await DataRepository.instance.library;
+    await _pumpFor(tester, const Duration(seconds: 10));
+    final skip = find.text('דלג — אגלה לבד');
+    if (skip.evaluate().isNotEmpty) {
+      await tester.tap(skip.first);
+      await _pumpFor(tester, const Duration(seconds: 2));
+    }
+    for (var i = 0; i < 3; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _pumpFor(tester, const Duration(milliseconds: 500));
+    }
+    tabs.add(CloseAllTabs());
+    await _pumpFor(tester, const Duration(seconds: 2));
+    await windowManager.setSize(const Size(1280, 800));
+    await windowManager.setPosition(Offset.zero);
+    final book = library
+        .getAllBooks()
+        .whereType<TextBook>()
+        .firstWhere((b) => b.title == 'בבא בתרא');
+    ctx.read<NavigationBloc>().add(NavigateToScreen(Screen.reading));
+    final probe = TextBookTab(book: book, index: 60);
+    tabs.add(AddTab(probe));
+    await _waitUntil(tester, () {
+      final s = probe.bloc.state;
+      return s is TextBookLoaded && s.commentatorsLoaded;
+    });
+    final all = (probe.bloc.state as TextBookLoaded).availableCommentators;
+    _note('available commentators ${all.length}');
+    tabs.add(CloseAllTabs());
+    await _pumpFor(tester, const Duration(seconds: 2));
+    final source = TextBookTab(book: book, index: 60, commentators: all);
+    tabs.add(AddTab(source));
+    await _waitUntil(tester, () => source.bloc.state is TextBookLoaded);
+    await _pumpFor(tester, const Duration(seconds: 3));
+    source.bloc.add(UpdateCommentators(all));
+    await _waitUntil(
+      tester,
+      () =>
+          (source.bloc.state as TextBookLoaded).activeCommentators.length ==
+          all.length,
+    );
+    await _pumpFor(tester, const Duration(seconds: 3));
+    final tab = CommentatorsTab(sourceTab: source);
+    tabs.add(AddTab(tab));
+    ctx.read<NavigationBloc>().add(NavigateToScreen(Screen.reading));
+    await _waitUntil(tester, () => tab.bloc.state is TextBookLoaded);
+    await _pumpFor(tester, const Duration(seconds: 8));
+    final ts = tab.bloc.state as TextBookLoaded;
+    _note('tab active=${ts.activeCommentators.length} title=${tab.title}');
+    _note('tooltips: ${_tooltips('').where((t) => t.length < 40).toList()}');
+    final toggle = find.byType(NavPanelToggleButton);
+    _note('nav toggles ${toggle.evaluate().length} '
+        'filterTab=${find.text('סינון מפרשים').evaluate().length}');
+    if (find.text('סינון מפרשים').evaluate().isEmpty) {
+      final show = find.byTooltip('הצג ניווט');
+      _note('show nav ${show.evaluate().length}');
+      if (show.evaluate().isNotEmpty) {
+        await tester.tap(show.first);
+      } else {
+        await tester.tap(toggle.first);
+      }
+      await _pumpFor(tester, const Duration(seconds: 2));
+    }
+    await tester.tap(find.text('סינון מפרשים').first);
+    await _pumpFor(tester, const Duration(seconds: 3));
+    final showAll = find.byTooltip('הצג את כל המפרשים');
+    if (showAll.evaluate().isNotEmpty) {
+      await tester.tap(showAll.first);
+      await _pumpFor(tester, const Duration(seconds: 4));
+    }
+    final enabled = _tooltips('עבור ל');
+    final disabled = _tooltips('אין ל');
+    _note('enabled ${enabled.length}: $enabled');
+    _note('disabled ${disabled.length}');
+    final list = tester.state<CommentaryListBaseState>(
+        find.byType(CommentaryListBase).first);
+    _note('list widget indexes=${(list.widget).indexes}');
+    String firstHeader() {
+      final listBox = tester.getRect(find.byType(CommentaryListBase).first);
+      final titles = <(double, String)>[];
+      for (final e in find.byType(Text).evaluate()) {
+        final t = (e.widget as Text).data ?? '';
+        if (!all.contains(t)) continue;
+        final r = tester.getRect(find.byWidget(e.widget).first);
+        if (listBox.contains(r.center)) titles.add((r.top, t));
+      }
+      titles.sort((a, b) => a.$1.compareTo(b.$1));
+      return titles.map((x) => '${x.$2}@${x.$1.round()}').take(4).join(' | ');
+    }
+
+    _note('list headers before: ${firstHeader()}');
+    await _shot(tester, 'tab_1_list');
+    if (enabled.isNotEmpty) {
+      final target = enabled.last;
+      final button = find.ancestor(
+          of: find.byTooltip(target), matching: find.byType(IconButton));
+      await tester.ensureVisible(button.first);
+      await _pumpFor(tester, const Duration(seconds: 1));
+      await tester.tap(button.first);
+      await _pumpFor(tester, const Duration(seconds: 4));
+      _note('tapped "$target"; filter still open: '
+          '${find.byTooltip(target).evaluate().isNotEmpty}');
+      _note('list headers after: ${firstHeader()}');
+      await _shot(tester, 'tab_2_after');
+    }
+    _note('finished');
+    File('$_dir/finished.txt').writeAsStringSync('ok');
+  });
+}

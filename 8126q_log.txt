@@ -1,0 +1,15 @@
+lib=/root/.local/share/otzaria/books
+available commentators 54
+tab active=54 title=מפרשים | בבא בתרא
+tooltips: [הצג היסטוריה (CTRL + H), הצג סימניות (CTRL + SHIFT + B), חיפוש כרטיסיות (CTRL + SHIFT + A), סגור כרטיסייה, סגור כרטיסייה (CTRL + W), הגדרות תצוגת הספרים, מסך מלא, מזער, הגדל, סגור, CTRL + L, CTRL + O, CTRL + R, CTRL + SHIFT + F, CTRL + M, CTRL + ,‎, הפרק הקודם, הקטע הקודם, הקטע הבא, הפרק הבא, עוד פעולות, הקטן את גודל הטקסט, הגדל את גודל הטקסט, הוסף סימניה, כווץ את כל המפרשים, חיפוש, הדפסה, הסתר ניקוד]
+nav toggles 1 filterTab=0
+show nav 0
+enabled 2: [עבור לרש"י על בבא בתרא, עבור לתוספות על בבא בתרא]
+disabled 7
+list widget indexes=[60]
+list headers before: חברותא על בבא בתרא@108 | חידושי חתם סופר על בבא בתרא@558
+ready tab_1_list window=1280x800 indexingTexts=0
+tapped "עבור לתוספות על בבא בתרא"; filter still open: true
+list headers after: שיטה מקובצת על בבא בתרא@230 | תוספות על בבא בתרא@620
+ready tab_2_after window=1280x800 indexingTexts=0
+finished
