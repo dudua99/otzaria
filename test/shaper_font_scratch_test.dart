@@ -38,12 +38,9 @@ void main() {
         expect(shortAgain.glyphCount, 4);
         expect(font.retainedScratchBytes, lessThanOrEqualTo(_maxRetainedBytes));
 
-        final second = font.shape('$large ', rtl: true, script: 'hebr');
+        final second = font.shape(large, rtl: true, script: 'hebr');
         expect(font.retainedScratchBytes, lessThanOrEqualTo(_maxRetainedBytes));
-        expect(
-          second.records.sublist(0, first.records.length),
-          orderedEquals(first.records),
-        );
+        expect(second.records, orderedEquals(first.records));
         expect(
           font.shape('שלום', rtl: true, script: 'hebr').records,
           orderedEquals(short.records),
