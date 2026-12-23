@@ -1,3 +1,4 @@
+8068q bug (23.12 TOP PRIORITY — question of palmoni5 on PR #8068: does the fix hurt other users? measure on the real DB. Read notes/8068q.md FIRST. Result prbody/8068q-fix. No PR, no comments.)
 WAIT-MAINT(23.12 policy question about a book in the library; palmoni5 asked Y-PLONI; do not touch, do not assign) 8085 #8085
 DONE(23.12 PR opentype_shaper#14) ots11 bug (23.12 TOP PRIORITY, no milestone needed (owner 23.12) — opentype_shaper#11: subset accepts fonts without outlines and truncated hmtx. Read notes/ots23.md general part and section ots11 FIRST. Result prbody/ots11-fix. No PR, no comments.)
 DONE(23.12 PR opentype_shaper#15) ots12 bug (23.12 TOP PRIORITY, no milestone needed (owner 23.12) — opentype_shaper#12: ~95 MB native scratch kept after one large run. Read notes/ots23.md general part and section ots12 FIRST. Result prbody/ots12-fix. No PR, no comments.)
