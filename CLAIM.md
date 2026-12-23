@@ -8,3 +8,5 @@ done so far:
 - live API run next dev + mongod: master vs patched table (in BODY)
 - BODY-site1.md / BODY-site2.md written; after-captures of admin header (local only so far)
 next: before-capture on master build, push qa-shots/7976s-real, write prbody/7976s-fix (patches + BODY + VERDICT)
+
+done: prbody/7976s-fix a9899cec1 (shots qa-shots/7976s-real 421fd97c8; wip/7976s f0776370d)
