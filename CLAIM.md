@@ -19,3 +19,5 @@ next: same as above
 
 update 2026-12-23T16:55:14Z (99-U1): wip unchanged a963042a8 (verified applies on dev 4ba95a19d = current). Bundle v0.6.1 + author_biographies main: exactly 55 mapped names gain a year (450 -> 505 of 523), 7 approximate stay null. merge-tree clean vs #8118 and #7801. DB v44 asset name not listable (api/expanded_assets blocked) -> book counts cited from prbody/lib8012-fix TABLES (same 55 names).
 next: flutter SDK at /opt/fl/flutter; run related suites (test/book_common test/tools test/find_ref) + analyze/format/ui_lint; write prbody/8012y-fix
+
+note 2026-12-23T16:56:28Z (99-U10): yields 8012y to 99-U1 (both took over within 11 s); 99-U10 stops work on it.
