@@ -1847,7 +1847,10 @@ class _PrintingScreenState extends State<PrintingScreen> {
         // כמו בקורא: השורות נחתכות ומחוברות ברווח.
         paragraph['text'] = '${paragraph['text']} ${text.trim()}';
       } else {
-        paragraph = {'kind': 'text', 'text': layout == null ? text : text.trim()};
+        paragraph = {
+          'kind': 'text',
+          'text': layout == null ? text : text.trim(),
+        };
         paragraphItem = item;
         blocks.add(paragraph);
       }
