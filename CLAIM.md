@@ -16,3 +16,4 @@ next: regression tests base vs branch, analyze/format/ui_lint, then real shots (
 heartbeat: 2026-12-23T18:06:15Z
 done so far: final local commits 467fa93c3 (tests) 22b15eebb (fix: _LongTextTooltip on RawTooltip, no UIL-026); tree in wip/fix-7421t
 next: related suite on branch; real shots (Linux build), BEFORE=4472bf50c AFTER=22b15eebb, Tur סימן שא, משנה תורה, longest = דור המלקטים על אורח חיים סימן שח (1.36M chars, 8687 lines)
+heartbeat: 2026-12-23T18:22:10Z (loop, shots build)
