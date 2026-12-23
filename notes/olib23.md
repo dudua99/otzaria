@@ -52,3 +52,7 @@ Read prbody/lib7989-fix (VERDICT, patch). Rebase it on the current head of Otzar
 3. The 10 letters that disappear and the 4 that move in משניות: list each with the text and why the new result is right. A letter that was right and disappears = not acceptable.
 4. If the rules can add a wrong letter anywhere, narrow them.
 Deliver: patch file (one commit), BODY.md with `Refs Otzaria/otzaria#7989`, the table, base sha. Result prbody/lib7989b-fix.
+
+## lib7997 — #7997: books on several tractates should appear in the order of the tractates; what is still out of order in library 44?
+Read notes/in/7997.md. SeforimLibrary#229 (merged 16.12) orders a shelf of one work split into parts. On the newest DB: for every category whose books are one work over tractates (משנה, בבלי, ירושלמי, תוספתא, רי"ף and their commentaries), compare the order the app shows (orderIndex, then title) with the order of the tractates. List the shelves that are still wrong with the reason (999, partly ordered, title not recognised). The reporter had "מרדכי על ברכות" open and used library 43.
+All fine → VERDICT: ALREADY FIXED since library 44 + numbers + REPLY.md. Something left → the smallest fix at the right place (the rule of #229, or rows in ForDB/book_order.csv of otzaria-library) as a patch with before/after. Result prbody/lib7997-fix.
