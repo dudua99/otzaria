@@ -242,12 +242,13 @@ void main() {
       WidgetTester tester, {
       int? selectedIndex,
       int index = 0,
+      int length = 8,
     }) async {
       final book = TextBook(title: 'ספר חיצים');
       final bloc = _TestTextBookBloc(
         _loadedState(
           book,
-          content: [for (var i = 0; i < 8; i++) 'קטע $i'],
+          content: [for (var i = 0; i < length; i++) 'קטע $i'],
           selectedIndex: selectedIndex,
         ),
       );
@@ -311,6 +312,24 @@ void main() {
 
       expect(selections(bloc), [0]);
     });
+
+    for (final next in [true, false]) {
+      testWidgets(
+        'ספר שנפתח באמצעו: ${next ? '"הבא"' : '"הקודם"'} בוחר את הקטע '
+        'שבמיקום הקריאה ולא את השכן שלו',
+        (tester) async {
+          final (bloc, tab) = await mount(tester, index: 50, length: 200);
+          expect(tab.index, 50);
+
+          (next ? tab.navNextSegmentNotifier : tab.navPreviousSegmentNotifier)
+              .value++;
+          await tester.pumpAndSettle();
+
+          expect(selections(bloc), [50]);
+          expect(tab.index, 50);
+        },
+      );
+    }
 
     testWidgets('קטע נבחר על המסך — ממשיכים ממנו כמו קודם', (tester) async {
       final (bloc, tab) = await mount(tester, selectedIndex: 0);
@@ -2424,7 +2443,8 @@ void main() {
         await tester.pumpAndSettle();
         expect(selections(), [11]);
 
-        // קטע נבחר שאינו על המסך: ממשיכים ממיקום הקריאה, כמו קודם.
+        // קטע נבחר שאינו על המסך: בוחרים את הקטע שבמיקום הקריאה עצמו
+        // (issue #8036; לפני כן דילגו עליו לקטע שאחריו).
         bloc.emitStateForTest(loaded.copyWith(selectedIndex: 140));
         await tester.pumpAndSettle();
         final top = tab.index;
@@ -2432,7 +2452,7 @@ void main() {
         bloc.receivedEvents.clear();
         await tester.tap(find.byTooltip('הקטע הבא'));
         await tester.pumpAndSettle();
-        expect(selections(), [top + 1]);
+        expect(selections(), [top]);
       },
     );
 
@@ -3190,7 +3210,9 @@ void main() {
             supportsContinuousReadingMode: true,
             continuousReadingMode: continuous,
           );
-      final bloc = _TestTextBookBloc(state);
+      // הקטע הנבחר מתעדכן כמו ב-TextBookBloc האמיתי: הלחיצה הראשונה בוחרת
+      // את הקטע שבמיקום הקריאה, והבאות ממשיכות ממנו (issue #8036).
+      final bloc = _SelectingTextBookBloc(state);
       final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
       final tabsBloc = _TestTabsBloc(
         TabsState(tabs: [tab], currentTabIndex: 0),
@@ -3274,7 +3296,8 @@ void main() {
       }
       await tester.pumpAndSettle();
 
-      expect(tab.index, 10);
+      // הראשונה בוחרת את קטע 0 שבראש התצוגה, ותשע הבאות מתקדמות.
+      expect(tab.index, 9);
       expect(state.content, hasLength(200));
     });
 
@@ -3285,6 +3308,10 @@ void main() {
       await navigation;
       expect(tab.index, 40);
 
+      // הראשונה בוחרת את 40 עצמו (issue #8036), השנייה זזה שורה אחת.
+      tab.navNextSegmentNotifier.value++;
+      await tester.pumpAndSettle();
+      expect(tab.index, 40);
       tab.navNextSegmentNotifier.value++;
       await tester.pumpAndSettle();
       expect(tab.index, 41);
@@ -3341,7 +3368,8 @@ void main() {
           }
           await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowLeft);
           await tester.pumpAndSettle();
-          expect(tab.index, startsOutsideReader ? 120 : 121);
+          // הלחיצה הראשונה בוחרת את 100 עצמו (issue #8036).
+          expect(tab.index, startsOutsideReader ? 119 : 120);
 
           Future<int> back() async {
             final navigation = tab.lines.goBack();
@@ -3391,6 +3419,9 @@ void main() {
     testWidgets('גלילה ידנית מבטלת יעד ניווט ממתין', (tester) async {
       final (tab, state) = await pumpLongBook(tester);
 
+      // הראשונה בוחרת את קטע 0; השנייה יוצאת לקטע 1 ונשארת ממתינה.
+      tab.navNextSegmentNotifier.value++;
+      await tester.pump(const Duration(milliseconds: 100));
       tab.navNextSegmentNotifier.value++;
       await tester.pump(const Duration(milliseconds: 100));
       await tester.drag(
@@ -3406,7 +3437,8 @@ void main() {
       tab.navNextSegmentNotifier.value++;
       await tester.pumpAndSettle();
 
-      expect(tab.index, topAfterManualScroll + 1);
+      // הקטע הנבחר (1) כבר מעל המסך: בוחרים את הקטע שבמיקום הקריאה.
+      expect(tab.index, topAfterManualScroll);
     });
   });
   group('קיצורי מקלדת יוצאים מהשורה שהכותרת מציגה (issue #2231)', () {
@@ -3974,6 +4006,18 @@ class _TestTextBookBloc extends Bloc<TextBookEvent, TextBookState>
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// כמו [_TestTextBookBloc], ובנוסף מעדכן את הקטע הנבחר כמו ה-bloc האמיתי.
+class _SelectingTextBookBloc extends _TestTextBookBloc {
+  _SelectingTextBookBloc(super.initialState) {
+    on<UpdateSelectedIndex>((event, emit) {
+      final current = state;
+      if (current is TextBookLoaded) {
+        emit(current.copyWith(selectedIndex: event.index));
+      }
+    });
+  }
 }
 
 class _ExportTextBookBloc extends _TestTextBookBloc {
