@@ -130,7 +130,7 @@ void main() {
       const engineDelay = Duration(milliseconds: 300);
       final provider = _SlowEngineProvider(
         _RecordingSearchEngine(),
-        Future<void>.delayed(engineDelay),
+        engineDelay,
       );
       final repository = _FakeExtractionRepository(provider);
       final book = TextBook(id: 62190, title: 'מנוע איטי');
@@ -159,7 +159,7 @@ void main() {
     test('המתנה למנוע שמסתיימת בדרישת איפוס נמדדת גם בלי ריצה', () async {
       final provider = _SlowEngineProvider(
         _RecordingSearchEngine(),
-        Future<void>.delayed(const Duration(milliseconds: 100)),
+        const Duration(milliseconds: 100),
       )..manualReindex = true;
       final repository = _FakeExtractionRepository(provider);
       final book = TextBook(id: 62191, title: 'דורש איפוס');
@@ -5328,10 +5328,12 @@ class _RecordingTantivyDataProvider implements TantivyDataProvider {
 }
 
 /// מנוע שנפתח באיחור (החלפה או אתחול ברקע) — כל המתנה אליו חוסמת עד שייפתח.
+/// השעון מתחיל בבקשה הראשונה, כך שההמתנה הנמדדת אינה קצרה מ-[_delay].
 class _SlowEngineProvider extends _RecordingTantivyDataProvider {
-  _SlowEngineProvider(super.engine, this._opened);
+  _SlowEngineProvider(super.engine, this._delay);
 
-  final Future<void> _opened;
+  final Duration _delay;
+  Future<void>? _opened;
   bool manualReindex = false;
 
   @override
@@ -5339,7 +5341,7 @@ class _SlowEngineProvider extends _RecordingTantivyDataProvider {
 
   @override
   Future<SearchEngine> get engine async {
-    await _opened;
+    await (_opened ??= Future<void>.delayed(_delay));
     return super.engine;
   }
 }
