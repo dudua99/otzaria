@@ -11,3 +11,4 @@ heartbeat 2026-12-23T12:34:48Z
 wip: final branch pushed fix/toc-levels-wording-8088 17d5cedbe (test 92e79236f fails on base 2 tests, passes on branch 7/7)
 next: finish suites branch vs base; real shots (library v41 in ~/.local/share/otzaria, apt done); BODY/VERDICT
 heartbeat: 2026-12-23T12:52:10Z (loop; shots build/run /tmp/w/runshots.sh)
+done: prbody/8088w-fix 2547f9d27 (branch fix/toc-levels-wording-8088 @ 9a8e03c31, shots qa-shots/8088-real 956090d8c) 2026-12-23T12:53:25Z
