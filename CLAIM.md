@@ -11,3 +11,4 @@ done so far:
 - PROVEN on dev with real engine: dropOrphanedIndexEntries never drops id:/ext: keys (test orphan_official_index_entries_native_test: dropped 0, expected 2)
 - fix in indexing_repository.dropOrphanedIndexEntries (guard: catalogue has id: keys)
 next: related tests branch+base, analyze, BODY
+done: prbody/8052i-fix a7dc14a branch fix/orphan-index-documents-8052 01140fbf0 at 2026-12-23T13:42:10Z
