@@ -1545,9 +1545,11 @@ class _TabbedReportDialogState extends State<TabbedReportDialog> {
     return AppDialogFrame(
       icon: OtzariaIcons.book_exclamation_24_regular,
       title: context.settingsText(
-        widget.linkContext != null
+        widget.linkContext == null
+            ? 'דיווח על טעות בספר'
+            : widget.linkContext!.containsKey('targetBook')
             ? 'הצעת יעד מדויק לקישור'
-            : 'דיווח על טעות בספר',
+            : 'דיווח על קישור חסר',
       ),
       subtitle: widget.bookTitle,
       subtitleMaxLines: 1,

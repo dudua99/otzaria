@@ -1919,6 +1919,8 @@ void main() {
         'qa@example.com',
       );
       await harness.open(missingCapture());
+      expect(find.text('דיווח על קישור חסר'), findsOneWidget);
+      expect(find.text('הצעת יעד מדויק לקישור'), findsNothing);
       expect(find.byKey(const ValueKey('link-problem-choice')), findsNothing);
       expect(find.text('הטקסט שסומן'), findsOneWidget);
       final send = find.widgetWithText(ActionButton, 'שמור בתור לאוצריא');
