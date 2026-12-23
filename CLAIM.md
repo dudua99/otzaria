@@ -12,3 +12,5 @@ done so far:
 running: linux build + real shots BEFORE (upstream/dev 4ba95a19d) / AFTER (dev + 3 PR commits cherry-picked)
 next: shots, test/plugins suite, analyze/format, BODY/VERDICT -> prbody/8074s-fix
 heartbeat: 2026-12-23T15:30:14Z (loop)
+
+done: prbody/8074s-fix 2200830c8 (READY; wip/fix-8074s e96a7bedd; shots qa-shots/8074s-real 67ce3aa61) 2026-12-23T15:41:16Z
