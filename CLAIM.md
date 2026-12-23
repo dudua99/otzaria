@@ -4,3 +4,8 @@ instructions: FIX.md + notes/8038g.md
 plan: continue fix/find-ref-reopen-flicker-8038 (ff only): drop cache/skip-dispatch, keep only shown list while refreshing
 wip: wip/fix-8038g (none yet)
 next: setup flutter, read review notes/in/rev8125.md
+--- 2026-12-23T23:11:54Z
+wip: wip/fix-8038g ba6d1b6c9 (merge of upstream/dev 4badfe05e on b212c3943 + test commit; 6 new tests fail on b212)
+done so far: tests in test/find_ref/find_ref_open_result_test.dart group #8038 (needs apt libgtk-3-dev for native hooks)
+plan: dialog always re-dispatches on reopen + seeds _shownRefs from bloc state; dispose -> new CancelSearch event (cancel w/o wiping, _shownNormalizedQuery=null); bloc emits Loading immediately for same-query refresh; remove cache/_retryEmptyExternal/referenceProviders
+next: implement fix commit
