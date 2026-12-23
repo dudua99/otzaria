@@ -11,3 +11,8 @@ done so far:
 - books_metadata.json last regenerated 2025-11-21 (51876150)
 next: downloading index/texts from storage.googleapis.com/sefaria-mongo-backup/dump_small.tar.gz to check the book's Hebrew version + date
 heartbeat: 2026-12-23T10:55:11Z
+done so far:
+- book is in SefariaExport release 2026-12-17_17-12-50085246524-1 (titles.json), which DB v44 was built from; Sefaria index created 2025-04-28, he version 'The Neirot Foundation, 2024' license unknown
+- otzaria-library from_export scripts/books_metadata.json are stale (newest book 2024-12-22) and not the live path; live path = SeforimLibrary generator/sefariasqlite
+next: download v44 seforim-schema7.db.zst parts, check book table; read SefariaDirectImporter filters
+heartbeat: 2026-12-23T11:03:49Z
