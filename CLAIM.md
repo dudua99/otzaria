@@ -17,3 +17,4 @@ next: test/plugins + importers branch vs dev counts, analyze/format/ui_lint, mer
 done so far: tests branch test/find_ref+test/plugins 6411/23 skip/1 fail (root-only plugin_bridge), base 6405/23/1; importers 138/138 both; analyze/format/ui_lint clean; merge-tree vs 48 open PRs no new conflicts
 running: real-app shots (Linux build, library v41) BEFORE=dev 4badfe05e, AFTER=branch HEAD; harness in /tmp only
 next: shots -> qa-shots/8038-real2, then BODY/VERDICT, push branch fix/find-ref-reopen-flicker-8038 (ff)
+heartbeat: 2026-12-23T23:52:30Z (loop)
