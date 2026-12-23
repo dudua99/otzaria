@@ -1,6 +1,6 @@
-claim: fix-lib8012
-time: 2026-12-23T16:04:26Z
+claim: fix-8012y
+time: 2026-12-23T16:26:43Z
 worker: 99-U10
-instructions: notes/lib8012.md (+ notes/8012t.md, notes/in/8012.md for context)
+instructions: FIX.md + notes/8012y.md (+ prbody/lib8012-fix, PR #8118 branch fix/sibling-commentators-by-year-8012)
 wip: none yet
-next: find where the years come from (toldot-gedolei-yisrael biographies-app.json.gz, generator, author tables), counts over library 44
+next: read prbody/lib8012-fix, biography.dart gregorianYear, BookChronologyRepository; failing test
