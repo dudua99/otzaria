@@ -17,3 +17,9 @@ heartbeat: 2026-12-23T18:57:37Z
 wip: wip/fix-8108 0c5cfedfb — new tests pass (5 + Word 1), format/analyze/ui_lint clean
 running: related suites branch vs base (/tmp/w/suite.sh: flutter test -j 1 test/printing + 7 importers), shots env setup (WPE SDK, lunar libs, library v41)
 next: shots per SHOTS.md (harness shots_8108_test.dart: תהלים continuous → reader handlePrintPress → print screen), then clean branch feat/print-continuous-text-8108 (2 commits) + prbody
+---
+heartbeat: 2026-12-23T19:18:22Z
+branch pushed: feat/print-continuous-text-8108 @ 516a4037b (test d3b419436 + fix)
+shots: qa-shots/8108-real @ d535c5bdc, prbody/8108-shots
+running: final related suite on the final tree (/tmp/w/final.sh)
+next: write prbody/8108-fix (BODY.md + VERDICT.md)
