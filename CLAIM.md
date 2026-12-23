@@ -7,3 +7,4 @@ progress 2026-12-23T23:35Z: read review rev8073 + code. Plan: (1) TabsBloc event
 next: install flutter /opt/flutter 3.50.1, write failing tests on 5e3b3bbf1 (merge upstream/dev first)
 progress 2026-12-23T23:19:44Z: tests commit 8b1bbc25e (fail on base: 8), fix commit 0f20488c2 on wip/fix-7883s; 7 targeted files pass.
 next: related suite (test/tools test/tabs test/workspaces test/plugins test/navigation test/core/windowing), then real app shots, then prbody
+heartbeat: 2026-12-23T23:34:53Z (loop)
