@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otzaria/core/windowing/app_window_scope.dart';
 import 'package:otzaria/core/windowing/cross_window_tab_drag.dart';
+import 'package:otzaria/core/windowing/device_chrome.dart';
 import 'package:otzaria/navigation/view/reading_tab_strip.dart';
 import 'package:otzaria/navigation/view/tab_context_menu.dart';
 import 'package:otzaria/navigation/view/tab_visuals.dart';
@@ -179,6 +181,14 @@ class _VerticalReadingTabStripState extends State<VerticalReadingTabStrip> {
           }
           _activate(context, tab);
         },
+        // הכרטיסייה היחידה של החלון הראשי אינה נגררת (#7137): גרירתה מזיזה את
+        // החלון, כמו ברצועה שבשורת הכותרת (#8035).
+        onPanStart:
+            state.tabs.length == 1 &&
+                DeviceChrome.hasWindowCaption &&
+                AppWindowScope.roleOf(context).isPrimaryView
+            ? (_) => AppWindowScope.controllerOf(context).startDragging()
+            : null,
         child: AutoScrollBarrier(
           child: TabActivationRegion(
             selected: index == state.currentTabIndex,
