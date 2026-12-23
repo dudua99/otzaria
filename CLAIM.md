@@ -12,3 +12,4 @@ done so far:
 - code review: pointerDragAnchorStrategy -> offset = pointer; accepted drop goes via onDragEnd (no onDroppedOutside) -> one window; horizontal strip selects on pointer-up, vertical on tap -> drag of non-shown tab does not activate (same as dev); vertical strip uses same _DraggableTab -> TabDragPointer set
 - Linux env set up (WPE, libs, library v41 + index)
 next: real-app shots of 7119 (integration test with drag), then analyze/format/merge-tree, BODY/VERDICT
+heartbeat: 2026-12-23T13:19:30Z (loop; building linux app for real shots)
