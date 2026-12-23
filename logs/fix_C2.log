@@ -1,0 +1,11 @@
+[8051r] +0ms route=C delay=30000 book=בראשית reps=3
+[8051r] +2888ms App up; tabs=[*בראשית(TextBookInitial)]
+[8051r] +3811ms C before ctrl+o: loaded=false tabs=[*בראשית(TextBookInitial)]
+[8051r] +21399ms C dialog=true loadedAtTyping=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +22079ms C after 123: field="123" loaded=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +38269ms C book loaded=true; focus after load: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +39620ms C RESULT field="123456" dialogOpen=true focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary => KEPT
+[8051r] +41018ms C after Escape: dialogOpen=false focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +41725ms C after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +42921ms C after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +43682ms finished

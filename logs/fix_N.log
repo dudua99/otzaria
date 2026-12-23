@@ -1,0 +1,10 @@
+[8051r] +0ms route=N delay=3000 book=בראשית reps=2
+[8051r] +2722ms App up; tabs=[*בראשית(TextBookInitial)]
+[8051r] +17254ms rail labels [ספרייה=2, איתור=1, חיפוש=1] focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +24268ms N1 after load (no dialog): focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector => READER
+[8051r] +24894ms N1 after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +26223ms N1 after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +35649ms N2 after load (no dialog): focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector => READER
+[8051r] +36473ms N2 after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +37811ms N2 after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +38727ms finished

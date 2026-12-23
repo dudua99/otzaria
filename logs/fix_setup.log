@@ -1,0 +1,5 @@
+[8051r] +0ms route=setup delay=0 book=בראשית reps=3
+[8051r] +4002ms App up; tabs=[]
+[8051r] +18145ms rail labels [ספרייה=2, איתור=1, חיפוש=1] focus: label="null" inFindRef=false inSearch=false editable=false chain=Stack<LibraryHistoryNavigator<LibraryBrowser<KeepAlivePage<OffscreenSelectionToolbarGuard<RepaintBoundary
+[8051r] +26220ms setup tabs=[שמות(TextBookLoaded), *בראשית(TextBookLoaded)]
+[8051r] +26224ms finished
