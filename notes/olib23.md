@@ -1,0 +1,46 @@
+# olib23 — issues that belong to OTHER repositories (owner 23.12: work on them even without a milestone)
+General: upstreams are public: Otzaria/otzaria-library (branch main), Otzaria/SeforimLibrary (branch otzaria), Otzaria/flutter_inappwebview. Your session can push only to dudua99/otzaria, so deliver a fix as a PATCH FILE (`git format-patch` output, one commit, Hebrew message in that repo's style, author dudua99) on the result branch prbody/<K>-fix together with VERDICT.md, BODY.md (plain Hebrew PR text: what was wrong, why this is the right place, what changed, what was checked, what was NOT checked) and the upstream base sha. State the exact commands you ran. No PR, no comments, no attribution lines.
+otzaria-library is ~4 GB: use a partial clone + sparse checkout (`git clone --filter=blob:none --sparse --no-checkout`), only the paths you need. The library DB: release assets of Otzaria/SeforimLibrary (newest release); read sizes first and keep free disk.
+Never invent text, letters or links. When the source does not decide a place, leave it as it is and list it. PRIVATE REPOS rule in LIB_BUILD.md applies (nothing from Otzaria/book-sources or books_db in this public fork, not even an excerpt).
+Before you start: look for an open or merged PR in that repository that already does it (git log on the file; `https://github.com/<repo>/pulls`).
+
+## lib2492 — otzaria-library#2492, addressed to us by the maintainer: «דפ» became «דף » in "יד יצחק - ב.txt"
+Read notes/in/otzaria-library_2492.md. File: DictaToOtzaria/ערוך/ספרים/אוצריא/תלמוד בבלי/אחרונים/יד יצחק - ב.txt.
+1. List EVERY occurrence of «דף » (and with prefixes: ודף, כדף, בדף, הדף, מדף, לדף, שדף) with its context. Decide each one: broken word (דף ליגי → דפליגי, דף שיטא → דפשיטא, דף סח → דפסח, דף סול → דפסול...) or a real page reference. Use the word that results: it must be a real word that appears elsewhere in the library AND fit the sentence; a page reference is followed by a page number in letters (note: «דף סח» may be either; read the context).
+2. Compare with the source (Dicta) if it is reachable; say if it was not.
+3. Check the sibling file "יד יצחק - א" and the other Dicta books for the same damage with a statistical test (files with zero «דפ» although they are long). Report the list; fix only this book.
+4. Same class of damage in this book with other final letters: ך ם ן ץ followed by a space in the middle of a word («מן» excluded). Report counts; fix only what is certain.
+Deliver: the patch, a table with every changed place (line, before, after) and a list of places left untouched because of doubt. A line count identical before and after (links are by line!).
+
+## lib8042 — #8042 + otzaria-library#1560: commentaries on שולחן ערוך linked to several סעיפים
+Read notes/in/8042.md and notes/in/otzaria-library_1560.md. Example: ט"ז book 3855 line index 7458 is linked also to סעיף כד. #1560: יו"ד סימן סט סעיפים כ, כא are linked to ש"ך ס"ק לא instead of after ס"ק עח.
+1. On the newest DB: for each commentary on the four parts of שו"ע that carries סעיף headings (TOC) inside its text, count commentary lines linked to more than one סעיף, and lines linked to a סעיף different from the heading above them. Table per book. Separate legitimate cases (a comment that really covers several סעיפים, headings like "סעיף א-ג", shifted numbering, comments under a סימן heading only).
+2. Where do the wrong links come from: Sefaria link export (which file, which category, ranges like 1:20-24?), our importer (range expansion?), or manual link files? Quote the source rows for the two examples.
+3. Is the heading of the commentary reliable? Check a random sample of 60 mismatches by reading both texts (דיבור המתחיל against the סעיף). Report the precision for "keep only the link that equals the heading".
+4. If the precision is high: a minimal fix at the right point of SeforimLibrary + unit tests + counts before/after (how many links removed, how many lines would remain with NO link — must be 0 new ones). If not: the plan with numbers and the exact doubtful group.
+Result prbody/lib8042-fix.
+
+## lib8043 — #8043: missing {לד}-style markers of חוות דעת inside שו"ע
+Read notes/in/8043.md (related: #7317 that added the markers, #7850). Find the code/data that creates the markers (search SeforimLibrary and otzaria-library history around 10–20.12 for #7317), reproduce the example (book 7919 line index 1307: "אינה אסורה" against "אינה אסור'").
+Count all ס"ק of חוות דעת without a marker in the newest DB and group them by reason (abbreviation with geresh, spelling מלא/חסר, ראשי תיבות, no דיבור המתחיל, really not found). Improve the matcher only in ways that cannot create a wrong marker: abbreviation X' equals a word that starts with X, כתיב מלא/חסר, common ראשי תיבות; order of the ס"ק must stay monotonic inside a סימן. Check a random sample of 60 new markers by reading. Unit tests + counts. Result prbody/lib8043-fix.
+
+## lib1589 — otzaria-library#1589: ספר הזהר כרך ג lacks דף קטז and דף שב in the daf TOC
+Read notes/in/otzaria-library_1589.md. Is the text of these pages in the book? Where does the daf TOC come from (Sefaria alt structure / generator)? Compare with the Sefaria schema of Zohar (alt "Daf"), and check the sequence of ALL pages in the three volumes for more gaps, duplicates and wrong order. If only the mark is missing and the place is certain from the source: fix at the right place + test. If the source itself lacks it: say so with evidence. Result prbody/lib1589-fix.
+
+## lib146 — SeforimLibrary#146: no way to remove a wrong author from a Sefaria book
+Read notes/in/SeforimLibrary_146.md. Check that it is still needed on the newest DB (five סידורים/מחזורים with «אברהם דיוויס»). Implement the proposal exactly as written there (a row `שם המחבר,-` in sefaria_author_changes.csv means: no author), with validation errors for malformed rows as the file has today, tests, README/doc line if the file is documented. List which books change. Result prbody/lib146-fix.
+
+## iaw74 — flutter_inappwebview#74 (Linux): Hebrew typed in a WebView comes out as Arabic
+Read notes/in/flutter_inappwebview_74.md. Root cause is given: getX11Keysym() returns the raw code point instead of 0x01000000 + code point above Latin-1. Use the branch that Otzaria/otzaria pubspec.yaml points to as base (say which). Fix both places (the range and the keyLabel fallback), keep the legacy named keys (function keys, numpad) as they are, unit tests for Hebrew, Latin-1, Cyrillic, euro sign, Backspace. Check with git log whether another open PR touches it (#90 is about WPEBuffer). Result prbody/iaw74-fix (patch file).
+
+## lib8077 — #8077: general search returns nothing from תלמוד בבלי; facts first
+Read notes/in/8077.md. Reporter: 0.9.98+99803, library 44, Bavli opens as PDF. Check: (a) the search index/DB released with library 44: are the Bavli books in it (count documents per category), compared with 43; (b) in the app code of 0.9.98.3 and of dev: which path indexes/searches the Bavli when the open format is PDF, when the PDF files were removed (76d7a24c, "support for Bavli PDF ended", #7837, #8002), when the library was updated from 43 to 44 by the updater; (c) can a book of the DB be missing from the index although "indexing finished 2281/2281"?
+If there is a real hole: failing test + fix (say in which repository). If not: what exactly to ask the reporter (one short question). Result prbody/lib8077-fix.
+
+## lib2514 — otzaria-library#2514: 1,580 suspected OCR errors in 18 books (CSV by the maintainer)
+Read notes/in/otzaria-library_2514.md; the CSV is at https://gist.github.com/Y-PLONI/9b158adcb6ac081d7d981d11c085b17f (raw: gist.githubusercontent.com). START WITH שו"ת ושב הכהן (889 places, נ in place of ל) only.
+For each place: the line still contains the written word (the file may have changed since 90e972a0), the corrected word fits the sentence when you read it, and the correction is one letter. Accept / leave / doubtful. Read every accepted place in context (batches of 40), no blind replace: a word that is a quote, a name or an acronym is doubtful. No other changes in the lines; the line count stays.
+Deliver one patch per book, a table of all places with the decision, and a random re-check of 60 accepted places by a second reading. Then the next books in the order of the table in the issue if time is left. Result prbody/lib2514-fix.
+
+## plug8016 — #8016: plugins shown as "installed" but missing from the tools list and the settings
+Read notes/in/8016.md. The store is itself a plugin (otzaria.plugins_directory 2.16.1); find its public source (Otzaria org). How does it decide "installed" — its own storage, or the host API? Note: on Windows all plugins share one storage origin (file://, #6809). Reproduce in the store code: install started and failed / plugin removed from the app / plugin id changed between versions / the shared storage was written by another plugin. Fix in the store repository as a patch file, or in the app if the host API returns stale data. Result prbody/plug8016-fix.
