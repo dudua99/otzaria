@@ -2,9 +2,9 @@ claim fix-7976s
 worker: 99-U7
 started: 2026-12-23T12:27:37Z
 instructions: notes/linkrep.md (stages A+B only) + FIX.md
-wip: wip/7976s e2c37be5d (merge commit; its 2nd parent abfb574a = clean series: site1 = c58b8bf5..2a6f59cd (A), site2 = 71dfdf13..abfb574a (B), base Otzaria_Website master 7579b459)
+wip: wip/7976s e2c37be5d (2nd parent = earlier series; final series after test-lint fixup: site1 head 581a1143, site2 head 1d503079 — rebuilt locally from same trees + unused-import cleanup)
 done so far:
-- A + B code, tests, contract, fixture docs/text-corrections/fixtures/link_problem_reports_schema2.json (5 cases, verified with python sha256)
-- new tests fail on base (A: 15 node + 2 vitest; B: 9 node + 1 vitest), pass after
-- mongod for int tests: conda-forge mongodb-8.0.23 -> MONGOMS_SYSTEM_BINARY=<dir>/bin/mongod REQUIRE_MONGODB_TESTS=1
-next: full npm test on master vs site2, lint, build, live API run (next dev + curl), patches + BODY-site1/2.md, prbody/7976s-fix
+- A + B code/tests/contract/fixture; full npm test green (4492 node/5501 vitest vs master 4464/5498); eslint/tsc clean; next build EXIT 0
+- live API run next dev + mongod: master vs patched table (in BODY)
+- BODY-site1.md / BODY-site2.md written; after-captures of admin header (local only so far)
+next: before-capture on master build, push qa-shots/7976s-real, write prbody/7976s-fix (patches + BODY + VERDICT)
