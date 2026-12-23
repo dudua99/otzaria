@@ -1,3 +1,8 @@
+8045i bug (23.12 TOP PRIORITY 0.9.99 — #8045 slow indexing: the attached library was indexed twice in a row. Read notes/new2312b.md section 8045i FIRST. Result prbody/8045i-fix. No PR, no comments.)
+8061n bug (23.12 TOP PRIORITY 0.9.99 — #8061 print: notes cannot be included. Read notes/new2312b.md section 8061n FIRST. Result prbody/8061n-fix. No PR, no comments.)
+8054o feature (23.12 PRIORITY 0.9.99 — #8054/#8048 open the commentator's book from the hover preview. Read notes/new2312b.md section 8054o FIRST. Result prbody/8054o-fix. No PR, no comments.)
+8040e bug (23.12 PRIORITY 0.9.99 — #8040 Enter opens the first result in the tab search, small. Read notes/new2312b.md section 8040e FIRST. Result prbody/8040e-fix. No PR, no comments.)
+WAIT-MAINT(23.12 proposal in the issue; do not start before an answer) 8035d change (0.9.99 — #8035 drag of the only tab of the main window. Result prbody/8035d-fix.)
 WAIT-MAINT(23.12 proposal in the issue: open the pane at the START of the commentator that was being read, else the top (#846); do not start before an answer) 8066c change (0.9.99 — #8066: moving to the next paragraph jumps the commentary pane to the top. lib/text_book/view/commentary_list_base.dart _syncSectionScroll/scrollToCommentator. Result prbody/8066c-fix.)
 7119q qa (23.12 TOP PRIORITY 0.9.99 — independent QA + real pictures of 7119n: tab released in the middle opens a new window. Read notes/7119q.md FIRST. Result prbody/7119q-qa. No PR, no comments.)
 8074t bug (23.12 PRIORITY 0.9.99 — #8074 wording of the permission app.startup_contributions, small. Read notes/8074t.md FIRST. Result prbody/8074t-fix. No PR, no comments.)
