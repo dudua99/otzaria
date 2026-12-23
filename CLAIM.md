@@ -42,3 +42,8 @@ update 2026-12-23T14:01:38Z:
 done: 35 related files: branch 661 pass 0 fail; base 656 pass 0 fail (+5 = new #8036 tests).
 part 2 REPRODUCED in the real Linux app (fix branch): library search 'מסילת ישרים' -> ↓ (card focused, preview) -> Enter opens the book; then ← ← → select nothing (selected null -> null), focus is an unlabeled FocusNode outside the reader. The reader's plain-arrow keys live only in CombinedView/SimpleTextViewer onKeyEvent (_handleSideArrowNavigation); global handler has Alt+↑/↓ only.
 next: find which node holds the focus after open (harness logs ancestor chain), fix the root so the reader gets the focus, test, rerun.
+update 2026-12-23T14:16:10Z:
+ROOT CAUSE part 2 (real app, debug prints): opening a book with commentary markers -> InitialLinksCover (af0c46f6f0, PR #7218, #6610) wraps CombinedView in ExcludeFocus while awaitingInitialLinks; combined _focusNode.canRequestFocus=false, initial requests dropped, focus parks on TextBookViewerBloc's outer _bookContentFocusNode (MainWindow restoreFocus -> requestBookContentFocus); when the cover lifts nobody refocuses -> plain ←/→ (CombinedView onKeyEvent only) dead.
+wip: wip/fix-8036a-v2 853b28b3bb: CombinedView._focusReaderAfterInitialLinks (post-frame when awaiting true->false; only if primary focus is a non-scope ancestor of the reader) + widget test 'ספר שנפתח בהמתנה לציוני המפרשים' (fails without, passes with).
+running: real-app re-check with the fix (/tmp/w/app)
+next: real-app result; rerun 35 related + cover tests; split commits (test first); BODY/VERDICT
