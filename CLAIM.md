@@ -9,3 +9,7 @@ wip: wip/fix-8038g ba6d1b6c9 (merge of upstream/dev 4badfe05e on b212c3943 + tes
 done so far: tests in test/find_ref/find_ref_open_result_test.dart group #8038 (needs apt libgtk-3-dev for native hooks)
 plan: dialog always re-dispatches on reopen + seeds _shownRefs from bloc state; dispose -> new CancelSearch event (cancel w/o wiping, _shownNormalizedQuery=null); bloc emits Loading immediately for same-query refresh; remove cache/_retryEmptyExternal/referenceProviders
 next: implement fix commit
+--- 2026-12-23T23:21:35Z
+wip: wip/fix-8038g-2 a05d1cec0 (test + fix commits on merge 9735f0f3d; wip/fix-8038g is an older amended state, ignore)
+done so far: find_ref suite passes with fix (1265/6 skipped); new tests: 5 fail on b212, 2 fail on dev
+next: test/plugins + importers branch vs dev counts, analyze/format/ui_lint, merge-tree, real-app shots, BODY/VERDICT
