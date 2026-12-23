@@ -146,10 +146,11 @@ Future<void> main() async {
       final engine = await SearchEngine.newInstance(path: directory.path);
       final provider = _NativeIndex(engine)..activeIndexPath = directory.path;
       final previous = TantivyDataProvider.instance;
+      var reopened = false;
       TantivyDataProvider.instance = provider;
       addTearDown(() async {
         TantivyDataProvider.instance = previous;
-        engine.dispose();
+        if (!reopened) engine.dispose();
         await directory.delete(recursive: true);
       });
       final repo = _Repo(provider);
@@ -201,6 +202,17 @@ Future<void> main() async {
       print(
         '[8045m] n=$n +1 huge(20000 lines): ${w.elapsedMilliseconds}ms ${_stages(r)}',
       );
+      // פתיחת המנוע מחדש על האינדקס הגדול + קריאת רשימת הספרים המאונדקסים.
+      engine.dispose();
+      reopened = true;
+      w = Stopwatch()..start();
+      final again = await SearchEngine.newInstance(path: directory.path);
+      final open = w.elapsedMilliseconds;
+      final paths = await again.getIndexedFilePaths();
+      print(
+        '[8045m] n=$n reopen: open=${open}ms getIndexedFilePaths=${w.elapsedMilliseconds - open}ms (${paths.length})',
+      );
+      again.dispose();
     }, timeout: const Timeout(Duration(minutes: 60)),
         skip: nativeAvailable ? false : searchEngineSkipReason);
   }
