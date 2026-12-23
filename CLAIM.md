@@ -3,3 +3,8 @@ will do: independent QA of feat/jump-to-commentator-8126 @ dd035a92e per QA.md +
 instructions: QA.md + notes/8126q.md + notes/8126.md
 wip: wip/qa-8126q (none yet)
 next: setup flutter, read code
+heartbeat: 2026-12-23T20:05:40Z
+wip: wip/qa-8126q 5d6560fa1
+done so far:
+- found: below-mode jump targets missed notes (הערות) and heading sections, and said "אין ל.. קטע" when no paragraph selected; fixed in 2 commits on wip (test fails on dd035a92e: test/text_book/view/commentators_list_jump_below_test.dart 3/3)
+next: related suites branch vs base, merge-tree vs #8118 #7801, then push to feat/jump-to-commentator-8126 + prbody/8126q-qa
