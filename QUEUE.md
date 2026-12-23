@@ -4,6 +4,8 @@
 7050h bug (23.12 TOP PRIORITY 0.9.99 — #7050: library shakes at startup because of the HebrewBooks folder, source proved by the reporter. Read notes/7050h.md FIRST. Result prbody/7050h-fix. No PR, no comments.)
 7939r fix (23.12 TOP PRIORITY 0.9.99 — PR #7939: hidden rows vs. position measuring after #8031. Read notes/pr23.md section 7939r FIRST. Result prbody/7939r-fix. No PR, no comments.)
 7421s shots (23.12 TOP PRIORITY 0.9.99 — PR #7421: shots of a very long section in the hover. Read notes/pr23.md section 7421s FIRST. Result prbody/7421s-shots. No PR, no comments.)
+7948y bug (23.12 TOP PRIORITY 0.9.99 — #7948: category count 1 → 30 in SMART search; the report was read, new facts. Read notes/7948y.md FIRST. Result prbody/7948y-fix. No PR, no comments.)
+7961c verify (23.12 TOP PRIORITY 0.9.99 — #7961 scenario ב after #8031. Read notes/7961c.md FIRST. Result prbody/7961c-fix. No PR, no comments.)
 libgersh library (23.12 TOP PRIORITY 0.9.99 — root fix in SeforimLibrary for gershayim vs quote, asked by Y-PLONI. Read notes/libgersh.md FIRST. Result prbody/libgersh-fix. No PR, no comments.)
 DONE(23.12 QA READY, goes into 8022u) 8022t tests (22.12 TOP PRIORITY 0.9.99 — PR #8022: tests that the book bookmark never appears in the right-click menu; asked by a maintainer. Read notes/8022t.md. Result prbody/8022t-fix. No PR, no comments.)
 STOPPED(22.12 Y-PLONI rejected the level clarification; #7855 closed) 7855c bug (22.12 TOP PRIORITY 0.9.99 — #7855 part 2: heading indent back from 12 to 24, replaces the guide lines of PR #8070. Read notes/7855c.md FIRST. Result prbody/7855c-fix. No PR, no comments.)
