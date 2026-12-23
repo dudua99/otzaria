@@ -26,3 +26,4 @@ done so far:
 - branch 160 related test files: +1940 -4 (4 = helper files without main)
 next: base run of the same 160 files (/home/user/base, log /tmp/w/base.log), then push prbody/8037r-fix
 heartbeat: 2026-12-23T14:41:20Z (loop) — real-app measurement build/run in /home/user/app (/tmp/w/env/run.sh)
+done: prbody/8037r-fix d69a1b185 (READY; branch fix/scrollbar-thumb-stable-on-estimate-8037 f436adad5) 2026-12-23T14:47:52Z
