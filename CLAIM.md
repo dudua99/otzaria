@@ -30,3 +30,5 @@ next: push qa-shots/8012s-real, related suite on rebased branch, prbody.
 update 2026-12-23T15:05:59Z (99-U7): real shots pushed qa-shots/8012s-real 20ea4ec90 (before/after + side by side; log in /tmp only, items order recorded below in BODY). RUNNING related suite (183 files: tests importing commentary_service + 5 users + text_book_repository) -j4 branch then base: re-run with bash /tmp/w/suite.sh pattern (flutter test -j 4 <files>).
 next: write prbody/8012s-fix.
 heartbeat: 2026-12-23T15:10:30Z (loop)
+
+done: prbody/8012s-fix cd446ec2948899971dfd28dfe89f1d6f101f5f3d (READY; branch fix/sibling-commentators-by-year-8012 560712bae; shots qa-shots/8012s-real 20ea4ec90) 2026-12-23T15:17:48Z
