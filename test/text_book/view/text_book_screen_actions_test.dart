@@ -237,6 +237,91 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  group('חיצים בין קטעים בלי קטע נבחר (issue #8036)', () {
+    Future<(_TestTextBookBloc, TextBookTab)> mount(
+      WidgetTester tester, {
+      int? selectedIndex,
+      int index = 0,
+    }) async {
+      final book = TextBook(title: 'ספר חיצים');
+      final bloc = _TestTextBookBloc(
+        _loadedState(
+          book,
+          content: [for (var i = 0; i < 8; i++) 'קטע $i'],
+          selectedIndex: selectedIndex,
+        ),
+      );
+      final tab = TextBookTab(book: book, index: index, blocOverride: bloc);
+      final tabsBloc = _TestTabsBloc(
+        TabsState(tabs: [tab], currentTabIndex: 0),
+      );
+      final settingsBloc = _TestSettingsBloc(SettingsState.initial());
+      final notesBloc = StubPersonalNotesBloc();
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await bloc.close();
+        await notesBloc.close();
+        await tabsBloc.close();
+        await settingsBloc.close();
+        tab.dispose();
+      });
+      await _setSurfaceSize(tester, const Size(1200, 800));
+      await _pumpTextBookScreen(
+        tester,
+        tab: tab,
+        textBookBloc: bloc,
+        tabsBloc: tabsBloc,
+        settingsBloc: settingsBloc,
+        focusRepository: focusRepository,
+        shamorZachorDataProvider: shamorZachorDataProvider,
+        shamorZachorProgressProvider: shamorZachorProgressProvider,
+        bookmarkBloc: bookmarkBloc,
+        personalNotesBloc: notesBloc,
+        tourCubit: tourCubit,
+        isInCombinedView: false,
+      );
+      await tester.pumpAndSettle();
+      bloc.receivedEvents.clear();
+      return (bloc, tab);
+    }
+
+    List<int?> selections(_TestTextBookBloc bloc) => [
+      for (final event in bloc.receivedEvents)
+        if (event is UpdateSelectedIndex) event.index,
+    ];
+
+    testWidgets('הלחיצה הראשונה על "הקטע הבא" בוחרת את הקטע שבמיקום הקריאה', (
+      tester,
+    ) async {
+      final (bloc, tab) = await mount(tester);
+
+      tab.navNextSegmentNotifier.value++;
+      await tester.pumpAndSettle();
+
+      expect(selections(bloc), [0]);
+    });
+
+    testWidgets('גם הלחיצה הראשונה על "הקטע הקודם" בוחרת אותו', (
+      tester,
+    ) async {
+      final (bloc, tab) = await mount(tester);
+
+      tab.navPreviousSegmentNotifier.value++;
+      await tester.pumpAndSettle();
+
+      expect(selections(bloc), [0]);
+    });
+
+    testWidgets('קטע נבחר על המסך — ממשיכים ממנו כמו קודם', (tester) async {
+      final (bloc, tab) = await mount(tester, selectedIndex: 0);
+
+      tab.navNextSegmentNotifier.value++;
+      await tester.pumpAndSettle();
+
+      expect(selections(bloc), [1]);
+    });
+  });
+
   testWidgets('צומת המיקוד של הגדרות הטורים נשמר כשקדימה מופיע ונעלם', (
     tester,
   ) async {
@@ -3851,6 +3936,7 @@ TextBookLoaded _loadedState(
   bool showSplitView = false,
   List<String> content = const ['שורה א', 'שורה ב', 'שורה ג'],
   BookProtection protection = BookProtection.none,
+  int? selectedIndex = 0,
 }) {
   return TextBookLoaded(
     book: book,
@@ -3869,7 +3955,7 @@ TextBookLoaded _loadedState(
     removeNikud: false,
     removePunctuation: false,
     visibleIndices: const [0],
-    selectedIndex: 0,
+    selectedIndex: selectedIndex,
     searchText: '',
     currentTitle: 'סימן א',
     searchMode: SearchMode.exact,
