@@ -14,3 +14,4 @@ next: full related tests branch vs base, analyze, ui_lint, then 4394p/4394q -r23
 2026-12-23T06:58:42Z: pushed feat/commentary-marker-spacing-4394f-r23 @255319471, feat/oc-beer-heitev-shaarei-teshuva-4394p-r23 @3a941b924, feat/page-shape-commentary-markers-4394q-r23 @233e7bc38 (clean rebases). conflicts vs open PRs: none new. analyze/format/ui_lint clean.
 running: related tests (/tmp/tests7669.txt = PR tests + importers of selected_text_copy/restore/inline_section_markers/text_renderer_service) branch vs upstream/dev
 next: counts, tests of 4394p/q r23, prbody/7669r-fix
+done: prbody/7669r-fix 3b92260bb (2026-12-23T07:12:10Z)
