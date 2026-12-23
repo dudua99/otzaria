@@ -11,3 +11,4 @@ next: run new test on branch + base, test/indexing test/search suites, analyze/f
 heartbeat: 2026-12-23T14:00:46Z
 done so far: fail-on-base proven (dev 0 dropped, expected 2); doc commit ff6fee6ca local (not pushed yet); perf 2000 orphans 32ms; hidden: all 3 dispatchers pass full DataRepository library; ui_lint 0 new; merge-tree 0 new conflicts vs 67 unmerged PR heads >=7700
 next: suite counts branch vs base (/tmp logs), push ff6fee6ca to fix/orphan-index-documents-8052, write prbody/8052q-qa
+done: prbody/8052q-qa 2c3bc48 (branch fix/orphan-index-documents-8052 @ ff6fee6ca) 2026-12-23T14:08:18Z
