@@ -26,3 +26,4 @@ next:
 1. Decide per failing test: either the stub bloc applies UpdateSelectedIndex (emit copyWith(selectedIndex)) so repeated presses advance, and expectations shift by the one 'select current first' press; or (if that contradicts #1516/#3909 intent) stop with NOT READY 'MAINTAINER DECISION: first arrow selects the current passage changes the tested #1516/#3909/#6022 behavior'. Keep #3909 'one return point' semantics.
 2. Re-run the 35 files on branch and on base (git worktree add ../base upstream/dev).
 3. Part 2 focus check, then BODY/VERDICT per FIX.md (Fixes #8036 only if part 2 is fine).
+takeover: 2026-12-23T13:28:49Z from e61f77c40 by worker 99-U10 (new run)
