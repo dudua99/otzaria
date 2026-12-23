@@ -21,3 +21,5 @@ update 2026-12-23T16:55:14Z (99-U1): wip unchanged a963042a8 (verified applies o
 next: flutter SDK at /opt/fl/flutter; run related suites (test/book_common test/tools test/find_ref) + analyze/format/ui_lint; write prbody/8012y-fix
 
 note 2026-12-23T16:56:28Z (99-U10): yields 8012y to 99-U1 (both took over within 11 s); 99-U10 stops work on it.
+
+done: 2026-12-23T17:10:16Z prbody/8012y-fix ed5425706 (branch fix/primary-death-year-8012 a963042a8) (99-U1)
