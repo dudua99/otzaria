@@ -1,0 +1,16 @@
+diff --git a/lib/text_book/bloc/text_book_bloc.dart b/lib/text_book/bloc/text_book_bloc.dart
+index f8f3f1ad2..c5fd94857 100644
+--- a/lib/text_book/bloc/text_book_bloc.dart
++++ b/lib/text_book/bloc/text_book_bloc.dart
+@@ -855,6 +855,11 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+     LoadContent event,
+     Emitter<TextBookState> emit,
+   ) async {
++    // QA 8051r ONLY (local, never committed): simulates a slow disk.
++    const qaDelayMs = int.fromEnvironment('QA_LOAD_DELAY_MS');
++    if (qaDelayMs > 0) {
++      await Future<void>.delayed(const Duration(milliseconds: qaDelayMs));
++    }
+     TextBook book;
+     Future<EnrichedBookData>? enrichment;
+     String searchText;
