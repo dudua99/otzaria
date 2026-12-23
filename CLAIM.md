@@ -9,3 +9,4 @@ next: read notes, inspect library data
 - SL branch fix/alt-toc-en-dash-aliyot-8094 in /home/user/sl (local), test SefariaAltTocEnDashRangeTest; gradle running (JDK25 /home/user/jdk25, mirror init script)
 next: fail-before/pass-after, patch, BODY/VERDICT
 2026-12-23T16:07:57Z heartbeat: SL test 7051d9c fails on base (only ראשון,שביעי), fix e1fe987 passes; full :sefariasqlite:jvmTest running (/home/user/runsl.sh /home/user/slbranch.log ...), base next.
+2026-12-23T16:17:00Z done: prbody/lib8094-fix 8ec62d6 (READY LIBRARY patch, SL test e1bf655 + fix c0d8a00 vs 58f3b91)
