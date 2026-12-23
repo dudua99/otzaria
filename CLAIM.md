@@ -7,3 +7,5 @@ wip: none yet
 next: read QA.md, 8086a result, set up flutter + v44 DB
 
 update 2026-12-23T13:00:25Z: flutter 3.50.1 at /tmp/w/flutter, v44 DB /tmp/w/db/seforim.db, branch checked out as qa in /home/user/otzaria. next: real-DB harness dev vs branch
+
+update 2026-12-23T13:05:23Z: harness /tmp/w/qa/zz_qa_8086q_harness_test.dart (temp, copied to test/find_ref in branch + /tmp/w/base worktree of upstream/dev 5d9aabf), queries /tmp/w/qa/queries.txt (329), typing.txt (20). apt libgtk-3-dev needed for flutter test native hooks. next: run harness base vs branch (+QA_ROOT_PREFIX single-root sim)
