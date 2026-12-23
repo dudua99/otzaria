@@ -23,3 +23,4 @@ branch pushed: feat/print-continuous-text-8108 @ 516a4037b (test d3b419436 + fix
 shots: qa-shots/8108-real @ d535c5bdc, prbody/8108-shots
 running: final related suite on the final tree (/tmp/w/final.sh)
 next: write prbody/8108-fix (BODY.md + VERDICT.md)
+done: prbody/8108-fix 1661779f7 (branch feat/print-continuous-text-8108 @ 516a4037b) 2026-12-23T19:21:59Z
