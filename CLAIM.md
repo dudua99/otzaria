@@ -18,3 +18,5 @@ done so far: tests branch test/find_ref+test/plugins 6411/23 skip/1 fail (root-o
 running: real-app shots (Linux build, library v41) BEFORE=dev 4badfe05e, AFTER=branch HEAD; harness in /tmp only
 next: shots -> qa-shots/8038-real2, then BODY/VERDICT, push branch fix/find-ref-reopen-flicker-8038 (ff)
 heartbeat: 2026-12-23T23:52:30Z (loop)
+--- 2026-12-23T23:53:20Z
+done: prbody/8038g-fix 664a887dd (READY); branch fix/find-ref-reopen-flicker-8038 @ a05d1cec0; shots qa-shots/8038-real2 @ 239582090
