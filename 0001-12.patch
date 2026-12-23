@@ -1,0 +1,190 @@
+From b7a306136437c52b7ad2d0ac4c7914e04d2ed81f Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 11:26:41 +0000
+Subject: [PATCH] fix(dart): free shaping scratch grown by an oversized run
+
+ShaperFont kept the text and output buffers of its largest run until
+dispose(), outside cacheByteCapacity: about 100 bytes per UTF-16 unit,
+so one paragraph of a million units left ~100 MB per font.
+
+Buffers that grew past what a 4096-unit run needs (the length past which
+the native side also stops reusing its buffer) are now freed once the
+run is copied out, also when shaping throws. Short words keep reusing
+one buffer without new allocations.
+---
+ lib/src/shaper_font.dart           | 42 +++++++++++++
+ test/shaper_font_scratch_test.dart | 95 ++++++++++++++++++++++++++++++
+ 2 files changed, 137 insertions(+)
+ create mode 100644 test/shaper_font_scratch_test.dart
+
+diff --git a/lib/src/shaper_font.dart b/lib/src/shaper_font.dart
+index c08aeeb..8b2de44 100644
+--- a/lib/src/shaper_font.dart
++++ b/lib/src/shaper_font.dart
+@@ -4,6 +4,7 @@ import 'dart:ffi';
+ import 'dart:typed_data';
+ 
+ import 'package:ffi/ffi.dart';
++import 'package:flutter/foundation.dart' show visibleForTesting;
+ 
+ import 'bindings.dart';
+ import 'errors.dart';
+@@ -196,6 +197,11 @@ class ShaperFont {
+   final Map<String, (Pointer<Uint8>, int)> _encodedStrings = {};
+   bool _disposed = false;
+ 
++  /// Bytes of native scratch this font keeps between [shape] calls.
++  @visibleForTesting
++  int get retainedScratchBytes =>
++      _textCapacity * 2 + _outCapacityRecords * (_fieldsPerGlyph ?? 0) * 4;
++
+   /// Shapes one run of text.
+   ///
+   /// `script` is an ISO 15924 tag such as `hebr`; leaving it empty lets the
+@@ -248,6 +254,42 @@ class ShaperFont {
+     String script,
+     String? language,
+     String? features,
++  ) {
++    try {
++      return _shapeIntoScratch(text, rtl, script, language, features);
++    } finally {
++      _releaseLargeScratch();
++    }
++  }
++
++  /// Scratch for runs up to this many UTF-16 units is kept for the next call,
++  /// the same length past which the native side stops reusing its buffer.
++  static const int _retainedRunUnits = 4096;
++
++  /// A longer run is rare (a whole paragraph shaped at once), and its buffers
++  /// would otherwise stay allocated until [dispose]: about 100 bytes per code
++  /// unit, outside the cache budget. They are freed once the run is copied out.
++  void _releaseLargeScratch() {
++    if (_textCapacity > _retainedRunUnits * 2) {
++      final text = _textBuffer;
++      _textBuffer = null;
++      _textCapacity = 0;
++      if (text != null) calloc.free(text);
++    }
++    if (_outCapacityRecords > _retainedRunUnits * 4) {
++      final out = _outBuffer;
++      _outBuffer = null;
++      _outCapacityRecords = 0;
++      if (out != null) calloc.free(out);
++    }
++  }
++
++  ShapedRun _shapeIntoScratch(
++    String text,
++    bool rtl,
++    String script,
++    String? language,
++    String? features,
+   ) {
+     final bindings = ShaperBindings.instance;
+     final units = text.codeUnits;
+diff --git a/test/shaper_font_scratch_test.dart b/test/shaper_font_scratch_test.dart
+new file mode 100644
+index 0000000..09b1604
+--- /dev/null
++++ b/test/shaper_font_scratch_test.dart
+@@ -0,0 +1,95 @@
++import 'package:flutter_test/flutter_test.dart';
++import 'package:opentype_shaper/opentype_shaper.dart';
++
++import 'shaping_test.dart' show readTestFont;
++
++/// What a run of 4096 UTF-16 units leaves behind, the length past which the
++/// native side also stops reusing its buffer: 8192 text units and 16384
++/// six-field records.
++const int _maxRetainedBytes = 8192 * 2 + 16384 * 6 * 4;
++
++void main() {
++  final fontBytes = readTestFont();
++
++  for (final cacheByteCapacity in [0, 8 * 1024 * 1024]) {
++    group('ShaperFont scratch, cacheByteCapacity $cacheByteCapacity', () {
++      late ShaperFont font;
++
++      setUp(() {
++        font = ShaperFont.register(fontBytes!)
++          ..cacheByteCapacity = cacheByteCapacity;
++      });
++
++      tearDown(() => font.dispose());
++
++      test('a large run does not keep its scratch buffers', () {
++        // About 100,000 UTF-16 units, shaped as one run.
++        final large = 'שָׁלוֹם עוֹלָם ' * 7000;
++
++        final short = font.shape('שלום', rtl: true, script: 'hebr');
++        final shortScratch = font.retainedScratchBytes;
++        expect(shortScratch, greaterThan(0));
++
++        final first = font.shape(large, rtl: true, script: 'hebr');
++        expect(first.glyphCount, greaterThan(large.length ~/ 2));
++        expect(font.retainedScratchBytes, lessThanOrEqualTo(_maxRetainedBytes));
++
++        final shortAgain = font.shape('עולם', rtl: true, script: 'hebr');
++        expect(shortAgain.glyphCount, 4);
++        expect(font.retainedScratchBytes, lessThanOrEqualTo(_maxRetainedBytes));
++
++        final second = font.shape(large, rtl: true, script: 'hebr');
++        expect(font.retainedScratchBytes, lessThanOrEqualTo(_maxRetainedBytes));
++        expect(second.records, orderedEquals(first.records));
++        expect(
++          font.shape('שלום', rtl: true, script: 'hebr').records,
++          orderedEquals(short.records),
++        );
++      });
++
++      test('short words keep reusing one small buffer', () {
++        font.shape('שלום', rtl: true, script: 'hebr');
++        final scratch = font.retainedScratchBytes;
++        for (final word in ['עולם', 'שָׁלוֹם', 'בְּרֵאשִׁית', 'a', 'אדם']) {
++          font.shape(word, rtl: true, script: 'hebr');
++          expect(font.retainedScratchBytes, scratch);
++        }
++      });
++
++      test('a run of 4096 units keeps its buffers for the next one', () {
++        final text = 'א' * 4096;
++        font.shape(text, rtl: true, script: 'hebr');
++        final scratch = font.retainedScratchBytes;
++        expect(scratch, greaterThan(0));
++        expect(scratch, lessThanOrEqualTo(_maxRetainedBytes));
++        font.shape('ב' * 4096, rtl: true, script: 'hebr');
++        expect(font.retainedScratchBytes, scratch);
++      });
++
++      test('a large run that fails still frees its scratch', () {
++        final attached = ShaperFont.attach(font.handle)
++          ..cacheByteCapacity = cacheByteCapacity;
++        addTearDown(attached.dispose);
++        attached.shape('שלום', rtl: true, script: 'hebr');
++        // Releasing the owner makes the borrowed handle unknown, so the
++        // native call fails after the Dart side has grown its buffers.
++        font.dispose();
++        expect(
++          () => attached.shape('א' * 50000, rtl: true, script: 'hebr'),
++          throwsA(isA<ShaperException>()),
++        );
++        expect(
++          attached.retainedScratchBytes,
++          lessThanOrEqualTo(_maxRetainedBytes),
++        );
++      });
++
++      test('dispose after a large run is still harmless twice', () {
++        font.shape('א' * 50000, rtl: true, script: 'hebr');
++        font.dispose();
++        font.dispose();
++        expect(() => font.shape('א'), throwsA(isA<ShaperException>()));
++      });
++    }, skip: fontBytes == null ? 'set OPENTYPE_SHAPER_TEST_FONT' : null);
++  }
++}
+-- 
+2.43.0
+
