@@ -83,6 +83,7 @@ import 'package:otzaria/text_book/view/page_shape/page_shape_screen.dart';
 import 'package:otzaria/text_book/view/splited_view/splited_view_screen.dart';
 import 'package:otzaria/text_book/view/tabbed_commentary_panel.dart';
 import 'package:otzaria/text_book/view/text_book_screen.dart';
+import 'package:otzaria/widgets/misc/progressive_scrolling.dart';
 import 'package:otzaria/widgets/navigation/panel_tab_header.dart';
 import 'package:otzaria/text_book/view/page_shape/simple_text_viewer.dart'
     show isTextInputFocusNode;
@@ -330,6 +331,78 @@ void main() {
         },
       );
     }
+
+    testWidgets(
+      'ספר שנפתח בהמתנה לציוני המפרשים: אחרי ההמתנה החיצים באזור הקריאה '
+      'בוחרים קטע',
+      (tester) async {
+        final book = TextBook(title: 'ספר חיצים');
+        final shown = _loadedState(
+          book,
+          content: [for (var i = 0; i < 8; i++) 'קטע $i'],
+          selectedIndex: null,
+        );
+        // כך נפתח ספר שיש בו ציוני מפרשים: הטקסט מוסתר עד שהקישורים נטענים
+        // (InitialLinksCover, issue #6610), ובקשות הפוקוס של הפתיחה נדחות.
+        final bloc = _TestTextBookBloc(
+          shown.copyWith(awaitingInitialLinks: true),
+        );
+        final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
+        final tabsBloc = _TestTabsBloc(
+          TabsState(tabs: [tab], currentTabIndex: 0),
+        );
+        final settingsBloc = _TestSettingsBloc(SettingsState.initial());
+        final notesBloc = StubPersonalNotesBloc();
+        addTearDown(() async {
+          await tester.pumpWidget(const SizedBox.shrink());
+          await bloc.close();
+          await notesBloc.close();
+          await tabsBloc.close();
+          await settingsBloc.close();
+          tab.dispose();
+        });
+        await _setSurfaceSize(tester, const Size(1200, 800));
+        await _pumpTextBookScreen(
+          tester,
+          tab: tab,
+          textBookBloc: bloc,
+          tabsBloc: tabsBloc,
+          settingsBloc: settingsBloc,
+          focusRepository: focusRepository,
+          shamorZachorDataProvider: shamorZachorDataProvider,
+          shamorZachorProgressProvider: shamorZachorProgressProvider,
+          bookmarkBloc: bookmarkBloc,
+          personalNotesBloc: notesBloc,
+          tourCubit: tourCubit,
+          isInCombinedView: false,
+        );
+        // מחוון הטעינה מסתובב, ולכן אין pumpAndSettle בזמן ההמתנה.
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(find.text('טוען את הספר'), findsOneWidget);
+        // מסך הבית מחזיר את הפוקוס לספר אחרי המעבר למסך העיון.
+        focusRepository.requestBookContentFocus();
+        await tester.pump();
+
+        bloc.emitStateForTest(shown);
+        await tester.pumpAndSettle();
+        expect(find.text('טוען את הספר'), findsNothing);
+
+        final reader = tester.widget<ProgressiveScroll>(
+          find.byType(ProgressiveScroll),
+        );
+        expect(
+          reader.focusNode?.hasFocus,
+          isTrue,
+          reason: 'הפוקוס נשאר על המסך העוטף, והחיצים אינם מגיעים לקורא',
+        );
+        bloc.receivedEvents.clear();
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.pumpAndSettle();
+        expect(selections(bloc), [0]);
+      },
+    );
 
     testWidgets('קטע נבחר על המסך — ממשיכים ממנו כמו קודם', (tester) async {
       final (bloc, tab) = await mount(tester, selectedIndex: 0);
