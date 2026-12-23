@@ -1,0 +1,195 @@
+From 2e869470eee968d5a76974361b87afd8d8e3bb7a Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 10:35:45 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=97=D7=99=D7=A4=D7=95=D7=A9=20=D7=97=D7=9B?=
+ =?UTF-8?q?=D7=9D:=20=D7=90=D7=97=D7=A8=D7=99=20=D7=94=D7=AA=D7=A7=D7=A0?=
+ =?UTF-8?q?=D7=94=20=D7=9E=D7=95=D7=95=D7=AA=D7=A8=D7=99=D7=9D=20=D7=A2?=
+ =?UTF-8?q?=D7=9C=20=D7=94=D7=A1=D7=98=20=D7=94=D7=A7=D7=95=D7=93=D7=9D=20?=
+ =?UTF-8?q?=D7=A9=D7=94=D7=9E=D7=A0=D7=95=D7=A2=20=D7=A9=D7=95=D7=9E=D7=A8?=
+ =?UTF-8?q?=20=D7=9B=D7=92=D7=99=D7=91=D7=95=D7=99=20(#436)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+מנוע הווקטורים שומר את הדור שההתקנה החליפה (PREVIOUS) כגיבוי עד ההתקנה
+הבאה. אחרי בסיס חדש זה סט שלם שני של כ-2GB בתיקיית vectors, ואוצריא שאין
+בה את Otzaria/otzaria#2467 לא מוותרת עליו לעולם. אחרי התקנה מוצלחת הכלי
+קורא ל-retirePreviousSemanticGeneration של המנוע (7.6.2), שפותח ומאמת את
+הדור החי לפני שהוא מוחק את הגיבוי. סירוב (סט תפוס, דור חי שלא נפתח)
+משאיר את הגיבוי ואינו מכשיל את ההתקנה.
+
+Fixes #436
+---
+ .../src/services/semantic_search_assets.dart  | 13 +++++
+ .../semantic_search_assets_model.dart         |  6 +++
+ .../semantic_search_assets_native_engine.dart |  8 ++++
+ .../test/semantic_catalog_download_test.dart  | 48 +++++++++++++++++++
+ .../test/support/semantic_fixtures.dart       | 11 +++++
+ 5 files changed, 86 insertions(+)
+
+diff --git a/library_manager/lib/src/services/semantic_search_assets.dart b/library_manager/lib/src/services/semantic_search_assets.dart
+index 8f969dc..f9d6e33 100644
+--- a/library_manager/lib/src/services/semantic_search_assets.dart
++++ b/library_manager/lib/src/services/semantic_search_assets.dart
+@@ -2083,6 +2083,19 @@ class SemanticSearchAssets {
+           AppL10n.strings.libraryDomain.semanticStatusDriveUnreadable,
+         );
+       }
++      // The engine keeps the generation the install replaced as a fallback
++      // until the next install; after a base that is a whole second set of
++      // ~2GB in the vectors folder (#436). An Otzaria without
++      // Otzaria/otzaria#2467 never gives it up. The new set is live now.
++      try {
++        await timedInstallStage(
++          'semantic.retirePrevious',
++          () => engine!.retirePrevious(vectorsDir),
++        );
++      } on SemanticError {
++        // Busy or not opening: the fallback stays for the next install, and
++        // the install itself has succeeded.
++      }
+       return true;
+     } on FileSystemException catch (error, stack) {
+       throwStorageAware(error, stack, vectorsDir);
+diff --git a/library_manager/lib/src/services/semantic_search_assets_model.dart b/library_manager/lib/src/services/semantic_search_assets_model.dart
+index 24daf06..04951c5 100644
+--- a/library_manager/lib/src/services/semantic_search_assets_model.dart
++++ b/library_manager/lib/src/services/semantic_search_assets_model.dart
+@@ -176,6 +176,12 @@ abstract interface class SemanticVectorsEngine {
+     bool Function()? isCancelled,
+   });
+ 
++  /// Gives up the generation the set at [vectorsDir] keeps as a fallback
++  /// beside the live one; `true` when one was removed. The engine opens and
++  /// verifies the live generation first and keeps the fallback when it does
++  /// not open.
++  Future<bool> retirePrevious(String vectorsDir);
++
+   void dispose();
+ }
+ 
+diff --git a/library_manager/lib/src/services/semantic_search_assets_native_engine.dart b/library_manager/lib/src/services/semantic_search_assets_native_engine.dart
+index c7f99cc..4b9dc34 100644
+--- a/library_manager/lib/src/services/semantic_search_assets_native_engine.dart
++++ b/library_manager/lib/src/services/semantic_search_assets_native_engine.dart
+@@ -54,6 +54,14 @@ class _NativeVectorsEngine implements SemanticVectorsEngine {
+     });
+   }
+ 
++  @override
++  Future<bool> retirePrevious(String vectorsDir) async {
++    final report = await _engine.retirePreviousSemanticGeneration(
++      vectorsDir: vectorsDir,
++    );
++    return report.retired;
++  }
++
+   Future<T> _withCancellation<T>(
+     bool Function()? isCancelled,
+     Future<T> Function(SemanticCancellationToken) operation,
+diff --git a/library_manager/test/semantic_catalog_download_test.dart b/library_manager/test/semantic_catalog_download_test.dart
+index e2f7356..113f1d0 100644
+--- a/library_manager/test/semantic_catalog_download_test.dart
++++ b/library_manager/test/semantic_catalog_download_test.dart
+@@ -4,6 +4,8 @@ import 'dart:io';
+ import 'package:library_manager/src/services/atomic_file.dart' as atomic;
+ import 'package:library_manager/src/services/semantic_catalog_store.dart';
+ import 'package:library_manager/src/services/semantic_search_assets.dart';
++import 'package:otzaria_search_engine/otzaria_search_engine.dart'
++    show SemanticError, SemanticErrorKind;
+ import 'package:path/path.dart' as p;
+ import 'package:seforim_library_updater/seforim_library_updater.dart'
+     show DownloadScheduler;
+@@ -693,6 +695,52 @@ void main() {
+       },
+     );
+ 
++    test(
++      'a completed install gives up the previous set the engine keeps (#436)',
++      () async {
++        await sync();
++        final engine = FakeVectorsEngine();
++
++        final installed = await assets(
++          engine: engine,
++        ).install(mirrorDir: mirror, dbPath: dbPath, libraryVersion: version);
++
++        expect(installed, isTrue);
++        expect(engine.retirements, [p.join(temp.path, 'Otzaria', 'vectors')]);
++      },
++    );
++
++    test('a refused retirement does not fail the install (#436)', () async {
++      await sync();
++      final engine = FakeVectorsEngine(
++        retireError: const SemanticError(
++          kind: SemanticErrorKind.vectorsBusy,
++          message: 'the set is busy',
++        ),
++      );
++
++      final installed = await assets(
++        engine: engine,
++      ).install(mirrorDir: mirror, dbPath: dbPath, libraryVersion: version);
++
++      expect(installed, isTrue);
++      expect(engine.installs, hasLength(1));
++      expect(engine.retirements, hasLength(1));
++    });
++
++    test('a refused install retires nothing (#436)', () async {
++      await sync();
++      final engine = FakeVectorsEngine(refuse: true);
++
++      await expectLater(
++        assets(
++          engine: engine,
++        ).install(mirrorDir: mirror, dbPath: dbPath, libraryVersion: version),
++        throwsA(isA<SemanticError>()),
++      );
++      expect(engine.retirements, isEmpty);
++    });
++
+     test(
+       'install without a stored catalogue asks for a drive download',
+       () async {
+diff --git a/library_manager/test/support/semantic_fixtures.dart b/library_manager/test/support/semantic_fixtures.dart
+index 5661dd4..a8db0d7 100644
+--- a/library_manager/test/support/semantic_fixtures.dart
++++ b/library_manager/test/support/semantic_fixtures.dart
+@@ -382,6 +382,7 @@ class FakeVectorsEngine implements SemanticVectorsEngine {
+     this.error,
+     this.infoError,
+     this.verifyError,
++    this.retireError,
+     this.onInstall,
+   });
+ 
+@@ -391,7 +392,9 @@ class FakeVectorsEngine implements SemanticVectorsEngine {
+   final bool refuse;
+   final SemanticError? error;
+   final SemanticError? verifyError;
++  final SemanticError? retireError;
+   final verifications = <String>[];
++  final retirements = <String>[];
+   final SemanticError? infoError;
+   final void Function(SemanticVectorsInstallInput input)? onInstall;
+   final installs = <SemanticVectorsInstallInput>[];
+@@ -434,6 +437,14 @@ class FakeVectorsEngine implements SemanticVectorsEngine {
+     return (libraryVersion: version, alreadyApplied: false);
+   }
+ 
++  @override
++  Future<bool> retirePrevious(String vectorsDir) async {
++    retirements.add(vectorsDir);
++    final failure = retireError;
++    if (failure != null) throw failure;
++    return true;
++  }
++
+   @override
+   void dispose() => disposed = true;
+ }
+-- 
+2.43.0
+

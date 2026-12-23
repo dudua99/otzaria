@@ -18,3 +18,14 @@ Commands that ran (Flutter 3.47.2, as ci.yml):
 - main: `cd plugins_manager && flutter test` → +576 -2. The two failures are in installed_plugins_scanner_test.dart ("scan כשקריאת התיקייה נכשלת…", "resolveInstalledDir בלי דריסה…"), environment-dependent (the container runs as root, so an unreadable folder is readable; Linux default path) and unrelated to retention.
 NOT checked: a real Windows drive; the reporters' diagnostics.json (admin-only); vector retirement in a real Otzaria build (bae402b4e has its own tests in Otzaria).
 No patch files: nothing to fix in this repository.
+
+## #436 tool patch (99-U1, option B — added on top, the verdict above is unchanged)
+Patch: `0001-semantic-retire-previous-436.patch` (one commit 2e86947 on main 3dd8c81, author dudua99; also wip/offB). PR text: BODY-436.md. Issue reply if this patch is taken: REPLY-436-tool-patch.md (otherwise REPLY-436.md above).
+Why the tool too: Otzaria retires `PREVIOUS` only from bae402b4e on, which is in no release tag yet (latest 0.9.98.3), and the tool supports older Otzaria versions; the engine 7.6.2 docs say to call `retirePreviousSemanticGeneration` "after an install". The patch adds `SemanticVectorsEngine.retirePrevious`, called by `SemanticSearchAssets._install` after a successful engine install; a refused retirement (busy set, live generation does not open) keeps the fallback and does not fail the install.
+Checked (Flutter 3.47.2, Linux, root):
+- 3 new tests in library_manager/test/semantic_catalog_download_test.dart; before the fix 2 of them fail (no retirement), after: pass.
+- library_manager full `flutter test`: 1319 passed, 22 skipped, 1 failed — library_state_store_test "קובץ קיים שאינו קריא…", fails the same on main (root ignores chmod).
+- `flutter analyze --no-fatal-infos` clean; `dart format --set-exit-if-changed` 0 changed.
+- Real native engine (libsearch_engine.so 7.6.2 from the build hook, fixture native_vector_set; scratch test native-check-436.dart.txt, not in the patch): forced second generation → `PREVIOUS` + old segment kept (12,336 → 22,809 bytes); `retirePreviousSemanticGeneration` retired=true, freed 12,212 bytes, set still opens; a second call retired=false.
+- merge-tree vs open PRs #480 #486 #487: no conflict.
+NOT checked: Windows; a real 2GB 42→43 install through the UI; Otzaria running during the install (a mapped old segment then stays for the next install/open, per the engine docs).
