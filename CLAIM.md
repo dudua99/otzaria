@@ -11,3 +11,5 @@ done so far:
 next (was: real-engine test: index N synthetic books then a 4-book run (wholeLibrary vs books list), per-stage ms (dev diagnostics)) -> same on tag in worktree /tmp/tagwt with Flutter 3.47.7; engine reopen time
 heartbeat: 2026-12-23T16:03:07Z
 heartbeat: 2026-12-23T16:12:50Z
+done: prbody/8045m-fix 3f5e9c4 (NOT READY / NEEDS REPORT; experiments wip/fix-8045m 0aa9d4a79)
+finished: 2026-12-23T16:20:58Z
