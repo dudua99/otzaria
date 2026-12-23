@@ -13,3 +13,5 @@ update 2026-12-23T13:05:23Z: harness /tmp/w/qa/zz_qa_8086q_harness_test.dart (te
 update 2026-12-23T13:12:05Z: runs done: base/branch x norm/root (/tmp/w/qa/*.jsonl, cmp.py). norm: 0 lost, 2 added (1 noise: מהרם נדרים -> מהר"ם חריף על ביצה סימן ט heading at #1). root-sim: 0 lost, 24 added in 11 q. next: timing rerun + typing perf
 
 update 2026-12-23T13:16:15Z: pushed QA test commit eeacfd6 on fix/find-ref-eiger-talmud-work-8086. timing: full warm +2..4ms median (2 runs), typing no diff. next: fail-on-base, suites branch vs base, merge with #8068/#8014, analyze/format/ui_lint, merge-tree, prbody
+
+update 2026-12-23T13:16:48Z: fail-on-base: whole_talmud test -2/4 on dev 5d9aabf (the 2 author tests), +4 on branch. fixture of acronym test = real v44 paths (checked). RUNNING suites -j1 branch then base (list /tmp/w/qa/tests.txt)
