@@ -15,3 +15,8 @@ done so far: ROOT CAUSE: _planTocLookups suppressTocForCrossBook (98ffd2905 13.0
 done so far: FIX (working tree, not committed yet; copy at /tmp/w/fix.dart is local only): hit whose ROOT category equals root of the exact-title book of nextToken (both 'תלמוד בבלי') is not cross-book; its TOC gets only full matches and does not cancel the global AltToc fallback (else "רעא שבת" lost 18 שו"ע סימן רעא results).
 done so far: 321-query compare (36 tractates x 8 commentators + 33 controls, top 100) dev vs fix: 0 results lost; new = 7808 (all רעא/איגר x tractate), 7804, איגרא רמה, רלב"ג. time sum 7673 -> 7918 ms.
 next: failing test, commit test+fix on fix/find-ref-eiger-talmud-work-8086, push wip, suites
+
+update 2026-12-23T12:34:24Z:
+wip: wip/fix-8086a a45e5a322 (= branch fix/find-ref-eiger-talmud-work-8086 pushed to origin; test c7abda680 + fix a45e5a322 on upstream/dev 5d9aabf7e)
+done so far: new test test/find_ref/find_ref_whole_talmud_work_test.dart: 2/3 fail on dev, 3/3 pass on branch; test 3 also fails if the global-AltToc exclusion is removed.
+next: suites -j 1 (test/find_ref + importers) branch vs base worktree /tmp/w/base; analyze/format/ui_lint; merge-tree vs open PRs (#8068 esp.); BODY/VERDICT
