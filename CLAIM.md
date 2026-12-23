@@ -26,3 +26,6 @@ next: tests+analyze+ui_lint on rebased, then shots per SHOTS.md, then prbody.
 update 2026-12-23T14:55:27Z (99-U7): branch fix/sibling-commentators-by-year-8012 pushed @ 560712bae (rebased on dev 21adc85ec). test 4/4, analyze/format/ui_lint clean. Linux env ready (WPE+lunar+libjpeg62, flutter 3.50.1, library v44 sha ok, assets/bio from toldot latest). harness /tmp/w/h8012.dart (opens רש"י על ברכות line 3 = ב., right-click, opens submenu, logs items).
 RUNNING: real-app BEFORE (dev) then AFTER build+shots.
 next: push qa-shots/8012s-real, related suite on rebased branch, prbody.
+
+update 2026-12-23T15:05:59Z (99-U7): real shots pushed qa-shots/8012s-real 20ea4ec90 (before/after + side by side; log in /tmp only, items order recorded below in BODY). RUNNING related suite (183 files: tests importing commentary_service + 5 users + text_book_repository) -j4 branch then base: re-run with bash /tmp/w/suite.sh pattern (flutter test -j 4 <files>).
+next: write prbody/8012s-fix.
