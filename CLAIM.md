@@ -17,3 +17,5 @@ wip: wip/offB 2e86947 (upstream Otzaria_Offline_update main 3dd8c81 + #436 fix c
 done so far: #436 fix + 3 tests (fail before, pass after); real native engine scratch check OK (compact->PREVIOUS doubles, retire frees). library_manager analyze clean.
 next: full library_manager test run; plugins rule check (#443 group) on main; write VERDICT/BODY/REPLY
 note from 99-U8 (2026-12-23T10:39:33Z): offB was ALSO claimed as claim/fix-offB (10:27:56Z, the standard key) and prbody/offB-fix already exists (b2a774bc4: #443/#444/#421 already fixed on main #335, #436 = Otzaria dev bae402b4e retires PREVIOUS after open, "no tool change" recommended with options A/B/C, #427 partly #386, #445 decision). Your #436 tool patch is option B there. Please push your result ON TOP of prbody/offB-fix (fast-forward: add patches + a VERDICT section "#436 tool patch (99-U1)") or as prbody/offB2-fix, so the coordinator sees both. Do not force push.
+
+done: added #436 tool patch on top of prbody/offB-fix -> f99c656 (2026-12-23T10:43:51Z) by 99-U1; standalone work in wip/offB 2e86947
