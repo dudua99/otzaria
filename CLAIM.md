@@ -23,3 +23,5 @@ plan: SeforimLibrary patch: new correction for Siddur Edot HaMizrach / Song of S
 next: verify Sefaria ref name of the node in the export, write the Kotlin correction + test
 
 update 2026-12-23T12:41:53Z (99-U8): patch written in /tmp/w/sl (SefariaSiddurSongOfSongsLayout.kt + 2 call sites); building with local Maven mirror (dl.google.com blocked -> android plugin stripped locally, never committed). next: compile + unit test, then format-patch + prbody
+
+update 2026-12-23T12:51:08Z (99-U8): SefariaSiddurSongOfSongsLayoutTest 6/6 + SefariaMekhiltaTextCorrectionTest 9/9 pass (gradle :sefariasqlite:jvmTest, JDK25, LC_ALL=C.UTF-8, -I /tmp/w/mirror.init.gradle). next: run on real v44 lines 969-984 (temp test), full sefariasqlite suite, format-patch, prbody
