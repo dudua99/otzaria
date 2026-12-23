@@ -27,3 +27,6 @@ next: continue from next: above (fix the hang first)
 
 update 2026-12-23T15:50:11Z (99-U7): the WIP test hang (existingBloc in find_ref_dialog_view_test) was abandoned: new tests in test/find_ref/find_ref_open_result_test.dart (reopen via the "open" button harness, _FakeRepository.searchTime 300ms, auto-responding provider): 3 tests all FAIL on dev 21adc85ec (rows vanish "- + -"). commit 74592a9fc on wip/fix-8038f-r (base dev 21adc85ec).
 next: fix (dialog seeds _shownRefs from the bloc state; dispose clears only a pending external search; bloc tracks providers behind shown results, refresh keeps external rows when providers unchanged).
+
+update 2026-12-23T15:52:10Z (99-U7): fix done, 3 new tests pass. commits (base dev 21adc85ec): test 74592a9fc, format 207175979, fix fa070b12a -> wip/fix-8038f-r2. RUNNING test/find_ref + plugin find-ref tests (105 files, bash /tmp/w/s8038.sh pattern: flutter test -j 4) branch then dev.
+next: counts, ui_lint, merge-tree vs open PRs, real shots? (provider-less learned order), prbody.
