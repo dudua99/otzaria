@@ -52,3 +52,4 @@ final branch pushed: fix/first-arrow-selects-passage-8036 @ 0b8a44a679 (3 commit
 real app (Linux, Xvfb, DB v41, 'מסילת ישרים' library ↓+Enter): dev: ← ← → selected null->null; branch: null->0->1->0. Logs /tmp/w/before_run.log, after_run.log.
 running: 144 related files (/tmp/w/related2.txt = 35 + importers of combined_book_screen/initial_links_cover/CombinedView/focus_repository) on branch /tmp/w/final and base /tmp/w/base
 next: counts, analyze/ui_lint, conflicts with open PRs, BODY/VERDICT
+heartbeat: 2026-12-23T14:34:15Z waiting for 144-file run
