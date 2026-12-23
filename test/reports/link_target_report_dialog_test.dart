@@ -1900,59 +1900,69 @@ void main() {
 
   // #7372: "קישור חסר כאן" על טקסט מסומן. אין קישור, ולכן אין בחירת סוג;
   // היעד רשות, והדיווח הולך לאוצריא גם בספר מספריא (חוזה §2.6.1).
-  LinkTargetReportContext missingCapture() => LinkTargetReportContext.missingLink(
-    sourceBook: TextBook(id: 7, title: _sourceTitle, categoryId: 2),
-    lineIndex: 1,
-    selectedText: 'ראה שם',
-    sourceReference: 'פרק א',
-    sourceLine: _sourceLine,
-  );
+  LinkTargetReportContext missingCapture() =>
+      LinkTargetReportContext.missingLink(
+        sourceBook: TextBook(id: 7, title: _sourceTitle, categoryId: 2),
+        lineIndex: 1,
+        selectedText: 'ראה שם',
+        sourceReference: 'פרק א',
+        sourceLine: _sourceLine,
+      );
 
   for (final typed in ['', 'ספר יעד, סימן ב']) {
-    reportTest('a missing link is queued with ${typed.isEmpty ? 'no' : 'a'} proposed target', (
-      tester,
-      harness,
-    ) async {
-      await Settings.setValue<bool>(SettingsRepository.keyOfflineMode, true);
-      await Settings.setValue<String>(
-        SettingsRepository.keyErrorReportSenderEmail,
-        'qa@example.com',
-      );
-      await harness.open(missingCapture());
-      expect(find.text('דיווח על קישור חסר'), findsOneWidget);
-      expect(find.text('הצעת יעד מדויק לקישור'), findsNothing);
-      expect(find.byKey(const ValueKey('link-problem-choice')), findsNothing);
-      expect(find.text('הטקסט שסומן'), findsOneWidget);
-      final send = find.widgetWithText(ActionButton, 'שמור בתור לאוצריא');
-      expect(tester.widget<ActionButton>(send).onPressed, isNotNull);
-      if (typed.isNotEmpty) {
-        await tester.enterText(
-          find.byKey(const ValueKey('link-proposed-target-field')),
-          typed,
+    reportTest(
+      'a missing link is queued with ${typed.isEmpty ? 'no' : 'a'} proposed target',
+      (
+        tester,
+        harness,
+      ) async {
+        await Settings.setValue<bool>(SettingsRepository.keyOfflineMode, true);
+        await Settings.setValue<String>(
+          SettingsRepository.keyErrorReportSenderEmail,
+          'qa@example.com',
         );
-        await tester.pump();
-      }
-      await tester.ensureVisible(send);
-      await tester.tap(send);
-      await finishReportDialog(
-        tester,
-        dialog: find.byType(TabbedReportDialog),
-        reporting: harness.pendingReports.last,
-      );
-      final queued = (await reportIo(
-        tester,
-        () => DirectErrorReportService().getPendingReports(),
-      )).single;
-      expect(queued.reportKind, DirectErrorReportKind.linkTarget);
-      expect(queued.linkTarget!.linkProblem, LinkTargetReportData.missingLink);
-      expect(queued.linkTarget!.proposedTarget, typed.isEmpty ? isNull : typed);
-      final context = queued.linkTarget!.context;
-      expect(context['selectedText'], 'ראה שם');
-      expect(context['sourceLines'], {'first': 2, 'last': 2});
-      expect(context.containsKey('targetBook'), isFalse);
-      expect(queued.toApiPayload()['link_problem'], 'missing_link');
-      expect(tester.takeException(), isNull);
-    });
+        await harness.open(missingCapture());
+        expect(find.text('דיווח על קישור חסר'), findsOneWidget);
+        expect(find.text('הצעת יעד מדויק לקישור'), findsNothing);
+        expect(find.byKey(const ValueKey('link-problem-choice')), findsNothing);
+        expect(find.text('הטקסט שסומן'), findsOneWidget);
+        final send = find.widgetWithText(ActionButton, 'שמור בתור לאוצריא');
+        expect(tester.widget<ActionButton>(send).onPressed, isNotNull);
+        if (typed.isNotEmpty) {
+          await tester.enterText(
+            find.byKey(const ValueKey('link-proposed-target-field')),
+            typed,
+          );
+          await tester.pump();
+        }
+        await tester.ensureVisible(send);
+        await tester.tap(send);
+        await finishReportDialog(
+          tester,
+          dialog: find.byType(TabbedReportDialog),
+          reporting: harness.pendingReports.last,
+        );
+        final queued = (await reportIo(
+          tester,
+          () => DirectErrorReportService().getPendingReports(),
+        )).single;
+        expect(queued.reportKind, DirectErrorReportKind.linkTarget);
+        expect(
+          queued.linkTarget!.linkProblem,
+          LinkTargetReportData.missingLink,
+        );
+        expect(
+          queued.linkTarget!.proposedTarget,
+          typed.isEmpty ? isNull : typed,
+        );
+        final context = queued.linkTarget!.context;
+        expect(context['selectedText'], 'ראה שם');
+        expect(context['sourceLines'], {'first': 2, 'last': 2});
+        expect(context.containsKey('targetBook'), isFalse);
+        expect(queued.toApiPayload()['link_problem'], 'missing_link');
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 
   reportTest('a queued missing link is edited without the problem choice', (

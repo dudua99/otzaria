@@ -39,19 +39,22 @@ Map<String, dynamic> _contextOf(String name) =>
         as Map<String, dynamic>;
 
 void main() {
-  test('every shared link-problem case gives the server payload and digest', () {
-    expect(_cases().length, greaterThanOrEqualTo(5));
-    for (final c in _cases()) {
-      final name = c['name'] as String;
-      final payload = c['payload'] as Map<String, dynamic>;
-      final report = DirectErrorReport.fromJson(_storedFor(payload));
-      expect(report.linkTarget!.linkProblem, payload['link_problem']);
-      expect(report.toApiPayload(), payload, reason: name);
-      expect(report.contentDigest, c['sha256'], reason: name);
-      expect(canonicalJsonEncode(c['digestInput']), c['canonical']);
-      expect(DirectErrorReport.fromJson(report.toJson()), report);
-    }
-  });
+  test(
+    'every shared link-problem case gives the server payload and digest',
+    () {
+      expect(_cases().length, greaterThanOrEqualTo(5));
+      for (final c in _cases()) {
+        final name = c['name'] as String;
+        final payload = c['payload'] as Map<String, dynamic>;
+        final report = DirectErrorReport.fromJson(_storedFor(payload));
+        expect(report.linkTarget!.linkProblem, payload['link_problem']);
+        expect(report.toApiPayload(), payload, reason: name);
+        expect(report.contentDigest, c['sha256'], reason: name);
+        expect(canonicalJsonEncode(c['digestInput']), c['canonical']);
+        expect(DirectErrorReport.fromJson(report.toJson()), report);
+      }
+    },
+  );
 
   test('a target report is stored and signed exactly as before the field', () {
     final fixture = _json('link_target_report_schema2.json');
@@ -110,56 +113,59 @@ void main() {
     );
   });
 
-  test('a missing link has no target fields, and an existing link has them', () {
-    final context = _contextOf('missing_link');
-    final existing = _contextOf('not_a_link');
-    expect(
-      LinkTargetReportData(
-        context: context,
-        proposedTarget: null,
-        linkProblem: LinkTargetReportData.missingLink,
-      ).isMissingLink,
-      isTrue,
-    );
-    expect(
-      () => LinkTargetReportData(
-        context: existing,
-        proposedTarget: null,
-        linkProblem: LinkTargetReportData.missingLink,
-      ),
-      throwsArgumentError,
-    );
-    expect(
-      () => LinkTargetReportData(
-        context: context,
-        proposedTarget: null,
-        linkProblem: LinkTargetReportData.wrongTarget,
-      ),
-      throwsArgumentError,
-    );
-    for (final mutate in <void Function(Map<String, dynamic>)>[
-      (c) => c['selectedText'] = ' ',
-      (c) => c.remove('selectedText'),
-      (c) => c['connectionType'] = 'LINKER',
-      (c) => c['selection'] = {
-        'start': 9,
-        'end': 4,
-        'unit': 'utf16_code_units',
-        'coordinate_space': 'visible_text_with_notes',
-      },
-    ]) {
-      final copy = _contextOf('missing_link');
-      mutate(copy);
+  test(
+    'a missing link has no target fields, and an existing link has them',
+    () {
+      final context = _contextOf('missing_link');
+      final existing = _contextOf('not_a_link');
+      expect(
+        LinkTargetReportData(
+          context: context,
+          proposedTarget: null,
+          linkProblem: LinkTargetReportData.missingLink,
+        ).isMissingLink,
+        isTrue,
+      );
       expect(
         () => LinkTargetReportData(
-          context: copy,
+          context: existing,
           proposedTarget: null,
           linkProblem: LinkTargetReportData.missingLink,
         ),
         throwsArgumentError,
       );
-    }
-  });
+      expect(
+        () => LinkTargetReportData(
+          context: context,
+          proposedTarget: null,
+          linkProblem: LinkTargetReportData.wrongTarget,
+        ),
+        throwsArgumentError,
+      );
+      for (final mutate in <void Function(Map<String, dynamic>)>[
+        (c) => c['selectedText'] = ' ',
+        (c) => c.remove('selectedText'),
+        (c) => c['connectionType'] = 'LINKER',
+        (c) => c['selection'] = {
+          'start': 9,
+          'end': 4,
+          'unit': 'utf16_code_units',
+          'coordinate_space': 'visible_text_with_notes',
+        },
+      ]) {
+        final copy = _contextOf('missing_link');
+        mutate(copy);
+        expect(
+          () => LinkTargetReportData(
+            context: copy,
+            proposedTarget: null,
+            linkProblem: LinkTargetReportData.missingLink,
+          ),
+          throwsArgumentError,
+        );
+      }
+    },
+  );
 
   test('the server acknowledgement of a problem type is read explicitly', () {
     expect(ReportServerResponse(200, {}).linkProblemSupported, isFalse);
