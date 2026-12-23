@@ -44,3 +44,11 @@ Deliver one patch per book, a table of all places with the decision, and a rando
 
 ## plug8016 — #8016: plugins shown as "installed" but missing from the tools list and the settings
 Read notes/in/8016.md. The store is itself a plugin (otzaria.plugins_directory 2.16.1); find its public source (Otzaria org). How does it decide "installed" — its own storage, or the host API? Note: on Windows all plugins share one storage origin (file://, #6809). Reproduce in the store code: install started and failed / plugin removed from the app / plugin id changed between versions / the shared storage was written by another plugin. Fix in the store repository as a patch file, or in the app if the host API returns stale data. Result prbody/plug8016-fix.
+
+## lib7989b — #7989 (0.9.99): missing/misplaced יכין letters; the patch of prbody/lib7989-fix to PR quality (owner 23.12: library items may go ahead)
+Read prbody/lib7989-fix (VERDICT, patch). Rebase it on the current head of Otzaria/SeforimLibrary branch `otzaria`. What was NOT done and is needed before a PR:
+1. The full test suite of the repository (all modules CI runs; read .github/workflows). Say exactly which ran.
+2. DibburMatcher also serves ביאור הלכה and מנחת חינוך: run the matcher before/after on their real data from the newest DB; report added / removed / moved letters per book, and read by hand every removed or moved one plus a random 40 of the added ones.
+3. The 10 letters that disappear and the 4 that move in משניות: list each with the text and why the new result is right. A letter that was right and disappears = not acceptable.
+4. If the rules can add a wrong letter anywhere, narrow them.
+Deliver: patch file (one commit), BODY.md with `Refs Otzaria/otzaria#7989`, the table, base sha. Result prbody/lib7989b-fix.
