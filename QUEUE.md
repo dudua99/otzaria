@@ -1,4 +1,5 @@
-8045i bug (23.12 TOP PRIORITY 0.9.99 — #8045 slow indexing: the attached library was indexed twice in a row. Read notes/new2312b.md section 8045i FIRST. Result prbody/8045i-fix. No PR, no comments.)
+8045j bug (23.12 TOP PRIORITY 0.9.99 — #8045 round 2: the attached library was indexed 5 times, runs chained with 0 s between; reproduce on the tag. Read notes/8045j.md FIRST. Result prbody/8045j-fix. No PR, no comments.)
+DONE(23.12 NOT READY -> 8045j) 8045i bug (23.12 TOP PRIORITY 0.9.99 — #8045 slow indexing: the attached library was indexed twice in a row. Read notes/new2312b.md section 8045i FIRST. Result prbody/8045i-fix. No PR, no comments.)
 DONE(23.12 already fixed by #7213; issue closed) 8061n bug (23.12 TOP PRIORITY 0.9.99 — #8061 print: notes cannot be included. Read notes/new2312b.md section 8061n FIRST. Result prbody/8061n-fix. No PR, no comments.)
 8086q qa (23.12 TOP PRIORITY 0.9.99 — independent QA of 8086a: find-ref "רעא חולין". Read notes/new2312c.md section 8086q FIRST. Result prbody/8086q-qa. No PR, no comments.)
 8052i bug (23.12 TOP PRIORITY 0.9.99 — #8052 a result cannot be opened ("אינדקס ישן") while the settings say up to date: orphan documents. Read notes/new2312c.md section 8052i FIRST. Result prbody/8052i-fix. No PR, no comments.)
