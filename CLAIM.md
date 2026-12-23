@@ -7,3 +7,6 @@ next: read prbody/lib8012-fix, biography.dart gregorianYear, BookChronologyRepos
 
 update 2026-12-23T16:29:37Z (99-U10): wip: wip/fix-8012y a963042a8 (base dev 4ba95a19d; test 0eb0edfcf fails on dev 1/28, fix a963042a8 28/28). LifeEvent.mainGregorianYear (split at ' (או: '), knownDeathYear uses it, yearsAgo unchanged. NOTE: ypl's test in 1bc4cb606 (#6002) asserted '70 (או: 69)' -> null ('הכרעה שמרנית') -> plan VERDICT NOT READY / MAINTAINER DECISION with the fix ready. item 2 (קובץ שיטות קמאי): Book has no generation in BookChronologyRepository -> left for maintainers.
 next: download DB v44 (SeforimLibrary v44-20261218123905), counts per generation before/after, picker order ברכות/שו"ע או"ח, related tests, analyze/ui_lint/merge-tree, prbody
+
+interrupted: 2026-12-23T16:52:51Z usage limit, the session is over (coordinator)
+next: measure on library 44 how many books move (55 names, 535 books), run the related suites + analyze/format/ui_lint, then write prbody/8012y-fix. VERDICT: READY, but put under 'להחלטת המתחזקים' that the test of 1bc4cb606 (#6002) deliberately gave no year for a value with alternatives. Item 2 (קובץ שיטות קמאי) stays out.
