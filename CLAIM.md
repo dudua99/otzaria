@@ -5,3 +5,4 @@ will do: notes/libgersh.md — gershayim vs quote root fix research/patch in Sef
 instructions: FIX.md + notes/libgersh.md
 wip: wip/fix-libgersh (not yet)
 next: get v44 DB, count spellings
+done: prbody/libgersh-fix e369a8b2d (2026-12-23T07:18:51Z)
