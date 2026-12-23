@@ -5,3 +5,10 @@ what: #8045 round 2: repeated indexing of the attached library; reproduce on tag
 instructions: FIX.md + notes/8045j.md (+ prbody/8045i-fix, wip/fix-8045i)
 wip: wip/fix-8045j
 next: read 8045i result, check IndexingBloc on tag and dev
+---
+2026-12-23T13:26:28Z progress
+wip: wip/fix-8045j 5793d73c33eaf44fb96e2c2a80515d0c9a55a831
+done so far:
+- tag 0.9.98.3+809 (version 0.9.98+99803): IndexingBloc sequential(); queued RunIndexing recomputes the work list at run start via isBookIndexed(indexedFilePaths) -> a repeat of the same new books writes nothing; a full re-write needs check (StampChangeDetector says changed) or pending/changed keys
+- dev experiment test/indexing/attached_queue_8045j_test.dart (in-memory text path, real engine): A 50 written, queued B same books -> 0, queued C check of 50 -> 0 changed
+next: same experiment through the REAL attached-DB engine batch path (LibraryLineSource.ensureHostSqlite + AttachedLibraryRegistry with SeforimFixtureDb + enableEngineSources), then restart (new engine instance on same dir), then tag if feasible
