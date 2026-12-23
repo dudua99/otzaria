@@ -1,0 +1,186 @@
+From 98e73c9ae70a6b6c8e1a9dd3035962a202c8c59b Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 09:30:35 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90:=20=D7=96=D7=94?=
+ =?UTF-8?q?=D7=A8=20=D7=9B=D7=A8=D7=9A=20=D7=92,=20=D7=AA=D7=95=D7=A1?=
+ =?UTF-8?q?=D7=A4=D7=95=D7=AA=20=E2=80=94=20=D7=A1=D7=99=D7=9E=D7=A0=D7=99?=
+ =?UTF-8?q?=D7=9D=20=D7=95-=D7=97=20=D7=9C=D7=A4=D7=99=20=D7=A1=D7=99?=
+ =?UTF-8?q?=D7=9E=D7=A0=D7=99=20=D7=94=D7=93=D7=A4=D7=99=D7=9D=20=D7=A9?=
+ =?UTF-8?q?=D7=91=D7=98=D7=A7=D7=A1=D7=98=20(Otzaria/otzaria-library#1589)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+מבנה הדפים של ספריא שם את סימנים ו, ז, ח שבתוספות לכרך ג על דף שא., ולכן
+דף שב חסר ברשימת הדפים. סימני דפוס וילנא שבטקסט של אותו ייצוא מראים: ו:1
+פותח את שא:, ח:1 פותח את שב. ו-ח:21 (שם מתחיל ה-ref השני של הצומת) פותח את
+שב:. התיקון נקבע לפי טווח הצומת, באותה טבלה של תיקוני השמות, עם שדה offset
+אופציונלי.
+---
+ .../sefariasqlite/SefariaAltNodeNameFixes.kt  | 48 ++++++++++---
+ .../SefariaZoharAddendaDafTest.kt             | 71 +++++++++++++++++++
+ 2 files changed, 111 insertions(+), 8 deletions(-)
+ create mode 100644 generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaZoharAddendaDafTest.kt
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAltNodeNameFixes.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAltNodeNameFixes.kt
+index 9fbb511a..5f2a5614 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAltNodeNameFixes.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAltNodeNameFixes.kt
+@@ -3,9 +3,9 @@ package io.github.kdroidfilter.seforimlibrary.sefariasqlite
+ import co.touchlab.kermit.Logger
+ 
+ /**
+- * Hebrew names of Sefaria alt-structure nodes that are wrong upstream, fixed
+- * by the node's range rather than by its (wrong) name, so the fix stays right
+- * if Sefaria corrects the data and stays put if it does not.
++ * Hebrew names and daf addresses of Sefaria alt-structure nodes that are wrong
++ * upstream, fixed by the node's range rather than by its (wrong) name, so the
++ * fix stays right if Sefaria corrects the data and stays put if it does not.
+  *
+  * Every fix carries the evidence from the book's own text. A fix whose node is
+  * no longer found is reported: the structure changed and the fix needs review.
+@@ -18,8 +18,10 @@ internal object SefariaAltNodeNameFixes {
+         val bookTitle: String,
+         val structureKey: String,
+         val wholeRef: String,
+-        val heTitle: String,
++        val heTitle: String? = null,
+         val evidence: String,
++        // The address before the node's first ref, as Sefaria's `offset` (302a = 602 - 1).
++        val offset: Int? = null,
+     )
+ 
+     // Rif Megillah follows the Mishnah order (בני העיר, then הקורא עומד), not
+@@ -39,6 +41,31 @@ internal object SefariaAltNodeNameFixes {
+             heTitle = "הקורא עומד",
+             evidence = "11b:6 opens 'הקורא את המגילה עומד ויושב' (Bavli 21a)",
+         ),
++        // Otzaria/otzaria-library#1589: the Daf structure puts סימנים ו-ח of the third
++        // volume's addenda on 301a, so 302 is missing. The export's own Vilna page markers
++        // place them: 6:1 opens 301b, 8:1 opens 302a and 8:21 opens 302b (the node's second
++        // ref starts at 8:61 = 8:21).
++        Fix(
++            bookTitle = "Zohar",
++            structureKey = "Daf",
++            wholeRef = "Zohar, Addenda, Volume III 6:28-32",
++            offset = 601,
++            evidence = "Vilna Pages marker 301b on Addenda, Volume III 6:1",
++        ),
++        Fix(
++            bookTitle = "Zohar",
++            structureKey = "Daf",
++            wholeRef = "Zohar, Addenda, Volume III 7:33-40",
++            offset = 601,
++            evidence = "no marker in סימן ז; 301b from 6:1, 302a from 8:1",
++        ),
++        Fix(
++            bookTitle = "Zohar",
++            structureKey = "Daf",
++            wholeRef = "Zohar, Addenda, Volume III 8:41-74",
++            offset = 602,
++            evidence = "Vilna Pages markers 302a on 8:1 and 302b on 8:21",
++        ),
+     )
+ 
+     private val FIXES_BY_BOOK = FIXES.groupBy { it.bookTitle }
+@@ -76,11 +103,16 @@ internal object SefariaAltNodeNameFixes {
+         val fix = fixes.firstOrNull { it.wholeRef == node.wholeRef }
+         if (fix == null) return if (children == node.children) node else node.copy(children = children)
+         applied += fix
+-        if (node.heTitle == fix.heTitle) {
+-            logger?.i { "Alt-structure name fix for $bookTitle '${fix.wholeRef}' already upstream — can be removed" }
++        val heTitle = fix.heTitle ?: node.heTitle
++        val offset = fix.offset ?: node.offset
++        if (node.heTitle == heTitle && node.offset == offset) {
++            logger?.i { "Alt-structure fix for $bookTitle '${fix.wholeRef}' already upstream — can be removed" }
+         } else {
+-            logger?.i { "Alt-structure name fix: $bookTitle '${fix.wholeRef}' '${node.heTitle}' → '${fix.heTitle}'" }
++            logger?.i {
++                "Alt-structure fix: $bookTitle '${fix.wholeRef}' '${node.heTitle}' → '$heTitle', " +
++                    "offset ${node.offset} → $offset"
++            }
+         }
+-        return node.copy(heTitle = fix.heTitle, children = children)
++        return node.copy(heTitle = heTitle, offset = offset, children = children)
+     }
+ }
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaZoharAddendaDafTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaZoharAddendaDafTest.kt
+new file mode 100644
+index 00000000..eccbae7c
+--- /dev/null
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaZoharAddendaDafTest.kt
+@@ -0,0 +1,71 @@
++package io.github.kdroidfilter.seforimlibrary.sefariasqlite
++
++import co.touchlab.kermit.Logger
++import kotlin.test.Test
++import kotlin.test.assertEquals
++
++/**
++ * Otzaria/otzaria-library#1589: the Daf structure of the Zohar puts סימנים ו-ח of the
++ * third volume's addenda on 301a, so דף שב is missing from the page list. The export's
++ * own Vilna page markers put ו on 301b and ח on 302a (its second ref on 302b).
++ */
++class SefariaZoharAddendaDafTest {
++
++    private val logger = Logger.withTag("SefariaZoharAddendaDafTest")
++
++    private fun node(wholeRef: String, heTitle: String, offset: Int, refs: Int = 1) = AltNodePayload(
++        title = null, heTitle = heTitle, wholeRef = wholeRef, refs = List(refs) { wholeRef },
++        addressTypes = listOf("Talmud"), childLabel = null, addresses = emptyList(), skippedAddresses = emptyList(),
++        startingAddress = null, offset = offset, children = emptyList(),
++    )
++
++    // As the 2026-12-17 export ships them (refs abridged).
++    private val addenda = AltNodePayload(
++        title = "Addenda", heTitle = "תוספות", wholeRef = null, refs = emptyList(), addressTypes = emptyList(),
++        childLabel = null, addresses = emptyList(), skippedAddresses = emptyList(), startingAddress = null,
++        offset = null,
++        children = listOf(
++            node("Zohar, Addenda, Volume III 5:23-27", "סימן ה", 600),
++            node("Zohar, Addenda, Volume III 6:28-32", "סימן ו", 600),
++            node("Zohar, Addenda, Volume III 7:33-40", "סימן ז", 600),
++            node("Zohar, Addenda, Volume III 8:41-74", "סימן ח", 600, refs = 2),
++            node("Zohar, Addenda, Volume III 9:75-77", "סימן ט", 604),
++        ),
++    )
++    private val daf = AltStructurePayload(key = "Daf", title = "Zohar", heTitle = "ספר הזהר", nodes = listOf(addenda))
++
++    /** The amudim the builder labels for a node: offset + 1 + index, 601 = 301a. */
++    private fun amudim(node: AltNodePayload) = node.refs.indices.map { i ->
++        val value = node.offset!! + 1 + i
++        "${(value + 1) / 2}${if (value % 2 == 1) 'a' else 'b'}"
++    }
++
++    @Test
++    fun addendaOfTheThirdVolumeFollowTheVilnaMarkers() {
++        val fixed = SefariaAltNodeNameFixes.apply("Zohar", listOf(daf), logger).single()
++        assertEquals(
++            listOf(listOf("301a"), listOf("301b"), listOf("301b"), listOf("302a", "302b"), listOf("303a")),
++            fixed.nodes.single().children.map(::amudim),
++        )
++        // Names are not touched by an address fix.
++        assertEquals(addenda.children.map { it.heTitle }, fixed.nodes.single().children.map { it.heTitle })
++    }
++
++    @Test
++    fun aCorrectedExportIsLeftAsItIs() {
++        val upstream = daf.copy(nodes = listOf(addenda.copy(children = addenda.children.map {
++            when (it.heTitle) {
++                "סימן ו", "סימן ז" -> it.copy(offset = 601)
++                "סימן ח" -> it.copy(offset = 602)
++                else -> it
++            }
++        })))
++        assertEquals(listOf(upstream), SefariaAltNodeNameFixes.apply("Zohar", listOf(upstream), logger))
++    }
++
++    @Test
++    fun otherStructuresOfTheZoharAreUntouched() {
++        val essay = daf.copy(key = "Essay")
++        assertEquals(listOf(essay), SefariaAltNodeNameFixes.apply("Zohar", listOf(essay), logger))
++    }
++}
+-- 
+2.43.0
+
