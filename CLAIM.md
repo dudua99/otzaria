@@ -19,3 +19,4 @@ next: decide fix of the dev bug (test first) vs NOT READY; write BODY/VERDICT
 2026-12-23T15:31:41Z wip: wip/fix-7876b a159628a6 (test 28debbd3c fails on dev, fix a159628a6 passes)
 next: related suites branch vs base (/home/user/base), ui_lint, merge-tree vs open PRs, BODY/VERDICT
 2026-12-23T15:40:42Z heartbeat: branch suite done (test/library_update test/find_ref db_read_worker_test: see branch counts); base suite running: /home/user/runsuite.sh /home/user/base /home/user/base.log
+2026-12-23T15:52:38Z done: prbody/7876b-fix 7e3e044 (READY, Refs #7876; branch fix/leave-wal-findref-not-released-7876 @ a159628a6)
