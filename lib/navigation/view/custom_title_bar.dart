@@ -248,6 +248,10 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
   /// בודק אם הנקודה הגלובלית פוגעת ברכיב של שורת הטאבים — טאב או חץ גלילה
   /// (מסומן ב-[_kTabHitMarker]). משמש כדי לדלג על maximize בלחיצה כפולה עליהם,
   /// בלי להסתמך על gesture arena.
+  /// הפאן התחיל על הכרטיסייה היחידה של החלון הראשי: התזוזה הראשונה מזיזה את
+  /// החלון (#8035).
+  bool _singleTabMovesWindow = false;
+
   bool _hitTestTab(BuildContext context, Offset globalPosition) =>
       _hitTestMarker(context, globalPosition, _kTabHitMarker);
 
@@ -792,12 +796,27 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
         // גרירה על טאב מסדרת אותו (reorder); רק גרירה על האזור הריק גוררת חלון.
         onPanStart: (details) {
           if (!DeviceChrome.hasWindowCaption) return;
-          if (_hitTestTab(context, details.globalPosition)) return;
+          if (_hitTestTab(context, details.globalPosition)) {
+            // הכרטיסייה היחידה של החלון הראשי אינה נגררת (#7137), ולכן גרירתה
+            // מזיזה את החלון, כמו בכרום (#8035). רק בתזוזה: מעל כרטיסייה אין
+            // כאן מתחרה, והפאן זוכה גם בלחיצה פשוטה כשהעכבר משתחרר.
+            _singleTabMovesWindow =
+                state.tabs.length == 1 &&
+                AppWindowScope.roleOf(context).isPrimaryView;
+            return;
+          }
           // ⚠️ ב-Windows זהו no-op במסך מלא — `window_manager.startDragging`
           // יוצא מוקדם כש-`isFullScreen()` מחזיר true. גרירת החלון מסרגל
           // הכותרת פשוט לא תקרה שם, וזו התנהגות הספרייה ולא באג כאן.
           AppWindowScope.controllerOf(context).startDragging();
         },
+        onPanUpdate: (_) {
+          if (!_singleTabMovesWindow) return;
+          _singleTabMovesWindow = false;
+          AppWindowScope.controllerOf(context).startDragging();
+        },
+        onPanEnd: (_) => _singleTabMovesWindow = false,
+        onPanCancel: () => _singleTabMovesWindow = false,
         child: RawGestureDetector(
           behavior: HitTestBehavior.translucent,
           gestures: {
