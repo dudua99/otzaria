@@ -18,7 +18,7 @@ Fixes #479
 - `flutter test` על plugin_store_test, plugins_controller_test, plugin_trust_sections_test, plugin_visibility_test, plugin_download_filter_page_test: 210 עברו.
 - `flutter analyze --no-pub --no-fatal-infos` ב-launcher_app: info אחד קיים מראש ב-test/app_session_test.dart, לא קשור.
 - `dart format` על הקבצים שהשתנו.
-- הרצת כל launcher_app: ראו VERDICT.md.
+- הרצה מלאה של launcher_app על Linux: 17 קבצים אחרים נכשלים גם על main בלי השינוי (סביבה), פירוט ב-VERDICT.md.
 
 ### מה לא נבדק
 - לא רץ על Windows אמיתי. התמונות לפני/אחרי צולמו בבדיקת ווידג'ט זמנית על Linux עם DejaVu Sans במקום Segoe UI (הבדיקה לא נכללת בקומיט).
