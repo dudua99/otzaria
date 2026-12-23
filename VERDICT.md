@@ -1,0 +1,14 @@
+READY
+QA of prbody/ots12-fix (Otzaria/opentype_shaper#12). The memory fix is right. I found one regression in the test hook and fixed it: 0002-12-no-flutter-import.patch. PR #15 (head 8269b6a) has exactly the tree of the producer's commit. To update it, run `git am 0002-12-no-flutter-import.patch` on top of 8269b6a. Checked: it applies cleanly and gives the tested tree. 0001-12-squashed.patch is the same final tree as one commit (2b93633, the producer's message), if a single commit is preferred.
+
+The regression: the patch added `import 'package:flutter/foundation.dart' show visibleForTesting;` to lib/src/shaper_font.dart. This is the first flutter import under lib/, and it pulls in dart:ui. The README documents `dart run tool/lifecycle_probe.dart FONT`, which imports the package and runs on the plain Dart VM. With the patch it no longer compiles ("'Image' isn't a type", from flutter/foundation/memory_allocations.dart). On main it runs. The fix (0002) replaces the getter with a top-level `int retainedScratchBytes(ShaperFont font)` in shaper_font.dart. The package library hides it (`export 'src/shaper_font.dart' hide retainedScratchBytes;`), so the public API does not grow. The test imports it from `package:opentype_shaper/src/shaper_font.dart`; the tests already import `src/bindings.dart` this way. No new dependency. (`package:meta` is not a direct dependency, and adding it would change pubspec.)
+
+Checked (Linux, Flutter 3.47.2 = CI matrix pin; font = Otzaria fonts/NotoSerifHebrew-VariableFont_wdth,wght.ttf):
+- Fail on base: main e51083c with only the helper function added: 4 of the 10 scratch tests FAIL (10,500,000 / 5,000,000 B retained, limit 409,600). All 10 pass at the QA head.
+- Logic, line by line: text capacity = 2×units, so a 4096-unit run keeps 8192 and 4097 units frees. Output = 2×requested records (also after the bufferTooSmall retry), so 4096 units keeps 16384. The `finally` also runs on `_check` throws, on retry exhaustion and when calloc fails. The pointers are nulled before free, so dispose() after a release does not free twice. A short run after a release allocates 64 again (one allocation). A steady stream of runs over 4096 units allocates on every run (measured +3–5% by the producer, acceptable).
+- `flutter test` with the font: 84 pass, 1 skip. Without the font: 42 pass, 43 skip (the same as the producer).
+- `dart format --set-exit-if-changed lib test hook tool`: 0 changed. `flutter analyze`: No issues found.
+- `dart run tool/lifecycle_probe.dart <font>` at the QA head: runs. nativeAllocatedDelta 22,176 B over 30 cycles.
+- Open PRs: #14 (ots11, font_subset.dart) merges cleanly with this. #15 is this patch.
+- No ABI, Rust, version, CI or CHANGELOG change.
+Not checked: Windows/macOS/Android. I did not re-measure the latency/RSS numbers (0002 changes only how the test reads the number, not the runtime path). A real Otzaria PDF export was not run.

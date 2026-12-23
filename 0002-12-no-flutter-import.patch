@@ -1,0 +1,147 @@
+From e8bf77afd5bc4aa0884489bd1032654598de154a Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 11:34:10 +0000
+Subject: [PATCH 2/2] test(dart): read the retained scratch without importing
+ flutter in lib
+
+The getter used @visibleForTesting from package:flutter/foundation.dart,
+the first flutter import under lib/. It pulls in dart:ui, so
+`dart run tool/lifecycle_probe.dart` (README) no longer compiled. A
+top-level function, hidden from the package library, gives the test the
+same number.
+---
+ lib/opentype_shaper.dart           |  2 +-
+ lib/src/shaper_font.dart           | 13 +++++++------
+ test/shaper_font_scratch_test.dart | 28 +++++++++++++++++++---------
+ 3 files changed, 27 insertions(+), 16 deletions(-)
+
+diff --git a/lib/opentype_shaper.dart b/lib/opentype_shaper.dart
+index 74aa9d7..8869838 100644
+--- a/lib/opentype_shaper.dart
++++ b/lib/opentype_shaper.dart
+@@ -10,5 +10,5 @@ export 'src/errors.dart';
+ export 'src/font_metrics.dart';
+ export 'src/font_subset.dart';
+ export 'src/shaped_run.dart';
+-export 'src/shaper_font.dart';
++export 'src/shaper_font.dart' hide retainedScratchBytes;
+ export 'src/shaper_library.dart';
+diff --git a/lib/src/shaper_font.dart b/lib/src/shaper_font.dart
+index 8b2de44..ca2328c 100644
+--- a/lib/src/shaper_font.dart
++++ b/lib/src/shaper_font.dart
+@@ -4,13 +4,19 @@ import 'dart:ffi';
+ import 'dart:typed_data';
+ 
+ import 'package:ffi/ffi.dart';
+-import 'package:flutter/foundation.dart' show visibleForTesting;
+ 
+ import 'bindings.dart';
+ import 'errors.dart';
+ import 'font_metrics.dart';
+ import 'shaped_run.dart';
+ 
++/// Bytes of native scratch [font] keeps between [ShaperFont.shape] calls.
++///
++/// For tests only: the package library hides it.
++int retainedScratchBytes(ShaperFont font) =>
++    font._textCapacity * 2 +
++    font._outCapacityRecords * (font._fieldsPerGlyph ?? 0) * 4;
++
+ /// A font registered with the native shaper, ready to shape runs of text.
+ ///
+ /// Registering parses the font's shaping tables once, which is the expensive
+@@ -197,11 +203,6 @@ class ShaperFont {
+   final Map<String, (Pointer<Uint8>, int)> _encodedStrings = {};
+   bool _disposed = false;
+ 
+-  /// Bytes of native scratch this font keeps between [shape] calls.
+-  @visibleForTesting
+-  int get retainedScratchBytes =>
+-      _textCapacity * 2 + _outCapacityRecords * (_fieldsPerGlyph ?? 0) * 4;
+-
+   /// Shapes one run of text.
+   ///
+   /// `script` is an ISO 15924 tag such as `hebr`; leaving it empty lets the
+diff --git a/test/shaper_font_scratch_test.dart b/test/shaper_font_scratch_test.dart
+index 09b1604..1c54514 100644
+--- a/test/shaper_font_scratch_test.dart
++++ b/test/shaper_font_scratch_test.dart
+@@ -1,5 +1,6 @@
+ import 'package:flutter_test/flutter_test.dart';
+ import 'package:opentype_shaper/opentype_shaper.dart';
++import 'package:opentype_shaper/src/shaper_font.dart' show retainedScratchBytes;
+ 
+ import 'shaping_test.dart' show readTestFont;
+ 
+@@ -27,19 +28,28 @@ void main() {
+         final large = 'שָׁלוֹם עוֹלָם ' * 7000;
+ 
+         final short = font.shape('שלום', rtl: true, script: 'hebr');
+-        final shortScratch = font.retainedScratchBytes;
++        final shortScratch = retainedScratchBytes(font);
+         expect(shortScratch, greaterThan(0));
+ 
+         final first = font.shape(large, rtl: true, script: 'hebr');
+         expect(first.glyphCount, greaterThan(large.length ~/ 2));
+-        expect(font.retainedScratchBytes, lessThanOrEqualTo(_maxRetainedBytes));
++        expect(
++          retainedScratchBytes(font),
++          lessThanOrEqualTo(_maxRetainedBytes),
++        );
+ 
+         final shortAgain = font.shape('עולם', rtl: true, script: 'hebr');
+         expect(shortAgain.glyphCount, 4);
+-        expect(font.retainedScratchBytes, lessThanOrEqualTo(_maxRetainedBytes));
++        expect(
++          retainedScratchBytes(font),
++          lessThanOrEqualTo(_maxRetainedBytes),
++        );
+ 
+         final second = font.shape(large, rtl: true, script: 'hebr');
+-        expect(font.retainedScratchBytes, lessThanOrEqualTo(_maxRetainedBytes));
++        expect(
++          retainedScratchBytes(font),
++          lessThanOrEqualTo(_maxRetainedBytes),
++        );
+         expect(second.records, orderedEquals(first.records));
+         expect(
+           font.shape('שלום', rtl: true, script: 'hebr').records,
+@@ -49,21 +59,21 @@ void main() {
+ 
+       test('short words keep reusing one small buffer', () {
+         font.shape('שלום', rtl: true, script: 'hebr');
+-        final scratch = font.retainedScratchBytes;
++        final scratch = retainedScratchBytes(font);
+         for (final word in ['עולם', 'שָׁלוֹם', 'בְּרֵאשִׁית', 'a', 'אדם']) {
+           font.shape(word, rtl: true, script: 'hebr');
+-          expect(font.retainedScratchBytes, scratch);
++          expect(retainedScratchBytes(font), scratch);
+         }
+       });
+ 
+       test('a run of 4096 units keeps its buffers for the next one', () {
+         final text = 'א' * 4096;
+         font.shape(text, rtl: true, script: 'hebr');
+-        final scratch = font.retainedScratchBytes;
++        final scratch = retainedScratchBytes(font);
+         expect(scratch, greaterThan(0));
+         expect(scratch, lessThanOrEqualTo(_maxRetainedBytes));
+         font.shape('ב' * 4096, rtl: true, script: 'hebr');
+-        expect(font.retainedScratchBytes, scratch);
++        expect(retainedScratchBytes(font), scratch);
+       });
+ 
+       test('a large run that fails still frees its scratch', () {
+@@ -79,7 +89,7 @@ void main() {
+           throwsA(isA<ShaperException>()),
+         );
+         expect(
+-          attached.retainedScratchBytes,
++          retainedScratchBytes(attached),
+           lessThanOrEqualTo(_maxRetainedBytes),
+         );
+       });
+-- 
+2.43.0
+
