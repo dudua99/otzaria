@@ -1,0 +1,234 @@
+From d08f3f8fd36eb3665dd100a489e03703d299e7a5 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 09:43:46 +0000
+Subject: [PATCH] =?UTF-8?q?feat(sefaria):=20=D7=A9=D7=95=D7=A8=D7=AA=20"?=
+ =?UTF-8?q?=D7=A9=D7=9D,-"=20=D7=91-sefaria=5Fauthor=5Fchanges.csv=20?=
+ =?UTF-8?q?=D7=9E=D7=A1=D7=99=D7=A8=D7=94=20=D7=9E=D7=97=D7=91=D7=A8=20?=
+ =?UTF-8?q?=D7=A9=D7=92=D7=95=D7=99?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ספריא רושמת לפעמים עורך כמחבר. כך "אברהם דיוויס" נרשם כמחבר של חמישה סידורים ומחזורים. ל-sefaria_author_changes.csv הייתה רק החלפת שם, ולכן לא הייתה דרך להוציא את המחבר בלי לפסול את הספר כולו (authors_blacklist.txt) (#146).
+
+- שורה שהעמודה השנייה שלה היא "-" פירושה: לספר אין מחבר בשם הזה. canonical() מחזיר null, והשם לא נכנס ל-authors, ולכן לא נוצרות שורות author/book_author.
+- שורת המחבר בגוף הספר נשארת בשמה המקורי. הסרה שלה הייתה מזיזה כל קואורדינטה של קישור ידני אחריה.
+- אימות: "-" בעמודה הראשונה נדחה. שם שגם מוסר וגם מוחלף נדחה ("both"). הסרה של יעד של החלפה נדחית ("chains").
+- SefariaCorpusIndex מוסיף למפתחות החסימה רק שמות שלא הוסרו, כמו המייבא.
+
+בדיקות: SefariaAuthorCanonicalNamesTest (4 חדשות), SefariaCanonicalAuthorImportTest (2 חדשות, דרך המייבא והאינדקס האמיתיים).
+---
+ .../SefariaAuthorCanonicalNames.kt            | 21 +++++++++--
+ .../sefariasqlite/SefariaBookPayloadReader.kt | 11 +++---
+ .../manuallinks/SefariaCorpusIndex.kt         |  2 +-
+ .../SefariaAuthorCanonicalNamesTest.kt        | 35 +++++++++++++++++++
+ .../SefariaCanonicalAuthorImportTest.kt       | 33 +++++++++++++++--
+ 5 files changed, 92 insertions(+), 10 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAuthorCanonicalNames.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAuthorCanonicalNames.kt
+index aca03a5e..ed70de7a 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAuthorCanonicalNames.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAuthorCanonicalNames.kt
+@@ -16,22 +16,34 @@ internal const val AUTHOR_CHANGES_FILE = "sefaria_author_changes.csv"
+  * and `סופר, שמעון בן אברהם שמואל בנימין` look far more alike than these two do.
+  * So the pairs are listed by hand, and only the Sefaria side needs them: the
+  * Otzaria corpora are spelled directly in otzaria-library's `metadata.json`.
++ *
++ * A row whose second column is `-` removes the name: Sefaria lists an editor or
++ * translator as the author (SeforimLibrary#146), and the book keeps no author
++ * row for him. The source author line stays in the body, so line coordinates
++ * do not move.
+  */
+ internal class SefariaAuthorCanonicalNames private constructor(
+     private val bySefariaName: Map<String, String>,
+ ) {
+     val size: Int get() = bySefariaName.size
+ 
+-    /** The canonical name for [raw], or [raw] normalized when no row claims it. */
+-    fun canonical(raw: String): String {
++    /**
++     * The canonical name for [raw], or [raw] normalized when no row claims it;
++     * null when a `-` row says the book has no such author.
++     */
++    fun canonical(raw: String): String? {
+         val normalized = normalizeAuthorName(raw)
+-        return bySefariaName[normalized] ?: normalized
++        val mapped = bySefariaName[normalized] ?: return normalized
++        return mapped.takeUnless { it == NO_AUTHOR }
+     }
+ 
+     companion object {
+         /** No CSV in the pinned archive: every name stays as its corpus spells it. */
+         val EMPTY = SefariaAuthorCanonicalNames(emptyMap())
+ 
++        /** The second column that removes the name instead of renaming it. */
++        const val NO_AUTHOR = "-"
++
+         /**
+          * `שם בספריא,שם קנוני` rows, header required.
+          *
+@@ -50,6 +62,9 @@ internal class SefariaAuthorCanonicalNames private constructor(
+             rows.forEachIndexed { index, fields ->
+                 val from = normalizeAuthorName(fields[0])
+                 val to = normalizeAuthorName(fields[1])
++                require(from != NO_AUTHOR) {
++                    "$AUTHOR_CHANGES_FILE row ${index + 2} has '$NO_AUTHOR' as the Sefaria name"
++                }
+                 require(from != to) {
+                     "$AUTHOR_CHANGES_FILE row ${index + 2} maps '$from' to itself"
+                 }
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index fa2c6f1b..a657a781 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -39,7 +39,7 @@ internal class SefariaBookPayloadReader(
+     private val preferredVersions: SefariaPreferredVersions = SefariaPreferredVersions.Empty,
+     // ForDB/sefaria_author_changes.csv, applied to the author line in the body
+     // so it reads exactly as the `author` table does. Identity by default.
+-    private val canonicalAuthorName: (String) -> String = { it },
++    private val canonicalAuthorName: (String) -> String? = { it },
+     // Reviewed fixes to `base_text_titles`; empty, so each schema is read as Sefaria ships it.
+     private val baseTextCorrections: SefariaBaseTextCorrections = SefariaBaseTextCorrections.Empty,
+ ) {
+@@ -320,15 +320,18 @@ internal class SefariaBookPayloadReader(
+         }.orEmpty()
+         // Keep one body line per source author, even when canonical names
+         // coincide. Removing a line shifts every later manual-link coordinate.
+-        val authorLines = authorEntries.map { (he, slug) ->
++        // A removed name (null) keeps its source line; it only leaves the authors.
++        val mappedAuthors = authorEntries.map { (he, slug) ->
+             val displayName = authorTitles.displayName(slug, he)
+-            try {
++            val canonical = try {
+                 canonicalAuthorName(displayName)
+             } catch (e: Exception) {
+                 throw SefariaAuthorMappingException(e)
+             }
++            displayName to canonical
+         }
+-        val authors = authorLines.distinct()
++        val authorLines = mappedAuthors.map { (displayName, canonical) -> canonical ?: displayName }
++        val authors = mappedAuthors.mapNotNull { it.second }.distinct()
+         // Keep every form for blacklist matching — see BookPayload.authorMatchKeys.
+         val authorMatchKeys = (authorEntries.flatMap { (he, slug) ->
+             listOf(he) + authorTitles.allNameForms(slug)
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/manuallinks/SefariaCorpusIndex.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/manuallinks/SefariaCorpusIndex.kt
+index e04940ac..53025ad8 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/manuallinks/SefariaCorpusIndex.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/manuallinks/SefariaCorpusIndex.kt
+@@ -118,7 +118,7 @@ internal class SefariaCorpusIndex private constructor(
+                 // The importer preserves the number of author lines too, so
+                 // body/ref coordinates are identical in both paths.
+                 // Resolve outside parseBookFile: mapping failures must propagate.
+-                val canonicalKeys = payload.authors.map { authorNames.canonical(it) }
++                val canonicalKeys = payload.authors.mapNotNull { authorNames.canonical(it) }
+                 val matchingPayload = payload.copy(
+                     authorMatchKeys = (payload.authorMatchKeys + canonicalKeys).distinct(),
+                 )
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAuthorCanonicalNamesTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAuthorCanonicalNamesTest.kt
+index 38c1a950..b928c87e 100644
+--- a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAuthorCanonicalNamesTest.kt
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaAuthorCanonicalNamesTest.kt
+@@ -3,6 +3,7 @@ package io.github.kdroidfilter.seforimlibrary.sefariasqlite
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFailsWith
++import kotlin.test.assertNull
+ import kotlin.test.assertTrue
+ 
+ class SefariaAuthorCanonicalNamesTest {
+@@ -93,4 +94,38 @@ class SefariaAuthorCanonicalNamesTest {
+         val names = parse("אבן עזרא,אברהם אבן עזרא", "אבן עזרא,אברהם אבן עזרא")
+         assertEquals(1, names.size)
+     }
++
++    @Test
++    fun aDashTargetMeansTheBookHasNoAuthor() {
++        // SeforimLibrary#146: an editor listed by Sefaria as the author. The
++        // book stays; only the author goes.
++        val names = parse("אברהם דיוויס,-", "חיים בן עֲטַר, - ")
++        assertEquals(2, names.size)
++        assertNull(names.canonical("אברהם דיוויס"))
++        assertNull(names.canonical("חיים בן עטר"))
++        assertEquals("אבן עזרא", names.canonical("אבן עזרא"))
++    }
++
++    @Test
++    fun aDashSourceIsRejected() {
++        val error = assertFailsWith<IllegalArgumentException> { parse("-,אברהם אבן עזרא") }
++        assertTrue("-" in error.message.orEmpty())
++    }
++
++    @Test
++    fun removingAndRenamingTheSameNameIsRejected() {
++        val error = assertFailsWith<IllegalArgumentException> {
++            parse("אברהם דיוויס,-", "אברהם דיוויס,רבי אברהם דיוויס")
++        }
++        assertTrue("both" in error.message.orEmpty())
++    }
++
++    @Test
++    fun removingARenameTargetIsAChain() {
++        // 'א->ב' + 'ב,-' would depend on row order, like any other chain.
++        val error = assertFailsWith<IllegalArgumentException> {
++            parse("אבן עזרא,אברהם אבן עזרא", "אברהם אבן עזרא,-")
++        }
++        assertTrue("chains" in error.message.orEmpty())
++    }
+ }
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaCanonicalAuthorImportTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaCanonicalAuthorImportTest.kt
+index fe17572e..c117a3df 100644
+--- a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaCanonicalAuthorImportTest.kt
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaCanonicalAuthorImportTest.kt
+@@ -135,6 +135,35 @@ class SefariaCanonicalAuthorImportTest {
+             assertEquals(original.lines.size, index(root).getValue("lineCount").jsonPrimitive.int)
+         }
+ 
++    @Test
++    fun aRemovedAuthorLeavesTheBookWithoutThatAuthorAndKeepsBodyCoordinates() =
++        withFixture(listOf("שם ראשון", "שם שני")) { root ->
++            writeArchive(root, "$HEADER\nשם ראשון,-\n")
++            val original = read(root).single()
++            assertSucceeded(runWorker(root, "import"))
++            assertSucceeded(runWorker(root, "index"))
++
++            assertEquals(listOf("1"), query(root, "SELECT COUNT(*) FROM book"))
++            assertEquals(listOf("שם שני"), query(root, "SELECT name FROM author"))
++            assertEquals(listOf("1"), query(root, "SELECT COUNT(*) FROM book_author"))
++            // The source author line stays in the body: removing it would shift
++            // every manual-link coordinate after it.
++            val lines = query(root, "SELECT content FROM line ORDER BY lineIndex")
++            assertEquals(original.lines, lines)
++            assertEquals(1, index(root).getValue("accepted").jsonPrimitive.int)
++            assertEquals(original.lines.size, index(root).getValue("lineCount").jsonPrimitive.int)
++        }
++
++    @Test
++    fun removingTheOnlyAuthorKeepsTheBook() = withFixture { root ->
++        writeArchive(root, "$HEADER\nשם ראשון,-\n")
++        assertSucceeded(runWorker(root, "import"))
++        assertEquals(listOf("1"), query(root, "SELECT COUNT(*) FROM book"))
++        assertEquals(listOf("0"), query(root, "SELECT COUNT(*) FROM author"))
++        assertEquals(listOf("0"), query(root, "SELECT COUNT(*) FROM book_author"))
++        assertEquals(listOf("שם ראשון"), query(root, "SELECT content FROM line WHERE lineIndex=1"))
++    }
++
+     @Test
+     fun canonicalAndOriginalBlacklistNamesAreBlockedInBothPipelines() {
+         // The first case needs the canonical key; the second needs the original
+@@ -186,10 +215,10 @@ class SefariaCanonicalAuthorImportTest {
+         assertSame(failure, error.cause)
+     }
+ 
+-    private fun reader(canonical: (String) -> String = { it }) =
++    private fun reader(canonical: (String) -> String? = { it }) =
+         SefariaBookPayloadReader(Json { ignoreUnknownKeys = true }, Logger.withTag("CanonicalAuthorTest"), canonicalAuthorName = canonical)
+ 
+-    private fun read(root: Path, canonical: (String) -> String = { it }): List<BookPayload> = runBlocking {
++    private fun read(root: Path, canonical: (String) -> String? = { it }): List<BookPayload> = runBlocking {
+         val reader = reader(canonical)
+         val schemas = root.resolve("schemas")
+         reader.readBooksInParallel(root.resolve("json"), schemas, reader.buildSchemaLookup(schemas))
+-- 
+2.43.0
+
