@@ -17,3 +17,4 @@ next: full run at 1280x800 + 1024x700, push qa-shots/7421s-real + prbody/7421s-s
 done: prbody/7421s-shots 32d6300df27f4dcee44533743025069e85d1c1bc (shots qa-shots/7421s-real f7a58962f) 2026-12-23T07:17:28Z
 2026-12-23T07:34:03Z reopened: another worker (claim/shots-7421s) reports Tur OC tooltip ~600px and off-screen; my Rambam text has nikud (narrow). Adding Tur scenarios (integration_test/shots_7421t_test.dart), will update prbody/7421s-shots (fast-forward) + qa-shots/7421s-real2
 heartbeat: 2026-12-23T07:48:08Z Tur run in progress: 1280x800 cut row tooltip 480x599 below the row, 196px off the bottom
+done (corrected): prbody/7421s-shots b99f98ef3599e777f64b555b300cd62a6dcab5e7 — reply = prbody/7421s-shots2 2026-12-23T08:02:19Z
