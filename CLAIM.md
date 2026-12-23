@@ -5,3 +5,4 @@ instructions: FIX.md + notes/7961c.md
 wip: wip/fix-7961c (not yet)
 next: read prbody/7961b-fix harness, get v44 DB, verify scenario B on dev
 progress 2026-12-23T07:10:22Z: setting up Linux real-app build (SHOTS.md) + v44 library; harness base = wip/shots-7961r (shots_7961r_test.dart)
+progress 2026-12-23T07:13:33Z: env ready (WPE+lunar libs+libjpeg62, v44 lib verified sha, Xvfb). Running: base worktree upstream/dev 5d9aabf7e + integration_test/shots_7961c_test.dart (harness = wip/shots-7961r adapted: B matrix 3 views x 100/125/150% x B1 fresh, B2 שיח->שיט with Tur tab open, B3 תרע->שיט). next: collect RESULTS lines, push qa-shots/7961c-real + prbody/7961c-fix
