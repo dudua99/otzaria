@@ -13,3 +13,5 @@ done so far:
 - test/shaper_font_scratch_test.dart fails on base (retained 10,500,000 B after 105k-unit run), passes after fix; full suite 82 pass; analyze/format clean
 - fix: _shapeUncached wraps _shapeIntoScratch in try/finally _releaseLargeScratch (text cap > 8192 units / out > 16384 records freed)
 next: measurements (short-word latency, large-run latency, RSS), then patch + BODY/VERDICT -> prbody/ots12-fix
+
+done: prbody/ots12-fix 5d51bc8 (2026-12-23T11:29:01Z); final commit wip/fix-ots12-final b7a3061
