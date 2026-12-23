@@ -10,3 +10,4 @@ next: read delta apply code at tag 0.9.98 vs dev, linksRange fallback caching
 - linksRange fallback at 0.9.98.3/dev = temp isolate query (NOT empty list) -> note point 4 suspicion does not hold as stated.
 - downloading v42 db parts + patch-v42-v44 (64MB) + v44 to /home/user/data (asset names seforim-schema7.db.zst.part-000/001)
 next: apply patch-v42-v44 to v42 with 0.9.98.3 PatchApplier, simulate WAL-left state, compare link tables vs v44
+2026-12-23T15:21:39Z heartbeat: running repro (0.9.98.3 worktree /home/user/old, test/zz/repro_test.dart, local harness): v42 + patch-v42-v44 in WAL, cleanup skipped, probe links. probe of 0.9.98.3 code on clean v42 vs v44 (68 books): no drop.
