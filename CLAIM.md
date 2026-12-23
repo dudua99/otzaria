@@ -8,3 +8,4 @@ done so far:
 - #436: PC vectors CURRENT+PREVIOUS: Otzaria app dev bae402b4e (#2467) retires PREVIOUS after open; engine retire_previous_semantic_generation since 7.2.0
 - #427: mirror keeps 10 releases; #386 292cc1f (6.12) drops jump patches
 next: download flutter 3.47.2, run plugins_manager #335 tests on main + v0.30.0 scenario test; write prbody/offB-fix
+done: prbody/offB-fix b2a774bc4 (2026-12-23T10:38:56Z)
