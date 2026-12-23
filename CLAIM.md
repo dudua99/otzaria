@@ -8,3 +8,5 @@ done so far:
 - D in progress: LinkTargetReportContext.missingLink, dialog mode (no choice, optional target), menu 'דווח על שגיאה' > 'קישור חסר כאן' in main reader (combined_book_screen), saved-report edit; tests in link_target_report_dialog_test + report_menu_entry_test pass
 - env: apt libgtk-3-dev etc needed for flutter test
 next: final suite running (/tmp/w/ft_F.log), then push fix branches + prbody/7372w-fix (BODY-C/BODY-D/VERDICT/REPORT-shots drafted); shots pushed qa-shots/7372w-real 7b62b614a
+
+done: prbody/7372w-fix 46c589380 (branches feat/link-report-problem-field-7976s bdd9cb1b4, feat/report-missing-link-7372 55393a38d; shots qa-shots/7372w-real 7b62b614a)
