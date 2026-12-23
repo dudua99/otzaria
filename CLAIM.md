@@ -30,3 +30,7 @@ takeover: 2026-12-23T13:28:49Z from e61f77c40 by worker 99-U10 (new run)
 update 2026-12-23T13:35:00Z:
 wip: wip/fix-8036a-v2 c786911b2 (commit 3: old-rule tests adapted; _SelectingTextBookBloc applies UpdateSelectedIndex in the #1516 group)
 next: run actions test file on branch + 35 related files branch/base; part 2 focus check
+update 2026-12-23T13:40:48Z:
+wip: wip/fix-8036a-v2 0d661bd18 — decision: adapt old-rule tests (#1516 group uses _SelectingTextBookBloc that applies UpdateSelectedIndex like the real bloc; #3909 expects tapped+21; #6022 off-screen selected -> [top]). #1516 group: 10/10 pass.
+running: 35 related files (git grep -l 'text_book_screen.dart|navNextSegment|navPreviousSegment|_scrollByLines' -- test) on branch and base (worktree of upstream/dev)
+next: counts; part 2 focus check (library search field focused -> open -> arrow); BODY/VERDICT
