@@ -1,0 +1,36 @@
+[8051r] +0ms route=AB delay=3000 book=בראשית reps=2
+[8051r] +2236ms App up; tabs=[*בראשית(TextBookInitial)]
+[8051r] +15296ms rail labels [ספרייה=2, איתור=1, חיפוש=1] focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +16425ms A1 before ctrl+o: loaded=false tabs=[]
+[8051r] +17857ms A1 dialog=true loadedAtTyping=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +18624ms A1 after 123: field="123" loaded=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +22337ms A1 book loaded=true; focus after load: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +23218ms A1 RESULT field="123456" dialogOpen=true focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary => KEPT
+[8051r] +24324ms A1 after Escape: dialogOpen=false focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +25073ms A1 after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +26457ms A1 after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +28453ms A2 before ctrl+o: loaded=false tabs=[]
+[8051r] +29285ms A2 dialog=true loadedAtTyping=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +30066ms A2 after 123: field="123" loaded=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +33994ms A2 book loaded=true; focus after load: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +34950ms A2 RESULT field="123456" dialogOpen=true focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary => KEPT
+[8051r] +35966ms A2 after Escape: dialogOpen=false focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +36631ms A2 after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +37887ms A2 after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +39759ms B1 before ctrl+shift+f: loaded=false tabs=[]
+[8051r] +40764ms B1 dialog=true loadedAtTyping=false focus: label="null" inFindRef=false inSearch=true editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +41354ms B1 after 123: field="123||0" loaded=false focus: label="null" inFindRef=false inSearch=true editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +45697ms B1 book loaded=true; focus after load: label="null" inFindRef=false inSearch=true editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +46472ms B1 RESULT field="123456||0" dialogOpen=true focus: label="null" inFindRef=false inSearch=true editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary => KEPT
+[8051r] +47486ms B1 after Escape: dialogOpen=false focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +48170ms B1 after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +49341ms B1 after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +51260ms B2 before ctrl+shift+f: loaded=false tabs=[]
+[8051r] +52228ms B2 dialog=true loadedAtTyping=false focus: label="null" inFindRef=false inSearch=true editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +52876ms B2 after 123: field="123||0" loaded=false focus: label="null" inFindRef=false inSearch=true editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +56925ms B2 book loaded=true; focus after load: label="null" inFindRef=false inSearch=true editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +57786ms B2 RESULT field="123456||0" dialogOpen=true focus: label="null" inFindRef=false inSearch=true editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary => KEPT
+[8051r] +58906ms B2 after Escape: dialogOpen=false focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +59485ms B2 after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +60689ms B2 after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +61520ms finished

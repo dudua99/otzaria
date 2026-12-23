@@ -162,10 +162,24 @@ Future<void> _attempt(WidgetTester tester, String tag, String kind) async {
   await _x('key $key');
   final opened = await _waitUntil(
     tester,
-    () => _dialog(kind).evaluate().isNotEmpty,
-    timeout: const Duration(seconds: 5),
+    () => find
+        .descendant(of: _dialog(kind), matching: find.byType(EditableText))
+        .evaluate()
+        .isNotEmpty,
+    timeout: const Duration(seconds: 10),
   );
   await _pumpFor(tester, const Duration(milliseconds: 150));
+  if (!opened) {
+    final texts = [
+      for (final e in find
+          .descendant(of: find.byType(Dialog), matching: find.byType(Text))
+          .evaluate()
+          .take(12))
+        (e.widget as Text).data,
+    ];
+    _note('$tag no field in dialog; dialogs=${find.byType(Dialog).evaluate().length} '
+        'kindDialog=${_dialog(kind).evaluate().length} texts=$texts');
+  }
   _note('$tag dialog=$opened loadedAtTyping=${_currentLoaded(tester)} '
       'focus: ${_focusDesc()}');
   await _x('type --delay 60 123');
@@ -191,7 +205,14 @@ Future<void> _attempt(WidgetTester tester, String tag, String kind) async {
     await _x('key Escape');
     await _pumpFor(tester, const Duration(milliseconds: 800));
   }
-  _note('$tag after Escape: dialogOpen=${_dialog(kind).evaluate().isNotEmpty} focus: ${_focusDesc()}');
+  final stuck = _dialog(kind).evaluate().isNotEmpty;
+  _note('$tag after Escape: dialogOpen=$stuck focus: ${_focusDesc()}');
+  if (stuck) {
+    // Escape did not reach the dialog: close it by code for the next attempt.
+    Navigator.of(_dialog(kind).evaluate().first).pop();
+    await _pumpFor(tester, const Duration(milliseconds: 800));
+    _note('$tag closed by code (Escape did not close it); focus: ${_focusDesc()}');
+  }
 }
 
 Future<void> _afterCloseBookKeys(WidgetTester tester, String tag) async {
@@ -301,7 +322,24 @@ void main() {
       return;
     }
 
-    for (final kind in ['findref', 'search']) {
+    if (_route == 'N') {
+      // No dialog: the book must still take the keyboard after it loads.
+      for (var r = 1; r <= _reps; r++) {
+        _tabs(tester).add(CloseAllTabs());
+        await _pumpFor(tester, const Duration(seconds: 1));
+        // ignore: use_build_context_synchronously
+        bookOpenCoordinatorOf(ctx, fromLibrary: true).openBook(book, 0, '');
+        await _waitUntil(tester, () => _currentLoaded(tester));
+        await _pumpFor(tester, const Duration(milliseconds: 1500));
+        final inReader = _focusDesc();
+        _note('N$r after load (no dialog): focus: $inReader => '
+            '${inReader.contains('ProgressiveScroll') || inReader.contains('TextBookBloc') ? 'READER' : 'NOT-READER'}');
+        await _afterCloseBookKeys(tester, 'N$r');
+      }
+      _note('finished');
+      return;
+    }
+    for (final kind in const String.fromEnvironment('KINDS', defaultValue: 'findref,search').split(',')) {
       for (var r = 1; r <= _reps; r++) {
         final tag = '${kind == 'search' ? 'B' : 'A'}$r';
         _tabs(tester).add(CloseAllTabs());
