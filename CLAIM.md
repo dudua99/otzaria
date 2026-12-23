@@ -3,3 +3,4 @@ instructions: QA.md + notes/new2312d.md section 8012s
 wip: none
 next: checkout fix/sibling-commentators-by-year-8012 @ 560712bae, run QA checks
 heartbeat 2026-12-23T15:24:40Z: read diff+BODY; running test branch/base
+heartbeat 0.000000Theartbeat 2026-12-23T15:29:43Z: pushed 7f04d5864 (2 async-path tests) to branch; running 183 related files branch+base
