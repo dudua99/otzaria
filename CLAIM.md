@@ -13,3 +13,5 @@ done so far:
 - found: reason text stored translated -> stale after AppL10n.use; reworked to store error, new test fails on original patch
 next: related suites qa vs base, then format-patch + prbody/offD-qa
 heartbeat: 2026-12-23T11:25:25Z
+done: prbody/offD-qa a1ac2ba6df5eb4681480e40b2257d39c784a2a03 (READY + 0002 language fix)
+time: 2026-12-23T11:30:04Z
