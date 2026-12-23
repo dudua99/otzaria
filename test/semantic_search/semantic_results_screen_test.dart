@@ -59,6 +59,7 @@ import 'package:otzaria_search_engine/otzaria_search_engine.dart'
     show
         SemanticResultSource,
         SemanticSearchResult,
+        SemanticVote,
         MergedSibling,
         TextStatus,
         ResultsOrder,
@@ -1890,6 +1891,94 @@ void main() {
     expect(harness.source.fetches, isEmpty);
     expect(harness.recorder.total, 0);
   });
+
+  // PROBE #7948: מניין העץ בחיפוש החכם = מתוך התוצאות שמוצגות כעת (30), ולחיצה
+  // על קטגוריה מריצה חיפוש חדש בתוכה שמחזיר 30 חדשות.
+  testWidgets('PROBE 7948: מדרש (1) הופך ל-30 אחרי לחיצה', (tester) async {
+    final library = Library(categories: []);
+    for (var i = 1; i <= 60; i++) {
+      library.books.add(
+        TextBook(id: i, title: 'ספר $i', categoryPath: '/הלכה'),
+      );
+    }
+    for (var i = 101; i <= 160; i++) {
+      library.books.add(
+        TextBook(id: i, title: 'ספר $i', categoryPath: '/מדרש'),
+      );
+    }
+    final source = _FacetSource([
+      for (var i = 1; i <= 29; i++) resultItem(i),
+      resultItem(101),
+      for (var i = 30; i <= 60; i++) resultItem(i),
+      for (var i = 102; i <= 160; i++) resultItem(i),
+    ]);
+    final harness = await pumpScreen(
+      tester,
+      library: library,
+      injectedSource: source,
+      initialOptions: const SemanticQueryOptions(query: 'כבוד אב'),
+    );
+    SemanticFacetFiltering tree() => tester.widget<SemanticFacetFiltering>(
+      find.byType(SemanticFacetFiltering, skipOffstage: false),
+    );
+    String shown() => tester
+        .widget<Text>(find.byKey(const ValueKey('semantic-results-count')))
+        .data!;
+    // ignore: avoid_print
+    print(
+      'PROBE before: counts=${tree().facetCounts['/']} '
+      'midrash=${tree().facetCounts['/מדרש']} '
+      'halacha=${tree().facetCounts['/הלכה']} shown="${shown()}" '
+      'engineTotal=${harness.tab.resultsBloc.state}',
+    );
+    expect(tree().facetCounts['/מדרש'], 1);
+    expect(tree().facetCounts['/'], 30);
+    tree().onSetFacet('/מדרש');
+    await settle(tester);
+    // ignore: avoid_print
+    print(
+      'PROBE after: facets=${source.requestedFacets} '
+      'midrash=${tree().facetCounts['/מדרש']} shown="${shown()}"',
+    );
+    expect(source.requestedFacets.last, ['/מדרש']);
+    expect(tree().facetCounts['/מדרש'], 30);
+  });
+}
+
+class _FacetSource extends FakeResultsSource {
+  _FacetSource(List<SemanticResultItem> all) : _all = all, super(items: all);
+  final List<SemanticResultItem> _all;
+  final requestedFacets = <List<String>>[];
+  @override
+  Future<SemanticResultsPage?> fetch(
+    SemanticQueryOptions options, {
+    required int offset,
+    required int limit,
+    List<SemanticVote> votes = const [],
+    void Function()? onSearching,
+  }) async {
+    requestedFacets.add(options.facets);
+    final inMidrash = options.facets.contains('/מדרש');
+    final all = [
+      for (final item in _all)
+        if (!inMidrash || int.parse(item.filePath.substring(3)) > 100) item,
+    ];
+    final page = all.skip(offset).take(limit).toList();
+    onSearching?.call();
+    return SemanticResultsPage(
+      items: page,
+      hasMore: offset + page.length < all.length,
+      sessionRestarted: false,
+      executedMode: 'hybrid',
+      semanticAvailable: true,
+      latencyMs: 1,
+      totalCount: all.length,
+      lexicalTotalCount: all.length,
+      countsAreExact: false,
+      truncated: false,
+      candidateWindowTruncated: false,
+    );
+  }
 }
 
 /// מחכה לעבודה האסינכרונית האמיתית (פענוח הספר) ולפריימים שאחריה.
