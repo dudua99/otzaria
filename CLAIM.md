@@ -8,3 +8,4 @@ done so far:
 - root cause: 8bd12d9cb two-phase load + mergeHebrewBooksIntoLibrary copies categories; grid key PageStorageKey(category) (89e449aca) object identity
 - fix ea55de908: key by category.path (grid, search grid, CategoryPreviewPanel); test passes
 next: related suites test/library -j 1 branch vs base, analyze, ui_lint, merge-tree, BODY/VERDICT (shots: no visual change in look; maybe frame proof)
+done: prbody/7050h-fix b232523 (branch fix/library-hebrewbooks-second-phase-7050 @ ea55de908) 2026-12-23T07:17:28Z
