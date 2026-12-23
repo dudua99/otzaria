@@ -16,3 +16,4 @@ update 2026-12-23T12:17:33Z:
 done so far: branch feat/tab-drop-new-window-7119 @ ee05590a2 pushed (test 93867f1cd + fix); new tests pass (pane_drop_target 51, integration 21)
 running: related 34 test files -j 1 on branch (log /tmp/w/branch_tests.log), then on base worktree
 next: base run, ui_lint, merge-tree vs open PRs, BODY/VERDICT
+done: prbody/7119n-fix be35566fdead977327da80b7b9f9e52d7a4459cd (2026-12-23T12:31:29Z); branch feat/tab-drop-new-window-7119 @ ee05590a2; REAL SHOTS NEEDED noted (may follow in qa-shots/7119-real)
