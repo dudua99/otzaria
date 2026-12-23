@@ -38,3 +38,7 @@ update 2026-12-23T13:46:48Z:
 running: real-app focus check (part 2): Linux build of wip head 0d661bd18 in a worktree + harness integration_test/focus_8036_test.dart (scenarios: Enter in library search field / double click card / single click; then ← ← → and log selectedIndex+focus). Env per notes/linuxshots/SHOTS.md (WPE SDK + lunar libs + libjpeg62, clang-14, DB v41). Re-run: flutter test integration_test/focus_8036_test.dart -d linux --dart-define=SHOTS_DIR=/tmp/w/shots
 also running: 35 related unit test files branch/base
 next: read [F8036] log; BODY/VERDICT
+update 2026-12-23T14:01:38Z:
+done: 35 related files: branch 661 pass 0 fail; base 656 pass 0 fail (+5 = new #8036 tests).
+part 2 REPRODUCED in the real Linux app (fix branch): library search 'מסילת ישרים' -> ↓ (card focused, preview) -> Enter opens the book; then ← ← → select nothing (selected null -> null), focus is an unlabeled FocusNode outside the reader. The reader's plain-arrow keys live only in CombinedView/SimpleTextViewer onKeyEvent (_handleSideArrowNavigation); global handler has Alt+↑/↓ only.
+next: find which node holds the focus after open (harness logs ancestor chain), fix the root so the reader gets the focus, test, rerun.
