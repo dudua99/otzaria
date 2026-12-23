@@ -13,3 +13,4 @@ next: run scratch test on branch and base; if real, fix with a distinct search k
 heartbeat: 2026-12-23T07:26:27Z
 - CONFIRMED regression: search-results grid opens at the category grid's offset (300 instead of 0) on the branch; passes on dev. Test 3535ca9de + fix (local 74216215b: PageStorageKey(('search', path))) — pushed to wip/qa-7050h (fix commit there has an older subject, final = 74216215b reworded)
 next: test/library branch vs base running (/root/dl/suite_*.log), then analyze/format/ui_lint, merge-tree vs open PRs, push to fix/library-hebrewbooks-second-phase-7050, prbody/7050h-qa
+done: prbody/7050h-qa 3605e5e74c5aa58528fd78b4ce04e99b1de72f29 (branch head 74216215b) 2026-12-23T07:32:22Z
