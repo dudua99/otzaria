@@ -30,3 +30,6 @@ next: fix (dialog seeds _shownRefs from the bloc state; dispose clears only a pe
 
 update 2026-12-23T15:52:10Z (99-U7): fix done, 3 new tests pass. commits (base dev 21adc85ec): test 74592a9fc, format 207175979, fix fa070b12a -> wip/fix-8038f-r2. RUNNING test/find_ref + plugin find-ref tests (105 files, bash /tmp/w/s8038.sh pattern: flutter test -j 4) branch then dev.
 next: counts, ui_lint, merge-tree vs open PRs, real shots? (provider-less learned order), prbody.
+
+update 2026-12-23T16:12:16Z (99-U7): branch fix/find-ref-reopen-flicker-8038 @ 0dbb71a1c pushed (test, format, fix; refresh no longer emits Loading). real app dev: reopen after opening a result -> rows=0 + spinner ~0.9s; branch: rows=5 every frame. RUNNING branch suite again (bloc changed).
+next: rerun AFTER real app with final code, push qa-shots/8038-real, prbody/8038f-fix.
