@@ -8,14 +8,13 @@ import { getCorrectionsConfig } from './config.js';
 import { handleReportingErrorsPost } from './reporting-handler.js';
 import { notifyReportByEmail } from './report-email.js';
 import { computeContentDigest } from './ocj1.js';
-import { REPORTING_ERRORS_RECIPIENT, SEFARIA_ERRORS_RECIPIENT, SOURCE_EMAIL_MAPPING } from '../errorReportLogic.js';
+import { REPORTING_ERRORS_RECIPIENT } from '../errorReportLogic.js';
 
 const fixture = JSON.parse(readFileSync(new URL('../../../docs/text-corrections/fixtures/link_target_report_schema2.json', import.meta.url)));
 const config = getCorrectionsConfig({
   CORRECTIONS_VERIFY_ENABLED: '1', CORRECTIONS_VERIFY_URL: 'http://127.0.0.1:9', CORRECTIONS_VERIFY_SECRET: 'test',
   DICTA_LIBRARY_GITHUB_TOKEN: 'test',
 }, { publishMode: 'pr' });
-const now = new Date('2026-12-02T12:00:00Z');
 const smtp = { SMTP_HOST: 'test.invalid', SMTP_PORT: '587', SMTP_USER: 'test', SMTP_PASS: 'test', SMTP_FROM: 'sender@example.org' };
 const previousSmtp = Object.fromEntries(Object.keys(smtp).map((key) => [key, process.env[key]]));
 let db;
