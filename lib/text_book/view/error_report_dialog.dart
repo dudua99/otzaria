@@ -1547,9 +1547,9 @@ class _TabbedReportDialogState extends State<TabbedReportDialog> {
       title: context.settingsText(
         widget.linkContext == null
             ? 'דיווח על טעות בספר'
-            : widget.linkContext!.containsKey('targetBook')
-            ? 'הצעת יעד מדויק לקישור'
-            : 'דיווח על קישור חסר',
+            : _isMissingLinkContext(widget.linkContext!)
+            ? 'דיווח על קישור חסר'
+            : 'הצעת יעד מדויק לקישור',
       ),
       subtitle: widget.bookTitle,
       subtitleMaxLines: 1,
@@ -1697,6 +1697,10 @@ class RegularReportTab extends StatefulWidget {
 
 const String _sendShortcut = 'ctrl+enter';
 
+/// "קישור חסר כאן": בהקשר אין קישור קיים (חוזה §2.6.1).
+bool _isMissingLinkContext(Map<String, dynamic> context) =>
+    !context.containsKey('targetBook');
+
 /// מה המשתמש מדווח על קישור (#7976), כשדה `link_problem` בדיווח (חוזה §2.6.1).
 /// רק בהגדרת היעד הנכון נדרש יעד.
 enum LinkProblem {
@@ -1786,9 +1790,8 @@ class _RegularReportTabState extends State<RegularReportTab> {
 
   bool get _isLinkTarget => widget.linkContext != null;
 
-  /// "קישור חסר כאן": בהקשר אין קישור קיים (חוזה §2.6.1).
   bool get _isMissingLink =>
-      _isLinkTarget && !widget.linkContext!.containsKey('targetBook');
+      _isLinkTarget && _isMissingLinkContext(widget.linkContext!);
 
   bool get _isCorrection => !_isLinkTarget && widget.correctionTemplate != null;
 
