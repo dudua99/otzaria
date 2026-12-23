@@ -1,0 +1,300 @@
+From 9555a315b367a58f520102b0892e4fb75d939552 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 12:33:25 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=93=D7=99=D7=95=D7=95=D7=97=20=D7=A2=D7=9C?=
+ =?UTF-8?q?=20=D7=A7=D7=99=D7=A9=D7=95=D7=A8:=20=D7=A1=D7=95=D7=92=20?=
+ =?UTF-8?q?=D7=94=D7=91=D7=A2=D7=99=D7=94=20link=5Fproblem=20(=D7=96=D7=94?=
+ =?UTF-8?q?=20=D7=9C=D7=90=20=D7=A7=D7=99=D7=A9=D7=95=D7=A8=20/=20=D7=94?=
+ =?UTF-8?q?=D7=A7=D7=99=D7=A9=D7=95=D7=A8=20=D7=9C=D7=90=20=D7=A0=D7=9B?=
+ =?UTF-8?q?=D7=95=D7=9F)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+שדה רשות link_problem בדיווח link_target: target (ברירת המחדל, כמו היום),
+not_a_link ו-wrong_target. בשני האחרונים proposed_target רשות.
+- דיווח בלי השדה: אותה חתימה, אותה רשומה ואותה תשובה כמו קודם.
+- השדה נכנס לחתימה רק כשאינו target; נשמר כ-linkProblem רק אז.
+- תשובה: link_problem_supported: true, כדי שהתוכנה לא תסמן דיווח כזה כנשלח מול שרת ישן.
+- המייל ומסך הניהול מציגים את סוג הבעיה בעברית, ו'לא צוין' כשאין יעד.
+הניתוב (אוצריא בלבד), email_only והחסימות מול שירות הבדיקה והמפרסם לא השתנו.
+---
+ src/app/library/corrections/[id]/page.jsx |  3 ++-
+ src/app/library/corrections/page.jsx      |  3 ++-
+ src/lib/corrections/intake.js             |  4 +++-
+ src/lib/corrections/link-target.js        | 27 +++++++++++++++++++++--
+ src/lib/corrections/ocj1.js               | 10 ++++++++-
+ src/lib/corrections/payload.js            |  6 +++--
+ src/lib/corrections/reporting-handler.js  |  3 +++
+ src/lib/corrections/volunteer.js          |  3 ++-
+ src/lib/errorReportLogic.js               |  7 ++++--
+ src/models/ErrorReport.js                 |  2 ++
+ 10 files changed, 57 insertions(+), 11 deletions(-)
+
+diff --git a/src/app/library/corrections/[id]/page.jsx b/src/app/library/corrections/[id]/page.jsx
+index 78cb802a..83373a7d 100644
+--- a/src/app/library/corrections/[id]/page.jsx
++++ b/src/app/library/corrections/[id]/page.jsx
+@@ -17,6 +17,7 @@ import { proposedLineFor } from '@/lib/corrections/unified-diff'
+ import { errorText } from '@/lib/corrections/error-text'
+ import { githubFileUrl } from '@/lib/corrections/github-link'
+ import { reportedLinePick } from '@/lib/corrections/reported-line'
++import { reportKindLabel } from '@/lib/corrections/link-target'
+ 
+ const SOURCE_STATUS = {
+   exact: 'אותר בדיוק',
+@@ -205,7 +206,7 @@ function CorrectionReport({ id }) {
+           <LabelChips labels={report.labels} />
+         </div>
+         <div className="text-xs text-on-surface/60 flex flex-wrap gap-x-4">
+-          <span>{report.kind === 'text_correction' ? 'הצעת תיקון' : 'דיווח חופשי'}</span>
++          <span>{reportKindLabel(report.kind, report.linkProblem)}</span>
+           <span dir="ltr">{report.sourceFolder}</span>
+           {Number.isSafeInteger(report.location?.lineIndex) && <span>שורה {report.location.lineIndex + 1} (לפי הדיווח)</span>}
+           <span>גרסת ספרייה: {report.location?.libraryBuildId || report.libraryVersion}</span>
+diff --git a/src/app/library/corrections/page.jsx b/src/app/library/corrections/page.jsx
+index b1249348..9afc0aee 100644
+--- a/src/app/library/corrections/page.jsx
++++ b/src/app/library/corrections/page.jsx
+@@ -8,6 +8,7 @@ import LoadingSpinner from '@/components/ui/LoadingSpinner'
+ import { HANDOFF_REASON_LABELS } from '@/lib/corrections/states'
+ import { buildQueueQuery, FILTERS_KEY, HIDDEN_KEY, writeNavList } from '@/lib/corrections/queue-nav'
+ import { mineCountLabel } from '@/lib/corrections/tabs'
++import { reportKindLabel } from '@/lib/corrections/link-target'
+ 
+ const VIEWS = [
+   { id: 'queued', label: 'פנויים ובטיפולי' },
+@@ -300,7 +301,7 @@ export default function CorrectionsListPage() {
+                   <div className="min-w-0">
+                     <div className="font-bold text-on-surface truncate">{r.bookTitle} <span className="font-normal text-on-surface/60">— {r.currentRef}</span></div>
+                     <div className="text-xs text-on-surface/60 mt-0.5 flex flex-wrap gap-x-3">
+-                      <span>{r.kind === 'text_correction' ? 'הצעת תיקון' : 'דיווח חופשי'}</span>
++                      <span>{reportKindLabel(r.kind, r.linkProblem)}</span>
+                       <span dir="ltr">{r.sourceFolder}</span>
+                       <span>גרסת ספרייה: {r.libraryVersion || 'לא ידועה'}</span>
+                       <span>{STATE_LABELS[r.state] || r.state}</span>
+diff --git a/src/lib/corrections/intake.js b/src/lib/corrections/intake.js
+index 0906ce08..b2c5d5e0 100644
+--- a/src/lib/corrections/intake.js
++++ b/src/lib/corrections/intake.js
+@@ -57,6 +57,7 @@ function buildDoc({ legacy, validated, config, now }) {
+   if (validated.kind === 'link_target') {
+     doc.linkContext = validated.linkContext;
+     doc.proposedTarget = validated.proposedTarget;
++    if (validated.linkProblem !== 'target') doc.linkProblem = validated.linkProblem;
+   }
+ 
+   const plan = planIntakeRouting({
+@@ -111,7 +112,8 @@ function matchesLinkReport(existing, validated) {
+   if (validated.kind !== 'link_target' || existing.reportKind !== 'link_target'
+     || validated.schemaVersion !== 2 || existing.schemaVersion !== 2
+     || existing.contentDigest !== validated.contentDigest || !existing.linkContext
+-    || existing.proposedTarget !== validated.proposedTarget) return false;
++    || existing.proposedTarget !== validated.proposedTarget
++    || (existing.linkProblem ?? 'target') !== validated.linkProblem) return false;
+ 
+   try {
+     return canonicalJson(existing.linkContext) === canonicalJson(validated.linkContext);
+diff --git a/src/lib/corrections/link-target.js b/src/lib/corrections/link-target.js
+index 308047b3..4066908f 100644
+--- a/src/lib/corrections/link-target.js
++++ b/src/lib/corrections/link-target.js
+@@ -1,6 +1,26 @@
+ /** Captured link evidence is reviewed by a maintainer; it never authorizes a text edit. */
+ export const LINK_TARGET_KIND = 'link_target';
+ 
++/**
++ * What is wrong with the link. "target" (also an absent field) is the original report: a link with
++ * a proposed exact target. The other values may come without a proposed target.
++ */
++export const LINK_PROBLEMS = ['target', 'not_a_link', 'wrong_target'];
++export const linkProblemOf = (raw) => raw?.link_problem ?? 'target';
++
++/** Plain Hebrew for the e-mail and the admin screen. */
++export const LINK_PROBLEM_LABELS = {
++  target: 'הצעת יעד מדויק לקישור',
++  not_a_link: 'זה לא קישור (יש להסיר את הקישור)',
++  wrong_target: 'הקישור לא נכון',
++};
++
++/** Kind label of a report in the admin screens. */
++export function reportKindLabel(kind, linkProblem) {
++  if (kind === LINK_TARGET_KIND) return `דיווח על קישור: ${LINK_PROBLEM_LABELS[linkProblem ?? 'target'] ?? linkProblem}`;
++  return kind === 'text_correction' ? 'הצעת תיקון' : 'דיווח חופשי';
++}
++
+ const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+ const closed = (value, keys) => object(value) && Object.keys(value).every((key) => keys.includes(key));
+ const optionalString = (value, max) => value == null || (typeof value === 'string' && value.length <= max);
+@@ -48,8 +68,11 @@ function anchor(value, source, coordinateSpace) {
+ 
+ /** Preserve exact evidence, including UTF-16 positions and the distinction between raw and visible text. */
+ export function validateLinkTarget(raw) {
++  const linkProblem = linkProblemOf(raw);
++  if (!LINK_PROBLEMS.includes(linkProblem)) return fail('invalid_link_problem');
+   if (typeof raw.proposed_target === 'string' && raw.proposed_target.length > 2000) return fail('proposed_target_too_long', 413);
+-  if (!nonblank(raw.proposed_target, 2000)) return fail('proposed_target_required');
++  if (linkProblem === 'target' && !nonblank(raw.proposed_target, 2000)) return fail('proposed_target_required');
++  if (!optionalString(raw.proposed_target, 2000)) return fail('invalid_proposed_target');
+   const c = raw.link_context;
+   if (!closed(c, [
+     'version', 'line_index_base', 'sourceBook', 'sourceLines', 'sourceReference', 'sourceText',
+@@ -69,5 +92,5 @@ export function validateLinkTarget(raw) {
+   }
+   if (raw.location?.line_index != null && raw.location.line_index !== c.sourceLines.first - 1) return fail('link_location_mismatch');
+   if (raw.location?.book_id != null && c.sourceBook.id != null && raw.location.book_id !== c.sourceBook.id) return fail('link_location_mismatch');
+-  return { ok: true, linkContext: c, proposedTarget: raw.proposed_target };
++  return { ok: true, linkContext: c, proposedTarget: raw.proposed_target ?? null, linkProblem };
+ }
+diff --git a/src/lib/corrections/ocj1.js b/src/lib/corrections/ocj1.js
+index 8fe0b116..c8c452ca 100644
+--- a/src/lib/corrections/ocj1.js
++++ b/src/lib/corrections/ocj1.js
+@@ -112,10 +112,18 @@ export function contentDigestInput(raw) {
+     file_path: str(raw?.file_path),
+     library_version: str(raw?.library_version),
+     correction,
+-    ...(kind === 'link_target' ? { link_context: raw.link_context, proposed_target: raw.proposed_target } : {}),
++    ...(kind === 'link_target' ? linkTargetDigestFields(raw) : {}),
+   };
+ }
+ 
++// "target" (or no link_problem) keeps the original fields byte for byte; every other problem type
++// is signed, and its optional proposed_target is null when it was not sent.
++function linkTargetDigestFields(raw) {
++  const problem = raw.link_problem ?? 'target';
++  if (problem === 'target') return { link_context: raw.link_context, proposed_target: raw.proposed_target };
++  return { link_context: raw.link_context, link_problem: problem, proposed_target: raw.proposed_target ?? null };
++}
++
+ export function computeContentDigest(raw) {
+   return ocj1Digest(contentDigestInput(raw));
+ }
+diff --git a/src/lib/corrections/payload.js b/src/lib/corrections/payload.js
+index c45c48a3..2fe0f0f4 100644
+--- a/src/lib/corrections/payload.js
++++ b/src/lib/corrections/payload.js
+@@ -118,6 +118,7 @@ export function validateIntakePayload(raw) {
+   let client = null;
+   let linkContext = null;
+   let proposedTarget = null;
++  let linkProblem = null;
+ 
+   if (schemaVersion === 2) {
+     if (typeof raw.report_id !== 'string' || !raw.report_id.trim()) return fail('report_id_required');
+@@ -170,9 +171,10 @@ export function validateIntakePayload(raw) {
+       if (!r.ok) return r;
+       linkContext = r.linkContext;
+       proposedTarget = r.proposedTarget;
++      linkProblem = r.linkProblem;
+     }
+   }
+-  if (kind !== LINK_TARGET_KIND && (raw.link_context != null || raw.proposed_target != null)) {
++  if (kind !== LINK_TARGET_KIND && (raw.link_context != null || raw.proposed_target != null || raw.link_problem != null)) {
+     return fail('link_target_fields_not_allowed');
+   }
+ 
+@@ -187,5 +189,5 @@ export function validateIntakePayload(raw) {
+     if (typeof raw.content_digest !== 'string' || raw.content_digest.toLowerCase() !== contentDigest) return fail('digest_mismatch');
+   }
+ 
+-  return { ok: true, schemaVersion, kind, correction, location, sourceHint, client, contentDigest, linkContext, proposedTarget };
++  return { ok: true, schemaVersion, kind, correction, location, sourceHint, client, contentDigest, linkContext, proposedTarget, linkProblem };
+ }
+diff --git a/src/lib/corrections/reporting-handler.js b/src/lib/corrections/reporting-handler.js
+index 832a5646..629464fd 100644
+--- a/src/lib/corrections/reporting-handler.js
++++ b/src/lib/corrections/reporting-handler.js
+@@ -81,6 +81,7 @@ export async function handleReportingErrorsPost(request, deps = {}) {
+       {
+         ...payload, he_ref: validated.location?.heRef ?? null, correction: validated.correction,
+         report_kind: validated.kind, link_context: validated.linkContext, proposed_target: validated.proposedTarget,
++        ...(validated.linkProblem && validated.linkProblem !== 'target' ? { link_problem: validated.linkProblem } : {}),
+       },
+       { excludeOtzaria: !emailOnly, validatedDigest: validated.contentDigest },
+     );
+@@ -92,6 +93,8 @@ export async function handleReportingErrorsPost(request, deps = {}) {
+     savedToDatabase: true,
+     correction_supported: true,
+     ...(result.report.reportKind === 'link_target' ? { link_target_supported: true } : {}),
++    // A problem type other than "target" was validated and saved; an old server never says so.
++    ...(result.report.reportKind === 'link_target' && result.report.linkProblem ? { link_problem_supported: true } : {}),
+     email_sent: Boolean(email.emailSent),
+     duplicate: Boolean(email.duplicate),
+     ...(result.outcome === 'replay' ? { idempotent_replay: true } : {}),
+diff --git a/src/lib/corrections/volunteer.js b/src/lib/corrections/volunteer.js
+index dc547533..7c5757ae 100644
+--- a/src/lib/corrections/volunteer.js
++++ b/src/lib/corrections/volunteer.js
+@@ -115,6 +115,7 @@ export async function listReports({ user, query = {}, now = new Date() }) {
+       currentRef: r.currentRef,
+       sourceFolder: r.sourceFolder,
+       kind: r.reportKind || 'free_text',
++      ...(r.reportKind === 'link_target' ? { linkProblem: r.linkProblem ?? 'target' } : {}),
+       state: r.state,
+       manual: { status: r.manual?.status || 'none', handoffReason: r.manual?.handoffReason || null, assigneeName: r.manual?.assigneeName || null, leaseExpiresAt: r.manual?.leaseExpiresAt || null },
+       labels: deriveLabels(r),
+@@ -154,7 +155,7 @@ function publicReport(r, liveSource = null) {
+     libraryVersion: r.libraryVersion,
+     location: r.location || null,
+     client: r.client || null,
+-    ...(r.reportKind === 'link_target' ? { linkContext: r.linkContext, proposedTarget: r.proposedTarget } : {}),
++    ...(r.reportKind === 'link_target' ? { linkContext: r.linkContext, proposedTarget: r.proposedTarget, linkProblem: r.linkProblem ?? 'target' } : {}),
+     state: r.state,
+     generation: r.workflowGeneration ?? 0,
+     currentRevision: r.currentRevision || 0,
+diff --git a/src/lib/errorReportLogic.js b/src/lib/errorReportLogic.js
+index 37d98e31..65f143f0 100644
+--- a/src/lib/errorReportLogic.js
++++ b/src/lib/errorReportLogic.js
+@@ -2,6 +2,7 @@ import crypto from 'crypto';
+ import { normalizeEmailInput, validateEmail } from './validation-utils.js';
+ import { computeNewLine } from './corrections/payload.js';
+ import { computeContentDigest, ocj1Digest } from './corrections/ocj1.js';
++import { LINK_PROBLEM_LABELS, linkProblemOf } from './corrections/link-target.js';
+ 
+ // לוגיקה טהורה עבור src/app/api/reportingerrors/route.js — ולידציה, נירמול,
+ // חישוב טביעת אצבע/נמענים ובניית תוכן המייל. לא תלוי ב-request/response של
+@@ -613,6 +614,7 @@ function renderText(payload, ccRecipients, view) {
+ /** Full typed evidence is separate from the capped legacy display fields. */
+ function linkTargetView(payload) {
+   const c = payload.link_context;
++  const problem = linkProblemOf(payload);
+   const sections = [
+     ['מזהה דיווח', payload.report_id],
+     ['ספר המקור', c.sourceBook.title],
+@@ -622,7 +624,7 @@ function linkTargetView(payload) {
+     ['מראה מקום נוכחי', c.targetLines.heRef || 'לא זמין'],
+     ['סוף טווח היעד הנוכחי', c.targetLines.heRefEnd || 'לא זמין'],
+     ['שורות היעד (החל מ־1)', `${c.targetLines.first}–${c.targetLines.last}`],
+-    ['היעד המוצע', payload.proposed_target],
++    ['היעד המוצע', problem === 'target' ? payload.proposed_target : (payload.proposed_target?.trim() ? payload.proposed_target : 'לא צוין')],
+     ['הסבר המדווח', payload.error_details],
+     ['מקור הטקסט', payload.source_folder],
+     ['גרסת ספרייה', extractLibraryVersion(payload)],
+@@ -630,7 +632,8 @@ function linkTargetView(payload) {
+   ];
+   const instruction = 'הדיווח מיועד לבדיקת צוות אוצריא. יש לאמת את המופע ואת היעד ולשמור החלטה מאושרת במאגר תיקוני הקישורים של SeforimLibrary.';
+   const evidence = JSON.stringify(c, null, 2);
+-  const title = 'דיווח על יעד קישור';
++  if (problem !== 'target') sections.splice(1, 0, ['סוג הבעיה', LINK_PROBLEM_LABELS[problem]]);
++  const title = problem === 'target' ? 'דיווח על יעד קישור' : `דיווח על קישור: ${LINK_PROBLEM_LABELS[problem]}`;
+   return { title, instruction, sections, evidence };
+ }
+ 
+diff --git a/src/models/ErrorReport.js b/src/models/ErrorReport.js
+index 53af9636..45af3aef 100644
+--- a/src/models/ErrorReport.js
++++ b/src/models/ErrorReport.js
+@@ -70,6 +70,8 @@ const ErrorReportSchema = new mongoose.Schema({
+   reportKind: { type: String, enum: ['free_text', 'text_correction', 'link_target'], default: 'free_text' },
+   linkContext: { type: mongoose.Schema.Types.Mixed, default: undefined },
+   proposedTarget: { type: String, default: undefined },
++  // Only for a link report that is not the original "target" report (CONTRACT §2.6).
++  linkProblem: { type: String, enum: ['not_a_link', 'wrong_target'], default: undefined },
+   contentDigest: { type: String, default: null },
+   location: {
+     type: { lineIndex: Number, bookId: Number, libraryBuildId: String, heRef: String, _id: false },
+-- 
+2.43.0
+

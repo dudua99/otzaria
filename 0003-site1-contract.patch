@@ -1,0 +1,73 @@
+From 581a11433b7160f9392444f33e150dadd7ad7101 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 12:33:25 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=97=D7=95=D7=96=D7=94:=20=D7=A1=D7=95=D7=92?=
+ =?UTF-8?q?=20=D7=94=D7=91=D7=A2=D7=99=D7=94=20=D7=91=D7=93=D7=99=D7=95?=
+ =?UTF-8?q?=D7=95=D7=97=20=D7=A2=D7=9C=20=D7=A7=D7=99=D7=A9=D7=95=D7=A8=20?=
+ =?UTF-8?q?(=C2=A72.6.1,=20=C2=A74.2)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ docs/text-corrections/CONTRACT.md | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/docs/text-corrections/CONTRACT.md b/docs/text-corrections/CONTRACT.md
+index a8ffba46..37919108 100644
+--- a/docs/text-corrections/CONTRACT.md
++++ b/docs/text-corrections/CONTRACT.md
+@@ -96,7 +96,7 @@ service_capacity         unsupported_capability   manual_required
+ |---|---|
+ | `free_text` | דיווח חופשי (גם בלי טקסט מסומן, בלי מקור מדויק). זהו גם הסוג המשתמע של לקוחות ישנים. |
+ | `text_correction` | הצעת תיקון מובנית: שורה מקורית + בחירה + הצעה. |
+-| `link_target` | דיווח מובנה על יעד קישור: נתוני הקישור שנלכדו + יעד מוצע. נשמר ונשלח לצוות אוצריא לבדיקת מאגר תיקוני הקישורים; אינו תיקון טקסט. |
++| `link_target` | דיווח מובנה על קישור: נתוני הקישור שנלכדו, סוג הבעיה (`link_problem`, §2.6.1) ויעד מוצע. נשמר ונשלח לצוות אוצריא לבדיקת מאגר תיקוני הקישורים; אינו תיקון טקסט. |
+ 
+ ---
+ 
+@@ -302,6 +302,30 @@ service_capacity         unsupported_capability   manual_required
+ הספר. כשל SMTP עדיין מחזיר אישור שמירה עם `email_sent: false`; האישור אינו אישור
+ נכונות התיקון, שליחת מייל או הכללה בבניית ספרייה.
+ 
++#### 2.6.1 סוג הבעיה — `link_problem` (רשות)
++
++| ערך | משמעות | `proposed_target` |
++|---|---|---|
++| חסר, `null` או `"target"` | הדיווח המקורי: הקישור קיים, והמדווח מציע יעד מדויק. | חובה, לא ריק (כמו קודם) |
++| `"not_a_link"` | זה לא קישור: יש להסיר את הקישור. | רשות (חסר, `null` או מחרוזת עד 2,000) |
++| `"wrong_target"` | הקישור לא נכון, והמדווח אולי לא יודע מה היעד הנכון. | רשות (חסר, `null` או מחרוזת עד 2,000) |
++
++- ערך אחר (גם רישיות שונה, רווח או טיפוס אחר) → `400 invalid_link_problem`. `proposed_target`
++  שאינו מחרוזת → `400 invalid_proposed_target`; ארוך מ־2,000 → `413 proposed_target_too_long`.
++  השדה אסור בסוגי דיווח אחרים (`400 link_target_fields_not_allowed`).
++- דיווח בלי השדה, או עם `"target"`, זהה בייט־לבייט לדיווח שלפני ההרחבה: אותו `content_digest`
++  (§4.2), אותה רשומה שמורה ואותה תשובה. השרת שומר `ErrorReport.linkProblem` רק לערך שאינו `"target"`.
++- תשובת 200 לדיווח עם סוג בעיה שאינו `"target"` כוללת גם `link_problem_supported: true`.
++  הלקוח שולח סוג כזה ומסמן אותו כנשלח רק כשהדגל הזה מופיע. שרת ישן דוחה דיווח כזה
++  (`digest_mismatch` או `proposed_target_required`), ולכן לעולם לא "נקלט" בשקט בלי הסוג.
++- ניסיון חוזר עם אותו `report_id` וסוג בעיה אחר → `409 report_id_conflict`, גם מול רשומה ישנה בלי השדה.
++- הניתוב, מצב `email_only`, האירוע `link_target_review` והחסימות מול שירות הבדיקה, המפרסם ורשימת
++  המתנדבים — בדיוק כמו בכל `link_target`. המייל ומסך הניהול מציגים את סוג הבעיה בעברית,
++  ו"לא צוין" כשאין יעד מוצע.
++
++הדוגמאות המחייבות: `fixtures/link_problem_reports_schema2.json` (גוף, `digestInput`, `canonical`,
++`sha256` לכל מקרה). הקובץ יועתק בייט־לבייט לחבילת החוזה בתוכנה.
++
+ **תהליך הטיפול:** מתחזק מאתר את ה־artifact והספרייה התואמים לגרסה המדווחת, מכריע איזה
+ מופע דווח ומאמת את היעד המבוקש. לאחר מכן הוא מוסיף החלטה נבדקת ל־
+ `generator/sefariasqlite/src/jvmMain/resources/linker/approved-target-corrections.v1.json` ב־SeforimLibrary
+@@ -614,6 +638,10 @@ content_digest = sha256_hex( OCJ1( {
+ הם **אינם קיימים** באובייקט החתימה של `free_text` או `text_correction`, כדי לשמר את
+ כל החתימות והדיווחים הישנים שכבר נמצאים בתור. אין לשנות את סוג הדיווח בעת ניסיון חוזר.
+ 
++כש־`link_problem` קיים ואינו `"target"` (§2.6.1), נוסף לאובייקט החתימה גם `link_problem`
++(המחרוזת כפי שנשלחה), ו־`proposed_target` הוא המחרוזת שנשלחה או `null` כשהשדה חסר או `null`.
++בלי השדה, או עם `"target"`, אובייקט החתימה זהה לזה שלמעלה — בלי `link_problem`.
++
+ ### 4.3 OCJ-1 — סריאליזציה קנונית
+ 
+ - אובייקט: מפתחות ממוינים לפי **UTF-16 code units** (מיון ברירת המחדל של JS ושל
+-- 
+2.43.0
+

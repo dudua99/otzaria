@@ -1,0 +1,158 @@
+From 364752e85606915b8119b0a05f6334f76347f9ae Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 12:35:26 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=93=D7=99=D7=95=D7=95=D7=97=20=D7=A2=D7=9C?=
+ =?UTF-8?q?=20=D7=A7=D7=99=D7=A9=D7=95=D7=A8=20=D7=97=D7=A1=D7=A8:=20link?=
+ =?UTF-8?q?=5Fproblem=20=3D=20missing=5Flink?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+סוג בעיה רביעי בדיווח link_target. אין קישור קיים, ולכן ל-link_context יש רשימת
+מפתחות סגורה משלו: ספר המקור, שורות המקור והטקסט המסומן (חובה), מיקום הסימון (רשות),
+ובלי אף שדה של יעד. היעד המוצע רשות.
+הדיווח נשמר ב-email_only ונשלח לצוות אוצריא בלבד, גם בספר מספריא, כמו כל link_target.
+המייל מציג את הטקסט המסומן ואת היעד המוצע (או 'לא צוין'), בלי שורות של יעד נוכחי.
+---
+ src/lib/corrections/link-target.js | 36 ++++++++++++++++++++++++++----
+ src/lib/errorReportLogic.js        | 23 ++++++++++++++++++-
+ src/models/ErrorReport.js          |  2 +-
+ 3 files changed, 55 insertions(+), 6 deletions(-)
+
+diff --git a/src/lib/corrections/link-target.js b/src/lib/corrections/link-target.js
+index 4066908f..b83c8628 100644
+--- a/src/lib/corrections/link-target.js
++++ b/src/lib/corrections/link-target.js
+@@ -5,7 +5,7 @@ export const LINK_TARGET_KIND = 'link_target';
+  * What is wrong with the link. "target" (also an absent field) is the original report: a link with
+  * a proposed exact target. The other values may come without a proposed target.
+  */
+-export const LINK_PROBLEMS = ['target', 'not_a_link', 'wrong_target'];
++export const LINK_PROBLEMS = ['target', 'not_a_link', 'wrong_target', 'missing_link'];
+ export const linkProblemOf = (raw) => raw?.link_problem ?? 'target';
+ 
+ /** Plain Hebrew for the e-mail and the admin screen. */
+@@ -13,6 +13,7 @@ export const LINK_PROBLEM_LABELS = {
+   target: 'הצעת יעד מדויק לקישור',
+   not_a_link: 'זה לא קישור (יש להסיר את הקישור)',
+   wrong_target: 'הקישור לא נכון',
++  missing_link: 'קישור חסר',
+ };
+ 
+ /** Kind label of a report in the admin screens. */
+@@ -66,6 +67,31 @@ function anchor(value, source, coordinateSpace) {
+     closed(item, ['start', 'end', 'label']) && span(item, true) && optionalString(item.label, 2000));
+ }
+ 
++/**
++ * A missing link has no link yet: the source and the text the user marked, without any target field.
++ * The marked position, if known, is in the visible text of the source.
++ */
++function validateMissingLinkContext(raw, c) {
++  if (!closed(c, [
++    'version', 'line_index_base', 'sourceBook', 'sourceLines', 'sourceReference', 'sourceText',
++    'readerReference', 'selectedText', 'selection',
++  ]) || c.version !== 1 || c.line_index_base !== 1 || !object(c.sourceBook) || !object(c.sourceLines)
++    || !nonblank(c.selectedText, 20_000)) return fail('invalid_missing_link_context');
++  if (!book(c.sourceBook, true)) return fail('invalid_link_book');
++  if (!lines(c.sourceLines, false)) return fail('invalid_link_lines');
++  if (!optionalString(c.sourceReference, 2000) || !optionalString(c.readerReference, 2000)) return fail('invalid_link_reference');
++  if (typeof c.sourceText === 'string' && c.sourceText.length > 100_000) return fail('link_source_text_too_long', 413);
++  if (!optionalString(c.sourceText, 100_000)) return fail('invalid_link_source_text');
++  if (c.selection != null && !anchor(c.selection, false, 'visible_text_with_notes')) return fail('invalid_link_anchor');
++  return locationMismatch(raw, c);
++}
++
++function locationMismatch(raw, c) {
++  if (raw.location?.line_index != null && raw.location.line_index !== c.sourceLines.first - 1) return fail('link_location_mismatch');
++  if (raw.location?.book_id != null && c.sourceBook.id != null && raw.location.book_id !== c.sourceBook.id) return fail('link_location_mismatch');
++  return null;
++}
++
+ /** Preserve exact evidence, including UTF-16 positions and the distinction between raw and visible text. */
+ export function validateLinkTarget(raw) {
+   const linkProblem = linkProblemOf(raw);
+@@ -74,6 +100,10 @@ export function validateLinkTarget(raw) {
+   if (linkProblem === 'target' && !nonblank(raw.proposed_target, 2000)) return fail('proposed_target_required');
+   if (!optionalString(raw.proposed_target, 2000)) return fail('invalid_proposed_target');
+   const c = raw.link_context;
++  if (linkProblem === 'missing_link') {
++    const error = validateMissingLinkContext(raw, c);
++    return error ?? { ok: true, linkContext: c, proposedTarget: raw.proposed_target ?? null, linkProblem };
++  }
+   if (!closed(c, [
+     'version', 'line_index_base', 'sourceBook', 'sourceLines', 'sourceReference', 'sourceText',
+     'readerReference', 'linkedText', 'targetBook', 'targetLines', 'connectionType',
+@@ -90,7 +120,5 @@ export function validateLinkTarget(raw) {
+   if (c.selectedAnchorIndex != null && (!offset(c.selectedAnchorIndex) || c.selectedAnchorIndex >= c.anchor.spans.length)) {
+     return fail('invalid_selected_link_anchor');
+   }
+-  if (raw.location?.line_index != null && raw.location.line_index !== c.sourceLines.first - 1) return fail('link_location_mismatch');
+-  if (raw.location?.book_id != null && c.sourceBook.id != null && raw.location.book_id !== c.sourceBook.id) return fail('link_location_mismatch');
+-  return { ok: true, linkContext: c, proposedTarget: raw.proposed_target ?? null, linkProblem };
++  return locationMismatch(raw, c) ?? { ok: true, linkContext: c, proposedTarget: raw.proposed_target ?? null, linkProblem };
+ }
+diff --git a/src/lib/errorReportLogic.js b/src/lib/errorReportLogic.js
+index 65f143f0..331efca8 100644
+--- a/src/lib/errorReportLogic.js
++++ b/src/lib/errorReportLogic.js
+@@ -615,6 +615,8 @@ function renderText(payload, ccRecipients, view) {
+ function linkTargetView(payload) {
+   const c = payload.link_context;
+   const problem = linkProblemOf(payload);
++  const proposed = problem === 'target' ? payload.proposed_target : (payload.proposed_target?.trim() ? payload.proposed_target : 'לא צוין');
++  if (problem === 'missing_link') return missingLinkView(payload, c, proposed);
+   const sections = [
+     ['מזהה דיווח', payload.report_id],
+     ['ספר המקור', c.sourceBook.title],
+@@ -624,7 +626,7 @@ function linkTargetView(payload) {
+     ['מראה מקום נוכחי', c.targetLines.heRef || 'לא זמין'],
+     ['סוף טווח היעד הנוכחי', c.targetLines.heRefEnd || 'לא זמין'],
+     ['שורות היעד (החל מ־1)', `${c.targetLines.first}–${c.targetLines.last}`],
+-    ['היעד המוצע', problem === 'target' ? payload.proposed_target : (payload.proposed_target?.trim() ? payload.proposed_target : 'לא צוין')],
++    ['היעד המוצע', proposed],
+     ['הסבר המדווח', payload.error_details],
+     ['מקור הטקסט', payload.source_folder],
+     ['גרסת ספרייה', extractLibraryVersion(payload)],
+@@ -637,6 +639,25 @@ function linkTargetView(payload) {
+   return { title, instruction, sections, evidence };
+ }
+ 
++// No link exists yet, so there are no target rows: the source and the text the user marked.
++function missingLinkView(payload, c, proposed) {
++  const sections = [
++    ['מזהה דיווח', payload.report_id],
++    ['סוג הבעיה', LINK_PROBLEM_LABELS.missing_link],
++    ['ספר המקור', c.sourceBook.title],
++    ['מיקום המקור', c.sourceReference || payload.current_ref],
++    ['שורות המקור (החל מ־1)', `${c.sourceLines.first}–${c.sourceLines.last}`],
++    ['הטקסט המסומן', c.selectedText],
++    ['היעד המוצע', proposed],
++    ['הסבר המדווח', payload.error_details],
++    ['מקור הטקסט', payload.source_folder],
++    ['גרסת ספרייה', extractLibraryVersion(payload)],
++    ['שולח', payload.sender_email],
++  ];
++  const instruction = 'הדיווח מיועד לבדיקת צוות אוצריא: המדווח סימן מקום שחסר בו קישור. יש לאמת את המקום ואת היעד לפני הוספת קישור.';
++  return { title: `דיווח על קישור: ${LINK_PROBLEM_LABELS.missing_link}`, instruction, sections, evidence: JSON.stringify(c, null, 2) };
++}
++
+ function renderLinkTargetText({ title, instruction, sections, evidence }) {
+   return [title, instruction, ...sections.map(([label, value]) => `${label}:\n${value}`), `נתוני הקישור המלאים:\n${evidence}`].join('\n\n');
+ }
+diff --git a/src/models/ErrorReport.js b/src/models/ErrorReport.js
+index 45af3aef..6cb41f02 100644
+--- a/src/models/ErrorReport.js
++++ b/src/models/ErrorReport.js
+@@ -71,7 +71,7 @@ const ErrorReportSchema = new mongoose.Schema({
+   linkContext: { type: mongoose.Schema.Types.Mixed, default: undefined },
+   proposedTarget: { type: String, default: undefined },
+   // Only for a link report that is not the original "target" report (CONTRACT §2.6).
+-  linkProblem: { type: String, enum: ['not_a_link', 'wrong_target'], default: undefined },
++  linkProblem: { type: String, enum: ['not_a_link', 'wrong_target', 'missing_link'], default: undefined },
+   contentDigest: { type: String, default: null },
+   location: {
+     type: { lineIndex: Number, bookId: Number, libraryBuildId: String, heRef: String, _id: false },
+-- 
+2.43.0
+

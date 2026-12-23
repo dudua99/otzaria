@@ -1,0 +1,488 @@
+From 1aa4955a8a609340845a4b7cb414d12818a5f41b Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 12:35:26 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=95=D7=AA:=20=D7=93?=
+ =?UTF-8?q?=D7=99=D7=95=D7=95=D7=97=20=D7=A2=D7=9C=20=D7=A7=D7=99=D7=A9?=
+ =?UTF-8?q?=D7=95=D7=A8=20=D7=97=D7=A1=D7=A8=20(link=5Fproblem:=20missing?=
+ =?UTF-8?q?=5Flink)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+בדיקות שנכשלות לפני התיקון: דיווח בלי קישור קיים (ספר, שורות וטקסט מסומן, יעד רשות),
+דחיית שדות יעד בהקשר כזה, ניתוב לאוצריא בלבד גם בספר מספריא, ניסיון חוזר, המייל,
+תווית במסך הניהול, ושני מקרים בדוגמאות החוזה המשותפות.
+---
+ .../link_problem_reports_schema2.json         | 211 ++++++++++++++++++
+ .../library/corrections/[id]/page.test.jsx    |  10 +
+ src/lib/corrections/link-missing.int.test.mjs | 107 +++++++++
+ src/lib/corrections/link-missing.test.mjs     | 103 +++++++++
+ 4 files changed, 431 insertions(+)
+ create mode 100644 src/lib/corrections/link-missing.int.test.mjs
+ create mode 100644 src/lib/corrections/link-missing.test.mjs
+
+diff --git a/docs/text-corrections/fixtures/link_problem_reports_schema2.json b/docs/text-corrections/fixtures/link_problem_reports_schema2.json
+index 10b74ab4..9c88d16b 100644
+--- a/docs/text-corrections/fixtures/link_problem_reports_schema2.json
++++ b/docs/text-corrections/fixtures/link_problem_reports_schema2.json
+@@ -586,6 +586,217 @@
+       },
+       "canonical": "{\"book_title\":\"ספר המקור\",\"context_text\":\"ראה ברכות\",\"correction\":null,\"current_ref\":\"ספר המקור א\",\"error_details\":\"הקישור מפנה לפסקה הבאה.\",\"file_path\":\"אוצריא/ספר המקור.txt\",\"library_version\":\"27\",\"line_index\":11,\"link_context\":{\"anchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":9,\"label\":\"ברכות\",\"offsetsAreRaw\":false,\"spans\":[{\"end\":9,\"label\":\"ברכות\",\"start\":4},{\"end\":45,\"label\":\"ברכות\",\"start\":40}],\"start\":4,\"unit\":\"utf16_code_units\"},\"connectionType\":\"LINKER\",\"legacySpan\":{\"coordinate_space\":\"raw_text\",\"end\":null,\"start\":null,\"unit\":\"utf16_code_units\"},\"line_index_base\":1,\"linkedText\":\"ברכות ב א\",\"readerReference\":null,\"selectedAnchorIndex\":null,\"sourceBook\":{\"categoryId\":7,\"externalLibraryId\":null,\"filePath\":\"אוצריא/ספר המקור.txt\",\"fileType\":\"txt\",\"id\":42,\"source\":\"o\",\"title\":\"ספר המקור\",\"versionTitle\":\"מהדורה א\"},\"sourceLines\":{\"first\":12,\"last\":13},\"sourceReference\":\"ספר המקור א\",\"sourceText\":\"<b>ראה</b> ברכות &amp; 😀\",\"targetAnchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":8,\"start\":3,\"unit\":\"utf16_code_units\"},\"targetBook\":{\"categoryId\":8,\"fileType\":\"txt\",\"id\":99,\"path\":\"אוצריא/תלמוד/ברכות.txt\",\"source\":\"o\",\"title\":\"ברכות\"},\"targetLines\":{\"first\":50,\"heRef\":\"ברכות ב א\",\"heRefEnd\":\"ברכות ב ב\",\"last\":53},\"version\":1},\"link_problem\":\"wrong_target\",\"proposed_target\":\"ברכות ב ע״ב\",\"report_kind\":\"link_target\",\"selected_text\":\"ברכות ב א\",\"source_folder\":\"sefaria\",\"v\":1}",
+       "sha256": "cc1898d07b66572e20ab0c60feb047f9297c6f2a09dd02e6b58afd918a886ee7"
++    },
++    {
++      "name": "missing_link",
++      "payload": {
++        "report_id": "link-problem-fixture-missing_link",
++        "sender_email": "reporter@example.com",
++        "subject": "דיווח על קישור: קישור חסר",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_number": 12,
++        "selected_text": "ברכות ב א",
++        "error_details": "כאן צריך קישור לגמרא.",
++        "context_text": "ראה ברכות",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "source_folder": "sefaria",
++        "library_version": "27",
++        "created_at": "2026-12-02T12:00:00.000Z",
++        "schema_version": 2,
++        "report_kind": "link_target",
++        "location": {
++          "line_index": 11,
++          "book_id": 42,
++          "library_build_id": "27",
++          "he_ref": "ספר המקור א"
++        },
++        "source_hint": {
++          "source_folder": "sefaria",
++          "library_relative_path": "אוצריא/ספר המקור.txt",
++          "repo_path": null
++        },
++        "client": {
++          "app_version": "test",
++          "platform": "linux"
++        },
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "selectedText": "ברכות",
++          "selection": {
++            "start": 4,
++            "end": 9,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          }
++        },
++        "link_problem": "missing_link",
++        "content_digest": "a6febfde12228166454fcf03f47e9438dab582ad27585847ac77578dd03ffc58"
++      },
++      "digestInput": {
++        "v": 1,
++        "report_kind": "link_target",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_index": 11,
++        "selected_text": "ברכות ב א",
++        "error_details": "כאן צריך קישור לגמרא.",
++        "context_text": "ראה ברכות",
++        "source_folder": "sefaria",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "library_version": "27",
++        "correction": null,
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "selectedText": "ברכות",
++          "selection": {
++            "start": 4,
++            "end": 9,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          }
++        },
++        "link_problem": "missing_link",
++        "proposed_target": null
++      },
++      "canonical": "{\"book_title\":\"ספר המקור\",\"context_text\":\"ראה ברכות\",\"correction\":null,\"current_ref\":\"ספר המקור א\",\"error_details\":\"כאן צריך קישור לגמרא.\",\"file_path\":\"אוצריא/ספר המקור.txt\",\"library_version\":\"27\",\"line_index\":11,\"link_context\":{\"line_index_base\":1,\"readerReference\":null,\"selectedText\":\"ברכות\",\"selection\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":9,\"start\":4,\"unit\":\"utf16_code_units\"},\"sourceBook\":{\"categoryId\":7,\"externalLibraryId\":null,\"filePath\":\"אוצריא/ספר המקור.txt\",\"fileType\":\"txt\",\"id\":42,\"source\":\"o\",\"title\":\"ספר המקור\",\"versionTitle\":\"מהדורה א\"},\"sourceLines\":{\"first\":12,\"last\":13},\"sourceReference\":\"ספר המקור א\",\"sourceText\":\"<b>ראה</b> ברכות &amp; 😀\",\"version\":1},\"link_problem\":\"missing_link\",\"proposed_target\":null,\"report_kind\":\"link_target\",\"selected_text\":\"ברכות ב א\",\"source_folder\":\"sefaria\",\"v\":1}",
++      "sha256": "a6febfde12228166454fcf03f47e9438dab582ad27585847ac77578dd03ffc58"
++    },
++    {
++      "name": "missing_link_with_target",
++      "payload": {
++        "report_id": "link-problem-fixture-missing_link_with_target",
++        "sender_email": "reporter@example.com",
++        "subject": "דיווח על קישור: קישור חסר",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_number": 12,
++        "selected_text": "ברכות ב א",
++        "error_details": "הקישור מפנה לפסקה הבאה.",
++        "context_text": "ראה ברכות",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "source_folder": "sefaria",
++        "library_version": "27",
++        "created_at": "2026-12-02T12:00:00.000Z",
++        "schema_version": 2,
++        "report_kind": "link_target",
++        "location": {
++          "line_index": 11,
++          "book_id": 42,
++          "library_build_id": "27",
++          "he_ref": "ספר המקור א"
++        },
++        "source_hint": {
++          "source_folder": "sefaria",
++          "library_relative_path": "אוצריא/ספר המקור.txt",
++          "repo_path": null
++        },
++        "client": {
++          "app_version": "test",
++          "platform": "linux"
++        },
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": null,
++          "readerReference": null,
++          "selectedText": "ברכות"
++        },
++        "proposed_target": "ברכות ב ע״א",
++        "link_problem": "missing_link",
++        "content_digest": "5b026dcd5454273df91fee5d520154e464788771f9a3e848266b892e0036bf4e"
++      },
++      "digestInput": {
++        "v": 1,
++        "report_kind": "link_target",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_index": 11,
++        "selected_text": "ברכות ב א",
++        "error_details": "הקישור מפנה לפסקה הבאה.",
++        "context_text": "ראה ברכות",
++        "source_folder": "sefaria",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "library_version": "27",
++        "correction": null,
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": null,
++          "readerReference": null,
++          "selectedText": "ברכות"
++        },
++        "link_problem": "missing_link",
++        "proposed_target": "ברכות ב ע״א"
++      },
++      "canonical": "{\"book_title\":\"ספר המקור\",\"context_text\":\"ראה ברכות\",\"correction\":null,\"current_ref\":\"ספר המקור א\",\"error_details\":\"הקישור מפנה לפסקה הבאה.\",\"file_path\":\"אוצריא/ספר המקור.txt\",\"library_version\":\"27\",\"line_index\":11,\"link_context\":{\"line_index_base\":1,\"readerReference\":null,\"selectedText\":\"ברכות\",\"sourceBook\":{\"categoryId\":7,\"externalLibraryId\":null,\"filePath\":\"אוצריא/ספר המקור.txt\",\"fileType\":\"txt\",\"id\":42,\"source\":\"o\",\"title\":\"ספר המקור\",\"versionTitle\":\"מהדורה א\"},\"sourceLines\":{\"first\":12,\"last\":13},\"sourceReference\":\"ספר המקור א\",\"sourceText\":null,\"version\":1},\"link_problem\":\"missing_link\",\"proposed_target\":\"ברכות ב ע״א\",\"report_kind\":\"link_target\",\"selected_text\":\"ברכות ב א\",\"source_folder\":\"sefaria\",\"v\":1}",
++      "sha256": "5b026dcd5454273df91fee5d520154e464788771f9a3e848266b892e0036bf4e"
+     }
+   ]
+ }
+diff --git a/src/app/library/corrections/[id]/page.test.jsx b/src/app/library/corrections/[id]/page.test.jsx
+index 5fa0bfca..4867901c 100644
+--- a/src/app/library/corrections/[id]/page.test.jsx
++++ b/src/app/library/corrections/[id]/page.test.jsx
+@@ -172,3 +172,13 @@ describe('סוג הדיווח בכותרת', () => {
+     expect(screen.getByText('דיווח על קישור: הצעת יעד מדויק לקישור')).toBeInTheDocument()
+   })
+ })
++
++describe('דיווח על קישור חסר', () => {
++  it('הכותרת מציגה "קישור חסר"', async () => {
++    detail.report = { ...detail.report, kind: 'link_target', linkProblem: 'missing_link', state: 'email_only', proposals: [], currentRevision: 0 }
++    detail.source = null
++    render(<CorrectionReportPage />)
++    await screen.findByRole('heading', { name: /ספר בדיקה/ })
++    expect(screen.getByText('דיווח על קישור: קישור חסר')).toBeInTheDocument()
++  })
++})
+diff --git a/src/lib/corrections/link-missing.int.test.mjs b/src/lib/corrections/link-missing.int.test.mjs
+new file mode 100644
+index 00000000..1072a1c1
+--- /dev/null
++++ b/src/lib/corrections/link-missing.int.test.mjs
+@@ -0,0 +1,107 @@
++import { test, before, after, beforeEach } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import ErrorReport from '../../models/ErrorReport.js';
++import { startMongo } from './testing/mongo.js';
++import { getCorrectionsConfig } from './config.js';
++import { handleReportingErrorsPost } from './reporting-handler.js';
++import { notifyReportByEmail } from './report-email.js';
++import { computeContentDigest } from './ocj1.js';
++import { REPORTING_ERRORS_RECIPIENT } from '../errorReportLogic.js';
++
++const fixture = JSON.parse(readFileSync(new URL('../../../docs/text-corrections/fixtures/link_target_report_schema2.json', import.meta.url)));
++const config = getCorrectionsConfig({
++  CORRECTIONS_VERIFY_ENABLED: '1', CORRECTIONS_VERIFY_URL: 'http://127.0.0.1:9', CORRECTIONS_VERIFY_SECRET: 'test',
++  DICTA_LIBRARY_GITHUB_TOKEN: 'test',
++}, { publishMode: 'pr' });
++const smtp = { SMTP_HOST: 'test.invalid', SMTP_PORT: '587', SMTP_USER: 'test', SMTP_PASS: 'test', SMTP_FROM: 'sender@example.org' };
++const previousSmtp = Object.fromEntries(Object.keys(smtp).map((key) => [key, process.env[key]]));
++let db;
++let sent;
++let scheduled;
++
++before(async () => { db = await startMongo(); Object.assign(process.env, smtp); });
++after(async () => {
++  if (db && !db.skip) await db.stop();
++  for (const [key, value] of Object.entries(previousSmtp)) {
++    if (value === undefined) delete process.env[key]; else process.env[key] = value;
++  }
++});
++beforeEach(async () => { if (db && !db.skip) await db.reset(); sent = []; scheduled = 0; });
++
++function payload(id, mutate = () => {}) {
++  const body = structuredClone(fixture.payload);
++  body.report_id = id;
++  mutate(body);
++  body.content_digest = computeContentDigest(body);
++  return body;
++}
++
++async function notify(body, options) {
++  return notifyReportByEmail(body, { ...options, transportFactory: () => ({ sendMail: async (mail) => { sent.push(mail); } }) });
++}
++
++async function post(body, overrides = {}) {
++  const response = await handleReportingErrorsPost(new Request('http://localhost/api/reportingerrors', {
++    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
++  }), { config, connectDB: async () => {}, rateLimit: () => true, notify, schedule: () => { scheduled++; }, ...overrides });
++  return { status: response.status, body: await response.json() };
++}
++function missingLink(id, mutate = () => {}) {
++  return payload(id, (p) => {
++    const c = p.link_context;
++    p.link_problem = 'missing_link';
++    delete p.proposed_target;
++    p.link_context = {
++      version: 1, line_index_base: 1, sourceBook: c.sourceBook, sourceLines: c.sourceLines,
++      sourceReference: c.sourceReference, sourceText: c.sourceText, readerReference: null,
++      selectedText: 'ברכות', selection: { start: 4, end: 9, unit: 'utf16_code_units', coordinate_space: 'visible_text_with_notes' },
++    };
++    mutate(p);
++  });
++}
++
++test('missing link: saved for the Otzaria team only, also for a Sefaria book, and acknowledged', async (t) => {
++  if (db.skip) return t.skip(db.skip);
++  const body = missingLink('missing');
++  const result = await post(body);
++  assert.equal(result.status, 200, JSON.stringify(result.body));
++  assert.equal(result.body.link_target_supported, true);
++  assert.equal(result.body.link_problem_supported, true);
++  const stored = await ErrorReport.findOne({ reportId: 'missing' }).lean();
++  assert.equal(stored.reportKind, 'link_target');
++  assert.equal(stored.linkProblem, 'missing_link');
++  assert.equal(stored.proposedTarget, null);
++  assert.deepEqual(stored.linkContext, body.link_context);
++  assert.equal(stored.sourceFolder, 'sefaria');
++  assert.equal(stored.state, 'email_only');
++  assert.deepEqual(stored.dispatch, { verify: false, publish: false });
++  assert.equal(scheduled, 0);
++  assert.equal(sent.length, 1);
++  assert.equal(sent[0].to, REPORTING_ERRORS_RECIPIENT);
++  assert.equal(sent[0].cc, undefined);
++  assert.match(sent[0].text, /סוג הבעיה:\nקישור חסר/);
++  assert.match(sent[0].text, /הטקסט המסומן:\nברכות/);
++});
++
++test('missing link: a retry is idempotent; a changed marked text or target under the same id conflicts', async (t) => {
++  if (db.skip) return t.skip(db.skip);
++  const original = missingLink('retry');
++  assert.equal((await post(original)).status, 200);
++  const replay = await post(original);
++  assert.equal(replay.body.idempotent_replay, true);
++  assert.equal(replay.body.link_problem_supported, true);
++  for (const mutate of [(p) => { p.link_context.selectedText = 'ברכות ב'; }, (p) => { p.proposed_target = 'ברכות ב ע״א'; }]) {
++    assert.equal((await post(missingLink('retry', mutate))).status, 409);
++  }
++  assert.equal(await ErrorReport.countDocuments({ reportId: 'retry' }), 1);
++  assert.equal(sent.length, 1);
++});
++
++test('missing link: a malformed report is rejected and nothing is saved or sent', async (t) => {
++  if (db.skip) return t.skip(db.skip);
++  const result = await post(missingLink('bad', (p) => { p.link_context.connectionType = 'LINKER'; }));
++  assert.deepEqual([result.status, result.body.error], [400, 'invalid_missing_link_context']);
++  assert.equal(await ErrorReport.countDocuments({}), 0);
++  assert.equal(sent.length, 0);
++});
+diff --git a/src/lib/corrections/link-missing.test.mjs b/src/lib/corrections/link-missing.test.mjs
+new file mode 100644
+index 00000000..90008012
+--- /dev/null
++++ b/src/lib/corrections/link-missing.test.mjs
+@@ -0,0 +1,103 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { validateIntakePayload } from './payload.js';
++import { canonicalJson, contentDigestInput, sha256Hex } from './ocj1.js';
++import { buildText, buildHtml } from '../errorReportLogic.js';
++
++const fixture = JSON.parse(readFileSync(new URL('../../../docs/text-corrections/fixtures/link_target_report_schema2.json', import.meta.url), 'utf8'));
++const problemFixtures = JSON.parse(readFileSync(new URL('../../../docs/text-corrections/fixtures/link_problem_reports_schema2.json', import.meta.url), 'utf8'));
++
++/** A missing link: no link exists, so the context has the source and the marked text only. */
++function missingLink(mutate = () => {}) {
++  const payload = structuredClone(fixture.payload);
++  delete payload.content_digest;
++  const c = payload.link_context;
++  payload.link_problem = 'missing_link';
++  delete payload.proposed_target;
++  payload.link_context = {
++    version: 1, line_index_base: 1, sourceBook: c.sourceBook, sourceLines: c.sourceLines,
++    sourceReference: c.sourceReference, sourceText: c.sourceText, readerReference: null,
++    selectedText: 'ברכות',
++    selection: { start: 4, end: 9, unit: 'utf16_code_units', coordinate_space: 'visible_text_with_notes' },
++  };
++  mutate(payload);
++  return payload;
++}
++
++test('missing link: a report without any existing link is accepted with or without a proposed target', () => {
++  for (const proposed of [undefined, null, '', 'ברכות ב ע״א']) {
++    const input = missingLink((p) => { if (proposed !== undefined) p.proposed_target = proposed; });
++    const result = validateIntakePayload(input);
++    assert.equal(result.ok, true, `${proposed}: ${result.error}`);
++    assert.equal(result.kind, 'link_target');
++    assert.equal(result.linkProblem, 'missing_link');
++    assert.equal(result.proposedTarget, proposed ?? null);
++    assert.deepEqual(result.linkContext, input.link_context);
++    const digestInput = contentDigestInput(input);
++    assert.equal(digestInput.link_problem, 'missing_link');
++    assert.deepEqual(digestInput.link_context, input.link_context);
++    assert.equal(result.contentDigest, sha256Hex(canonicalJson(digestInput)));
++  }
++});
++
++test('missing link: the selection position is optional and may be unknown', () => {
++  assert.equal(validateIntakePayload(missingLink((p) => { delete p.link_context.selection; })).ok, true);
++  assert.equal(validateIntakePayload(missingLink((p) => { p.link_context.selection = null; })).ok, true);
++  assert.equal(validateIntakePayload(missingLink((p) => { p.link_context.selection.start = null; p.link_context.selection.end = null; })).ok, true);
++});
++
++test('missing link: source book, source lines and the marked text are required; target fields are not allowed', () => {
++  const cases = [
++    ['no marked text', (p) => { delete p.link_context.selectedText; }, 'invalid_missing_link_context'],
++    ['blank marked text', (p) => { p.link_context.selectedText = ' \n '; }, 'invalid_missing_link_context'],
++    ['huge marked text', (p) => { p.link_context.selectedText = 'א'.repeat(20_001); }, 'invalid_missing_link_context'],
++    ['no source book', (p) => { delete p.link_context.sourceBook; }, 'invalid_missing_link_context'],
++    ['no source lines', (p) => { delete p.link_context.sourceLines; }, 'invalid_missing_link_context'],
++    ['forged book', (p) => { p.link_context.sourceBook.book_key = 'x'; }, 'invalid_link_book'],
++    ['reversed lines', (p) => { p.link_context.sourceLines.last = 1; }, 'invalid_link_lines'],
++    ['context version', (p) => { p.link_context.version = 2; }, 'invalid_missing_link_context'],
++    ['zero-based lines', (p) => { p.link_context.line_index_base = 0; }, 'invalid_missing_link_context'],
++    ['a target book', (p) => { p.link_context.targetBook = fixture.payload.link_context.targetBook; }, 'invalid_missing_link_context'],
++    ['a connection type', (p) => { p.link_context.connectionType = 'LINKER'; }, 'invalid_missing_link_context'],
++    ['an existing anchor', (p) => { p.link_context.anchor = fixture.payload.link_context.anchor; }, 'invalid_missing_link_context'],
++    ['raw coordinates', (p) => { p.link_context.selection.coordinate_space = 'raw_text'; }, 'invalid_link_anchor'],
++    ['reversed selection', (p) => { p.link_context.selection.end = 1; }, 'invalid_link_anchor'],
++    ['unknown selection field', (p) => { p.link_context.selection.label = 'x'; }, 'invalid_link_anchor'],
++    ['row mismatch', (p) => { p.location.line_index += 1; }, 'link_location_mismatch'],
++    ['book mismatch', (p) => { p.location.book_id += 1; }, 'link_location_mismatch'],
++    ['source text too long', (p) => { p.link_context.sourceText = 'א'.repeat(100_001); }, 'link_source_text_too_long'],
++    ['target not a string', (p) => { p.proposed_target = ['x']; }, 'invalid_proposed_target'],
++  ];
++  for (const [name, mutate, error] of cases) {
++    const result = validateIntakePayload(missingLink(mutate));
++    assert.equal(result.ok, false, name);
++    assert.equal(result.error, error, name);
++  }
++});
++
++test('missing link: an existing-link context cannot be sent as a missing link, nor the reverse', () => {
++  const withExisting = structuredClone(fixture.payload);
++  delete withExisting.content_digest;
++  withExisting.link_problem = 'missing_link';
++  assert.equal(validateIntakePayload(withExisting).error, 'invalid_missing_link_context');
++  const reverse = missingLink((p) => { p.link_problem = 'wrong_target'; });
++  assert.equal(validateIntakePayload(reverse).error, 'invalid_link_context');
++});
++
++test('missing link: the e-mail names the problem and shows the marked text, without target rows', () => {
++  const payload = missingLink((p) => { p.report_id = 'm1'; p.proposed_target = '<i>ברכות ב</i>'; });
++  const text = buildText(payload);
++  const html = buildHtml(payload);
++  assert.match(text, /סוג הבעיה:\nקישור חסר/);
++  assert.match(text, /הטקסט המסומן:\nברכות/);
++  assert.match(text, /היעד המוצע:\n<i>ברכות ב<\/i>/);
++  assert.doesNotMatch(text, /יעד הקישור הנוכחי/);
++  assert.match(html, /&lt;i&gt;ברכות ב&lt;\/i&gt;/);
++  assert.doesNotMatch(html, /<i>ברכות ב<\/i>/);
++  assert.match(buildText(missingLink((p) => { p.report_id = 'm2'; })), /היעד המוצע:\nלא צוין/);
++});
++
++test('missing link: the shared fixture has a missing-link case', () => {
++  assert.ok(problemFixtures.cases.some((c) => c.payload.link_problem === 'missing_link'));
++});
+-- 
+2.43.0
+

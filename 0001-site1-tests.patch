@@ -1,0 +1,952 @@
+From 461ab458ba9b56ceea1d02188062ff18dbab8662 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 12:33:25 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=95=D7=AA:=20=D7=A1?=
+ =?UTF-8?q?=D7=95=D7=92=20=D7=91=D7=A2=D7=99=D7=94=20=D7=91=D7=93=D7=99?=
+ =?UTF-8?q?=D7=95=D7=95=D7=97=20=D7=A2=D7=9C=20=D7=A7=D7=99=D7=A9=D7=95?=
+ =?UTF-8?q?=D7=A8=20(link=5Fproblem)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+בדיקות שנכשלות על master: דיווח 'זה לא קישור' / 'הקישור לא נכון' בלי יעד מוצע,
+חתימה שכוללת את סוג הבעיה, דיווח ישן שנשאר זהה בייט-לבייט, ניסיון חוזר וסוג אחר
+באותו מזהה (409), ערכים פסולים, המייל, תווית הסוג במסך הניהול, ודוגמאות החוזה.
+---
+ .../link_problem_reports_schema2.json         | 591 ++++++++++++++++++
+ .../library/corrections/[id]/page.test.jsx    |  19 +
+ src/lib/corrections/link-problem.int.test.mjs | 147 +++++
+ src/lib/corrections/link-problem.test.mjs     | 142 +++++
+ 4 files changed, 899 insertions(+)
+ create mode 100644 docs/text-corrections/fixtures/link_problem_reports_schema2.json
+ create mode 100644 src/lib/corrections/link-problem.int.test.mjs
+ create mode 100644 src/lib/corrections/link-problem.test.mjs
+
+diff --git a/docs/text-corrections/fixtures/link_problem_reports_schema2.json b/docs/text-corrections/fixtures/link_problem_reports_schema2.json
+new file mode 100644
+index 00000000..10b74ab4
+--- /dev/null
++++ b/docs/text-corrections/fixtures/link_problem_reports_schema2.json
+@@ -0,0 +1,591 @@
++{
++  "spec": "OCJ-1",
++  "cases": [
++    {
++      "name": "not_a_link",
++      "payload": {
++        "report_id": "link-problem-fixture-not_a_link",
++        "sender_email": "reporter@example.com",
++        "subject": "דיווח על קישור: זה לא קישור",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_number": 12,
++        "selected_text": "ברכות ב א",
++        "error_details": "המילה ברכות כאן אינה מראה מקום.",
++        "context_text": "ראה ברכות",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "source_folder": "sefaria",
++        "library_version": "27",
++        "created_at": "2026-12-02T12:00:00.000Z",
++        "schema_version": 2,
++        "report_kind": "link_target",
++        "location": {
++          "line_index": 11,
++          "book_id": 42,
++          "library_build_id": "27",
++          "he_ref": "ספר המקור א"
++        },
++        "source_hint": {
++          "source_folder": "sefaria",
++          "library_relative_path": "אוצריא/ספר המקור.txt",
++          "repo_path": null
++        },
++        "client": {
++          "app_version": "test",
++          "platform": "linux"
++        },
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "linkedText": "ברכות ב א",
++          "targetBook": {
++            "id": 99,
++            "title": "ברכות",
++            "path": "אוצריא/תלמוד/ברכות.txt",
++            "source": "o",
++            "categoryId": 8,
++            "fileType": "txt"
++          },
++          "targetLines": {
++            "first": 50,
++            "last": 53,
++            "heRef": "ברכות ב א",
++            "heRefEnd": "ברכות ב ב"
++          },
++          "connectionType": "LINKER",
++          "anchor": {
++            "start": 4,
++            "end": 9,
++            "label": "ברכות",
++            "offsetsAreRaw": false,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes",
++            "spans": [
++              {
++                "start": 4,
++                "end": 9,
++                "label": "ברכות"
++              },
++              {
++                "start": 40,
++                "end": 45,
++                "label": "ברכות"
++              }
++            ]
++          },
++          "targetAnchor": {
++            "start": 3,
++            "end": 8,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          },
++          "legacySpan": {
++            "start": null,
++            "end": null,
++            "unit": "utf16_code_units",
++            "coordinate_space": "raw_text"
++          },
++          "selectedAnchorIndex": null
++        },
++        "link_problem": "not_a_link",
++        "content_digest": "96a977bdbc9e5168c0bbaea16e65c81b460659270184781ef0b927b3e6d783b9"
++      },
++      "digestInput": {
++        "v": 1,
++        "report_kind": "link_target",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_index": 11,
++        "selected_text": "ברכות ב א",
++        "error_details": "המילה ברכות כאן אינה מראה מקום.",
++        "context_text": "ראה ברכות",
++        "source_folder": "sefaria",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "library_version": "27",
++        "correction": null,
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "linkedText": "ברכות ב א",
++          "targetBook": {
++            "id": 99,
++            "title": "ברכות",
++            "path": "אוצריא/תלמוד/ברכות.txt",
++            "source": "o",
++            "categoryId": 8,
++            "fileType": "txt"
++          },
++          "targetLines": {
++            "first": 50,
++            "last": 53,
++            "heRef": "ברכות ב א",
++            "heRefEnd": "ברכות ב ב"
++          },
++          "connectionType": "LINKER",
++          "anchor": {
++            "start": 4,
++            "end": 9,
++            "label": "ברכות",
++            "offsetsAreRaw": false,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes",
++            "spans": [
++              {
++                "start": 4,
++                "end": 9,
++                "label": "ברכות"
++              },
++              {
++                "start": 40,
++                "end": 45,
++                "label": "ברכות"
++              }
++            ]
++          },
++          "targetAnchor": {
++            "start": 3,
++            "end": 8,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          },
++          "legacySpan": {
++            "start": null,
++            "end": null,
++            "unit": "utf16_code_units",
++            "coordinate_space": "raw_text"
++          },
++          "selectedAnchorIndex": null
++        },
++        "link_problem": "not_a_link",
++        "proposed_target": null
++      },
++      "canonical": "{\"book_title\":\"ספר המקור\",\"context_text\":\"ראה ברכות\",\"correction\":null,\"current_ref\":\"ספר המקור א\",\"error_details\":\"המילה ברכות כאן אינה מראה מקום.\",\"file_path\":\"אוצריא/ספר המקור.txt\",\"library_version\":\"27\",\"line_index\":11,\"link_context\":{\"anchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":9,\"label\":\"ברכות\",\"offsetsAreRaw\":false,\"spans\":[{\"end\":9,\"label\":\"ברכות\",\"start\":4},{\"end\":45,\"label\":\"ברכות\",\"start\":40}],\"start\":4,\"unit\":\"utf16_code_units\"},\"connectionType\":\"LINKER\",\"legacySpan\":{\"coordinate_space\":\"raw_text\",\"end\":null,\"start\":null,\"unit\":\"utf16_code_units\"},\"line_index_base\":1,\"linkedText\":\"ברכות ב א\",\"readerReference\":null,\"selectedAnchorIndex\":null,\"sourceBook\":{\"categoryId\":7,\"externalLibraryId\":null,\"filePath\":\"אוצריא/ספר המקור.txt\",\"fileType\":\"txt\",\"id\":42,\"source\":\"o\",\"title\":\"ספר המקור\",\"versionTitle\":\"מהדורה א\"},\"sourceLines\":{\"first\":12,\"last\":13},\"sourceReference\":\"ספר המקור א\",\"sourceText\":\"<b>ראה</b> ברכות &amp; 😀\",\"targetAnchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":8,\"start\":3,\"unit\":\"utf16_code_units\"},\"targetBook\":{\"categoryId\":8,\"fileType\":\"txt\",\"id\":99,\"path\":\"אוצריא/תלמוד/ברכות.txt\",\"source\":\"o\",\"title\":\"ברכות\"},\"targetLines\":{\"first\":50,\"heRef\":\"ברכות ב א\",\"heRefEnd\":\"ברכות ב ב\",\"last\":53},\"version\":1},\"link_problem\":\"not_a_link\",\"proposed_target\":null,\"report_kind\":\"link_target\",\"selected_text\":\"ברכות ב א\",\"source_folder\":\"sefaria\",\"v\":1}",
++      "sha256": "96a977bdbc9e5168c0bbaea16e65c81b460659270184781ef0b927b3e6d783b9"
++    },
++    {
++      "name": "wrong_target_without_target",
++      "payload": {
++        "report_id": "link-problem-fixture-wrong_target_without_target",
++        "sender_email": "reporter@example.com",
++        "subject": "דיווח על קישור: הקישור לא נכון",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_number": 12,
++        "selected_text": "ברכות ב א",
++        "error_details": "",
++        "context_text": "ראה ברכות",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "source_folder": "sefaria",
++        "library_version": "27",
++        "created_at": "2026-12-02T12:00:00.000Z",
++        "schema_version": 2,
++        "report_kind": "link_target",
++        "location": {
++          "line_index": 11,
++          "book_id": 42,
++          "library_build_id": "27",
++          "he_ref": "ספר המקור א"
++        },
++        "source_hint": {
++          "source_folder": "sefaria",
++          "library_relative_path": "אוצריא/ספר המקור.txt",
++          "repo_path": null
++        },
++        "client": {
++          "app_version": "test",
++          "platform": "linux"
++        },
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "linkedText": "ברכות ב א",
++          "targetBook": {
++            "id": 99,
++            "title": "ברכות",
++            "path": "אוצריא/תלמוד/ברכות.txt",
++            "source": "o",
++            "categoryId": 8,
++            "fileType": "txt"
++          },
++          "targetLines": {
++            "first": 50,
++            "last": 53,
++            "heRef": "ברכות ב א",
++            "heRefEnd": "ברכות ב ב"
++          },
++          "connectionType": "LINKER",
++          "anchor": {
++            "start": 4,
++            "end": 9,
++            "label": "ברכות",
++            "offsetsAreRaw": false,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes",
++            "spans": [
++              {
++                "start": 4,
++                "end": 9,
++                "label": "ברכות"
++              },
++              {
++                "start": 40,
++                "end": 45,
++                "label": "ברכות"
++              }
++            ]
++          },
++          "targetAnchor": {
++            "start": 3,
++            "end": 8,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          },
++          "legacySpan": {
++            "start": null,
++            "end": null,
++            "unit": "utf16_code_units",
++            "coordinate_space": "raw_text"
++          },
++          "selectedAnchorIndex": null
++        },
++        "link_problem": "wrong_target",
++        "content_digest": "795cf465f42464c2e29427d99b8d9284218c0ff1669c3f660136d2a867fff383"
++      },
++      "digestInput": {
++        "v": 1,
++        "report_kind": "link_target",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_index": 11,
++        "selected_text": "ברכות ב א",
++        "error_details": "",
++        "context_text": "ראה ברכות",
++        "source_folder": "sefaria",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "library_version": "27",
++        "correction": null,
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "linkedText": "ברכות ב א",
++          "targetBook": {
++            "id": 99,
++            "title": "ברכות",
++            "path": "אוצריא/תלמוד/ברכות.txt",
++            "source": "o",
++            "categoryId": 8,
++            "fileType": "txt"
++          },
++          "targetLines": {
++            "first": 50,
++            "last": 53,
++            "heRef": "ברכות ב א",
++            "heRefEnd": "ברכות ב ב"
++          },
++          "connectionType": "LINKER",
++          "anchor": {
++            "start": 4,
++            "end": 9,
++            "label": "ברכות",
++            "offsetsAreRaw": false,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes",
++            "spans": [
++              {
++                "start": 4,
++                "end": 9,
++                "label": "ברכות"
++              },
++              {
++                "start": 40,
++                "end": 45,
++                "label": "ברכות"
++              }
++            ]
++          },
++          "targetAnchor": {
++            "start": 3,
++            "end": 8,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          },
++          "legacySpan": {
++            "start": null,
++            "end": null,
++            "unit": "utf16_code_units",
++            "coordinate_space": "raw_text"
++          },
++          "selectedAnchorIndex": null
++        },
++        "link_problem": "wrong_target",
++        "proposed_target": null
++      },
++      "canonical": "{\"book_title\":\"ספר המקור\",\"context_text\":\"ראה ברכות\",\"correction\":null,\"current_ref\":\"ספר המקור א\",\"error_details\":\"\",\"file_path\":\"אוצריא/ספר המקור.txt\",\"library_version\":\"27\",\"line_index\":11,\"link_context\":{\"anchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":9,\"label\":\"ברכות\",\"offsetsAreRaw\":false,\"spans\":[{\"end\":9,\"label\":\"ברכות\",\"start\":4},{\"end\":45,\"label\":\"ברכות\",\"start\":40}],\"start\":4,\"unit\":\"utf16_code_units\"},\"connectionType\":\"LINKER\",\"legacySpan\":{\"coordinate_space\":\"raw_text\",\"end\":null,\"start\":null,\"unit\":\"utf16_code_units\"},\"line_index_base\":1,\"linkedText\":\"ברכות ב א\",\"readerReference\":null,\"selectedAnchorIndex\":null,\"sourceBook\":{\"categoryId\":7,\"externalLibraryId\":null,\"filePath\":\"אוצריא/ספר המקור.txt\",\"fileType\":\"txt\",\"id\":42,\"source\":\"o\",\"title\":\"ספר המקור\",\"versionTitle\":\"מהדורה א\"},\"sourceLines\":{\"first\":12,\"last\":13},\"sourceReference\":\"ספר המקור א\",\"sourceText\":\"<b>ראה</b> ברכות &amp; 😀\",\"targetAnchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":8,\"start\":3,\"unit\":\"utf16_code_units\"},\"targetBook\":{\"categoryId\":8,\"fileType\":\"txt\",\"id\":99,\"path\":\"אוצריא/תלמוד/ברכות.txt\",\"source\":\"o\",\"title\":\"ברכות\"},\"targetLines\":{\"first\":50,\"heRef\":\"ברכות ב א\",\"heRefEnd\":\"ברכות ב ב\",\"last\":53},\"version\":1},\"link_problem\":\"wrong_target\",\"proposed_target\":null,\"report_kind\":\"link_target\",\"selected_text\":\"ברכות ב א\",\"source_folder\":\"sefaria\",\"v\":1}",
++      "sha256": "795cf465f42464c2e29427d99b8d9284218c0ff1669c3f660136d2a867fff383"
++    },
++    {
++      "name": "wrong_target_with_target",
++      "payload": {
++        "report_id": "link-problem-fixture-wrong_target_with_target",
++        "sender_email": "reporter@example.com",
++        "subject": "דיווח על קישור: הקישור לא נכון",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_number": 12,
++        "selected_text": "ברכות ב א",
++        "error_details": "הקישור מפנה לפסקה הבאה.",
++        "context_text": "ראה ברכות",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "source_folder": "sefaria",
++        "library_version": "27",
++        "created_at": "2026-12-02T12:00:00.000Z",
++        "schema_version": 2,
++        "report_kind": "link_target",
++        "location": {
++          "line_index": 11,
++          "book_id": 42,
++          "library_build_id": "27",
++          "he_ref": "ספר המקור א"
++        },
++        "source_hint": {
++          "source_folder": "sefaria",
++          "library_relative_path": "אוצריא/ספר המקור.txt",
++          "repo_path": null
++        },
++        "client": {
++          "app_version": "test",
++          "platform": "linux"
++        },
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "linkedText": "ברכות ב א",
++          "targetBook": {
++            "id": 99,
++            "title": "ברכות",
++            "path": "אוצריא/תלמוד/ברכות.txt",
++            "source": "o",
++            "categoryId": 8,
++            "fileType": "txt"
++          },
++          "targetLines": {
++            "first": 50,
++            "last": 53,
++            "heRef": "ברכות ב א",
++            "heRefEnd": "ברכות ב ב"
++          },
++          "connectionType": "LINKER",
++          "anchor": {
++            "start": 4,
++            "end": 9,
++            "label": "ברכות",
++            "offsetsAreRaw": false,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes",
++            "spans": [
++              {
++                "start": 4,
++                "end": 9,
++                "label": "ברכות"
++              },
++              {
++                "start": 40,
++                "end": 45,
++                "label": "ברכות"
++              }
++            ]
++          },
++          "targetAnchor": {
++            "start": 3,
++            "end": 8,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          },
++          "legacySpan": {
++            "start": null,
++            "end": null,
++            "unit": "utf16_code_units",
++            "coordinate_space": "raw_text"
++          },
++          "selectedAnchorIndex": null
++        },
++        "proposed_target": "ברכות ב ע״ב",
++        "link_problem": "wrong_target",
++        "content_digest": "cc1898d07b66572e20ab0c60feb047f9297c6f2a09dd02e6b58afd918a886ee7"
++      },
++      "digestInput": {
++        "v": 1,
++        "report_kind": "link_target",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_index": 11,
++        "selected_text": "ברכות ב א",
++        "error_details": "הקישור מפנה לפסקה הבאה.",
++        "context_text": "ראה ברכות",
++        "source_folder": "sefaria",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "library_version": "27",
++        "correction": null,
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "linkedText": "ברכות ב א",
++          "targetBook": {
++            "id": 99,
++            "title": "ברכות",
++            "path": "אוצריא/תלמוד/ברכות.txt",
++            "source": "o",
++            "categoryId": 8,
++            "fileType": "txt"
++          },
++          "targetLines": {
++            "first": 50,
++            "last": 53,
++            "heRef": "ברכות ב א",
++            "heRefEnd": "ברכות ב ב"
++          },
++          "connectionType": "LINKER",
++          "anchor": {
++            "start": 4,
++            "end": 9,
++            "label": "ברכות",
++            "offsetsAreRaw": false,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes",
++            "spans": [
++              {
++                "start": 4,
++                "end": 9,
++                "label": "ברכות"
++              },
++              {
++                "start": 40,
++                "end": 45,
++                "label": "ברכות"
++              }
++            ]
++          },
++          "targetAnchor": {
++            "start": 3,
++            "end": 8,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          },
++          "legacySpan": {
++            "start": null,
++            "end": null,
++            "unit": "utf16_code_units",
++            "coordinate_space": "raw_text"
++          },
++          "selectedAnchorIndex": null
++        },
++        "link_problem": "wrong_target",
++        "proposed_target": "ברכות ב ע״ב"
++      },
++      "canonical": "{\"book_title\":\"ספר המקור\",\"context_text\":\"ראה ברכות\",\"correction\":null,\"current_ref\":\"ספר המקור א\",\"error_details\":\"הקישור מפנה לפסקה הבאה.\",\"file_path\":\"אוצריא/ספר המקור.txt\",\"library_version\":\"27\",\"line_index\":11,\"link_context\":{\"anchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":9,\"label\":\"ברכות\",\"offsetsAreRaw\":false,\"spans\":[{\"end\":9,\"label\":\"ברכות\",\"start\":4},{\"end\":45,\"label\":\"ברכות\",\"start\":40}],\"start\":4,\"unit\":\"utf16_code_units\"},\"connectionType\":\"LINKER\",\"legacySpan\":{\"coordinate_space\":\"raw_text\",\"end\":null,\"start\":null,\"unit\":\"utf16_code_units\"},\"line_index_base\":1,\"linkedText\":\"ברכות ב א\",\"readerReference\":null,\"selectedAnchorIndex\":null,\"sourceBook\":{\"categoryId\":7,\"externalLibraryId\":null,\"filePath\":\"אוצריא/ספר המקור.txt\",\"fileType\":\"txt\",\"id\":42,\"source\":\"o\",\"title\":\"ספר המקור\",\"versionTitle\":\"מהדורה א\"},\"sourceLines\":{\"first\":12,\"last\":13},\"sourceReference\":\"ספר המקור א\",\"sourceText\":\"<b>ראה</b> ברכות &amp; 😀\",\"targetAnchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":8,\"start\":3,\"unit\":\"utf16_code_units\"},\"targetBook\":{\"categoryId\":8,\"fileType\":\"txt\",\"id\":99,\"path\":\"אוצריא/תלמוד/ברכות.txt\",\"source\":\"o\",\"title\":\"ברכות\"},\"targetLines\":{\"first\":50,\"heRef\":\"ברכות ב א\",\"heRefEnd\":\"ברכות ב ב\",\"last\":53},\"version\":1},\"link_problem\":\"wrong_target\",\"proposed_target\":\"ברכות ב ע״ב\",\"report_kind\":\"link_target\",\"selected_text\":\"ברכות ב א\",\"source_folder\":\"sefaria\",\"v\":1}",
++      "sha256": "cc1898d07b66572e20ab0c60feb047f9297c6f2a09dd02e6b58afd918a886ee7"
++    }
++  ]
++}
+diff --git a/src/app/library/corrections/[id]/page.test.jsx b/src/app/library/corrections/[id]/page.test.jsx
+index ab938d0a..5fa0bfca 100644
+--- a/src/app/library/corrections/[id]/page.test.jsx
++++ b/src/app/library/corrections/[id]/page.test.jsx
+@@ -153,3 +153,22 @@ describe('סדר המסך (#304)', () => {
+     expect(within(saved).getByText('אחרי (הנוסח הערוך)').nextElementSibling.textContent).toBe('נוסח מתוקן ועוד')
+   })
+ })
++
++describe('סוג הדיווח בכותרת', () => {
++  it('דיווח על קישור מציג את סוג הבעיה ולא "דיווח חופשי"', async () => {
++    detail.report = { ...detail.report, kind: 'link_target', linkProblem: 'not_a_link', state: 'email_only', proposals: [], currentRevision: 0 }
++    detail.source = null
++    render(<CorrectionReportPage />)
++    await screen.findByRole('heading', { name: /ספר בדיקה/ })
++    expect(screen.getByText('דיווח על קישור: זה לא קישור (יש להסיר את הקישור)')).toBeInTheDocument()
++    expect(screen.queryByText('דיווח חופשי')).toBeNull()
++  })
++
++  it('דיווח ישן על יעד קישור מוצג כהצעת יעד', async () => {
++    detail.report = { ...detail.report, kind: 'link_target', linkProblem: 'target', state: 'email_only', proposals: [], currentRevision: 0 }
++    detail.source = null
++    render(<CorrectionReportPage />)
++    await screen.findByRole('heading', { name: /ספר בדיקה/ })
++    expect(screen.getByText('דיווח על קישור: הצעת יעד מדויק לקישור')).toBeInTheDocument()
++  })
++})
+diff --git a/src/lib/corrections/link-problem.int.test.mjs b/src/lib/corrections/link-problem.int.test.mjs
+new file mode 100644
+index 00000000..43cf0344
+--- /dev/null
++++ b/src/lib/corrections/link-problem.int.test.mjs
+@@ -0,0 +1,147 @@
++import { test, before, after, beforeEach } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import ErrorReport from '../../models/ErrorReport.js';
++import CorrectionEvent from '../../models/CorrectionEvent.js';
++import { startMongo } from './testing/mongo.js';
++import { getCorrectionsConfig } from './config.js';
++import { handleReportingErrorsPost } from './reporting-handler.js';
++import { notifyReportByEmail } from './report-email.js';
++import { computeContentDigest } from './ocj1.js';
++import { REPORTING_ERRORS_RECIPIENT } from '../errorReportLogic.js';
++
++const fixture = JSON.parse(readFileSync(new URL('../../../docs/text-corrections/fixtures/link_target_report_schema2.json', import.meta.url)));
++const config = getCorrectionsConfig({
++  CORRECTIONS_VERIFY_ENABLED: '1', CORRECTIONS_VERIFY_URL: 'http://127.0.0.1:9', CORRECTIONS_VERIFY_SECRET: 'test',
++  DICTA_LIBRARY_GITHUB_TOKEN: 'test',
++}, { publishMode: 'pr' });
++const smtp = { SMTP_HOST: 'test.invalid', SMTP_PORT: '587', SMTP_USER: 'test', SMTP_PASS: 'test', SMTP_FROM: 'sender@example.org' };
++const previousSmtp = Object.fromEntries(Object.keys(smtp).map((key) => [key, process.env[key]]));
++let db;
++let sent;
++let scheduled;
++
++before(async () => { db = await startMongo(); Object.assign(process.env, smtp); });
++after(async () => {
++  if (db && !db.skip) await db.stop();
++  for (const [key, value] of Object.entries(previousSmtp)) {
++    if (value === undefined) delete process.env[key]; else process.env[key] = value;
++  }
++});
++beforeEach(async () => { if (db && !db.skip) await db.reset(); sent = []; scheduled = 0; });
++
++function payload(id, mutate = () => {}) {
++  const body = structuredClone(fixture.payload);
++  body.report_id = id;
++  mutate(body);
++  body.content_digest = computeContentDigest(body);
++  return body;
++}
++
++async function notify(body, options) {
++  return notifyReportByEmail(body, { ...options, transportFactory: () => ({ sendMail: async (mail) => { sent.push(mail); } }) });
++}
++
++async function post(body, overrides = {}) {
++  const response = await handleReportingErrorsPost(new Request('http://localhost/api/reportingerrors', {
++    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
++  }), { config, connectDB: async () => {}, rateLimit: () => true, notify, schedule: () => { scheduled++; }, ...overrides });
++  return { status: response.status, body: await response.json() };
++}
++const withoutTarget = (problem) => (r) => { r.link_problem = problem; delete r.proposed_target; };
++
++test('link problem: an old link report gives the same answer and the same saved document as before', async (t) => {
++  if (db.skip) return t.skip(db.skip);
++  const body = payload('old');
++  const result = await post(body);
++  assert.equal(result.status, 200);
++  assert.deepEqual(result.body, {
++    success: true, accepted: true, reportId: 'old', savedToDatabase: true, correction_supported: true,
++    link_target_supported: true, email_sent: true, duplicate: false, message: 'הדיווח נקלט',
++  });
++  const stored = await ErrorReport.findOne({ reportId: 'old' }).lean();
++  assert.equal('linkProblem' in stored, false);
++  assert.equal(stored.proposedTarget, body.proposed_target);
++  assert.equal(stored.contentDigest, body.content_digest);
++  const explicit = await post(payload('explicit', (r) => { r.link_problem = 'target'; }));
++  assert.equal(explicit.body.link_problem_supported, undefined);
++  assert.equal('linkProblem' in await ErrorReport.findOne({ reportId: 'explicit' }).lean(), false);
++});
++
++for (const problem of ['not_a_link', 'wrong_target']) {
++  test(`link problem: "${problem}" without a target is saved for registry review and acknowledged`, async (t) => {
++    if (db.skip) return t.skip(db.skip);
++    const body = payload(problem, withoutTarget(problem));
++    const result = await post(body);
++    assert.equal(result.status, 200, JSON.stringify(result.body));
++    assert.equal(result.body.link_target_supported, true);
++    assert.equal(result.body.link_problem_supported, true);
++    const stored = await ErrorReport.findOne({ reportId: problem }).lean();
++    assert.equal(stored.reportKind, 'link_target');
++    assert.equal(stored.linkProblem, problem);
++    assert.equal(stored.proposedTarget, null);
++    assert.deepEqual(stored.linkContext, body.link_context);
++    assert.equal(stored.contentDigest, body.content_digest);
++    assert.equal(stored.state, 'email_only');
++    assert.deepEqual(stored.dispatch, { verify: false, publish: false });
++    assert.equal(scheduled, 0);
++    const event = await CorrectionEvent.findOne({ report: stored._id, type: 'report_received' }).lean();
++    assert.equal(event.data.reason, 'link_target_review');
++    assert.equal(sent.length, 1);
++    assert.equal(sent[0].to, REPORTING_ERRORS_RECIPIENT);
++    assert.equal(sent[0].cc, undefined);
++    assert.match(sent[0].text, /סוג הבעיה:/);
++    assert.match(sent[0].text, /היעד המוצע:\nלא צוין/);
++  });
++}
++
++test('link problem: "wrong_target" keeps an optional proposed target exactly', async (t) => {
++  if (db.skip) return t.skip(db.skip);
++  const target = '  ברכות ג ע״א\nבערך  ';
++  const result = await post(payload('wrong-with-target', (r) => { r.link_problem = 'wrong_target'; r.proposed_target = target; }));
++  assert.equal(result.status, 200);
++  assert.equal((await ErrorReport.findOne({ reportId: 'wrong-with-target' }).lean()).proposedTarget, target);
++  assert.ok(sent[0].text.includes(target));
++});
++
++test('link problem: a retry is idempotent, and another problem type under the same id conflicts', async (t) => {
++  if (db.skip) return t.skip(db.skip);
++  const original = payload('retry', withoutTarget('not_a_link'));
++  assert.equal((await post(original)).status, 200);
++  const replay = await post(original);
++  assert.equal(replay.status, 200);
++  assert.equal(replay.body.idempotent_replay, true);
++  assert.equal(replay.body.link_problem_supported, true);
++  assert.equal(replay.body.duplicate, true);
++  for (const mutate of [withoutTarget('wrong_target'), (r) => { r.link_problem = 'target'; }, (r) => { delete r.link_problem; }]) {
++    const rejected = await post(payload('retry', mutate));
++    assert.equal(rejected.status, 409);
++    assert.equal(rejected.body.link_problem_supported, undefined);
++  }
++  assert.equal(await ErrorReport.countDocuments({ reportId: 'retry' }), 1);
++  assert.equal((await ErrorReport.findOne({ reportId: 'retry' }).lean()).linkProblem, 'not_a_link');
++  assert.equal(sent.length, 1);
++});
++
++test('link problem: an old report saved without the field is not replayed as a new problem type', async (t) => {
++  if (db.skip) return t.skip(db.skip);
++  assert.equal((await post(payload('legacy'))).status, 200);
++  const rejected = await post(payload('legacy', (r) => { r.link_problem = 'wrong_target'; }));
++  assert.equal(rejected.status, 409);
++});
++
++test('link problem: invalid values are rejected and nothing is saved or sent', async (t) => {
++  if (db.skip) return t.skip(db.skip);
++  for (const [id, mutate, error] of [
++    ['bad-value', (r) => { r.link_problem = 'remove'; }, 'invalid_link_problem'],
++    ['bad-type', (r) => { r.link_problem = 'not_a_link'; r.proposed_target = { html: '<b>' }; }, 'invalid_proposed_target'],
++    ['target-empty', (r) => { r.link_problem = 'target'; r.proposed_target = ' '; }, 'proposed_target_required'],
++    ['free-text', (r) => { r.report_kind = 'free_text'; delete r.link_context; delete r.proposed_target; r.link_problem = 'not_a_link'; }, 'link_target_fields_not_allowed'],
++  ]) {
++    const result = await post(payload(id, mutate));
++    assert.equal(result.status, 400, id);
++    assert.equal(result.body.error, error, id);
++  }
++  assert.equal(await ErrorReport.countDocuments({}), 0);
++  assert.equal(sent.length, 0);
++});
+diff --git a/src/lib/corrections/link-problem.test.mjs b/src/lib/corrections/link-problem.test.mjs
+new file mode 100644
+index 00000000..c1dbb83d
+--- /dev/null
++++ b/src/lib/corrections/link-problem.test.mjs
+@@ -0,0 +1,142 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { validateIntakePayload } from './payload.js';
++import { canonicalJson, contentDigestInput, sha256Hex } from './ocj1.js';
++import { buildText, buildHtml } from '../errorReportLogic.js';
++
++const fixture = JSON.parse(readFileSync(new URL('../../../docs/text-corrections/fixtures/link_target_report_schema2.json', import.meta.url), 'utf8'));
++const fresh = (mutate = () => {}) => {
++  const payload = structuredClone(fixture.payload);
++  delete payload.content_digest;
++  mutate(payload);
++  return payload;
++};
++
++test('link problem: a request without the field keeps the exact digest input of the shared fixture', () => {
++  const input = fresh();
++  const result = validateIntakePayload(input);
++  assert.equal(result.ok, true);
++  assert.equal(result.linkProblem, 'target');
++  assert.deepEqual(contentDigestInput(input), fixture.digestInput);
++  assert.equal(result.contentDigest, fixture.sha256);
++});
++
++test('link problem: an explicit "target" is the same report as no field at all', () => {
++  const result = validateIntakePayload(fresh((p) => { p.link_problem = 'target'; }));
++  assert.equal(result.ok, true);
++  assert.equal(result.linkProblem, 'target');
++  assert.equal(result.contentDigest, fixture.sha256);
++  assert.equal('link_problem' in contentDigestInput(fresh((p) => { p.link_problem = 'target'; })), false);
++});
++
++for (const problem of ['not_a_link', 'wrong_target']) {
++  test(`link problem: "${problem}" is accepted without a proposed target and is part of the digest`, () => {
++    for (const proposed of [undefined, null, '', 'ברכות ג ע״א']) {
++      const input = fresh((p) => {
++        p.link_problem = problem;
++        if (proposed === undefined) delete p.proposed_target; else p.proposed_target = proposed;
++      });
++      const result = validateIntakePayload(input);
++      assert.equal(result.ok, true, `${problem} ${proposed}: ${result.error}`);
++      assert.equal(result.kind, 'link_target');
++      assert.equal(result.linkProblem, problem);
++      assert.equal(result.proposedTarget, proposed ?? null);
++      const digestInput = contentDigestInput(input);
++      assert.equal(digestInput.link_problem, problem);
++      assert.equal(digestInput.proposed_target, proposed ?? null);
++      assert.equal(result.contentDigest, sha256Hex(canonicalJson(digestInput)));
++      assert.notEqual(result.contentDigest, fixture.sha256);
++    }
++  });
++}
++
++test('link problem: each problem type signs a different report', () => {
++  const digests = ['target', 'not_a_link', 'wrong_target'].map((problem) =>
++    validateIntakePayload(fresh((p) => { p.link_problem = problem; })).contentDigest);
++  assert.equal(new Set(digests).size, 3);
++});
++
++test('link problem: "target" still requires a proposed target', () => {
++  for (const proposed of [undefined, null, '', '   ']) {
++    const result = validateIntakePayload(fresh((p) => {
++      p.link_problem = 'target';
++      if (proposed === undefined) delete p.proposed_target; else p.proposed_target = proposed;
++    }));
++    assert.deepEqual([result.ok, result.error], [false, 'proposed_target_required']);
++  }
++});
++
++test('link problem: unknown values, wrong types and oversized targets are rejected, never normalized', () => {
++  const cases = [
++    [(p) => { p.link_problem = 'missing'; }, 'invalid_link_problem', 400],
++    [(p) => { p.link_problem = 'NOT_A_LINK'; }, 'invalid_link_problem', 400],
++    [(p) => { p.link_problem = ' not_a_link'; }, 'invalid_link_problem', 400],
++    [(p) => { p.link_problem = 1; }, 'invalid_link_problem', 400],
++    [(p) => { p.link_problem = ['not_a_link']; }, 'invalid_link_problem', 400],
++    [(p) => { p.link_problem = 'not_a_link'; p.proposed_target = 7; }, 'invalid_proposed_target', 400],
++    [(p) => { p.link_problem = 'wrong_target'; p.proposed_target = 'א'.repeat(2001); }, 'proposed_target_too_long', 413],
++  ];
++  for (const [mutate, error, status] of cases) {
++    const result = validateIntakePayload(fresh(mutate));
++    assert.deepEqual([result.ok, result.error, result.status], [false, error, status]);
++  }
++});
++
++test('link problem: the field is not allowed on other report kinds', () => {
++  for (const kind of ['free_text', 'text_correction']) {
++    const result = validateIntakePayload({
++      schema_version: 2, report_id: 'x', report_kind: kind, link_problem: 'not_a_link',
++      ...(kind === 'text_correction' ? { correction: { original_line: 'אב', original_selection: null, proposed_text: 'גד' } } : {}),
++    });
++    assert.deepEqual([result.ok, result.error], [false, 'link_target_fields_not_allowed']);
++  }
++});
++
++test('link problem: a sent digest must cover the problem type', () => {
++  const input = fresh((p) => { p.link_problem = 'not_a_link'; delete p.proposed_target; });
++  input.content_digest = fixture.sha256;
++  assert.equal(validateIntakePayload(input).error, 'digest_mismatch');
++  input.content_digest = sha256Hex(canonicalJson(contentDigestInput(input)));
++  assert.equal(validateIntakePayload(input).ok, true);
++});
++
++const mail = (mutate) => {
++  const payload = fresh(mutate);
++  payload.report_id = 'r1';
++  return { text: buildText(payload), html: buildHtml(payload) };
++};
++
++test('link problem: the e-mail of a target report is unchanged by the new field', () => {
++  const before = mail(() => {});
++  assert.deepEqual(mail((p) => { p.link_problem = 'target'; }), before);
++  assert.doesNotMatch(before.text, /סוג הבעיה/);
++});
++
++test('link problem: the e-mail names the problem type in plain Hebrew and says when no target was given', () => {
++  const notALink = mail((p) => { p.link_problem = 'not_a_link'; delete p.proposed_target; });
++  assert.match(notALink.text, /סוג הבעיה:\nזה לא קישור/);
++  assert.match(notALink.text, /היעד המוצע:\nלא צוין/);
++  assert.match(notALink.html, /זה לא קישור/);
++  const wrong = mail((p) => { p.link_problem = 'wrong_target'; p.proposed_target = '<b>ברכות</b>'; });
++  assert.match(wrong.text, /סוג הבעיה:\nהקישור לא נכון/);
++  assert.match(wrong.text, /היעד המוצע:\n<b>ברכות<\/b>/);
++  assert.match(wrong.html, /&lt;b&gt;ברכות&lt;\/b&gt;/);
++  assert.doesNotMatch(wrong.html, /<b>ברכות<\/b>/);
++});
++
++const problemFixtures = JSON.parse(readFileSync(new URL('../../../docs/text-corrections/fixtures/link_problem_reports_schema2.json', import.meta.url), 'utf8'));
++
++test('link problem: the shared fixture cases validate with their exact digest input, canonical form and hash', () => {
++  assert.equal(problemFixtures.spec, 'OCJ-1');
++  assert.ok(problemFixtures.cases.length >= 3);
++  for (const { name, payload, digestInput, canonical, sha256 } of problemFixtures.cases) {
++    const result = validateIntakePayload(structuredClone(payload));
++    assert.equal(result.ok, true, `${name}: ${result.error}`);
++    assert.equal(result.linkProblem, payload.link_problem, name);
++    assert.deepEqual(contentDigestInput(payload), digestInput, name);
++    assert.equal(canonicalJson(digestInput), canonical, name);
++    assert.equal(sha256Hex(canonical), sha256, name);
++    assert.equal(result.contentDigest, sha256, name);
++  }
++});
+-- 
+2.43.0
+
