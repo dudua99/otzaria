@@ -8,3 +8,4 @@ next: read notes, inspect library data
 - found data bug: Chumash דברים / וזאת הברכה has only ראשון+שביעי (also v42). Cause: Sefaria Deuteronomy.json refs 1-6 use en dash (33:8–12); citationRangeStart splits only on "-" -> chapter fallback 33:1 already used -> skipped. Only 6 refs in the whole Sefaria export (6674 schemas) have an en dash.
 - SL branch fix/alt-toc-en-dash-aliyot-8094 in /home/user/sl (local), test SefariaAltTocEnDashRangeTest; gradle running (JDK25 /home/user/jdk25, mirror init script)
 next: fail-before/pass-after, patch, BODY/VERDICT
+2026-12-23T16:07:57Z heartbeat: SL test 7051d9c fails on base (only ראשון,שביעי), fix e1fe987 passes; full :sefariasqlite:jvmTest running (/home/user/runsl.sh /home/user/slbranch.log ...), base next.
