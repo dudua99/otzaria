@@ -11,7 +11,7 @@ running: related tests (/tmp/w/b8036.log)
 next: real-app focus check after opening from library with search field focused; base run; BODY/VERDICT
 update 2026-12-23T13:19:27Z:
 interrupted: worker 99-U10 reached its ~3h run budget (not a crash). Take over immediately (75-min rule not needed: this line is the marker).
-wip: wip/fix-8036a d5254d79c16a9bd08d1714e13fbe145a62b456a4 (WARNING: the wip head has an older fix commit message; the head above has the corrected one: root cause 3ca4b15f9, 13.10, "current = widget.tab.index; target = current + delta")
+wip: wip/fix-8036a-v2 d5254d79c (USE THIS; wip/fix-8036a has the same code with an older fix commit message; v2 has the corrected one: root cause 3ca4b15f9, 13.10, "current = widget.tab.index; target = current + delta")
 branch to create at finish: fix/first-arrow-selects-passage-8036 (base upstream/dev 5d9aabf7e)
 done so far:
 - commit 1 (test): 3 tests in test/text_book/view/text_book_screen_actions_test.dart group 'חיצים בין קטעים בלי קטע נבחר (issue #8036)' (+ helper _loadedState got 'int? selectedIndex = 0'). On dev: fail ([1] instead of [0]; [] instead of [0]); 3rd (selected on screen -> 1) passes.
