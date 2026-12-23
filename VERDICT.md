@@ -1,0 +1,2 @@
+NOT READY
+NEEDS REPORT: in errors.txt of app-report bfb5888c, the two "=== Indexing run ===" blocks that ended 21.12 10:08:33 (506 s) and 10:18:32 (598 s), plus the 4-book (301 s) and 54-book (84 s) blocks: copy the lines "Work times" (preparation/scan/sourceLoading/engine/commit/optimize in us), "Recovery at start", "documents"/"pdfPages" counters, every "Resources: mode=..." line, "Memory:"; and every log/timeline entry between 21.12 09:59 and 10:19 (library refresh, attached rescan, "Reading the indexed books from the index failed", "כשל רענון הספרייה").
