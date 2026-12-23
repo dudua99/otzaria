@@ -16,3 +16,6 @@ heartbeat: 2026-12-23T16:25:34Z
 interrupted: 2026-12-23T16:52:41Z usage limit, the session is over (coordinator)
 done so far: 3 new tests fail on dev and pass on the branch; branch suite 86 files: 1400 passed, 6 skipped, 0 failed; analyze/format/ui_lint clean; merge-tree clean vs dev and all open PRs >= 7700; code review done (keep the author's plugin-cache design, mandated by the task note; report the narrow edge case as an open decision).
 next: run the same 86 files on the dev base for comparison, optional real-app look (qa-shots/8038-real @ dbdef1318 exists), then write prbody/8038f-qa
+
+takeover: 2026-12-23T16:57:13Z from dc8e53641 (99-U10)
+next: base run of the same 86 files, then prbody/8038f-qa
