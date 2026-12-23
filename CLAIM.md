@@ -4,3 +4,10 @@ instructions: WORKER.md + notes/off23.md section offB + notes/in/offl_<N>.md
 plan: check #443 #444 #421 #427 #436 #445 in Otzaria_Offline_update main; patches/options + VERDICT on prbody/offB-fix
 wip: wip/offB (none yet)
 next: clone upstream, read inputs
+
+heartbeat: 2026-12-23T10:31:47Z
+done so far:
+- #436: otzaria-semantic-search keeps PREVIOUS generation after a base install (whole 2nd set). engine 7.6.2 exposes SearchEngine.retirePreviousSemanticGeneration (doc: call after an install). Offline tool main never calls it; Otzaria dev calls retirePreviousOpenedSemanticGeneration since bae402b4e (#2467), not in any release tag (latest 0.9.98.3). => FIX in tool: retire after a successful install.
+- plugins #443/#444/#421/#445: v0.30.0 = 60-day retention only; main ca3f721/e54950c (#335, 27.11, unreleased) prunes covered builds after 7 days. otzaria.org/api/plugins blocked -> cannot measure real store.
+- #427: mirror keeps 10 releases by design (recentReleases); #386 (292cc1f, main) dropped jump patches; full-DB route exists.
+next: implement retire call in library_manager semantic _install + test; flutter at /tmp/w/flutter
