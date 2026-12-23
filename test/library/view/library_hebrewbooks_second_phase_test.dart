@@ -80,6 +80,103 @@ Library _officialLibrary() {
   return library;
 }
 
+/// מציג את LibraryBrowser על [library] במצב תצוגה [viewMode]; מצבים חדשים
+/// של הספרייה נשלחים דרך ה-StreamController המוחזר.
+Future<StreamController<LibraryState>> _pumpLibrary(
+  WidgetTester tester,
+  Library library,
+  String viewMode,
+) async {
+  final libraryStates = StreamController<LibraryState>();
+  final libraryBloc = _MockLibraryBloc();
+  final settingsBloc = _MockSettingsBloc();
+  final navigationBloc = _MockNavigationBloc();
+  final libraryUpdateBloc = _MockLibraryUpdateBloc();
+  final calendarCubit = _StubCalendarCubit(CalendarState.initial());
+  final foldersBloc = CustomFoldersBloc(
+    addLibraryEvent: (_) {},
+    loadFolders: () => const [],
+  );
+  whenListen(
+    libraryBloc,
+    libraryStates.stream,
+    initialState: LibraryState(
+      library: library,
+      currentCategory: library,
+    ),
+  );
+  whenListen(
+    settingsBloc,
+    const Stream<SettingsState>.empty(),
+    initialState: SettingsState.initial().copyWith(
+      libraryShowPreview: false,
+      libraryViewMode: viewMode,
+      hebrewBooksPath: 'C:/hebrewbooks',
+    ),
+  );
+  whenListen(
+    navigationBloc,
+    const Stream<NavigationState>.empty(),
+    initialState: const NavigationState(currentScreen: Screen.library),
+  );
+  whenListen(
+    libraryUpdateBloc,
+    const Stream<LibraryUpdateState>.empty(),
+    initialState: const LibraryUpdateState(),
+  );
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = const Size(1200, 900);
+  addTearDown(() async {
+    await tester.pumpWidget(const SizedBox.shrink());
+    tester.view.reset();
+    await foldersBloc.close();
+    await libraryStates.close();
+    await libraryBloc.close();
+    await settingsBloc.close();
+    await navigationBloc.close();
+    await libraryUpdateBloc.close();
+    await calendarCubit.close();
+  });
+
+  final theme =
+      AppThemeData.light(
+        AppThemeData.createColorScheme(
+          AppSeedColors.blue,
+          Brightness.light,
+        ),
+        compactMenuMode: false,
+        variant: AppThemeVariant.ofSeed(AppSeedColors.blue),
+      ).copyWith(
+        textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Rubik'),
+      );
+  await tester.pumpWidget(
+    MaterialApp(
+      navigatorKey: navigatorKey,
+      locale: const Locale('he', 'IL'),
+      supportedLocales: const [Locale('he', 'IL')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      theme: theme,
+      home: MultiProvider(
+        providers: [
+          Provider<FocusRepository>.value(value: FocusRepository()),
+          BlocProvider<LibraryBloc>.value(value: libraryBloc),
+          BlocProvider<SettingsBloc>.value(value: settingsBloc),
+          BlocProvider<NavigationBloc>.value(value: navigationBloc),
+          BlocProvider<LibraryUpdateBloc>.value(value: libraryUpdateBloc),
+          BlocProvider<CalendarCubit>.value(value: calendarCubit),
+          BlocProvider<CustomFoldersBloc>.value(value: foldersBloc),
+        ],
+        child: const Scaffold(body: LibraryBrowser()),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  tester.takeException();
+
+  return libraryStates;
+}
+
 void main() {
   setUpAll(() async {
     await Settings.init(cacheProvider: MemoryCacheProvider());
@@ -105,93 +202,7 @@ void main() {
       '($viewMode)',
       (tester) async {
         final library = _officialLibrary();
-        final libraryStates = StreamController<LibraryState>();
-        final libraryBloc = _MockLibraryBloc();
-        final settingsBloc = _MockSettingsBloc();
-        final navigationBloc = _MockNavigationBloc();
-        final libraryUpdateBloc = _MockLibraryUpdateBloc();
-        final calendarCubit = _StubCalendarCubit(CalendarState.initial());
-        final foldersBloc = CustomFoldersBloc(
-          addLibraryEvent: (_) {},
-          loadFolders: () => const [],
-        );
-        whenListen(
-          libraryBloc,
-          libraryStates.stream,
-          initialState: LibraryState(
-            library: library,
-            currentCategory: library,
-          ),
-        );
-        whenListen(
-          settingsBloc,
-          const Stream<SettingsState>.empty(),
-          initialState: SettingsState.initial().copyWith(
-            libraryShowPreview: false,
-            libraryViewMode: viewMode,
-            hebrewBooksPath: 'C:/hebrewbooks',
-          ),
-        );
-        whenListen(
-          navigationBloc,
-          const Stream<NavigationState>.empty(),
-          initialState: const NavigationState(currentScreen: Screen.library),
-        );
-        whenListen(
-          libraryUpdateBloc,
-          const Stream<LibraryUpdateState>.empty(),
-          initialState: const LibraryUpdateState(),
-        );
-        tester.view.devicePixelRatio = 1;
-        tester.view.physicalSize = const Size(1200, 900);
-        addTearDown(() async {
-          await tester.pumpWidget(const SizedBox.shrink());
-          tester.view.reset();
-          await foldersBloc.close();
-          await libraryStates.close();
-          await libraryBloc.close();
-          await settingsBloc.close();
-          await navigationBloc.close();
-          await libraryUpdateBloc.close();
-          await calendarCubit.close();
-        });
-
-        final theme =
-            AppThemeData.light(
-              AppThemeData.createColorScheme(
-                AppSeedColors.blue,
-                Brightness.light,
-              ),
-              compactMenuMode: false,
-              variant: AppThemeVariant.ofSeed(AppSeedColors.blue),
-            ).copyWith(
-              textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Rubik'),
-            );
-        await tester.pumpWidget(
-          MaterialApp(
-            navigatorKey: navigatorKey,
-            locale: const Locale('he', 'IL'),
-            supportedLocales: const [Locale('he', 'IL')],
-            localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            theme: theme,
-            home: MultiProvider(
-              providers: [
-                Provider<FocusRepository>.value(value: FocusRepository()),
-                BlocProvider<LibraryBloc>.value(value: libraryBloc),
-                BlocProvider<SettingsBloc>.value(value: settingsBloc),
-                BlocProvider<NavigationBloc>.value(value: navigationBloc),
-                BlocProvider<LibraryUpdateBloc>.value(value: libraryUpdateBloc),
-                BlocProvider<CalendarCubit>.value(value: calendarCubit),
-                BlocProvider<CustomFoldersBloc>.value(value: foldersBloc),
-              ],
-              child: const Scaffold(body: LibraryBrowser()),
-            ),
-          ),
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
-        tester.takeException();
-
+        final libraryStates = await _pumpLibrary(tester, library, viewMode);
         final scrollable = find
             .descendant(
               of: find.byType(LibraryBrowser),
@@ -243,4 +254,46 @@ void main() {
       },
     );
   }
+
+  // QA ל-#7050: רשת תוצאות החיפוש ורשת המדפים הן גלילות נפרדות. אם שתיהן
+  // ממופתחות באותו PageStorageKey (נתיב הקטגוריה), התוצאות נפתחות בגלילה
+  // שנשמרה ברשת המדפים.
+  testWidgets('רשת תוצאות החיפוש אינה יורשת את גלילת רשת המדפים', (
+    tester,
+  ) async {
+    final library = _officialLibrary();
+    final libraryStates = await _pumpLibrary(tester, library, 'grid');
+    Finder scrollable() => find
+        .descendant(
+          of: find.byType(LibraryBrowser),
+          matching: find.byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          ),
+        )
+        .first;
+    final gridState = tester.state<ScrollableState>(scrollable());
+    gridState.position.jumpTo(300);
+    await tester.pump();
+
+    libraryStates.add(
+      LibraryState(
+        library: library,
+        currentCategory: library,
+        searchQuery: 'ספר',
+        searchResults: [for (final c in library.subCategories) ...c.books],
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    tester.takeException();
+
+    final resultsState = tester.state<ScrollableState>(scrollable());
+    expect(resultsState, isNot(same(gridState)));
+    expect(
+      resultsState.position.pixels,
+      0,
+      reason: 'רשת התוצאות ירשה את גלילת רשת המדפים',
+    );
+    await tester.pump(const Duration(seconds: 10));
+  });
 }
