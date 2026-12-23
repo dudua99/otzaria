@@ -9,3 +9,20 @@ update 2026-12-23T13:09:02Z:
 done so far: test 1st commit + fix on wip/fix-8036a (branch fix/first-arrow-selects-passage-8036); new tests fail on dev ([1], []) pass on fix
 running: related tests (/tmp/w/b8036.log)
 next: real-app focus check after opening from library with search field focused; base run; BODY/VERDICT
+update 2026-12-23T13:19:27Z:
+interrupted: worker 99-U10 reached its ~3h run budget (not a crash). Take over immediately (75-min rule not needed: this line is the marker).
+wip: wip/fix-8036a d5254d79c16a9bd08d1714e13fbe145a62b456a4 (WARNING: the wip head has an older fix commit message; the head above has the corrected one: root cause 3ca4b15f9, 13.10, "current = widget.tab.index; target = current + delta")
+branch to create at finish: fix/first-arrow-selects-passage-8036 (base upstream/dev 5d9aabf7e)
+done so far:
+- commit 1 (test): 3 tests in test/text_book/view/text_book_screen_actions_test.dart group 'חיצים בין קטעים בלי קטע נבחר (issue #8036)' (+ helper _loadedState got 'int? selectedIndex = 0'). On dev: fail ([1] instead of [0]; [] instead of [0]); 3rd (selected on screen -> 1) passes.
+- commit 2 (fix): _scrollByLines in lib/text_book/view/text_book_screen.dart: selected passage visible -> as before; otherwise target = widget.tab.index (both directions). Analyze clean. All segment buttons/shortcuts (toolbar prev/next, page-shape SimpleTextViewer, CombinedView) go through this one function; fixed-page (Daf) and plugin 'advance' untouched.
+- related tests (35 files that mention text_book_screen.dart/_scrollByLines/navNext/PrevSegment, -j 1) on the branch: 651 pass, 8 FAIL, all in text_book_screen_actions_test.dart, all because they encode the OLD rule (first press moves one line from the reading position):
+  #6022 'ממשיכים מהקטע הנבחר שעל המסך ולא מראש התצוגה' (expected [12] got [11]; expected 10 got 1)
+  #1516 'במצב רציף הקטע הבא/הקודם זז שורת מקור אחת' (41 vs 40), 'גלילה ידנית מבטלת יעד ניווט ממתין' (17 vs 16), 'לחיצות רצופות על הבא מתקדמות קטע בכל לחיצה'
+  #3909 4 variants 'החזקת ← אחרי קישור היא נקודת חזרה אחת' (expected 120/121, got 100 = NO movement: the stub _TestTextBookBloc only records events and never applies UpdateSelectedIndex, so with the new rule every press selects tab.index again)
+  base run of the same 35 files was NOT done yet.
+- part 2 (focus after opening from the library with its search field focused) NOT verified: harness focus_8036_test.dart (this branch) runs in the real Linux app (flutter test -d linux, Xvfb, WPE SDK per notes/linuxshots/SHOTS.md); tapping find.text('עירובין').hitTestable().last did not open the book (screen stayed library) -> open the book via the grid item / Enter instead.
+next:
+1. Decide per failing test: either the stub bloc applies UpdateSelectedIndex (emit copyWith(selectedIndex)) so repeated presses advance, and expectations shift by the one 'select current first' press; or (if that contradicts #1516/#3909 intent) stop with NOT READY 'MAINTAINER DECISION: first arrow selects the current passage changes the tested #1516/#3909/#6022 behavior'. Keep #3909 'one return point' semantics.
+2. Re-run the 35 files on branch and on base (git worktree add ../base upstream/dev).
+3. Part 2 focus check, then BODY/VERDICT per FIX.md (Fixes #8036 only if part 2 is fine).
