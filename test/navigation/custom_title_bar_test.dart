@@ -5443,6 +5443,103 @@ void main() {
       expect(window.calls.where((c) => c == 'startDragging'), hasLength(1));
     });
   });
+
+  group('גרירת הכרטיסייה היחידה של החלון הראשי מזיזה את החלון (#8035)', () {
+    late _RecordingWindow window;
+
+    Future<void> pump(
+      WidgetTester tester, {
+      List<String> titles = const ['ספר א'],
+      AppWindowRole? role,
+    }) async {
+      window = _RecordingWindow();
+      addTearDown(window.changes.dispose);
+      final tabs = [for (final t in titles) _makeTextTab(t)];
+      final tabsBloc = _TestTabsBloc(TabsState(tabs: tabs, currentTabIndex: 0));
+      final navigationBloc = _TestNavigationBloc(
+        const NavigationState(currentScreen: Screen.reading),
+      );
+      final settingsBloc = _TestSettingsBloc(SettingsState.initial());
+      addTearDown(() async {
+        for (final tab in tabs) {
+          tab.dispose();
+        }
+        await tabsBloc.close();
+        await navigationBloc.close();
+        await settingsBloc.close();
+      });
+      await _setSurfaceSize(tester, const Size(1200, 800));
+      await _pumpTitleBar(
+        tester,
+        tabsBloc: tabsBloc,
+        navigationBloc: navigationBloc,
+        settingsBloc: settingsBloc,
+        controller: window,
+        captionScope: true,
+        role: role,
+      );
+      await tester.pumpAndSettle();
+    }
+
+    Offset tabCenter(WidgetTester tester, String title) => tester
+        .getRect(
+          find
+              .ancestor(of: find.text(title), matching: find.byType(MetaData))
+              .first,
+        )
+        .center;
+
+    Future<void> mouseDrag(WidgetTester tester, Offset from, Offset by) async {
+      final gesture = await tester.startGesture(
+        from,
+        kind: PointerDeviceKind.mouse,
+      );
+      for (var i = 1; i <= 4; i++) {
+        await gesture.moveTo(from + by * (i / 4));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await gesture.up();
+      await tester.pumpAndSettle(kDoubleTapTimeout);
+    }
+
+    final windows = TargetPlatformVariant.only(TargetPlatform.windows);
+
+    testWidgets('כרטיסייה אחת בחלון הראשי: הגרירה מזיזה את החלון', (
+      tester,
+    ) async {
+      await pump(tester);
+      await mouseDrag(tester, tabCenter(tester, 'ספר א'), const Offset(40, 30));
+      expect(window.calls.where((c) => c == 'startDragging'), hasLength(1));
+    }, variant: windows);
+
+    testWidgets('לחיצה על הכרטיסייה היחידה אינה מזיזה את החלון', (
+      tester,
+    ) async {
+      await pump(tester);
+      await tester.tapAt(
+        tabCenter(tester, 'ספר א'),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle(kDoubleTapTimeout);
+      expect(window.calls, isNot(contains('startDragging')));
+    }, variant: windows);
+
+    testWidgets('שתי כרטיסיות: גרירת כרטיסייה אינה מזיזה את החלון', (
+      tester,
+    ) async {
+      await pump(tester, titles: const ['ספר א', 'ספר ב']);
+      await mouseDrag(tester, tabCenter(tester, 'ספר ב'), const Offset(40, 30));
+      expect(window.calls, isNot(contains('startDragging')));
+    }, variant: windows);
+
+    testWidgets('חלון משני עם כרטיסייה אחת: הגרירה אינה מזיזה את החלון', (
+      tester,
+    ) async {
+      await pump(tester, role: const AppWindowRole.view());
+      await mouseDrag(tester, tabCenter(tester, 'ספר א'), const Offset(40, 30));
+      expect(window.calls, isNot(contains('startDragging')));
+    }, variant: windows);
+  });
 }
 
 class _RecordingWindow extends Fake implements AppWindowController {
