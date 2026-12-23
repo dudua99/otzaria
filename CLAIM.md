@@ -13,3 +13,6 @@ next: measure on library 44 how many books move (55 names, 535 books), run the r
 
 takeover: 2026-12-23T16:53:35Z from cc2443c (99-U10 new run)
 next: measure on DB v44, related suites, analyze, prbody
+
+takeover: 2026-12-23T16:53:46Z from cc2443c19 (99-U1)
+next: same as above
