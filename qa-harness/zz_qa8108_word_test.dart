@@ -1,0 +1,202 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:archive/archive.dart';
+import 'package:bloc_test/bloc_test.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/printing/view/printing_screen.dart';
+import 'package:otzaria/settings/engine/settings_bloc.dart';
+import 'package:otzaria/settings/engine/settings_event.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/settings/engine/settings_state.dart';
+import 'package:otzaria/text_display/text_display_exports.dart';
+// ignore: depend_on_referenced_packages
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+
+import '../helpers/memory_settings_cache.dart';
+import '../test_helpers/capture_file_saves.dart';
+
+class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
+    implements SettingsBloc {}
+
+class _FakeSettingsRepository extends Fake implements SettingsRepository {
+  @override
+  bool hasProtectedModePassword() => false;
+}
+
+class _CapturingFilePicker extends FilePickerPlatform
+    with MockPlatformInterfaceMixin {
+  Uint8List? bytes;
+
+  @override
+  Future<Uri?> saveFile({
+    required String fileName,
+    required Uint8List bytes,
+    String mimeType = 'application/octet-stream',
+    String? dialogTitle,
+    String? initialDirectory,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileSaving,
+    DarwinOptions darwinOptions = const DarwinOptions(),
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
+  }) async {
+    this.bytes = bytes;
+    return null;
+  }
+}
+
+const _book = ['<h1>בראשית</h1>', '<h2>פרק א</h2>', 'בראשית ברא אלהים'];
+
+/// מייצא את הספר ל-Word ממסך ההדפסה ומחזיר את word/document.xml.
+Future<String> _exportWord(
+  WidgetTester tester, {
+  List<String> book = _book,
+  List<TocEntry>? tableOfContents,
+  bool continuousText = false,
+}) async {
+  tester.view.physicalSize = const Size(1600, 1200);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final picker = _CapturingFilePicker();
+  captureFileSaves(picker, (bytes) => picker.bytes = bytes);
+  final settingsBloc = _MockSettingsBloc();
+  whenListen(
+    settingsBloc,
+    const Stream<SettingsState>.empty(),
+    initialState: SettingsState.initial(),
+  );
+  await tester.pumpWidget(
+    RepositoryProvider<SettingsRepository>.value(
+      value: _FakeSettingsRepository(),
+      child: BlocProvider<SettingsBloc>.value(
+        value: settingsBloc,
+        child: MaterialApp(
+          // סרגל ההגדרות של המסך גולש ברוחב הבדיקה בגודל גופן מלא.
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: const TextScaler.linear(0.5)),
+            child: child!,
+          ),
+          home: PrintingScreen(
+            data: Future.value(book.join('\n')),
+            bookId: 'בראשית',
+            startLine: gStart,
+            endLine: gEnd,
+            tableOfContents:
+                tableOfContents ??
+                [
+                  TocEntry(text: 'בראשית', index: 0, level: 1),
+                  TocEntry(text: 'פרק א', index: 1, level: 2),
+                ],
+            supportsContinuousText: continuousText,
+            initialContinuousText: continuousText,
+            displayProfile: const TextDisplayProfile(),
+          ),
+        ),
+      ),
+    ),
+  );
+  for (var i = 0; i < 20; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+  }
+  await tester.tap(find.text('שמירה'));
+  for (var i = 0; i < 300 && picker.bytes == null; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+  }
+  expect(picker.bytes, isNotNull, reason: 'לא נוצר קובץ Word');
+  final archive = ZipDecoder().decodeBytes(picker.bytes!);
+  final xml = utf8.decode(
+    archive.findFile('word/document.xml')!.content as List<int>,
+  );
+  await tester.pumpWidget(const SizedBox());
+  return xml;
+}
+
+int gStart = 1;
+int gEnd = 3;
+
+void main() {
+  const pathProviderChannel = MethodChannel('plugins.flutter.io/path_provider');
+
+  setUpAll(() async {
+    await Settings.init(cacheProvider: MemorySettingsCache());
+    await Settings.setValue<int>('key-print-destination', 1);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(pathProviderChannel, (_) async => '/tmp');
+  });
+
+  tearDownAll(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(pathProviderChannel, null);
+  });
+
+  testWidgets('ייצוא Word ממסך ההדפסה שומר את <h2> ככותרת', (tester) async {
+    final xml = await _exportWord(tester);
+    final paragraph = RegExp(
+      r'<w:p>(?:(?!</w:p>).)*פרק א(?:(?!</w:p>).)*</w:p>',
+      dotAll: true,
+    ).firstMatch(xml)!.group(0)!;
+    expect(paragraph, contains('w:val="Heading2"'));
+  });
+
+  testWidgets('ייצוא Word בטקסט רציף: פסוקי הפרק בפסקה אחת (#8108)', (
+    tester,
+  ) async {
+    final xml = await _exportWord(
+      tester,
+      book: const [
+        '<h1>תהלים</h1>',
+        '<h2>פרק א</h2>',
+        '(א) אשרי האיש',
+        '(ב) כי אם בתורת',
+        '<h2>פרק ב</h2>',
+        '(א) למה רגשו',
+      ],
+      tableOfContents: [
+        TocEntry(text: 'תהלים', index: 0, level: 1),
+        TocEntry(text: 'פרק א', index: 1, level: 2),
+        TocEntry(text: 'פרק ב', index: 4, level: 2),
+      ],
+      continuousText: true,
+    );
+    final paragraphs = RegExp(
+      r'<w:p>(?:(?!</w:p>).)*</w:p>',
+      dotAll: true,
+    ).allMatches(xml).map((m) => m.group(0)!).toList();
+    final first = paragraphs.where((p) => p.contains('אשרי האיש')).single;
+    expect(first, contains('כי אם בתורת'));
+    expect(first, isNot(contains('למה רגשו')));
+    expect(paragraphs.where((p) => p.contains('למה רגשו')), hasLength(1));
+  });
+
+  for (final c in [true, false]) {
+    for (final spec in [('psalms', 2142, 2319), ('berakhot', 0, 640)]) {
+      testWidgets('real word ${spec.$1} $c', (tester) async {
+        final lines = File('/root/q/${spec.$1}.txt').readAsLinesSync();
+        final toc = [
+          for (final e in jsonDecode(File('/root/q/${spec.$1}_toc.json').readAsStringSync()) as List)
+            TocEntry(text: e[0] as String, index: e[1] as int, level: e[2] as int),
+        ];
+        gStart = spec.$2;
+        gEnd = spec.$3;
+        final xml = await _exportWord(tester, book: lines, tableOfContents: toc, continuousText: c);
+        File('/root/q/out/word_${spec.$1}_$c.xml').writeAsStringSync(xml);
+      });
+    }
+  }
+}
