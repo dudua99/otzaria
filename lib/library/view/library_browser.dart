@@ -2035,7 +2035,8 @@ class _LibraryBrowserState extends State<LibraryBrowser>
           if (settingsState.libraryViewMode == 'grid') {
             final displayLimit = min(displayBooks.length, _kSearchGridBooksCap);
             return SingleChildScrollView(
-              key: PageStorageKey(state.currentCategory!.path),
+              // מפתח נפרד מרשת המדפים (אותו נתיב), כדי שלא תירש את גלילתה.
+              key: PageStorageKey(('search', state.currentCategory!.path)),
               child: Column(
                 children: [
                   ?filtersHeader,
