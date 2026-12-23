@@ -1,0 +1,2 @@
+READY
+16/16 books, 485 places: 441 corrected (5 of them differently from the list), 4 written word right, 20 doubtful, 19 left for open PR #2498 (line 10707 of תולדות תנאים ואמוראים), 1 duplicate row. Base main 90e972a0 (same as #2533). git am of 0001-0016.patch reproduces the branch; word-level diff = exactly the 441 planned changes; line counts unchanged; line length unchanged except the 3 longer "תוקן אחרת" words. Every accepted place read twice. Not compared with the printed source.
