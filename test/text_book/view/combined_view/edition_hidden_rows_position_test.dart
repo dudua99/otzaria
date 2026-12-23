@@ -13,6 +13,7 @@ import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
 import 'package:otzaria/text_book/bloc/text_book_event.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/utils/reading_segment_navigation.dart';
 import 'package:otzaria/text_book/utils/reading_segments.dart';
 import 'package:otzaria/text_book/view/combined_view/combined_book_screen.dart';
 import 'package:otzaria/text_book/view/page_shape/simple_text_viewer.dart';
@@ -185,9 +186,17 @@ void main() {
 
       final edge = _lineEdge(fixture, _afterHidden)!;
       expect(edge, closeTo(kReadingAnchorAlignment, 0.01));
-      for (final line in _hidden) {
-        final hiddenEdge = _lineEdge(fixture, line);
-        if (hiddenEdge != null) expect(hiddenEdge, closeTo(edge, 0.001));
+      final segments = readingSegmentsOf(fixture.bloc.state as TextBookLoaded);
+      final hiddenItems = {
+        for (final line in _hidden) segments.layout.itemForLine(line),
+      };
+      final positions = fixture.lines.positionsListener.itemPositions.value
+          .where((p) => hiddenItems.contains(p.index))
+          .toList();
+      expect(positions, hasLength(hiddenItems.length));
+      for (final p in positions) {
+        expect(p.itemTrailingEdge, p.itemLeadingEdge, reason: 'גובה אפס');
+        expect(p.itemLeadingEdge, closeTo(edge, 0.01), reason: 'על קו העוגן');
       }
       expectAt(fixture, _afterHidden);
     });
