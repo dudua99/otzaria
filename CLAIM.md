@@ -16,3 +16,7 @@ wip: wip/fix-8051g c599b3203c82df9502c3ca540bd02b4fa98ef7b6
 - test commit e36ea5a11 (fails on branch: 2/3 — dialog case + attached-under-dialog), fix commit on top (3/3 pass). Fix: requestBookContentFocus: if (requestFocus && node.parent != null && !_dialogOwnsFocus).
 - RUNNING: /home/user/runs/suite.sh (test/core navigation text_book/view find_ref search, -j 1) on branch and on upstream/dev worktree. Re-run: same command list.
 next: compare suite counts; ui_lint; real-app harness of 8051r (integration_test/focus_8051_test.dart from prbody/8051r-qa) if setup fits; BODY/VERDICT; push commits to fix/search-dialog-focus-8051
+progress 2026-12-23T20:40:46Z:
+- real-app env ready on this container (Xvfb :99, WPE SDK + lunar libs, library v41 db+index sha ok). Worktree /home/user/app = branch HEAD + DELAY-local.patch + 8051r harness (uncommitted).
+- RUNNING /home/user/runs/routes.sh fix (AB, C x3, D x3, N, nodelay SAO x5). Unit suites running too (branch core: 2 app_paths failures, env/root — compare dev).
+next: collect logs -> table; dev nodelay SAO for comparison; ui_lint; BODY/VERDICT; push to fix/search-dialog-focus-8051 + prbody/8051g-fix
