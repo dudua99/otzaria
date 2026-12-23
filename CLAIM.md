@@ -27,3 +27,6 @@ next:
 2. Re-run the 35 files on branch and on base (git worktree add ../base upstream/dev).
 3. Part 2 focus check, then BODY/VERDICT per FIX.md (Fixes #8036 only if part 2 is fine).
 takeover: 2026-12-23T13:28:49Z from e61f77c40 by worker 99-U10 (new run)
+update 2026-12-23T13:35:00Z:
+wip: wip/fix-8036a-v2 c786911b2 (commit 3: old-rule tests adapted; _SelectingTextBookBloc applies UpdateSelectedIndex in the #1516 group)
+next: run actions test file on branch + 35 related files branch/base; part 2 focus check
