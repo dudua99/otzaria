@@ -1,0 +1,1 @@
+(בוט) Thanks. As far as we can see in the code, the standalone store program ("חנות התוספים.exe") was Hebrew-only in version 6 as well; the plugin store inside the offline update tool follows the Windows language and shows English on an English system. Where did you see English in version 6 — in the store inside the update tool, or in the separate store program?
