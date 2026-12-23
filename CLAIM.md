@@ -11,3 +11,4 @@ heartbeat 2026-12-23T13:41:31Z
 wip: wip/fix-8054o-b 0bdf661d5 (fix commit amended with 2 test adaptations: heading_section_context_menu_test, link_preview_scrollbar_edge_test); wip/fix-8054o is the older head
 done so far: BEFORE real shots ok (/tmp harness shots_8054_test.dart: xdotool real pointer + binding.shouldPropagateDevicePointerEvents=true; right-click first verse of בראשית, hover 'מפרשים על פסקה זו' > 'רש"י על בראשית', click preview title)
 next: AFTER shots, branch suite rel2 (105 files) + flutter analyze, base done 1127 passed; merge-tree; BODY/VERDICT
+done: prbody/8054o-fix (branch feat/open-commentator-from-preview-8054 @ 0bdf661d5, shots qa-shots/8054-real ea775760e) 2026-12-23T13:57:29Z
