@@ -31,7 +31,7 @@ const _psalms = [
   '<h1>תהלים</h1>',
   '<h2>פרק א</h2>',
   '(א) אַשְׁרֵי הָאִישׁ',
-  '(ב) כִּי אִם בְּתוֹרַת יְהוָה חֶפְצוֹ ',
+  '(ב) כִּי אִם בְּתוֹרַת הַשֵּׁם חֶפְצוֹ ',
   '(ג) וְהָיָה כְּעֵץ',
   '<h2>פרק ב</h2>',
   '(א) לָמָּה רָגְשׁוּ גוֹיִם',
@@ -161,7 +161,7 @@ void main() {
     expect(printed, [
       'text:תהלים',
       'text:פרק א',
-      'text:(א) אַשְׁרֵי הָאִישׁ (ב) כִּי אִם בְּתוֹרַת יְהוָה חֶפְצוֹ '
+      'text:(א) אַשְׁרֵי הָאִישׁ (ב) כִּי אִם בְּתוֹרַת הַשֵּׁם חֶפְצוֹ '
           '(ג) וְהָיָה כְּעֵץ',
       'text:פרק ב',
       'text:(א) לָמָּה רָגְשׁוּ גוֹיִם (ב) יִתְיַצְּבוּ מַלְכֵי אֶרֶץ',
@@ -175,7 +175,7 @@ void main() {
 
     expect(tester.widget<PrintingSwitchRow>(continuousSwitch()).value, isFalse);
     expect(printed, hasLength(_psalms.length));
-    expect(printed[3], 'text:(ב) כִּי אִם בְּתוֹרַת יְהוָה חֶפְצוֹ ');
+    expect(printed[3], 'text:(ב) כִּי אִם בְּתוֹרַת הַשֵּׁם חֶפְצוֹ ');
 
     tester.widget<PrintingSwitchRow>(continuousSwitch()).onChanged(true);
     await settle(tester);
@@ -203,7 +203,7 @@ void main() {
     await pumpScreen(tester, startLine: 3, endLine: 7);
 
     expect(printed, [
-      'text:(ב) כִּי אִם בְּתוֹרַת יְהוָה חֶפְצוֹ (ג) וְהָיָה כְּעֵץ',
+      'text:(ב) כִּי אִם בְּתוֹרַת הַשֵּׁם חֶפְצוֹ (ג) וְהָיָה כְּעֵץ',
       'text:פרק ב',
       'text:(א) לָמָּה רָגְשׁוּ גוֹיִם',
     ]);
@@ -216,7 +216,7 @@ void main() {
     await pumpScreen(tester);
 
     expect(printed.sublist(2, 6), [
-      'text:(א) אַשְׁרֵי הָאִישׁ (ב) כִּי אִם בְּתוֹרַת יְהוָה חֶפְצוֹ',
+      'text:(א) אַשְׁרֵי הָאִישׁ (ב) כִּי אִם בְּתוֹרַת הַשֵּׁם חֶפְצוֹ',
       'noteTitle:הערות',
       'note:הערה על פסוק ב',
       'text:(ג) וְהָיָה כְּעֵץ',
