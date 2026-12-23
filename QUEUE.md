@@ -1,4 +1,4 @@
-8022u fix (23.12 TOP PRIORITY 0.9.99 — PR #8022: rebase + approved tests + #8076 integration. Read notes/pr23.md section 8022u FIRST. Result prbody/8022u-fix. No PR, no comments.)
+DONE(23.12 pushed to PR #8022 fb881c79e) 8022u fix (23.12 TOP PRIORITY 0.9.99 — PR #8022: rebase + approved tests + #8076 integration. Read notes/pr23.md section 8022u FIRST. Result prbody/8022u-fix. No PR, no comments.)
 8073b fix (23.12 TOP PRIORITY 0.9.99 — PR #8073: warning about open tabs before disabling/removing a plugin. Read notes/pr23.md section 8073b FIRST. Result prbody/8073b-fix. No PR, no comments.)
 7669r fix (23.12 TOP PRIORITY 0.9.99 — PR #7669: rebase, SourceSelection + Tur seif spaces. Read notes/pr23.md section 7669r FIRST. Result prbody/7669r-fix. No PR, no comments.)
 7050h bug (23.12 TOP PRIORITY 0.9.99 — #7050: library shakes at startup because of the HebrewBooks folder, source proved by the reporter. Read notes/7050h.md FIRST. Result prbody/7050h-fix. No PR, no comments.)
