@@ -11,3 +11,4 @@ done so far:
 next: collect counts, analyze/format/ui_lint, merge-tree, write prbody/8036b-qa
 heartbeat: 2026-12-23T15:35:40Z suites running ~1700; analyze/format/ui_lint clean; merge-tree clean vs dev + 39 PRs; fail-on-dev confirmed (5/6 new + 3 changed), focus commit needed alone
 heartbeat: 2026-12-23T15:47:48Z suites ~3000
+done: prbody/8036b-qa f1876310163e39138d67826cbe0416c27d2b2f2e (READY, no new commits) 2026-12-23T15:52:13Z
