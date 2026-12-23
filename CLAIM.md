@@ -12,3 +12,4 @@ done so far:
 next: real-path widget test (FindRefDialog over a reader: Esc / open result returns focus to the book), suites test/core test/find_ref test/search test/tabs test/plugins/services branch vs base
 heartbeat: 2026-12-23T14:59:36Z suites running (/tmp/w/run2.sh branch+base); probe with real dialog route OK; analyze/format/ui_lint clean; merge-tree clean
 heartbeat: 2026-12-23T15:13:44Z suites ~4800/7800
+done: prbody/8051q-qa 43f177e423d143fa8134cfaf62b41f27465bcb60 (READY, no new commits on fix/search-dialog-focus-8051) 2026-12-23T15:20:08Z
