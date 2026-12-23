@@ -13,3 +13,5 @@ done so far:
 - Linux env set up (WPE, libs, library v41 + index)
 next: real-app shots of 7119 (integration test with drag), then analyze/format/merge-tree, BODY/VERDICT
 heartbeat: 2026-12-23T13:19:30Z (loop; building linux app for real shots)
+---
+2026-12-23T13:21:34Z done: prbody/7119q-qa 7f71acc2fb71ed9eef83e57d79d2788ad56ba569 (READY; shots qa-shots/7119q-real fa1f3d3b2)
