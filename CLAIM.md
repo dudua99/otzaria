@@ -11,3 +11,4 @@ next: read QA.md, check out branch, run tests base vs branch
 update 2026-12-23T16:08:34Z:
 done so far: env (flutter 3.50.1, libgtk-3-dev for super_native_extensions); new test FAILS on 28debbd3c (test+seam on dev 4ba95a19d) with 'מסד הספרייה בשימוש...' and passes on a159628a6
 next: related suites branch vs base (-j 1): test/library_update test/find_ref test/data_providers/db_read_worker_test.dart; analyze/format/ui_lint; merge-tree
+heartbeat: 2026-12-23T16:24:01Z (loop)
