@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/data/data_providers/file_system_data_provider.dart';
 import 'package:otzaria/data/data_providers/tantivy_data_provider.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
+
 import 'dart:async';
 
 import 'package:otzaria/indexing/bloc/indexing_bloc.dart';
@@ -100,13 +101,13 @@ class _MemoryTextRepository extends IndexingRepository {
     loads[book.title] = (loads[book.title] ?? 0) + 1;
     await Future<void>.delayed(const Duration(milliseconds: 20));
     return (
-    bytes: null,
-    text: 'שלום ${book.title}\nעולם',
-    libraryDbBookId: null,
-    userBooksDbBookId: null,
-    attachedDbBookId: null,
-    dataUriLines: null,
-  );
+      bytes: null,
+      text: 'שלום ${book.title}\nעולם',
+      libraryDbBookId: null,
+      userBooksDbBookId: null,
+      attachedDbBookId: null,
+      dataUriLines: null,
+    );
   }
 
   final loads = <String, int>{};
@@ -209,7 +210,9 @@ Future<void> main() async {
       print('[8045j] $r');
     }
     final multi = repo.loads.values.where((n) => n > 1).length;
-    print('[8045j] text loads: ${repo.loads.length} books, read more than once: $multi');
+    print(
+      '[8045j] text loads: ${repo.loads.length} books, read more than once: $multi',
+    );
     expect(repo.runs, hasLength(3));
     expect(repo.loads.length, 50);
   }, skip: nativeAvailable ? false : searchEngineSkipReason);
