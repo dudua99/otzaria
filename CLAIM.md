@@ -15,3 +15,4 @@ running: flutter test -j 1 test/text_book test/widgets/lists test/book_common (b
 next: suite counts, push 4 commits to feat/jump-to-commentator-8126 (fast-forward), prbody/8126q-qa
 heartbeat: 2026-12-23T20:16:02Z running: real Linux app check of commentators tab (worktree /tmp/app @ 8ac5fcf7a, harness integration_test/shots_8126q_test.dart local only) + suites
 heartbeat: 2026-12-23T20:34:49Z real tab check done: qa-shots/8126q-real cbe56c94b; ui_lint/format/analyze clean; waiting suites; next: push branch + prbody
+done: prbody/8126q-qa f8e7df885 (READY; branch feat/jump-to-commentator-8126 @ 8ac5fcf7a; shots qa-shots/8126q-real cbe56c94b) 2026-12-23T20:48:00Z
