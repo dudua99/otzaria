@@ -11,3 +11,5 @@ update 2026-12-23T13:00:25Z: flutter 3.50.1 at /tmp/w/flutter, v44 DB /tmp/w/db/
 update 2026-12-23T13:05:23Z: harness /tmp/w/qa/zz_qa_8086q_harness_test.dart (temp, copied to test/find_ref in branch + /tmp/w/base worktree of upstream/dev 5d9aabf), queries /tmp/w/qa/queries.txt (329), typing.txt (20). apt libgtk-3-dev needed for flutter test native hooks. next: run harness base vs branch (+QA_ROOT_PREFIX single-root sim)
 
 update 2026-12-23T13:12:05Z: runs done: base/branch x norm/root (/tmp/w/qa/*.jsonl, cmp.py). norm: 0 lost, 2 added (1 noise: מהרם נדרים -> מהר"ם חריף על ביצה סימן ט heading at #1). root-sim: 0 lost, 24 added in 11 q. next: timing rerun + typing perf
+
+update 2026-12-23T13:16:15Z: pushed QA test commit eeacfd6 on fix/find-ref-eiger-talmud-work-8086. timing: full warm +2..4ms median (2 runs), typing no diff. next: fail-on-base, suites branch vs base, merge with #8068/#8014, analyze/format/ui_lint, merge-tree, prbody
