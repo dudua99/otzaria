@@ -10,3 +10,7 @@ done so far:
 - Linux build env ready (Flutter 3.50.1, WPE SDK + lunar libs + libjpeg62, v41 library + index)
 - AFTER = upstream/dev 5d9aabf7e + cherry-pick 3ab72f833 2f1c61d6c 62d237a9f 1a0dfb7ec (clean), local only
 next: write integration_test/shots_7421_test.dart (Talmud/long line section hover), run, push qa-shots/7421s-real + prbody/7421s-shots
+heartbeat: 2026-12-23T07:10:04Z
+done so far:
+- local harness /root/shots7421/integration_test/shots_7421_test.dart works: book רמב"ם הלכות יסודי התורה, commentators tab, nav pane opened by its toggle; ד,ב tooltip 2001 (cut), ה,ד 1869 (not cut), ז,ו 1994 (bottom row)
+next: full run at 1280x800 + 1024x700, push qa-shots/7421s-real + prbody/7421s-shots (REPORT.md + REPLY.md)
