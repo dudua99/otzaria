@@ -24,3 +24,4 @@ heartbeat: 2026-12-23T07:18:21Z (loop)
 heartbeat: 2026-12-23T07:33:24Z (loop)
 heartbeat: 2026-12-23T07:48:27Z (loop)
 heartbeat: 2026-12-23T08:03:30Z (loop)
+done: prbody/7939r-fix 00948f7c2 (code: fix/edition-hide-empty-sections-7861-r23 @ 930eb37bd, shots qa-shots/7939r-real @ 982c6055b) 2026-12-23T08:15:37Z
