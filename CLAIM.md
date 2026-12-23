@@ -12,3 +12,7 @@ next: implement + failing widget tests in test/tabs/pane_drop_*
 update 2026-12-23T12:13:56Z:
 done so far: implementation in working tree (not pushed yet), tests written in test/tabs/view/pane_drop_target_test.dart; flutter test blocked by super_native_extensions native build needing libgtk-3-dev -> installing
 next: run tests on branch + base, commit test then fix to wip/fix-7119n
+update 2026-12-23T12:17:33Z:
+done so far: branch feat/tab-drop-new-window-7119 @ ee05590a2 pushed (test 93867f1cd + fix); new tests pass (pane_drop_target 51, integration 21)
+running: related 34 test files -j 1 on branch (log /tmp/w/branch_tests.log), then on base worktree
+next: base run, ui_lint, merge-tree vs open PRs, BODY/VERDICT
