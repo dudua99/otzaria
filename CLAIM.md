@@ -19,3 +19,6 @@ next: run the same 86 files on the dev base for comparison, optional real-app lo
 
 takeover: 2026-12-23T16:57:13Z from dc8e53641 (99-U10)
 next: base run of the same 86 files, then prbody/8038f-qa
+
+update 2026-12-23T17:06:11Z (99-U10): flutter 3.50.1; format commit verified (dev file not formatted under Dart 3.14); 3 new tests fail on dev 4ba95a19d (verified again). Running 106 files (test/find_ref + importers of find_ref/ and plugin_find_ref_service) -j 4 on branch 0dbb71a1c and base; logs /tmp/w/{qa,base}_suite.log (re-run: flutter test -j 4 $(cat list) in each worktree).
+next: compare counts, analyze/ui_lint, merge-tree vs open PRs, review edge cases, prbody/8038f-qa
