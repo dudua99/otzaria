@@ -22,3 +22,7 @@ next: continue from next: (1) above
 
 update 2026-12-23T14:43:58Z (99-U7): rebased wip onto upstream/dev 21adc85ec cleanly (local branch fix/sibling-commentators-by-year-8012 560712bae); merge-tree vs PR #7801 head clean (no file overlap). installing flutter.
 next: tests+analyze+ui_lint on rebased, then shots per SHOTS.md, then prbody.
+
+update 2026-12-23T14:55:27Z (99-U7): branch fix/sibling-commentators-by-year-8012 pushed @ 560712bae (rebased on dev 21adc85ec). test 4/4, analyze/format/ui_lint clean. Linux env ready (WPE+lunar+libjpeg62, flutter 3.50.1, library v44 sha ok, assets/bio from toldot latest). harness /tmp/w/h8012.dart (opens רש"י על ברכות line 3 = ב., right-click, opens submenu, logs items).
+RUNNING: real-app BEFORE (dev) then AFTER build+shots.
+next: push qa-shots/8012s-real, related suite on rebased branch, prbody.
