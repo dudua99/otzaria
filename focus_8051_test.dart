@@ -275,14 +275,28 @@ void main() {
       );
       await _pumpFor(tester, const Duration(seconds: 3));
       _note('D restored: tabs=[${_tabsDesc(tester)}] focus: ${_focusDesc()}');
-      await _x('key ctrl+Tab');
-      await _waitUntil(
-        tester,
-        () => _tabs(tester).state.currentTabIndex == 1 ||
-            _tabs(tester).state.currentTabIndex == 0 &&
-                _tabs(tester).state.tabs[0].title == _otherTitle,
-        timeout: const Duration(seconds: 3),
-      );
+      // Same event as a click on the other tab in the tab bar.
+      final st = _tabs(tester).state;
+      final other = st.tabs.indexWhere((t) =>
+          t is TextBookTab && t.blocState is! TextBookLoaded);
+      const viaKey = bool.fromEnvironment('D_KEY');
+      _note('D switching to tab $other via ${viaKey ? 'Ctrl+Tab' : 'tab-bar event'}');
+      if (viaKey) {
+        await _x('key ctrl+Tab');
+        final ok = await _waitUntil(
+          tester,
+          () => _tabs(tester).state.currentTabIndex == other,
+          timeout: const Duration(milliseconds: 800),
+        );
+        if (!ok) {
+          _note('D INVALID: Ctrl+Tab did not switch');
+          _note('finished');
+          return;
+        }
+      } else {
+        _tabs(tester).add(SetCurrentTab(other));
+        await tester.pump();
+      }
       await _attempt(tester, 'D', 'findref');
       await _afterCloseBookKeys(tester, 'D');
       _note('finished');

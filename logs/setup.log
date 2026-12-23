@@ -1,0 +1,5 @@
+[8051r] +0ms route=setup delay=0 book=בראשית reps=3
+[8051r] +2462ms App up; tabs=[*בראשית(TextBookInitial)]
+[8051r] +15695ms rail labels [ספרייה=2, איתור=1, חיפוש=1] focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +21113ms setup tabs=[שמות(TextBookLoaded), *בראשית(TextBookLoaded)]
+[8051r] +21114ms finished

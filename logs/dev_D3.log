@@ -1,0 +1,13 @@
+[8051r] +0ms route=D delay=3000 book=בראשית reps=3
+[8051r] +2152ms App up; tabs=[שמות(TextBookInitial), *בראשית(TextBookInitial)]
+[8051r] +11650ms D restored: tabs=[שמות(TextBookInitial), *בראשית(TextBookLoaded)] focus: label="null" inFindRef=false inSearch=false editable=false chain=InkWell<DefaultSelectionStyle<IconTheme<CupertinoTheme<Theme<AnimatedTheme
+[8051r] +11654ms D switching to tab 0
+[8051r] +12317ms D before ctrl+o: loaded=false tabs=[*שמות(TextBookInitial), בראשית(TextBookLoaded)]
+[8051r] +13642ms D dialog=true loadedAtTyping=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +14429ms D after 123: field="123" loaded=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +18254ms D book loaded=true; focus after load: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +19047ms D RESULT field="123456" dialogOpen=true focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary => KEPT
+[8051r] +20190ms D after Escape: dialogOpen=false focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +20790ms D after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +22062ms D after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +22892ms finished

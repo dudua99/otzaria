@@ -1,0 +1,12 @@
+[8051r] +0ms route=C delay=30000 book=בראשית reps=3
+[8051r] +2310ms App up; tabs=[שמות(TextBookInitial), *בראשית(TextBookInitial)]
+[8051r] +3173ms C before ctrl+o: loaded=false tabs=[שמות(TextBookInitial), *בראשית(TextBookInitial)]
+[8051r] +19919ms C dialog=true loadedAtTyping=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +20948ms C after 123: field="123" loaded=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +36343ms C book loaded=true; focus after load: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +37306ms C RESULT field="123" dialogOpen=true focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector => LOST
+[8051r] +39192ms C after Escape: dialogOpen=true focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +40104ms C closed by code (Escape did not close it); focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +40726ms C after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +41947ms C after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +42647ms finished
