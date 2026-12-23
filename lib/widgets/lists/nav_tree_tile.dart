@@ -10,6 +10,44 @@ import 'package:otzaria/theme/app_surfaces.dart';
 import 'package:otzaria/theme/app_tokens.dart';
 import 'package:otzaria/widgets/widgets_exports.dart';
 
+/// טקסט ארוך בתיבת ריחוף (#7094): עד [maxLines] שורות מוצגות ואז "…", ולא
+/// יותר ממה שנכנס כולו מעל השורה או מתחתיה, כך שהתיבה לא יוצאת מהחלון.
+class _HoverPreviewText extends StatelessWidget {
+  const _HoverPreviewText(this.text);
+
+  final String text;
+
+  static const int maxLines = 16;
+
+  // Tooltip מרחיק את התיבה 24 ממרכז השורה ושומר 10 משולי החלון
+  // (positionDependentBox). תיבה בגובה (H - 68) / 2 נכנסת תמיד מצד אחד.
+  static const double _placement = 2 * (24 + 10);
+
+  // ריפוד (4 מכל צד) ומסגרת התיבה, ועוד מרווח קטן.
+  static const double _boxChrome = 16;
+
+  @override
+  Widget build(BuildContext context) {
+    // ב-WidgetSpan ה-Tooltip כבר מגדיל לפי גודל הגופן של הממשק.
+    final scaler = MediaQuery.textScalerOf(context);
+    final style = DefaultTextStyle.of(context).style;
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    final lineHeight = painter.preferredLineHeight;
+    painter.dispose();
+    final room =
+        (MediaQuery.sizeOf(context).height - _placement) / 2 - _boxChrome;
+    final lines = (room / lineHeight).floor().clamp(1, maxLines);
+    return MediaQuery.withNoTextScaling(
+      child: Text(text, maxLines: lines, overflow: TextOverflow.ellipsis),
+    );
+  }
+}
+
 /// עוטף רשימת עץ ניווט כך שכניסת הפוקוס אליה (Tab) נופלת על השורה המסומנת
 /// ולא על השורה הראשונה: [NavTreeTile] מסומנת מקבלת עדיפות מעבר (order -1),
 /// ושאר השורות נשמרות בסדר הקריאה הרגיל.
@@ -254,16 +292,22 @@ class NavTreeTile extends StatelessWidget {
         style: style,
       );
     }
-    return Tooltip(
-      message: tooltip,
-      triggerMode: titleTooltipTriggerMode,
-      waitDuration: const Duration(milliseconds: 300),
-      constraints: const BoxConstraints(maxWidth: 480),
-      child: Text(
-        title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: style,
+    // התיבה מציגה עד 16 שורות ("…" בסוף); קורא המסך מקבל את הטקסט עצמו.
+    return Semantics(
+      tooltip: tooltip,
+      child: Tooltip(
+        richMessage: WidgetSpan(child: _HoverPreviewText(tooltip)),
+        excludeFromSemantics: true,
+        ignorePointer: true,
+        triggerMode: titleTooltipTriggerMode,
+        waitDuration: const Duration(milliseconds: 300),
+        constraints: const BoxConstraints(maxWidth: 480),
+        child: Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: style,
+        ),
       ),
     );
   }

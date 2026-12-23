@@ -158,7 +158,16 @@ void main() {
 
   /// מרחף על השורה שמתחילה ב-[rowStart] ומחזיר את תיבת הריחוף שנפתחה.
   Future<_HoverBox> hover(WidgetTester tester, String rowStart) async {
-    final row = find.textContaining(rowStart).first;
+    final rows = find.textContaining(rowStart);
+    if (rows.evaluate().isEmpty) {
+      // העץ נבנה בעצלות וגולל אל הקטע הנבחר: גוללים למעלה עד השורה.
+      final tree = find.ancestor(
+        of: find.text('אחרון'),
+        matching: find.byType(Scrollable),
+      );
+      await tester.scrollUntilVisible(rows, -40, scrollable: tree.first);
+    }
+    final row = rows.first;
     await tester.ensureVisible(row);
     await tester.pump();
     final rowRect = tester.getRect(row);
