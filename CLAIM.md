@@ -10,3 +10,6 @@ next: download DB v44 (SeforimLibrary v44-20261218123905), counts per generation
 
 interrupted: 2026-12-23T16:52:51Z usage limit, the session is over (coordinator)
 next: measure on library 44 how many books move (55 names, 535 books), run the related suites + analyze/format/ui_lint, then write prbody/8012y-fix. VERDICT: READY, but put under 'להחלטת המתחזקים' that the test of 1bc4cb606 (#6002) deliberately gave no year for a value with alternatives. Item 2 (קובץ שיטות קמאי) stays out.
+
+takeover: 2026-12-23T16:53:35Z from cc2443c (99-U10 new run)
+next: measure on DB v44, related suites, analyze, prbody
