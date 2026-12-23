@@ -19,3 +19,9 @@ done so far:
 - Linux env setup running (/tmp/w/env/setup.sh: apt, WPE, lunar libs, libjpeg62, v41 DB)
 next: real-app measurement harness (integration_test, local only) opening יבמות/שבת/טור/בראשית in the middle, log thumb top per frame for 10 s, before/after
 heartbeat: 2026-12-23T14:26:18Z (loop) — real-app measurement build/run in /home/user/app (/tmp/w/env/run.sh)
+heartbeat: 2026-12-23T14:30:42Z
+done so far:
+- branch fix/scrollbar-thumb-stable-on-estimate-8037 f436adad5 pushed (rebased on dev 2c5b691f1): test 59c5862d3 + fix f436adad5; scrollbar file 72/72, dev 63 pass 2 fail
+- real app (Linux/Xvfb, DB v41): dev thumb moves with fixed anchor (יבמות 294.6->282.8, טור 294->408); fix: 0 moves in 6 openings. logs /tmp/w/before_log.txt (copied into BODY)
+- branch 160 related test files: +1940 -4 (4 = helper files without main)
+next: base run of the same 160 files (/home/user/base, log /tmp/w/base.log), then push prbody/8037r-fix
