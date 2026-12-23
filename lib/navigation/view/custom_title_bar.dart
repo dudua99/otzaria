@@ -245,13 +245,13 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
   // שבטאב מופעל בזמן layout וזורק "_RenderLayoutBuilder was mutated".
   double? _tabsAreaWidth;
 
-  /// בודק אם הנקודה הגלובלית פוגעת ברכיב של שורת הטאבים — טאב או חץ גלילה
-  /// (מסומן ב-[_kTabHitMarker]). משמש כדי לדלג על maximize בלחיצה כפולה עליהם,
-  /// בלי להסתמך על gesture arena.
   /// הפאן התחיל על הכרטיסייה היחידה של החלון הראשי: התזוזה הראשונה מזיזה את
   /// החלון (#8035).
   bool _singleTabMovesWindow = false;
 
+  /// בודק אם הנקודה הגלובלית פוגעת ברכיב של שורת הטאבים — טאב או חץ גלילה
+  /// (מסומן ב-[_kTabHitMarker]). משמש כדי לדלג על maximize בלחיצה כפולה עליהם,
+  /// בלי להסתמך על gesture arena.
   bool _hitTestTab(BuildContext context, Offset globalPosition) =>
       _hitTestMarker(context, globalPosition, _kTabHitMarker);
 
