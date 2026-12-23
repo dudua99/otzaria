@@ -1,0 +1,17 @@
+diff --git a/lib/core/focus_repository.dart b/lib/core/focus_repository.dart
+index 380c90204..e6dfdb6ff 100644
+--- a/lib/core/focus_repository.dart
++++ b/lib/core/focus_repository.dart
+@@ -280,7 +280,11 @@ class FocusRepository {
+   void requestBookContentFocus({bool requestFocus = true}) {
+     final node = _currentBookContentFocusNode;
+     if (node == null) return;
+-    if (requestFocus) node.requestFocus();
++    // QA candidate: a request on a node that is not attached yet is kept by
++    // Flutter and runs when the book finishes loading, even under a dialog.
++    if (requestFocus && node.context != null && !_dialogOwnsFocus) {
++      node.requestFocus();
++    }
+     setScreenRestorer(
+       restore: () {
+         final n = _currentBookContentFocusNode;

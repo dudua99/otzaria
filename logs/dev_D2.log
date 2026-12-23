@@ -1,0 +1,13 @@
+[8051r] +0ms route=D delay=3000 book=בראשית reps=3
+[8051r] +2334ms App up; tabs=[*שמות(TextBookInitial), בראשית(TextBookInitial)]
+[8051r] +11776ms D restored: tabs=[*שמות(TextBookLoaded), בראשית(TextBookInitial)] focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +12302ms D before ctrl+o: loaded=false tabs=[שמות(TextBookLoaded), *בראשית(TextBookInitial)]
+[8051r] +13388ms D dialog=true loadedAtTyping=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +14146ms D after 123: field="123" loaded=false focus: label="null" inFindRef=true inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +18961ms D book loaded=true; focus after load: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +19834ms D RESULT field="123" dialogOpen=true focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector => LOST
+[8051r] +21825ms D after Escape: dialogOpen=true focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +22745ms D closed by code (Escape did not close it); focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +23470ms D after Down: focus: label="null" inFindRef=false inSearch=false editable=false chain=ProgressiveScroll<ScrollConfiguration<Expanded<Row<ScrollablePositionedListScrollbar<RawGestureDetector
+[8051r] +24662ms D after Ctrl+F: focus: label="null" inFindRef=false inSearch=false editable=true chain=UndoHistory<TextEditingValue><MouseRegion<TextFieldTapRegion<EditableText<UnmanagedRestorationScope<RepaintBoundary
+[8051r] +25438ms finished

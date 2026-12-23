@@ -1,0 +1,6 @@
+[8051r] +0ms route=D delay=3000 book=בראשית reps=3
+[8051r] +2222ms App up; tabs=[שמות(TextBookInitial), *בראשית(TextBookInitial)]
+[8051r] +12055ms D restored: tabs=[שמות(TextBookInitial), *בראשית(TextBookLoaded)] focus: label="null" inFindRef=false inSearch=false editable=false chain=InkWell<DefaultSelectionStyle<IconTheme<CupertinoTheme<Theme<AnimatedTheme
+[8051r] +12061ms D switching to tab 0 via Ctrl+Tab
+[8051r] +13617ms D INVALID: Ctrl+Tab did not switch
+[8051r] +13618ms finished
