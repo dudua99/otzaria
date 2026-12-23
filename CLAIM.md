@@ -9,3 +9,4 @@ progress 2026-12-23T23:19:44Z: tests commit 8b1bbc25e (fail on base: 8), fix com
 next: related suite (test/tools test/tabs test/workspaces test/plugins test/navigation test/core/windowing), then real app shots, then prbody
 heartbeat: 2026-12-23T23:34:53Z (loop)
 progress 0.000000Tprogress 2026-12-23T23:42:00Z: fix on wip/fix-7883s cb0bebf8f; full related suites running (branch /tmp/w7883 and base upstream/dev: flutter test -j 2 test/tools test/tabs test/workspaces test/plugins test/navigation test/core/windowing test/settings/panels). Linux app env ready. next: compare suites, real-app run before=c34388b53 after=head, write prbody/7883s-fix
+heartbeat: 2026-12-23T23:49:55Z (loop)
