@@ -56,3 +56,13 @@ Deliver: patch file (one commit), BODY.md with `Refs Otzaria/otzaria#7989`, the 
 ## lib7997 — #7997: books on several tractates should appear in the order of the tractates; what is still out of order in library 44?
 Read notes/in/7997.md. SeforimLibrary#229 (merged 16.12) orders a shelf of one work split into parts. On the newest DB: for every category whose books are one work over tractates (משנה, בבלי, ירושלמי, תוספתא, רי"ף and their commentaries), compare the order the app shows (orderIndex, then title) with the order of the tractates. List the shelves that are still wrong with the reason (999, partly ordered, title not recognised). The reporter had "מרדכי על ברכות" open and used library 43.
 All fine → VERDICT: ALREADY FIXED since library 44 + numbers + REPLY.md. Something left → the smallest fix at the right place (the rule of #229, or rows in ForDB/book_order.csv of otzaria-library) as a patch with before/after. Result prbody/lib7997-fix.
+
+## lib2514b — otzaria-library#2514: the other 16 books of the list (485 places)
+Same method as lib2514 (prbody/lib2514-fix: BODY.md, scripts/, tables). The first two books are in PR otzaria-library#2533. Now all the other books of the CSV, in the order of the table in notes/in/otzaria-library_2514.md.
+What the review of the first two books changed — do it this way from the start:
+- A name that is clear from the context (שמואל, אלעזר, עולא, מלובלין, האלקים in a quote) IS corrected.
+- When the right word needs two letters of the same confusion types and the context leaves no doubt (בנעינת ידים → בנטילת, נקבנ גט → לקבל), correct it to the right word and list it in a separate table «תוקן אחרת מההצעה ברשימה».
+- Check that the written word is not right as it stands (במיסר אותו ביסורים = במייסר was wrongly changed to במוסר) and that the new word fits the grammar (ימתקיים → ומתקיים was wrong).
+- Before the patch: list the open PRs of otzaria-library that touch the same files (github.com/Otzaria/otzaria-library/pulls, refs pull/N/head) and leave out a line that is the same as, or next to, a line of an open PR; list those lines.
+- One commit per book, base = current main, only the marked word changes, line count and line length checked by a script. Deliver one mbox `0001-0016.patch` (git format-patch --stdout), one table per book, and a second reading of ALL accepted places (485 is small).
+Result prbody/lib2514b-fix (READY / PARTIAL: which books). No PR, no comments.
