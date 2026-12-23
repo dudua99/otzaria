@@ -1,0 +1,163 @@
+From 8634e5c4c38c0779d1fc6d56402fa53dea8349d2 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 09:01:17 +0000
+Subject: [PATCH] =?UTF-8?q?fix(linux):=20keysym=20=D7=A9=D7=9C=20=D7=AA?=
+ =?UTF-8?q?=D7=95=D7=95=D7=99=D7=9D=20=D7=9E=D7=97=D7=95=D7=A5=20=D7=9C-La?=
+ =?UTF-8?q?tin-1=20=D7=94=D7=95=D7=90=200x01000000=20+=20=D7=A0=D7=A7?=
+ =?UTF-8?q?=D7=95=D7=93=D7=AA=20=D7=94=D7=A7=D7=95=D7=93?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+getX11Keysym() החזיר את נקודת הקוד עצמה כ-keysym לכל תו בטווח
+0x00a0..0xffff. זה נכון רק ל-Latin-1. לכל תו אחר ה-keysym הוא
+0x01000000 + נקודת הקוד (keysymdef.h, "Unicode characters").
+אותיות עבריות U+05D0..U+05EA נפלו כך לבלוק הישן של הערבית
+(0x05ac..0x05f2, למשל 0x05d4 = XK_Arabic_ha), ו-WebKit הכניס אותיות
+ערביות. אותו דבר קרה בקירילית, ביוונית ובשאר הכתבים.
+
+התיקון ממיר בפונקציה אחת גם את התו וגם את ה-keyLabel. Latin-1 נשאר
+כמו שהוא, ותו מחוץ ל-BMP נקרא לפי rune ולא לפי חצי זוג. המקשים
+בעלי השם (Backspace, חצים, F1–F24, numpad) לא השתנו.
+
+Fixes #74
+---
+ .../lib/src/in_app_webview/key_mappings.dart  | 44 +++++++++------
+ .../test/key_mappings_test.dart               | 53 +++++++++++++++++++
+ 2 files changed, 81 insertions(+), 16 deletions(-)
+ create mode 100644 flutter_inappwebview_linux/test/key_mappings_test.dart
+
+diff --git a/flutter_inappwebview_linux/lib/src/in_app_webview/key_mappings.dart b/flutter_inappwebview_linux/lib/src/in_app_webview/key_mappings.dart
+index 25bd7c3d..8b31e74e 100644
+--- a/flutter_inappwebview_linux/lib/src/in_app_webview/key_mappings.dart
++++ b/flutter_inappwebview_linux/lib/src/in_app_webview/key_mappings.dart
+@@ -1,7 +1,8 @@
+ /// Key mapping tables for WPE WebKit keyboard input
+ ///
+ /// WPE WebKit expects:
+-/// - key_code: XKB keysym (Unicode for printable chars, 0xFF00+ for special keys)
++/// - key_code: XKB keysym (Latin-1 code point, or 0x01000000 + code point for
++///   other printable chars; 0xFF00+ for special keys)
+ /// - hardware_key_code: X11 keycode (evdev scancode + 8)
+ 
+ import 'package:flutter/services.dart';
+@@ -55,18 +56,31 @@ int usbHidToX11Keycode(int usbHid) {
+   return evdev + 8;
+ }
+ 
++/// X11 keysym of a printable character (keysymdef.h, "Unicode characters"):
++/// Latin-1 (0x20..0x7e, 0xa0..0xff) is its own keysym; every other character
++/// is 0x01000000 + its code point. Passing the bare code point is wrong above
++/// Latin-1: Hebrew U+05D0..U+05EA falls into the legacy Arabic keysyms
++/// (0x05ac..0x05f2), Cyrillic and Greek into other legacy blocks.
++/// Returns null for control characters.
++int? _unicodeKeysym(String text) {
++  final codePoint = text.runes.first;
++  if ((codePoint >= 0x20 && codePoint < 0x7f) ||
++      (codePoint >= 0xa0 && codePoint <= 0xff)) {
++    return codePoint;
++  }
++  if (codePoint > 0xff) {
++    return 0x01000000 | codePoint;
++  }
++  return null;
++}
++
+ /// X11 keysym values for special keys.
+-/// For printable characters, the Unicode code point IS the keysym.
++/// For printable characters, see [_unicodeKeysym].
+ int getX11Keysym(LogicalKeyboardKey key, String? character) {
+-  // For printable characters, use Unicode code point directly
+   if (character != null && character.isNotEmpty) {
+-    final codeUnit = character.codeUnitAt(0);
+-    if (codeUnit >= 0x20 && codeUnit < 0x7f) {
+-      return codeUnit; // ASCII printable -> Unicode keysym
+-    }
+-    // Extended Latin and other Unicode characters (keysym = Unicode codepoint)
+-    if (codeUnit >= 0x00a0 && codeUnit <= 0xffff) {
+-      return codeUnit;
++    final keysym = _unicodeKeysym(character);
++    if (keysym != null) {
++      return keysym;
+     }
+   }
+ 
+@@ -87,12 +101,10 @@ int getX11Keysym(LogicalKeyboardKey key, String? character) {
+ 
+   // Try keyLabel for printable characters that weren't caught above
+   final label = key.keyLabel;
+-  if (label.length == 1) {
+-    final codeUnit = label.codeUnitAt(0);
+-    // ASCII printable or extended Latin
+-    if ((codeUnit >= 0x20 && codeUnit < 0x7f) ||
+-        (codeUnit >= 0x00a0 && codeUnit <= 0xffff)) {
+-      return codeUnit;
++  if (label.runes.length == 1) {
++    final keysym = _unicodeKeysym(label);
++    if (keysym != null) {
++      return keysym;
+     }
+   }
+ 
+diff --git a/flutter_inappwebview_linux/test/key_mappings_test.dart b/flutter_inappwebview_linux/test/key_mappings_test.dart
+new file mode 100644
+index 00000000..3b819d36
+--- /dev/null
++++ b/flutter_inappwebview_linux/test/key_mappings_test.dart
+@@ -0,0 +1,53 @@
++import 'package:flutter/services.dart';
++import 'package:flutter_inappwebview_linux/src/in_app_webview/key_mappings.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++void main() {
++  group('getX11Keysym', () {
++    test('Hebrew letters get the Unicode keysym, not the Arabic block', () {
++      const key = LogicalKeyboardKey(0x000005d0);
++      expect(getX11Keysym(key, 'א'), 0x010005d0);
++      expect(getX11Keysym(key, 'ת'), 0x010005ea);
++      // U+05D4 sent bare is XK_Arabic_ha.
++      expect(getX11Keysym(key, 'ה'), isNot(0x05d4));
++      expect(getX11Keysym(key, 'ה'), 0x010005d4);
++    });
++
++    test('ASCII and Latin-1 keep their own code point', () {
++      expect(getX11Keysym(LogicalKeyboardKey.keyA, 'a'), 0x61);
++      expect(getX11Keysym(LogicalKeyboardKey.space, ' '), 0x20);
++      expect(getX11Keysym(const LogicalKeyboardKey(0xe9), 'é'), 0xe9);
++      expect(getX11Keysym(const LogicalKeyboardKey(0xa0), '\u00a0'), 0xa0);
++      expect(getX11Keysym(const LogicalKeyboardKey(0xff), 'ÿ'), 0xff);
++    });
++
++    test('Cyrillic, Greek, the euro sign and non-BMP characters', () {
++      expect(getX11Keysym(const LogicalKeyboardKey(0x416), 'Ж'), 0x01000416);
++      expect(getX11Keysym(const LogicalKeyboardKey(0x3b1), 'α'), 0x010003b1);
++      expect(getX11Keysym(const LogicalKeyboardKey(0x20ac), '€'), 0x010020ac);
++      expect(
++        getX11Keysym(const LogicalKeyboardKey(0x1f600), '\u{1f600}'),
++        0x0101f600,
++      );
++    });
++
++    test('control keys keep their named keysyms', () {
++      expect(getX11Keysym(LogicalKeyboardKey.backspace, null), 0xff08);
++      expect(getX11Keysym(LogicalKeyboardKey.backspace, '\b'), 0xff08);
++      expect(getX11Keysym(LogicalKeyboardKey.delete, '\u007f'), 0xffff);
++      expect(getX11Keysym(LogicalKeyboardKey.enter, '\r'), 0xff0d);
++      expect(getX11Keysym(LogicalKeyboardKey.tab, '\t'), 0xff09);
++      expect(getX11Keysym(LogicalKeyboardKey.arrowLeft, null), 0xff51);
++      expect(getX11Keysym(LogicalKeyboardKey.f1, null), 0xffbe);
++      expect(getX11Keysym(LogicalKeyboardKey.f12, null), 0xffc9);
++    });
++
++    test('keyLabel fallback uses the same rule', () {
++      // No character (e.g. a dead key or IME preedit): the label decides.
++      expect(getX11Keysym(const LogicalKeyboardKey(0x05d0), null), 0x010005d0);
++      // keyLabel is upper case (as before): é -> É (Latin-1).
++      expect(getX11Keysym(const LogicalKeyboardKey(0xe9), null), 0xc9);
++      expect(getX11Keysym(LogicalKeyboardKey.keyA, null), 0x41);
++    });
++  });
++}
+-- 
+2.43.0
+
