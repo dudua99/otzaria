@@ -11,3 +11,5 @@ next: picker order ברכות / שו"ע או"ח from DB with old/new rule + #811
 
 update 2026-12-23T17:24:42Z: DB v44 sha ok. counts per generation verified on the DB (+142 ראשונים, +393 אחרונים). picker ברכות: מאירי 15->10 (ראשונים), שלטי הגיבורים 27->1 (אחרונים); או"ח unchanged. merge-tree: no new conflicts vs 45 open PRs. suites running.
 next: suite counts, prbody/8012z-qa
+
+done: prbody/8012z-qa fac370c7fb (READY; branch a963042a82 unchanged) 2026-12-23T17:31:37Z 99-U10
