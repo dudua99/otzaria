@@ -718,6 +718,78 @@ void main() {
     });
   });
 
+  group('שיעור ארוך על כמה שורות מקור — כותרת אחת לכל הרצף (#8000)', () {
+    // המקרה של #8000: קטעי מפרש אחד (שיעורי רבי דוד פוברסקי) על כמה שורות
+    // מקור בעמוד, כולם תחת אותה כותרת ארוכה, ומפרש אחר שקטעיו משולבים ביניהם
+    // לפי שורת המקור. הקיבוץ האמיתי (בלי commentaryGroupsLoader) מאחד את כל
+    // קטעי המפרש לקבוצה אחת, והכותרת אינה חוזרת בכל פסקה.
+    const longRef =
+        'דף ב עמוד א, פרק ראשון - ארבעה אבות נזיקין, שיעור א - בגדר שמירה';
+
+    Future<void> pumpPage(WidgetTester tester) async {
+      final tab = PdfBookTab(
+        book: PdfBook(title: 'בבא קמא', path: '/books/בבא קמא.pdf'),
+        pageNumber: 1,
+      );
+      addTearDown(tab.dispose);
+      tab.currentTextLineNumber = 10;
+      tab.currentTextLineNumberEnd = 40;
+      tab.links = [
+        for (var line = 12; line < 16; line++) ...[
+          Link(
+            heRef: '${_title(47)}, $longRef',
+            index1: line,
+            path2: '${_title(47)}.txt',
+            index2: line - 10,
+            connectionType: 'COMMENTARY',
+            targetCategoryId: 1,
+            targetFileType: 'txt',
+          ),
+          Link(
+            heRef: '${_title(48)}, ${line - 10}',
+            index1: line,
+            path2: '${_title(48)}.txt',
+            index2: line - 10,
+            connectionType: 'COMMENTARY',
+            targetCategoryId: 1,
+            targetFileType: 'txt',
+          ),
+        ],
+      ];
+      tab.activeCommentators = {_title(47), _title(48)};
+      await tester.pumpWidget(
+        _wrap(
+          PdfCommentaryPanel(
+            tab: tab,
+            linksCount: tab.links.length,
+            openBookCallback: (_) {},
+            fontSize: 16,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('ארבע פסקאות של אותו שיעור — הכותרת הארוכה מוצגת פעם אחת', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(800, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpPage(tester);
+      expect(find.byType(CommentaryContent), findsNWidgets(8));
+      expect(
+        find.textContaining('${_title(47)}, דף ב עמוד א'),
+        findsOneWidget,
+        reason: 'כותרת זהה בכל ארבע הפסקאות מוצגת רק מעל הראשונה',
+      );
+      // כתובות שונות של המפרש האחר נשארות כולן.
+      for (var line = 2; line < 6; line++) {
+        expect(find.text('${_title(48)}, $line'), findsOneWidget);
+      }
+    });
+  });
+
   group('רשימת המפרשים של PDF בונה רק את מה שעל המסך (#844)', () {
     testWidgets('קבוצה גדולה ופתוחה אינה בונה את כל הקטעים', (tester) async {
       tester.view.physicalSize = const Size(600, 900);
