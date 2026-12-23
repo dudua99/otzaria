@@ -21,3 +21,6 @@ key findings:
 - tests added (WIP): 'פתיחה חוזרת בלי שינוי אינה מאתרת שוב ואינה מהבהבת (#8038)', 'ספק-איתור שהשתנה מאתר שוב, והרשימה נשארת עד התוצאה (#8038)', 'סדר נלמד שהשתנה מאתר שוב בלי להעלים את הרשימה (#8038)' + helpers _reopenFrames/_drainReopen + _pumpDialog(existingBloc:).
 - PROBLEM: on dev the first test 'did not complete' (hangs ~6 min until killed): DBG prints show the body reaches the end of _reopenFrames; the hang is after (drain/expect/teardown: _pumpDialog's teardown await bloc.close()). Check first whether it also hangs after the fix; otherwise find what keeps bloc.close() waiting (pending restartable handler / external search timer) and drain it in-test. Run: flutter test -r expanded test/find_ref/find_ref_dialog_view_test.dart --plain-name 8038
 next: fix the hang, verify the 3 tests fail on dev and pass with the fix, implement a-c, then test/find_ref + test/plugins suites branch vs dev, analyze/format/ui_lint, merge-tree, real shots (notes/linuxshots/SHOTS.md, provider-less learned-order case), branch fix/find-ref-reopen-flicker-8038, prbody/8038f-fix.
+
+takeover: 2026-12-23T15:27:29Z from 50e362a9ae0cd01eccf901bd04defe5671852ae4 by worker 99-U7
+next: continue from next: above (fix the hang first)
