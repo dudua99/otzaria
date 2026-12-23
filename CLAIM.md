@@ -12,3 +12,7 @@ done so far:
 - code review of bloc/dialog/service diff: OK so far
 next: related suites -j 1 on branch (/home/user/otzaria qa) and base (/tmp/basewt), list /tmp/qa_tests.txt (test/find_ref + importers)
 heartbeat: 2026-12-23T16:25:34Z
+
+interrupted: 2026-12-23T16:52:41Z usage limit, the session is over (coordinator)
+done so far: 3 new tests fail on dev and pass on the branch; branch suite 86 files: 1400 passed, 6 skipped, 0 failed; analyze/format/ui_lint clean; merge-tree clean vs dev and all open PRs >= 7700; code review done (keep the author's plugin-cache design, mandated by the task note; report the narrow edge case as an open decision).
+next: run the same 86 files on the dev base for comparison, optional real-app look (qa-shots/8038-real @ dbdef1318 exists), then write prbody/8038f-qa
