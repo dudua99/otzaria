@@ -1,0 +1,193 @@
+From f4ae1c4ca6fbc2d884ffb02269a4e922d687388c Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 23 Dec 2026 09:24:26 +0000
+Subject: [PATCH] =?UTF-8?q?2.16.2=20=E2=80=94=20=D7=AA=D7=95=D7=A1=D7=A3?=
+ =?UTF-8?q?=20=D7=A9=D7=94=D7=95=D7=A1=D7=A8=20=D7=91=D7=90=D7=95=D7=A6?=
+ =?UTF-8?q?=D7=A8=D7=99=D7=90=20=D7=90=D7=99=D7=A0=D7=95=20=D7=9E=D7=95?=
+ =?UTF-8?q?=D7=A6=D7=92=20=D7=A2=D7=95=D7=93=20"=D7=9E=D7=95=D7=AA=D7=A7?=
+ =?UTF-8?q?=D7=9F"=20=D7=91=D7=97=D7=A0=D7=95=D7=AA?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+החנות קראה את plugin.listInstalled רק בטעינת הקטלוג (reload) ואחרי התקנה שעשתה בעצמה. אוצריא אינה מודיעה לחנות כשתוסף מוסר בהגדרות או מותקן מחוץ לה, ולכן כל עוד הלשונית של החנות חיה, תוסף שהוסר נשאר "מותקן ✓ · פתיחה", ולחיצה עליו נכשלת ב"לא ניתן לפתוח את התוסף" (Otzaria/otzaria#8016).
+
+- חזרה ללשונית (visibilitychange) קוראת שוב את רשימת המותקנים, ומציירת את התצוגה מחדש רק אם הרשימה השתנתה. הקטלוג לא נטען מחדש, וגם לא בזמן התקנה שעוד רצה.
+
+נוספו בדיקות דפדפן ב-tests/installed-refresh.test.cjs.
+---
+ index.html                       | 15 +++++
+ manifest.json                    |  2 +-
+ tests/README.md                  |  3 +
+ tests/installed-refresh.test.cjs | 99 ++++++++++++++++++++++++++++++++
+ 4 files changed, 118 insertions(+), 1 deletion(-)
+ create mode 100644 tests/installed-refresh.test.cjs
+
+diff --git a/index.html b/index.html
+index 7cbd9d8..865225b 100644
+--- a/index.html
++++ b/index.html
+@@ -1432,6 +1432,7 @@
+     }
+     // טעינה שנכשלה בזמן שהלשונית הייתה מושהית מתחדשת כשחוזרים אליה (#7886).
+     else if (loadFailed && initialSettingsReady && !catalogLoading) reload();
++    else if (catalogReady && !catalogLoading) refreshInstalledView();
+   });
+ 
+   // storage.get/set — אחסון KV של התוסף (עטיפת { success, data }, זמין מ-0.9.89).
+@@ -1603,6 +1604,20 @@
+     } catch { /* נשארים עם המצב שידוע לנו */ }
+   }
+ 
++  // אוצריא אינה מודיעה לחנות כשתוסף מוסר או מותקן מחוץ לה, ולכן חזרה ללשונית
++  // קוראת שוב את רשימת המותקנים. אחרת תוסף שהוסר בהגדרות נשאר "מותקן ✓" (#8016).
++  // מציירים מחדש רק כשהרשימה השתנתה, ולא בזמן התקנה שעוד רצה (הכפתור שלה).
++  // ציור שדולג נשמר לחזרה הבאה, כי הרשימה החדשה כבר נקלטה.
++  let installedViewStale = false;
++  async function refreshInstalledView() {
++    const before = JSON.stringify(installedPlugins);
++    await refreshInstalledFromApp();
++    if (JSON.stringify(installedPlugins) !== before) installedViewStale = true;
++    if (!installedViewStale || document.hidden || catalogLoading || document.querySelector('.btn-spinner')) return;
++    installedViewStale = false;
++    renderCurrentView({ preserve: true });
++  }
++
+   // הרשומה המותקנת שתואמת לתוסף מהקטלוג, או null
+   function findInstalled(p) {
+     return (p && installedPlugins.find(inst => matchesInstalled(p, inst))) || null;
+diff --git a/manifest.json b/manifest.json
+index bf1098c..48a405a 100644
+--- a/manifest.json
++++ b/manifest.json
+@@ -2,7 +2,7 @@
+   "schemaVersion": 1,
+   "id": "otzaria.plugins_directory",
+   "name": "חנות תוספים",
+-  "version": "2.16.1",
++  "version": "2.16.2",
+   "description": "מציג את חנות התוספים הרשמי של אוצריא (otzaria.org/plugins) ישירות בתוך האפליקציה.",
+   "author": "אוצריא",
+   "homepage": "https://otzaria.org/plugins",
+diff --git a/tests/README.md b/tests/README.md
+index a223c18..4d6aec5 100644
+--- a/tests/README.md
++++ b/tests/README.md
+@@ -30,6 +30,9 @@ npm test
+ - שגיאת טעינה: timeout של אוצריא אינו מוצג כ"אין חיבור לאינטרנט", ושגיאת
+   socket כן. טעינה שנכשלה מתחדשת כשהלשונית חוזרת להיות גלויה, וכשל שנמסר
+   רק אחרי החזרה ללשונית שהוסתרה באמצע הטעינה מנוסה שוב פעם אחת.
++- רשימת המותקנים: חזרה ללשונית קוראת שוב את `plugin.listInstalled`, ולכן
++  תוסף שהוסר או הותקן באוצריא בזמן שהחנות פתוחה מוצג במצבו האמיתי, בלי
++  טעינה מחדש של הקטלוג. ציור שדולג בזמן התקנה רצה מתבצע בחזרה הבאה.
+ 
+ `plugin.requestInstall` מאשר שיגור של בקשת התקנה. הדיווח בשרת הוא שמאשר
+ את סיומה. ההגנה לכן מקיפה את הפעולה כולה ואת האצווה, וממתינה לאישור
+diff --git a/tests/installed-refresh.test.cjs b/tests/installed-refresh.test.cjs
+new file mode 100644
+index 0000000..87db375
+--- /dev/null
++++ b/tests/installed-refresh.test.cjs
+@@ -0,0 +1,99 @@
++'use strict';
++
++const assert = require('node:assert/strict');
++const { before, after, test } = require('node:test');
++const { startBrowser, openStore, eventually } = require('./fixture.cjs');
++
++let runtime;
++before(async () => { runtime = await startBrowser(); });
++after(async () => { if (runtime) await runtime.close(); });
++
++function browserTest(name, body) {
++  test(name, { timeout: 20000 }, async () => {
++    const stores = [];
++    const open = async options => {
++      const store = await openStore(runtime, options);
++      stores.push(store);
++      return store;
++    };
++    try { await body(open); } finally { for (const store of stores.reverse()) await store.close(); }
++  });
++}
++
++async function setHidden(page, hidden) {
++  await page.evaluate(value => {
++    Object.defineProperty(document, 'hidden', { configurable: true, get: () => value });
++    document.dispatchEvent(new Event('visibilitychange'));
++  }, hidden);
++}
++
++const installed = { pluginId: 'fixture.plugin1', name: 'Plugin 01', version: '1.2.0', enabled: true, showInTools: true, sourceType: 'packaged' };
++const openButtons = page => page.locator('.open-btn[data-plugin-id="fixture.plugin1"]');
++const installButtons = page => page.locator('button[data-url$="/api/plugins/p1/download"]');
++
++// #8016: אוצריא אינה מודיעה לחנות כשתוסף מוסר בהגדרות. בלי קריאה חוזרת של
++// plugin.listInstalled החנות המשיכה להציג "מותקן ✓ · פתיחה" לתוסף שאינו קיים.
++browserTest('תוסף שהוסר באוצריא בזמן שהחנות פתוחה אינו מוצג עוד כמותקן', async open => {
++  const store = await open({ installed: [installed] });
++  const { page, host } = store;
++  await store.ready();
++  await eventually(async () => assert.ok(await openButtons(page).count() > 0));
++
++  host.installed = [];
++  await setHidden(page, true);
++  await setHidden(page, false);
++  await eventually(async () => {
++    assert.equal(await openButtons(page).count(), 0);
++    assert.ok(await installButtons(page).count() > 0);
++  });
++});
++
++browserTest('תוסף שהותקן מחוץ לחנות מוצג כמותקן אחרי חזרה ללשונית', async open => {
++  const store = await open({ installed: [] });
++  const { page, host } = store;
++  await store.ready();
++  await eventually(async () => assert.ok(await installButtons(page).count() > 0));
++
++  host.installed = [installed];
++  await setHidden(page, true);
++  await setHidden(page, false);
++  await eventually(async () => assert.ok(await openButtons(page).count() > 0));
++});
++
++browserTest('חזרה ללשונית בלי שינוי ברשימת המותקנים אינה טוענת את הקטלוג מחדש', async open => {
++  const store = await open({ installed: [installed] });
++  const { page, host } = store;
++  await store.ready();
++  const catalogCalls = () => host.calls.filter(call =>
++    call.method === 'network.fetchStream' && new URL(call.args.url).pathname === '/api/plugins').length;
++  const before = catalogCalls();
++  await setHidden(page, true);
++  await setHidden(page, false);
++  await new Promise(resolve => setTimeout(resolve, 200));
++  assert.equal(catalogCalls(), before);
++  assert.ok(await openButtons(page).count() > 0);
++});
++
++// ציור שדולג (התקנה רצה, או שהלשונית הוסתרה שוב באמצע הקריאה) אינו הולך לאיבוד:
++// הרשימה החדשה כבר נקלטה, ולכן החזרה הבאה צריכה לצייר גם בלי שינוי נוסף.
++browserTest('ציור שדולג בזמן התקנה רצה מתבצע בחזרה הבאה ללשונית', async open => {
++  const store = await open({ installed: [installed] });
++  const { page, host } = store;
++  await store.ready();
++  await eventually(async () => assert.ok(await openButtons(page).count() > 0));
++
++  await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<span class="btn-spinner" id="qa-spinner"></span>'));
++  host.installed = [];
++  await setHidden(page, true);
++  await setHidden(page, false);
++  await new Promise(resolve => setTimeout(resolve, 200));
++  assert.ok(await openButtons(page).count() > 0);
++
++  await page.evaluate(() => document.getElementById('qa-spinner').remove());
++  await setHidden(page, true);
++  await setHidden(page, false);
++  await eventually(async () => {
++    assert.equal(await openButtons(page).count(), 0);
++    assert.ok(await installButtons(page).count() > 0);
++  });
++});
+-- 
+2.43.0
+

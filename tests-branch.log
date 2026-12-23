@@ -1,0 +1,304 @@
+TAP version 13
+# Subtest: recreates home and category with scroll from only bounded view state
+ok 1 - recreates home and category with scroll from only bounded view state
+  ---
+  duration_ms: 1509.305607
+  type: 'test'
+  ...
+# Subtest: recreates all-view tag, hide-installed, status, ordering and scroll
+ok 2 - recreates all-view tag, hide-installed, status, ordering and scroll
+  ---
+  duration_ms: 1292.583922
+  type: 'test'
+  ...
+# Subtest: recreates search and detail from fresh catalogue without replaying an action
+ok 3 - recreates search and detail from fresh catalogue without replaying an action
+  ---
+  duration_ms: 1127.234905
+  type: 'test'
+  ...
+# Subtest: restores before initial saves and does not let late preferences or locale replace it
+ok 4 - restores before initial saves and does not let late preferences or locale replace it
+  ---
+  duration_ms: 315.744899
+  type: 'test'
+  ...
+# Subtest: opening detail while a search debounce is pending keeps the selected page
+ok 5 - opening detail while a search debounce is pending keeps the selected page
+  ---
+  duration_ms: 481.462432
+  type: 'test'
+  ...
+# Subtest: ordinary boot uses persistent preference while a user edit wins a late response
+ok 6 - ordinary boot uses persistent preference while a user edit wins a late response
+  ---
+  duration_ms: 606.881415
+  type: 'test'
+  ...
+# Subtest: late category failure and search results cannot replace newer UI or detail
+ok 7 - late category failure and search results cannot replace newer UI or detail
+  ---
+  duration_ms: 1454.863304
+  type: 'test'
+  ...
+# Subtest: language and catalogue reload preserve selected detail and scroll
+ok 8 - language and catalogue reload preserve selected detail and scroll
+  ---
+  duration_ms: 358.527483
+  type: 'test'
+  ...
+# Subtest: older catalogue completion cannot overwrite a newer reload or intervening user search
+ok 9 - older catalogue completion cannot overwrite a newer reload or intervening user search
+  ---
+  duration_ms: 557.880282
+  type: 'test'
+  ...
+# Subtest: malformed, oversized and future state safely fall back to ordinary boot
+ok 10 - malformed, oversized and future state safely fall back to ordinary boot
+  ---
+  duration_ms: 2635.557106
+  type: 'test'
+  ...
+# Subtest: removed category, tag and detail fall back after the fresh compatible catalogue arrives
+ok 11 - removed category, tag and detail fall back after the fresh compatible catalogue arrives
+  ---
+  duration_ms: 253.452002
+  type: 'test'
+  ...
+# Subtest: old host (unsupported) remains functional and exempt
+ok 12 - old host (unsupported) remains functional and exempt
+  ---
+  duration_ms: 450.058925
+  type: 'test'
+  ...
+# Subtest: old host (unsupported-throw) remains functional and exempt
+ok 13 - old host (unsupported-throw) remains functional and exempt
+  ---
+  duration_ms: 472.331062
+  type: 'test'
+  ...
+# Subtest: rejected save (true) is not accepted and still requires a successful guard
+ok 14 - rejected save (true) is not accepted and still requires a successful guard
+  ---
+  duration_ms: 466.831184
+  type: 'test'
+  ...
+# Subtest: rejected save (false-data) is not accepted and still requires a successful guard
+ok 15 - rejected save (false-data) is not accepted and still requires a successful guard
+  ---
+  duration_ms: 508.126141
+  type: 'test'
+  ...
+# Subtest: rejected save (throw) is not accepted and still requires a successful guard
+ok 16 - rejected save (throw) is not accepted and still requires a successful guard
+  ---
+  duration_ms: 492.253473
+  type: 'test'
+  ...
+# Subtest: failed clear (true) blocks token creation and install, then permits an acknowledged retry
+ok 17 - failed clear (true) blocks token creation and install, then permits an acknowledged retry
+  ---
+  duration_ms: 553.006833
+  type: 'test'
+  ...
+# Subtest: failed clear (throw) blocks token creation and install, then permits an acknowledged retry
+ok 18 - failed clear (throw) blocks token creation and install, then permits an acknowledged retry
+  ---
+  duration_ms: 531.961955
+  type: 'test'
+  ...
+# Subtest: an opaque boot snapshot still requires an acknowledged clear when the API rejects it
+ok 19 - an opaque boot snapshot still requires an acknowledged clear when the API rejects it
+  ---
+  duration_ms: 421.081501
+  type: 'test'
+  ...
+# Subtest: queued save and clear serialize before token creation, including an unacknowledged clear
+ok 20 - queued save and clear serialize before token creation, including an unacknowledged clear
+  ---
+  duration_ms: 553.998333
+  type: 'test'
+  ...
+# Subtest: overlapping installs hold exemption through token, request, polling gaps and final completion
+ok 21 - overlapping installs hold exemption through token, request, polling gaps and final completion
+  ---
+  duration_ms: 594.391796
+  type: 'test'
+  ...
+# Subtest: update-all keeps one continuous guard across the whole batch
+ok 22 - update-all keeps one continuous guard across the whole batch
+  ---
+  duration_ms: 511.177408
+  type: 'test'
+  ...
+# Subtest: explicit cancellation and reported failure release the guard for subsequent actions
+ok 23 - explicit cancellation and reported failure release the guard for subsequent actions
+  ---
+  duration_ms: 533.865011
+  type: 'test'
+  ...
+# Subtest: unconfirmed installation (no-token) keeps the document exempt without replay or a dirty dialog
+ok 24 - unconfirmed installation (no-token) keeps the document exempt without replay or a dirty dialog
+  ---
+  duration_ms: 470.272613
+  type: 'test'
+  ...
+# Subtest: unconfirmed installation (missing-report) keeps the document exempt without replay or a dirty dialog
+ok 25 - unconfirmed installation (missing-report) keeps the document exempt without replay or a dirty dialog
+  ---
+  duration_ms: 473.845054
+  type: 'test'
+  ...
+# Subtest: unconfirmed installation (timeout) keeps the document exempt without replay or a dirty dialog
+ok 26 - unconfirmed installation (timeout) keeps the document exempt without replay or a dirty dialog
+  ---
+  duration_ms: 487.194777
+  type: 'test'
+  ...
+# Subtest: unconfirmed installation (transport) keeps the document exempt without replay or a dirty dialog
+ok 27 - unconfirmed installation (transport) keeps the document exempt without replay or a dirty dialog
+  ---
+  duration_ms: 466.676683
+  type: 'test'
+  ...
+# Subtest: transient polling error retains protection and a later terminal result releases it
+ok 28 - transient polling error retains protection and a later terminal result releases it
+  ---
+  duration_ms: 458.486782
+  type: 'test'
+  ...
+# Subtest: oversized live input clears rather than saving a truncated search
+ok 29 - oversized live input clears rather than saving a truncated search
+  ---
+  duration_ms: 293.582555
+  type: 'test'
+  ...
+# Subtest: returning to home resets a saved non-recommended sort so the next launch opens home
+ok 30 - returning to home resets a saved non-recommended sort so the next launch opens home
+  ---
+  duration_ms: 373.224064
+  type: 'test'
+  ...
+# Subtest: תוסף שהוסר באוצריא בזמן שהחנות פתוחה אינו מוצג עוד כמותקן
+ok 31 - תוסף שהוסר באוצריא בזמן שהחנות פתוחה אינו מוצג עוד כמותקן
+  ---
+  duration_ms: 472.622768
+  type: 'test'
+  ...
+# Subtest: תוסף שהותקן מחוץ לחנות מוצג כמותקן אחרי חזרה ללשונית
+ok 32 - תוסף שהותקן מחוץ לחנות מוצג כמותקן אחרי חזרה ללשונית
+  ---
+  duration_ms: 363.887538
+  type: 'test'
+  ...
+# Subtest: חזרה ללשונית בלי שינוי ברשימת המותקנים אינה טוענת את הקטלוג מחדש
+ok 33 - חזרה ללשונית בלי שינוי ברשימת המותקנים אינה טוענת את הקטלוג מחדש
+  ---
+  duration_ms: 493.063573
+  type: 'test'
+  ...
+# Subtest: ציור שדולג בזמן התקנה רצה מתבצע בחזרה הבאה ללשונית
+ok 34 - ציור שדולג בזמן התקנה רצה מתבצע בחזרה הבאה ללשונית
+  ---
+  duration_ms: 573.859743
+  type: 'test'
+  ...
+# Subtest: timeout של אוצריא אינו מוצג כ"אין חיבור לאינטרנט"
+ok 35 - timeout של אוצריא אינו מוצג כ"אין חיבור לאינטרנט"
+  ---
+  duration_ms: 362.787327
+  type: 'test'
+  ...
+# Subtest: כשל שנמסר אחרי חזרה ללשונית שהוסתרה באמצע טעינה מנוסה שוב פעם אחת
+ok 36 - כשל שנמסר אחרי חזרה ללשונית שהוסתרה באמצע טעינה מנוסה שוב פעם אחת
+  ---
+  duration_ms: 356.364091
+  type: 'test'
+  ...
+# Subtest: שגיאת socket עדיין מוצגת כ"אין חיבור לאינטרנט"
+ok 37 - שגיאת socket עדיין מוצגת כ"אין חיבור לאינטרנט"
+  ---
+  duration_ms: 186.988419
+  type: 'test'
+  ...
+# Subtest: חזרה ללשונית אחרי טעינה שנכשלה טוענת את החנות מחדש
+ok 38 - חזרה ללשונית אחרי טעינה שנכשלה טוענת את החנות מחדש
+  ---
+  duration_ms: 561.618694
+  type: 'test'
+  ...
+# Subtest: an old server without isVerified keeps the store unchanged: no tabs, dots or section requests
+ok 39 - an old server without isVerified keeps the store unchanged: no tabs, dots or section requests
+  ---
+  duration_ms: 474.015238
+  type: 'test'
+  ...
+# Subtest: verified tab is first and selected by default, shows only verified plugins with green dots
+ok 40 - verified tab is first and selected by default, shows only verified plugins with green dots
+  ---
+  duration_ms: 365.51681
+  type: 'test'
+  ...
+# Subtest: independent tab shows the fixed notice, red dots only for AI Torah content, and its legend
+ok 41 - independent tab shows the fixed notice, red dots only for AI Torah content, and its legend
+  ---
+  duration_ms: 563.624603
+  type: 'test'
+  ...
+# Subtest: tabs are keyboard operable with roving tabindex and aria-selected
+ok 42 - tabs are keyboard operable with roving tabindex and aria-selected
+  ---
+  duration_ms: 369.806528
+  type: 'test'
+  ...
+# Subtest: the tab survives category, detail and back, and the detail page marks the plugin
+ok 43 - the tab survives category, detail and back, and the detail page marks the plugin
+  ---
+  duration_ms: 739.023924
+  type: 'test'
+  ...
+# Subtest: the tab is part of the restore snapshot; snapshots without it restore the default tab
+ok 44 - the tab is part of the restore snapshot; snapshots without it restore the default tab
+  ---
+  duration_ms: 1134.718638
+  type: 'test'
+  ...
+# Subtest: search stays within the tab and offers the matches from the other tab
+ok 45 - search stays within the tab and offers the matches from the other tab
+  ---
+  duration_ms: 693.240147
+  type: 'test'
+  ...
+# Subtest: an empty verified tab explains itself and leads to the independent tab
+ok 46 - an empty verified tab explains itself and leads to the independent tab
+  ---
+  duration_ms: 693.838539
+  type: 'test'
+  ...
+# Subtest: a failed per-tab home falls back to client-side filtering without category counts
+ok 47 - a failed per-tab home falls back to client-side filtering without category counts
+  ---
+  duration_ms: 472.226155
+  type: 'test'
+  ...
+# Subtest: a plugin without the fields on a new server counts as independent; updates still cover every tab
+ok 48 - a plugin without the fields on a new server counts as independent; updates still cover every tab
+  ---
+  duration_ms: 727.081252
+  type: 'test'
+  ...
+# Subtest: English locale translates tabs, notice and dot labels
+ok 49 - English locale translates tabs, notice and dot labels
+  ---
+  duration_ms: 448.369703
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30665.268478
