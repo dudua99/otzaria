@@ -1,8 +1,10 @@
 claim: fix-7050h
-by: worker 99-U1, started 2026-12-23T06:47Z
+by: worker 99-U1, started 2026-12-23T06:47Z, updated 2026-12-23T06:55:31Z
 what: #7050 library shakes at startup because of the HebrewBooks folder (deferHebrewBooks second phase)
-instructions: FIX.md + notes/7050h.md (+ prbody/7050v-fix, 7050r-fix for background)
-wip: wip/fix-7050h (not yet)
+instructions: FIX.md + notes/7050h.md
+wip: wip/fix-7050h ea55de908
 done so far:
-- claimed
-next: read library_bloc deferHebrewBooks/ExternalBooksChanged, write failing test
+- test 706a15581 test/library/view/library_hebrewbooks_second_phase_test.dart: grid FAILS on dev 5d9aabf7e (ScrollableState recreated), list passes
+- root cause: 8bd12d9cb two-phase load + mergeHebrewBooksIntoLibrary copies categories; grid key PageStorageKey(category) (89e449aca) object identity
+- fix ea55de908: key by category.path (grid, search grid, CategoryPreviewPanel); test passes
+next: related suites test/library -j 1 branch vs base, analyze, ui_lint, merge-tree, BODY/VERDICT (shots: no visual change in look; maybe frame proof)
