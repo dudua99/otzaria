@@ -7,3 +7,4 @@ done so far:
 - wikipedia/wikidata/hamichlol blocked from cloud -> sources only from toldot raw snapshots + books in library
 next: candidate matching (works + era) for unmapped authors; then commit on top of 48d5278
 heartbeat: 2026-12-23T23:17:10Z
+done: prbody/lib8012b-fix 99c7b2d (2026-12-23T23:31:35Z)
