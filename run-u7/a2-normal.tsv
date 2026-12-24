@@ -1,0 +1,26 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	44.6	next section	cold	0				0.0	0	0	0		20.0	804.0	0	4	223	5	Bad state: No element	0.0	0.0	0.0	0.0	0.0	2.8	0.0	0.0	0
+normal	1	44.6	next section	warm	1				0.0	0	0	0		20.0	789.9	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	6.3	0.0	0.0	0
+normal	1	44.6	next section	warm	2				0.0	0	0	0		10.0	802.6	0	4	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.1	0.0	0.0	0
+normal	1	44.6	next section	warm	3				0.0	0	0	0		10.0	804.6	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	5.2	0.0	0.0	0
+normal	1	44.6	next section	builds	4				0.0	0	0	0	0	10.0	802.2	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.7	0.0	0.0	0
+normal	1	44.6	previous section	cold	0				0.0	0	0	0		20.0	810.4	0	4	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.2	0.0	0.0	0
+normal	1	44.6	previous section	warm	1				0.0	0	0	0		10.0	812.5	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.6	0.0	0.0	0
+normal	1	44.6	previous section	warm	2				0.0	0	0	0		140.0	813.0	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	11.6	0.0	0.0	0
+normal	1	44.6	previous section	warm	3				0.0	0	0	0		10.0	811.9	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.4	0.0	0.0	0
+normal	1	44.6	previous section	builds	4				0.0	0	0	0	0	10.0	826.6	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	4.7	0.0	0.0	0
+normal	1	44.6	next chapter	cold	0	108.1			28.1	7	7	7		6870.0	857.6	0	24	121129	44155	content not found	28.1	613.4	4.6	22.8	0.0	3209.5	10.7	120.8	0
+normal	1	44.6	next chapter	warm	1	113.3	375.1		35.7	7	7	7		4470.0	840.9	0	0	47474	14698		35.7	239.0	6.2	7.9	0.0	1556.7	7.6	121.8	0
+normal	1	44.6	next chapter	warm	2	95.9	252.9		32.0	7	7	7		4110.0	842.8	0	0	47073	14538		32.0	452.6	6.8	9.7	0.0	1414.5	10.1	121.5	0
+normal	1	44.6	next chapter	warm	3	116.7	304.7		47.0	7	7	7		4270.0	843.6	0	4	46952	14484		47.0	353.8	13.5	16.8	0.0	1489.4	13.8	109.2	0
+normal	1	44.6	next chapter	builds	4	124.4	223.4		41.0	6	6	6	4571	4110.0	844.0	0	4	46669	14364		41.0	56.9	39.4	0.0	0.0	1501.7	27.7	109.8	0
+normal	1	44.6	previous chapter	cold	0	116.9	205.9		36.1	7	7	7		4130.0	849.3	0	0	46606	14351		36.1	242.1	3.2	5.2	0.0	1425.6	18.1	119.4	0
+normal	1	44.6	previous chapter	warm	1	126.5	289.4		42.1	7	7	7		4250.0	848.3	0	0	47053	14534		42.1	593.7	10.7	28.5	0.0	1491.6	13.7	103.5	0
+normal	1	44.6	previous chapter	warm	2	122.6	311.6		35.0	6	6	6		4070.0	848.2	0	0	47376	14647		35.0	539.9	3.6	11.6	0.0	1485.9	12.0	103.4	0
+normal	1	44.6	previous chapter	warm	3	98.3	256.2		24.3	7	7	7		4110.0	848.9	0	0	47031	14520		24.3	213.5	3.5	2.2	0.0	1463.7	10.5	102.3	0
+normal	1	44.6	previous chapter	builds	4	122.0			44.9	7	7	7	2658	7690.0	860.4	0	0	118763	43165	content not found	44.9	621.7	4.1	19.6	0.0	3844.6	12.6	99.0	0
+normal	1	44.6	context menu	cold	0	120.1			38.9	4	4	4		6820.0	898.8	10080	0	122999	44899	content not found	38.9	54.8	28.1	3.4	0.0	3832.6	8.6	110.0	0
+normal	1	44.6	context menu	warm	1	122.7			26.2	4	4	4		6400.0	895.2	0	0	120917	44032	content not found	26.2	306.2	6.4	14.0	0.0	3573.5	14.9	103.8	0
+normal	1	44.6	context menu	warm	2	121.0			38.5	4	4	4		6740.0	893.4	0	0	120423	43837	content not found	38.5	334.3	5.1	6.5	0.0	3787.9	14.7	101.6	0
+normal	1	44.6	context menu	warm	3	125.4			36.7	4	4	4		6570.0	894.3	0	0	120771	44019	content not found	36.7	162.3	4.0	22.7	0.0	3633.3	15.4	131.5	0
+normal	1	44.6	context menu	builds	4	114.8			23.0	4	4	4	2348	6480.0	894.3	0	0	121548	44339	content not found	23.0	232.7	4.0	4.0	0.0	3609.8	15.6	117.5	0
