@@ -250,3 +250,76 @@ fn qa_child_verify() {
     let hits = search(&engine, 0).unwrap();
     assert_eq!(hits.len(), (count as usize).min(30));
 }
+
+/// Indexing speed with nothing else running: all books, batches of 10, commit every 3.
+#[test]
+#[ignore]
+fn qa_index_speed() {
+    let _guard = crate::external_text_tests::guard();
+    let dir = tempfile::TempDir::new().unwrap();
+    let db = dir.path().join("seforim.db");
+    write_db(&db);
+    configure_line_source(db.display().to_string()).unwrap();
+    let index = dir.path().join("index");
+    std::fs::create_dir_all(&index).unwrap();
+    let mut engine = SearchEngine::new(index.to_str().unwrap());
+    engine.open_index_writer().unwrap();
+    let started = Instant::now();
+    let rounds = 2 * BOOKS as u64 / BATCH as u64;
+    for k in 0..rounds {
+        engine.add_library_books(batch(k), &IndexingCancellationToken::new()).unwrap();
+        if k % 3 == 2 { engine.commit().unwrap(); }
+    }
+    engine.commit().unwrap();
+    println!("QA speed {} batches in {} ms", rounds, started.elapsed().as_millis());
+}
+
+/// One core (run under taskset -c 0), a busy "UI" thread at the normal priority: how long a
+/// search issued during `optimize` (which holds the engine exclusively) waits.
+#[test]
+#[ignore]
+fn qa_optimize_inversion() {
+    let _guard = crate::external_text_tests::guard();
+    let dir = tempfile::TempDir::new().unwrap();
+    let db = dir.path().join("seforim.db");
+    write_db(&db);
+    configure_line_source(db.display().to_string()).unwrap();
+    let index = dir.path().join("index");
+    std::fs::create_dir_all(&index).unwrap();
+    let mut engine = SearchEngine::new(index.to_str().unwrap());
+    engine.open_index_writer().unwrap();
+    for k in 0..(4 * BOOKS as u64 / BATCH as u64) {
+        engine.add_library_books(batch(k), &IndexingCancellationToken::new()).unwrap();
+        engine.commit().unwrap();
+    }
+    let segments = engine.get_segment_count().unwrap();
+    let load = std::env::var("QA_UI").is_ok();
+    let engine = RwLock::new(engine);
+    let stop = AtomicBool::new(false);
+    std::thread::scope(|s| {
+        if load {
+            std::thread::Builder::new().name("qa-ui".into()).spawn_scoped(s, || {
+                let mut x = 0u64;
+                while !stop.load(Ordering::Relaxed) { x = x.wrapping_mul(31).wrapping_add(7); std::hint::black_box(x); }
+            }).unwrap();
+        }
+        let (tx, rx) = std::sync::mpsc::channel();
+        let engine_ref = &engine;
+        let opt = std::thread::Builder::new().name("qa-optimize".into()).spawn_scoped(s, move || {
+            let engine = engine_ref;
+            let mut g = engine.write().unwrap();
+            tx.send(()).unwrap();
+            let t = Instant::now();
+            g.optimize().unwrap();
+            t.elapsed()
+        }).unwrap();
+        rx.recv().unwrap();
+        std::thread::sleep(Duration::from_millis(50));
+        let t = Instant::now();
+        let hits = search(&engine.read().unwrap(), 0).unwrap().len();
+        let wait = t.elapsed();
+        let took = opt.join().unwrap();
+        stop.store(true, Ordering::Relaxed);
+        println!("QA optimize ui={load} segments={segments} optimize={} ms search_wait={} ms hits={hits}", took.as_millis(), wait.as_millis());
+    });
+}

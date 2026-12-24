@@ -1,0 +1,6 @@
+test qa_stress_tests::qa_child_verify ... QA verify docs=1800 log="BEGIN 9\n"
+test qa_stress_tests::qa_child_verify ... QA verify docs=2700 log="BEGIN 12\n"
+test qa_stress_tests::qa_child_verify ... QA verify docs=3600 log="BEGIN 15\n"
+test qa_stress_tests::qa_child_verify ... QA verify docs=4500 log="BEGIN 18\n"
+test qa_stress_tests::qa_child_verify ... QA verify docs=5400 log="BEGIN 21\n"
+test qa_stress_tests::qa_child_verify ... QA verify docs=7200 log="END 24\n"
