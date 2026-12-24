@@ -91,6 +91,10 @@ int _selected() {
 }
 
 var _clicked = -2;
+var _menuBefore = 0;
+// 'קישורים' (kReaderLinksMenuLabel) is in the reader's context menu with or
+// without a text selection.
+Finder _menu() => find.text('קישורים');
 
 final actions = <ProbeAction>[
   _scroll('scroll gemara', 'ברכות'),
@@ -146,13 +150,16 @@ final actions = <ProbeAction>[
       await c.closeAllTabs();
       _tab = await c.openBook('ברכות');
       await c.settle(timeout: const Duration(seconds: 10));
+      _menuBefore = _menu().evaluate().length;
     },
     act: (c) => c.rightClick(_line(3)),
-    expect: (c) => find.text('העתק'),
+    expect: (c) => _menu().evaluate().length > _menuBefore
+        ? _menu()
+        : find.byKey(const ValueKey('never')),
     reset: (c) async {
       await c.settle(timeout: const Duration(seconds: 10));
-      final menu = find.text('העתק').evaluate();
-      if (menu.isNotEmpty) await Navigator.of(menu.first).maybePop();
+      final menu = _menu().evaluate();
+      if (menu.length > _menuBefore) await Navigator.of(menu.last).maybePop();
       await c.settle();
       await c.closeAllTabs();
       await c.settle();
