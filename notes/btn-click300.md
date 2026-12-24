@@ -50,3 +50,14 @@ safely, deliver the other. Widget tests without pumping 300 ms (fail on dev, pas
 content), normal and weak, 3+ launches. BODY.md: say plainly the only visible difference (during a double click the card is marked for the moment
 between the clicks, as in Windows Explorer), and end with one question to the maintainers if it is accepted. `Refs #1692`.
 Result prbody/btn-click300-fix. Afterwards independent QA.
+
+## HANDOVER of the interrupted run (17:26, 24.12) — start here
+2026-12-24T15:26:20Z interrupted: time budget (3 h) of worker 99-U9. Takeover welcome.
+wip: wip/qa2-btn-click300 @ 4e28a19ad — code commits to cherry-pick: c6d66a4b1 f445797df 2e4bea2d9 631751877 (all on 555e568ae). 5eed892cb (+ its removal 4e28a19ad) holds qa2-btn-click300/: fixed xdo300_test.dart (guard: the 'moved' check threw 'No element' once the reader replaced the library), xdo300.sh, run.sh, results.
+done so far (new since the previous entry):
+ - point 5, NORMAL: 50 real X double clicks (xdotool, gaps 60-280 ms, book card 'בראשית', preview on): branch 631751877 50/50 opened (one tab each, card never moved); dev cd5783445 50/50. Files qa2-btn-click300/xdo-*-normal.results.
+next:
+ 1. WEAK (the coordinator's target, >=200 dev vs branch): this container cannot launch --cpu weak (app exits after 2 s in both builds) — run it in a container where weak works (wip/qa-btn-click300 xdo_run.sh used weak). Also >=50 more normal + folder card (not done).
+ 2. If branch >= dev on weak: cherry-pick the 4 code commits onto perf/first-click-now-btn-click300, plain push; prbody/btn-click300-qa2 with VERDICT + BODY (start from prbody/btn-click300-qa:BODY.md; replace the double-click numbers; add: the second click is decided by event time stamps like Flutter's recognizer; a bounce < 40 ms is one click; tolerance 300 ms + the first click's own work (Windows stamps events when handled) → on a slow computer a second click on the same card slightly after 300 ms also opens it, never a click on another card; tests: first_tap_now_test 9/9 (3 new fail on 555e568ae), 45 related files 1,161/1 skip/0 fail vs 1,158/1/3).
+ 3. Then rebase perf/first-click-now-search-btn-click300b (btn-click300b, 7ee4e877e) on it.
+Work order for the next run: only the weak double clicks (200 dev + 200 branch, real xdotool), then the push and prbody/btn-click300-qa2. If --cpu weak exits after 2 s, try: a fresh container run of the harness with the same script as wip/qa-btn-click300 xdo_run.sh; if it still fails after two tries, use cpulimit/taskset one core + nice load instead and say so.
