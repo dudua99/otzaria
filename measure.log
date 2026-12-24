@@ -1,0 +1,10 @@
+RESULT mode=after wall_ms=31170 download_step_ms=27 cpu_ms=30540 rchar=2168835203 wchar=4441572864 disk_read=40960 disk_write=4441784320 out_bytes=4441571328 network_requests=0
+RESULT mode=before wall_ms=33917 download_step_ms=23564 cpu_ms=31640 rchar=4337604522 wchar=6610230707 disk_read=2167918592 disk_write=6610624512 out_bytes=4441571328 network_requests=0
+RESULT mode=after wall_ms=30827 download_step_ms=28 cpu_ms=29770 rchar=2168837991 wchar=4441572864 disk_read=40960 disk_write=4441743360 out_bytes=4441571328 network_requests=0
+RESULT mode=before wall_ms=32277 download_step_ms=22964 cpu_ms=30290 rchar=4337608134 wchar=6610230707 disk_read=2168745984 disk_write=6610644992 out_bytes=4441571328 network_requests=0
+RESULT mode=after wall_ms=30106 download_step_ms=29 cpu_ms=29120 rchar=2168842152 wchar=4441572864 disk_read=45056 disk_write=4441743360 out_bytes=4441571328 network_requests=0
+RESULT mode=before wall_ms=31331 download_step_ms=22395 cpu_ms=29440 rchar=4337615014 wchar=6610230707 disk_read=2168705024 disk_write=6610657280 out_bytes=4441571328 network_requests=0
+RESULT mode=after wall_ms=30553 download_step_ms=28 cpu_ms=29580 rchar=2168835793 wchar=4441572864 disk_read=45056 disk_write=4441755648 out_bytes=4441571328 network_requests=0
+RESULT mode=before wall_ms=32659 download_step_ms=22926 cpu_ms=31020 rchar=4337602394 wchar=6610230707 disk_read=2168705024 disk_write=6610685952 out_bytes=4441571328 network_requests=0
+RESULT mode=after wall_ms=31220 download_step_ms=28 cpu_ms=30390 rchar=2168836259 wchar=4441572864 disk_read=45056 disk_write=4441772032 out_bytes=4441571328 network_requests=0
+RESULT mode=before wall_ms=32008 download_step_ms=22708 cpu_ms=30200 rchar=4337603126 wchar=6610230707 disk_read=2168659968 disk_write=6610649088 out_bytes=4441571328 network_requests=0
