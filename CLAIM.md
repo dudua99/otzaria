@@ -25,3 +25,11 @@ done so far:
 - tool fixes (local): run_action_probe.sh stamp includes untracked scenario+engine content; probe logs built widget types per builds sample; choose commentator uses a visible tile (Onkelos)
 next: per-type rebuild breakdown (run4) to find what a commentator toggle rebuilds; then decide candidate B or SCOUT DONE
 heartbeat: 2026-12-24T10:13:23Z (loop)
+heartbeat: 2026-12-24T10:24:17Z
+wip: wip/fix-btn-comm 500212785 (btn-comm-local/ FILES.tsv ACTIONS.tsv scenario)
+done so far:
+- FILES.tsv 57 files / 34,674 lines (own reading + read-only sweep agent); ACTIONS.tsv 133 handler rows
+- tool repairs committed locally on /root/w/tool (perf/action-probe-btn + 2 commits: stamp includes scenario content, per-type build log; choose-commentator fix + commentary_test.dart) - not pushed yet, examples fix to be verified in a run
+- matrix running: normal 3 launches -> /root/w/ap/normal.tsv, then weak 2 -> weak.tsv (re-run: bash /root/w/matrix.sh, script content in wip commit message is not needed: run_action_probe.sh --scenario integration_test/action_probe/commentary_test.dart --cpu normal --runs 3 --warm 1 --count-builds)
+- verdict so far: SCOUT DONE (no candidate >= 20 ms in files free of open PRs; big ones are in page_shape_screen/simple_text_viewer/commentators_tab_screen, all in others' open PRs)
+next: fill measured rows, verify examples fix, push tool commits, write prbody/btn-comm-fix
