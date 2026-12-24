@@ -18,3 +18,4 @@ progress 2026-12-24T21:04:41Z
 - probe: worktrees /tmp/w/probe (branch new) /tmp/w/probedev (1df534c09) + scenario /tmp/qa/scroll4278_test.dart (= btn-reader3 r3-local scroll, gemara+SA); /tmp/w/measure.sh (normal 3+3, weak 4+4 alternating) then /tmp/w/measure2.sh (+2 normal pairs). branch suite paused (SIGSTOP) during probe.
 next: summarize probe (python3 /tmp/qa/summ.py normal|weak), real-app pixel harness on new variant (dpr 1.25, control pairs), suite counts, prbody/4278r-qa.
 heartbeat: 2026-12-24T21:09:19Z (loop; probe builds/runs in /tmp/w)
+heartbeat: 2026-12-24T21:24:22Z (loop; probe builds/runs in /tmp/w)
