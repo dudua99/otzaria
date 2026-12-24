@@ -20,3 +20,4 @@ heartbeat: 2026-12-24T21:18:00Z
 findings: qa_inversion one core, search issued 50 ms into a commit: base 1.5-3.7 s; step 1 14-21 ms; step1+priority 6-10 ms (commit at UI 100% = 21.6 s, nobody waits). Results in wip qa-local/m/inv.log
 done so far: step 1 suite 1275 passed 0 failed; clippy/fmt clean; FRB regenerated with real codegen 2.13.0 (Dart side changes RefMut->Ref)
 next: chain.sh running (load.sh, kill9.sh, eq.sh) -> /tmp/w/m/*.log; then semantic-mock suite, ordinary-user run of thread_priority tests, tantivy tests, BODY.md, prbody
+heartbeat: 2026-12-24T21:20:18Z (loop)
