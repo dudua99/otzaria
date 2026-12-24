@@ -5,3 +5,6 @@ Rules: notes/round24.md + notes/btn.md, QUALITY FIRST. Read prbody/btn-search3-f
 3. lib/indexing: indexing_repository.dart ~1010-2290 and 2480-3342 and the 29 small files.
 Do not touch what notes/perf-avoid-files.md lists. The library-search results screen waits for #8046.
 Result: prbody/btn-search4-fix.
+
+## Added 23:11 (24.12)
+- #8203 (btn-search2: the first in-book search, every further letter) is MERGED into dev at 23:09. Rebase on dev before the final measurement; measure your change against that dev, not against the old base.

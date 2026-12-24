@@ -56,3 +56,4 @@ So: opening a text book is already fast (look at scrolling and the commentary pa
 - #8196: "did the DB file change since I read it" is NOT size + mtime (a parallel write can keep both). Compare the SQLite change counter too (4 bytes big-endian at offset 24 of the header), and check that `-wal` / `-journal` do not exist. Write the regression test where another program writes in between and size + mtime are restored.
 - Keep comments short: Y-PLONI cut a 5-line doc comment to 2 lines.
 - #8193: never write a gesture recogniser by hand; use Flutter's built-in ones.
+- #8203: a widget test that sends a keyboard shortcut must take the modifier from the same helper as the app (`ShortcutHelper`): on macOS it is Cmd, also when the test pretends to be Windows. Y-PLONI runs the tests on a Mac.
