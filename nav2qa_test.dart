@@ -16,6 +16,7 @@ import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/text_book/view/tabbed_commentary_panel.dart';
 import 'package:otzaria/text_book/view/toc_navigator_screen.dart';
+import 'package:otzaria/widgets/controls/app_icon_button.dart';
 import 'package:otzaria/widgets/layout/adaptive_side_pane.dart';
 import 'package:otzaria/widgets/layout/resizable_drag_handle.dart';
 import 'package:otzaria/widgets/navigation/nav_side_panel.dart';
@@ -64,13 +65,30 @@ Finder _commClose() => find.descendant(
   matching: find.byTooltip('סגור חלונית'),
 );
 
-bool _commShown() => find.byType(TabbedCommentaryPanel).evaluate().isNotEmpty;
+bool _commShown() =>
+    (c0!.tabs.state.currentTab as TextBookTab?)?.commentaryPaneOpen == true &&
+    find.byType(TabbedCommentaryPanel).evaluate().isNotEmpty;
+
+ProbeContext? c0;
+
+Future<void> _closeComm(ProbeContext c) async {
+  c.tester
+      .widget<AppIconButton>(
+        find
+            .ancestor(of: _commClose(), matching: find.byType(AppIconButton))
+            .first,
+      )
+      .onPressed!();
+}
 
 Future<void> _comm(ProbeContext c, bool open) async {
+  c0 = c;
   if (_commShown() != open) {
-    await c.tap(
-      open ? find.byTooltip('הצג מפרשים') : _commClose(),
-    );
+    if (open) {
+      await c.tap(find.byTooltip('הצג מפרשים'));
+    } else {
+      await _closeComm(c);
+    }
   }
   await c.waitFor(() => _commShown() == open, 'comm $open');
   await c.settle();
@@ -278,7 +296,7 @@ final actions = <ProbeAction>[
       await _nav(c, false);
       await _comm(c, true);
     },
-    act: (c) => c.tap(_commClose()),
+    act: _closeComm,
     expect: (c) => !_commShown() ? find.byType(NavPanelToggleButton) : _never(),
   ),
 ];
