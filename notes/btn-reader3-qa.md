@@ -12,3 +12,10 @@ rebased, no merge commits. prbody: btn-readerA-fix, btn-reader2-fix + -qa, btn-r
 4. משנה ברורה: differences that also exist on dev → if real (not the harness), write them as a separate finding with the smallest reproduction.
 5. analyze, format, ui_lint, whole test/text_book, merge-tree with the open PRs.
 BODY in Hebrew, short, honest about the times. Title: "ביצועים: הקורא בונה מחדש רק שורות שהשתנו". `Refs #1692`. Result prbody/btn-reader3-qa.
+
+## Weak numbers that arrived after this note was written (17:32, prbody/btn-reader3-fix)
+ברכות only, 5+5 launches, --cpu weak, dev -> branch: ui_cpu 10,471 -> 9,666 ms (-8%), max_build 175 -> 132 ms,
+ui_block 326 -> 345 ms, frames >50 ms 409 -> 413. One branch launch was an outlier (105 s scroll).
+QA must: (1) repeat the weak pair on ברכות, at least 7+7, interleaved, and explain or reproduce the outlier;
+(2) measure שו"ע on weak too (never measured, the biggest drop in builds); (3) if weak shows no gain beyond noise,
+say which of the parts (readerA / reader2 / reader3) carries the gain, so that only the smallest useful part goes to a PR.
