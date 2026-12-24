@@ -306,6 +306,9 @@ class LibraryUpdateRepository implements LibraryUpdateService {
   /// מדיניות הכנת ה-patches של הריצה; המקור קובע אותה, לא הריפוזיטורי.
   final LibraryUpdatePipeline pipeline;
 
+  /// דוחס את המסד אחרי עדכון דלתא כשה-patches השאירו בו דפים ריקים.
+  final LibraryDbCompactor compactor;
+
   LibraryUpdateRepository({
     required this.plans,
     this.versionReader = const LocalDbVersionReader(),
@@ -326,6 +329,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
     bool? isAndroid,
     this.lockPolicy = const LibraryUpdateLockPolicy(),
     this.pipeline = LibraryUpdatePipeline.sequential,
+    this.compactor = const LibraryDbCompactor(),
   }) : isAndroid = isAndroid ?? Platform.isAndroid,
        fullDbSizeProbe = fullDbSizeProbe ?? probeReleaseDbSize,
        dbPathProvider = dbPathProvider ?? DatabaseConstants.getDatabasePath,
@@ -1013,9 +1017,53 @@ class LibraryUpdateRepository implements LibraryUpdateService {
     final drifted = await _verifyRunDeferredTables(run);
     _throwIfContentDrifted(drifted, run.result);
 
+    if (run.result.hasDatabaseChanges) await _compactIfWasteful(run);
+
     run.progress(const LibraryUpdateProgress(phase: LibraryUpdatePhase.done));
     return run.result;
   }
+
+  /// מחזיר את הקובץ לגודל של DB טרי כשה-patches השאירו בו מעל 6% דפים
+  /// ריקים (פיצולי אינדקסים, מחיקות). תוכן זהה, ולכן כשל כאן אינו מכשיל
+  /// עדכון שכבר נשמר — רק נרשם.
+  Future<void> _compactIfWasteful(_DeltaRun run) async {
+    final compactor = this.compactor;
+    final dbPath = run.dbPath;
+    try {
+      // זול ברוב השבועות (גודל מול baseline); בלי הסף לא סוגרים את הספרייה.
+      if (!await _isWastefulInIsolate(compactor, dbPath)) return;
+      await run.timings.measure(
+        'compact',
+        () => DatabaseLibraryProvider.operationQueue.enqueue(
+          () => accessGate.runExclusive<void>(
+            dbPath: dbPath,
+            body: (scope) async {
+              final result = await _compactInIsolate(compactor, dbPath);
+              if (result.compacted) scope.markDbReplaced();
+            },
+          ),
+        ),
+      );
+    } catch (error, stackTrace) {
+      ErrorLogFile.appendInBackground(
+        title: 'Library Update: compaction skipped',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  // static כמו [_runApplyIsolate]: ה-closure של Isolate.run לוכד את ה-scope,
+  // ו-_DeltaRun אינו sendable.
+  static Future<bool> _isWastefulInIsolate(
+    LibraryDbCompactor compactor,
+    String dbPath,
+  ) => Isolate.run(() => compactor.isWasteful(dbPath));
+
+  static Future<LibraryDbCompactResult> _compactInIsolate(
+    LibraryDbCompactor compactor,
+    String dbPath,
+  ) => Isolate.run(() => compactor.compactIfNeeded(dbPath));
 
   Future<List<String>> _verifyRunDeferredTables(_DeltaRun run) =>
       _verifyDeferredTables(
