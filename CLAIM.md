@@ -18,3 +18,8 @@ done so far:
 - after fix 1 (debug count, warm switch): 3 tabs 2,303 -> 1,903; 15 tabs 2,187 -> 1,787. Owners of the rest: FG reader list rebuild (cacheExtent 0->N via TickerMode, by design) ~760; strip ~240/470; reader top bar actions rebuilt by TourTargetsScope.enabledOf in text_book_screen _buildReaderActions ~165
 - profile binaries: base /root/base (built), after /root/wt (building)
 next: profile measure base vs after, 5 launches each, normal (+weak), switch tab 3/15/40; decide Q2 (strip) scope
+heartbeat: 2026-12-24T11:36:12Z
+done so far:
+- wip/fix-btn-tabs2 165d53b40: 4 commits (main body fix + strip memo + TabThumbnailScope notify fix), tests pass locally
+- strip widget test: switch with 15 tabs rebuilds 3 items instead of 15
+next: related tests branch vs base (63 files), flutter analyze, profile build of /root/wt, measure base vs after (switch tab 3/15), write prbody/btn-tabs2-fix
