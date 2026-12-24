@@ -11,3 +11,4 @@ done so far:
 - I1: all 11,567,270 ids found in keys.olk; zigzag varint delta per list = 16,919,231 B raw (ids 92,538,160)
 running: zstd sizes of streams (scripts/streams.py + scripts/zs.py, ~30 min). rerun: see prbody when pushed
 next: round-trip decoder + SHA, timing one core, keys sorted-delta bound, write prbody/size-vectors2-fix
+done: prbody/size-vectors2-fix 326fe6c335a025aa982ddb987cce2538a6022975 (2026-12-24T09:20:08Z) SCOUT DONE, 270.7 MB = 9.52% lossless, QUESTION.md
