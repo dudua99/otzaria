@@ -43,3 +43,4 @@ heartbeat: 2026-12-24T16:50:37Z (99-U1)
 - F probe DONE (wip btn-comm3/res/*.tsv, med.py): weak row click 2.95 s link read -> 0 (16/20), CPU 8,235 -> 5,250 ms; normal widgets 15,460 -> 7,794, reads 25 -> 0. prbody draft in wip btn-comm3/prbody-draft.
 - running /tmp/w/tools/run_cd.sh (wip copy res/run_cd.sh): C on worktree b872addec vs defe20601, then D instrumented columns view.
 next: C/D numbers into VERDICT, push prbody/btn-comm3-fix.
+heartbeat: 2026-12-24T16:53:17Z (loop; probe build+run running: /tmp/w/probe1.log)
