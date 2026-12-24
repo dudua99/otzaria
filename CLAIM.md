@@ -11,3 +11,8 @@ next: equality on ALL v44 books (bench in prbody/btn-nav-fix), related suites br
 - fail-on-base 8baff6110: view test 1 fails (Expected 0 Actual 1), preview test passes on dev, fails on 3256d0e8e.
 - merge-tree: no conflicts vs dev cd5783445, #8160 #8163 #8046 #8072 #8120 #7528 #7939, btn-reader2.
 next: personal books (user_books.db) test, related suites branch vs base, analyze/format, VERDICT+BODY
+- (times above in my first update were wrong; real: claim 12:47Z, fix pushed ~13:00Z)
+- 13:25Z: personal books: harness (generator import/re-import longer/shorter, insertContent) totalLines == rows == file lines; external (file-backed) books have totalLines 0 -> whole read path (identical by construction). attached: range clamps to book.totalLines; dev's whole read = all rows (only differs for a DB with totalLines != rows; such rows the reader cannot show).
+- fbe043e73 format commit on new test. analyze clean.
+- running: suites test/text_book -j2 on qa + base (logs /root/work/suite-*.log), probe after-normal build+5 runs (tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/nav_test.dart --cpu normal --runs 5 --warm 1 --only 'in-book search small,in-book search big')
+next: push fbe043e73, collect counts, probe before (8baff6110) + weak both sides, VERDICT/BODY
