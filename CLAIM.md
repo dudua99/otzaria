@@ -44,3 +44,4 @@ progress 2026-12-24T11:18:21Z: wip 1e2e9fb has VERDICT.md/BODY.md drafts (SCOUT 
 running: weak run (search_test.dart, --cpu weak --runs 1 --warm 2 --out /tmp/w/ap/base-weak.tsv)
 next: add TABLE-weak.md, push prbody/btn-search-fix (orphan: VERDICT.md, BODY.md, FILES.tsv, ACTIONS.tsv, tables, scenarios/)
 heartbeat: 2026-12-24T11:22:36Z (loop)
+done: prbody/btn-search-fix 905f89c70bdd52c48eff13dc92007e4edfef0166 2026-12-24T11:28:41Z (SCOUT DONE; wip/fix-btn-search has the same files + history)
