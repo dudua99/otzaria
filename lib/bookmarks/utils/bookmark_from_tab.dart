@@ -12,7 +12,8 @@ import 'package:otzaria/utils/ui/reading_left_pane_policy.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 /// כתובת השורה עם שם הספר: ה-heRef המלא (עד הפסוק) כשיש, אחרת נתיב הכותרות.
-Future<String> _lineRef(
+/// אחת לכל דרך שמירה (סימנייה, היסטוריה), כדי שאותו מקום יקבל אותה כתובת.
+Future<String> bookLineRef(
   TextBook book,
   int index,
   Future<List<TocEntry>> Function() tableOfContents,
@@ -47,7 +48,7 @@ Future<Bookmark?> bookmarkFromReadingTab(
       final selected = List.of(
         tab.selectedCommentators ?? blocState.activeCommentators,
       );
-      final ref = await _lineRef(
+      final ref = await bookLineRef(
         blocState.book,
         index,
         () => Future.value(blocState.tableOfContents),
@@ -66,7 +67,7 @@ Future<Bookmark?> bookmarkFromReadingTab(
     final selected = List.of(
       tab.selectedCommentators ?? source.commentators ?? const <String>[],
     );
-    final ref = await _lineRef(
+    final ref = await bookLineRef(
       source.book,
       source.index,
       () => source.book.tableOfContents,
@@ -86,7 +87,7 @@ Future<Bookmark?> bookmarkFromReadingTab(
     final anchor = tab.lines.captureAnchor();
     final index = anchor?.line ?? tab.index;
     if (blocState is TextBookLoaded && blocState.visibleIndices.isNotEmpty) {
-      final ref = await _lineRef(
+      final ref = await bookLineRef(
         blocState.book,
         index,
         () => Future.value(blocState.tableOfContents),
@@ -102,7 +103,7 @@ Future<Bookmark?> bookmarkFromReadingTab(
       );
     }
     if (!useStoredPositionFallback) return null;
-    final ref = await _lineRef(
+    final ref = await bookLineRef(
       tab.book,
       index,
       () => tab.book.tableOfContents,
