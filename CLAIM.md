@@ -11,3 +11,4 @@ heartbeat: 2026-12-23T23:34:53Z (loop)
 progress 0.000000Tprogress 2026-12-23T23:42:00Z: fix on wip/fix-7883s cb0bebf8f; full related suites running (branch /tmp/w7883 and base upstream/dev: flutter test -j 2 test/tools test/tabs test/workspaces test/plugins test/navigation test/core/windowing test/settings/panels). Linux app env ready. next: compare suites, real-app run before=c34388b53 after=head, write prbody/7883s-fix
 heartbeat: 2026-12-23T23:49:55Z (loop)
 heartbeat: 2026-12-24T00:04:57Z (loop)
+done: prbody/7883s-fix 9974f559275c36d728e1409426fbb5f797f12e06 (branch fix/close-disabled-plugin-tabs-7883 @ 5c7ca496e; shots qa-shots/7883s-real 34953e82d; report prbody/7883s-shots e7be618b3) 2026-12-24T00:12:29Z
