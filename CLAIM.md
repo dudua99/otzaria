@@ -16,3 +16,10 @@ done so far:
 - local scenario integration_test/action_probe/search2_test.dart (big first search, big next query, after tab return, small first search)
 - running: run_action_probe.sh --scenario integration_test/action_probe/search2_test.dart --cpu normal --runs 1 --warm 1 --count-builds (build + smoke)
 next: run harness, decide candidates (reuse reader lines; debounce), then probe 5 runs before
+heartbeat: 2026-12-24T11:57:17Z
+wip: wip/fix-btn-search2 7c1cb5b6b (commit on upstream/dev 8baff6110: TextBookBloc.loadSearchContent + text_book_screen contentLoader + test/text_book/bloc/search_content_from_reader_test.dart; not yet run)
+done so far:
+- harness (normal, median 5): getBookContent DB read + split = 15+2 ms בראשית, 182+21 ms משנה ברורה, 634+116 בית יוסף, 775+134 מיקרופדיה תלמודית, 1322+218 דור המלקטים; first scan 19/284/1231/1525/2592 ms, next-key scan 14/164/357/503/1298 ms
+- probe smoke: 'נמצאו' appears in the book text — scenario fixed to wait for a NEW count text with no progress bar
+- running: before-normal.tsv (run_action_probe.sh --scenario integration_test/action_probe/search2_test.dart --cpu normal --runs 5 --warm 2) in /root/w/probe
+next: unit test run, after build (copy wip lib changes into /root/w/base), after-normal 5 runs, equality on >=200 books in app
