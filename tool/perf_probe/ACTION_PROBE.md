@@ -94,6 +94,11 @@ Tips for finders (learned on the 12 examples):
 | cpu_ms | user+system CPU of the app and all its descendants, event → quiet (from /proc) |
 | rss_mb | resident memory of the process tree at quiet (no forced GC in profile mode) |
 | read_kb, write_kb, syscr, syscw | disk bytes and read/write syscalls of the process tree, event → quiet |
+| lag_ms, lag_at_ms | the longest gap of the 2 ms timer alone, and when it ended (ms after the event; the window runs until quiet, so a gap after content_ms is not part of the action) |
+| lag_run_ms, lag_wait_ms, lag_throttled_ms | inside that gap: CPU the UI thread itself used, time it waited runnable for a core (`/proc/thread-self/schedstat`), and time the process's cgroup was throttled by the CPU quota (`cpu.stat`). Gap − run − wait = the UI thread slept or was blocked |
+| ui_cpu_ms | CPU time of the UI thread itself, event → quiet (on Linux the UI isolate runs on the GTK main thread, which also draws the window) |
+| max_build_ms, max_raster_ms | longest frame build (UI thread: build + layout + paint) and longest raster of the frames of the window (FrameTiming) |
+| stalls_over100 | number of timer gaps over 100 ms |
 | calibration_ms | a fixed integer loop run in the app at launch, under the same CPU limit: divide by it to compare machines |
 | phase | cold = first time the action runs in the process; warm = later repetitions |
 
@@ -109,6 +114,17 @@ instead), RSS after a forced GC (needs the VM service).
   `memory.limit_in_bytes=4G`), or cgroup v2 `cpu.max`, or as a last resort
   `taskset -c 0` + `cpulimit -l 40 -i` (no memory limit). What was used is
   written to `<out>.work/manifest.txt`.
+  **There is no GPU here.** With cgroup v1 the runner therefore moves Flutter's
+  raster thread and the llvmpipe workers (`LP_NUM_THREADS` = the other cores)
+  to a cgroup without a quota on cores 1..n-1, as a stand-in for the GPU of a
+  real weak PC; only the rest of the app (UI isolate on the GTK main thread,
+  Dart workers, DB, search engine) is limited. Without it the software drawing
+  used up the 40% quota and the main thread waited in FlView's draw for the
+  raster thread's frame: 0.5-1.6 s "UI blocks" that were drawing only (btn-stall,
+  24.12). `--raster-in-quota` restores the old setup for comparison.
+  Even so a full frame of software drawing takes 100-300 ms; a gap with
+  lag_throttled_ms = 0 and small lag_run_ms is the main thread waiting for it.
+  On `weak`, judge the UI thread by max_build_ms, ui_cpu_ms and rebuilds.
 
 The display is Xvfb 1280x800x24 + openbox, Hebrew locale (`LANG=he_IL.UTF-8`)
 and the app language set to Hebrew. `RUST_BACKTRACE` is unset (the app crashes
