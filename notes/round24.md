@@ -47,3 +47,7 @@ Use this to choose: a 50% win in something that takes 1 ms is not a win (p24-sta
 | search index, first load after launch | 489 ms | | 1,516 | 5,782 |
 | – magic dictionary / search lexicons | 201 ms | | 655 | 1,247 |
 So: opening a text book is already fast (look at scrolling and the commentary panel instead); typing in find-ref / book search and the content of the restored tab are worth more.
+
+## ‼ Measuring on the library DB (24.12, after p24-sql)
+- Open the downloaded seforim.db **read-only from the first second** (`MyDatabase.withPath(path, readOnly: true, official: true)` or `file:...?mode=ro`). A writable open runs the app's DDL and adds indexes that the release does NOT have (`idx_link_type`, `idx_link_source_line`) without statistics; the plans then differ from what users get. p24-sql measured a "x150" gain that exists only in such a copy → dropped.
+- Before you trust a number: `select name from sqlite_master where type='index' and tbl_name='link'` must be exactly idx_link_source_book, idx_link_target_book, idx_link_target_line, idx_link_type_source_line, idx_link_source_targetorder, idx_link_type_target_line. Otherwise download the file again.
