@@ -1,0 +1,9 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	38.7	open commentary panel	cold	0	127.5	127.5		114.5	6	6	6		3570.0	895.1	0	24	47299	14376		114.5	628.9	4.1	2.5	0.0	1203.8	37.4	139.4	1
+normal	1	38.7	open commentary panel	warm	1	122.2	122.2	14832.0	34.0	6	6	6		3230.0	887.2	0	0	47908	14560		34.0	382.8	7.3	4.2	0.0	1108.1	10.6	151.6	0
+normal	1	38.7	open commentary panel	warm	2	113.0	113.0		22.6	6	6	6		2830.0	889.6	0	0	48144	14659		22.6	232.3	3.1	2.9	0.0	1039.3	14.1	108.3	0
+normal	1	38.7	open commentary panel	builds	3	118.6	118.6		37.7	6	6	6	5485	3170.0	890.0	0	0	48036	14626		37.7	374.4	16.3	20.9	0.0	1168.3	27.9	130.5	0
+normal	1	38.7	close commentary panel	cold	0	136.7	136.7	12047.7	31.0	9	9	9		3510.0	900.1	0	0	38912	11859		31.0	465.2	3.0	12.6	0.0	869.0	10.7	128.6	0
+normal	1	38.7	close commentary panel	warm	1	116.4	116.4		39.1	6	6	6		3040.0	897.4	0	0	47990	14628		39.1	259.3	6.5	6.7	0.0	1104.0	7.3	113.6	0
+normal	1	38.7	close commentary panel	warm	2	188.1	188.1		56.0	7	7	7		3900.0	898.4	0	0	47687	14530		56.0	461.5	13.3	13.9	0.0	1206.7	21.9	164.6	0
+normal	1	38.7	close commentary panel	builds	3	190.3	190.3		38.2	6	6	6	2109	3710.0	900.9	0	0	47552	14477		38.2	58.0	11.7	24.2	0.0	1198.8	11.0	160.4	0
