@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	42.2	drag nav panel edge	cold	0	141.8	141.8		59.4	25	25	25		10300.0	877.1	0	60	48586	15082		59.4	289.5	21.7	18.9	0.0	1482.8	27.0	160.0	0
+normal	1	42.2	drag nav panel edge	warm	1	129.8	129.8		61.7	27	27	27		9740.0	873.9	0	8	48208	15031		61.7	910.4	21.7	26.3	0.0	1326.4	33.1	124.0	0
+normal	1	42.2	drag nav panel edge	builds	2	116.0	116.0	14961.7	63.8	32	32	32	10598	10600.0	878.2	0	4	45146	14184		63.8	325.6	20.0	24.1	0.0	1248.0	17.5	107.7	0
+normal	2	36.8	drag nav panel edge	cold	0	93.5	93.5	7540.1	64.0	33	33	33		9910.0	891.2	0	24	21725	6970		64.0	1131.7	38.0	25.1	0.0	760.2	45.6	102.8	0
+normal	2	36.8	drag nav panel edge	warm	1	113.6	113.6		49.0	27	27	27		8620.0	897.0	0	4	48600	15132		49.0	369.6	14.9	31.7	0.0	1147.5	30.5	122.6	0
+normal	2	36.8	drag nav panel edge	builds	2	153.2	153.2		56.9	27	27	27	8984	9350.0	899.7	0	8	48667	15136		56.9	335.2	22.8	21.3	0.0	1338.2	17.0	129.2	0
+normal	3	45.0	drag nav panel edge	cold	0	167.5	167.5	7529.8	71.0	26	26	26		8970.0	874.4	0	12	21903	6898		71.0	1131.6	35.1	26.5	0.0	800.7	49.2	145.7	0
+normal	3	45.0	drag nav panel edge	warm	1	130.1	130.1	14464.0	43.0	28	28	28		8530.0	894.3	0	0	44542	13902		43.0	529.6	9.9	8.1	0.0	1086.0	16.9	123.1	0
+normal	3	45.0	drag nav panel edge	builds	2	137.3	137.3	7355.8	41.3	26	26	26	7591	7520.0	894.8	0	36	22191	7024		41.3	179.6	3.0	12.4	0.0	608.7	15.1	120.7	0
+normal	4	53.1	drag nav panel edge	cold	0	95.2	95.2	9653.9	70.9	32	32	32		9250.0	887.0	0	20	28606	9050		70.9	1436.8	11.7	12.5	0.0	811.1	37.8	128.9	0
+normal	4	53.1	drag nav panel edge	warm	1	110.3	110.3	11275.4	55.2	29	29	29		9120.0	893.3	0	4	33633	10539		55.2	258.5	14.6	16.7	0.0	1018.1	26.3	132.7	0
+normal	4	53.1	drag nav panel edge	builds	2	114.4	114.4	9747.8	55.0	29	29	29	9560	8330.0	893.3	0	28	28826	9065		55.0	5472.7	8.7	14.3	0.0	801.6	19.2	109.1	0
+normal	5	45.0	drag nav panel edge	cold	0	123.1	123.1	8000.1	36.4	25	25	25		7510.0	871.9	0	60	24065	7569		36.4	877.1	3.2	6.3	0.0	691.4	27.3	118.2	0
+normal	5	45.0	drag nav panel edge	warm	1	118.8	118.8	8819.7	62.0	29	29	29		8360.0	880.4	0	4	25852	8140		62.0	1442.5	10.3	15.3	0.0	744.7	18.6	128.8	0
+normal	5	45.0	drag nav panel edge	builds	2	135.5	135.5	7615.2	81.0	28	28	28	9082	8370.0	883.5	0	8	21881	6915		81.0	118.2	21.6	23.8	0.0	712.7	17.8	119.6	0
