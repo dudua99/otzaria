@@ -16,3 +16,5 @@ next: personal books (user_books.db) test, related suites branch vs base, analyz
 - fbe043e73 format commit on new test. analyze clean.
 - running: suites test/text_book -j2 on qa + base (logs /root/work/suite-*.log), probe after-normal build+5 runs (tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/nav_test.dart --cpu normal --runs 5 --warm 1 --only 'in-book search small,in-book search big')
 next: push fbe043e73, collect counts, probe before (8baff6110) + weak both sides, VERDICT/BODY
+- 13:35Z: suites test/text_book -j2: branch fbe043e73 4114 passed ~1 skipped 0 failed; base 8baff6110 (+ the 2 new test files copied) 4109 passed ~1 -2 (only the new tests: bloc file does not compile, view test 1) => base without new tests 4107/1/0. ui_lint_test 145/145. merged files in qa/ (bench, user harness, BODY draft, after-normal.tsv).
+- probe: after-normal done (5 runs); before-normal running in /root/work/base (8baff6110 + probe files). Then weak 5+5 big only.
