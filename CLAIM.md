@@ -17,3 +17,4 @@ done so far:
 - simplification: LibraryPartsExtractor named onProgress -> _extractZstParts removed; EtaPhaseKind.join removed (test moved to hash phase). bloc+eta+zstd_parts+space: 134/134
 - measurement running: /root/mw/run.sh (warm, then DROP=1), logs /root/mw/warm.log drop.log
 next: wide app suites branch vs base, finish measurement, write prbody/size-unpack-qa
+heartbeat: 2026-12-24T10:04:21Z (loop: wide app suites running, logs /root/w/app-branch.log app-base.log)
