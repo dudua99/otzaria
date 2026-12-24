@@ -19,3 +19,11 @@ done so far:
 - lead: resolving all labels of a line at once (as the menu does when the MAIN menu opens) overflows the DB read worker: 29x 'DbReadWorkerBusy: worker queue capacity' (getBookTocFromDb of other books) in run 1; Link._computeDisplayReference catches the error and CACHES the fallback string -> labels can stay short for the session. Verify in the real right-click path.
 - lead: one displayReference future never completed in pass 2 (hang) -> timeout 3 s added to find which.
 next: pass 2 (resolved labels, menus > 60, running: links_width_test.dart -> /tmp/w/links-width.tsv); then implement window + spacers (notes/btn-links2.md) on perf/links-submenu-window-btn-links2 from current upstream/dev
+heartbeat: 2026-12-24T23:48:12Z
+wip: wip/fix-btn-links2 b5a2f64 (WIDTH-TABLE.md = the table + leads; links_width_test.dart, links_overflow_test.dart, links-sample.tsv, links-width-*.tsv, label-timeouts.txt)
+done so far:
+- step FIRST finished (WIDTH-TABLE.md): no threshold <= 150 keeps the panel at max width (menu rows > 60: 37/144 lines narrower even with resolved labels; > 150: 3/27; > 300: 0/11 but margin 1.08 on Linux fonts; > 500: 0/6, margin 1.40). => measure the width (batched menu_rows.dart) + the optional label-future field.
+- real right-click check (links_overflow_test.dart): 533 vs 512 fallback-looking labels (plain vs prewarmed 4 at a time) on בראשית line 2 -> ~21 labels stay short; repeat before trusting.
+- design notes for the mechanism: keyboard nodes are registered per index at build (_MenuKeyboard.register in _buildLeafEntry); with spacers register ALL rows' nodes in _buildSubmenuChildren without widgets, and the window must listen to keyboard.highlight and grow to the highlighted index before _KbHighlight.showOnScreen; dividers in the links menu (groups) are 9 px (Padding 4+4 + Divider 1), rows one height -> prefix offsets per kind.
+interrupted: 2026-12-24T23:48:12Z worker 99-U8 run budget (3 h) over; nothing uncommitted is needed
+next: implement window + spacers on perf/links-submenu-window-btn-links2 from current upstream/dev per notes/btn-links2.md (take the tests/scenario of perf/links-submenu-lazy-btn-links and the 2 commits of perf/context-menu-panel-once-btn-readerA2 17eb8f082); env: tool/perf_probe setup + fetch_real_library --with-index
