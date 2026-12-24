@@ -22,3 +22,4 @@ done so far: step 1 suite 1275 passed 0 failed; clippy/fmt clean; FRB regenerate
 next: chain.sh running (load.sh, kill9.sh, eq.sh) -> /tmp/w/m/*.log; then semantic-mock suite, ordinary-user run of thread_priority tests, tantivy tests, BODY.md, prbody
 heartbeat: 2026-12-24T21:20:18Z (loop)
 heartbeat: 2026-12-24T21:29:14Z inv+load+mut done (wip qa-local/m after next push); running kill9.sh/eq.sh and app builds /tmp/w/appP /tmp/w/appB (perf/action-probe-btn f1509e686 + dependency_overrides path engine; Flutter 3.50.1 at /opt/f350); next: series.sh-like 1-core B/P qa3_test
+heartbeat: 2026-12-24T21:35:20Z (loop)
