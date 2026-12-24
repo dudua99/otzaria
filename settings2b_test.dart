@@ -90,6 +90,12 @@ String _booksCounter = '';
 
 void main() => runActionProbe([
   ProbeAction(
+    'shortcuts tab open',
+    setup: (c) => inSettings(c, 'מראה'),
+    act: (c) => c.tap(side('קיצורי מקשים')),
+    expect: (c) => _libraryShortcut(),
+  ),
+  ProbeAction(
     'books list open',
     setup: (c) async {
       await inSettings(c, 'מערכת');
@@ -197,6 +203,42 @@ void main() => runActionProbe([
       (c.tester.widget(
         _libraryShortcut().first,
       ) as AppDropdownField<String>).onSelected!('ctrl+l');
+      await c.settle();
+    },
+  ),
+  ProbeAction(
+    'shortcut change no book',
+    setup: (c) async {
+      await c.closeAllTabs();
+      await c.settle();
+      if (find.byType(MySettingsScreen).evaluate().isEmpty) {
+        await c.tap(nav('הגדרות'));
+        await c.waitFor(
+          () => find.byType(MySettingsScreen).evaluate().isNotEmpty,
+          'settings',
+        );
+      }
+      await c.tap(side('קיצורי מקשים'));
+      await c.settle();
+      final field =
+          c.tester.widget(_libraryShortcut().first) as AppDropdownField<String>;
+      _shortcutTarget = field.entries
+          .map((e) => e.value)
+          .lastWhere((v) => v != field.value);
+    },
+    act: (c) async =>
+        (c.tester.widget(_libraryShortcut().first) as AppDropdownField<String>)
+            .onSelected!(_shortcutTarget),
+    expect: (c) => find.byWidgetPredicate(
+      (w) =>
+          w is AppDropdownField<String> &&
+          w.value == _shortcutTarget &&
+          w.key ==
+              ValueKey('key-shortcut-open-library-browser_$_shortcutTarget'),
+    ),
+    reset: (c) async {
+      (c.tester.widget(_libraryShortcut().first) as AppDropdownField<String>)
+          .onSelected!('ctrl+l');
       await c.settle();
     },
   ),

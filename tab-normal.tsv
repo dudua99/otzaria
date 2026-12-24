@@ -1,0 +1,12 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	38.6	shortcuts tab open	cold	0	175.6	175.6		139.2	5	5	5		3580.0	897.1	0	24	47336	14502		139.2	628.3	9.6	4.3	0.0	1170.8	44.6	124.9	1
+normal	1	38.6	shortcuts tab open	warm	1	168.4	168.4		64.8	6	6	6		3790.0	890.4	0	0	47486	14565		64.8	88.5	60.9	0.0	0.0	1150.7	38.5	132.8	0
+normal	1	38.6	shortcuts tab open	builds	2	155.0	155.0		70.4	6	6	6	5981	3770.0	891.0	0	0	47604	14635		70.4	79.7	65.1	0.3	0.0	1139.4	45.7	111.6	0
+normal	1	38.6	shortcut change	cold	0	147.7	147.7		54.3	1	1	1		2010.0	882.8	0	8	47866	14661		54.3	69.8	40.2	8.0	0.0	1144.9	32.5	99.2	0
+normal	1	38.6	shortcut change	warm	1	159.8	159.8		58.2	1	1	1		1990.0	888.0	0	0	47968	14703		58.2	76.1	48.8	5.0	0.0	1128.7	29.1	112.7	0
+normal	1	38.6	shortcut change	builds	2	138.7	138.7		57.9	1	1	1	11825	1830.0	886.3	0	8	48028	14719		57.9	69.8	55.5	0.0	0.0	1056.0	45.2	81.6	0
+normal	1	38.6	shortcut change no book	cold	0	124.3	124.3		33.0	1	1	1		1960.0	889.7	0	44	47901	14707		33.0	44.4	29.3	0.0	0.0	1110.3	24.2	88.6	0
+normal	1	38.6	shortcut change no book	warm	1	147.5	147.5		47.8	1	1	1		1930.0	901.4	0	4	47961	14737		47.8	63.6	42.9	0.0	0.0	1074.0	23.8	107.8	0
+normal	1	38.6	shortcut change no book	builds	2	161.1	161.1		76.2	1	1	1	10296	1910.0	903.3	0	0	47915	14715		76.2	94.3	57.8	12.0	0.0	1081.4	36.4	106.7	0
+normal	1	38.6	settings switch per-book	cold	0	129.7	129.7		35.9	6	6	6		3440.0	894.2	0	4	47684	14683		35.9	55.6	33.3	0.0	0.0	1096.8	20.8	104.1	0
+normal	1	38.6	settings switch per-book	warm	1	170.1	170.1		99.4	6	6	6		3670.0	896.1	0	4	47347	14611		99.4	180.8	11.5	0.8	0.0	1080.1	35.0	115.2	0
