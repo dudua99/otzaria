@@ -11,3 +11,6 @@ done so far:
 - C, D not started; real-app probe not set up in this container.
 interrupted: 2026-12-24T14:32:03Z run time limit (3 h) near; F needs a coordinator decision (bloc edit allowed for an exact-cover skip, or expose the applied links signature in the state)
 next: coordinator decision on F (a)/(b); then count test (2 clicks same chapter = 1 getBookLinksInRange) + probe scenario (commentators tab as pane of a combined tab); C and D as in notes/btn-comm3.md
+
+takeover: 2026-12-24T15:07:09Z from 337a7a50dc834692ca5aa38fc1c0284f36f4f445 by otzaria worker 99-U1 (coordinator decision on F (b) given 24.12 16:45 IL in notes/btn-comm3.md)
+next: implement F (b) skip in _onLoadAllLinksForIndices + count test; then C, D
