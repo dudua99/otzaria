@@ -30,3 +30,4 @@ running: weak interleave 8x2 with QA_REOPEN=0 (book kept open between samples) s
 next: medians (cmp), pix run 4 (branch-vs-branch for shot 72), resume paused tests (kill -CONT -26548), base tests, BODY/VERDICT.
 heartbeat: 2026-12-24T20:26:14Z (loop, weak interleave running)
 heartbeat: 2026-12-24T20:41:16Z (loop, weak interleave running)
+heartbeat: 2026-12-24T20:56:18Z (loop, weak interleave running)
