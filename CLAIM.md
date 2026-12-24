@@ -8,3 +8,4 @@ done so far:
 - env: flutter 3.50.1 at /root/flutter, probe setup, library v44 fetched (no index)
 - scenario settings1_test.dart (in wip): settings open / 7 tabs / search type / switch per-book, book בראשית behind
 next: probe run normal x5 --count-builds -> /home/user/ap/before-normal.tsv (running 2026-12-24T21:45:23Z); then weak
+heartbeat: 2026-12-24T22:00:39Z (loop)
