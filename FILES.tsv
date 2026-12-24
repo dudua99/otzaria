@@ -1,0 +1,116 @@
+file	lines	read	found
+lib/indexing/bloc/indexing_bloc.dart	634	no	-
+lib/indexing/bloc/indexing_event.dart	234	no	-
+lib/indexing/bloc/indexing_state.dart	111	no	-
+lib/indexing/indexing_resource_mode_listener.dart	15	no	-
+lib/indexing/indexing_work_status.dart	88	no	-
+lib/indexing/models/index_check_scope.dart	26	no	-
+lib/indexing/models/index_commit_policy.dart	69	no	-
+lib/indexing/models/index_update_mode.dart	47	no	-
+lib/indexing/models/indexing_resource_policy.dart	66	no	-
+lib/indexing/models/indexing_run_diagnostics.dart	127	no	-
+lib/indexing/models/indexing_run_result.dart	94	no	-
+lib/indexing/models/pdf_index_setting.dart	9	no	-
+lib/indexing/models/pdf_indexing_progress.dart	19	no	-
+lib/indexing/repository/index_change_detector.dart	17	no	-
+lib/indexing/repository/indexing_repository.dart	3342	no	-
+lib/indexing/services/indexing_diagnostics.dart	114	no	-
+lib/indexing/services/indexing_failure_reporter.dart	112	no	-
+lib/indexing/services/indexing_resource_sampler.dart	72	no	-
+lib/indexing/services/indexing_wakelock.dart	40	no	-
+lib/indexing/services/release_index_builder_cli.dart	310	no	-
+lib/indexing/utils/book_facet_metadata_cache.dart	213	no	-
+lib/indexing/utils/book_source_hashes.dart	184	no	-
+lib/indexing/utils/indexing_crash_canary.dart	164	no	-
+lib/indexing/utils/indexing_yield.dart	16	no	-
+lib/indexing/utils/pdf_extraction_prefetcher.dart	234	no	-
+lib/indexing/utils/pdf_indexing_document.dart	170	no	-
+lib/indexing/utils/pending_reindex_store.dart	115	no	-
+lib/search/active_lexical_searches.dart	212	no	-
+lib/search/bloc/search_bloc.dart	1605	partly: 200-670, 780-1345, 1435-1605	submit/stream/facet narrowing/load more already tuned (one engine pass when scope==search, client-side facet narrowing, per-bloc filePath->Book map); nothing measurable left
+lib/search/bloc/search_event.dart	228	no	-
+lib/search/bloc/search_results_export_cubit.dart	278	no	-
+lib/search/bloc/search_state.dart	140	no	-
+lib/search/book_facet.dart	317	no	-
+lib/search/in_book_search_preferences.dart	35	no	-
+lib/search/in_book_search_settings.dart	354	no	-
+lib/search/library_line_source.dart	320	no	-
+lib/search/magic_dictionary_downloader.dart	605	no	-
+lib/search/models/external_search_status.dart	48	no	-
+lib/search/models/external_search_summary.dart	65	no	-
+lib/search/models/in_book_search_template.dart	42	no	-
+lib/search/models/personal_notes_query_plan.dart	153	no	-
+lib/search/models/search_completion.dart	47	no	-
+lib/search/models/search_configuration.dart	422	no	-
+lib/search/models/search_match_policy.dart	111	no	-
+lib/search/models/search_preview_target.dart	47	no	-
+lib/search/models/search_query_snapshot.dart	55	no	-
+lib/search/models/search_result_pages.dart	49	no	-
+lib/search/models/search_results_print_entry.dart	39	no	-
+lib/search/reader_highlight_pattern.dart	75	no	-
+lib/search/saved_alternatives_store.dart	108	no	-
+lib/search/search_defaults.dart	558	no	-
+lib/search/search_dialog_query.dart	256	partly: 79-110	saveLastTyping: one Hive put per key (in memory + append); nothing
+lib/search/search_engine_gateway.dart	1576	no	-
+lib/search/search_engine_library.dart	90	no	-
+lib/search/search_paint_trace.dart	113	no	-
+lib/search/search_query_builder.dart	377	no	-
+lib/search/search_repository.dart	247	no	-
+lib/search/search_scope_preferences.dart	249	no	-
+lib/search/search_word_settings.dart	277	no	-
+lib/search/services/search_result_parasha_resolver.dart	170	no	-
+lib/search/utils/category_query_parser.dart	385	no	-
+lib/search/utils/cross_line_result.dart	6	no	-
+lib/search/utils/facet_helper.dart	201	partly: 141-200	facet counts aggregated per category path once; nothing
+lib/search/utils/find_match_utils.dart	93	no	-
+lib/search/utils/foundational_book_classifier.dart	134	no	-
+lib/search/utils/hebrew_layout_suggestion.dart	49	no	-
+lib/search/utils/in_book_search_routing.dart	106	no	-
+lib/search/utils/index_freshness_warner.dart	366	no	-
+lib/search/utils/literal_search_pattern.dart	388	no	-
+lib/search/utils/personal_notes_book_filter.dart	93	no	-
+lib/search/utils/personal_notes_result_actions.dart	262	no	-
+lib/search/utils/result_text_status.dart	17	no	-
+lib/search/utils/scope_tree.dart	734	partly: 499-540	search() reuses the previous matches when the query extends the previous one; nothing
+lib/search/utils/search_catalogue_order_helper.dart	106	no	-
+lib/search/utils/search_query_sync.dart	29	no	-
+lib/search/utils/search_result_book_display.dart	49	no	-
+lib/search/utils/search_result_copy.dart	49	no	-
+lib/search/utils/search_result_opener.dart	167	no	-
+lib/search/utils/search_results_export_formatter.dart	60	no	-
+lib/search/utils/search_results_print_builder.dart	128	no	-
+lib/search/utils/search_results_report.dart	139	no	-
+lib/search/utils/snippet_builder.dart	538	no	-
+lib/search/utils/title_break_opportunities.dart	33	no	-
+lib/search/utils/user_regex_query.dart	63	no	-
+lib/search/view/advanced_search_controls.dart	734	partly: 120-200	per key: _analyzeCurrentWord (split words); file in #8046
+lib/search/view/enhanced_search_field.dart	200	yes	per key: one listener (clears per-word options only when empty); nothing
+lib/search/view/external_result_title_row.dart	138	no	-
+lib/search/view/external_search_results_section.dart	934	no	-
+lib/search/view/full_text_facet_filtering.dart	494	yes	tree BlocBuilder has a narrow buildWhen; external bucket rows memoized; nothing
+lib/search/view/full_text_settings_widgets.dart	1023	partly: 60-80, 239-262, 425-480, 770-870	FuzzyDistance/WordOrderCheckbox BlocBuilders without buildWhen: only inside the dialog, where the bloc does not emit while typing; nothing
+lib/search/view/in_book_advanced_search_dialog.dart	93	no	-
+lib/search/view/in_book_snippet_style.dart	33	no	-
+lib/search/view/layout_fix_suggestion_banner.dart	231	no	-
+lib/search/view/personal_notes_results_section.dart	457	no	-
+lib/search/view/plugin_search_results_actions.dart	283	no	-
+lib/search/view/search_dialog.dart	2766	partly: 240-500, 520-560	per dialog open: new SemanticSearchBloc + refresh(); file in #8072/#8046/#7916
+lib/search/view/search_history_menu.dart	223	no	-
+lib/search/view/search_navigation_tree.dart	962	partly: 29-180, 550-600	flattened lazy list (SuperSliverList), catalogue per library in an Expando; nothing
+lib/search/view/search_result_rank_badge.dart	37	no	-
+lib/search/view/search_result_source_tag.dart	25	no	-
+lib/search/view/search_results_export.dart	528	no	-
+lib/search/view/search_results_layout.dart	490	no	-
+lib/search/view/search_scope_menu.dart	1703	partly: 73-330, 480-620, 906-1000, 1255-1300	per key: setState of button+panel, author LIKE query (UI isolate sqlite), tree search incremental on prefix; not measured yet
+lib/search/view/selected_result_anchor.dart	144	no	-
+lib/search/view/tantivy_full_text_search.dart	586	no	-
+lib/search/view/tantivy_search_results.dart	2028	partly: 1128-1160, 1395-1560	card snippet spans cached per (html, display profile); results BlocBuilder narrow buildWhen; file in #8046
+lib/search/view/whole_word_search_action.dart	29	no	-
+lib/search_feedback/search_feedback_api.dart	214	no	-
+lib/search_feedback/search_feedback_events.dart	510	no	-
+lib/search_feedback/search_feedback_identity.dart	191	no	-
+lib/search_feedback/search_feedback_queue.dart	892	no	-
+lib/search_feedback/search_feedback_queue_lock.dart	81	no	-
+lib/search_feedback/search_feedback_sender.dart	255	no	-
+lib/search_feedback/search_feedback_service.dart	889	no	-
+lib/search_feedback/semantic_search_strings.dart	23	no	-
