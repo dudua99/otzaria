@@ -23,3 +23,4 @@ progress 2026-12-24T22:54:32Z: wip 776ab52
 next: B results -> commits (test, change) on perf/settings-btn-settings1 -> push -> prbody; maybe library tab late pass (_defaultLibraryPath setState unused in build)
 heartbeat: 2026-12-24T23:00:47Z (loop)
 heartbeat: 2026-12-24T23:15:49Z (loop)
+done: prbody/btn-settings1-fix 85f5ca2 (READY perf/settings-btn-settings1 @856768b0e) 2026-12-24T23:19:31Z
