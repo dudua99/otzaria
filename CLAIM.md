@@ -11,3 +11,4 @@ done so far:
 running: /root/run5.sh = A/B with a local build where the category double tap is removed (measurement only), 3 launches
 next: baseline 3 launches of 'library category select' on clean dev, compare; weak run; VERDICT
 heartbeat: 0.000000Theartbeat: 2026-12-24T10:37:15Z wip/fix-btn-library; weak baseline running (/root/run7.sh); next: fill weak numbers, push prbody/btn-library-fix
+done: prbody/btn-library-fix c1e7dae91f 2026-12-24T10:45:07Z (NOT READY / MAINTAINER DECISION double-tap delay; ledger partial, continue from wip/fix-btn-library)
