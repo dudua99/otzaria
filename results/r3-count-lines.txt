@@ -1,0 +1,3 @@
+scroll gemara	total=306409	SmartTextWidget=2704	ReaderItemBox=2704
+scroll shulchan aruch	total=481984	SmartTextWidget=2567	ReaderItemBox=2555
+scroll long book	total=1367689	SmartTextWidget=14850	ReaderItemBox=14849

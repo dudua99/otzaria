@@ -26,12 +26,13 @@ const books = <(String, int)>[
 
 Map<int, String> _lines() {
   final result = <int, String>{};
-  for (final e in find
-      .descendant(
-        of: find.byType(CombinedView),
-        matching: find.byType(SmartTextWidget),
-      )
-      .evaluate()) {
+  for (final e
+      in find
+          .descendant(
+            of: find.byType(CombinedView),
+            matching: find.byType(SmartTextWidget),
+          )
+          .evaluate()) {
     final block = e.findAncestorWidgetOfExactType<ReaderLineBlock>();
     if (block == null) continue;
     result[block.lineIndex] = (e.widget as SmartTextWidget).text;
@@ -44,6 +45,17 @@ int _first(TextBookTab tab) {
       .where((p) => p.itemLeadingEdge >= 0 && p.itemTrailingEdge <= 1)
       .map((p) => p.index);
   return p.isEmpty ? 0 : p.reduce((a, b) => a < b ? a : b);
+}
+
+Future<void> _toReader(ProbeContext c) async {
+  final reading = find.descendant(
+    of: find.ancestor(
+      of: find.text('עיון'),
+      matching: find.byType(NavRailItem),
+    ),
+    matching: find.byType(IconButton),
+  );
+  if (reading.evaluate().isNotEmpty) await c.tap(reading);
 }
 
 Future<void> _quiet(ProbeContext c) async {
@@ -78,6 +90,7 @@ final actions = <ProbeAction>[
         await c.closeAllTabs();
         final tab = TextBookTab(book: book, index: 0);
         c.tabs.add(AddTab(tab));
+        await _toReader(c);
         await c.waitFor(
           () => tab.bloc.state is TextBookLoaded && tab.lines.isAttached,
           'book $title',
@@ -101,18 +114,50 @@ final actions = <ProbeAction>[
             await Future<void>.delayed(const Duration(milliseconds: 25));
           }
           await _quiet(c);
-          snaps.add((_first(tab), _lines()));
+          final snap = _lines();
+          if (k < 2) {
+            probeLog(
+              'equal: $title snap item ${_first(tab)} lines ${snap.length} '
+              'first ${snap.keys.isEmpty ? -1 : snap.keys.reduce((a, b) => a < b ? a : b)} '
+              'smart ${find.byType(SmartTextWidget).evaluate().length}',
+            );
+          }
+          if (snap.isNotEmpty) {
+            snaps.add((snap.keys.reduce((a, b) => a < b ? a : b), snap));
+          }
         }
         for (final (line, scrolled) in snaps) {
           await c.closeAllTabs();
           final fresh = TextBookTab(book: book, index: line);
           c.tabs.add(AddTab(fresh));
+          await _toReader(c);
           await c.waitFor(
             () => fresh.bloc.state is TextBookLoaded && fresh.lines.isAttached,
             'fresh $title $line',
           );
+          try {
+            await c.waitFor(
+              () => _lines().isNotEmpty,
+              'lines $title $line',
+              timeout: const Duration(seconds: 20),
+            );
+          } catch (e) {
+            probeLog(
+              'equal: no lines $title $line: '
+              'blocks ${find.byType(ReaderLineBlock).evaluate().length} '
+              'views ${find.byType(CombinedView).evaluate().length} '
+              'smart ${find.byType(SmartTextWidget).evaluate().length} '
+              'tab ${c.tabs.state.currentTab?.title}',
+            );
+          }
           await _quiet(c);
           final now = _lines();
+          if (places < 3) {
+            probeLog(
+              'equal: fresh $title at $line lines ${now.length} '
+              'common ${now.keys.where(scrolled.containsKey).length}',
+            );
+          }
           places++;
           for (final e in scrolled.entries) {
             final other = now[e.key];
@@ -126,10 +171,16 @@ final actions = <ProbeAction>[
             }
           }
         }
-        probeLog('equal: $title done, places $places compared $compared differ $differ');
+        probeLog(
+          'equal: $title done, places $places compared $compared differ $differ',
+        );
       }
-      out.writeln('TOTAL places $places lines compared $compared differ $differ');
-      probeLog('equal: TOTAL places $places lines compared $compared differ $differ');
+      out.writeln(
+        'TOTAL places $places lines compared $compared differ $differ',
+      );
+      probeLog(
+        'equal: TOTAL places $places lines compared $compared differ $differ',
+      );
       await out.flush();
       await out.close();
     },
