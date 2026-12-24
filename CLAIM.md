@@ -24,3 +24,7 @@ heartbeat: 2026-12-24T19:22:40Z (loop)
 heartbeat: 2026-12-24T19:34:19Z ab2 4/8 launches done; merged tree /tmp/w/merged = upstream/dev 1df534c09 + branch (merge clean) for tests after ab2
 heartbeat: 2026-12-24T19:37:42Z (loop)
 heartbeat: 2026-12-24T19:52:45Z (loop)
+heartbeat: 2026-12-24T19:55:53Z
+done so far: w10 normal 4+4 (--warm 10): switch 3 reaction 167->164 p=0.78, ui_block 61->59; switch 15 ui_block 72->59 p=0.02, max_build 45->31. Pooled all normal A/B data for switch 3 (104/104): reaction 161->163 p=0.66 -> the +12 ms of run 1 is noise. wip run2/ + w10-summary.txt
+running: /tmp/w/idle.sh (normal 3+3 --idle 30 after switch tab 3) because ui_cpu (15 s window, never quiet) leans +3..6%
+next: idle summary, related tests on merged tree /tmp/w/merged (dev 1df534c09 + branch), prbody/btn-tabs2-qa
