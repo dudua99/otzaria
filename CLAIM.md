@@ -23,3 +23,4 @@ done so far:
 - merge-tree clean vs #7417 #8104 #8156 #8157 (touch our files) and the other §9 PRs
 - normal probe 2 base + 1 branch launches in work/*.tsv (summary: python3 work/summ.py base wt). RSS +20 MB per branch launch so far: watch.
 next: wait measure.sh (normal 5+5 then weak 3+3), then prbody
+heartbeat: 2026-12-24T13:45:06Z normal 3+3 launches done (work/*.tsv); BODY template + FILES.tsv in work/
