@@ -2309,9 +2309,7 @@ class FindRefRepository {
       directMatches: directMatches,
       dibburMatches: dibburMatches,
       verifiedLocations: {for (final r in verified) _locationKey(r)},
-      addedResults: verified
-          .where((r) => !known.contains(_locationKey(r)))
-          .length,
+      added: verified.where((r) => !known.contains(_locationKey(r))).length,
       rawQuery: search.rawQuery,
       personal: search.personal,
     );
@@ -4592,7 +4590,7 @@ class FindRefRepository {
     Set<DbReferenceResult> directMatches = const {},
     Set<DbReferenceResult> dibburMatches = const {},
     Set<_LocationKey> verifiedLocations = const {},
-    int addedResults = 0,
+    int added = 0,
     bool preserveSubstringTail = false,
     String rawQuery = '',
     _PersonalRanking? personal,
@@ -4709,9 +4707,7 @@ class FindRefRepository {
           item: r,
           normTitle: title.normTitle,
           answersDibbur: dibburMatches.contains(r),
-          verifiedLocation:
-              verifiedLocations.isNotEmpty &&
-              verifiedLocations.contains(_locationKey(r)),
+          verifiedLocation: verifiedLocations.contains(_locationKey(r)),
           fuzzyBookMatch: fuzzyBookMatch,
           exactMatch: match.exactMatch,
           directNameMatch:
@@ -4804,7 +4800,6 @@ class FindRefRepository {
     // מוצגות יחד. הרשימה נעצרת רק כשמגיעים לתוצאה *פחות* רלוונטית.
     // מיקום מאומת (#7955) הוא תוספת: התקרה גדלה במספר המיקומים החדשים, כך
     // שהם אינם דוחקים אף תוצאה אחרת אל מעבר לה.
-    final added = addedResults;
     if (decorated.length <= _baseResultCap + added) {
       if (personal == null) return decorated.map((d) => d.item).toList();
       return _rankedItems(
