@@ -48,3 +48,6 @@ next: after build (fix applied in /home/user/rb), 5 launches weak; normal both s
 
 heartbeat: 2026-12-24T18:53:14Z BEFORE weak big book 5 launches done (wip btn-readerB/big-before-weak.tsv): content median cold 1,547 / warm 1,591 ms. AFTER weak running (/home/user/ap/big-after-weak.tsv): first samples content 300-820 ms.
 next: equality run RBT_EQ=1 (local instrumentation prints [RBT] EQ), normal after x5, normal before x5, related tests (19 files importing error_report_dialog.dart) branch vs base.
+
+heartbeat: 2026-12-24T19:07:34Z AFTER weak 5 launches: content cold 1,547->367, warm 1,591->714 ms (medians; wip btn-readerB/big-*-weak.tsv). Equality in app (RBT_EQ=1): 6 books, 234,296 line addresses identical (btn-readerB/eq-summary.txt). Running normal after x5 (--no-build) -> /home/user/ap/big-after-normal.tsv.
+next: normal before x5 (revert fix in /home/user/rb, keep [RBT]), related tests branch vs base, prbody.
