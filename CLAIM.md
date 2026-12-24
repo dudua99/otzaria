@@ -18,3 +18,4 @@ done so far:
 - trial normal 1 launch (wip trial1-normal.tsv): books list open cold block 103 ms (warm 30); report dialog cold reaction 717 ms vs warm 186 (UI not blocked -> async wait); text-field caret keeps app non-quiet (drawing only); dynamic shortcut / reset dialog fine
 next: finder fixes verified (trial2), then 5 launches normal --count-builds, then weak; investigate books list initState (7k _BookRow.fromBook) and report dialog cold latency
 heartbeat: 2026-12-24T22:47:20Z (loop)
+heartbeat: 2026-12-24T23:02:23Z (loop)
