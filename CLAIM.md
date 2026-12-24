@@ -11,3 +11,7 @@ done so far:
 - plan: add optional tableOfContents param to extractCurrentPath / buildParagraphCopyText / copyParagraphToClipboard; pass state.tableOfContents when header book identical to state.book
 - downloading v44 seforim-schema7.db.zst parts (release v44-20261218123905) + flutter 3.50.1
 next: flutter pub get; harness test on real DB measuring TOC load + equality of extractCurrentPath (state toc vs book toc) on >=200 places
+heartbeat: 2026-12-24T08:38:31Z
+- branch /root/wt perf/toc-from-reader-btn-toc: extractCurrentPath(tableOfContents:) + callers (selected_text_copy, reader_paragraph_copy, combined_book_screen, simple_text_viewer, daf_selection_actions); tests updated + 2 new count tests; error_report change dropped (no cheap count test)
+- harness test/zz_local/btn_toc_bench_test.dart (env OTZARIA_BENCH_DB, LD_LIBRARY_PATH with libzstd symlinked as libzstandard_linux_plugin.so): 480 places/60 books diffs=0; TOC reached 9/240 full-book, 42/240 preview window; מיקרופדיה copy 212->52ms (1 core 200->55)
+next: TOC-load timings per size, commits (test first), base vs branch test counts, merge-tree vs open PRs, prbody
