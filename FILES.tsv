@@ -1,0 +1,12 @@
+file	lines	read	found
+lib/text_book/utils/section_search_utils.dart	1209	yes	removeSearchInvisibles in cleaning; RegExp attempt per first-letter occurrence; win 2 here
+lib/search/utils/literal_search_pattern.dart	388	yes	pattern shapes; partial phrase; holy-name expansion
+lib/utils/text/text_manipulation.dart	3189	partly	removeSearchInvisibles (win 1), stripHtmlForSearch, removeVolwels, collapseWhitespace, holyNamePlaceholders
+lib/widgets/navigation/search_pane_base.dart	251	partly	kSearchFieldDebounce 250 (from d5c2ca186)
+lib/text_book/view/text_book_search_screen.dart	1372	partly	_scanContent -> searchInContent; wholeWord default from prefs (false)
+lib/text_book/utils/inline_notes_utils.dart	704	partly	stripInlineNotesForSearch fast path
+lib/data/data_providers/book_text_reader.dart	293	partly	readBookContentText = decoded line_content joined
+lib/search/in_book_search_preferences.dart	35	partly	wholeWord default false
+lib/search/** (part B)	-	no	not started
+lib/indexing/**, lib/search_feedback/** (part C)	-	no	not started
+lib/pdf_book/view/pdf_search_screen.dart	-	no	-

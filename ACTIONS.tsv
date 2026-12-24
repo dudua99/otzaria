@@ -1,0 +1,5 @@
+id	screen	control	file:line	how	chain	normal ms before	normal ms after	verdict
+A2	in-book search pane	first search (typing, after debounce)	text_book_search_screen.dart:_scanContent	type	debounce 250 -> searchInContent -> worker: buildCache, clean lines (lazy), RegExp per line, snippets	MB 225 BY 1003 MT 1222 DM 1833 (whole-book word)	157 / 675 / 905 / 1313	fixed (win 1)
+A3	in-book search pane	next letter	same	type	debounce 250 -> worker RegExp on all cleaned lines	42 books x 8 words keys 2..n 30465	18879	fixed (win 2)
+A11	in-book search pane	search again after tab return	same	type	same as A2 (cache released)	as A2	as A2	fixed (win 1)
+A1,A4-A10,A12-A14	in-book search pane	see VERDICT Left	-	-	-	-	-	not measured
