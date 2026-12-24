@@ -75,7 +75,8 @@ class UserStateListStore {
   }
 
   /// קורא, מחיל את [apply] וכותב — אטומי מול כל כותב אחר. מחזיר את הרשימה
-  /// שנכתבה.
+  /// שנכתבה. רשימה שלא השתנתה אינה נכתבת, וחלונות אחרים אינם מקבלים עליה
+  /// אות שינוי.
   ///
   /// [apply] רץ פעם אחת ב-isolate הקורא, בזמן שה-worker מחזיק נעילת כתיבה;
   /// פענוח ה-JSON וקידודו רצים ב-worker.
@@ -85,12 +86,13 @@ class UserStateListStore {
     List<dynamic> Function(List<dynamic> current) apply, {
     Object? origin,
   }) async {
-    final result = await _database.runInWriteQueue((db) async {
+    final (result, changed) = await _database.runInWriteQueue((db) async {
       late List<dynamic> next;
       List<dynamic> replace(List<dynamic> current) => next = apply(current);
 
+      final bool changed;
       if (UserStateDatabase.debugWriteInline) {
-        await _mutateLocked(db, box, key, replace);
+        changed = await _mutateLocked(db, box, key, replace);
       } else {
         final requests = ReceivePort();
         final written = _database.runOnWriteConnection(
@@ -106,7 +108,7 @@ class UserStateListStore {
           ]) as (SendPort, List<dynamic>);
           response = port;
           response.send(replace(current));
-          await written;
+          changed = await written;
         } catch (_) {
           response?.send(null);
           await written;
@@ -115,9 +117,9 @@ class UserStateListStore {
           requests.close();
         }
       }
-      return next;
+      return (next, changed);
     });
-    _notifyPeers(box, key, origin);
+    if (changed) _notifyPeers(box, key, origin);
     return result;
   }
 
@@ -162,7 +164,7 @@ class UserStateListStore {
     [box, key, payload, DateTime.now().millisecondsSinceEpoch],
   );
 
-  static Future<void> Function(Database db) _mutateWriter(
+  static Future<bool> Function(Database db) _mutateWriter(
     String box,
     String key,
     SendPort requests,
@@ -177,7 +179,8 @@ class UserStateListStore {
         }
       });
 
-  static Future<void> _mutateLocked(
+  /// מחזיר האם נכתב משהו: רשימה זהה לזו שבמסד אינה נכתבת שוב.
+  static Future<bool> _mutateLocked(
     Database db,
     String box,
     String key,
@@ -185,14 +188,17 @@ class UserStateListStore {
   ) async {
     db.execute('BEGIN IMMEDIATE');
     try {
-      final next = await replace(decodePayload(_payloadIn(db, box, key)));
-      if (next == null) {
+      final payload = _payloadIn(db, box, key);
+      final next = await replace(decodePayload(payload));
+      final encoded = next == null ? null : jsonEncode(next);
+      if (encoded == null || encoded == payload) {
         db.execute('ROLLBACK');
-      } else {
-        final (sql, args) = upsertStatement(box, key, jsonEncode(next));
-        db.execute(sql, args);
-        db.execute('COMMIT');
+        return false;
       }
+      final (sql, args) = upsertStatement(box, key, encoded);
+      db.execute(sql, args);
+      db.execute('COMMIT');
+      return true;
     } catch (_) {
       try {
         db.execute('ROLLBACK');
