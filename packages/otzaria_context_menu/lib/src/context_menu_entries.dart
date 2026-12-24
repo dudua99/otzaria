@@ -449,12 +449,7 @@ extension _ContextMenuEntries on ContextMenuRegionState {
     return _LazyMenuRow(
       rows: lazyRows,
       index: index,
-      placeholder: _buildRowPlaceholder(
-        context,
-        metrics,
-        content,
-        enabled: entry.enabled,
-      ),
+      placeholder: _buildRowPlaceholder(context, metrics, content, press),
       child: row,
     );
   }
@@ -464,9 +459,10 @@ extension _ContextMenuEntries on ContextMenuRegionState {
   Widget _buildRowPlaceholder(
     BuildContext context,
     AppMenuMetrics metrics,
-    Widget content, {
-    required bool enabled,
-  }) {
+    Widget content,
+    VoidCallback? press,
+  ) {
+    final enabled = press != null;
     final theme = Theme.of(context);
     final style = buildAppSubmenuItemStyle(
       context,
@@ -531,8 +527,15 @@ extension _ContextMenuEntries on ContextMenuRegionState {
         child: row,
       );
     }
+    // כמו הכפתור: תווית, מצב ופעולת לחיצה (קורא מסך מפעיל גם שורה רחוקה).
     return MergeSemantics(
-      child: Semantics(container: true, enabled: enabled, child: row),
+      child: Semantics(
+        container: true,
+        enabled: enabled,
+        focusable: enabled,
+        onTap: press,
+        child: row,
+      ),
     );
   }
 
