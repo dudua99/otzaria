@@ -27,3 +27,9 @@ notes/size.md is binding, above all QUALITY FIRST. Also: no heavy work in the ba
 - No PR, no comments, no workflow runs in Otzaria repositories. The weekly pipeline's order and time belong to another session: only patches of content/apply code.
 Result: prbody/size-growth-fix with VERDICT.md, tables, scripts; patches for otzaria_library_updater / SeforimLibrary as PATCH-<repo>.diff with base SHA + Hebrew BODY; a decision that needs a maintainer → QUESTION.md (Hebrew, one short question).
 Save as you go: push every measurement as soon as you have it.
+
+## OWNER'S DECISION 24.12 16:15: implement it, do not stop at numbers
+"Section 1 together with the two steps of the library can save about 650 MB on disk without touching the content: implement." So the result of this unit is working code, ready for PRs, not a scout report:
+- the fix at the source (3) if it holds the file tight, AND a way for the copies that are already swollen to shrink (4), under all the rules above (inside an update that is running anyway, over a threshold, enough free space checked first, safe to cut in the middle, never in the background, no noticeable wait added on a weak computer; if a full compaction is too long for a weak computer say so with numbers and give the REINDEX variant).
+- The other two steps are not yours: SeforimLibrary#322 (three duplicate indexes) is open; `WITHOUT ROWID` for link_anchor, link_range, link_coverage, line_alt_toc is being written by the coordinator as a separate SeforimLibrary PR. It rebuilds four tables once on the user's device → plan the compaction so that one run covers the pages which that rebuild and #322 free.
+- Which repositories: otzaria_library_updater (apply/compaction), SeforimLibrary (patch producer), the app only if the progress screen needs a phase.
