@@ -7,3 +7,4 @@ wip: wip/qa-btn-search3 (none yet)
 done so far: -
 next: read prbody/btn-search3-fix, install Rust+Flutter, build patched engine
 heartbeat: 2026-12-24T18:04:48Z wip/qa-btn-search3 14a06d1: review notes. Running: setup_linux_probe_env.sh, engine cargo test --all-targets (patched, tantivy path override). next: fetch library (needs zstd), build app twice (base e5b040a+comment vs patched) via dependency_overrides path, /proc nice proof, measurements.
+heartbeat: 2026-12-24T18:12:44Z wip ebe289a: engine full tests pass (1274/0/42); win/mac tests written. Running: app profile build /home/user/s3 (patched engine via dependency_overrides path), checks.sh (fmt/clippy/tantivy tests). next: base build s3b, /proc nice proof, interleaved B/P runs (qa3_test.dart = scroll + open book + find-ref + search submit while indexing).
