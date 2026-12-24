@@ -10,3 +10,4 @@ next: read run_action_probe.sh (how the weak cgroup is made, how ui_block is mea
 next: build (findref_test.dart from prbody/btn-findref-fix) and run weak --runs 2
 - 2026-12-24T11:09:05Z FINDING: weak stalls of ~800 ms = main thread (GTK + UI isolate, comm otzaria) blocked in futex while the raster thread uses the whole cgroup quota (throttled 478 of 800 ms, raster CPU 310 ms, main ran 7 ms). Proof tsv: /home/user/runs (container) -> will be in prbody
 next: gdb stack of the futex wait (catch_stack.py), then fix the tool (raster thread outside quota)
+heartbeat: 2026-12-24T11:10:00Z (loop)
