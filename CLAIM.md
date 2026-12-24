@@ -25,3 +25,4 @@ heartbeat: 2026-12-24T16:05:11Z wip d6822f8: bound (SQ8 today=1.0; SQ8 resid+ran
 heartbeat: 2026-12-24T16:16:44Z (loop, embedding running)
 heartbeat: 2026-12-24T16:25:32Z wip d56d6d6: recall done. No smaller code passes (mixed 232/240 pca: filtered r@10 -0.28 pt +-0.26); same size: random rotation + score-error encoder SQ8 +0.58 pt r@10 (CI 0.26). Running mixedPR (pca widths + inner random rotation); next: write prbody.
 heartbeat: 2026-12-24T16:31:47Z (loop, embedding running)
+done: prbody/size-vectors4-fix 3e88ab97301112019aa25f8b408efa3ad3456880 (2026-12-24T16:43:10Z) — SCOUT DONE / OWNER DECISION (224 B passes quality; scan x1.38-2.11; f32 = CPU re-embedding, warehouse confirmation needed)
