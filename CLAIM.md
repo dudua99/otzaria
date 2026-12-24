@@ -4,3 +4,7 @@ wip: wip/qa-btn-tabs2 @ 340cfd4f9
 instructions: QA.md + notes/btn-tabs2-qa.md (HANDOVER section) + notes/round24.md + notes/btn.md
 done so far: (from handover) branch @168c68a7e, 15/15 tests, related 1102/0, 20 pictures identical, normal 5+5
 next: set up env (flutter, linux build, probe), rerun 'switch tab 3' 5+5 alternating
+heartbeat: 2026-12-24T18:13:50Z
+done so far: env set up (flutter 3.50.1 ~/sdk, setup_linux_probe_env.sh, v44 library); worktrees /tmp/w/pbase=cd5783445, /tmp/w/pbr=168c68a7e + tool/perf_probe,integration_test from perf/action-probe-btn 6c34de0b1 + tabs_test.dart from prbody/btn-tabs2-fix
+running: /tmp/w/build.sh (profile build of both + warmup 'switch tab 3'), then A/B 'switch tab 3' normal 5+5 alternating (branch first in half the pairs) with --no-build --count-builds
+next: A/B normal, then weak 3+3 'switch tab 3,switch tab 15', then prbody/btn-tabs2-qa
