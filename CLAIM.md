@@ -18,3 +18,8 @@ next: profile builds of both (flutter build linux --profile --target=integration
 wip: wip/qa-btn-nav2 2b65a9c (nav2qa_test.dart: actions open/close nav, drag, open/close commentary + 'pix' (raw RGBA shots to PIX_DIR); pixcmp.py, pixwhere.py, interleave.sh)
 done so far: analyze + format clean on the 2 touched files. First partial pixel run (gen w0, 11 shots): 9 identical, 2 differ by 24 px = 1x24 px at x1141 y160-183, flips between sides (dev drag2 / branch drag1) = blinking caret of the toc search field, not the change.
 next: full pix run both sides, then weak interleaved: /tmp/w/wip/interleave.sh 8 ~/res/weak (base=321f6da86, qa=d04065d5c)
+
+--- 2026-12-24T19:59:10Z heartbeat
+done: selection (widget test qa_selection_test.dart, select-all across 48 built lines, then pane open / width 520 / close): selection and Ctrl+C text identical before/after and identical to dev (sel-qa.txt = sel-base.txt).
+running: ~/chain.sh = pix run 3 (74 shots per side: gen/ber/oc x textMaxWidth 0/700, drag, setting changed while open, split view, stale lines) then weak interleave 8x2 (~/res/weak). Tests test/text_book -j 1 on branch running (paused during weak).
+next: pixcmp ~/res/pix3-base ~/res/pix3-qa; weak medians; base tests; BODY/VERDICT.
