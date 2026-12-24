@@ -5272,7 +5272,7 @@ void main() {
       }
       await ErrorLogFile.flushPending(timeout: const Duration(seconds: 30));
       final errs = ErrorLogFile.resolveFile();
-      say('error log: ${errs.existsSync() ? errs.readAsStringSync().split('\n').where((l) => l.contains('Library Update')).join(' | ') : '-'}');
+      say('error log ${errs.path}: ${errs.existsSync() ? errs.readAsStringSync().split('\n').where((l) => l.trim().isNotEmpty).map((l) => l.length > 300 ? l.substring(0, 300) : l).join(' | ') : '-'}');
       if (env['SG_OUT'] case final out?) File(dbPath).renameSync(out);
       AppPaths.debugOverrideDataRootPath(null);
     }, timeout: const Timeout(Duration(hours: 3)));

@@ -1,0 +1,3 @@
+2026-12-24T18:29:12.003780Z db ready 1510 ms size 4792991744
+2026-12-24T18:32:23.033379Z step 43-44:4441571328 190945 ms applied=1 size 4792991744 -> 4792991744 (x1.0791 of fresh 4441571328) compact=false hash MATCH new=false stages={downloading/null: 33, applying/null: 35, applying/preflight: 60, applying/attach: 62, applying/migrations: 226, applying/upserts: 242, applying/deletes: 8788, applying/verifyToHash: 14139, applying/commit: 103534, refreshing/null: 104614, applying/verifyDeferred: 104614, done/null: 104643}
+2026-12-24T18:32:23.037004Z error log: -

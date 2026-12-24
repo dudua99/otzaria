@@ -1,0 +1,4 @@
+2026-12-24T18:41:43.604168Z pid 6191 waiting for /tmp/w/go
+mode nolimit pid 6191 cgroups: 7:blkio:/ 4:memory:/process_api/01a2a936-adec-778a-8b46-27156b58aaa4/claude-code-bash 1:cpu:/  affinity pid 6191's current affinity mask: f
+2026-12-24T18:42:14.822543Z baseline n=286 p50=2.8ms p95=11.3ms max=23.0ms VmHWM:	  505608 kB VmRSS:	  505608 kB
+2026-12-24T18:42:28.190839Z copy 13367 ms 4792991744 -> 4424450048; during n=127 p50=2.6ms p95=8.7ms max=21.2ms; max VmRSS during 539208 kB; VmHWM:	  539332 kB VmRSS:	  499148 kB

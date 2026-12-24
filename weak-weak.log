@@ -1,0 +1,4 @@
+2026-12-24T18:42:55.320854Z pid 6441 waiting for /tmp/w/go
+mode weak pid 6441 cgroups: 7:blkio:/qaweak 4:memory:/qaweak 1:cpu:/qaweak  affinity pid 6441's current affinity mask: 1
+2026-12-24T18:43:27.554470Z baseline n=286 p50=2.8ms p95=11.4ms max=55.7ms VmHWM:	  508048 kB VmRSS:	  507508 kB
+2026-12-24T18:44:17.105584Z copy 49550 ms 4792991744 -> 4424450048; during n=466 p50=2.4ms p95=13.1ms max=85.9ms; max VmRSS during 539404 kB; VmHWM:	  542400 kB VmRSS:	  509260 kB

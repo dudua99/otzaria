@@ -1,0 +1,4 @@
+2026-12-24T18:44:46.092816Z pid 6646 waiting for /tmp/w/go
+mode weak pid 6646 cgroups: 7:blkio:/qaweak 4:memory:/qaweak 1:cpu:/qaweak  affinity pid 6646's current affinity mask: 1
+2026-12-24T18:45:18.089793Z baseline n=285 p50=2.8ms p95=11.5ms max=80.9ms VmHWM:	  509088 kB VmRSS:	  509088 kB
+2026-12-24T18:46:07.273522Z copy 49182 ms 4792991744 -> 4424450048; during n=461 p50=2.3ms p95=13.2ms max=72.7ms; max VmRSS during 542112 kB; VmHWM:	  542512 kB VmRSS:	  511356 kB

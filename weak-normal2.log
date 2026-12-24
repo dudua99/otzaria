@@ -1,0 +1,4 @@
+2026-12-24T18:46:16.088978Z pid 6828 waiting for /tmp/w/go
+mode nolimit pid 6828 cgroups: 7:blkio:/ 4:memory:/process_api/01a2a936-adec-778a-8b46-27156b58aaa4/claude-code-bash 1:cpu:/  affinity pid 6828's current affinity mask: f
+2026-12-24T18:46:46.875992Z baseline n=287 p50=2.6ms p95=10.0ms max=25.9ms VmHWM:	  507016 kB VmRSS:	  507016 kB
+2026-12-24T18:46:59.163742Z copy 12286 ms 4792991744 -> 4424450048; during n=117 p50=2.5ms p95=9.2ms max=20.9ms; max VmRSS during 539852 kB; VmHWM:	  540852 kB VmRSS:	  496728 kB
