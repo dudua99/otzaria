@@ -301,15 +301,103 @@ class ProcSnapshot {
       int.parse(line.split(':').last.trim().split(' ').first);
 }
 
-/// Longest stretch in which the UI isolate's event loop did not run.
+/// A procfs/cgroup counter file kept open and re-read from offset 0.
+class _CounterFile {
+  _CounterFile(String path) {
+    try {
+      _file = File(path).openSync();
+    } catch (_) {}
+  }
+  RandomAccessFile? _file;
+  bool get ok => _file != null;
+
+  String read() {
+    final f = _file;
+    if (f == null) return '';
+    try {
+      f.setPositionSync(0);
+      return String.fromCharCodes(f.readSync(512));
+    } catch (_) {
+      return '';
+    }
+  }
+
+  void close() {
+    try {
+      _file?.closeSync();
+    } catch (_) {}
+    _file = null;
+  }
+}
+
+/// The cgroup v1 cpu controller directory of this process, or null.
+String? _cpuCgroupDir() {
+  try {
+    for (final line in File('/proc/self/cgroup').readAsLinesSync()) {
+      final parts = line.split(':');
+      if (parts.length < 3) continue;
+      if (parts[1].split(',').contains('cpu')) {
+        return '/sys/fs/cgroup/cpu${parts[2] == '/' ? '' : parts[2]}';
+      }
+      if (parts[0] == '0' && parts[1].isEmpty) {
+        final v2 = '/sys/fs/cgroup/unified${parts[2]}';
+        if (File('$v2/cpu.stat').existsSync()) return v2;
+      }
+    }
+  } catch (_) {}
+  return null;
+}
+
+/// Longest stretch in which the UI isolate's event loop did not run, and
+/// what the UI thread did meanwhile: ran (its own CPU), waited runnable for a
+/// core (run-queue wait), or slept/blocked (the rest); plus how long the
+/// process's cgroup was throttled by the CPU quota in that stretch.
 class _LagSampler {
   Timer? _timer;
   final _clock = Stopwatch();
   int _last = 0;
   int maxGapUs = 0;
+  int maxGapEndUs = 0;
+  int gapRunUs = 0, gapWaitUs = 0, gapThrottledUs = 0;
+  int uiCpuUs = 0;
+  int stalls100 = 0;
+  _CounterFile? _sched;
+  _CounterFile? _cg;
+  int _run0 = 0, _run = 0, _wait = 0, _thr = 0;
+
+  static List<int> _schedstat(_CounterFile f) {
+    final v = f.read().trim().split(' ');
+    if (v.length < 2) return const [0, 0];
+    return [int.tryParse(v[0]) ?? 0, int.tryParse(v[1]) ?? 0];
+  }
+
+  static int _throttledNs(_CounterFile? f) {
+    if (f == null) return 0;
+    for (final line in f.read().split('\n')) {
+      if (line.startsWith('throttled_time ')) {
+        return int.tryParse(line.substring(15).trim()) ?? 0;
+      }
+      if (line.startsWith('throttled_usec ')) {
+        return (int.tryParse(line.substring(15).trim()) ?? 0) * 1000;
+      }
+    }
+    return 0;
+  }
 
   void start() {
     maxGapUs = 0;
+    maxGapEndUs = 0;
+    gapRunUs = gapWaitUs = gapThrottledUs = 0;
+    stalls100 = 0;
+    uiCpuUs = 0;
+    _sched = _CounterFile('/proc/thread-self/schedstat');
+    final dir = _cpuCgroupDir();
+    _cg = dir == null ? null : _CounterFile('$dir/cpu.stat');
+    if (_cg != null && !_cg!.ok) _cg = null;
+    var s = _schedstat(_sched!);
+    _run0 = _run = s[0];
+    _wait = s[1];
+    _thr = _throttledNs(_cg);
     _clock
       ..reset()
       ..start();
@@ -317,12 +405,30 @@ class _LagSampler {
     _timer = Timer.periodic(const Duration(milliseconds: 2), (_) {
       final now = _clock.elapsedMicroseconds;
       final gap = now - _last - 2000;
-      if (gap > maxGapUs) maxGapUs = gap;
+      s = _schedstat(_sched!);
+      final thr = _throttledNs(_cg);
+      if (gap > 100000) stalls100++;
+      if (gap > maxGapUs) {
+        maxGapUs = gap;
+        maxGapEndUs = now;
+        gapRunUs = (s[0] - _run) ~/ 1000;
+        gapWaitUs = (s[1] - _wait) ~/ 1000;
+        gapThrottledUs = (thr - _thr) ~/ 1000;
+      }
+      _run = s[0];
+      _wait = s[1];
+      _thr = thr;
       _last = now;
     });
   }
 
-  void stop() => _timer?.cancel();
+  void stop() {
+    _timer?.cancel();
+    final s = _sched == null ? const [0, 0] : _schedstat(_sched!);
+    uiCpuUs = (s[0] - _run0) ~/ 1000;
+    _sched?.close();
+    _cg?.close();
+  }
 }
 
 /// One measured sample of an action.
@@ -333,6 +439,9 @@ class ProbeSample {
   final int repetition;
   double? reactionMs, contentMs, quietMs;
   double uiBlockMs = 0;
+  double? lagMs, lagAtMs, lagRunMs, lagWaitMs, lagThrottledMs, uiCpuMs;
+  double? maxBuildMs, maxRasterMs;
+  int? stalls100;
   int frames = 0, over16 = 0, over50 = 0;
   int? rebuilds;
   double cpuMs = 0;
@@ -358,6 +467,15 @@ class ProbeSample {
     'syscr',
     'syscw',
     'error',
+    'lag_ms',
+    'lag_at_ms',
+    'lag_run_ms',
+    'lag_wait_ms',
+    'lag_throttled_ms',
+    'ui_cpu_ms',
+    'max_build_ms',
+    'max_raster_ms',
+    'stalls_over100',
   ];
 
   List<Object?> get row => [
@@ -379,6 +497,15 @@ class ProbeSample {
     syscr,
     syscw,
     error ?? '',
+    _f(lagMs),
+    _f(lagAtMs),
+    _f(lagRunMs),
+    _f(lagWaitMs),
+    _f(lagThrottledMs),
+    _f(uiCpuMs),
+    _f(maxBuildMs),
+    _f(maxRasterMs),
+    stalls100 ?? '',
   ];
 
   static String _f(double? v) => v == null ? '' : v.toStringAsFixed(1);
@@ -517,6 +644,21 @@ Future<ProbeSample> measureAction(
         f.buildDuration.inMicroseconds > m ? f.buildDuration.inMicroseconds : m,
   );
   sample.uiBlockMs = (lag.maxGapUs > maxBuild ? lag.maxGapUs : maxBuild) / 1000;
+  final maxRaster = after0.fold<int>(
+    0,
+    (m, f) => f.rasterDuration.inMicroseconds > m
+        ? f.rasterDuration.inMicroseconds
+        : m,
+  );
+  sample.lagMs = lag.maxGapUs / 1000;
+  sample.lagAtMs = lag.maxGapEndUs / 1000;
+  sample.lagRunMs = lag.gapRunUs / 1000;
+  sample.lagWaitMs = lag.gapWaitUs / 1000;
+  sample.lagThrottledMs = lag.gapThrottledUs / 1000;
+  sample.uiCpuMs = lag.uiCpuUs / 1000;
+  sample.maxBuildMs = maxBuild / 1000;
+  sample.maxRasterMs = maxRaster / 1000;
+  sample.stalls100 = lag.stalls100;
   sample.cpuMs = after.cpuMs - before.cpuMs;
   sample.rssKb = after.rssKb;
   sample.readKb = (after.readBytes - before.readBytes) ~/ 1024;
@@ -575,6 +717,14 @@ Future<Map<String, Object?>> measureIdle(ProbeContext c, int seconds) async {
 }
 
 /// Fixed CPU loop, to compare numbers from different machines.
+String _readOr(String path) {
+  try {
+    return File(path).readAsStringSync().trim();
+  } catch (_) {
+    return '?';
+  }
+}
+
 double calibrationMs() {
   final clock = Stopwatch()..start();
   var x = 0;
@@ -642,6 +792,7 @@ Future<void> _run(
     await DataRepository.instance.library;
     log(
       'app up in ${launchClock.elapsedMilliseconds} ms, '
+      'ui thread ${_readOr('/proc/thread-self/comm')} cgroup ${_cpuCgroupDir()}; '
       'calibration ${calibration.toStringAsFixed(1)} ms, '
       'library ${await AppPaths.getLibraryPath()}',
     );
@@ -678,7 +829,11 @@ Future<void> _run(
           '${action.name} ${sample.phase}#$rep '
           'reaction=${sample.reactionMs} content=${sample.contentMs} '
           'quiet=${sample.quietMs} block=${sample.uiBlockMs} '
-          'cpu=${sample.cpuMs} ${sample.error ?? ''}',
+          'cpu=${sample.cpuMs} lag=${sample.lagMs}@${sample.lagAtMs} '
+          'run=${sample.lagRunMs} wait=${sample.lagWaitMs} '
+          'throttled=${sample.lagThrottledMs} ui_cpu=${sample.uiCpuMs} '
+          'build=${sample.maxBuildMs} raster=${sample.maxRasterMs} '
+          '${sample.error ?? ''}',
         );
         await sink.flush();
       }
