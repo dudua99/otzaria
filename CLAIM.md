@@ -33,3 +33,4 @@ progress 2026-12-24T19:40:18Z:
 - running: branch equality fixed harness on ברכות|SA|בראשית|שבת A+B (ברכות A: 45 places 460 lines 0 diff)
 next: fill section 1b + EQUAL-TABLE, push prbody/btn-reader3-qa, done
 heartbeat: 2026-12-24T19:41:03Z (loop)
+heartbeat: 2026-12-24T19:56:05Z (loop)
