@@ -35,3 +35,4 @@ added probe action 'drag nav panel edge' (m/nav_test.dart; 40 width changes, one
 heartbeat: 2026-12-24T16:49:56Z (loop)
 progress 2026-12-24T16:58:22Z: drag nav panel edge normal (5x3 samples): rebuilds 15,008 -> 9,082 (-39%), ReaderLineBlock 488 -> 1, ui_cpu pooled 1,337 -> 811 ms (-39%), frames equal 28. tests (91 files importing reader screens, -j1): branch 1,158 pass / 0 fail; base 1,156 / 2 (the 2 new tests). analyze clean, format clean, ui_lint 0 new. merge-tree vs #8144 #8120 #8114 #7939 #6319 #3036: no new conflict.
 running: weak drag before. next: write prbody/btn-nav2-fix (READY), final branch perf/side-pane-reader-rebuild-btn-nav2.
+heartbeat: 2026-12-24T17:04:58Z (loop)
