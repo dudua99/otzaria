@@ -51,3 +51,7 @@ next: equality run RBT_EQ=1 (local instrumentation prints [RBT] EQ), normal afte
 
 heartbeat: 2026-12-24T19:07:34Z AFTER weak 5 launches: content cold 1,547->367, warm 1,591->714 ms (medians; wip btn-readerB/big-*-weak.tsv). Equality in app (RBT_EQ=1): 6 books, 234,296 line addresses identical (btn-readerB/eq-summary.txt). Running normal after x5 (--no-build) -> /home/user/ap/big-after-normal.tsv.
 next: normal before x5 (revert fix in /home/user/rb, keep [RBT]), related tests branch vs base, prbody.
+
+heartbeat: 2026-12-24T19:28:04Z all 4 sides measured (5 launches each, wip btn-readerB/big-{before,after}-{weak,normal}.tsv). content medians: weak cold 1,547->367, warm 1,591->714; normal cold 587->414, warm 557->359. Draft BODY/FILES/ACTIONS in wip btn-readerB/.
+running: related tests (19 files importing error_report_dialog.dart) branch /home/user/fix then base /home/user/base.
+next: prbody/btn-readerB-fix (READY + PARTIAL, rest -> btn-readerB2).
