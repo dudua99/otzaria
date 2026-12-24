@@ -16,3 +16,4 @@ progress 2026-12-24T11:39:45Z: branch perf/reader-click-btn-readerA @ fd68bff32 
 next: probe BEFORE (git stash the lib fix in the probe worktree) normal 5 + weak 3 each side; full test/text_book suite; ledgers ACTIONS.tsv/FILES.tsv; prbody.
 heartbeat: 2026-12-24T11:40:47Z (loop)
 heartbeat: 2026-12-24T11:55:49Z (loop)
+progress 2026-12-24T11:59:48Z: wip 00e6d84; after-normal done (line click 1605 widgets, was 3215). before-normal running (lib fix reverted in /home/user/wA, fixed copy /tmp/gh/tsm_fixed.dart). next: weak 3+3 launches line click with frame build-sum log; prbody.
