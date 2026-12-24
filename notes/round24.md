@@ -32,3 +32,18 @@ A unit = SCOUT + IMPLEMENT: look at the area, measure, keep only the best 1–2 
 Branch `perf/<short>-<K>` or `refactor/<short>-<K>` from the CURRENT upstream/dev, plain push, no PR, no comments.
 `prbody/<K>-fix` (orphan) with VERDICT.md (first line READY / SCOUT DONE / NOT READY; then branch + SHA, PR title, table of ALL candidates looked at with numbers, accepted and rejected) and BODY.md in plain Hebrew: what the user does, before/after numbers and how they were measured, what was changed, why nothing else changes, net lib lines, `Refs #1692`, "## בדיקות" with exact counts and the line `<!-- SUITE -->`.
 An independent QA unit follows, so write the exact commands that reproduce the numbers.
+
+## What real users wait for (24.12; timings inside ~200 app reports of 0.9.98+99803, Windows; aggregated numbers only)
+Use this to choose: a 50% win in something that takes 1 ms is not a win (p24-startup was dropped for that).
+| action | p50 | p75 | p90 | worst |
+|---|---|---|---|---|
+| launch → window shown (from Dart main) | 761 ms | 1,781 | 3,077 | |
+| – certs + settings + window bounds | 177 ms | 287 | 545 | 10,601 |
+| – opening the library DB | 35 ms | 115 | 283 | |
+| – main screen → content of the restored tab shown | 130 ms | 354 | 837 | 8,008 |
+| opening a TEXT book | 48 ms | 93 | 275 | 1,388 (typical slow one) |
+| opening a PDF book (palmoni5's area, out of scope) | 392 ms | 2,389 | 3,722 | 8,826 |
+| find a book by its name (one query while typing) | 66 ms | | 582 | 890 |
+| search index, first load after launch | 489 ms | | 1,516 | 5,782 |
+| – magic dictionary / search lexicons | 201 ms | | 655 | 1,247 |
+So: opening a text book is already fast (look at scrolling and the commentary panel instead); typing in find-ref / book search and the content of the restored tab are worth more.
