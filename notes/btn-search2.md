@@ -17,7 +17,14 @@ Split every number: debounce / loading the text / scan / state update + rebuild 
 Already good — do NOT spend time on it: the literal scan runs in a worker isolate and keeps the cleaned lines between keys
 (`_SearchWorkerHost`, `_buildCache`, `listEquals` on reload); searchMatchesInContent keeps `_cleanLinesCache` per content list.
 Leads (unproven, check by measuring):
- - the first search loads the whole book from the DB although the reader may already hold every line (pattern 1 in notes/btn.md);
+ - confirmed in the code: contentLoader = `splitContentLines(await repository.getBookContent(book))` (text_book_screen.dart ~3093), so the first search, and
+   the first one after every return to the tab, loads and splits the whole book, although TextBookBloc may hold every line (pattern 1 in notes/btn.md).
+   Use the held lines only when they are complete AND identical to what the DB gives (prove it on ≥200 books: personal, edited, external, DB);
+ - confirmed: `kSearchFieldDebounce` = 250 ms (lib/widgets/navigation/search_pane_base.dart:13) is waited after EVERY key, also when the scan takes 5 ms.
+   Find in `git log -S kSearchFieldDebounce` why it is 250 and what broke before. Candidate: no wait (or a short one) only while the measured previous
+   scan + rebuild on THIS computer was short (e.g. < 30 ms), the full 250 ms otherwise, so a weak computer never does more work than today. Reject it if the
+   list or the highlight flickers while typing, if a letter is delayed, or if the total CPU per typed word on the weak profile rises at all.
+   Who else uses SearchPaneBase (PDF, commentators, notes)? One rule for all or only here, by evidence;
  - each key emits a TextBookLoaded state twice on some paths (`_syncBlocSearchTextState` in initState/didUpdateWidget, then onSearchTextChanged):
    how many visible lines and how many other panes are rebuilt per key, and how many of them did not change? Do lines without a match before
    AND after the key rebuild? (compare with the per-line comparison of perf/reader-late-passes-btn-reader2);
