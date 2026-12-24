@@ -15,3 +15,5 @@ heartbeat: 2026-12-24T13:33:07Z (loop)
 done 13:38Z: weak probe 3 launches each side (res in wip/qa-btn-click300 qa-btn-click300/res): 'open by double click' (2 probe taps 100 ms apart) opened dev 12/12, branch 8/12 (failures in 2 of 3 launches). folder single click content 606->182 ms warm; book single click within noise.
 next: xdo300 (real X double clicks) weak + normal on br and dev (/home/user/w/xdo_run.sh <side> <cpu>); builds of xdo300 target running
 heartbeat: 2026-12-24T13:48:09Z (loop)
+FINDING 13:56Z (quality, real input): xdotool 50 real X double clicks on the book card, weak profile, branch 81ea22d74: 46/50 opened; fails at gaps 64, 78, 235, 262 ms, card did not move (moved=0.0). Cause (code): FirstTapNow decides "second click" by Timer liveness (_minTime 40 ms, _window 300 ms); the first click now builds the preview (~300 ms UI on weak), so when the 2nd click is handled the timers are either not yet run (_minTime.isActive -> "bounce") or already ran (_previous cleared). dev waits, does no work between clicks.
+next: dev weak xdo (running), then normal both; then VERDICT (likely NOT READY) + BODY
