@@ -20,3 +20,4 @@ done so far:
 - the 4 extra full rebuilds = opening tail of the book: ApplyBookContentRange x2 + ApplyBookContentRanges (contentVersion/loadedLineFlags) + _ApplyLinksWindow (links). Three layers clear all items: text_book_screen rebuilds (TextBookScaffold x5), CombinedView.build() unconditional _readerItems.clear(), buildOuterList clear condition (held by perf/side-pane-reader-rebuild-btn-nav2 and #8205 hunks)
 - now: measuring 'open text book' weak --count-builds base vs a LOCAL experiment (wipfiles/experiment-combined_book_screen.dart, never committed) to size the upper bound
 next: write prbody/btn-nav4-fix (PARTIAL/SCOUT with the lead and numbers)
+done: prbody/btn-nav4-fix 0f469b0bb (SCOUT DONE; tool repair perf/action-probe-btn 86f7a0766) 2026-12-24T20:59:20Z
