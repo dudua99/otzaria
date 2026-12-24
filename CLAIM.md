@@ -24,3 +24,4 @@ heartbeat: 2026-12-24T13:17:20Z
 done so far: before numbers (dev) normal+weak in wip/fix-btn-comm2 btn-comm2/*.tsv (5 launches x 4 reps). Harness (test/zz_local, uncommitted; copy in wip btn-comm2/): getBookLinkTargetsSummary warm 21-61 ms per commentator (isolate), getBookToc warm 4-15 ms → below bar, candidates E2/E3 rejected (<20% of the action).
 running: probe after (fix 1cbb9573f) normal+weak → /home/user/ap/after-*.tsv
 next: compare, BODY/VERDICT; then F (commentators tab) if time.
+heartbeat: 2026-12-24T13:24:04Z (loop)
