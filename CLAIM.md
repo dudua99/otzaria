@@ -24,3 +24,4 @@ done so far:
 - merge-tree vs dev 8baff6110 clean; open PRs same as dev; format/analyze clean
 next: equality dump 200 places (bash /root/w/dump.sh) running; then prbody/btn-reader2-qa
 heartbeat: 2026-12-24T11:40:31Z (loop)
+heartbeat: 2026-12-24T11:49:31Z (loop)
