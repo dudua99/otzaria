@@ -1,0 +1,1 @@
+no AnimationController.repeat( in lib; no Directory.watch except external_activation_service.dart:33 (activation dir) and plugin_dev_watch_service (dev only); Isolate.spawn/run: 216 sites (not yet classified).
