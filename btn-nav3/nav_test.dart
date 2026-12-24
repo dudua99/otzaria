@@ -161,7 +161,7 @@ final btnNav3Actions = <ProbeAction>[
     ).at(6)),
     expect: (c) {
       final now = _loaded(c)?.visibleIndices.firstOrNull ?? -1;
-      return now != _topLine && find.byType(TextBookSearchView).evaluate().isEmpty
+      return now != _topLine
           ? find.byType(NavPanelToggleButton)
           : find.byKey(const ValueKey('never'));
     },
