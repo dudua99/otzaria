@@ -1,0 +1,6 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	36.7	history open 200	cold	0	154.0	154.0	8470.2	41.1	21	21	21		9520.0	777.6	0	28	18573	8277	
+normal	1	36.7	history open 200	warm	1	94.0	94.0	11123.2	25.3	22	22	22		8810.0	778.8	0	0	24709	11110	
+normal	1	36.7	history open 200	warm	2	96.8	96.8	8357.7	27.9	22	22	22		8340.0	791.1	0	0	18677	8397	
+normal	1	36.7	history open 200	warm	3	100.6	100.6	8353.3	27.0	23	23	23		8690.0	791.1	0	0	18620	8377	
+normal	1	36.7	history open 200	builds	4	97.6	97.6	7734.0	31.6	21	21	21	11761	7920.0	795.1	0	0	17297	7757	

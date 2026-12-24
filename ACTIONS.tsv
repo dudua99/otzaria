@@ -1,0 +1,21 @@
+id	screen	control	file:line	how reached	chain	reaction_ms(normal/weak)	content_ms(normal/weak)	ui_block_ms(normal/weak)	rebuilds	db_statements	cpu_ms	rss_delta	verdict
+F1	main	איתור (rail)	lib/navigation (rail) -> find_ref_dialog.dart	click / Ctrl+shortcut	NavRail -> showDialog(FindRefDialog) -> initState (recent store, examples) -> first frame	97/2299	97/2299	22/221	3923	0 (no query)	see tsv	-	fine
+F2	find-ref	שדה איתור (each key)	find_ref_dialog.dart:1335 onChanged _dispatchSearch:350	typing	_onQueryTextChanged(normalize) -> bloc SearchRefRequested (normalize, HiddenLibraryStore.load) -> 250ms debounce -> findRefs: UI-isolate catalog scan BookTitleIndex.searchBatch + ranking; worker: toc/line refs -> FindRefSuccess -> list + per-row commentators	214/3188	- (finder)	17/179	1737	worker isolate (toc batch, line refs)	see tsv	-	out of scope: catalog scan already measured by p24-findref (8-45 ms/letter, dropped); repository/dialog hunks held by #8106 #8068 #8014 #8125 #8046 #7911
+F3	find-ref	typing long query	same	typing	same	187/2895	187/2895	22/169	1717	same	see tsv	-	fine
+F4	find-ref	result row (click/Enter)	find_ref_dialog.dart:1699 onTap / 1341 _onSubmitted	click, Enter	openRef -> TabsBloc.AddTab -> reader opens	155/4314	155/4314	75/682	19902	reader load	see tsv	-	out of scope: the cost is opening the text book (btn-reader)
+F5	find-ref	commentators menu on row	find_ref_dialog.dart:1674	click	cached _commentatorsByRef -> menu	group	group	group	-	0 (preloaded)	-	-	fine (preloaded after frame)
+F6	find-ref	open commentator from menu	find_ref_dialog.dart:1688	click	open tab directly (no query)	group	group	group	-	reader	-	-	out of scope (reader)
+F7	find-ref	checkbox / open checked / cancel	find_ref_dialog.dart:751,757	click	ValueNotifier _checked -> rows	group	group	group	-	0	-	-	fine (setState-free notifier)
+F8	find-ref	personal books toggle	find_ref_dialog.dart:1429	click	setState + setting write + SearchRefRequested	group	group	group	-	worker	-	-	fine
+F9	find-ref	recent suggestion / clear recent	find_ref_dialog.dart:1813,1891,1900	click	fill field -> search	group	group	group	-	worker	-	-	fine (same as F2)
+F10	find-ref	deep link / text search / retry / close	find_ref_dialog.dart:1933,1938,1953,1968,1989,2042,583	click	navigate / re-dispatch / pop	group	group	group	-	-	-	-	fine
+H1	main	הצג היסטוריה	custom_title_bar.dart:498 -> history_screen.dart HistoryDialog	click / Ctrl+H	dialog -> HistoryView (in-memory HistoryBloc state) -> ItemsListView (virtualized) + HistoryLocationResolver	97/2200	97/2200	25/814	9859-11845 (200 rows)	0 (+1 breadcrumb read per legacy row, worker)	see tsv	-	fine; lead 'one rebuild per resolved legacy row' REJECTED by measure (L0 11845 vs L20 11761)
+H2	history	search field (each key)	items_list_view.dart:422 listener	typing	setState -> _rankedEntries O(n) with cached keys	181/2887	181/2887	30/178	2625	0	see tsv	-	fine
+H3	history	row click	history_screen.dart onItemTap	click	tabFromBookmark -> OpenOrFocusTab -> reader	-	-	-	-	reader	-	-	out of scope (reader / search)
+H4	history	delete row / clear all	history_screen.dart onDelete, _clearAllHistory	click	RemoveHistory / ClearHistory -> mutate repository (one write)	group	group	group	-	1 write	-	-	fine
+H5	history	arrows / Enter	items_list_view.dart:612-628	keys	ValueNotifier focus -> ensureVisible	group	group	group	-	0	-	-	fine (row content not rebuilt)
+B1	main	הצג סימניות	custom_title_bar.dart:513 -> bookmark_screen.dart	click / shortcut	dialog -> BookmarkView (in-memory BookmarkBloc)	90/2007	-/2007	28/97	1148 (0 bookmarks)	0	see tsv	-	fine (measured with an empty list)
+B2	bookmarks	group open/rename/delete/assign/save group	bookmark_screen.dart:305,347,355,384,392,584	click	bloc events, one write	group	group	group	-	1 write	-	-	fine
+B3	bookmarks	sort mode	bookmark_screen.dart:611	select	setState -> sort cached by ItemsListView	group	group	group	-	0	-	-	fine
+B4	reader	bookmarks of this book	book_bookmarks_action.dart:25	click	showBookBookmarksDialog	group	group	group	-	0	-	-	fine
+B5	dialog	save group bookmark (save/cancel/field)	save_group_bookmark_dialog.dart:166,168,178,194	click/Enter	bookmarkFromReadingTab per tab (heRefFromDbLine + refFromDbLine)	group	group	group	-	2 reads per tab	-	-	fine (pattern 1 handled by btn-toc / PR #8160)

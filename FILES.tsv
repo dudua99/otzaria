@@ -1,0 +1,45 @@
+file	lines	skimmed (handlers + build methods only)	found
+lib/bookmarks/bloc/bookmark_bloc.dart	446	skimmed (handlers + build methods only)	-
+lib/bookmarks/bloc/bookmark_state.dart	23	skimmed (handlers + build methods only)	-
+lib/bookmarks/models/bookmark.dart	405	skimmed (handlers + build methods only)	-
+lib/bookmarks/models/bookmark_group.dart	80	skimmed (handlers + build methods only)	-
+lib/bookmarks/models/bookmark_sort_mode.dart	26	skimmed (handlers + build methods only)	-
+lib/bookmarks/models/semantic_search_history.dart	35	skimmed (handlers + build methods only)	-
+lib/bookmarks/repository/bookmark_repository.dart	55	skimmed (handlers + build methods only)	-
+lib/bookmarks/utils/bookmark_from_tab.dart	236	yes	2 DB reads per tab (heRef + ref); TOC from reader state (PR #8160 pattern)
+lib/bookmarks/utils/bookmark_location.dart	27	skimmed (handlers + build methods only)	-
+lib/bookmarks/utils/bookmark_search_aliases.dart	27	skimmed (handlers + build methods only)	-
+lib/bookmarks/utils/reading_history_key.dart	19	skimmed (handlers + build methods only)	-
+lib/bookmarks/utils/search_history_key.dart	24	skimmed (handlers + build methods only)	-
+lib/bookmarks/utils/section_bookmark.dart	55	skimmed (handlers + build methods only)	-
+lib/bookmarks/view/book_bookmarks_action.dart	38	skimmed (handlers + build methods only)	-
+lib/bookmarks/view/bookmark_screen.dart	701	skimmed (handlers + build methods only)	-
+lib/bookmarks/view/save_group_bookmark_dialog.dart	212	skimmed (handlers + build methods only)	-
+lib/find_ref/bloc/find_ref_bloc.dart	329	yes	normalizeQuery + HiddenLibraryStore.load per key (sub-ms); 250 ms debounce; restartable
+lib/find_ref/bloc/find_ref_event.dart	30	skimmed (handlers + build methods only)	-
+lib/find_ref/bloc/find_ref_state.dart	67	skimmed (handlers + build methods only)	-
+lib/find_ref/book_name_match.dart	191	yes (sub-agent read, findings verified at the named lines)	-
+lib/find_ref/find_ref_deep_link.dart	23	skimmed (handlers + build methods only)	-
+lib/find_ref/find_ref_personal_books_setting.dart	25	skimmed (handlers + build methods only)	-
+lib/find_ref/find_ref_preference_store.dart	526	yes (sub-agent read, findings verified at the named lines)	snapshot cached by raw string; cheap
+lib/find_ref/find_ref_recent_store.dart	55	skimmed (handlers + build methods only)	-
+lib/find_ref/repository/alt_toc_flat_entry.dart	864	yes (sub-agent read, findings verified at the named lines)	-
+lib/find_ref/repository/attached_find_ref_worker.dart	445	yes (sub-agent read, findings verified at the named lines)	background revalidation of user books per search (886-905 of repo)
+lib/find_ref/repository/db_commentator_entry.dart	42	skimmed (handlers + build methods only)	-
+lib/find_ref/repository/db_reference_result.dart	124	skimmed (handlers + build methods only)	-
+lib/find_ref/repository/find_ref_db_isolate.dart	1651	yes (sub-agent read, findings verified at the named lines)	toc batch / line refs in worker; reply cast on UI (744)
+lib/find_ref/repository/find_ref_factory.dart	154	skimmed (handlers + build methods only)	-
+lib/find_ref/repository/find_ref_ranking.dart	518	yes (sub-agent read, findings verified at the named lines)	-
+lib/find_ref/repository/find_ref_repository.dart	5110	yes (sub-agent read, findings verified at the named lines)	catalog scan + ranking on UI isolate (1828-2077); query normalized ~6x; HiddenLibraryStore ~4x/row - hunks of #8106 #8068 #8014
+lib/find_ref/repository/find_ref_visibility.dart	70	skimmed (handlers + build methods only)	-
+lib/find_ref/repository/library_book_index.dart	243	yes (sub-agent read, findings verified at the named lines)	HiddenLibraryStore load (227)
+lib/find_ref/repository/reference_books_cache.dart	2322	yes (sub-agent read, findings verified at the named lines)	BookTitleIndex.searchBatch O(books) on UI isolate (1340-1460) - p24-findref measured 8-45 ms/letter
+lib/find_ref/view/find_ref_dialog.dart	2166	yes (sub-agent read, findings verified at the named lines)	rows listen to _typedQuery (all rows rebuild per key); whole-dialog setState per commentator load (459-498); BlocBuilder without buildWhen (2125, 1448) - hunks of #8046 #7911 #8125
+lib/find_ref/view/widgets/find_ref_result_subtitle.dart	42	skimmed (handlers + build methods only)	-
+lib/history/bloc/history_bloc.dart	596	skimmed (handlers + build methods only)	-
+lib/history/bloc/history_event.dart	80	skimmed (handlers + build methods only)	-
+lib/history/bloc/history_state.dart	23	skimmed (handlers + build methods only)	-
+lib/history/history_repository.dart	23	skimmed (handlers + build methods only)	-
+lib/history/utils/history_cap.dart	22	skimmed (handlers + build methods only)	-
+lib/history/utils/history_location_resolver.dart	211	yes	max 2 lookups in parallel, notify per result; fine
+lib/history/view/history_screen.dart	472	yes	whole-view setState per resolved legacy row (measured: no effect)
