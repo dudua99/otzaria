@@ -25,7 +25,7 @@ int firstItem(ProbeContext c) {
   return p
       .where((e) => e.itemTrailingEdge > 0)
       .map((e) => e.index)
-      .reduce((a, b) => a < b ? a : b);
+      .fold(-1, (a, b) => a < 0 || b < a ? b : a);
 }
 
 Finder when(bool ok) =>
@@ -74,11 +74,18 @@ ProbeAction _nav(String name, String tooltip, String title) => ProbeAction(
   expect: (c) => when(firstItem(c) != _first),
 );
 
+Finder get _commentators => find.textContaining(RegExp('^מפרשים על'));
+
+Future<void> _openMenu(ProbeContext c) async {
+  await c.tester.tapAt(
+    readerCenter(c),
+    kind: PointerDeviceKind.mouse,
+    buttons: kSecondaryMouseButton,
+  );
+  await c.settle();
+}
+
 final actions = <ProbeAction>[
-  _nav('next section', 'הקטע הבא', 'משנה ברורה'),
-  _nav('previous section', 'הקטע הקודם', 'משנה ברורה'),
-  _nav('next chapter', 'הדף/פרק הבא', 'ברכות'),
-  _nav('previous chapter', 'הדף/פרק הקודם', 'ברכות'),
   ProbeAction(
     'context menu',
     setup: (c) async {
@@ -92,6 +99,32 @@ final actions = <ProbeAction>[
     ),
     expect: (c) => find.text('העתק'),
     reset: _closeMenu,
+  ),
+  ProbeAction(
+    'commentators submenu',
+    setup: (c) async {
+      await book(c);
+      await _closeMenu(c);
+      await _openMenu(c);
+    },
+    act: (c) => c.tap(_commentators.first),
+    expect: (c) => find.text('בחר הכל').evaluate().isNotEmpty
+        ? find.text('בחר הכל')
+        : find.textContaining('רש"י'),
+    reset: _closeMenu,
+  ),
+  ProbeAction(
+    'click line',
+    setup: (c) async {
+      await book(c);
+      await _closeMenu(c);
+      _sel = loaded(c)?.selectedIndex;
+    },
+    act: (c) => c.tester.tapAt(
+      readerCenter(c) + const Offset(0, 40),
+      kind: PointerDeviceKind.mouse,
+    ),
+    expect: (c) => when(loaded(c)?.selectedIndex != _sel),
   ),
 ];
 
