@@ -1,0 +1,44 @@
+diff --git a/lib/text_book/bloc/text_book_bloc.dart b/lib/text_book/bloc/text_book_bloc.dart
+index f8f3f1ad2..0dcf290d9 100644
+--- a/lib/text_book/bloc/text_book_bloc.dart
++++ b/lib/text_book/bloc/text_book_bloc.dart
+@@ -85,6 +85,19 @@ class _ApplyLinksWindow extends UpdateLinks {
+ }
+ 
+ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
++  @override
++  void onTransition(Transition<TextBookEvent, TextBookState> t) {
++    super.onTransition(t);
++    final a = t.currentState, b = t.nextState;
++    final diff = <int>[];
++    if (a.runtimeType == b.runtimeType) {
++      for (var i = 0; i < a.props.length && i < b.props.length; i++) {
++        if (a.props[i] != b.props[i]) diff.add(i);
++      }
++    }
++    debugPrint('NAV4DBG ${DateTime.now().toIso8601String()} ${t.event.runtimeType} -> ${b.runtimeType} diff=$diff');
++  }
++
+   // השאילתה עצמה רצה ב-Isolate, אבל כל טעינה גוררת פענוח התוצאה, מיזוג
+   // הקישורים ובנייה מחדש של חלונית המפרשים על ה-thread שמצייר. הסף — ולא
+   // גודל החלון — הוא שקובע את התדירות: טעינה כל ~120 שורות במקום כל ~20.
+diff --git a/lib/text_book/view/combined_view/combined_book_screen.dart b/lib/text_book/view/combined_view/combined_book_screen.dart
+index 034458ff7..be766377e 100644
+--- a/lib/text_book/view/combined_view/combined_book_screen.dart
++++ b/lib/text_book/view/combined_view/combined_book_screen.dart
+@@ -3051,6 +3051,7 @@ class _CombinedViewState extends State<CombinedView> {
+     // פריט לכל שורה במצב רגיל ולכל פסקה במצב רציף; tab.index הוא שורת מקור.
+     final layout = readingLayoutOf(state);
+     final previous = _readerItemsInputs;
++    debugPrint('NAV4DBG outer ${DateTime.now().toIso8601String()} sel=${state.selectedIndex} vis=${state.visibleIndices.firstOrNull}');
+     // מדיניות הבנייה משווה חלק מאוספי המצב לפי גודל, והפריט קורא את תוכנם.
+     if (previous == null ||
+         !identical(previous.notes, noteMap) ||
+@@ -3063,6 +3064,7 @@ class _CombinedViewState extends State<CombinedView> {
+           _withLineScopedFields(previous.state, state),
+           state,
+         )) {
++      debugPrint('NAV4DBG clear prev=${previous == null} notes=${previous != null && !identical(previous.notes, noteMap)} vp=${previous?.viewport != _viewportHeight} links=${previous != null && !identical(previous.state.links, state.links)} lbl=${previous != null && !identical(previous.state.linksByLine, state.linksByLine)} toc=${previous != null && !identical(previous.state.tableOfContents, state.tableOfContents)} flags=${previous != null && !identical(previous.state.loadedLineFlags, state.loadedLineFlags)}');
+       _readerItems.clear();
+     } else {
+       final before = previous.state;
