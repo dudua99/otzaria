@@ -8,3 +8,4 @@ heartbeat: 2026-12-24T18:14:03Z wip f01e7b9: chain rebuilt, reading speed swolle
 heartbeat: 2026-12-24T18:22:45Z wip a4bf18a: e2e through applyDeltaPlan PASS (compact + next patch MATCH). Running existing tests (runtests.sh in wip). next: weak copy + reader latency, cuts, verdict.
 heartbeat: 2026-12-24T18:29:07Z wip 64e1eb2: tests same as dev, kill -9 + startup cleanup OK. Running disk-full (tmpfs) via applyDeltaPlan. next: weak copy timing (cgroup), verdict.
 heartbeat: 2026-12-24T18:42:45Z disk-full + normal timing done; running weak copy (weak.sh, cgroup cpu 40% 1 core, blkio 100MB/s, mem 3G) - may take 10+ min. next: verdict + body.
+done: prbody/size-growth-qa d43d496 (READY; evidence wip/qa-size-growth b8e5c9d) 2026-12-24T18:48:34Z
