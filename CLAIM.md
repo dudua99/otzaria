@@ -17,3 +17,9 @@ done so far:
 - profile build base (/root/base = upstream/dev cd5783445 + probe 68c650bb3 untracked) done; branch build running
 next: measure normal 5 launches each side (switch tab 3/15/40, close tab 15) --count-builds, weak 3 launches each; related tests branch vs base; prbody
 heartbeat: 2026-12-24T13:12:20Z measurement running: /root/scen/measure.sh (copy in work/; scenario work/tabs_test.dart copied to integration_test/action_probe/ of both worktrees; base=upstream/dev cd5783445, branch=940b99432; probe files from perf/action-probe-btn 68c650bb3 untracked); related suites work/related.sh (50 files importing the 4 touched files). Stale-state audit done: work/STALE-AUDIT.md
+heartbeat: 2026-12-24T13:27:56Z
+done so far:
+- related suites (49 test files importing the 4 touched lib files, -j 1): branch 1,102 pass / 0 fail, base 1,092 / 0 (+10 = new tests); format/analyze clean, ui_lint exit 0 no new
+- merge-tree clean vs #7417 #8104 #8156 #8157 (touch our files) and the other §9 PRs
+- normal probe 2 base + 1 branch launches in work/*.tsv (summary: python3 work/summ.py base wt). RSS +20 MB per branch launch so far: watch.
+next: wait measure.sh (normal 5+5 then weak 3+3), then prbody
