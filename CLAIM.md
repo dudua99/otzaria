@@ -31,3 +31,4 @@ heartbeat: 2026-12-24T13:42:34Z
 done so far: E1 measured: before/after normal+weak (wip/fix-btn-comm2 btn-comm2/*.tsv). NO measurable gain (normal ui_cpu 1658→1769, cpu 6335→6990; weak ui_cpu 1454→1480; rebuilds 9438-9480 → 9429-10195). Count test 2→1 refresh holds; code on perf/page-shape-double-load-btn-comm2 e2f19b695 (not proposed as a win).
 running: dump scenario on dev (D: built vs on-screen reader lines), log /home/user/logs/probe_dump_dev.log
 next: write prbody/btn-comm2-fix (SCOUT DONE/PARTIAL) with tables.
+heartbeat: 2026-12-24T13:54:09Z (loop)
