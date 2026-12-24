@@ -24,3 +24,4 @@ done so far (add):
 next: wait /tmp/w/pmeasure.sh (normal 5+5, weak 3+3), summarize with summ.py from prbody/btn-tabs2-fix, write prbody/btn-tabs2-qa
 heartbeat: 2026-12-24T15:57:27Z (loop)
 heartbeat: 2026-12-24T16:12:30Z (loop)
+heartbeat: 2026-12-24T16:27:33Z (loop)
