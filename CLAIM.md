@@ -19,3 +19,8 @@ done so far: E part 1 (echo reload after a column change) fixed + count test. Li
 running: probe before (dev lib) normal+weak, scenario integration_test/action_probe/page_shape_test.dart (in wip as probe/page_shape_test.dart soon), runs 5 warm 3 --count-builds
 next: probe after; then E getBookLinkTargetsSummary twice per column; getBookToc per pane (L2941).
 heartbeat: 2026-12-24T13:09:01Z (loop)
+
+heartbeat: 2026-12-24T13:17:20Z
+done so far: before numbers (dev) normal+weak in wip/fix-btn-comm2 btn-comm2/*.tsv (5 launches x 4 reps). Harness (test/zz_local, uncommitted; copy in wip btn-comm2/): getBookLinkTargetsSummary warm 21-61 ms per commentator (isolate), getBookToc warm 4-15 ms → below bar, candidates E2/E3 rejected (<20% of the action).
+running: probe after (fix 1cbb9573f) normal+weak → /home/user/ap/after-*.tsv
+next: compare, BODY/VERDICT; then F (commentators tab) if time.
