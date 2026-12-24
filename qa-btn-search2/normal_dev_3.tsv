@@ -1,0 +1,8 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	66.4	open search pane	cold	0	382.6	382.6		166.9	20	20	20		9210.0	863.2	0	48	45921	14000		166.9	168.9	8.6	8.6	0.0	1598.1	16.3	232.5	1
+normal	1	66.4	open search pane	warm	1	444.4	444.4		70.4	20	20	20		9230.0	878.6	0	0	46502	14140		70.4	146.6	9.4	14.0	0.0	1723.2	26.3	219.3	0
+normal	1	66.4	open search pane	warm	2	196.9	196.9		129.6	21	21	21		8480.0	881.7	0	32	45540	13850		129.6	3337.4	38.7	59.4	0.0	1694.5	19.3	226.8	1
+normal	1	66.4	first search פרוזבול	cold	0	377.3	2757.8		174.6	24	24	24		12100.0	1007.6	0	52	52101	17016		174.6	2535.5	4.2	1.5	0.0	1881.1	29.3	293.8	1
+normal	1	66.4	first search פרוזבול	warm	1	208.2	2744.0		63.8	25	25	25		12020.0	1045.3	0	40	51039	16290		63.8	539.4	6.8	14.8	0.0	1802.6	27.2	318.2	0
+normal	1	66.4	first search פרוזבול	warm	2	348.2	2954.1		87.3	25	25	25		12480.0	1049.2	0	40	51450	16470		87.3	5925.5	25.9	20.4	0.0	1785.6	33.5	305.5	0
+normal	1	66.4	key 2 פר	cold	0	660.7	849.1		265.8	20	20	20		9890.0	1050.6	0	20	45699	13908		265.8	1766.0	18.6	14.7	0.0	1626.2	41.7	286.1	1

@@ -1,0 +1,5 @@
+26:17 +5770 ~5: /root/comb/test/search/any_word_order_engine_test.dart: חיפוש בכל סדר מול המנוע מרווח ידני גובר על בכל סדר
+26:17 +5771 ~5: /root/comb/test/search/any_word_order_engine_test.dart: חיפוש בכל סדר מול המנוע חיפוש בתוך ספר נושא את המדיניות
+26:17 +5772 ~5: /root/comb/test/search/any_word_order_engine_test.dart: (tearDownAll)
+26:17 +5772 ~5: All tests passed!
+EXIT 0
