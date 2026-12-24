@@ -1,4 +1,4 @@
-# btn-readerB qa — the report dialog uses the heading tree the reader already holds (24.12 21:45, coordinator)
+# btn-readerB qa — the report dialog uses the heading tree the reader already holds (24.12 21:36, coordinator)
 
 NOT by the session that wrote it (99-U7/U9 run of 24.12). SHORT: about one hour. Branch perf/report-dialog-toc-btn-readerB @ c57366b1d (one lib file, +15). Read prbody/btn-readerB-fix.
 I read the diff: correct; both trees come from the same getBookToc, no display filter on the reader's list.

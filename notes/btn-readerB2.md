@@ -1,4 +1,4 @@
-# btn-readerB2 — the rest of the reader buttons, area B (24.12 21:45, coordinator)
+# btn-readerB2 — the rest of the reader buttons, area B (24.12 21:36, coordinator)
 
 Continues btn-readerB: copy prbody/btn-readerB-fix FILES.tsv + ACTIONS.tsv and go on, do not start over.
 1. Read to the end every file marked no / partial (first: lib/text_book/view/text_book_screen.dart from line 1600, then the menus, text_correction_editor, book_source_dialog, text_display_*).
