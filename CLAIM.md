@@ -35,3 +35,4 @@ done so far:
 next: fill measured rows, verify examples fix, push tool commits, write prbody/btn-comm-fix
 heartbeat: 2026-12-24T10:28:25Z (loop)
 heartbeat: 2026-12-24T10:43:27Z (loop)
+done: prbody/btn-comm-fix 6384b6b (SCOUT DONE; tool perf/action-probe-btn e03f5e4f6) 2026-12-24T10:52:50Z
