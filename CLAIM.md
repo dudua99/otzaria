@@ -18,3 +18,8 @@ done so far:
 next: base weak, branch normal+weak (qa.sh running), then equality dump 200 places (integration_test/action_probe/reader2_dump_test.dart, in /root/w/app untracked) base vs branch
 heartbeat: 2026-12-24T11:10:27Z (loop)
 heartbeat: 2026-12-24T11:25:29Z (loop)
+heartbeat: 2026-12-24T11:40:18Z
+done so far:
+- probe 5 launches each side normal+weak done (r2-*.tsv): times within noise; line builds בראשית 217->179 (-17%), total widgets 19,469->16,753 (-14%); ברכות no gain (120/150 bimodal both sides)
+- merge-tree vs dev 8baff6110 clean; open PRs same as dev; format/analyze clean
+next: equality dump 200 places (bash /root/w/dump.sh) running; then prbody/btn-reader2-qa
