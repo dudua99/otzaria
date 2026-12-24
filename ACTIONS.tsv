@@ -1,0 +1,147 @@
+id	screen	control	file:line	reached	chain	reaction_ms(normal/weak)	content_ms(normal/weak)	ui_block_ms(normal/weak)	rebuilds(normal)	db_statements	cpu_ms(normal/weak)	rss_delta	verdict
+m1	מסך ראשי	ספרייה	lib/widgets/navigation/nav_rail_item.dart (NavRailItem IconButton) → NavigationBloc NavigateToScreen lib/navigation/bloc/navigation_bloc.dart:37	click	NavigateToScreen → one emit → shell rebuild; pages cached	92 / 1995	164 / 2691	53 / 684	4524	n/a	8875 / 4380	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms; same 500 ms cursor-blink frames from the focused library filter field
+m2	מסך ראשי	עיון	same rail → Screen.reading	click	NavigateToScreen → one emit → shell rebuild; pages cached	114 / 2306	114 / 2306	41 / 296	2150	n/a	2870 / 1650	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m3	מסך ראשי	חיפוש	same rail → main_window_screen.dart:2033 (search tab)	click	NavigateToScreen → one emit → shell rebuild; pages cached	125 / 1201	125 / 1201	31 / 477	11884	n/a	9830 / 4470	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms; a frame every 500 ms afterwards = focused search field cursor blink (standard EditableText), not a rebuild
+m4	מסך ראשי	איתור	same rail → _handleFindRefOpen (FindRefDialog)	click	NavigateToScreen → one emit → shell rebuild; pages cached	107 / 2106	107 / 2106	34 / 279	5434	n/a	9660 / 4580	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m5	מסך ראשי	כלים	same rail → _openToolsLauncher main_window_screen.dart:2242	click	NavigateToScreen → one emit → shell rebuild; pages cached	106 / 1768	194 / 2494	40 / 699	5063	n/a	8950 / 4720	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m6	מסך ראשי	הרחבות	same rail → tools launcher, extensions section	click	NavigateToScreen → one emit → shell rebuild; pages cached	95 / 1907	177 / 2685	30 / 710	3800	n/a	9280 / 4620	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m7	מסך ראשי	הגדרות	same rail → Screen.settings (cached MySettingsScreen)	click	NavigateToScreen → one emit → shell rebuild; pages cached	89 / 1919	156 / 2486	41 / 178	1519	n/a	2335 / 1620	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m8	מסך ראשי	מסך מלא	lib/navigation/view/custom_title_bar.dart:1079 → WindowFullscreenCubit	click	NavigateToScreen → one emit → shell rebuild; pages cached	99 / 1784	99 / 1784	36 / 627	3108	n/a	1585 / 1470	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+h1	-	(onPressed: maximized ? window.unmaximize : window.maximize,)	lib/core/windowing/app_window_caption.dart:121	-	-	-	-	-	-	-	-	-	not measured in this run
+h2	-	(onPressed: window.unmaximize,)	lib/core/windowing/app_window_caption.dart:129	-	-	-	-	-	-	-	-	-	not measured in this run
+h3	-	(onPressed: window.maximize,)	lib/core/windowing/app_window_caption.dart:135	-	-	-	-	-	-	-	-	-	not measured in this run
+h4	-	(onPressed: widget.onMinimize ?? window.minimize,)	lib/core/windowing/app_window_caption.dart:161	-	-	-	-	-	-	-	-	-	not measured in this run
+h5	-	(onPressed: window.close,)	lib/core/windowing/app_window_caption.dart:169	-	-	-	-	-	-	-	-	-	not measured in this run
+h6	-	(required this.onPressed,)	lib/core/windowing/app_window_caption.dart:198	-	-	-	-	-	-	-	-	-	not measured in this run
+h7	-	(final VoidCallback onPressed;)	lib/core/windowing/app_window_caption.dart:207	-	-	-	-	-	-	-	-	-	not measured in this run
+h8	-	(void _onPressedState(bool pressed) {)	lib/core/windowing/app_window_caption.dart:226	-	-	-	-	-	-	-	-	-	not measured in this run
+h9	-	(onTapDown: (_) => _onPressedState(true),)	lib/core/windowing/app_window_caption.dart:247	-	-	-	-	-	-	-	-	-	not measured in this run
+h10	-	(onTapCancel: () => _onPressedState(false),)	lib/core/windowing/app_window_caption.dart:248	-	-	-	-	-	-	-	-	-	not measured in this run
+h11	-	(onTapUp: (_) => _onPressedState(false),)	lib/core/windowing/app_window_caption.dart:249	-	-	-	-	-	-	-	-	-	not measured in this run
+h12	-	(onTap: widget.onPressed,)	lib/core/windowing/app_window_caption.dart:250	-	-	-	-	-	-	-	-	-	not measured in this run
+h13	-	(onSelected: _openSettings,)	lib/core/windowing/mac_menu_bar.dart:77	-	-	-	-	-	-	-	-	-	not measured in this run
+h14	-	(onSelected: _openLibrary,)	lib/core/windowing/mac_menu_bar.dart:121	-	-	-	-	-	-	-	-	-	not measured in this run
+h15	-	(onSelected: () => _navigate(Screen.reading),)	lib/core/windowing/mac_menu_bar.dart:126	-	-	-	-	-	-	-	-	-	not measured in this run
+h16	-	(onSelected: () => _navigate(Screen.search),)	lib/core/windowing/mac_menu_bar.dart:131	-	-	-	-	-	-	-	-	-	not measured in this run
+h17	-	(onSelected: _openTools,)	lib/core/windowing/mac_menu_bar.dart:136	-	-	-	-	-	-	-	-	-	not measured in this run
+h18	-	(onSelected: () => _showDialog(const BookmarksDialog()),)	lib/core/windowing/mac_menu_bar.dart:146	-	-	-	-	-	-	-	-	-	not measured in this run
+h19	-	(onSelected: () => _showDialog(const HistoryDialog()),)	lib/core/windowing/mac_menu_bar.dart:151	-	-	-	-	-	-	-	-	-	not measured in this run
+h20	-	(onSelected: () => _invokeOnFocus(intent),)	lib/core/windowing/mac_menu_bar.dart:252	-	-	-	-	-	-	-	-	-	not measured in this run
+h21	-	(const cause = SelectionChangedCause.toolbar;)	lib/core/windowing/mac_menu_bar.dart:254	-	-	-	-	-	-	-	-	-	not measured in this run
+h22	-	(required this.onPressed,)	lib/core/windowing/snap_layouts.dart:26	-	-	-	-	-	-	-	-	-	not measured in this run
+h23	-	(final VoidCallback onPressed;)	lib/core/windowing/snap_layouts.dart:35	-	-	-	-	-	-	-	-	-	not measured in this run
+h24	-	(if (args['clicked'] == true) button.widget.onPressed();)	lib/core/windowing/snap_layouts.dart:268	-	-	-	-	-	-	-	-	-	not measured in this run
+h25	-	(onPressed: () => FullscreenHelper.toggleFullscreen(context, false),)	lib/core/windowing/window_fullscreen_top_bar.dart:40	-	-	-	-	-	-	-	-	-	not measured in this run
+h26	-	(onPressed: () => FullscreenHelper.toggleFullscreen(context, true),)	lib/core/windowing/window_fullscreen_top_bar.dart:122	-	-	-	-	-	-	-	-	-	not measured in this run
+h27	-	(/// לפני שה-onPressed שלו יורה, כך שהטאב מתחלף במקום להיסגר.)	lib/navigation/view/custom_title_bar.dart:257	-	-	-	-	-	-	-	-	-	not measured in this run
+h28	-	(onPressed: () => _showHistoryDialog(context),)	lib/navigation/view/custom_title_bar.dart:505	-	-	-	-	-	-	-	-	-	not measured in this run
+h29	-	(onPressed: () => _showBookmarksDialog(context),)	lib/navigation/view/custom_title_bar.dart:520	-	-	-	-	-	-	-	-	-	not measured in this run
+h30	-	(onPressed: () => _showSaveWorkspaceDialog(context),)	lib/navigation/view/custom_title_bar.dart:526	-	-	-	-	-	-	-	-	-	not measured in this run
+h31	-	(onPressed: () => PluginNewTabPageRegistry.instance.open()	lib/navigation/view/custom_title_bar.dart:884	-	-	-	-	-	-	-	-	-	not measured in this run
+h32	-	(onPressed: widget.onReadingSettingsPressed ?? showReadingSettingsDialog,)	lib/navigation/view/custom_title_bar.dart:902	-	-	-	-	-	-	-	-	-	not measured in this run
+h33	-	(onPressed: () => FullscreenHelper.toggleFullscreen(context, true),)	lib/navigation/view/custom_title_bar.dart:933	-	-	-	-	-	-	-	-	-	not measured in this run
+h34	-	(onSelected: (action) => action(),)	lib/navigation/view/custom_title_bar.dart:1023	-	-	-	-	-	-	-	-	-	not measured in this run
+h35	-	(onPressed: () async {)	lib/navigation/view/custom_title_bar.dart:1083	-	-	-	-	-	-	-	-	-	not measured in this run
+h36	-	(onPressed: () => context.read<TabsBloc>().add(TogglePinTab(tab)),)	lib/navigation/view/custom_title_bar.dart:1101	-	-	-	-	-	-	-	-	-	not measured in this run
+h37	-	(onPressed: () => closePane(pane, context),)	lib/navigation/view/custom_title_bar.dart:1328	-	-	-	-	-	-	-	-	-	not measured in this run
+h38	-	(onPressed: () => closeTab(tab, context),)	lib/navigation/view/custom_title_bar.dart:1570	-	-	-	-	-	-	-	-	-	not measured in this run
+h39	-	(onPressed: () => closeTab(tab, context),)	lib/navigation/view/custom_title_bar.dart:1684	-	-	-	-	-	-	-	-	-	not measured in this run
+h40	-	(onPressed: () => closePane(slot.pane!, context),)	lib/navigation/view/custom_title_bar.dart:1689	-	-	-	-	-	-	-	-	-	not measured in this run
+h41	-	(required VoidCallback onPressed,)	lib/navigation/view/custom_title_bar.dart:1837	-	-	-	-	-	-	-	-	-	not measured in this run
+h42	-	(onPressed: onPressed,)	lib/navigation/view/custom_title_bar.dart:1847	-	-	-	-	-	-	-	-	-	not measured in this run
+h43	-	(required this.onPressed,)	lib/navigation/view/custom_title_bar.dart:2013	-	-	-	-	-	-	-	-	-	not measured in this run
+h44	-	(final VoidCallback onPressed;)	lib/navigation/view/custom_title_bar.dart:2017	-	-	-	-	-	-	-	-	-	not measured in this run
+h45	-	(onPressed: onPressed,)	lib/navigation/view/custom_title_bar.dart:2047	-	-	-	-	-	-	-	-	-	not measured in this run
+h46	-	(onPressed: onPressed,)	lib/navigation/view/custom_title_bar.dart:2109	-	-	-	-	-	-	-	-	-	not measured in this run
+h47	-	(onTap: _openIndexingSettings,)	lib/navigation/view/main_window_screen.dart:3606	-	-	-	-	-	-	-	-	-	not measured in this run
+h48	-	(onTap: _openErrorLogFile,)	lib/navigation/view/main_window_screen.dart:3614	-	-	-	-	-	-	-	-	-	not measured in this run
+h49	-	(onChanged: _onEffectiveDensityChanged,)	lib/navigation/view/main_window_screen.dart:4351	-	-	-	-	-	-	-	-	-	not measured in this run
+h50	-	(onChanged: _onPlatformBrightnessChanged,)	lib/navigation/view/main_window_screen.dart:4353	-	-	-	-	-	-	-	-	-	not measured in this run
+h51	-	(onDestinationSelected: (index) async {)	lib/navigation/view/main_window_screen.dart:4768	-	-	-	-	-	-	-	-	-	not measured in this run
+h52	-	(onTap: () => _onNavTap(context, index, currentScreen),)	lib/navigation/view/main_window_screen.dart:4814	-	-	-	-	-	-	-	-	-	not measured in this run
+h53	-	(onTap: () {)	lib/navigation/view/main_window_screen.dart:4835	-	-	-	-	-	-	-	-	-	not measured in this run
+h54	-	(final void Function(OpenedTab tab, int newIndex) onReorder;)	lib/navigation/view/reading_tab_strip.dart:104	-	-	-	-	-	-	-	-	-	not measured in this run
+h55	-	(required this.onReorder,)	lib/navigation/view/reading_tab_strip.dart:164	-	-	-	-	-	-	-	-	-	not measured in this run
+h56	-	(final selectionChanged = !identical(previous, _selectedTab(widget));)	lib/navigation/view/reading_tab_strip.dart:335	-	-	-	-	-	-	-	-	-	not measured in this run
+h57	-	(if (selectionChanged && previous != null) _refreshThumbnail(previous);)	lib/navigation/view/reading_tab_strip.dart:336	-	-	-	-	-	-	-	-	-	not measured in this run
+h58	-	(if (selectionChanged || widget.selectedIndex != oldWidget.selectedIndex) {)	lib/navigation/view/reading_tab_strip.dart:337	-	-	-	-	-	-	-	-	-	not measured in this run
+h59	-	(widget.onReorder(tab, target);)	lib/navigation/view/reading_tab_strip.dart:581	-	-	-	-	-	-	-	-	-	not measured in this run
+h60	-	(onAcceptWithDetails: (details) => _completeReorder(details.data),)	lib/navigation/view/reading_tab_strip.dart:604	-	-	-	-	-	-	-	-	-	not measured in this run
+h61	-	(onPressed: () => PluginNewTabPageRegistry.instance.open()	lib/navigation/view/reading_tabs_side_panel.dart:326	-	-	-	-	-	-	-	-	-	not measured in this run
+h62	-	(onPressed: () {)	lib/navigation/view/reading_tabs_side_panel.dart:368	-	-	-	-	-	-	-	-	-	not measured in this run
+h63	-	(onReorder: (tab, newIndex) =>)	lib/navigation/view/tab_context_menu.dart:114	-	-	-	-	-	-	-	-	-	not measured in this run
+h64	-	(onTap: () =>)	lib/navigation/view/tab_context_menu.dart:283	-	-	-	-	-	-	-	-	-	not measured in this run
+h65	-	(onTap: onCloseSelectedTabs,)	lib/navigation/view/tab_context_menu.dart:292	-	-	-	-	-	-	-	-	-	not measured in this run
+h66	-	(onTap: () => onCloseTab(tab),)	lib/navigation/view/tab_context_menu.dart:297	-	-	-	-	-	-	-	-	-	not measured in this run
+h67	-	(onTap: () => closeAllTabsWithHistory(context),)	lib/navigation/view/tab_context_menu.dart:301	-	-	-	-	-	-	-	-	-	not measured in this run
+h68	-	(onTap: () => closeOtherTabsConfirmed(context, tab, alsoKeep: group),)	lib/navigation/view/tab_context_menu.dart:305	-	-	-	-	-	-	-	-	-	not measured in this run
+h69	-	(onTap: () => closeTabsAfterWithHistory(context, tab),)	lib/navigation/view/tab_context_menu.dart:314	-	-	-	-	-	-	-	-	-	not measured in this run
+h70	-	(onTap: () {)	lib/navigation/view/tab_context_menu.dart:319	-	-	-	-	-	-	-	-	-	not measured in this run
+h71	-	(onTap: () => _moveTabsToNewWindow(context, tab, actionTabs),)	lib/navigation/view/tab_context_menu.dart:335	-	-	-	-	-	-	-	-	-	not measured in this run
+h72	-	(onTap: () => _moveTabsToExistingWindow()	lib/navigation/view/tab_context_menu.dart:348	-	-	-	-	-	-	-	-	-	not measured in this run
+h73	-	(onTap: () => unawaited(WindowOpener.current.openEmptyWindow()),)	lib/navigation/view/tab_context_menu.dart:360	-	-	-	-	-	-	-	-	-	not measured in this run
+h74	-	(onTap: () => unawaited()	lib/navigation/view/tab_context_menu.dart:366	-	-	-	-	-	-	-	-	-	not measured in this run
+h75	-	(onTap: () => context.read<TabsBloc>().add()	lib/navigation/view/tab_context_menu.dart:396	-	-	-	-	-	-	-	-	-	not measured in this run
+h76	-	(onTap: () => closePaneWithHistory(context, pane),)	lib/navigation/view/tab_context_menu.dart:416	-	-	-	-	-	-	-	-	-	not measured in this run
+h77	-	(onTap: () => context.read<TabsBloc>().add()	lib/navigation/view/tab_context_menu.dart:422	-	-	-	-	-	-	-	-	-	not measured in this run
+h78	-	(onTap: () => context.read<TabsBloc>().add(ExpandCombinedTab(tabIndex)),)	lib/navigation/view/tab_context_menu.dart:428	-	-	-	-	-	-	-	-	-	not measured in this run
+h79	-	(onTap: () => context.read<SettingsBloc>().add()	lib/navigation/view/tab_context_menu.dart:587	-	-	-	-	-	-	-	-	-	not measured in this run
+h80	-	(onTap: () {)	lib/navigation/view/tab_context_menu.dart:606	-	-	-	-	-	-	-	-	-	not measured in this run
+h81	-	(onPressed: () => onCloseTab(tab),)	lib/navigation/view/tab_context_menu.dart:620	-	-	-	-	-	-	-	-	-	not measured in this run
+h82	-	(onTap: () => _moveTabsToWorkspace(context, tabs, workspace.id),)	lib/navigation/view/tab_context_menu.dart:651	-	-	-	-	-	-	-	-	-	not measured in this run
+h83	-	(onPressed: () =>)	lib/navigation/view/tab_search_menu.dart:61	-	-	-	-	-	-	-	-	-	not measured in this run
+h84	-	(onTap: _entryActions[i],)	lib/navigation/view/tab_search_menu.dart:322	-	-	-	-	-	-	-	-	-	not measured in this run
+h85	-	(onTap: _entryActions[openTabs.length + i],)	lib/navigation/view/tab_search_menu.dart:342	-	-	-	-	-	-	-	-	-	not measured in this run
+h86	-	(onPressed: _openHistory,)	lib/navigation/view/tab_search_menu.dart:393	-	-	-	-	-	-	-	-	-	not measured in this run
+h87	-	(onPressed: action,)	lib/navigation/view/tab_search_menu.dart:460	-	-	-	-	-	-	-	-	-	not measured in this run
+h88	-	(final VoidCallback onTap;)	lib/navigation/view/tab_search_menu.dart:473	-	-	-	-	-	-	-	-	-	not measured in this run
+h89	-	(required this.onTap,)	lib/navigation/view/tab_search_menu.dart:482	-	-	-	-	-	-	-	-	-	not measured in this run
+h90	-	(onTap: onTap,)	lib/navigation/view/tab_search_menu.dart:506	-	-	-	-	-	-	-	-	-	not measured in this run
+h91	-	(? AppSurfaces.onSelectedRow(cs))	lib/navigation/view/tab_search_menu.dart:527	-	-	-	-	-	-	-	-	-	not measured in this run
+h92	-	(onPressed: onTrailing,)	lib/navigation/view/tab_search_menu.dart:539	-	-	-	-	-	-	-	-	-	not measured in this run
+h93	-	(final VoidCallback onPressed;)	lib/navigation/view/tab_visuals.dart:533	-	-	-	-	-	-	-	-	-	not measured in this run
+h94	-	(required this.onPressed,)	lib/navigation/view/tab_visuals.dart:540	-	-	-	-	-	-	-	-	-	not measured in this run
+h95	-	(onPressed: onPressed,)	lib/navigation/view/tab_visuals.dart:562	-	-	-	-	-	-	-	-	-	not measured in this run
+h96	-	(final VoidCallback onPressed;)	lib/navigation/view/tab_visuals.dart:577	-	-	-	-	-	-	-	-	-	not measured in this run
+h97	-	(required this.onPressed,)	lib/navigation/view/tab_visuals.dart:585	-	-	-	-	-	-	-	-	-	not measured in this run
+h98	-	(onPressed: onPressed,)	lib/navigation/view/tab_visuals.dart:599	-	-	-	-	-	-	-	-	-	not measured in this run
+h99	-	(onInvoke: (_) {)	lib/navigation/view/tab_visuals.dart:638	-	-	-	-	-	-	-	-	-	not measured in this run
+h100	-	(onTap: widget.onActivate,)	lib/navigation/view/tab_visuals.dart:650	-	-	-	-	-	-	-	-	-	not measured in this run
+h101	-	(/// והבחירה עצמה ב-onTap.)	lib/navigation/view/vertical_reading_tab_strip.dart:154	-	-	-	-	-	-	-	-	-	not measured in this run
+h102	-	(/// ה-onTap הכרחי ולא רק נוח: בלעדיו הגרירה המיידית היא היחידה בזירת המחוות)	lib/navigation/view/vertical_reading_tab_strip.dart:156	-	-	-	-	-	-	-	-	-	not measured in this run
+h103	-	(onTap: () {)	lib/navigation/view/vertical_reading_tab_strip.dart:175	-	-	-	-	-	-	-	-	-	not measured in this run
+h104	-	(onPressed: () => context.read<TabsBloc>().add()	lib/navigation/view/vertical_reading_tab_strip.dart:306	-	-	-	-	-	-	-	-	-	not measured in this run
+h105	-	(onPressed: onClose,)	lib/navigation/view/vertical_reading_tab_strip.dart:351	-	-	-	-	-	-	-	-	-	not measured in this run
+h106	-	(/// קורא ל-[onChanged] כשה-[AppDensity] של ה-Theme משתנה, פעם אחת לכל שינוי,)	lib/theme/app_density.dart:126	-	-	-	-	-	-	-	-	-	not measured in this run
+h107	-	(required this.onChanged,)	lib/theme/app_density.dart:136	-	-	-	-	-	-	-	-	-	not measured in this run
+h108	-	(final ValueChanged<AppDensity> onChanged;)	lib/theme/app_density.dart:140	-	-	-	-	-	-	-	-	-	not measured in this run
+h109	-	(if (mounted && _density == density) widget.onChanged(density);)	lib/theme/app_density.dart:158	-	-	-	-	-	-	-	-	-	not measured in this run
+h110	-	(static Color barButtonSelected(ColorScheme cs) =>)	lib/theme/app_surfaces.dart:121	-	-	-	-	-	-	-	-	-	not measured in this run
+h111	-	(static Color onSelectedRow(ColorScheme cs) => cs.onSecondaryContainer;)	lib/theme/app_surfaces.dart:131	-	-	-	-	-	-	-	-	-	not measured in this run
+h112	-	(case TourInteractionType.readerPositionChanged:)	lib/tour/bloc/tour_cubit.dart:354	-	-	-	-	-	-	-	-	-	not measured in this run
+h113	-	(readerPositionChanged,)	lib/tour/models/live_tip.dart:76	-	-	-	-	-	-	-	-	-	not measured in this run
+h114	-	(onPressed: onDismiss,)	lib/tour/widgets/live_tip_card.dart:61	-	-	-	-	-	-	-	-	-	not measured in this run
+h115	-	(onPressed: onDismiss,)	lib/tour/widgets/live_tip_card.dart:80	-	-	-	-	-	-	-	-	-	not measured in this run
+h116	-	(onPressed: onDismissAll,)	lib/tour/widgets/live_tip_card.dart:84	-	-	-	-	-	-	-	-	-	not measured in this run
+h117	-	(onTap: onDotTap != null ? () => onDotTap!(i) : null,)	lib/tour/widgets/tour_progress_dots.dart:34	-	-	-	-	-	-	-	-	-	not measured in this run
+h118	-	(onPressed: onSkip,)	lib/tour/widgets/tour_tooltip_card.dart:139	-	-	-	-	-	-	-	-	-	not measured in this run
+h119	-	(onPressed: onToggleAutoPlay,)	lib/tour/widgets/tour_tooltip_card.dart:151	-	-	-	-	-	-	-	-	-	not measured in this run
+h120	-	(onPressed: onNext,)	lib/tour/widgets/tour_tooltip_card.dart:173	-	-	-	-	-	-	-	-	-	not measured in this run
+h121	-	(final VoidCallback onPressed;)	lib/tour/widgets/tour_tooltip_card.dart:191	-	-	-	-	-	-	-	-	-	not measured in this run
+h122	-	(required this.onPressed,)	lib/tour/widgets/tour_tooltip_card.dart:196	-	-	-	-	-	-	-	-	-	not measured in this run
+h123	-	(onPressed: onPressed,)	lib/tour/widgets/tour_tooltip_card.dart:201	-	-	-	-	-	-	-	-	-	not measured in this run
+h124	-	(final VoidCallback onPressed;)	lib/work_status/work_status_item.dart:14	-	-	-	-	-	-	-	-	-	not measured in this run
+h125	-	(required this.onPressed,)	lib/work_status/work_status_item.dart:21	-	-	-	-	-	-	-	-	-	not measured in this run
+h126	-	(onPressed == other.onPressed;)	lib/work_status/work_status_item.dart:33	-	-	-	-	-	-	-	-	-	not measured in this run
+h127	-	(int get hashCode => Object.hash(label, icon, tooltip, emphasized, onPressed);)	lib/work_status/work_status_item.dart:36	-	-	-	-	-	-	-	-	-	not measured in this run
+h128	-	(final VoidCallback? onTap;)	lib/work_status/work_status_item.dart:48	-	-	-	-	-	-	-	-	-	not measured in this run
+h129	-	(this.onTap,)	lib/work_status/work_status_item.dart:75	-	-	-	-	-	-	-	-	-	not measured in this run
+h130	-	(onTap == other.onTap &&)	lib/work_status/work_status_item.dart:94	-	-	-	-	-	-	-	-	-	not measured in this run
+h131	-	(onTap.hashCode ^)	lib/work_status/work_status_item.dart:109	-	-	-	-	-	-	-	-	-	not measured in this run
+h132	-	(onPressed: () {)	lib/work_status/work_status_overlay.dart:119	-	-	-	-	-	-	-	-	-	not measured in this run
+h133	-	(onTap: item.onTap,)	lib/work_status/work_status_overlay.dart:162	-	-	-	-	-	-	-	-	-	not measured in this run
+h134	-	(onTap: item.onTap,)	lib/work_status/work_status_overlay.dart:289	-	-	-	-	-	-	-	-	-	not measured in this run
+h135	-	(onPressed: () => setState(() => _expanded = !_expanded),)	lib/work_status/work_status_overlay.dart:340	-	-	-	-	-	-	-	-	-	not measured in this run
+h136	-	(onPressed: action.onPressed,)	lib/work_status/work_status_overlay.dart:417	-	-	-	-	-	-	-	-	-	not measured in this run
+h137	-	(onPressed: action.onPressed,)	lib/work_status/work_status_overlay.dart:423	-	-	-	-	-	-	-	-	-	not measured in this run
+h138	-	(onPressed: () => context.read<WorkStatusCubit>().expand(item.id),)	lib/work_status/work_status_title_chips.dart:83	-	-	-	-	-	-	-	-	-	not measured in this run

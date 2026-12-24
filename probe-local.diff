@@ -1,0 +1,56 @@
+--- /dev/fd/63	2026-12-24 10:45:40.551121070 +0000
++++ integration_test/support/action_probe.dart	2026-12-24 09:55:28.922645530 +0000
+@@ -9,6 +9,8 @@
+ import 'dart:io';
+ import 'dart:ui';
+ 
++import 'package:otzaria/widgets/smart_text/smart_text_widget.dart' show ProbeSyncStats;
++import 'package:otzaria/text_book/utils/reader_build_policy.dart' show ProbeRebuildStats;
+ import 'package:flutter/foundation.dart';
+ import 'package:flutter/gestures.dart'
+     show PointerDeviceKind, kSecondaryMouseButton;
+@@ -423,6 +425,8 @@
+     FlutterTimeline.debugCollectionEnabled = true;
+     FlutterTimeline.debugReset();
+   }
++  ProbeSyncStats.reset();
++  ProbeRebuildStats.log.clear();
+   final before = ProcSnapshot.take();
+   final firstFrame = frames.all.length;
+   int? foundUs;
+@@ -472,13 +476,25 @@
+     lag.stop();
+   }
+   final after = ProcSnapshot.take();
++  probeLog('${action.name}: ${ProbeSyncStats.text()} rebuilds: ${ProbeRebuildStats.log.join(" ; ")}');
+   if (countBuilds) {
+     final timings = FlutterTimeline.debugCollect();
+     // Widget builds are named by their type; framework phases are in capitals.
+     final phaseName = RegExp(r'^[A-Z _]+$');
+-    sample.rebuilds = timings.timedBlocks
++    final built = timings.timedBlocks
+         .where((b) => !phaseName.hasMatch(b.name) && b.name != 'Animate')
+-        .length;
++        .toList();
++    sample.rebuilds = built.length;
++    final byType = <String, int>{};
++    for (final b in built) {
++      byType[b.name] = (byType[b.name] ?? 0) + 1;
++    }
++    final topTypes = byType.entries.toList()
++      ..sort((a, b) => b.value.compareTo(a.value));
++    probeLog(
++      '${action.name}: builds by type: '
++      '${topTypes.take(40).map((e) => '${e.key}=${e.value}').join(', ')}',
++    );
+     FlutterTimeline.debugCollectionEnabled = false;
+     debugProfileBuildsEnabled = false;
+   }
+@@ -497,6 +513,7 @@
+         : (endOf(drawn.last) - t0) / 1000;
+   }
+   sample.frames = after0.length;
++  probeLog('${action.name}: frame build ms: ${after0.map((f) => '${(f.buildDuration.inMicroseconds / 1000).toStringAsFixed(1)}@${((frameBuildEpochUs(f) - t0) / 1000).round()}').join(' ')}');
+   sample.over16 = after0.where((f) => f.totalSpan.inMilliseconds > 16).length;
+   sample.over50 = after0.where((f) => f.totalSpan.inMilliseconds > 50).length;
+   final maxBuild = after0.fold<int>(
