@@ -1,0 +1,6 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	98.8	scroll gemara	cold	0	114.4	14373.5		214.4	226	226	226		88700.0	1076.0	0	325364	91601	31584		214.4	4559.8	46.5	149.7	0.0	4595.5	83.7	175.0	9
+weak	1	75.5	scroll gemara	cold	0	168.5	14278.0		164.7	198	198	198		84770.0	1046.5	0	361420	93780	32036		164.7	13497.5	47.1	109.5	0.0	4368.4	101.4	190.1	4
+weak	1	99.3	scroll gemara	cold	0	153.9	13990.9		144.9	186	186	186		80590.0	1063.4	0	373160	95304	32686		144.9	4623.6	30.9	94.7	0.0	4182.6	55.9	186.1	4
+weak	1	110.2	scroll gemara	cold	0	160.0	14362.2		145.7	200	200	200		87090.0	1006.1	0	332752	94131	31731		145.7	9951.0	42.2	74.8	0.0	4440.6	64.0	189.0	3
+weak	1	105.9	scroll gemara	cold	0	138.0	14764.1		185.0	127	127	127		58670.0	1034.0	0	238476	58662	17955	PathNotFoundException: Directory listing failed, path = '/proc/11237' (OS Error: No such file or directory, errno = 2)	185.0	7120.1	40.2	122.2	0.0	3204.1	98.9	192.3	7
