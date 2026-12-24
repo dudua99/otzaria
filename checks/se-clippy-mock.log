@@ -1,0 +1,4 @@
+   Compiling search_engine v7.6.2 (/tmp/w/se/rust)
+    Checking otzaria-semantic-search v0.1.0 (https://github.com/Otzaria/otzaria-semantic-search?rev=05693cf9276e15c9bf670f7041004fd894b48408#05693cf9)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.24s
+EXIT 0

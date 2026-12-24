@@ -1,0 +1,116 @@
+diff --git a/src/indexer/index_writer.rs b/src/indexer/index_writer.rs
+index 0973d450..906ea266 100644
+--- a/src/indexer/index_writer.rs
++++ b/src/indexer/index_writer.rs
+@@ -60,6 +60,9 @@ pub struct IndexWriterOptions {
+     #[builder(default = 4)]
+     /// Defines the number of merger threads to use.
+     num_merge_threads: usize,
++    /// Runs first in every indexing, merge and segment updater thread of the
++    /// writer, for example to lower the thread's scheduling priority.
++    thread_start: Option<fn()>,
+ }
+ 
+ /// `IndexWriter` is the user entry-point to add document to an index.
+@@ -315,6 +318,7 @@ impl<D: Document> IndexWriter<D> {
+             stamper.clone(),
+             &delete_queue.cursor(),
+             options.num_merge_threads,
++            options.thread_start,
+         )?;
+ 
+         let mut index_writer = Self {
+@@ -421,10 +425,14 @@ impl<D: Document> IndexWriter<D> {
+         let mut delete_cursor = self.delete_queue.cursor();
+ 
+         let mem_budget = self.options.memory_budget_per_thread;
++        let thread_start = self.options.thread_start;
+         let index = self.index.clone();
+         let join_handle: JoinHandle<crate::Result<()>> = thread::Builder::new()
+             .name(format!("thrd-tantivy-index{}", self.worker_id))
+             .spawn(move || {
++                if let Some(start) = thread_start {
++                    start();
++                }
+                 loop {
+                     let mut document_iterator = document_receiver_clone
+                         .clone()
+@@ -2875,4 +2883,51 @@ mod tests {
+         );
+         assert!(matches!(result, Err(TantivyError::InvalidArgument(_))));
+     }
++
++    static STARTED_THREADS: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
++
++    fn record_thread_start() {
++        let name = std::thread::current()
++            .name()
++            .unwrap_or_default()
++            .to_string();
++        STARTED_THREADS.lock().unwrap().push(name);
++    }
++
++    #[test]
++    fn test_thread_start_runs_in_every_writer_thread() -> crate::Result<()> {
++        let mut schema_builder = schema::Schema::builder();
++        let text_field = schema_builder.add_text_field("text", schema::TEXT);
++        let index = Index::create_in_ram(schema_builder.build());
++        let options = IndexWriterOptions::builder()
++            .num_worker_threads(2)
++            .num_merge_threads(2)
++            .memory_budget_per_thread(MEMORY_BUDGET_NUM_BYTES_MIN)
++            .thread_start(record_thread_start)
++            .build();
++        let mut index_writer: IndexWriter = index.writer_with_options(options)?;
++        index_writer.add_document(doc!(text_field => "a"))?;
++        // A commit replaces the indexing workers: the new ones run the hook too.
++        index_writer.commit()?;
++        index_writer.add_document(doc!(text_field => "b"))?;
++        index_writer.commit()?;
++        index_writer.wait_merging_threads()?;
++        let mut started = STARTED_THREADS.lock().unwrap().clone();
++        started.sort();
++        assert_eq!(
++            started,
++            [
++                "merge_thread_0",
++                "merge_thread_1",
++                "segment_updater",
++                "thrd-tantivy-index0",
++                "thrd-tantivy-index1",
++                "thrd-tantivy-index2",
++                "thrd-tantivy-index3",
++                "thrd-tantivy-index4",
++                "thrd-tantivy-index5",
++            ]
++        );
++        Ok(())
++    }
+ }
+diff --git a/src/indexer/segment_updater.rs b/src/indexer/segment_updater.rs
+index 7eff8c58..49ecbf80 100644
+--- a/src/indexer/segment_updater.rs
++++ b/src/indexer/segment_updater.rs
+@@ -297,12 +297,14 @@ impl SegmentUpdater {
+         stamper: Stamper,
+         delete_cursor: &DeleteCursor,
+         num_merge_threads: usize,
++        thread_start: Option<fn()>,
+     ) -> crate::Result<SegmentUpdater> {
+         let segments = index.searchable_segment_metas()?;
+         let segment_manager = SegmentManager::from_segments(segments, delete_cursor);
+         let pool = ThreadPoolBuilder::new()
+             .thread_name(|_| "segment_updater".to_string())
+             .num_threads(1)
++            .start_handler(move |_| thread_start.iter().for_each(|start| start()))
+             .build()
+             .map_err(|_| {
+                 crate::TantivyError::SystemError(
+@@ -312,6 +314,7 @@ impl SegmentUpdater {
+         let merge_thread_pool = ThreadPoolBuilder::new()
+             .thread_name(|i| format!("merge_thread_{i}"))
+             .num_threads(num_merge_threads)
++            .start_handler(move |_| thread_start.iter().for_each(|start| start()))
+             .panic_handler(move |panic| {
+                 // We don't print the panic content itself,
+                 // it is already printed during the unwinding

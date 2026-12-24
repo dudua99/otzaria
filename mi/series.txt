@@ -1,0 +1,3 @@
+B1 20:05:24   [action-probe] 20:00:05.530 indexing: IndexingInProgress 13/8372   [action-probe] 20:05:08.566 indexing idle 300s: 17 -> 1960 
+P1 20:11:04   [action-probe] 20:05:41.778 indexing: IndexingInProgress 4/8372   [action-probe] 20:10:44.669 indexing idle 300s: 17 -> 1956 
+SERIES_DONE

@@ -1,0 +1,49 @@
+scenario=integration_test/action_probe/qa3_test.dart cpu=weak (cgroup-v1 cpu.cfs_quota_us=40000/100000 cpuset=0 memory=4G; raster thread and LP_NUM_THREADS=3 llvmpipe workers outside the quota (cpus 1-3)) data=real release=v44-20261218123905 runs=1 warm=1
+machine: 4 cpus,  Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+commit: 50143c7e20785b034993e23b5f72d89ef51888c0 dirty=yes
+run 1: exit 0 after 204 s (log /tmp/w/m1/S-B.work/run-1/app.log)
+  [action-probe] 19:07:50.027 app up in 687 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu/action_probe_weak; calibration 88.0 ms, library /tmp/w/m1/S-B.work/run-1/home/.local/share/otzaria/books
+  [action-probe] 19:08:02.083 semantics enabled: true
+  [action-probe] 19:08:02.083 idle 2 s: 0 frames; builds: 
+  [action-probe] 19:08:02.085 scroll gemara: setup
+  [action-probe] 19:08:03.594 indexing: IndexingInProgress 5/8372
+  [action-probe] 19:08:09.532 scroll gemara: act
+  [action-probe] 19:08:25.378 scroll gemara: scrolled 409 wheel events, from item 0 to 802
+  [action-probe] 19:08:25.380 indexing after scroll: IndexingInProgress 90/8372
+  [action-probe] 19:08:43.127 scroll gemara: r3 
+  [action-probe] 19:08:44.052 scroll gemara cold#0 reaction=117.755 content=15981.117 quiet=null block=187.284 cpu=95360.0 lag=187.284@7773.079 run=30.164 wait=126.732 throttled=0.0 ui_cpu=4298.9 build=88.976 raster=138.79 
+  [action-probe] 19:08:44.053 scroll gemara: setup
+  [action-probe] 19:08:44.056 indexing: IndexingInProgress 407/8372
+  [action-probe] 19:08:46.388 scroll gemara: act
+  [action-probe] 19:09:00.781 scroll gemara: scrolled 409 wheel events, from item 0 to 802
+  [action-probe] 19:09:00.787 indexing after scroll: IndexingInProgress 487/8372
+  [action-probe] 19:09:08.072 screen texts: ברכות | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות | ברכות,  | דף טז. | 6% | אינדוקס ספרים | התוכנה בתהליך אינדוקס | התקדמות: 524/8372 | השהה | מצב חסכוני
+  [action-probe] 19:09:08.074 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) · נוכחי: שולחן עבודה 1 | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה | ההשהיה נכנסת לתוקף בסיום הספר הנוכחי | מאט את האינדוקס ומפחית את העומס על המחשב | סגור את החלונית: האינדקס ימשיך לפעול
+  [action-probe] 19:09:08.138 scroll gemara: r3 
+  [action-probe] 19:09:09.124 scroll gemara warm#1 reaction=144.97 content=14588.477 quiet=null block=153.162 cpu=61730.0 lag=153.162@11166.621 run=35.789 wait=118.681 throttled=0.0 ui_cpu=3095.423 build=63.615 raster=145.173 PathNotFoundException: Directory listing failed, path = '/proc/12335' (OS Error: No such file or directory, errno = 2)
+  [action-probe] 19:09:09.149 open text book: setup
+  [action-probe] 19:09:13.069 open text book: indexing IndexingInProgress 524/8372
+  [action-probe] 19:09:13.827 open text book: act
+  [action-probe] 19:09:29.295 open text book cold#0 reaction=274.207 content=470.855 quiet=null block=242.028 cpu=22900.0 lag=242.028@399.843 run=49.798 wait=148.409 throttled=0.0 ui_cpu=1044.136 build=75.96 raster=136.172 
+  [action-probe] 19:09:29.296 open text book: setup
+  [action-probe] 19:09:32.405 open text book: indexing IndexingInProgress 540/8372
+  [action-probe] 19:09:32.769 open text book: act
+  [action-probe] 19:09:48.367 open text book warm#1 reaction=175.399 content=363.845 quiet=null block=124.846 cpu=24950.0 lag=124.846@2982.577 run=11.17 wait=36.321 throttled=0.0 ui_cpu=1186.323 build=111.671 raster=143.687 
+  [action-probe] 19:09:48.368 find-ref typing: setup
+  [action-probe] 19:09:50.599 find-ref typing: indexing IndexingInProgress 575/8372
+  [action-probe] 19:09:55.208 find-ref typing: act
+  [action-probe] 19:10:12.854 find-ref typing cold#0 reaction=300.539 content=300.539 quiet=null block=276.048 cpu=34070.0 lag=276.048@698.851 run=57.681 wait=210.523 throttled=0.0 ui_cpu=1161.276 build=58.077 raster=217.214 
+  [action-probe] 19:10:12.859 find-ref typing: setup
+  [action-probe] 19:10:13.994 find-ref typing: indexing IndexingInProgress 772/8372
+  [action-probe] 19:10:14.360 find-ref typing: act
+  [action-probe] 19:10:30.659 find-ref typing warm#1 reaction=442.302 content=442.302 quiet=null block=273.674 cpu=33260.0 lag=273.674@275.674 run=56.069 wait=213.773 throttled=0.0 ui_cpu=1105.094 build=3.109 raster=221.748 
+  [action-probe] 19:10:30.660 search results: setup
+  [action-probe] 19:10:33.126 search results: indexing IndexingInProgress 856/8372
+  [action-probe] 19:10:34.448 search results: act
+  [action-probe] 19:10:50.076 search results cold#0 reaction=436.809 content=678.66 quiet=null block=123.869 cpu=35030.0 lag=123.869@125.869 run=38.628 wait=84.688 throttled=0.0 ui_cpu=1422.27 build=71.957 raster=223.227 
+  [action-probe] 19:10:50.077 search results: setup
+  [action-probe] 19:10:55.957 search results: indexing IndexingInProgress 1124/8372
+  [action-probe] 19:10:56.008 search results: act
+  [action-probe] 19:11:12.411 search results warm#1 reaction=705.116 content=1299.588 quiet=null block=387.593 cpu=36720.0 lag=387.593@389.593 run=82.828 wait=297.303 throttled=0.0 ui_cpu=1470.12 build=144.739 raster=165.573 
+  [action-probe] 19:11:12.418 done
+results: /tmp/w/m1/S-B.tsv

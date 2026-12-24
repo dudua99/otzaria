@@ -1,0 +1,185 @@
+    Checking memchr v2.8.3
+   Compiling libc v0.2.189
+    Checking cfg-if v1.0.4
+    Checking serde_core v1.0.229
+    Checking zerocopy v0.8.55
+    Checking regex-syntax v0.8.11
+   Compiling jobserver v0.1.35
+   Compiling cc v1.4.0
+    Checking serde v1.0.229
+    Checking futures-sink v0.3.33
+    Checking pin-project-lite v0.2.17
+    Checking futures-core v0.3.33
+    Checking futures-channel v0.3.33
+    Checking once_cell v1.21.4
+    Checking futures-task v0.3.33
+    Checking futures-io v0.3.33
+    Checking slab v0.4.12
+    Checking byteorder v1.5.0
+   Compiling typenum v1.20.1
+   Compiling zstd-sys v2.1.2+zstd.1.5.7
+    Checking futures-util v0.3.33
+   Compiling generic-array v0.14.7
+    Checking crossbeam-utils v0.8.22
+    Checking deranged v0.5.8
+    Checking aho-corasick v1.1.4
+    Checking log v0.4.33
+    Checking num-conv v0.2.2
+    Checking powerfmt v0.2.0
+    Checking stable_deref_trait v1.2.1
+    Checking time-core v0.1.9
+    Checking ownedbytes v0.9.0 (file:///tmp/w/tantivy?rev=594bfee28c5656f0319b22617f551e553c18da82#594bfee2)
+    Checking regex-automata v0.4.16
+    Checking time v0.3.54
+    Checking crunchy v0.2.4
+    Checking getrandom v0.3.4
+    Checking either v1.17.0
+    Checking bitflags v2.13.1
+    Checking rand_core v0.9.5
+    Checking bitpacking v0.9.3
+    Checking crossbeam-epoch v0.9.20
+    Checking zmij v1.0.23
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+    Checking ppv-lite86 v0.2.21
+    Checking tantivy-common v0.27.0 (file:///tmp/w/tantivy?rev=594bfee28c5656f0319b22617f551e553c18da82#594bfee2)
+    Checking itoa v1.0.18
+    Checking utf8-ranges v1.0.5
+    Checking adler2 v2.0.1
+    Checking linux-raw-sys v0.12.1
+    Checking gimli v0.32.3
+    Checking regex v1.13.1
+    Checking rustix v1.1.4
+    Checking miniz_oxide v0.8.9
+   Compiling libsqlite3-sys v0.30.1
+    Checking tantivy-fst v0.5.0 (/tmp/w/se/rust/vendor/tantivy-fst)
+    Checking serde_json v1.0.151
+    Checking rand_chacha v0.9.0
+    Checking addr2line v0.25.1
+   Compiling digest v0.10.7
+    Checking crossbeam-deque v0.8.7
+    Checking num-traits v0.2.19
+    Checking tantivy-bitpacker v0.27.0 (file:///tmp/w/tantivy?rev=594bfee28c5656f0319b22617f551e553c18da82#594bfee2)
+    Checking ahash v0.8.12
+    Checking getrandom v0.4.3
+    Checking typeid v1.0.3
+    Checking object v0.37.3
+    Checking itertools v0.14.0
+   Compiling dart-sys v4.1.5
+    Checking rustc-demangle v0.1.28
+    Checking murmurhash32 v0.4.0
+    Checking utf8parse v0.2.2
+    Checking foldhash v0.2.0
+    Checking smallvec v1.15.2
+    Checking minimal-lexical v0.2.1
+   Compiling md-5 v0.10.6
+    Checking hashbrown v0.17.2
+    Checking nom v7.1.3
+    Checking anstyle-parse v1.0.0
+    Checking tantivy-stacker v0.27.0 (file:///tmp/w/tantivy?rev=594bfee28c5656f0319b22617f551e553c18da82#594bfee2)
+    Checking thiserror v2.0.19
+    Checking ordered-float v5.3.0
+    Checking erased-serde v0.4.10
+    Checking backtrace v0.3.76
+    Checking hashbrown v0.14.5
+    Checking rayon-core v1.13.0
+    Checking rand v0.9.5
+    Checking crc32fast v1.5.0
+    Checking anyhow v1.0.104
+    Checking futures-executor v0.3.33
+    Checking num_cpus v1.17.0
+    Checking memmap2 v0.9.11
+    Checking jiff-core v0.1.0
+    Checking anstyle v1.0.14
+    Checking allocator-api2 v0.2.21
+    Checking equivalent v1.0.2
+    Checking fnv v1.0.7
+    Checking atomic v0.5.3
+    Checking downcast-rs v2.0.2
+    Checking colorchoice v1.0.5
+    Checking foldhash v0.1.5
+    Checking fastrand v2.5.0
+    Checking inventory v0.3.24
+    Checking fastdivide v0.4.2
+    Checking anstyle-query v1.1.5
+    Checking cpufeatures v0.2.17
+    Checking tinyvec v1.13.3
+    Checking is_terminal_polyfill v1.70.2
+    Checking anstream v1.0.0
+    Checking unicode-normalization v0.1.26
+    Checking sha2 v0.10.9
+    Checking typetag v0.2.23
+    Checking tempfile v3.27.0
+    Checking jiff v0.2.35
+    Checking hashbrown v0.15.5
+    Checking allo-isolate v0.1.27
+    Checking tantivy-query-grammar v0.27.0 (file:///tmp/w/tantivy?rev=594bfee28c5656f0319b22617f551e553c18da82#594bfee2)
+   Compiling zstd-safe v8.2.0
+   Compiling flutter_rust_bridge_macros v2.13.0
+    Checking futures v0.3.33
+    Checking threadpool v1.8.1
+    Checking hashlink v0.9.1
+    Checking rayon v1.12.0
+    Checking zstd v0.14.3
+    Checking bon v3.9.3
+    Checking lru v0.18.5
+    Checking tantivy-sstable v0.27.0 (file:///tmp/w/tantivy?rev=594bfee28c5656f0319b22617f551e553c18da82#594bfee2)
+    Checking portable-atomic v1.14.0
+    Checking tantivy-columnar v0.27.0 (file:///tmp/w/tantivy?rev=594bfee28c5656f0319b22617f551e553c18da82#594bfee2)
+    Checking uuid v1.24.0
+    Checking fs4 v0.13.1
+    Checking env_filter v2.0.0
+    Checking arc-swap v1.9.2
+    Checking measure_time v0.9.0
+    Checking crossbeam-channel v0.5.16
+    Checking tokio v1.53.1
+    Checking serde-tuple-vec-map v1.0.1
+    Checking sketches-ddsketch v0.4.0
+    Checking tantivy-tokenizer-api v0.7.0 (file:///tmp/w/tantivy?rev=594bfee28c5656f0319b22617f551e553c18da82#594bfee2)
+   Compiling search_engine v7.6.2 (/tmp/w/se/rust)
+    Checking lazy_static v1.5.0
+    Checking census v0.4.2
+    Checking levenshtein_automata v0.2.1
+    Checking lz4_flex v0.14.2
+    Checking unwrap-infallible v1.0.0
+    Checking htmlescape v0.3.1
+    Checking fallible-streaming-iterator v0.1.9
+    Checking datasketches v0.5.0
+    Checking oneshot v0.1.13
+    Checking base64 v0.23.1
+    Checking rustc-hash v2.1.3
+    Checking fallible-iterator v0.3.0
+    Checking tantivy v0.27.0 (file:///tmp/w/tantivy?rev=594bfee28c5656f0319b22617f551e553c18da82#594bfee2)
+    Checking env_logger v0.11.11
+    Checking rusqlite v0.32.1
+    Checking lru v0.12.5
+    Checking flutter_rust_bridge v2.13.0
+    Checking otzaria-semantic-search v0.1.0 (https://github.com/Otzaria/otzaria-semantic-search?rev=05693cf9276e15c9bf670f7041004fd894b48408#05693cf9)
+    Checking unicode-segmentation v1.13.3
+    Checking bit-vec v0.8.0
+    Checking bit-set v0.8.0
+    Checking unicode-normalization-alignments v0.1.12
+    Checking fancy-regex v0.14.0
+warning: method `ensure_semantic_projection` is never used
+     --> src/api/search_engine.rs:12988:19
+      |
+ 6369 | impl SearchEngine {
+      | ----------------- method in this implementation
+...
+12988 |     pub(crate) fn ensure_semantic_projection(
+      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+      = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated function `plain` is never used
+   --> src/note_spans.rs:439:19
+    |
+423 | impl DisplayText {
+    | ---------------- associated function in this implementation
+...
+439 |     pub(crate) fn plain(text: String) -> Self {
+    |                   ^^^^^
+
+warning: `search_engine` (lib test) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 51.50s
+EXIT 0

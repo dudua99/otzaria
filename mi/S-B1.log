@@ -1,0 +1,15 @@
+scenario=integration_test/action_probe/qa3_test.dart cpu=weak (cgroup-v1 cpu.cfs_quota_us=40000/100000 cpuset=0 memory=4G; raster thread and LP_NUM_THREADS=3 llvmpipe workers outside the quota (cpus 1-3)) data=real release=v44-20261218123905 runs=1 warm=0
+machine: 4 cpus,  Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+commit: 50143c7e20785b034993e23b5f72d89ef51888c0 dirty=yes
+run 1: exit 0 after 334 s (log /tmp/w/mi/S-B.work/run-1/app.log)
+  [action-probe] 19:59:51.435 app up in 659 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu/action_probe_weak; calibration 56.8 ms, library /tmp/w/mi/S-B.work/run-1/home/.local/share/otzaria/books
+  [action-probe] 20:00:03.491 semantics enabled: true
+  [action-probe] 20:00:03.491 idle 2 s: 0 frames; builds: 
+  [action-probe] 20:00:03.493 scroll gemara: setup
+  [action-probe] 20:00:05.530 indexing: IndexingInProgress 13/8372
+  [action-probe] 20:00:08.494 scroll gemara: act
+  [action-probe] 20:05:08.566 indexing idle 300s: 17 -> 1960
+  [action-probe] 20:05:23.783 scroll gemara: r3 
+  [action-probe] 20:05:24.784 scroll gemara cold#0 reaction=638.687 content=300238.456 quiet=null block=91.309 cpu=522260.0 lag=91.309@116396.201 run=3.351 wait=2.954 throttled=0.0 ui_cpu=17124.604 build=13.376 raster=185.183 
+  [action-probe] 20:05:24.789 done
+results: /tmp/w/mi/S-B.tsv

@@ -1,0 +1,12 @@
+Diff in /tmp/w/tantivy/src/indexer/index_writer.rs:2887:
+     static STARTED_THREADS: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+ 
+     fn record_thread_start() {
+[31m-        let name = std::thread::current().name().unwrap_or_default().to_string();
+[m[32m+        let name = std::thread::current()
+[m[32m+            .name()
+[m[32m+            .unwrap_or_default()
+[m[32m+            .to_string();
+[m         STARTED_THREADS.lock().unwrap().push(name);
+     }
+ 
