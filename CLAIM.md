@@ -22,3 +22,4 @@ done so far (add):
 - 20 strip pictures dev = branch byte-identical (widget renders, sha256 in wip)
 - QA commit 168c68a7e pushed to perf/tab-switch-rebuilds-btn-tabs2: +2 tests (context menu close-after, middle click, click index, Ctrl click on a NOT rebuilt item)
 next: wait /tmp/w/pmeasure.sh (normal 5+5, weak 3+3), summarize with summ.py from prbody/btn-tabs2-fix, write prbody/btn-tabs2-qa
+heartbeat: 2026-12-24T15:57:27Z (loop)
