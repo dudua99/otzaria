@@ -1,0 +1,9 @@
+{"cand": ["B", "QT_8bit", 8, "rand", false, "cov", 0], "filter_windows": 3006, "10": {"today": 0.9888, "cand": 0.9935, "diff": 0.0047, "ci95": 0.0022}, "80": {"today": 0.9914, "cand": 0.9949, "diff": 0.0035, "ci95": 0.0006}}
+{"cand": ["sq", "QT_8bit", "minmax", 0.0, false, "rand"], "filter_windows": 3006, "10": {"today": 0.9888, "cand": 0.992, "diff": 0.0032, "ci95": 0.0023}, "80": {"today": 0.9914, "cand": 0.9937, "diff": 0.0023, "ci95": 0.0006}}
+{"cand": ["mixed", 232, "pca", true], "filter_windows": 3006, "10": {"today": 0.9888, "cand": 0.986, "diff": -0.0028, "ci95": 0.0026}, "80": {"today": 0.9914, "cand": 0.9905, "diff": -0.0009, "ci95": 0.0007}}
+{"cand": ["mixed", 240, "pca", true], "filter_windows": 3006, "10": {"today": 0.9888, "cand": 0.9861, "diff": -0.0027, "ci95": 0.0025}, "80": {"today": 0.9914, "cand": 0.9909, "diff": -0.0005, "ci95": 0.0007}}
+{"cand": ["B", "QT_8bit", 8, "rand", false, "cov", 0], "filter_windows": 3006, "10": {"today": 0.9888, "cand": 0.9935, "diff": 0.0047, "ci95": 0.0022}, "80": {"today": 0.9914, "cand": 0.9949, "diff": 0.0035, "ci95": 0.0006}}
+{"cand": ["sq", "QT_8bit", "minmax", 0.0, false, "rand"], "filter_windows": 3006, "10": {"today": 0.9888, "cand": 0.992, "diff": 0.0032, "ci95": 0.0023}, "80": {"today": 0.9914, "cand": 0.9937, "diff": 0.0023, "ci95": 0.0006}}
+{"cand": ["mixed", 232, "pca", true], "filter_windows": 3006, "10": {"today": 0.9888, "cand": 0.986, "diff": -0.0028, "ci95": 0.0026}, "80": {"today": 0.9914, "cand": 0.9905, "diff": -0.0009, "ci95": 0.0007}}
+{"cand": ["mixed", 240, "pca", true], "filter_windows": 3006, "10": {"today": 0.9888, "cand": 0.9861, "diff": -0.0027, "ci95": 0.0025}, "80": {"today": 0.9914, "cand": 0.9909, "diff": -0.0005, "ci95": 0.0007}}
+{"cand": ["mixed", 224, "pca", true], "filter_windows": 3006, "10": {"today": 0.9888, "cand": 0.9862, "diff": -0.0026, "ci95": 0.0027}, "80": {"today": 0.9914, "cand": 0.9901, "diff": -0.0013, "ci95": 0.0007}}

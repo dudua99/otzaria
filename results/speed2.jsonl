@@ -1,0 +1,3 @@
+{"qtype": "QT_8bit", "bytes": 256, "opt": "OPTIMIZE DD AVX2 AVX512 AVX512_SPR AVX512_VPOPCNT ", "ms_per_query_95810_codes_runs": [1.736, 1.458, 1.643, 1.585, 1.4], "median": 1.585}
+{"qtype": "QT_6bit", "bytes": 192, "opt": "OPTIMIZE DD AVX2 AVX512 AVX512_SPR AVX512_VPOPCNT ", "ms_per_query_95810_codes_runs": [3.116, 3.257, 3.138, 3.155, 3.049], "median": 3.138}
+{"qtype": "QT_4bit", "bytes": 128, "opt": "OPTIMIZE DD AVX2 AVX512 AVX512_SPR AVX512_VPOPCNT ", "ms_per_query_95810_codes_runs": [3.572, 3.411, 3.539, 3.547, 3.631], "median": 3.547}
