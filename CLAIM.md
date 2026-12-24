@@ -23,3 +23,8 @@ wip: wip/fix-btn-click300d (code: tests fdfe95a66 + change 5be6b80d0 on branch p
 next: collect xdo results -> prbody/btn-click300d-fix (BODY draft ready)
 heartbeat: 2026-12-24T21:12:02Z (loop)
 heartbeat: 2026-12-24T21:27:05Z (loop)
+2026-12-24T21:29:29Z progress:
+ - weak real double clicks round 1: dev 96/100 (lost gaps 60,67,69,133), branch 97/100 (lost 64,142,147). Saved wip/fix-btn-click300d-2 c909f33d6 (click300d/*.results).
+ - related suites (101 files): branch 2296 pass / 3 skip / 0 fail; new tests on dev: 18 fail (all immediacy), multi-select end-state tests pass on dev.
+ - running round 2 (dev 100 + branch 100).
+next: round 2 results -> prbody/btn-click300d-fix (drafts in wip click300d/BODY.md)
