@@ -1,0 +1,5 @@
+2026-12-24T18:14:10.126622Z db ready 4677 ms size 4623663104
+2026-12-24T18:17:25.317314Z step 42-43:4424515584 195093 ms applied=1 size 4623663104 -> 4424450048 (x1.0000 of fresh 4424515584) compact=true hash MATCH new=false stages={downloading/null: 84, applying/null: 87, applying/preflight: 633, applying/attach: 635, applying/migrations: 755, applying/upserts: 764, applying/deletes: 6417, applying/verifyToHash: 10635, applying/commit: 98085, refreshing/null: 99788, applying/verifyDeferred: 99788, applying/compact: 99834, done/null: 110328}
+2026-12-24T18:17:29.498376Z kept copy at /tmp/w/sg/e2e43.db
+2026-12-24T18:20:40.828370Z step 43-44:4441571328 191242 ms applied=1 size 4424450048 -> 4628381696 (x1.0421 of fresh 4441571328) compact=false hash MATCH new=false stages={downloading/null: 67, applying/null: 67, applying/preflight: 74, applying/attach: 75, applying/migrations: 236, applying/upserts: 245, applying/deletes: 9353, applying/verifyToHash: 15111, applying/commit: 101404, refreshing/null: 104158, applying/verifyDeferred: 104158, done/null: 104185}
+2026-12-24T18:20:40.829681Z error log: -

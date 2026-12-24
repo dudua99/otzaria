@@ -5231,6 +5231,12 @@ void main() {
           dbPathProvider: () => dbPath,
           dataRootProvider: () async => tmp.path,
           nowTimestamp: () => '2026-12-24T00:00:00Z',
+          diskSpaceProvider: env['SG_FAKE_FREE'] == null
+              ? null
+              : (_) async => DiskSpaceInfo(
+                  volumeId: 'V:',
+                  freeBytes: int.parse(env['SG_FAKE_FREE']!),
+                ),
         ).applyDeltaPlan(
           plan,
           onProgress: (e) {

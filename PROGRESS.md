@@ -19,3 +19,5 @@ Not done yet: cuts (kill -9 / disk full / holder), weak timing + reader latency 
 - readbench.py swollen43 vs compact43, 12 rounds alternating order, 20 books, cold (fadvise DONTNEED) + warm: readbench1.json. Equal within noise (cold toc 110.8 vs 108.6, page 10.6 vs 9.8, commentary 18.8 vs 17.4 ms per 20 books; warm 86.2/2.03/3.21 vs 83.1/2.09/3.31).
 - bookscan.py (3 biggest books, all lines + link count), 8 rounds: cold 240.0 vs 237.7, warm 183.8 vs 187.3 ms median.
 - Running: qa_e2e_test.dart = the real chain through LibraryUpdateRepository.applyDeltaPlan (real gate, real disk space, fullDbSizeProbe = fresh size), 42-43 then 43-44.
+- DONE 18:22Z e2e via applyDeltaPlan (e2e-u1.log): v42 -> 42-43: commit at 98 s, verifyDeferred, compact 10.5 s, size 4,623,663,104 -> 4,424,450,048 (x1.0000 of fresh v43), hash MATCH, no .new; 43-44 on the compacted file: hash MATCH, 4,628,381,696 (x1.0421), compact=false (below 1.08). Error log has no 'Library Update' line.
+- Running existing tests br then dev (runtests.sh). Next: weak copy (qa_weak_test.dart under cgroup cpu 40% of 1 core + blkio 100 MB/s), cuts.
