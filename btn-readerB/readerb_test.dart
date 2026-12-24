@@ -43,6 +43,19 @@ Future<void> _reader(ProbeContext c, [String title = 'בראשית']) async {
 
 const _bigBook = 'מיקרופדיה תלמודית';
 
+ProbeAction _reportIn(String title) => ProbeAction(
+  'report eq $title',
+  setup: (c) async {
+    await _reader(c, title);
+    await c.rightClick(_line(3));
+    await c.waitFor(() => find.text('העתקה').evaluate().isNotEmpty, 'menu');
+    await c.settle();
+  },
+  act: (c) => c.tap(find.text('דווח על טעות בספר').last),
+  expect: (c) => find.byType(Dialog),
+  reset: _closeOverlays,
+);
+
 Future<void> _menuBig(ProbeContext c) async {
   await _reader(c, _bigBook);
   await c.rightClick(_line(3));
@@ -116,6 +129,8 @@ final actions = <ProbeAction>[
     expect: (c) => find.byType(Dialog),
     reset: _closeOverlays,
   ),
+  for (final t in ['כף החיים על שולחן ערוך אורח חיים', 'בית יוסף', 'משנה ברורה', 'ערוך השולחן', 'שולחן ערוך, אורח חיים', 'ספר החינוך'])
+    _reportIn(t),
 ];
 
 void main() => runActionProbe(actions);
