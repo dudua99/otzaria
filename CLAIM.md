@@ -30,3 +30,5 @@ heartbeat: 2026-12-24T16:04:48Z (loop)
 progress 2026-12-24T16:10:00Z: commentary 'open commentary panel' normal: rebuilds 9,418 -> 7,054 (-25%), ReaderLineBlock 194 -> 0. BUT ui_cpu/cpu medians higher after (quiet not reached in 3/5 runs) -> suspect background warming in the window (setup did not wait); re-measuring with warmed setup (chain3: before-comm2/after-comm2). Must be resolved before READY (quality rule: idle CPU may not grow).
 heartbeat: 2026-12-24T16:19:51Z (loop)
 heartbeat: 2026-12-24T16:34:53Z (loop)
+progress 2026-12-24T16:36:22Z: weak warmed (before/after-weak2): open nav panel rebuilds 14,912 -> 12,487 (-16%), ReaderLineBlock 168 -> 0; times within noise. commentary warmed (comm2): rebuilds 8,641 -> 6,647 (-23%), lines 163 -> 0; the CPU tail (quiet NONE) appears on BOTH sides (pooled ui_cpu median 485 before / 268 after) -> not a regression.
+added probe action 'drag nav panel edge' (m/nav_test.dart; 40 width changes, one per frame). running chain4: drag normal+weak after, then before. tests (91 files importing combined/text_book screen) running on branch, nice 19 core 3.

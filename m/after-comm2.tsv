@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	36.8	open commentary panel	cold	0	140.4	140.4		43.6	6	6	6		3030.0	896.2	0	20	48203	14599		43.6	273.6	14.8	12.1	0.0	1053.4	18.7	130.0	0
+normal	1	36.8	open commentary panel	warm	1	95.0	95.0	4033.7	76.3	7	7	7		2210.0	893.9	0	36	13541	4015		76.3	172.4	18.9	43.4	0.0	332.4	38.1	126.9	0
+normal	1	36.8	open commentary panel	builds	2	112.1	112.1	1297.8	49.5	7	7	7	6647	2050.0	916.6	0	0	4644	1289		49.5	79.4	23.2	23.8	0.0	192.3	40.9	131.2	0
+normal	2	37.3	open commentary panel	cold	0	112.5	112.5	1902.1	47.3	7	7	7		2100.0	895.7	0	32	6608	1893		47.3	81.1	20.6	22.9	0.0	225.0	45.0	128.5	0
+normal	2	37.3	open commentary panel	warm	1	135.6	135.6	2213.9	108.8	6	6	6		1850.0	904.4	0	24	7614	2187		108.8	248.3	2.8	0.0	0.0	214.4	14.9	137.4	1
+normal	2	37.3	open commentary panel	builds	2	88.9	88.9	1271.9	55.6	7	7	7	6655	1970.0	908.7	0	0	4630	1287		55.6	145.7	23.1	20.1	0.0	170.7	36.3	127.5	0
+normal	3	37.1	open commentary panel	cold	0	181.8	181.8	1646.0	135.3	6	6	6		1900.0	886.6	0	0	5586	1565		135.3	694.0	9.3	0.0	0.0	184.0	23.8	155.2	1
+normal	3	37.1	open commentary panel	warm	1	165.2	165.2	2225.3	87.9	6	6	6		1810.0	913.6	0	16	7798	2273		87.9	368.3	3.0	0.0	0.0	208.2	17.4	140.8	0
+normal	3	37.1	open commentary panel	builds	2	100.4	100.4	1297.9	119.7	7	7	7	6655	1960.0	925.8	0	0	4548	1251		119.7	677.9	6.8	3.4	0.0	168.8	23.2	111.6	1
+normal	4	37.0	open commentary panel	cold	0	113.5	113.5		57.5	7	7	7		3500.0	901.4	0	24	47929	14505		57.5	80.9	27.1	23.9	0.0	1161.7	26.6	136.1	0
+normal	4	37.0	open commentary panel	warm	1	128.4	128.4	7771.8	103.4	6	6	6		2430.0	901.8	0	28	25405	7627		103.4	235.7	3.1	0.0	0.0	625.2	20.4	127.4	1
+normal	4	37.0	open commentary panel	builds	2	103.6	103.6	3209.9	132.3	6	6	6	6256	2150.0	885.5	0	28	10483	3059		132.3	742.1	5.8	3.6	0.0	317.0	53.6	159.5	1
+normal	5	54.5	open commentary panel	cold	0	120.8	120.8	9649.9	118.4	7	7	7		2730.0	919.8	0	24	31126	9374		118.4	719.2	9.7	2.6	0.0	701.7	26.7	119.6	1
+normal	5	54.5	open commentary panel	warm	1	166.8	166.8	3151.8	122.1	6	6	6		1980.0	930.6	0	24	10546	3096		122.1	686.8	8.2	4.3	0.0	267.7	19.1	147.8	1
+normal	5	54.5	open commentary panel	builds	2	174.9	174.9	6505.2	32.9	6	6	6	6232	2370.0	926.8	0	16	21391	6419		32.9	473.8	13.0	16.2	0.0	498.3	29.9	150.1	0
