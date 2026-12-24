@@ -97,3 +97,11 @@ integration_test`); they never enter your branch. The tool itself gets no PR for
   repairs 'in-book search'. Push such repairs as fast-forward commits to `perf/action-probe-btn`.
 - An empty heading tree in the open reader can mean that the read FAILED (loadBookTocFallback → []), not that the book has no headings
   (found by the QA of btn-toc). Pattern 1 therefore: use the reader's list only when it is not empty, else read as before.
+
+## 8. When is a unit really finished (24.12, coordinator — after btn-reader and btn-tabs came back too early)
+- An action over budget (UI block > 50 ms on weak) may not end as "SCOUT DONE" until ≥80% of its widgets/time has an owner by name (file:line).
+  "4,291 widgets, the strip is 9% of it" leaves the real question open. Count by widget type + nearest known ancestor, then explain.
+- "It needs a structural change" is not a reason to stop when the action is a daily one (open book, switch tab, scroll, search, open a menu):
+  you have 3 hours, do it in small commits with count tests. Stop only when equality can not be proven, or an open PR holds the lines.
+- Files not read stay in FILES.tsv as "no": then the VERDICT is `PARTIAL`, not `SCOUT DONE`, and says from which file to continue.
+- Before you end: kill your heartbeat loop (btn-findref's went on after "done").
