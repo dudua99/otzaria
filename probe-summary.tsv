@@ -1,0 +1,9 @@
+cpu	side	action	samples	launches	ui_block_ms	max_build_ms	ui_cpu_ms	reaction_ms	rss_mb	widgets
+normal	dev	links submenu	16	4	559.0	377.5	703.5	501.5	1041.8	72609
+normal	branch	links submenu	16	4	254.7	208.3	375.4	294.8	989.5	34965/34975
+normal	dev	commentators submenu	19	4	34.8	19.7	122.9	101.4	888.9	6403/6423
+normal	branch	commentators submenu	16	4	26.4	15.6	105.8	93.8	881.1	4736/4746/4756
+weak	dev	links submenu	16	4	2561.2	1996.0	701.5	2220.7	1036.2	72753
+weak	branch	links submenu	16	4	1266.9	1087.8	465.9	1191.7	980.5	34955
+weak	dev	commentators submenu	16	4	103.7	57.2	142.7	164.1	878.2	6363/6383/6403
+weak	branch	commentators submenu	16	4	89.2	20.8	112.0	153.0	879.9	4726/4736

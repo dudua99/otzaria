@@ -1,0 +1,12 @@
+file	lines	read	found
+packages/otzaria_context_menu/lib/src/context_menu_entries.dart	447	yes	_buildSubmenuChildren בונה כל שורה ככפתור מלא (MenuItemButton + עטיפת ריחוף + הדגשת מקלדת) — השינוי כאן
+packages/otzaria_context_menu/lib/src/lazy_submenu_button.dart	213	yes	הילדים נבנים ב-post-frame אחרי פתיחת התפריט הראשי, לא בפתיחת תת-התפריט; רענון stream בונה מחדש
+packages/otzaria_context_menu/lib/src/submenu_button.dart	289	yes	SubmenuButton של Flutter; אין שינוי
+packages/otzaria_context_menu/lib/src/menu_rows.dart	392	yes	buildAppMenuRowContent / buildAppSubmenuItemStyle; מדידה במנות (_kLabelsPerMeasurement) משמשת רק את AppPopupMenu
+packages/otzaria_context_menu/lib/src/menu_metrics.dart	99	yes	-
+packages/otzaria_context_menu/lib/src/menu_keyboard.dart	654	partial(1-420)	_KbHighlight קורא showOnScreen לשורה שנבחרה — עובד גם על השורה המצוירת
+packages/otzaria_context_menu/lib/src/context_menu_region.dart	755	partial	part files; debugKeyboardActiveId
+lib/widgets/misc/link_context_menu_entry.dart	546	partial(1-250)	labelWidget = FutureBuilder(link.displayReference) לכל קישור
+lib/models/links.dart	~700	partial(55-70,360-420)	displayReference: מטמון LRU של 1000 Futures; חישוב ראשון קורא TOC/שורת יעד
+lib/widgets/misc/app_context_menu.dart	~400	partial(125-175)	previewWrapper = _MenuItemHoverPreview
+flutter/material menu_anchor.dart + button_style_button.dart	-	partial	המבנה של MenuItemButton (_MenuItemLabel, ConstrainedBox, Padding, Align, _InputPadding) שהשורה המצוירת משחזרת
