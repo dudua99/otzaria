@@ -1,0 +1,83 @@
+samples=47994 period=1.0ms window=385.0s
+--- inclusive, package:otzaria
+     162ms _RenderScrollbarGutter._layoutChild  package:otzaria/widgets/feedback/app_scrollbar.dart
+     162ms _RenderScrollbarGutter.performLayout  package:otzaria/widgets/feedback/app_scrollbar.dart
+      92ms SessionContextSnapshot.record  package:otzaria/app_report/services/session_context_snapshot.dart
+      81ms start.<anonymous closure>  package:otzaria/app_report/services/session_context_snapshot.dart
+      76ms SessionContextSnapshot._defaultCapture  package:otzaria/app_report/services/session_context_snapshot.dart
+      76ms _defaultCapture._defaultCapture  package:otzaria/app_report/services/session_context_snapshot.dart
+      72ms _FrameStatsOverlayState._activeContext  package:otzaria/core/diagnostics/frame_stats_overlay.dart
+      72ms _activeContext._activeContext  package:otzaria/core/diagnostics/frame_stats_overlay.dart
+      58ms <anonymous closure>.<anonymous closure>  package:otzaria/app.dart
+      56ms _diagnosticsContext  package:otzaria/app.dart
+      51ms SearchResultParashaResolver.load  package:otzaria/search/services/search_result_parasha_resolver.dart
+      45ms SearchBloc.resolveBookForIndexedPath  package:otzaria/search/bloc/search_bloc.dart
+      43ms _RtlTextFieldState._onBlinkTick  package:otzaria/widgets/text/rtl_text_field.dart
+      42ms DbReadWorker._requestOnSlot  package:otzaria/data/data_providers/db_read_worker.dart
+      41ms DbReadWorker._send  package:otzaria/data/data_providers/db_read_worker.dart
+      40ms _RtlTextFieldState._setCursorVisible  package:otzaria/widgets/text/rtl_text_field.dart
+      40ms DbReadWorker._sendRequest  package:otzaria/data/data_providers/db_read_worker.dart
+      38ms SearchBloc._booksByIndexedFilePathFor  package:otzaria/search/bloc/search_bloc.dart
+      37ms SearchBloc._buildBooksByIndexedFilePath  package:otzaria/search/bloc/search_bloc.dart
+      34ms personalNotesBooksForFacets  package:otzaria/search/utils/personal_notes_book_filter.dart
+      33ms SearchBloc._publishBookCounts  package:otzaria/search/bloc/search_bloc.dart
+      33ms FacetHelper.buildFacetCountsFromBookCounts  package:otzaria/search/utils/facet_helper.dart
+      30ms InputFocusDiagnostics._onFocusChanged  package:otzaria/app_report/services/input_focus_diagnostics.dart
+      29ms _AdaptiveTopBarLayout.performLayout  package:otzaria/widgets/navigation/app_top_bar.dart
+      29ms _RenderAdaptiveTopBar.performLayout  package:otzaria/widgets/navigation/app_top_bar.dart
+      27ms InputFocusDiagnostics.describeFocus  package:otzaria/app_report/services/input_focus_diagnostics.dart
+      26ms describeAppContext  package:otzaria/core/diagnostics/app_context_snapshot.dart
+      24ms <anonymous closure>.<anonymous closure>  package:otzaria/search/view/tantivy_search_results.dart
+      23ms describeFocus.<anonymous closure>  package:otzaria/app_report/services/input_focus_diagnostics.dart
+      21ms RenderWindowCaptionHitTestScope.hitTest  package:otzaria/core/windowing/window_caption_hit_test.dart
+      19ms FacetHelper.resolveCategoryPath  package:otzaria/search/utils/facet_helper.dart
+      17ms BookIdentity.keyOf  package:otzaria/data/book_identity.dart
+      16ms Category._path  package:otzaria/library/models/library.dart
+      16ms Category.path  package:otzaria/library/models/library.dart
+      15ms _RenderScrollbarGutter.detach  package:otzaria/widgets/feedback/app_scrollbar.dart
+      15ms <anonymous closure>.<anonymous closure>  package:otzaria/search/view/tantivy_search_results.dart
+      15ms SnippetBuilder.fromHighlightedHtml  package:otzaria/search/utils/snippet_builder.dart
+      14ms RenderTabContentBoundary.paint  package:otzaria/core/windowing/tab_drag_preview.dart
+      14ms BookIdentity.indexedFilePath  package:otzaria/data/book_identity.dart
+      13ms _FrameStatsOverlayState._activeWindow  package:otzaria/core/diagnostics/frame_stats_overlay.dart
+      13ms ReadingScreenState._onPrimaryFocusChanged  package:otzaria/tabs/reading_screen.dart
+      13ms FacetHelper.buildBookFacet  package:otzaria/search/utils/facet_helper.dart
+      13ms DatabaseLibraryProvider.getSearchParashaLabels  package:otzaria/data/data_providers/database_library_provider.dart
+      13ms getSearchParashaLabels.getSearchParashaLabels  package:otzaria/data/data_providers/database_library_provider.dart
+      12ms BookIdentity.fromParts  package:otzaria/data/book_identity.dart
+      12ms _loadOnReadWorker  package:otzaria/data/data_providers/database_library_provider.dart
+      10ms isTextInputFocusNode  package:otzaria/text_book/view/page_shape/simple_text_viewer.dart
+      10ms BookIdentity.officialBookKey  package:otzaria/data/book_identity.dart
+      10ms FacetHelper.incrementFacet  package:otzaria/search/utils/facet_helper.dart
+      10ms _inCategory  package:otzaria/search/utils/personal_notes_book_filter.dart
+--- exclusive
+   38432ms _EventHandler._sendData  dart:io-patch/eventhandler_patch.dart
+    1271ms _RandomAccessFileOpsImpl.read  dart:io-patch/file_patch.dart
+     632ms [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7  
+     623ms _EventHandler._timerMillisecondClock  dart:io-patch/eventhandler_patch.dart
+     510ms _File._open  dart:io-patch/file_patch.dart
+     370ms _Directory._fillWithDirectoryListing  dart:io-patch/directory_patch.dart
+     194ms _RandomAccessFileOpsImpl.close  dart:io-patch/file_patch.dart
+     149ms Zone.runUnaryGuarded  dart:async/zone.dart
+     134ms _GrowableList._allocateData  dart:core-patch/growable_array.dart
+     133ms Object.runtimeType  dart:core-patch/object_patch.dart
+     122ms _RawReceivePort._handleMessage  dart:isolate-patch/isolate_patch.dart
+     108ms _NativeParagraph._layout  dart:ui/text.dart
+      94ms ComponentElement.visitChildren  package:flutter/src/widgets/framework.dart
+      82ms __munmap  
+      73ms _GrowableList._GrowableList  dart:core-patch/growable_array.dart
+      73ms _RandomAccessFileOpsImpl.length  dart:io-patch/file_patch.dart
+      73ms dart.developer._reportTaskEvent  dart:developer-patch/timeline.dart
+      73ms _SendPort._sendInternal  dart:isolate-patch/isolate_patch.dart
+      71ms start.<anonymous closure>  file:///tmp/w/base/integration_test/support/action_probe.dart
+      68ms _NativeParagraph.__paint$Method$FfiNative  dart:ui/text.dart
+      66ms _propagateToListeners.handleValueCallback  dart:async/future_impl.dart
+      65ms _Timer._compareTo  dart:isolate-patch/timer_impl.dart
+      61ms bindUnaryCallback.<anonymous closure>  dart:async/zone.dart
+      61ms _DepthFirstElementTreeIterator._collectChildren  package:flutter_test/src/tree_traversal.dart
+      57ms Map.Map._fromLiteral  dart:core-patch/map_patch.dart
+      56ms SingleChildRenderObjectElement.visitChildren  package:flutter/src/widgets/framework.dart
+      54ms _Future._complete  dart:async/future_impl.dart
+      54ms Stopwatch._now  dart:core-patch/stopwatch_patch.dart
+      49ms _RenderObjectSemantics.parent  package:flutter/src/rendering/object.dart
+      48ms _Timer._queueFromTimeoutEvent  dart:isolate-patch/timer_impl.dart

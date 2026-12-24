@@ -7,6 +7,7 @@ import 'package:otzaria/search/bloc/search_state.dart';
 import 'package:otzaria/search/view/enhanced_search_field.dart';
 import 'package:otzaria/search/view/search_dialog.dart';
 import 'package:otzaria/search/view/search_navigation_tree.dart';
+import 'package:otzaria/search/view/search_scope_menu.dart';
 import 'package:otzaria/search/view/tantivy_search_results.dart';
 import 'package:otzaria/tabs/models/searching_tab.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
@@ -33,6 +34,13 @@ SearchState? _search() {
 final Finder _never = find.byKey(const ValueKey('never'));
 
 Finder _when(bool ok) => ok ? find.byType(TantivySearchResults) : _never;
+
+/// Results of a NEW search for [q]: the state of the previous tab (same query,
+/// still in the tree for a frame) does not count.
+bool _doneFor(SearchState? s, String q) =>
+    _done(s) && s!.searchQuery == q && !identical(s, _stateAtAct);
+
+SearchState? _stateAtAct;
 
 bool _done(SearchState? s) =>
     s != null && !s.isLoading && !s.isCounting && s.results.isNotEmpty;
@@ -79,6 +87,21 @@ Future<void> _searchFor(ProbeContext c, String q) async {
 }
 
 int _before = 0;
+
+Finder get _scopeField => find.descendant(
+  of: find.byType(SearchScopeMenuButton),
+  matching: find.byType(TextField),
+);
+
+Future<void> _scopeTyped(ProbeContext c, String text) async {
+  await _openDialog(c);
+  await c.tap(_scopeField);
+  await c.settle();
+  if (text.isNotEmpty) {
+    await c.enterText(_scopeField, text);
+    await c.settle();
+  }
+}
 String _sortFrom = '';
 String _sortTo = '';
 const _sortLabels = {
@@ -112,14 +135,32 @@ void main() => runActionProbe([
     reset: _closeDialogs,
   ),
   ProbeAction(
+    // First letter in the scope filter: a full scan of the scope tree.
+    'scope type first letter',
+    setup: (c) => _scopeTyped(c, ''),
+    act: (c) => c.enterText(_scopeField, 'ר'),
+    expect: (c) => find.text('ר'),
+    reset: _closeDialogs,
+  ),
+  ProbeAction(
+    'scope type next letter',
+    setup: (c) => _scopeTyped(c, 'רמ'),
+    act: (c) => c.enterText(_scopeField, 'רמב'),
+    expect: (c) => find.text('רמב'),
+    reset: _closeDialogs,
+  ),
+  ProbeAction(
     'search submit',
     setup: (c) async {
       await _openDialog(c);
       await c.enterText(_field, 'גמילות חסדים');
       await c.settle();
     },
-    act: (c) => c.tap(find.byKey(const ValueKey('search-dialog-submit'))),
-    expect: (c) => _when(_done(_search())),
+    act: (c) {
+      _stateAtAct = _search();
+      return c.tap(find.byKey(const ValueKey('search-dialog-submit')));
+    },
+    expect: (c) => _when(_doneFor(_search(), 'גמילות חסדים')),
   ),
   ProbeAction(
     'search submit large',
@@ -128,8 +169,11 @@ void main() => runActionProbe([
       await c.enterText(_field, 'אמר רבי');
       await c.settle();
     },
-    act: (c) => c.tap(find.byKey(const ValueKey('search-dialog-submit'))),
-    expect: (c) => _when(_done(_search())),
+    act: (c) {
+      _stateAtAct = _search();
+      return c.tap(find.byKey(const ValueKey('search-dialog-submit')));
+    },
+    expect: (c) => _when(_doneFor(_search(), 'אמר רבי')),
   ),
   ProbeAction(
     // The user scrolls to the end of the results: the list loads the next

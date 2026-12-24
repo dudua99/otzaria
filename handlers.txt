@@ -1,0 +1,141 @@
+lib/search/view/whole_word_search_action.dart:18	onPressed: onToggle,
+lib/search/view/external_result_title_row.dart:127	builder: (context, icon, onPressed) => IconButton(
+lib/search/view/external_result_title_row.dart:134	onPressed: onPressed,
+lib/search/view/advanced_search_controls.dart:388	onChanged: (value) {
+lib/search/view/advanced_search_controls.dart:406	onChanged: (value) {
+lib/search/view/advanced_search_controls.dart:419	onPressed: isEnabled && _wordIndex! > 0
+lib/search/view/advanced_search_controls.dart:452	onPressed: isEnabled && _wordIndex! < _words.length - 1
+lib/search/view/advanced_search_controls.dart:493	onPressed: isEnabled && _wordIndex != null
+lib/search/view/advanced_search_controls.dart:515	onChanged: (text) {
+lib/search/view/advanced_search_controls.dart:524	onSubmitted: (text) {
+lib/search/view/advanced_search_controls.dart:554	onPressed: isEnabled ? _addAlternative : null,
+lib/search/view/advanced_search_controls.dart:559	onChanged: (_) {
+lib/search/view/advanced_search_controls.dart:564	onSubmitted: (text) {
+lib/search/view/advanced_search_controls.dart:609	onPressed: () => _removeAlternative(index),
+lib/search/view/advanced_search_controls.dart:700	onSelected: !disabled
+lib/search/view/enhanced_search_field.dart:129	onSubmitted: (_) => widget.onSubmit(),
+lib/search/view/enhanced_search_field.dart:145	onPressed: widget.onSubmit,
+lib/search/view/enhanced_search_field.dart:157	onSubmitted: (_) => widget.onSubmit(),
+lib/search/view/plugin_search_results_actions.dart:170	onPressed: () => open(pluginId, item.id),
+lib/search/view/plugin_search_results_actions.dart:193	onPressed: () => open(pluginId, item.id),
+lib/search/view/plugin_search_results_actions.dart:266	onSelected: (action) => onOpen(action.$1, action.$2),
+lib/search/view/plugin_search_results_actions.dart:275	onPressed: () => onOpen(pluginId, item.id),
+lib/search/view/search_history_menu.dart:178	onTap: onSelect,
+lib/search/view/search_history_menu.dart:213	onPressed: onRemove,
+lib/search/view/full_text_settings_widgets.dart:146	onChanged: isEnabled
+lib/search/view/full_text_settings_widgets.dart:177	onChanged: (value) => context.read<SearchBloc>().add(
+lib/search/view/full_text_settings_widgets.dart:204	onSelected: (selectedScope, selectedMode) {
+lib/search/view/full_text_settings_widgets.dart:281	void onChanged(bool keep) => context.read<SearchBloc>().add(
+lib/search/view/full_text_settings_widgets.dart:295	onTap: enabled ? () => onChanged(!keepOrder) : null,
+lib/search/view/full_text_settings_widgets.dart:304	onChanged: enabled ? (value) => onChanged(value ?? true) : null,
+lib/search/view/full_text_settings_widgets.dart:329	required this.onSelected,
+lib/search/view/full_text_settings_widgets.dart:334	final void Function(SearchScope scope, WordMatchMode mode) onSelected;
+lib/search/view/full_text_settings_widgets.dart:355	onSelected: (_) {},
+lib/search/view/full_text_settings_widgets.dart:404	onSelected: (selected) => onSelected(selected.$1, selected.$2),
+lib/search/view/full_text_settings_widgets.dart:809	onSelected: (value) {
+lib/search/view/full_text_settings_widgets.dart:822	onSelected: (value) {
+lib/search/view/full_text_settings_widgets.dart:869	onSelected: (value) {
+lib/search/view/full_text_settings_widgets.dart:884	onSelected: (value) {
+lib/search/view/full_text_settings_widgets.dart:941	void onSelected(bool value) => context.read<SettingsBloc>().add(
+lib/search/view/full_text_settings_widgets.dart:957	onSelected: onSelected,
+lib/search/view/full_text_settings_widgets.dart:964	onSelected: onSelected,
+lib/search/view/full_text_settings_widgets.dart:1008	onSelected: (value) {
+lib/search/view/full_text_facet_filtering.dart:221	onChanged: _onQueryChanged,
+lib/search/view/full_text_facet_filtering.dart:457	onPressed: () => onToggle(facet),
+lib/search/view/full_text_facet_filtering.dart:488	onPressed: () =>
+lib/search/view/search_navigation_tree.dart:359	onTap: () => onSetFacet('/'),
+lib/search/view/search_navigation_tree.dart:425	onTap: () => _isMultiSelectPressed()
+lib/search/view/search_navigation_tree.dart:446	onTap: () => _isMultiSelectPressed()
+lib/search/view/search_navigation_tree.dart:576	onTap: () =>
+lib/search/view/search_navigation_tree.dart:643	onTap: () =>
+lib/search/view/search_results_export.dart:221	onPressed: canExport ? () => _open(context) : null,
+lib/search/view/search_results_export.dart:412	onPressed: _writing ? null : () => Navigator.of(context).pop(),
+lib/search/view/search_results_export.dart:417	onPressed: _start,
+lib/search/view/search_results_export.dart:422	onPressed: () => unawaited(_export.cancel()),
+lib/search/view/search_results_export.dart:431	onPressed: state.collected == 0 || _writing ? null : _openPrint,
+lib/search/view/search_results_export.dart:437	onPressed: state.collected == 0 || _writing
+lib/search/view/search_results_export.dart:447	onPressed: state.collected == 0 || _writing
+lib/search/view/search_results_export.dart:474	onChanged: (value) => setState(() => _printing = value),
+lib/search/view/tantivy_full_text_search.dart:320	onAccept: _acceptLayoutFixSuggestion,
+lib/search/view/tantivy_full_text_search.dart:526	onPressed: () => setState(() => _facetBannerDismissed = true),
+lib/search/view/layout_fix_suggestion_banner.dart:10	/// משנה דבר בעצמו — לחיצה על ההצעה היא שמפעילה את [onAccept] עם ה
+lib/search/view/layout_fix_suggestion_banner.dart:20	final ValueChanged<String> onAccept;
+lib/search/view/layout_fix_suggestion_banner.dart:32	required this.onAccept,
+lib/search/view/layout_fix_suggestion_banner.dart:56	onTap: () => onAccept(suggestion),
+lib/search/view/layout_fix_suggestion_banner.dart:219	onAccept: (suggestion) {
+lib/search/view/tantivy_search_results.dart:204	onPressed: () => context.read<SearchBloc>().add(const StopSearch()),
+lib/search/view/tantivy_search_results.dart:219	onPressed: widget.onEditSearch!,
+lib/search/view/tantivy_search_results.dart:1284	onPressed: widget.onEditSearch!,
+lib/search/view/tantivy_search_results.dart:1415	onPressed: () {
+lib/search/view/tantivy_search_results.dart:1555	onTap: () => _handleResultTap(
+lib/search/view/tantivy_search_results.dart:1690	onTap: onOpenInBackground,
+lib/search/view/tantivy_search_results.dart:1755	onTap: () => setState(() => _expanded = !_expanded),
+lib/search/view/tantivy_search_results.dart:1801	onTap: () =>
+lib/search/view/tantivy_search_results.dart:1952	builder: (context, icon, onPressed) => IconButton(
+lib/search/view/tantivy_search_results.dart:1964	onPressed: onPressed,
+lib/search/view/search_results_layout.dart:411	onPressed: () {
+lib/search/view/search_results_layout.dart:434	onTap: widget.onEditSearch,
+lib/search/view/search_scope_menu.dart:47	/// קטגוריאליים וממדיים יחד) ומדווח כל שינוי ב-[onChanged].
+lib/search/view/search_scope_menu.dart:50	final ValueChanged<Set<String>> onChanged;
+lib/search/view/search_scope_menu.dart:63	required this.onChanged,
+lib/search/view/search_scope_menu.dart:431	onTap: _onFieldTap,
+lib/search/view/search_scope_menu.dart:533	onRemove: () => widget.onChanged(dimensions.toSet()),
+lib/search/view/search_scope_menu.dart:553	widget.onChanged(next);
+lib/search/view/search_scope_menu.dart:606	onChanged: widget.onChanged,
+lib/search/view/search_scope_menu.dart:689	final VoidCallback? onTap;
+lib/search/view/search_scope_menu.dart:699	bool get isEnabled => onTap != null || onToggle != null || onDrill != null;
+lib/search/view/search_scope_menu.dart:708	this.onTap,
+lib/search/view/search_scope_menu.dart:721	onTap = null,
+lib/search/view/search_scope_menu.dart:736	final ValueChanged<Set<String>> onChanged;
+lib/search/view/search_scope_menu.dart:751	required this.onChanged,
+lib/search/view/search_scope_menu.dart:944	widget.onChanged(Set<String>.from(next));
+lib/search/view/search_scope_menu.dart:1057	} else if (item.check == null && item.onTap != null) {
+lib/search/view/search_scope_menu.dart:1058	item.onTap!();
+lib/search/view/search_scope_menu.dart:1068	item.onTap?.call();
+lib/search/view/search_scope_menu.dart:1106	onTap: canSave ? widget.onSaveCurrent : null,
+lib/search/view/search_scope_menu.dart:1224	onTap: isEverything ? null : _clearAll,
+lib/search/view/search_scope_menu.dart:1287	onTap: _clearAll,
+lib/search/view/search_scope_menu.dart:1349	onTap: () => _setCategorySelection(
+lib/search/view/search_scope_menu.dart:1359	onTap: () => _setCategorySelection(
+lib/search/view/search_scope_menu.dart:1450	onPressed: goBack,
+lib/search/view/search_scope_menu.dart:1484	onPressed: () => _goToDepth(i),
+lib/search/view/search_scope_menu.dart:1546	} else if (item.check == null && item.onTap != null) {
+lib/search/view/search_scope_menu.dart:1547	item.onTap!();
+lib/search/view/search_scope_menu.dart:1557	onTap: item.isEnabled ? onRowTap : null,
+lib/search/view/search_scope_menu.dart:1589	onChanged: (_) {
+lib/search/view/search_scope_menu.dart:1656	onPressed: () {
+lib/search/view/search_scope_menu.dart:1669	onPressed: () {
+lib/search/view/search_scope_menu.dart:1681	onPressed: () {
+lib/search/view/external_search_results_section.dart:767	onPressed: () {
+lib/search/view/external_search_results_section.dart:798	onPressed: _loading ? null : () => _loadMore(state),
+lib/search/view/external_search_results_section.dart:857	onTap: enabled
+lib/search/view/search_dialog.dart:577	onPressed: () async {
+lib/search/view/search_dialog.dart:592	onPressed: () {
+lib/search/view/search_dialog.dart:631	onSelected:
+lib/search/view/search_dialog.dart:664	onSelected: (keepOrder) => _searchTab.searchBloc.add(
+lib/search/view/search_dialog.dart:705	onChanged: (value) =>
+lib/search/view/search_dialog.dart:848	onPressed: () {
+lib/search/view/search_dialog.dart:936	onPressed: () =>
+lib/search/view/search_dialog.dart:947	onChanged:
+lib/search/view/search_dialog.dart:958	onPressed: () {
+lib/search/view/search_dialog.dart:987	onChanged: (checked) => saveAnyOrderDefault(checked ?? true),
+lib/search/view/search_dialog.dart:994	onPressed: saveMatchPolicyDefault,
+lib/search/view/search_dialog.dart:1017	onPressed: _resetOptionsToDefaults,
+lib/search/view/search_dialog.dart:1027	onPressed: () =>
+lib/search/view/search_dialog.dart:1944	onChanged: _onModeChoice,
+lib/search/view/search_dialog.dart:2026	onPressed: () =>
+lib/search/view/search_dialog.dart:2067	onChanged: _onScopeChanged,
+lib/search/view/search_dialog.dart:2113	onChanged: (_) => setState(() {}),
+lib/search/view/search_dialog.dart:2114	onSubmitted: (_) => _performSearch(),
+lib/search/view/search_dialog.dart:2265	onPressed: () => setState(() => _moreOptionsExpanded = !expanded),
+lib/search/view/search_dialog.dart:2357	onChanged: (value) =>
+lib/search/view/search_dialog.dart:2367	onSelected: (value) =>
+lib/search/view/search_dialog.dart:2436	onPressed: blocked || semanticBlocked ? null : _performSearch,
+lib/search/view/personal_notes_results_section.dart:321	onPressed: _busy
+lib/search/view/personal_notes_results_section.dart:349	onPressed: _busy
+lib/search/view/personal_notes_results_section.dart:384	onTap: () => unawaited(_actions.view(this.context, note)),
+lib/indexing/indexing_work_status.dart:30	VoidCallback? onTap,
+lib/indexing/indexing_work_status.dart:42	onTap: onTap,
+lib/indexing/indexing_work_status.dart:66	onTap: onTap,
+lib/indexing/indexing_work_status.dart:75	onPressed: onTogglePause,
+lib/indexing/indexing_work_status.dart:84	onPressed: onToggleEconomy,

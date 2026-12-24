@@ -1,0 +1,154 @@
+id	screen	control	file:line	reached by	chain (event -> last frame)	reaction ms normal	content ms normal	longest UI block ms normal	rebuilds	DB statements	CPU ms (process tree, event->15 s)	RSS MB	verdict
+S1	main	חיפוש (nav rail)	lib/navigation/view/main_window_screen.dart:4626 -> 4416	click	_onNavTap -> _handleSearchTabOpen -> showDialogUntilTornDown(SearchDialog) -> SearchDialog.initState (SearchDialogQuery, SemanticSearchBloc.refresh, scope prefs) -> first frame	125	125	30 (37 cold)	6253	not counted (no lib/ counter); read_kb 0	10435 (llvmpipe raster of the cursor blink frames: 2/s for 8 s)	795	fine: UI build of a blink frame 1.4 ms; CPU profile of 6 opens: app code < 50 ms per 112 s; one 150 ms block seen in ~half of the opens in two runs, not in the profiled run -> not attributable to app code
+S2	search dialog	typing in the query field (one key)	lib/widgets/text/rtl_text_field.dart:323, lib/search/view/search_dialog.dart:468, enhanced_search_field.dart:90, advanced_search_controls.dart:158	key	controller listeners: saveLastTyping (one Hive put), _analyzeCurrentWord (split), blink restart -> frame	218	277	40	1702	0	9545 (blink frames)	797	fine
+S3	search dialog	scope field: first letter	lib/search/view/search_scope_menu.dart:231, 915	key	_onTextChanged setState -> panel _onQueryChanged -> ScopeTree.search (full scan) + searchAuthorNames (LIKE, < 1 ms on v44: 1180 authors) -> overlay frame	211	211	26	2094	1 (author LIKE)	9705	800	fine
+S4	search dialog	scope field: next letter	same	key	ScopeTree.search narrows the previous matches	256	256	70 (39-117)	2476	1	10140	814	fine on UI (block within noise of S1/S3; the frame is the overlay list); next: measure on weak with --only
+S5	search dialog	חיפוש (submit) 'גמילות חסדים' (2,922 results)	lib/search/view/search_dialog.dart:2430 -> search_bloc.dart:255	click	submit -> new search tab -> UpdateSearchQuery -> engine stream (Rust) -> counts + chunks of 50 -> results list + facet tree	149	271 (533 cold)	39 (81 cold)	8586	engine, not SQL	3630	877	fine: Dart side lean (profile: facet counts 33 ms, filePath map 37 ms per 20 searches); engine time is Rust (#8018)
+S6	search dialog	submit 'אמר רבי' (70,071 results)	same	click	same	155	255 (443 cold)	54 (92 cold)	8334	engine	4240	896	fine (same)
+S7	results	scroll to the end (auto load next page)	lib/search/view/tantivy_search_results.dart:360 -> search_bloc.dart:1435	scroll	_maybeAutoLoad -> LoadMoreResults -> searchTexts(offset) -> append	127	176 (372 cold)	30	4764	engine	5670	901	fine
+S8	results	click on a category in the facet tree ('הלכה')	lib/search/view/search_navigation_tree.dart:576 -> full_text_facet_filtering.dart:136 -> search_bloc.dart:1153	click	SetFacet -> client-side narrowing when all results are in hand, else one engine query (counts kept by signature)	149	382	37	8459	engine	4170	934	fine
+S9	results	sort order (dropdown: generation <-> catalogue)	lib/search/view/full_text_settings_widgets.dart:820 -> search_bloc.dart:1346	click	UpdateSortOrder -> re-search (counts kept) -> new list	139	255 (344 cold)	47	11144	engine	4170	939	fine: most builds are the new result cards; facet tree rebuilds 2-3x with equal output but cost < 10 ms in the whole profile
+S10	results	click on a result (preview pane on, default)	lib/search/view/tantivy_search_results.dart:1555 (onTap) + 1566 (onDoubleTap)	click	InkWell onTap waits for the double-tap timeout (300 ms) -> _showPreview -> BookPreviewPanel loads the book	137	536 (565 cold)	46 (74 cold)	4924	book text read	6190	979	CANDIDATE, not changed: ~300 ms of the 536 ms is the double-tap wait (the ink starts at once, the preview after the timeout). Showing the preview on the first click changes the double-click UX (preview flashes before the reader opens) and the file is in #8046 -> maintainer decision
+
+id	screen	control	file:line	reached by	chain	reaction ms normal	content ms normal	longest UI block ms normal	rebuilds	DB statements	CPU ms	RSS MB	verdict
+H001		onPressed	lib/search/view/whole_word_search_action.dart:18										not measured: passes the event to the owner (row of the owner)
+H002		builder	lib/search/view/external_result_title_row.dart:127										not measured: local handler, no I/O in the next 8 lines
+H003		onPressed	lib/search/view/external_result_title_row.dart:134										not measured: local handler, no I/O in the next 8 lines
+H004		onChanged	lib/search/view/advanced_search_controls.dart:388										not measured: setState, pass-through callback
+H005		onChanged	lib/search/view/advanced_search_controls.dart:406										not measured: passes the event to the owner (row of the owner)
+H006		onPressed	lib/search/view/advanced_search_controls.dart:419										not measured: local handler, no I/O in the next 8 lines
+H007		onPressed	lib/search/view/advanced_search_controls.dart:452										not measured: local handler, no I/O in the next 8 lines
+H008		onPressed	lib/search/view/advanced_search_controls.dart:493										not measured: local handler, no I/O in the next 8 lines
+H009		onChanged	lib/search/view/advanced_search_controls.dart:515										not measured: passes the event to the owner (row of the owner)
+H010		onSubmitted	lib/search/view/advanced_search_controls.dart:524										not measured: passes the event to the owner (row of the owner)
+H011		onPressed	lib/search/view/advanced_search_controls.dart:554										not measured: setState, pass-through callback
+H012		onChanged	lib/search/view/advanced_search_controls.dart:559										not measured: setState, pass-through callback
+H013		onSubmitted	lib/search/view/advanced_search_controls.dart:564										not measured: passes the event to the owner (row of the owner)
+H014		onPressed	lib/search/view/advanced_search_controls.dart:609										not measured: local handler, no I/O in the next 8 lines
+H015		onSelected	lib/search/view/advanced_search_controls.dart:700										not measured: setState
+H016		onSubmitted	lib/search/view/enhanced_search_field.dart:129										not measured: passes the event to the owner (row of the owner)
+H017		onPressed	lib/search/view/enhanced_search_field.dart:145										not measured: passes the event to the owner (row of the owner)
+H018		onSubmitted	lib/search/view/enhanced_search_field.dart:157										not measured: passes the event to the owner (row of the owner)
+H019		onPressed	lib/search/view/plugin_search_results_actions.dart:170										not measured: local handler, no I/O in the next 8 lines
+H020		onPressed	lib/search/view/plugin_search_results_actions.dart:193										not measured: local handler, no I/O in the next 8 lines
+H021		onSelected	lib/search/view/plugin_search_results_actions.dart:266										not measured: local handler, no I/O in the next 8 lines
+H022		onPressed	lib/search/view/plugin_search_results_actions.dart:275										not measured: local handler, no I/O in the next 8 lines
+H023		onTap	lib/search/view/search_history_menu.dart:178										not measured: local handler, no I/O in the next 8 lines
+H024		onPressed	lib/search/view/search_history_menu.dart:213										not measured: local handler, no I/O in the next 8 lines
+H025		onChanged	lib/search/view/full_text_settings_widgets.dart:146										not measured: bloc event, pass-through callback
+H026		onChanged	lib/search/view/full_text_settings_widgets.dart:177										not measured: bloc event, pass-through callback
+H027		onSelected	lib/search/view/full_text_settings_widgets.dart:204										not measured: local handler, no I/O in the next 8 lines
+H028		void	lib/search/view/full_text_settings_widgets.dart:281										not measured: bloc event, pass-through callback
+H029		onTap	lib/search/view/full_text_settings_widgets.dart:295										not measured: passes the event to the owner (row of the owner)
+H030		onChanged	lib/search/view/full_text_settings_widgets.dart:304										not measured: passes the event to the owner (row of the owner)
+H031		required	lib/search/view/full_text_settings_widgets.dart:329										not a control (parameter/field declaration)
+H032		final	lib/search/view/full_text_settings_widgets.dart:334										not a control (parameter/field declaration)
+H033		onSelected	lib/search/view/full_text_settings_widgets.dart:355										not measured: local handler, no I/O in the next 8 lines
+H034		onSelected	lib/search/view/full_text_settings_widgets.dart:404										not measured: local handler, no I/O in the next 8 lines
+H035		onSelected	lib/search/view/full_text_settings_widgets.dart:809										not measured: bloc event
+H036		onSelected	lib/search/view/full_text_settings_widgets.dart:822										measured as S9
+H037		onSelected	lib/search/view/full_text_settings_widgets.dart:869										not measured: bloc event
+H038		onSelected	lib/search/view/full_text_settings_widgets.dart:884										not measured: bloc event
+H039		void	lib/search/view/full_text_settings_widgets.dart:941										not measured: bloc event
+H040		onSelected	lib/search/view/full_text_settings_widgets.dart:957										not measured: local handler, no I/O in the next 8 lines
+H041		onSelected	lib/search/view/full_text_settings_widgets.dart:964										not measured: local handler, no I/O in the next 8 lines
+H042		onSelected	lib/search/view/full_text_settings_widgets.dart:1008										not measured: bloc event
+H043		onChanged	lib/search/view/full_text_facet_filtering.dart:221										not measured: passes the event to the owner (row of the owner)
+H044		onPressed	lib/search/view/full_text_facet_filtering.dart:457										not measured: passes the event to the owner (row of the owner)
+H045		onPressed	lib/search/view/full_text_facet_filtering.dart:488										not measured: local handler, no I/O in the next 8 lines
+H046		onTap	lib/search/view/search_navigation_tree.dart:359										not measured: passes the event to the owner (row of the owner)
+H047		onTap	lib/search/view/search_navigation_tree.dart:425										not measured: passes the event to the owner (row of the owner)
+H048		onTap	lib/search/view/search_navigation_tree.dart:446										not measured: passes the event to the owner (row of the owner)
+H049		onTap	lib/search/view/search_navigation_tree.dart:576										measured as S8
+H050		onTap	lib/search/view/search_navigation_tree.dart:643										measured as S8
+H051		onPressed	lib/search/view/search_results_export.dart:221										not measured: local handler, no I/O in the next 8 lines
+H052		onPressed	lib/search/view/search_results_export.dart:412										not measured: navigation/dialog
+H053		onPressed	lib/search/view/search_results_export.dart:417										not measured: async/IO
+H054		onPressed	lib/search/view/search_results_export.dart:422										not measured: async/IO
+H055		onPressed	lib/search/view/search_results_export.dart:431										not measured: local handler, no I/O in the next 8 lines
+H056		onPressed	lib/search/view/search_results_export.dart:437										not measured: local handler, no I/O in the next 8 lines
+H057		onPressed	lib/search/view/search_results_export.dart:447										not measured: local handler, no I/O in the next 8 lines
+H058		onChanged	lib/search/view/search_results_export.dart:474										not measured: setState, pass-through callback
+H059		onAccept	lib/search/view/tantivy_full_text_search.dart:320										not measured: local handler, no I/O in the next 8 lines
+H060		onPressed	lib/search/view/tantivy_full_text_search.dart:526										not measured: setState
+H061		?	lib/search/view/layout_fix_suggestion_banner.dart:10										not measured: local handler, no I/O in the next 8 lines
+H062		final	lib/search/view/layout_fix_suggestion_banner.dart:20										not a control (parameter/field declaration)
+H063		required	lib/search/view/layout_fix_suggestion_banner.dart:32										not a control (parameter/field declaration)
+H064		onTap	lib/search/view/layout_fix_suggestion_banner.dart:56										not measured: local handler, no I/O in the next 8 lines
+H065		onAccept	lib/search/view/layout_fix_suggestion_banner.dart:219										not measured: passes the event to the owner (row of the owner)
+H066		onPressed	lib/search/view/tantivy_search_results.dart:204										not measured: bloc event
+H067		onPressed	lib/search/view/tantivy_search_results.dart:219										not measured: passes the event to the owner (row of the owner)
+H068		onPressed	lib/search/view/tantivy_search_results.dart:1284										not measured: passes the event to the owner (row of the owner)
+H069		onPressed	lib/search/view/tantivy_search_results.dart:1415										not measured: bloc event
+H070		onTap	lib/search/view/tantivy_search_results.dart:1555										measured as S10
+H071		onTap	lib/search/view/tantivy_search_results.dart:1690										not measured: local handler, no I/O in the next 8 lines
+H072		onTap	lib/search/view/tantivy_search_results.dart:1755										not measured: setState
+H073		onTap	lib/search/view/tantivy_search_results.dart:1801										not measured: passes the event to the owner (row of the owner)
+H074		builder	lib/search/view/tantivy_search_results.dart:1952										not measured: local handler, no I/O in the next 8 lines
+H075		onPressed	lib/search/view/tantivy_search_results.dart:1964										not measured: local handler, no I/O in the next 8 lines
+H076		onPressed	lib/search/view/search_results_layout.dart:411										not measured: passes the event to the owner (row of the owner)
+H077		onTap	lib/search/view/search_results_layout.dart:434										not measured: passes the event to the owner (row of the owner)
+H078		?	lib/search/view/search_scope_menu.dart:47										not measured: passes the event to the owner (row of the owner)
+H079		final	lib/search/view/search_scope_menu.dart:50										not a control (parameter/field declaration)
+H080		required	lib/search/view/search_scope_menu.dart:63										not a control (parameter/field declaration)
+H081		onTap	lib/search/view/search_scope_menu.dart:431										not measured: local handler, no I/O in the next 8 lines
+H082		onRemove	lib/search/view/search_scope_menu.dart:533										not measured: passes the event to the owner (row of the owner)
+H083		widget	lib/search/view/search_scope_menu.dart:553										not measured: passes the event to the owner (row of the owner)
+H084		onChanged	lib/search/view/search_scope_menu.dart:606										not measured: settings write, async/IO, pass-through callback
+H085		final	lib/search/view/search_scope_menu.dart:689										not a control (parameter/field declaration)
+H086		bool	lib/search/view/search_scope_menu.dart:699										not measured: passes the event to the owner (row of the owner)
+H087		this	lib/search/view/search_scope_menu.dart:708										not a control (parameter/field declaration)
+H088		onTap	lib/search/view/search_scope_menu.dart:721										not measured: local handler, no I/O in the next 8 lines
+H089		final	lib/search/view/search_scope_menu.dart:736										not a control (parameter/field declaration)
+H090		required	lib/search/view/search_scope_menu.dart:751										not a control (parameter/field declaration)
+H091		widget	lib/search/view/search_scope_menu.dart:944										not measured: passes the event to the owner (row of the owner)
+H092		?	lib/search/view/search_scope_menu.dart:1057										not measured: passes the event to the owner (row of the owner)
+H093		item	lib/search/view/search_scope_menu.dart:1058										not measured: passes the event to the owner (row of the owner)
+H094		item	lib/search/view/search_scope_menu.dart:1068										not measured: passes the event to the owner (row of the owner)
+H095		onTap	lib/search/view/search_scope_menu.dart:1106										not measured: passes the event to the owner (row of the owner)
+H096		onTap	lib/search/view/search_scope_menu.dart:1224										not measured: passes the event to the owner (row of the owner)
+H097		onTap	lib/search/view/search_scope_menu.dart:1287										not measured: local handler, no I/O in the next 8 lines
+H098		onTap	lib/search/view/search_scope_menu.dart:1349										not measured: local handler, no I/O in the next 8 lines
+H099		onTap	lib/search/view/search_scope_menu.dart:1359										not measured: local handler, no I/O in the next 8 lines
+H100		onPressed	lib/search/view/search_scope_menu.dart:1450										not measured: local handler, no I/O in the next 8 lines
+H101		onPressed	lib/search/view/search_scope_menu.dart:1484										not measured: local handler, no I/O in the next 8 lines
+H102		?	lib/search/view/search_scope_menu.dart:1546										not measured: passes the event to the owner (row of the owner)
+H103		item	lib/search/view/search_scope_menu.dart:1547										not measured: passes the event to the owner (row of the owner)
+H104		onTap	lib/search/view/search_scope_menu.dart:1557										not measured: local handler, no I/O in the next 8 lines
+H105		onChanged	lib/search/view/search_scope_menu.dart:1589										not measured: passes the event to the owner (row of the owner)
+H106		onPressed	lib/search/view/search_scope_menu.dart:1656										not measured: passes the event to the owner (row of the owner)
+H107		onPressed	lib/search/view/search_scope_menu.dart:1669										not measured: passes the event to the owner (row of the owner)
+H108		onPressed	lib/search/view/search_scope_menu.dart:1681										not measured: passes the event to the owner (row of the owner)
+H109		onPressed	lib/search/view/external_search_results_section.dart:767										not measured: local handler, no I/O in the next 8 lines
+H110		onPressed	lib/search/view/external_search_results_section.dart:798										not measured: local handler, no I/O in the next 8 lines
+H111		onTap	lib/search/view/external_search_results_section.dart:857										not measured: async/IO
+H112		onPressed	lib/search/view/search_dialog.dart:577										not measured: bloc event, async/IO
+H113		onPressed	lib/search/view/search_dialog.dart:592										not measured: navigation/dialog
+H114		onSelected	lib/search/view/search_dialog.dart:631										not measured: setState
+H115		onSelected	lib/search/view/search_dialog.dart:664										not measured: bloc event
+H116		onChanged	lib/search/view/search_dialog.dart:705										not measured: passes the event to the owner (row of the owner)
+H117		onPressed	lib/search/view/search_dialog.dart:848										not measured: local handler, no I/O in the next 8 lines
+H118		onPressed	lib/search/view/search_dialog.dart:936										not measured: local handler, no I/O in the next 8 lines
+H119		onChanged	lib/search/view/search_dialog.dart:947										not measured: settings write, pass-through callback
+H120		onPressed	lib/search/view/search_dialog.dart:958										not measured: setState, settings write
+H121		onChanged	lib/search/view/search_dialog.dart:987										not measured: settings write, pass-through callback
+H122		onPressed	lib/search/view/search_dialog.dart:994										not measured: local handler, no I/O in the next 8 lines
+H123		onPressed	lib/search/view/search_dialog.dart:1017										not measured: local handler, no I/O in the next 8 lines
+H124		onPressed	lib/search/view/search_dialog.dart:1027										not measured: local handler, no I/O in the next 8 lines
+H125		onChanged	lib/search/view/search_dialog.dart:1944										not measured: passes the event to the owner (row of the owner)
+H126		onPressed	lib/search/view/search_dialog.dart:2026										not measured: local handler, no I/O in the next 8 lines
+H127		onChanged	lib/search/view/search_dialog.dart:2067										not measured: passes the event to the owner (row of the owner)
+H128		onChanged	lib/search/view/search_dialog.dart:2113										not measured: setState, pass-through callback
+H129		onSubmitted	lib/search/view/search_dialog.dart:2114										not measured: local handler, no I/O in the next 8 lines
+H130		onPressed	lib/search/view/search_dialog.dart:2265										not measured: setState
+H131		onChanged	lib/search/view/search_dialog.dart:2357										not measured: passes the event to the owner (row of the owner)
+H132		onSelected	lib/search/view/search_dialog.dart:2367										not measured: local handler, no I/O in the next 8 lines
+H133		onPressed	lib/search/view/search_dialog.dart:2436										not measured: local handler, no I/O in the next 8 lines
+H134		onPressed	lib/search/view/personal_notes_results_section.dart:321										not measured: async/IO
+H135		onPressed	lib/search/view/personal_notes_results_section.dart:349										not measured: async/IO
+H136		onTap	lib/search/view/personal_notes_results_section.dart:384										not measured: async/IO
+H137		VoidCallback	lib/indexing/indexing_work_status.dart:30										not a control (parameter/field declaration)
+H138		onTap	lib/indexing/indexing_work_status.dart:42										not measured: local handler, no I/O in the next 8 lines
+H139		onTap	lib/indexing/indexing_work_status.dart:66										not measured: local handler, no I/O in the next 8 lines
+H140		onPressed	lib/indexing/indexing_work_status.dart:75										not measured: passes the event to the owner (row of the owner)
+H141		onPressed	lib/indexing/indexing_work_status.dart:84										not measured: passes the event to the owner (row of the owner)
