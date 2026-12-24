@@ -31,3 +31,4 @@ heartbeat: 2026-12-24T21:57:01Z running in-app series: /tmp/w/bin/series.sh /tmp
 heartbeat: 2026-12-24T22:05:24Z (loop)
 heartbeat: 2026-12-24T22:11:47Z in-app series running (P2 done), drafts in /tmp/w/out
 heartbeat: 2026-12-24T22:20:26Z (loop)
+done: prbody/btn-search5-fix 43e6d84 (2026-12-24T22:34:58Z); engine commits on wip/fix-btn-search5-engine
