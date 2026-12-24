@@ -17,3 +17,4 @@ progress 2026-12-24T21:04:41Z
 - final commits ready (not yet on the fix branch): wip/qa-4278r-final = a48b5790a + 01871b0a9 (test) + fdc0ab8ec (fix). analyze/format/ui_lint clean; merge-tree clean with dev df2f64368 and #8046 #8144 #8160 #8199 #8205 #8203.
 - probe: worktrees /tmp/w/probe (branch new) /tmp/w/probedev (1df534c09) + scenario /tmp/qa/scroll4278_test.dart (= btn-reader3 r3-local scroll, gemara+SA); /tmp/w/measure.sh (normal 3+3, weak 4+4 alternating) then /tmp/w/measure2.sh (+2 normal pairs). branch suite paused (SIGSTOP) during probe.
 next: summarize probe (python3 /tmp/qa/summ.py normal|weak), real-app pixel harness on new variant (dpr 1.25, control pairs), suite counts, prbody/4278r-qa.
+heartbeat: 2026-12-24T21:09:19Z (loop; probe builds/runs in /tmp/w)
