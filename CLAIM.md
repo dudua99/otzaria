@@ -19,3 +19,4 @@ done so far: build-plan full v44 OK (12,104,852 texts, keys.olk 123,421,864 B = 
 next: run measure_vectors.py pilot (nlist 128) -> ideas table, BODY/VERDICT/QUESTION
 heartbeat: 2026-12-24T07:56:54Z pilot embedding still running (/tmp/sv/emb40k.log); measure_vectors.py tested in both modes
 heartbeat: 2026-12-24T08:14:04Z pilot embedding 12864/40350 at 08:04, ETA ~08:50
+heartbeat: 2026-12-24T08:36:58Z pilot embedding restarted 08:23 (padding bug fixed: tokenizer.json has BatchLongest padding; engine uses none); 25664/40350 at 08:37
