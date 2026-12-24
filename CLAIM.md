@@ -20,3 +20,4 @@ check: queries from my CPU pipeline find quoted windows equally well among the b
 next: ev.py bound / encB / mixed / rabitq on the full universe, then recall for survivors + speed.
 heartbeat: 2026-12-24T15:31:38Z (loop, embedding running)
 heartbeat: 2026-12-24T15:46:40Z (loop, embedding running)
+heartbeat: 2026-12-24T16:01:42Z (loop, embedding running)
