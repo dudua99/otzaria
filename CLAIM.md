@@ -10,3 +10,5 @@ heartbeat: 2026-12-24T18:14:33Z
 done so far: env ready (flutter 3.50.1, v44 + index, probe 68c650bb3, m/nav_test.dart with the drag action) in /root/nav2 (branch d04065d5c, lib reverted to 321f6da86 for before)
 running: build + tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/nav_test.dart --cpu weak --runs 5 --warm 2 --only "drag nav panel edge" --out /root/m/before-drag-weak.tsv
 next: same on branch lib (after, this container), compare with med2.py, write prbody
+
+heartbeat: 2026-12-24T18:23:37Z before-drag-weak done (m2/, this container); running after (branch lib) same command -> m2/after-drag-weak.tsv
