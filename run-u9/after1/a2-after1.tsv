@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	37.7	context menu	cold	0	147.3	233.2		107.7	4	4	4		3300.0	881.6	0	28	48989	15334		107.7	260.3	30.5	0.9	0.0	1450.9	14.5	110.8	1
+normal	1	37.7	context menu	warm	1	125.1	204.3		44.2	4	4	4		2910.0	878.4	0	0	47577	14616		44.2	329.4	12.2	16.3	0.0	1245.3	21.8	94.1	0
+normal	1	37.7	context menu	warm	2	137.9	250.7		46.8	4	4	4		2860.0	878.2	0	0	46340	14202		46.8	186.1	5.7	7.0	0.0	1196.7	18.9	112.7	0
+normal	1	37.7	context menu	warm	3	130.2	214.1	3233.7	45.5	4	4	4		1910.0	878.3	0	0	10632	3170		45.5	352.0	8.3	9.0	0.0	386.3	21.1	126.2	0
+normal	1	37.7	context menu	builds	4	126.1	232.4	1619.8	49.6	4	4	4	1480	1480.0	878.3	0	0	5826	1690		49.6	177.4	7.7	6.2	0.0	183.3	17.2	106.2	0
+normal	1	37.7	commentators submenu	cold	0	93.5	93.5	4381.5	40.3	8	8	8		2490.0	886.1	0	0	14317	4338		40.3	395.2	10.6	23.8	0.0	343.4	18.0	110.3	0
+normal	1	37.7	commentators submenu	warm	1	105.9	105.9	4403.7	36.8	8	8	8		2610.0	885.0	0	0	14432	4377		36.8	142.9	3.6	4.8	0.0	420.8	17.8	118.9	0
+normal	1	37.7	commentators submenu	warm	2	117.3	117.3	12735.1	44.3	7	7	7		3040.0	885.2	0	0	40684	12504		44.3	228.3	12.9	8.9	0.0	777.7	22.8	112.1	0
+normal	1	37.7	commentators submenu	warm	3	141.3	141.3	2245.2	47.9	7	7	7		2210.0	898.9	0	0	7732	2320		47.9	541.1	13.5	28.5	0.0	221.9	20.2	84.8	0
+normal	1	37.7	commentators submenu	builds	4	127.3	127.3	10231.4	39.7	7	7	7	4140	2840.0	891.0	0	0	32822	10059		39.7	61.2	31.6	0.0	0.0	658.1	28.3	94.9	0
+normal	1	37.7	click line	cold	0	86.7	376.6	3716.1	31.7	3	3	3		1150.0	890.0	0	0	12625	3860		31.7	125.3	5.9	5.2	0.0	265.6	4.7	80.6	0
+normal	1	37.7	click line	warm	1	79.8	387.7		22.3	2	2	2		2540.0	884.0	0	0	47576	14676		22.3	8474.1	11.6	0.0	0.0	1455.5	3.7	66.0	0
+normal	1	37.7	click line	warm	2	124.0	396.0		26.2	2	2	2		2710.0	884.5	0	0	48494	14955		26.2	151.5	7.6	0.1	0.0	1444.2	11.1	97.6	0
+normal	1	37.7	click line	warm	3	89.2	402.5		37.5	2	2	2		2820.0	884.0	0	0	47067	14471		37.5	126.9	6.3	8.8	0.0	1521.1	8.5	78.3	0
+normal	1	37.7	click line	builds	4	100.0	396.7		23.0	2	2	2	1570	2780.0	884.7	0	0	48455	14941		23.0	333.9	20.0	0.0	0.0	1483.2	14.2	86.6	0
