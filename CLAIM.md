@@ -10,3 +10,4 @@ wip: wip/fix-btn-reader3 86fe205fe (r3-local/: scroll scenario reader3_scroll_te
 done so far:
 - env: setup_linux_probe_env OK, flutter 3.50.1 in /opt/flutter, real library v44 + index fetched, app worktree on perf/reader-late-passes-btn-reader2 + probe files copied untracked
 next: build+run instrumented scroll probe (normal, 1 launch) to measure waste: run_action_probe.sh --scenario integration_test/action_probe/reader3_scroll_test.dart --cpu normal --runs 1 --count-builds
+heartbeat: 2026-12-24T13:09:54Z (loop)
