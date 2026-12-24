@@ -13,3 +13,4 @@ heartbeat: 2026-12-24T07:21:23Z
 - found: semantic_staged_model_compatibility_test reads both round2 identities (replaceFirst) -> both moved to test/semantic_search/fixtures
 - local final branch head 87032fbbd (squashed fixup); analyze clean, ui_lint 0 new, base suite +1882 ~4 -4 (4 root-permission failures)
 next: branch suite rerun (/tmp/branch_tests2.log), push refactor/unused-assets-r24-assets, prbody
+done: prbody/r24-assets-fix 707ef300b (READY, refactor/unused-assets-r24-assets 87032fbbd) 2026-12-24T07:28:10Z
