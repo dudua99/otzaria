@@ -55,3 +55,5 @@ next: normal before x5 (revert fix in /home/user/rb, keep [RBT]), related tests 
 heartbeat: 2026-12-24T19:28:04Z all 4 sides measured (5 launches each, wip btn-readerB/big-{before,after}-{weak,normal}.tsv). content medians: weak cold 1,547->367, warm 1,591->714; normal cold 587->414, warm 557->359. Draft BODY/FILES/ACTIONS in wip btn-readerB/.
 running: related tests (19 files importing error_report_dialog.dart) branch /home/user/fix then base /home/user/base.
 next: prbody/btn-readerB-fix (READY + PARTIAL, rest -> btn-readerB2).
+
+done: prbody/btn-readerB-fix 099fec6 (READY, PARTIAL unit: rest -> btn-readerB2). branch perf/report-dialog-toc-btn-readerB @ c57366b1d. 2026-12-24T19:34:29Z
