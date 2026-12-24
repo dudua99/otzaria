@@ -29,3 +29,4 @@ running (long, ~2h): /root/probe_run.sh = probe dev 6e4af49ce vs comb e637352af 
 heartbeat: 2026-12-24T15:24:16Z (loop)
 heartbeat: 2026-12-24T15:39:19Z (loop)
 heartbeat: 2026-12-24T15:54:21Z (loop)
+heartbeat: 2026-12-24T16:07:46Z probe normal 3/5 per side done (/root/ap/normal_{dev,comb}_N.tsv); weak (5 actions, 3 per side) chained after; suites comb/base running
