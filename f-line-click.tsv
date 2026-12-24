@@ -1,0 +1,11 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	37.9	line click	cold	0	119.8	423.8		36.1	4	4	4		3360.0	872.9	0	16	48481	14893		36.1	189.6	16.3	16.0	0.0	1567.5	10.4	95.0	0
+normal	1	37.9	line click	warm	1	123.0	388.6		21.9	2	2	2		2850.0	858.4	0	0	48577	14903		21.9	97.3	10.9	8.0	0.0	1519.1	7.6	99.9	0
+normal	1	37.9	line click	warm	2	132.6	419.3		18.8	2	2	2		2880.0	858.8	0	0	48663	14937		18.8	152.4	4.5	0.2	0.0	1480.0	8.4	100.1	0
+normal	1	37.9	line click	warm	3	112.7	401.5		16.4	2	2	2		2790.0	858.3	0	0	48569	14899		16.4	129.7	4.4	2.6	0.0	1488.9	7.8	89.0	0
+normal	1	37.9	line click	builds	4	101.4	399.1		23.3	2	2	2	3250	2820.0	859.1	0	0	48657	14935		23.3	14905.6	10.3	0.0	0.0	1549.8	10.6	72.5	0
+normal	1	37.9	line click, commentators tab open	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.9	line click, commentators tab open	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.9	line click, commentators tab open	warm	2	168.0	431.3		57.3	3	3	3		3530.0	923.0	0	52	46204	14002		57.3	59.3	39.6	15.9	0.0	1745.1	11.3	94.7	0
+normal	1	37.9	line click, commentators tab open	warm	3	131.8	418.8		35.5	2	2	2		2930.0	868.9	0	0	48644	14930		35.5	5327.7	9.3	0.0	0.0	1493.3	8.1	105.4	0
+normal	1	37.9	line click, commentators tab open	builds	4	113.5	409.1		19.2	2	2	2	3250	2720.0	874.7	0	0	48642	14929		19.2	342.9	19.4	0.1	0.0	1464.1	11.6	78.2	0

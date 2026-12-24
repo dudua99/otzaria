@@ -1,0 +1,12 @@
+file	lines	read	found
+lib/text_book/view/page_shape/page_shape_screen.dart	3539	partly (L1-760, 860-1160, 1320-1600, 2078-2120, 2640-2720, 2930-2990, 3120-3160)	E1 echo reload (fixed on branch); E2 summary twice (646/2673); E3 toc per pane (2944)
+lib/text_book/view/page_shape/utils/page_shape_settings_manager.dart	684	partly (L1-420, 480-520)	configurationChanges = Settings.changes filter; saveConfiguration writes config + hidden columns (2 events)
+lib/text_book/view/page_shape/page_shape_settings_panel.dart	942	partly (L60-175, _loadCurrentSettings)	panel reloads on configurationGeneration change (kept on the branch)
+lib/text_book/view/page_shape/simple_text_viewer.dart	4430	partly (L400-480, 4380-4430)	-
+lib/settings/engine/app_settings_store.dart	103	yes	-
+lib/data/data_providers/hive_data_provider.dart	169	partly (L1-140)	changes = box watch
+lib/text_book/view/commentators_tab_screen.dart	1623	partly (L115-140, 620-800)	F (listener 762-773 -> whole-chapter forced link load)
+lib/text_book/bloc/text_book_bloc.dart	4350	partly (L2060-2090, 3971-4060, _loadLinksInBackground)	refresh -> forced window load; LoadAllLinksForIndices -> force + forceLoadAll
+lib/data/data_providers/database_library_provider.dart	6578	partly (L1240-1330, 2847-2864, 5485-5560, summary SQL)	summary = Isolate.run + open DB per call
+lib/tzurat_hadaf/view/daf_highlights.dart	1244	partly (L1080-1095, 1195-1205)	G lines confirmed
+lib/tzurat_hadaf/view/talmud_daf_strategy.dart	1600	partly (L536-548)	G line confirmed

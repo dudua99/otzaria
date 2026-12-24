@@ -1,0 +1,22 @@
+## /home/user/ap/before-normal.tsv n= 25
+group	n	reaction_ms	content_ms	ui_block_ms	cpu_ms	ui_cpu_ms	max_build_ms	lag_run_ms	lag_wait_ms	frames	rebuilds
+to_ibn_ezra	10	151	1076	99	6585	1711	44	47	28	10	-
+to_ramban	10	142	260	88	6275	1567	41	28	25	10	-
+all	20	144	628	92	6335	1658	42	33	26	10	-
+builds rows rebuilds: ['9480', '9450', '9438', '9438', '9450']
+## /home/user/ap/after-normal.tsv n= 25
+group	n	reaction_ms	content_ms	ui_block_ms	cpu_ms	ui_cpu_ms	max_build_ms	lag_run_ms	lag_wait_ms	frames	rebuilds
+to_ibn_ezra	10	160	1142	123	7080	1862	50	39	25	11	-
+to_ramban	10	151	278	105	6850	1709	45	43	37	10	-
+all	20	156	642	114	6990	1769	47	40	34	11	-
+builds rows rebuilds: ['10195', '10180', '9438', '9438', '9429']
+## /home/user/ap/before-weak.tsv n= 20
+group	n	reaction_ms	content_ms	ui_block_ms	cpu_ms	ui_cpu_ms	max_build_ms	lag_run_ms	lag_wait_ms	frames	rebuilds
+to_ibn_ezra	10	167	3021	344	9515	1550	103	40	263	22	-
+to_ramban	10	172	316	326	9040	1322	106	43	249	20	-
+all	20	169	1492	341	9260	1454	105	41	255	21	-
+## /home/user/ap/after-weak.tsv n= 20
+group	n	reaction_ms	content_ms	ui_block_ms	cpu_ms	ui_cpu_ms	max_build_ms	lag_run_ms	lag_wait_ms	frames	rebuilds
+to_ibn_ezra	10	200	3263	357	9915	1678	109	48	298	22	-
+to_ramban	10	164	332	314	10175	1341	110	40	231	22	-
+all	20	188	1571	329	10005	1480	110	43	270	22	-

@@ -1,0 +1,26 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	39.1	page shape switch commentator	cold	0	158.6	1192.3		100.3	11	11	11		7140.0	913.4	1188	44	66447	15083		100.3	768.4	50.3	41.9	0.0	1809.9	67.5	168.9	1
+normal	1	39.1	page shape switch commentator	warm	1	139.2	257.2		88.2	10	10	10		6140.0	922.6	0	24	63776	14178		88.2	866.0	16.8	38.1	0.0	1549.6	32.8	158.5	0
+normal	1	39.1	page shape switch commentator	warm	2	175.1	942.8		89.6	9	9	9		6500.0	921.5	0	24	63114	14585		89.6	589.0	47.6	38.0	0.0	1829.6	53.0	153.6	0
+normal	1	39.1	page shape switch commentator	warm	3	176.5	314.2		106.6	10	10	10		6870.0	930.7	0	32	63526	14132		106.6	667.0	4.0	0.0	0.0	1734.9	47.6	148.0	1
+normal	1	39.1	page shape switch commentator	builds	4	176.9	1367.1		240.0	13	13	13	9480	7890.0	937.0	0	40	63864	15025		240.0	936.3	48.3	54.6	0.0	1894.9	79.4	148.5	1
+normal	2	43.2	page shape switch commentator	cold	0	181.2	1131.8		121.3	10	10	10		6930.0	926.3	0	28	66119	14983		121.3	1048.9	69.8	30.4	0.0	1819.6	45.7	166.1	1
+normal	2	43.2	page shape switch commentator	warm	1	154.5	263.0		88.9	10	10	10		6160.0	932.4	0	36	64117	14406		88.9	655.4	37.1	18.0	0.0	1621.1	41.1	134.1	0
+normal	2	43.2	page shape switch commentator	warm	2	145.2	958.5		83.3	10	10	10		6120.0	969.8	0	24	63641	14902		83.3	654.0	34.0	24.0	0.0	1727.1	49.4	140.1	0
+normal	2	43.2	page shape switch commentator	warm	3	139.1	251.4		87.4	10	10	10		6540.0	937.3	0	28	63680	14268		87.4	950.4	43.5	28.1	0.0	1668.5	41.2	170.4	0
+normal	2	43.2	page shape switch commentator	builds	4	144.1	1115.9		138.4	11	11	11	9450	6820.0	941.5	0	28	63992	15083		138.4	1352.7	13.8	0.8	0.0	1760.5	71.7	180.2	1
+normal	3	37.5	page shape switch commentator	cold	0	157.3	1100.7		98.1	10	10	10		6670.0	930.2	0	36	66424	15101		98.1	658.3	4.3	3.7	0.0	1664.9	45.1	168.7	0
+normal	3	37.5	page shape switch commentator	warm	1	143.7	270.9		213.6	11	11	11		6470.0	929.2	0	32	63813	14292		213.6	772.4	39.5	29.3	0.0	1494.0	20.8	135.3	1
+normal	3	37.5	page shape switch commentator	warm	2	143.9	1143.8		122.7	11	11	11		6720.0	935.2	0	24	64214	15138		122.7	1042.5	73.0	43.6	0.0	1682.9	37.0	150.2	2
+normal	3	37.5	page shape switch commentator	warm	3	126.9	218.6		53.3	10	10	10		6070.0	940.6	0	32	64006	14360		53.3	620.7	5.8	22.5	0.0	1582.4	30.5	132.1	0
+normal	3	37.5	page shape switch commentator	builds	4	142.4	1008.7		83.6	10	10	10	9438	6650.0	943.3	0	28	63606	14913		83.6	722.3	22.5	34.9	0.0	1816.0	68.1	158.8	0
+normal	4	42.0	page shape switch commentator	cold	0	165.8	1266.3		64.5	12	12	12		7410.0	930.5	0	12	66454	15137		64.5	1424.7	20.5	17.7	0.0	1810.3	37.8	166.0	0
+normal	4	42.0	page shape switch commentator	warm	1	141.2	256.6		85.0	10	10	10		5890.0	940.4	0	24	64089	14398		85.0	601.4	3.8	0.0	0.0	1475.7	46.5	156.4	0
+normal	4	42.0	page shape switch commentator	warm	2	133.3	995.8		112.3	10	10	10		6090.0	968.6	0	20	64101	15086		112.3	886.1	46.1	42.1	0.0	1580.9	42.6	154.3	1
+normal	4	42.0	page shape switch commentator	warm	3	149.0	260.8		58.7	10	10	10		6340.0	948.7	0	24	63867	14306		58.7	1019.5	31.3	28.1	0.0	1496.7	54.6	151.9	0
+normal	4	42.0	page shape switch commentator	builds	4	154.4	1016.5		124.1	10	10	10	9438	6270.0	950.7	0	28	63725	14932		124.1	685.7	49.2	51.0	0.0	1622.6	43.7	156.6	2
+normal	5	38.5	page shape switch commentator	cold	0	141.1	1020.6		95.4	10	10	10		6330.0	918.2	0	28	66225	15018		95.4	621.6	57.4	24.7	0.0	1650.2	36.7	144.9	0
+normal	5	38.5	page shape switch commentator	warm	1	139.5	258.2		144.4	10	10	10		6300.0	927.0	0	16	63762	14264		144.4	922.4	24.6	1.7	0.0	1551.5	28.5	171.8	1
+normal	5	38.5	page shape switch commentator	warm	2	140.9	1052.3		136.4	10	10	10		6330.0	935.5	0	40	63969	15030		136.4	883.1	4.1	1.1	0.0	1695.6	39.8	144.5	1
+normal	5	38.5	page shape switch commentator	warm	3	142.1	271.9		80.6	10	10	10		6250.0	934.6	0	28	63851	14298		80.6	664.3	32.2	38.4	0.0	1625.4	62.4	141.2	0
+normal	5	38.5	page shape switch commentator	builds	4	156.4	1152.4		111.6	11	11	11	9450	6870.0	942.6	0	28	64005	15057		111.6	1047.3	47.7	44.6	0.0	1677.1	66.2	142.5	1
