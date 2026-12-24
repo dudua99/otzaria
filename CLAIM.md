@@ -16,3 +16,4 @@ done so far:
 - cap: grows by number of NEW verified rows (addedResults); Expando replaced by caller adding located rows before truncated completions (dev empty case: באר שבע ע / חלקת מחוקק ע / זמרת הארץ ל)
 next: merge with current upstream/dev? (branch base 4badfe05e; dev now ff49c79f1) compare vs dev+#8068+#8106; 90 test files -j1 branch vs base; analyze/format/ui_lint; merge-tree; BODY/VERDICT
 heartbeat: 2026-12-24T00:38:47Z (loop: 90-file suites branch+base running)
+done: prbody/7955t-fix c6330fc (READY; fix/find-ref-numeral-location-7955 @ 79278c781) 2026-12-24T00:43:22Z
