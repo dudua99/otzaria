@@ -17,3 +17,6 @@ heartbeat: 2026-12-24T10:02:39Z
 - normal run 1 done: switch tab rebuilds 4,291 (3 tabs) / 5,141 (15) / 9,177 (40); reopen 8,497 / 10,306 / 13,407; UI block switch ~45 / ~97 / ~85 ms. Tab strip (custom_title_bar _buildTab) rebuilds every tab item on a switch (~200 widgets/tab) — candidate, but structural; likely SCOUT DONE with it as "next".
 - key handlers: map lookups + ~25 string matches per key-down: not a candidate.
 next: normal run 2 finishing (/home/user/ap/normal.tsv), then weak run (--cpu weak --runs 1 --warm 2 --count-builds --out /home/user/ap/weak.tsv), ledgers, prbody/btn-tabs-fix SCOUT DONE
+heartbeat: 2026-12-24T10:09:24Z
+- normal.tsv (2 launches) + FILES.tsv/ACTIONS.tsv in wip/fix-btn-tabs; weak run going (/home/user/ap/weak.log)
+next: weak numbers, prbody/btn-tabs-fix SCOUT DONE
