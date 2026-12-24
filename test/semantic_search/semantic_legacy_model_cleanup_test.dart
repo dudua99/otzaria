@@ -167,7 +167,7 @@ void main() {
       installModelFiles(root);
       final legacy = legacyModel(owned: false);
       final identity = File(
-        'test/semantic_search/fixtures/meivin-round2-model.json',
+        'test/semantic_search/fixtures/meivin-round2-onnx/model.json',
       ).readAsStringSync();
       File(p.join(legacy.path, kSemanticModelIdentityFileName))
           .writeAsStringSync(identity);
