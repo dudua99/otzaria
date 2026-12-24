@@ -9,3 +9,9 @@ done so far:
 - step 1 code: WriterSlot (RwLock<Option<IndexWriter>> + held AtomicBool), commit(&self), frb_generated commit -> shared lock, RetiredSnapshots in PageCache/GroupCache, 3 tests in search_concurrency_tests.rs
 - v44 DB downloading to /tmp/w/db (SeforimLibrary release v44-20261218123905)
 next: run tests; then patch step 2 (prbody/btn-search3-qa PATCH files), qa_inversion base/fixed/patched
+heartbeat: 2026-12-24T20:55:14Z
+done so far:
+- step 1 tests: 3 new tests pass; stale-cache test fails without the fix (verified); full engine suite running (/tmp/w/s1-test.log): lib 1222 passed 0 failed
+- worktrees: /tmp/w/se-base (e5b040a), /tmp/w/se (step 1), /tmp/w/se-p (step 1 + btn-search3-qa patch, tantivy via rust/.cargo/config.toml [patch] path /tmp/w/tv = 08766af6 + PATCH-tantivy.diff)
+- harness: tests/qa_index_equality.rs from prbody/btn-search3-qa, commit via read() lock in fixed trees; added qa_mut_calls, qa_build_searching
+next: /tmp/w/bin/inv.sh (qa_inversion B/F/P x duty 0/50/100 x2, one core), qa_mut_calls, equality + kill -9
