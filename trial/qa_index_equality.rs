@@ -10,6 +10,7 @@ use search_engine::api::search_engine::{
 use std::collections::{BTreeMap, BTreeSet};
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::time::Instant;
+use tantivy::schema::document::Document as _;
 
 fn real_library(path: &str, limit: usize) -> Vec<LibraryBookInput> {
     let connection =
@@ -177,5 +178,175 @@ fn qa_compare() {
         equal,
         picks.len(),
         nonempty
+    );
+}
+
+/// Priority inversion: a search that arrives during a commit waits for the writer (RwLock,
+/// as FRB's opaque engine). One core (run under `taskset -c 0`), a busy "UI" thread at the
+/// app's priority with QA_DUTY percent load. Prints the commit time and the search's wait.
+#[test]
+#[ignore = "qa: inversion"]
+fn qa_inversion() {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::{Arc, RwLock};
+    use std::time::Duration;
+    let db = std::env::var("QA_DB").unwrap();
+    let dir = std::env::var("QA_DIR").unwrap();
+    let books: usize = std::env::var("QA_BOOKS").ok().and_then(|v| v.parse().ok()).unwrap_or(300);
+    let duty: u64 = std::env::var("QA_DUTY").ok().and_then(|v| v.parse().ok()).unwrap_or(100);
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    configure_line_source(db.clone()).unwrap();
+    let mut engine = SearchEngine::new(&dir);
+    engine.open_index_writer().unwrap();
+    // A first committed part, so the search has something to find.
+    let mut inputs = real_library(&db, books * 2).into_iter();
+    let first: Vec<_> = inputs.by_ref().take(books).collect();
+    engine.add_library_books(first, &IndexingCancellationToken::new()).unwrap();
+    engine.commit().unwrap();
+    let pending: Vec<_> = inputs.collect();
+    let started = Instant::now();
+    engine.add_library_books(pending, &IndexingCancellationToken::new()).unwrap();
+    let add_ms = started.elapsed().as_millis();
+    let engine = Arc::new(RwLock::new(engine));
+    let stop = Arc::new(AtomicBool::new(false));
+    let ui = {
+        let stop = stop.clone();
+        std::thread::spawn(move || {
+            let mut x = 0u64;
+            while !stop.load(Ordering::Relaxed) {
+                let t = Instant::now();
+                while t.elapsed() < Duration::from_millis(duty / 10) {
+                    x = x.wrapping_mul(6364136223846793005).wrapping_add(1);
+                }
+                if duty < 100 {
+                    std::thread::sleep(Duration::from_millis((100 - duty) / 10));
+                }
+            }
+            x
+        })
+    };
+    std::thread::sleep(Duration::from_millis(200));
+    let writer = {
+        let engine = engine.clone();
+        std::thread::spawn(move || {
+            let t = Instant::now();
+            engine.write().unwrap().commit().unwrap();
+            t.elapsed().as_millis()
+        })
+    };
+    std::thread::sleep(Duration::from_millis(50));
+    let t = Instant::now();
+    let hits = engine
+        .read()
+        .unwrap()
+        .search_exact("שבת".into(), vec![], 50, 0, ResultsOrder::Catalogue, false, false, None, None, None, None)
+        .unwrap()
+        .len();
+    let search_ms = t.elapsed().as_millis();
+    let commit_ms = writer.join().unwrap();
+    stop.store(true, Ordering::Relaxed);
+    ui.join().unwrap();
+    // The same search with no commit running, for reference.
+    let t = Instant::now();
+    engine
+        .read()
+        .unwrap()
+        .search_exact("שבת".into(), vec![], 50, 0, ResultsOrder::Catalogue, false, false, None, None, None, None)
+        .unwrap();
+    println!(
+        "QA_INV duty={duty} books={books}+{books} add_ms={add_ms} commit_ms={commit_ms} search_during_commit_ms={search_ms} hits={hits} search_idle_ms={}",
+        t.elapsed().as_millis()
+    );
+}
+
+/// Searches while the app-like indexing loop runs (add_library_books under the read lock,
+/// a commit every 40 books under the write lock, as FRB's opaque engine), with a busy "UI"
+/// thread of QA_DUTY percent. Run under `taskset -c 0`. Prints every search's latency.
+#[test]
+#[ignore = "qa: search load"]
+fn qa_search_load() {
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+    use std::sync::{Arc, RwLock};
+    use std::time::Duration;
+    let db = std::env::var("QA_DB").unwrap();
+    let dir = std::env::var("QA_DIR").unwrap();
+    let duty: u64 = std::env::var("QA_DUTY").ok().and_then(|v| v.parse().ok()).unwrap_or(50);
+    let searches: usize = std::env::var("QA_SEARCHES").ok().and_then(|v| v.parse().ok()).unwrap_or(40);
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    configure_line_source(db.clone()).unwrap();
+    let mut engine = SearchEngine::new(&dir);
+    engine.open_index_writer().unwrap();
+    let mut inputs = real_library(&db, 3000).into_iter();
+    let first: Vec<_> = inputs.by_ref().take(300).collect();
+    engine.add_library_books(first, &IndexingCancellationToken::new()).unwrap();
+    engine.commit().unwrap();
+    let rest: Vec<_> = inputs.collect();
+    let engine = Arc::new(RwLock::new(engine));
+    let stop = Arc::new(AtomicBool::new(false));
+    let indexed = Arc::new(AtomicUsize::new(0));
+    let commits = Arc::new(std::sync::Mutex::new(Vec::<u128>::new()));
+    let ui = {
+        let stop = stop.clone();
+        std::thread::spawn(move || {
+            let mut x = 0u64;
+            while !stop.load(Ordering::Relaxed) {
+                let t = Instant::now();
+                while t.elapsed() < Duration::from_millis(duty / 10) {
+                    x = x.wrapping_mul(6364136223846793005).wrapping_add(1);
+                }
+                if duty < 100 {
+                    std::thread::sleep(Duration::from_millis((100 - duty) / 10));
+                }
+            }
+            x
+        })
+    };
+    let indexer = {
+        let (engine, stop, indexed, commits) = (engine.clone(), stop.clone(), indexed.clone(), commits.clone());
+        std::thread::spawn(move || {
+            let mut rest = rest.into_iter().peekable();
+            while rest.peek().is_some() && !stop.load(Ordering::Relaxed) {
+                let chunk: Vec<_> = rest.by_ref().take(40).collect();
+                let n = chunk.len();
+                engine.read().unwrap().add_library_books(chunk, &IndexingCancellationToken::new()).unwrap();
+                let t = Instant::now();
+                engine.write().unwrap().commit().unwrap();
+                commits.lock().unwrap().push(t.elapsed().as_millis());
+                indexed.fetch_add(n, Ordering::Relaxed);
+            }
+        })
+    };
+    let words = ["שבת", "תפילה", "ברכה", "משה", "אמר", "הלכה", "תורה", "ירושלים"];
+    let mut lat = Vec::new();
+    let started = Instant::now();
+    for i in 0..searches {
+        std::thread::sleep(Duration::from_millis(500));
+        let t = Instant::now();
+        engine
+            .read()
+            .unwrap()
+            .search_exact(words[i % words.len()].into(), vec![], 50, 0, ResultsOrder::Relevance, false, false, None, None, None, None)
+            .unwrap();
+        lat.push(t.elapsed().as_millis());
+    }
+    let secs = started.elapsed().as_secs_f64();
+    stop.store(true, Ordering::Relaxed);
+    ui.join().unwrap();
+    indexer.join().unwrap();
+    let mut sorted = lat.clone();
+    sorted.sort();
+    let c = commits.lock().unwrap().clone();
+    println!(
+        "QA_LOAD duty={duty} searches={} median_ms={} p90_ms={} max_ms={} books_indexed={} in {secs:.0}s commits={} commit_ms={:?} all={:?}",
+        sorted.len(),
+        sorted[sorted.len() / 2],
+        sorted[sorted.len() * 9 / 10],
+        sorted[sorted.len() - 1],
+        indexed.load(Ordering::Relaxed),
+        c.len(),
+        c,
+        lat
     );
 }
