@@ -32,3 +32,4 @@ wip: wip/fix-btn-reader3 1cc2ff1ae
 next: weak 5 launches r3 then dev: run_action_probe.sh --scenario integration_test/action_probe/reader3_scroll_test.dart --cpu weak --runs 5 --warm 0 --only 'scroll gemara,scroll shulchan aruch'; then prbody/btn-reader3-fix (draft results/BODY-draft.md)
 heartbeat: 2026-12-24T14:40:07Z (loop)
 heartbeat: 2026-12-24T14:55:09Z (loop)
+heartbeat: 2026-12-24T15:10:11Z (loop)
