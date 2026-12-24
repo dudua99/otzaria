@@ -8,3 +8,6 @@ done so far: read code. Plan: tantivy main card + sibling rows and semantic card
  double tap bumps _previewRequestId (drops in-flight preview + late focus); semantic: preview feedback event delayed until the double-tap window closes, cancelled on double.
  external list: NOT safe (toggle sets _openingId so _openResult during it returns early; non-downloaded books open directly on first click → second click lands on reader) → stays waiting.
 next: tests in test/search/search_result_preview_toggle_test.dart + semantic test, then code
+2026-12-24T13:11:10Z heartbeat: wip/fix-btn-click300b = tree of local a6c3940c6 (tests 8bf88dff8 + fix). tantivy main+siblings + semantic done; external stays waiting (reason above).
+ running related suites (85 files list = grep importers of touched files) branch vs base worktree @81ea22d74; logs local only. re-run: flutter test -j 1 <files>
+next: suite counts, ui_lint, merge-tree vs #8046 etc, probe numbers (needs real library+index: maybe skip → widget timing only), BODY/VERDICT
