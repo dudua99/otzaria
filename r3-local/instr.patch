@@ -1,5 +1,5 @@
 diff --git a/lib/text_book/view/combined_view/combined_book_screen.dart b/lib/text_book/view/combined_view/combined_book_screen.dart
-index 068d23592..65a5b298d 100644
+index 068d23592..e49fdb382 100644
 --- a/lib/text_book/view/combined_view/combined_book_screen.dart
 +++ b/lib/text_book/view/combined_view/combined_book_screen.dart
 @@ -384,7 +384,12 @@ class _ParagraphStateKey extends GlobalKey {
@@ -15,7 +15,7 @@ index 068d23592..65a5b298d 100644
    late final NavigationKeyTracker _navigationKeys;
  
    /// מאגר הפוקוס של החלון; נשמר כאן כי ב-dispose אסור לחפש ב-context.
-@@ -3061,6 +3066,21 @@ class _CombinedViewState extends State<CombinedView> {
+@@ -3061,6 +3066,28 @@ class _CombinedViewState extends State<CombinedView> {
            _withLineScopedFields(previous.state, state),
            state,
          )) {
@@ -32,12 +32,19 @@ index 068d23592..65a5b298d 100644
 +            ? 'book'
 +            : 'other';
 +        _r3('clear_$why');
++        if (why == 'other') {
++          final a = _withLineScopedFields(previous.state, state).props;
++          final b = state.props;
++          for (var i = 0; i < a.length && i < b.length; i++) {
++            if (a[i] != b[i]) _r3('diff_$i');
++          }
++        }
 +        _r3('clear_${why}_items', _readerItems.length);
 +      }
        _readerItems.clear();
      } else {
        final before = previous.state;
-@@ -3162,6 +3182,24 @@ class _CombinedViewState extends State<CombinedView> {
+@@ -3162,6 +3189,24 @@ class _CombinedViewState extends State<CombinedView> {
                    cached.joins == joins) {
                  return cached.item;
                }

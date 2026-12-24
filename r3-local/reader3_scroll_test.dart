@@ -7,8 +7,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
-import 'package:otzaria/text_book/view/combined_view/combined_book_screen.dart'
-    as cv;
 import 'package:otzaria/text_book/view/reader_line/reader_line_render.dart';
 
 import '../support/action_probe.dart';
@@ -26,11 +24,7 @@ int _firstVisible() {
 }
 
 Map<String, int> _counters() {
-  try {
-    return Map.of(cv.r3Counters);
-  } catch (_) {
-    return const {};
-  }
+  return const {};
 }
 
 ProbeAction _scroll(
@@ -44,9 +38,6 @@ ProbeAction _scroll(
     _done = false;
     _tab = await c.openBook(title);
     await c.settle(timeout: const Duration(seconds: 10));
-    try {
-      cv.r3Counters.clear();
-    } catch (_) {}
   },
   act: (c) async {
     final box = c.tester.getRect(find.byType(ReaderLineBlock).first);
