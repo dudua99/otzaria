@@ -1,0 +1,36 @@
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index 55ff73f..b694b1d 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -16417,6 +16417,7 @@ impl SearchEngine {
+                 .num_worker_threads(budget.threads)
+                 .memory_budget_per_thread(budget.heap_bytes / budget.threads)
+                 .num_merge_threads(budget.merge_threads)
++                .thread_start(crate::thread_priority::lower_current_thread_priority)
+                 .build(),
+         )?;
+         crate::indexing_buffers::cleanup_abandoned(&self.index_path);
+diff --git a/rust/src/indexing_buffers.rs b/rust/src/indexing_buffers.rs
+index 0fc7fde..b5dc49d 100644
+--- a/rust/src/indexing_buffers.rs
++++ b/rust/src/indexing_buffers.rs
+@@ -149,6 +149,7 @@ pub(crate) fn preparation_cpu<T: Send>(
+         rayon::ThreadPoolBuilder::new()
+             .num_threads(threads)
+             .thread_name(move |index| format!("otzaria-prepare-{threads}-{index}"))
++            .start_handler(|_| crate::thread_priority::lower_current_thread_priority())
+             .build()
+     })?;
+     Ok(pool.install(prepare))
+diff --git a/rust/src/lib.rs b/rust/src/lib.rs
+index d61bb40..d505c5c 100644
+--- a/rust/src/lib.rs
++++ b/rust/src/lib.rs
+@@ -86,6 +86,7 @@ mod library_indexing;
+ #[cfg(test)]
+ mod library_indexing_tests;
+ mod memory_budget;
++mod thread_priority;
+ mod sqlite_host;
+ // רג'קס מהמשתמש (`/…/`): ניתוח, קמפול מוגבל-גודל וחיפוש שורות — מחוץ ל-crate::api כדי ש-FRB
+ // לא ינסה לגזור לו bindings.

@@ -1,0 +1,5 @@
+B1   [action-probe] 15:58:17.041 indexing: IndexingInProgress 5/8372   [action-probe] 15:59:01.925 indexing after scroll: IndexingInProgress 101/8372 
+C1   [action-probe] 15:59:40.559 indexing: IndexingInProgress 10/8372   [action-probe] 16:00:16.871 indexing after scroll: IndexingInProgress 59/8372 
+A1   [action-probe] 16:01:09.426 indexing after scroll: IndexingComplete null/null 
+B2   [action-probe] 16:01:47.454 indexing: IndexingInProgress 5/8372   [action-probe] 16:02:36.284 indexing after scroll: IndexingInProgress 81/8372 
+C2   [action-probe] 16:03:16.664 indexing: IndexingInProgress 6/8372   [action-probe] 16:03:56.675 indexing after scroll: IndexingInProgress 53/8372 
