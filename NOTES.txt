@@ -1,1 +1,7 @@
 no AnimationController.repeat( in lib; no Directory.watch except external_activation_service.dart:33 (activation dir) and plugin_dev_watch_service (dev only); Isolate.spawn/run: 216 sites (not yet classified).
+99-U8 (takeover 07:40Z): profile build of dev 4d8293300 (Linux, Xvfb 1400x900 window, llvmpipe software GL), library v44, 6 text-book tabs restored, auto index update off (no index present).
+measure/idle_probe.py: per-thread CPU ms from /proc per phase. Result measure/idle_dev.json:
+- launch 0-60 s: 15.3 s CPU (llvmpipe 12.0 s, raster 1.2 s, UI/platform 1.2 s, DartWorker 0.6 s)
+- idle visible 600 s: 2.76 s = 0.46% of a core (llvmpipe 2.33 s, UI 0.19 s, tantivy watcher 0.13 s / 1202 wakeups, raster 0.06 s, sentry-http 600 wakeups)
+- minimized 300 s: 0.17 s = 0.057% (no frames)
+- tantivy 2 wakeups/s = ReloadPolicy::OnCommitWithDelay meta.json watcher (otzaria_search_engine 7.6.2 rust/src/api/search_engine.rs:6401)
