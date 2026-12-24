@@ -29,3 +29,7 @@ progress 2026-12-24T22:38:07Z:
 - click1_test.dart (real single mouse click: look_ms / preview_ms) ready in wip click300e/; run after chain: SCEN=integration_test/action_probe/click1_test.dart build.sh <wt>; run1.sh <wt> <tag> weak 20
 progress 2026-12-24T23:02:09Z:
 - weak round 1: dev 89/100 (contaminated), branch 95/100 (b1 c1 ?3), 300d 100/100. chain3 continues: br2, b300-2, dev2; then dev3 (clean), click1 single-click runs, normal pair, base suite
+progress 2026-12-24T23:39:54Z:
+- weak 2 launches/side done (wip click300e/SUMMARY-weak.txt): dev 184/200 b=6 ?=10; branch 192/200 b=1 (gap 262) c=2 ?=5; 300d 195/200 b=1 ?=4
+- running: normal pair br-normal1, dev-normal1 (after.sh); then click1 single-click builds in /root/w/base (dev) + /root/w/wt2 (branch 7b189ff5e) with SCEN=integration_test/action_probe/click1_test.dart, base suite
+next (for a takeover): 2 more weak launches per side (rule: 4), click1 weak+normal, prbody
