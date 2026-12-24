@@ -18,3 +18,4 @@ update 2026-12-24T10:56:17Z: merge-tree: no new conflicts vs #8120 #7528; #6220 
 update 2026-12-24T11:07:42Z: base suite 2749/0, branch 2751/0. harness timing done. after-weak run 4/5. next: revert lib in /root/w/nav, before-weak 5 runs (dev build), then finalize prbody + branch perf/in-book-search-reader-lines-btn-nav.
 update 2026-12-24T11:17:41Z: result branch perf/in-book-search-reader-lines-btn-nav @ 3256d0e8e (test 2b7509f84) on upstream/dev 8baff6110 pushed. running before-weak (dev). next: finalize prbody/btn-nav-fix.
 update 2026-12-24T11:23:54Z: before-weak run 1/5 (dev). prbody draft ready in container; waiting.
+update 2026-12-24T11:31:34Z: before-weak run 3/5.
