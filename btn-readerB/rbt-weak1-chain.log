@@ -1,0 +1,28 @@
+[RBT] source 2271862
+[RBT] info resolve 89578 source 180 gen 127 cat 2
+[RBT] details 89970
+[RBT] ref 135225
+[RBT] libver 92569
+[RBT] target 8
+[action-probe] 18:20:12.709 report error dialog cold#0 reaction=242.072 content=2970.588 quiet=null block=375.94 cpu=13560.0 lag=375.94@1483.194 run=29.496 wait
+[RBT] source 512853
+[RBT] info resolve 2575 source 85 gen 2097 cat 2
+[RBT] details 4803
+[RBT] ref 17847
+[RBT] libver 4301
+[RBT] target 9
+[action-probe] 18:20:30.215 report error dialog warm#1 reaction=323.276 content=928.312 quiet=null block=200.779 cpu=10360.0 lag=200.779@202.779 run=22.367 wait
+[RBT] source 4635
+[RBT] info resolve 1903 source 118 gen 79 cat 1
+[RBT] details 2158
+[RBT] ref 25756
+[RBT] libver 4616
+[RBT] target 10
+[action-probe] 18:20:48.140 report error dialog warm#2 reaction=113.85 content=306.264 quiet=null block=119.24 cpu=9980.0 lag=119.24@3101.293 run=21.322 wait=97
+[RBT] source 186625
+[RBT] info resolve 20766 source 149 gen 84064 cat 2
+[RBT] details 105056
+[RBT] ref 75442
+[RBT] libver 4713
+[RBT] target 9
+[action-probe] 18:21:04.979 report error dialog warm#3 reaction=257.962 content=648.235 quiet=null block=131.124 cpu=10400.0 lag=131.124@133.124 run=20.441 wait

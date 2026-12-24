@@ -1,0 +1,99 @@
+diff --git a/lib/services/book_details_service.dart b/lib/services/book_details_service.dart
+index c69a1f54d..effc94b94 100644
+--- a/lib/services/book_details_service.dart
++++ b/lib/services/book_details_service.dart
+@@ -1,3 +1,4 @@
++import 'package:flutter/foundation.dart';
+ import 'dart:io';
+ 
+ import 'package:otzaria/data/data_providers/book_database_resolver.dart';
+@@ -142,11 +143,16 @@ class BookDetailsService {
+ 
+   /// מחזיר את כל המידע הזמין על הספר לתצוגת "אודות הספר".
+   Future<BookInformation> getBookInformation(Book book) async {
++    final sw = Stopwatch()..start();
+     final resolvedBook = await _tryResolveDbBook(book);
++    final t1 = sw.elapsedMicroseconds;
+     final databaseBook = resolvedBook?.book;
+     final source = await _tryGetDbSourceName(resolvedBook);
++    final t2 = sw.elapsedMicroseconds;
+     final generation = await _tryGetGeneration(resolvedBook);
++    final t3 = sw.elapsedMicroseconds;
+     final categoryPath = await _tryGetCategoryPath(book, resolvedBook);
++    debugPrint('[RBT] info resolve $t1 source ${t2-t1} gen ${t3-t2} cat ${sw.elapsedMicroseconds-t3}');
+     final fileDetails = _buildFileDetails(
+       book,
+       databaseBook,
+diff --git a/lib/text_book/view/error_report_dialog.dart b/lib/text_book/view/error_report_dialog.dart
+index af20daf0f..52aba6d11 100644
+--- a/lib/text_book/view/error_report_dialog.dart
++++ b/lib/text_book/view/error_report_dialog.dart
+@@ -359,6 +359,7 @@ class ErrorReportHelper {
+   }) async {
+     if (!book.isOfficialLibraryBook || book.versionTitle != null) return null;
+     try {
++      final rsw = Stopwatch()..start();
+       final resolved = await BookDatabaseResolver.resolveBook(
+         title: book.title,
+         categoryId: book.categoryId,
+@@ -366,6 +367,8 @@ class ErrorReportHelper {
+         filePath: book.filePath,
+         officialOnly: true,
+       );
++      debugPrint('[RBT] src-resolve ${rsw.elapsedMicroseconds} pending=${DbReadWorker.hasPendingReads}');
++      rsw.reset();
+       if (resolved == null ||
+           !resolved.source.isOfficial ||
+           resolved.book.isFileBacked) {
+@@ -377,6 +380,7 @@ class ErrorReportHelper {
+         lineIndex,
+         lineIndex,
+       )).firstOrNull;
++      debugPrint('[RBT] src-lines ${rsw.elapsedMicroseconds}');
+       if (line == null) return null;
+       final snapshot = ReportSourceSnapshot(
+         bookId: resolved.book.id,
+@@ -961,6 +965,8 @@ class ErrorReportHelper {
+     ({RenderedLineSelection selection, RenderSettings settings})?
+     renderedSelection,
+   }) async {
++    final rbSw = Stopwatch()..start();
++    void rbT(String n) { debugPrint('[RBT] $n ${rbSw.elapsedMicroseconds}'); rbSw.reset(); }
+     final effectiveContent = resolveReportContent(
+       state: state,
+       reportContent: reportContent,
+@@ -1005,6 +1011,7 @@ class ErrorReportHelper {
+             content: effectiveContent,
+             reportLine: reportLine,
+           );
++    rbT('source');
+     if (!context.mounted) return;
+     // בלי שורת מקור אין טופס. לתיקון עצמי באתר מספיק לדעת את מקור הספר.
+     if (source == null) {
+@@ -1048,6 +1055,7 @@ class ErrorReportHelper {
+     final bookDetails = await BookDetailsService().getBookDetails(
+       effectiveBook,
+     );
++    rbT('details');
+     if (!context.mounted) return;
+     final directReportTargetLabel = resolveDirectReportTargetLabel(
+       bookDetails['תיקיית המקור'],
+@@ -1098,8 +1106,8 @@ class ErrorReportHelper {
+       'currentRef': await refFromIndex(
+         lineIndex,
+         effectiveBook.tableOfContents,
+-      ),
+-      'libraryVersion': await DataCollectionService().readLibraryVersion(),
++      ).then((v) { rbT('ref'); return v; }),
++      'libraryVersion': await DataCollectionService().readLibraryVersion().then((v) { rbT('libver'); return v; }),
+       'bookDetails': bookDetails,
+       'source': {
+         'bookId': source.bookId,
+@@ -1108,6 +1116,7 @@ class ErrorReportHelper {
+         'originalLine': source.originalLine,
+       },
+     };
++    rbT('target');
+     if (context.mounted) await _showFrozenReportDialog(context, target);
+   }
+ 

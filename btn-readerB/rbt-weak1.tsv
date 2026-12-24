@@ -1,0 +1,5 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	205.0	report error dialog	cold	0	242.1	2970.6		375.9	31	31	31		13560.0	886.8	44904	96	55202	13681		375.9	1483.2	29.5	330.0	235.7	1433.9	195.2	162.1	10
+weak	1	205.0	report error dialog	warm	1	323.3	928.3		200.8	23	23	23		10360.0	889.7	11744	0	46077	14632		200.8	202.8	22.4	167.4	111.7	1164.1	12.8	201.1	2
+weak	1	205.0	report error dialog	warm	2	113.8	306.3		119.2	22	22	22		9980.0	891.4	0	20	44437	13546		119.2	3101.3	21.3	97.7	59.3	1168.8	13.0	172.6	1
+weak	1	205.0	report error dialog	warm	3	258.0	648.2		131.1	23	23	23		10400.0	893.7	0	20	44967	13704		131.1	133.1	20.4	102.0	64.9	1224.4	49.3	145.5	1
