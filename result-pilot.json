@@ -1,0 +1,343 @@
+{
+ "queries": 550,
+ "faiss": "1.16.1",
+ "n": 40350,
+ "nlist": 128,
+ "A": {
+  "file_bytes": 10786728,
+  "A0_zstd10": 9682179,
+  "A0_zstd19": 9690878,
+  "A0_zstd19_long27": 9690386,
+  "A0_seconds": 3.5,
+  "codes_bytes": 10329600,
+  "ids_bytes": 322800,
+  "other_bytes": 134328,
+  "ids_zstd19": 322818,
+  "A1_transposed_zstd10": 9640128,
+  "A1_transposed_zstd19": 9644502,
+  "A2_minus_median_zstd10": 9409833,
+  "A2_minus_median_zstd19": 9414117,
+  "A4_minus_centroid_code_zstd10": 9556995,
+  "A4_minus_centroid_code_zstd19": 9563095,
+  "A3_minus_previous_zstd19": 9938201,
+  "H_codes_order0_bound": 8325332,
+  "I1_ids_in_keyfile": 40350,
+  "I1_ids_total": 40350,
+  "I1_lists_monotonic": 3,
+  "I1_lists": 128,
+  "I1_varint_bytes": 103702,
+  "I1_varint_zstd19": 90733,
+  "list_sizes": {
+   "min": 117,
+   "max": 595,
+   "mean": 315.234375
+  }
+ },
+ "near_dup": {
+  "0.995": 0,
+  "0.99": 0,
+  "0.98": 12
+ },
+ "B": {
+  "SQ8": {
+   "code_size": 256,
+   "build_s": 0.0,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6736,
+    "r50_vs_sq8exact": 0.6056,
+    "r10_vs_f32": 0.6733,
+    "r50_vs_f32": 0.6058,
+    "ms_per_query_1thread": 0.023
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.9095,
+    "r50_vs_sq8exact": 0.8617,
+    "r10_vs_f32": 0.9051,
+    "r50_vs_f32": 0.8609,
+    "ms_per_query_1thread": 0.049
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 1.0,
+    "r50_vs_sq8exact": 1.0,
+    "r10_vs_f32": 0.9913,
+    "r50_vs_f32": 0.9933,
+    "ms_per_query_1thread": 0.548
+   }
+  },
+  "SQ6": {
+   "code_size": 192,
+   "build_s": 0.1,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6715,
+    "r50_vs_sq8exact": 0.6161,
+    "r10_vs_f32": 0.672,
+    "r50_vs_f32": 0.6165,
+    "ms_per_query_1thread": 0.031
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8845,
+    "r50_vs_sq8exact": 0.8518,
+    "r10_vs_f32": 0.8864,
+    "r50_vs_f32": 0.8523,
+    "ms_per_query_1thread": 0.086
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.9644,
+    "r50_vs_sq8exact": 0.9736,
+    "r10_vs_f32": 0.9662,
+    "r50_vs_f32": 0.9743,
+    "ms_per_query_1thread": 1.148
+   }
+  },
+  "SQ4": {
+   "code_size": 128,
+   "build_s": 0.1,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6445,
+    "r50_vs_sq8exact": 0.6067,
+    "r10_vs_f32": 0.6444,
+    "r50_vs_f32": 0.6067,
+    "ms_per_query_1thread": 0.036
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8224,
+    "r50_vs_sq8exact": 0.8152,
+    "r10_vs_f32": 0.8222,
+    "r50_vs_f32": 0.8153,
+    "ms_per_query_1thread": 0.106
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.8773,
+    "r50_vs_sq8exact": 0.9032,
+    "r10_vs_f32": 0.8771,
+    "r50_vs_f32": 0.9031,
+    "ms_per_query_1thread": 1.442
+   }
+  },
+  "RaBitQ4": {
+   "code_size": 148,
+   "build_s": 0.4,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6498,
+    "r50_vs_sq8exact": 0.6059,
+    "r10_vs_f32": 0.65,
+    "r50_vs_f32": 0.6063,
+    "ms_per_query_1thread": 0.044
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8275,
+    "r50_vs_sq8exact": 0.8098,
+    "r10_vs_f32": 0.8269,
+    "r50_vs_f32": 0.8098,
+    "ms_per_query_1thread": 0.08
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.8816,
+    "r50_vs_sq8exact": 0.8906,
+    "r10_vs_f32": 0.8809,
+    "r50_vs_f32": 0.8907,
+    "ms_per_query_1thread": 0.617
+   }
+  },
+  "RaBitQ5": {
+   "code_size": 180,
+   "build_s": 0.6,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6693,
+    "r50_vs_sq8exact": 0.6127,
+    "r10_vs_f32": 0.6707,
+    "r50_vs_f32": 0.6129,
+    "ms_per_query_1thread": 0.047
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8765,
+    "r50_vs_sq8exact": 0.8371,
+    "r10_vs_f32": 0.8784,
+    "r50_vs_f32": 0.8373,
+    "ms_per_query_1thread": 0.087
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.9484,
+    "r50_vs_sq8exact": 0.9466,
+    "r10_vs_f32": 0.95,
+    "r50_vs_f32": 0.9469,
+    "ms_per_query_1thread": 0.647
+   }
+  },
+  "RaBitQ6": {
+   "code_size": 212,
+   "build_s": 0.7,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6749,
+    "r50_vs_sq8exact": 0.6136,
+    "r10_vs_f32": 0.676,
+    "r50_vs_f32": 0.6137,
+    "ms_per_query_1thread": 0.051
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8909,
+    "r50_vs_sq8exact": 0.8424,
+    "r10_vs_f32": 0.8913,
+    "r50_vs_f32": 0.8425,
+    "ms_per_query_1thread": 0.093
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.9735,
+    "r50_vs_sq8exact": 0.9633,
+    "r10_vs_f32": 0.9742,
+    "r50_vs_f32": 0.9636,
+    "ms_per_query_1thread": 0.683
+   }
+  },
+  "RaBitQ7": {
+   "code_size": 244,
+   "build_s": 0.9,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6767,
+    "r50_vs_sq8exact": 0.6137,
+    "r10_vs_f32": 0.678,
+    "r50_vs_f32": 0.614,
+    "ms_per_query_1thread": 0.065
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8964,
+    "r50_vs_sq8exact": 0.8436,
+    "r10_vs_f32": 0.898,
+    "r50_vs_f32": 0.8441,
+    "ms_per_query_1thread": 0.105
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.982,
+    "r50_vs_sq8exact": 0.9695,
+    "r10_vs_f32": 0.9858,
+    "r50_vs_f32": 0.9702,
+    "ms_per_query_1thread": 0.731
+   }
+  },
+  "PQ128": {
+   "code_size": 128,
+   "build_s": 29.0,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6607,
+    "r50_vs_sq8exact": 0.6135,
+    "r10_vs_f32": 0.6616,
+    "r50_vs_f32": 0.6141,
+    "ms_per_query_1thread": 0.048
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8549,
+    "r50_vs_sq8exact": 0.8383,
+    "r10_vs_f32": 0.8553,
+    "r50_vs_f32": 0.8388,
+    "ms_per_query_1thread": 0.128
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.9195,
+    "r50_vs_sq8exact": 0.9398,
+    "r10_vs_f32": 0.9195,
+    "r50_vs_f32": 0.9406,
+    "ms_per_query_1thread": 1.721
+   }
+  },
+  "PQ64": {
+   "code_size": 64,
+   "build_s": 1.3,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.5976,
+    "r50_vs_sq8exact": 0.5823,
+    "r10_vs_f32": 0.5985,
+    "r50_vs_f32": 0.5827,
+    "ms_per_query_1thread": 0.027
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.738,
+    "r50_vs_sq8exact": 0.7477,
+    "r10_vs_f32": 0.7395,
+    "r50_vs_f32": 0.748,
+    "ms_per_query_1thread": 0.062
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.7729,
+    "r50_vs_sq8exact": 0.8048,
+    "r10_vs_f32": 0.7745,
+    "r50_vs_f32": 0.8053,
+    "ms_per_query_1thread": 0.724
+   }
+  },
+  "ROT192_SQ8": {
+   "code_size": 192,
+   "build_s": 0.1,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6656,
+    "r50_vs_sq8exact": 0.6141,
+    "r10_vs_f32": 0.6669,
+    "r50_vs_f32": 0.6144,
+    "ms_per_query_1thread": 0.021
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8698,
+    "r50_vs_sq8exact": 0.8457,
+    "r10_vs_f32": 0.8722,
+    "r50_vs_f32": 0.8459,
+    "ms_per_query_1thread": 0.042
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.9424,
+    "r50_vs_sq8exact": 0.9564,
+    "r10_vs_f32": 0.9447,
+    "r50_vs_f32": 0.9563,
+    "ms_per_query_1thread": 0.438
+   }
+  },
+  "ROT256_SQ6": {
+   "code_size": 192,
+   "build_s": 0.2,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6704,
+    "r50_vs_sq8exact": 0.6158,
+    "r10_vs_f32": 0.6715,
+    "r50_vs_f32": 0.6163,
+    "ms_per_query_1thread": 0.032
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8838,
+    "r50_vs_sq8exact": 0.8503,
+    "r10_vs_f32": 0.8849,
+    "r50_vs_f32": 0.8508,
+    "ms_per_query_1thread": 0.087
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.9633,
+    "r50_vs_sq8exact": 0.9721,
+    "r10_vs_f32": 0.9645,
+    "r50_vs_f32": 0.9727,
+    "ms_per_query_1thread": 1.138
+   }
+  },
+  "ROT224_SQ6": {
+   "code_size": 168,
+   "build_s": 0.1,
+   "nprobe2": {
+    "r10_vs_sq8exact": 0.6709,
+    "r50_vs_sq8exact": 0.6137,
+    "r10_vs_f32": 0.672,
+    "r50_vs_f32": 0.6144,
+    "ms_per_query_1thread": 0.031
+   },
+   "nprobe8": {
+    "r10_vs_sq8exact": 0.8751,
+    "r50_vs_sq8exact": 0.8473,
+    "r10_vs_f32": 0.876,
+    "r50_vs_f32": 0.8481,
+    "ms_per_query_1thread": 0.08
+   },
+   "nprobe128": {
+    "r10_vs_sq8exact": 0.9518,
+    "r50_vs_sq8exact": 0.9641,
+    "r10_vs_f32": 0.9536,
+    "r50_vs_f32": 0.9648,
+    "ms_per_query_1thread": 1.015
+   }
+  }
+ }
+}
