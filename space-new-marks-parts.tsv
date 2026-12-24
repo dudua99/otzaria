@@ -1,0 +1,21 @@
+segments 1 total 1.83 GB
+COMP	fast	39.7
+COMP	fieldnorm	8.1
+COMP	positions	825.9
+COMP	postings	860.9
+COMP	store	32.5
+COMP	termdict	60.6
+FIELD	fast	book_id	1.0
+FIELD	fast	line_first	0.4
+FIELD	fast	line_flags	2.0
+FIELD	fast	line_id	17.0
+FIELD	fast	line_last	9.7
+FIELD	fast	position	0.2
+FIELD	fast	section_id	9.4
+FIELD	fieldnorm	text	8.1
+FIELD	positions	text	825.9
+FIELD	postings	line_id	30.2
+FIELD	postings	marked	0.2
+FIELD	postings	text	830.6
+FIELD	termdict	line_id	26.4
+FIELD	termdict	text	34.2

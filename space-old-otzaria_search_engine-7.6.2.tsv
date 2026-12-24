@@ -1,0 +1,39 @@
+segments 8 total 2.55 GB
+COMP	deletes	0.0
+COMP	fast	270.0
+COMP	fieldnorm	16.1
+COMP	positions	868.7
+COMP	postings	974.2
+COMP	store	365.9
+COMP	termdict	58.5
+FIELD	fast	chunkKey	64.5
+FIELD	fast	contentHash	0.1
+FIELD	fast	filePath	4.5
+FIELD	fast	id	25.9
+FIELD	fast	isPdf	0.0
+FIELD	fast	lineCheck	27.7
+FIELD	fast	lineFirst	1.6
+FIELD	fast	lineHash	64.5
+FIELD	fast	lineLast	9.3
+FIELD	fast	metadataHash	0.1
+FIELD	fast	sectionOffset	8.3
+FIELD	fast	sourceHash	0.1
+FIELD	fast	textHash	0.1
+FIELD	fast	title	4.5
+FIELD	fast	topics	58.7
+FIELD	fieldnorm	text	8.1
+FIELD	fieldnorm	textVocalized	8.1
+FIELD	positions	text	829.2
+FIELD	positions	textVocalized	39.5
+FIELD	postings	filePath	6.4
+FIELD	postings	lineEdge	30.4
+FIELD	postings	text	851.7
+FIELD	postings	textVocalized	65.2
+FIELD	postings	title	6.4
+FIELD	postings	topics	14.1
+FIELD	termdict	filePath	0.0
+FIELD	termdict	lineEdge	5.8
+FIELD	termdict	text	33.3
+FIELD	termdict	textVocalized	19.1
+FIELD	termdict	title	0.2
+FIELD	termdict	topics	0.2

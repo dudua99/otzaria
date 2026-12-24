@@ -1,0 +1,7 @@
+[package]
+name = "spaceuse"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+tantivy = { path = "/tmp/w/sse/engine/tantivy", features = ["zstd-compression"] }
+[workspace]

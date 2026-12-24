@@ -1,0 +1,18 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+DB: /tmp/w/v44/seforim.db (split=true, zstd=true)
+  stage: indexing: 4.72 min (DB read + commit 1.98 min, engine add 2.74 min)
+  stage memory: indexing: peak 890.5 MB (+540.7 MB over the stage start)
+  read queue (batch cap 1,000 lines / 16 MB, chunk cap 2000 lines / 32 MB): peak batch 1000 lines / 16.7 MB; synchronous feed, no queue waits
+  stage: merge into one segment: 1.08 min
+  stage memory: merge into one segment: peak 1005.5 MB (+252.9 MB over the stage start)
+  stage memory: FM-index sidecar: peak 795.8 MB (+0.0 MB over the stage start)
+FM sidecar: 3887 ms, 64.9 MB
+process peak RSS: 1005.5 MB
+Indexed 8068680 lines into /tmp/w/newidx/marks-parts in 351961 ms; payload {"lines":8068680,"db":"4441571328|2026-12-24T07:53:41.533203Z","notes":1,"note_layout":"otzaria"}
+
+real	5m56.766s
+user	9m9.340s
+sys	0m10.718s
