@@ -11,3 +11,8 @@ done so far:
 - stale-state audit by code (in progress): every value the cached tab item reads is in _tabItemInputs, read live from the bloc in callbacks, a self-listening widget (LiveTabTitleBuilder, SearchTabLeading, _hoverCloseHeld VLB), or an inherited lookup on the title bar context (-> didChangeDependencies -> _dependencyGeneration). OpenedTab has identity ==.
 - env: flutter 3.50.1 ~/flutter, probe env ready, library v44 download running (tool/perf_probe/fetch_real_library.sh, log /root/logs/fetch.log)
 next: tests for the remaining in-place values (live location, twin mark, language, density, text scale, tool tooltip, combined pane title); profile build base+branch; normal 5 launches + weak (probe >= 68c650bb3)
+heartbeat: 2026-12-24T13:05:06Z
+done so far:
+- perf/tab-switch-rebuilds-btn-tabs2 940b99432: + test commit (4 new tests: language, density+text scale, live location + new twin, combined pane title + plugin tooltip in place; 9/9 pass) + removed redundant combined-pane input (CombinedTab.title already has both pane titles). Mutation check: removing each of generation/tooltip/twin/pinned/shortcut/selection from _tabItemInputs fails a test.
+- profile build base (/root/base = upstream/dev cd5783445 + probe 68c650bb3 untracked) done; branch build running
+next: measure normal 5 launches each side (switch tab 3/15/40, close tab 15) --count-builds, weak 3 launches each; related tests branch vs base; prbody
