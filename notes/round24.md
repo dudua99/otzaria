@@ -51,3 +51,8 @@ So: opening a text book is already fast (look at scrolling and the commentary pa
 ## ‼ Measuring on the library DB (24.12, after p24-sql)
 - Open the downloaded seforim.db **read-only from the first second** (`MyDatabase.withPath(path, readOnly: true, official: true)` or `file:...?mode=ro`). A writable open runs the app's DDL and adds indexes that the release does NOT have (`idx_link_type`, `idx_link_source_line`) without statistics; the plans then differ from what users get. p24-sql measured a "x150" gain that exists only in such a copy → dropped.
 - Before you trust a number: `select name from sqlite_master where type='index' and tbl_name='link'` must be exactly idx_link_source_book, idx_link_target_book, idx_link_target_line, idx_link_type_source_line, idx_link_source_targetorder, idx_link_type_target_line. Otherwise download the file again.
+
+## Review lessons (Y-PLONI, 24.12)
+- #8196: "did the DB file change since I read it" is NOT size + mtime (a parallel write can keep both). Compare the SQLite change counter too (4 bytes big-endian at offset 24 of the header), and check that `-wal` / `-journal` do not exist. Write the regression test where another program writes in between and size + mtime are restored.
+- Keep comments short: Y-PLONI cut a 5-line doc comment to 2 lines.
+- #8193: never write a gesture recogniser by hand; use Flutter's built-in ones.
