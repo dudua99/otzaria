@@ -34,3 +34,4 @@ heartbeat: 2026-12-24T14:40:07Z (loop)
 heartbeat: 2026-12-24T14:55:09Z (loop)
 heartbeat: 2026-12-24T15:10:11Z (loop)
 done: prbody/btn-reader3-fix a04ca8f (branch perf/reader-scroll-batches-btn-reader3 @ 63ebf511d) 2026-12-24T15:13:38Z
+done: prbody/btn-reader3-fix 5b6e2ae (+ weak numbers) 2026-12-24T15:32:12Z
