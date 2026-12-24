@@ -104,6 +104,27 @@ final actions = <ProbeAction>[
   ),
   _reportIn('בראשית'),
   _reportIn('ברכות'),
+  // Control: the big book's opening work finished (3 s without a frame)
+  // before the right click.
+  ProbeAction(
+    'report big settled',
+    setup: (c) async {
+      await _reader(c, _bigBook);
+      await c.settle(
+        quiet: const Duration(seconds: 3),
+        timeout: const Duration(seconds: 60),
+      );
+      await c.rightClick(_line(3));
+      await c.waitFor(() => find.text('העתקה').evaluate().isNotEmpty, 'menu');
+      await c.settle(
+        quiet: const Duration(seconds: 2),
+        timeout: const Duration(seconds: 30),
+      );
+    },
+    act: (c) => c.tap(find.text('דווח על טעות בספר').last),
+    expect: (c) => find.byType(Dialog),
+    reset: _closeOverlays,
+  ),
 ];
 
 void main() => runActionProbe(actions);
