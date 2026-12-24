@@ -33,3 +33,4 @@ progress 2026-12-24T10:36:42Z: wip 52453b9
 running: search_prof2_test.dart (submit, submit large, scroll to end, facet click, sort order) with the profiler on
 next: decide candidates from prof2; clean baseline normal+weak for the table
 heartbeat: 2026-12-24T10:37:30Z (loop)
+heartbeat: 2026-12-24T10:52:32Z (loop)
