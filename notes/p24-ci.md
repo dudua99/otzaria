@@ -23,3 +23,10 @@ Measured (median of recent green rounds), workflow `.github/workflows/flutter_te
 - Try the final version for real in the fork: push a branch `tmp/p24-ci-<n>` with a small temporary workflow (`on: push`, only 1–2 shards) and compare the runner's minutes; delete the branch afterwards. Don't run the whole matrix again and again: the runners are shared.
 
 Result prbody/p24-ci-fix as in round24.md: a table (what, seconds before → after, per round), the exact diff per topic (one branch per topic, so that each can become its own PR), risks. READY only for what was run ≥3 times with identical test results.
+
+## 24.12 12:58 — third part for the same PR: a stuck Android emulator holds a runner for 90 minutes and ends red
+Run 51542623809 (PR #8161), job "Engine SQLite (Android emulator)": APK built and installed in 3.3 s at 09:26:57Z, then not one line of output until the job
+timeout at 10:47Z (`--timeout 10m` covers a running test only, not the connection to the app). Not our code: the same job passes on all other branches.
+Add when the PR is prepared: a limit on the `flutter test`/`flutter drive` command after the build (coreutils `timeout`, about 3× the normal time of that job) and ONE
+repeat only when the output shows no test result at all ("Installing build/app/…apk" was the last line); a test that ran and failed is never
+repeated. Same wrapper for the five workflows that use android-emulator-runner (check that #8115 does not already do it).
