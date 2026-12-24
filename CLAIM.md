@@ -4,3 +4,7 @@ instructions: notes/btn-readerA2.md + notes/round24.md + notes/btn.md (0, 8, 9, 
 done so far: -
 next: worktree = upstream/dev + perf/reader-click-btn-readerA + probe tools; build a2_test.dart, first normal run
 NOTE: this run has ~40 minutes left; will write interrupted: + next: before stopping
+wip: wip/fix-btn-readerA2 541ffc43e
+done so far: measuring tree built (dev 1df534c09 + readerA fd68bff32 + probe 6c34de0b1); normal 1 launch: next chapter 4,571 rebuilds, previous chapter 2,658, context menu 2,348; next/previous section FAIL in the scenario (Bad state: No element). Details: NOTES.md section 99-U7 on wip.
+interrupted: 2026-12-24T20:32:32Z run time limit of the scheduled worker (3 h) — take over immediately
+next: fix the section actions in a2_test.dart; find what the 2,348 rebuilds of a right click are (app log of --count-builds); weak run; continue the ledgers from lib/book_common/range_edit/text_range_edit.dart
