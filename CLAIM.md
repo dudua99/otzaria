@@ -32,3 +32,4 @@ heartbeat: 2026-12-24T15:54:21Z (loop)
 heartbeat: 2026-12-24T16:07:46Z probe normal 3/5 per side done (/root/ap/normal_{dev,comb}_N.tsv); weak (5 actions, 3 per side) chained after; suites comb/base running
 heartbeat: 2026-12-24T16:09:24Z (loop)
 heartbeat: 2026-12-24T16:24:27Z (loop)
+heartbeat: 2026-12-24T16:39:29Z (loop)
