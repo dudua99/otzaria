@@ -5,3 +5,9 @@ instructions: WORKER.md + QA.md + notes/btn-search2-qa.md (HANDOVER 24.12 20:15)
 takeover-from: claim-old/qa-btn-search2-2412-3 (stopped 17:00Z by usage limit)
 wip: wip/qa-btn-search2 (existing, head 9cca8ce70-based); combined branch perf/in-book-search-btn-search2-qa @ e637352af
 next: setup env (flutter, engine, DB), rewrite probe scenario qa_search2_test.dart and push it to wip first
+heartbeat: 2026-12-24T18:08:17Z
+wip: wip/qa-btn-search2 19474dc86 (scenario qa-btn-search2/qa_search2_test.dart; copy to integration_test/action_probe/ of a worktree that has perf/action-probe-btn tool files uncommitted)
+done so far:
+- env: flutter 3.50.1 /root/flutter; probe env setup done; worktrees /root/comb (e637352af) /root/dev (6e4af49ce), both with tool files from origin/perf/action-probe-btn (6c34de0b1) uncommitted
+- running: fetch_real_library.sh --with-index; prepare_native_build_dependencies
+next: build probe comb + dev; run alternating normal x3 / weak x3 (actions: open search pane, first search פרוזבול, key 2..7); suites test/text_book test/search on comb and dev
