@@ -18,3 +18,4 @@ correction: the '15:15Z'/'15:50Z' labels above were wrong; real UTC: universe em
 heartbeat: 2026-12-24T15:29:33Z wip: wip/fix-size-vectors4 03f6eb7 (scripts + PROGRESS.md). Small dry run: pipeline works. Running: universe embedding (shard 12800/23953).
 check: queries from my CPU pipeline find quoted windows equally well among the base's decoded SQ8 (0.847) and my f32 (0.840) for the same 1,597 windows -> compatible space, different vectors.
 next: ev.py bound / encB / mixed / rabitq on the full universe, then recall for survivors + speed.
+heartbeat: 2026-12-24T15:31:38Z (loop, embedding running)
