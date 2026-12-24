@@ -1,0 +1,31 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	37.1	library open from reader	cold	0	95.2	500.2		40.4	26	26	26		9900.0	875.0	0	36	33235	14815	
+normal	1	37.1	library open from reader	warm	1	107.4	548.1		49.7	25	25	25		10430.0	881.2	0	32	33053	14697	
+normal	1	37.1	library open from reader	warm	2	90.7	613.8		42.3	26	26	26		10390.0	889.3	0	16	33078	14720	
+normal	1	37.1	library open from reader	warm	3	93.8	586.0	14971.6	46.7	26	26	26		10530.0	896.0	0	36	32450	14455	
+normal	1	37.1	library open from reader	builds	4	102.6	505.9		66.5	25	25	25	3179	9920.0	896.2	0	32	33172	14769	
+normal	1	37.1	library category select	cold	0	95.3	577.6		27.0	11	11	11		4810.0	897.1	0	0	33673	15046	
+normal	1	37.1	library category select	warm	1	113.4	522.9	13613.8	26.3	11	11	11		4170.0	897.3	0	0	30022	13503	
+normal	1	37.1	library category select	warm	2	118.3	528.8	2581.9	43.8	11	11	11		3680.0	896.0	0	0	5931	2645	
+normal	1	37.1	library category select	warm	3	110.6	472.5	7437.6	116.6	10	10	10		3900.0	897.3	0	0	16404	7297	
+normal	1	37.1	library category select	builds	4	140.7	565.0	12095.8	35.1	9	9	9	1513	4450.0	898.3	0	0	26489	11907	
+normal	1	37.1	library category open	cold	0	105.3	527.5	9356.0	38.6	25	25	25		8430.0	897.0	0	0	20192	9173	
+normal	1	37.1	library category open	warm	1	108.0	512.5	10313.9	41.9	25	25	25		9490.0	895.3	0	0	22154	10047	
+normal	1	37.1	library category open	warm	2	117.1	521.3	9739.5	117.6	23	23	23		9240.0	896.8	0	0	20706	9344	
+normal	1	37.1	library category open	warm	3	109.4	466.7	13909.6	38.5	24	24	24		8660.0	896.9	0	0	30183	13623	
+normal	1	37.1	library category open	builds	4	100.5	514.8	6005.5	35.2	20	20	20	4032	6800.0	896.1	0	0	13073	5903	
+normal	1	37.1	library home	cold	0	100.4	100.4	9621.8	43.4	22	22	22		7340.0	900.8	0	0	21162	9459	
+normal	1	37.1	library home	warm	1	117.3	117.3	12698.1	82.9	22	22	22		7670.0	900.3	0	0	27763	12438	
+normal	1	37.1	library home	warm	2	106.0	106.0		31.0	22	22	22		8340.0	900.9	0	0	32479	14567	
+normal	1	37.1	library home	warm	3	149.3	149.3	10313.2	97.3	21	21	21		8340.0	900.1	0	0	22515	10057	
+normal	1	37.1	library home	builds	4	116.0	116.0	9393.6	112.7	21	21	21	6114	7340.0	900.1	0	0	20580	9265	
+normal	1	37.1	library filter typing	cold	0	144.3	641.0	8505.7	32.5	25	25	25		8090.0	914.7	6404	28	19061	8366	
+normal	1	37.1	library filter typing	warm	1	202.7	575.9		41.2	24	24	24		9020.0	915.5	0	44	32799	14852	
+normal	1	37.1	library filter typing	warm	2	179.6	577.4		44.1	24	24	24		10220.0	915.2	0	48	32697	14776	
+normal	1	37.1	library filter typing	warm	3	151.5	528.7	8741.4	57.0	25	25	25		8460.0	915.6	0	40	18894	8575	
+normal	1	37.1	library filter typing	builds	4	160.5	517.6	11519.8	53.0	25	25	25	5211	8250.0	916.0	0	44	24907	11316	
+normal	1	37.1	library book preview	cold	0	119.9	119.9		26.9	11	11	11		4870.0	995.2	0	0	32759	14655	
+normal	1	37.1	library book preview	warm	1	132.8	132.8		46.2	9	9	9		4790.0	1000.6	0	0	32790	14664	
+normal	1	37.1	library book preview	warm	2	120.3	120.3	1947.7	34.7	11	11	11		3400.0	985.3	0	0	4752	2003	
+normal	1	37.1	library book preview	warm	3	117.6	117.6	5311.4	26.0	11	11	11		3730.0	1001.2	0	0	12125	5325	
+normal	1	37.1	library book preview	builds	4	99.0	99.0	8053.3	35.5	11	11	11	839	3810.0	1002.2	0	0	18138	8050	
