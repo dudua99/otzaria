@@ -3,3 +3,14 @@
 - dev: then_dev.sh swaps lib to upstream/dev for the run.
 - First numbers (bytes, area ~1091x577 phys, Genesis dpr 1.25): dev changes every 4 steps of 0.1 px (half the lines, ~42k bytes, k=0 best) = the breathing; branch changes only every 8 steps (= 1 phys px), but the k=1 match is not clean (60k): something static in the area? -> badrows logging added.
 - Noise: two grabs at the same offset differ by 0-793 bytes (control line).
+
+## Results so far (99-U1, 20:20Z)
+Real app (debug, Xvfb, library v43, 61 steps of 0.1 logical px from base, area inside the reader viewport; dev.tsv / branch-run2.tsv / branch-rows.tsv):
+- dpr 1.25 and 1.75 (בראשית and משנה ברורה): DEV changes the picture at two interleaved moments (1.25: every 4 steps, best k=0 ~36-42k bytes = part of the lines moved = the breathing; 1.75: alternating ~22k / ~15k events). BRANCH changes once per physical px (1.25: every 8 steps; 1.75: every ~6 steps) with the whole picture = all lines together.
+- dpr 1.0 and 1.5: dev and branch identical (dev already moves everything at once there): steps 4/14 vs 5/15 etc., same diff sizes. So the breathing is a 1.25 / 1.75 (fractional-scale) problem in this setup.
+- The 1-row match at a move is never clean (k=1 ~46-79k bytes, rows spread over the text): the same on dev at dpr 1.0 -> engine-level, not this fix.
+- Noise: a second grab at the same offset differs by 0-1,022 bytes (control lines), so 'together N of 60' is not a usable metric; read the step lines.
+- whole-pixel hashes differ between two runs of the SAME variant (nondeterministic picture) -> byte-identity at rest vs dev NOT shown by pixels; by code the shift is exactly 0 at a whole-pixel offset (paint identical).
+Fling (widget-level, fling_qa_test.dart, goBallistic, 150 frames of 16 ms, physical tops of 4 lines rounded): moves per frame identical dev/branch (deltas {6,5,4,4,3,2,2,2,1,1}); 'split' frames (lines moved by different px): dev 5/6/3, branch 5/2/0 for v=300/-300/120.
+  The branch splits are ALL lines whose physical top is exactly x.5 (raw tops -59.0, 148.5, 356.0, 563.5 in the test; integer logical line heights x 1.25): with the shift, every line keeps a constant fraction, and a line at exactly .5 flips on floating noise (frame 11: d=[0,-1,0,-1] with unchanged raw values).
+  DOUBT to settle before READY: in the real raster, can a line at an exact .5 fraction flicker 1 px frame to frame during a scroll on the branch? Real text heights are usually fractional (then exact .5 is rare), but integer heights x 1.25 give .5 every other line. Possible remedy: compute the shift so that the composed physical position avoids .5 (e.g. a fixed bias of 1/8 phys px, which breaks byte-identity at rest only for lines at exactly .5), or round the offset in a way that is stable for equal pixels (e.g. snap the shift to a 1/64 grid). Measure with the pixel harness: extra control = jumpTo(o) then jumpTo(o+1e-9) and compare.
