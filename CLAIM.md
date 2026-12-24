@@ -24,3 +24,6 @@ progress 2026-12-24T21:08:41Z:
 - RISK: fixed time slice = more yields on a slow CPU (each yield = one frame). series2 running (/tmp/w/series2.sh): weak b0/b16000/b8000 + normal b16000
 - suite running on branch: flutter test test/text_book test/search
 next: choose slice from weak data (8 vs 16 ms or drop), then prbody
+2026-12-24T21:36:14Z interrupted: unit FINISHED (PARTIAL: in-book search measured; regex time-slice candidate below threshold, no PR), but the push of prbody/btn-search4-fix was refused by this session's auto-mode permission check. Result files are held in session 01P7AhfZSHuTM2BV5fadhugM (scratchpad prbody-btn-search4-fix/), waiting for the owner.
+STOP-TAKEOVER: do not take over or redo until the owner answers.
+candidate code: origin/wip/fix-btn-search4-branch @ c7f752195 (perf/in-book-regex-slices-btn-search4); scenario: origin/wip/fix-btn-search4
