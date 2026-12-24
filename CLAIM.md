@@ -17,3 +17,6 @@ heartbeat: 2026-12-24T08:48:53Z
 - 7/12 actions measured in the real app (normal); runs going: /home/user/ap/final (normal runs 2 + count-builds, then weak runs 1 + idle 30)
 - re-run: tool/perf_probe/run_action_probe.sh --cpu normal --runs 2 --warm 1 --count-builds --library-cache <cache> --out normal.tsv
 next: tables, VERDICT, push perf/action-probe-btn + prbody/btn-harness-fix
+heartbeat: 2026-12-24T09:19:07Z
+- final branch perf/action-probe-btn 7bdcdab4a pushed; normal table done (10/12); weak run in progress (/home/user/ap/final/weak.*)
+next: push prbody/btn-harness-fix with VERDICT/BODY/tables/TSV
