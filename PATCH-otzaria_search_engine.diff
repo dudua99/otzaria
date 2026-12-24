@@ -1,0 +1,1071 @@
+From b565f126e412be40d7c54d4bc243514e0f0d1fe1 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 24 Dec 2026 21:42:53 +0000
+Subject: [PATCH 1/2] Searches do not wait for a commit: the writer behind its
+ own lock, commit(&self)
+
+commit took the whole engine exclusively (FRB write lock) for all of
+writer.commit(), 1.5-3.7 s on one core, and every search waited. The
+writer now has its own RwLock; commit takes the engine shared, so searches
+go on on the snapshot from before it. A commit retires the snapshot it
+leaves, so a search that ends after it caches nothing of it.
+---
+ lib/src/rust/api/search_engine.dart      |  10 +-
+ lib/src/rust/frb_generated.dart          |   6 +-
+ rust/src/api/search_concurrency_tests.rs | 149 +++++++++++++++++++
+ rust/src/api/search_engine.rs            | 182 +++++++++++++++++++++--
+ rust/src/api/search_engine_tests.rs      |  33 +++-
+ rust/src/bold_search_tests.rs            |   4 +-
+ rust/src/external_text_tests.rs          |   2 +-
+ rust/src/frb_generated.rs                |   8 +-
+ rust/src/page_cache.rs                   |  59 +++++++-
+ 9 files changed, 417 insertions(+), 36 deletions(-)
+
+diff --git a/lib/src/rust/api/search_engine.dart b/lib/src/rust/api/search_engine.dart
+index 7b393a7..ac4358c 100644
+--- a/lib/src/rust/api/search_engine.dart
++++ b/lib/src/rust/api/search_engine.dart
+@@ -8,9 +8,9 @@ import 'library_indexing.dart';
+ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+ import 'search_lexicons.dart';
+ 
+-// These functions are ignored because they are not marked as `pub`: `acquire`, `acronym_alternatives`, `add_entry`, `add_pdf_pages`, `add_stored_text`, `add_text_book_impl`, `add`, `admit_indexing_preparation`, `advanced_highlight_plan_for_scope`, `advanced_highlight_plan`, `all_fields`, `apply_advanced_negative_query`, `automaton_highlight_terms_complete`, `automaton_highlight_terms`, `automaton_terms_in_field`, `automaton_terms`, `bold_indexer`, `bold_snippet_html`, `book_fingerprint`, `book_number`, `bounded_display_snippet`, `bounded_plain_snippet`, `bounded_snippet_source`, `build_advanced_query_ranked`, `build_advanced_query`, `build_automaton_highlight_query`, `build_exact_query_vocalized`, `build_exact_query_with`, `build_exact_query`, `build_fuzzy_count_query`, `build_fuzzy_highlight_query`, `build_fuzzy_highlight`, `build_fuzzy_query_from_terms`, `build_fuzzy_query_vocalized`, `build_fuzzy_query`, `build_fuzzy_search_query`, `build_grouped_results_with_generator`, `build_grouped_results`, `build_lexical_fuzzy_highlight_query`, `build_lexical_fuzzy_query`, `build_query_from_patterns`, `build_query`, `build_results_batch`, `build_results_with_generator`, `build_results`, `build_smart_exact_query`, `build_smart_fuzzy_alternatives`, `build_smart_fuzzy_query`, `build_vocalized_exact_patterns`, `cached_page`, `can_reclaim_segment`, `cancelled`, `check_index_compatibility_path`, `check_legacy_tantivy_metadata`, `check_sidecar_metadata`, `checked_source_bold_ranges`, `chunk_key_recipe`, `claim_reclaim`, `clear`, `collect_garbage_after_optimize`, `collect_grouped`, `collect_page`, `collect_ranked`, `combine_fingerprint`, `compatibility`, `compute_index_fuzzy_highlight_pattern`, `compute_index_highlight_pattern`, `compute_index_smart_highlight_pattern`, `content_fingerprint`, `convert_highlight_matches`, `count_on`, `count_smart_exact`, `count_smart_fuzzy`, `crop_around_first_occurrence`, `cross_line_next_lines`, `cross_line_snippet_html`, `current_schema`, `default`, `display_notes`, `document_at`, `documents`, `enqueue`, `ensure_current_index_metadata`, `ensure_write_access`, `ensure_writer`, `estimated_deleted_bytes`, `exact_highlight_plan`, `exact_phrase_boost`, `exact_phrase`, `exact_rank_clauses`, `facet_filter_query`, `feed_field`, `feed_metadata`, `feed`, `feed`, `fetch_merged_sibling`, `finalize_grouped`, `finish`, `finish`, `first`, `flush`, `from_api`, `from_library_row`, `from_read_only_index`, `fuzzy_automaton`, `fuzzy_highlight_plan`, `get`, `glued_punctuation`, `group_cache_key`, `group_sort`, `has_pdf_layout_markers`, `highlight_pattern_stats`, `id_base`, `in_bold`, `including_next_line`, `index_metadata_path`, `index_metadata`, `index_schema_of_version`, `index_schema`, `index_token_texts_with`, `index_token_texts`, `indexed_texts`, `inferred_legacy_schema_version`, `init_engine_logger`, `insert_capped`, `insert_group`, `is_delete_heavy`, `layout_line_starts`, `layout_lines_as_spaces`, `lenient`, `lexical_fuzzy_phrase_query`, `lexical_fuzzy_phrase_terms`, `lexical_phrase_per_word_terms`, `library_preparation_policy`, `library_storage_or_fallback`, `line_count`, `line_dedup_hash`, `line_source_book`, `live_chunk_key_field`, `make_snippet_generator`, `materialize_term_set_in_scope`, `materialize_term_set`, `metadata_fingerprint`, `min_words`, `new_index_settings`, `new`, `new`, `new`, `new`, `new`, `new`, `new`, `new`, `none`, `normal_fast_preparation`, `note_indexer`, `of`, `of`, `of`, `open_or_create_index`, `open_semantic_artifact_impl`, `open_with`, `open_writer_no_merge`, `open_writer`, `optimize_committed_segments`, `or`, `order_epoch`, `order_sort`, `order_tables`, `page_counts`, `paging_fingerprint`, `paint_ranges`, `pdf_page_snippet_html`, `pdf_pages_fingerprint`, `pdf_pages_from_bytes`, `phrase_exceeds_max_expansions`, `phrase_filtered_snippet`, `phrase_occurrences_in_layout`, `phrase_occurrences_in_scope`, `phrase_occurrences_with_layout`, `phrase_occurrences`, `phrase_per_word_terms`, `phrase_query_with_degrade`, `plain`, `preparation_directory`, `prepare_highlights`, `prepare_text_book_buffer`, `prepare_text_book_fast`, `prepare_text_book_reader`, `prepare_text_book`, `prune_paging_identities`, `push_limited_unique`, `push`, `put`, `query_word_ranges`, `quoted_phrase_token_groups`, `quoteless_variant`, `ranked_page`, `ranked_term_query`, `read_index_metadata`, `read`, `readable_schema_version`, `refresh_book_order`, `refuse_library_storage`, `register_hebrew_tokenizers_with`, `require_library_book_id`, `resolve_highlight`, `resolve_hit_texts_into`, `resolve_hit_texts`, `resolve`, `restore_writer`, `result_chunks`, `result_for_document`, `retain_current_snapshot`, `retain_snapshot`, `run_count_by_book`, `run_count`, `run_facet_counts`, `run_search_and_count`, `run_search_stream_with_counts`, `run_search_stream`, `run_search`, `schema_of_version`, `scoped_words_query`, `search_and_count_smart_exact`, `search_and_count_smart_fuzzy`, `search_executor_threads`, `search_semantic_in_session_inner`, `search_semantic_in_session`, `search_text_field`, `segment_disk_bytes`, `select_deleted_to_reclaim`, `select_level_to_compact`, `select_segments_to_compact`, `select_smallest_level`, `semantic_closed_status`, `semantic_disabled_diff`, `semantic_disabled_status`, `semantic_lexical_error`, `semantic_lexical_fallback_response`, `semantic_not_in_build`, `semantic_notes`, `semantic_texts`, `set_chunk_key`, `set_economy_indexing_with_reload`, `set_search_executor`, `single_input`, `single_regex_term_query`, `size_aware_merge_policy`, `size_levels`, `sized_segment_metas`, `slice`, `smart_exact_highlight_plan`, `smart_fuzzy_highlight_plan`, `snippet_html`, `snippet_pieces`, `sorted_by_size`, `stamp_book`, `stored_schema_mismatch`, `stored_text_fields`, `surface_stream_error`, `take_from_level`, `take_hits`, `take_writer`, `take`, `term_bytes`, `term_expansion_scope`, `term_list_phrase_query`, `terms_query_from_word_sets`, `text_index_analyzer`, `to_api`, `translation_alternatives`, `unavailable`, `update_reference_trail`, `user_regex_checked`, `user_regex_line_outcome`, `user_regex_line_search`, `user_regex_stream_into`, `user_regex_term_query`, `user_regex_term_stream`, `user_regex`, `variants`, `vocalized_variant_branches`, `whole_query_quoted`, `with_cross_line`, `with_exact_phrase_boost`, `with_field`, `with_pdf_layout`, `with_ranges`, `word_end_after`, `word_start_before`, `write_index_metadata`, `write_inputs_with`, `write_inputs`, `writer_merge_policy`, `writer_mut`
+-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `ActiveReclaim`, `BookCountCollector`, `BookCountSegmentCollector`, `BookFingerprintCollector`, `BookFingerprintSegmentCollector`, `BookOrderState`, `BoundedGroups`, `CachedGroups`, `CachedOrderTables`, `CachedTermSet`, `CallbackSink`, `Fnv`, `GroupAcc`, `GroupCache`, `GroupCollector`, `GroupKeyColumn`, `GroupSegmentCollector`, `GroupSort`, `GroupedHits`, `GroupedPage`, `GroupedRep`, `HighlightPlan`, `HitRendering`, `HitText`, `Ids`, `IndexMetadata`, `IndexedText`, `LineDedupHasher`, `NextLine`, `PageCounts`, `PageMiss`, `PdfPageText`, `PhraseHighlight`, `PreparedTextBook`, `RankedPage`, `SearchText`, `SemanticPagingIdentity`, `SemanticPagingLease`, `SemanticPagingSlot`, `SharedGroupedAcc`, `SiblingFields`, `SingleBookFingerprintCollector`, `SingleBookFingerprintSegmentCollector`, `SizeAwareMergePolicy`, `SnippetGenerator`, `StampFields`, `Stamping`, `Stamps`, `StoredTextFields`, `TermCacheKey`, `TermExpansionScope`, `TextBookMeta`, `WordMatch`
+-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `cmp`, `collect`, `collect`, `collect`, `collect`, `compute_merge_candidates`, `deref`, `deref`, `deref`, `drop`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `for_segment`, `for_segment`, `for_segment`, `for_segment`, `from`, `from`, `harvest`, `harvest`, `harvest`, `harvest`, `hash`, `hash`, `hash`, `hash`, `merge_fruits`, `merge_fruits`, `merge_fruits`, `merge_fruits`, `partial_cmp`, `requires_scoring`, `requires_scoring`, `requires_scoring`, `requires_scoring`
++// These functions are ignored because they are not marked as `pub`: `acquire`, `acronym_alternatives`, `add_entry`, `add_pdf_pages`, `add_stored_text`, `add_text_book_impl`, `add`, `admit_indexing_preparation`, `advanced_highlight_plan_for_scope`, `advanced_highlight_plan`, `all_fields`, `apply_advanced_negative_query`, `automaton_highlight_terms_complete`, `automaton_highlight_terms`, `automaton_terms_in_field`, `automaton_terms`, `bold_indexer`, `bold_snippet_html`, `book_fingerprint`, `book_number`, `bounded_display_snippet`, `bounded_plain_snippet`, `bounded_snippet_source`, `build_advanced_query_ranked`, `build_advanced_query`, `build_automaton_highlight_query`, `build_exact_query_vocalized`, `build_exact_query_with`, `build_exact_query`, `build_fuzzy_count_query`, `build_fuzzy_highlight_query`, `build_fuzzy_highlight`, `build_fuzzy_query_from_terms`, `build_fuzzy_query_vocalized`, `build_fuzzy_query`, `build_fuzzy_search_query`, `build_grouped_results_with_generator`, `build_grouped_results`, `build_lexical_fuzzy_highlight_query`, `build_lexical_fuzzy_query`, `build_query_from_patterns`, `build_query`, `build_results_batch`, `build_results_with_generator`, `build_results`, `build_smart_exact_query`, `build_smart_fuzzy_alternatives`, `build_smart_fuzzy_query`, `build_vocalized_exact_patterns`, `cached_page`, `can_reclaim_segment`, `cancelled`, `check_index_compatibility_path`, `check_legacy_tantivy_metadata`, `check_sidecar_metadata`, `checked_source_bold_ranges`, `chunk_key_recipe`, `claim_reclaim`, `clear`, `collect_garbage_after_optimize`, `collect_grouped`, `collect_page`, `collect_ranked`, `combine_fingerprint`, `compatibility`, `compute_index_fuzzy_highlight_pattern`, `compute_index_highlight_pattern`, `compute_index_smart_highlight_pattern`, `content_fingerprint`, `convert_highlight_matches`, `count_on`, `count_smart_exact`, `count_smart_fuzzy`, `crop_around_first_occurrence`, `cross_line_next_lines`, `cross_line_snippet_html`, `current_schema`, `default`, `display_notes`, `document_at`, `documents`, `enqueue`, `ensure_current_index_metadata`, `ensure_write_access`, `ensure_writer`, `estimated_deleted_bytes`, `exact_highlight_plan`, `exact_phrase_boost`, `exact_phrase`, `exact_rank_clauses`, `facet_filter_query`, `feed_field`, `feed_metadata`, `feed`, `feed`, `fetch_merged_sibling`, `finalize_grouped`, `finish`, `finish`, `first`, `flush`, `from_api`, `from_library_row`, `from_read_only_index`, `fuzzy_automaton`, `fuzzy_highlight_plan`, `get_mut`, `get`, `glued_punctuation`, `group_cache_key`, `group_sort`, `has_pdf_layout_markers`, `highlight_pattern_stats`, `id_base`, `in_bold`, `including_next_line`, `index_metadata_path`, `index_metadata`, `index_schema_of_version`, `index_schema`, `index_token_texts_with`, `index_token_texts`, `indexed_texts`, `inferred_legacy_schema_version`, `init_engine_logger`, `insert_capped`, `insert_group`, `is_current`, `is_delete_heavy`, `is_none`, `is_some`, `known_text`, `layout_line_starts`, `layout_lines_as_spaces`, `lenient`, `lexical_fuzzy_phrase_query`, `lexical_fuzzy_phrase_terms`, `lexical_phrase_per_word_terms`, `library_preparation_policy`, `library_storage_or_fallback`, `line_count`, `line_dedup_hash`, `line_source_book`, `live_chunk_key_field`, `make_snippet_generator`, `materialize_term_set_in_scope`, `materialize_term_set`, `metadata_fingerprint`, `min_words`, `new_index_settings`, `new`, `new`, `new`, `new`, `new`, `new`, `new`, `new`, `new`, `none`, `normal_fast_preparation`, `note_indexer`, `of`, `of`, `of`, `open_or_create_index`, `open_semantic_artifact_impl`, `open_with`, `open_writer_no_merge`, `open_writer`, `optimize_committed_segments`, `or`, `order_epoch`, `order_sort`, `order_tables`, `page_counts`, `paging_fingerprint`, `paint_ranges`, `pdf_page_snippet_html`, `pdf_pages_fingerprint`, `pdf_pages_from_bytes`, `phrase_exceeds_max_expansions`, `phrase_filtered_snippet`, `phrase_occurrences_in_layout`, `phrase_occurrences_in_scope`, `phrase_occurrences_with_layout`, `phrase_occurrences`, `phrase_per_word_terms`, `phrase_query_with_degrade`, `phrase_query_with_extension`, `plain`, `preparation_directory`, `prepare_highlights`, `prepare_text_book_buffer`, `prepare_text_book_fast`, `prepare_text_book_reader`, `prepare_text_book`, `prune_paging_identities`, `push_limited_unique`, `push_worst`, `push`, `put`, `query_word_ranges`, `quoted_phrase_token_groups`, `quoteless_variant`, `ranked_page`, `ranked_term_query`, `read_index_metadata`, `read`, `read`, `readable_schema_version`, `refresh_book_order`, `refuse_library_storage`, `register_hebrew_tokenizers_with`, `require_library_book_id`, `resolve_highlight`, `resolve_hit_texts_into`, `resolve_hit_texts`, `resolve`, `restore_writer`, `result_chunks`, `result_for_document`, `retain_current_snapshot`, `retain_snapshot`, `retire_snapshot`, `retire`, `run_count_by_book`, `run_count`, `run_facet_counts`, `run_search_and_count`, `run_search_stream_with_counts`, `run_search_stream`, `run_search`, `scan_analyzer_name`, `schema_of_version`, `scoped_words_query`, `search_and_count_smart_exact`, `search_and_count_smart_fuzzy`, `search_executor_threads`, `search_semantic_in_session_inner`, `search_semantic_in_session`, `search_text_field`, `segment_disk_bytes`, `select_deleted_to_reclaim`, `select_level_to_compact`, `select_segments_to_compact`, `select_smallest_level`, `semantic_closed_status`, `semantic_disabled_diff`, `semantic_disabled_status`, `semantic_lexical_error`, `semantic_lexical_fallback_response`, `semantic_not_in_build`, `semantic_notes`, `semantic_texts`, `set_chunk_key`, `set_economy_indexing_with_reload`, `set_search_executor`, `set`, `single_input`, `single_regex_term_query`, `size_aware_merge_policy`, `size_levels`, `sized_segment_metas`, `slice`, `smart_exact_highlight_plan`, `smart_fuzzy_highlight_plan`, `snippet_html`, `snippet_pieces`, `sorted_by_size`, `stamp_book`, `stored_schema_mismatch`, `stored_text_fields`, `surface_stream_error`, `take_from_level`, `take_hits`, `take_writer`, `take`, `take`, `term_bytes`, `term_expansion_scope`, `term_list_phrase_query`, `terms_query_from_word_sets`, `text_index_analyzer`, `to_api`, `translation_alternatives`, `unavailable`, `update_reference_trail`, `user_regex_checked`, `user_regex_line_outcome`, `user_regex_line_search`, `user_regex_stream_into`, `user_regex_term_query`, `user_regex_term_stream`, `user_regex`, `variants`, `vocalized_variant_branches`, `whole_query_quoted`, `with_cross_line`, `with_exact_phrase_boost`, `with_field`, `with_pdf_layout`, `with_ranges`, `word_end_after`, `word_start_before`, `write_index_metadata`, `write_inputs_with`, `write_inputs`, `write`, `writer_merge_policy`, `writer_mut`
++// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `ActiveReclaim`, `BookCountCollector`, `BookCountSegmentCollector`, `BookFingerprintCollector`, `BookFingerprintSegmentCollector`, `BookOrderState`, `BoundedGroups`, `CachedGroups`, `CachedOrderTables`, `CachedTermSet`, `CallbackSink`, `Fnv`, `GroupAcc`, `GroupCache`, `GroupCollector`, `GroupKeyColumn`, `GroupSegmentCollector`, `GroupSort`, `GroupedHits`, `GroupedPage`, `GroupedRep`, `HighlightPlan`, `HitRendering`, `HitText`, `Ids`, `IndexMetadata`, `IndexedText`, `LineDedupHasher`, `NextLine`, `PageCounts`, `PageMiss`, `PdfPageText`, `PhraseExtension`, `PhraseHighlight`, `PreparedTextBook`, `RankedPage`, `SearchText`, `SemanticPagingIdentity`, `SemanticPagingLease`, `SemanticPagingSlot`, `SharedGroupedAcc`, `SiblingFields`, `SingleBookFingerprintCollector`, `SingleBookFingerprintSegmentCollector`, `SizeAwareMergePolicy`, `SnippetGenerator`, `StampFields`, `Stamping`, `Stamps`, `StoredTextFields`, `TermCacheKey`, `TermExpansionScope`, `TextBookMeta`, `WordMatch`, `WriterSlot`
++// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `cmp`, `collect`, `collect`, `collect`, `collect`, `compute_merge_candidates`, `deref`, `deref`, `deref`, `drop`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `for_segment`, `for_segment`, `for_segment`, `for_segment`, `from`, `from`, `harvest`, `harvest`, `harvest`, `harvest`, `hash`, `hash`, `hash`, `hash`, `merge_fruits`, `merge_fruits`, `merge_fruits`, `merge_fruits`, `partial_cmp`, `requires_scoring`, `requires_scoring`, `requires_scoring`, `requires_scoring`
+ // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `default`, `default`, `default`, `default`, `open_read_only`, `refresh_line_source`, `refresh_reader`, `search_semantic_voted`, `search_semantic_with_pagination_session`, `search_semantic`, `semantic_nearest`
+ // These functions are ignored (category: IgnoreBecauseOwnerTyShouldIgnore): `default`, `default`, `default`, `default`
+ 
+@@ -571,6 +571,10 @@ abstract class SearchEngine implements RustOpaqueInterface {
+   Future<void> closeIndexWriter();
+ 
+   /// Flush pending writes to disk and refresh the reader.
++  ///
++  /// Takes the engine by shared reference: searches running meanwhile read the snapshot
++  /// from before the commit, and the first search after it returns sees every change.
++  /// Two commits, or a commit and `add_library_books`, wait for each other on the writer.
+   Future<void> commit();
+ 
+   /// Merge the set at `vectors_dir` into one segment, when `policy` (or, with `None`, the
+diff --git a/lib/src/rust/frb_generated.dart b/lib/src/rust/frb_generated.dart
+index 571d743..ae7927e 100644
+--- a/lib/src/rust/frb_generated.dart
++++ b/lib/src/rust/frb_generated.dart
+@@ -2696,7 +2696,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
+       NormalTask(
+         callFfi: (port_) {
+           final serializer = SseSerializer(generalizedFrbRustBinding);
+-          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSearchEngine(
++          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSearchEngine(
+             that,
+             serializer,
+           );
+@@ -20093,6 +20093,10 @@ class SearchEngineImpl extends RustOpaque implements SearchEngine {
+       .crateApiSearchEngineSearchEngineCloseIndexWriter(that: this);
+ 
+   /// Flush pending writes to disk and refresh the reader.
++  ///
++  /// Takes the engine by shared reference: searches running meanwhile read the snapshot
++  /// from before the commit, and the first search after it returns sees every change.
++  /// Two commits, or a commit and `add_library_books`, wait for each other on the writer.
+   Future<void> commit() =>
+       RustLib.instance.api.crateApiSearchEngineSearchEngineCommit(that: this);
+ 
+diff --git a/rust/src/api/search_concurrency_tests.rs b/rust/src/api/search_concurrency_tests.rs
+index 93a504f..333a26a 100644
+--- a/rust/src/api/search_concurrency_tests.rs
++++ b/rust/src/api/search_concurrency_tests.rs
+@@ -200,3 +200,152 @@ fn search_while_primer_owns_term_work(threads: usize) {
+         );
+     }
+ }
++
++fn add_line(engine: &mut SearchEngine, ordinal: u32, text: &str) {
++    engine
++        .add_document(
++            ordinal,
++            "ספר",
++            "שורה",
++            "/order/book",
++            text,
++            ordinal as u64,
++            false,
++            "id:1",
++            None,
++            None,
++        )
++        .unwrap();
++}
++
++/// The engine as FRB holds it: `&self` calls share the lock, `&mut self` calls own it.
++/// A search issued while a commit holds the writer is not held up by it: it returns the
++/// snapshot from before the commit, and the first search after the commit sees the change.
++#[test]
++fn a_search_is_not_held_up_by_a_commit() {
++    let (mut engine, _dir) = fixture();
++    let before = any_order_search(&engine).unwrap().len();
++    add_line(&mut engine, 4, "אלהים ברא שוב");
++    let (reached, release) = engine.commit_pause.arm();
++    let engine = std::sync::RwLock::new(engine);
++    std::thread::scope(|scope| {
++        let committing = scope.spawn(|| engine.read().unwrap().commit());
++        reached.wait();
++        let (sender, receiver) = mpsc::channel();
++        let shared = &engine;
++        scope.spawn(move || {
++            let hits = any_order_search(&shared.read().unwrap()).unwrap().len();
++            sender.send(hits).unwrap();
++        });
++        let during = receiver.recv_timeout(Duration::from_secs(30));
++        release.wait();
++        committing.join().unwrap().unwrap();
++        assert_eq!(
++            during,
++            Ok(before),
++            "a search during a commit returns at once, on the snapshot before it"
++        );
++    });
++    let engine = engine.into_inner().unwrap();
++    assert_eq!(any_order_search(&engine).unwrap().len(), before + 1);
++}
++
++/// A search that started on the snapshot before a commit and stores its results after
++/// the commit's reload stores nothing: no cache keeps results of a snapshot no searcher
++/// reads any more.
++#[test]
++fn a_search_ending_after_a_commit_caches_nothing_of_the_old_snapshot() {
++    let (mut engine, _dir) = fixture();
++    let old = page_cache::snapshot_of(&engine.index_reader.searcher());
++    let page_key = |snapshot| page_cache::PageKey::new(snapshot, 0, &AllQuery).unwrap();
++    add_line(&mut engine, 4, "אלהים ברא שוב");
++    engine.commit().unwrap();
++    let new = page_cache::snapshot_of(&engine.index_reader.searcher());
++    assert_ne!(old, new);
++
++    engine.page_cache.store_total(page_key(old), 3);
++    engine
++        .page_cache
++        .store_ranked(page_key(old), 0, vec![DocAddress::new(0, 0)], 10);
++    engine
++        .page_cache
++        .store_book_counts(page_key(old), Arc::new(HashMap::new()));
++    let groups = Arc::new(GroupedPage {
++        reps: Vec::new(),
++        group_count: 0,
++        raw_total: 0,
++        truncated: false,
++    });
++    let group_epoch = engine.grouped_cache.1.load(Ordering::Acquire);
++    engine.grouped_cache.put(
++        (page_key(old), 0, 0, group_epoch),
++        Arc::clone(&groups),
++        None,
++    );
++    assert_eq!(
++        engine.page_cache.len(),
++        0,
++        "old-snapshot page results stayed cached"
++    );
++    assert_eq!(
++        engine.grouped_cache.0.lock().unwrap().len(),
++        0,
++        "old-snapshot groups stayed cached"
++    );
++
++    // The current snapshot is cached as before.
++    engine.page_cache.store_total(page_key(new), 4);
++    engine
++        .grouped_cache
++        .put((page_key(new), 0, 0, group_epoch), groups, None);
++    assert_eq!(engine.page_cache.len(), 1);
++    assert_eq!(engine.grouped_cache.0.lock().unwrap().len(), 1);
++}
++
++/// Commits, writes and searches from several threads at once, as FRB runs them: no
++/// deadlock, no lost document, and every search reads a whole snapshot.
++#[test]
++fn commits_writes_and_searches_at_once_lose_nothing() {
++    let (engine, _dir) = fixture();
++    let before = any_order_search(&engine).unwrap().len();
++    let engine = std::sync::RwLock::new(engine);
++    let written = 40u32;
++    let (done, finished) = mpsc::channel();
++    std::thread::scope(|scope| {
++        let engine = &engine;
++        let done_writer = done.clone();
++        scope.spawn(move || {
++            for i in 0..written {
++                add_line(&mut engine.write().unwrap(), 4 + i, "אלהים ברא עוד");
++                std::thread::yield_now();
++            }
++            done_writer.send("writer").unwrap();
++        });
++        for name in ["commit a", "commit b"] {
++            let done = done.clone();
++            scope.spawn(move || {
++                for _ in 0..20 {
++                    engine.read().unwrap().commit().unwrap();
++                }
++                done.send(name).unwrap();
++            });
++        }
++        let done_search = done.clone();
++        scope.spawn(move || {
++            for _ in 0..60 {
++                let hits = any_order_search(&engine.read().unwrap()).unwrap().len();
++                // At most 10 (the search's limit), never fewer than before the writes.
++                assert!((before..=10).contains(&hits), "{hits} hits");
++            }
++            done_search.send("search").unwrap();
++        });
++        for _ in 0..4 {
++            finished
++                .recv_timeout(Duration::from_secs(120))
++                .expect("a thread is stuck: deadlock");
++        }
++    });
++    let engine = engine.into_inner().unwrap();
++    engine.commit().unwrap();
++    assert_eq!(engine.get_document_count(), 4 + u64::from(written));
++}
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index 55ff73f..e341aef 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -24,7 +24,7 @@ use std::ops::Range;
+ use std::path::{Path, PathBuf};
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::Once;
+-use std::sync::{Arc, Mutex};
++use std::sync::{Arc, Mutex, RwLockReadGuard, RwLockWriteGuard};
+ use std::time::{Instant, SystemTime, UNIX_EPOCH};
+ use tantivy::collector::{Collector, Count, FacetCollector, SegmentCollector, TopDocs};
+ use tantivy::directory::{Directory, Lock};
+@@ -6173,7 +6173,8 @@ pub struct SearchEngine {
+     #[cfg_attr(not(feature = "semantic-integration"), allow(dead_code))]
+     index_path: PathBuf,
+     index: Index,
+-    index_writer: Option<IndexWriter>,
++    /// The writer, behind its own lock (see [`WriterSlot`]).
++    index_writer: WriterSlot,
+     writer_closed: bool,
+     // This handle may read an app-owned index but can never create a writer or
+     // mutate index/order/vector files, even if a caller invokes a write API.
+@@ -6248,6 +6249,40 @@ pub struct SearchEngine {
+     book_order: RwLock<BookOrderState>,
+     /// The rank tables of the current mapping and book numbers.
+     order_tables: Mutex<Option<CachedOrderTables>>,
++    /// Lets a test hold a commit while it holds the writer: see [`CommitPause`].
++    #[cfg(test)]
++    pub(crate) commit_pause: CommitPause,
++}
++
++/// A test arms it to stop the next commit right before tantivy's commit, with the writer
++/// locked, until the test lets it go on.
++#[cfg(test)]
++#[derive(Default)]
++pub(crate) struct CommitPause(Mutex<Option<CommitPauseBarriers>>);
++
++#[cfg(test)]
++type CommitPauseBarriers = (Arc<std::sync::Barrier>, Arc<std::sync::Barrier>);
++
++#[cfg(test)]
++impl CommitPause {
++    /// `(reached, release)`: wait on `reached` until the commit stopped, then on
++    /// `release` to let it go on.
++    pub(crate) fn arm(&self) -> CommitPauseBarriers {
++        let barriers = (
++            Arc::new(std::sync::Barrier::new(2)),
++            Arc::new(std::sync::Barrier::new(2)),
++        );
++        *self.0.lock().unwrap() = Some(barriers.clone());
++        barriers
++    }
++
++    fn wait(&self) {
++        let barriers = self.0.lock().unwrap().take();
++        if let Some((reached, release)) = barriers {
++            reached.wait();
++            release.wait();
++        }
++    }
+ }
+ 
+ /// How [`SearchEngine::write_inputs_with`] makes a document's id.
+@@ -6270,6 +6305,73 @@ enum Stamping {
+     LineZero,
+ }
+ 
++/// The engine's index writer, behind a lock of its own, so that [`SearchEngine::commit`]
++/// takes the engine by shared reference: searches go on during a commit, on the snapshot
++/// from before it, instead of waiting for the whole commit.
++///
++/// Lock order, the only one: the engine's lock (FRB takes it for every call: shared for
++/// `&self`, exclusive for `&mut self`), then this one. Calls holding the engine exclusively
++/// reach the writer through [`Self::get_mut`] without locking; `commit` locks it for
++/// writing and `add_library_books` for reading, both under the shared engine lock. Nothing
++/// takes the engine lock while holding this one, and nothing locks it twice on one thread.
++struct WriterSlot {
++    writer: RwLock<Option<IndexWriter>>,
++    /// Whether `writer` holds one, known without its lock: [`SearchEngine::book_number`]
++    /// asks it from inside `add_library_books`, which holds the lock for reading.
++    held: AtomicBool,
++}
++
++impl WriterSlot {
++    fn new(writer: Option<IndexWriter>) -> Self {
++        Self {
++            held: AtomicBool::new(writer.is_some()),
++            writer: RwLock::new(writer),
++        }
++    }
++
++    fn is_some(&self) -> bool {
++        self.held.load(Ordering::Acquire)
++    }
++
++    fn is_none(&self) -> bool {
++        !self.is_some()
++    }
++
++    fn read(&self) -> RwLockReadGuard<'_, Option<IndexWriter>> {
++        self.writer.read().unwrap_or_else(PoisonError::into_inner)
++    }
++
++    fn write(&self) -> RwLockWriteGuard<'_, Option<IndexWriter>> {
++        self.writer.write().unwrap_or_else(PoisonError::into_inner)
++    }
++
++    /// The writer, with the engine held exclusively.
++    fn get_mut(&mut self) -> Option<&mut IndexWriter> {
++        self.writer
++            .get_mut()
++            .unwrap_or_else(PoisonError::into_inner)
++            .as_mut()
++    }
++
++    fn take(&mut self) -> Option<IndexWriter> {
++        let writer = self
++            .writer
++            .get_mut()
++            .unwrap_or_else(PoisonError::into_inner)
++            .take();
++        self.held.store(false, Ordering::Release);
++        writer
++    }
++
++    fn set(&mut self, writer: IndexWriter) {
++        *self
++            .writer
++            .get_mut()
++            .unwrap_or_else(PoisonError::into_inner) = Some(writer);
++        self.held.store(true, Ordering::Release);
++    }
++}
++
+ /// The order mapping as an engine holds it.
+ struct BookOrderState {
+     revision: u64,
+@@ -6419,7 +6521,7 @@ impl SearchEngine {
+             chunk_key_field,
+             index_path: PathBuf::from(path),
+             index,
+-            index_writer,
++            index_writer: WriterSlot::new(index_writer),
+             writer_closed: false,
+             read_only: false,
+             writer_heap_size: DEFAULT_WRITER_HEAP_SIZE,
+@@ -6460,6 +6562,8 @@ impl SearchEngine {
+             numbers_stale: AtomicBool::new(true),
+             book_order: RwLock::new(BookOrderState::read(Path::new(path))),
+             order_tables: Mutex::new(None),
++            #[cfg(test)]
++            commit_pause: CommitPause::default(),
+         }
+     }
+ 
+@@ -6541,7 +6645,7 @@ impl SearchEngine {
+             chunk_key_field,
+             index_path: path.to_path_buf(),
+             index,
+-            index_writer: None,
++            index_writer: WriterSlot::new(None),
+             writer_closed: false,
+             read_only: true,
+             writer_heap_size: DEFAULT_WRITER_HEAP_SIZE,
+@@ -6582,6 +6686,8 @@ impl SearchEngine {
+             numbers_stale: AtomicBool::new(true),
+             book_order: RwLock::new(BookOrderState::read(path)),
+             order_tables: Mutex::new(None),
++            #[cfg(test)]
++            commit_pause: CommitPause::default(),
+         })
+     }
+ 
+@@ -12678,7 +12784,8 @@ impl SearchEngine {
+         cancel: &IndexingCancellationToken,
+     ) -> Result<Vec<LibraryBookResult>> {
+         self.ensure_write_access()?;
+-        let writer = self.index_writer.as_ref().context(
++        let writer = self.index_writer.read();
++        let writer = writer.as_ref().context(
+             "add_library_books needs an open index writer: call open_index_writer first",
+         )?;
+         crate::library_indexing::add_library_books(self, writer, books, Some(cancel))
+@@ -13142,7 +13249,7 @@ impl SearchEngine {
+                 writer.set_merge_policy(Box::new(NoMergePolicy));
+                 if let Err(error) = writer.commit() {
+                     writer.set_merge_policy(self.writer_merge_policy());
+-                    self.index_writer = Some(writer);
++                    self.index_writer.set(writer);
+                     return Err(error.into());
+                 }
+                 writer.wait_merging_threads()?;
+@@ -13186,14 +13293,30 @@ impl SearchEngine {
+     }
+ 
+     /// Flush pending writes to disk and refresh the reader.
+-    pub fn commit(&mut self) -> Result<()> {
++    ///
++    /// Takes the engine by shared reference: searches running meanwhile read the snapshot
++    /// from before the commit, and the first search after it returns sees every change.
++    /// Two commits, or a commit and `add_library_books`, wait for each other on the writer.
++    pub fn commit(&self) -> Result<()> {
+         self.ensure_write_access()?;
+         let started = Instant::now();
+-        self.writer_mut()?.commit()?;
++        // Held to the end, so commits reload and retire snapshots in the order they commit.
++        let mut slot = self.index_writer.write();
++        if slot.is_none() {
++            debug!("writer: reopening lazily");
++            *slot = Some(self.open_writer()?);
++            self.index_writer.held.store(true, Ordering::Release);
++            self.numbers_stale.store(true, Ordering::Release);
++        }
++        let writer = slot.as_mut().context("index writer is not available")?;
++        let before = page_cache::snapshot_of(&self.index_reader.searcher());
++        #[cfg(test)]
++        self.commit_pause.wait();
++        writer.commit()?;
+         let commit_elapsed = started.elapsed();
+         let reload_started = Instant::now();
+         self.index_reader.reload()?;
+-        self.retain_current_snapshot();
++        self.retire_snapshot(before);
+         self.highlight_cache.clear();
+         info!(
+             "commit: {commit_elapsed:?} (reader reload {:?})",
+@@ -13210,6 +13333,20 @@ impl SearchEngine {
+         self.plan_cache.retain_snapshot(snapshot);
+     }
+ 
++    /// After a commit's reload: as [`Self::retain_current_snapshot`], and `before`, the
++    /// snapshot read until the reload, is retired: a search still running on it, which
++    /// no longer holds the engine off a commit, stores nothing of it when it ends.
++    fn retire_snapshot(&self, before: u64) {
++        let snapshot = page_cache::snapshot_of(&self.index_reader.searcher());
++        if before != snapshot {
++            self.page_cache.retire(before);
++            self.grouped_cache.retire(before);
++        }
++        self.page_cache.retain_snapshot(snapshot);
++        self.grouped_cache.retain_snapshot(snapshot);
++        self.plan_cache.retain_snapshot(snapshot);
++    }
++
+     /// Discard all pending writes since the last commit.
+     pub fn rollback(&mut self) -> Result<()> {
+         self.ensure_write_access()?;
+@@ -16374,7 +16511,8 @@ impl SearchEngine {
+     fn ensure_writer(&mut self) -> Result<()> {
+         if self.index_writer.is_none() {
+             debug!("writer: reopening lazily");
+-            self.index_writer = Some(self.open_writer()?);
++            let writer = self.open_writer()?;
++            self.index_writer.set(writer);
+             self.numbers_stale.store(true, Ordering::Release);
+         }
+         Ok(())
+@@ -16383,7 +16521,7 @@ impl SearchEngine {
+     fn writer_mut(&mut self) -> Result<&mut IndexWriter> {
+         self.ensure_writer()?;
+         self.index_writer
+-            .as_mut()
++            .get_mut()
+             .context("index writer is not available")
+     }
+ 
+@@ -16497,7 +16635,8 @@ impl SearchEngine {
+     }
+ 
+     fn restore_writer(&mut self) -> Result<()> {
+-        self.index_writer = Some(self.open_writer()?);
++        let writer = self.open_writer()?;
++        self.index_writer.set(writer);
+         self.numbers_stale.store(true, Ordering::Release);
+         Ok(())
+     }
+@@ -23953,6 +24092,7 @@ struct CachedGroups {
+ struct GroupCache(
+     Mutex<LruCache<GroupCacheKey, CachedGroups>>,
+     std::sync::atomic::AtomicU64,
++    Mutex<page_cache::RetiredSnapshots>,
+ );
+ 
+ #[frb(ignore)]
+@@ -23961,6 +24101,7 @@ impl Default for GroupCache {
+         Self(
+             Mutex::new(LruCache::new(NonZeroUsize::new(4).unwrap())),
+             std::sync::atomic::AtomicU64::default(),
++            Mutex::default(),
+         )
+     }
+ }
+@@ -24003,7 +24144,7 @@ impl GroupCache {
+             bytes += counts;
+         }
+         let mut cache = self.0.lock().unwrap();
+-        if key.3 != self.1.load(Ordering::Acquire) {
++        if key.3 != self.1.load(Ordering::Acquire) || self.2.lock().unwrap().has(key.0.snapshot()) {
+             return;
+         }
+         cache.put(
+@@ -24022,6 +24163,7 @@ impl GroupCache {
+     /// Drops the groups of any index snapshot but `snapshot`.
+     fn retain_snapshot(&self, snapshot: u64) {
+         let mut cache = self.0.lock().unwrap();
++        self.2.lock().unwrap().unretire(snapshot);
+         let stale: Vec<GroupCacheKey> = cache
+             .iter()
+             .filter(|(key, _)| key.0.snapshot() != snapshot)
+@@ -24037,6 +24179,20 @@ impl GroupCache {
+         self.1.fetch_add(1, Ordering::AcqRel);
+         cache.clear();
+     }
++
++    /// See [`page_cache::RetiredSnapshots`].
++    fn retire(&self, snapshot: u64) {
++        let mut cache = self.0.lock().unwrap();
++        self.2.lock().unwrap().retire(snapshot);
++        let stale: Vec<GroupCacheKey> = cache
++            .iter()
++            .filter(|(key, _)| key.0.snapshot() == snapshot)
++            .map(|(key, _)| *key)
++            .collect();
++        for key in stale {
++            cache.pop(&key);
++        }
++    }
+ }
+ 
+ impl GroupedPage {
+diff --git a/rust/src/api/search_engine_tests.rs b/rust/src/api/search_engine_tests.rs
+index ad2cc84..e227f7f 100644
+--- a/rust/src/api/search_engine_tests.rs
++++ b/rust/src/api/search_engine_tests.rs
+@@ -81,9 +81,11 @@ fn spooled_text_book_is_enqueued_only_once() {
+         )
+         .unwrap();
+     assert!(prepared.spooled_documents.is_some());
+-    let writer = engine.index_writer.as_ref().unwrap();
++    let writer_guard = engine.index_writer.read();
++    let writer = writer_guard.as_ref().unwrap();
+     assert_eq!(prepared.enqueue(writer).unwrap(), 3);
+     assert_eq!(prepared.enqueue(writer).unwrap(), 0);
++    drop(writer_guard);
+     engine.commit().unwrap();
+     assert_eq!(engine.searcher_for_tests().num_docs(), 3);
+ }
+@@ -4501,7 +4503,10 @@ fn phrase_position_over_budget_truncates_with_flag() {
+         .unwrap()
+         .wait_merging_threads()
+         .unwrap();
+-    engine.index_writer = Some(engine.index.writer_with_num_threads(1, 50_000_000).unwrap());
++    {
++        let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
++        engine.index_writer.set(writer);
++    }
+     disable_auto_merge(&mut engine);
+ 
+     let letters = [
+@@ -4629,7 +4634,10 @@ fn issue_5903_external_prefixes_do_not_consume_scoped_budget() {
+         .unwrap()
+         .wait_merging_threads()
+         .unwrap();
+-    engine.index_writer = Some(engine.index.writer_with_num_threads(1, 50_000_000).unwrap());
++    {
++        let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
++        engine.index_writer.set(writer);
++    }
+     disable_auto_merge(&mut engine);
+     for (id, text) in [
+         (1, ISSUE_5903_QUERY),
+@@ -7800,7 +7808,7 @@ fn test_optimize_noop_when_single_segment() {
+ fn test_writer_reopens_after_transient_reopen_failure() {
+     let (mut engine, _dir) = make_engine();
+ 
+-    engine.index_writer = None;
++    drop(engine.index_writer.take());
+     let competing_writer: IndexWriter<TantivyDocument> =
+         engine.index.writer(DEFAULT_WRITER_HEAP_SIZE).unwrap();
+ 
+@@ -7840,7 +7848,7 @@ fn test_clear_reopens_after_transient_reopen_failure() {
+     add(&mut engine, 1, "שלום", "/books/a.txt");
+     engine.commit().unwrap();
+ 
+-    engine.index_writer = None;
++    drop(engine.index_writer.take());
+     let competing_writer: IndexWriter<TantivyDocument> =
+         engine.index.writer(DEFAULT_WRITER_HEAP_SIZE).unwrap();
+ 
+@@ -16788,7 +16796,10 @@ fn scoped_degraded_cross_line_keeps_unselected_continuation() {
+     // Cover both a continuation in the same segment and in another segment.
+     for separate_segment in [false, true] {
+         let (mut engine, _dir) = make_engine();
+-        engine.index_writer = Some(engine.index.writer_with_num_threads(1, 50_000_000).unwrap());
++        {
++            let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
++            engine.index_writer.set(writer);
++        }
+         for (id, topic, text, edge) in [
+             (1u64, "/selected", "אחת", ">אחת"),
+             (2, "/other", "שתים", "<שתים"),
+@@ -16905,7 +16916,10 @@ fn cross_line_scope_adapts_without_losing_duplicate_ids_or_deleted_docs() {
+     use tantivy::schema::Facet;
+     for count in [1u64, 4_100] {
+         let (mut engine, _dir) = make_engine();
+-        engine.index_writer = Some(engine.index.writer_with_num_threads(1, 50_000_000).unwrap());
++        {
++            let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
++            engine.index_writer.set(writer);
++        }
+         let id_field = engine.schema.get_field("id").unwrap();
+         let topics = engine.schema.get_field("topics").unwrap();
+         let add = |engine: &mut SearchEngine, id, path: &str| {
+@@ -16977,7 +16991,10 @@ fn cross_line_scope_adapts_without_losing_duplicate_ids_or_deleted_docs() {
+ fn measure_cross_line_scope_on_many_segments() {
+     use tantivy::schema::Facet;
+     let (mut engine, _dir) = make_engine();
+-    engine.index_writer = Some(engine.index.writer_with_num_threads(1, 50_000_000).unwrap());
++    {
++        let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
++        engine.index_writer.set(writer);
++    }
+     engine
+         .writer_mut()
+         .unwrap()
+diff --git a/rust/src/bold_search_tests.rs b/rust/src/bold_search_tests.rs
+index a8ecd24..5400562 100644
+--- a/rust/src/bold_search_tests.rs
++++ b/rust/src/bold_search_tests.rs
+@@ -608,7 +608,7 @@ fn every_ingestion_path_and_spill_preserves_filtered_token_positions() {
+                 };
+                 assert!(prepared.spooled_documents.is_some());
+                 prepared
+-                    .enqueue(engine.index_writer.as_ref().unwrap())
++                    .enqueue(engine.index_writer.read().as_ref().unwrap())
+                     .unwrap();
+             }
+         }
+@@ -677,7 +677,7 @@ fn multiline_source_styles_survive_streaming_windows_and_do_not_leak_to_other_bo
+                 .unwrap();
+             assert!(prepared.spooled_documents.is_some());
+             prepared
+-                .enqueue(engine.index_writer.as_ref().unwrap())
++                .enqueue(engine.index_writer.read().as_ref().unwrap())
+                 .unwrap();
+             engine.commit().unwrap();
+         }
+diff --git a/rust/src/external_text_tests.rs b/rust/src/external_text_tests.rs
+index 0a83464..f12be59 100644
+--- a/rust/src/external_text_tests.rs
++++ b/rust/src/external_text_tests.rs
+@@ -338,7 +338,7 @@ pub(crate) fn index_library_books_committed(
+     books: &[Book],
+     storage: TextStorage,
+ ) -> SearchEngine {
+-    let mut engine = index_library_books(dir, books, storage);
++    let engine = index_library_books(dir, books, storage);
+     engine.commit().unwrap();
+     engine
+ }
+diff --git a/rust/src/frb_generated.rs b/rust/src/frb_generated.rs
+index ba3ab1e..9f1ca8c 100644
+--- a/rust/src/frb_generated.rs
++++ b/rust/src/frb_generated.rs
+@@ -1467,18 +1467,18 @@ fn wire__crate__api__search_engine__SearchEngine_commit_impl(
+                         let decode_indices_ =
+                             flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                 vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+-                                    &api_that, 0, true,
++                                    &api_that, 0, false,
+                                 )],
+                             );
+                         for i in decode_indices_ {
+                             match i {
+-                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
++                                0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                                 _ => unreachable!(),
+                             }
+                         }
+-                        let mut api_that_guard = api_that_guard.unwrap();
++                        let api_that_guard = api_that_guard.unwrap();
+                         let output_ok =
+-                            crate::api::search_engine::SearchEngine::commit(&mut *api_that_guard)?;
++                            crate::api::search_engine::SearchEngine::commit(&*api_that_guard)?;
+                         std::result::Result::Ok(output_ok)
+                     })(),
+                 )
+diff --git a/rust/src/page_cache.rs b/rust/src/page_cache.rs
+index 32770d1..b0bde6f 100644
+--- a/rust/src/page_cache.rs
++++ b/rust/src/page_cache.rs
+@@ -158,7 +158,41 @@ pub(crate) struct CachedPage {
+     pub(crate) book_counts: Option<Arc<HashMap<String, u32>>>,
+ }
+ 
+-pub(crate) struct PageCache(Mutex<LruCache<PageKey, Entry>>, AtomicU64);
++pub(crate) struct PageCache(
++    Mutex<LruCache<PageKey, Entry>>,
++    AtomicU64,
++    Mutex<RetiredSnapshots>,
++);
++
++/// Snapshots a commit moved the reader off, most recent last. A search no longer holds a
++/// commit off (it runs on the snapshot it started on), so one that ends after the commit
++/// would otherwise store results of the old snapshot, which no searcher asks for again.
++/// Locked after the cache's own lock, never before it.
++#[derive(Default)]
++pub(crate) struct RetiredSnapshots(std::collections::VecDeque<u64>);
++
++impl RetiredSnapshots {
++    /// Enough for the searches a few commits in a row can leave running.
++    const KEPT: usize = 8;
++
++    pub(crate) fn retire(&mut self, snapshot: u64) {
++        if !self.has(snapshot) {
++            if self.0.len() == Self::KEPT {
++                self.0.pop_front();
++            }
++            self.0.push_back(snapshot);
++        }
++    }
++
++    /// `snapshot` is read again (a reader can come back to the same segments).
++    pub(crate) fn unretire(&mut self, snapshot: u64) {
++        self.0.retain(|retired| *retired != snapshot);
++    }
++
++    pub(crate) fn has(&self, snapshot: u64) -> bool {
++        self.0.contains(&snapshot)
++    }
++}
+ 
+ impl Default for PageCache {
+     fn default() -> Self {
+@@ -167,6 +201,7 @@ impl Default for PageCache {
+                 NonZeroUsize::new(ENTRIES).expect("cache size is non-zero"),
+             )),
+             AtomicU64::default(),
++            Mutex::default(),
+         )
+     }
+ }
+@@ -251,7 +286,7 @@ impl PageCache {
+         let complete = addresses.len() < window;
+         addresses.shrink_to_fit();
+         let mut cache = self.0.lock().unwrap();
+-        if key.cache_epoch != self.epoch() {
++        if key.cache_epoch != self.epoch() || self.2.lock().unwrap().has(key.snapshot) {
+             return;
+         }
+         let entry = cache.get_or_insert_mut(key, Entry::default);
+@@ -274,7 +309,7 @@ impl PageCache {
+ 
+     pub(crate) fn store_total(&self, key: PageKey, total: u32) {
+         let mut cache = self.0.lock().unwrap();
+-        if key.cache_epoch != self.epoch() {
++        if key.cache_epoch != self.epoch() || self.2.lock().unwrap().has(key.snapshot) {
+             return;
+         }
+         cache.get_or_insert_mut(key, Entry::default).total = Some(total);
+@@ -282,7 +317,7 @@ impl PageCache {
+ 
+     pub(crate) fn store_book_counts(&self, key: PageKey, counts: Arc<HashMap<String, u32>>) {
+         let mut cache = self.0.lock().unwrap();
+-        if key.cache_epoch != self.epoch() {
++        if key.cache_epoch != self.epoch() || self.2.lock().unwrap().has(key.snapshot) {
+             return;
+         }
+         let bytes = book_counts_bytes(&counts);
+@@ -296,6 +331,7 @@ impl PageCache {
+     /// of this engine reads any more.
+     pub(crate) fn retain_snapshot(&self, snapshot: u64) {
+         let mut cache = self.0.lock().unwrap();
++        self.2.lock().unwrap().unretire(snapshot);
+         let stale: Vec<PageKey> = cache
+             .iter()
+             .filter(|(key, _)| key.snapshot != snapshot)
+@@ -312,6 +348,21 @@ impl PageCache {
+         cache.clear();
+     }
+ 
++    /// No searcher of this engine reads `snapshot` any more: drops its searches, and
++    /// stores none of it from now on (see [`RetiredSnapshots`]).
++    pub(crate) fn retire(&self, snapshot: u64) {
++        let mut cache = self.0.lock().unwrap();
++        self.2.lock().unwrap().retire(snapshot);
++        let stale: Vec<PageKey> = cache
++            .iter()
++            .filter(|(key, _)| key.snapshot == snapshot)
++            .map(|(key, _)| *key)
++            .collect();
++        for key in stale {
++            cache.pop(&key);
++        }
++    }
++
+     #[cfg(test)]
+     pub(crate) fn len(&self) -> usize {
+         self.0.lock().unwrap().len()
+-- 
+2.43.0
+
+
+From 1d333985620bc1d2076575256a960135e6447f62 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 24 Dec 2026 21:42:54 +0000
+Subject: [PATCH 2/2] Indexing threads at a lower priority
+ (IndexWriterOptions::thread_start)
+
+Lowers the writer, merge, segment_updater and preparation threads (nice 10
+on Linux/Android unless already lower, BELOW_NORMAL on Windows, UTILITY QoS
+on Apple). Needs Otzaria/tantivy with thread_start; the tantivy rev in
+Cargo.toml is updated after that is merged.
+---
+ rust/src/api/search_engine.rs |   1 +
+ rust/src/indexing_buffers.rs  |   1 +
+ rust/src/lib.rs               |   1 +
+ rust/src/thread_priority.rs   | 172 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 175 insertions(+)
+ create mode 100644 rust/src/thread_priority.rs
+
+diff --git a/rust/src/api/search_engine.rs b/rust/src/api/search_engine.rs
+index e341aef..536e3f1 100644
+--- a/rust/src/api/search_engine.rs
++++ b/rust/src/api/search_engine.rs
+@@ -16555,6 +16555,7 @@ impl SearchEngine {
+                 .num_worker_threads(budget.threads)
+                 .memory_budget_per_thread(budget.heap_bytes / budget.threads)
+                 .num_merge_threads(budget.merge_threads)
++                .thread_start(crate::thread_priority::lower_current_thread_priority)
+                 .build(),
+         )?;
+         crate::indexing_buffers::cleanup_abandoned(&self.index_path);
+diff --git a/rust/src/indexing_buffers.rs b/rust/src/indexing_buffers.rs
+index 0fc7fde..b5dc49d 100644
+--- a/rust/src/indexing_buffers.rs
++++ b/rust/src/indexing_buffers.rs
+@@ -149,6 +149,7 @@ pub(crate) fn preparation_cpu<T: Send>(
+         rayon::ThreadPoolBuilder::new()
+             .num_threads(threads)
+             .thread_name(move |index| format!("otzaria-prepare-{threads}-{index}"))
++            .start_handler(|_| crate::thread_priority::lower_current_thread_priority())
+             .build()
+     })?;
+     Ok(pool.install(prepare))
+diff --git a/rust/src/lib.rs b/rust/src/lib.rs
+index d61bb40..c777f3b 100644
+--- a/rust/src/lib.rs
++++ b/rust/src/lib.rs
+@@ -87,6 +87,7 @@ mod library_indexing;
+ mod library_indexing_tests;
+ mod memory_budget;
+ mod sqlite_host;
++mod thread_priority;
+ // רג'קס מהמשתמש (`/…/`): ניתוח, קמפול מוגבל-גודל וחיפוש שורות — מחוץ ל-crate::api כדי ש-FRB
+ // לא ינסה לגזור לו bindings.
+ #[cfg(test)]
+diff --git a/rust/src/thread_priority.rs b/rust/src/thread_priority.rs
+new file mode 100644
+index 0000000..436e7f1
+--- /dev/null
++++ b/rust/src/thread_priority.rs
+@@ -0,0 +1,172 @@
++//! Indexing runs in the background while the user reads: its threads yield the
++//! CPU to the app's UI thread, which on a single weak core otherwise loses about
++//! half of it to indexing. They still use every cycle nothing else wants.
++
++/// Lowers the scheduling priority of the calling thread. Best effort: a failure
++/// leaves the thread as it was.
++pub(crate) fn lower_current_thread_priority() {
++    // SAFETY: each call only changes the calling thread's own priority.
++    unsafe {
++        os::lower();
++    }
++}
++
++#[cfg(any(target_os = "linux", target_os = "android"))]
++mod os {
++    use std::ffi::c_int;
++
++    /// Android's THREAD_PRIORITY_BACKGROUND.
++    const BACKGROUND_NICE: c_int = 10;
++    const PRIO_PROCESS: c_int = 0;
++
++    extern "C" {
++        fn getpriority(which: c_int, who: u32) -> c_int;
++        fn setpriority(which: c_int, who: u32, prio: c_int) -> c_int;
++    }
++
++    /// The nice value is per thread on Linux: `who = 0` is the calling thread.
++    /// A thread that is already nicer (a process started with `nice -n 19`) keeps its
++    /// value: with CAP_SYS_NICE setting 10 would raise it above the rest of the app.
++    pub(super) unsafe fn lower() {
++        if getpriority(PRIO_PROCESS, 0) < BACKGROUND_NICE {
++            setpriority(PRIO_PROCESS, 0, BACKGROUND_NICE);
++        }
++    }
++}
++
++#[cfg(any(target_os = "macos", target_os = "ios"))]
++mod os {
++    const QOS_CLASS_UTILITY: u32 = 0x11;
++
++    extern "C" {
++        fn pthread_set_qos_class_self_np(qos_class: u32, relative_priority: i32) -> i32;
++    }
++
++    pub(super) unsafe fn lower() {
++        pthread_set_qos_class_self_np(QOS_CLASS_UTILITY, 0);
++    }
++}
++
++#[cfg(windows)]
++mod os {
++    use std::ffi::c_void;
++
++    const THREAD_PRIORITY_BELOW_NORMAL: i32 = -1;
++
++    #[link(name = "kernel32")]
++    extern "system" {
++        fn GetCurrentThread() -> *mut c_void;
++        fn SetThreadPriority(thread: *mut c_void, priority: i32) -> i32;
++    }
++
++    pub(super) unsafe fn lower() {
++        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
++    }
++}
++
++#[cfg(not(any(
++    target_os = "linux",
++    target_os = "android",
++    target_os = "macos",
++    target_os = "ios",
++    windows
++)))]
++mod os {
++    pub(super) unsafe fn lower() {}
++}
++
++#[cfg(all(test, any(target_os = "linux", target_os = "android")))]
++mod tests {
++    use std::ffi::c_int;
++
++    extern "C" {
++        fn getpriority(which: c_int, who: u32) -> c_int;
++    }
++
++    fn own_nice() -> c_int {
++        // SAFETY: reads the calling thread's nice value.
++        unsafe { getpriority(0, 0) }
++    }
++
++    #[test]
++    fn lowers_only_the_calling_thread() {
++        let before = own_nice();
++        let lowered = std::thread::spawn(|| {
++            super::lower_current_thread_priority();
++            own_nice()
++        })
++        .join()
++        .unwrap();
++        assert_eq!(lowered, before.max(10));
++        assert_eq!(own_nice(), before);
++    }
++
++    #[test]
++    fn indexing_threads_start_lowered() {
++        let nice = crate::indexing_buffers::preparation_cpu(1, own_nice).unwrap();
++        assert_eq!(nice, own_nice().max(10));
++    }
++}
++
++#[cfg(all(test, windows))]
++mod windows_tests {
++    use std::ffi::c_void;
++
++    const THREAD_PRIORITY_NORMAL: i32 = 0;
++    const THREAD_PRIORITY_BELOW_NORMAL: i32 = -1;
++
++    #[link(name = "kernel32")]
++    extern "system" {
++        fn GetCurrentThread() -> *mut c_void;
++        fn GetThreadPriority(thread: *mut c_void) -> i32;
++    }
++
++    fn own_priority() -> i32 {
++        // SAFETY: reads the calling thread's priority through its pseudo handle.
++        unsafe { GetThreadPriority(GetCurrentThread()) }
++    }
++
++    #[test]
++    fn lowers_only_the_calling_thread() {
++        let lowered = std::thread::spawn(|| {
++            super::lower_current_thread_priority();
++            own_priority()
++        })
++        .join()
++        .unwrap();
++        assert_eq!(lowered, THREAD_PRIORITY_BELOW_NORMAL);
++        assert_eq!(own_priority(), THREAD_PRIORITY_NORMAL);
++    }
++
++    #[test]
++    fn indexing_threads_start_lowered() {
++        let priority = crate::indexing_buffers::preparation_cpu(1, own_priority).unwrap();
++        assert_eq!(priority, THREAD_PRIORITY_BELOW_NORMAL);
++    }
++}
++
++#[cfg(all(test, any(target_os = "macos", target_os = "ios")))]
++mod apple_tests {
++    const QOS_CLASS_UTILITY: u32 = 0x11;
++
++    extern "C" {
++        fn qos_class_self() -> u32;
++    }
++
++    fn own_qos() -> u32 {
++        // SAFETY: reads the calling thread's QoS class.
++        unsafe { qos_class_self() }
++    }
++
++    #[test]
++    fn lowers_only_the_calling_thread() {
++        let lowered = std::thread::spawn(|| {
++            super::lower_current_thread_priority();
++            own_qos()
++        })
++        .join()
++        .unwrap();
++        assert_eq!(lowered, QOS_CLASS_UTILITY);
++        assert_ne!(own_qos(), QOS_CLASS_UTILITY);
++    }
++}
+-- 
+2.43.0
+

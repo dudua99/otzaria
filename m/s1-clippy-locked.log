@@ -1,0 +1,4 @@
+warning: method `ensure_semantic_projection` is never used
+warning: associated function `plain` is never used
+warning: `search_engine` (lib test) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 39.81s

@@ -1,0 +1,227 @@
+
+(org.otzaria.Otzaria:14034): dbind-WARNING **: 22:29:10.831: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(org.otzaria.Otzaria:14034): Atk-CRITICAL **: 22:29:10.974: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).
+The Dart VM service is listening on http://127.0.0.1:36359/0QMJFNpBnb0=/
+Pdfrx cache directory set to: /tmp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 16ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+🔎 תאימות אינדקס: missing_index (נמצא: null, נדרש: 12)
+📚 נקראו 0 ספרים מאונדקסים מהאינדקס
+[BooksCache] Seeded 8372 books from catalog
+⏱️ Transaction (books+categories): 131ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 37ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 262ms
+[action-probe] 22:29:12.170 app up in 850 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu/action_probe_weak; calibration 72.8 ms, library /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/books
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+Library version from schema_meta: 44
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+🗂️ [CacheDB] Opening cache.db at /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/databases/cache.db
+[action-probe] 22:29:24.227 semantics enabled: true
+[action-probe] 22:29:24.227 idle 2 s: 0 frames; builds: 
+[action-probe] 22:29:24.228 scroll gemara: setup
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+📚 התחלת אינדוקס: 8372 ספרים (0 מוחלפים)
+[2026-12-24T22:29:24Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 50000000, threads: 1, merge_threads: 1 }
+[2026-12-24T22:29:25Z INFO  search_engine::library_indexing] add_library_books: 16 books, 16 indexed, 35411 docs in 1.47637843s (enqueue 515.748753ms)
+📚 אצוות ספרייה: 16 ספרים → 16 נוספו (35411 מסמכים), 0 בוטלו | 1498ms
+[action-probe] 22:29:26.244 indexing: IndexingInProgress 12/8372
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+[action-probe] 22:29:28.861 scroll gemara: act
+[2026-12-24T22:29:30Z INFO  search_engine::library_indexing] add_library_books: 21 books, 21 indexed, 51768 docs in 3.78117496s (enqueue 1.327833177s)
+📚 אצוות ספרייה: 21 ספרים → 21 נוספו (51768 מסמכים), 0 בוטלו | 3784ms
+[2026-12-24T22:29:31Z INFO  search_engine::library_indexing] add_library_books: 11 books, 11 indexed, 1811 docs in 102.010726ms (enqueue 179.188µs)
+📚 אצוות ספרייה: 11 ספרים → 11 נוספו (1811 מסמכים), 0 בוטלו | 105ms
+[action-probe] 22:29:42.525 scroll gemara: scrolled 413 wheel events, from item 0 to 802
+[action-probe] 22:29:42.527 indexing after scroll: IndexingInProgress 49/8372
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[2026-12-24T22:29:47Z INFO  search_engine::library_indexing] add_library_books: 208 books, 208 indexed, 191096 docs in 15.146602678s (enqueue 3.291931712s)
+📚 אצוות ספרייה: 208 ספרים → 208 נוספו (191096 מסמכים), 0 בוטלו | 15154ms
+📈 התקדמות: 50/8372 (מאונדקסים: 256, דולגו: 0, שגיאות: 0, 0:00:23.290657)
+📈 התקדמות: 100/8372 (מאונדקסים: 256, דולגו: 0, שגיאות: 0, 0:00:25.671683)
+📈 התקדמות: 150/8372 (מאונדקסים: 256, דולגו: 0, שגיאות: 0, 0:00:28.090657)
+📈 התקדמות: 200/8372 (מאונדקסים: 256, דולגו: 0, שגיאות: 0, 0:00:30.450419)
+📈 התקדמות: 250/8372 (מאונדקסים: 256, דולגו: 0, שגיאות: 0, 0:00:32.842859)
+[2026-12-24T22:29:57Z INFO  search_engine::library_indexing] add_library_books: 27 books, 27 indexed, 4170 docs in 282.438266ms (enqueue 275.671µs)
+📚 אצוות ספרייה: 27 ספרים → 27 נוספו (4170 מסמכים), 0 בוטלו | 286ms
+[action-probe] 22:29:59.562 scroll gemara: r3 
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[action-probe] 22:30:00.555 scroll gemara cold#0 reaction=140.94 content=13870.667 quiet=null block=143.501 cpu=86020.0 lag=143.501@6648.351 run=32.343 wait=94.669 throttled=0.0 ui_cpu=4218.542 build=55.969 raster=147.371 
+[action-probe] 22:30:00.557 scroll gemara: setup
+[action-probe] 22:30:00.560 indexing: IndexingInProgress 284/8372
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+[action-probe] 22:30:03.212 scroll gemara: act
+[2026-12-24T22:30:11Z INFO  search_engine::library_indexing] add_library_books: 189 books, 189 indexed, 93868 docs in 12.302409418s (enqueue 1.590086143s)
+📚 אצוות ספרייה: 189 ספרים → 189 נוספו (93868 מסמכים), 0 בוטלו | 12307ms
+📈 התקדמות: 300/8372 (מאונדקסים: 472, דולגו: 0, שגיאות: 0, 0:00:47.979805)
+📈 התקדמות: 350/8372 (מאונדקסים: 472, דולגו: 0, שגיאות: 0, 0:00:50.939495)
+[action-probe] 22:30:16.582 scroll gemara: scrolled 410 wheel events, from item 0 to 803
+[action-probe] 22:30:16.584 indexing after scroll: IndexingInProgress 371/8372
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📈 התקדמות: 400/8372 (מאונדקסים: 472, דולגו: 0, שגיאות: 0, 0:00:53.748671)
+📈 התקדמות: 450/8372 (מאונדקסים: 472, דולגו: 0, שגיאות: 0, 0:00:56.218719)
+[2026-12-24T22:30:21Z INFO  search_engine::library_indexing] add_library_books: 31 books, 31 indexed, 11163 docs in 219.86281ms (enqueue 784.464µs)
+📚 אצוות ספרייה: 31 ספרים → 31 נוספו (11163 מסמכים), 0 בוטלו | 223ms
+📈 התקדמות: 500/8372 (מאונדקסים: 503, דולגו: 0, שגיאות: 0, 0:00:58.796877)
+[action-probe] 22:30:31.973 scroll gemara: r3 
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[action-probe] 22:30:32.994 scroll gemara warm#1 reaction=134.784 content=13631.131 quiet=null block=117.102 cpu=75910.0 lag=117.102@4100.427 run=28.993 wait=87.868 throttled=0.0 ui_cpu=3940.033 build=58.081 raster=149.875 
+[action-probe] 22:30:32.996 open text book: setup
+📁 Looking for file: /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+[action-probe] 22:30:36.181 open text book: indexing IndexingInProgress 504/8372
+[action-probe] 22:30:36.686 open text book: act
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+📁 Looking for file: /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+[action-probe] 22:30:52.147 open text book cold#0 reaction=307.252 content=307.252 quiet=null block=128.136 cpu=19810.0 lag=128.136@2532.4 run=37.212 wait=90.577 throttled=0.0 ui_cpu=1202.224 build=58.173 raster=110.177 
+[action-probe] 22:30:52.150 open text book: setup
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[action-probe] 22:30:55.817 open text book: indexing IndexingInProgress 504/8372
+[action-probe] 22:30:55.870 open text book: act
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+📁 Looking for file: /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+[action-probe] 22:31:11.318 open text book warm#1 reaction=250.022 content=406.198 quiet=null block=144.073 cpu=19790.0 lag=144.073@2004.182 run=24.391 wait=100.736 throttled=0.0 ui_cpu=1243.5 build=52.51 raster=134.092 
+[action-probe] 22:31:11.320 find-ref typing: setup
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[action-probe] 22:31:13.249 find-ref typing: indexing IndexingInProgress 504/8372
+[action-probe] 22:31:13.659 find-ref typing: act
+📚 [UserBooksDB] Opening user_books.db at /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/databases/user_books.db
+[action-probe] 22:31:29.666 find-ref typing cold#0 reaction=426.252 content=426.252 quiet=null block=264.901 cpu=54090.0 lag=264.901@797.653 run=62.531 wait=193.662 throttled=0.0 ui_cpu=1532.044 build=4.647 raster=231.801 
+[action-probe] 22:31:29.668 find-ref typing: setup
+[action-probe] 22:31:35.454 settle timed out after 5 s: 33 frames, scheduled=true
+[action-probe] 22:31:35.480 find-ref typing: indexing IndexingInProgress 504/8372
+[2026-12-24T22:31:41Z INFO  search_engine::library_indexing] add_library_books: 256 books, 256 indexed, 620474 docs in 77.989995515s (enqueue 29.740232403s)
+📚 אצוות ספרייה: 256 ספרים → 256 נוספו (620474 מסמכים), 0 בוטלו | 77996ms
+[action-probe] 22:31:41.931 find-ref typing: act
+[2026-12-24T22:31:43Z INFO  search_engine::api::search_engine] commit: 2.193347471s (reader reload 932.137µs)
+💾 commit אחרי 759 ספרים (1009761 מסמכים): 2196ms
+📈 התקדמות: 550/8372 (מאונדקסים: 759, דולגו: 0, שגיאות: 0, 0:02:21.402916)
+📈 התקדמות: 600/8372 (מאונדקסים: 759, דולגו: 0, שגיאות: 0, 0:02:23.713506)
+📈 התקדמות: 650/8372 (מאונדקסים: 759, דולגו: 0, שגיאות: 0, 0:02:26.129628)
+📈 התקדמות: 700/8372 (מאונדקסים: 759, דולגו: 0, שגיאות: 0, 0:02:28.594821)
+📈 התקדמות: 750/8372 (מאונדקסים: 759, דולגו: 0, שגיאות: 0, 0:02:30.946659)
+[2026-12-24T22:31:57Z INFO  search_engine::library_indexing] add_library_books: 8 books, 8 indexed, 21356 docs in 1.412526593s (enqueue 241.059364ms)
+📚 אצוות ספרייה: 8 ספרים → 8 נוספו (21356 מסמכים), 0 בוטלו | 1414ms
+[action-probe] 22:31:58.461 find-ref typing warm#1 reaction=344.672 content=344.672 quiet=null block=142.687 cpu=44350.0 lag=142.687@248.276 run=46.561 wait=94.662 throttled=0.0 ui_cpu=1489.469 build=13.151 raster=182.637 
+[action-probe] 22:31:58.463 search results: setup
+[2026-12-24T22:31:59Z INFO  search_engine::library_indexing] add_library_books: 11 books, 11 indexed, 10545 docs in 1.544177006s (enqueue 123.400131ms)
+📚 אצוות ספרייה: 11 ספרים → 11 נוספו (10545 מסמכים), 0 בוטלו | 1547ms
+[action-probe] 22:32:00.521 search results: indexing IndexingInProgress 779/8372
+[action-probe] 22:32:00.884 search results: act
+DEBUG: הוספת טאב חדש - חיפוש: גמילות חסדים
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+[2026-12-24T22:32:02Z INFO  search_engine::library_indexing] add_library_books: 14 books, 14 indexed, 12996 docs in 2.370540428s (enqueue 195.266496ms)
+📚 אצוות ספרייה: 14 ספרים → 14 נוספו (12996 מסמכים), 0 בוטלו | 2389ms
+PluginRuntimeDispatcher: Dispatching search.completed
+[2026-12-24T22:32:04Z INFO  search_engine::library_indexing] add_library_books: 12 books, 12 indexed, 19717 docs in 1.718778173s (enqueue 471.709978ms)
+📚 אצוות ספרייה: 12 ספרים → 12 נוספו (19717 מסמכים), 0 בוטלו | 1722ms
+📈 התקדמות: 800/8372 (מאונדקסים: 804, דולגו: 0, שגיאות: 0, 0:02:40.571445)
+[2026-12-24T22:32:07Z INFO  search_engine::library_indexing] add_library_books: 14 books, 14 indexed, 19855 docs in 2.285440356s (enqueue 230.292711ms)
+📚 אצוות ספרייה: 14 ספרים → 14 נוספו (19855 מסמכים), 0 בוטלו | 2290ms
+[2026-12-24T22:32:09Z INFO  search_engine::library_indexing] add_library_books: 12 books, 12 indexed, 10990 docs in 1.186998276s (enqueue 114.387958ms)
+📚 אצוות ספרייה: 12 ספרים → 12 נוספו (10990 מסמכים), 0 בוטלו | 1190ms
+[2026-12-24T22:32:13Z INFO  search_engine::library_indexing] add_library_books: 20 books, 20 indexed, 24315 docs in 3.972099739s (enqueue 711.941082ms)
+📚 אצוות ספרייה: 20 ספרים → 20 נוספו (24315 מסמכים), 0 בוטלו | 3976ms
+📈 התקדמות: 850/8372 (מאונדקסים: 850, דולגו: 0, שגיאות: 0, 0:02:50.311658)
+[2026-12-24T22:32:15Z INFO  search_engine::library_indexing] add_library_books: 10 books, 10 indexed, 2794 docs in 887.395551ms (enqueue 88.757801ms)
+📚 אצוות ספרייה: 10 ספרים → 10 נוספו (2794 מסמכים), 0 בוטלו | 892ms
+[2026-12-24T22:32:17Z INFO  search_engine::library_indexing] add_library_books: 22 books, 22 indexed, 3898 docs in 1.110461847s (enqueue 124.379868ms)
+📚 אצוות ספרייה: 22 ספרים → 22 נוספו (3898 מסמכים), 0 בוטלו | 1114ms
+[action-probe] 22:32:17.631 search results cold#0 reaction=340.28 content=1661.527 quiet=null block=46.804 cpu=35420.0 lag=46.804@86.468 run=34.089 wait=10.879 throttled=0.0 ui_cpu=1282.279 build=34.748 raster=265.489 
+[action-probe] 22:32:17.633 search results: setup
+PluginRuntimeDispatcher: Dispatching navigation.changed
+[action-probe] 22:32:20.385 search results: indexing IndexingInProgress 883/8372
+[action-probe] 22:32:20.775 search results: act
+DEBUG: הוספת טאב חדש - חיפוש: גמילות חסדים
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+[2026-12-24T22:32:21Z INFO  search_engine::library_indexing] add_library_books: 39 books, 39 indexed, 22362 docs in 2.59970817s (enqueue 824.479156ms)
+📚 אצוות ספרייה: 39 ספרים → 39 נוספו (22362 מסמכים), 0 בוטלו | 2603ms
+PluginRuntimeDispatcher: Dispatching search.completed
+📈 התקדמות: 900/8372 (מאונדקסים: 921, דולגו: 0, שגיאות: 0, 0:02:57.697666)
+[2026-12-24T22:32:23Z INFO  search_engine::library_indexing] add_library_books: 30 books, 30 indexed, 8380 docs in 894.238006ms (enqueue 18.590264ms)
+📚 אצוות ספרייה: 30 ספרים → 30 נוספו (8380 מסמכים), 0 בוטלו | 898ms
+📈 התקדמות: 950/8372 (מאונדקסים: 951, דולגו: 0, שגיאות: 0, 0:03:00.891782)
+[2026-12-24T22:32:27Z INFO  search_engine::library_indexing] add_library_books: 67 books, 67 indexed, 37635 docs in 2.505293241s (enqueue 258.37621ms)
+📚 אצוות ספרייה: 67 ספרים → 67 נוספו (37635 מסמכים), 0 בוטלו | 2510ms
+📈 התקדמות: 1000/8372 (מאונדקסים: 1018, דולגו: 0, שגיאות: 0, 0:03:05.761613)
+[2026-12-24T22:32:31Z INFO  search_engine::library_indexing] add_library_books: 53 books, 53 indexed, 13041 docs in 595.627853ms (enqueue 13.609997ms)
+📚 אצוות ספרייה: 53 ספרים → 53 נוספו (13041 מסמכים), 0 בוטלו | 598ms
+📈 התקדמות: 1050/8372 (מאונדקסים: 1071, דולגו: 0, שגיאות: 0, 0:03:08.695628)
+[action-probe] 22:32:36.490 search results warm#1 reaction=227.796 content=632.792 quiet=null block=66.837 cpu=38270.0 lag=66.837@2654.323 run=11.812 wait=38.804 throttled=0.0 ui_cpu=1452.025 build=24.668 raster=175.494 
+[action-probe] 22:32:36.493 done

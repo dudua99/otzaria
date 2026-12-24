@@ -1,0 +1,10 @@
+QA_BUILD books=200 economy=false docs=132793 ms=5494
+delay=0.05 last_began=[BEGIN_COMMIT 6 books=240] last_ended=[END_COMMIT 5 books=200 docs=132793] vs_last_ended: QA_DOCS a=132793 b=132793 doc_hash_equal=true
+QA_RESULT docs_equal=true doc_hash_equal=true fields_equal=9/9 searches_equal=200/200 nonempty=200
+QA_BUILD books=200 economy=false docs=132793 ms=5699
+delay=0.4 last_began=[BEGIN_COMMIT 6 books=240] last_ended=[END_COMMIT 5 books=200 docs=132793] vs_last_ended: QA_DOCS a=132793 b=132793 doc_hash_equal=true
+QA_RESULT docs_equal=true doc_hash_equal=true fields_equal=9/9 searches_equal=200/200 nonempty=200
+QA_BUILD books=240 economy=false docs=143835 ms=6950
+delay=0.9 last_began=[BEGIN_COMMIT 6 books=240] last_ended=[END_COMMIT 6 books=240 docs=143835] vs_last_ended: QA_DOCS a=143835 b=143835 doc_hash_equal=true
+QA_RESULT docs_equal=true doc_hash_equal=true fields_equal=9/9 searches_equal=200/200 nonempty=200
+KILL9_DONE

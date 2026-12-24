@@ -1,0 +1,1523 @@
+warning: variable does not need to be mutable
+   --> tests/qa_index_equality.rs:375:9
+    |
+375 |     let mut row = |name: &str, ms: f64| println!("QA_MUT {name} ms={ms:.2}");
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `search_engine` (test "qa_index_equality") generated 1 warning (run `cargo fix --test "qa_index_equality" -p search_engine` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/build_semantic_artifact.rs (target/debug/deps/build_semantic_artifact-cb75be2c9ecf8fb6)
+
+running 4 tests
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 5.571295ms (prepare 493.882µs, keys 131.934µs, enqueue 27.868µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 877.653µs (prepare 441.689µs, keys 157.048µs, enqueue 6.581µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 3.233187ms (prepare 221.188µs, keys 2.024015ms, enqueue 17.462µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 562.109µs (prepare 184.205µs, keys 206.001µs, enqueue 4.885µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 2.78776ms (prepare 167.903µs, keys 59.189µs, enqueue 8.23µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 311.11µs (prepare 72.699µs, keys 29.879µs, enqueue 5.055µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 7.938607ms (prepare 3.712641ms, keys 160.068µs, enqueue 29.906µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 758.85µs (prepare 387.433µs, keys 61.117µs, enqueue 6.95µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] commit: 51.7288ms (reader reload 722.423µs)
+test the_build_binary_refuses_a_backend_whose_vectors_mean_nothing ... ok
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] commit: 67.51106ms (reader reload 732.801µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] commit: 89.05386ms (reader reload 502.321µs)
+[2026-12-24T21:46:33Z INFO  search_engine::api::search_engine] commit: 90.882931ms (reader reload 623.414µs)
+test a_path_that_holds_no_index_is_reported_rather_than_populated ... ok
+[2026-12-24T21:46:34Z INFO  search_engine::semantic_corpus] Semantic corpus opened over 5 live line(s) in 2 book(s); library version 30, line text version 4
+test the_build_leaves_the_index_byte_for_byte_untouched ... ok
+test the_build_binary_turns_an_index_and_a_model_into_a_package_that_installs ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/custom_spacing_fallback.rs (target/debug/deps/custom_spacing_fallback-5edbf31f154957f2)
+
+running 1 test
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 24.347145ms (reader reload 612.287µs)
+test issue_6102_custom_gap_preserves_search_and_highlight_for_other_pairs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/export_semantic_plan.rs (target/debug/deps/export_semantic_plan-61144876b2b9d706)
+
+running 5 tests
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book A': 6 docs, 211 bytes in 5.974617ms (prepare 3.835145ms, keys 230.462µs, enqueue 58.834µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book B': 4 docs, 139 bytes in 820.557µs (prepare 473.046µs, keys 76.484µs, enqueue 6.757µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book C': 1 docs, 51 bytes in 527.008µs (prepare 258.016µs, keys 41.098µs, enqueue 6.395µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book L': 3 docs, 2397 bytes in 2.897949ms (prepare 722.113µs, keys 1.029461ms, enqueue 49.693µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book A': 6 docs, 211 bytes in 1.361382ms (prepare 236.872µs, keys 99.744µs, enqueue 17.624µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book B': 4 docs, 139 bytes in 558.879µs (prepare 232.95µs, keys 77.838µs, enqueue 8.014µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book C': 1 docs, 51 bytes in 303.797µs (prepare 84.63µs, keys 33.429µs, enqueue 4.642µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 52.780874ms (reader reload 757.322µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book A': 6 docs, 211 bytes in 11.776388ms (prepare 456.252µs, keys 369.28µs, enqueue 24.57µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book B': 4 docs, 139 bytes in 1.081048ms (prepare 612.806µs, keys 81.635µs, enqueue 7.129µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book C': 1 docs, 51 bytes in 374.887µs (prepare 92.642µs, keys 63.161µs, enqueue 4.932µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 67.206574ms (reader reload 797.521µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 75.78824ms (reader reload 714.677µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 67.639923ms (reader reload 468.024µs)
+[2026-12-24T21:46:34Z INFO  search_engine::semantic_corpus] Semantic corpus opened over 3 live line(s) in 1 book(s); library version 30, line text version 4
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book A': 6 docs, 211 bytes in 3.551518ms (prepare 480.702µs, keys 176.205µs, enqueue 21.249µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book B': 4 docs, 139 bytes in 783.358µs (prepare 222.651µs, keys 292.665µs, enqueue 6.147µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book C': 1 docs, 51 bytes in 301.227µs (prepare 73.49µs, keys 25.142µs, enqueue 3.093µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book A': 6 docs, 211 bytes in 2.375686ms (prepare 345.342µs, keys 10.526µs, enqueue 21.089µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book B': 4 docs, 139 bytes in 765.671µs (prepare 445.818µs, keys 8.447µs, enqueue 7.299µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book C': 1 docs, 51 bytes in 319.618µs (prepare 89.668µs, keys 8.087µs, enqueue 4.895µs)
+[2026-12-24T21:46:34Z INFO  search_engine::semantic_corpus] Semantic corpus opened over 3 live line(s) in 1 book(s); library version 30, line text version 4
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 40.067298ms (reader reload 598.151µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 67.164283ms (reader reload 607.32µs)
+test the_family_given_chooses_whether_a_long_line_plans_its_windows ... ok
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 66.734261ms (reader reload 1.717657ms)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book A': 6 docs, 211 bytes in 3.862492ms (prepare 519.402µs, keys 1.826823ms, enqueue 110.766µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book B': 4 docs, 139 bytes in 2.146989ms (prepare 1.567624ms, keys 109.098µs, enqueue 9.62µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book C': 1 docs, 51 bytes in 501.557µs (prepare 212.422µs, keys 38.558µs, enqueue 7.573µs)
+test a_warehouse_vector_is_not_embedded_and_a_column_off_its_text_fails_the_gate ... ok
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 56.689893ms (reader reload 736.736µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 36.727598ms (reader reload 476.863µs)
+[2026-12-24T21:46:34Z INFO  search_engine::semantic_corpus] Semantic corpus opened over 11 live line(s) in 3 book(s); library version 30, line text version 4
+test a_library_index_plans_from_its_database_like_a_stored_one ... ok
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book A': 6 docs, 211 bytes in 1.298111ms (prepare 369.606µs, keys 15.293µs, enqueue 12.99µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book B': 4 docs, 139 bytes in 471.897µs (prepare 159.311µs, keys 9.138µs, enqueue 7.196µs)
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] add_text_book 'Book C': 1 docs, 51 bytes in 251.588µs (prepare 92.903µs, keys 8.37µs, enqueue 5.81µs)
+test pardes_plan_uses_its_recipe_and_still_rejects_a_corrupt_index_column ... ok
+[2026-12-24T21:46:34Z INFO  search_engine::api::search_engine] commit: 35.914948ms (reader reload 754.657µs)
+[2026-12-24T21:46:34Z INFO  search_engine::semantic_corpus] Semantic corpus opened over 11 live line(s) in 3 book(s); library version 30, line text version 4
+test the_plan_is_the_sidecars_own_from_either_key_source ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running tests/index_writer_shutdown.rs (target/debug/deps/index_writer_shutdown-5d30d85d8dbd5ea0)
+
+running 5 tests
+test dropping_writer_waits_for_failed_merge_and_discards_pending_changes ... ok
+test dropping_writer_finishes_metadata_before_renaming_and_replacing_index ... ok
+test dropping_writer_waits_for_merge_and_discards_pending_changes ... ok
+test dropping_writer_finishes_metadata_before_removing_and_replacing_index ... ok
+test dropping_writer_waits_for_panicking_merge_and_discards_pending_changes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.28s
+
+     Running tests/indexing_memory_probe.rs (target/debug/deps/indexing_memory_probe-debbc571f21e79b5)
+
+running 2 tests
+test probe_library_build_memory ... ignored, memory probe; run alone in release
+test process_memory_is_reported_or_unavailable_never_zero ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/indexing_throughput.rs (target/debug/deps/indexing_throughput-40b653b047c55156)
+
+running 3 tests
+test measure_indexing_throughput ... ignored, synthetic throughput comparison; run alone in release
+test measure_search_during_indexing ... ignored, concurrent search/indexing comparison; run alone in release on each revision
+test measure_search_matrix ... ignored, deterministic search matrix; run alone in release on each revision
+
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/line_range_scope.rs (target/debug/deps/line_range_scope-0c61f48c2add863c)
+
+running 3 tests
+[2026-12-24T21:46:38Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:38Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:38Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:38Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 2 docs, 21 bytes in 8.17958ms (prepare 4.568975ms, keys 515.625µs, enqueue 37.92µs)
+[2026-12-24T21:46:38Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 3 docs, 32 bytes in 7.926084ms (prepare 4.674033ms, keys 298.939µs, enqueue 19.834µs)
+[2026-12-24T21:46:38Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 3 docs, 44 bytes in 13.508574ms (prepare 5.272438ms, keys 1.813506ms, enqueue 23.322µs)
+[2026-12-24T21:46:38Z INFO  search_engine::api::search_engine] commit: 64.802596ms (reader reload 932.683µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 66.397028ms (reader reload 530.75µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 64.886261ms (reader reload 543.001µs)
+test vocalized_alternatives_cache_isolated_by_range ... ok
+test bold_cross_line_phrase_respects_both_edges_of_range ... ok
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 3 docs, 32 bytes in 1.654679ms (prepare 352.111µs, keys 90.94µs, enqueue 45.265µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 26.244276ms (reader reload 864.011µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 3 docs, 32 bytes in 3.692593ms (prepare 263.455µs, keys 42.388µs, enqueue 12.605µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 49.593269ms (reader reload 886.662µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 3 docs, 32 bytes in 1.41121ms (prepare 231.169µs, keys 34.481µs, enqueue 37.017µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 39.179354ms (reader reload 866.024µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 3 docs, 32 bytes in 1.442028ms (prepare 263.649µs, keys 40.294µs, enqueue 11.965µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 24.716237ms (reader reload 759.013µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 3 docs, 32 bytes in 1.52634ms (prepare 280.679µs, keys 36.457µs, enqueue 38.975µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 32.044292ms (reader reload 696.872µs)
+test alternatives_cache_isolated_by_range_with_root_empty_and_bold_scopes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running tests/note_provenance_regressions.rs (target/debug/deps/note_provenance_regressions-675b4eaa14b5abe0)
+
+running 2 tests
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 1 docs, 930 bytes in 17.94211ms (prepare 14.204692ms, keys 454.323µs, enqueue 43.025µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 305 docs, 2858 bytes in 23.090134ms (prepare 17.325896ms, keys 539.106µs, enqueue 96.317µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 49.362593ms (reader reload 617.156µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 50.686256ms (reader reload 620.219µs)
+test oversized_quoted_snippet_keeps_note_provenance ... ok
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 50000000, threads: 1, merge_threads: 1 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 305 docs, 2858 bytes in 8.911555ms (prepare 8.483368ms, keys 251.039µs, enqueue 95.623µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 34.931191ms (reader reload 713.02µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 305 docs, 2858 bytes in 8.115106ms (prepare 4.656734ms, keys 190.226µs, enqueue 110.906µs)
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 38.899201ms (reader reload 747.793µs)
+test note_spanning_lines_and_preparation_windows_keeps_note_provenance ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests/pardes_live_onnx.rs (target/debug/deps/pardes_live_onnx-44f451904d6f81ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pr45_highlight_regression.rs (target/debug/deps/pr45_highlight_regression-2dd7eccf94cdced0)
+
+running 1 test
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:39Z INFO  search_engine::api::search_engine] commit: 27.088021ms (reader reload 834.229µs)
+test spelling_budget_keeps_affix_typo_hits ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.76s
+
+     Running tests/pr45_qa_matrix.rs (target/debug/deps/pr45_qa_matrix-077d3e0e139ce3ea)
+
+running 5 tests
+test hybrid_morphology_matrix_preserves_index_hits ... ignored, manual exhaustive hybrid morphology QA; run with --include-ignored
+[2026-12-24T21:46:41Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:41Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:41Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:41Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:41Z INFO  search_engine::api::search_engine] commit: 39.042806ms (reader reload 748.906µs)
+[2026-12-24T21:46:41Z INFO  search_engine::api::search_engine] commit: 95.921013ms (reader reload 21.053035ms)
+[2026-12-24T21:46:41Z INFO  search_engine::api::search_engine] commit: 141.021631ms (reader reload 737.571µs)
+[2026-12-24T21:46:41Z INFO  search_engine::api::search_engine] commit: 148.00852ms (reader reload 832.918µs)
+test typo_without_morphology_keeps_token_boundaries ... ok
+test hybrid_interior_spelling_uses_branch_specific_affix_window ... ok
+[2026-12-24T21:46:51Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:46:51Z INFO  search_engine::api::search_engine] commit: 81.356634ms (reader reload 763.892µs)
+test hybrid_alternatives_and_quoted_nikud_forms_keep_offsets ... ok
+test hybrid_large_dictionary_compiles_and_scans_with_bounded_pattern ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 19.55s
+
+     Running tests/qa_index_equality.rs (target/debug/deps/qa_index_equality-cc32385c17b20487)
+
+running 6 tests
+test qa_build ... ignored, qa: build
+test qa_build_searching ... ignored, qa: build with searches
+test qa_compare ... ignored, qa: compare
+test qa_inversion ... ignored, qa: inversion
+test qa_mut_calls ... ignored, qa: mut calls
+test qa_search_load ... ignored, qa: search load
+
+test result: ok. 0 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/regression_scenarios.rs (target/debug/deps/regression_scenarios-187cfed285e89133)
+
+running 8 tests
+test measure_regression_scenarios ... ignored, real-index measurement; run alone in release (see the module doc)
+test options_expand_to_engine_word_keys ... ok
+test perf_manifest::tests::process_usage_is_reported_or_explicitly_unknown ... ok
+test perf_manifest::tests::quantiles_withhold_tails_without_enough_samples ... ok
+test scenario_file_covers_every_axis_class ... ok
+[2026-12-24T21:47:01Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 50000000, threads: 1, merge_threads: 1 }
+test perf_manifest::tests::manifest_names_build_machine_and_index ... ok
+[2026-12-24T21:47:01Z INFO  search_engine::library_indexing] add_library_books: 4 books, 4 indexed, 2800 docs in 94.113318ms (enqueue 719.978µs)
+[2026-12-24T21:47:01Z INFO  search_engine::api::search_engine] commit: 219.79399ms (reader reload 1.345934ms)
+test background_query_runs_beside_the_scenario ... ok
+[2026-12-24T21:47:03Z INFO  search_engine::user_regex] user regex: 456 candidate lines in 110.148251ms
+[2026-12-24T21:47:03Z INFO  search_engine::user_regex] user regex: 456 candidate lines in 2.101431ms
+test synthetic_scenarios_are_deterministic_and_typing_matches_paste ... ok
+
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.50s
+
+     Running tests/repo_hygiene.rs (target/debug/deps/repo_hygiene-62c3df1c745ccd53)
+
+running 1 test
+test no_trailing_whitespace_in_rust_sources ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/semantic_artifact.rs (target/debug/deps/semantic_artifact-778beeadddede1e6)
+
+running 83 tests
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 5.343108ms (prepare 2.236712ms, keys 435.917µs, enqueue 103.931µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.083318ms (prepare 2.90275ms, keys 622.195µs, enqueue 165.826µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.247748ms (prepare 3.412654ms, keys 168.688µs, enqueue 635.165µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.348233ms (prepare 2.796548ms, keys 755.468µs, enqueue 876.179µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 17.834461ms (prepare 16.561171ms, keys 374.9µs, enqueue 17.055µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 17.622472ms (prepare 12.503049ms, keys 36.411µs, enqueue 10.199µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 17.304609ms (prepare 12.383654ms, keys 174.548µs, enqueue 3.838µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 17.571473ms (prepare 16.645342ms, keys 471.515µs, enqueue 3.238µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] commit: 69.837514ms (reader reload 1.101329ms)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] commit: 70.557757ms (reader reload 807.576µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] commit: 68.354563ms (reader reload 1.405569ms)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] commit: 69.500429ms (reader reload 1.965773ms)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 82 bytes in 2.177321ms (prepare 239.717µs, keys 158.09µs, enqueue 24.311µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 3.700785ms (prepare 2.437353ms, keys 77.918µs, enqueue 58.54µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 7.105451ms (prepare 940.586µs, keys 5.101986ms, enqueue 29.447µs)
+test a_compaction_policy_out_of_range_is_invalid_input ... ok
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] commit: 45.796704ms (reader reload 763.286µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 5.698138ms (prepare 300.316µs, keys 3.485572ms, enqueue 23.631µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 862.615µs (prepare 541.873µs, keys 58.874µs, enqueue 5.535µs)
+test a_commit_after_opening_leaves_the_set_serving ... ok
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] commit: 52.187305ms (reader reload 760.731µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] commit: 29.442733ms (reader reload 640.459µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'שבת': 6 docs, 436 bytes in 12.863049ms (prepare 441.152µs, keys 10.981995ms, enqueue 36.18µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] add_text_book 'אחר': 1 docs, 249 bytes in 787.05µs (prepare 324.692µs, keys 69.893µs, enqueue 8.31µs)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] commit: 102.964926ms (reader reload 1.088094ms)
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] commit: 51.641078ms (reader reload 568.132µs)
+test a_compressed_release_is_expanded_and_installed ... ok
+[2026-12-24T21:47:03Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 3.261665ms (prepare 516.064µs, keys 119.225µs, enqueue 15.234µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 489.419µs (prepare 151.997µs, keys 45.52µs, enqueue 6.358µs)
+test a_book_a_delta_removed_is_not_covered_before_or_after_compaction ... ok
+test a_book_moved_to_another_category_is_filtered_by_its_new_one ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'שבת': 6 docs, 436 bytes in 2.857016ms (prepare 374.741µs, keys 1.250978ms, enqueue 44.817µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'העתק': 5 docs, 378 bytes in 873.065µs (prepare 313.576µs, keys 227.693µs, enqueue 10.381µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'אחר': 1 docs, 249 bytes in 900.591µs (prepare 479.386µs, keys 184.108µs, enqueue 7.722µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.272703ms (prepare 209.328µs, keys 66.682µs, enqueue 8.938µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 436.279µs (prepare 187.603µs, keys 44.804µs, enqueue 6.239µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 10.332994ms (prepare 287.791µs, keys 90.746µs, enqueue 28.296µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 5.323003ms (prepare 4.979694ms, keys 69.282µs, enqueue 9.114µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 56.803889ms (reader reload 893.328µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 52.865403ms (reader reload 806.916µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 98.705547ms (reader reload 752.709µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 75.510299ms (reader reload 919.041µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::semantic_resolver] 2 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.549424ms (prepare 8.083267ms, keys 184.054µs, enqueue 12.159µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.191413ms (prepare 617.353µs, keys 285.905µs, enqueue 8.806µs)
+test a_copied_short_line_is_not_taken_by_the_line_whose_vector_it_shares ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'ספר ראשון': 3 docs, 227 bytes in 1.643751ms (prepare 344.901µs, keys 101.327µs, enqueue 14.166µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחר': 2 docs, 110 bytes in 12.378086ms (prepare 2.004767ms, keys 9.963745ms, enqueue 46.178µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 5.505961ms (prepare 208.956µs, keys 114.765µs, enqueue 37.208µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 73.38373ms (reader reload 1.462357ms)
+test a_damaged_vector_set_is_corrupt ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 59.769166ms (reader reload 729.038µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 4.786103ms (prepare 274.759µs, keys 10.225µs, enqueue 25.363µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 3.509902ms (prepare 3.26793ms, keys 12.951µs, enqueue 8.228µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 99.954052ms (reader reload 917.322µs)
+test a_filtered_search_opens_the_set_without_its_lock_and_cleans_nothing ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחר': 3 docs, 196 bytes in 1.85332ms (prepare 631.743µs, keys 112.157µs, enqueue 12.942µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 5.48964ms (prepare 2.131544ms, keys 1.859945ms, enqueue 17.529µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 2.179629ms (prepare 1.604647ms, keys 128.766µs, enqueue 9.765µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 64.03072ms (reader reload 756.878µs)
+test a_fallback_to_previous_lists_the_previous_generations_books ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.55092ms (prepare 290.039µs, keys 95.93µs, enqueue 11.761µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 473.571µs (prepare 134.247µs, keys 47.464µs, enqueue 6.794µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'ספר קצרות': 3 docs, 144 bytes in 467.908µs (prepare 143.6µs, keys 82.694µs, enqueue 5.737µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 52.817891ms (reader reload 1.279182ms)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 59.56059ms (reader reload 661.843µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 44 docs, 3622 bytes in 11.451711ms (prepare 9.870097ms, keys 42.412µs, enqueue 56.914µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 108.727767ms (reader reload 778.727µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 260 bytes in 1.493707ms (prepare 382.157µs, keys 100.242µs, enqueue 11.434µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 53.354701ms (reader reload 741.951µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 1 docs, 62 bytes in 6.300495ms (prepare 2.200161ms, keys 3.705334ms, enqueue 28.393µs)
+test a_grouped_sibling_is_hydrated_from_its_own_book ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'ספר קצרות': 3 docs, 146 bytes in 1.566785ms (prepare 441.04µs, keys 186.34µs, enqueue 11.904µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 4.382339ms (prepare 660.498µs, keys 90.562µs, enqueue 22.693µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 698.12µs (prepare 357.649µs, keys 49.799µs, enqueue 6.392µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 24.485497ms (reader reload 780.565µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 147.151898ms (reader reload 823.776µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 127.775851ms (reader reload 912.712µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 121.258291ms (reader reload 776.145µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'חדש': 1 docs, 51 bytes in 3.170924ms (prepare 1.286381ms, keys 33.248µs, enqueue 23.294µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 12.260389ms (reader reload 784.958µs)
+test a_line_that_is_gone_or_whose_context_changed_is_not_shown ... ok
+test a_line_whose_column_is_stale_is_neither_a_result_nor_a_sibling ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.482413ms (prepare 295.97µs, keys 101.33µs, enqueue 13.321µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 2.368363ms (prepare 1.962284ms, keys 124.605µs, enqueue 6.8µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 12.738143ms (prepare 11.620329ms, keys 151.471µs, enqueue 10.427µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 2.981755ms (prepare 2.289696ms, keys 408.879µs, enqueue 9.043µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.859636ms (prepare 339.985µs, keys 14.984µs, enqueue 27.329µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.283742ms (prepare 993.383µs, keys 14.368µs, enqueue 7.99µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 83.668754ms (reader reload 1.027223ms)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 62.903217ms (reader reload 2.513325ms)
+test a_legacy_anchor_set_without_the_column_finds_a_line_only_near_its_recorded_hint ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 92.258471ms (reader reload 636.265µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.974696ms (prepare 487.285µs, keys 166.641µs, enqueue 11.556µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.308745ms (prepare 745.407µs, keys 111.189µs, enqueue 46.646µs)
+test a_missing_or_unusable_model_is_named_by_kind ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 2.452132ms (prepare 633.319µs, keys 289.093µs, enqueue 33.486µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.692444ms (prepare 1.088864ms, keys 322.149µs, enqueue 8.4µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 115.344833ms (reader reload 734.297µs)
+test a_missing_vector_set_is_missing_and_not_corrupt ... ok
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'ישן': 2 docs, 149 bytes in 3.936267ms (prepare 414.695µs, keys 116.087µs, enqueue 55.878µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 260 bytes in 1.535225ms (prepare 296.271µs, keys 10.587µs, enqueue 10.655µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 89.89495ms (reader reload 660.45µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 63.673082ms (reader reload 593.716µs)
+[2026-12-24T21:47:04Z INFO  search_engine::api::search_engine] commit: 38.757118ms (reader reload 967.717µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'ישן': 1 docs, 75 bytes in 1.923683ms (prepare 573.852µs, keys 230.926µs, enqueue 15.49µs)
+test a_model_identity_other_than_the_sets_is_refused_by_name ... ok
+test a_model_that_is_not_an_onnx_graph_is_invalid_and_named ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 96.00201ms (reader reload 901.682µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 2.480999ms (prepare 301.76µs, keys 95.528µs, enqueue 14.312µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 353.554µs (prepare 103.246µs, keys 35.411µs, enqueue 4.181µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'ישן': 2 docs, 149 bytes in 5.452481ms (prepare 356.63µs, keys 117.136µs, enqueue 75.9µs)
+test a_line_inserted_above_is_found_where_it_moved ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 141 bytes in 1.748395ms (prepare 409.935µs, keys 107.762µs, enqueue 13.13µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 55.26412ms (reader reload 956.211µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 87.535801ms (reader reload 801.1µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 143.996837ms (reader reload 1.88669ms)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 98.130114ms (reader reload 707.97µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'ישן': 1 docs, 75 bytes in 25.777826ms (prepare 23.972685ms, keys 625.021µs, enqueue 33.292µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'רבים': 1100 docs, 81399 bytes in 76.466804ms (prepare 49.837481ms, keys 17.443438ms, enqueue 1.180231ms)
+test a_new_model_release_discards_the_old_models_backup ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 141 bytes in 1.768419ms (prepare 424.124µs, keys 12.876µs, enqueue 13.993µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 17.044474ms (prepare 354.545µs, keys 7.839293ms, enqueue 14.216µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 910.956µs (prepare 237.503µs, keys 307.451µs, enqueue 9.023µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 46.301303ms (reader reload 1.1443ms)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 125.039417ms (reader reload 8.270899ms)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'רבים': 40 docs, 2959 bytes in 13.744792ms (prepare 11.967877ms, keys 491.218µs, enqueue 50.712µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 131 bytes in 1.202928ms (prepare 241.931µs, keys 473.088µs, enqueue 9.615µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 70.232914ms (reader reload 785.585µs)
+test a_passage_repeated_in_one_book_is_a_result_for_each_occurrence ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 68.668046ms (reader reload 844.357µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 12.309678ms (prepare 10.253682ms, keys 189.714µs, enqueue 18.083µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 225.426315ms (reader reload 3.305881ms)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 7.206896ms (prepare 6.592173ms, keys 191.063µs, enqueue 10.539µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 131 bytes in 6.248103ms (prepare 4.350073ms, keys 1.513453ms, enqueue 38.036µs)
+test a_moved_passage_one_book_repeats_leaves_the_other_book_its_line ... ok
+test a_query_with_nothing_to_embed_falls_back_for_that_query_only ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.649093ms (prepare 357.377µs, keys 111.499µs, enqueue 25.47µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 753.458µs (prepare 402.97µs, keys 87.028µs, enqueue 6.761µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 48.528316ms (reader reload 648.059µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.2289ms (prepare 1.447043ms, keys 474.015µs, enqueue 61.864µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.005904ms (prepare 247.535µs, keys 280.905µs, enqueue 11.354µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 58.080155ms (reader reload 1.621276ms)
+[2026-12-24T21:47:05Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 131.842898ms (reader reload 946.973µs)
+test a_refused_install_after_a_valid_one_leaves_the_set_as_it_made_it ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 2.571257ms (prepare 806.08µs, keys 107.273µs, enqueue 46.23µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.053329ms (prepare 639.483µs, keys 73.155µs, enqueue 10.232µs)
+test a_moved_passage_one_book_holds_past_the_places_kept_leaves_the_other_book_its_line ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 139.364276ms (reader reload 717.914µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.666419ms (prepare 292.466µs, keys 14.649µs, enqueue 13.708µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 349.366µs (prepare 95.132µs, keys 13.474µs, enqueue 3.808µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 47.734385ms (reader reload 652.817µs)
+test a_release_not_published_or_not_for_this_installation_is_refused ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.759058ms (prepare 416.671µs, keys 124.661µs, enqueue 33.379µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 586.812µs (prepare 204.235µs, keys 96.807µs, enqueue 6.604µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 85.633083ms (reader reload 2.023222ms)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.440334ms (prepare 328.949µs, keys 90.087µs, enqueue 12.048µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 3.018503ms (prepare 2.665675ms, keys 73.135µs, enqueue 8.8µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 44.640369ms (reader reload 957.517µs)
+test a_release_installs_through_the_api_and_reports_itself ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.944408ms (prepare 952.751µs, keys 176.546µs, enqueue 46.125µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.473881ms (prepare 579.993µs, keys 437.631µs, enqueue 11.465µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 66.102415ms (reader reload 549.036µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] commit: 28.63838ms (reader reload 646.455µs)
+test a_runtime_path_and_scan_threads_are_compared_on_a_repeat ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 16.859734ms (prepare 2.934391ms, keys 11.882083ms, enqueue 59.765µs)
+test a_release_that_requires_schema_5_serves_an_index_without_the_column ... ok
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 31.830544ms (prepare 26.10158ms, keys 5.306384ms, enqueue 19.586µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 14.090257ms (prepare 5.951173ms, keys 2.866981ms, enqueue 16.65µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 2.742913ms (prepare 2.161985ms, keys 130.106µs, enqueue 11.478µs)
+[2026-12-24T21:47:05Z INFO  search_engine::api::search_engine] add_text_book 'עותק': 2 docs, 160 bytes in 11.75307ms (prepare 372.408µs, keys 11.007558ms, enqueue 13.158µs)
+test a_release_declaring_a_mixed_store_is_refused_by_its_store_field ... ok
+test a_second_install_of_a_set_while_one_expands_is_refused_and_changes_nothing ... ok
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 65.209756ms (reader reload 619.993µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 4.279862ms (prepare 2.886744ms, keys 238.027µs, enqueue 14.614µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 5.463704ms (prepare 5.092018ms, keys 107.338µs, enqueue 11.961µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'שבת': 6 docs, 326 bytes in 20.021791ms (prepare 1.796708ms, keys 10.302577ms, enqueue 27.022µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 49.693286ms (reader reload 1.005462ms)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 260 bytes in 2.389448ms (prepare 1.067197ms, keys 134.906µs, enqueue 14.92µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 48.395765ms (reader reload 634.717µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.977833ms (prepare 434.098µs, keys 209.976µs, enqueue 42.831µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 74.151869ms (reader reload 786.374µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 3.571981ms (prepare 3.052362ms, keys 199.615µs, enqueue 10.381µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'עותק': 2 docs, 180 bytes in 9.143306ms (prepare 2.350502ms, keys 4.140194ms, enqueue 58.737µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 80.957536ms (reader reload 929.922µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 74.05634ms (reader reload 660.253µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 67.528226ms (reader reload 848.307µs)
+[2026-12-24T21:47:06Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.822285ms (prepare 392.645µs, keys 19.623µs, enqueue 24.887µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 506.644µs (prepare 216.54µs, keys 16.283µs, enqueue 6.885µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.468751ms (prepare 260.458µs, keys 10.267µs, enqueue 11.581µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 382.835µs (prepare 122.074µs, keys 12.234µs, enqueue 6.412µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'שבת': 6 docs, 326 bytes in 10.299386ms (prepare 2.700195ms, keys 305.562µs, enqueue 39.717µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'העתק': 5 docs, 268 bytes in 890.098µs (prepare 402.512µs, keys 111.664µs, enqueue 8.731µs)
+test a_set_installed_again_at_its_directory_is_planned_afresh ... ok
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 56.309223ms (reader reload 708.476µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 70.572359ms (reader reload 755.016µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 2.866802ms (prepare 381.116µs, keys 111.508µs, enqueue 13.355µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 460.767µs (prepare 131.454µs, keys 47.49µs, enqueue 5.887µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'עותק': 2 docs, 180 bytes in 2.641627ms (prepare 477.899µs, keys 17.887µs, enqueue 51.681µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 260 bytes in 2.316541ms (prepare 750.351µs, keys 359.046µs, enqueue 14.295µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 105.644606ms (reader reload 679.347µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 87.336725ms (reader reload 670.683µs)
+[2026-12-24T21:47:06Z INFO  search_engine::semantic_resolver] 4 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 90.086628ms (reader reload 792.592µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'עותק': 1 docs, 111 bytes in 18.6895ms (prepare 4.701748ms, keys 7.120305ms, enqueue 27.969µs)
+test a_text_copied_into_a_new_book_is_found_unfiltered_where_its_filter_finds_it ... ok
+test a_short_line_sharing_a_neighbours_vector_is_found_through_it ... ok
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 2.262707ms (prepare 347.996µs, keys 150.458µs, enqueue 75.934µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.335961ms (prepare 812.285µs, keys 70.634µs, enqueue 8.218µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 4.928843ms (prepare 374.48µs, keys 883.629µs, enqueue 27.573µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 795.514µs (prepare 429.393µs, keys 96.819µs, enqueue 7.867µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית, עותק': 4 docs, 192 bytes in 4.314651ms (prepare 3.979863ms, keys 77.209µs, enqueue 9.208µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 51.073971ms (reader reload 922.437µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 142.523385ms (reader reload 4.440777ms)
+[2026-12-24T21:47:06Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 47.714417ms (reader reload 811.98µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 64.868431ms (reader reload 782.439µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'עותק': 1 docs, 111 bytes in 1.97615ms (prepare 213.379µs, keys 65.804µs, enqueue 12.662µs)
+test a_text_copied_into_another_category_is_found_under_each_filter ... ok
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 6.839047ms (prepare 5.006914ms, keys 144.305µs, enqueue 269.113µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 43.559705ms (reader reload 843.319µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 11.031334ms (prepare 2.366914ms, keys 8.311034ms, enqueue 10.142µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית, עותק': 4 docs, 192 bytes in 682.104µs (prepare 264.391µs, keys 82.245µs, enqueue 8.765µs)
+test a_text_in_two_books_is_found_in_both_by_one_point ... ok
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.388306ms (prepare 304.787µs, keys 158.106µs, enqueue 19.508µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 552.658µs (prepare 264.424µs, keys 67.762µs, enqueue 4.988µs)
+test a_set_compacts_when_asked_and_the_session_follows ... ok
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test a_text_copied_within_its_category_is_found_in_both_books ... ok
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 4.420297ms (prepare 334.699µs, keys 3.007993ms, enqueue 12.382µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 51.20563ms (reader reload 755.821µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 14.841367ms (prepare 13.725187ms, keys 860.122µs, enqueue 10.16µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'רבים': 25 docs, 1849 bytes in 9.957521ms (prepare 8.392115ms, keys 241.363µs, enqueue 42.168µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 142 bytes in 1.344285ms (prepare 803.943µs, keys 221.631µs, enqueue 8.099µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 142 bytes in 685.411µs (prepare 300.691µs, keys 82.931µs, enqueue 7.74µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 142 bytes in 18.203699ms (prepare 728.28µs, keys 17.180723ms, enqueue 17.388µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 142 bytes in 3.037413ms (prepare 2.35147ms, keys 315.51µs, enqueue 9.984µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 38.475327ms (reader reload 658.029µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 88.293923ms (reader reload 699.814µs)
+test a_text_in_two_books_resolves_in_both ... ok
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 50.030711ms (reader reload 799.508µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 12.349377ms (prepare 10.872266ms, keys 251.626µs, enqueue 234.388µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות, מהדורה אחרת': 2 docs, 166 bytes in 16.942675ms (prepare 2.576528ms, keys 3.739953ms, enqueue 10.015µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 1 docs, 62 bytes in 8.101716ms (prepare 6.447898ms, keys 665.015µs, enqueue 8.028µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 4.133175ms (prepare 3.205842ms, keys 703.514µs, enqueue 7.031µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 90.554833ms (reader reload 1.081636ms)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 97.524658ms (reader reload 616.089µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] commit: 98.203ms (reader reload 795.296µs)
+[2026-12-24T21:47:06Z INFO  search_engine::api::search_engine] add_text_book 'חדש': 2 docs, 118 bytes in 11.742093ms (prepare 494.498µs, keys 7.397352ms, enqueue 26.474µs)
+test a_text_moved_to_another_book_is_found_there ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.056321ms (prepare 488.246µs, keys 77.699µs, enqueue 56.705µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 3.261206ms (prepare 2.764455ms, keys 18.153µs, enqueue 11.342µs)
+test a_vector_set_does_not_replace_a_session_built_on_the_device ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 60.523631ms (reader reload 4.054223ms)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'רבים': 25 docs, 1849 bytes in 4.784709ms (prepare 696.715µs, keys 49.769µs, enqueue 45.199µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 142 bytes in 524.005µs (prepare 224.488µs, keys 17.308µs, enqueue 6.868µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 142 bytes in 720.196µs (prepare 375.828µs, keys 40.905µs, enqueue 7.247µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 142 bytes in 1.839172ms (prepare 136.786µs, keys 13.434µs, enqueue 7.009µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 142 bytes in 296.117µs (prepare 132.809µs, keys 11.286µs, enqueue 5.263µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.972611ms (prepare 238.231µs, keys 241.447µs, enqueue 21.783µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 455.26µs (prepare 114.586µs, keys 114.525µs, enqueue 7.663µs)
+[2026-12-24T21:47:07Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 91.626233ms (reader reload 896.514µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 76.26465ms (reader reload 737.776µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 88.2162ms (reader reload 821.571µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 44 docs, 3622 bytes in 3.448778ms (prepare 1.852575ms, keys 32.89µs, enqueue 28.32µs)
+test a_text_moved_into_another_category_is_found_under_its_filter ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 7.921731ms (prepare 338.267µs, keys 3.406334ms, enqueue 13.924µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 661.403µs (prepare 264.067µs, keys 61.179µs, enqueue 11.566µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 6.282798ms (prepare 1.294735ms, keys 88.047µs, enqueue 12.794µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 495.993µs (prepare 140.554µs, keys 95.891µs, enqueue 6.11µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'ספר שנוסף': 1 docs, 67 bytes in 522.538µs (prepare 181.25µs, keys 138.476µs, enqueue 6.267µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 75.392975ms (reader reload 644.76µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+test a_text_one_book_repeats_shows_every_books_line_before_any_repeat ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 91.402128ms (reader reload 648.474µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 109.678448ms (reader reload 6.086409ms)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 4.457395ms (prepare 371.146µs, keys 2.58967ms, enqueue 41.343µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 4.15717ms (prepare 445.698µs, keys 2.652737ms, enqueue 9.765µs)
+test a_window_family_anchor_without_the_column_is_found_after_a_far_shift ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 8.318396ms (prepare 411.065µs, keys 2.847694ms, enqueue 261.466µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 3.958444ms (prepare 3.514586ms, keys 69.877µs, enqueue 9.948µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 44.70421ms (reader reload 488.326µs)
+test an_appended_delta_changes_the_covered_books_and_the_set_key ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 3.746321ms (prepare 377.209µs, keys 2.251792ms, enqueue 46.355µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 3.20946ms (prepare 2.774025ms, keys 89.713µs, enqueue 12.906µs)
+test an_expansion_waiting_for_its_install_is_not_taken_for_abandoned ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.43724ms (prepare 281.884µs, keys 94.443µs, enqueue 41.205µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 476.424µs (prepare 169.104µs, keys 55.853µs, enqueue 5.517µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 59.553944ms (reader reload 769.328µs)
+test an_identity_value_no_build_serves_is_invalid_input ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 11.651065ms (prepare 3.865342ms, keys 3.87227ms, enqueue 268.041µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 35.400546ms (reader reload 725.52µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 15.58222ms (prepare 3.375498ms, keys 4.604029ms, enqueue 16.432µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 251 bytes in 1.842732ms (prepare 419.693µs, keys 115.777µs, enqueue 48.559µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 92.779679ms (reader reload 906.84µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 35.409023ms (reader reload 551.832µs)
+test an_installed_vector_set_opens_and_reports_itself ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.585934ms (prepare 331.424µs, keys 93.808µs, enqueue 42.041µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 321.286µs (prepare 81.567µs, keys 33.098µs, enqueue 3.277µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 82.957502ms (reader reload 919.7µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 40.647991ms (reader reload 855.186µs)
+test an_opened_set_answers_with_live_lines ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 4 docs, 1783 bytes in 2.245533ms (prepare 620.519µs, keys 281.189µs, enqueue 29.67µs)
+test an_install_moves_the_open_session_onto_the_release ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.264313ms (prepare 471.192µs, keys 130.378µs, enqueue 26.257µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 25.995317ms (reader reload 759.976µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 2.184143ms (prepare 1.702189ms, keys 106.066µs, enqueue 9.456µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 52.230552ms (reader reload 981.351µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'ספר': 4 docs, 1781 bytes in 8.912859ms (prepare 3.695107ms, keys 316.637µs, enqueue 32.685µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 82 bytes in 5.487563ms (prepare 365.503µs, keys 98.135µs, enqueue 30.721µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 53.338792ms (reader reload 852.858µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 26.787305ms (reader reload 2.552589ms)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.028555ms (prepare 1.137569ms, keys 36.257µs, enqueue 40.553µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 376.038µs (prepare 107.913µs, keys 28.781µs, enqueue 2.652µs)
+test compaction_preserves_alias_after_neighbour_tail_changes ... ok
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] commit: 42.715083ms (reader reload 747.005µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.824384ms (prepare 376.109µs, keys 225.324µs, enqueue 13.385µs)
+[2026-12-24T21:47:07Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 542.627µs (prepare 173.913µs, keys 53.971µs, enqueue 7.067µs)
+test an_install_or_compaction_waits_out_a_lock_held_a_moment ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.864289ms (prepare 393.453µs, keys 104.436µs, enqueue 43.362µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 425.166µs (prepare 142.443µs, keys 45.788µs, enqueue 6.173µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 44.175836ms (reader reload 608.221µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 82 bytes in 16.534291ms (prepare 875.435µs, keys 67.189µs, enqueue 57.074µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 38.565636ms (reader reload 812.858µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 82 bytes in 3.632955ms (prepare 251.32µs, keys 97.949µs, enqueue 29.5µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'העתק בראשית': 4 docs, 192 bytes in 10.242571ms (prepare 9.603764ms, keys 144.344µs, enqueue 20.973µs)
+test every_build_side_call_on_an_opened_set_is_refused_as_read_only ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 63.989838ms (reader reload 1.095578ms)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 7.327655ms (prepare 358.142µs, keys 4.521118ms, enqueue 36.158µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.018335ms (prepare 515.994µs, keys 109.225µs, enqueue 9.409µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 57.457559ms (reader reload 1.079878ms)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 3.443628ms (prepare 412.237µs, keys 17.21µs, enqueue 29.67µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.223542ms (prepare 385.246µs, keys 13.773µs, enqueue 7.055µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 57.359266ms (reader reload 770.062µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.346612ms (prepare 573.377µs, keys 241.033µs, enqueue 38.494µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 10.914226ms (prepare 5.751289ms, keys 2.349141ms, enqueue 17.427µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 37.292856ms (reader reload 827.733µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 26.425029ms (reader reload 2.939768ms)
+test excluded_lines_other_books_and_low_scores_are_left_out ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 82 bytes in 6.464767ms (prepare 364.144µs, keys 22.626µs, enqueue 38.602µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'העתק בראשית': 4 docs, 192 bytes in 3.593256ms (prepare 665.72µs, keys 2.580802ms, enqueue 11.641µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 9.191209ms (prepare 3.267743ms, keys 3.701514ms, enqueue 23.204µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 3.268028ms (prepare 2.864682ms, keys 148.261µs, enqueue 9.077µs)
+test coverage_counts_the_live_lines_the_set_holds ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 40.237509ms (reader reload 928.309µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 21.078607ms (prepare 4.083829ms, keys 2.734759ms, enqueue 49.436µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 827.842µs (prepare 317.328µs, keys 84.624µs, enqueue 10.035µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 55.884428ms (reader reload 776.406µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 6.100252ms (prepare 392.313µs, keys 212.273µs, enqueue 15.387µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 775.288µs (prepare 343.319µs, keys 100.929µs, enqueue 9.413µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'עותק': 1 docs, 111 bytes in 4.293266ms (prepare 279.928µs, keys 83.204µs, enqueue 30.635µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 72.44604ms (reader reload 644.858µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'מקור נוסף': 4 docs, 192 bytes in 798.784µs (prepare 395.783µs, keys 73.679µs, enqueue 8.62µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 52.267557ms (reader reload 779.93µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 42.886186ms (reader reload 712.438µs)
+[2026-12-24T21:47:08Z INFO  search_engine::semantic_resolver] 4 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+test nearest_finds_copies_added_after_the_vector_set_with_and_without_facets ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 1 docs, 51 bytes in 1.790033ms (prepare 430.406µs, keys 84.988µs, enqueue 15.153µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה': 1 docs, 111 bytes in 641.422µs (prepare 222.598µs, keys 118.75µs, enqueue 6.811µs)
+test nearest_from_one_text_finds_what_semantic_only_search_finds_first ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test covered_books_are_the_books_with_a_line_the_set_holds ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 3.992304ms (prepare 374.18µs, keys 184.67µs, enqueue 301.106µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 680.424µs (prepare 222.116µs, keys 144.648µs, enqueue 8.682µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 6.11718ms (prepare 313.973µs, keys 1.538094ms, enqueue 34.375µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 13.739969ms (prepare 9.182122ms, keys 4.203141ms, enqueue 17.653µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'הלכות': 1 docs, 378 bytes in 1.710205ms (prepare 1.153965ms, keys 104.448µs, enqueue 14.848µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 54.424826ms (reader reload 790.441µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 45.580181ms (reader reload 816.023µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 51.290034ms (reader reload 710.841µs)
+test nearest_refuses_what_it_cannot_serve ... ok
+test nearest_limits_exact_book_paths_before_top_k_and_intersects_facets ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.461213ms (prepare 343.675µs, keys 82.22µs, enqueue 35.075µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.699036ms (prepare 189.907µs, keys 1.248903ms, enqueue 8.194µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.075216ms (prepare 170.791µs, keys 57.722µs, enqueue 7.257µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 253.846µs (prepare 63.576µs, keys 25.73µs, enqueue 2.879µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.694579ms (prepare 262.226µs, keys 107.426µs, enqueue 72.336µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 625.099µs (prepare 347.8µs, keys 47.598µs, enqueue 6.72µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'הלכות': 1 docs, 378 bytes in 602.307µs (prepare 330.35µs, keys 55.121µs, enqueue 7.085µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 43.941161ms (reader reload 872.34µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 57.424161ms (reader reload 869.204µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 78.230386ms (reader reload 844.357µs)
+test per_point_lists_follow_the_points ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 1 docs, 51 bytes in 4.957853ms (prepare 755.425µs, keys 70.058µs, enqueue 31.346µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 948.254µs (prepare 385.98µs, keys 164.286µs, enqueue 7.579µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 33.274726ms (reader reload 836.481µs)
+test pooled_points_keep_each_line_once_and_rescore_it_against_every_point ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'מקור': 1 docs, 12999 bytes in 4.723804ms (prepare 3.231097ms, keys 144.31µs, enqueue 32.423µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'העתק': 1 docs, 951 bytes in 1.798775ms (prepare 383.236µs, keys 1.060783ms, enqueue 9.221µs)
+test pooled_score_includes_points_that_did_not_select_the_vector ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test pardes_live_search_resolves_its_recipe_and_survives_switching_from_meivin ... ok
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'מקור': 1 docs, 12999 bytes in 8.910706ms (prepare 2.525234ms, keys 126.683µs, enqueue 221.243µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 5.54436ms (prepare 550.8µs, keys 3.876506ms, enqueue 39.989µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 545.255µs (prepare 169.482µs, keys 50.954µs, enqueue 6.555µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 55.819739ms (reader reload 758.133µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 53.911758ms (reader reload 667.145µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] commit: 81.095039ms (reader reload 672.336µs)
+[2026-12-24T21:47:08Z INFO  search_engine::api::search_engine] add_text_book 'העתק': 1 docs, 12999 bytes in 13.792219ms (prepare 12.057122ms, keys 130.467µs, enqueue 28.841µs)
+test qa_published_book_hashes_match_the_live_index_source ... ok
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'מקור': 1 docs, 13671 bytes in 18.040085ms (prepare 7.987402ms, keys 5.538715ms, enqueue 89.298µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'העתק': 1 docs, 13671 bytes in 7.062723ms (prepare 5.902951ms, keys 161.042µs, enqueue 13.017µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'העתק': 1 docs, 12999 bytes in 17.0251ms (prepare 12.424589ms, keys 1.507507ms, enqueue 23.346µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 72.922204ms (reader reload 945.17µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 101.632739ms (reader reload 1.021202ms)
+[2026-12-24T21:47:09Z INFO  search_engine::semantic_resolver] 6 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 181.188549ms (reader reload 822.928µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'העתק': 2 docs, 27343 bytes in 10.327273ms (prepare 5.854516ms, keys 2.594305ms, enqueue 13.47µs)
+[2026-12-24T21:47:09Z INFO  search_engine::semantic_resolver] 5 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 86.265805ms (reader reload 1.202595ms)
+test qa_inner_windows_copied_to_another_book_are_found_filtered_and_unfiltered ... ok
+test qa_shared_inner_window_copied_under_a_new_parent_within_the_same_book_is_found ... ok
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.755564ms (prepare 347.275µs, keys 95.642µs, enqueue 44.25µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 520.644µs (prepare 184.663µs, keys 76.819µs, enqueue 5.605µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 4.100798ms (prepare 2.729095ms, keys 107.015µs, enqueue 43.831µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.069125ms (prepare 660.529µs, keys 138.015µs, enqueue 8.848µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'ארוך': 1 docs, 12999 bytes in 8.220303ms (prepare 7.40809ms, keys 119.083µs, enqueue 10.053µs)
+test qa_inner_windows_arrive_under_an_anchor_already_recorded_in_the_target_book ... ok
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 38.048579ms (reader reload 706.925µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.898994ms (prepare 308.986µs, keys 216.662µs, enqueue 40.002µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 435.21µs (prepare 156.107µs, keys 46.888µs, enqueue 4.543µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 64.611373ms (reader reload 609.256µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 62.186335ms (reader reload 614.411µs)
+test query_tokens_are_refused_without_a_session_or_past_the_limit ... ok
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'שבת': 12 docs, 653 bytes in 1.903018ms (prepare 555.854µs, keys 201.144µs, enqueue 44.588µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 251 bytes in 17.974729ms (prepare 7.777136ms, keys 196.354µs, enqueue 65.192µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 1.173216ms (prepare 722.309µs, keys 117.756µs, enqueue 10.206µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 7.982606ms (prepare 642.016µs, keys 1.294674ms, enqueue 61.677µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 9.072301ms (prepare 2.690967ms, keys 6.079226ms, enqueue 15.549µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'ארוך': 2 docs, 13063 bytes in 15.349996ms (prepare 10.344593ms, keys 4.433778ms, enqueue 12.776µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 79.655901ms (reader reload 873.447µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 47.664873ms (reader reload 913.89µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 69.960759ms (reader reload 947.805µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 251 bytes in 1.988312ms (prepare 336.677µs, keys 108.685µs, enqueue 17.084µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 2 docs, 180 bytes in 542.485µs (prepare 158.475µs, keys 60.275µs, enqueue 6.858µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'ארוך': 2 docs, 13063 bytes in 3.343137ms (prepare 2.695837ms, keys 105.953µs, enqueue 8.086µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.722966ms (prepare 255.613µs, keys 110.091µs, enqueue 22.256µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 385.005µs (prepare 117.829µs, keys 43.214µs, enqueue 4.825µs)
+test repeated_alias_in_public_search ... ok
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 67.266533ms (reader reload 1.018467ms)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 4.869474ms (prepare 437.991µs, keys 2.826655ms, enqueue 43.146µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 862.997µs (prepare 416.818µs, keys 103.557µs, enqueue 8.546µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 67.957602ms (reader reload 867.389µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] commit: 78.890546ms (reader reload 779.128µs)
+test releases_with_previous_line_text_recipes_are_refused_before_installation ... ok
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test retiring_the_generation_a_session_serves_moves_it_onto_the_live_one ... ok
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'ספר א': 6 docs, 425 bytes in 9.363976ms (prepare 1.395366ms, keys 527.183µs, enqueue 34.737µs)
+[2026-12-24T21:47:09Z INFO  search_engine::api::search_engine] add_text_book 'רבים': 40 docs, 2959 bytes in 9.362817ms (prepare 1.41751ms, keys 551.049µs, enqueue 40.729µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 131 bytes in 19.225879ms (prepare 17.036314ms, keys 1.825922ms, enqueue 20.632µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'ספר ב': 400 docs, 23999 bytes in 24.960927ms (prepare 14.727948ms, keys 3.735814ms, enqueue 244.402µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 1.658094ms (prepare 345.67µs, keys 116.869µs, enqueue 44.221µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 547.447µs (prepare 186.379µs, keys 68.867µs, enqueue 9.071µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'ארוך': 1 docs, 12999 bytes in 3.319063ms (prepare 2.680191ms, keys 90.488µs, enqueue 7.588µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 93.850861ms (reader reload 4.097049ms)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 83.329026ms (reader reload 856.81µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 125.560486ms (reader reload 2.364844ms)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'רבים': 40 docs, 2959 bytes in 9.679877ms (prepare 3.700488ms, keys 542.702µs, enqueue 26.529µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 131 bytes in 674.387µs (prepare 268.897µs, keys 70.125µs, enqueue 8.25µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 251 bytes in 4.595674ms (prepare 3.166357ms, keys 189.66µs, enqueue 37.312µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 534.621µs (prepare 161.676µs, keys 53.248µs, enqueue 7.274µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'ארוך': 2 docs, 13063 bytes in 23.067871ms (prepare 22.271059ms, keys 185.63µs, enqueue 14.418µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'ספר חדש': 1 docs, 59 bytes in 4.390303ms (prepare 1.977575ms, keys 566.496µs, enqueue 32.037µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 140.379193ms (reader reload 655.854µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 43.911788ms (reader reload 939.885µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 96.142741ms (reader reload 991.322µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 251 bytes in 1.407633ms (prepare 306.163µs, keys 117.891µs, enqueue 26.988µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 2 docs, 180 bytes in 861.603µs (prepare 433.615µs, keys 174.383µs, enqueue 8.218µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'ארוך': 2 docs, 13063 bytes in 12.718124ms (prepare 11.481869ms, keys 510.433µs, enqueue 14.289µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 41.173396ms (reader reload 736.909µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'רבים': 40 docs, 2959 bytes in 10.494141ms (prepare 2.741245ms, keys 362.607µs, enqueue 260.324µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 131 bytes in 8.232676ms (prepare 294.943µs, keys 19.146µs, enqueue 13.949µs)
+test review_e_widening_crowds_out_the_admitted_books ... ok
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 62.445932ms (reader reload 746.147µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 15.003016ms (prepare 399.446µs, keys 10.067895ms, enqueue 438.87µs)
+test an_install_or_compaction_under_another_process_lock_is_refused_as_busy ... ok
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 2.132885ms (prepare 323.256µs, keys 91.731µs, enqueue 24.814µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 891.868µs (prepare 490.448µs, keys 132.878µs, enqueue 7.309µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 16.428119ms (prepare 11.983954ms, keys 3.891162ms, enqueue 9.866µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 23.955868ms (reader reload 837.8µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 59.076887ms (reader reload 655.166µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+test semantic_embed_vectors_round_trip_through_nearest_for_each_role ... ok
+test semantic_embed_validates_the_entire_input_before_encoding ... ok
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'רבים': 40 docs, 2959 bytes in 3.343525ms (prepare 1.583633ms, keys 97.556µs, enqueue 49.736µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'יחיד': 2 docs, 131 bytes in 2.21273ms (prepare 1.84332ms, keys 19.772µs, enqueue 9.394µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'original': 1 docs, 157 bytes in 3.040564ms (prepare 499.543µs, keys 44.998µs, enqueue 19.595µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 3.253195ms (prepare 344.503µs, keys 167.174µs, enqueue 437.417µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 535.208µs (prepare 213.572µs, keys 76.784µs, enqueue 6.817µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 41.131581ms (reader reload 918.132µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 89.525008ms (reader reload 712.199µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'personal': 1 docs, 157 bytes in 6.433306ms (prepare 495.462µs, keys 75.866µs, enqueue 22.053µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 100.42372ms (reader reload 824.075µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] commit: 58.156503ms (reader reload 999.49µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] the index's chunkKey column was written under None, and this build computes ChunkKeyRecipe { line_text_version: 4, key_version: 1, chunking_identity: 2685558872390372738 }: the column counts as absent
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test releases_of_either_store_install_in_order_serve_and_compact ... ok
+test review_d_repeats_in_one_book_crowd_out_another_books_record ... ok
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'עותקים': 20 docs, 2239 bytes in 7.806962ms (prepare 1.256774ms, keys 289.911µs, enqueue 30.795µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 5.756369ms (prepare 615.476µs, keys 4.086638ms, enqueue 12.695µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'עותקים': 20 docs, 2239 bytes in 5.344057ms (prepare 4.661456ms, keys 296.652µs, enqueue 12.11µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 2.186957ms (prepare 495.956µs, keys 1.386749ms, enqueue 8.772µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 14.944789ms (prepare 6.876428ms, keys 82.145µs, enqueue 12.064µs)
+[2026-12-24T21:47:10Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 474.759µs (prepare 126.011µs, keys 47.166µs, enqueue 6.897µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 57.461925ms (reader reload 956.067µs)
+test smart_placeholders_embed_canonically_and_keep_unembedded_personal_matches ... ok
+[2026-12-24T21:47:11Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 67.858761ms (reader reload 621.702µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 78.462349ms (reader reload 600.144µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 68 bytes in 918.035µs (prepare 375.464µs, keys 173.682µs, enqueue 21.953µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 5.352642ms (prepare 306.417µs, keys 90.9µs, enqueue 45.5µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 459.95µs (prepare 165.92µs, keys 50.27µs, enqueue 6.221µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 48.337072ms (reader reload 660.11µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 5 docs, 251 bytes in 6.060958ms (prepare 4.741307ms, keys 156.988µs, enqueue 46.3µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 101.29648ms (reader reload 1.076802ms)
+[2026-12-24T21:47:11Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 68 bytes in 6.830029ms (prepare 776.104µs, keys 5.638324ms, enqueue 43.499µs)
+test vector_points_are_scaled_and_checked ... ok
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 70.531989ms (reader reload 761.87µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 192 bytes in 5.213676ms (prepare 380.888µs, keys 3.145748ms, enqueue 46.109µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'משנה ברכות': 1 docs, 111 bytes in 616.195µs (prepare 211.902µs, keys 138.176µs, enqueue 7.15µs)
+test the_previous_generation_is_retired_once_the_live_one_opens ... ok
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 47.117262ms (reader reload 1.06985ms)
+[2026-12-24T21:47:11Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 68 bytes in 12.598599ms (prepare 8.224312ms, keys 198.788µs, enqueue 3.650931ms)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 56.550691ms (reader reload 881.313µs)
+test the_validator_finds_every_record_at_its_hint_until_lines_move ... ok
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 50.982656ms (reader reload 1.087096ms)
+[2026-12-24T21:47:11Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+test verifying_finds_a_damaged_block_and_opening_refuses_it_after ... ok
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 68 bytes in 5.704994ms (prepare 5.10828ms, keys 174.668µs, enqueue 44.639µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 23.824387ms (reader reload 1.385524ms)
+[2026-12-24T21:47:11Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 68 bytes in 2.836839ms (prepare 2.19375ms, keys 166.655µs, enqueue 44.905µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 29.131587ms (reader reload 1.362382ms)
+[2026-12-24T21:47:11Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר נוסף': 1 docs, 68 bytes in 921.677µs (prepare 337.312µs, keys 93.129µs, enqueue 41.781µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 28.602481ms (reader reload 1.527724ms)
+[2026-12-24T21:47:11Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 2 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+test the_lines_of_a_planned_search_are_the_same_whatever_the_plan_iterates ... ok
+
+test result: ok. 83 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.98s
+
+     Running tests/semantic_drift.rs (target/debug/deps/semantic_drift-09a118de8d67d46f)
+
+running 1 test
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר א': 3 docs, 415 bytes in 9.686491ms (prepare 5.884591ms, keys 171.194µs, enqueue 182.165µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר ב': 2 docs, 238 bytes in 1.142243ms (prepare 301.3µs, keys 130.212µs, enqueue 9.621µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 30.331786ms (reader reload 935.766µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר א': 2 docs, 257 bytes in 1.677377ms (prepare 366.418µs, keys 107.554µs, enqueue 60.83µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר ב': 2 docs, 238 bytes in 606.737µs (prepare 244.443µs, keys 72.759µs, enqueue 8.156µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 35.993647ms (reader reload 889.294µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר א': 2 docs, 257 bytes in 1.360327ms (prepare 271.611µs, keys 73.419µs, enqueue 22.11µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר ב': 3 docs, 396 bytes in 1.89485ms (prepare 761.436µs, keys 66.324µs, enqueue 9.069µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 27.257059ms (reader reload 873.073µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר א': 3 docs, 415 bytes in 1.79876ms (prepare 388.218µs, keys 100.959µs, enqueue 44.515µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר ב': 3 docs, 396 bytes in 649.895µs (prepare 245.983µs, keys 75.802µs, enqueue 38.343µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 31.322154ms (reader reload 826.305µs)
+[2026-12-24T21:47:11Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר א': 3 docs, 415 bytes in 1.77315ms (prepare 381.969µs, keys 107.252µs, enqueue 46.202µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] add_text_book 'ספר ב': 2 docs, 238 bytes in 582.968µs (prepare 218.816µs, keys 67.395µs, enqueue 7.464µs)
+[2026-12-24T21:47:11Z INFO  search_engine::api::search_engine] commit: 41.662543ms (reader reload 918.611µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] add_text_book 'ספר א': 2 docs, 257 bytes in 1.658405ms (prepare 376.554µs, keys 103.732µs, enqueue 27.023µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] add_text_book 'ספר ב': 2 docs, 238 bytes in 1.004291ms (prepare 648.273µs, keys 71.123µs, enqueue 8.335µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 23.736651ms (reader reload 935.799µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] add_text_book 'ספר א': 2 docs, 257 bytes in 1.641802ms (prepare 462.861µs, keys 146.84µs, enqueue 39.823µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] add_text_book 'ספר ב': 3 docs, 396 bytes in 794.119µs (prepare 372.905µs, keys 124.497µs, enqueue 7.937µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 21.535496ms (reader reload 679.571µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] add_text_book 'ספר א': 3 docs, 415 bytes in 8.55919ms (prepare 366.554µs, keys 2.18169ms, enqueue 37.674µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] add_text_book 'ספר ב': 3 docs, 396 bytes in 1.231162ms (prepare 724.08µs, keys 119.88µs, enqueue 10.503µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 27.482017ms (reader reload 737.788µs)
+[2026-12-24T21:47:12Z INFO  search_engine::semantic_resolver] 1 vector(s) of texts that the 1 book(s) a filter admits hold, recorded in none of them, are weighed besides the scan of those books
+test a_text_whose_record_in_a_book_is_dead_is_an_arrival_of_the_book ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+     Running tests/semantic_library_integration.rs (target/debug/deps/semantic_library_integration-89051804d374fdad)
+
+running 1 test
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 202 bytes in 5.0342ms (prepare 1.890515ms, keys 398.165µs, enqueue 127.245µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 33.847191ms (reader reload 954.916µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 202 bytes in 4.809156ms (prepare 488.073µs, keys 143.688µs, enqueue 43.049µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 28.28897ms (reader reload 902.379µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] add_text_book 'בראשית': 4 docs, 202 bytes in 5.180407ms (prepare 470.857µs, keys 133.039µs, enqueue 65.463µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 38.932711ms (reader reload 926.287µs)
+test library_text_reaches_the_sidecar_path_like_stored_text ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/semantic_mock_integration.rs (target/debug/deps/semantic_mock_integration-e7296b1eb0f8c0db)
+
+running 28 tests
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 67.104519ms (reader reload 1.285321ms)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 66.470252ms (reader reload 669.197µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 77.872085ms (reader reload 751.019µs)
+test a_configuration_the_sidecar_cannot_serve_is_invalid_input ... ok
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 116.457979ms (reader reload 496.33µs)
+test a_lexical_phrase_match_is_still_painted ... ok
+test a_cancelled_search_is_cancelled_in_every_mode_and_the_next_one_is_served ... ok
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test a_ranking_option_is_the_ranking_the_search_runs_on ... ok
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 101.44143ms (reader reload 803.958µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 59.451854ms (reader reload 730.618µs)
+[2026-12-24T21:47:12Z INFO  search_engine::api::search_engine] commit: 87.816916ms (reader reload 698.162µs)
+test a_root_built_under_another_configuration_needs_a_reindex ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 105.219364ms (reader reload 1.285563ms)
+test a_semantic_hit_that_fails_the_phrase_is_not_painted_as_a_lexical_match ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test a_served_search_reports_its_stage_timings_and_a_fallback_none ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test a_runtime_path_is_an_input_of_the_session_and_not_its_identity ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 51.336765ms (reader reload 932.076µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 60.045173ms (reader reload 2.503495ms)
+test an_oversized_page_does_not_report_a_cap_when_candidates_are_exhausted ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test an_option_out_of_range_is_refused_with_or_without_a_session ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 78.606157ms (reader reload 890.247µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 79.288847ms (reader reload 858.617µs)
+test a_session_with_nothing_indexed_is_empty_and_its_searches_fall_back ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 58.626483ms (reader reload 1.112273ms)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 52.379237ms (reader reload 821.784µs)
+test disabling_falls_back_to_ranked_lexical_results_with_a_reason ... ok
+test an_unpainted_line_is_bounded_and_flagged_rather_than_returned_whole ... ok
+test fuzzy_lexical_mode_collects_candidates_within_edit_distance ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 58.52539ms (reader reload 723.58µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 47.35517ms (reader reload 813.832µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 50.471202ms (reader reload 577.776µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 52.176258ms (reader reload 563.087µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test group_count_survives_the_materialized_sibling_cap ... ok
+test hybrid_fuses_real_bm25_candidates_with_semantic_ones ... ok
+test index_diff_surfaces_an_unverifiable_fingerprint_instead_of_calling_it_current ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 50.21053ms (reader reload 758.759µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 50.449903ms (reader reload 841.791µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 58.833634ms (reader reload 829.643µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 37.924799ms (reader reload 795.561µs)
+test indexing_names_a_missing_or_unusable_model_by_kind ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test reconfiguring_with_different_inputs_is_refused_rather_than_destructive ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 123.485576ms (reader reload 695.168µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 49.411733ms (reader reload 833.078µs)
+test lexical_only_through_the_sidecar_is_a_choice_not_a_degradation ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test reconfiguring_with_the_same_inputs_keeps_the_indexed_vectors ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 57.031087ms (reader reload 650.251µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test removing_a_book_drops_its_vectors_without_touching_tantivy ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 42.722608ms (reader reload 765.565µs)
+test lexical_search_and_status_stay_available_while_indexing_runs ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 42.258904ms (reader reload 824.09µs)
+test resetting_clears_every_book_and_leaves_the_lexical_index_intact ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 16.503599ms (reader reload 696.887µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 134.972339ms (reader reload 842.497µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 61.432277ms (reader reload 708.826µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 59.104753ms (reader reload 602.318µs)
+test stale_primaries_and_grouped_siblings_are_dropped_and_reported_apart ... ok
+test semantic_only_hydrates_a_real_tantivy_document ... ok
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 95.386778ms (reader reload 737.899µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 52.946766ms (reader reload 952.559µs)
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] commit: 48.375841ms (reader reload 1.20103ms)
+test the_sidecar_path_returns_bounded_highlighted_markup_like_the_lexical_api ... ok
+test the_default_ranking_options_rank_exactly_as_none ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+     Running tests/semantic_onnx_errors.rs (target/debug/deps/semantic_onnx_errors-1cecd2c13e704019)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/semantic_onnx_model.rs (target/debug/deps/semantic_onnx_model-1f786ef420604e80)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/semantic_order.rs (target/debug/deps/semantic_order-b622672444fab8bb)
+
+running 17 tests
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:13Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 76.618299ms (reader reload 1.024909ms)
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 78.402565ms (reader reload 686.063µs)
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 87.637431ms (reader reload 692.185µs)
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 117.731827ms (reader reload 855.569µs)
+test cancelled_order_change_does_not_replace_the_fallback_session ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test an_ordered_search_observes_cancellation_before_collection ... ok
+test a_changed_book_order_restarts_the_session ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test changed_votes_restart_an_ordered_set_without_changing_another_list ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 117.518894ms (reader reload 961.325µs)
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 110.726813ms (reader reload 676.141µs)
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 124.14363ms (reader reload 693.67µs)
+test concurrent_pages_for_one_fallback_list_remain_consistent ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test changing_the_order_cannot_continue_a_relevance_page ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 139.239631ms (reader reload 946.173µs)
+test changing_backend_restarts_both_directions ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test fallback_restarts_for_order_changes_even_when_returning_to_an_old_order ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 85.548384ms (reader reload 789.935µs)
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 191.556405ms (reader reload 623.348µs)
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 92.290067ms (reader reload 757.672µs)
+test generation_order_collects_before_showing_the_first_page ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] commit: 82.230212ms (reader reload 1.039713ms)
+test generation_pages_preserve_every_result_and_repeat_identically ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test fallback_restarts_when_the_book_order_or_index_changes ... ok
+[2026-12-24T21:47:14Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:15Z INFO  search_engine::api::search_engine] commit: 233.595288ms (reader reload 1.146543ms)
+[2026-12-24T21:47:15Z INFO  search_engine::api::search_engine] commit: 175.052489ms (reader reload 3.418243ms)
+test lexical_fallback_uses_the_same_generation_order_before_paging ... ok
+[2026-12-24T21:47:15Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test grouped_representatives_and_their_members_remain_paired ... ok
+[2026-12-24T21:47:15Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:15Z INFO  search_engine::api::search_engine] commit: 634.322161ms (reader reload 968.375µs)
+[2026-12-24T21:47:15Z INFO  search_engine::api::search_engine] commit: 235.29584ms (reader reload 839.602µs)
+[2026-12-24T21:47:15Z INFO  search_engine::api::search_engine] commit: 205.420688ms (reader reload 729.024µs)
+test returning_to_a_previous_sidecar_order_also_restarts ... ok
+test unmapped_books_follow_known_generations ... ok
+test exact_candidate_cap_is_reported_when_collection_is_not_exhausted ... ok
+[2026-12-24T21:47:15Z INFO  search_engine::api::search_engine] commit: 608.497515ms (reader reload 859.136µs)
+test oversized_next_window_is_not_truncated_if_the_capped_scan_exhausts_results ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.27s
+
+     Running tests/semantic_query_aliases.rs (target/debug/deps/semantic_query_aliases-93da6e7accc43fda)
+
+running 16 tests
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] add_text_book 'personal': 3 docs, 60 bytes in 25.055357ms (prepare 15.438717ms, keys 1.073973ms, enqueue 34.733µs)
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 104.808789ms (reader reload 973.058µs)
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 113.794576ms (reader reload 554.703µs)
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 137.303184ms (reader reload 852.634µs)
+test many_placeholder_positions_use_term_alternatives_without_a_cartesian_limit ... ok
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test smart_catalogue_only_allows_a_complete_quotation_to_cross_lines ... ok
+test smart_catalogue_matches_global_recall_and_keeps_every_spelling_in_order ... ok
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 92.97122ms (reader reload 830.169µs)
+test smart_display_fallback_preserves_groups_without_an_index ... ok
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 99.043158ms (reader reload 774.295µs)
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 127.504542ms (reader reload 867.793µs)
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 102.705683ms (reader reload 560.527µs)
+test smart_catalogue_uses_book_ranks_and_the_existing_cancellation_handle ... ok
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test smart_display_observes_the_same_placeholder_gate_as_retrieval ... ok
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 395.520069ms (reader reload 765.93µs)
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test smart_display_quotes_remain_groups_and_overlaps_preserve_every_word ... ok
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 80.920787ms (reader reload 790.564µs)
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] commit: 155.258009ms (reader reload 945.257µs)
+test smart_display_retains_canonical_matches_without_polluting_regular_patterns ... ok
+[2026-12-24T21:47:16Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 325.402494ms (reader reload 824.545µs)
+test smart_catalogue_paginates_after_literal_constraints_beyond_five_thousand ... ok
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 187.393767ms (reader reload 782.727µs)
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 79.548666ms (reader reload 507.903µs)
+test smart_display_uses_the_query_analyzer_for_qere_ketiv_and_long_tokens ... ok
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 120.41435ms (reader reload 740.498µs)
+test smart_placeholder_fuzzy_keeps_dictionary_forms_and_literal_quotes ... ok
+test smart_placeholder_expansion_respects_facets_and_leaves_regular_exact_unchanged ... ok
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 85.646724ms (reader reload 856.518µs)
+test smart_placeholder_fallback_retains_original_and_canonical_words_per_position ... ok
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 78.466652ms (reader reload 795.62µs)
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 66.564193ms (reader reload 557.74µs)
+test smart_placeholder_partial_quotes_keep_adjacency_and_outside_occurrences ... ok
+test smart_placeholder_mark_constraints_apply_to_both_spellings ... ok
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 28.08082ms (reader reload 845.265µs)
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 37.561915ms (reader reload 912.076µs)
+test smart_snippets_observe_the_same_raw_alias_gate_as_retrieval_and_display ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+
+     Running tests/smart_search_quotes.rs (target/debug/deps/smart_search_quotes-3d6c1f182c782655)
+
+running 6 tests
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 55.826696ms (reader reload 1.136092ms)
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 63.994594ms (reader reload 743.292µs)
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 81.033989ms (reader reload 970.946µs)
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 88.197295ms (reader reload 805.025µs)
+test ordinary_approximate_quoted_phrases_keep_dictionary_expansion ... ok
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test fully_quoted_query_is_verbatim_and_an_unpaired_quote_does_not_constrain ... ok
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 36.948722ms (reader reload 805.332µs)
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 78.285043ms (reader reload 713.795µs)
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 74.825122ms (reader reload 770.797µs)
+[2026-12-24T21:47:17Z INFO  search_engine::api::search_engine] commit: 60.599866ms (reader reload 667.148µs)
+test fallback_partial_quotes_keep_literal_words_and_loose_outside_words ... ok
+test quoted_acronyms_and_vocalization_keep_their_literal_contents ... ok
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 51.159467ms (reader reload 832.53µs)
+test single_word_quotes_are_literal_and_separate_quotes_are_independent ... ok
+test configured_sidecar_partial_quotes_use_the_same_matching_and_counts ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests/smart_search_quotes_integration.rs (target/debug/deps/smart_search_quotes_integration-638b15a5f728c394)
+
+running 9 tests
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 50.884533ms (reader reload 5.004004ms)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 87.848505ms (reader reload 893.559µs)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 87.303709ms (reader reload 2.312094ms)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 98.742675ms (reader reload 6.498733ms)
+test independent_quote_highlighting_keeps_each_quote_literal_and_handles_repeated_outside_words ... ok
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 52.684623ms (reader reload 829.513µs)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 30.910269ms (reader reload 741.244µs)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 76.25958ms (reader reload 719.731µs)
+test fully_quoted_and_separate_quotes_have_different_adjacency ... ok
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 116.236295ms (reader reload 676.075µs)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 75.187679ms (reader reload 635.589µs)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test grouping_and_page_counts_do_not_reintroduce_quote_violations ... ok
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 30.745934ms (reader reload 859.649µs)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 51.761599ms (reader reload 546.73µs)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test teamim_inside_quote_are_literal_when_requested ... ok
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 67.641291ms (reader reload 759.603µs)
+test partial_quotes_filter_order_gap_typo_and_allow_outside_edits_on_both_routes ... ok
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 71.785811ms (reader reload 824.244µs)
+test partial_quote_highlight_expands_only_outside_and_paints_only_literal_spans ... ok
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test vocalized_partial_quote_highlights_literal_marks_and_outside_typo ... ok
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 67.353534ms (reader reload 806.444µs)
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 47.190855ms (reader reload 823.49µs)
+test vocalized_quotes_forbid_other_marks_order_gap_and_spelling ... ok
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:18Z INFO  search_engine::api::search_engine] commit: 28.74395ms (reader reload 805.788µs)
+test zero_limit_counts_keep_quote_constraints_with_facets_on_all_routes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+     Running tests/tantivy_union_regression.rs (target/debug/deps/tantivy_union_regression-e67c9e1aba74955a)
+
+running 4 tests
+test phrase_union_behind_category_filter_excludes_nonphrase ... ok
+test boolean_or_phrase_branches_behind_category_filter ... ok
+test category_inside_each_phrase_branch ... ok
+test issue_3086_and_branches_behind_category_filter ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+     Running tests/validate_semantic_vectors.rs (target/debug/deps/validate_semantic_vectors-5a0c144b8435c339)
+
+running 23 tests
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 13.886948ms (prepare 7.286945ms, keys 1.294539ms, enqueue 161.57µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 15.091425ms (prepare 7.226499ms, keys 1.607258ms, enqueue 1.617434ms)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 21.24818ms (prepare 7.329306ms, keys 8.082517ms, enqueue 31.839µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 25.838869ms (prepare 7.230584ms, keys 13.418514ms, enqueue 28.902µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 5.681808ms (prepare 4.321228ms, keys 988.248µs, enqueue 8.403µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 11.149289ms (prepare 8.869403ms, keys 1.713216ms, enqueue 11.061µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 15.297827ms (prepare 11.534401ms, keys 2.524657ms, enqueue 10.803µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 7.709024ms (prepare 3.319123ms, keys 4.019006ms, enqueue 11.565µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 8.415404ms (prepare 6.854596ms, keys 1.196106ms, enqueue 14.874µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 5.952259ms (prepare 3.61959ms, keys 1.595636ms, enqueue 16.41µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 10.347242ms (prepare 7.279726ms, keys 2.614845ms, enqueue 12.833µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 4.335587ms (prepare 3.666306ms, keys 284.253µs, enqueue 12.405µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 133.322189ms (reader reload 695.112µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 135.675704ms (reader reload 798.423µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 139.427191ms (reader reload 720.524µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 141.149581ms (reader reload 1.369514ms)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר ארבעה': 1 docs, 92 bytes in 2.57129ms (prepare 283.187µs, keys 89.681µs, enqueue 31.099µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 22.859862ms (reader reload 747.191µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 87.348832ms (reader reload 1.031297ms)
+test a_damaged_warehouse_exits_2 ... ok
+test a_record_the_index_no_longer_holds_fails_resolution ... ok
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 3 docs, 275 bytes in 1.671243ms (prepare 336.762µs, keys 136.53µs, enqueue 16.425µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 1.256061ms (prepare 708.601µs, keys 199.785µs, enqueue 11.863µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 27 docs, 17292 bytes in 4.704916ms (prepare 3.567346ms, keys 393.735µs, enqueue 13.738µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 11.199838ms (prepare 2.048689ms, keys 253.388µs, enqueue 14.627µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 1.183275ms (prepare 650.241µs, keys 212.932µs, enqueue 11.69µs)
+test a_gate_is_skipped_only_by_name_and_queries_come_from_a_file ... ok
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 5.795954ms (prepare 3.9313ms, keys 255.453µs, enqueue 58.48µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 1.32214ms (prepare 671.237µs, keys 262.318µs, enqueue 11.578µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 24.276956ms (prepare 3.60275ms, keys 5.062189ms, enqueue 16.684µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 27 docs, 17292 bytes in 6.290066ms (prepare 5.192716ms, keys 384.938µs, enqueue 14.557µs)
+test a_plan_the_set_does_not_reach_fails_coverage ... ok
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 3.188424ms (prepare 945.946µs, keys 328.579µs, enqueue 21.186µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 1.353362ms (prepare 655.457µs, keys 247.928µs, enqueue 12.314µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 6.43123ms (prepare 935.888µs, keys 5.071992ms, enqueue 16.497µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 88.794429ms (reader reload 836.526µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 106.7677ms (reader reload 984.472µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 89.518846ms (reader reload 767.249µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] commit: 282.869756ms (reader reload 985.153µs)
+test a_sample_of_queries_out_of_range_is_a_wrong_argument ... ok
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 4.89741ms (prepare 1.446397ms, keys 524.909µs, enqueue 54.231µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 4.84469ms (prepare 4.162781ms, keys 242.349µs, enqueue 14.22µs)
+[2026-12-24T21:47:19Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 6.146166ms (prepare 1.332236ms, keys 4.329515ms, enqueue 17.072µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] commit: 79.69204ms (reader reload 916.875µs)
+test a_set_with_no_live_key_fails_every_gate ... ok
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 2.994734ms (prepare 1.082294ms, keys 339.659µs, enqueue 53.777µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 1.437731ms (prepare 745.442µs, keys 295.018µs, enqueue 12.42µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 2.113943ms (prepare 1.202207ms, keys 372.601µs, enqueue 14.5µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] commit: 44.76575ms (reader reload 965.174µs)
+test a_release_in_the_rotated_codec_is_gated_at_its_key_width_and_floors ... ok
+test a_release_assembled_from_its_index_passes_every_gate ... ok
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר חלונות': 1 docs, 8428 bytes in 4.678199ms (prepare 2.053112ms, keys 142.351µs, enqueue 53.828µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר חלונות': 1 docs, 8249 bytes in 5.297997ms (prepare 1.727702ms, keys 136.423µs, enqueue 33.132µs)
+test a_release_with_long_lines_covers_and_resolves_their_windows ... ok
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 2.991981ms (prepare 1.113965ms, keys 378.9µs, enqueue 52.79µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 4.674162ms (prepare 3.911335ms, keys 296.734µs, enqueue 43.764µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 7.94218ms (prepare 6.968881ms, keys 366.577µs, enqueue 67.223µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] commit: 71.600979ms (reader reload 896.882µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] commit: 70.639451ms (reader reload 677.992µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר חלונות': 41 docs, 13277 bytes in 7.019136ms (prepare 4.163514ms, keys 1.194043ms, enqueue 22.25µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] commit: 80.797773ms (reader reload 8.168235ms)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] commit: 151.553221ms (reader reload 792.208µs)
+test a_window_key_mislabeled_as_an_anchor_fails_runtime_coverage_and_resolution ... ok
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 8.747894ms (prepare 2.548388ms, keys 365.445µs, enqueue 54.261µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 1.866731ms (prepare 936.715µs, keys 304.833µs, enqueue 12.604µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 1.901801ms (prepare 1.059379ms, keys 334.617µs, enqueue 14.609µs)
+test a_window_parent_moved_beyond_the_old_hint_reach_still_resolves_in_validation ... ok
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 2.689402ms (prepare 987.459µs, keys 328.979µs, enqueue 46.31µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 1.346359ms (prepare 743.084µs, keys 205.376µs, enqueue 11.387µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 1.700623ms (prepare 915.516µs, keys 279.701µs, enqueue 14.204µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] commit: 62.409813ms (reader reload 949.408µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] commit: 129.145527ms (reader reload 791.424µs)
+[2026-12-24T21:47:20Z INFO  search_engine::api::search_engine] commit: 20.00653ms (reader reload 371.401µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 4.95089ms (prepare 1.144151ms, keys 344.099µs, enqueue 67.658µs)
+test an_empty_index_passes_no_gate ... ok
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 11.796256ms (prepare 4.018457ms, keys 7.164045ms, enqueue 22.398µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 16.70035ms (prepare 13.047122ms, keys 3.061072ms, enqueue 18.369µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 13.529155ms (prepare 11.485909ms, keys 347.341µs, enqueue 305.953µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 4.377003ms (prepare 3.506496ms, keys 305.467µs, enqueue 14.137µs)
+test an_empty_plan_fails_coverage ... ok
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 31 docs, 12766 bytes in 16.4199ms (prepare 12.144824ms, keys 3.30371ms, enqueue 24.24µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 6.313356ms (prepare 3.921905ms, keys 358.237µs, enqueue 36.021µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 7.481609ms (prepare 1.450451ms, keys 5.539917ms, enqueue 18.513µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 4.688405ms (prepare 3.332163ms, keys 822.927µs, enqueue 16.081µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 49.190453ms (reader reload 937.199µs)
+test a_warehouse_the_set_was_not_assembled_from_fails_retrieval ... ok
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 8.569941ms (prepare 2.738155ms, keys 3.566465ms, enqueue 23.539µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 78.671474ms (reader reload 833.349µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 3.509523ms (prepare 987.761µs, keys 2.016555ms, enqueue 17µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 13.009992ms (prepare 9.443315ms, keys 3.090161ms, enqueue 17.41µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 120.884083ms (reader reload 674.291µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 67.996122ms (reader reload 912.486µs)
+test an_unknown_warehouse_package_exits_2_before_recall ... ok
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר חלונות': 3 docs, 21006 bytes in 6.743148ms (prepare 4.821338ms, keys 262.775µs, enqueue 37.342µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 51.793637ms (reader reload 973.774µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר ארבעה': 1 docs, 92 bytes in 2.468976ms (prepare 349.186µs, keys 96.536µs, enqueue 30.147µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 36.850694ms (reader reload 1.044701ms)
+test shared_window_keys_with_different_parents_and_anchor_roles_reach_every_occurrence ... ok
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 3.522851ms (prepare 1.253109ms, keys 378.491µs, enqueue 41.792µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 2.068241ms (prepare 1.406233ms, keys 240.987µs, enqueue 15.053µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 2.675911ms (prepare 1.858931ms, keys 349.045µs, enqueue 14.393µs)
+test review_uncovered_lines_without_plan_or_warehouse ... ok
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר חלונות': 2 docs, 171 bytes in 5.615987ms (prepare 326.821µs, keys 131.166µs, enqueue 30.736µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 81.151431ms (reader reload 814.048µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 34.428663ms (reader reload 505.354µs)
+test skipping_every_gate_is_a_wrong_argument ... ok
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+test source_character_coverage_excludes_short_context_borrowing_lines ... ok
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 9.5226ms (prepare 1.237064ms, keys 5.808592ms, enqueue 43.64µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 5.21685ms (prepare 4.2395ms, keys 528.108µs, enqueue 20.455µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 5.179214ms (prepare 1.73543ms, keys 2.861858ms, enqueue 24.809µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 7.742631ms (prepare 616.273µs, keys 189.86µs, enqueue 22.889µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שניים': 16 docs, 2009 bytes in 1.450251ms (prepare 777.56µs, keys 323.95µs, enqueue 10.242µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר שלושה': 25 docs, 3008 bytes in 1.122945ms (prepare 608.219µs, keys 204.114µs, enqueue 10.04µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 56.296454ms (reader reload 853.391µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] commit: 60.217153ms (reader reload 812.57µs)
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:21Z INFO  search_engine::api::search_engine] add_text_book 'ספר אחד': 20 docs, 2392 bytes in 3.706379ms (prepare 1.934721ms, keys 695.844µs, enqueue 33.436µs)
+[2026-12-24T21:47:22Z INFO  search_engine::api::search_engine] commit: 51.614376ms (reader reload 751.214µs)
+test pardes_recipe_passes_full_small_library_pipeline_with_original_column_audit ... ok
+test wrong_arguments_and_unreadable_inputs_exit_2 ... ok
+test candidate_recipe_exports_embeds_installs_opens_and_resolves_notes_and_tails ... ok
+test stale_hints_are_reported_and_fail_only_past_the_limit ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.05s
+
+     Running tests/zero_limit_counts.rs (target/debug/deps/zero_limit_counts-a9a02104c96ac168)
+
+running 3 tests
+[2026-12-24T21:47:22Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:22Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:22Z INFO  search_engine::api::search_engine] writer: WriterBudget { heap_bytes: 300000000, threads: 1, merge_threads: 4 }
+[2026-12-24T21:47:22Z INFO  search_engine::api::search_engine] commit: 91.682892ms (reader reload 868.67µs)
+[2026-12-24T21:47:22Z INFO  search_engine::api::search_engine] commit: 93.765556ms (reader reload 794.267µs)
+test zero_size_pages_count_empty_and_filtered_queries_without_panicking ... ok
+test zero_size_pages_preserve_counts_for_all_orders_groups_and_offsets ... ok
+[2026-12-24T21:47:22Z INFO  search_engine::api::search_engine] commit: 426.583804ms (reader reload 740.534µs)
+[2026-12-24T21:47:22Z WARN  search_engine::api::search_engine] term collection truncated at 4096 terms (caps: 4096 terms,                  8000000 postings); serving the highest-ranked terms
+[2026-12-24T21:47:22Z WARN  search_engine::api::search_engine] term collection truncated at 20000 terms (caps: 20000 terms,                  8000000 postings); serving the highest-ranked terms
+[2026-12-24T21:47:23Z WARN  search_engine::api::search_engine] term collection truncated at 4096 terms (caps: 4096 terms,                  8000000 postings); serving the highest-ranked terms
+[2026-12-24T21:47:23Z WARN  search_engine::api::search_engine] term collection truncated at 20000 terms (caps: 20000 terms,                  8000000 postings); serving the highest-ranked terms
+test zero_size_pages_preserve_vocalized_expansion_truncation ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.05s
+

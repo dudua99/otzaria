@@ -1,0 +1,3 @@
+warning: variable does not need to be mutable
+   --> tests/qa_index_equality.rs:375:9
+warning: `search_engine` (test "qa_index_equality") generated 1 warning (run `cargo clippy --fix --test "qa_index_equality" -p search_engine -- ` to apply 1 suggestion)

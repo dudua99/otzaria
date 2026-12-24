@@ -1,0 +1,1 @@
+test qa_inversion ... QA_INV duty=100 books=300+300 add_ms=29935 commit_ms=25128 search_during_commit_ms=19 hits=50 search_idle_ms=3

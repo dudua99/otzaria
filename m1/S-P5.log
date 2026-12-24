@@ -1,0 +1,48 @@
+scenario=integration_test/action_probe/qa3_test.dart cpu=weak (cgroup-v1 cpu.cfs_quota_us=40000/100000 cpuset=0 memory=4G; raster thread and LP_NUM_THREADS=3 llvmpipe workers outside the quota (cpus 1-3)) data=real release=v44-20261218123905 runs=1 warm=1
+machine: 4 cpus,  Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+commit: f1509e6861b2ccab062f6a3bdd088bc9656d93a2 dirty=yes
+run 1: exit 0 after 206 s (log /tmp/w/m1/S-P.work/run-1/app.log)
+  [action-probe] 22:29:12.170 app up in 850 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu/action_probe_weak; calibration 72.8 ms, library /tmp/w/m1/S-P.work/run-1/home/.local/share/otzaria/books
+  [action-probe] 22:29:24.227 semantics enabled: true
+  [action-probe] 22:29:24.227 idle 2 s: 0 frames; builds: 
+  [action-probe] 22:29:24.228 scroll gemara: setup
+  [action-probe] 22:29:26.244 indexing: IndexingInProgress 12/8372
+  [action-probe] 22:29:28.861 scroll gemara: act
+  [action-probe] 22:29:42.525 scroll gemara: scrolled 413 wheel events, from item 0 to 802
+  [action-probe] 22:29:42.527 indexing after scroll: IndexingInProgress 49/8372
+  [action-probe] 22:29:59.562 scroll gemara: r3 
+  [action-probe] 22:30:00.555 scroll gemara cold#0 reaction=140.94 content=13870.667 quiet=null block=143.501 cpu=86020.0 lag=143.501@6648.351 run=32.343 wait=94.669 throttled=0.0 ui_cpu=4218.542 build=55.969 raster=147.371 
+  [action-probe] 22:30:00.557 scroll gemara: setup
+  [action-probe] 22:30:00.560 indexing: IndexingInProgress 284/8372
+  [action-probe] 22:30:03.212 scroll gemara: act
+  [action-probe] 22:30:16.582 scroll gemara: scrolled 410 wheel events, from item 0 to 803
+  [action-probe] 22:30:16.584 indexing after scroll: IndexingInProgress 371/8372
+  [action-probe] 22:30:31.973 scroll gemara: r3 
+  [action-probe] 22:30:32.994 scroll gemara warm#1 reaction=134.784 content=13631.131 quiet=null block=117.102 cpu=75910.0 lag=117.102@4100.427 run=28.993 wait=87.868 throttled=0.0 ui_cpu=3940.033 build=58.081 raster=149.875 
+  [action-probe] 22:30:32.996 open text book: setup
+  [action-probe] 22:30:36.181 open text book: indexing IndexingInProgress 504/8372
+  [action-probe] 22:30:36.686 open text book: act
+  [action-probe] 22:30:52.147 open text book cold#0 reaction=307.252 content=307.252 quiet=null block=128.136 cpu=19810.0 lag=128.136@2532.4 run=37.212 wait=90.577 throttled=0.0 ui_cpu=1202.224 build=58.173 raster=110.177 
+  [action-probe] 22:30:52.150 open text book: setup
+  [action-probe] 22:30:55.817 open text book: indexing IndexingInProgress 504/8372
+  [action-probe] 22:30:55.870 open text book: act
+  [action-probe] 22:31:11.318 open text book warm#1 reaction=250.022 content=406.198 quiet=null block=144.073 cpu=19790.0 lag=144.073@2004.182 run=24.391 wait=100.736 throttled=0.0 ui_cpu=1243.5 build=52.51 raster=134.092 
+  [action-probe] 22:31:11.320 find-ref typing: setup
+  [action-probe] 22:31:13.249 find-ref typing: indexing IndexingInProgress 504/8372
+  [action-probe] 22:31:13.659 find-ref typing: act
+  [action-probe] 22:31:29.666 find-ref typing cold#0 reaction=426.252 content=426.252 quiet=null block=264.901 cpu=54090.0 lag=264.901@797.653 run=62.531 wait=193.662 throttled=0.0 ui_cpu=1532.044 build=4.647 raster=231.801 
+  [action-probe] 22:31:29.668 find-ref typing: setup
+  [action-probe] 22:31:35.454 settle timed out after 5 s: 33 frames, scheduled=true
+  [action-probe] 22:31:35.480 find-ref typing: indexing IndexingInProgress 504/8372
+  [action-probe] 22:31:41.931 find-ref typing: act
+  [action-probe] 22:31:58.461 find-ref typing warm#1 reaction=344.672 content=344.672 quiet=null block=142.687 cpu=44350.0 lag=142.687@248.276 run=46.561 wait=94.662 throttled=0.0 ui_cpu=1489.469 build=13.151 raster=182.637 
+  [action-probe] 22:31:58.463 search results: setup
+  [action-probe] 22:32:00.521 search results: indexing IndexingInProgress 779/8372
+  [action-probe] 22:32:00.884 search results: act
+  [action-probe] 22:32:17.631 search results cold#0 reaction=340.28 content=1661.527 quiet=null block=46.804 cpu=35420.0 lag=46.804@86.468 run=34.089 wait=10.879 throttled=0.0 ui_cpu=1282.279 build=34.748 raster=265.489 
+  [action-probe] 22:32:17.633 search results: setup
+  [action-probe] 22:32:20.385 search results: indexing IndexingInProgress 883/8372
+  [action-probe] 22:32:20.775 search results: act
+  [action-probe] 22:32:36.490 search results warm#1 reaction=227.796 content=632.792 quiet=null block=66.837 cpu=38270.0 lag=66.837@2654.323 run=11.812 wait=38.804 throttled=0.0 ui_cpu=1452.025 build=24.668 raster=175.494 
+  [action-probe] 22:32:36.493 done
+results: /tmp/w/m1/S-P.tsv

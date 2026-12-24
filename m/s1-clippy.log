@@ -1,0 +1,35 @@
+   Compiling search_engine v7.6.2 (/tmp/w/se/rust)
+warning: variable does not need to be mutable
+   --> tests/qa_index_equality.rs:501:9
+    |
+501 |     let mut row = |name: &str, ms: f64| println!("QA_MUT {name} ms={ms:.2}");
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `search_engine` (test "qa_index_equality") generated 1 warning (run `cargo clippy --fix --test "qa_index_equality" -p search_engine -- ` to apply 1 suggestion)
+warning: method `ensure_semantic_projection` is never used
+     --> src/api/search_engine.rs:13095:19
+      |
+ 6471 | impl SearchEngine {
+      | ----------------- method in this implementation
+...
+13095 |     pub(crate) fn ensure_semantic_projection(
+      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+      = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated function `plain` is never used
+   --> src/note_spans.rs:439:19
+    |
+423 | impl DisplayText {
+    | ---------------- associated function in this implementation
+...
+439 |     pub(crate) fn plain(text: String) -> Self {
+    |                   ^^^^^
+
+warning: `search_engine` (lib test) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.80s
+EXIT 0

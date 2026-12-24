@@ -1,0 +1,21 @@
+F test qa_mut_calls ... QA_MUT open_index_writer(first) ms=0.90
+F QA_MUT open_index_writer(held) ms=0.00
+F QA_MUT delete_documents_by_file_paths(40) ms=0.09
+F QA_MUT add_documents_batch(1 empty-book marker) ms=0.03
+F QA_MUT upsert_documents_batch(1) ms=0.01
+F QA_MUT rollback(200 books pending) ms=407.89
+F QA_MUT set_bulk_indexing(true) ms=0.00
+F QA_MUT set_bulk_indexing(false) ms=0.00
+F QA_MUT commit(nothing pending) [&self now] ms=9.40
+F QA_MUT close_index_writer ms=0.10
+P test qa_mut_calls ... QA_MUT open_index_writer(first) ms=0.85
+P QA_MUT open_index_writer(held) ms=0.00
+P QA_MUT delete_documents_by_file_paths(40) ms=0.08
+P QA_MUT add_documents_batch(1 empty-book marker) ms=0.03
+P QA_MUT upsert_documents_batch(1) ms=0.01
+P QA_MUT rollback(200 books pending) ms=400.61
+P QA_MUT set_bulk_indexing(true) ms=0.00
+P QA_MUT set_bulk_indexing(false) ms=0.00
+P QA_MUT commit(nothing pending) [&self now] ms=4.27
+P QA_MUT close_index_writer ms=0.12
+MUT_DONE
