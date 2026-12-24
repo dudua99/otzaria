@@ -1,0 +1,17 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	39.1	search double click opens	cold	0	193.0	689.9		112.0	27	27	27		13990.0	968.2	0	128	86286	13807		112.0	847.9	60.6	30.0	0.0	1956.1	77.4	295.0	1
+normal	1	39.1	search double click opens	warm	1	163.1	504.0		104.3	31	31	31		14200.0	972.0	0	48	83897	13706		104.3	300.1	50.8	46.5	0.0	1977.5	42.5	177.6	1
+normal	1	39.1	search double click opens	warm	2	159.2	495.1		65.0	28	28	28		13320.0	973.0	0	44	84370	13856		65.0	979.1	18.1	8.2	0.0	2014.7	46.8	165.2	0
+normal	1	39.1	search double click opens	warm	3	273.5	430.6		155.0	29	29	29		14230.0	974.7	0	48	83839	13697		155.0	292.1	25.9	9.2	0.0	2042.8	47.4	142.2	1
+normal	2	41.5	search double click opens	cold	0	190.1	680.6		117.4	27	27	27		13940.0	950.7	0	136	86394	13798		117.4	915.0	46.9	39.1	0.0	1998.6	65.5	270.5	1
+normal	2	41.5	search double click opens	warm	1	161.2	497.0		68.9	27	27	27		13280.0	959.7	0	24	84986	14055		68.9	266.0	36.3	31.9	0.0	1990.4	60.0	175.0	0
+normal	2	41.5	search double click opens	warm	2	146.9	447.2		89.1	29	29	29		12820.0	965.4	0	84	84950	14057		89.1	558.3	5.3	3.2	0.0	1816.4	47.2	153.9	0
+normal	2	41.5	search double click opens	warm	3	164.2	495.7		100.5	28	28	28		12990.0	966.3	0	24	85169	14136		100.5	1375.9	40.3	35.7	0.0	1837.1	55.7	161.4	1
+normal	1	37.9	search double click opens	cold	0	195.3	708.3		96.0	26	26	26		15140.0	946.1	4	172	83966	12969		96.0	841.2	56.9	38.9	0.0	2287.7	86.0	316.2	0
+normal	1	37.9	search double click opens	warm	1	237.2	630.2		125.3	28	28	28		15030.0	955.2	0	64	83115	13588		125.3	1805.2	46.3	43.9	0.0	2297.3	62.5	191.6	1
+normal	1	37.9	search double click opens	warm	2	241.4	429.0		123.7	31	31	31		16670.0	979.3	0	44	79769	12288		123.7	1865.4	11.3	3.0	0.0	2294.7	60.0	215.3	2
+normal	1	37.9	search double click opens	warm	3	195.3	595.1		85.9	27	27	27		14810.0	979.5	0	32	82753	13413		85.9	324.9	56.3	29.5	0.0	2319.4	59.2	197.1	0
+normal	2	38.1	search double click opens	cold	0	227.0	744.3		132.6	25	25	25		15440.0	951.2	0	92	83220	12680		132.6	969.1	73.3	34.9	0.0	2346.1	120.9	313.8	2
+normal	2	38.1	search double click opens	warm	1	272.3	644.3		133.6	28	28	28		15080.0	955.6	0	68	83035	13458		133.6	1060.8	52.2	42.4	0.0	2298.7	77.2	245.0	2
+normal	2	38.1	search double click opens	warm	2	329.6	512.5		105.2	31	31	31		16650.0	962.1	0	56	82111	13150		105.2	1700.8	22.5	28.1	0.0	2360.7	56.2	174.1	1
+normal	2	38.1	search double click opens	warm	3	160.3	494.5		69.0	29	29	29		14190.0	966.0	0	40	84439	13944		69.0	976.2	40.0	2.5	0.0	2201.5	57.9	169.3	0
