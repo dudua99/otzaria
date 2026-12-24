@@ -11,3 +11,4 @@ next: br probe binary built (click300_test.dart); dev build running; then weak -
 heartbeat: 2026-12-24T13:03:03Z (loop)
 finding 13:15Z: weak probe (68c650bb3), branch run-1: 'open by double click' (2 taps 100 ms apart) content not found in warm#1, warm#2 — the book did not open. Suspect: the first click's preview work delays the 2nd tap past 300 ms (probe artifact?) -> compare dev weak, then xdo300 (real X double clicks) under --cpu weak on br and dev.
 heartbeat: 2026-12-24T13:18:05Z (loop)
+heartbeat: 2026-12-24T13:33:07Z (loop)
