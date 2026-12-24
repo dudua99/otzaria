@@ -1,0 +1,54 @@
+[action-probe] 13:48:01.613 xdo double clicks: setup
+[action-probe] 13:48:01.665 xdo double clicks: act
+[action-probe] 13:48:12.244 xdo 0 gap=60 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=1 titles=בראשית ok=true
+[action-probe] 13:48:19.126 xdo 1 gap=64 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=0 titles= ok=false
+[action-probe] 13:48:24.444 xdo 2 gap=69 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=1 titles=בראשית ok=true
+[action-probe] 13:48:31.343 xdo 3 gap=73 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:48:39.120 xdo 4 gap=78 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=0 titles= ok=false
+[action-probe] 13:48:44.443 xdo 5 gap=82 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:48:51.144 xdo 6 gap=87 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:48:58.544 xdo 7 gap=91 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:49:05.743 xdo 8 gap=96 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:49:12.746 xdo 9 gap=100 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=1 titles=בראשית ok=true
+[action-probe] 13:49:20.045 xdo 10 gap=105 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:49:26.943 xdo 11 gap=109 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=1 titles=בראשית ok=true
+[action-probe] 13:49:34.944 xdo 12 gap=114 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:49:42.461 xdo 13 gap=118 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:49:49.544 xdo 14 gap=123 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:49:57.759 xdo 15 gap=127 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=1 titles=בראשית ok=true
+[action-probe] 13:50:04.644 xdo 16 gap=132 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:50:11.444 xdo 17 gap=136 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:50:18.746 xdo 18 gap=141 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:50:26.445 xdo 19 gap=145 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:50:33.844 xdo 20 gap=150 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:50:42.345 xdo 21 gap=154 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=1 titles=בראשית ok=true
+[action-probe] 13:50:50.345 xdo 22 gap=159 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:50:57.544 xdo 23 gap=163 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:51:05.246 xdo 24 gap=168 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:51:13.045 xdo 25 gap=172 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:51:21.645 xdo 26 gap=177 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:51:29.344 xdo 27 gap=181 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:51:36.646 xdo 28 gap=186 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:51:44.552 xdo 29 gap=190 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:51:52.045 xdo 30 gap=195 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:52:01.345 xdo 31 gap=199 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:52:08.644 xdo 32 gap=204 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:52:17.145 xdo 33 gap=208 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:52:25.345 xdo 34 gap=213 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:52:33.945 xdo 35 gap=217 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=1 titles=בראשית ok=true
+[action-probe] 13:52:42.244 xdo 36 gap=222 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:52:50.045 xdo 37 gap=226 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:52:57.945 xdo 38 gap=231 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:53:05.423 xdo 39 gap=235 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=0 titles= ok=false
+[action-probe] 13:53:11.147 xdo 40 gap=240 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:53:19.444 xdo 41 gap=244 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:53:27.246 xdo 42 gap=249 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:53:34.643 xdo 43 gap=253 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:53:42.346 xdo 44 gap=258 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:53:49.450 xdo 45 gap=262 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=0 titles= ok=false
+[action-probe] 13:53:54.953 xdo 46 gap=267 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:54:02.541 xdo 47 gap=271 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:54:09.944 xdo 48 gap=276 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:54:17.349 xdo 49 gap=280 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 13:54:17.349 xdo opened 46 of 50
+[action-probe] 13:54:32.492 xdo double clicks cold#0 reaction=186.95 content=186.95 quiet=null block=1369.285 cpu=556210.0 lag=1369.285@3104.776 run=330.038 wait=966.918 throttled=812.127 ui_cpu=45970.785 build=1094.887 raster=237.845 
