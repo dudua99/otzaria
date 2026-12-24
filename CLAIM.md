@@ -21,3 +21,4 @@ progress 2026-12-24T18:43:46Z:
 - merge-tree: clean vs dev 50143c7e2 and PRs 8046 7939 8120 7528 8144 8114 8160 8163
 - running /work/seq-time.sh: normal count-builds 3+3 alternating (open gemara, line click, right click), then weak 3+3 alternating (qa_timing_test.dart, all 5 actions); results /work/res/t
 next: compare (python3 tool/perf_probe/compare_action_probe.py), prbody/btn-reader3-qa
+heartbeat: 2026-12-24T18:55:56Z (loop)
