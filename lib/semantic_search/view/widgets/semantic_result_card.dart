@@ -12,7 +12,6 @@ import 'package:otzaria/theme/app_tokens.dart';
 import 'package:otzaria/widgets/controls/copy_feedback.dart';
 import 'package:otzaria/widgets/layout/result_card_frame.dart';
 import 'package:otzaria/widgets/layout/meta_chip.dart';
-import 'package:otzaria/widgets/misc/first_tap_now.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
 import 'package:otzaria_search_engine/otzaria_search_engine.dart'
     show MergedSibling, SemanticResultSource, TextStatus;
@@ -37,14 +36,12 @@ class SemanticResultCard extends StatelessWidget {
     required this.groupIdenticalText,
     required this.showSource,
     required this.onTap,
-    required this.clickWaits,
     required this.onKeyboardOpen,
     required this.onOpenInBackground,
     required this.onVote,
     required this.onCopy,
     required this.onOpenSibling,
     required this.onOpenSiblingInBackground,
-    this.onDoubleTap,
     this.onPreviewSibling,
     this.siblingClickWaits,
   });
@@ -64,11 +61,6 @@ class SemanticResultCard extends StatelessWidget {
   /// בחיפוש לפי עניין בלבד כל התוצאות מאותו מקור, והתווית אינה מוסיפה מידע.
   final bool showSource;
   final VoidCallback onTap;
-  final VoidCallback? onDoubleTap;
-
-  /// [previewClickWaits] של הכרטיס ושל שורות התוצאות המאוחדות בו.
-  final bool Function() clickWaits;
-  final bool Function(MergedSibling)? siblingClickWaits;
   final VoidCallback onKeyboardOpen;
   final VoidCallback onOpenInBackground;
   final ValueChanged<SearchFeedbackVote> onVote;
@@ -76,6 +68,9 @@ class SemanticResultCard extends StatelessWidget {
   final ValueChanged<MergedSibling> onOpenSibling;
   final ValueChanged<MergedSibling> onOpenSiblingInBackground;
   final ValueChanged<MergedSibling>? onPreviewSibling;
+
+  /// [previewClickWaits] של שורות התוצאות המאוחדות שבכרטיס.
+  final bool Function(MergedSibling)? siblingClickWaits;
 
   @override
   Widget build(BuildContext context) {
@@ -89,17 +84,12 @@ class SemanticResultCard extends StatelessWidget {
             const SingleActivator(LogicalKeyboardKey.numpadEnter):
                 onKeyboardOpen,
           },
-          child: FirstTapNow(
+          child: InkWell(
             onTap: onTap,
-            onDoubleTap: onDoubleTap,
-            waitIf: clickWaits,
-            builder: (onTap) => InkWell(
-              onTap: onTap,
-              borderRadius: AppTokens.borderRadiusAll,
-              child: Padding(
-                padding: AppTokens.cardPadding,
-                child: _buildContent(context),
-              ),
+            borderRadius: AppTokens.borderRadiusAll,
+            child: Padding(
+              padding: AppTokens.cardPadding,
+              child: _buildContent(context),
             ),
           ),
         ),
