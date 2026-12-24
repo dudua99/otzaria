@@ -704,9 +704,10 @@ ORDER BY b.orderIndex, b.title''';
       expect(insideSubquery(nodeFor('b')), isFalse);
     });
 
-    // בספרייה v44 אין ל-idx_link_type שורה ב-sqlite_stat1 (רק לשאר אינדקסי
-    // link), ולכן SQLite מעריך אותו כסלקטיבי וסורק את כל קישורי סוג המפרש
-    // בספרייה (כ-350ms בפתיחת כל ספר) במקום את קישורי הספר בלבד.
+    // גרסאות שפתחו את seforim.db לכתיבה (עד 6947a8166) יצרו בו idx_link_type,
+    // ועדכוני דלתא שומרים אותו עם sqlite_stat1 של v44, שאין בה שורה עבורו
+    // (ומוחקים את sqlite_stat4). אז SQLite מעריך אותו כסלקטיבי וסורק את כל
+    // קישורי סוג המפרש בספרייה (כ-300ms בפתיחת כל ספר) במקום את קישורי הספר.
     test('בסטטיסטיקה של ספרייה v44 נסרקים קישורי הספר בלבד', () async {
       final source = await buildSourceBook();
       final rashi = await buildRashiBook();
