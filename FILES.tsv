@@ -1,0 +1,48 @@
+file	lines	read	found
+lib/semantic_search/repository/semantic_search_repository.dart	2621	yes	R1 every search() re-runs _open(): refresh() + 2x status FFI + vectorsInfo FFI + 2 exists (L589/1044/954/985/1057); R2 warm-up search (L1104,1119) runs beside the user's first query, not cancelled; R3 fp32 passage-model SHA-256 again after every session reopen (L1156,1394,2573); R4 no idle release of model/vectors (by design); no launch work; 2-min retry timers only after failures
+lib/semantic_search/repository/semantic_catalog_store.dart	259	yes	first refresh() per session rewrites+fsyncs the catalogue cache even when unchanged; same JSON decoded 3-4x (small file, once per session)
+lib/semantic_search/repository/semantic_data_ownership.dart	91	yes	-
+lib/semantic_search/repository/semantic_download_client.dart	34	yes	-
+lib/semantic_search/repository/semantic_drive_files.dart	276	yes	mirror segment hashed with pure-Dart sha256 in an isolate (multi-GB); native sha256OfFileFast exists (progress/cancel would need checking)
+lib/semantic_search/repository/semantic_mirror_source.dart	133	yes	-
+lib/semantic_search/repository/semantic_mirror_update.dart	554	yes	offer()+update() recompute target/locate twice (deliberate re-validation); 50 ms watchdog Timer.periodic for the whole mirror job
+lib/semantic_search/repository/semantic_mirror_vectors.dart	49	yes	-
+lib/semantic_search/repository/semantic_platform_support.dart	22	yes	-
+lib/semantic_search/repository/semantic_release_locator.dart	617	yes	releases.json read+jsonDecode on the UI isolate twice per download/update job (findForLibraryVersion L81, findDeltaChain L132)
+lib/semantic_search/repository/semantic_results_source.dart	304	yes	submit -> repo.refresh() (L66-77): status, vectorsInfo, 2 exists, catalogue stat
+lib/semantic_search/repository/semantic_settings_store.dart	135	yes	-
+lib/semantic_search/repository/semantic_staged_import.dart	394	yes	hasData() recursive dir list per refresh while needsDownload (small dir)
+lib/semantic_search/engine/onnx_semantic_engine_adapter.dart	355	yes	thin async FFI adapter (otzaria_search_engine 7.6.2, Rust); coveredBooksStamp = vectorsInfo + read of CURRENT
+lib/semantic_search/engine/semantic_engine_backend.dart	220	yes	-
+lib/semantic_search/view/semantic_search_results_screen.dart	1144	yes	V1 _buildBody BlocBuilder without buildWhen (L741) rebuilds all visible cards on vote/highlight batch/load-more; V2 semanticLayoutNeedsRebuild (L68-76) rebuilds frame + facet tree on isLoadingMore/stage emits; V4 preview toggle rebuilds all cards (L838); V6 SettingsBloc builder without buildWhen (L834)
+lib/semantic_search/view/semantic_mode_panel.dart	477	yes	rebuilt whole on every availability tick (cause in search_dialog caller)
+lib/semantic_search/view/semantic_progress_text.dart	21	yes	-
+lib/semantic_search/view/widgets/semantic_result_card.dart	272	yes	LayoutBuilder per card only for maxWidth (minor)
+lib/semantic_search/view/widgets/semantic_facet_filtering.dart	110	yes	book filter setState per keystroke, RegExp compiled per build in search_navigation_tree.dart:668 (outside the area)
+lib/semantic_search/bloc/semantic_results_state.dart	126	yes	-
+lib/semantic_search/bloc/semantic_results_event.dart	58	yes	-
+lib/semantic_search/bloc/semantic_search_bloc.dart	118	yes	coverage reload on every availability update while wanted (cached set returned; small)
+lib/semantic_search/bloc/semantic_search_event.dart	66	yes	-
+lib/semantic_search/bloc/semantic_results_bloc.dart	780	yes	highlights emitted per 6 items (L435-463, up to 5 emits/page); _recordShown (L732) parses every result snippet with the HTML5 parser for telemetry on the UI isolate
+lib/semantic_search/bloc/semantic_search_state.dart	59	yes	-
+lib/semantic_search/models/semantic_availability.dart	194	yes	-
+lib/semantic_search/models/semantic_engine_models.dart	434	yes	-
+lib/semantic_search/models/semantic_failure.dart	83	yes	-
+lib/semantic_search/models/semantic_feedback_snapshots.dart	109	yes	semanticSnippetText: full html parse per result (telemetry) - MEASURED 6.7 ms / page of 30, one normal core
+lib/semantic_search/models/semantic_import_layout.dart	33	yes	-
+lib/semantic_search/models/semantic_mode_gate.dart	145	yes	first scoped semantic submit walks the whole library (cached per library + covered set); uncached tree walk per facet in a rare branch
+lib/semantic_search/models/semantic_model_catalog.dart	230	yes	-
+lib/semantic_search/models/semantic_model_identity.dart	161	yes	-
+lib/semantic_search/models/semantic_model_release.dart	170	yes	-
+lib/semantic_search/models/semantic_paths.dart	120	yes	-
+lib/semantic_search/models/semantic_result_item.dart	242	yes	-
+lib/semantic_search/models/semantic_update_frequency.dart	42	yes	-
+lib/semantic_search/models/semantic_vectors_family.dart	76	yes	-
+lib/semantic_search/models/semantic_vectors_release.dart	134	yes	-
+lib/semantic_search/services/semantic_data_failure_log.dart	64	yes	sync ErrorLogFile.append on the UI isolate (rate-limited 1 per step:kind per 10 min; failure paths only)
+lib/semantic_search/services/semantic_dwell_binding.dart	110	yes	observes every tabs/nav emission for the app lifetime after the first opened result (microseconds)
+lib/semantic_search/services/semantic_dwell_tracker.dart	237	yes	-
+lib/semantic_search/services/semantic_fallback_log.dart	49	yes	-
+lib/semantic_search/services/semantic_slow_search_log.dart	94	yes	-
+lib/semantic_search/onnx_runtime_locator.dart	45	yes	existsSync per call, not memoized (one stat per open/job)
+lib/semantic_search/semantic_work_status.dart	110	yes	-

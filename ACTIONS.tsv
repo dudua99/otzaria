@@ -1,0 +1,47 @@
+id	screen	control	file:line	reached	chain	reaction_ms	content_ms	ui_block_ms	rebuilds	db	cpu_ms	rss	verdict
+S1	results	scroll near the end	semantic_search_results_screen.dart:138,169	scroll	_handleScroll -> SemanticMoreResultsRequested -> _fetch -> source.fetch (engine) -> emit; highlights + _preparePageFeedback	-	-	-	-	-	-	-	candidate V2/V1 + telemetry parse (6.7 ms/30 normal); not measured: needs real v44 vectors (LOCAL RUN)
+S2	results	edit search bar	semantic_search_results_screen.dart:641	click	_openEditDialog -> SearchDialog	-	-	-	-	-	-	-	fine: no I/O
+S3	results	הסתר תצוגה מקדימה	semantic_search_results_screen.dart:642	click	_closePreview -> previewTarget=null	-	-	-	-	-	-	-	fine (V4 minor: all visible cards rebuild)
+S4	results	pointer-down on results	semantic_search_results_screen.dart:663	click	requestFocus	-	-	-	-	-	-	-	fine
+S5	results/facets	tree row	semantic_search_results_screen.dart:683	click	_setFacet -> _narrow -> loadCoveredBookFilePaths (stat + cached set) -> tab.narrow -> new search	-	-	-	-	-	-	-	new search: not measured: needs real v44 vectors (LOCAL RUN)
+S6	results/facets	tree row + Ctrl	semantic_search_results_screen.dart:684	ctrl+click	_toggleFacet -> _narrow	-	-	-	-	-	-	-	as S5
+S7	results/facets	clear all	semantic_search_results_screen.dart:685	click	_narrow(['/'])	-	-	-	-	-	-	-	as S5
+S8	results/facets	dimension filter	semantic_search_results_screen.dart:686	click	_toggleDimension -> _narrow	-	-	-	-	-	-	-	as S5
+S9	results	לחץ לחיפוש מחדש	semantic_search_results_screen.dart:756	click	_rerun -> SemanticSearchSubmitted -> resolveSource (repo.refresh R1) -> fetch	-	-	-	-	-	-	-	candidate R1 (per-query refresh, off UI isolate); not measured: needs real v44 vectors (LOCAL RUN)
+S10	results	עצור	semantic_search_results_screen.dart:783	click	SemanticSearchCancelRequested -> source.cancel/endSession	-	-	-	-	-	-	-	fine
+S11	results	חפש שוב	semantic_search_results_screen.dart:796	click	_rerun	-	-	-	-	-	-	-	as S9
+S12	results	נסה שוב	semantic_search_results_screen.dart:807	click	_rerun	-	-	-	-	-	-	-	as S9
+S13	results	pointer/wheel/pan on list (3 handlers)	semantic_search_results_screen.dart:844-846	mouse	_anchor.clear()	-	-	-	-	-	-	-	fine
+S14	results	טען תוצאות נוספות	semantic_search_results_screen.dart:903	click	as S1	-	-	-	-	-	-	-	as S1
+S15	results/card	card tap (preview)	semantic_search_results_screen.dart:980	click	_togglePreviewOf -> resolve (memory) -> previewTarget -> recordOpen (_resolvePassage I/O)	-	-	-	-	-	-	-	preview panel cost is the book preview (btn-reader area); fine here
+S16	results/card	card double-tap	semantic_search_results_screen.dart:983	double-click	_openItem -> recordOpenWithContext -> openSearchResultInReader -> dwell tracker	-	-	-	-	-	-	-	opening the book = btn-reader area; fine here
+S17	results/card	Enter on card	semantic_search_results_screen.dart:986 + semantic_result_card.dart:81	Enter	_openItem(keyboard)	-	-	-	-	-	-	-	as S16
+S18	results/card	פתח בכרטיסייה חדשה / middle click	semantic_search_results_screen.dart:987 + semantic_result_card.dart:77	right-click/middle	_openItem(inBackground)	-	-	-	-	-	-	-	as S16
+S19	results/card	👍/👎 vote	semantic_search_results_screen.dart:992 + semantic_result_card.dart:134,140	click	SemanticVoteToggled -> emit votes (V1: all visible cards rebuild) -> _fullSnapshot (_resolvePassage) -> recordVote	-	-	-	-	-	-	-	candidate V1 (narrow rebuild); not measured
+S20	results/card	העתק טקסט	semantic_search_results_screen.dart:995 + semantic_result_card.dart:152	click	_copy -> annotatedPlainText -> clipboard	-	-	-	-	-	-	-	fine
+S21	results/card	merged sibling row	semantic_search_results_screen.dart:996 + semantic_result_card.dart:212	click	_openItem(sibling)	-	-	-	-	-	-	-	as S16
+S22	results/card	merged sibling in background	semantic_search_results_screen.dart:998 + semantic_result_card.dart:213	middle/menu	_openItem(sibling,inBackground)	-	-	-	-	-	-	-	as S16
+S23	results/card	merged sibling preview	semantic_search_results_screen.dart:1004 + semantic_result_card.dart:214	click	_togglePreview(recordSibling)	-	-	-	-	-	-	-	as S15
+S24	results/preview	close preview pane	semantic_search_results_screen.dart:1050	click	_closePreview	-	-	-	-	-	-	-	fine
+S25	results/preview	open in reader	semantic_search_results_screen.dart:1064	click	_openLocation -> openSearchResultInReader	-	-	-	-	-	-	-	as S16
+S26	results/preview	pane resize drag	semantic_search_results_screen.dart:1088	drag	field assignment, no setState	-	-	-	-	-	-	-	fine
+S27	results/preview	side-pane close / Esc	semantic_search_results_screen.dart:1089	click/Esc	_closePreview	-	-	-	-	-	-	-	fine
+P1	search dialog/smart	אני מסכים	semantic_mode_panel.dart:162	click	_grantSemanticConsent	-	-	-	-	-	-	-	fine
+P2	search dialog/smart	לא עכשיו	semantic_mode_panel.dart:167	click	_declineSemanticConsent	-	-	-	-	-	-	-	fine
+P3	search dialog/smart	הורד	semantic_mode_panel.dart:225	click	SemanticDownloadRequested -> enableAndDownload (network/disk job; releases.json decoded twice on UI isolate)	-	-	-	-	-	-	-	candidate (releases.json parse x2); not measured: release list needs api.github.com (blocked)
+P4	search dialog/smart	בדוק שוב	semantic_mode_panel.dart:231	click	as P3	-	-	-	-	-	-	-	as P3
+P5	search dialog/smart	ביטול	semantic_mode_panel.dart:236	click	cancelDownload	-	-	-	-	-	-	-	fine
+P6	search dialog/smart	download again	semantic_mode_panel.dart:243	click	as P3	-	-	-	-	-	-	-	as P3
+P7	search dialog/smart	נסה שוב	semantic_mode_panel.dart:249	click	as P3	-	-	-	-	-	-	-	as P3
+P8	search dialog/smart	חיפוש (icon)	semantic_mode_panel.dart:318	click	_performSearch -> tab -> S9 chain; first query: ensureOpen -> backend.open (ONNX + vectors) + warm-up search R2	-	-	-	-	-	-	-	main candidate R2 (warm-up competes with first query, ~1 s by code comment); not measured: needs real v44 vectors (LOCAL RUN)
+P9	search dialog/smart	clear	semantic_mode_panel.dart:324	click	controller.clear	-	-	-	-	-	-	-	fine
+P10	search dialog/smart	ⓘ איך לנסח שאלה	semantic_mode_panel.dart:331	click	showSingleActionDialog	-	-	-	-	-	-	-	fine
+P11	search dialog/smart	Enter in query	semantic_mode_panel.dart:337	Enter	_performSearch	-	-	-	-	-	-	-	as P8
+P12	search dialog/smart	scope menu	semantic_mode_panel.dart:353	click	_onScopeChanged	-	-	-	-	-	-	-	fine
+P13	search dialog/smart	שלב גם התאמה מילולית	semantic_mode_panel.dart:364	click	setState; off -> loadCoveredBookFilePaths; prefs write	-	-	-	-	-	-	-	fine (cached set)
+P14	search dialog/smart	איחוד טקסטים זהים	semantic_mode_panel.dart:372	click	setState + prefs write	-	-	-	-	-	-	-	fine
+P15	search dialog/smart	סדר התוצאות	semantic_mode_panel.dart:390	click	setState	-	-	-	-	-	-	-	fine
+F-a	results/facets	איתור ספר…	semantic_facet_filtering.dart:65	typing	setState -> _buildFilteredBookList (catalogue scan, RegExp per build outside area)	-	-	-	-	-	-	-	minor; out of area (search_navigation_tree)
+F-b	results/facets	clear filter	semantic_facet_filtering.dart:66	click	setState	-	-	-	-	-	-	-	fine
+F-c	results/facets	expand/collapse	semantic_facet_filtering.dart:98	click	setState -> _flattenRows	-	-	-	-	-	-	-	fine
+F-d..g	results/facets	set/toggle/clear/dimension (4)	semantic_facet_filtering.dart:95,96,100,101-103	click	pass-through to S5-S8	-	-	-	-	-	-	-	as S5
