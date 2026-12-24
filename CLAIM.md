@@ -15,3 +15,4 @@ done so far:
 - DB v44 links per source line: בראשית p50 59 p90 165 p99 374 max 2,004; ברכות p50 15 p90 49 max 347; שו"ע או"ח p50 25 p90 70 max 356
 - cause: otzaria_context_menu builds every submenu child eagerly (Flutter SubmenuButton menuChildren -> Column); each link row = MenuItemButton + labelWidget FutureBuilder + hover preview wrapper
 next: normal numbers (running), then decide: lazy panel for big submenus (structural, shared package) vs document as candidate
+done: prbody/btn-readerB2-fix c61d57688 (PARTIAL: links submenu candidate documented; tool fix perf/action-probe-btn f1509e686) 2026-12-24T21:17:34Z
