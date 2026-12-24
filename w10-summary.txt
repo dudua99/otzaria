@@ -1,0 +1,18 @@
+normal, 4+4 launches alternating, --warm 10 (w10-*.tsv)
+switch tab 3   reaction_ms   n=44/44 167->164 (-2%) p=0.78
+switch tab 3   ui_block_ms   n=44/44 61->59 (-4%) p=0.89
+switch tab 3   max_build_ms  n=44/44 34->33 (-1%) p=0.95
+switch tab 3   lag_run_ms    n=44/44 32->32 (-1%) p=0.95
+switch tab 3   ui_cpu_ms     n=44/44 1294->1365 (+6%) p=0.07
+switch tab 3   cpu_ms        n=44/44 3445->3460 (+0%) p=0.86
+switch tab 3   rss_mb        n=44/44 766->767 (+0%) p=0.68
+switch tab 15  reaction_ms   n=44/44 191->186 (-3%) p=0.65
+switch tab 15  ui_block_ms   n=44/44 72->59 (-18%) p=0.02
+switch tab 15  max_build_ms  n=44/44 45->31 (-30%) p=0.00
+switch tab 15  lag_run_ms    n=44/44 41->34 (-18%) p=0.00
+switch tab 15  ui_cpu_ms     n=44/44 1317->1361 (+3%) p=0.14
+switch tab 15  cpu_ms        n=44/44 3525->3515 (-0%) p=0.77
+switch tab 15  rss_mb        n=44/44 789->788 (-0%) p=0.28
+pooled switch tab 3 warm, all normal A/B data (author ab3 + QA run1 + run2 6+6 + w10 4+4):
+  reaction n=104/104 161->163 (+2.3 ms) p=0.66
+  ui_block n=104/104 57->59 (+2.2 ms) p=0.82
