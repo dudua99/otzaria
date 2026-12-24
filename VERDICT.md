@@ -24,7 +24,14 @@ Times, normal, 5 launches each, median [min..max] (scroll window ~40-47 s):
 | ברכות | 10,884 [10,597..11,200] | 10,803 [9,919..10,937] | 56 [48..71] | 59 [44..68] | 119 [93..146] | 109 [98..159] | 438 | 432 |
 | שו"ע | 13,645 [13,036..14,043] | 12,950 [12,201..14,010] | 54 [49..72] | 47 [44..74] | 92 [85..117] | 90 [73..134] | 532 | 507 |
 Honest reading: on normal the UI-thread time is within noise (-1% / -5%): the kept lines were cheap to rebuild because their render objects did not relayout (same text). The win is the count (the note's threshold: >= 30% fewer line builds while scrolling): -61% / -76%.
-NOT measured in this run: the weak profile (5 launches each side). The decisive number (line builds) does not depend on the CPU profile; QA should run the weak pair: `--cpu weak --runs 5 --warm 0 --only 'scroll gemara,scroll shulchan aruch'` on b872addec and 63ebf511d (probe >= 68c650bb3) and look at max_build_ms / ui_cpu_ms.
+Weak (cgroup v1 40% of core 0, 4 GB, raster outside the quota; probe 68c650bb3), ברכות only, 5 launches each side (r3-weak.tsv holds a 6th, earlier valid launch of the same binary, run=1 first row; not used):
+| | dev b872addec | branch 63ebf511d (runs 1-5) |
+|---|---|---|
+| ui_cpu_ms | 10,471 [10,064..10,760] | 9,666 [5,958..9,835] (-8%) |
+| max_build_ms | 175 [112..214] | 132 [110..468] |
+| ui_block_ms | 326 [278..384] | 345 [294..773] |
+| frames over 50 ms | 409 [389..413] | 413 [158..420] |
+Branch run 3 is an outlier: the 2,000-line scroll took 105 s instead of ~45 s (one 468 ms build, 1,195 ms raster) — not seen in the other 4 branch launches nor on dev; cause not identified (container noise is likely, as its CPU total is a third of the others). QA: repeat the weak pair. On weak both sides still have frame builds over 50 ms while scrolling; the remaining per-batch rebuilds (content ranges, links windows) are the next candidates. SA weak was not measured (time).
 
 ## Equality (notes/btn-reader2.md "Proof" + this note): scroll, snapshot, compare to a fresh reader at the same place
 Scenario r3-local/reader3_equal_test.dart: per book, wheel-scroll in steps of 25 notches (~45 lines), wait for quiet (3 x 600 ms + settle), snapshot the text (SmartTextWidget.text) of every built reader line; then for each checkpoint open a NEW tab at that line, wait for its lines + quiet, and compare the same line indices.
@@ -42,7 +49,7 @@ New test in late_state_item_rebuild_test.dart: reader2 head 5 pass + new 1 FAIL 
 Net lib lines (this unit): +2 (one field + one comment line). Together with btn-reader2: +54.
 
 ## NOT done in this run (say so to QA)
-- weak profile timings (above).
+- weak: שו"ע not measured; ברכות measured once (5+5), one outlier launch on the branch (above).
 - equality harness keeps one text per line; משנה ברורה comparison to redo with all texts per line (above).
 
 ## Candidates looked at
