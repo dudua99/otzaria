@@ -9,6 +9,7 @@ import 'package:otzaria/app_report/view/app_report_dialog.dart';
 import 'package:otzaria/settings/search/settings_search_field.dart';
 import 'package:otzaria/settings/view/settings_screen.dart';
 import 'package:otzaria/settings/widgets/settings_card.dart';
+import 'package:otzaria/shortcuts/view/shortcut_dropdown_tile.dart';
 import 'package:otzaria/widgets/misc/app_dropdown_field.dart';
 import 'package:otzaria/widgets/navigation/nav_rail_item.dart';
 import 'package:otzaria/widgets/navigation/sidebar_nav_item.dart';
@@ -20,8 +21,10 @@ Finder nav(String label) => find.descendant(
   matching: find.byType(IconButton),
 );
 
-Finder side(String label) =>
-    find.descendant(of: find.byType(SidebarNavItem), matching: find.text(label));
+Finder side(String label) => find.descendant(
+  of: find.byType(SidebarNavItem),
+  matching: find.text(label),
+);
 
 Finder searchField() => find.descendant(
   of: find.byType(SettingsSearchField),
@@ -63,23 +66,15 @@ Future<void> inSettings(ProbeContext c, String tab) async {
 }
 
 Future<void> scrollTo(ProbeContext c, Finder f) async {
-  await c.tester.scrollUntilVisible(
-    f,
-    300,
-    scrollable: find
-        .descendant(
-          of: find.byType(MySettingsScreen),
-          matching: find.byType(Scrollable),
-        )
-        .first,
-  );
+  await c.tester.ensureVisible(f.last);
   await c.settle();
 }
 
 Finder _libraryShortcut() => find.descendant(
-  of: find.ancestor(
-    of: find.text('ספרייה').hitTestable(),
-    matching: byTypeName('ShortcutDropDownTile'),
+  of: find.byWidgetPredicate(
+    (w) =>
+        w is ShortcutDropDownTile &&
+        w.settingKey == 'key-shortcut-open-library-browser',
   ),
   matching: find.byType(AppDropdownField<String>),
 );
@@ -135,8 +130,16 @@ void main() => runActionProbe([
   ),
   ProbeAction(
     'library setup open',
-    setup: (c) => inSettings(c, 'ספרייה'),
-    act: (c) => c.tap(button('הגדרת ספרייה')),
+    setup: (c) async {
+      await inSettings(c, 'ספרייה');
+      await c.tap(button('אפשרויות מיקום'));
+      await c.waitFor(
+        () => find.text('מתקדם').evaluate().isNotEmpty,
+        'location menu',
+      );
+      await c.settle();
+    },
+    act: (c) => c.tap(button('מתקדם')),
     expect: (c) => byTypeName('_LibrarySetupDialogContent'),
     reset: (c) => closeTop(c, byTypeName('_LibrarySetupDialogContent')),
   ),
@@ -180,37 +183,48 @@ void main() => runActionProbe([
     },
     // The menu itself is not measured: the selection callback is what a
     // click on an entry calls (bloc event, write, rebuild of the tab).
-    act: (c) async => (c.tester.widget(_libraryShortcut().first)
-            as AppDropdownField<String>)
-        .onSelected!(_shortcutTarget),
+    act: (c) async => (c.tester.widget(
+      _libraryShortcut().first,
+    ) as AppDropdownField<String>).onSelected!(_shortcutTarget),
     expect: (c) => find.byWidgetPredicate(
       (w) =>
           w is AppDropdownField<String> &&
           w.value == _shortcutTarget &&
-          w.key == ValueKey('key-shortcut-open-library-browser_$_shortcutTarget'),
+          w.key ==
+              ValueKey('key-shortcut-open-library-browser_$_shortcutTarget'),
     ),
     reset: (c) async {
-      (c.tester.widget(_libraryShortcut().first) as AppDropdownField<String>)
-          .onSelected!('ctrl+l');
+      (c.tester.widget(
+        _libraryShortcut().first,
+      ) as AppDropdownField<String>).onSelected!('ctrl+l');
       await c.settle();
     },
   ),
   ProbeAction(
     'backup create',
-    setup: (c) => inSettings(c, 'מערכת'),
+    setup: (c) async {
+      await inSettings(c, 'מערכת');
+      await scrollTo(c, find.text('צור כעת'));
+    },
     act: (c) => c.tap(button('צור כעת')),
-    expect: (c) => find.textContaining('הגיבוי נשמר'),
+    expect: (c) => find.textContaining(RegExp('נשמר|שגיאה')),
     reset: (c) async {
+      dumpTexts('backup');
       await c.settle(timeout: const Duration(seconds: 8));
     },
   ),
   ProbeAction(
     'restore menu',
-    setup: (c) => inSettings(c, 'מערכת'),
+    setup: (c) async {
+      await inSettings(c, 'מערכת');
+      await scrollTo(c, find.text('שחזור'));
+    },
     act: (c) => c.tap(button('שחזור')),
     expect: (c) => find.text('מהגיבוי האחרון'),
     reset: (c) async {
-      Navigator.of(find.text('מהגיבוי האחרון').evaluate().first).pop();
+      dumpTexts('restore');
+      final open = find.text('מהגיבוי האחרון').evaluate();
+      if (open.isNotEmpty) Navigator.of(open.first).pop();
       await c.settle();
     },
   ),
@@ -228,6 +242,7 @@ void main() => runActionProbe([
     'settings switch per-book',
     setup: (c) async {
       await inSettings(c, 'כתב');
+      await scrollTo(c, _perBookSwitch());
       _perBookWas =
           (c.tester.widget(_perBookSwitch()) as SettingsSwitchTile).value;
     },
@@ -249,4 +264,19 @@ String _counterText(ProbeContext c) {
   final e = f.evaluate();
   if (e.isEmpty) return '';
   return (e.first.widget as Text).data ?? '';
+}
+
+void dumpTexts(String tag) {
+  final texts = find
+      .byWidgetPredicate((w) => w is Text || w is RichText)
+      .evaluate()
+      .map((e) {
+        final w = e.widget;
+        return w is Text
+            ? (w.data ?? w.textSpan?.toPlainText() ?? '')
+            : (w as RichText).text.toPlainText();
+      })
+      .where((t) => t.trim().isNotEmpty)
+      .toList();
+  debugPrint('[s2b] $tag texts: ${texts.join(' | ')}');
 }

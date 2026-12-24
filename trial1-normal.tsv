@@ -1,0 +1,21 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	37.1	books list open	cold	0	244.2	244.2		103.4	21	21	21		11510.0	903.7	240	28	47417	14533		103.4	105.4	12.6	0.1	0.0	1185.8	24.6	155.8	1
+normal	1	37.1	books list open	warm	1	142.1	142.1		30.0	22	22	22		11650.0	911.4	0	0	47190	14497		30.0	522.1	3.4	6.7	0.0	1158.9	22.3	155.4	0
+normal	1	37.1	books list type	cold	0	196.3	196.3		23.6	19	19	19		10290.0	917.8	0	0	47692	14643		23.6	751.3	10.3	4.7	0.0	1102.0	5.9	149.5	0
+normal	1	37.1	books list type	warm	1	217.6	217.6	12093.4	20.3	19	19	19		9230.0	920.1	0	0	38991	11977		20.3	243.5	3.5	5.4	0.0	782.1	4.2	150.7	0
+normal	1	37.1	library setup open	cold	0				0.0	0	0	0		10.0	925.7	0	0	223	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	6.0	0.0	0.0	0
+normal	1	37.1	library setup open	warm	1				0.0	0	0	0		20.0	931.2	0	0	223	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	8.7	0.0	0.0	0
+normal	1	37.1	report dialog open	cold	0	717.2	717.2	10684.1	24.8	20	20	20		11360.0	928.1	184	132	33396	10499		24.8	490.3	24.3	0.0	0.0	803.3	19.6	202.0	0
+normal	1	37.1	report dialog open	warm	1	186.2	186.2	12683.8	30.0	21	21	21		10740.0	933.3	0	76	39905	12389		30.0	890.7	8.8	20.0	0.0	931.4	9.5	282.3	0
+normal	1	37.1	dynamic shortcut open	cold	0	187.5	187.5	1969.9	80.3	6	6	6		2520.0	938.6	0	0	6909	2065		80.3	82.3	24.6	22.2	0.0	203.6	25.6	110.2	0
+normal	1	37.1	dynamic shortcut open	warm	1	123.5	123.5	2524.0	30.8	6	6	6		2500.0	941.8	0	0	8816	2624		30.8	60.6	24.1	1.0	0.0	239.3	14.6	135.5	0
+normal	1	37.1	shortcut change	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.1	shortcut change	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.1	backup create	cold	0	107.6			18.8	3	3	3		4590.0	950.2	0	0	123102	44738	content not found	18.8	126.5	2.7	8.1	0.0	2619.3	0.5	90.1	0
+normal	1	37.1	backup create	warm	1	88.0			14.8	3	3	3		4120.0	950.3	0	0	123050	44750	content not found	14.8	186.1	2.9	4.1	0.0	2320.8	0.5	83.1	0
+normal	1	37.1	restore menu	cold	0	91.1		40764.1	13.8	3	3	3		3650.0	945.3	0	0	110453	40840	content not found	13.8	173.9	2.9	0.0	0.0	2078.8	0.6	74.3	0
+normal	1	37.1	restore menu	warm	1	87.8		38303.8	20.7	3	3	3		3170.0	931.9	0	0	102697	38421	content not found	20.7	108.6	2.9	4.1	0.0	1690.9	0.5	76.1	0
+normal	1	37.1	reset settings dialog	cold	0	142.1	142.1	9275.5	24.7	6	6	6		2680.0	932.8	0	0	30253	9271		24.7	248.3	3.5	4.2	0.0	548.4	10.6	84.6	0
+normal	1	37.1	reset settings dialog	warm	1	94.4	94.4	3417.7	28.9	7	7	7		2300.0	933.2	0	0	11786	3562		28.9	536.6	3.5	0.7	0.0	243.9	5.7	87.0	0
+normal	1	37.1	settings switch per-book	cold	0	81.8			21.0	3	3	3		4340.0	947.6	0	0	123175	44754	content not found	21.0	103.1	2.9	3.2	0.0	2532.2	0.5	80.1	0
+normal	1	37.1	settings switch per-book	warm	1	99.7			21.9	3	3	3		4610.0	948.3	0	0	122826	44729	content not found	21.9	123.3	3.2	5.2	0.0	2628.8	0.6	88.2	0
