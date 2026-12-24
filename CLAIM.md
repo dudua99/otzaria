@@ -27,3 +27,4 @@ heartbeat: 2026-12-24T21:11:48Z
 - app tests touching menus (85 files) on the fix branch: 1413 pass (2 'failures' are helper files without main)
 - running: /tmp/w/wip/run-u9/timing.sh (5 launches each side, normal+weak, only 'context menu'), ~40-60 min
 next: compare_action_probe.py medians; then BODY/VERDICT/FILES/ACTIONS; branch perf/context-menu-panel-once-btn-readerA2 from 45a20517c
+heartbeat: 2026-12-24T21:18:20Z timing.sh running (after-normal)
