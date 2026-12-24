@@ -153,6 +153,14 @@ jobs:
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile
 
+      # אותו מטמון של פלט ה-build hooks כמו ב-shards: ה-dart run וה-dart test
+      # כאן מריצים את ה-hooks, ובלי מטמון הם בונים הכל מאפס.
+      - name: Cache native build hook output
+        uses: actions/cache@v6.1.0
+        with:
+          path: .dart_tool/hooks_runner/shared
+          key: ${{ runner.os }}-native-hooks-v1-${{ hashFiles('pubspec.yaml', 'pubspec.lock') }}
+
       # חילול אינדקס חיפוש בהגדרות. ה-.g.dart נדחף לרפו, אבל הסקריפט הזה
       # יוודא שהוא עדכני בכל הרצה (אם searchEntries השתנו במהלך ה-PR).
       # ה-dart run הראשון מפעיל build hooks שמורידים נכסים נייטיביים, ולכן
