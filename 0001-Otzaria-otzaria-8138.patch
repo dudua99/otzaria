@@ -1,0 +1,32 @@
+From 5ab359cd9930545000a9bca8dbde9b080f50eb1b Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 24 Dec 2026 05:13:57 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=AA=20=D7=9B?=
+ =?UTF-8?q?=D7=99=D7=A0=D7=95=D7=99:=20'=D7=9E=D7=94=D7=A8"=D7=9D=20=D7=97?=
+ =?UTF-8?q?=D7=A8=D7=99=D7=A3=20=D7=91"=D7=A7/=D7=91"=D7=9E/=D7=91"=D7=91'?=
+ =?UTF-8?q?=20=D7=9C=D7=97=D7=99=D7=93=D7=95=D7=A9=D7=99=20=D7=94=D7=9C?=
+ =?UTF-8?q?=D7=9B=D7=95=D7=AA=20=D7=9E=D7=94=D7=A8"=D7=9D=20=D7=97=D7=A8?=
+ =?UTF-8?q?=D7=99=D7=A3=20(Otzaria/otzaria#8138)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: dudua99 <99@9900.co.il>
+---
+ data/literal_alias_cases.tsv | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/data/literal_alias_cases.tsv b/data/literal_alias_cases.tsv
+index 4d3b7a4..7a6aa77 100644
+--- a/data/literal_alias_cases.tsv
++++ b/data/literal_alias_cases.tsv
+@@ -222,3 +222,6 @@
+ שולחן ערוך, אבן העזר	שולחן ערוך אה"ע
+ רן על עבודה זרה	רן ע"ז
+ חידושי הרן על עבודה זרה	רן ע"ז
++חידושי הלכות מהרם חריף על בבא קמא	מהר"ם חריף ב"ק
++חידושי הלכות מהרם חריף על בבא מציעא	מהר"ם חריף ב"מ
++חידושי הלכות מהרם חריף על בבא בתרא	מהר"ם חריף ב"ב
+-- 
+2.43.0
+
