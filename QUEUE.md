@@ -1,3 +1,4 @@
+8051k qa (24.12 TOP PRIORITY 0.9.99 — independent QA of the second #8051 fix, branch fix/card-late-focus-8051, NOT by a session that wrote it. Read notes/8051k.md FIRST. Result prbody/8051k-qa. No PR, no comments.)
 rv24a qa (24.12 TOP PRIORITY — review our open PRs #7939 and #8144, NOT by a session that wrote them. Read notes/rv24a.md FIRST. Result prbody/rv24a-qa. No PR, no comments.)
 DONE(24.12 #8114 #8027 no change; #7801 simplified @8eeb20362) rv24b qa (24.12 TOP PRIORITY — review our open PRs #8114 #8027 #7801, NOT by a session that wrote them. Read notes/rv24b.md FIRST. Result prbody/rv24b-qa. No PR, no comments.)
 DONE(24.12 #7417 #7669 #8079 no change; the #7669-#8140 conflict hunk is in prbody/rv24c-qa) rv24c qa (24.12 TOP PRIORITY — review our open PRs #7417 #7669 #8079, NOT by a session that wrote them. Read notes/rv24c.md FIRST. Result prbody/rv24c-qa. No PR, no comments.)
