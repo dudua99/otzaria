@@ -14,3 +14,5 @@ heartbeat: 2026-12-24T11:37:49Z (loop)
 heartbeat: 2026-12-24T11:52:51Z (loop)
 heartbeat: 2026-12-24T12:07:53Z (loop)
 heartbeat: 2026-12-24T12:22:56Z (loop)
+interrupted: 2026-12-24T12:45Z the 5-hour usage limit stopped the run (12:04Z), its container is gone
+next: read the HANDOVER paragraph in notes/btn-click300-qa.md (cloud-notes), then continue with what it lists as left
