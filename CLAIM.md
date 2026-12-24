@@ -8,3 +8,4 @@ progress 2026-12-24T18:10:17Z:
 - env: flutter fork via tool/ci/setup_flutter_sdk.py, probe env ok, library v44 downloading
 - scenario qa-local/qa_equal_test.dart pushed to wip/qa-btn-reader3 (all SmartTextWidget texts per line; QA_PASS=A|B; R3_BOOKS=title|title)
 next: builds /work/dev (321f6da86) and /work/br; run equality משנה ברורה on dev and branch (A then B); then weak 3+3; widgets of open ברכות 3+3; prbody
+heartbeat: 2026-12-24T18:25:51Z (loop)
