@@ -18,6 +18,8 @@ import 'package:otzaria/migration/models/line.dart';
 import 'package:otzaria/migration/models/link.dart';
 import 'package:otzaria/migration/models/toc_entry.dart';
 import 'package:path/path.dart' as path;
+import 'package:sqlite3/sqlite3.dart'
+    show SqliteTraceCallback, SqliteTraceStatement;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -700,6 +702,62 @@ ORDER BY b.orderIndex, b.title''';
               as int;
       expect(insideSubquery(nodeFor('l')), isTrue);
       expect(insideSubquery(nodeFor('b')), isFalse);
+    });
+
+    // בספרייה v44 אין ל-idx_link_type שורה ב-sqlite_stat1 (רק לשאר אינדקסי
+    // link), ולכן SQLite מעריך אותו כסלקטיבי וסורק את כל קישורי סוג המפרש
+    // בספרייה (כ-350ms בפתיחת כל ספר) במקום את קישורי הספר בלבד.
+    test('בסטטיסטיקה של ספרייה v44 נסרקים קישורי הספר בלבד', () async {
+      final source = await buildSourceBook();
+      final rashi = await buildRashiBook();
+      await insertCommentaryLink(
+        sourceBookId: source.bookId,
+        sourceLineId: source.lineIds[0],
+        targetBookId: rashi.bookId,
+        targetLineId: rashi.lineIds[0],
+      );
+      await enableSideVisibility();
+      final db = await database.database;
+      db.execute('ANALYZE');
+      db.execute('DELETE FROM sqlite_stat1');
+      for (final (index, stat) in const [
+        ('idx_link_source_book', '7149097 904'),
+        ('idx_link_target_book', '7149097 1108'),
+        ('idx_link_target_line', '7149097 3'),
+        ('idx_link_source_targetorder', '7149097 4 3 1'),
+        ('idx_link_type_source_line', '7149097 397173 3'),
+        ('idx_link_type_target_line', '7149097 397173 3'),
+      ]) {
+        db.execute(
+          "INSERT INTO sqlite_stat1 (tbl, idx, stat) VALUES ('link', ?, ?)",
+          [index, stat],
+        );
+      }
+      db.execute(
+        "INSERT INTO sqlite_stat1 (tbl, idx, stat) "
+        "VALUES ('connection_type', 'idx_connection_type_name', '24 1')",
+      );
+      db.execute('ANALYZE sqlite_schema');
+
+      final statements = <String>[];
+      db.trace = SqliteTraceCallback((event) {
+        if (event is SqliteTraceStatement) statements.add(event.sql ?? '');
+        return 0;
+      }, statement: true);
+      final rows = await database.linkDao.selectCommentatorsByBook(
+        source.bookId,
+      );
+      db.trace = null;
+      expect(rows, hasLength(1));
+      final query = statements.firstWhere((sql) => sql.contains('linkCount'));
+      final linkScans = [
+        for (final row in db.select('EXPLAIN QUERY PLAN $query', [
+          source.bookId,
+        ]))
+          if (RegExp(r'^(SCAN|SEARCH) l\b').hasMatch('${row['detail']}'))
+            '${row['detail']}',
+      ];
+      expect(linkScans, [contains('idx_link_source_book')]);
     });
 
     test('התוצאה זהה לשאילתה הקודמת', () async {
