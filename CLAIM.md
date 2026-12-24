@@ -18,3 +18,4 @@ wip: wip/fix-btn-comm2 1cbb9573f (test 59f5d7b6b red on dev: 3 refreshes vs 2; f
 done so far: E part 1 (echo reload after a column change) fixed + count test. Library v44 at /root/.cache/otzaria-real-library, probe env ready.
 running: probe before (dev lib) normal+weak, scenario integration_test/action_probe/page_shape_test.dart (in wip as probe/page_shape_test.dart soon), runs 5 warm 3 --count-builds
 next: probe after; then E getBookLinkTargetsSummary twice per column; getBookToc per pane (L2941).
+heartbeat: 2026-12-24T13:09:01Z (loop)
