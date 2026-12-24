@@ -17,7 +17,8 @@ Split every number: debounce / loading the text / scan / state update + rebuild 
 Already good — do NOT spend time on it: the literal scan runs in a worker isolate and keeps the cleaned lines between keys
 (`_SearchWorkerHost`, `_buildCache`, `listEquals` on reload); searchMatchesInContent keeps `_cleanLinesCache` per content list.
 Leads (unproven, check by measuring):
- - confirmed in the code: contentLoader = `splitContentLines(await repository.getBookContent(book))` (text_book_screen.dart ~3093), so the first search, and
+ - DONE by btn-nav (perf/in-book-search-reader-lines-btn-nav, in QA; do not repeat, measure on top of it). What is left there: ~1.3 s on an 88,183-line
+   book = copying the lines to the search isolate + the first cleaning of all lines (section_search_utils.dart). Background for it: contentLoader = `splitContentLines(await repository.getBookContent(book))` (text_book_screen.dart ~3093), so the first search, and
    the first one after every return to the tab, loads and splits the whole book, although TextBookBloc may hold every line (pattern 1 in notes/btn.md).
    Use the held lines only when they are complete AND identical to what the DB gives (prove it on ≥200 books: personal, edited, external, DB);
  - confirmed: `kSearchFieldDebounce` = 250 ms (lib/widgets/navigation/search_pane_base.dart:13) is waited after EVERY key, also when the scan takes 5 ms.

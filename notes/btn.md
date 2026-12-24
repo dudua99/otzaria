@@ -122,3 +122,8 @@ time (FrameTiming / probe-local.diff in prbody/btn-reader-fix), CPU time of the 
 - Our own PRs (#7939 #8114 #8144 #8120 #8160 #7417 #8104 #8147 …): stay out of their hunks; if the same lines are needed, say so in the VERDICT
   ("on top of #N") and still write the change on a branch above that PR's head.
 - Active PRs of others that count: #7528 #7911 #8046 #8072 #8101 #8102 #8111 #8113 #8156 #8157.
+
+## 10. "The reader already holds it" (24.12, from the review of btn-nav)
+Every flag true is NOT the whole book: a quick preview (~20 lines from line 0) has only true flags. Whoever uses `state.content` as the whole book
+needs the bloc's total (`_loadedContentTotalLines == content.length`). One getter on the bloc (notes/btn-nav-qa.md), no copies of this rule in views.
+A shortcut that can silently return less than the DB is a loss of quality: write the failing test for the partial state first.
