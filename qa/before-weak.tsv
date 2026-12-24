@@ -1,0 +1,2 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	213.0	in-book search big	cold	0	177.7	8504.9	11190.3	177.3	78	78	78		26510.0	945.4	0	56	16394	7797		177.3	621.4	3.5	66.5	113.6	918.8	22.8	119.0	6

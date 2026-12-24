@@ -19,3 +19,4 @@ next: push fbe043e73, collect counts, probe before (8baff6110) + weak both sides
 - 13:35Z: suites test/text_book -j2: branch fbe043e73 4114 passed ~1 skipped 0 failed; base 8baff6110 (+ the 2 new test files copied) 4109 passed ~1 -2 (only the new tests: bloc file does not compile, view test 1) => base without new tests 4107/1/0. ui_lint_test 145/145. merged files in qa/ (bench, user harness, BODY draft, after-normal.tsv).
 - probe: after-normal done (5 runs); before-normal running in /root/work/base (8baff6110 + probe files). Then weak 5+5 big only.
 - 13:45Z: probe chain running (/root/work/chain.sh: before-normal -> after-normal2 (clean, no suites) -> before-weak 5 -> after-weak 5, big only on weak). after-normal runs 1-3 overlapped with the suites: use after-normal2.
+- 13:58Z: normal clean: big cold 3639->2410, warm 2329->1212, rss -43/-45, small within noise. weak running.
