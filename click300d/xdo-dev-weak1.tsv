@@ -1,0 +1,2 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	186.3	xdo double clicks	cold	0	197.6	197.6		1182.2	2501	2501	2501		934600.0	1042.8	259748	9312	3446005	259658		1182.2	2784.9	271.8	827.3	701.3	73861.9	989.2	511.2	1125
