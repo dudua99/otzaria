@@ -9,8 +9,8 @@ import 'package:otzaria/widgets/navigation/nav_rail_item.dart';
 import '../support/action_probe.dart';
 
 Finder nav(String label) => find.descendant(
-  of: find.byType(NavRailItem),
-  matching: find.text(label),
+  of: find.ancestor(of: find.text(label), matching: find.byType(NavRailItem)),
+  matching: find.byType(IconButton),
 );
 
 Future<void> calendar(ProbeContext c) async {
