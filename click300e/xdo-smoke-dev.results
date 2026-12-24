@@ -1,0 +1,10 @@
+[action-probe] 22:11:00.305 xdo double clicks: setup
+[action-probe] 22:11:00.357 xdo double clicks: act
+[action-probe] 22:11:10.644 xdo 0 gap=60 dpr=1.0 at=1019,288 previewBefore=true moved=0.0 tabs=0 titles= ok=false
+[action-probe] 22:11:16.917 xdo 1 gap=104 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 22:11:24.865 xdo 2 gap=148 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 22:11:32.031 xdo 3 gap=192 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 22:11:40.738 xdo 4 gap=236 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 22:11:47.834 xdo 5 gap=280 dpr=1.0 at=1019,288 previewBefore=true moved=- tabs=1 titles=בראשית ok=true
+[action-probe] 22:11:47.834 xdo opened 5 of 6
+[action-probe] 22:12:03.220 xdo double clicks cold#0 reaction=294.124 content=294.124 quiet=null block=1688.91 cpu=65180.0 lag=1688.91@4051.082 run=403.742 wait=1182.224 throttled=945.931 ui_cpu=6770.794 build=1451.874 raster=359.776 
