@@ -9,3 +9,4 @@ heartbeat 2026-12-24T07:14:53Z: item 1 done (table + sweep 2400 lines of v44: 18
 heartbeat 2026-12-24T07:18:48Z: item 2 done: pushed 2e9a6f70a (tests) 81b4b2078 (section_bookmark + commentators tab use in-memory state.tableOfContents; book.tableOfContents waited 30-60 s during closeForExternalWrite in db_read_worker_test harness). next: items 3-4 (callers of ref), suites branch vs base, analyze, merge-tree vs open PRs, prbody/r24-dup-qa
 heartbeat 2026-12-24T07:25:03Z: items 1-4 done; suites branch 742/1 skip vs base(136465554) 738/1; analyze/format/ui_lint clean; merge-tree vs dev + 40 open PRs: no new conflict. next: item 5 real-app shots (SHOTS.md, time-boxed), then prbody/r24-dup-qa
 heartbeat 2026-12-24T07:27:16Z: item 5 shots: env ready, starting first linux build (BEFORE=136465554) — integration_test/shots_r24dup_test.dart (copy in BODY/report)
+done: prbody/r24-dup-qa b6707aecf (branch head 81b4b2078, shots qa-shots/r24-dup-real 789ffdac3) 2026-12-24T07:38:23Z
