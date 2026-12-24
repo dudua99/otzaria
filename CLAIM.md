@@ -18,3 +18,4 @@ done so far:
 - measurement running: /root/mw/run.sh (warm, then DROP=1), logs /root/mw/warm.log drop.log
 next: wide app suites branch vs base, finish measurement, write prbody/size-unpack-qa
 heartbeat: 2026-12-24T10:04:21Z (loop: wide app suites running, logs /root/w/app-branch.log app-base.log)
+done: prbody/size-unpack-qa 5a64f5b (READY; branch perf/unpack-from-parts-size-unpack @ 41ef5fe0e) 2026-12-24T10:05:19Z
