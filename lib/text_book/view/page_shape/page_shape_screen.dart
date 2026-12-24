@@ -471,6 +471,17 @@ class _PageShapeScreenState extends State<PageShapeScreen>
     }
 
     if (workspaceId != _activeWorkspaceId) return;
+    // הד של שמירה שהמסך עצמו עשה (החלפת מפרש, הסתרת טור): הטורים כבר מוצגים
+    // וקישוריהם כבר רועננו. נשאר רק לגלות מפרשי-על למפרש שנבחר.
+    if (onlyIfChanged &&
+        _replacedCommentators.isEmpty &&
+        mapEquals(commentators, _columnCommentators) &&
+        mapEquals(visibility, _columnVisibility)) {
+      _appliedConfigurationGeneration = generation;
+      if (_isSettingsPaneOpen) setState(() {});
+      if (state.commentatorsLoaded) unawaited(_discoverSuperCommentators());
+      return;
+    }
     setState(() {
       _leftCommentator = commentators['left'];
       _rightCommentator = commentators['right'];
