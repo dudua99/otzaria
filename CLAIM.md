@@ -33,3 +33,4 @@ done so far:
 - matrix running: normal 3 launches -> /root/w/ap/normal.tsv, then weak 2 -> weak.tsv (re-run: bash /root/w/matrix.sh, script content in wip commit message is not needed: run_action_probe.sh --scenario integration_test/action_probe/commentary_test.dart --cpu normal --runs 3 --warm 1 --count-builds)
 - verdict so far: SCOUT DONE (no candidate >= 20 ms in files free of open PRs; big ones are in page_shape_screen/simple_text_viewer/commentators_tab_screen, all in others' open PRs)
 next: fill measured rows, verify examples fix, push tool commits, write prbody/btn-comm-fix
+heartbeat: 2026-12-24T10:28:25Z (loop)
