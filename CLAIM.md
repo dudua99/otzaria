@@ -5,3 +5,4 @@ instructions: QA.md + notes/rv24a.md (review PRs #7939, #8144)
 next: fetch PR heads, review diffs
 
 heartbeat 2026-12-24T04:56:15Z: flutter 3.50.1 ready; PR #7939 new tests 36/36 pass. next: check zero-height regressions in line_scroll_controller for regular books; then #8144
+heartbeat 2026-12-24T04:58:45Z: #7939 reviewed (no conflicts new, analyze/format/ui_lint clean, probes: empty lines non-zero height, hidden lines not in visibleLines). next: fail-on-base + related suites, then #8144 review
