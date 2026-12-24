@@ -28,3 +28,7 @@ progress 2026-12-24T10:20:26Z:
 - NOTE: run b1 launch 1 is contaminated from 'search type key warm#3' on (profiler turned on by hand); use launch 2 only.
 running: run_action_probe.sh search_test.dart --cpu normal --runs 2 --count-builds --out /tmp/w/ap/b1.tsv
 heartbeat: 2026-12-24T10:22:28Z (loop)
+progress 2026-12-24T10:36:42Z: wip 52453b9
+- 'search open' CPU profile (6 opens, 112 s, VM service getCpuSamples; prof-search-open.txt in wip): app code tiny (blink 43 ms, SessionContextSnapshot 34 ms, FrameStatsOverlay 28 ms); the sync file reads are the probe's /proc sampling. The 150 ms block did not reproduce (29-35 ms) -> rejected, no app cause.
+running: search_prof2_test.dart (submit, submit large, scroll to end, facet click, sort order) with the profiler on
+next: decide candidates from prof2; clean baseline normal+weak for the table
