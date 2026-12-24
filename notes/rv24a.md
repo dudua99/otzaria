@@ -1,0 +1,5 @@
+# rv24a — review of our open PRs #7939 and #8144 before the maintainers do (independent: not by a session that wrote them)
+The owner asked to see what can still be improved in the open PRs. For each PR: `git fetch https://github.com/Otzaria/otzaria pull/<N>/head`; read the whole diff against upstream/dev as Y-PLONI would (QA.md, all of item 8, answer each point). Read the issue thread in notes/in/<issue>.md if it exists and the PR's intent from its commits.
+#7939 = branch of the same name in the fork, #8144 = the 'go to commentator' button (#8126). Look for: simpler code (fewer lines for the same behaviour), unneeded rebuilds/queries, the second window, quick sequences, missing tests, conflict with the other PR branches in notes/perf-avoid-files.md.
+Only real findings: a failing test first, then the fix, fast-forward commits on the SAME branch in the fork (find it: `git ls-remote origin` and match the PR head SHA). If the PR is good as it is: push nothing and say so.
+Do not change decisions of maintainers. Result prbody/rv24a-qa with VERDICT.md: per PR — READY (new head SHA, or 'no change') + findings; if the text of the PR must change, BODY-<N>.md in full.

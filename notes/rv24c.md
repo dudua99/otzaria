@@ -1,0 +1,3 @@
+# rv24c — review of our open PRs #7417, #7669, #8079 before the maintainers do (independent: not by a session that wrote them)
+Same instructions as notes/rv24a.md. #7669 = letter markers of commentators (#4394): its design was approved by Bshlomecha, do NOT change the look; it waits for Nathaniel-260. Known future conflict with #8140 in the block generator of printing_screen.dart (apply `turSeifLettersOnly` before joining the lines): write the resolved hunk into VERDICT, do not merge #8140. #8079 = first part of #7372 (report a missing link). #7417: read its thread from the commits.
+Result prbody/rv24c-qa: VERDICT.md per PR, BODY-<N>.md only where the text must change.

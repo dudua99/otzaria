@@ -1,0 +1,3 @@
+# p24-search — the search screen: results list, the books tree/facets, typing and 'load more' (rules: notes/round24.md)
+Area: lib/search/** and lib/semantic_search/** UI and bloc side only (not ranking, not the engine; open PRs of ours touch some files: notes/perf-avoid-files.md).
+Measure with 1,000+ results over many books: per arriving batch — states, rebuilds of rows that did not change, facet-count recomputation, sorting/copying the whole list again (O(n²) over batches); checking one book in the tree; scrolling; returning to the tab. Look for snippets/highlight HTML computed for rows that are not visible, and for queries repeated when only the view changed.
