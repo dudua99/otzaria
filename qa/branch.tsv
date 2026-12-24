@@ -1,0 +1,108 @@
+branch	מראה	1.25	step	1	0,117135,157012
+branch	מראה	1.25	step	2	0,117135,157012
+branch	מראה	1.25	step	3	0,117135,157012
+branch	מראה	1.25	step	4	0,117135,157012
+branch	מראה	1.25	step	5	72666,46239,132916
+branch	מראה	1.25	step	6	0,118676,158631
+branch	מראה	1.25	step	7	0,118676,158631
+branch	מראה	1.25	step	8	0,118676,158631
+branch	מראה	1.25	step	9	0,118676,158631
+branch	מראה	1.25	step	10	0,118676,158631
+branch	מראה	1.25	step	11	0,118676,158631
+branch	מראה	1.25	step	12	72662,46246,134465
+branch	מראה	1.25	summary	together 52 of 60	worst min-diff bytes 46257	area 875x577	base 300.0
+branch	כתב	1.25	step	1	0,123706,164895
+branch	כתב	1.25	step	2	0,123706,164895
+branch	כתב	1.25	step	3	0,123706,164895
+branch	כתב	1.25	step	4	0,123706,164895
+branch	כתב	1.25	step	5	80639,46751,139303
+branch	כתב	1.25	step	6	0,125227,166524
+branch	כתב	1.25	step	7	0,125227,166524
+branch	כתב	1.25	step	8	0,125227,166524
+branch	כתב	1.25	step	9	0,125227,166524
+branch	כתב	1.25	step	10	0,125227,166524
+branch	כתב	1.25	step	11	0,125227,166524
+branch	כתב	1.25	step	12	81394,46756,140908
+branch	כתב	1.25	summary	together 52 of 60	worst min-diff bytes 46770	area 875x577	base 300.0
+branch	ספרייה	1.25	step	1	0,128488,170701
+branch	ספרייה	1.25	step	2	0,128488,170701
+branch	ספרייה	1.25	step	3	0,128488,170701
+branch	ספרייה	1.25	step	4	0,128488,170701
+branch	ספרייה	1.25	step	5	82333,46237,144353
+branch	ספרייה	1.25	step	6	0,128434,170647
+branch	ספרייה	1.25	step	7	0,128434,170647
+branch	ספרייה	1.25	step	8	0,128434,170647
+branch	ספרייה	1.25	step	9	0,128434,170647
+branch	ספרייה	1.25	step	10	0,128434,170647
+branch	ספרייה	1.25	step	11	0,128434,170647
+branch	ספרייה	1.25	step	12	82291,46237,144335
+branch	ספרייה	1.25	summary	together 52 of 60	worst min-diff bytes 46237	area 875x577	base 300.0
+branch	קיצורי מקשים	1.25	step	1	0,124945,170430
+branch	קיצורי מקשים	1.25	step	2	0,124945,170430
+branch	קיצורי מקשים	1.25	step	3	0,124945,170430
+branch	קיצורי מקשים	1.25	step	4	0,124945,170430
+branch	קיצורי מקשים	1.25	step	5	0,124945,170430
+branch	קיצורי מקשים	1.25	step	6	78842,46149,140858
+branch	קיצורי מקשים	1.25	step	7	0,124964,170440
+branch	קיצורי מקשים	1.25	step	8	0,124964,170440
+branch	קיצורי מקשים	1.25	step	9	0,124964,170440
+branch	קיצורי מקשים	1.25	step	10	0,124964,170440
+branch	קיצורי מקשים	1.25	step	11	0,124964,170440
+branch	קיצורי מקשים	1.25	step	12	0,124964,170440
+branch	קיצורי מקשים	1.25	summary	together 53 of 60	worst min-diff bytes 46149	area 875x575	base 300.0
+branch	מערכת	1.25	step	1	0,120773,160585
+branch	מערכת	1.25	step	2	0,120773,160585
+branch	מערכת	1.25	step	3	0,120773,160585
+branch	מערכת	1.25	step	4	0,120773,160585
+branch	מערכת	1.25	step	5	74832,46269,136422
+branch	מערכת	1.25	step	6	0,120712,160088
+branch	מערכת	1.25	step	7	0,120712,160088
+branch	מערכת	1.25	step	8	0,120712,160088
+branch	מערכת	1.25	step	9	0,120712,160088
+branch	מערכת	1.25	step	10	0,120712,160088
+branch	מערכת	1.25	step	11	0,120712,160088
+branch	מערכת	1.25	step	12	74634,46269,135955
+branch	מערכת	1.25	summary	together 52 of 60	worst min-diff bytes 46269	area 875x577	base 300.0
+branch	מראה	1.0	step	1	0,128977,176954
+branch	מראה	1.0	step	2	0,128977,176954
+branch	מראה	1.0	step	3	0,128977,176954
+branch	מראה	1.0	step	4	0,128977,176954
+branch	מראה	1.0	step	5	92350,37139,140688
+branch	מראה	1.0	step	6	0,129045,177033
+branch	מראה	1.0	step	7	0,129045,177033
+branch	מראה	1.0	step	8	0,129045,177033
+branch	מראה	1.0	step	9	0,129045,177033
+branch	מראה	1.0	step	10	0,129045,177033
+branch	מראה	1.0	step	11	0,129045,177033
+branch	מראה	1.0	step	12	0,129045,177033
+branch	מראה	1.0	summary	together 54 of 60	worst min-diff bytes 37192	area 947x604	base 300.0
+branch	מראה	1.5	step	1	0,90646,124954
+branch	מראה	1.5	step	2	0,90646,124954
+branch	מראה	1.5	step	3	0,90646,124954
+branch	מראה	1.5	step	4	51788,41319,103639
+branch	מראה	1.5	step	5	0,91479,125795
+branch	מראה	1.5	step	6	0,91479,125795
+branch	מראה	1.5	step	7	0,91479,125795
+branch	מראה	1.5	step	8	0,91479,125795
+branch	מראה	1.5	step	9	0,91479,125795
+branch	מראה	1.5	step	10	51127,41319,104486
+branch	מראה	1.5	step	11	0,92237,126685
+branch	מראה	1.5	step	12	0,92237,126685
+branch	מראה	1.5	summary	together 51 of 60	worst min-diff bytes 41327	area 804x550	base 300.0
+branch	מראה	1.75	step	1	2,79778,104827
+branch	מראה	1.75	step	2	0,79778,104827
+branch	מראה	1.75	step	3	41795,38410,92469
+branch	מראה	1.75	step	4	1,79552,104242
+branch	מראה	1.75	step	5	0,79552,104242
+branch	מראה	1.75	step	6	1,79552,104242
+branch	מראה	1.75	step	7	1,79553,104243
+branch	מראה	1.75	step	8	0,79553,104243
+branch	מראה	1.75	step	9	41716,38505,91882
+branch	מראה	1.75	step	10	0,79147,103638
+branch	מראה	1.75	step	11	0,79147,103638
+branch	מראה	1.75	step	12	2,79147,103638
+branch	מראה	1.75	summary	together 22 of 60	worst min-diff bytes 38608	area 771x536	base 300.0
+branch	מראה	1.0	integer-hashes	513fbf70,f4ee5913,e4556b6e,aebb9cbc,a7f12ec,6cf44db6
+branch	כתב	1.0	integer-hashes	a35619a2,8caaf734,773bddf2,c98615a8,a77f81ef,5ded809
+branch	קיצורי מקשים	1.0	integer-hashes	154bd2b3,d2f1b15e,d2fa4a27,da71655c,483eb8f3,fa40af25
+branch	done

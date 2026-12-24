@@ -122,6 +122,29 @@ void main() {
           if (best == 0) together++;
           if (best > worst) worst = best;
           if (i <= 12) log('$variant\t$tab\t$dpr\tstep\t$i\t${ds.join(',')}');
+          if (best > 0 && i <= 13) {
+            final k = ds.indexOf(best);
+            final rows = <int>[];
+            for (var y = 0; y < h - k; y++) {
+              var bad = false;
+              for (var x = 0; x < w * 4; x++) {
+                if (bytes[y * w * 4 + x] != prev[(y + k) * w * 4 + x]) { bad = true; break; }
+              }
+              if (bad) rows.add(y);
+            }
+            final ranges = <String>[];
+            for (var j = 0; j < rows.length; j++) {
+              final s0 = rows[j];
+              while (j + 1 < rows.length && rows[j + 1] == rows[j] + 1) { j++; }
+              ranges.add(s0 == rows[j] ? '$s0' : '$s0-${rows[j]}');
+            }
+            if (Platform.environment['QA_DUMP'] == '1' && i == 5) {
+              File('/root/q/dump-$variant-$dpr-prev.raw').writeAsBytesSync(prev);
+              File('/root/q/dump-$variant-$dpr-cur.raw').writeAsBytesSync(bytes);
+              log('$variant\t$tab\t$dpr\tdump\t$w x $h');
+            }
+            log('$variant\t$tab\t$dpr\tbadrows\t$i\tk=$k\th=$h\t${ranges.take(40).join(' ')}');
+          }
         }
         prev = bytes;
       }
@@ -134,6 +157,13 @@ void main() {
       await tester.pump();
     }
 
+    final quick = Platform.environment['QA_QUICK'] == '1';
+    if (quick) {
+      await measure('מראה', 1.25);
+      await measure('מראה', 1.0);
+      log('$variant\tdone');
+      return;
+    }
     for (final tab in ['מראה', 'כתב', 'ספרייה', 'קיצורי מקשים', 'מערכת']) {
       await measure(tab, 1.25);
     }
