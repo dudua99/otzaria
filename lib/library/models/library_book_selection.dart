@@ -24,6 +24,17 @@ class LibraryBookSelection extends ChangeNotifier {
 
   bool contains(Book book) => _books.contains(book);
 
+  /// הספרים והעוגן — לשחזור אחרי לחיצה כפולה, שאינה משנה את הבחירה.
+  (List<Book>, Book?) get state => (books, _anchor);
+
+  set state((List<Book>, Book?) value) {
+    _books
+      ..clear()
+      ..addAll(value.$1);
+    _anchor = value.$2;
+    notifyListeners();
+  }
+
   /// ספר חיצוני אינו נפתח כטאב קריאה (הוא פותח דף הורדה), ולכן אינו נבחר.
   static bool canSelect(Book book) => book is! ExternalLibraryBook;
 
