@@ -26,3 +26,11 @@ done so far:
   first search 'שבת' (stops at 1000 cap): MB 140->107, BY 237->186, MT 270->252, DM 357->300
 - running: flutter test test/search test/text_book test/utils test/personal_notes test/search_feedback (in /root/w/fix)
 next: suite result -> prbody/btn-search2-fix (READY win 1; PARTIAL list for the rest); maybe win 2 = next-key narrowing (partial Hebrew-letter queries, untruncated previous)
+heartbeat: 2026-12-24T13:54:49Z
+wip: wip/fix-btn-search2-u7 9536d170e (4 commits: test1, win1 invisibles loop, test2, win2 narrowing)
+done so far:
+- WIN 2 (next key narrowing): worker keeps the result lines of the last complete, untruncated scan when the host marks the query narrowable (inBookNarrowKey: partial in-word, no edge space, Hebrew letters only, no holy-name placeholder, pattern without lookbehind); a longer query starting with that key runs the RegExp only on those lines. Proof = engine literal_charwise_pattern: phrase(Q+c) = phrase(Q)+OQ+c+M textually, no lookarounds in partial mode.
+- equality win 2: 1,428 (book, typed prefix) pairs on 42 v44 books, 0 diffs (results+snippets+address+offsets+truncated); typing keys 2..n summed 30,465 -> 18,879 ms (-38%); big books per word e.g. MT פרוזבול 1763->761, DM פרוזבול 3074->1417.
+- section_search_worker_test.dart 24/24 pass (new count tests).
+- win1 suite still running in /root/w/fix (test/search test/text_book test/utils test/personal_notes test/search_feedback)
+next: suite on final head (fix2), net lines, BODY/VERDICT, push perf branch + prbody
