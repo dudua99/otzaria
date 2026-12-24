@@ -21,3 +21,4 @@ progress 2026-12-24T16:39:43Z:
 - counts normal 1 launch dev->branch SmartTextWidget: ברכות 6503->2708, שו"ע 10043->2579, open ברכות 120->120 (all widgets 10740->12578, 1 sample), line click 38->2, right click 36->0
 - equality branch (all texts per line): A ברכות 22 places/238 lines 0 diff, שו"ע 22/203 0, משנה ברורה 22/64 60 diff; B (commentators changed) ברכות 11/125 0, שו"ע 11/104 0, מ"ב 11/31 29. dev equality running to compare
 next: dev equality -> weak 7+7 -> diag scenario qa_diag_test.dart on מ"ב -> prbody
+heartbeat: 2026-12-24T16:43:26Z (loop)
