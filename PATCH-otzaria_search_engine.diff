@@ -36,10 +36,10 @@ index d61bb40..c777f3b 100644
  #[cfg(test)]
 diff --git a/rust/src/thread_priority.rs b/rust/src/thread_priority.rs
 new file mode 100644
-index 0000000..d1a9dc9
+index 0000000..436e7f1
 --- /dev/null
 +++ b/rust/src/thread_priority.rs
-@@ -0,0 +1,167 @@
+@@ -0,0 +1,172 @@
 +//! Indexing runs in the background while the user reads: its threads yield the
 +//! CPU to the app's UI thread, which on a single weak core otherwise loses about
 +//! half of it to indexing. They still use every cycle nothing else wants.
@@ -62,12 +62,17 @@ index 0000000..d1a9dc9
 +    const PRIO_PROCESS: c_int = 0;
 +
 +    extern "C" {
++        fn getpriority(which: c_int, who: u32) -> c_int;
 +        fn setpriority(which: c_int, who: u32, prio: c_int) -> c_int;
 +    }
 +
 +    /// The nice value is per thread on Linux: `who = 0` is the calling thread.
++    /// A thread that is already nicer (a process started with `nice -n 19`) keeps its
++    /// value: with CAP_SYS_NICE setting 10 would raise it above the rest of the app.
 +    pub(super) unsafe fn lower() {
-+        setpriority(PRIO_PROCESS, 0, BACKGROUND_NICE);
++        if getpriority(PRIO_PROCESS, 0) < BACKGROUND_NICE {
++            setpriority(PRIO_PROCESS, 0, BACKGROUND_NICE);
++        }
 +    }
 +}
 +
