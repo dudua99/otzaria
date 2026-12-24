@@ -1,4 +1,6 @@
-claim qa-btn-search2 by worker 99-U9 at 2026-12-24T18:05:38Z
-instructions: QA.md + notes/btn-search2-qa.md (HANDOVER 24.12 20:15)
-wip: wip/qa-btn-search2 (continue from handover)
-next: rewrite probe scenario qa_search2_test.dart, push it first; then dev vs branch normal x3 weak x3
+claim: qa-btn-tabs2
+time: 2026-12-24T18:05:54Z
+worker: 99-U9 (not the author of btn-tabs2-fix)
+instructions: WORKER.md + QA.md + notes/btn-tabs2-qa.md (HANDOVER) + notes/btn.md section 0 + notes/round24.md
+wip: wip/qa-btn-tabs2 (existing, head 340cfd4f9)
+next: read handover, setup env, continue
