@@ -105,3 +105,12 @@ integration_test`); they never enter your branch. The tool itself gets no PR for
   you have 3 hours, do it in small commits with count tests. Stop only when equality can not be proven, or an open PR holds the lines.
 - Files not read stay in FILES.tsv as "no": then the VERDICT is `PARTIAL`, not `SCOUT DONE`, and says from which file to continue.
 - Before you end: kill your heartbeat loop (btn-findref's went on after "done").
+
+## Known pattern 2: a double-tap handler delays every single click by 300 ms (24.12)
+`onTap` + `onDoubleTap` on the same widget → the single tap waits kDoubleTapTimeout. The unit btn-click300 takes the search results and the library.
+Found another place in your area? Add it to its table (notes/btn-click300.md) instead of fixing it yourself.
+
+## Correction to section 7 (24.12, from btn-launch): `ui_block_ms` on `weak` is NOT reliable
+The weak profile gives the whole process 40 ms of CPU per 100 ms. The software drawing threads (llvmpipe) use up this quota and the UI thread is
+stopped with them: 600-710 ms "blocks" in samples whose frame builds were 4-120 ms. Until btn-stall repairs the tool: on `weak` decide by frame build
+time (FrameTiming / probe-local.diff in prbody/btn-reader-fix), CPU time of the UI thread, and rebuilt widgets — not by ui_block_ms.
