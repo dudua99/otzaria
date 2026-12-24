@@ -740,9 +740,8 @@ class SectionSearchWorkerRuntime {
   /// אינדקסי השורות שמעדכנות את כתובת התוצאה (כותרות מתחת ל-h1), בסדר עולה.
   List<int>? _cachedHeadingLines;
 
-  /// השורות שבהן נמצאה [_narrowFrom] בסריקה מלאה ולא קטועה של אותו תוכן וטווח.
-  ({int? contentId, int start, int end, String key, Set<int> lines})?
-  _narrowFrom;
+  /// השורות שבהן נמצא המפתח בסריקה האחרונה, כשלא נקטעה, ותחום הסריקה.
+  ({(int?, int, int) scope, String key, Set<int> lines})? _narrowFrom;
 
   /// מספר השורות שהתבנית רצה עליהן בבקשה האחרונה.
   @visibleForTesting
@@ -848,9 +847,7 @@ class SectionSearchWorkerRuntime {
           final candidates =
               narrowKey != null &&
                   from != null &&
-                  from.contentId == contentId &&
-                  from.start == rangeStart &&
-                  from.end == rangeEnd &&
+                  from.scope == (contentId, rangeStart, rangeEnd) &&
                   narrowKey.length > from.key.length &&
                   narrowKey.startsWith(from.key)
               ? from.lines
@@ -978,9 +975,7 @@ class SectionSearchWorkerRuntime {
           _narrowFrom = narrowKey == null || truncated
               ? null
               : (
-                  contentId: contentId,
-                  start: rangeStart,
-                  end: rangeEnd,
+                  scope: (contentId, rangeStart, rangeEnd),
                   key: narrowKey,
                   lines: {for (final result in results) result['index'] as int},
                 );
