@@ -9,3 +9,4 @@ next: before-normal 5 launches 'line click,select drag'; weak both sides; TextSe
 progress 14:30Z: TextSelectionManager listeners audit DONE: only listener is CombinedView._onSelectionModeChanged (setState when not in mode / deferred to pointer up). Everything _clearSelectionState and ClearSelectionAction reset is a ValueNotifier or read only inside handlers (context menu, drag capture, note editor) -> no visible state depended on the empty notification.
 running: /home/user/w/ra_chain.sh (copy in wip soon): builds dev + branch with wip readera_test.dart, then before-normal 5 launches --count-builds 'line click,select drag', before-weak 3, after-weak 3 (probe 68c650bb3). after-normal = wip/fix-btn-readerA after-normal.tsv.
 heartbeat: 2026-12-24T14:31:19Z (loop)
+heartbeat: 2026-12-24T14:46:21Z (loop)
