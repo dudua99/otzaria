@@ -23,3 +23,4 @@ heartbeat: 2026-12-24T13:47:01Z
 next: wait /root/w/measure2.sh (r3 normal timings, equality 200 places, weak both sides), then prbody/btn-reader3-fix
 heartbeat: 2026-12-24T13:55:00Z (loop)
 heartbeat: 2026-12-24T14:10:02Z (loop)
+heartbeat: 2026-12-24T14:25:05Z (loop)
