@@ -10,3 +10,7 @@ running: /tmp/w/build.sh (profile build of both + warmup 'switch tab 3'), then A
 next: A/B normal, then weak 3+3 'switch tab 3,switch tab 15', then prbody/btn-tabs2-qa
 heartbeat: 2026-12-24T18:22:29Z (loop)
 heartbeat: 2026-12-24T18:37:32Z (loop)
+heartbeat: 2026-12-24T18:45:49Z
+done so far (run 2): normal A/B 'switch tab 3' 6+6 alternating (wip/qa-btn-tabs2 run2/): rebuilds 4291->3441; warm reaction 142->158 (perm p=0.16), ui_block 49->51 (p=0.84); pooled with run1 + author ab3: reaction 155->162 p=0.20 -> not significant so far
+running: /tmp/w/ab.sh weak 4+4 'switch tab 3,switch tab 15'
+next: after weak, normal 3+3 with --warm 12 for more samples on 'switch tab 3'; then prbody
