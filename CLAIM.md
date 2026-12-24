@@ -19,3 +19,4 @@ heartbeat: 2026-12-24T19:04:14Z
 done so far: weak 4+4 (wip run2/weak-*.tsv): switch 3 warm reaction 353->336, ui_block 219->210, max_build 174->113; switch 15 reaction 391->310 (p<0.01), ui_block 229->194
 running: /tmp/w/ab2.sh normal 4+4 --warm 10 'switch tab 3,switch tab 15' (out w10-*.tsv)
 next: summarize, write prbody/btn-tabs2-qa
+heartbeat: 2026-12-24T19:07:38Z (loop)
