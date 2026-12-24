@@ -11,3 +11,5 @@ next: tests in test/search/search_result_preview_toggle_test.dart + semantic tes
 2026-12-24T13:11:10Z heartbeat: wip/fix-btn-click300b = tree of local a6c3940c6 (tests 8bf88dff8 + fix). tantivy main+siblings + semantic done; external stays waiting (reason above).
  running related suites (85 files list = grep importers of touched files) branch vs base worktree @81ea22d74; logs local only. re-run: flutter test -j 1 <files>
 next: suite counts, ui_lint, merge-tree vs #8046 etc, probe numbers (needs real library+index: maybe skip → widget timing only), BODY/VERDICT
+2026-12-24T13:16:25Z heartbeat: semantic card wrapped in the screen (no conflict with #8046 now: merge-tree clean). Local HEAD a6c3940c6-amended; will push wip after suites.
+ running: action probe before (/home/user/mbefore = 81ea22d74 + probe files of perf/action-probe-btn 68c650bb3 + scenario search_click_test.dart = btn-search's search_test.dart head + 3 actions: search switch preview / search first preview / search double click opens), normal, 5 runs; then after.
