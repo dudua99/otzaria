@@ -16,3 +16,4 @@ done so far:
 - scenario integration_test/action_probe/search_test.dart (8 actions: open, type key, submit, submit large, load more, facet click, sort order, open result) - will be pushed to wip
 running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/search_test.dart --cpu normal --runs 3 --count-builds --out /tmp/w/ap/before-normal.tsv
 next: read results, pick candidates
+heartbeat: 2026-12-24T09:52:25Z (loop)
