@@ -20,3 +20,4 @@ next: tables, VERDICT, push perf/action-probe-btn + prbody/btn-harness-fix
 heartbeat: 2026-12-24T09:19:07Z
 - final branch perf/action-probe-btn 7bdcdab4a pushed; normal table done (10/12); weak run in progress (/home/user/ap/final/weak.*)
 next: push prbody/btn-harness-fix with VERDICT/BODY/tables/TSV
+done: prbody/btn-harness-fix b4193998e (READY, perf/action-probe-btn 7bdcdab4a; busy-loop proof and 2 scenario finders left for the next unit) 2026-12-24T09:26:27Z
