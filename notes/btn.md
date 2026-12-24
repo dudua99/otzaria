@@ -55,3 +55,20 @@ For every action over budget, and for the 5 slowest ones in any case: a list of 
 
 ## 6. Not in these units
 PDF engine and rendering (#5538) and crash/hang reports: palmoni5. Splitting plugin_bridge_adapter.dart: abaye123. Items of #8018 (the move to the new search engine): Y-PLONI. Search ranking: Y-PLONI. In an area with many open PRs (find-ref, library browser): measure everything, change only lines outside their hunks, and put the rest in "next, after #N".
+
+## Known pattern 1: the action reloads from the DB what the open reader already holds (24.12, coordinator)
+
+`book.tableOfContents` always reads the WHOLE heading tree again (`loadBookToc`). Measured on Windows, full v44, median of 5:
+מיקרופדיה תלמודית (32,857 headings) 340 ms, פרישה 156 ms, 9,298 headings 80 ms, משנה ברורה 10 ms; from `state.tableOfContents` 0.02 ms.
+On the weak profile multiply by 4-6. While the library is being updated (DB closed) the same call waits 30-60 s.
+Fixed for bookmarks in PR #8160 (same address in 312 places of 104 books). Same question for the others, by area:
+- btn-reader / btn-comm: `CopyUtils.extractCurrentPath` (lib/utils/text/copy_utils.dart:130), called by copy with a header
+  (reader_paragraph_copy.dart:80, selected_text_copy.dart:526, context_menu_utils.dart:531).
+- btn-tabs: `_resolveTextTabLocationTitle` (lib/tabs/bloc/tabs_bloc.dart:1446), only when the one-line DB lookup finds nothing.
+- btn-reader: error report dialog (lib/text_book/view/error_report_dialog.dart:1098); links (lib/models/links.dart:410).
+- btn-nav: html_link_handler.dart:458 and lib/tzurat_hadaf/utils/talmud_daf_locator.dart:144 (other book: usually not open → measure first).
+- btn-tools1: lib/tools/calendar/helpers/daf_yomi_navigation.dart:180. btn-notes: edit_personal_note_location.dart:58, personal_notes_book_key.dart:207.
+- btn-plugins: plugin_bridge_adapter.dart:2067, 3910, 6293, 8730; plugin_reader_actions.dart:157.
+Rules: pass the list the reader already has (a parameter), don't add a cache. `TextBookLoaded.tableOfContents` is complete before the
+reader is shown (the bloc awaits it), and for Markdown it follows the DISPLAYED lines, unlike the DB tree. Prove equality on ≥200 real places.
+Look for the same thing with content (`getBookContent`), links, book lists and settings: an action must not read twice what is on the screen.
