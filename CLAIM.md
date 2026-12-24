@@ -15,3 +15,4 @@ progress 2026-12-24T22:18:14Z: wip 0800bb3
 - candidate A: system tab late setState -> ValueNotifier _loaded + ListenableBuilder on version card + advanced card (diff in wip system_tab_loaded.diff); test system_settings_tab_late_rebuild_test.dart: dev = 4 full passes / 3,900 widgets after first frame
 next: test after-change; weak probe run (queued after normal); then before/after --only 'settings tab system' x5 normal+weak
 heartbeat: 2026-12-24T22:30:43Z (loop)
+heartbeat: 2026-12-24T22:45:45Z (loop)
