@@ -1,6 +1,7 @@
 rv24a qa (24.12 TOP PRIORITY — review our open PRs #7939 and #8144, NOT by a session that wrote them. Read notes/rv24a.md FIRST. Result prbody/rv24a-qa. No PR, no comments.)
 rv24b qa (24.12 TOP PRIORITY — review our open PRs #8114 #8027 #7801, NOT by a session that wrote them. Read notes/rv24b.md FIRST. Result prbody/rv24b-qa. No PR, no comments.)
 rv24c qa (24.12 TOP PRIORITY — review our open PRs #7417 #7669 #8079, NOT by a session that wrote them. Read notes/rv24c.md FIRST. Result prbody/rv24c-qa. No PR, no comments.)
+p24-ci perf (24.12 TOP PRIORITY — make one CI round cheaper (~160 runner-minutes now) without dropping or weakening a test. Read notes/round24.md and notes/p24-ci.md FIRST. Result prbody/p24-ci-fix. No PR, no comments.)
 p24-reader perf (24.12 TOP PRIORITY — measured wins in the text reader. Read notes/round24.md and notes/p24-reader.md FIRST. Result prbody/p24-reader-fix. No PR, no comments.)
 p24-startup perf (24.12 TOP PRIORITY — measured wins from launch to the first screen. Read notes/round24.md and notes/p24-startup.md FIRST. Result prbody/p24-startup-fix. No PR, no comments.)
 lib8138 lib (24.12 TOP PRIORITY — #8138 Mordechai: the acronym עז and the remez marks; data repositories, no milestone needed. Read notes/lib8138.md FIRST. Result prbody/lib8138-fix. No PR, no comments.)
