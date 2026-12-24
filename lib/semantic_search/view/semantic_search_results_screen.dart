@@ -115,8 +115,8 @@ class _SemanticSearchResultsScreenState
   int _previewRequestId = 0;
   bool? _previewAvailable;
 
-  /// משוב "תצוגה מקדימה" נשלח כשחלון הלחיצה הכפולה נסגר, בערך כשנשלח כשהלחיצה
-  /// עוד המתינה לו: לחיצה שנעשתה כפולה שולחת רק את הפתיחה, כמו קודם.
+  /// משוב "תצוגה מקדימה" של לחיצה מיידית נשלח כשחלון הלחיצה הכפולה שלה נסגר,
+  /// כמו כשהלחיצה המתינה לו: לחיצה שנעשתה כפולה שולחת רק את הפתיחה, כמו קודם.
   ({Timer timer, VoidCallback send})? _previewFeedback;
 
   void _flushPreviewFeedback() {
@@ -517,6 +517,7 @@ class _SemanticSearchResultsScreenState
     MergedSibling? recordSibling,
   }) async {
     final requestId = ++_previewRequestId;
+    final clicked = Stopwatch()..start();
     final bloc = _bloc;
     if (!_containsCard(bloc.state, index, item)) return;
     final searchId = bloc.state.searchId;
@@ -561,7 +562,6 @@ class _SemanticSearchResultsScreenState
     }
     _previewSelection = (index: index, item: item);
     widget.tab.previewTarget.value = target;
-    _flushPreviewFeedback();
     void send() => unawaited(
       bloc.recordOpen(
         index,
@@ -571,8 +571,12 @@ class _SemanticSearchResultsScreenState
         expectedItem: item,
       ),
     );
+    // חלונית סגורה: הלחיצה כבר המתינה ללחיצה שנייה (previewClickWaits).
+    if (current == null) return send();
+    _flushPreviewFeedback();
+    final window = kDoubleTapTimeout - clicked.elapsed;
     _previewFeedback = (
-      timer: Timer(kDoubleTapTimeout, () {
+      timer: Timer(window.isNegative ? Duration.zero : window, () {
         _previewFeedback = null;
         send();
       }),
