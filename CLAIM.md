@@ -34,3 +34,4 @@ done so far:
 - verdict so far: SCOUT DONE (no candidate >= 20 ms in files free of open PRs; big ones are in page_shape_screen/simple_text_viewer/commentators_tab_screen, all in others' open PRs)
 next: fill measured rows, verify examples fix, push tool commits, write prbody/btn-comm-fix
 heartbeat: 2026-12-24T10:28:25Z (loop)
+heartbeat: 2026-12-24T10:43:27Z (loop)
