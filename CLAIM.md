@@ -28,3 +28,8 @@ heartbeat: 2026-12-24T21:11:48Z
 - running: /tmp/w/wip/run-u9/timing.sh (5 launches each side, normal+weak, only 'context menu'), ~40-60 min
 next: compare_action_probe.py medians; then BODY/VERDICT/FILES/ACTIONS; branch perf/context-menu-panel-once-btn-readerA2 from 45a20517c
 heartbeat: 2026-12-24T21:18:20Z timing.sh running (after-normal)
+heartbeat: 2026-12-24T21:26:36Z
+- branch pushed: perf/context-menu-panel-once-btn-readerA2 @ 17eb8f082 (test fb2d21b3c fails on dev 10 vs 5, passes with fix; analyze clean)
+- timing after normal+weak saved on wip run-u9/timing; before normal running, then before weak
+- prbody draft in progress (BODY/FILES/ACTIONS)
+next: compare medians, write prbody/btn-readerA2-fix
