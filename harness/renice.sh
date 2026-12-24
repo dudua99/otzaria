@@ -5,7 +5,7 @@ while [ -d /proc/$app ]; do
   for t in /proc/$app/task/*; do
     case "$(cat $t/comm 2>/dev/null)" in
       thrd-tantivy-*|thread-tantivy-*|otzaria-prepare*|docstore-compre*)
-        renice -n 19 -p ${t##*/} >/dev/null 2>&1 ;;
+        renice -n ${RENICE:-19} -p ${t##*/} >/dev/null 2>&1 ;;
     esac
   done
   sleep 0.5
