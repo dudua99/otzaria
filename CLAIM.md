@@ -18,3 +18,4 @@ heartbeat: 2026-12-24T13:48:09Z (loop)
 FINDING 13:56Z (quality, real input): xdotool 50 real X double clicks on the book card, weak profile, branch 81ea22d74: 46/50 opened; fails at gaps 64, 78, 235, 262 ms, card did not move (moved=0.0). Cause (code): FirstTapNow decides "second click" by Timer liveness (_minTime 40 ms, _window 300 ms); the first click now builds the preview (~300 ms UI on weak), so when the 2nd click is handled the timers are either not yet run (_minTime.isActive -> "bounce") or already ran (_previous cleared). dev waits, does no work between clicks.
 next: dev weak xdo (running), then normal both; then VERDICT (likely NOT READY) + BODY
 UPDATE 14:08Z: dev weak with the same real xdotool double clicks: 42/50 (fails at gaps 60-276 ms). Branch 46/50 -> NOT worse than dev; the weak harness drops double clicks on dev too. The FINDING above is withdrawn as a regression. Normal br/dev xdo running.
+heartbeat: 2026-12-24T14:03:11Z (loop)
