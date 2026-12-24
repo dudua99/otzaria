@@ -5,3 +5,6 @@ instructions: WORKER.md + QA.md + notes/round24.md + FIX.md + notes/r24-dup.md
 plan: r24-dup refactor (logic written twice)
 progress 2026-12-24T06:05:34Z: scouting duplicated logic (nikud/gershayim normalizers, gematria parsers, text vs pdf bookmark/history titles). branch refactor/dup-r24-dup from upstream/dev 136465554 (local only yet).
 next: pick 1-2 candidates with a diverging input, failing test, unify.
+progress 2026-12-24T06:15:02Z: wip: wip/fix-r24-dup 32d87f0bc. candidate chosen: text bookmark title built 3x (bookmark_from_tab _lineRef vs section_bookmark.dart + commentators_tab_screen _addBookmark); #1390/#2480 fixes went only into _lineRef. failing test in test/bookmarks/utils/bookmark_explicit_commentators_test.dart (fails on dev, passes on branch).
+next: related tests branch vs base (test/bookmarks test/history test/text_book/view/commentators*), analyze, ui_lint, merge-tree vs open PRs, prbody.
+note: needs apt libgtk-3-dev for native assets in flutter test.
