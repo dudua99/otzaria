@@ -1,0 +1,10 @@
+normal toc search n 5 react 186.3 content 509.0 ui_block 85.5 max_build 27.2 lag_run 28.8 lag_wait 38.0 ui_cpu 1778.5 rebuilds 5842.0 frames 21.0
+normal back after jump n 5 react 134.5 content 134.5 ui_block 42.7 max_build 16.0 lag_run 38.0 lag_wait 0.0 ui_cpu 1389.7 rebuilds 4774.0 frames 6.0
+normal search result jump n 5 react 155.9 content - ui_block 62.1 max_build 22.0 lag_run 28.2 lag_wait 9.3 ui_cpu 3360.9 rebuilds 6745.0 frames 7.0
+normal next chapter n 5 react 101.2 content 101.2 ui_block 42.8 max_build 10.5 lag_run 10.6 lag_wait 8.8 ui_cpu 1368.6 rebuilds 3226.0 frames 7.0
+normal next segment n 5 react 96.7 content 96.7 ui_block 41.1 max_build 10.3 lag_run 9.0 lag_wait 7.8 ui_cpu 1413.8 rebuilds 3269.0 frames 7.0
+weak toc search n 10 react 202.1 content 565.7 ui_block 235.8 max_build 30.1 lag_run 28.6 lag_wait 191.1 ui_cpu 1223.5 rebuilds 5832.5 frames 20.0
+weak back after jump n 10 react 499.1 content 499.1 ui_block 391.6 max_build 199.8 lag_run 46.2 lag_wait 327.4 ui_cpu 1128.7 rebuilds 7602.0 frames 3.0
+weak search result jump n 10 react 159.7 content 159.7 ui_block 98.6 max_build 17.9 lag_run 9.1 lag_wait 78.9 ui_cpu 1076.9 rebuilds 5222.5 frames 6.5
+weak next chapter n 10 react 192.9 content 192.9 ui_block 213.2 max_build 99.8 lag_run 26.7 lag_wait 174.1 ui_cpu 1118.8 rebuilds 13472.0 frames 13.0
+weak next segment n 10 react 232.1 content 232.1 ui_block 275.0 max_build 115.0 lag_run 29.5 lag_wait 205.7 ui_cpu 1194.1 rebuilds 15150.0 frames 13.0
