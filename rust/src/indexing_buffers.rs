@@ -149,6 +149,7 @@ pub(crate) fn preparation_cpu<T: Send>(
         rayon::ThreadPoolBuilder::new()
             .num_threads(threads)
             .thread_name(move |index| format!("otzaria-prepare-{threads}-{index}"))
+            .start_handler(|_| crate::thread_priority::lower_current_thread_priority())
             .build()
     })?;
     Ok(pool.install(prepare))

@@ -87,6 +87,7 @@ mod library_indexing;
 mod library_indexing_tests;
 mod memory_budget;
 mod sqlite_host;
+mod thread_priority;
 // רג'קס מהמשתמש (`/…/`): ניתוח, קמפול מוגבל-גודל וחיפוש שורות — מחוץ ל-crate::api כדי ש-FRB
 // לא ינסה לגזור לו bindings.
 #[cfg(test)]

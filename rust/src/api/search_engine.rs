@@ -16555,6 +16555,7 @@ impl SearchEngine {
                 .num_worker_threads(budget.threads)
                 .memory_budget_per_thread(budget.heap_bytes / budget.threads)
                 .num_merge_threads(budget.merge_threads)
+                .thread_start(crate::thread_priority::lower_current_thread_priority)
                 .build(),
         )?;
         crate::indexing_buffers::cleanup_abandoned(&self.index_path);
