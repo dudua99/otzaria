@@ -14,3 +14,10 @@ next: coordinator decision on F (a)/(b); then count test (2 clicks same chapter 
 
 takeover: 2026-12-24T15:07:09Z from 337a7a50dc834692ca5aa38fc1c0284f36f4f445 by otzaria worker 99-U1 (coordinator decision on F (b) given 24.12 16:45 IL in notes/btn-comm3.md)
 next: implement F (b) skip in _onLoadAllLinksForIndices + count test; then C, D
+
+heartbeat: 2026-12-24T15:15:06Z (99-U1)
+done so far (99-U1):
+- F (b) implemented on perf/commentators-tab-same-chapter-btn-comm3 @ d40dee438 (base upstream/dev 321f6da86): commit 2e97b0d6d test, d40dee438 fix (_holdsAllTargetLinksFor helper next to _isLinksWindowSufficient + early return in _onLoadAllLinksForIndices).
+- test/text_book/bloc/commentators_tab_same_chapter_links_test.dart: 7 tests pass; on dev 2 fail (5 clicks same chapter = 5 reads on dev, 1 with fix).
+- Finding: commentaries-below mode (showSplitView false) -> each click starts the reader's own shown-target load (_onSelectionEvent _isCommentariesBelowMode branch) which REPLACES the all-target links -> the tab must reload (skip never happens there; unchanged). Default splitedView=true -> skip applies.
+next: equality on real v44 (200 clicked lines, 3 books), merge-tree vs open PRs, related suites, analyze; then C, D.
