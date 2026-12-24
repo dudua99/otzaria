@@ -4,3 +4,5 @@ started: 2026-12-24T06:29:19Z
 instructions: WORKER.md + notes/round24.md + notes/p24-leaks.md
 wip: wip/fix-p24-leaks (none yet)
 next: read notes, scout
+heartbeat 2026-12-24T06:30:24Z: step 1 running: full test/ with LeakTesting.enable() (notDisposed, creation stacks) via local uncommitted change in test/flutter_test_config.dart (reporter writes leaks yaml to /tmp/w/leaks). Re-run: add LeakTesting.enable(); settings.withTrackedAll().withCreationStackTrace().withIgnored(allNotGCed:true); collectedLeaksReporter dumps leaks.toYaml; flutter test -j 4 test.
+next: parse yaml: group by class + first package:otzaria/ frame; classify a/b/c
