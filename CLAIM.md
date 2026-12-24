@@ -8,3 +8,4 @@ heartbeat: 2026-12-24T18:13:50Z
 done so far: env set up (flutter 3.50.1 ~/sdk, setup_linux_probe_env.sh, v44 library); worktrees /tmp/w/pbase=cd5783445, /tmp/w/pbr=168c68a7e + tool/perf_probe,integration_test from perf/action-probe-btn 6c34de0b1 + tabs_test.dart from prbody/btn-tabs2-fix
 running: /tmp/w/build.sh (profile build of both + warmup 'switch tab 3'), then A/B 'switch tab 3' normal 5+5 alternating (branch first in half the pairs) with --no-build --count-builds
 next: A/B normal, then weak 3+3 'switch tab 3,switch tab 15', then prbody/btn-tabs2-qa
+heartbeat: 2026-12-24T18:22:29Z (loop)
