@@ -27,3 +27,4 @@ progress 2026-12-24T19:25:14Z:
 - counts normal 3+3 (qa_timing_test.dart --count-builds): open ברכות 12,682 vs 12,672 widgets (no growth; SmartTextWidget 120=120); line click 3,011 -> 1,600 (SmartTextWidget 31 -> 1); right click 3,440 -> 2,047 (30 -> 0). qa-local/t/count-*
 - weak 3+3 done (qa-local/t/weak-*.tsv): SA ui_cpu 11,012 -> 9,068 (-18%), max_build 104 -> 81; ברכות ui_cpu 8,198 -> 7,652 (-7%); clicks within noise. Rounds 4-5 running (/work/seq-more.sh), then branch equality on ברכות|SA|בראשית|שבת (A+B)
 next: med.py over 5+5, equality result, prbody/btn-reader3-qa
+heartbeat: 2026-12-24T19:26:01Z (loop)
