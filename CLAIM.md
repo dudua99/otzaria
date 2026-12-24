@@ -8,3 +8,4 @@ wip: wip/qa2-btn-click300 (continue, fast-forward)
 progress 2026-12-24T16:09:54Z: env set up here (probe env, flutter 3.50.1, real library fetched), one worktree 631751877 + perf/action-probe-btn tool files + xdo300_test.dart (5eed892cb); building profile; next: weak 100-200 real double clicks branch, then swap the 9 files to cd5783445 and run dev
 heartbeat 2026-12-24T16:22:01Z: weak branch run 1 at ~60/100 all ok; chain.sh queues dev 100, branch +100, dev +100 (logs /tmp/w/xdo)
 heartbeat 2026-12-24T16:35:40Z: branch weak 100/100 (wip e837dccc1); dev weak running
+heartbeat 2026-12-24T16:49:07Z: branch 100/100, dev 99/100 (wip 5a6cec197); round 2 running; BODY draft in progress
