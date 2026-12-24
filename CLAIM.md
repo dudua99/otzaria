@@ -19,3 +19,4 @@ done so far:
 - rejected: plugin per-line sync (syncReaderSectionForPlugins) costs <1 ms per action (instrumented)
 - finding: on open, ~11 TextBookLoaded emissions after Loaded (divineNames, contentVersion x3, shownCommentators x2, heCategories, links, commentators, activeCommentators, linksLoading); lines built 179 for 38 distinct lines (~4.7x)
 next: frame build ms per pass (instr3) -> decide whether merging/avoiding passes is a measurable win; then the 100 ms busy-loop proof on 'font bigger'
+heartbeat: 2026-12-24T10:05:34Z (loop)
