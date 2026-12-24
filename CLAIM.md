@@ -13,3 +13,4 @@ next: build the real Linux app (SHOTS.md §1) or use prbody/btn-harness-fix when
 takeover: 2026-12-24T07:39:06Z from 1441a135d0e342a236cbf3fb69d85781c12c0616 by 99-U8 (session 07:05Z; has Linux build env (SHOTS.md §1 done, WPE ok) + library v44 at ~/.local/share/otzaria/books)
 next: fetch wip/fix-btn-idle, profile build of dev, measure idle CPU per thread via /proc + local timing counters for candidates #1-#3
 heartbeat 2026-12-24T07:41:03Z: building profile Linux app of dev 4d8293300 (scratch build_profile.sh = SHOTS.md env + 'flutter build linux --profile'); probe = idle_probe.py (per-thread CPU from /proc per phase: launch 60s, idle 600s, hidden 300s). Both will be pushed to wip.
+heartbeat 2026-12-24T07:52:47Z: dev profile idle probe running (launch 60s: 15.3 s CPU, mostly llvmpipe raster). next: instrumented build (local QA-IDLE-PROBE zone timer hook) + same probe
