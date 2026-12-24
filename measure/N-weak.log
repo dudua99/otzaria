@@ -1,0 +1,67 @@
+scenario=integration_test/action_probe/notes_test.dart cpu=weak (cgroup-v1 cpu.cfs_quota_us=40000/100000 cpuset=0 memory=4G; raster thread and LP_NUM_THREADS=3 llvmpipe workers outside the quota (cpus 1-3)) data=real release=v44-20261218123905 runs=3 warm=1
+machine: 4 cpus,  Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+commit: f1509e6861b2ccab062f6a3bdd088bc9656d93a2 dirty=yes
+run 1: exit 0 after 45 s (log /tmp/w/notes-m/N-weak.work/run-1/app.log)
+  [action-probe] 22:42:58.811 app up in 1498 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu/action_probe_weak; calibration 203.8 ms, library /tmp/w/notes-m/N-weak.work/run-1/home/.local/share/otzaria/books
+  [action-probe] 22:43:10.868 semantics enabled: true
+  [action-probe] 22:43:10.868 idle 2 s: 0 frames; builds: 
+  [action-probe] 22:43:10.869 notes manager open: setup
+  [action-probe] 22:43:12.166 notes manager open: act
+  [action-probe] 22:43:29.521 notes manager open cold#0 reaction=299.846 content=428.3 quiet=null block=77.206 cpu=2790.0 lag=77.206@616.709 run=4.233 wait=53.137 throttled=34.157 ui_cpu=983.552 build=63.004 raster=210.169 
+  [action-probe] 22:43:29.524 notes manager open: setup
+  [action-probe] 22:43:30.559 notes manager open: act
+  [action-probe] 22:43:34.115 notes manager open warm#1 reaction=164.278 content=285.676 quiet=2059.685 block=70.892 cpu=2170.0 lag=70.892@820.438 run=5.262 wait=64.804 throttled=58.924 ui_cpu=229.647 build=46.513 raster=124.613 
+  [action-probe] 22:43:34.190 print dialog open: setup
+  [action-probe] 22:43:37.794 print dialog open: act
+  [action-probe] 22:43:37.905 screen texts: בראשית | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות
+  [action-probe] 22:43:37.906 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) · נוכחי: שולחן עבודה 1 | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה
+  [action-probe] 22:43:37.990 print dialog open cold#0 reaction=null content=null quiet=null block=0.0 cpu=50.0 lag=0.0@0.0 run=0.0 wait=0.0 throttled=0.0 ui_cpu=2.083 build=0.0 raster=0.0 Bad state: No element
+  [action-probe] 22:43:37.992 print dialog open: setup
+  [action-probe] 22:43:40.894 print dialog open: act
+  [action-probe] 22:43:40.916 screen texts: בראשית | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות
+  [action-probe] 22:43:40.917 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) · נוכחי: שולחן עבודה 1 | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה
+  [action-probe] 22:43:41.090 print dialog open warm#1 reaction=null content=null quiet=null block=0.0 cpu=20.0 lag=0.0@0.0 run=0.0 wait=0.0 throttled=0.0 ui_cpu=2.127 build=0.0 raster=0.0 Bad state: No element
+  [action-probe] 22:43:41.093 done
+run 2: exit 0 after 53 s (log /tmp/w/notes-m/N-weak.work/run-2/app.log)
+  [action-probe] 22:43:44.104 app up in 1612 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu/action_probe_weak; calibration 268.7 ms, library /tmp/w/notes-m/N-weak.work/run-2/home/.local/share/otzaria/books
+  [action-probe] 22:43:56.162 semantics enabled: true
+  [action-probe] 22:43:56.162 idle 2 s: 0 frames; builds: 
+  [action-probe] 22:43:56.164 notes manager open: setup
+  [action-probe] 22:43:57.393 notes manager open: act
+  [action-probe] 22:44:09.394 notes manager open cold#0 reaction=299.461 content=418.928 quiet=10696.186 block=75.763 cpu=2440.0 lag=75.763@855.801 run=9.536 wait=67.091 throttled=58.168 ui_cpu=714.001 build=18.254 raster=208.938 
+  [action-probe] 22:44:09.396 notes manager open: setup
+  [action-probe] 22:44:10.587 notes manager open: act
+  [action-probe] 22:44:27.123 notes manager open warm#1 reaction=497.12 content=604.406 quiet=null block=306.738 cpu=3090.0 lag=306.738@308.738 run=41.524 wait=256.135 throttled=177.673 ui_cpu=972.397 build=77.125 raster=108.109 
+  [action-probe] 22:44:27.127 print dialog open: setup
+  [action-probe] 22:44:30.594 print dialog open: act
+  [action-probe] 22:44:30.616 screen texts: בראשית | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות
+  [action-probe] 22:44:30.703 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) · נוכחי: שולחן עבודה 1 | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה
+  [action-probe] 22:44:30.798 print dialog open cold#0 reaction=null content=null quiet=null block=0.0 cpu=60.0 lag=0.0@0.0 run=0.0 wait=0.0 throttled=0.0 ui_cpu=15.308 build=0.0 raster=0.0 Bad state: No element
+  [action-probe] 22:44:30.800 print dialog open: setup
+  [action-probe] 22:44:33.788 print dialog open: act
+  [action-probe] 22:44:33.897 screen texts: בראשית | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות
+  [action-probe] 22:44:33.907 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) · נוכחי: שולחן עבודה 1 | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה
+  [action-probe] 22:44:34.102 print dialog open warm#1 reaction=null content=null quiet=null block=0.0 cpu=40.0 lag=0.0@0.0 run=0.0 wait=0.0 throttled=0.0 ui_cpu=5.517 build=0.0 raster=0.0 Bad state: No element
+  [action-probe] 22:44:34.105 done
+run 3: exit 0 after 58 s (log /tmp/w/notes-m/N-weak.work/run-3/app.log)
+  [action-probe] 22:44:37.093 app up in 1683 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu/action_probe_weak; calibration 215.5 ms, library /tmp/w/notes-m/N-weak.work/run-3/home/.local/share/otzaria/books
+  [action-probe] 22:44:49.149 semantics enabled: true
+  [action-probe] 22:44:49.150 idle 2 s: 0 frames; builds: 
+  [action-probe] 22:44:49.151 notes manager open: setup
+  [action-probe] 22:44:50.515 notes manager open: act
+  [action-probe] 22:45:07.209 notes manager open cold#0 reaction=355.125 content=493.826 quiet=null block=106.847 cpu=2940.0 lag=106.847@108.847 run=22.257 wait=83.885 throttled=66.189 ui_cpu=1057.867 build=23.802 raster=215.694 
+  [action-probe] 22:45:07.286 notes manager open: setup
+  [action-probe] 22:45:08.869 notes manager open: act
+  [action-probe] 22:45:25.316 notes manager open warm#1 reaction=301.885 content=420.646 quiet=null block=167.826 cpu=3480.0 lag=167.826@169.826 run=24.288 wait=7.074 throttled=0.0 ui_cpu=1054.284 build=14.32 raster=118.668 
+  [action-probe] 22:45:25.410 print dialog open: setup
+  [action-probe] 22:45:28.198 print dialog open: act
+  [action-probe] 22:45:28.410 screen texts: בראשית | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות
+  [action-probe] 22:45:28.420 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) · נוכחי: שולחן עבודה 1 | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה
+  [action-probe] 22:45:28.990 print dialog open cold#0 reaction=null content=null quiet=null block=0.0 cpu=90.0 lag=0.0@0.0 run=0.0 wait=0.0 throttled=0.0 ui_cpu=6.787 build=0.0 raster=0.0 Bad state: No element
+  [action-probe] 22:45:28.992 print dialog open: setup
+  [action-probe] 22:45:32.290 print dialog open: act
+  [action-probe] 22:45:32.391 screen texts: בראשית | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות
+  [action-probe] 22:45:32.396 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) · נוכחי: שולחן עבודה 1 | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה
+  [action-probe] 22:45:32.490 print dialog open warm#1 reaction=null content=null quiet=null block=0.0 cpu=30.0 lag=0.0@0.0 run=0.0 wait=0.0 throttled=0.0 ui_cpu=4.427 build=0.0 raster=0.0 Bad state: No element
+  [action-probe] 22:45:32.503 done
+results: /tmp/w/notes-m/N-weak.tsv

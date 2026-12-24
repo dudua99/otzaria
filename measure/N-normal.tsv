@@ -1,0 +1,13 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	36.8	notes manager open	cold	0	210.8	311.5		44.4	5	5	5		3330.0	749.8	0	92	47708	14744		44.4	528.0	11.0	13.3	0.0	1075.3	14.8	166.3	0
+normal	1	36.8	notes manager open	warm	1	168.5	253.7		46.2	5	5	5		3320.0	757.5	0	8	47706	14732		46.2	48.2	24.1	22.3	0.0	1144.4	12.7	117.6	0
+normal	1	36.8	print dialog open	cold	0				0.0	0	0	0		160.0	918.0	0	4	220	4	Bad state: No element	0.0	0.0	0.0	0.0	0.0	13.3	0.0	0.0	0
+normal	1	36.8	print dialog open	warm	1				0.0	0	0	0		10.0	901.7	0	0	215	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	2.2	0.0	0.0	0
+normal	2	37.4	notes manager open	cold	0	210.0	326.2	13586.0	27.3	4	4	4		2810.0	745.2	0	84	43876	13538		27.3	459.3	3.8	3.1	0.0	996.5	19.3	173.7	0
+normal	2	37.4	notes manager open	warm	1	126.3	216.6		28.8	5	5	5		3080.0	751.0	0	52	47786	14767		28.8	30.8	19.9	4.0	0.0	1121.5	10.8	121.7	0
+normal	2	37.4	print dialog open	cold	0				0.0	0	0	0		10.0	829.0	0	4	219	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	2.2	0.0	0.0	0
+normal	2	37.4	print dialog open	warm	1				0.0	0	0	0		0.0	870.8	0	0	215	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	2.5	0.0	0.0	0
+normal	3	38.9	notes manager open	cold	0	246.6	365.2	8075.8	34.7	4	4	4		2510.0	740.0	0	88	26158	8118		34.7	36.7	26.2	0.1	0.0	697.5	21.2	188.0	0
+normal	3	38.9	notes manager open	warm	1	177.9	275.5		43.5	5	5	5		3380.0	757.8	0	44	47531	14759		43.5	67.3	23.0	20.0	0.0	1150.9	28.4	104.9	0
+normal	3	38.9	print dialog open	cold	0				0.0	0	0	0		150.0	899.2	0	4	216	4	Bad state: No element	0.0	0.0	0.0	0.0	0.0	7.7	0.0	0.0	0
+normal	3	38.9	print dialog open	warm	1				0.0	0	0	0		10.0	887.8	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	1.0	0.0	0.0	0

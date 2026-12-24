@@ -40,7 +40,7 @@ lib/personal_notes/utils/personal_note_source_link.dart	65	no	-
 lib/personal_notes/utils/personal_note_source_selection.dart	26	no	-
 lib/personal_notes/utils/personal_notes_book_key.dart	220	no	-
 lib/personal_notes/utils/personal_notes_filter.dart	78	no	-
-lib/personal_notes/view/personal_notes_screen.dart	1992	no	-
+lib/personal_notes/view/personal_notes_screen.dart	1992	part (125-260, 1025-1060)	LEAD: didChangeDependencies (143) drops _notesTree, and _buildNotesTree (1033) recomputes personalNotesCategoryCounts over the whole library tree (~8,400 books) on every inherited change (theme, MediaQuery on resize) and every catalog refresh (208, 290, 1170) - measure on weak; open = initState -> _loadBooks -> catalog() + query() (204, 216)
 lib/personal_notes/widgets/commentary_notes_section.dart	141	no	-
 lib/personal_notes/widgets/inline_note_editor.dart	568	no	-
 lib/personal_notes/widgets/note_delta_preview.dart	183	no	-
