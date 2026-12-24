@@ -42,3 +42,4 @@ heartbeat: 2026-12-24T13:58:01Z
 - pushed perf/in-book-search-scan-btn-search2 @4f51d466c (clean 4 commits, same tree as wip 9536d170e+fixup)
 - prbody draft ready locally (BODY/VERDICT/FILES/ACTIONS/harness); waiting for suite2 (/root/w/suite2.log)
 next: suite2 result into VERDICT, optional weak-like run (cpulimit 40% 1 core) of first_test, push prbody/btn-search2-fix
+done: prbody/btn-search2-fix 3228de2836268ffb61ba451ea5cde4dd70b78d82 (READY, PARTIAL unit: section A only; branch perf/in-book-search-scan-btn-search2 @4f51d466c) 2026-12-24T14:29:14Z
