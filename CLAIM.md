@@ -12,3 +12,4 @@ progress 2026-12-24T00:14:52Z:
 done so far: own tests: 4 review points FAIL on b212c3943 (all 4) and PASS on a05d1cec0; dev behaviours (close during Loading, reopen twice, Esc, failure during refresh, no-provider reuse) same on dev and branch; flicker test fails on dev only. Observation: Enter 50ms after a personal-books refresh opens first row on branch, selected row on dev (dev also opens first after debounce) -> note only.
 running: full suites both sides (/tmp/claude-0/qa/suite.sh <dir> <log>), -j 1
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs #7911 #8068 #8106 #8147, real Linux app per notes/linuxshots/SHOTS.md
+heartbeat: 2026-12-24T00:29:55Z (loop)
