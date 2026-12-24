@@ -12,3 +12,9 @@ next: measure send cost on a big v44 book (harness), then lib/search handlers le
 progress 2026-12-24T20:21:05Z: profile build OK (note: prepare_native_build_dependencies made CMakeCache with CMAKE_INSTALL_PREFIX=/usr/local -> bundle missing; fixed by setting it to build/linux/x64/profile/bundle). Probe running: /tmp/w/run1.sh = search4_test.dart (8 in-book actions: open pane, key small/big, next result, whole-word off, regex, clear, close) normal x3 warm2, --count-builds x1, weak x2.
 - rejected: SendPort.send of 88k lines to the search worker = 2-4 ms (strings shared in the isolate group)
 next: read probe TSVs, take apart the slowest in-book action
+progress 2026-12-24T20:50:40Z:
+- FINDING: in-book user regex (/…/) in a big book = 5.5-7.2 s, ui_cpu 4.1 s (normal). Split (instrumented, מיקרופדיה תלמודית 88,183 lines, /אלהים\S*/): clean 0.65 s + engine findMatches 1.8 s + 688 yields (every 128 lines, section_search_utils.dart searchMatchesInContent) waiting 4.0 s.
+- fix: yield by 8 ms of work instead of 128 lines -> 4.6-4.9 s. Branch perf/in-book-regex-slices-btn-search4 (from upstream/dev bc2977131): d3eadb802 test, c7f752195 change; pushed as wip/fix-btn-search4-branch. 4 tests pass.
+- scenario: wip/fix-btn-search4 (search4_test.dart); measuring binary = combined btn-search2 branch + instr (/tmp/w/instr.diff + S4T_BUDGET_US env switch)
+- series running: /tmp/w/series.sh (normal 5 pairs interleaved b0/b8000, weak 4 pairs)
+next: finish series, equality on 200+ regex/book cases (results do not depend on yield points by construction), suite, prbody
