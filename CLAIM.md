@@ -23,3 +23,4 @@ heartbeat: 2026-12-24T15:46:40Z (loop, embedding running)
 heartbeat: 2026-12-24T16:01:42Z (loop, embedding running)
 heartbeat: 2026-12-24T16:05:11Z wip d6822f8: bound (SQ8 today=1.0; SQ8 resid+rand rot 0.19; best SQ6 2.40) and mixed widths (smart encoder, pca: 208 B 1.16x, 224 B 1.01x) saved. Running encB, rabitq; next mixedR then recall on test queries.
 heartbeat: 2026-12-24T16:16:44Z (loop, embedding running)
+heartbeat: 2026-12-24T16:25:32Z wip d56d6d6: recall done. No smaller code passes (mixed 232/240 pca: filtered r@10 -0.28 pt +-0.26); same size: random rotation + score-error encoder SQ8 +0.58 pt r@10 (CI 0.26). Running mixedPR (pca widths + inner random rotation); next: write prbody.
