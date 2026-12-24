@@ -24,3 +24,4 @@ done so far:
 - probe (normal, 1 launch, warm 2): open panel block 43-111 ms, 7,888 widgets; choose commentator 42-108 ms, 10,775 widgets; all commentators 70-138 ms, 12,758; scroll all 67-173 ms, 7,586; open commentary tab 58-103 ms, 7,647; columns view 156-176 ms, 12,779; tzurat hadaf not offered for ברכות in this data (menu entry missing)
 - tool fixes (local): run_action_probe.sh stamp includes untracked scenario+engine content; probe logs built widget types per builds sample; choose commentator uses a visible tile (Onkelos)
 next: per-type rebuild breakdown (run4) to find what a commentator toggle rebuilds; then decide candidate B or SCOUT DONE
+heartbeat: 2026-12-24T10:13:23Z (loop)
