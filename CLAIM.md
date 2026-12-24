@@ -24,3 +24,9 @@ next: wait /root/w/measure2.sh (r3 normal timings, equality 200 places, weak bot
 heartbeat: 2026-12-24T13:55:00Z (loop)
 heartbeat: 2026-12-24T14:10:02Z (loop)
 heartbeat: 2026-12-24T14:25:05Z (loop)
+heartbeat: 2026-12-24T14:32:56Z
+wip: wip/fix-btn-reader3 1cc2ff1ae
+- r3 normal timings (5 launches): within noise vs dev (ui_cpu ברכות 10,884->10,803 ms, שו"ע 13,645->12,950; max_build 56->59, 54->47)
+- related tests 85 files: 1,280 pass 0 fail on 63ebf511d
+- equality scenario fixed (needs nav tap after AddTab); running 200 places on 63ebf511d
+next: weak 5 launches r3 then dev: run_action_probe.sh --scenario integration_test/action_probe/reader3_scroll_test.dart --cpu weak --runs 5 --warm 0 --only 'scroll gemara,scroll shulchan aruch'; then prbody/btn-reader3-fix (draft results/BODY-draft.md)
