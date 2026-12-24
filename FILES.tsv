@@ -1,0 +1,31 @@
+file	lines	read	found
+lib/text_book/view/toc_expansion_settings.dart	44	yes	-
+lib/text_book/view/toc_filter.dart	186	yes	filter memoized per book+query in TocViewer; one pass + sort of kept rows: fine
+lib/text_book/view/toc_navigator_internals.dart	179	yes	path lookup / flatten cached per roots (Expando): fine
+lib/text_book/view/toc_navigator_screen.dart	744	yes (btn-nav3: 200-744)	memoized display/flat data, ValueNotifier for the active row, rows reused while selection unchanged. LEAD: toc search on weak max_build 78-88 ms for ~5,842 widgets of the filtered rows (debounce 220 ms by design) -> next
+lib/text_book/view/alt_toc_sidebar_view.dart	1339	handlers only	file in #8046 hunks: not changed | btn-nav2: not read further in this unit (next)
+lib/text_book/view/text_book_search_screen.dart	1372	partial (300-640, handlers)	_ensureContent -> contentLoader re-read the whole book (fixed in text_book_screen.dart); file in #8046/#7939 hunks | btn-nav2: not read further in this unit (next)
+lib/text_book/utils/section_search_utils.dart	1152	partial	in-book search worker: belongs to btn-search4 (queue), not read further here
+lib/text_book/utils/reading_position.dart	364	partial (btn-nav3: 130-215 + loops)	per scroll position update: filters/sorts the ~10-40 visible items only: fine
+lib/text_book/utils/reading_segment_navigation.dart	156	yes (btn-nav3: 80-156)	scrollToSourceLine: one jump + one settle jump after long lines are built: fine
+lib/text_book/companion/companion_book_sync.dart	407	yes (btn-nav3: 120-407)	memo per base line (_companionByBase), Expando indexes per TOC list; baseLinksNear folds linksByLine keys once per heading hit (microseconds): fine
+lib/text_book/companion/companion_books.dart	185	loops only	library walk only when a companion tab is created: fine | btn-nav2: not read further in this unit (next)
+lib/text_book/companion/tur_shulchan_aruch.dart	296	partial (btn-nav3: loops/awaits)	findTurShulchanAruchPairs once per tab with the companion lookup (text_book_screen _resolveCompanionPdf): fine
+lib/book_common/view/parallel_editions_action.dart	60	yes	click opens a tab, no I/O: fine
+lib/library/services/parallel_editions_service.dart	250	yes (btn-nav3: 73-140)	find() once per tab after the content loaded (_hasResolvedCompanionPdf): fine
+lib/utils/text/html_link_handler.dart	663	no	pattern 1 site (line 458) belongs to btn-toc | btn-nav2: not read further in this unit (next)
+lib/tzurat_hadaf/utils/talmud_daf_locator.dart	230	no	pattern 1 site (line 144) belongs to btn-toc | btn-nav2: not read further in this unit (next)
+lib/text_book/view/widgets/reader_back_button.dart	88	yes (btn-nav3)	ValueListenableBuilder on history ends; goBack = scroll path; probed N9: fine
+lib/text_book/view/split_book_next_part_button.dart	357	partial (btn-nav3: 1-160)	previous part reads the whole part text to count lines (splitBookPartLastLine) — only Tanach parts (~1-2k lines): negligible, fine
+lib/widgets/lists/jump_aware_item_scroll_controller.dart	70	yes (btn-nav3)	listener fan-out before jumps: fine (note: scrollTo does not forward opacityAnimationWeights — not perf)
+lib/text_book/view/reading_viewport/line_scroll_controller.dart	921	no	file in #7939 hunks | btn-nav2: not read further in this unit (next)
+lib/text_book/view/reading_viewport/reading_scrollbar_label.dart	15	yes	-
+lib/book_common/utils/toc_open_menu.dart	62	yes	tab/window open, no I/O before it: fine
+lib/text_book/view/text_book_screen.dart	(nav lines 962, 1240-1330, 1985-2020, 3025-3110)	partial	contentLoader of the in-book search: FIXED | btn-nav2: not read further in this unit (next)
+lib/text_book/view/combined_view/combined_book_screen.dart	4462	partial (btn-nav4: 2980-3240 buildOuterList + item cache, 3244-3676 buildExpansiomTile, 4089-4235 _readerLineContext/_lineHtml/_hasCommentaries/build)	btn-nav4: build() clears _readerItems on every CombinedView rebuild (1st layer); buildOuterList clears on contentVersion/loadedLineFlags/links identity (2nd layer, hunk of #8205 + perf/side-pane-reader-rebuild-btn-nav2). Items depend on neighbour lines (searchResultNeighbour +-1, sectionSourceLine scans forward over empty lines, sourceAt via linksByLine of another line) and on _sectionMarkersByLine set by setState in _loadSectionMarkers: a line-scoped cache must cover all of these
+lib/text_book/bloc/text_book_bloc.dart	~4000	partial (btn-nav4: 440-540 releases, 2700-2850 content ranges, 3270-3420 _loadContentRangeInBackground/_warmContentCacheInBackground, 3740-3840 _onUpdateLinks)	opening tail on weak: ApplyBookContentRange x2 (+0.6 s) + ApplyBookContentRanges (+1.0 s, warming already batched) + _ApplyLinksWindow; nothing to drop: the text of the rest of the book and the links are needed
+lib/text_book/utils/reading_segment_navigation.dart	156	yes (btn-nav4: 1-156)	scrollToSourceLine: one animated scroll + one settle jump: fine (2,101 widgets on weak)
+lib/text_book/utils/reader_build_policy.dart	~60	yes	shouldRebuildReader / IgnoringSelection: fine
+lib/text_book/utils/section_source_links.dart	~140	partial (47-130)	sectionSourceLine scans forward from a heading until the first non-empty line: a non-local dependency of a heading item
+lib/text_book/view/reader_line/reader_line_spec.dart	~320	partial (230-300)	buildReaderLineSpec reads content of line +-1 for search results (searchResultNeighbour)
+lib/text_book/view/text_book_screen.dart (btn-nav4 lines 2310-2425)	-	partial	_scrollByLines: UpdateSelectedIndex + scrollToLine 300 ms: fine

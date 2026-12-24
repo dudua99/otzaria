@@ -1,0 +1,8 @@
+weak dev+8205 (old setup, click in the opening tail) next chapter n 2 reaction 100.8 content 100.8 ui_cpu 245.4 max_build 85.2 lag_run 24.2 lag_wait 171.4 frames 15.5 rebuilds 10824
+weak dev+8205 (old setup, click in the opening tail) next segment n 2 reaction 136.1 content 136.1 ui_cpu 213.8 max_build 88.2 lag_run 30.1 lag_wait 306.3 frames 14.0 rebuilds 14307
+weak dev+8205 (repaired setup: book settled) next chapter n 6 reaction 108.9 content 108.9 ui_cpu 110.6 max_build 4.0 lag_run 8.1 lag_wait 69.8 frames 7.0 rebuilds 2004/2004
+weak dev+8205 (repaired setup: book settled) next segment n 6 reaction 88.7 content 88.7 ui_cpu 100.8 max_build 4.3 lag_run 4.2 lag_wait 65.4 frames 7.0 rebuilds 2101/2101
+normal dev+8205 (repaired setup) next chapter n 6 reaction 86.8 content 86.8 ui_cpu 128.6 max_build 4.2 lag_run 6.2 lag_wait 5.9 frames 8.0 rebuilds 2046/2014
+normal dev+8205 (repaired setup) next segment n 6 reaction 82.1 content 82.1 ui_cpu 118.7 max_build 4.2 lag_run 3.0 lag_wait 6.3 frames 8.0 rebuilds 2133/2133
+weak dev+8205 open text book n 6 reaction 126.3 content 312.1 ui_cpu 493.1 max_build 97.5 lag_run 18.6 lag_wait 168.9 frames 20.5 rebuilds 23836/20397
+weak LOCAL EXPERIMENT (reader list keeps lines on content ranges/links) open text book n 6 reaction 144.3 content 307.9 ui_cpu 550.8 max_build 109.2 lag_run 24.4 lag_wait 216.3 frames 22.0 rebuilds 21200/21194

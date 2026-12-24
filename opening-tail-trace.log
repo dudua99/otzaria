@@ -1,0 +1,85 @@
+NAV4DBG 2026-12-24T20:31:53.415447 LoadContent -> TextBookLoading diff=[]
+NAV4DBG 2026-12-24T20:31:54.163145 LoadContent -> TextBookLoaded diff=[]
+NAV4DBG 2026-12-24T20:31:54.169802 ApplyBookContentRange -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:31:54.236748 sel=null vis=0
+NAV4DBG clear prev=true notes=false vp=true links=false lbl=false toc=false flags=false
+NAV4DBG 2026-12-24T20:31:54.661852 UpdateVisibleIndecies -> TextBookLoaded diff=[36]
+NAV4DBG 2026-12-24T20:31:54.662585 UpdateShownCommentators -> TextBookLoaded diff=[26]
+NAV4DBG 2026-12-24T20:31:54.739261 UpdateDivineNames -> TextBookLoaded diff=[17]
+NAV4DBG outer 2026-12-24T20:31:54.946250 sel=null vis=0
+NAV4DBG outer 2026-12-24T20:31:54.972504 sel=null vis=0
+NAV4DBG 2026-12-24T20:31:55.066437 UpdateVisibleIndecies -> TextBookLoaded diff=[36]
+NAV4DBG 2026-12-24T20:31:55.870914 UpdateSelectedIndex -> TextBookLoaded diff=[37, 40]
+NAV4DBG 2026-12-24T20:31:55.871095 UpdateVisibleIndecies -> TextBookLoaded diff=[36, 54]
+NAV4DBG outer 2026-12-24T20:31:55.940649 sel=1 vis=1
+NAV4DBG 2026-12-24T20:31:56.266798 UpdateVisibleIndecies -> TextBookLoaded diff=[36]
+NAV4DBG 2026-12-24T20:31:56.855391 ApplyBookContentRange -> TextBookLoaded diff=[5]
+NAV4DBG 2026-12-24T20:31:56.856061 UpdateResolvedBookId -> TextBookLoaded diff=[2]
+NAV4DBG 2026-12-24T20:31:56.869711 ApplyBookContentRange -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:31:56.947867 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=false lbl=false toc=false flags=true
+NAV4DBG 2026-12-24T20:31:57.049918 UpdateAvailableCommentators -> TextBookLoaded diff=[16, 19, 21, 22, 23]
+NAV4DBG 2026-12-24T20:31:57.050206 _ApplyLinksWindow -> TextBookLoaded diff=[24, 60]
+NAV4DBG outer 2026-12-24T20:31:57.061993 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=true lbl=true toc=false flags=false
+NAV4DBG 2026-12-24T20:31:57.450345 ApplyBookContentRanges -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:31:57.459386 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=false lbl=false toc=false flags=true
+NAV4DBG 2026-12-24T20:32:00.054897 LoadContent -> TextBookLoading diff=[]
+NAV4DBG 2026-12-24T20:32:00.274920 LoadContent -> TextBookLoaded diff=[]
+NAV4DBG 2026-12-24T20:32:00.275634 UpdateDivineNames -> TextBookLoaded diff=[17]
+NAV4DBG 2026-12-24T20:32:00.335610 ApplyBookContentRange -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:32:00.362758 sel=null vis=0
+NAV4DBG clear prev=true notes=false vp=true links=false lbl=false toc=false flags=false
+NAV4DBG 2026-12-24T20:32:00.465603 UpdateVisibleIndecies -> TextBookLoaded diff=[36]
+NAV4DBG 2026-12-24T20:32:00.466 UpdateShownCommentators -> TextBookLoaded diff=[26]
+NAV4DBG outer 2026-12-24T20:32:00.565789 sel=null vis=0
+NAV4DBG outer 2026-12-24T20:32:00.664433 sel=null vis=0
+NAV4DBG 2026-12-24T20:32:00.674026 UpdateVisibleIndecies -> TextBookLoaded diff=[36]
+NAV4DBG 2026-12-24T20:32:01.351192 UpdateSelectedIndex -> TextBookLoaded diff=[37, 40]
+NAV4DBG 2026-12-24T20:32:01.351321 UpdateVisibleIndecies -> TextBookLoaded diff=[36, 54]
+NAV4DBG outer 2026-12-24T20:32:01.359310 sel=1 vis=1
+NAV4DBG 2026-12-24T20:32:01.756429 UpdateVisibleIndecies -> TextBookLoaded diff=[36]
+NAV4DBG 2026-12-24T20:32:02.366991 UpdateAvailableCommentators -> TextBookLoaded diff=[16, 19, 21, 22, 23]
+NAV4DBG 2026-12-24T20:32:02.367428 ApplyBookContentRange -> TextBookLoaded diff=[5]
+NAV4DBG 2026-12-24T20:32:02.367793 UpdateResolvedBookId -> TextBookLoaded diff=[2]
+NAV4DBG outer 2026-12-24T20:32:02.443288 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=false lbl=false toc=false flags=true
+NAV4DBG 2026-12-24T20:32:02.465143 ApplyBookContentRange -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:32:02.473342 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=false lbl=false toc=false flags=true
+NAV4DBG 2026-12-24T20:32:02.567450 _ApplyLinksWindow -> TextBookLoaded diff=[24, 60]
+NAV4DBG outer 2026-12-24T20:32:02.577546 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=true lbl=true toc=false flags=false
+NAV4DBG 2026-12-24T20:32:02.866336 ApplyBookContentRanges -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:32:02.939862 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=false lbl=false toc=false flags=true
+NAV4DBG 2026-12-24T20:32:05.412665 LoadContent -> TextBookLoading diff=[]
+NAV4DBG 2026-12-24T20:32:05.649386 LoadContent -> TextBookLoaded diff=[]
+NAV4DBG 2026-12-24T20:32:05.650246 UpdateDivineNames -> TextBookLoaded diff=[17]
+NAV4DBG 2026-12-24T20:32:05.657292 ApplyBookContentRange -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:32:05.661756 sel=null vis=0
+NAV4DBG clear prev=true notes=false vp=true links=false lbl=false toc=false flags=false
+NAV4DBG 2026-12-24T20:32:05.757958 UpdateVisibleIndecies -> TextBookLoaded diff=[36]
+NAV4DBG 2026-12-24T20:32:05.758263 UpdateShownCommentators -> TextBookLoaded diff=[26]
+NAV4DBG outer 2026-12-24T20:32:05.857228 sel=null vis=0
+NAV4DBG outer 2026-12-24T20:32:06.052234 sel=null vis=0
+NAV4DBG 2026-12-24T20:32:06.062213 UpdateVisibleIndecies -> TextBookLoaded diff=[36]
+NAV4DBG 2026-12-24T20:32:06.759111 UpdateSelectedIndex -> TextBookLoaded diff=[37, 40]
+NAV4DBG 2026-12-24T20:32:06.759227 UpdateVisibleIndecies -> TextBookLoaded diff=[36, 54]
+NAV4DBG outer 2026-12-24T20:32:06.842054 sel=1 vis=1
+NAV4DBG 2026-12-24T20:32:07.141928 UpdateVisibleIndecies -> TextBookLoaded diff=[36]
+NAV4DBG 2026-12-24T20:32:07.444647 UpdateAvailableCommentators -> TextBookLoaded diff=[16, 19, 21, 22, 23]
+NAV4DBG 2026-12-24T20:32:07.445293 UpdateResolvedBookId -> TextBookLoaded diff=[2]
+NAV4DBG 2026-12-24T20:32:07.455464 ApplyBookContentRange -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:32:07.569607 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=false lbl=false toc=false flags=true
+NAV4DBG 2026-12-24T20:32:07.852334 ApplyBookContentRange -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:32:07.861974 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=false lbl=false toc=false flags=true
+NAV4DBG 2026-12-24T20:32:07.875905 _ApplyLinksWindow -> TextBookLoaded diff=[24, 60]
+NAV4DBG outer 2026-12-24T20:32:07.956893 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=true lbl=true toc=false flags=false
+NAV4DBG 2026-12-24T20:32:07.991983 ApplyBookContentRanges -> TextBookLoaded diff=[5]
+NAV4DBG outer 2026-12-24T20:32:08.087301 sel=1 vis=1
+NAV4DBG clear prev=false notes=false vp=false links=false lbl=false toc=false flags=true

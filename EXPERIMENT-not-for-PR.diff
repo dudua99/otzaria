@@ -1,0 +1,80 @@
+--- a/lib/text_book/view/combined_view/combined_book_screen.dart	2026-12-24 20:51:33.013550778 +0000
++++ b/lib/text_book/view/combined_view/combined_book_screen.dart	2026-12-24 20:58:49.024477627 +0000
+@@ -1256,7 +1256,14 @@
+   }
+ 
+   @override
++  void setState(VoidCallback fn) {
++    _readerItems.clear();
++    super.setState(fn);
++  }
++
++  @override
+   void didChangeDependencies() {
++    _readerItems.clear();
+     super.didChangeDependencies();
+     _updateTextBookBloc();
+   }
+@@ -3038,6 +3045,11 @@
+     commentatorsLoaded: current.commentatorsLoaded,
+     commentatorsLoadSucceeded: current.commentatorsLoadSucceeded,
+     rareCommentators: current.rareCommentators,
++    content: current.content,
++    contentVersion: current.contentVersion,
++    loadedLineFlags: current.loadedLineFlags,
++    links: current.links,
++    linksByLine: current.linksByLine,
+     currentTitle: current.currentTitle,
+     activeCommentators: current.activeCommentators,
+     divineNames: current.divineNames,
+@@ -3055,10 +3067,8 @@
+     if (previous == null ||
+         !identical(previous.notes, noteMap) ||
+         previous.viewport != _viewportHeight ||
+-        !identical(previous.state.links, state.links) ||
+-        !identical(previous.state.linksByLine, state.linksByLine) ||
++        previous.state.content.length != state.content.length ||
+         !identical(previous.state.tableOfContents, state.tableOfContents) ||
+-        !identical(previous.state.loadedLineFlags, state.loadedLineFlags) ||
+         shouldRebuildIgnoringSelection(
+           _withLineScopedFields(previous.state, state),
+           state,
+@@ -3068,12 +3078,28 @@
+       final before = previous.state;
+       final marksChanged =
+           !identical(before.divineNames, state.divineNames) ||
+-          !setEquals(before.shownCommentators, state.shownCommentators);
++          !setEquals(before.shownCommentators, state.shownCommentators) ||
++          before.contentVersion != state.contentVersion ||
++          !identical(before.loadedLineFlags, state.loadedLineFlags) ||
++          !identical(before.linksByLine, state.linksByLine);
+       final cardChanged = !listEquals(
+         before.activeCommentators,
+         state.activeCommentators,
+       );
++      bool textChanged(int line) =>
++          line >= 0 &&
++          line < state.content.length &&
++          (before.content[line] != state.content[line] ||
++              before.isContentLineLoaded(line) !=
++                  state.isContentLineLoaded(line) ||
++              !listEquals(
++                before.linksByLine[line + 1],
++                state.linksByLine[line + 1],
++              ));
+       bool lineChanged(int line) =>
++          textChanged(line - 1) ||
++          textChanged(line) ||
++          textChanged(line + 1) ||
+           !listEquals(
+             before.divineNames.spansAt(line),
+             state.divineNames.spansAt(line),
+@@ -4227,8 +4253,6 @@
+ 
+   @override
+   Widget build(BuildContext context) {
+-    // הפריטים קוראים שדות של ה-State ושל ההקשר; כאן הם אולי השתנו.
+-    _readerItems.clear();
+     // קישורים פנימיים מנווטים דרך ה-scope — גם בתצוגה המקדימה, שאינה בתוך הקורא.
+     final bloc = context.select<TextBookBloc, TextBookBloc>((bloc) => bloc);
+     final awaitingInitialLinks = context.select<TextBookBloc, bool>(
