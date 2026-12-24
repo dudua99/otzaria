@@ -85,7 +85,9 @@ final actions = <ProbeAction>[
         Platform.environment['ACTION_PROBE_DUMP'] ?? '/tmp/reader3_equal.txt',
       ).openWrite();
       var places = 0, compared = 0, differ = 0;
+      final only = Platform.environment['R3_BOOKS']?.split('|');
       for (final (title, checkpoints) in books) {
+        if (only != null && !only.contains(title)) continue;
         final book = await c.textBook(title);
         await c.closeAllTabs();
         final tab = TextBookTab(book: book, index: 0);
