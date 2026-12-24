@@ -34,3 +34,7 @@ done so far:
 - section_search_worker_test.dart 24/24 pass (new count tests).
 - win1 suite still running in /root/w/fix (test/search test/text_book test/utils test/personal_notes test/search_feedback)
 next: suite on final head (fix2), net lines, BODY/VERDICT, push perf branch + prbody
+heartbeat: 2026-12-24T13:56:33Z
+- suite on win-1 head 727117324: flutter test test/search test/text_book test/utils test/personal_notes test/search_feedback = +9530 ~53, all passed (22 min)
+- running (~22 min): same suite on wip head (both wins) in /root/w/fix2, log /root/w/suite2.log; re-run: same command on wip/fix-btn-search2-u7
+next: write prbody/btn-search2-fix (BODY/VERDICT drafts in progress), push perf/search-scan-btn-search2 (squash fixup)
