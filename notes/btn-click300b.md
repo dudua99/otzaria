@@ -21,3 +21,6 @@ the rule above limits the change to an open pane that shows another result. #804
 unless your hunks do not touch its hunks.
 
 24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.
+
+## COORDINATOR 24.12 16:05
+FirstTapNow loses real double clicks on weak (46/50). The fix (event timestamps instead of timers, + busy time) is described at the end of notes/btn-click300-qa.md and is made on perf/first-click-now-btn-click300 by the QA unit: rebase on its new head before you finish, do not write a second version. The same 200 real double clicks are required for the three result lists.
