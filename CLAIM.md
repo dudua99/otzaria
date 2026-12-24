@@ -24,3 +24,4 @@ done so far:
 - normal probe 2 base + 1 branch launches in work/*.tsv (summary: python3 work/summ.py base wt). RSS +20 MB per branch launch so far: watch.
 next: wait measure.sh (normal 5+5 then weak 3+3), then prbody
 heartbeat: 2026-12-24T13:45:06Z normal 3+3 launches done (work/*.tsv); BODY template + FILES.tsv in work/
+heartbeat: 2026-12-24T13:55:39Z normal base 4 / wt 3-4 launches; note: base launches 1-2 and wt launch 1 overlapped the related-suite run (CPU contention): summ.py SKIPA=1,2 SKIPB=1 for the clean subset
