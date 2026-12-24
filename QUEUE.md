@@ -1,6 +1,6 @@
 rv24a qa (24.12 TOP PRIORITY — review our open PRs #7939 and #8144, NOT by a session that wrote them. Read notes/rv24a.md FIRST. Result prbody/rv24a-qa. No PR, no comments.)
 DONE(24.12 #8114 #8027 no change; #7801 simplified @8eeb20362) rv24b qa (24.12 TOP PRIORITY — review our open PRs #8114 #8027 #7801, NOT by a session that wrote them. Read notes/rv24b.md FIRST. Result prbody/rv24b-qa. No PR, no comments.)
-rv24c qa (24.12 TOP PRIORITY — review our open PRs #7417 #7669 #8079, NOT by a session that wrote them. Read notes/rv24c.md FIRST. Result prbody/rv24c-qa. No PR, no comments.)
+DONE(24.12 #7417 #7669 #8079 no change; the #7669-#8140 conflict hunk is in prbody/rv24c-qa) rv24c qa (24.12 TOP PRIORITY — review our open PRs #7417 #7669 #8079, NOT by a session that wrote them. Read notes/rv24c.md FIRST. Result prbody/rv24c-qa. No PR, no comments.)
 p24-ci perf (24.12 TOP PRIORITY — make one CI round cheaper (~160 runner-minutes now) without dropping or weakening a test. Read notes/round24.md and notes/p24-ci.md FIRST. Result prbody/p24-ci-fix. No PR, no comments.)
 p24-reader perf (24.12 TOP PRIORITY — measured wins in the text reader. Read notes/round24.md and notes/p24-reader.md FIRST. Result prbody/p24-reader-fix. No PR, no comments.)
 DONE(24.12 dropped: <1ms gain, +17 lines) p24-startup perf (24.12 TOP PRIORITY — measured wins from launch to the first screen. Read notes/round24.md and notes/p24-startup.md FIRST. Result prbody/p24-startup-fix. No PR, no comments.)
