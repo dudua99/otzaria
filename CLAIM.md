@@ -15,3 +15,9 @@ done so far:
 - app: ZstdStreamExtractor.extractPartsToFile (+ decompressPartsForTest), test/utils/file/zstd_parts_extraction_test.dart 5 pass (app-wip.patch in wip)
 - local env: pubspec_overrides.yaml (copy of dependency_overrides + seforim_library_updater path override), apt libgtk-3-dev needed for flutter test
 next: empty_library_bloc (parts extractor param, sourcePaths, drop joinPhase, invalidate on mismatch, delete parts after success), download_space peak, library_update_repository full download, tests
+heartbeat: 2026-12-24T09:12:12Z
+done so far:
+- app bloc + repository + download_space done; tests: new bloc test (hash mismatch keeps parts, retry w/o network), repository split test via parts extractor, download_space expectations; 4 repo failures pre-exist on dev (root)
+- real v44 measured (5 runs each, taskset -c 0): after 30.8 s / before 32.3 s wall median; CPU ~same (Linux uses pure-Dart sha256 in both); bytes read 2.17 GB vs 4.34 GB, written 4.44 GB vs 6.61 GB; cmp out-after.db out-before.db SAME; legacy joined archive adopted (0 requests); corrupt byte in part 2 -> zstd FormatException, no DB, retry fetched only part 2
+- harness /tmp/w/measure_size_unpack_test.dart -> will be in prbody
+next: wide test run (running), clean branch perf/unpack-from-parts-size-unpack from upstream/dev (2 commits), prbody/size-unpack-fix
