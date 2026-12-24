@@ -1,0 +1,22 @@
+{
+  "release": "vectors-daas-p256-keyed-v44-20261218123905",
+  "base_ivf": {"size": 3057988584, "sha256": "ceb763346db16e9cbfe5cb9022725389770679e9d9d8cd92b5d9c3ee2fa57a8b",
+    "header_bytes": 4229304, "nlist": 4096, "code_size": 256, "slots": 11567270, "list_min": 366, "list_max": 11963,
+    "codes_bytes": 2961221120, "ids_bytes": 92538160},
+  "published_download": {"parts": 2711620735, "keys.olk": 123421864, "keys.oka": 8735584, "total": 2843778183},
+  "zstd_python_4threads": {
+    "A0_whole_file_zstd10": 2711618525, "A0_whole_file_zstd19": 2712801502,
+    "A1_codes_transposed_zstd10": 2595865969,
+    "A2_codes_minus_list_median_transposed_zstd10": 2445173005, "A2_zstd19": 2446336050, "A2_medians_zstd19": 841565,
+    "ids_raw_zstd19": 92540287, "I1_ordinals_varint_raw": 16919231, "I1_zstd19": 12618851, "I1_zstd10": 12846673,
+    "header_zstd19": 3923492,
+    "keys.olk_zstd10": 102865992, "keys.olk_zstd19": 101897567, "keys.oka_zstd10": 8677678, "keys.oka_zstd19": 8583972,
+    "keys.olk_keys_only_zstd19": 98054185, "keys.olk_non_key_bytes": 21614096, "keys.olk_non_key_zstd19": 3113961,
+    "keys_sorted_delta_zstd19": 76478210, "keys_order_lower_bound_log2_n_factorial_bytes": 35248678},
+  "new_total": {"hdr": 3923492, "med": 841565, "a2t": 2445173005, "i1": 12618851, "keys.olk": 101897567, "keys.oka": 8583972,
+    "total": 2573038452, "saved": 270739731, "saved_percent_of_published": 9.52},
+  "device_cost_one_core_taskset_median_of_5": {"today_unzstd_seconds": 7.7, "today_peak_rss_mb": 51,
+    "new_unpack_streaming_seconds": 9.7, "new_peak_rss_mb": 222, "new_peak_rss_note": "includes ~123 MB of keys.olk mapped read-only (file pages)",
+    "round_trip_sha256": "ceb763346db16e9cbfe5cb9022725389770679e9d9d8cd92b5d9c3ee2fa57a8b (5 of 5 runs identical)",
+    "extra_disk_bytes": 0, "cpu": "4-core cloud VM, numpy prototype; weak profile = 40% of one core -> about x2.5"}
+}
