@@ -5,3 +5,9 @@ will do: independent QA of perf/toc-from-reader-btn-toc per QA.md + notes/btn-to
 instructions: QA.md + notes/btn-toc-qa.md + notes/round24.md
 wip: wip/qa-btn-toc
 next: read diff, fetch branch, run tests
+heartbeat: 2026-12-24T09:06:43Z
+wip: wip/qa-btn-toc f7c655937
+done so far:
+- FOUND regression: reader with EMPTY tableOfContents (TOC read failed at open: getBookTocFromDb swallows errors -> null -> fallback []) copied a partial path on the branch; dev re-read the book TOC. Test 4b6de40c4 (reader_paragraph_copy_test 'a reader whose TOC read failed'), fix f7c655937 (use reader TOC only when non-empty). Both on wip/qa-btn-toc.
+- flutter 3.50.1 at /opt/flutter; apt libgtk-3-dev needed
+next: Markdown/page shape/daf review, equality run with v44 DB (seed != author, >=300 places, books without h2), related suites branch vs base, merge-tree with fix/bookmark-address-memory-r24-dup, joint BODY
