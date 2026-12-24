@@ -22,3 +22,4 @@ wip: wip/fix-btn-click300d (code: tests fdfe95a66 + change 5be6b80d0 on branch p
  - running: related suites (101 files) on branch; new tests on dev (expected failures)
 next: collect xdo results -> prbody/btn-click300d-fix (BODY draft ready)
 heartbeat: 2026-12-24T21:12:02Z (loop)
+heartbeat: 2026-12-24T21:27:05Z (loop)
