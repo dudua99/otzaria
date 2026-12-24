@@ -22,3 +22,4 @@ next: weak numbers; count whole-dialog builds from commentator loads; then VERDI
 heartbeat: 2026-12-24T10:13:37Z (loop)
 done: prbody/btn-findref-fix caa871b560 2026-12-24T10:14:30Z (SCOUT DONE; wip/fix-btn-findref)
 heartbeat: 2026-12-24T10:28:39Z (loop)
+heartbeat: 2026-12-24T10:43:41Z (loop)
