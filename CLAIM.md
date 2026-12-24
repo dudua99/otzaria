@@ -12,3 +12,4 @@ heartbeat: 2026-12-24T18:21:38Z patched app built (/home/user/s3, engine from /t
 heartbeat: 2026-12-24T18:29:32Z wip 515711f: FINDING nice-19 raise (correction applied); /proc proof OK. Rebuilding both apps with qa3_test (search results action). next: series 1core 5+5 then weak 4+4: /tmp/w/bin/series.sh /tmp/w/m1 -1 5 ; /tmp/w/bin/series.sh /tmp/w/mw 40000 4
 heartbeat: 2026-12-24T18:43:58Z index equality 2000 books: identical. Running series 1 core 5+5 (/tmp/w/bin/series.sh /tmp/w/m1 -1 5). next: weak 4+4, idle 300s 1+1, inversion harness (qa_inversion in tests/qa_index_equality.rs), tantivy tests, cross checks, VERDICT.
 heartbeat: 2026-12-24T19:02:12Z series m1 running (5/10). FINDING 2: tantivy patch fails tantivy CI nightly fmt (index_writer.rs test) -> fixed in wip PATCH-tantivy.diff.
+heartbeat: 2026-12-24T19:14:32Z m1 8/10; chain.sh queued: weak 4+4 (/tmp/w/mw) then idle 300s (/tmp/w/mi).
