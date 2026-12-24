@@ -1,0 +1,19 @@
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running tests/qa_index_equality.rs (target/release/deps/qa_index_equality-81d602eb3e5cf3b6)
+
+running 1 test
+QA_DOCS a=1080249 b=1080249 doc_hash_equal=true
+QA_FIELD filePath a=Some(2000) b=Some(2000) equal=true
+QA_FIELD lineEdge a=Some(155035) b=Some(155035) equal=true
+QA_FIELD lineEdgeBold a=Some(47150) b=Some(47150) equal=true
+QA_FIELD text a=Some(620524) b=Some(620524) equal=true
+QA_FIELD textBold a=Some(109160) b=Some(109160) equal=true
+QA_FIELD textBoldVocalized a=Some(44588) b=Some(44588) equal=true
+QA_FIELD textVocalized a=Some(565574) b=Some(565574) equal=true
+QA_FIELD title a=Some(2000) b=Some(2000) equal=true
+QA_FIELD topics a=Some(280) b=Some(280) equal=true
+QA_RESULT docs_equal=true doc_hash_equal=true fields_equal=9/9 searches_equal=200/200 nonempty=200
+test qa_compare ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 58.42s
+
