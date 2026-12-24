@@ -1,0 +1,22 @@
+# btn-reader3 — scrolling a long book: every batch of text or links rebuilds all visible lines (24.12, coordinator)
+
+Continues btn-reader2 (branch `perf/reader-late-passes-btn-reader2` @ defe206010 or its QA head — build on top of it). What it left as "full clear":
+contentVersion/content (3 passes at open), links/linksByLine (1), book (1). The same two happen DURING SCROLLING: content comes in ranges
+(`_applyContentRanges`, text_book_bloc.dart:2712) and links in windows (`_onUpdateLinks`, 3742) → `_readerItems.clear()` → ~49 lines are built again in
+one frame, in the middle of the scroll. On a weak computer that is a frame of 70-100 ms: the scroll jumps.
+
+1. **Measure first** (decides if the unit goes on): scroll wheel and page down through 2,000 lines of a Gemara, Shulchan Aruch (many links) and a
+   20,000-line book: how many content/links states arrive, line builds, frame build times (FrameTiming), normal and weak; how many of the rebuilt
+   lines were already on the screen with the same content and links. Below 20% waste → SCOUT DONE.
+2. Links: `state.linksByLine[line+1]` (compare with listEquals; are the Link objects kept by `retainLinksNearLines`/`mergeLinksByIdentity`?) — and
+   what else a line reads: `_anchorStyles(state)` is computed from ALL links (a style index by order of commentators): when the map changes for a
+   commentator that the line shows, the line must be rebuilt; `numberedNoteLinks`; the menu's `hasParagraphLinks` (live, at right click).
+3. Content: `widget.content` is a key of `_memoReader` (splited_view_screen.dart:610) and becomes `CombinedView.data`, so a new list means a new widget
+   → `build` → clear. Which line's text really changed? Loaded lines never change except by a display patch. A way: the item compares its own raw
+   lines (and `loadedLineFlags` of its lines, its segment, headings/markers of that line). In continuous mode a new range can change the segments.
+   Do not touch text_book_bloc.dart (5 open PRs).
+4. Book (heCategories): what inside an item reads `state.book`? If only id/title/source → compare these.
+Rules: notes/btn.md section 0, notes/btn-reader2.md "Proof" (same equality tests + scroll: after 2,000 lines of scrolling the visible lines are equal to
+a fresh reader at that place). Reading position must not move by a pixel (test/…/reading anchor tests).
+Win: ≥30% fewer line builds while scrolling and no frame build over 50 ms on weak caused by a batch. Result prbody/btn-reader3-fix, branch
+`perf/reader-scroll-batches-btn-reader3` on top of reader2.
