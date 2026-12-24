@@ -35,3 +35,4 @@ done so far:
 - BODY draft ready (/root/out/BODY.md, not yet pushed); running extra key-3 weak samples (probe_run4.sh) — key 3 path unchanged, check it is noise
 next: finish key-3 check, push prbody/btn-search2-qa (BODY+VERDICT)
 heartbeat: 2026-12-24T19:53:25Z (loop)
+done: prbody/btn-search2-qa 64a07ca (2026-12-24T19:55:51Z) READY; branch perf/in-book-search-btn-search2-qa @ e637352af unchanged
