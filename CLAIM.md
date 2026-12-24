@@ -28,3 +28,4 @@ heartbeat: 2026-12-24T15:09:13Z
 running (long, ~2h): /root/probe_run.sh = probe dev 6e4af49ce vs comb e637352af alternating, normal x5 (taskset 0,1, warm 2) then weak x3 (warm 1), scenario qa_search2_test.dart (open pane, first search פרוזבול in בית יוסף, keys 2..7); suites comb/dev -j2 pinned to cores 2,3 (/root/suite_comb.log /root/suite_base.log)
 heartbeat: 2026-12-24T15:24:16Z (loop)
 heartbeat: 2026-12-24T15:39:19Z (loop)
+heartbeat: 2026-12-24T15:54:21Z (loop)
