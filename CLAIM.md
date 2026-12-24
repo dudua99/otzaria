@@ -37,3 +37,8 @@ next: local Stopwatch instrumentation of the report chain (never committed), pro
 
 heartbeat: 2026-12-24T18:17:14Z env ready (flutter /root/flutter, library /root/.cache/otzaria-real-library/v44-20261218123905). running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/readerb_test.dart --cpu weak --runs 1 --only "report error dialog" (profile build first, ~20 min) with LOCAL [RBT] Stopwatch prints in error_report_dialog.dart + book_details_service.dart (never committed).
 next: read [RBT] lines in app.log -> which part of the report chain costs.
+
+heartbeat: 2026-12-24T18:31:09Z
+findings (weak, probe >= 6c34de0b1, instrumented locally, 3 launches, report error dialog on בראשית): chain parts are dominated by frame interleaving (a PK lookup shows 0.6-103 ms wall). Cold: source 1.0-2.3 s (first DbReadWorker/repository use). Warm: source 5-190, details 1-110, ref (whole TOC read via effectiveBook.tableOfContents) 18-135 ms, libver 4.5 ms (cold 92). Logs: wip/fix-btn-readerB btn-readerB/rbt-weak1-chain.log.
+candidate 1 (implementing): error_report_dialog.dart currentRef uses the open reader's state.tableOfContents (same book instance, non-empty) instead of reading the whole heading tree again (btn-toc left this place in its 'next' list). Branch perf/report-dialog-toc-btn-readerB (local, worktree /home/user/fix). Test group 'ErrorReportHelper.resolveReportTableOfContents' in test/text_book/view/error_report_dialog_test.dart. No conflict with open PR hunks (#8079 touches the file elsewhere).
+next: test fail-on-dev/pass, commit 2 commits, harness on real v44 big book (מיקרופדיה תלמודית) for the TOC read time weak/normal, probe before/after.
