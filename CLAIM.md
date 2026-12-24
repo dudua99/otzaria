@@ -10,3 +10,7 @@ progress 2026-12-24T22:05:17Z:
 - step 1 instrumentation: xdo300_test.dart scenario logs every pointer down/up dispatch (Timeline us) + event timeStamp + frames >30 ms -> /tmp/xdo/events.log (copied to xdo-<tag>.events)
 - running: dev profile build (bash /root/w/xdo/build.sh /root/w/dev)
 next: implement look-only change on perf/first-tap-look-btn-click300e, build, xdo runs weak dev/branch interleaved, classify losses (a/b/c)
+progress 2026-12-24T22:12:18Z:
+- dev build OK (/root/w/dev = upstream/dev 6bd20bed1 + probe files + instrumented xdo300_test.dart); smoke 6 clicks weak: 5/6, lost gap 60 = class b (down2 dispatched 14 ms after down1 though timestamps say 60: burst delivery -> DoubleTap's kDoubleTapMinTime is checked on dispatch time)
+- building b300 (= 300d rebased on 6bd20bed1, d37f0abb7) with the same scenario
+next: weak 100 clicks dev / b300 interleaved, classify with classify.py (to be pushed to wip/fix-btn-click300e click300e/)
