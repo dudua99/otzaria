@@ -28,3 +28,4 @@ done so far: kill9 (3/3 equal to last finished commit), equality 2000 books with
 next: base app build (running), then /tmp/w/bin/series.sh 1-core B/P, semantic-mock suite running, then prbody
 heartbeat: 2026-12-24T21:50:22Z (loop)
 heartbeat: 2026-12-24T21:57:01Z running in-app series: /tmp/w/bin/series.sh /tmp/w/m1 -1 4 (qa-local/series.sh in wip); apps /tmp/w/appB /tmp/w/appP built; all engine checks done
+heartbeat: 2026-12-24T22:05:24Z (loop)
