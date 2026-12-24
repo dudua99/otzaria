@@ -30,3 +30,4 @@ wip: wip/fix-btn-reader3 1cc2ff1ae
 - related tests 85 files: 1,280 pass 0 fail on 63ebf511d
 - equality scenario fixed (needs nav tap after AddTab); running 200 places on 63ebf511d
 next: weak 5 launches r3 then dev: run_action_probe.sh --scenario integration_test/action_probe/reader3_scroll_test.dart --cpu weak --runs 5 --warm 0 --only 'scroll gemara,scroll shulchan aruch'; then prbody/btn-reader3-fix (draft results/BODY-draft.md)
+heartbeat: 2026-12-24T14:40:07Z (loop)
