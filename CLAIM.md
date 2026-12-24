@@ -7,3 +7,5 @@ update 2026-12-24T09:40:54Z:
 done so far: worktree /root/w/nav (perf/nav-btn-nav from upstream/dev b872addec) + probe files uncommitted; flutter 3.50.1 /root/flutter; setup_linux_probe_env running (needed apt-get update first); fetch_real_library failed (zstd missing) -> rerun after setup
 candidate A: in-book search (simple mode, default) contentLoader = splitContentLines(repository.getBookContent(book)) at text_book_screen.dart:3093 re-reads the whole book while TextBookLoaded.content is often fully loaded (warming). measure + equality next
 next: Dart harness on real v44: getBookContent+split time for big books; check state.content == split(getBookContent) on 200+ books
+update 2026-12-24T09:47:51Z: env ready (setup, v44 library in ~/.cache/otzaria-real-library, native deps, pub get). local harness test/zz_local/nav_search_content_bench_test.dart needs libzstandard_linux_plugin.so from the linux build. scenario integration_test/action_probe/nav_test.dart (local).
+running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/nav_test.dart --cpu normal --runs 1 --out /root/ap/base1.tsv --count-builds (first build 15-25 min)
