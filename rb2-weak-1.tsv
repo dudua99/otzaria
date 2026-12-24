@@ -1,0 +1,7 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	209.7	commentators submenu	cold	0	190.4	190.4	1095.4	77.8	6	6	6		1740.0	894.5	0	0	3574	970		77.8	99.2	33.6	43.4	36.0	119.7	59.3	109.6	0
+weak	1	209.7	commentators submenu	warm	1	132.6	132.6	1057.2	80.9	7	7	7		1870.0	903.8	0	0	3756	1053		80.9	748.2	7.6	74.3	56.1	113.7	22.8	88.3	0
+weak	1	209.7	commentators submenu	warm	2	117.4	117.4	2029.2	93.7	7	7	7		1950.0	901.6	0	0	6628	1932		93.7	800.9	14.2	80.4	60.1	149.8	26.5	85.3	0
+weak	1	209.7	commentators submenu	builds	3	143.9	143.9	1071.8	82.5	7	7	7	6403	1960.0	903.0	0	0	3646	1004		82.5	458.5	9.9	65.3	56.1	117.4	30.7	91.2	0
+weak	1	209.7	links submenu	cold	0	1826.8	1826.8	3867.1	2215.5	3	3	3		2150.0	1053.1	76	0	4557	1131		2215.5	2236.7	451.3	1690.1	1310.8	637.6	1714.5	91.0	2
+weak	1	209.7	links submenu	warm	1	2427.5	2427.5	4533.3	2722.1	3	3	3		2480.0	1053.6	0	0	4529	1136		2722.1	2844.4	532.1	2169.9	1619.5	732.6	2188.4	117.5	3

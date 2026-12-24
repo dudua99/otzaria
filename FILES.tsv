@@ -1,0 +1,26 @@
+file	lines	read	found
+lib/text_book/view/text_book_screen.dart	3989	partial (btn-readerB2: 1600-2425 toolbar handlers, 2587-2680 companion, 3080-3100 search view, 3700-3850 plugin selection dispatch)	3776-3795: plugin context-menu event with a multi-line selection re-reads the whole book (getBookContent) even when the reader holds all of it -> btn-plugins (section 10 getter); rest: handlers dispatch bloc events, fine
+lib/book_common/utils/commentary_plugin_menu_entries.dart	124	yes (btn-readerB2)	pure entry list; copy guard only on tap: fine
+lib/book_common/utils/commentators_menu.dart	236	yes (btn-readerB2)	groups/order the ready lists, no I/O; submenu measured 6,403 widgets / 23-59 ms weak: fine
+lib/book_common/utils/reader_context_menu.dart	182	yes	pure entry list, no I/O; ~15 entries
+lib/book_common/utils/toc_open_menu.dart	62	yes (btn-readerB2)	open in new window: window check only on tap: fine
+lib/text_book/view/error_report_dialog.dart	2226	partial	lines 330-420 and 930-1135 read (report chain); FIXED: currentRef re-read the whole TOC (resolveReportTableOfContents). Rest of the file (form widgets, 1135-2226) not read; #8079 holds hunks at 34,151,1687-2175
+lib/text_book/view/text_book_export_dialog.dart	129	yes (btn-readerB2)	one choice dialog: fine
+lib/text_book/view/reader_export_actions.dart	163	yes (40-163)	spansFor before dialog: LRU of futures already filled by the reader -> ~0 ms (rejected); full content re-read after the choice is needed (state.content may be partial)
+lib/text_book/view/reader_print_actions.dart	175	partial (grep)	print reads full content via repository.getBookContent: needed while state.content may be partial (section 10)
+lib/text_book/view/reader_shamor_zachor_actions.dart	328	yes (btn-readerB2, skim of every await)	line 144: refFromIndex(state.book.tableOfContents) = pattern 1 (full TOC re-read), only in the error path (item not found) -> list for btn-toc, not worth a change here
+lib/text_book/view/text_correction_editor.dart	966	no	no await/stream/bloc listener in the file (grep); the editor is opened by the plugin correction flow - next
+lib/text_book/view/sibling_commentaries_menu.dart	282	yes (btn-readerB2)	loads siblings once per source link (cache); fine
+lib/text_book/view/split_book_next_part_button.dart	357	yes (btn-readerB2)	context.watch on the whole bloc state, but widget.child is the same instance: only the Column/ValueListenableBuilders rebuild: fine
+lib/book_common/view/book_source_dialog.dart	804	partial (btn-readerB2: every await)	author biographies lookup once per dialog (rb5 measured fine)
+lib/book_common/view/parallel_editions_action.dart	60	yes	builds ActionButtonData from a ready list; no I/O
+lib/book_protection/models/book_protection.dart	64	no	handlers=0
+lib/book_protection/repository/book_protection_repository.dart	142	no	handlers=0
+lib/book_protection/utils/banner_title.dart	43	no	handlers=0
+lib/book_protection/utils/copy_guard.dart	43	no	handlers=0
+lib/text_display/view/copy_as_menu.dart	109	yes (btn-readerB2)	entry list: fine
+lib/text_display/view/text_display_bar_button.dart	563	yes (btn-readerB2)	TextBookDisplayPanel BlocBuilder without buildWhen: while the panel (a modal popup) is open the only states are the user's own toggles (needed) or the tail of a just-opened book; open = 2,085 widgets, max build 4.5-6.7 ms weak: fine, no change
+lib/text_display/view/text_display_profile_editor.dart	550	partial (btn-readerB2: handlers + popupTiles)	tiles build from the profile; no I/O: fine
+packages/otzaria_context_menu/lib/src/context_menu_entries.dart	447	partial (btn-readerB2: 220-447)	_buildSubmenuChildren builds EVERY submenu row eagerly (Flutter SubmenuButton menuChildren -> Column inside the panel): links submenu of a verse = ~950 rows x ~77 widgets
+packages/otzaria_context_menu/lib/src/lazy_submenu_button.dart	213	partial (40-130)	children widgets created in a post-frame after the main menu opens; rebuilt on childrenRefreshStream
+lib/widgets/misc/link_context_menu_entry.dart	~130	partial (56-90)	each link row: labelWidget FutureBuilder(link.displayReference) = one DB lookup per row when the submenu opens (946 for בראשית line 2)
