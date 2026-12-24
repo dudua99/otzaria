@@ -55,7 +55,15 @@ binary="$repo/build/linux/x64/profile/bundle/otzaria"
 
 # ---- build once (skipped when the same scenario and source are already built)
 stamp="$repo/build/linux/x64/profile/action_probe.stamp"
-want_stamp="$scenario $(git -C "$repo" rev-parse HEAD) $(git -C "$repo" diff HEAD | sha256sum | cut -c1-16)"
+# Untracked files count too: the probe and its scenarios are usually untracked in
+# the worktree of the unit that measures, and an edit there must rebuild.
+want_stamp="$scenario $(git -C "$repo" rev-parse HEAD) $(
+  {
+    git -C "$repo" diff HEAD
+    git -C "$repo" ls-files -z --others --exclude-standard -- lib integration_test tool assets |
+      (cd "$repo" && xargs -0 -r sha256sum)
+  } | sha256sum | cut -c1-16
+)"
 if [ "$build" = 1 ] && { [ ! -x "$binary" ] || [ "$(cat "$stamp" 2>/dev/null)" != "$want_stamp" ]; }; then
   (cd "$repo" && flutter build linux --profile --no-pub --target="$scenario" \
      --dart-define=SENTRY_DSN= \
