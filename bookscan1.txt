@@ -1,0 +1,5 @@
+books [5869, 6049, 8042]
+A cold median 240.0 min 219.7 max 277.8
+A warm median 183.8 min 178.3 max 202.4
+B cold median 237.7 min 211.8 max 258.4
+B warm median 187.3 min 172.0 max 199.3

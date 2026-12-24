@@ -13,3 +13,9 @@ Done (17:00Z):
 - tabhash.py swollen43 vs VACUUM INTO copy: 47 tables + schema + 6 pragmas identical; 17 rowid tables without INTEGER PK keep their rowids (count/min/max/full rows).
 Running: existing tests test/library_update test/migration/database test/empty_library on branch then dev (logs /tmp/w/t_br.log, t_base.log).
 Not done yet: cuts (kill -9 / disk full / holder), weak timing + reader latency during the copy, speed of compacted vs swollen, end-to-end through applyDeltaPlan.
+
+## 99-U1 continuation (2026-12-24T18:13:57Z)
+- Rebuilt in a new container: chain v42 -> 42-43 (194 s, MATCH, 4,792,991,744) -> compact 10.1 s -> 4,424,450,048 (same bytes as U8's run). chain-u1.log.
+- readbench.py swollen43 vs compact43, 12 rounds alternating order, 20 books, cold (fadvise DONTNEED) + warm: readbench1.json. Equal within noise (cold toc 110.8 vs 108.6, page 10.6 vs 9.8, commentary 18.8 vs 17.4 ms per 20 books; warm 86.2/2.03/3.21 vs 83.1/2.09/3.31).
+- bookscan.py (3 biggest books, all lines + link count), 8 rounds: cold 240.0 vs 237.7, warm 183.8 vs 187.3 ms median.
+- Running: qa_e2e_test.dart = the real chain through LibraryUpdateRepository.applyDeltaPlan (real gate, real disk space, fullDbSizeProbe = fresh size), 42-43 then 43-44.
