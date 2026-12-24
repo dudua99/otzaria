@@ -22,3 +22,8 @@ next: classify losses per side (classify.py), normal profile, related suites, pr
 progress 2026-12-24T22:31:29Z:
 - branch now @ 7b189ff5e (3rd commit: shorter _PressedLook, untouched line after linkPointer -> merge-tree with #8046 6a110a34d clean); lib net +87; test file 35/35 on it
 - chain3 running (measured build = f074f9ded, same logic)
+progress 2026-12-24T22:38:07Z:
+- dev-weak1: 89/100 (b=6, ?=5; clicks 36-43 contaminated by my own test run 22:29:03-43, will add a clean dev launch at the end)
+- finding: class b on dev = burst delivery (down2 dispatched 1-14 ms after up1 while timestamps say 60-157 ms) -> DoubleTap's 40 ms min-time countdown (a zoned Timer) has not fired -> new series. '?' = events in time; the scenario cannot tell 'not recognized' from 'tab opened after the 1.5 s check' -> next scenario should log the tab-open time (TabsBloc stream)
+- branch related suite (59 files): 1240 pass / 1 skip / 0 fail; base suite to re-run after the chain (killed to keep the CPU quiet)
+- click1_test.dart (real single mouse click: look_ms / preview_ms) ready in wip click300e/; run after chain: SCEN=integration_test/action_probe/click1_test.dart build.sh <wt>; run1.sh <wt> <tag> weak 20
