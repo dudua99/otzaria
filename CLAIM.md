@@ -39,3 +39,4 @@ progress 2026-12-24T11:02:44Z:
 - FINDING: click on a result with the preview pane on waits for the double-tap timeout (InkWell onTap+onDoubleTap, tantivy_search_results.dart:1555/1566): content ~540 ms vs reaction ~125 ms (normal). Needs a UX decision (preview first, open on 2nd click = visible flash) and the file is in #8046 -> report only.
 - scope filter typing: author LIKE < 1 ms on v44 (1180 authors); UI block at baseline.
 running: base-normal (10 actions, 2 launches, --count-builds); next: weak 1 launch, then prbody/btn-search-fix SCOUT DONE
+heartbeat: 2026-12-24T11:07:34Z (loop)
