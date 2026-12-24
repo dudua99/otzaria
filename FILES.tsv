@@ -1,0 +1,53 @@
+file	lines	read	found
+lib/tools/calendar/bloc/calendar_cubit.dart	2229	partial (720-960, 1040-1056, 1840-1856)	next/previous month: one emit with dailyTimes for the new first day; eventsForDate cache (42 days) by identical(state.events)
+lib/tools/calendar/bloc/calendar_state.dart	261	no	-
+lib/tools/calendar/calendar_screen.dart	872	partial (285-490)	screen BlocBuilder<CalendarCubit> without buildWhen: every emit rebuilds top bar + side panels; file held by #8113 (mmichaelush, 19 lines)
+lib/tools/calendar/dialogs/calendar_about_dialog.dart	35	no	-
+lib/tools/calendar/dialogs/calendar_event_dialog.dart	1720	no	-
+lib/tools/calendar/dialogs/calendar_print_dialog.dart	204	no	-
+lib/tools/calendar/dialogs/calendar_print_zmanim_picker.dart	264	no	-
+lib/tools/calendar/dialogs/calendar_zman_alert_dialog.dart	168	no	-
+lib/tools/calendar/dialogs/jump_to_date_dialog.dart	129	no	-
+lib/tools/calendar/dialogs/zmanim_settings_dialog.dart	383	no	-
+lib/tools/calendar/helpers/calendar_date_helpers.dart	352	no	-
+lib/tools/calendar/helpers/calendar_navigation_helpers.dart	21	no	-
+lib/tools/calendar/helpers/calendar_print_helpers.dart	765	no	-
+lib/tools/calendar/helpers/calendar_print_options.dart	57	no	-
+lib/tools/calendar/helpers/daf_yomi_navigation.dart	235	no	-
+lib/tools/calendar/helpers/molad_helpers.dart	465	no	-
+lib/tools/calendar/helpers/zmanim_background.dart	60	no	-
+lib/tools/calendar/helpers/zmanim_helpers.dart	1300	no	-
+lib/tools/calendar/helpers/zmanim_time_format.dart	122	no	-
+lib/tools/calendar/models/calendar_event.dart	526	no	-
+lib/tools/calendar/models/calendar_location.dart	960	no	-
+lib/tools/calendar/models/zman_alert_preference.dart	39	no	-
+lib/tools/calendar/models/zman_definition.dart	109	no	-
+lib/tools/calendar/repository/google_calendar_repository.dart	866	no	-
+lib/tools/calendar/services/calendar_alert_planner.dart	272	no	-
+lib/tools/calendar/services/calendar_alerts_client.dart	133	no	-
+lib/tools/calendar/services/calendar_alerts_owner.dart	1076	no	-
+lib/tools/calendar/services/calendar_alerts_store.dart	217	no	-
+lib/tools/calendar/services/calendar_google_outbox.dart	159	no	-
+lib/tools/calendar/services/google_calendar_credentials.dart	4	no	-
+lib/tools/calendar/services/google_calendar_diagnostics.dart	76	no	-
+lib/tools/calendar/services/google_calendar_service.dart	150	no	-
+lib/tools/calendar/services/ics_calendar_service.dart	423	no	-
+lib/tools/calendar/services/notification_service.dart	678	no	-
+lib/tools/calendar/widgets/calendar_date_picker_panel.dart	574	no	-
+lib/tools/calendar/widgets/calendar_day_cell.dart	764	partial (36-110, 303-480, 568-720)	cell: selection via context.select (only 2 cells on day select); hidden add button cached per State (an earlier fix); add button is keyboard-focusable while hidden -> building it lazily would change Tab order (rejected: quality); eventsForDate cached per day
+lib/tools/calendar/widgets/calendar_events_panel.dart	532	no	-
+lib/tools/calendar/widgets/calendar_main_panel.dart	403	yes	grid: BlocBuilder buildWhen _gridChanged (day select does not rebuild it); month change = new KeyedSubtree key -> AnimatedSwitcher cross-fade inflates 42-48 new cells: 3,692 widgets / 23-31 ms of the frame (normal). The key is what makes the fade animation -> keep (quality)
+lib/tools/calendar/widgets/calendar_settings_panel.dart	19	no	-
+lib/tools/calendar/widgets/calendar_side_panel.dart	29	no	-
+lib/tools/calendar/widgets/calendar_times_panel.dart	1346	no	-
+lib/tools/calendar/widgets/calendar_top_bar.dart	911	partial (110-290, 770-800)	shows the SELECTED date (lines 221/270) -> must update on day select, but the whole bar is rebuilt: AppTopBar 547 + 20-22 AppIconButton (1,140-1,254 widgets) + 10 BarButton (614) on every day click -> candidate C1
+lib/tools/gematria/gematria_search.dart	729	no	-
+lib/tools/gematria/gematria_search_screen.dart	506	no	-
+lib/tools/gematria/models/gematria_search_result.dart	15	no	-
+lib/tools/gematria/widgets/gematria_result_card.dart	155	no	-
+lib/tools/gematria/widgets/gematria_status_bar.dart	66	no	-
+lib/tools/measurement_converter/measurement_converter_screen.dart	1214	no	-
+lib/tools/measurement_converter/measurement_data.dart	634	no	-
+lib/tools/view/tool_tab_screen.dart	327	no	-
+lib/tools/view/tool_tile_metrics.dart	34	no	-
+lib/tools/view/tools_launcher_panel.dart	2818	no	-
