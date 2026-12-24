@@ -1,0 +1,18 @@
+auto index update: false
+paths lib=/root/.local/share/otzaria/books
+bookmarks after clear: 0
+bookmark בראשית #40 ref="בראשית, ב, ז"
+bookmark עירובין #1200 ref="עירובין, לא:"
+bookmark תלמוד ירושלמי ברכות #50 ref="תלמוד ירושלמי ברכות, א, ב, ט"
+bookmark שולחן ערוך, אורח חיים #2000 ref="שולחן ערוך, אורח חיים, רנב, ד"
+bookmark משנה ברורה #100 ref="משנה ברורה,  ד, ד"
+bookmark רבנו חננאל בן שמואל על עירובין #122 ref="רבנו חננאל בן שמואל על עירובין, רבינו חננאל בן שמואל על עירובין, דף כו:"
+bookmarks total: 6
+dialog text "ב, ז" found=0
+dialog text "לא:" found=0
+dialog text "א, ב, ט" found=0
+dialog text "רנב, ד" found=0
+dialog text " ד, ד" found=0
+dialog text "רבינו חננאל בן שמואל על עירובין, דף כו:" found=1
+dialog Text widgets (18): סימניות | חפש בסימניות... | תורה | בראשית | (ז) וייצר יהוה אלהים את האדם עפר | סדר זרעים | תלמוד ירושלמי ברכות | רבי יוחנן בשם רבי שמעון בן יוחי | ספרים מתוך קובץ שיטות קמאי | רבנו חננאל בן שמואל על עירובין | מערבין לנזיר ביין ולישראל בתרומה. פי' מערבין | סדר מועד | עירובין | ואם אמר לאחר לקבלו הימנו, הרי זה | משנה ברורה | משנה ברורה | (ד) ואפילו וכו' - והרוצה להסתלק מן | מחק את כל הסימניות
+ready bookmarks window=1400x900 indexing/progress widgets=0
