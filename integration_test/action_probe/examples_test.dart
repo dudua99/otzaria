@@ -18,8 +18,13 @@ import 'package:otzaria/tools/calendar/calendar_screen.dart';
 import 'package:otzaria/tools/view/tools_launcher_panel.dart';
 import 'package:otzaria/widgets/lists/commentators_selection_panel.dart';
 import 'package:otzaria/widgets/navigation/nav_rail_item.dart';
+import 'package:otzaria/widgets/text/otzaria_search_field.dart';
 
 import '../support/action_probe.dart';
+
+Finder bookTile(String title) => find.byWidgetPredicate(
+  (w) => w is BookGridItem && w.book.title == title,
+);
 
 Finder nav(String label) =>
     find.descendant(of: find.byType(NavRailItem), matching: find.text(label));
@@ -43,26 +48,25 @@ final actions = <ProbeAction>[
       await c.closeAllTabs();
       await c.tap(nav('ספרייה'));
       await c.settle();
-      await c.enterText(find.byType(TextField), 'בראשית');
-      await c.waitFor(
-        () => find
-            .descendant(
-              of: find.byType(BookGridItem),
-              matching: find.text('בראשית'),
-            )
-            .evaluate()
-            .isNotEmpty,
-        'book tile',
-      );
-      await c.tap(
+      await c.enterText(
         find.descendant(
-          of: find.byType(BookGridItem),
-          matching: find.text('בראשית'),
+          of: find.byType(OtzariaSearchField),
+          matching: find.byType(TextField),
         ),
+        'בראשית',
+      );
+      await c.waitFor(
+        () => bookTile('בראשית').evaluate().isNotEmpty,
+        'book tile',
       );
       await c.settle();
     },
-    act: (c) => c.tap(find.text('פתח בעיון')),
+    // Double click on the tile (a single click only shows the preview).
+    act: (c) async {
+      await c.tap(bookTile('בראשית'));
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      await c.tap(bookTile('בראשית'));
+    },
     expect: (c) => find.descendant(
       of: find.byType(ReadingTabStrip),
       matching: find.textContaining('בראשית'),

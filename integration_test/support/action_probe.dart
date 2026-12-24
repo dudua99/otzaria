@@ -12,11 +12,11 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart' show kSecondaryMouseButton;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:integration_test/integration_test.dart';
 import 'package:otzaria/app.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
 import 'package:otzaria/main.dart' as app;
@@ -25,6 +25,7 @@ import 'package:otzaria/core/app_paths.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/widgets/navigation/nav_rail_item.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:otzaria/data/data_providers/hive_data_provider.dart';
@@ -62,7 +63,9 @@ class ProbeAction {
 class ProbeContext {
   ProbeContext(this.tester);
 
-  final WidgetTester tester;
+  /// A [LiveWidgetController] on the app's own binding: no test binding, no
+  /// forced frames, no semantics tree unless the platform asks for it.
+  final LiveWidgetController tester;
 
   BuildContext get appContext => tester.element(find.byType(App));
   TabsBloc get tabs => appContext.read<TabsBloc>();
@@ -76,8 +79,24 @@ class ProbeContext {
     warnIfMissed: false,
   );
 
-  Future<void> enterText(Finder finder, String text) =>
-      tester.enterText(finder.first, text);
+  /// Types [text] as the platform's text input would: focus the field, then
+  /// one editing-value update (onChanged runs as for a real user).
+  Future<void> enterText(Finder finder, String text) async {
+    final field = find.descendant(
+      of: finder.first,
+      matching: find.byType(EditableText),
+      matchRoot: true,
+    );
+    final state = tester.state<EditableTextState>(field.first);
+    state.widget.focusNode.requestFocus();
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    state.updateEditingValue(
+      TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      ),
+    );
+  }
 
   Future<void> key(
     LogicalKeyboardKey key, {
@@ -106,10 +125,20 @@ class ProbeContext {
       commentators: const [],
     );
     tabs.add(AddTab(tab));
-    await waitFor(
-      () => tab.bloc.state is TextBookLoaded && tab.lines.isAttached,
-      'book $title',
-    );
+    await waitFor(() => tab.bloc.state is TextBookLoaded, 'book $title');
+    if (!tab.lines.isAttached) {
+      // The reader is not on screen (e.g. the library is): go to it.
+      final reading = find.descendant(
+        of: find.byType(NavRailItem),
+        matching: find.text('עיון'),
+      );
+      if (reading.evaluate().isNotEmpty) await tap(reading);
+      await waitFor(
+        () => tab.lines.isAttached,
+        'reader of $title',
+        timeout: const Duration(seconds: 20),
+      );
+    }
     return tab;
   }
 
@@ -136,7 +165,7 @@ class ProbeContext {
   /// Waits until nothing was drawn for [quiet] (max [timeout]).
   Future<void> settle({
     Duration quiet = const Duration(milliseconds: 300),
-    Duration timeout = const Duration(seconds: 15),
+    Duration timeout = const Duration(seconds: 5),
   }) => _Frames.instance.waitQuiet(quiet, timeout);
 }
 
@@ -156,6 +185,25 @@ class _Frames {
 
   Future<void> waitQuiet(Duration quiet, Duration timeout) async {
     final clock = Stopwatch()..start();
+    final startFrames = all.length;
+    try {
+      await _waitQuiet(quiet, timeout, clock);
+    } finally {
+      if (clock.elapsed >= timeout) {
+        probeLog(
+          'settle timed out after ${timeout.inSeconds} s: '
+          '${all.length - startFrames} frames, '
+          'scheduled=${SchedulerBinding.instance.hasScheduledFrame}',
+        );
+      }
+    }
+  }
+
+  Future<void> _waitQuiet(
+    Duration quiet,
+    Duration timeout,
+    Stopwatch clock,
+  ) async {
     while (clock.elapsed < timeout) {
       await Future<void>.delayed(const Duration(milliseconds: 50));
       final now = DateTime.now().microsecondsSinceEpoch;
@@ -331,6 +379,13 @@ class ProbeSample {
   static String _f(double? v) => v == null ? '' : v.toStringAsFixed(1);
 }
 
+void probeLog(String line) {
+  // ignore: avoid_print
+  print(
+    '[action-probe] ${DateTime.now().toIso8601String().substring(11, 23)} $line',
+  );
+}
+
 String _env(String name, String fallback) =>
     Platform.environment[name] ?? fallback;
 
@@ -344,8 +399,16 @@ Future<ProbeSample> measureAction(
   Duration contentTimeout = const Duration(seconds: 30),
 }) async {
   final sample = ProbeSample(action.name, phase, repetition);
-  await action.setup?.call(c);
-  await c.settle(timeout: const Duration(seconds: 30));
+  try {
+    probeLog('${action.name}: setup');
+    await action.setup?.call(c);
+    await c.settle(timeout: const Duration(seconds: 8));
+  } catch (e) {
+    sample.error = 'setup: ${'$e'.split('\n').first}';
+    probeLog('${action.name}: ${sample.error}');
+    return sample;
+  }
+  probeLog('${action.name}: act');
 
   final frames = _Frames.instance;
   final lag = _LagSampler();
@@ -441,7 +504,11 @@ Future<ProbeSample> measureAction(
   sample.writeKb = (after.writeBytes - before.writeBytes) ~/ 1024;
   sample.syscr = after.syscr - before.syscr;
   sample.syscw = after.syscw - before.syscw;
-  await action.reset?.call(c);
+  try {
+    await action.reset?.call(c);
+  } catch (e) {
+    probeLog('${action.name}: reset failed: $e');
+  }
   return sample;
 }
 
@@ -463,7 +530,7 @@ Map<String, double> _threadCpu() {
 
 /// The app open on a book, nothing pressed, for [seconds].
 Future<Map<String, Object?>> measureIdle(ProbeContext c, int seconds) async {
-  await c.settle(timeout: const Duration(seconds: 30));
+  await c.settle(timeout: const Duration(seconds: 8));
   final frames = _Frames.instance;
   final first = frames.all.length;
   final before = ProcSnapshot.take();
@@ -508,10 +575,27 @@ double calibrationMs() {
 /// repetition per action with rebuild counting), ACTION_PROBE_ONLY (comma
 /// separated action names).
 void runActionProbe(List<ProbeAction> actions) {
-  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  unawaited(
+    runZonedGuarded<Future<void>>(
+      () async {
+        final binding = WidgetsFlutterBinding.ensureInitialized();
+        try {
+          await _run(actions, LiveWidgetController(binding));
+        } catch (error, stack) {
+          probeLog('FAILED: $error\n$stack');
+          exit(1);
+        }
+      },
+      (error, stack) => probeLog('uncaught: ${'$error'.split('\n').first}'),
+    ),
+  );
+}
 
-  testWidgets('action probe', timeout: Timeout.none, (tester) async {
+Future<void> _run(
+  List<ProbeAction> actions,
+  LiveWidgetController tester,
+) async {
+  {
     final out = File(_env('ACTION_PROBE_OUT', '/tmp/action_probe.tsv'));
     final warm = int.parse(_env('ACTION_PROBE_WARM', '3'));
     final idle = int.parse(_env('ACTION_PROBE_IDLE', '0'));
@@ -522,10 +606,7 @@ void runActionProbe(List<ProbeAction> actions) {
     ).split(',').where((s) => s.isNotEmpty).toSet();
     final calibration = calibrationMs();
     final sink = out.openWrite(mode: FileMode.append);
-    void log(String line) {
-      // ignore: avoid_print
-      print('[action-probe] $line');
-    }
+    void log(String line) => probeLog(line);
 
     await _prepareData();
     final launchClock = Stopwatch()..start();
@@ -533,7 +614,9 @@ void runActionProbe(List<ProbeAction> actions) {
     final c = ProbeContext(tester);
     _Frames.instance;
     await c.waitFor(
-      () => find.byType(App).evaluate().isNotEmpty,
+      () =>
+          WidgetsBinding.instance.rootElement != null &&
+          find.byType(App).evaluate().isNotEmpty,
       'App',
       timeout: const Duration(minutes: 3),
     );
@@ -545,8 +628,9 @@ void runActionProbe(List<ProbeAction> actions) {
     );
     // Deferred warm-ups of the launch must not fall into the first action.
     await Future<void>.delayed(const Duration(seconds: 10));
-    await c.settle(timeout: const Duration(seconds: 30));
+    await c.settle(timeout: const Duration(seconds: 8));
 
+    await _logIdleRebuilds();
     if (await out.length() == 0) {
       sink.writeln(
         ['cpu', 'run', 'calibration_ms', ...ProbeSample.columns].join('\t'),
@@ -592,7 +676,7 @@ void runActionProbe(List<ProbeAction> actions) {
     await sink.close();
     log('done');
     exit(0);
-  });
+  }
 }
 
 /// Points the app at its data: the real library prepared by the runner
@@ -640,4 +724,33 @@ Future<void> _prepareData() async {
     await settings.close();
   }
   AppPaths.configureDataRootPathForProcess(root);
+}
+
+/// Which widgets rebuild while nothing is pressed (2 s), top 12 by count.
+Future<void> _logIdleRebuilds() async {
+  debugProfileBuildsEnabled = true;
+  debugProfileLayoutsEnabled = true;
+  debugProfilePaintsEnabled = true;
+  FlutterTimeline.debugCollectionEnabled = true;
+  FlutterTimeline.debugReset();
+  final frames = _Frames.instance.all.length;
+  await Future<void>.delayed(const Duration(seconds: 2));
+  final timings = FlutterTimeline.debugCollect();
+  FlutterTimeline.debugCollectionEnabled = false;
+  debugProfileBuildsEnabled = false;
+  debugProfileLayoutsEnabled = false;
+  debugProfilePaintsEnabled = false;
+  probeLog(
+    'semantics enabled: ${SemanticsBinding.instance.semanticsEnabled}',
+  );
+  final counts = <String, int>{};
+  for (final block in timings.timedBlocks) {
+    counts[block.name] = (counts[block.name] ?? 0) + 1;
+  }
+  final top = counts.entries.toList()
+    ..sort((a, b) => b.value.compareTo(a.value));
+  probeLog(
+    'idle 2 s: ${_Frames.instance.all.length - frames} frames; builds: '
+    '${top.take(30).map((e) => '${e.key}=${e.value}').join(', ')}',
+  );
 }
