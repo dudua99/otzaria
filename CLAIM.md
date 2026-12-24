@@ -13,3 +13,5 @@ next: same on branch lib (after, this container), compare with med2.py, write pr
 
 heartbeat: 2026-12-24T18:23:37Z before-drag-weak done (m2/, this container); running after (branch lib) same command -> m2/after-drag-weak.tsv
 heartbeat: 2026-12-24T18:26:10Z (loop)
+
+heartbeat: 2026-12-24T18:31:41Z after-drag-weak done (m2/): weak drag times within noise (pooled ui_cpu 670 -> 782, cold 829 -> 795, warm 642 -> 672). running: --count-builds weak 2 launches after then before -> m2/*-drag-weak-builds.tsv
