@@ -12,3 +12,4 @@ progress 2026-12-24T22:46:10Z:
 - merge-tree: no new conflict (8072 7528 3036 8046 clean; 6220 same 6 files as dev)
 - running related tests (148 files) branch then base: /tmp/w/pdf-*.log; probe pdfui_test.dart on dev (zoom/next/search/view mode)
 next: counts, prbody/btn-pdfui-fix with FILES/ACTIONS from 3 reading passes
+done: prbody/btn-pdfui-fix 37f1a74f6 (READY), branch perf/pdf-panels-rebuild-btn-pdfui cbbc5cc2e 2026-12-24T23:26:33Z
