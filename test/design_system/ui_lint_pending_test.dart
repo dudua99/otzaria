@@ -138,10 +138,25 @@ void main() {
 
   group('ui_lint_cli --check (תהליך אמיתי על מאגר זמני)', () {
     late Directory repo;
+    late Directory build;
     late String cli;
 
     setUpAll(() {
-      cli = File('tool/ui_lint_cli.dart').absolute.path;
+      // קומפילציה אחת של ה-CLI במקום קומפילציה מהמקור בכל הרצה (~10 שניות כל אחת).
+      build = Directory.systemTemp.createTempSync('ui_lint_cli_');
+      cli = '${build.path}/ui_lint_cli.dill';
+      final compile = Process.runSync(
+        'dart',
+        [
+          'compile',
+          'kernel',
+          File('tool/ui_lint_cli.dart').absolute.path,
+          '-o',
+          cli,
+        ],
+        runInShell: true,
+      );
+      expect(compile.exitCode, 0, reason: '${compile.stdout}${compile.stderr}');
       repo = Directory.systemTemp.createTempSync('ui_lint_check_');
       File('${repo.path}/tool/ui_lint/config.yaml')
         ..createSync(recursive: true)
@@ -154,7 +169,10 @@ void main() {
         ..writeAsStringSync('const x = 1;\n');
     });
 
-    tearDownAll(() => repo.deleteSync(recursive: true));
+    tearDownAll(() {
+      repo.deleteSync(recursive: true);
+      build.deleteSync(recursive: true);
+    });
 
     ProcessResult run(String arg) => Process.runSync(
       'dart',
