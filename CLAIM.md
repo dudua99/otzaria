@@ -9,3 +9,6 @@ done so far:
 - read text_book_search_screen.dart (1372) and section_search_utils.dart (1199) fully
 - candidate: SendPort.send of the whole book (List<String>) to the search worker is a synchronous deep copy on the UI isolate (section_search_utils.dart:579-582) -> measure
 next: measure send cost on a big v44 book (harness), then lib/search handlers ledger
+progress 2026-12-24T20:21:05Z: profile build OK (note: prepare_native_build_dependencies made CMakeCache with CMAKE_INSTALL_PREFIX=/usr/local -> bundle missing; fixed by setting it to build/linux/x64/profile/bundle). Probe running: /tmp/w/run1.sh = search4_test.dart (8 in-book actions: open pane, key small/big, next result, whole-word off, regex, clear, close) normal x3 warm2, --count-builds x1, weak x2.
+- rejected: SendPort.send of 88k lines to the search worker = 2-4 ms (strings shared in the isolate group)
+next: read probe TSVs, take apart the slowest in-book action
