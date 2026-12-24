@@ -9,3 +9,9 @@ done so far:
 - read updater patch_downloader.dart (downloadSplitToFile/_joinParts), app zstd_stream_extractor_io.dart, empty_library_bloc download/extract, library_update_repository _applyFullDownload, download_space.dart
 - plan: updater downloadSplitParts (returns ordered source paths; legacy joined archive -> [destPath]) + static invalidateSplitParts/deleteSplitDownload; app: ZstdStreamExtractor parts extractor (sha256+size of whole archive in same read), separate injectable parts extractor in bloc + repository, space estimate peak=size-reusable
 next: updater tests + implementation in a clone of Otzaria/otzaria_library_updater @97a89be
+heartbeat: 2026-12-24T08:38:12Z
+done so far:
+- updater patch READY in wip/fix-size-unpack PATCH-otzaria_library_updater.diff (base 97a89be): downloadSplitParts + invalidateSplitParts + deleteSplitDownload, 9 new tests pass, full updater suite: only 2 failures that also fail on base (root user)
+- app: ZstdStreamExtractor.extractPartsToFile (+ decompressPartsForTest), test/utils/file/zstd_parts_extraction_test.dart 5 pass (app-wip.patch in wip)
+- local env: pubspec_overrides.yaml (copy of dependency_overrides + seforim_library_updater path override), apt libgtk-3-dev needed for flutter test
+next: empty_library_bloc (parts extractor param, sourcePaths, drop joinPhase, invalidate on mismatch, delete parts after success), download_space peak, library_update_repository full download, tests
