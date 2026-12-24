@@ -29,3 +29,5 @@ heartbeat: 2026-12-24T21:27:05Z (loop)
  - running round 2 (dev 100 + branch 100).
 next: round 2 results -> prbody/btn-click300d-fix (drafts in wip click300d/BODY.md)
 heartbeat: 2026-12-24T21:42:07Z (loop)
+2026-12-24T21:52:33Z done: prbody/btn-click300d-fix a9534b034 (NOT READY: weak real double clicks branch 191/200 vs dev 195/200). Code: perf/first-tap-serial-btn-click300d @ 5be6b80d0; results wip/fix-btn-click300d-2 b8febcad1.
+next (for a new unit): fallback of notes/btn-click300d.md — count 1 paints the selection only, preview content after the window; re-measure 200+200 weak.
