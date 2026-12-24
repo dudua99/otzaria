@@ -19,3 +19,4 @@ done so far:
 next: alternating probe dev/comb normal x3 (warm 2), weak x3; suite on dev; BODY/VERDICT
 heartbeat: 2026-12-24T18:23:08Z
 running (long, ~1h45): /root/probe_run.sh (in wip qa-btn-search2/probe_run.sh) = probe dev vs comb alternating normal x3 (taskset 0,1, warm 2) then weak x3 (warm 1); suites comb/dev test/text_book test/search -j2 on cores 2,3 (qa-btn-search2/suites.sh)
+heartbeat: 2026-12-24T18:38:11Z (loop)
