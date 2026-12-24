@@ -34,3 +34,6 @@ next: set up env (flutter + probe), fetch wip/fix-btn-readerB, continue next ste
 heartbeat: 2026-12-24T18:10:42Z worker 99-U7: env setup running (flutter 3.50.1 /root/flutter, probe env, real library v44 fetch). Worktree /home/user/rb on upstream/dev 50143c7e2 + probe files from perf/action-probe-btn 6c34de0b1.
 reading: report dialog chain = resolveReportSource (resolveBook + DbReadWorker.lines) -> getBookDetails (getBookInformation also queries generation, discarded) -> refFromIndex(tableOfContents) [btn-toc owns] -> readLibraryVersion (Isolate.run + DB open).
 next: local Stopwatch instrumentation of the report chain (never committed), probe 'report error dialog' weak x3.
+
+heartbeat: 2026-12-24T18:17:14Z env ready (flutter /root/flutter, library /root/.cache/otzaria-real-library/v44-20261218123905). running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/readerb_test.dart --cpu weak --runs 1 --only "report error dialog" (profile build first, ~20 min) with LOCAL [RBT] Stopwatch prints in error_report_dialog.dart + book_details_service.dart (never committed).
+next: read [RBT] lines in app.log -> which part of the report chain costs.
