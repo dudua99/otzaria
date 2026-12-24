@@ -18,3 +18,9 @@ progress 2026-12-24T20:50:40Z:
 - scenario: wip/fix-btn-search4 (search4_test.dart); measuring binary = combined btn-search2 branch + instr (/tmp/w/instr.diff + S4T_BUDGET_US env switch)
 - series running: /tmp/w/series.sh (normal 5 pairs interleaved b0/b8000, weak 4 pairs)
 next: finish series, equality on 200+ regex/book cases (results do not depend on yield points by construction), suite, prbody
+progress 2026-12-24T21:08:41Z:
+- equality: dev vs new searchMatchesInContent on real v44 lines, 50 books (15 largest + 35 random) x 14 regex patterns = 700 cases, byte-identical (sha a9e7ed98/e039a9f7/1a54cd48), 221,915 results incl. 52 cross-line
+- normal series (5 pairs): scan median 5,962 -> 4,800 ms (-19.5%) with 8 ms slices; probe content 6,466 -> 5,493
+- RISK: fixed time slice = more yields on a slow CPU (each yield = one frame). series2 running (/tmp/w/series2.sh): weak b0/b16000/b8000 + normal b16000
+- suite running on branch: flutter test test/text_book test/search
+next: choose slice from weak data (8 vs 16 ms or drop), then prbody
