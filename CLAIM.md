@@ -13,3 +13,7 @@ next: profile build of smoke scenario, runner run_action_probe.sh, compare_actio
 heartbeat: 2026-12-24T08:15:52Z
 - engine switched to WidgetsFlutterBinding+LiveWidgetController (test binding gave semantics + ~10 empty frames/s idle); real app runs on v44 with index; iterating on scenario finders (/home/user/ap/ex1.log)
 next: all 12 actions green, then runs weak+normal, noise, busy-loop proof
+heartbeat: 2026-12-24T08:48:53Z
+- 7/12 actions measured in the real app (normal); runs going: /home/user/ap/final (normal runs 2 + count-builds, then weak runs 1 + idle 30)
+- re-run: tool/perf_probe/run_action_probe.sh --cpu normal --runs 2 --warm 1 --count-builds --library-cache <cache> --out normal.tsv
+next: tables, VERDICT, push perf/action-probe-btn + prbody/btn-harness-fix
