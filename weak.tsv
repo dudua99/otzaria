@@ -1,0 +1,25 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+weak	1	273.0	open commentary panel	cold	0	1209.1	1209.1	4424.2	513.2	4	4	4		1650.0	920.2	0	32	5581	1752	
+weak	1	273.0	open commentary panel	warm	1	2074.4	2074.4	6114.0	810.9	4	4	4		1970.0	904.5	0	0	5452	1821	
+weak	1	273.0	choose commentator	cold	0	4211.9	4211.9		306.1	4	4	4		3420.0	921.0	0	84	40665	11265	
+weak	1	273.0	choose commentator	warm	1	1493.2	1493.2	7820.1	1129.9	5	5	5		2490.0	935.6	0	52	22486	3265	
+weak	1	273.0	all commentators	cold	0	4394.1	4394.1	15816.1	310.9	5	5	5		3790.0	943.8	0	56	38115	9958	
+weak	1	273.0	all commentators	warm	1	3682.9	3682.9	11173.7	1901.0	5	5	5		3530.0	914.1	0	52	25529	4525	
+weak	1	273.0	scroll all commentators	cold	0	2384.2	3102.2	16529.3	615.0	18	18	18		6100.0	957.8	0	8	19098	6641	
+weak	1	273.0	scroll all commentators	warm	1	2115.2	2878.9	15751.6	627.2	18	18	18		5950.0	929.0	0	4	16915	5572	
+weak	1	273.0	open commentary tab	cold	0	2617.9	2617.9		211.5	7	7	7		4140.0	981.8	0	120	39514	8885	
+weak	1	273.0	open commentary tab	warm	1	2015.1	2015.1	8029.8	291.0	7	7	7		3220.0	1002.0	0	96	25157	2515	
+weak	1	273.0	columns view	cold	0	3899.9	3899.9	14100.1	1419.2	6	6	6		4650.0	980.5	0	112	67617	5597	
+weak	1	273.0	columns view	warm	1	4095.9	4095.9	13875.6	1012.2	7	7	7		4540.0	990.5	0	60	62739	5527	
+weak	2	211.6	open commentary panel	cold	0	1816.1	1816.1	10682.1	190.0	4	4	4		2350.0	918.5	0	28	18742	7615	
+weak	2	211.6	open commentary panel	warm	1	1974.8	1974.8	5325.8	269.1	4	4	4		1940.0	929.7	0	36	6784	2292	
+weak	2	211.6	choose commentator	cold	0	3793.5	3793.5	8419.8	307.6	4	4	4		2770.0	945.5	0	64	23483	3646	
+weak	2	211.6	choose commentator	warm	1	1583.7	1583.7	9389.5	667.5	5	5	5		2580.0	960.3	0	16	27212	5163	
+weak	2	211.6	all commentators	cold	0	2712.7	2712.7	7232.0	490.1	5	5	5		2890.0	978.9	0	28	20583	2033	
+weak	2	211.6	all commentators	warm	1	3893.7	3893.7		719.6	5	5	5		3880.0	979.7	0	56	38389	10186	
+weak	2	211.6	scroll all commentators	cold	0	2294.3	3012.0	16043.7	201.3	18	18	18		6010.0	960.5	0	4	18829	6357	
+weak	2	211.6	scroll all commentators	warm	1	1927.9	2695.5	16261.7	171.4	18	18	18		5920.0	968.2	0	4	20011	6825	
+weak	2	211.6	open commentary tab	cold	0	2606.6	2606.6	12823.6	1107.9	7	7	7		3630.0	1007.9	0	92	34323	6788	
+weak	2	211.6	open commentary tab	warm	1	2291.1	2291.1	9751.6	1205.6	7	7	7		3320.0	1006.0	0	96	27609	3926	
+weak	2	211.6	columns view	cold	0	3308.2	3308.2	12241.4	1273.5	7	7	7		4310.0	1006.5	0	104	64994	4311	
+weak	2	211.6	columns view	warm	1	2919.5	2919.5	10949.5	1275.3	7	7	7		4090.0	1008.4	0	52	56980	3106	

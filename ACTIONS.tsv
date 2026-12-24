@@ -1,0 +1,140 @@
+id	screen	control	file:line	how reached	handler (code)	reaction ms (normal/weak)	content ms	longest UI block ms	rebuilds	DB statements	CPU ms	RSS delta	verdict
+M1	חלונית מפרשים	הצג מפרשים	text_book_screen.dart (toolbar)	click	probe action "open commentary panel" (commentary_test.dart)	107 / 2025	107 / 2025	62 / 540	8617	- (no counter, read_kb 0)	3930 / 1955	-	measured (warm medians normal / weak): fine on normal; weak over budget mostly raster (no GPU)
+M2	בחירת מפרשים	תיבת סימון של מפרש	commentators_selection_panel.dart:790	click	probe action "choose commentator" (commentary_test.dart)	172 / 1538	172 / 1538	64 / 899	10775	- (no counter, read_kb 0)	4240 / 2535	-	measured (warm medians normal / weak): candidate C -> next: one toggle rebuilds 60 reader lines (combined_book_screen.dart, 6 open PRs)
+M3	בחירת מפרשים	הצג את כל המפרשים	commentators_selection_panel.dart:729	click	probe action "all commentators" (commentary_test.dart)	156 / 3788	156 / 3788	100 / 1310	12758	- (no counter, read_kb 0)	4700 / 3705	-	measured (warm medians normal / weak): candidate C -> next (same cause)
+M4	קורא + חלונית מפרשים	גלילה בקורא כשהחלונית פתוחה (כל המפרשים)	commentary_list_base.dart:2037 (buildWhen visibleIndices)	wheel	probe action "scroll all commentators" (commentary_test.dart)	130 / 2022	238 / 2787	93 / 399	7586	- (no counter, read_kb 0)	5020 / 5935	-	measured (warm medians normal / weak): candidates A, B rejected (<1 ms, <5 ms)
+M5	בחר תצוגה	פתח כרטיסיית מפרשים	text_book_screen.dart:2150	menu click	probe action "open commentary tab" (commentary_test.dart)	125 / 2153	125 / 2153	80 / 748	7632	- (no counter, read_kb 0)	6870 / 3270	-	measured (warm medians normal / weak): fine on normal; weak over budget mostly raster (no GPU)
+M6	בחר תצוגה	תצוגת טורים	text_book_screen.dart:2136	menu click	probe action "columns view" (commentary_test.dart)	110 / 3508	110 / 3508	161 / 1144	11183	- (no counter, read_kb 0)	8240 / 4315	-	measured (warm medians normal / weak): candidate D/E -> next (page_shape_screen.dart #6319 #3036)
+C001	תפריט הקשר: מפרשים/קישורים של קטע	-	lib/services/target_line_links_service.dart:420	click	onTap: () => onNavigate(item),								not measured
+C002	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:825	shortcut	onKeyEvent: (_, event) => handleCommentatorsTabShortcuts(								not measured
+C003	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:911	click	onSelectedCommentatorsOverrideChanged: _updateSelectedCommentators,								not measured
+C004	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:1172	click	onPressed: () =>								not measured
+C005	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:1256	typing/value	onSelectionChanged: _updateSelectedCommentators,								not measured
+C006	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:1363	click	onTap: () {								not measured
+C007	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:1389	click	onTap: item.onTap!,								not measured
+C008	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:1468	click	onTap: () => _onChapterSelected(chapter, allChapters),								not measured
+C009	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:1483	click	onTap: () {								not measured
+C010	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:1515	click	onTap: () {								not measured
+C011	כרטיסיית מפרשים	-	lib/text_book/view/commentators_tab_screen.dart:1583	click	onTap: onTap,								not measured
+C012	תצוגת טורים	-	lib/text_book/view/page_shape/page_shape_commentary_font_slider.dart:72	typing/value	onChanged: (value) => setState(() => _value = value),								not measured
+C013	תצוגת טורים	-	lib/text_book/view/page_shape/page_shape_screen.dart:962	click	onSelectedCommentatorsOverrideChanged: (selected) =>								not measured
+C014	תצוגת טורים	בחר מפרש	lib/text_book/view/page_shape/page_shape_screen.dart:1132	click	onPressed: onSelectCommentator,								not measured
+C015	תצוגת טורים	הסתר טור זה	lib/text_book/view/page_shape/page_shape_screen.dart:1138	click	onPressed: onHideColumn,								not measured
+C016	תצוגת טורים	-	lib/text_book/view/page_shape/page_shape_screen.dart:2060	click	onTap: _openCommentatorsPane,								not measured
+C017	תצוגת טורים	איפוס מפרשים	lib/text_book/view/page_shape/page_shape_settings_panel.dart:612	click	onPressed: _resetCommentators,								not measured
+C018	תצוגת טורים	גלובלי	lib/text_book/view/page_shape/page_shape_settings_panel.dart:644	typing/value	onChanged: _onDisplayScopeChanged,								not measured
+C019	תצוגת טורים	הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה	lib/text_book/view/page_shape/page_shape_settings_panel.dart:651	typing/value	onChanged: (value) {								not measured
+C020	תצוגת טורים	הגבלת רוחב העמוד שבהגדרות תחול גם על הדף כולו	lib/text_book/view/page_shape/page_shape_settings_panel.dart:663	typing/value	onChanged: _onApplyTextMaxWidthChanged,								not measured
+C021	תצוגת טורים	שמירת בחירת מפרשים	lib/text_book/view/page_shape/page_shape_settings_panel.dart:683	typing/value	onChanged: _onCommentatorScopeChanged,								not measured
+C022	תצוגת טורים	-	lib/text_book/view/page_shape/page_shape_settings_panel.dart:705	click	onSelected: (value) {								not measured
+C023	תצוגת טורים	מפרש ימני	lib/text_book/view/page_shape/page_shape_settings_panel.dart:718	typing/value	onChanged: (value) => _onCommentatorChanged(								not measured
+C024	תצוגת טורים	מפרש שמאלי	lib/text_book/view/page_shape/page_shape_settings_panel.dart:728	typing/value	onChanged: (value) {								not measured
+C025	תצוגת טורים	מפרש תחתון	lib/text_book/view/page_shape/page_shape_settings_panel.dart:744	typing/value	onChanged: (value) => _onCommentatorChanged(								not measured
+C026	תצוגת טורים	מפרש תחתון נוסף	lib/text_book/view/page_shape/page_shape_settings_panel.dart:755	typing/value	onChanged: (value) => _onCommentatorChanged(								not measured
+C027	תצוגת טורים	גופן מפרשים תחתונים	lib/text_book/view/page_shape/page_shape_settings_panel.dart:790	typing/value	onChanged: _onFontChanged,								not measured
+C028	תצוגת טורים	הצג טור	lib/text_book/view/page_shape/page_shape_settings_panel.dart:829	click	onPressed: () => _toggleColumnVisibility(visibilityKey, !isVisible),								not measured
+C029	תצוגת טורים	ללא מפרש	lib/text_book/view/page_shape/page_shape_settings_panel.dart:856	typing/value	onSelected: (selected) => onChanged(								not measured
+C030	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:1618	click	onTap: () {								not measured
+C031	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:2411	click	? buildOpenLinksPaneEntry(onTap: openLinksPane)								not measured
+C032	תצוגת טורים	הוסף סימניה לקטע זה	lib/text_book/view/page_shape/simple_text_viewer.dart:2547	click	onTap: () => _copyParagraphByIndex(index),								not measured
+C033	תצוגת טורים	דווח על טעות בספר	lib/text_book/view/page_shape/simple_text_viewer.dart:2648	click	onTap: onReportBookError,								not measured
+C034	תצוגת טורים	העתק	lib/text_book/view/page_shape/simple_text_viewer.dart:2656	click	onTap: () => _copyFormattedText(capturedText),								not measured
+C035	תצוגת טורים	העתק את כל הפסקה	lib/text_book/view/page_shape/simple_text_viewer.dart:2664	click	onTap: () => _copyParagraphByIndex(index),								not measured
+C036	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:3542	shortcut	return RtlSelectionShortcuts(								not measured
+C037	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:3560	typing/value	onSelectionChanged: _onSelectionRegionChanged,								not measured
+C038	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:3562	typing/value	onSelectionChanged: _onSelectionRegionChanged,								not measured
+C039	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:3563	shortcut	child: Actions(								not measured
+C040	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:3566	click	onInvoke: (_) {								not measured
+C041	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:3575	shortcut	child: Shortcuts(								not measured
+C042	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:3946	double click	onDoubleTap:								not measured
+C043	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:4021	right click	onSecondaryTapDown: (details) {								not measured
+C044	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:4142	right click	onSecondaryTapDown: (details) => _menuForClearedSelection =								not measured
+C045	תצוגת טורים	-	lib/text_book/view/page_shape/simple_text_viewer.dart:4368	click	onTap: () => _switchCommentator(c),								not measured
+C046	צורת הדף	-	lib/tzurat_hadaf/view/daf_print_range.dart:63	click	onSelected: (tract) {								not measured
+C047	צורת הדף	-	lib/tzurat_hadaf/view/daf_print_range.dart:79	click	onSelected: (i) {								not measured
+C048	צורת הדף	המשך	lib/tzurat_hadaf/view/daf_print_range.dart:95	click	onPressed: () => Navigator.of(dialog).pop(),								not measured
+C049	צורת הדף	המשך	lib/tzurat_hadaf/view/daf_print_range.dart:99	click	onPressed: first <= last ? confirm : null,								not measured
+C050	צורת הדף	-	lib/tzurat_hadaf/view/daf_selection_actions.dart:269	shortcut	DafSelectionActions({								not measured
+C051	צורת הדף	הצג מפרשים לקטע זה בחלונית	lib/tzurat_hadaf/view/daf_selection_actions.dart:943	click	onTap: () => showSegmentCommentary(sources),								not measured
+C052	צורת הדף	-	lib/tzurat_hadaf/view/daf_selection_actions.dart:949	click	onTap: () => openSidebarTab(kLinksTabIndex),								not measured
+C053	צורת הדף	-	lib/tzurat_hadaf/view/daf_selection_actions.dart:971	click	onTap: () => unawaited(copyParagraph(line)),								not measured
+C054	צורת הדף (עמוד קבוע)	חזרה לטקסט	lib/tzurat_hadaf/view/fixed_page_unavailable.dart:77	click	onPressed: widget.onBackToText,								not measured
+C055	צורת הדף (עמוד קבוע)	חזרה לטקסט	lib/tzurat_hadaf/view/fixed_page_unavailable.dart:83	click	onPressed: busy								not measured
+C056	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_strategy.dart:111	click	onSelectedTextChanged: config.onSelectedTextChanged,								not measured
+C057	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_strategy.dart:209	shortcut	_actions = DafSelectionActions(								not measured
+C058	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_strategy.dart:216	click	onSelectedTextChanged: widget.onSelectedTextChanged,								not measured
+C059	צורת הדף	מפרשים לפי עמוד	lib/tzurat_hadaf/view/talmud_daf_strategy.dart:901	click	onPressed: () {								not measured
+C060	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_strategy.dart:971	click	onSelectedLinkTypesChanged: (types) =>								not measured
+C061	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_strategy.dart:1003	click	onSelectedCommentatorsOverrideChanged: (commentators) =>								not measured
+C062	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:1412	click	onPressed: () => unawaited(_copy()),								not measured
+C063	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2017	click	onPressed: callback == null								not measured
+C064	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2052	click	onPressed: spreads || _mode != DafBookLayout.single								not measured
+C065	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2089	click	onPressed: () => _fit(								not measured
+C066	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2110	click	onPressed: () => unawaited(_requestPrint(DafPrintKind.page)),								not measured
+C067	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2176	click	onTapUp: _onTapUp,								not measured
+C068	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2177	right click	onSecondaryTapUp: widget.selectionHost == null								not measured
+C069	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2180	long press	onLongPressStart: (d) => _begin(d.globalPosition, clicks: 2),								not measured
+C070	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2181	long press	onLongPressMoveUpdate: (d) => _extend(d.globalPosition),								not measured
+C071	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2182	long press	onLongPressEnd: (_) => _finish(),								not measured
+C072	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2238	click	onTapUp: _onTapUp,								not measured
+C073	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2239	right click	onSecondaryTapUp: widget.selectionHost == null								not measured
+C074	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2242	long press	onLongPressStart: (d) => _begin(d.globalPosition, clicks: 2),								not measured
+C075	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2243	long press	onLongPressMoveUpdate: (d) => _extend(d.globalPosition),								not measured
+C076	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2244	long press	onLongPressEnd: (_) => _finish(),								not measured
+C077	צורת הדף	-	lib/tzurat_hadaf/view/talmud_daf_view.dart:2381	click	onPressed: callback == null								not measured
+C078	קטע מפרש	-	lib/widgets/commentary/commentary_content.dart:184	double click	onDoubleTap: () {								not measured
+C079	חיפוש בחלונית	-	lib/widgets/commentary/commentary_search_results_list.dart:162	click	onTap: () => widget.onSnippetTap(snippet.globalIndex),								not measured
+C080	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:467	shortcut	child: FindResultShortcuts(								not measured
+C081	לשונית קישורים	הצג מסננים	lib/widgets/commentary/links_list_view.dart:483	click	onPressed: () =>								not measured
+C082	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:497	typing/value	onChanged: (value) {								not measured
+C083	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:594	typing/value	onChanged: (value) {								not measured
+C084	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:599	typing/value	onSubmitted: (_) {								not measured
+C085	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:622	typing/value	onSelectionChanged: (selected) => widget.onSelectedLinkTypesChanged(								not measured
+C086	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:1109	typing/value	onExpansionChanged: (isExpanded) {								not measured
+C087	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:1225	shortcut	return SelectionCopyShortcuts(								not measured
+C088	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:1233	shortcut	child: RtlSelectionShortcuts(								not measured
+C089	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:1266	typing/value	onSelectionChanged: onSelectionChanged,								not measured
+C090	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:1268	typing/value	onSelectionChanged: onSelectionChanged,								not measured
+C091	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:1274	right click	onSecondaryTapDown: (_) =>								not measured
+C092	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:1419	click	onTap: widget.onKeyboardActivate,								not measured
+C093	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:1425	click	onInvoke: (_) {								not measured
+C094	לשונית קישורים	-	lib/widgets/commentary/links_list_view.dart:1436	click	child: GestureDetector(onTap: widget.onActivate, child: widget.child),								not measured
+C095	חלונית מפרשים: כותרת	-	lib/text_book/view/tabbed_commentary_panel.dart:191	click	onPressed: widget.tab == null								not measured
+C096	חלונית מפרשים: כותרת	-	lib/text_book/view/tabbed_commentary_panel.dart:252	click	onSelectedCommentatorsOverrideChanged: (commentators) {								not measured
+C097	חלונית מפרשים	סגור חיפוש	lib/text_book/view/commentary_list_base.dart:1029	click	onPressed: _clearSearchAndCloseField,								not measured
+C098	חלונית מפרשים	סגור חיפוש	lib/text_book/view/commentary_list_base.dart:1032	typing/value	onChanged: (value) {								not measured
+C099	חלונית מפרשים	-	lib/text_book/view/commentary_list_base.dart:1040	typing/value	onSubmitted: (_) {								not measured
+C100	חלונית מפרשים	-	lib/text_book/view/commentary_list_base.dart:1788	click	onTap: () => _toggleGroupExpansion(group),								not measured
+C101	חלונית מפרשים	-	lib/text_book/view/commentary_list_base.dart:2333	shortcut	return SelectionCopyShortcuts(								not measured
+C102	חלונית מפרשים	נסה שוב	lib/text_book/view/commentary_list_base.dart:2375	click	onPressed: _retryGrouping,								not measured
+C103	חלונית מפרשים	-	lib/text_book/view/commentary_list_base.dart:2493	shortcut	child: RtlSelectionShortcuts(								not measured
+C104	חלונית מפרשים	-	lib/text_book/view/commentary_list_base.dart:2502	typing/value	onSelectionChanged: (selection) =>								not measured
+C105	חלונית מפרשים	-	lib/text_book/view/commentary_list_base.dart:2507	typing/value	onSelectionChanged: (selection) =>								not measured
+C106	חלונית מפרשים	הערות	lib/text_book/view/commentary_list_base.dart:2581	typing/value	onSelectionChanged: (list) {								not measured
+C107	חלונית מפרשים	-	lib/text_book/view/commentary_list_base.dart:2624	shortcut	? FindResultShortcuts(								not measured
+C108	חלונית מפרשים	הרחב את כל המפרשים	lib/text_book/view/commentary_list_base.dart:2655	click	onPressed: toggleAllExpanded,								not measured
+C109	חלונית מפרשים: פריט	-	lib/text_book/view/commentary_list_items.dart:28	click	onTap: onTap,								not measured
+C110	חלונית מפרשים: פריט	-	lib/text_book/view/commentary_list_items.dart:401	right click	onSecondaryTapDown: (_) =>								not measured
+C111	חלונית מפרשים: פריט	-	lib/text_book/view/commentary_list_items.dart:649	shortcut	: SelectionCopyShortcuts(								not measured
+C112	חלונית מפרשים: פריט	-	lib/text_book/view/commentary_list_items.dart:758	shortcut	child: RtlSelectionShortcuts(								not measured
+C113	חלונית מפרשים: פריט	-	lib/text_book/view/commentary_list_items.dart:763	typing/value	onSelectionChanged: (selection) =>								not measured
+C114	חלונית מפרשים: פריט	-	lib/text_book/view/commentary_list_items.dart:766	typing/value	onSelectionChanged: (selection) =>								not measured
+C115	חלונית מפרשים: פריט	העתק	lib/text_book/view/commentary_list_items.dart:790	click	onTap: () => ContextMenuUtils.copyFormattedText(								not measured
+C116	חלונית מפרשים: פריט	העתק בלי ניקוד	lib/text_book/view/commentary_list_items.dart:801	click	onTap: () => ContextMenuUtils.copyFormattedText(								not measured
+C117	חלונית מפרשים: פריט	דווח על טעות בספר	lib/text_book/view/commentary_list_items.dart:817	click	onTap: () => _reportError(menuCtx),								not measured
+C118	בחירת מפרשים	-	lib/widgets/lists/commentators_selection_panel.dart:523	typing/value	onSelectionChanged: (list) {								not measured
+C119	בחירת מפרשים	-	lib/widgets/lists/commentators_selection_panel.dart:545	typing/value	onSelectionChanged: (list) =>								not measured
+C120	בחירת מפרשים	-	lib/widgets/lists/commentators_selection_panel.dart:594	typing/value	onChanged: (checked) => onChanged(checked ?? false),								not measured
+C121	בחירת מפרשים	קבע כמפרשים קבועים לקטגוריה	lib/widgets/lists/commentators_selection_panel.dart:607	click	onPressed: () => showCategoryCommentatorsDialog(								not measured
+C122	בחירת מפרשים	סינון מפרשים...	lib/widgets/lists/commentators_selection_panel.dart:655	typing/value	onChanged: _onSearchChanged,								not measured
+C123	בחירת מפרשים	-	lib/widgets/lists/commentators_selection_panel.dart:696	click	onSelected: widget.onSortOrderChanged!,								not measured
+C124	בחירת מפרשים	הצג את כל המפרשים	lib/widgets/lists/commentators_selection_panel.dart:732	typing/value	onChanged: _toggleAllVisible,								not measured
+C125	בחירת מפרשים	הצג את כל המפרשים	lib/widgets/lists/commentators_selection_panel.dart:734	click	onTap: () => _toggleAllVisible(!allVisibleSelected),								not measured
+C126	בחירת מפרשים	-	lib/widgets/lists/commentators_selection_panel.dart:767	typing/value	onChanged: (checked) => _toggleGroup(								not measured
+C127	בחירת מפרשים	-	lib/widgets/lists/commentators_selection_panel.dart:772	click	onTap: () => _toggleGroup(								not measured
+C128	בחירת מפרשים	-	lib/widgets/lists/commentators_selection_panel.dart:792	typing/value	onChanged: (checked) =>								not measured
+C129	בחירת מפרשים	-	lib/widgets/lists/commentators_selection_panel.dart:795	click	onTap: () => _toggleSingleCommentator(item, !selected),								not measured
+C130	סרגל חלונית המפרשים	-	lib/book_common/view/commentary_panel_toolbar.dart:44	click	CommentatorsFilterButton(onPressed: onOpenFilter),								not measured
+C131	סרגל חלונית המפרשים	הרחב את כל המפרשים	lib/book_common/view/commentary_panel_toolbar.dart:53	click	onPressed: onToggleAllExpanded,								not measured
+C132	סרגל חלונית המפרשים	-	lib/book_common/view/commentary_panel_toolbar.dart:60	click	onPressed: onOpenInNewTab,								not measured
+C133	סרגל חלונית המפרשים	חיפוש	lib/book_common/view/commentary_panel_toolbar.dart:66	click	onPressed: onOpenSearch,								not measured

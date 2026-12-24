@@ -1,0 +1,55 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	37.0	open commentary panel	cold	0	185.2	185.2		132.4	10	10	10		5840.0	905.6	0	44	31561	13697	
+normal	1	37.0	open commentary panel	warm	1	107.6	107.6		113.1	9	9	9		4630.0	910.5	0	16	32810	14334	
+normal	1	37.0	open commentary panel	builds	2	113.4	113.4		64.7	7	7	7	8617	3900.0	912.3	0	0	32821	14423	
+normal	1	37.0	choose commentator	cold	0	172.2	172.2		93.6	6	6	6		4620.0	919.3	0	28	45965	14342	
+normal	1	37.0	choose commentator	warm	1	172.1	172.1	7807.5	68.8	6	6	6		3590.0	926.1	0	12	30595	7559	
+normal	1	37.0	choose commentator	builds	2	175.1	175.1	5661.6	55.8	6	6	6	10775	3110.0	943.9	0	36	25926	5489	
+normal	1	37.0	all commentators	cold	0	168.6	168.6		146.4	7	7	7		4770.0	941.9	0	12	45996	14324	
+normal	1	37.0	all commentators	warm	1	176.1	176.1		99.6	7	7	7		4700.0	967.4	0	20	45737	14371	
+normal	1	37.0	all commentators	builds	2	160.0	160.0		133.1	7	7	7	12758	4850.0	955.8	0	60	45760	14320	
+normal	1	37.0	scroll all commentators	cold	0	107.1	200.0		105.6	10	10	10		5280.0	937.9	0	0	32675	14415	
+normal	1	37.0	scroll all commentators	warm	1	220.4	309.9		104.6	10	10	10		5750.0	952.4	0	32	32028	14005	
+normal	1	37.0	scroll all commentators	builds	2	123.9	238.4		57.5	8	8	8	6928	4760.0	940.9	0	0	31966	13944	
+normal	1	37.0	open commentary tab	cold	0	248.9	248.9		74.3	13	13	13		7290.0	989.9	0	52	47512	13670	
+normal	1	37.0	open commentary tab	warm	1	121.1	121.1		75.9	15	15	15		7030.0	972.2	0	20	48204	14154	
+normal	1	37.0	open commentary tab	builds	2	119.6	119.6		83.0	15	15	15	7646	6880.0	976.5	0	56	48365	14272	
+normal	1	37.0	columns view	cold	0	130.4	130.4		160.1	17	17	17		9190.0	1007.1	0	84	83133	13943	
+normal	1	37.0	columns view	warm	1	153.2	153.2		199.3	16	16	16		9360.0	999.5	0	56	77708	13691	
+normal	1	37.0	columns view	builds	2	131.8	131.8		217.8	16	16	16	11803	8870.0	1000.4	0	48	77798	13613	
+normal	2	36.8	open commentary panel	cold	0	126.5	126.5		64.8	6	6	6		3540.0	893.3	0	20	32624	14540	
+normal	2	36.8	open commentary panel	warm	1	82.7	82.7		62.0	7	7	7		3760.0	900.6	0	0	32505	14460	
+normal	2	36.8	open commentary panel	builds	2	103.8	103.8		63.8	7	7	7	8649	3820.0	904.2	0	36	32529	14476	
+normal	2	36.8	choose commentator	cold	0	122.0	122.0		55.8	6	6	6		4070.0	937.3	0	40	45559	14522	
+normal	2	36.8	choose commentator	warm	1	155.6	155.6		63.5	6	6	6		4240.0	945.3	0	12	45596	14465	
+normal	2	36.8	choose commentator	builds	2	167.6	167.6		73.5	6	6	6	10775	4360.0	951.8	0	20	45431	14440	
+normal	2	36.8	all commentators	cold	0	191.8	191.8		134.0	7	7	7		5020.0	967.4	0	40	45333	14243	
+normal	2	36.8	all commentators	warm	1	136.0	136.0	5319.6	48.4	7	7	7		3890.0	951.3	0	20	25065	5159	
+normal	2	36.8	all commentators	builds	2	185.8	185.8		53.5	7	7	7	12758	4930.0	956.8	0	24	45678	14467	
+normal	2	36.8	scroll all commentators	cold	0	111.9	206.3		116.1	10	10	10		5060.0	951.8	0	20	32469	14498	
+normal	2	36.8	scroll all commentators	warm	1	127.5	238.4		56.8	8	8	8		4290.0	957.9	0	20	32587	14546	
+normal	2	36.8	scroll all commentators	builds	2	90.1	167.0	10894.1	113.1	10	10	10	7586	4270.0	969.8	0	0	23718	10473	
+normal	2	36.8	open commentary tab	cold	0	176.8	176.8		105.8	13	13	13		6070.0	1011.1	0	88	48872	14369	
+normal	2	36.8	open commentary tab	warm	1	125.3	125.3		82.3	15	15	15		6870.0	985.7	0	64	48377	14281	
+normal	2	36.8	open commentary tab	builds	2	123.1	123.1		144.3	13	13	13	7622	6440.0	1002.7	0	52	48474	14324	
+normal	2	36.8	columns view	cold	0	138.7	138.7		132.9	15	15	15		8750.0	1023.7	0	96	83249	13992	
+normal	2	36.8	columns view	warm	1	110.1	110.1	8447.3	159.7	15	15	15		7760.0	1011.2	0	44	64641	7612	
+normal	2	36.8	columns view	builds	2	140.7	140.7		166.2	16	16	16	10897	8740.0	1006.2	0	28	78730	14103	
+normal	3	39.7	open commentary panel	cold	0	189.1	189.1		91.4	9	9	9		4640.0	906.7	0	84	32338	14391	
+normal	3	39.7	open commentary panel	warm	1	106.9	106.9		54.4	7	7	7		3930.0	880.8	0	0	32518	14466	
+normal	3	39.7	open commentary panel	builds	2	90.9	90.9		157.7	7	7	7	8617	3770.0	884.5	0	0	32169	14231	
+normal	3	39.7	choose commentator	cold	0	185.7	185.7		55.0	6	6	6		4930.0	925.0	0	64	45134	14149	
+normal	3	39.7	choose commentator	warm	1	184.2	184.2		59.4	6	6	6		4700.0	935.0	0	44	45199	14209	
+normal	3	39.7	choose commentator	builds	2	175.5	175.5		50.4	6	6	6	10775	4640.0	938.8	0	8	45528	14424	
+normal	3	39.7	all commentators	cold	0	173.2	173.2		89.8	7	7	7		5140.0	930.4	0	12	45316	14295	
+normal	3	39.7	all commentators	warm	1	155.6	155.6		125.6	7	7	7		5050.0	928.5	0	16	45448	14319	
+normal	3	39.7	all commentators	builds	2	212.3	212.3		59.8	7	7	7	12758	5010.0	943.4	0	56	45461	14436	
+normal	3	39.7	scroll all commentators	cold	0	99.0	180.2		93.2	10	10	10		4770.0	936.6	0	40	32484	14502	
+normal	3	39.7	scroll all commentators	warm	1	129.8	213.1		93.1	10	10	10		5020.0	949.0	0	0	32413	14451	
+normal	3	39.7	scroll all commentators	builds	2	96.6	173.6		77.5	10	10	10	7586	4960.0	952.2	0	0	32464	14482	
+normal	3	39.7	open commentary tab	cold	0	225.7	225.7		114.0	12	12	12		6600.0	970.7	0	52	48480	14313	
+normal	3	39.7	open commentary tab	warm	1	135.9	135.9		80.4	14	14	14		6670.0	964.5	0	64	48422	14296	
+normal	3	39.7	open commentary tab	builds	2	136.1	136.1		117.3	13	13	13	7632	6340.0	966.6	0	48	48565	14376	
+normal	3	39.7	columns view	cold	0	137.8	137.8		177.1	17	17	17		9290.0	973.0	0	44	83102	13930	
+normal	3	39.7	columns view	warm	1	104.3	104.3		160.8	15	15	15		8240.0	981.3	0	28	78730	14085	
+normal	3	39.7	columns view	builds	2	136.8	136.8		121.4	15	15	15	11183	8350.0	999.3	0	56	78677	14050	
