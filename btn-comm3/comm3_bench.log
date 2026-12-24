@@ -1,0 +1,14 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /root/w/fix/test/zz_local/comm3_bench_test.dart
+00:00 +0: btn-comm3 commentators tab chapter link read
+Shell: link indexes: idx_link_source_book,idx_link_source_targetorder,idx_link_target_book,idx_link_target_line,idx_link_type_source_line,idx_link_type_target_line
+Shell: book	window	links	cold_ms	warm_med_ms
+Shell: בראשית	0-232	35665	631.4	576.5
+Shell: ברכות	0-235	5407	99.5	92.9
+Shell: משנה ברורה	0-227	643	22.9	10.9
+Shell: בית יוסף	0-218	455	14.1	9.0
+00:05 +1: (tearDownAll)
+00:05 +1: All tests passed!
