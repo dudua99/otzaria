@@ -21,3 +21,4 @@ done so far:
 - real v44 measured (5 runs each, taskset -c 0): after 30.8 s / before 32.3 s wall median; CPU ~same (Linux uses pure-Dart sha256 in both); bytes read 2.17 GB vs 4.34 GB, written 4.44 GB vs 6.61 GB; cmp out-after.db out-before.db SAME; legacy joined archive adopted (0 requests); corrupt byte in part 2 -> zstd FormatException, no DB, retry fetched only part 2
 - harness /tmp/w/measure_size_unpack_test.dart -> will be in prbody
 next: wide test run (running), clean branch perf/unpack-from-parts-size-unpack from upstream/dev (2 commits), prbody/size-unpack-fix
+done: prbody/size-unpack-fix 3f11e07 (branch perf/unpack-from-parts-size-unpack @ 7a1e23eed) 2026-12-24T09:21:59Z
