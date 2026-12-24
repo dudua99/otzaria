@@ -1,0 +1,5 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	205.2	key 3 פרו	cold	0	181.6	1977.7	8574.1	111.5	30	30	30		10640.0	927.0	0	32	21344	6908		111.5	2247.4	13.1	86.8	57.4	657.4	23.7	172.7	1
+weak	1	205.2	key 3 פרו	warm	1	184.5	978.5	8974.2	86.3	24	24	24		8670.0	927.2	0	32	25494	8043		86.3	1362.3	4.0	73.5	59.0	680.4	17.0	118.4	0
+weak	1	205.2	key 3 פרו	warm	2	170.6	909.1	10498.1	85.2	25	25	25		8800.0	926.6	0	32	30295	9536		85.2	1833.4	7.9	13.3	59.2	723.6	58.9	162.1	0
+weak	1	205.2	key 3 פרו	warm	3	170.7	927.6	9304.1	83.5	25	25	25		8740.0	929.4	0	64	26940	8555		83.5	627.4	3.9	57.4	57.6	639.7	10.8	158.4	0
