@@ -30,3 +30,10 @@ Nothing measured yet. DECISION (coordinator): btn-reader2 gets no PR of its own.
 does not show (parent rebuilds? `_readerItems` cleared elsewhere? see fix-btn-readerA: exitSelectionMode notified for nothing), and measure BOTH together on scrolling and on
 opening. One PR for both if the real app shows >= 30% fewer line builds, or >= 20 ms less UI-thread CPU per action; otherwise neither, SCOUT DONE.
 The equality dump of reader2 (200 places) finished for the branch only; scenarios are in wip/qa-btn-reader2. Repeat it on the final head, both sides.
+
+## COORDINATOR 24.12 17:10 — btn-readerA joins this PR
+perf/reader-click-btn-readerA @ fd68bff32 (test e7a37a7de + 2-line fix: `exitSelectionMode` notifies only when something changed) is reviewed and accepted: a line click builds
+3,250 → ~1,600 widgets, a right click 3,619 → 1,983 (0 lines rebuilt). Take its two commits as they are into the final branch, before yours, and measure all together
+(line click, right click, scrolling, opening): one PR "the reader rebuilds only what changed". If your own part does not pass, readerA still goes out alone — say so in VERDICT.
+Finding of btn-nav2 that belongs to the same subject: opening the navigation panel only changes the reader's width, but 166 lines are built again, about 3/4 of them off screen
+(claim/fix-btn-nav2). If your change also removes that, show the number; do not start a new direction for it.
