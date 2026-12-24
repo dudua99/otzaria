@@ -23,3 +23,8 @@ done so far:
 - wip/fix-btn-tabs2 165d53b40: 4 commits (main body fix + strip memo + TabThumbnailScope notify fix), tests pass locally
 - strip widget test: switch with 15 tabs rebuilds 3 items instead of 15
 next: related tests branch vs base (63 files), flutter analyze, profile build of /root/wt, measure base vs after (switch tab 3/15), write prbody/btn-tabs2-fix
+heartbeat: 2026-12-24T11:46:59Z
+done so far:
+- related tests (63 files importing title bar/main window/strip/thumbnail): branch 1,443 passed, base 1,437 passed (diff = 6 new tests); analyze/format/ui_lint clean; merge-tree vs #7417 #8104 clean
+- measurement running: /root/scen/measure2.sh (alternating base/wt, 5 launches each, switch tab 3/15/40, normal, --count-builds); Q3 scenario /root/scen/tabs3_test.dart (copy kept in wip notes later)
+next: weak 2 launches each; Q3 run; prbody/btn-tabs2-fix
