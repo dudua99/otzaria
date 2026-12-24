@@ -28,7 +28,7 @@ import '../../../test_helpers/stub_text_book_bloc.dart';
 /// אחרי שהספר כבר מוצג מגיעים עוד מצבים מאוחרים (מפרשים, קישורים, שמות
 /// הקודש). שורה נבנית מחדש רק כשמשהו שהיא מציגה השתנה (btn-reader2, #1692).
 final List<String> _lines = [
-  for (var i = 0; i < 100; i++) 'שורה $i בספר הבדיקה',
+  for (var i = 0; i < 100; i++) i == 2 ? 'יהוה בשורה 2' : 'שורה $i בספר הבדיקה',
 ];
 
 const _rashi = 'רש"י על בראשית';
@@ -44,7 +44,7 @@ Link _anchor(int line) => Link(
 );
 
 DivineNameSpans _divineNameOn(int line) =>
-    (DivineNameSpansBuilder()..add(line, 0, 4, 0)).build();
+    (DivineNameSpansBuilder()..add(line, 0, 4, DivineNameKind.hvyh)).build();
 
 /// המצב שהקורא מציג ראשון, לפני שהמפרשים והקישורים נטענו.
 TextBookLoaded _opened() => TextBookLoaded(
@@ -240,7 +240,7 @@ void main() {
     // תוכן, ספר וקישורים: כל השורות, כמו קודם.
     expect(perPass['links'], hasLength(all));
     expect(total, lessThanOrEqualTo(5 * all + 1));
-    expect(html(tester, 2), isNot(html(tester, 3).replaceAll('3', '2')));
+    expect(html(tester, 2), isNot(_lines[2]));
   });
 
   testWidgets('שינוי המפרשים המוצגים בונה רק את השורה עם העוגן', (
@@ -282,7 +282,7 @@ void main() {
     );
     expect(rebuilt, [2]);
     expect(html(tester, 2), isNot(before));
-    expect(html(tester, 2), contains('שורה'));
+    expect(html(tester, 2), contains('בשורה 2'));
   });
 
   testWidgets('תפריט שנפתח אחרי טעינת המפרשים רואה אותם', (tester) async {
