@@ -17,3 +17,4 @@ done so far:
 - probe works with integration_test/action_probe/commentary_test.dart (6 actions); validation run normal (/root/w/ap/base-try.tsv)
 - candidate A: CommentaryService.groupConsecutiveLinksAsync hops to Isolate.run above 80 links (palmoni5 4bf6c1198). Panel input with all commentators: Bereshit 8-line window median 310 links (98% of windows >80), SA OC 175 (96%). Every Link copied to/from the isolate per line change.
 next: harness sync vs isolate (weak = taskset -c 0 + cpulimit 40), then probe baseline 5 runs normal+weak
+heartbeat: 2026-12-24T09:58:20Z (loop)
