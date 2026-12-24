@@ -22,6 +22,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
 import 'package:otzaria/bookmarks/models/bookmark.dart';
+import 'package:otzaria/bookmarks/utils/bookmark_from_tab.dart';
 import 'package:otzaria/core/focus_repository.dart';
 import 'package:otzaria/core/messages/notes_messages.dart';
 import 'package:otzaria/core/ui_snack.dart';
@@ -1094,9 +1095,10 @@ class _CommentatorsTabScreenState extends State<CommentatorsTabScreen>
     final index = effectiveIndexes?.isNotEmpty == true
         ? effectiveIndexes!.first
         : fallbackIndex;
-    final ref = addBookTitleToRef(
-      await refFromIndex(index, state.book.tableOfContents),
-      state.book.title,
+    final ref = await bookLineRef(
+      state.book,
+      index,
+      () => state.book.tableOfContents,
     );
     if (!mounted || !context.mounted) return;
 
