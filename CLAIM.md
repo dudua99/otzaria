@@ -9,3 +9,6 @@ heartbeat: 2026-12-24T11:10:43Z (loop)
 progress 2026-12-24T11:13:35Z: wip: wip/fix-btn-readerA 26069bc (scenario readera_test.dart, try1.tsv). Probe normal 1 launch: wheel down 300px = 3771 widgets/7 frames; line click content ~390ms (300ms = EnhancedGestureDetector multi-tap timer; coordinator: leave reader alone, record only) and 3250 widgets; select drag 108 widgets; font bigger 2302; nikud 2176. scrollbar drag scenario fixed (thumbKey).
 next: histogram run (local HIST print in action_probe.dart) for wheel + line click; find owner of widgets.
 heartbeat: 2026-12-24T11:25:45Z (loop)
+progress 2026-12-24T11:30:13Z: wip: wip/fix-btn-readerA 799449f
+FOUND: every mouse click on a reader line rebuilds ALL visible line items (probe: 3215 widgets, 36 SmartTextWidget). Cause: SelectableRegion tap-up -> onSelectionChanged(null) -> _clearSelectionState -> TextSelectionManager.exitSelectionMode() notifies even when not in selection mode -> _onSelectionModeChanged setState -> CombinedView.build clears _readerItems. Fix: guard in exitSelectionMode (fix.diff). Widget test: SmartTextWidget rebuilds 50 -> 1, widgets 1594 -> 392.
+next: count test in test/text_book/view/combined_view/selection_item_rebuild_test.dart (fail on dev), run related tests, branch perf/reader-click-btn-readerA, probe before/after normal+weak 5 launches 'line click'.
