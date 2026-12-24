@@ -16,3 +16,4 @@ done so far:
 - writer's test 5/5 on defe206010
 - probe base normal 5 launches done (/root/w/ap/r2-base-normal.tsv): open text book 19,469 widgets, open gemara 12,414
 next: base weak, branch normal+weak (qa.sh running), then equality dump 200 places (integration_test/action_probe/reader2_dump_test.dart, in /root/w/app untracked) base vs branch
+heartbeat: 2026-12-24T11:10:27Z (loop)
