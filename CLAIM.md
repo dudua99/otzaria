@@ -30,3 +30,7 @@ next (in order): 1) right click: the ~2,000 widgets of the menu itself after rea
 takeover: 2026-12-24T18:08:58Z from 0fbbd56 by worker 99-U7
 instructions: WORKER.md + notes/round24.md + notes/btn.md + notes/btn-areas.md (btn-readerB)
 next: set up env (flutter + probe), fetch wip/fix-btn-readerB, continue next step 1 (right-click menu build breakdown)
+
+heartbeat: 2026-12-24T18:10:42Z worker 99-U7: env setup running (flutter 3.50.1 /root/flutter, probe env, real library v44 fetch). Worktree /home/user/rb on upstream/dev 50143c7e2 + probe files from perf/action-probe-btn 6c34de0b1.
+reading: report dialog chain = resolveReportSource (resolveBook + DbReadWorker.lines) -> getBookDetails (getBookInformation also queries generation, discarded) -> refFromIndex(tableOfContents) [btn-toc owns] -> readLibraryVersion (Isolate.run + DB open).
+next: local Stopwatch instrumentation of the report chain (never committed), probe 'report error dialog' weak x3.
