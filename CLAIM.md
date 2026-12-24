@@ -15,3 +15,4 @@ done so far:
 - worktrees: /tmp/w/se-base (e5b040a), /tmp/w/se (step 1), /tmp/w/se-p (step 1 + btn-search3-qa patch, tantivy via rust/.cargo/config.toml [patch] path /tmp/w/tv = 08766af6 + PATCH-tantivy.diff)
 - harness: tests/qa_index_equality.rs from prbody/btn-search3-qa, commit via read() lock in fixed trees; added qa_mut_calls, qa_build_searching
 next: /tmp/w/bin/inv.sh (qa_inversion B/F/P x duty 0/50/100 x2, one core), qa_mut_calls, equality + kill -9
+heartbeat: 2026-12-24T21:05:16Z running /tmp/w/bin/inv.sh (qa-local/inv.sh in wip) -> /tmp/w/m/inv.tsv, ~15 min
