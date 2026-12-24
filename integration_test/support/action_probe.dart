@@ -1,0 +1,537 @@
+// The action probe: measures what one user action costs in the real app.
+// A scenario file is a short list of [ProbeAction]s and a `main` that calls
+// [runActionProbe]; tool/perf_probe/run_action_probe.sh builds it once in
+// profile mode and launches it as many times as asked.
+// See tool/perf_probe/ACTION_PROBE.md.
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart' show kSecondaryMouseButton;
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:otzaria/app.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/main.dart' as app;
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/core/app_paths.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:path/path.dart' as p;
+
+import 'perf_recorder.dart' show frameBuildEpochUs;
+
+/// One measured user action.
+///
+/// [setup] and [reset] are not measured. [act] sends the event (tap, key,
+/// text). [expect] finds the content the user waits for; the action is done
+/// for "content" when it is on screen.
+class ProbeAction {
+  const ProbeAction(
+    this.name, {
+    required this.act,
+    required this.expect,
+    this.setup,
+    this.reset,
+  });
+
+  final String name;
+  final Future<void> Function(ProbeContext c)? setup;
+  final Future<void> Function(ProbeContext c) act;
+  final Finder Function(ProbeContext c) expect;
+  final Future<void> Function(ProbeContext c)? reset;
+}
+
+/// What a scenario step can use.
+class ProbeContext {
+  ProbeContext(this.tester);
+
+  final WidgetTester tester;
+
+  BuildContext get appContext => tester.element(find.byType(App));
+  TabsBloc get tabs => appContext.read<TabsBloc>();
+
+  Future<void> tap(Finder finder) => tester.tap(finder.first, warnIfMissed: false);
+
+  Future<void> rightClick(Finder finder) => tester.tap(
+    finder.first,
+    buttons: kSecondaryMouseButton,
+    warnIfMissed: false,
+  );
+
+  Future<void> enterText(Finder finder, String text) =>
+      tester.enterText(finder.first, text);
+
+  Future<void> key(LogicalKeyboardKey key, {bool control = false}) async {
+    if (control) await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(key);
+    if (control) await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+  }
+
+  Future<TextBook> textBook(String title) async {
+    final library = await DataRepository.instance.library;
+    return library.getAllBooks().whereType<TextBook>().firstWhere(
+      (b) => b.title == title,
+    );
+  }
+
+  /// Opens [title] in a new tab through the tabs bloc (setup, not an action).
+  Future<TextBookTab> openBook(String title) async {
+    final tab = TextBookTab(
+      book: await textBook(title),
+      index: 0,
+      commentators: const [],
+    );
+    tabs.add(AddTab(tab));
+    await waitFor(
+      () => tab.bloc.state is TextBookLoaded && tab.lines.isAttached,
+      'book $title',
+    );
+    return tab;
+  }
+
+  Future<void> closeAllTabs() async {
+    tabs.add(CloseAllTabs());
+    await settle();
+  }
+
+  /// Waits without asking for frames (frames come from the app only).
+  Future<void> waitFor(
+    bool Function() ready,
+    String what, {
+    Duration timeout = const Duration(seconds: 60),
+  }) async {
+    final clock = Stopwatch()..start();
+    while (!ready()) {
+      if (clock.elapsed > timeout) {
+        throw TimeoutException('waiting for $what', timeout);
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+  }
+
+  /// Waits until nothing was drawn for [quiet] (max [timeout]).
+  Future<void> settle({
+    Duration quiet = const Duration(milliseconds: 300),
+    Duration timeout = const Duration(seconds: 15),
+  }) => _Frames.instance.waitQuiet(quiet, timeout);
+}
+
+/// Collects every FrameTiming of the process.
+class _Frames {
+  _Frames._() {
+    SchedulerBinding.instance.addTimingsCallback((frames) {
+      all.addAll(frames);
+      lastFrameUs = DateTime.now().microsecondsSinceEpoch;
+      if (all.length > 50000) all.removeRange(0, 25000);
+    });
+  }
+
+  static final instance = _Frames._();
+  final all = <FrameTiming>[];
+  int lastFrameUs = 0;
+
+  Future<void> waitQuiet(Duration quiet, Duration timeout) async {
+    final clock = Stopwatch()..start();
+    while (clock.elapsed < timeout) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      final now = DateTime.now().microsecondsSinceEpoch;
+      if (now - lastFrameUs >= quiet.inMicroseconds &&
+          !SchedulerBinding.instance.hasScheduledFrame) {
+        return;
+      }
+    }
+  }
+}
+
+/// CPU, memory and I/O of the process and its children, from /proc.
+class ProcSnapshot {
+  ProcSnapshot._(this.cpuMs, this.rssKb, this.readBytes, this.writeBytes,
+      this.syscr, this.syscw, this.ctxSwitches);
+
+  final double cpuMs;
+  final int rssKb;
+  final int readBytes, writeBytes, syscr, syscw, ctxSwitches;
+
+  static final _ticks = _clockTicks();
+
+  static int _clockTicks() {
+    try {
+      final r = Process.runSync('getconf', ['CLK_TCK']);
+      return int.parse((r.stdout as String).trim());
+    } catch (_) {
+      return 100;
+    }
+  }
+
+  static List<String>? _statFields(String pidDir) {
+    try {
+      final stat = File('$pidDir/stat').readAsStringSync();
+      return stat.substring(stat.lastIndexOf(')') + 2).split(' ');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// This process and every descendant (WebKit helpers, workers).
+  static List<int> tree() {
+    final children = <int, List<int>>{};
+    for (final entry in Directory('/proc').listSync()) {
+      final id = int.tryParse(p.basename(entry.path));
+      if (id == null) continue;
+      final fields = _statFields(entry.path);
+      if (fields == null) continue;
+      children.putIfAbsent(int.parse(fields[1]), () => []).add(id);
+    }
+    final out = <int>[pid];
+    for (var i = 0; i < out.length; i++) {
+      out.addAll(children[out[i]] ?? const []);
+    }
+    return out;
+  }
+
+  static ProcSnapshot take() {
+    var ticks = 0, rss = 0, rb = 0, wb = 0, cr = 0, cw = 0, ctx = 0;
+    for (final id in tree()) {
+      final dir = '/proc/$id';
+      final f = _statFields(dir);
+      if (f == null) continue;
+      ticks += int.parse(f[11]) + int.parse(f[12]);
+      try {
+        for (final line in File('$dir/status').readAsLinesSync()) {
+          if (line.startsWith('VmRSS:')) rss += _kb(line);
+          if (line.contains('ctxt_switches:')) ctx += _kb(line);
+        }
+        for (final line in File('$dir/io').readAsLinesSync()) {
+          final v = int.parse(line.split(':').last.trim());
+          if (line.startsWith('read_bytes')) rb += v;
+          if (line.startsWith('write_bytes')) wb += v;
+          if (line.startsWith('syscr')) cr += v;
+          if (line.startsWith('syscw')) cw += v;
+        }
+      } catch (_) {}
+    }
+    return ProcSnapshot._(ticks * 1000 / _ticks, rss, rb, wb, cr, cw, ctx);
+  }
+
+  static int _kb(String line) =>
+      int.parse(line.split(':').last.trim().split(' ').first);
+}
+
+/// Longest stretch in which the UI isolate's event loop did not run.
+class _LagSampler {
+  Timer? _timer;
+  final _clock = Stopwatch();
+  int _last = 0;
+  int maxGapUs = 0;
+
+  void start() {
+    maxGapUs = 0;
+    _clock
+      ..reset()
+      ..start();
+    _last = 0;
+    _timer = Timer.periodic(const Duration(milliseconds: 2), (_) {
+      final now = _clock.elapsedMicroseconds;
+      final gap = now - _last - 2000;
+      if (gap > maxGapUs) maxGapUs = gap;
+      _last = now;
+    });
+  }
+
+  void stop() => _timer?.cancel();
+}
+
+/// One measured sample of an action.
+class ProbeSample {
+  ProbeSample(this.action, this.phase, this.repetition);
+  final String action;
+  final String phase;
+  final int repetition;
+  double? reactionMs, contentMs, quietMs;
+  double uiBlockMs = 0;
+  int frames = 0, over16 = 0, over50 = 0;
+  int? rebuilds;
+  double cpuMs = 0;
+  int rssKb = 0, readKb = 0, writeKb = 0, syscr = 0, syscw = 0;
+  String? error;
+
+  static const columns = [
+    'action', 'phase', 'rep', 'reaction_ms', 'content_ms', 'quiet_ms',
+    'ui_block_ms', 'frames', 'frames_over16', 'frames_over50', 'rebuilds',
+    'cpu_ms', 'rss_mb', 'read_kb', 'write_kb', 'syscr', 'syscw', 'error',
+  ];
+
+  List<Object?> get row => [
+    action, phase, repetition, _f(reactionMs), _f(contentMs), _f(quietMs),
+    _f(uiBlockMs), frames, over16, over50, rebuilds ?? '', _f(cpuMs),
+    (rssKb / 1024).toStringAsFixed(1), readKb, writeKb, syscr, syscw,
+    error ?? '',
+  ];
+
+  static String _f(double? v) => v == null ? '' : v.toStringAsFixed(1);
+}
+
+String _env(String name, String fallback) =>
+    Platform.environment[name] ?? fallback;
+
+/// Measures [action] once.
+Future<ProbeSample> measureAction(
+  ProbeContext c,
+  ProbeAction action, {
+  required String phase,
+  required int repetition,
+  bool countBuilds = false,
+  Duration contentTimeout = const Duration(seconds: 30),
+}) async {
+  final sample = ProbeSample(action.name, phase, repetition);
+  await action.setup?.call(c);
+  await c.settle(timeout: const Duration(seconds: 30));
+
+  final frames = _Frames.instance;
+  final lag = _LagSampler();
+  if (countBuilds) {
+    debugProfileBuildsEnabled = true;
+    FlutterTimeline.debugCollectionEnabled = true;
+    FlutterTimeline.debugReset();
+  }
+  final before = ProcSnapshot.take();
+  final firstFrame = frames.all.length;
+  int? foundUs;
+  var watching = true;
+  void watch(Duration _) {
+    if (!watching) return;
+    if (foundUs == null && action.expect(c).evaluate().isNotEmpty) {
+      foundUs = DateTime.now().microsecondsSinceEpoch;
+    }
+    SchedulerBinding.instance.addPostFrameCallback(watch);
+  }
+
+  lag.start();
+  final t0 = DateTime.now().microsecondsSinceEpoch;
+  SchedulerBinding.instance.addPostFrameCallback(watch);
+  try {
+    await action.act(c);
+    final clock = Stopwatch()..start();
+    while (foundUs == null && clock.elapsed < contentTimeout) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    if (foundUs == null) sample.error = 'content not found';
+    // Quiet: 300 ms with no frame and CPU under 5%.
+    var quietAt = 0;
+    var cpuMark = ProcSnapshot.take().cpuMs;
+    final quietClock = Stopwatch()..start();
+    while (quietClock.elapsed < const Duration(seconds: 30)) {
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      final now = DateTime.now().microsecondsSinceEpoch;
+      final cpu = ProcSnapshot.take().cpuMs;
+      final noFrames = now - frames.lastFrameUs >= 300000 ||
+          frames.lastFrameUs < t0;
+      if (noFrames &&
+          !SchedulerBinding.instance.hasScheduledFrame &&
+          cpu - cpuMark < 15) {
+        quietAt = now - 300000;
+        break;
+      }
+      cpuMark = cpu;
+    }
+    if (quietAt > 0) sample.quietMs = (quietAt - t0) / 1000;
+  } catch (e) {
+    sample.error = '$e'.split('\n').first;
+  } finally {
+    watching = false;
+    lag.stop();
+  }
+  final after = ProcSnapshot.take();
+  if (countBuilds) {
+    final timings = FlutterTimeline.debugCollect();
+    // Widget builds are named by their type; framework phases are in capitals.
+    final phaseName = RegExp(r'^[A-Z _]+$');
+    sample.rebuilds = timings.timedBlocks
+        .where((b) => !phaseName.hasMatch(b.name) && b.name != 'Animate')
+        .length;
+    FlutterTimeline.debugCollectionEnabled = false;
+    debugProfileBuildsEnabled = false;
+  }
+
+  final window = frames.all.sublist(firstFrame);
+  int endOf(FrameTiming f) =>
+      f.timestampInMicroseconds(FramePhase.rasterFinishWallTime);
+  final after0 = window.where((f) => frameBuildEpochUs(f) >= t0).toList();
+  if (after0.isNotEmpty) {
+    sample.reactionMs = (endOf(after0.first) - t0) / 1000;
+  }
+  if (foundUs != null) {
+    final drawn = window.where((f) => frameBuildEpochUs(f) <= foundUs!);
+    sample.contentMs = drawn.isEmpty
+        ? (foundUs! - t0) / 1000
+        : (endOf(drawn.last) - t0) / 1000;
+  }
+  sample.frames = after0.length;
+  sample.over16 = after0.where((f) => f.totalSpan.inMilliseconds > 16).length;
+  sample.over50 = after0.where((f) => f.totalSpan.inMilliseconds > 50).length;
+  final maxBuild = after0.fold<int>(
+    0,
+    (m, f) => f.buildDuration.inMicroseconds > m
+        ? f.buildDuration.inMicroseconds
+        : m,
+  );
+  sample.uiBlockMs =
+      (lag.maxGapUs > maxBuild ? lag.maxGapUs : maxBuild) / 1000;
+  sample.cpuMs = after.cpuMs - before.cpuMs;
+  sample.rssKb = after.rssKb;
+  sample.readKb = (after.readBytes - before.readBytes) ~/ 1024;
+  sample.writeKb = (after.writeBytes - before.writeBytes) ~/ 1024;
+  sample.syscr = after.syscr - before.syscr;
+  sample.syscw = after.syscw - before.syscw;
+  await action.reset?.call(c);
+  return sample;
+}
+
+/// Per-thread CPU of this process: name → ms.
+Map<String, double> _threadCpu() {
+  final out = <String, double>{};
+  for (final t in Directory('/proc/self/task').listSync()) {
+    try {
+      final name = File('${t.path}/comm').readAsStringSync().trim();
+      final stat = File('${t.path}/stat').readAsStringSync();
+      final f = stat.substring(stat.lastIndexOf(')') + 2).split(' ');
+      final ms = (int.parse(f[11]) + int.parse(f[12])) *
+          1000 /
+          ProcSnapshot._ticks;
+      out[name] = (out[name] ?? 0) + ms;
+    } catch (_) {}
+  }
+  return out;
+}
+
+/// The app open on a book, nothing pressed, for [seconds].
+Future<Map<String, Object?>> measureIdle(ProbeContext c, int seconds) async {
+  await c.settle(timeout: const Duration(seconds: 30));
+  final frames = _Frames.instance;
+  final first = frames.all.length;
+  final before = ProcSnapshot.take();
+  final threadsBefore = _threadCpu();
+  await Future<void>.delayed(Duration(seconds: seconds));
+  final after = ProcSnapshot.take();
+  final threadsAfter = _threadCpu();
+  final perThread = <String, double>{
+    for (final e in threadsAfter.entries)
+      if (e.value - (threadsBefore[e.key] ?? 0) > 0)
+        e.key: e.value - (threadsBefore[e.key] ?? 0),
+  };
+  return {
+    'seconds': seconds,
+    'cpu_ms': after.cpuMs - before.cpuMs,
+    'wakeups': after.ctxSwitches - before.ctxSwitches,
+    'frames': frames.all.length - first,
+    'read_kb': (after.readBytes - before.readBytes) ~/ 1024,
+    'write_kb': (after.writeBytes - before.writeBytes) ~/ 1024,
+    'rss_mb': after.rssKb / 1024,
+    'threads_cpu_ms': perThread,
+  };
+}
+
+/// Fixed CPU loop, to compare numbers from different machines.
+double calibrationMs() {
+  final clock = Stopwatch()..start();
+  var x = 0;
+  for (var i = 0; i < 20000000; i++) {
+    x = (x * 31 + i) & 0xffffff;
+  }
+  if (x == -1) debugPrint('');
+  return clock.elapsedMicroseconds / 1000;
+}
+
+/// Entry point of a scenario file.
+///
+/// Environment (set by run_action_probe.sh): ACTION_PROBE_OUT (output file,
+/// TSV), ACTION_PROBE_WARM (warm repetitions after the cold one, default 3),
+/// ACTION_PROBE_IDLE (seconds of the idle measure, 0 = none),
+/// ACTION_PROBE_IDLE_BOOK, ACTION_PROBE_COUNT_BUILDS (1 = one extra
+/// repetition per action with rebuild counting), ACTION_PROBE_ONLY (comma
+/// separated action names).
+void runActionProbe(List<ProbeAction> actions) {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+
+  testWidgets('action probe', timeout: Timeout.none, (tester) async {
+    final out = File(_env('ACTION_PROBE_OUT', '/tmp/action_probe.tsv'));
+    final warm = int.parse(_env('ACTION_PROBE_WARM', '3'));
+    final idle = int.parse(_env('ACTION_PROBE_IDLE', '0'));
+    final countBuilds = _env('ACTION_PROBE_COUNT_BUILDS', '0') == '1';
+    final only = _env('ACTION_PROBE_ONLY', '')
+        .split(',')
+        .where((s) => s.isNotEmpty)
+        .toSet();
+    final calibration = calibrationMs();
+    final sink = out.openWrite(mode: FileMode.append);
+    void log(String line) {
+      // ignore: avoid_print
+      print('[action-probe] $line');
+    }
+
+    final launchClock = Stopwatch()..start();
+    app.main(const <String>[]);
+    final c = ProbeContext(tester);
+    _Frames.instance;
+    await c.waitFor(
+      () => find.byType(App).evaluate().isNotEmpty,
+      'App',
+      timeout: const Duration(minutes: 3),
+    );
+    await DataRepository.instance.library;
+    log('app up in ${launchClock.elapsedMilliseconds} ms, '
+        'calibration ${calibration.toStringAsFixed(1)} ms, '
+        'library ${await AppPaths.getLibraryPath()}');
+    // Deferred warm-ups of the launch must not fall into the first action.
+    await Future<void>.delayed(const Duration(seconds: 10));
+    await c.settle(timeout: const Duration(seconds: 30));
+
+    if (await out.length() == 0) {
+      sink.writeln(['calibration_ms', ...ProbeSample.columns].join('\t'));
+    }
+    for (final action in actions) {
+      if (only.isNotEmpty && !only.contains(action.name)) continue;
+      for (var rep = 0; rep <= warm + (countBuilds ? 1 : 0); rep++) {
+        final counting = countBuilds && rep == warm + 1;
+        final sample = await measureAction(
+          c,
+          action,
+          phase: counting ? 'builds' : (rep == 0 ? 'cold' : 'warm'),
+          repetition: rep,
+          countBuilds: counting,
+        );
+        sink.writeln(
+          [calibration.toStringAsFixed(1), ...sample.row].join('\t'),
+        );
+        log('${action.name} ${sample.phase}#$rep '
+            'reaction=${sample.reactionMs} content=${sample.contentMs} '
+            'quiet=${sample.quietMs} block=${sample.uiBlockMs} '
+            'cpu=${sample.cpuMs} ${sample.error ?? ''}');
+        await sink.flush();
+      }
+    }
+    if (idle > 0) {
+      await c.closeAllTabs();
+      await c.openBook(_env('ACTION_PROBE_IDLE_BOOK', 'בראשית'));
+      final result = await measureIdle(c, idle);
+      File('${out.path}.idle.json').writeAsStringSync(
+        const JsonEncoder.withIndent('  ').convert(result),
+      );
+      log('idle ${jsonEncode(result)}');
+    }
+    await sink.close();
+    log('done');
+    exit(0);
+  });
+}
