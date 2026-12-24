@@ -1,0 +1,13 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	184.2	open nav panel	cold	0	210.7	210.7	9019.6	94.7	21	21	21		6530.0	882.1	0	44	26223	7781		94.7	104.9	24.6	2.8	57.8	555.5	88.8	117.4	0
+weak	1	184.2	open nav panel	warm	1	92.4	92.4	8465.5	79.5	22	22	22		6650.0	882.5	0	0	25906	7753		79.5	731.1	5.2	68.1	57.9	509.4	3.9	146.2	0
+weak	1	184.2	open nav panel	warm	2	98.7	98.7	9079.7	73.5	23	23	23		6730.0	882.2	0	0	27706	8294		73.5	731.1	5.8	68.6	59.4	501.9	4.1	115.3	0
+weak	1	184.2	close nav panel	cold	0	126.9		30021.6	61.8	6	6	6		2940.0	911.5	0	0	75661	30010	content not found	61.8	769.4	0.1	61.8	61.8	1017.3	4.6	112.4	0
+weak	1	184.2	close nav panel	warm	1	106.5		30321.9	59.9	6	6	6		2860.0	919.6	0	0	76614	30297	content not found	59.9	669.7	0.1	59.8	59.8	1015.7	4.4	96.3	0
+weak	1	184.2	close nav panel	warm	2	114.3		30328.1	17.3	6	6	6		2590.0	920.2	0	0	77212	30534	content not found	17.3	133.4	2.9	0.8	0.0	858.3	8.2	97.1	0
+weak	1	184.2	drag nav panel edge	cold	0	93.6	93.6	7303.2	120.8	27	27	27		7900.0	905.0	0	8	20252	6215		120.8	2600.2	14.1	107.9	57.9	595.1	18.3	119.5	1
+weak	1	184.2	drag nav panel edge	warm	1	112.6	112.6	3657.4	58.9	15	15	15		4280.0	906.8	0	4	10928	3402		58.9	1586.2	0.1	58.8	58.8	372.4	10.4	107.0	0
+weak	1	184.2	drag nav panel edge	warm	2	108.0	108.0	2201.5	61.0	16	16	16		4380.0	912.0	0	0	5938	1896		61.0	1650.6	0.1	0.0	60.9	299.5	9.5	105.8	0
+weak	1	184.2	open commentary panel	cold	0	99.3	99.3	1363.6	163.9	7	7	7		2050.0	911.1	0	0	4511	1221		163.9	831.5	9.9	145.4	120.5	173.5	14.7	102.8	1
+weak	1	184.2	open commentary panel	warm	1	115.1	115.1	6625.6	121.0	6	6	6		2480.0	913.2	0	0	21521	6386		121.0	681.6	3.8	40.2	57.9	448.4	10.3	121.4	2
+weak	1	184.2	open commentary panel	warm	2	101.3	101.3	5953.6	86.1	6	6	6		2170.0	910.5	0	0	19381	5721		86.1	592.7	3.6	70.4	53.9	405.6	11.0	115.1	0
