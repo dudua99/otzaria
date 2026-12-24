@@ -4,3 +4,9 @@ started: 2026-12-24T07:33:34Z
 instructions: WORKER.md + notes/round24.md + notes/btn.md + notes/btn-areas.md (btn-idle)
 wip: wip/fix-btn-idle (none yet)
 plan: this session has ~70 min left: static inventory of every idle start point (IDLE-INVENTORY.tsv) to wip, then interrupted: for a session that can build the real Linux app.
+wip: wip/fix-btn-idle 6fe93016a
+done so far:
+- static inventory of every Timer.periodic (27 sites) + deferred start-ups (main.dart:769-993) + watchers/animations: wip/fix-btn-idle:IDLE-INVENTORY.tsv (dev 4d8293300). No repeating animation, caret blink already bounded.
+- candidates (not measured yet): #1 SessionContextSnapshot every 3 s forever incl. hidden (capture+jsonEncode on UI isolate, 1200/h; palmoni5/ypl crash-report area); #2 three ReportQueueFlush timers every 5 min reading an empty queue; #3 attached find-ref worker isolate kept alive with a 30 s timer (RSS).
+interrupted: 2026-12-24T07:34:44Z session time budget (3 h) ends; nothing measured on a real app yet (needs the Linux build of notes/linuxshots/SHOTS.md + the weak profile of notes/btn-harness.md).
+next: build the real Linux app (SHOTS.md §1) or use prbody/btn-harness-fix when ready; measure CPU ms per tick of #1 (_defaultCapture+jsonEncode) on weak, /proc idle CPU over 10 min (text book open, hidden, second window), the empty flush of #2, RSS of #3; timeline of the first 60 s for the deferred warm-ups (webview prewarm main.dart:825, book-order 997, cache warm-ups 1416). Then fix the worst ≤3 per notes/btn.md §3/§5.
