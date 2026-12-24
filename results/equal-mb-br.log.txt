@@ -1,0 +1,10 @@
+[action-probe] 18:35:51.451 equal: משנה ברורה snap item 0 lines 2 first 10 smart 9 views 2 other-reader lines so far 6
+[action-probe] 18:35:54.180 equal: משנה ברורה snap item 21 lines 3 first 20 smart 10 views 2 other-reader lines so far 12
+[action-probe] 18:38:19.701 equal: fresh משנה ברורה at 10 lines 3 common 2
+[action-probe] 18:38:23.933 equal: fresh משנה ברורה at 20 lines 4 common 3
+[action-probe] 18:38:27.392 equal: fresh משנה ברורה at 25 lines 2 common 1
+[action-probe] 18:41:05.941 equal: pass A משנה ברורה done, places 40 compared 194 differ 1
+[action-probe] 18:41:13.931 equal: משנה ברורה snap item 0 lines 2 first 10 smart 9 views 2 other-reader lines so far 534
+[action-probe] 18:41:18.927 equal: משנה ברורה snap item 21 lines 3 first 20 smart 10 views 2 other-reader lines so far 540
+[action-probe] 18:42:40.181 equal: pass B משנה ברורה done, places 50 compared 237 differ 1
+[action-probe] 18:42:40.182 equal: TOTAL places 50 lines compared 237 differ 1

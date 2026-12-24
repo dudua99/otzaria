@@ -1,0 +1,28 @@
+[action-probe] 19:33:13.364 equal: ברכות snap item 49 lines 10 first 48 smart 10 views 1 other-reader lines so far 0
+[action-probe] 19:33:16.225 equal: ברכות snap item 97 lines 12 first 96 smart 12 views 1 other-reader lines so far 0
+[action-probe] 19:35:49.029 equal: fresh ברכות at 48 lines 9 common 8
+[action-probe] 19:35:52.981 equal: fresh ברכות at 96 lines 12 common 11
+[action-probe] 19:35:57.795 equal: fresh ברכות at 141 lines 11 common 10
+[action-probe] 19:39:08.999 equal: pass A ברכות done, places 45 compared 460 differ 0
+[action-probe] 19:39:17.165 equal: שולחן ערוך, אורח חיים snap item 49 lines 12 first 48 smart 12 views 1 other-reader lines so far 0
+[action-probe] 19:39:20.241 equal: שולחן ערוך, אורח חיים snap item 88 lines 11 first 87 smart 11 views 1 other-reader lines so far 0
+[action-probe] 19:45:09.848 equal: pass A שולחן ערוך, אורח חיים done, places 90 compared 851 differ 1
+[action-probe] 19:45:17.692 equal: בראשית snap item 62 lines 17 first 61 smart 17 views 1 other-reader lines so far 0
+[action-probe] 19:45:21.199 equal: בראשית snap item 130 lines 16 first 129 smart 17 views 1 other-reader lines so far 0
+[action-probe] 19:49:29.218 equal: pass A בראשית done, places 125 compared 1368 differ 1
+[action-probe] 19:49:36.599 equal: שבת snap item 57 lines 13 first 56 smart 13 views 1 other-reader lines so far 0
+[action-probe] 19:49:39.543 equal: שבת snap item 106 lines 12 first 105 smart 12 views 1 other-reader lines so far 0
+[action-probe] 19:53:54.071 equal: pass A שבת done, places 160 compared 1678 differ 1
+[action-probe] 19:54:03.429 equal: ברכות snap item 49 lines 10 first 48 smart 10 views 1 other-reader lines so far 0
+[action-probe] 19:54:08.457 equal: ברכות snap item 97 lines 12 first 96 smart 12 views 1 other-reader lines so far 0
+[action-probe] 19:55:37.621 equal: pass B ברכות done, places 171 compared 1798 differ 1
+[action-probe] 19:55:47.224 equal: שולחן ערוך, אורח חיים snap item 49 lines 12 first 48 smart 12 views 1 other-reader lines so far 0
+[action-probe] 19:55:52.199 equal: שולחן ערוך, אורח חיים snap item 88 lines 11 first 87 smart 11 views 1 other-reader lines so far 0
+[action-probe] 19:57:23.099 equal: pass B שולחן ערוך, אורח חיים done, places 182 compared 1897 differ 1
+[action-probe] 19:57:32.927 equal: בראשית snap item 62 lines 17 first 61 smart 17 views 1 other-reader lines so far 0
+[action-probe] 19:57:37.809 equal: בראשית snap item 130 lines 16 first 129 smart 17 views 1 other-reader lines so far 0
+[action-probe] 19:58:52.359 equal: pass B בראשית done, places 191 compared 2035 differ 1
+[action-probe] 19:59:01.798 equal: שבת snap item 57 lines 13 first 56 smart 13 views 1 other-reader lines so far 0
+[action-probe] 19:59:06.723 equal: שבת snap item 106 lines 12 first 105 smart 12 views 1 other-reader lines so far 0
+[action-probe] 20:00:19.469 equal: pass B שבת done, places 200 compared 2113 differ 1
+[action-probe] 20:00:19.469 equal: TOTAL places 200 lines compared 2113 differ 1
