@@ -9,3 +9,12 @@ done so far:
 - entry points: notes manager = Tools tile 'הערות אישיות' (tool_page_factory.dart:37 builtin.notes); notes tab in the reader = PersonalNotesSidebar (tabbed_commentary_panel.dart:285); print = tooltip 'הדפסה' (text_book_screen.dart:1886) -> PrintingScreen
 - running: probe of notes_test.dart (notes manager open, print dialog open), normal + weak, 3 runs, app perf/action-probe-btn f1509e686
 next: read every file (FILES.tsv read=yes), turn HANDLERS into ACTIONS.tsv rows, add scenario actions: add/edit/delete note, notes panel tab, notes search typing, export dialog, print preview page change
+interrupted: 2026-12-24T22:46:36Z run time limit of this worker (3 h), handing off; take over immediately
+wip: wip/fix-btn-notes c4e9781
+done so far:
+- FILES.tsv skeleton (89 files incl. text_book export dialog/actions/utils), only personal_notes_screen.dart partly read; HANDLERS.tsv = 163 handler lines by grep (66 onPressed, 36 onChanged, 22 onTap, 16 onSelected, 16 SingleActivator, 3 CallbackShortcuts, 3 onSubmitted, 1 onSelectionChanged)
+- probe notes_test.dart (in wip; copy to integration_test/action_probe/ of an app checkout of perf/action-probe-btn): 'notes manager open' normal content 217-326 ms block 27-46; weak content 285-604 ms, block 71-307 ms (over budget) -> ACTIONS.tsv N1
+- lead: personal_notes_screen.dart:143 didChangeDependencies drops _notesTree; _buildNotesTree:1033 recomputes personalNotesCategoryCounts over the whole library tree on each rebuild of the tree
+- 'print dialog open': find.byTooltip('הדפסה') found nothing on the reader (overflow menu?) -> fix the finder
+- env notes: setup_linux_probe_env.sh ~10 min; Flutter 3.50.1 needed (3.47.9 too old: SDK >=3.14); library cache: put seforim.db + lexical-v2.db into ~/.cache/otzaria-real-library/v44-20261218123905/books and echo db > READY; disk allowance is small: delete rust target dirs you do not need
+next: take N1 apart (time catalog()/query() vs category counts vs first frame, weak), read every file of FILES.tsv, ACTIONS.tsv rows for all 163 handlers, scenario actions: add/edit/delete note, notes tab in the reader (PersonalNotesSidebar, tabbed_commentary_panel.dart:285), notes search typing (notes_search_header.dart), export dialog, print preview
