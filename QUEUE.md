@@ -1,3 +1,4 @@
+8158 bug (24.12 TOP PRIORITY 0.9.99 - notes export: choose several books with search. Read notes/8158.md FIRST. Fixes #8158)
 btn-harness tool (24.12 TOP PRIORITY owner — the action probe that measures every button; other units wait for it. Read notes/btn-harness.md. Rules notes/round24.md + notes/btn.md FIRST. Result prbody/btn-harness-fix. No PR, no comments.)
 size-vectors size (24.12 TOP PRIORITY owner — smaller vectors, same quality and speed. Section size-vectors in notes/size.md (the whole file is binding). Rules notes/round24.md + notes/btn.md FIRST. Result prbody/size-vectors-fix. No PR, no comments.)
 size-db size (24.12 TOP PRIORITY owner — smaller library DB and download. Section size-db in notes/size.md (the whole file is binding). Rules notes/round24.md + notes/btn.md FIRST. Result prbody/size-db-fix. No PR, no comments.)
