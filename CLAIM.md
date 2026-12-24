@@ -9,3 +9,9 @@ progress 2026-12-24T18:10:17Z:
 - scenario qa-local/qa_equal_test.dart pushed to wip/qa-btn-reader3 (all SmartTextWidget texts per line; QA_PASS=A|B; R3_BOOKS=title|title)
 next: builds /work/dev (321f6da86) and /work/br; run equality משנה ברורה on dev and branch (A then B); then weak 3+3; widgets of open ברכות 3+3; prbody
 heartbeat: 2026-12-24T18:25:51Z (loop)
+progress 2026-12-24T18:26:10Z:
+- code review of 321f6da86..844c5bac1 lib/: kept fields are menu-only (menu reads live bloc state), currentTitle (no item reads it), or line-diffed (divineNames.spansAt, bodyAnchorLinksAt incl. shownCommentators); card only on selected items; anchor styles depend on links identity (full clear). OK.
+- KEY FINDING on the מ"ב differences: dev ALSO differs (old harness, pass A: 113 of 117 lines). Cause = harness: the scrolled snapshot holds lines of a SECOND CombinedView (ביאור הלכה companion) keyed by overlapping line indices (scrolled 'line 4' = '<h1>ביאור הלכה</h1>...'); DB heRef proves the fresh reader is right (line 157 = ד,סא; line 4 = הקדמה ב). qa-local/equal-mb-dev-oldharness.txt in wip.
+- harness fixed (only the CombinedView whose tab is the probed tab), pushed wip a779422d0
+- running: equality מ"ב pass A+B on dev and branch with the fixed harness (/work/res/equal-mb-{dev,br}.txt)
+next: compare; then weak 3+3 alternating with qa-local/qa_timing_test.dart (scroll gemara, scroll SA, open gemara, line click, right click) + --count-builds for open ברכות widgets; prbody
