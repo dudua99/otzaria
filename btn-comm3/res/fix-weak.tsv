@@ -1,0 +1,21 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	211.4	verse click in commentators pane	cold	0	405.7	405.7		188.7	6	6	6		5460.0	896.4	0	4	46314	13835		188.7	1506.8	20.5	164.9	118.9	1482.4	97.5	242.9	4
+weak	1	211.4	verse click in commentators pane	warm	1	270.9	270.9		160.5	5	5	5		4670.0	909.9	0	4	47096	14088		160.5	954.0	10.9	132.3	108.2	1425.8	57.0	195.2	2
+weak	1	211.4	verse click in commentators pane	warm	2	292.4	292.4		106.0	6	6	6		4950.0	914.9	0	12	58197	13904		106.0	131.4	55.3	40.3	40.2	1255.7	92.4	206.1	2
+weak	1	211.4	verse click in commentators pane	warm	3	225.9	225.9		190.9	6	6	6		5080.0	948.1	0	4	50333	13564		190.9	1038.3	15.0	162.7	120.0	1423.4	42.6	213.0	3
+weak	2	226.7	verse click in commentators pane	cold	0	509.4	509.4		306.6	6	6	6		5600.0	896.4	0	4	45723	13549		306.6	1805.6	9.6	113.7	176.3	1563.1	110.0	282.4	5
+weak	2	226.7	verse click in commentators pane	warm	1	275.0	275.0		92.7	5	5	5		4500.0	895.0	0	4	46758	13984		92.7	990.8	11.7	79.5	52.1	1361.8	57.5	187.3	0
+weak	2	226.7	verse click in commentators pane	warm	2	300.6	300.6		103.0	5	5	5		4510.0	898.8	0	8	58230	13766		103.0	1220.7	13.2	89.4	52.1	1305.3	87.0	197.4	1
+weak	2	226.7	verse click in commentators pane	warm	3	243.5	243.5		119.2	7	7	7		5640.0	923.0	0	4	50085	13473		119.2	138.2	54.7	60.3	60.2	1372.8	62.6	197.5	3
+weak	3	206.5	verse click in commentators pane	cold	0	400.7	400.7		256.8	6	6	6		5250.0	890.7	0	4	46251	13719		256.8	1499.6	22.4	220.0	168.1	1409.4	89.1	220.7	4
+weak	3	206.5	verse click in commentators pane	warm	1	268.9	268.9		98.3	5	5	5		4790.0	902.9	0	4	46207	13738		98.3	130.4	47.4	44.2	44.1	1425.3	42.3	200.6	0
+weak	3	206.5	verse click in commentators pane	warm	2	268.5	268.5		99.4	5	5	5		4870.0	914.3	0	8	58264	13756		99.4	593.9	36.5	16.9	44.4	1426.1	81.6	250.9	0
+weak	3	206.5	verse click in commentators pane	warm	3	282.0	282.0		106.4	7	7	7		5930.0	940.4	0	8	49805	13336		106.4	1715.7	12.7	83.5	56.0	1397.5	68.7	217.1	1
+weak	4	197.3	verse click in commentators pane	cold	0	3873.8	3873.8		1467.3	7	7	7		6280.0	956.1	0	96	29124	3578		1467.3	9968.7	94.6	1180.8	762.3	932.7	731.9	2101.2	28
+weak	4	197.3	verse click in commentators pane	warm	1	1770.0	1770.0		1290.0	8	8	8		6560.0	948.7	0	8	24944	1783		1290.0	7462.1	84.2	1012.1	733.2	793.1	785.5	2009.5	32
+weak	4	197.3	verse click in commentators pane	warm	2	1813.3	1813.3		917.3	9	9	9		5950.0	1002.6	0	8	39722	2670		917.3	7249.8	69.0	742.0	502.4	823.8	421.5	1933.3	27
+weak	4	197.3	verse click in commentators pane	warm	3	1795.4	1795.4		581.2	9	9	9		6140.0	1040.0	0	12	30932	2096		581.2	11017.3	57.1	510.3	327.1	787.0	419.9	2108.4	33
+weak	5	129.6	verse click in commentators pane	cold	0	464.2	464.2		180.3	5	5	5		4730.0	890.2	0	8	45599	13527		180.3	279.2	70.9	109.2	100.2	1424.1	166.1	232.8	3
+weak	5	129.6	verse click in commentators pane	warm	1	269.9	269.9		104.5	5	5	5		4480.0	900.2	0	4	47617	14294		104.5	136.1	48.5	52.1	52.0	1327.9	41.2	196.9	1
+weak	5	129.6	verse click in commentators pane	warm	2	367.8	367.8		144.7	6	6	6		5250.0	905.4	0	8	59195	14126		144.7	173.0	58.9	84.1	84.1	1380.5	72.3	267.2	2
+weak	5	129.6	verse click in commentators pane	warm	3	296.8	296.8		161.3	7	7	7		5550.0	929.9	0	8	49745	13424		161.3	1504.9	15.7	91.7	108.1	1338.1	101.6	218.6	5
