@@ -1,0 +1,5 @@
+DIFF A משנה ברורה line 253 (place 251)
+  scrolled: <a class="link-anchor-range" href="otzaria://anchor?ref=253_0&range=1">(ד)</a> בארבע - ואם עשה ה' <a class="link-anchor link-anchor-2" href="otzaria://anchor?ref=253_1">(ד) </a>עובר משום בל תוסיף ואם חתך <a class="link-anchor link-anchor-2" href="otzaria://anchor?ref=253_2">(ה) </a>אחת מהם כשרה אך שישארו הד' כנפות המרוחקות בציצית וכדלקמי':
+  fresh:    <a class="link-anchor-range" href="otzaria://anchor?ref=253_0&range=1">(ד)</a> בארבע - ואם עשה ה' <a class="link-anchor link-anchor-2" href="otzaria://anchor?ref=253_1">(ד) </a>עובר משום בל תוסיף ואם חתך <a class="link-anchor link-anchor-2 link-anchor-active" href="otzaria://anchor?ref=253_2">(ה) </a>אחת מהם כשרה אך שישארו הד' כנפות המרוחקות בציצית וכדלקמי':
+lines of other readers skipped: 675
+TOTAL places 50 lines compared 237 differ 1
