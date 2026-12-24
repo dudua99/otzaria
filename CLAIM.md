@@ -11,3 +11,4 @@ next: tests for notes/7883w points 1 (false warning active unpinned ws), 2 (reve
 wip: wip/qa-7883w 6cfdccf67
 done so far: tests ec4cd6400 (5 fail on 41d8237ee); fix commit on top: savedWorkspaces filter (pt1), closeUninstalledPluginTabs/orphanedPluginToolTabs = dev (pt2), LoadPlugins in non-source window (pt3)
 next: full T run, wider suite branch vs 41d8237ee, analyze/format/ui_lint, merge-tree, section 8 answers, prbody/7883w-qa; push to fix/close-disabled-plugin-tabs-7883 (ff)
+heartbeat: 2026-12-24T04:24:18Z (loop, wide suites running)
