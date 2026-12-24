@@ -1,0 +1,36 @@
+# btn-tabs2 — a tab switch rebuilds 4,291 widgets with 3 tabs and 9,177 with 40 (24.12, coordinator)
+
+Continues btn-tabs (`git show origin/prbody/btn-tabs-fix:VERDICT.md`; its scenario tabs_test.dart is there). Rules: notes/round24.md, notes/btn.md
+(section 0 QUALITY FIRST, section 7 the tool). Switching tabs is one of the most frequent actions: the budget is a UI block < 50 ms on weak; today
+126 ms (3 tabs) to 313 ms (40 tabs). Three questions, in this order:
+
+## 1. Where do ~3,900 of the 4,291 widgets come from? (the first scout explained only the strip: ~132 per tab)
+The tab views are cached (`_cachedTabView`), so a switch between two books that are already built should rebuild almost nothing in them. Count the
+rebuilt widgets by type and by the nearest known ancestor (probe diff in prbody/btn-reader-fix:probe-local.diff counts by type). Suspects:
+- lib/tabs/reading_screen.dart:612-660: `TickerMode(enabled: i == validIndex)` and `_BackgroundTabMediaQuery(frozen:)` change for BOTH the old and
+  the new tab → everything under them that depends on `TickerMode.of/valuesOf` or on MediaQuery is rebuilt. The reader asks
+  `TickerMode.valuesOf(context).enabled` inside the big builder (combined_book_screen.dart buildOuterList, _buildPreviewList) only to choose
+  `cacheExtentScreens` → the whole list widget is rebuilt in both tabs. A narrow `Builder`/child for that one value keeps the rest.
+- The OLD tab: work for something that is no longer shown. Everything there that is not needed is step 1 of the ladder ("do not do it").
+- Toolbar, side panes, commentary pane, plugin highlights, `TourTargetsScope(enabled:)`, navigation bar, window title, focus requests.
+- The new tab, first switch after a restore (not built yet) is another case: report it apart from the switch between two built tabs.
+`MediaQuery.of(context).size` at 610 depends on every MediaQuery field (`sizeOf` depends on the size only) — check if it matters.
+
+## 2. The strip: all tabs are rebuilt for a change of the current one
+lib/navigation/view/custom_title_bar.dart (627, 961, 1028 → `_buildScrollableTabsArea` → `_buildTab`). No open PR touches this file.
+Not a cache. The clean way: one tab = its own widget with a small immutable record of what it shows (title, icon, pinned, selected, neighbour
+selected for the divider, width, multi-selected, hover owned by the item's own State), made by the parent; the item's subtree is rebuilt only when
+the record changed (`==`), e.g. a StatefulWidget that keeps its built child while the record, theme and settings are equal, or split so that the
+selection-dependent part is a narrow builder. Mutable fields of OpenedTab (title, isPinned) are READ when the record is made, so a change of them
+with `updateCounter` still arrives. Do it only if every input is proven with a count test + a "it does update" test: title change, pin, hover,
+selection, multi select, width/resize, theme, settings, drag and reorder, close button, workspace change, tool tab, split tab, preview tab.
+The picture must be identical (existing goldens untouched).
+
+## 3. Not measured by btn-tabs — measure now
+Workspace switch, tab search, reorder by drag, split/side by side, restore after launch with 15 tabs, close others. Read the files that FILES.tsv marks
+"partial"/"no" and complete both ledgers.
+
+Open PRs in this area: #8104 and #7417 (lib/tabs/reading_screen.dart) → stay out of their hunks (`gh`-less: patches are in notes/in or fetch
+`refs/pull/N/head` from the upstream repository).
+Win threshold: ≥20% and ≥20 ms of the UI block on weak for the switch with 3 or 15 tabs, or ≥30% fewer rebuilt widgets with 15 tabs. Two commits
+at least (question 1 and question 2 apart). Branch `perf/tab-switch-btn-tabs2`, prbody/btn-tabs2-fix.
