@@ -1,0 +1,488 @@
+From 9a45d2aedf3559ca82f3c3f51db77a1430a00196 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 24 Dec 2026 08:38:10 +0000
+Subject: [PATCH] wip: extractor parts
+
+---
+ lib/utils/file/zstd_stream_extractor.dart     |  22 +++
+ lib/utils/file/zstd_stream_extractor_io.dart  | 141 ++++++++++++----
+ .../file/zstd_stream_extractor_stub.dart      |  10 ++
+ .../file/zstd_parts_extraction_test.dart      | 156 ++++++++++++++++++
+ 4 files changed, 298 insertions(+), 31 deletions(-)
+ create mode 100644 test/utils/file/zstd_parts_extraction_test.dart
+
+diff --git a/lib/utils/file/zstd_stream_extractor.dart b/lib/utils/file/zstd_stream_extractor.dart
+index d3124422c..8bf421f09 100644
+--- a/lib/utils/file/zstd_stream_extractor.dart
++++ b/lib/utils/file/zstd_stream_extractor.dart
+@@ -24,6 +24,28 @@ class ZstdStreamExtractor {
+     isCancelled: isCancelled,
+   );
+ 
++  /// כמו [extractToFile], כשהארכיון הדחוס הוא השרשור של [archivePaths] לפי
++  /// הסדר (חלקי נכס מפוצל), בלי לחבר אותם לקובץ אחד. גודל ו-sha256 של
++  /// הארכיון כולו נבדקים על הבתים שנקראו, באותה קריאה; אי-התאמה מוחקת את
++  /// הפלט וזורקת [PatchDownloadException], כמו כשל חיבור החלקים.
++  static Future<void> extractPartsToFile(
++    List<String> archivePaths,
++    String outputPath, {
++    required int expectedSize,
++    required String expectedSha256,
++    void Function(double progress)? onProgress,
++    int? maxOutputBytes = kDefaultMaxExtractedBytes,
++    bool Function()? isCancelled,
++  }) => impl.extractPartsToFile(
++    archivePaths,
++    outputPath,
++    expectedSize: expectedSize,
++    expectedSha256: expectedSha256,
++    onProgress: onProgress,
++    maxOutputBytes: maxOutputBytes,
++    isCancelled: isCancelled,
++  );
++
+   /// חילוץ חסום בגודל עם SHA-256 המחושב בזמן הכתיבה, ללא קריאה חוזרת של הפלט.
+   static Future<FileExtractionResult> extractVerifiedToFile(
+     String archivePath,
+diff --git a/lib/utils/file/zstd_stream_extractor_io.dart b/lib/utils/file/zstd_stream_extractor_io.dart
+index 1e1ec6b82..5542ffb49 100644
+--- a/lib/utils/file/zstd_stream_extractor_io.dart
++++ b/lib/utils/file/zstd_stream_extractor_io.dart
+@@ -27,6 +27,35 @@ Future<void> extractToFile(
+   );
+ }
+ 
++Future<void> extractPartsToFile(
++  List<String> archivePaths,
++  String outputPath, {
++  required int expectedSize,
++  required String expectedSha256,
++  void Function(double progress)? onProgress,
++  int? maxOutputBytes,
++  bool Function()? isCancelled,
++}) async {
++  await _runWithProgress(
++    onProgress: onProgress,
++    isCancelled: isCancelled,
++    cleanupCompleted: () => File(outputPath).delete(),
++    runInIsolate: (port) => Isolate.run(
++      () => _workerOutcome(
++        port,
++        () => _decompressWithLib(
++          archivePaths,
++          outputPath,
++          openZstandardLib(),
++          progressPort: port,
++          maxOutputBytes: maxOutputBytes,
++          expectedSource: (size: expectedSize, sha256: expectedSha256),
++        ),
++      ),
++    ),
++  );
++}
++
+ Future<FileExtractionResult> extractVerifiedToFile(
+   String archivePath,
+   String outputPath, {
+@@ -71,7 +100,7 @@ Future<_WorkerOutcome<SourceVerifiedExtraction>> _sourceVerifiedInIsolate(
+   () => _workerOutcome(
+     progress,
+     () async => await _decompressWithLib(
+-      archivePath,
++      [archivePath],
+       outputPath,
+       openZstandardLib(),
+       progressPort: progress,
+@@ -94,7 +123,7 @@ Future<_WorkerOutcome<FileExtractionResult>> _fileInIsolate(
+   () => _workerOutcome(
+     progress,
+     () => _decompressWithLib(
+-      archivePath,
++      [archivePath],
+       outputPath,
+       openZstandardLib(),
+       progressPort: progress,
+@@ -252,7 +281,7 @@ Future<FileExtractionResult> decompressForTest(
+   bool hashOutput = false,
+   int? maxWindowLog,
+ }) => _decompressWithLib(
+-  archivePath,
++  [archivePath],
+   outputPath,
+   lib,
+   maxOutputBytes: maxOutputBytes,
+@@ -262,6 +291,23 @@ Future<FileExtractionResult> decompressForTest(
+   maxWindowLog: maxWindowLog,
+ );
+ 
++Future<FileExtractionResult> decompressPartsForTest(
++  List<String> archivePaths,
++  String outputPath,
++  DynamicLibrary lib, {
++  required int expectedSize,
++  required String expectedSha256,
++  int? maxOutputBytes,
++  bool Function()? isCancelled,
++}) => _decompressWithLib(
++  archivePaths,
++  outputPath,
++  lib,
++  maxOutputBytes: maxOutputBytes,
++  isCancelled: isCancelled,
++  expectedSource: (size: expectedSize, sha256: expectedSha256),
++);
++
+ Future<SourceVerifiedExtraction> decompressSourceVerifiedForTest(
+   String archivePath,
+   String outputPath,
+@@ -270,7 +316,7 @@ Future<SourceVerifiedExtraction> decompressSourceVerifiedForTest(
+   bool Function()? isCancelled,
+   void Function(int)? onBytesWritten,
+ }) async => await _decompressWithLib(
+-  archivePath,
++  [archivePath],
+   outputPath,
+   lib,
+   maxOutputBytes: maxOutputBytes,
+@@ -294,8 +340,11 @@ Future<void> extractTarForTest(
+   isCancelled: isCancelled,
+ );
+ 
++/// [archivePaths] נקראים לפי הסדר כזרם דחוס אחד (חלקי ארכיון מפוצל).
++/// [expectedSource] — גודל ו-sha256 של הזרם כולו, שנבדקים על הבתים שנקראו
++/// באותה קריאה; אי-התאמה מוחקת את הפלט וזורקת [PatchDownloadException].
+ Future<FileExtractionResult> _decompressWithLib(
+-  String archivePath,
++  List<String> archivePaths,
+   String outputPath,
+   DynamicLibrary dylib, {
+   SendPort? progressPort,
+@@ -305,19 +354,22 @@ Future<FileExtractionResult> _decompressWithLib(
+   bool hashOutput = false,
+   int? maxWindowLog,
+   bool hashSource = false,
++  ({int size, String sha256})? expectedSource,
+ }) async {
+   if (maxOutputBytes != null && maxOutputBytes < 0) {
+     throw ArgumentError.value(maxOutputBytes, 'maxOutputBytes');
+   }
+   _throwIfCancelled(isCancelled);
+   final outFile = File(outputPath);
+-  if (p.equals(p.absolute(archivePath), p.absolute(outputPath)) ||
+-      (await outFile.exists() &&
+-          await FileSystemEntity.identical(
+-            await File(archivePath).resolveSymbolicLinks(),
+-            await outFile.resolveSymbolicLinks(),
+-          ))) {
+-    throw ArgumentError('מקור החילוץ ויעד החילוץ חייבים להיות קבצים שונים');
++  for (final archivePath in archivePaths) {
++    if (p.equals(p.absolute(archivePath), p.absolute(outputPath)) ||
++        (await outFile.exists() &&
++            await FileSystemEntity.identical(
++              await File(archivePath).resolveSymbolicLinks(),
++              await outFile.resolveSymbolicLinks(),
++            ))) {
++      throw ArgumentError('מקור החילוץ ויעד החילוץ חייבים להיות קבצים שונים');
++    }
+   }
+   final cancellation = _WorkerCancellation(progressPort, isCancelled);
+   Sha256Stream? hasher;
+@@ -325,7 +377,7 @@ Future<FileExtractionResult> _decompressWithLib(
+   var ownsOutput = false;
+   try {
+     hasher = hashOutput ? Sha256Stream() : null;
+-    sourceHasher = hashSource ? Sha256Stream() : null;
++    sourceHasher = hashSource || expectedSource != null ? Sha256Stream() : null;
+     cancellation.check();
+     final outputRaf = await outFile.open(mode: FileMode.writeOnly);
+     ownsOutput = true;
+@@ -334,7 +386,7 @@ Future<FileExtractionResult> _decompressWithLib(
+       progressPort?.send(0);
+       onBytesWritten?.call(0);
+       final sourceBytes = await _decodeFile(
+-        archivePath,
++        archivePaths,
+         dylib,
+         progressPort,
+         (output) async {
+@@ -358,7 +410,21 @@ Future<FileExtractionResult> _decompressWithLib(
+       cancellation.check();
+       final outputSha256 = hasher?.close() ?? '';
+       final source = sourceHasher;
+-      if (source == null) {
++      if (expectedSource != null) {
++        final messages = LibraryUpdaterMessages.current;
++        if (sourceBytes != expectedSource.size) {
++          throw PatchDownloadException(
++            messages.joinedArchiveSizeMismatch(
++              sourceBytes,
++              expectedSource.size,
++            ),
++          );
++        }
++        if (source!.close() != expectedSource.sha256.toLowerCase()) {
++          throw PatchDownloadException(messages.joinedArchiveHashMismatch);
++        }
++      }
++      if (source == null || !hashSource) {
+         return FileExtractionResult(
+           bytesWritten: totalWritten,
+           sha256: outputSha256,
+@@ -409,7 +475,7 @@ Future<void> _extractTarWithLib(
+   );
+   var totalWritten = 0;
+   try {
+-    await _decodeFile(archivePath, dylib, progressPort, (output) async {
++    await _decodeFile([archivePath], dylib, progressPort, (output) async {
+       cancellation.check();
+       if (maxOutputBytes != null &&
+           output.length > maxOutputBytes - totalWritten) {
+@@ -453,7 +519,7 @@ void _throwIfCancelled(bool Function()? isCancelled) {
+ 
+ /// מחזיר את מספר בתי הקלט שנקראו; [sourceHasher] מקבל אותם בדיוק.
+ Future<int> _decodeFile(
+-  String archivePath,
++  List<String> archivePaths,
+   DynamicLibrary dylib,
+   SendPort? progressPort,
+   Future<void> Function(Uint8List output) onOutput, {
+@@ -465,26 +531,39 @@ Future<int> _decodeFile(
+   final decoder = ZstdStreamDecoder(dylib, maxWindowLog: maxWindowLog);
+   RandomAccessFile? inputRaf;
+   try {
+-    inputRaf = await File(archivePath).open();
+-    final totalBytes = await inputRaf.length();
++    var totalBytes = 0;
++    for (final archivePath in archivePaths) {
++      totalBytes += await File(archivePath).length();
++    }
+     final buffer = Uint8List(zstdInputChunkBytes);
+     var totalRead = 0;
+     var lastReported = 0.0;
+-    while (true) {
+-      checkCancelled();
+-      final bytesRead = await inputRaf.readInto(buffer);
++    for (final archivePath in archivePaths) {
+       checkCancelled();
+-      if (bytesRead == 0) break;
+-      totalRead += bytesRead;
+-      sourceHasher?.addSlice(buffer, 0, bytesRead);
+-      await decoder.add(Uint8List.sublistView(buffer, 0, bytesRead), onOutput);
+-      if (progressPort != null && totalBytes > 0) {
+-        final progress = totalRead / totalBytes;
+-        if (progress - lastReported >= 0.01) {
+-          lastReported = progress;
+-          progressPort.send(progress);
++      inputRaf = await File(archivePath).open();
++      while (true) {
++        checkCancelled();
++        final bytesRead = await inputRaf.readInto(buffer);
++        checkCancelled();
++        if (bytesRead == 0) break;
++        totalRead += bytesRead;
++        sourceHasher?.addSlice(buffer, 0, bytesRead);
++        await decoder.add(
++          Uint8List.sublistView(buffer, 0, bytesRead),
++          onOutput,
++        );
++        if (progressPort != null && totalBytes > 0) {
++          final progress = totalRead / totalBytes;
++          if (progress - lastReported >= 0.01) {
++            lastReported = progress;
++            progressPort.send(progress);
++          }
+         }
+       }
++      // סגירה לפני פתיחת החלק הבא: ב-Windows אין למחוק קובץ שעדיין פתוח.
++      final done = inputRaf;
++      inputRaf = null;
++      await done.close();
+     }
+     decoder.close();
+     checkCancelled();
+diff --git a/lib/utils/file/zstd_stream_extractor_stub.dart b/lib/utils/file/zstd_stream_extractor_stub.dart
+index 59220b3aa..c7c963f5b 100644
+--- a/lib/utils/file/zstd_stream_extractor_stub.dart
++++ b/lib/utils/file/zstd_stream_extractor_stub.dart
+@@ -10,6 +10,16 @@ Future<void> extractToFile(
+   bool Function()? isCancelled,
+ }) => throw UnsupportedError('חילוץ zst אינו נתמך בפלטפורמה זו');
+ 
++Future<void> extractPartsToFile(
++  List<String> archivePaths,
++  String outputPath, {
++  required int expectedSize,
++  required String expectedSha256,
++  void Function(double progress)? onProgress,
++  int? maxOutputBytes,
++  bool Function()? isCancelled,
++}) => throw UnsupportedError('חילוץ zst אינו נתמך בפלטפורמה זו');
++
+ Future<FileExtractionResult> extractVerifiedToFile(
+   String archivePath,
+   String outputPath, {
+diff --git a/test/utils/file/zstd_parts_extraction_test.dart b/test/utils/file/zstd_parts_extraction_test.dart
+new file mode 100644
+index 000000000..7686d7ad3
+--- /dev/null
++++ b/test/utils/file/zstd_parts_extraction_test.dart
+@@ -0,0 +1,156 @@
++import 'dart:io';
++import 'dart:typed_data';
++
++import 'package:crypto/crypto.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:otzaria/utils/file/zstd_stream_extractor_io.dart';
++import 'package:path/path.dart' as p;
++import 'package:seforim_library_updater/seforim_library_updater.dart';
++
++import '../../empty_library/library_package_test_support.dart';
++import '../../support/zstd_test_lib.dart';
++
++/// חילוץ ישיר מחלקי ארכיון מפוצל, בלי לחבר אותם לקובץ אחד (size-unpack).
++void main() {
++  late Directory tmp;
++  final lib = openZstdForTests();
++  final skip = lib == null && !codecTestsRequired ? 'libzstd אינו זמין' : null;
++  setUp(() => tmp = Directory.systemTemp.createTempSync('zstd_parts_test'));
++  tearDown(() => tmp.deleteSync(recursive: true));
++
++  Uint8List payload(int size) => Uint8List.fromList(
++    List.generate(size, (i) => (i * 31 + i ~/ 977) & 0xFF),
++  );
++
++  String hex(List<int> bytes) => sha256.convert(bytes).toString();
++
++  /// כותב את [archive] בחלקים בגודל [partSize] (האחרון קצר יותר).
++  List<String> writeParts(Uint8List archive, int partSize) => [
++    for (var start = 0, i = 0; start < archive.length; start += partSize, i++)
++      (File(p.join(tmp.path, 'a.zst.part-00$i'))..writeAsBytesSync(
++            Uint8List.sublistView(
++              archive,
++              start,
++              (start + partSize).clamp(0, archive.length),
++            ),
++          ))
++          .path,
++  ];
++
++  test('החלקים מחולצים כארכיון אחד, זהה בייט-לבייט', () async {
++    final data = payload(3 * 1024 * 1024 + 17);
++    final archive = zstdCompress(lib!, data);
++    // חלוקה שחוצה גושי קריאה ואת גבולות הבלוקים של zstd.
++    final parts = writeParts(archive, archive.length ~/ 3 + 1);
++    expect(parts, hasLength(3));
++    final out = p.join(tmp.path, 'out.db');
++
++    final result = await decompressPartsForTest(
++      parts,
++      out,
++      lib,
++      expectedSize: archive.length,
++      expectedSha256: hex(archive),
++    );
++
++    expect(result.bytesWritten, data.length);
++    expect(File(out).readAsBytesSync(), data);
++    // החלקים נשמרים: מחיקתם באחריות הקורא, אחרי פרסום ה-DB.
++    for (final part in parts) {
++      expect(File(part).existsSync(), isTrue);
++    }
++  }, skip: skip);
++
++  test('בית פגום בחלק השני → PatchDownloadException והפלט נמחק', () async {
++    final data = payload(400000);
++    final archive = zstdCompress(lib!, data);
++    final parts = writeParts(archive, archive.length ~/ 2 + 1);
++    final expected = hex(archive);
++    // בית בתוך תוכן ה-frame: zstd עשוי לפענח אותו בלי שגיאה, וה-sha256 של
++    // השלם הוא שתופס אותו.
++    final second = File(parts[1]).readAsBytesSync();
++    second[second.length ~/ 2] ^= 0x01;
++    File(parts[1]).writeAsBytesSync(second);
++    final out = p.join(tmp.path, 'out.db');
++
++    await expectLater(
++      decompressPartsForTest(
++        parts,
++        out,
++        lib,
++        expectedSize: archive.length,
++        expectedSha256: expected,
++      ),
++      throwsA(anyOf(isA<PatchDownloadException>(), isA<FormatException>())),
++    );
++    expect(File(out).existsSync(), isFalse);
++  }, skip: skip);
++
++  test('sha256 שגוי של השלם → PatchDownloadException והפלט נמחק', () async {
++    final data = payload(300000);
++    final archive = zstdCompress(lib!, data);
++    final parts = writeParts(archive, archive.length ~/ 2 + 1);
++    final out = p.join(tmp.path, 'out.db');
++
++    await expectLater(
++      decompressPartsForTest(
++        parts,
++        out,
++        lib,
++        expectedSize: archive.length,
++        expectedSha256: 'a' * 64,
++      ),
++      throwsA(
++        isA<PatchDownloadException>().having(
++          (e) => e.message,
++          'message',
++          LibraryUpdaterMessages.current.joinedArchiveHashMismatch,
++        ),
++      ),
++    );
++    expect(File(out).existsSync(), isFalse);
++  }, skip: skip);
++
++  test('גודל שגוי של השלם → PatchDownloadException', () async {
++    final data = payload(300000);
++    final archive = zstdCompress(lib!, data);
++    final parts = writeParts(archive, archive.length ~/ 2 + 1);
++    final out = p.join(tmp.path, 'out.db');
++
++    await expectLater(
++      decompressPartsForTest(
++        parts,
++        out,
++        lib,
++        expectedSize: archive.length + 1,
++        expectedSha256: hex(archive),
++      ),
++      throwsA(isA<PatchDownloadException>()),
++    );
++    expect(File(out).existsSync(), isFalse);
++  }, skip: skip);
++
++  test('ביטול בין חלקים → PatchDownloadCancelled, החלקים נשמרים', () async {
++    final data = payload(2 * 1024 * 1024);
++    final archive = zstdCompress(lib!, data);
++    final parts = writeParts(archive, archive.length ~/ 2 + 1);
++    final out = p.join(tmp.path, 'out.db');
++    var checks = 0;
++
++    await expectLater(
++      decompressPartsForTest(
++        parts,
++        out,
++        lib,
++        expectedSize: archive.length,
++        expectedSha256: hex(archive),
++        isCancelled: () => ++checks > 6,
++      ),
++      throwsA(isA<PatchDownloadCancelled>()),
++    );
++    expect(File(out).existsSync(), isFalse);
++    for (final part in parts) {
++      expect(File(part).existsSync(), isTrue);
++    }
++  }, skip: skip);
++}
+-- 
+2.43.0
+
