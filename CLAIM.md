@@ -14,3 +14,4 @@ done so far:
 - analyze/format clean, ui_lint exit 0 baseline unchanged; merge-tree clean vs dev 321f6da86 and 21 open PRs
 - own tests written (/tmp only so far): callbacks of non-rebuilt item (ctx menu close-left, middle click, click index, ctrl click, dark multi-select); pictures 20 states
 next: real-app probe running (/tmp/w/pmeasure.sh: normal 5+5, weak 3+3, tabs_test.dart from prbody); then run own tests base vs branch, write prbody/btn-tabs2-qa
+heartbeat: 2026-12-24T15:42:24Z (loop)
