@@ -21,3 +21,9 @@ done so far (99-U1):
 - test/text_book/bloc/commentators_tab_same_chapter_links_test.dart: 7 tests pass; on dev 2 fail (5 clicks same chapter = 5 reads on dev, 1 with fix).
 - Finding: commentaries-below mode (showSplitView false) -> each click starts the reader's own shown-target load (_onSelectionEvent _isCommentariesBelowMode branch) which REPLACES the all-target links -> the tab must reload (skip never happens there; unchanged). Default splitedView=true -> skip applies.
 next: equality on real v44 (200 clicked lines, 3 books), merge-tree vs open PRs, related suites, analyze; then C, D.
+
+heartbeat: 2026-12-24T15:21:07Z (99-U1)
+- F DONE: perf branch @ 3adb3b453 (3 commits: test, fix, test import cleanup). Related suites test/text_book/bloc + commentators_tab_multi_select + heading_section_anchor_markers: 374 pass (-j 1). Analyze clean.
+- Equality real v44 (wip ef356d6 btn-comm3/eq_dev.tsv, eq_fix.tsv, comm3_equality_test.dart): 350 clicks (בראשית 110, ברכות 84, משנה ברורה 156; 320 with links): state.links ordered hash and linksByLine of the clicked line identical on all 350. Reads 350 -> 14; read ms total בראשית 62,276 -> 2,242; ברכות 8,112 -> 341; משנה ברורה 2,166 -> 86 (normal).
+- merge-tree clean vs #7939 #7528 #8144 #8046 #8120 #8160 #8114; #6319 #6220 #3036 conflict with dev already.
+next: C (one commentator on/off, numbers only) and D (passes of the columns view); then prbody.
