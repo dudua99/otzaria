@@ -1,0 +1,6 @@
+dev: opened 184/200  b=6 c=0 a=0 ?=10
+   lost: dev-weak1:60ms=b dev-weak1:73ms=? dev-weak1:76ms=b dev-weak1:78ms=b dev-weak1:140ms=? dev-weak1:142ms=b dev-weak1:144ms=b dev-weak1:147ms=? dev-weak1:149ms=? dev-weak1:151ms=b dev-weak1:156ms=? dev-weak2:71ms=? dev-weak2:80ms=? dev-weak2:82ms=? dev-weak2:84ms=? dev-weak2:89ms=?
+br: opened 192/200  b=1 c=2 a=0 ?=5
+   lost: br-weak1:80ms=? br-weak1:107ms=c br-weak1:109ms=? br-weak1:111ms=? br-weak1:262ms=b br-weak2:82ms=? br-weak2:84ms=? br-weak2:211ms=c
+b300: opened 195/200  b=1 c=0 a=0 ?=4
+   lost: b300-weak2:60ms=? b300-weak2:62ms=b b300-weak2:64ms=? b300-weak2:80ms=? b300-weak2:262ms=?
