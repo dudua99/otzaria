@@ -446,6 +446,9 @@ class BookGridItem extends StatelessWidget {
   final Book book;
   final VoidCallback onBookClickCallback;
   final VoidCallback? onBookDoubleTap;
+
+  /// לחיצת עכבר שהסתיימה על הכרטיס עצמו (לא על קישור או כפתור שבו).
+  final VoidCallback? onPressUp;
   final VoidCallback? onBookDeleted;
   final FocusNode? focusNode;
   final VoidCallback? onFocused;
@@ -459,6 +462,7 @@ class BookGridItem extends StatelessWidget {
     required this.book,
     required this.onBookClickCallback,
     this.onBookDoubleTap,
+    this.onPressUp,
     this.showTopics = false,
     this.authorLinks = const [],
     this.pathLinks = const [],
@@ -472,7 +476,9 @@ class BookGridItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     int? linkPointer;
-    final card = AppCard(
+    int? innerPointer;
+    PointerDownEvent? down;
+    Widget card = AppCard(
       onTap: onBookClickCallback,
       focusNode: focusNode,
       requestFocusOnTap: true,
@@ -493,7 +499,7 @@ class BookGridItem extends StatelessWidget {
                   pathLinks: pathLinks,
                   onLinkPointerDown: onBookDoubleTap == null
                       ? null
-                      : (event) => linkPointer = event.pointer,
+                      : (event) => linkPointer = innerPointer = event.pointer,
                 ),
               ),
               const SizedBox(width: 18),
@@ -508,9 +514,12 @@ class BookGridItem extends StatelessWidget {
                       isChecked: isChecked,
                       isSelected: isSelected,
                     ),
-                    _BookGridActionColumn(
-                      book: book,
-                      onBookDeleted: onBookDeleted,
+                    Listener(
+                      onPointerDown: (event) => innerPointer = event.pointer,
+                      child: _BookGridActionColumn(
+                        book: book,
+                        onBookDeleted: onBookDeleted,
+                      ),
                     ),
                   ],
                 ),
@@ -520,6 +529,23 @@ class BookGridItem extends StatelessWidget {
         ),
       ),
     );
+    if (onPressUp case final onPressUp?) {
+      card = Listener(
+        onPointerDown: (event) => down = event,
+        onPointerUp: (event) {
+          final d = down;
+          if (d?.pointer == event.pointer &&
+              d!.kind == PointerDeviceKind.mouse &&
+              d.buttons == kPrimaryButton &&
+              event.pointer != innerPointer &&
+              (event.position - d.position).distance <= kTouchSlop &&
+              event.timeStamp - d.timeStamp < kLongPressTimeout) {
+            onPressUp();
+          }
+        },
+        child: card,
+      );
+    }
     if (onBookDoubleTap == null) return card;
     return RawGestureDetector(
       gestures: {

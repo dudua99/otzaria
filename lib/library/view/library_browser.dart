@@ -7,7 +7,8 @@ import 'package:otzaria/plugins/view/plugin_search_field_actions.dart';
 
 import 'dart:math';
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/foundation.dart'
+    show ValueListenable, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
@@ -443,6 +444,10 @@ class _LibraryBrowserState extends State<LibraryBrowser>
 
   /// ספרים שנבחרו לפתיחה בבת אחת (Ctrl/Cmd/Shift+לחיצה); נפרד מהתצוגה המקדימה.
   final _selection = LibraryBookSelection();
+
+  /// ספר שנלחץ בעכבר: נראה נבחר מיד, והתצוגה המקדימה באה אחרי חלון הלחיצה
+  /// הכפולה (כמו קודם). מתאפס כשהתצוגה המקדימה משתנה או כשהספר נפתח.
+  final _pressedBook = ValueNotifier<Book?>(null);
   bool _escapeHandlerRegistered = false;
   final _settingsPanelOpen = ValueNotifier<bool>(false);
   LibraryNavigationHistory get _history =>
@@ -548,6 +553,7 @@ class _LibraryBrowserState extends State<LibraryBrowser>
     _settingsPanelOpen.dispose();
     _reloadRequestId.dispose();
     _selection.dispose();
+    _pressedBook.dispose();
     if (_escapeHandlerRegistered) {
       HardwareKeyboard.instance.removeHandler(_handleSelectionEscape);
     }
@@ -604,6 +610,10 @@ class _LibraryBrowserState extends State<LibraryBrowser>
               current.activeAuthorFilter != null &&
               previous.activeAuthorFilter != current.activeAuthorFilter,
           listener: (_, _) => _resetSearchForAuthorView(),
+        ),
+        BlocListener<LibraryBloc, LibraryState>(
+          listenWhen: (p, c) => p.previewBook != c.previewBook,
+          listener: (_, _) => _pressedBook.value = null,
         ),
         BlocListener<LibraryBloc, LibraryState>(
           listenWhen: (previous, current) =>
@@ -2162,13 +2172,15 @@ class _LibraryBrowserState extends State<LibraryBrowser>
           buildWhen: (p, c) =>
               (p.previewBook != c.previewBook) &&
               (p.previewBook == book || c.previewBook == book),
-          builder: (ctx, libState) {
-            final isPreviewed =
-                _isPreviewPanelVisible(settingsState) &&
-                libState.previewBook == book;
-            return ListenableBuilder(
+          builder: (ctx, libState) => _PressedLook(
+            pressed: _pressedBook,
+            book: book,
+            previewBook: libState.previewBook,
+            builder: (shown) => ListenableBuilder(
               listenable: _selection,
               builder: (ctx, _) {
+                final isPreviewed =
+                    _isPreviewPanelVisible(settingsState) && shown;
                 final isChecked = _selection.contains(book);
                 return _withBookContextMenu(
                   book,
@@ -2204,9 +2216,19 @@ class _LibraryBrowserState extends State<LibraryBrowser>
                         isChecked: isChecked,
                         focusNode: focusNode,
                         onBookDoubleTap: bind((modifiers) {
+                          _pressedBook.value = null;
                           if (_inSelectionGesture(modifiers)) return;
                           _openBookInReader(book, book is PdfBook ? 1 : 0);
                         }),
+                        onPressUp: _isPreviewPanelVisible(settingsState)
+                            ? () {
+                                if (!_inSelectionGesture(
+                                  _currentBookModifiers(),
+                                )) {
+                                  _pressedBook.value = book;
+                                }
+                              }
+                            : null,
                         // בזמן איסוף ספרים הפוקוס לא משנה תצוגה מקדימה.
                         onFocused: _isPreviewPanelVisible(settingsState)
                             ? bindFocus(() {
@@ -2237,8 +2259,8 @@ class _LibraryBrowserState extends State<LibraryBrowser>
                   ),
                 );
               },
-            );
-          },
+            ),
+          ),
         );
       },
     );
@@ -4054,4 +4076,54 @@ class _BookPointerActivationState extends State<_BookPointerActivation> {
       child: widget.builder(_bind, _bindFocus),
     ),
   );
+}
+
+/// בונה את הכרטיס מחדש רק כשמראה "נבחר" שלו משתנה ([pressed] או [previewBook]).
+class _PressedLook extends StatefulWidget {
+  const _PressedLook({
+    required this.pressed,
+    required this.book,
+    required this.previewBook,
+    required this.builder,
+  });
+
+  final ValueListenable<Book?> pressed;
+  final Book book;
+  final Book? previewBook;
+  final Widget Function(bool shown) builder;
+
+  @override
+  State<_PressedLook> createState() => _PressedLookState();
+}
+
+class _PressedLookState extends State<_PressedLook> {
+  bool get _shown =>
+      (widget.pressed.value ?? widget.previewBook) == widget.book;
+  late bool _built = _shown;
+
+  void _changed() {
+    if (_shown != _built) setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    widget.pressed.addListener(_changed);
+  }
+
+  @override
+  void didUpdateWidget(_PressedLook oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    oldWidget.pressed.removeListener(_changed);
+    widget.pressed.addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    widget.pressed.removeListener(_changed);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(_built = _shown);
 }
