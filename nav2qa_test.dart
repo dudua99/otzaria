@@ -59,12 +59,17 @@ Future<void> _nav(ProbeContext c, bool open) async {
   await c.settle();
 }
 
+Finder _commClose() => find.descendant(
+  of: find.byType(TabbedCommentaryPanel),
+  matching: find.byTooltip('סגור חלונית'),
+);
+
 bool _commShown() => find.byType(TabbedCommentaryPanel).evaluate().isNotEmpty;
 
 Future<void> _comm(ProbeContext c, bool open) async {
   if (_commShown() != open) {
     await c.tap(
-      open ? find.byTooltip('הצג מפרשים') : find.byTooltip('סגור חלונית'),
+      open ? find.byTooltip('הצג מפרשים') : _commClose(),
     );
   }
   await c.waitFor(() => _commShown() == open, 'comm $open');
@@ -82,7 +87,8 @@ Future<void> _shot(ProbeContext c, String name) async {
   await c.settle();
   await WidgetsBinding.instance.endOfFrame;
   final rv = RendererBinding.instance.renderViews.first;
-  final layer = rv.debugLayer! as OffsetLayer;
+  // ignore: invalid_use_of_protected_member
+  final layer = rv.layer! as OffsetLayer;
   final image = await layer.toImage(Offset.zero & rv.size);
   final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
   Directory(_pixDir).createSync(recursive: true);
@@ -272,7 +278,7 @@ final actions = <ProbeAction>[
       await _nav(c, false);
       await _comm(c, true);
     },
-    act: (c) => c.tap(find.byTooltip('סגור חלונית')),
+    act: (c) => c.tap(_commClose()),
     expect: (c) => !_commShown() ? find.byType(NavPanelToggleButton) : _never(),
   ),
 ];
