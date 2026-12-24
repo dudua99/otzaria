@@ -34,3 +34,8 @@ running: search_prof2_test.dart (submit, submit large, scroll to end, facet clic
 next: decide candidates from prof2; clean baseline normal+weak for the table
 heartbeat: 2026-12-24T10:37:30Z (loop)
 heartbeat: 2026-12-24T10:52:32Z (loop)
+progress 2026-12-24T11:02:44Z:
+- profile of submit/facet/scroll/sort (prof2, 385 s): Dart side lean (list layout 162 ms total, parasha labels 51, filePath map 37 ≈ 2 ms per new tab); engine time is Rust (#8018, Y-PLONI) -> nothing in the app.
+- FINDING: click on a result with the preview pane on waits for the double-tap timeout (InkWell onTap+onDoubleTap, tantivy_search_results.dart:1555/1566): content ~540 ms vs reaction ~125 ms (normal). Needs a UX decision (preview first, open on 2nd click = visible flash) and the file is in #8046 -> report only.
+- scope filter typing: author LIKE < 1 ms on v44 (1180 authors); UI block at baseline.
+running: base-normal (10 actions, 2 launches, --count-builds); next: weak 1 launch, then prbody/btn-search-fix SCOUT DONE
