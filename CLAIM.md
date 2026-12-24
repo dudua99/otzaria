@@ -20,3 +20,4 @@ next: run measure_vectors.py pilot (nlist 128) -> ideas table, BODY/VERDICT/QUES
 heartbeat: 2026-12-24T07:56:54Z pilot embedding still running (/tmp/sv/emb40k.log); measure_vectors.py tested in both modes
 heartbeat: 2026-12-24T08:14:04Z pilot embedding 12864/40350 at 08:04, ETA ~08:50
 heartbeat: 2026-12-24T08:36:58Z pilot embedding restarted 08:23 (padding bug fixed: tokenizer.json has BatchLongest padding; engine uses none); 25664/40350 at 08:37
+done: prbody/size-vectors-fix 5f65b6d (2026-12-24T08:55:08Z) NOT READY — needs local run on the full v44 keyed file
