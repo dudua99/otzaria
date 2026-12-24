@@ -15,3 +15,10 @@ next: read notes/btn-readerA2.md HANDOVER, rebuild measuring tree, fix section a
 heartbeat: 2026-12-24T20:41:10Z setup running: flutter 3.50.1 /opt/flutter, probe env, library v44 download; tree = upstream/dev f5804bbf2 + merge of PR #8205 (844c5bac1) + probe tools + a2_test.dart (local, /tmp/w/a2)
 instructions: notes/btn-readerA2.md + notes/round24.md + notes/btn.md (0, 8, 9, 11)
 next: fix section actions in a2_test.dart, --count-builds normal on context menu, then ledger from text_range_edit.dart
+heartbeat: 2026-12-24T20:57:21Z
+done so far:
+- scenario fixed (no nav actions: btn-nav4; expect = commentators entry; 'העתק' text does not exist) wip/fix-btn-readerA2 @ 46ad6556a
+- right click on a line (normal, 1 launch, --count-builds): 2,348 widgets, ALL inside the menu overlay (no reader lines)
+- ROOT: packages/otzaria_context_menu/lib/src/context_menu_region.dart: the panel is built hidden to measure, then _repositionContextMenuWithinOverlay does markNeedsBuild on the whole OverlayEntry -> every item built twice (unit test: 10 icon builds for 5 items on dev)
+- fix + count test on wip/fix-btn-readerA2-branch @ 45a20517c (base upstream/dev f5804bbf2): ValueListenableBuilder for offset/visibility only; package suite 192/192 pass
+next: baseline probe running (TAG=base1, /tmp/w/wip/run-u9/a2run.sh); then apply 45a20517c onto /tmp/w/a2, TAG=after1; 5 runs each side normal+weak; app tests that touch menus
