@@ -1,0 +1,4 @@
+S bulk noUI r1: QA optimize ui=false segments=300 optimize=615 ms search_wait=589 ms hits=30
+P bulk noUI r1: QA optimize ui=false segments=300 optimize=605 ms search_wait=580 ms hits=30
+S bulk noUI r2: QA optimize ui=false segments=300 optimize=572 ms search_wait=547 ms hits=30
+P bulk noUI r2: QA optimize ui=false segments=300 optimize=587 ms search_wait=561 ms hits=30

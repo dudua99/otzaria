@@ -1,0 +1,5 @@
+warning: method `ensure_semantic_projection` is never used
+     --> src/api/search_engine.rs:13095:19
+warning: associated function `plain` is never used
+   --> src/note_spans.rs:439:19
+warning: `search_engine` (lib test) generated 2 warnings

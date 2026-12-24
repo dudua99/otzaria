@@ -1,0 +1,6 @@
+S bulk UI r1: QA optimize ui=true segments=300 optimize=1228 ms search_wait=1230 ms hits=30
+P bulk UI r1: QA optimize ui=true segments=300 optimize=5764 ms search_wait=5769 ms hits=30
+S bulk UI r2: QA optimize ui=true segments=300 optimize=1272 ms search_wait=1274 ms hits=30
+P bulk UI r2: QA optimize ui=true segments=300 optimize=5932 ms search_wait=5937 ms hits=30
+S bulk UI r3: QA optimize ui=true segments=300 optimize=1180 ms search_wait=1182 ms hits=30
+P bulk UI r3: QA optimize ui=true segments=300 optimize=5736 ms search_wait=5737 ms hits=30

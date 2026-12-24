@@ -1,0 +1,6 @@
+S r1: QA speed 80 batches in 556 ms
+P r1: QA speed 80 batches in 557 ms
+S r2: QA speed 80 batches in 549 ms
+P r2: QA speed 80 batches in 547 ms
+S r3: QA speed 80 batches in 567 ms
+P r3: QA speed 80 batches in 584 ms

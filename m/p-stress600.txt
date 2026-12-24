@@ -1,0 +1,3 @@
+QA batches=4278 commits=3285 searches=9271 reopens=66 docs=1283400 base_nice=0
+QA threads seen: {"docstore-compre": {10}, "merge_thread_0": {10}, "merge_thread_1": {0, 10}, "merge_thread_2": {10}, "merge_thread_3": {0, 10}, "otzaria-prepare": {10}, "qa-commit-0": {0}, "qa-commit-1": {0}, "qa-index": {0}, "qa-reopen": {0}, "qa-search-0": {0}, "qa-search-1": {0}, "qa-search-2": {0}, "qa-watch": {0}, "qa_stress_tests": {0}, "search_engine-8": {0}, "segment_updater": {0, 10}, "tantivy-search-": {0}, "thrd-tantivy-in": {0, 10}, "thread-tantivy-": {0}, "watch-callbacks": {0}}
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1262 filtered out; finished in 603.39s

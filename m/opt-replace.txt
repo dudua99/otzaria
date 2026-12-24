@@ -1,0 +1,4 @@
+S replace UI r1: QA optimize ui=true segments=1 optimize=9 ms search_wait=5 ms hits=30
+P replace UI r1: QA optimize ui=true segments=1 optimize=37 ms search_wait=5 ms hits=30
+S replace UI r2: QA optimize ui=true segments=1 optimize=9 ms search_wait=5 ms hits=30
+P replace UI r2: QA optimize ui=true segments=1 optimize=17 ms search_wait=5 ms hits=30
