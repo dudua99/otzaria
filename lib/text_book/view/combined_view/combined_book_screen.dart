@@ -3064,6 +3064,13 @@ class _CombinedViewState extends State<CombinedView> {
       _readerItems.clear();
     } else {
       final before = previous.state;
+      final marksChanged =
+          !identical(before.divineNames, state.divineNames) ||
+          !setEquals(before.shownCommentators, state.shownCommentators);
+      final cardChanged = !listEquals(
+        before.activeCommentators,
+        state.activeCommentators,
+      );
       bool lineChanged(int line) =>
           !listEquals(
             before.divineNames.spansAt(line),
@@ -3073,27 +3080,15 @@ class _CombinedViewState extends State<CombinedView> {
             before.bodyAnchorLinksAt(line),
             state.bodyAnchorLinksAt(line),
           );
-      final commentatorsChanged = !listEquals(
-        before.activeCommentators,
-        state.activeCommentators,
-      );
+      // כרטיס המפרשים מוצג רק בפריט נבחר; שמות קודש ועוגנים — בשורה שלהם.
       _readerItems.removeWhere(
         (item, cached) =>
-            // כרטיס המפרשים מוצג רק בפריט נבחר.
-            (commentatorsChanged && cached.selected.isNotEmpty) ||
-            (!identical(before.divineNames, state.divineNames) ||
-                    !setEquals(
-                      before.shownCommentators,
-                      state.shownCommentators,
-                    )) &&
-                [
-                  for (
-                    var line = layout.firstLineOf(item);
-                    line <= layout.lastLineOf(item);
-                    line++
-                  )
-                    line,
-                ].any(lineChanged),
+            cardChanged && cached.selected.isNotEmpty ||
+            marksChanged &&
+                Iterable.generate(
+                  layout.lineCountOf(item),
+                  (i) => layout.firstLineOf(item) + i,
+                ).any(lineChanged),
       );
     }
     _readerItemsInputs = (

@@ -241,6 +241,17 @@ void main() {
     expect(perPass['links'], hasLength(all));
     expect(total, lessThanOrEqualTo(5 * all + 1));
     expect(html(tester, 2), isNot(_lines[2]));
+
+    // אותן שורות כמו בקורא שנפתח ישר במצב הסופי.
+    Map<int, String> shown() => {
+      for (final element in find.byType(SmartTextWidget).evaluate())
+        element.findAncestorWidgetOfExactType<ReaderLineBlock>()!.lineIndex:
+            (element.widget as SmartTextWidget).text,
+    };
+    final afterPasses = shown();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await mount(tester, state);
+    expect(shown(), afterPasses);
   });
 
   testWidgets('שינוי המפרשים המוצגים בונה רק את השורה עם העוגן', (
@@ -346,7 +357,7 @@ class _Bloc extends EmittingStubTextBookBloc {
   _Bloc(super.initialState);
 
   @override
-  final TextBookRepository repository = _NoLinksRepository();
+  TextBookRepository get repository => _NoLinksRepository();
 }
 
 class _NoLinksRepository implements TextBookRepository {
