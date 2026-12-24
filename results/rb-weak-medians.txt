@@ -1,0 +1,27 @@
+report big	content_ms	dev 1164 [1097..1309] n=6	br 710 [341..723] n=6	-39%
+report big	quiet_ms	dev 9732 [9383..13264] n=5	br 9241 [9160..13456] n=4	-5%
+report big	cpu_ms	dev 9000 [8400..10600] n=6	br 9740 [8990..9990] n=6	+8%
+report big	frames	dev 23 [23..23] n=6	br 22 [22..23] n=6	-2%
+report big	ui_cpu_ms	dev 664 [608..1110] n=6	br 828 [642..1050] n=6	+25%
+report big	max_build_ms	dev 34 [10..73] n=6	br 53 [13..78] n=6	+56%
+report big	lag_run_ms	dev 6 [3..16] n=6	br 63 [4..66] n=6	+936%
+report big	ui_block_ms	dev 123 [115..214] n=6	br 401 [94..402] n=6	+226%
+report big	rss_mb	dev 893 [886..899] n=6	br 892 [880..905] n=6	-0%
+report eq בראשית	content_ms	dev 799 [692..1716] n=6	br 355 [164..1662] n=6	-56%
+report eq בראשית	quiet_ms	dev 11197 [9861..12092] n=6	br 9076 [8634..14764] n=4	-19%
+report eq בראשית	cpu_ms	dev 9170 [8410..11550] n=6	br 8565 [7940..11280] n=6	-7%
+report eq בראשית	frames	dev 24 [23..27] n=6	br 21 [21..26] n=6	-12%
+report eq בראשית	ui_cpu_ms	dev 788 [678..929] n=6	br 729 [538..1128] n=6	-8%
+report eq בראשית	max_build_ms	dev 93 [10..103] n=6	br 79 [9..103] n=6	-15%
+report eq בראשית	lag_run_ms	dev 28 [15..33] n=6	br 25 [5..39] n=6	-10%
+report eq בראשית	ui_block_ms	dev 187 [174..315] n=6	br 241 [73..318] n=6	+28%
+report eq בראשית	rss_mb	dev 901 [897..912] n=6	br 901 [893..918] n=6	-0%
+report eq ברכות	content_ms	dev 353 [314..638] n=6	br 332 [219..645] n=6	-6%
+report eq ברכות	quiet_ms	dev 8966 [8412..9350] n=4	br 9934 [9096..11952] n=5	+11%
+report eq ברכות	cpu_ms	dev 8835 [7880..9790] n=6	br 8635 [7690..10660] n=6	-2%
+report eq ברכות	frames	dev 22 [21..23] n=6	br 22 [21..23] n=6	-2%
+report eq ברכות	ui_cpu_ms	dev 613 [498..1091] n=6	br 656 [514..1084] n=6	+7%
+report eq ברכות	max_build_ms	dev 12 [8..100] n=6	br 16 [9..95] n=6	+33%
+report eq ברכות	lag_run_ms	dev 17 [3..30] n=6	br 10 [4..26] n=6	-44%
+report eq ברכות	ui_block_ms	dev 146 [92..214] n=6	br 122 [85..170] n=6	-16%
+report eq ברכות	rss_mb	dev 903 [897..915] n=6	br 903 [895..917] n=6	+0%

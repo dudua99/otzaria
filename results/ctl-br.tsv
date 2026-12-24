@@ -1,0 +1,4 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	206.0	report big settled	cold	0	125.1	408.3	10039.5	100.7	23	23	23		9460.0	900.0	0	28	28676	8705		100.7	192.7	28.2	52.6	51.5	698.7	11.9	156.9	1
+weak	1	202.9	report big settled	cold	0	174.1	353.6	10334.2	82.8	22	22	22		9640.0	895.5	0	24	29301	8877		82.8	160.5	28.2	55.5	55.4	737.9	32.3	223.0	0
+weak	1	207.4	report big settled	cold	0	280.6	793.8	9141.8	198.6	22	22	22		9810.0	897.2	0	44	23656	7168		198.6	591.8	34.0	155.5	118.9	705.1	89.8	175.6	6

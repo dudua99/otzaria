@@ -1,0 +1,9 @@
+report big settled	content_ms	dev 1288 [1048..1476] n=3	br 408 [354..794] n=3	-68%
+report big settled	quiet_ms	dev 11987 [10361..13612] n=2	br 10040 [9142..10334] n=3	-16%
+report big settled	cpu_ms	dev 9870 [9870..10270] n=3	br 9640 [9460..9810] n=3	-2%
+report big settled	frames	dev 23 [23..23] n=3	br 22 [22..23] n=3	-4%
+report big settled	ui_cpu_ms	dev 994 [737..1077] n=3	br 705 [699..738] n=3	-29%
+report big settled	max_build_ms	dev 50 [21..85] n=3	br 32 [12..90] n=3	-35%
+report big settled	lag_run_ms	dev 26 [14..58] n=3	br 28 [28..34] n=3	+6%
+report big settled	ui_block_ms	dev 222 [114..323] n=3	br 101 [83..199] n=3	-55%
+report big settled	rss_mb	dev 893 [891..908] n=3	br 897 [896..900] n=3	+1%
