@@ -1,0 +1,567 @@
+From b82379108d896cd944272abc3af26fa9a63ca8a3 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 24 Dec 2026 08:30:59 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=95=D7=AA:=20?=
+ =?UTF-8?q?=D7=94=D7=95=D7=A8=D7=93=D7=AA=20=D7=97=D7=9C=D7=A7=D7=99=D7=9D?=
+ =?UTF-8?q?=20=D7=9E=D7=90=D7=95=D7=9E=D7=AA=D7=99=D7=9D=20=D7=91=D7=9C?=
+ =?UTF-8?q?=D7=99=20=D7=97=D7=99=D7=91=D7=95=D7=A8=20=D7=9C=D7=90=D7=A8?=
+ =?UTF-8?q?=D7=9B=D7=99=D7=95=D7=9F=20=D7=90=D7=97=D7=93?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ test/split_parts_download_test.dart | 225 ++++++++++++++++++++++++++++
+ 1 file changed, 225 insertions(+)
+ create mode 100644 test/split_parts_download_test.dart
+
+diff --git a/test/split_parts_download_test.dart b/test/split_parts_download_test.dart
+new file mode 100644
+index 0000000..0b4d5bc
+--- /dev/null
++++ b/test/split_parts_download_test.dart
+@@ -0,0 +1,225 @@
++import 'dart:io';
++import 'dart:typed_data';
++
++import 'package:crypto/crypto.dart';
++import 'package:http/http.dart' as http;
++import 'package:http/testing.dart';
++import 'package:seforim_library_updater/src/models/split_asset.dart';
++import 'package:seforim_library_updater/src/services/patch_downloader.dart';
++import 'package:test/test.dart';
++
++const _archive = 'seforim-schema7.db.zst';
++
++String _sha(List<int> bytes) => sha256.convert(bytes).toString();
++
++/// ארכיון של 50 בייטים בשלושה חלקים (20+20+10), בצורת split_release_asset.sh.
++final Uint8List _full = Uint8List.fromList(List.generate(50, (i) => i * 7));
++final List<Uint8List> _parts = [
++  Uint8List.sublistView(_full, 0, 20),
++  Uint8List.sublistView(_full, 20, 40),
++  Uint8List.sublistView(_full, 40),
++];
++
++String _partName(int i) => '$_archive.part-${i.toString().padLeft(3, '0')}';
++
++SplitAsset _split() => SplitAsset(
++  archive: _archive,
++  size: _full.length,
++  sha256: _sha(_full),
++  manifestName: '$_archive.manifest.json',
++  parts: [
++    for (var i = 0; i < _parts.length; i++)
++      SplitAssetPart(
++        name: _partName(i),
++        size: _parts[i].length,
++        sha256: _sha(_parts[i]),
++        downloadUrl: 'https://x/${_partName(i)}',
++      ),
++  ],
++);
++
++void main() {
++  late Directory tmp;
++  late String dest;
++  setUp(() {
++    tmp = Directory.systemTemp.createTempSync('split_parts_test');
++    dest = '${tmp.path}/seforim.db.zst';
++  });
++  tearDown(() => tmp.deleteSync(recursive: true));
++
++  PatchDownloader server(
++    List<int> requestedParts, {
++    Map<int, Uint8List> bodies = const {},
++  }) => PatchDownloader(
++    decompress: (c) async => c,
++    networkRetryDelays: const [],
++    httpClient: MockClient.streaming((request, _) async {
++      final index = int.parse(request.url.path.split('part-').last);
++      requestedParts.add(index);
++      final body = bodies[index] ?? _parts[index];
++      return http.StreamedResponse(
++        Stream.value(body),
++        200,
++        contentLength: body.length,
++        headers: {'etag': '"p$index"'},
++      );
++    }),
++  );
++
++  List<int> concat(List<String> paths) => [
++    for (final path in paths) ...File(path).readAsBytesSync(),
++  ];
++
++  List<String> names() =>
++      tmp.listSync().map((e) => e.uri.pathSegments.last).toList()..sort();
++
++  group('PatchDownloader.downloadSplitParts', () {
++    test('מחזיר את החלקים המאומתים לפי הסדר, בלי ארכיון מחובר', () async {
++      final requested = <int>[];
++      final progress = <int>[];
++      final paths = await server(requested).downloadSplitParts(
++        split: _split(),
++        destPath: dest,
++        resumeToken: 'v44',
++        onProgress: (downloaded, total) {
++          expect(total, 50);
++          progress.add(downloaded);
++        },
++      );
++      expect(paths, [
++        for (var i = 0; i < 3; i++) PatchDownloader.splitPartPath(dest, i),
++      ]);
++      expect(concat(paths), _full);
++      expect(requested, [0, 1, 2]);
++      expect(progress.last, 50);
++      expect(File(dest).existsSync(), isFalse);
++      expect(File('$dest.joining').existsSync(), isFalse);
++    });
++
++    test('ריצה שנייה מאמצת את החלקים המאומתים בלי רשת', () async {
++      await server(
++        [],
++      ).downloadSplitParts(split: _split(), destPath: dest, resumeToken: 'v44');
++      final requested = <int>[];
++      final paths = await server(
++        requested,
++      ).downloadSplitParts(split: _split(), destPath: dest, resumeToken: 'v44');
++      expect(requested, isEmpty);
++      expect(concat(paths), _full);
++    });
++
++    test('ארכיון מחובר מגרסה קודמת מאומץ ומוחזר לבדו', () async {
++      await server([]).downloadSplitToFile(
++        split: _split(),
++        destPath: dest,
++        resumeToken: 'v44',
++      );
++      final requested = <int>[];
++      final paths = await server(
++        requested,
++      ).downloadSplitParts(split: _split(), destPath: dest, resumeToken: 'v44');
++      expect(requested, isEmpty);
++      expect(paths, [dest]);
++      expect(File(dest).readAsBytesSync(), _full);
++    });
++
++    test('ארכיון מחובר שאינו מאומת נמחק והחלקים יורדים', () async {
++      File(dest).writeAsBytesSync(List.filled(50, 1));
++      File('$dest.resume').writeAsStringSync('v44|joined:${_sha(_full)}');
++      final requested = <int>[];
++      final paths = await server(
++        requested,
++      ).downloadSplitParts(split: _split(), destPath: dest, resumeToken: 'v44');
++      expect(requested, [0, 1, 2]);
++      expect(concat(paths), _full);
++      expect(File(dest).existsSync(), isFalse);
++      expect(File('$dest.resume').existsSync(), isFalse);
++    });
++
++    test('חלק פגום → נכשל, החלק נמחק והתקין נשמר', () async {
++      await expectLater(
++        server(
++          [],
++          bodies: {1: Uint8List.fromList(List.filled(20, 9))},
++        ).downloadSplitParts(
++          split: _split(),
++          destPath: dest,
++          resumeToken: 'v44',
++        ),
++        throwsA(isA<PatchDownloadException>()),
++      );
++      expect(
++        File(PatchDownloader.splitPartPath(dest, 1)).existsSync(),
++        isFalse,
++      );
++      expect(File(PatchDownloader.splitPartPath(dest, 0)).existsSync(), isTrue);
++    });
++
++    test('ביטול באמצע → PatchDownloadCancelled, החלקים שירדו נשמרים', () async {
++      final requested = <int>[];
++      await expectLater(
++        server(requested).downloadSplitParts(
++          split: _split(),
++          destPath: dest,
++          resumeToken: 'v44',
++          isCancelled: () => requested.length >= 2,
++        ),
++        throwsA(isA<PatchDownloadCancelled>()),
++      );
++      expect(
++        File(PatchDownloader.splitPartPath(dest, 0)).readAsBytesSync(),
++        _parts[0],
++      );
++      final again = <int>[];
++      final paths = await server(
++        again,
++      ).downloadSplitParts(split: _split(), destPath: dest, resumeToken: 'v44');
++      expect(again, isNot(contains(0)));
++      expect(concat(paths), _full);
++    });
++  });
++
++  group('PatchDownloader.invalidateSplitParts', () {
++    test('שומר את הבתים, מוחק את הסימונים; רק חלק שהשתנה יורד שוב', () async {
++      final paths = await server(
++        [],
++      ).downloadSplitParts(split: _split(), destPath: dest, resumeToken: 'v44');
++      // שינוי בדיסק באותו גודל: סימון האימות עלול עדיין להתאים (זמן גס).
++      File(paths[1]).writeAsBytesSync(List.filled(20, 5));
++      await PatchDownloader.invalidateSplitParts(dest);
++      for (final path in paths) {
++        expect(File(path).existsSync(), isTrue);
++        expect(
++          File(PatchDownloader.resumeSidecarPath(path)).existsSync(),
++          isFalse,
++        );
++      }
++      final requested = <int>[];
++      final again = await server(
++        requested,
++      ).downloadSplitParts(split: _split(), destPath: dest, resumeToken: 'v44');
++      expect(requested, [1]);
++      expect(concat(again), _full);
++    });
++
++    test('ארכיון מחובר שאומץ נמחק עם ה-sidecar שלו', () async {
++      await server([]).downloadSplitToFile(
++        split: _split(),
++        destPath: dest,
++        resumeToken: 'v44',
++      );
++      await PatchDownloader.invalidateSplitParts(dest);
++      expect(File(dest).existsSync(), isFalse);
++      expect(File('$dest.resume').existsSync(), isFalse);
++    });
++  });
++
++  test('deleteSplitDownload משאיר רק את קובצי הנעילה', () async {
++    await server(
++      [],
++    ).downloadSplitParts(split: _split(), destPath: dest, resumeToken: 'v44');
++    File('$dest.joining').writeAsBytesSync([1]);
++    await PatchDownloader.deleteSplitDownload(dest);
++    expect(names().where((n) => !n.endsWith('.lock')), isEmpty);
++  });
++}
+-- 
+2.43.0
+
+
+From f6a908bf381bb2a8dbe72ccd069bf5de1ef01ef2 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 24 Dec 2026 08:30:59 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?PatchDownloader.downloadSplitParts:=20?=
+ =?UTF-8?q?=D7=97=D7=9C=D7=A7=D7=99=D7=9D=20=D7=9E=D7=90=D7=95=D7=9E=D7=AA?=
+ =?UTF-8?q?=D7=99=D7=9D=20=D7=9C=D7=A7=D7=A8=D7=99=D7=90=D7=94=20=D7=99?=
+ =?UTF-8?q?=D7=A9=D7=99=D7=A8=D7=94,=20=D7=91=D7=9C=D7=99=20=D7=A2=D7=95?=
+ =?UTF-8?q?=D7=AA=D7=A7=20=D7=9E=D7=97=D7=95=D7=91=D7=A8?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ CHANGELOG.md                           |  13 ++
+ lib/src/services/patch_downloader.dart | 227 ++++++++++++++++++++-----
+ 2 files changed, 201 insertions(+), 39 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 16ff7e1..3dbee33 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,19 @@
+ 
+ ## Unreleased
+ 
++- `PatchDownloader.downloadSplitParts` downloads and verifies the parts of a
++  split asset like `downloadSplitToFile` (same lock, resume tokens, progress
++  and cancellation), but does not join them: it returns the part paths, whose
++  concatenation in order is the archive. A caller that streams the parts
++  straight into its decoder saves a full copy of the archive (2.17 GB for the
++  library DB) and its extra disk space. The whole-archive size and sha256 are
++  checked by the caller on the bytes it reads; after a mismatch
++  `PatchDownloader.invalidateSplitParts` keeps the part bytes but drops their
++  verification markers (as a failed join does), and after use
++  `PatchDownloader.deleteSplitDownload` removes the parts. A joined archive
++  left by an earlier `downloadSplitToFile` run is still adopted (returned as
++  the only path). `downloadSplitToFile` is unchanged.
++
+ - `PatchApplyResult.booksTouched` no longer lists a book whose `upsert_book`
+   row changes only display-only columns (`kBookDisplayOnlyColumns`:
+   `orderIndex`, `leadsShelf`). These columns set the library tree's order and
+diff --git a/lib/src/services/patch_downloader.dart b/lib/src/services/patch_downloader.dart
+index 0c4d4fc..c438b7a 100644
+--- a/lib/src/services/patch_downloader.dart
++++ b/lib/src/services/patch_downloader.dart
+@@ -805,7 +805,158 @@ class PatchDownloader {
+     final joinedToken = resumeToken == null
+         ? null
+         : '$resumeToken|joined:${split.sha256}';
+-    await _deleteFileQuietlyAsync(stagingPath);
++    if (await _adoptJoinedArchive(
++      split: split,
++      destPath: destPath,
++      resumeToken: resumeToken,
++      onProgress: onProgress,
++      onVerifyProgress: onVerifyProgress,
++      onExistingBytes: onExistingBytes,
++      onPartProgress: onPartProgress,
++      onPartExisting: onPartExisting,
++      isCancelled: isCancelled,
++    )) {
++      return;
++    }
++    final partPaths = await _downloadPartsLocked(
++      split: split,
++      destPath: destPath,
++      resumeToken: resumeToken,
++      onProgress: onProgress,
++      onVerifyProgress: onVerifyProgress,
++      onAssembleProgress: onAssembleProgress,
++      onExistingBytes: onExistingBytes,
++      onPartProgress: onPartProgress,
++      onPartExisting: onPartExisting,
++      isCancelled: isCancelled,
++    );
++
++    try {
++      final staged = await _joinPartsInIsolate(
++        partPaths,
++        destPath,
++        split.size,
++        split.sha256,
++        isCancelled,
++        onAssembleProgress,
++      );
++      if (joinedToken != null) {
++        // Write before committing so a sidecar failure cannot report failure
++        // after a valid archive has already been published.
++        await _writeSidecar(sidecarPath, joinedToken, null);
++      }
++      // The worker only stages output. Its progress has been drained before it
++      // returns, including callbacks that cancel a very short join. Check once
++      // more after asynchronous sidecar I/O, then start publication. A cancel
++      // arriving while the asynchronous rename is in flight cannot undo it.
++      _throwIfCancelled(isCancelled);
++      await File(staged).rename(destPath);
++    } catch (_) {
++      await _deleteFileQuietlyAsync(stagingPath);
++      await _deleteFileQuietlyAsync(sidecarPath);
++      rethrow;
++    }
++    // The rename is the commit point. No callbacks or cancellation checks may
++    // turn a successful publication into a reported cancellation afterwards.
++    await _deleteSplitParts(destPath, from: 0);
++  }
++
++  /// מוריד ומאמת את חלקי [split] כמו [downloadSplitToFile], בלי לחבר אותם:
++  /// מחזיר את הנתיבים שהשרשור שלהם לפי הסדר הוא הארכיון. כך הקורא קורא את
++  /// החלקים ישירות (למשל אל מפענח zstd) ואין עותק נוסף בגודל הארכיון בדיסק.
++  /// ארכיון מחובר ומאומת מריצה קודמת (של [downloadSplitToFile]) מאומץ, ואז
++  /// מוחזר `[destPath]` לבדו. כל חלק מאומת מול ה-sha256 שלו; גודל ו-sha256
++  /// של השלם — באחריות הקורא, על הבתים שהוא קורא. אחרי כשל שלהם (או ארכיון
++  /// שאינו מתפענח) יש לקרוא ל-[invalidateSplitParts], ואחרי שימוש מוצלח
++  /// ל-[deleteSplitDownload]. הנעילה משוחררת עם החזרת הנתיבים.
++  Future<List<String>> downloadSplitParts({
++    required SplitAsset split,
++    required String destPath,
++    String? resumeToken,
++    void Function(int downloaded, int? total)? onProgress,
++    void Function(int verified, int total)? onVerifyProgress,
++    void Function(int done, int total)? onAssembleProgress,
++    void Function(int bytes)? onExistingBytes,
++    void Function(int part, int downloaded, int? total)? onPartProgress,
++    void Function(int part, int bytes)? onPartExisting,
++    bool Function()? isCancelled,
++  }) async {
++    _throwIfCancelled(isCancelled);
++    await _validateSplitLocalSources(split, destPath, isCancelled);
++    _throwIfCancelled(isCancelled);
++    final lock = _DestinationLock.acquire(destPath);
++    try {
++      if (await _adoptJoinedArchive(
++        split: split,
++        destPath: destPath,
++        resumeToken: resumeToken,
++        onProgress: onProgress,
++        onVerifyProgress: onVerifyProgress,
++        onExistingBytes: onExistingBytes,
++        onPartProgress: onPartProgress,
++        onPartExisting: onPartExisting,
++        isCancelled: isCancelled,
++      )) {
++        return [destPath];
++      }
++      return await _downloadPartsLocked(
++        split: split,
++        destPath: destPath,
++        resumeToken: resumeToken,
++        onProgress: onProgress,
++        onVerifyProgress: onVerifyProgress,
++        onAssembleProgress: onAssembleProgress,
++        onExistingBytes: onExistingBytes,
++        onPartProgress: onPartProgress,
++        onPartExisting: onPartExisting,
++        isCancelled: isCancelled,
++      );
++    } finally {
++      lock.release();
++    }
++  }
++
++  /// הארכיון שנקרא מחלקי [downloadSplitParts] לא עבר את בדיקת הגודל/sha256
++  /// של השלם, או לא התפענח: בתי החלקים נשמרים, אך סימוני האימות שלהם נמחקים
++  /// (כמו בכשל חיבור), כך שהריצה הבאה מאמתת כל חלק מחדש ומורידה רק חלק פגום
++  /// או חסר. ארכיון מחובר מריצה קודמת נמחק עם ה-sidecar שלו.
++  static Future<void> invalidateSplitParts(String destPath) async {
++    await _deleteFileQuietlyAsync(destPath);
++    await _deleteFileQuietlyAsync(resumeSidecarPath(destPath));
++    for (final part in await _listSplitParts(destPath)) {
++      if (!part.endsWith('.resume')) {
++        await _deleteFileQuietlyAsync(resumeSidecarPath(part));
++      }
++    }
++  }
++
++  /// מוחק את כל מה שהורדה מפוצלת אל [destPath] השאירה: הארכיון המחובר
++  /// (אם אומץ), החלקים וקבצי הצד שלהם. לקריאה אחרי שהארכיון שימש בהצלחה.
++  static Future<void> deleteSplitDownload(String destPath) async {
++    await _deleteFileQuietlyAsync(destPath);
++    await _deleteFileQuietlyAsync(resumeSidecarPath(destPath));
++    await _deleteFileQuietlyAsync('$destPath.joining');
++    await _deleteSplitParts(destPath, from: 0);
++  }
++
++  /// מאמץ ארכיון מחובר ומאומת מריצה קודמת ומוחק את שרידי החלקים; אחרת מוחק
++  /// את הארכיון הישן, את ה-sidecar שלו ושרידי חלקים מעבר לפיצול הנוכחי.
++  Future<bool> _adoptJoinedArchive({
++    required SplitAsset split,
++    required String destPath,
++    String? resumeToken,
++    void Function(int downloaded, int? total)? onProgress,
++    void Function(int verified, int total)? onVerifyProgress,
++    void Function(int bytes)? onExistingBytes,
++    void Function(int part, int downloaded, int? total)? onPartProgress,
++    void Function(int part, int bytes)? onPartExisting,
++    bool Function()? isCancelled,
++  }) async {
++    final sidecarPath = resumeSidecarPath(destPath);
++    final joinedToken = resumeToken == null
++        ? null
++        : '$resumeToken|joined:${split.sha256}';
++    await _deleteFileQuietlyAsync('$destPath.joining');
+     _throwIfCancelled(isCancelled);
+ 
+     if (joinedToken != null &&
+@@ -825,7 +976,7 @@ class PatchDownloader {
+           ) ==
+           split.sha256) {
+         await _deleteSplitParts(destPath, from: 0);
+-        return;
++        return true;
+       }
+     }
+     await _deleteRequired(
+@@ -834,7 +985,23 @@ class PatchDownloader {
+     );
+     await _deleteFileQuietlyAsync(sidecarPath);
+     await _deleteSplitParts(destPath, from: split.parts.length);
++    return false;
++  }
+ 
++  /// מוריד כל חלק דרך [downloadToFile] (resume ו-sha256 לכל חלק) ומחזיר את
++  /// נתיבי החלקים לפי הסדר.
++  Future<List<String>> _downloadPartsLocked({
++    required SplitAsset split,
++    required String destPath,
++    String? resumeToken,
++    void Function(int downloaded, int? total)? onProgress,
++    void Function(int verified, int total)? onVerifyProgress,
++    void Function(int done, int total)? onAssembleProgress,
++    void Function(int bytes)? onExistingBytes,
++    void Function(int part, int downloaded, int? total)? onPartProgress,
++    void Function(int part, int bytes)? onPartExisting,
++    bool Function()? isCancelled,
++  }) async {
+     var completed = 0;
+     final baselines = List<int>.filled(split.parts.length, 0);
+     for (var i = 0; i < split.parts.length; i++) {
+@@ -870,42 +1037,28 @@ class PatchDownloader {
+       completed += part.size;
+     }
+     _throwIfCancelled(isCancelled);
++    return [
++      for (var i = 0; i < split.parts.length; i++) splitPartPath(destPath, i),
++    ];
++  }
+ 
+-    try {
+-      final staged = await _joinPartsInIsolate(
+-        [
+-          for (var i = 0; i < split.parts.length; i++)
+-            splitPartPath(destPath, i),
+-        ],
+-        destPath,
+-        split.size,
+-        split.sha256,
+-        isCancelled,
+-        onAssembleProgress,
+-      );
+-      if (joinedToken != null) {
+-        // Write before committing so a sidecar failure cannot report failure
+-        // after a valid archive has already been published.
+-        await _writeSidecar(sidecarPath, joinedToken, null);
+-      }
+-      // The worker only stages output. Its progress has been drained before it
+-      // returns, including callbacks that cancel a very short join. Check once
+-      // more after asynchronous sidecar I/O, then start publication. A cancel
+-      // arriving while the asynchronous rename is in flight cannot undo it.
+-      _throwIfCancelled(isCancelled);
+-      await File(staged).rename(destPath);
+-    } catch (_) {
+-      await _deleteFileQuietlyAsync(stagingPath);
+-      await _deleteFileQuietlyAsync(sidecarPath);
+-      rethrow;
++  /// מוחק חלקים (ואת קבצי הצד שלהם) מהאינדקס [from] והלאה.
++  static Future<void> _deleteSplitParts(
++    String destPath, {
++    required int from,
++  }) async {
++    // Finish enumeration before mutating the directory: listings need not be
++    // snapshots, and deleting during traversal can skip entries on Windows.
++    for (final path in await _listSplitParts(destPath, from: from)) {
++      await _deleteFileQuietlyAsync(path);
+     }
+-    // The rename is the commit point. No callbacks or cancellation checks may
+-    // turn a successful publication into a reported cancellation afterwards.
+-    await _deleteSplitParts(destPath, from: 0);
+   }
+ 
+-  /// מוחק חלקים (ואת קבצי הצד שלהם) מהאינדקס [from] והלאה.
+-  Future<void> _deleteSplitParts(String destPath, {required int from}) async {
++  /// החלקים של [destPath] וקבצי ה-`.resume` שלהם, מהאינדקס [from] והלאה.
++  static Future<List<String>> _listSplitParts(
++    String destPath, {
++    int from = 0,
++  }) async {
+     final dir = Directory(p.dirname(destPath));
+     final pattern = RegExp(
+       '^${RegExp.escape(p.basename(destPath))}'
+@@ -921,11 +1074,7 @@ class PatchDownloader {
+         }
+       }
+     } catch (_) {}
+-    // Finish enumeration before mutating the directory: listings need not be
+-    // snapshots, and deleting during traversal can skip entries on Windows.
+-    for (final path in paths) {
+-      await _deleteFileQuietlyAsync(path);
+-    }
++    return paths;
+   }
+ 
+   /// זורם את גוף התגובה אל [file], תוך המשך מ-[offset] בעזרת `Range`, ומחזיר
+-- 
+2.43.0
+
