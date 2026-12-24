@@ -72,3 +72,5 @@ Fixed for bookmarks in PR #8160 (same address in 312 places of 104 books). Same 
 Rules: pass the list the reader already has (a parameter), don't add a cache. `TextBookLoaded.tableOfContents` is complete before the
 reader is shown (the bloc awaits it), and for Markdown it follows the DISPLAYED lines, unlike the DB tree. Prove equality on ≥200 real places.
 Look for the same thing with content (`getBookContent`), links, book lists and settings: an action must not read twice what is on the screen.
+
+The unit btn-toc (notes/btn-toc.md) takes pattern 1 in all areas: the other btn-* units skip those places.
