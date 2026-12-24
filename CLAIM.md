@@ -15,3 +15,6 @@ heartbeat: 2026-12-24T08:38:31Z
 - branch /root/wt perf/toc-from-reader-btn-toc: extractCurrentPath(tableOfContents:) + callers (selected_text_copy, reader_paragraph_copy, combined_book_screen, simple_text_viewer, daf_selection_actions); tests updated + 2 new count tests; error_report change dropped (no cheap count test)
 - harness test/zz_local/btn_toc_bench_test.dart (env OTZARIA_BENCH_DB, LD_LIBRARY_PATH with libzstd symlinked as libzstandard_linux_plugin.so): 480 places/60 books diffs=0; TOC reached 9/240 full-book, 42/240 preview window; מיקרופדיה copy 212->52ms (1 core 200->55)
 next: TOC-load timings per size, commits (test first), base vs branch test counts, merge-tree vs open PRs, prbody
+heartbeat: 2026-12-24T08:49:56Z
+- wip: wip/fix-btn-toc d02e9fe2b6 (3 commits: tests, format, fix). base related tests 1390 pass; branch rerun running (115 files). analyze clean, format clean, ui_lint exit 0, merge-tree: no new conflicts (#7669 #8144 #8120 #8114 #7939 #6319 #3036 #8160 #8079)
+next: write prbody/btn-toc-fix (BODY, VERDICT, ACTIONS.tsv, harness file), push branch perf/toc-from-reader-btn-toc
