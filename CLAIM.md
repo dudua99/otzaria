@@ -24,3 +24,5 @@ done so far:
 - merge-tree clean vs dev, #8046 #7939 #8120 #7528, btn-nav; format/analyze clean; ui_lint --check ok
 - running: suite branch (-j1, /root/suite_branch.log), probe builds comb/dev (/root/probe_build2.sh)
 next: probe dev vs comb normal x5 (alternating), weak x3; suites comb + dev; BODY (one text with btn-nav) + VERDICT
+heartbeat: 2026-12-24T15:09:13Z
+running (long, ~2h): /root/probe_run.sh = probe dev 6e4af49ce vs comb e637352af alternating, normal x5 (taskset 0,1, warm 2) then weak x3 (warm 1), scenario qa_search2_test.dart (open pane, first search פרוזבול in בית יוסף, keys 2..7); suites comb/dev -j2 pinned to cores 2,3 (/root/suite_comb.log /root/suite_base.log)
