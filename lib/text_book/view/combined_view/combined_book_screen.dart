@@ -3024,8 +3024,9 @@ class _CombinedViewState extends State<CombinedView> {
   }
 
   /// [previous] עם שדות [current] שהפריטים אינם קוראים בבנייתם: שדות של
-  /// תפריט ההקשר, שקורא את המצב העדכני בפתיחתו, ושדות שמשנים שורות בודדות
-  /// ([buildOuterList] בונה מחדש רק את הפריטים שלהן).
+  /// תפריט ההקשר, שקורא את המצב העדכני בפתיחתו, הכותרת הנוכחית, שמתעדכנת
+  /// בגלילה ונקראת רק מה-bloc, ושדות שמשנים שורות בודדות ([buildOuterList]
+  /// בונה מחדש רק את הפריטים שלהן).
   static TextBookLoaded _withLineScopedFields(
     TextBookLoaded previous,
     TextBookLoaded current,
@@ -3037,6 +3038,7 @@ class _CombinedViewState extends State<CombinedView> {
     commentatorsLoaded: current.commentatorsLoaded,
     commentatorsLoadSucceeded: current.commentatorsLoadSucceeded,
     rareCommentators: current.rareCommentators,
+    currentTitle: current.currentTitle,
     activeCommentators: current.activeCommentators,
     divineNames: current.divineNames,
     shownCommentators: current.shownCommentators,
