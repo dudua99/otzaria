@@ -1,0 +1,237 @@
+"""size-vectors4 evaluation: codes vs the exact f32 search over whole IVF lists.
+usage: ev.py stage   (stage = bound | recall | encB | mixed | rabitq | speed)  — reads /tmp/w/s/*.npy/f32"""
+import sys, json, time, numpy as np, faiss
+S = '/tmp/w/s/'; d = 256
+import os
+SMALL = os.environ.get('SMALL')
+U = np.fromfile(S + ('u1600.f32' if SMALL else 'universe.f32'), np.float32).reshape(-1, d)
+Q = np.fromfile(S + 'queries.f32', np.float32).reshape(-1, d)
+kinds = np.array([json.loads(l)['kind'] for l in open(S + 'queries.jsonl', encoding='utf-8')])
+ulist = np.load(S + 'u_list.npy')[::60] if SMALL else np.load(S + 'u_list.npy'); sel = np.load(S + 'sel.npy')
+inside = np.isin(np.load(S + 'qprobe.npy')[:, 0], sel)
+rng = np.random.default_rng(20261224); part = rng.permutation(len(Q)) % 3   # 0,1 = dev, 2 = unseen
+fit, dev, test = part == 0, part == 1, part == 2   # fit: encoder/loss fitting; dev: bound + choices; test: final numbers only
+T = np.fromfile(S + 'train.f32', np.float32).reshape(-1, d) if __import__('os').path.exists(S + 'train.f32') else U
+K = 80
+def topk(Qm, X, k):
+    out = np.empty((len(Qm), k), np.int64)
+    for s in range(0, len(Qm), 500):
+        sc = Qm[s:s + 500] @ X.T; p = np.argpartition(-sc, k, axis=1)[:, :k]
+        o = np.argsort(-np.take_along_axis(sc, p, 1), axis=1); out[s:s + 500] = np.take_along_axis(p, o, 1)
+    return out
+truth = topk(Q, U, K)
+def recalls(Xd, extra=None):
+    """Xd: decoded vectors (score = q·Xd) or callable(Qm)->scores."""
+    got = topk(Q, Xd, K)
+    r = {}
+    for k in (10, 50, 80):
+        r[k] = np.array([len(np.intersect1d(truth[i, :k], got[i, :k], assume_unique=True)) / k for i in range(len(Q))])
+    return r
+# (query, neighbour) pairs of the dev queries for the bound
+pi = np.repeat(np.where(dev)[0], K); pj = truth[dev].ravel()
+def bound(Xd):
+    e = (Q[pi] * (Xd[pj] - U[pj])).sum(1); return float((e ** 2).mean())
+C_list = {}
+for l in sel:
+    m = U[ulist == l].mean(0); C_list[int(l)] = m / np.linalg.norm(m)
+CL = np.stack([C_list[int(l)] for l in sel])
+CEN = CL[np.argmax(U @ CL.T, 1)]                    # residual: each vector to its nearest list centroid (my space), as FAISS assigns
+def rot_random(seed=1234):
+    q, r = np.linalg.qr(np.random.default_rng(seed).standard_normal((d, d))); return (q * np.sign(np.diag(r))).astype(np.float32)
+def rot_pca(X):
+    w, v = np.linalg.eigh((X.T @ X) / len(X)); return v[:, ::-1].astype(np.float32).copy()   # columns = components
+ROT = {'none': None, 'rand': rot_random(), 'pca': rot_pca(T)}
+def sq(qtype, rs='minmax', arg=0.0, resid=False, rot='none', X=U, Tr=T):
+    R = ROT[rot]
+    Xr = X if R is None else X @ R; Trr = Tr if R is None else Tr @ R
+    base = 0
+    if resid:
+        Cr = CEN if R is None else CEN @ R; Xr = Xr - Cr; base = Cr
+        Trr = Xr  # residual ranges trained on the encoded residuals themselves (FAISS trains on a sample of its own residuals)
+    q = faiss.ScalarQuantizer(d, getattr(faiss.ScalarQuantizer, qtype))
+    q.rangestat = getattr(faiss.ScalarQuantizer, 'RS_' + rs); q.rangestat_arg = arg
+    q.train(np.ascontiguousarray(Trr[:200000]))
+    codes = q.compute_codes(np.ascontiguousarray(Xr)); dec = q.decode(codes) + base
+    if R is not None: dec = dec @ R.T
+    return dec.astype(np.float32), q.code_size, q, codes
+OUT = '/tmp/w/out/' + ('small_' if SMALL else '')
+def log(name, rec):
+    with open(OUT + name + '.jsonl', 'a') as f: f.write(json.dumps(rec) + '\n')
+    print(json.dumps(rec), flush=True)
+stage = sys.argv[1]
+if stage == 'bound':
+    b0 = None
+    QTS = ['QT_8bit', 'QT_6bit', 'QT_4bit']
+    RS = [('minmax', 0.0), ('quantiles', 0.001), ('quantiles', 0.005), ('quantiles', 0.01), ('meanstd', 3.0), ('meanstd', 3.5), ('meanstd', 4.0), ('meanstd', 4.5), ('optim', 0.0)]
+    cands = [(qt, rs, a, res, rot) for qt in QTS for (rs, a) in RS for res in (False, True) for rot in ('none', 'rand', 'pca')]
+    cands = [('QT_8bit', 'minmax', 0.0, False, 'none')] + cands
+    cands += [(qt, 'minmax', 0.0, res, rot) for qt in ('QT_8bit_eden', 'QT_7bit_eden', 'QT_6bit_eden', 'QT_5bit_eden', 'QT_4bit_eden', 'QT_8bit_tqmse', 'QT_4bit_tqmse', 'QT_5bit_tq', 'QT_4bit_tq', 'QT_8bit_uniform', 'QT_4bit_uniform') for res in (False, True) for rot in ('none', 'rand', 'pca')]
+    for c in cands:
+        try:
+            t = time.time(); dec, cs, _, _ = sq(c[0], c[1], c[2], c[3], c[4]); b = bound(dec)
+        except Exception as e:
+            log('bound', {'cand': c, 'error': str(e)[:200]}); continue
+        if b0 is None: b0 = b
+        log('bound', {'cand': c, 'bytes': cs, 'mse': b, 'ratio_vs_sq8_today': b / b0, 'sec': round(time.time() - t, 1)})
+def own_decode(q, c, bits):
+    tr = faiss.vector_to_array(q.trained); vmin, vdiff = tr[:d], tr[d:2 * d]; L = (1 << bits) - 1
+    return vmin + (c + 0.5) / L * vdiff
+def smart_encode(qtype, bits, rot='none', resid=False, loss='cov', eta=4.0, sweeps=3, X=U, rs='minmax', arg=0.0):
+    """B: same FAISS decoder, codes chosen by coordinate descent on a score-error loss."""
+    dec0, cs, q, codes = sq(qtype, rs, arg, resid, rot, X)
+    R = ROT[rot]
+    Xr = X if R is None else X @ R
+    base = 0
+    if resid:
+        base = CEN if R is None else CEN @ R; Xr = Xr - base
+    tr = faiss.vector_to_array(q.trained); vmin, vdiff = tr[:d], tr[d:2 * d]; L = (1 << bits) - 1
+    c = np.clip(np.floor((Xr - vmin) / vdiff * L), 0, L)          # FAISS's own rounding (floor of x*L)
+    assert np.allclose(own_decode(q, c, bits), q.decode(codes), atol=1e-6), 'decode formula'
+    e = own_decode(q, c, bits) - Xr; step = vdiff / L
+    Qd = Q[fit] if R is None else Q[fit] @ R
+    if loss == 'cov':
+        C = (Qd.T @ Qd) / len(Qd)
+        G = e @ C
+        for sw in range(sweeps):
+            for j in np.random.default_rng(sw).permutation(d):
+                best = np.zeros(len(Xr)); bd = np.zeros(len(Xr))
+                for sgn in (-1.0, 1.0):
+                    dl = sgn * step[j]; ok = (c[:, j] + sgn >= 0) & (c[:, j] + sgn <= L)
+                    gain = 2 * dl * G[:, j] + dl * dl * C[j, j]
+                    m = ok & (gain < best); best[m] = gain[m]; bd[m] = sgn
+                ch = bd != 0
+                if ch.any():
+                    c[ch, j] += bd[ch]; e[ch, j] += bd[ch] * step[j]; G[ch] += np.outer(bd[ch] * step[j], C[j])
+    else:   # anisotropic: ||e||^2 + (eta-1) (u.e)^2, u = x/|x| of the full vector
+        Xf = X if R is None else X @ R
+        u = Xf / np.linalg.norm(Xf, axis=1, keepdims=True); h = (u * e).sum(1)
+        for sw in range(sweeps):
+            for j in np.random.default_rng(sw).permutation(d):
+                best = np.zeros(len(Xr)); bd = np.zeros(len(Xr))
+                for sgn in (-1.0, 1.0):
+                    dl = sgn * step[j]; ok = (c[:, j] + sgn >= 0) & (c[:, j] + sgn <= L)
+                    gain = 2 * dl * e[:, j] + dl * dl + (eta - 1) * ((h + dl * u[:, j]) ** 2 - h ** 2)
+                    m = ok & (gain < best); best[m] = gain[m]; bd[m] = sgn
+                ch = bd != 0
+                if ch.any():
+                    c[ch, j] += bd[ch]; e[ch, j] += bd[ch] * step[j]; h[ch] += bd[ch] * step[j] * u[ch, j]
+    dec = own_decode(q, c, bits)
+    fc = q.compute_codes(np.ascontiguousarray(dec.astype(np.float32)))      # pack with FAISS: the bin centres round-trip
+    assert np.allclose(q.decode(fc), dec, atol=1e-5), 'FAISS round trip'
+    dec = q.decode(fc) + base
+    if R is not None: dec = dec @ R.T
+    return dec.astype(np.float32), cs
+if stage == 'encB':
+    b0 = bound(sq('QT_8bit')[0])
+    for qt, bits in (('QT_8bit', 8), ('QT_6bit', 6)):
+        for rot in ('none', 'rand'):
+            for resid in (False, True):
+                for loss, eta in (('cov', 0), ('aniso', 2.0), ('aniso', 4.0), ('aniso', 8.0)):
+                    t = time.time(); dec, cs = smart_encode(qt, bits, rot, resid, loss, eta); b = bound(dec)
+                    log('encB', {'cand': [qt, rot, resid, loss, eta], 'bytes': cs, 'mse': b, 'ratio_vs_sq8_today': b / b0, 'sec': round(time.time() - t, 1)})
+QTB = {8: 'QT_8bit', 6: 'QT_6bit', 4: 'QT_4bit'}
+def mixed(budget_bytes, rot='pca', smart=True, sweeps=3, X=U, Tr=None):
+    """C: after a rotation, each dimension its own FAISS width (8/6/4), dims grouped into side-by-side FAISS SQs."""
+    Tr = T if Tr is None else Tr
+    R = ROT[rot]; Xr = X @ R; Trr = Tr @ R
+    Qf = Q[fit] @ R; C = (Qf.T @ Qf) / len(Qf)
+    rngd = Trr.max(0) - Trr.min(0)
+    bits = np.full(d, 4); budget = budget_bytes * 8 - 4 * d
+    err = lambda b: C.diagonal() * (rngd / ((1 << b) - 1)) ** 2
+    while budget >= 2:
+        nb = np.minimum(bits + 2, 8); gain = np.where(bits < 8, err(bits) - err(nb), -1)
+        j = int(np.argmax(gain))
+        if gain[j] <= 0: break
+        bits[j] += 2; budget -= 2
+    perm = np.concatenate([np.where(bits == b)[0] for b in (8, 6, 4)])
+    groups = [(b, np.where(bits == b)[0]) for b in (8, 6, 4) if (bits == b).any()]
+    vmin = np.zeros(d); vdiff = np.zeros(d); L = np.zeros(d); qs = []
+    for b, dims in groups:
+        q = faiss.ScalarQuantizer(len(dims), getattr(faiss.ScalarQuantizer, QTB[b])); q.train(np.ascontiguousarray(Trr[:, dims]))
+        tr = faiss.vector_to_array(q.trained); vmin[dims] = tr[:len(dims)]; vdiff[dims] = tr[len(dims):]; L[dims] = (1 << b) - 1; qs.append((q, dims))
+    c = np.clip(np.floor((Xr - vmin) / vdiff * L), 0, L); dec = lambda c: vmin + (c + 0.5) / L * vdiff
+    if smart:
+        e = dec(c) - Xr; G = e @ C; step = vdiff / L
+        for sw in range(sweeps):
+            for j in np.random.default_rng(sw).permutation(d):
+                best = np.zeros(len(Xr)); bd = np.zeros(len(Xr))
+                for sgn in (-1.0, 1.0):
+                    dl = sgn * step[j]; ok = (c[:, j] + sgn >= 0) & (c[:, j] + sgn <= L[j])
+                    gain = 2 * dl * G[:, j] + dl * dl * C[j, j]
+                    m = ok & (gain < best); best[m] = gain[m]; bd[m] = sgn
+                ch = bd != 0
+                if ch.any():
+                    c[ch, j] += bd[ch]; G[ch] += np.outer(bd[ch] * step[j], C[j])
+    out = np.zeros_like(Xr); nbytes = 0
+    for q, dims in qs:   # FAISS packs and decodes every group
+        fc = q.compute_codes(np.ascontiguousarray(dec(c)[:, dims].astype(np.float32))); out[:, dims] = q.decode(fc); nbytes += q.code_size
+    return (out @ R.T).astype(np.float32), nbytes, {int(b): int((bits == b).sum()) for b in (8, 6, 4)}
+if stage == 'mixed':
+    b0 = bound(sq('QT_8bit')[0])
+    for B in (160, 176, 192, 200, 208, 224, 240):
+        for smart in (False, True):
+            for rot in ('pca',):
+                t = time.time(); dec, nb, split = mixed(B, rot, smart); b = bound(dec)
+                log('mixed', {'cand': ['mixed', B, rot, smart], 'split': split, 'bytes': nb, 'mse': b, 'ratio_vs_sq8_today': b / b0, 'sec': round(time.time() - t, 1)})
+def summarize(r, ref=None, mask=None):
+    """r: {k: per-query recall}; ref: same for the reference code (paired difference with a 95% interval)."""
+    out = {}
+    m = np.ones(len(Q), bool) if mask is None else mask
+    for k in (10, 50, 80):
+        v = r[k][m]; o = {'mean': round(float(v.mean()), 4)}
+        if k == 10:
+            s = np.sort(v); o['worst1pct_mean'] = round(float(s[:max(1, len(s) // 100)].mean()), 4)
+        if ref is not None:
+            dd = v - ref[k][m]; o['diff'] = round(float(dd.mean()), 4); o['ci95'] = round(float(1.96 * dd.std(ddof=1) / np.sqrt(len(dd))), 4)
+        out[k] = o
+    return out
+def full_report(name, dec, nbytes, ref=None, extra=None):
+    r = recalls(dec)
+    rec = {'cand': name, 'bytes': nbytes, 'mse_dev': bound(dec)}
+    for sp, m in (('test_all', test), ('test_inside', test & inside), ('dev_all', dev)):
+        rec[sp] = summarize(r, ref, m)
+    for kd in ('quote', 'heading', 'question'):
+        rec['test_' + kd] = summarize(r, ref, test & (kinds == kd))
+    if extra: rec.update(extra)
+    log('recall', rec); return r
+# filtered search: a filter keeps 3% of the universe's windows (hash of the id) — truth and candidates both restricted
+FM = (np.load(S + 'u_ids.npy')[::60] if SMALL else np.load(S + 'u_ids.npy')) % 33 == 0
+truthF = None
+def filtered(dec):
+    global truthF
+    idx = np.where(FM)[0]
+    if truthF is None: truthF = topk(Q[test], U[idx], 10)
+    g = topk(Q[test], dec[idx], 10)
+    return round(float(np.mean([len(np.intersect1d(truthF[i], g[i])) / 10 for i in range(len(g))])), 4)
+if stage == 'recall':
+    sel_c = json.loads(sys.argv[2])   # list of candidate specs
+    dec0 = sq('QT_8bit')[0]; ref = recalls(dec0)
+    full_report(['SQ8 today'], dec0, 256, None, {'filtered3pct_r10': filtered(dec0)})
+    # f32 itself as a sanity line (must be 1.0)
+    for c in sel_c:
+        if c[0] == 'sq': dec, nb = sq(*c[1:])[:2]
+        elif c[0] == 'B': dec, nb = smart_encode(*c[1:])
+        elif c[0] == 'mixed': dec, nb, _ = mixed(*c[1:])
+        full_report(c, dec, nb, ref, {'filtered3pct_r10': filtered(dec)})
+if stage == 'rabitq':
+    dec0 = sq('QT_8bit')[0]; ref = recalls(dec0)
+    for nb in (4, 5, 6, 7, 8):
+        for qb in (8, 0):
+            try:
+                ix = faiss.IndexRaBitQ(d, faiss.METRIC_INNER_PRODUCT, nb); ix.qb = qb
+                ix.train(np.ascontiguousarray(T)); ix.add(U)
+                Dd, I = ix.search(Q, K)
+                r = {k: np.array([len(np.intersect1d(truth[i, :k], I[i, :k])) / k for i in range(len(Q))]) for k in (10, 50, 80)}
+                rec = {'cand': ['rabitq', nb, 'qb', qb], 'bytes': ix.code_size}
+                for sp, m in (('test_all', test), ('test_inside', test & inside)): rec[sp] = summarize(r, ref, m)
+                log('rabitq', rec)
+            except Exception as e:
+                log('rabitq', {'cand': ['rabitq', nb, qb], 'error': str(e)[:200]})
+if stage == 'speed':
+    faiss.omp_set_num_threads(1); res = {}
+    for qt in ('QT_8bit', 'QT_6bit', 'QT_4bit', 'QT_8bit_uniform', 'QT_6bit_eden'):
+        try:
+            ix = faiss.IndexScalarQuantizer(d, getattr(faiss.ScalarQuantizer, qt), faiss.METRIC_INNER_PRODUCT); ix.train(np.ascontiguousarray(T)); ix.add(U)
+            qq = Q[test][:200]; ix.search(qq[:5], 80); t = time.time(); ix.search(qq, 80); ms = (time.time() - t) * 1000 / len(qq)
+            log('speed', {'qtype': qt, 'bytes': ix.code_size, 'ms_per_query_scan_of_%d_codes' % len(U): round(ms, 3), 'codes_per_ms': round(len(U) / ms)})
+        except Exception as e: log('speed', {'qtype': qt, 'error': str(e)[:200]})
