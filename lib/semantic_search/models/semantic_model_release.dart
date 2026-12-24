@@ -87,8 +87,7 @@ class SemanticModelRelease extends Equatable {
 const Map<SemanticQuantization, SemanticModelRelease?>
 kSemanticModelReleases = {
   SemanticQuantization.int8: SemanticModelRelease(
-    baseUrl:
-        'https://github.com/Otzaria/otzaria-semantic-search/releases/download/model-meivin-qa491-int8-v1',
+    baseUrl: 'https://github.com/Otzaria/otzaria-semantic-search/releases/download/model-meivin-qa491-int8-v1',
     graph: SemanticModelFile(
       name: 'query.int8.onnx',
       size: 42625431,
@@ -139,8 +138,7 @@ const Map<SemanticQuantization, SemanticModelRelease?> kPardesModelReleases = {
       sha256:
           'd69c76d2efd180cf34cc8007fa3e50d50c261f2c0eb009b5da740464ac4c18e1',
     ),
-    baseUrl:
-        'https://github.com/Otzaria/otzaria-semantic-search/releases/download/model-pardes-qa491-int8-v1',
+    baseUrl: 'https://github.com/Otzaria/otzaria-semantic-search/releases/download/model-pardes-qa491-int8-v1',
     graph: SemanticModelFile(
       name: 'model.onnx',
       size: 167030219,

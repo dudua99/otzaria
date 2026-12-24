@@ -1,4 +1,5 @@
 import 'semantic_model_identity.dart';
+
 import 'package:equatable/equatable.dart';
 import 'package:otzaria/semantic_search/models/semantic_vectors_family.dart';
 

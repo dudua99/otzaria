@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:otzaria/theme/app_fonts.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:otzaria/theme/app_tokens.dart';
 import 'package:otzaria/widgets/feedback/app_info_banner.dart';
@@ -114,6 +115,17 @@ class _SemanticSearchResultsScreenState
   int _previewRequestId = 0;
   bool? _previewAvailable;
 
+  /// משוב "תצוגה מקדימה" נשלח כשחלון הלחיצה הכפולה נסגר, בערך כשנשלח כשהלחיצה
+  /// עוד המתינה לו: לחיצה שנעשתה כפולה שולחת רק את הפתיחה, כמו קודם.
+  ({Timer timer, VoidCallback send})? _previewFeedback;
+
+  void _flushPreviewFeedback() {
+    final pending = _previewFeedback;
+    _previewFeedback = null;
+    pending?.timer.cancel();
+    pending?.send();
+  }
+
   /// צמצום שממתין לספרים המכוסים מוחלף בצמצום שאחריו.
   int _narrowRequestId = 0;
 
@@ -159,6 +171,7 @@ class _SemanticSearchResultsScreenState
 
   @override
   void dispose() {
+    _previewFeedback?.timer.cancel();
     _anchor.dispose();
     _listController.dispose();
     _scrollController.dispose();
@@ -405,6 +418,12 @@ class _SemanticSearchResultsScreenState
     if (index < 0 || index >= state.items.length) return;
     final parent = state.items[index];
     final item = sibling == null ? parent : parent.forSibling(sibling);
+    if (!inBackground) {
+      // הלחיצה הראשונה של לחיצה כפולה: התצוגה שבדרך לא תוצג ומשובה לא יישלח.
+      _previewRequestId++;
+      _previewFeedback?.timer.cancel();
+      _previewFeedback = null;
+    }
     final resultsTab = widget.tab;
     final tracker = SemanticDwellBinding.of(
       context.read<TabsBloc>(),
@@ -542,7 +561,8 @@ class _SemanticSearchResultsScreenState
     }
     _previewSelection = (index: index, item: item);
     widget.tab.previewTarget.value = target;
-    unawaited(
+    _flushPreviewFeedback();
+    void send() => unawaited(
       bloc.recordOpen(
         index,
         SearchFeedbackOpenVia.preview,
@@ -550,6 +570,13 @@ class _SemanticSearchResultsScreenState
         expectedContext: searchContext,
         expectedItem: item,
       ),
+    );
+    _previewFeedback = (
+      timer: Timer(kDoubleTapTimeout, () {
+        _previewFeedback = null;
+        send();
+      }),
+      send: send,
     );
   }
 
@@ -983,6 +1010,18 @@ class _SemanticSearchResultsScreenState
       onDoubleTap: previewEnabled
           ? () => _openItem(index, SearchFeedbackOpenVia.click)
           : null,
+      clickWaits: () => previewClickWaits(
+        widget.tab.previewTarget.value,
+        filePath: item.filePath,
+        segment: item.segment,
+        isPdf: item.isPdf,
+      ),
+      siblingClickWaits: (sibling) => previewClickWaits(
+        widget.tab.previewTarget.value,
+        filePath: sibling.filePath,
+        segment: sibling.segment.toInt(),
+        isPdf: sibling.isPdf,
+      ),
       onKeyboardOpen: () => _openItem(index, SearchFeedbackOpenVia.keyboard),
       onOpenInBackground: () => _openItem(
         index,

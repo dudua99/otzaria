@@ -22,8 +22,10 @@ class SemanticDwellObservation {
 }
 
 /// מדווח על סיום עיון; התוצאה (אם היא Future) נמתנת ביציאה מהתוכנה.
-typedef SemanticDwellEnd =
-    FutureOr<void> Function(Duration dwell, SearchFeedbackDwellEnd reason);
+typedef SemanticDwellEnd = FutureOr<void> Function(
+  Duration dwell,
+  SearchFeedbackDwellEnd reason,
+);
 
 class _DwellSession {
   _DwellSession({

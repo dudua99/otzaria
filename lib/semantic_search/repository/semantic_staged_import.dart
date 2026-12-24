@@ -224,11 +224,13 @@ class SemanticStagedImport {
     final identity = SemanticVectorsRelease.identityOf(manifest, rawJson: text);
     final parsedFiles = [
       for (final entry in files)
-        if (entry case {
-          'file': final String name,
-          'size': final int size,
-          'sha256': final String sha,
-        } when _isPlainName(name))
+        if (entry
+            case {
+              'file': final String name,
+              'size': final int size,
+              'sha256': final String sha,
+            }
+            when _isPlainName(name))
           (name: name, size: size, sha: sha.toLowerCase())
         else
           throw const FormatException('manifest file entry'),
