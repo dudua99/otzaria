@@ -1,0 +1,50 @@
+## scroll gemara / cold
+  content_ms    B 33657 [30378..38403] n=4       P 28673 [26128..31410] n=4       -15%
+  reaction_ms   B 175 [151..205] n=4             P 151 [123..183] n=4             -14%
+  ui_cpu_ms     B 4486 [3917..4997] n=4          P 4434 [4003..4774] n=4          -1%
+  max_build_ms  B 108 [90..166] n=4              P 92 [90..100] n=4               -15%
+  lag_ms        B 282 [207..388] n=4             P 283 [196..303] n=4             +0%
+## scroll gemara / warm
+  content_ms    B 28076 [20067..38159] n=4       P 24975 [24310..27505] n=4       -11%
+  reaction_ms   B 140 [114..211] n=4             P 90 [83..149] n=4               -36%
+  ui_cpu_ms     B 4486 [3661..5055] n=4          P 4356 [4154..4602] n=4          -3%
+  max_build_ms  B 172 [116..181] n=4             P 97 [79..188] n=4               -44%
+  lag_ms        B 358 [228..419] n=4             P 241 [200..312] n=4             -33%
+## open text book / cold
+  content_ms    B 969 [599..1189] n=4            P 544 [384..630] n=4             -44%
+  reaction_ms   B 887 [324..1189] n=4            P 544 [184..630] n=4             -39%
+  ui_cpu_ms     B 866 [841..1106] n=4            P 937 [800..1370] n=4            +8%
+  max_build_ms  B 212 [203..303] n=4             P 145 [101..189] n=4             -32%
+  lag_ms        B 612 [393..865] n=4             P 347 [303..388] n=4             -43%
+## open text book / warm
+  content_ms    B 556 [386..614] n=4             P 341 [198..696] n=4             -39%
+  reaction_ms   B 301 [208..574] n=4             P 235 [111..455] n=4             -22%
+  ui_cpu_ms     B 755 [732..855] n=4             P 911 [784..1063] n=4            +21%
+  max_build_ms  B 154 [109..201] n=4             P 100 [85..182] n=4              -35%
+  lag_ms        B 403 [323..479] n=4             P 294 [268..374] n=4             -27%
+## find-ref typing / cold
+  content_ms    B 634 [510..1095] n=4            P 520 [344..1086] n=4            -18%
+  reaction_ms   B 634 [510..1095] n=4            P 389 [344..709] n=4             -39%
+  ui_cpu_ms     B 847 [823..874] n=4             P 944 [869..1017] n=4            +11%
+  max_build_ms  B 12 [4..67] n=4                 P 61 [10..67] n=4                +430%
+  lag_ms        B 435 [368..870] n=4             P 287 [225..515] n=4             -34%
+## find-ref typing / warm
+  content_ms    B 380 [340..439] n=4             P 301 [233..345] n=4             -21%
+  reaction_ms   B 380 [340..439] n=4             P 301 [233..345] n=4             -21%
+  ui_cpu_ms     B 838 [806..868] n=4             P 901 [806..930] n=4             +7%
+  max_build_ms  B 7 [3..14] n=4                  P 61 [8..62] n=4                 +757%
+  lag_ms        B 354 [315..381] n=4             P 244 [211..314] n=4             -31%
+## search results / cold
+  content_ms    B -                              P 13611 [13611..13611] n=1       
+  reaction_ms   B -                              P 427 [427..427] n=1             
+  ui_cpu_ms     B -                              P 1504 [1504..1504] n=1          
+  max_build_ms  B -                              P 97 [97..97] n=1                
+  lag_ms        B -                              P 202 [202..202] n=1             
+  errors B 4 P 3
+## search results / warm
+  content_ms    B 23291 [817..28966] n=4         P 12877 [10673..15080] n=2       -45%
+  reaction_ms   B 592 [538..836] n=4             P 318 [305..331] n=2             -46%
+  ui_cpu_ms     B 2579 [939..2916] n=4           P 1859 [1806..1912] n=2          -28%
+  max_build_ms  B 193 [122..207] n=4             P 93 [88..97] n=2                -52%
+  lag_ms        B 303 [290..514] n=4             P 194 [178..210] n=2             -36%
+  errors B 0 P 2
