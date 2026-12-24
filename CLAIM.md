@@ -5,3 +5,11 @@ instructions: QA.md + notes/btn-nav2-qa.md + notes/round24.md + notes/btn.md
 plan: independent QA of perf/side-pane-reader-rebuild-btn-nav2 @ d04065d5c (weak interleaved, pixels, stale lines, selection, merge-tree, analyze/tests)
 wip: wip/qa-btn-nav2 (not yet)
 next: setup flutter, read prbody/btn-nav2-fix, harness
+
+--- 2026-12-24T19:21:05Z progress
+wip: wip/qa-btn-nav2 (scenario nav2qa_test.dart)
+done so far:
+- diff read: correct; showLeftPane is read by no reader item (only the new copyWith).
+- merge-tree with perf/reader-rebuilds-btn-reader3-qa 844c5bac1: ONE conflict in buildOuterList; resolution = shouldRebuildIgnoringSelection(_withLineScopedFields(previous.state, state), state.copyWith(showLeftPane: previous.state.showLeftPane)). merge-tree vs upstream/dev 1df534c09 clean.
+- worktrees: /home/user/qa (branch d04065d5c + probe 6c34de0b1), /home/user/base (321f6da86 + probe); flutter 3.50.1 in ~/sdk.
+next: profile builds of both (flutter build linux --profile --target=integration_test/action_probe/nav2qa_test.dart), then weak interleaved 8x8 --warm 2, then pixels / stale / selection checks.
