@@ -29,3 +29,8 @@ heartbeat: 2026-12-24T18:53:14Z (loop)
 heartbeat: 2026-12-24T19:08:16Z (loop)
 heartbeat: 2026-12-24T19:23:19Z (loop)
 heartbeat: 2026-12-24T19:38:22Z (loop)
+heartbeat: 2026-12-24T19:47:35Z
+done so far:
+- normal x3/side + weak x5/side done, TSVs in wip qa-btn-search2/; suites: comb 5772/5/0, dev 5761/5/0
+- BODY draft ready (/root/out/BODY.md, not yet pushed); running extra key-3 weak samples (probe_run4.sh) — key 3 path unchanged, check it is noise
+next: finish key-3 check, push prbody/btn-search2-qa (BODY+VERDICT)
