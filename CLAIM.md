@@ -14,3 +14,4 @@ next: suite counts, ui_lint, merge-tree vs #8046 etc, probe numbers (needs real 
 2026-12-24T13:16:25Z heartbeat: semantic card wrapped in the screen (no conflict with #8046 now: merge-tree clean). Local HEAD a6c3940c6-amended; will push wip after suites.
  running: action probe before (/home/user/mbefore = 81ea22d74 + probe files of perf/action-probe-btn 68c650bb3 + scenario search_click_test.dart = btn-search's search_test.dart head + 3 actions: search switch preview / search first preview / search double click opens), normal, 5 runs; then after.
 heartbeat: 2026-12-24T13:31:28Z (loop)
+2026-12-24T13:43:24Z before probe done (normal, 5 runs): switch preview content warm 591 ms med / cold 602; after build running (/tmp/w/probe-run.sh /home/user/mafter after)
