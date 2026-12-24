@@ -25,3 +25,4 @@ done so far: before numbers (dev) normal+weak in wip/fix-btn-comm2 btn-comm2/*.t
 running: probe after (fix 1cbb9573f) normal+weak → /home/user/ap/after-*.tsv
 next: compare, BODY/VERDICT; then F (commentators tab) if time.
 heartbeat: 2026-12-24T13:24:04Z (loop)
+heartbeat: 2026-12-24T13:39:07Z (loop)
