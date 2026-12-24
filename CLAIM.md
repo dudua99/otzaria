@@ -28,3 +28,4 @@ heartbeat: 2026-12-24T15:21:07Z (99-U1)
 - merge-tree clean vs #7939 #7528 #8144 #8046 #8120 #8160 #8114; #6319 #6220 #3036 conflict with dev already.
 next: C (one commentator on/off, numbers only) and D (passes of the columns view); then prbody.
 heartbeat: 2026-12-24T15:38:06Z (loop; probe build+run running: /tmp/w/probe1.log)
+heartbeat: 2026-12-24T15:53:08Z (loop; probe build+run running: /tmp/w/probe1.log)
