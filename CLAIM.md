@@ -28,3 +28,4 @@ running: chain.sh = commentary 'open commentary panel' normal before/after.
 next: nav_test 'open nav panel' setup + await _warmed(c) (tool repair), re-run weak before/after; tests test/text_book branch vs base; result.
 heartbeat: 2026-12-24T16:04:48Z (loop)
 progress 2026-12-24T16:10:00Z: commentary 'open commentary panel' normal: rebuilds 9,418 -> 7,054 (-25%), ReaderLineBlock 194 -> 0. BUT ui_cpu/cpu medians higher after (quiet not reached in 3/5 runs) -> suspect background warming in the window (setup did not wait); re-measuring with warmed setup (chain3: before-comm2/after-comm2). Must be resolved before READY (quality rule: idle CPU may not grow).
+heartbeat: 2026-12-24T16:19:51Z (loop)
