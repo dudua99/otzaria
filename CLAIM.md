@@ -10,3 +10,9 @@ done so far:
 - env setup running in background (setup_linux_probe_env.sh, flutter 3.50.1 to /opt/flutter, fetch_real_library.sh --with-index); base worktree = upstream/dev b872addec + uncommitted tool files from perf/action-probe-btn
 - reading lib/search/bloc/search_bloc.dart (submit flow), view/full_text_facet_filtering.dart
 next: build probe binary, run search actions normal; find candidates
+heartbeat: 2026-12-24T09:37:23Z
+done so far:
+- env ready (/opt/flutter 3.50.1, probe env, v44 library+index in ~/.cache/otzaria-real-library)
+- scenario integration_test/action_probe/search_test.dart (8 actions: open, type key, submit, submit large, load more, facet click, sort order, open result) - will be pushed to wip
+running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/search_test.dart --cpu normal --runs 3 --count-builds --out /tmp/w/ap/before-normal.tsv
+next: read results, pick candidates
