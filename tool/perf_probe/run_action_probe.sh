@@ -123,7 +123,10 @@ if [ "$cpu" = weak ]; then
       gpu_cpus=$( [ "$(nproc)" -gt 1 ] && echo "1-$(( $(nproc) - 1 ))" || echo 0 )
       echo "$gpu_cpus" > /sys/fs/cgroup/cpuset/action_probe_gpu/cpuset.cpus
       cat /sys/fs/cgroup/cpuset/cpuset.mems > /sys/fs/cgroup/cpuset/action_probe_gpu/cpuset.mems
-      weak_method="$weak_method; raster thread outside the quota (cpus $gpu_cpus)"
+      # Mesa sizes llvmpipe's worker pool from the CPUs the process may use (one
+      # here); give the stand-in GPU the other cores.
+      export LP_NUM_THREADS=$(( $(nproc) > 1 ? $(nproc) - 1 : 0 ))
+      weak_method="$weak_method; raster thread and LP_NUM_THREADS=$LP_NUM_THREADS llvmpipe workers outside the quota (cpus $gpu_cpus)"
     fi
   elif [ -w /sys/fs/cgroup/cgroup.subtree_control ] && mkdir -p /sys/fs/cgroup/action_probe_weak 2>/dev/null; then
     echo "+cpu +cpuset +memory" > /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null || true
