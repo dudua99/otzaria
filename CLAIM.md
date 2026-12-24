@@ -11,3 +11,4 @@ done so far:
 - reader list package (positioned_sliver_list 0.2.5 compat) = single CustomScrollView: no two-viewport case.
 running: /tmp/w/bg_setup.sh (probe env setup + fetch_real_library v44 + native deps) for the scroll probe dev vs branch.
 next: suites test/text_book test/widgets, analyze/format/ui_lint, scroll probe (normal+weak) ברכות + שו"ע או"ח, places (check 3), merge-tree, prbody/4278r-qa.
+heartbeat: 2026-12-24T20:54:17Z (loop; probe builds/runs in /tmp/w)
