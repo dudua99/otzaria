@@ -21,3 +21,4 @@ next: push fbe043e73, collect counts, probe before (8baff6110) + weak both sides
 - 13:45Z: probe chain running (/root/work/chain.sh: before-normal -> after-normal2 (clean, no suites) -> before-weak 5 -> after-weak 5, big only on weak). after-normal runs 1-3 overlapped with the suites: use after-normal2.
 - 13:58Z: normal clean: big cold 3639->2410, warm 2329->1212, rss -43/-45, small within noise. weak running.
 - 14:16Z: weak batch1 done (big cold 8505->6144, warm 5666->2886; warm lag_run 7.7->27.5 noisy -> batch2 of 5 more per side running via /root/work/chain2.sh)
+done: prbody/btn-nav-qa b980c81 (READY; branch perf/in-book-search-reader-lines-btn-nav @ fbe043e73) 2026-12-24T14:35:57Z
