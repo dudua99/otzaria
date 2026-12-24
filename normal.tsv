@@ -1,0 +1,73 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	38.0	switch tab 3	cold	0	148.2	148.2		45.1	11	11	11		5330.0	765.5	0	68	35523	14467	
+normal	1	38.0	switch tab 3	warm	1	152.0	152.0	11525.6	65.0	4	4	4		2700.0	770.1	0	16	25647	11389	
+normal	1	38.0	switch tab 3	warm	2	115.6	115.6		42.9	4	4	4		2770.0	770.5	0	24	32956	14690	
+normal	1	38.0	switch tab 3	builds	3	183.4	183.4		68.9	4	4	4	4291	3200.0	772.3	0	12	32795	14679	
+normal	1	38.0	close tab 3	cold	0	174.0	174.0		68.7	4	4	4		3290.0	772.2	0	56	32774	14702	
+normal	1	38.0	close tab 3	warm	1	96.9	96.9		39.7	4	4	4		2830.0	771.9	0	56	32776	14690	
+normal	1	38.0	close tab 3	warm	2	108.4	108.4		43.5	4	4	4		2660.0	777.5	0	20	32789	14699	
+normal	1	38.0	close tab 3	builds	3	123.3	123.3		44.0	4	4	4	3133	2820.0	776.4	0	28	32844	14724	
+normal	1	38.0	reopen closed tab 3	cold	0	119.8	119.8		73.7	11	11	11		5050.0	782.1	0	60	32237	14465	
+normal	1	38.0	reopen closed tab 3	warm	1	182.8	182.8		80.8	11	11	11		5580.0	789.2	0	64	32243	14473	
+normal	1	38.0	reopen closed tab 3	warm	2	167.8	167.8		59.8	11	11	11		5400.0	791.6	0	104	32313	14522	
+normal	1	38.0	reopen closed tab 3	builds	3	156.9	156.9		98.3	12	12	12	8497	5610.0	786.0	0	88	32020	14335	
+normal	1	38.0	switch tab 15	cold	0	113.5	113.5		42.6	4	4	4		2880.0	800.3	0	16	32744	14670	
+normal	1	38.0	switch tab 15	warm	1	214.8	214.8		97.0	4	4	4		3330.0	800.7	0	40	32806	14737	
+normal	1	38.0	switch tab 15	warm	2	219.7	219.7		97.0	4	4	4		3430.0	800.7	0	12	32781	14716	
+normal	1	38.0	switch tab 15	builds	3	195.4	195.4		99.5	4	4	4	5141	3160.0	805.6	0	40	32776	14701	
+normal	1	38.0	close tab 15	cold	0	185.0			37.8	3	3	3		4800.0	813.5	0	72	77705	44561	content not found
+normal	1	38.0	close tab 15	warm	1			39858.0	8.4	0	0	0		2890.0	813.0	0	0	67341	39871	content not found
+normal	1	38.0	close tab 15	warm	2			41077.5	9.8	0	0	0		2870.0	815.9	8	0	70004	41080	content not found
+normal	1	38.0	close tab 15	builds	3				11.2	0	0	0	0	3340.0	819.1	0	0	78121	44718	content not found
+normal	1	38.0	reopen closed tab 15	cold	0	247.4	247.4		68.0	8	8	8		4660.0	813.4	440	76	32647	14658	
+normal	1	38.0	reopen closed tab 15	warm	1	184.5	184.5		79.3	11	11	11		5260.0	818.4	0	80	32523	14591	
+normal	1	38.0	reopen closed tab 15	warm	2	177.3	177.3		84.3	11	11	11		5470.0	818.9	0	72	32392	14620	
+normal	1	38.0	reopen closed tab 15	builds	3	252.6	252.6		102.5	12	12	12	10306	5790.0	821.1	0	84	32372	14529	
+normal	1	38.0	switch tab 40	cold	0	121.9	121.9		66.2	4	4	4		2620.0	841.8	0	24	32972	14780	
+normal	1	38.0	switch tab 40	warm	1	150.4	150.4	413.8	83.4	3	3	3		1270.0	842.2	0	20	1606	603	
+normal	1	38.0	switch tab 40	warm	2	155.8	155.8	6557.9	89.9	4	4	4		1980.0	843.3	0	28	14995	6672	
+normal	1	38.0	switch tab 40	builds	3	169.6	169.6	6265.6	77.6	4	4	4	9177	2240.0	840.4	0	16	14232	6308	
+normal	1	38.0	close tab 40	cold	0	227.8			127.2	3	3	3		5170.0	850.2	0	56	77809	44502	content not found
+normal	1	38.0	close tab 40	warm	1				11.3	0	0	0		3620.0	853.6	0	0	78193	44699	content not found
+normal	1	38.0	close tab 40	warm	2				11.9	0	0	0		3700.0	828.0	8	0	78187	44694	content not found
+normal	1	38.0	close tab 40	builds	3			42992.2	14.3	0	0	0	0	3400.0	829.0	0	0	74081	42871	content not found
+normal	1	38.0	reopen closed tab 40	cold	0	192.7	192.7		63.0	12	12	12		5560.0	826.6	648	84	32534	14655	
+normal	1	38.0	reopen closed tab 40	warm	1	198.3	198.3		97.4	12	12	12		5650.0	831.9	4	124	32487	14624	
+normal	1	38.0	reopen closed tab 40	warm	2	164.4	164.4		48.5	12	12	12		5550.0	832.6	128	120	32461	14601	
+normal	1	38.0	reopen closed tab 40	builds	3	165.6	165.6		80.9	12	12	12	13407	5410.0	842.1	0	120	32416	14577	
+normal	2	38.2	switch tab 3	cold	0	177.2	177.2		137.7	11	11	11		4910.0	763.1	1484	52	35478	14467	
+normal	2	38.2	switch tab 3	warm	1	134.1	134.1		36.2	4	4	4		2850.0	751.7	0	28	33048	14727	
+normal	2	38.2	switch tab 3	warm	2	144.8	144.8		43.2	4	4	4		3080.0	750.1	0	12	32965	14685	
+normal	2	38.2	switch tab 3	builds	3	178.6	178.6		60.7	4	4	4	4291	3100.0	752.3	0	24	32956	14686	
+normal	2	38.2	close tab 3	cold	0	169.3	169.3		83.2	4	4	4		2970.0	757.1	0	52	32922	14737	
+normal	2	38.2	close tab 3	warm	1	95.7	95.7		53.9	4	4	4		2910.0	759.2	0	44	32837	14660	
+normal	2	38.2	close tab 3	warm	2	113.2	113.2		36.6	4	4	4		3070.0	760.2	0	36	32757	14655	
+normal	2	38.2	close tab 3	builds	3	140.5	140.5		55.9	4	4	4	3133	3080.0	761.8	0	60	32614	14640	
+normal	2	38.2	reopen closed tab 3	cold	0	145.4	145.4		96.0	11	11	11		5350.0	769.3	0	80	32434	14479	
+normal	2	38.2	reopen closed tab 3	warm	1	201.6	201.6		60.9	11	11	11		5290.0	772.2	0	60	32349	14551	
+normal	2	38.2	reopen closed tab 3	warm	2	178.3	178.3	9973.8	89.6	11	11	11		5030.0	772.3	0	60	21896	9740	
+normal	2	38.2	reopen closed tab 3	builds	3	212.7	212.7		69.0	11	11	11	8347	5460.0	769.6	0	48	32461	14480	
+normal	2	38.2	switch tab 15	cold	0	123.0	123.0		31.5	4	4	4		2950.0	781.7	0	48	32983	14690	
+normal	2	38.2	switch tab 15	warm	1	150.7	150.7		51.3	4	4	4		2930.0	784.7	0	28	33008	14735	
+normal	2	38.2	switch tab 15	warm	2	181.7	181.7		53.8	4	4	4		3020.0	788.4	0	20	32997	14714	
+normal	2	38.2	switch tab 15	builds	3	207.3	207.3		64.7	4	4	4	5141	3220.0	790.3	0	12	33001	14727	
+normal	2	38.2	close tab 15	cold	0	158.5		36499.5	27.1	4	4	4		4320.0	798.3	0	64	59903	36461	content not found
+normal	2	38.2	close tab 15	warm	1				9.7	0	0	0		3860.0	799.0	0	0	78059	44678	content not found
+normal	2	38.2	close tab 15	warm	2				15.6	0	0	0		4190.0	802.9	8	0	78024	44653	content not found
+normal	2	38.2	close tab 15	builds	3				10.8	0	0	0	0	4280.0	808.1	0	0	77811	44514	content not found
+normal	2	38.2	reopen closed tab 15	cold	0	185.6	185.6		74.2	11	11	11		5670.0	806.0	180	76	32321	14472	
+normal	2	38.2	reopen closed tab 15	warm	1	166.6	166.6		54.1	10	10	10		5240.0	807.6	4	68	32393	14566	
+normal	2	38.2	reopen closed tab 15	warm	2	222.5	222.5		89.9	10	10	10		5400.0	806.5	4	112	32207	14479	
+normal	2	38.2	reopen closed tab 15	builds	3	187.3	187.3		71.2	11	11	11	10187	5500.0	806.5	0	92	32259	14512	
+normal	2	38.2	switch tab 40	cold	0	122.7	122.7		56.3	4	4	4		3050.0	826.5	0	68	32827	14770	
+normal	2	38.2	switch tab 40	warm	1	220.4	220.4		114.1	4	4	4		3470.0	827.0	0	32	32719	14701	
+normal	2	38.2	switch tab 40	warm	2	198.6	198.6		112.5	4	4	4		3270.0	829.9	0	28	32768	14734	
+normal	2	38.2	switch tab 40	builds	3	204.6	204.6		130.6	4	4	4	9177	3520.0	829.1	0	84	32657	14665	
+normal	2	38.2	close tab 40	cold	0	159.4			40.3	4	4	4		5270.0	844.3	0	76	77797	44624	content not found
+normal	2	38.2	close tab 40	warm	1				13.2	0	0	0		4230.0	840.3	0	0	77912	44656	content not found
+normal	2	38.2	close tab 40	warm	2				10.5	0	0	0		4220.0	851.0	8	0	78021	44674	content not found
+normal	2	38.2	close tab 40	builds	3				13.0	0	0	0	0	4090.0	852.7	0	0	77974	44625	content not found
+normal	2	38.2	reopen closed tab 40	cold	0	167.7	167.7		50.7	12	12	12		5620.0	818.9	516	108	32538	14651	
+normal	2	38.2	reopen closed tab 40	warm	1	193.1	193.1		93.0	13	13	13		5990.0	823.4	4	116	32452	14582	
+normal	2	38.2	reopen closed tab 40	warm	2	168.8	168.8		71.8	12	12	12		5690.0	823.7	0	84	32530	14648	
+normal	2	38.2	reopen closed tab 40	builds	3	204.9	204.9		97.5	12	12	12	14518	5510.0	820.4	0	100	32427	14584	

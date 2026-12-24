@@ -1,0 +1,57 @@
+file	lines	read	found
+lib/tabs/services/windows_jump_list_service.dart	176	no (time)	-
+lib/tabs/reading_screen.dart	960	partial: 505-700 (build + listeners)	per tab ~7 wrapper widgets rebuilt on a switch; tab views cached (_cachedTabView)
+lib/tabs/resolving_tab_screen.dart	41	no (time)	-
+lib/tabs/bloc/tabs_bloc.dart	2248	partial: 184-282, 330-520, 1536-1760 (switch/close/reopen/save paths)	switch saves only the index; saves coalesce (_scheduleSave); nothing to remove
+lib/tabs/bloc/tabs_state.dart	193	no (time)	-
+lib/tabs/bloc/tabs_event.dart	443	no (time)	-
+lib/tabs/models/tab_page_shape_layout.dart	112	no (time)	-
+lib/tabs/models/reading_tab_history.dart	27	no (time)	-
+lib/tabs/models/resolving_tab.dart	53	no (time)	-
+lib/tabs/models/commentators_tab.dart	206	no (time)	-
+lib/tabs/models/pdf_tab.dart	431	no (time)	-
+lib/tabs/models/text_tab.dart	827	no (time)	-
+lib/tabs/models/external_book_matches.dart	45	no (time)	-
+lib/tabs/models/tool_tab.dart	220	no (time)	-
+lib/tabs/models/tab.dart	180	no (time)	-
+lib/tabs/models/semantic_search_tab.dart	141	no (time)	-
+lib/tabs/models/pdf_commentators_tab.dart	99	no (time)	-
+lib/tabs/models/combined_tab.dart	283	no (time)	-
+lib/tabs/models/reading_tab_search_state.dart	133	no (time)	-
+lib/tabs/models/searching_tab.dart	702	no (time)	-
+lib/tabs/tabs_repository.dart	419	no (time)	-
+lib/tabs/view/tab_swipe_detector.dart	426	no (time)	-
+lib/tabs/view/recent_books_empty_state.dart	162	no (time)	-
+lib/tabs/view/pane_drag_handle.dart	330	no (time)	-
+lib/tabs/view/pane_drop_target.dart	137	no (time)	-
+lib/tabs/view/active_pane_marker.dart	40	no (time)	-
+lib/tabs/view/pane_drop_geometry.dart	92	no (time)	-
+lib/tabs/view/split_pane_view.dart	524	no (time)	-
+lib/tabs/utils/trackpad_tab_swipe_recognizer.dart	71	no (time)	-
+lib/tabs/utils/tab_content_vertical_drag_recognizer.dart	51	no (time)	-
+lib/tabs/utils/tab_swipe_direction.dart	19	no (time)	-
+lib/tabs/utils/touch_tab_swipe_recognizer.dart	79	no (time)	-
+lib/tabs/utils/confirm_close_tabs.dart	263	no (time)	-
+lib/tabs/utils/tab_swipe_log.dart	29	no (time)	-
+lib/tabs/utils/tab_swipe_settle.dart	42	no (time)	-
+lib/workspaces/workspace_scope.dart	75	no (time)	-
+lib/workspaces/workspace_delete_cleanup.dart	125	no (time)	-
+lib/workspaces/bloc/workspace_state.dart	81	no (time)	-
+lib/workspaces/bloc/workspace_bloc.dart	631	no (time)	-
+lib/workspaces/bloc/workspace_event.dart	204	no (time)	-
+lib/workspaces/workspace.dart	204	no (time)	-
+lib/workspaces/workspace_repository.dart	102	no (time)	-
+lib/workspaces/view/workspace_switcher_dialog.dart	636	no (time)	-
+lib/shortcuts/shortcut_validator.dart	654	no (time)	-
+lib/shortcuts/find_result_shortcuts.dart	57	no (time)	-
+lib/shortcuts/current_window_search_activator.dart	26	no (time)	-
+lib/shortcuts/keyboard_shortcuts.dart	839	partial: 60-330, 420-560, 700-840	per key-down: ~25 map lookups + string matches, microseconds; not a candidate
+lib/shortcuts/key_map.dart	205	no (time)	-
+lib/shortcuts/shortcut_helper.dart	745	no (time)	-
+lib/shortcuts/view/custom_shortcut_dialog.dart	251	no (time)	-
+lib/shortcuts/view/shortcut_dropdown_tile.dart	240	no (time)	-
+lib/shortcuts/dynamic/dynamic_shortcut_dispatcher.dart	63	no (time)	-
+lib/shortcuts/dynamic/dynamic_shortcut.dart	308	no (time)	-
+lib/shortcuts/dynamic/dynamic_shortcut_registry.dart	126	no (time)	-
+lib/navigation/view/reading_tab_strip.dart	1744	no (time)	-
+lib/navigation/view/custom_title_bar.dart	2121	partial: 620-680, 955-975, 1020-1125, 1297-1480	tab strip: 3 BlocBuilders(changedBesidesActivePane) rebuild every tab item on a switch: ~130 widgets per tab (candidate, next)

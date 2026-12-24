@@ -58,7 +58,13 @@ ProbeAction switchTab(int n) => ProbeAction(
 ProbeAction closeTab(int n) => ProbeAction(
   'close tab $n',
   setup: (c) => ensureTabs(c, n),
-  act: (c) => c.tap(find.byTooltip(RegExp(r'^סגור כרטיסייה \('))),
+  // The X of the current tab; with many narrow tabs it is not on screen, then
+  // the same RemoveTab the X sends.
+  act: (c) async {
+    final x = find.byTooltip(RegExp(r'^סגור כרטיסייה \('));
+    if (n <= 3 && x.evaluate().isNotEmpty) return c.tap(x);
+    c.tabs.add(RemoveTab(c.tabs.state.currentTab!));
+  },
   expect: (c) => c.tabs.state.tabs.length == n - 1
       ? find.byType(ReadingTabStrip)
       : find.byKey(const ValueKey('never')),
