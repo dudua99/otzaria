@@ -18,3 +18,9 @@ done so far:
 - candidate A: CommentaryService.groupConsecutiveLinksAsync hops to Isolate.run above 80 links (palmoni5 4bf6c1198). Panel input with all commentators: Bereshit 8-line window median 310 links (98% of windows >80), SA OC 175 (96%). Every Link copied to/from the isolate per line change.
 next: harness sync vs isolate (weak = taskset -c 0 + cpulimit 40), then probe baseline 5 runs normal+weak
 heartbeat: 2026-12-24T09:58:20Z (loop)
+heartbeat: 2026-12-24T10:09:56Z
+done so far:
+- candidate A (isolate grouping) REJECTED: harness on 240 real windows (146 over 80 links): sync 0.08 ms vs isolate 0.55 ms total / 0.58 ms UI block per line change -> < 1 ms, below the 20 ms rule
+- probe (normal, 1 launch, warm 2): open panel block 43-111 ms, 7,888 widgets; choose commentator 42-108 ms, 10,775 widgets; all commentators 70-138 ms, 12,758; scroll all 67-173 ms, 7,586; open commentary tab 58-103 ms, 7,647; columns view 156-176 ms, 12,779; tzurat hadaf not offered for ברכות in this data (menu entry missing)
+- tool fixes (local): run_action_probe.sh stamp includes untracked scenario+engine content; probe logs built widget types per builds sample; choose commentator uses a visible tile (Onkelos)
+next: per-type rebuild breakdown (run4) to find what a commentator toggle rebuilds; then decide candidate B or SCOUT DONE
