@@ -26,3 +26,7 @@ wip: wip/fix-btn-readerB 84c0991 (btn-readerB/: readerb_test.dart scenario with 
 weak, 1 launch (median of 3 warm): right click content 398 ms, ui_block 116, lag_run 14-45; report dialog content 332 (cold 605), 22 frames/15 s (cursor blink); export 125; about 136. Normal: right click 224, report 267, export 110, about ~110.
 export candidate REJECTED: DivineNamesRepository.spansFor keeps an LRU of futures; the reader's background load already filled it → the await before the export dialog is ~0 (export content 110-125 ms).
 next (in order): 1) right click: the ~2,000 widgets of the menu itself after readerA's fix (build the menu lazily? which entries read DB: dictionary entries, plugin entries, commentators/sibling submenus) — take apart with the builds list in rb-readerA.work log; 2) report dialog chain timing (error_report_dialog.dart 950-1111: resolveReportSource, getBookDetails, refFromIndex [btn-toc], readLibraryVersion) — cold 605 ms on weak is over budget; 3) submenus with DB reads (commentators menu, sibling commentaries, parallel editions); 4) profile editor (lib/text_display/view, 41 handlers); 5) ledgers: ACTIONS.tsv for the 165 handler lines, read the 22 files + lib/book_common.
+
+takeover: 2026-12-24T18:08:58Z from 0fbbd56 by worker 99-U7
+instructions: WORKER.md + notes/round24.md + notes/btn.md + notes/btn-areas.md (btn-readerB)
+next: set up env (flutter + probe), fetch wip/fix-btn-readerB, continue next step 1 (right-click menu build breakdown)
