@@ -38,3 +38,7 @@ heartbeat: 2026-12-24T13:56:33Z
 - suite on win-1 head 727117324: flutter test test/search test/text_book test/utils test/personal_notes test/search_feedback = +9530 ~53, all passed (22 min)
 - running (~22 min): same suite on wip head (both wins) in /root/w/fix2, log /root/w/suite2.log; re-run: same command on wip/fix-btn-search2-u7
 next: write prbody/btn-search2-fix (BODY/VERDICT drafts in progress), push perf/search-scan-btn-search2 (squash fixup)
+heartbeat: 2026-12-24T13:58:01Z
+- pushed perf/in-book-search-scan-btn-search2 @4f51d466c (clean 4 commits, same tree as wip 9536d170e+fixup)
+- prbody draft ready locally (BODY/VERDICT/FILES/ACTIONS/harness); waiting for suite2 (/root/w/suite2.log)
+next: suite2 result into VERDICT, optional weak-like run (cpulimit 40% 1 core) of first_test, push prbody/btn-search2-fix
