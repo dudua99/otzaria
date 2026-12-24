@@ -19,3 +19,4 @@ FINDING 13:56Z (quality, real input): xdotool 50 real X double clicks on the boo
 next: dev weak xdo (running), then normal both; then VERDICT (likely NOT READY) + BODY
 UPDATE 14:08Z: dev weak with the same real xdotool double clicks: 42/50 (fails at gaps 60-276 ms). Branch 46/50 -> NOT worse than dev; the weak harness drops double clicks on dev too. The FINDING above is withdrawn as a regression. Normal br/dev xdo running.
 heartbeat: 2026-12-24T14:03:11Z (loop)
+done: prbody/btn-click300-qa 8a2f539 (branch perf/first-click-now-btn-click300 @ 555e568ae, READY)
