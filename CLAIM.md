@@ -19,3 +19,6 @@ progress 2026-12-24T22:24:03Z:
 - tests: 4 new (group btn-click300e in library_search_result_links_test.dart): branch 4/4; dev 2 fail (look at once x2) / 2 pass (touch/Ctrl, drag/info)
 - running: build of wt, then 3-way weak chain dev / branch / b300 (300d), 100 clicks each: /root/w/xdo/chain3.sh
 next: classify losses per side (classify.py), normal profile, related suites, prbody
+progress 2026-12-24T22:31:29Z:
+- branch now @ 7b189ff5e (3rd commit: shorter _PressedLook, untouched line after linkPointer -> merge-tree with #8046 6a110a34d clean); lib net +87; test file 35/35 on it
+- chain3 running (measured build = f074f9ded, same logic)
