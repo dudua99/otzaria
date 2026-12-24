@@ -14,3 +14,5 @@ heartbeat: 2026-12-24T11:10:00Z (loop)
 - 2026-12-24T11:14:00Z PROOF: gdb stacks (4/4) of the stalled main thread: GTK draw -> libflutter_linux_gtk FlView draw -> glib futex (frame_mutex / wait_for_frame), raster thread inside llvmpipe JIT code. TOOL FIX on wip/fix-btn-stall 52436e04f: weak moves io.flutter.raster to cgroup action_probe_gpu (no quota, cpus 1-3); --raster-in-quota = old.
 running: w3 = findref 3 actions weak new mode 2 launches (--no-build). next: examples_test weak both modes (open text book, switch tab, history open, search submit, calendar next month), then corrected table + prbody
 heartbeat: 2026-12-24T11:25:03Z (loop)
+- 2026-12-24T11:33:37Z e-new done (examples 5 actions weak new mode, 2 launches); running e-old (--raster-in-quota). FF branch ready locally on top of perf/action-probe-btn e03f5e4f6 (cherry-picks 65c2a4c84..68c650bb3), not pushed yet.
+next: summarize e-old vs e-new, push FF to perf/action-probe-btn, write prbody/btn-stall-fix
