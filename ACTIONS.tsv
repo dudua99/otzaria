@@ -1,0 +1,4 @@
+id	screen	control	file:line	how	chain	line_builds_dev	line_builds_branch	verdict
+R3-1	reader	scroll (mouse wheel), ברכות 2,000 lines	combined_book_screen.dart buildOuterList	wheel	scroll -> UpdateVisibleIndices/currentTitle state -> BlocBuilder -> buildOuterList -> _readerItems.clear -> itemBuilder	6,889	2,704	fixed
+R3-2	reader	scroll, שולחן ערוך או"ח 2,000 lines	same	wheel	same	10,836	2,567	fixed
+R3-3	reader	scroll, משנה ברורה 2,000 lines	CombinedView.build _readerItems.clear + contentVersion	wheel	content range -> new widget.data -> build() clear	14,992	14,850	next (content ranges)
