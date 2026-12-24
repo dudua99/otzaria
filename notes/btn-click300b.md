@@ -19,3 +19,5 @@ Numbers of btn-search (24.12, normal, profile build): click → preview target 5
 prbody/btn-search-fix scenarios/. Its verdict says "maintainer decision" for a preview that flashes before a double click opens the reader: this is why
 the rule above limits the change to an open pane that shows another result. #8046 changes the same files → only build and measure; the PR waits for its merge
 unless your hunks do not touch its hunks.
+
+24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.

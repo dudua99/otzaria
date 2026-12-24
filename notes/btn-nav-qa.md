@@ -29,3 +29,5 @@ search result with the query filled runs the search exactly in this window. dev 
 Repeat before/after once more on the final head: big book cold/warm normal + weak, small book. The author saw one weak launch end after 2 s with exit 0 before any
 action: run ≥10 weak launches; if it happens again on dev as well, write it to notes; if only on the branch, stop.
 Merge check (git merge-tree) against the live PRs #8160 #8163 #8046 #8072 #8120 #7528 #7939 and against perf/reader-late-passes-btn-reader2.
+
+24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.

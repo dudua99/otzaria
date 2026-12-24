@@ -34,3 +34,5 @@ Open PRs in this area: #8104 and #7417 (lib/tabs/reading_screen.dart) → stay o
 `refs/pull/N/head` from the upstream repository).
 Win threshold: ≥20% and ≥20 ms of the UI block on weak for the switch with 3 or 15 tabs, or ≥30% fewer rebuilt widgets with 15 tabs. Two commits
 at least (question 1 and question 2 apart). Branch `perf/tab-switch-btn-tabs2`, prbody/btn-tabs2-fix.
+
+24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.

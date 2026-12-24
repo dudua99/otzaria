@@ -21,3 +21,5 @@ notes/btn.md section 0: look for ONE case where the user sees something worse. I
 7. Cost: `removeWhere` with `bodyAnchorLinksAt` for every cached item on a line with hundreds of links (Gemara) — under 1 ms?
 Fix small things yourself (own commit); anything that shows a worse result → NOT READY with the case. Result prbody/btn-reader2-qa: VERDICT, final
 BODY.md (Hebrew, plain, final numbers), branch SHA.
+
+24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.

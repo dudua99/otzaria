@@ -48,3 +48,5 @@ Held hunks (section 9): #8046 (text_book_search_screen, pdf_search_screen, advan
 tantivy_search_results, external/personal sections), #8072, #7916, #7528 (text_book_bloc, text_book_screen). Only the hunks they change are held, not the files.
 Every single click on a result card (300 ms) = btn-click300b, not here.
 Not finished in one session → write PARTIAL with the list of what is left (actions not measured, files not read). Result prbody/btn-search2-fix.
+
+24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.

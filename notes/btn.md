@@ -127,3 +127,13 @@ time (FrameTiming / probe-local.diff in prbody/btn-reader-fix), CPU time of the 
 Every flag true is NOT the whole book: a quick preview (~20 lines from line 0) has only true flags. Whoever uses `state.content` as the whole book
 needs the bloc's total (`_loadedContentTotalLines == content.length`). One getter on the bloc (notes/btn-nav-qa.md), no copies of this rule in views.
 A shortcut that can silently return less than the DB is a loss of quality: write the failing test for the partial state first.
+
+## 11. Weak profile: numbers taken before 24.12 14:00 are wrong (btn-stall, proven)
+The probe runs without a GPU; the software drawing used up the 40% quota and the UI thread slept until its frame was drawn. Reaction/content on weak were
+3-20 times too high, "ui_block" of 0.5-2.2 s was this wait. Fixed in perf/action-probe-btn >= 68c650bb3 (drawing outside the quota, like a GPU).
+- Every weak number that goes into a VERDICT, BODY or PR must come from >= 68c650bb3, before AND after. Old weak tables: delete them from the BODY, do not quote.
+- Normal numbers, rebuild counts, DB statements and memory are not affected.
+- Decide by: ui_cpu_ms, max_build_ms, lag_run_ms (own work of the UI thread), content. lag_wait_ms = other threads of the app took the core: real on a weak
+  computer → less background work right after the action.
+- Some users really have no working graphics driver. There every drawn frame costs CPU: count frames and max_raster_ms, and never add frames or animations to
+  win milliseconds elsewhere. `--raster-in-quota` shows this case; use it only for the comparison before/after, never as an absolute number.

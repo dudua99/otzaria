@@ -21,3 +21,5 @@ Then the QA itself (notes/btn.md section 0 — look for one worse case):
   already null and a double click would never open. Real-app check on Linux with xdotool: 50 double clicks at intervals 60-280 ms → 50 opens.
 - Merge with #8046 head again.
 BODY: keep the question to the maintainers at the end (one question). Result prbody/btn-click300-qa.
+
+24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.

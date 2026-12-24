@@ -20,3 +20,5 @@ Rules: notes/btn.md section 0, notes/btn-reader2.md "Proof" (same equality tests
 a fresh reader at that place). Reading position must not move by a pixel (test/…/reading anchor tests).
 Win: ≥30% fewer line builds while scrolling and no frame build over 50 ms on weak caused by a batch. Result prbody/btn-reader3-fix, branch
 `perf/reader-scroll-batches-btn-reader3` on top of reader2.
+
+24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.

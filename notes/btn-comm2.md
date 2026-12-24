@@ -15,3 +15,5 @@
 G (tzurat hadaf) needs daf data that is not in the v44 download: list only the exact lines and what to count; the coordinator runs it locally.
 Quality: the columns, their order, sizes, texts, highlights and scroll sync must be identical; settings are saved exactly as today (also when two
 windows are open and when the app is closed right after the change). Result prbody/btn-comm2-fix, branch `perf/page-shape-double-load-btn-comm2`.
+
+24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.
