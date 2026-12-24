@@ -12,3 +12,4 @@ progress 2026-12-24T11:22:47Z: commits on wip/qa-btn-click300-clean (0dd9f1ab3 t
 next: collect suite counts + probe medians, xdotool 50 double clicks (regular profile build), push to perf/first-click-now-btn-click300, prbody/btn-click300-qa
 heartbeat: 2026-12-24T11:37:49Z (loop)
 heartbeat: 2026-12-24T11:52:51Z (loop)
+heartbeat: 2026-12-24T12:07:53Z (loop)
