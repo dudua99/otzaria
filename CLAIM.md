@@ -30,3 +30,9 @@ next: C (one commentator on/off, numbers only) and D (passes of the columns view
 heartbeat: 2026-12-24T15:38:06Z (loop; probe build+run running: /tmp/w/probe1.log)
 heartbeat: 2026-12-24T15:53:08Z (loop; probe build+run running: /tmp/w/probe1.log)
 heartbeat: 2026-12-24T16:08:10Z (loop; probe build+run running: /tmp/w/probe1.log)
+
+heartbeat: 2026-12-24T16:09:20Z (99-U1)
+- REAL PATH: the commentators tab has its OWN bloc (commentators_tab.dart); reader clicks do not reach it (probe: 0 tab reads per reader click on dev too). The real per-click path = rows of the tab's navigation: chapter row -> LoadAllLinksForIndices(chapter), each row -> _selectParaInChapter/_selectVerseInChapter -> LoadAllLinksForIndices(row lines) => window inside the chapter window => skipped by the fix.
+- Harness on that path (wip btn-comm3/eq2_*.tsv, comm3_equality_rows_test.dart): 241 clicks (230 rows): identical links; reads dev 230 -> fix 0; בראשית 590 ms median per row click (normal) -> 0.
+- Probe scenario integration_test/action_probe/comm3_tab_test.dart 'verse click in commentators pane' works (combined tab book+commentators tab, nav opened, פרק א, rows). Running /tmp/w/tools/run_sets.sh (wip copy) dev/fix x normal/weak x 5 launches.
+next: medians -> BODY numbers; C (comm3_c_test.dart, reader2 vs its base); D instrumentation.
