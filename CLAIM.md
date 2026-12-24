@@ -19,3 +19,4 @@ progress 2026-12-24T14:39:23Z:
 - app call in _finishRun via accessGate.runExclusive; dart analyze clean; app tests test/library_update running (log /tmp only)
 - patches in wip/fix-size-growth: PATCH-otzaria_library_updater.diff, PATCH-otzaria.diff
 next: app test results, write prbody/size-growth-fix (VERDICT/BODY/QUESTION)
+heartbeat: 2026-12-24T14:40:20Z (loop)
