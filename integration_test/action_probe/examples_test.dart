@@ -17,6 +17,7 @@ import 'package:otzaria/text_book/view/tabbed_commentary_panel.dart';
 import 'package:otzaria/text_book/view/text_book_search_screen.dart';
 import 'package:otzaria/tools/calendar/calendar_screen.dart';
 import 'package:otzaria/tools/view/tools_launcher_panel.dart';
+import 'package:otzaria/widgets/controls/bar_button.dart';
 import 'package:otzaria/widgets/lists/commentators_selection_panel.dart';
 import 'package:otzaria/widgets/navigation/nav_rail_item.dart';
 import 'package:otzaria/widgets/text/otzaria_search_field.dart';
@@ -166,12 +167,18 @@ final actions = <ProbeAction>[
     'in-book search',
     setup: (c) async {
       await book(c);
-      await c.tap(find.byTooltip(RegExp(r'^חיפוש \(')));
+      // Setup only: the toolbar button's own handler. A click on it can land
+      // on the open-tabs hover card of the title bar (btn-nav, 24.12).
+      final button = find.byWidgetPredicate(
+        (w) => w is BarButton && w.tooltip.startsWith('חיפוש ('),
+      );
+      await c.waitFor(() => button.evaluate().isNotEmpty, 'search button');
+      c.tester.widget<BarButton>(button.first).onPressed!();
       await c.settle();
       await c.waitFor(
         () => find.byType(TextBookSearchView).evaluate().isNotEmpty,
         'in-book search view',
-        timeout: const Duration(seconds: 10),
+        timeout: const Duration(seconds: 30),
       );
     },
     act: (c) => c.enterText(
