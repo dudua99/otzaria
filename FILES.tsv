@@ -1,0 +1,36 @@
+file	lines	read	found
+lib/indexing/bloc/indexing_bloc.dart	634	no	-
+lib/indexing/bloc/indexing_event.dart	234	no	-
+lib/indexing/bloc/indexing_state.dart	111	no	-
+lib/indexing/indexing_resource_mode_listener.dart	15	yes	-
+lib/indexing/indexing_work_status.dart	88	no	-
+lib/indexing/models/index_check_scope.dart	26	no	-
+lib/indexing/models/index_commit_policy.dart	69	no	-
+lib/indexing/models/index_update_mode.dart	47	no	-
+lib/indexing/models/indexing_resource_policy.dart	66	yes	economy automatic on <=4 cores / <=4 GB: engine 1 prepare thread + 1 writer thread, smaller buffers; no priority change
+lib/indexing/models/indexing_run_diagnostics.dart	127	no	-
+lib/indexing/models/indexing_run_result.dart	94	no	-
+lib/indexing/models/pdf_index_setting.dart	9	no	-
+lib/indexing/models/pdf_indexing_progress.dart	19	no	-
+lib/indexing/repository/index_change_detector.dart	17	no	-
+lib/indexing/repository/indexing_repository.dart	3342	partly	read: startup checks (requiresManualReindex, hasUnindexedBooks: in-memory, once per launch), book loop (yield, resource policy per book: cheap), loadTextBookSource (data-URI scan in 4 MiB chunks / isolate). Main cost is in the engine threads, not here. Lines ~1010-2290 and 2480-3342 not read
+lib/indexing/services/indexing_diagnostics.dart	114	no	-
+lib/indexing/services/indexing_failure_reporter.dart	112	no	-
+lib/indexing/services/indexing_resource_sampler.dart	72	yes	one Isolate.run per indexing run; fine
+lib/indexing/services/indexing_wakelock.dart	40	no	-
+lib/indexing/services/release_index_builder_cli.dart	310	no	-
+lib/indexing/utils/book_facet_metadata_cache.dart	213	no	-
+lib/indexing/utils/book_source_hashes.dart	184	no	-
+lib/indexing/utils/indexing_crash_canary.dart	164	no	-
+lib/indexing/utils/indexing_yield.dart	16	yes	yields only between books (endOfFrame, 50 ms cap); the engine threads are not affected
+lib/indexing/utils/pdf_extraction_prefetcher.dart	234	no	-
+lib/indexing/utils/pdf_indexing_document.dart	170	no	-
+lib/indexing/utils/pending_reindex_store.dart	115	no	-
+lib/search_feedback/search_feedback_api.dart	214	no	-
+lib/search_feedback/search_feedback_events.dart	510	no	-
+lib/search_feedback/search_feedback_identity.dart	191	no	-
+lib/search_feedback/search_feedback_queue.dart	892	no	-
+lib/search_feedback/search_feedback_queue_lock.dart	81	no	-
+lib/search_feedback/search_feedback_sender.dart	255	no	-
+lib/search_feedback/search_feedback_service.dart	889	yes	with consent: one flush at session start, then a 10-min timer (file read + dir listing even when empty): negligible; no consent: nothing
+lib/search_feedback/semantic_search_strings.dart	23	no	-

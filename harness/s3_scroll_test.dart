@@ -63,6 +63,15 @@ ProbeAction _scroll(
   act: (c) async {
     final box = c.tester.getRect(find.byType(ReaderLineBlock).first);
     final at = Offset(box.center.dx, 400);
+    final idle = int.tryParse(Platform.environment['S3_IDLE'] ?? '');
+    if (idle != null) {
+      final before = c.appContext.read<IndexingBloc>().state.booksProcessed;
+      await Future<void>.delayed(Duration(seconds: idle));
+      final after = c.appContext.read<IndexingBloc>().state.booksProcessed;
+      probeLog('indexing idle ${idle}s: $before -> $after');
+      _done = true;
+      return;
+    }
     final start = _firstVisible();
     var events = 0;
     while (_firstVisible() < start + lines && events < 3000) {
