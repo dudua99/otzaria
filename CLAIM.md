@@ -32,3 +32,8 @@ heartbeat: 2026-12-24T20:26:14Z (loop, weak interleave running)
 heartbeat: 2026-12-24T20:41:16Z (loop, weak interleave running)
 heartbeat: 2026-12-24T20:56:18Z (loop, weak interleave running)
 heartbeat: 2026-12-24T21:11:21Z (loop, weak interleave running)
+
+--- 2026-12-24T21:14:12Z progress
+done: weak 8+8 interleaved (res/weak in wip, weakcmp -> weak-cmp.md): no metric of ui_cpu/max_build/ui_block/reaction worse in median AND min for any action; drag ui_cpu -18% median / -30% min. Only lag_run of close commentary is higher (3.8->10.3 median) while ui_cpu -19% and rebuilds 2910/4532 -> 1441/2109 (normal --count-builds). Branch tests test/text_book: 4114 pass, 1 skip, 0 fail. merged tree with reader3: analyze clean, both branches' new tests pass. pix run 4 (branch): stale shot differs from run 3 only by the temporary line highlight tint (fdeedd vs fff8f4 in one line band, identical text pixels) and the pill ends -> timing noise.
+running: base tests (test/text_book -j 1).
+next: write prbody/btn-nav2-qa.
