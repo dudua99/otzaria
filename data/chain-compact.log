@@ -1,0 +1,8 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+40-41 apply 108356 ms hash OK; compact 1600 ms LibraryDbCompactResult(before: 4457906176, after: 4457906176, waste: 103016350, compacted: false, skipped: below threshold)
+41-42 apply 97129 ms hash OK; compact 1030 ms LibraryDbCompactResult(before: 4772708352, after: 4772708352, waste: 137727508, compacted: false, skipped: below threshold)
+42-43 apply 96058 ms hash OK; compact 10120 ms LibraryDbCompactResult(before: 4848484352, after: 4424482816, waste: 394488368, compacted: true, skipped: null)
+43-44 apply 102083 ms hash OK; compact 1158 ms LibraryDbCompactResult(before: 4628119552, after: 4628119552, waste: 166576729, compacted: false, skipped: below threshold)

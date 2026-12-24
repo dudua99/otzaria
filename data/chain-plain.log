@@ -1,0 +1,31 @@
+== 41-42 14:16:41
+25 ms stage preflight
+31 ms stage attach
+151 ms stage migrations
+166 ms stage upserts
+4547 ms stage deletes
+6154 ms stage verifyToHash
+116498 ms stage commit
+applied in 116746 ms; upserts {source: 0, author: 7, topic: 4, pub_place: 1, pub_date: 4, connection_type: 0, tocText: 8511, generation: 1, category: 41, category_closure: 98, book: 1192, book_author: 30, book_base_text: 11, book_topic: 60, book_pub_place: 4, book_pub_date: 10, book_acronym: 213, book_generation: 81, tocEntry: 81858, line: 222159, line_content: 147983, zstd_dict: 0, line_toc: 167164, line_ref: 108831, line_dh: 12458, link: 132756, link_anchor: 188170, link_range: 29427, link_coverage: 39680, link_suppressed_side: 1530, book_has_links: 48, book_version: 173, version_line: 6841, alt_toc_structure: 128, alt_toc_entry: 13230, line_alt_toc: 102608, default_commentator: 0, default_targum: 0, banner: 3, book_banner: 16, book_protection: 14, line_divine_name: 1517, line_note: 26432, line_note_divine_name: 7, schema_meta: 3}; deletes {schema_meta: 0, line_note_divine_name: 2, line_note: 3809, line_divine_name: 556, book_protection: 0, book_banner: 2, banner: 1, default_targum: 0, default_commentator: 0, line_alt_toc: 2304, alt_toc_entry: 12, alt_toc_structure: 1, version_line: 6329, book_version: 8, book_has_links: 2, link_suppressed_side: 817, link_coverage: 490, link_range: 8989, link_anchor: 60013, link: 48014, line_dh: 7285, line_ref: 37737, line_toc: 34541, zstd_dict: 0, line_content: 34541, line: 34541, tocEntry: 2668, book_generation: 51, book_acronym: 506, book_pub_date: 1, book_pub_place: 0, book_topic: 10, book_base_text: 0, book_author: 3, book: 2, category_closure: 3, category: 1, generation: 0, tocText: 120, connection_type: 0, pub_date: 0, pub_place: 0, topic: 0, author: 1, source: 0}; hash 8fed585b04648778052e512df8aa99c1f57f0108ba22460157d2ba8b34f90f31
+-rw-r--r-- 1 root root 4772708352 Dec 24 14:18 /tmp/sg/work/inst.db
+== 42-43 14:18:40
+35 ms stage preflight
+42 ms stage attach
+198 ms stage migrations
+206 ms stage upserts
+5522 ms stage deletes
+10369 ms stage verifyToHash
+108936 ms stage commit
+applied in 109188 ms; upserts {source: 1, author: 10, topic: 4, pub_place: 0, pub_date: 0, connection_type: 0, tocText: 7774, generation: 0, category: 33, category_closure: 94, book: 579, book_author: 119, book_base_text: 1, book_topic: 203, book_pub_place: 0, book_pub_date: 0, book_acronym: 40, book_generation: 97, tocEntry: 20914, line: 88166, line_content: 78603, zstd_dict: 0, line_toc: 89922, line_ref: 52805, line_dh: 214, link: 260307, link_anchor: 350307, link_range: 52125, link_coverage: 15494, link_suppressed_side: 722, book_has_links: 99, book_version: 2, version_line: 1291, alt_toc_structure: 73, alt_toc_entry: 3789, line_alt_toc: 15399, default_commentator: 4, default_targum: 0, banner: 2, book_banner: 81, book_protection: 4, line_divine_name: 377, line_note: 3203, line_note_divine_name: 2, schema_meta: 41}; deletes {schema_meta: 0, line_note_divine_name: 3, line_note: 14256, line_divine_name: 157, book_protection: 0, book_banner: 1, banner: 0, default_targum: 0, default_commentator: 0, line_alt_toc: 14357, alt_toc_entry: 49, alt_toc_structure: 6, version_line: 24, book_version: 2, book_has_links: 3, link_suppressed_side: 870, link_coverage: 13683, link_range: 205971, link_anchor: 219359, link: 213131, line_dh: 301, line_ref: 40649, line_toc: 27447, zstd_dict: 0, line_content: 27447, line: 27447, tocEntry: 2284, book_generation: 1, book_acronym: 7, book_pub_date: 1, book_pub_place: 0, book_topic: 13, book_base_text: 1, book_author: 23, book: 3, category_closure: 19, category: 4, generation: 0, tocText: 1389, connection_type: 0, pub_date: 0, pub_place: 0, topic: 2, author: 9, source: 0}; hash cc221e48f9a2965712470b6b89924db38030a9d61d63513e58c585c782d85079
+-rw-r--r-- 1 root root 4848484352 Dec 24 14:20 /tmp/sg/work/inst.db
+== 43-44 14:20:32
+36 ms stage preflight
+45 ms stage attach
+268 ms stage migrations
+286 ms stage upserts
+8339 ms stage deletes
+14436 ms stage verifyToHash
+106411 ms stage commit
+applied in 106801 ms; upserts {source: 0, author: 5, topic: 5, pub_place: 1, pub_date: 3, connection_type: 0, tocText: 6342, generation: 0, category: 35, category_closure: 22, book: 2263, book_author: 58, book_base_text: 11, book_topic: 13, book_pub_place: 2, book_pub_date: 3, book_acronym: 73, book_generation: 3, tocEntry: 198127, line: 440481, line_content: 135891, zstd_dict: 0, line_toc: 458044, line_ref: 116185, line_dh: 1429, link: 211414, link_anchor: 28370, link_range: 33280, link_coverage: 33084, link_suppressed_side: 1601, book_has_links: 122, book_version: 5, version_line: 8015, alt_toc_structure: 6, alt_toc_entry: 116316, line_alt_toc: 197237, default_commentator: 0, default_targum: 0, banner: 1, book_banner: 1, book_protection: 0, line_divine_name: 686, line_note: 145, line_note_divine_name: 0, schema_meta: 2}; deletes {schema_meta: 0, line_note_divine_name: 1, line_note: 53, line_divine_name: 596, book_protection: 0, book_banner: 0, banner: 0, default_targum: 0, default_commentator: 0, line_alt_toc: 93566, alt_toc_entry: 5493, alt_toc_structure: 1, version_line: 7838, book_version: 3, book_has_links: 25, link_suppressed_side: 1725, link_coverage: 16729, link_range: 11946, link_anchor: 26856, link: 56751, line_dh: 1111, line_ref: 104314, line_toc: 119322, zstd_dict: 0, line_content: 119322, line: 119322, tocEntry: 25827, book_generation: 24, book_acronym: 68, book_pub_date: 14, book_pub_place: 14, book_topic: 55, book_base_text: 2, book_author: 79, book: 25, category_closure: 7, category: 1, generation: 0, tocText: 7292, connection_type: 0, pub_date: 0, pub_place: 0, topic: 0, author: 25, source: 0}; hash bf87fa0bd4d4e12507c381207d60f506773d6bc11ca6a94ba90424a24e7e9c29
+-rw-r--r-- 1 root root 4848484352 Dec 24 14:22 /tmp/sg/work/inst.db
+CHAINDONE

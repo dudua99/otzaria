@@ -1,0 +1,437 @@
+diff --git a/lib/seforim_library_updater.dart b/lib/seforim_library_updater.dart
+index 84a157e..a347872 100644
+--- a/lib/seforim_library_updater.dart
++++ b/lib/seforim_library_updater.dart
+@@ -54,6 +54,8 @@ export 'src/services/download_scheduler.dart'
+ export 'src/services/github_library_release_client.dart'
+     show GithubLibraryReleaseClient;
+ export 'src/services/library_http_exception.dart' show LibraryHttpException;
++export 'src/services/library_db_compactor.dart'
++    show LibraryDbCompactor, LibraryDbCompactResult;
+ export 'src/services/library_db_recovery_service.dart'
+     show LibraryDbRecoveryService, RecoveryResult, RecoveryAction;
+ export 'src/services/library_mirror_exporter.dart' show LibraryMirrorExporter;
+diff --git a/lib/src/services/library_db_compactor.dart b/lib/src/services/library_db_compactor.dart
+new file mode 100644
+index 0000000..3631aae
+--- /dev/null
++++ b/lib/src/services/library_db_compactor.dart
+@@ -0,0 +1,182 @@
++import 'dart:io';
++
++import 'package:sqlite3/sqlite3.dart' as sqlite3;
++
++import 'disk_space_probe.dart';
++
++/// מה נמדד ומה נעשה בקריאה אחת ל-[LibraryDbCompactor.compactIfNeeded].
++class LibraryDbCompactResult {
++  /// גודל הקובץ לפני.
++  final int bytesBefore;
++
++  /// גודל הקובץ אחרי (שווה ל-[bytesBefore] כשלא נדחס).
++  final int bytesAfter;
++
++  /// הבזבוז שנמדד: דפים פנויים + בתים ריקים בדפי האינדקסים.
++  final int wasteBytes;
++
++  /// true כשהקובץ הוחלף בעותק דחוס.
++  final bool compacted;
++
++  /// למה לא נדחס (null כשנדחס).
++  final String? skippedReason;
++
++  const LibraryDbCompactResult({
++    required this.bytesBefore,
++    required this.bytesAfter,
++    required this.wasteBytes,
++    required this.compacted,
++    this.skippedReason,
++  });
++
++  @override
++  String toString() =>
++      'LibraryDbCompactResult(before: $bytesBefore, after: $bytesAfter, '
++      'waste: $wasteBytes, compacted: $compacted, skipped: $skippedReason)';
++}
++
++/// מחזיר ל-`seforim.db` את הגודל של קובץ טרי מאותה גרסה.
++///
++/// למה: ה-DB של ההפצה בנוי באינדקסים צפופים (100% בכל דף). כל patch שבועי
++/// מכניס שורות לאמצע האינדקסים, וכל הכנסה לדף מלא מפצלת אותו לשניים חצי
++/// ריקים; מחיקות משאירות חורים, ו-migrations שמוחקות ובונות טבלה משאירות דפים
++/// פנויים. SQLite אינו מקטין קובץ לבד. נמדד על ההפצות האמיתיות: v40 טרי +
++/// ארבעה patches = 4,848 MB, מול 4,442 MB של v44 טרי (+407 MB).
++///
++/// איך: `VACUUM INTO` לקובץ זמני באותה תיקייה, fsync, ואז החלפה אטומית
++/// (rename). התוכן הלוגי זהה בהגדרה (אותן שורות, אותם rowid-ים), ולכן ה-hash
++/// הלוגי וה-patch הבא אינם מושפעים. ה-DB המקורי אינו נכתב כלל: קטיעה בכל
++/// שלב משאירה אותו שלם, ולכל היותר קובץ זמני שנמחק בקריאה הבאה.
++///
++/// מתי: רק כשהבזבוז עולה על [minWasteFraction] מהקובץ וגם על
++/// [minWasteBytes], ורק כשיש מקום פנוי לעותק נוסף. הקורא אחראי לקרוא לזה
++/// כשאין חיבורים אחרים לקובץ מצד האפליקציה (למשל מיד אחרי `apply`, לפני
++/// פתיחת ה-DB מחדש); תוכנה אחרת שמחזיקה את הקובץ פתוח ב-Windows מכשילה את
++/// ההחלפה, ואז הקובץ הזמני נמחק והמקור נשאר כמו שהוא.
++class LibraryDbCompactor {
++  /// סף יחסי: חלק הבזבוז מגודל הקובץ שמעליו דוחסים.
++  final double minWasteFraction;
++
++  /// סף מוחלט בבתים; מונע דחיסה של קבצים קטנים בגלל אחוזים.
++  final int minWasteBytes;
++
++  /// מרווח המקום הפנוי שנדרש מעבר לגודל העותק החדש.
++  final int freeSpaceMarginBytes;
++
++  /// מדידת המקום הפנוי; ניתן להחלפה בבדיקות.
++  final int? Function(String path) freeBytesFor;
++
++  const LibraryDbCompactor({
++    this.minWasteFraction = 0.06,
++    this.minWasteBytes = 64 << 20,
++    this.freeSpaceMarginBytes = 256 << 20,
++    this.freeBytesFor = DiskSpaceProbe.freeBytesFor,
++  });
++
++  /// נתיב הקובץ הזמני של [dbPath].
++  static String tempPathFor(String dbPath) => '$dbPath.compact-tmp';
++
++  /// דפים פנויים + בתים ריקים בדפי האינדקסים (קריאה בלבד: קורא את דפי
++  /// האינדקסים, כשליש מהקובץ, ולא את הטבלאות).
++  int measureWasteBytes(String dbPath) {
++    final db = sqlite3.sqlite3.open(dbPath, mode: sqlite3.OpenMode.readOnly);
++    try {
++      return _wasteBytes(db);
++    } finally {
++      db.close();
++    }
++  }
++
++  static int _wasteBytes(sqlite3.Database db) {
++    final pageSize = db.select('PRAGMA page_size').single.values.single as int;
++    final free =
++        db.select('PRAGMA freelist_count').single.values.single as int;
++    final unused =
++        db
++                .select(
++                  "SELECT coalesce(sum(unused), 0) AS u FROM dbstat "
++                  "WHERE name IN (SELECT name FROM sqlite_schema "
++                  "WHERE type = 'index')",
++                )
++                .single['u']
++            as int;
++    return free * pageSize + unused;
++  }
++
++  /// מודד, ואם יש בזבוז מעל הסף ומקום פנוי — דוחס ומחליף את [dbPath].
++  LibraryDbCompactResult compactIfNeeded(String dbPath) {
++    final tmp = tempPathFor(dbPath);
++    _deleteIfExists(tmp);
++    final before = File(dbPath).lengthSync();
++
++    LibraryDbCompactResult skipped(int waste, String why) =>
++        LibraryDbCompactResult(
++          bytesBefore: before,
++          bytesAfter: before,
++          wasteBytes: waste,
++          compacted: false,
++          skippedReason: why,
++        );
++
++    // יומן פתוח = טרנזקציה שלא הסתיימה או WAL שלא נוקה: אסור להחליף קובץ
++    // שקבצי הצד שלו שייכים אליו.
++    for (final side in ['-journal', '-wal']) {
++      final f = File('$dbPath$side');
++      if (f.existsSync() && f.lengthSync() > 0) {
++        return skipped(0, 'side file $side is not empty');
++      }
++    }
++
++    final db = sqlite3.sqlite3.open(dbPath, mode: sqlite3.OpenMode.readOnly);
++    int waste;
++    try {
++      final mode =
++          db.select('PRAGMA journal_mode').single.values.single as String;
++      if (mode.toLowerCase() == 'wal') return skipped(0, 'journal_mode wal');
++      waste = _wasteBytes(db);
++      if (waste < minWasteBytes || waste < before * minWasteFraction) {
++        return skipped(waste, 'below threshold');
++      }
++      final free = freeBytesFor(dbPath);
++      final need = before - waste + freeSpaceMarginBytes;
++      if (free == null || free < need) {
++        return skipped(waste, 'not enough free space ($free < $need)');
++      }
++      db.execute('VACUUM INTO ?', [tmp]);
++    } catch (_) {
++      _deleteIfExists(tmp);
++      rethrow;
++    } finally {
++      db.close();
++    }
++
++    try {
++      // VACUUM INTO אינו מסנכרן את הקובץ החדש; בלי fsync, נפילת חשמל אחרי
++      // ה-rename עלולה להשאיר קובץ חלקי בשם האמיתי.
++      final raf = File(tmp).openSync(mode: FileMode.append);
++      try {
++        raf.flushSync();
++      } finally {
++        raf.closeSync();
++      }
++      File(tmp).renameSync(dbPath);
++    } on FileSystemException catch (e) {
++      // למשל Windows: תוכנה אחרת מחזיקה את הקובץ פתוח. המקור לא נגע.
++      _deleteIfExists(tmp);
++      return skipped(waste, 'replace failed: ${e.message}');
++    }
++    return LibraryDbCompactResult(
++      bytesBefore: before,
++      bytesAfter: File(dbPath).lengthSync(),
++      wasteBytes: waste,
++      compacted: true,
++    );
++  }
++
++  static void _deleteIfExists(String path) {
++    try {
++      final f = File(path);
++      if (f.existsSync()) f.deleteSync();
++    } catch (_) {}
++  }
++}
+diff --git a/test/library_db_compactor_test.dart b/test/library_db_compactor_test.dart
+new file mode 100644
+index 0000000..069840e
+--- /dev/null
++++ b/test/library_db_compactor_test.dart
+@@ -0,0 +1,230 @@
++import 'dart:io';
++import 'dart:math';
++
++import 'package:seforim_library_updater/seforim_library_updater.dart';
++import 'package:sqlite3/sqlite3.dart';
++import 'package:test/test.dart';
++
++/// כמו DB של הפצה: הנתונים נכנסים קודם והאינדקס נבנה אחריהם (דפים צפופים),
++/// ואז "patch": הכנסות אקראיות לאמצע האינדקס ומחיקות.
++void _buildSwollen(String path, {int rows = 60000, int patchRows = 20000}) {
++  final db = sqlite3.open(path);
++  try {
++    db.execute('PRAGMA page_size = 4096');
++    db.execute('PRAGMA journal_mode = DELETE');
++    db.execute(
++      'CREATE TABLE link (id INTEGER PRIMARY KEY, target INTEGER NOT NULL, '
++      'source INTEGER NOT NULL, note TEXT)',
++    );
++    db.execute('CREATE TABLE side (id INTEGER PRIMARY KEY, blob TEXT)');
++    final rnd = Random(7);
++    db.execute('BEGIN');
++    final ins = db.prepare('INSERT INTO link VALUES (?, ?, ?, ?)');
++    for (var i = 1; i <= rows; i++) {
++      ins.execute([i * 2, rnd.nextInt(1 << 30), rnd.nextInt(1 << 30), 'n$i']);
++    }
++    ins.close();
++    db.execute("INSERT INTO side SELECT id, printf('%.500c', 'x') FROM link "
++        'WHERE id <= 4000');
++    db.execute('COMMIT');
++    db.execute('CREATE INDEX idx_link_target ON link(target)');
++    db.execute('CREATE INDEX idx_link_source ON link(source, target)');
++
++    // ה-"patch": הכנסות לאמצע (id אי-זוגי), מחיקות, וטבלה שנמחקת ונבנית.
++    db.execute('BEGIN');
++    final up = db.prepare('INSERT OR IGNORE INTO link VALUES (?, ?, ?, ?)');
++    for (var i = 0; i < patchRows; i++) {
++      up.execute([
++        rnd.nextInt(rows) * 2 + 1,
++        rnd.nextInt(1 << 30),
++        rnd.nextInt(1 << 30),
++        'p$i',
++      ]);
++    }
++    up.close();
++    db.execute('DELETE FROM link WHERE id % 7 = 0');
++    db.execute('DROP TABLE side');
++    db.execute('CREATE TABLE side (id INTEGER PRIMARY KEY, blob TEXT)');
++    db.execute('COMMIT');
++  } on SqliteException {
++    rethrow;
++  } finally {
++    db.close();
++  }
++}
++
++List<List<Object?>> _dump(String path) {
++  final db = sqlite3.open(path, mode: OpenMode.readOnly);
++  try {
++    return [
++      for (final r in db.select('SELECT * FROM link ORDER BY id')) r.values,
++      for (final r in db.select(
++        "SELECT type, name, tbl_name, sql FROM sqlite_schema ORDER BY name",
++      ))
++        r.values,
++      for (final r in db.select(
++        'SELECT target, id FROM link INDEXED BY idx_link_target '
++        'ORDER BY target, id',
++      ))
++        r.values,
++    ];
++  } finally {
++    db.close();
++  }
++}
++
++String _integrity(String path) {
++  final db = sqlite3.open(path, mode: OpenMode.readOnly);
++  try {
++    return db.select('PRAGMA integrity_check').single.values.single as String;
++  } finally {
++    db.close();
++  }
++}
++
++void main() {
++  late Directory tmp;
++  late String dbPath;
++
++  setUp(() {
++    tmp = Directory.systemTemp.createTempSync('library_db_compactor');
++    dbPath = '${tmp.path}/seforim.db';
++  });
++  tearDown(() => tmp.deleteSync(recursive: true));
++
++  int? plenty(String _) => 1 << 40;
++
++  test('a swollen DB is replaced by a tight copy with the same content', () {
++    _buildSwollen(dbPath);
++    final before = _dump(dbPath);
++    final sizeBefore = File(dbPath).lengthSync();
++
++    final result = LibraryDbCompactor(
++      freeBytesFor: plenty,
++      minWasteBytes: 1,
++    ).compactIfNeeded(dbPath);
++
++    expect(result.compacted, isTrue, reason: '$result');
++    expect(result.bytesBefore, sizeBefore);
++    expect(result.bytesAfter, File(dbPath).lengthSync());
++    // לפחות רבע מהבזבוז שנמדד חזר לדיסק.
++    expect(sizeBefore - result.bytesAfter, greaterThan(result.wasteBytes ~/ 4));
++    expect(result.bytesAfter, lessThan(sizeBefore * 0.9));
++    expect(_dump(dbPath), before);
++    expect(_integrity(dbPath), 'ok');
++    expect(File(LibraryDbCompactor.tempPathFor(dbPath)).existsSync(), isFalse);
++
++    // אחרי הדחיסה אין מה לדחוס שוב.
++    final again = LibraryDbCompactor(
++      freeBytesFor: plenty,
++      minWasteBytes: 1,
++    ).compactIfNeeded(dbPath);
++    expect(again.compacted, isFalse);
++    expect(again.skippedReason, 'below threshold');
++  });
++
++  test('a tight DB (index built after the data) is left alone', () {
++    final db = sqlite3.open(dbPath);
++    db.execute('PRAGMA page_size = 4096');
++    db.execute('CREATE TABLE t (id INTEGER PRIMARY KEY, v INTEGER)');
++    db.execute('WITH RECURSIVE c(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM c '
++        'WHERE i < 50000) INSERT INTO t SELECT i, (i * 7919) % 100003 FROM c');
++    db.execute('CREATE INDEX idx_t_v ON t(v)');
++    db.close();
++    final size = File(dbPath).lengthSync();
++    final modified = File(dbPath).lastModifiedSync();
++
++    final result = LibraryDbCompactor(
++      freeBytesFor: plenty,
++      minWasteBytes: 1,
++    ).compactIfNeeded(dbPath);
++
++    expect(result.compacted, isFalse);
++    expect(result.skippedReason, 'below threshold');
++    expect(result.wasteBytes, lessThan(size * 0.06));
++    expect(File(dbPath).lengthSync(), size);
++    expect(File(dbPath).lastModifiedSync(), modified);
++  });
++
++  test('not enough free space: nothing is written', () {
++    _buildSwollen(dbPath);
++    final bytes = File(dbPath).readAsBytesSync();
++
++    final result = LibraryDbCompactor(
++      freeBytesFor: (_) => 1 << 20,
++      minWasteBytes: 1,
++    ).compactIfNeeded(dbPath);
++
++    expect(result.compacted, isFalse);
++    expect(result.skippedReason, startsWith('not enough free space'));
++    expect(File(dbPath).readAsBytesSync(), bytes);
++    expect(File(LibraryDbCompactor.tempPathFor(dbPath)).existsSync(), isFalse);
++  });
++
++  test('unknown free space counts as not enough', () {
++    _buildSwollen(dbPath);
++    final result = LibraryDbCompactor(
++      freeBytesFor: (_) => null,
++      minWasteBytes: 1,
++    ).compactIfNeeded(dbPath);
++    expect(result.compacted, isFalse);
++    expect(result.skippedReason, startsWith('not enough free space'));
++  });
++
++  test('a non-empty rollback journal or WAL file blocks the replace', () {
++    _buildSwollen(dbPath);
++    final bytes = File(dbPath).readAsBytesSync();
++    for (final side in ['-journal', '-wal']) {
++      final f = File('$dbPath$side')..writeAsStringSync('x');
++      final result = LibraryDbCompactor(
++        freeBytesFor: plenty,
++        minWasteBytes: 1,
++      ).compactIfNeeded(dbPath);
++      expect(result.compacted, isFalse);
++      expect(result.skippedReason, 'side file $side is not empty');
++      f.deleteSync();
++    }
++    expect(File(dbPath).readAsBytesSync(), bytes);
++  });
++
++  test('a DB in WAL mode is never replaced', () {
++    _buildSwollen(dbPath);
++    final db = sqlite3.open(dbPath);
++    db.execute('PRAGMA journal_mode = WAL');
++    db.close();
++    final result = LibraryDbCompactor(
++      freeBytesFor: plenty,
++      minWasteBytes: 1,
++    ).compactIfNeeded(dbPath);
++    expect(result.compacted, isFalse);
++    expect(result.skippedReason, 'journal_mode wal');
++  });
++
++  test('a temp copy left by a cut run is removed and the DB stays usable', () {
++    _buildSwollen(dbPath);
++    final before = _dump(dbPath);
++    // קטיעה באמצע VACUUM INTO: נשאר קובץ זמני חלקי, המקור לא נגע.
++    File(LibraryDbCompactor.tempPathFor(dbPath)).writeAsStringSync('partial');
++
++    final result = LibraryDbCompactor(
++      freeBytesFor: plenty,
++      minWasteBytes: 1,
++    ).compactIfNeeded(dbPath);
++
++    expect(result.compacted, isTrue);
++    expect(_dump(dbPath), before);
++    expect(_integrity(dbPath), 'ok');
++    expect(File(LibraryDbCompactor.tempPathFor(dbPath)).existsSync(), isFalse);
++  });
++
++  test('measureWasteBytes counts free pages and empty index space', () {
++    _buildSwollen(dbPath);
++    final db = sqlite3.open(dbPath, mode: OpenMode.readOnly);
++    final pageSize = db.select('PRAGMA page_size').single.values.single as int;
++    final free = db.select('PRAGMA freelist_count').single.values.single as int;
++    db.close();
++    final waste = const LibraryDbCompactor().measureWasteBytes(dbPath);
++    expect(free, greaterThan(0));
++    expect(waste, greaterThan(free * pageSize));
++  });
++}

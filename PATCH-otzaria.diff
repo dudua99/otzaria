@@ -1,0 +1,55 @@
+diff --git a/lib/library_update/repository/library_update_repository.dart b/lib/library_update/repository/library_update_repository.dart
+index 145e1acb3..6867bde81 100644
+--- a/lib/library_update/repository/library_update_repository.dart
++++ b/lib/library_update/repository/library_update_repository.dart
+@@ -1013,10 +1013,50 @@ class LibraryUpdateRepository implements LibraryUpdateService {
+     final drifted = await _verifyRunDeferredTables(run);
+     _throwIfContentDrifted(drifted, run.result);
+ 
++    if (run.result.hasDatabaseChanges) await _compactIfWasteful(run);
++
+     run.progress(const LibraryUpdateProgress(phase: LibraryUpdatePhase.done));
+     return run.result;
+   }
+ 
++  /// מחזיר את הקובץ לגודל של DB טרי כשה-patches השאירו בו מעל 6% דפים
++  /// ריקים (פיצולי אינדקסים, מחיקות). תוכן זהה, ולכן כשל כאן אינו מכשיל
++  /// עדכון שכבר נשמר — רק נרשם.
++  Future<void> _compactIfWasteful(_DeltaRun run) async {
++    const compactor = LibraryDbCompactor();
++    final dbPath = run.dbPath;
++    try {
++      final waste = await Isolate.run(
++        () => compactor.measureWasteBytes(dbPath),
++      );
++      final size = await File(dbPath).length();
++      if (waste < compactor.minWasteBytes ||
++          waste < size * compactor.minWasteFraction) {
++        return;
++      }
++      await run.timings.measure(
++        'compact',
++        () => DatabaseLibraryProvider.operationQueue.enqueue(
++          () => accessGate.runExclusive<void>(
++            dbPath: dbPath,
++            body: (scope) async {
++              final result = await Isolate.run(
++                () => compactor.compactIfNeeded(dbPath),
++              );
++              if (result.compacted) scope.markDbReplaced();
++            },
++          ),
++        ),
++      );
++    } catch (error, stackTrace) {
++      ErrorLogFile.appendInBackground(
++        title: 'Library Update: compaction skipped',
++        error: error,
++        stackTrace: stackTrace,
++      );
++    }
++  }
++
+   Future<List<String>> _verifyRunDeferredTables(_DeltaRun run) =>
+       _verifyDeferredTables(
+         applier: run.applier,
