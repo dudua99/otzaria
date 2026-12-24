@@ -7,6 +7,8 @@ import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/text_book/view/text_book_search_screen.dart';
 import 'package:otzaria/text_book/view/toc_navigator_screen.dart';
 import 'package:otzaria/widgets/controls/bar_button.dart';
+import 'package:otzaria/widgets/layout/adaptive_side_pane.dart';
+import 'package:otzaria/widgets/layout/resizable_drag_handle.dart';
 import 'package:otzaria/widgets/lists/nav_tree_tile.dart';
 import 'package:otzaria/widgets/navigation/nav_side_panel.dart';
 
@@ -79,6 +81,9 @@ final actions = <ProbeAction>[
     'open nav panel',
     setup: (c) async {
       await _book(c, 'בראשית');
+      // Background warming changes loadedLineFlags and rebuilds the reader;
+      // the action measures the panel, not the warming.
+      await _warmed(c);
       final s = _loaded(c);
       if (s != null && s.showLeftPane) {
         await c.tap(find.byType(NavPanelToggleButton));
@@ -149,6 +154,40 @@ final actions = <ProbeAction>[
   ),
   _search('in-book search small', 'בראשית', 'אלהים'),
   _search('in-book search big', 'מיקרופדיה תלמודית', 'אלהים'),
+  // Dragging the edge of the open nav panel: one width change per frame.
+  ProbeAction(
+    'drag nav panel edge',
+    setup: (c) async {
+      await _book(c, 'בראשית');
+      await _warmed(c);
+      final s = _loaded(c);
+      if (s != null && !s.showLeftPane) {
+        await c.tap(find.byType(NavPanelToggleButton));
+      }
+      await c.waitFor(
+        () => find.byType(TocViewer).evaluate().isNotEmpty,
+        'nav panel open',
+      );
+      await c.settle();
+    },
+    act: (c) async {
+      final handle = c.tester.widget<ResizableDragHandle>(
+        find
+            .descendant(
+              of: find.byType(AdaptiveSidePane),
+              matching: find.byType(ResizableDragHandle),
+            )
+            .first,
+      );
+      handle.onDragStart?.call();
+      for (var i = 0; i < 40; i++) {
+        handle.onDragDelta?.call(i < 20 ? 6.0 : -6.0);
+        await Future<void>.delayed(const Duration(milliseconds: 16));
+      }
+      handle.onDragEnd?.call();
+    },
+    expect: (c) => find.byType(TocViewer),
+  ),
 ];
 
 void main() => runActionProbe(actions);

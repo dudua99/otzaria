@@ -82,7 +82,19 @@ int _firstVisible = -1;
 final actions = <ProbeAction>[
   ProbeAction(
     'open commentary panel',
-    setup: (c) => _book(c, 'בראשית'),
+    setup: (c) async {
+      await _book(c, 'בראשית');
+      // Background warming rebuilds the reader; wait so the action is alone.
+      await c.waitFor(
+        () {
+          final flags = _state(c)?.loadedLineFlags;
+          return _state(c) != null && (flags == null || !flags.contains(false));
+        },
+        'whole book warmed',
+        timeout: const Duration(seconds: 240),
+      );
+      await c.settle();
+    },
     act: (c) => c.tap(find.byTooltip('הצג מפרשים')),
     expect: (c) => find.byType(TabbedCommentaryPanel),
   ),
