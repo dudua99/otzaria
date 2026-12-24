@@ -28,3 +28,4 @@ heartbeat: 2026-12-24T21:27:05Z (loop)
  - related suites (101 files): branch 2296 pass / 3 skip / 0 fail; new tests on dev: 18 fail (all immediacy), multi-select end-state tests pass on dev.
  - running round 2 (dev 100 + branch 100).
 next: round 2 results -> prbody/btn-click300d-fix (drafts in wip click300d/BODY.md)
+heartbeat: 2026-12-24T21:42:07Z (loop)
