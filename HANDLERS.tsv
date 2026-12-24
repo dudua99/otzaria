@@ -1,0 +1,164 @@
+id	file:line	handler	code
+A001	lib/personal_notes/view/personal_notes_screen.dart:404	onPressed	ActionButton.recommended(text: 'נסה שוב', onPressed: _loadBooks),
+A002	lib/personal_notes/view/personal_notes_screen.dart:409	CallbackShortcuts	return CallbackShortcuts(
+A003	lib/personal_notes/view/personal_notes_screen.dart:438	onPressed	onPressed: _loadBooks,
+A004	lib/personal_notes/view/personal_notes_screen.dart:497	onPressed	<({String tooltip, IconData icon, VoidCallback? onPressed})>[
+A005	lib/personal_notes/view/personal_notes_screen.dart:501	onPressed	onPressed: _addGeneralNote,
+A006	lib/personal_notes/view/personal_notes_screen.dart:506	onPressed	onPressed: _loadBooks,
+A007	lib/personal_notes/view/personal_notes_screen.dart:511	onPressed	onPressed: _canExportNotes ? _exportNotes : null,
+A008	lib/personal_notes/view/personal_notes_screen.dart:516	onPressed	onPressed: _canExportNotes ? _exportNotesToText : null,
+A009	lib/personal_notes/view/personal_notes_screen.dart:521	onPressed	onPressed: _canExportNotes ? _exportNotesToWord : null,
+A010	lib/personal_notes/view/personal_notes_screen.dart:526	onPressed	onPressed: _importNotes,
+A011	lib/personal_notes/view/personal_notes_screen.dart:546	onSubmitted	onSubmitted: (_) => requestKeyboardFocus(),
+A012	lib/personal_notes/view/personal_notes_screen.dart:547	onChanged	onChanged: (value) {
+A013	lib/personal_notes/view/personal_notes_screen.dart:569	onSelected	onSelected: (order) {
+A014	lib/personal_notes/view/personal_notes_screen.dart:588	onPressed	onPressed: _pickDateRange,
+A015	lib/personal_notes/view/personal_notes_screen.dart:606	onPressed	value: action.onPressed ?? () {},
+A016	lib/personal_notes/view/personal_notes_screen.dart:609	onPressed	enabled: action.onPressed != null,
+A017	lib/personal_notes/view/personal_notes_screen.dart:612	onSelected	onSelected: (action) => action(),
+A018	lib/personal_notes/view/personal_notes_screen.dart:622	onPressed	onPressed: action.onPressed,
+A019	lib/personal_notes/view/personal_notes_screen.dart:677	onSelected	onSelected: (tag) => _setTagFilter(tag.isEmpty ? null : tag),
+A020	lib/personal_notes/view/personal_notes_screen.dart:719	onPressed	onPressed: () => _setTagFilter(null),
+A021	lib/personal_notes/view/personal_notes_screen.dart:967	onPressed	onPressed: () =>
+A022	lib/personal_notes/view/personal_notes_screen.dart:972	onPressed	onPressed: () =>
+A023	lib/personal_notes/view/personal_notes_screen.dart:977	onPressed	onPressed: () => Navigator.of(
+A024	lib/personal_notes/view/personal_notes_screen.dart:983	onPressed	onPressed: () => Navigator.of(
+A025	lib/personal_notes/view/personal_notes_screen.dart:1145	onTap	onTap: () => _onFilterChanged(null),
+A026	lib/personal_notes/view/personal_notes_screen.dart:1166	onTap	onTap: () => _onFilterChanged(category.path),
+A027	lib/personal_notes/view/personal_notes_screen.dart:1196	onTap	onTap: () => _onFilterChanged(PersonalNote.generalBookId),
+A028	lib/personal_notes/view/personal_notes_screen.dart:1215	onTap	onTap: () => _onFilterChanged('__missing__'),
+A029	lib/personal_notes/view/personal_notes_screen.dart:1281	onTap	onTap: () => _onFilterChanged(key),
+A030	lib/personal_notes/view/personal_notes_screen.dart:1361	onPressed	onPressed: _loadMore,
+A031	lib/personal_notes/view/personal_notes_screen.dart:1478	onPressed	onPressed: _clearDateRange,
+A032	lib/personal_notes/view/personal_notes_screen.dart:1514	onTap	onTap: isMissing
+A033	lib/personal_notes/view/personal_notes_screen.dart:1622	onPressed	onPressed: () => _editNote(note),
+A034	lib/personal_notes/view/personal_notes_screen.dart:1632	onPressed	onPressed: () => _repositionMissing(note),
+A035	lib/personal_notes/view/personal_notes_screen.dart:1641	onPressed	onPressed: () => _openNoteInBook(note),
+A036	lib/personal_notes/view/personal_notes_screen.dart:1648	onPressed	onPressed: () => _deleteNote(note),
+A037	lib/personal_notes/widgets/personal_note_link_dialog.dart:158	onPressed	onPressed: () => Navigator.of(context).pop(),
+A038	lib/personal_notes/widgets/personal_note_link_dialog.dart:162	onPressed	onPressed: _submit,
+A039	lib/personal_notes/widgets/personal_note_link_dialog.dart:178	onChanged	onChanged: (index) {
+A040	lib/personal_notes/widgets/personal_note_link_dialog.dart:202	onChanged	onChanged: (_) {
+A041	lib/personal_notes/widgets/personal_note_link_dialog.dart:205	onSubmitted	onSubmitted: (_) => _submit(),
+A042	lib/personal_notes/widgets/personal_note_link_dialog.dart:222	onChanged	onChanged: (_) {
+A043	lib/personal_notes/widgets/personal_note_link_dialog.dart:239	onChanged	onChanged: (_) => setState(() {}),
+A044	lib/personal_notes/widgets/personal_note_link_dialog.dart:267	onTap	onTap: () => setState(() => _selectedNote = note),
+A045	lib/personal_notes/widgets/commentary_notes_section.dart:118	onTap	onTap: () => widget.onOpenNote(bookId, note.lineNumber!),
+A046	lib/personal_notes/widgets/notes_search_header.dart:108	onChanged	onChanged: (value) {
+A047	lib/personal_notes/widgets/notes_search_header.dart:124	onPressed	onPressed: onAdd,
+A048	lib/personal_notes/widgets/notes_search_header.dart:129	onPressed	onPressed: () {
+A049	lib/personal_notes/widgets/notes_search_header.dart:146	onTap	onTap: () {
+A050	lib/personal_notes/widgets/personal_notes_sidebar.dart:573	onPressed	onPressed: () => _reposition(
+A051	lib/personal_notes/widgets/personal_notes_sidebar.dart:595	onTap	onTap: () => widget.onNavigateToLine(note.lineNumber!, note: note),
+A052	lib/personal_notes/widgets/personal_notes_sidebar.dart:617	onPressed	onPressed: () => _reposition(
+A053	lib/personal_notes/widgets/personal_notes_sidebar.dart:639	onTap	onTap: () => _reposition(
+A054	lib/personal_notes/widgets/personal_notes_sidebar.dart:668	onPressed	onPressed: () => _reposition(
+A055	lib/personal_notes/widgets/note_location_editor.dart:83	onChanged	onChanged: (value) => setState(() => _edit.scope = value),
+A056	lib/personal_notes/widgets/note_location_editor.dart:125	onChanged	onChanged: () => setState(() {}),
+A057	lib/personal_notes/widgets/note_location_editor.dart:134	onPressed	onPressed: () => setState(
+A058	lib/personal_notes/widgets/note_location_editor.dart:143	onPressed	onPressed: _edit.differs ? () => setState(_edit.reset) : null,
+A059	lib/personal_notes/widgets/personal_note_view_dialog.dart:149	onPressed	onPressed: () => _closeThen(context, openInBook),
+A060	lib/personal_notes/widgets/personal_note_view_dialog.dart:155	onPressed	onPressed: () => _closeThen(context, edit),
+A061	lib/personal_notes/widgets/personal_note_view_dialog.dart:160	onPressed	onPressed: () => Navigator.of(context).pop(),
+A062	lib/personal_notes/widgets/note_tile.dart:20	onTap	final VoidCallback? onTap;
+A063	lib/personal_notes/widgets/note_tile.dart:39	onTap	this.onTap,
+A064	lib/personal_notes/widgets/note_tile.dart:265	onTap	onTap: widget.onTap,
+A065	lib/personal_notes/widgets/note_tile.dart:384	onPressed	onPressed: onEdit,
+A066	lib/personal_notes/widgets/note_tile.dart:391	onPressed	onPressed: onDelete,
+A067	lib/personal_notes/widgets/note_tile.dart:401	onPressed	onPressed: onToggleExpansion,
+A068	lib/personal_notes/widgets/personal_note_editor.dart:47	SingleActivator	SingleActivator word(LogicalKeyboardKey key, {bool shift = false}) =>
+A069	lib/personal_notes/widgets/personal_note_editor.dart:48	SingleActivator	SingleActivator(key, alt: alt, control: !alt, shift: shift);
+A070	lib/personal_notes/widgets/personal_note_editor.dart:51	SingleActivator	const SingleActivator(
+A071	lib/personal_notes/widgets/personal_note_editor.dart:57	SingleActivator	const SingleActivator(
+A072	lib/personal_notes/widgets/personal_note_editor.dart:63	SingleActivator	const SingleActivator(
+A073	lib/personal_notes/widgets/personal_note_editor.dart:70	SingleActivator	const SingleActivator(
+A074	lib/personal_notes/widgets/personal_note_editor.dart:104	SingleActivator	const SingleActivator(
+A075	lib/personal_notes/widgets/personal_note_editor.dart:110	SingleActivator	const SingleActivator(
+A076	lib/personal_notes/widgets/personal_note_editor.dart:116	SingleActivator	const SingleActivator(
+A077	lib/personal_notes/widgets/personal_note_editor.dart:123	SingleActivator	const SingleActivator(
+A078	lib/personal_notes/widgets/personal_note_editor.dart:341	SingleActivator	const SingleActivator(
+A079	lib/personal_notes/widgets/personal_note_editor.dart:362	SingleActivator	if (!const SingleActivator(
+A080	lib/personal_notes/widgets/personal_note_editor.dart:412	onTap	onTap: () => controller.clipboardSelection(false),
+A081	lib/personal_notes/widgets/personal_note_editor.dart:419	onTap	onTap: () => controller.clipboardSelection(true),
+A082	lib/personal_notes/widgets/personal_note_editor.dart:425	onTap	onTap: controller.clipboardPaste,
+A083	lib/personal_notes/widgets/personal_note_editor.dart:431	onTap	onTap: () => controller.updateSelection(
+A084	lib/personal_notes/widgets/personal_note_editor.dart:602	CallbackShortcuts	child: CallbackShortcuts(
+A085	lib/personal_notes/widgets/personal_note_editor.dart:609	SingleActivator	const SingleActivator(
+A086	lib/personal_notes/widgets/personal_note_editor.dart:663	SingleActivator	// Quill דורס התאמת SingleActivator בקיצור המובנה.
+A087	lib/personal_notes/widgets/personal_note_editor.dart:699	CallbackShortcuts	CallbackShortcuts(
+A088	lib/personal_notes/widgets/personal_note_editor.dart:704	SingleActivator	const SingleActivator(LogicalKeyboardKey.enter, alt: true):
+A089	lib/personal_notes/widgets/personal_note_editor.dart:708	SingleActivator	const SingleActivator(LogicalKeyboardKey.escape):
+A090	lib/personal_notes/widgets/personal_note_editor.dart:869	onSubmitted	onSubmitted: (_) => _addTag(),
+A091	lib/personal_notes/widgets/personal_note_editor.dart:877	onPressed	onPressed: _addTag,
+A092	lib/personal_notes/widgets/personal_note_editor.dart:998	onPressed	VoidCallback? onPressed,
+A093	lib/personal_notes/widgets/personal_note_editor.dart:1002	onPressed	onPressed ??
+A094	lib/personal_notes/widgets/personal_note_editor.dart:1014	onPressed	onPressed: action,
+A095	lib/personal_notes/widgets/personal_note_editor.dart:1018	onPressed	onPressed: action,
+A096	lib/personal_notes/widgets/personal_note_editor.dart:1067	onPressed	onPressed: () => _adjustFontSize(_fontSizeStep),
+A097	lib/personal_notes/widgets/personal_note_editor.dart:1073	onPressed	onPressed: () => _adjustFontSize(-_fontSizeStep),
+A098	lib/personal_notes/widgets/personal_note_editor.dart:1103	onPressed	onPressed: onInsertLink,
+A099	lib/personal_notes/widgets/personal_note_editor.dart:1109	onPressed	onPressed: onToggleTags,
+A100	lib/personal_notes/widgets/inline_note_editor.dart:489	onPressed	onPressed: _isSaving ? null : _moveToDialog,
+A101	lib/personal_notes/widgets/inline_note_editor.dart:495	onPressed	onPressed: _isSaving ? null : _handleCancel,
+A102	lib/personal_notes/widgets/inline_note_editor.dart:500	onPressed	onPressed: _isSaving ? null : _handleSave,
+A103	lib/personal_notes/widgets/inline_note_editor.dart:557	onPressed	onPressed: onCancelPressed,
+A104	lib/personal_notes/widgets/personal_note_content_view.dart:307	onTap	onTap: () async {
+A105	lib/personal_notes/widgets/personal_note_content_view.dart:387	onPressed	onPressed: widget.onLinkTap == null
+A106	lib/personal_notes/widgets/personal_note_editor_dialog.dart:312	onPressed	onPressed: _isSaving ? null : _submit,
+A107	lib/personal_notes/widgets/personal_note_editor_dialog.dart:319	onPressed	onPressed: _isSaving ? null : _moveToSidePanel,
+A108	lib/personal_notes/widgets/personal_note_editor_dialog.dart:397	onPressed	onPressed: _isSaving ? null : _handleCancel,
+A109	lib/personal_notes/widgets/personal_notes_export_dialog.dart:115	onPressed	onPressed: () => Navigator.of(context).pop(),
+A110	lib/personal_notes/widgets/personal_notes_export_dialog.dart:119	onPressed	onPressed: _submit,
+A111	lib/personal_notes/widgets/personal_notes_export_dialog.dart:134	onChanged	onChanged: (mode) => setState(() => _mode = mode),
+A112	lib/personal_notes/widgets/personal_notes_export_dialog.dart:148	onSelected	onSelected: (value) => setState(() => _selectedBookId = value),
+A113	lib/personal_notes/widgets/personal_notes_export_dialog.dart:162	onTap	onTap: () async {
+A114	lib/personal_notes/widgets/personal_notes_export_dialog.dart:179	onChanged	onChanged: (_) => setState(() {}),
+A115	lib/personal_notes/widgets/personal_notes_export_dialog.dart:209	onChanged	onChanged: (value) {
+A116	lib/personal_notes/widgets/note_draft_decision_dialog.dart:24	onPressed	onPressed: () => Navigator.of(context).pop(NoteDraftDecision.cancel),
+A117	lib/personal_notes/widgets/note_draft_decision_dialog.dart:29	onPressed	onPressed: () => Navigator.of(context).pop(NoteDraftDecision.discard),
+A118	lib/personal_notes/widgets/note_draft_decision_dialog.dart:33	onPressed	onPressed: () =>
+A119	lib/printing/view/printing_screen.dart:2550	onSelected	onSelected: (value) {
+A120	lib/printing/view/printing_screen.dart:2592	onChanged	onChanged: (value) => setState(() => pageMargin = value),
+A121	lib/printing/view/printing_screen.dart:2700	onSelected	onSelected: (int? value) {
+A122	lib/printing/view/printing_screen.dart:2726	onSelected	onSelected: (int? value) {
+A123	lib/printing/view/printing_screen.dart:2767	onSelected	onSelected: (PdfPageFormat? value) {
+A124	lib/printing/view/printing_screen.dart:2780	onChanged	onChanged: (value) {
+A125	lib/printing/view/printing_screen.dart:2787	onChanged	onChanged: _setPagesPerSheet,
+A126	lib/printing/view/printing_screen.dart:2847	onChanged	onChanged: (value) {
+A127	lib/printing/view/printing_screen.dart:2859	onChanged	onChanged: (value) => setState(() {
+A128	lib/printing/view/printing_screen.dart:2870	onSelectionChanged	onSelectionChanged: (selected) => setState(() {
+A129	lib/printing/view/printing_screen.dart:2879	onChanged	onChanged: (value) {
+A130	lib/printing/view/printing_screen.dart:2907	onChanged	onChanged: (value) {
+A131	lib/printing/view/printing_screen.dart:2933	onSelected	onSelected: (value) {
+A132	lib/printing/view/printing_screen.dart:2946	onChanged	onChanged: (value) {
+A133	lib/printing/view/printing_screen.dart:2956	onChanged	onChanged: (value) {
+A134	lib/printing/view/printing_screen.dart:2989	onSelected	onSelected: (value) {
+A135	lib/printing/view/printing_screen.dart:3002	onChanged	onChanged: (value) {
+A136	lib/printing/view/printing_screen.dart:3032	onSelected	onSelected: (PdfPageFormat? value) {
+A137	lib/printing/view/printing_screen.dart:3045	onChanged	onChanged: (value) {
+A138	lib/printing/view/printing_screen.dart:3056	onChanged	onChanged: _setPagesPerSheet,
+A139	lib/printing/view/printing_screen.dart:3072	onPressed	onPressed: _isPrinting ? null : () => Navigator.of(context).pop(),
+A140	lib/printing/view/printing_screen.dart:3084	onPressed	onPressed: null,
+A141	lib/printing/view/printing_screen.dart:3091	onPressed	onPressed: () => _performDestinationAction(context),
+A142	lib/printing/view/printing_screen.dart:3139	onSelected	onSelected: (value) {
+A143	lib/printing/view/printing_screen.dart:3300	onPressed	onPressed: toggleThumbnails,
+A144	lib/printing/view/printing_screen.dart:3305	onPressed	onPressed: toggleThumbnails,
+A145	lib/printing/view/printing_screen.dart:3324	onSelected	onSelected: (value) {
+A146	lib/printing/view/printing_screen.dart:3376	onTap	onTap: () {
+A147	lib/printing/view/widgets/printing_widgets.dart:60	onChanged	final ValueChanged<double> onChanged;
+A148	lib/printing/view/widgets/printing_widgets.dart:70	onChanged	required this.onChanged,
+A149	lib/printing/view/widgets/printing_widgets.dart:84	onChanged	onChanged: onChanged,
+A150	lib/printing/view/widgets/printing_widgets.dart:130	onChanged	final ValueChanged<bool> onChanged;
+A151	lib/printing/view/widgets/printing_widgets.dart:136	onChanged	required this.onChanged,
+A152	lib/printing/view/widgets/printing_widgets.dart:144	onTap	onTap: () => onChanged(!value),
+A153	lib/printing/view/widgets/printing_widgets.dart:158	onChanged	child: Switch(value: value, onChanged: onChanged),
+A154	lib/printing/view/widgets/printing_widgets.dart:170	onChanged	final ValueChanged<pw.PageOrientation> onChanged;
+A155	lib/printing/view/widgets/printing_widgets.dart:175	onChanged	required this.onChanged,
+A156	lib/printing/view/widgets/printing_widgets.dart:194	onSelected	onSelected: (pw.PageOrientation? value) {
+A157	lib/printing/view/widgets/printing_widgets.dart:195	onChanged	if (value != null) onChanged(value);
+A158	lib/printing/view/widgets/printing_widgets.dart:205	onChanged	final ValueChanged<int> onChanged;
+A159	lib/printing/view/widgets/printing_widgets.dart:210	onChanged	required this.onChanged,
+A160	lib/printing/view/widgets/printing_widgets.dart:224	onSelected	onSelected: (int? value) {
+A161	lib/printing/view/widgets/printing_widgets.dart:225	onChanged	if (value != null) onChanged(value);
+A162	lib/text_book/view/text_book_export_dialog.dart:77	onSelected	onSelected: (v) {
+A163	lib/text_book/view/text_book_export_dialog.dart:100	onChanged	onChanged: (v) => setDialogState(() => divineNames = v),
