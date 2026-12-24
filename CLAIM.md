@@ -17,3 +17,5 @@ done so far:
 - merge-tree comb vs upstream/dev 50143c7e2 clean; vs PR 8046 7939 8120 7528 8160 8161 8162 8163 8164 clean
 - running: dev probe build (/root/build_dev.sh), suite comb test/text_book test/search -j2 (/root/suite_comb.log)
 next: alternating probe dev/comb normal x3 (warm 2), weak x3; suite on dev; BODY/VERDICT
+heartbeat: 2026-12-24T18:23:08Z
+running (long, ~1h45): /root/probe_run.sh (in wip qa-btn-search2/probe_run.sh) = probe dev vs comb alternating normal x3 (taskset 0,1, warm 2) then weak x3 (warm 1); suites comb/dev test/text_book test/search -j2 on cores 2,3 (qa-btn-search2/suites.sh)
