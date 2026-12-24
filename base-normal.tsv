@@ -1,0 +1,81 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	38.5	search open	cold	0	116.6	116.6		32.8	21	21	21		10410.0	779.7	0	128	33052	14624	
+normal	1	38.5	search open	warm	1	129.3	129.3		30.2	22	22	22		10410.0	794.8	0	0	32904	14519	
+normal	1	38.5	search open	warm	2	120.3	120.3		24.0	22	22	22		10380.0	794.1	0	0	32984	14574	
+normal	1	38.5	search open	builds	3	120.7	120.7		29.0	22	22	22	6253	11110.0	795.9	0	0	32891	14502	
+normal	1	38.5	search type key	cold	0	242.2	242.2		138.0	17	17	17		9540.0	796.1	0	0	32953	14461	
+normal	1	38.5	search type key	warm	1	263.5	263.5		108.0	17	17	17		8970.0	796.6	0	0	33013	14616	
+normal	1	38.5	search type key	warm	2	261.2	261.2		30.5	17	17	17		9470.0	796.7	0	0	33037	14605	
+normal	1	38.5	search type key	builds	3	181.6	323.0		23.7	18	18	18	1749	9010.0	797.4	0	0	32971	14601	
+normal	1	38.5	scope type first letter	cold	0	193.3	193.3		23.7	19	19	19		10180.0	797.5	0	0	32721	14607	
+normal	1	38.5	scope type first letter	warm	1	265.8	265.8	11497.4	31.2	18	18	18		8610.0	798.8	0	0	25394	11341	
+normal	1	38.5	scope type first letter	warm	2	177.3	177.3		20.0	19	19	19		8970.0	800.2	0	0	32763	14650	
+normal	1	38.5	scope type first letter	builds	3	204.0	204.0	8767.6	121.7	19	19	19	2094	8940.0	800.8	0	0	19258	8537	
+normal	1	38.5	scope type next letter	cold	0	220.6	220.6	9023.6	32.1	20	20	20		8930.0	807.7	0	0	19913	8872	
+normal	1	38.5	scope type next letter	warm	1	250.0	250.0	12457.9	117.3	20	20	20		9230.0	818.6	0	0	27353	12254	
+normal	1	38.5	scope type next letter	warm	2	210.7	210.7	10283.8	97.5	20	20	20		8360.0	819.3	0	0	22689	10141	
+normal	1	38.5	scope type next letter	builds	3	220.1	220.1		104.8	20	20	20	2475	9330.0	821.4	0	0	32663	14617	
+normal	1	38.5	search submit	cold	0	205.9	429.8	2107.8	32.1	5	5	5		2360.0	876.1	0	140	5515	2367	
+normal	1	38.5	search submit	warm	1	139.9	262.0	2845.6	31.2	6	6	6		2880.0	880.4	0	24	6950	3086	
+normal	1	38.5	search submit	warm	2	149.3	259.7	2593.5	75.3	6	6	6		2760.0	883.1	0	48	6330	2793	
+normal	1	38.5	search submit	builds	3	162.2	284.1	2014.2	46.8	6	6	6	8590	3070.0	883.4	0	56	4987	2214	
+normal	1	38.5	search submit large	cold	0	178.0	394.0		58.3	6	6	6		4080.0	901.0	0	52	33155	14873	
+normal	1	38.5	search submit large	warm	1	164.2	164.2		40.1	6	6	6		3980.0	904.6	0	20	33010	14774	
+normal	1	38.5	search submit large	warm	2	119.2	236.2		47.0	6	6	6		3900.0	904.8	0	56	32874	14778	
+normal	1	38.5	search submit large	builds	3	271.1	426.7		88.0	5	5	5	7946	4150.0	906.1	0	52	32985	14828	
+normal	1	38.5	search scroll to end	cold	0	122.8	352.7		34.3	10	10	10		5720.0	906.3	0	8	33138	14826	
+normal	1	38.5	search scroll to end	warm	1	135.6	135.6		135.3	10	10	10		5790.0	908.4	0	40	32844	14602	
+normal	1	38.5	search scroll to end	warm	2	144.8	144.8		27.1	10	10	10		5450.0	915.0	0	12	32984	14698	
+normal	1	38.5	search scroll to end	builds	3	135.8	224.7	4095.7	22.9	11	11	11	5142	4680.0	917.8	0	36	9578	4213	
+normal	1	38.5	search facet click	cold	0	150.3	397.6		53.2	6	6	6		4080.0	932.7	0	36	33369	14874	
+normal	1	38.5	search facet click	warm	1	117.3	381.8		43.3	6	6	6		4130.0	934.0	0	12	33131	14829	
+normal	1	38.5	search facet click	warm	2	158.0	287.4		43.1	5	5	5		3890.0	933.4	0	48	32992	14777	
+normal	1	38.5	search facet click	builds	3	170.7	283.7		38.3	5	5	5	8459	3750.0	934.9	0	40	33068	14845	
+normal	1	38.5	search sort order	cold	0	126.7	341.4		55.1	6	6	6		4130.0	944.8	0	32	33181	14848	
+normal	1	38.5	search sort order	warm	1	133.4	242.9		46.6	6	6	6		4170.0	944.8	0	36	32883	14718	
+normal	1	38.5	search sort order	warm	2	158.7	276.3		36.1	6	6	6		4290.0	946.6	0	12	32976	14770	
+normal	1	38.5	search sort order	builds	3	130.7	252.7		65.0	5	5	5	11198	4000.0	945.4	0	16	32747	14597	
+normal	1	38.5	search open result	cold	0	138.1	560.8		76.5	10	10	10		6380.0	988.5	0	76	34800	14690	
+normal	1	38.5	search open result	warm	1	123.0	542.3		45.1	10	10	10		6210.0	987.1	0	20	33021	14806	
+normal	1	38.5	search open result	warm	2	144.3	553.0		47.2	10	10	10		6170.0	986.4	0	20	32820	14763	
+normal	1	38.5	search open result	builds	3	136.1	571.8		68.2	10	10	10	4599	6390.0	986.8	0	56	32659	14724	
+normal	2	37.0	search open	cold	0	132.9	132.9		40.4	21	21	21		10400.0	786.9	0	116	32335	14512	
+normal	2	37.0	search open	warm	1	132.2	132.2		36.0	21	21	21		10460.0	796.1	0	0	32452	14497	
+normal	2	37.0	search open	warm	2	110.3	110.3		28.8	22	22	22		10670.0	795.9	0	0	32400	14460	
+normal	2	37.0	search open	builds	3	113.9	113.9		25.0	22	22	22	6253	10970.0	796.8	0	0	32382	14466	
+normal	2	37.0	search type key	cold	0	200.6	200.6		21.9	17	17	17		9500.0	796.3	0	0	32621	14562	
+normal	2	37.0	search type key	warm	1	159.2	289.9		50.0	18	18	18		9680.0	796.7	0	0	32587	14515	
+normal	2	37.0	search type key	warm	2	175.0	296.6		28.1	18	18	18		9620.0	797.6	0	0	32642	14554	
+normal	2	37.0	search type key	builds	3	264.0	264.0		37.8	17	17	17	1656	8820.0	798.3	0	0	32693	14596	
+normal	2	37.0	scope type first letter	cold	0	231.0	231.0		23.9	19	19	19		10560.0	799.4	0	0	32682	14595	
+normal	2	37.0	scope type first letter	warm	1	180.9	180.9		21.3	19	19	19		10440.0	799.2	0	0	32642	14568	
+normal	2	37.0	scope type first letter	warm	2	241.3	241.3		142.5	19	19	19		10540.0	799.8	0	0	32462	14502	
+normal	2	37.0	scope type first letter	builds	3	184.9	184.9		29.4	19	19	19	2094	10450.0	799.8	0	0	32666	14593	
+normal	2	37.0	scope type next letter	cold	0	247.1	247.1		43.0	20	20	20		10670.0	806.8	0	0	32521	14516	
+normal	2	37.0	scope type next letter	warm	1	283.6	283.6		42.1	20	20	20		11050.0	808.9	0	0	32605	14584	
+normal	2	37.0	scope type next letter	warm	2	261.2	261.2		38.8	20	20	20		11120.0	809.1	0	0	32575	14561	
+normal	2	37.0	scope type next letter	builds	3	201.5	201.5		20.7	20	20	20	2476	10420.0	809.4	0	0	32693	14609	
+normal	2	37.0	search submit	cold	0	375.5	637.1		129.7	5	5	5		4490.0	862.9	0	124	33536	15033	
+normal	2	37.0	search submit	warm	1	149.5	280.4		37.9	6	6	6		4380.0	871.6	0	28	32912	14826	
+normal	2	37.0	search submit	warm	2	161.3	316.5		40.4	6	6	6		4420.0	872.8	0	56	32868	14775	
+normal	2	37.0	search submit	builds	3	145.4	287.7		63.1	6	6	6	8583	4420.0	873.2	0	64	32818	14757	
+normal	2	37.0	search submit large	cold	0	281.9	492.8		126.6	6	6	6		4580.0	887.8	0	40	33041	14872	
+normal	2	37.0	search submit large	warm	1	146.1	273.9		61.6	6	6	6		4510.0	887.6	0	48	32795	14706	
+normal	2	37.0	search submit large	warm	2	173.5	307.0		68.1	6	6	6		4500.0	887.9	0	28	32856	14747	
+normal	2	37.0	search submit large	builds	3	170.5	340.4		125.8	6	6	6	8722	4320.0	891.5	0	52	32904	14807	
+normal	2	37.0	search scroll to end	cold	0	137.2	391.9		36.8	10	10	10		5910.0	890.8	0	44	33039	14861	
+normal	2	37.0	search scroll to end	warm	1	118.4	377.3	11287.6	33.3	10	10	10		5740.0	894.2	0	40	24950	11185	
+normal	2	37.0	search scroll to end	warm	2	111.0	207.7		27.2	10	10	10		5600.0	862.3	0	12	32837	14702	
+normal	2	37.0	search scroll to end	builds	3	130.8	130.8		29.1	10	10	10	4386	5720.0	902.9	0	40	32842	14686	
+normal	2	37.0	search facet click	cold	0	137.6	364.3		44.5	7	7	7		4160.0	923.1	0	36	33254	14903	
+normal	2	37.0	search facet click	warm	1	139.6	381.2		31.1	6	6	6		4210.0	923.6	0	44	33097	14909	
+normal	2	37.0	search facet click	warm	2	158.8	391.9		31.5	6	6	6		4270.0	935.1	0	40	33315	14995	
+normal	2	37.0	search facet click	builds	3	162.5	278.9		39.4	5	5	5	8459	3790.0	908.0	0	32	33078	14834	
+normal	2	37.0	search sort order	cold	0	117.8	345.8		38.6	6	6	6		4230.0	932.9	0	48	33346	14833	
+normal	2	37.0	search sort order	warm	1	130.8	246.2		52.9	6	6	6		4170.0	933.9	0	44	33075	14782	
+normal	2	37.0	search sort order	warm	2	145.3	263.0		46.8	5	5	5		3880.0	933.8	0	36	33160	14809	
+normal	2	37.0	search sort order	builds	3	165.9	280.6		36.0	5	5	5	11091	3860.0	934.0	0	40	33175	14830	
+normal	2	37.0	search open result	cold	0	137.5	569.0		72.4	10	10	10		6200.0	967.5	0	60	35125	14837	
+normal	2	37.0	search open result	warm	1	128.8	517.1		57.7	10	10	10		5930.0	969.8	0	52	33074	14777	
+normal	2	37.0	search open result	warm	2	149.8	530.1		36.9	10	10	10		6260.0	971.6	0	52	33165	14841	
+normal	2	37.0	search open result	builds	3	118.6	496.8		80.8	10	10	10	5248	5940.0	972.1	0	16	33124	14811	

@@ -1,0 +1,31 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+weak	1	197.5	search open	cold	0	827.0	827.0	14187.7	200.0	10	10	10		4450.0	780.2	0	88	21097	7415	
+weak	1	197.5	search open	warm	1	2106.7	2106.7		802.3	11	11	11		5130.0	788.0	0	0	21326	7392	
+weak	1	197.5	search open	warm	2	2182.2	2182.2		107.5	10	10	10		4860.0	788.1	0	0	22751	8179	
+weak	1	197.5	search type key	cold	0	2494.4	2494.4	11851.4	179.4	9	9	9		4300.0	788.9	0	4	15703	5131	
+weak	1	197.5	search type key	warm	1	2313.0	2313.0	11961.8	172.0	9	9	9		4250.0	788.6	0	4	16304	5353	
+weak	1	197.5	search type key	warm	2	2609.8	2609.8	11465.1	123.3	9	9	9		4210.0	794.0	0	0	14967	4912	
+weak	1	197.5	scope type first letter	cold	0	2881.4	2881.4	11397.7	181.7	9	9	9		4540.0	796.3	0	0	13420	4042	
+weak	1	197.5	scope type first letter	warm	1	2717.9	2717.9		109.9	9	9	9		4650.0	796.4	0	0	23450	8544	
+weak	1	197.5	scope type first letter	warm	2	2587.0	2587.0	13993.2	188.1	9	9	9		4670.0	796.2	0	0	19328	6785	
+weak	1	197.5	scope type next letter	cold	0	2896.7	2896.7		187.6	9	9	9		4930.0	806.4	0	0	23460	8656	
+weak	1	197.5	scope type next letter	warm	1	2983.9	2983.9	10727.5	119.9	8	8	8		4140.0	806.0	0	0	13055	4124	
+weak	1	197.5	scope type next letter	warm	2	3283.3	3283.3	14195.5	197.6	8	8	8		4440.0	807.6	0	0	20133	7373	
+weak	1	197.5	search submit	cold	0	3497.2	3497.2	9896.1	316.1	3	3	3		2590.0	862.0	0	136	16241	6407	
+weak	1	197.5	search submit	warm	1	2717.6	2717.6	7141.8	200.4	3	3	3		2120.0	859.5	0	64	11057	4334	
+weak	1	197.5	search submit	warm	2	2705.0	2705.0	8689.6	205.0	3	3	3		2230.0	859.6	0	64	14344	5793	
+weak	1	197.5	search submit large	cold	0	3006.1	3006.1		1085.8	5	5	5		3500.0	891.4	0	60	24530	10378	
+weak	1	197.5	search submit large	warm	1	2900.6	2900.6		275.7	3	3	3		2960.0	855.8	0	100	29422	12476	
+weak	1	197.5	search submit large	warm	2	2695.0	2695.0	8479.3	872.3	3	3	3		2230.0	874.8	0	64	13107	5239	
+weak	1	197.5	search scroll to end	cold	0	2710.5	2710.5	10405.5	89.1	3	3	3		2360.0	876.3	0	32	17918	7335	
+weak	1	197.5	search scroll to end	warm	1	2818.7	2818.7		92.7	3	3	3		2890.0	879.0	0	32	29918	12704	
+weak	1	197.5	search scroll to end	warm	2	2798.6	2798.6	12005.9	98.1	3	3	3		2610.0	880.4	0	32	21027	8694	
+weak	1	197.5	search facet click	cold	0	3502.7	3502.7		207.9	2	2	2		2790.0	895.3	0	4	30690	13162	
+weak	1	197.5	search facet click	warm	1	3604.6	3604.6	14296.0	227.1	2	2	2		2610.0	898.1	0	4	26479	11339	
+weak	1	197.5	search facet click	warm	2	3405.4	3405.4	4327.5	215.3	2	2	2		1750.0	900.4	0	60	5031	1769	
+weak	1	197.5	search sort order	cold	0	2605.2	2605.2	12829.7	190.9	3	3	3		2570.0	903.5	0	64	23241	9678	
+weak	1	197.5	search sort order	warm	1	2815.0	2815.0	6152.7	192.7	3	3	3		2080.0	903.7	0	68	8540	3216	
+weak	1	197.5	search sort order	warm	2	2721.8	2721.8	5421.2	880.6	3	3	3		2010.0	904.0	0	68	5321	1960	
+weak	1	197.5	search open result	cold	0	2992.7	2992.7	11389.6	220.9	7	7	7		3710.0	915.9	6080	68	16498	5803	
+weak	1	197.5	search open result	warm	1	2801.1	2801.1		115.1	7	7	7		4130.0	915.8	0	40	25826	10217	
+weak	1	197.5	search open result	warm	2	1089.7	2903.6		1005.1	13	13	13		5390.0	920.8	0	48	14456	5336	

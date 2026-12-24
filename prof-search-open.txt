@@ -1,0 +1,83 @@
+samples=14433 period=1.0ms window=112.0s
+--- inclusive, package:otzaria
+      43ms _RtlTextFieldState._setCursorVisible  package:otzaria/widgets/text/rtl_text_field.dart
+      43ms _RtlTextFieldState._onBlinkTick  package:otzaria/widgets/text/rtl_text_field.dart
+      34ms SessionContextSnapshot.record  package:otzaria/app_report/services/session_context_snapshot.dart
+      34ms start.<anonymous closure>  package:otzaria/app_report/services/session_context_snapshot.dart
+      33ms SessionContextSnapshot._defaultCapture  package:otzaria/app_report/services/session_context_snapshot.dart
+      33ms _defaultCapture._defaultCapture  package:otzaria/app_report/services/session_context_snapshot.dart
+      28ms _FrameStatsOverlayState._activeContext  package:otzaria/core/diagnostics/frame_stats_overlay.dart
+      28ms _activeContext._activeContext  package:otzaria/core/diagnostics/frame_stats_overlay.dart
+      23ms _diagnosticsContext  package:otzaria/app.dart
+      23ms <anonymous closure>.<anonymous closure>  package:otzaria/app.dart
+      14ms _RenderScrollbarGutter._layoutChild  package:otzaria/widgets/feedback/app_scrollbar.dart
+      14ms _RenderScrollbarGutter.performLayout  package:otzaria/widgets/feedback/app_scrollbar.dart
+      14ms describeAppContext  package:otzaria/core/diagnostics/app_context_snapshot.dart
+      11ms RenderWindowCaptionHitTestScope.hitTest  package:otzaria/core/windowing/window_caption_hit_test.dart
+       6ms TabSwipeLog.of  package:otzaria/tabs/utils/tab_swipe_log.dart
+       5ms PluginRuntimeDispatcher.describeForegroundResources  package:otzaria/plugins/services/plugin_runtime_dispatcher.dart
+       4ms _FrameStatsOverlayState._activeWindow  package:otzaria/core/diagnostics/frame_stats_overlay.dart
+       4ms RenderWindowCaptionHitTestScope._isLiveAt  package:otzaria/core/windowing/window_caption_hit_test.dart
+       3ms build.<anonymous closure>  package:otzaria/widgets/controls/segmented_control.dart
+       3ms _RtlTextFieldState.build  package:otzaria/widgets/text/rtl_text_field.dart
+       3ms RecentBookOpens.collect  package:otzaria/app_report/services/recent_book_opens.dart
+       3ms InputFocusDiagnostics._onFocusChanged  package:otzaria/app_report/services/input_focus_diagnostics.dart
+       2ms NavRailItem.build  package:otzaria/widgets/navigation/nav_rail_item.dart
+       2ms SemanticModelCatalog.SemanticModelCatalog.parse  package:otzaria/semantic_search/models/semantic_model_catalog.dart
+       2ms AppSegmentedControl._fitOf  package:otzaria/widgets/controls/segmented_control.dart
+       2ms AppSegmentedControl._fullLabelsFit  package:otzaria/widgets/controls/segmented_control.dart
+       2ms _fullLabelsFit.<anonymous closure>  package:otzaria/widgets/controls/segmented_control.dart
+       2ms AppSegmentedControl._labelFits  package:otzaria/widgets/controls/segmented_control.dart
+       2ms UserStateDatabase._runWriteBatch  package:otzaria/core/user_state/user_state_database.dart
+       2ms UserStateDatabase._retryAfterRecovery  package:otzaria/core/user_state/user_state_database.dart
+       2ms UserStateDatabase.runOnWriteConnection  package:otzaria/core/user_state/user_state_database.dart
+       2ms UserStateDatabase._onWriteConnection  package:otzaria/core/user_state/user_state_database.dart
+       2ms _runWriteBatch.<anonymous closure>  package:otzaria/core/user_state/user_state_database.dart
+       2ms InputFocusDiagnostics.describeFocus  package:otzaria/app_report/services/input_focus_diagnostics.dart
+       2ms describeFocus.<anonymous closure>  package:otzaria/app_report/services/input_focus_diagnostics.dart
+       1ms _OtzariaSearchFieldState._onFocusChange  package:otzaria/widgets/text/otzaria_search_field.dart
+       1ms _OtzariaSearchFieldState._focusIsOutsideWindow  package:otzaria/widgets/text/otzaria_search_field.dart
+       1ms MainWindowScreenState._closeRootOverlayRoutes  package:otzaria/navigation/view/main_window_screen.dart
+       1ms _buildNavRailItem.<anonymous closure>  package:otzaria/navigation/view/main_window_screen.dart
+       1ms MainWindowScreenState._onNavTap  package:otzaria/navigation/view/main_window_screen.dart
+       1ms MainWindowScreenState._handleSearchTabOpen  package:otzaria/navigation/view/main_window_screen.dart
+       1ms AppSegmentedControl._build  package:otzaria/widgets/controls/segmented_control.dart
+       1ms AppSegmentedControl._segments  package:otzaria/widgets/controls/segmented_control.dart
+       1ms tooltipRepeatsLabel  package:otzaria/widgets/controls/contained_tooltip.dart
+       1ms _comparable  package:otzaria/widgets/controls/contained_tooltip.dart
+       1ms SemanticCatalogStore.refresh  package:otzaria/semantic_search/repository/semantic_catalog_store.dart
+       1ms _loadCatalog.<anonymous closure>  package:otzaria/semantic_search/repository/semantic_search_repository.dart
+       1ms SemanticCatalogStore.load  package:otzaria/semantic_search/repository/semantic_catalog_store.dart
+       1ms EdgeScrollbarBehavior._isTextFieldScrollable  package:otzaria/widgets/feedback/edge_scrollbar_behavior.dart
+       1ms _isTextFieldScrollable.<anonymous closure>  package:otzaria/widgets/feedback/edge_scrollbar_behavior.dart
+--- exclusive
+   10625ms _EventHandler._sendData  dart:io-patch/eventhandler_patch.dart
+     648ms [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7  
+     586ms _RandomAccessFileOpsImpl.read  dart:io-patch/file_patch.dart
+     276ms _File._open  dart:io-patch/file_patch.dart
+     201ms _Directory._fillWithDirectoryListing  dart:io-patch/directory_patch.dart
+     188ms _EventHandler._timerMillisecondClock  dart:io-patch/eventhandler_patch.dart
+      82ms _RawReceivePort._handleMessage  dart:isolate-patch/isolate_patch.dart
+      68ms Object.runtimeType  dart:core-patch/object_patch.dart
+      66ms _GrowableList._allocateData  dart:core-patch/growable_array.dart
+      66ms _RandomAccessFileOpsImpl.close  dart:io-patch/file_patch.dart
+      44ms PlatformDispatcher._scheduleFrame  dart:ui/platform_dispatcher.dart
+      42ms ComponentElement.visitChildren  package:flutter/src/widgets/framework.dart
+      42ms Zone.runUnaryGuarded  dart:async/zone.dart
+      41ms _GrowableList._GrowableList  dart:core-patch/growable_array.dart
+      36ms __munmap  
+      32ms _DepthFirstElementTreeIterator._collectChildren  package:flutter_test/src/tree_traversal.dart
+      30ms _RandomAccessFileOpsImpl.length  dart:io-patch/file_patch.dart
+      29ms _Timer._compareTo  dart:isolate-patch/timer_impl.dart
+      27ms SingleChildRenderObjectElement.visitChildren  package:flutter/src/widgets/framework.dart
+      26ms _Timer._runTimers  dart:isolate-patch/timer_impl.dart
+      26ms Stopwatch._now  dart:core-patch/stopwatch_patch.dart
+      24ms start.<anonymous closure>  file:///tmp/w/base/integration_test/support/action_probe.dart
+      24ms _NativeParagraph.__paint$Method$FfiNative  dart:ui/text.dart
+      23ms bindUnaryCallback.<anonymous closure>  dart:async/zone.dart
+      23ms dart.developer._reportTaskEvent  dart:developer-patch/timeline.dart
+      22ms _Timer._queueFromTimeoutEvent  dart:isolate-patch/timer_impl.dart
+      19ms bindUnaryCallbackGuarded.<anonymous closure>  dart:async/zone.dart
+      17ms _GrowableList.add  dart:core-patch/growable_array.dart
+      15ms __open64  
+      15ms Map.Map._fromLiteral  dart:core-patch/map_patch.dart
