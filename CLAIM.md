@@ -4,3 +4,9 @@ worker: U10
 what: btn-click300e per notes/btn-click300e.md (step 1 reason of lost double clicks, step 2 look-only first click, step 3 proof)
 instructions: WORKER.md + notes/round24.md + notes/btn.md s0 + notes/btn-click300e.md
 wip: wip/fix-btn-click300e (none yet)
+progress 2026-12-24T22:05:17Z:
+- env ready (probe setup, flutter 3.50.1 /opt/flutter, library v44 no index in ~/.cache/otzaria-real-library)
+- plan: keep dev's recognizers (DoubleTap + InkWell tap = preview after the window, as today); add only an immediate selected LOOK at click-1 pointer-up (no own timer). Base = upstream/dev 6bd20bed1; 300d rebased locally as reference only.
+- step 1 instrumentation: xdo300_test.dart scenario logs every pointer down/up dispatch (Timeline us) + event timeStamp + frames >30 ms -> /tmp/xdo/events.log (copied to xdo-<tag>.events)
+- running: dev profile build (bash /root/w/xdo/build.sh /root/w/dev)
+next: implement look-only change on perf/first-tap-look-btn-click300e, build, xdo runs weak dev/branch interleaved, classify losses (a/b/c)
