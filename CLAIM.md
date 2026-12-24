@@ -14,3 +14,4 @@ wip: wip/fix-p24-reader ce11624c3 (2 commits on upstream/dev ce68e5272: test bad
 done so far: count test fails on dev (21/21 reads) passes on branch (0/0); no new conflicts vs PRs 7939 7528 6319 6220 3036
 running: /tmp/runprobe.sh (real DB probe 5 runs x 4 configs, dev vs branch)
 next: related tests branch vs base (test/text_book), BODY/VERDICT, prbody/p24-reader-fix
+done: prbody/p24-reader-fix 31b052be3 (branch perf/content-window-edges-p24-reader @ ce11624c3) 2026-12-24T05:38:50Z
