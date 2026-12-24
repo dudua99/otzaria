@@ -11,3 +11,4 @@ update 2026-12-24T09:35:31Z:
 done so far: probe env + library v44 + flutter 3.50.1 ready in container; scenario integration_test/action_probe/reader_test.dart (local, will be pushed to wip)
 next: baseline run normal --count-builds (open text book / font bigger / nikud toggle / next chapter), then find waste by widget type
 running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/reader_test.dart --cpu normal --runs 2 --count-builds --out base-normal.tsv
+heartbeat: 2026-12-24T09:50:32Z (loop)
