@@ -22,3 +22,4 @@ progress 2026-12-24T22:54:32Z: wip 776ab52
 - big finding for next: switch per-book rebuilds 8,225 widgets incl. reader+library behind settings (58 BlocBuilder<SettingsBloc> w/o buildWhen; list in VERDICT)
 next: B results -> commits (test, change) on perf/settings-btn-settings1 -> push -> prbody; maybe library tab late pass (_defaultLibraryPath setState unused in build)
 heartbeat: 2026-12-24T23:00:47Z (loop)
+heartbeat: 2026-12-24T23:15:49Z (loop)
