@@ -16,3 +16,4 @@ next: suite counts, ui_lint, merge-tree vs #8046 etc, probe numbers (needs real 
 heartbeat: 2026-12-24T13:31:28Z (loop)
 2026-12-24T13:43:24Z before probe done (normal, 5 runs): switch preview content warm 591 ms med / cold 602; after build running (/tmp/w/probe-run.sh /home/user/mafter after)
 heartbeat: 2026-12-24T13:46:29Z (loop)
+heartbeat: 2026-12-24T14:01:31Z (loop)
