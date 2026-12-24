@@ -14,3 +14,8 @@ heartbeat: 2026-12-24T05:30:11Z wip: wip/fix-p24-ci 27e199f61
 - shard0 local: 595 files 426s wall, sum(load)=638s sum(body)=1035s; top40 files = 565s body
 - win 1: test/design_system/ui_lint_pending_test.dart spawns 'dart tool/ui_lint_cli.dart' 3x, each ~10s JIT from source; compile kernel once (4.2s) + dill runs 0.24s each. Also runs in Analyze job (dart test).
 next: time ui_lint_pending before/after 5x; finish full1-4 analysis; look at other subprocess tests (swap_recovery_guard, lockfile_workflow, perf_probe report, plugin_bridge_adapter)
+heartbeat: 2026-12-24T05:51:52Z
+- win1 measured: ui_lint_pending_test flutter test body median 21.3s -> 4.3s (5x each), wall 27.6 -> 10.1; dart test 22.8 -> 5.5; mutation (--check exits 0) caught. wip/fix-p24-ci has the commit.
+- win2 measured: Analyze job hook steps (3 dart run + dart test design) cold 77.5s -> 34s with .dart_tool/hooks_runner/shared cache restored (3x each). Plan: add the shards' cache step to Analyze (flutter_tests.yml, 5 lines, separate branch)
+- rejected: --experimental-faster-testing (94 vs 68s/100 files), -j6/-j8 (=j4), dart instead of dart run (moves hooks to first flutter test, net 0)
+next: branches + prbody/p24-ci-fix
