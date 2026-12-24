@@ -31,3 +31,9 @@ B. One menu child with a fixed-extent list inside. This replaces scrolling, scro
 8. Weak + normal, interleaved, 4+4 launches: "links submenu" for 946 / 165 / 59 links, plus right click → main menu and "מפרשים" (must not get worse).
 
 Push scenario, scripts and each finished TSV to wip before the next run. Branch perf/links-submenu-lazy-btn-links. Result prbody/btn-links-fix: VERDICT.md (first line READY / PARTIAL / SCOUT DONE), BODY.md (Hebrew, short, for the maintainers). `Refs #1692`. No PR, no comments.
+
+## Added 00:05 (25.12) - for the QA of btn-links (coordinator)
+perf/context-menu-panel-once-btn-readerA2 @ 17eb8f082 (prbody/btn-readerA2-fix, same package, +9 net: the panel of every context menu is built once instead of twice) goes out in the SAME PR. I read the diff: the position code and the fields are unchanged, the panel does not depend on its final place. QA of both together, on one branch perf/context-menu-btn-links-qa = btn-links + the 2 commits of readerA2:
+- Its own series was not interleaved and the reaction times came out higher (normal 101 -> 118 ms, weak 116 -> 153 ms, "noise"). Settle it: interleaved dev / branch, 8 launches a side, weak and normal, right click on a line in בראשית: reaction, content, ui_cpu, longest frame. Worse in the median AND the minimum = NOT READY.
+- Window made smaller while the menu is open and a deferred entry arrives after that: the menu's maximum height was computed again on dev at the second build. Same result on the branch, or the menu closes on both.
+- Theme change with the menu open; menu near each of the 4 edges; touch (placeMenuAwayFromFinger); a menu with a deferred entry; opening a second menu while the first is open; the region disposed while the post-frame callback waits (no use of a disposed ValueNotifier).
