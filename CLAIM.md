@@ -40,3 +40,6 @@ progress 2026-12-24T11:02:44Z:
 - scope filter typing: author LIKE < 1 ms on v44 (1180 authors); UI block at baseline.
 running: base-normal (10 actions, 2 launches, --count-builds); next: weak 1 launch, then prbody/btn-search-fix SCOUT DONE
 heartbeat: 2026-12-24T11:07:34Z (loop)
+progress 2026-12-24T11:18:21Z: wip 1e2e9fb has VERDICT.md/BODY.md drafts (SCOUT DONE), FILES.tsv, ACTIONS.tsv, TABLE-normal.md, profiles.
+running: weak run (search_test.dart, --cpu weak --runs 1 --warm 2 --out /tmp/w/ap/base-weak.tsv)
+next: add TABLE-weak.md, push prbody/btn-search-fix (orphan: VERDICT.md, BODY.md, FILES.tsv, ACTIONS.tsv, tables, scenarios/)
