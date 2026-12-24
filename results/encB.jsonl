@@ -1,0 +1,9 @@
+{"cand": ["QT_8bit", 8, "none", false, "cov", 0], "bytes": 256, "mse": 6.039077220520994e-07, "ratio_vs_sq8_today": 0.3843969053320601, "sec": 41.4}
+{"cand": ["QT_8bit", 8, "none", true, "cov", 0], "bytes": 256, "mse": 3.3627935636104667e-07, "ratio_vs_sq8_today": 0.21404717838844198, "sec": 35.0}
+{"cand": ["QT_8bit", 8, "rand", false, "cov", 0], "bytes": 256, "mse": 2.5550090754222765e-07, "ratio_vs_sq8_today": 0.16263040623993244, "sec": 20.6}
+{"cand": ["QT_8bit", 8, "rand", true, "cov", 0], "bytes": 256, "mse": 1.91298411778007e-07, "ratio_vs_sq8_today": 0.12176449281445047, "sec": 17.2}
+{"cand": ["QT_8bit", 8, "rand", true, "aniso", 4.0], "bytes": 256, "mse": 2.3897999312794127e-07, "ratio_vs_sq8_today": 0.15211458049005133, "sec": 12.5}
+{"cand": ["QT_8bit", 8, "none", false, "aniso", 4.0], "bytes": 256, "mse": 6.209813250279694e-07, "ratio_vs_sq8_today": 0.39526452617401797, "sec": 12.5}
+{"cand": ["QT_6bit", 6, "rand", true, "cov", 0], "bytes": 192, "mse": 3.111441174041829e-06, "ratio_vs_sq8_today": 1.9804819755579297, "sec": 17.2}
+{"cand": ["QT_6bit", 6, "rand", false, "cov", 0], "bytes": 192, "mse": 2.724341356952209e-06, "ratio_vs_sq8_today": 1.7340867626631036, "sec": 17.8}
+{"cand": ["QT_6bit", 6, "rand", true, "aniso", 4.0], "bytes": 192, "mse": 3.932025265385164e-06, "ratio_vs_sq8_today": 2.5027968487727588, "sec": 16.3}

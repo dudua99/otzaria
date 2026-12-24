@@ -1,0 +1,5 @@
+{"cand": ["QT_8bit", "minmax", 0.0, false, "none"], "bytes": 256, "zstd10_ratio": 0.9207, "zstd10_ratio_transposed_per_list": 0.9184}
+{"cand": ["QT_8bit", "minmax", 0.0, false, "rand"], "bytes": 256, "zstd10_ratio": 0.9151, "zstd10_ratio_transposed_per_list": 0.9133}
+{"cand": ["QT_6bit", "minmax", 0.0, false, "rand"], "bytes": 192, "zstd10_ratio": 0.96, "zstd10_ratio_transposed_per_list": null}
+{"cand": ["QT_4bit", "minmax", 0.0, false, "rand"], "bytes": 128, "zstd10_ratio": 0.7989, "zstd10_ratio_transposed_per_list": null}
+{"cand": ["B", "QT_8bit", "rand", "cov"], "bytes": 256, "zstd10_ratio": 0.9151}

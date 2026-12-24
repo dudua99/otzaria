@@ -129,7 +129,7 @@ if stage == 'encB':
         t = time.time(); dec, cs = smart_encode(*c); b = bound(dec)
         log('encB', {'cand': list(c), 'bytes': cs, 'mse': b, 'ratio_vs_sq8_today': b / b0, 'sec': round(time.time() - t, 1)})
 QTB = {8: 'QT_8bit', 6: 'QT_6bit', 4: 'QT_4bit'}
-def mixed(budget_bytes, rot='pca', smart=True, sweeps=3, X=U, Tr=None, resid=False):
+def mixed(budget_bytes, rot='pca', smart=True, sweeps=3, X=U, Tr=None, resid=False, inner_rand=False):
     """C: after a rotation, each dimension its own FAISS width (8/6/4), dims grouped into side-by-side FAISS SQs."""
     Tr = T if Tr is None else Tr
     R = ROT[rot]; Xr = X @ R; Trr = Tr @ R
@@ -143,8 +143,13 @@ def mixed(budget_bytes, rot='pca', smart=True, sweeps=3, X=U, Tr=None, resid=Fal
         j = int(np.argmax(gain))
         if gain[j] <= 0: break
         bits[j] += 2; budget -= 2
-    perm = np.concatenate([np.where(bits == b)[0] for b in (8, 6, 4)])
     groups = [(b, np.where(bits == b)[0]) for b in (8, 6, 4) if (bits == b).any()]
+    if inner_rand:   # PCA decides the widths, then a seeded random rotation inside each width group spreads outliers
+        P = np.eye(d, dtype=np.float32)
+        for gi, (b, dims) in enumerate(groups):
+            qm, rr = np.linalg.qr(np.random.default_rng(100 + gi).standard_normal((len(dims), len(dims))))
+            P[np.ix_(dims, dims)] = (qm * np.sign(np.diag(rr))).astype(np.float32)
+        R = R @ P; Xr = Xr @ P; Trr = Trr @ P; Qf = Qf @ P; C = (Qf.T @ Qf) / len(Qf)
     vmin = np.zeros(d); vdiff = np.zeros(d); L = np.zeros(d); qs = []
     for b, dims in groups:
         q = faiss.ScalarQuantizer(len(dims), getattr(faiss.ScalarQuantizer, QTB[b])); q.train(np.ascontiguousarray(Trr[:, dims]))
@@ -216,7 +221,7 @@ if stage == 'recall':
 if stage == 'rabitq':
     dec0 = sq('QT_8bit')[0]; ref = recalls(dec0)
     for nb in (4, 5, 6, 7, 8):
-        for qb in (8, 0):
+        for qb in (8,):
             try:
                 ix = faiss.IndexRaBitQ(d, faiss.METRIC_INNER_PRODUCT, nb); ix.qb = qb
                 ix.train(np.ascontiguousarray(T)); ix.add(U)
@@ -228,16 +233,49 @@ if stage == 'rabitq':
             except Exception as e:
                 log('rabitq', {'cand': ['rabitq', nb, qb], 'error': str(e)[:200]})
 if stage == 'speed':
-    faiss.omp_set_num_threads(1); res = {}
-    for qt in ('QT_8bit', 'QT_6bit', 'QT_4bit', 'QT_8bit_uniform', 'QT_6bit_eden'):
-        try:
-            ix = faiss.IndexScalarQuantizer(d, getattr(faiss.ScalarQuantizer, qt), faiss.METRIC_INNER_PRODUCT); ix.train(np.ascontiguousarray(T)); ix.add(U)
-            qq = Q[test][:200]; ix.search(qq[:5], 80); t = time.time(); ix.search(qq, 80); ms = (time.time() - t) * 1000 / len(qq)
-            log('speed', {'qtype': qt, 'bytes': ix.code_size, 'ms_per_query_scan_of_%d_codes' % len(U): round(ms, 3), 'codes_per_ms': round(len(U) / ms)})
-        except Exception as e: log('speed', {'qtype': qt, 'error': str(e)[:200]})
-if stage == 'mixedR':
-    b0 = bound(sq('QT_8bit')[0])
-    for B in (176, 192, 200, 208, 224):
-        for rot in ('pca', 'rand'):
-            t = time.time(); dec, nb, split = mixed(B, rot, True, resid=True); b = bound(dec)
-            log('mixed', {'cand': ['mixed', B, rot, True, 3, 'resid'], 'split': split, 'bytes': nb, 'mse': b, 'ratio_vs_sq8_today': b / b0, 'sec': round(time.time() - t, 1)})
+    faiss.omp_set_num_threads(1)
+    for qt in ('QT_8bit', 'QT_6bit', 'QT_4bit'):
+        ix = faiss.IndexScalarQuantizer(d, getattr(faiss.ScalarQuantizer, qt), faiss.METRIC_INNER_PRODUCT); ix.train(np.ascontiguousarray(T)); ix.add(U)
+        qq = Q[test][:300]; ix.search(qq[:20], 80); ts = []
+        for rep in range(5):
+            t = time.time(); ix.search(qq, 80); ts.append((time.time() - t) * 1000 / len(qq))
+        log('speed2', {'qtype': qt, 'bytes': ix.code_size, 'opt': faiss.get_compile_options(), 'ms_per_query_95810_codes_runs': [round(x, 3) for x in ts], 'median': round(float(np.median(ts)), 3)})
+if stage == 'zstd':
+    import zstandard
+    z = zstandard.ZstdCompressor(level=10)
+    def zs(codes):
+        b = np.ascontiguousarray(codes).tobytes(); return len(z.compress(b)) / len(b)
+    for c in (('QT_8bit', 'minmax', 0.0, False, 'none'), ('QT_8bit', 'minmax', 0.0, False, 'rand'), ('QT_6bit', 'minmax', 0.0, False, 'rand'), ('QT_4bit', 'minmax', 0.0, False, 'rand')):
+        _, cs, q, codes = sq(*c)
+        # per list, transposed (A1 of size-vectors2) as well
+        tr = np.concatenate([codes[ulist == l].T.ravel() for l in sel]) if cs == 256 else None
+        log('zstd', {'cand': c, 'bytes': cs, 'zstd10_ratio': round(zs(codes), 4), 'zstd10_ratio_transposed_per_list': None if tr is None else round(zs(tr), 4)})
+    dec, cs = smart_encode('QT_8bit', 8, 'rand', False, 'cov', 0)
+    q = sq('QT_8bit', 'minmax', 0.0, False, 'rand')[2]; codes = q.compute_codes(np.ascontiguousarray((dec @ ROT['rand']).astype(np.float32)))
+    log('zstd', {'cand': ['B', 'QT_8bit', 'rand', 'cov'], 'bytes': 256, 'zstd10_ratio': round(zs(codes), 4)})
+if stage == 'filt2':
+    idx = np.where(FM)[0]; tF = topk(Q[test], U[idx], 80)
+    def fr(dec):
+        g = topk(Q[test], dec[idx], 80)
+        return {k: np.array([len(np.intersect1d(tF[i, :k], g[i, :k])) / k for i in range(len(g))]) for k in (10, 80)}
+    r0 = fr(sq('QT_8bit')[0])
+    for c in (['B', 'QT_8bit', 8, 'rand', False, 'cov', 0], ['sq', 'QT_8bit', 'minmax', 0.0, False, 'rand'], ['mixed', 232, 'pca', True], ['mixed', 240, 'pca', True], ['mixed', 224, 'pca', True]):
+        if c[0] == 'sq': dec = sq(*c[1:])[0]
+        elif c[0] == 'B': dec = smart_encode(*c[1:])[0]
+        else: dec = mixed(*c[1:])[0]
+        r = fr(dec); rec = {'cand': c, 'filter_windows': int(len(idx))}
+        for k in (10, 80):
+            dd = r[k] - r0[k]; rec[k] = {'today': round(float(r0[k].mean()), 4), 'cand': round(float(r[k].mean()), 4), 'diff': round(float(dd.mean()), 4), 'ci95': round(float(1.96 * dd.std(ddof=1) / np.sqrt(len(dd))), 4)}
+        log('filt2', rec)
+if stage == 'mixedPR':
+    b0 = bound(sq('QT_8bit')[0]); ref = recalls(sq('QT_8bit')[0])
+    idx = np.where(FM)[0]; tF = topk(Q, U[idx], 80); d0 = sq('QT_8bit')[0]; g0 = topk(Q, d0[idx], 80)
+    f0 = np.array([len(np.intersect1d(tF[i, :10], g0[i, :10])) / 10 for i in range(len(Q))])
+    for B in (224, 232, 240):
+        dec, nb, split = mixed(B, 'pca', True, inner_rand=True); b = bound(dec); r = recalls(dec)
+        g = topk(Q, dec[idx], 80); f = np.array([len(np.intersect1d(tF[i, :10], g[i, :10])) / 10 for i in range(len(Q))])
+        rec = {'cand': ['mixed', B, 'pca+inner-rand', True], 'split': split, 'bytes': nb, 'ratio_vs_sq8_today': b / b0}
+        for sp, m in (('dev', dev), ('test', test)):
+            rec[sp] = {k: [round(float((r[k][m] - ref[k][m]).mean()), 4), round(float(1.96 * (r[k][m] - ref[k][m]).std(ddof=1) / np.sqrt(m.sum())), 4)] for k in (10, 50, 80)}
+            ff = f[m] - f0[m]; rec[sp]['filt10'] = [round(float(ff.mean()), 4), round(float(1.96 * ff.std(ddof=1) / np.sqrt(m.sum())), 4)]
+        log('mixedPR', rec)

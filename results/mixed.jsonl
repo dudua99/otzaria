@@ -21,3 +21,18 @@
 {"cand": ["mixed", 224, "pca", false], "split": {"8": 137, "6": 110, "4": 9}, "bytes": 225, "mse": 4.212120074953418e-06, "ratio_vs_sq8_today": 2.681081666247441, "sec": 2.4}
 {"cand": ["mixed", 224, "rand", false], "split": {"8": 128, "6": 128, "4": 0}, "bytes": 224, "mse": 2.3351610707322834e-06, "ratio_vs_sq8_today": 1.486367297956079, "sec": 2.3}
 {"cand": ["mixed", 224, "pca", true], "split": {"8": 137, "6": 110, "4": 9}, "bytes": 225, "mse": 1.5804835129529238e-06, "ratio_vs_sq8_today": 1.00600298542802, "sec": 34.7}
+{"cand": ["mixed", 224, "rand", true], "split": {"8": 128, "6": 128, "4": 0}, "bytes": 224, "mse": 1.1733494602594874e-06, "ratio_vs_sq8_today": 0.7468556617626414, "sec": 36.4}
+{"cand": ["mixed", 240, "pca", false], "split": {"8": 192, "6": 64, "4": 0}, "bytes": 240, "mse": 4.074850494362181e-06, "ratio_vs_sq8_today": 2.5937073869515896, "sec": 2.3}
+{"cand": ["mixed", 240, "rand", false], "split": {"8": 192, "6": 64, "4": 0}, "bytes": 240, "mse": 1.4801931911279098e-06, "ratio_vs_sq8_today": 0.9421665946408759, "sec": 2.2}
+{"cand": ["mixed", 240, "pca", true], "split": {"8": 192, "6": 64, "4": 0}, "bytes": 240, "mse": 1.6198258663280285e-06, "ratio_vs_sq8_today": 1.0310450213776214, "sec": 43.5}
+{"cand": ["mixed", 240, "rand", true], "split": {"8": 192, "6": 64, "4": 0}, "bytes": 240, "mse": 6.687908467029047e-07, "ratio_vs_sq8_today": 0.42569604990880755, "sec": 33.5}
+{"cand": ["mixed", 176, "pca", true, 3, "resid"], "split": {"8": 40, "6": 112, "4": 104}, "bytes": 176, "mse": 5.3907679102849215e-06, "ratio_vs_sq8_today": 3.431309828321969, "sec": 24.5}
+{"cand": ["mixed", 176, "rand", true, 3, "resid"], "split": {"8": 0, "6": 192, "4": 64}, "bytes": 176, "mse": 1.1698041816998739e-05, "ratio_vs_sq8_today": 7.445990353657728, "sec": 34.9}
+{"cand": ["mixed", 192, "pca", true, 3, "resid"], "split": {"8": 73, "6": 110, "4": 73}, "bytes": 193, "mse": 2.7123201107315253e-06, "ratio_vs_sq8_today": 1.7264350475471528, "sec": 26.2}
+{"cand": ["mixed", 192, "rand", true, 3, "resid"], "split": {"8": 0, "6": 256, "4": 0}, "bytes": 192, "mse": 3.1118631795834517e-06, "ratio_vs_sq8_today": 1.9807505888216939, "sec": 24.4}
+{"cand": ["mixed", 200, "pca", true, 3, "resid"], "split": {"8": 88, "6": 112, "4": 56}, "bytes": 200, "mse": 1.9092460661340738e-06, "ratio_vs_sq8_today": 1.2152655986008953, "sec": 26.4}
+{"cand": ["mixed", 200, "rand", true, 3, "resid"], "split": {"8": 32, "6": 224, "4": 0}, "bytes": 200, "mse": 2.5419662961212453e-06, "ratio_vs_sq8_today": 1.6180021251708865, "sec": 27.9}
+{"cand": ["mixed", 208, "pca", true, 3, "resid"], "split": {"8": 102, "6": 116, "4": 38}, "bytes": 208, "mse": 1.363939986731566e-06, "ratio_vs_sq8_today": 0.8681695742798169, "sec": 26.5}
+{"cand": ["mixed", 208, "rand", true, 3, "resid"], "split": {"8": 64, "6": 192, "4": 0}, "bytes": 208, "mse": 2.0522650174825685e-06, "ratio_vs_sq8_today": 1.3062994441615836, "sec": 31.1}
+{"cand": ["mixed", 224, "pca", true, 3, "resid"], "split": {"8": 131, "6": 122, "4": 3}, "bytes": 225, "mse": 7.35192713818833e-07, "ratio_vs_sq8_today": 0.4679618983084601, "sec": 29.4}
+{"cand": ["mixed", 224, "rand", true, 3, "resid"], "split": {"8": 128, "6": 128, "4": 0}, "bytes": 224, "mse": 1.2757838021570933e-06, "ratio_vs_sq8_today": 0.8120567555512201, "sec": 35.3}

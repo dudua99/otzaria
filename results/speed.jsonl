@@ -1,0 +1,15 @@
+{"qtype": "QT_8bit", "bytes": 256, "ms_per_query_scan_of_95810_codes": 2.798, "codes_per_ms": 34245}
+{"qtype": "QT_6bit", "bytes": 192, "ms_per_query_scan_of_95810_codes": 3.343, "codes_per_ms": 28660}
+{"qtype": "QT_4bit", "bytes": 128, "ms_per_query_scan_of_95810_codes": 3.996, "codes_per_ms": 23974}
+{"qtype": "QT_8bit_uniform", "bytes": 256, "ms_per_query_scan_of_95810_codes": 3.804, "codes_per_ms": 25187}
+{"qtype": "QT_6bit_eden", "bytes": 192, "ms_per_query_scan_of_95810_codes": 25.529, "codes_per_ms": 3753}
+{"qtype": "QT_8bit", "bytes": 256, "ms_per_query_scan_of_95810_codes": 4.662, "codes_per_ms": 20552}
+{"qtype": "QT_6bit", "bytes": 192, "ms_per_query_scan_of_95810_codes": 4.129, "codes_per_ms": 23206}
+{"qtype": "QT_4bit", "bytes": 128, "ms_per_query_scan_of_95810_codes": 3.533, "codes_per_ms": 27122}
+{"qtype": "QT_8bit_uniform", "bytes": 256, "ms_per_query_scan_of_95810_codes": 5.188, "codes_per_ms": 18469}
+{"qtype": "QT_6bit_eden", "bytes": 192, "ms_per_query_scan_of_95810_codes": 25.648, "codes_per_ms": 3736}
+{"qtype": "QT_8bit", "bytes": 256, "ms_per_query_scan_of_95810_codes": 1.332, "codes_per_ms": 71927}
+{"qtype": "QT_6bit", "bytes": 192, "ms_per_query_scan_of_95810_codes": 3.16, "codes_per_ms": 30321}
+{"qtype": "QT_4bit", "bytes": 128, "ms_per_query_scan_of_95810_codes": 3.469, "codes_per_ms": 27619}
+{"qtype": "QT_8bit_uniform", "bytes": 256, "ms_per_query_scan_of_95810_codes": 2.69, "codes_per_ms": 35619}
+{"qtype": "QT_6bit_eden", "bytes": 192, "ms_per_query_scan_of_95810_codes": 25.806, "codes_per_ms": 3713}
