@@ -277,17 +277,19 @@ void closeUninstalledPluginTabs(BuildContext context) {
 }
 
 /// המשתמש השבית או הסיר את [closed] (`PluginRegistryRepository.closedByUser`):
-/// סוגר את הכרטיסיות שלו בחלון של [context] — בלי היסטוריית הסגירות — ורק
-/// בחלון שבו נעשתה הפעולה מוציא אותן גם מכל שולחנות העבודה השמורים, פעם
-/// אחת (#7883).
+/// סוגר את הכרטיסיות שלו בחלון של [tabs] — בלי היסטוריית הסגירות — ורק בחלון
+/// שבו נעשתה הפעולה ([plugins] שלו הוא המקור) מוציא אותן גם מכל שולחנות
+/// העבודה השמורים, פעם אחת (#7883).
 void closeTabsOfPluginClosedByUser(
-  BuildContext context,
-  PluginClosedByUser closed,
-) {
+  PluginClosedByUser closed, {
+  required TabsBloc tabs,
+  required PluginSystemBloc plugins,
+  WorkspaceBloc? workspaces,
+}) {
   final ids = {closed.pluginId};
-  context.read<TabsBloc>().add(PrunePluginTabs(ids));
-  if (identical(closed.source, context.read<PluginSystemBloc>().repository)) {
-    context.read<WorkspaceBloc?>()?.add(PrunePluginTabsFromWorkspaces(ids));
+  tabs.add(PrunePluginTabs(ids));
+  if (workspaces != null && identical(closed.source, plugins.repository)) {
+    workspaces.add(PrunePluginTabsFromWorkspaces(ids));
   }
 }
 

@@ -740,7 +740,13 @@ class MainWindowScreenState extends State<MainWindowScreen>
     _pluginClosedByUserSub = PluginRegistryRepository.closedByUser.listen((
       closed,
     ) {
-      if (mounted) closeTabsOfPluginClosedByUser(context, closed);
+      if (!mounted) return;
+      closeTabsOfPluginClosedByUser(
+        closed,
+        tabs: context.read<TabsBloc>(),
+        plugins: context.read<PluginSystemBloc>(),
+        workspaces: context.read<WorkspaceBloc>(),
+      );
     });
     // מאזין לזרם סטטי בלבד: המאגר הסמנטי לא נוצר עד שמשתמשים בו.
     _semanticWorkStatusSub = SemanticSearchRepository.sharedAvailabilityChanges
