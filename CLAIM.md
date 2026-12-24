@@ -27,3 +27,4 @@ heartbeat: 2026-12-24T15:21:07Z (99-U1)
 - Equality real v44 (wip ef356d6 btn-comm3/eq_dev.tsv, eq_fix.tsv, comm3_equality_test.dart): 350 clicks (בראשית 110, ברכות 84, משנה ברורה 156; 320 with links): state.links ordered hash and linksByLine of the clicked line identical on all 350. Reads 350 -> 14; read ms total בראשית 62,276 -> 2,242; ברכות 8,112 -> 341; משנה ברורה 2,166 -> 86 (normal).
 - merge-tree clean vs #7939 #7528 #8144 #8046 #8120 #8160 #8114; #6319 #6220 #3036 conflict with dev already.
 next: C (one commentator on/off, numbers only) and D (passes of the columns view); then prbody.
+heartbeat: 2026-12-24T15:38:06Z (loop; probe build+run running: /tmp/w/probe1.log)
