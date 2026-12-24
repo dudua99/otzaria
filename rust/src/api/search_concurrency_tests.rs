@@ -224,6 +224,7 @@ fn add_line(engine: &mut SearchEngine, ordinal: u32, text: &str) {
 #[test]
 fn a_search_is_not_held_up_by_a_commit() {
     let (mut engine, _dir) = fixture();
+    let before = any_order_search(&engine).unwrap().len();
     add_line(&mut engine, 4, "אלהים ברא שוב");
     let (reached, release) = engine.commit_pause.arm();
     let engine = std::sync::RwLock::new(engine);
@@ -241,12 +242,12 @@ fn a_search_is_not_held_up_by_a_commit() {
         committing.join().unwrap().unwrap();
         assert_eq!(
             during,
-            Ok(3),
+            Ok(before),
             "a search during a commit returns at once, on the snapshot before it"
         );
     });
     let engine = engine.into_inner().unwrap();
-    assert_eq!(any_order_search(&engine).unwrap().len(), 4);
+    assert_eq!(any_order_search(&engine).unwrap().len(), before + 1);
 }
 
 /// A search that started on the snapshot before a commit and stores its results after
@@ -300,6 +301,7 @@ fn a_search_ending_after_a_commit_caches_nothing_of_the_old_snapshot() {
 #[test]
 fn commits_writes_and_searches_at_once_lose_nothing() {
     let (engine, _dir) = fixture();
+    let before = any_order_search(&engine).unwrap().len();
     let engine = std::sync::RwLock::new(engine);
     let written = 40u32;
     let (done, finished) = mpsc::channel();
@@ -326,7 +328,8 @@ fn commits_writes_and_searches_at_once_lose_nothing() {
         scope.spawn(move || {
             for _ in 0..60 {
                 let hits = any_order_search(&engine.read().unwrap()).unwrap().len();
-                assert!((3..=3 + written as usize).contains(&hits), "{hits} hits");
+                // At most 10 (the search's limit), never fewer than before the writes.
+                assert!((before..=10).contains(&hits), "{hits} hits");
             }
             done_search.send("search").unwrap();
         });
