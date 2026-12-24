@@ -1,0 +1,6 @@
+[RBT] EQ בית יוסף readerToc=true roots=1/1 lines=38714 same=38714 diff=0
+[RBT] EQ בראשית readerToc=true roots=1/1 lines=1584 same=1584 diff=0
+[RBT] EQ כף החיים על שולחן ערוך אורח חיים readerToc=true roots=1/1 lines=60015 same=60015 diff=0
+[RBT] EQ מיקרופדיה תלמודית readerToc=true roots=1/1 lines=88183 same=88183 diff=0
+[RBT] EQ משנה ברורה readerToc=true roots=1/1 lines=18119 same=18119 diff=0
+[RBT] EQ ערוך השולחן readerToc=true roots=1/1 lines=27681 same=27681 diff=0
