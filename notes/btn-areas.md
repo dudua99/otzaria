@@ -62,3 +62,11 @@ Measure: scroll wheel, page up/down, scroll bar drag (also in a 20,000-line book
 ## btn-readerB — everything around the text, continues btn-reader (24.12)
 Same ledgers. Yours: the toolbar and the context menu of the reader (text_book_screen.dart from 1600, lib/book_common/utils/*menu*, reader_context_menu.dart), error_report_dialog.dart, text_book_export_dialog.dart, reader_export_actions, reader_print_actions, reader_shamor_zachor_actions, text_correction_editor.dart, sibling_commentaries_menu.dart, split_book_next_part_button.dart, book_source_dialog.dart, parallel_editions_action.dart, lib/book_protection, lib/text_display/view (bar button and profile editor: 41 handlers), the rest of lib/book_common.
 Measure every one: right click → menu shown; each submenu with a DB read behind it (commentators, links, parallel editions, sibling commentaries); open report/export/print/correction dialog; the profile editor's switches.
+
+### btn-readerA — HANDOVER 24.12 14:45 (the run was stopped by the 5-hour usage limit; its container is gone, only what is pushed exists)
+Done, do not repeat: perf/reader-click-btn-readerA @ fd68bff32 (test e7a37a7de fails on dev): `exitSelectionMode()` notified on every click although nothing was selected, so every
+mouse click on a line rebuilt all visible lines. Real app, normal: line click 3,215 -> 1,605 widgets; SmartTextWidget 50 -> 1 in the widget test. 707 related tests pass.
+wip/fix-btn-readerA @ 00e6d84 has the scenario, after-normal and ledger drafts. Other numbers (normal, 1 launch): wheel 300 px 3,771 widgets / 7 frames; select drag 108; font bigger 2,302;
+nikud 2,176. The 300 ms of a line click is EnhancedGestureDetector's multi-tap timer: leave it, record only.
+Left: before-normal 5 launches, weak both sides (probe >= 68c650bb3), all listeners of TextSelectionManager (does one rely on the empty notification to clear something else?),
+full test/text_book, FILES/ACTIONS, prbody/btn-readerA-fix. What is not reached → write it down, a new unit continues.

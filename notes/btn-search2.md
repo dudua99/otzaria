@@ -50,3 +50,12 @@ Every single click on a result card (300 ms) = btn-click300b, not here.
 Not finished in one session → write PARTIAL with the list of what is left (actions not measured, files not read). Result prbody/btn-search2-fix.
 
 24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.
+
+## HANDOVER 24.12 14:45 (the run was stopped by the 5-hour usage limit; its container is gone, only what is pushed exists)
+loadSearchContent (wip 7c1cb5b6b) moved to btn-nav qa → do not finish it here; measure on top of it. Known numbers (Dart harness, normal, medians, ms):
+DB read + split: בראשית 15+2, משנה ברורה 182+21, בית יוסף 634+116, מיקרופדיה תלמודית 775+134, דור המלקטים 1,322+218.
+First scan: 19 / 284 / 1,231 / 1,525 / 2,592; next-key scan: 14 / 164 / 357 / 503 / 1,298.
+So on big books the scan itself is the biggest part now. Look there first: first scan = cleaning every line + matching; next key = matching all cleaned lines again
+although the new query extends the previous one (only lines that matched before can match, for literal single-line hits: prove it, incl. phrases across lines,
+whole-word mode where a longer word is NOT a subset, and the 1,000 cap); show the first results before the whole book is scanned only if the list then does not jump.
+The local scenario must wait for a NEW count text with no progress bar ('נמצאו' also appears in book text). Then parts B and C.

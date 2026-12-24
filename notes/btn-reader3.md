@@ -22,3 +22,11 @@ Win: ≥30% fewer line builds while scrolling and no frame build over 50 ms on w
 `perf/reader-scroll-batches-btn-reader3` on top of reader2.
 
 24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.
+
+## HANDOVER 24.12 14:45 (the run was stopped by the 5-hour usage limit; its container is gone, only what is pushed exists)
+Nothing measured yet. DECISION (coordinator): btn-reader2 gets no PR of its own. Its QA measured the real app: opening בראשית 217 -> 179 line builds (-17%), all widgets
+19,469 -> 16,753 (-14%), ברכות no gain, times within noise; no quality problem was found (code review of kept items clean, per-line comparison 2.6-3.6 ms for
+80 lines with real link counts). So: build here on perf/reader-late-passes-btn-reader2 @ defe206010, find why the real app still rebuilds in passes the unit test
+does not show (parent rebuilds? `_readerItems` cleared elsewhere? see fix-btn-readerA: exitSelectionMode notified for nothing), and measure BOTH together on scrolling and on
+opening. One PR for both if the real app shows >= 30% fewer line builds, or >= 20 ms less UI-thread CPU per action; otherwise neither, SCOUT DONE.
+The equality dump of reader2 (200 places) finished for the branch only; scenarios are in wip/qa-btn-reader2. Repeat it on the final head, both sides.

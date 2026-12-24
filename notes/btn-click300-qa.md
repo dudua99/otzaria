@@ -23,3 +23,12 @@ Then the QA itself (notes/btn.md section 0 — look for one worse case):
 BODY: keep the question to the maintainers at the end (one question). Result prbody/btn-click300-qa.
 
 24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.
+
+## HANDOVER 24.12 14:45 (the run was stopped by the 5-hour usage limit; its container is gone, only what is pushed exists)
+Done, do not repeat: both required corrections + one more finding (modifier/selection clicks wait like before) are pushed: perf/first-click-now-btn-click300
+@ 81ea22d74 (tests 0dd9f1ab3 fail 5/11 on f085b0eda, pass on dev). Related suites (59 files): branch 1,253 pass / 0 fail; dev 1,250 / 3 (the 3 speed tests, expected).
+ui_lint, analyze, format clean; merge with #8046 clean, no other open PR touches the files. Normal probe, 5 launches x 4 samples, medians dev -> branch:
+folder single click content 526 -> 116 ms, CPU 3,595 -> 2,155 ms; book single click 519 -> 114 ms, CPU 3,890 -> 2,525; double click opens a book 296 -> 262 ms (not slower).
+Left: (1) xdotool, 50 real double clicks at 60-280 ms on a book card in the real app: 50 opens, one tab each, nothing clicked inside the reader;
+(2) weak dev/branch with perf/action-probe-btn >= 68c650bb3, 3 launches; (3) review `_waitingCount` (static, all cards): it can never stay > 0 after a card was
+disposed, a route change, or a pointer cancel (test); (4) merge test with upstream/dev cd5783445 or newer; (5) prbody/btn-click300-qa: VERDICT + final Hebrew BODY.

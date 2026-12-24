@@ -36,3 +36,12 @@ Win threshold: ≥20% and ≥20 ms of the UI block on weak for the switch with 3
 at least (question 1 and question 2 apart). Branch `perf/tab-switch-btn-tabs2`, prbody/btn-tabs2-fix.
 
 24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.
+
+## HANDOVER 24.12 14:45 (the run was stopped by the 5-hour usage limit; its container is gone, only what is pushed exists)
+Done, do not repeat: wip/fix-btn-tabs2 @ 165d53b40, 4 commits (main body no longer selects currentTab; strip keeps unchanged items; TabThumbnailScope notify).
+Related tests (63 files): branch 1,443 pass, base 1,437 (6 new). analyze/format/ui_lint clean, merge-tree with #7417 #8104 clean.
+Rebuilt widgets per switch in the real app (first launches), dev -> branch: 3 tabs 4,291 -> 3,441; 15 tabs 4,302 -> 2,766; 40 tabs 6,846 -> 3,757.
+UI block was noise (64->74, 73->43, 86->104 ms, n=3-5). Left: (1) normal 5 launches each + weak with probe >= 68c650bb3 (max_build_ms, ui_cpu_ms decide);
+(2) stale-state audit, the main danger of this change: list EVERY value the tab builder and its callbacks read (icons, loading mark, plugin tool icon, twin mark, pinned,
+combined tab titles, tooltip, selection, drag, close button, text scale, theme, language, density, fullscreen) and prove for each: in `_tabItemInputs`, read live, or
+through didChangeDependencies; a test per value that changes in place; (3) push to perf/tab-switch-rebuilds-btn-tabs2, prbody/btn-tabs2-fix.

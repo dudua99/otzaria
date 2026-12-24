@@ -137,3 +137,8 @@ The probe runs without a GPU; the software drawing used up the 40% quota and the
   computer → less background work right after the action.
 - Some users really have no working graphics driver. There every drawn frame costs CPU: count frames and max_raster_ms, and never add frames or animations to
   win milliseconds elsewhere. `--raster-in-quota` shows this case; use it only for the comparison before/after, never as an absolute number.
+
+## 12. Save as you go (24.12: seven runs were stopped at once, unpushed measurements were lost)
+A run can be stopped at any moment without a warning. After EVERY finished measurement (not at the end) push the .tsv, the medians and the BODY draft to wip/<K>, and write the numbers
+into CLAIM.md. Scenarios, harnesses and comparison scripts: to wip/<K> before the first long run. Commits that pass their tests go to the perf/ branch immediately.
+Whoever resumes reads the HANDOVER paragraph of the note first and does not repeat what it lists as done.

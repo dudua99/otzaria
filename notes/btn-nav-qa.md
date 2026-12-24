@@ -31,3 +31,8 @@ action: run ≥10 weak launches; if it happens again on dev as well, write it to
 Merge check (git merge-tree) against the live PRs #8160 #8163 #8046 #8072 #8120 #7528 #7939 and against perf/reader-late-passes-btn-reader2.
 
 24.12 14:05: the weak profile was wrong until now → read section 11 of notes/btn.md, merge perf/action-probe-btn (>= 68c650bb3) and measure weak again, before and after.
+
+## HANDOVER 24.12 14:45 (the run was stopped by the 5-hour usage limit; its container is gone, only what is pushed exists)
+Nothing was done yet beyond reading. The correction already exists: wip/fix-btn-search2 @ 7c1cb5b6b has `TextBookBloc.loadSearchContent` with exactly the required
+check (`_loadedContentTotalLines == content.length`, flags length, book identity) and a bloc test. Take that lib version over (replace `_wholeLoadedContent` in
+the view), keep both test files, add the quick-preview test and the rest of this note. btn-search2 does not touch this any more.
