@@ -16,3 +16,4 @@ heartbeat: 2026-12-24T09:10:39Z
 - merge-tree clean vs dev b872addec and vs fix/bookmark-address-memory-r24-dup (f5eb18c8f); #8160 has the same empty-TOC pattern in bookmarks (refFromTocList on state TOC)
 - running: 115 test files branch (/home/user/otzaria) + base 4d8293300 (/home/user/base) -> /tmp/w/suite-*.log
 next: counts, ui_lint, joint BODY, prbody/btn-toc-qa, push commits to perf/toc-from-reader-btn-toc
+done: prbody/btn-toc-qa 41a9b5a91 (branch perf/toc-from-reader-btn-toc @ f7c655937) 2026-12-24T09:28:26Z
