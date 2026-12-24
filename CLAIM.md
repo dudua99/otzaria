@@ -29,3 +29,4 @@ done: pix run 3 = 74 shots a side: 56 identical; 17 differ by exactly 1x24 px at
 running: weak interleave 8x2 with QA_REOPEN=0 (book kept open between samples) since 20:10:59: ~/res/weak, script /tmp/w/wip/interleave.sh (in wip). First attempt with reopen was ~10 min/launch: aborted (~/res/weak-aborted).
 next: medians (cmp), pix run 4 (branch-vs-branch for shot 72), resume paused tests (kill -CONT -26548), base tests, BODY/VERDICT.
 heartbeat: 2026-12-24T20:26:14Z (loop, weak interleave running)
+heartbeat: 2026-12-24T20:41:16Z (loop, weak interleave running)
