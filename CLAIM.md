@@ -19,3 +19,4 @@ done so far:
 - subagent read of find-ref: catalog scan (_detectBooks/BookTitleIndex.searchBatch) runs on UI isolate (p24-findref already measured 8-45 ms per letter); per-row commentator setState rebuilds whole dialog (find_ref_dialog.dart:459-498, outside open PR hunks)
 running: bash /root/run3.sh (weak profile, 7 actions)
 next: weak numbers; count whole-dialog builds from commentator loads; then VERDICT (likely SCOUT DONE)
+heartbeat: 2026-12-24T10:13:37Z (loop)
