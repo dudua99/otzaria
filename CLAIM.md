@@ -29,3 +29,4 @@ done so far: w10 normal 4+4 (--warm 10): switch 3 reaction 167->164 p=0.78, ui_b
 running: /tmp/w/idle.sh (normal 3+3 --idle 30 after switch tab 3) because ui_cpu (15 s window, never quiet) leans +3..6%
 next: idle summary, related tests on merged tree /tmp/w/merged (dev 1df534c09 + branch), prbody/btn-tabs2-qa
 heartbeat: 2026-12-24T20:07:47Z (loop)
+done: prbody/btn-tabs2-qa 85253cf (2026-12-24T20:12:41Z) READY
