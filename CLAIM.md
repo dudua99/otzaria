@@ -13,3 +13,4 @@ next: C harness for per-block codecs (zstd 1/3/10, huf, fse, rans4x16/32x16, FOR
 heartbeat 2026-12-24T15:12:11Z: wip 2b41233. done: codec harness (c/codecs.c), C++ InvertedLists prototype (c/proto.cpp, links the engine's FAISS prefix), huf256 full: -17.4% codes, warm search 7.4 -> 67 ms serial, identical. next: codec matrix (running, results/m_B*.json), parallel decode, cold/weak/HDD, filters, ids, write path
 heartbeat 2026-12-24T15:31:19Z: wip d9ef8bc — warm fails (+16% normal, +18% weak action), cold wins; next: filters, write path, report
 heartbeat 2026-12-24T15:56:19Z: wip 85b5ad5 has final/ draft VERDICT+BODY. next: wait filtered 2000-query proof, rerun B=64 cold filters (overlapped), push prbody/size-vectors3-fix
+done: prbody/size-vectors3-fix 8e25710c9248653716b168d91efd46d16f712717 2026-12-24T16:03:49Z
