@@ -23,3 +23,8 @@ next: full pix run both sides, then weak interleaved: /tmp/w/wip/interleave.sh 8
 done: selection (widget test qa_selection_test.dart, select-all across 48 built lines, then pane open / width 520 / close): selection and Ctrl+C text identical before/after and identical to dev (sel-qa.txt = sel-base.txt).
 running: ~/chain.sh = pix run 3 (74 shots per side: gen/ber/oc x textMaxWidth 0/700, drag, setting changed while open, split view, stale lines) then weak interleave 8x2 (~/res/weak). Tests test/text_book -j 1 on branch running (paused during weak).
 next: pixcmp ~/res/pix3-base ~/res/pix3-qa; weak medians; base tests; BODY/VERDICT.
+
+--- 2026-12-24T20:10:59Z heartbeat
+done: pix run 3 = 74 shots a side: 56 identical; 17 differ by exactly 1x24 px at x1141 y160-183 (blinking caret of the toc search field: only shots with the nav pane open; dev-vs-dev run 2 vs 3 differs the same way); stale-pane-after: 14 px, 1-3 colour levels at the rounded ends of the selection-gutter pill (x1195-1202 y96/130), body and text identical -> to re-check branch-vs-branch after weak.
+running: weak interleave 8x2 with QA_REOPEN=0 (book kept open between samples) since 20:10:59: ~/res/weak, script /tmp/w/wip/interleave.sh (in wip). First attempt with reopen was ~10 min/launch: aborted (~/res/weak-aborted).
+next: medians (cmp), pix run 4 (branch-vs-branch for shot 72), resume paused tests (kill -CONT -26548), base tests, BODY/VERDICT.
