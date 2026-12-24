@@ -1,0 +1,1 @@
+{"mode":"warm","threads":0,"nq":2000,"k":320,"nprobe":64,"today_ms":{"p50":7.336,"p95":43.769,"mean":14.421},"new_ms":{"p50":41.075,"p95":51.410,"mean":41.770},"identical_ids_and_scores":2000,"identical_ids":2000,"lists_decoded":131200,"peak_rss_mb":5359}

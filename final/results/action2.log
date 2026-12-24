@@ -1,0 +1,8 @@
+normal-1core-cold
+{"n": 60, "threads": 0, "cold": true, "today": {"action_ms_p50": 313.2, "action_ms_mean": 314.3, "search_part_ms_p50": 95.7}, "new": {"action_ms_p50": 359.4, "action_ms_mean": 357.6, "search_part_ms_p50": 139.2}, "added_ms_p50": 46.2, "added_pct_mean": 13.8}
+normal-4core-cold
+{"n": 60, "threads": 3, "cold": true, "today": {"action_ms_p50": 310.4, "action_ms_mean": 312.4, "search_part_ms_p50": 94.3}, "new": {"action_ms_p50": 322.3, "action_ms_mean": 326.2, "search_part_ms_p50": 107.1}, "added_ms_p50": 11.9, "added_pct_mean": 4.4}
+weak-cold
+{"n": 40, "threads": 0, "cold": true, "today": {"action_ms_p50": 704.1, "action_ms_mean": 707.5, "search_part_ms_p50": 127.0}, "new": {"action_ms_p50": 780.3, "action_ms_mean": 783.8, "search_part_ms_p50": 204.4}, "added_ms_p50": 76.2, "added_pct_mean": 10.8}
+weak-hdd-cold
+{"n": 30, "threads": 0, "cold": true, "today": {"action_ms_p50": 1010.9, "action_ms_mean": 989.5, "search_part_ms_p50": 414.8}, "new": {"action_ms_p50": 986.3, "action_ms_mean": 997.7, "search_part_ms_p50": 476.2}, "added_ms_p50": -24.6, "added_pct_mean": 0.8}

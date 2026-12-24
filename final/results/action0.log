@@ -1,0 +1,7 @@
+normal-4cores-T3-warm
+{"n": 100, "threads": 3, "cold": false, "today": {"action_ms_p50": 218.9, "action_ms_mean": 220.0, "search_part_ms_p50": 8.9}, "new": {"action_ms_p50": 226.9, "action_ms_mean": 228.4, "search_part_ms_p50": 18.4}, "added_ms_p50": 8.0, "added_pct_mean": 3.8}
+normal-1core-cold
+/bin/bash: line 56:  1432 Segmentation fault      COLD=1 taskset -c 0 python3 -I scripts/action.py c/libsv3.so model queries.jsonl dl/base.ivf.faiss r32_256.cvl 60 0 100
+weak-cold
+/bin/bash: line 56:  1433 Segmentation fault      COLD=1 c/weak.sh python3 -I scripts/action.py c/libsv3.so model queries.jsonl dl/base.ivf.faiss r32_256.cvl 40 0 300
+weak-hdd-cold
