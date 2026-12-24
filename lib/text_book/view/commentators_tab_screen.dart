@@ -1098,7 +1098,7 @@ class _CommentatorsTabScreenState extends State<CommentatorsTabScreen>
     final ref = await bookLineRef(
       state.book,
       index,
-      () => state.book.tableOfContents,
+      () => Future.value(state.tableOfContents),
     );
     if (!mounted || !context.mounted) return;
 

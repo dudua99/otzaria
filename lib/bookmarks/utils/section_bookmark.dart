@@ -24,7 +24,7 @@ Future<void> addTextSectionBookmark(
   final ref = await bookLineRef(
     state.book,
     index,
-    () => state.book.tableOfContents,
+    () => Future.value(state.tableOfContents),
   );
   if (!context.mounted) return;
 
