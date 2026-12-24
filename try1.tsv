@@ -1,0 +1,36 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	38.3	wheel down	cold	0	108.0	188.3		42.0	7	7	7		3830.0	873.4	124	12	33056	14612	
+normal	1	38.3	wheel down	warm	1	115.7	208.2		46.8	7	7	7		3880.0	873.3	0	0	32987	14562	
+normal	1	38.3	wheel down	warm	2	110.3	207.1		32.3	7	7	7		3660.0	887.7	16	0	32908	14585	
+normal	1	38.3	wheel down	warm	3	116.2	210.2		39.0	7	7	7		3460.0	889.8	16	4	32984	14656	
+normal	1	38.3	wheel down	builds	4	123.7	216.1		51.1	7	7	7	3771	3810.0	890.3	0	4	32927	14612	
+normal	1	38.3	scrollbar drag	cold	0	101.2			13.9	1	1	1		4530.0	896.8	0	0	78393	44777	content not found
+normal	1	38.3	scrollbar drag	warm	1				9.4	0	0	0		4000.0	890.0	0	0	78410	44766	content not found
+normal	1	38.3	scrollbar drag	warm	2				20.8	0	0	0		4120.0	897.9	8	0	78484	44802	content not found
+normal	1	38.3	scrollbar drag	warm	3				11.1	0	0	0		4270.0	903.2	0	0	78609	44757	content not found
+normal	1	38.3	scrollbar drag	builds	4				9.0	0	0	0	0	4120.0	909.4	0	0	78576	44806	content not found
+normal	1	38.3	line click	cold	0	89.1	403.9		26.1	4	4	4		2840.0	882.4	0	8	33651	14970	
+normal	1	38.3	line click	warm	1	108.9	388.5		16.1	2	2	2		2380.0	876.6	0	0	33702	14980	
+normal	1	38.3	line click	warm	2	102.0	394.0		14.5	2	2	2		2290.0	875.9	0	0	33564	14965	
+normal	1	38.3	line click	warm	3	85.3	391.5		22.0	2	2	2		2420.0	876.3	0	0	33479	14951	
+normal	1	38.3	line click	builds	4	117.5	414.4		20.4	2	2	2	3250	2510.0	876.1	0	0	33643	14941	
+normal	1	38.3	select drag	cold	0	90.3	90.3		31.8	5	5	5		3270.0	879.1	0	0	33392	14810	
+normal	1	38.3	select drag	warm	1	91.0	91.0		35.7	5	5	5		3130.0	880.6	0	0	33388	14805	
+normal	1	38.3	select drag	warm	2	90.1	90.1		35.8	5	5	5		3140.0	884.4	0	0	33410	14846	
+normal	1	38.3	select drag	warm	3	111.2	111.2		59.7	4	4	4		2940.0	884.3	0	0	33436	14830	
+normal	1	38.3	select drag	builds	4	88.3	88.3		22.0	5	5	5	108	3200.0	884.6	0	0	33465	14857	
+normal	1	38.3	font bigger	cold	0	110.2	110.2		49.2	7	7	7		3730.0	895.9	0	0	33078	14659	
+normal	1	38.3	font bigger	warm	1	105.7	105.7		32.4	7	7	7		3550.0	898.9	0	4	33125	14688	
+normal	1	38.3	font bigger	warm	2	115.4	115.4		29.2	7	7	7		3770.0	899.5	0	0	33065	14645	
+normal	1	38.3	font bigger	warm	3	112.2	112.2		109.5	7	7	7		3520.0	897.5	0	0	33032	14629	
+normal	1	38.3	font bigger	builds	4	97.3	97.3		28.1	7	7	7	2302	3590.0	898.5	0	4	32988	14660	
+normal	1	38.3	nikud toggle	cold	0	104.1	104.1		55.9	7	7	7		3620.0	902.3	0	40	32738	14603	
+normal	1	38.3	nikud toggle	warm	1	105.4	105.4		33.2	7	7	7		3720.0	901.5	0	44	32879	14630	
+normal	1	38.3	nikud toggle	warm	2	95.2	95.2		31.6	7	7	7		3490.0	903.0	0	36	32883	14664	
+normal	1	38.3	nikud toggle	warm	3	112.2	112.2	8315.2	47.3	7	7	7		2930.0	903.1	0	40	18837	8336	
+normal	1	38.3	nikud toggle	builds	4	96.7	96.7		20.4	8	8	8	2176	3670.0	902.9	0	32	32952	14720	
+normal	1	38.3	continuous mode	cold	0	122.2	122.2		46.5	7	7	7		3660.0	903.1	0	36	32895	14661	
+normal	1	38.3	continuous mode	warm	1	78.5	78.5		27.9	7	7	7		3600.0	902.2	0	40	32895	14653	
+normal	1	38.3	continuous mode	warm	2	105.1	105.1		34.1	7	7	7		3840.0	903.6	0	36	32850	14620	
+normal	1	38.3	continuous mode	warm	3	97.3	97.3		31.2	7	7	7		4150.0	905.2	0	40	32636	14526	
+normal	1	38.3	continuous mode	builds	4	121.6	121.6		31.0	6	6	6	1470	3720.0	903.8	0	36	32818	14589	
