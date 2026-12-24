@@ -8,3 +8,4 @@ done so far:
 - combined branch built by cherry-pick, pushed perf/reader-rebuilds-btn-reader3-qa @ 844c5bac1
 - probe env + library v44 ready in container; scenario reader3qa_test.dart (scroll gemara/SA, open gemara, line click, right click)
 next: profile builds dev (/work/dev) + branch (/work/br), weak interleaved 7+7 on scroll gemara + SA, then stale-line checks
+heartbeat: 2026-12-24T15:58:19Z (loop)
