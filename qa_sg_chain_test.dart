@@ -15,12 +15,12 @@ void main() {
     void say(String s) {
       log.writeAsStringSync('${DateTime.now().toUtc().toIso8601String()} $s\n', mode: FileMode.append);
     }
-    Map<String, dynamic> man(String p) => jsonDecode(File('$dir/patch-v$p.db.zst.manifest.json').readAsStringSync()) as Map<String, dynamic>;
+    Map<String, dynamic> man(String p) => jsonDecode(File('$dir/patch-v${p.replaceFirst('-', '-v')}.db.zst.manifest.json').readAsStringSync()) as Map<String, dynamic>;
     void apply(String p) {
       final m = DeltaManifest.fromJson(man(p));
       final sw = Stopwatch()..start();
       final r = const PatchApplier().apply(
-        dbPath: db, patchPath: '$dir/patch-v$p.db', manifest: m,
+        dbPath: db, patchPath: '$dir/patch-v${p.replaceFirst('-', '-v')}.db', manifest: m,
         verifyFromHash: true, checkForeignKeys: false, verifyToHash: true);
       say('apply $p ${sw.elapsedMilliseconds} ms resultHash ${r.resultHash} expected ${m.toContentHash} '
           '${r.resultHash == m.toContentHash ? "MATCH" : "MISMATCH"} size ${File(db).lengthSync()}');
