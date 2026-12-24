@@ -30,15 +30,24 @@ Future<void> _closeOverlays(ProbeContext c) async {
   }
 }
 
-Future<void> _reader(ProbeContext c) async {
+Future<void> _reader(ProbeContext c, [String title = 'בראשית']) async {
   await _closeOverlays(c);
   final tab = c.tabs.state.currentTab;
-  if (tab is! TextBookTab || tab.book.title != 'בראשית') {
+  if (tab is! TextBookTab || tab.book.title != title) {
     await c.closeAllTabs();
-    await c.openBook('בראשית');
+    await c.openBook(title);
   }
   await c.waitFor(() => _line(2).evaluate().isNotEmpty, 'reader lines');
   await c.settle(quiet: const Duration(milliseconds: 500));
+}
+
+const _bigBook = 'מיקרופדיה תלמודית';
+
+Future<void> _menuBig(ProbeContext c) async {
+  await _reader(c, _bigBook);
+  await c.rightClick(_line(3));
+  await c.waitFor(() => find.text('העתקה').evaluate().isNotEmpty, 'menu');
+  await c.settle();
 }
 
 Future<void> _menu(ProbeContext c) async {
@@ -82,6 +91,13 @@ final actions = <ProbeAction>[
   ProbeAction(
     'report error dialog',
     setup: _menu,
+    act: (c) => c.tap(find.text('דווח על טעות בספר').last),
+    expect: (c) => find.byType(Dialog),
+    reset: _closeOverlays,
+  ),
+  ProbeAction(
+    'report error dialog big',
+    setup: _menuBig,
     act: (c) => c.tap(find.text('דווח על טעות בספר').last),
     expect: (c) => find.byType(Dialog),
     reset: _closeOverlays,
