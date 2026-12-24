@@ -70,3 +70,6 @@ wip/fix-btn-readerA @ 00e6d84 has the scenario, after-normal and ledger drafts. 
 nikud 2,176. The 300 ms of a line click is EnhancedGestureDetector's multi-tap timer: leave it, record only.
 Left: before-normal 5 launches, weak both sides (probe >= 68c650bb3), all listeners of TextSelectionManager (does one rely on the empty notification to clear something else?),
 full test/text_book, FILES/ACTIONS, prbody/btn-readerA-fix. What is not reached → write it down, a new unit continues.
+
+## Added 25.12 00:15 for btn-settings1 (found by btn-settings2)
+The settings tabs rebuild whole on ANY settings change: `BlocBuilder<SettingsBloc, SettingsState>` without buildWhen at design_settings_tab.dart:172, text_settings_tab.dart:259, system_settings_tab.dart:621, panels/library_settings_panel.dart:151, panels/tools_management_panel.dart:288 (shortcuts_settings_tab.dart:709 has buildWhen). Count the widgets of one switch and measure weak. Only if it is over the budget (or the change is very small and proven): every field a tab shows must still arrive, also one changed from another window or tab.
