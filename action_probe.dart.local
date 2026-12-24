@@ -662,6 +662,15 @@ Future<ProbeSample> measureAction(
         'AnimatedSwitcher',
         'Scaffold',
         'CalendarWidget',
+        'AppTopBar',
+        'NavigationToolbar',
+        'Builder',
+        'AppIconButton',
+        'BarButton',
+        'OtzariaSearchField',
+        'AppSegmentedControl<CalendarView>',
+        'LayoutBuilder',
+        'BlocBuilder<CalendarCubit, CalendarState>',
       ];
       final parts = <String>[];
       for (final m in markers) {
