@@ -17,3 +17,4 @@ done so far:
 - FIX 1 on perf/reader-scroll-batches-btn-reader3 @ 63ebf511d (test 9f16ffc67 fails before, passes after): currentTitle added to _withLineScopedFields (all readers of currentTitle in combined view read the live bloc state).
 next: probe 5 launches dev b872addec / reader2 defe20601 / reader3 63ebf511d, --count-builds --warm 0, normal then weak; scenario r3-local/reader3_scroll_test.dart in wip (without the cv.r3Counters import for non-instrumented builds)
 heartbeat: 2026-12-24T13:24:56Z (loop)
+heartbeat: 2026-12-24T13:39:58Z (loop)
