@@ -19,3 +19,4 @@ heartbeat: 2026-12-24T13:46:29Z (loop)
 heartbeat: 2026-12-24T14:01:31Z (loop)
 2026-12-24T14:06:35Z after normal done: switch preview 591->160 warm, 602->170 cold; double click opens content 417->514 (noise 343, control row +78 drift), syscr +13.6k (preview of the first click loads). running weak 3 runs before/after (/tmp/w/probe-weak.sh)
 heartbeat: 2026-12-24T14:16:33Z (loop)
+done: prbody/btn-click300b-fix 031ba10c4 (NOT READY / OWNER DECISION: trade-off), branch perf/first-click-now-search-btn-click300b @ 7ee4e877e 2026-12-24T14:25:14Z
