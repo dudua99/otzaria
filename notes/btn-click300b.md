@@ -15,3 +15,7 @@ Three lists: tantivy_search_results.dart (1554-1576 and the grouped siblings 179
 semantic (semantic_result_card.dart 86-87 / semantic_search_results_screen.dart 980-985). InkWell's ripple, focus and keyboard stay.
 Measure with the probe: click on another result with the pane open → new preview shown, before/after, normal + weak; the search index is needed
 (fetch_real_library.sh with the prebuilt index as btn-search did). Tests per danger. Result prbody/btn-click300b-fix.
+Numbers of btn-search (24.12, normal, profile build): click → preview target 536 ms warm / 565 cold, ~300 of it is the double-tap wait. Its scenario S10 is in
+prbody/btn-search-fix scenarios/. Its verdict says "maintainer decision" for a preview that flashes before a double click opens the reader: this is why
+the rule above limits the change to an open pane that shows another result. #8046 changes the same files → only build and measure; the PR waits for its merge
+unless your hunks do not touch its hunks.
