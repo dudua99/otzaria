@@ -21,3 +21,4 @@ next: ev.py bound / encB / mixed / rabitq on the full universe, then recall for 
 heartbeat: 2026-12-24T15:31:38Z (loop, embedding running)
 heartbeat: 2026-12-24T15:46:40Z (loop, embedding running)
 heartbeat: 2026-12-24T16:01:42Z (loop, embedding running)
+heartbeat: 2026-12-24T16:05:11Z wip d6822f8: bound (SQ8 today=1.0; SQ8 resid+rand rot 0.19; best SQ6 2.40) and mixed widths (smart encoder, pca: 208 B 1.16x, 224 B 1.01x) saved. Running encB, rabitq; next mixedR then recall on test queries.
