@@ -1,6 +1,6 @@
-claim: qa-r24-dead
+claim: fix-p24-screens
 worker: 99-U1 (session 06:56Z)
-started: 2026-12-24T06:56:50Z
-instructions: WORKER.md + QA.md + notes/r24-dead-qa.md + notes/round24.md
+started: 2026-12-24T06:56:55Z
+instructions: WORKER.md + notes/round24.md + notes/p24-screens.md
 wip: none yet
-next: read notes, review refactor/dead-code-r24-dead
+next: read notes, scout
