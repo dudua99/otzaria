@@ -1,0 +1,78 @@
+From 83ba114f0da27f3d7c2abd85758c58021b8fcf2c Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 24 Dec 2026 07:53:17 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=94:=20=D7=A9?=
+ =?UTF-8?q?=D7=9C=D7=95=D7=A9=D7=AA=20=D7=90=D7=99=D7=A0=D7=93=D7=A7=D7=A1?=
+ =?UTF-8?q?=D7=99=20tocText/tocEntry=20=D7=94=D7=9B=D7=A4=D7=95=D7=9C?=
+ =?UTF-8?q?=D7=99=D7=9D=20=D7=9E=D7=95=D7=A1=D7=A8=D7=99=D7=9D=20=D7=9E?=
+ =?UTF-8?q?=D7=94=D7=A1=D7=9B=D7=9E=D7=94=20=D7=95=D7=A0=D7=9E=D7=97=D7=A7?=
+ =?UTF-8?q?=D7=99=D7=9D=20=D7=91=D7=A4=D7=90=D7=A6'=D7=99=D7=9D?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../seforimlibrary/common/patch/RetiredIndexesTest.kt          | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/patch/RetiredIndexesTest.kt b/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/patch/RetiredIndexesTest.kt
+index ca6de4cd..4a6c7552 100644
+--- a/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/patch/RetiredIndexesTest.kt
++++ b/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/patch/RetiredIndexesTest.kt
+@@ -82,6 +82,9 @@ class RetiredIndexesTest {
+             "idx_link_type" to "CREATE INDEX idx_link_type ON link(connectionTypeId)",
+             "idx_line_heref" to "CREATE INDEX idx_line_heref ON line(heRef)",
+             "idx_link_source_line" to "CREATE INDEX idx_link_source_line ON link(sourceLineId)",
++            "idx_toc_text" to "CREATE INDEX idx_toc_text ON tocText(text)",
++            "idx_toctext_text_length" to "CREATE INDEX idx_toctext_text_length ON tocText(text, length(text))",
++            "idx_toc_text_id" to "CREATE INDEX idx_toc_text_id ON tocEntry(textId)",
+         )
+     }
+ }
+-- 
+2.43.0
+
+
+From e09b745cc9b376c3734793c8901eedbae3be91ed Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 24 Dec 2026 07:53:17 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?perf(db):=20=D7=94=D7=A1=D7=A8=D7=AA=20idx?=
+ =?UTF-8?q?=5Ftoc=5Ftext,=20idx=5Ftoctext=5Ftext=5Flength=20=D7=95-idx=5Ft?=
+ =?UTF-8?q?oc=5Ftext=5Fid=20=D7=94=D7=9B=D7=A4=D7=95=D7=9C=D7=99=D7=9D?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+idx_toc_text זהה ל-sqlite_autoindex_tocText_1 (text UNIQUE); idx_toctext_text_length
+הוא אותו מפתח ועוד length(text) שאף שאילתה לא קוראת; idx_toc_text_id (textId) הוא
+קידומת של idx_tocentry_text_level והמתכנן לא בחר בו גם כשהיה. תוכניות השאילתות
+זהות לפני ואחרי על v44 המלא. חיסכון: 55.2MB בדיסק (אחרי VACUUM), כ-13MB בהורדה.
+---
+ .../io/github/kdroidfilter/seforimlibrary/db/Database.sq      | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/dao/src/commonMain/sqldelight/io/github/kdroidfilter/seforimlibrary/db/Database.sq b/dao/src/commonMain/sqldelight/io/github/kdroidfilter/seforimlibrary/db/Database.sq
+index 76b20126..556ef1c6 100644
+--- a/dao/src/commonMain/sqldelight/io/github/kdroidfilter/seforimlibrary/db/Database.sq
++++ b/dao/src/commonMain/sqldelight/io/github/kdroidfilter/seforimlibrary/db/Database.sq
+@@ -337,9 +337,6 @@ CREATE TABLE IF NOT EXISTS tocText (
+     text TEXT NOT NULL UNIQUE
+ );
+ 
+-CREATE INDEX IF NOT EXISTS idx_toc_text ON tocText(text);
+-CREATE INDEX IF NOT EXISTS idx_toctext_text_length ON tocText(text, length(text));
+-
+ -- TOC entries table
+ CREATE TABLE IF NOT EXISTS tocEntry (
+     id INTEGER PRIMARY KEY NOT NULL,
+@@ -358,7 +355,6 @@ CREATE TABLE IF NOT EXISTS tocEntry (
+ 
+ CREATE INDEX IF NOT EXISTS idx_toc_book ON tocEntry(bookId);
+ CREATE INDEX IF NOT EXISTS idx_toc_parent ON tocEntry(parentId);
+-CREATE INDEX IF NOT EXISTS idx_toc_text_id ON tocEntry(textId);
+ CREATE INDEX IF NOT EXISTS idx_toc_line ON tocEntry(lineId);
+ CREATE INDEX IF NOT EXISTS idx_tocentry_text_level ON tocEntry(textId, level);
+ CREATE INDEX IF NOT EXISTS idx_tocentry_level_book ON tocEntry(level, bookId);
+-- 
+2.43.0
+

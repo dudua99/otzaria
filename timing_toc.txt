@@ -1,0 +1,6 @@
+seforim.db ORDER BY text scan median ms 14.2
+seforim.db selectIdByText x2000 median ms 12.0
+seforim.db tocEntry by textId x2000 median ms 24.3
+copy2.db ORDER BY text scan median ms 14.3
+copy2.db selectIdByText x2000 median ms 11.5
+copy2.db tocEntry by textId x2000 median ms 22.9
