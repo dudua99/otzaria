@@ -16,3 +16,4 @@ done so far:
 - MEASURED (instrumented, normal, 1 launch, 2,000 lines wheel scroll): ברכות 6,218 item builds, 4,218 identical to previous build (68%); 83 of 99 full clears = currentTitle change only (props diff idx 54). שו"ע או"ח 10,498 builds, 8,518 waste (81%), 216/232 clears = currentTitle. משנה ברורה 11,746 builds, 9,700 waste (83%) but via CombinedView.build() clear (_readerItems.clear() at top of build, ~line 4229) on every content range (502 content states).
 - FIX 1 on perf/reader-scroll-batches-btn-reader3 @ 63ebf511d (test 9f16ffc67 fails before, passes after): currentTitle added to _withLineScopedFields (all readers of currentTitle in combined view read the live bloc state).
 next: probe 5 launches dev b872addec / reader2 defe20601 / reader3 63ebf511d, --count-builds --warm 0, normal then weak; scenario r3-local/reader3_scroll_test.dart in wip (without the cv.r3Counters import for non-instrumented builds)
+heartbeat: 2026-12-24T13:24:56Z (loop)
