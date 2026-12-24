@@ -4,6 +4,12 @@ The owner's words (24.12, translated): "Send agents to go through the software b
 
 All rules of notes/round24.md stay in force (measured before/after, same behaviour and same UI, commits, no new settings, no hunks of open PRs, read-only DB, no PR and no comments by the worker). This file adds:
 
+## 0. ‼‼ QUALITY FIRST — above every other rule (owner, 24.12: "Emphasis: no matter what, do not harm the quality")
+- Speed or size never pays for quality. If the result is worse in ANY way that a user can notice — a missing or different search hit, a different order, a lost or changed text, link, commentary, highlight, a blurred image, a flicker, an animation cut, a less exact number, a feature that works "almost always" — the change is REJECTED, however much time or space it saves.
+- In doubt = rejected. Write it in the table as "rejected: quality" with what you saw.
+- Proof is on you: equality is shown on real data (sections below), not argued. "The difference is small" is not an argument.
+- The QA unit starts from this section: it looks for one case in which the result got worse. One case is enough for NOT READY.
+
 ## 1. The weak computer is the reference
 Every number is taken twice: `weak` and `normal`. `weak` = the action probe's weak profile (one core, about 40% of a cloud core, 4 GB RAM; see notes/btn-harness.md). A win on the normal machine that costs CPU on the weak one is NOT a win.
 Budgets on `weak`:

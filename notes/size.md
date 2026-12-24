@@ -15,6 +15,18 @@ The owner's words (24.12, translated): "In smart search, in parallel, send an ag
 | lexical-v2.db | 77 MB | same |
 Downloads of v44 so far: library 1,787, prebuilt index only 39.
 
+## ‼‼ QUALITY FIRST — above every other rule (owner, 24.12: "Emphasis: no matter what, do not harm the quality")
+- Speed or size never pays for quality. If the result is worse in ANY way that a user can notice — a missing or different search hit, a different order, a lost or changed text, link, commentary, highlight, a blurred image, a flicker, an animation cut, a less exact number, a feature that works "almost always" — the change is REJECTED, however much time or space it saves.
+- In doubt = rejected. Write it in the table as "rejected: quality" with what you saw.
+- Proof is on you: equality is shown on real data (sections below), not argued. "The difference is small" is not an argument.
+- The QA unit starts from this section: it looks for one case in which the result got worse. One case is enough for NOT READY.
+
+**What it means for size:**
+- Lossless savings come first: doubled indexes and tables, ids, frame overhead, a better compressed download. Every text, link, reference and note in the library must come out byte for byte the same (hash per table and per book, whole library).
+- Search index: the same hits, order, counts and snippets. A single difference = rejected.
+- Vectors: a coding with fewer bits is allowed ONLY if the smart search is at least as good as today by every measure: the labelled quality is not lower in any group of queries (not only on average), and the ranking is at least as close to the exact full-precision (fp32) ranking as the present 8-bit set is. "Inside the noise" is not enough: if one measure drops, reject it and keep the lossless part only. Dropping vectors, dimensions or lines is allowed only if no line that can be found today stops being found.
+- If nothing lossy passes, the right answer is: "only the lossless part".
+
 ## Rules
 - Same quality and same speed or better. "Same" is measured, on the weak profile too (one core at about 40%, 4 GB RAM): time of the user's queries, cold and warm, and peak memory.
 - Other programs read the same files (Zayit, Kitvei HaKodesh): look for their readers before removing or renaming anything (KleiKodesh/pcinfogmach repositories, SeforimLibrary docs).
@@ -41,7 +53,7 @@ Result: `prbody/<K>-fix` with VERDICT.md, BODY.md, tables, scripts that reproduc
 ‼ Timing: the keyed IVF format of the next engine is still off for users (`LIBRARY_VECTORS_KEYED`). A smaller format chosen NOW costs users nothing; later it is a second download of 2.6 GB.
 1. Read docs/DESIGN.md, docs/REQUIREMENTS.md (binding) and docs/ of SeforimSemanticSearch, the notes on why 8 bits and 4,096 clusters / 64 probes were chosen, and what was already measured and rejected. Breakdown of the file: codes, ids, centroids, keys.
 2. Candidates: 8 → 6 → 4 bits per number with the rotation (OPQ/ITQ) and residual coding; RaBitQ with several bits (FAISS 1.16.1 is what they build with: `IndexIVFRaBitQ`); 4-bit first pass + exact re-scoring of the best few hundred from a compact second layer; ids from 8 bytes to sorted-delta / Elias-Fano; vectors that no line uses or that are nearly equal; fewer dimensions if the model is trained for it; entropy coding of the codes for the download only.
-3. Quality: use the labelled queries and the gates of the project (QUALITY_RESULTS.json, full_library_gates.json, validation.json) and also recall@10/@50 against an exact search over the present 8-bit vectors for ≥ 500 real queries (search terms of the library: headings, quotations; no user data). A candidate passes only if the labelled quality is not lower and recall loss is inside the noise of the present set.
+3. Quality: use the labelled queries and the gates of the project (QUALITY_RESULTS.json, full_library_gates.json, validation.json) and also recall@10/@50 against an exact search over the present 8-bit vectors for ≥ 500 real queries (search terms of the library: headings, quotations; no user data). A candidate passes only under the strict rule of QUALITY FIRST above.
 4. Speed on `weak`: one query, cold and warm, whole library and limited to one book; RAM. Fewer bytes to scan should be FASTER: say how much.
 5. Weekly deltas: size before/after; can an existing 8-bit base be converted on the build machine without computing embeddings again.
 
