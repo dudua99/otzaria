@@ -1,0 +1,7 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	42.9	scroll gemara	cold	0	101.5	39958.1		186.5	436	436	436		146070.0	898.5	0	32	168317	35695		186.5	23633.3	83.2	0.0	0.0	11739.9	59.2	149.7	4
+normal	1	42.9	scroll gemara	builds	1	101.8	42492.2		147.2	467	467	467	458677	156880.0	921.3	0	24	167111	35377		147.2	32518.2	64.8	54.7	0.0	13400.2	99.2	150.7	8
+normal	1	42.9	scroll shulchan aruch	cold	0	124.0	48131.2		131.4	528	528	528		175830.0	934.7	16	8	140328	39343		131.4	35946.7	19.1	8.8	0.0	14803.0	57.3	133.1	2
+normal	1	42.9	scroll shulchan aruch	builds	1	156.1	49387.1		122.8	543	543	543	773765	180730.0	975.0	16	20	139797	39015		122.8	19723.9	47.0	34.4	0.0	16409.2	73.9	157.6	4
+normal	1	42.9	scroll long book	cold	0	135.7	88130.8		109.7	701	701	701		328530.0	977.2	0	92	160765	71753		109.7	80649.4	39.5	61.2	0.0	23406.3	67.8	176.9	2
+normal	1	42.9	scroll long book	builds	1	125.0	93400.7		138.9	721	721	721	1370157	348100.0	1011.5	272	108	155343	69861		138.9	30909.4	56.1	82.7	0.0	29294.0	90.7	200.4	5
