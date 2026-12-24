@@ -1,0 +1,210 @@
+id	screen	control	file:line	reached by	chain	reaction_ms(n/w)	content_ms(n/w)	ui_block_ms(n/w)	rebuilds	db	cpu_ms	rss_delta	verdict
+m1	reader	גלילה בגלגלת (300px)	combined_book_screen.dart:3169 / SmoothWheelScroll	wheel	pointer signal -> SmoothWheelScroll animation 7 frames -> new items built	110-116 / -	193-221 / -	40-46 / -	337 (3771 once, when a long entry entered)	0	3700-3880	0	fine: new items only; items cached
+m2	reader	גרירת פס הגלילה (10 צעדים, מיקרופדיה תלמודית 32k שורות)	scrollable_positioned_list_scrollbar.dart:366	drag	10 vertical drag updates -> jumpTo per step -> a new screen of items each step + lazy content read	98-121 / -	182-200 / -	44-76 / -	14,435 (10 screens)	read_kb 2,088-2,112	3930-3970	+0	next: per-step full screen build is inherent to jumping; lazy content read 2 MB per drag - look at it in a later unit
+m3	reader	לחיצה על שורה	combined_book_screen.dart:3359 (EnhancedGestureDetector onSingleTap)	click	pointer up -> SelectableRegion tap-up -> onSelectionChanged(null) -> _clearSelectionState -> exitSelectionMode notify -> setState -> build clears _readerItems -> ALL items rebuilt; +300 ms multi-tap timer -> UpdateSelectedIndex	see BODY (before/after)	~390 (300 = timer)	14-42	3,215 -> 1,605	0	2330-2980	0	FIXED (perf/reader-click-btn-readerA); the 300 ms timer: left alone per notes/btn-click300.md (reader moves commentary on tap)
+m4	reader	סימון טקסט בגרירה	combined_book_screen.dart:2494 onSelectionChanged	drag	SelectableRegion drag -> onSelectionChanged(text) -> setAnchor -> restore line breaks	90-111 / -	= reaction	32-60	108	0	2940-3270	0	fine; re-measured after the fix (shares onSelectionChanged)
+m5	reader	הגדל גודל טקסט	text_book_screen.dart (toolbar) -> fontSize	click	bloc fontSize -> all visible lines relayout	100-115 / 2111 (btn-reader)	= reaction	28-110	2,302-2,501	0	2500-3770	0	fine: every line must re-render
+m6	reader	ניקוד הצג/הסתר	text_book_screen.dart:1664	click	bloc removeNikud -> all visible lines	95-112	= reaction	32-56	2,176	0	2930-3720	0	fine: every line must re-render
+m7	reader	טקסט רציף / שורות בודדות	text_book_screen.dart:1677	click	bloc continuousReadingMode -> new list key -> new layout	78-122	= reaction	28-46	1,470	0	3600-4150	0	fine
+h1	-	final VoidCallback? onChanged;	lib/book_common/range_edit/text_range_editor.dart:27	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h2	-	this.onChanged,	lib/book_common/range_edit/text_range_editor.dart:40	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h3	-	widget.onChanged?.call();	lib/book_common/range_edit/text_range_editor.dart:65	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h4	-	onChanged: (values) => _apply(	lib/book_common/range_edit/text_range_editor.dart:107	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h5	-	onPressed: _edit.canMoveEarlier	lib/book_common/range_edit/text_range_editor.dart:160	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h6	-	onPressed: _edit.canMoveLater	lib/book_common/range_edit/text_range_editor.dart:167	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h7	-	onPressed: _edit.start.paragraph > 0	lib/book_common/range_edit/text_range_editor.dart:176	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h8	-	onPressed: _edit.start.paragraph < _edit.paragraphCount - 1	lib/book_common/range_edit/text_range_editor.dart:185	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h9	-	onPressed: _edit.canMoveEarlier	lib/book_common/range_edit/text_range_editor.dart:196	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h10	-	onPressed: _edit.canMoveLater	lib/book_common/range_edit/text_range_editor.dart:203	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h11	-	onPressed: _edit.changed ? () => _apply(_edit.reset) : null,	lib/book_common/range_edit/text_range_editor.dart:217	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h12	-	onPressed: onGrow,	lib/book_common/range_edit/text_range_editor.dart:423	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h13	-	onPressed: onShrink,	lib/book_common/range_edit/text_range_editor.dart:428	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h14	-	this.onSelectedTextChanged,	lib/text_book/view/combined_view/combined_book_screen.dart:138	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h15	-	onSelectedTextChanged;	lib/text_book/view/combined_view/combined_book_screen.dart:159	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h16	-	widget.onSelectedTextChanged?.call(null, null, null);	lib/text_book/view/combined_view/combined_book_screen.dart:1016	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h17	-	_onLocalCorrectionChanged,	lib/text_book/view/combined_view/combined_book_screen.dart:1063	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h18	-	onTap: () {	lib/text_book/view/combined_view/combined_book_screen.dart:1393	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h19	-	_onLocalCorrectionChanged,	lib/text_book/view/combined_view/combined_book_screen.dart:1418	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h20	-	widget.onSelectedTextChanged?.call(null, null, null);	lib/text_book/view/combined_view/combined_book_screen.dart:1475	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h21	-	onTap: () => _copyFormattedText(selectedText),	lib/text_book/view/combined_view/combined_book_screen.dart:1611	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h22	-	onTap: openLinksPane,	lib/text_book/view/combined_view/combined_book_screen.dart:1846	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h23	-	onTap: () => _copyParagraphByIndex(paragraphIndex),	lib/text_book/view/combined_view/combined_book_screen.dart:1970	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h24	-	void onSelectionChanged(SelectedContent? selection) {	lib/text_book/view/combined_view/combined_book_screen.dart:2495	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h25	-	widget.onSelectedTextChanged?.call(null, null, null);	lib/text_book/view/combined_view/combined_book_screen.dart:2514	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h26	-	widget.onSelectedTextChanged?.call(	lib/text_book/view/combined_view/combined_book_screen.dart:2620	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h27	-	return SelectionCopyShortcuts(	lib/text_book/view/combined_view/combined_book_screen.dart:2673	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h28	-	child: RtlSelectionShortcuts(	lib/text_book/view/combined_view/combined_book_screen.dart:2675	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h29	-	onPointerDown: (event) {	lib/text_book/view/combined_view/combined_book_screen.dart:2677	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h30	-	onPointerUp: (_) => _endSelectionPointer(takeFocus: true),	lib/text_book/view/combined_view/combined_book_screen.dart:2684	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h31	-	onPointerCancel: (_) =>	lib/text_book/view/combined_view/combined_book_screen.dart:2685	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h32	-	onSelectionChanged: onSelectionChanged,	lib/text_book/view/combined_view/combined_book_screen.dart:2697	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h33	-	onSelectionChanged: onSelectionChanged,	lib/text_book/view/combined_view/combined_book_screen.dart:2699	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h34	-	child: Shortcuts(	lib/text_book/view/combined_view/combined_book_screen.dart:2700	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h35	-	child: Actions(	lib/text_book/view/combined_view/combined_book_screen.dart:2712	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h36	-	onInvoke: (_) {	lib/text_book/view/combined_view/combined_book_screen.dart:2716	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h37	-	onPointerDown: (event) => EnhancedGestureDetector.cancelPendingTap(	lib/text_book/view/combined_view/combined_book_screen.dart:3169	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h38	-	onPointerSignal: (_) =>	lib/text_book/view/combined_view/combined_book_screen.dart:3173	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h39	-	onPointerDown: (event) {	lib/text_book/view/combined_view/combined_book_screen.dart:3275	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h40	-	onPointerDown: (event) {	lib/text_book/view/combined_view/combined_book_screen.dart:3303	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h41	-	onPointerUp: (event) {	lib/text_book/view/combined_view/combined_book_screen.dart:3331	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h42	-	child: EnhancedGestureDetector(	lib/text_book/view/combined_view/combined_book_screen.dart:3358	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h43	-	onSingleTap: () {	lib/text_book/view/combined_view/combined_book_screen.dart:3371	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h44	-	widget.onSelectedTextChanged?.call(null, null, null);	lib/text_book/view/combined_view/combined_book_screen.dart:3393	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h45	-	onDoubleTap: () {	lib/text_book/view/combined_view/combined_book_screen.dart:3407	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h46	-	onShiftClick: () {	lib/text_book/view/combined_view/combined_book_screen.dart:3415	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h47	-	onCtrlClick: () {	lib/text_book/view/combined_view/combined_book_screen.dart:3425	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h48	-	onSecondaryTapDown: (details) {	lib/text_book/view/combined_view/combined_book_screen.dart:3435	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h49	-	onPointerDown: (_) => _pointerDownInCommentaryCard = true,	lib/text_book/view/combined_view/combined_book_screen.dart:4007	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h50	-	onTapUrl: (url) => handleReaderParagraphUrl(	lib/text_book/view/combined_view/combined_book_screen.dart:4147	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h51	-	void _onLocalCorrectionChanged() {	lib/text_book/view/combined_view/combined_book_screen.dart:4205	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h52	-	widget.onSelectedTextChanged?.call(null, null, null);	lib/text_book/view/combined_view/combined_book_screen.dart:4217	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h53	-	_view.widget.onSelectedTextChanged?.call(null, null, null);	lib/text_book/view/combined_view/combined_book_screen.dart:4452	code	-	-	-	-	-	-	-	-	reader gestures; m1/m3/m4 measured, rest: menu/selection callbacks (no I/O at event)
+h54	-	required ContinuousReadingUrlTap onTapUrl,	lib/text_book/view/reader_line/reader_line_item.dart:73	code	-	-	-	-	-	-	-	-	not measured
+h55	-	onTapUrl: onTapUrl,	lib/text_book/view/reader_line/reader_line_item.dart:116	code	-	-	-	-	-	-	-	-	not measured
+h56	-	required this.onTapUrl,	lib/text_book/view/reader_line/reader_line_spec.dart:390	code	-	-	-	-	-	-	-	-	not measured
+h57	-	final ContinuousReadingUrlTap onTapUrl;	lib/text_book/view/reader_line/reader_line_spec.dart:398	code	-	-	-	-	-	-	-	-	not measured
+h58	-	onTapUrl: onTapUrl,	lib/text_book/view/reader_line/reader_line_spec.dart:443	code	-	-	-	-	-	-	-	-	not measured
+h59	-	onPointerDown: (_) => _cancelPendingForUserInput(),	lib/text_book/view/reading_viewport/line_scroll_controller.dart:488	code	-	-	-	-	-	-	-	-	not measured
+h60	-	onPointerSignal: (_) => _cancelPendingForUserInput(),	lib/text_book/view/reading_viewport/line_scroll_controller.dart:489	code	-	-	-	-	-	-	-	-	not measured
+h61	-	super.onSelectionChanged,	lib/text_book/view/selection/drag_preserving_selection.dart:128	code	-	-	-	-	-	-	-	-	not measured
+h62	-	onPointerDown: (event) {	lib/text_book/view/selection/drag_preserving_selection.dart:147	code	-	-	-	-	-	-	-	-	not measured
+h63	-	super.onSelectionChanged,	lib/text_book/view/selection/drag_preserving_selection.dart:201	code	-	-	-	-	-	-	-	-	not measured
+h64	-	onSelectionChanged: region.onSelectionChanged,	lib/text_book/view/selection/drag_preserving_selection.dart:226	code	-	-	-	-	-	-	-	-	not measured
+h65	-	final VoidCallback? onSingleTap;	lib/text_book/view/selection/enhanced_gesture_detector.dart:10	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h66	-	final VoidCallback? onDoubleTap;	lib/text_book/view/selection/enhanced_gesture_detector.dart:11	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h67	-	final VoidCallback? onShiftClick;	lib/text_book/view/selection/enhanced_gesture_detector.dart:12	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h68	-	final VoidCallback? onCtrlClick;	lib/text_book/view/selection/enhanced_gesture_detector.dart:13	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h69	-	final GestureTapDownCallback? onSecondaryTapDown;	lib/text_book/view/selection/enhanced_gesture_detector.dart:14	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h70	-	const EnhancedGestureDetector({	lib/text_book/view/selection/enhanced_gesture_detector.dart:21	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h71	-	this.onSingleTap,	lib/text_book/view/selection/enhanced_gesture_detector.dart:24	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h72	-	this.onDoubleTap,	lib/text_book/view/selection/enhanced_gesture_detector.dart:25	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h73	-	this.onShiftClick,	lib/text_book/view/selection/enhanced_gesture_detector.dart:26	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h74	-	this.onCtrlClick,	lib/text_book/view/selection/enhanced_gesture_detector.dart:27	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h75	-	this.onSecondaryTapDown,	lib/text_book/view/selection/enhanced_gesture_detector.dart:28	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h76	-	if (single && mounted) widget.onSingleTap?.call();	lib/text_book/view/selection/enhanced_gesture_detector.dart:146	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h77	-	onPointerDown: _handlePointerDown,	lib/text_book/view/selection/enhanced_gesture_detector.dart:166	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h78	-	onPointerUp: _handlePointerUp,	lib/text_book/view/selection/enhanced_gesture_detector.dart:167	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h79	-	onPointerMove: _handlePointerMove,	lib/text_book/view/selection/enhanced_gesture_detector.dart:168	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h80	-	onPointerCancel: (event) {	lib/text_book/view/selection/enhanced_gesture_detector.dart:169	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h81	-	onPointerSignal: (_) => _cancelPendingTap(),	lib/text_book/view/selection/enhanced_gesture_detector.dart:173	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h82	-	widget.onSecondaryTapDown?.call(	lib/text_book/view/selection/enhanced_gesture_detector.dart:218	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h83	-	widget.onShiftClick?.call();	lib/text_book/view/selection/enhanced_gesture_detector.dart:269	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h84	-	if (isCtrlPressed && widget.onCtrlClick != null) {	lib/text_book/view/selection/enhanced_gesture_detector.dart:278	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h85	-	widget.onCtrlClick!.call();	lib/text_book/view/selection/enhanced_gesture_detector.dart:280	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h86	-	if (_tapCount == 2) widget.onDoubleTap?.call();	lib/text_book/view/selection/enhanced_gesture_detector.dart:291	code	-	-	-	-	-	-	-	-	part of m3 (gesture plumbing)
+h87	-	onPointerDown: _down,	lib/text_book/view/selection/selected_text_drag.dart:596	code	-	-	-	-	-	-	-	-	not measured
+h88	-	onPointerMove: _move,	lib/text_book/view/selection/selected_text_drag.dart:597	code	-	-	-	-	-	-	-	-	not measured
+h89	-	onPointerUp: _up,	lib/text_book/view/selection/selected_text_drag.dart:598	code	-	-	-	-	-	-	-	-	not measured
+h90	-	onPointerCancel: _up,	lib/text_book/view/selection/selected_text_drag.dart:599	code	-	-	-	-	-	-	-	-	not measured
+h91	-	this.onSelectedTextChanged,	lib/text_book/view/splited_view/splited_view_screen.dart:42	code	-	-	-	-	-	-	-	-	not measured
+h92	-	onSelectedTextChanged;	lib/text_book/view/splited_view/splited_view_screen.dart:56	code	-	-	-	-	-	-	-	-	not measured
+h93	-	widget.onSelectedTextChanged,	lib/text_book/view/splited_view/splited_view_screen.dart:618	code	-	-	-	-	-	-	-	-	not measured
+h94	-	onPointerDown: (_) => _focusMainBookNotes(),	lib/text_book/view/splited_view/splited_view_screen.dart:621	code	-	-	-	-	-	-	-	-	not measured
+h95	-	onSelectedTextChanged: widget.onSelectedTextChanged,	lib/text_book/view/splited_view/splited_view_screen.dart:630	code	-	-	-	-	-	-	-	-	not measured
+h96	-	PositionedPanelOpenHandle(onTap: _togglePane),	lib/text_book/view/splited_view/splited_view_screen.dart:696	code	-	-	-	-	-	-	-	-	not measured
+h97	-	onSelectedTextChanged: config.onSelectedTextChanged,	lib/text_book/view/strategies/split_view_strategy.dart:20	code	-	-	-	-	-	-	-	-	not measured
+h98	-	onSelectedTextChanged;	lib/text_book/view/strategies/text_book_view_strategy.dart:11	code	-	-	-	-	-	-	-	-	not measured
+h99	-	this.onSelectedTextChanged,	lib/text_book/view/strategies/text_book_view_strategy.dart:31	code	-	-	-	-	-	-	-	-	not measured
+h100	-	void _onSelectedTextChanged(	lib/text_book/view/text_book_screen.dart:918	code	-	-	-	-	-	-	-	-	not measured
+h101	-	onPressed: widget.tab.lines.history.value.back == null	lib/text_book/view/text_book_screen.dart:1253	code	-	-	-	-	-	-	-	-	not measured
+h102	-	onPressed: () => unawaited(widget.tab.lines.goForward()),	lib/text_book/view/text_book_screen.dart:1272	code	-	-	-	-	-	-	-	-	not measured
+h103	-	onPressed: () => unawaited(widget.tab.lines.goForward()),	lib/text_book/view/text_book_screen.dart:1278	code	-	-	-	-	-	-	-	-	not measured
+h104	-	onPressed: () => _pageShapeOpenSettingsNotifier.value++,	lib/text_book/view/text_book_screen.dart:1289	code	-	-	-	-	-	-	-	-	not measured
+h105	-	AppTopBarItem(flexible: true, widget: _buildActions(context, state)),	lib/text_book/view/text_book_screen.dart:1317	code	-	-	-	-	-	-	-	-	not measured
+h106	-	onPressed: () => _pageShapeOpenSettingsNotifier.value++,	lib/text_book/view/text_book_screen.dart:1335	code	-	-	-	-	-	-	-	-	not measured
+h107	-	Widget _buildActions(BuildContext context, TextBookLoaded state) {	lib/text_book/view/text_book_screen.dart:1516	code	-	-	-	-	-	-	-	-	not measured
+h108	-	builder: (context, _) => _buildReaderActions(context, state),	lib/text_book/view/text_book_screen.dart:1519	code	-	-	-	-	-	-	-	-	not measured
+h109	-	Widget _buildReaderActions(BuildContext context, TextBookLoaded state) {	lib/text_book/view/text_book_screen.dart:1523	code	-	-	-	-	-	-	-	-	not measured
+h110	-	..._buildDisplayOrderActions(context, state),	lib/text_book/view/text_book_screen.dart:1548	code	-	-	-	-	-	-	-	-	not measured
+h111	-	...buildReaderPluginActions(	lib/text_book/view/text_book_screen.dart:1549	code	-	-	-	-	-	-	-	-	not measured
+h112	-	alwaysInMenu: mergeOrderedMenuActions(	lib/text_book/view/text_book_screen.dart:1555	code	-	-	-	-	-	-	-	-	not measured
+h113	-	_buildAlwaysInMenuActions(context, state),	lib/text_book/view/text_book_screen.dart:1556	code	-	-	-	-	-	-	-	-	not measured
+h114	-	buildReaderPluginOverflowActions(	lib/text_book/view/text_book_screen.dart:1557	code	-	-	-	-	-	-	-	-	not measured
+h115	-	menuHeaderActions: _buildNavigationActions(),	lib/text_book/view/text_book_screen.dart:1564	code	-	-	-	-	-	-	-	-	not measured
+h116	-	List<ActionButtonData> _buildDisplayOrderActions(	lib/text_book/view/text_book_screen.dart:1575	code	-	-	-	-	-	-	-	-	not measured
+h117	-	onPressed: () =>	lib/text_book/view/text_book_screen.dart:1610	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h118	-	onPressed: () =>	lib/text_book/view/text_book_screen.dart:1617	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h119	-	onPressed: () => _onViewModeSelected(context, state, _viewModePage),	lib/text_book/view/text_book_screen.dart:1624	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h120	-	onPressed: () =>	lib/text_book/view/text_book_screen.dart:1631	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h121	-	onPressed: () => _onViewModeSelected(	lib/text_book/view/text_book_screen.dart:1639	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h122	-	onPressed: () => toggleTextBookNikud(context, state, TextTarget.body),	lib/text_book/view/text_book_screen.dart:1664	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h123	-	onPressed: () => _toggleAndSaveContinuousReading(context, state),	lib/text_book/view/text_book_screen.dart:1678	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h124	-	onPressed: _openSearchFromToolbar,	lib/text_book/view/text_book_screen.dart:1692	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h125	-	onPressed: () =>	lib/text_book/view/text_book_screen.dart:1704	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h126	-	onPressed: () =>	lib/text_book/view/text_book_screen.dart:1716	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h127	-	if (state.showFixedPageView) ..._buildFixedPageActions(context),	lib/text_book/view/text_book_screen.dart:1720	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h128	-	List<(int, ActionButtonData)> _buildAlwaysInMenuActions(	lib/text_book/view/text_book_screen.dart:1734	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h129	-	onPressed: () => PluginTextReaderRegistry.instance.command(	lib/text_book/view/text_book_screen.dart:1746	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h130	-	onPressed: () =>	lib/text_book/view/text_book_screen.dart:1758	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h131	-	onPressed: () => _openPersonalNotesForCurrentView(state),	lib/text_book/view/text_book_screen.dart:1787	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h132	-	onPressed: () => _openPersonalNotesForCurrentView(state),	lib/text_book/view/text_book_screen.dart:1793	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h133	-	onPressed: () {	lib/text_book/view/text_book_screen.dart:1808	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h134	-	onPressed: () => _showBookVersions(context, state),	lib/text_book/view/text_book_screen.dart:1826	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h135	-	onPressed: _resetPerBookSettings,	lib/text_book/view/text_book_screen.dart:1838	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h136	-	onPressed: state.book.id != null	lib/text_book/view/text_book_screen.dart:1853	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h137	-	onPressed: () => exportWholeBook(state),	lib/text_book/view/text_book_screen.dart:1869	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h138	-	onPressed: () => _printForView(state),	lib/text_book/view/text_book_screen.dart:1887	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h139	-	? _fixedPagePrintActions(context)	lib/text_book/view/text_book_screen.dart:1889	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h140	-	onPressed: () => _handleBookSourcePress(context, state),	lib/text_book/view/text_book_screen.dart:1903	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h141	-	onPressed: () => _handleBookSourcePress(context, state),	lib/text_book/view/text_book_screen.dart:1907	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h142	-	onPressed: null, // לא ניתן ללחיצה - זה submenu	lib/text_book/view/text_book_screen.dart:1919	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h143	-	onPressed: () => _resetPerBookSettings(),	lib/text_book/view/text_book_screen.dart:1927	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h144	-	onPressed: () => _printForView(state),	lib/text_book/view/text_book_screen.dart:1933	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h145	-	? _fixedPagePrintActions(context)	lib/text_book/view/text_book_screen.dart:1935	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h146	-	onPressed: () => exportWholeBook(state),	lib/text_book/view/text_book_screen.dart:1943	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h147	-	onPressed: () => _handleBookSourcePress(context, state),	lib/text_book/view/text_book_screen.dart:1949	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h148	-	List<ActionButtonData> _buildNavigationActions() {	lib/text_book/view/text_book_screen.dart:1959	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h149	-	return buildBookViewNavigationActions(	lib/text_book/view/text_book_screen.dart:1962	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h150	-	onPressed: _onNavPreviousToc,	lib/text_book/view/text_book_screen.dart:1966	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h151	-	onPressed: _onNavPreviousSegment,	lib/text_book/view/text_book_screen.dart:1971	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h152	-	onPressed: _onNavNextSegment,	lib/text_book/view/text_book_screen.dart:1976	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h153	-	onPressed: _onNavNextToc,	lib/text_book/view/text_book_screen.dart:1981	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h154	-	onPressed: () => DafReaderCommands.forTab(widget.tab)?.firstPage(),	lib/text_book/view/text_book_screen.dart:1996	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h155	-	onPressed: () => _onNavChapter(forward: false),	lib/text_book/view/text_book_screen.dart:2003	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h156	-	onPressed: () => _onNavChapter(forward: true),	lib/text_book/view/text_book_screen.dart:2009	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h157	-	onPressed: () => DafReaderCommands.forTab(widget.tab)?.lastPage(),	lib/text_book/view/text_book_screen.dart:2015	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h158	-	onSelected: (value) => _onViewModeSelected(context, state, value),	lib/text_book/view/text_book_screen.dart:2122	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h159	-	List<ActionButtonData> _buildFixedPageActions(BuildContext context) {	lib/text_book/view/text_book_screen.dart:2163	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h160	-	onPressed: () => widget.tab.toggleCommentatorsPaneNotifier.value++,	lib/text_book/view/text_book_screen.dart:2175	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h161	-	onPressed: ready ? commands!.toggleFit : null,	lib/text_book/view/text_book_screen.dart:2179	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h162	-	onPressed: ready && spreads ? commands!.toggleBook : null,	lib/text_book/view/text_book_screen.dart:2189	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h163	-	onPressed: ready && (layout == DafBookLayout.single || spreads)	lib/text_book/view/text_book_screen.dart:2203	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h164	-	List<ActionButtonData> _fixedPagePrintActions(BuildContext context) {	lib/text_book/view/text_book_screen.dart:2213	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h165	-	onPressed: commands?.ready == true	lib/text_book/view/text_book_screen.dart:2221	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h166	-	onPressed: () => _toggleAndSaveContinuousReading(context, state),	lib/text_book/view/text_book_screen.dart:2259	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h167	-	onPressed: _openSearchFromToolbar,	lib/text_book/view/text_book_screen.dart:2281	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h168	-	onPressed: () =>	lib/text_book/view/text_book_screen.dart:2296	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h169	-	onPressed: () =>	lib/text_book/view/text_book_screen.dart:2312	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h170	-	onPressed: () => _printForView(state),	lib/text_book/view/text_book_screen.dart:2554	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h171	-	onPressed: () {	lib/text_book/view/text_book_screen.dart:2569	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h172	-	onPressed: toggle,	lib/text_book/view/text_book_screen.dart:2606	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h173	-	onPressed: toggle,	lib/text_book/view/text_book_screen.dart:2618	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h174	-	onPressed: open,	lib/text_book/view/text_book_screen.dart:2661	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h175	-	onPressed: open,	lib/text_book/view/text_book_screen.dart:2672	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h176	-	onVersionSelected: (target, _) =>	lib/text_book/view/text_book_screen.dart:2785	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h177	-	onVersionSelected: (target, version) => target.source != state.book.source	lib/text_book/view/text_book_screen.dart:2796	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h178	-	child: RawGestureDetector(	lib/text_book/view/text_book_screen.dart:2894	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h179	-	child: CallbackShortcuts(	lib/text_book/view/text_book_screen.dart:2907	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h180	-	onSelectedTextChanged: _onSelectedTextChanged,	lib/text_book/view/text_book_screen.dart:2923	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h181	-	child: CallbackShortcuts(	lib/text_book/view/text_book_screen.dart:3045	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h182	-	KeyEventResult passSegmentArrowsToGlobalShortcuts(FocusNode _, KeyEvent event) {	lib/text_book/view/text_book_screen.dart:3144	code	-	-	-	-	-	-	-	-	out of scope: btn-readerB (toolbar/menus)
+h183	-	..onTap = () async {	lib/text_book/view/widgets/book_source_banner.dart:112	code	-	-	-	-	-	-	-	-	not measured
+h184	-	Shortcuts(	lib/text_book/view/widgets/book_source_banner.dart:192	code	-	-	-	-	-	-	-	-	not measured
+h185	-	onPressed: () => setState(() => _expanded = !_expanded),	lib/text_book/view/widgets/book_source_banner.dart:206	code	-	-	-	-	-	-	-	-	not measured
+h186	-	ContinuousReadingUrlTap? onTapUrl,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:108	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h187	-	onTapUrl: onTapUrl,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:121	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h188	-	final ContinuousReadingUrlTap? onTapUrl;	lib/text_book/view/widgets/continuous_reading_paragraph.dart:135	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h189	-	this.onTapUrl,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:154	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h190	-	widget.onTapUrl != null,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:192	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h191	-	onTapUrl: widget.onTapUrl == null	lib/text_book/view/widgets/continuous_reading_paragraph.dart:317	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h192	-	: (url) async => await widget.onTapUrl?.call(url) ?? false,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:319	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h193	-	ContinuousReadingUrlTap? onTapUrl,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:436	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h194	-	onTapUrl: onTapUrl,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:451	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h195	-	ContinuousReadingUrlTap? onTapUrl,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:468	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h196	-	if (node.localName == 'a' && onTapUrl != null) {	lib/text_book/view/widgets/continuous_reading_paragraph.dart:491	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h197	-	onTapUrl: onTapUrl,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:537	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h198	-	..onTap = () {	lib/text_book/view/widgets/continuous_reading_paragraph.dart:547	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h199	-	onTapUrl(href);	lib/text_book/view/widgets/continuous_reading_paragraph.dart:548	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h200	-	onTapUrl: onTapUrl,	lib/text_book/view/widgets/continuous_reading_paragraph.dart:609	code	-	-	-	-	-	-	-	-	not measured (editor / continuous paragraph); setState-only handlers
+h201	-	onPressed: back != null	lib/text_book/view/widgets/reader_back_button.dart:78	code	-	-	-	-	-	-	-	-	not measured
+h202	-	onSelected: null,	lib/text_book/view/widgets/reader_back_button.dart:82	code	-	-	-	-	-	-	-	-	not measured

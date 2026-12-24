@@ -1,0 +1,51 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	38.3	line click	cold	0	124.6	422.2	8975.8	35.2	4	4	4		2380.0	866.1	0	48	20169	8892	
+normal	1	38.3	line click	warm	1	89.9	381.9		13.6	2	2	2		2150.0	867.6	0	0	33881	15027	
+normal	1	38.3	line click	warm	2	104.2	398.2		13.5	2	2	2		2210.0	867.7	0	0	33794	14969	
+normal	1	38.3	line click	warm	3	119.7	397.6		14.4	2	2	2		2280.0	867.8	0	0	33828	14993	
+normal	1	38.3	line click	builds	4	95.3	390.4		14.9	2	2	2	1605	2260.0	867.8	0	0	33828	14991	
+normal	1	38.3	select drag	cold	0	122.3	122.3		40.1	4	4	4		2750.0	867.9	0	0	33606	14872	
+normal	1	38.3	select drag	warm	1	104.5	104.5	2403.4	28.6	4	4	4		1520.0	867.3	0	0	5977	2544	
+normal	1	38.3	select drag	warm	2	102.1	102.1		30.8	4	4	4		2680.0	867.6	0	0	33636	14887	
+normal	1	38.3	select drag	warm	3	103.4	103.4		42.4	4	4	4		2930.0	868.4	0	0	33278	14828	
+normal	1	38.3	select drag	builds	4	109.9	109.9		43.0	5	5	5	102	3040.0	868.3	0	0	33266	14844	
+normal	2	38.1	line click	cold	0	90.6	409.1		29.9	4	4	4		2690.0	861.4	0	24	33528	14961	
+normal	2	38.1	line click	warm	1	117.1	404.0	8021.3	17.8	2	2	2		1510.0	856.1	0	4	18212	8079	
+normal	2	38.1	line click	warm	2	89.4	401.3	5862.0	18.4	2	2	2		1300.0	855.4	0	0	13541	5987	
+normal	2	38.1	line click	warm	3	100.7	380.0		12.9	2	2	2		2230.0	855.4	0	0	33622	15001	
+normal	2	38.1	line click	builds	4	97.7	404.4		17.5	2	2	2	1605	2220.0	855.1	0	4	33650	15017	
+normal	2	38.1	select drag	cold	0	105.3	105.3		29.7	4	4	4		2790.0	859.1	0	0	33365	14848	
+normal	2	38.1	select drag	warm	1	81.8	81.8		39.9	6	6	6		3330.0	868.6	0	0	33210	14768	
+normal	2	38.1	select drag	warm	2	96.6	96.6		40.3	5	5	5		3380.0	869.6	0	0	32855	14565	
+normal	2	38.1	select drag	warm	3	113.8	113.8		41.9	4	4	4		3230.0	870.4	0	0	32976	14662	
+normal	2	38.1	select drag	builds	4	95.8	95.8		39.4	5	5	5	108	3500.0	871.1	0	0	32970	14669	
+normal	3	38.2	line click	cold	0	207.9	550.6		103.4	8	8	8		5000.0	904.2	0	76	41671	14491	
+normal	3	38.2	line click	warm	1	97.6	400.9		21.0	2	2	2		2300.0	878.4	0	0	33308	14861	
+normal	3	38.2	line click	warm	2	121.9	417.5		19.3	2	2	2		2200.0	864.3	0	0	33445	14955	
+normal	3	38.2	line click	warm	3	101.4	399.6		16.8	2	2	2		2130.0	863.4	0	0	33369	14943	
+normal	3	38.2	line click	builds	4	101.2	394.2		13.3	2	2	2	1605	2250.0	864.0	0	4	33269	14979	
+normal	3	38.2	select drag	cold	0	117.3	117.3		33.3	5	5	5		2970.0	864.2	0	0	33150	14882	
+normal	3	38.2	select drag	warm	1	94.6	94.6		43.1	5	5	5		2960.0	869.5	0	0	33226	14841	
+normal	3	38.2	select drag	warm	2	107.3	107.3		22.5	4	4	4		2860.0	870.3	0	0	33183	14800	
+normal	3	38.2	select drag	warm	3	104.1	104.1		132.2	5	5	5		3420.0	870.3	0	0	32993	14686	
+normal	3	38.2	select drag	builds	4	104.9	104.9		37.4	5	5	5	102	3690.0	870.9	0	0	32428	14298	
+normal	4	44.0	line click	cold	0	131.5	446.8		43.1	4	4	4		3180.0	880.8	0	36	29563	12366	
+normal	4	44.0	line click	warm	1	173.9	429.2		49.6	2	2	2		2790.0	856.6	0	0	31902	13967	
+normal	4	44.0	line click	warm	2	119.7	404.4		30.9	2	2	2		2760.0	856.7	0	0	33088	14709	
+normal	4	44.0	line click	warm	3	109.0	419.9		18.5	2	2	2		2780.0	856.3	0	0	33083	14709	
+normal	4	44.0	line click	builds	4	118.5	418.1		23.0	2	2	2	1605	2760.0	856.5	0	0	33140	14745	
+normal	4	44.0	select drag	cold	0	126.9	126.9		24.3	4	4	4		3260.0	856.4	0	0	33045	14708	
+normal	4	44.0	select drag	warm	1	106.8	106.8		26.5	4	4	4		3310.0	856.3	0	0	33023	14689	
+normal	4	44.0	select drag	warm	2	149.9	149.9		38.2	4	4	4		3300.0	856.3	0	0	33209	14816	
+normal	4	44.0	select drag	warm	3	94.3	94.3		28.3	5	5	5		3470.0	863.0	0	0	33000	14696	
+normal	4	44.0	select drag	builds	4	174.8	174.8		37.5	4	4	4	82	3320.0	864.2	0	0	32776	14552	
+normal	5	38.5	line click	cold	0	193.5	561.6		66.8	9	9	9		5520.0	901.5	0	76	35707	14611	
+normal	5	38.5	line click	warm	1	94.9	401.7		17.3	2	2	2		2370.0	873.1	0	0	33462	14965	
+normal	5	38.5	line click	warm	2	110.7	407.3		15.5	2	2	2		2470.0	865.6	0	0	33407	14923	
+normal	5	38.5	line click	warm	3	102.3	424.5		33.0	2	2	2		2370.0	864.9	0	0	33509	14995	
+normal	5	38.5	line click	builds	4	97.4	391.2		15.1	2	2	2	1605	2620.0	866.1	0	0	33314	14865	
+normal	5	38.5	select drag	cold	0	85.3	85.3		32.2	5	5	5		3230.0	867.3	0	0	33125	14798	
+normal	5	38.5	select drag	warm	1	97.4	97.4		40.4	5	5	5		3500.0	867.8	0	0	33094	14753	
+normal	5	38.5	select drag	warm	2	84.8	84.8		33.6	5	5	5		3370.0	868.2	0	0	33085	14748	
+normal	5	38.5	select drag	warm	3	77.0	77.0		41.9	5	5	5		3310.0	869.2	0	0	33175	14806	
+normal	5	38.5	select drag	builds	4	124.9	124.9		33.8	4	4	4	92	3410.0	869.3	0	0	33110	14755	
