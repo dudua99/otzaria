@@ -21,3 +21,4 @@ progress 2026-12-24T10:02:53Z: wip: wip/fix-btn-search 949dc7a (scenarios/search
 - finding: every open of the search dialog -> ~10 s CPU of the process (normal), not quiet for 9-15 s; per-thread: llvmpipe ~400ms/500ms for ~8 s, UI thread ~7% -> continuous frames. Diagnosing which widget animates (search_diag_test.dart).
 - normal (1 launch): submit 'גמילות חסדים' content 230-290 ms, block 26-45; submit 'אמר רבי' content 250-344, block 39-103; facet click content 225-337, block 27-37.
 next: diag result -> if a needless animation after dialog open: fix + count test; else SCOUT on rebuilds
+heartbeat: 2026-12-24T10:07:26Z (loop)
