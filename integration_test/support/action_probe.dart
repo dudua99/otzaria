@@ -481,6 +481,18 @@ Future<ProbeSample> measureAction(
         .length;
     FlutterTimeline.debugCollectionEnabled = false;
     debugProfileBuildsEnabled = false;
+    // Which widget types were built (all, by count): tells what an action rebuilt.
+    final counts = <String, int>{};
+    for (final b in timings.timedBlocks) {
+      if (phaseName.hasMatch(b.name) || b.name == 'Animate') continue;
+      counts[b.name] = (counts[b.name] ?? 0) + 1;
+    }
+    final top = counts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    probeLog(
+      '${action.name}: built ${sample.rebuilds}: '
+      '${top.map((e) => '${e.key}=${e.value}').join(', ')}',
+    );
   }
 
   final window = frames.all.sublist(firstFrame);
