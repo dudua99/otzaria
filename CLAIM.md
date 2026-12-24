@@ -23,3 +23,4 @@ next: weak numbers, prbody/btn-tabs-fix SCOUT DONE
 heartbeat: 2026-12-24T10:25:14Z
 - weak run done (weak.tsv); switch UI block weak 126/113/313 ms for 3/15/40 tabs. VERDICT draft = SCOUT DONE (strip rebuild candidate = next). Rerunning close tab 15/40 (normal+weak) with a rebuilt binary.
 next: add close numbers, push prbody/btn-tabs-fix
+done: prbody/btn-tabs-fix 188d7c8b5 SCOUT DONE 2026-12-24T10:34:05Z
