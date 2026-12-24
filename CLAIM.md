@@ -27,3 +27,4 @@ progress 2026-12-24T10:20:26Z:
 - lead: 'search open' UI block 93-146 ms in about half of the opens (others 20-35). Next: VM CPU samples (search_prof_test.dart + /tmp/w/profdrive.sh: setFlag profiler=true over the VM service, getCpuSamples).
 - NOTE: run b1 launch 1 is contaminated from 'search type key warm#3' on (profiler turned on by hand); use launch 2 only.
 running: run_action_probe.sh search_test.dart --cpu normal --runs 2 --count-builds --out /tmp/w/ap/b1.tsv
+heartbeat: 2026-12-24T10:22:28Z (loop)
