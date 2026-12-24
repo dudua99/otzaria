@@ -42,7 +42,15 @@ Future<void> _warmed(ProbeContext c) => c.waitFor(
   timeout: const Duration(seconds: 240),
 );
 
+/// QA_REOPEN=0 (weak runs): keep the same warmed book open between samples.
+final _reopen = Platform.environment['QA_REOPEN'] != '0';
+
 Future<void> _book(ProbeContext c, String title) async {
+  final open = _loaded(c);
+  if (!_reopen && open != null && open.book.title == title) {
+    await _warmed(c);
+    return;
+  }
   await c.closeAllTabs();
   await c.openBook(title);
   await c.waitFor(() => _loaded(c) != null, 'book loaded');
