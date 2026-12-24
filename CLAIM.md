@@ -12,3 +12,6 @@ next: fix the section actions in a2_test.dart; find what the 2,348 rebuilds of a
 takeover: 2026-12-24T20:38:19Z worker 99-U9 from claim-old/fix-btn-readerA2-2412-4 @ 9a3d86db1 (interrupted: handover)
 wip: wip/fix-btn-readerA2 541ffc43e
 next: read notes/btn-readerA2.md HANDOVER, rebuild measuring tree, fix section actions in a2_test.dart
+heartbeat: 2026-12-24T20:41:10Z setup running: flutter 3.50.1 /opt/flutter, probe env, library v44 download; tree = upstream/dev f5804bbf2 + merge of PR #8205 (844c5bac1) + probe tools + a2_test.dart (local, /tmp/w/a2)
+instructions: notes/btn-readerA2.md + notes/round24.md + notes/btn.md (0, 8, 9, 11)
+next: fix section actions in a2_test.dart, --count-builds normal on context menu, then ledger from text_range_edit.dart
