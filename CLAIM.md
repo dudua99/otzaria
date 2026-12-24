@@ -10,3 +10,7 @@ done so far:
 next: probe run normal x5 --count-builds -> /home/user/ap/before-normal.tsv (running 2026-12-24T21:45:23Z); then weak
 heartbeat: 2026-12-24T22:00:39Z (loop)
 heartbeat: 2026-12-24T22:15:40Z (loop)
+progress 2026-12-24T22:18:14Z: wip 0800bb3
+- normal probe (index present, run-2..): tab switches 2.7k-7k widgets; system tab rebuilt 3x after open (SystemSettingsTab=3), library 2x
+- candidate A: system tab late setState -> ValueNotifier _loaded + ListenableBuilder on version card + advanced card (diff in wip system_tab_loaded.diff); test system_settings_tab_late_rebuild_test.dart: dev = 4 full passes / 3,900 widgets after first frame
+next: test after-change; weak probe run (queued after normal); then before/after --only 'settings tab system' x5 normal+weak
