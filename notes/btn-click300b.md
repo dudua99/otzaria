@@ -24,3 +24,14 @@ unless your hunks do not touch its hunks.
 
 ## COORDINATOR 24.12 16:05
 FirstTapNow loses real double clicks on weak (46/50). The fix (event timestamps instead of timers, + busy time) is described at the end of notes/btn-click300-qa.md and is made on perf/first-click-now-btn-click300 by the QA unit: rebase on its new head before you finish, do not write a second version. The same 200 real double clicks are required for the three result lists.
+
+## COORDINATOR 24.12 16:40 — result read (branch 7ee4e877e), NOT accepted as is
+Switching between results 591 → 169 ms is the most common action of the search tab and is worth having. But a double click on another result became slower
+(424 → 496 warm, 581 → 699 cold) and notes/btn.md section 0 says: no action may get worse. So no PR yet. The cost is the preview pane building its reader
+exactly when the second click arrives. Next step (unit **btn-click300c**, after the PR of btn-click300 is open and #8046 is merged; rebase on both):
+1. First click at once: the card is selected and the pane shows the title/place of the new result, and the DATA of the preview starts to load (off the UI
+   thread, or through what the opened reader will use as well). The reader widgets of the pane are built only when no second click can come any more
+   (`kDoubleTapTimeout`) or — measure — as soon as the thread is idle for one frame after the data came.
+2. Second click: the pane must not build anything; the opened book uses the data that is already loaded instead of reading it again (today + 12,600 reads).
+3. Accept only if, alternating before/after/before/after with ≥ 5 launches each: double click not slower than dev within the noise, single click text ≥ 100 ms
+   earlier than dev, reaction (selection) < 200 ms. If 2 makes the double click FASTER than dev, say so. Otherwise: drop, and write it here.
