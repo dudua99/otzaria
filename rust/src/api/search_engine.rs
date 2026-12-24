@@ -6364,7 +6364,10 @@ impl WriterSlot {
     }
 
     fn set(&mut self, writer: IndexWriter) {
-        *self.writer.get_mut().unwrap_or_else(PoisonError::into_inner) = Some(writer);
+        *self
+            .writer
+            .get_mut()
+            .unwrap_or_else(PoisonError::into_inner) = Some(writer);
         self.held.store(true, Ordering::Release);
     }
 }

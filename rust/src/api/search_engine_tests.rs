@@ -4503,7 +4503,10 @@ fn phrase_position_over_budget_truncates_with_flag() {
         .unwrap()
         .wait_merging_threads()
         .unwrap();
-    { let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap(); engine.index_writer.set(writer); }
+    {
+        let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
+        engine.index_writer.set(writer);
+    }
     disable_auto_merge(&mut engine);
 
     let letters = [
@@ -4631,7 +4634,10 @@ fn issue_5903_external_prefixes_do_not_consume_scoped_budget() {
         .unwrap()
         .wait_merging_threads()
         .unwrap();
-    { let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap(); engine.index_writer.set(writer); }
+    {
+        let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
+        engine.index_writer.set(writer);
+    }
     disable_auto_merge(&mut engine);
     for (id, text) in [
         (1, ISSUE_5903_QUERY),
@@ -16790,7 +16796,10 @@ fn scoped_degraded_cross_line_keeps_unselected_continuation() {
     // Cover both a continuation in the same segment and in another segment.
     for separate_segment in [false, true] {
         let (mut engine, _dir) = make_engine();
-        { let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap(); engine.index_writer.set(writer); }
+        {
+            let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
+            engine.index_writer.set(writer);
+        }
         for (id, topic, text, edge) in [
             (1u64, "/selected", "אחת", ">אחת"),
             (2, "/other", "שתים", "<שתים"),
@@ -16907,7 +16916,10 @@ fn cross_line_scope_adapts_without_losing_duplicate_ids_or_deleted_docs() {
     use tantivy::schema::Facet;
     for count in [1u64, 4_100] {
         let (mut engine, _dir) = make_engine();
-        { let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap(); engine.index_writer.set(writer); }
+        {
+            let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
+            engine.index_writer.set(writer);
+        }
         let id_field = engine.schema.get_field("id").unwrap();
         let topics = engine.schema.get_field("topics").unwrap();
         let add = |engine: &mut SearchEngine, id, path: &str| {
@@ -16979,7 +16991,10 @@ fn cross_line_scope_adapts_without_losing_duplicate_ids_or_deleted_docs() {
 fn measure_cross_line_scope_on_many_segments() {
     use tantivy::schema::Facet;
     let (mut engine, _dir) = make_engine();
-    { let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap(); engine.index_writer.set(writer); }
+    {
+        let writer = engine.index.writer_with_num_threads(1, 50_000_000).unwrap();
+        engine.index_writer.set(writer);
+    }
     engine
         .writer_mut()
         .unwrap()

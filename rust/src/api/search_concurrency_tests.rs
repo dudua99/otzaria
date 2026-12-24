@@ -277,10 +277,16 @@ fn a_search_ending_after_a_commit_caches_nothing_of_the_old_snapshot() {
         truncated: false,
     });
     let group_epoch = engine.grouped_cache.1.load(Ordering::Acquire);
-    engine
-        .grouped_cache
-        .put((page_key(old), 0, 0, group_epoch), Arc::clone(&groups), None);
-    assert_eq!(engine.page_cache.len(), 0, "old-snapshot page results stayed cached");
+    engine.grouped_cache.put(
+        (page_key(old), 0, 0, group_epoch),
+        Arc::clone(&groups),
+        None,
+    );
+    assert_eq!(
+        engine.page_cache.len(),
+        0,
+        "old-snapshot page results stayed cached"
+    );
     assert_eq!(
         engine.grouped_cache.0.lock().unwrap().len(),
         0,
