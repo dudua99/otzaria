@@ -20,3 +20,5 @@ done so far: widget count test test/text_book/view/combined_view/side_pane_rebui
 running: probe before-normal (nav2 worktree = upstream/dev + probe files) 'open nav panel,toc jump' 5 runs --count-builds -> /root/work/probe/before-normal.tsv
 next: after-normal on wip head (same command), weak before/after, related tests text_book/view, merge-tree vs #8144 #8120 #8114 #7939 #6319 #3036 (combined_book_screen.dart).
 heartbeat: 2026-12-24T15:34:44Z (loop)
+progress 2026-12-24T15:40:35Z: normal before/after done (5 launches each, m/ here). open nav panel: rebuilds 15,756 -> 12,614 (-20%; SmartTextWidget 204->5, ReaderLineBlock 198->0), ui_cpu 751->607 ms (-19%), reaction 114->109 (noise). toc jump unchanged (13,431).
+running: after-weak (nav2 build = branch lib). next: before-weak (revert lib in nav2, rebuild), related tests branch vs base, 'open commentary panel' (commentary_test.dart) before/after = also a reader width change.
