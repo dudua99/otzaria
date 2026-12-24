@@ -11,3 +11,4 @@ running: /home/user/w/ra_chain.sh (copy in wip soon): builds dev + branch with w
 heartbeat: 2026-12-24T14:31:19Z (loop)
 heartbeat: 2026-12-24T14:46:21Z (loop)
 heartbeat: 2026-12-24T15:01:23Z (loop)
+done: prbody/btn-readerA-fix be7fdd5 (branch perf/reader-click-btn-readerA @ fd68bff32, READY + PARTIAL ledgers)
