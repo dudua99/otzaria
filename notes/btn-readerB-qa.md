@@ -7,6 +7,7 @@ I read the diff: correct; both trees come from the same getBookToc, no display f
 2. One small book (בראשית) and one medium (ברכות), weak 3+3: not worse.
 3. Equality of the whole frozen target map (currentRef and every other field), dev against branch, on 5 books: normal line, heading line, first/last line, a line inside a long section; with a commentary open
    (report on the commentary book = its own tree), split view, page shape, an alternative edition, a personal book, from a PDF side text; reader open while a library update replaces the DB (by code is enough).
+   Also a book for which _requiresWholeBookContent is true (text_book_bloc.dart, the tree is then built from the rendered text, not read from the DB): is a report possible there at all, and is the address the same?
 4. The report opened immediately after the book opened (before the tree is in the state): must read as before, no exception.
 5. analyze, format, ui_lint, the 19 test files, merge-tree with #8079 and dev.
 BODY: shorten prbody/btn-readerB-fix:BODY.md (Hebrew, no "לבדיקת QA" line). Title: "דיווח על טעות בספר: הטופס נפתח בלי לקרוא שוב את כל כותרות הספר". `Refs #1692`. Result prbody/btn-readerB-qa.
