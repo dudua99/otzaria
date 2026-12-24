@@ -13,3 +13,4 @@ done so far: own tests: 4 review points FAIL on b212c3943 (all 4) and PASS on a0
 running: full suites both sides (/tmp/claude-0/qa/suite.sh <dir> <log>), -j 1
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs #7911 #8068 #8106 #8147, real Linux app per notes/linuxshots/SHOTS.md
 heartbeat: 2026-12-24T00:29:55Z (loop)
+done: prbody/8038h-qa 33145ac (2026-12-24T00:35:42Z)
