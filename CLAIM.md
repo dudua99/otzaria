@@ -22,3 +22,5 @@ heartbeat: 2026-12-24T21:24:22Z (loop; probe builds/runs in /tmp/w)
 heartbeat: 2026-12-24T21:39:24Z (loop; probe builds/runs in /tmp/w)
 heartbeat: 2026-12-24T21:54:27Z (loop; probe builds/runs in /tmp/w)
 heartbeat: 2026-12-24T22:09:29Z (loop; probe builds/runs in /tmp/w)
+
+done: prbody/4278r-qa 010178ce5 (2026-12-24T22:24:22Z); fix branch fix/reader-scroll-pixel-snap-4278r @ fdc0ab8ec
