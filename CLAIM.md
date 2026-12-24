@@ -20,3 +20,8 @@ next: alternating probe dev/comb normal x3 (warm 2), weak x3; suite on dev; BODY
 heartbeat: 2026-12-24T18:23:08Z
 running (long, ~1h45): /root/probe_run.sh (in wip qa-btn-search2/probe_run.sh) = probe dev vs comb alternating normal x3 (taskset 0,1, warm 2) then weak x3 (warm 1); suites comb/dev test/text_book test/search -j2 on cores 2,3 (qa-btn-search2/suites.sh)
 heartbeat: 2026-12-24T18:38:11Z (loop)
+heartbeat: 2026-12-24T18:40:54Z
+done so far:
+- normal dev_1 + comb_1 TSV pushed to wip (qa-btn-search2/); first search פרוזבול cold content 3,764 -> 2,195 ms, warm 2,303 -> 1,285
+- format/analyze clean on the 8 changed files; ui_lint --check ok
+running: /root/probe_run2.sh (wip qa-btn-search2/probe_run2.sh): normal dev_2..comb_3, then weak x3 on 4 actions; suites (comb then dev)
