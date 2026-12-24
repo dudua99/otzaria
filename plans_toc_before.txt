@@ -1,0 +1,15 @@
+QUERY PLAN
+`--SEARCH tocText USING COVERING INDEX sqlite_autoindex_tocText_1 (text=?)
+QUERY PLAN
+`--SEARCH tocText USING COVERING INDEX sqlite_autoindex_tocText_1 (text=?)
+QUERY PLAN
+`--SCAN tocText USING COVERING INDEX idx_toctext_text_length
+QUERY PLAN
+`--SEARCH tocEntry USING INDEX idx_tocentry_text_level (textId=?)
+QUERY PLAN
+|--SEARCH t USING INDEX idx_toc_book (bookId=?)
+`--SEARCH tt USING INTEGER PRIMARY KEY (rowid=?)
+QUERY PLAN
+|--SCAN tocText
+|--USING INDEX idx_tocentry_text_level FOR IN-OPERATOR
+`--USING INDEX idx_alt_toc_entry_text FOR IN-OPERATOR
