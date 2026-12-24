@@ -1046,8 +1046,14 @@ searchUserRegexInContent({
   isCurrent: isCurrent,
 );
 
+/// זמן העבודה הרצוף בסריקה שב-isolate הראשי עד שהפריים הבא מקבל את התור.
+/// מספר שורות קבוע היה מוסר את התור כ-700 פעמים בספר גדול, ובמחשב חלש כל
+/// מנה הייתה ארוכה פי כמה.
+const Duration _mainIsolateSlice = Duration(milliseconds: 8);
+
 /// סריקת שורות הספר הנקיות במתאם [findMatches] (ב-isolate הראשי, בהפסקות
 /// קצרות); null כש-[isCurrent] מדווח שהחיפוש הוחלף.
+/// [sliceClock] מוזרק בבדיקות בלבד.
 Future<({List<TextSearchResult> results, bool truncated})?>
 searchMatchesInContent({
   required List<String> content,
@@ -1056,6 +1062,7 @@ searchMatchesInContent({
   bool crossesLines = false,
   ({int start, int? end})? range,
   bool Function()? isCurrent,
+  @visibleForTesting Stopwatch? sliceClock,
 }) async {
   final cleanLines = _cleanLinesCache[content] ??= List<String?>.filled(
     content.length,
@@ -1073,10 +1080,12 @@ searchMatchesInContent({
       ? content.length
       : requestedEnd;
 
+  final slice = (sliceClock ?? Stopwatch())..start();
   for (var i = 0; i < rangeEnd && !truncated; i++) {
-    if ((i + 1) % _searchChunkSize == 0) {
+    if (slice.elapsedMicroseconds >= _mainIsolateSlice.inMicroseconds) {
       await Future<void>.delayed(Duration.zero);
       if (isCurrent != null && !isCurrent()) return null;
+      slice.reset();
     }
     final rawLine = content[i];
     if (rawLine.contains('<h') && !rawLine.startsWith('<h1')) {
@@ -1143,6 +1152,8 @@ searchMatchesInContent({
       ),
     );
   }
+  // סריקה קצרה אינה מגיעה להפסקה; גם היא אינה מחזירה תוצאות של חיפוש שהוחלף.
+  if (isCurrent != null && !isCurrent()) return null;
   return (results: results, truncated: truncated);
 }
 
