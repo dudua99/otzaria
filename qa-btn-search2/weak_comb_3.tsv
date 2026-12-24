@@ -1,0 +1,2 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	207.6	first search פרוזבול	cold	0	181.7	2809.3		170.3	42	42	42		14380.0	901.2	0	20	49099	16164		170.3	714.4	3.5	68.4	113.7	1265.3	20.5	159.6	1
