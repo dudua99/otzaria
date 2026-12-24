@@ -133,14 +133,23 @@ void main() => runActionProbe([
       debugPrint('[lw] pass 1 done ${work.length} lines');
       // Pass 2: resolved labels, 4 lookups at a time (the DB worker queue is
       // bounded), largest menus last.
-      work.sort((a, b) => a.$2.length.compareTo(b.$2.length));
-      for (final (parts, menuLinks) in work) {
+      work.sort((a, b) => b.$2.length.compareTo(a.$2.length));
+      var timeouts = 0;
+      for (final (parts, menuLinks) in work.where((w) => w.$2.length > 60)) {
         final watch = Stopwatch()..start();
         final resolved = <String>[];
         for (var i = 0; i < menuLinks.length; i += 4) {
           resolved.addAll(
             await Future.wait([
-              for (final l in menuLinks.skip(i).take(4)) l.displayReference,
+              for (final l in menuLinks.skip(i).take(4))
+                l.displayReference.timeout(
+                  const Duration(seconds: 3),
+                  onTimeout: () {
+                    timeouts++;
+                    debugPrint('[lw] timeout ${parts[0]} ${parts[1]} ${l.path2}');
+                    return l.fallbackDisplayReference;
+                  },
+                ),
             ]),
           );
         }
@@ -166,6 +175,7 @@ void main() => runActionProbe([
           debugPrint('[lw] ${rows.length - 1} lines');
         }
       }
+      debugPrint('[lw] timeouts $timeouts');
       out.writeAsStringSync('${rows.join('\n')}\n');
       debugPrint('[lw] done ${rows.length - 1} lines');
     },
