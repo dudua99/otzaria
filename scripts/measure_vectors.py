@@ -26,6 +26,7 @@ import argparse, json, struct, sys, time
 import numpy as np
 import faiss
 import zstandard as zstd
+KEEP = []  # SWIG objects an IndexPreTransform points to
 
 
 def zsize(data, level, long=None, threads=4):
@@ -155,7 +156,9 @@ def part_b(base, x, ids, xq, nlist, out):
     flat = faiss.IndexFlatIP(d); flat.add(sq8dec)
     _, Tsq8 = flat.search(xq, 50); Tsq8 = ids[Tsq8]
     flat32 = faiss.IndexFlatIP(d); flat32.add(x); _, T32 = flat32.search(xq, 50); T32 = ids[T32]
-    xt = x
+    # Training sample as build_ivf.py: at most 256 points per list, fixed seed
+    rs = np.random.RandomState(1234)
+    xt = x if len(x) <= 256 * nlist else x[np.sort(rs.choice(len(x), 256 * nlist, replace=False))]
     cands = {
         'SQ8': lambda: base,
         'SQ6': lambda: sq_index(d, nlist, faiss.ScalarQuantizer.QT_6bit, xt, x, ids),
@@ -174,15 +177,33 @@ def part_b(base, x, ids, xq, nlist, out):
             ix.train(xt); ix.add_with_ids(x, ids); return ix
         return mk
     cands['PQ128'] = pq(128); cands['PQ64'] = pq(64)
+    # Uncentered PCA rotation (the eigenvectors of E[x x^T], as rot192-i8i4 of the oxv format):
+    # a centered PCA would break inner-product ranking. FAISS LinearTransform without bias.
+    w, V = np.linalg.eigh((xt.T.astype(np.float64) @ xt) / len(xt))
+    V = V[:, ::-1]
+    def rot(out_dim, qtype):
+        def mk():
+            lt = faiss.LinearTransform(d, out_dim, False)
+            faiss.copy_array_to_vector(np.ascontiguousarray(V[:, :out_dim].T, dtype=np.float32).ravel(), lt.A)
+            lt.is_trained = True
+            q = faiss.IndexFlatIP(out_dim)
+            ivf = faiss.IndexIVFScalarQuantizer(q, out_dim, nlist, qtype, faiss.METRIC_INNER_PRODUCT)
+            ivf.by_residual = False; ivf.cp.seed = 1234
+            ix = faiss.IndexPreTransform(lt, ivf)
+            KEEP.append((lt, q, ivf)); ix.train(xt); ix.add_with_ids(x, ids); return ix
+        return mk
+    cands['ROT192_SQ8'] = rot(192, faiss.ScalarQuantizer.QT_8bit)
+    cands['ROT256_SQ6'] = rot(256, faiss.ScalarQuantizer.QT_6bit)
+    cands['ROT224_SQ6'] = rot(224, faiss.ScalarQuantizer.QT_6bit)
     for name, mk in cands.items():
         try:
             t = time.time(); ix = mk(); build = time.time() - t
         except Exception as e:  # a variant this FAISS cannot build
             r[name] = {'error': str(e)[:200]}; continue
-        row = {'code_size': int(ix.code_size), 'build_s': round(build, 1)}
+        row = {'code_size': int(faiss.extract_index_ivf(ix).code_size), 'build_s': round(build, 1)}
         faiss.omp_set_num_threads(1)
         for npb in sorted({max(1, nlist // 64), max(1, nlist // 16), nlist}):
-            ix.nprobe = npb
+            faiss.extract_index_ivf(ix).nprobe = npb
             if name.startswith('RaBitQ'):
                 p = faiss.IVFRaBitQSearchParameters(); p.nprobe = npb; p.qb = 8
                 t = time.time(); _, I = ix.search(xq, 50, params=p); dt = time.time() - t
@@ -204,6 +225,8 @@ def main():
     ap.add_argument('--keys'); ap.add_argument('--queries', required=True)
     ap.add_argument('--nlist', type=int, default=4096); ap.add_argument('--out', required=True)
     ap.add_argument('--skip-b', action='store_true')
+    ap.add_argument('--near-dup', action='store_true',
+                    help='count codes whose nearest other code is at cosine >= 0.995 / 0.99 / 0.98 (SQ8 scores, nprobe 1)')
     a = ap.parse_args()
     d = 256
     xq = np.fromfile(a.queries, np.float32).reshape(-1, d)
@@ -212,10 +235,10 @@ def main():
     if a.index:
         data = open(a.index, 'rb').read()
         ix = faiss.read_index(a.index)
-        ivf = faiss.extract_index_ivf(ix)
+        ivf = faiss.downcast_index(faiss.extract_index_ivf(ix))
         assert not ivf.by_residual, 'the keyed index is non-residual'
         x = None
-        if not a.skip_b:  # decoded SQ8, as the spec asks: exact over the present 8-bit vectors
+        if not a.skip_b or a.near_dup:  # decoded SQ8, as the spec asks: exact over the present 8-bit vectors
             codes = np.concatenate([c for _, c, _ in lists_of(ivf)])
             ids = np.concatenate([i for _, _, i in lists_of(ivf)])
             x = ivf.sq.decode(codes)
@@ -229,6 +252,12 @@ def main():
     out['n'] = int(ivf.ntotal); out['nlist'] = int(ivf.nlist)
     part_a(data, ivf, kf, out)
     print(json.dumps(out['A'], indent=1), flush=True)
+    if a.near_dup and x is not None:
+        ivf.nprobe = 1
+        D, I = ivf.search(np.ascontiguousarray(x), 2)
+        best = np.where(I[:, 0] == ids, D[:, 1], D[:, 0])
+        out['near_dup'] = {str(t): int((best >= t).sum()) for t in (0.995, 0.99, 0.98)}
+        print('near_dup', out['near_dup'], flush=True)
     if not a.skip_b and x is not None:
         part_b(ivf, x, ids, xq, ivf.nlist, out)
     json.dump(out, open(a.out, 'w'), indent=1)

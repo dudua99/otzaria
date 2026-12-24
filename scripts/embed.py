@@ -6,7 +6,7 @@ mdir, src, out, maxt = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 prefix = sys.argv[5]
 threads = int(sys.argv[6]) if len(sys.argv) > 6 else 4
 tok = Tokenizer.from_file(f"{mdir}/tokenizer.json")
-tok.enable_truncation(max_length=maxt)
+tok.no_padding(); tok.enable_truncation(max_length=maxt)  # the engine: with_padding(None), truncation to max_tokens
 so = ort.SessionOptions(); so.intra_op_num_threads = threads
 sess = ort.InferenceSession(f"{mdir}/model.onnx", so)
 texts = [prefix + json.loads(l)["embedding_text"] for l in open(src, encoding="utf-8")]
