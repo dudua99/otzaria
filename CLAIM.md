@@ -12,3 +12,10 @@ done so far: probe env + library v44 + flutter 3.50.1 ready in container; scenar
 next: baseline run normal --count-builds (open text book / font bigger / nikud toggle / next chapter), then find waste by widget type
 running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/reader_test.dart --cpu normal --runs 2 --count-builds --out base-normal.tsv
 heartbeat: 2026-12-24T09:50:32Z (loop)
+
+update 2026-12-24T09:55:42Z:
+done so far:
+- baseline normal (2 launches, base-normal.tsv): open text book 16,780 widgets built, ui block 54-140 ms; font bigger 2,907; nikud 2,872
+- rejected: plugin per-line sync (syncReaderSectionForPlugins) costs <1 ms per action (instrumented)
+- finding: on open, ~11 TextBookLoaded emissions after Loaded (divineNames, contentVersion x3, shownCommentators x2, heCategories, links, commentators, activeCommentators, linksLoading); lines built 179 for 38 distinct lines (~4.7x)
+next: frame build ms per pass (instr3) -> decide whether merging/avoiding passes is a measurable win; then the 100 ms busy-loop proof on 'font bigger'
