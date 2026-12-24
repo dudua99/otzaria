@@ -11,3 +11,5 @@ next: build (findref_test.dart from prbody/btn-findref-fix) and run weak --runs 
 - 2026-12-24T11:09:05Z FINDING: weak stalls of ~800 ms = main thread (GTK + UI isolate, comm otzaria) blocked in futex while the raster thread uses the whole cgroup quota (throttled 478 of 800 ms, raster CPU 310 ms, main ran 7 ms). Proof tsv: /home/user/runs (container) -> will be in prbody
 next: gdb stack of the futex wait (catch_stack.py), then fix the tool (raster thread outside quota)
 heartbeat: 2026-12-24T11:10:00Z (loop)
+- 2026-12-24T11:14:00Z PROOF: gdb stacks (4/4) of the stalled main thread: GTK draw -> libflutter_linux_gtk FlView draw -> glib futex (frame_mutex / wait_for_frame), raster thread inside llvmpipe JIT code. TOOL FIX on wip/fix-btn-stall 52436e04f: weak moves io.flutter.raster to cgroup action_probe_gpu (no quota, cpus 1-3); --raster-in-quota = old.
+running: w3 = findref 3 actions weak new mode 2 launches (--no-build). next: examples_test weak both modes (open text book, switch tab, history open, search submit, calendar next month), then corrected table + prbody
