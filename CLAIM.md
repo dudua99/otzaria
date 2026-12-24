@@ -33,3 +33,4 @@ next: weak 5 launches r3 then dev: run_action_probe.sh --scenario integration_te
 heartbeat: 2026-12-24T14:40:07Z (loop)
 heartbeat: 2026-12-24T14:55:09Z (loop)
 heartbeat: 2026-12-24T15:10:11Z (loop)
+done: prbody/btn-reader3-fix a04ca8f (branch perf/reader-scroll-batches-btn-reader3 @ 63ebf511d) 2026-12-24T15:13:38Z
