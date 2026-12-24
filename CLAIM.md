@@ -4,3 +4,9 @@ worker: 99-U10
 instructions: WORKER.md + notes/size-vectors3.md (+ notes/size-vectors2.md, prbody/size-vectors-fix, prbody/size-vectors2-fix)
 plan: measure on-disk compressed IVF lists (A2 residual + per-block codecs), decode-on-probe search time, ids, write path; result prbody/size-vectors3-fix
 wip: wip/fix-size-vectors3 (not yet)
+
+progress 2026-12-24T15:03:45Z:
+wip: wip/fix-size-vectors3 fbb8c75
+done so far:
+- v44 keyed base downloaded + decompressed (sha256 = manifest); model downloaded; FAISS prefix faiss-v1.16.1-4bef910a86e6 x86_64 fetched (release asset by exact name)
+next: C harness for per-block codecs (zstd 1/3/10, huf, fse, rans4x16/32x16, FOR/PFOR) on a 1/8 list sample, then C++ InvertedLists subclass for search timing
