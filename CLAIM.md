@@ -23,3 +23,5 @@ done so far:
 - probe smoke: 'נמצאו' appears in the book text — scenario fixed to wait for a NEW count text with no progress bar
 - running: before-normal.tsv (run_action_probe.sh --scenario integration_test/action_probe/search2_test.dart --cpu normal --runs 5 --warm 2) in /root/w/probe
 next: unit test run, after build (copy wip lib changes into /root/w/base), after-normal 5 runs, equality on >=200 books in app
+interrupted: 2026-12-24T12:45Z the 5-hour usage limit stopped the run (12:04Z), its container is gone
+next: read the HANDOVER paragraph in notes/btn-search2.md (cloud-notes), then continue with what it lists as left
