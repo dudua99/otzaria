@@ -258,8 +258,19 @@ class ProcSnapshot {
 
   /// This process and every descendant (WebKit helpers, workers).
   static List<int> tree() {
+    // A process that exits during the listing fails the whole listSync.
+    for (var attempt = 1; ; attempt++) {
+      try {
+        return _tree();
+      } on FileSystemException {
+        if (attempt == 5) rethrow;
+      }
+    }
+  }
+
+  static List<int> _tree() {
     final children = <int, List<int>>{};
-    for (final entry in Directory('/proc').listSync()) {
+    for (final entry in Directory('/proc').listSync(followLinks: false)) {
       final id = int.tryParse(p.basename(entry.path));
       if (id == null) continue;
       final fields = _statFields(entry.path);
