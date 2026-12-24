@@ -248,6 +248,9 @@ Color _iconBadgeColor(BuildContext context, bool cardSelected) => cardSelected
 class CategoryGridItem extends StatelessWidget {
   final Category category;
   final VoidCallback onCategoryClickCallback;
+
+  /// כשקיים: לחיצה ראשונה בוחרת מיד ושנייה נכנסת לתיקייה.
+  final VoidCallback? onCategoryDoubleTap;
   final FocusNode? focusNode;
   final bool isSelected;
   final VoidCallback? onFocused;
@@ -262,6 +265,7 @@ class CategoryGridItem extends StatelessWidget {
     super.key,
     required this.category,
     required this.onCategoryClickCallback,
+    this.onCategoryDoubleTap,
     this.focusNode,
     this.isSelected = false,
     this.parentPath,
@@ -291,6 +295,7 @@ class CategoryGridItem extends StatelessWidget {
     );
     return AppCard(
       onTap: onCategoryClickCallback,
+      onSecondTap: onCategoryDoubleTap,
       focusNode: focusNode,
       requestFocusOnTap: true,
       onFocusChange: (focused) {
@@ -359,6 +364,7 @@ class CategoryGridItem extends StatelessWidget {
     final path = parentPath;
     return AppCard(
       onTap: onCategoryClickCallback,
+      onSecondTap: onCategoryDoubleTap,
       focusNode: focusNode,
       requestFocusOnTap: true,
       onFocusChange: (focused) {
@@ -446,6 +452,9 @@ class BookGridItem extends StatelessWidget {
   final Book book;
   final VoidCallback onBookClickCallback;
   final VoidCallback? onBookDoubleTap;
+
+  /// הלחיצה פועלת מיד, ולחיצה שנייה באותה סדרה היא [onBookDoubleTap].
+  final bool firstTapSelects;
   final VoidCallback? onBookDeleted;
   final FocusNode? focusNode;
   final VoidCallback? onFocused;
@@ -459,6 +468,7 @@ class BookGridItem extends StatelessWidget {
     required this.book,
     required this.onBookClickCallback,
     this.onBookDoubleTap,
+    this.firstTapSelects = false,
     this.showTopics = false,
     this.authorLinks = const [],
     this.pathLinks = const [],
@@ -472,8 +482,12 @@ class BookGridItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     int? linkPointer;
+    // מזהי הכרטיס לא נכנסים לזירה של הקישור, כדי לא לעכב או לבלוע את הלחיצה.
+    bool notLink(PointerDownEvent event) => event.pointer != linkPointer;
     final card = AppCard(
       onTap: onBookClickCallback,
+      onSecondTap: firstTapSelects ? onBookDoubleTap : null,
+      secondTapAllowed: notLink,
       focusNode: focusNode,
       requestFocusOnTap: true,
       onFocusChange: (focused) {
@@ -528,11 +542,7 @@ class BookGridItem extends StatelessWidget {
               _BookCardDoubleTapRecognizer.new,
               (recognizer) => recognizer
                 ..onDoubleTap = onBookDoubleTap
-                ..isLinkPointer = (pointer) {
-                  final fromLink = pointer == linkPointer;
-                  linkPointer = null;
-                  return fromLink;
-                },
+                ..allow = (event) => !firstTapSelects && notLink(event),
             ),
       },
       child: card,
@@ -541,12 +551,11 @@ class BookGridItem extends StatelessWidget {
 }
 
 class _BookCardDoubleTapRecognizer extends DoubleTapGestureRecognizer {
-  late bool Function(int pointer) isLinkPointer;
+  late bool Function(PointerDownEvent event) allow;
 
-  // מזהה ההורה לא נכנס לזירה של הקישור, כדי לא לעכב או לבלוע את הלחיצה.
   @override
   bool isPointerAllowed(PointerDownEvent event) =>
-      !isLinkPointer(event.pointer) && super.isPointerAllowed(event);
+      allow(event) && super.isPointerAllowed(event);
 }
 
 class _BookGridMediaColumn extends StatelessWidget {

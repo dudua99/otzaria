@@ -443,6 +443,9 @@ class _LibraryBrowserState extends State<LibraryBrowser>
 
   /// ספרים שנבחרו לפתיחה בבת אחת (Ctrl/Cmd/Shift+לחיצה); נפרד מהתצוגה המקדימה.
   final _selection = LibraryBookSelection();
+
+  /// הבחירה לפני הלחיצה האחרונה על ספר — לשחזור בלחיצה כפולה.
+  (List<Book>, Book?) _selectionBeforeTap = (const [], null);
   bool _escapeHandlerRegistered = false;
   final _settingsPanelOpen = ValueNotifier<bool>(false);
   LibraryNavigationHistory get _history =>
@@ -2203,8 +2206,15 @@ class _LibraryBrowserState extends State<LibraryBrowser>
                         isSelected: isPreviewed || isChecked,
                         isChecked: isChecked,
                         focusNode: focusNode,
+                        firstTapSelects: _isPreviewPanelVisible(settingsState),
                         onBookDoubleTap: bind((modifiers) {
-                          if (_inSelectionGesture(modifiers)) return;
+                          if (_inSelectionGesture(modifiers)) {
+                            // עם תצוגה מקדימה הלחיצה הראשונה כבר פעלה.
+                            if (_isPreviewPanelVisible(settingsState)) {
+                              _selection.state = _selectionBeforeTap;
+                            }
+                            return;
+                          }
                           _openBookInReader(book, book is PdfBook ? 1 : 0);
                         }),
                         // בזמן איסוף ספרים הפוקוס לא משנה תצוגה מקדימה.
@@ -2218,6 +2228,7 @@ class _LibraryBrowserState extends State<LibraryBrowser>
                               })
                             : null,
                         onBookClickCallback: bind((modifiers) {
+                          _selectionBeforeTap = _selection.state;
                           if (_handleBookSelectionTap(book, modifiers)) {
                             return;
                           }
@@ -2470,18 +2481,16 @@ class _LibraryBrowserState extends State<LibraryBrowser>
   }) {
     return _withCategorySelection(
       category,
-      (isSelected, onTap, onDoubleTap) => GestureDetector(
-        onDoubleTap: onDoubleTap,
-        child: CategoryGridItem(
-          category: category,
-          isSelected: isSelected,
-          onCategoryClickCallback: onTap,
-          // onDoubleTap קיים רק כשהתצוגה המקדימה פעילה, ואז onTap הוא בחירה.
-          onFocused: onDoubleTap == null ? null : onTap,
-          focusNode: focusNode,
-          parentPath: parentPath,
-          compact: compact,
-        ),
+      (isSelected, onTap, onDoubleTap) => CategoryGridItem(
+        category: category,
+        isSelected: isSelected,
+        onCategoryClickCallback: onTap,
+        onCategoryDoubleTap: onDoubleTap,
+        // onDoubleTap קיים רק כשהתצוגה המקדימה פעילה, ואז onTap הוא בחירה.
+        onFocused: onDoubleTap == null ? null : onTap,
+        focusNode: focusNode,
+        parentPath: parentPath,
+        compact: compact,
       ),
     );
   }
