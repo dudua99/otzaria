@@ -61,6 +61,7 @@ import 'package:otzaria/widgets/feedback/otzaria_error_state.dart';
 import 'package:otzaria/widgets/layout/adaptive_side_pane.dart';
 import 'package:otzaria/widgets/layout/side_pane_specs.dart';
 import 'package:otzaria/widgets/layout/result_card_frame.dart';
+import 'package:otzaria/widgets/misc/first_tap_now.dart';
 import 'package:otzaria/theme/app_motion.dart';
 import 'package:otzaria_search_engine/otzaria_search_engine.dart'
     show MergedSibling, SearchResult, TextStatus;
@@ -887,6 +888,9 @@ class TantivySearchResultsState extends State<TantivySearchResults> {
     bool inBackground = false,
     bool continuesToNextLine = false,
   }) async {
+    // תצוגה מקדימה שעוד בדרך (הלחיצה הראשונה של לחיצה כפולה) לא תוצג ולא
+    // תיקח את הפוקוס אחרי שהספר נפתח.
+    if (!inBackground) _previewRequestId++;
     // המפתח משמר את זהות הספר (ספר אישי מול רשמי בעל אותה כותרת), והכותרת
     // מאמתת אותו: אינדקס שאינו מסונכרן ממפה את המפתח לספר אחר לגמרי.
     final resolution = await widget.tab.searchBloc.resolveBookForIndexedPath(
@@ -1551,7 +1555,7 @@ class TantivySearchResultsState extends State<TantivySearchResults> {
                     skipTraversal: true,
                     onKeyEvent: (node, event) =>
                         _handleCardKey(node, event, result, index),
-                    child: InkWell(
+                    child: FirstTapNow(
                       onTap: () => _handleResultTap(
                         previewEnabled: previewEnabled,
                         card: (index: index, result: result),
@@ -1574,68 +1578,86 @@ class TantivySearchResultsState extends State<TantivySearchResults> {
                               continuesToNextLine: result.continuesToNextLine,
                             )
                           : null,
-                      borderRadius: AppTokens.borderRadiusAll,
-                      child: EngineResultCard(
-                        key: _resultCardKeys.putIfAbsent(index, GlobalKey.new),
-                        result: result,
-                        rank: index + 1,
-                        titleText: titleText,
-                        wrappedTitleText: wrappedTitleText,
-                        snippetSpans: snippet.spans,
-                        externalSearchStatus: widget.tab.externalSearchStatus,
-                        groupingMode: state.resultGrouping,
-                        onCopy: !hasCopyableResultText(result)
-                            ? null
-                            : () => copySearchResultText(
-                                result: result,
-                                rawHtml: snippet.displayHtml,
-                                titleText: copyTitleText,
-                                settingsState: settingsState,
-                              ),
-                        referenceForSibling: (sibling) {
-                          final reference = _parashaResolver.referenceFor(
-                            path: sibling.filePath,
-                            title: sibling.title,
-                            segment: sibling.segment.toInt(),
-                            reference: sibling.reference,
-                            textStatus: null,
-                            isPdf: sibling.isPdf,
-                          );
-                          return settingsState.replaceHolyNames
-                              ? utils.replaceHolyNames(
-                                  reference,
-                                  style: settingsState.holyNameStyle,
-                                )
-                              : reference;
-                        },
-                        onOpenSibling: (sibling) => _openResultLocation(
-                          title: sibling.title,
-                          reference: sibling.reference,
-                          segment: sibling.segment.toInt(),
-                          isPdf: sibling.isPdf,
-                          filePath: sibling.filePath,
-                          effectiveOptions: effectiveOptions,
-                        ),
-                        onOpenSiblingInBackground: (sibling) =>
-                            _openResultLocation(
+                      waitIf: () => previewClickWaits(
+                        widget.tab.previewTarget.value,
+                        filePath: result.filePath,
+                        segment: result.segment.toInt(),
+                        isPdf: result.isPdf,
+                      ),
+                      builder: (onTap) => InkWell(
+                        onTap: onTap,
+                        borderRadius: AppTokens.borderRadiusAll,
+                        child: EngineResultCard(
+                          key: _resultCardKeys.putIfAbsent(
+                            index,
+                            GlobalKey.new,
+                          ),
+                          result: result,
+                          rank: index + 1,
+                          titleText: titleText,
+                          wrappedTitleText: wrappedTitleText,
+                          snippetSpans: snippet.spans,
+                          externalSearchStatus: widget.tab.externalSearchStatus,
+                          groupingMode: state.resultGrouping,
+                          onCopy: !hasCopyableResultText(result)
+                              ? null
+                              : () => copySearchResultText(
+                                  result: result,
+                                  rawHtml: snippet.displayHtml,
+                                  titleText: copyTitleText,
+                                  settingsState: settingsState,
+                                ),
+                          referenceForSibling: (sibling) {
+                            final reference = _parashaResolver.referenceFor(
+                              path: sibling.filePath,
                               title: sibling.title,
-                              reference: sibling.reference,
                               segment: sibling.segment.toInt(),
+                              reference: sibling.reference,
+                              textStatus: null,
                               isPdf: sibling.isPdf,
-                              filePath: sibling.filePath,
-                              effectiveOptions: effectiveOptions,
-                              inBackground: true,
-                            ),
-                        onPreviewSibling: previewEnabled
-                            ? (sibling) => _togglePreview(
-                                card: (index: index, result: result),
+                            );
+                            return settingsState.replaceHolyNames
+                                ? utils.replaceHolyNames(
+                                    reference,
+                                    style: settingsState.holyNameStyle,
+                                  )
+                                : reference;
+                          },
+                          onOpenSibling: (sibling) => _openResultLocation(
+                            title: sibling.title,
+                            reference: sibling.reference,
+                            segment: sibling.segment.toInt(),
+                            isPdf: sibling.isPdf,
+                            filePath: sibling.filePath,
+                            effectiveOptions: effectiveOptions,
+                          ),
+                          onOpenSiblingInBackground: (sibling) =>
+                              _openResultLocation(
                                 title: sibling.title,
                                 reference: sibling.reference,
                                 segment: sibling.segment.toInt(),
                                 isPdf: sibling.isPdf,
                                 filePath: sibling.filePath,
-                              )
-                            : null,
+                                effectiveOptions: effectiveOptions,
+                                inBackground: true,
+                              ),
+                          onPreviewSibling: previewEnabled
+                              ? (sibling) => _togglePreview(
+                                  card: (index: index, result: result),
+                                  title: sibling.title,
+                                  reference: sibling.reference,
+                                  segment: sibling.segment.toInt(),
+                                  isPdf: sibling.isPdf,
+                                  filePath: sibling.filePath,
+                                )
+                              : null,
+                          siblingClickWaits: (sibling) => previewClickWaits(
+                            widget.tab.previewTarget.value,
+                            filePath: sibling.filePath,
+                            segment: sibling.segment.toInt(),
+                            isPdf: sibling.isPdf,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -1706,6 +1728,7 @@ class MergedSiblingsSection extends StatefulWidget {
     required this.onOpenSibling,
     required this.onOpenSiblingInBackground,
     this.onPreviewSibling,
+    this.siblingClickWaits,
     this.referenceForSibling,
   });
 
@@ -1724,6 +1747,9 @@ class MergedSiblingsSection extends StatefulWidget {
   /// כשהתצוגה המקדימה פעילה: לחיצה אחת על שורה עוברת לכאן (טוגל תצוגה)
   /// ולחיצה כפולה פותחת בעיון; null = לחיצה אחת פותחת בעיון כרגיל.
   final ValueChanged<MergedSibling>? onPreviewSibling;
+
+  /// [previewClickWaits] של השורה; null — הלחיצה הראשונה תמיד ממתינה.
+  final bool Function(MergedSibling)? siblingClickWaits;
   final String Function(MergedSibling)? referenceForSibling;
 
   @override
@@ -1797,29 +1823,34 @@ class _MergedSiblingsSectionState extends State<MergedSiblingsSection> {
                     SearchResultOpenInNewTabRegion(
                       onOpenInBackground: () =>
                           widget.onOpenSiblingInBackground(sibling),
-                      child: InkWell(
+                      child: FirstTapNow(
                         onTap: () =>
                             (widget.onPreviewSibling ?? widget.onOpenSibling)
                                 .call(sibling),
                         onDoubleTap: widget.onPreviewSibling != null
                             ? () => widget.onOpenSibling(sibling)
                             : null,
-                        borderRadius: AppTokens.borderRadiusAll,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 4.0,
-                            vertical: 4.0,
-                          ),
-                          child: Text(
-                            '${sibling.title} — '
-                            '${widget.referenceForSibling?.call(sibling) ?? sibling.reference}',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: colorScheme.primary,
+                        waitIf: () =>
+                            widget.siblingClickWaits?.call(sibling) ?? true,
+                        builder: (onTap) => InkWell(
+                          onTap: onTap,
+                          borderRadius: AppTokens.borderRadiusAll,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4.0,
+                              vertical: 4.0,
                             ),
-                            textAlign: TextAlign.start,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            child: Text(
+                              '${sibling.title} — '
+                              '${widget.referenceForSibling?.call(sibling) ?? sibling.reference}',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: colorScheme.primary,
+                              ),
+                              textAlign: TextAlign.start,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ),
                       ),
@@ -1864,6 +1895,7 @@ class EngineResultCard extends StatelessWidget {
     required this.onOpenSibling,
     required this.onOpenSiblingInBackground,
     required this.onPreviewSibling,
+    this.siblingClickWaits,
     this.referenceForSibling,
   });
 
@@ -1882,6 +1914,7 @@ class EngineResultCard extends StatelessWidget {
   final ValueChanged<MergedSibling> onOpenSibling;
   final ValueChanged<MergedSibling> onOpenSiblingInBackground;
   final ValueChanged<MergedSibling>? onPreviewSibling;
+  final bool Function(MergedSibling)? siblingClickWaits;
   final String Function(MergedSibling)? referenceForSibling;
 
   @override
@@ -2019,6 +2052,7 @@ class EngineResultCard extends StatelessWidget {
               onOpenSibling: onOpenSibling,
               onOpenSiblingInBackground: onOpenSiblingInBackground,
               onPreviewSibling: onPreviewSibling,
+              siblingClickWaits: siblingClickWaits,
               referenceForSibling: referenceForSibling,
             ),
         ],

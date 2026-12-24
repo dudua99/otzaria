@@ -5,9 +5,11 @@ import 'dart:async';
 import 'package:otzaria/theme/app_fonts.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:otzaria/theme/app_tokens.dart';
 import 'package:otzaria/widgets/feedback/app_info_banner.dart';
+import 'package:otzaria/widgets/misc/first_tap_now.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:positioned_sliver_list/positioned_sliver_list.dart'
     show ListController, SuperListView;
@@ -114,6 +116,17 @@ class _SemanticSearchResultsScreenState
   int _previewRequestId = 0;
   bool? _previewAvailable;
 
+  /// משוב "תצוגה מקדימה" של לחיצה מיידית נשלח כשחלון הלחיצה הכפולה שלה נסגר,
+  /// כמו כשהלחיצה המתינה לו: לחיצה שנעשתה כפולה שולחת רק את הפתיחה, כמו קודם.
+  ({Timer timer, VoidCallback send})? _previewFeedback;
+
+  void _flushPreviewFeedback() {
+    final pending = _previewFeedback;
+    _previewFeedback = null;
+    pending?.timer.cancel();
+    pending?.send();
+  }
+
   /// צמצום שממתין לספרים המכוסים מוחלף בצמצום שאחריו.
   int _narrowRequestId = 0;
 
@@ -159,6 +172,7 @@ class _SemanticSearchResultsScreenState
 
   @override
   void dispose() {
+    _previewFeedback?.timer.cancel();
     _anchor.dispose();
     _listController.dispose();
     _scrollController.dispose();
@@ -405,6 +419,12 @@ class _SemanticSearchResultsScreenState
     if (index < 0 || index >= state.items.length) return;
     final parent = state.items[index];
     final item = sibling == null ? parent : parent.forSibling(sibling);
+    if (!inBackground) {
+      // הלחיצה הראשונה של לחיצה כפולה: התצוגה שבדרך לא תוצג ומשובה לא יישלח.
+      _previewRequestId++;
+      _previewFeedback?.timer.cancel();
+      _previewFeedback = null;
+    }
     final resultsTab = widget.tab;
     final tracker = SemanticDwellBinding.of(
       context.read<TabsBloc>(),
@@ -498,6 +518,7 @@ class _SemanticSearchResultsScreenState
     MergedSibling? recordSibling,
   }) async {
     final requestId = ++_previewRequestId;
+    final clicked = Stopwatch()..start();
     final bloc = _bloc;
     if (!_containsCard(bloc.state, index, item)) return;
     final searchId = bloc.state.searchId;
@@ -542,7 +563,7 @@ class _SemanticSearchResultsScreenState
     }
     _previewSelection = (index: index, item: item);
     widget.tab.previewTarget.value = target;
-    unawaited(
+    void send() => unawaited(
       bloc.recordOpen(
         index,
         SearchFeedbackOpenVia.preview,
@@ -550,6 +571,17 @@ class _SemanticSearchResultsScreenState
         expectedContext: searchContext,
         expectedItem: item,
       ),
+    );
+    // חלונית סגורה: הלחיצה כבר המתינה ללחיצה שנייה (previewClickWaits).
+    if (current == null) return send();
+    _flushPreviewFeedback();
+    final window = kDoubleTapTimeout - clicked.elapsed;
+    _previewFeedback = (
+      timer: Timer(window.isNegative ? Duration.zero : window, () {
+        _previewFeedback = null;
+        send();
+      }),
+      send: send,
     );
   }
 
@@ -967,54 +999,69 @@ class _SemanticSearchResultsScreenState
           segment: item.segment,
           isPdf: item.isPdf,
         );
-    return SemanticResultCard(
-      key: ValueKey('semantic-result-$index'),
-      item: item,
-      rank: index + 1,
-      titleText: reference,
-      snippetSpans: spans,
-      vote: state.votes[index],
-      isPreviewed: isPreviewed,
-      groupIdenticalText: state.options?.groupIdenticalText ?? true,
-      showSource: state.options?.includeLexical ?? true,
+    return FirstTapNow(
       onTap: previewEnabled
           ? () => _togglePreviewOf(index, item)
           : () => _openItem(index, SearchFeedbackOpenVia.click),
       onDoubleTap: previewEnabled
           ? () => _openItem(index, SearchFeedbackOpenVia.click)
           : null,
-      onKeyboardOpen: () => _openItem(index, SearchFeedbackOpenVia.keyboard),
-      onOpenInBackground: () => _openItem(
-        index,
-        SearchFeedbackOpenVia.background,
-        inBackground: true,
+      waitIf: () => previewClickWaits(
+        widget.tab.previewTarget.value,
+        filePath: item.filePath,
+        segment: item.segment,
+        isPdf: item.isPdf,
       ),
-      onVote: (vote) => _bloc.add(
-        SemanticVoteToggled(index, vote, searchId: state.searchId),
+      builder: (onTap) => SemanticResultCard(
+        key: ValueKey('semantic-result-$index'),
+        item: item,
+        rank: index + 1,
+        titleText: reference,
+        snippetSpans: spans,
+        vote: state.votes[index],
+        isPreviewed: isPreviewed,
+        groupIdenticalText: state.options?.groupIdenticalText ?? true,
+        showSource: state.options?.includeLexical ?? true,
+        onTap: onTap,
+        siblingClickWaits: (sibling) => previewClickWaits(
+          widget.tab.previewTarget.value,
+          filePath: sibling.filePath,
+          segment: sibling.segment.toInt(),
+          isPdf: sibling.isPdf,
+        ),
+        onKeyboardOpen: () => _openItem(index, SearchFeedbackOpenVia.keyboard),
+        onOpenInBackground: () => _openItem(
+          index,
+          SearchFeedbackOpenVia.background,
+          inBackground: true,
+        ),
+        onVote: (vote) => _bloc.add(
+          SemanticVoteToggled(index, vote, searchId: state.searchId),
+        ),
+        onCopy: () => _copy(item, shownHtml, settings, reference),
+        onOpenSibling: (sibling) =>
+            _openItem(index, SearchFeedbackOpenVia.click, sibling: sibling),
+        onOpenSiblingInBackground: (sibling) => _openItem(
+          index,
+          SearchFeedbackOpenVia.background,
+          inBackground: true,
+          sibling: sibling,
+        ),
+        onPreviewSibling: previewEnabled
+            ? (sibling) => unawaited(
+                _togglePreview(
+                  index: index,
+                  item: item,
+                  title: sibling.title,
+                  reference: sibling.reference,
+                  segment: sibling.segment.toInt(),
+                  isPdf: sibling.isPdf,
+                  filePath: sibling.filePath,
+                  recordSibling: sibling,
+                ),
+              )
+            : null,
       ),
-      onCopy: () => _copy(item, shownHtml, settings, reference),
-      onOpenSibling: (sibling) =>
-          _openItem(index, SearchFeedbackOpenVia.click, sibling: sibling),
-      onOpenSiblingInBackground: (sibling) => _openItem(
-        index,
-        SearchFeedbackOpenVia.background,
-        inBackground: true,
-        sibling: sibling,
-      ),
-      onPreviewSibling: previewEnabled
-          ? (sibling) => unawaited(
-              _togglePreview(
-                index: index,
-                item: item,
-                title: sibling.title,
-                reference: sibling.reference,
-                segment: sibling.segment.toInt(),
-                isPdf: sibling.isPdf,
-                filePath: sibling.filePath,
-                recordSibling: sibling,
-              ),
-            )
-          : null,
     );
   }
 

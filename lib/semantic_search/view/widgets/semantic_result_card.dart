@@ -42,8 +42,8 @@ class SemanticResultCard extends StatelessWidget {
     required this.onCopy,
     required this.onOpenSibling,
     required this.onOpenSiblingInBackground,
-    this.onDoubleTap,
     this.onPreviewSibling,
+    this.siblingClickWaits,
   });
 
   final SemanticResultItem item;
@@ -61,7 +61,6 @@ class SemanticResultCard extends StatelessWidget {
   /// בחיפוש לפי עניין בלבד כל התוצאות מאותו מקור, והתווית אינה מוסיפה מידע.
   final bool showSource;
   final VoidCallback onTap;
-  final VoidCallback? onDoubleTap;
   final VoidCallback onKeyboardOpen;
   final VoidCallback onOpenInBackground;
   final ValueChanged<SearchFeedbackVote> onVote;
@@ -69,6 +68,9 @@ class SemanticResultCard extends StatelessWidget {
   final ValueChanged<MergedSibling> onOpenSibling;
   final ValueChanged<MergedSibling> onOpenSiblingInBackground;
   final ValueChanged<MergedSibling>? onPreviewSibling;
+
+  /// [previewClickWaits] של שורות התוצאות המאוחדות שבכרטיס.
+  final bool Function(MergedSibling)? siblingClickWaits;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +86,6 @@ class SemanticResultCard extends StatelessWidget {
           },
           child: InkWell(
             onTap: onTap,
-            onDoubleTap: onDoubleTap,
             borderRadius: AppTokens.borderRadiusAll,
             child: Padding(
               padding: AppTokens.cardPadding,
@@ -212,6 +213,7 @@ class SemanticResultCard extends StatelessWidget {
             onOpenSibling: onOpenSibling,
             onOpenSiblingInBackground: onOpenSiblingInBackground,
             onPreviewSibling: onPreviewSibling,
+            siblingClickWaits: siblingClickWaits,
           ),
       ],
     );
