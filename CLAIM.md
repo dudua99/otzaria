@@ -14,3 +14,4 @@ heartbeat: 2026-12-24T13:18:05Z (loop)
 heartbeat: 2026-12-24T13:33:07Z (loop)
 done 13:38Z: weak probe 3 launches each side (res in wip/qa-btn-click300 qa-btn-click300/res): 'open by double click' (2 probe taps 100 ms apart) opened dev 12/12, branch 8/12 (failures in 2 of 3 launches). folder single click content 606->182 ms warm; book single click within noise.
 next: xdo300 (real X double clicks) weak + normal on br and dev (/home/user/w/xdo_run.sh <side> <cpu>); builds of xdo300 target running
+heartbeat: 2026-12-24T13:48:09Z (loop)
