@@ -9,3 +9,4 @@ progress 2026-12-24T16:09:54Z: env set up here (probe env, flutter 3.50.1, real 
 heartbeat 2026-12-24T16:22:01Z: weak branch run 1 at ~60/100 all ok; chain.sh queues dev 100, branch +100, dev +100 (logs /tmp/w/xdo)
 heartbeat 2026-12-24T16:35:40Z: branch weak 100/100 (wip e837dccc1); dev weak running
 heartbeat 2026-12-24T16:49:07Z: branch 100/100, dev 99/100 (wip 5a6cec197); round 2 running; BODY draft in progress
+heartbeat 2026-12-24T17:00:59Z: branch weak 200/200 (wip f583ff890); dev round 2 running
