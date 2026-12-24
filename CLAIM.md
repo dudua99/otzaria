@@ -12,3 +12,9 @@ done so far: worktree /home/user/wt on upstream/dev cd5783445 (branch perf/page-
 finding E: _switchCommentator/_hideColumn/showHiddenColumns refresh links, then save → PageShapeSettingsManager.configurationChanges echo → _loadConfiguration(onlyIfChanged) compares to _lastConfiguration (stale, from the first load) → full reload: setState, second RefreshLinksForCurrentWindow, _discoverSuperCommentators again.
 count test: test/text_book/view/page_shape/page_shape_column_change_single_refresh_test.dart (on wip once green/red verified)
 next: verify test fails on dev (2 refreshes), fix = skip the reload when the resolved config equals what is shown; measure real cost of one RefreshLinksForCurrentWindow on v44.
+
+heartbeat: 2026-12-24T12:53:59Z
+wip: wip/fix-btn-comm2 1cbb9573f (test 59f5d7b6b red on dev: 3 refreshes vs 2; fix 1cbb9573f green)
+done so far: E part 1 (echo reload after a column change) fixed + count test. Library v44 at /root/.cache/otzaria-real-library, probe env ready.
+running: probe before (dev lib) normal+weak, scenario integration_test/action_probe/page_shape_test.dart (in wip as probe/page_shape_test.dart soon), runs 5 warm 3 --count-builds
+next: probe after; then E getBookLinkTargetsSummary twice per column; getBookToc per pane (L2941).
