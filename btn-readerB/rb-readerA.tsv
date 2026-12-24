@@ -1,0 +1,6 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	45.4	reader right click	cold	0	155.4	298.1		79.9	3	3	3		3600.0	904.0	32	64	51508	16331		79.9	176.9	52.2	22.5	0.0	1713.6	10.0	125.6	0
+normal	1	45.4	reader right click	warm	1	140.7	221.1		44.9	4	4	4		3460.0	881.9	0	0	47197	14586		44.9	439.0	17.5	11.7	0.0	1499.6	7.9	124.5	0
+normal	1	45.4	reader right click	warm	2	140.3	232.6		41.5	4	4	4		3410.0	883.1	0	0	47203	14590		41.5	80.1	35.7	0.0	0.0	1471.5	9.2	110.3	0
+normal	1	45.4	reader right click	warm	3	140.2	226.4		52.4	4	4	4		3410.0	883.8	0	0	47181	14580		52.4	359.5	9.7	20.4	0.0	1444.0	5.7	123.9	0
+normal	1	45.4	reader right click	builds	4	141.3	212.3		45.5	4	4	4	1983	3420.0	883.4	0	0	47060	14535		45.5	83.0	39.9	4.5	0.0	1489.2	14.0	106.1	0

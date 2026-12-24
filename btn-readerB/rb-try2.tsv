@@ -1,0 +1,11 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	38.3	export dialog	cold	0	124.5	124.5		77.0	6	6	6		4630.0	900.4	144	24	46854	14349		77.0	701.2	15.1	22.9	0.0	1470.0	15.4	166.4	0
+normal	1	38.3	export dialog	warm	1	113.4	113.4		40.8	6	6	6		4070.0	881.2	0	0	47361	14564		40.8	566.3	6.7	5.6	0.0	1311.8	4.8	146.7	0
+normal	1	38.3	export dialog	warm	2	115.8	115.8		30.3	6	6	6		3960.0	885.6	0	0	47533	14618		30.3	557.0	4.0	7.4	0.0	1225.8	4.4	147.0	0
+normal	1	38.3	export dialog	warm	3	109.4	109.4		36.4	6	6	6		4060.0	884.6	0	0	47444	14584		36.4	572.3	3.5	13.4	0.0	1311.3	5.9	131.9	0
+normal	1	38.3	export dialog	builds	4	108.3	108.3		34.2	6	6	6	1511	3980.0	889.4	0	0	46974	14476		34.2	350.1	4.0	8.2	0.0	1363.7	7.9	113.4	0
+normal	1	38.3	about book dialog	cold	0	103.1	103.1		37.5	6	6	6		4480.0	905.1	0	4	46565	14328		37.5	141.1	11.8	10.2	0.0	1524.3	16.8	138.3	0
+normal	1	38.3	about book dialog	warm	1	119.8	119.8		44.2	6	6	6		4770.0	905.5	0	0	44783	13690		44.2	723.7	15.1	23.9	0.0	1542.2	5.2	154.1	0
+normal	1	38.3	about book dialog	warm	2	113.6	113.6		29.5	6	6	6		4070.0	917.6	0	0	47182	14599		29.5	252.9	4.0	4.4	0.0	1344.1	4.4	121.5	0
+normal	1	38.3	about book dialog	warm	3	120.3	120.3		34.2	6	6	6		4550.0	918.3	0	0	47162	14564		34.2	649.0	4.6	5.8	0.0	1410.4	7.4	154.6	0
+normal	1	38.3	about book dialog	builds	4	100.6	100.6		30.4	6	6	6	1507	4600.0	917.8	0	0	46825	14429		30.4	150.8	12.1	13.8	0.0	1516.3	25.1	153.7	0

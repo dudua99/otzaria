@@ -23,7 +23,7 @@ Future<void> _closeOverlays(ProbeContext c) async {
       continue;
     }
     if (find.text('העתקה').evaluate().isNotEmpty ||
-        find.text('פעולות נוספות').evaluate().isNotEmpty) {
+        find.text('ייצוא הספר').evaluate().isNotEmpty) {
       await c.tester.tapAt(const Offset(640, 790));
       await c.settle();
     }
@@ -51,9 +51,11 @@ Future<void> _menu(ProbeContext c) async {
 Future<void> _toolbar(ProbeContext c, String tooltip) async {
   await _reader(c);
   if (find.byTooltip(tooltip).evaluate().isEmpty) {
-    await c.tap(find.byTooltip('פעולות נוספות'));
+    await c.tap(find.byTooltip(RegExp('^עוד פעולות')));
     await c.waitFor(
-      () => find.text(tooltip).evaluate().isNotEmpty,
+      () =>
+          find.text(tooltip).evaluate().isNotEmpty ||
+          find.byTooltip(tooltip).evaluate().isNotEmpty,
       'overflow menu',
     );
     await c.settle();
@@ -61,11 +63,11 @@ Future<void> _toolbar(ProbeContext c, String tooltip) async {
 }
 
 Future<void> _actToolbar(ProbeContext c, String tooltip) async {
-  final direct = find.byTooltip(tooltip);
-  if (direct.evaluate().isNotEmpty) {
-    await c.tap(direct);
+  final text = find.text(tooltip);
+  if (text.evaluate().isNotEmpty) {
+    await c.tap(text.last);
   } else {
-    await c.tap(find.text(tooltip).last);
+    await c.tap(find.byTooltip(tooltip).last);
   }
 }
 
