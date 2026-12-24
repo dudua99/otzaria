@@ -14,3 +14,8 @@ progress 2026-12-24T22:12:18Z:
 - dev build OK (/root/w/dev = upstream/dev 6bd20bed1 + probe files + instrumented xdo300_test.dart); smoke 6 clicks weak: 5/6, lost gap 60 = class b (down2 dispatched 14 ms after down1 though timestamps say 60: burst delivery -> DoubleTap's kDoubleTapMinTime is checked on dispatch time)
 - building b300 (= 300d rebased on 6bd20bed1, d37f0abb7) with the same scenario
 next: weak 100 clicks dev / b300 interleaved, classify with classify.py (to be pushed to wip/fix-btn-click300e click300e/)
+progress 2026-12-24T22:24:03Z:
+- branch perf/first-tap-look-btn-click300e @ f074f9ded pushed (2 commits on dev 6bd20bed1): dev recognizers unchanged; mouse primary click-up on a book grid card (not on link/info/menu, < slop, < long-press) sets _pressedBook -> the two cards repaint at once (_PressedLook filters rebuilds); preview still from InkWell tap after the window; reset on previewBook change / double tap. lib +98 net (to trim).
+- tests: 4 new (group btn-click300e in library_search_result_links_test.dart): branch 4/4; dev 2 fail (look at once x2) / 2 pass (touch/Ctrl, drag/info)
+- running: build of wt, then 3-way weak chain dev / branch / b300 (300d), 100 clicks each: /root/w/xdo/chain3.sh
+next: classify losses per side (classify.py), normal profile, related suites, prbody
