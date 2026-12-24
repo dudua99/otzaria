@@ -15,3 +15,4 @@ progress 2026-12-24T16:03:00Z:
 - running (/work/drive.sh, in container only): dev count -> equality (all texts per line, scenario qa_equal_test.dart, pass A scroll + pass B commentators change) -> weak 7+7 interleaved (scenario reader3qa_test.dart: scroll gemara/SA, open gemara, line click, right click)
 next: collect, write prbody/btn-reader3-qa
 heartbeat: 2026-12-24T16:13:21Z (loop)
+heartbeat: 2026-12-24T16:28:24Z (loop)
