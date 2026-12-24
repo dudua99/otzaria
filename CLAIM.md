@@ -19,3 +19,4 @@ wip: wip/fix-btn-nav2 cbdc97a11 (on upstream/dev 321f6da86): test 9b543ddcb + fi
 done so far: widget count test test/text_book/view/combined_view/side_pane_rebuild_test.dart: dev pane toggle 49 SmartTextWidget builds, width change 49 (20 visible); fix 0 / 0. Fails on dev (2 of 3), passes on branch.
 running: probe before-normal (nav2 worktree = upstream/dev + probe files) 'open nav panel,toc jump' 5 runs --count-builds -> /root/work/probe/before-normal.tsv
 next: after-normal on wip head (same command), weak before/after, related tests text_book/view, merge-tree vs #8144 #8120 #8114 #7939 #6319 #3036 (combined_book_screen.dart).
+heartbeat: 2026-12-24T15:34:44Z (loop)
