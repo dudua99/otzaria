@@ -19,6 +19,7 @@ import 'package:otzaria/tools/calendar/calendar_screen.dart';
 import 'package:otzaria/tools/view/tools_launcher_panel.dart';
 import 'package:otzaria/widgets/controls/bar_button.dart';
 import 'package:otzaria/widgets/lists/commentators_selection_panel.dart';
+import 'package:otzaria/widgets/lists/nav_tree_tile.dart';
 import 'package:otzaria/widgets/navigation/nav_rail_item.dart';
 import 'package:otzaria/widgets/text/otzaria_search_field.dart';
 
@@ -61,6 +62,22 @@ Finder _textBookButton(String tooltipStart) =>
     find.byTooltip(RegExp('^$tooltipStart'));
 
 double _fontSize = 0;
+
+const _commentator = 'תרגום אונקלוס על בראשית';
+bool _commentatorWasOn = false;
+
+Finder _commentatorCheckbox() => find.descendant(
+  of: find.byWidgetPredicate(
+    (w) => w is NavTreeTile && w.title == _commentator,
+  ),
+  matching: find.byType(Checkbox),
+);
+
+List<String> _activeCommentators(ProbeContext c) {
+  final tab = c.tabs.state.currentTab;
+  final s = tab is TextBookTab ? tab.bloc.state : null;
+  return s is TextBookLoaded ? s.activeCommentators : const [];
+}
 
 final actions = <ProbeAction>[
   ProbeAction(
@@ -118,9 +135,14 @@ final actions = <ProbeAction>[
   ),
   ProbeAction(
     'choose commentator',
+    // The selection list is lazy: only rows on screen exist, so the row is one
+    // near the top (Onkelos, under תורה שבכתב), and the click goes to its
+    // checkbox (a click on a text matching 'רש' hit a header or a chip).
     setup: (c) async {
       await book(c);
-      await c.tap(find.byTooltip('הצג מפרשים'));
+      if (find.byType(TabbedCommentaryPanel).evaluate().isEmpty) {
+        await c.tap(find.byTooltip('הצג מפרשים'));
+      }
       await c.waitFor(
         () => find.byType(TabbedCommentaryPanel).evaluate().isNotEmpty,
         'commentary panel',
@@ -128,22 +150,19 @@ final actions = <ProbeAction>[
       await c.settle();
       if (find.byType(CommentatorsSelectionPanel).evaluate().isEmpty) {
         await c.tap(find.byTooltip('בחירת מפרשים'));
-        await c.settle();
       }
+      await c.waitFor(
+        () => _commentatorCheckbox().evaluate().isNotEmpty,
+        'commentator row',
+      );
+      await c.settle();
+      _commentatorWasOn = _activeCommentators(c).contains(_commentator);
     },
-    act: (c) => c.tap(
-      find.descendant(
-        of: find.byType(CommentatorsSelectionPanel),
-        matching: find.textContaining('רש'),
-      ),
-    ),
-    expect: (c) {
-      final tab = c.tabs.state.currentTab;
-      final s = tab is TextBookTab ? tab.bloc.state : null;
-      return s is TextBookLoaded && s.activeCommentators.isNotEmpty
-          ? find.byType(CommentatorsSelectionPanel)
-          : find.byKey(const ValueKey('never'));
-    },
+    act: (c) => c.tap(_commentatorCheckbox()),
+    expect: (c) =>
+        _activeCommentators(c).contains(_commentator) != _commentatorWasOn
+        ? find.byType(CommentatorsSelectionPanel)
+        : find.byKey(const ValueKey('never')),
   ),
   ProbeAction(
     'font bigger',
