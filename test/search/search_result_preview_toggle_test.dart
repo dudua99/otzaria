@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -651,6 +652,223 @@ void main() {
     expect(harness.tabsBloc.openedTabs, hasLength(1));
   });
 
+  group('לחיצה מיידית כשהחלונית פתוחה על תוצאה אחרת (btn-click300b)', () {
+    final twoResults = _searchState(results: [_genesis, _joshua])
+        .copyWith(totalResults: 2);
+    final joshuaFinder = find.text('יהושע, פרק כד');
+
+    /// פתרון הספר מתבצע בזמן אמיתי; השעון המדומה מתקדם רק [ms] בסך הכול,
+    /// פחות מחלון הלחיצה הכפולה (300 מ"ש).
+    Future<void> settleWithin(WidgetTester tester, int ms) async {
+      for (var i = 0; i < 4; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(Duration(milliseconds: ms ~/ 4));
+      }
+    }
+
+    testWidgets('לחיצה על תוצאה אחרת מחליפה את התצוגה מיד, בלי לחכות 300 מ"ש', (
+      tester,
+    ) async {
+      final harness = await pumpResults(
+        tester,
+        showPreviewPane: true,
+        providedSearchBloc: _StaticSearchBloc(twoResults),
+      );
+      await singleTap(tester, harness.resultFinder);
+      expect(harness.tab.previewTarget.value?.filePath, 'id:1');
+
+      await tester.tap(joshuaFinder, warnIfMissed: false);
+      await settleWithin(tester, 100);
+
+      expect(harness.tab.previewTarget.value?.filePath, 'id:2');
+      expect(harness.tabsBloc.openedTabs, isEmpty);
+    });
+
+    testWidgets('חלונית סגורה: הלחיצה הראשונה ממתינה ללחיצה שנייה כמו קודם', (
+      tester,
+    ) async {
+      final harness = await pumpResults(
+        tester,
+        showPreviewPane: true,
+        providedSearchBloc: _StaticSearchBloc(twoResults),
+      );
+
+      await tester.tap(harness.resultFinder, warnIfMissed: false);
+      await settleWithin(tester, 100);
+      expect(harness.tab.previewTarget.value, isNull);
+
+      await settleWithin(tester, 400);
+      expect(harness.tab.previewTarget.value?.filePath, 'id:1');
+    });
+
+    testWidgets('לחיצה כפולה על התוצאה המוצגת פותחת אותה והחלונית נשארת', (
+      tester,
+    ) async {
+      final harness = await pumpResults(
+        tester,
+        showPreviewPane: true,
+        providedSearchBloc: _StaticSearchBloc(twoResults),
+      );
+      await singleTap(tester, harness.resultFinder);
+
+      await tester.tap(harness.resultFinder, warnIfMissed: false);
+      await tester.pump(const Duration(milliseconds: 80));
+      await tester.tap(harness.resultFinder, warnIfMissed: false);
+      await settleWithin(tester, 600);
+
+      expect(harness.tabsBloc.openedTabs, hasLength(1));
+      expect(harness.tab.previewTarget.value?.filePath, 'id:1');
+    });
+
+    testWidgets('לחיצה בודדת על התוצאה המוצגת עדיין סוגרת אחרי ההמתנה', (
+      tester,
+    ) async {
+      final harness = await pumpResults(
+        tester,
+        showPreviewPane: true,
+        providedSearchBloc: _StaticSearchBloc(twoResults),
+      );
+      await singleTap(tester, harness.resultFinder);
+
+      await tester.tap(harness.resultFinder, warnIfMissed: false);
+      await settleWithin(tester, 100);
+      expect(harness.tab.previewTarget.value, isNotNull);
+
+      await settleWithin(tester, 400);
+      expect(harness.tab.previewTarget.value, isNull);
+      expect(harness.tabsBloc.openedTabs, isEmpty);
+    });
+
+    for (final clicks in [2, 3]) {
+      testWidgets(
+        '$clicks לחיצות על תוצאה אחרת: פתיחה אחת, והתצוגה שבדרך מבוטלת',
+        (tester) async {
+          final searchBloc = _QueuedResolutionSearchBloc(twoResults);
+          final harness = await pumpResults(
+            tester,
+            showPreviewPane: true,
+            providedSearchBloc: searchBloc,
+          );
+          await tester.tap(harness.resultFinder, warnIfMissed: false);
+          await settleWithin(tester, 400);
+          searchBloc.completeAll();
+          await settleWithin(tester, 40);
+          expect(harness.tab.previewTarget.value?.filePath, 'id:1');
+
+          for (var i = 0; i < clicks; i++) {
+            await tester.tap(joshuaFinder, warnIfMissed: false);
+            await tester.pump(const Duration(milliseconds: 70));
+          }
+          // הפתיחה מגיעה ראשונה; התצוגה המקדימה של הלחיצה הראשונה (אם התחילה)
+          // נענית אחריה ואסור לה להציג תוכן או לקחת פוקוס.
+          searchBloc.completeLast();
+          await settleWithin(tester, 600);
+          expect(harness.tabsBloc.openedTabs, hasLength(1));
+          FocusManager.instance.primaryFocus?.unfocus();
+          await tester.pump();
+          final focusAfterOpen = FocusManager.instance.primaryFocus;
+          searchBloc.completeAll();
+          await settleWithin(tester, 600);
+
+          expect(harness.tabsBloc.openedTabs, hasLength(1));
+          expect(harness.tab.previewTarget.value?.filePath, 'id:1');
+          expect(FocusManager.instance.primaryFocus, same(focusAfterOpen));
+        },
+      );
+    }
+
+    testWidgets('לחיצה כפולה איטית על תוצאה אחרת היא שתי לחיצות בודדות', (
+      tester,
+    ) async {
+      final harness = await pumpResults(
+        tester,
+        showPreviewPane: true,
+        providedSearchBloc: _StaticSearchBloc(twoResults),
+      );
+      await singleTap(tester, harness.resultFinder);
+
+      await singleTap(tester, joshuaFinder);
+      expect(harness.tab.previewTarget.value?.filePath, 'id:2');
+      await singleTap(tester, joshuaFinder);
+
+      expect(harness.tab.previewTarget.value, isNull);
+      expect(harness.tabsBloc.openedTabs, isEmpty);
+    });
+
+    testWidgets('לחיצה עם Ctrl ממתינה כמו קודם', (tester) async {
+      final harness = await pumpResults(
+        tester,
+        showPreviewPane: true,
+        providedSearchBloc: _StaticSearchBloc(twoResults),
+      );
+      await singleTap(tester, harness.resultFinder);
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.tap(joshuaFinder, warnIfMissed: false);
+      await settleWithin(tester, 100);
+      expect(harness.tab.previewTarget.value?.filePath, 'id:1');
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await settleWithin(tester, 400);
+      expect(harness.tab.previewTarget.value?.filePath, 'id:2');
+    });
+
+    testWidgets('שורת תוצאה מאוחדת: מעבר מיידי, ולחיצה כפולה פותחת פעם אחת', (
+      tester,
+    ) async {
+      final merged = SearchResult(
+        id: _genesis.id,
+        title: _genesis.title,
+        reference: _genesis.reference,
+        text: _genesis.text,
+        segment: _genesis.segment,
+        isPdf: false,
+        filePath: _genesis.filePath,
+        mergedCount: 2,
+        merged: [
+          MergedSibling(
+            title: 'יהושע',
+            reference: 'יהושע, פרק כד',
+            id: BigInt.two,
+            segment: BigInt.from(650),
+            isPdf: false,
+            filePath: 'id:2',
+          ),
+        ],
+        textStatus: TextStatus.ok,
+        continuesToNextLine: false,
+      );
+      final harness = await pumpResults(
+        tester,
+        showPreviewPane: true,
+        providedSearchBloc: _StaticSearchBloc(
+          _searchState(results: [merged]),
+        ),
+      );
+      await singleTap(tester, harness.resultFinder);
+      await tester.tap(find.byIcon(FluentIcons.layer_24_regular));
+      await settleWithin(tester, 400);
+      final siblingRow = find.textContaining('יהושע — ');
+
+      await tester.tap(siblingRow, warnIfMissed: false);
+      await settleWithin(tester, 100);
+      final shownWithinWindow = harness.tab.previewTarget.value?.filePath;
+      // הלחיצה מסתיימת לפני הבדיקה, כדי שכישלון לא ישאיר מחווה פתוחה.
+      await settleWithin(tester, 400);
+      expect(shownWithinWindow, 'id:2');
+
+      await singleTap(tester, harness.resultFinder);
+      expect(harness.tab.previewTarget.value?.filePath, 'id:1');
+      await tester.tap(siblingRow, warnIfMissed: false);
+      await tester.pump(const Duration(milliseconds: 80));
+      await tester.tap(siblingRow, warnIfMissed: false);
+      await settleWithin(tester, 600);
+      expect(harness.tabsBloc.openedTabs, hasLength(1));
+      expect(harness.tab.previewTarget.value?.filePath, isNotNull);
+    });
+  });
+
   group('Enter במקלדת (סבב ב\', סעיף 37)', () {
     /// צומת הפוקוס של כרטיס התוצאה (ה-InkWell שלו), כמו אחרי Tab: הצומת הקרוב
     /// מעל תוכן הכרטיס.
@@ -770,6 +988,8 @@ SearchState _searchState({
       ],
 );
 
+final _genesis = _searchState().results.single;
+
 final _joshua = SearchResult(
   id: BigInt.two,
   title: 'יהושע',
@@ -814,6 +1034,41 @@ class _DeferredResolutionSearchBloc extends _StaticSearchBloc {
   }) {
     resolutionRequests++;
     return _resolution.future;
+  }
+}
+
+/// כל פתרון ספר ממתין עד שהבדיקה עונה לו, בסדר שבחרה.
+class _QueuedResolutionSearchBloc extends _StaticSearchBloc {
+  _QueuedResolutionSearchBloc(super.initialSearchState);
+
+  final _pending = <(String, Completer<IndexedBookResolution>)>[];
+
+  void _complete((String, Completer<IndexedBookResolution>) request) {
+    final (path, completer) = request;
+    completer.complete((
+      book: path == 'id:2'
+          ? TextBook(id: 2, title: 'יהושע')
+          : TextBook(id: 1, title: 'בראשית'),
+      isStale: false,
+    ));
+  }
+
+  void completeLast() => _complete(_pending.removeLast());
+
+  void completeAll() {
+    while (_pending.isNotEmpty) {
+      _complete(_pending.removeAt(0));
+    }
+  }
+
+  @override
+  Future<IndexedBookResolution> resolveBookForIndexedPath(
+    String indexedFilePath, {
+    required String indexedTitle,
+  }) {
+    final completer = Completer<IndexedBookResolution>();
+    _pending.add((indexedFilePath, completer));
+    return completer.future;
   }
 }
 

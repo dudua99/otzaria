@@ -1239,6 +1239,72 @@ void main() {
     },
   );
 
+  group('לחיצה מיידית כשהחלונית פתוחה על תוצאה אחרת (btn-click300b)', () {
+    /// השעון המדומה מתקדם 100 מ"ש בסך הכול, פחות מחלון הלחיצה הכפולה.
+    Future<void> settleWithinWindow(WidgetTester tester) async {
+      for (var i = 0; i < 4; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 25));
+      }
+    }
+
+    testWidgets('לחיצה על תוצאה אחרת מחליפה מיד, והמשוב כמו קודם', (
+      tester,
+    ) async {
+      await useWideScreen(tester);
+      final harness = await pumpScreen(
+        tester,
+        preview: true,
+        paneWidth: 799,
+        screenSize: const Size(1400, 900),
+      );
+      await tester.tap(find.text('ספר 1, א'));
+      await settle(tester);
+      expect(harness.tab.previewTarget.value?.reference, 'ספר 1, א');
+
+      await tester.tap(find.text('ספר 2, א'));
+      await settleWithinWindow(tester);
+      final shownWithinWindow = harness.tab.previewTarget.value?.reference;
+      await settle(tester);
+
+      expect(shownWithinWindow, 'ספר 2, א');
+      expect(harness.tabs.opened, isEmpty);
+      expect(harness.recorder.opens.map((open) => open.via), [
+        SearchFeedbackOpenVia.preview,
+        SearchFeedbackOpenVia.preview,
+      ]);
+      SemanticDwellBinding.resetForTesting();
+    });
+
+    testWidgets('לחיצה כפולה על תוצאה אחרת שולחת רק את הפתיחה, כמו קודם', (
+      tester,
+    ) async {
+      await useWideScreen(tester);
+      final harness = await pumpScreen(
+        tester,
+        preview: true,
+        paneWidth: 799,
+        screenSize: const Size(1400, 900),
+      );
+      await tester.tap(find.text('ספר 1, א'));
+      await settle(tester);
+
+      await tester.tap(find.text('ספר 2, א'));
+      await settleWithinWindow(tester);
+      await tester.tap(find.text('ספר 2, א'));
+      await settle(tester);
+
+      expect(harness.tabs.opened, hasLength(1));
+      expect(harness.recorder.opens.map((open) => open.via), [
+        SearchFeedbackOpenVia.preview,
+        SearchFeedbackOpenVia.click,
+      ]);
+      SemanticDwellBinding.resetForTesting();
+    });
+  });
+
   // Y-PLONI ב-#6727: בקשת איתור מושהית פותחת תצוגה אחרי שהרוחב ירד מתחת לסף
   // וחזר אליו.
   testWidgets(
