@@ -21,3 +21,4 @@ running: /tmp/w/ab2.sh normal 4+4 --warm 10 'switch tab 3,switch tab 15' (out w1
 next: summarize, write prbody/btn-tabs2-qa
 heartbeat: 2026-12-24T19:07:38Z (loop)
 heartbeat: 2026-12-24T19:22:40Z (loop)
+heartbeat: 2026-12-24T19:34:19Z ab2 4/8 launches done; merged tree /tmp/w/merged = upstream/dev 1df534c09 + branch (merge clean) for tests after ab2
