@@ -22,3 +22,8 @@ done so far:
 - ROOT: packages/otzaria_context_menu/lib/src/context_menu_region.dart: the panel is built hidden to measure, then _repositionContextMenuWithinOverlay does markNeedsBuild on the whole OverlayEntry -> every item built twice (unit test: 10 icon builds for 5 items on dev)
 - fix + count test on wip/fix-btn-readerA2-branch @ 45a20517c (base upstream/dev f5804bbf2): ValueListenableBuilder for offset/visibility only; package suite 192/192 pass
 next: baseline probe running (TAG=base1, /tmp/w/wip/run-u9/a2run.sh); then apply 45a20517c onto /tmp/w/a2, TAG=after1; 5 runs each side normal+weak; app tests that touch menus
+heartbeat: 2026-12-24T21:11:48Z
+- counts (normal, --count-builds, run-u9/base1 + after1 on wip): context menu 2,348 -> 1,480 widgets; commentators submenu 4,130/4,140 (unchanged, content of ~50 commentators); click line 1,570/1,570
+- app tests touching menus (85 files) on the fix branch: 1413 pass (2 'failures' are helper files without main)
+- running: /tmp/w/wip/run-u9/timing.sh (5 launches each side, normal+weak, only 'context menu'), ~40-60 min
+next: compare_action_probe.py medians; then BODY/VERDICT/FILES/ACTIONS; branch perf/context-menu-panel-once-btn-readerA2 from 45a20517c
