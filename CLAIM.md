@@ -9,3 +9,4 @@ done so far:
 - branch head 03554bdd9 (3 commits); dialog test branch 13/13, base(dev b872addec) 4 pass 9 fail; merge-tree vs dev clean
 next: own edge tests, personal_notes suite branch+base, analyze/format/ui_lint, open PR conflicts, prbody/8158-qa
 heartbeat: 2026-12-24T08:53:35Z running test/personal_notes on branch (/home/user/otzaria) and base (/home/user/base) -> /tmp/w/suite-*.log; own test 'מעבר בין מצבים' passes
+done: prbody/8158-qa 605241d (READY; branch @ e8dc91dd1)
