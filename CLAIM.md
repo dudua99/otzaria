@@ -26,3 +26,4 @@ heartbeat: 2026-12-24T21:35:20Z (loop)
 heartbeat: 2026-12-24T21:43:16Z
 done so far: kill9 (3/3 equal to last finished commit), equality 2000 books with 4.7M parallel searches (all equal), step1+2 full suite 1277/0/48, ordinary-user runs OK; clean engine commits on wip/fix-btn-search5-engine (b565f12 step 1, 1d33398 step 2 = btn-search3-qa patch unchanged); P app built
 next: base app build (running), then /tmp/w/bin/series.sh 1-core B/P, semantic-mock suite running, then prbody
+heartbeat: 2026-12-24T21:50:22Z (loop)
