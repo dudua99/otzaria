@@ -1,0 +1,7 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	198.2	next chapter	cold	0	113.0	113.0	2843.7	175.4	19	19	19		5000.0	894.4	48816	8	18438	1156		175.4	1311.9	14.2	159.9	119.3	277.4	93.0	80.0	5
+weak	1	198.2	next chapter	warm	1	88.6	88.6	2093.5	222.8	12	12	12		3240.0	896.8	0	40	13873	974		222.8	721.0	34.3	182.9	121.9	213.5	77.5	100.8	3
+weak	1	198.2	next chapter	builds	2	149.2	149.2	2037.5	207.0	13	13	13	10824	3320.0	912.0	0	0	14806	1258		207.0	921.3	24.4	172.7	120.3	194.9	107.3	101.8	2
+weak	1	198.2	next segment	cold	0	116.3	116.3	2329.1	288.3	15	15	15		3900.0	899.3	0	8	15372	1112		288.3	912.4	17.6	189.8	176.4	216.9	92.6	95.0	2
+weak	1	198.2	next segment	warm	1	155.8	155.8	2219.5	480.1	13	13	13		3470.0	900.5	0	8	12150	1127		480.1	806.4	42.6	422.8	296.6	210.6	83.7	98.0	2
+weak	1	198.2	next segment	builds	2	130.6	130.6	2035.9	380.9	14	14	14	14307	3730.0	899.6	0	36	13774	847		380.9	996.5	27.1	270.9	243.7	228.2	102.8	158.2	3

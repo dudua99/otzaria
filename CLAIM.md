@@ -14,3 +14,9 @@ done so far:
 - step 1: dev+#8205 (98d0182b7) weak --count-builds 'next segment' = 14,307 / 13,992 widgets, ReaderLineBlock 161, ScrollablePositionedList 6 -> #8205 alone does NOT remove it
 - CAUSE (NAV4DBG bloc onTransition + clear reason log): the probe's 'next segment' clicks ~0.7 s after opening בראשית; on weak the book-opening tail lands inside the action window: ApplyBookContentRange x2 + ApplyBookContentRanges (contentVersion+loadedLineFlags change) and _ApplyLinksWindow (links identity) each clear ALL reader items in buildOuterList -> 4 full rebuilds. The jump itself = 1 build (as on normal). The UI block at ~+1000 ms = the ApplyBookContentRange states.
 next: confirm with 'next segment warmed' (book fully loaded + 3 s) weak count-builds; then candidate fix = per-item invalidation in buildOuterList when only flags/content ranges of other lines changed (and links window)
+heartbeat: 2026-12-24T20:44:30Z
+done so far:
+- CONFIRMED: 'next segment warmed' (book fully loaded + 3 s) weak = 2,101 widgets, max_build 5.6 ms, no late block (vs 14,307 when the click lands in the opening tail). next chapter warmed 2,014. The jump itself is fine.
+- the 4 extra full rebuilds = opening tail of the book: ApplyBookContentRange x2 + ApplyBookContentRanges (contentVersion/loadedLineFlags) + _ApplyLinksWindow (links). Three layers clear all items: text_book_screen rebuilds (TextBookScaffold x5), CombinedView.build() unconditional _readerItems.clear(), buildOuterList clear condition (held by perf/side-pane-reader-rebuild-btn-nav2 and #8205 hunks)
+- now: measuring 'open text book' weak --count-builds base vs a LOCAL experiment (wipfiles/experiment-combined_book_screen.dart, never committed) to size the upper bound
+next: write prbody/btn-nav4-fix (PARTIAL/SCOUT with the lead and numbers)
