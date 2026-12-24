@@ -1,0 +1,7 @@
+claim: qa2-btn-click300
+time: 2026-12-24T16:04:35Z
+worker: 99-U10
+instructions: WORKER.md + QA.md + notes/btn-click300-qa.md (sections COORDINATOR 16:05, qa2 16:25, 17:10, HANDOVER 17:26)
+continues: claim-old/qa2-btn-click300-2412 (99-U9, interrupted), wip/qa2-btn-click300 @ 4e28a19ad
+plan: weak real double clicks dev vs branch (631751877 = 555e568ae + c6d66a4b1 f445797df 2e4bea2d9 631751877), then push + prbody/btn-click300-qa2
+wip: wip/qa2-btn-click300 (continue, fast-forward)
