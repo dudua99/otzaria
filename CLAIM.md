@@ -18,3 +18,4 @@ next: TOC-load timings per size, commits (test first), base vs branch test count
 heartbeat: 2026-12-24T08:49:56Z
 - wip: wip/fix-btn-toc d02e9fe2b6 (3 commits: tests, format, fix). base related tests 1390 pass; branch rerun running (115 files). analyze clean, format clean, ui_lint exit 0, merge-tree: no new conflicts (#7669 #8144 #8120 #8114 #7939 #6319 #3036 #8160 #8079)
 next: write prbody/btn-toc-fix (BODY, VERDICT, ACTIONS.tsv, harness file), push branch perf/toc-from-reader-btn-toc
+done: prbody/btn-toc-fix 1e5ba823f4 (branch perf/toc-from-reader-btn-toc d02e9fe2b6) 2026-12-24T08:55:28Z
