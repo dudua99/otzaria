@@ -1,0 +1,57 @@
+file	lines	read	found
+lib/pdf_book/view/pdf_book_screen.dart	7575	yes	~119 handlers, כמעט כולם זולים. (1) מעבר לשונית בחלונית הימנית: setState למשתנה שהבנייה לא קוראת → בונה את כל המסך — תוקן. (2) לשוניות החלונית השמאלית: setState של כל המסך כשרק ThumbnailsView.isPaneOpen תלוי — הבא. (3) כפתור "מהדורה מקבילה"/Ctrl+Shift+P: getCompanionBook בלי מטמון ואז pdfToTextPage שוב דרך המטמון (:6332) — הבא. אין onDoubleTap, אין טיימר במנוחה
+lib/pdf_book/view/pdf_commentary_panel.dart	2762	yes	כל עדכון בחירה בגרירה בנה מחדש את כל הפאנל (:1276) — תוקן. בלי שאילתת חיפוש, מעבר עמוד מוסיף 2 בניות דרך _applySearchState (:1037) — הבא. setState כפול בבחירת מפרש/חזרה מסינון; שינוי מיון מריץ שוב את שאילתת הסיכום
+lib/pdf_book/view/pdf_search_screen.dart	1772	yes	- (debounce, generation, דילוג על הדגשה זהה)
+lib/pdf_book/view/pdf_commentators_tab_screen.dart	1376	yes	כל setState של המסך סורק את כל קישורי הספר ל-availableTitles (:1117) גם כשהלשונית מוסתרת — הבא (בתוך hunks של #8046/#7528? לבדוק); setState כפול במעבר לשונית
+lib/pdf_book/bloc/pdf_book_bloc.dart	917	yes	זום מכפתור/קיצור שומר את הגדרות הספר פעמיים (:572 מיד, :648 אחרי 2 ש') — רק כשהגדרות לפי ספר מופעלות (ברירת מחדל כבוי) — הבא
+lib/pdf_book/bloc/pdf_book_event.dart	319	yes	-
+lib/pdf_book/bloc/pdf_book_state.dart	276	yes	-
+lib/pdf_book/view/pdf_scrollbar.dart	713	yes	-
+lib/pdf_book/view/pdf_outlines_screen.dart	649	yes	- (שורות וחיפוש במטמון)
+lib/pdf_book/view/pdf_thumbnails_screen.dart	478	yes	setState אחד אחרי frame ב-initState (זניח)
+lib/pdf_book/utils/centered_text_search_session.dart	541	yes	-
+lib/pdf_book/utils/pdf_font_fallback.dart	403	yes	- (מנוע, מחוץ לתחום)
+lib/pdf_book/utils/pdfium_preload.dart	277	yes	- (Windows, חד-פעמי)
+lib/pdf_book/utils/pdf_text_selection_actions.dart	274	yes	-
+lib/pdf_book/view/pdf_external_matches_bar.dart	247	yes	-
+lib/pdf_book/view/page_turn_geometry.dart	220	yes	-
+lib/pdf_book/utils/pdf_page_highlights.dart	211	yes	-
+lib/pdf_book/utils/pdf_search_result_list.dart	211	yes	-
+lib/pdf_book/utils/pdf_spread_layout.dart	193	yes	-
+lib/pdf_book/view/pdf_page_number_display.dart	189	yes	-
+lib/pdf_book/utils/pdf_rendering_policy.dart	183	yes	-
+lib/pdf_book/utils/pdf_scroll_physics_provider.dart	161	yes	-
+lib/pdf_book/utils/pdf_book_layout.dart	149	yes	-
+lib/pdf_book/utils/pdf_user_regex_pattern.dart	149	yes	-
+lib/pdf_book/utils/pdf_personal_note_anchor.dart	143	yes	-
+lib/pdf_book/utils/trackpad_axis_lock.dart	139	yes	-
+lib/pdf_book/models/pdf_reading_location.dart	139	yes	-
+lib/pdf_book/utils/result_lines_highlight_pattern.dart	118	yes	-
+lib/pdf_book/utils/pdf_context_menu_builders.dart	115	yes	- (תת-תפריט קישורים עצל)
+lib/pdf_book/utils/pdf_commentary_visibility.dart	113	yes	-
+lib/pdf_book/utils/pdf_chapter_outline.dart	113	yes	await לכל פרק (מפת העמודים במטמון)
+lib/pdf_book/utils/proximity_highlight_pattern.dart	103	yes	-
+lib/pdf_book/view/pdf_zoom_bar.dart	101	yes	-
+lib/pdf_book/utils/bounded_image_cache.dart	93	yes	-
+lib/pdf_book/utils/pdf_viewport_geometry.dart	86	yes	-
+lib/pdf_book/utils/pdf_link_range_index.dart	77	yes	-
+lib/pdf_book/utils/pdf_plugin_menu_entries.dart	74	yes	-
+lib/pdf_book/utils/pdf_engine_result_ordinals.dart	70	yes	-
+lib/pdf_book/utils/pdf_viewer_lifecycle_policy.dart	61	yes	-
+lib/pdf_book/utils/pdf_outline_page_lookup.dart	59	yes	-
+lib/pdf_book/models/pdf_book_render_observation.dart	53	yes	-
+lib/pdf_book/utils/trackpad_fling.dart	51	yes	-
+lib/pdf_book/view/book_view_turn_button.dart	51	yes	-
+lib/pdf_book/view/widgets/pdf_navigation_back_scope.dart	44	yes	-
+lib/pdf_book/utils/pdf_search_index_restorer.dart	40	yes	-
+lib/pdf_book/utils/pdf_viewer_activity.dart	40	yes	-
+lib/pdf_book/utils/pdf_links_window.dart	38	yes	-
+lib/pdf_book/utils/pdf_render_scale.dart	38	yes	-
+lib/pdf_book/utils/pdf_word_highlight_pattern.dart	37	yes	-
+lib/pdf_book/utils/pdf_shortcut_bindings.dart	35	yes	-
+lib/pdf_book/view/widgets/open_url_confirmation.dart	34	yes	-
+lib/pdf_book/utils/pdf_horizontal_arrow.dart	15	yes	-
+lib/pdf_book/models/pdf_page_highlight_anchor.dart	14	yes	-
+lib/pdf_book/utils/pdf_color_filter.dart	14	yes	-
+lib/pdf_book/utils/pdf_image_budget.dart	12	yes	-
+lib/pdf_book/utils/trackpad_pan_recognizer.dart	249	yes	- (מזהה pan של משטח מגע; בלי עבודה מיותרת)

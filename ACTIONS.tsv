@@ -1,0 +1,12 @@
+id	screen	control	file:line	reached	chain	reaction ms (normal, dev)	longest UI block ms	rebuilds	verdict
+p1	PDF reader	הבא (עמוד הבא)	pdf_book_screen.dart:6219	click	_goNextPage → goTo matrix	186	46	977	fine
+p2	PDF reader	הגדל את התצוגה	pdf_book_screen.dart:6011 → pdf_book_bloc.dart:545	click	ZoomIn → _applyZoom → save per-book settings (:572) + again after 2 s (:648)	150	29	1,560	fine; double save only with per-book settings on → next
+p3	PDF reader	חיפוש	pdf_book_screen.dart:5991	click	_ensureSearchTabIsActive	178	41	1,652	fine
+p4	PDF reader	מצב תצוגה (menu)	pdf_book_screen.dart:5982	click	SettingsBloc + SetLayoutMode	-	-	-	probe failed (tooltip not reachable in this layout); by code: fine
+p5	PDF reader, right pane	לשוניות מפרשים / קישורים / הערות	pdf_book_screen.dart:5381	click	setState(_currentRightPaneTabIndex) → whole PdfBookScreen	-	-	2 screen builds per 2 switches → 0	fixed
+p6	PDF commentary panel	selection drag (mouse / pen)	pdf_commentary_panel.dart:1276	drag	setState(_savedSelectedText) on every selection change → whole panel	-	-	7 panel builds per drag → 0	fixed
+p7	PDF reader, left pane	לשוניות סימניות / ניווט / חיפוש / דפים	pdf_book_screen.dart:787-801	click	setState of the whole screen; only ThumbnailsView.isPaneOpen reads it	-	-	-	next
+p8	PDF reader	מהדורה מקבילה / Ctrl+Shift+P	pdf_book_screen.dart:6332	click/key	getCompanionBook without cache, then pdfToTextPage resolves again via cache	-	-	-	next
+p9	PDF commentary panel	page turn with panel open, no query	pdf_commentary_panel.dart:1037	scroll/turn	_applySearchState setState x2 per range change	-	-	-	next
+p10	PDF commentators tab	any setState (heading click, shortcuts, zoom)	pdf_commentators_tab_screen.dart:1117	click/key	availableTitles scans all book links each build	-	-	-	next
+p11	PDF reader	~105 other handlers (bloc events, scrollbars, outline, thumbnails, page number, external matches, keyboard, trackpad)	see FILES.tsv	various	cached / setState only on change	-	-	-	fine
