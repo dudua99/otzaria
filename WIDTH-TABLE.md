@@ -25,7 +25,13 @@ Resolved label wider than the fallback in 62 of 144 lines; in 2 lines the panel 
 plus the one optional label-future field on AppContextMenuEntry (notes/btn-links2.md, "Width"). A threshold > 500 would hold here (6 lines,
 margin 1.40) but leaves the 165-374-row menus slow, so it is not the answer.
 
-## Leads found on the way (verify in the real right-click path)
+## Leads found on the way
+Real right-click path checked with links_overflow_test.dart (בראשית line 2, 1,039 menu rows, one launch each, normal):
+- plain right click -> open "קישורים" -> after 20 s and 40 s: 533 label Texts equal to a fallback label; 0 "worker queue capacity" lines in the log.
+- same, labels first resolved 4 at a time (LINKS_PREWARM=1): 512.
+So ~21 of 1,039 labels stay at the short fallback in the real path but resolve when asked 4 at a time; not yet repeated (1 launch a side), cause not
+found (no queue overflow logged in this path; the error is swallowed in Link._computeDisplayReference and the fallback is cached).
+Earlier, from the width harness (all labels of a line at once):
 1. Resolving ALL labels of a big line at once (what happens today when the MAIN context menu opens: the "קישורים" children are built in
    _LazyAppSubmenuButtonState.initState and every row's FutureBuilder starts link.displayReference) overflowed the DB read worker in run 1:
    29 x "DbReadWorkerBusy: worker queue capacity" (db_read_worker.dart:546) for getBookTocFromDb of OTHER books. Link._computeDisplayReference
