@@ -1,0 +1,13 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	36.7	library category select	cold	0	132.6	503.8	1613.5	22.0	11	11	11		3250.0	764.1	0	0	4074	1794	
+normal	1	36.7	library category select	warm	1	127.9	525.2	1627.5	32.9	11	11	11		3220.0	766.5	0	24	4052	1789	
+normal	1	36.7	library category select	warm	2	100.5	492.3	1015.7	94.7	11	11	11		3160.0	767.6	0	0	2465	1025	
+normal	1	36.7	library category select	warm	3	118.3	492.4	1311.7	28.1	12	12	12		3430.0	775.9	0	0	3335	1471	
+normal	2	36.8	library category select	cold	0	100.6	480.4	1005.9	24.8	12	12	12		3420.0	775.9	0	0	2621	1138	
+normal	2	36.8	library category select	warm	1	112.6	505.4	1314.2	26.1	11	11	11		3200.0	775.5	0	0	3335	1451	
+normal	2	36.8	library category select	warm	2	142.9	494.5	2203.7	29.7	10	10	10		3350.0	777.4	0	0	5367	2355	
+normal	2	36.8	library category select	warm	3	118.2	493.0	6230.1	21.7	11	11	11		3580.0	775.8	0	0	14108	6287	
+normal	3	36.6	library category select	cold	0	105.2	474.5	1007.9	22.4	12	12	12		3410.0	792.9	0	0	2601	1142	
+normal	3	36.6	library category select	warm	1	110.4	473.7	993.4	32.9	12	12	12		3410.0	793.9	0	0	2525	1081	
+normal	3	36.6	library category select	warm	2	148.7	520.6	1341.8	33.9	12	12	12		3620.0	795.3	0	0	3266	1443	
+normal	3	36.6	library category select	warm	3	109.2	524.3	1015.6	32.8	11	11	11		3210.0	795.5	0	0	2694	1179	
