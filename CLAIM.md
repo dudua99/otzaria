@@ -28,3 +28,7 @@ progress 2026-12-24T19:25:14Z:
 - weak 3+3 done (qa-local/t/weak-*.tsv): SA ui_cpu 11,012 -> 9,068 (-18%), max_build 104 -> 81; ברכות ui_cpu 8,198 -> 7,652 (-7%); clicks within noise. Rounds 4-5 running (/work/seq-more.sh), then branch equality on ברכות|SA|בראשית|שבת (A+B)
 next: med.py over 5+5, equality result, prbody/btn-reader3-qa
 heartbeat: 2026-12-24T19:26:01Z (loop)
+progress 2026-12-24T19:40:18Z:
+- weak 5+5 done (qa-local/t/weak-medians.txt); dev tests 8 fail/5 pass, branch 13/13; draft VERDICT/BODY in wip qa-local/draft (verdict READY)
+- running: branch equality fixed harness on ברכות|SA|בראשית|שבת A+B (ברכות A: 45 places 460 lines 0 diff)
+next: fill section 1b + EQUAL-TABLE, push prbody/btn-reader3-qa, done
