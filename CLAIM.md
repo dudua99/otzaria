@@ -17,3 +17,12 @@ done so far:
 - regex scan itself: cost = one attempt per occurrence of the query's first letter (~0.25us), flags irrelevant, joined text no faster, AOT = JIT. Narrowing next key from previous lines is provable only for partial Hebrew-letter queries without holy-name placeholders and untruncated previous result (cap 1000 limits gain) - not done yet.
 - harness files (local, not in branch): scan_bench_test.dart, clean_steps_test.dart, dump.py in wip notes below
 next: focused interleaved before/after of first search; equality of cleanLineForSearch on >=200 books old vs new; then BODY/VERDICT
+heartbeat: 2026-12-24T13:44:26Z
+done so far:
+- EQUALITY: 266 books / 616,069 lines of v44 (260 sampled + 5 big + בראשית): removeSearchInvisibles new == old RegExp on raw + every cleaning stage, 0 diffs; sha256 of all cleanLineForSearch output identical before/after (836d12d9a0f4...), 211 lines contain invisibles.
+- TIMING (flutter test JIT, normal, taskset 1 core, 3 launches x 7, interleaved before/after), medians of launch medians:
+  clean all lines: MB 107->42, BY 547->246, MT 730->424, DM 1029->514 ms
+  first search 'פרוזבול' (whole book): MB 225->157, BY 1003->675, MT 1222->905, DM 1833->1313 ms
+  first search 'שבת' (stops at 1000 cap): MB 140->107, BY 237->186, MT 270->252, DM 357->300
+- running: flutter test test/search test/text_book test/utils test/personal_notes test/search_feedback (in /root/w/fix)
+next: suite result -> prbody/btn-search2-fix (READY win 1; PARTIAL list for the rest); maybe win 2 = next-key narrowing (partial Hebrew-letter queries, untruncated previous)
