@@ -11,3 +11,9 @@ done so far:
 - env: flutter 3.50.1 /root/flutter; probe env setup done; worktrees /root/comb (e637352af) /root/dev (6e4af49ce), both with tool files from origin/perf/action-probe-btn (6c34de0b1) uncommitted
 - running: fetch_real_library.sh --with-index; prepare_native_build_dependencies
 next: build probe comb + dev; run alternating normal x3 / weak x3 (actions: open search pane, first search פרוזבול, key 2..7); suites test/text_book test/search on comb and dev
+heartbeat: 2026-12-24T18:19:08Z
+done so far:
+- comb probe build OK; scenario smoke on comb runs (first search cold 1,597 ms content, key 2 577 ms; numbers under build load, not used)
+- merge-tree comb vs upstream/dev 50143c7e2 clean; vs PR 8046 7939 8120 7528 8160 8161 8162 8163 8164 clean
+- running: dev probe build (/root/build_dev.sh), suite comb test/text_book test/search -j2 (/root/suite_comb.log)
+next: alternating probe dev/comb normal x3 (warm 2), weak x3; suite on dev; BODY/VERDICT
