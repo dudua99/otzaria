@@ -474,6 +474,7 @@ class _PageShapeScreenState extends State<PageShapeScreen>
     // הד של שמירה שהמסך עצמו עשה (החלפת מפרש, הסתרת טור): הטורים כבר מוצגים
     // וקישוריהם כבר רועננו. נשאר רק לגלות מפרשי-על למפרש שנבחר.
     if (onlyIfChanged &&
+        !_isLoadingConfig &&
         _replacedCommentators.isEmpty &&
         mapEquals(commentators, _columnCommentators) &&
         mapEquals(visibility, _columnVisibility)) {

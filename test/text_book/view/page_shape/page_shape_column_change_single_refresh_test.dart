@@ -1,6 +1,7 @@
 // שינוי של טור בצורת הדף (החלפת מפרש, הסתרת טור) שומר את ההגדרה. השמירה
 // חוזרת אל המסך עצמו דרך Settings.changes; כשההגדרה השמורה זהה למה שכבר
 // מוצג אסור לטעון אותה שוב ולרענן את הקישורים פעם שנייה (btn-comm2).
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -193,6 +194,78 @@ void main() {
     expect(find.text('הסתר טור זה'), findsNWidgets(emptyColumns - 1));
     expect(shown(), [_names[0], _names[1]]);
     expect(bloc.refreshCount, afterLoad + 3);
+  });
+
+  testWidgets('שמירה מבחוץ בזמן הטעינה הראשונה אינה משאירה את המסך בטעינה', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1600, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final book = TextBook(title: 'ספר טעינה');
+    final bloc = _RecordingBloc(_state(book));
+    final settings = StubSettingsBloc(SettingsState.initial());
+    final notes = StubPersonalNotesBloc(const PersonalNotesState.initial());
+    final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
+    final tabs = StubTabsBloc(TabsState(tabs: [tab], currentTabIndex: 0));
+    final navigation = StubNavigationBloc(
+      const NavigationState(currentScreen: Screen.reading),
+    );
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await bloc.close();
+      await settings.close();
+      await notes.close();
+      await tabs.close();
+      await navigation.close();
+      tab.dispose();
+    });
+
+    final defaults =
+        Completer<
+          ({Map<String, String?> commentators, Map<String, bool> visibility})
+        >();
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider<TextBookBloc>.value(value: bloc),
+          BlocProvider<SettingsBloc>.value(value: settings),
+          BlocProvider<PersonalNotesBloc>.value(value: notes),
+          BlocProvider<TabsBloc>.value(value: tabs),
+          BlocProvider<NavigationBloc>.value(value: navigation),
+        ],
+        child: MaterialApp(
+          home: Scaffold(
+            body: PageShapeScreen(
+              openBookCallback: (_) {},
+              tab: tab,
+              defaultsLoader: (book, available) => defaults.future,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('בחר מפרש'), findsNothing);
+
+    // הגדרה ריקה שנשמרת מבחוץ זהה לשדות ההתחלתיים של המסך.
+    await PageShapeSettingsManager.saveConfiguration(book.title, {
+      'left': null,
+      'right': null,
+      'bottom': null,
+      'bottomRight': null,
+    });
+    await tester.pump();
+    defaults.complete((
+      commentators: <String, String?>{'left': _names[0]},
+      visibility: <String, bool>{},
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('בחר מפרש'), findsWidgets);
+    expect(bloc.refreshCount, 1);
   });
 }
 
