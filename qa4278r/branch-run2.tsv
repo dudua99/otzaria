@@ -1,0 +1,145 @@
+branch	בראשית	1.25	step	1	716,141958,189319
+branch	בראשית	1.25	step	2	689,142040,189446
+branch	בראשית	1.25	step	3	275,141873,189350
+branch	בראשית	1.25	step	4	83946,60067,162792
+branch	בראשית	1.25	step	5	737,142144,189607
+branch	בראשית	1.25	step	6	0,141798,189368
+branch	בראשית	1.25	step	7	0,141798,189368
+branch	בראשית	1.25	step	8	667,142034,189505
+branch	בראשית	1.25	step	9	857,142222,189675
+branch	בראשית	1.25	step	10	0,141970,189551
+branch	בראשית	1.25	step	11	600,142094,189596
+branch	בראשית	1.25	step	12	83900,60055,162963
+branch	בראשית	1.25	step	13	687,142397,189917
+branch	בראשית	1.25	step	14	483,142357,189864
+branch	בראשית	1.25	step	15	869,142434,189906
+branch	בראשית	1.25	step	16	0,141997,189582
+branch	בראשית	1.25	control-same-offset-diff	793
+branch	בראשית	1.25	summary	together 24 of 60	median min-diff 667	worst 60661	area 1091x577	base 400.0	whole-pixel-hashes e1d1b5ca,152a586,531eb958,efca1d29
+branch	בראשית	1.0	step	1	0,190498,247131
+branch	בראשית	1.0	step	2	0,190498,247131
+branch	בראשית	1.0	step	3	0,190498,247131
+branch	בראשית	1.0	step	4	0,190498,247131
+branch	בראשית	1.0	step	5	144128,46791,205183
+branch	בראשית	1.0	step	6	0,189839,245181
+branch	בראשית	1.0	step	7	0,189839,245181
+branch	בראשית	1.0	step	8	0,189839,245181
+branch	בראשית	1.0	step	9	0,189839,245181
+branch	בראשית	1.0	step	10	0,189839,245181
+branch	בראשית	1.0	step	11	598,189957,245228
+branch	בראשית	1.0	step	12	861,189952,245227
+branch	בראשית	1.0	step	13	685,189848,245100
+branch	בראשית	1.0	step	14	439,189772,245065
+branch	בראשית	1.0	step	15	144302,46877,203219
+branch	בראשית	1.0	step	16	731,187999,242864
+branch	בראשית	1.0	control-same-offset-diff	622
+branch	בראשית	1.0	summary	together 33 of 60	median min-diff 0	worst 46877	area 1113x602	base 872.0	whole-pixel-hashes f094d9f5,25b983e7,8feb3921,188e0a3a
+branch	בראשית	1.5	step	1	0,138821,185059
+branch	בראשית	1.5	step	2	0,138821,185059
+branch	בראשית	1.5	step	3	0,138821,185059
+branch	בראשית	1.5	step	4	62414,76905,162434
+branch	בראשית	1.5	step	5	0,138527,185144
+branch	בראשית	1.5	step	6	0,138527,185144
+branch	בראשית	1.5	step	7	0,138527,185144
+branch	בראשית	1.5	step	8	0,138527,185144
+branch	בראשית	1.5	step	9	0,138527,185144
+branch	בראשית	1.5	step	10	62386,76741,162250
+branch	בראשית	1.5	step	11	0,138448,185085
+branch	בראשית	1.5	step	12	0,138448,185085
+branch	בראשית	1.5	step	13	0,138448,185085
+branch	בראשית	1.5	step	14	0,138448,185085
+branch	בראשית	1.5	step	15	0,138448,185085
+branch	בראשית	1.5	step	16	0,138448,185085
+branch	בראשית	1.5	control-same-offset-diff	0
+branch	בראשית	1.5	summary	together 37 of 60	median min-diff 0	worst 63079	area 1069x552	base 1650.0	whole-pixel-hashes e92122d6,da089328,f4d20107,32db3982
+branch	בראשית	1.75	step	1	0,114116,155037
+branch	בראשית	1.75	step	2	0,114116,155037
+branch	בראשית	1.75	step	3	36643,79195,141289
+branch	בראשית	1.75	step	4	457,114256,155230
+branch	בראשית	1.75	step	5	125,114142,155137
+branch	בראשית	1.75	step	6	131,114148,155135
+branch	בראשית	1.75	step	7	0,114140,155157
+branch	בראשית	1.75	step	8	585,113682,154903
+branch	בראשית	1.75	step	9	35730,79153,142071
+branch	בראשית	1.75	step	10	0,113917,155180
+branch	בראשית	1.75	step	11	0,113917,155180
+branch	בראשית	1.75	step	12	128,113947,155212
+branch	בראשית	1.75	step	13	523,113625,155066
+branch	בראשית	1.75	step	14	510,114103,155279
+branch	בראשית	1.75	step	15	36084,78858,141742
+branch	בראשית	1.75	step	16	0,113893,154652
+branch	בראשית	1.75	control-same-offset-diff	0
+branch	בראשית	1.75	summary	together 15 of 60	median min-diff 144	worst 36643	area 1086x561	base 2232.0	whole-pixel-hashes aad9cec5,8fe8623c,10c529,e801d9ea
+branch	משנה ברורה	1.25	step	1	0,127895,172394
+branch	משנה ברורה	1.25	step	2	820,127890,172341
+branch	משנה ברורה	1.25	step	3	664,127927,172333
+branch	משנה ברורה	1.25	step	4	74808,55066,146967
+branch	משנה ברורה	1.25	step	5	1122,128088,173396
+branch	משנה ברורה	1.25	step	6	1020,127989,173362
+branch	משנה ברורה	1.25	step	7	1023,128086,173451
+branch	משנה ברורה	1.25	step	8	585,127922,173330
+branch	משנה ברורה	1.25	step	9	1228,128155,173490
+branch	משנה ברורה	1.25	step	10	2251,128745,174011
+branch	משנה ברורה	1.25	step	11	1212,128324,173685
+branch	משנה ברורה	1.25	step	12	74893,55451,147408
+branch	משנה ברורה	1.25	step	13	614,127987,173475
+branch	משנה ברורה	1.25	step	14	1173,128209,173609
+branch	משנה ברורה	1.25	step	15	876,128081,173533
+branch	משנה ברורה	1.25	step	16	0,127893,173408
+branch	משנה ברורה	1.25	control-same-offset-diff	0
+branch	משנה ברורה	1.25	summary	together 18 of 60	median min-diff 914	worst 55451	area 678x567	base 400.0	whole-pixel-hashes a3707d2b,c7e6161a,c87dbc8e,d9acdb59
+branch	משנה ברורה	1.0	step	1	842,158936,209095
+branch	משנה ברורה	1.0	step	2	883,158933,209083
+branch	משנה ברורה	1.0	step	3	794,158866,209046
+branch	משנה ברורה	1.0	step	4	931,158929,209023
+branch	משנה ברורה	1.0	step	5	114488,45412,172338
+branch	משנה ברורה	1.0	step	6	0,157327,207696
+branch	משנה ברורה	1.0	step	7	0,157327,207696
+branch	משנה ברורה	1.0	step	8	863,157684,207930
+branch	משנה ברורה	1.0	step	9	1144,157546,207837
+branch	משנה ברורה	1.0	step	10	805,157495,207735
+branch	משנה ברורה	1.0	step	11	681,157458,207747
+branch	משנה ברורה	1.0	step	12	0,157349,207712
+branch	משנה ברורה	1.0	step	13	0,157349,207712
+branch	משנה ברורה	1.0	step	14	0,157349,207712
+branch	משנה ברורה	1.0	step	15	112679,45243,172264
+branch	משנה ברורה	1.0	step	16	0,157334,207523
+branch	משנה ברורה	1.0	control-same-offset-diff	231
+branch	משנה ברורה	1.0	summary	together 22 of 60	median min-diff 794	worst 45579	area 697x594	base 850.0	whole-pixel-hashes fbb83751,73fd0513,7287bbe2,d96d1874
+branch	משנה ברורה	1.5	step	1	0,94628,126335
+branch	משנה ברורה	1.5	step	2	35424,62282,113935
+branch	משנה ברורה	1.5	step	3	35725,108832,138910
+branch	משנה ברורה	1.5	step	4	35676,62457,114069
+branch	משנה ברורה	1.5	step	5	1330,95929,127402
+branch	משנה ברורה	1.5	step	6	1569,96170,127661
+branch	משנה ברורה	1.5	step	7	38312,63079,115443
+branch	משנה ברורה	1.5	step	8	35161,109152,139437
+branch	משנה ברורה	1.5	step	9	0,95359,127061
+branch	משנה ברורה	1.5	step	10	35161,61611,114517
+branch	משנה ברורה	1.5	step	11	0,96289,128208
+branch	משנה ברורה	1.5	step	12	35702,61573,115444
+branch	משנה ברורה	1.5	step	13	35702,110173,140654
+branch	משנה ברורה	1.5	step	14	0,96289,128208
+branch	משנה ברורה	1.5	step	15	0,96289,128208
+branch	משנה ברורה	1.5	step	16	0,96289,128208
+branch	משנה ברורה	1.5	control-same-offset-diff	0
+branch	משנה ברורה	1.5	summary	together 22 of 60	median min-diff 35161	worst 52456	area 658x540	base 1894.0	whole-pixel-hashes db124158,8381e288,9f0d873c,fc73e147
+branch	משנה ברורה	1.75	step	1	734,83506,113728
+branch	משנה ברורה	1.75	step	2	734,84465,114357
+branch	משנה ברורה	1.75	step	3	20653,64047,106569
+branch	משנה ברורה	1.75	step	4	4849,79606,113064
+branch	משנה ברורה	1.75	step	5	4849,85689,115847
+branch	משנה ברורה	1.75	step	6	724,83664,114262
+branch	משנה ברורה	1.75	step	7	724,84631,114896
+branch	משנה ברורה	1.75	step	8	0,84255,114601
+branch	משנה ברורה	1.75	step	9	22297,68627,102276
+branch	משנה ברורה	1.75	step	10	4683,85767,115973
+branch	משנה ברורה	1.75	step	11	741,83742,114391
+branch	משנה ברורה	1.75	step	12	741,84720,115055
+branch	משנה ברורה	1.75	step	13	0,84344,114739
+branch	משנה ברורה	1.75	step	14	4683,79812,113282
+branch	משנה ברורה	1.75	step	15	16177,68534,108242
+branch	משנה ברורה	1.75	step	16	768,83860,114571
+branch	משנה ברורה	1.75	control-same-offset-diff	0
+branch	משנה ברורה	1.75	summary	together 9 of 60	median min-diff 879	worst 23251	area 665x548	base 2728.0	whole-pixel-hashes 96c0f63d,2f80db4d,f0ce6cb6,8cbec709
+branch	done
