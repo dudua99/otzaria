@@ -5,3 +5,4 @@ instructions: WORKER.md + QA.md + notes/btn-click300-qa.md (sections COORDINATOR
 continues: claim-old/qa2-btn-click300-2412 (99-U9, interrupted), wip/qa2-btn-click300 @ 4e28a19ad
 plan: weak real double clicks dev vs branch (631751877 = 555e568ae + c6d66a4b1 f445797df 2e4bea2d9 631751877), then push + prbody/btn-click300-qa2
 wip: wip/qa2-btn-click300 (continue, fast-forward)
+progress 2026-12-24T16:09:54Z: env set up here (probe env, flutter 3.50.1, real library fetched), one worktree 631751877 + perf/action-probe-btn tool files + xdo300_test.dart (5eed892cb); building profile; next: weak 100-200 real double clicks branch, then swap the 9 files to cd5783445 and run dev
