@@ -10,3 +10,4 @@ done so far:
 - lead: with the preview pane on, a single click on a category waits the 300 ms double-tap timeout (library_browser.dart:2473 GestureDetector(onDoubleTap) around CategoryGridItem); books the same (grid_items.dart:524 _BookCardDoubleTapRecognizer, #8046 hunk)
 running: /root/run5.sh = A/B with a local build where the category double tap is removed (measurement only), 3 launches
 next: baseline 3 launches of 'library category select' on clean dev, compare; weak run; VERDICT
+heartbeat: 0.000000Theartbeat: 2026-12-24T10:37:15Z wip/fix-btn-library; weak baseline running (/root/run7.sh); next: fill weak numbers, push prbody/btn-library-fix
