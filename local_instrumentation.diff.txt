@@ -1,0 +1,251 @@
+diff --git a/lib/find_ref/repository/find_ref_db_isolate.dart b/lib/find_ref/repository/find_ref_db_isolate.dart
+index 74fafa2c2..1154bf690 100644
+--- a/lib/find_ref/repository/find_ref_db_isolate.dart
++++ b/lib/find_ref/repository/find_ref_db_isolate.dart
+@@ -633,6 +633,8 @@ class FindRefDbIsolate {
+   /// בקשות שאינן שייכות לאיתור מקורות (קאש הספרים, TOC בפתיחת ספר) נשלחות
+   /// בלי epoch ולעולם אינן מבוטלות. [background] — חימום שמטופל רק כשאין
+   /// בקשה אחרת בתור.
++  static final Map<String, int> debugRequestCounts = {};
++  static final Map<String, int> debugRequestMs = {};
+   Future<dynamic> _request(
+     String method,
+     Map<String, Object?> args, {
+@@ -645,6 +647,7 @@ class FindRefDbIsolate {
+       throw StateError('FindRefDbIsolate was disposed');
+     }
+     if (!_readyCompleter.isCompleted) await _readyCompleter.future;
++    debugRequestCounts[method] = (debugRequestCounts[method] ?? 0) + 1;
+     final id = _nextId++;
+     final completer = Completer<dynamic>();
+     _pending[id] = completer;
+@@ -658,7 +661,10 @@ class FindRefDbIsolate {
+       if (cancellable) 'scope': searchScope,
+       if (background) 'lane': _backgroundLane,
+     });
+-    return completer.future;
++    final sw = Stopwatch()..start();
++    return completer.future.whenComplete(() {
++      debugRequestMs[method] = (debugRequestMs[method] ?? 0) + sw.elapsedMicroseconds;
++    });
+   }
+ 
+   /// מקדם את מחזור השאילתות ומורה ל-worker לזרוק כל בקשה **ממתינה** של
+diff --git a/lib/find_ref/repository/find_ref_repository.dart b/lib/find_ref/repository/find_ref_repository.dart
+index f6fb304f3..c97a7a0fc 100644
+--- a/lib/find_ref/repository/find_ref_repository.dart
++++ b/lib/find_ref/repository/find_ref_repository.dart
+@@ -2122,10 +2122,14 @@ class FindRefRepository {
+             _officialBookRank(hit.bookId, hit.title).foundationalTier == 3;
+       });
+ 
++  static final Map<String,int> debugTimes = {};
++  static final Map<String,int> debugCounts = {};
+   Future<List<DbReferenceResult>> _multiWordResults(
+     _FindRefSearch search,
+     SeforimRepository? repository,
+   ) async {
++    final sw = Stopwatch()..start();
++    void cp(String n) { debugTimes[n] = (debugTimes[n] ?? 0) + sw.elapsedMicroseconds; sw..reset()..start(); }
+     final queryTokens = search.queryTokens;
+     final detection = search.detection;
+     final preferBavli = _preferBavli(detection, queryTokens);
+@@ -2141,6 +2145,7 @@ class FindRefRepository {
+       titleCoverage,
+     );
+     final volumeRequirements = _volumeRequirements(bookHits, queryTokens);
++    cp('prioritize');
+ 
+     // אורך ה-phrase שזיהה כל hit: זה שנקבע בלולאה, או קצר יותר ל-hits שנאספו
+     // בפירוש חלופי — חיתוך לפי האורך הגלובלי היה בולע להם טוקן-קטע.
+@@ -2158,21 +2163,25 @@ class FindRefRepository {
+         prefixMatchTokensCount: hit.matchRank >= 3 ? 0 : phraseTokenCount,
+       );
+     }
++    cp('remaining');
+ 
+     final dibburim = await _resolveDibburim(
+       search,
+       bookHits,
+       remainingByHit: remainingByHit,
+     );
++    cp('dibburim');
+     final plans = await _planTocLookups(
+       search,
+       bookHits,
+       remainingByHit,
+       titleCoverage,
+     );
++    cp('plan');
+     final tocResponses = plans.requests.isEmpty
+         ? const <TocBatchResult>[]
+         : await _awaitCurrent(_fetchTocBatch(repository, plans.requests));
++    cp('tocBatch');
+     final titleSections = <int, String>{
+       for (var i = 0; i < bookHits.length; i++)
+         if (plans.plans[i].requestIndex case final index?)
+@@ -2182,6 +2191,7 @@ class FindRefRepository {
+             remainingByHit[bookHits[i]]!,
+           ),
+     };
++    cp('titleSections');
+     final exactLines = await _awaitCurrent(
+       _resolveExactLines(
+         bookHits,
+@@ -2202,6 +2212,7 @@ class FindRefRepository {
+                   _amudMarkTokens(search.rawQuery),
+       ),
+     );
++    cp('exactLines');
+ 
+     // התוצאות, בסדר הספרים.
+     final results = <DbReferenceResult>[];
+@@ -2231,6 +2242,7 @@ class FindRefRepository {
+             : hitResults,
+       );
+     }
++    cp('hitResults');
+ 
+     bool wrongVolume(DbReferenceResult result) {
+       final required = volumeRequirements[result.title];
+@@ -2255,6 +2267,7 @@ class FindRefRepository {
+     final perBookHasSpecificMatch = results.any(
+       (r) => (r.isAltToc || r.tocLevel >= 2) && !wrongVolume(r),
+     );
++    cp('specific');
+     if (!perBookHasSpecificMatch) {
+       final start = results.length;
+       await _awaitCurrent(
+@@ -2267,12 +2280,16 @@ class FindRefRepository {
+       );
+       directMatches.addAll(results.skip(start));
+     }
++    cp('globalAlt');
+ 
+     if (volumeRequirements.isNotEmpty) results.removeWhere(wrongVolume);
+     await _addSecondaryBookResults(results, search);
++    cp('wrongVol+secondary');
+ 
+     final unique = _dedupeRefs(results, queryTokens: queryTokens);
++    cp('dedupe');
+     final pruned = suppressDeeperVariants(unique);
++    cp('suppress');
+     final ranked = _rankResults(
+       pruned,
+       queryTokens,
+@@ -2283,7 +2300,12 @@ class FindRefRepository {
+       rawQuery: search.rawQuery,
+       personal: search.personal,
+     );
+-    return await _awaitCurrent(_enrichWithPaths(ranked));
++    cp('rank');
++    final enriched = await _awaitCurrent(_enrichWithPaths(ranked));
++    cp('enrich');
++    debugCounts['results']=(debugCounts['results']??0)+results.length;
++    debugCounts['bookHits']=(debugCounts['bookHits']??0)+bookHits.length;
++    return enriched;
+   }
+ 
+   /// כינוי שמכיל את המילה שזוהתה ("חידושי רבי עקיבא איגר על השס" ל"עקיבא"):
+@@ -4302,17 +4324,25 @@ class FindRefRepository {
+     List<DbReferenceResult> results, {
+     List<String> queryTokens = const [],
+   }) {
+-    final seen = <String>{};
++    // מפתחות רשומה ולא מחרוזות: על אלפי מועמדים ("שוע אוח סי") בניית שלוש
++    // מחרוזות לכל תוצאה הייתה רוב זמן הסינון.
++    final dsw = Stopwatch()..start();
++    void dcp(String n) { debugTimes[n] = (debugTimes[n] ?? 0) + dsw.elapsedMicroseconds; dsw..reset()..start(); }
++    final seenSegments = <(_DedupeBookKey, Object)>{};
++    final seenReferences = <(_DedupeBookKey, String)>{};
+     final out = <DbReferenceResult>[];
+     final bookKeys = [for (final r in results) _dedupeBookKey(r)];
+     // Reference tokens of TOC results, only on the lines right above AltToc
+     // results: [_restatesHeadingAbove] reads no other line.
+-    final headingLines = <String, Set<num>>{};
++    final headingLines = <_DedupeBookKey, Set<num>>{};
+     for (var i = 0; i < results.length; i++) {
+       final r = results[i];
+       if (r.isAltToc) (headingLines[bookKeys[i]] ??= {}).add(r.segment - 1);
+     }
+-    final headings = <String, Map<num, Set<String>>>{};
++    dcp('d.keys');
++    debugCounts['alt']=(debugCounts['alt']??0)+results.where((r)=>r.isAltToc).length;
++    debugCounts['partial']=(debugCounts['partial']??0)+results.where((r)=>r.isPartialTocMatch).length;
++    final headings = <_DedupeBookKey, Map<num, Set<String>>>{};
+     for (var i = 0; headingLines.isNotEmpty && i < results.length; i++) {
+       final r = results[i];
+       if (r.isAltToc || r.isSourceLine || r.isPdf || r.sourceLineId == 0) {
+@@ -4325,17 +4355,21 @@ class FindRefRepository {
+           .addAll(_tokenize(_normalizeForMatch(r.reference)));
+     }
+ 
++    dcp('d.headings');
+     // המלאות תופסות את המפתחות תחילה, בלי להחליף תוצאה שכבר נשמרה.
+     for (final partial in [false, true]) {
+       for (var i = 0; i < results.length; i++) {
+         final r = results[i];
+         if (r.isPartialTocMatch != partial) continue;
+         final bookKey = bookKeys[i];
+-        final segmentKey = '$bookKey|${r.segment}';
+-        final referenceKey = '$bookKey|ref:${r.reference}';
++        // `5` ו-`5.0` נשארים מפתחות שונים, כמו במחרוזת.
++        final segment = r.segment;
+         // גם שורה או כתובת של כפילה נשארות מוכרות לרשומות הבאות.
+-        final newSegment = seen.add(segmentKey);
+-        final newReference = seen.add(referenceKey);
++        final newSegment = seenSegments.add((
++          bookKey,
++          segment is int ? segment : '$segment',
++        ));
++        final newReference = seenReferences.add((bookKey, r.reference));
+         if (newSegment &&
+             newReference &&
+             !_restatesHeadingAbove(r, headings[bookKey], queryTokens)) {
+@@ -4344,6 +4378,7 @@ class FindRefRepository {
+       }
+     }
+ 
++    dcp('d.loop');
+     return out;
+   }
+ 
+@@ -4357,7 +4392,10 @@ class FindRefRepository {
+     if (!r.isAltToc) return false;
+     final heading = headings?[r.segment - 1];
+     if (heading == null) return false;
++    final rsw = Stopwatch()..start();
+     final own = _tokenize(_normalizeForMatch(r.reference));
++    debugTimes['d.ownNorm'] = (debugTimes['d.ownNorm'] ?? 0) + rsw.elapsedMicroseconds;
++    debugCounts['restateCalls'] = (debugCounts['restateCalls'] ?? 0) + 1;
+     return queryTokens.every((t) => heading.contains(t) || !own.contains(t));
+   }
+ 
+@@ -4373,11 +4411,15 @@ class FindRefRepository {
+     return quotedWords.every((w) => own.contains(w) || aliases.contains(w));
+   }
+ 
+-  static String _dedupeBookKey(DbReferenceResult r) {
+-    // ל-PDF מהדיסק אין bookId ייחודי; ב-DB נתיב ריק של fallback אינו ספר אחר.
+-    final filePathKey = r.bookId == -1 ? r.filePath : '';
+-    return '${r.bookId}|${r.source.wireKey}|${r.title}|${r.isPdf}|$filePathKey';
+-  }
++  static _DedupeBookKey _dedupeBookKey(DbReferenceResult r) =>
++      // ל-PDF מהדיסק אין bookId ייחודי; ב-DB נתיב ריק של fallback אינו ספר אחר.
++      (
++        r.bookId,
++        r.source.wireKey,
++        r.title,
++        r.isPdf,
++        r.bookId == -1 ? r.filePath : '',
++      );
+ 
+   /// שם שהותאם בקירוב אינו שווה לשאילתה מילולית; משווים מילה מול מילה, כדי
+   /// ש"עירובים" יקדים את "עירובין" ל"משנה עירובין" כמו בכתיב הנכון.
+@@ -5052,3 +5094,6 @@ class _PersonalRanking {
+   /// כמה שורות שמעבר לחיתוך נבדקות לכל היותר לזיקה לפי שם.
+   static const int _proximityScanLimit = 64;
+ }
++
++/// הספר של תוצאה לסינון כפילויות: id, מקור, כותרת, PDF, ונתיב רק ל-PDF מהדיסק.
++typedef _DedupeBookKey = (int, String, String, bool, String);
