@@ -12,3 +12,4 @@ done so far:
 next: profile build + runs normal/weak (--runs 3, --count-builds), then read tabs_bloc/reading_tab_strip for rebuild work on switch
 heartbeat: 2026-12-24T09:37:04Z
 running: (cd /home/user/tabs; source /opt/otzaria-probe-env.sh; tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/tabs_test.dart --cpu normal --data real --runs 2 --warm 2 --count-builds --out /home/user/ap/normal.tsv) — build ~20 min + runs
+heartbeat: 2026-12-24T09:49:19Z (profile build still running, normal.log)
