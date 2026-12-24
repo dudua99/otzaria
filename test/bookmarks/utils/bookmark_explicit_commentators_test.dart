@@ -21,13 +21,15 @@ import '../../helpers/memory_settings_cache.dart';
 import '../../test_helpers/stub_text_book_bloc.dart';
 
 class _Book extends TextBook {
-  _Book({this.pendingToc}) : super(title: 'ספר בדיקה');
+  _Book({this.pendingToc, this.tocError}) : super(title: 'ספר בדיקה');
 
   final Future<List<TocEntry>>? pendingToc;
+  final Object? tocError;
 
   @override
-  Future<List<TocEntry>> get tableOfContents =>
-      pendingToc ?? Future.value(const []);
+  Future<List<TocEntry>> get tableOfContents => tocError != null
+      ? Future.error(tocError!)
+      : pendingToc ?? Future.value(const []);
 }
 
 class _StubWorkspaceBloc extends Cubit<WorkspaceState>
@@ -211,6 +213,69 @@ void main() {
     final history = (await bookmarkFromReadingTab(tab))!;
     expect(history.ref, 'ספר בדיקה, כו:');
     expect((await repository.loadBookmarks()).single.ref, history.ref);
+  });
+
+  testWidgets('סימנייה נוספת גם כשקריאת תוכן העניינים מהמסד נכשלת', (
+    tester,
+  ) async {
+    final repository = _MemoryBookmarkRepository();
+    final bloc = BookmarkBloc(repository);
+    addTearDown(bloc.close);
+    late BuildContext context;
+    await tester.pumpWidget(
+      BlocProvider<BookmarkBloc>.value(
+        value: bloc,
+        child: Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    // מסד סגור (עדכון ספרייה) או חסר: תוכן העניינים שבזיכרון הקורא עדיין שם.
+    final root = TocEntry(text: 'ספר בדיקה', index: 0);
+    final daf = TocEntry(text: 'כו:', index: 0, level: 2, parent: root);
+    root.children.add(daf);
+    final book = _Book(tocError: StateError('db closed'));
+    final state = _loaded(book, toc: [root]);
+
+    await addTextSectionBookmark(context, state, 0);
+    await tester.pump();
+
+    expect((await repository.loadBookmarks()).single.ref, 'ספר בדיקה, כו:');
+  });
+
+  testWidgets('Ctrl+B כפול בזמן שהכתובת עוד נקראת מוסיף סימנייה אחת', (
+    tester,
+  ) async {
+    final repository = _MemoryBookmarkRepository();
+    final bloc = BookmarkBloc(repository);
+    addTearDown(bloc.close);
+    late BuildContext context;
+    await tester.pumpWidget(
+      BlocProvider<BookmarkBloc>.value(
+        value: bloc,
+        child: Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    final slowRef = Completer<List<TocEntry>>();
+    final book = _Book(pendingToc: slowRef.future);
+    final state = _loaded(book);
+
+    final first = addTextSectionBookmark(context, state, 0);
+    final second = addTextSectionBookmark(context, state, 0);
+    slowRef.complete(const []);
+    await first;
+    await second;
+    await tester.pump();
+
+    expect(await repository.loadBookmarks(), hasLength(1));
   });
 
   test('סימנייה ישנה עם רשימה ריקה ממשיכה לקבל את ברירת המחדל', () {
