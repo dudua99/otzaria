@@ -25,3 +25,5 @@ update 2026-12-24T10:10:45Z:
 done so far: + busy-loop proof done (normal, 2 launches each side): font bigger reaction 90->185 ms, block 29->104; control nikud toggle 89->95 / 35->36. wip/fix-btn-reader @db57101 holds scenario, probe diffs, base-normal.tsv, X.tsv
 - lead (not implemented): after the first content frame of 'open text book' 3-6 more reader passes = 35-86 ms build on normal (median ~50), gemara ~31 ms
 next: weak run W.tsv (running), then write prbody/btn-reader-fix (SCOUT DONE + ledgers) 
+
+done: prbody/btn-reader-fix 1a96e16 (SCOUT DONE, partial: 4 actions + busy-loop proof + lead; FILES.tsv not fully read) 2026-12-24T10:18:20Z
