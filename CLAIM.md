@@ -7,3 +7,10 @@ next: setup flutter, read diff
 heartbeat: 2026-12-24T15:23:10Z
 done so far: code review of the 4 lib files (stale-state audit re-checked); flutter 3.50.1 in ~/sdk; libgtk-3-dev needed for super_native_extensions native assets
 next: run new tests on branch + base (fail-on-base), related suites, probes of stale cases
+heartbeat: 2026-12-24T15:35:20Z
+done so far:
+- new tests: branch 15/15 pass; on dev cd5783445 2 fail (the two verification tests) -> fail-on-base OK
+- related 50 files (grep of imports of the 4 lib files): branch 1,102 pass (+1 load error = small_screens_fixture.dart, no main); base running
+- analyze/format clean, ui_lint exit 0 baseline unchanged; merge-tree clean vs dev 321f6da86 and 21 open PRs
+- own tests written (/tmp only so far): callbacks of non-rebuilt item (ctx menu close-left, middle click, click index, ctrl click, dark multi-select); pictures 20 states
+next: real-app probe running (/tmp/w/pmeasure.sh: normal 5+5, weak 3+3, tabs_test.dart from prbody); then run own tests base vs branch, write prbody/btn-tabs2-qa
