@@ -8,3 +8,4 @@ done so far:
 - read notes; reviewing _waitingCount
 - running: setup_linux_probe_env.sh + fetch_real_library.sh --with-index (worktrees /home/user/w/br, /home/user/w/dev with probe files from perf/action-probe-btn 68c650bb3)
 next: br probe binary built (click300_test.dart); dev build running; then weak --runs 3 each side; then build xdo300_test.dart (in wip/qa-btn-click300 soon) + /home/user/w/xdo300.sh for 50 real double clicks on br and dev
+heartbeat: 2026-12-24T13:03:03Z (loop)
