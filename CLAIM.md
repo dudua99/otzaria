@@ -28,3 +28,4 @@ done so far:
 - related tests (63 files importing title bar/main window/strip/thumbnail): branch 1,443 passed, base 1,437 passed (diff = 6 new tests); analyze/format/ui_lint clean; merge-tree vs #7417 #8104 clean
 - measurement running: /root/scen/measure2.sh (alternating base/wt, 5 launches each, switch tab 3/15/40, normal, --count-builds); Q3 scenario /root/scen/tabs3_test.dart (copy kept in wip notes later)
 next: weak 2 launches each; Q3 run; prbody/btn-tabs2-fix
+heartbeat: 2026-12-24T11:51:05Z measurement running (n-*.tsv in /root/scen); first launch rebuilds after: 3 tabs 3,441 / 15 tabs 2,766 / 40 tabs 3,757
