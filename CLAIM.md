@@ -3,3 +3,6 @@ time: 2026-12-24T01:53:50Z
 worker: 99-U9
 instructions: WORKER.md + FIX.md + notes/7883u.md
 next: read notes/7883u.md, reproduce
+progress 2026-12-24T02:20Z: branch fix/close-disabled-plugin-tabs-7883 @ ce1425b0a checked out, flutter 3.50.1 at /opt/flutter, pub get ok.
+plan: static stream PluginRegistryRepository.closedByUser (pluginId + source repo) emitted by bloc after write success (disable, safe-mode disable, uninstall, detach); MainWindowScreen subscribes -> TabsBloc PrunePluginTabs({id}) (ids to close) + only source window -> WorkspaceBloc PrunePluginTabsFromWorkspaces({id}) (pre-read, no write if absent); warning async, counts all saved workspaces incl. active, loads from repo if not loaded; groupChanges + savePlugin/saveEnabledChoice back to dev; remove keptPluginIdsForState/_keptPluginIds/pluginsRemoved.
+next: write failing tests (a-f) then implement; wip/fix-7883u
