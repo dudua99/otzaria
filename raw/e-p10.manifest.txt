@@ -1,0 +1,3 @@
+scenario=integration_test/action_probe/examples_test.dart cpu=weak (cgroup-v1 cpu.cfs_quota_us=4000/10000 cpuset=0 memory=4G; raster thread and LP_NUM_THREADS=3 llvmpipe workers outside the quota (cpus 1-3)) data=real release=v44-20261218123905 runs=2 warm=4
+machine: 4 cpus,  Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+commit: f8ba53299a228c04ba520bae9cfd68798ae7a074 dirty=no

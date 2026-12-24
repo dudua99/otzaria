@@ -1,0 +1,166 @@
+===== capture 0 at 11:09:53 after 252 ms in futex
+Thread 23 (Thread 0x7f5982ffd6c0 (LWP 24827) "io.flutter.rast"):
+#0  0x00007f598180542e in ??? ()
+#1  0x0000000000000000 in ??? ()
+Thread 1 (Thread 0x7f59abdb0ec0 (LWP 24781) "otzaria"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x00007f59bc94866a in ??? () at /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#2  0x00007f59bdd80f10 in ??? () at /home/user/wt/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so
+#3  0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#4  0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#5  0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#6  0x00007f59bd180373 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#7  0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#8  0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#9  0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#10 0x00007f59bd0c7a31 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#11 0x00007f59bd11b745 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#12 0x00007f59bd12e6a6 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#13 0x00007f59bd0c8005 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#14 0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#15 0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#16 0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#17 0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#18 0x00007f59bd365f3f in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#19 0x00007f59bd204408 in gtk_main_do_event () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#20 0x00007f59bcf3f407 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#21 0x00007f59bcf51929 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#22 0x00007f59bcf55ff5 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#23 0x00007f59bcf56201 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#24 0x00007f59bca106bd in ??? () at /lib/x86_64-linux-gnu/libgobject-2.0.so.0
+===== capture 1 at 11:10:00 after 253 ms in futex
+Thread 22 (Thread 0x7f5982ffd6c0 (LWP 24827) "io.flutter.rast"):
+#0  0x00007f598181d959 in ??? ()
+#1  0x00007f5982ffa5d0 in ??? ()
+#2  0x3f00000099c941a0 in ??? ()
+#3  0x4580458045804580 in ??? ()
+#4  0x4580458045804580 in ??? ()
+#5  0x00007f596fcbe1c8 in ??? ()
+#6  0x3f80000000000000 in ??? ()
+#7  0x000055b28ffbe340 in ??? ()
+#8  0x000055b28ff95720 in ??? ()
+#9  0xffffffff00000001 in ??? ()
+#10 0x00007f59bc260db8 in __GI_memcpy (__len=140022426612688, __src=<optimized out>, __dest=<optimized out>) at ../string/bits/string_fortified.h:29
+#11 __printf_buffer_write (buf=0x3e8000, s=<optimized out>, count=140022799482884) at ./stdio-common/Xprintf_buffer_write.c:39
+#12 0x00007f5999c65edd in ??? () at /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so
+#13 0x00007f5999c664c3 in ??? () at /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so
+#14 0x00007f5999c66b92 in ??? () at /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so
+#15 0x00007f5999c75a7e in ??? () at /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so
+#16 0x00007f5999c76385 in ??? () at /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so
+#17 0x00007f5999c9abda in ??? () at /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so
+#18 0x00007f5999800930 in ??? () at /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so
+#19 0x00007f5999805810 in ??? () at /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5.so
+#20 0x00007f59bdd58bfe in ??? () at /home/user/wt/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so
+#21 0x00007f59bdd6d1eb in ??? () at /home/user/wt/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so
+#22 0x00007f59bdd810f2 in ??? () at /home/user/wt/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so
+#23 0x00007f59bdd5bfa3 in ??? () at /home/user/wt/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so
+#24 0x00007f59bde1a153 in ??? () at /home/user/wt/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so
+Thread 1 (Thread 0x7f59abdb0ec0 (LWP 24781) "otzaria"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x00007f59bc94866a in ??? () at /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#2  0x00007f59bdd80f10 in ??? () at /home/user/wt/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so
+#3  0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#4  0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#5  0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#6  0x00007f59bd180373 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#7  0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#8  0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#9  0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#10 0x00007f59bd0c7a31 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#11 0x00007f59bd11b745 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#12 0x00007f59bd12e6a6 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#13 0x00007f59bd0c8005 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#14 0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#15 0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#16 0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#17 0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#18 0x00007f59bd365f3f in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#19 0x00007f59bd204408 in gtk_main_do_event () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#20 0x00007f59bcf3f407 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#21 0x00007f59bcf51929 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#22 0x00007f59bcf55ff5 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#23 0x00007f59bcf56201 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#24 0x00007f59bca106bd in ??? () at /lib/x86_64-linux-gnu/libgobject-2.0.so.0
+===== capture 2 at 11:10:09 after 252 ms in futex
+Thread 18 (Thread 0x7f5982ffd6c0 (LWP 24827) "io.flutter.rast"):
+#0  0x00007f598181dc35 in ??? ()
+#1  0x0000000000000000 in ??? ()
+Thread 1 (Thread 0x7f59abdb0ec0 (LWP 24781) "otzaria"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x00007f59bc94866a in ??? () at /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#2  0x00007f59bdd80f10 in ??? () at /home/user/wt/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so
+#3  0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#4  0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#5  0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#6  0x00007f59bd180373 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#7  0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#8  0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#9  0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#10 0x00007f59bd0c7a31 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#11 0x00007f59bd11b745 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#12 0x00007f59bd12e6a6 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#13 0x00007f59bd0c8005 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#14 0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#15 0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#16 0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#17 0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#18 0x00007f59bd365f3f in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#19 0x00007f59bd204408 in gtk_main_do_event () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#20 0x00007f59bcf3f407 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#21 0x00007f59bcf51929 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#22 0x00007f59bcf55ff5 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#23 0x00007f59bcf56201 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#24 0x00007f59bca106bd in ??? () at /lib/x86_64-linux-gnu/libgobject-2.0.so.0
+===== capture 3 at 11:10:23 after 253 ms in futex
+Thread 22 (Thread 0x7f5982ffd6c0 (LWP 24827) "io.flutter.rast"):
+#0  0x00007f598181db51 in ??? ()
+#1  0x0000000000000002 in ??? ()
+#2  0x00007f596c593a60 in ??? ()
+#3  0x4780478047804780 in ??? ()
+#4  0x4780478047804780 in ??? ()
+#5  0x00007f596e354e10 in ??? ()
+#6  0x3f8000008e8db100 in ??? ()
+#7  0x4780478047804780 in ??? ()
+#8  0x4780478047804780 in ??? ()
+#9  0x00007f596e354e10 in ??? ()
+#10 0x3f800000ffffffff in ??? ()
+#11 0x4800480048004800 in ??? ()
+#12 0x4800480048004800 in ??? ()
+#13 0x00007f596e3c4ef0 in ??? ()
+#14 0x3f80000010000000 in ??? ()
+#15 0x1000001000000000 in ??? ()
+#16 0x0000000000000020 in ??? ()
+#17 0xffffffffffffffff in ??? ()
+#18 0xffffffffffffffff in ??? ()
+#19 0xffffffffffffffff in ??? ()
+#20 0xffffffffffffffff in ??? ()
+#21 0xffffffffffffffff in ??? ()
+#22 0xffffffffffffffff in ??? ()
+#23 0xffffffffffffffff in ??? ()
+#24 0xffffffffffffffff in ??? ()
+Thread 1 (Thread 0x7f59abdb0ec0 (LWP 24781) "otzaria"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x00007f59bc94866a in ??? () at /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#2  0x00007f59bdd80f10 in ??? () at /home/user/wt/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so
+#3  0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#4  0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#5  0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#6  0x00007f59bd180373 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#7  0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#8  0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#9  0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#10 0x00007f59bd0c7a31 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#11 0x00007f59bd11b745 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#12 0x00007f59bd12e6a6 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#13 0x00007f59bd0c8005 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#14 0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#15 0x00007f59bd11ae02 in gtk_container_propagate_draw () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#16 0x00007f59bd11af14 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#17 0x00007f59bd361e94 in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#18 0x00007f59bd365f3f in ??? () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#19 0x00007f59bd204408 in gtk_main_do_event () at /lib/x86_64-linux-gnu/libgtk-3.so.0
+#20 0x00007f59bcf3f407 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#21 0x00007f59bcf51929 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#22 0x00007f59bcf55ff5 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#23 0x00007f59bcf56201 in ??? () at /lib/x86_64-linux-gnu/libgdk-3.so.0
+#24 0x00007f59bca106bd in ??? () at /lib/x86_64-linux-gnu/libgobject-2.0.so.0

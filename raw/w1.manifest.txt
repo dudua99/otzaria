@@ -1,0 +1,3 @@
+scenario=integration_test/action_probe/findref_test.dart cpu=weak (cgroup-v1 cpu.cfs_quota_us=40000/100000 cpuset=0 memory=4G) data=real release=v44-20261218123905 runs=2 warm=4
+machine: 4 cpus,  Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+commit: 691407fdcb427e32c2939eb8ef7e43bf6f5d1914 dirty=no

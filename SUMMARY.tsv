@@ -1,0 +1,31 @@
+## raw/e-old.tsv
+action	n	ui_block med [min..max]	samples >300ms	longest gap: ui ran / waited / throttled (median)	ui_cpu_ms med	max_build med	reaction med	content med
+open text book	10	1254 [575..2168]	10	22 / 126 / 748	568	102	2855	2855
+switch tab	10	234 [122..1000]	1	35 / 166 / 148	349	35	2108	2108
+search submit	10	303 [215..1110]	5	53 / 236 / 180	302	195	2743	2743
+calendar next month	10	309 [226..399]	6	56 / 244 / 181	313	151	2777	2777
+history open	10	678 [106..980]	6	17 / 64 / 417	508	49	1964	1964
+## raw/e-new.tsv
+action	n	ui_block med [min..max]	samples >300ms	longest gap: ui ran / waited / throttled (median)	ui_cpu_ms med	max_build med	reaction med	content med
+open text book	10	261 [194..382]	3	22 / 223 / 148	541	98	131	310
+switch tab	10	290 [194..382]	4	42 / 236 / 180	334	131	335	335
+search submit	10	106 [91..172]	0	34 / 70 / 59	173	89	258	258
+calendar next month	10	102 [76..161]	0	44 / 66 / 55	165	30	155	155
+history open	10	193 [160..295]	0	15 / 158 / 119	546	89	199	199
+## raw/w1.tsv
+action	n	ui_block med [min..max]	samples >300ms	longest gap: ui ran / waited / throttled (median)	ui_cpu_ms med	max_build med	reaction med	content med
+find-ref open	10	144 [87..802]	2	15 / 85 / 90	478	13	1906	1906
+find-ref open result	10	778 [192..1568]	8	32 / 149 / 474	521	92	4412	4412
+history open 200	10	176 [98..812]	2	13 / 95 / 117	525	24	2007	2007
+## raw/w3.tsv
+action	n	ui_block med [min..max]	samples >300ms	longest gap: ui ran / waited / throttled (median)	ui_cpu_ms med	max_build med	reaction med	content med
+find-ref open	10	98 [68..416]	4	14 / 72 / 59	732	6	655	655
+find-ref open result	10	386 [294..501]	9	23 / 161 / 239	597	88	640	640
+history open 200	10	108 [83..366]	3	14 / 67 / 59	695	10	642	642
+## raw/e-p10.tsv
+action	n	ui_block med [min..max]	samples >300ms	longest gap: ui ran / waited / throttled (median)	ui_cpu_ms med	max_build med	reaction med	content med
+open text book	10	236 [198..518]	2	24 / 198 / 141	568	119	137	349
+switch tab	6	248 [149..289]	0	33 / 195 / 149	343	143	335	335
+search submit	5	136 [129..208]	0	39 / 96 / 76	263	102	353	353
+calendar next month	5	167 [155..185]	0	53 / 106 / 98	214	87	224	224
+history open	5	220 [139..248]	0	19 / 155 / 132	646	59	238	238
