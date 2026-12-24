@@ -59,7 +59,7 @@ Future<void> wheel(ProbeContext c, double dy) async {
 }
 
 Future<void> _closeMenu(ProbeContext c) async {
-  final e = find.text('העתק').evaluate();
+  final e = _commentators.evaluate();
   if (e.isNotEmpty) await Navigator.of(e.first).maybePop();
   await c.settle();
 }
@@ -97,7 +97,7 @@ final actions = <ProbeAction>[
       kind: PointerDeviceKind.mouse,
       buttons: kSecondaryMouseButton,
     ),
-    expect: (c) => find.text('העתק'),
+    expect: (c) => _commentators,
     reset: _closeMenu,
   ),
   ProbeAction(
@@ -108,9 +108,7 @@ final actions = <ProbeAction>[
       await _openMenu(c);
     },
     act: (c) => c.tap(_commentators.first),
-    expect: (c) => find.text('בחר הכל').evaluate().isNotEmpty
-        ? find.text('בחר הכל')
-        : find.textContaining('רש"י'),
+    expect: (c) => find.textContaining(RegExp('^(הצג את כל|פתח את חלונית|בחר מפרשים)')),
     reset: _closeMenu,
   ),
   ProbeAction(
