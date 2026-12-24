@@ -1,6 +1,6 @@
 #!/bin/bash
 # build.sh <repo>: the probe's profile build of the xdo scenario, with its stamp
-repo=$1; scenario=integration_test/action_probe/xdo300_test.dart
+repo=$1; scenario=${SCEN:-integration_test/action_probe/xdo300_test.dart}
 source /opt/otzaria-probe-env.sh; export PATH=/opt/flutter/bin:$PATH
 stamp="$repo/build/linux/x64/profile/action_probe.stamp"
 want_stamp="$scenario $(git -C "$repo" rev-parse HEAD) $(
