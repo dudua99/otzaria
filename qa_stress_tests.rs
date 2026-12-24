@@ -288,8 +288,19 @@ fn qa_optimize_inversion() {
     std::fs::create_dir_all(&index).unwrap();
     let mut engine = SearchEngine::new(index.to_str().unwrap());
     engine.open_index_writer().unwrap();
-    for k in 0..(4 * BOOKS as u64 / BATCH as u64) {
+    if std::env::var("QA_BULK").is_ok() { engine.set_bulk_indexing(true).unwrap(); }
+    let rounds: u64 = std::env::var("QA_ROUNDS").ok().and_then(|s| s.parse().ok()).unwrap_or(160);
+    for k in 0..rounds {
         engine.add_library_books(batch(k), &IndexingCancellationToken::new()).unwrap();
+        if k % 4 == 3 { engine.commit().unwrap(); }
+    }
+    engine.commit().unwrap();
+    if std::env::var("QA_DELETES").is_ok() {
+        // as "replacing": the old documents of every book deleted, the books added again
+        engine.delete_documents_by_file_paths((1..=BOOKS).map(|b| format!("id:{b}")).collect()).unwrap();
+        for k in 0..(BOOKS as u64 / BATCH as u64) {
+            engine.add_library_books(batch(k), &IndexingCancellationToken::new()).unwrap();
+        }
         engine.commit().unwrap();
     }
     let segments = engine.get_segment_count().unwrap();
