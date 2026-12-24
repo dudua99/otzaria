@@ -1,0 +1,25 @@
+file	lines	read	found
+lib/text_book/view/toc_expansion_settings.dart	44	yes	-
+lib/text_book/view/toc_filter.dart	186	yes	filter memoized per book+query in TocViewer; one pass + sort of kept rows: fine
+lib/text_book/view/toc_navigator_internals.dart	179	yes	path lookup / flatten cached per roots (Expando): fine
+lib/text_book/view/toc_navigator_screen.dart	744	partial (1-200, handlers 496/571/700)	already memoized (display/flat caches, ValueNotifier for the active row); opening the panel builds 21,566 widgets (N3) -> next; file in #8046 hunks | btn-nav2: not read further in this unit (next)
+lib/text_book/view/alt_toc_sidebar_view.dart	1339	handlers only	file in #8046 hunks: not changed | btn-nav2: not read further in this unit (next)
+lib/text_book/view/text_book_search_screen.dart	1372	partial (300-640, handlers)	_ensureContent -> contentLoader re-read the whole book (fixed in text_book_screen.dart); file in #8046/#7939 hunks | btn-nav2: not read further in this unit (next)
+lib/text_book/utils/section_search_utils.dart	1152	partial (520-600, 780-830, 995-1030)	search worker copies the content once per list identity and builds clean lines there (the remaining ~1.3 s in a big book) -> next | btn-nav2: not read further in this unit (next)
+lib/text_book/utils/reading_position.dart	364	no	- | btn-nav2: not read further in this unit (next)
+lib/text_book/utils/reading_segment_navigation.dart	156	partial (1-80)	pure geometry helpers: fine | btn-nav2: not read further in this unit (next)
+lib/text_book/companion/companion_book_sync.dart	407	partial (1-120)	300 ms debounce + memo per base line: fine | btn-nav2: not read further in this unit (next)
+lib/text_book/companion/companion_books.dart	185	loops only	library walk only when a companion tab is created: fine | btn-nav2: not read further in this unit (next)
+lib/text_book/companion/tur_shulchan_aruch.dart	296	no	- | btn-nav2: not read further in this unit (next)
+lib/book_common/view/parallel_editions_action.dart	60	yes	click opens a tab, no I/O: fine
+lib/library/services/parallel_editions_service.dart	250	partial (1-80)	list found when the toolbar is built, not on click: fine | btn-nav2: not read further in this unit (next)
+lib/utils/text/html_link_handler.dart	663	no	pattern 1 site (line 458) belongs to btn-toc | btn-nav2: not read further in this unit (next)
+lib/tzurat_hadaf/utils/talmud_daf_locator.dart	230	no	pattern 1 site (line 144) belongs to btn-toc | btn-nav2: not read further in this unit (next)
+lib/text_book/view/widgets/reader_back_button.dart	88	loops only	menu of history anchors: fine | btn-nav2: not read further in this unit (next)
+lib/text_book/view/split_book_next_part_button.dart	357	handlers only	opens the next part as a book: fine | btn-nav2: not read further in this unit (next)
+lib/widgets/lists/jump_aware_item_scroll_controller.dart	70	no	- | btn-nav2: not read further in this unit (next)
+lib/text_book/view/reading_viewport/line_scroll_controller.dart	921	no	file in #7939 hunks | btn-nav2: not read further in this unit (next)
+lib/text_book/view/reading_viewport/reading_scrollbar_label.dart	15	yes	-
+lib/book_common/utils/toc_open_menu.dart	62	yes	tab/window open, no I/O before it: fine
+lib/text_book/view/text_book_screen.dart	(nav lines 962, 1240-1330, 1985-2020, 3025-3110)	partial	contentLoader of the in-book search: FIXED | btn-nav2: not read further in this unit (next)
+lib/text_book/view/combined_view/combined_book_screen.dart	4462	partial (reader list: 2970-3160 item cache + buildOuterList, 3440-3570 line item, 3900-3970 section headings)	FIXED (btn-nav2): (A) _readerItems cleared on every showLeftPane change although no item reads it; (B) LayoutBuilder outside BlocBuilder<Settings> re-created the whole line subtree on any width change -> now the line column is built once and the LayoutBuilder only re-wraps it

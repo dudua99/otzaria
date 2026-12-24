@@ -1,0 +1,9 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	203.7	drag nav panel edge	cold	0	132.7	132.7		122.2	25	25	25		9470.0	877.1	0	28	46566	14170		122.2	3714.6	19.1	103.2	54.5	1257.9	44.6	166.8	1
+weak	1	203.7	drag nav panel edge	warm	1	110.2	110.2	10763.3	109.9	25	25	25		8640.0	887.0	0	40	31384	9622		109.9	3624.3	12.6	95.9	61.1	894.8	27.3	146.9	1
+weak	1	203.7	drag nav panel edge	warm	2	109.2	109.2	15634.1	124.7	25	25	25		8560.0	891.8	0	4	47736	14559		124.7	1374.8	3.6	96.4	71.9	1111.3	39.7	114.9	2
+weak	1	203.7	drag nav panel edge	builds	3	138.1	138.1	11567.8	169.3	27	27	27	13262	8900.0	896.1	0	8	34130	10391		169.3	1672.0	15.0	147.1	113.2	920.7	17.2	117.5	1
+weak	2	272.3	drag nav panel edge	cold	0	329.6	329.6	7731.8	123.6	27	27	27		8920.0	870.4	0	32	20614	6323		123.6	221.6	30.4	90.4	58.5	790.5	96.4	149.0	3
+weak	2	272.3	drag nav panel edge	warm	1	120.1	120.1	15741.3	103.1	27	27	27		8920.0	877.3	0	8	47784	14552		103.1	1695.4	13.3	90.8	62.5	1150.0	15.2	115.9	1
+weak	2	272.3	drag nav panel edge	warm	2	136.3	136.3	12768.0	86.1	25	25	25		8840.0	880.8	0	4	38043	11530		86.1	1610.0	3.3	75.4	58.6	972.8	13.2	126.3	0
+weak	2	272.3	drag nav panel edge	builds	3	123.8	123.8	7720.0	77.0	27	27	27	12479	8690.0	885.9	0	44	22198	6814		77.0	5982.9	3.8	64.0	54.5	729.9	33.8	147.5	0
