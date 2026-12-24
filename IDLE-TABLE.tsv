@@ -1,0 +1,11 @@
+source	file:line	when	per hour (count)	CPU per run (profile, cloud core)	CPU per hour	wakeups/h	visible / hidden	verdict
+Flutter frames while idle	-	live tip once per session (tour_cubit.dart:143, 150 s), update widget (my_update_widget.dart:1105, 120 s then 300 s), 2 frames ~8.5 min	~5 in the first 10 min, then 0	build+raster ~130 ms each with SOFTWARE GL (llvmpipe, Xvfb); a few ms on a GPU	-	-	visible only	fine (by design; no repeating animation in lib: 0 AnimationController.repeat)
+tantivy meta.json watcher (native)	otzaria_search_engine 7.6.2 rust/src/api/search_engine.rs:6401 ReloadPolicy::OnCommitWithDelay	process life	7,200	~0.02 ms	0.84 s	7,200	both	NEXT (not free: search-only instances rely on it to see commits of the indexing instance; switch to Manual needs a reload after every commit path; engine is being replaced in #8018)
+SessionContextSnapshot capture+jsonEncode	lib/app_report/services/session_context_snapshot.dart:70	after reveal, forever	1,200	0.29 ms (max 2.4 ms); write only on change (2 writes in 10 min, 0.36 s wall incl. fsync)	0.35 s	1,200	both	NEXT (largest Dart item at idle = ~30% of UI-thread idle CPU, still 0.01% of a core; options: skip while hidden / capture on change; crash-report area → maintainers decide)
+sentry-native transport thread	native sentry SDK	process life	3,600	-	0.12 s	3,600	both	out of scope (third-party SDK)
+dart:io EventHandler	-	-	-	-	0.18 s	2,900	both	fine
+ReportQueueFlush ×3	lib/reports/report_queue_flush.dart:54 (main.dart:1066-1069)	every 5 min ×3	36	timer body 0.03 ms; whole flush 8 ms wall (async, mostly I/O)	<0.3 s	36	both	fine
+MemoryTrend	lib/core/diagnostics/memory_trend.dart:97	every 15 min	4	-	~0	4	both	fine
+StartupTimeline stall watch	lib/core/startup_timeline.dart:43	until reveal	-	5 µs	-	-	launch only	fine
+ad popup / history / sync / main.dart one-shot timers	ad_popup_dialog.dart:46,129,137; history_bloc.dart:453; background_sync_initializer.dart:56; main.dart:581,1335,1463	once after launch	1 each	2 µs - 0.4 ms	-	-	launch only	fine
+WebView prewarm	main.dart:883 → webview_environment_holder.dart:213	after reveal	once	-	-	-	-	fine: only Windows/Android and only when a plugin is enabled

@@ -1,0 +1,20 @@
+994862 short timers (<500ms) count=77 totalUs=309608 maxUs=47946 lastBytes=0
+994862 periodic 250ms package:otzaria/core/startup_timeline.dart:43 count=3 totalUs=7 maxUs=5 lastBytes=0
+994862 reportQueue.flush(wall) count=9 totalUs=71112 maxUs=17073 lastBytes=0
+994862 snapshot.capture+encode count=205 totalUs=59981 maxUs=2068 lastBytes=1744
+994862 snapshot.write count=2 totalUs=374904 maxUs=359256 lastBytes=1744
+994862 timer 1500ms package:otzaria/history/bloc/history_bloc.dart:453 count=1 totalUs=2 maxUs=2 lastBytes=0
+994862 timer 2000ms package:otzaria/main.dart:581 count=1 totalUs=30 maxUs=30 lastBytes=0
+994862 timer 2000ms package:otzaria/main.dart:1463 count=1 totalUs=85 maxUs=85 lastBytes=0
+994862 timer 2000ms package:otzaria/migration/sync/background_sync_initializer.dart:56 count=1 totalUs=55 maxUs=55 lastBytes=0
+994862 periodic 3000ms package:otzaria/app_report/services/session_context_snapshot.dart:70 count=203 totalUs=66615 maxUs=2435 lastBytes=0
+994862 timer 5000ms package:otzaria/main.dart:362 count=1 totalUs=9 maxUs=9 lastBytes=0
+994862 timer 5000ms package:otzaria/widgets/dialogs/ad_popup_dialog.dart:46 count=1 totalUs=368 maxUs=368 lastBytes=0
+994862 frame build+raster count=26 totalUs=3430989 maxUs=201738 lastBytes=0
+994862 timer 900ms package:otzaria/widgets/dialogs/ad_popup_dialog.dart:129 count=1 totalUs=127 maxUs=127 lastBytes=0
+994862 timer 1200ms package:otzaria/widgets/dialogs/ad_popup_dialog.dart:137 count=1 totalUs=92 maxUs=92 lastBytes=0
+994862 timer 20000ms package:otzaria/main.dart:1335 count=1 totalUs=29 maxUs=29 lastBytes=0
+994862 timer 120000ms package:otzaria/update/my_update_widget.dart:1105 count=1 totalUs=162 maxUs=162 lastBytes=0
+994862 timer 150000ms package:otzaria/tour/bloc/tour_cubit.dart:143 count=1 totalUs=137 maxUs=137 lastBytes=0
+994862 periodic 300000ms package:otzaria/reports/report_queue_flush.dart:54 count=6 totalUs=172 maxUs=76 lastBytes=0
+994862 timer 300000ms package:otzaria/update/my_update_widget.dart:1105 count=1 totalUs=90 maxUs=90 lastBytes=0

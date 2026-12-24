@@ -1,0 +1,68 @@
+[
+ {
+  "phase": "launch",
+  "seconds": 60.0,
+  "cpu_ms_total": 14990,
+  "cpu_pct_of_core": 24.982,
+  "cpu_ms_by_thread": {
+   "llvmpipe-1": 3320,
+   "llvmpipe-2": 3260,
+   "llvmpipe-0": 3130,
+   "llvmpipe-3": 3080,
+   "otzaria": 1320,
+   "DartWorker": 350,
+   "io.flutter.rast": 330,
+   "io.flutter.io": 160,
+   "io.worker.1": 20,
+   "io.worker.2": 10,
+   "thread-tantivy-": 10
+  },
+  "wakeups_by_thread": {
+   "otzaria": 2408,
+   "llvmpipe-0": 1799,
+   "llvmpipe-1": 1780,
+   "llvmpipe-3": 1770,
+   "llvmpipe-2": 1711,
+   "io.flutter.rast": 911,
+   "io.flutter.io": 434,
+   "DartWorker": 367,
+   "dart:io EventHa": 190,
+   "thread-tantivy-": 120,
+   "sentry-http": 60,
+   "gdbus": 37,
+   "io.worker.1": 12,
+   "io.worker.2": 11,
+   "tokio-rt-worker": 8
+  },
+  "rss_mb_end": 704
+ },
+ {
+  "phase": "idle",
+  "seconds": 600.0,
+  "cpu_ms_total": 2820,
+  "cpu_pct_of_core": 0.47,
+  "cpu_ms_by_thread": {
+   "llvmpipe-2": 620,
+   "llvmpipe-1": 610,
+   "llvmpipe-3": 600,
+   "llvmpipe-0": 570,
+   "otzaria": 190,
+   "thread-tantivy-": 140,
+   "io.flutter.rast": 40,
+   "dart:io EventHa": 30,
+   "sentry-http": 20
+  },
+  "wakeups_by_thread": {
+   "thread-tantivy-": 1201,
+   "otzaria": 684,
+   "sentry-http": 600,
+   "dart:io EventHa": 484,
+   "llvmpipe-2": 210,
+   "llvmpipe-0": 207,
+   "llvmpipe-1": 205,
+   "llvmpipe-3": 194,
+   "io.flutter.rast": 132
+  },
+  "rss_mb_end": 675
+ }
+]
