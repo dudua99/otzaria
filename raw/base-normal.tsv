@@ -1,0 +1,41 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	36.8	open text book	cold	0	154.3	1169.0	12687.6	140.9	19	19	19		9350.0	977.9	77404	160	71319	11592	
+normal	1	36.8	open text book	warm	1	114.3	501.7	4449.9	53.7	16	16	16		6590.0	969.8	0	64	51755	4028	
+normal	1	36.8	open text book	warm	2	152.4	514.9	1979.8	76.8	16	16	16		6210.0	972.7	0	40	46219	1574	
+normal	1	36.8	open text book	warm	3	213.1	578.6	4516.0	82.0	14	14	14		5810.0	988.8	0	48	51978	4198	
+normal	1	36.8	open text book	builds	4	110.3	516.3	2611.7	72.6	17	17	17	16780	5940.0	988.7	0	52	47614	2237	
+normal	1	36.8	font bigger	cold	0	96.9	96.9	697.7	33.2	8	8	8		2110.0	964.6	0	4	2232	873	
+normal	1	36.8	font bigger	warm	1	75.8	75.8	947.8	37.7	8	8	8		1940.0	990.8	0	12	2884	1175	
+normal	1	36.8	font bigger	warm	2	78.9	78.9	2798.1	36.9	8	8	8		2140.0	990.4	0	0	6864	2942	
+normal	1	36.8	font bigger	warm	3	90.2	90.2	6183.6	36.4	8	8	8		2620.0	980.7	0	0	14286	6264	
+normal	1	36.8	font bigger	builds	4	81.2	81.2	5583.8	28.1	8	8	8	2907	2770.0	985.9	0	8	12940	5667	
+normal	1	36.8	nikud toggle	cold	0	91.5	91.5	1906.0	28.9	8	8	8		2210.0	984.0	0	40	4907	2082	
+normal	1	36.8	nikud toggle	warm	1	84.7	84.7		31.1	7	7	7		3160.0	998.7	0	8	33154	14720	
+normal	1	36.8	nikud toggle	warm	2	104.8	104.8		33.3	7	7	7		3260.0	961.7	0	40	32951	14727	
+normal	1	36.8	nikud toggle	warm	3	96.3	96.3		28.1	8	8	8		3730.0	963.0	0	40	33002	14719	
+normal	1	36.8	nikud toggle	builds	4	104.2	104.2		29.1	8	8	8	2872	3180.0	962.0	0	8	32906	14732	
+normal	1	36.8	next chapter	cold	0				0.0	0	0	0		10.0	990.7	0	0	208	2	Bad state: No element
+normal	1	36.8	next chapter	warm	1				0.0	0	0	0		10.0	988.3	0	0	210	2	Bad state: No element
+normal	1	36.8	next chapter	warm	2				0.0	0	0	0		20.0	982.4	0	0	216	2	Bad state: No element
+normal	1	36.8	next chapter	warm	3				0.0	0	0	0		10.0	971.7	0	4	208	2	Bad state: No element
+normal	1	36.8	next chapter	builds	4				0.0	0	0	0	0	10.0	989.4	0	0	208	2	Bad state: No element
+normal	2	37.8	open text book	cold	0	188.9	891.9		112.0	16	16	16		9520.0	978.6	0	136	76269	14166	
+normal	2	37.8	open text book	warm	1	120.9	569.1		114.0	14	14	14		7370.0	996.8	0	40	75041	14536	
+normal	2	37.8	open text book	warm	2	170.7	594.7		105.8	16	16	16		8230.0	986.3	0	56	75000	14525	
+normal	2	37.8	open text book	warm	3	204.5	475.0	10229.7	87.7	15	15	15		7620.0	979.4	0	84	63986	9524	
+normal	2	37.8	open text book	builds	4	123.5	612.6		85.9	16	16	16	22229	7610.0	1010.8	0	48	74860	14581	
+normal	2	37.8	font bigger	cold	0	106.5	106.5		30.4	8	8	8		3220.0	976.8	0	8	32745	14720	
+normal	2	37.8	font bigger	warm	1	240.3	240.3		119.8	10	10	10		5060.0	1008.2	0	8	42469	14528	
+normal	2	37.8	font bigger	warm	2	96.6	96.6	13627.9	41.6	7	7	7		2980.0	995.6	0	40	30391	13418	
+normal	2	37.8	font bigger	warm	3	246.5	246.5	7335.5	118.4	11	11	11		4890.0	1016.8	0	8	25413	6641	
+normal	2	37.8	font bigger	builds	4	263.4	263.4		81.2	5	5	5	5450	3330.0	1006.4	0	28	32941	14584	
+normal	2	37.8	nikud toggle	cold	0	495.1	495.1	5970.1	154.1	8	8	8		4020.0	1028.9	0	48	22504	5209	
+normal	2	37.8	nikud toggle	warm	1	223.5	223.5	3889.6	140.3	10	10	10		4190.0	1014.8	0	28	18365	3394	
+normal	2	37.8	nikud toggle	warm	2	245.5	245.5	6649.6	76.3	9	9	9		3850.0	1032.0	0	72	16966	6293	
+normal	2	37.8	nikud toggle	warm	3	310.1	310.1		102.3	8	8	8		4330.0	1032.6	0	32	39699	14478	
+normal	2	37.8	nikud toggle	builds	4	164.7	164.7		146.6	5	5	5	2842	2590.0	1021.6	0	40	33831	14499	
+normal	2	37.8	next chapter	cold	0				0.0	0	0	0		200.0	1034.9	0	0	3948	2	Bad state: No element
+normal	2	37.8	next chapter	warm	1				0.0	0	0	0		80.0	1038.1	0	0	2297	4	Bad state: No element
+normal	2	37.8	next chapter	warm	2				0.0	0	0	0		20.0	1031.0	0	0	234	2	Bad state: No element
+normal	2	37.8	next chapter	warm	3				0.0	0	0	0		90.0	1011.6	0	4	4386	4	Bad state: No element
+normal	2	37.8	next chapter	builds	4				0.0	0	0	0	0	90.0	1024.8	0	0	228	2	Bad state: No element

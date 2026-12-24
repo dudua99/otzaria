@@ -1,0 +1,359 @@
+id	screen	control	file:line	reached	chain	reaction_ms(normal/weak)	content_ms(normal/weak)	ui_block_ms(normal/weak)	rebuilds	db_statements	cpu_ms(normal/weak)	rss_delta	verdict
+m1	ספרייה→עיון	לחיצה כפולה על כרטיס ספר (בראשית)	lib/library/view/grid_items.dart (BookGridItem) → TextBookBloc LoadContent lib/text_book/bloc/text_book_bloc.dart:854	double click	LoadContent → TextBookLoading → content window → Loaded → 11 further Loaded emissions (divineNames, contentVersion x3, shownCommentators x2, heCategories, links, commentators, activeCommentators, linksLoading)	114 / 2919	585 / 4504	71 / 381	16,780-19,504 (179 line builds for 38 distinct lines)	n/a (no counter)	5985 / 4270	-	candidate (next): 3-6 reader passes after the first content frame = 35-86 ms build normal, 33-206 ms weak (frames 70-103 ms > 50 ms budget); not implemented: bloc has 5 open PRs, widget-level reuse needs a stale-closure-free design
+m2	עיון	פתיחת מסכת ברכות מהספרייה	same as m1	double click	same as m1	110 / 2492	426 / 3181	58 / 525	-	n/a	4590 / 3390	-	same lead; passes mostly coalesce before content on weak (7 ms after)
+m3	עיון	הגדל את גודל הטקסט	lib/text_book/view/text_book_screen.dart:1705 → _stepFontSize :3171	click	_setFontSize → TextBookBloc fontSize → reader rebuild (33-35 lines)	90 / 2111	90 / 2111	29 / 167	2,907-4,178	n/a	2185 / 1300	-	fine (UI build 9-15 ms normal); also used for the 100 ms busy-loop proof
+m4	עיון	הסתר/הצג ניקוד	lib/text_book/view/text_book_screen.dart:1663 toggleTextBookNikud	click	removeNikud → reader rebuild 35 lines → 35 reader.sectionContentChanged plugin events	89 / 2384	89 / 2384	35 / 99	2,857-2,872	n/a	2195 / 1290	-	fine; plugin per-line sync measured <1 ms per action (rejected)
+h1	-	(final VoidCallback? onChanged;)	lib/book_common/range_edit/text_range_editor.dart:27	-	-	-	-	-	-	-	-	-	not measured in this run
+h2	-	(this.onChanged,)	lib/book_common/range_edit/text_range_editor.dart:40	-	-	-	-	-	-	-	-	-	not measured in this run
+h3	-	(widget.onChanged?.call();)	lib/book_common/range_edit/text_range_editor.dart:65	-	-	-	-	-	-	-	-	-	not measured in this run
+h4	-	(onChanged: (values) => _apply()	lib/book_common/range_edit/text_range_editor.dart:107	-	-	-	-	-	-	-	-	-	not measured in this run
+h5	-	(onPressed: _edit.canMoveEarlier)	lib/book_common/range_edit/text_range_editor.dart:160	-	-	-	-	-	-	-	-	-	not measured in this run
+h6	-	(onPressed: _edit.canMoveLater)	lib/book_common/range_edit/text_range_editor.dart:167	-	-	-	-	-	-	-	-	-	not measured in this run
+h7	-	(onPressed: _edit.start.paragraph > 0)	lib/book_common/range_edit/text_range_editor.dart:176	-	-	-	-	-	-	-	-	-	not measured in this run
+h8	-	(onPressed: _edit.start.paragraph < _edit.paragraphCount - 1)	lib/book_common/range_edit/text_range_editor.dart:185	-	-	-	-	-	-	-	-	-	not measured in this run
+h9	-	(onPressed: _edit.canMoveEarlier)	lib/book_common/range_edit/text_range_editor.dart:196	-	-	-	-	-	-	-	-	-	not measured in this run
+h10	-	(onPressed: _edit.canMoveLater)	lib/book_common/range_edit/text_range_editor.dart:203	-	-	-	-	-	-	-	-	-	not measured in this run
+h11	-	(onPressed: _edit.changed ? () => _apply(_edit.reset) : null,)	lib/book_common/range_edit/text_range_editor.dart:217	-	-	-	-	-	-	-	-	-	not measured in this run
+h12	-	(onPressed: onGrow,)	lib/book_common/range_edit/text_range_editor.dart:423	-	-	-	-	-	-	-	-	-	not measured in this run
+h13	-	(onPressed: onShrink,)	lib/book_common/range_edit/text_range_editor.dart:428	-	-	-	-	-	-	-	-	-	not measured in this run
+h14	-	(typedef CommentatorsSelectionChanged = void Function()	lib/book_common/utils/commentators_menu.dart:36	-	-	-	-	-	-	-	-	-	not measured in this run
+h15	-	(required CommentatorsSelectionChanged onCommentatorsChanged,)	lib/book_common/utils/commentators_menu.dart:80	-	-	-	-	-	-	-	-	-	not measured in this run
+h16	-	(onTap: pick,)	lib/book_common/utils/commentators_menu.dart:113	-	-	-	-	-	-	-	-	-	not measured in this run
+h17	-	(onTap: () {)	lib/book_common/utils/commentators_menu.dart:146	-	-	-	-	-	-	-	-	-	not measured in this run
+h18	-	(onTap: onOpenPane,)	lib/book_common/utils/commentators_menu.dart:167	-	-	-	-	-	-	-	-	-	not measured in this run
+h19	-	(onTap: onSelectMultiple,)	lib/book_common/utils/commentators_menu.dart:174	-	-	-	-	-	-	-	-	-	not measured in this run
+h20	-	(onTap: () {)	lib/book_common/utils/commentators_menu.dart:195	-	-	-	-	-	-	-	-	-	not measured in this run
+h21	-	(({bool enabled, VoidCallback onTap})? copyParagraph,)	lib/book_common/utils/reader_context_menu.dart:38	-	-	-	-	-	-	-	-	-	not measured in this run
+h22	-	(onTap: onSearchInBook,)	lib/book_common/utils/reader_context_menu.dart:48	-	-	-	-	-	-	-	-	-	not measured in this run
+h23	-	(onTap: onAddBookmark,)	lib/book_common/utils/reader_context_menu.dart:65	-	-	-	-	-	-	-	-	-	not measured in this run
+h24	-	(onTap: onReportError,)	lib/book_common/utils/reader_context_menu.dart:71	-	-	-	-	-	-	-	-	-	not measured in this run
+h25	-	(onTap: copyParagraph.onTap,)	lib/book_common/utils/reader_context_menu.dart:79	-	-	-	-	-	-	-	-	-	not measured in this run
+h26	-	(onTap: onReportBookError,)	lib/book_common/utils/reader_context_menu.dart:102	-	-	-	-	-	-	-	-	-	not measured in this run
+h27	-	(onTap: onReportLinkTarget,)	lib/book_common/utils/reader_context_menu.dart:108	-	-	-	-	-	-	-	-	-	not measured in this run
+h28	-	(onTap: onSearchAllBooks,)	lib/book_common/utils/reader_context_menu.dart:135	-	-	-	-	-	-	-	-	-	not measured in this run
+h29	-	(onTap: onCopy,)	lib/book_common/utils/reader_context_menu.dart:141	-	-	-	-	-	-	-	-	-	not measured in this run
+h30	-	(onTap: onShare,)	lib/book_common/utils/reader_context_menu.dart:148	-	-	-	-	-	-	-	-	-	not measured in this run
+h31	-	(onTap: onAddNote,)	lib/book_common/utils/reader_context_menu.dart:154	-	-	-	-	-	-	-	-	-	not measured in this run
+h32	-	(onTap: () => tabs.add()	lib/book_common/utils/toc_open_menu.dart:34	-	-	-	-	-	-	-	-	-	not measured in this run
+h33	-	(onTap: () => _openTargetWindow(buildTarget()),)	lib/book_common/utils/toc_open_menu.dart:43	-	-	-	-	-	-	-	-	-	not measured in this run
+h34	-	(onPressed: () => openBiography(bio.id),)	lib/book_common/view/book_author_biographies.dart:56	-	-	-	-	-	-	-	-	-	not measured in this run
+h35	-	(onTap: () => _openInOtzar(mapped),)	lib/book_common/view/book_source_dialog.dart:405	-	-	-	-	-	-	-	-	-	not measured in this run
+h36	-	(return InkWell(onTap: _openSource, child: content);)	lib/book_common/view/book_source_dialog.dart:544	-	-	-	-	-	-	-	-	-	not measured in this run
+h37	-	(..onTap = () async {)	lib/book_common/view/book_source_dialog.dart:759	-	-	-	-	-	-	-	-	-	not measured in this run
+h38	-	(CommentatorsFilterButton(onPressed: onOpenFilter),)	lib/book_common/view/commentary_panel_toolbar.dart:44	-	-	-	-	-	-	-	-	-	not measured in this run
+h39	-	(onPressed: onToggleAllExpanded,)	lib/book_common/view/commentary_panel_toolbar.dart:53	-	-	-	-	-	-	-	-	-	not measured in this run
+h40	-	(onPressed: onOpenInNewTab,)	lib/book_common/view/commentary_panel_toolbar.dart:60	-	-	-	-	-	-	-	-	-	not measured in this run
+h41	-	(onPressed: onOpenSearch,)	lib/book_common/view/commentary_panel_toolbar.dart:66	-	-	-	-	-	-	-	-	-	not measured in this run
+h42	-	(onSubmitted: onNext,)	lib/book_common/view/commentary_search_pane.dart:57	-	-	-	-	-	-	-	-	-	not measured in this run
+h43	-	(onPressed: () => setState()	lib/book_common/view/commentator_links_preview.dart:156	-	-	-	-	-	-	-	-	-	not measured in this run
+h44	-	(onTap: () {)	lib/book_common/view/commentator_links_preview.dart:280	-	-	-	-	-	-	-	-	-	not measured in this run
+h45	-	(onPressed: () => setState()	lib/book_common/view/commentator_links_preview.dart:329	-	-	-	-	-	-	-	-	-	not measured in this run
+h46	-	(required VoidCallback onPressed,)	lib/book_common/view/commentators_tab_top_bar.dart:162	-	-	-	-	-	-	-	-	-	not measured in this run
+h47	-	(onPressed: onPressed,)	lib/book_common/view/commentators_tab_top_bar.dart:169	-	-	-	-	-	-	-	-	-	not measured in this run
+h48	-	(onPressed: onPressed,)	lib/book_common/view/commentators_tab_top_bar.dart:174	-	-	-	-	-	-	-	-	-	not measured in this run
+h49	-	(onPressed: onPrevMajor,)	lib/book_common/view/commentators_tab_top_bar.dart:226	-	-	-	-	-	-	-	-	-	not measured in this run
+h50	-	(onPressed: onPrevMinor,)	lib/book_common/view/commentators_tab_top_bar.dart:231	-	-	-	-	-	-	-	-	-	not measured in this run
+h51	-	(onPressed: onNextMinor,)	lib/book_common/view/commentators_tab_top_bar.dart:236	-	-	-	-	-	-	-	-	-	not measured in this run
+h52	-	(onPressed: onNextMajor,)	lib/book_common/view/commentators_tab_top_bar.dart:241	-	-	-	-	-	-	-	-	-	not measured in this run
+h53	-	(onPressed: onPrint,)	lib/book_common/view/commentators_tab_top_bar.dart:252	-	-	-	-	-	-	-	-	-	not measured in this run
+h54	-	(onPressed: onSearch,)	lib/book_common/view/commentators_tab_top_bar.dart:259	-	-	-	-	-	-	-	-	-	not measured in this run
+h55	-	(onPressed: onToggleAllExpanded,)	lib/book_common/view/commentators_tab_top_bar.dart:268	-	-	-	-	-	-	-	-	-	not measured in this run
+h56	-	(onPressed: onToggleAllExpanded,)	lib/book_common/view/commentators_tab_top_bar.dart:274	-	-	-	-	-	-	-	-	-	not measured in this run
+h57	-	(onPressed: onAddBookmark,)	lib/book_common/view/commentators_tab_top_bar.dart:281	-	-	-	-	-	-	-	-	-	not measured in this run
+h58	-	(onPressed: onZoomIn,)	lib/book_common/view/commentators_tab_top_bar.dart:288	-	-	-	-	-	-	-	-	-	not measured in this run
+h59	-	(onPressed: onZoomOut,)	lib/book_common/view/commentators_tab_top_bar.dart:295	-	-	-	-	-	-	-	-	-	not measured in this run
+h60	-	(onPressed: onShowBookmarks,)	lib/book_common/view/commentators_tab_top_bar.dart:303	-	-	-	-	-	-	-	-	-	not measured in this run
+h61	-	(onPressed: () => onOpen(primary),)	lib/book_common/view/parallel_editions_action.dart:34	-	-	-	-	-	-	-	-	-	not measured in this run
+h62	-	(onPressed: () => onOpen(primary),)	lib/book_common/view/parallel_editions_action.dart:39	-	-	-	-	-	-	-	-	-	not measured in this run
+h63	-	(onPressed: () => onOpen(primary),)	lib/book_common/view/parallel_editions_action.dart:47	-	-	-	-	-	-	-	-	-	not measured in this run
+h64	-	(onPressed: () => onOpen(edition),)	lib/book_common/view/parallel_editions_action.dart:56	-	-	-	-	-	-	-	-	-	not measured in this run
+h65	-	(onChanged: _onSearchChanged,)	lib/text_book/view/alt_toc_sidebar_view.dart:1013	-	-	-	-	-	-	-	-	-	not measured in this run
+h66	-	(onSubmitted: (_) => _openHighlightedMatch(),)	lib/text_book/view/alt_toc_sidebar_view.dart:1014	-	-	-	-	-	-	-	-	-	not measured in this run
+h67	-	(onTap: () {)	lib/text_book/view/alt_toc_sidebar_view.dart:1166	-	-	-	-	-	-	-	-	-	not measured in this run
+h68	-	(onSelected: (_) => _onStructureChipSelected(structure),)	lib/text_book/view/alt_toc_sidebar_view.dart:1196	-	-	-	-	-	-	-	-	-	not measured in this run
+h69	-	(onTap: () => _handleStructureTap(structure),)	lib/text_book/view/alt_toc_sidebar_view.dart:1273	-	-	-	-	-	-	-	-	-	not measured in this run
+h70	-	(onTap: () => _handleEntryTap(structureId, entry, toggle: hasChildren),)	lib/text_book/view/alt_toc_sidebar_view.dart:1312	-	-	-	-	-	-	-	-	-	not measured in this run
+h71	-	(this.onSelectedTextChanged,)	lib/text_book/view/combined_view/combined_book_screen.dart:138	-	-	-	-	-	-	-	-	-	not measured in this run
+h72	-	(onSelectedTextChanged;)	lib/text_book/view/combined_view/combined_book_screen.dart:159	-	-	-	-	-	-	-	-	-	not measured in this run
+h73	-	(widget.onSelectedTextChanged?.call(null, null, null);)	lib/text_book/view/combined_view/combined_book_screen.dart:1016	-	-	-	-	-	-	-	-	-	not measured in this run
+h74	-	(_onLocalCorrectionChanged,)	lib/text_book/view/combined_view/combined_book_screen.dart:1063	-	-	-	-	-	-	-	-	-	not measured in this run
+h75	-	(onTap: () {)	lib/text_book/view/combined_view/combined_book_screen.dart:1393	-	-	-	-	-	-	-	-	-	not measured in this run
+h76	-	(_onLocalCorrectionChanged,)	lib/text_book/view/combined_view/combined_book_screen.dart:1418	-	-	-	-	-	-	-	-	-	not measured in this run
+h77	-	(widget.onSelectedTextChanged?.call(null, null, null);)	lib/text_book/view/combined_view/combined_book_screen.dart:1475	-	-	-	-	-	-	-	-	-	not measured in this run
+h78	-	(onTap: () => _copyFormattedText(selectedText),)	lib/text_book/view/combined_view/combined_book_screen.dart:1611	-	-	-	-	-	-	-	-	-	not measured in this run
+h79	-	(onTap: openLinksPane,)	lib/text_book/view/combined_view/combined_book_screen.dart:1846	-	-	-	-	-	-	-	-	-	not measured in this run
+h80	-	(onTap: () => _copyParagraphByIndex(paragraphIndex),)	lib/text_book/view/combined_view/combined_book_screen.dart:1970	-	-	-	-	-	-	-	-	-	not measured in this run
+h81	-	(void onSelectionChanged(SelectedContent? selection) {)	lib/text_book/view/combined_view/combined_book_screen.dart:2495	-	-	-	-	-	-	-	-	-	not measured in this run
+h82	-	(widget.onSelectedTextChanged?.call(null, null, null);)	lib/text_book/view/combined_view/combined_book_screen.dart:2514	-	-	-	-	-	-	-	-	-	not measured in this run
+h83	-	(widget.onSelectedTextChanged?.call()	lib/text_book/view/combined_view/combined_book_screen.dart:2620	-	-	-	-	-	-	-	-	-	not measured in this run
+h84	-	(onSelectionChanged: onSelectionChanged,)	lib/text_book/view/combined_view/combined_book_screen.dart:2697	-	-	-	-	-	-	-	-	-	not measured in this run
+h85	-	(onSelectionChanged: onSelectionChanged,)	lib/text_book/view/combined_view/combined_book_screen.dart:2699	-	-	-	-	-	-	-	-	-	not measured in this run
+h86	-	(onInvoke: (_) {)	lib/text_book/view/combined_view/combined_book_screen.dart:2716	-	-	-	-	-	-	-	-	-	not measured in this run
+h87	-	(widget.onSelectedTextChanged?.call(null, null, null);)	lib/text_book/view/combined_view/combined_book_screen.dart:3393	-	-	-	-	-	-	-	-	-	not measured in this run
+h88	-	(onSecondaryTapDown: (details) {)	lib/text_book/view/combined_view/combined_book_screen.dart:3435	-	-	-	-	-	-	-	-	-	not measured in this run
+h89	-	(void _onLocalCorrectionChanged() {)	lib/text_book/view/combined_view/combined_book_screen.dart:4205	-	-	-	-	-	-	-	-	-	not measured in this run
+h90	-	(widget.onSelectedTextChanged?.call(null, null, null);)	lib/text_book/view/combined_view/combined_book_screen.dart:4217	-	-	-	-	-	-	-	-	-	not measured in this run
+h91	-	(_view.widget.onSelectedTextChanged?.call(null, null, null);)	lib/text_book/view/combined_view/combined_book_screen.dart:4452	-	-	-	-	-	-	-	-	-	not measured in this run
+h92	-	(/// נדרש כי לחיצה ימנית עלולה לשחרר את הבחירה (onSelectionChanged(null)) לפני)	lib/text_book/view/commentary_list_base.dart:127	-	-	-	-	-	-	-	-	-	not measured in this run
+h93	-	(final ValueChanged<List<String>>? onSelectedCommentatorsOverrideChanged;)	lib/text_book/view/commentary_list_base.dart:200	-	-	-	-	-	-	-	-	-	not measured in this run
+h94	-	(this.onSelectedCommentatorsOverrideChanged,)	lib/text_book/view/commentary_list_base.dart:274	-	-	-	-	-	-	-	-	-	not measured in this run
+h95	-	(void _onTypeSelectionChanged() {)	lib/text_book/view/commentary_list_base.dart:879	-	-	-	-	-	-	-	-	-	not measured in this run
+h96	-	(onPressed: _clearSearchAndCloseField,)	lib/text_book/view/commentary_list_base.dart:1029	-	-	-	-	-	-	-	-	-	not measured in this run
+h97	-	(onChanged: (value) {)	lib/text_book/view/commentary_list_base.dart:1032	-	-	-	-	-	-	-	-	-	not measured in this run
+h98	-	(onSubmitted: (_) {)	lib/text_book/view/commentary_list_base.dart:1040	-	-	-	-	-	-	-	-	-	not measured in this run
+h99	-	(widget.typeSelection?.addListener(_onTypeSelectionChanged);)	lib/text_book/view/commentary_list_base.dart:1076	-	-	-	-	-	-	-	-	-	not measured in this run
+h100	-	(oldWidget.typeSelection?.removeListener(_onTypeSelectionChanged);)	lib/text_book/view/commentary_list_base.dart:1203	-	-	-	-	-	-	-	-	-	not measured in this run
+h101	-	(widget.typeSelection?.addListener(_onTypeSelectionChanged);)	lib/text_book/view/commentary_list_base.dart:1204	-	-	-	-	-	-	-	-	-	not measured in this run
+h102	-	(widget.typeSelection?.removeListener(_onTypeSelectionChanged);)	lib/text_book/view/commentary_list_base.dart:1529	-	-	-	-	-	-	-	-	-	not measured in this run
+h103	-	(onTap: () => _toggleGroupExpansion(group),)	lib/text_book/view/commentary_list_base.dart:1788	-	-	-	-	-	-	-	-	-	not measured in this run
+h104	-	(void _onListSelectionChanged(String? text) {)	lib/text_book/view/commentary_list_base.dart:1899	-	-	-	-	-	-	-	-	-	not measured in this run
+h105	-	(widget.onSelectedCommentatorsOverrideChanged != null &&)	lib/text_book/view/commentary_list_base.dart:2085	-	-	-	-	-	-	-	-	-	not measured in this run
+h106	-	(onPressed: _retryGrouping,)	lib/text_book/view/commentary_list_base.dart:2375	-	-	-	-	-	-	-	-	-	not measured in this run
+h107	-	(onSelectionChanged: (selection) =>)	lib/text_book/view/commentary_list_base.dart:2502	-	-	-	-	-	-	-	-	-	not measured in this run
+h108	-	(_onListSelectionChanged()	lib/text_book/view/commentary_list_base.dart:2503	-	-	-	-	-	-	-	-	-	not measured in this run
+h109	-	(onSelectionChanged: (selection) =>)	lib/text_book/view/commentary_list_base.dart:2507	-	-	-	-	-	-	-	-	-	not measured in this run
+h110	-	(_onListSelectionChanged()	lib/text_book/view/commentary_list_base.dart:2508	-	-	-	-	-	-	-	-	-	not measured in this run
+h111	-	(widget.onSelectedCommentatorsOverrideChanged;)	lib/text_book/view/commentary_list_base.dart:2567	-	-	-	-	-	-	-	-	-	not measured in this run
+h112	-	(onSelectionChanged: (list) {)	lib/text_book/view/commentary_list_base.dart:2581	-	-	-	-	-	-	-	-	-	not measured in this run
+h113	-	(onPressed: toggleAllExpanded,)	lib/text_book/view/commentary_list_base.dart:2655	-	-	-	-	-	-	-	-	-	not measured in this run
+h114	-	(final VoidCallback onTap;)	lib/text_book/view/commentary_list_items.dart:14	-	-	-	-	-	-	-	-	-	not measured in this run
+h115	-	(required this.onTap,)	lib/text_book/view/commentary_list_items.dart:21	-	-	-	-	-	-	-	-	-	not measured in this run
+h116	-	(onTap: onTap,)	lib/text_book/view/commentary_list_items.dart:28	-	-	-	-	-	-	-	-	-	not measured in this run
+h117	-	(onSecondaryTapDown: (_) =>)	lib/text_book/view/commentary_list_items.dart:401	-	-	-	-	-	-	-	-	-	not measured in this run
+h118	-	(void _onNotesSelectionChanged(String? text) {)	lib/text_book/view/commentary_list_items.dart:584	-	-	-	-	-	-	-	-	-	not measured in this run
+h119	-	(onSelectionChanged: (selection) =>)	lib/text_book/view/commentary_list_items.dart:763	-	-	-	-	-	-	-	-	-	not measured in this run
+h120	-	(_onNotesSelectionChanged(selection?.plainText),)	lib/text_book/view/commentary_list_items.dart:764	-	-	-	-	-	-	-	-	-	not measured in this run
+h121	-	(onSelectionChanged: (selection) =>)	lib/text_book/view/commentary_list_items.dart:766	-	-	-	-	-	-	-	-	-	not measured in this run
+h122	-	(_onNotesSelectionChanged(selection?.plainText),)	lib/text_book/view/commentary_list_items.dart:767	-	-	-	-	-	-	-	-	-	not measured in this run
+h123	-	(onTap: () => ContextMenuUtils.copyFormattedText()	lib/text_book/view/commentary_list_items.dart:790	-	-	-	-	-	-	-	-	-	not measured in this run
+h124	-	(onTap: () => ContextMenuUtils.copyFormattedText()	lib/text_book/view/commentary_list_items.dart:801	-	-	-	-	-	-	-	-	-	not measured in this run
+h125	-	(onTap: () => _reportError(menuCtx),)	lib/text_book/view/commentary_list_items.dart:817	-	-	-	-	-	-	-	-	-	not measured in this run
+h126	-	(onSelectionChanged: (commentators) {)	lib/text_book/view/commentators_list_screen.dart:55	-	-	-	-	-	-	-	-	-	not measured in this run
+h127	-	(/// כדי שניתן יהיה לוודא שהטרנספורמציות שמופעלות מ-onTap callbacks ב-UI)	lib/text_book/view/commentators_tab_screen.dart:137	-	-	-	-	-	-	-	-	-	not measured in this run
+h128	-	(CommentatorsNavSelection reduceChevronTap()	lib/text_book/view/commentators_tab_screen.dart:192	-	-	-	-	-	-	-	-	-	not measured in this run
+h129	-	(/// מחיל מצב חדש שחושב ע"י אחד הרדוסרים הטהורים (ראה [reduceChevronTap])	lib/text_book/view/commentators_tab_screen.dart:355	-	-	-	-	-	-	-	-	-	not measured in this run
+h130	-	(onSelectedCommentatorsOverrideChanged: _updateSelectedCommentators,)	lib/text_book/view/commentators_tab_screen.dart:911	-	-	-	-	-	-	-	-	-	not measured in this run
+h131	-	(onPressed: () =>)	lib/text_book/view/commentators_tab_screen.dart:1172	-	-	-	-	-	-	-	-	-	not measured in this run
+h132	-	(onSelectionChanged: _updateSelectedCommentators,)	lib/text_book/view/commentators_tab_screen.dart:1256	-	-	-	-	-	-	-	-	-	not measured in this run
+h133	-	(onTap: () {)	lib/text_book/view/commentators_tab_screen.dart:1363	-	-	-	-	-	-	-	-	-	not measured in this run
+h134	-	(reduceChevronTap(debugNavSelection, ch),)	lib/text_book/view/commentators_tab_screen.dart:1375	-	-	-	-	-	-	-	-	-	not measured in this run
+h135	-	(onTap: item.onTap!,)	lib/text_book/view/commentators_tab_screen.dart:1389	-	-	-	-	-	-	-	-	-	not measured in this run
+h136	-	(onTap: () => _onChapterSelected(chapter, allChapters),)	lib/text_book/view/commentators_tab_screen.dart:1468	-	-	-	-	-	-	-	-	-	not measured in this run
+h137	-	(onTap: () {)	lib/text_book/view/commentators_tab_screen.dart:1483	-	-	-	-	-	-	-	-	-	not measured in this run
+h138	-	(onTap: () {)	lib/text_book/view/commentators_tab_screen.dart:1515	-	-	-	-	-	-	-	-	-	not measured in this run
+h139	-	(required VoidCallback onTap,)	lib/text_book/view/commentators_tab_screen.dart:1573	-	-	-	-	-	-	-	-	-	not measured in this run
+h140	-	(onTap: onTap,)	lib/text_book/view/commentators_tab_screen.dart:1583	-	-	-	-	-	-	-	-	-	not measured in this run
+h141	-	(final VoidCallback? onTap;)	lib/text_book/view/commentators_tab_screen.dart:1594	-	-	-	-	-	-	-	-	-	not measured in this run
+h142	-	(onTap = null,)	lib/text_book/view/commentators_tab_screen.dart:1604	-	-	-	-	-	-	-	-	-	not measured in this run
+h143	-	(onTap = null,)	lib/text_book/view/commentators_tab_screen.dart:1611	-	-	-	-	-	-	-	-	-	not measured in this run
+h144	-	(required this.onTap,)	lib/text_book/view/commentators_tab_screen.dart:1617	-	-	-	-	-	-	-	-	-	not measured in this run
+h145	-	(onActionSelected: (action, reportData) =>)	lib/text_book/view/error_report_dialog.dart:1578	-	-	-	-	-	-	-	-	-	not measured in this run
+h146	-	(final void Function(ErrorReportAction, ReportedErrorData) onActionSelected;)	lib/text_book/view/error_report_dialog.dart:1649	-	-	-	-	-	-	-	-	-	not measured in this run
+h147	-	(required this.onActionSelected,)	lib/text_book/view/error_report_dialog.dart:1674	-	-	-	-	-	-	-	-	-	not measured in this run
+h148	-	(widget.onActionSelected(action, data);)	lib/text_book/view/error_report_dialog.dart:1790	-	-	-	-	-	-	-	-	-	not measured in this run
+h149	-	(onTap: _openDictaSelfEdit,)	lib/text_book/view/error_report_dialog.dart:1845	-	-	-	-	-	-	-	-	-	not measured in this run
+h150	-	(return CallbackShortcuts()	lib/text_book/view/error_report_dialog.dart:1898	-	-	-	-	-	-	-	-	-	not measured in this run
+h151	-	(onChanged: (draft) {)	lib/text_book/view/error_report_dialog.dart:1945	-	-	-	-	-	-	-	-	-	not measured in this run
+h152	-	(onChanged: _handleDetailsChanged,)	lib/text_book/view/error_report_dialog.dart:1983	-	-	-	-	-	-	-	-	-	not measured in this run
+h153	-	(onChanged: _handleDetailsChanged,)	lib/text_book/view/error_report_dialog.dart:2064	-	-	-	-	-	-	-	-	-	not measured in this run
+h154	-	(onPressed: _validating ? null : widget.onDiscard,)	lib/text_book/view/error_report_dialog.dart:2166	-	-	-	-	-	-	-	-	-	not measured in this run
+h155	-	(onPressed: _validating ? null : widget.onCancel,)	lib/text_book/view/error_report_dialog.dart:2171	-	-	-	-	-	-	-	-	-	not measured in this run
+h156	-	(onPressed: _canSubmit)	lib/text_book/view/error_report_dialog.dart:2177	-	-	-	-	-	-	-	-	-	not measured in this run
+h157	-	(onPressed: _canSubmit ? _confirmAndSendDirect : null,)	lib/text_book/view/error_report_dialog.dart:2196	-	-	-	-	-	-	-	-	-	not measured in this run
+h158	-	(onChanged: (value) => setState(() => _value = value),)	lib/text_book/view/page_shape/page_shape_commentary_font_slider.dart:72	-	-	-	-	-	-	-	-	-	not measured in this run
+h159	-	(void _onSharedConfigurationChanged() {)	lib/text_book/view/page_shape/page_shape_screen.dart:407	-	-	-	-	-	-	-	-	-	not measured in this run
+h160	-	(onSelectedCommentatorsOverrideChanged: (selected) =>)	lib/text_book/view/page_shape/page_shape_screen.dart:962	-	-	-	-	-	-	-	-	-	not measured in this run
+h161	-	(onPressed: onSelectCommentator,)	lib/text_book/view/page_shape/page_shape_screen.dart:1132	-	-	-	-	-	-	-	-	-	not measured in this run
+h162	-	(onPressed: onHideColumn,)	lib/text_book/view/page_shape/page_shape_screen.dart:1138	-	-	-	-	-	-	-	-	-	not measured in this run
+h163	-	(.listen((_) => _onSharedConfigurationChanged());)	lib/text_book/view/page_shape/page_shape_screen.dart:1344	-	-	-	-	-	-	-	-	-	not measured in this run
+h164	-	(_onSharedConfigurationChanged();)	lib/text_book/view/page_shape/page_shape_screen.dart:1588	-	-	-	-	-	-	-	-	-	not measured in this run
+h165	-	(onTap: _openCommentatorsPane,)	lib/text_book/view/page_shape/page_shape_screen.dart:2060	-	-	-	-	-	-	-	-	-	not measured in this run
+h166	-	(onPressed: _resetCommentators,)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:612	-	-	-	-	-	-	-	-	-	not measured in this run
+h167	-	(onChanged: _onDisplayScopeChanged,)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:644	-	-	-	-	-	-	-	-	-	not measured in this run
+h168	-	(onChanged: (value) {)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:651	-	-	-	-	-	-	-	-	-	not measured in this run
+h169	-	(onChanged: _onApplyTextMaxWidthChanged,)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:663	-	-	-	-	-	-	-	-	-	not measured in this run
+h170	-	(onChanged: _onCommentatorScopeChanged,)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:683	-	-	-	-	-	-	-	-	-	not measured in this run
+h171	-	(onSelected: (value) {)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:705	-	-	-	-	-	-	-	-	-	not measured in this run
+h172	-	(onChanged: (value) => _onCommentatorChanged()	lib/text_book/view/page_shape/page_shape_settings_panel.dart:718	-	-	-	-	-	-	-	-	-	not measured in this run
+h173	-	(onChanged: (value) {)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:728	-	-	-	-	-	-	-	-	-	not measured in this run
+h174	-	(onChanged: (value) => _onCommentatorChanged()	lib/text_book/view/page_shape/page_shape_settings_panel.dart:744	-	-	-	-	-	-	-	-	-	not measured in this run
+h175	-	(onChanged: (value) => _onCommentatorChanged()	lib/text_book/view/page_shape/page_shape_settings_panel.dart:755	-	-	-	-	-	-	-	-	-	not measured in this run
+h176	-	(onChanged: _onFontChanged,)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:790	-	-	-	-	-	-	-	-	-	not measured in this run
+h177	-	(required ValueChanged<String?> onChanged,)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:802	-	-	-	-	-	-	-	-	-	not measured in this run
+h178	-	(onPressed: () => _toggleColumnVisibility(visibilityKey, !isVisible),)	lib/text_book/view/page_shape/page_shape_settings_panel.dart:829	-	-	-	-	-	-	-	-	-	not measured in this run
+h179	-	(onSelected: (selected) => onChanged()	lib/text_book/view/page_shape/page_shape_settings_panel.dart:856	-	-	-	-	-	-	-	-	-	not measured in this run
+h180	-	(onTap: () {)	lib/text_book/view/page_shape/simple_text_viewer.dart:1618	-	-	-	-	-	-	-	-	-	not measured in this run
+h181	-	(void _onSelectionRegionChanged(SelectedContent? selection) {)	lib/text_book/view/page_shape/simple_text_viewer.dart:1797	-	-	-	-	-	-	-	-	-	not measured in this run
+h182	-	(? buildOpenLinksPaneEntry(onTap: openLinksPane))	lib/text_book/view/page_shape/simple_text_viewer.dart:2411	-	-	-	-	-	-	-	-	-	not measured in this run
+h183	-	(onTap: () => _copyParagraphByIndex(index),)	lib/text_book/view/page_shape/simple_text_viewer.dart:2547	-	-	-	-	-	-	-	-	-	not measured in this run
+h184	-	(onTap: onReportBookError,)	lib/text_book/view/page_shape/simple_text_viewer.dart:2648	-	-	-	-	-	-	-	-	-	not measured in this run
+h185	-	(onTap: () => _copyFormattedText(capturedText),)	lib/text_book/view/page_shape/simple_text_viewer.dart:2656	-	-	-	-	-	-	-	-	-	not measured in this run
+h186	-	(onTap: () => _copyParagraphByIndex(index),)	lib/text_book/view/page_shape/simple_text_viewer.dart:2664	-	-	-	-	-	-	-	-	-	not measured in this run
+h187	-	(onSelectionChanged: _onSelectionRegionChanged,)	lib/text_book/view/page_shape/simple_text_viewer.dart:3560	-	-	-	-	-	-	-	-	-	not measured in this run
+h188	-	(onSelectionChanged: _onSelectionRegionChanged,)	lib/text_book/view/page_shape/simple_text_viewer.dart:3562	-	-	-	-	-	-	-	-	-	not measured in this run
+h189	-	(onInvoke: (_) {)	lib/text_book/view/page_shape/simple_text_viewer.dart:3566	-	-	-	-	-	-	-	-	-	not measured in this run
+h190	-	(// כך שגם אם onSelectionChanged(null) ירוץ לפני menuBuilder, ה-closure)	lib/text_book/view/page_shape/simple_text_viewer.dart:3828	-	-	-	-	-	-	-	-	-	not measured in this run
+h191	-	(// פסקה ב-SelectableRegion חייבת לא לזלוג ל-onTap שמאפס את הבחירה.)	lib/text_book/view/page_shape/simple_text_viewer.dart:3908	-	-	-	-	-	-	-	-	-	not measured in this run
+h192	-	(onSecondaryTapDown: (details) {)	lib/text_book/view/page_shape/simple_text_viewer.dart:4021	-	-	-	-	-	-	-	-	-	not measured in this run
+h193	-	(onSecondaryTapDown: (details) => _menuForClearedSelection =)	lib/text_book/view/page_shape/simple_text_viewer.dart:4142	-	-	-	-	-	-	-	-	-	not measured in this run
+h194	-	(onTap: () => _switchCommentator(c),)	lib/text_book/view/page_shape/simple_text_viewer.dart:4368	-	-	-	-	-	-	-	-	-	not measured in this run
+h195	-	(_sectionSelectionChanged(previous, current) ||)	lib/text_book/view/selected_line_links_view.dart:59	-	-	-	-	-	-	-	-	-	not measured in this run
+h196	-	(onSelectedLinkTypesChanged: (types) =>)	lib/text_book/view/selected_line_links_view.dart:95	-	-	-	-	-	-	-	-	-	not measured in this run
+h197	-	(static bool _sectionSelectionChanged()	lib/text_book/view/selected_line_links_view.dart:108	-	-	-	-	-	-	-	-	-	not measured in this run
+h198	-	(super.onSelectionChanged,)	lib/text_book/view/selection/drag_preserving_selection.dart:128	-	-	-	-	-	-	-	-	-	not measured in this run
+h199	-	(super.onSelectionChanged,)	lib/text_book/view/selection/drag_preserving_selection.dart:201	-	-	-	-	-	-	-	-	-	not measured in this run
+h200	-	(onSelectionChanged: region.onSelectionChanged,)	lib/text_book/view/selection/drag_preserving_selection.dart:226	-	-	-	-	-	-	-	-	-	not measured in this run
+h201	-	(final GestureTapDownCallback? onSecondaryTapDown;)	lib/text_book/view/selection/enhanced_gesture_detector.dart:14	-	-	-	-	-	-	-	-	-	not measured in this run
+h202	-	(this.onSecondaryTapDown,)	lib/text_book/view/selection/enhanced_gesture_detector.dart:28	-	-	-	-	-	-	-	-	-	not measured in this run
+h203	-	(widget.onSecondaryTapDown?.call()	lib/text_book/view/selection/enhanced_gesture_detector.dart:218	-	-	-	-	-	-	-	-	-	not measured in this run
+h204	-	(onTap: () => onNavigate(link),)	lib/text_book/view/sibling_commentaries_menu.dart:115	-	-	-	-	-	-	-	-	-	not measured in this run
+h205	-	(onTap: () => onOpenAll(sourceLink, [)	lib/text_book/view/sibling_commentaries_menu.dart:238	-	-	-	-	-	-	-	-	-	not measured in this run
+h206	-	(onTap: () => onNavigate(link),)	lib/text_book/view/sibling_commentaries_menu.dart:262	-	-	-	-	-	-	-	-	-	not measured in this run
+h207	-	(onPressed: () => _openPart(state!, previousTitle, atEnd: true),)	lib/text_book/view/split_book_next_part_button.dart:275	-	-	-	-	-	-	-	-	-	not measured in this run
+h208	-	(onPressed: () => _openPart(state!, nextTitle, atEnd: false),)	lib/text_book/view/split_book_next_part_button.dart:284	-	-	-	-	-	-	-	-	-	not measured in this run
+h209	-	(required this.onPressed,)	lib/text_book/view/split_book_next_part_button.dart:301	-	-	-	-	-	-	-	-	-	not measured in this run
+h210	-	(final VoidCallback onPressed;)	lib/text_book/view/split_book_next_part_button.dart:308	-	-	-	-	-	-	-	-	-	not measured in this run
+h211	-	(onTap: onPressed,)	lib/text_book/view/split_book_next_part_button.dart:325	-	-	-	-	-	-	-	-	-	not measured in this run
+h212	-	(this.onSelectedTextChanged,)	lib/text_book/view/splited_view/splited_view_screen.dart:42	-	-	-	-	-	-	-	-	-	not measured in this run
+h213	-	(onSelectedTextChanged;)	lib/text_book/view/splited_view/splited_view_screen.dart:56	-	-	-	-	-	-	-	-	-	not measured in this run
+h214	-	(widget.onSelectedTextChanged,)	lib/text_book/view/splited_view/splited_view_screen.dart:618	-	-	-	-	-	-	-	-	-	not measured in this run
+h215	-	(onSelectedTextChanged: widget.onSelectedTextChanged,)	lib/text_book/view/splited_view/splited_view_screen.dart:630	-	-	-	-	-	-	-	-	-	not measured in this run
+h216	-	(PositionedPanelOpenHandle(onTap: _togglePane),)	lib/text_book/view/splited_view/splited_view_screen.dart:696	-	-	-	-	-	-	-	-	-	not measured in this run
+h217	-	(onSelectedTextChanged: config.onSelectedTextChanged,)	lib/text_book/view/strategies/split_view_strategy.dart:20	-	-	-	-	-	-	-	-	-	not measured in this run
+h218	-	(onSelectedTextChanged;)	lib/text_book/view/strategies/text_book_view_strategy.dart:11	-	-	-	-	-	-	-	-	-	not measured in this run
+h219	-	(this.onSelectedTextChanged,)	lib/text_book/view/strategies/text_book_view_strategy.dart:31	-	-	-	-	-	-	-	-	-	not measured in this run
+h220	-	(onPressed: widget.tab == null)	lib/text_book/view/tabbed_commentary_panel.dart:191	-	-	-	-	-	-	-	-	-	not measured in this run
+h221	-	(onSelectedCommentatorsOverrideChanged: (commentators) {)	lib/text_book/view/tabbed_commentary_panel.dart:252	-	-	-	-	-	-	-	-	-	not measured in this run
+h222	-	(onSelected: (v) {)	lib/text_book/view/text_book_export_dialog.dart:77	-	-	-	-	-	-	-	-	-	not measured in this run
+h223	-	(onChanged: (v) => setDialogState(() => divineNames = v),)	lib/text_book/view/text_book_export_dialog.dart:100	-	-	-	-	-	-	-	-	-	not measured in this run
+h224	-	(onSelectedTextChanged;)	lib/text_book/view/text_book_scaffold.dart:18	-	-	-	-	-	-	-	-	-	not measured in this run
+h225	-	(this.onSelectedTextChanged,)	lib/text_book/view/text_book_scaffold.dart:39	-	-	-	-	-	-	-	-	-	not measured in this run
+h226	-	(onSelectedTextChanged: onSelectedTextChanged,)	lib/text_book/view/text_book_scaffold.dart:67	-	-	-	-	-	-	-	-	-	not measured in this run
+h227	-	(void _onSelectedTextChanged()	lib/text_book/view/text_book_screen.dart:918	-	-	-	-	-	-	-	-	-	not measured in this run
+h228	-	(onPressed: widget.tab.lines.history.value.back == null)	lib/text_book/view/text_book_screen.dart:1253	-	-	-	-	-	-	-	-	-	not measured in this run
+h229	-	(onPressed: () => unawaited(widget.tab.lines.goForward()),)	lib/text_book/view/text_book_screen.dart:1272	-	-	-	-	-	-	-	-	-	not measured in this run
+h230	-	(onPressed: () => unawaited(widget.tab.lines.goForward()),)	lib/text_book/view/text_book_screen.dart:1278	-	-	-	-	-	-	-	-	-	not measured in this run
+h231	-	(onPressed: () => _pageShapeOpenSettingsNotifier.value++,)	lib/text_book/view/text_book_screen.dart:1289	-	-	-	-	-	-	-	-	-	not measured in this run
+h232	-	(onPressed: () => _pageShapeOpenSettingsNotifier.value++,)	lib/text_book/view/text_book_screen.dart:1335	-	-	-	-	-	-	-	-	-	not measured in this run
+h233	-	(onPressed: () =>)	lib/text_book/view/text_book_screen.dart:1610	-	-	-	-	-	-	-	-	-	not measured in this run
+h234	-	(onPressed: () =>)	lib/text_book/view/text_book_screen.dart:1617	-	-	-	-	-	-	-	-	-	not measured in this run
+h235	-	(onPressed: () => _onViewModeSelected(context, state, _viewModePage),)	lib/text_book/view/text_book_screen.dart:1624	-	-	-	-	-	-	-	-	-	not measured in this run
+h236	-	(onPressed: () =>)	lib/text_book/view/text_book_screen.dart:1631	-	-	-	-	-	-	-	-	-	not measured in this run
+h237	-	(onPressed: () => _onViewModeSelected()	lib/text_book/view/text_book_screen.dart:1639	-	-	-	-	-	-	-	-	-	not measured in this run
+h238	-	(onPressed: () => toggleTextBookNikud(context, state, TextTarget.body),)	lib/text_book/view/text_book_screen.dart:1664	-	-	-	-	-	-	-	-	-	not measured in this run
+h239	-	(onPressed: () => _toggleAndSaveContinuousReading(context, state),)	lib/text_book/view/text_book_screen.dart:1678	-	-	-	-	-	-	-	-	-	not measured in this run
+h240	-	(onPressed: _openSearchFromToolbar,)	lib/text_book/view/text_book_screen.dart:1692	-	-	-	-	-	-	-	-	-	not measured in this run
+h241	-	(onPressed: () =>)	lib/text_book/view/text_book_screen.dart:1704	-	-	-	-	-	-	-	-	-	not measured in this run
+h242	-	(onPressed: () =>)	lib/text_book/view/text_book_screen.dart:1716	-	-	-	-	-	-	-	-	-	not measured in this run
+h243	-	(onPressed: () => PluginTextReaderRegistry.instance.command()	lib/text_book/view/text_book_screen.dart:1746	-	-	-	-	-	-	-	-	-	not measured in this run
+h244	-	(onPressed: () =>)	lib/text_book/view/text_book_screen.dart:1758	-	-	-	-	-	-	-	-	-	not measured in this run
+h245	-	(onPressed: () => _openPersonalNotesForCurrentView(state),)	lib/text_book/view/text_book_screen.dart:1787	-	-	-	-	-	-	-	-	-	not measured in this run
+h246	-	(onPressed: () => _openPersonalNotesForCurrentView(state),)	lib/text_book/view/text_book_screen.dart:1793	-	-	-	-	-	-	-	-	-	not measured in this run
+h247	-	(onPressed: () {)	lib/text_book/view/text_book_screen.dart:1808	-	-	-	-	-	-	-	-	-	not measured in this run
+h248	-	(onPressed: () => _showBookVersions(context, state),)	lib/text_book/view/text_book_screen.dart:1826	-	-	-	-	-	-	-	-	-	not measured in this run
+h249	-	(onPressed: _resetPerBookSettings,)	lib/text_book/view/text_book_screen.dart:1838	-	-	-	-	-	-	-	-	-	not measured in this run
+h250	-	(onPressed: state.book.id != null)	lib/text_book/view/text_book_screen.dart:1853	-	-	-	-	-	-	-	-	-	not measured in this run
+h251	-	(onPressed: () => exportWholeBook(state),)	lib/text_book/view/text_book_screen.dart:1869	-	-	-	-	-	-	-	-	-	not measured in this run
+h252	-	(onPressed: () => _printForView(state),)	lib/text_book/view/text_book_screen.dart:1887	-	-	-	-	-	-	-	-	-	not measured in this run
+h253	-	(onPressed: () => _handleBookSourcePress(context, state),)	lib/text_book/view/text_book_screen.dart:1903	-	-	-	-	-	-	-	-	-	not measured in this run
+h254	-	(onPressed: () => _handleBookSourcePress(context, state),)	lib/text_book/view/text_book_screen.dart:1907	-	-	-	-	-	-	-	-	-	not measured in this run
+h255	-	(onPressed: null, // לא ניתן ללחיצה - זה submenu)	lib/text_book/view/text_book_screen.dart:1919	-	-	-	-	-	-	-	-	-	not measured in this run
+h256	-	(onPressed: () => _resetPerBookSettings(),)	lib/text_book/view/text_book_screen.dart:1927	-	-	-	-	-	-	-	-	-	not measured in this run
+h257	-	(onPressed: () => _printForView(state),)	lib/text_book/view/text_book_screen.dart:1933	-	-	-	-	-	-	-	-	-	not measured in this run
+h258	-	(onPressed: () => exportWholeBook(state),)	lib/text_book/view/text_book_screen.dart:1943	-	-	-	-	-	-	-	-	-	not measured in this run
+h259	-	(onPressed: () => _handleBookSourcePress(context, state),)	lib/text_book/view/text_book_screen.dart:1949	-	-	-	-	-	-	-	-	-	not measured in this run
+h260	-	(onPressed: _onNavPreviousToc,)	lib/text_book/view/text_book_screen.dart:1966	-	-	-	-	-	-	-	-	-	not measured in this run
+h261	-	(onPressed: _onNavPreviousSegment,)	lib/text_book/view/text_book_screen.dart:1971	-	-	-	-	-	-	-	-	-	not measured in this run
+h262	-	(onPressed: _onNavNextSegment,)	lib/text_book/view/text_book_screen.dart:1976	-	-	-	-	-	-	-	-	-	not measured in this run
+h263	-	(onPressed: _onNavNextToc,)	lib/text_book/view/text_book_screen.dart:1981	-	-	-	-	-	-	-	-	-	not measured in this run
+h264	-	(onPressed: () => DafReaderCommands.forTab(widget.tab)?.firstPage(),)	lib/text_book/view/text_book_screen.dart:1996	-	-	-	-	-	-	-	-	-	not measured in this run
+h265	-	(onPressed: () => _onNavChapter(forward: false),)	lib/text_book/view/text_book_screen.dart:2003	-	-	-	-	-	-	-	-	-	not measured in this run
+h266	-	(onPressed: () => _onNavChapter(forward: true),)	lib/text_book/view/text_book_screen.dart:2009	-	-	-	-	-	-	-	-	-	not measured in this run
+h267	-	(onPressed: () => DafReaderCommands.forTab(widget.tab)?.lastPage(),)	lib/text_book/view/text_book_screen.dart:2015	-	-	-	-	-	-	-	-	-	not measured in this run
+h268	-	(onSelected: (value) => _onViewModeSelected(context, state, value),)	lib/text_book/view/text_book_screen.dart:2122	-	-	-	-	-	-	-	-	-	not measured in this run
+h269	-	(onPressed: () => widget.tab.toggleCommentatorsPaneNotifier.value++,)	lib/text_book/view/text_book_screen.dart:2175	-	-	-	-	-	-	-	-	-	not measured in this run
+h270	-	(onPressed: ready ? commands!.toggleFit : null,)	lib/text_book/view/text_book_screen.dart:2179	-	-	-	-	-	-	-	-	-	not measured in this run
+h271	-	(onPressed: ready && spreads ? commands!.toggleBook : null,)	lib/text_book/view/text_book_screen.dart:2189	-	-	-	-	-	-	-	-	-	not measured in this run
+h272	-	(onPressed: ready && (layout == DafBookLayout.single || spreads))	lib/text_book/view/text_book_screen.dart:2203	-	-	-	-	-	-	-	-	-	not measured in this run
+h273	-	(onPressed: commands?.ready == true)	lib/text_book/view/text_book_screen.dart:2221	-	-	-	-	-	-	-	-	-	not measured in this run
+h274	-	(onPressed: () => _toggleAndSaveContinuousReading(context, state),)	lib/text_book/view/text_book_screen.dart:2259	-	-	-	-	-	-	-	-	-	not measured in this run
+h275	-	(onPressed: _openSearchFromToolbar,)	lib/text_book/view/text_book_screen.dart:2281	-	-	-	-	-	-	-	-	-	not measured in this run
+h276	-	(onPressed: () =>)	lib/text_book/view/text_book_screen.dart:2296	-	-	-	-	-	-	-	-	-	not measured in this run
+h277	-	(onPressed: () =>)	lib/text_book/view/text_book_screen.dart:2312	-	-	-	-	-	-	-	-	-	not measured in this run
+h278	-	(onPressed: () => _printForView(state),)	lib/text_book/view/text_book_screen.dart:2554	-	-	-	-	-	-	-	-	-	not measured in this run
+h279	-	(onPressed: () {)	lib/text_book/view/text_book_screen.dart:2569	-	-	-	-	-	-	-	-	-	not measured in this run
+h280	-	(onPressed: toggle,)	lib/text_book/view/text_book_screen.dart:2606	-	-	-	-	-	-	-	-	-	not measured in this run
+h281	-	(onPressed: toggle,)	lib/text_book/view/text_book_screen.dart:2618	-	-	-	-	-	-	-	-	-	not measured in this run
+h282	-	(onPressed: open,)	lib/text_book/view/text_book_screen.dart:2661	-	-	-	-	-	-	-	-	-	not measured in this run
+h283	-	(onPressed: open,)	lib/text_book/view/text_book_screen.dart:2672	-	-	-	-	-	-	-	-	-	not measured in this run
+h284	-	(onVersionSelected: (target, _) =>)	lib/text_book/view/text_book_screen.dart:2785	-	-	-	-	-	-	-	-	-	not measured in this run
+h285	-	(onVersionSelected: (target, version) => target.source != state.book.source)	lib/text_book/view/text_book_screen.dart:2796	-	-	-	-	-	-	-	-	-	not measured in this run
+h286	-	(child: CallbackShortcuts()	lib/text_book/view/text_book_screen.dart:2907	-	-	-	-	-	-	-	-	-	not measured in this run
+h287	-	(onSelectedTextChanged: _onSelectedTextChanged,)	lib/text_book/view/text_book_screen.dart:2923	-	-	-	-	-	-	-	-	-	not measured in this run
+h288	-	(child: CallbackShortcuts()	lib/text_book/view/text_book_screen.dart:3045	-	-	-	-	-	-	-	-	-	not measured in this run
+h289	-	(final searchConfigurationChanged =)	lib/text_book/view/text_book_search_screen.dart:314	-	-	-	-	-	-	-	-	-	not measured in this run
+h290	-	(if ((queryChanged && needsControllerSync) || searchConfigurationChanged) {)	lib/text_book/view/text_book_search_screen.dart:333	-	-	-	-	-	-	-	-	-	not measured in this run
+h291	-	(if (isExternalQueryChange || searchConfigurationChanged) {)	lib/text_book/view/text_book_search_screen.dart:340	-	-	-	-	-	-	-	-	-	not measured in this run
+h292	-	(onTap: () => _navigateToSearchResult()	lib/text_book/view/text_book_search_screen.dart:1185	-	-	-	-	-	-	-	-	-	not measured in this run
+h293	-	(onPressed: _toggleLimitToSection,)	lib/text_book/view/text_book_search_screen.dart:1276	-	-	-	-	-	-	-	-	-	not measured in this run
+h294	-	(onSubmitted: () => _moveBetweenResults(1),)	lib/text_book/view/text_book_search_screen.dart:1286	-	-	-	-	-	-	-	-	-	not measured in this run
+h295	-	(/// מראש בעותק שלו. כל שינוי מדווח דרך [onChanged].)	lib/text_book/view/text_correction_editor.dart:498	-	-	-	-	-	-	-	-	-	not measured in this run
+h296	-	(final ValueChanged<TextCorrectionDraft> onChanged;)	lib/text_book/view/text_correction_editor.dart:502	-	-	-	-	-	-	-	-	-	not measured in this run
+h297	-	(required this.onChanged,)	lib/text_book/view/text_correction_editor.dart:515	-	-	-	-	-	-	-	-	-	not measured in this run
+h298	-	(if (mounted) widget.onChanged(_draft);)	lib/text_book/view/text_correction_editor.dart:555	-	-	-	-	-	-	-	-	-	not measured in this run
+h299	-	(widget.onChanged(_draft);)	lib/text_book/view/text_correction_editor.dart:569	-	-	-	-	-	-	-	-	-	not measured in this run
+h300	-	(onChanged: (value) => setState(() => _showSource = value),)	lib/text_book/view/text_correction_editor.dart:633	-	-	-	-	-	-	-	-	-	not measured in this run
+h301	-	(onChanged: _setMode,)	lib/text_book/view/text_correction_editor.dart:703	-	-	-	-	-	-	-	-	-	not measured in this run
+h302	-	(onTap: () {)	lib/text_book/view/toc_navigator_screen.dart:496	-	-	-	-	-	-	-	-	-	not measured in this run
+h303	-	(onSelected: (value) {)	lib/text_book/view/toc_navigator_screen.dart:571	-	-	-	-	-	-	-	-	-	not measured in this run
+h304	-	(onChanged: _onSearchChanged,)	lib/text_book/view/toc_navigator_screen.dart:700	-	-	-	-	-	-	-	-	-	not measured in this run
+h305	-	(onSubmitted: (_) {)	lib/text_book/view/toc_navigator_screen.dart:701	-	-	-	-	-	-	-	-	-	not measured in this run
+h306	-	(..onTap = () async {)	lib/text_book/view/widgets/book_source_banner.dart:112	-	-	-	-	-	-	-	-	-	not measured in this run
+h307	-	(onPressed: () => setState(() => _expanded = !_expanded),)	lib/text_book/view/widgets/book_source_banner.dart:206	-	-	-	-	-	-	-	-	-	not measured in this run
+h308	-	(..onTap = () {)	lib/text_book/view/widgets/continuous_reading_paragraph.dart:547	-	-	-	-	-	-	-	-	-	not measured in this run
+h309	-	(onPressed: back != null)	lib/text_book/view/widgets/reader_back_button.dart:78	-	-	-	-	-	-	-	-	-	not measured in this run
+h310	-	(onSelected: null,)	lib/text_book/view/widgets/reader_back_button.dart:82	-	-	-	-	-	-	-	-	-	not measured in this run
+h311	-	(onTap: () => onDraftChanged(toggled(!checked)),)	lib/text_display/view/copy_as_menu.dart:23	-	-	-	-	-	-	-	-	-	not measured in this run
+h312	-	(onTap: () => onCopy(draft),)	lib/text_display/view/copy_as_menu.dart:77	-	-	-	-	-	-	-	-	-	not measured in this run
+h313	-	(onTap: () => onCopy(base),)	lib/text_display/view/copy_as_menu.dart:83	-	-	-	-	-	-	-	-	-	not measured in this run
+h314	-	(onPressed: onToggleNikud,)	lib/text_display/view/text_display_bar_button.dart:51	-	-	-	-	-	-	-	-	-	not measured in this run
+h315	-	(onSelected: null,)	lib/text_display/view/text_display_bar_button.dart:53	-	-	-	-	-	-	-	-	-	not measured in this run
+h316	-	(final ValueChanged<TextDisplayProfile> onChanged;)	lib/text_display/view/text_display_bar_button.dart:83	-	-	-	-	-	-	-	-	-	not measured in this run
+h317	-	(required this.onChanged,)	lib/text_display/view/text_display_bar_button.dart:89	-	-	-	-	-	-	-	-	-	not measured in this run
+h318	-	(onChanged: sections.first.onChanged,)	lib/text_display/view/text_display_bar_button.dart:244	-	-	-	-	-	-	-	-	-	not measured in this run
+h319	-	(s.onChanged()	lib/text_display/view/text_display_bar_button.dart:258	-	-	-	-	-	-	-	-	-	not measured in this run
+h320	-	(onTap: () => setState(() {)	lib/text_display/view/text_display_bar_button.dart:276	-	-	-	-	-	-	-	-	-	not measured in this run
+h321	-	(onChanged: section.onChanged,)	lib/text_display/view/text_display_bar_button.dart:284	-	-	-	-	-	-	-	-	-	not measured in this run
+h322	-	(onPressed: widget.onReset,)	lib/text_display/view/text_display_bar_button.dart:321	-	-	-	-	-	-	-	-	-	not measured in this run
+h323	-	(onChanged: (next) => _apply()	lib/text_display/view/text_display_bar_button.dart:432	-	-	-	-	-	-	-	-	-	not measured in this run
+h324	-	(final VoidCallback onTap;)	lib/text_display/view/text_display_bar_button.dart:479	-	-	-	-	-	-	-	-	-	not measured in this run
+h325	-	(required this.onTap,)	lib/text_display/view/text_display_bar_button.dart:483	-	-	-	-	-	-	-	-	-	not measured in this run
+h326	-	(onTap: onTap,)	lib/text_display/view/text_display_bar_button.dart:501	-	-	-	-	-	-	-	-	-	not measured in this run
+h327	-	(required ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:19	-	-	-	-	-	-	-	-	-	not measured in this run
+h328	-	(for (final field in _fields(context)) field.tile(profile, onChanged),)	lib/text_display/view/text_display_profile_editor.dart:21	-	-	-	-	-	-	-	-	-	not measured in this run
+h329	-	(required ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:94	-	-	-	-	-	-	-	-	-	not measured in this run
+h330	-	(onChanged: (show) => onValue()	lib/text_display/view/text_display_profile_editor.dart:133	-	-	-	-	-	-	-	-	-	not measured in this run
+h331	-	(onValue: (v) => onChanged(profile.copyWith(nikud: v)),)	lib/text_display/view/text_display_profile_editor.dart:149	-	-	-	-	-	-	-	-	-	not measured in this run
+h332	-	(onChanged: onChanged,)	lib/text_display/view/text_display_profile_editor.dart:174	-	-	-	-	-	-	-	-	-	not measured in this run
+h333	-	(teamimSwitch(context, profile: profile, onChanged: onChanged),)	lib/text_display/view/text_display_profile_editor.dart:178	-	-	-	-	-	-	-	-	-	not measured in this run
+h334	-	(onValue: (v) => onChanged(profile.copyWith(punctuation: v)),)	lib/text_display/view/text_display_profile_editor.dart:186	-	-	-	-	-	-	-	-	-	not measured in this run
+h335	-	(onValue: (v) => onChanged(profile.copyWith(anchorMarkers: v)),)	lib/text_display/view/text_display_profile_editor.dart:192	-	-	-	-	-	-	-	-	-	not measured in this run
+h336	-	(onShown: (show) => onChanged()	lib/text_display/view/text_display_profile_editor.dart:198	-	-	-	-	-	-	-	-	-	not measured in this run
+h337	-	(required ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:211	-	-	-	-	-	-	-	-	-	not measured in this run
+h338	-	(onTap: () => onChanged()	lib/text_display/view/text_display_profile_editor.dart:231	-	-	-	-	-	-	-	-	-	not measured in this run
+h339	-	(required ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:269	-	-	-	-	-	-	-	-	-	not measured in this run
+h340	-	(onChanged: (show) => onChanged()	lib/text_display/view/text_display_profile_editor.dart:276	-	-	-	-	-	-	-	-	-	not measured in this run
+h341	-	(onChanged: onShown,)	lib/text_display/view/text_display_profile_editor.dart:381	-	-	-	-	-	-	-	-	-	not measured in this run
+h342	-	(ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:401	-	-	-	-	-	-	-	-	-	not measured in this run
+h343	-	(ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:422	-	-	-	-	-	-	-	-	-	not measured in this run
+h344	-	(onChanged: (v) => onChanged(write(profile, v)),)	lib/text_display/view/text_display_profile_editor.dart:429	-	-	-	-	-	-	-	-	-	not measured in this run
+h345	-	(ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:449	-	-	-	-	-	-	-	-	-	not measured in this run
+h346	-	(onChanged: (v) => onChanged(write(profile, v)),)	lib/text_display/view/text_display_profile_editor.dart:455	-	-	-	-	-	-	-	-	-	not measured in this run
+h347	-	(ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:466	-	-	-	-	-	-	-	-	-	not measured in this run
+h348	-	(onChanged: onChanged,)	lib/text_display/view/text_display_profile_editor.dart:473	-	-	-	-	-	-	-	-	-	not measured in this run
+h349	-	(onChanged: onChanged,)	lib/text_display/view/text_display_profile_editor.dart:480	-	-	-	-	-	-	-	-	-	not measured in this run
+h350	-	(ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:489	-	-	-	-	-	-	-	-	-	not measured in this run
+h351	-	(actions: [_controls(context, profile, onChanged)],)	lib/text_display/view/text_display_profile_editor.dart:518	-	-	-	-	-	-	-	-	-	not measured in this run
+h352	-	(ValueChanged<TextDisplayProfile> onChanged,)	lib/text_display/view/text_display_profile_editor.dart:540	-	-	-	-	-	-	-	-	-	not measured in this run
+h353	-	(onSelected: (v) {)	lib/text_display/view/text_display_profile_editor.dart:546	-	-	-	-	-	-	-	-	-	not measured in this run
+h354	-	(if (v != null) onChanged(write(profile, v));)	lib/text_display/view/text_display_profile_editor.dart:547	-	-	-	-	-	-	-	-	-	not measured in this run

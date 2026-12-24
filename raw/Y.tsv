@@ -1,0 +1,13 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	38.1	font bigger	cold	0	209.8	209.8	8144.0	105.2	6	6	6		2410.0	913.6	0	32	18252	8077	
+normal	1	38.1	font bigger	warm	1	182.1	182.1	1051.6	104.2	7	7	7		1810.0	926.1	0	36	2832	1152	
+normal	1	38.1	font bigger	warm	2	179.2	179.2	1994.0	104.2	7	7	7		1990.0	914.4	0	0	4898	2062	
+normal	1	38.1	nikud toggle	cold	0	98.2	98.2	683.9	37.1	8	8	8		1990.0	920.3	0	12	2198	862	
+normal	1	38.1	nikud toggle	warm	1	104.8	104.8	1285.7	30.9	7	7	7		2010.0	907.9	0	4	3535	1445	
+normal	1	38.1	nikud toggle	warm	2	85.6	85.6	1876.1	35.9	8	8	8		2110.0	913.6	0	16	4784	2012	
+normal	2	36.8	font bigger	cold	0	293.9	293.9	1425.9	135.1	6	6	6		2130.0	895.2	0	24	3473	1420	
+normal	2	36.8	font bigger	warm	1	188.4	188.4	12411.7	104.0	7	7	7		2810.0	886.5	0	52	27656	12343	
+normal	2	36.8	font bigger	warm	2	179.5	179.5	1381.6	103.9	7	7	7		1930.0	879.3	0	28	3587	1491	
+normal	2	36.8	nikud toggle	cold	0	90.8	90.8	13239.2	30.9	7	7	7		3050.0	898.9	0	32	29591	13202	
+normal	2	36.8	nikud toggle	warm	1	86.4	86.4	8330.1	35.0	8	8	8		2720.0	899.7	0	36	18854	8375	
+normal	2	36.8	nikud toggle	warm	2	100.2	100.2	2495.8	40.2	8	8	8		2370.0	892.3	0	32	6191	2674	
