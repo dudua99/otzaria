@@ -1,0 +1,21 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	37.2	reader right click	cold	0	151.5	281.3		89.8	3	3	3		3360.0	906.1	17788	48	51809	16502		89.8	107.6	66.2	7.4	0.0	1592.6	14.8	129.5	0
+normal	1	37.2	reader right click	warm	1	139.5	223.9		50.4	4	4	4		3350.0	897.4	0	0	47232	14646		50.4	89.8	38.2	0.0	0.0	1463.3	14.4	126.1	0
+normal	1	37.2	reader right click	warm	2	140.3	231.1		47.4	4	4	4		3380.0	898.1	0	0	47258	14636		47.4	81.5	41.3	0.0	0.0	1494.9	13.1	112.5	0
+normal	1	37.2	reader right click	warm	3	137.3	223.6		40.2	4	4	4		3290.0	897.3	0	0	47137	14566		40.2	42.2	32.5	0.0	0.0	1481.4	13.5	89.7	0
+normal	1	37.2	reader right click	builds	4	150.8	245.4		57.6	4	4	4	3619	3570.0	898.7	0	0	47177	14592		57.6	96.5	51.1	5.2	0.0	1535.3	19.0	142.0	0
+normal	1	37.2	report error dialog	cold	0	114.3	298.4		65.0	22	22	22		11560.0	903.4	128	44	45968	14339		65.0	213.5	35.6	22.8	0.0	1546.7	47.7	148.7	0
+normal	1	37.2	report error dialog	warm	1	115.1	305.0		63.1	22	22	22		11060.0	903.5	0	20	45901	14312		63.1	209.5	32.1	30.8	0.0	1591.7	48.9	140.3	0
+normal	1	37.2	report error dialog	warm	2	93.7	266.6		88.4	22	22	22		11210.0	903.7	0	12	45904	14304		88.4	183.3	31.2	31.8	0.0	1635.5	47.2	164.9	0
+normal	1	37.2	report error dialog	warm	3	86.8	260.7		50.5	22	22	22		11410.0	903.6	0	20	45541	14165		50.5	11696.7	9.3	0.0	0.0	1752.6	16.2	154.7	0
+normal	1	37.2	report error dialog	builds	4	121.1	324.0		50.7	22	22	22	6984	11910.0	904.3	0	20	45665	14214		50.7	205.0	24.3	24.9	0.0	1714.1	31.0	153.7	0
+normal	1	37.2	export dialog	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.2	export dialog	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.2	export dialog	warm	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.2	export dialog	warm	3				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.2	export dialog	builds	4				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.2	about book dialog	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.2	about book dialog	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.2	about book dialog	warm	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.2	about book dialog	warm	3				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	37.2	about book dialog	builds	4				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
