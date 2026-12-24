@@ -15,3 +15,4 @@ progress 2026-12-24T18:26:10Z:
 - harness fixed (only the CombinedView whose tab is the probed tab), pushed wip a779422d0
 - running: equality מ"ב pass A+B on dev and branch with the fixed harness (/work/res/equal-mb-{dev,br}.txt)
 next: compare; then weak 3+3 alternating with qa-local/qa_timing_test.dart (scroll gemara, scroll SA, open gemara, line click, right click) + --count-builds for open ברכות widgets; prbody
+heartbeat: 2026-12-24T18:40:53Z (loop)
