@@ -16,3 +16,8 @@ progress 2026-12-24T22:18:14Z: wip 0800bb3
 next: test after-change; weak probe run (queued after normal); then before/after --only 'settings tab system' x5 normal+weak
 heartbeat: 2026-12-24T22:30:43Z (loop)
 heartbeat: 2026-12-24T22:45:45Z (loop)
+progress 2026-12-24T22:54:32Z: wip 776ab52
+- A (one notifier, wide): system tab weak ui_cpu 213->173 ms (-19%), reaction 233->207; normal ui_cpu 247->219; builds 5804/7083 -> 4912/5744 (A-*.tsv in wip)
+- B (split notifiers versions/backup, system_tab_split.diff): widget test late rebuilds 4,013 -> 1,170; real-app B-after running (runB.log)
+- big finding for next: switch per-book rebuilds 8,225 widgets incl. reader+library behind settings (58 BlocBuilder<SettingsBloc> w/o buildWhen; list in VERDICT)
+next: B results -> commits (test, change) on perf/settings-btn-settings1 -> push -> prbody; maybe library tab late pass (_defaultLibraryPath setState unused in build)
