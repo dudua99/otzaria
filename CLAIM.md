@@ -12,3 +12,8 @@ BLOCKER found: Otzaria/SeforimLibrary release LISTING is blocked here (github.co
 plan now: build-plan (SeforimSemanticSearch main 53fe822) on full v44 -> embed.jsonl; embed a uniform sample of windows across the whole library with model daas-p256-e4l8-v2 (onnx); FAISS 1.16.1 IVF SQ8 non-residual as the build does; measure lossless download transforms + lossy candidates (recall vs SQ8 exact); ship scripts so the coordinator reruns them on the full v44 keyed file.
 work dir: /tmp/sv (scripts will be pushed to wip/fix-size-vectors)
 next: cargo build -p build-plan, then run it on /tmp/sv/db/seforim.db
+---
+update: 2026-12-24T07:45:06Z
+wip: wip/fix-size-vectors 2ebf34c (scripts + queries)
+done so far: build-plan full v44 OK (12,104,852 texts, keys.olk 123,421,864 B = design doc); queries embedded (550); 40,350-window pilot embedding running (~40 min, /tmp/sv/emb40k.log)
+next: run measure_vectors.py pilot (nlist 128) -> ideas table, BODY/VERDICT/QUESTION
