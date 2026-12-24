@@ -12,3 +12,10 @@ done so far:
 - read notes/btn-links.md, btn-links2.md, prbody/btn-links-fix VERDICT, package code (_buildSubmenuChildren, buildAppMenuRowContent, calculateAppMenuLabelMaxWidth, contextMenuMaxWidth 320)
 - running: width table in the real app (probe scenario links_width_test.dart, output /tmp/w/links-width.tsv)
 next: table of widest fallback/resolved label vs labelMax at scale 1.0/1.5 -> choose threshold; then the window+spacers mechanism
+heartbeat: 2026-12-24T23:34:30Z
+wip: wip/fix-btn-links2 e5007f5
+done so far:
+- FIRST (fallback labels, 322 real lines / 304 books, Linux Roboto->fallback font, labelMax 272 px = 320 - 2x24): NO threshold <= 150 makes the panel always max width. menu_links > 60: 39 of 144 lines below the max at scale 1.0 (min ratio 0.33: מדרש אגדה 5179, 131 links, widest 88 px), 17 at 1.5. >150: 4/27 below at 1.0; >300: 0/11 (min 1.08, too thin for Windows fonts). => the width must be measured (batched menu_rows.dart measurement + one optional label-future field), as notes/btn-links2.md says for that case.
+- lead: resolving all labels of a line at once (as the menu does when the MAIN menu opens) overflows the DB read worker: 29x 'DbReadWorkerBusy: worker queue capacity' (getBookTocFromDb of other books) in run 1; Link._computeDisplayReference catches the error and CACHES the fallback string -> labels can stay short for the session. Verify in the real right-click path.
+- lead: one displayReference future never completed in pass 2 (hang) -> timeout 3 s added to find which.
+next: pass 2 (resolved labels, menus > 60, running: links_width_test.dart -> /tmp/w/links-width.tsv); then implement window + spacers (notes/btn-links2.md) on perf/links-submenu-window-btn-links2 from current upstream/dev
