@@ -1,0 +1,73 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	39.4	open text book	cold	0	152.5	375.9		96.5	16	16	16		9120.0	989.8	0	128	76350	14294	
+normal	1	39.4	open text book	warm	1	115.4	311.0		116.1	16	16	16		8740.0	971.5	0	36	74303	14122	
+normal	1	39.4	open text book	builds	2	131.6	319.9		77.5	17	17	17	21223	8360.0	1010.4	0	40	74423	14260	
+normal	1	39.4	switch tab	cold	0	137.1	137.1		73.0	9	9	9		4510.0	973.5	0	24	32690	14538	
+normal	1	39.4	switch tab	warm	1	107.4	107.4	5945.5	40.3	9	9	9		3750.0	972.9	0	24	13369	5848	
+normal	1	39.4	switch tab	builds	2	127.5	127.5	9674.1	57.0	9	9	9	8845	3820.0	979.4	0	56	21406	9477	
+normal	1	39.4	open commentary panel	cold	0	97.4	97.4		60.7	7	7	7		3970.0	997.7	0	32	32687	14511	
+normal	1	39.4	open commentary panel	warm	1	214.7	214.7		102.8	10	10	10		5140.0	1013.5	0	48	35287	14181	
+normal	1	39.4	open commentary panel	builds	2	104.6	104.6	3425.4	98.7	7	7	7	8641	2500.0	985.3	0	32	7795	3298	
+normal	1	39.4	choose commentator	cold	0				22.5	0	0	0		3700.0	1002.2	0	8	77777	44481	content not found
+normal	1	39.4	choose commentator	warm	1				13.5	0	0	0		3610.0	1009.1	0	0	77766	44545	content not found
+normal	1	39.4	choose commentator	builds	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:01:00.000000: waiting for commentary panel
+normal	1	39.4	font bigger	cold	0	97.9	97.9	6518.1	29.6	7	7	7		2450.0	1009.4	0	24	14749	6557	
+normal	1	39.4	font bigger	warm	1	200.4	200.4		49.5	6	6	6		4040.0	1024.3	0	32	32531	14594	
+normal	1	39.4	font bigger	builds	2	114.5	114.5		36.6	6	6	6	2887	3650.0	1015.0	0	8	32652	14652	
+normal	1	39.4	in-book search	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:00:10.000000: waiting for in-book search view
+normal	1	39.4	in-book search	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:00:10.000000: waiting for in-book search view
+normal	1	39.4	in-book search	builds	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:00:10.000000: waiting for in-book search view
+normal	1	39.4	find-ref typing	cold	0	248.2	409.3		204.5	24	24	24		14540.0	1077.0	0	1708	34410	15213	
+normal	1	39.4	find-ref typing	warm	1	278.9	278.9	14713.2	62.0	17	17	17		10560.0	1078.2	0	0	31876	14325	
+normal	1	39.4	find-ref typing	builds	2	231.4	231.4	10063.6	38.9	17	17	17	1717	9790.0	1078.5	0	0	21851	9759	
+normal	1	39.4	library category	cold	0	97.9	480.2		28.9	23	23	23		9580.0	1090.5	0	0	32488	14645	
+normal	1	39.4	library category	warm	1	133.3	535.5		73.7	23	23	23		10450.0	1087.6	0	0	32162	14454	
+normal	1	39.4	library category	builds	2	125.5	556.7		52.8	23	23	23	4399	10190.0	1087.7	0	0	32375	14644	
+normal	1	39.4	search submit	cold	0	228.3	228.3		98.4	6	6	6		4690.0	1134.7	48332	140	32798	14719	
+normal	1	39.4	search submit	warm	1	335.1	335.1	10375.6	93.8	5	5	5		4220.0	1136.8	0	48	22590	10200	
+normal	1	39.4	search submit	builds	2	225.7	225.7		54.6	5	5	5	10128	4160.0	1138.5	0	36	32555	14718	
+normal	1	39.4	settings open	cold	0	141.9	353.4		80.5	8	8	8		4740.0	1139.8	0	32	32491	14633	
+normal	1	39.4	settings open	warm	1	112.1	311.8	3247.2	28.2	7	7	7		2790.0	1139.1	0	8	7522	3282	
+normal	1	39.4	settings open	builds	2	123.3	328.5	4780.0	32.5	7	7	7	2857	2860.0	1139.2	0	0	10860	4801	
+normal	1	39.4	calendar next month	cold	0	180.4	180.4		62.6	6	6	6		4150.0	1194.4	0	28	32514	14595	
+normal	1	39.4	calendar next month	warm	1	162.0	162.0	8433.8	68.7	6	6	6		3430.0	1175.8	0	0	18626	8280	
+normal	1	39.4	calendar next month	builds	2	182.2	182.2	9345.9	73.8	6	6	6	8358	3910.0	1196.0	0	0	20596	9171	
+normal	1	39.4	history open	cold	0	101.5	101.5		42.0	22	22	22		10690.0	1119.0	0	28	31809	14327	
+normal	1	39.4	history open	warm	1	102.8	102.8		53.9	22	22	22		10160.0	1123.9	0	0	31957	14368	
+normal	1	39.4	history open	builds	2	98.1	98.1		38.3	22	22	22	4194	10600.0	1126.0	0	12	31961	14369	
+normal	2	37.3	open text book	cold	0	188.6	327.3		95.7	16	16	16		9160.0	984.3	0	104	75984	14245	
+normal	2	37.3	open text book	warm	1	167.9	365.6	10767.3	89.7	16	16	16		8210.0	967.7	0	40	64854	10007	
+normal	2	37.3	open text book	builds	2	127.2	310.8		70.0	16	16	16	16721	8270.0	1040.2	0	44	74141	14266	
+normal	2	37.3	switch tab	cold	0	114.2	114.2	8097.7	49.2	9	9	9		3670.0	972.8	0	16	17846	7984	
+normal	2	37.3	switch tab	warm	1	90.1	90.1	1923.7	47.8	9	9	9		2660.0	975.0	0	8	4742	2009	
+normal	2	37.3	switch tab	builds	2	116.2	116.2	8443.8	66.6	9	9	9	8845	3280.0	979.8	0	44	18630	8329	
+normal	2	37.3	open commentary panel	cold	0	96.2	96.2	2508.0	51.6	7	7	7		2440.0	997.0	0	0	5876	2458	
+normal	2	37.3	open commentary panel	warm	1	127.1	127.1		39.1	7	7	7		3480.0	994.6	0	28	32432	14570	
+normal	2	37.3	open commentary panel	builds	2	101.0	101.0		69.4	7	7	7	8609	3720.0	994.1	0	0	32308	14479	
+normal	2	37.3	choose commentator	cold	0			44160.0	9.5	0	0	0		3410.0	1003.6	0	32	76479	44043	content not found
+normal	2	37.3	choose commentator	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:01:00.000000: waiting for commentary panel
+normal	2	37.3	choose commentator	builds	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:01:00.000000: waiting for commentary panel
+normal	2	37.3	font bigger	cold	0	109.6	109.6		30.7	7	7	7		3310.0	1018.0	0	36	32717	14707	
+normal	2	37.3	font bigger	warm	1	104.5	104.5	8969.6	30.8	7	7	7		2760.0	1005.2	0	12	20060	8973	
+normal	2	37.3	font bigger	builds	2	93.8	93.8	5571.9	34.2	8	8	8	2907	2590.0	1024.5	0	32	12743	5652	
+normal	2	37.3	in-book search	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:00:10.000000: waiting for in-book search view
+normal	2	37.3	in-book search	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:00:10.000000: waiting for in-book search view
+normal	2	37.3	in-book search	builds	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:00:10.000000: waiting for in-book search view
+normal	2	37.3	find-ref typing	cold	0	278.1	278.1		123.6	24	24	24		13710.0	1070.3	0	1704	32708	15420	
+normal	2	37.3	find-ref typing	warm	1	234.2	234.2		58.5	17	17	17		10000.0	1071.7	0	0	32515	14604	
+normal	2	37.3	find-ref typing	builds	2	297.3	297.3	15013.8	106.9	17	17	17	1717	10090.0	1071.4	0	0	32561	14639	
+normal	2	37.3	library category	cold	0	122.7	451.1		74.8	24	24	24		8800.0	1023.7	0	0	32683	14771	
+normal	2	37.3	library category	warm	1	107.8	453.7		68.4	24	24	24		9160.0	1024.7	0	0	32974	14837	
+normal	2	37.3	library category	builds	2	96.5	511.3		40.5	25	25	25	4452	9670.0	1025.9	0	0	32908	14811	
+normal	2	37.3	search submit	cold	0	223.3	223.3	2243.2	45.4	6	6	6		3410.0	1092.9	0	104	5779	2418	
+normal	2	37.3	search submit	warm	1	178.3	178.3	5007.2	29.2	6	6	6		3220.0	1104.9	0	28	11627	5193	
+normal	2	37.3	search submit	builds	2	165.0	165.0	6255.4	63.9	6	6	6	8498	3580.0	1106.0	0	56	14195	6341	
+normal	2	37.3	settings open	cold	0	119.9	331.0		39.4	7	7	7		3970.0	1106.7	0	32	32894	14753	
+normal	2	37.3	settings open	warm	1	135.6	344.0		38.9	6	6	6		3410.0	1100.7	0	0	32885	14729	
+normal	2	37.3	settings open	builds	2	120.4	284.6	1405.6	25.2	7	7	7	2857	2200.0	1100.1	0	0	3609	1531	
+normal	2	37.3	calendar next month	cold	0	153.5	153.5		62.0	6	6	6		3860.0	1155.3	0	0	32593	14650	
+normal	2	37.3	calendar next month	warm	1	186.2	186.2	6870.0	66.8	6	6	6		3620.0	1173.4	0	0	15337	6793	
+normal	2	37.3	calendar next month	builds	2	187.2	187.2		80.0	6	6	6	8358	4230.0	1173.9	0	8	32507	14600	
+normal	2	37.3	history open	cold	0	92.9	92.9		31.1	22	22	22		10470.0	1110.0	0	0	32061	14430	
+normal	2	37.3	history open	warm	1	260.1	260.1		127.8	23	23	23		11720.0	1113.5	0	60	41779	14322	
+normal	2	37.3	history open	builds	2	84.8	84.8		32.5	23	23	23	4233	10060.0	1119.6	0	0	32015	14442	

@@ -1,0 +1,3 @@
+scenario=integration_test/action_probe/examples_test.dart cpu=weak (cgroup-v1 cpu.cfs_quota_us=40000/100000 cpuset=0 memory=4G) data=real release=v44-20261218123905 runs=1 warm=1
+machine: 4 cpus,  Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+commit: 3e4ecbeb257ca046057666918e620fdeb3de9558 dirty=no

@@ -1,0 +1,13 @@
+{
+  "seconds": 30,
+  "cpu_ms": 2500.0,
+  "wakeups": 350,
+  "frames": 10,
+  "read_kb": 0,
+  "write_kb": 44,
+  "rss_mb": 1080.65625,
+  "threads_cpu_ms": {
+    "otzaria": 250.0,
+    "io.flutter.rast": 1740.0
+  }
+}

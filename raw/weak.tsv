@@ -1,0 +1,25 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+weak	1	195.6	open text book	cold	0	2789.2	2789.2	15439.9	1295.0	11	11	11		5850.0	1020.1	0	180	57744	4056	
+weak	1	195.6	open text book	warm	1	3283.6	3283.6	12307.7	1715.8	9	9	9		4770.0	1018.2	0	108	53118	3322	
+weak	1	195.6	switch tab	cold	0	2195.7	2195.7	7923.3	263.9	6	6	6		2790.0	1001.6	0	80	9914	3449	
+weak	1	195.6	switch tab	warm	1	1309.8	1309.8	7753.6	215.6	6	6	6		2290.0	1004.2	0	56	11864	4434	
+weak	1	195.6	open commentary panel	cold	0	1802.0	1802.0	5121.7	199.3	4	4	4		1910.0	1005.5	0	0	6670	2104	
+weak	1	195.6	open commentary panel	warm	1	2512.1	2512.1		188.3	4	4	4		3300.0	1018.7	0	0	28358	11949	
+weak	1	195.6	choose commentator	cold	0				293.2	0	0	0		4090.0	1020.5	0	0	75798	43151	content not found
+weak	1	195.6	choose commentator	warm	1				269.3	0	0	0		3630.0	1011.3	0	36	76235	43421	content not found
+weak	1	195.6	font bigger	cold	0	2188.4	2188.4	8233.7	109.5	2	2	2		1550.0	989.2	0	68	15236	6501	
+weak	1	195.6	font bigger	warm	1	2271.3	2271.3	5251.4	166.9	2	2	2		1350.0	1026.8	0	40	8661	3581	
+weak	1	195.6	in-book search	cold	0	3422.4	3422.4		677.1	10	10	10		4890.0	998.1	0	48	22174	8378	
+weak	1	195.6	in-book search	warm	1	2874.9	2874.9	14835.6	197.5	9	9	9		4260.0	999.1	0	52	21690	8281	
+weak	1	195.6	find-ref typing	cold	0	3305.7	3305.7	12045.8	494.3	8	8	8		4600.0	1060.1	0	1720	14435	5471	
+weak	1	195.6	find-ref typing	warm	1	3998.9	3998.9	13641.4	585.7	8	8	8		4870.0	1062.1	0	0	16402	5572	
+weak	1	195.6	library category	cold	0	2688.6	2688.6	13420.2	273.8	10	10	10		4140.0	1018.1	0	0	18784	6870	
+weak	1	195.6	library category	warm	1	1903.5	1903.5	12046.2	186.5	11	11	11		4200.0	1018.9	0	0	15855	5510	
+weak	1	195.6	search submit	cold	0	3504.9	3504.9	8477.5	287.5	3	3	3		2500.0	1070.8	0	120	12822	4915	
+weak	1	195.6	search submit	warm	1	2995.2	2995.2	15105.4	276.6	3	3	3		2980.0	1059.3	0	60	27313	11561	
+weak	1	195.6	settings open	cold	0	2100.2	3500.4	15401.5	196.9	5	5	5		3030.0	1057.7	0	36	27132	11794	
+weak	1	195.6	settings open	warm	1	1927.1	4093.4	12469.8	172.0	4	4	4		2630.0	1053.8	0	4	21382	9240	
+weak	1	195.6	calendar next month	cold	0	3009.4	3009.4	11890.0	411.7	4	4	4		2960.0	1081.5	0	0	18893	7589	
+weak	1	195.6	calendar next month	warm	1	2767.3	2767.3		366.0	4	4	4		3330.0	1081.7	0	0	28118	11700	
+weak	1	195.6	history open	cold	0	1896.3	1896.3		176.6	10	10	10		4790.0	1073.9	0	0	22357	8222	
+weak	1	195.6	history open	warm	1	1127.4	1127.4		785.9	14	14	14		5370.0	1074.9	0	36	14786	4828	
