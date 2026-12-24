@@ -1,0 +1,4 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	204.1	open nav panel	cold	0	154.7	154.7	11537.6	108.2	22	22	22		7460.0	893.3	0	44	34139	10131		108.2	861.6	19.0	89.4	57.9	766.8	30.0	159.0	1
+weak	1	204.1	open nav panel	warm	1	123.4	123.4	12960.1	93.8	22	22	22		7840.0	893.2	0	0	39378	11814		93.8	759.9	12.4	75.4	53.9	829.3	5.3	146.3	0
+weak	1	204.1	open nav panel	warm	2	141.8	141.8	9766.2	101.8	22	22	22		7660.0	894.8	0	0	28959	8644		101.8	790.2	9.3	77.1	53.9	629.7	4.8	162.1	1

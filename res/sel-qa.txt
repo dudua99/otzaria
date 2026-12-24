@@ -1,0 +1,4 @@
+QA select none: before=969 after=969 same=true copy=1003 copyHash=762409001 selHash=754912692
+QA select pane: before=969 after=969 same=true copy=1003 copyHash=762409001 selHash=754912692
+QA select pane+width: before=969 after=969 same=true copy=1003 copyHash=762409001 selHash=754912692
+QA select pane+width+close: before=969 after=969 same=true copy=1003 copyHash=762409001 selHash=754912692
