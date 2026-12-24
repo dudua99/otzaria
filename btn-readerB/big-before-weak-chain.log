@@ -1,0 +1,40 @@
+[RBT] ref 1117190
+[action-probe] 18:37:22.315 report error dialog big cold#0 reaction=122.792 content=1320.972 quiet=null block=136.939 cpu=11220.0 lag=136.939@1837.761 run=5.668 wait=33.0
+[RBT] ref 1087566
+[action-probe] 18:37:40.623 report error dialog big warm#1 reaction=275.094 content=1590.738 quiet=null block=176.497 cpu=11130.0 lag=176.497@1692.609 run=27.708 wait=147
+[RBT] ref 971750
+[action-probe] 18:37:58.355 report error dialog big warm#2 reaction=115.826 content=1134.984 quiet=null block=378.317 cpu=11090.0 lag=378.317@443.183 run=61.247 wait=315.
+[RBT] ref 1121827
+[action-probe] 18:38:16.657 report error dialog big warm#3 reaction=241.435 content=1719.619 quiet=null block=150.0 cpu=11570.0 lag=150.0@152.0 run=22.847 wait=117.585 th
+[RBT] ref 1311678
+[action-probe] 18:39:08.468 report error dialog big cold#0 reaction=146.987 content=1547.009 quiet=null block=156.766 cpu=11880.0 lag=156.766@1398.234 run=39.238 wait=104
+[RBT] ref 1140807
+[action-probe] 18:39:26.635 report error dialog big warm#1 reaction=125.028 content=1353.003 quiet=null block=165.499 cpu=11220.0 lag=165.499@263.111 run=4.338 wait=52.72
+[RBT] ref 1100705
+[action-probe] 18:39:44.934 report error dialog big warm#2 reaction=337.899 content=1748.38 quiet=null block=183.104 cpu=12160.0 lag=183.104@1835.093 run=26.498 wait=155.
+[RBT] ref 1200149
+[action-probe] 18:40:03.440 report error dialog big warm#3 reaction=369.583 content=1740.836 quiet=null block=268.715 cpu=11960.0 lag=268.715@1889.324 run=34.108 wait=193
+[RBT] ref 3194207
+[action-probe] 18:41:02.049 report error dialog big cold#0 reaction=2491.513 content=5820.667 quiet=null block=791.05 cpu=8230.0 lag=791.05@19792.168 run=5.77 wait=68.518
+[RBT] ref 2825206
+[action-probe] 18:41:35.850 report error dialog big warm#1 reaction=2118.146 content=5698.784 quiet=null block=1094.67 cpu=8060.0 lag=1094.67@3913.123 run=64.407 wait=722
+[RBT] ref 2892791
+[action-probe] 18:42:04.029 report error dialog big warm#2 reaction=2221.367 content=5686.125 quiet=null block=724.011 cpu=7860.0 lag=724.011@3611.508 run=53.208 wait=639
+[RBT] ref 3185956
+[action-probe] 18:42:29.961 report error dialog big warm#3 reaction=2188.093 content=5376.561 quiet=null block=890.019 cpu=7830.0 lag=890.019@10877.56 run=17.321 wait=100
+[RBT] ref 1181882
+[action-probe] 18:43:23.707 report error dialog big cold#0 reaction=325.274 content=1616.64 quiet=null block=198.279 cpu=11430.0 lag=198.279@200.279 run=22.178 wait=165.3
+[RBT] ref 1070810
+[action-probe] 18:43:41.762 report error dialog big warm#1 reaction=257.326 content=1633.902 quiet=null block=215.426 cpu=11540.0 lag=215.426@3446.53 run=26.337 wait=176.
+[RBT] ref 954002
+[action-probe] 18:44:00.118 report error dialog big warm#2 reaction=120.583 content=1102.789 quiet=null block=368.652 cpu=10920.0 lag=368.652@410.595 run=65.84 wait=302.9
+[RBT] ref 1012723
+[action-probe] 18:44:18.366 report error dialog big warm#3 reaction=101.781 content=1161.77 quiet=null block=159.751 cpu=10790.0 lag=159.751@3531.564 run=14.118 wait=84.6
+[RBT] ref 1190456
+[action-probe] 18:45:10.927 report error dialog big cold#0 reaction=117.399 content=1439.355 quiet=null block=210.28 cpu=10670.0 lag=210.28@1437.732 run=38.368 wait=171.1
+[RBT] ref 1091627
+[action-probe] 18:45:28.949 report error dialog big warm#1 reaction=269.518 content=1578.989 quiet=null block=173.035 cpu=10870.0 lag=173.035@363.859 run=19.244 wait=128.
+[RBT] ref 1138572
+[action-probe] 18:45:47.667 report error dialog big warm#2 reaction=125.775 content=1352.785 quiet=null block=190.313 cpu=10690.0 lag=190.313@1610.55 run=25.127 wait=161.
+[RBT] ref 1123908
+[action-probe] 18:46:05.601 report error dialog big warm#3 reaction=245.038 content=1407.881 quiet=null block=165.892 cpu=11950.0 lag=165.892@1375.424 run=39.7 wait=123.6
