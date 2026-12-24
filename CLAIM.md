@@ -16,3 +16,8 @@ progress 2026-12-24T18:26:10Z:
 - running: equality מ"ב pass A+B on dev and branch with the fixed harness (/work/res/equal-mb-{dev,br}.txt)
 next: compare; then weak 3+3 alternating with qa-local/qa_timing_test.dart (scroll gemara, scroll SA, open gemara, line click, right click) + --count-builds for open ברכות widgets; prbody
 heartbeat: 2026-12-24T18:40:53Z (loop)
+progress 2026-12-24T18:43:46Z:
+- EQUALITY SETTLED: fixed harness, מ"ב pass A (40 places) + B (10 places, commentators changed): dev 237 lines 1 diff, branch 237 lines 1 diff — same line 253, only class link-anchor-active (test pointer hovering). Old 60/29 diffs = ביאור הלכה companion lines (second CombinedView) mixed in. Files qa-local/equal-mb-*.txt
+- merge-tree: clean vs dev 50143c7e2 and PRs 8046 7939 8120 7528 8144 8114 8160 8163
+- running /work/seq-time.sh: normal count-builds 3+3 alternating (open gemara, line click, right click), then weak 3+3 alternating (qa_timing_test.dart, all 5 actions); results /work/res/t
+next: compare (python3 tool/perf_probe/compare_action_probe.py), prbody/btn-reader3-qa
