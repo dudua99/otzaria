@@ -63,6 +63,12 @@ final actions = <ProbeAction>[
         while (!done.existsSync() && clock.elapsed.inSeconds < 30) {
           await Future<void>.delayed(const Duration(milliseconds: 20));
         }
+        // Where is the card right after the clicks (did the first click move it)?
+        String moved = '-';
+        if (title.evaluate().isNotEmpty) {
+          final now = c.tester.getCenter(title.first);
+          moved = '${(now - at).distance.toStringAsFixed(1)}';
+        }
         await Future<void>.delayed(const Duration(milliseconds: 1500));
         await c.settle();
         final tabs = c.tabs.state.tabs;
@@ -71,7 +77,7 @@ final actions = <ProbeAction>[
         if (ok) opened++;
         probeLog(
           'xdo $i gap=$gap dpr=$dpr at=${at.dx.round()},${at.dy.round()} '
-          'previewBefore=$preview tabs=${tabs.length} '
+          'previewBefore=$preview moved=$moved tabs=${tabs.length} '
           'titles=${tabs.map((t) => t.title).join('|')} ok=$ok',
         );
       }
