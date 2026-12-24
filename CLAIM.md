@@ -9,3 +9,10 @@ wip: none (QA; probe running: bash /root/w/qa.sh = run_action_probe.sh reader2_q
 done so far:
 - code review of kept-item closures (step 3): exempt fields read in items only per line (divineNames.spansAt, bodyAnchorLinksAt) or for selected items (_hasCommentaries); joins recomputed per build; menu reads live state; SplitBookNextPartButton outside items. No stale read found.
 next: probe numbers; real-data equality harness (step 1); cost of removeWhere (step 7)
+heartbeat: 2026-12-24T11:07:48Z
+done so far:
+- step 3 code review: no stale exempt-field read in kept items (details in VERDICT draft)
+- step 7: per-line comparison on 80 lines with 22 anchored links/line (p90 of SA OC) 2.6-3.6 ms JIT single core; synthetic all-anchored 300/line 32 ms (not real: real max 116 anchored/line)
+- writer's test 5/5 on defe206010
+- probe base normal 5 launches done (/root/w/ap/r2-base-normal.tsv): open text book 19,469 widgets, open gemara 12,414
+next: base weak, branch normal+weak (qa.sh running), then equality dump 200 places (integration_test/action_probe/reader2_dump_test.dart, in /root/w/app untracked) base vs branch
