@@ -15,3 +15,4 @@ update 2026-12-24T10:28:57Z: before-normal (dev, 5 launches) done: big book (×ž×
 update 2026-12-24T10:41:28Z: after-normal done (big content 3522->2358 cold, 2456->1329 warm; rss -44MB). tool repair pushed perf/action-probe-btn c08c19a16. running after-weak (fix binary, --no-build, big only, 5 runs); then revert lib, before-weak (dev build).
 update: (correction) base suite run was interrupted; redo pending. running after-weak 5 runs.
 update 2026-12-24T10:56:17Z: merge-tree: no new conflicts vs #8120 #7528; #6220 same conflict set as dev. prbody draft in /root/ap/prbody (BODY/FILES/ACTIONS). after-weak 3/5 runs done; base suite rerun in clean worktree /root/w/navb.
+update 2026-12-24T11:07:42Z: base suite 2749/0, branch 2751/0. harness timing done. after-weak run 4/5. next: revert lib in /root/w/nav, before-weak 5 runs (dev build), then finalize prbody + branch perf/in-book-search-reader-lines-btn-nav.
