@@ -21,3 +21,4 @@ progress 2026-12-24T22:05:07Z:
 next: probe base/branch normal (+weak if time), then prbody/btn-links-fix (VERDICT likely PARTIAL: widgets still O(N) placeholders)
 heartbeat: 2026-12-24T22:16:12Z (loop; probe setup/build running)
 heartbeat: 2026-12-24T22:34:42Z (loop; probe runs)
+done: prbody/btn-links-fix 622d51bdb (PARTIAL), branch perf/links-submenu-lazy-btn-links bb0c77fa5 2026-12-24T22:36:23Z
