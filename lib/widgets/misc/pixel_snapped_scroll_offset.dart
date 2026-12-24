@@ -17,8 +17,9 @@ class PixelSnappedScrollOffset extends SingleChildRenderObjectWidget {
   @override
   void updateRenderObject(
     BuildContext context,
-    covariant _RenderPixelSnappedScrollOffset renderObject,
-  ) => renderObject.devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
+    covariant RenderObject renderObject,
+  ) => (renderObject as _RenderPixelSnappedScrollOffset).devicePixelRatio =
+      MediaQuery.devicePixelRatioOf(context);
 }
 
 class _RenderPixelSnappedScrollOffset extends RenderProxyBox {
