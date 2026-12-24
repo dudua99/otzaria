@@ -1,7 +1,7 @@
 From 9a45d2aedf3559ca82f3c3f51db77a1430a00196 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
 Date: Thu, 24 Dec 2026 08:38:10 +0000
-Subject: [PATCH] wip: extractor parts
+Subject: [PATCH 1/2] wip: extractor parts
 
 ---
  lib/utils/file/zstd_stream_extractor.dart     |  22 +++
@@ -483,6 +483,832 @@ index 000000000..7686d7ad3
 +    }
 +  }, skip: skip);
 +}
+-- 
+2.43.0
+
+
+From 500c9ebbe9beb9d3cf5836c7c4ddf6e2ea79165e Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Thu, 24 Dec 2026 08:44:31 +0000
+Subject: [PATCH 2/2] wip: bloc + repository
+
+---
+ .../bloc/empty_library_bloc.dart              | 114 +++++++---
+ .../repository/library_update_repository.dart | 100 ++++++---
+ lib/utils/file/download_space.dart            |  10 +-
+ .../empty_library_bloc_test.dart              | 199 +++++++++++++++++-
+ .../library_update_repository_test.dart       |  41 +++-
+ test/utils/file/download_space_test.dart      |  23 +-
+ 6 files changed, 400 insertions(+), 87 deletions(-)
+
+diff --git a/lib/empty_library/bloc/empty_library_bloc.dart b/lib/empty_library/bloc/empty_library_bloc.dart
+index 0aad2f75a..af237908c 100644
+--- a/lib/empty_library/bloc/empty_library_bloc.dart
++++ b/lib/empty_library/bloc/empty_library_bloc.dart
+@@ -61,6 +61,18 @@ typedef LibraryDownloadExtractor = Future<void> Function(
+   bool Function()? isCancelled,
+ });
+ 
++/// מחלץ ארכיון מפוצל ישירות מחלקיו ([archivePaths] לפי הסדר), ובודק באותה
++/// קריאה את גודל הארכיון כולו ואת ה-sha256 שלו.
++typedef LibraryPartsExtractor = Future<void> Function(
++  List<String> archivePaths,
++  String outputPath,
++  void Function(double progress)? onProgress, {
++  required int expectedSize,
++  required String expectedSha256,
++  required int maxOutputBytes,
++  bool Function()? isCancelled,
++});
++
+ typedef LibraryDatabaseVerifier = Future<void> Function(
+   String dbPath, {
+   required bool verifyLibrarySchema,
+@@ -73,6 +85,7 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+   EmptyLibraryBloc({
+     http.Client? httpClient,
+     LibraryDownloadExtractor? extractCompressedDatabase,
++    LibraryPartsExtractor? extractCompressedParts,
+     LibraryDownloadExtractor? extractTarArchive,
+     LibraryDatabaseVerifier? verifyDatabase,
+     this.maxExtractedBytes = kDefaultMaxExtractedBytes,
+@@ -93,6 +106,7 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+            packageImporter ??
+            LibraryPackageImporter(maxOutputBytes: maxExtractedBytes),
+        _extractCompressedDatabase = extractCompressedDatabase ?? _extractZst,
++       _extractCompressedParts = extractCompressedParts ?? _extractZstParts,
+        _extractTarArchive = extractTarArchive ?? _extractTarZst,
+        _verifyDatabase = verifyDatabase ?? _verifyDatabaseOffThread,
+        super(
+@@ -207,6 +221,7 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+   String _downloadPathOf(_DownloadAsset asset) =>
+       path.join(_downloadDir, asset.tempFileName);
+   final LibraryDownloadExtractor _extractCompressedDatabase;
++  final LibraryPartsExtractor _extractCompressedParts;
+   final LibraryDownloadExtractor _extractTarArchive;
+   final LibraryDatabaseVerifier _verifyDatabase;
+ 
+@@ -1732,7 +1747,7 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+         (sum, a) => sum + a.compressedSize,
+       );
+ 
+-      // הנכסים מורדים לפי הסדר. בין שתי הורדות נשאר רק הארכיון המחובר.
++      // הנכסים מורדים לפי הסדר; ארכיון מפוצל נשמר בחלקיו עד החילוץ.
+       final activeAssets = assets.where((asset) => !asset.skipped).toList();
+       final location = await selectLibraryDownloadDir(
+         preferredDir: _downloadDir,
+@@ -1764,10 +1779,7 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+       final eta = _EtaLine(
+         grandTotal > 0 && activeAssets.every((a) => a.compressedSize > 0)
+             ? (DownloadEtaEstimator()..planPhases([
+-                for (final asset in activeAssets) ...[
+-                  if (asset.split != null) asset.joinPhase,
+-                  asset.extractPhase,
+-                ],
++                for (final asset in activeAssets) asset.extractPhase,
+               ]))
+             : null,
+       );
+@@ -1877,9 +1889,7 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+           if (!asset.optional) rethrow;
+           debugPrint('הורדת ${asset.tempFileName} (אופציונלי) נכשלה: $e');
+           asset.skipped = true;
+-          eta.estimator
+-            ?..dropPhase(asset.joinPhase.id)
+-            ..dropPhase(asset.extractPhase.id);
++          eta.estimator?.dropPhase(asset.extractPhase.id);
+         }
+       }
+       downloadedBase += asset.compressedSize;
+@@ -1991,22 +2001,17 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+       downloadedBytes = downloaded;
+       final estimator = eta.estimator;
+       if (estimator != null) {
+-        // הקובץ המחובר לא אומת ומורד מחדש — חוזרים למצב הורדה רגיל.
++        // הקובץ השלם לא אומת ומורד מחדש — חוזרים למצב הורדה רגיל.
+         if (postDownloadStarted && downloaded < asset.compressedSize) {
+           postDownloadStarted = false;
+           estimator.endPhase();
+-          if (split != null) estimator.planPhases([asset.joinPhase]);
+         }
+         estimator.addProgress(cumulativeBase + downloaded, grandTotal);
+         if (!postDownloadStarted && downloaded >= asset.compressedSize) {
+           postDownloadStarted = true;
+-          if (split != null && !firstReport) {
+-            estimator.startPhase(asset.joinPhase, tracksProgress: false);
+-          } else if (firstReport && (split != null || asset.sha256 != null)) {
++          if (firstReport && (split != null || asset.sha256 != null)) {
+             // קובץ שכבר היה שלם על הדיסק מאומת ממנו בלי דיווח התקדמות.
+-            estimator
+-              ..dropPhase(asset.joinPhase.id)
+-              ..startPhase(asset.hashPhase, tracksProgress: false);
++            estimator.startPhase(asset.hashPhase, tracksProgress: false);
+           } else {
+             estimator.pause();
+           }
+@@ -2032,7 +2037,8 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+     await DownloadNetworkPolicy.instance.runResumable(
+       () async {
+         if (split != null) {
+-          await downloader.downloadSplitToFile(
++          // החלקים הם הארכיון: החילוץ קורא אותם ישירות, בלי עותק מחובר.
++          asset.sourcePaths = await downloader.downloadSplitParts(
+             split: split,
+             destPath: tempPath,
+             resumeToken: identity,
+@@ -2172,28 +2178,52 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+           // מחיקת shm/wal (בתוך ההעברה האטומית) מונעת מ-SQLite לקרוא WAL ישן.
+           await SqliteDataProvider.instance.dispose();
+         }
++        final split = asset.split;
++        final parts = asset.sourcePaths;
+         await _writeDbAtomically(
+           outputPath,
+-          (dbTempPath) => _extractCompressedDatabase(
+-            tempPath,
+-            dbTempPath,
+-            report,
+-            maxOutputBytes: maxExtractedBytes,
+-            isCancelled: () => _isDownloadCancelled,
+-          ),
++          (dbTempPath) => split != null && parts != null
++              ? _extractCompressedParts(
++                  parts,
++                  dbTempPath,
++                  report,
++                  expectedSize: split.size,
++                  expectedSha256: split.sha256,
++                  maxOutputBytes: maxExtractedBytes,
++                  isCancelled: () => _isDownloadCancelled,
++                )
++              : _extractCompressedDatabase(
++                  tempPath,
++                  dbTempPath,
++                  report,
++                  maxOutputBytes: maxExtractedBytes,
++                  isCancelled: () => _isDownloadCancelled,
++                ),
+           verifySchema: asset.isMainDb,
+           maxOutputBytes: maxExtractedBytes,
+           isCancelled: () => _isDownloadCancelled,
+         );
+       }
+-    } on FormatException {
+-      // חילוץ שנכשל על קובץ שלם (פגום/franken) משאיר temp שיגרום לדילוג על
+-      // ההורדה בניסיון הבא ולולאה אינסופית — מוחקים כדי לכפות הורדה מחדש.
+-      await deleteDownloadWithSidecars(tempPath);
++    } on Exception catch (e) {
++      if (asset.split != null) {
++        // גודל/sha256 של השלם, פענוח או בדיקת התקינות נכשלו: בתי החלקים
++        // נשמרים, אך הניסיון הבא מאמת כל חלק מחדש ומוריד רק חלק פגום — כמו
++        // כשל חיבור החלקים עד כה.
++        if (e is FormatException || e is PatchDownloadException) {
++          await PatchDownloader.invalidateSplitParts(tempPath);
++        }
++      } else if (e is FormatException) {
++        // חילוץ שנכשל על קובץ שלם (פגום/franken) משאיר temp שיגרום לדילוג על
++        // ההורדה בניסיון הבא ולולאה אינסופית — מוחקים כדי לכפות הורדה מחדש.
++        await deleteDownloadWithSidecars(tempPath);
++      }
+       rethrow;
+     }
+ 
+-    // מחיקת קובץ ה-temp לאחר חילוץ מוצלח.
++    // מחיקת קובץ ה-temp (או חלקי הנכס המפוצל) לאחר חילוץ מוצלח.
++    if (asset.split != null) {
++      await PatchDownloader.deleteSplitDownload(tempPath);
++    }
+     await deleteDownloadWithSidecars(tempPath);
+   }
+ 
+@@ -2332,6 +2362,24 @@ class EmptyLibraryBloc extends Bloc<EmptyLibraryEvent, EmptyLibraryState> {
+     isCancelled: isCancelled,
+   );
+ 
++  static Future<void> _extractZstParts(
++    List<String> archivePaths,
++    String outputPath,
++    void Function(double progress)? onProgress, {
++    required int expectedSize,
++    required String expectedSha256,
++    required int maxOutputBytes,
++    bool Function()? isCancelled,
++  }) => ZstdStreamExtractor.extractPartsToFile(
++    archivePaths,
++    outputPath,
++    expectedSize: expectedSize,
++    expectedSha256: expectedSha256,
++    onProgress: onProgress,
++    maxOutputBytes: maxOutputBytes,
++    isCancelled: isCancelled,
++  );
++
+   static Future<void> _extractTarZst(
+     String archivePath,
+     String outputDir,
+@@ -2596,9 +2644,6 @@ class _DownloadAsset {
+   /// sha256 של הנכס מה-API — לאימות ההורדה ולסימון גרסת התלמוד והמילון.
+   final String? sha256;
+ 
+-  EtaPhase get joinPhase =>
+-      EtaPhase('join:$tempFileName', EtaPhaseKind.join, compressedSize);
+-
+   EtaPhase get hashPhase =>
+       EtaPhase('hash:$tempFileName', EtaPhaseKind.hash, compressedSize);
+ 
+@@ -2608,9 +2653,12 @@ class _DownloadAsset {
+     compressedSize,
+   );
+ 
+-  /// החלקים כשהנכס מפוצל; אז הם מורדים ומחוברים אל קובץ ה-temp.
++  /// החלקים כשהנכס מפוצל; אז הם מורדים ליד קובץ ה-temp ומחולצים ישירות.
+   final SplitAsset? split;
+ 
++  /// הקבצים שהשרשור שלהם הוא הארכיון של נכס מפוצל (נקבע בזמן ההורדה).
++  List<String>? sourcePaths;
++
+   /// ה-URL הסופי לאחר פתרון redirect (נקבע בזמן ריצה).
+   String? resolvedUrl;
+ 
+diff --git a/lib/library_update/repository/library_update_repository.dart b/lib/library_update/repository/library_update_repository.dart
+index 145e1acb3..7313e02db 100644
+--- a/lib/library_update/repository/library_update_repository.dart
++++ b/lib/library_update/repository/library_update_repository.dart
+@@ -117,6 +117,17 @@ typedef FullDbExtractor = Future<void> Function(
+   void Function(double progress)? onProgress,
+ });
+ 
++/// מחלץ DB מלא מפוצל ישירות מחלקיו, ובודק את גודל הארכיון ואת ה-sha256 שלו.
++typedef FullDbPartsExtractor = Future<void> Function(
++  List<String> archivePaths,
++  String outputPath, {
++  required int expectedSize,
++  required String expectedSha256,
++  required int maxOutputBytes,
++  bool Function()? isCancelled,
++  void Function(double progress)? onProgress,
++});
++
+ /// כונן הספרייה אינו יכול להחזיק את המסד המחולץ בהורדה מלאה.
+ class LibraryUpdateFileSizeLimitException implements Exception {
+   final String message;
+@@ -287,6 +298,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
+   final OfflineLibraryDbRecoveryService unverifiedMarker;
+   final LibraryRuntimeRefreshService refreshService;
+   final FullDbExtractor fullDbExtractor;
++  final FullDbPartsExtractor fullDbPartsExtractor;
+   final int maxFullDbBytes;
+ 
+   /// סוגר את הספרייה בתהליך לפני החלפת קובץ המסד.
+@@ -314,6 +326,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
+     this.unverifiedMarker = const OfflineLibraryDbRecoveryService(),
+     this.refreshService = const LibraryRuntimeRefreshService(),
+     FullDbExtractor? fullDbExtractor,
++    FullDbPartsExtractor? fullDbPartsExtractor,
+     this.maxFullDbBytes = kDefaultMaxExtractedBytes,
+     LibraryAccessGate? accessGate,
+     String Function()? dbPathProvider,
+@@ -332,6 +345,8 @@ class LibraryUpdateRepository implements LibraryUpdateService {
+        dataRootProvider = dataRootProvider ?? AppPaths.getDataRootPath,
+        nowTimestamp = nowTimestamp ?? (() => DateTime.now().toIso8601String()),
+        fullDbExtractor = fullDbExtractor ?? _defaultFullDbExtractor,
++       fullDbPartsExtractor =
++           fullDbPartsExtractor ?? ZstdStreamExtractor.extractPartsToFile,
+        accessGate = accessGate ?? LibraryAccessGate.instance,
+        diskSpaceProvider = diskSpaceProvider ?? getDiskSpaceInfo,
+        applierProvider =
+@@ -1411,6 +1426,12 @@ class LibraryUpdateRepository implements LibraryUpdateService {
+     // מחולץ ליד ה-DB (אותו filesystem) כדי שה-rename יהיה אטומי.
+     final newDbPath = '$dbPath.new';
+     final resumeToken = _fullDbResumeToken(asset);
++    final split = asset.split;
++    // ארכיון מפוצל: החלקים המאומתים נקראים ישירות בחילוץ, בלי עותק מחובר.
++    List<String>? parts;
++    Future<void> discardDownload() => split != null
++        ? PatchDownloader.invalidateSplitParts(archivePath)
++        : _deleteDownloadStateQuietly(archivePath, sidecarPath);
+     final frameSize = await fullDbSizeProbe(asset);
+     _throwIfCancelled(isCancelled);
+     final extractedDbSize = withSafetyMargin(
+@@ -1436,20 +1457,33 @@ class LibraryUpdateRepository implements LibraryUpdateService {
+       await timings.measure(
+         'archive download',
+         () => _runDownload<void>(
+-          () => downloader.downloadReleaseAssetToFile(
+-            asset: asset,
+-            destPath: archivePath,
+-            // קושר את הקובץ החלקי ל-release — מונע resume על ארכיון מגרסה אחרת.
+-            resumeToken: resumeToken,
+-            isCancelled: isCancelled,
+-            onProgress: (downloaded, total) => progress(
++          () async {
++            void onProgress(int downloaded, int? total) => progress(
+               LibraryUpdateProgress(
+                 phase: LibraryUpdatePhase.downloading,
+                 bytesDownloaded: downloaded,
+                 bytesTotal: total,
+               ),
+-            ),
+-          ),
++            );
++            if (split != null) {
++              parts = await downloader.downloadSplitParts(
++                split: split,
++                destPath: archivePath,
++                resumeToken: resumeToken,
++                isCancelled: isCancelled,
++                onProgress: onProgress,
++              );
++              return;
++            }
++            await downloader.downloadReleaseAssetToFile(
++              asset: asset,
++              destPath: archivePath,
++              // קושר את הקובץ החלקי ל-release — מונע resume על ארכיון מגרסה אחרת.
++              resumeToken: resumeToken,
++              isCancelled: isCancelled,
++              onProgress: onProgress,
++            );
++          },
+           isCancelled: isCancelled,
+           onWaiting: () => progress(
+             const LibraryUpdateProgress(
+@@ -1469,24 +1503,41 @@ class LibraryUpdateRepository implements LibraryUpdateService {
+       progress(const LibraryUpdateProgress(phase: LibraryUpdatePhase.applying));
+       await _deleteDbWithSidecarsQuietlyAsync(newDbPath);
+       try {
++        void onApply(double fraction) => progress(
++          LibraryUpdateProgress(
++            phase: LibraryUpdatePhase.applying,
++            applyProgress: fraction,
++          ),
++        );
++        final sources = parts;
+         await timings.measure(
+           'extract',
+-          () => fullDbExtractor(
+-            archivePath,
+-            newDbPath,
+-            maxOutputBytes: maxFullDbBytes,
+-            isCancelled: isCancelled,
+-            onProgress: (fraction) => progress(
+-              LibraryUpdateProgress(
+-                phase: LibraryUpdatePhase.applying,
+-                applyProgress: fraction,
+-              ),
+-            ),
+-          ),
++          () => split != null && sources != null
++              ? fullDbPartsExtractor(
++                  sources,
++                  newDbPath,
++                  expectedSize: split.size,
++                  expectedSha256: split.sha256,
++                  maxOutputBytes: maxFullDbBytes,
++                  isCancelled: isCancelled,
++                  onProgress: onApply,
++                )
++              : fullDbExtractor(
++                  archivePath,
++                  newDbPath,
++                  maxOutputBytes: maxFullDbBytes,
++                  isCancelled: isCancelled,
++                  onProgress: onApply,
++                ),
+         );
+-      } on FormatException {
++      } on Exception catch (e) {
+         // רק קלט פגום מחייב הורדה מחדש; ביטול וכשל דיסק משמרים את הארכיון.
+-        await _deleteDownloadStateQuietly(archivePath, sidecarPath);
++        // בארכיון מפוצל גם גודל/sha256 של השלם נבדקים כאן: בתי החלקים
++        // נשמרים, וכל חלק מאומת מחדש בניסיון הבא.
++        if (e is FormatException ||
++            (split != null && e is PatchDownloadException)) {
++          await discardDownload();
++        }
+         rethrow;
+       }
+       _throwIfCancelled(isCancelled);
+@@ -1508,7 +1559,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
+         if (error is _FullDbValidationFailure ||
+             (error is sqlite3.SqliteException &&
+                 const {11, 26}.contains(error.resultCode))) {
+-          await _deleteDownloadStateQuietly(archivePath, sidecarPath);
++          await discardDownload();
+         }
+         rethrow;
+       }
+@@ -1525,6 +1576,7 @@ class LibraryUpdateRepository implements LibraryUpdateService {
+         ),
+       );
+       await _deleteDownloadStateQuietly(archivePath, sidecarPath);
++      if (split != null) await PatchDownloader.deleteSplitDownload(archivePath);
+ 
+       progress(
+         const LibraryUpdateProgress(phase: LibraryUpdatePhase.refreshing),
+diff --git a/lib/utils/file/download_space.dart b/lib/utils/file/download_space.dart
+index f25386b9b..f612f0fc3 100644
+--- a/lib/utils/file/download_space.dart
++++ b/lib/utils/file/download_space.dart
+@@ -25,7 +25,7 @@ Future<int> reusableDownloadBytes(
+   }
+ }
+ 
+-/// תפוסה נוספת בשיא החיבור, ומה שנשאר ממנו לקראת החילוץ.
++/// תפוסה נוספת בשיא ההורדה, ומה שנשאר ממנה לקראת החילוץ.
+ typedef DownloadSpace = ({int peak, int retained});
+ 
+ /// תוספת השטח, בניכוי בייטים שניתנים להמשך לפי חוזה המוריד.
+@@ -56,11 +56,9 @@ Future<DownloadSpace> additionalDownloadSpace({
+       part.size,
+     );
+   }
+-  // החלקים נשארים עד שהארכיון המחובר נשמר, ונמחקים לפני החילוץ.
+-  return (
+-    peak: split.size * 2 - reusableParts,
+-    retained: split.size - reusableParts,
+-  );
++  // החלקים הם הארכיון: הם אינם מחוברים לעותק נוסף, ונקראים ישירות בחילוץ.
++  final remaining = split.size - reusableParts;
++  return (peak: remaining, retained: remaining);
+ }
+ 
+ /// האם נשמר קובץ חלקי של הנכס שהמוריד ימשיך ממנו (ראו [additionalDownloadSpace]).
+diff --git a/test/empty_library/empty_library_bloc_test.dart b/test/empty_library/empty_library_bloc_test.dart
+index 58c56e009..d91302ea2 100644
+--- a/test/empty_library/empty_library_bloc_test.dart
++++ b/test/empty_library/empty_library_bloc_test.dart
+@@ -1,7 +1,6 @@
+ import 'dart:async';
+ import 'dart:convert';
+ import 'dart:io';
+-import 'dart:math' as math;
+ 
+ import 'package:crypto/crypto.dart';
+ import 'package:flutter_test/flutter_test.dart';
+@@ -1325,7 +1324,7 @@ void main() {
+     });
+ 
+     test(
+-      'DownloadLibraryRequested מוריד DB מפוצל, מחבר ומחלץ את השלם',
++      'DownloadLibraryRequested מוריד DB מפוצל ומחלץ אותו ישירות מהחלקים',
+       () async {
+         final tempDir = await Directory.systemTemp.createTemp(
+           'otzaria-empty-library-split-',
+@@ -1416,9 +1415,39 @@ void main() {
+                 required maxOutputBytes,
+                 isCancelled,
+               }) async {
+-                if (path.basename(archivePath) == 'otzaria_$name') {
+-                  extractedDb = await File(archivePath).readAsBytes();
+-                }
++                expect(path.basename(archivePath), isNot('otzaria_$name'));
++                await File(outputPath).writeAsBytes(const [1], flush: true);
++              },
++          extractCompressedParts:
++              (
++                archivePaths,
++                outputPath,
++                onProgress, {
++                required expectedSize,
++                required expectedSha256,
++                required maxOutputBytes,
++                isCancelled,
++              }) async {
++                expect(archivePaths.map(path.basename), [
++                  for (var i = 0; i < parts.length; i++)
++                    'otzaria_${partName(i)}',
++                ]);
++                // אין עותק מחובר של הארכיון ליד החלקים.
++                expect(
++                  File(
++                    path.join(
++                      path.dirname(archivePaths.first),
++                      'otzaria_$name',
++                    ),
++                  ).existsSync(),
++                  isFalse,
++                );
++                expect(expectedSize, whole.length);
++                expect(expectedSha256, sha256.convert(whole).toString());
++                extractedDb = [
++                  for (final part in archivePaths)
++                    ...await File(part).readAsBytes(),
++                ];
+                 await File(outputPath).writeAsBytes(const [1], flush: true);
+               },
+           extractTarArchive: ignoreTarArchive,
+@@ -1431,11 +1460,9 @@ void main() {
+         bloc.add(DownloadLibraryRequested());
+         await selected.timeout(const Duration(seconds: 5));
+ 
+-        // חיבור חלקי המסד מסתיים לפני הורדת הנכסים הנלווים.
+-        expect(
+-          checkedSizes.single,
+-          math.max(whole.length * 2, whole.length + 15),
+-        );
++        // החלקים אינם מחוברים לעותק נוסף: השיא הוא החלקים ושני הנכסים
++        // הנלווים (הקטלוגים והמילון, 'other' כל אחד).
++        expect(checkedSizes.single, whole.length + 2 * 'other'.length);
+         expect(extractedDb, whole);
+         expect(requested, contains('https://example.com/v31/part1'));
+         // רק קובצי הנעילה הקבועים נשארים, כדי לשמור על אותו inode
+@@ -1462,6 +1489,158 @@ void main() {
+       },
+     );
+ 
++    test(
++      'sha256 של השלם שגוי בחילוץ מהחלקים → אין DB; החלקים נשמרים ומאומתים '
++      'מחדש, והניסיון הבא אינו מוריד אותם שוב',
++      () async {
++        final tempDir = await Directory.systemTemp.createTemp(
++          'otzaria-empty-library-split-mismatch-',
++        );
++        addTearDown(() async {
++          if (await tempDir.exists()) await tempDir.delete(recursive: true);
++        });
++        await Settings.init(cacheProvider: MemoryCacheProvider());
++        await Settings.setValue<String>(SettingsRepository.keyLibraryPath, '');
++        await Settings.setValue<String>(
++          SettingsRepository.keyLibraryFolderName,
++          '',
++        );
++
++        const name = 'seforim-schema6.db.zst';
++        final whole = utf8.encode('compressed-library-mismatch-in-parts');
++        final parts = [whole.sublist(0, 12), whole.sublist(12)];
++        String partName(int i) => '$name.part-00$i';
++        final manifest = jsonEncode({
++          'schemaVersion': 1,
++          'archive': name,
++          'size': whole.length,
++          'sha256': sha256.convert(whole).toString(),
++          'parts': [
++            for (var i = 0; i < parts.length; i++)
++              {
++                'name': partName(i),
++                'size': parts[i].length,
++                'sha256': sha256.convert(parts[i]).toString(),
++              },
++          ],
++        });
++        final partRequests = <String>[];
++        final client = MockClient((request) async {
++          final url = request.url.toString();
++          if (request.url.path.endsWith('/SeforimLibrary/releases/latest')) {
++            return http.Response(
++              jsonEncode({
++                'tag_name': 'v31',
++                'assets': [
++                  {
++                    'name': '$name.manifest.json',
++                    'browser_download_url': 'https://example.com/v31/manifest',
++                    'size': manifest.length,
++                  },
++                  for (var i = 0; i < parts.length; i++)
++                    {
++                      'name': partName(i),
++                      'browser_download_url': 'https://example.com/v31/part$i',
++                      'size': parts[i].length,
++                    },
++                ],
++              }),
++              200,
++            );
++          }
++          if (url == 'https://example.com/v31/manifest') {
++            return http.Response(manifest, 200);
++          }
++          for (var i = 0; i < parts.length; i++) {
++            if (url == 'https://example.com/v31/part$i') {
++              partRequests.add(url);
++              return http.Response.bytes(parts[i], 200);
++            }
++          }
++          if (request.url.host == 'github.com') {
++            return http.Response.bytes(utf8.encode('other'), 200);
++          }
++          return http.Response('not found', 404);
++        });
++
++        var attempt = 0;
++        List<String>? sources;
++        final bloc = EmptyLibraryBloc(
++          verifyDatabase: verifyFixtureDatabase,
++          httpClient: client,
++          downloadSpaceChecker: (_) async => null,
++          defaultLibraryPathOverride: tempDir.path,
++          extractCompressedDatabase:
++              (
++                archivePath,
++                outputPath,
++                onProgress, {
++                required maxOutputBytes,
++                isCancelled,
++              }) async {
++                await File(outputPath).writeAsBytes(const [1], flush: true);
++              },
++          extractCompressedParts:
++              (
++                archivePaths,
++                outputPath,
++                onProgress, {
++                required expectedSize,
++                required expectedSha256,
++                required maxOutputBytes,
++                isCancelled,
++              }) async {
++                sources = archivePaths;
++                await File(outputPath).writeAsBytes(const [1], flush: true);
++                if (++attempt == 1) {
++                  // כמו המחלץ האמיתי: הפלט נמחק לפני הזריקה.
++                  await File(outputPath).delete();
++                  throw PatchDownloadException(
++                    LibraryUpdaterMessages.current.joinedArchiveHashMismatch,
++                  );
++                }
++              },
++          extractTarArchive: ignoreTarArchive,
++        );
++        addTearDown(bloc.close);
++        final dbPath = path.join(
++          tempDir.path,
++          DatabaseConstants.databaseFileName,
++        );
++
++        final failed = bloc.stream
++            .where((state) => state is EmptyLibraryError)
++            .first;
++        bloc.add(DownloadLibraryRequested());
++        await failed.timeout(const Duration(seconds: 5));
++
++        expect(attempt, 1);
++        expect(File(dbPath).existsSync(), isFalse);
++        expect(partRequests, hasLength(parts.length));
++        for (var i = 0; i < parts.length; i++) {
++          // הבתים נשמרים, סימון האימות נמחק: הניסיון הבא מחשב hash לכל חלק.
++          expect(File(sources![i]).readAsBytesSync(), parts[i]);
++          expect(
++            File(PatchDownloader.resumeSidecarPath(sources![i])).existsSync(),
++            isFalse,
++          );
++        }
++
++        final selected = bloc.stream
++            .where((state) => state is EmptyLibraryDirectorySelected)
++            .first;
++        bloc.add(DownloadLibraryRequested());
++        await selected.timeout(const Duration(seconds: 5));
++
++        expect(attempt, 2);
++        expect(partRequests, hasLength(parts.length));
++        expect(File(dbPath).existsSync(), isTrue);
++        for (final source in sources!) {
++          expect(File(source).existsSync(), isFalse);
++        }
++      },
++    );
++
+     test(
+       'נכס התלמוד לא קיים באף release → מדלגים בלי לפנות לכתובת ה-latest',
+       () async {
+diff --git a/test/library_update/library_update_repository_test.dart b/test/library_update/library_update_repository_test.dart
+index fd02abf9c..dcb223f15 100644
+--- a/test/library_update/library_update_repository_test.dart
++++ b/test/library_update/library_update_repository_test.dart
+@@ -168,8 +168,9 @@ void main() {
+   );
+ 
+   test(
+-    'applyFullDownload מחבר DB מפוצל ומחליף בו את ה-DB',
++    'applyFullDownload מחלץ DB מפוצל ישירות מחלקיו ומחליף בו את ה-DB',
+     () async {
++      List<String>? extractedFrom;
+       final lib = _tryOpenSystemLibzstd();
+       if (lib == null) {
+         markTestSkipped('libzstd אינו זמין במערכת');
+@@ -222,15 +223,43 @@ void main() {
+         dataRootProvider: () async => tmp.path,
+         nowTimestamp: () => '2026-06-28T00:00:00Z',
+         diskSpaceProvider: (_) async => DiskSpaceInfo.unknown,
+-        fullDbExtractor:
++        fullDbExtractor: (
++          archivePath,
++          outputPath, {
++          required maxOutputBytes,
++          isCancelled,
++          onProgress,
++        }) async => fail('ארכיון מפוצל אינו מחובר לקובץ אחד'),
++        fullDbPartsExtractor:
+             (
+-              archivePath,
++              archivePaths,
+               outputPath, {
++              required expectedSize,
++              required expectedSha256,
+               required maxOutputBytes,
+               isCancelled,
+               onProgress,
+             }) async {
+-              await decompressForTest(archivePath, outputPath, lib);
++              extractedFrom = archivePaths
++                  .map((path) => p.basename(path))
++                  .toList();
++              // אין עותק מחובר של הארכיון ליד החלקים.
++              expect(
++                File(
++                  p.join(
++                    p.dirname(archivePaths.first),
++                    '${DatabaseConstants.databaseFileName}.zst',
++                  ),
++                ).existsSync(),
++                isFalse,
++              );
++              await decompressPartsForTest(
++                archivePaths,
++                outputPath,
++                lib,
++                expectedSize: expectedSize,
++                expectedSha256: expectedSha256,
++              );
+             },
+       );
+       final manifestAsset = ReleaseAsset(
+@@ -249,6 +278,10 @@ void main() {
+ 
+       expect(const LocalDbVersionReader().read(dbPath).dbVersion, 2);
+       expect(_readMarker(dbPath), 'full-download');
++      expect(extractedFrom, [
++        '${DatabaseConstants.databaseFileName}.zst.part-000',
++        '${DatabaseConstants.databaseFileName}.zst.part-001',
++      ]);
+       final leftovers = Directory(
+         p.join(tmp.path, 'library_update_cache'),
+       ).listSync();
+diff --git a/test/utils/file/download_space_test.dart b/test/utils/file/download_space_test.dart
+index 8f4a89e9f..f483548cb 100644
+--- a/test/utils/file/download_space_test.dart
++++ b/test/utils/file/download_space_test.dart
+@@ -49,9 +49,12 @@ void main() {
+     );
+   }
+ 
+-  test('הורדה חדשה שומרת מקום לכל החלקים ולארכיון המחובר', () async {
+-    expect(await needed(), (peak: 140, retained: 70));
+-  });
++  test(
++    'הורדה חדשה שומרת מקום לחלקים בלבד: הם נקראים בחילוץ בלי ארכיון מחובר',
++    () async {
++      expect(await needed(), (peak: 70, retained: 70));
++    },
++  );
+ 
+   test('חלק שלם וחלקי עם validator מזוכים לפי הטוקן שלהם', () async {
+     cache(PatchDownloader.splitPartPath(dest, 0), 50, 'v31|part-0|first');
+@@ -61,18 +64,18 @@ void main() {
+       'v31|part-1|second',
+       '"e"',
+     );
+-    expect(await needed(), (peak: 80, retained: 10));
++    expect(await needed(), (peak: 10, retained: 10));
+   });
+ 
+-  test('חלקים מלאים נשמרים בזמן חיבור ולכן דרוש ארכיון נוסף', () async {
++  test('חלקים מלאים אינם דורשים מקום נוסף: אין עותק מחובר', () async {
+     cache(PatchDownloader.splitPartPath(dest, 0), 50, 'v31|part-0|first');
+     cache(PatchDownloader.splitPartPath(dest, 1), 20, 'v31|part-1|second');
+-    expect(await needed(), (peak: 70, retained: 0));
++    expect(await needed(), (peak: 0, retained: 0));
+   });
+ 
+   test('קובץ חיבור שנקטע אינו מזוכה כעותק שניתן להמשך', () async {
+     File('$dest.joining').writeAsBytesSync(List.filled(60, 0));
+-    expect(await needed(), (peak: 140, retained: 70));
++    expect(await needed(), (peak: 70, retained: 70));
+   });
+ 
+   test('טוקן שונה, validator חלש וחלק ארוך מדי אינם מזוכים', () async {
+@@ -83,9 +86,9 @@ void main() {
+       'v31|part-1|second',
+       'W/"e"',
+     );
+-    expect(await needed(), (peak: 140, retained: 70));
++    expect(await needed(), (peak: 70, retained: 70));
+     cache(PatchDownloader.splitPartPath(dest, 0), 51, 'v31|part-0|first');
+-    expect(await needed(), (peak: 140, retained: 70));
++    expect(await needed(), (peak: 70, retained: 70));
+   });
+ 
+   test('ארכיון מחובר מהורדה קודמת אינו דורש הורדה או חיבור שוב', () async {
+@@ -95,7 +98,7 @@ void main() {
+ 
+   test('ארכיון מחובר חלקי אינו ניתן להמשך', () async {
+     cache(dest, 69, 'v31|joined:whole', '"e"');
+-    expect(await needed(), (peak: 140, retained: 70));
++    expect(await needed(), (peak: 70, retained: 70));
+   });
+ 
+   test('קובץ יחיד מזוכה רק עם זהות תואמת ו-validator או גודל מלא', () async {
 -- 
 2.43.0
 
