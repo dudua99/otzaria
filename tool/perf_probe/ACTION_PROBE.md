@@ -55,10 +55,31 @@ void main() => runActionProbe([
 ]);
 ```
 
-`ProbeContext` has `tap`, `rightClick`, `key(LogicalKeyboardKey, control:)`,
-`enterText`, `openBook(title)`, `closeAllTabs`, `waitFor`, `settle`, `tabs`
-(the TabsBloc) and `tester`. Waiting never asks for frames: every frame comes
-from the app itself.
+`ProbeContext` has `tap` (a mouse click), `rightClick`, `enterText` (focus +
+one editing-value update, as the platform text input does, so `onChanged`
+runs), `openBook(title)` (setup: adds the tab and goes to the reader),
+`closeAllTabs`, `waitFor`, `settle`, `tabs` (the TabsBloc) and `tester`.
+Waiting never asks for frames: every frame comes from the app itself.
+
+How the app is driven: the scenario's `main` runs on the app's own
+`WidgetsFlutterBinding` with a `LiveWidgetController` (the "framework" mode of
+`framework_pdf_probe.dart`). The integration-test binding is NOT used: under it
+the app drew ~10 empty frames per second while idle (only root layout/paint/
+semantics, no widget rebuilt) and forced the semantics tree on, so nothing was
+ever quiet and every number carried the harness's cost.
+
+Tips for finders (learned on the 12 examples):
+- Click the control itself. A navigation rail item is clickable only on its
+  `IconButton`, not on its label: see `nav()` in `examples_test.dart`.
+- Keyboard shortcuts are not available (`LiveWidgetController` key simulation
+  fails with a null check in this mode); click the button a mouse user clicks.
+- Tooltips carry the shortcut (`'חיפוש (CTRL + F)'`): match with a RegExp, and
+  make the prefix unique (`'^חיפוש \('`, not `'^חיפוש'`, which also matches
+  `'חיפוש כרטיסיות'`).
+- A tab loads only when the reader shows it; dialogs open after a frame or two:
+  wait for them in `setup` (`c.waitFor`).
+- When an action fails, the log has `screen texts:` and `screen tooltips:`
+  lines with what was on screen: fix the finder from them.
 
 ## What is measured (per sample)
 
@@ -66,7 +87,7 @@ from the app itself.
 |---|---|
 | reaction_ms | event → raster end of the first frame that started building after the event |
 | content_ms | event → raster end of the frame in which `expect` was first found |
-| quiet_ms | event → start of the first 300 ms window with no frame, no scheduled frame and < 5% CPU (process tree) |
+| quiet_ms | event → start of the first 300 ms window with no frame, no scheduled frame and < 5% CPU (process tree); empty when not quiet within 15 s |
 | ui_block_ms | longest stretch the UI isolate did not run (2 ms timer lateness) or the longest frame build, whichever is larger |
 | frames, frames_over16, frames_over50 | frames from the event to quiet; over = total span (build start → raster end) |
 | rebuilds | widgets built (only in the `builds` repetition of `--count-builds`: `debugProfileBuildsEnabled` + `FlutterTimeline.debugCollect`, works in profile) |
@@ -94,6 +115,10 @@ and the app language set to Hebrew. `RUST_BACKTRACE` is unset (the app crashes
 with it, see notes/linuxshots/SHOTS.md).
 
 ## Data
+
+The prebuilt index archive holds one top-level `index/` folder; that folder is
+the index (`fetch_real_library.sh` unpacks it so). Without a valid index the
+search dialog shows "אינדקס החיפוש לא קיים".
 
 `--data real` (default) launches every run with a fresh data root
 `<out>.work/run-N/home/.local/share/otzaria`: `books/seforim.db` and
