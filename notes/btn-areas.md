@@ -54,3 +54,11 @@ Opening a plugin cold and warm; how many WebViews stay alive and what they cost 
 
 ## btn-widgets — lib/widgets (197) without commentary, lib/core/ui_snack, dialogs, lib/utils, lib/data/cache, lib/models
 Shared controls: menus, dialogs, search fields, lists, trees, tooltips, tab bars. A saving here counts in every screen: measure through 3 real screens that use the control.
+
+## btn-readerA — the reader itself, continues btn-reader (24.12)
+Start from the ledgers in prbody/btn-reader-fix (FILES.tsv: only 5 of 122 files were read; ACTIONS.tsv: 354 handlers found, 4 measured). Yours: lib/text_book/view/combined_view, reader_line, selection, reading_viewport, widgets, strategies, splited_view, text_book_screen.dart (the build and the gestures), lib/divine_names, lib/text_display (render side), lib/book_common/selection and range_edit.
+Measure: scroll wheel, page up/down, scroll bar drag (also in a 20,000-line book), line click, text selection by drag, copy, font/line spacing/nikud/teamim/punctuation switches, full width, continuous mode, first screen of a long book. Not yours: the rebuild after open (btn-reader2), page shape and commentary (btn-comm), headings reload (btn-toc, done).
+
+## btn-readerB — everything around the text, continues btn-reader (24.12)
+Same ledgers. Yours: the toolbar and the context menu of the reader (text_book_screen.dart from 1600, lib/book_common/utils/*menu*, reader_context_menu.dart), error_report_dialog.dart, text_book_export_dialog.dart, reader_export_actions, reader_print_actions, reader_shamor_zachor_actions, text_correction_editor.dart, sibling_commentaries_menu.dart, split_book_next_part_button.dart, book_source_dialog.dart, parallel_editions_action.dart, lib/book_protection, lib/text_display/view (bar button and profile editor: 41 handlers), the rest of lib/book_common.
+Measure every one: right click → menu shown; each submenu with a DB read behind it (commentators, links, parallel editions, sibling commentaries); open report/export/print/correction dialog; the profile editor's switches.
