@@ -16,3 +16,4 @@ heartbeat 2026-12-24T07:41:03Z: building profile Linux app of dev 4d8293300 (scr
 heartbeat 2026-12-24T07:52:47Z: dev profile idle probe running (launch 60s: 15.3 s CPU, mostly llvmpipe raster). next: instrumented build (local QA-IDLE-PROBE zone timer hook) + same probe
 heartbeat 2026-12-24T08:07:38Z: wip: wip/fix-btn-idle 7c8fa7c (measure/idle_probe.py + idle_dev.json). done so far: idle visible 0.46% core (mostly ~1 frame/4 s software raster), hidden 0.057%. next: debug build with local scheduleFrame-stack logging to find who repaints at idle; zone hook timing of all timers (local only).
 heartbeat 2026-12-24T08:15:13Z: instrumented profile build (local, frames+timer hooks) then 10-min idle; debug run showed 1 Flutter frame in 180 s idle (tour live tip, by design)
+done: prbody/btn-idle-fix 2d9b5db (SCOUT DONE) 2026-12-24T08:30:21Z
