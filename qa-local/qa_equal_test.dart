@@ -28,6 +28,11 @@ const books = <(String, int)>[
   ('שבת', 35),
 ];
 
+// Only the reader of [tab]: a book can show a second CombinedView (companion,
+// e.g. ביאור הלכה next to משנה ברורה) whose line indices overlap.
+TextBookTab? _owner;
+var _otherViews = 0;
+
 Map<int, String> _lines() {
   final parts = <int, List<String>>{};
   for (final e
@@ -39,6 +44,11 @@ Map<int, String> _lines() {
           .evaluate()) {
     final block = e.findAncestorWidgetOfExactType<ReaderLineBlock>();
     if (block == null) continue;
+    final view = e.findAncestorWidgetOfExactType<CombinedView>();
+    if (_owner != null && !identical(view?.tab, _owner)) {
+      _otherViews++;
+      continue;
+    }
     (parts[block.lineIndex] ??= []).add((e.widget as SmartTextWidget).text);
   }
   return {for (final e in parts.entries) e.key: e.value.join(' \u241E ')};
@@ -99,6 +109,7 @@ final actions = <ProbeAction>[
         final book = await c.textBook(title);
         await c.closeAllTabs();
         final tab = TextBookTab(book: book, index: 0);
+        _owner = tab;
         c.tabs.add(AddTab(tab));
         await _toReader(c);
         await c.waitFor(
@@ -144,7 +155,9 @@ final actions = <ProbeAction>[
             probeLog(
               'equal: $title snap item ${_first(tab)} lines ${snap.length} '
               'first ${snap.keys.isEmpty ? -1 : snap.keys.reduce((a, b) => a < b ? a : b)} '
-              'smart ${find.byType(SmartTextWidget).evaluate().length}',
+              'smart ${find.byType(SmartTextWidget).evaluate().length} '
+              'views ${find.byType(CombinedView).evaluate().length} '
+              'other-reader lines so far $_otherViews',
             );
           }
           if (snap.isNotEmpty) {
@@ -154,6 +167,7 @@ final actions = <ProbeAction>[
         for (final (line, scrolled, comm) in snaps) {
           await c.closeAllTabs();
           final fresh = TextBookTab(book: book, index: line, commentators: comm);
+          _owner = fresh;
           c.tabs.add(AddTab(fresh));
           await _toReader(c);
           await c.waitFor(
@@ -200,6 +214,7 @@ final actions = <ProbeAction>[
           'equal: pass $pass $title done, places $places compared $compared differ $differ',
         );
       }
+      out.writeln('lines of other readers skipped: $_otherViews');
       out.writeln(
         'TOTAL places $places lines compared $compared differ $differ',
       );
