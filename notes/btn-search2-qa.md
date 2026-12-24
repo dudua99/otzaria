@@ -14,3 +14,5 @@ Branch `perf/in-book-search-scan-btn-search2` @ 4f51d466c, prbody/btn-search2-fi
 5. analyze, format, ui_lint, related suites, merge-tree with the open PRs (#8046, #7939, #8120, #7528).
 BODY: one Hebrew text for the whole in-book search (what the user feels first, one table of times, short proof), shorter than the two of today. Title suggestion:
 "חיפוש בתוך ספר: החיפוש הראשון וכל אות נוספת מהירים יותר". `Refs #1692`. Result prbody/btn-search2-qa.
+
+24.12 16:45 COORDINATOR: prbody/btn-nav-qa is READY @ fbe043e73 (reviewed, accepted) → point 1 applies now: build the combined branch. Its body has the numbers and proofs to shorten.
