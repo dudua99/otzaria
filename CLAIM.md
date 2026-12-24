@@ -9,3 +9,8 @@ done so far:
 - probe env + library v44 ready in container; scenario reader3qa_test.dart (scroll gemara/SA, open gemara, line click, right click)
 next: profile builds dev (/work/dev) + branch (/work/br), weak interleaved 7+7 on scroll gemara + SA, then stale-line checks
 heartbeat: 2026-12-24T15:58:19Z (loop)
+progress 2026-12-24T16:03:00Z:
+- fail-on-base: 3 test files on dev 321f6da86: 5 pass, 8 FAIL (all new tests); analyze/format clean; ui_lint --check 0 new; merge-tree dev clean, PRs 8144 8120 8114 7939 6319 3036 no new conflicts
+- branch count run normal: ברכות SmartTextWidget 2,708 (author 2,704)
+- running (/work/drive.sh, in container only): dev count -> equality (all texts per line, scenario qa_equal_test.dart, pass A scroll + pass B commentators change) -> weak 7+7 interleaved (scenario reader3qa_test.dart: scroll gemara/SA, open gemara, line click, right click)
+next: collect, write prbody/btn-reader3-qa
