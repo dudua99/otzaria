@@ -19,25 +19,25 @@ lib/settings/panels/settings_panels_exports.dart	9	no	-
 lib/settings/panels/tikkun_korim_settings_panel.dart	191	no	-
 lib/settings/panels/tools_management_panel.dart	1804	no	-
 lib/settings/panels/user_import_files_dialog.dart	261	no	-
-lib/settings/search/settings_anchor.dart	135	no	-
-lib/settings/search/settings_search_field.dart	36	no	-
-lib/settings/search/settings_search_index.dart	50	no	-
-lib/settings/search/settings_search_index.g.dart	34	no	-
+lib/settings/search/settings_anchor.dart	135	yes	AnimationController לכל עוגן: זול
+lib/settings/search/settings_search_field.dart	36	yes	-
+lib/settings/search/settings_search_index.dart	50	yes	חיפוש לינארי על כמה מאות פריטים: זניח
+lib/settings/search/settings_search_index.g.dart	34	yes	-
 lib/settings/search/settings_search_models.dart	157	no	-
-lib/settings/search/settings_search_registry.dart	168	no	-
-lib/settings/search/settings_search_results_view.dart	321	no	-
+lib/settings/search/settings_search_registry.dart	168	yes	גלילה+הבזק תלויים בעוגנים בנויים (GlobalKey): לכן לשונית עצלה תשבור את החיפוש
+lib/settings/search/settings_search_results_view.dart	321	partial	ListView.separated עצל
 lib/settings/tabs/about_settings_data.dart	255	no	-
 lib/settings/tabs/about_settings_tab.dart	876	no	-
-lib/settings/tabs/design_settings_tab.dart	505	no	-
-lib/settings/tabs/library_settings_tab.dart	946	no	-
+lib/settings/tabs/design_settings_tab.dart	505	partial	BlocBuilder על כל הלשונית
+lib/settings/tabs/library_settings_tab.dart	946	partial	נבנית פעמיים (4 Future + בדיקת אינדקס): מועמד הבא
 lib/settings/tabs/settings_tabs_exports.dart	8	no	-
-lib/settings/tabs/shortcuts_settings_tab.dart	1637	no	-
-lib/settings/tabs/system_settings_tab.dart	1779	no	-
+lib/settings/tabs/shortcuts_settings_tab.dart	1637	partial	~48 שורות קיצור, כל אחת BlocBuilder משלה; 6,000 widgets; בנייה 36-45 ms
+lib/settings/tabs/system_settings_tab.dart	1779	partial	נבנית 4 פעמים מחדש אחרי הפתיחה (5 setState של נתונים שנטענים) → תוקן
 lib/settings/tabs/text_display_settings_section.dart	477	no	-
-lib/settings/tabs/text_settings_tab.dart	839	no	-
-lib/settings/tabs/tools_settings_tab.dart	71	no	-
+lib/settings/tabs/text_settings_tab.dart	839	partial	סליידרים כבר מחילים בסוף גרירה; BlocBuilder על כל הלשונית
+lib/settings/tabs/tools_settings_tab.dart	71	yes	-
 lib/settings/tabs/widgets/android_storage_location_card.dart	195	no	-
-lib/settings/view/settings_screen.dart	828	no	-
+lib/settings/view/settings_screen.dart	828	yes	מסך ההגדרות: כל לחיצה בסרגל בונה את חלונית התוכן מחדש (ValueKey לפי לשונית); חיפוש: setState במסך כולו לכל הקשה, התוצאות ב-ListView עצל. שורות #8046 בקובץ.
 lib/settings/widgets/download_network_settings_tile.dart	42	no	-
 lib/settings/widgets/emphasized_settings_text.dart	18	no	-
 lib/settings/widgets/expandable_settings_tile.dart	58	no	-
@@ -45,7 +45,7 @@ lib/settings/widgets/personal_books_storage_note.dart	11	no	-
 lib/settings/widgets/plugin_reorder_draggable.dart	40	no	-
 lib/settings/widgets/settings_card.dart	1403	no	-
 lib/settings/widgets/settings_scrollbar.dart	21	no	-
-lib/settings/widgets/settings_slider_tile.dart	88	no	-
-lib/settings/widgets/settings_tab_scroll_view.dart	24	no	-
+lib/settings/widgets/settings_slider_tile.dart	88	yes	-
+lib/settings/widgets/settings_tab_scroll_view.dart	24	yes	SliverToBoxAdapter: כל הלשונית נבנית גם מחוץ למסך (נדרש לעוגני החיפוש)
 lib/settings/widgets/settings_widgets_exports.dart	3	no	-
 lib/settings/widgets/tikkun_vav_ketia_setting.dart	85	no	-

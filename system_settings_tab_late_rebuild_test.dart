@@ -9,7 +9,6 @@ import 'package:flutter/widgets.dart' as widgets show debugOnRebuildDirtyWidget;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:otzaria/attached_libraries/repository/attached_library_registry.dart';
 import 'package:otzaria/core/app_paths.dart';
 import 'package:otzaria/core/user_state/user_state_database.dart';
 import 'package:otzaria/data/data_providers/hive_data_provider.dart';
@@ -86,7 +85,6 @@ void main() {
   tearDown(() async {
     await settings.close();
     await library.close();
-    await AttachedLibraryRegistry.instance.reset();
     PluginSystemDatabase.instance.resetForTests();
     await UserStateDatabase.instance.flushWrites();
     UserStateDatabase.instance.close();
@@ -133,16 +131,18 @@ void main() {
       await tester.pump();
     }
 
-    expect(find.text('1.0.0'), findsOneWidget, reason: 'גרסת התוכנה נטענה');
+    // השורות שתלויות בנתונים מתעדכנות: גרסת התוכנה ומצב הגיבוי.
+    expect(find.text('1.0.0'), findsOneWidget);
+    expect(
+      find.textContaining('לא נמצא קובץ גיבוי במערכת'),
+      findsOneWidget,
+    );
     // כרטיס "עדכוני מערכת" ו"איפוס" אינם תלויים בנתונים שנטענו.
     expect(
       rebuilt['SystemSettingsTab'] ?? 0,
       0,
       reason: 'rebuilt after the first frame: $rebuilt',
     );
-    expect(
-      find.byType(SettingsCard),
-      findsWidgets,
-    );
+    expect(find.byType(SettingsCard), findsWidgets);
   });
 }
