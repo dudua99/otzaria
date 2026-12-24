@@ -17,3 +17,10 @@ done so far:
 - running: qa_host_test.dart (real searchInContent: two books in turns, paste, range changes, cancel, reloaded content)
 - probe: env + library ready (/root/probe, scenario integration_test/action_probe/qa_search2_test.dart, uncommitted), smoke run building
 next: probe dev vs branch normal x5, weak x3; suites; analyze/format/ui_lint; merge-tree vs #8046 #7939 #8120 #7528; BODY/VERDICT
+heartbeat: 2026-12-24T15:00:17Z
+done so far:
+- host path equality (searchInContent real isolate: two books in turns, paste, range alternation, cancel between keys, reloaded content): 2,491 requests, 0 diffs
+- btn-nav QA READY (fbe043e73) -> combined branch perf/in-book-search-btn-search2-qa @ e637352af = upstream/dev 6e4af49ce + 5 btn-nav commits + 4 search2 commits + QA commit 9cca8ce70 (cherry-pick, clean); also pushed 9cca8ce70 on perf/in-book-search-scan-btn-search2
+- merge-tree clean vs dev, #8046 #7939 #8120 #7528, btn-nav; format/analyze clean; ui_lint --check ok
+- running: suite branch (-j1, /root/suite_branch.log), probe builds comb/dev (/root/probe_build2.sh)
+next: probe dev vs comb normal x5 (alternating), weak x3; suites comb + dev; BODY (one text with btn-nav) + VERDICT
