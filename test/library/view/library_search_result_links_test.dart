@@ -18,6 +18,7 @@ import 'package:otzaria/library/bloc/library_state.dart';
 import 'package:otzaria/library/hidden/hidden_library_filter.dart';
 import 'package:otzaria/library/hidden/hidden_library_selection.dart';
 import 'package:otzaria/library/models/library.dart';
+import 'package:otzaria/library/view/grid_items.dart';
 import 'package:otzaria/library/view/library_browser.dart';
 import 'package:otzaria/library_update/bloc/library_update_bloc.dart';
 import 'package:otzaria/models/books.dart';
@@ -28,6 +29,7 @@ import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/settings/engine/settings_event.dart';
 import 'package:otzaria/settings/engine/settings_state.dart';
+import 'package:otzaria/widgets/layout/app_card.dart';
 import 'package:otzaria/settings/services/custom_folders/bloc/custom_folders_bloc.dart';
 import 'package:otzaria/settings/services/per_book_settings_service.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
@@ -829,6 +831,134 @@ void main() {
       expect(libraryBloc.state.previewBook, same(data.books[3]));
       expect(libraryBloc.state.currentCategory, same(data.library));
       expect(libraryBloc.state.authorFilter, isNull);
+    });
+  });
+
+  group('לחיצת עכבר על כרטיס: נראה נבחר מיד (btn-click300e, #1692)', () {
+    bool looksSelected(WidgetTester tester, String title) => tester
+        .widget<AppCard>(
+          find.ancestor(of: find.text(title), matching: find.byType(AppCard)),
+        )
+        .selected;
+
+    Future<void> click(WidgetTester tester, Finder target) =>
+        tester.tapAt(tester.getCenter(target), kind: PointerDeviceKind.mouse);
+
+    void openedInReader(int times) {
+      if (times == 0) {
+        verifyNever(
+          () => navigationBloc.add(const NavigateToScreen(Screen.reading)),
+        );
+      } else {
+        verify(
+          () => navigationBloc.add(const NavigateToScreen(Screen.reading)),
+        ).called(times);
+      }
+    }
+
+    /// "ערוך השולחן" בתצוגה המקדימה; הבדיקות לוחצות על "בית יוסף".
+    Future<List<Book>> previewed(WidgetTester tester) async {
+      final data = await pump(tester, viewMode: 'grid');
+      await click(tester, find.text('ערוך השולחן'));
+      await settle(tester);
+      expect(libraryBloc.state.previewBook, same(data.books[3]));
+      return data.books;
+    }
+
+    testWidgets('הכרטיס נראה נבחר בפריים הבא; התצוגה המקדימה אחרי החלון', (
+      tester,
+    ) async {
+      final books = await previewed(tester);
+      final rebuilt = <Element>[];
+      debugOnRebuildDirtyWidget = (e, _) {
+        if (e.widget is BookGridItem) rebuilt.add(e);
+      };
+      addTearDown(() => debugOnRebuildDirtyWidget = null);
+
+      await click(tester, find.text('בית יוסף'));
+      await tester.pump();
+
+      expect(looksSelected(tester, 'בית יוסף'), isTrue);
+      expect(looksSelected(tester, 'ערוך השולחן'), isFalse);
+      // רק שני הכרטיסים; התצוגה המקדימה עוד לא התחלפה.
+      expect(rebuilt, hasLength(2));
+      expect(libraryBloc.state.previewBook, same(books[3]));
+
+      await settle(tester);
+      expect(libraryBloc.state.previewBook, same(books[1]));
+      expect(looksSelected(tester, 'בית יוסף'), isTrue);
+      expect(looksSelected(tester, 'ערוך השולחן'), isFalse);
+      openedInReader(0);
+    });
+
+    testWidgets('לחיצה כפולה פותחת, והמראה חוזר לתצוגה המקדימה', (
+      tester,
+    ) async {
+      final books = await previewed(tester);
+      final title = tester.getCenter(find.text('בית יוסף'));
+
+      await tester.tapAt(title, kind: PointerDeviceKind.mouse);
+      await tester.pump(kDoubleTapMinTime);
+      expect(looksSelected(tester, 'בית יוסף'), isTrue);
+      await tester.tapAt(title, kind: PointerDeviceKind.mouse);
+      await tester.pump();
+
+      openedInReader(1);
+      expect(looksSelected(tester, 'בית יוסף'), isFalse);
+      expect(looksSelected(tester, 'ערוך השולחן'), isTrue);
+      await settle(tester);
+      expect(libraryBloc.state.previewBook, same(books[3]));
+    });
+
+    testWidgets('מגע ו-Ctrl: כמו קודם', (
+      tester,
+    ) async {
+      await previewed(tester);
+      final title = find.text('בית יוסף');
+
+      await tester.tap(title); // מגע
+      await tester.pump();
+      expect(looksSelected(tester, 'בית יוסף'), isFalse);
+      await settle(tester);
+      await click(tester, find.text('ערוך השולחן'));
+      await settle(tester);
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await click(tester, title);
+      await tester.pump();
+      // לחיצת בחירה מוכרעת אחרי החלון, כמו קודם.
+      expect(looksSelected(tester, 'בית יוסף'), isFalse);
+      await settle(tester);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      expect(libraryBloc.state.previewBook?.title, 'ערוך השולחן');
+      expect(looksSelected(tester, 'בית יוסף'), isTrue); // נבחר לפתיחה
+      await settle(tester);
+    });
+
+    testWidgets('גרירה וכפתור "אודות" בתוך הכרטיס אינם מסמנים אותו', (
+      tester,
+    ) async {
+      await previewed(tester);
+      final title = find.text('בית יוסף');
+
+      final drag = await tester.startGesture(
+        tester.getCenter(title),
+        kind: PointerDeviceKind.mouse,
+      );
+      await drag.moveBy(const Offset(0, 40));
+      await drag.up();
+      await tester.pump();
+      expect(looksSelected(tester, 'בית יוסף'), isFalse);
+      await settle(tester);
+
+      final info = find.descendant(
+        of: find.ancestor(of: title, matching: find.byType(AppCard)),
+        matching: find.byType(IconButton),
+      );
+      await click(tester, info.first);
+      await tester.pump();
+      expect(looksSelected(tester, 'בית יוסף'), isFalse);
+      await settle(tester);
     });
   });
 }
