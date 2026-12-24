@@ -15,3 +15,5 @@ heartbeat: 2026-12-24T10:38:11Z
 wip: wip/fix-btn-reader2 1099e5419
 running: related suites (94 files, test list = grep of tests importing combined_book_screen/splited_view_screen/text_book_screen + test/text_book/view/combined_view) on branch and base, logs local
 next: counts, final clean branch perf/reader-late-passes-btn-reader2 (test commit + fix commit), prbody
+
+done: prbody/btn-reader2-fix 8e3addd38f4939ef3666eb437c729fd82af57d8f (branch perf/reader-late-passes-btn-reader2 @ defe206010) 2026-12-24T10:50:15Z
