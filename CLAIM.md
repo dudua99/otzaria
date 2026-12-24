@@ -19,3 +19,4 @@ heartbeat: 2026-12-24T18:41:12Z (loop)
 
 done: prbody/btn-nav2-fix a30b427 (NOT READY / OWNER DECISION: normal-only win; weak drag within noise; branch perf/side-pane-reader-rebuild-btn-nav2 @ d04065d5c) 2026-12-24T18:42:44Z
 heartbeat: 2026-12-24T18:56:15Z (loop)
+heartbeat: 2026-12-24T19:11:17Z (loop)
