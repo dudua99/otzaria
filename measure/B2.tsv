@@ -1,0 +1,2 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	198.8	scroll gemara	cold	0	206.3	36092.7		476.9	327	327	327		108640.0	1028.5	3564	339740	64307	21481		476.9	17280.4	26.5	355.3	296.2	4878.7	189.1	184.1	109

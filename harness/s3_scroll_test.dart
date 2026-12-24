@@ -6,6 +6,11 @@ import 'dart:io';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/indexing/bloc/indexing_bloc.dart';
+import 'package:otzaria/indexing/bloc/indexing_event.dart';
+import 'package:otzaria/indexing/bloc/indexing_state.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/view/reader_line/reader_line_render.dart';
 
@@ -34,6 +39,22 @@ ProbeAction _scroll(
 }) => ProbeAction(
   name,
   setup: (c) async {
+    if (Platform.environment['S3_INDEX'] == '1') {
+      final bloc = c.appContext.read<IndexingBloc>();
+      if (bloc.state is! IndexingInProgress) {
+        bloc.add(StartIndexing(await DataRepository.instance.library));
+      }
+      final until = DateTime.now().add(const Duration(seconds: 180));
+      while (DateTime.now().isBefore(until)) {
+        final s = bloc.state;
+        if (s is IndexingInProgress && (s.booksProcessed ?? 0) >= 3) break;
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+      }
+      final s = bloc.state;
+      probeLog(
+        'indexing: ${s.runtimeType} ${s.booksProcessed}/${s.totalBooks}',
+      );
+    }
     await c.closeAllTabs();
     _done = false;
     _tab = await c.openBook(title);
@@ -58,6 +79,10 @@ ProbeAction _scroll(
     probeLog(
       '$name: scrolled $events wheel events, '
       'from item $start to ${_firstVisible()}',
+    );
+    final ib = c.appContext.read<IndexingBloc>().state;
+    probeLog(
+      'indexing after scroll: ${ib.runtimeType} ${ib.booksProcessed}/${ib.totalBooks}',
     );
     _done = true;
   },
