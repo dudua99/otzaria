@@ -19,3 +19,8 @@ done so far:
 next: finder fixes verified (trial2), then 5 launches normal --count-builds, then weak; investigate books list initState (7k _BookRow.fromBook) and report dialog cold latency
 heartbeat: 2026-12-24T22:47:20Z (loop)
 heartbeat: 2026-12-24T23:02:23Z (loop)
+heartbeat: 2026-12-24T23:03:08Z
+done so far:
+- before-normal (5 launches, wip before-normal.tsv): shortcut change 11,825 widgets (tab 5,981 + reader ~1,529 + library/chrome ~4.3k), block 49-58 ms; books list open 5,671; report dialog 5,120
+- before-weak (3 launches, running): by max_build_ms all actions of the area within budget (shortcut change 28-34 ms build); report dialog FIRST open reaction ~565 ms weak / 414 normal vs warm ~240/162, UI thread idle -> async wait
+next: local timestamps (uncommitted) in app_report_dialog.dart to find the cold wait; then ledgers + prbody (likely PARTIAL/SCOUT)
