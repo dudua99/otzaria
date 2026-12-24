@@ -1,0 +1,5 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	48.2	open nav panel	cold	0	311.9	311.9		163.0	20	20	20		10790.0	838.7	0	56	39689	11844		163.0	375.1	44.6	1.8	0.0	1592.8	100.8	144.5	3
+normal	1	48.2	open nav panel	builds	1	147.3	147.3		86.1	22	22	22	14874	10360.0	845.6	0	0	42823	13083		86.1	178.8	47.1	24.9	0.0	1515.5	36.9	144.3	0
+normal	1	48.2	toc jump	cold	0	226.1	226.1		84.9	6	6	6		5570.0	914.4	12344	32	57778	12552		84.9	308.3	29.0	31.4	0.0	1443.7	41.7	152.5	0
+normal	1	48.2	toc jump	builds	1	207.0	207.0		97.7	6	6	6	13412	5010.0	945.8	0	40	55235	11592		97.7	798.3	93.4	3.4	0.0	1476.1	54.7	167.8	0
