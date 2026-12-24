@@ -20,6 +20,13 @@ Check:
    ‼ FORMAT (14.12, PR #7363): `dart format` covers the WHOLE file you touched. If it reformats lines you did not change (dev has unformatted code), KEEP it as a separate commit ("פורמט: dart format על <file>") — NEVER revert it. CI 'Reporting QA' (and other gates) run `dart format` on every changed Dart file and fail on any diff; reverting the formatter's changes is exactly what failed #7363. Before the result, the whole touched file must pass `dart format --output=none --set-exit-if-changed` at the branch head.
 6. `git merge-tree` vs current upstream/dev clean; for every open PR (`git fetch upstream pull/<n>/head:pr-<n>`) no NEW conflict compared with upstream/dev.
 7. If upstream/dev moved and the branch conflicts, merge upstream/dev with a merge commit (Hebrew message).
+8. **What Y-PLONI's reviews keep catching after our QA said READY (24.12: #8038, #7883 twice, #7955).** Answer each one in VERDICT, with a test of your own where it applies:
+   - *Snapshot vs. decision*: does the code infer a user's decision from a list/state? Try every other way that list can change: load order (A before B and B before A), a failed or slow refresh, restoring a backup (`backup_service.dart` order), an empty/new DB.
+   - *Quick sequences*: do X and undo it before the async reader finished (disable→enable, close→reopen, hide→show). Delay the reader on purpose.
+   - *Second window*: two blocs + two repositories + a real SQLite file. Which event reaches the other window, and what is lost if it reads late?
+   - *Warning = action*: what a confirmation counts must be exactly what is then deleted (active, pinned and saved copies included).
+   - *Cost for everyone else*: who else listens to the signal you extended? Count DB reads/writes on unrelated actions (start-up, tab switch, group change) on dev and on the branch.
+   - *State that changed while closed*: visibility, hidden books, a removed provider/plugin, changed library between close and reopen.
 Push any fix commits: `git push origin HEAD:<branch>`.
 
 FINAL ANSWER (Hebrew): READY / NOT READY + reasons; commits pushed (SHAs); fail-on-base proof; tests branch vs base exact counts; analyze/format/ui_lint; conflicts; open decisions; and the final PR body in plain Hebrew (problem, root cause with commit, fix, "Fixes #N" (palmoni5 19.12 — a full fix MUST say `Fixes #N`; `Refs #N` only for a partial fix, with what is left; QA checks this line) or "Refs #N" if only part is fixed, "## בדיקות" with exact counts, the line `<!-- SUITE -->`, no AI attribution, no "🤖" line). PR title = subject of the fix commit.
