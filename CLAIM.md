@@ -25,3 +25,4 @@ done so far:
 - real-app env ready (/tmp/w), harness phases setup|safemode|disable|restart; first build running (~20 min)
 next: run 4 phases, push qa-shots/7883t-real + prbody/7883t-qa
 heartbeat: 2026-12-24T01:13:10Z real app: setup phase OK; running safemode/disable/restart
+done: prbody/7883t-qa 57e8ff8bc6a66ad846e4c124b0b12042ff867f12 (READY; branch ce1425b0a; shots qa-shots/7883t-real 8d2058c99) 2026-12-24T01:19:04Z
