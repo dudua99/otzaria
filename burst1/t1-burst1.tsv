@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	40.2	calendar next month	cold	0	237.5	237.5		113.2	6	6	6		4450.0	870.7	0	24	47007	14446		113.2	137.0	104.5	0.0	0.0	1444.5	64.7	173.4	1
+normal	1	40.2	calendar next month	warm	1	194.5	194.5		118.7	6	6	6		4280.0	882.0	0	0	47228	14497		118.7	136.8	93.0	0.4	0.0	1391.7	64.9	166.4	1
+normal	1	40.2	calendar next month	warm	2	184.6	184.6		113.6	6	6	6		4100.0	879.5	0	0	47385	14559		113.6	135.4	87.3	2.4	0.0	1388.1	63.1	129.5	1
+normal	1	40.2	calendar next month	warm	3	154.4	154.4		80.8	6	6	6		4070.0	877.5	0	4	46267	14199		80.8	98.3	74.8	0.0	0.0	1381.8	42.9	164.4	0
+normal	1	40.2	calendar next month	builds	4	246.0	246.0		134.7	6	6	6	8518	5040.0	884.9	0	0	46074	14123		134.7	162.9	116.0	0.5	0.0	1687.9	79.0	193.1	1
+normal	1	40.2	calendar previous month	cold	0	254.6	254.6		150.5	6	6	6		5410.0	889.9	0	0	45948	14078		150.5	183.8	137.7	0.0	0.0	1816.8	70.2	221.5	1
+normal	1	40.2	calendar previous month	warm	1	175.1	175.1		98.6	6	6	6		4580.0	891.6	0	0	45936	14138		98.6	115.0	90.3	0.0	0.0	1701.0	53.6	151.6	0
+normal	1	40.2	calendar previous month	warm	2	193.0	193.0		105.2	6	6	6		4380.0	889.2	0	0	47070	14457		105.2	123.4	98.2	0.6	0.0	1462.3	45.6	177.0	1
+normal	1	40.2	calendar previous month	warm	3	214.2	214.2		126.8	6	6	6		3970.0	893.9	0	0	46325	14223		126.8	148.7	95.5	0.0	0.0	1405.6	81.1	142.9	1
+normal	1	40.2	calendar previous month	builds	4	219.8	219.8	8335.6	135.0	6	6	6	8313	4040.0	895.2	0	0	25793	7849		135.0	162.8	112.6	4.5	0.0	1039.3	74.2	174.1	1
+normal	1	40.2	calendar select day	cold	0	100.6	100.6	6207.3	22.4	5	5	5		2080.0	823.0	0	0	20420	6213		22.4	37.7	20.4	0.0	0.0	410.1	13.5	112.5	0
+normal	1	40.2	calendar select day	warm	1	133.1	133.1	2827.3	23.6	5	5	5		1810.0	823.5	0	0	9836	2947		23.6	43.0	17.3	0.1	0.0	228.7	16.7	98.3	0
+normal	1	40.2	calendar select day	warm	2	137.5	137.5	3123.8	16.9	5	5	5		1830.0	812.7	0	0	10808	3249		16.9	155.3	3.7	2.1	0.0	243.8	10.4	103.3	0
+normal	1	40.2	calendar select day	warm	3	117.7	117.7		27.6	4	4	4		2740.0	811.9	0	0	47635	14665		27.6	257.3	9.8	7.0	0.0	1163.2	10.8	110.7	0
+normal	1	40.2	calendar select day	builds	4	140.0	140.0		47.6	4	4	4	3659	3380.0	814.5	0	0	47536	14631		47.6	439.5	14.4	19.1	0.0	1282.3	27.3	150.7	0

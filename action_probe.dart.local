@@ -651,6 +651,35 @@ Future<ProbeSample> measureAction(
         last = last == null || b.end > last ? b.end : last;
       }
       flush();
+      const markers = [
+        'CalendarTopBar',
+        'CalendarSidePanel',
+        'CalendarTimesPanel',
+        'CalendarEventsPanel',
+        'CalendarMainPanel',
+        'HoverableDayCell',
+        'DayExtras',
+        'AnimatedSwitcher',
+        'Scaffold',
+        'CalendarWidget',
+      ];
+      final parts = <String>[];
+      for (final m in markers) {
+        final spans = blocks.where((b) => b.name == m).toList();
+        if (spans.isEmpty) continue;
+        var inside = 0;
+        var us = 0.0;
+        for (final b in blocks) {
+          if (spans.any((s) => b.start >= s.start && b.end <= s.end)) inside++;
+        }
+        for (final s in spans) {
+          if (!spans.any((o) => o != s && s.start >= o.start && s.end <= o.end)) {
+            us += s.end - s.start;
+          }
+        }
+        parts.add('$m x${spans.length}: $inside widgets ${(us / 1000).toStringAsFixed(1)} ms');
+      }
+      probeLog('${action.name}: subtrees ${parts.join(' | ')}');
     }
     final top = counts.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
