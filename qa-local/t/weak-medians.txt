@@ -1,0 +1,40 @@
+scroll gemara	ui_cpu_ms	dev 7702 [6783..8819] n=5	br 7564 [7174..8058] n=5	-2%
+scroll gemara	max_build_ms	dev 100 [96..166] n=5	br 100 [85..109] n=5	+0%
+scroll gemara	lag_run_ms	dev 33 [27..38] n=5	br 22 [16..29] n=5	-34%
+scroll gemara	ui_block_ms	dev 289 [201..382] n=5	br 250 [215..269] n=5	-13%
+scroll gemara	frames_over50	dev 441 [400..448] n=5	br 414 [404..453] n=5	-6%
+scroll gemara	content_ms	dev 40344 [39866..43215] n=5	br 40224 [38156..41719] n=5	-0%
+scroll gemara	cpu_ms	dev 122740 [115800..126490] n=5	br 119560 [116620..121100] n=5	-3%
+scroll gemara	max_raster_ms	dev 164 [148..187] n=5	br 155 [136..163] n=5	-6%
+scroll shulchan aruch	ui_cpu_ms	dev 9962 [8565..11129] n=5	br 8871 [8046..9120] n=5	-11%
+scroll shulchan aruch	max_build_ms	dev 100 [97..116] n=5	br 88 [80..186] n=5	-12%
+scroll shulchan aruch	lag_run_ms	dev 28 [24..39] n=5	br 26 [15..32] n=5	-5%
+scroll shulchan aruch	ui_block_ms	dev 280 [219..300] n=5	br 199 [167..228] n=5	-29%
+scroll shulchan aruch	frames_over50	dev 493 [464..529] n=5	br 479 [469..502] n=5	-3%
+scroll shulchan aruch	content_ms	dev 45560 [44367..47554] n=5	br 44704 [44335..45545] n=5	-2%
+scroll shulchan aruch	cpu_ms	dev 139420 [133900..143150] n=5	br 136140 [134650..136720] n=5	-2%
+scroll shulchan aruch	max_raster_ms	dev 151 [117..163] n=5	br 151 [113..162] n=5	-0%
+open gemara	ui_cpu_ms	dev 1055 [402..1240] n=5	br 363 [323..1097] n=5	-66%
+open gemara	max_build_ms	dev 74 [23..97] n=5	br 82 [14..112] n=5	+10%
+open gemara	lag_run_ms	dev 27 [4..42] n=5	br 35 [26..40] n=5	+32%
+open gemara	ui_block_ms	dev 175 [115..193] n=5	br 173 [119..208] n=5	-1%
+open gemara	frames_over50	dev 13 [13..15] n=5	br 14 [13..15] n=5	+8%
+open gemara	content_ms	dev 413 [320..460] n=5	br 409 [300..483] n=5	-1%
+open gemara	cpu_ms	dev 5420 [4540..5710] n=5	br 4610 [3850..5640] n=5	-15%
+open gemara	max_raster_ms	dev 113 [106..144] n=5	br 144 [95..166] n=5	+27%
+line click	ui_cpu_ms	dev 726 [210..938] n=5	br 190 [85..1061] n=5	-74%
+line click	max_build_ms	dev 6 [4..72] n=5	br 5 [4..6] n=5	-15%
+line click	lag_run_ms	dev 8 [7..19] n=5	br 6 [0..17] n=5	-16%
+line click	ui_block_ms	dev 103 [74..131] n=5	br 82 [22..178] n=5	-20%
+line click	frames_over50	dev 4 [4..4] n=5	br 4 [4..4] n=5	+0%
+line click	content_ms	dev 498 [459..544] n=5	br 442 [399..574] n=5	-11%
+line click	cpu_ms	dev 2180 [1380..2540] n=5	br 1310 [1120..2740] n=5	-40%
+line click	max_raster_ms	dev 100 [92..116] n=5	br 108 [81..147] n=5	+8%
+right click	ui_cpu_ms	dev 811 [380..938] n=5	br 483 [97..1000] n=5	-40%
+right click	max_build_ms	dev 10 [8..27] n=5	br 6 [5..6] n=5	-41%
+right click	lag_run_ms	dev 8 [4..16] n=5	br 17 [3..19] n=5	+116%
+right click	ui_block_ms	dev 46 [18..113] n=5	br 136 [20..191] n=5	+194%
+right click	frames_over50	dev 4 [4..4] n=5	br 4 [3..4] n=5	+0%
+right click	content_ms	dev 220 [198..274] n=5	br 210 [190..250] n=5	-5%
+right click	cpu_ms	dev 2250 [1620..2450] n=5	br 1600 [1270..2470] n=5	-29%
+right click	max_raster_ms	dev 102 [99..158] n=5	br 103 [91..144] n=5	+1%
