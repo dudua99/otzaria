@@ -273,7 +273,12 @@ class NavigateToNextTab extends TabsEvent {}
 
 class NavigateToPreviousTab extends TabsEvent {}
 
-class LoadTabs extends TabsEvent {}
+class LoadTabs extends TabsEvent {
+  /// כרטיסיות שכבר שוחזרו ([TabsBloc.loadSavedTabs]); null — שחזור מהסשן.
+  const LoadTabs([this.restored]);
+
+  final ({List<OpenedTab> tabs, int currentIndex})? restored;
+}
 
 /// ממפה נתיבי קבצים של הטאבים הפתוחים מתיקיית ספרייה ישנה לחדשה, אחרי
 /// העברת מיקום הספרייה, כדי שספרי PDF/DOCX פתוחים ייטענו מהמיקום החדש.

@@ -483,12 +483,26 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
     }
   });
 
+  /// האם [loadSavedTabs] מצא כרטיסיות בסשן השמור של החלון.
+  bool get hasSavedTabs => _hasSavedTabs;
+  bool _hasSavedTabs = false;
+
+  /// משחזר עכשיו את הסשן השמור, פעם אחת לחלון, ושולח אותו ל-[LoadTabs].
+  void loadSavedTabs() {
+    final restored = _restoreSavedTabs();
+    _hasSavedTabs = restored.tabs.isNotEmpty;
+    add(LoadTabs(restored));
+  }
+
+  // הטאבים והאינדקס מנורמלים יחד כדי לשמור על הטאב הפעיל.
+  ({List<OpenedTab> tabs, int currentIndex}) _restoreSavedTabs() =>
+      flattenRestoredSplits(
+        _repository.loadTabs(newRuntime: true),
+        currentIndex: _repository.loadCurrentTabIndex(),
+      );
+
   void _onLoadTabs(LoadTabs event, Emitter<TabsState> emit) {
-    // הטאבים והאינדקס מנורמלים יחד כדי לשמור על הטאב הפעיל.
-    final restored = flattenRestoredSplits(
-      _repository.loadTabs(newRuntime: true),
-      currentIndex: _repository.loadCurrentTabIndex(),
-    );
+    final restored = event.restored ?? _restoreSavedTabs();
     final tabs = restored.tabs;
     _separateHistorySlots(tabs, existingTabs: const []);
 

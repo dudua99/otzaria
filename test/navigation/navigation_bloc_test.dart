@@ -8,21 +8,8 @@ import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
 import 'package:otzaria/navigation/bloc/navigation_event.dart';
 import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/navigation/navigation_repository.dart';
-import 'package:otzaria/tabs/tabs_repository.dart';
-import 'package:otzaria/tabs/models/tab.dart' show OpenedTab;
 
 // ─── Fakes ───────────────────────────────────────────────────────────────────
-
-class _DummyTab extends OpenedTab {
-  _DummyTab() : super('dummy');
-
-  /// stub חסר state — אין מה לשכפל.
-  @override
-  OpenedTab clone() => this;
-
-  @override
-  Map<String, dynamic> toJson() => {'title': title};
-}
 
 class _FakeNavigationRepository implements NavigationRepository {
   bool libraryIsEmpty;
@@ -42,21 +29,6 @@ class _FakeNavigationRepository implements NavigationRepository {
   }
 }
 
-class _FakeTabsRepository implements TabsRepository {
-  final bool hasTabs;
-  _FakeTabsRepository({this.hasTabs = false});
-
-  @override
-  List<OpenedTab> loadTabs({bool newRuntime = false}) =>
-      hasTabs ? [_DummyTab()] : [];
-
-  @override
-  Future<void> flushPendingWrites() async {}
-
-  @override
-  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
-}
-
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 NavigationBloc _makeBloc({
@@ -64,7 +36,7 @@ NavigationBloc _makeBloc({
   bool hasTabs = false,
 }) => NavigationBloc(
   repository: _FakeNavigationRepository(libraryIsEmpty: libraryIsEmpty),
-  tabsRepository: _FakeTabsRepository(hasTabs: hasTabs),
+  hasSavedTabs: hasTabs,
 );
 
 // ─── Tests ───────────────────────────────────────────────────────────────────
@@ -137,7 +109,6 @@ void main() {
       final repository = _FakeNavigationRepository(libraryIsEmpty: true);
       final bloc = NavigationBloc(
         repository: repository,
-        tabsRepository: _FakeTabsRepository(),
       );
       addTearDown(bloc.close);
       await tester.pumpWidget(

@@ -8,7 +8,6 @@ import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/navigation/navigation_repository.dart';
 import 'package:otzaria/tabs/models/searching_tab.dart';
 import 'package:otzaria/tabs/models/tab.dart' show OpenedTab;
-import 'package:otzaria/tabs/tabs_repository.dart';
 
 import '../helpers/memory_settings_cache.dart';
 
@@ -42,17 +41,6 @@ class _FakeNavigationRepository implements NavigationRepository {
   Future<void> refreshLibrary() async {}
 }
 
-class _FakeTabsRepository implements TabsRepository {
-  @override
-  List<OpenedTab> loadTabs({bool newRuntime = false}) => [];
-
-  @override
-  Future<void> flushPendingWrites() async {}
-
-  @override
-  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
-}
-
 // ─── Tests ───────────────────────────────────────────────────────────────────
 
 Future<void> main() async {
@@ -71,7 +59,6 @@ Future<void> main() async {
       panes = StreamController<OpenedTab?>();
       bloc = NavigationBloc(
         repository: _FakeNavigationRepository(),
-        tabsRepository: _FakeTabsRepository(),
         activePaneStream: panes.stream,
       );
     });

@@ -176,7 +176,6 @@ class _FakeNavigationBloc extends NavigationBloc {
   _FakeNavigationBloc()
     : super(
         repository: _FakeNavigationRepository(),
-        tabsRepository: _FakeTabsRepository(),
       );
 
   final List<NavigationEvent> events = [];

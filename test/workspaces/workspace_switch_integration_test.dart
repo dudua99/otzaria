@@ -770,7 +770,7 @@ class _DialogHarness {
     tabs = TabsBloc(repository: tabsRepository);
     navigation = NavigationBloc(
       repository: NavigationRepository(),
-      tabsRepository: tabsRepository,
+      hasSavedTabs: tabsRepository.loadTabs().isNotEmpty,
       activePaneStream: tabs.stream.map((s) => s.activePane).distinct(),
     );
     workspace = WorkspaceBloc(

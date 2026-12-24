@@ -176,7 +176,7 @@ class TocTargetMenuHarness {
     );
     final navigation = NavigationBloc(
       repository: _NavigationRepository(),
-      tabsRepository: repository,
+      hasSavedTabs: repository.loadTabs().isNotEmpty,
     );
     final windows = RecordingTocWindowOpener();
     final previousWindows = WindowOpener.debugOverride;

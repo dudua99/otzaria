@@ -920,7 +920,6 @@ class _IgnoringNavigationBloc extends NavigationBloc {
   _IgnoringNavigationBloc()
     : super(
         repository: _NoLibraryNavigationRepository(),
-        tabsRepository: _NoTabsRepository(),
       );
 
   @override

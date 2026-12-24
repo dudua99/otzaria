@@ -282,7 +282,6 @@ Future<(TextBookTab, _TestTextBookBloc)> _pump(
           BlocProvider<NavigationBloc>(
             create: (_) => NavigationBloc(
               repository: NavigationRepository(),
-              tabsRepository: _TabsRepository(),
             ),
           ),
           BlocProvider<PersonalNotesBloc>.value(value: notes),

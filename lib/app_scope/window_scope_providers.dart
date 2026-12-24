@@ -138,7 +138,7 @@ class WindowScopeProviders extends StatelessWidget {
               final tab = initialTab;
               final group = takeInitialGroup?.call() ?? const <OpenedTab>[];
               if (group.isEmpty) {
-                bloc.add(LoadTabs());
+                bloc.loadSavedTabs();
                 if (tab != null) bloc.add(AddTab(tab));
               } else {
                 // העברה משמרת את הכרטיסיות הקיימות, כולל מופעים מסשן ישן.
@@ -166,20 +166,19 @@ class WindowScopeProviders extends StatelessWidget {
           ),
           BlocProvider<NavigationBloc>(
             create: (context) {
-              // הבנאי משחזר את כל הכרטיסיות השמורות סינכרונית (loadTabs) —
-              // נמדד כי זה רץ בתוך build, לפני שהמסך הראשי קיים.
+              // המסך הראשון לפי הסשן ש-TabsBloc כבר שחזר: שחזור שני היה
+              // מפענח ובונה שוב את כל הכרטיסיות השמורות, בתוך build.
+              final tabsBloc = context.read<TabsBloc>();
               final nav = StartupTimeline.instance.phaseSync(
                 'navigationBloc',
                 () =>
                     NavigationBloc(
                       repository: NavigationRepository(),
-                      tabsRepository: TabsRepository(window: tabsSession),
+                      hasSavedTabs: tabsBloc.hasSavedTabs,
                       // "חיפוש" ו"עיון" הם אותו עמוד טאבים; היישור לפי
                       // החלונית הפעילה שומר שהאייקון המודגש בסרגל יתאים
                       // למה שמוצג בפועל.
-                      activePaneStream: context
-                          .read<TabsBloc>()
-                          .stream
+                      activePaneStream: tabsBloc.stream
                           .map((tabsState) => tabsState.activePane)
                           .distinct(),
                     )..add(

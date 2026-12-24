@@ -63,7 +63,6 @@ class _FakeNavigationBloc extends NavigationBloc {
   _FakeNavigationBloc()
     : super(
         repository: _FakeNavigationRepository(),
-        tabsRepository: _FakeTabsRepository(),
       );
 
   @override

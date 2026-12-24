@@ -11,7 +11,6 @@ import 'package:otzaria/navigation/navigation_repository.dart';
 import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/tabs/models/searching_tab.dart';
 import 'package:otzaria/tabs/models/tab.dart' show OpenedTab;
-import 'package:otzaria/tabs/tabs_repository.dart';
 
 class NavigationBloc extends Bloc<NavigationEvent, NavigationState> {
   final NavigationRepository _repository;
@@ -23,9 +22,9 @@ class NavigationBloc extends Bloc<NavigationEvent, NavigationState> {
   /// הערך האחרון שנשלח ב-NavigateToScreen והסרגל מדגיש את האייקון הלא-נכון.
   NavigationBloc({
     required this._repository,
-    required TabsRepository tabsRepository,
+    bool hasSavedTabs = false,
     Stream<OpenedTab?>? activePaneStream,
-  }) : super(NavigationState.initial(tabsRepository.loadTabs().isNotEmpty)) {
+  }) : super(NavigationState.initial(hasSavedTabs)) {
     on<NavigateToScreen>(_onNavigateToScreen);
     on<CheckLibrary>(_onCheckLibrary);
     on<SyncScreenWithActivePane>(_onSyncScreenWithActivePane);

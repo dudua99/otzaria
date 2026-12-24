@@ -524,7 +524,7 @@ void main() {
       }
       final navigationBloc = NavigationBloc(
         repository: _FakeNavigationRepository(),
-        tabsRepository: TabsRepository(),
+        hasSavedTabs: TabsRepository().loadTabs().isNotEmpty,
       );
       addTearDown(historyBloc.close);
       addTearDown(navigationBloc.close);
