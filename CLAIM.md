@@ -6,3 +6,4 @@ next: fetch PR heads, review diffs
 
 heartbeat 2026-12-24T04:56:15Z: flutter 3.50.1 ready; PR #7939 new tests 36/36 pass. next: check zero-height regressions in line_scroll_controller for regular books; then #8144
 heartbeat 2026-12-24T04:58:45Z: #7939 reviewed (no conflicts new, analyze/format/ui_lint clean, probes: empty lines non-zero height, hidden lines not in visibleLines). next: fail-on-base + related suites, then #8144 review
+heartbeat 2026-12-24T05:01:47Z: #8144 new tests 29/29, analyze/format/ui_lint clean, no new conflicts with open PRs (3036 6220 6319 7528 7801 8046 8114 8118 8120). running: /tmp/runsuite.sh (test/text_book + test/data_providers, branch 7939 then base). next: fail-on-base both PRs, write prbody/rv24a-qa
