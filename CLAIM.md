@@ -10,3 +10,4 @@ done so far:
 - lead: HistoryView rebuilds the WHOLE list (ItemsListView + prepare over all history) once per resolved location (HistoryLocationResolver.notifyListeners in _resolve finally) -> N full rebuilds after opening history with N line-only rows
 next: finish setup, count builds when opening history with 200 rows; ledgers FILES.tsv/ACTIONS.tsv
 heartbeat: 2026-12-24T09:43:33Z first probe build+run running: bash /root/run1.sh (scenario integration_test/action_probe/findref_test.dart, 7 actions: find-ref open/typing/typing long/open result, history open 200 seeded rows, history typing, bookmarks open); scenario will be pushed to wip/fix-btn-findref
+heartbeat: 2026-12-24T09:58:35Z (loop)
