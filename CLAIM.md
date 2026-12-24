@@ -14,3 +14,4 @@ update 2026-12-24T10:11:46Z: wip/fix-btn-nav @ 270637051 (test 76b75d9e7 fails o
 update 2026-12-24T10:28:57Z: before-normal (dev, 5 launches) done: big book (מיקרופדיה תלמודית) search content 3522 cold / 2456 warm ms median; small 722/644. running after-normal (fix) 5 launches. next: weak runs, harness timing (getBookContent+split), ledgers, prbody.
 update 2026-12-24T10:41:28Z: after-normal done (big content 3522->2358 cold, 2456->1329 warm; rss -44MB). tool repair pushed perf/action-probe-btn c08c19a16. running after-weak (fix binary, --no-build, big only, 5 runs); then revert lib, before-weak (dev build).
 update: (correction) base suite run was interrupted; redo pending. running after-weak 5 runs.
+update 2026-12-24T10:56:17Z: merge-tree: no new conflicts vs #8120 #7528; #6220 same conflict set as dev. prbody draft in /root/ap/prbody (BODY/FILES/ACTIONS). after-weak 3/5 runs done; base suite rerun in clean worktree /root/w/navb.
