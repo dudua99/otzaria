@@ -19,3 +19,7 @@ heartbeat: 2026-12-24T05:51:52Z
 - win2 measured: Analyze job hook steps (3 dart run + dart test design) cold 77.5s -> 34s with .dart_tool/hooks_runner/shared cache restored (3x each). Plan: add the shards' cache step to Analyze (flutter_tests.yml, 5 lines, separate branch)
 - rejected: --experimental-faster-testing (94 vs 68s/100 files), -j6/-j8 (=j4), dart instead of dart run (moves hooks to first flutter test, net 0)
 next: branches + prbody/p24-ci-fix
+heartbeat: 2026-12-24T05:58:52Z
+- branches pushed: perf/ci-ui-lint-compile-once-p24-ci 27e199f61, perf/ci-analyze-hooks-cache-p24-ci af4fba47e (node --test .github/scripts: 354/354, pytest tool/ci 114 passed)
+- fork measurement run in progress: tmp/p24-ci-1 (actions run 51521426131), delete the branch after
+next: read run numbers, write prbody/p24-ci-fix, delete tmp/p24-ci-1
