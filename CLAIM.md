@@ -31,3 +31,5 @@ next: weak 2 launches each; Q3 run; prbody/btn-tabs2-fix
 heartbeat: 2026-12-24T11:51:05Z measurement running (n-*.tsv in /root/scen); first launch rebuilds after: 3 tabs 3,441 / 15 tabs 2,766 / 40 tabs 3,757
 heartbeat: 2026-12-24T12:08:12Z (loop)
 heartbeat: 2026-12-24T12:23:14Z (loop)
+interrupted: 2026-12-24T12:45Z the 5-hour usage limit stopped the run (12:04Z), its container is gone
+next: read the HANDOVER paragraph in notes/btn-tabs2.md (cloud-notes), then continue with what it lists as left
