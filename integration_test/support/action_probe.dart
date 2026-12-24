@@ -26,7 +26,14 @@ import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:hive_ce/hive.dart';
+import 'package:otzaria/data/data_providers/hive_data_provider.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/tour/models/live_tip.dart';
+import 'package:otzaria/tour/models/tour_steps.dart';
 import 'package:path/path.dart' as p;
+
+import 'perf_fixture.dart' show PerfFixture;
 
 import 'perf_recorder.dart' show frameBuildEpochUs;
 
@@ -60,7 +67,8 @@ class ProbeContext {
   BuildContext get appContext => tester.element(find.byType(App));
   TabsBloc get tabs => appContext.read<TabsBloc>();
 
-  Future<void> tap(Finder finder) => tester.tap(finder.first, warnIfMissed: false);
+  Future<void> tap(Finder finder) =>
+      tester.tap(finder.first, warnIfMissed: false);
 
   Future<void> rightClick(Finder finder) => tester.tap(
     finder.first,
@@ -71,9 +79,15 @@ class ProbeContext {
   Future<void> enterText(Finder finder, String text) =>
       tester.enterText(finder.first, text);
 
-  Future<void> key(LogicalKeyboardKey key, {bool control = false}) async {
+  Future<void> key(
+    LogicalKeyboardKey key, {
+    bool control = false,
+    bool shift = false,
+  }) async {
     if (control) await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    if (shift) await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
     await tester.sendKeyEvent(key);
+    if (shift) await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
     if (control) await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
   }
 
@@ -155,8 +169,15 @@ class _Frames {
 
 /// CPU, memory and I/O of the process and its children, from /proc.
 class ProcSnapshot {
-  ProcSnapshot._(this.cpuMs, this.rssKb, this.readBytes, this.writeBytes,
-      this.syscr, this.syscw, this.ctxSwitches);
+  ProcSnapshot._(
+    this.cpuMs,
+    this.rssKb,
+    this.readBytes,
+    this.writeBytes,
+    this.syscr,
+    this.syscw,
+    this.ctxSwitches,
+  );
 
   final double cpuMs;
   final int rssKb;
@@ -266,15 +287,44 @@ class ProbeSample {
   String? error;
 
   static const columns = [
-    'action', 'phase', 'rep', 'reaction_ms', 'content_ms', 'quiet_ms',
-    'ui_block_ms', 'frames', 'frames_over16', 'frames_over50', 'rebuilds',
-    'cpu_ms', 'rss_mb', 'read_kb', 'write_kb', 'syscr', 'syscw', 'error',
+    'action',
+    'phase',
+    'rep',
+    'reaction_ms',
+    'content_ms',
+    'quiet_ms',
+    'ui_block_ms',
+    'frames',
+    'frames_over16',
+    'frames_over50',
+    'rebuilds',
+    'cpu_ms',
+    'rss_mb',
+    'read_kb',
+    'write_kb',
+    'syscr',
+    'syscw',
+    'error',
   ];
 
   List<Object?> get row => [
-    action, phase, repetition, _f(reactionMs), _f(contentMs), _f(quietMs),
-    _f(uiBlockMs), frames, over16, over50, rebuilds ?? '', _f(cpuMs),
-    (rssKb / 1024).toStringAsFixed(1), readKb, writeKb, syscr, syscw,
+    action,
+    phase,
+    repetition,
+    _f(reactionMs),
+    _f(contentMs),
+    _f(quietMs),
+    _f(uiBlockMs),
+    frames,
+    over16,
+    over50,
+    rebuilds ?? '',
+    _f(cpuMs),
+    (rssKb / 1024).toStringAsFixed(1),
+    readKb,
+    writeKb,
+    syscr,
+    syscw,
     error ?? '',
   ];
 
@@ -334,8 +384,8 @@ Future<ProbeSample> measureAction(
       await Future<void>.delayed(const Duration(milliseconds: 300));
       final now = DateTime.now().microsecondsSinceEpoch;
       final cpu = ProcSnapshot.take().cpuMs;
-      final noFrames = now - frames.lastFrameUs >= 300000 ||
-          frames.lastFrameUs < t0;
+      final noFrames =
+          now - frames.lastFrameUs >= 300000 || frames.lastFrameUs < t0;
       if (noFrames &&
           !SchedulerBinding.instance.hasScheduledFrame &&
           cpu - cpuMark < 15) {
@@ -381,12 +431,10 @@ Future<ProbeSample> measureAction(
   sample.over50 = after0.where((f) => f.totalSpan.inMilliseconds > 50).length;
   final maxBuild = after0.fold<int>(
     0,
-    (m, f) => f.buildDuration.inMicroseconds > m
-        ? f.buildDuration.inMicroseconds
-        : m,
+    (m, f) =>
+        f.buildDuration.inMicroseconds > m ? f.buildDuration.inMicroseconds : m,
   );
-  sample.uiBlockMs =
-      (lag.maxGapUs > maxBuild ? lag.maxGapUs : maxBuild) / 1000;
+  sample.uiBlockMs = (lag.maxGapUs > maxBuild ? lag.maxGapUs : maxBuild) / 1000;
   sample.cpuMs = after.cpuMs - before.cpuMs;
   sample.rssKb = after.rssKb;
   sample.readKb = (after.readBytes - before.readBytes) ~/ 1024;
@@ -405,9 +453,8 @@ Map<String, double> _threadCpu() {
       final name = File('${t.path}/comm').readAsStringSync().trim();
       final stat = File('${t.path}/stat').readAsStringSync();
       final f = stat.substring(stat.lastIndexOf(')') + 2).split(' ');
-      final ms = (int.parse(f[11]) + int.parse(f[12])) *
-          1000 /
-          ProcSnapshot._ticks;
+      final ms =
+          (int.parse(f[11]) + int.parse(f[12])) * 1000 / ProcSnapshot._ticks;
       out[name] = (out[name] ?? 0) + ms;
     } catch (_) {}
   }
@@ -469,10 +516,10 @@ void runActionProbe(List<ProbeAction> actions) {
     final warm = int.parse(_env('ACTION_PROBE_WARM', '3'));
     final idle = int.parse(_env('ACTION_PROBE_IDLE', '0'));
     final countBuilds = _env('ACTION_PROBE_COUNT_BUILDS', '0') == '1';
-    final only = _env('ACTION_PROBE_ONLY', '')
-        .split(',')
-        .where((s) => s.isNotEmpty)
-        .toSet();
+    final only = _env(
+      'ACTION_PROBE_ONLY',
+      '',
+    ).split(',').where((s) => s.isNotEmpty).toSet();
     final calibration = calibrationMs();
     final sink = out.openWrite(mode: FileMode.append);
     void log(String line) {
@@ -480,6 +527,7 @@ void runActionProbe(List<ProbeAction> actions) {
       print('[action-probe] $line');
     }
 
+    await _prepareData();
     final launchClock = Stopwatch()..start();
     app.main(const <String>[]);
     final c = ProbeContext(tester);
@@ -490,15 +538,19 @@ void runActionProbe(List<ProbeAction> actions) {
       timeout: const Duration(minutes: 3),
     );
     await DataRepository.instance.library;
-    log('app up in ${launchClock.elapsedMilliseconds} ms, '
-        'calibration ${calibration.toStringAsFixed(1)} ms, '
-        'library ${await AppPaths.getLibraryPath()}');
+    log(
+      'app up in ${launchClock.elapsedMilliseconds} ms, '
+      'calibration ${calibration.toStringAsFixed(1)} ms, '
+      'library ${await AppPaths.getLibraryPath()}',
+    );
     // Deferred warm-ups of the launch must not fall into the first action.
     await Future<void>.delayed(const Duration(seconds: 10));
     await c.settle(timeout: const Duration(seconds: 30));
 
     if (await out.length() == 0) {
-      sink.writeln(['calibration_ms', ...ProbeSample.columns].join('\t'));
+      sink.writeln(
+        ['cpu', 'run', 'calibration_ms', ...ProbeSample.columns].join('\t'),
+      );
     }
     for (final action in actions) {
       if (only.isNotEmpty && !only.contains(action.name)) continue;
@@ -512,12 +564,19 @@ void runActionProbe(List<ProbeAction> actions) {
           countBuilds: counting,
         );
         sink.writeln(
-          [calibration.toStringAsFixed(1), ...sample.row].join('\t'),
+          [
+            _env('ACTION_PROBE_CPU', 'normal'),
+            _env('ACTION_PROBE_RUN', '1'),
+            calibration.toStringAsFixed(1),
+            ...sample.row,
+          ].join('\t'),
         );
-        log('${action.name} ${sample.phase}#$rep '
-            'reaction=${sample.reactionMs} content=${sample.contentMs} '
-            'quiet=${sample.quietMs} block=${sample.uiBlockMs} '
-            'cpu=${sample.cpuMs} ${sample.error ?? ''}');
+        log(
+          '${action.name} ${sample.phase}#$rep '
+          'reaction=${sample.reactionMs} content=${sample.contentMs} '
+          'quiet=${sample.quietMs} block=${sample.uiBlockMs} '
+          'cpu=${sample.cpuMs} ${sample.error ?? ''}',
+        );
         await sink.flush();
       }
     }
@@ -534,4 +593,51 @@ void runActionProbe(List<ProbeAction> actions) {
     log('done');
     exit(0);
   });
+}
+
+/// Points the app at its data: the real library prepared by the runner
+/// (settings seeded here), or the synthetic library of [PerfFixture].
+Future<void> _prepareData() async {
+  final root = _env('ACTION_PROBE_DATA_ROOT', '');
+  if (root.isEmpty) return;
+  if (_env('ACTION_PROBE_DATA', 'real') == 'synthetic') {
+    final home = Platform.environment['HOME']!;
+    await PerfFixture(
+      Directory(p.join(home, 'synthetic')),
+    ).prepare(preparationOnly: true);
+    return;
+  }
+  final settings = await Hive.openBox<dynamic>(HiveCache.keyName, path: root);
+  try {
+    await settings.putAll({
+      'settings_initialized': true,
+      SettingsRepository.keyLibraryPath: p.join(root, 'books'),
+      SettingsRepository.keyLibraryFolderName: '',
+      SettingsRepository.keyIndexPath: p.join(root, 'index'),
+      SettingsRepository.keySettingsLanguage: 'he',
+      SettingsRepository.keyOfflineMode: true,
+      SettingsRepository.keyAutoUpdateIndex: false,
+      SettingsRepository.keyIndexUpdateMode: 'off',
+      SettingsRepository.keySoftwareAndBookUpdatesEnabled: false,
+      SettingsRepository.keyAutoSync: false,
+      SettingsRepository.keyIsFullscreen: false,
+      SettingsRepository.keyAppCrashReportMode: 'never',
+      SettingsRepository.keyFollowSystemTheme: false,
+      SettingsRepository.keyDarkMode: false,
+      'key-auto-backup-frequency': 'none',
+      TourSteps.statusKey: TourSteps.completed,
+      'ad_popup_dont_show_again': true,
+      LiveTipStorage.resolvedTipsKey: LiveTipStorage.encode(
+        LiveTipId.values.toSet(),
+      ),
+      'window_bounds_left': 0.0,
+      'window_bounds_top': 0.0,
+      'window_bounds_width': 1280.0,
+      'window_bounds_height': 800.0,
+      'window_is_maximized': false,
+    });
+  } finally {
+    await settings.close();
+  }
+  AppPaths.configureDataRootPathForProcess(root);
 }
