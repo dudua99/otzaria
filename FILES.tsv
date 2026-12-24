@@ -9,7 +9,7 @@ lib/divine_names/models/divine_name_forms.dart	182	no	-
 lib/divine_names/models/divine_name_spans.dart	120	no	-
 lib/divine_names/repository/divine_names_repository.dart	113	no	-
 lib/divine_names/utils/divine_name_markers.dart	186	no	-
-lib/text_book/view/combined_view/combined_book_screen.dart	4455	no	-
+lib/text_book/view/combined_view/combined_book_screen.dart	4455	partial	read: 400-420, 919-1100, 1420-1530, 2490-2630, 4430-4455 (selection state, listener, clear paths): every value reset next to exitSelectionMode is a ValueNotifier or read only in handlers -> the guard loses no rebuild that showed something
 lib/text_book/view/reader_line/reader_line_item.dart	132	no	-
 lib/text_book/view/reader_line/reader_line_render.dart	643	no	-
 lib/text_book/view/reader_line/reader_line_spec.dart	478	no	-
@@ -23,7 +23,7 @@ lib/text_book/view/selection/selected_text_drag.dart	607	no	-
 lib/text_book/view/selection/selected_text_print.dart	200	no	-
 lib/text_book/view/selection/selection_persistence.dart	20	no	-
 lib/text_book/view/selection/selection_sync_controller.dart	72	no	-
-lib/text_book/view/selection/text_selection_manager.dart	48	no	-
+lib/text_book/view/selection/text_selection_manager.dart	48	yes	exitSelectionMode notified without a change on every click -> full reader rebuild (FIXED fd68bff32); only listener CombinedView._onSelectionModeChanged
 lib/text_book/view/splited_view/splited_view_screen.dart	719	no	-
 lib/text_book/view/strategies/page_shape_strategy.dart	30	no	-
 lib/text_book/view/strategies/split_view_strategy.dart	29	no	-
