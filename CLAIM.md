@@ -36,3 +36,4 @@ heartbeat: 2026-12-24T16:09:20Z (99-U1)
 - Harness on that path (wip btn-comm3/eq2_*.tsv, comm3_equality_rows_test.dart): 241 clicks (230 rows): identical links; reads dev 230 -> fix 0; בראשית 590 ms median per row click (normal) -> 0.
 - Probe scenario integration_test/action_probe/comm3_tab_test.dart 'verse click in commentators pane' works (combined tab book+commentators tab, nav opened, פרק א, rows). Running /tmp/w/tools/run_sets.sh (wip copy) dev/fix x normal/weak x 5 launches.
 next: medians -> BODY numbers; C (comm3_c_test.dart, reader2 vs its base); D instrumentation.
+heartbeat: 2026-12-24T16:23:13Z (loop; probe build+run running: /tmp/w/probe1.log)
