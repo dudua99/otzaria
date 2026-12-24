@@ -16,3 +16,8 @@ done so far:
  - links_test + multi_select_test: 178 pass on branch (incl. #8193 behaviour tests + new input tests x TargetPlatformVariant.all)
  - running: profile builds of /tmp/w/dev (dev) and /tmp/w/wt (branch) with xdo300 scenario (/tmp/w/build.sh); scripts from wip/qa2-btn-click300
 next: 200 real xdotool double clicks weak dev vs branch (run.sh <wt> <tag> weak 100, twice each), then normal, then related suites, prbody
+2026-12-24T21:10:29Z progress:
+wip: wip/fix-btn-click300d (code: tests fdfe95a66 + change 5be6b80d0 on branch perf/first-tap-serial-btn-click300d, not pushed yet; merge with #8046 head 6a110a34d clean)
+ - running: real xdotool double clicks weak: dev 100 / branch 100 / dev 100 / branch 100 (/tmp/w/chain.sh, run.sh from wip/qa2-btn-click300); dev-weak1 partial 41 ok / 4 lost
+ - running: related suites (101 files) on branch; new tests on dev (expected failures)
+next: collect xdo results -> prbody/btn-click300d-fix (BODY draft ready)
