@@ -8,12 +8,12 @@ Area: lib/library, empty_library, external_catalog, attached_libraries, user_con
 Measured (action probe perf/action-probe-btn @ 7bdcdab4a, scenario library_test.dart in this branch, real library v44 + index, normal = 4 cores, weak = 40% of one core; no GPU):
 | action | normal warm reaction / content / ui_block ms | weak warm reaction / content / ui_block ms | widgets built |
 |---|---|---|---|
-| library open from an open book | 94 / 586 / 47 | WEAK1 | 3,179 |
-| folder single click (preview on) | 118 / 494 / 33 | WEAK2 | 1,513 |
-| 'פתח תיקייה' | 109 / 512 / 42 | WEAK3 | 4,032 |
-| home button | 117 / 117 / 83 | WEAK4 | 6,114 |
-| filter typing 'משנה ברורה' (250 ms debounce by design) | 160 / ~530-640 / 53 | WEAK5 | - |
-| book single click | 120 / - / 27 | WEAK6 | - |
+| library open from an open book | 94 / 586 / 47 | 1889 / 2589 / 269 | 3,179 |
+| folder single click (preview on) | 118 / 494 / 33 | 1906 / 1906 / 85 | 1,513 |
+| 'פתח תיקייה' | 109 / 512 / 42 | 2279 / 2279 / 108 | 4,032 |
+| home button | 117 / 117 / 83 | 1891 / 1891 / 197 | 6,114 |
+| filter typing 'משנה ברורה' (250 ms debounce by design) | 160 / ~530-640 / 53 | 2081 / 2081 / 186 | - |
+| book single click | 120 / - / 27 | 2195 / - / 222 | - |
 
 A/B of the folder click (sel-base.tsv vs sel-nodt.tsv, 3 launches each, cold + 3 warm):
 | | dev | without the double-tap recognizer |
@@ -31,3 +31,5 @@ Where (code, dev b872addec):
 Proposed fix (not written): a small wrapper that lets the tile's own onTap fire at once and detects the second tap itself (Listener on pointer up: same pointer kind, ≤ kDoubleTapTimeout, ≤ kDoubleTapSlop, ≥ kDoubleTapMinTime), calling open in a microtask so select runs first; used by all three places. Test: a widget test that counts SelectCategoryForPreview/NavigateToCategory after tester.tap (no pump of 300 ms) — fails on dev, passes after. One wrapper instead of three recognizers → about zero net lines.
 
 Rejected / fine (numbers above): library open, 'פתח תיקייה' and filter typing reach content after ~5 frames of software drawing (≈100 ms each here) with no async step in their chains (_openCategory is sync; the filter debounce of 250 ms is deliberate, ed841a929; the book-name query runs in a worker with a reused catalog).
+
+(weak: reaction/content are dominated by software drawing on 40% of one core; the double-tap wait is inside them too — on weak the folder click shows content in the first frame at ~1.9 s because a single llvmpipe frame takes longer than the 300 ms timer.)
