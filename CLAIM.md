@@ -11,3 +11,4 @@ next: getBooksByCategory 1+4N (db_read_worker byCategory includeRelations; book_
 progress 2026-12-24T05:30:58Z: WIN found + implemented. wip: wip/fix-p24-sql fe88a47495 (9dfc3336b6 test fails on dev, fe88a47495 fix: LinkQueries.sq selectCommentatorsByBook JOIN->CROSS JOIN connection_type). Root: v44 has no sqlite_stat1 row for idx_link_type -> planner scans all commentary links. App SQLite (harness test/tmp_cbb_test.dart, not committed): 210 books 71.1s -> 0.48s summed medians, results JSON identical; worst book 382 389->98ms.
 running: flutter test -j 4 test/migration test/data_providers (log /tmp/w/suite.log)
 next: suite result, ui_lint/analyze, merge-tree vs open PRs, write prbody/p24-sql-fix
+done: prbody/p24-sql-fix 2a9087ffc1d766c9798347b955a0928df534ab12 (2026-12-24T05:36:16Z); branch wip/fix-p24-sql fe88a47495
