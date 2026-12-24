@@ -1,0 +1,9 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+weak	1	186.3	close tab 15	cold	0	2289.6	2289.6	8617.8	208.1	5	5	5		2480.0	771.6	0	44	13913	5127	
+weak	1	186.3	close tab 15	warm	1	1900.8	1900.8	4637.6	598.0	3	3	3		1570.0	777.4	0	64	5250	1857	
+weak	1	186.3	close tab 15	warm	2	2286.7	2286.7	4589.9	116.5	3	3	3		1690.0	783.6	0	32	5785	2064	
+weak	1	186.3	close tab 15	builds	3	2001.8	2001.8	6289.9	193.9	3	3	3	3301	1590.0	790.1	0	68	10619	4265	
+weak	1	186.3	close tab 40	cold	0	2497.7	2497.7		294.6	3	3	3		2480.0	786.7	0	80	30496	13115	
+weak	1	186.3	close tab 40	warm	1	2311.7	2311.7	13989.3	227.6	3	3	3		2280.0	789.1	0	52	27078	11573	
+weak	1	186.3	close tab 40	warm	2	2576.9	2576.9	13755.9	295.0	3	3	3		2280.0	790.1	0	80	26010	11124	
+weak	1	186.3	close tab 40	builds	3	2286.6	2286.6		331.6	3	3	3	5774	2550.0	792.7	0	100	30557	13157	
