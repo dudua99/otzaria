@@ -321,7 +321,7 @@ WAIT-MAINT(22.12 CAUSE FOUND: FrankRuehl DP has empty glyphs for U+05F3/U+05F4; 
 DONE 7923 bug (21.12 NEW in 0.9.99 — group repeated personal-import errors per book + message the user can read. Read notes/7923.md FIRST. FIX.md flow; no new setting. Result prbody/7923-fix.)
 DONE(21.12 14:45 READY prbody/7922-fix feat/tools-group-leave-on-background-tap-7922 @ 47f194040 → 7922 qa) 7922 feature (21.12 NEW in 0.9.99 — tap on empty background leaves a tools/plugins folder. Read notes/7922.md FIRST. FIX.md flow; no new setting. Result prbody/7922-fix.)
 WAIT-MAINT(21.12 removed ON PURPOSE in e55d55b14a (multi-window step 1, 15.09): Jump List "טאבים פתוחים" → "חלון חדש"; decide restore or answer) 7933 feature (21.12 NEW in 0.9.99 — taskbar right-click no longer lists open tabs; notes/in/7933.md)
-WAIT-LOCAL(24.12 reproduced: a filter or site error counted as no network; branch fix/installer-offline-false-negative-7934, local QA) 7934 bug (21.12 NEW in 0.9.99 — 0.9.99 starts in offline mode; notes/in/7934.md)
+DONE(24.12 PR #8164) 7934 bug (21.12 NEW in 0.9.99 — 0.9.99 starts in offline mode; notes/in/7934.md)
 DONE 7924 bug (21.12 NEW in 0.9.99 — headings (כותרות) import fails for a personal book stored in the DB. Read notes/7924.md FIRST. FIX.md flow; no new setting; NEVER commit pubspec.lock unless pubspec.yaml also changes. Result prbody/7924-fix.)
 DONE 7925 bug (21.12 NEW in 0.9.99 — parallel-edition toolbar button shows the PDF icon for a non-built-in edition. Read notes/7925.md FIRST. FIX.md flow; no new setting. Result prbody/7925-fix.)
 DONE 7926 feature (21.12 NEW in 0.9.99 — hover preview for the "הערות" entry of the right-click commentators menu, like #7203. Read notes/7926.md FIRST. FIX.md flow; no new setting. Result prbody/7926-fix.)
