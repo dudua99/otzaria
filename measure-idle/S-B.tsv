@@ -1,0 +1,4 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	99.6	scroll gemara	cold	0	625.6	40238.0		105.8	229	229	229		103700.0	1043.9	50048	943272	141621	76430		105.8	41119.7	21.8	61.8	0.0	4076.1	7.2	126.7	1
+weak	1	93.8	scroll gemara	cold	0	389.9	77962.1		115.0	185	185	185		124030.0	1028.4	73888	2001380	224459	149672	content not found	115.0	15472.9	3.5	0.0	0.0	4830.5	10.8	141.0	1
+weak	1	96.8	scroll gemara	cold	0	201.4	40260.8		51.6	255	255	255		107320.0	1047.5	4	1064448	144828	80985		51.6	32915.8	3.3	25.2	0.0	3913.5	6.9	124.0	0

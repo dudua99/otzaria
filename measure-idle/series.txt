@@ -1,0 +1,7 @@
+B1   [action-probe] 16:29:43.305 indexing idle 40s: 17 -> 452
+C1   [action-probe] 16:31:00.012 indexing idle 40s: 17 -> 427
+B2   [action-probe] 16:32:17.862 indexing idle 40s: 17 -> 290
+C2   [action-probe] 16:34:11.330 indexing idle 40s: 17 -> 298
+B3   [action-probe] 16:36:09.590 indexing idle 40s: 17 -> 456
+C3   [action-probe] 16:37:26.362 indexing idle 40s: 17 -> 448
+SERIES_DONE
