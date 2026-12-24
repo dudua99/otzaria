@@ -48,8 +48,8 @@ Future<void> _selection(ProbeContext c, String title) async {
     );
   }
   await c.waitFor(
-    () => _tileCheckbox('רש"י על בראשית').evaluate().isNotEmpty,
-    'rashi tile',
+    () => _tileCheckbox(_pick).evaluate().isNotEmpty,
+    'commentator tile',
   );
   await c.settle();
 }
@@ -58,6 +58,23 @@ Finder _tileCheckbox(String title) => find.descendant(
   of: find.byWidgetPredicate((w) => w is NavTreeTile && w.title == title),
   matching: find.byType(Checkbox),
 );
+
+const _pick = 'תרגום אונקלוס על בראשית';
+Finder _byTypeName(String name) =>
+    find.byWidgetPredicate((w) => w.runtimeType.toString() == name);
+
+Future<void> _viewMenu(ProbeContext c, String title) async {
+  await _book(c, title);
+  await c.tap(find.byTooltip('בחר תצוגה').first);
+  await c.settle();
+}
+
+Future<void> _backToSide(ProbeContext c) async {
+  await c.tap(find.byTooltip('בחר תצוגה').first);
+  await c.settle();
+  await c.tap(find.text('מפרשים בצד').last);
+  await c.settle();
+}
 
 List<String> _before = const [];
 int _firstVisible = -1;
@@ -75,11 +92,10 @@ final actions = <ProbeAction>[
       await _selection(c, 'בראשית');
       _before = List.of(_state(c)?.activeCommentators ?? const []);
     },
-    act: (c) => c.tap(_tileCheckbox('רש"י על בראשית')),
+    act: (c) => c.tap(_tileCheckbox(_pick)),
     expect: (c) {
       final now = _state(c)?.activeCommentators ?? const [];
-      return now.contains('רש"י על בראשית') !=
-              _before.contains('רש"י על בראשית')
+      return now.contains(_pick) != _before.contains(_pick)
           ? find.byType(CommentatorsSelectionPanel)
           : _never();
     },
@@ -106,9 +122,23 @@ final actions = <ProbeAction>[
     },
   ),
   ProbeAction(
-    'scroll with panel open',
+    'scroll all commentators',
     setup: (c) async {
-      await _panel(c, 'בראשית');
+      await _selection(c, 'בראשית');
+      if ((_state(c)?.activeCommentators.length ?? 0) < 20) {
+        await c.tap(
+          find.descendant(
+            of: find.byWidgetPredicate(
+              (w) => w is NavTreeTile && w.title == 'הצג את כל המפרשים',
+            ),
+            matching: find.byType(Checkbox),
+          ),
+        );
+        await c.settle();
+      }
+      final back = find.byTooltip('חזרה למפרשים');
+      if (back.evaluate().isNotEmpty) await c.tap(back.first);
+      await c.settle();
       final s = _state(c);
       _firstVisible = s == null || s.visibleIndices.isEmpty
           ? -1
@@ -133,19 +163,17 @@ final actions = <ProbeAction>[
   ),
   ProbeAction(
     'open commentary tab',
-    setup: (c) => _panel(c, 'בראשית'),
-    act: (c) => c.tap(find.byTooltip('פתח כרטיסיית מפרשים').first),
+    setup: (c) => _viewMenu(c, 'בראשית'),
+    act: (c) => c.tap(find.text('פתח כרטיסיית מפרשים').last),
     expect: (c) =>
         c.tabs.state.tabs.length > 1 ? find.byType(MaterialApp) : _never(),
   ),
   ProbeAction(
-    'page shape',
-    setup: (c) => _book(c, 'ברכות'),
-    act: (c) => c.tap(find.byTooltip('צורת הדף').first),
-    expect: (c) => find.byWidgetPredicate(
-      (w) => const {'PageShapeScreen', 'TalmudDafView'}
-          .contains(w.runtimeType.toString()),
-    ),
+    'columns view',
+    setup: (c) => _viewMenu(c, 'בראשית'),
+    act: (c) => c.tap(find.text('תצוגת טורים').last),
+    expect: (c) => _byTypeName('PageShapeScreen'),
+    reset: (c) => _backToSide(c),
   ),
 ];
 

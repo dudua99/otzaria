@@ -1,0 +1,58 @@
+file	lines	read	what was found
+lib/services/commentary_service.dart	454	yes	read whole (me): groupConsecutiveLinksAsync -> Isolate.run above 80 links (candidate A, measured: sync 0.08 ms vs isolate 0.55 ms; rejected, < 1 ms); #8118 (ours) touches the file
+lib/services/target_line_links_service.dart	426	yes	read whole (me): one getBookLinksInRange per target line, LRU 256, hover prefetch 150 ms; fine
+lib/text_book/view/commentators_tab_screen.dart	1623	yes (sweep agent, all lines)	sweep: every selectedIndex change reloads links of the whole chapter (up to 3000 lines) even in the same chapter; in #8144 #8046 #7528 -> next
+lib/text_book/view/page_shape/page_shape_commentary_font_slider.dart	76	yes (sweep agent, all lines)	sweep: onChangeEnd saves/bumps even when unchanged
+lib/text_book/view/page_shape/page_shape_screen.dart	3527	yes (sweep agent, all lines)	sweep: column change persists config -> Settings.changes -> second full _loadConfiguration + second RefreshLinksForCurrentWindow (unverified at runtime); getBookLinkTargetsSummary twice per column; getBookToc per pane only for the scrollbar label; per-pane work on every bloc emission. File in #6319 #3036 -> next
+lib/text_book/view/page_shape/page_shape_settings_panel.dart	942	yes (sweep agent, all lines)	sweep: _buildCommentatorMenuData 4x per build; highlight toggle rewrites the commentator config (another screen reload)
+lib/text_book/view/page_shape/simple_text_viewer.dart	4430	yes (sweep agent, all lines)	sweep: per-pane HardwareKeyboard handler; selection change without debounce ends in whole-viewer setState; right click setState on whole viewer. File in #8114 #7939 #3036 -> next
+lib/text_book/view/page_shape/utils/commentary_anchor_links.dart	45	yes (sweep agent, all lines)	-
+lib/text_book/view/page_shape/utils/commentary_sync_helper.dart	209	yes (sweep agent, all lines)	sweep: isHeaderLine builds a RegExp per call (per pane per scroll frame)
+lib/text_book/view/page_shape/utils/page_shape_commentary_selection.dart	354	yes (sweep agent, all lines)	sweep: base64/json decode re-run per call, several calls per build
+lib/text_book/view/page_shape/utils/page_shape_default_commentators.dart	105	yes (sweep agent, all lines)	sweep: fetchDefaults DB read, no cache, twice per config load
+lib/text_book/view/page_shape/utils/page_shape_notes_column.dart	38	yes (sweep agent, all lines)	sweep: full content scan per rebuild
+lib/text_book/view/page_shape/utils/page_shape_pane_sizes.dart	47	yes (sweep agent, all lines)	-
+lib/text_book/view/page_shape/utils/page_shape_plugin_api.dart	105	yes (sweep agent, all lines)	-
+lib/text_book/view/page_shape/utils/page_shape_settings_manager.dart	684	yes (sweep agent, all lines)	sweep: saveConfiguration writes 2 keys -> 2 change events
+lib/text_book/view/page_shape/utils/super_commentary_links.dart	257	yes (sweep agent, all lines)	sweep: ensureLoaded chains a future per bloc emission
+lib/tzurat_hadaf/bloc/talmud_daf_bloc.dart	129	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/bloc/talmud_daf_event.dart	31	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/bloc/talmud_daf_state.dart	68	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/models/daf_reader_actions.dart	274	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/models/daf_reader_geometry.dart	50	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/models/fixed_page_presentation.dart	80	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/models/fixed_page_session.dart	299	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/models/talmud_daf_ref.dart	91	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/repository/daf_commentary_repository.dart	290	yes (sweep agent, all lines)	sweep: segment() resolves sources sequentially, no cache
+lib/tzurat_hadaf/repository/daf_divine_names.dart	232	yes (sweep agent, all lines)	sweep: getBookByTitle twice per title on miss
+lib/tzurat_hadaf/repository/daf_selection_sources.dart	208	yes (sweep agent, all lines)	sweep: getLineHeRef per line per call
+lib/tzurat_hadaf/repository/daf_source_coverage.dart	804	yes (sweep agent, all lines)	sweep: coveredDafSelection loads pages twice per call
+lib/tzurat_hadaf/repository/fixed_page_layout_export.dart	379	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/repository/fixed_page_preferences.dart	48	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/repository/integrated_page_database.dart	719	yes (sweep agent, all lines)	sweep: _readyEdition sub-query + SHA-256 per page load (unmeasured)
+lib/tzurat_hadaf/repository/integrated_page_reader.dart	283	yes (sweep agent, all lines)	sweep: isolate round trip per request incl. checkVersion
+lib/tzurat_hadaf/repository/talmud_daf_availability.dart	309	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/repository/talmud_daf_fonts.dart	448	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/repository/talmud_daf_repository.dart	626	yes (sweep agent, all lines)	sweep: cache hit still does a checkVersion isolate hop
+lib/tzurat_hadaf/utils/daf_page_text_profile.dart	557	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/utils/fixed_page_source_index.dart	108	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/utils/talmud_daf_index_map.dart	208	yes (sweep agent, all lines)	sweep: index map rebuilt per navigation
+lib/tzurat_hadaf/utils/talmud_daf_locator.dart	230	yes (sweep agent, all lines)	sweep: rebuilds TalmudDafIndexMap per locate
+lib/tzurat_hadaf/view/daf_highlights.dart	1244	yes (sweep agent, all lines)	sweep: whole highlight spec rebuilt on every TextBookBloc/PersonalNotesBloc emission, equality checked only after
+lib/tzurat_hadaf/view/daf_print.dart	449	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/view/daf_print_range.dart	114	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/view/daf_print_vector.dart	534	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/view/daf_selection_actions.dart	1006	yes (sweep agent, all lines)	sweep: Ctrl+C recomputes coveredText although the selection check cached it
+lib/tzurat_hadaf/view/daf_toolbar_labels.dart	42	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/view/fixed_page_strategy.dart	71	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/view/fixed_page_unavailable.dart	100	yes (sweep agent, all lines)	-
+lib/tzurat_hadaf/view/talmud_daf_strategy.dart	1600	yes (sweep agent, all lines)	sweep: _refreshPagesProtection setState per page turn even unchanged; segment commentary re-resolved per selection change
+lib/tzurat_hadaf/view/talmud_daf_view.dart	2445	yes (sweep agent, all lines)	sweep: setState on whole pager per selection move; scene rebuilt per zoom/pan frame
+lib/widgets/commentary/commentary_content.dart	352	yes	read whole (me): content + anchors per item; #7669 (ours) touches it
+lib/widgets/commentary/commentary_search_results_list.dart	172	yes (sweep agent, all lines)	sweep: items list rebuilt per build; in #8046
+lib/widgets/commentary/links_list_view.dart	1441	partial	read 1-200 (me) + sweep: with type chips active the search key is recomputed for every link on every build; search typing without debounce
+lib/widgets/commentary/panel_anchor_links.dart	587	yes	read whole (me): each panel item prefetches the target-line links of its own segment (1 query per new item) and calls setState twice after notes/names load even when cached and unchanged -> 35 CommentaryContent builds for 23 items in one scroll step (probe); est. < 5 ms, under the 20 ms rule
+lib/text_book/view/tabbed_commentary_panel.dart	340	partial	read 150-210 (me); in #8144 #3036
+lib/text_book/view/commentary_list_base.dart	2691	partial	read lines 500-620, 740-960, 2030-2230 (me): links/groups futures already memoized per input; file in #8144 #8046 #7528 #3036 -> measure only
+lib/text_book/view/commentary_list_items.dart	887	partial	handlers only (me); in #8046 #7669 #3036
+lib/widgets/lists/commentators_selection_panel.dart	806	partial	read 1-360, 580-830 (me): _update awaits 7 group filters per change; file in #8144 #8046 -> measure only
