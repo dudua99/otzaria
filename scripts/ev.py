@@ -123,17 +123,17 @@ def smart_encode(qtype, bits, rot='none', resid=False, loss='cov', eta=4.0, swee
     return dec.astype(np.float32), cs
 if stage == 'encB':
     b0 = bound(sq('QT_8bit')[0])
-    for qt, bits in (('QT_8bit', 8), ('QT_6bit', 6)):
-        for rot in ('none', 'rand'):
-            for resid in (False, True):
-                for loss, eta in (('cov', 0), ('aniso', 2.0), ('aniso', 4.0), ('aniso', 8.0)):
-                    t = time.time(); dec, cs = smart_encode(qt, bits, rot, resid, loss, eta); b = bound(dec)
-                    log('encB', {'cand': [qt, rot, resid, loss, eta], 'bytes': cs, 'mse': b, 'ratio_vs_sq8_today': b / b0, 'sec': round(time.time() - t, 1)})
+    C8 = [('QT_8bit', 8, rot, res, 'cov', 0) for rot in ('none', 'rand') for res in (False, True)] + [('QT_8bit', 8, 'rand', True, 'aniso', 4.0), ('QT_8bit', 8, 'none', False, 'aniso', 4.0)]
+    C6 = [('QT_6bit', 6, 'rand', True, 'cov', 0), ('QT_6bit', 6, 'rand', False, 'cov', 0), ('QT_6bit', 6, 'rand', True, 'aniso', 4.0)]
+    for c in C8 + C6:
+        t = time.time(); dec, cs = smart_encode(*c); b = bound(dec)
+        log('encB', {'cand': list(c), 'bytes': cs, 'mse': b, 'ratio_vs_sq8_today': b / b0, 'sec': round(time.time() - t, 1)})
 QTB = {8: 'QT_8bit', 6: 'QT_6bit', 4: 'QT_4bit'}
-def mixed(budget_bytes, rot='pca', smart=True, sweeps=3, X=U, Tr=None):
+def mixed(budget_bytes, rot='pca', smart=True, sweeps=3, X=U, Tr=None, resid=False):
     """C: after a rotation, each dimension its own FAISS width (8/6/4), dims grouped into side-by-side FAISS SQs."""
     Tr = T if Tr is None else Tr
     R = ROT[rot]; Xr = X @ R; Trr = Tr @ R
+    if resid: Xr = (X - CEN) @ R; Trr = Xr
     Qf = Q[fit] @ R; C = (Qf.T @ Qf) / len(Qf)
     rngd = Trr.max(0) - Trr.min(0)
     bits = np.full(d, 4); budget = budget_bytes * 8 - 4 * d
@@ -165,12 +165,12 @@ def mixed(budget_bytes, rot='pca', smart=True, sweeps=3, X=U, Tr=None):
     out = np.zeros_like(Xr); nbytes = 0
     for q, dims in qs:   # FAISS packs and decodes every group
         fc = q.compute_codes(np.ascontiguousarray(dec(c)[:, dims].astype(np.float32))); out[:, dims] = q.decode(fc); nbytes += q.code_size
-    return (out @ R.T).astype(np.float32), nbytes, {int(b): int((bits == b).sum()) for b in (8, 6, 4)}
+    return (out @ R.T + (CEN if resid else 0)).astype(np.float32), nbytes, {int(b): int((bits == b).sum()) for b in (8, 6, 4)}
 if stage == 'mixed':
     b0 = bound(sq('QT_8bit')[0])
     for B in (160, 176, 192, 200, 208, 224, 240):
         for smart in (False, True):
-            for rot in ('pca',):
+            for rot in ('pca', 'rand'):
                 t = time.time(); dec, nb, split = mixed(B, rot, smart); b = bound(dec)
                 log('mixed', {'cand': ['mixed', B, rot, smart], 'split': split, 'bytes': nb, 'mse': b, 'ratio_vs_sq8_today': b / b0, 'sec': round(time.time() - t, 1)})
 def summarize(r, ref=None, mask=None):
@@ -235,3 +235,9 @@ if stage == 'speed':
             qq = Q[test][:200]; ix.search(qq[:5], 80); t = time.time(); ix.search(qq, 80); ms = (time.time() - t) * 1000 / len(qq)
             log('speed', {'qtype': qt, 'bytes': ix.code_size, 'ms_per_query_scan_of_%d_codes' % len(U): round(ms, 3), 'codes_per_ms': round(len(U) / ms)})
         except Exception as e: log('speed', {'qtype': qt, 'error': str(e)[:200]})
+if stage == 'mixedR':
+    b0 = bound(sq('QT_8bit')[0])
+    for B in (176, 192, 200, 208, 224):
+        for rot in ('pca', 'rand'):
+            t = time.time(); dec, nb, split = mixed(B, rot, True, resid=True); b = bound(dec)
+            log('mixed', {'cand': ['mixed', B, rot, True, 3, 'resid'], 'split': split, 'bytes': nb, 'mse': b, 'ratio_vs_sq8_today': b / b0, 'sec': round(time.time() - t, 1)})
