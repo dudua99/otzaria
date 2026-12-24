@@ -12,3 +12,7 @@ progress 2026-12-24T20:09:26Z:
 - equality by code: reader tree (repository.getTableOfContents -> manager.getBookToc / loadBookToc) = old read (book.tableOfContents -> loadBookToc -> manager.getBookToc) for non-markdown books; the form (currentRef) needs resolveReportSource != null = official, not file-backed, no versionTitle -> markdown books (rendered tree) never reach it; empty tree -> old read
 - weak 6+6 running (/work/seq-rb.sh), results /work/res/rb
 next: medians of cold quiet_ms/cpu_ms/frames, prbody
+progress 2026-12-24T20:23:47Z:
+- weak cold 5+5 so far (wip qa-local/res): big (מיקרופדיה תלמודית) content 1,158 -> 714 ms, BUT total cpu_ms 8,580 -> 9,745 (+14%, consistent) and a 64 ms UI-own-work chunk at ~520 ms (dev 5 ms); בראשית not worse (cpu -5%), ברכות +3% (noise)
+- running control 'report big settled' (3 s quiet before the right click), 3+3, /work/seq-rb2.sh -> /work/res/rb/ctl-*.tsv
+next: if control shows no extra on branch -> explain as overlap with the open tail; else NOT READY with numbers
