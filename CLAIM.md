@@ -30,3 +30,4 @@ heartbeat: 2026-12-24T21:50:22Z (loop)
 heartbeat: 2026-12-24T21:57:01Z running in-app series: /tmp/w/bin/series.sh /tmp/w/m1 -1 4 (qa-local/series.sh in wip); apps /tmp/w/appB /tmp/w/appP built; all engine checks done
 heartbeat: 2026-12-24T22:05:24Z (loop)
 heartbeat: 2026-12-24T22:11:47Z in-app series running (P2 done), drafts in /tmp/w/out
+heartbeat: 2026-12-24T22:20:26Z (loop)
