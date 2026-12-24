@@ -12,3 +12,10 @@ done so far:
 - mutation check: 1px change in placeholder fails all 5 pixel tests
 next: package full suite branch vs base; app tests importing context menu; widget-count/time numbers for 946/165/59 rows; prbody
 heartbeat: 2026-12-24T21:35:19Z
+progress 2026-12-24T22:05:07Z:
+- wip/btn-links bb0c77fa5: + semantics commit 1b2ab6c37 + app-theme pixel test bb0c77fa5
+- package suite branch 203/203 vs base 191/191; app related tests (45 files) branch 776 pass + new 3, base 776 pass; new tests fail on dev (count)
+- widget bench (package test env, median of 6): 946 rows: built 37,927 -> 13,337, first frame 1614 -> 941 ms (debug); 165: 6,687 -> 3,184; 59 unchanged
+- merge-tree: clean vs dev, PR 8156/3036 touch the package: no conflict
+- probe: env + library ready; running /tmp/w/probe/run.sh (readerb2_test.dart 'links submenu,commentators submenu', --count-builds) base normal first
+next: probe base/branch normal (+weak if time), then prbody/btn-links-fix (VERDICT likely PARTIAL: widgets still O(N) placeholders)
