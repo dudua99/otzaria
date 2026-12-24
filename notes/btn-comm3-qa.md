@@ -1,0 +1,10 @@
+# btn-comm3 qa — independent QA of the commentators tab (24.12, coordinator)
+Branch perf/commentators-tab-same-chapter-btn-comm3 @ 3adb3b453, result prbody/btn-comm3-fix. NOT by the session that wrote it. notes/btn.md section 0 is binding: QUALITY FIRST.
+The coordinator read the lib diff (one helper + an early return in `_onLoadAllLinksForIndices`): no objection. About one hour of work.
+Check:
+1. Hostile read: can `state.links` be missing something of the requested window while `_holdsAllTargetLinksFor` says true? Think of: links trimmed by `retainLines` / `_releaseLinksOutsideWindow` after the apply; a book switch inside the same bloc; a library update while the tab is open; personal or attached links added by the user while the tab is open (compare with what dev shows after the click: on dev the click reads them from the DB, so the new link appears; on the branch it may not appear until the chapter is picked again. If that is really so -> a visible loss, must be fixed, for example by clearing the window when a link is added); alternative structures; an empty chapter; the last chapter of the book (window clamped at the end).
+2. Real bloc + real library: 3 other books than the author's (a Rashi-type commentary, שולחן ערוך, רמב"ם) + jumps between chapters back and forth + a click on a row before the chapter load ended: list of links of the clicked row, dev against branch, must be equal in every click.
+3. Mutation: remove each condition of the helper one at a time; which ones are not covered by a test? Add a test for a condition that matters.
+4. Weak numbers: 3 launches a side are enough (the author has 5), only to confirm the direction.
+5. Merge with upstream/dev and #8046, #8144, #8160: clean? analyze, format, ui_lint, test/text_book/bloc.
+Result prbody/btn-comm3-qa: VERDICT + Hebrew BODY, SHORTER than the author's: what the user does, what changed (2-3 sentences, not field names), one table dev / branch, what does not change, tests, what was not checked. Refs #1692. Title: "ביצועים: כרטיסיית המפרשים אינה קוראת שוב קישורים שכבר נטענו לפרק".
