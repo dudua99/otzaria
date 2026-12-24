@@ -22,3 +22,8 @@ progress 2026-12-24T10:02:53Z: wip: wip/fix-btn-search 949dc7a (scenarios/search
 - normal (1 launch): submit 'גמילות חסדים' content 230-290 ms, block 26-45; submit 'אמר רבי' content 250-344, block 39-103; facet click content 225-337, block 27-37.
 next: diag result -> if a needless animation after dialog open: fix + count test; else SCOUT on rebuilds
 heartbeat: 2026-12-24T10:07:26Z (loop)
+progress 2026-12-24T10:20:26Z:
+- rejected: cursor blink after the dialog opens (RtlTextField setState every 500 ms for 8 s, lib/widgets/text/rtl_text_field.dart:323): UI build 1.4 ms per blink frame (normal, unprofiled); the 10 s CPU is llvmpipe raster of the blink frames (drawing only).
+- lead: 'search open' UI block 93-146 ms in about half of the opens (others 20-35). Next: VM CPU samples (search_prof_test.dart + /tmp/w/profdrive.sh: setFlag profiler=true over the VM service, getCpuSamples).
+- NOTE: run b1 launch 1 is contaminated from 'search type key warm#3' on (profiler turned on by hand); use launch 2 only.
+running: run_action_probe.sh search_test.dart --cpu normal --runs 2 --count-builds --out /tmp/w/ap/b1.tsv
