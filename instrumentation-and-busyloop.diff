@@ -1,0 +1,91 @@
+diff --git a/lib/text_book/utils/reader_build_policy.dart b/lib/text_book/utils/reader_build_policy.dart
+index 380dbf7bb..501769a44 100644
+--- a/lib/text_book/utils/reader_build_policy.dart
++++ b/lib/text_book/utils/reader_build_policy.dart
+@@ -13,7 +13,28 @@ import 'package:otzaria/text_book/bloc/text_book_state.dart';
+ /// ההשוואה עוברת דרך `copyWith`, ולכן שדה שיתווסף ל-props ולא ל-`copyWith`
+ /// יישבר כאן בשקט — ראו את בדיקת הסחיפה
+ /// ב-`test/text_book/view/visible_indices_rebuild_gate_test.dart`.
++class ProbeRebuildStats {
++  static final List<String> log = [];
++}
++
+ bool shouldRebuildReader(TextBookState previous, TextBookState current) {
++  final r = _shouldRebuildReader(previous, current);
++  if (r) {
++    if (previous is TextBookLoaded && current is TextBookLoaded) {
++      final a = previous.props, b = current.props;
++      final diff = <int>[];
++      for (var i = 0; i < a.length && i < b.length; i++) {
++        if (a[i] != b[i]) diff.add(i);
++      }
++      ProbeRebuildStats.log.add('L->L diff props $diff');
++    } else {
++      ProbeRebuildStats.log.add('${previous.runtimeType}->${current.runtimeType}');
++    }
++  }
++  return r;
++}
++
++bool _shouldRebuildReader(TextBookState previous, TextBookState current) {
+   if (previous is! TextBookLoaded || current is! TextBookLoaded) return true;
+   // A changed revision already requires a rebuild; comparing long lists first
+   // would synchronously traverse the entire book on the UI isolate.
+diff --git a/lib/text_book/view/text_book_screen.dart b/lib/text_book/view/text_book_screen.dart
+index 00e5020f1..9eec6496a 100644
+--- a/lib/text_book/view/text_book_screen.dart
++++ b/lib/text_book/view/text_book_screen.dart
+@@ -3174,6 +3174,8 @@ Future<void> _stepFontSize(
+   required bool larger,
+   required Object readerTab,
+ }) {
++  final probeBusy = Stopwatch()..start();
++  while (probeBusy.elapsedMilliseconds < 100) {}
+   if (state.showFixedPageView) {
+     final commands = DafReaderCommands.forTab(readerTab);
+     if (larger) {
+diff --git a/lib/widgets/smart_text/smart_text_widget.dart b/lib/widgets/smart_text/smart_text_widget.dart
+index ee31d4c6a..05d8f919c 100644
+--- a/lib/widgets/smart_text/smart_text_widget.dart
++++ b/lib/widgets/smart_text/smart_text_widget.dart
+@@ -784,6 +784,9 @@ void syncReaderSectionForPlugins({
+   required String processedHtml,
+   required Object renderingSignature,
+ }) {
++  final probeSw = Stopwatch()..start();
++  ProbeSyncStats.calls++;
++  try {
+   // ניקוי-HTML וגיבוב הם העלות הכבדה בפריים; מדלגים עליהם כשהקלט זהה
+   // לפריים הקודם, וזה המצב בכמעט כל פריים גלילה.
+   if (!ReaderSectionSyncGate.instance.claimSync(
+@@ -799,9 +802,11 @@ void syncReaderSectionForPlugins({
+   )) {
+     return;
+   }
++  ProbeSyncStats.synced++;
+   final sourceText = TextRendererService.stripHtml(rawSourceHtml);
+   final renderedText = TextRendererService.stripHtml(processedHtml);
+   WidgetsBinding.instance.addPostFrameCallback((_) {
++    final pf = Stopwatch()..start();
+     PluginHighlightRegistry.instance.reanchorSection(
+       bookId: bookId,
+       sectionIndex: sectionIndex,
+@@ -820,7 +825,18 @@ void syncReaderSectionForPlugins({
+         renderingSignature: renderingSignature,
+       ),
+     );
++    ProbeSyncStats.postFrameUs += pf.elapsedMicroseconds;
+   });
++  } finally {
++    ProbeSyncStats.buildUs += probeSw.elapsedMicroseconds;
++  }
++}
++
++class ProbeSyncStats {
++  static int calls = 0, synced = 0, buildUs = 0, postFrameUs = 0;
++  static void reset() => calls = synced = buildUs = postFrameUs = 0;
++  static String text() =>
++      'sync calls=$calls synced=$synced buildUs=$buildUs postFrameUs=$postFrameUs';
+ }
+ 
+ Future<void> _recordSectionContentSnapshot({
