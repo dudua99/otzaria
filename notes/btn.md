@@ -74,3 +74,26 @@ reader is shown (the bloc awaits it), and for Markdown it follows the DISPLAYED 
 Look for the same thing with content (`getBookContent`), links, book lists and settings: an action must not read twice what is on the screen.
 
 The unit btn-toc (notes/btn-toc.md) takes pattern 1 in all areas: the other btn-* units skip those places.
+
+## 7. The tool is ready (24.12) — how the btn-* units use it
+Commands, needs and limits: `git show origin/prbody/btn-harness-fix:VERDICT.md`; how to add an action: tool/perf_probe/ACTION_PROBE.md on
+`perf/action-probe-btn`. Take the files into your worktree uncommitted (`git checkout origin/perf/action-probe-btn -- tool/perf_probe
+integration_test`); they never enter your branch. The tool itself gets no PR for now.
+- **Start the setup, the download and the profile build in the background in your first minute**, and read the code meanwhile (FILES.tsv).
+  One launch of 12 actions = 11 min normal, 20 min weak: put all actions of your unit in as few launches as possible, `--only` for repeats.
+- **What to trust.** The container has no GPU: Flutter draws on the CPU, so reaction/content ms on `weak` are far above a real weak PC, and
+  "CPU until quiet" is mostly drawing. Decide by: `ui_block_ms` (UI thread; weak ≈ 5 × normal), rebuilt widgets, DB reads and their time,
+  equal frames, and before/after on the same machine. Do not report a budget breach that is only drawing.
+- Noise between two launches: median 15%, UI block 27%, up to 69%. A win needs ≥5 launches on each side and medians, plus a deterministic
+  count (rebuilds / statements / calls). The function itself can be measured much more exactly in a small Dart harness on the real v44 DB
+  (as btn-toc did: 212 → 52 ms). Use the probe to FIND, the harness to PROVE.
+- ~32,000 read syscalls in every 15 s window: probably the probe's own /proc reading; ignore until shown otherwise.
+- Already measured (normal / weak UI block): open a text book 103 / 1,716 ms and 18,972 widgets built (btn-reader, first target);
+  history window 91 / 786 ms (btn-findref); find-ref typing 60 / 586 ms (btn-findref); calendar next month 68 / 366 ms, 8,358 widgets
+  (btn-tools1; PR #8162 fixes the day selection only); search submit 62 / 277 ms, 9,313 widgets (btn-search); switch tab 44 / 216 ms,
+  8,845 widgets (btn-tabs); commentary panel 71 / 188 ms, 8,625 widgets (btn-comm).
+- Small debts of the tool: btn-reader first shows that the probe is right (a deliberate 100 ms busy loop in one handler shows ~+100 ms in
+  that action only, 2 launches each side; write the result in its VERDICT); btn-comm repairs the 'choose commentator' example; btn-nav
+  repairs 'in-book search'. Push such repairs as fast-forward commits to `perf/action-probe-btn`.
+- An empty heading tree in the open reader can mean that the read FAILED (loadBookTocFallback → []), not that the book has no headings
+  (found by the QA of btn-toc). Pattern 1 therefore: use the reader's list only when it is not empty, else read as before.
