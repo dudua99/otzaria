@@ -11,7 +11,16 @@ PR title: ביצועים: הקורא בונה מחדש רק שורות שהשת�
   | dev 321f6da86 | 50 | 237 | 1 | 675 |
   | branch 844c5bac1 | 50 | 237 | 1 | 699 |
   The single difference is the same on both sides: line 253, class `link-anchor-active` only in the scrolled snapshot (the test's pointer rests on an anchor marker = hover preview), as btn-reader3 found on שו"ע. No stale line.
-- Other books on the branch with the fixed harness: see section 1b (filled below when the run ended).
+## 1b. Branch, other books, fixed harness (qa-local/equal-other-br.txt; counters in the log are cumulative, per book below)
+| book | pass A places / lines / differ | pass B (commentators changed) places / lines / differ |
+|---|---|---|
+| ברכות | 45 / 460 / 0 | 11 / 120 / 0 |
+| שולחן ערוך, אורח חיים | 45 / 391 / 1 (line 1462: only `link-anchor-active` = test pointer hover; identical on dev per btn-reader3-fix) | 11 / 99 / 0 |
+| בראשית | 35 / 517 / 0 | 9 / 138 / 0 |
+| שבת | 35 / 310 / 0 | 9 / 78 / 0 |
+| משנה ברורה (section 1) | 40 / 194 / 1 (hover, = dev) | 10 / 43 / 0 |
+| total | 200 places / 1,872 lines | 50 places / 478 lines |
+=> 250 places, 2,350 lines, 0 real differences (2 hover-only, both present on dev too).
 
 ## 2. Weak numbers (probe perf/action-probe-btn 6c34de0b1 >= 68c650bb3, --cpu weak, --warm 0, 5 launches a side, dev and branch ALTERNATING, same container; median [min..max])
 | action | ui_cpu_ms dev | branch | max_build_ms dev | branch | ui_block_ms dev | branch | frames >50 ms dev | branch |
