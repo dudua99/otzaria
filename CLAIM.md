@@ -18,3 +18,4 @@ heartbeat: 2026-12-24T11:25:03Z (loop)
 next: summarize e-old vs e-new, push FF to perf/action-probe-btn, write prbody/btn-stall-fix
 heartbeat: 2026-12-24T11:40:05Z (loop)
 heartbeat: 2026-12-24T11:55:08Z (loop)
+done: prbody/btn-stall-fix 8407e04 (SCOUT DONE; tool FF perf/action-probe-btn e03f5e4f6..68c650bb3) 2026-12-24T11:56:47Z
