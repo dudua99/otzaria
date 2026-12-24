@@ -64,7 +64,10 @@ class _MemoryBookmarkRepository implements BookmarkRepository {
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
-TextBookLoaded _loaded(TextBook book) => TextBookLoaded(
+TextBookLoaded _loaded(
+  TextBook book, {
+  List<TocEntry> toc = const [],
+}) => TextBookLoaded(
   book: book,
   showLeftPane: false,
   content: const ['שורה'],
@@ -77,7 +80,7 @@ TextBookLoaded _loaded(TextBook book) => TextBookLoaded(
   links: const [],
   visibleLinks: const [],
   linksByLine: const {},
-  tableOfContents: const [],
+  tableOfContents: toc,
   removeNikud: false,
   removePunctuation: false,
   visibleIndices: const [0],
@@ -168,6 +171,46 @@ void main() {
     final saved = (await repository.loadBookmarks()).single;
     expect(saved.workspaceId, 'a');
     expect(_reopen(saved).commentators, equals(const <String>[]));
+  });
+
+  testWidgets('סימנייה לקטע בגמרא נשמרת עד הדף, כמו בהיסטוריה (#2480)', (
+    tester,
+  ) async {
+    final repository = _MemoryBookmarkRepository();
+    final bloc = BookmarkBloc(repository);
+    addTearDown(bloc.close);
+    late BuildContext context;
+    await tester.pumpWidget(
+      BlocProvider<BookmarkBloc>.value(
+        value: bloc,
+        child: Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    final root = TocEntry(text: 'ספר בדיקה', index: 0);
+    final daf = TocEntry(text: 'כו:', index: 0, level: 2, parent: root);
+    final section = TocEntry(text: 'יז', index: 0, level: 3, parent: daf);
+    root.children.add(daf);
+    daf.children.add(section);
+    final book = _Book(pendingToc: Future.value([root]));
+    final state = _loaded(book, toc: [root]);
+    final tab = TextBookTab(
+      book: book,
+      index: 0,
+      blocOverride: StubTextBookBloc(state),
+    );
+    addTearDown(tab.dispose);
+
+    await addTextSectionBookmark(context, state, 0);
+    await tester.pump();
+
+    final history = (await bookmarkFromReadingTab(tab))!;
+    expect(history.ref, 'ספר בדיקה, כו:');
+    expect((await repository.loadBookmarks()).single.ref, history.ref);
   });
 
   test('סימנייה ישנה עם רשימה ריקה ממשיכה לקבל את ברירת המחדל', () {
