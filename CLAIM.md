@@ -14,3 +14,7 @@ done so far (15:50Z): build-plan v44 -> keys.olk identical to the release. 3000 
 FINDING: re-embedding windows with the published model (model.onnx sha 6eefb91b, tokenizer ad4573ad, '[PASSAGE] ', single-text runs, daas clean no-op) gives vectors whose cosine with the base's SQ8-decoded vectors of the same key is median 0.755 (p10 0.59, max 0.98); orthogonal Procrustes on 1100 pairs lifts held-out median only to 0.935. The base was built by 'seforim-gpu-worker 1.2' on ROCm. So the f32 truth here = CPU re-embedding (consistent space, real list membership), not the warehouse.
 running: python3 -I s/emb.py model s/universe.jsonl s/universe.f32 512 "[PASSAGE] " 4 (~60 min, /tmp/w)
 next: codec bound (score MSE vs SQ8) then recall for survivors.
+correction: the '15:15Z'/'15:50Z' labels above were wrong; real UTC: universe embedding started 15:16Z.
+heartbeat: 2026-12-24T15:29:33Z wip: wip/fix-size-vectors4 03f6eb7 (scripts + PROGRESS.md). Small dry run: pipeline works. Running: universe embedding (shard 12800/23953).
+check: queries from my CPU pipeline find quoted windows equally well among the base's decoded SQ8 (0.847) and my f32 (0.840) for the same 1,597 windows -> compatible space, different vectors.
+next: ev.py bound / encB / mixed / rabitq on the full universe, then recall for survivors + speed.
