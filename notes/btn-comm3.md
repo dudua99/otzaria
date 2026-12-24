@@ -27,3 +27,10 @@ Check by reading and by test:
 - the waiting indicator: a skipped load must not leave `linksLoading` on, and must not hide it while another load runs.
 Tests: 2 clicks in the same chapter = 1 read (fails on dev); each "must still reload" case = a new read. Equality: the commentators shown for ≥ 200 clicked lines
 (בראשית, ברכות, משנה ברורה) are identical to dev, in the same order. Then C and D as above.
+
+
+## HANDOVER 24.12 20:15 (the previous worker was stopped at 17:00Z by the usage limit; its container is gone, only what is pushed exists). Start here, do not start over.
+The full progress log is claim-old/fix-btn-comm3-2412-3:CLAIM.md. NEW RULE for every unit: push the probe scenario, the measuring script and each finished TSV to wip BEFORE the next long run (two units lost two hours of measurements tonight).
+Branch perf/commentators-tab-same-chapter-btn-comm3 @ 3adb3b453. wip/fix-btn-comm3 @ 98f721d23 has prbody-draft/BODY.md + VERDICT.md, all TSVs, comm3_c_test.dart, run_cd.sh, instrument_d.py.
+Part F is finished (real app, 5 launches a side, medians): weak: link reads per row click 1 (2.95 s each) -> 0 in 16 of 20; process CPU 8,235 -> 5,250 ms; longest build 203 -> 88 ms; reaction 424 -> 299 ms. normal: reads 25 -> 0, widgets a click 15,460 -> 7,794, CPU 8,685 -> 5,550 ms.
+LEFT: (1) push prbody/btn-comm3-fix with F NOW, from the draft (remove the CD part, "not tested: full suite, runs in CI"); so its QA can start; (2) then C and D (run_cd.sh) as numbers only, half an hour each at most; what is worth doing goes to a note for a next unit, not into this branch. The known limit (a row clicked while the chapter still loads) is written in the BODY as a limit.
