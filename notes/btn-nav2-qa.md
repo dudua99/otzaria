@@ -14,3 +14,10 @@ But one doubt is left and a doubt = rejected: the weak drag, ui_cpu pooled 670 -
 6. analyze, format, ui_lint, test/text_book -j 1.
 BODY: keep prbody/btn-nav2-fix:BODY.md, shorten it, put the interleaved weak numbers in, honest that weak times do not improve if they do not.
 Title: "ביצועים: פתיחת חלונית צד או שינוי רוחבה אינם בונים מחדש את שורות הקורא". `Refs #1692`. Result prbody/btn-nav2-qa.
+
+## Added 23:15 (24.12) - #8205 is MERGED (dev af7461fdb7), the branch now conflicts in ONE hunk
+Do not stop the weak series for this. Before the verdict, rebase onto dev and push the result as perf/side-pane-reader-rebuild-btn-nav2-qa:
+- Drop the branch's own `state.copyWith(showLeftPane: previous.state.showLeftPane)` hunk in buildOuterList and keep dev's `_withLineScopedFields(previous.state, state), state`.
+- Instead add one line to `_withLineScopedFields`: `showLeftPane: current.showLeftPane,` (comment of at most one line: the pane changes only the width; the items adapt in layout). Same meaning, smaller diff.
+- The rest (LayoutBuilder inside the settings BlocBuilder, twice) merges cleanly.
+- After the rebase: the new test must fail on dev and pass on the branch; test/text_book -j 1; one short normal --count-builds of open / close / drag against dev af7461fdb7 (the lines rebuilt number is what the BODY claims). The weak series on the old base stays valid.
