@@ -1,0 +1,11 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	212.2	in-book search big	cold	0	190.6	5252.8	16167.9	177.0	58	58	58		19050.0	879.5	0	52	37925	14188		177.0	3157.0	4.0	86.7	116.0	1232.4	79.2	135.7	5
+weak	1	212.2	in-book search big	warm	1	177.1	2886.1		267.2	36	36	36		13610.0	927.4	0	36	47322	15605		267.2	691.1	28.0	236.8	170.5	1354.1	97.4	170.6	4
+weak	2	210.5	in-book search big	cold	0	182.5	6143.6		288.8	56	56	56		20700.0	858.7	0	48	50406	18059		288.8	705.7	32.1	243.7	90.6	1677.3	191.3	199.2	6
+weak	2	210.5	in-book search big	warm	1	192.2	2763.5		178.9	34	34	34		14120.0	923.3	0	36	45648	14832		178.9	730.8	6.5	91.7	120.1	1341.8	14.4	181.1	4
+weak	3	170.4	in-book search big	cold	0	190.9	6152.1		312.7	54	54	54		20880.0	880.3	0	52	50878	18125		312.7	769.8	37.0	254.0	162.1	1638.6	134.9	161.7	8
+weak	3	170.4	in-book search big	warm	1	198.7	3084.9		224.6	36	36	36		14660.0	925.6	0	64	46590	15323		224.6	707.3	28.1	183.8	117.1	1394.4	99.3	180.3	4
+weak	4	277.0	in-book search big	cold	0	338.3	6202.0		163.1	39	39	39		17510.0	883.2	0	56	49798	17541		163.1	4670.9	4.9	87.6	59.4	1550.3	40.8	346.7	10
+weak	4	277.0	in-book search big	warm	1	197.8	3135.1		196.0	36	36	36		14950.0	941.5	0	64	45505	14931		196.0	679.3	20.9	162.0	112.5	1349.4	92.7	177.9	3
+weak	5	284.0	in-book search big	cold	0	197.2	5382.0		171.1	56	56	56		20120.0	883.4	0	64	50359	18046		171.1	4794.2	4.0	56.8	119.8	1528.3	65.0	144.2	2
+weak	5	284.0	in-book search big	warm	1	170.5	2794.8		284.0	34	34	34		13410.0	930.3	0	40	47597	15663		284.0	728.0	27.5	244.3	177.6	1273.2	99.4	161.8	3
