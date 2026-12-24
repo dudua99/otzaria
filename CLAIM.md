@@ -17,3 +17,4 @@ heartbeat: 2026-12-24T11:25:03Z (loop)
 - 2026-12-24T11:33:37Z e-new done (examples 5 actions weak new mode, 2 launches); running e-old (--raster-in-quota). FF branch ready locally on top of perf/action-probe-btn e03f5e4f6 (cherry-picks 65c2a4c84..68c650bb3), not pushed yet.
 next: summarize e-old vs e-new, push FF to perf/action-probe-btn, write prbody/btn-stall-fix
 heartbeat: 2026-12-24T11:40:05Z (loop)
+heartbeat: 2026-12-24T11:55:08Z (loop)
