@@ -19,3 +19,5 @@ heartbeat: 2026-12-24T19:06:19Z
 findings: dev 0/60 together on every tab/dpr; branch 52/60 raw, but the jump-frame mismatch is a STATIC (pinned) element inside the measured rect: with static pixels masked (qa/masked.py) branch = scrolled content moves together in 60/60 except 5 px at the static element edge. dpr 1.0 integer offsets byte-identical dev vs branch (18/18). test/settings branch 1411/2skip/2fail, base 1410/2/2 (same 2 root-permission tests). analyze/format/ui_lint clean.
 running: devall dump for masked dev numbers
 next: write prbody/4278j-qa
+
+done: prbody/4278j-qa 6317379 (READY; branch fix/settings-slow-scroll-jitter-4278 @ 22d4553d5 unchanged) 2026-12-24T19:12:48Z
