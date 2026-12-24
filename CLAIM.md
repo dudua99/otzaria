@@ -12,3 +12,4 @@ running: build + tool/perf_probe/run_action_probe.sh --scenario integration_test
 next: same on branch lib (after, this container), compare with med2.py, write prbody
 
 heartbeat: 2026-12-24T18:23:37Z before-drag-weak done (m2/, this container); running after (branch lib) same command -> m2/after-drag-weak.tsv
+heartbeat: 2026-12-24T18:26:10Z (loop)
