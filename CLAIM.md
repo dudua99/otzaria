@@ -32,3 +32,4 @@ done so far: E1 measured: before/after normal+weak (wip/fix-btn-comm2 btn-comm2/
 running: dump scenario on dev (D: built vs on-screen reader lines), log /home/user/logs/probe_dump_dev.log
 next: write prbody/btn-comm2-fix (SCOUT DONE/PARTIAL) with tables.
 heartbeat: 2026-12-24T13:54:09Z (loop)
+heartbeat: 2026-12-24T14:09:11Z (loop)
