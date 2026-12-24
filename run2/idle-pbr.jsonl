@@ -1,0 +1,3 @@
+  [action-probe] 19:58:36.894 idle {"seconds":30,"cpu_ms":30.0,"wakeups":55,"frames":0,"read_kb":0,"write_kb":4,"rss_mb":837.78515625,"threads_cpu_ms":{"otzaria":20.0,"thread-tantivy-":10.0}}
+  [action-probe] 20:00:23.272 idle {"seconds":30,"cpu_ms":20.0,"wakeups":22,"frames":0,"read_kb":0,"write_kb":0,"rss_mb":867.8203125,"threads_cpu_ms":{"otzaria":10.0,"dart:io EventHa":10.0}}
+  [action-probe] 20:05:56.045 idle {"seconds":30,"cpu_ms":1580.0,"wakeups":237,"frames":7,"read_kb":0,"write_kb":24,"rss_mb":855.5078125,"threads_cpu_ms":{"otzaria":70.0,"llvmpipe-0":320.0,"llvmpipe-1":310.0,"llvmpipe-2":330.0,"llvmpipe-3":360.0,"io.flutter.rast":20.0,"dart:io EventHa":20.0,"thread-tantivy-":10.0}}
