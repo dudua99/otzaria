@@ -16,3 +16,4 @@ heartbeat: 2026-12-24T19:14:32Z m1 8/10; chain.sh queued: weak 4+4 (/tmp/w/mw) t
 heartbeat: 2026-12-24T19:25:50Z m1 done (wip m1/); weak series 4+4 running /tmp/w/mw; then idle 300s 1+1 (chain2.sh, /tmp/w/mi); then rust harness qa_search_load/qa_inversion B vs P under taskset -c 0, tantivy tests, cross checks.
 heartbeat: 2026-12-24T19:39:34Z weak series 3/8
 heartbeat: 2026-12-24T19:50:58Z weak series 6/8
+heartbeat: 2026-12-24T20:06:08Z weak done (wip mw/); idle pair running /tmp/w/mi
