@@ -14,6 +14,7 @@ import 'package:otzaria/history/bloc/history_bloc.dart';
 import 'package:otzaria/history/bloc/history_event.dart';
 import 'package:otzaria/history/bloc/history_state.dart';
 import 'package:otzaria/library/bloc/library_bloc.dart';
+import 'package:otzaria/library/bloc/library_event.dart';
 import 'package:otzaria/library/bloc/library_state.dart';
 import 'package:otzaria/library/hidden/hidden_library_filter.dart';
 import 'package:otzaria/library/hidden/hidden_library_selection.dart';
@@ -151,6 +152,7 @@ void main() {
     String viewMode = 'list',
     bool inShelf = false,
     List<Book>? searchResults,
+    bool preview = true,
   }) async {
     final data = _library();
     final visibleLibrary = hideBook
@@ -191,7 +193,10 @@ void main() {
     whenListen(
       settingsBloc,
       const Stream<SettingsState>.empty(),
-      initialState: SettingsState.initial().copyWith(libraryViewMode: viewMode),
+      initialState: SettingsState.initial().copyWith(
+        libraryViewMode: viewMode,
+        libraryShowPreview: preview,
+      ),
     );
     whenListen(
       navigationBloc,
@@ -829,6 +834,307 @@ void main() {
       expect(libraryBloc.state.previewBook, same(data.books[3]));
       expect(libraryBloc.state.currentCategory, same(data.library));
       expect(libraryBloc.state.authorFilter, isNull);
+    });
+  });
+
+  group('לחיצה ראשונה ברשת פועלת מיד (btn-click300, #1692)', () {
+    Future<void> openedInReader(int times) async {
+      if (times == 0) {
+        verifyNever(
+          () => navigationBloc.add(const NavigateToScreen(Screen.reading)),
+        );
+      } else {
+        verify(
+          () => navigationBloc.add(const NavigateToScreen(Screen.reading)),
+        ).called(times);
+      }
+    }
+
+    /// מדף "הלכה", שבו "טור" הוא כרטיס תיקייה.
+    Future<
+      ({Library library, Category halacha, Category tur, List<Book> books})
+    >
+    inHalacha(WidgetTester tester) async {
+      final data = await pump(tester, viewMode: 'grid');
+      libraryBloc.emit(
+        LibraryState(library: data.library, currentCategory: data.halacha),
+      );
+      await tester.pump();
+      return data;
+    }
+
+    testWidgets('לחיצה על ספר מציגה אותו בלי לחכות ללחיצה שנייה', (
+      tester,
+    ) async {
+      final data = await pump(tester, viewMode: 'grid');
+
+      await tester.tap(find.text('בית יוסף'));
+      await tester.pump();
+
+      expect(libraryBloc.state.previewBook, same(data.books[1]));
+      await settle(tester);
+      await openedInReader(0);
+    });
+
+    testWidgets('לחיצה על תיקייה מציגה אותה בלי לחכות ללחיצה שנייה', (
+      tester,
+    ) async {
+      final data = await inHalacha(tester);
+      final folder = find.text('טור');
+      expect(folder, findsOneWidget);
+
+      await tester.tap(folder);
+      await tester.pump();
+
+      expect(libraryBloc.state.previewCategory, same(data.tur));
+      await settle(tester);
+      expect(libraryBloc.state.currentCategory, isNot(same(data.tur)));
+    });
+
+    testWidgets('לחיצה כפולה על תיקייה נכנסת אליה', (tester) async {
+      final data = await inHalacha(tester);
+      final folder = tester.getCenter(find.text('טור'));
+
+      await tester.tapAt(folder);
+      await tester.pump(kDoubleTapMinTime);
+      await tester.tapAt(folder);
+      await settle(tester);
+
+      expect(libraryBloc.state.currentCategory, same(data.tur));
+    });
+
+    testWidgets('לחיצה משולשת על ספר: בחירה אחת ופתיחה אחת', (tester) async {
+      final data = await pump(tester, viewMode: 'grid');
+      final title = tester.getCenter(find.text('בית יוסף'));
+
+      await tester.tapAt(title);
+      await tester.pump(kDoubleTapMinTime);
+      expect(libraryBloc.state.previewBook, same(data.books[1]));
+      await tester.tapAt(title);
+      await tester.pump(kDoubleTapMinTime);
+      await tester.tapAt(title);
+      await settle(tester);
+
+      await openedInReader(1);
+    });
+
+    testWidgets('שתי לחיצות איטיות הן שתי בחירות, בלי פתיחה', (tester) async {
+      final data = await pump(tester, viewMode: 'grid');
+      final title = tester.getCenter(find.text('בית יוסף'));
+
+      await tester.tapAt(title);
+      // החלון הוא 300 מ"ש ועוד העבודה של הלחיצה הראשונה (במחשב איטי מאוחר
+      // יותר); שנייה שלמה היא לחיצה איטית בכל מחשב.
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tapAt(title);
+      await settle(tester);
+
+      expect(libraryBloc.state.previewBook, same(data.books[1]));
+      await openedInReader(0);
+    });
+
+    testWidgets(
+      'בלי תצוגה מקדימה הלחיצה ממתינה כמו קודם: כפולה פותחת פעם אחת',
+      (
+        tester,
+      ) async {
+        await pump(tester, viewMode: 'grid', preview: false);
+        final title = tester.getCenter(find.text('בית יוסף'));
+
+        await tester.tapAt(title);
+        await tester.pump(kDoubleTapMinTime);
+        // הלחיצה הראשונה עוד לא פתחה: השנייה לא תיפול על הקורא.
+        await openedInReader(0);
+        await tester.tapAt(title);
+        await settle(tester);
+
+        await openedInReader(1);
+      },
+    );
+
+    testWidgets('כפתור קופץ: לחיצה שנייה מהר מ-kDoubleTapMinTime אינה כפולה', (
+      tester,
+    ) async {
+      final data = await pump(tester, viewMode: 'grid');
+      final title = tester.getCenter(find.text('בית יוסף'));
+
+      await tester.tapAt(title);
+      await tester.pump(const Duration(milliseconds: 10));
+      await tester.tapAt(title);
+      await settle(tester);
+
+      expect(libraryBloc.state.previewBook, same(data.books[1]));
+      await openedInReader(0);
+    });
+
+    testWidgets('כפתור קופץ על תיקייה אינו נכנס אליה', (tester) async {
+      final data = await inHalacha(tester);
+      final folder = tester.getCenter(find.text('טור'));
+
+      await tester.tapAt(folder);
+      await tester.pump(const Duration(milliseconds: 10));
+      await tester.tapAt(folder);
+      await settle(tester);
+
+      expect(libraryBloc.state.previewCategory, same(data.tur));
+      expect(libraryBloc.state.currentCategory, isNot(same(data.tur)));
+    });
+
+    group('קלט מכל סוג, בכל הפלטפורמות (btn-click300d)', () {
+      final all = TargetPlatformVariant.all();
+
+      testWidgets('לחיצה שנייה מוחזקת: בחירה בשחרור הראשונה, פתיחה בשחרור '
+          'השנייה', (tester) async {
+        final data = await pump(tester, viewMode: 'grid');
+        final title = tester.getCenter(find.text('בית יוסף'));
+
+        final first = await tester.startGesture(title);
+        await tester.pump(const Duration(milliseconds: 80));
+        expect(libraryBloc.state.previewBook, isNull);
+        await first.up();
+        await tester.pump();
+        expect(libraryBloc.state.previewBook, same(data.books[1]));
+        await tester.pump(const Duration(milliseconds: 250));
+        // המקרה של #8193: הלחיצה השנייה מוחזקת 130 מ"ש.
+        final second = await tester.startGesture(title);
+        await tester.pump(const Duration(milliseconds: 130));
+        await openedInReader(0);
+        await second.up();
+        await settle(tester);
+
+        await openedInReader(1);
+      }, variant: all);
+
+      testWidgets('לחיצה שבוטלה או נגררה אינה בוחרת', (tester) async {
+        await pump(tester, viewMode: 'grid');
+        final title = tester.getCenter(find.text('בית יוסף'));
+
+        final cancelled = await tester.startGesture(title);
+        await tester.pump(const Duration(milliseconds: 50));
+        await cancelled.cancel();
+        await tester.pump();
+        final dragged = await tester.startGesture(title);
+        await dragged.moveBy(const Offset(0, kTouchSlop * 3));
+        await dragged.up();
+        await settle(tester);
+
+        expect(libraryBloc.state.previewBook, isNull);
+        await openedInReader(0);
+      }, variant: all);
+
+      testWidgets('תזוזה קטנה מסף המגע היא לחיצה', (tester) async {
+        final data = await pump(tester, viewMode: 'grid');
+        final touch = await tester.startGesture(
+          tester.getCenter(find.text('בית יוסף')),
+          kind: PointerDeviceKind.touch,
+        );
+        await touch.moveBy(const Offset(0, kTouchSlop / 3));
+        await touch.up();
+        await tester.pump();
+
+        expect(libraryBloc.state.previewBook, same(data.books[1]));
+        await settle(tester);
+      }, variant: all);
+
+      testWidgets('שתי אצבעות יחד אינן לחיצה כפולה', (tester) async {
+        final data = await pump(tester, viewMode: 'grid');
+        final title = tester.getCenter(find.text('בית יוסף'));
+
+        final a = await tester.startGesture(title, pointer: 7);
+        final b = await tester.startGesture(
+          title + const Offset(20, 0),
+          pointer: 8,
+        );
+        await a.up();
+        await b.up();
+        await settle(tester);
+
+        expect(libraryBloc.state.previewBook, same(data.books[1]));
+        await openedInReader(0);
+      }, variant: all);
+
+      testWidgets('לחיצה כפולה בכפתור ימני או אמצעי אינה בוחרת ואינה פותחת', (
+        tester,
+      ) async {
+        await pump(tester, viewMode: 'grid');
+        final title = tester.getCenter(find.text('בית יוסף'));
+
+        for (final button in [kMiddleMouseButton, kSecondaryMouseButton]) {
+          for (var i = 0; i < 2; i++) {
+            final g = await tester.startGesture(
+              title,
+              kind: PointerDeviceKind.mouse,
+              buttons: button,
+            );
+            await g.up();
+            await tester.pump(const Duration(milliseconds: 60));
+          }
+          await settle(tester);
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+          await tester.pump();
+        }
+
+        expect(libraryBloc.state.previewBook, isNull);
+        await openedInReader(0);
+      }, variant: all);
+
+      testWidgets('הלחיצה הראשונה ממקדת את הכרטיס, ורווח בוחר כמו קודם', (
+        tester,
+      ) async {
+        final data = await pump(tester, viewMode: 'grid');
+
+        await tester.tap(find.text('בית יוסף'));
+        await tester.pump();
+        final card = find.ancestor(
+          of: find.text('בית יוסף'),
+          matching: find.byType(InkWell),
+        );
+        final focus = FocusManager.instance.primaryFocus!;
+        expect(focus.context, isNotNull);
+        expect(
+          find.ancestor(
+            of: find.byWidget(focus.context!.widget),
+            matching: card.first,
+          ),
+          findsWidgets,
+        );
+        await settle(tester);
+
+        // מקלדת: הכרטיס הבא ברשימה דרך Tab, ואז רווח.
+        libraryBloc.add(SelectBookForPreview(data.books[3]));
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pump();
+        expect(libraryBloc.state.previewBook, same(data.books[1]));
+        await openedInReader(0);
+      }, variant: TargetPlatformVariant.desktop());
+
+      testWidgets('הקשה של קורא מסך בוחרת ואינה פותחת', (tester) async {
+        final semantics = tester.ensureSemantics();
+        final data = await pump(tester, viewMode: 'grid');
+
+        tester.semantics.tap(
+          find.semantics.byLabel(RegExp('בית יוסף')).first,
+        );
+        await tester.pump();
+
+        expect(libraryBloc.state.previewBook, same(data.books[1]));
+        await settle(tester);
+        await openedInReader(0);
+        semantics.dispose();
+      }, variant: all);
+    });
+
+    testWidgets('לחיצה שנייה על ספר אחר אינה פותחת אף אחד', (tester) async {
+      final data = await pump(tester, viewMode: 'grid');
+
+      await tester.tap(find.text('בית יוסף'));
+      await tester.pump(kDoubleTapMinTime);
+      await tester.tap(find.text('ערוך השולחן'));
+      await settle(tester);
+
+      expect(libraryBloc.state.previewBook, same(data.books[3]));
+      await openedInReader(0);
     });
   });
 }
