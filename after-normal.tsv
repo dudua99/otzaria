@@ -1,0 +1,19 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	38.6	in-book search small	cold	0	180.3	577.8		77.4	22	22	22		9900.0	869.9	0	28	32850	14698	
+normal	1	38.6	in-book search small	warm	1	155.5	540.4		94.0	22	22	22		9670.0	874.9	0	8	32871	14708	
+normal	1	38.6	in-book search big	cold	0	160.8	2314.6		44.2	34	34	34		15620.0	978.0	0	36	36957	18666	
+normal	1	38.6	in-book search big	warm	1	169.4	1394.9		50.7	27	27	27		13330.0	1006.2	0	36	34717	16503	
+normal	2	37.9	in-book search small	cold	0	174.3	645.9		109.1	21	21	21		10170.0	875.3	0	60	32522	14668	
+normal	2	37.9	in-book search small	warm	1	156.6	539.1		91.7	22	22	22		10070.0	883.8	0	32	32512	14608	
+normal	2	37.9	in-book search big	cold	0	147.3	2332.1		49.5	34	34	34		15660.0	981.8	0	36	36693	18597	
+normal	2	37.9	in-book search big	warm	1	230.0	1262.6		55.4	25	25	25		13230.0	1026.2	0	44	33973	16178	
+normal	3	44.0	in-book search small	cold	0	172.2	624.7		93.4	22	22	22		10050.0	870.0	0	52	32201	14606	
+normal	3	44.0	in-book search small	warm	1	146.4	536.6		57.1	22	22	22		9910.0	880.4	0	32	32424	14528	
+normal	3	44.0	in-book search big	cold	0	216.6	3115.9		97.3	32	32	32		14260.0	969.4	0	68	35491	18199	
+normal	3	44.0	in-book search big	warm	1	178.9	1446.7		55.5	27	27	27		13260.0	1010.9	0	36	34219	16423	
+normal	4	39.0	in-book search small	cold	0	182.9	665.7		99.7	21	21	21		10570.0	879.6	0	52	32154	14412	
+normal	4	39.0	in-book search small	warm	1	157.8	522.8		97.9	22	22	22		10020.0	881.6	0	32	32329	14564	
+normal	4	39.0	in-book search big	cold	0	161.5	2383.0		53.6	34	34	34		15360.0	969.9	0	36	36749	18841	
+normal	4	39.0	in-book search big	warm	1	184.4	1233.8		40.6	25	25	25		13060.0	1026.3	0	32	34228	16364	
+normal	5	39.6	in-book search small	cold	0	195.3	724.0		102.9	21	21	21		10660.0	873.5	0	40	31936	14293	
+normal	5	39.6	in-book search small	warm	1	168.0	477.8		119.7	21	21	21		10040.0	876.2	0	8	32379	14475	

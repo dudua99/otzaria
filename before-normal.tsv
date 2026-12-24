@@ -1,0 +1,21 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	38.1	in-book search small	cold	0	169.0	724.5		51.3	23	23	23		9720.0	879.8	0	60	32611	14748	
+normal	1	38.1	in-book search small	warm	1	139.5	773.6		95.1	23	23	23		10190.0	887.5	0	40	32797	14810	
+normal	1	38.1	in-book search big	cold	0	148.6	3769.9		51.6	44	44	44		19730.0	1010.3	0	72	39080	19778	
+normal	1	38.1	in-book search big	warm	1	176.7	2265.8		63.4	33	33	33		15270.0	1065.7	0	68	36158	17338	
+normal	2	44.4	in-book search small	cold	0	156.1	722.0		57.1	22	22	22		9660.0	873.4	0	68	33056	14793	
+normal	2	44.4	in-book search small	warm	1	151.5	610.8		60.5	23	23	23		9350.0	888.3	0	48	32837	14764	
+normal	2	44.4	in-book search big	cold	0	213.8	3522.2		68.9	42	42	42		18900.0	1017.7	0	68	39111	19653	
+normal	2	44.4	in-book search big	warm	1	164.0	2359.2		69.8	34	34	34		15020.0	1061.8	0	68	36401	17384	
+normal	3	38.5	in-book search small	cold	0	174.6	693.7		90.5	22	22	22		10200.0	883.8	0	28	32912	14791	
+normal	3	38.5	in-book search small	warm	1	189.5	644.4		95.1	22	22	22		9570.0	885.4	0	4	32819	14820	
+normal	3	38.5	in-book search big	cold	0	157.6	3530.0		56.2	43	43	43		19100.0	1025.9	0	48	38713	19639	
+normal	3	38.5	in-book search big	warm	1	154.7	2456.0		76.9	35	35	35		15400.0	1069.2	0	60	36463	17532	
+normal	4	40.0	in-book search small	cold	0	160.6	780.8		108.8	23	23	23		10050.0	874.2	0	60	33126	14950	
+normal	4	40.0	in-book search small	warm	1	141.4	604.8		37.5	23	23	23		9860.0	876.7	0	28	32750	14782	
+normal	4	40.0	in-book search big	cold	0	163.3	3114.9		70.8	40	40	40		17940.0	1025.0	0	80	38557	19288	
+normal	4	40.0	in-book search big	warm	1	218.1	2511.4		50.8	34	34	34		16040.0	1066.6	0	80	36398	17435	
+normal	5	38.0	in-book search small	cold	0	199.0	682.4		74.6	22	22	22		9480.0	876.6	0	56	33047	14877	
+normal	5	38.0	in-book search small	warm	1	148.9	731.5		84.1	23	23	23		9750.0	883.2	0	32	32828	14832	
+normal	5	38.0	in-book search big	cold	0	150.9	3194.0		57.1	42	42	42		17600.0	1004.5	0	40	38473	19340	
+normal	5	38.0	in-book search big	warm	1	173.3	2593.7		48.7	36	36	36		16150.0	1060.9	0	60	36444	17512	

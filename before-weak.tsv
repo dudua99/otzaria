@@ -1,0 +1,11 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+weak	1	284.3	in-book search big	cold	0	3513.4	14685.4	20381.9	1497.7	17	17	17		7450.0	968.1	0	72	11987	6037	
+weak	1	284.3	in-book search big	warm	1	1167.7	12770.4	14881.5	1389.8	17	17	17		5870.0	994.7	0	100	4881	2357	
+weak	2	277.7	in-book search big	cold	0	3607.1	13520.0	17072.1	1485.4	11	11	11		5970.0	960.6	0	76	17714	9744	
+weak	2	277.7	in-book search big	warm	1	2605.4	9797.7	14287.6	1202.8	11	11	11		4920.0	995.9	0	72	14820	6939	
+weak	3	203.6	in-book search big	cold	0	2722.0	14630.4	16671.8	1589.4	12	12	12		6280.0	959.8	0	72	14145	8123	
+weak	3	203.6	in-book search big	warm	1	3204.9	9993.5	10708.0	867.2	9	9	9		4290.0	1003.9	0	72	8763	4643	
+weak	4	207.2	in-book search big	cold	0	3787.2	12614.4	15530.1	1190.8	10	10	10		5740.0	954.9	0	76	12636	7291	
+weak	4	207.2	in-book search big	warm	1	2525.8	8992.4	12930.1	1205.1	11	11	11		4920.0	995.4	0	76	11297	5158	
+weak	5	211.0	in-book search big	cold	0	3794.0	14417.4		212.1	11	11	11		7140.0	974.3	0	80	40592	20293	
+weak	5	211.0	in-book search big	warm	1	2487.5	9274.5	19309.7	1389.0	9	9	9		4920.0	1002.2	0	80	27898	13018	
