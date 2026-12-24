@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	195.2	open nav panel	cold	0	189.6	189.6	9625.8	91.9	22	22	22		6600.0	878.5	0	40	28292	8487		91.9	645.9	4.3	73.9	53.9	557.7	55.8	114.9	0
+weak	1	195.2	open nav panel	warm	1	131.1	131.1	8575.3	101.1	22	22	22		6420.0	877.7	0	0	25767	7741		101.1	762.4	12.5	82.3	53.9	509.2	3.8	118.4	1
+weak	1	195.2	open nav panel	warm	2	113.4	113.4	8925.5	75.4	22	22	22		6630.0	878.3	0	0	26282	7858		75.4	1378.9	7.8	66.7	57.9	530.5	7.7	113.5	0
+weak	1	195.2	close nav panel	cold	0	95.3		30635.2	60.2	6	6	6		2870.0	882.9	0	0	77605	30592	content not found	60.2	772.3	0.1	0.0	58.9	1046.7	4.7	101.3	0
+weak	1	195.2	close nav panel	warm	1	92.4		36787.4	77.2	7	7	7		3980.0	930.8	0	0	97361	36637	content not found	77.2	674.5	3.3	69.5	58.0	1646.1	4.6	99.1	0
+weak	1	195.2	close nav panel	warm	2	113.0		33106.2	60.2	6	6	6		3320.0	938.8	0	0	85406	32973	content not found	60.2	718.3	0.1	0.0	60.0	1330.7	5.1	99.0	0
+weak	1	195.2	drag nav panel edge	cold	0	113.1	113.1	12555.5	77.0	25	25	25		8300.0	926.6	0	8	36692	11206		77.0	2283.4	6.5	68.1	57.9	888.2	31.5	159.3	0
+weak	1	195.2	drag nav panel edge	warm	1	145.1	145.1	3003.2	76.2	11	11	11		3450.0	927.5	0	4	9057	2809		76.2	1153.5	7.0	68.8	61.9	309.3	10.2	122.6	0
+weak	1	195.2	drag nav panel edge	warm	2	122.7	122.7	3103.1	71.0	13	13	13		4200.0	931.4	0	0	8846	2761		71.0	1558.2	5.0	65.9	57.9	356.7	9.1	126.4	0
+weak	1	195.2	open commentary panel	cold	0	113.4	113.4	2199.4	103.2	6	6	6		2130.0	930.5	0	0	7401	2098		103.2	745.5	12.7	83.0	57.9	216.4	17.8	126.3	1
+weak	1	195.2	open commentary panel	warm	1	116.4	116.4	1925.6	59.9	6	6	6		2070.0	930.4	0	0	6471	1820		59.9	673.5	0.1	59.8	59.8	176.7	7.9	134.6	0
+weak	1	195.2	open commentary panel	warm	2	114.5	114.5	7121.7	17.7	6	6	6		2220.0	931.8	0	0	23900	7190		17.7	533.4	3.1	2.2	0.0	460.9	9.2	111.0	0
+weak	1	195.2	close commentary panel	cold	0	150.5	150.5	5378.1	188.6	9	9	9		2920.0	931.1	0	0	17086	5072		188.6	437.8	21.0	154.6	118.3	364.5	71.6	123.9	1
+weak	1	195.2	close commentary panel	warm	1	116.1	116.1	802.1	124.5	6	6	6		1740.0	930.6	0	0	2477	600		124.5	323.6	17.0	94.6	57.9	114.1	12.9	96.8	2
+weak	1	195.2	close commentary panel	warm	2	104.7	104.7	1267.4	24.8	9	9	9		2290.0	930.8	0	0	4967	1445		24.8	406.1	4.6	0.9	0.0	139.2	6.9	97.7	0
