@@ -13,3 +13,8 @@ done so far:
 - merge-tree with perf/reader-rebuilds-btn-reader3-qa 844c5bac1: ONE conflict in buildOuterList; resolution = shouldRebuildIgnoringSelection(_withLineScopedFields(previous.state, state), state.copyWith(showLeftPane: previous.state.showLeftPane)). merge-tree vs upstream/dev 1df534c09 clean.
 - worktrees: /home/user/qa (branch d04065d5c + probe 6c34de0b1), /home/user/base (321f6da86 + probe); flutter 3.50.1 in ~/sdk.
 next: profile builds of both (flutter build linux --profile --target=integration_test/action_probe/nav2qa_test.dart), then weak interleaved 8x8 --warm 2, then pixels / stale / selection checks.
+
+--- 2026-12-24T19:41:45Z heartbeat
+wip: wip/qa-btn-nav2 2b65a9c (nav2qa_test.dart: actions open/close nav, drag, open/close commentary + 'pix' (raw RGBA shots to PIX_DIR); pixcmp.py, pixwhere.py, interleave.sh)
+done so far: analyze + format clean on the 2 touched files. First partial pixel run (gen w0, 11 shots): 9 identical, 2 differ by 24 px = 1x24 px at x1141 y160-183, flips between sides (dev drag2 / branch drag1) = blinking caret of the toc search field, not the change.
+next: full pix run both sides, then weak interleaved: /tmp/w/wip/interleave.sh 8 ~/res/weak (base=321f6da86, qa=d04065d5c)
