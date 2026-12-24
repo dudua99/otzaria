@@ -18,3 +18,9 @@ done so far:
 - format/analyze clean (1 info unused import in my test, to fix), ui_lint rc 0, merge-tree clean vs dev cb4bcf7d7 + 46 open PRs (4 conflicts pre-exist vs dev, no extra files)
 - suites running: test/tools tabs workspaces plugins navigation core/windowing settings/panels on branch + base (logs /tmp/suite_*.log, cmd: flutter test -j 2 --no-pub -r expanded <dirs>)
 next: counts, commit my test, real Linux app round, prbody
+heartbeat: 2026-12-24T00:52:57Z
+done so far:
+- pushed QA test commit ce1425b0a to fix/close-disabled-plugin-tabs-7883 (ff from 5c7ca496e)
+- suites: branch 9602/38skip/2fail (root perms, fail on dev too); dev+branch tests 9572/38/25
+- real-app env ready (/tmp/w), harness phases setup|safemode|disable|restart; first build running (~20 min)
+next: run 4 phases, push qa-shots/7883t-real + prbody/7883t-qa
