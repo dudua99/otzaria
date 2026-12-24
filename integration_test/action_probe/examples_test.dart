@@ -1,15 +1,16 @@
 // The 12 example actions of the action probe, one from each area of the app.
 // Run: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/examples_test.dart ...
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/find_ref/view/find_ref_dialog.dart';
 import 'package:otzaria/history/view/history_screen.dart';
 import 'package:otzaria/library/view/grid_items.dart';
 import 'package:otzaria/library/view/library_breadcrumb_bar.dart';
+import 'package:otzaria/navigation/view/custom_title_bar.dart';
 import 'package:otzaria/navigation/view/reading_tab_strip.dart';
 import 'package:otzaria/search/view/enhanced_search_field.dart';
 import 'package:otzaria/search/view/tantivy_search_results.dart';
+import 'package:otzaria/settings/view/settings_screen.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/text_book/view/tabbed_commentary_panel.dart';
@@ -26,18 +27,37 @@ Finder bookTile(String title) => find.byWidgetPredicate(
   (w) => w is BookGridItem && w.book.title == title,
 );
 
-Finder nav(String label) =>
-    find.descendant(of: find.byType(NavRailItem), matching: find.text(label));
+/// The clickable button of a navigation rail item (its label is not).
+Finder nav(String label) => find.descendant(
+  of: find.ancestor(of: find.text(label), matching: find.byType(NavRailItem)),
+  matching: find.byType(IconButton),
+);
 
 Future<void> book(ProbeContext c, [String title = 'בראשית']) async {
   await c.closeAllTabs();
   await c.openBook(title);
 }
 
-Future<void> escape(ProbeContext c) async {
-  await c.key(LogicalKeyboardKey.escape);
+Future<void> clearLibrarySearch(ProbeContext c) async {
+  await c.enterText(
+    find.descendant(
+      of: find.byType(OtzariaSearchField),
+      matching: find.byType(TextField),
+    ),
+    '',
+  );
   await c.settle();
 }
+
+/// Closes the dialog that holds [inside] (what Escape does).
+Future<void> closeDialog(ProbeContext c, Finder inside) async {
+  final at = inside.evaluate();
+  if (at.isNotEmpty) Navigator.of(at.first).pop();
+  await c.settle();
+}
+
+Finder _textBookButton(String tooltipStart) =>
+    find.byTooltip(RegExp('^$tooltipStart'));
 
 double _fontSize = 0;
 
@@ -81,7 +101,7 @@ final actions = <ProbeAction>[
     },
     act: (c) => c.tap(
       find.descendant(
-        of: find.byType(ReadingTabStrip),
+        of: find.byType(CustomTitleBar),
         matching: find.textContaining('שמות'),
       ),
     ),
@@ -92,14 +112,18 @@ final actions = <ProbeAction>[
   ProbeAction(
     'open commentary panel',
     setup: (c) => book(c),
-    act: (c) => c.key(LogicalKeyboardKey.keyC, control: true, shift: true),
+    act: (c) => c.tap(find.byTooltip('הצג מפרשים')),
     expect: (c) => find.byType(TabbedCommentaryPanel),
   ),
   ProbeAction(
     'choose commentator',
     setup: (c) async {
       await book(c);
-      await c.key(LogicalKeyboardKey.keyC, control: true, shift: true);
+      await c.tap(find.byTooltip('הצג מפרשים'));
+      await c.waitFor(
+        () => find.byType(TabbedCommentaryPanel).evaluate().isNotEmpty,
+        'commentary panel',
+      );
       await c.settle();
       if (find.byType(CommentatorsSelectionPanel).evaluate().isEmpty) {
         await c.tap(find.byTooltip('בחירת מפרשים'));
@@ -112,10 +136,13 @@ final actions = <ProbeAction>[
         matching: find.textContaining('רש'),
       ),
     ),
-    expect: (c) => find.descendant(
-      of: find.byType(CommentatorsSelectionPanel),
-      matching: find.byWidgetPredicate((w) => w is Checkbox && w.value == true),
-    ),
+    expect: (c) {
+      final tab = c.tabs.state.currentTab;
+      final s = tab is TextBookTab ? tab.bloc.state : null;
+      return s is TextBookLoaded && s.activeCommentators.isNotEmpty
+          ? find.byType(CommentatorsSelectionPanel)
+          : find.byKey(const ValueKey('never'));
+    },
   ),
   ProbeAction(
     'font bigger',
@@ -126,7 +153,7 @@ final actions = <ProbeAction>[
           ? (state.bloc.state as TextBookLoaded).fontSize
           : 0;
     },
-    act: (c) => c.key(LogicalKeyboardKey.equal, control: true),
+    act: (c) => c.tap(_textBookButton('הגדל את גודל הטקסט')),
     expect: (c) {
       final tab = c.tabs.state.currentTab;
       final s = tab is TextBookTab ? tab.bloc.state : null;
@@ -139,8 +166,13 @@ final actions = <ProbeAction>[
     'in-book search',
     setup: (c) async {
       await book(c);
-      await c.key(LogicalKeyboardKey.keyF, control: true);
+      await c.tap(find.byTooltip(RegExp(r'^חיפוש \(')));
       await c.settle();
+      await c.waitFor(
+        () => find.byType(TextBookSearchView).evaluate().isNotEmpty,
+        'in-book search view',
+        timeout: const Duration(seconds: 10),
+      );
     },
     act: (c) => c.enterText(
       find.descendant(
@@ -155,8 +187,12 @@ final actions = <ProbeAction>[
     'find-ref typing',
     setup: (c) async {
       await c.closeAllTabs();
-      await c.key(LogicalKeyboardKey.keyO, control: true);
+      await c.tap(nav('איתור'));
       await c.settle();
+      await c.waitFor(
+        () => find.byType(FindRefDialog).evaluate().isNotEmpty,
+        'find-ref dialog',
+      );
     },
     act: (c) => c.enterText(
       find.descendant(
@@ -171,7 +207,7 @@ final actions = <ProbeAction>[
           matching: find.textContaining('ברכות ב'),
         )
         .hitTestable(),
-    reset: escape,
+    reset: (c) => closeDialog(c, find.byType(FindRefDialog)),
   ),
   ProbeAction(
     'library category',
@@ -179,6 +215,7 @@ final actions = <ProbeAction>[
       await c.closeAllTabs();
       await c.tap(nav('ספרייה'));
       await c.settle();
+      await clearLibrarySearch(c);
       await c.tap(
         find.descendant(
           of: find.byType(CategoryGridItem),
@@ -199,8 +236,12 @@ final actions = <ProbeAction>[
     'search submit',
     setup: (c) async {
       await c.closeAllTabs();
-      await c.key(LogicalKeyboardKey.keyF, control: true, shift: true);
+      await c.tap(nav('חיפוש'));
       await c.settle();
+      await c.waitFor(
+        () => find.byType(EnhancedSearchField).evaluate().isNotEmpty,
+        'search dialog',
+      );
       await c.enterText(
         find.descendant(
           of: find.byType(EnhancedSearchField),
@@ -217,7 +258,7 @@ final actions = <ProbeAction>[
     'settings open',
     setup: (c) => c.closeAllTabs(),
     act: (c) => c.tap(nav('הגדרות')),
-    expect: (c) => find.text('קיצורי מקשים').hitTestable(),
+    expect: (c) => find.byType(MySettingsScreen),
     reset: (c) async {
       await c.tap(nav('ספרייה'));
       await c.settle();
@@ -252,9 +293,9 @@ final actions = <ProbeAction>[
   ProbeAction(
     'history open',
     setup: (c) => book(c),
-    act: (c) => c.key(LogicalKeyboardKey.keyH, control: true),
+    act: (c) => c.tap(find.byTooltip(RegExp('^הצג היסטוריה'))),
     expect: (c) => find.byType(HistoryView),
-    reset: escape,
+    reset: (c) => closeDialog(c, find.byType(HistoryView)),
   ),
 ];
 

@@ -83,7 +83,13 @@ if [ "$with_index" = 1 ] && [ ! -d "${out}/index" ]; then
   mkdir -p "${out}/index.tmp"
   tar -C "${out}/index.tmp" -I 'zstd --long=31' -xf otzaria-library-index.tar.zst
   rm -f otzaria-library-index.tar.zst
-  mv "${out}/index.tmp" "${out}/index"
+  # The archive holds one top-level "index/" folder: that folder is the index.
+  if [ -d "${out}/index.tmp/index" ]; then
+    mv "${out}/index.tmp/index" "${out}/index"
+    rm -rf "${out}/index.tmp"
+  else
+    mv "${out}/index.tmp" "${out}/index"
+  fi
 fi
 sha_of "${out}/books/seforim.db" > "${out}/books/seforim.db.sha256"
 echo "$want" > "${out}/READY"

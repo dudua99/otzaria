@@ -10,7 +10,8 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart' show kSecondaryMouseButton;
+import 'package:flutter/gestures.dart'
+    show PointerDeviceKind, kSecondaryMouseButton;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
@@ -70,12 +71,17 @@ class ProbeContext {
   BuildContext get appContext => tester.element(find.byType(App));
   TabsBloc get tabs => appContext.read<TabsBloc>();
 
-  Future<void> tap(Finder finder) =>
-      tester.tap(finder.first, warnIfMissed: false);
+  /// A mouse click (the app is a desktop app).
+  Future<void> tap(Finder finder) => tester.tap(
+    finder.first,
+    kind: PointerDeviceKind.mouse,
+    warnIfMissed: false,
+  );
 
   Future<void> rightClick(Finder finder) => tester.tap(
     finder.first,
     buttons: kSecondaryMouseButton,
+    kind: PointerDeviceKind.mouse,
     warnIfMissed: false,
   );
 
@@ -125,20 +131,19 @@ class ProbeContext {
       commentators: const [],
     );
     tabs.add(AddTab(tab));
-    await waitFor(() => tab.bloc.state is TextBookLoaded, 'book $title');
-    if (!tab.lines.isAttached) {
-      // The reader is not on screen (e.g. the library is): go to it.
-      final reading = find.descendant(
-        of: find.byType(NavRailItem),
-        matching: find.text('עיון'),
-      );
-      if (reading.evaluate().isNotEmpty) await tap(reading);
-      await waitFor(
-        () => tab.lines.isAttached,
-        'reader of $title',
-        timeout: const Duration(seconds: 20),
-      );
-    }
+    // A tab loads when the reader shows it: go to the reader.
+    final reading = find.descendant(
+      of: find.ancestor(
+        of: find.text('עיון'),
+        matching: find.byType(NavRailItem),
+      ),
+      matching: find.byType(IconButton),
+    );
+    if (reading.evaluate().isNotEmpty) await tap(reading);
+    await waitFor(
+      () => tab.bloc.state is TextBookLoaded && tab.lines.isAttached,
+      'book $title',
+    );
     return tab;
   }
 
@@ -406,6 +411,7 @@ Future<ProbeSample> measureAction(
   } catch (e) {
     sample.error = 'setup: ${'$e'.split('\n').first}';
     probeLog('${action.name}: ${sample.error}');
+    dumpScreen();
     return sample;
   }
   probeLog('${action.name}: act');
@@ -443,7 +449,7 @@ Future<ProbeSample> measureAction(
     var quietAt = 0;
     var cpuMark = ProcSnapshot.take().cpuMs;
     final quietClock = Stopwatch()..start();
-    while (quietClock.elapsed < const Duration(seconds: 30)) {
+    while (quietClock.elapsed < const Duration(seconds: 15)) {
       await Future<void>.delayed(const Duration(milliseconds: 300));
       final now = DateTime.now().microsecondsSinceEpoch;
       final cpu = ProcSnapshot.take().cpuMs;
@@ -460,6 +466,7 @@ Future<ProbeSample> measureAction(
     if (quietAt > 0) sample.quietMs = (quietAt - t0) / 1000;
   } catch (e) {
     sample.error = '$e'.split('\n').first;
+    dumpScreen();
   } finally {
     watching = false;
     lag.stop();
@@ -753,4 +760,22 @@ Future<void> _logIdleRebuilds() async {
     'idle 2 s: ${_Frames.instance.all.length - frames} frames; builds: '
     '${top.take(30).map((e) => '${e.key}=${e.value}').join(', ')}',
   );
+}
+
+/// Logs what is on screen (texts and tooltips that can be hit), so that a
+/// failing finder can be fixed from the log.
+void dumpScreen() {
+  String join(Iterable<String> items) =>
+      items.where((t) => t.trim().isNotEmpty).toSet().take(60).join(' | ');
+  final texts = find
+      .byType(Text)
+      .hitTestable()
+      .evaluate()
+      .map((e) => (e.widget as Text).data ?? '');
+  final tips = find
+      .byType(Tooltip)
+      .evaluate()
+      .map((e) => (e.widget as Tooltip).message ?? '');
+  probeLog('screen texts: ${join(texts)}');
+  probeLog('screen tooltips: ${join(tips)}');
 }
