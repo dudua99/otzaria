@@ -34,3 +34,4 @@ progress 2026-12-24T19:40:18Z:
 next: fill section 1b + EQUAL-TABLE, push prbody/btn-reader3-qa, done
 heartbeat: 2026-12-24T19:41:03Z (loop)
 heartbeat: 2026-12-24T19:56:05Z (loop)
+done: prbody/btn-reader3-qa 290badb (READY; equality 250 places / 2,350 lines, 0 real differences; weak 5+5: SA scroll UI CPU -11%; clicks within noise, counts halve)
