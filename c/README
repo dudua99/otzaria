@@ -1,0 +1,8 @@
+E=ext (git clone --depth 1 facebook/zstd, samtools/htscodecs, Cyan4973/FiniteStateEntropy; make lib-release in zstd/lib; autoreconf -i && ./configure && make in htscodecs)
+P=faiss-x86_64-unknown-linux-gnu (SeforimSemanticSearch release faiss-v1.16.1-4bef910a86e6)
+gcc -O3 -march=x86-64-v2 -o codecs codecs.c $E/FiniteStateEntropy/lib/{entropy_common,fse_compress,fse_decompress,hist,huf_compress,huf_decompress}.c -I$E/zstd/lib -I$E/FiniteStateEntropy/lib -I$E/htscodecs -L$E/zstd/lib -l:libzstd.so.1 $E/htscodecs/htscodecs/.libs/libhtscodecs.a -lpthread -lm
+gcc -O3 -march=x86-64-v2 -DNO_MAIN -c codeclib.c (same -I) ; FSE/HUF .c files compiled to fse_*.o
+g++ -O3 -march=x86-64-v2 -std=c++17 -fopenmp -I$P/include proto.cpp codeclib.o fse_*.o -o proto $P/lib/libfaiss.a $P/lib/libopenblas.a -l:libzstd.so.1 libhtscodecs.a -lpthread -lm
+libsv3.so: same with -fPIC -shared protolib.cpp (PIC objects, libhtscodecs.so)
+codecs BASE B STRIDE codec,... REPS | proto build|search|filter|decodeall (usage at the top of proto.cpp)
+weak.sh: cgroup v1 cpu quota 40000/100000 + taskset -c 0; HDD=1 adds blkio read_bps 104857600 on 254:0 (inblk.sh alone for the disk limit)

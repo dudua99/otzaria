@@ -1,0 +1,9 @@
+[
+{"filter":"1 book 300","codes":300,"runs":105,"mode":"cold","scored_per_query":300,"blocks_decoded_per_query":106.0,"today_ms":{"p50":14.887,"p95":18.466},"new_ms":{"p50":20.064,"p95":24.755},"identical_scores":100,"nq":100},
+{"filter":"1 book 1500","codes":1500,"runs":453,"mode":"cold","scored_per_query":1500,"blocks_decoded_per_query":471.0,"today_ms":{"p50":67.360,"p95":87.847},"new_ms":{"p50":81.009,"p95":101.555},"identical_scores":100,"nq":100},
+{"filter":"1 book 6000","codes":6000,"runs":346,"mode":"cold","scored_per_query":6000,"blocks_decoded_per_query":432.0,"today_ms":{"p50":50.324,"p95":61.135},"new_ms":{"p50":60.622,"p95":72.663},"identical_scores":100,"nq":100},
+{"filter":"1 book 17907","codes":17907,"runs":1044,"mode":"cold","scored_per_query":17907,"blocks_decoded_per_query":1304.0,"today_ms":{"p50":135.093,"p95":157.191},"new_ms":{"p50":163.980,"p95":192.061},"identical_scores":100,"nq":100},
+{"filter":"3 books 4500","codes":4500,"runs":1324,"mode":"cold","scored_per_query":4500,"blocks_decoded_per_query":1369.0,"today_ms":{"p50":167.061,"p95":193.701},"new_ms":{"p50":196.005,"p95":221.153},"identical_scores":100,"nq":100},
+{"filter":"2000 consecutive books 2367793","codes":2367793,"runs":24031,"mode":"cold","scored_per_query":37089,"blocks_decoded_per_query":673.4,"today_ms":{"p50":19.717,"p95":33.411},"new_ms":{"p50":28.527,"p95":49.733},"identical_scores":100,"nq":100},
+{"filter":"2000 random books 2884927","codes":2884927,"runs":355080,"mode":"cold","scored_per_query":44027,"blocks_decoded_per_query":2217.7,"today_ms":{"p50":52.087,"p95":68.377},"new_ms":{"p50":71.749,"p95":92.343},"identical_scores":100,"nq":100}
+]
