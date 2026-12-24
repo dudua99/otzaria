@@ -32,6 +32,19 @@ Future<void> _warmed(ProbeContext c) => c.waitFor(
   timeout: const Duration(seconds: 240),
 );
 
+/// The book has finished opening: whole text warmed and the links window
+/// applied. A jump measured earlier also carries the opening's late states
+/// (btn-nav4: on weak they rebuilt the whole reader list 4 more times).
+Future<void> _settledBook(ProbeContext c, String title) async {
+  await _book(c, title);
+  await _warmed(c);
+  await c.waitFor(
+    () => _loaded(c)?.linksLoading == false,
+    'links window applied',
+  );
+  await c.settle();
+}
+
 Future<void> _book(ProbeContext c, String title) async {
   await c.closeAllTabs();
   await c.openBook(title);
@@ -127,7 +140,7 @@ final actions = <ProbeAction>[
   ProbeAction(
     'next chapter',
     setup: (c) async {
-      await _book(c, 'בראשית');
+      await _settledBook(c, 'בראשית');
       _topLine = _loaded(c)?.visibleIndices.firstOrNull ?? -1;
     },
     act: (c) => c.tap(find.byTooltip(RegExp(r'^הדף/פרק הבא'))),
@@ -141,7 +154,7 @@ final actions = <ProbeAction>[
   ProbeAction(
     'next segment',
     setup: (c) async {
-      await _book(c, 'בראשית');
+      await _settledBook(c, 'בראשית');
       _topLine = _loaded(c)?.visibleIndices.firstOrNull ?? -1;
     },
     act: (c) => c.tap(find.byTooltip(RegExp(r'^הקטע הבא'))),
