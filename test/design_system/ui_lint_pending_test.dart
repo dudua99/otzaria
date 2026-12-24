@@ -142,6 +142,16 @@ void main() {
     late String cli;
 
     setUpAll(() {
+      repo = Directory.systemTemp.createTempSync('ui_lint_check_');
+      File('${repo.path}/tool/ui_lint/config.yaml')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('rules:\n  UIL-004:\n    strict: true\n');
+      File('${repo.path}/tool/ui_lint/baseline.json')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('{\n  "version": 1,\n  "rules": {}\n}\n');
+      File('${repo.path}/lib/a.dart')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('const x = 1;\n');
       // קומפילציה אחת של ה-CLI במקום קומפילציה מהמקור בכל הרצה (~10 שניות כל אחת).
       build = Directory.systemTemp.createTempSync('ui_lint_cli_');
       cli = '${build.path}/ui_lint_cli.dill';
@@ -157,16 +167,6 @@ void main() {
         runInShell: true,
       );
       expect(compile.exitCode, 0, reason: '${compile.stdout}${compile.stderr}');
-      repo = Directory.systemTemp.createTempSync('ui_lint_check_');
-      File('${repo.path}/tool/ui_lint/config.yaml')
-        ..createSync(recursive: true)
-        ..writeAsStringSync('rules:\n  UIL-004:\n    strict: true\n');
-      File('${repo.path}/tool/ui_lint/baseline.json')
-        ..createSync(recursive: true)
-        ..writeAsStringSync('{\n  "version": 1,\n  "rules": {}\n}\n');
-      File('${repo.path}/lib/a.dart')
-        ..createSync(recursive: true)
-        ..writeAsStringSync('const x = 1;\n');
     });
 
     tearDownAll(() {
