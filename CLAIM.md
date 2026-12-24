@@ -27,3 +27,5 @@ progress 2026-12-24T22:38:07Z:
 - finding: class b on dev = burst delivery (down2 dispatched 1-14 ms after up1 while timestamps say 60-157 ms) -> DoubleTap's 40 ms min-time countdown (a zoned Timer) has not fired -> new series. '?' = events in time; the scenario cannot tell 'not recognized' from 'tab opened after the 1.5 s check' -> next scenario should log the tab-open time (TabsBloc stream)
 - branch related suite (59 files): 1240 pass / 1 skip / 0 fail; base suite to re-run after the chain (killed to keep the CPU quiet)
 - click1_test.dart (real single mouse click: look_ms / preview_ms) ready in wip click300e/; run after chain: SCEN=integration_test/action_probe/click1_test.dart build.sh <wt>; run1.sh <wt> <tag> weak 20
+progress 2026-12-24T23:02:09Z:
+- weak round 1: dev 89/100 (contaminated), branch 95/100 (b1 c1 ?3), 300d 100/100. chain3 continues: br2, b300-2, dev2; then dev3 (clean), click1 single-click runs, normal pair, base suite
