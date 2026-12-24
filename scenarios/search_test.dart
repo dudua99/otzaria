@@ -5,8 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/search/bloc/search_bloc.dart';
 import 'package:otzaria/search/bloc/search_state.dart';
 import 'package:otzaria/search/view/enhanced_search_field.dart';
+import 'package:otzaria/search/view/search_dialog.dart';
 import 'package:otzaria/search/view/search_navigation_tree.dart';
 import 'package:otzaria/search/view/tantivy_search_results.dart';
+import 'package:otzaria/tabs/models/searching_tab.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/widgets/navigation/nav_rail_item.dart';
 
@@ -35,8 +37,30 @@ Finder _when(bool ok) => ok ? find.byType(TantivySearchResults) : _never;
 bool _done(SearchState? s) =>
     s != null && !s.isLoading && !s.isCounting && s.results.isNotEmpty;
 
-Future<void> _openDialog(ProbeContext c) async {
+/// Pops every open SearchDialog (what Escape does), so each repetition starts
+/// from the main screen.
+Future<void> _closeDialogs(ProbeContext c) async {
+  for (var i = 0; i < 3; i++) {
+    final at = find.byType(SearchDialog).evaluate();
+    if (at.isEmpty) break;
+    // The dialog is a DialogRoute on the root navigator (showDialogUntilTornDown).
+    Navigator.of(at.first, rootNavigator: true).pop();
+    await c.waitFor(
+      () => find.byType(SearchDialog).evaluate().isEmpty,
+      'search dialog closed',
+    );
+    await c.settle();
+  }
+}
+
+Future<void> _start(ProbeContext c) async {
+  await _closeDialogs(c);
   await c.closeAllTabs();
+  await c.settle();
+}
+
+Future<void> _openDialog(ProbeContext c) async {
+  await _start(c);
   await c.tap(nav('חיפוש'));
   await c.settle();
   await c.waitFor(
@@ -55,6 +79,13 @@ Future<void> _searchFor(ProbeContext c, String q) async {
 }
 
 int _before = 0;
+String _sortFrom = '';
+String _sortTo = '';
+const _sortLabels = {
+  'relevance': 'לפי רלוונטיות',
+  'catalogue': 'לפי סדר קטלוגי',
+  'generation': 'לפי סדר הדורות',
+};
 
 Finder _treeRow(String title) => find.descendant(
   of: find.byType(SearchNavigationTree),
@@ -64,9 +95,10 @@ Finder _treeRow(String title) => find.descendant(
 void main() => runActionProbe([
   ProbeAction(
     'search open',
-    setup: (c) => c.closeAllTabs(),
+    setup: _start,
     act: (c) => c.tap(nav('חיפוש')),
     expect: (c) => find.byType(EnhancedSearchField),
+    reset: _closeDialogs,
   ),
   ProbeAction(
     'search type key',
@@ -77,6 +109,7 @@ void main() => runActionProbe([
     },
     act: (c) => c.enterText(_field, 'גמילות חסדי'),
     expect: (c) => find.text('גמילות חסדי'),
+    reset: _closeDialogs,
   ),
   ProbeAction(
     'search submit',
@@ -99,12 +132,23 @@ void main() => runActionProbe([
     expect: (c) => _when(_done(_search())),
   ),
   ProbeAction(
-    'search load more',
+    // The user scrolls to the end of the results: the list loads the next
+    // page by itself (auto load near the end).
+    'search scroll to end',
     setup: (c) async {
       await _searchFor(c, 'אמר רבי');
       _before = _search()!.results.length;
     },
-    act: (c) => c.tap(find.textContaining('טען תוצאות נוספות')),
+    act: (c) async {
+      final scrollable = find
+          .descendant(
+            of: find.byType(TantivySearchResults),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      final state = c.tester.state<ScrollableState>(scrollable);
+      state.position.jumpTo(state.position.maxScrollExtent);
+    },
     expect: (c) {
       final s = _search();
       return _when(s != null && !s.isLoading && s.results.length > _before);
@@ -126,23 +170,35 @@ void main() => runActionProbe([
   ),
   ProbeAction(
     'search sort order',
-    setup: (c) => _searchFor(c, 'גמילות חסדים'),
-    act: (c) async {
-      await c.tap(find.text('לפי רלוונטיות').last);
+    setup: (c) async {
+      await _searchFor(c, 'גמילות חסדים');
+      final now = _search()!.sortBy.name;
+      _sortFrom = _sortLabels[now]!;
+      _sortTo = now == 'catalogue' ? 'generation' : 'catalogue';
+      await c.tap(find.text(_sortFrom).last);
       await c.settle();
-      await c.tap(find.text('לפי סדר קטלוגי').last);
     },
+    act: (c) => c.tap(find.text(_sortLabels[_sortTo]!).last),
     expect: (c) {
       final s = _search();
-      return _when(s != null && _done(s) && s.sortBy.name == 'catalogue');
+      return _when(s != null && _done(s) && s.sortBy.name == _sortTo);
     },
   ),
   ProbeAction(
     'search open result',
     setup: (c) => _searchFor(c, 'גמילות חסדים'),
     act: (c) => c.tap(find.byType(EngineResultCard).first),
-    expect: (c) => c.tabs.state.tabs.any((t) => t is TextBookTab)
-        ? find.byType(MaterialApp)
-        : _never,
+    // With the preview pane on (default) a click shows the result in it.
+    expect: (c) {
+      final tab = c.tabs.state.currentTab;
+      return (tab is SearchingTab && tab.previewTarget.value != null) ||
+              c.tabs.state.tabs.any((t) => t is TextBookTab)
+          ? find.byType(TantivySearchResults)
+          : _never;
+    },
   ),
 ]);
+
+// For search_diag_test.dart.
+Future<void> startForDiag(ProbeContext c) => _start(c);
+Future<void> closeDialogsForDiag(ProbeContext c) => _closeDialogs(c);
