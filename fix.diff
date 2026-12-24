@@ -1,0 +1,16 @@
+diff --git a/lib/text_book/view/selection/text_selection_manager.dart b/lib/text_book/view/selection/text_selection_manager.dart
+index ee4c4f887..7f3bfc9b6 100644
+--- a/lib/text_book/view/selection/text_selection_manager.dart
++++ b/lib/text_book/view/selection/text_selection_manager.dart
+@@ -31,8 +31,10 @@ class TextSelectionManager extends ChangeNotifier {
+     notifyListeners();
+   }
+ 
+-  /// יציאה ממצב בחירה
++  /// יציאה ממצב בחירה. כל לחיצה בקורא מגיעה לכאן גם כשאין בחירה; הודעה בלי
++  /// שינוי בונה מחדש את כל השורות הגלויות.
+   void exitSelectionMode() {
++    if (!_isInSelectionMode && _anchorIndex == null) return;
+     _anchorIndex = null;
+     _isInSelectionMode = false;
+     notifyListeners();

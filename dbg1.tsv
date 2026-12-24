@@ -1,0 +1,5 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	38.8	line click	cold	0	109.3	442.1		37.4	4	4	4		2890.0	863.7	0	28	33609	14955	
+normal	1	38.8	line click	warm	1	83.1	389.0	11983.3	13.8	2	2	2		1690.0	864.3	0	4	27014	12017	
+normal	1	38.8	line click	warm	2	115.6	408.6		12.3	2	2	2		2080.0	865.6	0	4	33717	14993	
+normal	1	38.8	line click	builds	3	106.1	413.6		20.2	2	2	2	3215	2490.0	866.3	0	0	33296	14803	

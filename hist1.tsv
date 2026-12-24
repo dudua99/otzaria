@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	40.7	wheel down	cold	0	110.0	192.6		39.9	7	7	7		3870.0	876.8	140	36	32965	14577	
+normal	1	40.7	wheel down	warm	1	113.6	221.2		46.0	7	7	7		3700.0	877.2	0	0	33016	14598	
+normal	1	40.7	wheel down	builds	2	72.7	154.5		36.8	8	8	8	337	3640.0	893.9	80	0	32997	14587	
+normal	1	40.7	scrollbar drag	cold	0	121.4	199.7		76.5	7	7	7		3930.0	904.7	2112	0	33346	14703	
+normal	1	40.7	scrollbar drag	warm	1	98.4	182.5		43.8	7	7	7		3970.0	908.7	2088	0	33371	14730	
+normal	1	40.7	scrollbar drag	builds	2	99.3	197.6		67.4	8	8	8	14435	4250.0	915.2	1552	0	33376	14780	
+normal	1	40.7	line click	cold	0	94.7	418.6		42.0	4	4	4		2980.0	912.1	0	40	33463	14899	
+normal	1	40.7	line click	warm	1	98.8	393.2		13.6	2	2	2		2330.0	906.0	0	0	33664	14987	
+normal	1	40.7	line click	builds	2	118.4	388.6		16.8	2	2	2	3215	2350.0	906.5	0	0	33520	15001	
+normal	1	40.7	select drag	cold	0	92.9	92.9		34.1	5	5	5		3150.0	905.8	0	0	33261	14864	
+normal	1	40.7	select drag	warm	1	94.8	94.8		34.1	5	5	5		2970.0	905.9	0	0	33275	14874	
+normal	1	40.7	select drag	builds	2	74.6	74.6		39.3	5	5	5	108	2880.0	905.9	0	0	33106	14909	
+normal	1	40.7	font bigger	cold	0	100.0	100.0	2809.7	32.1	8	8	8		2500.0	907.6	0	0	6797	2958	
+normal	1	40.7	font bigger	warm	1	112.8	112.8		27.5	8	8	8		3240.0	909.0	0	4	32736	14728	
+normal	1	40.7	font bigger	builds	2	106.0	106.0	8643.2	28.9	7	7	7	2501	2900.0	909.1	0	0	19504	8679	
