@@ -109,6 +109,8 @@ class WindowSessionStore {
       ),
   ]);
 
+  /// שורה שכבר מכילה בדיוק את אותן כרטיסיות ואותו אינדקס אינה נכתבת שוב
+  /// (יציאה מהחלון ומזעורו שומרים גם כשלא השתנה דבר).
   Future<void> save(
     int slot, {
     required String tabsJson,
@@ -124,6 +126,8 @@ class WindowSessionStore {
         tabs_json = excluded.tabs_json,
         current_index = excluded.current_index,
         updated_at = excluded.updated_at
+      WHERE tabs_json IS NOT excluded.tabs_json
+        OR current_index IS NOT excluded.current_index
       ''',
         [slot, tabsJson, currentIndex, _now()],
       ),
