@@ -1,0 +1,6 @@
+normal-1core
+{"n": 100, "threads": 0, "today": {"action_ms_p50": 221.5, "action_ms_mean": 223.7, "search_part_ms_p50": 8.9}, "new": {"action_ms_p50": 260.1, "action_ms_mean": 260.0, "search_part_ms_p50": 42.2}, "added_ms_p50": 38.6, "added_pct_mean": 16.2}
+weak
+{"n": 60, "threads": 0, "today": {"action_ms_p50": 508.8, "action_ms_mean": 525.6, "search_part_ms_p50": 9.7}, "new": {"action_ms_p50": 606.7, "action_ms_mean": 622.3, "search_part_ms_p50": 103.4}, "added_ms_p50": 97.9, "added_pct_mean": 18.4}
+
+[exited with code 0]

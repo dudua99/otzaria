@@ -30,6 +30,7 @@
 #include <random>
 #include <memory>
 #include <numeric>
+#include <string>
 extern "C" {
 size_t enc(int c, const uint8_t *src, size_t n, uint8_t *dst, size_t cap);
 void dec(int c, const uint8_t *src, size_t clen, uint8_t *dst, size_t n);
@@ -42,9 +43,14 @@ static int codec_id(const char*s){for(int k=0;k<12;k++) if(!strcmp(s,names[k])) 
 static int isz(int c){return c==10||c==11;}
 static const int CS=256;
 static double now(){return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();}
-struct Mapped { const uint8_t *p=nullptr; size_t n=0; int fd=-1;
-  explicit Mapped(const char*f){ fd=open(f,O_RDONLY); struct stat st; fstat(fd,&st); n=st.st_size; p=(const uint8_t*)mmap(0,n,PROT_READ,MAP_SHARED,fd,0);} 
-  void drop() const { posix_fadvise(fd,0,0,POSIX_FADV_DONTNEED); madvise((void*)p,n,MADV_DONTNEED); } };
+struct Mapped { const uint8_t *p=nullptr; size_t n=0; int fd=-1; std::string path;
+  explicit Mapped(const char*f):path(f){ fd=open(f,O_RDONLY); struct stat st; fstat(fd,&st); n=st.st_size; p=(const uint8_t*)mmap(0,n,PROT_READ,MAP_SHARED,fd,0);} 
+  void drop() const { // unmap the pages of EVERY mapping of this file in the process (FAISS's own too), then evict
+    char rp[4096]; if(!realpath(path.c_str(),rp)) strcpy(rp,path.c_str()); FILE*mf=fopen("/proc/self/maps","r"); char line[8192];
+    while(fgets(line,sizeof line,mf)){ if(!strstr(line,rp)) continue; unsigned long a,b; if(sscanf(line,"%lx-%lx",&a,&b)==2) madvise((void*)a,b-a,MADV_DONTNEED); } fclose(mf);
+    posix_fadvise(fd,0,0,POSIX_FADV_DONTNEED); }
+  double resident() const { size_t pg=4096, np=(n+pg-1)/pg; std::vector<unsigned char> v(np); mincore((void*)p,n,v.data()); size_t r=0; for(auto c:v) r+=c&1; return (double)r/np; }
+  void willneed(size_t a,size_t b) const { size_t pg=4096; a=a/pg*pg; madvise((void*)(p+a),b-a,MADV_WILLNEED); } };
 struct BaseLists { std::vector<uint64_t> sizes, offs; uint64_t nl;
   explicit BaseLists(const Mapped&m){ const uint8_t*il=(const uint8_t*)memmem(m.p,m.n,"ilar",4); nl=*(uint64_t*)(il+4);
     sizes.resize(nl); memcpy(sizes.data(),il+32,8*nl); offs.resize(nl); uint64_t pos=(il-m.p)+32+8*nl;
@@ -77,7 +83,10 @@ struct CompressedIL : faiss::ReadOnlyInvertedLists {
     uint8_t *b=getbuf(); c.list(l,b,tmp); decoded++;
     { std::lock_guard<std::mutex> lk(e.mu); e.buf=b; e.state=2; } e.cv.notify_all(); }
   size_t list_size(size_t l) const override { return c.sizes[l]; }
-  void prefetch_lists(const faiss::idx_t *ls, int n) const override { if(!threads) return; std::lock_guard<std::mutex> lk(mu);
+  bool advise=getenv("PREFETCH")!=nullptr;
+  void prefetch_lists(const faiss::idx_t *ls, int n) const override {
+    if(advise||n==0) for(int i=0;i<(n?n:64);i++) if(ls[i]>=0){ size_t l=ls[i]; c.m.willneed((c.data-c.m.p)+c.boff[c.fb[l]], (c.data-c.m.p)+c.boff[c.fb[l+1]]); }
+    if(!threads||n==0) return; std::lock_guard<std::mutex> lk(mu);
     for(int i=0;i<n;i++){ if(ls[i]<0) continue; size_t l=ls[i]; if(cache.count(l)) continue; auto e=std::make_shared<Entry>(); cache[l]=e; q.emplace_back(l,e);} qcv.notify_all(); }
   const uint8_t* get_codes(size_t l) const override {
     std::shared_ptr<Entry> e; { std::lock_guard<std::mutex> lk(mu); auto it=cache.find(l); if(it!=cache.end()) e=it->second; }
@@ -121,14 +130,20 @@ static void search(int argc,char**argv){
   auto q=loadq(qf,nq); Mapped mb(base);
   faiss::Index *ref=faiss::read_index(base,faiss::IO_FLAG_MMAP_IFC|faiss::IO_FLAG_READ_ONLY);
   faiss::Index *neu=faiss::read_index(base,faiss::IO_FLAG_MMAP_IFC|faiss::IO_FLAG_READ_ONLY);
+  BaseLists bl(mb); auto *ivf_ref=dynamic_cast<faiss::IndexIVF*>(ref);
   Cvl cvl(cvlf); auto *ivf=dynamic_cast<faiss::IndexIVF*>(neu); auto *il=new CompressedIL(cvl,T); ivf->replace_invlists(il,true);
   faiss::SearchParametersIVF p; p.nprobe=np;
   std::vector<float> D1(k),D2(k); std::vector<faiss::idx_t> I1(k),I2(k); std::vector<double> tr,tn; long ident=0, idsame=0;
   // warm-up pass (warm mode): touch everything once
   if(!cold){ for(int i=0;i<std::min(nq,50);i++){ if(!only_new) ref->search(1,&q[i*256],k,D1.data(),I1.data(),&p); if(!only_ref) neu->search(1,&q[i*256],k,D2.data(),I2.data(),&p);} }
+  int sleep_ms=getenv("SLEEP_MS")?atoi(getenv("SLEEP_MS")):0;
   for(int i=0;i<nq;i++){ const float*x=&q[(size_t)i*256];
-    if(!only_new){ if(cold) mb.drop(); double a=now(); ref->search(1,x,k,D1.data(),I1.data(),&p); tr.push_back((now()-a)*1e3); }
-    if(!only_ref){ if(cold) cvl.m.drop(); double a=now(); neu->search(1,x,k,D2.data(),I2.data(),&p); tn.push_back((now()-a)*1e3); }
+    if(sleep_ms) usleep(sleep_ms*1000);
+    if(!only_new){ if(cold){ mb.drop(); if(i==0) fprintf(stderr,"base resident after drop %.4f\n",mb.resident()); } double a=now();
+      if(getenv("PREFETCH")){ std::vector<float> cd(np); std::vector<faiss::idx_t> ci(np); ivf_ref->quantizer->search(1,x,np,cd.data(),ci.data()); for(int j=0;j<np;j++){ size_t l=ci[j]; mb.willneed(bl.offs[l], bl.offs[l]+bl.sizes[l]*(CS+8)); } }
+      ref->search(1,x,k,D1.data(),I1.data(),&p); tr.push_back((now()-a)*1e3); }
+    if(sleep_ms&&!only_new) usleep(sleep_ms*1000);
+    if(!only_ref){ if(cold){ cvl.m.drop(); if(i==0) fprintf(stderr,"cvl resident after drop %.4f\n",cvl.m.resident()); } double a=now(); neu->search(1,x,k,D2.data(),I2.data(),&p); tn.push_back((now()-a)*1e3); }
     if(!only_new&&!only_ref){ if(!memcmp(I1.data(),I2.data(),8*k)) idsame++; if(!memcmp(I1.data(),I2.data(),8*k)&&!memcmp(D1.data(),D2.data(),4*k)) ident++; } }
   printf("{\"mode\":\"%s\",\"threads\":%d,\"nq\":%d,\"k\":%d,\"nprobe\":%d,", cold?"cold":"warm",T,nq,k,np);
   if(!tr.empty()) printf("\"today_ms\":{\"p50\":%.3f,\"p95\":%.3f,\"mean\":%.3f},",pct(tr,.5),pct(tr,.95),std::accumulate(tr.begin(),tr.end(),0.0)/tr.size());
@@ -173,7 +188,13 @@ static void filter(int argc,char**argv){
     fflush(stdout); }
   printf("]\n");
 }
+// decode every list of the CVL and compare with the base, byte for byte (codes and ids); time on one core
+static void decodeall(const char*base,const char*cvlf){ Mapped mb(base); BaseLists bl(mb); Cvl c(cvlf); size_t maxn=0; for(size_t l=0;l<bl.nl;l++) maxn=std::max<size_t>(maxn,bl.sizes[l]);
+  std::vector<uint8_t> out(maxn*CS+64), tmp(maxn*CS+64); size_t bad=0, bytes=0; double td=0; for(size_t l=0;l<bl.nl;l++){ double a=now(); c.list(l,out.data(),tmp.data()); td+=now()-a; bytes+=bl.sizes[l]*CS;
+    if(memcmp(out.data(),bl.codes(mb,l),bl.sizes[l]*CS)||memcmp(c.ids+c.idoff[l],bl.ids(mb,l),8*bl.sizes[l])) bad++; }
+  printf("{\"lists\":%lu,\"lists_not_identical\":%zu,\"decoded_bytes\":%zu,\"decode_all_s\":%.2f,\"MBps\":%.0f,\"peak_rss_mb\":%ld}\n",(unsigned long)bl.nl,bad,bytes,td,bytes/1e6/td,rss()); }
 int main(int argc,char**argv){
+  if(!strcmp(argv[1],"decodeall")){ decodeall(argv[2],argv[3]); return 0; }
   if(!strcmp(argv[1],"build")) build(argv[2],argv[3],atoi(argv[4]),argv[5]);
   else if(!strcmp(argv[1],"search")) search(argc,argv);
   else if(!strcmp(argv[1],"filter")) filter(argc,argv);
