@@ -85,7 +85,10 @@ ProbeAction reopenTab(int n) => ProbeAction(
 
 ProbeAction moveTab(int n) => ProbeAction(
   'move tab $n',
-  setup: (c) => ensureTabs(c, n),
+  setup: (c) async {
+    await c.closeAllTabs();
+    await ensureTabs(c, n);
+  },
   // The drop of a drag: the same MoveTab the strip sends.
   act: (c) async => c.tabs.add(MoveTab(c.tabs.state.tabs[2], n - 3)),
   expect: (c) => c.tabs.state.tabs[2].title != _books![2].title
@@ -97,8 +100,9 @@ ProbeAction pinTab(int n) => ProbeAction(
   'pin tab $n',
   setup: (c) async {
     await ensureTabs(c, n);
-    final t = c.tabs.state.tabs[4];
-    if (t.isPinned) c.tabs.add(TogglePinTab(t));
+    for (final t in c.tabs.state.tabs.where((t) => t.isPinned).toList()) {
+      c.tabs.add(TogglePinTab(t));
+    }
     await c.settle();
   },
   act: (c) async => c.tabs.add(TogglePinTab(c.tabs.state.tabs[4])),
