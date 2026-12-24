@@ -13,3 +13,6 @@ next: weak 2 launches, read remaining partial files.
 heartbeat: 2026-12-24T19:51:55Z normal 1 launch done (wip btn-nav3/nav3-normal.tsv, --count-builds): toc search content 509 (220 ms debounce) 5,842 widgets = ~104 filtered rows; back after jump 135 ms 4,774 (84 reader lines); search result jump react 156 6,745 (70 reader lines; content n/a - expect fixed for weak); next chapter 101 / next segment 97, ~3,250 (40 new lines). All proportional to newly shown content.
 running: weak 2 launches -> /home/user/ap/nav3-weak.tsv. Files read this run: toc_navigator_screen 200-744 (memoized, fine), companion_book_sync 120-407 (memoized, fine), split_book_next_part_button (Tanach parts only, fine), jump_aware..., reading_segment_navigation (fine), parallel_editions_service (once per tab).
 next: weak results -> prbody/btn-nav3-fix (SCOUT DONE or PARTIAL).
+
+heartbeat: 2026-12-24T19:57:53Z weak launch 1 partial: toc search content 475-565 (incl 220 debounce), max_build 10-88; back after jump reaction 514-595, max_build ~200, lag_wait 330-350 (background work after the setup's toc jump competes) -> lead for the next unit, not proven. Ledger draft /home/user/prb3/FILES.tsv.
+next: rest of weak, write prbody/btn-nav3-fix PARTIAL with leads.
