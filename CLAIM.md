@@ -18,3 +18,6 @@ done so far:
 next: probe 5 launches dev b872addec / reader2 defe20601 / reader3 63ebf511d, --count-builds --warm 0, normal then weak; scenario r3-local/reader3_scroll_test.dart in wip (without the cv.r3Counters import for non-instrumented builds)
 heartbeat: 2026-12-24T13:24:56Z (loop)
 heartbeat: 2026-12-24T13:39:58Z (loop)
+heartbeat: 2026-12-24T13:47:01Z
+- counts (normal, --count-builds, 2,000 lines wheel scroll, line builds=SmartTextWidget): dev b872addec ברכות 6,889 / שו"ע 10,836 / משנ"ב 14,992; r3 63ebf511d ברכות 2,704 (-61%) / שו"ע 2,567 (-76%); all widgets ברכות 458,677->306,409, שו"ע 773,765->481,984. results in wip/fix-btn-reader3 results/
+next: wait /root/w/measure2.sh (r3 normal timings, equality 200 places, weak both sides), then prbody/btn-reader3-fix
