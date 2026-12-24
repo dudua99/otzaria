@@ -29,3 +29,4 @@ heartbeat: 2026-12-24T14:07:29Z normal 5+5 done (work/normal-all.md, normal-clea
 heartbeat: 2026-12-24T14:23:37Z weak 3+3 done (work/weak.md). running /root/scen/after.sh: A/B 'switch tab 3' 4+4 normal, then q3 (work/tabs3_test.dart: move/pin/side by side, 15 tabs) 3+3
 heartbeat: 2026-12-24T14:35:06Z A/B switch tab 3 4+4 done: no regression (work/normal-ab3.md); q3 running; next: write prbody
 heartbeat: 2026-12-24T14:39:21Z BODY.md + VERDICT.md drafted in work/; verified: small_screens test fails at 4bbfb5831, strip count test 15 vs 3 at ad435fbe2, the 8 guard tests pass on dev. q3 running; next: Q3.md then push prbody/btn-tabs2-fix
+done: prbody/btn-tabs2-fix 6d6b29a (READY; branch perf/tab-switch-rebuilds-btn-tabs2 940b99432) 2026-12-24T15:10:21Z
