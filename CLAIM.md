@@ -36,3 +36,4 @@ next: compare medians, write prbody/btn-readerA2-fix
 heartbeat: 2026-12-24T21:32:32Z before-weak running; normal wall-clock = noise (raster), next: per-frame build sum (local probe log) weak before/after
 heartbeat: 2026-12-24T21:42:27Z timing2.sh running (weak, frame build sums, before then after)
 heartbeat: 2026-12-24T21:50:43Z timing2 after-weak running
+done: prbody/btn-readerA2-fix 20a64a8 (READY, perf/context-menu-panel-once-btn-readerA2 @ 17eb8f082; ledgers PARTIAL, continue from commentary_copy_guard.dart) 2026-12-24T21:55:02Z
