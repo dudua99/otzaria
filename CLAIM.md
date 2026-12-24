@@ -19,3 +19,4 @@ heartbeat: 2026-12-24T23:12:51Z wip fa836c9
 - stress 600s step1+2: no deadlock, docs exact; no search/FRB-like thread lowered
 - FINDING: optimize() (&mut, blocks searches) merges via writer with thread_start -> lowered merge threads -> priority inversion under UI load. measuring with qa_optimize_inversion (taskset -c 0, QA_UI=1), release
 next: release builds s1 + p, run qa_optimize_inversion + qa_index_speed interleaved, write verdict
+done: prbody/btn-search5-qa 24485bb (2026-12-24T23:47:41Z) STEP1 READY, STEP2 NOT READY (optimize inversion)
