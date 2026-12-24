@@ -21,3 +21,4 @@ wip: wip/fix-btn-click300d (code: tests fdfe95a66 + change 5be6b80d0 on branch p
  - running: real xdotool double clicks weak: dev 100 / branch 100 / dev 100 / branch 100 (/tmp/w/chain.sh, run.sh from wip/qa2-btn-click300); dev-weak1 partial 41 ok / 4 lost
  - running: related suites (101 files) on branch; new tests on dev (expected failures)
 next: collect xdo results -> prbody/btn-click300d-fix (BODY draft ready)
+heartbeat: 2026-12-24T21:12:02Z (loop)
