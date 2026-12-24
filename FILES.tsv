@@ -1,0 +1,6 @@
+file	lines	read	found
+lib/text_book/view/combined_view/combined_book_screen.dart	4455	partly (buildOuterList, buildExpansiomTile, _buildContextMenuForIndex, line html/context, card)	cache cleared by 11 late passes; fixed
+lib/text_book/utils/reader_build_policy.dart	52	yes	-
+lib/text_book/view/reader_line/reader_line_spec.dart	~430	state reads grepped	no neutral field read
+lib/text_book/bloc/text_book_state.dart	~1130	props/copyWith/bodyAnchorLinksAt	-
+lib/text_book/bloc/text_book_bloc.dart	4350	emit sites of late passes	-

@@ -1,0 +1,2 @@
+id	screen	control	file:line	how	chain	reaction_ms	content_ms	ui_block_ms	rebuilds	db	cpu	rss	verdict
+r2-1	reader	open text book (late passes)	combined_book_screen.dart buildOuterList	open from library	TextBookLoaded x11 -> BlocBuilder(shouldRebuildReader) -> buildOuterList -> itemBuilder	-	-	-	539 -> 246 line builds (count test)	0	-	-	fixed
