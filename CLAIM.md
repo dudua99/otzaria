@@ -26,3 +26,4 @@ heartbeat: 2026-12-24T15:49:46Z (loop)
 progress 2026-12-24T15:58:49Z: wip d04065d5c (+ section headings twin). weak before/after (m/): open nav panel rebuilds 21,643 -> 19,584 (-10%), ui_cpu flat; 90 ReaderLineBlock still rebuilt on weak because the scenario does not wait for 'whole book warmed' (loadedLineFlags change clears the item cache inside the action window, dev too).
 running: chain.sh = commentary 'open commentary panel' normal before/after.
 next: nav_test 'open nav panel' setup + await _warmed(c) (tool repair), re-run weak before/after; tests test/text_book branch vs base; result.
+heartbeat: 2026-12-24T16:04:48Z (loop)
