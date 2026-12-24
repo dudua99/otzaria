@@ -1,0 +1,36 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error
+normal	1	40.4	find-ref open	cold	0	140.7	140.7	11454.0	24.0	20	20	20		10230.0	836.0	160444	84	33690	11344	
+normal	1	40.4	find-ref open	warm	1	98.6	98.6	11767.6	32.1	22	22	22		8920.0	853.3	0	0	26297	11539	
+normal	1	40.4	find-ref open	warm	2	97.2	97.2	8697.7	21.7	22	22	22		8990.0	853.9	0	0	19588	8624	
+normal	1	40.4	find-ref open	warm	3	92.6	92.6	8963.7	21.7	23	23	23		8590.0	857.3	0	0	20259	8962	
+normal	1	40.4	find-ref open	builds	4	99.9	99.9		33.4	22	22	22	3923	9310.0	858.2	0	0	32867	14539	
+normal	1	40.4	find-ref typing	cold	0	168.1		31295.7	70.4	25	25	25		11650.0	890.6	8632	1740	48451	32042	content not found
+normal	1	40.4	find-ref typing	warm	1	214.5			16.7	17	17	17		9790.0	888.6	0	0	78074	44560	content not found
+normal	1	40.4	find-ref typing	warm	2	191.7			16.6	17	17	17		10920.0	894.6	0	0	78197	44573	content not found
+normal	1	40.4	find-ref typing	warm	3	226.6		30989.6	20.8	17	17	17		8510.0	895.8	0	0	47685	31011	content not found
+normal	1	40.4	find-ref typing	builds	4	217.1		30078.0	31.4	17	17	17	1737	8720.0	887.4	0	0	45627	30083	content not found
+normal	1	40.4	find-ref typing long	cold	0	186.4	516.8	8399.9	26.7	23	23	23		9770.0	884.8	272	4	18250	8239	
+normal	1	40.4	find-ref typing long	warm	1	187.2	187.2	9032.0	22.5	17	17	17		7470.0	883.4	0	0	20084	8959	
+normal	1	40.4	find-ref typing long	warm	2	174.1	174.1	8409.3	19.0	17	17	17		7270.0	883.6	0	0	18799	8401	
+normal	1	40.4	find-ref typing long	warm	3	196.7	196.7	8431.9	21.9	17	17	17		7760.0	884.8	0	0	18797	8384	
+normal	1	40.4	find-ref typing long	builds	4	233.7	233.7	8407.7	23.8	17	17	17	1717	7470.0	884.4	0	0	18792	8374	
+normal	1	40.4	find-ref open result	cold	0	162.7	162.7	3311.3	113.4	19	19	19		7530.0	1027.3	204080	132	51716	2751	
+normal	1	40.4	find-ref open result	warm	1	142.8	142.8	2225.7	75.0	13	13	13		5720.0	1032.7	0	24	47587	1970	
+normal	1	40.4	find-ref open result	warm	2	155.3	155.3	5597.4	88.9	14	14	14		6250.0	1037.1	0	36	54751	5208	
+normal	1	40.4	find-ref open result	warm	3	166.5	166.5	2264.1	71.9	14	14	14		5650.0	1056.8	0	52	47602	2020	
+normal	1	40.4	find-ref open result	builds	4	154.0	154.0	3151.2	53.3	13	13	13	19902	5450.0	1033.8	0	32	49645	2935	
+normal	1	40.4	history open 200	cold	0	115.3	115.3		97.6	22	22	22		10090.0	993.7	636	0	32388	14556	
+normal	1	40.4	history open 200	warm	1	94.9	94.9	8979.9	33.2	22	22	22		9190.0	998.0	0	0	19843	8921	
+normal	1	40.4	history open 200	warm	2	96.6	96.6	11167.9	24.7	22	22	22		9860.0	997.8	0	0	24483	11033	
+normal	1	40.4	history open 200	warm	3	105.2	105.2	11153.7	23.6	22	22	22		9250.0	997.4	0	0	24496	11031	
+normal	1	40.4	history open 200	builds	4	128.5	128.5	9323.6	31.2	21	21	21	9859	9520.0	968.6	0	0	20458	9184	
+normal	1	40.4	history typing	cold	0	158.4	158.4	9336.1	19.0	19	19	19		7980.0	980.8	0	0	20712	9242	
+normal	1	40.4	history typing	warm	1	157.4	157.4	12391.8	33.3	19	19	19		8310.0	989.0	0	0	27344	12191	
+normal	1	40.4	history typing	warm	2	180.8	180.8	13338.1	26.2	19	19	19		9190.0	989.7	0	0	29411	13138	
+normal	1	40.4	history typing	warm	3	196.3	196.3	9089.8	30.2	19	19	19		8510.0	989.5	0	0	20147	8987	
+normal	1	40.4	history typing	builds	4	208.3	208.3	14269.4	21.0	19	19	19	2625	9270.0	991.5	0	0	31590	14058	
+normal	1	40.4	bookmarks open	cold	0	96.3		31551.2	18.1	6	6	6		3770.0	997.5	0	0	49375	31736	content not found
+normal	1	40.4	bookmarks open	warm	1	81.5		31857.9	27.9	7	7	7		3660.0	997.5	0	0	50044	32045	content not found
+normal	1	40.4	bookmarks open	warm	2	91.2		33388.0	21.9	7	7	7		3910.0	998.1	0	0	53403	33549	content not found
+normal	1	40.4	bookmarks open	warm	3	90.4		32464.0	36.7	7	7	7		3860.0	998.1	0	0	51300	32618	content not found
+normal	1	40.4	bookmarks open	builds	4	89.0		31237.3	22.0	7	7	7	1148	3750.0	998.1	0	0	48655	31431	content not found
