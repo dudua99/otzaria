@@ -11,3 +11,4 @@ done so far:
 - v44 keyed base downloaded + decompressed (sha256 = manifest); model downloaded; FAISS prefix faiss-v1.16.1-4bef910a86e6 x86_64 fetched (release asset by exact name)
 next: C harness for per-block codecs (zstd 1/3/10, huf, fse, rans4x16/32x16, FOR/PFOR) on a 1/8 list sample, then C++ InvertedLists subclass for search timing
 heartbeat 2026-12-24T15:12:11Z: wip 2b41233. done: codec harness (c/codecs.c), C++ InvertedLists prototype (c/proto.cpp, links the engine's FAISS prefix), huf256 full: -17.4% codes, warm search 7.4 -> 67 ms serial, identical. next: codec matrix (running, results/m_B*.json), parallel decode, cold/weak/HDD, filters, ids, write path
+heartbeat 2026-12-24T15:31:19Z: wip d9ef8bc — warm fails (+16% normal, +18% weak action), cold wins; next: filters, write path, report
