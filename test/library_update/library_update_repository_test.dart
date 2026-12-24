@@ -1817,6 +1817,101 @@ void main() {
     ]);
   });
 
+  group('דחיסת המסד אחרי עדכון דלתא', () {
+    Future<(String, int)> swollenDeltaRun(LibraryDbCompactor compactor) async {
+      final dbPath = p.join(tmp.path, DatabaseConstants.databaseFileName);
+      final expectedPath = p.join(tmp.path, 'expected.db');
+      final patchPath = p.join(tmp.path, 'patch-1-2.db');
+      _writeSchema4SourceDb(dbPath, version: 1, sourceName: 'library');
+      _writeSchema4SourceDb(expectedPath, version: 2, sourceName: 'library');
+      _writeSourcePatch(
+        patchPath,
+        fromVersion: 1,
+        toVersion: 2,
+        sourceName: 'library',
+      );
+      // כמו patches קודמים: דפים שהתפנו נשארים בקובץ.
+      final db = sqlite3.sqlite3.open(dbPath);
+      try {
+        db.execute('CREATE TABLE pad (v BLOB)');
+        db.execute(
+          'WITH RECURSIVE c(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM c '
+          'WHERE i < 400) INSERT INTO pad SELECT zeroblob(4000) FROM c',
+        );
+        db.execute('DROP TABLE pad');
+      } finally {
+        db.close();
+      }
+      final sizeBefore = File(dbPath).lengthSync();
+      await Settings.setValue<String>(
+        SettingsRepository.keyDbEffectivePath,
+        dbPath,
+      );
+      await SqliteDataProvider.instance.initialize();
+      final repository = LibraryUpdateRepository(
+        fullDbSizeProbe: (_) async => null,
+        plans: NetworkLibraryUpdatePlans(_unusedDiscovery()),
+        downloader: _LocalPatchDownloader(patchPath),
+        dbPathProvider: () => dbPath,
+        dataRootProvider: () async => tmp.path,
+        compactor: compactor,
+      );
+
+      final result = await repository.applyDeltaPlan(
+        _schema4DeltaPlan([
+          _schema4Edge(
+            fromVersion: 1,
+            toVersion: 2,
+            patchName: 'patch-1-2.db',
+            toHash: _logicalHash(expectedPath),
+          ),
+        ]),
+      );
+      expect(result.appliedSteps, 1);
+      expect(const LocalDbVersionReader().read(dbPath).dbVersion, 2);
+      expect(_logicalHash(dbPath), _logicalHash(expectedPath));
+      return (dbPath, sizeBefore);
+    }
+
+    int freePages(String dbPath) {
+      final db = sqlite3.sqlite3.open(
+        dbPath,
+        mode: sqlite3.OpenMode.readOnly,
+      );
+      try {
+        return db.select('PRAGMA freelist_count').single.values.single as int;
+      } finally {
+        db.close();
+      }
+    }
+
+    test('מעל הסף: הקובץ מוחלף בעותק צפוף עם אותו תוכן', () async {
+      final (dbPath, sizeBefore) = await swollenDeltaRun(
+        LibraryDbCompactor(minWasteBytes: 1, freeBytesFor: (_) => 1 << 40),
+      );
+
+      expect(freePages(dbPath), 0);
+      expect(File(dbPath).lengthSync(), lessThan(sizeBefore ~/ 2));
+      expect(
+        File(LibraryDbCompactor.baselinePathFor(dbPath)).existsSync(),
+        isTrue,
+      );
+      expect(
+        File(LibraryDbCompactor.tempPathFor(dbPath)).existsSync(),
+        isFalse,
+      );
+    });
+
+    test('מתחת לסף (ברירת המחדל: 64MB) הקובץ אינו מוחלף', () async {
+      final (dbPath, sizeBefore) = await swollenDeltaRun(
+        const LibraryDbCompactor(),
+      );
+
+      expect(freePages(dbPath), greaterThan(0));
+      expect(File(dbPath).lengthSync(), greaterThanOrEqualTo(sizeBefore));
+    });
+  });
+
   test('הורדה מלאה מחליפה קובץ קריאה בלבד בתיקייה ניתנת לכתיבה', () async {
     final dbPath = p.join(tmp.path, DatabaseConstants.databaseFileName);
     _writeDb(dbPath, version: 1, marker: 'old');
