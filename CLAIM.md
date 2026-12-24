@@ -33,3 +33,5 @@ running: dump scenario on dev (D: built vs on-screen reader lines), log /home/us
 next: write prbody/btn-comm2-fix (SCOUT DONE/PARTIAL) with tables.
 heartbeat: 2026-12-24T13:54:09Z (loop)
 heartbeat: 2026-12-24T14:09:11Z (loop)
+
+done: prbody/btn-comm2-fix 8755a7047 (PARTIAL; branch perf/page-shape-double-load-btn-comm2 e2f19b695, not proposed as a win) 2026-12-24T14:20:18Z
