@@ -9,3 +9,8 @@ next: read prbody/size-vectors-fix; get v44 IVF + model; pick ~100-150 lists
 heartbeat: 2026-12-24T15:09:32Z
 done so far (15:15Z): v44 keyed base downloaded+sha ok (ceb76334), seforim-schema7.db v44 + model daas-p256-e4l8-v2 downloaded; build-plan @53fe822 running. Base: non-residual SQ8 minmax, 4096 lists 366..11963.
 finding: fp32 ONNX embeds only ~10-16 windows/s on this 4-core container -> 300-400k windows (spec) = 6-10 h; will embed a smaller set of whole lists and leave a full-size command for the coordinator's PC.
+heartbeat: 2026-12-24T15:16:36Z
+done so far (15:50Z): build-plan v44 -> keys.olk identical to the release. 3000 queries (1500 quotes, 900 tocText headings, 600 templated questions; seed 20261224) embedded. 30 most-probed lists selected = 95,810 windows (s/sel.npy).
+FINDING: re-embedding windows with the published model (model.onnx sha 6eefb91b, tokenizer ad4573ad, '[PASSAGE] ', single-text runs, daas clean no-op) gives vectors whose cosine with the base's SQ8-decoded vectors of the same key is median 0.755 (p10 0.59, max 0.98); orthogonal Procrustes on 1100 pairs lifts held-out median only to 0.935. The base was built by 'seforim-gpu-worker 1.2' on ROCm. So the f32 truth here = CPU re-embedding (consistent space, real list membership), not the warehouse.
+running: python3 -I s/emb.py model s/universe.jsonl s/universe.f32 512 "[PASSAGE] " 4 (~60 min, /tmp/w)
+next: codec bound (score MSE vs SQ8) then recall for survivors.
