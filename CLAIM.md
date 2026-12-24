@@ -16,3 +16,5 @@ next: weak results -> prbody/btn-nav3-fix (SCOUT DONE or PARTIAL).
 
 heartbeat: 2026-12-24T19:57:53Z weak launch 1 partial: toc search content 475-565 (incl 220 debounce), max_build 10-88; back after jump reaction 514-595, max_build ~200, lag_wait 330-350 (background work after the setup's toc jump competes) -> lead for the next unit, not proven. Ledger draft /home/user/prb3/FILES.tsv.
 next: rest of weak, write prbody/btn-nav3-fix PARTIAL with leads.
+
+done: prbody/btn-nav3-fix 7d2c14c (PARTIAL, scout, no branch; lead -> next unit: weak next segment/chapter rebuild the reader list 4-5x). 2026-12-24T20:13:23Z
