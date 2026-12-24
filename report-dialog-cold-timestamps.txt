@@ -1,0 +1,28 @@
+[action-probe] 23:14:01.962 report dialog open: setup
+[action-probe] 23:14:05.627 report dialog open: act
+[s2bt] 2026-12-24T23:14:05.656171 showAppReportDialog entry
+[s2bt] 2026-12-24T23:14:05.656491 bloc created
+[s2bt] 2026-12-24T23:14:05.656799 collect start
+[s2bt] 2026-12-24T23:14:05.666423 first event-loop turn
+[s2bt] 2026-12-24T23:14:05.676747 errorlog done
+[s2bt] 2026-12-24T23:14:05.740157 diagnostics done
+[s2bt] 2026-12-24T23:14:06.082010 frame begin
+[s2bt] 2026-12-24T23:14:06.083500 route builder phase=SchedulerPhase.persistentCallbacks
+[s2bt] 2026-12-24T23:14:06.083709 dialog builder
+[s2bt] 2026-12-24T23:14:06.083720 AppReportDialog.build AppReportEditing
+[s2bt] 2026-12-24T23:14:06.105974 post frame
+[action-probe] 23:14:15.066 report dialog open cold#0 reaction=662.074 content=662.074 quiet=8779.434 block=38.908 cpu=10080.0 lag=38.908@76.359 run=6.891 wait=0.0 throttled=0.0 ui_cpu=589.203 build=20.419 raster=177.462 
+[action-probe] 23:14:15.068 report dialog open: setup
+[action-probe] 23:14:17.119 report dialog open: act
+[s2bt] 2026-12-24T23:14:17.129638 showAppReportDialog entry
+[s2bt] 2026-12-24T23:14:17.129758 bloc created
+[s2bt] 2026-12-24T23:14:17.129893 collect start
+[s2bt] 2026-12-24T23:14:17.145426 first event-loop turn
+[s2bt] 2026-12-24T23:14:17.148135 frame begin
+[s2bt] 2026-12-24T23:14:17.148673 route builder phase=SchedulerPhase.persistentCallbacks
+[s2bt] 2026-12-24T23:14:17.148757 dialog builder
+[s2bt] 2026-12-24T23:14:17.148768 AppReportDialog.build AppReportCollecting
+[s2bt] 2026-12-24T23:14:17.157984 post frame
+[s2bt] 2026-12-24T23:14:17.172587 errorlog done
+[s2bt] 2026-12-24T23:14:17.208252 diagnostics done
+[action-probe] 23:14:26.729 report dialog open warm#1 reaction=160.329 content=160.329 quiet=8980.03 block=19.346 cpu=9240.0 lag=19.346@6841.38 run=8.896 wait=0.483 throttled=0.0 ui_cpu=526.08 build=8.307 raster=160.763 

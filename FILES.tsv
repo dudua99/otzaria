@@ -1,0 +1,143 @@
+file	lines	read	found
+lib/android_update/bloc/android_update_bloc.dart	443	no	-
+lib/android_update/bloc/android_update_event.dart	51	no	-
+lib/android_update/bloc/android_update_state.dart	102	no	-
+lib/android_update/models/android_update.dart	169	no	-
+lib/android_update/repository/android_release_repository.dart	264	no	-
+lib/android_update/repository/android_update_platform.dart	108	no	-
+lib/android_update/repository/android_update_repository.dart	287	no	-
+lib/android_update/view/android_update_host.dart	104	no	-
+lib/android_update/view/android_update_view.dart	307	no	-
+lib/app_report/bloc/app_report_bloc.dart	653	no	-
+lib/app_report/bloc/app_report_event.dart	126	no	-
+lib/app_report/bloc/app_report_state.dart	145	no	-
+lib/app_report/models/app_report_draft.dart	115	no	-
+lib/app_report/repository/app_report_collector.dart	451	part	collect()/collectDiagnostics: 84 ms cold, 79 ms warm, finishes before the first frame; not the cause
+lib/app_report/repository/error_log_blocks.dart	242	no	-
+lib/app_report/services/android_anr_source.dart	289	no	-
+lib/app_report/services/android_hang_monitor.dart	72	no	-
+lib/app_report/services/app_crash_session.dart	69	no	-
+lib/app_report/services/app_hang_report.dart	53	no	-
+lib/app_report/services/app_report_capture_coordinator.dart	173	no	-
+lib/app_report/services/app_report_capture_encoder.dart	66	no	-
+lib/app_report/services/app_report_capture_frame.dart	35	no	-
+lib/app_report/services/app_report_capture_pointer_tracker.dart	93	no	-
+lib/app_report/services/app_report_image_sources.dart	154	no	-
+lib/app_report/services/app_report_native_capture.dart	83	no	-
+lib/app_report/services/app_report_screen_recorder.dart	666	no	-
+lib/app_report/services/app_report_service.dart	757	no	-
+lib/app_report/services/breakpad_envelope.dart	147	no	-
+lib/app_report/services/crash_report_decision.dart	91	no	-
+lib/app_report/services/crash_report_flow.dart	197	no	-
+lib/app_report/services/flutter_engine_identity.dart	75	no	-
+lib/app_report/services/index_report_snapshot.dart	17	no	-
+lib/app_report/services/input_focus_diagnostics.dart	181	no	-
+lib/app_report/services/minidump_signature.dart	108	no	-
+lib/app_report/services/page_shape_sync_diagnostics.dart	31	no	-
+lib/app_report/services/recent_book_opens.dart	254	no	-
+lib/app_report/services/session_context_snapshot.dart	143	no	-
+lib/app_report/services/system_exit_evidence.dart	398	no	-
+lib/app_report/services/unclean_exit_detector.dart	817	no	-
+lib/app_report/view/app_report_dialog.dart	756	part	1-420: first open waits ~425 ms before the first frame with Dart idle (timestamps: report-dialog-cold-timestamps.txt) -> engine side, not app code; warm fine
+lib/app_report/view/app_report_result_snack.dart	93	no	-
+lib/app_report/view/crash_prompt_dialog.dart	410	no	-
+lib/app_report/view/widgets/app_report_image_viewer.dart	395	no	-
+lib/app_report/view/widgets/app_report_images_section.dart	439	no	-
+lib/app_report/view/widgets/app_report_preview_section.dart	255	no	-
+lib/app_report/view/widgets/app_report_recording_overlay.dart	210	no	-
+lib/reports/bloc/book_report_draft_cubit.dart	140	no	-
+lib/reports/report_queue_flush.dart	61	no	-
+lib/reports/repository/report_draft_store.dart	253	no	-
+lib/reports/repository/sent_report_history.dart	85	no	-
+lib/reports/view/report_drafts_section.dart	225	no	-
+lib/reports/view/report_sender_email_field.dart	115	no	-
+lib/reports/view_scope.dart	107	yes	reportDialogBuilder/Localizations.override: synchronous delegates; not the cold wait
+lib/settings/dialogs/backup_restore_flow.dart	152	part	restore menu = AppDropdownField menu only; weak build 6-12 ms: fine
+lib/settings/dialogs/books_list_dialog.dart	352	yes	books list: one _BookRow per library book on every open (initState), ListView.builder lazy with prototypeItem, filter narrows from the previous result; open 5,671 widgets, weak max build 20-28 ms: fine
+lib/settings/dialogs/change_location_dialog.dart	1028	no	-
+lib/settings/dialogs/color_picker_dialog.dart	175	no	-
+lib/settings/dialogs/hidden_books_list_dialog.dart	197	no	-
+lib/settings/dialogs/hidden_books_picker_dialog.dart	386	no	-
+lib/settings/dialogs/library_setup_dialog.dart	1258	part	1-180 (open path): own EmptyLibraryBloc, no I/O before the first frame; weak build 8-11 ms: fine
+lib/settings/dialogs/list_dialog_frame.dart	25	no	-
+lib/settings/dialogs/offline_donation_dialog.dart	171	no	-
+lib/settings/dialogs/reports_management_dialog.dart	260	no	-
+lib/settings/dialogs/safer_mode_password_dialog.dart	398	no	-
+lib/settings/dialogs/settings_dialogs_exports.dart	6	no	-
+lib/settings/engine/app_settings_store.dart	103	yes	static Settings over CacheProvider; changes stream = Hive box.watch(): every key of the box, not only settings
+lib/settings/engine/settings_bloc.dart	934	part	constructor (82 handlers), onChange, ExternalSettingChanged (re-reads ALL settings on every box write, also its own: 0.58 ms/event JIT test, readSettings 0.03 ms), LoadSettings; no handler writes twice
+lib/settings/engine/settings_engine_exports.dart	6	no	-
+lib/settings/engine/settings_event.dart	633	part	ExternalSettingChanged/state props only
+lib/settings/engine/settings_repository.dart	1591	part	readSettings (~150 getValue, 0.03 ms); update* methods: only updateIndexUpdateMode/updateShortcut write 2 keys
+lib/settings/engine/settings_state.dart	546	part	ExternalSettingChanged/state props only
+lib/settings/engine/settings_wrapper.dart	21	no	-
+lib/settings/l10n/chrome_directionality.dart	30	no	-
+lib/settings/l10n/settings_catalogs.g.dart	2119	no	-
+lib/settings/l10n/settings_dialog_scope.dart	35	no	-
+lib/settings/l10n/settings_l10n_exports.dart	6	no	-
+lib/settings/l10n/settings_language.dart	83	no	-
+lib/settings/l10n/settings_text.dart	97	no	-
+lib/settings/l10n/settings_text_scope.dart	33	no	-
+lib/settings/services/backup/backup_import_merge.dart	220	no	-
+lib/settings/services/backup/backup_maintenance.dart	328	no	-
+lib/settings/services/backup/backup_merge.dart	438	no	-
+lib/settings/services/backup/backup_report_format.dart	49	no	-
+lib/settings/services/backup/backup_report_queue.dart	36	no	-
+lib/settings/services/backup/backup_rotation.dart	102	no	-
+lib/settings/services/backup/backup_store.dart	230	no	-
+lib/settings/services/backup/shamor_zachor_backup_merge.dart	125	no	-
+lib/settings/services/backup_service.dart	2411	part	85-330 createBackup: async I/O, content (snack) 250-450 ms weak with a fresh data root; UI build 16-33 ms: fine
+lib/settings/services/category_commentators_service.dart	134	no	-
+lib/settings/services/custom_folders/android_folder_import_channel.dart	102	no	-
+lib/settings/services/custom_folders/bloc/custom_folders_bloc.dart	736	no	-
+lib/settings/services/custom_folders/bloc/custom_folders_event.dart	131	no	-
+lib/settings/services/custom_folders/bloc/custom_folders_state.dart	115	no	-
+lib/settings/services/custom_folders/custom_folder.dart	233	no	-
+lib/settings/services/custom_folders/personal_books_import_service.dart	176	no	-
+lib/settings/services/manual_update_check.dart	31	no	-
+lib/settings/services/nikud_display_service.dart	40	no	-
+lib/settings/services/offline_send_target.dart	49	no	-
+lib/settings/services/orphan_library_service.dart	161	no	-
+lib/settings/services/per_book_settings_service.dart	854	no	-
+lib/settings/services/safer_mode_guard.dart	284	no	-
+lib/settings/shortcuts/dynamic_shortcut_dialog.dart	330	part	1-120 read, rest scanned for handlers: every field change = draft.value -> only the form under the ValueListenableBuilder rebuilds; open weak build 20-23 ms: fine
+lib/settings/widgets/download_network_settings_tile.dart	42	part	only BlocSelector in widgets/ (narrow)
+lib/settings/widgets/emphasized_settings_text.dart	18	no	-
+lib/settings/widgets/expandable_settings_tile.dart	58	no	-
+lib/settings/widgets/personal_books_storage_note.dart	11	no	-
+lib/settings/widgets/plugin_reorder_draggable.dart	40	no	-
+lib/settings/widgets/settings_card.dart	1403	part	SettingsSwitchTile 715-830 (tap -> onChanged once), SettingsPathTile 1205-1400 (menu): fine; the cost of a switch is what listens to SettingsBloc behind (8,224 widgets for the per-book switch)
+lib/settings/widgets/settings_scrollbar.dart	21	no	-
+lib/settings/widgets/settings_slider_tile.dart	88	no	-
+lib/settings/widgets/settings_tab_scroll_view.dart	24	no	-
+lib/settings/widgets/settings_widgets_exports.dart	3	no	-
+lib/settings/widgets/tikkun_vav_ketia_setting.dart	85	no	-
+lib/update/app_release_version.dart	30	no	-
+lib/update/differential/differential_update_service.dart	283	no	-
+lib/update/differential/installed_release.dart	34	no	-
+lib/update/differential/managed_paths.dart	51	no	-
+lib/update/differential/swap_plan.dart	223	no	-
+lib/update/differential/swap_recovery.dart	143	no	-
+lib/update/differential/tree_fs.dart	378	no	-
+lib/update/differential/update_engine.dart	688	no	-
+lib/update/differential/update_package.dart	555	no	-
+lib/update/differential/zstd_runner.dart	89	no	-
+lib/update/hebrew_update_widgets.dart	165	no	-
+lib/update/latest_release_redirect.dart	60	no	-
+lib/update/linux_installer.dart	159	no	-
+lib/update/macos_installer.dart	135	no	-
+lib/update/my_update_widget.dart	1925	no	-
+lib/update/private_directory_check.dart	284	no	-
+lib/update/shell_quote.dart	3	no	-
+lib/update/signature/openpgp.dart	1655	no	-
+lib/update/signature/release_data.dart	805	no	-
+lib/update/signature/release_verification.dart	288	no	-
+lib/update/signature/trusted_release_keys.dart	22	no	-
+lib/update/signed_app_files.dart	72	no	-
+lib/update/tree_swap.dart	210	no	-
+lib/update/updat_compat.dart	46	no	-
+lib/update/verified_artifact.dart	151	no	-
+lib/update/windows_installer.dart	22	no	-
+lib/update/windows_installer_args.dart	14	no	-
+lib/update/windows_installer_io.dart	89	no	-
+lib/update/windows_installer_stub.dart	11	no	-

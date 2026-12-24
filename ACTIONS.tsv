@@ -1,0 +1,198 @@
+id	screen	control	file:line	how	chain	reaction_ms normal c/w	reaction_ms weak c/w	content_ms weak c/w	max_build_ms weak c/w	lag_run_ms weak c/w	ui_block_ms normal c/w	rebuilds	DB statements	cpu_ms weak warm	rss_mb	verdict
+m1	הגדרות > קיצורי מקשים	לשונית "קיצורי מקשים"	lib/settings/tabs/shortcuts_settings_tab.dart:699	click	sidebar -> tab build (47 tiles)	176/168	202/214	202/214	72/80	53/43	139/65	5981	not counted (no counter without lib/ change)	1730	891	out of scope: btn-settings1 (tab); weak cold build 384 ms once, warm 56-80
+m2	הגדרות > מערכת	הצג רשימה	lib/settings/tabs/system_settings_tab.dart:862	click	DataRepository.library -> getAllBooks -> one row per book in initState -> lazy ListView	143/119	162/146	162/146	32/20	6/8	84/28	5661	not counted (no counter without lib/ change)	9550	910	fine
+m3	רשימת הספרים	חיפוש לפי שם, מחבר או קטגוריה	lib/settings/dialogs/books_list_dialog.dart:80	typing	controller listener -> filter rows -> setState	196/218	239/236	239/236	6/4	8/3	24/20	-	not counted (no counter without lib/ change)	8010	918	fine
+m4	הגדרות > ספרייה	אפשרויות מיקום > מתקדם	lib/settings/tabs/library_settings_tab.dart:494	click (menu)	verifySaferModePassword -> showLibrarySetupDialog (own bloc)	-/-	123/136	123/136	8/11	3/4	-/-	-	not counted (no counter without lib/ change)	2220	920	fine
+m5	הגדרות > אודות	דווח על תקלה בתוכנה	lib/settings/tabs/about_settings_tab.dart:211	click	showAppReportDialog -> bloc + collect (84 ms async) -> push	414/162	571/242	571/242	17/49	22/20	28/25	5120	not counted (no counter without lib/ change)	10250	951	fine in app code; first open: engine begins no frame for ~425 ms (Dart idle) -> not app code, confirm on a GPU PC
+m6	הגדרות > קיצורי מקשים	הוסף קיצור דינמי > הוסף	lib/settings/tabs/shortcuts_settings_tab.dart:1397	click	showDynamicShortcutDialog -> form	188/124	156/149	156/149	23/20	4/9	80/31	-	not counted (no counter without lib/ change)	2400	935	fine
+m7	הגדרות > קיצורי מקשים	בחירת צירוף בתפריט של "ספרייה"	lib/shortcuts/view/shortcut_dropdown_tile.dart:189	menu selection (callback called directly)	UpdateShortcut -> 2 writes -> ExternalSettingChanged -> new state -> tab (47 tiles) + reader + chrome rebuild	161/167	151/145	151/145	32/28	4/7	49/58	11825	not counted (no counter without lib/ change)	580	937	candidate, not fixed: 11,825 widgets but weak max build 28-34 ms (within 50); the fix needs AppDropdownField entries built at menu open (shared widget) -> next
+m8	הגדרות > קיצורי מקשים	אותו שינוי בלי ספר פתוח	lib/shortcuts/view/shortcut_dropdown_tile.dart:189	menu selection	same, reader absent	124/148	151/133	151/133	24/19	4/4	33/48	10296	not counted (no counter without lib/ change)	530	934	reference: reader share = 11,825 - 10,296 = 1,529 widgets
+m9	הגדרות > מערכת	צור כעת	lib/settings/tabs/system_settings_tab.dart:1307	click	BackupService.createBackup (async I/O) -> snack	-/-	214/228	446/228	33/16	16/10	-/-	-	not counted (no counter without lib/ change)	2520	972	fine (fresh data root; with large user data the I/O grows, UI stays free)
+m10	הגדרות > מערכת	שחזור	lib/settings/tabs/system_settings_tab.dart:1309	click	AppDropdownField menu	-/-	124/114	124/114	6/6	15/8	-/-	-	not counted (no counter without lib/ change)	1920	933	fine
+m11	הגדרות > מערכת	אפס הגדרות	lib/settings/tabs/system_settings_tab.dart:1642	click	verifySaferModePassword -> showWarningDialog (cancelled)	142/94	108/100	108/100	6/6	4/4	25/29	-	not counted (no counter without lib/ change)	1880	934	fine
+m12	הגדרות > כתב	שמירת התאמות לכל ספר בנפרד	lib/settings/widgets/settings_card.dart:825	click	onChanged -> bloc -> write -> tab + reader behind rebuild	130/170	166/171	166/171	19/18	9/7	36/99	8224	not counted (no counter without lib/ change)	2020	938	out of scope: btn-settings1; 8,224 widgets, weak build ~19 ms
+
+# handler rows from prbody/btn-settings2-fix (grep), verdict per row
+id	file:line	control (code)	verdict
+s2-1	lib/android_update/view/android_update_view.dart:53	onPressed: () {	not measured: Android only
+s2-2	lib/android_update/view/android_update_view.dart:84	onPressed: () => showAndroidUpdateDialog(context, bloc),	not measured: Android only
+s2-3	lib/android_update/view/android_update_view.dart:137	onPressed: () => bloc.add(const AndroidUpdateCancel()),	not measured: Android only
+s2-4	lib/android_update/view/android_update_view.dart:144	onPressed: () => bloc.add(const AndroidUpdateCheck()),	not measured: Android only
+s2-5	lib/android_update/view/android_update_view.dart:152	onPressed: () => launchExternalUrl(	not measured: Android only
+s2-6	lib/android_update/view/android_update_view.dart:174	onPressed: null,	not measured: Android only
+s2-7	lib/android_update/view/android_update_view.dart:184	onPressed: () => bloc.add(const AndroidUpdateInstall()),	not measured: Android only
+s2-8	lib/android_update/view/android_update_view.dart:194	onPressed: () => bloc.add(const AndroidUpdateDownload()),	not measured: Android only
+s2-9	lib/android_update/view/android_update_view.dart:199	onPressed: () => bloc.add(const AndroidUpdateCheck()),	not measured: Android only
+s2-10	lib/app_report/bloc/app_report_bloc.dart:45	on<AppReportDescriptionChanged>(_onFieldChanged);	not measured
+s2-11	lib/app_report/bloc/app_report_bloc.dart:52	on<AppReportSubmitted>(_onSubmitted);	not measured
+s2-12	lib/app_report/bloc/app_report_bloc.dart:362	AppReportDescriptionChanged(:final description) => current.copyWith(	not measured
+s2-13	lib/app_report/bloc/app_report_bloc.dart:409	Future<void> _onSubmitted(	not measured
+s2-14	lib/app_report/bloc/app_report_event.dart:35	class AppReportDescriptionChanged extends AppReportEvent {	not measured
+s2-15	lib/app_report/bloc/app_report_event.dart:36	const AppReportDescriptionChanged(this.description);	not measured
+s2-16	lib/app_report/view/app_report_dialog.dart:346	return CallbackShortcuts(	m5 covers the open; send/close not measured (network)
+s2-17	lib/app_report/view/app_report_dialog.dart:471	onChanged: enabled	m5 covers the open; send/close not measured (network)
+s2-18	lib/app_report/view/app_report_dialog.dart:488	onChanged: (value) => bloc.add(AppReportTitleChanged(value)),	m5 covers the open; send/close not measured (network)
+s2-19	lib/app_report/view/app_report_dialog.dart:511	onChanged: (value) => bloc.add(AppReportDescriptionChanged(value)),	m5 covers the open; send/close not measured (network)
+s2-20	lib/app_report/view/app_report_dialog.dart:530	onChanged: (value) => bloc.add(AppReportStepsChanged(value)),	m5 covers the open; send/close not measured (network)
+s2-21	lib/app_report/view/app_report_dialog.dart:549	onChanged: (value) => bloc.add(AppReportEmailChanged(value)),	m5 covers the open; send/close not measured (network)
+s2-22	lib/app_report/view/app_report_dialog.dart:556	onChanged: (images) => bloc.add(AppReportImagesChanged(images)),	m5 covers the open; send/close not measured (network)
+s2-23	lib/app_report/view/app_report_dialog.dart:610	onPressed: enabled ? _discardDraft : null,	m5 covers the open; send/close not measured (network)
+s2-24	lib/app_report/view/app_report_dialog.dart:657	onPressed: editing == null || busy ? null : _discardDraft,	m5 covers the open; send/close not measured (network)
+s2-25	lib/app_report/view/app_report_dialog.dart:666	onPressed: _isLocallyBusy(state) || finalizing ? null : _leave,	m5 covers the open; send/close not measured (network)
+s2-26	lib/app_report/view/app_report_dialog.dart:672	onPressed: editing == null || busy	m5 covers the open; send/close not measured (network)
+s2-27	lib/app_report/view/app_report_dialog.dart:691	onPressed: _sendAction(state),	m5 covers the open; send/close not measured (network)
+s2-28	lib/app_report/view/crash_prompt_dialog.dart:316	onChanged: (value) => bloc.add(AppReportDescriptionChanged(value)),	not measured
+s2-29	lib/app_report/view/crash_prompt_dialog.dart:332	onChanged: (value) => bloc.add(AppReportEmailChanged(value)),	not measured
+s2-30	lib/app_report/view/crash_prompt_dialog.dart:379	onChanged: (mode) => setState(() => _nextTime = mode),	not measured
+s2-31	lib/app_report/view/crash_prompt_dialog.dart:392	onPressed: isSending ? null : _dismiss,	not measured
+s2-32	lib/app_report/view/crash_prompt_dialog.dart:397	onPressed: state == null || isSending ? null : _leave,	not measured
+s2-33	lib/app_report/view/crash_prompt_dialog.dart:404	onPressed: state == null || isSending	not measured
+s2-34	lib/app_report/view/widgets/app_report_image_viewer.dart:188	onPressed: canMark	not measured
+s2-35	lib/app_report/view/widgets/app_report_image_viewer.dart:202	onPressed: canMark && _marks.isNotEmpty	not measured
+s2-36	lib/app_report/view/widgets/app_report_image_viewer.dart:211	onPressed: () => _transform.value = Matrix4.identity(),	not measured
+s2-37	lib/app_report/view/widgets/app_report_image_viewer.dart:218	onPressed: _saving ? null : () => Navigator.of(context).maybePop(),	not measured
+s2-38	lib/app_report/view/widgets/app_report_image_viewer.dart:225	onPressed: canMark && _marks.isNotEmpty ? _save : null,	not measured
+s2-39	lib/app_report/view/widgets/app_report_images_section.dart:26	required this.onChanged,	not measured
+s2-40	lib/app_report/view/widgets/app_report_images_section.dart:35	final ValueChanged<List<AppReportImage>> onChanged;	not measured
+s2-41	lib/app_report/view/widgets/app_report_images_section.dart:147	widget.onChanged(merged.images);	not measured
+s2-42	lib/app_report/view/widgets/app_report_images_section.dart:182	widget.onChanged([...widget.images]..removeAt(index));	not measured
+s2-43	lib/app_report/view/widgets/app_report_images_section.dart:195	widget.onChanged([...widget.images]..[current] = marked);	not measured
+s2-44	lib/app_report/view/widgets/app_report_images_section.dart:279	onTap: widget.enabled ? _pick : null,	not measured
+s2-45	lib/app_report/view/widgets/app_report_images_section.dart:329	onPressed: widget.enabled ? () => _paste(explicit: true) : null,	not measured
+s2-46	lib/app_report/view/widgets/app_report_images_section.dart:336	onPressed: widget.enabled ? widget.onCaptureScreenshot : null,	not measured
+s2-47	lib/app_report/view/widgets/app_report_images_section.dart:343	onPressed: widget.enabled ? widget.onRecordGif : null,	not measured
+s2-48	lib/app_report/view/widgets/app_report_images_section.dart:417	onTap: onOpen,	not measured
+s2-49	lib/app_report/view/widgets/app_report_images_section.dart:430	onPressed: onRemove,	not measured
+s2-50	lib/app_report/view/widgets/app_report_preview_section.dart:93	onChanged: widget.enabled && diagnostics != null	not measured
+s2-51	lib/app_report/view/widgets/app_report_preview_section.dart:110	onChanged: widget.enabled && (errorLog?.isNotEmpty ?? false)	not measured
+s2-52	lib/app_report/view/widgets/app_report_preview_section.dart:128	onChanged: widget.enabled && widget.onMinidumpChanged != null	not measured
+s2-53	lib/app_report/view/widgets/app_report_preview_section.dart:143	onPressed: () => setState(() => _isExpanded = !_isExpanded),	not measured
+s2-54	lib/app_report/view/widgets/app_report_recording_overlay.dart:94	child: GestureDetector(	not measured
+s2-55	lib/app_report/view/widgets/app_report_recording_overlay.dart:164	onPressed: widget.onCancel,	not measured
+s2-56	lib/app_report/view/widgets/app_report_recording_overlay.dart:177	onPressed: widget.onConfirm,	not measured
+s2-57	lib/reports/view/report_drafts_section.dart:206	onPressed: _busy.contains(draft.id)	not measured
+s2-58	lib/reports/view/report_drafts_section.dart:213	onPressed: _busy.contains(draft.id)	not measured
+s2-59	lib/reports/view/report_sender_email_field.dart:21	this.onChanged,	not measured
+s2-60	lib/reports/view/report_sender_email_field.dart:29	final ValueChanged<String>? onChanged;	not measured
+s2-61	lib/reports/view/report_sender_email_field.dart:107	onChanged: (value) {	not measured
+s2-62	lib/reports/view/report_sender_email_field.dart:109	widget.onChanged?.call(value);	not measured
+s2-63	lib/settings/dialogs/books_list_dialog.dart:167	onChanged: (personal) => _selectList(personal: personal),	m2/m3
+s2-64	lib/settings/dialogs/books_list_dialog.dart:211	onPressed: _exportToCsv,	m2/m3
+s2-65	lib/settings/dialogs/books_list_dialog.dart:216	onPressed: () => Navigator.of(context).pop(),	m2/m3
+s2-66	lib/settings/dialogs/change_location_dialog.dart:810	onPressed: () => Navigator.of(context).pop(null),	not measured
+s2-67	lib/settings/dialogs/change_location_dialog.dart:814	onPressed: _selectedPath != null ? _confirm : null,	not measured
+s2-68	lib/settings/dialogs/change_location_dialog.dart:834	onTap: () => setState(() => _moveContents = true),	not measured
+s2-69	lib/settings/dialogs/change_location_dialog.dart:848	onTap: widget.canMoveContents	not measured
+s2-70	lib/settings/dialogs/change_location_dialog.dart:968	onPressed: () => onSelectStorage?.call(choice.root),	not measured
+s2-71	lib/settings/dialogs/change_location_dialog.dart:1005	onPressed: isAtDefault ? null : onUseDefault,	not measured
+s2-72	lib/settings/dialogs/change_location_dialog.dart:1020	onPressed: onPickFolder,	not measured
+s2-73	lib/settings/dialogs/color_picker_dialog.dart:16	final ValueChanged<Color> onChanged;	not measured
+s2-74	lib/settings/dialogs/color_picker_dialog.dart:22	required this.onChanged,	not measured
+s2-75	lib/settings/dialogs/color_picker_dialog.dart:37	onChanged: onChanged,	not measured
+s2-76	lib/settings/dialogs/color_picker_dialog.dart:53	onPressed: () => _showPicker(context),	not measured
+s2-77	lib/settings/dialogs/color_picker_dialog.dart:63	final ValueChanged<Color> onChanged;	not measured
+s2-78	lib/settings/dialogs/color_picker_dialog.dart:68	required this.onChanged,	not measured
+s2-79	lib/settings/dialogs/color_picker_dialog.dart:86	widget.onChanged(color);	not measured
+s2-80	lib/settings/dialogs/color_picker_dialog.dart:123	onPressed: () => Navigator.of(context).pop(),	not measured
+s2-81	lib/settings/dialogs/color_picker_dialog.dart:140	onPressed: () => _select(widget.defaultColor),	not measured
+s2-82	lib/settings/dialogs/color_picker_dialog.dart:163	onTap: () => _select(entry.color),	not measured
+s2-83	lib/settings/dialogs/hidden_books_list_dialog.dart:110	onPressed: entry.remove,	m2/m3
+s2-84	lib/settings/dialogs/hidden_books_list_dialog.dart:114	onPressed: entry.remove,	m2/m3
+s2-85	lib/settings/dialogs/hidden_books_list_dialog.dart:175	onPressed: () => Navigator.of(	m2/m3
+s2-86	lib/settings/dialogs/hidden_books_list_dialog.dart:182	onPressed: _clearAll,	m2/m3
+s2-87	lib/settings/dialogs/hidden_books_list_dialog.dart:189	onPressed: () => Navigator.of(context).pop(),	m2/m3
+s2-88	lib/settings/dialogs/hidden_books_picker_dialog.dart:197	onChanged: (value) {	not measured
+s2-89	lib/settings/dialogs/hidden_books_picker_dialog.dart:236	onPressed: () {	not measured
+s2-90	lib/settings/dialogs/hidden_books_picker_dialog.dart:268	onChanged: null,	not measured
+s2-91	lib/settings/dialogs/hidden_books_picker_dialog.dart:344	onChanged: inherited != null	not measured
+s2-92	lib/settings/dialogs/hidden_books_picker_dialog.dart:368	onPressed: () => Navigator.of(context).pop(	not measured
+s2-93	lib/settings/dialogs/hidden_books_picker_dialog.dart:378	onPressed: () => Navigator.of(context).pop(),	not measured
+s2-94	lib/settings/dialogs/library_setup_dialog.dart:750	onPressed: close,	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-95	lib/settings/dialogs/library_setup_dialog.dart:783	onPressed: () => context.read<EmptyLibraryBloc>().add(	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-96	lib/settings/dialogs/library_setup_dialog.dart:791	onPressed: () => Navigator.of(context).pop(false),	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-97	lib/settings/dialogs/library_setup_dialog.dart:795	onPressed: canConfirm ? _confirm : null,	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-98	lib/settings/dialogs/library_setup_dialog.dart:862	onTap: () => setState(() => _action = _LibraryAction.useInPlace),	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-99	lib/settings/dialogs/library_setup_dialog.dart:868	onPressed: inPlaceSelected ? _pickInPlaceFolder : null,	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-100	lib/settings/dialogs/library_setup_dialog.dart:879	onTap: () => setState(() => _action = _LibraryAction.download),	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-101	lib/settings/dialogs/library_setup_dialog.dart:889	onTap: () => setState(() => _action = _LibraryAction.chooseFolder),	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-102	lib/settings/dialogs/library_setup_dialog.dart:893	onPressed: chooseFolderSelected ? _pickSourceFolder : null,	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-103	lib/settings/dialogs/library_setup_dialog.dart:922	onTap: () =>	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-104	lib/settings/dialogs/library_setup_dialog.dart:943	onTap: () =>	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-105	lib/settings/dialogs/library_setup_dialog.dart:958	onChanged: (value) =>	m4 covers the open; actions inside need a real library move/download -> not measured
+s2-106	lib/settings/dialogs/offline_donation_dialog.dart:133	onPressed: _callDonationPhone,	not measured
+s2-107	lib/settings/dialogs/offline_donation_dialog.dart:153	onTap: _launchDonationPage,	not measured
+s2-108	lib/settings/dialogs/offline_donation_dialog.dart:163	onPressed: () => _copyDetails(context),	not measured
+s2-109	lib/settings/dialogs/reports_management_dialog.dart:195	onPressed: counts.pending == 0	not measured
+s2-110	lib/settings/dialogs/safer_mode_password_dialog.dart:102	onPressed: !_isVerifying	not measured
+s2-111	lib/settings/dialogs/safer_mode_password_dialog.dart:109	onPressed: !_isVerifying ? _handleVerify : null,	not measured
+s2-112	lib/settings/dialogs/safer_mode_password_dialog.dart:145	onPressed: () {	not measured
+s2-113	lib/settings/dialogs/safer_mode_password_dialog.dart:152	onSubmitted: (_) => _handleVerify(),	not measured
+s2-114	lib/settings/dialogs/safer_mode_password_dialog.dart:289	// Enter בשדה הראשון עובר לאימות, כמו onSubmitted שלו 	not measured
+s2-115	lib/settings/dialogs/safer_mode_password_dialog.dart:303	onPressed: !_isSaving ? () => Navigator.of(context).pop(false) : null,	not measured
+s2-116	lib/settings/dialogs/safer_mode_password_dialog.dart:308	onPressed: !_isSaving ? _handleSave : null,	not measured
+s2-117	lib/settings/dialogs/safer_mode_password_dialog.dart:341	onPressed: () {	not measured
+s2-118	lib/settings/dialogs/safer_mode_password_dialog.dart:348	onSubmitted: (_) => _confirmFocusNode.requestFocus(),	not measured
+s2-119	lib/settings/dialogs/safer_mode_password_dialog.dart:369	onPressed: () {	not measured
+s2-120	lib/settings/dialogs/safer_mode_password_dialog.dart:376	onSubmitted: (_) => _handleSave(),	not measured
+s2-121	lib/settings/dialogs/safer_mode_password_dialog.dart:388	onPressed: (!_isSaving && !widget.isSaferModeEnabled)	not measured
+s2-122	lib/settings/services/safer_mode_guard.dart:189	onPressed: () {	not measured
+s2-123	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:65	onPressed: () => Navigator.of(context).pop(false),	form field: dialog-local rebuild (m6 covers the open)
+s2-124	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:69	onPressed: () {	form field: dialog-local rebuild (m6 covers the open)
+s2-125	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:78	onChanged: (next) => draft.value = next,	form field: dialog-local rebuild (m6 covers the open)
+s2-126	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:111	final ValueChanged<DynamicShortcut> onChanged;	form field: dialog-local rebuild (m6 covers the open)
+s2-127	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:113	const _DynamicShortcutForm({required this.value, required this.onChanged});	form field: dialog-local rebuild (m6 covers the open)
+s2-128	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:152	onChanged: (v) => onChanged(value.copyWith(kind: v)),	form field: dialog-local rebuild (m6 covers the open)
+s2-129	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:165	onChanged: (v) => onChanged(value.copyWith(target: v)),	form field: dialog-local rebuild (m6 covers the open)
+s2-130	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:173	onChanged: (v) =>	form field: dialog-local rebuild (m6 covers the open)
+s2-131	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:174	onChanged(value.copyWith(change: change.copyWith(nikud: v))),	form field: dialog-local rebuild (m6 covers the open)
+s2-132	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:192	onChanged: (v) => onChanged(	form field: dialog-local rebuild (m6 covers the open)
+s2-133	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:201	onChanged: (v) => onChanged(	form field: dialog-local rebuild (m6 covers the open)
+s2-134	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:233	onSelected: (v) => onChanged(	form field: dialog-local rebuild (m6 covers the open)
+s2-135	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:258	onChanged: (v) => onChanged(	form field: dialog-local rebuild (m6 covers the open)
+s2-136	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:268	onChanged: (v) => onChanged(	form field: dialog-local rebuild (m6 covers the open)
+s2-137	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:278	onChanged: (v) => onChanged(value.copyWith(plainTextOnly: v)),	form field: dialog-local rebuild (m6 covers the open)
+s2-138	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:288	onChanged: (v) => onChanged(value.copyWith(persistToBook: v)),	form field: dialog-local rebuild (m6 covers the open)
+s2-139	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:300	onPressed: () async {	form field: dialog-local rebuild (m6 covers the open)
+s2-140	lib/settings/shortcuts/dynamic_shortcut_dialog.dart:312	onChanged(value.copyWith(key: captured));	form field: dialog-local rebuild (m6 covers the open)
+s2-141	lib/settings/widgets/download_network_settings_tile.dart:37	onChanged: (value) => context.read<SettingsBloc>().add(	not measured
+s2-142	lib/settings/widgets/expandable_settings_tile.dart:15	///     onTap: () => setState(() => _open = !_open),	not measured
+s2-143	lib/settings/widgets/expandable_settings_tile.dart:31	final VoidCallback? onTap;	not measured
+s2-144	lib/settings/widgets/expandable_settings_tile.dart:41	required this.onTap,	not measured
+s2-145	lib/settings/widgets/expandable_settings_tile.dart:53	pinnedTrailing: onTap != null	not measured
+s2-146	lib/settings/widgets/expandable_settings_tile.dart:56	onTap: onTap,	not measured
+s2-147	lib/settings/widgets/settings_card.dart:317	final VoidCallback? onTap;	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-148	lib/settings/widgets/settings_card.dart:348	this.onTap,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-149	lib/settings/widgets/settings_card.dart:375	this.onTap,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-150	lib/settings/widgets/settings_card.dart:406	/// הבחירה מתבצעת בהקשה על כל השורה ([onTap]).	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-151	lib/settings/widgets/settings_card.dart:413	VoidCallback? onTap,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-152	lib/settings/widgets/settings_card.dart:425	onTap: onTap,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-153	lib/settings/widgets/settings_card.dart:442	this.onTap,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-154	lib/settings/widgets/settings_card.dart:512	onTap: onTap,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-155	lib/settings/widgets/settings_card.dart:624	if (onTap == null) return content;	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-156	lib/settings/widgets/settings_card.dart:625	// _buildListTile מעביר onTap ל-ListTile; ב-layout האנכי אין List	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-157	lib/settings/widgets/settings_card.dart:630	onTap: enabled ? onTap : null,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-158	lib/settings/widgets/settings_card.dart:723	final ValueChanged<bool>? onChanged;	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-159	lib/settings/widgets/settings_card.dart:739	this.onChanged,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-160	lib/settings/widgets/settings_card.dart:770	if (!widget.enabled || widget.onChanged == null) return;	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-161	lib/settings/widgets/settings_card.dart:771	widget.onChanged!(!widget.value);	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-162	lib/settings/widgets/settings_card.dart:825	onTap: widget.enabled && widget.onChanged != null	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-163	lib/settings/widgets/settings_card.dart:833	onChanged: widget.enabled && widget.onChanged != null	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-164	lib/settings/widgets/settings_card.dart:859	final ValueChanged<T?> onSelected;	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-165	lib/settings/widgets/settings_card.dart:871	required this.onSelected,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-166	lib/settings/widgets/settings_card.dart:894	onSelected: onSelected,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-167	lib/settings/widgets/settings_card.dart:915	final ValueChanged<T> onChanged;	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-168	lib/settings/widgets/settings_card.dart:926	required this.onChanged,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-169	lib/settings/widgets/settings_card.dart:1023	widget.onChanged(widget.options[_focusedIndex].value);	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-170	lib/settings/widgets/settings_card.dart:1055	onChanged: widget.onChanged,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-171	lib/settings/widgets/settings_card.dart:1388	onPressed: _isLoading ? null : _handleChangeLocation,	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-172	lib/settings/widgets/settings_card.dart:1397	onPressed: _isLoading ? null : () => _showMenu(buttonContext),	switch rows: m12 (per-book); path tile menu: m4; the rest same pattern -> group
+s2-173	lib/settings/widgets/settings_slider_tile.dart:21	final ValueChanged<double> onChanged;	not measured
+s2-174	lib/settings/widgets/settings_slider_tile.dart:34	required this.onChanged,	not measured
+s2-175	lib/settings/widgets/settings_slider_tile.dart:80	onChanged: onChanged,	not measured
+s2-176	lib/settings/widgets/tikkun_vav_ketia_setting.dart:10	final ValueChanged<TikkunVavKetia> onChanged;	not measured
+s2-177	lib/settings/widgets/tikkun_vav_ketia_setting.dart:18	required this.onChanged,	not measured
+s2-178	lib/settings/widgets/tikkun_vav_ketia_setting.dart:29	onSelected: (form) => onChanged(form ?? TikkunVavKetia.auto),	not measured
+s2-179	lib/update/hebrew_update_widgets.dart:35	onPressed: null,	not measured: needs network (api.github.com blocked here)
+s2-180	lib/update/hebrew_update_widgets.dart:56	onPressed: openDialog,	not measured: needs network (api.github.com blocked here)
+s2-181	lib/update/hebrew_update_widgets.dart:84	onPressed: launchInstaller,	not measured: needs network (api.github.com blocked here)
+s2-182	lib/update/hebrew_update_widgets.dart:146	onTapLink: (text, href, title) {	not measured: needs network (api.github.com blocked here)

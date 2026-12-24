@@ -1,0 +1,11 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	39.8	library setup open	cold	0	156.3	156.3	8691.2	32.2	5	5	5		3030.0	928.5	0	28	28481	8628		32.2	889.6	4.1	7.6	0.0	621.5	11.1	186.2	0
+normal	1	39.8	library setup open	warm	1	172.1	172.1	985.8	49.6	5	5	5		2030.0	920.4	0	0	3699	1007		49.6	690.7	8.1	33.6	0.0	112.3	5.9	248.3	0
+normal	1	39.8	shortcut change	cold	0	296.3	296.3	5866.1	256.5	1	1	1		1230.0	930.1	0	12	19073	5712		256.5	312.2	50.9	76.8	0.0	386.1	85.7	143.5	1
+normal	1	39.8	shortcut change	warm	1	201.5	201.5	1971.2	78.8	1	1	1		690.0	931.1	0	0	7220	2069		78.8	100.0	43.2	12.0	0.0	181.5	25.4	154.1	0
+normal	1	39.8	backup create	cold	0	427.1	539.5	1639.5	53.7	5	5	5		2480.0	959.3	0	1508	4720	1480		53.7	1117.2	2.9	13.7	0.0	207.6	11.6	293.8	0
+normal	1	39.8	backup create	warm	1	829.3	829.3	3229.7	119.3	6	6	6		3270.0	925.6	0	1480	7834	2259		119.3	2036.9	13.8	82.5	0.0	312.9	33.7	379.4	1
+normal	1	39.8	restore menu	cold	0	439.9	439.9	2143.7	93.1	7	7	7		3030.0	941.9	0	0	5670	1516		93.1	1046.8	10.5	35.2	0.0	201.9	11.9	294.2	0
+normal	1	39.8	restore menu	warm	1	379.7	379.7	2039.2	189.6	4	4	4		1680.0	914.6	0	0	6056	1617		189.6	1080.7	4.2	10.9	0.0	150.0	22.6	306.8	1
+normal	1	39.8	settings switch per-book	cold	0	622.7	622.7	1677.4	274.8	3	3	3		1660.0	917.0	0	8	4668	1257		274.8	276.8	19.0	57.0	0.0	163.5	48.5	295.4	2
+normal	1	39.8	settings switch per-book	warm	1	603.4	603.4	3479.3	192.6	3	3	3		1910.0	915.4	0	8	10108	2846		192.6	241.8	39.7	117.0	0.0	234.1	79.7	364.1	2
