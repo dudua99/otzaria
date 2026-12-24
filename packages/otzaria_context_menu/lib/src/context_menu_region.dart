@@ -15,6 +15,7 @@ import 'submenu_button.dart';
 part 'context_menu_gestures.dart';
 part 'context_menu_entries.dart';
 part 'context_menu_rows.dart';
+part 'lazy_menu_rows.dart';
 part 'lazy_submenu_button.dart';
 part 'menu_keyboard.dart';
 

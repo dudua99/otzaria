@@ -235,6 +235,12 @@ extension _ContextMenuEntries on ContextMenuRegionState {
   ) {
     final submenuContentMaxWidth = maxWidth - metrics.itemPadding.horizontal;
     _keyboard.beginLevel(kbLevel, entries.length);
+    final lazyRows = entries.length > _kLazyRowsThreshold
+        ? _LazyMenuRows(
+            // שני מסכים של שורות בגובה המזערי: התצוגה ומסך נוסף אחריה.
+            (2 * MediaQuery.sizeOf(context).height / metrics.itemHeight).ceil(),
+          )
+        : null;
 
     return entries.indexed.map((indexed) {
       final (index, entry) = indexed;
@@ -271,6 +277,8 @@ extension _ContextMenuEntries on ContextMenuRegionState {
           contentMaxWidth: submenuContentMaxWidth,
           kbId: id,
           rebuildSubmenu: rebuildSubmenu,
+          lazyRows: lazyRows,
+          index: index,
         ),
       );
     }).toList();
@@ -392,6 +400,8 @@ extension _ContextMenuEntries on ContextMenuRegionState {
     required double contentMaxWidth,
     required String kbId,
     VoidCallback? rebuildSubmenu,
+    _LazyMenuRows? lazyRows,
+    int index = 0,
   }) {
     final keepOpen = entry.keepOpen && rebuildSubmenu != null;
     final VoidCallback? press = !entry.enabled
@@ -406,7 +416,20 @@ extension _ContextMenuEntries on ContextMenuRegionState {
             entry.onTap?.call();
           };
     _keyboard.register(kbId, press == null ? null : _KbNode.action(press));
-    return _wrapWithHoverPreview(
+    final content = buildAppMenuRowContent(
+      context,
+      metrics,
+      presentation: presentation,
+      maxWidth: contentMaxWidth,
+      label: entry.label ?? '',
+      labelWidget: entry.labelWidget,
+      icon: entry.icon,
+      trailing: entry.trailing,
+      isSelected: entry.isSelected,
+      isDestructive: entry.isDestructive,
+      enabled: entry.enabled,
+    );
+    final row = _wrapWithHoverPreview(
       entry,
       MenuItemButton(
         key: key,
@@ -419,20 +442,97 @@ extension _ContextMenuEntries on ContextMenuRegionState {
           presentation: presentation,
         ),
         onPressed: press,
-        child: buildAppMenuRowContent(
-          context,
-          metrics,
-          presentation: presentation,
-          maxWidth: contentMaxWidth,
-          label: entry.label ?? '',
-          labelWidget: entry.labelWidget,
-          icon: entry.icon,
-          trailing: entry.trailing,
-          isSelected: entry.isSelected,
-          isDestructive: entry.isDestructive,
-          enabled: entry.enabled,
+        child: content,
+      ),
+    );
+    if (lazyRows == null) return row;
+    return _LazyMenuRow(
+      rows: lazyRows,
+      index: index,
+      placeholder: _buildRowPlaceholder(
+        context,
+        metrics,
+        content,
+        enabled: entry.enabled,
+      ),
+      child: row,
+    );
+  }
+
+  /// ציור של [MenuItemButton] בלי הכפתור עצמו: אותן מידות, אותו רוחב פנימי
+  /// ואותם פיקסלים, בלי פוקוס, ריחוף ולחיצה.
+  Widget _buildRowPlaceholder(
+    BuildContext context,
+    AppMenuMetrics metrics,
+    Widget content, {
+    required bool enabled,
+  }) {
+    final theme = Theme.of(context);
+    final style = buildAppSubmenuItemStyle(
+      context,
+      metrics,
+      presentation: presentation,
+    ).merge(MenuButtonTheme.of(context).style);
+    final states = {if (!enabled) WidgetState.disabled};
+    final minimum = style.minimumSize?.resolve(states) ?? Size.zero;
+    final maximum = style.maximumSize?.resolve(states) ?? Size.infinite;
+    final density = style.visualDensity ?? theme.visualDensity;
+    final adjustment = density.baseSizeAdjustment;
+    final dx = adjustment.dx < 0 ? 0.0 : adjustment.dx;
+    final padding = (style.padding?.resolve(states) ?? EdgeInsets.zero)
+        .add(EdgeInsets.fromLTRB(dx, adjustment.dy, dx, adjustment.dy))
+        .clamp(EdgeInsets.zero, EdgeInsetsGeometry.infinity);
+    final textStyle =
+        style.textStyle?.resolve(states) ?? theme.textTheme.bodyMedium!;
+    Widget row = ConstrainedBox(
+      constraints: density.effectiveConstraints(
+        BoxConstraints(
+          minWidth: minimum.width,
+          minHeight: minimum.height,
+          maxWidth: maximum.width,
+          maxHeight: maximum.height,
         ),
       ),
+      child: DefaultTextStyle(
+        style: textStyle.copyWith(
+          color: style.foregroundColor?.resolve(states),
+        ),
+        child: Padding(
+          padding: padding,
+          child: Align(
+            alignment: style.alignment ?? Alignment.center,
+            widthFactor: 1,
+            heightFactor: 1,
+            // _MenuItemLabel של שורה בלי אייקונים, בתפריט אנכי.
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: ClipRect(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [Expanded(child: ClipRect(child: content))],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if ((style.tapTargetSize ?? theme.materialTapTargetSize) ==
+        MaterialTapTargetSize.padded) {
+      row = ConstrainedBox(
+        constraints: BoxConstraints(
+          minWidth: kMinInteractiveDimension + adjustment.dx,
+          minHeight: kMinInteractiveDimension + adjustment.dy,
+        ),
+        child: row,
+      );
+    }
+    return MergeSemantics(
+      child: Semantics(container: true, enabled: enabled, child: row),
     );
   }
 
