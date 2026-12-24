@@ -114,3 +114,11 @@ Found another place in your area? Add it to its table (notes/btn-click300.md) in
 The weak profile gives the whole process 40 ms of CPU per 100 ms. The software drawing threads (llvmpipe) use up this quota and the UI thread is
 stopped with them: 600-710 ms "blocks" in samples whose frame builds were 4-120 ms. Until btn-stall repairs the tool: on `weak` decide by frame build
 time (FrameTiming / probe-local.diff in prbody/btn-reader-fix), CPU time of the UI thread, and rebuilt widgets — not by ui_block_ms.
+
+## 9. What "held by an open PR" means (24.12, coordinator — btn-comm put its four best findings aside because of this)
+- Only the HUNKS of a PR are held, never the whole file. Check: `git merge-tree` of your branch with the PR head gives no conflict that dev alone
+  does not already have.
+- These PRs hold NOTHING (in conflict with dev and without work for weeks, or waiting): #3036, #6319, #6220, #6283.
+- Our own PRs (#7939 #8114 #8144 #8120 #8160 #7417 #8104 #8147 …): stay out of their hunks; if the same lines are needed, say so in the VERDICT
+  ("on top of #N") and still write the change on a branch above that PR's head.
+- Active PRs of others that count: #7528 #7911 #8046 #8072 #8101 #8102 #8111 #8113 #8156 #8157.
