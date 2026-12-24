@@ -90,10 +90,17 @@ void main() => runActionProbe([
     'settings switch per-book',
     setup: (c) async {
       await inSettings(c, 'כתב');
+      await Scrollable.ensureVisible(
+        c.tester.element(_perBookSwitch()),
+        alignment: 0.5,
+      );
+      await c.settle();
       _perBookWas =
           (c.tester.widget(_perBookSwitch()) as SettingsSwitchTile).value;
     },
-    act: (c) => c.tap(_perBookSwitch()),
+    act: (c) => c.tap(
+      find.descendant(of: _perBookSwitch(), matching: find.byType(Switch)),
+    ),
     expect: (c) => find.byWidgetPredicate(
       (w) =>
           w is SettingsSwitchTile &&
