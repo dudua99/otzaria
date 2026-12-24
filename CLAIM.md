@@ -3,3 +3,11 @@ time: 2026-12-24T23:20:05Z
 worker: 99-U8
 instructions: WORKER.md + notes/btn-tools1b.md + notes/round24.md + notes/btn.md section 0
 plan: C1 calendar top bar rebuild on day click; measure
+wip: wip/fix-btn-tools1b 3df6f3e
+instructions: WORKER.md + notes/btn-tools1b.md + notes/round24.md + notes/btn.md section 0
+done so far:
+- read calendar_screen.dart BlocBuilder (300) + CalendarTopBar call; read calendar_top_bar.dart build/didUpdateWidget/_withClose
+- closure inventory + proposed change + test list: HANDOVER.md in wip/fix-btn-tools1b (print button captures the screen's old state = the #8207 trap)
+- #8113 touches calendar_screen.dart only at lines 9 and 858-885
+interrupted: 2026-12-24T23:21:29Z the run's 3-hour budget ended (worker 99-U8 did btn-settings1 first); nothing implemented
+next: implement the change in calendar_top_bar.dart per HANDOVER.md on perf/calendar-topbar-btn-tools1b from upstream/dev, tests 1-5, then measure 'calendar select day' 5+5 normal/weak
