@@ -15,3 +15,10 @@ done so far:
 - own tests written (/tmp only so far): callbacks of non-rebuilt item (ctx menu close-left, middle click, click index, ctrl click, dark multi-select); pictures 20 states
 next: real-app probe running (/tmp/w/pmeasure.sh: normal 5+5, weak 3+3, tabs_test.dart from prbody); then run own tests base vs branch, write prbody/btn-tabs2-qa
 heartbeat: 2026-12-24T15:42:24Z (loop)
+heartbeat: 2026-12-24T15:45:50Z
+wip: wip/qa-btn-tabs2 (pictures sha, own tests, measure script)
+done so far (add):
+- related base: 1,100 pass / 2 fail (exactly the 2 verification tests) + fixture load error; branch 1,102 / 0
+- 20 strip pictures dev = branch byte-identical (widget renders, sha256 in wip)
+- QA commit 168c68a7e pushed to perf/tab-switch-rebuilds-btn-tabs2: +2 tests (context menu close-after, middle click, click index, Ctrl click on a NOT rebuilt item)
+next: wait /tmp/w/pmeasure.sh (normal 5+5, weak 3+3), summarize with summ.py from prbody/btn-tabs2-fix, write prbody/btn-tabs2-qa
