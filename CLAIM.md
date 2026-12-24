@@ -17,3 +17,5 @@ next: probe BEFORE (git stash the lib fix in the probe worktree) normal 5 + weak
 heartbeat: 2026-12-24T11:40:47Z (loop)
 heartbeat: 2026-12-24T11:55:49Z (loop)
 progress 2026-12-24T11:59:48Z: wip 00e6d84; after-normal done (line click 1605 widgets, was 3215). before-normal running (lib fix reverted in /home/user/wA, fixed copy /tmp/gh/tsm_fixed.dart). next: weak 3+3 launches line click with frame build-sum log; prbody.
+interrupted: 2026-12-24T12:45Z the 5-hour usage limit stopped the run (12:04Z), its container is gone
+next: read the HANDOVER paragraph in notes/btn-areas.md (end) (cloud-notes), then continue with what it lists as left
