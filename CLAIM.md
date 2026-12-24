@@ -25,3 +25,4 @@ done so far:
 - normal dev_1 + comb_1 TSV pushed to wip (qa-btn-search2/); first search פרוזבול cold content 3,764 -> 2,195 ms, warm 2,303 -> 1,285
 - format/analyze clean on the 8 changed files; ui_lint --check ok
 running: /root/probe_run2.sh (wip qa-btn-search2/probe_run2.sh): normal dev_2..comb_3, then weak x3 on 4 actions; suites (comb then dev)
+heartbeat: 2026-12-24T18:53:14Z (loop)
