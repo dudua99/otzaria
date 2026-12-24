@@ -475,10 +475,10 @@ class BookGridItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    int? linkPointer;
     int? innerPointer;
     PointerDownEvent? down;
-    Widget card = AppCard(
+    int? linkPointer;
+    final card = AppCard(
       onTap: onBookClickCallback,
       focusNode: focusNode,
       requestFocusOnTap: true,
@@ -529,8 +529,9 @@ class BookGridItem extends StatelessWidget {
         ),
       ),
     );
-    if (onPressUp case final onPressUp?) {
-      card = Listener(
+    final pressable = switch (onPressUp) {
+      null => card,
+      final onPressUp => Listener(
         onPointerDown: (event) => down = event,
         onPointerUp: (event) {
           final d = down;
@@ -544,9 +545,9 @@ class BookGridItem extends StatelessWidget {
           }
         },
         child: card,
-      );
-    }
-    if (onBookDoubleTap == null) return card;
+      ),
+    };
+    if (onBookDoubleTap == null) return pressable;
     return RawGestureDetector(
       gestures: {
         _BookCardDoubleTapRecognizer:
@@ -561,7 +562,7 @@ class BookGridItem extends StatelessWidget {
                 },
             ),
       },
-      child: card,
+      child: pressable,
     );
   }
 }

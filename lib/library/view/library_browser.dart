@@ -2173,10 +2173,10 @@ class _LibraryBrowserState extends State<LibraryBrowser>
               (p.previewBook != c.previewBook) &&
               (p.previewBook == book || c.previewBook == book),
           builder: (ctx, libState) => _PressedLook(
-            pressed: _pressedBook,
-            book: book,
-            previewBook: libState.previewBook,
-            builder: (shown) => ListenableBuilder(
+            _pressedBook,
+            book,
+            libState.previewBook,
+            (shown) => ListenableBuilder(
               listenable: _selection,
               builder: (ctx, _) {
                 final isPreviewed =
@@ -4080,12 +4080,7 @@ class _BookPointerActivationState extends State<_BookPointerActivation> {
 
 /// בונה את הכרטיס מחדש רק כשמראה "נבחר" שלו משתנה ([pressed] או [previewBook]).
 class _PressedLook extends StatefulWidget {
-  const _PressedLook({
-    required this.pressed,
-    required this.book,
-    required this.previewBook,
-    required this.builder,
-  });
+  const _PressedLook(this.pressed, this.book, this.previewBook, this.builder);
 
   final ValueListenable<Book?> pressed;
   final Book book;
@@ -4108,14 +4103,7 @@ class _PressedLookState extends State<_PressedLook> {
   @override
   void initState() {
     super.initState();
-    widget.pressed.addListener(_changed);
-  }
-
-  @override
-  void didUpdateWidget(_PressedLook oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    oldWidget.pressed.removeListener(_changed);
-    widget.pressed.addListener(_changed);
+    widget.pressed.addListener(_changed); // תמיד אותו [_pressedBook]
   }
 
   @override
