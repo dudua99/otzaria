@@ -3037,7 +3037,11 @@ class _CombinedViewState extends State<CombinedView> {
         ) ||
         !identical(previous.state.tableOfContents, state.tableOfContents) ||
         !identical(previous.state.loadedLineFlags, state.loadedLineFlags) ||
-        shouldRebuildIgnoringSelection(previous.state, state)) {
+        shouldRebuildIgnoringSelection(
+          previous.state,
+          // חלונית הצד משנה רק את הרוחב; הפריטים מתאימים את עצמם בפריסה.
+          state.copyWith(showLeftPane: previous.state.showLeftPane),
+        )) {
       _readerItems.clear();
     }
     _readerItemsInputs = (
