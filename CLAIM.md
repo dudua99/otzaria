@@ -22,3 +22,4 @@ next: after-normal on wip head (same command), weak before/after, related tests 
 heartbeat: 2026-12-24T15:34:44Z (loop)
 progress 2026-12-24T15:40:35Z: normal before/after done (5 launches each, m/ here). open nav panel: rebuilds 15,756 -> 12,614 (-20%; SmartTextWidget 204->5, ReaderLineBlock 198->0), ui_cpu 751->607 ms (-19%), reaction 114->109 (noise). toc jump unchanged (13,431).
 running: after-weak (nav2 build = branch lib). next: before-weak (revert lib in nav2, rebuild), related tests branch vs base, 'open commentary panel' (commentary_test.dart) before/after = also a reader width change.
+heartbeat: 2026-12-24T15:49:46Z (loop)
