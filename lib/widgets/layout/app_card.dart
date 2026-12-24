@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:otzaria/theme/theme_exports.dart';
 
 /// גוון הרקע של [AppCard]. הטקסט והאייקונים בתוכו מקבלים את צבע ה־on התואם.
@@ -30,6 +31,8 @@ class AppCard extends StatelessWidget {
     super.key,
     required this.child,
     this.onTap,
+    this.onSecondTap,
+    this.secondTapAllowed,
     this.focusNode,
     this.onFocusChange,
     this.requestFocusOnTap = false,
@@ -44,6 +47,8 @@ class AppCard extends StatelessWidget {
   const AppCard.section({super.key, required this.children})
     : child = null,
       onTap = null,
+      onSecondTap = null,
+      secondTapAllowed = null,
       focusNode = null,
       onFocusChange = null,
       requestFocusOnTap = false,
@@ -79,6 +84,11 @@ class AppCard extends StatelessWidget {
   final Widget? child;
   final List<Widget>? children;
   final VoidCallback? onTap;
+
+  /// [onTap] כבר בלחיצה הראשונה, וזה בשנייה של אותה סדרה (SerialTapGestureRecognizer:
+  /// החזקה, ביטול, גרירה וכפתורים — של Flutter). [secondTapAllowed] בוחר לחיצות.
+  final VoidCallback? onSecondTap;
+  final bool Function(PointerDownEvent event)? secondTapAllowed;
   final FocusNode? focusNode;
   final ValueChanged<bool>? onFocusChange;
 
@@ -163,6 +173,25 @@ class AppCard extends StatelessWidget {
           },
         );
       }
+      if (onSecondTap case final onSecondTap?) {
+        content = RawGestureDetector(
+          behavior: HitTestBehavior.opaque,
+          gestures: {
+            _SerialTap: GestureRecognizerFactoryWithHandlers<_SerialTap>(
+              _SerialTap.new,
+              (recognizer) => recognizer
+                ..allow = secondTapAllowed
+                ..onSerialTapUp = (details) {
+                  if (details.count == 2) return onSecondTap();
+                  if (details.count > 1) return;
+                  if (requestFocusOnTap) cardFocusNode.requestFocus();
+                  onTap!();
+                },
+            ),
+          },
+          child: content,
+        );
+      }
       return Material(
         color: color,
         surfaceTintColor: Colors.transparent,
@@ -219,4 +248,15 @@ class AppCard extends StatelessWidget {
       child: ClipRRect(borderRadius: resolvedRadius, child: content),
     );
   }
+}
+
+class _SerialTap extends SerialTapGestureRecognizer {
+  bool Function(PointerDownEvent event)? allow;
+
+  // כמו ה-InkWell: רק הכפתור הראשי (המזהה הזה מקבל כל כפתור).
+  @override
+  bool isPointerAllowed(PointerDownEvent event) =>
+      event.buttons == kPrimaryButton &&
+      (allow?.call(event) ?? true) &&
+      super.isPointerAllowed(event);
 }
