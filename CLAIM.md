@@ -17,3 +17,4 @@ heartbeat: 2026-12-24T19:25:50Z m1 done (wip m1/); weak series 4+4 running /tmp/
 heartbeat: 2026-12-24T19:39:34Z weak series 3/8
 heartbeat: 2026-12-24T19:50:58Z weak series 6/8
 heartbeat: 2026-12-24T20:06:08Z weak done (wip mw/); idle pair running /tmp/w/mi
+done: prbody/btn-search3-qa c25818a (2026-12-24T20:28:07Z) NOT READY: priority inversion (search during commit 19.0 s vs 3.1 s at UI 100% on one core); corrections nice-19 + nightly fmt applied in PATCH files.
