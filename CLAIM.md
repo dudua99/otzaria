@@ -20,3 +20,4 @@ progress 2026-12-24T22:05:07Z:
 - probe: env + library ready; running /tmp/w/probe/run.sh (readerb2_test.dart 'links submenu,commentators submenu', --count-builds) base normal first
 next: probe base/branch normal (+weak if time), then prbody/btn-links-fix (VERDICT likely PARTIAL: widgets still O(N) placeholders)
 heartbeat: 2026-12-24T22:16:12Z (loop; probe setup/build running)
+heartbeat: 2026-12-24T22:34:42Z (loop; probe runs)
