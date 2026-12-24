@@ -24,3 +24,4 @@ done so far:
 - suites: branch 9602/38skip/2fail (root perms, fail on dev too); dev+branch tests 9572/38/25
 - real-app env ready (/tmp/w), harness phases setup|safemode|disable|restart; first build running (~20 min)
 next: run 4 phases, push qa-shots/7883t-real + prbody/7883t-qa
+heartbeat: 2026-12-24T01:13:10Z real app: setup phase OK; running safemode/disable/restart
