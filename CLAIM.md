@@ -13,3 +13,10 @@ done so far:
 next: 1) weak run of the same scenario (--cpu weak --runs 5 --no-build); 2) take apart 'open tikkun korim' (who calls getDryBaseline 2,716 times: lib/tools/tikkun_korim/view/widgets/reader_row.dart / engine/line_paginator.dart); 3) add typing actions in each search field (aramaic, acronyms, biographies) + shamor zachor book detail + tikkun export; 4) read all 92 files into FILES.tsv, ACTIONS.tsv rows for the 143 handlers.
 
 resumed: 2026-12-24T22:36:33Z same worker 99-U9 continues (the interrupted line above is void) until ~23:15Z; running weak probe
+
+interrupted: 2026-12-24T22:51:25Z run time budget of worker 99-U9 ended (planned stop). Take over normally.
+wip: wip/fix-btn-tools2 7dea418b8 (btn-tools2/: FILES.tsv, tools2_test.dart, dev-normal.tsv, dev-weak.tsv, TABLE-normal.md, TABLE-weak.md, s.py, run1.sh/run2.sh)
+done so far (adds to the list above):
+- weak, 3 launches x (cold + 2 warm), dev 6bd20bed1: open tikkun korim max frame build 373 (cold) / 388 (warm) ms, ui_block 451/573 ms, content 939/245 ms = OVER budget (main candidate). Others: shamor zachor build 120/42, aramaic 107/81, acronyms 18/55, biographies 42/24 ms (ui_block 98-397, partly software raster/llvmpipe; see notes/btn.md 113/131).
+- lead for tikkun korim: 18,996 widgets built on open, 2,716 RenderParagraph.getDryBaseline (dry-baseline path of RenderFlex, flex.dart 978/1061 in Flutter 3.50.1). Baseline Rows: reader_row.dart:524, stam_word.dart:250. Who requests dry layout is NOT found yet: a stack print in box.dart getDryBaseline did not fire in test/tools/tikkun_korim/view/reader_page_test.dart -> try tikkun_korim_screen_test.dart or the real app (local SDK patch, never committed).
+next: 1) find the dry-layout caller (see above) and whether all 2 columns x all rows of the page are built at open (StamWord 678 + NikudWord 678 = one page?); 2) typing actions in the 3 search fields; 3) read all 92 files into FILES.tsv + ACTIONS.tsv for the 143 handlers.
