@@ -8,3 +8,5 @@ plan: static stream PluginRegistryRepository.closedByUser (pluginId + source rep
 next: write failing tests (a-f) then implement; wip/fix-7883u
 progress 2026-12-24T02:57:26Z: implementation done on local branch (wip/fix-7883u has lib part c1d7b5e3e). closedByUser stream + closeTabsOfPluginClosedByUser(closed, tabs:, plugins:, workspaces:) in open_tool_tab.dart; tests updated: 8 related files 100/100 pass; new tests a,b,c,d,e,f added.
 next: verify new tests fail on ce1425b0a, make 2 commits (tests, fix) on fix/close-disabled-plugin-tabs-7883 (fast-forward), run wider suites, push, prbody/7883u-fix
+progress 2026-12-24T03:01:41Z: pushed fix/close-disabled-plugin-tabs-7883 @ 862517bac (tests 382714566 + fix). analyze clean, ui_lint ok, format ok. Running suites: flutter test -j 2 test/plugins test/tools test/tabs test/workspaces test/navigation test/settings/services/backup_service_test.dart on branch and on base ce1425b0a.
+next: compare counts, write prbody/7883u-fix
