@@ -1,5 +1,16 @@
 // QA of btn-nav2: side panes open/close/drag, weak interleaved.
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otzaria/settings/engine/settings_bloc.dart';
+import 'package:otzaria/settings/engine/settings_event.dart'
+    show UpdateTextMaxWidth;
+import 'package:otzaria/text_book/bloc/text_book_event.dart';
+import 'package:otzaria/text_display/models/text_display_profile.dart';
+import 'package:otzaria/text_display/models/text_display_slot.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
@@ -48,18 +59,153 @@ Future<void> _nav(ProbeContext c, bool open) async {
   await c.settle();
 }
 
+bool _commShown() => find.byType(TabbedCommentaryPanel).evaluate().isNotEmpty;
+
 Future<void> _comm(ProbeContext c, bool open) async {
-  final s = _loaded(c);
-  if (s != null && s.showSplitView != open) {
+  if (_commShown() != open) {
     await c.tap(
       open ? find.byTooltip('הצג מפרשים') : find.byTooltip('סגור חלונית'),
     );
   }
-  await c.waitFor(() => _loaded(c)?.showSplitView == open, 'comm $open');
+  await c.waitFor(() => _commShown() == open, 'comm $open');
   await c.settle();
 }
 
+final _pixDir = Platform.environment['PIX_DIR'] ?? '/tmp/pix';
+int _shotNo = 0;
+
+/// Writes the app's frame as raw RGBA (w, h in the name) — compared by pixel
+/// count only.
+Future<void> _shot(ProbeContext c, String name) async {
+  await c.settle();
+  await Future<void>.delayed(const Duration(milliseconds: 800));
+  await c.settle();
+  await WidgetsBinding.instance.endOfFrame;
+  final rv = RendererBinding.instance.renderViews.first;
+  final layer = rv.debugLayer! as OffsetLayer;
+  final image = await layer.toImage(Offset.zero & rv.size);
+  final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+  Directory(_pixDir).createSync(recursive: true);
+  final n = (_shotNo++).toString().padLeft(2, '0');
+  File('$_pixDir/$n-$name-${image.width}x${image.height}.rgba')
+      .writeAsBytesSync(bytes!.buffer.asUint8List());
+  probeLog('shot $n-$name');
+}
+
+Future<void> _drag(ProbeContext c, double total) async {
+  final handle = c.tester.widget<ResizableDragHandle>(
+    find
+        .descendant(
+          of: find.byType(AdaptiveSidePane),
+          matching: find.byType(ResizableDragHandle),
+        )
+        .first,
+  );
+  handle.onDragStart?.call();
+  final step = total / 10;
+  for (var i = 0; i < 10; i++) {
+    handle.onDragDelta?.call(step);
+    await Future<void>.delayed(const Duration(milliseconds: 16));
+  }
+  handle.onDragEnd?.call();
+  await c.settle();
+}
+
+SettingsBloc _settings(ProbeContext c) => c.appContext.read<SettingsBloc>();
+
+Future<void> _maxWidth(ProbeContext c, double v) async {
+  _settings(c).add(UpdateTextMaxWidth(v));
+  await c.waitFor(() => _settings(c).state.textMaxWidth == v, 'width $v');
+  await c.settle();
+}
+
+Future<void> _pixBook(ProbeContext c, String title, String tag) async {
+  for (final w in const [0.0, 700.0]) {
+    await _maxWidth(c, w);
+    await _book(c, title);
+    await _comm(c, false);
+    await _nav(c, false);
+    final t = '$tag-w${w.toInt()}';
+    await _shot(c, '$t-closed');
+    await _nav(c, true);
+    await _shot(c, '$t-open');
+    await _drag(c, 80);
+    await _shot(c, '$t-drag1');
+    await _drag(c, -200);
+    await _shot(c, '$t-drag2');
+    // the width setting changed while the pane is open
+    await _maxWidth(c, w == 0 ? 700 : 0);
+    await _shot(c, '$t-setting-open');
+    await _nav(c, false);
+    await _shot(c, '$t-setting-closed');
+    await _maxWidth(c, w);
+    await _shot(c, '$t-closed2');
+    // split view: commentary + nav pane
+    await _comm(c, true);
+    await _shot(c, '$t-comm');
+    await _nav(c, true);
+    await _shot(c, '$t-comm-nav');
+    await _drag(c, 120);
+    await _shot(c, '$t-comm-nav-drag');
+    await _nav(c, false);
+    await _shot(c, '$t-comm-navclosed');
+    await _comm(c, false);
+    await _shot(c, '$t-final');
+  }
+  await _maxWidth(c, 0);
+}
+
+/// Stale lines: change things while the pane is open, close it, and compare
+/// with a fresh reader that got the same changes with the pane closed.
+Future<void> _stale(ProbeContext c, bool paneOpen, String tag) async {
+  await _maxWidth(c, 0);
+  await _book(c, 'בראשית');
+  await _comm(c, false);
+  await _nav(c, paneOpen);
+  final bloc = (c.tabs.state.currentTab! as TextBookTab).bloc;
+  final line = _loaded(c)!.visibleIndices.skip(2).first;
+  bloc.add(const UpdateFontSize(30));
+  await c.settle();
+  bloc.add(
+    const ApplyDisplayPatch(
+      target: TextTarget.body,
+      patch: TextDisplayPatch(nikud: MarkVisibility.hide),
+    ),
+  );
+  await c.settle();
+  bloc.add(const ApplyMarkHighlight(highlightText: 'הארץ'));
+  await c.settle();
+  bloc.add(UpdateCommentators(const ['רש"י על בראשית']));
+  await c.settle();
+  bloc.add(HighlightLine(line));
+  await c.settle();
+  await _nav(c, false);
+  await _shot(c, '$tag-after');
+  // undo for the next steps
+  bloc.add(
+    const ApplyDisplayPatch(
+      target: TextTarget.body,
+      patch: TextDisplayPatch(nikud: MarkVisibility.show),
+    ),
+  );
+  await c.settle();
+}
+
+final _pix = ProbeAction(
+  'pix',
+  setup: (c) async {
+    await _pixBook(c, 'בראשית', 'gen');
+    await _pixBook(c, 'ברכות', 'ber');
+    await _pixBook(c, 'שולחן ערוך, אורח חיים', 'oc');
+    await _stale(c, true, 'stale-pane');
+    await _stale(c, false, 'stale-fresh');
+  },
+  act: (c) async {},
+  expect: (c) => find.byType(NavPanelToggleButton),
+);
+
 final actions = <ProbeAction>[
+  _pix,
   ProbeAction(
     'open nav panel',
     setup: (c) async {
@@ -78,7 +224,8 @@ final actions = <ProbeAction>[
       await _nav(c, true);
     },
     act: (c) => c.tap(find.byType(NavPanelToggleButton)),
-    expect: (c) => _loaded(c)?.showLeftPane == false &&
+    expect: (c) =>
+        _loaded(c)?.showLeftPane == false &&
             find.byType(TocViewer).evaluate().isEmpty
         ? find.byType(NavPanelToggleButton)
         : _never(),
@@ -126,10 +273,7 @@ final actions = <ProbeAction>[
       await _comm(c, true);
     },
     act: (c) => c.tap(find.byTooltip('סגור חלונית')),
-    expect: (c) => _loaded(c)?.showSplitView == false &&
-            find.byType(TabbedCommentaryPanel).evaluate().isEmpty
-        ? find.byType(NavPanelToggleButton)
-        : _never(),
+    expect: (c) => !_commShown() ? find.byType(NavPanelToggleButton) : _never(),
   ),
 ];
 
