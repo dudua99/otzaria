@@ -27,3 +27,4 @@ heartbeat: 2026-12-24T13:45:06Z normal 3+3 launches done (work/*.tsv); BODY temp
 heartbeat: 2026-12-24T13:55:39Z normal base 4 / wt 3-4 launches; note: base launches 1-2 and wt launch 1 overlapped the related-suite run (CPU contention): summ.py SKIPA=1,2 SKIPB=1 for the clean subset
 heartbeat: 2026-12-24T14:07:29Z normal 5+5 done (work/normal-all.md, normal-clean.md). wins 15/40 tabs; 3 tabs: rebuilds -20%, time flat, cold sample ambiguous -> dedicated A/B 'switch tab 3' after weak. weak 3+3 running.
 heartbeat: 2026-12-24T14:23:37Z weak 3+3 done (work/weak.md). running /root/scen/after.sh: A/B 'switch tab 3' 4+4 normal, then q3 (work/tabs3_test.dart: move/pin/side by side, 15 tabs) 3+3
+heartbeat: 2026-12-24T14:35:06Z A/B switch tab 3 4+4 done: no regression (work/normal-ab3.md); q3 running; next: write prbody
