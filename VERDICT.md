@@ -1,7 +1,8 @@
 IN PROGRESS
-ענף: test/audit-ta7, ראש b9bef6ff2 (קומיט אחד על upstream/dev 82a2d5085).
+ענף: test/audit-ta7, ראש b9bef6ff2 (קומיט אחד על upstream/dev 82a2d5085; מתמזג בלי התנגשות עם upstream/dev 8e3de824c).
 כותרת מוצעת לקטע: בדיקות צורת הדף: חיזוק בדיקת מקש הרווח
 תיקייה: tzurat_hadaf — בדיקה אחת חוזקה (talmud_daf_view_test); 5 בדיקות חדשות אחרות מ-dev (printing/shaped_text, tzurat_hadaf) נשארו.
 אימות: test/tzurat_hadaf בסיס 672/0/8 = ענף 672/0/8; כיסוי 0 אבד / 0 נוסף; analyze/format נקיים; רק test/.
-למה IN PROGRESS: כל קובצי התחום ביומן, אך ארבעה מהם רשומים skipped בגלל PR פתוח (link_anchor_markers_test ו-commentary_print_markers_test — #7669; commentator_name_matching_test — #3442/#6554; printing_screen_export_profile_test — #6368/#6385), כמו ta10.
+25.12 (T2): נבדקו 10 קבצי בדיקה חדשים מ-dev (book_common, bookmarks, pdf_book, printing) ו-15 קבצים עם בדיקות חדשות מאז 82a2d5085 — כולם נשארו, אין קומיט חדש.
+למה IN PROGRESS: ארבעה קבצים בתחום עדיין חסומים על ידי PR פתוח (נבדק 25.12, 39 PR פתוחים): link_anchor_markers_test ו-commentary_print_markers_test — #7669; commentator_name_matching_test — #8224; printing_screen_export_profile_test — #3036.
 החלטה לרכז: CLOSE ta7 ב-QUEUE.md (והענף מוכן ל-QA כפי שהוא), או לחכות ל-PR-ים האלה.
