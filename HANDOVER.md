@@ -1,0 +1,5 @@
+btn-readerA3 — HANDOVER (worker 00-W6, 25.12, run budget ended). No branch, no commit.
+Base: upstream/dev 6e64afe72 (WITHOUT btn-readerA2's menu fix). Probe: perf/action-probe-btn files untracked in the worktree.
+Done: a3_test.dart = a2_test.dart + 'copy paragraph' + 'note from menu' (finder: find.text('הערה').last). 1 launch normal, --warm 2 --count-builds: ACTIONS-A3.tsv (r1-r3), raw TSV + probe-log.txt.
+FILES.tsv: + commentary_copy_guard.dart, commentary_selection.dart read (fine); combined_book_screen.dart ranges 1890-1990, 2060-2135, 2277-2300 added.
+Next: (1) highlight (selection + "הדגשה"/color row) and dictionary entry need a text selection first: drag-select in setup (see a2 'select drag' of btn-readerA), then right click; (2) page up/down: keyboard keys fail in the probe (LiveWidgetController) -> measure via the scroll-bar page click or call the shortcut Action directly; (3) continue FILES.tsv from lib/book_common/selection/selected_text_restore.dart (994 lines); (4) weak numbers (probe >= 68c650bb3) for any action that looks over budget; nothing measured so far is over budget on normal.

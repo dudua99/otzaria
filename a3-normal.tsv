@@ -1,0 +1,13 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	47.5	context menu	cold	0	142.7	239.2		55.0	4	4	4		3460.0	847.8	10172	68	49823	15299		55.0	71.1	42.3	7.1	0.0	1433.3	21.4	131.7	0
+normal	1	47.5	context menu	warm	1	130.3	201.4		34.6	4	4	4		3100.0	844.6	0	0	48325	14611		34.6	306.0	9.4	3.8	0.0	1334.9	18.0	119.0	0
+normal	1	47.5	context menu	warm	2	108.6	175.5		28.3	4	4	4		3000.0	846.6	0	0	48171	14549		28.3	274.4	5.5	3.3	0.0	1360.2	15.6	92.0	0
+normal	1	47.5	context menu	builds	3	109.5	185.4		49.0	4	4	4	2348	3100.0	846.4	0	0	48300	14604		49.0	422.6	18.0	27.2	0.0	1352.6	20.7	117.7	0
+normal	1	47.5	copy paragraph	cold	0	156.1	228.6		30.7	3	3	3		2880.0	844.7	0	0	48375	14666		30.7	88.2	3.9	14.0	0.0	1348.3	1.6	100.2	0
+normal	1	47.5	copy paragraph	warm	1	113.1	197.3		40.5	3	3	3		2690.0	844.8	0	0	48256	14645		40.5	154.8	8.4	14.5	0.0	1289.1	1.4	96.0	0
+normal	1	47.5	copy paragraph	warm	2	166.9	226.3		62.9	3	3	3		2890.0	846.3	0	0	48360	14682		62.9	64.9	15.6	28.5	0.0	1255.7	1.9	86.5	0
+normal	1	47.5	copy paragraph	builds	3	156.2	230.6		20.4	3	3	3	178	2850.0	844.3	0	0	48423	14700		20.4	22.4	17.4	0.1	0.0	1275.8	1.5	85.1	0
+normal	1	47.5	note from menu	cold	0				0.0	0	0	0		20.0	854.6	0	0	227	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	4.7	0.0	0.0	0
+normal	1	47.5	note from menu	warm	1				0.0	0	0	0		20.0	852.2	0	4	227	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	4.4	0.0	0.0	0
+normal	1	47.5	note from menu	warm	2				0.0	0	0	0		20.0	849.4	0	0	229	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	5.3	0.0	0.0	0
+normal	1	47.5	note from menu	builds	3				0.0	0	0	0	0	20.0	854.6	0	0	227	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	5.2	0.0	0.0	0

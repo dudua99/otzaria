@@ -1,0 +1,5 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	48.3	note from menu	cold	0	108.7	108.7		60.5	36	36	36		15120.0	842.5	0	24	46048	14000		60.5	548.6	10.3	14.0	0.0	1379.7	10.9	195.9	0
+normal	1	48.3	note from menu	warm	1	107.6	107.6		26.1	35	35	35		14410.0	847.6	0	0	46523	14179		26.1	416.0	3.4	1.4	0.0	1342.7	13.7	144.9	0
+normal	1	48.3	note from menu	warm	2	121.3	121.3		44.7	35	35	35		14400.0	853.4	0	0	45989	13969		44.7	507.9	10.3	14.0	0.0	1326.3	15.2	167.5	0
+normal	1	48.3	note from menu	builds	3	105.5	105.5		27.0	36	36	36	3308	14060.0	852.8	0	0	46417	14164		27.0	13200.2	3.3	0.9	0.0	1312.4	19.6	145.6	0
