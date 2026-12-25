@@ -192,3 +192,6 @@ Group verified: test/audit-ta5 498ccfd1c, coverage 0 lines lost, analyze/format 
 
 T2 18.12 18:52Z: CLAIM — T2 audits the freed file test/utils/highlight_primed_cache_test.dart (no open PR touches it; notes/testaudit-openprs-fresh.txt). Others: skip.
 test/utils/highlight_primed_cache_test.dart | kept (candidates only, file read-only) | T2 18.12 full read (4), freed file: CANDIDATE REMOVE-DUP ':44 הזנה חוזרת אחרי null נכנסת לתוקף' ⊂ ':102 הבאה שנכשלה…' (same sequence null → later pattern used) — mutation (store a never-matching entry when compiled == null) caught by remaining :24 + :102; CANDIDATE REMOVE-DUP ':79 תבנית מוזנת תקינה קודמת ל-fallback' ⊂ ':102' last highlight ('שלום' primed over 'ברכה' fallback) — mutation 'primed != null && false' in _resolveHighlightPattern caught by :102. Not changed: file is still on notes/testaudit-openprs.txt (coordinator may lift). 4/0 on dev.
+
+## RUN T1 25.12 (ledger restored from archive/deleted-branches-2026-12-23; 3 new dev files, upstream/dev 8e3de824c)
+CLAIM T1 25.12: test/utils/file/cfb_fixtures.dart test/utils/file/docx_golden_fixtures.dart test/utils/text/search_invisibles_test.dart — auditing now
