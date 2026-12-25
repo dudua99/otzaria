@@ -1,0 +1,13 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	40.6	print dialog open	cold	0	77.5	1104.3	2462.1	32.9	14	14	14		4630.0	926.1	344	568	7640	2492		32.9	43.9	29.3	0.0	0.0	252.5	15.0	141.8	0
+normal	1	40.6	print dialog open	warm	1	75.7	992.9	1466.1	24.6	13	13	13		4350.0	968.7	0	496	4449	1529		24.6	184.5	2.5	5.0	0.0	201.1	6.3	107.9	0
+normal	1	40.6	print dialog open	warm	2	79.0	1024.0	1503.7	31.1	13	13	13		4200.0	1025.3	0	488	4589	1577		31.1	111.4	15.4	2.0	0.0	203.8	6.7	107.6	0
+normal	2	42.4	print dialog open	cold	0	90.0	1229.0	1978.0	29.9	14	14	14		5030.0	942.8	0	492	5937	1979		29.9	912.6	7.7	0.9	0.0	280.3	14.5	140.4	0
+normal	2	42.4	print dialog open	warm	1	76.4	942.9	3570.0	27.6	13	13	13		4380.0	985.1	0	472	11147	3593		27.6	615.8	2.9	3.4	0.0	304.9	11.7	109.1	0
+normal	2	42.4	print dialog open	warm	2	88.5	1085.2	1886.0	34.8	14	14	14		4570.0	1005.2	0	464	5543	1876		34.8	382.9	2.8	4.1	0.0	232.5	11.7	112.9	0
+normal	3	41.5	print dialog open	cold	0	87.2	1163.6	2511.9	44.9	14	14	14		4790.0	919.3	0	488	7785	2542		44.9	962.8	11.7	14.1	0.0	281.9	15.5	159.7	0
+normal	3	41.5	print dialog open	warm	1	73.9	1047.0	2140.0	45.9	13	13	13		4310.0	984.1	0	424	6488	2156		45.9	647.8	2.7	12.7	0.0	240.7	7.8	109.1	0
+normal	3	41.5	print dialog open	warm	2	75.5	1042.4	2117.8	39.3	14	14	14		4590.0	1007.6	0	480	6452	2155		39.3	628.7	2.9	5.9	0.0	240.6	6.7	110.9	0
+normal	4	42.4	print dialog open	cold	0	81.8	1153.6	1615.3	37.8	14	14	14		4790.0	927.4	0	484	4731	1585		37.8	957.2	2.9	4.2	0.0	230.9	14.5	150.4	0
+normal	4	42.4	print dialog open	warm	1	79.1	989.5	2977.7	33.0	13	13	13		4390.0	969.2	0	452	9157	2978		33.0	470.6	2.8	0.1	0.0	267.3	10.4	113.8	0
+normal	4	42.4	print dialog open	warm	2	71.8	1051.3	1848.1	25.9	13	13	13		4320.0	1021.7	0	452	5557	1883		25.9	725.9	2.8	0.0	0.0	233.9	11.0	121.7	0
