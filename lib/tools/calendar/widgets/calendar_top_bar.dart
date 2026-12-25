@@ -488,13 +488,124 @@ class _CalendarTopBarState extends State<CalendarTopBar>
     );
   }
 
-  /// עוטף פעולה כך שאם החיפוש פתוח — יסגר לפני הפעולה
-  VoidCallback _withClose(VoidCallback action) {
-    if (!widget.isJumpToDateSearchOpen) return action;
-    return () {
-      widget.onCloseJumpToDateSearch();
-      action();
-    };
+  /// סוגר את החיפוש אם הוא פתוח, ואז מפעיל את הפעולה של ה-widget הנוכחי:
+  /// הכפתורים שמורים ([_buttons]), ופעולה שנלכדה הייתה רואה יום ישן.
+  VoidCallback _withClose(VoidCallback Function() action) => () {
+    if (widget.isJumpToDateSearchOpen) widget.onCloseJumpToDateSearch();
+    action()();
+  };
+
+  /// בחירת יום לא משנה את הכפתורים: אותם מופעים חוזרים ולא נבנים מחדש.
+  /// נבנים מחדש רק כשמשתנה אחד מהערכים ב-[_buttonsInputs].
+  Object? _buttonsInputs;
+  late ({Widget prev, Widget next, Widget today, Widget jump}) _dateButtons;
+  late Widget _viewSwitcher;
+  late Widget _trailingActions;
+
+  void _updateButtons(bool isCompact) {
+    final state = widget.state;
+    final inputs = (
+      isCompact,
+      widget.isJumpToDateSearchOpen,
+      widget.isSettingsPanelOpen,
+      widget.isSidePanelVisible,
+      widget.activeSidePanelView,
+      state.calendarView,
+      state.googleCalendarEnabled,
+      state.googleCalendarSyncInProgress,
+      state.googleCalendarSyncError,
+      state.googleCalendarConnected,
+      widget.isOfflineMode,
+    );
+    if (inputs == _buttonsInputs) return;
+    _buttonsInputs = inputs;
+
+    _dateButtons = (
+      prev: BarButton.icon(
+        compact: isCompact,
+        tooltip: 'קודם',
+        icon: FluentIcons.chevron_left_24_regular,
+        onPressed: _withClose(() => widget.onPreviousPeriod),
+      ),
+      next: BarButton.icon(
+        compact: isCompact,
+        tooltip: 'הבא',
+        icon: FluentIcons.chevron_right_24_regular,
+        onPressed: _withClose(() => widget.onNextPeriod),
+      ),
+      today: BarButton.text(
+        text: 'היום',
+        icon: FluentIcons.calendar_today_24_regular,
+        onPressed: _withClose(() => widget.onJumpToToday),
+      ),
+      // כשהחיפוש פתוח — כפתור ה-jump הופך לכפתור סגירה עם אייקון X
+      jump: BarButton.icon(
+        compact: isCompact,
+        tooltip: widget.isJumpToDateSearchOpen
+            ? 'סגור מעבר לתאריך'
+            : 'מעבר לתאריך',
+        icon: widget.isJumpToDateSearchOpen
+            ? FluentIcons.dismiss_24_regular
+            : FluentIcons.calendar_search_20_regular,
+        iconWidget: Icon(
+          widget.isJumpToDateSearchOpen
+              ? FluentIcons.dismiss_24_regular
+              : FluentIcons.calendar_search_20_regular,
+          size: isCompact ? 16 : 20,
+        ),
+        selected: widget.isJumpToDateSearchOpen,
+        onPressed: () => widget.onToggleJumpToDateSearch(),
+      ),
+    );
+    final eventsOpen =
+        widget.isSidePanelVisible &&
+        widget.activeSidePanelView == CalendarSidePanelView.events;
+    final timesOpen =
+        widget.isSidePanelVisible &&
+        widget.activeSidePanelView == CalendarSidePanelView.times;
+    _viewSwitcher = _buildViewSwitcher(state);
+    _trailingActions = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // ב-Builder: הצבעים נקראים מערכת הנושא גם כשהכפתורים שמורים.
+        Builder(builder: _buildGoogleSyncStatus),
+        BarButton.icon(
+          compact: isCompact,
+          tooltip: 'הדפסה',
+          icon: FluentIcons.print_24_regular,
+          onPressed: _withClose(() => widget.onPrint),
+        ),
+        _buildTopBarDivider(isCompact),
+        BarButton.icon(
+          compact: isCompact,
+          tooltip: 'זמנים',
+          icon: timesOpen
+              ? FluentIcons.clock_24_filled
+              : FluentIcons.clock_24_regular,
+          selected: timesOpen,
+          onPressed: _withClose(() => widget.onToggleTimesPanel),
+        ),
+        BarButton.icon(
+          compact: isCompact,
+          tooltip: 'אירועים',
+          icon: eventsOpen
+              ? OtzariaIcons.task_list_square_24_filled
+              : OtzariaIcons.task_list_square_24_regular,
+          selected: eventsOpen,
+          onPressed: _withClose(() => widget.onToggleEventsPanel),
+        ),
+        _buildTopBarDivider(isCompact),
+        BarButton.icon(
+          compact: isCompact,
+          tooltip: 'הגדרות לוח שנה',
+          icon: widget.isSettingsPanelOpen
+              ? FluentIcons.settings_24_filled
+              : FluentIcons.settings_24_regular,
+          selected: widget.isSettingsPanelOpen,
+          onPressed: _withClose(() => widget.onToggleSettingsPanel),
+        ),
+      ],
+    );
   }
 
   Widget _buildInlineSearchField(BuildContext context) {
@@ -628,100 +739,11 @@ class _CalendarTopBarState extends State<CalendarTopBar>
       child: Builder(
         builder: (context) {
           final isCompact = AppDensity.of(context).isCompact;
-
-          // ── כפתורים משותפים ───────────────────────────────────────────────
-          final prevBtn = BarButton.icon(
-            compact: isCompact,
-            tooltip: 'קודם',
-            icon: FluentIcons.chevron_left_24_regular,
-            onPressed: _withClose(widget.onPreviousPeriod),
-          );
-          final nextBtn = BarButton.icon(
-            compact: isCompact,
-            tooltip: 'הבא',
-            icon: FluentIcons.chevron_right_24_regular,
-            onPressed: _withClose(widget.onNextPeriod),
-          );
-          final todayBtn = BarButton.text(
-            text: 'היום',
-            icon: FluentIcons.calendar_today_24_regular,
-            onPressed: _withClose(widget.onJumpToToday),
-          );
-          // כשהחיפוש פתוח — כפתור ה-jump הופך לכפתור סגירה עם אייקון X
-          final jumpBtn = BarButton.icon(
-            compact: isCompact,
-            tooltip: widget.isJumpToDateSearchOpen
-                ? 'סגור מעבר לתאריך'
-                : 'מעבר לתאריך',
-            icon: widget.isJumpToDateSearchOpen
-                ? FluentIcons.dismiss_24_regular
-                : FluentIcons.calendar_search_20_regular,
-            iconWidget: widget.isJumpToDateSearchOpen
-                ? Icon(
-                    FluentIcons.dismiss_24_regular,
-                    size: isCompact ? 16 : 20,
-                  )
-                : Icon(
-                    FluentIcons.calendar_search_20_regular,
-                    size: isCompact ? 16 : 20,
-                  ),
-            selected: widget.isJumpToDateSearchOpen,
-            onPressed: widget.onToggleJumpToDateSearch,
-          );
-          final settingsBtn = BarButton.icon(
-            compact: isCompact,
-            tooltip: 'הגדרות לוח שנה',
-            icon: widget.isSettingsPanelOpen
-                ? FluentIcons.settings_24_filled
-                : FluentIcons.settings_24_regular,
-            selected: widget.isSettingsPanelOpen,
-            onPressed: _withClose(widget.onToggleSettingsPanel),
-          );
-          final eventsBtn = BarButton.icon(
-            compact: isCompact,
-            tooltip: 'אירועים',
-            icon:
-                widget.isSidePanelVisible &&
-                    widget.activeSidePanelView == CalendarSidePanelView.events
-                ? OtzariaIcons.task_list_square_24_filled
-                : OtzariaIcons.task_list_square_24_regular,
-            selected:
-                widget.isSidePanelVisible &&
-                widget.activeSidePanelView == CalendarSidePanelView.events,
-            onPressed: _withClose(widget.onToggleEventsPanel),
-          );
-          final timesBtn = BarButton.icon(
-            compact: isCompact,
-            tooltip: 'זמנים',
-            icon:
-                widget.isSidePanelVisible &&
-                    widget.activeSidePanelView == CalendarSidePanelView.times
-                ? FluentIcons.clock_24_filled
-                : FluentIcons.clock_24_regular,
-            selected:
-                widget.isSidePanelVisible &&
-                widget.activeSidePanelView == CalendarSidePanelView.times,
-            onPressed: _withClose(widget.onToggleTimesPanel),
-          );
-          final printBtn = BarButton.icon(
-            compact: isCompact,
-            tooltip: 'הדפסה',
-            icon: FluentIcons.print_24_regular,
-            onPressed: _withClose(widget.onPrint),
-          );
-          final viewSwitcher = _buildViewSwitcher(state);
-          final trailingActions = Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _buildGoogleSyncStatus(context),
-              printBtn,
-              _buildTopBarDivider(context, isCompact),
-              timesBtn,
-              eventsBtn,
-              _buildTopBarDivider(context, isCompact),
-              settingsBtn,
-            ],
-          );
+          _updateButtons(isCompact);
+          final (prev: prevBtn, next: nextBtn, today: todayBtn, jump: jumpBtn) =
+              _dateButtons;
+          final viewSwitcher = _viewSwitcher;
+          final trailingActions = _trailingActions;
           final dateAreaWidth = state.calendarView == CalendarView.week
               ? _kWeekDateAreaWidth
               : _kMonthDateAreaWidth;
@@ -874,15 +896,20 @@ class _CalendarTopBarState extends State<CalendarTopBar>
     );
   }
 
-  Widget _buildTopBarDivider(BuildContext context, bool isCompact) {
+  Widget _buildTopBarDivider(bool isCompact) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 2),
       child: SizedBox(
         height: isCompact ? 18.0 : 24.0,
-        child: VerticalDivider(
-          width: 9.0,
-          thickness: 1.0,
-          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.32),
+        // ב-Builder: הצבע נקרא מערכת הנושא גם כשהכפתורים שמורים.
+        child: Builder(
+          builder: (context) => VerticalDivider(
+            width: 9.0,
+            thickness: 1.0,
+            color: Theme.of(
+              context,
+            ).colorScheme.outline.withValues(alpha: 0.32),
+          ),
         ),
       ),
     );
@@ -905,7 +932,10 @@ class _CalendarTopBarState extends State<CalendarTopBar>
           icon: FluentIcons.calendar_month_24_regular,
         ),
       ],
-      onChanged: (view) => _withClose(() => widget.onViewChanged(view))(),
+      onChanged: (view) => _withClose(
+        () =>
+            () => widget.onViewChanged(view),
+      )(),
     );
   }
 }
