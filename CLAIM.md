@@ -209,3 +209,4 @@ test/utils/file/text_encoding_models_test.dart | kept | T3 25.12 changed on dev:
 Result: no commits for ta5 (all kept).
 
 CLAIM T3 25.12 23:18Z: cases added on dev 14–18.12 after the file's ledger line: test/utils/copy_direct_link_test.dart test/utils/external_action_dispatcher_test.dart test/utils/file/docx_golden_test.dart test/utils/file/html_book_end_to_end_test.dart test/utils/file_hidden_utils_test.dart test/utils/link_target_selection_test.dart test/utils/text/find_ref_text_matching_test.dart test/utils/ui/commentary_pane_policy_test.dart — auditing now
+T3 25.12 23:19Z — 14–18.12 cases read on current dev: copy_direct_link_test, external_action_dispatcher_test, docx_golden_test, file_hidden_utils_test, commentary_pane_policy_test (earlier audit merges/refactors, already in dev), html_book_end_to_end_test (footnote inline, exact), link_target_selection_test (target book id), find_ref_text_matching_test #7694 — all kept, no commits.
