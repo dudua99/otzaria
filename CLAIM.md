@@ -13,3 +13,6 @@ progress 2026-12-25T09:39:39Z: FILES.tsv complete (all 100 files read, wip/fix-b
 next: base weak --only 'title reading settings' --no-build, then restore fix (git checkout HEAD -- lib/navigation/view/custom_title_bar.dart), after normal + weak, related tests branch vs base, BODY/VERDICT.
 heartbeat: 2026-12-25T09:42:16Z (loop)
 heartbeat: 2026-12-25T09:57:18Z (loop)
+done: prbody/btn-launch2-fix a04f2b4532cba2ee068d7da5d901dfa65e265cbc (perf/title-settings-click-btn-launch2 @ bc6970359)
+heartbeat: 0.000000Tdone: prbody/btn-launch2-fix a04f2b4532cba2ee068d7da5d901dfa65e265cbc (perf/title-settings-click-btn-launch2 @ bc6970359)
+heartbeat: 2026-12-25T10:11:12Z
