@@ -328,3 +328,13 @@ test/widgets/smart_text/heading_tone_test.dart | kept | T2 25.12 full read (new 
 
 ## RUN T3 25.12 23:11Z (helping) — upstream/dev f4f843656. Files already in this ledger whose tests changed on dev after their audit (git diff 12f37c22c..dev), no later ledger line — re-reading the new cases.
 CLAIM T3 25.12 23:11Z: test/tour/tour_cubit_test.dart test/widgets/app_card_test.dart test/widgets/app_top_bar_merged_menu_test.dart test/widgets/commentary/links_list_selected_text_drag_test.dart test/widgets/middle_click_autoscroll_test.dart test/widgets/nav_rail_item_test.dart test/widgets/navigation/nav_rail_tooltip_overlap_test.dart test/widgets/smart_text/font_scale_parity_test.dart test/widgets/smart_text/simple_inline_html_test.dart — auditing now
+test/widgets/smart_text/font_scale_parity_test.dart | kept | T3 25.12 new square-bracket group (4) + fast-path guard: nesting, tag crossing bracket, encyclopedia line 3026 marker scale, hidden note does not close visible bracket.
+test/widgets/middle_click_autoscroll_test.dart | kept | T3 25.12 new #7949 (3): tap outside TapRegion through the wrapper, MenuAnchor closes on outside click, pointer outside window not an anchor.
+test/widgets/nav_rail_item_test.dart | kept | T3 25.12 changed #6737 (2 variants): tooltip one line over an HWND plugin view + host clip. Parallel nav_rail_tooltip_overlap_test (#7727) checks position/neighbors without a plugin view — different scenario.
+test/tour/tour_cubit_test.dart | kept | T3 25.12 new #7964 (2 directions + 1): tip card does not cover the rail; reading target keeps bottom corner (exact offset).
+test/widgets/navigation/nav_rail_tooltip_overlap_test.dart | kept | T3 25.12 changed #7727 (+1 top item below button): bubble above hovered button, one line, upper icon visible, lower neighbor uncovered.
+test/widgets/smart_text/simple_inline_html_test.dart | kept | T3 25.12 new (1): underline color stays base over a colored child (exact colors).
+test/widgets/commentary/links_list_selected_text_drag_test.dart | kept | T3 25.12 new (1): another link's menu ignores a cancelled selection.
+test/widgets/app_top_bar_merged_menu_test.dart | kept | T3 25.12 new (1): fold condition change updates without width change (exact sizes, one fit check).
+test/widgets/app_card_test.dart | kept | T3 25.12 new #8051 (1): late tap does not take keyboard from a new dialog.
+Result: no commits for ta3 (all kept). Still blocked: test/widgets/commentary/panel_anchor_links_test.dart (#8255).
