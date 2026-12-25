@@ -21,3 +21,4 @@ heartbeat: 2026-12-25T08:24:33Z (loop; measuring: /root/w/measure.sh, status /ro
 heartbeat: 2026-12-25T08:39:36Z (loop; measuring: /root/w/measure.sh, status /root/w/out/status.txt, results pushed to wip/fix-btn-tools1b-meas)
 heartbeat: 2026-12-25T08:54:38Z (loop; measuring: /root/w/measure.sh, status /root/w/out/status.txt, results pushed to wip/fix-btn-tools1b-meas)
 heartbeat: 2026-12-25T09:09:41Z (loop; measuring: /root/w/measure.sh, status /root/w/out/status.txt, results pushed to wip/fix-btn-tools1b-meas)
+progress 2026-12-25T09:20:41Z: C1 measured (5 launches normal+weak, wip/fix-btn-tools1b-meas): day click 3389->2771 widgets normal (2753 weak), next month 8519->7946; times within noise. Remaining top bar on day click = 18 widgets; rest is CalendarTimesPanel (1068 in widget test, 22 bell AppIconButtons, day-dependent). step 2 scenario /root/w/tools1b_test.dart running on branch build (s2-*). next: write prbody/btn-tools1b-fix
