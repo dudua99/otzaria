@@ -380,8 +380,9 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
           },
         );
         final repeatsPrevious = _repeatsPrevious;
-        final shownTitle = repeatsPrevious == null
-            ? title
+        // כותרת שחוזרת על הקודמת מוסתרת יחד עם הקו שמתחתיה.
+        Widget unlessRepeated(Widget child) => repeatsPrevious == null
+            ? child
             : FutureBuilder<bool>(
                 future: repeatsPrevious,
                 // עד שהכתובות נטענות משווים את החלופיות, כדי שלא תהבהב כותרת.
@@ -391,8 +392,9 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                   previousDisplayTitle: null,
                 ),
                 builder: (context, repeats) =>
-                    repeats.data ?? false ? const SizedBox.shrink() : title,
+                    repeats.data ?? false ? const SizedBox.shrink() : child,
               );
+        final shownTitle = unlessRepeated(title);
         return LayoutBuilder(
           builder: (context, constraints) => Column(
             mainAxisSize: MainAxisSize.min,
@@ -411,9 +413,11 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                 )
               else
                 padded(shownTitle),
-              padded(
-                Divider(
-                  height: compact ? AppTokens.spaceSM : AppTokens.spaceMD,
+              unlessRepeated(
+                padded(
+                  Divider(
+                    height: compact ? AppTokens.spaceSM : AppTokens.spaceMD,
+                  ),
                 ),
               ),
               Flexible(
