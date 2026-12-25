@@ -37,3 +37,7 @@ heartbeat: 2026-12-25T08:10:43Z (00-D)
 - local timers: notes tree 1.5 ms, catalog 8-17 ms, query 8-20 ms (off UI) -> manager open is frames, not data
 - LEAD (print dialog open): _loadProtection -> _refreshPreview restarts the preview; cache key has identityHashCode(_commentatorProtection) -> second full production even when protection is none. Verifying with local logs (b4 run).
 next: confirm double production, then fix in printing_screen.dart (range/limits-based refresh + content key), count test
+heartbeat: 2026-12-25T08:31:39Z (00-D)
+- WIN implemented: perf/print-open-once-btn-notes @ 3369b55f2 (from dev 5d1510840; commit 1 test e138b98dd fails on dev 2 vs 1, commit 2 fix). Conflicts with our #8140 in _baseCacheKey (adjacent line) -> same 2 commits on top of #8140: perf/print-open-once-btn-notes-on8140 @ 13ca4af8f
+- root cause a91d7f13b: _loadProtection always _refreshPreview + key had identityHashCode(_commentatorProtection)
+next: after-measurement (print dialog open, 5 launches normal + weak, before vs after), related printing tests branch vs base, write prbody
