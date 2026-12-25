@@ -193,62 +193,6 @@ void main() {
     expect(reported.last, isFalse);
   });
 
-  testWidgets('AdaptiveSidePane preserves wide pane state across close/open', (
-    tester,
-  ) async {
-    late StateSetter setRootState;
-    var isOpen = true;
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Directionality(
-          textDirection: TextDirection.rtl,
-          child: StatefulBuilder(
-            builder: (context, setState) {
-              setRootState = setState;
-              return Scaffold(
-                body: SizedBox(
-                  width: 1200,
-                  height: 700,
-                  child: AdaptiveSidePane(
-                    isOpen: isOpen,
-                    alignment: AlignmentDirectional.centerEnd,
-                    paneWidth: 300,
-                    minMainContentWidth: 420,
-                    onClose: () {},
-                    mainContent: const SizedBox.expand(),
-                    paneContent: const _CounterPane(),
-                    autoHandleResponsiveVisibility: false,
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ),
-    );
-
-    await tester.tap(find.text('increment'));
-    await tester.pumpAndSettle();
-    expect(find.text('count: 1'), findsOneWidget);
-
-    setRootState(() {
-      isOpen = false;
-    });
-    await tester.pumpAndSettle();
-
-    setRootState(() {
-      isOpen = true;
-    });
-    await tester.pumpAndSettle();
-
-    expect(find.text('count: 1'), findsOneWidget);
-
-    await tester.tap(find.text('increment'));
-    await tester.pumpAndSettle();
-    expect(find.text('count: 2'), findsOneWidget);
-  });
-
   testWidgets(
     'AdaptiveSidePane does not build paneContent before first open (wide)',
     (tester) async {
@@ -407,9 +351,8 @@ void main() {
   testWidgets('פתיחה→סגירה→פתיחה רב-פעמית שומרת state ולא מאפסת את הפאנל', (
     tester,
   ) async {
-    // ממה שזה מגן: לוגיקה של "_paneEverOpened לא מתאפס לעולם". טסט קיים
-    // בודק מחזור אחד; כאן מוודאים שגם 3+ מחזורים שומרים את ה-state ולא
-    // מאפסים את ה-Counter.
+    // ממה שזה מגן: לוגיקה של "_paneEverOpened לא מתאפס לעולם" — גם אחרי כמה
+    // מחזורי סגירה ופתיחה ה-state נשמר, ולא מתאפס ה-Counter.
     late StateSetter setRootState;
     var isOpen = true;
 
@@ -459,6 +402,11 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.text('count: 3'), findsOneWidget);
+
+    // אחרי הפתיחה מחדש החלונית עדיין מגיבה, וה-state ממשיך מאותו מקום.
+    await tester.tap(find.text('increment'));
+    await tester.pumpAndSettle();
+    expect(find.text('count: 4'), findsOneWidget);
   });
 
   testWidgets('שינוי width לא בונה מחדש את paneContent אחרי שנפתח', (
