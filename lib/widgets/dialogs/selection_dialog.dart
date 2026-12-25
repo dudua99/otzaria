@@ -60,8 +60,12 @@ class _SelectionDialogState<T> extends State<SelectionDialog<T>>
     super.dispose();
   }
 
+  String _query = '';
+
   void _filterItems() {
     final query = _searchController.text.toLowerCase();
+    if (query == _query) return;
+    _query = query;
     setState(() {
       filteredItems = widget.items.where((item) {
         return item.label.toLowerCase().contains(query) ||

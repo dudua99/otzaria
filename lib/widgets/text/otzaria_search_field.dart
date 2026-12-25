@@ -303,6 +303,7 @@ class _OtzariaSearchFieldState extends State<OtzariaSearchField> {
   late FocusNode _effectiveFocusNode;
   bool _hasFocus = false;
   bool _textOverflows = false;
+  late String _text;
 
   bool _resolveSlim(BuildContext context) {
     if (widget.slim != null) return widget.slim!;
@@ -315,6 +316,7 @@ class _OtzariaSearchFieldState extends State<OtzariaSearchField> {
     _effectiveFocusNode = widget.focusNode ?? FocusNode();
     _hasFocus = _effectiveFocusNode.hasFocus;
     _effectiveFocusNode.addListener(_onFocusChange);
+    _text = widget.controller.text;
     widget.controller.addListener(_onTextChange);
     widget.extraActions?.addListener(_onExtraActionsChanged);
   }
@@ -334,6 +336,7 @@ class _OtzariaSearchFieldState extends State<OtzariaSearchField> {
       _clearWindowBlurSelection();
       oldWidget.controller.removeListener(_onTextChange);
       widget.controller.addListener(_onTextChange);
+      _text = widget.controller.text;
     }
     if (!identical(oldWidget.extraActions, widget.extraActions)) {
       oldWidget.extraActions?.removeListener(_onExtraActionsChanged);
@@ -429,8 +432,10 @@ class _OtzariaSearchFieldState extends State<OtzariaSearchField> {
     if (mounted) setState(() => _hasFocus = hasFocus);
   }
 
+  /// השדה עצמו מצייר סמן ובחירה; כאן נבנה מחדש רק כשהטקסט השתנה.
   void _onTextChange() {
-    if (mounted) setState(() {});
+    if (!mounted || widget.controller.text == _text) return;
+    setState(() => _text = widget.controller.text);
   }
 
   void _onExtraActionsChanged() {

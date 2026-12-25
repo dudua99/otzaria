@@ -422,6 +422,8 @@ class _ItemsListViewState extends State<ItemsListView> {
     super.initState();
     _searchController.addListener(() {
       _clearFocus();
+      // הזזת סמן או בחירה אינן משנות את התוצאות.
+      if (_searchController.text == _searchQuery) return;
       setState(() {
         _searchQuery = _searchController.text;
       });
