@@ -37,3 +37,9 @@ done so far:
 - mechanism implemented: packages/otzaria_context_menu/lib/src/windowed_menu_rows.dart (window of real rows + 2 _RowsSpacer render boxes whose hidden child = Stack of the 2 widest label rows per icon class; labelFuture field; measureAppMenuLabelWidths in menu_rows.dart)
 - test/long_submenu_window_test.dart 14/14 pass (semanticsEnabled:false; reference = ensureSemantics -> today's path)
 next: mutation check of tests, app tests, line trimming, real-app probe
+heartbeat: 2026-12-25T08:06:34Z
+branch pushed: perf/links-submenu-window-btn-links2 ba41abf67 (upstream/dev 5d1510840 + readerA2 2 commits + test commit + change commit)
+done so far:
+- package suite on branch 207/207 (before trim); new test file 15/15; mutations (divider extent, narrowest template, no keyboard move, post-frame width) each caught
+- probe env: /opt/otzaria-probe-env.sh ready; library v44 (no index) downloading; dev probe tree /home/user/probe building (scenario readerb2_test.dart from prbody/btn-links-fix, 'links submenu' 946 links)
+next: app tests branch vs base (53 files), real-app probe dev vs branch normal+weak, prbody
