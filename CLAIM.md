@@ -311,3 +311,7 @@ Cross-check of all T areas (ta1 ta2 ta4 ta5 ta6 ta7 ta10 ta11–ta14) vs all led
 
 ## RUN T3 25.12 16:40Z (upstream/dev 426c57099)
 CLAIM T3 25.12: test/reports/report_ref_from_source_test.dart (new on dev) — auditing now
+
+## RUN T2 25.12 15:47Z (upstream/dev 6aa6162c1, 6 commits since 8e3de824c; 48 open PRs)
+test/reports/report_ref_from_source_test.dart | kept | T2 25.12 full read (3, new on dev #8236, Refs #1692): ref from current DB in one query with 0 TOC reads after tocText update; DB swapped at same path → falls back to TOC (repository identity); line without line_toc → TOC fallback. Three distinct branches of ErrorReportHelper.resolveReportRef; no other test calls resolveReportRef.
+Skipped still (open PRs): tabs_bloc_test (#8213 #8260), searching_tab_new_search_test, no_free_text_report_test (#8213), link_target_report_dialog_test (#8079). test/audit-ta10 / prbody ta10-g-fix+qa unchanged (no new commits; group still READY+QA).
