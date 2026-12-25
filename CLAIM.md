@@ -14,3 +14,4 @@ next: implement the change in calendar_top_bar.dart per HANDOVER.md on perf/cale
 takeover: 2026-12-25T07:48:45Z from 223d67961 by worker 00-E
 progress 2026-12-25T07:53:50Z (00-E): flutter 3.50.1 ok; branch perf/calendar-topbar-btn-tools1b from upstream/dev 5d1510840; writing test test/tools/calendar/widgets/calendar_top_bar_rebuild_test.dart then cache of bar buttons keyed on their inputs (per HANDOVER.md)
 progress 2026-12-25T07:59:22Z: failing test committed d55c6d495 (4 fail on dev: 3 widths + next month: 8-10 BarButton builds); wip: wip/fix-btn-tools1b-00e (old wip/fix-btn-tools1b is an orphan handover commit, not fast-forwardable). next: implement cache in calendar_top_bar.dart
+progress 2026-12-25T08:02:32Z: fix committed; wip: wip/fix-btn-tools1b-00e2 efd672ed8 (test 8 top-bar BarButton builds per day click on dev -> 0). next: related tests branch vs base, analyze, ui_lint, then measure (real app)
