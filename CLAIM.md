@@ -4,3 +4,8 @@ worker: 00-F
 what: independent QA of prbody/8225-fix (fix/pdf-outline-collapse-all-8225 @ 24528d607) per QA.md
 instructions: QA.md
 next: setup flutter, verify test fails on base, passes on branch
+heartbeat: 2026-12-25T09:00:18Z
+done so far:
+- new test fails on base 33c88bb0f/8e3de824c, passes on branch 24528d607
+- diff read: OK so far
+next: related tests branch vs base, analyze/format/ui_lint, merge-tree
