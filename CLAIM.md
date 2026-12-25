@@ -4,3 +4,4 @@ instructions: WORKER.md + notes/linuxshots/SHOTS.md, QUEUE row shots-8176 (prbod
 wip: wip/fix-shots-8176 (none yet)
 done so far: -
 next: read prbody/8176-qa VERDICT/BODY, set up Linux build env
+progress 2026-12-25T09:53:06Z: env ready (Flutter 3.50.1, WPE 2.48.7 + lunar libs + libjpeg62, library v41 db sha ok). BEFORE=upstream/dev 8e3de824c, AFTER=local cherry-pick of 482d4fd89 39fa407f4 94a70d016 f07ab884a (=7846e57c8). Harness: integration_test/shots_8176_test.dart (burst xwd frames during page-shape open of שו"ע או"ח). Running BEFORE build now (flutter test -d linux).
