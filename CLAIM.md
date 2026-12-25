@@ -4,3 +4,4 @@ wip: none yet
 done so far:
 - claimed
 next: read VERDICT/BODY, notes, QA.md
+done: prbody/8211-qa e00c22a (READY, no commits pushed) 2026-12-25T08:36:59Z
