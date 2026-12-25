@@ -211,3 +211,5 @@ test/app_report/view/app_report_image_viewer_test.dart | kept | T3 25.12 re-read
 
 ## RUN T3 25.12 22:21Z–23:10Z summary
 Method: files already in the ledger whose tests changed on dev after their audit (git diff 12f37c22c..upstream/dev, added test(/testWidgets(/group( lines) were re-read. ta14b-g: NEW test/audit-ta14b @ ea4c7fb6e (1 strengthened); test/personal_notes/widgets base 219/0/2 = branch 219/0/2; coverage 11560 = 11560; prbody/ta14b-g-fix 4e1286b6d READY — needs QA qa-ta14b-g (not T3). All on upstream/dev 52cd389b0; merge-tree clean with f4f843656. analyze/format clean; only test/.
+
+T3 25.12 23:15Z (helping, same method): ta1 13, ta2 7, ta4 7, ta5 5, ta9 14, ta8 8, ta3 9 files re-read — all kept, no commits (lines in each ledger). T2 areas (ta6/ta7/ta10) were already re-read by T2 since 82a2d5085. Left unread only where an open upstream PR edits the file. Caveat for the coordinator: the diff base was 12f37c22c (18.12 16:03); test cases added to ledgered files between an area's first audit (14–16.12) and 18.12 were not re-checked by this method.
