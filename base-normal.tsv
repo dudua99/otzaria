@@ -1,0 +1,6 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	45.2	title history	cold	0	139.9	139.9		94.8	8	8	8		4690.0	883.6	188	52	49381	14424		94.8	211.4	35.2	21.6	0.0	1395.8	22.4	117.3	0
+normal	1	45.2	title history	warm	1	195.4	195.4		84.9	6	6	6		3920.0	907.3	0	36	48821	14622		84.9	86.9	7.3	0.9	0.0	1291.2	7.2	115.3	0
+normal	1	45.2	title history	warm	2	103.0	103.0		35.1	7	7	7		3590.0	911.4	0	0	48837	14605		35.1	527.3	3.5	4.3	0.0	1128.9	4.7	128.3	0
+normal	1	45.2	title history	warm	3	91.3	91.3		31.3	7	7	7		2910.0	921.6	0	4	48634	14708		31.3	125.7	3.0	5.9	0.0	945.9	5.2	80.2	0
+normal	1	45.2	title history	builds	4	254.5	254.5		118.4	5	5	5	4685	2860.0	935.5	0	36	48172	14521		118.4	120.4	9.7	11.8	0.0	973.2	47.6	167.9	1
