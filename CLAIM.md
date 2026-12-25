@@ -498,3 +498,6 @@ test/library/hidden/hidden_category_memo_test.dart | kept | T2 25.12 full read (
 test/migration/database/query_loader_files_test.dart | kept | T2 25.12 full read (1): every packaged .sq is loaded and has ≥1 named query (repo scan — meta test).
 test/migration/sync/file_sync_scan_failures_test.dart | kept | T2 25.12 full read (12, issue #7681 in header): unchanged failure reported once (+ skippedFiles, name), changed rescanned, success clears, deleted clears, older converter rechecked, stat changed mid-scan not stored, focused scan clears only its folder, cache delete failure keeps book update, imported-then-broken stays, permission failure not remembered, old DB gets table, partial signature cache rejected.
 All 3 kept — no commits.
+
+## RUN T2 25.12 12:47Z (upstream/dev 8e3de824c unchanged; 50 open PRs)
+test/library/bloc/library_refresh_during_indexing_test.dart | skipped(open PR #8213) | new on dev, not audited
