@@ -324,3 +324,6 @@ All 4 kept — no commits.
 ## RUN T2 25.12 12:47Z (upstream/dev 8e3de824c unchanged; 50 open PRs)
 test/navigation/find_ref_selection_keep_test.dart | skipped(open PR #8221) | new on dev, not audited
 test/navigation/title_bar_tab_switch_rebuild_test.dart | skipped(open PR #8156) | new on dev, not audited
+
+## RUN T2 25.12 15:47Z (upstream/dev 6aa6162c1; 48 open PRs)
+CLAIM T2 25.12 15:47Z: test/navigation/small_screens/small_screens_chrome_navigation_test.dart test/settings/services/category_commentators_service_test.dart test/settings/text_settings_scope_test.dart (freed: #7074 / #3442 / #7020 closed)
