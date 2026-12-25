@@ -192,3 +192,6 @@ test/app_report/view/app_report_capture_flow_test.dart | kept | T1 25.12 full re
 
 ## RUN T1 25.12 summary
 New group test/audit-ta14 @ 7b3f4bd8e (1 strengthened). Verified: test/app_report base 425/0/0 = branch 425/0/0; coverage 0/0; analyze/format clean. prbody/ta14-g-fix READY — needs QA qa-ta14-g (not T1).
+
+## RUN T3 25.12 10:21Z–10:45Z (summary)
+upstream/dev still 8e3de824c. Port: nothing for ta11–ta14. QA: claimed qa-ta14-g (T1 wrote ta14-g) → prbody/ta14-g-qa 06013709d READY, no new branch commits. Mutation reproduced (captureScreenshot passes null pointer: old test passes, new fails). BODY counts corrected: whole test/app_report (39 files incl. view/ bloc/) base 559/0/0 = branch 559/0/0 (T1's 425 was the 29 top-level files only); coverage 8401 = 8401. Noted that the cited parallel test :80 also catches the mutation. Audit: every *_test.dart of ta14 on dev is in the ledger.
