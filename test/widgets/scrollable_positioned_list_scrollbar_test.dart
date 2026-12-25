@@ -1547,6 +1547,8 @@ void main() {
       final item = ItemScrollController();
       final pixels = ScrollController(keepScrollOffset: false);
       addTearDown(pixels.dispose);
+      final grown = ValueNotifier(false);
+      addTearDown(grown.dispose);
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -1557,18 +1559,34 @@ void main() {
                 itemScrollController: item,
                 scrollController: pixels,
                 itemCount: 4000,
+                initialScrollIndex: 1000,
                 estimateExtent: (_, _) => 24,
                 // כל השורות גבוהות מההערכה, ולכן הפריסה ביעד מודדת את
                 // השורות שמעל העוגן ומתקנת את הפיקסלים.
-                itemBuilder: (_, index) =>
-                    SizedBox(height: 64, child: Text('$index')),
+                itemBuilder: (_, index) => ValueListenableBuilder<bool>(
+                  valueListenable: grown,
+                  builder: (_, isGrown, _) => SizedBox(
+                    height: isGrown && (index - 1000).abs() < 10 ? 200 : 64,
+                    child: Text('$index'),
+                  ),
+                ),
               ),
             ),
           ),
         ),
       );
       await tester.pumpAndSettle();
+      // השורות סביב העוגן נמדדות מחדש, והאגודל כבר אינו ביחס הפיזי.
+      grown.value = true;
+      await tester.pumpAndSettle();
       final track = tester.getRect(_track);
+      final thumb = tester.getRect(_thumb);
+      final position = pixels.position;
+      final physical =
+          (track.height - thumb.height) *
+          (position.pixels - position.minScrollExtent) /
+          (position.maxScrollExtent - position.minScrollExtent);
+      expect((thumb.top - track.top - physical).abs(), greaterThan(1));
       final dy = track.top + track.height * 0.6;
       final target = _targetAtTrack(tester, pixels.position, 0.6);
 
