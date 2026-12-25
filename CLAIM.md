@@ -55,3 +55,4 @@ heartbeat: 2026-12-25T08:30:57Z
 - FINDING: Linux Flutter app always has semantics enabled -> the gate (today's path when semantics are on) keeps Linux unchanged; measured the windowed path with a LOCAL uncommitted probe2 patch removing the gate (= Windows users without a UIA client)
 - first pair normal: links submenu ui_block 716 -> 53 ms, max build 439 -> 32, rss 1020 -> 866 MB; series still running (/tmp/series.sh), base app tests running
 next: finish series (weak), base app counts, prbody
+heartbeat: 2026-12-25T08:44:20Z normal series 3+3 done; weak running; base app tests 896/896
