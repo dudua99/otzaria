@@ -1,0 +1,302 @@
+import 'dart:async';
+import 'dart:ui' show ImageByteFormat;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria_context_menu/otzaria_context_menu.dart';
+
+MenuPresentation _presentation({bool compact = false}) => MenuPresentation(
+  metrics: AppMenuMetrics.create(compactMenus: compact),
+  borderRadius: BorderRadius.circular(8),
+  iconBuilder: (context, icon, size, color, mirrorForRtl) =>
+      Icon(icon, size: size, color: color),
+  selectedMarkBuilder: (context, size, color) => const Text('✓'),
+  submenuArrowBuilder: (context, openToRight, size, color) =>
+      Text(openToRight ? '›' : '‹'),
+  downArrowBuilder: (context, size, color) => const Text('⌄'),
+);
+
+/// תפריט "קישורים": שורת פתיחה, מפריד, וקבוצות קישורים עם מפרידים ביניהן.
+class _Harness {
+  _Harness(
+    this.count, {
+    this.compact = false,
+    this.textScale = 1.0,
+    this.brightness = Brightness.light,
+    this.size = const Size(800, 600),
+    this.longAt = -1,
+  });
+
+  final int count;
+  final bool compact;
+  final double textScale;
+  final Brightness brightness;
+  final Size size;
+  final int longAt;
+  final key = GlobalKey<ContextMenuRegionState>();
+  final taps = <int>[];
+  final refresh = StreamController<void>.broadcast();
+  final late = <int, Completer<String>>{};
+
+  String label(int i) =>
+      i == longAt ? 'קישור ארוך מאוד מאוד מאוד מאוד מספר $i' : 'קישור $i';
+
+  AppContextMenuEntry _link(int i) {
+    final future = late[i]?.future;
+    return AppContextMenuEntry(
+      label: label(i),
+      labelWidget: future == null
+          ? null
+          : FutureBuilder<String>(
+              future: future,
+              builder: (context, snapshot) => Text(
+                snapshot.data ?? label(i),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+      labelFuture: future,
+      enabled: i % 97 != 50,
+      onTap: () => taps.add(i),
+    );
+  }
+
+  List<AppContextMenuEntry> _children() => [
+    AppContextMenuEntry(
+      label: 'פתח קישורים בחלונית',
+      icon: Icons.view_sidebar,
+      onTap: () => taps.add(-1),
+    ),
+    const AppContextMenuEntry.divider(),
+    for (var i = 0; i < count; i++) ...[
+      if (i > 0 && i % 40 == 0) const AppContextMenuEntry.divider(),
+      _link(i),
+    ],
+  ];
+
+  Future<void> mount(WidgetTester tester) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(brightness: brightness),
+        home: MediaQuery(
+          data: MediaQueryData(
+            size: size,
+            textScaler: TextScaler.linear(textScale),
+          ),
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(
+              body: ContextMenuRegion(
+                key: key,
+                presentation: _presentation(compact: compact),
+                registerEscape: (handler) {
+                  FocusManager.instance.addEarlyKeyEventHandler(handler);
+                  return () =>
+                      FocusManager.instance.removeEarlyKeyEventHandler(handler);
+                },
+                menuBuilder: (_, _) => [
+                  AppContextMenuEntry(label: 'העתק', onTap: () {}),
+                  AppContextMenuEntry(
+                    label: 'קישורים',
+                    childrenBuilder: _children,
+                    childrenRefreshStream: refresh.stream,
+                  ),
+                ],
+                child: const SizedBox.expand(),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await key.currentState!.openMenuAt(Offset(size.width - 200, 100));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('קישורים'));
+    await tester.pumpAndSettle();
+  }
+
+  Finder get _submenuScrollable => find
+      .ancestor(
+        of: find.text('פתח קישורים בחלונית'),
+        matching: find.byType(Scrollable),
+      )
+      .first;
+
+  ScrollPosition position(WidgetTester tester) =>
+      tester.state<ScrollableState>(_submenuScrollable).position;
+
+  Rect panel(WidgetTester tester) => tester.getRect(_submenuScrollable);
+
+  int builtRows() =>
+      find.byType(MenuItemButton, skipOffstage: false).evaluate().length;
+
+  Future<Uint8List> pixels(WidgetTester tester) async {
+    final image = await captureImage(
+      find.byType(Overlay).evaluate().first,
+    );
+    final bytes = await tester.runAsync(
+      () => image.toByteData(format: ImageByteFormat.rawRgba),
+    );
+    image.dispose();
+    return bytes!.buffer.asUint8List();
+  }
+
+  Future<void> dispose() => refresh.close();
+}
+
+/// אותו תרחיש פעמיים: בנתיב הרגיל (קורא מסך פעיל) ובחלון.
+Future<List<T>> _bothPaths<T>(
+  WidgetTester tester,
+  _Harness Function() create,
+  Future<T> Function(_Harness h) run,
+) async {
+  final results = <T>[];
+  for (final semantics in [true, false]) {
+    final handle = semantics ? tester.ensureSemantics() : null;
+    final h = create();
+    await h.mount(tester);
+    results.add(await run(h));
+    await h.dispose();
+    handle?.dispose();
+    await tester.pumpWidget(const SizedBox());
+  }
+  return results;
+}
+
+/// בלי קורא מסך, כמו אצל רוב המשתמשים; הנתיב הרגיל נבדק עם [_bothPaths].
+void _test(String description, WidgetTesterCallback body) =>
+    testWidgets(description, body, semanticsEnabled: false);
+
+void main() {
+  _test('a long submenu builds only the rows near the visible area', (
+    tester,
+  ) async {
+    final h = _Harness(1000);
+    await h.mount(tester);
+    expect(h.builtRows(), lessThan(80));
+    final position = h.position(tester);
+    position.jumpTo(position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    expect(h.builtRows(), lessThan(80));
+    expect(find.text('קישור 999'), findsOneWidget);
+    await h.dispose();
+  });
+
+  _test('at the threshold every row is built as before', (tester) async {
+    // שורת הפתיחה, 2 מפרידים ו-57 קישורים: 60 שורות.
+    final h = _Harness(57);
+    await h.mount(tester);
+    expect(h.builtRows(), 1 + 1 + 57);
+    await h.dispose();
+  });
+
+  for (final variant in <String, _Harness Function()>{
+    'normal': () => _Harness(946),
+    'compact': () => _Harness(946, compact: true),
+    'text scale 1.5': () => _Harness(374, textScale: 1.5),
+    'dark': () => _Harness(165, brightness: Brightness.dark),
+    'small window': () => _Harness(946, size: const Size(800, 600)),
+    'large window': () => _Harness(946, size: const Size(1280, 800)),
+    'long label far below': () => _Harness(946, longAt: 900),
+    'long label at the top': () => _Harness(946, longAt: 3),
+  }.entries) {
+    _test('same pixels, size and extent as the full build: '
+        '${variant.key}', (tester) async {
+      final results = await _bothPaths(tester, variant.value, (h) async {
+        final shots = <Object>[
+          h.panel(tester),
+          h.position(tester).maxScrollExtent,
+        ];
+        for (final f in [0.0, 0.37, 0.5, 1.0]) {
+          final position = h.position(tester);
+          position.jumpTo(position.maxScrollExtent * f);
+          await tester.pump();
+          shots.add(await h.pixels(tester));
+          await tester.pump(const Duration(milliseconds: 200));
+          shots.add(await h.pixels(tester));
+        }
+        return shots;
+      });
+      expect(results[1], results[0]);
+    });
+  }
+
+  _test('a label that arrives later widens the menu at the same frame', (
+    tester,
+  ) async {
+    final results = await _bothPaths(tester, () => _Harness(400), (h) async {
+      final position = h.position(tester);
+      position.jumpTo(position.maxScrollExtent / 2);
+      await tester.pump();
+      final before = h.panel(tester);
+      h.late[350]?.complete('קישור שהכתובת המלאה שלו ארוכה מאוד מאוד מאוד');
+      return [before, h.panel(tester), await h.pixels(tester)];
+    });
+    expect(results[1], results[0]);
+  });
+
+  _test('the keyboard walks every row the same way', (tester) async {
+    final results = await _bothPaths(tester, () => _Harness(300), (h) async {
+      final steps = <Object?>[];
+      Future<void> key(LogicalKeyboardKey key) async {
+        await tester.sendKeyEvent(key);
+        await tester.pumpAndSettle();
+        steps.add(h.key.currentState!.debugKeyboardActiveId);
+        final open = find.text('פתח קישורים בחלונית').evaluate().isNotEmpty;
+        steps.add(open ? h.position(tester).pixels : null);
+      }
+
+      await key(LogicalKeyboardKey.arrowDown);
+      await key(LogicalKeyboardKey.arrowDown);
+      await key(LogicalKeyboardKey.arrowLeft);
+      await key(LogicalKeyboardKey.arrowUp); // מהראשונה לאחרונה
+      for (var i = 0; i < 320; i++) {
+        await key(LogicalKeyboardKey.arrowDown);
+      }
+      await key(LogicalKeyboardKey.end);
+      await key(LogicalKeyboardKey.home);
+      for (var i = 0; i < 40; i++) {
+        await key(LogicalKeyboardKey.arrowUp);
+      }
+      await key(LogicalKeyboardKey.enter);
+      steps.add(h.taps.toList());
+      return steps;
+    });
+    expect(results[1], results[0]);
+  });
+
+  _test('a click after a fast scroll opens the row under the pointer', (
+    tester,
+  ) async {
+    final results = await _bothPaths(tester, () => _Harness(946), (h) async {
+      final position = h.position(tester);
+      for (final f in [0.9, 0.1, 0.63]) {
+        position.jumpTo(position.maxScrollExtent * f);
+        await tester.pump();
+      }
+      await tester.tapAt(h.panel(tester).center);
+      await tester.pumpAndSettle();
+      return h.taps.toList();
+    });
+    expect(results[0], hasLength(1));
+    expect(results[1], results[0]);
+  });
+
+  _test('a refresh while scrolled keeps the rows and the offset', (
+    tester,
+  ) async {
+    final results = await _bothPaths(tester, () => _Harness(400), (h) async {
+      final position = h.position(tester);
+      position.jumpTo(position.maxScrollExtent / 2);
+      await tester.pumpAndSettle();
+      h.refresh.add(null);
+      await tester.pumpAndSettle();
+      return [h.position(tester).pixels, await h.pixels(tester)];
+    });
+    expect(results[1], results[0]);
+  });
+}
