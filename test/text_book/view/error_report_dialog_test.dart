@@ -571,28 +571,6 @@ void main() {
   });
 
   group('ErrorReportHelper.resolveSelectionContext', () {
-    test('should resolve to preferred line occurrence when unique in line', () {
-      final content = [
-        'שורה ראשונה עם המילה טעות כאן',
-        'שורה שנייה ללא הבעיה',
-        'שורה שלישית עם המילה טעות שוב',
-      ];
-
-      final result = ErrorReportHelper.resolveSelectionContext(
-        content: content,
-        selectedText: 'טעות',
-        preferredLineNumber: 2,
-      );
-
-      final linesBefore = '\n'
-          .allMatches(content.join('\n').substring(0, result.selectionStart))
-          .length;
-
-      expect(linesBefore, equals(2));
-      expect(result.usedLineFallback, isFalse);
-      expect(result.contextText, contains('שלישית עם המילה טעות שוב'));
-    });
-
     test(
       'should use line fallback when selection is ambiguous in same line',
       () {
@@ -676,6 +654,7 @@ void main() {
           .length;
       expect(linesBefore, equals(2)); // שורה 2 (0-based)
       expect(result.usedLineFallback, isFalse);
+      expect(result.contextText, contains('אחרת עם טעות שונה'));
     });
 
     test(
