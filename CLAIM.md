@@ -246,3 +246,5 @@ test/core/focus_repository_per_window_test.dart | kept | T3 25.12 new (1): closi
 test/core/windowing/multiview/view_window_scope_test.dart | kept | T3 25.12 new (1, #6956): a click in a Dart window activates it without a controller activation message.
 test/core/windowing/multiview/view_window_opener_test.dart | kept | T3 25.12 changed (1): first-frame timeout test already merged with the event-log test on dev.
 ta11 run result: no commits (all kept).
+
+T3 25.12 23:20Z — cases added on dev 14–18.12 after this file's ledger line (ledger-line commit time vs last test-adding dev commit before 12f37c22c), read on current dev: in_process_tab_drop_close_test #7715 group (11), in_process_tab_drop_test #7715 (4 + threshold), window_persistence_test #7688 (default size/center, small screen ×2, disconnected screen), cross_window_tab_drag_test (short exit stays local ×3), user_state_corruption_recovery_test (2), connectivity_status_service_test (merged upstream), native_incident_context_test, error_log_file_test (UTC header), tab_thumbnail_cache_test #7443 — all kept, no commits.
