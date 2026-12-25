@@ -308,3 +308,6 @@ Coordinator: CLOSE ta6 / CLOSE ta7 or wait for #8213 / #7669 #8224 #3036.
 QA: qa-ta10-g READY → prbody/ta10-g-qa 3011c7610 (15 mutations all caught; 3 strengthenings old-pass/new-fail; counts 1547/62/1 → 1524/62/1 reproduce, with zstd 1586/23/1 → 1563/23/1; coverage 0 lost; no open PR touches the 15 files; BODY: 2 drifted line refs + row-3 mutation wording fixed).
 test/update/support/hold_swap_lock.dart | kept | T1 25.12: child-process helper, no test cases (takes the updater's OS file lock, prints LOCKED, holds until stdin closes); used only by test/update/swap_recovery_guard_test.dart — protected helper.
 Cross-check of all T areas (ta1 ta2 ta4 ta5 ta6 ta7 ta10 ta11–ta14) vs all ledgers and the files of the 50 open PRs: no other unaudited, unblocked file.
+
+## RUN T3 25.12 16:40Z (upstream/dev 426c57099)
+CLAIM T3 25.12: test/reports/report_ref_from_source_test.dart (new on dev) — auditing now
