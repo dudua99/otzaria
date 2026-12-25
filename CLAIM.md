@@ -446,3 +446,5 @@ Coordinator: CLOSE ta6 / CLOSE ta7 or wait for #8213 / #7669 #8224 #3036.
 ## RUN T2 25.12 12:47Z (upstream/dev 8e3de824c unchanged; 50 open PRs) — nothing to do: dev unchanged since the 09:47Z run; blocking PRs #8213 #7669 #8224 #3036 #8079 #8114 all still open; qa-ta10-g claimed by T1 12:22Z. Every test file on dev is now in some ledger (4 new ones in ta3/ta8/ta9 recorded as skipped(open PR)).
 
 ## RUN T2 25.12 15:47Z (upstream/dev 6aa6162c1; 48 open PRs) — dev changed test/book_common/view/commentator_links_preview_test.dart (#8248) but it is still touched by open PRs #8114 #8252 → still skipped. Other blockers (#8213 #8224 #7669) still open. Nothing else new in ta7.
+## RUN T2 25.12 18:47Z (upstream/dev e1fe5c102; 36 open PRs)
+CLAIM T2 25.12 18:55Z: new case in test/book_common/report_menu_entry_test.dart ('a personal book offers no link target report (#8211)', 400087379) — auditing now
