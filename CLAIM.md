@@ -346,3 +346,6 @@ test/tools/calendar/helpers/calendar_print_layouts_test.dart | batch ta4b-1 | T1
 test/tools/calendar/widgets/calendar_grid_rebuild_test.dart | kept | T1 25.12 full read (4): select day rebuilds exactly 2 cells (+ selection semantics), next month / type change / new event rebuild all (≥42) — controls.
 test/tools/measurement_converter_american_units_test.dart | kept | T1 25.12 full read (6 + 2 groups): factor ratios per category (table) and screen conversions American↔modern + small results parse back (formatting path, not covered by the table tests).
 test/tools/tikkun_korim/export/tikkun_export_offscreen_dispose_test.dart | kept | T1 25.12 full read (1): exact live-object map after 3 export pages (leak guard).
+
+## RUN T1 25.12 summary
+Group test/audit-ta4b @ f215808dc (3 strengthened in tools/calendar). Verified: calendar helpers+dialogs base 300/0/0 = branch 300/0/0; coverage 0/0; analyze/format clean. prbody/ta4b-g-fix READY — needs QA qa-ta4b-g (not T1).
