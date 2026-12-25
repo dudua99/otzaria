@@ -9,6 +9,9 @@ import 'package:otzaria/navigation/view/reading_tab_strip.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/widgets/feedback/scrollable_positioned_list_scrollbar.dart';
+import 'package:otzaria/widgets/misc/link_context_menu_entry.dart';
+import 'package:otzaria/widgets/misc/link_preview_overlay.dart';
+import 'package:otzaria/widgets/smart_text/smart_text_widget.dart';
 
 import '../support/action_probe.dart';
 
@@ -49,6 +52,15 @@ Future<void> book(ProbeContext c, [String title = 'בראשית']) async {
 Offset readerCenter(ProbeContext c) => c.tester.getCenter(scrollbar.first);
 
 int _first = 0;
+double _lead = 0;
+
+double leadEdge(ProbeContext c) {
+  final p = tab(c)?.lines.positionsListener.itemPositions.value;
+  if (p == null || p.isEmpty) return 0;
+  final f = firstItem(c);
+  return p.firstWhere((e) => e.index == f).itemLeadingEdge + f;
+}
+
 double _font = 0;
 bool _nikud = false;
 bool _cont = false;
@@ -175,15 +187,63 @@ final a3extra = <ProbeAction>[
       await _closeMenu(c);
       await c.tester.tapAt(readerCenter(c), kind: PointerDeviceKind.mouse);
       await c.settle();
-      _first = firstItem(c);
+      _lead = leadEdge(c);
     },
     act: _pageDown,
-    expect: (c) => when(firstItem(c) != _first),
+    expect: (c) => when((leadEdge(c) - _lead).abs() > 0.3),
+  ),
+];
+
+const _sa = 'שולחן ערוך, אורח חיים';
+final _anchorUrl = RegExp(r'otzaria://anchor\?ref=\d+_\d+');
+
+Finder get _preview => find.byType(LinkHoverPreviewContent);
+
+Future<void> _dismiss(ProbeContext c) async {
+  LinkPreviewOverlay.dismiss();
+  await c.settle();
+}
+
+Future<void> _hoverAnchor(ProbeContext c) async {
+  final w = c.tester
+      .widgetList<SmartTextWidget>(find.byType(SmartTextWidget))
+      .firstWhere((w) => _anchorUrl.hasMatch(w.text));
+  w.onAnchorHover!(
+    _anchorUrl.firstMatch(w.text)![0]!,
+    readerCenter(c),
+  );
+}
+
+final a3anchor = <ProbeAction>[
+  ProbeAction(
+    'anchor open',
+    setup: (c) async {
+      await book(c, _sa);
+      await _closeMenu(c);
+      await _dismiss(c);
+    },
+    act: _hoverAnchor,
+    expect: (c) => _preview,
+    reset: _dismiss,
+  ),
+  ProbeAction(
+    'anchor close',
+    setup: (c) async {
+      await book(c, _sa);
+      await _closeMenu(c);
+      await _dismiss(c);
+      await _hoverAnchor(c);
+      await c.waitFor(() => _preview.evaluate().isNotEmpty, 'preview');
+      await c.settle();
+    },
+    act: (c) async => LinkPreviewOverlay.dismiss(),
+    expect: (c) => when(_preview.evaluate().isEmpty),
   ),
 ];
 
 final actions = <ProbeAction>[
   ...a3extra,
+  ...a3anchor,
   ProbeAction(
     'context menu',
     setup: (c) async {

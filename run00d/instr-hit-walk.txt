@@ -1,0 +1,43 @@
+[a3hit] visited=159 us=72 root=RenderStack
+[action-probe] 10:05:26.552 menu with selection: act
+[a3hit] visited=12 us=16 root=RenderSemanticsGestureHandler
+[a3hit] visited=15 us=35 root=RenderDecoratedBox
+[a3hit] visited=12 us=17 root=RenderSemanticsGestureHandler
+[a3hit] visited=179 us=114 root=RenderStack
+[a3hit] visited=159 us=68 root=RenderStack
+[action-probe] 10:05:42.858 menu with selection: act
+[a3hit] visited=12 us=9 root=RenderSemanticsGestureHandler
+[a3hit] visited=15 us=55 root=RenderDecoratedBox
+[a3hit] visited=12 us=13 root=RenderSemanticsGestureHandler
+[a3hit] visited=179 us=70 root=RenderStack
+[a3hit] visited=159 us=84 root=RenderStack
+[action-probe] 10:05:59.094 menu with selection: act
+[a3hit] visited=12 us=9 root=RenderSemanticsGestureHandler
+[a3hit] visited=15 us=50 root=RenderDecoratedBox
+[a3hit] visited=12 us=7 root=RenderSemanticsGestureHandler
+[a3hit] visited=179 us=67 root=RenderStack
+[a3hit] visited=159 us=150 root=RenderStack
+[action-probe] 10:06:15.403 menu with selection: act
+[a3hit] visited=12 us=12 root=RenderSemanticsGestureHandler
+[a3hit] visited=15 us=57 root=RenderDecoratedBox
+[a3hit] visited=12 us=11 root=RenderSemanticsGestureHandler
+[a3hit] visited=179 us=90 root=RenderStack
+[action-probe] 10:06:32.241 page down: act
+[a3hit] visited=159 us=84 root=RenderStack
+[action-probe] 10:07:21.489 page down: act
+[a3hit] visited=159 us=96 root=RenderStack
+[action-probe] 10:08:06.975 page down: act
+[a3hit] visited=159 us=66 root=RenderStack
+[action-probe] 10:08:52.389 page down: act
+[action-probe] 10:09:37.793 context menu: act
+[action-probe] 10:09:53.316 context menu: act
+[action-probe] 10:10:08.904 context menu: act
+[action-probe] 10:10:24.365 context menu: act
+[action-probe] 10:10:39.921 click line: act
+[a3hit] visited=179 us=82 root=RenderStack
+[action-probe] 10:10:55.617 click line: act
+[a3hit] visited=179 us=95 root=RenderStack
+[action-probe] 10:11:11.312 click line: act
+[a3hit] visited=179 us=92 root=RenderStack
+[action-probe] 10:11:27.046 click line: act
+[a3hit] visited=179 us=80 root=RenderStack
