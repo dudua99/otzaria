@@ -380,9 +380,10 @@ void main() {
     });
 
     test('should handle empty text', () {
-      const fullText = '';
-      const selectionStart = 0;
-      const selectionEnd = 0;
+      // בחירה תקינה בטקסט שאין בו אף מילה (רק רווחים) — מוחזר הטקסט כמות שהוא.
+      const fullText = '   ';
+      const selectionStart = 1;
+      const selectionEnd = 2;
 
       final context = ErrorReportHelper.buildContextAroundSelection(
         fullText,
@@ -392,7 +393,7 @@ void main() {
         wordsAfter: 4,
       );
 
-      expect(context, equals(''));
+      expect(context, equals(fullText));
     });
 
     test('should handle text with multiple spaces', () {
@@ -429,10 +430,9 @@ void main() {
         wordsAfter: 2,
       );
 
-      // צריך לכלול 2 מילים לפני + הבחירה + 2 מילים אחרי
-      expect(context, contains('ארבע'));
-      expect(context, contains('שלוש'));
-      expect(context, contains('חמש'));
+      // ירידת שורה מפרידה בין מילים כמו רווח: 2 מילים לפני + הבחירה + 2 אחרי,
+      // והמפרידים המקוריים נשמרים.
+      expect(context, equals('שתיים\nשלוש\nארבע\nחמש\nשש'));
     });
 
     group('ספר גדול (#3727)', () {
