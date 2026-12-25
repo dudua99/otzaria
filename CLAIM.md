@@ -168,3 +168,6 @@ test/plugins/services/plugin_file_server_test.dart | batch ta12-23 (group) | 2 d
 test/plugins/services/plugin_extended_validator_startup_test.dart | skipped (ta2 ledger: kept, ta2-2) | not re-audited
 
 Run summary T3 19.12 07:20–08:00Z: ta11/ta13 group results QA READY (nothing to do); ta14 all files in ledgers (no group branch needed — all batches went as PRs). ta12: 7 files new vs claim/ta12 → group branch test/audit-ta12 @ 9aafc254e (5 commits: crash_guard 4 dup removed + 1 strengthened, fs_service 1 strengthened, file_server 2 dup removed + 1 strengthened), plugins/services dev 2265/0/12 → branch 2259/0/12, coverage 0 lost; prbody/ta12-g-fix READY (needs independent QA qa-ta12-g; coordinator decision: those files were in claim/ta2). Global check on upstream/dev 12f37c22c: 3151 test-dir .dart files; every *_test.dart in some ledger; the 185 without a line are helpers/fixtures only. QA queue: only ta12-g (mine). ta10-g waits for coordinator (CLOSE ta10 / #3442).
+
+## RUN T1 25.12 (helping T3 list; ledger restored from archive/deleted-branches-2026-12-23; upstream/dev 8e3de824c)
+CLAIM T1 25.12: test/plugins/services/plugin_trust_store_test.dart test/plugins/services/plugin_trust_token_test.dart test/plugins/services/plugin_trust_token_test_support.dart — auditing now
