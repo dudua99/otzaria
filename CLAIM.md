@@ -13,3 +13,7 @@ heartbeat: 2026-12-25T07:54:31Z
 heartbeat: 2026-12-25T07:59:06Z
 - fix implemented (uncommitted yet): scrollbar file test 82/82 pass; test C now with a gap, fails on dev and old PR
 next: commit fix to wip, run related tests (files in /tmp/reltests list = tests importing users of the scrollbar) on branch and base
+heartbeat: 2026-12-25T08:01:34Z
+- wip/fix-re8119 @ 71c68af3b (tests + fix). ui_lint: 0 new. merge-tree vs 38 open PRs: no new conflicts.
+- running: flutter test -j 1 on 244 related test files (tests importing scrollbar users) on branch and ../base (upstream/dev worktree)
+next: compare counts, then build final branch fix/scrollbar-thumb-stable-on-estimate-8037-v2 (2 commits), BODY/VERDICT -> prbody/re8119-fix
