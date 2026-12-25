@@ -17,3 +17,4 @@ heartbeat: 2026-12-25T08:01:34Z
 - wip/fix-re8119 @ 71c68af3b (tests + fix). ui_lint: 0 new. merge-tree vs 38 open PRs: no new conflicts.
 - running: flutter test -j 1 on 244 related test files (tests importing scrollbar users) on branch and ../base (upstream/dev worktree)
 next: compare counts, then build final branch fix/scrollbar-thumb-stable-on-estimate-8037-v2 (2 commits), BODY/VERDICT -> prbody/re8119-fix
+heartbeat: 2026-12-25T08:06:14Z related tests still running on branch
