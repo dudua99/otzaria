@@ -9,3 +9,4 @@ done so far:
 - related tests 34 files: branch 744 pass, base 742 pass; no new conflicts vs 31 open PRs
 next: write prbody/8165-fix
 heartbeat: 2026-12-25T09:01:13Z
+done: prbody/8165-fix 4acbdb534 (2026-12-25T09:01:39Z) READY
