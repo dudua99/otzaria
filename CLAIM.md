@@ -362,3 +362,5 @@ Audit: ta10 — reading_snapshot_test freed (#3442 closed) → 10 older duplicat
 Coordinator: CLOSE ta6 / CLOSE ta7 or wait for #8213 / #7669 #8224 #3036.
 
 ## RUN T2 25.12 12:47Z (upstream/dev 8e3de824c unchanged; 50 open PRs) — nothing to do: dev unchanged since the 09:47Z run; blocking PRs #8213 #7669 #8224 #3036 #8079 #8114 all still open; qa-ta10-g claimed by T1 12:22Z. Every test file on dev is now in some ledger (4 new ones in ta3/ta8/ta9 recorded as skipped(open PR)).
+
+## RUN T2 25.12 15:47Z (upstream/dev 6aa6162c1; 48 open PRs) — no test/search change on dev since 8e3de824c; #8213 still open. Nothing to do.
