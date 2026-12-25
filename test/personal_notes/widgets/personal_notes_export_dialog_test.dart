@@ -370,8 +370,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('בחר את המוצגים'));
     await tester.pumpAndSettle();
+    // רק שתי ההערות המוצגות נבחרו, לא ההערה שהחיפוש הסתיר.
+    expect(find.text('2 נבחרו'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '');
     await tester.pumpAndSettle();
+    expect(_row(tester, 'שבת').value, isFalse);
     await tester.tap(find.text('בחר הכל'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('נקה הכל'));
