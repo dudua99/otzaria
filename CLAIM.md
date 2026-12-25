@@ -10,3 +10,4 @@ done so far:
 next: run test on base (fail) + branch (pass), commit, regressions
 done: prbody/8211-fix 68cb5f134 (fix branch fix/hide-link-report-personal-books-8211 @ 84c34e27b) 2026-12-25T08:23:40Z
 heartbeat: 2026-12-25T08:26:11Z (loop, running related tests branch+base: /tmp/runtests.sh)
+heartbeat: 2026-12-25T08:41:14Z (loop, running related tests branch+base: /tmp/runtests.sh)
