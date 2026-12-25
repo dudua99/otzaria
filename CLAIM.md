@@ -9,3 +9,9 @@ done so far:
 next: find what recentBookOpens measures; measure open of "בבא בתרא" as text cold vs warm in the real app (probe) and a Dart harness on v44 read-only
 heartbeat: 2026-12-25T07:43:01Z
 heartbeat: 2026-12-25T08:03:04Z (loop)
+progress 2026-12-25T08:08:56Z:
+- wip/fix-8168 has scenario + local probe diff + warm numbers
+- warm (normal, v44, bloc durationMs like recentBookOpens): בבא בתרא 85-170 ms, phases content 14-75, toc 14-36, anchorLines 20-102
+- cold page cache (drop_caches, launch wait 0): בבא בתרא 147-273 ms
+- running: slow-disk (blkio 150 iops / 30 MB/s on the app) cold runs with per-phase read_bytes: /home/user/ap/run3.log
+next: per-phase IO under slow disk -> decide if a step reads far too much cold; else NOT READY (cannot reproduce 2.6 s; recentBookOpens records phases only on a stall)
