@@ -31,3 +31,9 @@ next: implement window + spacers on perf/links-submenu-window-btn-links2 from cu
 takeover: 2026-12-25T07:36:24Z from 4dcc815 (worker 00-D)
 instructions: WORKER.md + notes/round24.md + notes/btn.md + notes/btn-links.md + notes/btn-links2.md
 next: env setup, then implement window + spacers on perf/links-submenu-window-btn-links2 (per previous next:)
+heartbeat: 2026-12-25T07:49:47Z
+wip: wip/fix-btn-links2-branch 038a7f8b6 (branch perf/links-submenu-window-btn-links2 = upstream/dev 5d1510840 + readerA2 2 commits + wip commit)
+done so far:
+- mechanism implemented: packages/otzaria_context_menu/lib/src/windowed_menu_rows.dart (window of real rows + 2 _RowsSpacer render boxes whose hidden child = Stack of the 2 widest label rows per icon class; labelFuture field; measureAppMenuLabelWidths in menu_rows.dart)
+- test/long_submenu_window_test.dart 14/14 pass (semanticsEnabled:false; reference = ensureSemantics -> today's path)
+next: mutation check of tests, app tests, line trimming, real-app probe
