@@ -13,3 +13,4 @@ done so far: related tests on branch 493 pass / 0 fail (flutter test -j 1 $(test
 running: real-app shots (Xvfb, Linux debug build, library v41) BEFORE=upstream/dev 33c88bb0f, then AFTER=c1b1de87f
 next: push qa-shots/8174-real, write prbody/8174-fix (branch fix/commentary-anchor-link-report-8174 @ c1b1de87f)
 heartbeat: 2026-12-25T09:17:04Z (loop)
+done: prbody/8174-fix 54c070b73 (branch fix/commentary-anchor-link-report-8174 @ c1b1de87f, shots qa-shots/8174-real @ 43adf891e) 2026-12-25T09:21:46Z
