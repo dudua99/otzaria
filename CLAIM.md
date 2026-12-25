@@ -773,3 +773,5 @@ test/text_book/view/combined_view/selection_item_rebuild_test.dart | kept | T3 2
 test/text_book/view/combined_view/combined_view_context_menu_test.dart | kept | T3 25.12 new #8022 (2 variants): no book bookmark in the context menu.
 test/text_book/reader_selection_copy_service_test.dart | kept | T3 25.12 new (1): HTML preserved when markers hidden.
 Result: no commits for ta1 (all kept).
+
+CLAIM T3 25.12 23:14Z: cases added on dev 14–18.12 after the file's ledger line: test/text_book/view/page_shape/commentary_sync_helper_test.dart test/text_book/view/page_shape_note_listener_predicate_test.dart test/text_book/bloc/heading_section_selection_test.dart test/text_book/bloc/visible_indices_throttle_test.dart test/text_book/sibling_commentaries_menu_test.dart test/text_book/view/combined_view/hidden_text_details_state_test.dart test/text_book/view/commentary_list_base_external_type_selection_test.dart test/text_book/view/page_shape/simple_text_viewer_test.dart test/text_book/view/selection/commentary_selected_text_drag_test.dart — auditing now
