@@ -18,3 +18,7 @@ heartbeat: 2026-12-25T08:01:34Z
 - running: flutter test -j 1 on 244 related test files (tests importing scrollbar users) on branch and ../base (upstream/dev worktree)
 next: compare counts, then build final branch fix/scrollbar-thumb-stable-on-estimate-8037-v2 (2 commits), BODY/VERDICT -> prbody/re8119-fix
 heartbeat: 2026-12-25T08:06:14Z related tests still running on branch
+heartbeat: 2026-12-25T08:10:42Z
+- final local branch built (../final, 2 commits 88a6e851b test + 5b6748912 fix, tree == wip 71c68af3b); not pushed yet
+- running (bg): related tests branch+base, list = tests importing scrollbar users (239 files). Re-run: flutter test -j 1 <list> in repo and in upstream/dev worktree
+next: counts -> push fix/scrollbar-thumb-stable-on-estimate-8037-v2 -> prbody/re8119-fix
