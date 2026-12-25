@@ -1,0 +1,41 @@
+[SHOTS] lib=/root/.local/share/otzaria/books
+[SHOTS] tour visible: 0
+[SHOTS] env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+[SHOTS] tabs at start: 0
+[SHOTS] phase=dev
+[SHOTS] [dev] button rect=Rect.fromLTRB(188.0, 4.0, 220.0, 36.0) count=1
+[SHOTS] xwininfo:  Absolute upper-left X: 0 Absolute upper-left Y: 0 Width: 1280 Height: 800 
+[SHOTS] window origin x=0 y=0
+[SHOTS] [dev] single click 0: dialog after 589 ms dialogs=1 maximized=false downs=[204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] single click 1: dialog after 535 ms dialogs=1 maximized=false downs=[204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] single click 2: dialog after 461 ms dialogs=1 maximized=false downs=[204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] single click 3: dialog after 514 ms dialogs=1 maximized=false downs=[204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] single click 4: dialog after 516 ms dialogs=1 maximized=false downs=[204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] single click 5: dialog after 500 ms dialogs=1 maximized=false downs=[204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] single click 6: dialog after 485 ms dialogs=1 maximized=false downs=[204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] single click median=514 ms all=[461, 485, 500, 514, 516, 535, 589]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] double click on button (delay 80 ms): dialogs=0 maximized=true downs=[204,20 204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] double click on button (delay 150 ms): dialogs=0 maximized=true downs=[204,20 204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] double click on button (delay 250 ms): dialogs=0 maximized=true downs=[204,20 204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] double click beside button at Offset(186.0, 20.0): dialogs=0 maximized=true downs=[186,20 186,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] double click beside button at Offset(222.0, 20.0): dialogs=0 maximized=true downs=[222,20 222,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] click, wait 1.2 s, click again: dialogs after first=1 after second=1 maximized=false downs=[204,20 204,20]
+[SHOTS] after closeAll navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] [dev] end navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+[SHOTS] done
