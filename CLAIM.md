@@ -12,3 +12,4 @@ next: run related suites branch vs base (test/text_book/view/page_shape, test/te
 heartbeat: 2026-12-25T07:52:20Z
 heartbeat: 2026-12-25T08:07:44Z (loop, running test/text_book suites branch+base: flutter test test/text_book -j 1 -r expanded)
 heartbeat: 2026-12-25T08:22:46Z (loop, running test/text_book suites branch+base: flutter test test/text_book -j 1 -r expanded)
+done: prbody/8176-fix b49099bca (fix/page-shape-initial-links-8176 @ 94a70d016) 2026-12-25T08:24:30Z
