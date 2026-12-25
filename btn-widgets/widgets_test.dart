@@ -59,8 +59,9 @@ Future<void> _seedHistory(ProbeContext c) async {
 }
 
 Future<void> _openHistoryWithQuery(ProbeContext c) async {
+  // No book open: on weak a book opened here kept rebuilding its lines
+  // (SmartTextWidget) inside the measured window.
   await c.closeAllTabs();
-  await c.openBook('בראשית');
   await _seedHistory(c);
   await c.tap(find.byTooltip(RegExp('^הצג היסטוריה')));
   await c.waitFor(() => _historyField().evaluate().isNotEmpty, 'history field');
