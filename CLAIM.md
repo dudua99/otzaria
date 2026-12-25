@@ -27,3 +27,7 @@ done so far:
 - design notes for the mechanism: keyboard nodes are registered per index at build (_MenuKeyboard.register in _buildLeafEntry); with spacers register ALL rows' nodes in _buildSubmenuChildren without widgets, and the window must listen to keyboard.highlight and grow to the highlighted index before _KbHighlight.showOnScreen; dividers in the links menu (groups) are 9 px (Padding 4+4 + Divider 1), rows one height -> prefix offsets per kind.
 interrupted: 2026-12-24T23:48:12Z worker 99-U8 run budget (3 h) over; nothing uncommitted is needed
 next: implement window + spacers on perf/links-submenu-window-btn-links2 from current upstream/dev per notes/btn-links2.md (take the tests/scenario of perf/links-submenu-lazy-btn-links and the 2 commits of perf/context-menu-panel-once-btn-readerA2 17eb8f082); env: tool/perf_probe setup + fetch_real_library --with-index
+
+takeover: 2026-12-25T07:36:24Z from 4dcc815 (worker 00-D)
+instructions: WORKER.md + notes/round24.md + notes/btn.md + notes/btn-links.md + notes/btn-links2.md
+next: env setup, then implement window + spacers on perf/links-submenu-window-btn-links2 (per previous next:)
