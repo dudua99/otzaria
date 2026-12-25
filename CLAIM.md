@@ -18,3 +18,5 @@ done so far:
 - 'print dialog open': find.byTooltip('הדפסה') found nothing on the reader (overflow menu?) -> fix the finder
 - env notes: setup_linux_probe_env.sh ~10 min; Flutter 3.50.1 needed (3.47.9 too old: SDK >=3.14); library cache: put seforim.db + lexical-v2.db into ~/.cache/otzaria-real-library/v44-20261218123905/books and echo db > READY; disk allowance is small: delete rust target dirs you do not need
 next: take N1 apart (time catalog()/query() vs category counts vs first frame, weak), read every file of FILES.tsv, ACTIONS.tsv rows for all 163 handlers, scenario actions: add/edit/delete note, notes tab in the reader (PersonalNotesSidebar, tabbed_commentary_panel.dart:285), notes search typing (notes_search_header.dart), export dialog, print preview
+
+takeover: 2026-12-25T07:39:23Z from a65ba4c (worker 00-D)
