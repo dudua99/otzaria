@@ -8,3 +8,4 @@ done so far:
 - decided gate: ContextMenuUtils.linkTargetReportAction returns null when linkContext.sourceBook.isUserBook (all callers funnel through it; attached-source reports are explicitly tested as supported, so only user_books.db)
 - test added in test/book_common/report_menu_entry_test.dart
 next: run test on base (fail) + branch (pass), commit, regressions
+done: prbody/8211-fix 68cb5f134 (fix branch fix/hide-link-report-personal-books-8211 @ 84c34e27b) 2026-12-25T08:23:40Z
