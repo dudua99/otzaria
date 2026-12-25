@@ -315,3 +315,8 @@ test/workspaces/workspace_switcher_dialog_test.dart | kept (1 weak candidate) | 
 
 ## RUN T2 25.12 10:55Z (helping: area not on any T list; ledger restored from archive/deleted-branches-2026-12-23; upstream/dev 8e3de824c8)
 CLAIM T2 25.12 10:55Z: test/navigation/switch_to_tab_index_test.dart test/settings/services/offline_send_save_test.dart test/settings/settings_search_commentary_panel_test.dart test/settings/widgets/pixel_snapped_audit_test.dart — auditing now
+test/navigation/switch_to_tab_index_test.dart | kept | T2 25.12 full read (4, #7933): resolveSwitchToTabIndex — index only (valid / out of range), key only, key beats stale index, gone key with a valid index → null. windows_jump_list_service_test reaches it through link parsing (other entry point, index always null).
+test/settings/services/offline_send_save_test.dart | kept | T2 25.12 full read (1 × cancelled/not): large script copied to the chosen folder without going through memory; cancel saves nothing; source kept.
+test/settings/settings_search_commentary_panel_test.dart | kept | T2 25.12 full read (4-query loop + English, #7968).
+test/settings/widgets/pixel_snapped_audit_test.dart | kept | T2 25.12 full read (2): taps match the painted strip edges at fractional scroll; vertical PageView landing keeps the strip on a whole pixel without repaint. settings_tab_scroll_view_test (#4278) checks paint snapping during scroll / kept-alive horizontal page — different conditions.
+All 4 kept — no commits.
