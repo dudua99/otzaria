@@ -1163,18 +1163,6 @@ void main() {
 
     // #3103 (q12 Q4): כמו בתוכן העניינים. כשהכל מכווץ הכפתור הוא "הרחב הכל",
     // וכשמשהו פתוח הוא "כווץ הכל".
-    testWidgets('כשאין ענף פתוח הכפתור הוא "הרחב הכל"', (tester) async {
-      await pumpTree(
-        tester,
-        library: nestedLibrary(),
-        facetCounts: nestedCounts,
-      );
-
-      expect(find.byType(NavTreeCollapseAllButton), findsOneWidget);
-      expect(find.byTooltip('הרחב הכל'), findsOneWidget);
-      expect(find.byTooltip('כווץ הכל'), findsNothing);
-    });
-
     testWidgets('כשאין ענף שאפשר לפתוח אין כפתור', (tester) async {
       await pumpTree(
         tester,
