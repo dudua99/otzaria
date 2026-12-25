@@ -21,3 +21,4 @@ heartbeat: 2026-12-25T09:52:56Z running before normal (run 3/5) then before weak
 heartbeat: 2026-12-25T10:11:30Z before-normal done (wip c65b70696), before-weak run 3/5; next after-normal/after-weak with lib restored (git checkout HEAD -- lib/widgets/...)
 heartbeat: 2026-12-25T10:36:40Z before-weak done (wip); after-normal running (run-1: history caret built 1521 vs dev 3851-12176)
 heartbeat: 2026-12-25T10:53:48Z after-normal done (history caret max_build 24.1->1.9 ms, rebuilds 3851-12176 -> ~1520); after-weak running
+heartbeat: 2026-12-25T11:13:37Z all probe runs done (wip); branch 84b98d644; related tests (272 files) running branch vs base; next: prbody/btn-widgets-fix (PARTIAL)
