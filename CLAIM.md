@@ -321,3 +321,4 @@ test/find_ref/find_ref_whole_talmud_work_test.dart | kept | T1 25.12 full read (
 test/find_ref/helpers/find_ref_format_harness.dart | kept | helper used by find_ref_format_choice/safety/visual tests (protected).
 test/indexing/repository/orphan_official_index_entries_native_test.dart | kept | T1 25.12 full read (5, issue #8052 in header): deleted official (+external) dropped, catalog without official books drops none, replaced catalog keeps returned book, new index path drops none, dictionary swap during commit keeps tracking.
 test/semantic_search/semantic_identity_assets_test.dart | kept | T1 25.12 (1): bundled model.json set == vector families' identity assets (repo-scan meta test, protected).
+CLAIM T2 25.12 19:06Z: test/find_ref/find_ref_amud_mark_rank_test.dart test/find_ref/find_ref_tractate_initials_tail_test.dart (new on dev 25.12) — auditing now
