@@ -238,3 +238,6 @@ CLAIM T1 25.12: test/core/external_link_launcher_test.dart test/core/focus_repos
 test/core/external_link_launcher_test.dart | kept | T1 25.12 (1): scans lib/ for direct launchUrl calls (issue #7990, repo-scan meta test, protected).
 test/core/focus_repository_dialog_keeps_focus_test.dart | kept | T1 25.12 full read (3, issue #8051 in header): pending tab focus waits for dialog close (exact request counts), late-registered tab under dialog, closed-but-registered dialog does not block.
 test/core/ui_snack_error_list_test.dart | kept | T1 25.12 full read (2, issue #7923 in header): multi-line error list stays until close button; one-line error auto-hides.
+
+## RUN T3 25.12 22:21Z — upstream/dev 52cd389b0. Files already in this ledger gained new test cases on dev after their audit (git diff 12f37c22c..dev); re-reading the new cases. Blocked: external_uri_router_test (#3036).
+CLAIM T3 25.12 22:42Z: test/core/user_state/window_session_and_reports_store_test.dart test/core/focus_repository_per_window_test.dart test/core/windowing/multiview/view_window_scope_test.dart test/core/windowing/multiview/view_window_opener_test.dart (new tests since 19.12) — auditing now
