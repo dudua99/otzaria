@@ -357,3 +357,11 @@ test/installer/product_identity_version_test.dart | kept | T2 25.12 full read (9
 
 ## RUN T3 25.12 23:30Z (helping T1 list) — upstream/dev f4f843656. Files already in this ledger whose tests changed on dev after their audit (git diff 12f37c22c..dev), no ledger line since 20.12.
 CLAIM T3 25.12 23:30Z: test/release/release_draft_upload_test.dart test/tools/plugin_group_launcher_test.dart test/tools/measurement_converter_screen_test.dart test/tools/calendar/dialogs/calendar_print_dialog_test.dart test/tools/aramaic_dictionary/aramaic_dictionary_screen_test.dart test/tools/tools_launcher_safer_mode_test.dart test/tools/calendar/services/google_calendar_service_scopes_test.dart — auditing now
+test/release/release_draft_upload_test.dart | kept | T3 25.12 new (7 + variants): published identical assets recorded without mutation, published release rejects new/replacement, publication after deletion / failed upload / last failure / between files stops mutations, draft response validation table.
+test/tools/plugin_group_launcher_test.dart | kept | T3 25.12 new #7922 (4): background tap leaves folder; tiles/search/secondary click don't; fling-stopping tap doesn't; scrollbar thumb click doesn't.
+test/tools/measurement_converter_screen_test.dart | kept | T3 25.12 new (1): link restores calculation, copy button copies URI, update on mounted screen, invalid links table.
+test/tools/calendar/dialogs/calendar_print_dialog_test.dart | kept | T3 25.12 changed (2 renamed + focus case): behavior change on dev (switch off at open, selection kept) — assertions exact.
+test/tools/aramaic_dictionary/aramaic_dictionary_screen_test.dart | kept | T3 25.12 new #7872 (2): alphabetical browse 20 at a time with "show more", normalized-empty query shows browse.
+test/tools/tools_launcher_safer_mode_test.dart | kept | T3 25.12 new #7990 (1): store link in safer mode needs password; cancel launches nothing.
+test/tools/calendar/services/google_calendar_service_scopes_test.dart | kept | T3 25.12 new (1): safer cancel releases Google connect before OAuth.
+Result: no commits for ta4 (all kept).
