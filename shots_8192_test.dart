@@ -35,6 +35,7 @@ import 'package:otzaria/personal_notes/models/personal_note.dart';
 import 'package:otzaria/personal_notes/repository/personal_notes_repository.dart';
 import 'package:otzaria/personal_notes/widgets/personal_note_content_view.dart';
 import 'package:otzaria/text_book/view/tabbed_commentary_panel.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/widgets/commentary/links_list_view.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -171,11 +172,12 @@ Future<void> _xClick(WidgetTester tester, Offset p, {int button = 1}) async {
 }
 
 
+String _lastSpan = '';
 final _nikud = RegExp('[\u0591-\u05C7]');
 
 /// Finds [words] (nikud ignored) inside a RenderParagraph under [root];
 /// returns the global rect of the match, or null.
-Rect? _findWords(Finder root, String words) {
+Rect? _findWords(Finder root, String words, {bool Function(Rect)? where}) {
   final want = words.replaceAll(_nikud, '');
   Rect? found;
   for (final el in root.evaluate()) {
@@ -203,7 +205,17 @@ Rect? _findWords(Finder root, String words) {
               rect = rect.expandToInclude(b.toRect());
             }
             final tl = r.localToGlobal(rect.topLeft);
-            found = tl & rect.size;
+            final g = tl & rect.size;
+            if (where == null || where(g)) {
+              found = g;
+              final sp = r.text.getSpanForPosition(TextPosition(offset: s + 1));
+              _lastSpan = sp is TextSpan
+                  ? 'decoration=${sp.style?.decoration} '
+                        'decorationStyle=${sp.style?.decorationStyle} '
+                        'hover=${sp.onEnter != null} '
+                        'cursor=${sp.mouseCursor}'
+                  : '${sp.runtimeType}';
+            }
           }
         }
       }
@@ -214,6 +226,26 @@ Rect? _findWords(Finder root, String words) {
     if (ro != null) visit(ro);
   }
   return found;
+}
+
+/// Real mouse-wheel scrolling over [at] until [words] lie inside [view].
+Future<Rect?> _wheelIntoView(
+  WidgetTester tester,
+  Finder root,
+  String words,
+  Rect view,
+  Offset at, {
+  bool Function(Rect)? where,
+}) async {
+  for (var i = 0; i < 120; i++) {
+    final r = _findWords(root, words, where: where);
+    if (r == null) return null;
+    if (r.top >= view.top + 60 && r.bottom <= view.bottom - 160) return r;
+    await _xMove(tester, at);
+    await _x(['click', r.top < view.top + 60 ? '4' : '5']);
+    await _pumpFor(tester, const Duration(milliseconds: 250));
+  }
+  return _findWords(root, words, where: where);
 }
 
 int _popups() => find.byType(PersonalNotesListView).evaluate().length;
@@ -331,13 +363,18 @@ void main() {
 
     void state(String label, Finder root) {
       final r = _findWords(root, _noteWords);
-      _note('[$label] wordsRect=$r panelRect=${tester.getRect(panel.first)} '
+      _note('[$label] wordsRect=$r span($_lastSpan) panelRect=${tester.getRect(panel.first)} '
           'notePopups=${_popups()} popupShowsNote=${_popupHasNote()} '
           'linksViews=${find.byType(LinksListView).evaluate().length}');
     }
 
     // (1) commentary panel hover.
-    var r = _findWords(panel, _noteWords)!;
+    final panelRect = tester.getRect(panel.first);
+    var r = (await _wheelIntoView(
+      tester, panel, _noteWords, panelRect, panelRect.center,
+    ))!;
+    await _pumpFor(tester, const Duration(seconds: 1));
+    r = _findWords(panel, _noteWords)!;
     state('${phase}_commentary_before_hover', panel);
     await _xMove(tester, r.center + const Offset(0, 40));
     await _xMove(tester, r.center);
@@ -347,13 +384,54 @@ void main() {
     await _xMove(tester, Offset(r.center.dx, 30));
     await _pumpFor(tester, const Duration(seconds: 1));
 
-    // (2) links tab.
+    // (2) select בראשית ב, ד (line 38, 1-based) by a real click: it has a
+    // REFERENCE link to the same Rashi line (רש"י על בראשית, line 7).
+    const verse = 'אלה תולדות השמים והארץ בהבראם';
+    bool outsidePanel(Rect g) => g.left > panelRect.right;
+    final app0 = find.byType(App);
+    final mainAt = Offset((panelRect.right + 1400) / 2, 500);
+    final vr = await _wheelIntoView(
+      tester, app0, verse, Rect.fromLTRB(panelRect.right, 140, 1400, 880),
+      mainAt, where: outsidePanel,
+    );
+    _note('verse 2:4 rect=$vr');
+    if (vr == null) _abort('verse 2:4 not found', 9);
+    int? sel() {
+      final st = tab.bloc.state;
+      return st is TextBookLoaded ? st.selectedIndex : null;
+    }
+    for (var attempt = 1; attempt <= 3 && sel() == null; attempt++) {
+      await _xMove(tester, vr.center);
+      await _x(['mousedown', '1']);
+      await _pumpFor(tester, const Duration(milliseconds: 120));
+      await _x(['mouseup', '1']);
+      await _pumpFor(tester, const Duration(milliseconds: 1500));
+      _note('select click attempt $attempt -> selectedIndex=${sel()}');
+    }
+    await _pumpFor(tester, const Duration(seconds: 2));
+    final bs = tab.bloc.state;
+    _note('selected: ${bs is TextBookLoaded ? 'selectedIndex=${bs.selectedIndex} selectedIndices=${bs.selectedIndices} visibleLinks=${bs.visibleLinks.length}' : bs.runtimeType}');
+
+    // links tab.
     final linksTab = find.descendant(of: panel, matching: find.text('קישורים'));
     _note('links tab labels: ${linksTab.evaluate().length}');
     if (linksTab.evaluate().isEmpty) _abort('no links tab', 6);
     await _xClick(tester, tester.getCenter(linksTab.first));
     await _pumpFor(tester, const Duration(seconds: 3));
     final links = find.byType(LinksListView);
+    // Narrow the 494 links of the verse with the list's own search field.
+    final field = find.descendant(of: links, matching: find.byType(TextField));
+    _note('links search fields: ${field.evaluate().length}');
+    if (field.evaluate().isNotEmpty) {
+      await _xClick(tester, tester.getCenter(field.first));
+      // xdotool's Hebrew typing has no physical key (debug assertion in
+      // HardwareKeyboard), so the text goes in through the text input.
+      await tester.enterText(field.first, _rashi);
+      await _pumpFor(tester, const Duration(seconds: 2));
+      final typed = (field.evaluate().first.widget as TextField).controller?.text;
+      _note('typed via enterText: "$typed"');
+      await _pumpFor(tester, const Duration(seconds: 2));
+    }
     final tiles = find.descendant(of: links, matching: find.byType(ExpansionTile));
     final keys = <String>[];
     Element? target;
@@ -384,6 +462,11 @@ void main() {
     await _pumpFor(tester, const Duration(seconds: 2));
     _note('rashi tile opened: wordsVisible=$opened');
     if (!opened) _abort('note words not visible in the opened link', 8);
+    final linksRect = tester.getRect(links.first);
+    r = (await _wheelIntoView(
+      tester, links, _noteWords, linksRect, linksRect.center,
+    ))!;
+    await _pumpFor(tester, const Duration(seconds: 1));
     r = _findWords(links, _noteWords)!;
     await _xMove(tester, Offset(r.center.dx, r.center.dy + 60));
     await _pumpFor(tester, const Duration(seconds: 1));

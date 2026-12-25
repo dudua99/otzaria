@@ -1,0 +1,28 @@
+lib=/root/.local/share/otzaria/books
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+tabs at start: 0
+phase=before
+note: removed 1 old; created id=pn_1798195098917512b77c6573 book=רש"י על בראשית line=7 anchorText="במדת הדין" wordAnchored=true status=PersonalNoteStatus.located
+book open: title="בראשית" panels=1 wordsFound=true tabs=1
+xwininfo:  Absolute upper-left X: 0 Absolute upper-left Y: 0 Width: 1400 Height: 900 
+window origin x=0 y=0
+[before_commentary_before_hover] wordsRect=Rect.fromLTRB(214.9, 677.0, 318.0, 710.0) span(decoration=TextDecoration.underline decorationStyle=TextDecorationStyle.dotted hover=false cursor=SystemMouseCursor(click)) panelRect=Rect.fromLTRB(12.0, 110.0, 362.0, 885.0) notePopups=0 popupShowsNote=false linksViews=0
+[before_commentary_hover] wordsRect=Rect.fromLTRB(214.9, 677.0, 318.0, 710.0) span(decoration=TextDecoration.underline decorationStyle=TextDecorationStyle.dotted hover=false cursor=SystemMouseCursor(click)) panelRect=Rect.fromLTRB(12.0, 110.0, 362.0, 885.0) notePopups=0 popupShowsNote=false linksViews=0
+pre-shot before_commentary_hover navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready before_commentary_hover window=1400x900 view=1400x900 dpr=1.0
+verse 2:4 rect=Rect.fromLTRB(932.9, 680.7, 1251.0, 718.2)
+select click attempt 1 -> selectedIndex=37
+selected: selectedIndex=37 selectedIndices={37} visibleLinks=494
+links tab labels: 1
+links search fields: 1
+typed via enterText: "רש"י על בראשית"
+links: views=1 tiles=2 keys=[רש"י על בראשית_38_7__רש"י על בראשית, א, א, ג_null_null_REFERENCE_o_655_3695, רש"י על בראשית_38_911__רש"י על בראשית, יז, כד, א_null_null_REFERENCE_o_655_3695]
+rashi tile opened: wordsVisible=true
+[before_links_open] wordsRect=Rect.fromLTRB(229.9, 546.0, 334.0, 579.0) span(decoration=null decorationStyle=null hover=false cursor=defer) panelRect=Rect.fromLTRB(12.0, 110.0, 362.0, 885.0) notePopups=0 popupShowsNote=false linksViews=1
+pre-shot before_links_open navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready before_links_open window=1400x900 view=1400x900 dpr=1.0
+[before_links_hover] wordsRect=Rect.fromLTRB(229.9, 546.0, 334.0, 579.0) span(decoration=null decorationStyle=null hover=false cursor=defer) panelRect=Rect.fromLTRB(12.0, 110.0, 362.0, 885.0) notePopups=0 popupShowsNote=false linksViews=1
+pre-shot before_links_hover navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready before_links_hover window=1400x900 view=1400x900 dpr=1.0
+done
