@@ -452,3 +452,6 @@ test/book_common/report_menu_entry_test.dart | kept | T2 25.12 18:58Z: new case 
 Still skipped (open PRs, 36 open 25.12 18:50Z): link_anchor_markers_test + commentary_print_markers_test (#7669), commentator_name_matching_test (#8224), printing_screen_export_profile_test (#3036), commentator_links_preview_test (#8114 #8252), pdf_book_bloc_test (#8213). ta6/ta10 blockers (#8213 #8079 #8260) still open; no ta6/ta10 test change on dev since 6aa6162c1.
 test/pdf_book/pdf_restored_search_pane_test.dart | kept | T1 25.12 19:52Z: new case from #8243 (6008b707a) 'switching a tab of the right pane does not rebuild the screen' (#1692, btn-pdfui) read fully — performance guard (PdfBookScreen builds 0 across onTabChanged 1→2); no other test checks the screen rebuild on a right-pane tab switch (pdf_commentary_panel_test:134 only records the index). Rest of the file unchanged since batch ta7-13..15. Kept, no commit.
 Correction T1: the pdf_restored_search_pane_test line above was written 25.12 19:35Z (not 19:52Z).
+
+## RUN T2 25.12 21:47Z (upstream/dev 52cd389b0; 31 open PRs)
+CLAIM T2 25.12 21:47Z: test/pdf_book/pdf_outline_collapse_all_test.dart (new) + new cases in test/pdf_book/pdf_restored_search_pane_test.dart — auditing now (commentator_links_preview_test new cases still blocked by #8114)
