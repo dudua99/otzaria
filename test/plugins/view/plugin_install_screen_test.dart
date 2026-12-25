@@ -499,35 +499,6 @@ void main() {
     expect(sw.value, isFalse);
   });
 
-  testWidgets('הרשאות כבויות כברירת מחדל מוצגות לפני האחרות', (
-    tester,
-  ) async {
-    await _openDialog(
-      tester,
-      bloc,
-      _manifest(
-        permissions: [
-          'notes.read',
-          pluginStartupContributionsPermission,
-          pluginRunOnStartupPermission,
-          'calendar.read',
-        ],
-      ),
-      screenHeight: 1400,
-    );
-
-    final sensitiveY = tester.getTopLeft(find.text('טעינה אוטומטית ברקע')).dy;
-    final contributionsY = tester
-        .getTopLeft(find.text('רכיבים בפתיחת התוכנה'))
-        .dy;
-    final notesY = tester.getTopLeft(find.text('הערות אישיות — צפייה')).dy;
-    final calendarY = tester.getTopLeft(find.text('לוח שנה עברי')).dy;
-    expect(sensitiveY, lessThan(notesY));
-    expect(contributionsY, lessThan(notesY));
-    expect(sensitiveY, lessThan(calendarY));
-    expect(notesY, lessThan(calendarY));
-  });
-
   testWidgets('כל נושא מופיע תחת כותרת אחת, בסדר קבוע (issue #8178)', (
     tester,
   ) async {
@@ -539,7 +510,9 @@ void main() {
           'calendar.read',
           'notes.read',
           'reader.toolbar',
+          pluginRunOnStartupPermission,
           'history.read',
+          pluginStartupContributionsPermission,
         ],
       ),
       screenHeight: 1400,
@@ -547,6 +520,7 @@ void main() {
 
     final titles = [
       'רכיבים שהתוסף מוסיף לאוצריא',
+      'פעולה ברקע',
       'המידע האישי שלך',
       'כללי',
     ];
@@ -557,7 +531,18 @@ void main() {
       for (final title in titles) tester.getTopLeft(find.text(title)).dy,
     ];
     expect(positions, [...positions]..sort());
-    expect(find.text('פעולה ברקע'), findsNothing);
+    expect(find.text('אינטרנט, קבצים ומחשב'), findsNothing);
+
+    // ההרשאות הכבויות כברירת מחדל (רכיבים, רקע) לפני המידע האישי והכללי.
+    double y(String label) => tester.getTopLeft(find.text(label)).dy;
+    final sensitiveY = y('טעינה אוטומטית ברקע');
+    final contributionsY = y('רכיבים בפתיחת התוכנה');
+    final notesY = y('הערות אישיות — צפייה');
+    final calendarY = y('לוח שנה עברי');
+    expect(sensitiveY, lessThan(notesY));
+    expect(contributionsY, lessThan(notesY));
+    expect(sensitiveY, lessThan(calendarY));
+    expect(notesY, lessThan(calendarY));
   });
 
   testWidgets('הרשאה תלויה נעולה עד שמאשרים את זו שלפניה (issue #8178)', (
