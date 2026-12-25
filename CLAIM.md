@@ -342,3 +342,6 @@ Port: nothing. QA: every READY -g-fix (ta1, ta2, ta4, ta5, ta11, ta12, ta13) has
 upstream/dev moved 12f37c22c → 82a2d5085 (104 commits; ta1/2/4/5/11/12/13 merged 16:50Z). No test changes in test/search (ta6) or the ta10 folders; ta7 got new cases in 4 files + 1 new file (T3 audited it).
 Port: nothing. QA: no READY -g-fix without -g-qa. ta10-g-fix stays IN PROGRESS (#3442 still open; test/audit-ta10 a191f9b73 merges cleanly into 82a2d5085).
 Audit: ta7 new cases — 5 kept, 1 strengthened (talmud_daf_view_test Home/End/space; mutation proven). New group branch test/audit-ta7 @ b9bef6ff2 + prbody/ta7-g-fix IN PROGRESS (4 ledger files skipped for open PRs #7669 #3442/#6554 #6368/#6385 — coordinator: CLOSE ta7 or wait). Nothing else unaudited in ta6/ta7/ta10.
+
+## RUN T2 25.12 09:47Z (ledger restored from archive/deleted-branches-2026-12-23; upstream/dev 8e3de824c8; 39 open PRs — #8213 touches most of test/search)
+CLAIM T2 25.12 09:47Z: test/search/search_scope_menu_select_all_matches_test.dart test/search/search_scope_menu_toggle_test.dart (new) + freed skips (#7085 #6969 closed): test/search/search_facet_filtering_book_filter_test.dart test/search/search_navigation_tree_test.dart test/search/search_scope_menu_search_actions_test.dart + new cases in scope_tree_test — auditing now
