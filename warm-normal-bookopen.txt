@@ -1,0 +1,78 @@
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:52:55.681 app up in 542 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu; calibration 50.2 ms, library /home/user/ap/before-normal.work/run-1/home/.local/share/otzaria/books
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:07.737 semantics enabled: true
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:07.737 idle 2 s: 0 frames; builds: 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:07.738 open bava batra: setup
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN בבא בתרא text loaded 103ms content=75,toc=18,bookInfo=8,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:11.043 open bava batra: act
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN בבא בתרא text loaded 168ms content=42,toc=23,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=102,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:27.074 open bava batra cold#0 reaction=153.125 content=957.833 quiet=null block=88.305 cpu=8180.0 lag=88.305@800.781 run=77.298 wait=13.684 throttled=0.0 ui_cpu=1679.014 build=68.262 raster=246.437 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:27.075 open bava batra: setup
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:30.859 open bava batra: act
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN בבא בתרא text loaded 85ms content=14,toc=36,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=34,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:46.361 open bava batra warm#1 reaction=159.734 content=434.78 quiet=null block=84.904 cpu=7110.0 lag=84.904@172.492 run=5.521 wait=0.031 throttled=0.0 ui_cpu=1478.768 build=23.343 raster=96.367 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:46.363 open bava batra: setup
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:53:49.483 open bava batra: act
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN בבא בתרא text loaded 86ms content=40,toc=24,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=20,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:54:05.063 open bava batra warm#2 reaction=159.342 content=497.823 quiet=null block=113.5 cpu=7320.0 lag=113.5@1552.285 run=5.588 wait=3.074 throttled=0.0 ui_cpu=1561.902 build=49.097 raster=100.281 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:54:05.064 open temura: setup
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN תמורה text loaded 201ms content=151,toc=50,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:54:09.303 open temura: act
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:54:54.683 open temura cold#0 reaction=237.259 content=null quiet=null block=127.98 cpu=14010.0 lag=127.98@222.982 run=77.851 wait=42.118 throttled=0.0 ui_cpu=4084.307 build=9.702 raster=145.617 content not found
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:54:54.685 open temura: setup
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:54:57.032 open temura: act
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:55:42.363 open temura warm#1 reaction=117.189 content=null quiet=null block=96.022 cpu=14230.0 lag=96.022@1989.896 run=45.056 wait=1.086 throttled=0.0 ui_cpu=4091.715 build=1.531 raster=139.281 content not found
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:55:42.365 open temura: setup
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:55:44.619 open temura: act
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:56:29.916 open temura warm#2 reaction=156.293 content=null quiet=null block=86.115 cpu=14260.0 lag=86.115@505.621 run=42.522 wait=40.29 throttled=0.0 ui_cpu=4035.39 build=1.546 raster=175.077 content not found
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:56:29.918 open shemot: setup
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN שמות text loaded 72ms content=53,toc=18,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:56:32.803 open shemot: act
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN שמות text loaded 268ms content=20,toc=9,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=237,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:56:48.715 open shemot cold#0 reaction=249.584 content=806.582 quiet=null block=140.895 cpu=8670.0 lag=140.895@203.507 run=87.6 wait=38.052 throttled=0.0 ui_cpu=1881.241 build=65.472 raster=141.785 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:56:48.717 open shemot: setup
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:56:51.731 open shemot: act
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN שמות text loaded 136ms content=32,toc=14,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=89,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:57:07.395 open shemot warm#1 reaction=205.183 content=522.494 quiet=null block=108.785 cpu=7220.0 lag=108.785@418.77 run=46.551 wait=46.163 throttled=0.0 ui_cpu=1635.824 build=33.565 raster=127.75 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:57:07.396 open shemot: setup
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:57:11.136 open shemot: act
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN שמות text loaded 209ms content=100,toc=56,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=52,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:57:26.806 open shemot warm#2 reaction=111.682 content=605.333 quiet=null block=90.424 cpu=7280.0 lag=90.424@297.202 run=11.788 wait=0.882 throttled=0.0 ui_cpu=1561.147 build=46.669 raster=114.863 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:57:26.808 open mishna kidushin: setup
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN משנה קידושין text loaded 135ms content=121,toc=13,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:57:31.095 open mishna kidushin: act
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN משנה קידושין text loaded 113ms content=8,toc=35,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=69,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:57:46.864 open mishna kidushin cold#0 reaction=136.409 content=596.528 quiet=null block=58.458 cpu=4530.0 lag=58.458@519.971 run=52.344 wait=0.034 throttled=0.0 ui_cpu=1638.886 build=41.121 raster=209.461 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:57:46.867 open mishna kidushin: setup
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:57:49.819 open mishna kidushin: act
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN משנה קידושין text loaded 299ms content=6,toc=16,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=276,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:58:05.622 open mishna kidushin warm#1 reaction=154.569 content=695.775 quiet=null block=59.616 cpu=5230.0 lag=59.616@597.715 run=30.097 wait=27.402 throttled=0.0 ui_cpu=1539.576 build=48.793 raster=104.222 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:58:05.624 open mishna kidushin: setup
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:58:08.868 open mishna kidushin: act
+/home/user/ap/before-normal.work/run-1/app.log:BOOKOPEN משנה קידושין text loaded 80ms content=3,toc=8,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=67,emit=0
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:58:24.324 open mishna kidushin warm#2 reaction=100.557 content=384.335 quiet=null block=62.533 cpu=4680.0 lag=62.533@672.33 run=40.978 wait=21.874 throttled=0.0 ui_cpu=1443.274 build=46.15 raster=114.486 
+/home/user/ap/before-normal.work/run-1/app.log:[action-probe] 07:58:24.327 done
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:58:25.292 app up in 470 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu; calibration 48.0 ms, library /home/user/ap/before-normal.work/run-2/home/.local/share/otzaria/books
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:58:37.349 semantics enabled: true
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:58:37.349 idle 2 s: 0 frames; builds: 
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:58:37.350 open bava batra: setup
+/home/user/ap/before-normal.work/run-2/app.log:BOOKOPEN בבא בתרא text loaded 71ms content=44,toc=19,bookInfo=7,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:58:40.929 open bava batra: act
+/home/user/ap/before-normal.work/run-2/app.log:BOOKOPEN בבא בתרא text loaded 146ms content=44,toc=16,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=84,emit=0
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:58:56.657 open bava batra cold#0 reaction=162.27 content=831.645 quiet=null block=77.716 cpu=7600.0 lag=77.716@515.758 run=56.912 wait=0.437 throttled=0.0 ui_cpu=1613.062 build=49.565 raster=222.31 
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:58:56.658 open bava batra: setup
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:59:00.583 open bava batra: act
+/home/user/ap/before-normal.work/run-2/app.log:BOOKOPEN בבא בתרא text loaded 83ms content=30,toc=27,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=24,emit=0
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:59:16.167 open bava batra warm#1 reaction=139.275 content=516.774 quiet=null block=89.126 cpu=7530.0 lag=89.126@228.405 run=33.472 wait=31.849 throttled=0.0 ui_cpu=1603.315 build=43.558 raster=104.81 
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:59:16.169 open bava batra: setup
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:59:19.987 open bava batra: act
+/home/user/ap/before-normal.work/run-2/app.log:BOOKOPEN בבא בתרא text loaded 86ms content=51,toc=14,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=19,emit=0
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:59:35.545 open bava batra warm#2 reaction=155.372 content=503.465 quiet=null block=90.175 cpu=7400.0 lag=90.175@268.92 run=35.337 wait=27.792 throttled=0.0 ui_cpu=1589.633 build=44.286 raster=106.948 
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:59:35.547 open temura: setup
+/home/user/ap/before-normal.work/run-2/app.log:BOOKOPEN תמורה text loaded 173ms content=151,toc=21,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 07:59:40.787 open temura: act
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 08:00:26.149 open temura cold#0 reaction=175.049 content=null quiet=null block=111.105 cpu=12490.0 lag=111.105@383.739 run=38.249 wait=14.056 throttled=0.0 ui_cpu=3974.536 build=1.391 raster=143.249 content not found
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 08:00:26.151 open temura: setup
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 08:00:28.484 open temura: act
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 08:01:13.829 open temura warm#1 reaction=147.075 content=null quiet=null block=107.842 cpu=14200.0 lag=107.842@252.221 run=27.653 wait=0.153 throttled=0.0 ui_cpu=4001.711 build=1.487 raster=123.127 content not found
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 08:01:13.831 open temura: setup
+/home/user/ap/before-normal.work/run-2/app.log:[action-probe] 08:01:16.127 open temura: act

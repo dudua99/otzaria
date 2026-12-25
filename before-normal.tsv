@@ -1,0 +1,18 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	50.2	open bava batra	cold	0	153.1	957.8		88.3	16	16	16		8180.0	857.4	48952	204	54920	14741		88.3	800.8	77.3	13.7	0.0	1679.0	68.3	246.4	0
+normal	1	50.2	open bava batra	warm	1	159.7	434.8		84.9	19	19	19		7110.0	864.6	4736	40	54304	14483		84.9	172.5	5.5	0.0	0.0	1478.8	23.3	96.4	0
+normal	1	50.2	open bava batra	warm	2	159.3	497.8		113.5	19	19	19		7320.0	875.8	0	40	54665	14464		113.5	1552.3	5.6	3.1	0.0	1561.9	49.1	100.3	1
+normal	1	50.2	open temura	cold	0	237.3			128.0	16	16	16		14010.0	922.5	0	0	117852	42789	content not found	128.0	223.0	77.9	42.1	0.0	4084.3	9.7	145.6	2
+normal	1	50.2	open temura	warm	1	117.2			96.0	17	17	17		14230.0	924.7	0	0	118755	43170	content not found	96.0	1989.9	45.1	1.1	0.0	4091.7	1.5	139.3	0
+normal	1	50.2	open temura	warm	2	156.3			86.1	17	17	17		14260.0	934.6	0	0	118958	43269	content not found	86.1	505.6	42.5	40.3	0.0	4035.4	1.5	175.1	0
+normal	1	50.2	open shemot	cold	0	249.6	806.6		140.9	16	16	16		8670.0	948.7	41840	76	70600	14416		140.9	203.5	87.6	38.1	0.0	1881.2	65.5	141.8	1
+normal	1	50.2	open shemot	warm	1	205.2	522.5		108.8	13	13	13		7220.0	950.5	0	28	70879	14400		108.8	418.8	46.6	46.2	0.0	1635.8	33.6	127.8	1
+normal	1	50.2	open shemot	warm	2	111.7	605.3		90.4	17	17	17		7280.0	950.6	0	64	71191	14567		90.4	297.2	11.8	0.9	0.0	1561.1	46.7	114.9	0
+normal	1	50.2	open mishna kidushin	cold	0	136.4	596.5		58.5	7	7	7		4530.0	908.8	11588	80	52741	14952		58.5	520.0	52.3	0.0	0.0	1638.9	41.1	209.5	0
+normal	1	50.2	open mishna kidushin	warm	1	154.6	695.8		59.6	11	11	11		5230.0	899.7	56372	52	52610	14919		59.6	597.7	30.1	27.4	0.0	1539.6	48.8	104.2	0
+normal	1	50.2	open mishna kidushin	warm	2	100.6	384.3		62.5	9	9	9		4680.0	907.6	400	52	54207	14751		62.5	672.3	41.0	21.9	0.0	1443.3	46.1	114.5	0
+normal	2	48.0	open bava batra	cold	0	162.3	831.6		77.7	16	16	16		7600.0	901.3	44260	140	56799	14705		77.7	515.8	56.9	0.4	0.0	1613.1	49.6	222.3	0
+normal	2	48.0	open bava batra	warm	1	139.3	516.8		89.1	18	18	18		7530.0	879.8	0	36	54191	14383		89.1	228.4	33.5	31.8	0.0	1603.3	43.6	104.8	0
+normal	2	48.0	open bava batra	warm	2	155.4	503.5		90.2	18	18	18		7400.0	883.0	0	56	54250	14447		90.2	268.9	35.3	27.8	0.0	1589.6	44.3	106.9	0
+normal	2	48.0	open temura	cold	0	175.0			111.1	14	14	14		12490.0	921.2	0	36	119436	43387	content not found	111.1	383.7	38.2	14.1	0.0	3974.5	1.4	143.2	3
+normal	2	48.0	open temura	warm	1	147.1			107.8	18	18	18		14200.0	925.0	0	0	119138	43294	content not found	107.8	252.2	27.7	0.2	0.0	4001.7	1.5	123.1	1
