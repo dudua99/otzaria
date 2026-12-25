@@ -1,0 +1,25 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	43.4	notes pane scroll	cold	0	75.8	135.1	1927.3	62.5	10	10	10		2520.0	881.0	0	28	6361	1876		62.5	222.7	15.5	4.2	0.0	230.4	25.2	79.5	0
+normal	1	43.4	notes pane scroll	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	43.4	notes pane scroll	warm	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	43.4	notes pane scroll	builds	3				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	1	43.4	print dialog open	cold	0				0.0	0	0	0		0.0	929.1	0	0	219	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	1.8	0.0	0.0	0
+normal	1	43.4	print dialog open	warm	1				0.0	0	0	0		10.0	912.7	0	4	219	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	2.1	0.0	0.0	0
+normal	1	43.4	print dialog open	warm	2				0.0	0	0	0		20.0	914.3	0	0	213	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.8	0.0	0.0	0
+normal	1	43.4	print dialog open	builds	3				0.0	0	0	0	0	0.0	924.8	0	4	213	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	0.9	0.0	0.0	0
+normal	2	43.4	notes pane scroll	cold	0	89.6	149.5	1023.3	71.0	10	10	10		2580.0	887.5	0	12	3663	1061		71.0	162.7	13.7	0.1	0.0	192.7	30.0	75.6	0
+normal	2	43.4	notes pane scroll	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	2	43.4	notes pane scroll	warm	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	2	43.4	notes pane scroll	builds	3				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	2	43.4	print dialog open	cold	0				0.0	0	0	0		20.0	905.5	0	0	217	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	4.0	0.0	0.0	0
+normal	2	43.4	print dialog open	warm	1				0.0	0	0	0		0.0	937.4	0	4	217	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	0.8	0.0	0.0	0
+normal	2	43.4	print dialog open	warm	2				0.0	0	0	0		0.0	918.1	0	0	223	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	2.5	0.0	0.0	0
+normal	2	43.4	print dialog open	builds	3				0.0	0	0	0	0	10.0	903.9	0	4	217	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.8	0.0	0.0	0
+normal	3	43.7	notes pane scroll	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	3	43.7	notes pane scroll	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	3	43.7	notes pane scroll	warm	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	3	43.7	notes pane scroll	builds	3				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+normal	3	43.7	print dialog open	cold	0				0.0	0	0	0		20.0	917.1	0	0	231	5	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.6	0.0	0.0	0
+normal	3	43.7	print dialog open	warm	1				0.0	0	0	0		10.0	930.0	0	0	217	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	0.9	0.0	0.0	0
+normal	3	43.7	print dialog open	warm	2				0.0	0	0	0		10.0	918.3	0	0	217	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	4.0	0.0	0.0	0
+normal	3	43.7	print dialog open	builds	3				0.0	0	0	0	0	10.0	897.0	0	0	217	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.8	0.0	0.0	0

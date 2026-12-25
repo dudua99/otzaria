@@ -268,10 +268,24 @@ void main() {
       setup: (c) async {
         await _seedLocated();
         await ex.book(c);
+        await c.waitFor(
+          () => find.byTooltip('הצג מפרשים').evaluate().isNotEmpty,
+          'reader toolbar',
+        );
+        await c.settle();
         if (find.byType(PersonalNotesSidebar).evaluate().isEmpty) {
           await c.tap(find.byTooltip('הצג מפרשים'));
           await c.settle();
+          await c.waitFor(
+            () => find.text('הערות').evaluate().isNotEmpty,
+            'notes tab',
+          );
           await c.tap(find.text('הערות').last);
+          await c.settle();
+          await c.waitFor(
+            () => find.byType(PersonalNotesSidebar).evaluate().isNotEmpty,
+            'notes pane',
+          );
           await c.settle();
         }
         final s = _state(c);
@@ -298,8 +312,21 @@ void main() {
     ),
     ProbeAction(
       'print dialog open',
-      setup: (c) => ex.book(c),
-      act: (c) => c.tap(find.byTooltip(RegExp('^הדפסה')).first),
+      setup: (c) async {
+        await ex.book(c);
+        await c.waitFor(
+          () => find.byTooltip('עוד פעולות').evaluate().isNotEmpty,
+          'reader toolbar',
+        );
+        await c.settle();
+        await c.tap(find.byTooltip('עוד פעולות').last);
+        await c.settle();
+        await c.waitFor(
+          () => find.text('הדפסה').evaluate().isNotEmpty,
+          'overflow menu',
+        );
+      },
+      act: (c) => c.tap(find.text('הדפסה').last),
       expect: (c) => find.descendant(
         of: find.byType(PrintingScreen),
         matching: find.byType(RawImage),

@@ -1,0 +1,49 @@
+diff --git a/lib/personal_notes/view/personal_notes_screen.dart b/lib/personal_notes/view/personal_notes_screen.dart
+index 60ad848e0..5fc0fed8a 100644
+--- a/lib/personal_notes/view/personal_notes_screen.dart
++++ b/lib/personal_notes/view/personal_notes_screen.dart
+@@ -201,7 +201,10 @@ class _PersonalNotesManagerScreenState
+     final request = _request = PersonalNotesSearchCancellation();
+     try {
+       if (refreshCatalog || _catalog == null) {
++        final probeC = Stopwatch()..start(); // PROBE-LOCAL
+         final catalog = await _search.catalog(cancellation: request);
++        // ignore: avoid_print
++        print('[probe-local] catalog: ${probeC.elapsedMicroseconds} us'); // PROBE-LOCAL
+         if (!mounted || generation != _notesLoadGeneration) return;
+         setState(() {
+           _catalog = catalog;
+@@ -213,6 +216,7 @@ class _PersonalNotesManagerScreenState
+           _isLoadingBooks = false;
+         });
+       }
++      final probeQ = Stopwatch()..start(); // PROBE-LOCAL
+       final page = await _search.query(
+         _searchQuery,
+         options: PersonalNotesSearchOptions(
+@@ -230,6 +234,8 @@ class _PersonalNotesManagerScreenState
+         expectedRevision: append ? _page!.revision : _catalog!.revision,
+         cancellation: request,
+       );
++      // ignore: avoid_print
++      print('[probe-local] query: ${probeQ.elapsedMicroseconds} us'); // PROBE-LOCAL
+       if (!mounted || generation != _notesLoadGeneration) return;
+       setState(() {
+         if (!append) _hits.clear();
+@@ -1050,6 +1056,7 @@ class _PersonalNotesManagerScreenState
+         }
+ 
+         final rootCategory = libraryState.library!;
++        final probeSw = Stopwatch()..start(); // PROBE-LOCAL
+         final categoryCounts = personalNotesCategoryCounts(
+           rootCategory,
+           _getNotesCountForBook,
+@@ -1069,6 +1076,8 @@ class _PersonalNotesManagerScreenState
+         ];
+         _flattenNotes(rootCategory, 0, rows, categoryCounts);
+         rows.add(_NotesNavRow.missing());
++        // ignore: avoid_print
++        print('[probe-local] notes tree: ${probeSw.elapsedMicroseconds} us, ${rows.length} rows, books ${_books.length}'); // PROBE-LOCAL
+         // כל הקטגוריות/הספרים הם כרטיס אחד רציף (מעוגל בקצוות, מפריד בין
+         // כל השורות). השורש וה"הערות ללא מיקום" נשארים מחוץ לכרטיס.
+         int? firstGrouped;
