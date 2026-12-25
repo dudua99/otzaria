@@ -103,14 +103,17 @@ int compareFindRefDisplayOrder(
 typedef FindRefBookRank = ({int? foundationalTier, int eraOrder});
 
 /// הצורה של השאילתה שהדירוג צריך, מחושבת פעם אחת לכל שאילתה.
+/// [amudMarked] — השאילתה מסתיימת בנקודה/נקודתיים אחרי מספר ("תמורה ה:"),
+/// ציון עמוד מפורש שהנרמול הופך לטוקן "א"/"ב" בלבד.
 class FindRefRankQuery {
   FindRefRankQuery(
     this.tokens, {
     this.aliasFoundationalTiers = const {},
     this.preferBavli = false,
+    bool amudMarked = false,
   }) : text = tokens.join(' '),
        matchTokens = tokens.map(bookNameMatchToken).toList(growable: false),
-       isDafCitation = queryLooksDafCitation(tokens);
+       isDafCitation = amudMarked || queryLooksDafCitation(tokens);
 
   final List<String> tokens;
   final Set<int> aliasFoundationalTiers;

@@ -4511,7 +4511,10 @@ class FindRefRepository {
     final quotedWords = quotedWordsOf(rawQuery, _normalizeForMatch);
     final punctuationAgrees = <String, bool>{};
 
-    final query = FindRefRankQuery(queryTokens);
+    final query = FindRefRankQuery(
+      queryTokens,
+      amudMarked: _amudMarkTokens(rawQuery) > 0,
+    );
     final rawRef = rawQuery.trimRight();
     // נרמול הופך נקודה ונקודתיים לסימון א/ב; במקור הן מציינות דף במפורש.
     final canPromoteMishnahLine =
