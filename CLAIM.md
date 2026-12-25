@@ -266,3 +266,6 @@ test/plugins/view/plugin_install_screen_test.dart | batch ta2b-1 | T3 25.12: new
 
 ## RUN T3 25.12 summary
 NEW group test/audit-ta2b @ fcd738fec (1 merge). Verified: test/plugins/view+models base 920/0/4 → branch 919/0/4; coverage 14108=14108; analyze/format clean. prbody/ta2b-g-fix e6bda3187 READY — needs QA qa-ta2b-g (not T3). Every test/plugins (non-services) .dart on dev 426c57099 is in this ledger. (Run start was 16:23Z, not 16:40Z as in the claim line.)
+
+## QA T2 25.12 17:10Z
+qa-ta2b-g READY → prbody/ta2b-g-qa 5c564df55 (merge :502→:531 verified; mutation background-after-general reproduced; counts 920/0/4 → 919/0/4 reproduce; coverage 0 lost; #8180 merged, no open PR touches the file).
