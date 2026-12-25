@@ -29,8 +29,10 @@ import 'package:otzaria/library/models/library.dart';
 import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
 import 'package:otzaria/navigation/bloc/navigation_event.dart';
 import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/plugins/services/plugin_search_dialog_registry.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/search_defaults.dart';
+import 'package:otzaria/search/search_dialog_query.dart';
 import 'package:otzaria/search/view/enhanced_search_field.dart';
 import 'package:otzaria/search/view/search_dialog.dart';
 import 'package:otzaria/search/view/search_history_menu.dart';
@@ -209,6 +211,8 @@ void main() {
     Library? library,
     List<Bookmark> historyEntries = const [],
     bool showMessages = false,
+    PluginSearchDialogRegistry? pluginSearchDialogRegistry,
+    PluginSearchSubmitLauncher? pluginSearchSubmitLauncher,
     ThemeData? theme,
     TextScaler? textScaler,
     TextDirection? textDirection,
@@ -302,6 +306,8 @@ void main() {
                     initialSearchMode: initialMode,
                     existingTab: existingTab,
                     editTab: editTab,
+                    pluginSearchDialogRegistry: pluginSearchDialogRegistry,
+                    pluginSearchSubmitLauncher: pluginSearchSubmitLauncher,
                     semanticRepository: repository,
                     semanticConsent: consent,
                     semanticDebugPreview: debug,
@@ -758,6 +764,71 @@ void main() {
     expect(tab.searchBloc.state.configuration.searchMode, SearchMode.fuzzy);
   });
 
+  testWidgets('רשומת היסטוריה במקורב נשארת במקורב כשהחכם שמיש (#7686)', (
+    tester,
+  ) async {
+    final saved = Bookmark(
+      ref: 'צדקה',
+      book: TextBook(title: 'צדקה'),
+      index: 0,
+      isSearch: true,
+      searchMode: SearchMode.fuzzy,
+    );
+    final harness = await pumpDialog(
+      tester,
+      _availability(SemanticAvailabilityPhase.ready),
+      historyEntries: [saved],
+    );
+    expect(find.text('מקורב'), findsNothing);
+    await chooseHistory(tester, saved.ref);
+    expect(find.text('מקורב'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('search-dialog-submit')));
+    await tester.pumpAndSettle();
+    final tab =
+        harness.addedEvents.whereType<AddTab>().single.tab as SearchingTab;
+    addTearDown(tab.dispose);
+    expect(tab.searchBloc.state.configuration.searchMode, SearchMode.fuzzy);
+  });
+
+  testWidgets('חיפוש חדש במצב מקורב: חכם שמיש מעביר למדויק (#7686)', (
+    tester,
+  ) async {
+    await pumpDialog(
+      tester,
+      _availability(SemanticAvailabilityPhase.ready),
+      initialMode: SearchMode.fuzzy,
+    );
+    expect(find.text('מקורב'), findsNothing);
+  });
+
+  testWidgets('טאב קיים במצב מקורב: חכם שמיש מעביר אותו למדויק (#7686)', (
+    tester,
+  ) async {
+    final tab = SearchingTab.newSearch('חיפוש', 'צדקה', mode: SearchMode.fuzzy);
+    addTearDown(tab.dispose);
+    await pumpDialog(
+      tester,
+      _availability(SemanticAvailabilityPhase.ready),
+      initialMode: null,
+      existingTab: tab,
+    );
+    expect(find.text('מקורב'), findsNothing);
+    expect(tab.searchBloc.state.configuration.searchMode, SearchMode.exact);
+  });
+
+  testWidgets('בלי נתוני חכם חיפוש חדש נשאר במקורב (#7686)', (tester) async {
+    final tab = SearchingTab.newSearch('חיפוש', 'צדקה', mode: SearchMode.fuzzy);
+    addTearDown(tab.dispose);
+    await pumpDialog(
+      tester,
+      _availability(SemanticAvailabilityPhase.needsDownload),
+      initialMode: null,
+      existingTab: tab,
+    );
+    expect(find.text('מקורב'), findsOneWidget);
+    expect(tab.searchBloc.state.configuration.searchMode, SearchMode.fuzzy);
+  });
+
   testWidgets('בורר המצב בארבעה מקטעים אינו גולש במסך צר', (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 700));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -1061,8 +1132,9 @@ void main() {
     expect(tab.runOnFirstShow, isTrue);
   });
 
-  // אחרי השליחה שלמעלה הסשן "זוכר" את המצב הסמנטי.
   testWidgets('בלי מצב מבוקש — נפתח במצב הסמנטי שנזכר', (tester) async {
+    SearchDefaults.rememberSessionSemantic(true);
+    addTearDown(() => SearchDefaults.rememberSessionSemantic(false));
     await pumpDialog(
       tester,
       _availability(SemanticAvailabilityPhase.ready),
@@ -1072,6 +1144,8 @@ void main() {
   });
 
   testWidgets('מצב מבוקש במפורש גובר על זיכרון הסשן', (tester) async {
+    SearchDefaults.rememberSessionSemantic(true);
+    addTearDown(() => SearchDefaults.rememberSessionSemantic(false));
     await pumpDialog(tester, _availability(SemanticAvailabilityPhase.ready));
     expect(_queryField, findsNothing);
   });
@@ -1079,6 +1153,9 @@ void main() {
   testWidgets('טאב זמני מבחוץ (איתור/ספרייה) נסגר אחרי שליחה סמנטית', (
     tester,
   ) async {
+    // הטאב מבחוץ גובר על זיכרון הסשן — ולכן הדיאלוג נפתח לא סמנטי.
+    SearchDefaults.rememberSessionSemantic(true);
+    addTearDown(() => SearchDefaults.rememberSessionSemantic(false));
     final existing = SearchingTab('חיפוש', 'צדקה');
     final harness = await pumpDialog(
       tester,
@@ -2096,6 +2173,124 @@ void main() {
     expect(tab.options.includeLexical, isFalse);
     expect(tab.options.groupIdenticalText, isFalse);
     expect(tab.options.order, ResultsOrder.generation);
+  });
+
+  // issue #7860: דיאלוג חיפוש חדש נפתח עם ההקלדה האחרונה. עריכה שהוגשה —
+  // גם של חיפוש חכם, וגם כשהיא פותחת כרטיסייה חדשה — היא ההקלדה האחרונה.
+  group('עריכה שהוגשה היא ההקלדה האחרונה (issue #7860)', () {
+    testWidgets('עריכת חיפוש חכם שהוגשה', (tester) async {
+      await SearchDialogQuery.saveLastTyping('צדקה');
+      final tab = SemanticSearchTab(
+        options: const SemanticQueryOptions(query: 'צדקה', facets: ['/']),
+        createResultsBloc: (_) =>
+            buildResultsBloc(source: null, recorder: RecordingRecorder()),
+      );
+      addTearDown(tab.dispose);
+      await pumpDialog(
+        tester,
+        _availability(SemanticAvailabilityPhase.ready),
+        editTab: tab,
+      );
+      await tester.enterText(_queryField, 'חסד');
+      await tester.tap(find.byKey(const ValueKey('search-dialog-submit')));
+      await tester.pumpAndSettle();
+
+      expect(tab.options.query, 'חסד');
+      expect(SearchDialogQuery.loadLastTyping(), 'חסד');
+    });
+
+    testWidgets('עריכת חיפוש רגיל שהוגשה כחיפוש חכם בכרטיסייה חדשה', (
+      tester,
+    ) async {
+      addTearDown(() => SearchDefaults.rememberSessionSemantic(false));
+      await SearchDialogQuery.saveLastTyping('צדקה');
+      final edited = SearchingTab('חיפוש', 'צדקה');
+      addTearDown(edited.dispose);
+      final harness = await pumpDialog(
+        tester,
+        _availability(SemanticAvailabilityPhase.ready),
+        initialMode: null,
+        editTab: edited,
+      );
+      await tester.tap(_semanticSegment);
+      await tester.pumpAndSettle();
+      await tester.enterText(_queryField, 'חסד');
+      await tester.tap(find.byKey(const ValueKey('search-dialog-submit')));
+      await tester.pumpAndSettle();
+
+      final added = verify(
+        () => harness.tabs.add(captureAny()),
+      ).captured.whereType<AddTab>().single;
+      addTearDown(added.tab.dispose);
+      expect(SearchDialogQuery.loadLastTyping(), 'חסד');
+    });
+
+    testWidgets('עריכת חיפוש חכם שנסגרה בלי חיפוש אינה דורסת', (tester) async {
+      await SearchDialogQuery.saveLastTyping('צדקה');
+      final tab = SemanticSearchTab(
+        options: const SemanticQueryOptions(query: 'צדקה', facets: ['/']),
+        createResultsBloc: (_) =>
+            buildResultsBloc(source: null, recorder: RecordingRecorder()),
+      );
+      addTearDown(tab.dispose);
+      await pumpDialog(
+        tester,
+        _availability(SemanticAvailabilityPhase.ready),
+        editTab: tab,
+      );
+      await tester.enterText(_queryField, 'חסד');
+      await tester.pumpAndSettle();
+      Navigator.of(tester.element(find.byType(SearchDialog))).pop();
+      await tester.pumpAndSettle();
+
+      expect(tab.options.query, 'צדקה');
+      expect(SearchDialogQuery.loadLastTyping(), 'צדקה');
+    });
+
+    testWidgets('עריכה שנשלחה לתוסף היא ההקלדה האחרונה', (tester) async {
+      await SearchDialogQuery.saveLastTyping('צדקה');
+      final tab = SearchingTab(
+        'חיפוש',
+        'צדקה',
+        initialConfiguration: const SearchConfiguration(
+          searchMode: SearchMode.exact,
+        ),
+      );
+      addTearDown(tab.dispose);
+      final registry = PluginSearchDialogRegistry.forTesting();
+      addTearDown(registry.dispose);
+      registry.registerPayload('test.plugin', {
+        'id': 'open-on-submit',
+        'type': 'checkbox',
+        'title': 'חיפוש בתוסף',
+        'defaultValue': true,
+        'openPluginOnSubmit': true,
+        'visibleInModes': ['exact'],
+      });
+      final launches = <(String, Map<String, dynamic>)>[];
+      await pumpDialog(
+        tester,
+        _availability(SemanticAvailabilityPhase.ready),
+        editTab: tab,
+        pluginSearchDialogRegistry: registry,
+        pluginSearchSubmitLauncher: (pluginId, payload) {
+          launches.add((pluginId, payload));
+        },
+      );
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(EnhancedSearchField),
+          matching: find.byType(TextField),
+        ),
+        'חסד',
+      );
+      await tester.tap(find.byKey(const ValueKey('search-dialog-submit')));
+      await tester.pumpAndSettle();
+
+      expect(launches, hasLength(1));
+      expect(launches.single.$1, 'test.plugin');
+      expect(SearchDialogQuery.loadLastTyping(), 'חסד');
+    });
   });
 
   group('זכירת אפשרויות החיפוש החכם (issue #2511)', () {

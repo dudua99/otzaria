@@ -31,6 +31,7 @@
 | `otzaria://open/notes` | פותח הערות אישיות |
 | `otzaria://open/shamor_zachor` | פותח שמור וזכור |
 | `otzaria://open/measurements` | פותח מדות ושיעורים |
+| `otzaria://open/measurements?category=<קטגוריה>&value=<n>&from=<יחידה>&to=<יחידה>&opinion=<שיטה>` | פותח מדות ושיעורים עם החישוב. השמות כפי שהם מוצגים בכלי; `opinion` אופציונלי (אם נדרשת שיטה והיא חסרה, נבחרת שיטת ברירת המחדל). חישוב עם ערכים שגויים אינו מוחל. כפתור "העתק קישור לחישוב" בכלי יוצר את הקישור הזה |
 | `otzaria://open/aramaic_dictionary` | פותח מילון ארמי-עברי |
 | `otzaria://open/aramaic_dictionary?q=<text>` | פותח את המילון ומחפש את `text` מארמית לעברית |
 | `otzaria://open/aramaic_dictionary?q=<text>&from=hebrew` | כנ"ל, מעברית לארמית. `from=aramaic`, ערך לא מוכר או בלי `from` — מארמית לעברית |
@@ -66,7 +67,9 @@
 | `otzaria://open/donate` | פותח את חלונית התרומה בנדרים+ (שם הקופה, מספר הקופה וכתובת הדף, עם העתקה). כינוי: `otzaria://open/nedarim`. הקישור פותח את החלונית עצמה תמיד, בלי בדיקת חיבור ובלי לפתוח דפדפן |
 | `otzaria://open/tool/<tool-id>` | פותח כרטיסיית כלי בעיון לפי מזהה מלא — תומך גם בתוספים |
 | `otzaria://open/plugin/<plugin-id>` | פותח כרטיסיית תוסף בעיון לפי מזהה התוסף |
-| `otzaria://open/tab/<index>` | מעבר לטאב פתוח לפי מיקומו (0-based). אינו פותח טאב חדש; אם המיקום לא קיים — מתעלם. נתמך לשימוש חיצוני; המיקום נפתר מול החלון הראשי |
+| `otzaria://open/tab/<index>` | מעבר לטאב פתוח לפי מיקומו (0-based). אינו פותח טאב חדש; אם המיקום לא קיים — מתעלם. המיקום נפתר מול החלון הפעיל האחרון |
+| `otzaria://open/tab/<index>?window=<id>` | כמו הקודם, בחלון [`AppWindowId`](../lib/core/windowing/app_window_id.dart) הנתון, אם הוא גלוי |
+| `otzaria://open/tab?window=<id>&key=<id>` | מעבר לכרטיסיה חיה בחלון גלוי, גם אם היא שינתה את שמה או את מיקומה. נבנה אוטומטית ב-Jump List של שורת המשימות (Windows), קטגוריה לכל חלון גלוי. הקישור מפסיק לפעול אחרי סגירת הכרטיסיה או יציאה מהתוכנה |
 | `otzaria://open/book/<id>` | פותח ספר טקסט רשמי לפי מזהה מסד הנתונים. |
 | `otzaria://open/book/<id>?source=user` | פותח ספר טקסט אישי לפי מזהה מסד הנתונים. |
 | `otzaria://open/book/<id>?source=db:<slug>` | פותח ספר ממסד ספרים מצורף (`<id>` = `book.id` באותו מסד, `<slug>` = מזהה המסד). ראו [personal_databases.md](personal_databases.md). |
@@ -86,6 +89,7 @@
 otzaria://open/calendar
 otzaria://open/shamor_zachor
 otzaria://open/measurements
+otzaria://open/measurements?category=%D7%90%D7%95%D7%A8%D7%9A&value=5&from=%D7%90%D7%A6%D7%91%D7%A2%D7%95%D7%AA&to=%D7%98%D7%A4%D7%97%D7%99%D7%9D
 otzaria://open/aramaic_dictionary
 otzaria://open/acronyms_dictionary
 otzaria://open/acronyms_dictionary?q=%D7%A8%D7%A9%22%D7%99
@@ -466,7 +470,7 @@ _watchSub = _watchDirectory(queueFile.parent).listen((event) {
 | `OpenScreenAction(Screen)` | `otzaria://open/library`, ... | מסך עליון |
 | `OpenToolAction(String toolId, {ToolQuery? query})` | `otzaria://open/calendar`, `/shamor_zachor`, `/measurements`, `/tikkun_korim`, `/biographies`, `/aramaic_dictionary`, `/acronyms_dictionary`, `/gematria`, `/notes`, `/tool/<id>`, ... | לשונית כלי; `query` מ-`q=`/`from=` לכלים שתומכים בו |
 | `OpenPluginAction(String pluginId)` | `otzaria://open/plugin/<plugin-id>` | פתיחת תוסף ישירות (גם לא-מוצמד) |
-| `SwitchToTabAction(int index)` | `otzaria://open/tab/<index>` | מעבר לטאב פתוח קיים לפי מיקומו |
+| `SwitchToTabAction(int? index, {AppWindowId? window, String? key})` | `otzaria://open/tab/<index>`, `otzaria://open/tab?window=<id>&key=<id>` | מעבר לטאב פתוח לפי מיקום או מזהה חי (Jump List של Windows) |
 | `OpenBookAction(int bookId, {bool isUserBook, int? index, String? searchQuery, bool markSection, String? markText, bool selectLine})` | `otzaria://open/book/<id>?source=user&index=<n>&q=<text>&mark&m=<text>` | ספר בעיון; `source=user` נדרש לספר אישי, וקישור ללא `source` נשאר רשמי לתאימות לאחור |
 | `OpenSettingsTabAction({SettingsTab? tab, String? cardId})` | `otzaria://open/settings`, `/settings/design`, `/settings/library/attached-databases`, ... | פתיחת הגדרות, עם יעד אופציונלי ללשונית או לכרטיס קבוע |
 | `OpenHistoryAction()` | `otzaria://open/history` | דיאלוג היסטוריה |
@@ -562,6 +566,7 @@ case OpenMyFeatureAction():
 
 - **אין התקנה אוטומטית של תוספים ללא אישור משתמש.** גם עם `overwrite=true`, המשתמש רואה את שמות הקבצים והרשאות התוסף לפני ההתקנה בפועל.
 - **`plugin/install` (הורדה מרשת)** מקבל רק `url=` בסכמת `http`/`https` — `file://` וכל סכמה אחרת נדחות בכוונה.
+- **`plugin/install-local` ואסימון אמון:** אם ליד הארכיון יש `<archive>.otztrust` (אסימון חתום של החנות, ראו `PluginTrustToken`), ההתקנה קוראת אותו, ובסיום התקנה מוצלחת מסמנת לפיו את התוסף כמאומת או כבעל תוכן תורני מבינה מלאכותית. האסימון חייב להעיד על אותו מזהה, אותה גרסה ואותו SHA-256 של הארכיון שהותקן, כך ש-ZIP אחר באותו מזהה אינו מסומן. כלי העדכון הלא-מקוון כותב את הקובץ רק ליד ארכיון שהאסימון מעיד עליו. אסימון חסר, פגום, ישן או של ארכיון אחר נבלע בשקט, וההתקנה ממשיכה.
 - **`plugin/install-local` (קובץ מקומי)** מקבל `path=` שחייב להיות **נתיב מוחלט**, להסתיים ב‑`.otzplugin`, ואינו נתיב UNC/התקן (`\\server\share`, `\\.\`, `\\?\`, `//host`). מאחר שקישור `otzaria://` ניתן להפעלה מדף אינטרנט, החסימה מונעת קריאת קובץ שרירותי מהדיסק, שימוש בנתיב יחסי בלתי-צפוי (הנפתר מול תיקיית העבודה), ודליפת אישורי SMB בעצם הגישה לנתיב.
 - **`otzaria://info` אינו ערוץ יציאה.** הדוח נאסף ומוצג בפופאפ מקומי בלבד — הוא אינו נשלח לשום מקום, ו-`_parseInfo` קורא רק `limit=` ו-`files=` (בשונה מ-`plugin/install`, אין כאן `callback=`/`token=`). דף אינטרנט יכול לפתוח את הפופאפ אבל לא לקרוא את תוכנו; ההוצאה היחידה היא העתקה שהמשתמש יוזם בעצמו. הפעולה היא קריאה בלבד ואינה משנה שום מצב באפליקציה.
 - **מקטע `folders` סורק את הדיסק, ולכן הוא היחיד ש-URI חיצוני יכול לגרום לו לעבוד קשה.** התיקיות הן אלו שהמשתמש הגדיר בלבד — אין כאן פרמטר נתיב שדף אינטרנט יכול לכוון לתיקייה שרירותית — והסריקה עצמה מוגבלת: עומק (`maxDepth`) חוסם לולאות junction, ותקרת רשומות לתיקייה (`maxEntriesPerFolder`) חוסמת תיקייה חריגה ומסמנת `scanTruncated`. `files=` נחסם ב-500 כדי שדף לא יבנה פופאפ ענק. הפעולה נשארת קריאה בלבד: אין כאן `stat`+פתיחה של תוכן קובץ, למעט חלון הכותרת של ‎.xml‎/‎.wbk‎ שנדרש כדי לא לספור קובצי הגדרות כספרים. **`--out=` של ה-CLI כן כותב לקובץ — אבל הוא אינו נגיש מכתובת `otzaria://`:** שני הפרסרים בודקים רק את הארגומנט הראשון, ובהפעלת URI הוא תמיד מתחיל ב-`otzaria:`, כך שאין כאן primitive של כתיבת קובץ שרירותי מהרשת.

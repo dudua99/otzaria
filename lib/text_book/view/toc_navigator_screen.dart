@@ -546,10 +546,12 @@ class _TocViewerState extends State<TocViewer>
         for (var level = 2; level < _treeDepth && level <= 5; level++)
           AppMenuEntry(
             value: level,
-            label: context.settingsText(
-              'הצג עד רמה {level}',
-              args: {'level': '$level'},
-            ),
+            label: context.settingsText(switch (level) {
+              2 => 'הצג שתי רמות של כותרות',
+              3 => 'הצג שלוש רמות של כותרות',
+              4 => 'הצג ארבע רמות של כותרות',
+              _ => 'הצג חמש רמות של כותרות',
+            }),
           ),
         AppMenuEntry(
           value: TocExpansionSettings.expandAll,
@@ -692,7 +694,7 @@ class _TocViewerState extends State<TocViewer>
 
           final delegate = NavPanelSearchDelegate(
             controller: searchController,
-            hintText: 'איתור כותרת',
+            hintText: NavPanelSearchDelegate.headingsHint,
             icon: OtzariaIcons.search_in_titles_24_regular,
             focusNode: widget.focusNode,
             onChanged: _onSearchChanged,

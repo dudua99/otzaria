@@ -1095,7 +1095,10 @@ class _CommentatorsTabScreenState extends State<CommentatorsTabScreen>
         ? effectiveIndexes!.first
         : fallbackIndex;
     final ref = addBookTitleToRef(
-      await refFromIndex(index, state.book.tableOfContents),
+      await refFromIndex(
+        index,
+        readerTocOrReload(state.tableOfContents, state.book),
+      ),
       state.book.title,
     );
     if (!mounted || !context.mounted) return;
@@ -1308,7 +1311,7 @@ class _CommentatorsTabScreenState extends State<CommentatorsTabScreen>
 
     final delegate = NavPanelSearchDelegate(
       controller: _tocSearchController,
-      hintText: 'איתור כותרת...',
+      hintText: NavPanelSearchDelegate.headingsHint,
       icon: OtzariaIcons.search_in_titles_24_regular,
       onClear: () {},
     );

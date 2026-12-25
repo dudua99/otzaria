@@ -78,7 +78,7 @@ ReadingTabStrip buildTabsReadingTabStrip(
   required CrossWindowTabDrag crossWindowDrag,
   required List<double> widths,
   required Widget Function(OpenedTab tab, int index, double extent) tabBuilder,
-  VoidCallback? onDragStarted,
+  VoidCallback? onTabGestureClaimed,
   Axis axis = Axis.horizontal,
   bool scrollable = false,
   double? crossExtent,
@@ -108,6 +108,9 @@ ReadingTabStrip buildTabsReadingTabStrip(
     tabs: state.tabs,
     widths: widths,
     requireLongPressToDrag: !isDesktop,
+    singleTabDraggable:
+        RunnerWindowChannel.canDragTabsOut &&
+        !AppWindowScope.roleOf(context).isPrimaryView,
     onReorder: (tab, newIndex) =>
         context.read<TabsBloc>().add(MoveTab(tab, newIndex)),
     allowsShortDropSelection: (event) =>
@@ -115,6 +118,7 @@ ReadingTabStrip buildTabsReadingTabStrip(
         !HardwareKeyboard.instance.isShiftPressed &&
         !hitTestTabAction(event),
     onShortDropInPlace: activateTab,
+    onShortMouseGesture: onTabGestureClaimed,
     // בעמודה הצדדית החלונית מכסה את הכרטיסיות שמתחת, ולכן שם היא נשארת
     // שקופה לעכבר כדי לא לחסום את המעבר אליהן.
     onPreviewActivate: axis == Axis.horizontal ? activateTab : null,
@@ -126,7 +130,7 @@ ReadingTabStrip buildTabsReadingTabStrip(
       DetachPane(tab, insertIndex: insertIndex),
     ),
     onDragStarted: (draggedTab, cancelDrag, session) {
-      onDragStarted?.call();
+      onTabGestureClaimed?.call();
       crossWindowDrag.begin(
         draggedTab,
         DragPreviewColors.of(context),
@@ -328,7 +332,7 @@ List<AppContextMenuEntry> buildTabContextMenuEntries(
     if (RunnerWindowChannel.canOpenWindows)
       AppContextMenuEntry(
         label: context.settingsText('העבר לחלון חדש'),
-        onTap: () => _moveTabsToNewWindow(context, tab, actionTabs),
+        onTap: () => moveTabsToNewWindow(context, tab, actionTabs),
       ),
     // תת-תפריט של החלונות הפתוחים האחרים, בדיוק כמו "הצג לצד". מופיע רק
     // כשיש לאן להעביר — פריט מושבת לא היה מוסיף מידע.
@@ -496,16 +500,18 @@ Future<List<OpenedTab>> _confirmTabsTransfer(
   return movable;
 }
 
-TabsEvent _removeMoved(List<OpenedTab> tabs) =>
-    tabs.length == 1 ? RemoveTab(tabs.single) : RemoveTabs(tabs);
-
 /// [tabs] עוברות יחד לחלון חדש אחד, ו-[clicked] פעילה בו.
-Future<void> _moveTabsToNewWindow(
+///
+/// גם שחרור כרטיסיה באמצע אזור הקריאה עובר כאן (#7119), כדי שהכללים יהיו
+/// זהים לתפריט. [origin]: נקודת מסך שבה ייפתח החלון; בלעדיה — המיקום הרגיל.
+Future<void> moveTabsToNewWindow(
   BuildContext context,
   OpenedTab clicked,
-  List<OpenedTab> tabs,
-) async {
+  List<OpenedTab> tabs, {
+  ({int x, int y})? origin,
+}) async {
   final tabsBloc = context.read<TabsBloc>();
+  final self = AppWindowKeys.of(context).id;
   // ⚠️ נבדק **לפני** הפעולה ולא בדיעבד: `openWindow` ממתין עד 20 שניות,
   // והמשתמש היה מקבל "אפשר לפתוח עד N חלונות" רק בסופן.
   if (!await WindowOpener.current.canOpenAnotherWindow()) {
@@ -519,9 +525,10 @@ Future<void> _moveTabsToNewWindow(
   final opened = await WindowOpener.current.openWindow(
     tab: moving.contains(clicked) ? clicked : moving.first,
     tabs: moving.length > 1 ? moving : const [],
+    origin: origin,
   );
   if (opened) {
-    if (!tabsBloc.isClosed) tabsBloc.add(_removeMoved(moving));
+    InProcessTabDrops.current.removeMovedTabs(self, tabsBloc, moving);
   } else {
     await WindowOpener.current.reportOpenWindowFailure();
   }
@@ -565,9 +572,7 @@ Future<void> _moveTabsToExistingWindow(
     }
   } finally {
     // יעד שכבר אישר העברה שומר את העותק גם אם ההעברה הבאה נכשלה.
-    if (moved.isNotEmpty && !tabsBloc.isClosed) {
-      tabsBloc.add(_removeMoved(moved));
-    }
+    drops.removeMovedTabs(self, tabsBloc, moved);
   }
   if (moved.length == moving.length) return;
   UiSnack.showError(

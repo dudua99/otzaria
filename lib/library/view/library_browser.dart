@@ -55,8 +55,10 @@ import 'package:positioned_sliver_list/positioned_sliver_list.dart'
 import 'package:otzaria/widgets/lists/filter_chips_widget.dart';
 import 'package:otzaria/navigation/view/main_window_screen.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_bloc.dart';
+import 'package:otzaria/plugins/models/plugin_book_filter.dart';
 import 'package:otzaria/plugins/models/plugin_book_identity.dart';
 import 'package:otzaria/plugins/utils/plugin_context_menu_entries.dart';
+import 'package:otzaria/plugins/utils/plugin_filter_book_resolver.dart';
 import 'package:otzaria/plugins/services/plugin_library_books_registry.dart';
 import 'package:otzaria/plugins/services/plugin_search_field_session_service.dart';
 import 'package:otzaria/library/view/grid_items.dart';
@@ -119,8 +121,7 @@ IconData libraryUpdateButtonIcon(LibraryUpdateStatus status) =>
       _ => FluentIcons.arrow_sync_24_regular,
     };
 
-/// התיאור (tooltip) של כפתור עדכון הספרייה.
-@visibleForTesting
+/// התיאור (tooltip) של כפתור עדכון הספרייה, וגם מצב העדכון במסך צורת הדף.
 String libraryUpdateButtonTooltip(LibraryUpdateState state) =>
     switch (state.status) {
       LibraryUpdateStatus.completed =>
@@ -1155,6 +1156,9 @@ class _LibraryBrowserState extends State<LibraryBrowser>
                           ),
                     };
                   },
+                  place: PluginFilterBook(
+                    categoryPath: () => state.currentCategory?.path,
+                  ),
                 ),
                 onChanged: (value) {
                   context.read<LibraryBloc>().add(UpdateSearchQuery(value));
@@ -3419,6 +3423,7 @@ class _LibraryBrowserState extends State<LibraryBrowser>
               'text': '',
             },
             menuContext: menuContext,
+            book: pluginFilterBookOf(book),
           ),
       ],
       child: Semantics(selected: _selection.contains(book), child: child),

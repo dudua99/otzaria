@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 import 'dart:io';
 // קידומת ל-Link של dart:io כי models/links.dart מגדיר Link משלו שמסתיר אותו.
 import 'dart:io' as io show Link;
@@ -274,6 +275,7 @@ class _RecordingReaderCoordinator extends BookOpenCoordinator {
     bool inSidePane = false,
     bool navigate = true,
     bool captureHistory = true,
+    bool applyNewTabPreference = true,
     OpenedTab? targetPane,
   }) {
     opened = tab;
@@ -4093,6 +4095,211 @@ Future<void> main() async {
       adapter.dispose();
     });
 
+    test('fetchStream אינו סופר ל-timeout מסירה איטית לדף מושהה', () async {
+      final fetchService = PluginNetworkFetchService(
+        client: MockClient((request) async => http.Response('catalog', 200)),
+      );
+      final adapter = buildAdapter(fetchService);
+      final bodies = <String>[];
+
+      final result = await adapter.execute(
+        'network',
+        'fetchStream',
+        const {
+          'url': 'https://nakdan.dicta.org.il/api',
+          'timeoutMs': 50,
+          '__streamId': 'network_slow_page_1',
+        },
+        eventSink: (topic, event) async {
+          await Future<void>.delayed(const Duration(milliseconds: 250));
+          final chunk = event['chunk'] as Map<String, dynamic>;
+          if (chunk['type'] == 'data') bodies.add(chunk['body'] as String);
+        },
+      ) as Map<String, dynamic>;
+
+      expect(result['completed'], isTrue);
+      expect(bodies.join(), 'catalog');
+      adapter.dispose();
+    });
+
+    // מסירה שאינה מסתיימת, מול שרת TCP אמיתי: החיבור חייב להשתחרר.
+    for (final (name, contentLength, body) in [
+      ('גוף שלא הסתיים נותק ב-timeout', 1000, 'partial'),
+      ('גוף גדול מהחוצץ נותק ב-timeout', 64 << 20, 'x' * (64 << 20)),
+    ]) {
+      test('fetchStream עם מסירה תקועה: $name', () async {
+        final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+        final disconnected = Completer<void>();
+        void closed([Object? _, StackTrace? _]) {
+          if (!disconnected.isCompleted) disconnected.complete();
+        }
+
+        server.listen((socket) {
+          unawaited(socket.done.then<void>((_) {}, onError: closed));
+          var answered = false;
+          socket.listen(
+            (_) {
+              if (answered) return;
+              answered = true;
+              socket.write(
+                'HTTP/1.1 200 OK\r\ncontent-length: $contentLength\r\n\r\n',
+              );
+              socket.write(body);
+            },
+            onError: closed,
+            onDone: closed,
+          );
+        });
+        final client = _LoopbackClient(server.port);
+        final adapter = buildAdapter(PluginNetworkFetchService(client: client));
+        final delivery = Completer<void>();
+        addTearDown(() async {
+          if (!delivery.isCompleted) delivery.complete();
+          adapter.dispose();
+          client.close();
+          await server.close();
+        });
+
+        final execution = adapter.execute(
+          'network',
+          'fetchStream',
+          const {
+            'url': 'https://nakdan.dicta.org.il/api',
+            'timeoutMs': 300,
+            '__streamId': 'network_stuck_1',
+          },
+          eventSink: (_, _) => delivery.future,
+        );
+        final failure = expectLater(
+          execution,
+          throwsA(isA<TimeoutException>()),
+        );
+
+        await disconnected.future.timeout(const Duration(seconds: 5));
+        delivery.complete();
+        await failure;
+      });
+    }
+
+    test('fetchStream ממשיך לקרוא אחרי שהחוצץ התמלא והדף חזר', () async {
+      final part = 'x' * (1 << 20);
+      final adapter = buildAdapter(
+        PluginNetworkFetchService(
+          client: MockClient.streaming(
+            (request, _) async => http.StreamedResponse(
+              Stream.fromIterable([
+                for (var i = 0; i < 10; i++) utf8.encode(part),
+              ]),
+              200,
+            ),
+          ),
+        ),
+      );
+      var received = 0;
+      var first = true;
+      final result = await adapter.execute(
+        'network',
+        'fetchStream',
+        const {
+          'url': 'https://nakdan.dicta.org.il/api',
+          '__streamId': 'network_large_1',
+        },
+        eventSink: (_, event) async {
+          if (first) {
+            first = false;
+            await Future<void>.delayed(const Duration(milliseconds: 100));
+          }
+          final chunk = event['chunk'] as Map<String, dynamic>;
+          if (chunk['type'] == 'data') {
+            received += (chunk['body'] as String).length;
+          }
+        },
+      ) as Map<String, dynamic>;
+
+      expect(result['completed'], isTrue);
+      expect(received, 10 << 20);
+      adapter.dispose();
+    });
+
+    test('fetchStream מפסיק לקרוא ב-UTF-8 פגום גם בזמן מסירה', () async {
+      final stoppedReading = Completer<void>();
+      final responseBody = StreamController<List<int>>(
+        onCancel: stoppedReading.complete,
+      );
+      final deliveryStarted = Completer<void>();
+      final delivery = Completer<void>();
+      final adapter = buildAdapter(
+        PluginNetworkFetchService(
+          client: MockClient.streaming(
+            (_, _) async => http.StreamedResponse(responseBody.stream, 200),
+          ),
+        ),
+      );
+      addTearDown(() {
+        adapter.dispose();
+        unawaited(responseBody.close());
+      });
+
+      final execution = adapter.execute(
+        'network',
+        'fetchStream',
+        const {
+          'url': 'https://nakdan.dicta.org.il/api',
+          '__streamId': 'network_bad_utf8',
+        },
+        eventSink: (_, _) {
+          if (!deliveryStarted.isCompleted) deliveryStarted.complete();
+          return delivery.future;
+        },
+      );
+      final failure = expectLater(execution, throwsFormatException);
+      await deliveryStarted.future;
+      responseBody.add(utf8.encode('valid'));
+      responseBody.add([0xFF]);
+
+      try {
+        await stoppedReading.future.timeout(const Duration(seconds: 1));
+      } finally {
+        delivery.complete();
+        await failure;
+      }
+    });
+
+    test('fetchStream מגביל לארבעה זרמים אחרי בדיקות הרשאה מקבילות', () async {
+      final permission = Completer<void>();
+      pluginRegistryRepository.permissionGate = permission;
+      final response = Completer<http.Response>();
+      var requests = 0;
+      final adapter = buildAdapter(
+        PluginNetworkFetchService(
+          client: MockClient((_) {
+            requests++;
+            return response.future;
+          }),
+        ),
+      );
+      addTearDown(adapter.dispose);
+
+      final executions = [
+        for (var i = 0; i < 5; i++)
+          adapter.execute('network', 'fetchStream', {
+            'url': 'https://nakdan.dicta.org.il/api',
+            '__streamId': 'network_concurrent_$i',
+          }, eventSink: (_, _) async {}),
+      ];
+      final rejection = expectLater(
+        executions.last,
+        throwsA(predicate((error) => '$error'.contains('error.rate_limited'))),
+      );
+      permission.complete();
+      await Future<void>.delayed(Duration.zero);
+      response.complete(http.Response('catalog', 200));
+
+      await Future.wait(executions.take(4));
+      await rejection;
+      expect(requests, 4);
+    });
+
     test('fetchStream דורש תעבורת stream פנימית', () async {
       final fetchService = PluginNetworkFetchService(
         client: MockClient((request) async => http.Response('ok', 200)),
@@ -7410,6 +7617,8 @@ Future<void> main() async {
     PluginBridgeDependencies buildDeps({
       required Future<bool> Function(String title, String content) onConfirm,
       Future<String?> Function(String initialEmail)? onSenderConfirm,
+      Future<({String email, List<AppReportImage> images})?> Function()?
+      onImagesConfirm,
     }) {
       return PluginBridgeDependencies(
         historyBloc: _MockHistoryBloc(),
@@ -7425,6 +7634,14 @@ Future<void> main() async {
         themePayloadBuilder: () => <String, dynamic>{},
         showConfirmDialog: ({required title, required content}) =>
             onConfirm(title, content),
+        showReportSenderWithImagesDialog: onImagesConfirm == null
+            ? null
+            : ({
+                required title,
+                required content,
+                required initialEmail,
+                required emailRequired,
+              }) => onImagesConfirm(),
         showReportSenderDialog: onSenderConfirm == null
             ? null
             : ({
@@ -7446,12 +7663,15 @@ Future<void> main() async {
       required http.Client client,
       _InMemoryPluginReportQueue? queue,
       Future<String?> Function(String initialEmail)? onSenderConfirm,
+      Future<({String email, List<AppReportImage> images})?> Function()?
+      onImagesConfirm,
     }) {
       return PluginBridgeAdapter(
         _buildInstalledPlugin(),
         dependencies: buildDeps(
           onConfirm: onConfirm,
           onSenderConfirm: onSenderConfirm,
+          onImagesConfirm: onImagesConfirm,
         ),
         pluginRepository: _StubPluginRegistryRepository(),
         reportService: PluginReportService(
@@ -7675,6 +7895,52 @@ Future<void> main() async {
         Settings.getValue<String>(SettingsRepository.keyErrorReportSenderEmail),
         '',
       );
+    });
+
+    test('תמונות מהדיאלוג נשלחות כ-attachments.images', () async {
+      late Map<String, dynamic> body;
+      final adapter = buildAdapter(
+        onConfirm: (_, _) async => true,
+        onImagesConfirm: () async => (
+          email: '',
+          images: [
+            AppReportImage(
+              bytes: Uint8List.fromList([1, 2, 3]),
+              fileName: 'a.png',
+              mimeType: 'image/png',
+            ),
+          ],
+        ),
+        client: MockClient((request) async {
+          body = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response('{"success":true,"images":1}', 200);
+        }),
+      );
+
+      final result = await adapter.execute('feedback', 'report', {
+        'details': 'משהו',
+      });
+
+      expect(result, 'sent');
+      expect(((body['attachments'] as Map)['images'] as List), hasLength(1));
+    });
+
+    test('ביטול בדיאלוג עם תמונות: cancelled ובלי שליחה', () async {
+      var posted = false;
+      final adapter = buildAdapter(
+        onConfirm: (_, _) async => true,
+        onImagesConfirm: () async => null,
+        client: MockClient((_) async {
+          posted = true;
+          return http.Response('{}', 200);
+        }),
+      );
+
+      expect(
+        await adapter.execute('feedback', 'report', {'details': 'משהו'}),
+        'cancelled',
+      );
+      expect(posted, isFalse);
     });
 
     test('כתובת לא תקינה מהחלון אינה נשלחת', () async {
@@ -9392,9 +9658,6 @@ class _FakeBookProvider implements LibraryProvider {
   String get displayName => 'Fake';
 
   @override
-  String get sourceIndicator => 'F';
-
-  @override
   int get priority => 1;
 
   @override
@@ -9554,4 +9817,29 @@ class _EditionTextBookRepository extends Fake implements TextBookRepository {
 
   @override
   Future<String> getBookContent(TextBook book) async => contents[book]!;
+}
+
+class _RealHttpOverrides extends HttpOverrides {}
+
+/// מפנה כל בקשה לשרת מקומי, דרך HttpClient אמיתי ועם אותו abortTrigger.
+class _LoopbackClient extends http.BaseClient {
+  _LoopbackClient(this.port);
+
+  final int port;
+  final _inner = HttpOverrides.runWithHttpOverrides(
+    http.Client.new,
+    _RealHttpOverrides(),
+  );
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) => _inner.send(
+    http.AbortableRequest(
+      request.method,
+      Uri.parse('http://127.0.0.1:$port/'),
+      abortTrigger: (request as http.AbortableRequest).abortTrigger,
+    ),
+  );
+
+  @override
+  void close() => _inner.close();
 }
