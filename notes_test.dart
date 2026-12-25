@@ -1,10 +1,16 @@
 // btn-notes (scout, local): actions of the notes area, with 304 notes seeded
 // on 152 real books (general notes, no line), once per launch.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/personal_notes/models/personal_note.dart';
 import 'package:otzaria/personal_notes/repository/personal_notes_repository.dart';
 import 'package:otzaria/personal_notes/view/personal_notes_screen.dart';
+import 'package:otzaria/personal_notes/widgets/personal_notes_sidebar.dart';
+import 'package:otzaria/printing/view/printing_screen.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/view/combined_view/combined_book_screen.dart';
 import 'package:otzaria/tools/view/tools_launcher_panel.dart';
 
 import '../support/action_probe.dart';
@@ -184,6 +190,32 @@ Future<void> _seed() async {
   }
 }
 
+bool _seededLocated = false;
+
+/// 60 notes on lines of בראשית (one every 25 lines), for the reader's notes pane.
+Future<void> _seedLocated() async {
+  if (_seededLocated) return;
+  _seededLocated = true;
+  final repo = PersonalNotesRepository();
+  for (var line = 1; line <= 1500; line += 25) {
+    await repo.createNote(
+      bookId: 'בראשית',
+      lineNumber: line,
+      content: 'הערת שורה $line',
+      contentPlain: 'הערת שורה $line',
+      contentFormat: PersonalNoteContentFormat.plain,
+    );
+  }
+}
+
+TextBookLoaded? _state(ProbeContext c) {
+  final tab = c.tabs.state.currentTab;
+  final s = tab is TextBookTab ? tab.bloc.state : null;
+  return s is TextBookLoaded ? s : null;
+}
+
+int _firstVisible = -1;
+
 Future<void> _openNotes(ProbeContext c) => c.tap(
   find.descendant(
     of: find.byType(ToolTile),
@@ -230,6 +262,49 @@ void main() {
         await c.tap(ex.nav('ספרייה'));
         await c.settle();
       },
+    ),
+    ProbeAction(
+      'notes pane scroll',
+      setup: (c) async {
+        await _seedLocated();
+        await ex.book(c);
+        if (find.byType(PersonalNotesSidebar).evaluate().isEmpty) {
+          await c.tap(find.byTooltip('הצג מפרשים'));
+          await c.settle();
+          await c.tap(find.text('הערות').last);
+          await c.settle();
+        }
+        final s = _state(c);
+        _firstVisible = s == null || s.visibleIndices.isEmpty
+            ? -1
+            : s.visibleIndices.first;
+      },
+      act: (c) async {
+        final reader = find.byType(CombinedView).first;
+        final rect = c.tester.getRect(reader);
+        final at = Offset(rect.left + rect.width * 0.5, rect.center.dy);
+        final pointer = TestPointer(7, PointerDeviceKind.mouse);
+        await c.tester.sendEventToBinding(pointer.hover(at));
+        await c.tester.sendEventToBinding(pointer.scroll(const Offset(0, 400)));
+      },
+      expect: (c) {
+        final s = _state(c);
+        return s != null &&
+                s.visibleIndices.isNotEmpty &&
+                s.visibleIndices.first != _firstVisible
+            ? find.byType(PersonalNotesSidebar)
+            : find.byKey(const ValueKey('never'));
+      },
+    ),
+    ProbeAction(
+      'print dialog open',
+      setup: (c) => ex.book(c),
+      act: (c) => c.tap(find.byTooltip(RegExp('^הדפסה')).first),
+      expect: (c) => find.descendant(
+        of: find.byType(PrintingScreen),
+        matching: find.byType(RawImage),
+      ),
+      reset: (c) => ex.closeDialog(c, find.byType(PrintingScreen)),
     ),
   ]);
 }
