@@ -198,3 +198,5 @@ upstream/dev still 8e3de824c. Port: nothing for ta11–ta14. QA: claimed qa-ta14
 Other T lists: only unledgered *_test.dart in any T-list area on dev 8e3de824c is test/search/search_tree_at_scope_selection_test.dart (ta6) — touched by open PR #8213, and ta6 is under T2's active run (09:47Z) → not taken. Nothing left for T3.
 
 ## RUN T3 25.12 13:20Z — nothing to do: upstream/dev 8e3de824c unchanged since T2 12:47Z; ta11/ta12/ta13 merged, ta14 READY+QA (no -qa fix requests); no -g-fix READY without -g-qa; no unported batches; ta6/ta7 remaining files still blocked — PRs #8213 #7669 #8224 #3036 #8079 #8114 still open (refs/pull/N/merge present, 56 open merge refs).
+
+## RUN T3 25.12 16:21Z–16:45Z — upstream/dev moved 8e3de824c → 426c57099 (#8180 + others; 5 test files). ta14: no change. Helped T1/T2 lists: ta2 → NEW test/audit-ta2b @ fcd738fec (1 merge in plugin_install_screen_test), prbody/ta2b-g-fix READY (needs QA by another worker); ta10 report_ref_from_source_test kept (no commits). commentator_links_preview_test (ta7) still blocked by open #8114. No -g-fix READY without -qa except ta2b (own). Nothing else left.
