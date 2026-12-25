@@ -1,0 +1,4 @@
+xdo-c1-dev-weak.results: n=20 look median=687 p90=895 | preview median=687 p90=895 max=1095
+xdo-c1-br-weak.results: n=20 look median=119 p90=219 | preview median=685 p90=1019 max=1485
+xdo-c1-dev-normal.results: n=20 look median=354 p90=380 | preview median=354 p90=380 max=383
+xdo-c1-br-normal.results: n=20 look median=56 p90=87 | preview median=376 p90=442 max=539
