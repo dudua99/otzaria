@@ -9,3 +9,4 @@ progress 2026-12-25T10:20:13Z: env ready in /root/w (Flutter 3.50.1, WPE 2.48.7 
 wip: wip/fix-shots-8192 b38a9d4
 next: run BEFORE, then AFTER, then qa-shots/8192-real + prbody/8192-shots + prbody/shots-8192-fix
 heartbeat: 2026-12-25T10:35:15Z (loop)
+done: 2026-12-25T10:46:13Z prbody/shots-8192-fix ba2706e29 (report prbody/8192-shots a4968fdf4, images qa-shots/8192-real e10ca21fe)
