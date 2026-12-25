@@ -350,3 +350,5 @@ test/navigation/main_window_library_load_failure_test.dart | kept | T3 25.12 new
 test/workspaces/workspace_delete_cleanup_test.dart | kept | T3 25.12 new (1): moving a book bookmark separate from a fixed one at the same index.
 test/theme/app_surface_colors_test.dart | kept | T3 25.12 new DD-33 (1): verified mark green hue in every seed/brightness.
 Result: no commits for ta8 (all kept).
+
+CLAIM T3 25.12 23:24Z: cases added on dev 14–18.12 after the file's ledger line: test/navigation/reading_tab_strip_test.dart test/navigation/tab_context_menu_test.dart test/settings/dialogs/library_setup_dialog_test.dart test/navigation/reading_tab_strip_thumbnail_test.dart test/settings/services/backup_settings_coverage_test.dart test/app_scope/app_scope_settings_sync_test.dart test/settings/dialogs/books_list_dialog_test.dart test/settings/settings_search_hidden_shortcuts_test.dart — auditing now
