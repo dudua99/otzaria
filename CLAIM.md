@@ -336,3 +336,4 @@ All 3 kept — no commits.
 test/theme/heading_font_weight_test.dart | batch ta8-g1 | T2 25.12 re-read after #8222 changes (19 + 3 BookVersionTile): REMOVE-DUP :185 "גודל הכותרת נשמר — רק ההדגשה יורדת" ⊂ widgets/smart_text/heading_levels_test.dart:178 (exact size) + :144 (weight). Mutations: no 400 for separate-bold → :178 :144 +4; no fast-path scaling for separate-bold → :178 +4. Rest kept (#900 #1378 protected).
 test/theme/contrast_matrix_test.dart | kept | T2 25.12: #8222 added headingTone pairs (h3–h6 × reader/card) — enforcement table.
 NEW group branch test/audit-ta8 @ fec2e7071 (from upstream/dev 4c34c3dd1) + prbody/ta8-g-fix READY c27991c03. Verification test/theme base 285/0/0 → branch 284/0/0, coverage 4588 = 4588.
+CLAIM T2 25.12 19:22Z: test/settings/tabs/system_settings_tab_late_rebuild_test.dart (new on dev a9c3e99f1) — auditing now
