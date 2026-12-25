@@ -257,3 +257,6 @@ test/plugins/utils/plugin_filter_book_resolver_test.dart | kept | T1 25.12 full 
 test/plugins/view/plugin_blocked_website_test.dart | kept | T1 25.12 full read (7 incl. loops): interceptPluginRequest 204+notify main frame / 403 silent for false/null / allowed passes; pluginNavigationPolicy CANCEL notify only main frame / ALLOW.
 test/plugins/view/plugin_install_screen_fixed_size_test.dart | kept | T1 25.12 full read (4, issue #7943 in header): fixed button/surface rects for 0/1/5/8 permissions (install+update), long description scrolls, low window fits.
 test/plugins/view/plugin_trust_dot_test.dart | kept | T1 25.12 full read (3): verified color (not tertiary) + tooltip + semantics, ai error color + labels, none → no dot.
+
+## RUN T3 25.12 16:40Z (helping T1 list; upstream/dev 426c57099 — moved from 8e3de824c, PR #8180)
+CLAIM T3 25.12: test/plugins/models/plugin_permission_groups_test.dart (new) test/plugins/models/plugin_permission_labels_test.dart (changed) test/plugins/view/plugin_install_screen_test.dart (changed) — auditing now
