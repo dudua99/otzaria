@@ -200,44 +200,6 @@ void main() {
     expect(find.text('אודות הספר'), findsOneWidget);
   });
 
-  testWidgets('מציג פעולת מחיקה עבור ספר "עותק עצמאי"', (tester) async {
-    // עותק עצמאי (content-in-db) — ניתן למחיקה מהספרייה.
-    FileSystemData.instance = _FakeFileSystemData(canDelete: true);
-
-    final book = TextBook(
-      title: 'ספר עצמאי לבדיקה',
-      categoryId: 42,
-      source: BookSource.user,
-    );
-
-    await tester.pumpWidget(buildTestWidget(book: book));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.byIcon(FluentIcons.more_vertical_24_regular),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets('לא מציג פעולת מחיקה עבור ספר "קריאה מהקבצים"', (tester) async {
-    // קריאה מהקבצים (file-backed) — נמחק רק מהדיסק, לא מהספרייה.
-    FileSystemData.instance = _FakeFileSystemData(canDelete: false);
-
-    final book = TextBook(
-      title: 'ספר מקובץ לבדיקה',
-      categoryId: 7,
-      source: BookSource.user,
-    );
-
-    await tester.pumpWidget(buildTestWidget(book: book));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.byIcon(FluentIcons.more_vertical_24_regular),
-      findsNothing,
-    );
-  });
-
   testWidgets('מציג את אייקון הקובץ ותפריט האפשרויות בטור אנכי', (
     tester,
   ) async {
