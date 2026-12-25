@@ -313,3 +313,36 @@ test/support/recording_drive.dart | kept | T3 19.12 19:46Z: new helper on dev a5
 
 ## RUN T1 25.12 (ledger restored from archive/deleted-branches-2026-12-23; 33 new dev files, upstream/dev 8e3de824c)
 CLAIM T1 25.12: test/installer/product_identity_test.dart test/installer/product_identity_version_test.dart test/support/book_sort_order_capture.dart test/support/fake_library_update_service.dart test/support/fake_line_source_engine.dart test/support/fake_tree_file_system.dart test/support/force_gc.dart test/support/golden_fonts.dart test/support/hanging_abortable_client.dart test/support/issue6516_notes_marker_fixture.dart test/support/issue6519_commentary_host.dart test/support/personal_notes_search_host.dart test/support/preview_selection_helpers.dart test/support/profiler_signal.dart test/support/recording_search_engine.dart test/support/search_engine_test_init.dart test/support/shaper_test_init.dart test/support/sqlite_shm_failure.dart test/support/zstd_test_lib.dart test/tools/calendar/dialogs/calendar_print_dialog_options_test.dart test/tools/calendar/helpers/calendar_print_layouts_test.dart test/tools/calendar/support/calendar_alerts_fakes.dart test/tools/calendar/support/calendar_cubit_fakes.dart test/tools/calendar/support/meal_times_fixture.dart test/tools/calendar/widgets/calendar_grid_rebuild_test.dart test/tools/measurement_converter_american_units_test.dart test/tools/tikkun_korim/export/tikkun_export_offscreen_dispose_test.dart test/tools/tikkun_korim/support/tikkun_fakes.dart test/tools/tikkun_korim/support/tikkun_fixtures.dart test/unit/mocks/mock_settings_repository.dart test/unit/mocks/mock_settings_repository.mocks.dart test/unit/mocks/mock_settings_wrapper.dart test/unit/mocks/mock_settings_wrapper.mocks.dart — auditing now
+test/installer/product_identity_test.dart | skipped(open PR)
+test/installer/product_identity_version_test.dart | skipped(open PR)
+test/support/book_sort_order_capture.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/fake_library_update_service.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/fake_line_source_engine.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/fake_tree_file_system.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/force_gc.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/golden_fonts.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/hanging_abortable_client.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/issue6516_notes_marker_fixture.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/issue6519_commentary_host.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/personal_notes_search_host.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/preview_selection_helpers.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/profiler_signal.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/recording_search_engine.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/search_engine_test_init.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/shaper_test_init.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/sqlite_shm_failure.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/support/zstd_test_lib.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/tools/calendar/support/calendar_alerts_fakes.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/tools/calendar/support/calendar_cubit_fakes.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/tools/calendar/support/meal_times_fixture.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/tools/tikkun_korim/support/tikkun_fakes.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/tools/tikkun_korim/support/tikkun_fixtures.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/unit/mocks/mock_settings_repository.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/unit/mocks/mock_settings_repository.mocks.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/unit/mocks/mock_settings_wrapper.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/unit/mocks/mock_settings_wrapper.mocks.dart | kept | helper used by other test files (git grep 25.12, protected)
+test/tools/calendar/dialogs/calendar_print_dialog_options_test.dart | batch ta4b-2 | T1 25.12 full read (11 incl. loop): 1 strengthened (:143 switch on → exact week default {sunrise,sunset} instead of isNotEmpty; mutation week default {'sunrise'}: old passes, new fails); 10 kept (default view per calendar view, switch all views, slider cap, events switch, zmanim off, default after view switch, manual clear kept, year no picker, delayed save, dialog size).
+test/tools/calendar/helpers/calendar_print_layouts_test.dart | batch ta4b-1 | T1 25.12 full read (49): 2 strengthened — :115 day-from-week print checks the 3 dates (mutation day→_addWeekPages: old passes, new fails), :135 implicit view text == explicit day print (mutation view ?? month: old passes, new fails); 47 kept. Note: the events loop's year case asserts only absence (year marks events by border color only, not text) — kept, color not checkable from extracted text.
+test/tools/calendar/widgets/calendar_grid_rebuild_test.dart | kept | T1 25.12 full read (4): select day rebuilds exactly 2 cells (+ selection semantics), next month / type change / new event rebuild all (≥42) — controls.
+test/tools/measurement_converter_american_units_test.dart | kept | T1 25.12 full read (6 + 2 groups): factor ratios per category (table) and screen conversions American↔modern + small results parse back (formatting path, not covered by the table tests).
+test/tools/tikkun_korim/export/tikkun_export_offscreen_dispose_test.dart | kept | T1 25.12 full read (1): exact live-object map after 3 export pages (leak guard).
