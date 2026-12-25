@@ -1039,11 +1039,28 @@ void main() {
       UrlLauncherPlatform.instance = _FailingUrlLauncher();
       addTearDown(() => UrlLauncherPlatform.instance = previousLauncher);
 
-      await pumpTab(tester, isDictaSource: true);
+      bool cancelled = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: RegularReportTab(
+              selectedText: 'קטע עם טעות',
+              fontSize: 18,
+              directReportTargetLabel: 'אוצריא',
+              bookTitle: 'ספר בדיקה',
+              isDictaSource: true,
+              onActionSelected: (_, _) {},
+              onCancel: () => cancelled = true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text(bannerText));
       await tester.pumpAndSettle();
 
-      // הפתיחה נכשלה — הבאנר עדיין מוצג והטופס נשאר פתוח
+      // הפתיחה נכשלה — הטופס לא נסגר (onCancel לא נקרא) והבאנר עדיין מוצג
+      expect(cancelled, isFalse);
       expect(find.text(bannerText), findsOneWidget);
     });
   });
