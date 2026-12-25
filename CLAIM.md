@@ -11,3 +11,4 @@ progress 2026-12-25T08:33:29Z: approach changed -> fix in _tocSpellingVariants (
 - real v44 probe 503 queries dev vs branch: 143 empty->found, 4 changed (other-book/synthetic, none worse), probe test in /tmp (test/zz_probe/probe_8141_test.dart, queries from python over v44)
 - running: flutter test -j 1 test/find_ref branch (/home/user/otzaria) and base (/home/user/base8141)
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, prbody NOT READY MAINTAINER DECISION (suggestion) with branch ready
+done: prbody/8141-fix f50ad038b665139b5f25fd667fd8a3980a548239 (NOT READY: MAINTAINER DECISION; branch fix/find-ref-heading-definite-article-8141 @7f2471944 ready)
