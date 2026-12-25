@@ -336,3 +336,5 @@ test/semantic_search/in_book_semantic_search_dialog_test.dart | kept | T3 25.12 
 
 ## RUN T3 25.12 22:21Z–23:10Z summary
 Method: files already in the ledger whose tests changed on dev after their audit (git diff 12f37c22c..upstream/dev, added test(/testWidgets(/group( lines) were re-read. ta13d-g: NEW test/audit-ta13d @ 9ffd8ef47 (1 dup removed); test/find_ref base 1331/0/6 → branch 1330/0/6; coverage 14202 = 14202; prbody/ta13d-g-fix b16649958 READY — needs QA qa-ta13d-g (not T3). All on upstream/dev 52cd389b0; merge-tree clean with f4f843656. analyze/format clean; only test/.
+
+T3 25.12 23:20Z — cases added on dev 14–18.12 after this file's ledger line (ledger-line commit time vs last test-adding dev commit before 12f37c22c), read on current dev: find_ref_repository_test (8: no-search guards, exact-title vs order, AltToc rank + specificity table, Tanach before Midrash made unconditional), find_ref_masechet_prefix_test #7561 (3 + phrases cap + six-word title + 3 linking-word titles), acronyms_cache_isolate_warmup_test (category alias ×2), find_ref_book_aliases_test #7495 — all kept, no commits.
