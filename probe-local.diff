@@ -1,0 +1,13 @@
+diff --git a/lib/app_report/services/recent_book_opens.dart b/lib/app_report/services/recent_book_opens.dart
+index b83c8b4fd9..4409a3eb04 100644
+--- a/lib/app_report/services/recent_book_opens.dart
++++ b/lib/app_report/services/recent_book_opens.dart
+@@ -213,6 +213,8 @@ class BookOpenAttempt {
+     _closePhase();
+     _stallTimer?.cancel();
+     _stallTimer = null;
++    // LOCAL PROBE 8168 — never committed.
++    debugPrint('BOOKOPEN ${_bookDetails['book']} ${kind.name} ${outcome.name} ${_finishedElapsed!.inMilliseconds}ms ${_phaseMs.entries.map((e) => '${e.key}=${e.value}').join(',')}');
+   }
+ 
+   Map<String, Object?> describe() => {
