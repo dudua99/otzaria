@@ -354,3 +354,9 @@ NEW CASES since 82a2d5085 (T2 25.12): scope_tree_test (#6944 selectFacets / dese
 Skipped (open PR #8213 25.12): search_dialog_test, plugin_search_results_actions_test, search_tree_at_scope_selection_test (new) and most of test/search.
 test/search/search_tree_at_scope_selection_test.dart | skipped(open PR #8213) | new on dev, not audited
 Group branch test/audit-ta6 @ f85f278cd (new; ta6-3 already on dev) + prbody/ta6-g-fix IN PROGRESS @ b447f4c33 (T2 25.12). Verification test/search base 1650/4/0 → branch 1649/4/0, coverage 0 lost. Coordinator: CLOSE ta6 or wait for #8213.
+
+## RUN T2 25.12 09:47Z–11:15Z (summary)
+Ledgers claim/ta6, ta7, ta10 and prbody/ta7-g-fix, ta10-g-fix were restored from archive/deleted-branches-2026-12-23 (cleanup of 23.12). upstream/dev 8e3de824c (unchanged at end); 39 open PRs (#8213 touches most of test/search).
+Port: nothing (ta6-3 already on dev; ta10 batches already on test/audit-ta10). QA: qa-ta1b-g READY (prbody/ta1b-g-qa d1ba81bb1), qa-ta4b-g READY (prbody/ta4b-g-qa cce79e078) — both T1 groups, mutations reproduced, counts/coverage reproduced.
+Audit: ta10 — reading_snapshot_test freed (#3442 closed) → 10 older duplicates removed in tabs/models (batch ta10-22), 11 new files + 15 files with new cases kept; test/audit-ta10 @ 836bff5fc, prbody/ta10-g-fix READY. ta6 — 5 files (2 new, 3 freed), 1 duplicate removed (batch ta6-10); NEW test/audit-ta6 @ f85f278cd, prbody/ta6-g-fix IN PROGRESS (search_tree_at_scope_selection_test blocked by #8213). ta7 — 10 new files + 15 with new cases, all kept; ta7-g-fix IN PROGRESS (4 files blocked by #7669/#8224/#3036). Helped areas on no T list: ta3 (7 new files), ta8 (4), ta9 (3) — all kept, ledgers restored from the archive.
+Coordinator: CLOSE ta6 / CLOSE ta7 or wait for #8213 / #7669 #8224 #3036.
