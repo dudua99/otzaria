@@ -12,3 +12,4 @@ update 2026-12-25T09:11:40Z:
 wip: wip/fix-8192 eab68d7fc (4 commits: test A, fix A, test B, fix B)
 done so far: part B links list marks notes (personalNotesLoader in LinksListView, 3 call sites pass loadStoredPersonalNotes); new test test/widgets/commentary/links_list_personal_notes_test.dart passes
 next: related tests branch vs base (/tmp/rel8192.txt = test/widgets/commentary + importers of links_list_view/panel_anchor_links/commentary_content/selected_line_links_view/talmud_daf_strategy/pdf_commentary_panel), real-app shots (visual), prbody
+update 2026-12-25T09:15:16Z: fixed own regression (note tap set _anchorHandledTap and swallowed the next item tap; real-tap test added). wip 23e906074. running related suite on branch (/tmp/br8192.log, 59 files). next: base suite, merge checks, prbody; real shots likely NEEDED (time)
