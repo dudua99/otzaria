@@ -9,3 +9,5 @@ done so far:
 - env: needs libgtk-3-dev for super_native_extensions build hook
 next: run test, commit test + fix on perf/report-dialog-toc-btn-readerB-v2
 heartbeat: 2026-12-25T07:47:18Z
+progress 2026-12-25T07:57:53Z: wip/re8208 @ 9fc4d1ef0: test 39561a6bc + fix 9fc4d1ef0. Related 21 files: branch 367/0 fail, base (20 files) 365/0.
+next: ui_lint, merge-tree vs open PRs, BODY/VERDICT, push branch perf/report-dialog-toc-btn-readerB-v2
