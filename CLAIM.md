@@ -28,3 +28,4 @@ done so far (00-W1):
 - env set up in fresh container (flutter 3.50.1, probe env, native deps); library v44 fetch running
 - widget test: ReaderPage with 60 synthetic lines makes 0 RenderParagraph.getDryBaseline calls -> the 2,716 calls come from somewhere else on the screen (special rows / header / panels), not reader_row
 next: diagnostic real-app build with a local stack print in RenderParagraph.computeDryBaseline (SDK copy only) to name the caller; then fix + count test; then 5+5 normal/weak
+heartbeat: 2026-12-25T08:07:08Z (loop 00-W1)
