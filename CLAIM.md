@@ -15,3 +15,4 @@ next: related tests branch vs base (/tmp/rel8192.txt = test/widgets/commentary +
 update 2026-12-25T09:15:16Z: fixed own regression (note tap set _anchorHandledTap and swallowed the next item tap; real-tap test added). wip 23e906074. running related suite on branch (/tmp/br8192.log, 59 files). next: base suite, merge checks, prbody; real shots likely NEEDED (time)
 heartbeat: 2026-12-25T09:18:21Z (loop)
 heartbeat: 2026-12-25T09:33:21Z (loop)
+done: prbody/8192-fix 7a3270016a66d75538d1976b5982ed9bd5778811 (READY, REAL SHOTS NEEDED) branch fix/personal-notes-in-panels-8192 @ ee6d88385
