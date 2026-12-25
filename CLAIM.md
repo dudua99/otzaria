@@ -12,3 +12,4 @@ done so far:
 interrupted: 2026-12-24T23:21:29Z the run's 3-hour budget ended (worker 99-U8 did btn-settings1 first); nothing implemented
 next: implement the change in calendar_top_bar.dart per HANDOVER.md on perf/calendar-topbar-btn-tools1b from upstream/dev, tests 1-5, then measure 'calendar select day' 5+5 normal/weak
 takeover: 2026-12-25T07:48:45Z from 223d67961 by worker 00-E
+progress 2026-12-25T07:53:50Z (00-E): flutter 3.50.1 ok; branch perf/calendar-topbar-btn-tools1b from upstream/dev 5d1510840; writing test test/tools/calendar/widgets/calendar_top_bar_rebuild_test.dart then cache of bar buttons keyed on their inputs (per HANDOVER.md)
