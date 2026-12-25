@@ -25,3 +25,4 @@ progress 2026-12-25T09:20:41Z: C1 measured (5 launches normal+weak, wip/fix-btn-
 heartbeat: 2026-12-25T09:24:43Z (loop; measuring: /root/w/measure.sh, status /root/w/out/status.txt, results pushed to wip/fix-btn-tools1b-meas)
 progress 2026-12-25T09:38:15Z: final branch perf/calendar-topbar-btn-tools1b-v2 d6d303cb4 (the non -v2 branch has a wrong commit message, ignore); suite branch 695/12/0, base 687/12/0; BODY drafted (/tmp/pbt). s2 scouting running. next: s2 table into VERDICT, push prbody/btn-tools1b-fix
 heartbeat: 2026-12-25T09:39:46Z (loop; measuring: /root/w/measure.sh, status /root/w/out/status.txt, results pushed to wip/fix-btn-tools1b-meas)
+done: prbody/btn-tools1b-fix cda80576a (NOT READY: BELOW THRESHOLD -18% widgets; branch perf/calendar-topbar-btn-tools1b-v2 d6d303cb4 complete) 2026-12-25T09:46:46Z
