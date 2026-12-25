@@ -7,3 +7,4 @@ done so far:
 - root cause 40a3aac821: "יש לכבות אותו" now refers to {name}; failing test 265bc3dad; fix 6686b87a8 (message + arb + regenerated catalog)
 next: tests branch vs base (test/semantic_search, test/settings/l10n), analyze, ui_lint, merge-tree vs open PRs, shots, prbody
 heartbeat: 2026-12-25T08:37:34Z
+progress 2026-12-25T08:49:53Z: branch tests 1036/1fail, base 1035/1fail (same root-only permission test); analyze/format/ui_lint clean; merge-tree no new conflicts (37 open PRs + 8173 branch). running: real-app shots via probe build in /home/user/w8168 (shots8167_test.dart). next: shots before/after -> qa-shots/8167-real, prbody/8167-fix
