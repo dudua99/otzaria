@@ -10,3 +10,6 @@ next: port old tests + write tests for Y-PLONI's 3 problems (top kept when thumb
 heartbeat: 2026-12-25T07:54:31Z
 - wip/fix-re8119 @ 8f25b0b91: commit 1 tests (old #8119 tests + 3 new for ypl's gaps; fail on dev/old PR as expected)
 - implementing reference-item movement model in lib/widgets/feedback/scrollable_positioned_list_scrollbar.dart; 12 existing tests (drag after estimate change, 'גם אומדנים שמשתנים', last row grows) fail -> investigating
+heartbeat: 2026-12-25T07:59:06Z
+- fix implemented (uncommitted yet): scrollbar file test 82/82 pass; test C now with a gap, fails on dev and old PR
+next: commit fix to wip, run related tests (files in /tmp/reltests list = tests importing users of the scrollbar) on branch and base
