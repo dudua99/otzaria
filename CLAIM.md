@@ -338,3 +338,5 @@ test/widgets/commentary/links_list_selected_text_drag_test.dart | kept | T3 25.1
 test/widgets/app_top_bar_merged_menu_test.dart | kept | T3 25.12 new (1): fold condition change updates without width change (exact sizes, one fit check).
 test/widgets/app_card_test.dart | kept | T3 25.12 new #8051 (1): late tap does not take keyboard from a new dialog.
 Result: no commits for ta3 (all kept). Still blocked: test/widgets/commentary/panel_anchor_links_test.dart (#8255).
+
+CLAIM T3 25.12 23:24Z: cases added on dev 14–18.12 after the file's ledger line: test/widgets/bar_split_button_test.dart test/widgets/commentary/links_search_navigation_test.dart test/widgets/controls/action_button_tooltip_semantics_test.dart test/widgets/text/rtl_selection_shortcuts_test.dart — auditing now
