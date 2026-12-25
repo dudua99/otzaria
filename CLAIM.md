@@ -12,3 +12,4 @@ done so far:
 next: related tests (test/find_ref + importers) branch vs base with -j 1; analyze/format/ui_lint; merge-tree vs open PRs; BODY/VERDICT
 heartbeat: 2026-12-25T07:42:48Z
 heartbeat: 2026-12-25T07:52:40Z
+done: prbody/re8014-fix f7afc387f (fix branch fix/find-ref-numeral-location-7955-v2 @ 7a5d4f7af, READY) 2026-12-25T08:06:57Z
