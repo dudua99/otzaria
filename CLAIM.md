@@ -494,3 +494,7 @@ CORRECTION T3: the '19:55Z' above is wrong; actual 19:45Z.
 
 ## RUN T2 25.12 10:55Z (helping: area not on any T list; ledger restored from archive/deleted-branches-2026-12-23; upstream/dev 8e3de824c8)
 CLAIM T2 25.12 10:55Z: test/library/hidden/hidden_category_memo_test.dart test/migration/database/query_loader_files_test.dart test/migration/sync/file_sync_scan_failures_test.dart — auditing now
+test/library/hidden/hidden_category_memo_test.dart | kept | T2 25.12 full read (2, issue #7766): memo gives identical results (100 hidden); each category computes its path once (perf guard).
+test/migration/database/query_loader_files_test.dart | kept | T2 25.12 full read (1): every packaged .sq is loaded and has ≥1 named query (repo scan — meta test).
+test/migration/sync/file_sync_scan_failures_test.dart | kept | T2 25.12 full read (12, issue #7681 in header): unchanged failure reported once (+ skippedFiles, name), changed rescanned, success clears, deleted clears, older converter rechecked, stat changed mid-scan not stored, focused scan clears only its folder, cache delete failure keeps book update, imported-then-broken stays, permission failure not remembered, old DB gets table, partial signature cache rejected.
+All 3 kept — no commits.
