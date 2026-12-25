@@ -9,3 +9,6 @@ done so far:
 - FILES.tsv: commentary_copy_guard.dart, commentary_selection.dart read; combined_book_screen.dart ranges added
 next: see HANDOVER.md in wip/fix-btn-readerA3 (highlight + dictionary need a selection first; page up/down via scroll-bar or Action; FILES from selected_text_restore.dart; weak numbers)
 interrupted: 2026-12-25T09:23:37Z worker 00-W6 run budget (3 units, ~3 h) over; nothing uncommitted is needed; take over immediately
+takeover: 2026-12-25T09:38:37Z from 31e19faa (interrupted, run budget)
+worker: 00-D (unit 1)
+next: read HANDOVER.md, continue
