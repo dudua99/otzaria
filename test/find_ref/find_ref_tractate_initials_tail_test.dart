@@ -115,15 +115,22 @@ void main() {
     );
   });
 
-  test('שם מלא של החיבור על עבודה זרה שומר ציון דף שבא אחריו', () async {
-    seedLibrary(const [_eigerAvodaZara]);
-    final seen = <List<String>?>[];
-    await buildFindRefRepo(
-      tocQueryTokensSeen: seen,
-    ).findRefs('${_eigerAvodaZara.title} דף עז');
+  // בלי "דף" רק השם המלא שומר את "עז" (שהוא גם ראשי התיבות של עבודה זרה).
+  for (final query in [
+    '${_eigerAvodaZara.title} עז',
+    '${_eigerAvodaZara.title} דף עז',
+  ]) {
+    test(
+      'שם מלא של החיבור על עבודה זרה שומר ציון דף שבא אחריו: $query',
+      () async {
+        seedLibrary(const [_eigerAvodaZara]);
+        final seen = <List<String>?>[];
+        await buildFindRefRepo(tocQueryTokensSeen: seen).findRefs(query);
 
-    expect(seen.any((tokens) => tokens?.contains('עז') ?? false), isTrue);
-  });
+        expect(seen.any((tokens) => tokens?.contains('עז') ?? false), isTrue);
+      },
+    );
+  }
 
   test('שם מסכת מפורש שומר את מספר הדף', () async {
     seedLibrary(const [
