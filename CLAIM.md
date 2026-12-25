@@ -731,3 +731,6 @@ Group test/audit-ta1b @ ea8f76c84 (1 strengthened). Verified: test/text_book/vie
 
 ## RUN T1 25.12 12:22Z–13:13Z
 upstream/dev 8e3de824c unchanged since the morning run: no new files in ta1/ta2/ta4/ta5, nothing to port. QA: qa-ta10-g READY (prbody/ta10-g-qa 3011c7610). Audit: only test/update/support/hold_swap_lock.dart was missing from every ledger — recorded as kept helper in claim/ta10. All T areas otherwise audited or blocked by open PRs (#8213 #7669 #8224 #3036 #8079). Open for the coordinator: CLOSE ta6 / CLOSE ta7 (or wait), combine READY+QA groups (ta1b ta4b ta13b ta14 ta9 ta10).
+
+## RUN T1 25.12 15:21Z–15:30Z
+upstream/dev 1193fcf7a (2 commits over 8e3de824c): no new test files. Only test/book_common/view/commentator_links_preview_test.dart changed (+1 test, issue #8169, protected) — ta7 file, still skipped: open PR #8114 edits it. Open PRs #8213 #8224 #7669 #3036 #8079 #8114 still open. QA queue empty (every READY -g-fix has a READY -g-qa; ta6/ta7 IN PROGRESS). Nothing left for T1. Open for the coordinator: CLOSE ta6 / CLOSE ta7, combine READY+QA groups (ta1b ta4b ta13b ta14 ta9 ta10).
