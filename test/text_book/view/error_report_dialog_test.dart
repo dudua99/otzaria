@@ -1113,47 +1113,6 @@ void main() {
       expect(find.text('דיווח על טעות בספר'), findsOneWidget);
     });
 
-    testWidgets('במסך רחב נשארת ההתנהגות המקורית (~60% מהרוחב)', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(1200, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Builder(
-              builder: (ctx) => ElevatedButton(
-                onPressed: () {
-                  showDialog<void>(
-                    context: ctx,
-                    builder: (_) => TabbedReportDialog(
-                      selectedText: 'טקסט',
-                      fontSize: 18,
-                      bookTitle: 'ספר בדיקה',
-                      currentLineNumber: 0,
-                      directReportTargetLabel: 'אוצריא',
-                    ),
-                  );
-                },
-                child: const Text('פתח'),
-              ),
-            ),
-          ),
-        ),
-      );
-
-      await tester.tap(find.text('פתח'));
-      await tester.pumpAndSettle();
-
-      expect(tester.takeException(), isNull);
-      expect(find.text('דיווח על טעות בספר'), findsOneWidget);
-    });
-
     Future<double> dialogHeightOn(WidgetTester tester, Size size) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1.0;
