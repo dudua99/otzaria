@@ -235,3 +235,6 @@ upstream/dev still 12f37c22c. All 2939 test/*_test.dart files are in a ledger. N
 
 ## RUN T1 25.12 (helping T3 list; ledger restored from archive/deleted-branches-2026-12-23; upstream/dev 8e3de824c)
 CLAIM T1 25.12: test/core/external_link_launcher_test.dart test/core/focus_repository_dialog_keeps_focus_test.dart test/core/ui_snack_error_list_test.dart — auditing now
+test/core/external_link_launcher_test.dart | kept | T1 25.12 (1): scans lib/ for direct launchUrl calls (issue #7990, repo-scan meta test, protected).
+test/core/focus_repository_dialog_keeps_focus_test.dart | kept | T1 25.12 full read (3, issue #8051 in header): pending tab focus waits for dialog close (exact request counts), late-registered tab under dialog, closed-but-registered dialog does not block.
+test/core/ui_snack_error_list_test.dart | kept | T1 25.12 full read (2, issue #7923 in header): multi-line error list stays until close button; one-line error auto-hides.
