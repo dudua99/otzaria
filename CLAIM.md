@@ -349,3 +349,6 @@ test/tools/tikkun_korim/export/tikkun_export_offscreen_dispose_test.dart | kept 
 
 ## RUN T1 25.12 summary
 Group test/audit-ta4b @ f215808dc (3 strengthened in tools/calendar). Verified: calendar helpers+dialogs base 300/0/0 = branch 300/0/0; coverage 0/0; analyze/format clean. prbody/ta4b-g-fix READY — needs QA qa-ta4b-g (not T1).
+
+## RUN T2 25.12 17:06Z (helping ta4; claim/ta4 last pushed 10:09Z)
+CLAIM T2 25.12 17:06Z: test/installer/product_identity_test.dart test/installer/product_identity_version_test.dart (skipped only because of notes/testaudit-openprs.txt #6840 — closed; no open PR touches them)
