@@ -759,3 +759,17 @@ upstream/dev c9efd9cfa (10 commits over 546c1101b: #8245 #8249 #8252). Nothing t
 
 ## RUN T3 25.12 23:20Z (helping T1 list) — upstream/dev f4f843656. Files already in this ledger whose tests changed on dev after their audit (git diff 12f37c22c..dev) and with no ledger line since 20.12 — re-reading the new cases.
 CLAIM T3 25.12 23:20Z: test/text_book/companion/companion_books_test.dart companion_book_sync_test.dart test/text_book/utils/section_search_worker_test.dart reader_paragraph_copy_test.dart reading_user_input_cancel_test.dart heading_section_links_test.dart test/text_book/view/commentary_item_title_visibility_test.dart toc_navigator_expansion_menu_test.dart text_correction_html_contract_test.dart alt_toc_sidebar_search_test.dart combined_view/selection_item_rebuild_test.dart combined_view/combined_view_context_menu_test.dart test/text_book/reader_selection_copy_service_test.dart — auditing now
+test/text_book/companion/companion_books_test.dart | kept | T3 25.12 new #7827 group (5): baseLinksNear at a heading — forward to its section, seifim in order, line after heading, sub-heading looks back within parent, line inside seif.
+test/text_book/companion/companion_book_sync_test.dart | kept | T3 25.12 new #7827 (2 variants): sync aligns to the siman itself (integration over baseLinksNear; different layer).
+test/text_book/utils/section_search_worker_test.dart | kept | T3 25.12 new narrowing group (3) + inBookNarrowKey table: narrowed scan = full results, full scan without key/other content/range/deletion, full scan after capped results.
+test/text_book/view/commentary_item_title_visibility_test.dart | kept | T3 25.12 new #7824 group (3): hidden title no duplicate marker, shown title without the letter, other letter keeps marker.
+test/text_book/view/toc_navigator_expansion_menu_test.dart | kept | T3 25.12 new #8088 (1): level labels by heading count + exactly three levels shown; other change is a rename.
+test/text_book/view/text_correction_html_contract_test.dart | kept | T3 25.12 new (2): occurrence mapped past HTML + surrogate pair (exact offsets), rejection table.
+test/text_book/utils/reader_paragraph_copy_test.dart | kept | T3 25.12 new (2): path from the reader's TOC without reading the library; empty reader TOC falls back to the book's.
+test/text_book/view/alt_toc_sidebar_search_test.dart | kept | T3 25.12 new #7994 (1): hint text equals the navigation tab.
+test/text_book/utils/reading_user_input_cancel_test.dart | kept | T3 25.12 new (1): wheel back and forth does not renew a navigation landing (exact offset/topLine).
+test/text_book/utils/heading_section_links_test.dart | kept | T3 25.12 changed (1): notes collected in section and source order (exact list).
+test/text_book/view/combined_view/selection_item_rebuild_test.dart | kept | T3 25.12 new (1): mouse click selects line with ≤1 line build (performance guard).
+test/text_book/view/combined_view/combined_view_context_menu_test.dart | kept | T3 25.12 new #8022 (2 variants): no book bookmark in the context menu.
+test/text_book/reader_selection_copy_service_test.dart | kept | T3 25.12 new (1): HTML preserved when markers hidden.
+Result: no commits for ta1 (all kept).
