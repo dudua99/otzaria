@@ -30,3 +30,4 @@ done so far (00-W1):
 next: diagnostic real-app build with a local stack print in RenderParagraph.computeDryBaseline (SDK copy only) to name the caller; then fix + count test; then 5+5 normal/weak
 heartbeat: 2026-12-25T08:07:08Z (loop 00-W1)
 heartbeat: 2026-12-25T08:22:11Z (loop 00-W1)
+done: prbody/btn-tools2-fix dc1627a (PARTIAL: open tikkun korim taken apart, no change worth it; wip/fix-btn-tools2 7fd63aba9 btn-tools2/00W1) 2026-12-25T08:25:17Z
