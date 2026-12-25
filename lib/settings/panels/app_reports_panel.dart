@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:otzaria/core/external_link_launcher.dart';
 import 'package:otzaria/app_report/services/app_report_service.dart';
 import 'package:otzaria/app_report/services/crash_report_decision.dart';
 import 'package:otzaria/app_report/view/app_report_dialog.dart';
@@ -22,7 +23,6 @@ import 'package:otzaria/widgets/widgets_exports.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
 import 'package:otzaria_report_contract/otzaria_report_contract.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:otzaria/utils/file/hebrew_dated_file_name.dart';
 
 /// דיווחים על התוכנה בחלון ניהול הדיווחים: פתיחת הטופס, מצב הדיווח אחרי
@@ -52,7 +52,6 @@ class _AppReportsPanelState extends State<AppReportsPanel> {
 
   bool _isFlushing = false;
   bool _isClearingPending = false;
-  bool _isExporting = false;
   bool _isClearingSent = false;
   bool _isExportingHistory = false;
   bool _isPendingExpanded = false;
@@ -134,8 +133,6 @@ class _AppReportsPanelState extends State<AppReportsPanel> {
                     isSending: _isFlushing,
                     onClear: _clearPending,
                     isClearing: _isClearingPending,
-                    onExport: _exportScript,
-                    isExporting: _isExporting,
                   ),
                 if (widget.isOfflineMode && hasReports)
                   buildOfflineQueueNote(context),
@@ -332,7 +329,8 @@ class _AppReportsPanelState extends State<AppReportsPanel> {
 
   Future<void> _openIssue(String url) async {
     final uri = Uri.tryParse(url);
-    final opened = uri != null && await launchUrl(uri);
+    final opened =
+        uri != null && await launchExternalUrl(uri, context: context);
     if (!mounted) return;
     if (!opened) {
       UiSnack.showError(
@@ -520,15 +518,6 @@ class _AppReportsPanelState extends State<AppReportsPanel> {
       if (mounted) setState(() => _isExportingHistory = false);
     }
   }
-
-  Future<void> _exportScript() => exportOfflineSendScript(
-    context,
-    directoryPurpose: 'app-reports.export-script',
-    loadPending: _service.getPendingReports,
-    buildScript: (reports, target) =>
-        _service.buildOfflineSendScript(reports, target: target),
-    setBusy: (busy) => setState(() => _isExporting = busy),
-  );
 }
 
 /// "עריכת דיווח שמור": השדות של [AppReportEditFields] בדיאלוג שהגוף שלו גולל,

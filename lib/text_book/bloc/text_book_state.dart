@@ -305,6 +305,14 @@ class TextBookError extends TextBookState {
   List<Object?> get props => [message, book.title];
 }
 
+/// קישור עוגן שסמנו מוזרק לגוף הספר, כש-[shown] הם המפרשים שהקורא מציג
+/// (null = לא ידוע): אותיות של מפרש שאינו מוצג אינן שייכות לגוף (#6994).
+bool isBodyAnchorLink(Link link, Set<String>? shown) =>
+    link.anchorStart != null &&
+    (shown == null ||
+        !LinkTypes.isDependentTextLink(link.connectionType) ||
+        shown.contains(getTitleFromPath(link.path2)));
+
 class TextBookLoaded extends TextBookState {
   final List<String> content;
   final int contentVersion;
@@ -334,8 +342,12 @@ class TextBookLoaded extends TextBookState {
           (title) => !unresolvedCommentators.contains(title),
         );
 
-  /// טעינת רשימת המפרשים הסתיימה; מבחין בין ספר בלי מפרשים לרשימה שעוד נטענת.
+  /// טעינת רשימת המפרשים הסתיימה, גם אם נכשלה.
+  /// היעדר מפרשים מוכח רק כשהטעינה הצליחה.
   final bool commentatorsLoaded;
+
+  /// האם טעינה שהסתיימה הצליחה להביא את רשימת המפרשים.
+  final bool commentatorsLoadSucceeded;
 
   /// מפרשים "נדירים" שמוסתרים מרשימת הבחירה הכללית (ספרים גדולים בלבד).
   /// מוצגים ברשימה רק כשהשורה הנוכחית כוללת קישור מהם.
@@ -445,17 +457,10 @@ class TextBookLoaded extends TextBookState {
   final Set<String>? shownCommentators;
 
   /// קישורי העוגן שסמניהם מוזרקים לגוף השורה [lineIndex] (0-based).
-  List<Link> bodyAnchorLinksAt(int lineIndex) {
-    final shown = shownCommentators;
-    return [
-      for (final link in linksByLine[lineIndex + 1] ?? const <Link>[])
-        if (link.anchorStart != null &&
-            (shown == null ||
-                !LinkTypes.isDependentTextLink(link.connectionType) ||
-                shown.contains(getTitleFromPath(link.path2))))
-          link,
-    ];
-  }
+  List<Link> bodyAnchorLinksAt(int lineIndex) => [
+    for (final link in linksByLine[lineIndex + 1] ?? const <Link>[])
+      if (isBodyAnchorLink(link, shownCommentators)) link,
+  ];
 
   /// זהות הקורא, קבועה לאורך כל ה-states שלו — מפתח לזיכרון הפריסה.
   final Object readerIdentity;
@@ -492,6 +497,7 @@ class TextBookLoaded extends TextBookState {
     required this.availableCommentators,
     this.unresolvedCommentators = const {},
     this.commentatorsLoaded = false,
+    this.commentatorsLoadSucceeded = false,
     this.rareCommentators = const {},
     required this.links,
     this.visibleLinks = const [],
@@ -765,6 +771,7 @@ class TextBookLoaded extends TextBookState {
     List<String>? availableCommentators,
     Set<String>? unresolvedCommentators,
     bool? commentatorsLoaded,
+    bool? commentatorsLoadSucceeded,
     Set<String>? rareCommentators,
     List<Link>? links,
     List<Link>? visibleLinks,
@@ -932,6 +939,8 @@ class TextBookLoaded extends TextBookState {
       unresolvedCommentators:
           unresolvedCommentators ?? this.unresolvedCommentators,
       commentatorsLoaded: commentatorsLoaded ?? this.commentatorsLoaded,
+      commentatorsLoadSucceeded:
+          commentatorsLoadSucceeded ?? this.commentatorsLoadSucceeded,
       rareCommentators: rareCommentators ?? this.rareCommentators,
       links: links ?? this.links,
       visibleLinks: visibleLinks ?? this.visibleLinks,
@@ -1063,6 +1072,7 @@ class TextBookLoaded extends TextBookState {
     availableCommentators.length,
     _SetProp(unresolvedCommentators),
     commentatorsLoaded,
+    commentatorsLoadSucceeded,
     _SetProp(rareCommentators),
     links.length,
     visibleLinks.length,

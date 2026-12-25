@@ -256,6 +256,22 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
   @visibleForTesting
   bool get inlineNotesFullScanDoneForTesting => _inlineNotesFullScanDone;
 
+  /// כל שורות [book] לחיפוש בספר. כשהקורא כבר מחזיק את כולן (נטענו וחוממו)
+  /// הן מוחזרות כמות שהן, בלי לקרוא ולפצל שוב את הספר כולו מהמסד.
+  Future<List<String>> loadSearchContent(TextBook book) async {
+    final current = state;
+    if (current is TextBookLoaded &&
+        identical(current.book, book) &&
+        current.content.isNotEmpty &&
+        _loadedContentBookTitle == book.title &&
+        _loadedContentTotalLines == current.content.length &&
+        _loadedContentFlags.length == current.content.length &&
+        !_loadedContentFlags.contains(false)) {
+      return current.content;
+    }
+    return splitContentLines(await repository.getBookContent(book));
+  }
+
   // pinpoint highlight ממתין להחלה כשה-bloc יגיע ל-Loaded
   ({String text, int? sectionIndex, TextHighlightRange? range})?
   _pendingPinpoint;
@@ -681,6 +697,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
     required int startLine,
     required int endLine,
     required int reloadThresholdLines,
+    int? totalLines,
   }) {
     if (loadedRanges.isEmpty) {
       return false;
@@ -688,12 +705,14 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
 
     final normalizedStart = startLine < 0 ? 0 : startLine;
     for (final range in loadedRanges) {
+      // אין מה לטעון לפני תחילת הספר או אחרי סופו.
       final hasStartMargin =
-          (normalizedStart == 0 && range.startLine == 0) ||
+          range.startLine == 0 ||
           normalizedStart >= range.startLine + reloadThresholdLines;
-      if (hasStartMargin && endLine <= range.endLine - reloadThresholdLines) {
-        return true;
-      }
+      final hasEndMargin =
+          (totalLines != null && range.endLine >= totalLines - 1) ||
+          endLine <= range.endLine - reloadThresholdLines;
+      if (hasStartMargin && hasEndMargin) return true;
     }
 
     return false;
@@ -891,6 +910,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
     Set<String> existingUnresolvedCommentators = const {};
     List<CommentatorGroup> existingCommentatorGroups = const [];
     var existingCommentatorsLoaded = false;
+    var existingCommentatorsLoadSucceeded = false;
 
     if (state is TextBookLoaded && event.preserveState) {
       final currentState = state as TextBookLoaded;
@@ -919,6 +939,8 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       existingUnresolvedCommentators = currentState.unresolvedCommentators;
       existingCommentatorGroups = currentState.commentatorGroups;
       existingCommentatorsLoaded = currentState.commentatorsLoaded;
+      existingCommentatorsLoadSucceeded =
+          currentState.commentatorsLoadSucceeded;
       pinpointHighlightIndex = currentState.pinpointHighlightIndex;
       pinpointHighlightText = currentState.pinpointHighlightText;
     } else if (state is TextBookInitial) {
@@ -1313,6 +1335,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
         availableCommentators: existingAvailableCommentators,
         unresolvedCommentators: existingUnresolvedCommentators,
         commentatorsLoaded: existingCommentatorsLoaded,
+        commentatorsLoadSucceeded: existingCommentatorsLoadSucceeded,
         tableOfContents: tableOfContents,
         fontSize: _pendingFontSizes[TextTarget.body] ?? event.fontSize,
         commentatorsFontSize:
@@ -2065,6 +2088,29 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
         _loadedLinksTargetBookTitlesSignature == targetBookTitlesSignature &&
         start >= (_loadedLinksStart! - linksReloadThresholdLines) &&
         end <= (_loadedLinksEnd! + linksReloadThresholdLines);
+  }
+
+  /// האם הטעינה האחרונה, של כל היעדים, הוחלה וכוללת את כל [window]
+  /// (בלי סף), ואין טעינה פעילה או ממתינה שעשויה להחליף אותה.
+  bool _holdsAllTargetLinksFor(
+    String bookTitle,
+    ({int start, int end}) window,
+  ) {
+    final start = _loadedLinksStart;
+    final end = _loadedLinksEnd;
+    final applied = _appliedLinks;
+    return !_isLoadingLinks &&
+        _pendingLinksReload == null &&
+        _pendingForceLoadIndices == null &&
+        _loadedLinksBookTitle == bookTitle &&
+        _loadedLinksTargetBookTitlesSignature ==
+            _allTargetBookTitlesSignature &&
+        applied?.signature == _allTargetBookTitlesSignature &&
+        start != null &&
+        end != null &&
+        applied?.bounds == (start: start, end: end) &&
+        window.start >= start &&
+        window.end <= end;
   }
 
   List<String>? _normalizeTargetBookTitles(Iterable<String>? targetBookTitles) {
@@ -3123,6 +3169,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       startLine: startLine,
       endLine: endLine,
       reloadThresholdLines: _contentReloadThresholdLines,
+      totalLines: _loadedContentTotalLines,
     );
   }
 
@@ -3886,6 +3933,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
         ),
         unresolvedCommentators: event.unresolvedCommentators,
         commentatorsLoaded: true,
+        commentatorsLoadSucceeded: event.loadSucceeded,
         activeCommentators: _withoutHiddenCommentators(
           restoredSelection ?? currentState.activeCommentators,
         ),
@@ -3987,6 +4035,16 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
   ) {
     if (state is! TextBookLoaded) return;
     final currentState = state as TextBookLoaded;
+    // לחיצה נוספת באותו פרק: קישורי כל היעדים של החלון כבר מוחלים.
+    if (!currentState.linksLoading &&
+        !currentState.awaitingInitialLinks &&
+        event.indices.isNotEmpty &&
+        _holdsAllTargetLinksFor(
+          currentState.book.title,
+          _calculateLinksWindow(event.indices),
+        )) {
+      return;
+    }
     _loadLinksInBackground(
       currentState.book,
       event.indices,
@@ -4034,6 +4092,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
             current.commentatorGroups,
             rareCommentators: current.rareCommentators,
             unresolvedCommentators: current.unresolvedCommentators,
+            loadSucceeded: false,
           ),
         );
       }
