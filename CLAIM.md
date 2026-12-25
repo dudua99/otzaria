@@ -5,3 +5,4 @@ instructions: QA.md + notes/btn.md section 0 + prbody/btn-pdfui-fix VERDICT
 branch: perf/pdf-panels-rebuild-btn-pdfui @ cbbc5cc2e
 next: setup flutter, check tests fail on base
 update 2026-12-25T07:58:35Z: flutter ready; code reviewed (all readers of both fields are action-time closures). next: base-fail + related tests branch vs base
+update 2026-12-25T08:03:09Z: base fails both new tests (Actual 2 / 7). running related suite (/tmp/related.txt: test/pdf_book + importers, 128 files) branch then base, logs /tmp/br.log /tmp/bs.log
