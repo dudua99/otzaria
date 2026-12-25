@@ -620,10 +620,7 @@ class _PanelAnchoredTextState extends State<PanelAnchoredText>
       onAnchorHoverExit: !hovers ? null : handleAnchorHoverExit,
       onNoteTap: notes.isEmpty
           ? null
-          : (_) {
-              widget.onAnchorActivated?.call();
-              showPersonalNotesDialog(context: context, notes: notes);
-            },
+          : (_) => showPersonalNotesDialog(context: context, notes: notes),
       onTouchPreview: !hasPanelLinks ? null : handleBookNoteTouchPreview,
       touchPreviewFilter: isPanelBookNotePreviewUrl,
     );

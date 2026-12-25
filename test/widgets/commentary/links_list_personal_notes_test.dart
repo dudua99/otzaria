@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/data/data_providers/library_provider.dart';
@@ -12,6 +13,7 @@ import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/settings/engine/settings_state.dart';
 import 'package:otzaria/text_display/models/text_display_profile.dart';
 import 'package:otzaria/widgets/commentary/links_list_view.dart';
+import 'package:otzaria/widgets/commentary/panel_anchor_links.dart';
 import 'package:otzaria/widgets/misc/link_preview_overlay.dart';
 import 'package:otzaria/widgets/smart_text/smart_text.dart';
 
@@ -57,6 +59,59 @@ PersonalNote _note() {
     createdAt: now,
     updatedAt: now,
   );
+}
+
+Offset _centerOfText(WidgetTester tester, String needle) {
+  final paragraphs = tester.renderObjectList<RenderParagraph>(
+    find.descendant(
+      of: find.byType(PanelAnchoredText),
+      matching: find.byWidgetPredicate((widget) => widget is RichText),
+    ),
+  );
+  for (final paragraph in paragraphs) {
+    final index = paragraph.text.toPlainText().indexOf(needle);
+    if (index < 0) continue;
+    final box = paragraph
+        .getBoxesForSelection(
+          TextSelection(baseOffset: index, extentOffset: index + needle.length),
+        )
+        .first;
+    return paragraph.localToGlobal(box.toRect().center);
+  }
+  throw StateError('"$needle" not rendered');
+}
+
+Future<List<Object>> _pumpList(WidgetTester tester) async {
+  final settings = StubSettingsBloc(SettingsState.initial());
+  addTearDown(settings.close);
+  final opened = <Object>[];
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          body: BlocProvider<SettingsBloc>.value(
+            value: settings,
+            child: LinksListView(
+              links: [_link],
+              chipSourceLinks: [_link],
+              openBookTitle: 'ספר בדיקה',
+              selectedLinkTypes: const {},
+              onSelectedLinkTypesChanged: (_) {},
+              openBookCallback: opened.add,
+              fontSize: 18,
+              displayProfile: TextDisplayProfile.defaults,
+              personalNotesLoader: (bookId, {categoryId}) async => [_note()],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(_bookTitle).first);
+  await tester.pumpAndSettle();
+  return opened;
 }
 
 void main() {
@@ -131,5 +186,22 @@ void main() {
     text.onAnchorHover!(href!, const Offset(100, 100));
     await tester.pump(const Duration(milliseconds: 280));
     expect(find.byType(PersonalNotesListView), findsOneWidget);
+  });
+
+  testWidgets('הקשה על ההערה פותחת אותה ולא את הקישור; הקשה אחריה פותחת', (
+    tester,
+  ) async {
+    final opened = await _pumpList(tester);
+
+    await tester.tapAt(_centerOfText(tester, 'הוזח'));
+    await tester.pumpAndSettle();
+    expect(find.text('תוכן ההערה', findRichText: true), findsWidgets);
+    expect(opened, isEmpty, reason: 'ההקשה על ההערה אינה פותחת את הקישור');
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+
+    await tester.tapAt(_centerOfText(tester, 'טי'));
+    await tester.pumpAndSettle();
+    expect(opened, hasLength(1), reason: 'הקשה רגילה אחריה עדיין פותחת');
   });
 }
