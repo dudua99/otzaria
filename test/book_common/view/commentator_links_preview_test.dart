@@ -357,6 +357,33 @@ void main() {
     );
   });
 
+  // issue #8169: כמו בהצצה של קטע בודד, הכותרת עם כפתור המעבר נשארת קבועה,
+  // והקטעים נגללים מתחתיה.
+  testWidgets('כמה קטעים: כותרת הקטע הראשון לא נגללת עם הטקסט', (tester) async {
+    var opened = 0;
+    await mount(tester, links(40), onOpen: () => opened++);
+
+    final opener = find.byIcon(FluentIcons.open_24_regular);
+    final before = tester.getTopLeft(opener);
+    final scrollable = tester.state<ScrollableState>(
+      find
+          .ancestor(
+            of: find.textContaining('הצג עוד'),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(scrollable.position.maxScrollExtent, greaterThan(0));
+
+    scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
+    await settle(tester);
+
+    expect(tester.getTopLeft(opener), before);
+    await tester.tap(opener);
+    await tester.pump();
+    expect(opened, 1);
+  });
+
   testWidgets('קטע בודד: כותרת עם כפתור מעבר, כמו קודם', (tester) async {
     await mount(tester, [_PreviewLink(2, 1, 1, reference: 'רש"י על בראשית')]);
 
