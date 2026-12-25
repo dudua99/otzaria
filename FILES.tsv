@@ -3,47 +3,47 @@ lib/book_common/range_edit/text_range_edit.dart	347	yes	note-location range mode
 lib/book_common/range_edit/text_range_editor.dart	435	yes	note-location editor dialog: every handler is a local setState of this small widget (+ onChanged); no bloc, no DB -> fine (h1-h12 grouped)
 lib/book_common/selection/commentary_copy_guard.dart	200	yes (A3)	copy from a commentary only: protection per book cached in a map, source lines read only for a partial multi-line selection; nothing per frame -> fine
 lib/book_common/selection/commentary_selection.dart	182	yes (A3)	pure helpers; selectedItemKeys and selectionSpansMultipleItems each compute commentarySelectionEndpoints (2x per copy, O(items)) -> below any threshold, not a candidate
-lib/book_common/selection/selected_text_restore.dart	994	no	-
-lib/book_common/selection/selection_hit_test.dart	455	no	-
-lib/divine_names/models/divine_name_forms.dart	182	no	-
-lib/divine_names/models/divine_name_spans.dart	120	no	-
-lib/divine_names/repository/divine_names_repository.dart	113	no	-
-lib/divine_names/utils/divine_name_markers.dart	186	no	-
-lib/text_book/view/combined_view/combined_book_screen.dart	4455	partial	read: 400-420, 919-1100, 1420-1530, 2490-2630, 4430-4455 (selection state, listener, clear paths): every value reset next to exitSelectionMode is a ValueNotifier or read only in handlers -> the guard loses no rebuild that showed something; A3 read 1890-1990 (menu entries), 2060-2135 (_copyParagraphByIndex: one profile + clipboard, no DB), 2277-2300 (_showNoteEditor)
-lib/text_book/view/reader_line/reader_line_item.dart	132	no	-
-lib/text_book/view/reader_line/reader_line_render.dart	643	no	-
-lib/text_book/view/reader_line/reader_line_spec.dart	478	no	-
-lib/text_book/view/reading_viewport/line_scroll_controller.dart	921	no	-
+lib/book_common/selection/selected_text_restore.dart	994	yes (A3)	per drag move (callers combined:2509, simple_text_viewer:1825): _restoreExact (650) O(window chars), may run twice (520-528); isConsistentAt (721)->_hasWhitespaceBetween (645) allocates a substring per selected char per candidate. Few ms only on selections of thousands of chars -> next (low)
+lib/book_common/selection/selection_hit_test.dart	455	yes (A3)	_findParagraphContaining (436) walks the whole subtree of the root it is given; combined_book_screen.dart:3377/3506 give it the State context (whole reader) -> candidate C1 (see VERDICT). _overlapLen (383) O(k^2) on right click in commentary only, small
+lib/divine_names/models/divine_name_forms.dart	182	yes (A3)	fine: linear code-unit scans, const tables
+lib/divine_names/models/divine_name_spans.dart	120	yes (A3)	fine: binary search; per line only on a _readerItems cache miss
+lib/divine_names/repository/divine_names_repository.dart	113	yes (A3)	fine: LRU of 32 futures, one query per book (note: a failed load stays cached until clear(), not perf)
+lib/divine_names/utils/divine_name_markers.dart	186	yes (A3)	fine: indexOf scans behind contains() and the processText LRU
+lib/text_book/view/combined_view/combined_book_screen.dart	4455	yes (A3, all)	(held by #8144 #8120 #8114 #7939 ours, #6319) C1: line Listener onPointerDown :3377 and onSecondaryTapDown :3506 pass context.findRenderObject() (whole reader) to the hit test; C2: buildReaderTextMarkSelection :1892 eager on every right click, used only in the lazy 'קישור' submenu; C3: _setActiveAnchor :476 setState + build clears _readerItems (4255) -> all items rebuilt on anchor preview open/close; highlight: no colour highlight upstream (only 'קישור' with highlight); dictionary: indexed in-memory lookups (fine); PageUp/Down: ProgressiveScroll -> animatePageScroll 200 ms, only new items built
+lib/text_book/view/reader_line/reader_line_item.dart	132	yes (A3)	fine: specs once per item build (81-92)
+lib/text_book/view/reader_line/reader_line_render.dart	643	yes (A3)	lineRects cached per layout (156-193); ReaderItemBoxes._lineRect (507-537) walks the item subtree per measure call, ~2log2(K)+3 calls per visible item per scroll frame: est. 50-300 us/frame -> next (small)
+lib/text_book/view/reader_line/reader_line_spec.dart	478	yes (A3)	buildReaderLineSpec computes lineHtml eagerly (280) for every line on every item rebuild; rebuild happens on selection/note changes for all built items (shouldRebuildReader) -> owned by #8205 line (reader rebuilds), next
+lib/text_book/view/reading_viewport/line_scroll_controller.dart	921	yes (A3)	_onItemPositions->_measure every scroll frame (697-729, 793-834), scales with visible items not book length; beginUserNavigation measures twice per key press (189, 525), negligible
 lib/text_book/view/reading_viewport/reading_scrollbar_label.dart	15	yes	label while dragging the scrollbar: refFromTocList per label (lead for the scrollbar drag row m2, not measured here)
-lib/text_book/view/selection/drag_preserving_selection.dart	280	no	-
-lib/text_book/view/selection/enhanced_gesture_detector.dart	297	no	-
-lib/text_book/view/selection/plugin_selection_payload.dart	118	no	-
-lib/text_book/view/selection/selected_text_copy.dart	570	no	-
-lib/text_book/view/selection/selected_text_drag.dart	607	no	-
-lib/text_book/view/selection/selected_text_print.dart	200	no	-
+lib/text_book/view/selection/drag_preserving_selection.dart	280	yes (A3)	fine: _dispatch (74) O(1) per selection event; begin() (22) scans one selectable
+lib/text_book/view/selection/enhanced_gesture_detector.dart	297	yes (A3)	fine: pointer move (227) O(1); timers (136,214) and scroll listener (135) removed in _cancelPendingTap (106)
+lib/text_book/view/selection/plugin_selection_payload.dart	118	yes (A3)	fine: once per plugin action; re-renders the selected lines (45, 89-92), one action only
+lib/text_book/view/selection/selected_text_copy.dart	570	yes (A3)	copy, once per action: _selectionSourceLine per selected line 2-3x (152-199), withoutHeadings renders again (448-472) only with a mid-selection daf heading; extractCurrentPath (526) = btn-toc's pattern 1. Visible only on selections of hundreds of lines -> next (low)
+lib/text_book/view/selection/selected_text_drag.dart	607	yes (A3)	fine: _move (438) O(1) until slop, one system drag; preview capped 1000 chars (89)
+lib/text_book/view/selection/selected_text_print.dart	200	yes (A3)	fine: once, work in an isolate (90)
 lib/text_book/view/selection/selection_persistence.dart	20	yes	pure helpers, no I/O -> fine
-lib/text_book/view/selection/selection_sync_controller.dart	72	no	-
+lib/text_book/view/selection/selection_sync_controller.dart	72	yes (A3)	fine: notifies only on owner change (37-41)
 lib/text_book/view/selection/text_selection_manager.dart	48	yes	exitSelectionMode notified without a change on every click -> full reader rebuild (FIXED fd68bff32); only listener CombinedView._onSelectionModeChanged
-lib/text_book/view/splited_view/splited_view_screen.dart	719	no	-
+lib/text_book/view/splited_view/splited_view_screen.dart	719	yes (A3)	reader memoized (106-115, 610); tab tap = 2-3 pane setStates (585, 231-254) + debugPrints (262/268/586/595/602), ~1 ms; _savedSelectedText VLB (558) never written -> cleanup only, not a win
 lib/text_book/view/strategies/page_shape_strategy.dart	30	yes	builds PageShapeScreen once per view mode -> fine
 lib/text_book/view/strategies/split_view_strategy.dart	29	yes	builds SplitedViewScreen -> fine
 lib/text_book/view/strategies/strategies.dart	13	yes	exports only
-lib/text_book/view/strategies/text_book_view_strategy.dart	54	no	-
-lib/text_book/view/text_book_screen.dart	3989	no	-
-lib/text_book/view/widgets/book_source_banner.dart	269	no	-
-lib/text_book/view/widgets/continuous_reading_paragraph.dart	787	no	-
-lib/text_book/view/widgets/nav_panel_tour_target.dart	71	no	-
-lib/text_book/view/widgets/reader_back_button.dart	88	no	-
-lib/text_book/view/widgets/reading_extent_estimation.dart	232	no	-
-lib/text_book/view/widgets/selection_gutter_painter.dart	117	no	-
+lib/text_book/view/strategies/text_book_view_strategy.dart	54	yes (A3)	- (interface)
+lib/text_book/view/text_book_screen.dart	3989	yes (A3)	(held by #8120 #7528 #6220) buildWhen :990 rebuilds Scaffold+toolbar on selectedIndex (known, #8205/readerA2 next); outer BlocBuilder<SettingsBloc> :985 has no buildWhen -> any settings emit rebuilds every kept-alive reader, BUT descendants read SettingsBloc via context.read in build (:3714 fontFamily/bold/lineHeight) so a buildWhen would lose live updates -> rejected: quality; pinch zoom :2877 unrounded UpdateFontSize per pointer event (touch only); PageUp/Down not bound here
+lib/text_book/view/widgets/book_source_banner.dart	269	yes (A3)	fine: parse on change only; one TextPainter per layout (240)
+lib/text_book/view/widgets/continuous_reading_paragraph.dart	787	yes (A3)	build() re-joins markerSources + SearchHighlightCss.resolve + RaisedMarkers.extract (270-277), cached but O(paragraph) hashing per build; <1 ms -> not a candidate
+lib/text_book/view/widgets/nav_panel_tour_target.dart	71	yes (A3)	-
+lib/text_book/view/widgets/reader_back_button.dart	88	yes (A3)	fine: listens to history only
+lib/text_book/view/widgets/reading_extent_estimation.dart	232	yes (A3)	fine: metrics only on style-key change, batched post-frame (112-165)
+lib/text_book/view/widgets/selection_gutter_painter.dart	117	yes (A3)	fine: exact shouldRepaint (109-113), trivial paint
 lib/text_book/view/widgets/unloaded_paragraph_placeholder.dart	28	yes	SizedBox with select() on line height -> fine
-lib/text_display/legacy_display_flags.dart	83	no	-
-lib/text_display/models/text_display_layer.dart	79	no	-
-lib/text_display/models/text_display_policy.dart	224	no	-
-lib/text_display/models/text_display_profile.dart	312	no	-
-lib/text_display/models/text_display_slot.dart	107	no	-
+lib/text_display/legacy_display_flags.dart	83	yes (A3)	fine: once per state emit (text_book_state.dart:562,570,904)
+lib/text_display/models/text_display_layer.dart	79	yes (A3)	fine: one map lookup per patch
+lib/text_display/models/text_display_policy.dart	224	yes (A3)	fine: legacy getters used in settings/migration only
+lib/text_display/models/text_display_profile.dart	312	yes (A3)	fine: immutable value class
+lib/text_display/models/text_display_slot.dart	107	yes (A3)	inheritanceChain (79-90) allocates per call, chain 1-4: negligible
 lib/text_display/text_display_exports.dart	7	yes	exports only
-lib/text_display/text_display_resolver.dart	48	no	-
+lib/text_display/text_display_resolver.dart	48	yes (A3)	~1 us per resolve; body profile resolved 3x per item build (combined 503, 4123, 4165): ~0.1 ms per full rebuild -> not a candidate
 lib/text_display/text_display_transforms.dart	23	yes	copy/export/print text transform, one pass per call -> fine
 packages/otzaria_context_menu/lib/src/context_menu_region.dart	755	yes (open/close/reposition paths 80-640)	every context menu of the app: the panel is built hidden to be measured, then _repositionContextMenuWithinOverlay calls markNeedsBuild on the whole OverlayEntry -> every item built twice (more with deferred entries). FIXED 45a20517c: only offset/visibility listen to a ValueNotifier
 packages/otzaria_context_menu/lib/src/context_menu_entries.dart	447	partial (1-60)	deferred entry: SizeChangedLayoutNotification -> reposition (was a 3rd full build; now offset only)
