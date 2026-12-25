@@ -198,3 +198,6 @@ CLAIM T1 25.12: test/utils/file/cfb_fixtures.dart test/utils/file/docx_golden_fi
 test/utils/file/cfb_fixtures.dart | kept | helper (re-export of tool/src/document_fixtures builders) used by other test files (protected).
 test/utils/file/docx_golden_fixtures.dart | kept | helper (DOCX golden scenarios) used by other test files (protected).
 test/utils/text/search_invisibles_test.dart | kept | T1 25.12 full read (3 + group): every UTF-16 unit in 5 contexts vs the reference regex; surrogate pairs/mixed runs/empty (not reachable by single units); identical() fast path when nothing removed.
+
+## RUN T3 25.12 23:30Z (helping T1 list) — upstream/dev f4f843656. Files already in this ledger whose tests changed on dev after their audit (git diff 12f37c22c..dev), no ledger line since 20.12.
+CLAIM T3 25.12 23:30Z: test/utils/navigation/otzar_utils_test.dart test/utils/file/zip_limits_test.dart test/utils/file/plain_text_book_off_main_isolate_test.dart test/utils/page_map_builder_test.dart test/utils/file/text_encoding_models_test.dart — auditing now
