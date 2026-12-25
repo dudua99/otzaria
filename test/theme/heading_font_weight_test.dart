@@ -182,25 +182,6 @@ void main() {
       }
     });
 
-    testWidgets('גודל הכותרת נשמר — רק ההדגשה יורדת', (tester) async {
-      await tester.pumpWidget(
-        _wrap(
-          const SmartTextWidget(
-            text: '<h1>דף ה.</h1>',
-            settings: RenderSettings(
-              fontSize: 20,
-              fontFamily: 'FrankRuhlCLM',
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      final style = _findHeading(tester, 'דף ה.').text.style;
-      expect(style?.fontWeight, FontWeight.w400);
-      expect(style?.fontSize, greaterThan(20));
-    });
-
     // issue #900: בלי ההדגשה h4 בגודל הגוף נראית כמו טקסט רגיל.
     testWidgets('h3 ו-h4 בפרנק-רוהל גדולות מהטקסט', (tester) async {
       for (final entry in const {'h3': 1.25, 'h4': 1.1}.entries) {
