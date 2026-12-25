@@ -22,3 +22,12 @@ next: take N1 apart (time catalog()/query() vs category counts vs first frame, w
 takeover: 2026-12-25T07:39:23Z from a65ba4c (worker 00-D)
 heartbeat: 2026-12-25T07:41:12Z (00-D) env: apt-get update + setup_linux_probe_env.sh running (logs /home/user/w/logs), fetch_real_library.sh --with-index running; app worktree perf/notes-btn-notes from upstream/dev 5d1510840; Flutter 3.50.1 at /home/user/sdk/flutter
 next: measure N1 parts (catalog/query vs category counts vs tree build), read files into FILES.tsv
+heartbeat: 2026-12-25T07:53:12Z (00-D)
+wip: wip/fix-btn-notes 952c473
+done so far (00-D):
+- all 89 files read by 3 reviewers, ledgers in wip agent/g1.tsv, agent/g3.tsv, agent/g2-summary.md
+- notes_test.dart seeds 304 general notes on 152 real books + 60 located notes in בראשית; actions: notes manager open, notes search typing, notes pane scroll, print dialog open
+- normal x3: notes manager open content 274-480 ms, ui_block 59-63, 12,323 widgets built; notes search typing content ~390 ms (150 ms debounce incl.), 7,891 widgets per keystroke
+- found: PersonalNotesBloc computes filteredLocated/MissingNotes on every emit but nothing in lib reads them (UpdateVisibleLines never dispatched)
+running: /home/user/w/run2.sh (normal: notes pane scroll + print dialog open; then weak x3 all actions)
+next: weak numbers, take apart the over-budget ones, pick 1-2 wins
