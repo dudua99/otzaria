@@ -186,3 +186,6 @@ test/plugins/services/plugin_archive_extractor_test.dart | kept | T3 25.12 new (
 test/plugins/services/plugin_toolbar_registry_test.dart | kept | T3 25.12 new (1): bookUids/bookCategories kept on update, cleared by empty list; rest are API renames.
 test/plugins/services/plugin_fs_service_test.dart | kept | T3 25.12 changed (1): missing zip → error.not_found and no dest dir (already strengthened upstream).
 Group branch: NEW test/audit-ta12b (test/audit-ta12 is merged #7809 — not touched).
+
+## RUN T3 25.12 22:21Z–23:10Z summary
+Method: files already in the ledger whose tests changed on dev after their audit (git diff 12f37c22c..upstream/dev, added test(/testWidgets(/group( lines) were re-read. ta12b-g: NEW test/audit-ta12b @ 4bea3d3eb (2 strengthened, 1 merge); test/plugins/services base 2367/0/12 → branch 2366/0/12; coverage 23390 → 23484, 0 lost (+94 timing-dependent search lines); prbody/ta12b-g-fix 25b192e03 READY — needs QA qa-ta12b-g (not T3). All on upstream/dev 52cd389b0; merge-tree clean with f4f843656. analyze/format clean; only test/.
