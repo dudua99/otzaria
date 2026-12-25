@@ -9,3 +9,4 @@ heartbeat: 2026-12-25T08:31:00Z
 wip: wip/fix-8181 ac3c1d971 (test a396384d9 + fix)
 real v44 probe: dev vs branch diff only improvements (/tmp/w/p81dev.out vs p81b.out)
 next: full test/find_ref branch vs base, analyze, conflicts, prbody
+done: prbody/8181-fix cf80b8aeb (READY, branch fix/find-ref-tractate-initials-8181 @ ac3c1d971) 2026-12-25T08:44:36Z
