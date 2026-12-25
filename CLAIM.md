@@ -277,3 +277,6 @@ ta10-12 ported → ta10-g (8d100ea2f)
 ta10-14 ported → ta10-g (a191f9b73)
 Group branch test/audit-ta10 @ a191f9b73 on upstream/dev 1f3cddd86: all 14 cherry-picks clean (no file changed on dev since). Verification on the whole branch: services+update+user_content_import+shamor_zachor base 1207/54/2 → branch 1194/54/2 (-13 = removals; 2 env failures same both sides), coverage 0 lost +20, analyze/format clean, no open PR (55) touches the 12 files.
 prbody/ta10-g-fix: IN PROGRESS — only unaudited file test/tabs/models/reading_snapshot_test.dart is blocked by open #3442 (checked 16:20Z). Coordinator: write CLOSE ta10 to make it READY.
+
+## RUN T2 25.12 09:47Z (ledger restored from archive/deleted-branches-2026-12-23; upstream/dev 8e3de824c8; #3442 closed)
+CLAIM T2 25.12 09:47Z: test/tabs/models/reading_snapshot_test.dart (freed) + new on dev — test/reports/plugin_report_images_backup_test.dart test/services/commentary_sort_by_death_year_test.dart test/services/offline_send_all_reports_script_test.dart test/services/plugin_report_offline_images_test.dart test/shamor_zachor/category_progress_test.dart test/tabs/services/windows_jump_list_service_test.dart test/update/open_installer_safer_mode_test.dart test/update/update_dialog_keyboard_scroll_test.dart + new cases in ta10 files since 82a2d5085 — auditing now
