@@ -7,3 +7,6 @@ done so far:
 - read notes, old diff, package API (positioned_sliver_list 0.2.5)
 - plan: measure real movement as pixels - (estimateOffsetToReveal(refIdx,0)+refOff) of the reference item recorded at the previous update; estimate corrections above the ref shift both -> 0 movement. keep thumb TOP (not ratio) when no movement; reset on ScrollPosition change.
 next: port old tests + write tests for Y-PLONI's 3 problems (top kept when thumb height changes, list swap same controller, track click + +1000 correction same frame)
+heartbeat: 2026-12-25T07:54:31Z
+- wip/fix-re8119 @ 8f25b0b91: commit 1 tests (old #8119 tests + 3 new for ypl's gaps; fail on dev/old PR as expected)
+- implementing reference-item movement model in lib/widgets/feedback/scrollable_positioned_list_scrollbar.dart; 12 existing tests (drag after estimate change, 'גם אומדנים שמשתנים', last row grows) fail -> investigating
