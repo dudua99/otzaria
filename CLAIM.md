@@ -15,3 +15,4 @@ progress 2026-12-25T08:08:56Z:
 - cold page cache (drop_caches, launch wait 0): בבא בתרא 147-273 ms
 - running: slow-disk (blkio 150 iops / 30 MB/s on the app) cold runs with per-phase read_bytes: /home/user/ap/run3.log
 next: per-phase IO under slow disk -> decide if a step reads far too much cold; else NOT READY (cannot reproduce 2.6 s; recentBookOpens records phases only on a stall)
+heartbeat: 2026-12-25T08:18:06Z (loop)
