@@ -25,3 +25,4 @@ next: counts -> push fix/scrollbar-thumb-stable-on-estimate-8037-v2 -> prbody/re
 heartbeat: 2026-12-25T08:21:02Z tests running (branch +2124 so far)
 heartbeat: 2026-12-25T08:31:17Z tests running
 heartbeat: 2026-12-25T08:40:27Z tests running (branch +3975, base +2513)
+heartbeat: 2026-12-25T08:49:01Z branch related tests: +4144 ~2 -0 (239 files); pushed fix/scrollbar-thumb-stable-on-estimate-8037-v2 @5b6748912; base still running
