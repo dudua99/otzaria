@@ -1,0 +1,14 @@
+[SHOTS] availability phase=SemanticAvailabilityPhase.failed hidden=null failure=SemanticFailureKind.offline
+[SHOTS] tab candidate Text at Instance of 'Offset'
+[SHOTS] tab candidate Text at Instance of 'Offset'
+[SHOTS] sidebar items: 1
+[SHOTS] system tab texts: [חיפוש חכם (ניסיוני), נתוני חיפוש חכם, הנתונים שחיפוש חכם משתמש בהם. אחרי ההורדה הם מתעדכנים ברקע לפי ההגדרה שנבחרה., מצב לא מקוון פעיל. כדי לקבל את נתוני חיפוש חכם יש לכבות את המצב הלא מקוון, או להתקין אותם בעז
+[SHOTS] tile text: מצב הנתונים
+[SHOTS] tile text: מצב לא מקוון פעיל. כדי לקבל את נתוני חיפוש חכם יש לכבות את המצב הלא מקוון, או להתקין אותם בעזרת גרסה עדכנית של "עדכוני אוצריא".
+[SHOTS] tile text: נסה שוב
+[SHOTS] nav rail items 7; hebrew nav: true
+[SHOTS] indexing toast: false
+[SHOTS] shot offline_message done=true
+09:06:31 watching /tmp/shots_after
+09:06:47 captured offline_message wid=8388611 size=1280x800
+09:07:33 finished
