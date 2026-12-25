@@ -13,3 +13,5 @@ done so far:
 - rejected alt: expanding "N." to "N עמוד א" (breaks בראשית א. etc).
 next: related tests branch vs base (test/find_ref + importers), analyze/format/ui_lint, merge-tree, BODY/VERDICT.
 heartbeat: 2026-12-25T08:38:15Z
+done: prbody/8215-fix 4f09cf47d3b59cc5466a929fbdffaf0d6d9771c8 (branch fix/find-ref-tractate-temura-8215 @ af53f462d3)
+heartbeat: 2026-12-25T08:46:54Z
