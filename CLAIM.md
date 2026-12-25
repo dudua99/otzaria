@@ -12,3 +12,4 @@ heartbeat: 2026-12-25T09:02:01Z
 done so far: related tests on branch 493 pass / 0 fail (flutter test -j 1 $(test list in VERDICT)); ui_lint rc 0; format/analyze clean; merge-tree clean vs dev and all 31 open PRs (3036 already conflicts on dev)
 running: real-app shots (Xvfb, Linux debug build, library v41) BEFORE=upstream/dev 33c88bb0f, then AFTER=c1b1de87f
 next: push qa-shots/8174-real, write prbody/8174-fix (branch fix/commentary-anchor-link-report-8174 @ c1b1de87f)
+heartbeat: 2026-12-25T09:17:04Z (loop)
