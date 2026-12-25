@@ -20,3 +20,5 @@ done so far:
 next: take N1 apart (time catalog()/query() vs category counts vs first frame, weak), read every file of FILES.tsv, ACTIONS.tsv rows for all 163 handlers, scenario actions: add/edit/delete note, notes tab in the reader (PersonalNotesSidebar, tabbed_commentary_panel.dart:285), notes search typing (notes_search_header.dart), export dialog, print preview
 
 takeover: 2026-12-25T07:39:23Z from a65ba4c (worker 00-D)
+heartbeat: 2026-12-25T07:41:12Z (00-D) env: apt-get update + setup_linux_probe_env.sh running (logs /home/user/w/logs), fetch_real_library.sh --with-index running; app worktree perf/notes-btn-notes from upstream/dev 5d1510840; Flutter 3.50.1 at /home/user/sdk/flutter
+next: measure N1 parts (catalog/query vs category counts vs tree build), read files into FILES.tsv
