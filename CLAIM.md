@@ -56,3 +56,4 @@ heartbeat: 2026-12-25T08:30:57Z
 - first pair normal: links submenu ui_block 716 -> 53 ms, max build 439 -> 32, rss 1020 -> 866 MB; series still running (/tmp/series.sh), base app tests running
 next: finish series (weak), base app counts, prbody
 heartbeat: 2026-12-25T08:44:20Z normal series 3+3 done; weak running; base app tests 896/896
+done: prbody/btn-links2-fix f503e680e (PARTIAL; branch perf/links-submenu-window-btn-links2 e4ef8102e) 2026-12-25T08:54:56Z
