@@ -23,3 +23,4 @@ heartbeat: 2026-12-25T08:10:42Z
 - running (bg): related tests branch+base, list = tests importing scrollbar users (239 files). Re-run: flutter test -j 1 <list> in repo and in upstream/dev worktree
 next: counts -> push fix/scrollbar-thumb-stable-on-estimate-8037-v2 -> prbody/re8119-fix
 heartbeat: 2026-12-25T08:21:02Z tests running (branch +2124 so far)
+heartbeat: 2026-12-25T08:31:17Z tests running
