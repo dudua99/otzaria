@@ -195,3 +195,6 @@ test/utils/highlight_primed_cache_test.dart | kept (candidates only, file read-o
 
 ## RUN T1 25.12 (ledger restored from archive/deleted-branches-2026-12-23; 3 new dev files, upstream/dev 8e3de824c)
 CLAIM T1 25.12: test/utils/file/cfb_fixtures.dart test/utils/file/docx_golden_fixtures.dart test/utils/text/search_invisibles_test.dart — auditing now
+test/utils/file/cfb_fixtures.dart | kept | helper (re-export of tool/src/document_fixtures builders) used by other test files (protected).
+test/utils/file/docx_golden_fixtures.dart | kept | helper (DOCX golden scenarios) used by other test files (protected).
+test/utils/text/search_invisibles_test.dart | kept | T1 25.12 full read (3 + group): every UTF-16 unit in 5 contexts vs the reference regex; surrogate pairs/mixed runs/empty (not reachable by single units); identical() fast path when nothing removed.
