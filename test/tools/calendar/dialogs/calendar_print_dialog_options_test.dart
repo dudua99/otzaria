@@ -148,7 +148,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('מדפיס זמני היום שנבחרו'), findsOneWidget);
     await print(tester);
-    expect(result?.zmanim, isNotEmpty);
+    // בלי בחירה שמורה: ברירת המחדל של שבוע.
+    expect(result?.zmanim, {'sunrise', 'sunset'});
   });
 
   testWidgets('בלי הדלקת המתג לא מודפסים זמני יום', (tester) async {
