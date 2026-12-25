@@ -1,3 +1,5 @@
 claim: 2026-12-25T08:36:30Z worker 00-C
 item: 8169 bug (new-issues sweep)
 instructions: FIX.md + notes/in/8169.md
+progress 2026-12-25T08:42:32Z: wip: wip/fix-8169-b dbc96b595 (= branch fix/commentator-preview-fixed-title-8169 pushed). test b1e89d8fc fails on dev (title y 152->24 after scroll), fix dbc96b595 16/16. root c072706ef.
+next: related suites branch vs base (tests importing link_context_menu_entry / commentator_links_preview / commentators_menu), analyze, ui_lint, merge-tree vs open PRs (#8114), prbody
