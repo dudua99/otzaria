@@ -341,3 +341,12 @@ test/settings/tabs/system_settings_tab_late_rebuild_test.dart | kept | T2 25.12 
 
 ## RUN T3 25.12 23:11Z (helping) — upstream/dev f4f843656. Files already in this ledger whose tests changed on dev after their audit (git diff 12f37c22c..dev), no later ledger line — re-reading the new cases.
 CLAIM T3 25.12 23:11Z: test/navigation/main_window_library_load_failure_test.dart test/settings/changelog_dialog_scroll_paint_test.dart test/settings/widgets/segmented_settings_tile_test.dart test/settings/widgets/settings_tab_scroll_view_test.dart test/settings/widgets/switch_settings_tile_test.dart test/shortcuts/keyboard_shortcuts_test.dart test/theme/app_surface_colors_test.dart test/workspaces/workspace_delete_cleanup_test.dart — auditing now
+test/shortcuts/keyboard_shortcuts_test.dart | kept | T3 25.12 new #7987 group (4+): Alt+←/→ position history in a text tab, split → active pane only, selection area respects remap/unset, held arrow keeps focus.
+test/settings/widgets/switch_settings_tile_test.dart | kept | T3 25.12 new #7664 (3 widths + 2 at 168). Note: `maxLines … : isNotNull` for width 400 is loose, but wide maxLines 1 is asserted by settings_action_tile_test:132 (same _settingTitle) and a narrowHost break is caught by the icon assertion here — not changed.
+test/settings/widgets/settings_tab_scroll_view_test.dart | kept | T3 25.12 new #4278 (2): fractional scroll paints on whole pixels, kept-alive page keeps its layer.
+test/settings/widgets/segmented_settings_tile_test.dart | kept | T3 25.12 new (2 widths): keyboard focus/activation in split and single layouts.
+test/settings/changelog_dialog_scroll_paint_test.dart | kept | T3 25.12 new #7878 (1): arrows/PageUp/PageDown/Home/End scroll the changelog, Escape closes.
+test/navigation/main_window_library_load_failure_test.dart | kept | T3 25.12 new (1): "הרחבות" opens launcher on extensions, "כלים" switches/closes.
+test/workspaces/workspace_delete_cleanup_test.dart | kept | T3 25.12 new (1): moving a book bookmark separate from a fixed one at the same index.
+test/theme/app_surface_colors_test.dart | kept | T3 25.12 new DD-33 (1): verified mark green hue in every seed/brightness.
+Result: no commits for ta8 (all kept).
