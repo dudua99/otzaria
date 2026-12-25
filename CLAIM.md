@@ -7,3 +7,4 @@ progress 2026-12-25T08:57:32Z: FINAL branch fix/commentator-preview-fixed-title-
 next: real-app shots per SHOTS.md (or REAL SHOTS NEEDED), then prbody/8169-fix
 progress 2026-12-25T09:00:30Z: real-app shots: env via tool/perf_probe/setup_linux_probe_env.sh (origin/perf/action-probe-btn) done; library v44 via fetch_real_library.sh --with-index running; app worktree /root/w/app (upstream/dev 4aa139ccd) + local harness integration_test/shots_8169_test.dart (not committed); building debug.
 next: BEFORE run (upstream/dev), AFTER run (cherry-pick b4964d523), push qa-shots/8169-real, prbody/8169-fix
+done: prbody/8169-fix 0f820e80e (2026-12-25T09:12:08Z) READY — branch fix/commentator-preview-fixed-title-8169-b b4964d523, shots qa-shots/8169-real 211fa0eab
