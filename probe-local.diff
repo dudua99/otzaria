@@ -1,13 +1,65 @@
 diff --git a/lib/app_report/services/recent_book_opens.dart b/lib/app_report/services/recent_book_opens.dart
-index b83c8b4fd9..4409a3eb04 100644
+index b83c8b4fd9..03869aab77 100644
 --- a/lib/app_report/services/recent_book_opens.dart
 +++ b/lib/app_report/services/recent_book_opens.dart
-@@ -213,6 +213,8 @@ class BookOpenAttempt {
+@@ -1,5 +1,6 @@
+ import 'dart:async';
+ import 'dart:collection';
++import 'dart:io';
+ 
+ import 'package:flutter/foundation.dart';
+ 
+@@ -174,8 +175,23 @@ class BookOpenAttempt {
+   bool get isFinished => _finalOutcome != null;
+ 
+   /// שלב הטעינה שמתחיל עכשיו; תקיעה מדווחת באיזה שלב היא אירעה.
++  final Map<String, int> _phaseIo = {};
++  int _ioMark = _readBytesNow();
++  static int _readBytesNow() {
++    try {
++      final t = File('/proc/self/io').readAsStringSync();
++      final m = RegExp(r'read_bytes: (\d+)').firstMatch(t);
++      return int.parse(m!.group(1)!);
++    } catch (_) {
++      return 0;
++    }
++  }
++
+   void phase(String name) {
+     if (_finalOutcome != null) return;
++    final ioNow = _readBytesNow();
++    if (_phase != null) _phaseIo[_phase!] = (_phaseIo[_phase!] ?? 0) + ioNow - _ioMark;
++    _ioMark = ioNow;
+     _closePhase();
+     _phase = name;
+     _phaseStartedAt = _monotonicElapsed();
+@@ -210,9 +226,13 @@ class BookOpenAttempt {
+     if (_finalOutcome != null) return;
+     _finalOutcome = outcome;
+     _finishedElapsed = _monotonicElapsed();
++    final ioNow = _readBytesNow();
++    if (_phase != null) _phaseIo[_phase!] = (_phaseIo[_phase!] ?? 0) + ioNow - _ioMark;
      _closePhase();
      _stallTimer?.cancel();
      _stallTimer = null;
 +    // LOCAL PROBE 8168 — never committed.
-+    debugPrint('BOOKOPEN ${_bookDetails['book']} ${kind.name} ${outcome.name} ${_finishedElapsed!.inMilliseconds}ms ${_phaseMs.entries.map((e) => '${e.key}=${e.value}').join(',')}');
++    debugPrint('BOOKOPEN ${_bookDetails['book']} ${kind.name} ${outcome.name} ${_finishedElapsed!.inMilliseconds}ms ${_phaseMs.entries.map((e) => '${e.key}=${e.value}').join(',')} IO_KB ${_phaseIo.entries.map((e) => '${e.key}=${e.value ~/ 1024}').join(',')}');
    }
  
    Map<String, Object?> describe() => {
+diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
+index baa6f28cbf..b0ccb077a0 100644
+--- a/lib/data/data_providers/db_read_worker.dart
++++ b/lib/data/data_providers/db_read_worker.dart
+@@ -548,7 +548,11 @@ class DbReadWorker {
+     final reservation = _ReadReservation(bytes);
+     slot.reads.add(reservation);
+     slot.pendingBytes += bytes;
++    final probeSw = Stopwatch()..start(); // LOCAL PROBE 8168
++    final probeAt = DateTime.now().toIso8601String().substring(11, 23);
+     final run = _requestOnSlot(slot, method, args, generation).whenComplete(() {
++      // ignore: avoid_print
++      print('DBREAD $probeAt $method ${args['bookId'] ?? ''} ${args['startIndex'] ?? args['start'] ?? ''} queued=${slot.reads.length} ${probeSw.elapsedMilliseconds}ms');
+       slot.reads.remove(reservation);
+       slot.pendingBytes -= bytes;
+       if (slot.reads.isEmpty && slot.instance == null) slot.stalled = false;

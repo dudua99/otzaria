@@ -1,0 +1,20 @@
+--- /home/user/ap/sqlite3-statement.dart.orig	2026-12-25 08:20:58.354385002 +0000
++++ lib/src/statement.dart	2026-12-25 08:21:04.780418813 +0000
+@@ -107,7 +107,16 @@
+ 
+   /// {@macro pkg_sqlite3_stmt_select}
+   ResultSet select([List<Object?> parameters = const <Object>[]]) {
+-    return selectWith(StatementParameters(parameters));
++    final probeSw = Stopwatch()..start(); // LOCAL PROBE 8168
++    final probeAt = DateTime.now().toIso8601String().substring(11, 23);
++    try {
++      return selectWith(StatementParameters(parameters));
++    } finally {
++      if (probeSw.elapsedMilliseconds >= 20) {
++        // ignore: avoid_print
++        print('SQLSLOW $probeAt ${probeSw.elapsedMilliseconds}ms ${sql.replaceAll(RegExp(r'\s+'), ' ')} ${parameters.take(4).toList()}');
++      }
++    }
+   }
+ 
+   /// {@macro pkg_sqlite3_stmt_select}

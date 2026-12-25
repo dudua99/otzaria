@@ -1,0 +1,7 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	50.5	open bava batra	cold	0	281.0	1036.5		129.2	16	16	16		8960.0	879.8	55964	128	56172	14470		129.2	795.9	54.5	37.2	0.0	1763.2	66.6	276.7	3
+normal	1	50.5	open shemot	cold	0	240.2	817.1		76.0	19	19	19		9490.0	909.8	95816	48	76320	14400		76.0	2088.0	19.8	29.8	0.0	1680.2	41.3	145.6	0
+normal	2	49.2	open bava batra	cold	0	161.8	941.0		106.1	16	16	16		8410.0	874.2	55704	128	54847	13871		106.1	617.5	3.4	0.2	0.0	1719.5	76.0	262.1	1
+normal	2	49.2	open shemot	cold	0	263.6	835.6		83.9	18	18	18		9150.0	928.7	44928	44	70713	14342		83.9	1387.8	31.8	52.0	0.0	1697.9	49.4	141.3	0
+normal	3	58.5	open bava batra	cold	0	161.0	906.7		104.1	16	16	16		8210.0	891.2	55704	112	55884	14289		104.1	1627.1	31.3	36.9	0.0	1632.3	52.7	261.0	2
+normal	3	58.5	open shemot	cold	0	236.2	826.4		76.7	16	16	16		8940.0	924.0	44928	68	70742	14362		76.7	710.1	36.3	30.3	0.0	1750.9	58.3	130.0	0

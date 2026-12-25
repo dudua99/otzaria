@@ -1,0 +1,14 @@
+[action-probe] 08:06:50.763 app up in 637 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu; calibration 58.5 ms, library /home/user/ap/cold-normal.work/run-3/home/.local/share/otzaria/books
+[action-probe] 08:06:55.690 semantics enabled: true
+[action-probe] 08:06:55.690 idle 2 s: 4 frames; builds: RenderSemanticsAnnotations=272, RenderConstrainedBox=160, RenderPadding=112, RenderPointerListener=100, RenderPositionedBox=96, RenderMouseRegion=84, RenderParagraph=44, _RenderInkFeatures=44, RenderCustomPaint=44, RenderExcludeSemantics=40, RenderDecoratedBox=36, RenderPhysicalShape=36, RenderFlex=36, _RenderInputPadding=32, _RenderExclusiveMouseRegion=32, _RenderLayoutSurrogateProxyBox=32, Semantics=28, RenderStack=28, _RenderLayoutBuilder=28, Listener=16, MouseRegion=16, RenderTransform=16, Actions=12, RenderSemanticsGestureHandler=12, _ActionsScope=12, RenderIgnorePointer=12, Builder=12, RenderAnimatedOpacity=12, RenderClipRect=8, Semantics.ensureSemanticsNode=8
+[action-probe] 08:06:55.691 open bava batra: setup
+BOOKOPEN בבא בתרא text loaded 147ms content=125,toc=14,bookInfo=4,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=3
+[action-probe] 08:06:59.821 open bava batra: act
+BOOKOPEN בבא בתרא text loaded 164ms content=48,toc=13,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=101,emit=0
+[action-probe] 08:07:15.581 open bava batra cold#0 reaction=161.036 content=906.676 quiet=null block=104.079 cpu=8210.0 lag=104.079@1627.091 run=31.268 wait=36.911 throttled=0.0 ui_cpu=1632.316 build=52.705 raster=260.96 
+[action-probe] 08:07:15.583 open shemot: setup
+BOOKOPEN שמות text loaded 67ms content=48,toc=17,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+[action-probe] 08:07:19.491 open shemot: act
+BOOKOPEN שמות text loaded 301ms content=56,toc=15,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=228,emit=0
+[action-probe] 08:07:35.439 open shemot cold#0 reaction=236.207 content=826.393 quiet=null block=76.725 cpu=8940.0 lag=76.725@710.075 run=36.291 wait=30.331 throttled=0.0 ui_cpu=1750.891 build=58.28 raster=129.957 
+[action-probe] 08:07:35.442 done

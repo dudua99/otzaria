@@ -1,0 +1,22 @@
+[action-probe] 08:14:35.776 app up in 7983 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu; calibration 47.9 ms, library /home/user/ap/slow-normal.work/run-2/home/.local/share/otzaria/books
+[action-probe] 08:14:39.267 semantics enabled: true
+[action-probe] 08:14:39.267 idle 2 s: 4 frames; builds: RenderSemanticsAnnotations=272, RenderConstrainedBox=160, RenderPadding=112, RenderPointerListener=100, RenderPositionedBox=96, RenderMouseRegion=84, RenderParagraph=44, _RenderInkFeatures=44, RenderCustomPaint=44, RenderExcludeSemantics=40, RenderDecoratedBox=36, RenderPhysicalShape=36, RenderFlex=36, _RenderInputPadding=32, _RenderExclusiveMouseRegion=32, _RenderLayoutSurrogateProxyBox=32, Semantics=28, RenderStack=28, _RenderLayoutBuilder=28, Listener=16, MouseRegion=16, RenderTransform=16, Actions=12, RenderSemanticsGestureHandler=12, _ActionsScope=12, RenderIgnorePointer=12, Builder=12, RenderAnimatedOpacity=12, RenderClipRect=8, Semantics.ensureSemanticsNode=8
+[action-probe] 08:14:39.268 open bava batra: setup
+BOOKOPEN בבא בתרא text loaded 759ms content=357,toc=104,bookInfo=4,hiddenCommentators=0,protection=0,bookNotes=240,anchorLines=0,emit=50 IO_KB content=1644,toc=384,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=864,anchorLines=0,emit=108
+[action-probe] 08:14:44.731 open bava batra: act
+BOOKOPEN בבא בתרא text loaded 13191ms content=10189,toc=0,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=3000,emit=0 IO_KB content=43916,toc=0,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=9056,emit=0
+[action-probe] 08:15:14.453 open bava batra cold#0 reaction=144.852 content=14422.746 quiet=null block=529.582 cpu=50240.0 lag=529.582@14227.501 run=37.461 wait=2.394 throttled=0.0 ui_cpu=2707.48 build=512.294 raster=211.879 
+[action-probe] 08:15:14.454 open bava batra: setup
+[action-probe] 08:15:18.275 open bava batra: act
+BOOKOPEN בבא בתרא text loaded 40ms content=9,toc=17,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=11,emit=0 IO_KB content=0,toc=0,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+[action-probe] 08:15:33.746 open bava batra warm#1 reaction=155.098 content=506.533 quiet=null block=62.713 cpu=6150.0 lag=62.713@106.53 run=33.292 wait=29.462 throttled=0.0 ui_cpu=1427.943 build=30.644 raster=108.944 
+[action-probe] 08:15:33.747 open shemot: setup
+BOOKOPEN שמות text loaded 48ms content=30,toc=16,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0 IO_KB content=464,toc=0,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+[action-probe] 08:15:38.420 open shemot: act
+BOOKOPEN שמות text loaded 13287ms content=10244,toc=0,bookInfo=2,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=3040,emit=0 IO_KB content=47648,toc=0,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=12220,emit=0
+[action-probe] 08:16:07.172 open shemot cold#0 reaction=132.302 content=13666.843 quiet=null block=178.053 cpu=46790.0 lag=178.053@9609.347 run=19.449 wait=1.053 throttled=0.0 ui_cpu=2639.133 build=174.703 raster=101.957 
+[action-probe] 08:16:07.173 open shemot: setup
+[action-probe] 08:16:10.331 open shemot: act
+BOOKOPEN שמות text loaded 3516ms content=3387,toc=53,bookInfo=1,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=73,emit=0 IO_KB content=10544,toc=0,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=0,emit=0
+[action-probe] 08:16:29.358 open shemot warm#1 reaction=117.758 content=3905.943 quiet=null block=98.491 cpu=18420.0 lag=98.491@3506.513 run=3.398 wait=0.015 throttled=0.0 ui_cpu=1811.089 build=36.718 raster=135.48 
+[action-probe] 08:16:29.361 done

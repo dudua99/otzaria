@@ -1,0 +1,9 @@
+[action-probe] 08:18:46.777 app up in 7887 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu; calibration 48.2 ms, library /home/user/ap/strace.work/run-1/home/.local/share/otzaria/books
+[action-probe] 08:18:50.259 semantics enabled: true
+[action-probe] 08:18:50.259 idle 2 s: 4 frames; builds: RenderSemanticsAnnotations=272, RenderConstrainedBox=160, RenderPadding=112, RenderPointerListener=100, RenderPositionedBox=96, RenderMouseRegion=84, RenderParagraph=44, _RenderInkFeatures=44, RenderCustomPaint=44, RenderExcludeSemantics=40, RenderDecoratedBox=36, RenderPhysicalShape=36, RenderFlex=36, _RenderInputPadding=32, _RenderExclusiveMouseRegion=32, _RenderLayoutSurrogateProxyBox=32, Semantics=28, RenderStack=28, _RenderLayoutBuilder=28, Listener=16, MouseRegion=16, RenderTransform=16, Actions=12, RenderSemanticsGestureHandler=12, _ActionsScope=12, RenderIgnorePointer=12, Builder=12, RenderAnimatedOpacity=12, RenderClipRect=8, Semantics.ensureSemanticsNode=8
+[action-probe] 08:18:50.260 open bava batra: setup
+BOOKOPEN בבא בתרא text loaded 504ms content=207,toc=211,bookInfo=4,hiddenCommentators=0,protection=0,bookNotes=79,anchorLines=0,emit=0 IO_KB content=864,toc=1356,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=240,anchorLines=0,emit=124
+[action-probe] 08:18:54.596 open bava batra: act
+BOOKOPEN בבא בתרא text loaded 13446ms content=10425,toc=5,bookInfo=1,hiddenCommentators=2,protection=2,bookNotes=1,anchorLines=3004,emit=6 IO_KB content=43940,toc=0,bookInfo=0,hiddenCommentators=0,protection=0,bookNotes=0,anchorLines=8992,emit=0
+[action-probe] 08:19:24.422 open bava batra cold#0 reaction=205.352 content=14657.616 quiet=null block=426.043 cpu=42270.0 lag=426.043@14432.398 run=37.051 wait=3.097 throttled=0.0 ui_cpu=4459.823 build=401.952 raster=243.788 
+[action-probe] 08:19:24.425 done
