@@ -1,0 +1,45 @@
+--- /tmp/ap_orig.dart	2026-12-25 08:02:44.742511302 +0000
++++ integration_test/support/action_probe.dart	2026-12-25 07:53:58.837341282 +0000
+@@ -627,6 +627,42 @@
+     }
+     final top = counts.entries.toList()
+       ..sort((a, b) => b.value.compareTo(a.value));
++    // btn-notes local: owner of every built widget = nearest enclosing marker.
++    const markers = {
++      'AppTopBar', 'NavSidePanel', 'ListView', 'AppCard', 'NavTreeTile',
++      'NavTreeHeader', 'LinearProgressIndicator', 'LoadingIndicator',
++      'PersonalNotesManagerScreen', 'PersonalNotesSidebar', 'NoteTile',
++      'NotesSearchHeader', 'CombinedView', 'TabbedCommentaryPanel',
++      'PrintingScreen', 'MainWindowScreen', 'TabsBar', 'NavRail',
++    };
++    final blocks = timings.timedBlocks
++        .where((b) => !phaseName.hasMatch(b.name) && b.name != 'Animate')
++        .toList();
++    final marks = blocks.where((b) => markers.contains(b.name)).toList();
++    final owners = <String, int>{};
++    for (final b in blocks) {
++      String owner = '(none)';
++      var best = double.infinity;
++      for (final m in marks) {
++        if (identical(m, b)) continue;
++        if (m.start <= b.start && m.end >= b.end) {
++          final span = m.end - m.start;
++          if (span < best) {
++            best = span;
++            owner = m.name;
++          }
++        }
++      }
++      owners[owner] = (owners[owner] ?? 0) + 1;
++    }
++    final ownerTop = owners.entries.toList()
++      ..sort((a, b) => b.value.compareTo(a.value));
++    probeLog(
++      '${action.name}: owners: '
++      '${ownerTop.map((e) => '${e.key}=${e.value}').join(', ')}; '
++      'marker builds: ${marks.length} '
++      '${(() { final m = <String, int>{}; for (final x in marks) { m[x.name] = (m[x.name] ?? 0) + 1; } return m; })()}',
++    );
+     probeLog(
+       '${action.name}: built ${sample.rebuilds}: '
+       '${top.map((e) => '${e.key}=${e.value}').join(', ')}',

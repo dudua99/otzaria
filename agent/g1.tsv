@@ -1,0 +1,16 @@
+lib/personal_notes/view/personal_notes_screen.dart	1992	yes	keystroke clears _hits + setState (:150-156 via :547-549) -> list to LoadingIndicator (:1297), all cards rebuilt; filter/expand/catalog null _notesTree (:290,:1170,:208) -> full library walk (:1053-1070); _queryBooks walks category tree per query (:175-192); card click loads all notes of the book to find one (:1663-1670), edit/add loads full snapshot (:1695,:1761)
+lib/personal_notes/widgets/commentary_notes_section.dart	141	yes	any DB revision bump reloads notes of every commentary book sequentially (:40,:61-71)
+lib/personal_notes/widgets/inline_note_editor.dart	568	yes	draft autosave jsonEncodes whole doc every 250 ms debounce / 5 s max-wait (:280-292,:307); acceptable
+lib/personal_notes/widgets/note_delta_preview.dart	183	yes	RegExp compiled per color attribute in supports() (:42-44); minor
+lib/personal_notes/widgets/note_draft_decision_dialog.dart	47	yes	-
+lib/personal_notes/widgets/note_location_editor.dart	150	yes	-
+lib/personal_notes/widgets/note_tile.dart	406	yes	async draft lookup per tile mount (:74,:97); minor
+lib/personal_notes/widgets/notes_search_header.dart	193	yes	BlocBuilder without buildWhen (:66); filterPersonalNotes twice per build (:68,:81), per keystroke and per visible-lines change
+lib/personal_notes/widgets/personal_note_content_view.dart	488	yes	-
+lib/personal_notes/widgets/personal_note_editor.dart	1118	yes	toolbar ListenableBuilder rebuilds 13-button bar + getSelectionStyle per keystroke/caret move (:989-992)
+lib/personal_notes/widgets/personal_note_editor_dialog.dart	423	yes	-
+lib/personal_notes/widgets/personal_note_link_dialog.dart	282	yes	each build lowercases+filters all linkable notes (:143-149)
+lib/personal_notes/widgets/personal_note_styles.dart	109	yes	-
+lib/personal_notes/widgets/personal_note_view_dialog.dart	168	yes	-
+lib/personal_notes/widgets/personal_notes_export_dialog.dart	238	yes	each build sorts all book ids (:98-99) + lowercases every note (:101-107)
+lib/personal_notes/widgets/personal_notes_sidebar.dart	1189	yes	ValueListenableBuilder on visible lines wraps whole pane (:349-351); every reader scroll that changes visible lines (:443-446) re-filters and builds a NoteTile for every note + TOC ref per note (:504-678), even when showOnlyVisible is off

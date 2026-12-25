@@ -1,0 +1,90 @@
+file	lines	read	found
+lib/personal_notes/view/personal_notes_screen.dart	1992	yes	keystroke clears _hits + setState (:150-156 via :547-549) -> list to LoadingIndicator (:1297), all cards rebuilt; filter/expand/catalog null _notesTree (:290,:1170,:208) -> full library walk (:1053-1070); _queryBooks walks category tree per query (:175-192); card click loads all notes of the book to find one (:1663-1670), edit/add loads full snapshot (:1695,:1761)
+lib/personal_notes/widgets/commentary_notes_section.dart	141	yes	any DB revision bump reloads notes of every commentary book sequentially (:40,:61-71)
+lib/personal_notes/widgets/inline_note_editor.dart	568	yes	draft autosave jsonEncodes whole doc every 250 ms debounce / 5 s max-wait (:280-292,:307); acceptable
+lib/personal_notes/widgets/note_delta_preview.dart	183	yes	RegExp compiled per color attribute in supports() (:42-44); minor
+lib/personal_notes/widgets/note_draft_decision_dialog.dart	47	yes	-
+lib/personal_notes/widgets/note_location_editor.dart	150	yes	-
+lib/personal_notes/widgets/note_tile.dart	406	yes	async draft lookup per tile mount (:74,:97); minor
+lib/personal_notes/widgets/notes_search_header.dart	193	yes	BlocBuilder without buildWhen (:66); filterPersonalNotes twice per build (:68,:81), per keystroke and per visible-lines change
+lib/personal_notes/widgets/personal_note_content_view.dart	488	yes	-
+lib/personal_notes/widgets/personal_note_editor.dart	1118	yes	toolbar ListenableBuilder rebuilds 13-button bar + getSelectionStyle per keystroke/caret move (:989-992)
+lib/personal_notes/widgets/personal_note_editor_dialog.dart	423	yes	-
+lib/personal_notes/widgets/personal_note_link_dialog.dart	282	yes	each build lowercases+filters all linkable notes (:143-149)
+lib/personal_notes/widgets/personal_note_styles.dart	109	yes	-
+lib/personal_notes/widgets/personal_note_view_dialog.dart	168	yes	-
+lib/personal_notes/widgets/personal_notes_export_dialog.dart	238	yes	each build sorts all book ids (:98-99) + lowercases every note (:101-107)
+lib/personal_notes/widgets/personal_notes_sidebar.dart	1189	yes	ValueListenableBuilder on visible lines wraps whole pane (:349-351); every reader scroll that changes visible lines (:443-446) re-filters and builds a NoteTile for every note + TOC ref per note (:504-678), even when showOnlyVisible is off
+lib/personal_notes/bloc/personal_notes_bloc.dart	446	yes	:33-35 own writes also fire _StoredNotesChanged -> loadStoredNotes (:71) to compare; :29-30 comment says debounce, restartable() on sync handler does not debounce; :307 UpdateSearchQuery no debounce; filteredLocated/MissingNotes computed on every emit (:311/:331/:352/:375) but nothing in lib reads them since 0719f3b77 (UpdateVisibleLines never dispatched)
+lib/personal_notes/bloc/personal_notes_event.dart	223	yes	UpdateVisibleLines (:212) no sender since 0719f3b77
+lib/personal_notes/bloc/personal_notes_state.dart	236	yes	:207-235 props hold 4 note lists -> deep compare per emit
+lib/personal_notes/models/pdf_note_anchor.dart	57	yes	-
+lib/personal_notes/models/personal_note.dart	323	yes	-
+lib/personal_notes/models/personal_note_edit.dart	39	yes	-
+lib/personal_notes/models/personal_notes_sort_order.dart	48	yes	-
+lib/personal_notes/personal_notes_system.dart	19	yes	-
+lib/personal_notes/repository/personal_notes_repository.dart	449	yes	:67/:288 refresh:true re-reads book content on every loadNotes/edit-location (only when the book has text notes); :306 locateBook per call
+lib/personal_notes/search/personal_notes_read_worker.dart	2	yes	-
+lib/personal_notes/search/personal_notes_read_worker_io.dart	111	yes	:64 Isolate.run per query + :87 sqlite open per query (off UI thread; measured query 8-36 ms)
+lib/personal_notes/search/personal_notes_read_worker_stub.dart	8	yes	-
+lib/personal_notes/search/personal_notes_search.dart	174	yes	-
+lib/personal_notes/search/personal_notes_search_cancellation.dart	48	yes	-
+lib/personal_notes/search/personal_notes_search_models.dart	78	yes	-
+lib/personal_notes/search/personal_notes_search_normalizer.dart	40	yes	-
+lib/personal_notes/search/personal_notes_search_sql.dart	398	yes	:50-53 RustLib init/dispose per text query; :289-324 COUNT + page scans (off UI)
+lib/personal_notes/search/personal_notes_sql_read.dart	6	yes	-
+lib/personal_notes/search/personal_notes_text_matcher.dart	217	yes	-
+lib/personal_notes/search/personal_notes_text_query.dart	42	yes	-
+lib/personal_notes/services/personal_note_draft_service.dart	374	yes	:345-348 loadLatestNewNoteDraft walks all Hive keys per call
+lib/personal_notes/services/personal_notes_import_export_service.dart	485	yes	:348 N+1 getNote per imported note, no transaction (once per import)
+lib/personal_notes/services/personal_notes_service.dart	777	yes	:28/:37 second notes read when the book has text notes (deliberate, da6aaa503 comment); :40 split on UI isolate; :98/:352/:373 reload all notes after one write
+lib/personal_notes/services/personal_notes_user_book_keys.dart	225	yes	background, once per pending generation
+lib/personal_notes/storage/personal_notes_changes.dart	16	yes	-
+lib/personal_notes/storage/personal_notes_database.dart	809	yes	:315 SELECT * incl. content_search not used by decodeNote; :647 jsonDecode tags + 2 DateTime.parse per row
+lib/personal_notes/utils/create_personal_note.dart	195	yes	-
+lib/personal_notes/utils/edit_personal_note_location.dart	106	yes	:45/:86 book content read 2-3x on 'change location'; :58 toc read only when caller passes null (sidebar passes reader toc)
+lib/personal_notes/utils/note_anchor_utils.dart	712	yes	-
+lib/personal_notes/utils/note_collection_utils.dart	132	yes	-
+lib/personal_notes/utils/note_link_detection.dart	121	yes	-
+lib/personal_notes/utils/note_location_edit.dart	108	yes	-
+lib/personal_notes/utils/note_location_ref.dart	57	yes	-
+lib/personal_notes/utils/note_text_utils.dart	134	yes	-
+lib/personal_notes/utils/open_personal_notes_target.dart	28	yes	:26 always LoadPersonalNotes even for the loaded book
+lib/personal_notes/utils/personal_note_source_link.dart	65	yes	:8-16 O(all books) lookup per call (per card in search results: btn-search area)
+lib/personal_notes/utils/personal_note_source_selection.dart	26	yes	-
+lib/personal_notes/utils/personal_notes_book_key.dart	220	yes	:216 _candidates copies getIndexableBooks() per lookup; measured personalNotesCategoryCounts+flatten 1.5-5.5 ms per tree build (normal, 8,372 books)
+lib/personal_notes/utils/personal_notes_filter.dart	78	yes	:45 O(notes x visible lines) per scroll with pane open
+lib/core/share/shared_selection.dart	39	yes	-
+lib/core/share/text_share_service.dart	32	yes	-
+lib/printing/commentary_print_builder.dart	89	yes	contentWithBookNotes:16-41 notesFor+spansFor once per link, also for the same target book
+lib/printing/commentary_print_limit.dart	30	yes	-
+lib/printing/commentary_print_markers.dart	59	yes	-
+lib/printing/page_shape_print_policy.dart	54	yes	-
+lib/printing/pdf_export_cancellation.dart	68	yes	-
+lib/printing/pdf_file_cleanup.dart	51	yes	-
+lib/printing/pdf_file_stream.dart	136	yes	-
+lib/printing/pdf_sheet_composer.dart	474	yes	- (pdfrx worker; reorder batched 32, :257)
+lib/printing/print_content_models.dart	105	yes	-
+lib/printing/print_layout_queue.dart	32	yes	layouts serial; cancel checked only before start (:25): a stale running layout always finishes
+lib/printing/print_pdf_file_cache.dart	195	yes	invalidate():100 drops _pending, production keeps running
+lib/printing/print_pdf_source.dart	113	yes	-
+lib/printing/print_preview_controller.dart	391	yes	_queueWindow:217 reopens the whole PdfDocument per change of visible-sheet set while scrolling; LRU bounded
+lib/printing/print_work_status.dart	36	yes	-
+lib/printing/printing_footer.dart	24	yes	-
+lib/printing/printing_helpers.dart	248	yes	-
+lib/printing/reader_print_delegate.dart	17	yes	-
+lib/printing/safer_print_service.dart	174	yes	-
+lib/printing/safer_printer_filter.dart	41	yes	-
+lib/printing/serial_latest_runner.dart	44	yes	-
+lib/printing/shaped_text/pdf_shaped_font.dart	619	yes	minor: fontName:96 new RegExp per call (isolate)
+lib/printing/shaped_text/shaped_text_layout.dart	430	yes	- (isolate)
+lib/printing/shaped_text/shaped_text_widget.dart	175	yes	- (cached per width :64)
+lib/printing/shaped_text/shaper_font_scope.dart	39	yes	ShaperFont.register x2 per layout
+lib/printing/view/printing_screen.dart	3580	yes	print blocks built on UI isolate per regeneration (:1755-1847 from _createTextPdf:1328); stale layouts not cancelled (:860/:1526/:1688); text-option toggle re-reads commentary (:2398-2420); fonts reloaded+parsed per regeneration (:1509-1523); _onPreviewScroll:822 setState whole screen per page boundary; slider setState per drag tick (:2592/:2908); _loadProtection:464 may cause a second generation on open; onSelected regenerate on same value (:2933/:2989/:3032)
+lib/printing/view/slow_preview_hint.dart	53	yes	-
+lib/printing/view/widgets/printing_widgets.dart	230	yes	-
+lib/printing/windows_printer_ports.dart	58	yes	-
+lib/printing/word_export_service.dart	840	yes	- (isolate)
+lib/text_book/view/text_book_export_dialog.dart	129	yes	-
+lib/text_book/view/reader_export_actions.dart	163	yes	utf8.encode of whole book on UI isolate + Uint8List.fromList copy (whole-book text export)
+lib/text_book/utils/text_book_export_utils.dart	92	yes	- (compute)

@@ -1,0 +1,34 @@
+lib/core/share/shared_selection.dart	39	yes	-
+lib/core/share/text_share_service.dart	32	yes	-
+lib/printing/commentary_print_builder.dart	89	yes	contentWithBookNotes:16-41 notesFor+spansFor once per link, also for the same target book
+lib/printing/commentary_print_limit.dart	30	yes	-
+lib/printing/commentary_print_markers.dart	59	yes	-
+lib/printing/page_shape_print_policy.dart	54	yes	-
+lib/printing/pdf_export_cancellation.dart	68	yes	-
+lib/printing/pdf_file_cleanup.dart	51	yes	-
+lib/printing/pdf_file_stream.dart	136	yes	-
+lib/printing/pdf_sheet_composer.dart	474	yes	- (pdfrx worker; reorder batched 32, :257)
+lib/printing/print_content_models.dart	105	yes	-
+lib/printing/print_layout_queue.dart	32	yes	layouts serial; cancel checked only before start (:25): a stale running layout always finishes
+lib/printing/print_pdf_file_cache.dart	195	yes	invalidate():100 drops _pending, production keeps running
+lib/printing/print_pdf_source.dart	113	yes	-
+lib/printing/print_preview_controller.dart	391	yes	_queueWindow:217 reopens the whole PdfDocument per change of visible-sheet set while scrolling; LRU bounded
+lib/printing/print_work_status.dart	36	yes	-
+lib/printing/printing_footer.dart	24	yes	-
+lib/printing/printing_helpers.dart	248	yes	-
+lib/printing/reader_print_delegate.dart	17	yes	-
+lib/printing/safer_print_service.dart	174	yes	-
+lib/printing/safer_printer_filter.dart	41	yes	-
+lib/printing/serial_latest_runner.dart	44	yes	-
+lib/printing/shaped_text/pdf_shaped_font.dart	619	yes	minor: fontName:96 new RegExp per call (isolate)
+lib/printing/shaped_text/shaped_text_layout.dart	430	yes	- (isolate)
+lib/printing/shaped_text/shaped_text_widget.dart	175	yes	- (cached per width :64)
+lib/printing/shaped_text/shaper_font_scope.dart	39	yes	ShaperFont.register x2 per layout
+lib/printing/view/printing_screen.dart	3580	yes	print blocks built on UI isolate per regeneration (:1755-1847 from _createTextPdf:1328); stale layouts not cancelled (:860/:1526/:1688); text-option toggle re-reads commentary (:2398-2420); fonts reloaded+parsed per regeneration (:1509-1523); _onPreviewScroll:822 setState whole screen per page boundary; slider setState per drag tick (:2592/:2908); _loadProtection:464 may cause a second generation on open; onSelected regenerate on same value (:2933/:2989/:3032)
+lib/printing/view/slow_preview_hint.dart	53	yes	-
+lib/printing/view/widgets/printing_widgets.dart	230	yes	-
+lib/printing/windows_printer_ports.dart	58	yes	-
+lib/printing/word_export_service.dart	840	yes	- (isolate)
+lib/text_book/view/text_book_export_dialog.dart	129	yes	-
+lib/text_book/view/reader_export_actions.dart	163	yes	utf8.encode of whole book on UI isolate + Uint8List.fromList copy (whole-book text export)
+lib/text_book/utils/text_book_export_utils.dart	92	yes	- (compute)

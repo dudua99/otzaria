@@ -1,0 +1,37 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	210.7	notes manager open	cold	0	261.6	535.3	1623.1	103.5	6	6	6		1940.0	793.4	0	152	5225	1565		103.5	385.5	41.1	60.3	52.6	193.5	64.6	184.7	1
+weak	1	210.7	notes manager open	warm	1	114.8	310.7	1179.5	65.6	8	8	8		2190.0	811.6	0	36	4033	1204		65.6	872.9	5.2	60.1	58.0	169.5	41.8	101.8	0
+weak	1	210.7	notes manager open	warm	2	95.5	277.6	822.1	96.4	6	6	6		1720.0	817.3	0	12	2896	814		96.4	192.7	36.6	42.3	32.5	141.1	61.9	150.3	0
+weak	1	210.7	notes search typing	cold	0	97.6	408.6	9679.3	77.1	25	25	25		6880.0	811.5	0	20	29196	8971		77.1	882.4	3.1	67.0	56.9	568.6	25.1	106.9	0
+weak	1	210.7	notes search typing	warm	1	99.2	531.2	8648.0	110.9	24	24	24		6700.0	813.8	0	12	24981	7735		110.9	297.9	15.4	82.9	56.5	524.0	13.0	109.0	2
+weak	1	210.7	notes search typing	warm	2	100.3	432.8	8429.9	121.4	25	25	25		6790.0	813.7	0	12	24804	7641		121.4	1054.9	20.6	38.2	63.4	519.1	17.6	141.1	1
+weak	1	210.7	notes pane scroll	cold	0	89.9	169.9	1326.1	100.2	8	8	8		1990.0	920.7	0	0	4460	1255		100.2	685.3	5.4	18.5	14.4	151.1	11.5	92.9	1
+weak	1	210.7	notes pane scroll	warm	1	114.8	219.2	1655.2	100.7	9	9	9		2270.0	916.9	0	20	5193	1476		100.7	632.9	5.0	32.7	25.3	166.4	33.4	104.3	1
+weak	1	210.7	notes pane scroll	warm	2	92.9	168.1	1090.0	89.1	8	8	8		1940.0	923.0	0	8	3713	1052		89.1	794.0	8.9	81.2	60.6	145.2	12.1	93.6	0
+weak	1	210.7	print dialog open	cold	0				0.0	0	0	0		20.0	915.5	0	0	484	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	1.9	0.0	0.0	0
+weak	1	210.7	print dialog open	warm	1				0.0	0	0	0		10.0	918.4	0	0	217	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	2.1	0.0	0.0	0
+weak	1	210.7	print dialog open	warm	2				0.0	0	0	0		20.0	924.8	0	0	219	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0
+weak	2	214.0	notes manager open	cold	0	259.7	540.2	1989.6	114.1	5	5	5		1960.0	788.9	0	88	6282	1913		114.1	389.1	47.2	57.7	44.6	199.2	83.5	183.8	1
+weak	2	214.0	notes manager open	warm	1	115.1	298.3	1101.8	58.7	7	7	7		2100.0	813.5	0	24	4019	1217		58.7	656.5	0.1	58.6	56.6	162.2	31.0	97.8	0
+weak	2	214.0	notes manager open	warm	2	112.0	294.3	1125.8	66.1	6	6	6		1770.0	816.1	0	12	4062	1204		66.1	197.0	38.5	27.7	16.6	160.4	49.0	97.9	0
+weak	2	214.0	notes search typing	cold	0	91.4	415.5	8331.4	70.6	25	25	25		6560.0	815.1	0	0	25204	7795		70.6	3334.0	6.3	63.9	56.6	508.0	18.8	97.1	0
+weak	2	214.0	notes search typing	warm	1	106.6	423.9	9791.4	101.1	24	24	24		6870.0	817.0	0	4	28653	8813		101.1	1356.2	12.5	90.6	56.6	586.7	19.1	154.4	1
+weak	2	214.0	notes search typing	warm	2	129.3	432.3	9051.5	68.7	24	24	24		6650.0	822.7	0	24	27037	8351		68.7	783.5	3.5	49.0	36.5	547.1	16.5	105.3	0
+weak	2	214.0	notes pane scroll	cold	0	87.5	163.5	1344.0	133.5	8	8	8		1970.0	938.3	0	0	4472	1266		133.5	819.0	26.0	100.5	58.9	164.8	9.5	81.6	1
+weak	2	214.0	notes pane scroll	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+weak	2	214.0	notes pane scroll	warm	2				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+weak	2	214.0	print dialog open	cold	0				0.0	0	0	0		10.0	928.5	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.2	0.0	0.0	0
+weak	2	214.0	print dialog open	warm	1				0.0	0	0	0		20.0	940.5	0	0	211	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.3	0.0	0.0	0
+weak	2	214.0	print dialog open	warm	2				0.0	0	0	0		20.0	924.6	0	0	335	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.3	0.0	0.0	0
+weak	3	206.1	notes manager open	cold	0	211.5	481.6	1232.0	79.4	6	6	6		1890.0	788.2	0	136	4225	1279		79.4	307.7	43.1	35.3	24.5	171.5	61.6	176.6	0
+weak	3	206.1	notes manager open	warm	1	144.3	356.1	899.9	84.9	7	7	7		2080.0	805.9	0	4	3053	918		84.9	703.7	3.5	64.1	54.2	146.7	39.9	126.9	0
+weak	3	206.1	notes manager open	warm	2	102.9	301.0	1196.0	154.0	6	6	6		1770.0	811.4	0	36	3966	1165		154.0	666.8	9.7	138.1	108.3	156.9	50.5	109.0	1
+weak	3	206.1	notes search typing	cold	0	93.9	581.8	8358.0	118.5	26	26	26		6970.0	805.8	0	8	24120	7428		118.5	252.4	17.6	93.7	52.5	488.3	25.8	89.1	1
+weak	3	206.1	notes search typing	warm	1	93.1	553.5	8741.9	110.5	26	26	26		6790.0	804.3	0	32	26267	8114		110.5	241.8	14.2	85.6	56.6	525.3	20.2	112.4	1
+weak	3	206.1	notes search typing	warm	2	100.1	579.6	8383.9	170.0	26	26	26		6940.0	807.3	0	16	24261	7502		170.0	271.8	18.2	120.8	104.9	498.8	25.8	108.0	1
+weak	3	206.1	notes pane scroll	cold	0	90.7	169.6	1349.8	79.9	8	8	8		2020.0	907.8	0	0	4491	1263		79.9	727.7	3.1	0.0	16.5	168.1	15.5	139.6	0
+weak	3	206.1	notes pane scroll	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: Bad state: No element									
+weak	3	206.1	notes pane scroll	warm	2	99.4	173.7	1404.0	147.9	8	8	8		1960.0	918.2	0	0	4711	1356		147.9	695.8	4.6	69.3	61.1	159.4	20.2	81.8	2
+weak	3	206.1	print dialog open	cold	0				0.0	0	0	0		20.0	916.2	0	0	511	3	Bad state: No element	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0
+weak	3	206.1	print dialog open	warm	1				0.0	0	0	0		20.0	926.6	0	4	215	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	2.7	0.0	0.0	0
+weak	3	206.1	print dialog open	warm	2				0.0	0	0	0		40.0	913.2	0	0	250	3	Bad state: No element	0.0	0.0	0.0	0.0	0.0	1.1	0.0	0.0	0

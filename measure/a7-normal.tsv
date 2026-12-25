@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	45.2	print dialog open	cold	0	85.6	852.3	1283.9	34.9	10	10	10		3630.0	914.7	0	472	4470	1439		34.9	48.9	27.9	5.0	0.0	197.0	16.6	146.2	0
+normal	1	45.2	print dialog open	warm	1	77.7	735.1	4588.0	26.0	9	9	9		3280.0	959.5	0	424	14945	4701		26.0	497.9	2.6	5.8	0.0	326.7	6.6	108.5	0
+normal	1	45.2	print dialog open	warm	2	78.9	832.2	3767.4	40.8	10	10	10		3700.0	977.4	0	424	11953	3782		40.8	876.4	4.1	7.2	0.0	320.7	7.7	116.7	0
+normal	2	43.5	print dialog open	cold	0	88.6	865.1	4677.4	39.1	10	10	10		3950.0	925.0	0	468	15028	4687		39.1	452.4	5.9	10.0	0.0	387.5	14.3	147.7	0
+normal	2	43.5	print dialog open	warm	1	99.2	758.0	4015.7	28.2	10	10	10		3730.0	957.3	0	452	12785	4038		28.2	232.5	6.0	7.0	0.0	327.5	13.9	119.1	0
+normal	2	43.5	print dialog open	warm	2	74.0	737.7	2147.3	41.6	10	10	10		3550.0	971.7	0	424	6960	2234		41.6	218.9	18.2	9.7	0.0	233.6	12.4	106.3	0
+normal	3	41.9	print dialog open	cold	0	86.0	1015.6	5145.7	44.1	12	12	12		4490.0	918.5	136	528	16187	5108		44.1	59.7	29.0	10.5	0.0	408.6	17.2	147.4	0
+normal	3	41.9	print dialog open	warm	1	79.3	809.2	2838.0	31.9	11	11	11		3820.0	975.7	0	456	9032	2901		31.9	511.8	2.9	4.3	0.0	270.0	17.2	111.5	0
+normal	3	41.9	print dialog open	warm	2	76.8	790.8	1281.9	34.3	11	11	11		3740.0	1001.6	0	452	4052	1341		34.3	108.9	9.9	9.6	0.0	186.1	17.7	116.0	0
+normal	4	43.0	print dialog open	cold	0	83.6	865.3	1648.0	35.4	10	10	10		3780.0	939.4	0	480	5250	1665		35.4	1033.3	13.0	17.9	0.0	232.0	14.5	145.5	0
+normal	4	43.0	print dialog open	warm	1	91.2	727.4	1849.7	43.8	10	10	10		3440.0	964.3	0	460	5943	1913		43.8	857.4	2.6	14.2	0.0	211.8	22.1	109.1	0
+normal	4	43.0	print dialog open	warm	2	81.1	721.8	1840.0	29.0	10	10	10		3480.0	1008.9	0	444	5990	1938		29.0	507.9	2.8	10.2	0.0	204.4	11.0	106.2	0
+normal	5	42.2	print dialog open	cold	0	90.0	941.6	1676.0	30.7	10	10	10		3630.0	956.8	0	532	5460	1766		30.7	342.8	6.8	10.9	0.0	230.8	15.7	152.9	0
+normal	5	42.2	print dialog open	warm	1	75.5	824.1	1292.0	32.0	10	10	10		3420.0	1009.6	0	496	4172	1387		32.0	42.8	22.3	0.0	0.0	186.6	7.9	110.5	0
+normal	5	42.2	print dialog open	warm	2	82.9	727.5	1831.9	32.7	10	10	10		3470.0	1019.8	0	464	6005	1954		32.7	137.1	17.2	16.7	0.0	213.1	20.8	108.7	0

@@ -1,0 +1,39 @@
+lib/personal_notes/bloc/personal_notes_bloc.dart	446	yes	:33-35 own writes also fire _StoredNotesChanged -> loadStoredNotes (:71) to compare; :29-30 comment says debounce, restartable() on sync handler does not debounce; :307 UpdateSearchQuery no debounce; filteredLocated/MissingNotes computed on every emit (:311/:331/:352/:375) but nothing in lib reads them since 0719f3b77 (UpdateVisibleLines never dispatched)
+lib/personal_notes/bloc/personal_notes_event.dart	223	yes	UpdateVisibleLines (:212) no sender since 0719f3b77
+lib/personal_notes/bloc/personal_notes_state.dart	236	yes	:207-235 props hold 4 note lists -> deep compare per emit
+lib/personal_notes/models/pdf_note_anchor.dart	57	yes	-
+lib/personal_notes/models/personal_note.dart	323	yes	-
+lib/personal_notes/models/personal_note_edit.dart	39	yes	-
+lib/personal_notes/models/personal_notes_sort_order.dart	48	yes	-
+lib/personal_notes/personal_notes_system.dart	19	yes	-
+lib/personal_notes/repository/personal_notes_repository.dart	449	yes	:67/:288 refresh:true re-reads book content on every loadNotes/edit-location (only when the book has text notes); :306 locateBook per call
+lib/personal_notes/search/personal_notes_read_worker.dart	2	yes	-
+lib/personal_notes/search/personal_notes_read_worker_io.dart	111	yes	:64 Isolate.run per query + :87 sqlite open per query (off UI thread; measured query 8-36 ms)
+lib/personal_notes/search/personal_notes_read_worker_stub.dart	8	yes	-
+lib/personal_notes/search/personal_notes_search.dart	174	yes	-
+lib/personal_notes/search/personal_notes_search_cancellation.dart	48	yes	-
+lib/personal_notes/search/personal_notes_search_models.dart	78	yes	-
+lib/personal_notes/search/personal_notes_search_normalizer.dart	40	yes	-
+lib/personal_notes/search/personal_notes_search_sql.dart	398	yes	:50-53 RustLib init/dispose per text query; :289-324 COUNT + page scans (off UI)
+lib/personal_notes/search/personal_notes_sql_read.dart	6	yes	-
+lib/personal_notes/search/personal_notes_text_matcher.dart	217	yes	-
+lib/personal_notes/search/personal_notes_text_query.dart	42	yes	-
+lib/personal_notes/services/personal_note_draft_service.dart	374	yes	:345-348 loadLatestNewNoteDraft walks all Hive keys per call
+lib/personal_notes/services/personal_notes_import_export_service.dart	485	yes	:348 N+1 getNote per imported note, no transaction (once per import)
+lib/personal_notes/services/personal_notes_service.dart	777	yes	:28/:37 second notes read when the book has text notes (deliberate, da6aaa503 comment); :40 split on UI isolate; :98/:352/:373 reload all notes after one write
+lib/personal_notes/services/personal_notes_user_book_keys.dart	225	yes	background, once per pending generation
+lib/personal_notes/storage/personal_notes_changes.dart	16	yes	-
+lib/personal_notes/storage/personal_notes_database.dart	809	yes	:315 SELECT * incl. content_search not used by decodeNote; :647 jsonDecode tags + 2 DateTime.parse per row
+lib/personal_notes/utils/create_personal_note.dart	195	yes	-
+lib/personal_notes/utils/edit_personal_note_location.dart	106	yes	:45/:86 book content read 2-3x on 'change location'; :58 toc read only when caller passes null (sidebar passes reader toc)
+lib/personal_notes/utils/note_anchor_utils.dart	712	yes	-
+lib/personal_notes/utils/note_collection_utils.dart	132	yes	-
+lib/personal_notes/utils/note_link_detection.dart	121	yes	-
+lib/personal_notes/utils/note_location_edit.dart	108	yes	-
+lib/personal_notes/utils/note_location_ref.dart	57	yes	-
+lib/personal_notes/utils/note_text_utils.dart	134	yes	-
+lib/personal_notes/utils/open_personal_notes_target.dart	28	yes	:26 always LoadPersonalNotes even for the loaded book
+lib/personal_notes/utils/personal_note_source_link.dart	65	yes	:8-16 O(all books) lookup per call (per card in search results: btn-search area)
+lib/personal_notes/utils/personal_note_source_selection.dart	26	yes	-
+lib/personal_notes/utils/personal_notes_book_key.dart	220	yes	:216 _candidates copies getIndexableBooks() per lookup; measured personalNotesCategoryCounts+flatten 1.5-5.5 ms per tree build (normal, 8,372 books)
+lib/personal_notes/utils/personal_notes_filter.dart	78	yes	:45 O(notes x visible lines) per scroll with pane open
