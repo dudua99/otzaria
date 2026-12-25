@@ -600,7 +600,7 @@ void main() {
     });
 
     test('בלי קובץ לוואי: מותקן כרגיל, בלי סימון', () async {
-      writeArchive();
+      final archive = writeArchive();
 
       final registered = await buildTrustService(
         bundleDirPath: bundleDir.path,
@@ -608,7 +608,13 @@ void main() {
 
       expect(registered, isTrue);
       expect(store.marks, isEmpty);
-      expect(store.artifactOf('test.bundled'), isNotNull);
+      expect(
+        store.artifactOf('test.bundled'),
+        PluginArtifact(
+          version: '1.0.0',
+          sha256: shaOf(File(archive).readAsBytesSync()),
+        ),
+      );
     });
 
     test('אסימון של ארכיון אחר אינו עוצר את ההתקנה', () async {
