@@ -32,10 +32,19 @@ final actions = <ProbeAction>[
   dialogAction('title history', 'הצג היסטוריה', HistoryDialog),
   dialogAction('title bookmarks', 'הצג סימניות', BookmarksDialog),
   dialogAction('title workspaces', 'החלף שולחן עבודה', WorkspaceSwitcherDialog),
-  dialogAction(
+  // On desktop the button toggles an overlay panel (not a route): close it
+  // with the same button.
+  ProbeAction(
     'title reading settings',
-    'הגדרות תצוגת הספרים',
-    ReadingSettingsPanel,
+    setup: reading,
+    act: (c) => c.tap(find.byTooltip(RegExp('^הגדרות תצוגת הספרים')).first),
+    expect: (c) => find.byType(ReadingSettingsPanel),
+    reset: (c) async {
+      if (find.byType(ReadingSettingsPanel).evaluate().isNotEmpty) {
+        await c.tap(find.byTooltip(RegExp('^הגדרות תצוגת הספרים')).first);
+        await c.settle();
+      }
+    },
   ),
 ];
 
