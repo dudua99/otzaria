@@ -1,0 +1,26 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	44.9	title reading settings	cold	0	84.5	148.6	12417.9	57.5	8	8	8		3300.0	895.4	0	28	40757	12278		57.5	89.4	35.3	20.7	0.0	876.4	53.2	107.5	0
+normal	1	44.9	title reading settings	warm	1			38633.3	7.1	0	0	0		2550.0	922.2	0	40	104398	38741	content not found	7.1	30626.4	5.7	0.0	0.0	1825.3	0.0	0.0	0
+normal	1	44.9	title reading settings	warm	2	437.4	437.4		64.9	6	6	6		4160.0	886.8	0	68	58991	14836		64.9	66.9	16.6	15.1	0.0	1153.4	14.8	113.0	0
+normal	1	44.9	title reading settings	warm	3	238.7	238.7		48.3	6	6	6		3630.0	913.2	0	32	48727	14688		48.3	364.1	14.1	12.0	0.0	1163.0	12.2	122.4	0
+normal	1	44.9	title reading settings	builds	4	374.6	374.6		58.9	6	6	6	8335	3930.0	920.7	0	36	58828	14756		58.9	254.6	33.9	17.1	0.0	1265.4	28.8	144.3	0
+normal	2	46.2	title reading settings	cold	0	75.6	145.0		57.9	8	8	8		3530.0	885.1	0	24	48652	14678		57.9	80.0	36.7	21.4	0.0	1054.7	53.6	105.5	0
+normal	2	46.2	title reading settings	warm	1	209.7	209.7	9949.5	37.7	4	4	4		2580.0	891.7	0	20	32759	9883		37.7	409.9	11.4	15.2	0.0	714.4	16.8	98.1	0
+normal	2	46.2	title reading settings	warm	2				7.8	0	0	0		3530.0	926.5	0	4	123953	44731	content not found	7.8	42951.1	6.0	0.0	0.0	2524.8	0.0	0.0	0
+normal	2	46.2	title reading settings	warm	3				18.7	0	0	0		3400.0	900.4	0	32	123995	44761	content not found	18.7	20.7	8.3	6.0	0.0	2396.9	0.0	0.0	0
+normal	2	46.2	title reading settings	builds	4			42028.3	7.7	0	0	0	0	3150.0	919.8	0	8	115099	42041	content not found	7.7	40179.9	6.0	0.0	0.0	2246.7	0.0	0.0	0
+normal	3	46.7	title reading settings	cold	0	145.2	268.4		120.7	7	7	7		3760.0	896.1	0	80	48316	14642		120.7	187.6	91.9	21.6	0.0	1193.9	65.3	99.2	1
+normal	3	46.7	title reading settings	warm	1	301.3	301.3		50.7	8	8	8		4600.0	887.1	0	16	52635	14675		50.7	164.7	29.0	16.3	0.0	1087.8	21.4	103.9	0
+normal	3	46.7	title reading settings	warm	2				7.9	0	0	0		3780.0	896.4	0	28	124173	44737	content not found	7.9	37717.7	6.4	0.0	0.0	2701.4	0.0	0.0	0
+normal	3	46.7	title reading settings	warm	3	376.6	376.6		40.6	6	6	6		4050.0	899.1	0	40	58893	14795		40.6	71.7	3.2	13.2	0.0	1113.5	23.9	106.7	0
+normal	3	46.7	title reading settings	builds	4				10.6	0	0	0	0	3830.0	922.6	0	20	124173	44752	content not found	10.6	30944.7	7.9	0.0	0.0	2734.0	0.0	0.0	0
+normal	4	44.7	title reading settings	cold	0	107.7	188.2		80.2	8	8	8		3970.0	904.8	0	108	48436	14610		80.2	115.2	39.0	24.4	0.0	1165.4	76.5	155.6	0
+normal	4	44.7	title reading settings	warm	1			35873.4	13.0	0	0	0		2530.0	898.2	0	0	95425	36016	content not found	13.0	30324.4	9.8	0.0	0.0	1803.5	0.0	0.0	0
+normal	4	44.7	title reading settings	warm	2			42649.3	8.5	0	0	0		3200.0	928.6	0	0	117317	42636	content not found	8.5	38336.0	7.1	0.0	0.0	2283.2	0.0	0.0	0
+normal	4	44.7	title reading settings	warm	3	340.1	340.1		53.9	6	6	6		4030.0	919.2	0	36	55957	14765		53.9	55.9	8.9	18.9	0.0	1138.2	15.4	113.9	0
+normal	4	44.7	title reading settings	builds	4			40512.0	10.1	0	0	0	0	3060.0	947.5	0	32	110381	40507	content not found	10.1	32180.1	9.7	0.0	0.0	2191.1	0.0	0.0	0
+normal	5	45.5	title reading settings	cold	0	90.8	154.5	3779.7	35.6	7	7	7		2440.0	888.3	0	0	13043	3844		35.6	72.3	35.4	0.0	0.0	333.9	31.4	129.1	0
+normal	5	45.5	title reading settings	warm	1	324.2	324.2		42.7	6	6	6		3950.0	898.8	0	44	52003	14769		42.7	44.7	9.9	14.8	0.0	1143.7	16.4	121.4	0
+normal	5	45.5	title reading settings	warm	2				12.4	0	0	0		3650.0	935.9	0	24	124361	44727	content not found	12.4	30023.8	6.6	0.0	0.0	2621.4	0.0	0.0	0
+normal	5	45.5	title reading settings	warm	3	292.2	292.2		36.9	7	7	7		4320.0	908.8	0	8	55354	14698		36.9	522.6	19.5	17.5	0.0	1265.0	16.8	125.6	0
+normal	5	45.5	title reading settings	builds	4	213.8	213.8		35.2	4	4	4	2801	3360.0	919.4	0	32	48947	14688		35.2	250.8	3.2	4.0	0.0	1183.1	17.6	123.6	0
