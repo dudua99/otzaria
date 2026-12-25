@@ -23,3 +23,4 @@ heartbeat: 2026-12-25T10:36:40Z before-weak done (wip); after-normal running (ru
 heartbeat: 2026-12-25T10:53:48Z after-normal done (history caret max_build 24.1->1.9 ms, rebuilds 3851-12176 -> ~1520); after-weak running
 heartbeat: 2026-12-25T11:13:37Z all probe runs done (wip); branch 84b98d644; related tests (272 files) running branch vs base; next: prbody/btn-widgets-fix (PARTIAL)
 heartbeat: 2026-12-25T11:31:26Z related tests at file ~160/274 both sides; VERDICT/BODY drafts in wip
+done: prbody/btn-widgets-fix 8c6b781a0 (PARTIAL; branch perf/search-field-caret-btn-widgets 84b98d644; weak re-measure needed with fixed scenario in wip/fix-btn-widgets) 2026-12-25T11:45:09Z
