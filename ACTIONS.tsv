@@ -1,0 +1,6 @@
+id	screen	control	file:line	how	chain	reaction ms (normal/weak)	content ms (normal/weak)	max build ms (normal/weak)	rebuilds	DB	CPU ms	RSS	verdict
+T1	כלים	תיקון קוראים (פתיחה)	lib/tools/view/tools_launcher_panel.dart (ToolTile)	click	tab -> TikkunKorimBloc load -> torahPages (isolate) -> ReaderPage 42 lines -> layout	-	227-352 / 245-939	110-187 / 373-388	18,996 timeline blocks (~13k widgets)	not counted	ui_cpu 1307-1880 / 1345-1626	-	candidate, no change: see VERDICT
+T2	כלים	שמור וזכור (פתיחה)	ToolTile	click	-	-	206-358 / 303-306	27-51 / 42-120	6,319	-	-	-	fine (within budget warm)
+T3	כלים	מילון ארמי-עברי (פתיחה)	ToolTile	click	-	-	245-278 / 286-343	79-99 / 81-107	9,910	-	-	-	next: over 50 ms build on weak, not taken apart
+T4	כלים	ראשי תיבות (פתיחה)	ToolTile	click	-	-	205-264 / 358-370	14-20 / 18-55	-	-	-	-	fine
+T5	כלים	ביוגרפיות (פתיחה)	ToolTile	click	-	-	178-233 / 257-274	13-20 / 24-42	-	-	-	-	fine
