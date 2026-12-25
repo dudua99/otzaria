@@ -501,3 +501,6 @@ All 3 kept — no commits.
 
 ## RUN T2 25.12 12:47Z (upstream/dev 8e3de824c unchanged; 50 open PRs)
 test/library/bloc/library_refresh_during_indexing_test.dart | skipped(open PR #8213) | new on dev, not audited
+
+## RUN T2 25.12 15:47Z (upstream/dev 6aa6162c1; 48 open PRs)
+CLAIM T2 25.12 15:47Z: test/migration/commentators_for_reference_test.dart test/data_providers/seforim_optional_tables_test.dart test/library/view/grid_items_test.dart (freed: #3442 / #6147 closed)
