@@ -725,3 +725,6 @@ test/text_book/view/selection/selected_text_drag_preview_test.dart | kept | T1 2
 test/text_book/view/selection/text_selection_manager_test.dart | kept | T1 25.12 full read (1): exitSelectionMode notifies only on change (exact counts).
 test/text_book/view/text_book_bookmarks_navigation_test.dart | kept | T1 25.12 full read (16 incl. loops): workspace visibility, no-bookmark book, add shows icon, icon does not move selected tab (book without bookmarks) vs search tab with leading bookmark tab (:361, different input), icon-only header, right edge at 2 widths, delete last, filter edition/source + exact open, phone, search refocus, book switch, edit label persisted, dialog close, dialog search, 3 visual scenes.
 test/text_book/view/text_book_search_reader_content_test.dart | batch ta1b-1 | 1 strengthened (unloaded-line test now has the book tracked with line 1 unloaded; mutation contains(false) removed: old passes, new fails); 2 kept.
+
+## RUN T1 25.12 summary
+Group test/audit-ta1b @ ea8f76c84 (1 strengthened). Verified: test/text_book/view base 1522/0/0 = branch 1522/0/0; coverage 0 lost / 73 gained; analyze/format clean. prbody/ta1b-g-fix READY (13c637f9b) — needs QA qa-ta1b-g (not T1).
