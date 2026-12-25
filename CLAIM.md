@@ -8,3 +8,12 @@ done so far:
 - running: fetch_real_library.sh --with-index (v44); profile build of examples scenario
 - reading lib/widgets (146 files without commentary, 37,115 lines, 469 handler matches) in 3 parts -> FILES.tsv
 next: pick top candidates from the read, write a probe scenario through 3 screens, measure before normal/weak
+progress 2026-12-25T09:27:43Z:
+wip: wip/fix-btn-widgets 6c435a45d (scenario integration_test/action_probe/widgets_test.dart + FILES drafts + candidate lists)
+branch: perf/search-field-caret-btn-widgets @ dcd3d47a6 (362b1e037 tests fail on dev: 300->900 key reads, builds 0 expected 2; dcd3d47a6 fix in otzaria_search_field, items_list_view, selection_dialog)
+done so far:
+- lib/widgets (146 files, 37,115 lines) read fully; utils/models/data/cache/ui_snack NOT read (131 files) -> PARTIAL
+- related tests test/widgets/lists test/history test/bookmarks: 497 pass on branch
+- no conflict with #8046 (merge-tree clean)
+running: /root/sh/probe.sh before normal (lib files reverted to dev in /root/bw, uncommitted) -> /root/w/ap/before-normal.tsv
+next: before weak, restore lib (git checkout HEAD -- lib/widgets/...), after normal+weak, compare, write prbody/btn-widgets-fix
