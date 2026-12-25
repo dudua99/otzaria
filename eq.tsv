@@ -1,0 +1,39 @@
+init start
+init done
+book 1
+book 2
+book 3
+progress 250 books 75202 lines 0 diffs
+progress 500 books 221561 lines 0 diffs
+progress 750 books 268588 lines 0 diffs
+progress 1000 books 355191 lines 0 diffs
+progress 1250 books 406098 lines 0 diffs
+progress 1500 books 445602 lines 0 diffs
+progress 1750 books 466238 lines 0 diffs
+progress 2000 books 545331 lines 0 diffs
+progress 2250 books 641841 lines 0 diffs
+progress 2500 books 697721 lines 0 diffs
+progress 2750 books 756063 lines 0 diffs
+progress 3000 books 823931 lines 0 diffs
+progress 3250 books 1019010 lines 0 diffs
+progress 3500 books 1248902 lines 0 diffs
+progress 3750 books 1510566 lines 0 diffs
+progress 4000 books 1927523 lines 0 diffs
+progress 4250 books 1973543 lines 0 diffs
+progress 4500 books 2012641 lines 0 diffs
+progress 4750 books 2027681 lines 0 diffs
+progress 5000 books 2034359 lines 0 diffs
+progress 5250 books 2048534 lines 0 diffs
+progress 5500 books 2077388 lines 0 diffs
+progress 5750 books 2118810 lines 0 diffs
+progress 6000 books 2487109 lines 0 diffs
+progress 6250 books 2620760 lines 0 diffs
+progress 6500 books 2702825 lines 0 diffs
+progress 6750 books 2832054 lines 0 diffs
+progress 7000 books 2981227 lines 0 diffs
+progress 7250 books 3167116 lines 0 diffs
+progress 7500 books 3725139 lines 0 diffs
+progress 7750 books 3854950 lines 0 diffs
+progress 8000 books 4027690 lines 0 diffs
+progress 8250 books 4332188 lines 0 diffs
+TOTAL books=8372 skipped=0 lines=4413646 fallback=15111 diffs=0
