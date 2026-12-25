@@ -320,3 +320,7 @@ test/settings/services/offline_send_save_test.dart | kept | T2 25.12 full read (
 test/settings/settings_search_commentary_panel_test.dart | kept | T2 25.12 full read (4-query loop + English, #7968).
 test/settings/widgets/pixel_snapped_audit_test.dart | kept | T2 25.12 full read (2): taps match the painted strip edges at fractional scroll; vertical PageView landing keeps the strip on a whole pixel without repaint. settings_tab_scroll_view_test (#4278) checks paint snapping during scroll / kept-alive horizontal page — different conditions.
 All 4 kept — no commits.
+
+## RUN T2 25.12 12:47Z (upstream/dev 8e3de824c unchanged; 50 open PRs)
+test/navigation/find_ref_selection_keep_test.dart | skipped(open PR #8221) | new on dev, not audited
+test/navigation/title_bar_tab_switch_rebuild_test.dart | skipped(open PR #8156) | new on dev, not audited
