@@ -1,5 +1,8 @@
 // btn-readerA3 actions (copy paragraph, note) + btn-readerA (local scenario, not committed to the app branch).
+import 'dart:ui' as ui;
+
 import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/navigation/view/reading_tab_strip.dart';
@@ -85,7 +88,102 @@ Future<void> _openMenu(ProbeContext c) async {
   await c.settle();
 }
 
+Future<void> _drag(ProbeContext c) async {
+  final at = readerCenter(c) + const Offset(150, 0);
+  final g = await c.tester.startGesture(at, kind: PointerDeviceKind.mouse);
+  for (var i = 1; i <= 10; i++) {
+    await g.moveTo(at + Offset(-30.0 * i, 6.0 * i));
+    await Future<void>.delayed(const Duration(milliseconds: 16));
+  }
+  await g.up();
+  await c.settle();
+}
+
+void _rawKey(LogicalKeyboardKey l, PhysicalKeyboardKey p, ui.KeyEventType t) {
+  ServicesBinding.instance.keyEventManager.handleKeyData(
+    ui.KeyData(
+      timeStamp: Duration(microseconds: DateTime.now().microsecondsSinceEpoch),
+      type: t,
+      physical: p.usbHidUsage,
+      logical: l.keyId,
+      character: null,
+      synthesized: false,
+    ),
+  );
+}
+
+Future<void> _pageDown(ProbeContext c) async {
+  _rawKey(
+    LogicalKeyboardKey.pageDown,
+    PhysicalKeyboardKey.pageDown,
+    ui.KeyEventType.down,
+  );
+  await Future<void>.delayed(const Duration(milliseconds: 30));
+  _rawKey(
+    LogicalKeyboardKey.pageDown,
+    PhysicalKeyboardKey.pageDown,
+    ui.KeyEventType.up,
+  );
+}
+
+final a3extra = <ProbeAction>[
+  ProbeAction(
+    'select drag',
+    setup: (c) async {
+      await book(c);
+      await _closeMenu(c);
+    },
+    act: _drag,
+    expect: (c) => find.byType(ReadingTabStrip),
+  ),
+  ProbeAction(
+    'menu with selection',
+    setup: (c) async {
+      await book(c);
+      await _closeMenu(c);
+      await _drag(c);
+    },
+    act: (c) => c.tester.tapAt(
+      readerCenter(c) + const Offset(30, 25),
+      kind: PointerDeviceKind.mouse,
+      buttons: kSecondaryMouseButton,
+    ),
+    expect: (c) => _commentators,
+    reset: _closeMenu,
+  ),
+  ProbeAction(
+    'copy selection',
+    setup: (c) async {
+      await book(c);
+      await _closeMenu(c);
+      await _drag(c);
+      await c.tester.tapAt(
+        readerCenter(c) + const Offset(30, 25),
+        kind: PointerDeviceKind.mouse,
+        buttons: kSecondaryMouseButton,
+      );
+      await c.settle();
+    },
+    act: (c) => c.tap(find.text('העתקה').last),
+    expect: (c) => when(_commentators.evaluate().isEmpty),
+    reset: _closeMenu,
+  ),
+  ProbeAction(
+    'page down',
+    setup: (c) async {
+      await book(c);
+      await _closeMenu(c);
+      await c.tester.tapAt(readerCenter(c), kind: PointerDeviceKind.mouse);
+      await c.settle();
+      _first = firstItem(c);
+    },
+    act: _pageDown,
+    expect: (c) => when(firstItem(c) != _first),
+  ),
+];
+
 final actions = <ProbeAction>[
+  ...a3extra,
   ProbeAction(
     'context menu',
     setup: (c) async {
@@ -108,7 +206,8 @@ final actions = <ProbeAction>[
       await _openMenu(c);
     },
     act: (c) => c.tap(_commentators.first),
-    expect: (c) => find.textContaining(RegExp('^(הצג את כל|פתח את חלונית|בחר מפרשים)')),
+    expect: (c) =>
+        find.textContaining(RegExp('^(הצג את כל|פתח את חלונית|בחר מפרשים)')),
     reset: _closeMenu,
   ),
   ProbeAction(
@@ -148,7 +247,8 @@ final actions = <ProbeAction>[
     ),
     reset: (c) async {
       final d = find.byWidgetPredicate((w) => w is Dialog || w is AlertDialog);
-      if (d.evaluate().isNotEmpty) await Navigator.of(d.evaluate().first).maybePop();
+      if (d.evaluate().isNotEmpty)
+        await Navigator.of(d.evaluate().first).maybePop();
       await c.settle();
       await _closeMenu(c);
     },
