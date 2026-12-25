@@ -50,3 +50,8 @@ done so far:
 - probe trees: /home/user/probe = upstream/dev 5d1510840 + probe files, /home/user/probe2 = branch ba41abf67 + probe files; scenario readerb2_test.dart (prbody/btn-links-fix); dev smoke: links submenu 72,801 builds
 - running: /tmp/series.sh = interleaved dev/branch x3, normal then weak, --only 'links submenu,commentators submenu' (cmd: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/readerb2_test.dart --cpu normal|weak --runs 1 --count-builds --only 'links submenu,commentators submenu')
 next: collect TSVs, app tests on base, prbody/btn-links2-fix
+heartbeat: 2026-12-25T08:30:57Z
+- branch now e4ef8102e (+ app test commit test/widgets/app_context_menu_long_submenu_test.dart, 3/3 pass)
+- FINDING: Linux Flutter app always has semantics enabled -> the gate (today's path when semantics are on) keeps Linux unchanged; measured the windowed path with a LOCAL uncommitted probe2 patch removing the gate (= Windows users without a UIA client)
+- first pair normal: links submenu ui_block 716 -> 53 ms, max build 439 -> 32, rss 1020 -> 866 MB; series still running (/tmp/series.sh), base app tests running
+next: finish series (weak), base app counts, prbody
