@@ -286,3 +286,5 @@ test/plugins/utils/reader_plugin_toolbar_actions_test.dart | kept | T3 25.12 new
 test/plugins/models/plugin_search_dialog_item_test.dart | kept | T3 25.12 new (1): bookCategories vs search scope + mode, bookTypes/bookSources rejected.
 test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart | kept | T3 25.12 new (1): last-position bookmark hidden from list/remove API; rest is formatting.
 Result: no commits for ta2 (all kept).
+
+CLAIM T3 25.12 23:18Z: cases added on dev 14–18.12 after the file's ledger line: test/plugins/storage/plugin_system_database_install_test.dart test/plugins/models/plugin_install_decision_test.dart test/plugins/declarative/declarative_program_compiler_test.dart test/plugins/storage/plugin_system_database_migration_test.dart — auditing now
