@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -1392,5 +1393,58 @@ void main() {
 
       expect((tab as TextBookTab).linkSelectedLine, isNull);
     });
+  });
+
+  group('probe 8210', () {
+    for (final longTitle in [false, true]) {
+      for (final fy in [0.5, 0.75, 0.9]) {
+        testWidgets('mouse click at $fy long=$longTitle', (tester) async {
+          final ref = longTitle
+              ? 'בראשית פרק א ' * 20
+              : 'בראשית פרק א';
+          final result = DbReferenceResult(
+            title: 'בראשית',
+            reference: ref,
+            segment: 3,
+            bookId: 1,
+            bookPath: 'תנ"ך, תורה, בראשית ' * (longTitle ? 10 : 1),
+            isPartialTocMatch: longTitle,
+          );
+          final tabs = await _showDialogWithResults(
+            tester,
+            result: result,
+            library: _libraryWith([TextBook(id: 1, title: 'בראשית')]),
+          );
+          await tester.pump(const Duration(milliseconds: 400));
+          await tester.pumpAndSettle();
+          final tile = find.ancestor(of: find.text(ref), matching: find.byType(ListTile));
+          final rect = tester.getRect(tile);
+          debugPrint('tile rect $rect');
+          final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+          await gesture.addPointer(location: rect.topLeft + const Offset(1, 1));
+          // hover over the title first, like a real mouse moving to the card
+          await gesture.moveTo(tester.getCenter(find.text(ref)));
+          await tester.pump(const Duration(seconds: 1));
+          await tester.pumpAndSettle();
+          debugPrint('tooltips: ${find.byType(Tooltip).evaluate().length}');
+          final target = Offset(rect.center.dx, rect.top + rect.height * fy);
+          var hits = '';
+          for (final fx in [0.05, 0.2, 0.5, 0.8, 0.95]) {
+            final t = Offset(rect.left + rect.width * fx, rect.top + rect.height * fy);
+            final r = tester.hitTestOnBinding(t);
+            hits += '\n fx=$fx ${r.path.take(4).map((e) => e.target.runtimeType).join(">")}';
+          }
+          debugPrint('HITS fy=$fy $hits');
+          await gesture.moveTo(target);
+          await tester.pump(const Duration(milliseconds: 100));
+          await gesture.down(target);
+          await tester.pump(const Duration(milliseconds: 50));
+          await gesture.up();
+          await tester.pumpAndSettle();
+          expect(tabs.events.whereType<OpenOrFocusTab>(), hasLength(1));
+          await tester.tapAt(target);
+        });
+      }
+    }
   });
 }
