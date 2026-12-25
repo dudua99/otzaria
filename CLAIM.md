@@ -44,3 +44,9 @@ next: after-measurement (print dialog open, 5 launches normal + weak, before vs 
 heartbeat: 2026-12-25T08:37:17Z (00-D)
 - after-fix print dialog open normal x5: content 943-1,229 ms = same as before (977-1,178): in the real app protection is ready before the first render (gen=0), the first render waits on _divineNamesReady anyway -> the 250 ms refresh is hidden; the fix only saves a 2nd production when protection is late (test proves). Not a measured win yet.
 - running: run6 timing of the print open path (divine names, book notes, blocks, fonts, isolate layout, preview load) with local prints
+heartbeat: 2026-12-25T08:44:26Z (00-D)
+- timeline (normal, print open בראשית 1,584 lines, 20,664 links): initState 0 -> divineNames +6 -> protection +21 (gen=0) -> render +75 -> (dev) refresh timer -> render +329 -> blocks +348 -> fonts +373 -> base PDF +802 -> preview loaded +996 ms
+- the first fix still refreshed: guard read _renderGeneration after await _applyCurrentRange (render had started meanwhile). Fixed: f23867b62 (+ test b8131bca5 fails on 3369b55f2 and dev).
+- branches: perf/print-open-once-btn-notes @ f23867b62 (dev 5d1510840), perf/print-open-once-btn-notes-on8140 @ f2fdbd876
+- running run7: after x5 normal+weak, then before (dev printing_screen) x5 normal+weak -> /home/user/w/m/{a7,b7}-{normal,weak}.tsv
+next: compare, related tests branch vs base (test/printing), prbody
