@@ -232,3 +232,6 @@ Other T lists: all 2939 test files in a ledger; ta10-g IN PROGRESS (#3442) and t
 
 ## RUN T3 19.12 04:21Z–04:30Z (summary, nothing changed)
 upstream/dev still 12f37c22c. All 2939 test/*_test.dart files are in a ledger. No new prbody/ta*-fix since 18.12 19:04Z; ta11-g and ta13-g READY with READY group QA (no NOT READY -g-qa). ta13 skip-list PRs #6283 #6319 #6368 #6385 still open (checked 04:27Z).
+
+## RUN T1 25.12 (helping T3 list; ledger restored from archive/deleted-branches-2026-12-23; upstream/dev 8e3de824c)
+CLAIM T1 25.12: test/core/external_link_launcher_test.dart test/core/focus_repository_dialog_keeps_focus_test.dart test/core/ui_snack_error_list_test.dart — auditing now
