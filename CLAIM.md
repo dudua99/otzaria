@@ -8,3 +8,7 @@ wip: wip/fix-8192 97be8e8f9
 done so far:
 - part A (hover on personal-note mark in CommentaryContent shows PersonalNotesListView): test e100a.. fails on dev (onAnchorHover null), fix in panel_anchor_links.handleAnchorPreview(personalNotes:) + commentary_content; panel_anchor_links_test 30/30
 next: part B — LinksListView does not mark personal notes at all (PanelAnchoredText renders raw html, no notes loader). Needs a notes loader (like commentary_list_base._personalNotesForGroup / personalNotesLoader) passed into LinksListView + buildAnnotatedLineHtml + hover/tap, or ship A as Refs with B left.
+update 2026-12-25T09:11:40Z:
+wip: wip/fix-8192 eab68d7fc (4 commits: test A, fix A, test B, fix B)
+done so far: part B links list marks notes (personalNotesLoader in LinksListView, 3 call sites pass loadStoredPersonalNotes); new test test/widgets/commentary/links_list_personal_notes_test.dart passes
+next: related tests branch vs base (/tmp/rel8192.txt = test/widgets/commentary + importers of links_list_view/panel_anchor_links/commentary_content/selected_line_links_view/talmud_daf_strategy/pdf_commentary_panel), real-app shots (visual), prbody
