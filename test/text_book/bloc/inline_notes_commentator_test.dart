@@ -395,28 +395,50 @@ void main() {
     },
   );
 
-  blocTest<TextBookBloc, TextBookState>(
+  test(
     'P3b: טעינת ספר חדש מאפסת את מצב בחירת המפרשים וסריקת ההערות',
-    build: () => bloc,
-    seed: () => _seed(book: book, content: const ['preview']),
-    act: (bloc) async {
+    () async {
+      final reloadBloc = TextBookBloc(
+        repository: _ContentRepository(const ['שורה רגילה']),
+        bookNotesLoader: (_) async => BookNotes.empty,
+        protectionLoader: (_) async => BookProtection.none,
+        initialState: TextBookInitial.named(book, 0, false, const []),
+      );
+      addTearDown(reloadBloc.close);
       // מדליקים את הדגלים בזרימה רגילה
-      bloc.add(const UpdateCommentators(['רש"י']));
+      reloadBloc.emit(_seed(book: book, content: const ['preview']));
+      reloadBloc.add(const UpdateCommentators(['רש"י']));
       await Future<void>.delayed(Duration.zero);
-      bloc.add(
+      reloadBloc.add(
         const ApplyFullBookContent(
           bookTitle: 'ספר בדיקה',
           content: ['שורה רגילה'],
         ),
       );
       await Future<void>.delayed(Duration.zero);
+      expect(
+        (reloadBloc.state as TextBookLoaded).hasExplicitCommentators,
+        isTrue,
+      );
+      expect(reloadBloc.inlineNotesFullScanDoneForTesting, isTrue);
+
+      // ספר חדש נטען דרך LoadContent, כמו בפתיחת ספר אחר באותו טאב.
       final nextBook = TextBook(title: 'ספר אחר');
-      bloc.emit(_seed(book: nextBook, content: const ['preview']));
-      bloc.resetInlineNotesStateForNewBook();
-    },
-    verify: (bloc) {
-      expect((bloc.state as TextBookLoaded).hasExplicitCommentators, isFalse);
-      expect(bloc.inlineNotesFullScanDoneForTesting, isFalse);
+      reloadBloc.emit(TextBookInitial.named(nextBook, 0, false, const []));
+      final loaded = reloadBloc.stream.firstWhere(
+        (state) => state is TextBookLoaded,
+      );
+      reloadBloc.add(
+        const LoadContent(
+          fontSize: 20,
+          showSplitView: false,
+          removeNikud: false,
+        ),
+      );
+      final state = await loaded as TextBookLoaded;
+      expect(state.book, same(nextBook));
+      expect(state.hasExplicitCommentators, isFalse);
+      expect(reloadBloc.inlineNotesFullScanDoneForTesting, isFalse);
     },
   );
 
