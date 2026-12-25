@@ -1,3 +1,4 @@
+import 'package:otzaria/personal_notes/repository/personal_notes_repository.dart';
 import 'package:otzaria/book_common/view/commentators_tab_top_bar.dart';
 import 'package:otzaria/widgets/navigation/search_result_navigator.dart';
 import 'package:otzaria/book_common/view/commentary_panel_toolbar.dart';
@@ -2145,6 +2146,7 @@ class PdfCommentaryPanelState extends State<PdfCommentaryPanel>
         copyDisplayProfile: widget.copyDisplayProfile,
         contentScopeKey: _currentLinksScopeKey(),
         emptyMessage: 'לא נמצאו קישורים לדף זה',
+        personalNotesLoader: loadStoredPersonalNotes,
       ),
     );
   }
