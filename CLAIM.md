@@ -12,3 +12,4 @@ progress 2026-12-25T09:39:39Z: FILES.tsv complete (all 100 files read, wip/fix-b
 - probe base normal: /root/w/base-rs-normal.tsv (custom_title_bar.dart reverted to dev for the build); first 4-action launch in base-normal-all4.tsv
 next: base weak --only 'title reading settings' --no-build, then restore fix (git checkout HEAD -- lib/navigation/view/custom_title_bar.dart), after normal + weak, related tests branch vs base, BODY/VERDICT.
 heartbeat: 2026-12-25T09:42:16Z (loop)
+heartbeat: 2026-12-25T09:57:18Z (loop)
