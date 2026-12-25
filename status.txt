@@ -1,1 +1,2 @@
 base-normal rc=0 08:31:26
+base-weak rc=0 08:45:59
