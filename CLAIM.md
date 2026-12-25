@@ -33,3 +33,4 @@ progress 2026-12-24T23:39:54Z:
 - weak 2 launches/side done (wip click300e/SUMMARY-weak.txt): dev 184/200 b=6 ?=10; branch 192/200 b=1 (gap 262) c=2 ?=5; 300d 195/200 b=1 ?=4
 - running: normal pair br-normal1, dev-normal1 (after.sh); then click1 single-click builds in /root/w/base (dev) + /root/w/wt2 (branch 7b189ff5e) with SCEN=integration_test/action_probe/click1_test.dart, base suite
 next (for a takeover): 2 more weak launches per side (rule: 4), click1 weak+normal, prbody
+done: prbody/btn-click300e-fix 112b7d0f9 (2026-12-25T00:31:15Z) — NOT READY / DROP: preview later than dev (normal median 376 vs 354 ms); branch perf/first-tap-look-btn-click300e @ 7b189ff5e kept, no PR
