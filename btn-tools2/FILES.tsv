@@ -32,21 +32,21 @@ lib/tools/tikkun_korim/export/tikkun_vector_ops.dart	484	no	-
 lib/tools/tikkun_korim/models/tikkun_models.dart	672	no	-
 lib/tools/tikkun_korim/models/tikkun_vav_ketia.dart	39	no	-
 lib/tools/tikkun_korim/repository/tikkun_contracts.dart	287	no	-
-lib/tools/tikkun_korim/repository/tikkun_korim_repository.dart	230	no	-
+lib/tools/tikkun_korim/repository/tikkun_korim_repository.dart	230	partial 143-185	torahPages: Isolate.run spawn ~7 ms on the UI thread at a cold open; result cached per method in the repository
 lib/tools/tikkun_korim/settings/tikkun_settings.dart	341	no	-
 lib/tools/tikkun_korim/settings/tikkun_stam_fonts.dart	38	no	-
 lib/tools/tikkun_korim/tikkun_korim.dart	17	no	-
 lib/tools/tikkun_korim/view/stam_roof_metrics.dart	252	no	-
-lib/tools/tikkun_korim/view/stam_width_measurer.dart	72	no	-
+lib/tools/tikkun_korim/view/stam_width_measurer.dart	72	yes	measureStamWidthModel: 52 TextPainters once per font family (cached); ~9 ms normal on the first open only
 lib/tools/tikkun_korim/view/tikkun_korim_screen.dart	1087	no	-
 lib/tools/tikkun_korim/view/tikkun_render_metrics.dart	210	no	-
 lib/tools/tikkun_korim/view/vav_ketia_text.dart	17	no	-
 lib/tools/tikkun_korim/view/widgets/markers_column.dart	162	no	-
-lib/tools/tikkun_korim/view/widgets/nikud_word.dart	24	no	-
-lib/tools/tikkun_korim/view/widgets/reader_page.dart	410	no	-
-lib/tools/tikkun_korim/view/widgets/reader_row.dart	689	no	-
+lib/tools/tikkun_korim/view/widgets/nikud_word.dart	24	yes	NikudWord -> tikkunWordText: 4 widgets per word (NikudWord, Builder, Text, RichText)
+lib/tools/tikkun_korim/view/widgets/reader_page.dart	410	partial 150-330	ScrollablePositionedList without cacheExtentScreens = package default 2 screens per side: all 42 lines of the column are built at open (each once); gap averages per 42-line segment
+lib/tools/tikkun_korim/view/widgets/reader_row.dart	689	partial 166-600	computeTikkunGapAverages measures the same words the rows lay out (TextPainter, cached by word); baseline Row per line (the 2,716 baseline timeline events)
 lib/tools/tikkun_korim/view/widgets/special_row.dart	609	no	-
-lib/tools/tikkun_korim/view/widgets/stam_word.dart	418	no	-
+lib/tools/tikkun_korim/view/widgets/stam_word.dart	418	partial 150-418	chunk() wraps every word in a Builder only for DefaultTextStyle.of; tikkunWordWidth measures each unique word once with TextPainter (cache 40k); baseline Row only for nun hafukha/stretch
 lib/tools/tikkun_korim/view/widgets/tikkun_bookmarks_panel.dart	66	no	-
 lib/tools/tikkun_korim/view/widgets/tikkun_settings_panel.dart	253	no	-
 lib/tools/shamor_zachor/models/book_model.dart	357	no	-

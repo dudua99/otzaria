@@ -11,3 +11,5 @@
   RenderObject.layout 84 incl, TextPainter.layout 54 (RenderParagraph 33 + tikkunWordWidth via computeTikkunGapAverages/fitTikkunLine ~11
   + measureStamWidthModel ~9 cold only), buildScope 41, flushSemantics 33, TikkunKorimRepository.torahPages Isolate.run spawn 7.
   _OneByteString.split / file reads in the samples = the probe's own _LagSampler/_CounterFile, not the app.
+- cacheExtentScreens 1.5 (kReaderCacheExtentScreens) instead of the package default 2, measured in the real app (local edit): still
+  all 42 lines built at open (0..41). The column is short; the cache is not the lever.
