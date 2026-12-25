@@ -3119,6 +3119,17 @@ extension BookAcronymRepository on SeforimRepository {
             .toList();
       }
 
+      // מילה בלי ה' הידיעה ("וסתות" ← "שער תיקון הוסתות"), כמו בשם הספר —
+      // רק כשכל השאר נכשל, ולא במספר או במילת מבנה.
+      if (found.isEmpty &&
+          token.length >= 2 &&
+          !readsAsHebrewNumber(token) &&
+          !isStructureWord(token)) {
+        found = searchScope
+            .where((e) => e.ownTokens.contains('ה$token'))
+            .toList();
+      }
+
       if (found.isEmpty) {
         // מילה נוספת של הכותרת שכבר הותאמה ("חיים" אחרי "אורח") אינה מצמצמת,
         // אבל אסור שתפיל את שאר השאילתה ("סימן יב" שבא אחריה).
