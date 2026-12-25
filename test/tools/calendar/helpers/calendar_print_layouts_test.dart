@@ -119,6 +119,10 @@ void main() {
         count: 3,
       );
       expect(result.pages, 3);
+      // עמוד לכל יום: היום הנבחר ושני הימים שאחריו, כל אחד בתאריך שלו.
+      for (final day in ['16/9/2026', '17/9/2026', '18/9/2026']) {
+        expect(result.text, contains(day));
+      }
       expect(result.text, contains('רביעי'));
     });
 
@@ -133,8 +137,15 @@ void main() {
     });
 
     test('בלי תצוגה מפורשת מודפסת התצוגה של הלוח', () async {
-      final result = await render(stateFor(CalendarView.day), count: 2);
+      final state = stateFor(CalendarView.day);
+      final result = await render(state, count: 2);
       expect(result.pages, 2);
+      final explicitDay = await render(
+        state,
+        view: CalendarPrintView.day,
+        count: 2,
+      );
+      expect(result.text, explicitDay.text);
     });
   });
 
