@@ -491,3 +491,6 @@ test/empty_library/library_package_test_support.dart | kept | T3 19.12: helper, 
 test/empty_library/library_release_test_support.dart | kept | T3 19.12: helper, no test cases
 T3 19.12 19:55Z: NEW group branch test/audit-ta9 @ de5df7477 (1 commit). library_update/mirror dev 327/0/0 → branch 326/0/0; coverage 3918 = 3918; analyze/format clean. prbody/ta9-g-fix READY (every ta9 file in ledger).
 CORRECTION T3: the '19:55Z' above is wrong; actual 19:45Z.
+
+## RUN T2 25.12 10:55Z (helping: area not on any T list; ledger restored from archive/deleted-branches-2026-12-23; upstream/dev 8e3de824c8)
+CLAIM T2 25.12 10:55Z: test/library/hidden/hidden_category_memo_test.dart test/migration/database/query_loader_files_test.dart test/migration/sync/file_sync_scan_failures_test.dart — auditing now
