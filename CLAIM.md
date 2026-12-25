@@ -183,3 +183,6 @@ upstream/dev moved 908713f73 → a5ed2ae40 (#7763, mirror semantic vectors). New
 - ta9 (helped): library_mirror_semantic_vectors_test audited (21) → NEW group branch test/audit-ta9 @ de5df7477 (1 removal). prbody/ta9-g-fix READY, needs QA (qa-ta9-g).
 - ta4 (helped): test/support/recording_drive.dart helper kept.
 Every *_test.dart on upstream/dev a5ed2ae40 is now in some claim/ta* ledger. Open for the coordinator: QA of ta13b-g and ta9-g (another worker; I wrote them); CLOSE ta10; prbody/ta8-2-fix READY without -qa.
+
+## RUN T1 25.12 (helping T3 list; ledger restored from archive/deleted-branches-2026-12-23; upstream/dev 8e3de824c)
+CLAIM T1 25.12: test/app_report/app_report_capture_regression_test.dart test/app_report/app_report_screen_recorder_test.dart test/app_report/view/app_report_capture_flow_test.dart — auditing now
