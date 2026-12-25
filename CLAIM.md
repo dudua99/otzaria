@@ -31,3 +31,9 @@ done so far (00-D):
 - found: PersonalNotesBloc computes filteredLocated/MissingNotes on every emit but nothing in lib reads them (UpdateVisibleLines never dispatched)
 running: /home/user/w/run2.sh (normal: notes pane scroll + print dialog open; then weak x3 all actions)
 next: weak numbers, take apart the over-budget ones, pick 1-2 wins
+heartbeat: 2026-12-25T08:10:43Z (00-D)
+- normal x3 (b3): manager open content 266 warm/461 cold, typing 394 (incl 150 debounce), pane scroll 145, print dialog open 1,052-1,178 ms to first preview page
+- weak x3 (b2): manager open 300/535, typing 416-482, pane scroll 170-174; max_build weak manager open 42-65 ms
+- local timers: notes tree 1.5 ms, catalog 8-17 ms, query 8-20 ms (off UI) -> manager open is frames, not data
+- LEAD (print dialog open): _loadProtection -> _refreshPreview restarts the preview; cache key has identityHashCode(_commentatorProtection) -> second full production even when protection is none. Verifying with local logs (b4 run).
+next: confirm double production, then fix in printing_screen.dart (range/limits-based refresh + content key), count test
