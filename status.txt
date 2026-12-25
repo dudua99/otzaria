@@ -4,3 +4,4 @@ branch-normal rc=0 09:03:43
 branch-weak rc=0 09:18:18
 ALL-DONE
 s2-branch-weak rc=0 09:41:28
+s2-branch-normal: stopped after launch 1 (time budget) 09:48:44
