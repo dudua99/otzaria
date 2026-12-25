@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	39.1	history caret	cold	0	292.3	292.3		64.9	17	17	17		9320.0	890.8	136	40	46502	14156		64.9	148.6	22.3	34.1	0.0	1414.3	22.8	214.3	0
+normal	1	39.1	history caret	warm	1	447.1	447.1		59.1	17	17	17		9420.0	893.7	0	20	46048	13993		59.1	177.2	4.2	6.0	0.0	1368.9	15.4	265.4	0
+normal	1	39.1	history caret	warm	2	427.0	427.0		124.5	17	17	17		9150.0	894.6	0	8	46354	14104		124.5	202.8	36.6	87.6	0.0	1337.3	56.7	216.1	1
+normal	1	39.1	history caret	warm	3	441.1	441.1		60.4	17	17	17		9560.0	896.7	0	28	46688	14241		60.4	143.6	29.2	30.0	0.0	1372.2	47.3	232.8	0
+normal	1	39.1	history caret	builds	4	493.8	493.8		95.4	21	21	21	12166	11370.0	920.7	0	32	45987	14030		95.4	121.7	42.2	10.4	0.0	1485.6	56.8	217.8	0
+normal	1	39.1	history select all	cold	0	163.5	163.5		28.5	17	17	17		8900.0	922.0	0	8	47159	14420		28.5	60.3	14.6	0.1	0.0	1322.8	6.4	174.8	0
+normal	1	39.1	history select all	warm	1	150.0	150.0		26.3	17	17	17		8470.0	924.4	0	40	47012	14355		26.3	697.5	4.4	0.1	0.0	1321.5	11.1	174.7	0
+normal	1	39.1	history select all	warm	2	409.8	409.8		152.3	21	21	21		10340.0	923.3	0	8	46010	14064		152.3	154.3	12.1	15.5	0.0	1389.1	25.9	181.7	1
+normal	1	39.1	history select all	warm	3	170.7	170.7		42.5	17	17	17		8920.0	927.8	0	36	46661	14186		42.5	6665.5	9.0	24.0	0.0	1362.7	7.3	167.9	0
+normal	1	39.1	history select all	builds	4	443.6	443.6		167.7	21	21	21	12175	10990.0	929.2	0	52	47754	13638		167.7	192.4	41.2	103.8	0.0	1514.5	80.1	204.3	2
+normal	1	39.1	library field click	cold	0	239.6	239.6		105.6	19	19	19		8870.0	995.2	0	0	45523	13871		105.6	107.6	87.9	6.6	0.0	1477.5	3.5	216.6	1
+normal	1	39.1	library field click	warm	1	228.9	228.9		84.6	19	19	19		9330.0	992.8	0	36	45313	13771		84.6	86.6	85.3	0.0	0.0	1519.3	3.4	198.6	0
+normal	1	39.1	library field click	warm	2	190.5	190.5		61.4	19	19	19		9050.0	996.6	0	0	45359	13791		61.4	63.4	54.8	0.2	0.0	1468.3	4.3	176.0	0
+normal	1	39.1	library field click	warm	3	283.1	283.1		153.4	19	19	19		9100.0	996.3	0	36	45129	13715		153.4	155.4	84.9	58.8	0.0	1448.5	4.9	203.9	1
+normal	1	39.1	library field click	builds	4	216.2	216.2		78.9	19	19	19	1928	9500.0	996.4	0	12	44880	13617		78.9	80.9	79.2	0.0	0.0	1512.9	4.8	279.1	0

@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/bookmarks/models/bookmark.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/models/books.dart';
 import 'package:otzaria/history/bloc/history_bloc.dart';
 import 'package:otzaria/history/bloc/history_event.dart';
 import 'package:otzaria/history/bloc/history_state.dart';
@@ -36,25 +38,24 @@ TextEditingController _controller(ProbeContext c, Finder f) =>
 
 Future<void> _seedHistory(ProbeContext c) async {
   final bloc = c.appContext.read<HistoryBloc>();
-  final s = bloc.state;
-  if (s is HistoryLoaded && s.history.length >= 200) return;
-  final book = await c.textBook('בראשית');
+  bool full() =>
+      bloc.state is HistoryLoaded &&
+      (bloc.state as HistoryLoaded).history.length >= 200;
+  if (full()) return;
+  // History keeps one row per book: 200 different books, as a heavy user has.
+  final library = await DataRepository.instance.library;
+  final books = library.getAllBooks().whereType<TextBook>().take(200).toList();
   bloc.add(
     BulkAddHistory([
-      for (var i = 0; i < 200; i++)
+      for (var i = 0; i < books.length; i++)
         Bookmark(
-          ref: 'בראשית פרק ${i + 1} פסוק ${i % 31 + 1}',
-          book: book,
+          ref: '${books[i].title} פרק ${i % 50 + 1}',
+          book: books[i],
           index: i,
         ),
     ]),
   );
-  await c.waitFor(
-    () =>
-        bloc.state is HistoryLoaded &&
-        (bloc.state as HistoryLoaded).history.length >= 200,
-    'history seeded',
-  );
+  await c.waitFor(full, 'history seeded');
 }
 
 Future<void> _openHistoryWithQuery(ProbeContext c) async {
