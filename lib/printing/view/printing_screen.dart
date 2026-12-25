@@ -434,6 +434,13 @@ class _PrintingScreenState extends State<PrintingScreen> {
   int? _commentatorPrintLimit(String title) =>
       _commentatorProtection[title]?.maxPrintSegments;
 
+  /// מה שמשנה בפלט מההגבלות: מגבלת ההדפסה של הספר ושל המפרשים שנכללים.
+  String get _printLimitsKey => [
+    _mainProtection.maxPrintSegments,
+    if (widget.prebuiltBlocks == null && _includeCommentaries)
+      for (final title in _selectedCommentators) _commentatorPrintLimit(title),
+  ].join(',');
+
   bool get _anyIncludedCommentatorLimited =>
       widget.prebuiltBlocks == null &&
       _includeCommentaries &&
@@ -456,6 +463,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
       }
     }
     if (!mounted) return;
+    final before = (startLine, endLine, _printLimitsKey);
     setState(() {
       _mainProtection = main;
       _commentatorProtection = commentators;
@@ -463,7 +471,12 @@ class _PrintingScreenState extends State<PrintingScreen> {
     });
     if (!_isPdfSource && widget.prebuiltBlocks == null) {
       await _applyCurrentRange();
-      if (mounted) _refreshPreview();
+      // תצוגה שטרם החלה תיבנה עם ההגבלות; שהחלה — רק אם הפלט משתנה.
+      if (mounted &&
+          _renderGeneration > 0 &&
+          before != (startLine, endLine, _printLimitsKey)) {
+        _refreshPreview();
+      }
     }
   }
 
@@ -1138,8 +1151,7 @@ class _PrintingScreenState extends State<PrintingScreen> {
       _includeCommentaryMarkers,
       (List.of(_selectedCommentators)..sort()).join("\u0000"),
       _includePersonalNotes,
-      _mainProtection.effectiveLevel,
-      identityHashCode(_commentatorProtection),
+      _printLimitsKey,
     ].join('|');
   }
 
