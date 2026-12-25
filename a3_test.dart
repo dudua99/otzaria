@@ -199,6 +199,22 @@ final _anchorUrl = RegExp(r'otzaria://anchor\?ref=\d+_\d+');
 
 Finder get _preview => find.byType(LinkHoverPreviewContent);
 
+/// Brings the first lines with word anchors (סימן א) into view, once.
+Future<void> _toAnchors(ProbeContext c) async {
+  final s = loaded(c)!;
+  if (find
+      .byType(SmartTextWidget)
+      .evaluate()
+      .any((e) => _anchorUrl.hasMatch((e.widget as SmartTextWidget).text))) {
+    return;
+  }
+  final line = Iterable.generate(
+    s.content.length,
+  ).firstWhere((i) => s.bodyAnchorLinksAt(i).isNotEmpty);
+  await tab(c)!.lines.scrollToLine(line, duration: Duration.zero);
+  await c.settle();
+}
+
 Future<void> _dismiss(ProbeContext c) async {
   LinkPreviewOverlay.dismiss();
   await c.settle();
@@ -221,6 +237,7 @@ final a3anchor = <ProbeAction>[
       await book(c, _sa);
       await _closeMenu(c);
       await _dismiss(c);
+      await _toAnchors(c);
     },
     act: _hoverAnchor,
     expect: (c) => _preview,
@@ -232,6 +249,7 @@ final a3anchor = <ProbeAction>[
       await book(c, _sa);
       await _closeMenu(c);
       await _dismiss(c);
+      await _toAnchors(c);
       await _hoverAnchor(c);
       await c.waitFor(() => _preview.evaluate().isNotEmpty, 'preview');
       await c.settle();
