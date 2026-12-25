@@ -643,7 +643,9 @@ void main() {
         preferredLineNumber: 99,
       );
 
-      expect(result.selectionStart, greaterThan(-1));
+      // חיפוש כללי: המופע הראשון בכל הטקסט.
+      expect(result.selectionStart, equals('שורה עם '.length));
+      expect(result.selectionEnd, equals('שורה עם טקסט'.length));
       expect(result.usedLineFallback, isFalse);
     });
 
@@ -706,18 +708,22 @@ void main() {
     });
 
     test('should handle text not found in expected line', () {
-      // המילה לא נמצאת בשורה 0 אבל כן נמצאת בשורה 1
-      final content = ['שורה ללא התאמה', 'שורה עם מילה מיוחדת'];
-
+      // המילה לא נמצאת בשורה 1 (המועדפת), אבל נמצאת בשורה 0 ובשורה 2
+      final content = [
+        'שורה עם מילה מיוחדת',
+        'שורה ללא התאמה',
+        'עוד שורה עם מילה מיוחדת',
+      ];
       final result = ErrorReportHelper.resolveSelectionContext(
         content: content,
         selectedText: 'מיוחדת',
-        preferredLineNumber: 0,
+        preferredLineNumber: 1,
       );
 
       // אמור לחפש מהשורה ואילך (indexOf עם startIndex)
-      // ולמצוא את המילה בשורה 1
-      expect(result.selectionStart, greaterThan(-1));
+      // ולמצוא את המופע בשורה 2, לא את הראשון בטקסט
+      final allText = content.join('\n');
+      expect(result.selectionStart, equals(allText.lastIndexOf('מיוחדת')));
       expect(result.contextText, contains('מיוחדת'));
       expect(result.usedLineFallback, isFalse);
     });
