@@ -728,3 +728,6 @@ test/text_book/view/text_book_search_reader_content_test.dart | batch ta1b-1 | 1
 
 ## RUN T1 25.12 summary
 Group test/audit-ta1b @ ea8f76c84 (1 strengthened). Verified: test/text_book/view base 1522/0/0 = branch 1522/0/0; coverage 0 lost / 73 gained; analyze/format clean. prbody/ta1b-g-fix READY (13c637f9b) — needs QA qa-ta1b-g (not T1).
+
+## RUN T1 25.12 12:22Z–13:13Z
+upstream/dev 8e3de824c unchanged since the morning run: no new files in ta1/ta2/ta4/ta5, nothing to port. QA: qa-ta10-g READY (prbody/ta10-g-qa 3011c7610). Audit: only test/update/support/hold_swap_lock.dart was missing from every ledger — recorded as kept helper in claim/ta10. All T areas otherwise audited or blocked by open PRs (#8213 #7669 #8224 #3036 #8079). Open for the coordinator: CLOSE ta6 / CLOSE ta7 (or wait), combine READY+QA groups (ta1b ta4b ta13b ta14 ta9 ta10).
