@@ -43,3 +43,10 @@ done so far:
 - package suite on branch 207/207 (before trim); new test file 15/15; mutations (divider extent, narrowest template, no keyboard move, post-frame width) each caught
 - probe env: /opt/otzaria-probe-env.sh ready; library v44 (no index) downloading; dev probe tree /home/user/probe building (scenario readerb2_test.dart from prbody/btn-links-fix, 'links submenu' 946 links)
 next: app tests branch vs base (53 files), real-app probe dev vs branch normal+weak, prbody
+heartbeat: 2026-12-25T08:15:57Z
+done so far:
+- package tests branch 207/207, base 191/191; app tests (53 files importing the menu/link code) branch 896/896
+- ui_lint: 0 new
+- probe trees: /home/user/probe = upstream/dev 5d1510840 + probe files, /home/user/probe2 = branch ba41abf67 + probe files; scenario readerb2_test.dart (prbody/btn-links-fix); dev smoke: links submenu 72,801 builds
+- running: /tmp/series.sh = interleaved dev/branch x3, normal then weak, --only 'links submenu,commentators submenu' (cmd: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/readerb2_test.dart --cpu normal|weak --runs 1 --count-builds --only 'links submenu,commentators submenu')
+next: collect TSVs, app tests on base, prbody/btn-links2-fix
