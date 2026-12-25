@@ -3,6 +3,8 @@
 
 **ORDER (owner, 25.12, account 00): your FIRST unit is the first free row of QUEUE.md (re* rows and the new-issues rows are at the top) — this overrides 2.0 and 2a for unit 1 only. Units 2 and 3: the normal order (resume stale claims, QA backlog, queue) — that is where the speed (btn-*) work continues. Never take btn-click300e.**
 
+**NO WORK on Otzaria/otzaria_search_engine (maintainer Y-PLONI, 25.12: the repo is being archived, no new PRs there). An item whose fix needs a change in that repo -> NOT READY with that reason.**
+
 **ISSUES FIRST (owner, 16.12.2026: "focus now on the issues, not on the tests"):** regular workers (00-A, 00-C, 00-D, U1–U10) take ONLY issue work: fix items, QA of issue fixes (`qa-<N>`), shots, reworks. Skip EVERY test-audit item — `ta*` fixes AND the QA of `prbody/ta*-fix` results (step 2a / notes/testaudit.md section 4). Test work is done only by the three test workers T1–T3 (notes/testaudit.md, section "T WORKERS"). If no issue item is free, finish immediately.
 
 **ROUND 24 (owner, 24.12.2026): the queue rows `rv24*` (review of our open PRs), `p24-*` (performance), `r24-*` (refactor) and `lib81*` are REGULAR work for every worker and their QA too (`prbody/p24-*-fix`, `prbody/r24-*-fix`).** Their rules are in notes/round24.md and win over FIX.md where they differ (no issue to reproduce: the "failing test" is a deterministic count that is too high on dev). One such unit is a big one: take at most 2 per run. The old "no refactor / no performance work" stop of 12.11 is lifted.
