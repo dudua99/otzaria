@@ -9,3 +9,4 @@ progress 2026-12-25T10:15:52Z: env ready (native Linux build env + v44 db in thi
 next: real-app double-click check, analyze/format/ui_lint, merge-tree vs open PRs, prbody/btn-launch2-qa
 progress 2026-12-25T10:24:47Z: related tests branch +531 -0, dev 8e3de824c +530 -0; analyze/format/ui_lint clean; merge-tree clean vs dev and vs open PRs touching the file (#8095 #8156 #8221). real-app click harness integration_test/qa_launch2_test.dart (local) running on dev; first run's finder was wrong (fixed). next: dev+branch real runs, then prbody
 progress 2026-12-25T10:35:32Z: the button toggles the in-window reading-settings panel (main_window_screen.dart:2271), not a dialog; harness fixed to read CustomTitleBar.isReadingSettingsPanelOpen. dev run going.
+done: prbody/btn-launch2-qa 2528caeb3a4f8d273ce30eb192925d670e326a2d 2026-12-25T10:43:27Z
