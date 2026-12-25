@@ -303,3 +303,8 @@ Audit: ta10 — reading_snapshot_test freed (#3442 closed) → 10 older duplicat
 Coordinator: CLOSE ta6 / CLOSE ta7 or wait for #8213 / #7669 #8224 #3036.
 
 ## RUN T2 25.12 12:47Z (upstream/dev 8e3de824c unchanged; 50 open PRs) — nothing to do: dev unchanged since the 09:47Z run; blocking PRs #8213 #7669 #8224 #3036 #8079 #8114 all still open; qa-ta10-g claimed by T1 12:22Z. Every test file on dev is now in some ledger (4 new ones in ta3/ta8/ta9 recorded as skipped(open PR)).
+
+## RUN T1 25.12 12:22Z–13:13Z (upstream/dev 8e3de824c unchanged; 50 open PRs)
+QA: qa-ta10-g READY → prbody/ta10-g-qa 3011c7610 (15 mutations all caught; 3 strengthenings old-pass/new-fail; counts 1547/62/1 → 1524/62/1 reproduce, with zstd 1586/23/1 → 1563/23/1; coverage 0 lost; no open PR touches the 15 files; BODY: 2 drifted line refs + row-3 mutation wording fixed).
+test/update/support/hold_swap_lock.dart | kept | T1 25.12: child-process helper, no test cases (takes the updater's OS file lock, prints LOCKED, holds until stdin closes); used only by test/update/swap_recovery_guard_test.dart — protected helper.
+Cross-check of all T areas (ta1 ta2 ta4 ta5 ta6 ta7 ta10 ta11–ta14) vs all ledgers and the files of the 50 open PRs: no other unaudited, unblocked file.
