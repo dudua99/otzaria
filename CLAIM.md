@@ -365,3 +365,5 @@ test/tools/aramaic_dictionary/aramaic_dictionary_screen_test.dart | kept | T3 25
 test/tools/tools_launcher_safer_mode_test.dart | kept | T3 25.12 new #7990 (1): store link in safer mode needs password; cancel launches nothing.
 test/tools/calendar/services/google_calendar_service_scopes_test.dart | kept | T3 25.12 new (1): safer cancel releases Google connect before OAuth.
 Result: no commits for ta4 (all kept).
+
+CLAIM T3 25.12 23:19Z: cases added on dev 14–18.12 after the file's ledger line: test/tools/calendar/bloc/calendar_google_sync_test.dart test/tools/dictionary/dictionary_lookup_repository_test.dart test/tools/calendar/bloc/calendar_cubit_test.dart test/release/release_manifest_test.dart test/tool/perf_probe/android_startup_fixture_test.dart test/tools/calendar/bloc/calendar_daily_times_test.dart test/tools/calendar/dialogs/calendar_dialogs_test.dart test/tools/calendar/helpers/molad_helpers_test.dart test/tools/calendar/helpers/zmanim_time_format_test.dart test/tools/calendar/services/google_weekly_days_sync_test.dart test/tools/tikkun_korim/engine/special_tail_line_test.dart test/tools/tool_tab_reload_stability_test.dart — auditing now
