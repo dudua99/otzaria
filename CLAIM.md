@@ -41,3 +41,6 @@ heartbeat: 2026-12-25T08:31:39Z (00-D)
 - WIN implemented: perf/print-open-once-btn-notes @ 3369b55f2 (from dev 5d1510840; commit 1 test e138b98dd fails on dev 2 vs 1, commit 2 fix). Conflicts with our #8140 in _baseCacheKey (adjacent line) -> same 2 commits on top of #8140: perf/print-open-once-btn-notes-on8140 @ 13ca4af8f
 - root cause a91d7f13b: _loadProtection always _refreshPreview + key had identityHashCode(_commentatorProtection)
 next: after-measurement (print dialog open, 5 launches normal + weak, before vs after), related printing tests branch vs base, write prbody
+heartbeat: 2026-12-25T08:37:17Z (00-D)
+- after-fix print dialog open normal x5: content 943-1,229 ms = same as before (977-1,178): in the real app protection is ready before the first render (gen=0), the first render waits on _divineNamesReady anyway -> the 250 ms refresh is hidden; the fix only saves a 2nd production when protection is late (test proves). Not a measured win yet.
+- running: run6 timing of the print open path (divine names, book notes, blocks, fonts, isolate layout, preview load) with local prints
