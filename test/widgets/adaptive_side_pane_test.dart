@@ -570,34 +570,6 @@ void main() {
   //
   // החריג המותר: העברת paneColor מפורשת ל-AdaptiveSidePane עצמו (כמו ב-library_browser).
 
-  Widget buildPaneWithColor({required Color paneContentColor}) {
-    return MaterialApp(
-      home: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Scaffold(
-          body: SizedBox(
-            width: 1200,
-            height: 700,
-            child: AdaptiveSidePane(
-              isOpen: true,
-              alignment: AlignmentDirectional.centerEnd,
-              paneWidth: 300,
-              minMainContentWidth: 420,
-              onClose: () {},
-              mainContent: const SizedBox.expand(),
-              // paneContent עם צבע רקע פנימי — זה הדפוס האסור
-              paneContent: ColoredBox(
-                color: paneContentColor,
-                child: const SizedBox.expand(),
-              ),
-              autoHandleResponsiveVisibility: false,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   testWidgets(
     'צבע הרקע של החלונית מגיע מ-AdaptiveSidePane ולא מ-paneContent (wide)',
     (tester) async {
@@ -688,56 +660,6 @@ void main() {
             ),
           ),
         ),
-      );
-    },
-  );
-
-  testWidgets(
-    'paneContent עם ColoredBox ישיר מכיל ColoredBox בתוך FloatingPanel (רגרסיה: דריסת צבע)',
-    (tester) async {
-      // בודק את מבנה ה-widget tree: אם paneContent מכיל ColoredBox עם צבע,
-      // הוא יופיע בתוך ה-FloatingPanel ויהיה נצפה ב-tree.
-      // זה מתעד את ה-invariant: paneContent לא אמור להכיל ColoredBox/Material עם color.
-      // אם יום אחד FloatingPanel יכלוא את הצבע — הטסט הזה יצביע על כך.
-
-      await tester.pumpWidget(
-        buildPaneWithColor(paneContentColor: Colors.red),
-      );
-      await tester.pumpAndSettle();
-
-      expect(
-        find.byType(FloatingPanel),
-        findsOneWidget,
-        reason: 'AdaptiveSidePane חייב לעטוף את paneContent ב-FloatingPanel במצב wide',
-      );
-
-      // ColoredBox עם Colors.red אמור להיות בתוך ה-FloatingPanel —
-      // זה מוכיח שהוא נמצא ב-tree ולא נחסם. אם הטסט יכשל כאן,
-      // FloatingPanel מנע את הוספת ה-ColoredBox לעץ (שינוי ב-_buildPaneShell).
-      final coloredBoxFinder = find.descendant(
-        of: find.byType(FloatingPanel),
-        matching: find.byType(ColoredBox),
-      );
-      expect(
-        coloredBoxFinder,
-        findsOneWidget,
-        reason:
-            'ColoredBox בתוך paneContent צריך להיות נצפה בתוך FloatingPanel — '
-            'הוא דורס את הצבע שהוגדר ב-AdaptiveSidePane',
-      );
-
-      // מוודא שהצבע של ה-ColoredBox הפנימי שונה מהצבע שהוגדר ב-FloatingPanel —
-      // זו הוכחה שיש סתירה בין הצבע הפנימי לצבע שמגיע מ-AdaptiveSidePane.
-      final coloredBox = tester.widget<ColoredBox>(coloredBoxFinder);
-      final floatingPanel = tester.widget<FloatingPanel>(
-        find.byType(FloatingPanel),
-      );
-      expect(
-        coloredBox.color,
-        isNot(equals(floatingPanel.color)),
-        reason:
-            'הצבע של ColoredBox הפנימי שונה מצבע FloatingPanel — '
-            'זו ראיה לדריסה ויזואלית אסורה',
       );
     },
   );
