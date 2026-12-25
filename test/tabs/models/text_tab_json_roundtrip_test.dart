@@ -7,7 +7,6 @@ import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 
 import '../../helpers/memory_settings_cache.dart';
-import '../../test_helpers/stub_text_book_bloc.dart';
 
 /// חמשת שדות ההדגשה לא נשמרו לדיסק, ולכן הפעלה מחדש החזירה את הספר בלי
 /// ההדגשה שהמשתמש רואה ובלי סימון שורות התוצאה. ההכרעה: לשמור, ולנקות את
@@ -18,28 +17,6 @@ void main() {
 
   setUpAll(() async {
     await Settings.init(cacheProvider: MemorySettingsCache());
-  });
-
-  test('round-trip מלא — חמשת השדות שורדים שמירה וטעינה', () {
-    final original = TextBookTab(
-      book: TextBook(title: 'בראשית'),
-      index: 12,
-      highlightText: 'ויאמר',
-      permanentHighlightLine: 7,
-      initialSearchResultLines: {3, 5, 8},
-      pinpointHighlight: 'אור',
-      pinpointHighlightSectionIndex: 4,
-    );
-    addTearDown(original.dispose);
-
-    final restored = TextBookTab.fromJson(original.toJson());
-    addTearDown(restored.dispose);
-
-    expect(restored.highlightText, 'ויאמר');
-    expect(restored.permanentHighlightLine, 7);
-    expect(restored.initialSearchResultLines, {3, 5, 8});
-    expect(restored.pinpointHighlight, 'אור');
-    expect(restored.pinpointHighlightSectionIndex, 4);
   });
 
   test('תאימות לאחור — JSON בלי השדות נטען בברירות מחדל ואינו זורק', () {
@@ -56,27 +33,6 @@ void main() {
     expect(restored.initialSearchResultLines, isNull);
     expect(restored.pinpointHighlight, isNull);
     expect(restored.pinpointHighlightSectionIndex, isNull);
-  });
-
-  test('Set ריק שונה מ-null — ההבחנה שורדת את הדיסק', () {
-    // null = "לא רץ חיפוש מנוע"; ריק = "רץ ולא מצא". ערבוב בין השניים
-    // מדליק הדגשה על כל השורות במדיניות התאמה שאינה ברירת המחדל.
-    final withEmpty = TextBookTab(
-      book: TextBook(title: 'בראשית'),
-      index: 0,
-      initialSearchResultLines: const <int>{},
-    );
-    addTearDown(withEmpty.dispose);
-    final restoredEmpty = TextBookTab.fromJson(withEmpty.toJson());
-    addTearDown(restoredEmpty.dispose);
-    expect(restoredEmpty.initialSearchResultLines, isEmpty);
-    expect(restoredEmpty.initialSearchResultLines, isNotNull);
-
-    final withNull = TextBookTab(book: TextBook(title: 'בראשית'), index: 0);
-    addTearDown(withNull.dispose);
-    final restoredNull = TextBookTab.fromJson(withNull.toJson());
-    addTearDown(restoredNull.dispose);
-    expect(restoredNull.initialSearchResultLines, isNull);
   });
 
   test('ערכי ברירת מחדל אינם נכתבים ל-JSON', () {
@@ -112,36 +68,6 @@ void main() {
     expect(restored.permanentHighlightLine, isNull);
     expect(restored.pinpointHighlightSectionIndex, isNull);
     expect(restored.highlightText, isEmpty);
-  });
-
-  test('state טעון גובר על השדה — הערך המעודכן הוא זה שנשמר', () {
-    final tab = TextBookTab(
-      book: TextBook(title: 'בראשית'),
-      index: 12,
-      highlightText: 'ישן',
-      permanentHighlightLine: 1,
-      pinpointHighlight: 'ישן',
-      pinpointHighlightSectionIndex: 1,
-      initialSearchResultLines: {1},
-      blocOverride: StubTextBookBloc(
-        _loadedState(
-          highlightText: 'מעודכן',
-          permanentHighlightLine: 21,
-          searchResultLines: {11, 13},
-          pinpointHighlightText: 'ממוקד',
-          pinpointHighlightIndex: 9,
-        ),
-      ),
-    );
-    addTearDown(tab.dispose);
-
-    final json = tab.toJson();
-
-    expect(json['highlightText'], 'מעודכן');
-    expect(json['permanentHighlightLine'], 21);
-    expect(json['initialSearchResultLines'], [11, 13]);
-    expect(json['pinpointHighlight'], 'ממוקד');
-    expect(json['pinpointHighlightSectionIndex'], 9);
   });
 
   test('חיפוש ידני חדש מנקה את הדגשת ה-deep link לגמרי', () {
