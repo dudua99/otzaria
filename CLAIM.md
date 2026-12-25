@@ -315,3 +315,6 @@ All 7 kept — no commits (no ta3 group branch needed).
 
 ## RUN T2 25.12 12:47Z (upstream/dev 8e3de824c unchanged; 50 open PRs)
 test/widgets/lists/nav_tree_tile_compact_density_test.dart | skipped(open PR #8156, #8046) | new on dev, not audited
+
+## RUN T2 25.12 15:47Z (upstream/dev 6aa6162c1; 48 open PRs)
+CLAIM T2 25.12 15:47Z: test/widgets/adaptive_side_pane_test.dart test/widgets/lists/commentators_selection_panel_category_button_test.dart (freed: #2860 / #3442 closed — skipped since 14.12 only because of notes/testaudit-openprs.txt)
