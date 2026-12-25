@@ -260,3 +260,9 @@ test/plugins/view/plugin_trust_dot_test.dart | kept | T1 25.12 full read (3): ve
 
 ## RUN T3 25.12 16:40Z (helping T1 list; upstream/dev 426c57099 — moved from 8e3de824c, PR #8180)
 CLAIM T3 25.12: test/plugins/models/plugin_permission_groups_test.dart (new) test/plugins/models/plugin_permission_labels_test.dart (changed) test/plugins/view/plugin_install_screen_test.dart (changed) — auditing now
+test/plugins/models/plugin_permission_groups_test.dart | kept | T3 25.12 full read (8): each valid permission in exactly one group (enforcement), order independent of manifest order (#8178), components+background first / unknown sorted last, parent: manifest-only permissions depend on startup contributions, runtime ones have none, legacy run_on_startup has none, unrequested parent does not lock, chain returns the first to approve. Distinct branches of pluginPermissionParent / missingPluginPermissionParent.
+test/plugins/models/plugin_permission_labels_test.dart | kept | T3 25.12: dev changes = label wording (תפריט ההקשר) + its ordering test removed (now in plugin_permission_groups_test); file otherwise audited in ta2-13.
+test/plugins/view/plugin_install_screen_test.dart | batch ta2b-1 | T3 25.12: new #8178 tests read (group headers order, dependent permission locked until parent approved) — kept; :502 "off-by-default first" merged into :531 (no such rule in lib today; order is by group); mutation background after general in the enum: old :531 passes, merged fails. Commit fcd738fec on NEW group branch test/audit-ta2b (ta2 merged #7805).
+
+## RUN T3 25.12 summary
+NEW group test/audit-ta2b @ fcd738fec (1 merge). Verified: test/plugins/view+models base 920/0/4 → branch 919/0/4; coverage 14108=14108; analyze/format clean. prbody/ta2b-g-fix e6bda3187 READY — needs QA qa-ta2b-g (not T3). Every test/plugins (non-services) .dart on dev 426c57099 is in this ledger. (Run start was 16:23Z, not 16:40Z as in the claim line.)
