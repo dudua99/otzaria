@@ -195,3 +195,4 @@ New group test/audit-ta14 @ 7b3f4bd8e (1 strengthened). Verified: test/app_repor
 
 ## RUN T3 25.12 10:21Z–10:45Z (summary)
 upstream/dev still 8e3de824c. Port: nothing for ta11–ta14. QA: claimed qa-ta14-g (T1 wrote ta14-g) → prbody/ta14-g-qa 06013709d READY, no new branch commits. Mutation reproduced (captureScreenshot passes null pointer: old test passes, new fails). BODY counts corrected: whole test/app_report (39 files incl. view/ bloc/) base 559/0/0 = branch 559/0/0 (T1's 425 was the 29 top-level files only); coverage 8401 = 8401. Noted that the cited parallel test :80 also catches the mutation. Audit: every *_test.dart of ta14 on dev is in the ledger.
+Other T lists: only unledgered *_test.dart in any T-list area on dev 8e3de824c is test/search/search_tree_at_scope_selection_test.dart (ta6) — touched by open PR #8213, and ta6 is under T2's active run (09:47Z) → not taken. Nothing left for T3.
