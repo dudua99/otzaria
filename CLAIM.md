@@ -331,3 +331,8 @@ test/navigation/small_screens/small_screens_chrome_navigation_test.dart | kept |
 test/settings/services/category_commentators_service_test.dart | kept | T2 25.12 full read (8, issue #866; freed: #3442 closed): base names, dedupe, most specific category, null without setting, explicit empty, reset, getActiveCategory, no leak across branches. Compared with book_common/utils/category_settings_* (gershayim U+05F4 / legacy migration — different inputs) and default_commentators_map_test (DefaultCommentators layer).
 test/settings/text_settings_scope_test.dart | kept | T2 25.12 full read (6, #7020; freed: #7020 closed): settings screen shows all, search tab scope, results size above reading mode + event, book tab, split view follows active pane, search entries labels. Split-view case goes through CombinedTab/activePane — different path from the single-tab cases.
 All 3 kept — no commits.
+
+## RUN T2 25.12 17:15Z (upstream/dev 4c34c3dd1 — #8222 heading levels merged 16:44Z)
+test/theme/heading_font_weight_test.dart | batch ta8-g1 | T2 25.12 re-read after #8222 changes (19 + 3 BookVersionTile): REMOVE-DUP :185 "גודל הכותרת נשמר — רק ההדגשה יורדת" ⊂ widgets/smart_text/heading_levels_test.dart:178 (exact size) + :144 (weight). Mutations: no 400 for separate-bold → :178 :144 +4; no fast-path scaling for separate-bold → :178 +4. Rest kept (#900 #1378 protected).
+test/theme/contrast_matrix_test.dart | kept | T2 25.12: #8222 added headingTone pairs (h3–h6 × reader/card) — enforcement table.
+NEW group branch test/audit-ta8 @ fec2e7071 (from upstream/dev 4c34c3dd1) + prbody/ta8-g-fix READY c27991c03. Verification test/theme base 285/0/0 → branch 284/0/0, coverage 4588 = 4588.
