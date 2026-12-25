@@ -12,3 +12,4 @@ interrupted: 2026-12-25T09:23:37Z worker 00-W6 run budget (3 units, ~3 h) over; 
 takeover: 2026-12-25T09:38:37Z from 31e19faa (interrupted, run budget)
 worker: 00-D (unit 1)
 next: read HANDOVER.md, continue
+progress 2026-12-25T09:40:28Z: base upstream/dev 8e3de824c in /root/w/app (+probe files untracked from perf/action-probe-btn f1509e686); flutter 3.50.1 + setup_linux_probe_env.sh + fetch_real_library.sh --with-index running in background (/root/w/*.log); 5 reader agents reading the FILES.tsv "no" rows. next: highlight/dictionary/page up-down actions in a3_test.dart, then measure normal+weak
