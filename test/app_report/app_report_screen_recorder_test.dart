@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:otzaria/app_report/services/app_report_capture_pointer_tracker.dart';
 import 'package:otzaria/app_report/services/app_report_screen_recorder.dart';
 import 'package:otzaria/app_report/services/app_report_capture_frame.dart';
@@ -40,6 +41,11 @@ void main() {
     expect(result.fileName, endsWith('.png'));
     // PNG signature: 89 50 4E 47
     expect(result.bytes.sublist(0, 4), [0x89, 0x50, 0x4E, 0x47]);
+    // The pointer is painted white at its position on the light frame.
+    final png = img.decodePng(result.bytes)!;
+    expect((png.width, png.height), (64, 48));
+    final pointer = png.getPixel(32, 24);
+    expect([pointer.r, pointer.g, pointer.b], [255, 255, 255]);
   });
 
   test('paintPointerOnFrame draws cursor and click ring onto frame', () {
