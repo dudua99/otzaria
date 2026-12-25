@@ -333,3 +333,6 @@ test/find_ref/reference_books_cache_batch_test.dart | kept | T3 25.12 new (1): e
 test/semantic_search/semantic_release_locator_test.dart | kept | T3 25.12 new (8 + 14 table rows): local source picks drive tag over cache, upper-case SHA256: digest, manifest file-name path rejection table, findUnrecognizedVectorsTag (3).
 test/semantic_search/semantic_model_catalog_test.dart | kept | T3 25.12 new (3): two mirror-offer refusals (different setups), explicit download offline never requests catalogue.
 test/semantic_search/in_book_semantic_search_dialog_test.dart | kept | T3 25.12 new (2, #7686): smart covered book hides fuzzy → exact (per policy); uncovered book keeps fuzzy.
+
+## RUN T3 25.12 22:21Z–23:10Z summary
+Method: files already in the ledger whose tests changed on dev after their audit (git diff 12f37c22c..upstream/dev, added test(/testWidgets(/group( lines) were re-read. ta13d-g: NEW test/audit-ta13d @ 9ffd8ef47 (1 dup removed); test/find_ref base 1331/0/6 → branch 1330/0/6; coverage 14202 = 14202; prbody/ta13d-g-fix b16649958 READY — needs QA qa-ta13d-g (not T3). All on upstream/dev 52cd389b0; merge-tree clean with f4f843656. analyze/format clean; only test/.
