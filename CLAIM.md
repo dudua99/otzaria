@@ -17,3 +17,4 @@ done so far:
 - no conflict with #8046 (merge-tree clean)
 running: /root/sh/probe.sh before normal (lib files reverted to dev in /root/bw, uncommitted) -> /root/w/ap/before-normal.tsv
 next: before weak, restore lib (git checkout HEAD -- lib/widgets/...), after normal+weak, compare, write prbody/btn-widgets-fix
+heartbeat: 2026-12-25T09:52:56Z running before normal (run 3/5) then before weak; scenario in wip 69d171183; re-run: /root/sh/probe.sh-equivalent = tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/widgets_test.dart --cpu normal --data real --runs 5 --warm 2 --count-builds
