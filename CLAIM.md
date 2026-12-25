@@ -14,3 +14,5 @@ done so far:
 - related 12 files + pdf_page_keys_test on branch: 235/0/0
 - analyze/format/ui_lint clean; merge-tree clean vs dev 8e3de824c; no new conflicts with 31 open PRs
 next: base run of same files (running), then prbody/8225-qa
+done: prbody/8225-qa f06bab2fc (READY, no new commits)
+time: 2026-12-25T09:29:47Z
