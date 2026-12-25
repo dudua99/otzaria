@@ -241,3 +241,8 @@ test/core/ui_snack_error_list_test.dart | kept | T1 25.12 full read (2, issue #7
 
 ## RUN T3 25.12 22:21Z — upstream/dev 52cd389b0. Files already in this ledger gained new test cases on dev after their audit (git diff 12f37c22c..dev); re-reading the new cases. Blocked: external_uri_router_test (#3036).
 CLAIM T3 25.12 22:42Z: test/core/user_state/window_session_and_reports_store_test.dart test/core/focus_repository_per_window_test.dart test/core/windowing/multiview/view_window_scope_test.dart test/core/windowing/multiview/view_window_opener_test.dart (new tests since 19.12) — auditing now
+test/core/user_state/window_session_and_reports_store_test.dart | kept | T3 25.12 new PendingReportStore (3): add/update snapshot the map before the write, update/delete conditioned on a payload id field, listWithoutArray counts — store-level, no parallel.
+test/core/focus_repository_per_window_test.dart | kept | T3 25.12 new (1): closing a dialog in a background window keeps typing (value + composing) in the active window.
+test/core/windowing/multiview/view_window_scope_test.dart | kept | T3 25.12 new (1, #6956): a click in a Dart window activates it without a controller activation message.
+test/core/windowing/multiview/view_window_opener_test.dart | kept | T3 25.12 changed (1): first-frame timeout test already merged with the event-log test on dev.
+ta11 run result: no commits (all kept).
