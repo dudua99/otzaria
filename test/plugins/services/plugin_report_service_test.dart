@@ -759,9 +759,11 @@ void main() {
 
     test('שליחה חוזרת של אותו מזהה אינה כופלת בין שני הסוגים', () async {
       final service = buildService(client: offline);
+      // אותו מזהה נשמר קודם בתור הטקסט, ואחר כך נשלח שוב עם תמונות.
+      await service.submitReport(_buildRecord('i-1'));
       await service.submitReport(withImages('i-1'));
       await service.submitReport(withImages('i-1'));
-      expect(await service.getPendingReportsCount(), 1);
+      expect(await _pendingIds(service), ['i-1']);
     });
 
     test('גוף הבקשה כולל attachments.images', () async {
