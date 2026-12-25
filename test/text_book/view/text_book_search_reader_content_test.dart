@@ -68,7 +68,7 @@ void main() {
 
   Future<_CountingRepository> searchInBook(
     WidgetTester tester, {
-    List<bool>? loadedLineFlags,
+    int loadedFromLine = 0,
     _CountingRepository? repository,
     TextBookBloc? openedBloc,
     String query = 'שורה',
@@ -86,8 +86,7 @@ void main() {
       bloc.emit(
         TextBookLoaded(
           book: book,
-          content: const ['שורה א', 'שורה ב'],
-          loadedLineFlags: loadedLineFlags,
+          content: _readerLines,
           fontSize: 18,
           showLeftPane: true,
           showSplitView: false,
@@ -102,15 +101,22 @@ void main() {
           searchText: '',
         ),
       );
-      // הקורא מחזיק את הספר כולו כפי שהוא נטען בפועל (גם הסך הכולל).
-      if (loadedLineFlags == null) {
-        bloc.add(
-          ApplyFullBookContent(
-            bookTitle: book.title,
-            content: const ['שורה א', 'שורה ב'],
-          ),
-        );
-      }
+      // הקורא מחזיק את שורות הספר מ-[loadedFromLine] ועד סופו, כפי שהן נטענות
+      // בפועל (גם הסך הכולל).
+      bloc.add(
+        loadedFromLine == 0
+            ? ApplyFullBookContent(bookTitle: book.title, content: _readerLines)
+            : ApplyBookContentRanges(
+                bookTitle: book.title,
+                ranges: [
+                  (
+                    startLine: loadedFromLine,
+                    totalLines: _readerLines.length,
+                    lines: _readerLines.sublist(loadedFromLine),
+                  ),
+                ],
+              ),
+      );
     }
     final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
     final tabsBloc = StubTabsBloc(TabsState(tabs: [tab], currentTabIndex: 0));
@@ -190,10 +196,12 @@ void main() {
   testWidgets('שורה שלא נטענה: החיפוש קורא את הספר מהמסד כמו קודם', (
     tester,
   ) async {
-    final repository = await searchInBook(
-      tester,
-      loadedLineFlags: const [true, false],
-    );
+    // הספר כולו במעקב (שם וסך השורות), אבל השורה הראשונה לא נטענה.
+    final repository = await searchInBook(tester, loadedFromLine: 1);
+    final bloc = tester
+        .element(find.byType(TextBookSearchView))
+        .read<TextBookBloc>();
+    expect((bloc.state as TextBookLoaded).loadedLineFlags, [false, true]);
     expect(repository.contentReads, 1);
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
@@ -262,6 +270,8 @@ void main() {
     variant: TargetPlatformVariant.only(TargetPlatform.windows),
   );
 }
+
+const _readerLines = ['שורה א', 'שורה ב'];
 
 final _previewLines = [for (var i = 0; i < 20; i++) 'שורה $i'];
 final _wholeBook = [
