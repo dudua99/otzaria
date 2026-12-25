@@ -13,3 +13,5 @@ done so far:
 - new test fails on upstream/dev 8e3de824c (Expected 1 Actual 8), passes on branch 38ef186d2 (branch base == current dev)
 - own tests (untracked so far): font size change same frame as open/close -> all lines rebuilt; A->B anchor switch in one frame; continuous mode: all pass; font test FAILS if the didUpdateWidget reset is removed (guard works)
 next: related tests (84 files) branch vs base running, analyze/format/ui_lint, merge-tree, commit invalidation tests, prbody
+heartbeat: 2026-12-25T12:02:29Z
+running: bash /tmp/w/suite.sh (flutter test -j 1 on 84 files importing CombinedView, branch then base); fix commit pushed 5df2ec69a (2 invalidation tests)
