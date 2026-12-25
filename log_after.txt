@@ -1,0 +1,20 @@
+lib=/root/w/home/.local/share/otzaria/books
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+tabs at start: 0
+open "בראשית" at 1: lines=1584
+picked line=2 commentator="רמב"ן על בראשית" (4 segments in v44 DB)
+paragraph probe="(א) בְּרֵאשִׁ֖ית" matches=1
+menu entry "מפרשים על פסקה זו" found=1
+submenu item found=1
+preview found=1 segments built=3 showMore=1
+top panel=L398 T444 R766 B780 (368x336) openIcon=L398 T446 R414 B462 (16x16) openIconInsidePanel=true
+pre-shot 8169_top navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 3, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 8169_top window=1280x800 view=1280x800 dpr=1.0
+scrollables=4 maxExtent=5694.0
+after sendEventToBinding wheel: pixels=480.0
+after wheel: preview still shown=1 pixels=480.0
+scrolled panel=L398 T444 R766 B780 (368x336) openIcon=L398 T446 R414 B462 (16x16) openIconInsidePanel=true
+pre-shot 8169_scrolled navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 3, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 8169_scrolled window=1280x800 view=1280x800 dpr=1.0
+finished

@@ -1,0 +1,287 @@
+// Local-only helper for the #8169 screenshots (never committed).
+// Real Otzaria Linux app: right click on a paragraph -> commentators submenu ->
+// hover on a commentator with several segments -> preview; then scroll it.
+
+import 'dart:io';
+import 'dart:ui';
+
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:otzaria/book_common/view/commentator_links_preview.dart';
+import 'package:otzaria/text_book/utils/commentators_context_menu.dart';
+import 'package:otzaria/widgets/misc/link_context_menu_entry.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:otzaria/app.dart';
+import 'package:otzaria/core/app_paths.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/indexing/models/index_update_mode.dart';
+import 'package:otzaria/main.dart' as app;
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_event.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/settings/engine/settings_bloc.dart';
+import 'package:otzaria/settings/engine/settings_event.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/tour/models/tour_steps.dart';
+import 'package:window_manager/window_manager.dart';
+
+const _dir = String.fromEnvironment('SHOTS_DIR');
+const _bookTitle = String.fromEnvironment('BOOK', defaultValue: 'בראשית');
+
+void _note(String s) {
+  // ignore: avoid_print
+  print('[SHOTS] $s');
+  File('$_dir/log.txt').writeAsStringSync('$s\n', mode: FileMode.append);
+}
+
+Never _abort(String why, int code) {
+  _note('ABORT: $why');
+  File('$_dir/finished.txt').writeAsStringSync('fail');
+  exit(code);
+}
+
+Future<void> _pumpFor(WidgetTester tester, Duration d) async {
+  final end = DateTime.now().add(d);
+  while (DateTime.now().isBefore(end)) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
+Future<bool> _waitUntil(
+  WidgetTester tester,
+  bool Function() ok, {
+  Duration timeout = const Duration(minutes: 3),
+  bool throwOnTimeout = true,
+}) async {
+  final end = DateTime.now().add(timeout);
+  while (!ok()) {
+    if (DateTime.now().isAfter(end)) {
+      if (throwOnTimeout) throw StateError('timeout');
+      return false;
+    }
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  return true;
+}
+
+const _navHe = ['ספרייה', 'איתור', 'עיון', 'חיפוש', 'כלים', 'הגדרות'];
+const _navEn = ['Library', 'Find', 'Learn', 'Search', 'Tools', 'Settings'];
+
+void _uiCheck(String label) {
+  final he = {for (final t in _navHe) t: find.text(t).evaluate().length};
+  final en = {for (final t in _navEn) t: find.text(t).evaluate().length};
+  final busy = [
+    for (final e in find.byType(RichText).evaluate())
+      if ((e.widget as RichText).text.toPlainText().contains('אינדוקס'))
+        (e.widget as RichText).text.toPlainText().trim(),
+  ];
+  final prog =
+      find.byType(CircularProgressIndicator).evaluate().length +
+      find.byType(LinearProgressIndicator).evaluate().length;
+  _note(
+    '$label navRail he=$he en=$en '
+    'hebrewUi=${he.values.where((c) => c > 0).length >= 5 && !en.values.any((c) => c > 0)} '
+    'indexingTexts=$busy progressIndicators=$prog '
+    'snackbars=${find.byType(SnackBar).evaluate().length} '
+    'dialogs=${find.byType(Dialog).evaluate().length}',
+  );
+}
+
+Future<void> _shot(WidgetTester tester, String name) async {
+  _uiCheck('pre-shot $name');
+  final size = await windowManager.getSize();
+  final view = tester.view;
+  _note(
+    'ready $name window=${size.width.round()}x${size.height.round()} '
+    'view=${(view.physicalSize.width / view.devicePixelRatio).round()}x'
+    '${(view.physicalSize.height / view.devicePixelRatio).round()} '
+    'dpr=${view.devicePixelRatio}',
+  );
+  File('$_dir/ready_$name.txt').writeAsStringSync(name);
+  final done = File('$_dir/done_$name.txt');
+  await _waitUntil(
+    tester,
+    () => done.existsSync(),
+    timeout: const Duration(seconds: 90),
+  );
+}
+
+String _r(Rect r) =>
+    'L${r.left.round()} T${r.top.round()} R${r.right.round()} B${r.bottom.round()} '
+    '(${r.width.round()}x${r.height.round()})';
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+
+  testWidgets('commentator preview title (#8169)', timeout: Timeout.none, (
+    tester,
+  ) async {
+    final prevOnError = FlutterError.onError;
+    FlutterError.onError = (d) {
+      _note('FLUTTER ERROR ${d.exceptionAsString()}');
+      prevOnError?.call(d);
+    };
+    WidgetsApp.debugAllowBannerOverride = false;
+    app.main(const <String>[]);
+    await _waitUntil(tester, () => find.byType(App).evaluate().isNotEmpty);
+    await Settings.setValue<String>(TourSteps.statusKey, TourSteps.skipped);
+    await Settings.setValue<bool>(SettingsRepository.keyAutoUpdateIndex, false);
+    await Settings.setValue<String>(
+      SettingsRepository.keySettingsLanguage,
+      'he',
+    );
+    final libPath = await AppPaths.getLibraryPath();
+    final expected =
+        '${Platform.environment['HOME']}/.local/share/otzaria/books';
+    _note('lib=$libPath');
+    if (libPath != expected) _abort('library path $libPath != $expected', 3);
+    final ctx = tester.element(find.byType(App));
+    final tabs = ctx.read<TabsBloc>();
+    final settings = ctx.read<SettingsBloc>();
+    await _pumpFor(tester, const Duration(seconds: 10));
+    final skip = find.text('דלג — אגלה לבד');
+    _note('tour visible: ${skip.evaluate().length}');
+    if (skip.evaluate().isNotEmpty) {
+      await tester.tap(skip.first);
+      await _pumpFor(tester, const Duration(seconds: 2));
+    }
+    for (var i = 0; i < 3; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _pumpFor(tester, const Duration(milliseconds: 400));
+    }
+    settings.add(const UpdateIndexUpdateMode(IndexUpdateMode.off));
+    settings.add(const UpdateSettingsLanguageCode('he'));
+    settings.add(const UpdateThemeMode(ThemeMode.light));
+    await windowManager.setSize(const Size(1280, 800));
+    await windowManager.setPosition(Offset.zero);
+    await _pumpFor(tester, const Duration(seconds: 2));
+    _note(
+      'env LANG=${Platform.environment['LANG']} '
+      'platformLocale=${PlatformDispatcher.instance.locale} '
+      'settingsLanguage=${settings.state.settingsLanguageCode}',
+    );
+    tabs.add(CloseAllTabs());
+    await _pumpFor(tester, const Duration(seconds: 1));
+    tabs.add(RemoveTabs(List.of(tabs.state.tabs)));
+    await _pumpFor(tester, const Duration(seconds: 2));
+    _note('tabs at start: ${tabs.state.tabs.length}');
+
+    final library = await DataRepository.instance.library;
+    final book = library.getAllBooks().whereType<TextBook>().firstWhere(
+      (b) => b.title == _bookTitle,
+    );
+    const index = int.fromEnvironment('INDEX', defaultValue: 1);
+    final source = TextBookTab(
+      book: book,
+      index: index,
+      commentators: const [],
+      splitedView: false,
+    );
+    tabs.add(AddTab(source));
+    ctx.read<NavigationBloc>().add(NavigateToScreen(Screen.reading));
+    await _waitUntil(tester, () => source.bloc.state is TextBookLoaded);
+    await _pumpFor(tester, const Duration(seconds: 6));
+    final st = source.bloc.state as TextBookLoaded;
+    _note('open "${book.title}" at $index: lines=${st.content.length}');
+
+    const pickedTitle = String.fromEnvironment('COMM', defaultValue: 'רמב"ן על בראשית');
+    const pickedLine = int.fromEnvironment('LINE', defaultValue: 2);
+    _note('picked line=$pickedLine commentator="$pickedTitle" (4 segments in v44 DB)');
+    final lineText = st.content[pickedLine]
+        .replaceAll(RegExp(r'<[^>]*>'), '')
+        .trim();
+    final probe = lineText.split(' ').take(2).join(' ');
+    final para = find.byWidgetPredicate(
+      (w) => w is RichText && w.text.toPlainText().contains(probe),
+    );
+    _note('paragraph probe="$probe" matches=${para.evaluate().length}');
+    if (para.evaluate().isEmpty) _abort('paragraph not found', 5);
+    final pRect = tester.getRect(para.first);
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: pRect.center);
+    await tester.tapAt(
+      pRect.center,
+      buttons: kSecondaryMouseButton,
+      kind: PointerDeviceKind.mouse,
+    );
+    await _pumpFor(tester, const Duration(seconds: 2));
+    final menuEntry = find.text(kParagraphCommentatorsMenuLabel);
+    _note('menu entry "$kParagraphCommentatorsMenuLabel" found=${menuEntry.evaluate().length}');
+    if (menuEntry.evaluate().isEmpty) _abort('menu entry not found', 6);
+    await mouse.moveTo(tester.getCenter(menuEntry.last));
+    await _pumpFor(tester, const Duration(seconds: 2));
+    final item = find.text(pickedTitle);
+    _note('submenu item found=${item.evaluate().length}');
+    if (item.evaluate().isEmpty) _abort('submenu item not found', 7);
+    final itemCenter = tester.getCenter(item.last);
+    await mouse.moveTo(itemCenter - const Offset(10, 0));
+    await mouse.moveTo(itemCenter);
+    await _pumpFor(tester, const Duration(seconds: 3));
+    final preview = find.byType(CommentatorLinksPreview);
+    _note('preview found=${preview.evaluate().length} '
+        'segments built=${find.byType(LinkHoverPreviewContent).evaluate().length} '
+        'showMore=${find.textContaining('הצג עוד').evaluate().length}');
+    if (preview.evaluate().isEmpty) _abort('preview not shown', 8);
+    final panel = tester.getRect(preview.first);
+    final opener = find.descendant(
+      of: preview.first,
+      matching: find.byIcon(FluentIcons.open_24_regular),
+    );
+    void report(String label) {
+      final icons = opener.evaluate().length;
+      final r = icons == 0 ? null : tester.getRect(opener.first);
+      final inside = r != null && panel.contains(r.topLeft) && panel.contains(r.bottomRight);
+      _note('$label panel=${_r(panel)} openIcon=${r == null ? 'none' : _r(r)} '
+          'openIconInsidePanel=$inside');
+    }
+    report('top');
+    await _shot(tester, '8169_top');
+    final scrollables = find.descendant(
+      of: preview.first,
+      matching: find.byType(Scrollable),
+    );
+    ScrollableState? list;
+    for (final e in scrollables.evaluate()) {
+      final s = (e as StatefulElement).state as ScrollableState;
+      if (list == null || s.position.maxScrollExtent > list.position.maxScrollExtent) list = s;
+    }
+    _note('scrollables=${scrollables.evaluate().length} maxExtent=${list?.position.maxScrollExtent}');
+    if (list == null || list.position.maxScrollExtent <= 0) _abort('nothing to scroll', 9);
+    // a real wheel scroll over the panel body, like the user
+    final wheelAt = Offset(panel.center.dx, panel.top + panel.height * 0.75);
+    await mouse.moveTo(Offset(panel.right - 20, itemCenter.dy));
+    await mouse.moveTo(wheelAt);
+    await _pumpFor(tester, const Duration(milliseconds: 500));
+    for (var i = 0; i < 4; i++) {
+      await tester.sendEventToBinding(
+        PointerScrollEvent(position: wheelAt, scrollDelta: const Offset(0, 120), kind: PointerDeviceKind.mouse),
+      );
+      await _pumpFor(tester, const Duration(milliseconds: 300));
+    }
+    await _pumpFor(tester, const Duration(seconds: 1));
+    _note('after sendEventToBinding wheel: pixels=${list.position.pixels}');
+    if (list.position.pixels == 0) {
+      list.position.jumpTo(480);
+      await _pumpFor(tester, const Duration(seconds: 1));
+      _note('wheel did not scroll; jumpTo(480) on the list scrollable');
+    }
+    _note('after wheel: preview still shown=${preview.evaluate().length} pixels=${list.position.pixels}');
+    if (preview.evaluate().isEmpty) _abort('preview closed while scrolling', 10);
+    report('scrolled');
+    await _shot(tester, '8169_scrolled');
+    File('$_dir/finished.txt').writeAsStringSync('ok');
+    _note('finished');
+  });
+}
