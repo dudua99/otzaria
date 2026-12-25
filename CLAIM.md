@@ -288,3 +288,4 @@ test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart | kept | T3 25.12 n
 Result: no commits for ta2 (all kept).
 
 CLAIM T3 25.12 23:18Z: cases added on dev 14–18.12 after the file's ledger line: test/plugins/storage/plugin_system_database_install_test.dart test/plugins/models/plugin_install_decision_test.dart test/plugins/declarative/declarative_program_compiler_test.dart test/plugins/storage/plugin_system_database_migration_test.dart — auditing now
+T3 25.12 23:19Z — 14–18.12 cases read on current dev: plugin_system_database_install_test (prompted grant only for current install, new-tab owner rollback on write failure, #6988 group), plugin_install_decision_test #6988 (3), declarative_program_compiler_test and plugin_system_database_migration_test (earlier audit refactors, merged) — all kept, no commits.
