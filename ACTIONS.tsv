@@ -1,0 +1,289 @@
+id	screen	control	file:line	reached	chain	reaction_ms(normal/weak)	content_ms(normal/weak)	ui_block_ms(normal/weak)	rebuilds(normal)	db_statements	cpu_ms(normal/weak)	rss_delta	verdict
+m1	מסך ראשי	ספרייה	lib/widgets/navigation/nav_rail_item.dart (NavRailItem IconButton) → NavigationBloc NavigateToScreen lib/navigation/bloc/navigation_bloc.dart:37	click	NavigateToScreen → one emit → shell rebuild; pages cached	92 / 1995	164 / 2691	53 / 684	4524	n/a	8875 / 4380	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms; same 500 ms cursor-blink frames from the focused library filter field
+m2	מסך ראשי	עיון	same rail → Screen.reading	click	NavigateToScreen → one emit → shell rebuild; pages cached	114 / 2306	114 / 2306	41 / 296	2150	n/a	2870 / 1650	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m3	מסך ראשי	חיפוש	same rail → main_window_screen.dart:2033 (search tab)	click	NavigateToScreen → one emit → shell rebuild; pages cached	125 / 1201	125 / 1201	31 / 477	11884	n/a	9830 / 4470	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms; a frame every 500 ms afterwards = focused search field cursor blink (standard EditableText), not a rebuild
+m4	מסך ראשי	איתור	same rail → _handleFindRefOpen (FindRefDialog)	click	NavigateToScreen → one emit → shell rebuild; pages cached	107 / 2106	107 / 2106	34 / 279	5434	n/a	9660 / 4580	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m5	מסך ראשי	כלים	same rail → _openToolsLauncher main_window_screen.dart:2242	click	NavigateToScreen → one emit → shell rebuild; pages cached	106 / 1768	194 / 2494	40 / 699	5063	n/a	8950 / 4720	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m6	מסך ראשי	הרחבות	same rail → tools launcher, extensions section	click	NavigateToScreen → one emit → shell rebuild; pages cached	95 / 1907	177 / 2685	30 / 710	3800	n/a	9280 / 4620	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m7	מסך ראשי	הגדרות	same rail → Screen.settings (cached MySettingsScreen)	click	NavigateToScreen → one emit → shell rebuild; pages cached	89 / 1919	156 / 2486	41 / 178	1519	n/a	2335 / 1620	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+m8	מסך ראשי	מסך מלא	lib/navigation/view/custom_title_bar.dart:1079 → WindowFullscreenCubit	click	NavigateToScreen → one emit → shell rebuild; pages cached	99 / 1784	99 / 1784	36 / 627	3108	n/a	1585 / 1470	-	fine: frame builds small (normal <=40 ms first frame); weak ui_block is CPU-quota throttling from software raster, frame builds 4-120 ms
+h1	-	(onPressed: maximized ? window.unmaximize : window.maximize,)	lib/core/windowing/app_window_caption.dart:121	-	-	-	-	-	-	-	-	-	not measured in this run
+h2	-	(onPressed: window.unmaximize,)	lib/core/windowing/app_window_caption.dart:129	-	-	-	-	-	-	-	-	-	not measured in this run
+h3	-	(onPressed: window.maximize,)	lib/core/windowing/app_window_caption.dart:135	-	-	-	-	-	-	-	-	-	not measured in this run
+h4	-	(onPressed: widget.onMinimize ?? window.minimize,)	lib/core/windowing/app_window_caption.dart:161	-	-	-	-	-	-	-	-	-	not measured in this run
+h5	-	(onPressed: window.close,)	lib/core/windowing/app_window_caption.dart:169	-	-	-	-	-	-	-	-	-	not measured in this run
+h6	-	(required this.onPressed,)	lib/core/windowing/app_window_caption.dart:198	-	-	-	-	-	-	-	-	-	not measured in this run
+h7	-	(final VoidCallback onPressed;)	lib/core/windowing/app_window_caption.dart:207	-	-	-	-	-	-	-	-	-	not measured in this run
+h8	-	(void _onPressedState(bool pressed) {)	lib/core/windowing/app_window_caption.dart:226	-	-	-	-	-	-	-	-	-	not measured in this run
+h9	-	(onTapDown: (_) => _onPressedState(true),)	lib/core/windowing/app_window_caption.dart:247	-	-	-	-	-	-	-	-	-	not measured in this run
+h10	-	(onTapCancel: () => _onPressedState(false),)	lib/core/windowing/app_window_caption.dart:248	-	-	-	-	-	-	-	-	-	not measured in this run
+h11	-	(onTapUp: (_) => _onPressedState(false),)	lib/core/windowing/app_window_caption.dart:249	-	-	-	-	-	-	-	-	-	not measured in this run
+h12	-	(onTap: widget.onPressed,)	lib/core/windowing/app_window_caption.dart:250	-	-	-	-	-	-	-	-	-	not measured in this run
+h13	-	(onSelected: _openSettings,)	lib/core/windowing/mac_menu_bar.dart:77	-	-	-	-	-	-	-	-	-	not measured in this run
+h14	-	(onSelected: _openLibrary,)	lib/core/windowing/mac_menu_bar.dart:121	-	-	-	-	-	-	-	-	-	not measured in this run
+h15	-	(onSelected: () => _navigate(Screen.reading),)	lib/core/windowing/mac_menu_bar.dart:126	-	-	-	-	-	-	-	-	-	not measured in this run
+h16	-	(onSelected: () => _navigate(Screen.search),)	lib/core/windowing/mac_menu_bar.dart:131	-	-	-	-	-	-	-	-	-	not measured in this run
+h17	-	(onSelected: _openTools,)	lib/core/windowing/mac_menu_bar.dart:136	-	-	-	-	-	-	-	-	-	not measured in this run
+h18	-	(onSelected: () => _showDialog(const BookmarksDialog()),)	lib/core/windowing/mac_menu_bar.dart:146	-	-	-	-	-	-	-	-	-	not measured in this run
+h19	-	(onSelected: () => _showDialog(const HistoryDialog()),)	lib/core/windowing/mac_menu_bar.dart:151	-	-	-	-	-	-	-	-	-	not measured in this run
+h20	-	(onSelected: () => _invokeOnFocus(intent),)	lib/core/windowing/mac_menu_bar.dart:252	-	-	-	-	-	-	-	-	-	not measured in this run
+h21	-	(const cause = SelectionChangedCause.toolbar;)	lib/core/windowing/mac_menu_bar.dart:254	-	-	-	-	-	-	-	-	-	not measured in this run
+h22	-	(required this.onPressed,)	lib/core/windowing/snap_layouts.dart:26	-	-	-	-	-	-	-	-	-	not measured in this run
+h23	-	(final VoidCallback onPressed;)	lib/core/windowing/snap_layouts.dart:35	-	-	-	-	-	-	-	-	-	not measured in this run
+h24	-	(if (args['clicked'] == true) button.widget.onPressed();)	lib/core/windowing/snap_layouts.dart:268	-	-	-	-	-	-	-	-	-	not measured in this run
+h25	-	(onPressed: () => FullscreenHelper.toggleFullscreen(context, false),)	lib/core/windowing/window_fullscreen_top_bar.dart:40	-	-	-	-	-	-	-	-	-	not measured in this run
+h26	-	(onPressed: () => FullscreenHelper.toggleFullscreen(context, true),)	lib/core/windowing/window_fullscreen_top_bar.dart:122	-	-	-	-	-	-	-	-	-	not measured in this run
+h27	-	(/// לפני שה-onPressed שלו יורה, כך שהטאב מתחלף במקום להיסגר.)	lib/navigation/view/custom_title_bar.dart:257	-	-	-	-	-	-	-	-	-	not measured in this run
+h28	-	(onPressed: () => _showHistoryDialog(context),)	lib/navigation/view/custom_title_bar.dart:505	-	-	-	-	-	-	-	-	-	not measured in this run
+h29	-	(onPressed: () => _showBookmarksDialog(context),)	lib/navigation/view/custom_title_bar.dart:520	-	-	-	-	-	-	-	-	-	not measured in this run
+h30	-	(onPressed: () => _showSaveWorkspaceDialog(context),)	lib/navigation/view/custom_title_bar.dart:526	-	-	-	-	-	-	-	-	-	not measured in this run
+h31	-	(onPressed: () => PluginNewTabPageRegistry.instance.open()	lib/navigation/view/custom_title_bar.dart:884	-	-	-	-	-	-	-	-	-	not measured in this run
+h32	-	(onPressed: widget.onReadingSettingsPressed ?? showReadingSettingsDialog,)	lib/navigation/view/custom_title_bar.dart:902	-	-	-	-	-	-	-	-	-	not measured in this run
+h33	-	(onPressed: () => FullscreenHelper.toggleFullscreen(context, true),)	lib/navigation/view/custom_title_bar.dart:933	-	-	-	-	-	-	-	-	-	not measured in this run
+h34	-	(onSelected: (action) => action(),)	lib/navigation/view/custom_title_bar.dart:1023	-	-	-	-	-	-	-	-	-	not measured in this run
+h35	-	(onPressed: () async {)	lib/navigation/view/custom_title_bar.dart:1083	-	-	-	-	-	-	-	-	-	not measured in this run
+h36	-	(onPressed: () => context.read<TabsBloc>().add(TogglePinTab(tab)),)	lib/navigation/view/custom_title_bar.dart:1101	-	-	-	-	-	-	-	-	-	not measured in this run
+h37	-	(onPressed: () => closePane(pane, context),)	lib/navigation/view/custom_title_bar.dart:1328	-	-	-	-	-	-	-	-	-	not measured in this run
+h38	-	(onPressed: () => closeTab(tab, context),)	lib/navigation/view/custom_title_bar.dart:1570	-	-	-	-	-	-	-	-	-	not measured in this run
+h39	-	(onPressed: () => closeTab(tab, context),)	lib/navigation/view/custom_title_bar.dart:1684	-	-	-	-	-	-	-	-	-	not measured in this run
+h40	-	(onPressed: () => closePane(slot.pane!, context),)	lib/navigation/view/custom_title_bar.dart:1689	-	-	-	-	-	-	-	-	-	not measured in this run
+h41	-	(required VoidCallback onPressed,)	lib/navigation/view/custom_title_bar.dart:1837	-	-	-	-	-	-	-	-	-	not measured in this run
+h42	-	(onPressed: onPressed,)	lib/navigation/view/custom_title_bar.dart:1847	-	-	-	-	-	-	-	-	-	not measured in this run
+h43	-	(required this.onPressed,)	lib/navigation/view/custom_title_bar.dart:2013	-	-	-	-	-	-	-	-	-	not measured in this run
+h44	-	(final VoidCallback onPressed;)	lib/navigation/view/custom_title_bar.dart:2017	-	-	-	-	-	-	-	-	-	not measured in this run
+h45	-	(onPressed: onPressed,)	lib/navigation/view/custom_title_bar.dart:2047	-	-	-	-	-	-	-	-	-	not measured in this run
+h46	-	(onPressed: onPressed,)	lib/navigation/view/custom_title_bar.dart:2109	-	-	-	-	-	-	-	-	-	not measured in this run
+h47	-	(onTap: _openIndexingSettings,)	lib/navigation/view/main_window_screen.dart:3606	-	-	-	-	-	-	-	-	-	not measured in this run
+h48	-	(onTap: _openErrorLogFile,)	lib/navigation/view/main_window_screen.dart:3614	-	-	-	-	-	-	-	-	-	not measured in this run
+h49	-	(onChanged: _onEffectiveDensityChanged,)	lib/navigation/view/main_window_screen.dart:4351	-	-	-	-	-	-	-	-	-	not measured in this run
+h50	-	(onChanged: _onPlatformBrightnessChanged,)	lib/navigation/view/main_window_screen.dart:4353	-	-	-	-	-	-	-	-	-	not measured in this run
+h51	-	(onDestinationSelected: (index) async {)	lib/navigation/view/main_window_screen.dart:4768	-	-	-	-	-	-	-	-	-	not measured in this run
+h52	-	(onTap: () => _onNavTap(context, index, currentScreen),)	lib/navigation/view/main_window_screen.dart:4814	-	-	-	-	-	-	-	-	-	not measured in this run
+h53	-	(onTap: () {)	lib/navigation/view/main_window_screen.dart:4835	-	-	-	-	-	-	-	-	-	not measured in this run
+h54	-	(final void Function(OpenedTab tab, int newIndex) onReorder;)	lib/navigation/view/reading_tab_strip.dart:104	-	-	-	-	-	-	-	-	-	not measured in this run
+h55	-	(required this.onReorder,)	lib/navigation/view/reading_tab_strip.dart:164	-	-	-	-	-	-	-	-	-	not measured in this run
+h56	-	(final selectionChanged = !identical(previous, _selectedTab(widget));)	lib/navigation/view/reading_tab_strip.dart:335	-	-	-	-	-	-	-	-	-	not measured in this run
+h57	-	(if (selectionChanged && previous != null) _refreshThumbnail(previous);)	lib/navigation/view/reading_tab_strip.dart:336	-	-	-	-	-	-	-	-	-	not measured in this run
+h58	-	(if (selectionChanged || widget.selectedIndex != oldWidget.selectedIndex) {)	lib/navigation/view/reading_tab_strip.dart:337	-	-	-	-	-	-	-	-	-	not measured in this run
+h59	-	(widget.onReorder(tab, target);)	lib/navigation/view/reading_tab_strip.dart:581	-	-	-	-	-	-	-	-	-	not measured in this run
+h60	-	(onAcceptWithDetails: (details) => _completeReorder(details.data),)	lib/navigation/view/reading_tab_strip.dart:604	-	-	-	-	-	-	-	-	-	not measured in this run
+h61	-	(onPressed: () => PluginNewTabPageRegistry.instance.open()	lib/navigation/view/reading_tabs_side_panel.dart:326	-	-	-	-	-	-	-	-	-	not measured in this run
+h62	-	(onPressed: () {)	lib/navigation/view/reading_tabs_side_panel.dart:368	-	-	-	-	-	-	-	-	-	not measured in this run
+h63	-	(onReorder: (tab, newIndex) =>)	lib/navigation/view/tab_context_menu.dart:114	-	-	-	-	-	-	-	-	-	not measured in this run
+h64	-	(onTap: () =>)	lib/navigation/view/tab_context_menu.dart:283	-	-	-	-	-	-	-	-	-	not measured in this run
+h65	-	(onTap: onCloseSelectedTabs,)	lib/navigation/view/tab_context_menu.dart:292	-	-	-	-	-	-	-	-	-	not measured in this run
+h66	-	(onTap: () => onCloseTab(tab),)	lib/navigation/view/tab_context_menu.dart:297	-	-	-	-	-	-	-	-	-	not measured in this run
+h67	-	(onTap: () => closeAllTabsWithHistory(context),)	lib/navigation/view/tab_context_menu.dart:301	-	-	-	-	-	-	-	-	-	not measured in this run
+h68	-	(onTap: () => closeOtherTabsConfirmed(context, tab, alsoKeep: group),)	lib/navigation/view/tab_context_menu.dart:305	-	-	-	-	-	-	-	-	-	not measured in this run
+h69	-	(onTap: () => closeTabsAfterWithHistory(context, tab),)	lib/navigation/view/tab_context_menu.dart:314	-	-	-	-	-	-	-	-	-	not measured in this run
+h70	-	(onTap: () {)	lib/navigation/view/tab_context_menu.dart:319	-	-	-	-	-	-	-	-	-	not measured in this run
+h71	-	(onTap: () => _moveTabsToNewWindow(context, tab, actionTabs),)	lib/navigation/view/tab_context_menu.dart:335	-	-	-	-	-	-	-	-	-	not measured in this run
+h72	-	(onTap: () => _moveTabsToExistingWindow()	lib/navigation/view/tab_context_menu.dart:348	-	-	-	-	-	-	-	-	-	not measured in this run
+h73	-	(onTap: () => unawaited(WindowOpener.current.openEmptyWindow()),)	lib/navigation/view/tab_context_menu.dart:360	-	-	-	-	-	-	-	-	-	not measured in this run
+h74	-	(onTap: () => unawaited()	lib/navigation/view/tab_context_menu.dart:366	-	-	-	-	-	-	-	-	-	not measured in this run
+h75	-	(onTap: () => context.read<TabsBloc>().add()	lib/navigation/view/tab_context_menu.dart:396	-	-	-	-	-	-	-	-	-	not measured in this run
+h76	-	(onTap: () => closePaneWithHistory(context, pane),)	lib/navigation/view/tab_context_menu.dart:416	-	-	-	-	-	-	-	-	-	not measured in this run
+h77	-	(onTap: () => context.read<TabsBloc>().add()	lib/navigation/view/tab_context_menu.dart:422	-	-	-	-	-	-	-	-	-	not measured in this run
+h78	-	(onTap: () => context.read<TabsBloc>().add(ExpandCombinedTab(tabIndex)),)	lib/navigation/view/tab_context_menu.dart:428	-	-	-	-	-	-	-	-	-	not measured in this run
+h79	-	(onTap: () => context.read<SettingsBloc>().add()	lib/navigation/view/tab_context_menu.dart:587	-	-	-	-	-	-	-	-	-	not measured in this run
+h80	-	(onTap: () {)	lib/navigation/view/tab_context_menu.dart:606	-	-	-	-	-	-	-	-	-	not measured in this run
+h81	-	(onPressed: () => onCloseTab(tab),)	lib/navigation/view/tab_context_menu.dart:620	-	-	-	-	-	-	-	-	-	not measured in this run
+h82	-	(onTap: () => _moveTabsToWorkspace(context, tabs, workspace.id),)	lib/navigation/view/tab_context_menu.dart:651	-	-	-	-	-	-	-	-	-	not measured in this run
+h83	-	(onPressed: () =>)	lib/navigation/view/tab_search_menu.dart:61	-	-	-	-	-	-	-	-	-	not measured in this run
+h84	-	(onTap: _entryActions[i],)	lib/navigation/view/tab_search_menu.dart:322	-	-	-	-	-	-	-	-	-	not measured in this run
+h85	-	(onTap: _entryActions[openTabs.length + i],)	lib/navigation/view/tab_search_menu.dart:342	-	-	-	-	-	-	-	-	-	not measured in this run
+h86	-	(onPressed: _openHistory,)	lib/navigation/view/tab_search_menu.dart:393	-	-	-	-	-	-	-	-	-	not measured in this run
+h87	-	(onPressed: action,)	lib/navigation/view/tab_search_menu.dart:460	-	-	-	-	-	-	-	-	-	not measured in this run
+h88	-	(final VoidCallback onTap;)	lib/navigation/view/tab_search_menu.dart:473	-	-	-	-	-	-	-	-	-	not measured in this run
+h89	-	(required this.onTap,)	lib/navigation/view/tab_search_menu.dart:482	-	-	-	-	-	-	-	-	-	not measured in this run
+h90	-	(onTap: onTap,)	lib/navigation/view/tab_search_menu.dart:506	-	-	-	-	-	-	-	-	-	not measured in this run
+h91	-	(? AppSurfaces.onSelectedRow(cs))	lib/navigation/view/tab_search_menu.dart:527	-	-	-	-	-	-	-	-	-	not measured in this run
+h92	-	(onPressed: onTrailing,)	lib/navigation/view/tab_search_menu.dart:539	-	-	-	-	-	-	-	-	-	not measured in this run
+h93	-	(final VoidCallback onPressed;)	lib/navigation/view/tab_visuals.dart:533	-	-	-	-	-	-	-	-	-	not measured in this run
+h94	-	(required this.onPressed,)	lib/navigation/view/tab_visuals.dart:540	-	-	-	-	-	-	-	-	-	not measured in this run
+h95	-	(onPressed: onPressed,)	lib/navigation/view/tab_visuals.dart:562	-	-	-	-	-	-	-	-	-	not measured in this run
+h96	-	(final VoidCallback onPressed;)	lib/navigation/view/tab_visuals.dart:577	-	-	-	-	-	-	-	-	-	not measured in this run
+h97	-	(required this.onPressed,)	lib/navigation/view/tab_visuals.dart:585	-	-	-	-	-	-	-	-	-	not measured in this run
+h98	-	(onPressed: onPressed,)	lib/navigation/view/tab_visuals.dart:599	-	-	-	-	-	-	-	-	-	not measured in this run
+h99	-	(onInvoke: (_) {)	lib/navigation/view/tab_visuals.dart:638	-	-	-	-	-	-	-	-	-	not measured in this run
+h100	-	(onTap: widget.onActivate,)	lib/navigation/view/tab_visuals.dart:650	-	-	-	-	-	-	-	-	-	not measured in this run
+h101	-	(/// והבחירה עצמה ב-onTap.)	lib/navigation/view/vertical_reading_tab_strip.dart:154	-	-	-	-	-	-	-	-	-	not measured in this run
+h102	-	(/// ה-onTap הכרחי ולא רק נוח: בלעדיו הגרירה המיידית היא היחידה בזירת המחוות)	lib/navigation/view/vertical_reading_tab_strip.dart:156	-	-	-	-	-	-	-	-	-	not measured in this run
+h103	-	(onTap: () {)	lib/navigation/view/vertical_reading_tab_strip.dart:175	-	-	-	-	-	-	-	-	-	not measured in this run
+h104	-	(onPressed: () => context.read<TabsBloc>().add()	lib/navigation/view/vertical_reading_tab_strip.dart:306	-	-	-	-	-	-	-	-	-	not measured in this run
+h105	-	(onPressed: onClose,)	lib/navigation/view/vertical_reading_tab_strip.dart:351	-	-	-	-	-	-	-	-	-	not measured in this run
+h106	-	(/// קורא ל-[onChanged] כשה-[AppDensity] של ה-Theme משתנה, פעם אחת לכל שינוי,)	lib/theme/app_density.dart:126	-	-	-	-	-	-	-	-	-	not measured in this run
+h107	-	(required this.onChanged,)	lib/theme/app_density.dart:136	-	-	-	-	-	-	-	-	-	not measured in this run
+h108	-	(final ValueChanged<AppDensity> onChanged;)	lib/theme/app_density.dart:140	-	-	-	-	-	-	-	-	-	not measured in this run
+h109	-	(if (mounted && _density == density) widget.onChanged(density);)	lib/theme/app_density.dart:158	-	-	-	-	-	-	-	-	-	not measured in this run
+h110	-	(static Color barButtonSelected(ColorScheme cs) =>)	lib/theme/app_surfaces.dart:121	-	-	-	-	-	-	-	-	-	not measured in this run
+h111	-	(static Color onSelectedRow(ColorScheme cs) => cs.onSecondaryContainer;)	lib/theme/app_surfaces.dart:131	-	-	-	-	-	-	-	-	-	not measured in this run
+h112	-	(case TourInteractionType.readerPositionChanged:)	lib/tour/bloc/tour_cubit.dart:354	-	-	-	-	-	-	-	-	-	not measured in this run
+h113	-	(readerPositionChanged,)	lib/tour/models/live_tip.dart:76	-	-	-	-	-	-	-	-	-	not measured in this run
+h114	-	(onPressed: onDismiss,)	lib/tour/widgets/live_tip_card.dart:61	-	-	-	-	-	-	-	-	-	not measured in this run
+h115	-	(onPressed: onDismiss,)	lib/tour/widgets/live_tip_card.dart:80	-	-	-	-	-	-	-	-	-	not measured in this run
+h116	-	(onPressed: onDismissAll,)	lib/tour/widgets/live_tip_card.dart:84	-	-	-	-	-	-	-	-	-	not measured in this run
+h117	-	(onTap: onDotTap != null ? () => onDotTap!(i) : null,)	lib/tour/widgets/tour_progress_dots.dart:34	-	-	-	-	-	-	-	-	-	not measured in this run
+h118	-	(onPressed: onSkip,)	lib/tour/widgets/tour_tooltip_card.dart:139	-	-	-	-	-	-	-	-	-	not measured in this run
+h119	-	(onPressed: onToggleAutoPlay,)	lib/tour/widgets/tour_tooltip_card.dart:151	-	-	-	-	-	-	-	-	-	not measured in this run
+h120	-	(onPressed: onNext,)	lib/tour/widgets/tour_tooltip_card.dart:173	-	-	-	-	-	-	-	-	-	not measured in this run
+h121	-	(final VoidCallback onPressed;)	lib/tour/widgets/tour_tooltip_card.dart:191	-	-	-	-	-	-	-	-	-	not measured in this run
+h122	-	(required this.onPressed,)	lib/tour/widgets/tour_tooltip_card.dart:196	-	-	-	-	-	-	-	-	-	not measured in this run
+h123	-	(onPressed: onPressed,)	lib/tour/widgets/tour_tooltip_card.dart:201	-	-	-	-	-	-	-	-	-	not measured in this run
+h124	-	(final VoidCallback onPressed;)	lib/work_status/work_status_item.dart:14	-	-	-	-	-	-	-	-	-	not measured in this run
+h125	-	(required this.onPressed,)	lib/work_status/work_status_item.dart:21	-	-	-	-	-	-	-	-	-	not measured in this run
+h126	-	(onPressed == other.onPressed;)	lib/work_status/work_status_item.dart:33	-	-	-	-	-	-	-	-	-	not measured in this run
+h127	-	(int get hashCode => Object.hash(label, icon, tooltip, emphasized, onPressed);)	lib/work_status/work_status_item.dart:36	-	-	-	-	-	-	-	-	-	not measured in this run
+h128	-	(final VoidCallback? onTap;)	lib/work_status/work_status_item.dart:48	-	-	-	-	-	-	-	-	-	not measured in this run
+h129	-	(this.onTap,)	lib/work_status/work_status_item.dart:75	-	-	-	-	-	-	-	-	-	not measured in this run
+h130	-	(onTap == other.onTap &&)	lib/work_status/work_status_item.dart:94	-	-	-	-	-	-	-	-	-	not measured in this run
+h131	-	(onTap.hashCode ^)	lib/work_status/work_status_item.dart:109	-	-	-	-	-	-	-	-	-	not measured in this run
+h132	-	(onPressed: () {)	lib/work_status/work_status_overlay.dart:119	-	-	-	-	-	-	-	-	-	not measured in this run
+h133	-	(onTap: item.onTap,)	lib/work_status/work_status_overlay.dart:162	-	-	-	-	-	-	-	-	-	not measured in this run
+h134	-	(onTap: item.onTap,)	lib/work_status/work_status_overlay.dart:289	-	-	-	-	-	-	-	-	-	not measured in this run
+h135	-	(onPressed: () => setState(() => _expanded = !_expanded),)	lib/work_status/work_status_overlay.dart:340	-	-	-	-	-	-	-	-	-	not measured in this run
+h136	-	(onPressed: action.onPressed,)	lib/work_status/work_status_overlay.dart:417	-	-	-	-	-	-	-	-	-	not measured in this run
+h137	-	(onPressed: action.onPressed,)	lib/work_status/work_status_overlay.dart:423	-	-	-	-	-	-	-	-	-	not measured in this run
+h138	-	(onPressed: () => context.read<WorkStatusCubit>().expand(item.id),)	lib/work_status/work_status_title_chips.dart:83	-	-	-	-	-	-	-	-	-	not measured in this run
+t1	שורת הכותרת	הצג היסטוריה	lib/navigation/view/custom_title_bar.dart:514	click	showDialogUntilTornDown(HistoryDialog)	140 / -	140 / -	85 / -	4685	n/a	1129 / -	-	fine (normal, 1 launch x5 samples; weak not taken): within budget on normal
+t2	שורת הכותרת	הצג סימניות	lib/navigation/view/custom_title_bar.dart:529	click	showDialogUntilTornDown(BookmarksDialog)	80 / -	80 / -	35 / -	2038	n/a	1110 / -	-	fine (normal, 1 launch); bookmarks TOC read is btn-toc (#8160)
+t3	שורת הכותרת	החלף שולחן עבודה	lib/navigation/view/custom_title_bar.dart:535,1097	click	FlushHistory + WorkspaceSwitcherDialog	85 / -	85 / -	46 / -	5395	n/a	1321 / -	-	fine (normal, 1 launch); FlushHistory at open = next (needs measurement)
+t4	שורת הכותרת	הגדרות תצוגת הספרים	lib/navigation/view/custom_title_bar.dart:937 (in AppDragToMoveArea :940)	click	GestureDetector onDoubleTap holds the tap kDoubleTapTimeout -> onPressed -> _toggleReadingSettingsPanel (root setState) -> ContextOverlayPanel	base cold 112 / 100; after 91 / 201	base 518 / 1006; after 154 / 431	base 82.9 / 506; after 57.9 / 226	8335 = 8335	n/a	base 1134 / 741; after 1054 / 1107	-	FIXED perf/title-settings-click-btn-launch2: drag area behind the button (Stack), -364 ms normal / -575 ms weak (cold content median, 5/3 launches)
+hA1	-	window close (X / Alt+F4 / last window)	lib/main.dart:1806	click on system close	AppWindowListener via setPreventClose -> quitFromLastViewWindow (flush, prompts)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA2	-	AppLifecycleListener onPause	lib/main.dart:1266	app pause (mobile)	StartupCrashCounter.markStable	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA3	-	NavRailItem ספרייה/איתור/עיון/חיפוש/כלים/הרחבות/הגדרות (tooltip = shortcut)	lib/navigation/view/main_window_screen.dart:4815	click	_onNavTap -> toggle launcher (setState) / _handleSearchTabOpen / _handleFindRefOpen / NavigationBloc.NavigateToScreen -> listener _handleNavigationChange -> setState + animateToPage	-	-	-	-	-	-	-	not measured (code read, 00-B): כלים/הרחבות: setState at root; חיפוש/איתור: root setState in same frame as dialog push
+hA4	-	pinned tool / plugin rail item (tool label)	lib/navigation/view/main_window_screen.dart:4836	click	_closeToolsLauncher + openToolTabById	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA5	-	NavigationBar destinations (mobile/narrow)	lib/navigation/view/main_window_screen.dart:4769	tap	_onBarNavTap -> _onNavTap or openToolTabById	-	-	-	-	-	-	-	not measured (code read, 00-B): same as rail
+hA6	-	Listener on title bar	lib/navigation/view/main_window_screen.dart:4157	pointer down anywhere on title bar	_closeToolsLauncher (no-op when closed)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA7	-	CustomTitleBar reading-settings button (הגדרות תצוגת הספרים)	lib/navigation/view/main_window_screen.dart:4159	click	_toggleReadingSettingsPanel -> setState whole screen	-	-	-	-	-	-	-	not measured (code read, 00-B): root setState
+hA8	-	reading settings overlay close/scrim	lib/navigation/view/main_window_screen.dart:4320	click	_toggleReadingSettingsPanel	-	-	-	-	-	-	-	not measured (code read, 00-B): root setState
+hA9	-	tools launcher scrim/close	lib/navigation/view/main_window_screen.dart:2398	click	_closeToolsLauncher -> setState	-	-	-	-	-	-	-	not measured (code read, 00-B): root setState
+hA10	-	tools launcher tool tile	lib/navigation/view/main_window_screen.dart:2411	click	_closeToolsLauncher (setState) + openToolTab	-	-	-	-	-	-	-	not measured (code read, 00-B): root setState + tab open in same frame
+hA11	-	KeyboardShortcuts find-ref (key-shortcut-open-find-ref)	lib/navigation/view/main_window_screen.dart:4130	shortcut	_handleFindRefOpen -> pop overlays, setState, showDialog FindRefDialog	-	-	-	-	-	-	-	not measured (code read, 00-B): root setState
+hA12	-	KeyboardShortcuts new search (key-shortcut-open-new-search)	lib/navigation/view/main_window_screen.dart:4131	shortcut	_handleSearchTabOpen -> setState, showDialog SearchDialog	-	-	-	-	-	-	-	not measured (code read, 00-B): root setState
+hA13	-	ReadingScreen onFindRefRequested	lib/navigation/view/main_window_screen.dart:4082	click/shortcut inside reader	_handleFindRefOpen	-	-	-	-	-	-	-	not measured (code read, 00-B): root setState
+hA14	-	PopScope (Android back)	lib/navigation/view/main_window_screen.dart:4136	back key	_handleAndroidBackPress: exit fullscreen / close launcher / close panel / to library / double-back exit	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA15	-	indexing status: pause/resume	lib/navigation/view/main_window_screen.dart:3598	click	IndexingBloc Pause/ResumeIndexing	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA16	-	indexing status: economy toggle	lib/navigation/view/main_window_screen.dart:3601	click	SettingsBloc UpdateIndexingResourceMode	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA17	-	indexing status item	lib/navigation/view/main_window_screen.dart:3608	click	_openIndexingSettings -> openTab(library) + NavigateToScreen(settings)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA18	-	snack "indexing completed with failures"	lib/navigation/view/main_window_screen.dart:3616	click	_openErrorLogFile: safer-mode password, ensureExists (sync IO), open file manager	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA19	-	library update: retry	lib/navigation/view/main_window_screen.dart:3632	click	RetryLibraryUpdate	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA20	-	library update: choose delta	lib/navigation/view/main_window_screen.dart:3635	click	ConfirmHeavyDelta	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA21	-	library update: full download	lib/navigation/view/main_window_screen.dart:3638	click	ConfirmFullDownload	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA22	-	semantic model status: cancel	lib/navigation/view/main_window_screen.dart:722	click	SemanticSearchRepository.cancelDownload	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA23	-	semantic model status: retry	lib/navigation/view/main_window_screen.dart:724	click	enableAndDownload	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA24	-	dialog "נדרשת הורדה מלאה" / "הורד עדכון מלא" / "המשך עם הנוכחי"	lib/navigation/view/main_window_screen.dart:1363	click	Confirm/DeclineFullDownload	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA25	-	dialog "נדרש איפוס אינדקס": "אפס ועדכן" / "אחר כך"	lib/navigation/view/main_window_screen.dart:1532	click	clearIndex then StartIndexing	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA26	-	mirror update confirm dialog	lib/navigation/view/main_window_screen.dart:1153	click	returns bool to coordinator	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA27	-	PluginInstallScreen (install/cancel, barrier)	lib/navigation/view/main_window_screen.dart:1685	click	ConfirmPluginInstall / CancelPluginInstall	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA28	-	dev PluginInstallScreen onConfirm/onCancel 1727	lib/navigation/view/main_window_screen.dart:1718	click	ConfirmDevPluginInstall / LoadPlugins	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA29	-	"התוסף כבר קיים": "התקן מחדש"/"ביטול"	lib/navigation/view/main_window_screen.dart:1734	click	InstallPluginRequested(force) / PluginOverwriteDeclined	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA30	-	"נמצא תוסף ישן באותו שם": "הסר את הישן"/"השאר"	lib/navigation/view/main_window_screen.dart:1756	click	UninstallPluginRequested xN / LoadPlugins	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hA31	-	tour overlay onStepChanged / onNext 2781	lib/navigation/view/main_window_screen.dart:2780	click (tour next)	_handleTourStepChanged: navigation, dialogs, 4-6 post-frame markNeedsBuild	-	-	-	-	-	-	-	not measured (code read, 00-B): only during tour
+hA32	-	OS fullscreen (F11) / maximize / restore / resize 1304,1313,1330	lib/navigation/view/main_window_screen.dart:1297	window action	WindowFullscreenCubit.set / FocusRepository.scheduleRestore(Debounced) / plugin focus restore	-	-	-	-	-	-	-	not measured (code read, 00-B): resize path is debounced
+hA33	-	external activation (otzaria:// link, Jump List item, library search deep link 1645)	lib/navigation/view/main_window_screen.dart:1575	click outside app / paste link	parse -> await raise window -> _dispatchExternalUriAction	-	-	-	-	-	-	-	not measured (code read, 00-B): ShowInfo 1957 awaits AppInfoService.collect before any visible reaction (needs measurement)
+hB34	-	מזער (in fullscreen)	custom_title_bar.dart:430	click caption	await toggleFullscreen(false), then window.minimize()	-	-	-	-	-	-	-	not measured (code read, 00-B): sequential awaits, which the order requires; -
+hB35	-	הצג היסטוריה ({shortcut})	custom_title_bar.dart:514	click	showDialogUntilTornDown(HistoryDialog)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB36	-	הצג סימניות ({shortcut})	custom_title_bar.dart:529	click	showDialogUntilTornDown(BookmarksDialog)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB37	-	החלף שולחן עבודה ({shortcut}) [· נוכחי: name] (icon or pill)	custom_title_bar.dart:535 / :2103 / :2165	click	HistoryBloc.add(FlushHistory) + WorkspaceSwitcherDialog	-	-	-	-	-	-	-	not measured (code read, 00-B): FlushHistory writes pending snapshots to disk while the dialog opens (needs measurement)
+hB38	-	tab strip MouseRegion	custom_title_bar.dart:793/794	hover enter/exit	sets the flag; on exit with pinned widths, setState	-	-	-	-	-	-	-	not measured (code read, 00-B): setState at bar level rebuilds the whole title bar
+hB39	-	empty strip area	custom_title_bar.dart:803	drag	_hitTestTab (full-view hit test), then startDragging	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB40	-	empty strip area	custom_title_bar.dart:820-822 / :890-891	double click	await isMaximized(), then maximize/unmaximize	-	-	-	-	-	-	-	not measured (code read, 00-B): 2 platform round-trips; recognizer rejects pointers on tabs (no tab delay)
+hB41	-	strip above an open dialog	custom_title_bar.dart:876	drag	_isOverTabBehindDialog, then startDragging	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB42	-	כרטיסייה חדשה	custom_title_bar.dart:919	click	PluginNewTabPageRegistry.open	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB43	-	הגדרות תצוגת הספרים	custom_title_bar.dart:937	click	onReadingSettingsPressed ?? showReadingSettingsDialog	-	-	-	-	-	-	-	not measured (code read, 00-B): wrapped (:940) in AppDragToMoveArea, whose onDoubleTap holds the arena, so the tap and ripple fire about 300 ms late on desktop
+hB44	-	מסך מלא (phone)	custom_title_bar.dart:968	tap	toggleFullscreen(true)	-	-	-	-	-	-	-	not measured (code read, 00-B): - (no drag area on phone)
+hB45	-	עוד פעולות menu: היסטוריה / סימניות / החלף שולחן עבודה / הגדרות תצוגת הספרים / מסך מלא	custom_title_bar.dart:1032-1058	tap, menu item	onSelected runs the action	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB46	-	מסך מלא / צא ממסך מלא	custom_title_bar.dart:1118	click caption	await toggleFullscreen	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB47	-	בטל הצמדה (pin icon)	custom_title_bar.dart:1136	click	TogglePinTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB48	-	סגור חלונית (split-pane X)	custom_title_bar.dart:1373	click	closePaneWithHistory: await confirmCloseTabs, AddHistory, ClosePane	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB49	-	סגור כרטיסייה (ctrl+w)	custom_title_bar.dart:1609	click X	closeTab: pin widths, closeTabWithHistory	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB50	-	hover X (סגור כרטיסייה / סגור חלונית)	custom_title_bar.dart:1724/1729	click	closeTab / closePane	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB51	-	tab MouseRegion	custom_title_bar.dart:1682/1691/1698	hover	_hoveredTab ValueNotifier; per-tab _HoverSelector rebuilds only the changed tabs	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB52	-	tab context menu	custom_title_bar.dart:1266/1657	right click	buildTabContextMenuEntries	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB53	-	tab	custom_title_bar.dart:1920	mouse down	middle: close; left: _hitTestCloseButton (full-view hit test), applyTabSelectionClick, pending selection	-	-	-	-	-	-	-	not measured (code read, 00-B): extra whole-view hit test per press
+hB54	-	tab	custom_title_bar.dart:1904	mouse up	microtask, then SetCurrentTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB55	-	tab	custom_title_bar.dart:1952	Enter/Space/screen reader	_activateTab, then SetCurrentTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB56	-	DragTarget	reading_tab_strip.dart:594-609	drag over/drop	_updateDragPosition / _completeReorder, then MoveTab or DetachPane	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB57	-	strip Listener	reading_tab_strip.dart:614-624	mouse down/move/up	short-click bookkeeping	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB58	-	tab	reading_tab_strip.dart:675/1534	short mouse gesture (won before threshold)	onShortDropInPlace, then activateTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB59	-	tab	reading_tab_strip.dart:1141-1170	drag start/end/cancel	crossWindowDrag.begin/end; _buildPreview captures 2 images	-	-	-	-	-	-	-	not measured (code read, 00-B): only on drag; -
+hB60	-	tab (touch)	reading_tab_strip.dart:1147	long press without move	openContextMenuWithin	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB61	-	Esc during drag	reading_tab_strip.dart:918	key	_cancelDrag	-	-	-	-	-	-	-	not measured (code read, 00-B): registered only while dragging; -
+hB62	-	side column	reading_tabs_side_panel.dart:190/196	hover enter/exit	Timer(animNormal), then setState(_hoverExpanded)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB63	-	column resize handle	reading_tabs_side_panel.dart:300-302	drag	_draggingWidth notifier; on end UpdateReadingTabsColumnWidth	-	-	-	-	-	-	-	not measured (code read, 00-B): relayouts the reading area every delta (inherent)
+hB64	-	כרטיסייה חדשה	reading_tabs_side_panel.dart:326	click	PluginNewTabPageRegistry.open	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB65	-	כווץ / הרחב את עמודת הכרטיסיות	reading_tabs_side_panel.dart:368	click	local setState + UpdateReadingTabsColumnCollapsed	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB66	-	הצמד / בטל הצמדת כרטיסייה	tab_context_menu.dart:283	menu item	TogglePinTab(group)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB67	-	סגור {count} כרטיסיות / סגור	tab_context_menu.dart:292 / :297	menu item	onCloseSelectedTabs / onCloseTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB68	-	סגור הכל	tab_context_menu.dart:301	menu item	await confirm, AddHistoryForTabs, CloseAllTabs	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB69	-	סגור את האחרים	tab_context_menu.dart:305	menu item	await confirm, CloseOtherTabs	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB70	-	סגור כרטיסיות משמאל / מימין / שמתחת	tab_context_menu.dart:314	menu item	closeTabsAfterWithHistory	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB71	-	שיכפול	tab_context_menu.dart:319	menu item	CloneTab / _duplicateTabs / plugin clone	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB72	-	העבר לחלון חדש	tab_context_menu.dart:335	menu item	await canOpenAnotherWindow, confirm, openWindow (up to 20 s), then remove tabs	-	-	-	-	-	-	-	not measured (code read, 00-B): no visible reaction until the platform calls return (needs measurement)
+hB73	-	העבר לחלון קיים, then peer	tab_context_menu.dart:348	submenu item	confirm, sendTabToWindow per tab (sequential awaits)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB74	-	חלון חדש	tab_context_menu.dart:360	menu item	WindowOpener.openEmptyWindow	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB75	-	יציאה מכל החלונות	tab_context_menu.dart:366	menu item	AppQuit.quitAll	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB76	-	הצג לצד, then tab	tab_context_menu.dart:396	submenu item	CreateCombinedTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB77	-	סגור חלונית / החלף צדדים / חזרה לתצוגה רגילה	tab_context_menu.dart:416 / :422 / :428	menu item	ClosePane / SwapSideBySideTabs / ExpandCombinedTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB78	-	הצג כרטיסיות למעלה / בצד	tab_context_menu.dart:592	menu item	UpdateReadingTabsPlacement	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB79	-	כרטיסיות פתוחות, then a tab / סגור	tab_context_menu.dart:611 / :625	submenu item	SetCurrentTab / onCloseTab (list refreshes from the TabsBloc stream)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB80	-	העבר לשולחן עבודה, then name	tab_context_menu.dart:656	submenu item	confirm, MoveTabsToWorkspace	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB81	-	strip reorder / short drop / drag start	tab_context_menu.dart:114/120/132	drag	MoveTab / SetCurrentTab / crossWindowDrag.begin	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB82	-	חיפוש כרטיסיות ({shortcut})	tab_search_menu.dart:61	click / shortcut	showTabSearchMenu (toggle the PopupRoute)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB83	-	search field	tab_search_menu.dart:202	typing	setState(_query), whole panel refilters	-	-	-	-	-	-	-	not measured (code read, 00-B): minor
+hB84	-	search field	tab_search_menu.dart:240	arrows / Enter	highlight / _activateHighlighted	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB85	-	row / סגור כרטיסייה	tab_search_menu.dart:338 / :341	click	SetCurrentTab + pop / closeTabWithHistory	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB86	-	נקה את הרשימה	tab_search_menu.dart:349	click	ClearRecentlyClosedTabs	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB87	-	closed row / שחזר כרטיסייה	tab_search_menu.dart:359-362	click	RestoreClosedTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB88	-	הצג את כל ההיסטוריה	tab_search_menu.dart:409	click	pop + HistoryDialog	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB89	-	thumbnail preview	tab_thumbnail_tooltip.dart:126	mouse down	onActivate, then SetCurrentTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB90	-	TabCloseButton / TabPinButton	tab_visuals.dart:562 / :599	click	onPressed	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB91	-	tab	tab_visuals.dart:638	Enter/Space	ActivateIntent, then onActivate	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB92	-	row	vertical_reading_tab_strip.dart:133/134	hover	StatefulBuilder local setState	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB93	-	row	vertical_reading_tab_strip.dart:166	mouse down	middle: close; left: applyTabSelectionClick	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB94	-	row	vertical_reading_tab_strip.dart:175 / :186	click / Enter	_activate, then SetCurrentTab	-	-	-	-	-	-	-	not measured (code read, 00-B): single onTap, no double-tap; -
+hB95	-	X / בטל הצמדה	vertical_reading_tab_strip.dart:144 / :306	click	_closeTab / TogglePinTab	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hB96	-	row	vertical_reading_tab_strip.dart:121	right click	buildTabContextMenuEntries(isVertical)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC97	-	caption empty area (drag)	app_drag_to_move_area.dart:29	pan on title bar	startDragging (channel / PostMessage SC_MOVE)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC98	-	caption empty area (double-click)	app_drag_to_move_area.dart:30	double-click title bar	await isMaximized → maximize/unmaximize	-	-	-	-	-	-	-	not measured (code read, 00-B): Intended double-tap. Holds the arena, so a click-to-dismiss over a dialog barrier waits ~300ms. Serial query before acting (2 round-trips).
+hC99	-	top resize edge (Dart window)	app_virtual_window_frame.dart:75	pan on top 4px	startResizing → PostMessage WM_NCLBUTTONDOWN	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC100	-	top edge double-click	app_virtual_window_frame.dart:76	double-click top edge	maximizeVertically	-	-	-	-	-	-	-	not measured (code read, 00-B): - (no competing tap)
+hC101	-	minimize (tips.minimize, label from caller)	app_window_caption.dart:161	click	widget.onMinimize ?? window.minimize	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC102	-	maximize / restore (tips.maximize/restore)	app_window_caption.dart:121/129/135	click, or runner HTMAXBUTTON → snap_layouts.dart:268	maximize/unmaximize → stateChanges → frame cb → isMaximized → setState(caption)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC103	-	close (tips.close)	app_window_caption.dart:169	click	window.close → main: onWindowClose flow; Dart window: ViewWindowCloseFlow.run	-	-	-	-	-	-	-	not measured (code read, 00-B): Dart window: see Candidate 1
+hC104	-	AppCaptionIconButton (e.g. fullscreen; tooltip from caller)	app_window_caption.dart:250	tap	widget.onPressed	-	-	-	-	-	-	-	not measured (code read, 00-B): - (onTap only, no double-tap)
+hC105	-	maximize via Win11 snap button	snap_layouts.dart:259-268	runner channel 'maximizeButton'	_setState hover/pressed; clicked → onPressed	-	-	-	-	-	-	-	not measured (code read, 00-B): per-frame probe cost (Candidate 3)
+hC106	-	'צא ממסך מלא'	window_fullscreen_top_bar.dart:40	BarButton in top bar	FullscreenHelper.toggleFullscreen(false)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC107	-	'מסך מלא' (mobile)	window_fullscreen_top_bar.dart:122	toolbar action	FullscreenHelper.toggleFullscreen(true)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC108	-	fullscreen hint snack	window_fullscreen_top_bar.dart:69	auto-hide entered	Settings get/set + UiSnack once	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC109	-	'הגדרות…'	mac_menu_bar.dart:77	macOS menu	_navigate(Screen.settings)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC110	-	'ספרייה' / 'עיון' / 'חיפוש'	mac_menu_bar.dart:121/126/131	macOS menu	pop overlays → NavigateToScreen (+library focus)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC111	-	'כלים'	mac_menu_bar.dart:136	macOS menu	ToolsLauncherController.open	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC112	-	'סימניות' / 'היסטוריה'	mac_menu_bar.dart:146/151	macOS menu	showDialogUntilTornDown	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC113	-	'בטל','בצע שוב','גזור','העתק','הדבק','בחר הכל'	mac_menu_bar.dart:252	macOS Edit menu	Actions.maybeInvoke on primaryFocus	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC114	-	tab drag start	cross_window_tab_drag.dart:119	onDragStarted (tab_context_menu.dart:134)	canTransfer (sync full tab build) + beginTabDrag + 60ms poll timer	-	-	-	-	-	-	-	not measured (code read, 00-B): Candidate 2
+hC115	-	tab drag snapshot	cross_window_tab_drag.dart:166	onTabSnapshot	toByteData rawRgba (≤4.8MB) → visible-pixel scan → setTabDragImage channel	-	-	-	-	-	-	-	not measured (code read, 00-B): runs on every drag, also in-strip reorders; needs measurement
+hC116	-	tear-out threshold	cross_window_tab_drag.dart:320	onTearOutChanged	setTabDragOutsideStrip channel	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC117	-	drag end	cross_window_tab_drag.dart:226	onDragFinishedAnywhere	cancel timer, freeze/end preview	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC118	-	drop outside window	cross_window_tab_drag.dart:547	onDroppedOutside	windowAtCursor → confirm → transfer to peer or openWindow	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC119	-	drop into another window	in_process_tab_drop.dart:349	runner/peer transfer	receiveTransferredTab → NavigateToScreen(reading) → raise/focus	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC120	-	any pointer down in Dart window	view_window_scope.dart:136	Listener	AppWindowKeys.activateWindow	-	-	-	-	-	-	-	not measured (code read, 00-B): - (O(1))
+hC121	-	system close / Alt+F4 of Dart window	view_window_registry.dart:161	native close request	entry.requestClose → ViewWindowCloseFlow.run	-	-	-	-	-	-	-	not measured (code read, 00-B): Candidate 1
+hC122	-	new empty window	view_window_opener.dart:279	menu/shortcut (caller outside)	openWindow → DB delete → placement → registry.open → wait first frame → reveal	-	-	-	-	-	-	-	not measured (code read, 00-B): Candidate 5
+hC123	-	reopen closed window (Ctrl+Shift+T)	view_window_opener.dart:321	shortcut/menu	load closed list (DB) → restore main or open session	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hC124	-	Dock click with no window	cocoa_view_window_native.dart:77	macOS runner	reopenFromDock	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD125	-	Enter / NumpadEnter (global key handler)	tour_overlay_screen.dart:108	keyboard while tour step shown	_handleEnterKey → _advance → widget.onNext(step) or TourCubit.next → emit	-	-	-	-	-	-	-	not measured (code read, 00-B): - (on last step next→complete awaits settings write first)
+hD126	-	"הבא" / "בוא נתחיל" / "אני מוכן" / "סגור"	tour_overlay_screen.dart:226 / tour_tooltip_card.dart:160	tour card button	_advance → onNext (main_window_screen) or cubit.next → emit currentIndex+1; last step → complete()	-	-	-	-	-	-	-	not measured (code read, 00-B): last step: await Settings.setValue before emit (tour_cubit.dart:269-270)
+hD127	-	"דלג על הסיור" / "דלג — אגלה לבד" / "ביטול"	tour_overlay_screen.dart:227 / tour_tooltip_card.dart:130	tour card button	TourCubit.skip → cancel autoplay → await Settings.setValue → emit inactive	-	-	-	-	-	-	-	not measured (code read, 00-B): overlay removal waits for settings write (tour_cubit.dart:260)
+hD128	-	tooltip "הצגה אוטומטית — מעבר אוטומטי בין השלבים כל 4 שניות" / "עצור הצגה אוטומטית"	tour_overlay_screen.dart:228 / tour_tooltip_card.dart:147	tour card icon button	toggleAutoPlay → emit + Timer.periodic(4s, next)	-	-	-	-	-	-	-	not measured (code read, 00-B): - (timer cancelled on skip/complete/goToStep/close)
+hD129	-	dot, semantics "שלב N מתוך M"	tour_overlay_screen.dart:230 / tour_progress_dots.dart:213	tour progress dot InkWell	progressSteps (filters list) → indexWhere → goToStep → emit	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD130	-	"סגור" (tooltip) / "הבנתי"	tour_overlay_screen.dart:487 / live_tip_card.dart:60,77	live tip card	dismissLiveTip → emit → _persistResolvedTips (sync settings read+write, after emit)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD131	-	"אל תציג טיפים נוספים"	tour_overlay_screen.dart:488 / live_tip_card.dart:82	live tip card	dismissAllLiveTips → emit → persist	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD132	-	tooltip "כווץ לשורת הכותרת" / "סגור" / item.closeTooltip	work_status_overlay.dart:106-122	work-status card X	cubit.dismiss() (collapse chip items + isDismissed) or cubit.hide()	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD133	-	(item title/message; e.g. "לחץ לניסיון חוזר")	work_status_overlay.dart:162	single-item card body InkWell	item.onTap (retry update / open indexing settings)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD134	-	(item row)	work_status_overlay.dart:289	multi-item row InkWell	item.onTap	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD135	-	tooltip "הרחב" / "כווץ"	work_status_overlay.dart:329-340	row chevron	local setState(_expanded)	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD136	-	action labels e.g. "עדכון דלתא", "הורדה מלאה", pause/economy toggles	work_status_overlay.dart:413-423	action buttons in card	action.onPressed → bloc event	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD137	-	tooltip "<title>: <message>. לחץ להצגת הכרטיס"	work_status_title_chips.dart:83	title-bar chip	cubit.expand(id) → emit	-	-	-	-	-	-	-	not measured (code read, 00-B): -
+hD138	-	(no label) any Tab/arrow key, any pointer-down	app_focus_ring.dart:76 / :106	global input hooks	flip ValueNotifier + markNeedsBuild on focused button	-	-	-	-	-	-	-	not measured (code read, 00-B): - (cheap, but permanent global hooks)
