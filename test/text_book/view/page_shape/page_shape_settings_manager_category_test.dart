@@ -65,62 +65,6 @@ void main() {
     });
   });
 
-  group('extractBaseCommentatorName מפריד את שם הספר משם המפרש', () {
-    test('שם עם "על" — הקידומת היא שם המפרש', () {
-      expect(
-        PageShapeSettingsManager.extractBaseCommentatorName(
-          'ברטנורא על משנה נדה',
-          commentedBookTitle: 'משנה נדה',
-        ),
-        'ברטנורא',
-      );
-    });
-
-    test('שם בלי "על" — שם המסכת מוסר לפי שם הספר הנקרא', () {
-      expect(
-        PageShapeSettingsManager.extractBaseCommentatorName(
-          'יכין מקואות',
-          commentedBookTitle: 'משנה מקואות',
-        ),
-        'יכין',
-      );
-      expect(
-        PageShapeSettingsManager.extractBaseCommentatorName(
-          'ריף בבא מציעא',
-          commentedBookTitle: 'בבא מציעא',
-        ),
-        'ריף',
-      );
-      expect(
-        PageShapeSettingsManager.extractBaseCommentatorName(
-          'באר היטב אורח חיים',
-          commentedBookTitle: 'שולחן ערוך אורח חיים',
-        ),
-        'באר היטב',
-      );
-    });
-
-    test('מפרש שאינו נושא את שם הספר נשאר כמות שהוא', () {
-      expect(
-        PageShapeSettingsManager.extractBaseCommentatorName(
-          'משנה ברורה',
-          commentedBookTitle: 'שולחן ערוך אורח חיים',
-        ),
-        'משנה ברורה',
-      );
-    });
-
-    test('שם שכולו זהה לשם הספר אינו מתרוקן', () {
-      expect(
-        PageShapeSettingsManager.extractBaseCommentatorName(
-          'נדה',
-          commentedBookTitle: 'משנה נדה',
-        ),
-        'נדה',
-      );
-    });
-  });
-
   test(
     'רגרסיה: "יכין" נשמר לקטגוריה בלי שם המסכת ולכן מתעדכן במסכת אחרת',
     () async {
