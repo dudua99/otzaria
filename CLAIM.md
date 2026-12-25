@@ -7,3 +7,4 @@ done so far:
 - related tests branch 79/0/0, base 74/0/0; analyze/format/ui_lint clean
 next: conflicts vs open PRs, real-app shots (SHOTS.md), prbody/8173-fix
 heartbeat: 2026-12-25T08:17:18Z
+done: prbody/8173-fix c1d15e121 (branch fix/semantic-offline-buttons-8173 @ 63f83f4a3) 2026-12-25T08:18:14Z
