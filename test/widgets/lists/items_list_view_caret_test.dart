@@ -76,8 +76,9 @@ void main() {
       (w) => w is ValueListenableBuilder<int>,
     );
     expect(focused, findsWidgets);
-    final notifier = (tester.widget(focused.first) as ValueListenableBuilder<int>)
-        .valueListenable;
+    final notifier = (tester.widget(
+      focused.first,
+    ) as ValueListenableBuilder<int>).valueListenable;
     expect(notifier.value, isNot(-1));
 
     controller(tester).selection = const TextSelection.collapsed(offset: 1);
