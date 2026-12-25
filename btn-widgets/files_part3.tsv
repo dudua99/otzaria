@@ -1,0 +1,48 @@
+lib/widgets/controls/app_icon_button.dart	133	yes	-
+lib/widgets/controls/contained_tooltip.dart	41	yes	- (tooltipRepeatsLabel regex replaceAll x2 per build of callers, e.g. status_chip:82; trivial)
+lib/widgets/controls/status_chip.dart	95	yes	-
+lib/widgets/dialogs/app_dialog_frame.dart	363	yes	- (uses MediaQuery.sizeOf via WindowClass; _MoreBelowLine setState only on change)
+lib/widgets/dialogs/blocking_progress_dialog.dart	129	yes	-
+lib/widgets/dialogs/details_info_section.dart	239	yes	-
+lib/widgets/dialogs/dialogs_exports.dart	40	yes	-
+lib/widgets/dialogs/password_dialog.dart	21	yes	-
+lib/widgets/feedback/app_future_builder.dart	54	yes	-
+lib/widgets/feedback/edge_scrollbar_behavior.dart	67	yes	minor: :55-66 _isTextFieldScrollable walks ancestors up to nearest Scrollable (whole depth for top-level lists) on every buildScrollbar call (every Scrollable build, desktop); cheap per call, low value
+lib/widgets/feedback/otzaria_empty_state.dart	220	yes	-
+lib/widgets/feedback/scrollbar_target_label.dart	108	yes	minor: :62 MediaQuery.of(context).size in overlay label builder (sizeOf would do); entry rebuilt only while label shown, negligible
+lib/widgets/layout/app_card.dart	228	yes	-
+lib/widgets/layout/commentators_filter_screen.dart	25	yes	-
+lib/widgets/layout/floating_panel.dart	50	yes	-
+lib/widgets/layout/reading_area_width.dart	17	yes	-
+lib/widgets/layout/side_pane_specs.dart	155	yes	-
+lib/widgets/layout/tool_scaffold.dart	100	yes	-
+lib/widgets/lists/items_list_view.dart	680	yes	CAND: :423-428 controller listener calls setState on EVERY controller notification (caret move, selection, focus click), not only text change -> full build: O(n) re-rank (_rankedEntries) + _buildDisplayRows + list rebuild; also resets keyboard row focus. :643-647 onClear does a 2nd setState after clear already notified. Fix: return early if text==_searchQuery (small). History/bookmarks lists can be long
+lib/widgets/lists/list_search_match.dart	229	yes	minor: per keystroke per item: setAliases listEquals, _assignTokens allocates List.filled per claim; O(n*tokens), acceptable; ranking keys already cached
+lib/widgets/lists/tree_section_header.dart	58	yes	-
+lib/widgets/misc/app_cursors.dart	230	yes	- (cursor images built once per DPR and cached)
+lib/widgets/misc/app_menu_icon.dart	50	yes	-
+lib/widgets/misc/app_selection_area.dart	384	yes	- (_handleSelectionChanged stores text without setState; protection read only on copy/menu)
+lib/widgets/misc/direct_link_menu_entries.dart	131	yes	-
+lib/widgets/misc/exit_fullscreen_button.dart	23	yes	-
+lib/widgets/misc/font_import_flow.dart	101	yes	-
+lib/widgets/misc/keyboard_dialog_navigation.dart	239	yes	minor: :152-170 _bodyScrollable walks the whole dialog element subtree on every arrow/PageUp/Down key press (DialogBodyKeyboardScroll only); per keypress, small dialogs, low value
+lib/widgets/misc/menu_badge_icons.dart	209	yes	-
+lib/widgets/misc/navigation_key_tracker.dart	43	yes	-
+lib/widgets/misc/restart_widget.dart	44	yes	-
+lib/widgets/misc/tool_ui_helpers.dart	66	yes	-
+lib/widgets/navigation/app_top_bar.dart	1190	yes	possible: :1180-1188 shouldRelayout compares centerFits by identity; pdf_book_screen.dart:4741 passes a new closure each build -> every AppTopBar rebuild in PDF reader relayouts toolbar, and _RenderAdaptiveTopBar.performLayout (:1009-1040) resets extraFolds then re-runs layout loop (N full layouts of leading row) when folding is needed. Frequency of PDF top-bar rebuilds unsure. Other parts fine (AnimatedBuilder has child, timers cancelled, reveal anim idle)
+lib/widgets/navigation/book_view_fit_action.dart	57	yes	minor/unsure: ShortcutValidator.getShortcutValue read on every toolbar build and every key event (bookViewMatchesFitShortcut); likely in-memory settings lookup
+lib/widgets/navigation/nav_panel_search.dart	616	yes	- (scroll notifications schedule one post-frame toggle visibility check per frame; setState only on change)
+lib/widgets/navigation/nav_side_panel.dart	426	yes	CAND: :337 PanelTab.labelFits(context) (panel_tab_header.dart:39-55) creates+lays out a TextPainter per tab per build; build runs twice per tab change (controller listener :247/:265 setState) and, with leadingTab, inside LayoutBuilder (:284) on every width change (pane resize drag = every frame). Fix: compute once per build (hoist out of _tab) or cache by textScaler/style
+lib/widgets/navigation/reader_nav_center.dart	212	yes	-
+lib/widgets/navigation/search_result_navigator.dart	137	yes	-
+lib/widgets/selection/offscreen_selection_toolbar.dart	53	yes	- (scan only when page goes offscreen)
+lib/widgets/selection/touch_selection_handles.dart	29	yes	-
+lib/widgets/smart_text/inline_html_document.dart	1323	yes	minor: :133-165 parseLine LRU key hashes a full TextStyle (incl. fontVariations list) on every call (every visible line per build); _flatten _effectiveTree calls recursive Tree.first/last + forward scan per whitespace bit (O(n^2) worst case) but only on cache miss
+lib/widgets/smart_text/line_direction.dart	112	yes	- (lineBaseDirection without nodes re-parses html; main render path passes nodes)
+lib/widgets/smart_text/raised_markers.dart	904	yes	CAND: RenderRaisedMarkerOverlay.paint (:651-661) and hitTest (:635-649) call _resolvePlacements every paint / every pointer hit-test: walks child render subtree, localToGlobal per paragraph, allocates signature list; then _painterFor (:568-573) builds a 7-field interpolated String key + hashes glyph TextStyle per marker per paint. hitTest runs on every mouse move over lines with clickable markers (commentary letters). Fix: keep painter in RaisedMarkerPlacement; skip signature walk in hitTest when placements valid
+lib/widgets/smart_text/simple_inline_html.dart	84	yes	-
+lib/widgets/smart_text/smart_text_widget.dart	856	yes	possible/unsure: per build per visible line, uncached scans of processedHtml: :224 AppFonts.taamimSafeFontFamily regex hasMatch (when font lacks taamim), :145 hadranDisplayHtml->isStandaloneHadran(source), :217 SearchHighlightCss.hasTokens, :223 RaisedMarkers.extract 4x contains, new TextStyle hashed as LRU key in parseLine. Runs on every line build (scroll, settings change). Fix: memoize per processedHtml string in existing LRU
+lib/widgets/text/app_section_label.dart	24	yes	-
+lib/widgets/text/overflow_tooltip_text.dart	287	yes	CAND: :137-143 + :54-71 each OverflowTooltipText lays out a 2nd TextPainter per distinct maxWidth; cache keyed (layout record incl. TextStyle, width) so during side-pane resize drag every visible row misses every frame (double text layout + 2000-entry LRU churn, record hashing). 32 call sites (nav trees, lists). Fix: for maxLines==1 and no \n compare width against cached maxIntrinsicWidth (width-independent) instead of re-layout
+lib/widgets/text/rtl_text_field.dart	1191	yes	CAND(low-med): :318-346 custom cursor blink = setState of whole RtlTextField every 500ms for 8s after each focus/edit/caret change (16 full TextField+InputDecorator rebuilds per action; new Timer.periodic per controller notification). Bounded (stops after 8s, stops on blur) so no idle CPU forever. Fix: wrap only TextField in ValueListenableBuilder<bool> or keep; small gain. 58 call sites (all search fields)

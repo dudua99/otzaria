@@ -1,0 +1,49 @@
+lib/widgets/controls/action_buttons.dart	568	yes	_BalancedText (l.387-438): inside LayoutBuilder, every layout of a centered ActionButton with an icon creates 1+2*(words-1) TextPainters, lays them out and never calls dispose(). Only 2 call sites (empty_library_screen, calendar_times_panel), so it costs little. Small fix: dispose the painters / cache by (text,maxWidth)
+lib/widgets/controls/bar_button.dart	268	yes	labeledToolbarWidth (l.33-67) runs TextPainter.computeWidth on every call. Its only callers are 2 in text_book_screen.dart build (l.2612/2667), so two short labels are measured per build of the reader toolbar. Cheap; unsure how often that build runs
+lib/widgets/controls/copy_feedback.dart	117	yes	-
+lib/widgets/controls/toggle_pill.dart	93	yes	-
+lib/widgets/dialogs/app_dialog_header.dart	245	yes	-
+lib/widgets/dialogs/category_commentators_dialog.dart	125	yes	CategoryCommentatorsService.hasCategorySettings is called in the StatefulBuilder build (l.80). It runs only on open/category change; unsure whether it hits settings storage
+lib/widgets/dialogs/dialog_dismiss_guard.dart	170	yes	-
+lib/widgets/dialogs/error_report_sender_email_dialog.dart	361	yes	_onTextChanged (l.113/173) also runs on selection-only changes, but it only filters 11 domains, so it is negligible. Listeners are removed and the overlay is removed in dispose
+lib/widgets/dialogs/selection_dialog.dart	168	yes	_filterItems (l.52/63-71) is a controller listener, so it also fires on cursor/selection changes (arrows, drag-select, select-all). Each time it re-lowercases label+searchValue of ALL items and calls setState. Small fix: return early if the query is unchanged, and pre-lowercase the items once in initState
+lib/widgets/feedback/app_info_banner.dart	135	yes	-
+lib/widgets/feedback/indexing_warning.dart	175	yes	BlocBuilder buildWhen: IndexingInProgress.bookProgressChanged (l.152) rebuilds on every booksProcessed tick, but the output depends only on the state type (InProgress vs not) plus the providers. So the banner rebuilds once per indexed book while the search screen/dialog is open during indexing, which can run for hours. Small fix: buildWhen (p,c)=>(p is IndexingInProgress)!=(c is IndexingInProgress)
+lib/widgets/feedback/otzaria_error_state.dart	43	yes	-
+lib/widgets/layout/adaptive_row.dart	58	yes	equalHeight wraps the row in IntrinsicHeight (l.45): an extra intrinsic pass on every layout. Only used once (about_settings_tab), so it costs little
+lib/widgets/layout/centered_scrollable_state.dart	42	yes	-
+lib/widgets/layout/context_overlay_panel.dart	505	yes	With preserveChildStateOnClose (used for ReadingSettingsPanel in main_window_screen:4322 and LibrarySettingsPanel in library_browser:3870), a closed panel keeps its child mounted at opacity 0 behind IgnorePointer (l.170-172, 434-463). It is still laid out, still rebuilds on its blocs, and keeps its tickers enabled while hidden. Fix: after the slide-out finishes, wrap the child in Offstage+TickerMode(enabled:false); state is kept. Drag-resize setState per pointer move (l.490-497) is expected
+lib/widgets/layout/meta_chip.dart	150	yes	-
+lib/widgets/layout/resizable_drag_handle.dart	355	yes	- (hover/drag setState is guarded against unchanged values; onFocusChange calls setState even when the value is unchanged, but this is rare)
+lib/widgets/layout/tool_result_card_shell.dart	43	yes	- (TickerMode(enabled:true) still combines with the ancestor's TickerMode, so it does not re-enable hidden tickers)
+lib/widgets/lists/commentators_selection_panel.dart	806	yes	build uses List.contains on widget.selectedCommentators per row (l.780), for every group row (l.755 every(contains)) and for all rows in _allVisibleSelected (l.567-574): O(n*m) per build, and build runs on every keystroke/toggle. _toggleGroup (l.414,422) is O(n*m) per tap. _update runs 7x _filterGroup with awaited hasTopic per title*topic when era chips are selected (l.267-277; cached, microtask hops only). IntrinsicHeight around the chips row (l.511). Small fix: convert to a Set once per build
+lib/widgets/lists/jump_aware_item_scroll_controller.dart	70	yes	-
+lib/widgets/lists/nav_tree_tile.dart	662	yes	NavTreeGroupCard (l.599-603) wraps EVERY row in ClipRRect (antiAlias) plus Material, even middle rows whose radii are zero. That is one clip op per visible row per frame in every nav tree (TOC, search tree, notes, commentators). Small fix: clip only when isGroupStart||isGroupEnd. A per-row FocusNode+listener that calls setState only on focus change is fine. OverflowTooltipText measurements are cached
+lib/widgets/misc/animated_pin_button.dart	35	yes	-
+lib/widgets/misc/app_dropdown_field.dart	406	yes	When isExpanded:false, _preferredMenuWidth (l.112-122, called in build at l.272) runs calculateAppMenuPreferredWidth on EVERY build: it lays out TextPainters over all entry labels and copies the list. It is used via SettingsDropdownTile (settings_card:891) across settings screens, e.g. the calendar city list (all cities, enableSearch) under an unconditional BlocBuilder<CalendarCubit>. Small fix: memoize by (labels, textScaler, metrics)
+lib/widgets/misc/app_menu_presentation.dart	44	yes	-
+lib/widgets/misc/commentators_filter_button.dart	17	yes	-
+lib/widgets/misc/edge_drag_handoff.dart	186	yes	-
+lib/widgets/misc/expanding_chevron.dart	61	yes	-
+lib/widgets/misc/inline_link_targets.dart	54	yes	-
+lib/widgets/misc/link_context_menu_entry.dart	546	yes	LinkHoverPreviewContent: BlocBuilder<SettingsBloc> with no buildWhen (l.304). The content FutureBuilder redoes stripInlineNotes+stripHtml+2 replaceAll (a new RegExp per build, l.458), _inlineHeadingLines (can parse HTML, l.482) and a TextPainter (l.514) on every rebuild/re-layout. It only lives while a hover preview is open, so the impact is low
+lib/widgets/misc/middle_click_autoscroll.dart	476	yes	It wraps the whole app. _capture (l.220-237) runs on EVERY ScrollNotification/ScrollMetricsNotification of every scrollable (each scroll tick: Scrollable.maybeOf + a short render-tree walk + an Expando write). Cheap per call, unsure it is measurable. The ticker runs only while active and the hover handler does no setState, so the idle cost is fine
+lib/widgets/misc/overlay_scroll_anchor.dart	79	yes	-
+lib/widgets/misc/rtl_icon.dart	88	yes	-
+lib/widgets/misc/touch_pinch_scale_recognizer.dart	216	yes	- (the per-move postFrame callback only applies to 2-finger touch)
+lib/widgets/navigation/app_top_bar_overflow.dart	554	yes	_RenderFoldingRow.performLayout lays out each folded item twice per pass: loose (l.383), then tight zero (l.465). Because the constraints alternate, the layout cache never hits, so every AppTopBar relayout re-measures folded items twice. _kids allocates a list on each paint and on every hit test (each hover move). Low cost
+lib/widgets/navigation/commentators_filter_header.dart	44	yes	-
+lib/widgets/navigation/nav_rail_column.dart	41	yes	IntrinsicHeight around the nav rail Column (l.31): an intrinsic pass over all rail items on each rail layout, including every frame of any text-style or size animation inside items. This is intentional (see the comment); the cost is small
+lib/widgets/navigation/nav_tree_collapse_all_button.dart	39	yes	-
+lib/widgets/navigation/responsive_action_bar.dart	891	yes	Per LayoutBuilder pass: partition sort (small n), plus the overflow Builder key string built by joining all hidden tooltips (l.586-588). Negligible
+lib/widgets/navigation/sidebar_nav_item.dart	117	yes	-
+lib/widgets/selection/paragraph_selection_container.dart	122	yes	-
+lib/widgets/smart_text/display_sized_memory_image.dart	241	yes	- (decode width is stepped by 256px; onLayoutWidth runs on each layout but only schedules work when the width grows)
+lib/widgets/smart_text/inline_html_text.dart	228	yes	- (span cached by key; splitLongLine cached via Expando)
+lib/widgets/smart_text/long_line_chunks.dart	370	yes	-
+lib/widgets/smart_text/render_settings.dart	443	yes	hashCode (l.410-442) allocates a 29-element List plus unordered map hashes on every call. It is used as part of the processText cache key on every segment build, so it costs a little
+lib/widgets/smart_text/smart_text.dart	14	yes	-
+lib/widgets/smart_text/text_renderer_service.dart	491	yes	processText (l.28-67): even a cache hit allocates a normalized RenderSettings and computes Object.hash(text, settings) (see render_settings hashCode) per call. Cheap compared with a miss. No issue
+lib/widgets/text/otzaria_search_field.dart	815	yes	_onTextChange (l.318, 432-434) calls setState on EVERY controller notification, including cursor/selection-only changes (arrows, every pointer move of a drag-select, select-all on focus). It rebuilds the whole decorated field: InputDecoration, suffix row, extraActions.build, and a TextPainter for the hint when compactHintText is set (l.517-529). Only hasText (and the text, while unfocused, for the tooltip) is needed. Small fix: setState only when text.isEmpty flips or while unfocused
+lib/widgets/text/rtl_hard_break_workaround.dart	186	yes	expandValue/collapseValue (l.102-107) create a new mapper each call, so the "built only when text changes" cache is not used. Each keystroke in a multiline RtlTextField does 1 full regex scan (HardBreakInputFormatter), or 3 scans when the caller passes inputFormatters (CleanSpaceFormatterAdapter l.138-143). O(text length) per keystroke; only noticeable for very long notes
+lib/widgets/text/selection_copy_shortcuts.dart	146	yes	-
