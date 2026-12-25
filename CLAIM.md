@@ -312,3 +312,6 @@ test/widgets/selection/offscreen_selection_toolbar_test.dart | kept | T2 25.12 f
 test/widgets/smart_text/commentary_heading_underline_test.dart | kept | T2 25.12 full read (2 brightness × (precondition + 2 html modes + continuous), #6011): decorated h2 heading + [סימן] marker underline in link color.
 test/widgets/smart_text/link_underline_color_test.dart | kept | T2 25.12 full read (5, #7404/#6011): root underline color follows theme (3 schemes × 2 widths × 2 scales), link underline in link color incl. explicit color, continuous mode plain links. Overlap with the heading file only partial (h3 handcrafted vs decorated h2; plain/explicit links unique).
 All 7 kept — no commits (no ta3 group branch needed).
+
+## RUN T2 25.12 12:47Z (upstream/dev 8e3de824c unchanged; 50 open PRs)
+test/widgets/lists/nav_tree_tile_compact_density_test.dart | skipped(open PR #8156, #8046) | new on dev, not audited
