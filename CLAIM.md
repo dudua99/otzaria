@@ -50,3 +50,5 @@ heartbeat: 2026-12-25T08:44:26Z (00-D)
 - branches: perf/print-open-once-btn-notes @ f23867b62 (dev 5d1510840), perf/print-open-once-btn-notes-on8140 @ f2fdbd876
 - running run7: after x5 normal+weak, then before (dev printing_screen) x5 normal+weak -> /home/user/w/m/{a7,b7}-{normal,weak}.tsv
 next: compare, related tests branch vs base (test/printing), prbody
+
+done: prbody/btn-notes-fix 38f6cc3 (READY perf/print-open-once-btn-notes @ f23867b62; on #8140: perf/print-open-once-btn-notes-on8140 @ f2fdbd876) 2026-12-25T09:13:45Z worker 00-D
