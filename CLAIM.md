@@ -2,3 +2,9 @@ claim: 2026-12-25T07:59:07Z
 worker: 00-G
 instructions: FIX.md + notes/in/8211.md
 plan: hide link-target report for personal books
+heartbeat: 2026-12-25T08:03:22Z
+branch: fix/hide-link-report-personal-books-8211 (local)
+done so far:
+- decided gate: ContextMenuUtils.linkTargetReportAction returns null when linkContext.sourceBook.isUserBook (all callers funnel through it; attached-source reports are explicitly tested as supported, so only user_books.db)
+- test added in test/book_common/report_menu_entry_test.dart
+next: run test on base (fail) + branch (pass), commit, regressions
