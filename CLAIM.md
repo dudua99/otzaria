@@ -269,3 +269,6 @@ NEW group test/audit-ta2b @ fcd738fec (1 merge). Verified: test/plugins/view+mod
 
 ## QA T2 25.12 17:10Z
 qa-ta2b-g READY → prbody/ta2b-g-qa 5c564df55 (merge :502→:531 verified; mutation background-after-general reproduced; counts 920/0/4 → 919/0/4 reproduce; coverage 0 lost; #8180 merged, no open PR touches the file).
+
+## RUN T2 25.12 17:18Z (helping ta2; T3 last pushed 16:42Z)
+CLAIM T2 25.12 17:18Z: test/plugins/storage/plugin_system_database_groups_test.dart (skipped only because of notes/testaudit-openprs.txt #6368 #6385 — both closed; no open PR touches it)
