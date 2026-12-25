@@ -1,0 +1,9 @@
+cpu	action	tree	n	reaction med(min)	ui_block med(min)	max_build med(min)	ui_cpu med	rss med	rebuilds
+normal	links submenu	dev	12	684 (559)	730 (667)	488 (429)	1885 (1167)	1018 (1006)	72753/72753/72753
+normal	links submenu	branch	12	146 (117)	45 (29)	28 (15)	1084 (630)	866 (856)	7017/7017/7027
+normal	commentators submenu	dev	12	159 (114)	46 (31)	24 (20)	1152 (153)	860 (853)	6373/6383/6393
+normal	commentators submenu	branch	12	144 (109)	38 (26)	14 (9)	1138 (532)	854 (844)	3309/3309/3309
+weak	links submenu	dev	12	2194 (1810)	2516 (2352)	2047 (1686)	1094 (809)	1021 (1010)	72801/72801/72801
+weak	links submenu	branch	12	139 (114)	80 (65)	27 (16)	234 (144)	868 (855)	7017/7017/7007
+weak	commentators submenu	dev	12	143 (129)	90 (76)	27 (22)	378 (125)	862 (841)	6383/6393/6393
+weak	commentators submenu	branch	12	129 (106)	77 (60)	12 (8)	191 (127)	856 (850)	3309/3309/3309
