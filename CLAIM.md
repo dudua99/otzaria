@@ -518,3 +518,5 @@ End of run 07:40Z: nothing left in ta6/ta7/ta10 except the files blocked by open
 ## RUN T2 26.12 12:47Z (upstream/dev f742cba60 unchanged; blockers #8213 #7669 #8224 #3036 #8114 #8079 #8260 still open) — Port: nothing. QA: nothing open (every READY -g-fix has a READY -g-qa; no NOT READY qa). ta6/ta7/ta10: nothing new on dev; no QUEUE CLOSE line. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
 
 ## RUN T2 26.12 15:47Z (upstream/dev f742cba60 unchanged; 28 open PRs, blockers #8213 #7669 #8224 #3036 #8114 #8079 #8260 still open) — Port: nothing. QA: nothing open (all 29 READY -g-fix have a READY -g-qa; no NOT READY qa). ta6/ta7/ta10: nothing new on dev; no QUEUE CLOSE line. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
+
+CLAIM T1 26.12 18:55Z (helping; T1 areas done): new dev cases since f742cba60 (dev 29ee380c6, #8246 #8260): test/pdf_book/pdf_reader_position_test.dart (4 new) test/printing/printing_screen_open_preview_count_test.dart (new file, 4) — auditing now
