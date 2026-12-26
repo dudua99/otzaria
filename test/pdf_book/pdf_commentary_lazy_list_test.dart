@@ -481,10 +481,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final (key, shortcut) in [
-    (LogicalKeyboardKey.keyR, null),
-    (LogicalKeyboardKey.arrowUp, 'ctrl+shift+arrowup'),
-    (LogicalKeyboardKey.arrowDown, 'ctrl+shift+arrowdown'),
+  // קבוצה נפרדת לכל מקרה: תוכן מפרש שנטען בבדיקה אחרת שמור במטמון הסטטי של
+  // Link, וההמתנה לו מתוך בדיקה אחרת לא מסתיימת.
+  for (final (key, shortcut, group) in [
+    (LogicalKeyboardKey.keyR, null, 9),
+    (LogicalKeyboardKey.arrowUp, 'ctrl+shift+arrowup', 14),
+    (LogicalKeyboardKey.arrowDown, 'ctrl+shift+arrowdown', 15),
   ]) {
     testWidgets(
       'קיצור ${key.keyLabel} מדווח על בחירה במפרש PDF (issue #2678)',
@@ -502,8 +504,11 @@ void main() {
         addTearDown(
           () => Settings.setValue(ShortcutValidator.reportErrorKey, previous),
         );
-        final tab = _bigGroupTab(1, group: 9);
+        final tab = _bigGroupTab(1, group: group);
         addTearDown(tab.dispose);
+        // הדיווח מתחיל בקריאת תוכן המפרש; זה מה שנראה כאן מהדיווח עצמו.
+        final link = _ContentReadsLink.of(tab.links.single);
+        tab.links = [link];
         final outerKeys = <LogicalKeyboardKey>[];
         final outerFocus = FocusNode();
         addTearDown(outerFocus.dispose);
@@ -529,6 +534,7 @@ void main() {
         final modifier = ShortcutHelper.usesMacModifiers
             ? LogicalKeyboardKey.metaLeft
             : LogicalKeyboardKey.controlLeft;
+        final readsBefore = link.contentReads;
         await tester.sendKeyDownEvent(modifier);
         await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
         await tester.sendKeyEvent(key);
@@ -536,6 +542,7 @@ void main() {
         await tester.sendKeyUpEvent(modifier);
         await tester.pump();
         expect(outerKeys, isNot(contains(key)));
+        expect(link.contentReads, readsBefore + 1);
         await tester.pumpWidget(const SizedBox.shrink());
         debugDefaultTargetPlatformOverride = null;
       },
@@ -858,6 +865,28 @@ class _CountingLink extends Link {
   int get index1 {
     index1Reads++;
     return super.index1;
+  }
+}
+
+/// סופר קריאות של [content] — כך נראה שהדיווח על המפרש התחיל.
+class _ContentReadsLink extends Link {
+  _ContentReadsLink.of(Link link)
+    : super(
+        heRef: link.heRef,
+        index1: link.index1,
+        path2: link.path2,
+        index2: link.index2,
+        connectionType: link.connectionType,
+        targetCategoryId: link.targetCategoryId,
+        targetFileType: link.targetFileType,
+      );
+
+  int contentReads = 0;
+
+  @override
+  Future<String> get content {
+    contentReads++;
+    return super.content;
   }
 }
 
