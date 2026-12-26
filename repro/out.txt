@@ -1,0 +1,13 @@
+   Woah! You appear to be trying to run flutter as root.
+A root trusted, server sends leaf only : FAIL 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:319)
+B root trusted, server sends full chain: OK 200
+C root+intermediate trusted, leaf only : OK 200
+D intermediate only trusted, leaf only : OK 200
+F nothing trusted, server full chain   : FAIL 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:319)
+E1 before edit: FAIL 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:319)
+E2 after edit, same isolate (no restart): FAIL 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:319)
+E3 after edit, new isolate (= restart / download isolate): OK 200
