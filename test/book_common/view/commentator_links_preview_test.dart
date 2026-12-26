@@ -123,7 +123,12 @@ void main() {
     final panel = find.byType(CommentatorLinksPreview);
     expect(tester.getSize(panel).height, 300);
     final scrollable = tester.state<ScrollableState>(
-      find.byType(Scrollable).first,
+      find
+          .ancestor(
+            of: find.textContaining('הצג עוד'),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
     expect(scrollable.position.maxScrollExtent, greaterThan(0));
 
@@ -178,8 +183,8 @@ void main() {
     expect(tester.getSize(panel).height, lessThanOrEqualTo(360));
     final scrollable = tester.state<ScrollableState>(
       find
-          .descendant(
-            of: find.byType(CommentatorLinksPreview),
+          .ancestor(
+            of: find.textContaining('הצג עוד'),
             matching: find.byType(Scrollable),
           )
           .first,
@@ -357,11 +362,62 @@ void main() {
     );
   });
 
+  // issue #8169: כמו בהצצה של קטע בודד, הכותרת עם כפתור המעבר נשארת קבועה,
+  // והקטעים נגללים מתחתיה.
+  testWidgets('כמה קטעים: כותרת הקטע הראשון לא נגללת עם הטקסט', (tester) async {
+    var opened = 0;
+    await mount(tester, links(40), onOpen: () => opened++);
+
+    final opener = find.byIcon(FluentIcons.open_24_regular);
+    final before = tester.getTopLeft(opener);
+    final scrollable = tester.state<ScrollableState>(
+      find
+          .ancestor(
+            of: find.textContaining('הצג עוד'),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(scrollable.position.maxScrollExtent, greaterThan(0));
+
+    scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
+    await settle(tester);
+
+    expect(tester.getTopLeft(opener), before);
+    await tester.tap(opener);
+    await tester.pump();
+    expect(opened, 1);
+  });
+
   testWidgets('קטע בודד: כותרת עם כפתור מעבר, כמו קודם', (tester) async {
     await mount(tester, [_PreviewLink(2, 1, 1, reference: 'רש"י על בראשית')]);
 
     expect(find.text('רש"י על בראשית'), findsOneWidget);
     expect(find.byIcon(FluentIcons.open_24_regular), findsOneWidget);
+  });
+
+  // issue #8165: הקו שמתחת לכותרת שייך לכותרת. כשהכותרת מוסתרת כי היא חוזרת
+  // על הקודמת, גם הקו לא מוצג, כדי שלא יופיע קו מפריד בין קטע לקטע.
+  testWidgets('קטעים באותו מקום: קו אחד מתחת לכותרת, בלי קו בין קטעים', (
+    tester,
+  ) async {
+    const reference = 'רש"י על בראשית, א, א';
+    await mount(tester, [
+      for (var i = 1; i <= 3; i++) _PreviewLink(2, i, i, reference: reference),
+    ], height: 2000);
+
+    expect(built(tester), 3);
+    expect(find.byType(Divider), findsOneWidget);
+  });
+
+  testWidgets('מקום חדש מקבל כותרת וקו משלו', (tester) async {
+    await mount(tester, [
+      _PreviewLink(2, 1, 1, reference: 'רש"י על בראשית, א, א'),
+      _PreviewLink(2, 2, 2, reference: 'רש"י על בראשית, א, א'),
+      _PreviewLink(2, 3, 3, reference: 'רש"י על בראשית, א, ב'),
+    ], height: 2000);
+
+    expect(find.byType(Divider), findsNWidgets(2));
   });
 }
 
