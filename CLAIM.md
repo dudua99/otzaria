@@ -10,3 +10,9 @@ done so far:
 - "arrow only when it fits": AppTopBarFoldingRow lays out items with unbounded width (app_top_bar_overflow.dart:358), so a LayoutBuilder cannot decide; would need a new narrow-variant capability in the shared folding row -> not done, decision kept in BODY.
 - flutter 3.50.1 in /opt/flutter, libgtk-3-dev installed (native assets need it)
 next: run test/pdf_book/pdf_page_keys_test.dart on branch + on dev worktree /home/user/base, related tests, analyze/format, merge-tree, write prbody/8234-qa
+
+heartbeat: 2026-12-26T23:09:11Z
+- branch: test/pdf_book/pdf_page_keys_test.dart 36/36; analyze/format clean; ui_lint no new; merge-tree vs dev 29ee380c6 clean
+- running: same test file on dev lib (git checkout upstream/dev -- lib in main checkout; restore with git checkout HEAD -- lib)
+- added QA unit test 'בחירת מיקום קודם מהרשימה (issue #8234)' in test/pdf_book/pdf_location_history_test.dart (stale menu -> no change), not yet committed
+next: commit QA test to fix/pdf-back-history-menu-8234, related tests branch vs base, prbody/8234-qa
