@@ -597,6 +597,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
   Map<int, List<InlineSectionHeading>> _sectionHeadingsByLine = const {};
   int _sectionMarksGeneration = 0;
   StreamSubscription<String>? _notesChangesSubscription;
+  StreamSubscription<TextBookState>? _initialLinksSubscription;
 
   /// מזהה הריחוף הממתין. טעינה אסינכרונית שהתחילה בודקת אותו לאחר ה-await —
   /// ביטול ה-Timer לבדו אינו עוצר טעינה שכבר יצאה לדרך.
@@ -1156,6 +1157,35 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
     });
   }
 
+  /// בזמן ההמתנה לציוני המפרשים ([InitialLinksCover]) הטקסט אינו מקבל
+  /// פוקוס, והפוקוס של הפתיחה חונה על מסך הספר שעוטף אותו. בסיום ההמתנה הוא
+  /// עובר לטקסט — רק אם עדיין חונה שם (כמו #8036 בתצוגה הרגילה, issue #8176).
+  void _listenForInitialLinksSettled() {
+    final bloc = context.read<TextBookBloc>();
+    var awaiting = switch (bloc.state) {
+      TextBookLoaded(:final awaitingInitialLinks) => awaitingInitialLinks,
+      _ => false,
+    };
+    _initialLinksSubscription = bloc.stream.listen((state) {
+      if (state is! TextBookLoaded) return;
+      final settled = awaiting && !state.awaitingInitialLinks;
+      awaiting = state.awaitingInitialLinks;
+      if (!settled) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final node = _resolvedKeyboardFocusNode;
+        final primary = FocusManager.instance.primaryFocus;
+        if (!mounted ||
+            node.hasFocus ||
+            primary == null ||
+            primary is FocusScopeNode ||
+            !node.ancestors.contains(primary)) {
+          return;
+        }
+        _requestKeyboardFocus('initial-links-settled');
+      });
+    });
+  }
+
   FocusNode get _resolvedKeyboardFocusNode {
     return _keyboardFocusNode ??= FocusNode(debugLabel: 'PageShapeContentFocus')
       ..addListener(() {
@@ -1338,6 +1368,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
         },
       );
       FocusManager.instance.addListener(_handleGlobalFocusChange);
+      _listenForInitialLinksSettled();
       // רישום למנגנון הפוקוס הפר-טאבי כדי שמעבר *חזרה* לטאב צורת-הדף ימקד את
       // אזור הקריאה דרך reading_screen (גלילה בחצים עובדת מיד).
       final tab = widget.tab;
@@ -1504,6 +1535,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
       if (_lastActiveCommentary == this) _lastActiveCommentary = null;
       _notesChangesSubscription?.cancel();
     }
+    _initialLinksSubscription?.cancel();
     _navigationKeys.clear();
     _selectionFocusNode.dispose();
     _keyboardFocusNode?.dispose();

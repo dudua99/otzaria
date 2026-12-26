@@ -478,23 +478,26 @@ void main() {
   });
 
   test(
-    'אין ציונים בשורות הפתיחה: הקורא אינו מוסתר כלל (issue #6610)',
+    'אין ציונים בשורות הפתיחה: הקורא מוצג כשהשאילתה עונה, בלי לחכות '
+    'לקישורים (issue #6610)',
     () async {
-      // הציון היחיד רחוק מנקודת הפתיחה.
-      final repository = _Repository(anchoredLine: 390);
+      // הציון היחיד רחוק מנקודת הפתיחה. הפתיחה אינה ממתינה לשאילתת העוגנים
+      // (issue #8176), ולכן הקורא מוסתר רק עד תשובתה; רשימת המפרשים האיטית
+      // מבטיחה שהקישורים אינם אלה שחושפים אותו.
+      final repository = _Repository(
+        anchoredLine: 390,
+        commentatorsDelay: const Duration(seconds: 2),
+      );
       final bloc = _open(repository, index: 0);
       addTearDown(bloc.close);
 
-      final first = await bloc.stream
-          .where((s) => s is TextBookLoaded)
-          .cast<TextBookLoaded>()
+      await bloc.stream
+          .where((s) => s is TextBookLoaded && !s.awaitingInitialLinks)
           .first
-          .timeout(const Duration(seconds: 10));
-      expect(
-        first.awaitingInitialLinks,
-        isFalse,
-        reason: 'ספר בלי ציונים בשורות הנראות מוסתר לשווא',
-      );
+          .timeout(
+            const Duration(milliseconds: 500),
+            onTimeout: () => fail('ספר בלי ציונים בשורות הנראות מוסתר לשווא'),
+          );
     },
   );
 

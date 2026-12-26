@@ -171,11 +171,19 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
   Timer? _initialLinksWaitTimer;
 
   /// שורות (0-based) סביב נקודת הפתיחה שיש בהן ציוני מפרשים, מכל המפרשים
-  /// ומקישורי המשתמש: הקורא ממתין רק כשאחת מהן נראית.
-  Set<int> _initialAnchorLines = const {};
+  /// ומקישורי המשתמש: הקורא ממתין רק כשאחת מהן נראית. null — השאילתה עוד
+  /// רצה, וכל שורה נראית עשויה להיות עם ציון.
+  Set<int>? _initialAnchorLines = const {};
+
+  /// מונה שאילתות העוגנים של הפתיחה: תשובה של פתיחה קודמת אינה נוגעת בזו.
+  int _initialAnchorQuery = 0;
 
   /// בחירת המפרשים של הפתיחה כבר הוחלה, או שהוכרעה כבחירה ריקה.
   bool _openingSelectionResolved = true;
+
+  /// יעדי הבקשה האחרונה שנשלחה אחרי שבחירת הפתיחה הוכרעה. בצורת הדף הם
+  /// כוללים גם את מפרשי הטורים (issue #8176).
+  String? _resolvedTargetsSignature;
   SearchEngineRequest? _highlightRequest;
   SearchQuerySemantics _highlightSemantics = SearchQuerySemantics.regular;
   VoidCallback? _releaseHighlightPattern;
@@ -1200,10 +1208,15 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
               readingPosition == null ||
               book.versionTitle != null ||
               visibleIndices.isEmpty ||
-              initialShowPageShapeView ||
               initialShowFixedPageView ||
               !TextDisplayResolver.resolve(
-                slot: TextDisplaySlot.root,
+                slot: initialShowPageShapeView
+                    ? const TextDisplaySlot(
+                        target: TextTarget.body,
+                        view: TextView.pageShape,
+                        channel: TextChannel.display,
+                      )
+                    : TextDisplaySlot.root,
                 layers: [
                   savedAnchorMarkers ?? bookDisplayLayer,
                   ...displayPolicy.layersFor(isTanach: isTanach),
@@ -1211,7 +1224,13 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
               ).showAnchorMarkers
           ? null
           : _anchorLinesNear(book, visibleIndices.first);
-      if (initialAnchorLinesFuture != null) initialLinksWait.start();
+      // תשובה איטית אינה מעכבת את הפתיחה: אם לא הגיעה עד ההצגה, הקורא מוצג
+      // מוסתר וההמתנה מסתיימת בקישורים, בתשובה או בגבול ההמתנה (issue #8176).
+      Set<int>? readyAnchorLines;
+      if (initialAnchorLinesFuture != null) {
+        initialLinksWait.start();
+        unawaited(initialAnchorLinesFuture.then((l) => readyAnchorLines = l));
+      }
 
       final supportsContinuousReading = await repository
           .supportsContinuousReadingMode(book);
@@ -1266,8 +1285,6 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       final protection = await protectionFuture;
       _openAttempt?.phase('bookNotes');
       final bookNotes = await bookNotesFuture;
-      _openAttempt?.phase('anchorLines');
-      final initialAnchorLines = await initialAnchorLinesFuture;
       if (emit.isDone || isClosed) return;
       _openAttempt?.phase('emit');
       final latest = state;
@@ -1421,15 +1438,23 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       }
 
       _initialLinksWaitTimer?.cancel();
-      if (initialAnchorLines != null) {
-        _openingSelectionResolved = hasExplicitCommentators;
-        _initialAnchorLines = initialAnchorLines;
+      _initialAnchorQuery++;
+      _resolvedTargetsSignature = null;
+      if (initialAnchorLinesFuture != null) {
+        // טורי צורת הדף נקבעים לפי רשימת המפרשים, שעוד לא נטענה (issue #8176).
+        _openingSelectionResolved =
+            hasExplicitCommentators && !initialShowPageShapeView;
+        _initialAnchorLines = readyAnchorLines;
         final remainingWait = _initialLinksWaitLimit - initialLinksWait.elapsed;
-        if (_initialAnchorLines.isNotEmpty && remainingWait > Duration.zero) {
+        if (_initialAnchorLines?.isNotEmpty != false &&
+            remainingWait > Duration.zero) {
           loadedState = loadedState.copyWith(awaitingInitialLinks: true);
           _initialLinksWaitTimer = Timer(remainingWait, () {
             if (!isClosed) add(const InitialLinksSettled());
           });
+          if (_initialAnchorLines == null) {
+            _settleWhenAnchorLinesArrive(initialAnchorLinesFuture);
+          }
         }
       }
 
@@ -2022,7 +2047,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
           // אין ציון בשורות שנראות בפועל — אין למה להמתין.
           awaitingInitialLinks:
               currentState.awaitingInitialLinks &&
-              event.visibleIndecies.any(_initialAnchorLines.contains),
+              _mayShowAnchorLine(event.visibleIndecies),
         ),
       );
 
@@ -3557,15 +3582,44 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
     }
   }
 
+  /// האם אחת מ-[visible] עשויה להיות עם ציון — גם כשהשאילתה עוד רצה.
+  bool _mayShowAnchorLine(Iterable<int> visible) {
+    final anchorLines = _initialAnchorLines;
+    return anchorLines == null || visible.any(anchorLines.contains);
+  }
+
+  /// תשובת שאילתת העוגנים שהגיעה אחרי ההצגה: בלי ציון בשורות הנראות
+  /// ההמתנה מסתיימת מיד (issue #8176).
+  void _settleWhenAnchorLinesArrive(Future<Set<int>> anchorLines) {
+    final query = _initialAnchorQuery;
+    unawaited(
+      anchorLines.then((lines) {
+        if (isClosed || query != _initialAnchorQuery) return;
+        _initialAnchorLines = lines;
+        final current = state;
+        if (current is TextBookLoaded &&
+            current.awaitingInitialLinks &&
+            !_mayShowAnchorLine(current.visibleIndices)) {
+          add(const InitialLinksSettled());
+        }
+      }),
+    );
+  }
+
+  /// הקישורים שנטענו ליעדי [targetBookTitlesSignature] הם של בחירת הפתיחה.
+  /// צורת הדף מבקשת גם את מפרשי הטורים, ולכן שם משווים ליעדים שנקבעו אחרי
+  /// שהבחירה הוכרעה (issue #8176).
   bool _matchesOpeningSelection(
     TextBookLoaded current,
     String? targetBookTitlesSignature,
   ) =>
       _openingSelectionResolved &&
       targetBookTitlesSignature ==
-          _targetBookTitlesSignature(
-            _normalizeCommentaryTargets(current.activeCommentators),
-          );
+          (current.showPageShapeView
+              ? _resolvedTargetsSignature
+              : _targetBookTitlesSignature(
+                  _normalizeCommentaryTargets(current.activeCommentators),
+                ));
 
   void _onInitialLinksSettled(
     InitialLinksSettled event,
@@ -3655,6 +3709,9 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       }
       final targetBookTitles = loadAllTargets ? null : shownTargets;
       targetBookTitlesSignature = _targetBookTitlesSignature(targetBookTitles);
+      if (_openingSelectionResolved) {
+        _resolvedTargetsSignature = targetBookTitlesSignature;
+      }
 
       if (!force &&
           _isLinksWindowSufficient(
