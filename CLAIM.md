@@ -790,3 +790,4 @@ test/text_book/view/combined_view/hidden_text_details_state_test.dart | kept | b
 test/text_book/view/commentary_list_base_external_type_selection_test.dart | kept | batch ta1-17 (full re-read T1 26.12)
 test/text_book/view/selection/commentary_selected_text_drag_test.dart | kept | batch ta1-17 (full re-read T1 26.12)
 T1 26.12 01:36Z: group test/audit-ta1c @ 56212e554 pushed (5 commits); verified base 860/0/0 → branch 857/0/0, coverage 31 lines lost all user_content_import background (covered by test/user_content_import); prbody/ta1c-g-fix IN PROGRESS 14ce9b215. Still scan-level in ta1: test/text_book/view/page_shape/simple_text_viewer_test.dart.
+CLAIM T1 26.12 01:36Z: test/text_book/view/page_shape/simple_text_viewer_test.dart (full re-read) — auditing now
