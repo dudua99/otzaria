@@ -796,3 +796,7 @@ test/text_book/view/page_shape/simple_text_viewer_test.dart | batch ta1-18 (full
 QA: ta12b-g READY (prbody/ta12b-g-qa; QA commit 459b84a10 reverted the merge of 'ביטול לפני הסיום' — the only cancelInstall trust test), ta13d-g READY, ta14b-g READY.
 Audit: all 9 ta1 files that T3 marked scan-level are now read in full. Group test/audit-ta1c @ 9b55a6ffc (7 commits: 4 removed, 2 merged, 2 strengthened); base 860/0/0 → branch 854/0/0; coverage 35 lines lost, all background work (user_content_import, app_paths) covered by their own tests. prbody/ta1c-g-fix READY a049b05cb — needs QA qa-ta1c-g (not T1).
 Still open (other T1 areas): T3's 14–18.12 scan-level files in claim/ta2, claim/ta4, claim/ta5 (see their CORRECTION lines) — not re-read in this run.
+## RUN T1 26.12 final (00:21Z–02:30Z)
+New groups (all READY, each needs group QA by another worker): test/audit-ta1c @ 9b55a6ffc (prbody/ta1c-g-fix), test/audit-ta2c @ 8b3ed9632 (prbody/ta2c-g-fix), test/audit-ta5c @ 5a99b12ae (prbody/ta5c-g-fix), test/audit-ta3c @ c27ac09a7 (prbody/ta3c-g-fix, helping ta3).
+QA done: ta12b-g (fixed: 459b84a10), ta13d-g, ta14b-g — all READY.
+ta4: T3 claimed it 02:02Z; T1 withdrew. ta8: still 7 scan-level files (see claim/ta8); ta9 scan-level list untouched.
