@@ -85,10 +85,32 @@ void main() {
       ),
     );
 
+    final arrow = tester.widget<InkWell>(
+      find
+          .ancestor(
+            of: find.byIcon(FluentIcons.chevron_down_16_regular),
+            matching: find.byType(InkWell),
+          )
+          .first,
+    );
+    expect(arrow.onTap, isNull);
+
     await tester.tap(find.byIcon(FluentIcons.chevron_down_16_regular));
     await tester.pumpAndSettle();
 
     expect(find.byType(PopupMenuItem<String>), findsNothing);
+    // התפריט לא נפתח, ולכן החץ לא התהפך.
+    expect(
+      tester
+          .widget<AnimatedRotation>(
+            find.ancestor(
+              of: find.byIcon(FluentIcons.chevron_down_16_regular),
+              matching: find.byType(AnimatedRotation),
+            ),
+          )
+          .turns,
+      0,
+    );
   });
 
   testWidgets(
