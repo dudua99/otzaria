@@ -59,9 +59,10 @@ void main() {
         _link(index1: 1, index2: 1),
         _link(index1: 5, index2: 41),
       ];
-      // mainLineNumber 2 => הקישור הקודם הוא (1,1), היעד 0
+      // mainLineNumber 4 => שורה אחת לפני הקישור הבא ושלוש אחרי הקודם;
+      // עדיין נצמד לקודם (1,1), היעד 0
       expect(
-        CommentarySyncIndex(links).targetIndexFor(1),
+        CommentarySyncIndex(links).targetIndexFor(3),
         0,
       );
     });
