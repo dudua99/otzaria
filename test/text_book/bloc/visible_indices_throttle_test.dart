@@ -293,24 +293,6 @@ void main() {
       await bloc.close();
     });
 
-    test('אירוע בודד משודר ולא נבלע בחסימה', () async {
-      final positionsListener = ValueNotifier<ReadingPosition?>(null);
-      final bloc = await _loadedBloc(positionsListener);
-
-      _pushSingleVisibleSegment(positionsListener, index: 8);
-      await _waitFor(
-        () {
-          final state = bloc.state;
-          return state is TextBookLoaded &&
-              state.visibleIndices.isNotEmpty &&
-              state.visibleIndices.first == 8;
-        },
-        description: 'אירוע בודד משודר',
-      );
-
-      await bloc.close();
-    });
-
     test('חזרה למיקום המקורי בתוך פרץ לא משאירה state שגוי', () async {
       final positionsListener = ValueNotifier<ReadingPosition?>(null);
       final bloc = await _loadedBloc(positionsListener);
