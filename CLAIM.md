@@ -5,3 +5,8 @@ wip: wip/fix-8257 (none yet)
 done so far:
 - claimed
 next: read notes/in/8257.md, recheck
+heartbeat: 2026-12-26T20:51:26Z
+done so far:
+- recheck: issue open, no PR covers it, no maintainer comment
+- finding: SemanticSearchResultsScreen never requests focus when shown (only on pointer down, line ~664); regular search tab does (TantivyFullTextSearch._requestSearchFieldFocus, #1349 18efac8b7); reading_screen skips tab-content focus for Screen.search; main_window restoreFocus returns early for Screen.search
+next: failing widget test (restored semantic tab shown -> focus inside its content), then fix in semantic_search_results_screen.dart; Windows native part not reproducible here
