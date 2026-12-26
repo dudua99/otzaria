@@ -19,3 +19,4 @@ heartbeat: 2026-12-26T22:40:51Z
 - running: /tmp/runsuite.sh on /home/user/otzaria and /home/user/base (248 related files from /tmp/related.txt, -j 1) -> /tmp/suite-*.log
 next: compare counts, write prbody/re8247-qa
 heartbeat: 2026-12-26T22:59:50Z (suites at ~3160/4130)
+done: prbody/re8247-qa cceb095c2cd3819bcc75ae56d900a0bb51f7f48b (READY, no fix commits; own tests in wip/qa-re8247) 2026-12-26T23:09:43Z
