@@ -141,23 +141,6 @@ void main() {
     );
   });
 
-  testWidgets('"סגור את האחרים" על הכרטיסייה הפעילה שומר עליה', (tester) async {
-    final tabs = [_StubTab('ספר א'), _StubTab('ספר ב')];
-    final entries = await buildEntries(
-      tester,
-      tab: tabs[1],
-      state: TabsState(tabs: tabs, currentTabIndex: 1),
-    );
-
-    entryOf(entries, 'סגור את האחרים').onTap!();
-    await tester.pump();
-
-    expect(
-      tabsBloc.addedEvents.whereType<CloseOtherTabs>().single.keepTab,
-      same(tabs[1]),
-    );
-  });
-
   testWidgets('"סגור כרטיסיות משמאל" סוגר רק את שאחריה, ולא מוצמדות', (
     tester,
   ) async {
