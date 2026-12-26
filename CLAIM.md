@@ -781,3 +781,12 @@ CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.1
 
 ## RUN T1 26.12 00:21Z — QA ta12b/ta13d/ta14b done (READY; ta12b: merged cancel test restored 459b84a10); upstream/dev f742cba60
 CLAIM T1 26.12 01:15Z: full re-read (T3 23:30Z correction: scan-level) of test/text_book/view/page_shape/commentary_sync_helper_test.dart test/text_book/view/page_shape_note_listener_predicate_test.dart test/text_book/bloc/heading_section_selection_test.dart test/text_book/bloc/visible_indices_throttle_test.dart test/text_book/sibling_commentaries_menu_test.dart test/text_book/view/combined_view/hidden_text_details_state_test.dart test/text_book/view/commentary_list_base_external_type_selection_test.dart test/text_book/view/selection/commentary_selected_text_drag_test.dart — auditing now
+test/text_book/view/page_shape/commentary_sync_helper_test.dart | batch ta1-17 (full re-read T1 26.12; 1 strengthened 4f46c05e8, 1 dup removed 56212e554 → test/audit-ta1c)
+test/text_book/view/page_shape_note_listener_predicate_test.dart | kept | batch ta1-17 (full re-read T1 26.12)
+test/text_book/bloc/heading_section_selection_test.dart | kept | batch ta1-17 (full re-read T1 26.12)
+test/text_book/bloc/visible_indices_throttle_test.dart | batch ta1-17 (full re-read T1 26.12; 1 merged b75f7a8f7, 1 dup removed 09ae001ca → test/audit-ta1c)
+test/text_book/sibling_commentaries_menu_test.dart | batch ta1-17 (full re-read T1 26.12; 1 strengthened 643d36280 → test/audit-ta1c)
+test/text_book/view/combined_view/hidden_text_details_state_test.dart | kept | batch ta1-17 (full re-read T1 26.12)
+test/text_book/view/commentary_list_base_external_type_selection_test.dart | kept | batch ta1-17 (full re-read T1 26.12)
+test/text_book/view/selection/commentary_selected_text_drag_test.dart | kept | batch ta1-17 (full re-read T1 26.12)
+T1 26.12 01:36Z: group test/audit-ta1c @ 56212e554 pushed (5 commits); verified base 860/0/0 → branch 857/0/0, coverage 31 lines lost all user_content_import background (covered by test/user_content_import); prbody/ta1c-g-fix IN PROGRESS 14ce9b215. Still scan-level in ta1: test/text_book/view/page_shape/simple_text_viewer_test.dart.
