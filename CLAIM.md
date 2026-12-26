@@ -9,3 +9,7 @@ done so far:
 - problem 1 fix plan: additionalDownloadSpace peak = remaining + max overhead of not-complete parts (and single file: + its overhead) via a PatchDownloader passed in
 - problem 2 fix plan: a part whose length == part.size counts as present even without .resume (downloader _adoptSameContent adopts it; if corrupt it is deleted before redownload so net extra is 0)
 next: failing tests in test/utils/file/download_space_test.dart + bloc/repository, then fix in lib/utils/file/download_space.dart
+heartbeat: 2026-12-26T20:57:42Z
+- wip/re8230 18775936f: test commit 0950c53e1 (fails 5/13 on old logic: 1GiB vs +256MiB etc.), fix commit 18775936f; download_space_test 13/13
+- env: apt libgtk-3-dev needed for flutter test native build
+next: twins search, related suites branch vs base (test/empty_library test/library_update test/utils), merge-tree vs open PRs, ui_lint, BODY/VERDICT
