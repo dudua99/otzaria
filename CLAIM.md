@@ -348,3 +348,4 @@ test/find_ref/find_ref_masechet_prefix_test.dart | kept (13 incl. table cases; #
 test/find_ref/acronyms_cache_isolate_warmup_test.dart | kept (7)
 test/find_ref/find_ref_book_aliases_test.dart | kept (28)
 test/find_ref/find_ref_repository_test.dart | kept — the cases added after the 16.12 full read (diff vs dev e8435c90b): 'AltToc מדורג אחרי TOC L2', 'סדר הספציפיות' table, and the 5 #7495 tests (:4077–:4240) read in full; the other hunks are our own merged strengthenings.
+CLAIM T2 26.12 05:02Z (helping): full read of the cases T3 added as "T3 25.12 new" (150+ added lines, diff read): test/semantic_search/semantic_release_locator_test.dart — auditing now
