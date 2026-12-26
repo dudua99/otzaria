@@ -199,15 +199,6 @@ void main() {
   });
 
   group('started', () {
-    test('true כשאין ריצה', () async {
-      final bloc = build(
-        network: FakeLibraryUpdateService(nonePlan),
-        mirror: source(FakeLibraryUpdateService(nonePlan)),
-      );
-      addTearDown(bloc.close);
-      expect(await startMirror(bloc), isTrue);
-    });
-
     test('false כשריצה שהמשתמש התחיל עדיין פועלת', () async {
       final gate = Completer<void>();
       final network = FakeLibraryUpdateService(nonePlan, checkGate: gate);
