@@ -487,3 +487,9 @@ test/pdf_book/pdf_book_full_journey_test.dart | batch ta7-g (REMOVE-DUP x2: gene
 test/bookmarks/bookmark_bloc_test.dart | batch ta7-g (REMOVE-DUP x1: "שומר targetKind" ⊂ :310 kinds list; mutation targetKind always book caught by :310/:341) | 47 kept
 test/pdf_book/pdf_scrollbar_test.dart | batch ta7-g (REMOVE-DUP x5: no-crash tests whose exact widget+controller is built by a longer test: :233 ⊂ :854/:876, :244 ⊂ :821, :265 ⊂ :278, :296 ⊂ :356, :315 ⊂ :911; 5 mutations, each caught; visibleRect-only move not caught by the removed test either) | 30 kept
 test/audit-ta7 @ c05e88f7e, prbody/ta7-g-fix 84f6c5937 (IN PROGRESS: blocked files #7669 #8224 #3036 #8114 #8213). Verified: pdf_book+bookmarks+tzurat_hadaf base 2119/9/0 → branch 2111/9/0; 62 tabs_bloc lines covered by test/tabs/bloc.
+
+## RUN T2 26.12 00:47Z–02:42Z (summary; upstream/dev f742cba60; 28 open PRs)
+Port: nothing. Audit: full re-read of every file T3 marked scan-level only (23:30Z correction) in ta6 (4), ta10 (9), ta7 (19), and — helping T3 — ta14 (13, T3 claimed the same 13 at 01:51Z; note left in claim/ta14).
+Results: ta6 → test/audit-ta6 f2569d737, prbody/ta6-g-fix IN PROGRESS (scope_tree -2, Ctrl+Tab strengthened; #8213 blocks one file). ta7 → test/audit-ta7 c05e88f7e, prbody/ta7-g-fix IN PROGRESS (-8: full_journey -2, bookmark_bloc -1, pdf_scrollbar -5; #7669 #8224 #3036 #8114 #8213 block 6 files). ta10 → NEW test/audit-ta10b 9d3141986, prbody/ta10b-g-fix READY (1 strengthened). ta14 → NEW test/audit-ta14d fb345b8ea, prbody/ta14d-g-fix READY (1 strengthened); ta14c belongs to another worker (prbody/ta14c-g-fix holds an IN PROGRESS placeholder T2 created by mistake; branch delete blocked).
+QA: prbody/ta2c-g-qa READY, prbody/ta5c-g-qa READY, prbody/ta11b-g-qa READY (BODY row 1 caller count fixed). Not done: ta1c QA (unclaimed), ta10b/ta14d QA (not by T2).
+Coordinator: CLOSE ta6 / CLOSE ta7 or wait for the blocking PRs.
