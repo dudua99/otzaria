@@ -377,3 +377,11 @@ CLAIM T3 26.12 02:02Z: test/tools/calendar/bloc/calendar_google_sync_test.dart t
 ## RUN T1 26.12 02:02Z (upstream/dev f742cba60)
 CLAIM T1 26.12 02:02Z: full re-read (T3 23:30Z correction: scan-level) of test/tools/tikkun_korim/engine/special_tail_line_test.dart test/tools/calendar/helpers/zmanim_time_format_test.dart test/tools/calendar/services/google_weekly_days_sync_test.dart test/tools/calendar/bloc/calendar_daily_times_test.dart test/tools/tool_tab_reload_stability_test.dart test/tools/calendar/helpers/molad_helpers_test.dart — auditing now
 T1 26.12 02:05Z: claim above WITHDRAWN — T3 claimed ta4 at 02:02Z (same minute); T1 leaves ta4 to T3. (FYI read in full by T1, all kept: test/tools/tikkun_korim/engine/special_tail_line_test.dart, test/tools/calendar/helpers/zmanim_time_format_test.dart — T3 may record them.)
+T3 26.12 full re-read (every test body, siblings compared):
+test/tools/calendar/helpers/zmanim_time_format_test.dart | kept (5)
+test/tools/calendar/services/google_weekly_days_sync_test.dart | kept (4+2 table)
+test/tools/tool_tab_reload_stability_test.dart | kept (5)
+test/tools/calendar/bloc/calendar_google_sync_test.dart | kept (31 + loops)
+test/tools/calendar/bloc/calendar_cubit_test.dart | kept (79)
+test/tools/dictionary/dictionary_lookup_repository_test.dart | batch ta4-27 on NEW group branch test/audit-ta4c (796e22e73: 4 findAramaicMatches cap tests merged into the findAramaicMatchGroups tests; exact asserted at caps 10/2)
+T3 26.12: test/tools/dictionary base 132/0/0 → branch 128/0/0; coverage 2839 = 2839; analyze/format clean. prbody/ta4c-g-fix READY — needs QA qa-ta4c-g (not T3).
