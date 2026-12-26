@@ -11,3 +11,4 @@ next: fail-on-base, related suites branch vs base, analyze/ui_lint, merge-tree, 
 heartbeat: 2026-12-26T22:06:39Z (loop; suites running /tmp/w/suite.sh on branch+base)
 heartbeat: 2026-12-26T22:21:40Z (loop; suites running /tmp/w/suite.sh on branch+base)
 heartbeat: 2026-12-26T22:36:41Z (loop; suites running /tmp/w/suite.sh on branch+base)
+progress 2026-12-26T22:40:20Z: suites part A (book_common, text_book/view, widgets) branch 5884/0 fail, base 5883/0; part B (pdf_book, personal_notes) running /tmp/w/suite2.sh
