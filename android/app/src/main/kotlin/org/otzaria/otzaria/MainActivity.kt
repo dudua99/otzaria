@@ -1,6 +1,12 @@
 package org.otzaria.otzaria
 
+import android.content.ContentResolver
 import android.content.Intent
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.provider.OpenableColumns
+import android.util.Log
 import androidx.annotation.NonNull
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -52,6 +58,7 @@ open class MainActivity : FlutterActivity() {
         pluginFileExportChannel = PluginFileExportChannel(this, flutterEngine.dartExecutor.binaryMessenger)
 
         enqueueIntentUriIfNeeded(intent)
+        importPluginFileIfNeeded(intent)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -77,8 +84,13 @@ open class MainActivity : FlutterActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        importPluginFileIfNeeded(intent)
 
         val activationUri = extractActivationUriString(intent) ?: return
+        deliverActivationUri(activationUri)
+    }
+
+    private fun deliverActivationUri(activationUri: String) {
         if (dartActivationListenerReady && externalActivationChannel != null) {
             externalActivationChannel?.invokeMethod(
                 EXTERNAL_ACTIVATION_METHOD,
@@ -133,10 +145,43 @@ open class MainActivity : FlutterActivity() {
         return data.toString()
     }
 
+    // קובץ תוסף שנפתח מאפליקציה אחרת (issue #8231): מעתיקים אותו ברקע
+    // ומעבירים ל-Dart כקישור install-local, כמו בשאר מערכות ההפעלה.
+    private fun importPluginFileIfNeeded(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_VIEW) return
+        val data = intent.data ?: return
+        if (data.scheme != ContentResolver.SCHEME_CONTENT &&
+            data.scheme != ContentResolver.SCHEME_FILE
+        ) {
+            return
+        }
+
+        Thread {
+            val activationUri = try {
+                val name = IncomingPluginFile.fileName(displayName(data)) ?: return@Thread
+                val input = contentResolver.openInputStream(data) ?: return@Thread
+                val file = IncomingPluginFile.copy(input, cacheDir, name, System.currentTimeMillis())
+                IncomingPluginFile.installUri(file.absolutePath)
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to import opened plugin file", e)
+                return@Thread
+            }
+            Handler(Looper.getMainLooper()).post { deliverActivationUri(activationUri) }
+        }.start()
+    }
+
+    private fun displayName(data: Uri): String? {
+        if (data.scheme == ContentResolver.SCHEME_FILE) return data.lastPathSegment
+        return contentResolver.query(data, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            ?.use { if (it.moveToFirst()) it.getString(0) else null }
+            ?: data.lastPathSegment
+    }
+
     companion object {
         private const val EXTERNAL_ACTIVATION_CHANNEL = "otzaria/external_activation"
         private const val GET_PENDING_URI_STRINGS_METHOD = "getPendingUriStrings"
         private const val EXTERNAL_ACTIVATION_METHOD = "externalActivation"
         private const val OTZARIA_SCHEME = "otzaria"
+        private const val TAG = "MainActivity"
     }
 }

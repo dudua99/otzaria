@@ -62,6 +62,19 @@
 
                 <data android:scheme="otzaria" />
             </intent-filter>
+            <!-- "פתח באמצעות" לקובצי .otzplugin (issue #8231). אנדרואיד אינה מכירה
+                 את הסיומת, ולכן מנהלי קבצים ומסנג'רים שולחים לרוב application/octet-stream;
+                 MainActivity מתעלמת מקובץ ששמו אינו מסתיים ב-.otzplugin. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/x-otzaria-plugin" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

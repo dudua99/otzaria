@@ -11,6 +11,7 @@
 נייד (Android/iOS/macOS) — רישום סטטי דרך קונפיגורציית הפלטפורמה:
 
 - **Android** — [`android/app/src/main/AndroidManifest.xml`](../android/app/src/main/AndroidManifest.xml) (`<intent-filter>` עם `<data android:scheme="otzaria"/>`).
+  קובץ `.otzplugin` שנפתח מאפליקציה אחרת ("פתח באמצעות") מגיע כ-`content://`: `MainActivity` מעתיקה אותו למטמון ומעבירה ל-Dart את `otzaria://plugin/install-local?path=<copy>` ([`IncomingPluginFile.kt`](../android/app/src/main/kotlin/org/otzaria/otzaria/IncomingPluginFile.kt)).
 - **iOS** — [`ios/Runner/Info.plist`](../ios/Runner/Info.plist) (`CFBundleURLSchemes`).
 - **macOS** — [`macos/Runner/Info.plist`](../macos/Runner/Info.plist) (זהה ל‑iOS).
 
