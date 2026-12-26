@@ -215,3 +215,12 @@ CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.1
 
 ## RUN T1 26.12 01:56Z (upstream/dev f742cba60)
 CLAIM T1 26.12 01:56Z: full re-read (T3 23:30Z correction: scan-level) of test/utils/copy_direct_link_test.dart test/utils/external_action_dispatcher_test.dart test/utils/file/docx_golden_test.dart test/utils/file/html_book_end_to_end_test.dart test/utils/file_hidden_utils_test.dart test/utils/link_target_selection_test.dart test/utils/text/find_ref_text_matching_test.dart test/utils/ui/commentary_pane_policy_test.dart — auditing now
+test/utils/copy_direct_link_test.dart | batch ta5-17 (full re-read T1 26.12; 1 strengthened 5a99b12ae → test/audit-ta5c)
+test/utils/external_action_dispatcher_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
+test/utils/file/docx_golden_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
+test/utils/file/html_book_end_to_end_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
+test/utils/file_hidden_utils_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
+test/utils/link_target_selection_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
+test/utils/text/find_ref_text_matching_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
+test/utils/ui/commentary_pane_policy_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
+T1 26.12: group test/audit-ta5c @ 5a99b12ae; test/utils/*_test.dart 975/0/2 = 975/0/2, coverage 6650 = 6650; prbody/ta5c-g-fix READY b3c144a64 — needs QA qa-ta5c-g (not T1). All T3 scan-level files of ta5 now read in full.
