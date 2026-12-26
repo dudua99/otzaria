@@ -14,3 +14,4 @@ heartbeat: 2026-12-26T22:36:41Z (loop; suites running /tmp/w/suite.sh on branch+
 progress 2026-12-26T22:40:20Z: suites part A (book_common, text_book/view, widgets) branch 5884/0 fail, base 5883/0; part B (pdf_book, personal_notes) running /tmp/w/suite2.sh
 heartbeat: 2026-12-26T22:51:41Z (loop; suites running /tmp/w/suite.sh on branch+base)
 heartbeat: 2026-12-26T23:06:42Z (loop; suites running /tmp/w/suite.sh on branch+base)
+done: prbody/8269-qa ea437ca (branch head 141c01a61) 2026-12-26T23:07:25Z
