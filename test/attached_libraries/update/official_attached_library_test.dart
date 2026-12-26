@@ -417,6 +417,8 @@ void main() {
         svc.officialStatusOf(_id),
         const AttachedUpdateFailed(AttachedUpdateError.badSignature),
       );
+      // A bad signature is not a publication either.
+      expect(svc.publishedOfficial(), isEmpty);
       await svc.installOfficial(entry);
       expect(downloader.artifacts, isEmpty);
       expect(repository.libraries, isEmpty);
@@ -875,17 +877,6 @@ void main() {
 
       // The mark is stored, so it survives a restart (and being offline).
       expect(service().publishedOfficial(), {_id});
-    });
-
-    test('a manifest with a bad signature is not a publication', () async {
-      publish(
-        database(),
-        signWith: AttachedUpdateSignature.generatePrivateKey(),
-      );
-      final svc = service();
-      await svc.checkOfficialOffers();
-      expect(svc.officialStatusOf(_id), isA<AttachedUpdateFailed>());
-      expect(svc.publishedOfficial(), isEmpty);
     });
 
     test('an inactive entry (no key) offers nothing', () async {
