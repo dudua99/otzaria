@@ -1,7 +1,7 @@
 ## test/core/ (חלונות, יומן שגיאות, קישוריות)
 
 ## מה השתנה
-חמישה קבצי בדיקה ב-test/core/: הוסרו 3 בדיקות כפולות וחוזקו 3 בדיקות שלא היו נכשלות אילו ההתנהגות נשברה. נקראו במלואן 9 קבצים (204 בדיקות): native_incident_context, tab_thumbnail_cache, user_state_corruption_recovery, in_process_tab_drop_close — כולן נשארו; error_log_file, connectivity_status_service, in_process_tab_drop, cross_window_tab_drag, window_persistence — השינויים בטבלה. לא שונה קוד ב-lib/.
+חמישה קבצי בדיקה ב-test/core/: הוסרו 3 בדיקות כפולות וחוזקו 3 בדיקות שלא היו נכשלות אילו ההתנהגות נשברה. נקראו במלואן 9 קבצים (210 בדיקות): native_incident_context, tab_thumbnail_cache, user_state_corruption_recovery, in_process_tab_drop_close — כולן נשארו; error_log_file, connectivity_status_service, in_process_tab_drop, cross_window_tab_drag, window_persistence — השינויים בטבלה. לא שונה קוד ב-lib/.
 
 | # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה לחיזוק) |
 |---|---|---|---|---|---|---|
