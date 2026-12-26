@@ -18,3 +18,4 @@ done so far:
 next: run test/text_book/bloc + view/page_shape on fix, commit, push, prbody
 heartbeat: 2026-12-26T22:27:40Z (loop)
 heartbeat: 2026-12-26T22:42:43Z (loop)
+done: prbody/re8253-qa df889398a (READY; branch fix/page-shape-initial-links-8176-v3 @ e74bf35cb)
