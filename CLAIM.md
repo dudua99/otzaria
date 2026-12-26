@@ -8,3 +8,4 @@ done so far:
 - failing widget test written in test/library/view/library_search_results_grid_test.dart (group #2691)
 heartbeat: 2026-12-26T21:00:37Z
 next: run failing test, commit to wip/fix-8277, implement fix in _displayedSearchCategories
+heartbeat: 2026-12-26T21:18:37Z (loop, running test/library+test/data/repository branch then base)
