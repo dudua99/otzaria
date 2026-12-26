@@ -366,3 +366,5 @@ T1 26.12 02:30Z: group test/audit-ta8c @ af1e2b5d4; test/settings/dialogs 199/0/
 
 ## RUN T1 26.12 04:20Z (helping; claim/ta8 last pushed 02:30Z by T1) — upstream/dev f742cba60
 CLAIM T1 26.12 04:20Z: full re-read (T3 23:30Z correction: scan-level) of test/navigation/reading_tab_strip_test.dart test/navigation/tab_context_menu_test.dart test/settings/library_setup_dialog_test.dart test/settings/backup_settings_coverage_test.dart test/settings/settings_search_hidden_shortcuts_test.dart — auditing now
+test/settings/settings_search_hidden_shortcuts_test.dart | kept | full re-read T1 26.12 (16 cases: hidden/zoom/configured entries and request races before/during scroll, leave/return — each a different timing path)
+test/settings/services/backup_settings_coverage_test.dart | full re-read T1 26.12; 4 isPortableSettingKey unit dups removed e0b630870, 1 strengthened 402f294bb → test/audit-ta8c
