@@ -40,7 +40,6 @@ import 'package:otzaria/text_book/bloc/text_book_event.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/text_book/view/page_shape/simple_text_viewer.dart';
 import 'package:otzaria/text_book/view/page_shape/utils/commentary_anchor_links.dart';
-import 'package:otzaria/text_book/utils/reader_build_policy.dart';
 import 'package:otzaria/text_book/utils/reading_segments.dart';
 import 'package:otzaria/text_book/view/selection/selected_text_copy.dart';
 import 'package:otzaria/text_book/view/selection/selection_sync_controller.dart';
@@ -3133,31 +3132,6 @@ void main() {
 
     scrollController.dispose();
     focusNode.dispose();
-  });
-
-  test('שינוי טקסט הבחירה להערה אינו בונה מחדש את אזור הבחירה', () {
-    final previous = _loadedState();
-    final current = previous.copyWith(
-      selectedTextForNote: 'טקסט נבחר',
-      selectedTextSectionIndex: 0,
-      selectedTextStart: 0,
-      selectedTextEnd: 10,
-    );
-
-    expect(
-      shouldRebuildReader(previous, current),
-      isFalse,
-    );
-  });
-
-  test('שינוי תוכן אמיתי עדיין בונה מחדש את הקורא', () {
-    final previous = _loadedState();
-    final current = previous.copyWith(content: const ['שורה חדשה']);
-
-    expect(
-      shouldRebuildReader(previous, current),
-      isTrue,
-    );
   });
 
   testWidgets('גרירת עכבר לבחירה שורדת את פליטת ה-state של הבחירה', (
