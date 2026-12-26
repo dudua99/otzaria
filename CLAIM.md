@@ -8,3 +8,9 @@ wip: wip/re8232 (not yet)
 done so far:
 - flutter 3.50.1 installing; branch fix/find-ref-numeral-location-7955-v3 on upstream/dev 29ee380c6
 next: design worker-side uniqueness proof (structure: tocEntry parentId, altToc chapter, amud mark, source id dedupe, early exit)
+heartbeat: 2026-12-26T20:56:44Z
+wip: wip/re8232 7cbc8863c
+done so far:
+- worker-side SeforimRepository.getSoleTocLocation (TOC tree walk by parentId with early exit, AltToc incl. chapter number veto, amud mark kept unless book has no amud headings), FindRefDbIsolate 'soleTocLocation', factory wiring, withLocationFirst compares source
+- test/find_ref/find_ref_numeral_tail_location_test.dart written (not run yet)
+next: run the test (needed apt libgtk-3-dev for native assets), then split into test commit + fix commit, base comparison
