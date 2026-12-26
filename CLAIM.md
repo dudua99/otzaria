@@ -352,3 +352,4 @@ test/widgets/text/rtl_selection_shortcuts_test.dart | batch ta3-6 (full re-read 
 T1 26.12 02:25Z: group test/audit-ta3c @ c27ac09a7; 124 files base 1374/0/0 = branch 1374/0/0, coverage 18479 = 18479; prbody/ta3c-g-fix READY 80821c1ec — needs QA qa-ta3c-g (not T1). All T3 scan-level files of ta3 now read in full.
 
 CLAIM T2 26.12 04:52Z (helping; T2 areas done except PR-blocked files): full read of the cases T3 added as "T3 25.12 new" (large file, diff read may be cut short per the 23:30Z correction): test/tour/tour_cubit_test.dart — auditing now
+test/tour/tour_cubit_test.dart | kept | T2 26.12 full read of the cases added since 12f37c22c (#7964 ×2 directions: tip card does not overlap the rail and stays in the overlay; reading target keeps the exact bottom-corner offset).
