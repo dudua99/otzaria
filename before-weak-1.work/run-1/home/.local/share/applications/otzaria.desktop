@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Otzaria
+Name[he]=אוצריא
+Exec="/home/user/bwb/build/linux/x64/profile/bundle/otzaria" %u
+Terminal=false
+MimeType=x-scheme-handler/otzaria;application/x-otzaria-plugin;
+Categories=Education;Utility;
+StartupNotify=true
+Icon=/home/user/bwb/build/linux/x64/profile/bundle/data/flutter_assets/assets/icon/icon.png
