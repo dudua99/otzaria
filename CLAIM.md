@@ -13,3 +13,9 @@ done so far:
 - own query set (751, gen script /tmp/myfv/gen.py, 22 overlap with author's) 
 running: author's harness (wip/fix-findref-verify fv_harness_test.dart) FV_DB=/tmp/v44/seforim.db FV_Q=/tmp/myfv/queries.txt FV_TOP=200 on upstream/dev (../base) and on qa3=391a179d6
 next: diff, classify every changed result
+heartbeat: 2026-12-26T21:48:17Z
+done so far:
+- found regression of 391a179d6 vs dev: "מש טו/ז/כ" loses משנה שבת (book_acronym 'מש'), "סת טו/כ" loses אור הישר על סוטה (acronym 'סת')
+- QA test 62? + fix on wip/qa-findref-verify (exempt hits whose own book_acronym is the initials); producer's 3929 set byte-identical to original branch; my 751 + 73 targeted: no same-tractate loss vs dev
+running: flutter test -j 1 test/find_ref on qa3 and ../base (dev + test file)
+next: counts, analyze, push to fix/find-ref-false-hits-8181-8215, prbody/findref-verify-qa
