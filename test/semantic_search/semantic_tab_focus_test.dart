@@ -188,4 +188,38 @@ void main() {
 
     expect(focusIsInsideSemanticTab(), isTrue);
   });
+
+  testWidgets('QA: עדכון של TabsBloc בלי מעבר טאב לא גונב פוקוס משדה אחר', (
+    tester,
+  ) async {
+    final tab = restoredTab('כבוד אב');
+    addTearDown(tab.dispose);
+    await pumpTab(
+      tester,
+      tab: tab,
+      tabsState: TabsState(tabs: [tab], currentTabIndex: 0),
+    );
+    expect(focusIsInsideSemanticTab(), isTrue);
+    final other = FocusNode(debugLabel: 'other');
+    addTearDown(other.dispose);
+    final entry = OverlayEntry(
+      builder: (_) => Focus(focusNode: other, child: const SizedBox()),
+    );
+    tester.state<NavigatorState>(find.byType(Navigator)).overlay!.insert(entry);
+    await tester.pump();
+    other.requestFocus();
+    await tester.pump();
+    expect(focusIsInsideSemanticTab(), isFalse);
+
+    // אותו טאב פעיל, מצב חדש (למשל עדכון כותרת או רשימה).
+    tabsStates.add(TabsState(tabs: [tab], currentTabIndex: 0));
+    await tester.pump();
+    await tester.pump();
+    navigationStates.add(const NavigationState(currentScreen: Screen.search));
+    await tester.pump();
+    await tester.pump();
+
+    expect(other.hasFocus, isTrue);
+    entry.remove();
+  });
 }
