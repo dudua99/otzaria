@@ -302,3 +302,4 @@ T1 26.12: group test/audit-ta2c @ 8b3ed9632; test/plugins/storage 136/0/0 → 13
 
 CLAIM T2 26.12 04:52Z (helping; T2 areas done except PR-blocked files): full read of the cases T3 added as "T3 25.12 new" (large file, diff read may be cut short per the 23:30Z correction): test/plugins/view/plugin_tab_page_entrypoint_test.dart — auditing now
 test/plugins/view/plugin_tab_page_entrypoint_test.dart | kept | T2 26.12 full read of the cases added since 12f37c22c (#6965 group on current dev: real load failure after a 204 block shows the error; blocked sub-frame fetch → 403, no notice, WebView stays) — exact status codes and screens.
+CLAIM T2 26.12 05:02Z (helping): full read of the cases T3 added as "T3 25.12 new" (150+ added lines, diff read): test/plugins/utils/reader_plugin_toolbar_actions_test.dart — auditing now
