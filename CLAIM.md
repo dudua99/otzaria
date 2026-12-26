@@ -29,3 +29,4 @@ heartbeat: 2026-12-26T23:45:25Z
 - related 70 files on branch fec8a655f: 965 pass / 0 fail. Dev run in progress (/tmp/rel_base.log).
 - real shots: BEFORE done (dev 29ee380c6, /home/user/base), AFTER running (/home/user/after @ fec8a655f). Harness = /home/user/shots_8234_test.dart (will be in prbody/8234-shots).
 next: AFTER shots, push qa-shots/8234-real + prbody/8234-shots, then prbody/8234-qa
+heartbeat: 2026-12-26T23:59:52Z (loop)
