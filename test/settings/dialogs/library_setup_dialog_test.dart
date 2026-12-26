@@ -317,6 +317,7 @@ void main() {
     testWidgets('בחירת "שימוש במקום" מסתירה את מקטע היעד', (tester) async {
       await _openSetup(tester, defaultTargetPath: '/default/library');
       expect(find.text('תיקיית היעד לספריית אוצריא'), findsOneWidget);
+      expect(find.text('מיקום ברירת מחדל'), findsOneWidget);
 
       await _select(tester, 'שימוש בספרייה קיימת במקומה');
       expect(find.text('תיקיית היעד לספריית אוצריא'), findsNothing);
@@ -330,14 +331,6 @@ void main() {
       expect(_actionOnPressed(tester, 'אישור'), isNull);
       expect(_actionOnPressed(tester, 'בחר תיקייה קיימת'), isNotNull);
       expect(find.textContaining('הקבצים יישארו במקומם'), findsOneWidget);
-    });
-
-    testWidgets('מקטע היעד: "תיקיית היעד לספריית אוצריא" עם ברירת מחדל', (
-      tester,
-    ) async {
-      await _openSetup(tester, defaultTargetPath: '/default/library');
-      expect(find.text('תיקיית היעד לספריית אוצריא'), findsOneWidget);
-      expect(find.text('מיקום ברירת מחדל'), findsOneWidget);
     });
 
     testWidgets('לאפשרות יש רדיו ב-leading (בלי אייקון ובלי Checkbox)', (
