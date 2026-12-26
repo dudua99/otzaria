@@ -19,3 +19,4 @@ branch: fix/find-ref-numeral-location-7955-v3 @ 18e2b9b30 pushed (2 commits: tes
 - new test file 9/9 pass on branch; with dev behaviour 3 fail
 running: flutter test -j 1 on related files (list /tmp/w/files.txt = test/find_ref + importers of find_ref_repository/db_isolate/factory + test/migration/seforim_repository*) on branch and on ../base (worktree upstream/dev + new test file)
 next: counts, analyze, ui_lint, merge-tree vs open PRs, BODY/VERDICT
+heartbeat: 2026-12-26T21:15:45Z (loop)
