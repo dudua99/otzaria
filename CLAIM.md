@@ -301,3 +301,4 @@ test/plugins/storage/plugin_system_database_migration_test.dart | batch ta2-16 (
 T1 26.12: group test/audit-ta2c @ 8b3ed9632; test/plugins/storage 136/0/0 → 135/0/0, coverage 2542 = 2542; prbody/ta2c-g-fix READY d03229887 — needs QA qa-ta2c-g (not T1). All T3 scan-level files of ta2 now read in full.
 
 CLAIM T2 26.12 04:52Z (helping; T2 areas done except PR-blocked files): full read of the cases T3 added as "T3 25.12 new" (large file, diff read may be cut short per the 23:30Z correction): test/plugins/view/plugin_tab_page_entrypoint_test.dart — auditing now
+test/plugins/view/plugin_tab_page_entrypoint_test.dart | kept | T2 26.12 full read of the cases added since 12f37c22c (#6965 group on current dev: real load failure after a 204 block shows the error; blocked sub-frame fetch → 403, no notice, WebView stays) — exact status codes and screens.
