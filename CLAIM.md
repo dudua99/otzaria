@@ -10,3 +10,4 @@ heartbeat: 2026-12-26T21:17:02Z
 heartbeat: 2026-12-26T21:32:18Z (loop)
 heartbeat: 2026-12-26T21:47:20Z (loop)
 heartbeat: 2026-12-26T22:02:22Z (loop)
+done: prbody/8235-fix 40e237791 (fix/pdf-title-not-selectable-8235 @ c603798df) 2026-12-26T22:08:55Z
