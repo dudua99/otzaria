@@ -12,3 +12,7 @@ done so far:
 next: running flutter test test/text_book -j 1 on qa and ../base (logs /tmp/suite_*.log); then edge checks (QA.md 8), lint, merge-tree, prbody
 heartbeat: 2026-12-26T21:57:36Z (loop)
 heartbeat: 2026-12-26T22:12:38Z (loop)
+done so far:
+- suites test/text_book: branch 4169/1/0, base 4165/1/4 (= author); merge-tree vs dev + 35 open PRs: no new conflict
+- found race: _openingSelectionResolved read after await of page-shape defaults (DB) -> stale request stamped resolved; fix = snapshot before await (uncommitted, in container)
+next: run test/text_book/bloc + view/page_shape on fix, commit, push, prbody
