@@ -12,3 +12,4 @@ next: counts, prbody/8278-qa
 heartbeat: 2026-12-26T22:38:25Z (loop)
 heartbeat: 2026-12-26T22:53:28Z (loop)
 heartbeat: 2026-12-26T23:08:30Z (loop)
+done: prbody/8278-qa 1f5bdbcc2 (READY; branch 3069/0, dev 3068/1)
