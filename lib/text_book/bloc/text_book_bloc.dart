@@ -3685,6 +3685,9 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
               runtimeStateBeforeWindowCheck.selectedHeadingSectionEnd != null &&
               runtimeStateBeforeWindowCheck.selectedIndices.length > 1);
       final runtimeState = state;
+      // היעדים נקבעים מ-[runtimeState]: בקשה שהתחילה לפני שהבחירה הוכרעה
+      // אינה של בחירת הפתיחה, גם אם היא הוכרעה בזמן בירור היעדים.
+      final openingSelectionResolved = _openingSelectionResolved;
       var shownTargets = _normalizeTargetBookTitles(targetBookTitlesOverride);
       if (shownTargets == null && runtimeState is TextBookLoaded) {
         try {
@@ -3709,7 +3712,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       }
       final targetBookTitles = loadAllTargets ? null : shownTargets;
       targetBookTitlesSignature = _targetBookTitlesSignature(targetBookTitles);
-      if (_openingSelectionResolved) {
+      if (openingSelectionResolved) {
         _resolvedTargetsSignature = targetBookTitlesSignature;
       }
 
