@@ -263,3 +263,5 @@ test/core/connectivity_status_service_test.dart | batch ta11-13 (1 dup removed 2
 test/core/windowing/multiview/in_process_tab_drop_test.dart | batch ta11-13 (1 strengthened 3d3c932fc: full-screen main receives — old input was the isSelf path)
 test/core/windowing/cross_window_tab_drag_test.dart | batch ta11-13 (2 dups removed a7bb8efc7)
 test/core/window_persistence_test.dart | batch ta11-13 (1 strengthened 92a1b3449: no-slot window — asserted before the async save)
+T3 26.12 02:00Z: group branch test/audit-ta11b @ 92a1b3449 pushed (5 commits). test/core base f742cba60 1537/10/2 → branch 1534/10/2 (the 2 failures = app_paths_test 'תיקיית מסדים מוגנת מכתיבה' on both, root env); coverage 17251 = 17251, 0 lost; analyze/format clean. prbody/ta11b-g-fix e513d85ef READY — needs QA qa-ta11b-g (not T3).
+Also re-checked in full the two '(new tests since 19.12)' cases in large files: view_window_scope_test #6956 click test, view_window_opener_test first-frame timeout test — kept.
