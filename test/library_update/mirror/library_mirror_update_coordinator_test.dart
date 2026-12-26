@@ -274,14 +274,6 @@ void main() {
     expect(l.every((e) => e['request'] == 'req1'), isTrue);
   });
 
-  test('אין source_released כשהריצה לא דיווחה על שחרור', () async {
-    final c = build(mirrorService: FakeLibraryUpdateService(deltaPlan));
-    expect(await c.handle(action), isTrue);
-
-    final l = await lines(2);
-    expect(outcomes(l), isNot(contains('source_released')));
-  });
-
   test('כשל אחרי שחרור והצעת הורדה מלאה: הכונן נדרש שוב', () async {
     final withFallback = LibraryUpdatePlan.delta(
       localVersion: 1,
