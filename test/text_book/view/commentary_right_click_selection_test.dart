@@ -515,6 +515,19 @@ void main() {
       addTearDown(
         () => Settings.setValue(ShortcutValidator.reportErrorKey, previous),
       );
+      // הדיווח מתחיל בטעינת תוכן המפרש מהספק; זה הצעד הנראה שלו כאן.
+      final provider = _CountingCommentaryProvider();
+      LibraryProviderManager.instance.resetForTesting();
+      LibraryProviderManager.instance.seedMappingsForTesting(
+        mapping: {
+          BookCompositeKey.create(
+            title: 'מפרש בדיקה',
+            categoryId: 1,
+            fileType: 'txt',
+          ): provider,
+        },
+        providers: [provider],
+      );
       final bookKeys = <LogicalKeyboardKey>[];
       await _pump(
         tester,
@@ -538,8 +551,11 @@ void main() {
 
       await tester.tap(find.textContaining('זהו פירוש'));
       await tester.pump(kDoubleTapTimeout);
+      Link.clearContentCache();
+      provider.reads.clear();
       await pressReport();
       expect(bookKeys, contains(key), reason: 'בלי בחירה');
+      expect(provider.reads, isEmpty, reason: 'בלי בחירה אין דיווח');
 
       bookKeys.clear();
       tester
@@ -550,6 +566,11 @@ void main() {
         bookKeys,
         isNot(contains(key)),
         reason: 'הדיווח נפתח על המפרש, ולא על הספר הראשי שמסביב',
+      );
+      expect(
+        provider.reads,
+        ['מפרש בדיקה.txt:1'],
+        reason: 'הקיצור פותח את הדיווח על פסקת המפרש, ולא רק בולע את המקש',
       );
       debugDefaultTargetPlatformOverride = null;
     });
@@ -634,4 +655,14 @@ class _TestSettingsBloc extends Bloc<SettingsEvent, SettingsState>
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _CountingCommentaryProvider extends FakeCommentaryLibraryProvider {
+  final reads = <String>[];
+
+  @override
+  Future<String> getLinkContent(Link link) {
+    reads.add('${link.path2}:${link.index2}');
+    return super.getLinkContent(link);
+  }
 }
