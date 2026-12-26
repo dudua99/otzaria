@@ -19,6 +19,7 @@ import 'package:otzaria/text_book/utils/commentary_title_visibility.dart';
 import 'package:otzaria/text_book/utils/inline_notes_utils.dart';
 import 'package:otzaria/text_display/text_display_exports.dart';
 import 'package:otzaria/utils/text/text_manipulation.dart' as utils;
+import 'package:otzaria/widgets/controls/app_icon_button.dart';
 import 'package:otzaria/widgets/feedback/loading_indicator.dart';
 import 'package:otzaria/widgets/misc/app_popup_menu.dart';
 import 'package:otzaria/widgets/misc/app_selection_area.dart';
@@ -182,6 +183,10 @@ class LinkHoverPreviewContent extends StatefulWidget {
   /// כשמסופק — הכותרת הופכת ללחיצה (מעבר ליעד) ומופיע לצידה אייקון פתיחה.
   final VoidCallback? onOpen;
 
+  /// כשמסופק — כפתור "דווח על יעד הקישור" בשורת הכותרת, כמו בתפריטי הקישורים
+  /// (#7631). [LinkPreviewOverlay.show] סוגר את החלונית לפני פתיחת הדיווח.
+  final VoidCallback? onReportTarget;
+
   /// פרופיל תצוגת המפרשים של הכרטיסייה שממנה נפתחה החלונית. כשמסופק — גובר
   /// על ההגדרות הגלובליות, כדי שהתצוגה המקדימה תשקף את מה שהמשתמש רואה בטאב.
   final TextDisplayProfile? displayProfile;
@@ -200,18 +205,23 @@ class LinkHoverPreviewContent extends StatefulWidget {
   /// הקטע שמעליו ברצף קטעים; כותרת זהה לשלו אינה חוזרת (#7729, כמו #4616).
   final Link? previousLink;
 
+  /// נגלל מתחת לגוף, והכותרת נשארת קבועה מעל שניהם (#8169).
+  final Widget? trailing;
+
   const LinkHoverPreviewContent({
     super.key,
     required this.link,
     this.maxContentLines,
     this.compact = false,
     this.onOpen,
+    this.onReportTarget,
     this.displayProfile,
     this.removeNikud,
     this.removePunctuation,
     this.maxFontSize,
     this.selectionSource,
     this.previousLink,
+    this.trailing,
   });
 
   @override
@@ -338,26 +348,45 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                     maxLines: 2,
                     style: titleStyle,
                   );
-            if (onOpen == null) return titleText;
-            return InkWell(
-              onTap: onOpen,
-              child: Row(
-                children: [
-                  Expanded(child: titleText),
-                  const SizedBox(width: AppTokens.spaceSM),
-                  Icon(
-                    FluentIcons.open_24_regular,
-                    size: compact ? AppTokens.iconXS : AppTokens.iconSM,
-                    color: colorScheme.primary,
-                  ),
-                ],
-              ),
+            final iconSize = compact ? AppTokens.iconXS : AppTokens.iconSM;
+            final opener = onOpen == null
+                ? titleText
+                : InkWell(
+                    onTap: onOpen,
+                    child: Row(
+                      children: [
+                        Expanded(child: titleText),
+                        const SizedBox(width: AppTokens.spaceSM),
+                        Icon(
+                          FluentIcons.open_24_regular,
+                          size: iconSize,
+                          color: colorScheme.primary,
+                        ),
+                      ],
+                    ),
+                  );
+            final onReportTarget = widget.onReportTarget;
+            if (onReportTarget == null) return opener;
+            return Row(
+              children: [
+                Expanded(child: opener),
+                const SizedBox(width: AppTokens.spaceXS),
+                AppIconButton(
+                  icon: const Icon(FluentIcons.error_circle_24_regular),
+                  tooltip: context.settingsText('דווח על יעד הקישור'),
+                  size: AppIconButtonSize.small,
+                  extent: iconSize + AppTokens.spaceSM,
+                  foregroundColor: colorScheme.onSurfaceVariant,
+                  onPressed: onReportTarget,
+                ),
+              ],
             );
           },
         );
         final repeatsPrevious = _repeatsPrevious;
-        final shownTitle = repeatsPrevious == null
-            ? title
+        // כותרת שחוזרת על הקודמת מוסתרת יחד עם הקו שמתחתיה.
+        Widget unlessRepeated(Widget child) => repeatsPrevious == null
+            ? child
             : FutureBuilder<bool>(
                 future: repeatsPrevious,
                 // עד שהכתובות נטענות משווים את החלופיות, כדי שלא תהבהב כותרת.
@@ -367,8 +396,9 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                   previousDisplayTitle: null,
                 ),
                 builder: (context, repeats) =>
-                    repeats.data ?? false ? const SizedBox.shrink() : title,
+                    repeats.data ?? false ? const SizedBox.shrink() : child,
               );
+        final shownTitle = unlessRepeated(title);
         return LayoutBuilder(
           builder: (context, constraints) => Column(
             mainAxisSize: MainAxisSize.min,
@@ -387,12 +417,14 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                 )
               else
                 padded(shownTitle),
-              padded(
-                Divider(
-                  height: compact ? AppTokens.spaceSM : AppTokens.spaceMD,
+              unlessRepeated(
+                padded(
+                  Divider(
+                    height: compact ? AppTokens.spaceSM : AppTokens.spaceMD,
+                  ),
                 ),
               ),
-              Flexible(
+              _flexibleBody(
                 child: FutureBuilder<String>(
                   future: link.content,
                   builder: (context, snapshot) {
@@ -464,6 +496,7 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                           renderSettings,
                         ) ??
                         text;
+                    if (widget.trailing != null) return padded(content);
                     if (maxContentLines == null) {
                       return SingleChildScrollView(
                         primary: false,
@@ -517,6 +550,23 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
           ),
         );
       },
+    );
+  }
+
+  /// הגוף, ומתחתיו [LinkHoverPreviewContent.trailing] באותו אזור גלילה.
+  Widget _flexibleBody({required Widget child}) {
+    final trailing = widget.trailing;
+    return Flexible(
+      child: trailing == null
+          ? child
+          : SingleChildScrollView(
+              primary: false,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [child, trailing],
+              ),
+            ),
     );
   }
 }

@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:provider/provider.dart' show ProviderNotFoundException;
+import 'package:otzaria/core/external_link_launcher.dart';
 import 'package:otzaria/attached_libraries/models/attached_library_update_status.dart';
 import 'package:otzaria/attached_libraries/repository/attached_libraries_repository.dart';
 import 'package:otzaria/attached_libraries/repository/update/attached_library_update_service.dart';
@@ -26,6 +27,7 @@ import 'package:flutter/material.dart';
 import 'package:otzaria/core/messages/pdf_messages.dart';
 import 'package:otzaria/core/messages/common_messages.dart';
 import 'package:otzaria/core/messages/plugin_messages.dart';
+import 'package:otzaria/core/messages/report_messages.dart';
 import 'package:otzaria/core/windowing/app_window_keys.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocProvider;
 import 'package:otzaria/core/windowing/window_fullscreen_cubit.dart';
@@ -412,6 +414,16 @@ class PluginBridgeDependencies {
   })?
   showReportSenderDialog;
 
+  /// כמו [showReportSenderDialog], עם אזור לצירוף תמונות. רק דיווח על תוסף
+  /// משתמש בו; דיווח תיקון ספר נשאר עם הדיאלוג הרגיל. null: בלי תמונות.
+  final Future<({String email, List<AppReportImage> images})?> Function({
+    required String title,
+    required String content,
+    required String initialEmail,
+    required bool emailRequired,
+  })?
+  showReportSenderWithImagesDialog;
+
   /// אישור עם תיבת "אל תשאל שוב" שכותרתה [rememberLabel]. null: [showConfirmDialog]
   /// בלי התיבה (בבדיקות ובמארחים בלי ממשק).
   final Future<({bool confirmed, bool remember})> Function({
@@ -622,6 +634,7 @@ class PluginBridgeDependencies {
     required this.showConfirmDialog,
     required this.showWarningDialog,
     this.showReportSenderDialog,
+    this.showReportSenderWithImagesDialog,
     this.showRememberableConfirmDialog,
     this.requestPluginInstall,
     this.requestLocalPluginInstall,
@@ -894,9 +907,8 @@ class PluginBridgeAdapter {
   }
 
   String _savedReportSenderEmail() =>
-      Settings.getValue<String>(
-        SettingsRepository.keyErrorReportSenderEmail,
-      )?.trim() ??
+      Settings.getValue<String>(SettingsRepository.keyErrorReportSenderEmail)
+          ?.trim() ??
       '';
 
   Future<void> _saveReportSenderEmail(String email) =>
@@ -904,6 +916,37 @@ class PluginBridgeAdapter {
         SettingsRepository.keyErrorReportSenderEmail,
         email,
       );
+
+  /// אישור דיווח על תוסף: הכתובת והתמונות שהמשתמש צירף. null: בוטל.
+  Future<({String email, List<AppReportImage> images})?> _confirmPluginReport({
+    required String title,
+    required String content,
+    required String initialEmail,
+  }) async {
+    final dialog = _dependencies.showReportSenderWithImagesDialog;
+    if (dialog == null) {
+      final email = await _confirmReportSender(
+        title: title,
+        content: content,
+        initialEmail: initialEmail,
+        emailRequired: false,
+      );
+      return email == null
+          ? null
+          : (email: email, images: const <AppReportImage>[]);
+    }
+    final result = await dialog(
+      title: title,
+      content: content,
+      initialEmail: initialEmail,
+      emailRequired: false,
+    );
+    if (result == null) return null;
+    final email = result.email.trim();
+    final valid =
+        email.isEmpty || DirectErrorReportService.isValidSenderEmail(email);
+    return valid ? (email: email, images: result.images) : null;
+  }
 
   /// מציג את הכתובת שתצורף ומאפשר לערוך אותה לפני האישור. מחזיר כתובת תקינה
   /// (או ריקה כשאינה חובה), או null אם המשתמש ביטל.
@@ -1011,6 +1054,7 @@ class PluginBridgeAdapter {
   static const _maxConcurrentSearchStreams = 4;
   static const _maxConcurrentNetworkFetchStreams = 4;
   static const _maxNetworkFetchChunkCodeUnits = 32 * 1024;
+  static const _maxBufferedNetworkFetchCodeUnits = 4 * 1024 * 1024;
   static const _maxSearchDuration = Duration(minutes: 2);
   static const _searchIdleTimeout = Duration(seconds: 30);
   static final _streamIdPattern = RegExp(r'^[A-Za-z0-9_-]{1,64}$');
@@ -1459,13 +1503,11 @@ class PluginBridgeAdapter {
   // ----------------------------------------------------------------
   // icons.*, fonts.*, app.*
   // ----------------------------------------------------------------
-  Future<dynamic> _handleIcons(
-    String action,
-    Map<String, dynamic> args,
-  ) async {
+  Future<dynamic> _handleIcons(String action, Map<String, dynamic> args) async {
     switch (action) {
       case 'resolve':
-        final scheme = _dependencies.themePayloadBuilder()['colorScheme'] as Map;
+        final scheme =
+            _dependencies.themePayloadBuilder()['colorScheme'] as Map;
         final context = rpcWindowContext;
         return resolvePluginIcons(
           args,
@@ -1479,10 +1521,7 @@ class PluginBridgeAdapter {
     }
   }
 
-  Future<dynamic> _handleFonts(
-    String action,
-    Map<String, dynamic> args,
-  ) async {
+  Future<dynamic> _handleFonts(String action, Map<String, dynamic> args) async {
     switch (action) {
       case 'resolveFamilies':
         final families = args['families'];
@@ -1589,9 +1628,10 @@ class PluginBridgeAdapter {
             !await _confirmOpenUrl(uri)) {
           return false;
         }
-        final launched = await launchUrl(
+        final launched = await launchExternalUrl(
           uri,
           mode: LaunchMode.externalApplication,
+          context: rpcWindowContext,
         );
         if (!launched) {
           throw Exception('error.internal: failed to open URL');
@@ -1733,9 +1773,7 @@ class PluginBridgeAdapter {
         return AttachedLibrariesRepository.instance.libraries
             .map((attached) {
               final update = AttachedLibraryUpdateService.instance
-                  .statusForMetadata(
-                    attached,
-                  );
+                  .statusForMetadata(attached);
               final bool? updateAvailable = update.offer != null
                   ? true
                   : switch (update) {
@@ -3601,9 +3639,7 @@ class PluginBridgeAdapter {
                 tabsBloc.isClosed ||
                 !tabsBloc.state.tabs
                     .expand(leafPanes)
-                    .any(
-                      (pane) => identical(pane, target),
-                    )) {
+                    .any((pane) => identical(pane, target))) {
               return false;
             }
             final coordinator = _windowDependencies.bookOpenCoordinator;
@@ -3640,10 +3676,7 @@ class PluginBridgeAdapter {
               ? (await DeclarativeLibraryBookAccess.otzaria(
                   _windowDependencies.bookOpenCoordinator,
                 ).findUniqueBooks([_identityFields(args)])).single
-              : _findPluginBook(
-                  await DataRepository.instance.library,
-                  args,
-                );
+              : _findPluginBook(await DataRepository.instance.library, args);
           if (book == null) return false;
           if (reader == 'native' && book is TextBook) {
             final registry = PluginTextReaderRegistry.instance;
@@ -4230,11 +4263,7 @@ class PluginBridgeAdapter {
         final ref = currentPane is TextBookTab
             ? await resolveTextReaderRef(currentPane)
             : null;
-        return _buildCurrentSelection(
-          currentPane,
-          ref,
-          rawNames: rawNames,
-        );
+        return _buildCurrentSelection(currentPane, ref, rawNames: rawNames);
       case 'copySelection':
         return copyReaderSelection(args);
       case 'findTextOccurrences':
@@ -4686,9 +4715,7 @@ class PluginBridgeAdapter {
             !identical(window.tabsBloc.state.readingPane, tab) ||
             !window.tabsBloc.state.tabs
                 .expand(leafPanes)
-                .any(
-                  (candidate) => identical(candidate, tab),
-                ) ||
+                .any((candidate) => identical(candidate, tab)) ||
             !registration.isCurrent ||
             !identical(tab.blocState, state) ||
             !identical(DataRepository.instance.libraryCacheIdentity, catalog) ||
@@ -6848,9 +6875,7 @@ class PluginBridgeAdapter {
     if (canonical == null || !await File(canonical).exists()) {
       throw Exception('error.not_found: selected file does not exist');
     }
-    final registration = await _registerUserFile(
-      canonicalPath: canonical,
-    );
+    final registration = await _registerUserFile(canonicalPath: canonical);
     await _saveUserFileGrant(registration.token, canonical, writable: writable);
     final size = await File(canonical).length();
     _checkFileAccess();
@@ -7010,9 +7035,7 @@ class PluginBridgeAdapter {
         throw Exception('error.invalid_params: could not resolve target path');
       }
       await _atomicWrite(upload, canonical);
-      final registration = await _registerUserFile(
-        canonicalPath: canonical,
-      );
+      final registration = await _registerUserFile(canonicalPath: canonical);
       await _saveUserFileGrant(registration.token, canonical, writable: true);
       final size = await File(canonical).length();
       await FilePickerDirectoryHistory.remember(
@@ -7388,10 +7411,7 @@ class PluginBridgeAdapter {
     final token = args['token'] as String?;
     if (token == null) throw Exception('error.invalid_params: token required');
     final canonical = await _resolveGrantedFilePath(token);
-    final url = await _registerUserFile(
-      canonicalPath: canonical,
-      token: token,
-    );
+    final url = await _registerUserFile(canonicalPath: canonical, token: token);
     return {
       'token': token,
       'url': url.url,
@@ -7712,9 +7732,7 @@ class PluginBridgeAdapter {
         writable: writable || existingWritable,
       );
     }
-    final registration = await _registerUserFile(
-      canonicalPath: canonical,
-    );
+    final registration = await _registerUserFile(canonicalPath: canonical);
     await _saveUserFileGrant(registration.token, canonical, writable: writable);
     return (
       token: registration.token,
@@ -8394,9 +8412,10 @@ class PluginBridgeAdapter {
         );
 
         try {
-          final launched = await launchUrl(
+          final launched = await launchExternalUrl(
             emailUri,
             mode: LaunchMode.externalApplication,
+            context: rpcWindowContext,
           );
           if (!launched) {
             throw Exception('Failed to launch email client');
@@ -8429,17 +8448,17 @@ class PluginBridgeAdapter {
         // הדיאלוג הוא גבול האבטחה, ולכן חייב לחשוף גם את הכתובת שתישלח:
         // היא בשדה הכתובת, ממולאת מהשמורה (או מזו של התוסף כשאין שמורה),
         // והמשתמש יכול לשנות או למחוק אותה.
-        final email = await _confirmReportSender(
+        final confirmed = await _confirmPluginReport(
           title: 'שליחת דיווח למפתח התוסף',
           content:
               'התוסף "${plugin.name}" מבקש לשלוח דיווח לאתר אוצריא, '
               'שיעביר אותו למפתח התוסף.\n\nתוכן הדיווח:\n$preview',
           initialEmail: savedEmail.isNotEmpty ? savedEmail : pluginEmail,
-          emailRequired: false,
         );
-        if (email == null) {
+        if (confirmed == null) {
           return 'cancelled';
         }
+        final email = confirmed.email;
         // כמו בדיווח על תקלה, כתובת שהמשתמש הקליד נשמרת לפעם הבאה. כתובת
         // שהתוסף מילא מראש לא נשמרת: תוסף לא יקבע את זהות המשתמש בדיווחים.
         if (email.isNotEmpty && email != savedEmail && email != pluginEmail) {
@@ -8455,9 +8474,17 @@ class PluginBridgeAdapter {
               ? args['reportType'] as String
               : null,
           reporterEmail: email.isEmpty ? null : email,
+          images: confirmed.images,
         );
         final status = await _reportService.submitReport(record);
-        return status == PluginReportDeliveryStatus.sent ? 'sent' : 'queued';
+        return switch (status) {
+          PluginReportDeliveryStatus.sent => 'sent',
+          PluginReportDeliveryStatus.queued => 'queued',
+          PluginReportDeliveryStatus.queuedImagesUnconfirmed => () {
+            UiSnack.showWarning(ReportMessages.pluginReportImagesUnconfirmed);
+            return 'queued';
+          }(),
+        };
 
       // ביט אחד בלבד: קיום כתובת שמורה, בלי לחשוף את הכתובת עצמה לתוסף.
       case 'hasReporterEmail':
@@ -8686,7 +8713,10 @@ class PluginBridgeAdapter {
             ? WorkspaceScope.all
             : _workspaceScope();
         return bloc.state.bookmarks
-            .where((b) => scope.isVisible(b.workspaceId))
+            // ה-API הקיים מזהה סימניות לפי ספר ואינדקס קבוע.
+            .where(
+              (b) => !b.followsLastPosition && scope.isVisible(b.workspaceId),
+            )
             .take(limit < 0 ? 0 : limit)
             .map(
               (b) => {
@@ -8754,7 +8784,10 @@ class PluginBridgeAdapter {
           final scope = _workspaceScope();
           for (var i = 0; i < bookmarks.length; i++) {
             final item = bookmarks[i];
-            if (!scope.isVisible(item.workspaceId)) continue;
+            if (item.followsLastPosition ||
+                !scope.isVisible(item.workspaceId)) {
+              continue;
+            }
             if (!PluginBookIdentity.matches(
               item.book,
               id: id,
@@ -9837,7 +9870,7 @@ class PluginBridgeAdapter {
         final isLocal =
             requiredNetworkPermissionFor(uri) == 'network.localhost';
         final what = isLocal
-            ? 'גישה לשירותים מקומיים (network.localhost)'
+            ? 'גישה לתוכנות אחרות במחשב (network.localhost)'
             : 'גישה לאינטרנט (network.access)';
         final separation = !isLocal
             ? 'network.localhost אינה מכסה אינטרנט.'
@@ -10005,9 +10038,7 @@ class PluginBridgeAdapter {
     try {
       final canonical =
           await canonicalizeNearestExistingAsync(file.path) ?? file.path;
-      final registration = await _registerUserFile(
-        canonicalPath: canonical,
-      );
+      final registration = await _registerUserFile(canonicalPath: canonical);
       await _dropEvictedRemoteGrants();
       await _saveUserFileGrant(registration.token, canonical, writable: false);
       if (generation != _remoteFiles.generationForPlugin(plugin.pluginId)) {
@@ -10074,6 +10105,11 @@ class PluginBridgeAdapter {
     if (_pendingNetworkFetchCancellations.remove(streamId)) {
       return {'completed': false, 'cancelled': true};
     }
+    final publicArgs = Map<String, dynamic>.of(args)..remove(_streamIdKey);
+    final request = await _prepareNetworkRequest(publicArgs);
+    if (_pendingNetworkFetchCancellations.remove(streamId)) {
+      return {'completed': false, 'cancelled': true};
+    }
     if (_activeNetworkFetchStreams.containsKey(streamId)) {
       throw Exception('error.invalid_params: duplicate network stream id');
     }
@@ -10084,14 +10120,9 @@ class PluginBridgeAdapter {
       );
     }
 
-    final publicArgs = Map<String, dynamic>.of(args)..remove(_streamIdKey);
-    final request = await _prepareNetworkRequest(publicArgs);
-    if (_pendingNetworkFetchCancellations.remove(streamId)) {
-      return {'completed': false, 'cancelled': true};
-    }
-
     final abort = Completer<void>();
     final cancellation = Completer<void>();
+    StreamSubscription<String>? reader;
     StreamIterator<String>? iterator;
     var cancelled = false;
     var expired = false;
@@ -10100,6 +10131,7 @@ class PluginBridgeAdapter {
       if (!abort.isCompleted) abort.complete();
       if (!cancellation.isCompleted) cancellation.complete();
       await iterator?.cancel();
+      await reader?.cancel();
     }
 
     _activeNetworkFetchStreams[streamId] = cancel;
@@ -10128,6 +10160,33 @@ class PluginBridgeAdapter {
         return {'completed': false, 'cancelled': true};
       }
 
+      // קריאת הגוף מתקדמת עד שהחוצץ מתמלא, גם כשהדף ממתין לחזרה מהשעיה.
+      final buffer = StreamController<String>();
+      var buffered = 0;
+      void finishReading() {
+        deadline.cancel();
+        unawaited(buffer.close());
+      }
+
+      final source = reader = response.body.listen(
+        (body) {
+          if (body.isEmpty) return;
+          buffered += body.length;
+          buffer.add(body);
+          if (buffered >= _maxBufferedNetworkFetchCodeUnits) reader?.pause();
+        },
+        onError: (Object error, StackTrace stackTrace) {
+          buffer.addError(error, stackTrace);
+          finishReading();
+        },
+        onDone: finishReading,
+        cancelOnError: true,
+      );
+      iterator = StreamIterator<String>(buffer.stream);
+      // מנוי פעיל מאפשר לביטול לנקות את החוצץ גם לפני מסירת הכותרות.
+      var next = iterator.moveNext();
+      next.ignore(); // השגיאה תימסר אחרי הכותרות.
+
       await eventSink(_networkFetchStreamEvent, {
         'streamId': streamId,
         'chunk': {
@@ -10139,10 +10198,8 @@ class PluginBridgeAdapter {
         },
       });
 
-      iterator = StreamIterator<String>(response.body);
-      while (!cancelled && await iterator.moveNext()) {
+      while (!cancelled && await next) {
         final body = iterator.current;
-        if (body.isEmpty) continue;
         for (final fragment in _splitNetworkFetchChunk(body)) {
           if (cancelled) break;
           await eventSink(_networkFetchStreamEvent, {
@@ -10150,6 +10207,11 @@ class PluginBridgeAdapter {
             'chunk': {'sequence': sequence++, 'type': 'data', 'body': fragment},
           });
         }
+        buffered -= body.length;
+        if (source.isPaused && buffered < _maxBufferedNetworkFetchCodeUnits) {
+          source.resume();
+        }
+        next = iterator.moveNext();
       }
       if (expired) throw TimeoutException('Network stream timed out');
       return {
@@ -10165,6 +10227,7 @@ class PluginBridgeAdapter {
       deadline.cancel();
       _activeNetworkFetchStreams.remove(streamId);
       await iterator?.cancel();
+      await reader?.cancel();
     }
   }
 

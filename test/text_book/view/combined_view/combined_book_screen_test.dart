@@ -2,7 +2,9 @@ import 'package:flutter/gestures.dart';
 import 'package:otzaria/text_book/models/book_notes.dart';
 import 'package:otzaria/book_common/utils/commentators_menu.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show RenderCustomPaint, SelectedContent;
+import 'package:flutter/services.dart';
+import 'package:flutter/rendering.dart'
+    show RenderCustomPaint, RenderParagraph, SelectedContent;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +27,8 @@ import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
 import 'package:otzaria/text_book/bloc/text_book_event.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/book_common/models/commentator_group.dart';
+import 'package:otzaria/text_book/utils/commentators_context_menu.dart'
+    show kParagraphCommentatorsMenuLabel;
 import 'package:otzaria/data/repository/text_book_repository.dart';
 import 'package:otzaria/text_book/view/combined_view/combined_book_screen.dart';
 import 'package:otzaria/text_book/view/page_shape/simple_text_viewer.dart';
@@ -1676,6 +1680,195 @@ void main() {
     });
   }
 
+  // #7926: בתפריט "מפרשים על פסקה זו" לכל מפרש יש הצצה בריחוף (#7203), אבל
+  // לרשומת "הערות" לא הייתה — אפשר היה רק לבחור אותה ולראות בסרגל הצד.
+  for (final pageShape in [false, true]) {
+    testWidgets('ריחוף על "הערות" בתפריט המפרשים מציג את הערות הפסקה: '
+        'צורת הדף=$pageShape', (tester) async {
+      addTearDown(LinkPreviewOverlay.dismiss);
+      const raw =
+          'שורה<sup class="footnote-marker">א</sup><i class="footnote">גוף ההערה הראשונה</i>'
+          ' המשך<sup class="footnote-marker">ב</sup><i class="footnote">גוף ההערה השנייה</i>';
+      final loaded = _loadedState().copyWith(
+        content: const [raw, 'שורה אחרת'],
+        availableCommentators: const [kNotesCommentatorTitle],
+        commentatorGroups: const [
+          CommentatorGroup(
+            title: 'שאר מפרשים',
+            commentators: [kNotesCommentatorTitle],
+          ),
+        ],
+        visibleIndices: const [0, 1],
+      );
+      final textBloc = _RecordingTextBookBloc(loaded);
+      final tab = TextBookTab(
+        book: loaded.book,
+        index: 0,
+        blocOverride: textBloc,
+      );
+      addTearDown(tab.dispose);
+      final notesBloc = StubPersonalNotesBloc(
+        const PersonalNotesState.initial(),
+      );
+      final settingsBloc = StubSettingsBloc(SettingsState.initial());
+      addTearDown(notesBloc.close);
+      addTearDown(settingsBloc.close);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MultiBlocProvider(
+            providers: [
+              BlocProvider<TextBookBloc>.value(value: textBloc),
+              BlocProvider<PersonalNotesBloc>.value(value: notesBloc),
+              BlocProvider<SettingsBloc>.value(value: settingsBloc),
+            ],
+            child: Scaffold(
+              body: pageShape
+                  ? SimpleTextViewer(
+                      content: loaded.content,
+                      fontSize: 18,
+                      openBookCallback: (_) {},
+                      isMainText: true,
+                    )
+                  : CombinedView(
+                      data: loaded.content,
+                      tab: tab,
+                      openBookCallback: (_) {},
+                      openLeftPaneTab: (_, {searchText}) {},
+                      textSize: 18,
+                      showCommentaryAsExpansionTiles: false,
+                    ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final region = find.byType(AppContextMenuRegion).first;
+      final context = tester.element(region);
+      final menu = tester
+          .widget<AppContextMenuRegion>(region)
+          .menuBuilder(context, tester.getCenter(region));
+      final commentators = menu
+          .singleWhere(
+            (entry) => entry.label == kParagraphCommentatorsMenuLabel,
+          )
+          .childrenBuilder!();
+      await tester.pumpAndSettle();
+      final notesEntry = commentators.singleWhere(
+        (entry) => entry.label == kNotesCommentatorTitle,
+      );
+      expect(notesEntry.hoverPreviewBuilder, isNotNull);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<SettingsBloc>.value(
+            value: settingsBloc,
+            child: Scaffold(
+              body: Builder(builder: notesEntry.hoverPreviewBuilder!),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final shown = tester
+          .widgetList<SmartTextWidget>(find.byType(SmartTextWidget))
+          .map((widget) => widget.text)
+          .join('\n');
+      expect(shown, contains('גוף ההערה הראשונה'));
+      expect(shown, contains('גוף ההערה השנייה'));
+      expect(shown, isNot(contains('שורה אחרת')));
+      expect(find.text(kNotesCommentatorTitle), findsOneWidget);
+    });
+  }
+
+  // #7631: בחלונית הצפה של קישור לא הייתה דרך לדווח על יעד שגוי, אף שהפעולה
+  // קיימת בתפריטי הקישורים.
+  for (final pageShape in [false, true]) {
+    testWidgets(
+      'חלונית הקישור הצפה מציעה "דווח על יעד הקישור": צורת הדף=$pageShape',
+      (tester) async {
+        final link = Link(
+          heRef: 'בראשית לז, א',
+          index1: 1,
+          path2: 'בראשית',
+          index2: 1,
+          connectionType: 'reference',
+          anchorStart: 0,
+          anchorLabel: 'א',
+        );
+        final textBookBloc = _RecordingTextBookBloc(
+          _loadedState().copyWith(
+            links: [link],
+            linksByLine: {
+              1: [link],
+            },
+          ),
+        );
+        final personalNotesBloc = StubPersonalNotesBloc(
+          const PersonalNotesState.initial(),
+        );
+        final settingsBloc = StubSettingsBloc(SettingsState.initial());
+        final tab = TextBookTab(book: TextBook(title: 'ספר בדיקה'), index: 0);
+        addTearDown(textBookBloc.close);
+        addTearDown(personalNotesBloc.close);
+        addTearDown(settingsBloc.close);
+        addTearDown(tab.dispose);
+        addTearDown(LinkPreviewOverlay.dismiss);
+
+        await tester.pumpWidget(
+          MultiBlocProvider(
+            providers: [
+              BlocProvider<TextBookBloc>.value(value: textBookBloc),
+              BlocProvider<PersonalNotesBloc>.value(value: personalNotesBloc),
+              BlocProvider<SettingsBloc>.value(value: settingsBloc),
+            ],
+            child: MaterialApp(
+              home: Scaffold(
+                body: pageShape
+                    ? SimpleTextViewer(
+                        content: const ['שורה א'],
+                        fontSize: 18,
+                        openBookCallback: (_) {},
+                        isMainText: true,
+                      )
+                    : CombinedView(
+                        data: const ['שורה א'],
+                        openBookCallback: (_) {},
+                        openLeftPaneTab: (_, {searchText}) {},
+                        textSize: 18,
+                        showCommentaryAsExpansionTiles: false,
+                        tab: tab,
+                      ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        const url = 'otzaria://anchor?ref=0_0';
+        final smartText = tester
+            .widgetList<SmartTextWidget>(find.byType(SmartTextWidget))
+            .firstWhere((widget) => widget.text.contains(url));
+        smartText.onAnchorHover!(url, const Offset(100, 100));
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.pump();
+
+        final preview = tester.widget<LinkHoverPreviewContent>(
+          find.byType(LinkHoverPreviewContent),
+        );
+        expect(preview.link, same(link));
+        expect(find.byTooltip('דווח על יעד הקישור'), findsOneWidget);
+
+        await tester.tap(find.byTooltip('דווח על יעד הקישור'));
+        await tester.pump();
+        expect(find.byType(LinkHoverPreviewContent), findsNothing);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+      },
+    );
+  }
+
   testWidgets('כניסה חוזרת לעוגן הפעיל אינה בונה מחדש את הפופאפ', (
     tester,
   ) async {
@@ -1851,6 +2044,116 @@ void main() {
       );
       expect(openedPane, 1);
     },
+  );
+
+  testWidgets(
+    'לחיצה ימנית מחוץ לבחירה: התפריט לא מציע חיפוש על הטקסט שבוטל (#7928)',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(900, 700));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      const lines = ['שורה ראשונה בספר', 'שורה שנייה בספר'];
+      final textBookBloc = _RecordingTextBookBloc(
+        _loadedState().copyWith(content: lines, visibleIndices: const [0, 1]),
+      );
+      addTearDown(textBookBloc.close);
+      final personalNotesBloc = StubPersonalNotesBloc(
+        const PersonalNotesState.initial(),
+      );
+      addTearDown(personalNotesBloc.close);
+      final settingsBloc = StubSettingsBloc(SettingsState.initial());
+      addTearDown(settingsBloc.close);
+      final tab = TextBookTab(book: TextBook(title: 'ספר בדיקה'), index: 0);
+      addTearDown(tab.dispose);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MultiBlocProvider(
+            providers: [
+              BlocProvider<TextBookBloc>.value(value: textBookBloc),
+              BlocProvider<PersonalNotesBloc>.value(value: personalNotesBloc),
+              BlocProvider<SettingsBloc>.value(value: settingsBloc),
+            ],
+            child: Scaffold(
+              body: CombinedView(
+                data: lines,
+                openBookCallback: (_) {},
+                openLeftPaneTab: (_, {searchText}) {},
+                textSize: 18,
+                showCommentaryAsExpansionTiles: false,
+                tab: tab,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // מרכז המילה [word] בפסקה המצוירת שמכילה אותה.
+      Offset wordCenter(String word) {
+        final paragraph = tester.allRenderObjects
+            .whereType<RenderParagraph>()
+            .firstWhere((p) => p.text.toPlainText().contains(word));
+        final start = paragraph.text.toPlainText().indexOf(word);
+        final box = paragraph
+            .getBoxesForSelection(
+              TextSelection(
+                baseOffset: start,
+                extentOffset: start + word.length,
+              ),
+            )
+            .first;
+        return paragraph.localToGlobal(box.toRect().center);
+      }
+
+      // לחיצה כפולה בוחרת מילה בשורה הראשונה.
+      final first = wordCenter('ראשונה');
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: first);
+      await mouse.down(first);
+      await mouse.up();
+      await tester.pump(const Duration(milliseconds: 50));
+      await mouse.down(first);
+      await mouse.up();
+      await tester.pumpAndSettle();
+      await mouse.removePointer();
+
+      Future<void> rightClick(Offset at) async {
+        final right = await tester.createGesture(
+          kind: PointerDeviceKind.mouse,
+          buttons: kSecondaryButton,
+        );
+        await right.addPointer(location: at);
+        await right.down(at);
+        await tester.pump(const Duration(milliseconds: 200));
+        await right.up();
+        await tester.pumpAndSettle();
+        await right.removePointer();
+      }
+
+      // על הבחירה: החיפוש מוצע על הטקסט הנבחר (ההתנהגות של b3cf323a0).
+      await rightClick(first);
+      final selectedSearch = find.byWidgetPredicate(
+        (w) =>
+            w is Tooltip &&
+            (w.message ?? '').startsWith('חיפוש "') &&
+            (w.message ?? '').endsWith('בכל הספרים'),
+      );
+      expect(selectedSearch, findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+
+      // מחוץ לבחירה (שורה אחרת): הבחירה מתבטלת, ולכן גם התפריט שנפתח
+      // באותה לחיצה בנוי כמו בלי בחירה.
+      await rightClick(wordCenter('שנייה'));
+      expect(find.byTooltip('חיפוש בכל הספרים'), findsOneWidget);
+      expect(
+        selectedSearch,
+        findsNothing,
+        reason: 'הבחירה בוטלה, ואין להציע חיפוש על טקסט שאינו מסומן',
+      );
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.windows),
   );
 
   group('applyDisplayTextPreferences', () {

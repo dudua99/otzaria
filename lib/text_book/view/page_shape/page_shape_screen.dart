@@ -1,6 +1,7 @@
 import 'dart:collection';
 import 'dart:math' as math;
 
+import 'package:otzaria/text_book/view/split_book_next_part_button.dart';
 import 'package:otzaria/text_book/view/page_shape/utils/page_shape_default_commentators.dart';
 import 'package:otzaria/book_common/utils/commentator_name_matching.dart';
 import 'package:otzaria/book_common/utils/category_settings_utils.dart';
@@ -1513,8 +1514,20 @@ class _PageShapeScreenState extends State<PageShapeScreen>
     },
   );
 
-  /// הטקסט הראשי; לחיצה בו ממקדת את הערות הספר.
-  Widget _buildMainText(TextBookLoaded state) => Listener(
+  /// הטקסט הראשי. בספר מקרא מחולק — כפתור המעבר לחלק הסמוך בסוף הרשימה.
+  Widget _buildMainText(TextBookLoaded state) {
+    final text = _buildMainTextViewer(state);
+    final tab = widget.tab;
+    if (tab == null) return text;
+    return SplitBookNextPartButton(
+      tab: tab,
+      content: state.content,
+      child: text,
+    );
+  }
+
+  /// לחיצה בטקסט הראשי ממקדת את הערות הספר.
+  Widget _buildMainTextViewer(TextBookLoaded state) => Listener(
     onPointerDown: (_) => _focusMainBookNotes(),
     child: SimpleTextViewer(
       key: _mainTextViewerKey,
@@ -2451,7 +2464,18 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
   void _onMainPositionsChanged() {
     if (!mounted) return;
     final state = context.read<TextBookBloc>().state;
-    if (state is! TextBookLoaded || state.selectedIndex != null) return;
+    if (state is! TextBookLoaded) return;
+    final selected = state.selectedIndex;
+    if (selected != null) {
+      // שורה נבחרת עם סמני עוגן — המפרש ממשיך לפי הסמן שנקרא בתוכה (#7846).
+      if (_canFollowMarkers(
+        state,
+        CommentarySyncHelper.getLogicalIndex(selected, state.content),
+      )) {
+        _syncWithMainText(state);
+      }
+      return;
+    }
     final line = _referenceMainLine(state);
     if (line == null) return;
     // בתוך שורה עם סמני עוגן היעד תלוי גם במיקום שבתוכה (#7015); מניעת
@@ -2782,8 +2806,7 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
 
   /// אומדן היסט התווים הגלויים לפי החלק האנכי של הפסקה מעל קו הסנכרון.
   int? _markerOffset(TextBookLoaded state, int logicalIndex) {
-    if (state.selectedIndex != null ||
-        logicalIndex >= state.content.length ||
+    if (logicalIndex >= state.content.length ||
         !_canFollowMarkers(state, logicalIndex)) {
       return null;
     }
@@ -3230,7 +3253,8 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
       if (_lastSyncedIndex == null) {
         // סנכרון ראשוני: הרשימה נבנתה מאינדקס 0 וחייבת להגיע למקומה מיד.
         _scrollController.jumpTo(index: targetIndex, alignment: _syncAlignment);
-      } else if (state.selectedIndex != null) {
+      } else if (state.selectedIndex != null &&
+          state.selectedIndex != _lastSyncedMainIndex) {
         AppMotion.scroll(
           context,
           AppTokens.animPanelSlide,
@@ -3274,6 +3298,10 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
       epsilon: _glideEpsilonPixels,
     );
     if (delta == null) {
+      if (targetIndex != _lastSyncedIndex) {
+        // היעד החדש כבר מיושר, אבל גלילה קודמת עוד יכולה להזיז אותו.
+        _scrollOffsetController.jumpBy(0);
+      }
       return;
     }
 
