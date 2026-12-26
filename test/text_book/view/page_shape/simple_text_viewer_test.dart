@@ -1493,98 +1493,6 @@ void main() {
   });
 
   testWidgets(
-    'הוספת הערה ממפרש כשחלונית ההערות סגורה פותחת דיאלוג עצמאי',
-    (tester) async {
-      // רגרסיה: בצורת הדף המפרש חולק את ה-TextBookBloc של הספר הראשי. הוספת הערה
-      // ממפרש חייבת להישמר תחת ספר המפרש (דרך דיאלוג עצמאי), ולא לשלוח
-      // StartCreatingPersonalNote — שהיה שומר תחת הספר הראשי במספר שורה שגוי.
-      final textBookBloc = _TestTextBookBloc(_loadedState());
-      final personalNotesBloc = _TestPersonalNotesBloc(
-        PersonalNotesState(
-          isLoading: false,
-          bookId: 'ספר בדיקה',
-          locatedNotes: const [],
-          missingNotes: const [],
-          errorMessage: null,
-          filteredLocatedNotes: const [],
-          filteredMissingNotes: const [],
-        ),
-      );
-      final settingsBloc = StubSettingsBloc(SettingsState.initial());
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: MultiBlocProvider(
-            providers: [
-              BlocProvider<TextBookBloc>.value(value: textBookBloc),
-              BlocProvider<PersonalNotesBloc>.value(value: personalNotesBloc),
-              BlocProvider<SettingsBloc>.value(value: settingsBloc),
-            ],
-            child: Scaffold(
-              body: SimpleTextViewer(
-                content: const ['שורת מפרש'],
-                fontSize: 18,
-                openBookCallback: (_) {},
-                isMainText: false, // מפרש — לא הטקסט הראשי
-                bookTitle: 'רש"י',
-                reportBook: TextBook(title: 'רש"י'),
-              ),
-            ),
-          ),
-        ),
-      );
-
-      await tester.pumpAndSettle();
-
-      // פתיחת תפריט ההקשר בלחיצה ימנית על שורת המפרש
-      final gesture = await tester.createGesture(
-        kind: PointerDeviceKind.mouse,
-        buttons: kSecondaryButton,
-      );
-      await gesture.addPointer(location: Offset.zero);
-      addTearDown(gesture.removePointer);
-
-      final regionCenter = tester.getCenter(
-        find.byType(AppContextMenuRegion).first,
-      );
-      await gesture.moveTo(regionCenter);
-      await gesture.down(regionCenter);
-      await tester.pump();
-      await gesture.up();
-      await tester.pumpAndSettle();
-
-      final addNoteFinder = find.text('הערה');
-      expect(
-        addNoteFinder,
-        findsOneWidget,
-        reason: 'תפריט ההקשר במפרש חייב לכלול את אייקון "הערה"',
-      );
-
-      await tester.tap(addNoteFinder);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
-
-      // נפתח דיאלוג עורך עצמאי לשמירה תחת ספר המפרש
-      expect(
-        find.byType(PersonalNoteEditorDialog),
-        findsOneWidget,
-        reason: 'הוספת הערה ממפרש צריכה לפתוח דיאלוג עצמאי',
-      );
-
-      // ה-bloc של הספר הראשי לא קיבל StartCreatingPersonalNote
-      expect(
-        personalNotesBloc.receivedEvents.whereType<StartCreatingPersonalNote>(),
-        isEmpty,
-        reason: 'הערה על מפרש לא צריכה לעבור דרך הסיידבר של הספר הראשי',
-      );
-
-      // ניקוי: סגירת הדיאלוג כדי לא להשאיר טיימרים של העורך פתוחים
-      await tester.tap(find.text('ביטול'));
-      await tester.pumpAndSettle();
-    },
-  );
-
-  testWidgets(
     'דיאלוג ההערה ממפרש מכוון לספר המפרש ולשורה הנכונה (bookId + draftLineNumber)',
     (tester) async {
       // מאמת את היעד של השמירה: הדיאלוג חייב לקבל את ה-bookId של המפרש ואת מספר
@@ -1661,6 +1569,13 @@ void main() {
         dialog.draftLineNumber,
         2,
         reason: 'מספר השורה חייב להתאים לשורה שנבחרה בתוך תוכן המפרש',
+      );
+      // רגרסיה: המפרש חולק את ה-TextBookBloc של הספר הראשי, אבל ההערה נשמרת
+      // דרך הדיאלוג ולא דרך הסיידבר של הספר הראשי (במספר שורה שגוי).
+      expect(
+        personalNotesBloc.receivedEvents.whereType<StartCreatingPersonalNote>(),
+        isEmpty,
+        reason: 'הערה על מפרש לא צריכה לעבור דרך הסיידבר של הספר הראשי',
       );
 
       // ניקוי: סגירת הדיאלוג כדי לא להשאיר טיימרים של העורך פתוחים
