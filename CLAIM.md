@@ -224,3 +224,4 @@ test/utils/link_target_selection_test.dart | kept | batch ta5-17 (full re-read T
 test/utils/text/find_ref_text_matching_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
 test/utils/ui/commentary_pane_policy_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
 T1 26.12: group test/audit-ta5c @ 5a99b12ae; test/utils/*_test.dart 975/0/2 = 975/0/2, coverage 6650 = 6650; prbody/ta5c-g-fix READY b3c144a64 — needs QA qa-ta5c-g (not T1). All T3 scan-level files of ta5 now read in full.
+CLAIM T3 26.12 05:10Z (helping; T3 areas done): test/utils/file/plain_text_book_off_main_isolate_test.dart test/utils/file/zip_limits_test.dart (full read of the 'new tests since 19.12' cases — the 25.12 lines were diff reads) — auditing now
