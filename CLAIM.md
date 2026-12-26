@@ -20,3 +20,4 @@ done so far:
 - test fails on PR head (1 of 3 new; 2 negative cases pass), passes after fix 93250a54a (+ format commit 6d26a2f0a)
 running: flutter test -j 1 test/semantic_search test/settings on branch and on worktree ../base (PR head a2af68b4d)
 next: compare counts, analyze, ui_lint, merge-tree vs open PRs, push branch, write prbody/8239s-fix (BODY = full PR body, REPLY.md)
+heartbeat: 2026-12-26T21:09:58Z (loop)
