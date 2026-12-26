@@ -234,6 +234,30 @@ void main() {
         7,
         'יום רביעי בשעה 8 בבוקר ו-7 חלקים',
       ),
+      (
+        'plural minutes: "2 דקות"',
+        'יום שני',
+        10,
+        2,
+        0,
+        'יום שני בשעה 10 בבוקר ו-2 דקות',
+      ),
+      (
+        'plural chalakim: "5 חלקים"',
+        'יום שני',
+        10,
+        0,
+        5,
+        'יום שני בשעה 10 בבוקר ו-5 חלקים',
+      ),
+      (
+        'omits zero minutes / zero chalakim',
+        'שבת קודש',
+        7,
+        0,
+        0,
+        'שבת קודש בשעה 7 בבוקר',
+      ),
     ]) {
       test(name, () {
         expect(
@@ -247,41 +271,6 @@ void main() {
         );
       });
     }
-
-    test('plural minutes: "2 דקות"', () {
-      final text = formatMoladAnnouncement(
-        dayOfWeekName: 'יום שני',
-        hours: 10,
-        minutes: 2,
-        chalakim: 0,
-      );
-      expect(text, contains('2 דקות'));
-      expect(text, isNot(contains('דקה')));
-    });
-
-    test('plural chalakim: "5 חלקים"', () {
-      final text = formatMoladAnnouncement(
-        dayOfWeekName: 'יום שני',
-        hours: 10,
-        minutes: 0,
-        chalakim: 5,
-      );
-      expect(text, contains('5 חלקים'));
-      // The standalone "חלק" should not appear (only inside "חלקים").
-      expect(text.replaceAll('חלקים', ''), isNot(contains('חלק')));
-    });
-
-    test('omits zero minutes / zero chalakim', () {
-      final text = formatMoladAnnouncement(
-        dayOfWeekName: 'שבת קודש',
-        hours: 7,
-        minutes: 0,
-        chalakim: 0,
-      );
-      expect(text, 'שבת קודש בשעה 7 בבוקר');
-      expect(text, isNot(contains('דקות')));
-      expect(text, isNot(contains('חלקים')));
-    });
   });
 
   // ==========================================================================
