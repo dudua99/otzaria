@@ -1,5 +1,8 @@
 claim: fix-re8230
-time: 2026-12-26T20:46:21Z
+time: 2026-12-26T20:46:38Z
 worker: 00-W5
-plan: smaller gap between segments in commentator hover preview (notes/8165b.md), branch fix/commentator-preview-gap-8165
-instructions: FIX.md + notes/8165b.md
+plan: redo closed PR #8230 (unpack from parts) with both space-estimate regressions fixed; branch perf/unpack-from-parts-size-unpack-v3
+instructions: FIX.md + notes/re8230.md
+wip: wip/re8230 (not yet)
+done so far: claimed
+next: setup flutter, fetch old branch c66cf02e94, reproduce both space regressions with failing tests
