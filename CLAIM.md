@@ -8,3 +8,4 @@ done so far:
 - harness: based on shots_8176_test.dart from prbody/8176-shots REPORT.md + extra burst 'column' (column-only commentator)
 next: build linux debug, run before/after, make GIFs/stills, push qa-shots/re8253-real + prbody/shots-re8253-fix
 heartbeat: 2026-12-26T23:15:59Z (loop)
+done: prbody/shots-re8253-fix d4e17344e1187805403e4d493d2c16bab556f89f (captures qa-shots/re8253-real baa9ba2ca0, report prbody/re8253-shots ce45d2b69) 2026-12-26T23:16:21Z
