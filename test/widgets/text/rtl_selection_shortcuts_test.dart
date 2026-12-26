@@ -324,10 +324,9 @@ void main() {
       const text = 'אבג דהו זחט';
       await pumpRegion(tester, text: text, width: 600);
       await wordPress(tester, LogicalKeyboardKey.arrowRight);
-      expect(sel, isNotNull);
       expect(
         sel,
-        isNot(equals(text)),
+        'אבג דהו ',
         reason: 'קיצור מילה אמור לקצר את הבחירה ברמת מילה',
       );
       expect(
