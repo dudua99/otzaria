@@ -16,3 +16,4 @@ next: twins search, related suites branch vs base (test/empty_library test/libra
 running: bash /tmp/runs/run.sh — flutter test -j 1 test/utils/file test/empty_library test/library_update on branch, then on base worktree ../base (upstream/dev 29ee380c6). 2026-12-26T20:58:21Z
 heartbeat: 2026-12-26T21:02:23Z — merge-tree vs 35 open PRs: no new conflicts; ui_lint no new; BODY draft in progress; suites still running
 heartbeat: 2026-12-26T21:04:38Z — branch suites: +2469 ~46 -5 (5 root/readonly: import_bloc backup-cleanup, 4x library_update_repository readonly). base run going
+done: prbody/re8230-fix cb32eb1 (branch perf/unpack-from-parts-size-unpack-v3 @ 18775936f) 2026-12-26T21:14:14Z
