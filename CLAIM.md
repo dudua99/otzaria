@@ -10,3 +10,9 @@ done so far:
 - needs apt libgtk-3-dev for flutter test native assets
 next: run harness on BEFORE (0d913ce4ea^1) and AFTER (upstream/dev 29ee380c6), diff, classify
 heartbeat: 2026-12-26T20:56:11Z
+---- 2026-12-26T21:17:09Z
+done so far:
+- 3929 queries BEFORE(0d913ce4ea^1) vs AFTER(29ee380c6): 141 changed, 62 first changed; results in wip/fix-findref-verify (before.tsv after.tsv diff.txt cls.tsv)
+- WORSE found: "ב"ב X"/"בב X" (+ רשב"א על בבא קמא, slot freed under _maxTocLookups=50 by #8241 skip); root = initials read as prefix of other book words (בבא/בבל/עזרא)
+- fix branch fix/find-ref-false-hits-8181-8215 @ 391a179d6 (test 301ac3558 fails on dev 9/11, fix 11/11); fix vs AFTER: 114 changed, 0 first changed, all other-tractate rows replaced by same-tractate rows
+next: flutter test test/find_ref + importers branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, write prbody/findref-verify-fix
