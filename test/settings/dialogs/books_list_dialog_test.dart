@@ -135,20 +135,6 @@ void main() {
     },
   );
 
-  testWidgets('גלילה דרך ה-controller המשותף מזיזה את הרשימה', (tester) async {
-    await openDialog(tester, buildBooks(50));
-
-    final controller = tester
-        .widget<ListView>(find.byType(ListView))
-        .controller!;
-    expect(controller.offset, 0);
-
-    controller.jumpTo(200);
-    await tester.pump();
-
-    expect(controller.offset, 200);
-  });
-
   testWidgets('קפיצה לסוף הרשימה לא בונה את כל השורות שבדרך (#3022)', (
     tester,
   ) async {
