@@ -13,3 +13,8 @@ next: read new tests, write own adversarial tests (top-edge reversal, separated 
 heartbeat: 2026-12-26T22:38:31Z
 - own adversarial tests (test/qa_tmp/qa_re8247_test.dart, not committed; copy in wip/qa-re8247): 18 cases (4 height modes x reverse x separated: thumb never against motion, estimate-only keeps top, ends physical; pinned thumb drag reaches end; tap+wheel same frame). branch 18/18, base 15 fail, #8247 lib 1 fail (review reversal)
 next: related suite -j 1 branch vs base
+heartbeat: 2026-12-26T22:40:51Z
+- format/analyze clean, ui_lint 0 new, merge-tree vs dev 29ee380c6 clean; of upstream PRs >=7800 only closed #8119/#8247 touch the file
+- cost: computeItemPositions 1 call per metrics notification (1/frame), ~35 us debug JIT with 6 children
+- running: /tmp/runsuite.sh on /home/user/otzaria and /home/user/base (248 related files from /tmp/related.txt, -j 1) -> /tmp/suite-*.log
+next: compare counts, write prbody/re8247-qa
