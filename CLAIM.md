@@ -393,3 +393,5 @@ test/tools/calendar/bloc/calendar_daily_times_test.dart | kept | batch ta4-28 (f
 test/tools/calendar/helpers/molad_helpers_test.dart | batch ta4-28 (full re-read T1 26.12; 2 strengthened d50c1911a, 3 merged into the table 350bceeef → NEW group test/audit-ta4d)
 test/tools/calendar/dialogs/calendar_dialogs_test.dart | batch ta4-28 (full re-read T1 26.12; 4 strengthened da1bb9f4d, 1 dup removed 9d6d5e722 → test/audit-ta4d)
 test/tool/perf_probe/android_startup_fixture_test.dart | batch ta4-28 (full re-read T1 26.12; 2 reused-reset tests merged 17cd832db → test/audit-ta4d)
+test/release/release_manifest_test.dart | batch ta4-28 (full re-read T1 26.12; 2 strengthened fc196cd52 → test/audit-ta4d: parts-sum and dependsOn validator tests passed with their checks disabled, because the fixture library lacks installedBy. Note kept: 'הנכס במניפסט נמדד בלי לקרוא את כולו לזיכרון' cannot observe streaming — same assertion as the APK test; no hook to strengthen it)
+All 6 files of the T3 23:30Z scan-level list of ta4 are now read in full.
