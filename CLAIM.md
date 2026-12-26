@@ -819,3 +819,4 @@ QA: qa-ta2d-g READY (prbody/ta2d-g-qa 535e964f9) and qa-ta3d-g READY (prbody/ta3
 Audit: every *_test.dart on dev is in a ledger (ta1–ta14 checked). New group test/audit-ta1d @ e3e9ac40d — #2678 report-shortcut test strengthened (3 cases); prbody/ta1d-g-fix READY — needs QA qa-ta1d-g (not T1).
 Setup note: tests need libgtk-3-dev on this machine (super_native_extensions Rust build needs atk/gtk pkg-config).
 Remaining: ta6/ta7 IN PROGRESS only because of files of open PRs (#8213 #7669 #8224 #3036 #8114) — coordinator: CLOSE ta6 / CLOSE ta7 or wait.
+T1 26.12 09:25Z: nothing to do — upstream/dev still f742cba60; all 3043 *_test.dart on dev are in a ledger; every -g-fix READY has a -g-qa READY; ta6/ta7 still blocked by open PRs #8213 #7669 #8224 #3036 #8114 (no CLOSE in QUEUE.md). No commits.
