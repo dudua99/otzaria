@@ -275,3 +275,4 @@ Full re-read (DEPTH RULE) of every file the 25.12 23:30Z correction marked scan-
 - ta4c-g test/audit-ta4c @ 796e22e73 (4 cap tests merged; tools/dictionary 132→128, coverage 2839 = 2839).
 QA done by T3 (all READY, no fix commits): prbody/ta14d-g-qa, prbody/ta10b-g-qa, prbody/ta1c-g-qa, prbody/ta3c-g-qa.
 Env note: test runs need `apt-get install libgtk-3-dev` (super_native_extensions native assets); app_paths_test 'תיקיית מסדים מוגנת מכתיבה' (2) fails as root on base and branch alike.
+CLAIM T3 26.12 05:00Z: test/core/focus_repository_per_window_test.dart test/core/user_state/window_session_and_reports_store_test.dart (full read of the '(new tests since 19.12)' cases — the 25.12 lines were diff reads) — auditing now
