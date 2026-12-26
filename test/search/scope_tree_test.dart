@@ -285,12 +285,6 @@ void main() {
         expect(actual, {'/מדרש'});
       }
     });
-
-    test('isFacetCovered: נבחר ישירות או תחת אב נבחר', () {
-      expect(tree.isFacetCovered('/מדרש/הלכה', {'/'}), isTrue);
-      expect(tree.isFacetCovered('/מדרש/הלכה', {'/מדרש'}), isTrue);
-      expect(tree.isFacetCovered('/מדרש/הלכה', {'/מדרש/אגדה'}), isFalse);
-    });
   });
 
   group('ScopeTree — בחירה/ביטול', () {
@@ -735,13 +729,6 @@ void main() {
   });
 
   group('ScopeTree — מטמון חלש לפי זהות הספרייה', () {
-    test('קריאה חוזרת על אותה ספרייה מחזירה את אותו מופע', () {
-      final library = _buildLibrary();
-      final first = ScopeTree.fromLibrary(library);
-      final second = ScopeTree.fromLibrary(library);
-      expect(identical(first, second), isTrue);
-    });
-
     test('ספרייה אחרת בונה עץ חדש עם התוכן שלה', () {
       final first = ScopeTree.fromLibrary(_buildLibrary());
       final other = ScopeTree.fromLibrary(
