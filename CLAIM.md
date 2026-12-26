@@ -361,3 +361,5 @@ test/app_scope/app_scope_settings_sync_test.dart | kept | full re-read T1 26.12 
 CLAIM T1 26.12 02:25Z: test/navigation/reading_tab_strip_thumbnail_test.dart (full re-read) — auditing now
 test/navigation/reading_tab_strip_thumbnail_test.dart | kept | full re-read T1 26.12 (12 cases incl. 3 layouts; 'after leaving without hovering' guards capture-on-leave, not a dup of 'hovering a visited inactive tab'). Still scan-level in ta8: reading_tab_strip_test, tab_context_menu_test, library_setup_dialog_test, backup_settings_coverage_test, books_list_dialog_test, settings_search_hidden_shortcuts_test.
 CLAIM T1 26.12 02:26Z: test/settings/dialogs/books_list_dialog_test.dart (full re-read) — auditing now
+test/settings/dialogs/books_list_dialog_test.dart | full re-read T1 26.12; 1 no-op removed af1e2b5d4 → test/audit-ta8c
+T1 26.12 02:30Z: group test/audit-ta8c @ af1e2b5d4; test/settings/dialogs 199/0/0 → 198/0/0, coverage 0 lost; prbody/ta8c-g-fix IN PROGRESS dfbe7bfa3. Still scan-level in ta8: reading_tab_strip_test, tab_context_menu_test, library_setup_dialog_test, backup_settings_coverage_test, settings_search_hidden_shortcuts_test.
