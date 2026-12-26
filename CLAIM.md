@@ -19,3 +19,4 @@ done so far:
 - QA test 62? + fix on wip/qa-findref-verify (exempt hits whose own book_acronym is the initials); producer's 3929 set byte-identical to original branch; my 751 + 73 targeted: no same-tractate loss vs dev
 running: flutter test -j 1 test/find_ref on qa3 and ../base (dev + test file)
 next: counts, analyze, push to fix/find-ref-false-hits-8181-8215, prbody/findref-verify-qa
+heartbeat: 2026-12-26T21:53:42Z (loop)
