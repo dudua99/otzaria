@@ -373,3 +373,6 @@ CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.1
 
 ## RUN T3 26.12 02:02Z (helping T1 list; claim/ta4 last pushed 25.12 23:17Z) — upstream/dev f742cba60. Full re-read (DEPTH RULE) of the files the 25.12 23:30Z correction marked scan-level only. Any change → NEW group branch test/audit-ta4c.
 CLAIM T3 26.12 02:02Z: test/tools/calendar/bloc/calendar_google_sync_test.dart test/tools/dictionary/dictionary_lookup_repository_test.dart test/tools/calendar/bloc/calendar_cubit_test.dart test/tools/calendar/services/google_weekly_days_sync_test.dart test/tools/tool_tab_reload_stability_test.dart test/tools/calendar/helpers/zmanim_time_format_test.dart (full re-read) — auditing now
+
+## RUN T1 26.12 02:02Z (upstream/dev f742cba60)
+CLAIM T1 26.12 02:02Z: full re-read (T3 23:30Z correction: scan-level) of test/tools/tikkun_korim/engine/special_tail_line_test.dart test/tools/calendar/helpers/zmanim_time_format_test.dart test/tools/calendar/services/google_weekly_days_sync_test.dart test/tools/calendar/bloc/calendar_daily_times_test.dart test/tools/tool_tab_reload_stability_test.dart test/tools/calendar/helpers/molad_helpers_test.dart — auditing now
