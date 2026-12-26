@@ -376,3 +376,4 @@ CLAIM T3 26.12 02:02Z: test/tools/calendar/bloc/calendar_google_sync_test.dart t
 
 ## RUN T1 26.12 02:02Z (upstream/dev f742cba60)
 CLAIM T1 26.12 02:02Z: full re-read (T3 23:30Z correction: scan-level) of test/tools/tikkun_korim/engine/special_tail_line_test.dart test/tools/calendar/helpers/zmanim_time_format_test.dart test/tools/calendar/services/google_weekly_days_sync_test.dart test/tools/calendar/bloc/calendar_daily_times_test.dart test/tools/tool_tab_reload_stability_test.dart test/tools/calendar/helpers/molad_helpers_test.dart — auditing now
+T1 26.12 02:05Z: claim above WITHDRAWN — T3 claimed ta4 at 02:02Z (same minute); T1 leaves ta4 to T3. (FYI read in full by T1, all kept: test/tools/tikkun_korim/engine/special_tail_line_test.dart, test/tools/calendar/helpers/zmanim_time_format_test.dart — T3 may record them.)
