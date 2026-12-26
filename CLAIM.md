@@ -336,3 +336,5 @@ test/shamor_zachor/widgets/add_books_to_tracking_dialog_test.dart | batch ta10b-
 test/tabs/reading_screen_text_input_focus_test.dart | kept | T2 26.12 full read (20)
 NEW GROUP ta10b: test/audit-ta10 is READY + QA READY (836bff5fc) — new work goes to a separate group branch test/audit-ta10b from upstream/dev f742cba60 (like ta12b/ta13b), so the QA-ed branch stays untouched; result prbody/ta10b-g-fix.
 T2 26.12 02:12Z: test/audit-ta10b @ 9d3141986 pushed; prbody/ta10b-g-fix 9dcff241f READY (test/shamor_zachor base 217 = branch 217; coverage identical). QA by T1/T3.
+
+T1 26.12 19:05Z — upstream/dev 29ee380c6 (#8260 merged): test/tabs/bloc/tabs_bloc_test.dart | skipped(open PR #8213) — still touched by open #8213 (#8260 no longer blocks). Read the 4 new #8149 cases anyway ("קפיצה ל-PDF קיים (layout=…, split=…)"): exact asserts (pageNumber 12, jumps [12]/empty, pending 12/null, consumed once); different path from the screen-level jump tests in test/pdf_book/pdf_reader_position_test.dart (real pdfrx). Nothing to change when it frees.
