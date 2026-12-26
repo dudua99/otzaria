@@ -493,3 +493,12 @@ Port: nothing. Audit: full re-read of every file T3 marked scan-level only (23:3
 Results: ta6 → test/audit-ta6 f2569d737, prbody/ta6-g-fix IN PROGRESS (scope_tree -2, Ctrl+Tab strengthened; #8213 blocks one file). ta7 → test/audit-ta7 c05e88f7e, prbody/ta7-g-fix IN PROGRESS (-8: full_journey -2, bookmark_bloc -1, pdf_scrollbar -5; #7669 #8224 #3036 #8114 #8213 block 6 files). ta10 → NEW test/audit-ta10b 9d3141986, prbody/ta10b-g-fix READY (1 strengthened). ta14 → NEW test/audit-ta14d fb345b8ea, prbody/ta14d-g-fix READY (1 strengthened); ta14c belongs to another worker (prbody/ta14c-g-fix holds an IN PROGRESS placeholder T2 created by mistake; branch delete blocked).
 QA: prbody/ta2c-g-qa READY, prbody/ta5c-g-qa READY, prbody/ta11b-g-qa READY (BODY row 1 caller count fixed). Not done: ta1c QA (unclaimed), ta10b/ta14d QA (not by T2).
 Coordinator: CLOSE ta6 / CLOSE ta7 or wait for the blocking PRs.
+
+## RUN T2 26.12 03:48Z–05:05Z (summary; upstream/dev f742cba60 unchanged; 28 open PRs)
+Port: nothing. ta6/ta7/ta10: nothing new on dev; blockers #8213 #7669 #8224 #3036 #8114 #8079 #8260 still open (#8252 closed, but #8114 still blocks commentator_links_preview_test). Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
+Audit (helping, T2 areas otherwise done):
+- ta9: the 14 files of the 23:30Z scan-level list read in full → NEW group test/audit-ta9b @ 7e8cc8e35 (1 no-op, 5 dup removals incl. ×2 modes, 1 merge, 1 strengthening; 4 folders 2002/20/7 → 1994/20/7). prbody/ta9b-g-fix READY; QA by T1 READY (prbody/ta9b-g-qa 8c54bf4a2).
+- Full read of every "T3 25.12 new" diff read with 80+ added lines in all ledgers (ta1 ×3, ta2 ×3, ta3 ×4, ta4 ×2, ta8 ×3, ta9 ×6, ta12, ta13 ×2) — all kept, ledger lines written.
+- Global check: all 3043 *_test.dart on dev are in a ledger (the last one, widgets/commentary/links_list_personal_notes_test #8192, audited: kept).
+QA: qa-ta8c-g (T1's group) READY → prbody/ta8c-g-qa 3cb6f0650 (6 removal mutations + 2 strengthenings reproduced; counts/coverage reproduce; BODY row 1 line refs and row 8 count fixed).
+Not done: the ta7 #2678 report-shortcut tests (pdf_commentary_lazy_list_test) — in the test harness nothing observable follows the shortcut (no dialog, no snack); strengthening needs a real report-dialog harness.
