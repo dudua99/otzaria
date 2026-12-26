@@ -108,6 +108,7 @@ void main() {
       for (var i = 0; i < queries.length; i++) {
         final query = queries[i];
         List<DbReferenceResult> res;
+        final sw = Stopwatch()..start();
         try {
           res = await repo.findRefs(query);
         } catch (e) {
@@ -121,7 +122,7 @@ void main() {
             '$i\t$query\t${k + 1}\t${r.title}\t${r.reference}\t${r.bookId}\t${r.segment}',
           );
         }
-        out.writeln('$i\t$query\tN\t${res.length}\t\t\t');
+        out.writeln('$i\t$query\tN\t${res.length}\t${sw.elapsedMicroseconds}\t\t');
         if (i % 100 == 0) debugPrint('fv $i/${queries.length}');
       }
       File(Platform.environment['FV_OUT']!).writeAsStringSync(out.toString());
