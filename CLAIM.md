@@ -265,3 +265,13 @@ test/core/windowing/cross_window_tab_drag_test.dart | batch ta11-13 (2 dups remo
 test/core/window_persistence_test.dart | batch ta11-13 (1 strengthened 92a1b3449: no-slot window — asserted before the async save)
 T3 26.12 02:00Z: group branch test/audit-ta11b @ 92a1b3449 pushed (5 commits). test/core base f742cba60 1537/10/2 → branch 1534/10/2 (the 2 failures = app_paths_test 'תיקיית מסדים מוגנת מכתיבה' on both, root env); coverage 17251 = 17251, 0 lost; analyze/format clean. prbody/ta11b-g-fix e513d85ef READY — needs QA qa-ta11b-g (not T3).
 Also re-checked in full the two '(new tests since 19.12)' cases in large files: view_window_scope_test #6956 click test, view_window_opener_test first-frame timeout test — kept.
+
+## RUN T3 26.12 01:21Z–03:18Z summary (upstream/dev f742cba60)
+Full re-read (DEPTH RULE) of every file the 25.12 23:30Z correction marked scan-level only, in ta11/ta12/ta13/ta14 and (helping T1) ta4. New groups, each READY and needing independent QA (not T3):
+- ta11b-g test/audit-ta11b @ 92a1b3449 (3 dup removed, 3 strengthened; test/core 1537→1534, coverage 17251 = 17251) — already has prbody/ta11b-g-qa.
+- ta12c-g test/audit-ta12c @ c4ec4c9a8 (1 dup, 1 strengthened; plugins/services 2367→2366, coverage 0 lost).
+- ta13: all kept, no group.
+- ta14c-g test/audit-ta14c @ 711bfda5f (1 dup; personal_notes 1002→1001). My ta14 claim overlapped T2's earlier claim (my error); T2's change is in ta14d, no shared file.
+- ta4c-g test/audit-ta4c @ 796e22e73 (4 cap tests merged; tools/dictionary 132→128, coverage 2839 = 2839).
+QA done by T3 (all READY, no fix commits): prbody/ta14d-g-qa, prbody/ta10b-g-qa, prbody/ta1c-g-qa, prbody/ta3c-g-qa.
+Env note: test runs need `apt-get install libgtk-3-dev` (super_native_extensions native assets); app_paths_test 'תיקיית מסדים מוגנת מכתיבה' (2) fails as root on base and branch alike.
