@@ -353,3 +353,4 @@ T1 26.12 02:25Z: group test/audit-ta3c @ c27ac09a7; 124 files base 1374/0/0 = br
 
 CLAIM T2 26.12 04:52Z (helping; T2 areas done except PR-blocked files): full read of the cases T3 added as "T3 25.12 new" (large file, diff read may be cut short per the 23:30Z correction): test/tour/tour_cubit_test.dart — auditing now
 test/tour/tour_cubit_test.dart | kept | T2 26.12 full read of the cases added since 12f37c22c (#7964 ×2 directions: tip card does not overlap the rail and stays in the overlay; reading target keeps the exact bottom-corner offset).
+CLAIM T2 26.12 05:06Z (helping): full read of the cases T3 added as "T3 25.12 new" (80-150 added lines, diff read): test/widgets/navigation/nav_rail_tooltip_overlap_test.dart test/widgets/nav_rail_item_test.dart test/widgets/smart_text/font_scale_parity_test.dart — auditing now
