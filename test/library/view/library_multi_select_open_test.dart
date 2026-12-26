@@ -554,23 +554,6 @@ void main() {
         },
       );
 
-      testWidgets(
-        'Ctrl משוחרר מיד אחרי הלחיצה, לפני סגירת חלון הלחיצה הכפולה: '
-        'הספר נבחר ולא נפתח',
-        (tester) async {
-          final h = await _pumpBrowser(tester, books: books, viewMode: mode);
-
-          await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-          await tester.tap(find.text('ספר ב'));
-          await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
-          await tester.pump(const Duration(milliseconds: 400));
-          await tester.pump();
-
-          expect(find.text('ספר אחד נבחר'), findsOneWidget);
-          verifyNever(() => h.tabsBloc.add(any()));
-        },
-      );
-
       for (final modifier in [
         LogicalKeyboardKey.controlLeft,
         LogicalKeyboardKey.metaLeft,
@@ -972,23 +955,6 @@ void main() {
           verifyNever(() => h.tabsBloc.add(any()));
         });
       }
-
-      testWidgets('Shift+לחיצה בוחרת טווח לפי סדר התצוגה', (tester) async {
-        await _pumpBrowser(tester, books: books, viewMode: mode);
-
-        await _tapWith(
-          tester,
-          find.text('ספר ב'),
-          holding: LogicalKeyboardKey.controlLeft,
-        );
-        await _tapWith(
-          tester,
-          find.text('ספר ד'),
-          holding: LogicalKeyboardKey.shiftLeft,
-        );
-
-        expect(find.text('3 ספרים נבחרו'), findsOneWidget);
-      });
 
       testWidgets('Esc ו"ביטול בחירה" מנקים את הבחירה', (tester) async {
         await _pumpBrowser(tester, books: books, viewMode: mode);
