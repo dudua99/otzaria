@@ -13,3 +13,4 @@ heartbeat: 2026-12-26T21:16:23Z
 - env ready, library v44+index ready, both profile builds done
 - running: /home/user/bwlog/runs.sh (copy in wip/fix-btn-widgets2:runs.sh) — interleaved weak launches, each result pushed to wip/fix-btn-widgets2 as it finishes
 next: when 10 TSVs exist: compare medians (python3 tool/perf_probe/compare_action_probe.py), update BODY.md of prbody/btn-widgets-fix with weak numbers + RELATED_COUNTS, VERDICT READY or BELOW THRESHOLD
+heartbeat: 2026-12-26T21:23:16Z (loop)
