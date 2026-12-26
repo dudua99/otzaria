@@ -16,3 +16,4 @@ done so far:
 - WORSE found: "ב"ב X"/"בב X" (+ רשב"א על בבא קמא, slot freed under _maxTocLookups=50 by #8241 skip); root = initials read as prefix of other book words (בבא/בבל/עזרא)
 - fix branch fix/find-ref-false-hits-8181-8215 @ 391a179d6 (test 301ac3558 fails on dev 9/11, fix 11/11); fix vs AFTER: 114 changed, 0 first changed, all other-tractate rows replaced by same-tractate rows
 next: flutter test test/find_ref + importers branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, write prbody/findref-verify-fix
+done: prbody/findref-verify-fix 1fa7c2318fbf0247c348dd9cdc797165d28c22f0 (0.000000Tdone: prbody/findref-verify-fix 1fa7c2318fbf0247c348dd9cdc797165d28c22f0 (2026-12-26T21:30:46Z); fix branch fix/find-ref-false-hits-8181-8215 @ 391a179d6
