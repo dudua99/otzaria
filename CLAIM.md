@@ -14,3 +14,5 @@ heartbeat: 2026-12-26T21:16:23Z
 - running: /home/user/bwlog/runs.sh (copy in wip/fix-btn-widgets2:runs.sh) — interleaved weak launches, each result pushed to wip/fix-btn-widgets2 as it finishes
 next: when 10 TSVs exist: compare medians (python3 tool/perf_probe/compare_action_probe.py), update BODY.md of prbody/btn-widgets-fix with weak numbers + RELATED_COUNTS, VERDICT READY or BELOW THRESHOLD
 heartbeat: 2026-12-26T21:23:16Z (loop)
+heartbeat: 2026-12-26T21:33:13Z
+- weak runs 2/5 per side done (results pushed to wip/fix-btn-widgets2); then normal reruns (runs2.sh) chained, because the old normal numbers came from the scenario with a book open
