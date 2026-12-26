@@ -502,3 +502,9 @@ Audit (helping, T2 areas otherwise done):
 - Global check: all 3043 *_test.dart on dev are in a ledger (the last one, widgets/commentary/links_list_personal_notes_test #8192, audited: kept).
 QA: qa-ta8c-g (T1's group) READY → prbody/ta8c-g-qa 3cb6f0650 (6 removal mutations + 2 strengthenings reproduced; counts/coverage reproduce; BODY row 1 line refs and row 8 count fixed).
 Not done: the ta7 #2678 report-shortcut tests (pdf_commentary_lazy_list_test) — in the test harness nothing observable follows the shortcut (no dialog, no snack); strengthening needs a real report-dialog harness.
+
+## RUN T2 26.12 06:47Z (upstream/dev f742cba60 unchanged; 28 open PRs, same blockers)
+Port: nothing. QA: nothing open (ta3d-g QA done by T1). ta6/ta10: nothing new.
+test/pdf_book/pdf_commentary_lazy_list_test.dart | batch ta7-g (FIX-WEAK x1, 3 loop cases: #2678 report shortcut now asserts the report started — content read once via a counting Link; each case its own commentator group (static Link content cache from another test zone never completes). Mutation: drop _reportCommentaryError call (context_menu_utils.dart:459) → old 3/3 pass, new 3/3 fail) | commit f6c0ac881
+test/audit-ta7 @ f6c0ac881, prbody/ta7-g-fix 56a8833ac (IN PROGRESS, same blockers). Branch pdf_book+bookmarks+tzurat_hadaf 2111/9/0 (unchanged); coverage of the file identical before/after.
+Note: text_book/view/commentary_right_click_selection_test:499 (ta1, merged area) has the same weakness — same fix would work.
