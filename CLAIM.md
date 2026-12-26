@@ -324,3 +324,14 @@ T3 25.12 23:24Z — 14–18.12 cases read on current dev: text_tab_fixed_page_mo
 CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.12' (and the matching CLAIM line) are SCAN-LEVEL ONLY — I read only the added diff lines, often cut short or filtered to test names and expect lines, not every full test body. Under the DEPTH RULE they do NOT count as audited, and those files still need a full re-read. The T3 'new tests since 19.12' lines were diff reads of the added cases: complete for small files, cut short for large ones (e.g. library_update_repository_test, library_mirror_companions_integration_test, keyboard_shortcuts_test). Only the files with T3 commits (ta14b/ta12b/ta13d) were read in full with mutation proof.
 
 CLAIM T2 26.12 01:08Z: full re-read (DEPTH RULE) of the 9 files T3 marked scan-level only (23:30Z correction), on upstream/dev f742cba60. (ta6 ledger line "01:40Z" of 26.12 means 01:04Z.)
+T2 26.12 01:12Z — full re-read on dev f742cba60 (every test body, compared with sibling tests of the same lib unit):
+test/tabs/models/docx_book_wrap_test.dart | kept | T2 26.12 full read (3): ids/categoryId/externalLibraryId through OpenedTab.fromBook, filePath→path fallback, fileType fallback (book_identity_test checks keys only)
+test/update/latest_release_redirect_test.dart | kept | T2 26.12 full read (4): tag + no follow, non-redirect/non-tag null, foreign host null, stuck HEAD body → fallback
+test/update/swap_recovery_test.dart | kept | T2 26.12 full read (7): Windows fixed dir test stays (only test of the missing-dir path, update_trust_regression_test creates the dir first)
+test/update/verified_artifact_test.dart | kept | T2 26.12 full read (16)
+test/tabs/models/text_tab_fixed_page_mode_test.dart | kept | T2 26.12 full read (9): same-title preference test is stronger than fixed_page_source_entry_test:740 (different titles)
+test/tabs/bloc/tool_tab_dedupe_test.dart | kept | T2 26.12 full read (26)
+test/tabs/view/split_pane_view_test.dart | kept | T2 26.12 full read (29): drag-no-reinit and drag-no-paneBuilder-call guard different properties
+test/shamor_zachor/widgets/add_books_to_tracking_dialog_test.dart | batch ta10b-g (FIX-WEAK x1: AppDialogFrame height isNotNull → exact 85%; mutation factor 0.95 → old passes, new fails) | 8 kept
+test/tabs/reading_screen_text_input_focus_test.dart | kept | T2 26.12 full read (20)
+NEW GROUP ta10b: test/audit-ta10 is READY + QA READY (836bff5fc) — new work goes to a separate group branch test/audit-ta10b from upstream/dev f742cba60 (like ta12b/ta13b), so the QA-ed branch stays untouched; result prbody/ta10b-g-fix.
