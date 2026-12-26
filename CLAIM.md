@@ -253,3 +253,13 @@ CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.1
 
 ## RUN T3 26.12 01:21Z — upstream/dev f742cba60. Full re-read (DEPTH RULE) of the files the 25.12 23:30Z correction marked scan-level only. Group branch for any change: NEW test/audit-ta11b (ta11 merged #7808).
 CLAIM T3 26.12 01:40Z: test/core/windowing/multiview/in_process_tab_drop_close_test.dart test/core/windowing/multiview/in_process_tab_drop_test.dart test/core/window_persistence_test.dart test/core/user_state/user_state_corruption_recovery_test.dart test/core/connectivity_status_service_test.dart test/core/diagnostics/native_incident_context_test.dart test/core/error_log_file_test.dart test/core/windowing/tab_thumbnail_cache_test.dart test/core/windowing/cross_window_tab_drag_test.dart (full re-read) — auditing now
+T3 26.12 full re-read (every test body, siblings compared) — batch ta11-13 on NEW group branch test/audit-ta11b:
+test/core/diagnostics/native_incident_context_test.dart | kept (4)
+test/core/windowing/tab_thumbnail_cache_test.dart | kept (12)
+test/core/user_state/user_state_corruption_recovery_test.dart | kept (15)
+test/core/windowing/multiview/in_process_tab_drop_close_test.dart | kept (11)
+test/core/error_log_file_test.dart | batch ta11-13 (1 strengthened d9555f354: flushPending with nothing pending, fakeAsync)
+test/core/connectivity_status_service_test.dart | batch ta11-13 (1 dup removed 28d578f4c: bootPayload 'long probe' = :434)
+test/core/windowing/multiview/in_process_tab_drop_test.dart | batch ta11-13 (1 strengthened 3d3c932fc: full-screen main receives — old input was the isSelf path)
+test/core/windowing/cross_window_tab_drag_test.dart | batch ta11-13 (2 dups removed a7bb8efc7)
+test/core/window_persistence_test.dart | batch ta11-13 (1 strengthened 92a1b3449: no-slot window — asserted before the async save)
