@@ -18,6 +18,7 @@ import 'package:otzaria/text_display/text_display_exports.dart';
 import '../../test_helpers/memory_cache_provider.dart';
 
 const _commentator = 'מגן אברהם על ספר בדיקה';
+const _otherCommentator = 'טורי זהב על ספר בדיקה';
 
 /// ספר שבשורה [anchoredLine] יש ציון מפרש (עוגן-מילה), כמו בשולחן ערוך.
 /// רשימת המפרשים והקישורים נטענות מהמסד, אחרי התוכן.
@@ -76,7 +77,10 @@ class _Repository extends TextBookRepository {
     return (
       commentators: noCommentators
           ? const <CommentatorInfo>[]
-          : const [CommentatorInfo(title: _commentator)],
+          : const [
+              CommentatorInfo(title: _commentator),
+              CommentatorInfo(title: _otherCommentator),
+            ],
       rare: const <String>{},
     );
   }
@@ -141,11 +145,20 @@ TextBookBloc _open(
   _Repository repository, {
   required int index,
   bool isReader = true,
+  bool showPageShapeView = false,
+  List<String>? commentators,
 }) {
   final book = TextBook(title: 'ספר בדיקה', source: BookSource.user);
   final bloc = TextBookBloc(
     repository: repository,
-    initialState: TextBookInitial.named(book, index, false, const []),
+    initialState: TextBookInitial.named(
+      book,
+      index,
+      false,
+      commentators ?? const [],
+      hasExplicitCommentators: commentators != null,
+      showPageShapeView: showPageShapeView,
+    ),
     readingPosition: isReader ? _readingPosition() : null,
   );
   bloc.add(
@@ -207,6 +220,182 @@ void main() {
           'הטקסט הוצג בלי ציוני המפרשים, ורגע אחר כך נבנה מחדש עם הציונים '
           'והשורות זזו (issue #6610)',
     );
+  });
+
+  test('פתיחה בצורת הדף: הטקסט הראשי מוצג פעם אחת, כבר עם ציוני המפרשים, '
+      'בלי לחכות לגבול ההמתנה (issue #8176)', () async {
+    // מגן אברהם מוצג בטור של צורת הדף בלבד, ולא ברשימת המפרשים הפעילים.
+    await Settings.setValue<String>(
+      'page_shape_book_ספר בדיקה',
+      'left|$_commentator||right|null||bottom|null||bottomRight|null',
+    );
+    addTearDown(
+      () => Settings.setValue<String?>('page_shape_book_ספר בדיקה', null),
+    );
+    final shownStates = <TextBookLoaded>[];
+    final opened = Stopwatch()..start();
+    Duration? shownAfter;
+    final bloc = _open(
+      _Repository(anchoredLine: 10),
+      index: 10,
+      showPageShapeView: true,
+      commentators: const [_otherCommentator],
+    );
+    addTearDown(bloc.close);
+    final shown = Completer<void>();
+    final sub = bloc.stream.listen((state) {
+      if (state is! TextBookLoaded || state.awaitingInitialLinks) return;
+      shownStates.add(state);
+      shownAfter ??= opened.elapsed;
+      if (!shown.isCompleted) shown.complete();
+    });
+    addTearDown(sub.cancel);
+
+    await shown.future.timeout(
+      const Duration(seconds: 10),
+      onTimeout: () => fail('הטקסט לא הוצג כלל'),
+    );
+    final first = shownStates.first;
+    expect(first.showPageShapeView, isTrue);
+    expect(first.activeCommentators, isNot(contains(_commentator)));
+    expect(
+      _hasAnchorMarker(first, 10),
+      isTrue,
+      reason:
+          'צורת הדף הציגה את הטקסט בלי ציוני המפרשים, ושנייה אחר כך בנתה '
+          'אותו מחדש עם הציונים והשורות זזו (issue #8176)',
+    );
+    expect(
+      shownAfter,
+      lessThan(const Duration(milliseconds: 1500)),
+      reason:
+          'הציונים של מפרש שמוצג רק בטור הגיעו, אבל הטקסט נשאר מוסתר עד '
+          'גבול ההמתנה (3 שניות)',
+    );
+  });
+
+  test('שאילתת עוגנים איטית אינה מעכבת את פתיחת הספר: כשאין ציונים בשורות '
+      'הנראות, הטקסט מוצג כשהקישורים נטענים (issue #8176)', () async {
+    for (final pageShape in [false, true]) {
+      final queryResult = Completer<Set<int>>();
+      addTearDown(() {
+        if (!queryResult.isCompleted) queryResult.complete(const {});
+      });
+      // הציון היחיד רחוק מנקודת הפתיחה; השאילתה עונה רק אחרי 2.5 שניות.
+      final repository = _Repository(
+        anchoredLine: 390,
+        anchorQuery: () => queryResult.future,
+      );
+      Timer(const Duration(milliseconds: 2500), () {
+        if (!queryResult.isCompleted) queryResult.complete(const {});
+      });
+      final bloc = _open(repository, index: 0, showPageShapeView: pageShape);
+      addTearDown(bloc.close);
+      final first = bloc.stream
+          .where((s) => s is TextBookLoaded)
+          .cast<TextBookLoaded>()
+          .first;
+      final shown = bloc.stream
+          .where((s) => s is TextBookLoaded && !s.awaitingInitialLinks)
+          .first;
+      await first.timeout(
+        const Duration(milliseconds: 1000),
+        onTimeout: () => fail(
+          'pageShape=$pageShape: פתיחת הספר המתינה לשאילתת העוגנים',
+        ),
+      );
+      bloc.add(const UpdateVisibleIndecies([0, 1, 2, 3, 4, 5]));
+      await shown.timeout(
+        const Duration(milliseconds: 1500),
+        onTimeout: () => fail(
+          'pageShape=$pageShape: הטקסט נשאר מוסתר עד תשובת שאילתת העוגנים',
+        ),
+      );
+    }
+  });
+
+  test('שאילתת עוגנים איטית שמוצאת ציון בשורות הנראות: ההמתנה נמשכת עד '
+      'שהקישורים מוחלים (issue #8176)', () async {
+    final queryResult = Completer<Set<int>>();
+    final repository = _Repository(
+      anchoredLine: 10,
+      anchorQuery: () => queryResult.future,
+    );
+    final bloc = _open(repository, index: 10, showPageShapeView: true);
+    addTearDown(bloc.close);
+    final shownStates = <TextBookLoaded>[];
+    final sub = bloc.stream.listen((s) {
+      if (s is TextBookLoaded && !s.awaitingInitialLinks) shownStates.add(s);
+    });
+    addTearDown(sub.cancel);
+    await bloc.stream
+        .where((s) => s is TextBookLoaded)
+        .first
+        .timeout(const Duration(seconds: 1));
+    // הקורא מדווח שורות נראות לפני תשובת השאילתה.
+    bloc.add(const UpdateVisibleIndecies([9, 10, 11]));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    queryResult.complete({10});
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    expect(shownStates, isNotEmpty, reason: 'הטקסט לא הוצג');
+    expect(
+      _hasAnchorMarker(shownStates.first, 10),
+      isTrue,
+      reason: 'הטקסט הוצג לפני שציוני השורות הנראות נטענו',
+    );
+  });
+
+  test('צורת הדף: ספר בלי מפרשים או כשל בקישורים אינם ממתינים לגבול ההמתנה '
+      '(issue #8176)', () async {
+    for (final repository in [
+      _Repository(anchoredLine: 10, noCommentators: true),
+      _Repository(anchoredLine: 10, failSelectedLinks: true),
+    ]) {
+      final bloc = _open(repository, index: 10, showPageShapeView: true);
+      addTearDown(bloc.close);
+      await bloc.stream
+          .where((s) => s is TextBookLoaded && !s.awaitingInitialLinks)
+          .first
+          .timeout(
+            const Duration(milliseconds: 1500),
+            onTimeout: () => fail('צורת הדף נשארה מוסתרת עד גבול ההמתנה'),
+          );
+    }
+  });
+
+  test('ציונים שמוסתרים רק בצורת הדף: אין המתנה בצורת הדף, ויש בתצוגה הרגילה '
+      '(issue #8176)', () async {
+    final settings = SettingsRepository();
+    final original = settings.loadTextDisplayPolicy();
+    addTearDown(() => settings.updateTextDisplayPolicy(original));
+    await settings.updateTextDisplayPolicy(
+      original.merged(
+        TextDisplayBookClass.general,
+        const TextDisplaySlot(
+          target: TextTarget.body,
+          view: TextView.pageShape,
+          channel: TextChannel.display,
+        ),
+        const TextDisplayPatch(anchorMarkers: MarkVisibility.hide),
+      ),
+    );
+    for (final pageShape in [true, false]) {
+      final bloc = _open(
+        _Repository(anchoredLine: 10),
+        index: 10,
+        showPageShapeView: pageShape,
+      );
+      addTearDown(bloc.close);
+      final first = await bloc.stream
+          .where((state) => state is TextBookLoaded)
+          .cast<TextBookLoaded>()
+          .first;
+      expect(
+        first.awaitingInitialLinks,
+        !pageShape,
+        reason: 'pageShape=$pageShape',
+      );
+    }
   });
 
   test('טאב שברירת המחדל של הדף הקבוע בו עוד לא הוכרעה (כל פתיחה רגילה '
