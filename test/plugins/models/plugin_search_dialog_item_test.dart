@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/library/models/library.dart';
+import 'package:otzaria/models/books.dart';
 import 'package:otzaria/plugins/models/plugin_book_filter.dart';
 import 'package:otzaria/plugins/models/plugin_search_dialog_item.dart';
 import 'package:otzaria/plugins/services/plugin_search_dialog_registry.dart';
@@ -293,23 +294,30 @@ void main() {
       ...item(),
       'bookCategories': ['/הלכה'],
     });
-    final library = Library(
-      categories: [
-        Category(
-          title: 'הלכה',
-          description: '',
-          shortDescription: '',
-          order: 0,
-          subCategories: [],
-          books: [],
-          parent: null,
-        ),
-      ],
+    final halacha = Category(
+      title: 'הלכה',
+      description: '',
+      shortDescription: '',
+      order: 0,
+      subCategories: [],
+      books: [],
+      parent: null,
     );
+    halacha.books.add(TextBook(id: 7, title: 'ספר', category: halacha));
+    final library = Library(categories: [halacha]);
     final scoped = PluginFilterSearchScope(const ['/הלכה'], library: library);
     final wholeLibrary = PluginFilterSearchScope(const ['/'], library: library);
+    final book = PluginFilterSearchScope(const [
+      '/הלכה/id:7',
+    ], library: library);
     expect(parsed.isVisibleIn(SearchMode.exact, scoped), isTrue);
     expect(parsed.isVisibleIn(SearchMode.exact, wholeLibrary), isFalse);
+    final byUid = PluginSearchDialogItem.fromPayload({
+      ...item(),
+      'bookUids': ['id:7'],
+    });
+    expect(byUid.isVisibleIn(SearchMode.exact, book), isTrue);
+    expect(byUid.isVisibleIn(SearchMode.exact, scoped), isFalse);
     // item() אינו מוצג במצב המקורב.
     expect(parsed.isVisibleIn(SearchMode.fuzzy, scoped), isFalse);
     for (final field in ['bookTypes', 'bookSources']) {
