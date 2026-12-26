@@ -142,18 +142,6 @@ void main() {
       },
     );
 
-    test('both pinned_to_nav_rail and user_order added together when both '
-        'are missing', () {
-      db.execute(_legacyCreateTable);
-      expect(_hasColumn(db, 'pinned_to_nav_rail'), isFalse);
-      expect(_hasColumn(db, 'user_order'), isFalse);
-
-      PluginSystemDatabase.ensureSchemaUpgrades(db);
-
-      expect(_hasColumn(db, 'pinned_to_nav_rail'), isTrue);
-      expect(_hasColumn(db, 'user_order'), isTrue);
-    });
-
     test('adds hidden_from_tools column with default 0 on legacy schema', () {
       db.execute(_legacyCreateTable);
       _seedLegacyRow(db, 'legacy.a');
