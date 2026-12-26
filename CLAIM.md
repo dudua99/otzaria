@@ -14,3 +14,8 @@ done so far:
 - worker-side SeforimRepository.getSoleTocLocation (TOC tree walk by parentId with early exit, AltToc incl. chapter number veto, amud mark kept unless book has no amud headings), FindRefDbIsolate 'soleTocLocation', factory wiring, withLocationFirst compares source
 - test/find_ref/find_ref_numeral_tail_location_test.dart written (not run yet)
 next: run the test (needed apt libgtk-3-dev for native assets), then split into test commit + fix commit, base comparison
+heartbeat: 2026-12-26T21:00:26Z
+branch: fix/find-ref-numeral-location-7955-v3 @ 18e2b9b30 pushed (2 commits: test, fix). wip/re8232 is stale (pre-split), use the fix branch.
+- new test file 9/9 pass on branch; with dev behaviour 3 fail
+running: flutter test -j 1 on related files (list /tmp/w/files.txt = test/find_ref + importers of find_ref_repository/db_isolate/factory + test/migration/seforim_repository*) on branch and on ../base (worktree upstream/dev + new test file)
+next: counts, analyze, ui_lint, merge-tree vs open PRs, BODY/VERDICT
