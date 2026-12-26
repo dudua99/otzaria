@@ -813,3 +813,9 @@ T3 26.12: no commits (kept).
 CLAIM T1 26.12 06:52Z: test/text_book/view/commentary_right_click_selection_test.dart — strengthen the #2678 report-shortcut tests (T2 note in claim/ta7: assert only that the key is consumed) — working now, new group test/audit-ta1d
 test/text_book/view/commentary_right_click_selection_test.dart | batch ta1-19 (T1 26.12: #2678 report-shortcut test strengthened ×3 cases e3e9ac40d → NEW group test/audit-ta1d; rest of the file already kept)
 T1 26.12 07:14Z: group test/audit-ta1d @ e3e9ac40d; test/text_book/view 1525/0/0 = 1525/0/0; prbody/ta1d-g-fix READY c5ef7ba7a — needs QA qa-ta1d-g (not T1).
+## RUN T1 26.12 06:21Z–07:15Z (summary; upstream/dev f742cba60 unchanged; 28 open PRs)
+Port: nothing (T1 areas ta1/ta2/ta4/ta5 merged; no unported batches).
+QA: qa-ta2d-g READY (prbody/ta2d-g-qa 535e964f9) and qa-ta3d-g READY (prbody/ta3d-g-qa 9bb33beef) — mutations, counts and coverage reproduced; no fix commits.
+Audit: every *_test.dart on dev is in a ledger (ta1–ta14 checked). New group test/audit-ta1d @ e3e9ac40d — #2678 report-shortcut test strengthened (3 cases); prbody/ta1d-g-fix READY — needs QA qa-ta1d-g (not T1).
+Setup note: tests need libgtk-3-dev on this machine (super_native_extensions Rust build needs atk/gtk pkg-config).
+Remaining: ta6/ta7 IN PROGRESS only because of files of open PRs (#8213 #7669 #8224 #3036 #8114) — coordinator: CLOSE ta6 / CLOSE ta7 or wait.
