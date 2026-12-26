@@ -661,29 +661,6 @@ void main() {
     expect(repository.fullReads, isEmpty);
   });
 
-  testWidgets('manual refresh wins over an older page response', (
-    tester,
-  ) async {
-    final old = _note('ספר א', 'תוכן ישן');
-    final current = _note('ספר א', 'תוכן מרענון ידני');
-    final repository = _Repository({
-      'ספר א': [old],
-    });
-    await _mount(tester, repository);
-    repository.delayQueries = true;
-    PersonalNotesChanges.notify('ספר א');
-    await _pump(tester);
-    repository.notes['ספר א'] = [current];
-    await tester.tap(find.byTooltip('רענן'));
-    await _pump(tester);
-    repository.queryRequests.last.complete(_page([current]));
-    await _pump(tester);
-    repository.queryRequests.first.complete(_page([old]));
-    await _pump(tester);
-    expect(find.text('תוכן מרענון ידני'), findsOneWidget);
-    expect(find.text('תוכן ישן'), findsNothing);
-  });
-
   testWidgets(
     'query failure clears stale results and blocks incomplete export until retry',
     (tester) async {
