@@ -10,3 +10,6 @@ done so far:
 - flutter 3.50.1 at /home/user/flutter; needs apt libgtk-3-dev for native test build
 - step 1: component test file: branch 84/84; on upstream/dev 29ee380c6 lib: 14 fail; on old #8247 lib (5b6748912): 2 fail (the two review tests) -> matches author
 next: read new tests, write own adversarial tests (top-edge reversal, separated list, cost), related suite base vs branch
+heartbeat: 2026-12-26T22:38:31Z
+- own adversarial tests (test/qa_tmp/qa_re8247_test.dart, not committed; copy in wip/qa-re8247): 18 cases (4 height modes x reverse x separated: thumb never against motion, estimate-only keeps top, ends physical; pinned thumb drag reaches end; tap+wheel same frame). branch 18/18, base 15 fail, #8247 lib 1 fail (review reversal)
+next: related suite -j 1 branch vs base
