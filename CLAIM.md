@@ -10,3 +10,4 @@ next: read diff, run failing tests on base, suite test/text_book branch vs base
 done so far:
 - 4 verification tests fail on base 29ee380c6 (as claimed); needs apt libgtk-3-dev
 next: running flutter test test/text_book -j 1 on qa and ../base (logs /tmp/suite_*.log); then edge checks (QA.md 8), lint, merge-tree, prbody
+heartbeat: 2026-12-26T21:57:36Z (loop)
