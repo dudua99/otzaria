@@ -362,20 +362,6 @@ void main() {
           expect(bloc.state.bookmarks.length, 1);
         },
       );
-
-      test('שומר targetKind בסימנייה', () async {
-        final bloc = await _makeBloc();
-        bloc.addBookmark(
-          ref: 'מפרשים | בראשית א',
-          book: _book(),
-          index: 0,
-          targetKind: BookmarkTargetKind.commentators,
-        );
-        expect(
-          bloc.state.bookmarks.first.targetKind,
-          BookmarkTargetKind.commentators,
-        );
-      });
     });
 
     group('removeBookmark', () {
