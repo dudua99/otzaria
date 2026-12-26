@@ -273,6 +273,9 @@ void main() {
     await _pumpDialog(tester);
     final frame = tester.widget<AppDialogFrame>(find.byType(AppDialogFrame));
     expect(frame.size, AppDialogSize.large);
-    expect(frame.height, isNotNull);
+    final screenHeight = MediaQuery.sizeOf(
+      tester.element(find.byType(AppDialogFrame)),
+    ).height;
+    expect(frame.height, screenHeight * AppDialogSize.maxHeightFactor);
   });
 }
