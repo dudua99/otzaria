@@ -887,7 +887,11 @@ void main() {
           },
         ],
       });
-      expect(errors, isNotEmpty);
+      // הרכיב הוא ספרייה בלי installedBy, ולכן יש שגיאה גם בלי הבדיקה שבשם.
+      expect(
+        errors,
+        contains(contains('the split parts total 10 bytes but the archive')),
+      );
     });
 
     test('rejects a dependency on a component that is not in the manifest', () {
@@ -919,7 +923,7 @@ void main() {
           },
         ],
       });
-      expect(errors, isNotEmpty);
+      expect(errors, contains(contains('dependsOn unknown component missing')));
     });
 
     test('rejects an empty or non-string filter field', () {
