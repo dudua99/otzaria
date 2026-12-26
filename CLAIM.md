@@ -7,3 +7,4 @@ done so far:
 - BEFORE = upstream/dev 29ee380c6; AFTER = local cherry-pick of cddd1fdb21 000ec62802 e74bf35cb5 onto it (clean; tree == e74bf35cb)
 - harness: based on shots_8176_test.dart from prbody/8176-shots REPORT.md + extra burst 'column' (column-only commentator)
 next: build linux debug, run before/after, make GIFs/stills, push qa-shots/re8253-real + prbody/shots-re8253-fix
+heartbeat: 2026-12-26T23:15:59Z (loop)
