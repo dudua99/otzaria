@@ -434,7 +434,10 @@ void main() {
 
         // שני הפסוקים של פרק א ("פסוק א" ו"פסוק ב") תואמים
         expect(results.map((r) => r['level']).toSet(), equals({2}));
-        expect(results.length, greaterThanOrEqualTo(1));
+        expect(results.map((r) => r['reference']).toList(), [
+          'בראשית פרק א פסוק א',
+          'בראשית פרק א פסוק ב',
+        ]);
       });
 
       test('טוקן שאינו קיים כלל — מחזיר רשימה ריקה', () async {
