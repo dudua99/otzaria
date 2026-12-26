@@ -161,14 +161,11 @@ void main() {
       await subscription.cancel();
 
       expect(
-        emittedVisibleIndices.length,
-        30,
-        reason: 'גלילה רגילה אינה כפופה להגבלת הקצב',
-      );
-      expect(
         emittedVisibleIndices,
-        isNotEmpty,
-        reason: 'חייב להיות לפחות שידור אחד — אחרת המסך קופא',
+        [
+          for (var i = 0; i < 30; i++) [5 + i % 20],
+        ],
+        reason: 'גלילה רגילה אינה כפופה להגבלת הקצב: כל שינוי משודר, לפי הסדר',
       );
 
       await bloc.close();
@@ -291,49 +288,6 @@ void main() {
               state.visibleIndices.first == 6;
         },
         description: 'currentTitle="סעיף א" ו-visibleIndices=[6] אחרי גלילה',
-      );
-
-      await bloc.close();
-    });
-
-    test('כל פרץ גלילה רגילה משדר את כל האירועים', () async {
-      final positionsListener = ValueNotifier<ReadingPosition?>(null);
-      final bloc = await _loadedBloc(positionsListener);
-
-      final seen = <int>[];
-      final subscription = bloc.stream.listen((state) {
-        if (state is TextBookLoaded && state.visibleIndices.isNotEmpty) {
-          seen.add(state.visibleIndices.first);
-        }
-      });
-
-      const bursts = [
-        [5, 6, 7],
-        [15, 16, 17],
-        [25, 26, 27],
-      ];
-      for (final burst in bursts) {
-        for (final index in burst) {
-          _pushSingleVisibleSegment(positionsListener, index: index);
-          await Future<void>.delayed(const Duration(milliseconds: 5));
-        }
-        await Future<void>.delayed(const Duration(milliseconds: 250));
-      }
-
-      await subscription.cancel();
-
-      for (final burst in bursts) {
-        expect(
-          seen,
-          contains(burst.last),
-          reason: 'סוף הפרץ ${burst.first}..${burst.last} חייב להישדר',
-        );
-      }
-      expect(seen.last, 27, reason: 'המיקום הסופי חייב להגיע');
-      expect(
-        seen.length,
-        bursts.expand((b) => b).length,
-        reason: 'גלילה רגילה אינה כפופה להגבלת הקצב',
       );
 
       await bloc.close();
