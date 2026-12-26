@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "appVersion": "0.9.98.3",
+  "buildNumber": 99803,
+  "arch": "x64",
+  "portable": false,
+  "exePath": "/home/user/bw/build/linux/x64/profile/bundle/otzaria",
+  "readableDbSchemaVersion": 8,
+  "libraryDbPath": "/home/user/bwres/after-normal-2.work/run-1/home/.local/share/otzaria/books/seforim.db",
+  "reportsQueueFormat": 1,
+  "pluginInstallResults": 1,
+  "libraryUpdateFromMirror": 1,
+  "semanticFromMirror": 1,
+  "semanticVectorFamilies": [
+    "vectors-qa491-windows",
+    "vectors-qa491",
+    "vectors-pardesqa491-windows"
+  ],
+  "writtenAt": "2026-12-26T22:03:58.466591Z"
+}
