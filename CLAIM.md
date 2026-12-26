@@ -464,3 +464,21 @@ T3 25.12 23:24Z — 14–18.12 cases read on current dev: daf_source_coverage_te
 CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.12' (and the matching CLAIM line) are SCAN-LEVEL ONLY — I read only the added diff lines, often cut short or filtered to test names and expect lines, not every full test body. Under the DEPTH RULE they do NOT count as audited, and those files still need a full re-read. The T3 'new tests since 19.12' lines were diff reads of the added cases: complete for small files, cut short for large ones (e.g. library_update_repository_test, library_mirror_companions_integration_test, keyboard_shortcuts_test). Only the files with T3 commits (ta14b/ta12b/ta13d) were read in full with mutation proof.
 
 CLAIM T2 26.12 01:13Z: full re-read (DEPTH RULE) of the 19 files T3 marked scan-level only (23:30Z correction), on upstream/dev f742cba60.
+T2 26.12 01:30Z — full re-read on dev f742cba60 (every test body, compared with sibling tests of the same lib unit):
+test/tzurat_hadaf/daf_reader_geometry_test.dart | kept | T2 26.12 full read (3)
+test/book_common/view/commentary_panel_toolbar_test.dart | kept | T2 26.12 full read (13: 12 layout scenes + #7157)
+test/tzurat_hadaf/talmud_daf_index_map_test.dart | kept | T2 26.12 full read (12): 15/16 spelling test is unique (round trip alone accepts any consistent spelling)
+test/tzurat_hadaf/talmud_daf_real_data_test.dart | kept | T2 26.12 full read (3, real seforim.db only)
+test/pdf_book/pdf_location_history_test.dart | kept | T2 26.12 full read (5, issue tags #4769 #7279)
+test/book_common/utils/note_anchor_projection_test.dart | kept | T2 26.12 full read (15): hand cases beside the random reference property tests
+test/book_aliases/book_aliases_test.dart | kept | T2 26.12 full read (31)
+test/tzurat_hadaf/talmud_daf_strategy_test.dart | kept | T2 26.12 full read (7)
+test/tzurat_hadaf/daf_source_coverage_resolver_test.dart | kept | T2 26.12 full read (13)
+test/tzurat_hadaf/talmud_daf_repository_test.dart | kept | T2 26.12 full read (19)
+test/book_common/view/commentary_search_pane_test.dart | kept | T2 26.12 full read (5)
+test/pdf_book/pdf_commentary_search_scroll_test.dart | kept | T2 26.12 full read (16)
+test/pdf_book/pdf_commentary_lazy_list_test.dart | kept | T2 26.12 full read (24). NOTE (not fixed, needs a report-dialog harness): the #2678 shortcut tests here and in text_book/view/commentary_right_click_selection_test.dart:499 assert only that the key is consumed; removing the _reportCommentaryError call in context_menu_utils.dart:459 would not fail them.
+test/tzurat_hadaf/daf_source_coverage_test.dart | kept | T2 26.12 full read (52 incl. table cases)
+test/tzurat_hadaf/fixed_page_source_entry_test.dart | kept | T2 26.12 full read (16)
+test/tzurat_hadaf/daf_reader_connections_test.dart | kept | T2 26.12 full read (12)
+IN WORK (mutations running): test/pdf_book/pdf_book_full_journey_test.dart, test/bookmarks/bookmark_bloc_test.dart, test/pdf_book/pdf_scrollbar_test.dart
