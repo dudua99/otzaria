@@ -6,3 +6,5 @@ instructions: FIX.md + notes/in/8269.md
 done so far:
 - failing test fae0c7774, fix c9ec78423 (whole selected visual row counts)
 next: related suites branch vs base, then prbody
+
+done: prbody/8269-fix 22a8a44a7 (branch fix/context-menu-selection-line-8269 @ e40280403) 2026-12-26T21:35:19Z
