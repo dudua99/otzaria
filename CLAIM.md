@@ -203,3 +203,4 @@ test/plugins/services/plugin_webview_permission_gate_test.dart | kept (26)
 test/plugins/services/plugin_new_tab_page_service_test.dart | kept (19)
 test/plugins/services/plugin_event_divine_names_test.dart | kept (13)
 test/plugins/services/plugin_runtime_dispatcher_test.dart | batch ta12-22 (1 dup removed 300adba8a: theme fallback to background = :808; 1 strengthened c4ec4c9a8: lazy-boot queue now asserts activation)
+T3 26.12: group branch test/audit-ta12c @ c4ec4c9a8 (2 commits). test/plugins/services base f742cba60 2367/0/12 → branch 2366/0/12; coverage 23317 → 23327, 0 lost; analyze/format clean. prbody/ta12c-g-fix READY — needs QA qa-ta12c-g (not T3).
