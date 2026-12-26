@@ -1,7 +1,7 @@
 # Autonomous cloud worker (Otzaria) — up to 3 units of work per run
 
 
-**ORDER (owner, 25.12, account 00): your FIRST unit is the first free row of QUEUE.md (re* rows and the new-issues rows are at the top) — this overrides 2.0 and 2a for unit 1 only. Units 2 and 3: the normal order (resume stale claims, QA backlog, queue) — that is where the speed (btn-*) work continues. Never take btn-click300e.**
+**ORDER (owner, 26.12, account 00): units 1 AND 2 are the first free rows of QUEUE.md without a fresh claim (the 26.12 rows at the top) — this overrides 2.0 and 2a for units 1 and 2. Unit 3: the normal order (resume stale claims, QA backlog, queue) — that is where the speed (btn-*) work continues. Never take btn-click300e.**
 
 **NO WORK on Otzaria/otzaria_search_engine (maintainer Y-PLONI, 25.12: the repo is being archived, no new PRs there). An item whose fix needs a change in that repo -> NOT READY with that reason.**
 
