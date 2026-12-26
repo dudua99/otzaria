@@ -169,8 +169,11 @@ void main() {
 
     test('מחזיר קישור עם קידוד URL לטקסט עם רווחים', () {
       final link = buildTextMarkLink(1, 5, 'בראשית ברא');
-      expect(link, isNotNull);
-      expect(link!, startsWith('otzaria://open/book/1?index=5&m='));
+      expect(
+        link,
+        'otzaria://open/book/1?index=5'
+        '&m=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%91%D7%A8%D7%90',
+      );
     });
 
     test('קישור ארוך ממשיך לכלול את הטקסט שנבחר במלואו', () {
