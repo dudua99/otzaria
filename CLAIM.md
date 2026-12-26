@@ -14,3 +14,9 @@ done so far:
 - root cause confirmed: _compute reports stagedDataFound only in needsDownload; scheduleVectorsUpdate is only called after an in-app library update (app_scope_providers), so after the offline assistant the button is the only path
 - failing tests committed on wip (test/settings/panels/semantic_data_panel_offline_test.dart, 3 new)
 next: run the test file (expect fail), then fix: _compute ready -> stagedDataFound: staged release for current library version not installed + payload; panel ready button shown offline when staged, text 'התקן'
+heartbeat: 2026-12-26T20:54:56Z
+wip: wip/fix-8239s 6d26a2f0a0581756ff1c58769f10e939ff64f73f
+done so far:
+- test fails on PR head (1 of 3 new; 2 negative cases pass), passes after fix 93250a54a (+ format commit 6d26a2f0a)
+running: flutter test -j 1 test/semantic_search test/settings on branch and on worktree ../base (PR head a2af68b4d)
+next: compare counts, analyze, ui_lint, merge-tree vs open PRs, push branch, write prbody/8239s-fix (BODY = full PR body, REPLY.md)
