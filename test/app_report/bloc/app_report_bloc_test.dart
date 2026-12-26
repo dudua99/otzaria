@@ -218,8 +218,8 @@ void main() {
         expect(report.reporterEmail, 'me@x.com');
         expect(report.stepsToReproduce, 'שלב');
         expect(report.appVersion, '0.9.98');
-        expect(report.diagnostics, isNotNull);
-        expect(report.errorLog, isNotNull);
+        expect(report.diagnostics, {'appInfo': 'x'});
+        expect(report.errorLog, contains('Exception: boom'));
         expect(
           Settings.getValue<String>(
             SettingsRepository.keyErrorReportSenderEmail,
