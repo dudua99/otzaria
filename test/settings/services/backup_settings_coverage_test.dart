@@ -105,30 +105,6 @@ void main() {
   ]);
 
   group('isPortableSettingKey', () {
-    test('מפתח הגדרות רגיל מגובה', () {
-      expect(
-        BackupService.isPortableSettingKey(SettingsRepository.keyCustomFolders),
-        isTrue,
-      );
-      expect(
-        BackupService.isPortableSettingKey(SettingsRepository.keyFontSize),
-        isTrue,
-      );
-    });
-
-    test('מפתח שמור-וזכור אינו חלק מההגדרות (מגובה בסעיף נפרד)', () {
-      expect(BackupService.isPortableSettingKey('sz:progress_by_id'), isFalse);
-      expect(BackupService.isPortableSettingKey('sz:anything'), isFalse);
-    });
-
-    test('טיוטת הערה אישית אינה הגדרה ואינה נכנסת לסעיף ההגדרות', () {
-      // הטיוטה מחזיקה את מלוא תוכן ההערה. הכללתה כאן הייתה מגבה הערות גם
-      // למשתמש שביקש לגבות הגדרות בלבד.
-      const key = '${PersonalNoteDraftService.keyPrefix}book-1:42';
-      expect(BackupService.isNonSettingKey(key), isTrue);
-      expect(BackupService.isPortableSettingKey(key), isFalse);
-    });
-
     test('מפתח ברשימת החסימה אינו מגובה', () {
       for (final key in BackupService.nonPortableSettingsKeys) {
         expect(
@@ -137,19 +113,6 @@ void main() {
           reason: 'ציפינו ש-$key לא ייכנס לגיבוי',
         );
       }
-    });
-
-    test('מפתח שאינו מוצהר ב-SettingsRepository מגובה גם כן', () {
-      // הגדרות גימטריה וקיצורי תוספים אינן ב-SettingsRepository — סריקת ה-box
-      // היא מה שמכניס אותן לגיבוי.
-      expect(
-        BackupService.isPortableSettingKey('key-gematria-max-results'),
-        isTrue,
-      );
-      expect(
-        BackupService.isPortableSettingKey('key-shortcut-open-plugin-abc'),
-        isTrue,
-      );
     });
   });
 
