@@ -802,3 +802,4 @@ QA done: ta12b-g (fixed: 459b84a10), ta13d-g, ta14b-g — all READY.
 ta4: T3 claimed it 02:02Z; T1 withdrew. ta8: still 7 scan-level files (see claim/ta8); ta9 scan-level list untouched.
 T1 final addendum 02:31Z: also test/audit-ta8c @ af1e2b5d4 (1 no-op removed in books_list_dialog_test; prbody/ta8c-g-fix IN PROGRESS — 5 ta8 files still scan-level). ta8 files read & kept: app_scope_settings_sync_test, reading_tab_strip_thumbnail_test.
 CLAIM T2 26.12 05:02Z (helping): full read of the cases T3 added as "T3 25.12 new" (150+ added lines, diff read): test/text_book/utils/section_search_worker_test.dart — auditing now
+test/text_book/utils/section_search_worker_test.dart | kept | T2 26.12 full read of the cases added since 12f37c22c: "שאילתה שמתארכת" group (narrowed scan = previous result lines with identical results; full rescan without key / other range / deletion / other content; full rescan after the 1000 cap) and inBookNarrowKey table — exact index lists.
