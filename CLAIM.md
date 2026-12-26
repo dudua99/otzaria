@@ -516,3 +516,5 @@ End of run 07:40Z: nothing left in ta6/ta7/ta10 except the files blocked by open
 ## RUN T2 26.12 09:47Z (upstream/dev f742cba60 unchanged; 28 open PRs, same blockers #8213 #7669 #8224 #3036 #8114 #8079 #8260 open) — Port: nothing. QA: nothing open (all 29 READY -g-fix have a READY -g-qa). ta6/ta7/ta10: nothing new on dev; no QUEUE CLOSE line. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
 
 ## RUN T2 26.12 12:47Z (upstream/dev f742cba60 unchanged; blockers #8213 #7669 #8224 #3036 #8114 #8079 #8260 still open) — Port: nothing. QA: nothing open (every READY -g-fix has a READY -g-qa; no NOT READY qa). ta6/ta7/ta10: nothing new on dev; no QUEUE CLOSE line. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
+
+## RUN T2 26.12 15:47Z (upstream/dev f742cba60 unchanged; 28 open PRs, blockers #8213 #7669 #8224 #3036 #8114 #8079 #8260 still open) — Port: nothing. QA: nothing open (all 29 READY -g-fix have a READY -g-qa; no NOT READY qa). ta6/ta7/ta10: nothing new on dev; no QUEUE CLOSE line. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
