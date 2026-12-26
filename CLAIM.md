@@ -391,3 +391,4 @@ CLAIM T1 26.12 03:58Z: full re-read (T3 23:30Z correction: scan-level, never rec
 test/tools/tikkun_korim/engine/special_tail_line_test.dart | kept | batch ta4-28 (full re-read T1 26.12)
 test/tools/calendar/bloc/calendar_daily_times_test.dart | kept | batch ta4-28 (full re-read T1 26.12; NY/Jerusalem/differ are 3 different paths: changeCity, initial load, city-sensitivity of calculateDailyTimes)
 test/tools/calendar/helpers/molad_helpers_test.dart | batch ta4-28 (full re-read T1 26.12; 2 strengthened d50c1911a, 3 merged into the table 350bceeef → NEW group test/audit-ta4d)
+test/tools/calendar/dialogs/calendar_dialogs_test.dart | batch ta4-28 (full re-read T1 26.12; 4 strengthened da1bb9f4d, 1 dup removed 9d6d5e722 → test/audit-ta4d)
