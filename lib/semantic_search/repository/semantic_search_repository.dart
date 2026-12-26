@@ -969,7 +969,12 @@ class SemanticSearchRepository {
     if (failure != null) {
       return of(SemanticAvailabilityPhase.failed, failure: failure);
     }
-    if (installedDataUsable) return of(SemanticAvailabilityPhase.ready);
+    if (installedDataUsable) {
+      return of(
+        SemanticAvailabilityPhase.ready,
+        stagedDataFound: await _hasStagedUpdate(),
+      );
+    }
     if (_unpublishedVersion != null) {
       return of(SemanticAvailabilityPhase.vectorsNotPublished);
     }
@@ -977,6 +982,31 @@ class SemanticSearchRepository {
       SemanticAvailabilityPhase.needsDownload,
       stagedDataFound: await _staged.hasData(),
     );
+  }
+
+  /// נתונים מוכנים שעבודת ההורדה תתקין מעל הסט המותקן: סט לגרסת הספרייה
+  /// שאינו מותקן. שאריות אחרות (סט מותקן, דיוק אחר) אינן נחשבות.
+  Future<bool> _hasStagedUpdate() async {
+    final installed = _vectors;
+    if (installed == null || !await _staged.hasData()) return false;
+    try {
+      final version = await _libraryVersion();
+      final family = await _installedFamily(installed);
+      if (version == null ||
+          (installed.libraryVersion == version && family == _preferredFamily)) {
+        return false;
+      }
+      final release = await _staged.stagedRelease(
+        version,
+        await _vectorsCandidates(family),
+      );
+      return release != null &&
+          release.releaseTag != _settings.skippedVectorsRelease &&
+          !_isInstalledRelease(installed, release) &&
+          await _staged.hasVectorPayload(release);
+    } on FileSystemException {
+      return false;
+    }
   }
 
   Future<bool> _isInstalled() async {

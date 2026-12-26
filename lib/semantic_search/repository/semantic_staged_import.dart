@@ -128,7 +128,7 @@ class SemanticStagedImport {
     }
     if (staged != null &&
         staged.family != candidates.first.family &&
-        await _hasVectorPayload(staged)) {
+        await hasVectorPayload(staged)) {
       return staged;
     }
     try {
@@ -144,7 +144,8 @@ class SemanticStagedImport {
     }
   }
 
-  Future<bool> _hasVectorPayload(SemanticVectorsRelease release) async {
+  /// האם נשאר מוכן לפחות קובץ אחד של [release] בגודלו.
+  Future<bool> hasVectorPayload(SemanticVectorsRelease release) async {
     final root = directoryOf(await _paths());
     for (final file in release.files) {
       try {
