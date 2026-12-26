@@ -3,6 +3,7 @@ import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:ffi/ffi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/core/error_log_file.dart';
@@ -189,8 +190,15 @@ void main() {
       expect(written.readAsStringSync(), contains('=== Succeeds'));
     });
 
-    test('flushPending בלי רשומות מסתיים מיד', () async {
-      await ErrorLogFile.flushPending(timeout: const Duration(seconds: 30));
+    test('flushPending בלי רשומות מסתיים מיד', () {
+      fakeAsync((clock) {
+        var done = false;
+        ErrorLogFile.flushPending(
+          timeout: const Duration(seconds: 30),
+        ).then((_) => done = true);
+        clock.flushMicrotasks();
+        expect(done, isTrue, reason: 'אין מה להמתין לו — בלי זמן שעבר');
+      });
     });
 
     test('כשל בכתיבה סינכרונית משאיר את הרשומה בתור', () async {
