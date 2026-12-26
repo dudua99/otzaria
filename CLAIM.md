@@ -17,3 +17,4 @@ done so far:
 - found race: _openingSelectionResolved read after await of page-shape defaults (DB) -> stale request stamped resolved; fix = snapshot before await (uncommitted, in container)
 next: run test/text_book/bloc + view/page_shape on fix, commit, push, prbody
 heartbeat: 2026-12-26T22:27:40Z (loop)
+heartbeat: 2026-12-26T22:42:43Z (loop)
