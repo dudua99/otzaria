@@ -335,3 +335,4 @@ test/tabs/view/split_pane_view_test.dart | kept | T2 26.12 full read (29): drag-
 test/shamor_zachor/widgets/add_books_to_tracking_dialog_test.dart | batch ta10b-g (FIX-WEAK x1: AppDialogFrame height isNotNull → exact 85%; mutation factor 0.95 → old passes, new fails) | 8 kept
 test/tabs/reading_screen_text_input_focus_test.dart | kept | T2 26.12 full read (20)
 NEW GROUP ta10b: test/audit-ta10 is READY + QA READY (836bff5fc) — new work goes to a separate group branch test/audit-ta10b from upstream/dev f742cba60 (like ta12b/ta13b), so the QA-ed branch stays untouched; result prbody/ta10b-g-fix.
+T2 26.12 02:12Z: test/audit-ta10b @ 9d3141986 pushed; prbody/ta10b-g-fix 9dcff241f READY (test/shamor_zachor base 217 = branch 217; coverage identical). QA by T1/T3.
