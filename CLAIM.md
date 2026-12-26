@@ -520,3 +520,12 @@ End of run 07:40Z: nothing left in ta6/ta7/ta10 except the files blocked by open
 ## RUN T2 26.12 15:47Z (upstream/dev f742cba60 unchanged; 28 open PRs, blockers #8213 #7669 #8224 #3036 #8114 #8079 #8260 still open) — Port: nothing. QA: nothing open (all 29 READY -g-fix have a READY -g-qa; no NOT READY qa). ta6/ta7/ta10: nothing new on dev; no QUEUE CLOSE line. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
 
 CLAIM T1 26.12 18:55Z (helping; T1 areas done): new dev cases since f742cba60 (dev 29ee380c6, #8246 #8260): test/pdf_book/pdf_reader_position_test.dart (4 new) test/printing/printing_screen_open_preview_count_test.dart (new file, 4) — auditing now
+
+## RUN T2 26.12 18:47Z (upstream/dev 29ee380c6 — 10 new commits: #8260 merged, #8246 merged; 29 open PRs; blockers #8213 #7669 #8224 #3036 #8114 #8079 still open, #8260 closed by merge)
+Port: nothing. QA: nothing open (every READY -g-fix has a READY -g-qa). No QUEUE CLOSE line.
+New on dev in T2 areas, read in full (neither file is touched by any of the 29 open PRs — checked against refs/pull/*/head):
+test/pdf_book/pdf_reader_position_test.dart (T2 26.12 new: +4 cases from #8260 — jump after layout beats the opening page; 3-way loop jump/jump-then-navigate/navigate-then-jump before first layout + refresh + ReturnToPreviousPdfLocation) | kept (exact page asserts + pendingPageJump null; each ordering a distinct path of PdfTab.jumpToPage; not covered by :101 navigate-only or :222 refresh-during-jump) | file 28/28 pass
+test/printing/printing_screen_open_preview_count_test.dart (T2 26.12 new file from #8246, 4 tests) | kept (exact production counts 1/2/1/2 via debugOnPrintBlocks: late protection no change / late protection changes output / protection before preview without the 250 ms refresh timer / late quota for attached same-title edition; parallel file_export_test:459 and mobile_export_test:426 count productions only for save/export reuse — different path)
+ta10: test/tabs/bloc/tabs_bloc_test.dart got +62 on dev (#8260) — still skipped, #8213 open. ta6: no test/search change.
+Outside T2 areas (ta4, merged): test/ci/test_shards_test.dart +1 test 'files that finish below timing precision still have a cost' — read, real assertion (everyElement(2)); not recorded in claim/ta4.
+test/audit-ta7 unchanged on origin (no commits needed; local merge with dev not pushed). prbody/ta6-g-fix / ta7-g-fix stay IN PROGRESS. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
