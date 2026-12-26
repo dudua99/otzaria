@@ -343,3 +343,8 @@ CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.1
 
 ## RUN T3 26.12 01:52Z — upstream/dev f742cba60. Full re-read (DEPTH RULE) of the files the 25.12 23:30Z correction marked scan-level only. Any change → NEW group branch test/audit-ta13e (ta13/ta13b/c/d not touched).
 CLAIM T3 26.12 01:52Z: test/find_ref/find_ref_masechet_prefix_test.dart test/find_ref/acronyms_cache_isolate_warmup_test.dart test/find_ref/find_ref_book_aliases_test.dart test/find_ref/find_ref_repository_test.dart (full bodies of every case added after its first audit) — auditing now
+T3 26.12 full re-read (every test body, siblings compared) — all kept, no commits:
+test/find_ref/find_ref_masechet_prefix_test.dart | kept (13 incl. table cases; #5609/#7561 regression data)
+test/find_ref/acronyms_cache_isolate_warmup_test.dart | kept (7)
+test/find_ref/find_ref_book_aliases_test.dart | kept (28)
+test/find_ref/find_ref_repository_test.dart | kept — the cases added after the 16.12 full read (diff vs dev e8435c90b): 'AltToc מדורג אחרי TOC L2', 'סדר הספציפיות' table, and the 5 #7495 tests (:4077–:4240) read in full; the other hunks are our own merged strengthenings.
