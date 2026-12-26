@@ -299,3 +299,5 @@ test/plugins/models/plugin_install_decision_test.dart | kept | batch ta2-16 (ful
 test/plugins/declarative/declarative_program_compiler_test.dart | kept | batch ta2-16 (full re-read T1 26.12)
 test/plugins/storage/plugin_system_database_migration_test.dart | batch ta2-16 (full re-read T1 26.12; 1 dup removed 8b3ed9632 → test/audit-ta2c)
 T1 26.12: group test/audit-ta2c @ 8b3ed9632; test/plugins/storage 136/0/0 → 135/0/0, coverage 2542 = 2542; prbody/ta2c-g-fix READY d03229887 — needs QA qa-ta2c-g (not T1). All T3 scan-level files of ta2 now read in full.
+
+CLAIM T2 26.12 04:52Z (helping; T2 areas done except PR-blocked files): full read of the cases T3 added as "T3 25.12 new" (large file, diff read may be cut short per the 23:30Z correction): test/plugins/view/plugin_tab_page_entrypoint_test.dart — auditing now
