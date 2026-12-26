@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kosher_dart/kosher_dart.dart' show JewishDate;
 import 'package:otzaria/tools/calendar/calendar_screen.dart';
 import 'package:otzaria/tools/calendar/dialogs/calendar_event_dialog.dart';
 import 'package:otzaria/tools/calendar/dialogs/jump_to_date_dialog.dart'
@@ -56,9 +57,9 @@ void main() {
       test('שנה מקוצרת (2 אותיות) שווה לשנה מלאה', () {
         final full = parseCalendarDate('טו תמוז תשפו', currentJewishYear: 5786);
         final short = parseCalendarDate('טו תמוז פו', currentJewishYear: 5786);
-        expect(full, isNotNull);
-        expect(short, isNotNull);
-        expect(DateUtils.dateOnly(short!), DateUtils.dateOnly(full!));
+        // ט"ו בתמוז תשפ"ו = 30.6.2026.
+        expect(DateUtils.dateOnly(full!), DateTime(2026, 6, 30));
+        expect(DateUtils.dateOnly(short!), DateTime(2026, 6, 30));
       });
       test('שנה חסרה → שנה עברית נוכחית', () {
         final withYear = parseCalendarDate(
@@ -66,9 +67,8 @@ void main() {
           currentJewishYear: 5786,
         );
         final noYear = parseCalendarDate('טו תמוז', currentJewishYear: 5786);
-        expect(withYear, isNotNull);
-        expect(noYear, isNotNull);
-        expect(DateUtils.dateOnly(noYear!), DateUtils.dateOnly(withYear!));
+        expect(DateUtils.dateOnly(withYear!), DateTime(2026, 6, 30));
+        expect(DateUtils.dateOnly(noYear!), DateTime(2026, 6, 30));
       });
       test('שנה שמסתיימת באות סופית', () {
         expect(hebrewYearToInt('תש"ף'), 5780);
@@ -80,7 +80,9 @@ void main() {
     });
 
     testWidgets('invalid gregorian date is rejected', (tester) async {
-      DateTime? parsedDate;
+      DateTime? invalid;
+      DateTime? gregorian;
+      DateTime? noYear;
 
       await tester.pumpWidget(
         MaterialApp(
@@ -88,7 +90,9 @@ void main() {
             create: (_) => CalendarCubit(),
             child: Builder(
               builder: (context) {
-                parsedDate = parseCalendarInputDate(context, '31/02/2026');
+                invalid = parseCalendarInputDate(context, '31/02/2026');
+                gregorian = parseCalendarInputDate(context, '15/3/2025');
+                noYear = parseCalendarInputDate(context, 'טו תמוז');
                 return const SizedBox.shrink();
               },
             ),
@@ -96,7 +100,22 @@ void main() {
         ),
       );
 
-      expect(parsedDate, isNull);
+      expect(invalid, isNull);
+      // תאריך תקין עובר, ותאריך עברי בלי שנה מושלם לשנה העברית הנוכחית.
+      expect(gregorian, DateTime(2025, 3, 15));
+      final jewish = JewishDate.fromDateTime(noYear!);
+      expect(
+        (
+          jewish.getJewishYear(),
+          jewish.getJewishMonth(),
+          jewish.getJewishDayOfMonth(),
+        ),
+        (
+          JewishDate.fromDateTime(DateTime.now()).getJewishYear(),
+          JewishDate.TAMMUZ,
+          15,
+        ),
+      );
     });
 
     testWidgets('ביטול ו"פתח" קוראים כל אחד לקריאה שלו בלי לשנות תאריך', (
@@ -445,7 +464,7 @@ void main() {
 
       expect(result, isNotNull);
       expect(result!.recurringYears, 3);
-      expect(result!.recurrenceType, isNot(RecurrenceType.none));
+      expect(result!.recurrenceType, RecurrenceType.annualHebrew);
     });
 
     testWidgets('בחירת צבע מוחזרת ב-colorIndex', (tester) async {
