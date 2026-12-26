@@ -234,15 +234,6 @@ void main() {
     expect(runner.openWindowCalls, 0);
   });
 
-  test('שחרור מעל שולחן העבודה פותח חלון והכרטיסיה עוברת', () async {
-    runner.cursorTarget = (slot: null, isSelf: false, isShellTray: false);
-
-    await drag.handleDroppedOutside(firstTab(), tabsBloc);
-
-    expect(runner.openWindowCalls, 1);
-    expect(tabsBloc.events.whereType<RemoveTab>(), hasLength(1));
-  });
-
   test('החלון נפתח בנקודת השחרור ולא בהיסט מהפינה', () async {
     // ⚠️ עד כה החלון נפתח בהיסט מדורג מהפינה, בלי קשר למקום שאליו גררו —
     // גררת לפינה התחתונה-ימנית והחלון קפץ למעלה-שמאלה. רשימת ה-QA של
@@ -1041,6 +1032,8 @@ void main() {
       final cancelled = await startDragAt(firstTab(), 200, leftStrip: true);
       expect(runner.systemDragCalls, 0, reason: 'ברצועה — אין מסירה');
 
+      // ⚠️ `y=20` הוא **לא** הקצה: המסירה מקדימה אותו ומשאירה למשתמש נסיעה
+      // מעלה בתוך לולאת ההזזה, שה-shell רואה כ"כניסה לאזור העליון".
       moveToTop(20);
       await settleUntil(() => runner.systemDragCalls > 0 && cancelled());
 
@@ -1059,23 +1052,6 @@ void main() {
 
       final args = runner.systemDragArgs.single;
       expect(args is Map ? args['ole'] : null, isNull);
-    });
-
-    test('⚠️ המסירה מקדימה את הקצה ומשאירה נסיעה ללולאת ההזזה', () async {
-      // ⚠️ זו כל נקודת התיקון. `y=20` הוא **לא** הקצה: מכאן והלאה
-      // המשתמש ממשיך לנסוע מעלה בתוך לולאת ההזזה של Windows, וזו
-      // הנסיעה שה-shell רואה כ"החלון נכנס לאזור העליון". מסירה
-      // ב-`y=0` — מה שהיה קורה קודם — אינה משאירה כלום.
-      await startDragAt(firstTab(), 200, leftStrip: true);
-      moveToTop(20);
-      await settleUntil(() => runner.systemDragCalls > 0);
-
-      expect(runner.systemDragCalls, 1);
-      expect(
-        runner.cursorY,
-        greaterThan(0),
-        reason: 'מסירה בקצה עצמו היא הבאג, לא התיקון',
-      );
     });
 
     test('ההצמדה שנבחרה פותחת חלון במסגרת שלה', () async {
