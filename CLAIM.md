@@ -226,3 +226,4 @@ test/app_report/crash_report_decision_test.dart | kept | T2 26.12 full read (8-c
 test/app_report/crash_report_flow_test.dart | kept | T2 26.12 full read (11 + 6 hang cases)
 test/android_update/android_release_repository_test.dart | kept | T2 26.12 full read (12 + 2): each failure kind has its own input
 Not claimed / still to re-read from the 23:30Z list (9): crash/unclean_exit_detector, personal_note_content_view, personal_note_editor, personal_notes_manager_loading, personal_notes_results_section, personal_notes_open_note_link, app_report_bloc, note_tile_persistence, create_personal_note.
+CLAIM T2 26.12 01:47Z: next 5 of the list — test/personal_notes/personal_note_content_view_test.dart test/personal_notes/widgets/note_tile_persistence_test.dart test/personal_notes/widgets/personal_notes_open_note_link_test.dart test/app_report/bloc/app_report_bloc_test.dart test/personal_notes/personal_note_editor_test.dart
