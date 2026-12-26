@@ -227,3 +227,11 @@ test/app_report/crash_report_flow_test.dart | kept | T2 26.12 full read (11 + 6 
 test/android_update/android_release_repository_test.dart | kept | T2 26.12 full read (12 + 2): each failure kind has its own input
 Not claimed / still to re-read from the 23:30Z list (9): crash/unclean_exit_detector, personal_note_content_view, personal_note_editor, personal_notes_manager_loading, personal_notes_results_section, personal_notes_open_note_link, app_report_bloc, note_tile_persistence, create_personal_note.
 CLAIM T2 26.12 01:47Z: next 5 of the list — test/personal_notes/personal_note_content_view_test.dart test/personal_notes/widgets/note_tile_persistence_test.dart test/personal_notes/widgets/personal_notes_open_note_link_test.dart test/app_report/bloc/app_report_bloc_test.dart test/personal_notes/personal_note_editor_test.dart
+T2 26.12 01:52Z — full re-read on dev f742cba60:
+test/personal_notes/personal_note_content_view_test.dart | kept | T2 26.12 full read (7)
+test/personal_notes/widgets/note_tile_persistence_test.dart | kept | T2 26.12 full read (7, #7662)
+test/personal_notes/widgets/personal_notes_open_note_link_test.dart | kept | T2 26.12 full read (9 incl. 3-case loop, #7316)
+test/app_report/bloc/app_report_bloc_test.dart | batch ta14c-g (FIX-WEAK x1: sent report diagnostics/errorLog isNotNull → exact collected values; mutations {} / '' in _buildReport :638/:639 → old passes, new fails) | 20 kept
+test/personal_notes/personal_note_editor_test.dart | kept | T2 26.12 full read (17)
+NEW GROUP ta14c (test/audit-ta14c from upstream/dev f742cba60): ta14 and ta14b are READY + QA READY, so new work goes to a separate branch; result prbody/ta14c-g-fix.
+CLAIM T2 26.12 01:53Z: the last 4 of the list — test/personal_notes/widgets/create_personal_note_test.dart test/personal_notes/personal_notes_results_section_test.dart test/personal_notes/personal_notes_manager_loading_test.dart test/app_report/unclean_exit_detector_test.dart
