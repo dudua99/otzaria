@@ -370,3 +370,5 @@ test/settings/settings_search_hidden_shortcuts_test.dart | kept | full re-read T
 test/settings/services/backup_settings_coverage_test.dart | full re-read T1 26.12; 4 isPortableSettingKey unit dups removed e0b630870, 1 strengthened 402f294bb → test/audit-ta8c
 test/navigation/tab_context_menu_test.dart | full re-read T1 26.12; 1 dup removed 16342fef9 → test/audit-ta8c (rest kept: window moves, #7715 group, opener)
 test/settings/dialogs/library_setup_dialog_test.dart | full re-read T1 26.12; 1 dup removed 42ee98c2c, 2→1 merged 49202fd34 → test/audit-ta8c (rest kept: lifecycle, #1219, SAF/package folders, assistant files)
+test/navigation/reading_tab_strip_test.dart | full re-read T1 26.12; 1 strengthened ad44d91f2 → test/audit-ta8c (rest kept; #7690 group protected)
+T1 26.12 04:35Z: all T3 23:30Z scan-level files of ta8 now read in full. Group test/audit-ta8c @ ad44d91f2 (7 commits); 3 folders base 1428/2/3 → branch 1420/2/3 (3 = root-permission tests, same on base); coverage 43880 = 43880; prbody/ta8c-g-fix READY — needs QA qa-ta8c-g (not T1).
