@@ -2,3 +2,9 @@ claim fix-re8232
 time: 2026-12-26T20:46:38Z
 worker: 00-W2
 instructions: FIX.md + notes/re8232.md (or notes/in/re8232.md)
+heartbeat: 2026-12-26T20:47:52Z
+instructions: FIX.md + notes/re8232.md
+wip: wip/re8232 (not yet)
+done so far:
+- flutter 3.50.1 installing; branch fix/find-ref-numeral-location-7955-v3 on upstream/dev 29ee380c6
+next: design worker-side uniqueness proof (structure: tocEntry parentId, altToc chapter, amud mark, source id dedupe, early exit)
