@@ -1,7 +1,7 @@
 ## test/personal_notes/ (מנהל ההערות)
 
 ## מה השתנה
-קובץ אחד: test/personal_notes/personal_notes_manager_loading_test.dart — הוסרה בדיקה כפולה אחת. נקראו במלואם 13 קבצים ב-test/personal_notes/, test/app_report/ ו-test/android_update/ (204 בדיקות); כל השאר נשארו. לא שונה קוד ב-lib/.
+קובץ אחד: test/personal_notes/personal_notes_manager_loading_test.dart — הוסרה בדיקה כפולה אחת. נקראו במלואם 13 קבצים ב-test/personal_notes/, test/app_report/ ו-test/android_update/ (196 בדיקות לפי המקור, לולאות לא נספרו בנפרד); כל השאר נשארו. לא שונה קוד ב-lib/.
 
 | # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה לחיזוק) |
 |---|---|---|---|---|---|---|
