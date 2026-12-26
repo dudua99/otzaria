@@ -639,60 +639,46 @@ void main() {
 
   // העטיפה יושבת מעל ה-Navigator, כמו ב-app.dart. MouseRegion עם opaque: false
   // מחזיר false מ-hitTest, ואז TapRegionSurface לא מקבל אף לחיצה (issue #7949).
-  testWidgets('לחיצה מחוץ ל-TapRegion מזוהה דרך העטיפה', (tester) async {
-    var outside = 0;
-    await tester.pumpWidget(
-      MaterialApp(
-        builder: (_, child) => MiddleClickAutoScroll(child: child!),
-        home: Scaffold(
-          body: Align(
-            alignment: Alignment.topLeft,
-            child: TapRegion(
-              onTapOutside: (_) => outside++,
-              child: const SizedBox(width: 100, height: 100),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.tapAt(
-      const Offset(400, 400),
-      kind: PointerDeviceKind.mouse,
-    );
-    expect(outside, 1);
-  });
-
-  testWidgets('לחיצה מחוץ לתפריט MenuAnchor סוגרת אותו', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        builder: (_, child) => MiddleClickAutoScroll(child: child!),
-        home: Scaffold(
-          body: Align(
-            alignment: Alignment.topLeft,
-            child: MenuAnchor(
-              menuChildren: const [
-                MenuItemButton(child: Text('פריט')),
-              ],
-              builder: (_, menu, _) => TextButton(
-                onPressed: menu.open,
-                child: const Text('פתח'),
+  testWidgets(
+    'לחיצה מחוץ ל-TapRegion מזוהה דרך העטיפה וסוגרת תפריט MenuAnchor',
+    (tester) async {
+      var outside = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (_, child) => MiddleClickAutoScroll(child: child!),
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.topLeft,
+              child: TapRegion(
+                onTapOutside: (_) => outside++,
+                child: MenuAnchor(
+                  menuChildren: const [
+                    MenuItemButton(child: Text('פריט')),
+                  ],
+                  builder: (_, menu, _) => TextButton(
+                    onPressed: menu.open,
+                    child: const Text('פתח'),
+                  ),
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
-    await tester.tap(find.text('פתח'), kind: PointerDeviceKind.mouse);
-    await tester.pumpAndSettle();
-    expect(find.text('פריט'), findsOneWidget);
+      );
+      await tester.tap(find.text('פתח'), kind: PointerDeviceKind.mouse);
+      await tester.pumpAndSettle();
+      expect(find.text('פריט'), findsOneWidget);
+      expect(outside, 0);
 
-    await tester.tapAt(
-      const Offset(400, 400),
-      kind: PointerDeviceKind.mouse,
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('פריט'), findsNothing);
-  });
+      await tester.tapAt(
+        const Offset(400, 400),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle();
+      expect(outside, 1);
+      expect(find.text('פריט'), findsNothing);
+    },
+  );
 
   testWidgets('סמן שיצא מהחלון אינו עוגן להפעלה מהמקלדת', (tester) async {
     await tester.pumpWidget(buildApp());
