@@ -358,3 +358,5 @@ test/widgets/navigation/nav_rail_tooltip_overlap_test.dart | kept | T2 26.12 ful
 test/widgets/nav_rail_item_test.dart | kept | T2 26.12 full read of the #6737 group (HWND plugin WebView: shortcut on one line over the view, host window clipped around it).
 test/widgets/smart_text/font_scale_parity_test.dart | kept | T2 26.12 full read of the cases added since 12f37c22c (square-bracket sizes on fast path / HtmlWidget / continuous with the fallback proven; marker scale parity on a real line; hidden note does not close a visible bracket).
 CLAIM T2 26.12 05:08Z: test/widgets/commentary/links_list_personal_notes_test.dart (new on dev 25.12, #8192; in no ledger, no open PR) — auditing now
+test/widgets/commentary/links_list_personal_notes_test.dart | kept | T2 26.12 full read (4, #8192): note marked in a link segment + hover shows it (exact loader request), tap on the note opens it and not the link while a tap after it opens, deleting the note while open removes the mark, range by source line puts a line-6 note only on the second line. Distinct.
+T2 26.12 05:10Z global check: all 3043 *_test.dart on upstream/dev f742cba60 are now in some ledger.
