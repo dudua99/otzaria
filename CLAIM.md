@@ -548,3 +548,4 @@ test/attached_libraries/update/attached_library_update_panel_test.dart | kept | 
 test/attached_libraries/update/official_attached_library_test.dart | batch ta9-20 | T2 26.12: 'bad signature is not a publication' merged into 'bad signature is rejected' (:411), rest kept.
 test/attached_libraries/attached_library_catalog_test.dart | kept | T2 26.12 full re-read (31).
 test/migration/seforim_repository_toc_cache_test.dart | batch ta9-20 | T2 26.12: 'ירידה לרמה 2' strengthened (exact refs; mutation take(1) on directChildren), rest kept. Note (not changed): ':148 queryTokens מסנן ברמת טוקן שלם' — its input has no substring case; the real case is :264 ('א' vs 'יא').
+Correction T2 26.12: the batch key in the 6 lines above is ta9-16 (next after ta9-15), not ta9-20.
