@@ -207,3 +207,4 @@ T3 26.12: group branch test/audit-ta12c @ c4ec4c9a8 (2 commits). test/plugins/se
 
 CLAIM T2 26.12 04:52Z (helping; T2 areas done except PR-blocked files): full read of the cases T3 added as "T3 25.12 new" (large file, diff read may be cut short per the 23:30Z correction): test/plugins/services/plugin_extended_validator_startup_test.dart — auditing now
 test/plugins/services/plugin_extended_validator_startup_test.dart | kept | T2 26.12 full read of the bookUids/bookCategories group (7: per category valid/old-version/broken value, empty filter keys still version-gated in search only, personal uid warning, unmet field warning). The broken-value isNotEmpty is adequate: the valid twin differs only in the value and has no errors.
+CLAIM T3 26.12 05:00Z: test/plugins/services/plugin_archive_extractor_test.dart test/plugins/services/plugin_update_check_service_test.dart (full read of the '(new tests since 19.12)' cases — the 25.12 lines were diff reads) — auditing now
