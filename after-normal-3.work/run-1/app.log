@@ -1,0 +1,86 @@
+
+(org.otzaria.Otzaria:26334): dbind-WARNING **: 22:11:36.125: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(org.otzaria.Otzaria:26334): Atk-CRITICAL **: 22:11:36.239: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).
+The Dart VM service is listening on http://127.0.0.1:44601/XjlkrVSERfA=/
+Pdfrx cache directory set to: /tmp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 3ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+🔎 תאימות אינדקס: compatible (נמצא: 10, נדרש: 12)
+📚 נקראו 8372 ספרים מאונדקסים מהאינדקס
+[BooksCache] Seeded 8372 books from catalog
+⏱️ Transaction (books+categories): 78ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 22ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 137ms
+[action-probe] 22:11:36.841 app up in 418 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu; calibration 38.0 ms, library /home/user/bwres/after-normal-3.work/run-1/home/.local/share/otzaria/books
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+Library version from schema_meta: 44
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /home/user/bwres/after-normal-3.work/run-1/home/.local/share/otzaria/databases/cache.db
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+[action-probe] 22:11:48.897 semantics enabled: true
+[action-probe] 22:11:48.897 idle 2 s: 0 frames; builds: 
+[action-probe] 22:11:48.899 history caret: setup
+[action-probe] 22:11:50.273 history caret: act
+[action-probe] 22:12:05.901 history caret cold#0 reaction=137.168 content=137.168 quiet=null block=35.161 cpu=8850.0 lag=35.161@1625.579 run=7.771 wait=12.62 throttled=0.0 ui_cpu=1180.118 build=1.705 raster=134.825 
+[action-probe] 22:12:05.912 history caret: setup
+[action-probe] 22:12:07.776 history caret: act
+[action-probe] 22:12:23.282 history caret warm#1 reaction=138.489 content=138.489 quiet=null block=20.263 cpu=9180.0 lag=20.263@1580.297 run=10.97 wait=8.984 throttled=0.0 ui_cpu=1122.944 build=5.146 raster=135.276 
+[action-probe] 22:12:23.293 history caret: setup
+[action-probe] 22:12:25.121 history caret: act
+[action-probe] 22:12:41.205 history caret warm#2 reaction=117.525 content=117.525 quiet=null block=19.397 cpu=9030.0 lag=19.397@4060.659 run=5.825 wait=8.129 throttled=0.0 ui_cpu=1127.655 build=1.421 raster=141.982 
+[action-probe] 22:12:41.207 history caret: setup
+[action-probe] 22:12:42.522 history caret: act
+[action-probe] 22:12:57.700 history caret: built 1501: Semantics=125, Listener=69, MouseRegion=69, Builder=55, _ActionsScope=51, Actions=51, IconTheme=36, RawGestureDetector=35, TextFieldTapRegion=35, ConstrainedBox=35, Center=35, RenderAnimatedOpacity.getDryBaseline=34, RenderRepaintBoundary.getDryBaseline=34, AnimatedBuilder=34, IconButtonTheme=34, _FocusInheritedScope=34, Focus=34, Semantics.ensureSemanticsNode=34, Semantics.ensureGeometry=34, Semantics.updateChildren=34, IgnorePointer=33, FadeTransition=18, RichText=18, CustomPaint=18, _CompositionCallback=17, CompositedTransformTarget=17, RenderConstrainedBox.getDryBaseline=17, LAYOUT (root)=17, UPDATING COMPOSITING BITS (root)=17, _HelperError=17, _BorderContainer=17, PAINT (root)=17, InputDecorator=17, _Editable=17, SizeChangedLayoutNotifier=17, _ScribbleFocusable=17, Text=17, SEMANTICS (root)=17, _ScrollableScope=17, Scrollable=17, NotificationListener<ScrollNotification>=17, AnimatedOpacity=17, UndoHistory<TextEditingValue>=17, _Decorator=17, EditableText=17, CallbackShortcuts=16, UnmanagedRestorationScope=16, TextField=16, TextSelectionGestureDetector=16, RtlTextField=16, RepaintBoundary=16, ExcludeSemantics=3, SizedBox=3, DefaultTextStyle=3, DefaultSelectionStyle=2, _EffectiveTickerMode=2, TapRegion=2, _OverlayEntryWidget=2, Padding=2, _CaptureAll=2, Align=2, TickerMode=2, _RenderTheaterMarker=2, RawTooltip=1, Tooltip=1, AnimatedDefaultTextStyle=1, _InkFeatures=1, NotificationListener<LayoutChangedNotification>=1, _ShapeBorderPaint=1, PhysicalShape=1, _MaterialInterior=1, Material=1, _InputPadding=1, _IconButtonM3=1, _SelectableIconButton=1, IconButton=1, AppIconButton=1, OtzariaSearchFieldButton=1, ValueListenableBuilder<TextEditingValue>=1, OverlayPortal=1, _ExclusiveMouseRegion=1, AnimatedTheme=1, Theme=1, _InheritedTheme=1, CupertinoTheme=1, InheritedCupertinoTheme=1, InkWell=1, _InkResponseStateWidget=1, _ParentInkResponseProvider=1, GestureDetector=1, Icon=1, _SelectionHandleOverlay=1, CompositedTransformFollower=1, _GestureSemantics=1, _OverlayPortal=1
+[action-probe] 22:12:58.029 history caret builds#3 reaction=117.878 content=117.878 quiet=null block=20.338 cpu=9030.0 lag=20.338@90.333 run=4.883 wait=8.091 throttled=0.0 ui_cpu=1133.727 build=1.786 raster=144.016 
+[action-probe] 22:12:58.033 history select all: setup
+[action-probe] 22:12:59.294 history select all: act
+[action-probe] 22:13:15.470 history select all cold#0 reaction=302.194 content=302.194 quiet=null block=27.115 cpu=9660.0 lag=27.115@208.3 run=3.02 wait=4.607 throttled=0.0 ui_cpu=1121.08 build=3.185 raster=145.403 
+[action-probe] 22:13:15.472 history select all: setup
+[action-probe] 22:13:16.253 history select all: act
+[action-probe] 22:13:31.800 history select all warm#1 reaction=271.612 content=271.612 quiet=null block=50.278 cpu=9510.0 lag=50.278@52.278 run=11.103 wait=5.658 throttled=0.0 ui_cpu=1119.135 build=2.431 raster=135.477 
+[action-probe] 22:13:31.805 history select all: setup
+[action-probe] 22:13:32.523 history select all: act
+[action-probe] 22:13:48.709 history select all warm#2 reaction=244.993 content=244.993 quiet=null block=25.824 cpu=9570.0 lag=25.824@1619.546 run=8.923 wait=14.978 throttled=0.0 ui_cpu=1168.115 build=6.862 raster=127.583 
+[action-probe] 22:13:48.711 history select all: setup
+[action-probe] 22:13:50.036 history select all: act
+[action-probe] 22:13:59.381 history select all: built 1511: Semantics=125, Listener=70, MouseRegion=69, Builder=55, _ActionsScope=51, Actions=51, RawGestureDetector=36, IconTheme=36, TextFieldTapRegion=35, ConstrainedBox=35, Center=35, RenderAnimatedOpacity.getDryBaseline=34, RenderRepaintBoundary.getDryBaseline=34, AnimatedBuilder=34, IconButtonTheme=34, _FocusInheritedScope=34, Focus=34, Semantics.ensureSemanticsNode=34, Semantics.ensureGeometry=34, Semantics.updateChildren=34, IgnorePointer=33, FadeTransition=19, RichText=18, CustomPaint=18, _CompositionCallback=17, AnimatedOpacity=17, _HelperError=17, _BorderContainer=17, InputDecorator=17, _Editable=17, SizeChangedLayoutNotifier=17, _ScribbleFocusable=17, CompositedTransformTarget=17, _ScrollableScope=17, Scrollable=17, NotificationListener<ScrollNotification>=17, UndoHistory<TextEditingValue>=17, _Decorator=17, EditableText=17, SEMANTICS (root)=17, UPDATING COMPOSITING BITS (root)=17, PAINT (root)=17, Text=17, RenderConstrainedBox.getDryBaseline=17, LAYOUT (root)=17, RtlTextField=16, TextField=16, CallbackShortcuts=16, TextSelectionGestureDetector=16, RepaintBoundary=16, UnmanagedRestorationScope=16, SizedBox=5, DefaultTextStyle=3, Padding=3, Align=3, ExcludeSemantics=3, DefaultSelectionStyle=2, _SelectionHandleOverlay=2, _EffectiveTickerMode=2, _OverlayEntryWidget=2, TickerMode=2, TapRegion=2, _GestureSemantics=2, _CaptureAll=2, CompositedTransformFollower=2, _RenderTheaterMarker=2, _InkFeatures=1, NotificationListener<LayoutChangedNotification>=1, _ShapeBorderPaint=1, PhysicalShape=1, _MaterialInterior=1, Material=1, _InputPadding=1, _IconButtonM3=1, _SelectableIconButton=1, IconButton=1, AppIconButton=1, OtzariaSearchFieldButton=1, ValueListenableBuilder<TextEditingValue>=1, OverlayPortal=1, Tooltip=1, RawTooltip=1, _OverlayPortal=1, _ExclusiveMouseRegion=1, AnimatedTheme=1, Theme=1, _InheritedTheme=1, CupertinoTheme=1, InheritedCupertinoTheme=1, InkWell=1, _InkResponseStateWidget=1, _ParentInkResponseProvider=1, GestureDetector=1, Icon=1, AnimatedDefaultTextStyle=1
+[action-probe] 22:14:00.287 history select all builds#3 reaction=143.432 content=143.432 quiet=9025.791 block=21.84 cpu=8520.0 lag=21.84@4061.567 run=6.874 wait=10.437 throttled=0.0 ui_cpu=740.098 build=3.813 raster=143.096 
+[action-probe] 22:14:00.288 library field click: setup
+📁 Looking for file: /home/user/bwres/after-normal-3.work/run-1/home/.local/share/otzaria/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
+📁 File does not exist
+[action-probe] 22:14:03.088 library field click: act
+[action-probe] 22:14:18.796 library field click cold#0 reaction=156.017 content=156.017 quiet=null block=59.265 cpu=8660.0 lag=59.265@61.265 run=48.147 wait=3.77 throttled=0.0 ui_cpu=1240.426 build=3.257 raster=114.787 
+[action-probe] 22:14:18.813 library field click: setup
+📁 Looking for file: /home/user/bwres/after-normal-3.work/run-1/home/.local/share/otzaria/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
+📁 File does not exist
+[action-probe] 22:14:22.281 library field click: act
+[action-probe] 22:14:38.405 library field click warm#1 reaction=154.896 content=154.896 quiet=null block=65.753 cpu=8820.0 lag=65.753@67.753 run=58.126 wait=0.0 throttled=0.0 ui_cpu=1228.137 build=3.106 raster=125.522 
+[action-probe] 22:14:38.409 library field click: setup
+📁 Looking for file: /home/user/bwres/after-normal-3.work/run-1/home/.local/share/otzaria/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
+📁 File does not exist
+[action-probe] 22:14:41.288 library field click: act
+[action-probe] 22:14:58.200 library field click warm#2 reaction=151.311 content=151.311 quiet=null block=48.176 cpu=9020.0 lag=48.176@50.176 run=48.753 wait=0.007 throttled=0.0 ui_cpu=1209.967 build=2.026 raster=142.536 
+[action-probe] 22:14:58.201 library field click: setup
+📁 Looking for file: /home/user/bwres/after-normal-3.work/run-1/home/.local/share/otzaria/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
+📁 File does not exist
+[action-probe] 22:15:00.436 library field click: act
+[action-probe] 22:15:15.714 library field click: built 1891: Semantics=167, Listener=81, MouseRegion=78, _FocusInheritedScope=70, Focus=67, Builder=66, _ActionsScope=56, Actions=56, RawGestureDetector=43, IconTheme=42, ConstrainedBox=41, TextFieldTapRegion=39, Center=39, Semantics.ensureSemanticsNode=38, Semantics.ensureGeometry=38, Semantics.updateChildren=38, AnimatedBuilder=38, IconButtonTheme=36, IgnorePointer=36, RenderAnimatedOpacity.getDryBaseline=36, RenderRepaintBoundary.getDryBaseline=36, CustomPaint=22, FadeTransition=21, RichText=21, EditableText=19, PAINT (root)=19, RepaintBoundary=19, UPDATING COMPOSITING BITS (root)=19, NotificationListener<ScrollNotification>=19, LAYOUT (root)=19, SEMANTICS (root)=19, RtlTextField=18, Scrollable=18, TextField=18, RenderConstrainedBox.getDryBaseline=18, _HelperError=18, InputDecorator=18, _Decorator=18, _BorderContainer=18, _Editable=18, SizeChangedLayoutNotifier=18, _ScribbleFocusable=18, CompositedTransformTarget=18, _ScrollableScope=18, UndoHistory<TextEditingValue>=18, _CompositionCallback=18, Text=18, AnimatedOpacity=18, CallbackShortcuts=17, TextSelectionGestureDetector=17, UnmanagedRestorationScope=17, SizedBox=12, ExcludeSemantics=8, _OverlayEntryWidget=7, DefaultTextStyle=7, _EffectiveTickerMode=7, TickerMode=7, _RenderTheaterMarker=7, DefaultSelectionStyle=6, Padding=6, Align=6, _GestureSemantics=5, _CaptureAll=4, _InkResponseStateWidget=4, TapRegion=4, AnimatedTheme=3, AnimatedDefaultTextStyle=3, _InkFeatures=3, _ShapeBorderPaint=3, PhysicalShape=3, _MaterialInterior=3, Material=3, _InputPadding=3, CompositedTransformFollower=3, ValueListenableBuilder<TextEditingValue>=3, _SelectionHandleOverlay=3, GestureDetector=3, _IconButtonM3=3, _ParentInkResponseProvider=3, InkWell=3, InheritedCupertinoTheme=3, CupertinoTheme=3, _InheritedTheme=3, Icon=3, Theme=3, NotificationListener<LayoutChangedNotification>=3, _OverlayPortal=2, OverlayPortal=2, RawTooltip=2, Tooltip=2, _SelectableIconButton=2, IconButton=2, AppIconButton=2, OtzariaSearchFieldButton=2, ListenableBuilder=2, LayoutFixSuggestionBanner=2, NotificationListener<ScrollMetricsNotification>=2, _ExclusiveMouseRegion=2, OtzariaSearchClearButton=1, Row=1, TourOverlayScreen=1, OtzariaSearchField=1, LayoutBuilder=1, _MaterialScrollbar=1, FocusScope=1, Overlay=1, _Theater=1, OtzariaSearchActionScope=1, BlocProvider<TourCubit>=1, InheritedProvider<TourCubit>=1, _InheritedProviderScope<TourCubit?>=1, BlocConsumer<TourCubit, TourState>=1, BlocBuilder<TourCubit, TourState>=1, BlocListener<TourCubit, TourState>=1, ModalBarrier=1, BlockSemantics=1, _ModalBarrierGestureDetector=1
+[action-probe] 22:15:16.082 library field click builds#3 reaction=159.256 content=159.256 quiet=null block=55.241 cpu=9090.0 lag=55.241@57.241 run=49.57 wait=0.035 throttled=0.0 ui_cpu=1246.611 build=2.954 raster=145.495 
+[action-probe] 22:15:16.339 done
