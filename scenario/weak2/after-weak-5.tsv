@@ -1,0 +1,13 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	114.9	history caret	cold	0	232.3	232.3		205.7	17	17	17		9160.0	784.3	0	24	44955	13486		205.7	323.8	5.9	75.7	119.0	984.5	1.9	176.4	3
+weak	1	114.9	history caret	warm	1	188.0	188.0	10223.3	108.3	17	17	17		8710.0	793.3	0	0	30214	9004		108.3	468.1	20.9	86.0	59.1	670.3	2.2	222.1	1
+weak	1	114.9	history caret	warm	2	273.7	273.7	11409.2	106.5	17	17	17		8750.0	794.9	0	0	34358	10281		106.5	4315.8	11.0	84.2	59.5	678.4	1.5	161.6	1
+weak	1	114.9	history caret	builds	3	135.5	135.5	9133.5	64.5	17	17	17	1501	7580.0	796.0	0	0	28012	8389		64.5	5694.0	0.1	64.4	55.5	545.9	2.0	226.7	0
+weak	1	114.9	history select all	cold	0	227.4	227.4		79.3	17	17	17		8650.0	795.2	0	0	45420	13665		79.3	8256.5	3.9	66.8	59.5	880.9	2.0	190.8	0
+weak	1	114.9	history select all	warm	1	161.2	161.2		83.7	17	17	17		8620.0	797.9	0	0	46690	14085		83.7	1727.0	4.2	72.0	63.5	897.1	1.3	190.1	0
+weak	1	114.9	history select all	warm	2	220.8	220.8	9853.6	86.5	17	17	17		8340.0	796.9	0	0	29293	8728		86.5	88.5	8.0	0.0	0.0	598.8	2.4	192.7	0
+weak	1	114.9	history select all	builds	3	127.2	127.2	10163.8	121.4	17	17	17	1531	8040.0	797.9	0	0	31047	9335		121.4	140.8	13.2	1.0	0.0	650.8	2.4	165.8	1
+weak	1	114.9	library field click	cold	0	169.6	169.6	10285.9	127.6	19	19	19		7710.0	902.7	0	0	28631	8372		127.6	448.1	3.6	31.7	55.5	697.4	2.2	175.9	3
+weak	1	114.9	library field click	warm	1	185.6	185.6	9787.3	172.1	19	19	19		7080.0	908.4	0	8	26779	7830		172.1	634.7	12.3	151.5	121.7	625.8	2.6	154.4	3
+weak	1	114.9	library field click	warm	2	522.9	522.9	12310.0	425.5	19	19	19		7170.0	909.1	0	4	34289	10182		425.5	427.5	68.3	351.0	237.9	733.2	6.7	130.5	3
+weak	1	114.9	library field click	builds	3	197.2	197.2	10029.9	113.2	19	19	19	1891	7290.0	909.3	0	28	27507	8027		113.2	597.9	15.2	91.5	59.4	633.5	3.2	129.8	3
