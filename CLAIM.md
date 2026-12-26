@@ -22,3 +22,4 @@ heartbeat: 2026-12-26T23:14:45Z
 - QA test commit fec8a655f pushed to fix/pdf-back-history-menu-8234 (6/6 in pdf_location_history_test)
 - running: flutter test -j 1 $(cat /tmp/related.txt) on branch -> /tmp/rel_branch.log (70 files: grep -rlE pdf_book_screen|pdf_reading_location|pdf_book_event|pdf_book_bloc|PdfBookScreen|pdf-back-location test, *_test.dart, without helpers/support); then same on dev lib (git checkout upstream/dev -- lib, branch tests except the 2 new ones)
 next: compare counts, prbody/8234-qa
+heartbeat: 2026-12-26T23:29:48Z (loop)
