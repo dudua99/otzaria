@@ -317,9 +317,10 @@ void main() {
   group('backupSettingsFromKeys — נסיגה כשאין Hive box', () {
     test('אוסף את הערכים של המפתחות שנמסרו', () async {
       await Settings.setValue<double>(SettingsRepository.keyFontSize, 30.0);
+      final folders = foldersJson(['/books']);
       await Settings.setValue<String>(
         SettingsRepository.keyCustomFolders,
-        foldersJson(['/books']),
+        folders,
       );
 
       final settings = BackupService.backupSettingsFromKeys([
@@ -327,8 +328,10 @@ void main() {
         SettingsRepository.keyCustomFolders,
       ]);
 
-      expect(settings[SettingsRepository.keyFontSize], 30.0);
-      expect(settings[SettingsRepository.keyCustomFolders], isNotNull);
+      expect(settings, {
+        SettingsRepository.keyFontSize: 30.0,
+        SettingsRepository.keyCustomFolders: folders,
+      });
     });
 
     test('מדלג על מפתח חסום גם במסלול הנסיגה', () async {
