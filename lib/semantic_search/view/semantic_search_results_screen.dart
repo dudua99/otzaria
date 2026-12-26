@@ -144,20 +144,23 @@ class _SemanticSearchResultsScreenState
         options.query.trim().isNotEmpty) {
       _bloc.add(SemanticSearchSubmitted(options));
     }
-    // מעבר לטאב הזה, או חזרה ממסך אחר לעמוד הטאבים.
+    // מעבר לטאב הזה, או חזרה ממסך אחר לעמוד הטאבים. משווים למצב הנוכחי ולא
+    // לאירוע הראשון: עדכון אחר של הבלוק אינו מעבר, ואסור לו לגנוב פוקוס.
+    final tabs = context.read<TabsBloc?>();
+    final navigation = context.read<NavigationBloc?>();
+    var shownPane = tabs?.state.activePane;
+    var shownScreen = navigation?.state.currentScreen;
     _shownSubscriptions = [
-      ?context
-          .read<TabsBloc?>()
-          ?.stream
-          .map((state) => state.activePane)
-          .distinct(identical)
-          .listen((_) => _focusResultsWhenShown()),
-      ?context
-          .read<NavigationBloc?>()
-          ?.stream
-          .map((state) => state.currentScreen)
-          .distinct()
-          .listen((_) => _focusResultsWhenShown()),
+      ?tabs?.stream.listen((state) {
+        if (identical(state.activePane, shownPane)) return;
+        shownPane = state.activePane;
+        _focusResultsWhenShown();
+      }),
+      ?navigation?.stream.listen((state) {
+        if (state.currentScreen == shownScreen) return;
+        shownScreen = state.currentScreen;
+        _focusResultsWhenShown();
+      }),
     ];
     _focusResultsWhenShown();
   }
