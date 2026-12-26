@@ -180,12 +180,20 @@ void main() {
   testWidgets('Enter בקישור האחרון נשאר בו', (tester) async {
     await _pump(tester);
 
+    // המונה אחרי כל Enter: מתקדם עד האחרון ונשאר בו, בלי לחזור לראשון.
+    final current = <int?>[];
     for (var i = 0; i < 5; i++) {
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
+      current.add(
+        tester
+            .widget<SearchResultNavigator>(find.byType(SearchResultNavigator))
+            .current,
+      );
     }
 
     expect(_openLinks(tester), [0, 1, 2]);
+    expect(current, [2, 3, 3, 3, 3]);
   });
 
   testWidgets('ניווט פותח שוב תוצאה שהמשתמש סגר, גם בפעם השנייה', (
