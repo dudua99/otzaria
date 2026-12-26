@@ -20,3 +20,4 @@ done so far:
 running: flutter test -j 1 test/find_ref on qa3 and ../base (dev + test file)
 next: counts, analyze, push to fix/find-ref-false-hits-8181-8215, prbody/findref-verify-qa
 heartbeat: 2026-12-26T21:53:42Z (loop)
+done: prbody/findref-verify-qa 00eafb934b1e264953f1a6a54c372c5d7e752ac2 (fix/find-ref-false-hits-8181-8215 @ 620bbd115) 2026-12-26T21:58:18Z
