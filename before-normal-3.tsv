@@ -1,0 +1,13 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	36.9	history caret	cold	0	159.7	159.7	13929.7	23.1	17	17	17		9180.0	788.1	0	24	44623	13720		23.1	676.6	12.7	0.9	0.0	981.9	6.8	142.4	0
+normal	1	36.9	history caret	warm	1	122.6	122.6	11153.8	19.6	17	17	17		8280.0	790.5	0	0	35909	11010		19.6	31.5	13.1	5.7	0.0	776.3	6.4	142.4	0
+normal	1	36.9	history caret	warm	2	133.2	133.2		37.3	17	17	17		8900.0	791.0	0	0	47326	14517		37.3	686.6	16.8	12.5	0.0	1134.5	7.8	127.0	0
+normal	1	36.9	history caret	builds	3	179.0	179.0		20.3	17	17	17	3850	9040.0	791.6	0	0	47363	14531		20.3	6665.8	3.8	0.0	0.0	1204.4	9.0	149.1	0
+normal	1	36.9	history select all	cold	0	174.1	174.1		39.4	17	17	17		9090.0	792.5	0	0	47262	14528		39.4	5651.1	11.0	11.3	0.0	1182.9	7.3	146.5	0
+normal	1	36.9	history select all	warm	1	134.5	134.5		21.1	17	17	17		9130.0	793.5	0	0	47390	14582		21.1	672.2	8.0	9.9	0.0	1148.4	7.1	143.6	0
+normal	1	36.9	history select all	warm	2	131.2	131.2		31.0	17	17	17		9170.0	793.1	0	0	47257	14535		31.0	5640.7	10.2	8.1	0.0	1191.3	7.0	145.3	0
+normal	1	36.9	history select all	builds	3	130.5	130.5		28.9	17	17	17	3860	9040.0	795.9	0	0	47243	14527		28.9	8110.5	8.2	16.6	0.0	1191.8	9.6	139.5	0
+normal	1	36.9	library field click	cold	0	142.3	142.3		48.2	19	19	19		9130.0	926.4	0	0	47086	14480		48.2	50.2	47.8	0.0	0.0	1226.3	2.4	121.5	0
+normal	1	36.9	library field click	warm	1	142.1	142.1		45.5	19	19	19		8890.0	934.6	0	4	47082	14482		45.5	47.5	46.1	0.0	0.0	1231.2	2.3	114.3	0
+normal	1	36.9	library field click	warm	2	154.9	154.9		61.0	19	19	19		9000.0	940.9	0	20	47049	14483		61.0	63.0	53.9	0.0	0.0	1276.7	2.3	113.3	0
+normal	1	36.9	library field click	builds	3	161.4	161.4		55.2	19	19	19	1926	8870.0	939.5	0	0	47019	14464		55.2	57.2	48.8	0.0	0.0	1285.7	6.8	125.3	0
