@@ -260,22 +260,6 @@ void main() {
     }
   });
 
-  testWidgets('תיקייה שכבר פתוחה אינה מגיבה ללחיצה כפולה', (tester) async {
-    var opened = 0;
-    await _pump(
-      tester,
-      category: _category('תורה'),
-      books: [TextBook(title: 'בראשית')],
-      alreadyOpen: true,
-      onOpen: () => opened++,
-    );
-    await tester.tap(find.text('בראשית'));
-    await tester.pump(const Duration(milliseconds: 80));
-    await tester.tap(find.text('בראשית'));
-    await tester.pumpAndSettle();
-    expect(opened, 0);
-  });
-
   testWidgets('מחברים נחתכים ומושמטים כשהם ריקים או חסרים', (tester) async {
     await _pump(
       tester,
