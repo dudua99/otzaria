@@ -6,3 +6,10 @@ done so far:
 - claimed
 next: read note, diff, verify tests on dev
 time: 2026-12-26T21:35:11Z
+heartbeat: 2026-12-26T21:38:40Z
+done so far:
+- read diff: new skip in _planTocLookups only when initials consumed as title prefix and title lacks tractate name + initials; _tractateOfTitle only used for titles with 'על מסכת/משנה' marker (checked _isTractateInitials)
+- v44 db from SeforimLibrary release v44-20261218123905 in /tmp/v44/seforim.db (not durable)
+- own query set (751, gen script /tmp/myfv/gen.py, 22 overlap with author's) 
+running: author's harness (wip/fix-findref-verify fv_harness_test.dart) FV_DB=/tmp/v44/seforim.db FV_Q=/tmp/myfv/queries.txt FV_TOP=200 on upstream/dev (../base) and on qa3=391a179d6
+next: diff, classify every changed result
