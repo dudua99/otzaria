@@ -20,6 +20,7 @@ import 'package:otzaria/library/models/library.dart';
 import 'package:otzaria/library/view/book_preview_panel.dart';
 import 'package:otzaria/models/books.dart';
 import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/models/search_preview_target.dart';
 import 'package:otzaria/search/search_paint_trace.dart';
@@ -143,6 +144,42 @@ class _SemanticSearchResultsScreenState
         options.query.trim().isNotEmpty) {
       _bloc.add(SemanticSearchSubmitted(options));
     }
+    // מעבר לטאב הזה, או חזרה ממסך אחר לעמוד הטאבים.
+    _shownSubscriptions = [
+      ?context
+          .read<TabsBloc?>()
+          ?.stream
+          .map((state) => state.activePane)
+          .distinct(identical)
+          .listen((_) => _focusResultsWhenShown()),
+      ?context
+          .read<NavigationBloc?>()
+          ?.stream
+          .map((state) => state.currentScreen)
+          .distinct()
+          .listen((_) => _focusResultsWhenShown()),
+    ];
+    _focusResultsWhenShown();
+  }
+
+  late final List<StreamSubscription<void>> _shownSubscriptions;
+
+  /// הטאב שמוצג ממקד את התוצאות, כמו טאב החיפוש הרגיל (#1349). בלי בקשת
+  /// פוקוס בתוך התוכנה הפוקוס נשאר מחוץ לטאב עד לחיצה, וב-Windows המקלדת לא
+  /// חוזרת לחלון: אחרי הפעלה מחדש Ctrl+Tab ו-Ctrl+W לא עבדו (issue #8257).
+  void _focusResultsWhenShown() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted ||
+          _resultsFocusNode.hasFocus ||
+          ModalRoute.isCurrentOf(context) == false ||
+          context.read<NavigationBloc?>()?.state.currentScreen !=
+              Screen.search ||
+          !identical(context.read<TabsBloc?>()?.state.activePane, widget.tab)) {
+        return;
+      }
+      _resultsFocusNode.requestFocus();
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   @override
@@ -159,6 +196,9 @@ class _SemanticSearchResultsScreenState
 
   @override
   void dispose() {
+    for (final subscription in _shownSubscriptions) {
+      unawaited(subscription.cancel());
+    }
     _anchor.dispose();
     _listController.dispose();
     _scrollController.dispose();
