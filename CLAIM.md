@@ -820,3 +820,4 @@ Audit: every *_test.dart on dev is in a ledger (ta1–ta14 checked). New group t
 Setup note: tests need libgtk-3-dev on this machine (super_native_extensions Rust build needs atk/gtk pkg-config).
 Remaining: ta6/ta7 IN PROGRESS only because of files of open PRs (#8213 #7669 #8224 #3036 #8114) — coordinator: CLOSE ta6 / CLOSE ta7 or wait.
 T1 26.12 09:25Z: nothing to do — upstream/dev still f742cba60; all 3043 *_test.dart on dev are in a ledger; every -g-fix READY has a -g-qa READY; ta6/ta7 still blocked by open PRs #8213 #7669 #8224 #3036 #8114 (no CLOSE in QUEUE.md). No commits.
+T1 26.12 12:30Z: nothing to do — upstream/dev still f742cba60; all 3043 *_test.dart on dev are in a ledger; all 29 READY -g-fix have a READY -g-qa; same 28 open PRs (ta6/ta7 blockers #8213 #7669 #8224 #3036 #8114 #8079 #8260 still open); no CLOSE line in QUEUE.md. No commits.
