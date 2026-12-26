@@ -404,3 +404,4 @@ QA (all READY, no fixes needed): prbody/ta4c-g-qa, prbody/ta12c-g-qa, prbody/ta1
 Audit: ta4: the last 6 scan-level files → NEW group test/audit-ta4d @ fc196cd52 (8 strengthened, 3 moved into table, 2→1 merged, 1 dup removed). READY, and QA READY by T3 (prbody/ta4d-g-qa).
 Helping ta8: the last 5 scan-level files + keyboard_shortcuts_test #7987 group → test/audit-ta8c @ ad44d91f2 (7 removed, 2→1 merged, 2 strengthened). READY, and QA READY by T2 (prbody/ta8c-g-qa).
 Every file of T1's areas (ta1, ta2, ta4, ta5) is now read in full. Remaining open: only ta6/ta7 files blocked by open PRs #8213 #7669 #8224 #3036 #8114 (still not in dev at 05:04Z).
+CLAIM T3 26.12 05:22Z (helping): test/tools/aramaic_dictionary/aramaic_dictionary_screen_test.dart test/tools/calendar/services/google_calendar_service_scopes_test.dart test/tools/tools_launcher_safer_mode_test.dart (full read of the 'T3 25.12 new' cases — diff read) — auditing now
