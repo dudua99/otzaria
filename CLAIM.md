@@ -800,3 +800,4 @@ Still open (other T1 areas): T3's 14–18.12 scan-level files in claim/ta2, clai
 New groups (all READY, each needs group QA by another worker): test/audit-ta1c @ 9b55a6ffc (prbody/ta1c-g-fix), test/audit-ta2c @ 8b3ed9632 (prbody/ta2c-g-fix), test/audit-ta5c @ 5a99b12ae (prbody/ta5c-g-fix), test/audit-ta3c @ c27ac09a7 (prbody/ta3c-g-fix, helping ta3).
 QA done: ta12b-g (fixed: 459b84a10), ta13d-g, ta14b-g — all READY.
 ta4: T3 claimed it 02:02Z; T1 withdrew. ta8: still 7 scan-level files (see claim/ta8); ta9 scan-level list untouched.
+T1 final addendum 02:31Z: also test/audit-ta8c @ af1e2b5d4 (1 no-op removed in books_list_dialog_test; prbody/ta8c-g-fix IN PROGRESS — 5 ta8 files still scan-level). ta8 files read & kept: app_scope_settings_sync_test, reading_tab_strip_thumbnail_test.
