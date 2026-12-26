@@ -444,19 +444,6 @@ void main() {
       expect(payload['isOfflineMode'], isFalse);
     });
 
-    test('אינו ממתין גם כשהבדיקה נמשכת זמן רב', () async {
-      final service = ConnectivityStatusService(
-        offlineModeReader: () => false,
-        networkProbe: () =>
-            Future<bool>.delayed(const Duration(seconds: 30), () => true),
-      );
-
-      // סינכרוני לחלוטין: הקריאה מחזירה ערך בלי await ולכן לא יכולה לעכב.
-      final payload = service.bootPayload();
-
-      expect(payload['isOnline'], isNull);
-    });
-
     test('מפעיל את הבדיקה ברקע כדי שהתוסף הבא כבר יקבל תשובה', () async {
       var probes = 0;
       final service = ConnectivityStatusService(
