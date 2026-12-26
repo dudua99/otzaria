@@ -8,3 +8,4 @@ done so far:
 - timing min of 2: total 78.9s -> 80.6s, median +0.28ms, p99 +6ms, max 6->43ms (ערך שי ח)
 next: related tests branch vs base, section 8, write prbody/re8232-qa
 heartbeat: 2026-12-26T21:41:05Z
+done: prbody/re8232-qa c7a0f3445cd8e9b1a08560892570a9c044f9860f (2026-12-26T21:59:15Z)
