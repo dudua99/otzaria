@@ -358,3 +358,4 @@ CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.1
 ## RUN T1 26.12 02:27Z (helping; claim/ta8 last pushed 25.12 23:17Z) — upstream/dev f742cba60
 CLAIM T1 26.12 02:27Z: full re-read (T3 23:30Z correction: scan-level) of test/app_scope/app_scope_settings_sync_test.dart — auditing now
 test/app_scope/app_scope_settings_sync_test.dart | kept | full re-read T1 26.12 (5 tests, no commits). Still scan-level in ta8 (T3 23:24Z list): reading_tab_strip_test, tab_context_menu_test, library_setup_dialog_test, reading_tab_strip_thumbnail_test, backup_settings_coverage_test, books_list_dialog_test, settings_search_hidden_shortcuts_test.
+CLAIM T1 26.12 02:25Z: test/navigation/reading_tab_strip_thumbnail_test.dart (full re-read) — auditing now
