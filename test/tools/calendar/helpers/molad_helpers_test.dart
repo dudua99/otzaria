@@ -53,29 +53,20 @@ void main() {
     });
 
     test('announcement starts with day-of-week and uses digits', () {
+      // המולד הממוצע של חשוון תשפ"ו: ליל רביעי, 0:54 ו-8 חלקים (LMT ירושלים).
       final date = DateTime(2025, 10, 23); // R"ch Cheshvan 5786
       final info = calculateMoladForDate(date, 'ירושלים')!;
-      expect(info.announcementText, isNot(startsWith('מולד ')));
-      expect(info.announcementText, isNot(contains('יהיה')));
-      final startsWithDay =
-          info.announcementText.startsWith('יום ') ||
-          info.announcementText.startsWith('שבת');
-      expect(startsWithDay, isTrue);
-      expect(info.announcementText, matches(RegExp(r'בשעה \d{1,2} ')));
-      final hasDayPart =
-          info.announcementText.contains('בבוקר') ||
-          info.announcementText.contains('אחר הצהריים') ||
-          info.announcementText.contains('בערב') ||
-          info.announcementText.contains('בלילה') ||
-          info.announcementText.contains('בצהריים');
-      expect(hasDayPart, isTrue);
-      expect(info.announcementText, isNot(endsWith('.')));
+      expect(
+        info.announcementText,
+        'יום רביעי בשעה 12 בלילה ו-54 דקות ו-8 חלקים',
+      );
     });
 
     test('visible day name and visible Hebrew date are populated', () {
+      // המולד האמיתי בירושלים: יום שלישי 21.10.2025 (כ"ט תשרי) בצהריים.
       final info = calculateMoladForDate(DateTime(2025, 10, 23), 'ירושלים')!;
-      expect(info.visibleDayName, isNotEmpty);
-      expect(info.visibleHebrewDate, isNotEmpty);
+      expect(info.visibleDayName, 'יום שלישי');
+      expect(info.visibleHebrewDate, 'כ״ט תשרי');
       expect(info.visibleTimeFormatted, matches(r'^\d{2}:\d{2}:\d{2}$'));
     });
   });
