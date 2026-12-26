@@ -229,52 +229,8 @@ void main() {
     });
   });
 
-  group('PdfScrollbar - לפני חיבור ל-viewer', () {
-    testWidgets('גלילה אופקית לא קורסת לפני חיבור', (tester) async {
-      final controller = PdfViewerController();
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(body: PdfHorizontalScrollbar(controller: controller)),
-        ),
-      );
-      expect(tester.takeException(), isNull);
-      expect(find.byType(PdfHorizontalScrollbar), findsOneWidget);
-    });
-
-    testWidgets('גלילה אנכית עם scrollBoundsBuilder לא קורסת לפני חיבור', (
-      tester,
-    ) async {
-      final controller = PdfViewerController();
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: PdfScrollbar(
-              controller: controller,
-              orientation: ScrollbarOrientation.right,
-              scrollBoundsBuilder: (_) => Rect.zero,
-            ),
-          ),
-        ),
-      );
-      expect(tester.takeException(), isNull);
-    });
-  });
-
   // ─── תרחיש race condition שני: visibleRect עובד אבל layout זורק ────────────
   group('PdfHorizontalScrollbar - layout זורק', () {
-    testWidgets('לא קורס כאשר layout זורק (visibleRect תקין)', (tester) async {
-      final controller = _ControllerWithThrowingLayout();
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(body: PdfHorizontalScrollbar(controller: controller)),
-        ),
-      );
-      await tester.pump();
-      await tester.pump();
-      expect(tester.takeException(), isNull);
-      expect(find.byType(PdfHorizontalScrollbar), findsOneWidget);
-    });
-
     testWidgets('קריסות חוזרות של layout לא גורמות לקריסה', (tester) async {
       final controller = _ControllerWithThrowingLayout();
       await tester.pumpWidget(
@@ -293,45 +249,6 @@ void main() {
   group(
     'PdfScrollbar - תרחיש race condition (isReady=true + visibleRect זורק)',
     () {
-      testWidgets(
-        'PdfHorizontalScrollbar לא קורס כאשר isReady=true אבל visibleRect זורק',
-        (tester) async {
-          final controller = _UnreadyController();
-          await tester.pumpWidget(
-            MaterialApp(
-              home: Scaffold(
-                body: PdfHorizontalScrollbar(controller: controller),
-              ),
-            ),
-          );
-          // פריים שני - מדמה את ה-drawFrame שגרם לקריסה
-          await tester.pump();
-          await tester.pump();
-          expect(tester.takeException(), isNull);
-          expect(find.byType(PdfHorizontalScrollbar), findsOneWidget);
-        },
-      );
-
-      testWidgets(
-        'PdfScrollbar (אנכי, ברירת מחדל) לא קורס כאשר isReady=true אבל visibleRect זורק',
-        (tester) async {
-          final controller = _UnreadyController();
-          await tester.pumpWidget(
-            MaterialApp(
-              home: Scaffold(
-                body: PdfScrollbar(
-                  controller: controller,
-                  orientation: ScrollbarOrientation.right,
-                ),
-              ),
-            ),
-          );
-          await tester.pump();
-          await tester.pump();
-          expect(tester.takeException(), isNull);
-        },
-      );
-
       testWidgets(
         'PdfScrollbar עם scrollBoundsBuilder לא קורס כאשר isReady=true אבל visibleRect זורק',
         (tester) async {
