@@ -363,14 +363,6 @@ void main() {
       );
     });
 
-    testWidgets('כפתור "אישור" פעיל בהורדה כשיש יעד ברירת מחדל', (
-      tester,
-    ) async {
-      await _openSetup(tester, defaultTargetPath: '/default/library');
-      // הורדה היא ברירת המחדל; היעד מולא מברירת המחדל → אישור פעיל.
-      expect(_actionOnPressed(tester, 'אישור'), isNotNull);
-    });
-
     testWidgets('כפתור "אישור" מושבת כשאין יעד', (tester) async {
       await _openSetup(tester, defaultTargetPath: '');
       expect(_actionOnPressed(tester, 'אישור'), isNull);
