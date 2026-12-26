@@ -810,3 +810,4 @@ CLAIM T3 26.12 05:23Z (helping): test/text_book/reader_selection_copy_service_te
 T3 26.12 05:32Z — full read on dev f742cba60:
 test/text_book/reader_selection_copy_service_test.dart | kept | T3 26.12 full read (new case): 'preserves HTML when the reader hid commentary markers' is the only guard of selected_text_copy.dart:434 (displayProfile?.showAnchorMarkers == false): dropping it fails only this test among the 7 files using buildSelectedTextCopy / ReaderSelectionCopy.
 T3 26.12: no commits (kept).
+CLAIM T1 26.12 06:52Z: test/text_book/view/commentary_right_click_selection_test.dart — strengthen the #2678 report-shortcut tests (T2 note in claim/ta7: assert only that the key is consumed) — working now, new group test/audit-ta1d
