@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-otzaria-plugin">
+    <comment>Otzaria plugin package</comment>
+    <comment xml:lang="he">חבילת תוסף אוצריא</comment>
+    <icon name="application-x-otzaria-plugin"/>
+    <glob pattern="*.otzplugin"/>
+  </mime-type>
+</mime-info>

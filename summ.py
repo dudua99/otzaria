@@ -1,7 +1,8 @@
 import csv, glob, statistics, sys
+CPU = sys.argv[1] if len(sys.argv) > 1 else 'weak'
 def load(side):
     rows=[]
-    for f in sorted(glob.glob(f'/home/user/bwres/{side}-weak-*.tsv')):
+    for f in sorted(glob.glob(f'/home/user/bwres/{side}-{CPU}-*.tsv')):
         for r in csv.DictReader(open(f,encoding='utf-8'),delimiter='\t'):
             if r['cpu']=='cpu': continue
             r['_file']=f; rows.append(r)
