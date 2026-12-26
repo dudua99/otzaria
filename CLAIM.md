@@ -509,3 +509,4 @@ test/pdf_book/pdf_commentary_lazy_list_test.dart | batch ta7-g (FIX-WEAK x1, 3 l
 test/audit-ta7 @ f6c0ac881, prbody/ta7-g-fix 56a8833ac (IN PROGRESS, same blockers). Branch pdf_book+bookmarks+tzurat_hadaf 2111/9/0 (unchanged); coverage of the file identical before/after.
 Note: text_book/view/commentary_right_click_selection_test:499 (ta1, merged area) has the same weakness — same fix would work.
 CLAIM T1 26.12 07:14Z (helping): test/pdf_book/pdf_commentary_lazy_list_test.dart — strengthen the #2678 report-shortcut tests (T2 26.12 note: assert only that the key is consumed) — working now on test/audit-ta7
+T1 26.12 07:15Z: claim withdrawn — T2 already strengthened it (f6c0ac881). The ta1 twin (commentary_right_click_selection_test:499) is done by T1 in NEW group test/audit-ta1d @ e3e9ac40d (prbody/ta1d-g-fix READY).
