@@ -18,3 +18,4 @@ done so far:
 next: related suites test/text_book/view + test/user_content_import on branch and base, ui_lint, merge-tree, then prbody
 heartbeat: 2026-12-26T21:26:29Z (branch suite running: /tmp/runtests.sh; next base suite)
 heartbeat: 2026-12-26T21:41:18Z branch suite 3069 pass 0 fail; fix branch pushed @067f8821a; base suite running
+heartbeat: 2026-12-26T21:50:25Z base suite running
