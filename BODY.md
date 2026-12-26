@@ -1,8 +1,8 @@
 ## pdf_book/, bookmarks/, tzurat_hadaf/
 ## מה השתנה
-סקירה של קובצי בדיקה בתיקיות `test/pdf_book/`, `test/bookmarks/`, `test/book_common/`, `test/book_aliases/` ו-`test/tzurat_hadaf/`: הבדיקות שנוספו ל-dev בארבעה קבצים, ועכשיו קריאה מלאה של 19 קבצים שנוספו בהם בדיקות (כ-400 בדיקות). השינוי נוגע בארבעה קובצי בדיקה:
+סקירה של קובצי בדיקה בתיקיות `test/pdf_book/`, `test/bookmarks/`, `test/book_common/`, `test/book_aliases/` ו-`test/tzurat_hadaf/`: הבדיקות שנוספו ל-dev בארבעה קבצים, ועכשיו קריאה מלאה של 19 קבצים שנוספו בהם בדיקות (כ-400 בדיקות). השינוי נוגע בחמישה קובצי בדיקה:
 - 8 בדיקות הוסרו כי בדיקות אחרות מריצות את אותו קוד באותו קלט, עם טענות שוות או חזקות יותר (בכל אחת הורצה מוטציה בקוד, והבדיקות שנשארו נכשלות).
-- בדיקה אחת חוזקה: היא בדקה תוצאה שלא הייתה משתנה גם כשההתנהגות נשברת.
+- 2 בדיקות חוזקו: הן בדקו תוצאה שלא הייתה משתנה גם כשההתנהגות נשברת.
 
 באף אחת מהבדיקות שהוסרו אין תג issue.
 
@@ -17,6 +17,7 @@
 | 7 | `c05e88f7e` | `test/pdf_book/pdf_scrollbar_test.dart:265` — «לא קורס כאשר layout זורק (visibleRect תקין)» | `PdfHorizontalScrollbar` — חריגה מ-`controller.layout` (`pdf_scrollbar.dart:575`) | אותו controller ואותו פס, עם 5 פריימים במקום 2 | `pdf_scrollbar_test.dart:278` «קריסות חוזרות של layout לא גורמות לקריסה» | הוסרה — כפילות. מוטציה: חריגת `layout` יוצאת מה-`try` — :278 נכשלת |
 | 8 | `c05e88f7e` | `test/pdf_book/pdf_scrollbar_test.dart:296` — «PdfHorizontalScrollbar לא קורס כאשר isReady=true אבל visibleRect זורק» | `PdfHorizontalScrollbar` — controller מוכן ש-`visibleRect` שלו זורק (`pdf_scrollbar.dart:569`–`:578`) | אותו controller ואותו פס, עם 6 פריימים במקום 2 | `pdf_scrollbar_test.dart:356` «קריסות חוזרות בפריימים רצופים לא גורמות לקריסה» | הוסרה — כפילות. מוטציה: בלי `isReady` ובלי `catch` — :356 נכשלת. (העברת `visibleRect` לבדו אל מחוץ ל-`try` אינה נתפסת גם בבדיקה שהוסרה, כי `layout` של controller כזה זורק קודם) |
 | 9 | `c05e88f7e` | `test/pdf_book/pdf_scrollbar_test.dart:315` — «PdfScrollbar (אנכי, ברירת מחדל) לא קורס כאשר isReady=true אבל visibleRect זורק» | `PdfScrollbar` בלי `scrollBoundsBuilder` (`pdf_scrollbar.dart:215`–`:219`) | אותו מצב בדיוק נבדק בלולאת הכיוונים, גם לכיוון right | `pdf_scrollbar_test.dart:911` «כיוון $orientation עם _UnreadyController לא קורס» | הוסרה — כפילות. מוטציה: חריגת `visibleRect` בענף הזה יוצאת — :911 נכשלת בארבעת הכיוונים |
+| 10 | `f6c0ac881` | `test/pdf_book/pdf_commentary_lazy_list_test.dart:490` — «קיצור R / Arrow Up / Arrow Down מדווח על בחירה במפרש PDF (issue #2678)» (3 מקרים) | `ContextMenuUtils.reportCommentaryErrorShortcut` (`lib/utils/ui/context_menu_utils.dart:443`); קיצור "דווח על טעות" בחלונית המפרשים של PDF (`pdf_commentary_panel.dart:1316`) ושל ספר טקסט (`commentary_list_base.dart:2519`) | בדקה רק `expect(outerKeys, isNot(contains(key)))` — שהמקש נצרך. הקיצור מחזיר `handled` גם כשהדיווח עצמו לא נקרא, ולכן קיצור שלא פותח דיווח עובר אותה | אין בחלונית ה-PDF (ב-`text_book/view/commentary_right_click_selection_test.dart:499` אותה חולשה) | חוזקה: הבדיקה סופרת קריאות של תוכן המפרש (הצעד הראשון של הדיווח) ומצפה לקריאה אחת אחרי הקיצור; כל מקרה בקבוצת מפרש משלו, כי תוכן שנטען במקרה קודם שמור במטמון הסטטי של `Link` וההמתנה לו ממקרה אחר לא מסתיימת. מוטציה: הסרת הקריאה ל-`_reportCommentaryError` ב-`context_menu_utils.dart:459` — הבדיקה הישנה עוברת 3/3, החדשה נכשלת 3/3 |
 
 ### מה נשאר ולמה (דוגמאות)
 - `pdf_shaped_font_test.dart:85`, `fixed_page_presentation_test.dart:222`/`:234`, `talmud_daf_availability_test.dart:209` — כל אחת הבדיקה היחידה של המסלול שלה.
@@ -27,10 +28,11 @@
 - `test/pdf_book/`, `test/bookmarks/` ו-`test/tzurat_hadaf/` יחד, Flutter 3.50.1 על Linux, בסיס upstream/dev ‏`f742cba60` מול הענף:
   - בסיס: 2119 עברו, 9 דולגו, 0 נכשלו.
   - ענף: 2111 עברו, 9 דולגו, 0 נכשלו.
-  - ההפרש (‎-8) הוא שמונה הבדיקות שהוסרו.
+  - ההפרש (‎-8) הוא שמונה הבדיקות שהוסרו. אחרי החיזוק בשורה 10 הענף הורץ שוב: 2111 עברו, 9 דולגו, 0 נכשלו.
 - כיסוי (`--coverage` על שלוש התיקיות, בסיס מול ענף): 0 שורות אבדו ב-`pdf_scrollbar.dart`, `bookmark_bloc.dart`, `pdf_tab.dart` ו-`pdf_book_bloc.dart`. ב-`tabs_bloc.dart` (60 שורות) וב-`tabs_event.dart` (2) שורות שבתיקיות האלה רק בדיקות הטאבים שהוסרו (שורות 2–3) הריצו — כל 62 השורות מכוסות בהרצת `test/tabs/bloc/` ו-`reading_snapshot_test.dart` (334 עברו), שם נמצאות הבדיקות המקבילות.
+- `pdf_commentary_lazy_list_test.dart` עם `--coverage`, לפני ואחרי החיזוק: אותן שורות מכוסות (`context_menu_utils.dart` 50, `error_report_dialog.dart` 22, `pdf_commentary_panel.dart` 730) — הבדיקה הישנה כבר הריצה את המסלול, רק לא בדקה אותו.
 - כל המוטציות בטבלה הורצו בעותק נפרד של הקוד.
-- `dart analyze` ו-`dart format --output=none --set-exit-if-changed` על ארבעת הקבצים: נקי.
-- `git diff --stat upstream/dev...HEAD`: רק ארבעת קובצי הבדיקה (6 שורות נוספו, 150 הוסרו); אף PR פתוח לא נוגע בהם.
+- `dart analyze` ו-`dart format --output=none --set-exit-if-changed` על חמשת הקבצים: נקי.
+- `git diff --stat upstream/dev...HEAD`: רק חמשת קובצי הבדיקה (40 שורות נוספו, 155 הוסרו); אף PR פתוח לא נוגע בהם.
 
 <!-- SUITE -->
