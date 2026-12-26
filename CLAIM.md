@@ -482,3 +482,8 @@ test/tzurat_hadaf/daf_source_coverage_test.dart | kept | T2 26.12 full read (52 
 test/tzurat_hadaf/fixed_page_source_entry_test.dart | kept | T2 26.12 full read (16)
 test/tzurat_hadaf/daf_reader_connections_test.dart | kept | T2 26.12 full read (12)
 IN WORK (mutations running): test/pdf_book/pdf_book_full_journey_test.dart, test/bookmarks/bookmark_bloc_test.dart, test/pdf_book/pdf_scrollbar_test.dart
+T2 26.12 02:12Z — the 3 files in work:
+test/pdf_book/pdf_book_full_journey_test.dart | batch ta7-g (REMOVE-DUP x2: generic TabsBloc switch test ⊂ tabs_bloc_test:2071/:2095 + open_tab_showing_test:93 + tool_tab_dedupe_test:41; PDF CloneTab ⊂ tabs_bloc_test:368 #4026 + reading_snapshot_test; mutations SetCurrentTab no-op / AddTab no focus / RemoveTab removes first / clone returns this — all caught) | 6 kept (NavigateToPrevious/NextTab tested only here)
+test/bookmarks/bookmark_bloc_test.dart | batch ta7-g (REMOVE-DUP x1: "שומר targetKind" ⊂ :310 kinds list; mutation targetKind always book caught by :310/:341) | 47 kept
+test/pdf_book/pdf_scrollbar_test.dart | batch ta7-g (REMOVE-DUP x5: no-crash tests whose exact widget+controller is built by a longer test: :233 ⊂ :854/:876, :244 ⊂ :821, :265 ⊂ :278, :296 ⊂ :356, :315 ⊂ :911; 5 mutations, each caught; visibleRect-only move not caught by the removed test either) | 30 kept
+test/audit-ta7 @ c05e88f7e, prbody/ta7-g-fix 84f6c5937 (IN PROGRESS: blocked files #7669 #8224 #3036 #8114 #8213). Verified: pdf_book+bookmarks+tzurat_hadaf base 2119/9/0 → branch 2111/9/0; 62 tabs_bloc lines covered by test/tabs/bloc.
