@@ -187,6 +187,14 @@ void main() {
           final navigate = tester
               .widget<PageNumberDisplay>(find.byType(PageNumberDisplay))
               .onNavigateToPage!;
+          // הצופה אינו מציג את עמוד הפתיחה או בקשה שנדחתה לפני היעד.
+          final shown = <int>[];
+          void record() {
+            final page = tab.pdfViewerController.pageNumber;
+            if (page != null) shown.add(page);
+          }
+
+          tab.pdfViewerController.addListener(record);
           if (order == 'ניווט ואז קפיצה') await navigate(10);
           tab.jumpToPage(6);
           if (order == 'קפיצה ואז ניווט') await navigate(10);
@@ -201,6 +209,9 @@ void main() {
           await settle(tester, 10);
           expect(tab.pdfViewerController.pageNumber, target);
           expect(tab.pendingPageJump, isNull);
+          tab.pdfViewerController.removeListener(record);
+          expect(shown, isNotEmpty);
+          expect(shown, everyElement(target));
 
           await tester.runAsync(
             () => ref.resolveListenable().load(forceReload: true),
