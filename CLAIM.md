@@ -14,3 +14,4 @@ heartbeat: 2026-12-26T20:57:42Z
 - env: apt libgtk-3-dev needed for flutter test native build
 next: twins search, related suites branch vs base (test/empty_library test/library_update test/utils), merge-tree vs open PRs, ui_lint, BODY/VERDICT
 running: bash /tmp/runs/run.sh — flutter test -j 1 test/utils/file test/empty_library test/library_update on branch, then on base worktree ../base (upstream/dev 29ee380c6). 2026-12-26T20:58:21Z
+heartbeat: 2026-12-26T21:02:23Z — merge-tree vs 35 open PRs: no new conflicts; ui_lint no new; BODY draft in progress; suites still running
