@@ -255,3 +255,5 @@ test/personal_notes base f742cba60 1002/0/2 → branch 1001/0/2; coverage 21297 
 NOTE T3 26.12 10:30Z: ledger commit a525f88e6 was SSH-signed by mistake (signing not disabled before the commit); not rewritten (no force-push). This commit and later ones are unsigned.
 
 ## RUN T3 26.12 13:20Z — nothing to do: upstream/dev f742cba60 unchanged; same blockers (#8213 #6319 #7669 #6283 #8156 #8224 #8221 #3036 #6220 #8046) still have refs/pull/N/merge. Port: nothing. QA: every READY -g-fix has a READY -g-qa (60 results checked); ta6/ta7 IN PROGRESS under T2 (PR-blocked only); no QUEUE CLOSE line. Audit: no unaudited unblocked file in ta11–ta14. No branch commits.
+
+## RUN T3 26.12 16:20Z — nothing to do: upstream/dev f742cba60 unchanged; same 28 open PRs (search API). Port: nothing. QA: every READY -g-fix has a READY -g-qa; ta6/ta7 IN PROGRESS under T2; no QUEUE CLOSE line. Audit: of 3043 *_test.dart on dev, all are audited in a claim/ta* ledger except 28 still touched by open PR heads (#8213 #6319 #7669 #6283 #8156 #8224 #8221 #3036 #6220 #8046). No branch commits.
