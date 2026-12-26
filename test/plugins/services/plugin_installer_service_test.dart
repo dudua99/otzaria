@@ -282,7 +282,6 @@ void main() {
         final prepared = await trustInstaller.prepareInstall(archivePath);
         expect(store.artifactOf(id), isNull);
         expect(store.marks, isEmpty);
-        expect(store.latestIatOf(id), isNull);
 
         await install(prepared);
         expect(
@@ -306,6 +305,17 @@ void main() {
 
         await install(await trustInstaller.prepareInstall(foreign));
         expect(store.marks, isEmpty);
+      });
+
+      test('ביטול לפני הסיום אינו משנה דבר', () async {
+        final archivePath = _writeArchive(tempDir, 'trust.otzplugin', manifest);
+        File(
+          '$archivePath.otztrust',
+        ).writeAsStringSync(tokenFor(shaOf(archivePath)));
+        final prepared = await trustInstaller.prepareInstall(archivePath);
+        await trustInstaller.cancelInstall(prepared.tempDirPath);
+        expect(store.artifactOf(id), isNull);
+        expect(store.latestIatOf(id), isNull);
       });
 
       test('התקנה של אותה גרסה שנדחתה אינה משנה את הסימון', () async {
