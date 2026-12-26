@@ -17,3 +17,4 @@ heartbeat: 2026-12-26T21:23:16Z (loop)
 heartbeat: 2026-12-26T21:33:13Z
 - weak runs 2/5 per side done (results pushed to wip/fix-btn-widgets2); then normal reruns (runs2.sh) chained, because the old normal numbers came from the scenario with a book open
 heartbeat: 2026-12-26T21:38:18Z (loop)
+heartbeat: 2026-12-26T21:53:21Z (loop)
