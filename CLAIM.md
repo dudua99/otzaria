@@ -363,3 +363,6 @@ test/navigation/reading_tab_strip_thumbnail_test.dart | kept | full re-read T1 2
 CLAIM T1 26.12 02:26Z: test/settings/dialogs/books_list_dialog_test.dart (full re-read) — auditing now
 test/settings/dialogs/books_list_dialog_test.dart | full re-read T1 26.12; 1 no-op removed af1e2b5d4 → test/audit-ta8c
 T1 26.12 02:30Z: group test/audit-ta8c @ af1e2b5d4; test/settings/dialogs 199/0/0 → 198/0/0, coverage 0 lost; prbody/ta8c-g-fix IN PROGRESS dfbe7bfa3. Still scan-level in ta8: reading_tab_strip_test, tab_context_menu_test, library_setup_dialog_test, backup_settings_coverage_test, settings_search_hidden_shortcuts_test.
+
+## RUN T1 26.12 04:20Z (helping; claim/ta8 last pushed 02:30Z by T1) — upstream/dev f742cba60
+CLAIM T1 26.12 04:20Z: full re-read (T3 23:30Z correction: scan-level) of test/navigation/reading_tab_strip_test.dart test/navigation/tab_context_menu_test.dart test/settings/library_setup_dialog_test.dart test/settings/backup_settings_coverage_test.dart test/settings/settings_search_hidden_shortcuts_test.dart — auditing now
