@@ -196,3 +196,10 @@ CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.1
 
 ## RUN T3 26.12 01:50Z — upstream/dev f742cba60. Full re-read (DEPTH RULE) of the files the 25.12 23:30Z correction marked scan-level only. Any change → NEW group branch test/audit-ta12c (ta12 merged #7809; ta12b READY+QA, not touched).
 CLAIM T3 26.12 01:50Z: test/plugins/services/plugin_webview_permission_gate_test.dart plugin_new_tab_page_service_test.dart plugin_event_divine_names_test.dart plugin_runtime_dispatcher_test.dart plugin_settings_access_policy_test.dart plugin_webview_failure_log_test.dart (full re-read) — auditing now
+T3 26.12 full re-read (every test body, siblings compared) — batch ta12-22 on NEW group branch test/audit-ta12c:
+test/plugins/services/plugin_settings_access_policy_test.dart | kept (9 + table cases)
+test/plugins/services/plugin_webview_failure_log_test.dart | kept (5)
+test/plugins/services/plugin_webview_permission_gate_test.dart | kept (26)
+test/plugins/services/plugin_new_tab_page_service_test.dart | kept (19)
+test/plugins/services/plugin_event_divine_names_test.dart | kept (13)
+test/plugins/services/plugin_runtime_dispatcher_test.dart | batch ta12-22 (1 dup removed 300adba8a: theme fallback to background = :808; 1 strengthened c4ec4c9a8: lazy-boot queue now asserts activation)
