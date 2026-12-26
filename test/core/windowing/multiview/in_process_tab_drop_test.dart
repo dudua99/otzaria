@@ -1114,32 +1114,44 @@ void main() {
       tester,
     ) async {
       final windows = FakeViewWindows(tester);
+      final view = windows.registry.open(size: const Size(800, 600))!;
       final drops = makeDrops(windows.registry);
+      final main = _target(3);
+      drops.register(AppWindowId.primary, main.target);
       final opener = _FakeOpener();
       WindowOpener.debugOverride = opener;
       final source = _RecordingTabsBloc();
       final tab = ToolTab(toolId: 'builtin.calendar', title: 'לוח שנה');
+      final drag = CrossWindowTabDrag(inProcess: drops);
+      final session = startDragOutsideStrip(
+        drag,
+        tab,
+        source,
+        sourceWindow: view.id,
+      );
+      // הראשי מזוהה במשבצת שה-runner מדווח, בלי HWND.
       runner.target = {
         'slot': 1,
         'isSelf': false,
         'isShellTray': false,
         'inWorkArea': false,
       };
+      drag.end(session);
 
-      // אין כאן יעד רשום לראשי; נבדק רק שאין ביטול.
       final logs = <String>[];
       final original = debugPrint;
       debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
       try {
-        await CrossWindowTabDrag(
-          inProcess: drops,
-        ).handleDroppedOutside(tab, source);
+        await drag.handleDroppedOutside(tab, source, session);
       } finally {
         debugPrint = original;
       }
 
+      expect(main.received.single.$2, 3);
+      expect(source.events.single, RemoveTab(tab));
       expect(opener.opened, isEmpty);
       expect(logs, isNot(contains(contains('שורת המשימות'))));
+      drag.dispose();
       await source.close();
     });
   });
