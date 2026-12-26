@@ -107,8 +107,17 @@ void main() {
     testWidgets('Ctrl+Tab (מעבר טאבים) אינו נבלע גם כשההצעה מוצגת', (
       tester,
     ) async {
+      var tabSwitches = 0;
       controller.text = 'akuo';
-      await tester.pumpWidget(keyboardHost());
+      await tester.pumpWidget(
+        CallbackShortcuts(
+          bindings: {
+            const SingleActivator(LogicalKeyboardKey.tab, control: true): () =>
+                tabSwitches++,
+          },
+          child: keyboardHost(),
+        ),
+      );
       fieldNode.requestFocus();
       await tester.pump();
 
@@ -118,10 +127,12 @@ void main() {
       await tester.pump();
 
       expect(
-        controller.text,
-        'akuo',
-        reason: 'Ctrl+Tab שמור למעבר טאבים — ההצעה לא נגעה בו',
+        tabSwitches,
+        1,
+        reason: 'Ctrl+Tab שמור למעבר טאבים — מגיע לקיצור שמעל השדה',
       );
+      expect(fieldNode.hasFocus, isTrue, reason: 'הפוקוס לא קפץ להצעה');
+      expect(controller.text, 'akuo');
     });
 
     testWidgets('בלי הצעה — Tab אינו נבלע ע"י הבאנר ומעביר פוקוס כרגיל', (
