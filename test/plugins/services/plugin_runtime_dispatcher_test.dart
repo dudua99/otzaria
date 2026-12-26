@@ -1759,14 +1759,19 @@ void main() {
     });
 
     test('עם הרשאת ריצה ברקע — האירוע נכנס לתור ההערה ולא נפתח דף', () async {
+      final activated = <String>[];
+      PluginLazyActivationService.instance.backgroundActivator = (id) async {
+        activated.add(id);
+      };
       PluginLazyActivationService.instance.syncPlugin(
         'lazy-ok',
         broadcastTopics: const {},
         scheduleStartup: false,
       );
-      addTearDown(
-        () => PluginLazyActivationService.instance.removePlugin('lazy-ok'),
-      );
+      addTearDown(() {
+        PluginLazyActivationService.instance.removePlugin('lazy-ok');
+        PluginLazyActivationService.instance.backgroundActivator = null;
+      });
 
       await PluginRuntimeDispatcher.instance.dispatchEventToPlugin(
         'lazy-ok',
@@ -1776,6 +1781,11 @@ void main() {
       );
 
       expect(opened, isEmpty);
+      expect(activated, ['lazy-ok']);
+      expect(
+        PluginLazyActivationService.instance.isBootPending('lazy-ok'),
+        isTrue,
+      );
     });
 
     test('תנאי when שאינו מתקיים — האירוע נזרק ולא נפתח דף התוסף', () async {
