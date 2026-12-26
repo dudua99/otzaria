@@ -12,3 +12,4 @@ done so far:
 - wip/re8247 360cd0e758697469dce03a5ef49229f4fca3ffda: test commits (v2 tests + 2 review tests) + new fix; scrollbar test file 84/84 on branch
 next: run the 2 review tests on v2 head 5b6748912a (expect fail), test file on dev (count fails), related suites branch vs base, ui_lint, conflicts, BODY/VERDICT
 heartbeat: 2026-12-26T21:20:34Z (loop)
+heartbeat: 2026-12-26T21:35:37Z (loop)
