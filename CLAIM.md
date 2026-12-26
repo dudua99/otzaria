@@ -8,3 +8,4 @@ done so far:
 next: flutter test -j 1 test/pdf_book + importers on branch (/home/user/otzaria) and base (/home/user/base), analyze/format/ui_lint, merge-tree vs open PRs, prbody/8235-qa
 heartbeat: 2026-12-26T22:22:21Z
 heartbeat: 2026-12-26T22:37:24Z (loop)
+done: prbody/8235-qa 3b003bc4c658a24dc7194156672ea3be5e6c45a2 2026-12-26T22:40:30Z
