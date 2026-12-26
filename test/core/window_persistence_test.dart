@@ -546,11 +546,16 @@ void main() {
     });
 
     test('חלון בלי משבצת אינו שומר', () async {
+      // חלון שני ששומר נותן נקודה שבה שמירה של הראשון כבר הייתה נכתבת.
+      final saved = sessions.nextSave(2);
       _fireSaveTimers(() {
         bindingFor(null, const Rect.fromLTWH(0, 0, 500, 500)).scheduleSave();
+        bindingFor(2, const Rect.fromLTWH(900, 40, 640, 480)).scheduleSave();
       });
+      await saved;
+      await database.flushWrites();
 
-      expect(await sessions.loadAll(), isEmpty);
+      expect([for (final s in await sessions.loadAll()) s.slot], [2]);
     });
 
     test('כל חלון שומר את ה-DPR של התצוגה שלו', () async {
