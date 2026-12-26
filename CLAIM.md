@@ -21,3 +21,4 @@ done so far:
 running: flutter test -j 1 test/semantic_search test/settings on branch and on worktree ../base (PR head a2af68b4d)
 next: compare counts, analyze, ui_lint, merge-tree vs open PRs, push branch, write prbody/8239s-fix (BODY = full PR body, REPLY.md)
 heartbeat: 2026-12-26T21:09:58Z (loop)
+done: prbody/8239s-fix 6946b53e22e2489740109c5f3ea2d128775e32aa (branch fix/semantic-offline-buttons-8173 @ dac2ac11a) 2026-12-26T21:23:21Z
