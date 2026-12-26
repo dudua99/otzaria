@@ -369,3 +369,4 @@ CLAIM T1 26.12 04:20Z: full re-read (T3 23:30Z correction: scan-level) of test/n
 test/settings/settings_search_hidden_shortcuts_test.dart | kept | full re-read T1 26.12 (16 cases: hidden/zoom/configured entries and request races before/during scroll, leave/return — each a different timing path)
 test/settings/services/backup_settings_coverage_test.dart | full re-read T1 26.12; 4 isPortableSettingKey unit dups removed e0b630870, 1 strengthened 402f294bb → test/audit-ta8c
 test/navigation/tab_context_menu_test.dart | full re-read T1 26.12; 1 dup removed 16342fef9 → test/audit-ta8c (rest kept: window moves, #7715 group, opener)
+test/settings/dialogs/library_setup_dialog_test.dart | full re-read T1 26.12; 1 dup removed 42ee98c2c, 2→1 merged 49202fd34 → test/audit-ta8c (rest kept: lifecycle, #1219, SAF/package folders, assistant files)
