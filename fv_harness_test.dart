@@ -115,7 +115,7 @@ void main() {
           continue;
         }
         if (res.isEmpty) out.writeln('$i\t$query\t0\t(none)\t\t\t');
-        for (var k = 0; k < res.length && k < 8; k++) {
+        for (var k = 0; k < res.length && k < int.parse(Platform.environment['FV_TOP'] ?? '8'); k++) {
           final r = res[k];
           out.writeln(
             '$i\t$query\t${k + 1}\t${r.title}\t${r.reference}\t${r.bookId}\t${r.segment}',
