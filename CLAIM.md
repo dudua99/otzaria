@@ -16,3 +16,4 @@ done so far:
 - test fails on dev (Actual ['כותרות','חלק ראשון','חלק שני']), commit 1 pushed to wip/fix-8278
 - fix commit 067f8821a pushed to wip/fix-8278; new test passes
 next: related suites test/text_book/view + test/user_content_import on branch and base, ui_lint, merge-tree, then prbody
+heartbeat: 2026-12-26T21:26:29Z (branch suite running: /tmp/runtests.sh; next base suite)
