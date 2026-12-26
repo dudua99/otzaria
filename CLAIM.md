@@ -13,3 +13,4 @@ next: failing widget test (restored semantic tab shown -> focus inside its conte
 heartbeat: 2026-12-26T20:57:24Z
 - wip/fix-8257 d7d19e38d: test dea103901 (fails 3/3 on dev), fix d7d19e38d (passes 3/3)
 next: related tests branch vs base (/tmp/rel2.txt list = test/semantic_search + importers), ui_lint, merge-tree vs open PRs, then prbody
+done: prbody/8257-fix 9e1c843 (2026-12-26T21:04:16Z)
