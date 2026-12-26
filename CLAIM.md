@@ -807,3 +807,6 @@ CLAIM T2 26.12 05:06Z (helping): full read of the cases T3 added as "T3 25.12 ne
 test/text_book/view/commentary_item_title_visibility_test.dart | kept | T2 26.12 full read of the #7824 group (3: hidden title no repeated marker; shown title without the marker; different leading letter keeps the marker).
 test/text_book/companion/companion_books_test.dart | kept | T2 26.12 full read of the #7827 group (5: forward to its section, seifim in order up to the next heading, line after heading forward, sub-heading back but not past its parent, line inside a seif takes it) — exact lists.
 CLAIM T3 26.12 05:23Z (helping): test/text_book/reader_selection_copy_service_test.dart (full read of the 'T3 25.12 new' case — diff read) — auditing now
+T3 26.12 05:32Z — full read on dev f742cba60:
+test/text_book/reader_selection_copy_service_test.dart | kept | T3 26.12 full read (new case): 'preserves HTML when the reader hid commentary markers' is the only guard of selected_text_copy.dart:434 (displayProfile?.showAnchorMarkers == false): dropping it fails only this test among the 7 files using buildSelectedTextCopy / ReaderSelectionCopy.
+T3 26.12: no commits (kept).
