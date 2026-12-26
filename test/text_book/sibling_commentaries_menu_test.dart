@@ -226,16 +226,24 @@ void main() {
       expect(requests, [official, attached]);
     });
 
-    test('buildEntry בונה תווית "מפרשים נוספים על ..." עם תת-תפריט', () {
+    test('buildEntry בונה תווית "מפרשים נוספים על ..." עם תת-תפריט', () async {
       final c = SiblingCommentariesController(loadSiblings: (_) async => []);
-      final entry = c.buildEntry(
-        sourceLink: _sourceLink(),
-        onNavigate: (_) {},
-      );
+      final source = _sourceLink();
+      final entry = c.buildEntry(sourceLink: source, onNavigate: (_) {});
       expect(entry, isNotNull);
-      expect(entry!.label, startsWith('מפרשים נוספים על'));
-      expect(entry.childrenBuilder, isNotNull);
-      expect(entry.childrenRefreshStream, isNotNull);
+      expect(
+        entry!.label,
+        'מפרשים נוספים על ${source.fallbackDisplayReference}',
+      );
+      // תת-התפריט הפתוח מתעדכן כשהטעינה מסתיימת.
+      var refreshes = 0;
+      final subscription = entry.childrenRefreshStream!.listen(
+        (_) => refreshes++,
+      );
+      entry.childrenBuilder!();
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(refreshes, 1);
+      await subscription.cancel();
       c.dispose();
     });
 
