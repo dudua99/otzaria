@@ -510,3 +510,5 @@ test/audit-ta7 @ f6c0ac881, prbody/ta7-g-fix 56a8833ac (IN PROGRESS, same blocke
 Note: text_book/view/commentary_right_click_selection_test:499 (ta1, merged area) has the same weakness — same fix would work.
 CLAIM T1 26.12 07:14Z (helping): test/pdf_book/pdf_commentary_lazy_list_test.dart — strengthen the #2678 report-shortcut tests (T2 26.12 note: assert only that the key is consumed) — working now on test/audit-ta7
 T1 26.12 07:15Z: claim withdrawn — T2 already strengthened it (f6c0ac881). The ta1 twin (commentary_right_click_selection_test:499) is done by T1 in NEW group test/audit-ta1d @ e3e9ac40d (prbody/ta1d-g-fix READY).
+QA: qa-ta1d-g (T1's twin strengthening in text_book/view/commentary_right_click_selection_test) READY → prbody/ta1d-g-qa e1eb35a2f (mutation reproduced old 15/15 pass, new -3; text_book/view 2785/0/0 = base; BODY parallel-test cell updated: PDF twin now strengthened on test/audit-ta7).
+End of run 07:40Z: nothing left in ta6/ta7/ta10 except the files blocked by open PRs (#7669 #8224 #3036 #8114 #8213 #8079 #8260). Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
