@@ -399,3 +399,8 @@ T1 26.12 04:17Z: group test/audit-ta4d @ fc196cd52 (6 commits: 8 strengthened, 3
 CLAIM T2 26.12 05:06Z (helping): full read of the cases T3 added as "T3 25.12 new" (80-150 added lines, diff read): test/tools/plugin_group_launcher_test.dart test/tools/measurement_converter_screen_test.dart — auditing now
 test/tools/plugin_group_launcher_test.dart | kept | T2 26.12 full read of the 4 cases added since 12f37c22c (#7922: background tap leaves the folder; tiles/search/secondary click stay; fling-stopping tap stays, later tap leaves; scrollbar thumb click stays) — exact tooltip/opened/closed.
 test/tools/measurement_converter_screen_test.dart | kept | T2 26.12 full read of the case added since 12f37c22c (link restores the calculation, copy button copies it, a second link updates the mounted screen, 7 invalid links keep the last valid result) — exact texts and clipboard.
+## RUN T1 26.12 03:21Z–05:06Z (summary; upstream/dev f742cba60)
+QA (all READY, no fixes needed): prbody/ta4c-g-qa, prbody/ta12c-g-qa, prbody/ta14c-g-qa, prbody/ta9b-g-qa (BODY addition: attached_update_downloader.dart:184 is timing-dependent too; PR #7763 already merged, so its files are free).
+Audit: ta4: the last 6 scan-level files → NEW group test/audit-ta4d @ fc196cd52 (8 strengthened, 3 moved into table, 2→1 merged, 1 dup removed). READY, and QA READY by T3 (prbody/ta4d-g-qa).
+Helping ta8: the last 5 scan-level files + keyboard_shortcuts_test #7987 group → test/audit-ta8c @ ad44d91f2 (7 removed, 2→1 merged, 2 strengthened). READY, and QA READY by T2 (prbody/ta8c-g-qa).
+Every file of T1's areas (ta1, ta2, ta4, ta5) is now read in full. Remaining open: only ta6/ta7 files blocked by open PRs #8213 #7669 #8224 #3036 #8114 (still not in dev at 05:04Z).
