@@ -345,3 +345,8 @@ CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.1
 
 ## RUN T1 26.12 02:03Z (helping: T1 areas done, ta4 taken by T3; claim/ta3 last pushed 25.12 23:17Z) — upstream/dev f742cba60
 CLAIM T1 26.12 02:03Z: full re-read (T3 23:30Z correction: scan-level) of test/widgets/bar_split_button_test.dart test/widgets/commentary/links_search_navigation_test.dart test/widgets/controls/action_button_tooltip_semantics_test.dart test/widgets/text/rtl_selection_shortcuts_test.dart — auditing now
+test/widgets/bar_split_button_test.dart | batch ta3-6 (full re-read T1 26.12; 1 strengthened 0d47a85c7 → test/audit-ta3c)
+test/widgets/commentary/links_search_navigation_test.dart | batch ta3-6 (full re-read T1 26.12; 1 strengthened 6c2f2067f → test/audit-ta3c)
+test/widgets/controls/action_button_tooltip_semantics_test.dart | kept | batch ta3-6 (full re-read T1 26.12)
+test/widgets/text/rtl_selection_shortcuts_test.dart | batch ta3-6 (full re-read T1 26.12; 1 strengthened c27ac09a7 → test/audit-ta3c)
+T1 26.12 02:25Z: group test/audit-ta3c @ c27ac09a7; 124 files base 1374/0/0 = branch 1374/0/0, coverage 18479 = 18479; prbody/ta3c-g-fix READY 80821c1ec — needs QA qa-ta3c-g (not T1). All T3 scan-level files of ta3 now read in full.
