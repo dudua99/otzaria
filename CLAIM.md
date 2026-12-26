@@ -791,3 +791,8 @@ test/text_book/view/commentary_list_base_external_type_selection_test.dart | kep
 test/text_book/view/selection/commentary_selected_text_drag_test.dart | kept | batch ta1-17 (full re-read T1 26.12)
 T1 26.12 01:36Z: group test/audit-ta1c @ 56212e554 pushed (5 commits); verified base 860/0/0 → branch 857/0/0, coverage 31 lines lost all user_content_import background (covered by test/user_content_import); prbody/ta1c-g-fix IN PROGRESS 14ce9b215. Still scan-level in ta1: test/text_book/view/page_shape/simple_text_viewer_test.dart.
 CLAIM T1 26.12 01:36Z: test/text_book/view/page_shape/simple_text_viewer_test.dart (full re-read) — auditing now
+test/text_book/view/page_shape/simple_text_viewer_test.dart | batch ta1-18 (full re-read T1 26.12; 1 merged 47e0ef6a7, 2 dups of shouldRebuildReader removed 9b55a6ffc → test/audit-ta1c)
+## RUN T1 26.12 00:21Z–01:55Z (summary)
+QA: ta12b-g READY (prbody/ta12b-g-qa; QA commit 459b84a10 reverted the merge of 'ביטול לפני הסיום' — the only cancelInstall trust test), ta13d-g READY, ta14b-g READY.
+Audit: all 9 ta1 files that T3 marked scan-level are now read in full. Group test/audit-ta1c @ 9b55a6ffc (7 commits: 4 removed, 2 merged, 2 strengthened); base 860/0/0 → branch 854/0/0; coverage 35 lines lost, all background work (user_content_import, app_paths) covered by their own tests. prbody/ta1c-g-fix READY a049b05cb — needs QA qa-ta1c-g (not T1).
+Still open (other T1 areas): T3's 14–18.12 scan-level files in claim/ta2, claim/ta4, claim/ta5 (see their CORRECTION lines) — not re-read in this run.
