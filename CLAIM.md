@@ -15,3 +15,4 @@ heartbeat: 2026-12-26T21:20:34Z (loop)
 heartbeat: 2026-12-26T21:35:37Z (loop)
 heartbeat: 2026-12-26T21:50:40Z (loop)
 heartbeat: 2026-12-26T22:05:42Z (loop)
+done: prbody/re8247-fix 249d665c52240b138d5c6979e5f178dcf00dd0ca (branch fix/scrollbar-thumb-stable-on-estimate-8037-v2-v3 @ 360cd0e758) 2026-12-26T22:16:05Z
