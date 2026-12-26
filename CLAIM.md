@@ -1,8 +1,11 @@
 claim: fix-re8230
-time: 2026-12-26T20:46:38Z
+time: 2026-12-26T20:50:37Z
 worker: 00-W5
-plan: redo closed PR #8230 (unpack from parts) with both space-estimate regressions fixed; branch perf/unpack-from-parts-size-unpack-v3
 instructions: FIX.md + notes/re8230.md
-wip: wip/re8230 (not yet)
-done so far: claimed
-next: setup flutter, fetch old branch c66cf02e94, reproduce both space regressions with failing tests
+wip: wip/re8230 8a6acf494 (old PR #8230 commits cherry-picked cleanly on upstream/dev 29ee380c6)
+done so far:
+- flutter 3.50.1 at ~/sdk/flutter, pub get ok
+- analysis: downloader (otzaria_library_updater @4abff00) downloads parts SEQUENTIALLY via downloadToFile; Range download keeps extra copy of largest unassembled segment: PatchDownloader.segmentAssemblyOverhead(). Mirror exporter _ensureSpaceForPlan adds it per part and counts any part length as present.
+- problem 1 fix plan: additionalDownloadSpace peak = remaining + max overhead of not-complete parts (and single file: + its overhead) via a PatchDownloader passed in
+- problem 2 fix plan: a part whose length == part.size counts as present even without .resume (downloader _adoptSameContent adopts it; if corrupt it is deleted before redownload so net extra is 0)
+next: failing tests in test/utils/file/download_space_test.dart + bloc/repository, then fix in lib/utils/file/download_space.dart
