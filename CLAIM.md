@@ -410,3 +410,6 @@ test/tools/tools_launcher_safer_mode_test.dart | kept | T3 26.12 full read (8): 
 test/tools/calendar/services/google_calendar_service_scopes_test.dart | kept | T3 26.12 full read (7): safer cancel → connectGoogleCalendar false, sync flag cleared, HTTP client never created (fail() override); scope/credential tests exact.
 test/tools/aramaic_dictionary/aramaic_dictionary_screen_test.dart | kept | T3 26.12 full read (19): #7872 browse — exact order (merged 'אא' first, then 'בא'), 20 shown ('רא' yes, 'שא' no), "הצג עוד (2)", then all; '   ' query → browse (dropping .trim() at screen :372 shows "לא נמצאו תוצאות" → fails). Note (lib, not changed): a query that normalizes to empty but is not blank (e.g. '"') shows the no-results state, not browse — the test name is broader than the input; the behavior it names for that case does not exist in lib.
 T3 26.12: no commits (all kept).
+
+T1 26.12 19:05Z — upstream/dev moved f742cba60 → 29ee380c6 (#8246, #8260, shard rebalance 0c1950baa). New case in T1 area:
+test/ci/test_shards_test.dart | kept | T1 26.12 full read of the new case "files that finish below timing precision still have a cost" (10 files × 0 s, 5 shards → exactly 2 each): mutation _fileOverheadSeconds 1.0→0.0 (tool/ci/test_shards.dart) → only it fails (+5 -1); the other 5 cases use non-zero/fallback weights. No commits.
