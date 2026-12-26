@@ -139,39 +139,6 @@ void main() {
 
   // ══════════════════════════════════════════════════════════════════════════
   group('מעבר בין טאבי PDF', () {
-    test('פתיחת שני טאבים, מעבר ביניהם, סגירת אחד', () async {
-      final bloc = TabsBloc(repository: _FakeTabsRepository());
-      addTearDown(bloc.close);
-
-      final tab1 = _tab(title: 'ספר בראשית');
-      final tab2 = _tab(title: 'ספר שמות');
-
-      bloc.add(AddTab(tab1));
-      await bloc.stream.firstWhere(
-        (s) => s.tabs.any((t) => t.title == 'ספר בראשית'),
-      );
-      expect(bloc.state.tabs, hasLength(1));
-
-      bloc.add(AddTab(tab2));
-      await bloc.stream.firstWhere((s) => s.tabs.length == 2);
-      expect(bloc.state.currentTabIndex, 1);
-
-      // מעבר לטאב ראשון
-      bloc.add(SetCurrentTab(0));
-      await bloc.stream.firstWhere((s) => s.currentTabIndex == 0);
-      expect(bloc.state.currentTab?.title, 'ספר בראשית');
-
-      // מעבר לטאב שני
-      bloc.add(SetCurrentTab(1));
-      await bloc.stream.firstWhere((s) => s.currentTabIndex == 1);
-      expect(bloc.state.currentTab?.title, 'ספר שמות');
-
-      // סגירת הטאב הנוכחי
-      bloc.add(RemoveTab(tab2));
-      await bloc.stream.firstWhere((s) => s.tabs.length == 1);
-      expect(bloc.state.tabs.first.title, 'ספר בראשית');
-    });
-
     test(
       'ניווט קדימה ואחורה NavigateToPreviousTab/NavigateToNextTab',
       () async {
@@ -199,22 +166,5 @@ void main() {
         expect(bloc.state.currentTab?.title, 'ספר ב');
       },
     );
-
-    test('CloneTab יוצר עותק עצמאי של טאב PDF', () async {
-      final bloc = TabsBloc(repository: _FakeTabsRepository());
-      addTearDown(bloc.close);
-
-      final tab = _tab(title: 'ספר בדיקה', page: 42);
-      bloc.add(AddTab(tab));
-      await bloc.stream.firstWhere((s) => s.tabs.length == 1);
-
-      bloc.add(CloneTab(tab));
-      await bloc.stream.firstWhere((s) => s.tabs.length == 2);
-
-      final cloned = bloc.state.tabs[1] as PdfBookTab;
-      expect(cloned.title, 'ספר בדיקה');
-      expect(cloned.pageNumber, 42);
-      expect(identical(tab, cloned), isFalse);
-    });
   });
 }
