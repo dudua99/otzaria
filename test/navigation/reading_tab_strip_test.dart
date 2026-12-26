@@ -151,7 +151,7 @@ void main() {
 
       expect(log.moves, 1);
       expect(log.movedTab, same(tabs[0]));
-      expect(log.newIndex, greaterThan(0));
+      expect(log.newIndex, 2, reason: "'א' עוברת אל מקומה של 'ג'");
     });
 
     testWidgets('גרירה למקום שלא זז אינה שולחת סידור מחדש', (tester) async {
