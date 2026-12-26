@@ -1,6 +1,10 @@
 claim fix-8277
 time: 2026-12-26T20:52:58Z
 worker: 00-F
-will: investigate #8277 per FIX.md + notes/in/8277.md
 instructions: FIX.md + notes/in/8277.md
-next: investigate plugin openUrl flow
+done so far:
+- root cause found: the 'ספר הפלאה' results are 25 OFFICIAL FOLDERS (Rambam Sefer Hafla'ah under Mishneh Torah commentators) in seforim.db v41; library_browser.dart shows every official folder before books since 80a35c9eb (#2691), even when the query is only inside a word.
+- plan: official folder leads only if each query word starts a word in its title; else goes with other folders after books.
+- failing widget test written in test/library/view/library_search_results_grid_test.dart (group #2691)
+heartbeat: 2026-12-26T21:00:37Z
+next: run failing test, commit to wip/fix-8277, implement fix in _displayedSearchCategories
