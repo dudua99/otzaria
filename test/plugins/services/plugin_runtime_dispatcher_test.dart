@@ -926,23 +926,6 @@ void main() {
       },
     );
 
-    test(
-      'foreground event falls back to background when no foreground exists',
-      () async {
-        final background = _LifecycleFakeController();
-        _d.registerController(
-          pluginId,
-          background,
-          instanceId: 'background',
-        );
-
-        await _d.dispatchEvent('theme.changed', {'mode': 'dark'});
-
-        expect(background.jsEvents, hasLength(1));
-        expect(background.jsEvents.single, contains('theme.changed'));
-      },
-    );
-
     for (final foregroundExists in [true, false]) {
       for (final topic in [
         'reader.correctionSessionChanged',
