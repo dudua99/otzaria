@@ -7,3 +7,4 @@ done so far:
 - fix: removed AppSelectionArea in _buildPdfCenter (lib/pdf_book/view/pdf_book_screen.dart)
 next: run test/pdf_book on branch and base, lint, write prbody (needs libgtk-3-dev for native assets)
 heartbeat: 2026-12-26T21:17:02Z
+heartbeat: 2026-12-26T21:32:18Z (loop)
