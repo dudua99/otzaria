@@ -1,5 +1,5 @@
 READY
-QA קבוצה (T1, 26.12 01:30Z) של prbody/ta12b-g-fix — ענף test/audit-ta12b @ 459b84a10 (קומיט QA אחד חדש מעל 4bea3d3eb).
+QA קבוצה (T1, 26.12 01:10Z) של prbody/ta12b-g-fix — ענף test/audit-ta12b @ 459b84a10 (קומיט QA אחד חדש מעל 4bea3d3eb).
 כותרת הקטע: בדיקות שירותי תוספים: חיזוק בדיקות חלשות
 תוקן ב-QA: האיחוד ce9b463a6 (plugin_installer_service_test «ביטול לפני הסיום אינו משנה דבר» → :276) בוטל ב-459b84a10 (git revert). הבדיקה שאוחדה הייתה היחידה שקוראת ל-cancelInstall עם ארכיון ממתין ובודקת את מאגר האמון; הבדיקה שאליה אוחדה לא קוראת ל-cancelInstall בכלל.
   מוטציה: cancelInstall רושם את הארכיון הממתין (recordInstall עם pending.sha256) — עם קובץ הבדיקה של הבסיס «ביטול לפני הסיום» נכשלת; עם קבצי הענף לפני התיקון כל test/plugins עבר (חוץ מ-plugin_bridge_adapter_test «כשל באמצע הכתיבה», שנכשל גם בבסיס נקי — הרצה כ-root, לא קשור).
