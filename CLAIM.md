@@ -225,3 +225,7 @@ test/utils/text/find_ref_text_matching_test.dart | kept | batch ta5-17 (full re-
 test/utils/ui/commentary_pane_policy_test.dart | kept | batch ta5-17 (full re-read T1 26.12)
 T1 26.12: group test/audit-ta5c @ 5a99b12ae; test/utils/*_test.dart 975/0/2 = 975/0/2, coverage 6650 = 6650; prbody/ta5c-g-fix READY b3c144a64 — needs QA qa-ta5c-g (not T1). All T3 scan-level files of ta5 now read in full.
 CLAIM T3 26.12 05:10Z (helping; T3 areas done): test/utils/file/plain_text_book_off_main_isolate_test.dart test/utils/file/zip_limits_test.dart (full read of the 'new tests since 19.12' cases — the 25.12 lines were diff reads) — auditing now
+T3 26.12 05:20Z — full read on dev f742cba60 (every test body, siblings read_file_backed_book_text_test / text_encoding_pipeline_test compared, mutation per new case):
+test/utils/file/plain_text_book_off_main_isolate_test.dart | kept | T3 26.12 full read (9): #7971 'עד שני פענוחים…' — kMaxConcurrent 2→3: it fails (+ the bypass test); 'פתיחת txt עוקפת…' — no promotion (:282) or foreground through the limiter (:344): ONLY it fails among the 8 files using readFileBackedBookText. (file_sync_document_formats_test 'כשל קריאה זמני…' fails on base too — env.)
+test/utils/file/zip_limits_test.dart | kept | T3 26.12 full read (8): stored image read — exact bytes + <200ms guard of the one-copy fast path (protected perf guard).
+T3 26.12: no commits (all kept).
