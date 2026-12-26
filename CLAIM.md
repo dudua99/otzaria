@@ -294,3 +294,8 @@ CORRECTION T3 25.12 23:30Z: the T3 lines above for 'cases added on dev 14–18.1
 
 ## RUN T1 26.12 01:52Z (upstream/dev f742cba60)
 CLAIM T1 26.12 01:52Z: full re-read (T3 23:30Z correction: scan-level) of test/plugins/storage/plugin_system_database_install_test.dart test/plugins/models/plugin_install_decision_test.dart test/plugins/declarative/declarative_program_compiler_test.dart test/plugins/storage/plugin_system_database_migration_test.dart — auditing now
+test/plugins/storage/plugin_system_database_install_test.dart | kept | batch ta2-7 (full re-read T1 26.12)
+test/plugins/models/plugin_install_decision_test.dart | kept | batch ta2-7 (full re-read T1 26.12)
+test/plugins/declarative/declarative_program_compiler_test.dart | kept | batch ta2-7 (full re-read T1 26.12)
+test/plugins/storage/plugin_system_database_migration_test.dart | batch ta2-7 (full re-read T1 26.12; 1 dup removed 8b3ed9632 → test/audit-ta2c)
+T1 26.12: group test/audit-ta2c @ 8b3ed9632; test/plugins/storage 136/0/0 → 135/0/0, coverage 2542 = 2542; prbody/ta2c-g-fix READY d03229887 — needs QA qa-ta2c-g (not T1). All T3 scan-level files of ta2 now read in full.
