@@ -23,3 +23,5 @@ heartbeat: 2026-12-27T07:05Z
 - real app fix build: open בראשית 5 textRange, 0 ApplyBookContentRange (dev 9-11 / 2-3); scroll just opened MB@9000: 18 textRange, 136-155 states
 - running: dev build probe (ld/dev2), suites test/text_book -j 2 in /home/user/lrc + /home/user/base
 next: dev numbers, then weak pair if time, VERDICT/BODY (draft in wip load-reader/BODY.md)
+done: prbody/load-reader-fix 7a71a373b (branch perf/reader-loads-load-reader @ 84217ca52, READY)
+at: 2026-12-27T07:28:03Z
