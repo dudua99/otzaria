@@ -21,3 +21,8 @@ wip: wip/fix-load-settings 569643e3c
 - lead: settings page is KeepAlivePage in the main PageView (main_window_screen.dart:4133): after the first visit it stays mounted, so its BlocBuilder<SettingsBloc> without buildWhen rebuild on every setting changed in the reader. Scenario measures font change before vs after a settings visit.
 - running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/loadsettings_test.dart --cpu normal --data real --runs 3 --warm 2 --count-builds --out /root/out/before-normal.tsv
 next: weak run (--cpu weak --runs 2), LOADS.tsv; if hidden settings rebuild is big -> failing count test + fix
+heartbeat: 2026-12-27T15:26:19Z
+- real app normal run 1 (/root/out/before-normal.tsv): history dialog open = 20,546 widgets built, bookmarks 17,913, workspace dialog 36,711, settings open only 1,588. Cause: text_book_screen.dart ModalRoute.of(context) in the BlocConsumer builder post-frame (line ~1125) and in _focusActiveTabSearchField (~665) subscribe every open reader to route changes -> each dialog open AND close rebuilds every reader (TextBookScaffold x15).
+- writes per action are tiny (tab switch 20-76 KB, switch 4-8 KB, dialogs 0-20 KB); settings adds nothing after close (idle = reader idle). font change: hidden settings adds 1,316 of 35,071 widgets (small, no fix)
+- branch perf/reader-dialog-rebuild-load-settings (local /root/br; also pushed as wip/fix-load-settings-branch): test commit + fix (Builder reads the route; lib +14 -3)
+next: related tests branch vs base, then re-measure (after-normal + weak), merge-tree vs open PRs, prbody
