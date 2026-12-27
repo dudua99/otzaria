@@ -1,0 +1,60 @@
+PANSTART pdf.justOpened
+MTXDIAG 67378 0.0->-15872.1 #2 _PdfViewerState._animateTo (package:pdfrx/src/widgets/pdf_viewer.dart:3958) | #3 _PdfViewerState._goToPage (package:pdfrx/src/widgets/pdf_viewer.dart:4067) | #4 _PdfViewerState._updateLayout.<anonymous closure> (package:pdfrx/src/widgets/pdf_viewer.dart:1243) | #5 new Future.microtask.<anonymous closure> (dart:async/future.dart:287) | #6 Zone.runGuarded (dart:async/z
+MTXDIAG 67378 -15872.1->-15885.1 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfBookScreenState._buildPdfViewerParams.<anonymous closure> (package:otzaria/pdf_book/view/pdf_book_screen.dart:1748) | #4 _PdfViewerState._updateLayout.<anonymous closure> (package:pdf
+PANSTART pdf.steady
+PANDIAG 74023 n=1 d=-7.9
+MTXDIAG 74034 -15885.1->-15887.5 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+MTXDIAG 74050 -15887.5->-15890.6 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 74184 n=11 d=-4.0
+MTXDIAG 74275 -15890.6->-15955.2 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 74354 n=21 d=-4.0
+MTXDIAG 74510 -15955.2->-16014.1 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 74525 n=31 d=-4.0
+PANDIAG 74685 n=41 d=-4.0
+MTXDIAG 74745 -16014.1->-16072.9 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 74856 n=51 d=-4.0
+MTXDIAG 74981 -16072.9->-16131.8 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 75028 n=61 d=-4.0
+PANDIAG 75188 n=71 d=-4.0
+MTXDIAG 75217 -16131.8->-16190.9 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 75360 n=81 d=-4.0
+MTXDIAG 75453 -16190.9->-16249.9 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 75532 n=91 d=-4.0
+MTXDIAG 75682 -16249.9->-16301.9 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 75701 n=101 d=-3.9
+PANDIAG 75861 n=111 d=-4.0
+MTXDIAG 75918 -16301.9->-16366.1 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 76032 n=121 d=-4.0
+MTXDIAG 76169 -16366.1->-16428.9 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 76200 n=131 d=-4.0
+PANDIAG 76360 n=141 d=-4.0
+MTXDIAG 76397 -16428.9->-16485.9 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 76524 n=151 d=-4.0
+MTXDIAG 76627 -16485.9->-16543.2 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 76689 n=161 d=-4.0
+PANDIAG 76853 n=171 d=-5.1
+MTXDIAG 76855 -16543.2->-16600.2 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+MTXDIAG 77170 -16600.2->-16636.4 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANSTART pdf.fast
+MTXDIAG 79753 -16636.4->-16641.9 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 79939 n=181 d=23.6
+MTXDIAG 80025 -16641.9->-16503.2 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 80120 n=191 d=24.0
+MTXDIAG 80250 -16503.2->-16167.3 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 80281 n=201 d=24.0
+PANDIAG 80441 n=211 d=24.0
+MTXDIAG 80485 -16167.3->-15815.5 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 80612 n=221 d=24.0
+MTXDIAG 80729 -15815.5->-15448.3 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 80792 n=231 d=24.0
+PANDIAG 80952 n=241 d=24.0
+MTXDIAG 80975 -15448.3->-15079.5 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 81118 n=251 d=24.1
+MTXDIAG 81498 -15079.5->-14316.4 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 81500 n=261 d=26.3
+MTXDIAG 81503 -14316.4->-14289.4 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 81660 n=271 d=24.0
+MTXDIAG 81740 -14289.4->-13979.3 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 81837 n=281 d=24.0
+MTXDIAG 81982 -13979.3->-13569.8 #1 _PdfViewerTransformationController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6117) | #2 PdfViewerController.value= (package:pdfrx/src/widgets/pdf_viewer.dart:6756) | #3 _PdfViewerScrollInteractionDelegatePhysics._applyTranslation (package:pdfrx/src/widgets/scroll_interaction/pdf_viewer_scroll_interaction_delegate_physics.dart:205) | #4 _PdfViewerScrollIn
+PANDIAG 82012 n=291 d=24.0

@@ -1,0 +1,834 @@
+== text.steady: 439 samples, period 500us, {"label":"text.steady","polls":147,"tasksPerSec":1266.6666666666667,"expectedPolls":214,"intervalP50":16.131,"intervalP90":30.346,"intervalMax":44.271,"gaps>50":0,"gaps>100":0,"blockedMsTotal":942.39,
+-- inclusive (app/pdfrx/framework top)
+319	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+313	<anonymous closure>.<anonymous closure> [pan_starvation_probe.dart]
+296	._top [pan_starvation_probe.dart]
+262	ZoneDelegate.run [zone_delegate.dart]
+262	Zone.runGuarded [zone.dart]
+155	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback [binding.dart]
+154	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame [binding.dart]
+154	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame [binding.dart]
+151	PlatformDispatcher._drawFrame [platform_dispatcher.dart]
+151	dart.ui._invoke [hooks.dart]
+151	dart.ui._drawFrame [hooks.dart]
+120	_MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame [binding.dart]
+120	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback [binding.dart]
+118	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame [binding.dart]
+116	_RawReceivePort._handleMessage [isolate_patch.dart]
+112	_Timer._handleMessage [timer_impl.dart]
+111	bindCallbackGuarded.<anonymous closure> [zone.dart]
+91	_Timer._runTimers [timer_impl.dart]
+82	_createTimer.<anonymous closure> [timer_patch.dart]
+79	PipelineOwner.flushSemantics [object.dart]
+79	bindCallback.<anonymous closure> [zone.dart]
+64	pan.tick [pan_starvation_probe.dart]
+51	ZoneDelegate.runUnary [zone_delegate.dart]
+46	Zone.runUnaryGuarded [zone.dart]
+40	dart.async._startMicrotaskLoop [schedule_microtask.dart]
+40	dart.async._microtaskLoop [schedule_microtask.dart]
+33	dart.ui._beginFrame [hooks.dart]
+32	Element.updateChild [framework.dart]
+32	ComponentElement.performRebuild [framework.dart]
+32	StatefulElement.performRebuild [framework.dart]
+32	Element.rebuild [framework.dart]
+32	paint.<anonymous closure> [proxy_box.dart]
+32	PlatformDispatcher._beginFrame [platform_dispatcher.dart]
+31	dart.ui._invoke1 [hooks.dart]
+29	PaintingContext.paintChild [object.dart]
+29	RenderObject._paintWithContext [object.dart]
+29	_MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint [proxy_box.dart]
+28	PaintingContext.pushLayer [object.dart]
+28	RenderShiftedBox.paint [shifted_box.dart]
+28	_MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+28	RenderFlex.paint [flex.dart]
+28	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame [binding.dart]
+28	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame [binding.dart]
+28	SemanticsOwner.sendSemanticsUpdate [semantics.dart]
+27	PaintingContext.pushClipRect [object.dart]
+26	_MixinApplication225&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+26	RenderCustomMultiChildLayoutBox.paint [custom_layout.dart]
+25	RenderObject.layout [object.dart]
+25	PaintingContext.pushClipRRect [object.dart]
+25	_RenderInkFeatures.paint [material.dart]
+25	RenderClipRect.paint [proxy_box.dart]
+25	RenderPhysicalModel.paint [proxy_box.dart]
+25	_RenderLayoutBuilder.paint [layout_builder.dart]
+24	RenderObject._layoutWithoutResize [object.dart]
+24	PipelineOwner.flushLayout [object.dart]
+24	_MixinApplication67&BindingBase&GestureBinding.handlePointerEvent [binding.dart]
+23	ChildLayoutHelper.layoutChild [layout_helper.dart]
+22	StatefulElement.update [framework.dart]
+22	SingleChildRenderObjectElement.update [framework.dart]
+22	RenderFlex.performLayout [flex.dart]
+22	RenderFlex._computeSizes [flex.dart]
+22	_MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.performLayout [proxy_box.dart]
+22	_RenderLayoutBuilder.performLayout [layout_builder.dart]
+21	StatelessElement.update [framework.dart]
+20	MultiSelectableSelectionContainerDelegate._updateSelectables [selectable_region.dart]
+20	_scheduleSelectableUpdate.runScheduledTask [selectable_region.dart]
+20	_Timer._queueFromTimeoutEvent [timer_impl.dart]
+19	ProxyElement.update [framework.dart]
+19	StatelessElement.build [framework.dart]
+19	MultiChildRenderObjectElement.update [framework.dart]
+19	Element.updateChildren [framework.dart]
+19	RenderSuperSliverList._performLayoutInner [render_object.dart]
+19	ExtentManager.performLayout [extent_manager.dart]
+19	RenderViewportBase.layoutChildSequence [viewport.dart]
+19	_performLayoutInner._performLayoutInner [render_object.dart]
+19	RenderSliverPadding.performLayout [sliver_padding.dart]
+19	RenderSuperSliverList.performLayout [render_object.dart]
+19	RenderViewport._attemptLayout [viewport.dart]
+19	RenderSuperSliverList.layout [render_object.dart]
+19	RenderSliverEdgeInsetsPadding.performLayout [sliver_padding.dart]
+-- chains
+17	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7
+16	_EventHandler._timerMillisecondClock < _timerMillisecondClock._timerMillisecondClock
+15	
+15	pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+14	_RegExp._ExecuteMatch < _RegExp.hasMatch < .hasNikud < TextBookLoaded._rangeHasNikud < contentHasNikud.<anonymous closure> < ListBase.any < TextBookLoaded.contentHasNikud < _TextBookViewerBlocState._buildDisplayOrderActions < <anonymous closure>.<anonymous closure> < Consumer.buildWithChild < SingleChildStatelessWidget.build < StatelessElement.build < SingleChildStatelessElement.build < ComponentElement.performRebuild < Element.rebuild < StatelessElement.update < Element.updateChild < ComponentElement.performRebuild < StatefulElement.performRebuild < Element.rebuild < StatefulElement.update < 
+13	FlutterView.__updateSemantics$Method$FfiNative < FlutterView._updateSemantics < FlutterView.updateSemantics < RenderView.updateSemantics < pipelineOwner.<anonymous closure> < SemanticsOwner.sendSemanticsUpdate < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBa
+11	_GrowableList._allocateData < _GrowableList._grow < _GrowableList._growToNextCapacity < _GrowableList.add < RenderObject.getTransformTo < _SelectionContainerState.getTransformTo < MultiSelectableSelectionContainerDelegate._compareScreenOrder < MultiSelectableSelectionContainerDelegate._flushAdditions < MultiSelectableSelectionContainerDelegate._updateSelectables < _scheduleSelectableUpdate.runScheduledTask < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous
+7	_NativeSemanticsUpdateBuilder.__updateNode$Method$FfiNative < _NativeSemanticsUpdateBuilder._updateNode < _NativeSemanticsUpdateBuilder.updateNode < SemanticsNode._addToUpdate < SemanticsOwner.sendSemanticsUpdate < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&Bindin
+6	.__munmap
+6	dart.developer._reportTaskEvent < _AsyncBlock._start < TimelineTask.start < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+5	_EventHandler._sendData < _sendData._sendData
+5	_main.<anonymous closure> < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+5	SemanticsNode.getSemanticsData < SemanticsNode._addToUpdate < SemanticsOwner.sendSemanticsUpdate < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersis
+4	_Smi.toString < _StringBase._interpolate < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+3	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < .stripInlineNotes < .visibleReadingCharCount < ._countChunks < ReadingExtentEstimates._refresh < ReadingExtentEstimates.refresh < _scheduleRefresh.<anonymous closure> < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < da
+3	Uint32List.Uint32List < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._init < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._rehash < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.add < __Set&_LinkedHashBase&SetMixin.addAll < _Set.addAll < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBindi
+3	_RenderObjectSemantics.parent < _RenderObjectSemantics.isRoot < _RenderObjectSemantics.parentDataDirty < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handle
+3	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+3	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < _MixinApplication67&BindingBase&GestureBinding._handlePointerEventImmediately < _MixinApplication67&BindingBase&GestureBinding.handlePointerEvent < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+3	_GrowableList.iterator < _MixinApplication67&BindingBase&GestureBinding.dispatchEvent < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.dispatchEvent < _MixinApplication67&BindingBase&GestureBinding._handlePointerEventImmediately < _MixinApplication67&BindingBase&GestureBinding.handlePointerEvent < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+3	TimelineTask.start < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+3	_NativeParagraph.__paint$Method$FfiNative < _NativeParagraph._paint < _NativeCanvas.drawParagraph < TextPainter.paint < RenderParagraph.paint < RenderObject._paintWithContext < PaintingContext.paintChild < RenderShiftedBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplicati
+3	_NativeParagraph.__paint$Method$FfiNative < _NativeParagraph._paint < _NativeCanvas.drawParagraph < TextPainter.paint < RenderParagraph.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _RenderLayoutBuilder.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint < RenderFlex.paint < RenderObject._paintWithContext < 
+3	ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < _BufferingStreamSubscription._sendData < _DelayedData.perform < _PendingEvents.handleNext < schedule.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+3	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.values < _Resampler.stop < _MixinApplication67&BindingBase&GestureBinding.handlePointerEvent < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+-- exclusive
+17	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+17	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+15	_RegExp._ExecuteMatch [regexp_patch.dart]
+15	pan.tick [pan_starvation_probe.dart]
+15	_GrowableList._allocateData [growable_array.dart]
+13	FlutterView.__updateSemantics$Method$FfiNative [window.dart]
+7	Uint32List.Uint32List [typed_data_patch.dart]
+7	_NativeSemanticsUpdateBuilder.__updateNode$Method$FfiNative [semantics.dart]
+7	dart.developer._reportTaskEvent [timeline.dart]
+7	_NativeParagraph.__paint$Method$FfiNative [text.dart]
+6	.__munmap []
+6	Float64List.Float64List [typed_data_patch.dart]
+6	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+5	_EventHandler._sendData [eventhandler_patch.dart]
+5	_main.<anonymous closure> [pan_starvation_probe.dart]
+5	SemanticsNode.getSemanticsData [semantics.dart]
+4	bindCallback.<anonymous closure> [zone.dart]
+4	Offset.& [geometry.dart]
+4	_GrowableList._grow [growable_array.dart]
+4	_GrowableList.iterator [growable_array.dart]
+4	_Smi.toString [integers.dart]
+3	SemanticsFlags._initSemanticsFlags [semantics.dart]
+3	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]= [dart:_compact_hash]
+3	_StringBase.indexOf [string_patch.dart]
+3	_StringBase._substringMatches [string_patch.dart]
+3	Offset.dy [geometry.dart]
+3	_createTimer.<anonymous closure> [timer_patch.dart]
+3	_MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+3	_RenderObjectSemantics.parent [object.dart]
+3	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame [binding.dart]
+== text.steady: 253 samples, period 500us, {"label":"text.steady","polls":151,"tasksPerSec":1042.6666666666667,"expectedPolls":214,"intervalP50":16.051,"intervalP90":31.928,"intervalMax":43.572,"gaps>50":0,"gaps>100":0,"blockedMsTotal":892.288
+-- inclusive (app/pdfrx/framework top)
+173	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+165	<anonymous closure>.<anonymous closure> [pan_starvation_probe.dart]
+157	._top [pan_starvation_probe.dart]
+140	ZoneDelegate.run [zone_delegate.dart]
+140	Zone.runGuarded [zone.dart]
+101	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback [binding.dart]
+100	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame [binding.dart]
+100	dart.ui._invoke [hooks.dart]
+100	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame [binding.dart]
+100	dart.ui._drawFrame [hooks.dart]
+100	PlatformDispatcher._drawFrame [platform_dispatcher.dart]
+75	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame [binding.dart]
+75	_MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame [binding.dart]
+75	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback [binding.dart]
+63	_RawReceivePort._handleMessage [isolate_patch.dart]
+61	_Timer._handleMessage [timer_impl.dart]
+54	PipelineOwner.flushSemantics [object.dart]
+41	_Timer._runTimers [timer_impl.dart]
+40	bindCallbackGuarded.<anonymous closure> [zone.dart]
+32	_createTimer.<anonymous closure> [timer_patch.dart]
+31	bindCallback.<anonymous closure> [zone.dart]
+28	Zone.runUnaryGuarded [zone.dart]
+26	SemanticsOwner.sendSemanticsUpdate [semantics.dart]
+24	ZoneDelegate.runUnary [zone_delegate.dart]
+24	pan.tick [pan_starvation_probe.dart]
+20	dart.ui._beginFrame [hooks.dart]
+19	_Timer._queueFromTimeoutEvent [timer_impl.dart]
+18	SemanticsNode._addToUpdate [semantics.dart]
+18	PlatformDispatcher._beginFrame [platform_dispatcher.dart]
+17	dart.ui._invoke1 [hooks.dart]
+17	paint.<anonymous closure> [proxy_box.dart]
+16	_GrowableList.add [growable_array.dart]
+16	dart.async._microtaskLoop [schedule_microtask.dart]
+16	dart.async._startMicrotaskLoop [schedule_microtask.dart]
+14	MultiSelectableSelectionContainerDelegate._updateSelectables [selectable_region.dart]
+14	MultiSelectableSelectionContainerDelegate._flushAdditions [selectable_region.dart]
+14	RenderObject.getTransformTo [object.dart]
+14	MultiSelectableSelectionContainerDelegate._compareScreenOrder [selectable_region.dart]
+14	_scheduleSelectableUpdate.runScheduledTask [selectable_region.dart]
+14	PaintingContext.pushLayer [object.dart]
+14	PaintingContext.paintChild [object.dart]
+14	RenderObject._paintWithContext [object.dart]
+14	_MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint [proxy_box.dart]
+14	RenderShiftedBox.paint [shifted_box.dart]
+14	_MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+14	RenderFlex.paint [flex.dart]
+14	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+14	_timerMillisecondClock._timerMillisecondClock [eventhandler_patch.dart]
+13	RenderSuperSliverList._performLayoutInner [render_object.dart]
+13	ExtentManager.performLayout [extent_manager.dart]
+13	_performLayoutInner._performLayoutInner [render_object.dart]
+13	RenderSliverPadding.performLayout [sliver_padding.dart]
+13	RenderSuperSliverList.performLayout [render_object.dart]
+13	RenderSliverEdgeInsetsPadding.performLayout [sliver_padding.dart]
+13	RenderSuperSliverList.layout [render_object.dart]
+13	RenderObject.layout [object.dart]
+13	_SelectionContainerState.getTransformTo [selection_container.dart]
+13	defaultHitTestChildren.<anonymous closure> [box.dart]
+13	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame [binding.dart]
+13	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame [binding.dart]
+13	PaintingContext.pushClipRect [object.dart]
+13	_GrowableList._allocateData [growable_array.dart]
+13	_GrowableList._growToNextCapacity [growable_array.dart]
+13	_GrowableList._grow [growable_array.dart]
+12	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+12	RenderViewportBase.layoutChildSequence [viewport.dart]
+12	RenderViewport._attemptLayout [viewport.dart]
+12	PipelineOwner.flushLayout [object.dart]
+12	RenderObject._layoutWithoutResize [object.dart]
+12	RenderViewport.performLayout [viewport.dart]
+12	PaintingContext.pushClipRRect [object.dart]
+12	_MixinApplication225&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+12	_RenderInkFeatures.paint [material.dart]
+12	RenderClipRect.paint [proxy_box.dart]
+12	RenderPhysicalModel.paint [proxy_box.dart]
+12	RenderCustomMultiChildLayoutBox.paint [custom_layout.dart]
+12	_scheduleItemPositionsUpdate.<anonymous closure> [render_object.dart]
+11	RenderDecoratedBox.paint [proxy_box.dart]
+11	_RenderLayoutBuilder.paint [layout_builder.dart]
+10	RenderSliverMultiBoxAdaptor.insertAndLayoutChild [sliver_multi_box_adaptor.dart]
+-- chains
+14	_EventHandler._timerMillisecondClock < _timerMillisecondClock._timerMillisecondClock
+12	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7
+10	_NativeSemanticsUpdateBuilder.__updateNode$Method$FfiNative < _NativeSemanticsUpdateBuilder._updateNode < _NativeSemanticsUpdateBuilder.updateNode < SemanticsNode._addToUpdate < SemanticsOwner.sendSemanticsUpdate < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&Bindin
+8	FlutterView.__updateSemantics$Method$FfiNative < FlutterView._updateSemantics < FlutterView.updateSemantics < RenderView.updateSemantics < pipelineOwner.<anonymous closure> < SemanticsOwner.sendSemanticsUpdate < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBa
+8	
+8	dart.developer._reportTaskEvent < _AsyncBlock._start < TimelineTask.start < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+6	_EventHandler._sendData < _sendData._sendData
+5	zoneSpec.<anonymous closure>
+5	SemanticsNode.getSemanticsData < SemanticsNode._addToUpdate < SemanticsOwner.sendSemanticsUpdate < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersis
+4	_NativeParagraph.__paint$Method$FfiNative < _NativeParagraph._paint < _NativeCanvas.drawParagraph < TextPainter.paint < RenderParagraph.paint < RenderObject._paintWithContext < PaintingContext.paintChild < RenderShiftedBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplicati
+4	_GrowableList._allocateData < _GrowableList._grow < _GrowableList._growToNextCapacity < _GrowableList.add < RenderObject.getTransformTo < _SelectionContainerState.getTransformTo < MultiSelectableSelectionContainerDelegate._compareScreenOrder < MultiSelectableSelectionContainerDelegate._flushAdditions < MultiSelectableSelectionContainerDelegate._updateSelectables < _scheduleSelectableUpdate.runScheduledTask < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous
+3	zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+3	_NativePath.__shift$Method$FfiNative < _NativePath._shift < _NativePath.shift < RenderPhysicalShape.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < RenderShiftedBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < RenderShiftedBox.paint < RenderObject._paintWithCon
+3	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xee1be2
+3	_Smi.toString < _StringBase._interpolate < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+3	_main.<anonymous closure> < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+3	.__munmap
+2	TextBookLoaded.props < Equatable.== < BlocBase.emit < Bloc.emit < <anonymous closure>.onEmit < _Emitter.call < TextBookBloc._onUpdateVisibleIndecies < <anonymous closure>.handleEvent < on.<anonymous closure> < _MapStream._handleData < _ForwardingStreamSubscription._handleData < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < CastStreamSubscription._onData < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < _BufferingStreamSubscription._sendData < _BufferingStreamSubscription._add < _
+2	pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+2	_GrowableList._allocateData < _GrowableList._grow < _GrowableList._growToNextCapacity < _GrowableList.add < RenderObject.getTransformTo < _SelectionContainerState.getTransformTo < MultiSelectableSelectionContainerDelegate._compareScreenOrder < MultiSelectableSelectionContainerDelegate._flushAdditions < MultiSelectableSelectionContainerDelegate._updateSelectables < _scheduleSelectableUpdate.runScheduledTask < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame < _MixinApplication68
+2	_Array.first < _main.<anonymous closure> < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+2	_RenderObjectSemantics.parent < _RenderObjectSemantics.isRoot < _RenderObjectSemantics.parentDataDirty < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handle
+2	_NativeParagraph._layout < _NativeParagraph.layout < TextPainter.layout < RenderParagraph._layoutTextWithConstraints < RenderParagraph.performLayout < _RenderSelectionFillParagraph.performLayout < RenderObject.layout < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.performLayout < RenderObject.layout < RenderConstrainedBox.performLayout < RenderObject.layout < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.performLayout < RenderObject.layout < RenderPadding.performLayout < RenderObject.layout < _MixinApplication7&RenderBox&RenderObjectW
+2	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xf6058d
+2	FlutterView.__render$Method$FfiNative < FlutterView._render < FlutterView.render < RenderView.compositeFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback < _MixinApplication68&BindingBas
+-- exclusive
+14	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+13	_GrowableList._allocateData [growable_array.dart]
+12	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+10	dart.developer._reportTaskEvent [timeline.dart]
+10	_NativeSemanticsUpdateBuilder.__updateNode$Method$FfiNative [semantics.dart]
+8	FlutterView.__updateSemantics$Method$FfiNative [window.dart]
+8	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+6	_EventHandler._sendData [eventhandler_patch.dart]
+5	_NativeParagraph.__paint$Method$FfiNative [text.dart]
+5	SemanticsNode.getSemanticsData [semantics.dart]
+3	_GrowableList.add [growable_array.dart]
+3	Uint32List.Uint32List [typed_data_patch.dart]
+3	_NativePath.__shift$Method$FfiNative [painting.dart]
+3	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xee1be2 []
+3	_Smi.toString [integers.dart]
+3	_main.<anonymous closure> [pan_starvation_probe.dart]
+3	.__munmap []
+2	RenderBox.applyPaintTransform [box.dart]
+2	TextBookLoaded.props [text_book_state.dart]
+2	pan.tick [pan_starvation_probe.dart]
+2	_Array.first [array.dart]
+2	_GrowableList.elementAt [growable_array.dart]
+2	_RenderObjectSemantics.parent [object.dart]
+2	_lineRect.visit [reader_line_render.dart]
+2	_NativeParagraph._layout [text.dart]
+2	_OneByteString._allocate [string_patch.dart]
+2	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xf6058d []
+2	FlutterView.__render$Method$FfiNative [window.dart]
+2	RenderSuperSliverList.applyPaintTransform [render_object.dart]
+2	PaintingContext.paintChild [object.dart]
+== pdf.justOpened: 190 samples, period 500us, {"label":"pdf.justOpened","polls":98,"tasksPerSec":182.5,"expectedPolls":142,"intervalP50":16.091,"intervalP90":31.972,"intervalMax":42.921,"gaps>50":0,"gaps>100":0,"blockedMsTotal":639.9629999999997,
+-- inclusive (app/pdfrx/framework top)
+114	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+112	<anonymous closure>.<anonymous closure> [pan_starvation_probe.dart]
+107	._top [pan_starvation_probe.dart]
+89	ZoneDelegate.run [zone_delegate.dart]
+89	Zone.runGuarded [zone.dart]
+64	_RawReceivePort._handleMessage [isolate_patch.dart]
+63	_MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame [binding.dart]
+62	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame [binding.dart]
+62	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback [binding.dart]
+62	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback [binding.dart]
+62	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame [binding.dart]
+61	PlatformDispatcher._drawFrame [platform_dispatcher.dart]
+61	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame [binding.dart]
+61	dart.ui._invoke [hooks.dart]
+61	dart.ui._drawFrame [hooks.dart]
+55	_Timer._handleMessage [timer_impl.dart]
+32	_Timer._runTimers [timer_impl.dart]
+28	bindCallback.<anonymous closure> [zone.dart]
+28	_createTimer.<anonymous closure> [timer_patch.dart]
+27	bindCallbackGuarded.<anonymous closure> [zone.dart]
+26	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+25	PaintingContext.paintChild [object.dart]
+25	RenderObject._paintWithContext [object.dart]
+25	_MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint [proxy_box.dart]
+25	PipelineOwner.flushSemantics [object.dart]
+24	_MixinApplication264&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+24	_RenderLayoutBuilder.paint [layout_builder.dart]
+24	RenderStack.paintStack [stack.dart]
+24	RenderStack.paint [stack.dart]
+24	PaintingContext._repaintCompositedChild [object.dart]
+24	PipelineOwner.flushPaint [object.dart]
+24	PaintingContext.repaintCompositedChild [object.dart]
+23	Zone.runUnaryGuarded [zone.dart]
+23	ZoneDelegate.runUnary [zone_delegate.dart]
+23	_Timer._queueFromTimeoutEvent [timer_impl.dart]
+22	pan.tick [pan_starvation_probe.dart]
+21	RenderShiftedBox.paint [shifted_box.dart]
+20	PaintingContext.pushClipRect [object.dart]
+20	RenderClipRect.paint [proxy_box.dart]
+18	PaintingContext.pushLayer [object.dart]
+18	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+18	_timerMillisecondClock._timerMillisecondClock [eventhandler_patch.dart]
+16	PaintingContext.pushClipRRect [object.dart]
+16	RenderClipRRect.paint [proxy_box.dart]
+16	PlatformDispatcher._beginFrame [platform_dispatcher.dart]
+16	dart.ui._beginFrame [hooks.dart]
+16	dart.ui._invoke1 [hooks.dart]
+16	RenderTabContentBoundary.paint [tab_drag_preview.dart]
+15	RenderFlex.paint [flex.dart]
+15	_MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+13	RenderPhysicalModel.paint [proxy_box.dart]
+12	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame [binding.dart]
+12	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame [binding.dart]
+11	_RenderObjectSemantics.updateChildren [object.dart]
+11	_RenderObjectSemantics._collectChildMergeUpAndSiblingGroup [object.dart]
+10	RenderObject._layoutWithoutResize [object.dart]
+10	PipelineOwner.flushLayout [object.dart]
+10	paint.<anonymous closure> [proxy_box.dart]
+9	invokeLayoutCallback.<anonymous closure> [object.dart]
+9	PipelineOwner._enableMutationsToDirtySubtrees [object.dart]
+9	_rebuildWithConstraints._rebuildWithConstraints [layout_builder.dart]
+9	RenderObject.invokeLayoutCallback [object.dart]
+9	_LayoutBuilderElement._rebuildWithConstraints [layout_builder.dart]
+9	BuildOwner.buildScope [framework.dart]
+9	runLayoutCallback.<anonymous closure> [object.dart]
+9	_RenderLayoutBuilder.performLayout [layout_builder.dart]
+9	_MixinApplication94&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutCallbackMixin.runLayoutCallback [object.dart]
+9	_MixinApplication95&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutCallbackMixin&RenderAbstractLayoutBuilderMixin.layoutCallback [layout_builder.dart]
+9	_MixinApplication225&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+9	_RenderInkFeatures.paint [material.dart]
+9	_RenderTopBarLayout.paint [app_top_bar.dart]
+9	RenderCustomMultiChildLayoutBox.paint [custom_layout.dart]
+8	Element.updateChild [framework.dart]
+8	ComponentElement.performRebuild [framework.dart]
+8	Element.rebuild [framework.dart]
+8	StatefulElement.update [framework.dart]
+8	_RenderObjectSemantics._didUpdateParentData [object.dart]
+8	_MixinApplication67&BindingBase&GestureBinding.handlePointerEvent [binding.dart]
+8	_MixinApplication67&BindingBase&GestureBinding._handlePointerEventImmediately [binding.dart]
+7	StatefulElement.performRebuild [framework.dart]
+-- chains
+26	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7
+18	_EventHandler._timerMillisecondClock < _timerMillisecondClock._timerMillisecondClock
+9	pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+6	
+3	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.add < __Set&_LinkedHashBase&SetMixin.addAll < _Set.addAll < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame 
+3	.__munmap
+3	ImmutableBuffer.__init$Method$FfiNative < ImmutableBuffer._init < fromUint8List.<anonymous closure> < dart.ui._futurize < ImmutableBuffer.fromUint8List < .PdfImageExt.createImage < .PdfPageExt.renderForDisplay < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top <
+3	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+3	dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+3	dart.developer._reportTaskEvent < _AsyncBlock._start < TimelineTask.start < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+2	_RenderObjectSemantics.parent < _RenderObjectSemantics.isRoot < _RenderObjectSemantics.parentDataDirty < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handle
+2	RawTooltipState._handleGlobalPointerEvent < PointerRouter._dispatch < _dispatchEventToRoutes.<anonymous closure> < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.forEach < PointerRouter._dispatchEventToRoutes < PointerRouter.route < _MixinApplication67&BindingBase&GestureBinding.handleEvent < _MixinApplication67&BindingBase&GestureBinding.dispatchEvent < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.dispatchEvent < _MixinApplication67&BindingBase&GestureBinding._handlePoi
+2	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < _MixinApplication67&BindingBase&GestureBinding._handlePointerEventImmediately < _MixinApplication67&BindingBase&GestureBinding.handlePointerEvent < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+2	PdfViewerController._state < PdfViewerController.visibleRect < _main.<anonymous closure> < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+2	zoneSpec.<anonymous closure>
+2	_NativeCanvas.__drawRRect$Method$FfiNative < _NativeCanvas._drawRRect < _NativeCanvas.drawRRect < RenderPhysicalModel.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < Pai
+2	_EventHandler._sendData < _sendData._sendData
+2	dart.async._rootScheduleMicrotask < _IOService._forwardResponse < _receivePort.<anonymous closure>
+2	_NativeCanvas.__drawShadow$Method$FfiNative < _NativeCanvas._drawShadow < _NativeCanvas.drawShadow < RenderPhysicalModel.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < PaintingContext.pushLayer < PaintingContext.pushClipRect < RenderClipRect.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint < RenderFlex.paint < RenderObject._paintWithContext < PaintingContext.paintChi
+2	_NativePictureRecorder.__endRecording$Method$FfiNative < _NativePictureRecorder._endRecording < _NativePictureRecorder.endRecording < PaintingContext.stopRecordingIfNeeded < PaintingContext.pushLayer < PaintingContext.pushClipRect < RenderClipRect.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint < RenderFlex.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject
+1	_StreamController.close < _StreamController._recordCancel < _ControllerSubscription._onCancel < _BufferingStreamSubscription._cancel < _BufferingStreamSubscription.cancel < dart.async._cancelAndValue < first.<anonymous closure> < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < _BufferingStreamSubscription._sendData < _BufferingStreamSubscription._add < _SyncStreamController._sendData < _StreamController._add < _StreamController.add
+1	_BufferingStreamSubscription._sendData < _BufferingStreamSubscription._add < _SyncStreamController._sendData < _StreamController._add < _StreamController.add
+1	_StringBase._concatRangeNative < _StringBase._concatRange < StringBuffer.toString < _GrowableList._joinWithSeparator < _GrowableList.join < ShortcutHelper.normalizeShortcut < ShortcutValidator._normalizedShortcutValue < ShortcutValidator.getShortcutValue < .pdfReadingShortcutBindings < _PdfBookScreenState._configurableBindings < _PdfBookScreenState._buildShortcutScope < _buildContent.<anonymous closure> < BlocBuilder.build < _BlocBuilderBaseState.build < StatefulElement.build < ComponentElement.performRebuild < StatefulElement.performRebuild < Element.rebuild < StatefulElement.update < Element
+1	State._widget= < StatefulElement.update < Element.updateChild < ComponentElement.performRebuild < StatefulElement.performRebuild < Element.rebuild < StatefulElement.update < Element.updateChild < ComponentElement.performRebuild < Element.rebuild < StatelessElement.update < Element.updateChild < SingleChildRenderObjectElement.update < Element.updateChild < ComponentElement.performRebuild < Element.rebuild < ProxyElement.update < _InheritedNotifierElement.update < Element.updateChild < ComponentElement.performRebuild < StatefulElement.performRebuild < Element.rebuild < StatefulElement.update < E
+1	CustomPaint.updateRenderObject < RenderObjectElement._performRebuild < RenderObjectElement.update < SingleChildRenderObjectElement.update < Element.updateChild < ComponentElement.performRebuild < Element.rebuild < StatelessElement.update < Element.updateChild < SingleChildRenderObjectElement.update < Element.updateChild < ComponentElement.performRebuild < StatefulElement.performRebuild < Element.rebuild < StatefulElement.update < Element.updateChild < ComponentElement.performRebuild < StatefulElement.performRebuild < Element.rebuild < StatefulElement.update < Element.updateChild < SingleChildR
+-- exclusive
+26	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+18	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+9	pan.tick [pan_starvation_probe.dart]
+6	_GrowableList._allocateData [growable_array.dart]
+4	Zone.runUnaryGuarded [zone.dart]
+4	dart.developer._reportTaskEvent [timeline.dart]
+3	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add [dart:_compact_hash]
+3	.__munmap []
+3	ImmutableBuffer.__init$Method$FfiNative [painting.dart]
+3	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame [binding.dart]
+3	Uint32List.Uint32List [typed_data_patch.dart]
+3	_NativePictureRecorder.__endRecording$Method$FfiNative [painting.dart]
+2	Map.Map._fromLiteral [map_patch.dart]
+2	_Closure._computeHash [function.dart]
+2	_RenderObjectSemantics.parent [object.dart]
+2	RawTooltipState._handleGlobalPointerEvent [raw_tooltip.dart]
+2	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData [dart:_compact_hash]
+2	PdfViewerController._state [pdf_viewer.dart]
+2	_RawReceivePort._handleMessage [isolate_patch.dart]
+2	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+2	_NativeCanvas.__drawRRect$Method$FfiNative [painting.dart]
+2	_EventHandler._sendData [eventhandler_patch.dart]
+2	_NativeCanvas.__drawShadow$Method$FfiNative [painting.dart]
+1	_StreamController.close [stream_controller.dart]
+1	_StringBase._concatRangeNative [string_patch.dart]
+1	State._widget= [framework.dart]
+1	CustomPaint.updateRenderObject [basic.dart]
+1	_HashSet.add [collection_patch.dart]
+1	_NativeParagraph._layout [text.dart]
+1	_NativePath._arcToPoint [painting.dart]
+== pdf.steady: 198 samples, period 500us, {"label":"pdf.steady","polls":145,"tasksPerSec":97.33333333333333,"expectedPolls":214,"intervalP50":16.044,"intervalP90":34.965,"intervalMax":47.972,"gaps>50":0,"gaps>100":0,"blockedMsTotal":975.46099
+-- inclusive (app/pdfrx/framework top)
+93	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+91	<anonymous closure>.<anonymous closure> [pan_starvation_probe.dart]
+88	._top [pan_starvation_probe.dart]
+83	ZoneDelegate.run [zone_delegate.dart]
+83	Zone.runGuarded [zone.dart]
+63	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback [binding.dart]
+62	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame [binding.dart]
+62	dart.ui._invoke [hooks.dart]
+62	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame [binding.dart]
+62	dart.ui._drawFrame [hooks.dart]
+62	PlatformDispatcher._drawFrame [platform_dispatcher.dart]
+59	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+58	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame [binding.dart]
+58	_MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame [binding.dart]
+58	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback [binding.dart]
+45	_RawReceivePort._handleMessage [isolate_patch.dart]
+43	_Timer._handleMessage [timer_impl.dart]
+34	_Timer._runTimers [timer_impl.dart]
+26	PaintingContext.paintChild [object.dart]
+26	RenderObject._paintWithContext [object.dart]
+26	_MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint [proxy_box.dart]
+24	_MixinApplication264&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+24	RenderStack.paintStack [stack.dart]
+24	RenderStack.paint [stack.dart]
+23	PaintingContext._repaintCompositedChild [object.dart]
+23	PaintingContext.repaintCompositedChild [object.dart]
+23	PipelineOwner.flushPaint [object.dart]
+21	bindCallbackGuarded.<anonymous closure> [zone.dart]
+21	PaintingContext.pushClipRect [object.dart]
+21	RenderClipRect.paint [proxy_box.dart]
+21	_RenderLayoutBuilder.paint [layout_builder.dart]
+21	RenderShiftedBox.paint [shifted_box.dart]
+19	bindCallback.<anonymous closure> [zone.dart]
+19	_createTimer.<anonymous closure> [timer_patch.dart]
+19	_MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+19	RenderFlex.paint [flex.dart]
+16	pan.tick [pan_starvation_probe.dart]
+15	PipelineOwner.flushSemantics [object.dart]
+15	_Timer._scheduleWakeup [timer_impl.dart]
+15	_sendData._sendData [eventhandler_patch.dart]
+15	_EventHandler._sendData [eventhandler_patch.dart]
+15	_Timer._notifyEventHandler [timer_impl.dart]
+13	defaultHitTestChildren.<anonymous closure> [box.dart]
+12	PaintingContext.pushLayer [object.dart]
+11	_RenderColoredBox.paint [basic.dart]
+11	RenderView.compositeFrame [view.dart]
+11	PaintingContext.pushClipRRect [object.dart]
+10	RenderCustomPaint.paint [custom_paint.dart]
+10	paint.<anonymous closure> [proxy_box.dart]
+9	ClipContext.clipRectAndPaint [clip.dart]
+9	ClipContext._clipAndPaint [clip.dart]
+9	RenderObject.invokeLayoutCallback [object.dart]
+9	PipelineOwner._enableMutationsToDirtySubtrees [object.dart]
+9	invokeLayoutCallback.<anonymous closure> [object.dart]
+9	_rebuildWithConstraints._rebuildWithConstraints [layout_builder.dart]
+9	_LayoutBuilderElement._rebuildWithConstraints [layout_builder.dart]
+9	_rebuildWithConstraints.updateChildCallback [layout_builder.dart]
+9	BuildOwner.buildScope [framework.dart]
+9	_RenderLayoutBuilder.performLayout [layout_builder.dart]
+9	PipelineOwner.flushLayout [object.dart]
+9	RenderObject._layoutWithoutResize [object.dart]
+9	_MixinApplication94&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutCallbackMixin.runLayoutCallback [object.dart]
+9	runLayoutCallback.<anonymous closure> [object.dart]
+9	_MixinApplication95&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutCallbackMixin&RenderAbstractLayoutBuilderMixin.layoutCallback [layout_builder.dart]
+9	RenderClipRRect.paint [proxy_box.dart]
+9	_Timer._queueFromTimeoutEvent [timer_impl.dart]
+8	ZoneDelegate.runUnary [zone_delegate.dart]
+8	pushClipRect.<anonymous closure> [object.dart]
+8	_CustomPainter.paint [pdf_viewer.dart]
+8	RenderTransform.paint [proxy_box.dart]
+8	RenderCustomPaint._paintWithPainter [custom_paint.dart]
+8	_PdfViewerState._paintPages [pdf_viewer.dart]
+8	PaintingContext.pushTransform [object.dart]
+8	_RenderObjectSemantics.updateChildren [object.dart]
+8	RenderTabContentBoundary.paint [tab_drag_preview.dart]
+8	_MixinApplication225&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+8	_RenderInkFeatures.paint [material.dart]
+8	RenderPhysicalModel.paint [proxy_box.dart]
+8	RenderCustomMultiChildLayoutBox.paint [custom_layout.dart]
+7	_MixinApplication67&BindingBase&GestureBinding.handlePointerEvent [binding.dart]
+-- chains
+59	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7
+15	_EventHandler._sendData < _sendData._sendData
+6	FlutterView.__render$Method$FfiNative < FlutterView._render < FlutterView.render < RenderView.compositeFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback < _MixinApplication68&BindingBas
+4	pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+4	
+4	_EventHandler._timerMillisecondClock < _timerMillisecondClock._timerMillisecondClock
+3	dart.developer._reportTaskEvent < _AsyncBlock._start < TimelineTask.start < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+2	_GrowableList.elementAt < ListIterator.moveNext < _MixinApplication67&BindingBase&GestureBinding.dispatchEvent < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.dispatchEvent < _MixinApplication67&BindingBase&GestureBinding._handlePointerEventImmediately < _MixinApplication67&BindingBase&GestureBinding.handlePointerEvent < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anon
+2	_ByteDataView._ByteDataView._ < ByteData.ByteData < Paint.Paint < _PdfViewerState._paintPagesCustom < _PdfViewerState._paintPages < _CustomPainter.paint < RenderCustomPaint._paintWithPainter < RenderCustomPaint.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBo
+2	.__munmap
+2	_RenderObjectSemantics.parent < _RenderObjectSemantics.isRoot < _RenderObjectSemantics.parentDataDirty < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handle
+2	SemanticsConfiguration.copy < _SemanticsConfigurationProvider.updateConfig < _SemanticsConfigurationProvider.absorbAll < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren 
+2	Stopwatch.elapsedMicroseconds < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+2	zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+2	dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+2	_RenderObjectSemantics.markNeedsBuild < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjec
+1	_GrowableList._allocateData < _GrowableList._grow < _GrowableList._growToNextCapacity < _GrowableList.add < HitTestResult.pushOffset < BoxHitTestResult.addWithPaintOffset < _MixinApplication264&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultHitTestChildren < RenderStack.hitTestChildren < RenderBox.hitTest < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.hitTestChildren < RenderBox.hitTest < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.hitTestChildren < RenderProxyBoxWithHitTestBehavior.hitTest < RenderView
+1	PointerPanZoomUpdateEvent.transformed < _MixinApplication67&BindingBase&GestureBinding.dispatchEvent < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.dispatchEvent < _MixinApplication67&BindingBase&GestureBinding._handlePointerEventImmediately < _MixinApplication67&BindingBase&GestureBinding.handlePointerEvent < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous clos
+1	.[Native] /lib/x86_64-linux-gnu/libm.so.6+0x79b60
+1	_GrowableList._allocateData < _GrowableList._grow < _GrowableList._growToNextCapacity < _GrowableList.add < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSibli
+1	<anonymous closure>.<anonymous closure> < _rebuildWithConstraints.updateChildCallback < BuildOwner.buildScope < _LayoutBuilderElement._rebuildWithConstraints < _rebuildWithConstraints._rebuildWithConstraints < _MixinApplication95&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutCallbackMixin&RenderAbstractLayoutBuilderMixin.layoutCallback < runLayoutCallback.<anonymous closure> < invokeLayoutCallback.<anonymous closure> < PipelineOwner._enableMutationsToDirtySubtrees < RenderObject.invokeLayoutCallback < _MixinApplication94&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutC
+1	_NativeSceneBuilder.pushOffset < OffsetLayer.addToScene < Layer._addToSceneWithRetainedRendering < ContainerLayer.addChildrenToScene < OffsetLayer.addToScene < Layer._addToSceneWithRetainedRendering < ContainerLayer.addChildrenToScene < ClipRRectLayer.addToScene < Layer._addToSceneWithRetainedRendering < ContainerLayer.addChildrenToScene < OffsetLayer.addToScene < Layer._addToSceneWithRetainedRendering < ContainerLayer.addChildrenToScene < TransformLayer.addToScene < ContainerLayer.buildScene < RenderView.compositeFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&Services
+1	_CompactValuesIterable.iterator < _Resampler.stop < _MixinApplication67&BindingBase&GestureBinding.handlePointerEvent < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+1	_MixinApplication67&BindingBase&GestureBinding.dispatchEvent < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.dispatchEvent < _MixinApplication67&BindingBase&GestureBinding._handlePointerEventImmediately < _MixinApplication67&BindingBase&GestureBinding.handlePointerEvent < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+1	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.add < PdfImageCacheEntry.touch < _PdfViewerState._paintPagesCustom < _PdfViewerState._paintPages < _CustomPainter.paint < RenderCustomPaint._paintWithPainter < RenderCustomPaint.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&Rend
+-- exclusive
+59	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+15	_EventHandler._sendData [eventhandler_patch.dart]
+6	FlutterView.__render$Method$FfiNative [window.dart]
+5	_GrowableList._allocateData [growable_array.dart]
+4	pan.tick [pan_starvation_probe.dart]
+4	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+3	_NativePicture.__dispose$Method$FfiNative [painting.dart]
+3	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+3	dart.developer._reportTaskEvent [timeline.dart]
+3	Float64List.Float64List [typed_data_patch.dart]
+2	_GrowableList.elementAt [growable_array.dart]
+2	_ByteDataView._ByteDataView._ [typed_data_patch.dart]
+2	.__munmap []
+2	_RenderObjectSemantics.parent [object.dart]
+2	SemanticsConfiguration.copy [semantics.dart]
+2	Stopwatch.elapsedMicroseconds [stopwatch_patch.dart]
+2	_RenderObjectSemantics.markNeedsBuild [object.dart]
+1	PointerPanZoomUpdateEvent.transformed [events.dart]
+1	.[Native] /lib/x86_64-linux-gnu/libm.so.6+0x79b60 []
+1	<anonymous closure>.<anonymous closure> [pdf_viewer.dart]
+1	_NativeSceneBuilder.pushOffset [compositing.dart]
+1	_CompactValuesIterable.iterator [dart:_compact_hash]
+1	_MixinApplication67&BindingBase&GestureBinding.dispatchEvent [binding.dart]
+1	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add [dart:_compact_hash]
+1	ListIterator.moveNext [iterable.dart]
+1	PaintingContext.canvas [object.dart]
+1	_NativeSceneBuilder.__addPicture$Method$FfiNative [compositing.dart]
+1	dart.math._intPow [math_patch.dart]
+1	PdfViewerController._notifyListeners [pdf_viewer.dart]
+1	PictureLayer.picture= [layer.dart]
+== pdf.steady: 149 samples, period 500us, {"label":"pdf.steady","polls":161,"tasksPerSec":105.33333333333333,"expectedPolls":214,"intervalP50":16.023,"intervalP90":28.274,"intervalMax":42.028,"gaps>50":0,"gaps>100":0,"blockedMsTotal":776.5369
+-- inclusive (app/pdfrx/framework top)
+79	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+77	<anonymous closure>.<anonymous closure> [pan_starvation_probe.dart]
+74	._top [pan_starvation_probe.dart]
+67	ZoneDelegate.run [zone_delegate.dart]
+67	Zone.runGuarded [zone.dart]
+66	_RawReceivePort._handleMessage [isolate_patch.dart]
+61	_Timer._handleMessage [timer_impl.dart]
+44	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback [binding.dart]
+43	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame [binding.dart]
+43	dart.ui._invoke [hooks.dart]
+43	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame [binding.dart]
+43	dart.ui._drawFrame [hooks.dart]
+43	PlatformDispatcher._drawFrame [platform_dispatcher.dart]
+38	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame [binding.dart]
+38	_MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame [binding.dart]
+38	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback [binding.dart]
+38	_Timer._runTimers [timer_impl.dart]
+27	bindCallback.<anonymous closure> [zone.dart]
+27	_createTimer.<anonymous closure> [timer_patch.dart]
+24	bindCallbackGuarded.<anonymous closure> [zone.dart]
+23	_Timer._queueFromTimeoutEvent [timer_impl.dart]
+21	PaintingContext.paintChild [object.dart]
+21	RenderObject._paintWithContext [object.dart]
+21	_MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint [proxy_box.dart]
+19	_RenderLayoutBuilder.paint [layout_builder.dart]
+18	PaintingContext.pushClipRect [object.dart]
+18	RenderClipRect.paint [proxy_box.dart]
+18	RenderStack.paintStack [stack.dart]
+18	_MixinApplication264&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+18	RenderStack.paint [stack.dart]
+18	_MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+18	RenderFlex.paint [flex.dart]
+18	pan.tick [pan_starvation_probe.dart]
+18	RenderShiftedBox.paint [shifted_box.dart]
+16	PaintingContext._repaintCompositedChild [object.dart]
+16	PaintingContext.repaintCompositedChild [object.dart]
+16	PipelineOwner.flushPaint [object.dart]
+12	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+12	_timerMillisecondClock._timerMillisecondClock [eventhandler_patch.dart]
+12	_RenderColoredBox.paint [basic.dart]
+12	PlatformDispatcher._beginFrame [platform_dispatcher.dart]
+12	dart.ui._beginFrame [hooks.dart]
+12	RenderCustomPaint.paint [custom_paint.dart]
+11	pushClipRect.<anonymous closure> [object.dart]
+11	ClipContext.clipRectAndPaint [clip.dart]
+11	ClipContext._clipAndPaint [clip.dart]
+10	PipelineOwner.flushSemantics [object.dart]
+10	dart.ui._invoke1 [hooks.dart]
+10	_Timer._scheduleWakeup [timer_impl.dart]
+10	_sendData._sendData [eventhandler_patch.dart]
+10	_EventHandler._sendData [eventhandler_patch.dart]
+10	_Timer._notifyEventHandler [timer_impl.dart]
+10	RenderTransform.paint [proxy_box.dart]
+10	PaintingContext.pushTransform [object.dart]
+9	paint.<anonymous closure> [proxy_box.dart]
+9	Zone.runUnaryGuarded [zone.dart]
+9	ZoneDelegate.runUnary [zone_delegate.dart]
+8	_CustomPainter.paint [pdf_viewer.dart]
+8	RenderCustomPaint._paintWithPainter [custom_paint.dart]
+8	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+7	_RenderObjectSemantics.updateChildren [object.dart]
+7	RenderDecoratedBox.paint [proxy_box.dart]
+7	defaultHitTestChildren.<anonymous closure> [box.dart]
+7	_PdfViewerState._paintPages [pdf_viewer.dart]
+6	_RenderObjectSemantics._collectChildMergeUpAndSiblingGroup [object.dart]
+6	_RenderObjectSemantics._didUpdateParentData [object.dart]
+6	PaintingContext.pushClipRRect [object.dart]
+6	PaintingContext.pushLayer [object.dart]
+6	_MixinApplication225&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+6	_RenderInkFeatures.paint [material.dart]
+6	RenderPhysicalModel.paint [proxy_box.dart]
+6	RenderCustomMultiChildLayoutBox.paint [custom_layout.dart]
+6	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame [binding.dart]
+6	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame [binding.dart]
+6	RenderView.compositeFrame [view.dart]
+5	_MixinApplication67&BindingBase&GestureBinding.handlePointerEvent [binding.dart]
+5	_StringBase._interpolate [string_patch.dart]
+5	_RenderLayoutBuilder.performLayout [layout_builder.dart]
+5	PipelineOwner.flushLayout [object.dart]
+5	RenderObject._layoutWithoutResize [object.dart]
+-- chains
+12	_EventHandler._timerMillisecondClock < _timerMillisecondClock._timerMillisecondClock
+12	
+10	_EventHandler._sendData < _sendData._sendData
+8	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7
+4	pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+4	dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+3	FlutterView.__render$Method$FfiNative < FlutterView._render < FlutterView.render < RenderView.compositeFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback < _MixinApplication68&BindingBas
+2	zoneSpec.<anonymous closure>
+2	PlatformDispatcher._beginFrame < dart.ui._beginFrame
+2	_GrowableList.add
+2	_NativeCanvas.__drawRRect$Method$FfiNative < _NativeCanvas._drawRRect < _NativeCanvas.drawRRect < _BoxDecorationPainter._paintBox < _BoxDecorationPainter._paintBackgroundColor < _BoxDecorationPainter.paint < RenderDecoratedBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < RenderShiftedBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < RenderShiftedBox.paint < RenderObject._paintWithContext < PaintingCont
+2	_PdfViewerState._paintPagesCustom < _PdfViewerState._paintPages < _CustomPainter.paint < RenderCustomPaint._paintWithPainter < RenderCustomPaint.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObj
+2	_RenderObjectSemantics.parent < _RenderObjectSemantics.isRoot < _RenderObjectSemantics.parentDataDirty < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handle
+2	_Smi.toString < _StringBase._interpolate < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+2	ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+2	_NativeSceneBuilder.__pushOffset$Method$FfiNative < _NativeSceneBuilder._pushOffset < _NativeSceneBuilder.pushOffset < OffsetLayer.addToScene < Layer._addToSceneWithRetainedRendering < ContainerLayer.addChildrenToScene < TransformLayer.addToScene < ContainerLayer.buildScene < RenderView.compositeFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame 
+2	.__munmap
+1	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xf4d739
+1	RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < pushClipRect.<anonymous closure> < ClipContext._clipAndPaint < ClipContext.clipRectAndPaint < PaintingContext.pushClipRect < RenderClipRect.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._
+1	_GrowableList._GrowableList < _RenderObjectSemantics._getNonBlockedChildren < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemantics.updateChildren < _RenderObjectSemantics._didUpdateParentData < _RenderObjectSemantics._collectChildMergeUpAndSiblingGroup < _RenderObjectSemanti
+1	<anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+1	PointerEvent.kind < MouseTracker.updateWithEvent < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.dispatchEvent < _MixinApplication67&BindingBase&GestureBinding._handlePointerEventImmediately < _MixinApplication67&BindingBase&GestureBinding.handlePointerEvent < pan.tick < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+1	_GrowableList._allocateData < _GrowableList._GrowableList
+1	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xee1be2
+1	PaintingContext.pushClipRect < RenderClipRect.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithC
+-- exclusive
+12	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+10	_EventHandler._sendData [eventhandler_patch.dart]
+8	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+4	pan.tick [pan_starvation_probe.dart]
+3	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+3	_GrowableList._allocateData [growable_array.dart]
+3	Zone.runUnaryGuarded [zone.dart]
+3	_Timer._queueFromTimeoutEvent [timer_impl.dart]
+3	_NativeSceneBuilder.__pushOffset$Method$FfiNative [compositing.dart]
+3	FlutterView.__render$Method$FfiNative [window.dart]
+2	_Array.length [array.dart]
+2	PlatformDispatcher._beginFrame [platform_dispatcher.dart]
+2	_TimerHeap.first [timer_impl.dart]
+2	_GrowableList.add [growable_array.dart]
+2	_NativeCanvas.__drawRRect$Method$FfiNative [painting.dart]
+2	_CompactValuesIterable.iterator [dart:_compact_hash]
+2	_RawReceivePort._handleMessage [isolate_patch.dart]
+2	_PdfViewerState._paintPagesCustom [pdf_viewer.dart]
+2	_RenderObjectSemantics.parent [object.dart]
+2	_Timer._compareTo [timer_impl.dart]
+2	_Smi.toString [integers.dart]
+2	ZoneDelegate.run [zone_delegate.dart]
+2	.__munmap []
+1	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xf4d739 []
+1	RenderObject._paintWithContext [object.dart]
+1	_GrowableList._GrowableList [growable_array.dart]
+1	<anonymous closure>.<anonymous closure> [pan_starvation_probe.dart]
+1	PointerEvent.kind [events.dart]
+1	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xee1be2 []
+1	PaintingContext.pushClipRect [object.dart]
+== pdf.fast: 138 samples, period 500us, {"label":"pdf.fast","polls":151,"tasksPerSec":113.33333333333333,"expectedPolls":214,"intervalP50":16.017,"intervalP90":33.62,"intervalMax":44.119,"gaps>50":0,"gaps>100":0,"blockedMsTotal":886.3680000
+-- inclusive (app/pdfrx/framework top)
+56	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+53	<anonymous closure>.<anonymous closure> [pan_starvation_probe.dart]
+51	._top [pan_starvation_probe.dart]
+44	ZoneDelegate.run [zone_delegate.dart]
+43	_RawReceivePort._handleMessage [isolate_patch.dart]
+43	Zone.runGuarded [zone.dart]
+41	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback [binding.dart]
+40	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame [binding.dart]
+40	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame [binding.dart]
+38	_Timer._handleMessage [timer_impl.dart]
+38	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame [binding.dart]
+38	_MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame [binding.dart]
+38	_MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback [binding.dart]
+37	PlatformDispatcher._drawFrame [platform_dispatcher.dart]
+37	dart.ui._invoke [hooks.dart]
+37	dart.ui._drawFrame [hooks.dart]
+26	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+20	PaintingContext.paintChild [object.dart]
+20	RenderObject._paintWithContext [object.dart]
+20	_MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint [proxy_box.dart]
+20	_RenderLayoutBuilder.paint [layout_builder.dart]
+19	_Timer._runTimers [timer_impl.dart]
+19	_Timer._queueFromTimeoutEvent [timer_impl.dart]
+18	PaintingContext._repaintCompositedChild [object.dart]
+18	_MixinApplication264&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+18	RenderStack.paintStack [stack.dart]
+18	PaintingContext.repaintCompositedChild [object.dart]
+18	PipelineOwner.flushPaint [object.dart]
+18	RenderStack.paint [stack.dart]
+17	RenderShiftedBox.paint [shifted_box.dart]
+16	_MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+16	RenderFlex.paint [flex.dart]
+15	PaintingContext.pushClipRect [object.dart]
+15	RenderClipRect.paint [proxy_box.dart]
+12	PaintingContext.pushLayer [object.dart]
+12	paint.<anonymous closure> [proxy_box.dart]
+12	PipelineOwner.flushSemantics [object.dart]
+11	_Timer._scheduleWakeup [timer_impl.dart]
+11	_sendData._sendData [eventhandler_patch.dart]
+11	_EventHandler._sendData [eventhandler_patch.dart]
+11	_Timer._notifyEventHandler [timer_impl.dart]
+11	PaintingContext.pushClipRRect [object.dart]
+11	RenderPhysicalModel.paint [proxy_box.dart]
+11	Zone.runUnaryGuarded [zone.dart]
+11	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+11	_timerMillisecondClock._timerMillisecondClock [eventhandler_patch.dart]
+10	_MixinApplication225&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint [box.dart]
+10	_RenderInkFeatures.paint [material.dart]
+10	RenderCustomMultiChildLayoutBox.paint [custom_layout.dart]
+9	RenderClipRRect.paint [proxy_box.dart]
+9	_RenderTopBarLayout.paint [app_top_bar.dart]
+9	ZoneDelegate.runUnary [zone_delegate.dart]
+8	RenderDecoratedBox.paint [proxy_box.dart]
+7	RenderTabContentBoundary.paint [tab_drag_preview.dart]
+7	PlatformDispatcher._beginFrame [platform_dispatcher.dart]
+7	dart.ui._beginFrame [hooks.dart]
+7	bindCallback.<anonymous closure> [zone.dart]
+7	_createTimer.<anonymous closure> [timer_patch.dart]
+6	RenderCustomPaint.paint [custom_paint.dart]
+6	_RenderColoredBox.paint [basic.dart]
+6	defaultHitTestChildren.<anonymous closure> [box.dart]
+6	dart.ui._invoke1 [hooks.dart]
+6	_propagateToListeners.handleValueCallback [future_impl.dart]
+6	_Future._completeWithValue [future_impl.dart]
+6	_Future._propagateToListeners [future_impl.dart]
+6	bindCallbackGuarded.<anonymous closure> [zone.dart]
+5	ClipContext.clipRectAndPaint [clip.dart]
+5	ClipContext._clipAndPaint [clip.dart]
+5	TransformLayer.addToScene [layer.dart]
+5	ContainerLayer.buildScene [layer.dart]
+5	RenderView.compositeFrame [view.dart]
+5	_RenderObjectSemantics.updateChildren [object.dart]
+5	_RenderObjectSemantics._collectChildMergeUpAndSiblingGroup [object.dart]
+5	_BufferingStreamSubscription._sendData [stream_impl.dart]
+5	_SyncStreamController._sendData [stream_controller.dart]
+5	_StreamController._add [stream_controller.dart]
+5	_BufferingStreamSubscription._add [stream_impl.dart]
+5	_StreamController.add [stream_controller.dart]
+4	PipelineOwner.flushLayout [object.dart]
+4	RenderObject._layoutWithoutResize [object.dart]
+-- chains
+26	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7
+11	_EventHandler._sendData < _sendData._sendData
+11	_EventHandler._timerMillisecondClock < _timerMillisecondClock._timerMillisecondClock
+8	
+4	ImmutableBuffer.__init$Method$FfiNative < ImmutableBuffer._init < fromUint8List.<anonymous closure> < dart.ui._futurize < ImmutableBuffer.fromUint8List < .PdfImageExt.createImage < .PdfPageExt.renderForDisplay < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top <
+2	_CompactIterator.moveNext < __Set&_LinkedHashBase&SetMixin.addAll < _Set.addAll < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback
+2	zoneSpec.<anonymous closure>
+2	dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+2	_NativePictureRecorder.__endRecording$Method$FfiNative < _NativePictureRecorder._endRecording < _NativePictureRecorder.endRecording < PaintingContext.stopRecordingIfNeeded < PaintingContext._repaintCompositedChild < PaintingContext.repaintCompositedChild < PipelineOwner.flushPaint < PipelineOwner.flushPaint < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.draw
+2	ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < ZoneDelegate.run < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure>
+2	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xee1be2
+1	.__munmap
+1	Object._haveSameRuntimeType < Color.== < BoxDecoration.== < RenderDecoratedBox.decoration= < DecoratedBox.updateRenderObject < RenderObjectElement._performRebuild < RenderObjectElement.update < SingleChildRenderObjectElement.update < Element.updateChild < SingleChildRenderObjectElement.update < Element.updateChild < ComponentElement.performRebuild < Element.rebuild < StatelessElement.update < Element.updateChild < SingleChildRenderObjectElement.update < Element.updateChild < SingleChildRenderObjectElement.update < Element.updateChild < ComponentElement.performRebuild < Element.rebuild < ProxyE
+1	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._init < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._rehash < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.add < PdfImageCacheEntry.touch < _PdfViewerState._paintPagesCustom < _PdfViewerState._paintPages < _CustomPainter.paint < RenderCustomPaint._paintWithPainter < RenderCustomPaint.paint < RenderObject._paintWithContext < Pain
+1	_NativeCanvas.__drawShadow$Method$FfiNative < _NativeCanvas._drawShadow < _NativeCanvas.drawShadow < RenderPhysicalModel.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < PaintingContext.pushLayer < PaintingContext.pushClipRect < RenderClipRect.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication237&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint < RenderFlex.paint < RenderObject._paintWithContext < PaintingContext.paintChi
+1	_NativeSceneBuilder.__pushTransform$Method$FfiNative < _NativeSceneBuilder._pushTransform < _NativeSceneBuilder.pushTransform < TransformLayer.addToScene < ContainerLayer.buildScene < RenderView.compositeFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBin
+1	RenderProxyBoxWithHitTestBehavior.hitTest < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.hitTestChildren < RenderProxyBoxWithHitTestBehavior.hitTest < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.hitTestChildren < RenderProxyBoxWithHitTestBehavior.hitTest < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.hitTestChildren < RenderProxyBoxWithHitTestBehavior.hitTest < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.hitTestChildren < RenderProxyBoxWithHitTestBehavior.hitTest < _Mix
+1	Offset.dx < Offset.+ < RenderShiftedBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _RenderFoldingRow.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication225&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint < RenderCustomMultiChildLayoutBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < RenderShiftedBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithC
+1	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.add < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._init < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._rehash < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add < __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.add < PipelineOwner.flushSemantics
+1	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback < handleBeginFrame.<anonymous closure> < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.forEach < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+1	Offset.+ < RenderShiftedBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _RenderFoldingRow.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication225&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultPaint < RenderCustomMultiChildLayoutBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < RenderShiftedBox.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < Pai
+1	SemanticsFlags.== < SemanticsNode._isDifferentFromCurrentSemanticAnnotation < SemanticsNode.updateWith < _RenderObjectSemantics._buildSemanticsSubtree < _RenderObjectSemantics._produceSemanticsNode < _RenderObjectSemantics._buildSemantics < _RenderObjectSemantics._buildSemanticsSubtree < _RenderObjectSemantics.ensureSemanticsNode < PipelineOwner.flushSemantics < PipelineOwner.flushSemantics < _MixinApplication72&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame < _MixinApplication73&BindingBase&GestureBinding&SchedulerBinding
+1	.__mmap
+1	Duration.- < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._adjustForEpoch < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding.handleBeginFrame < _MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._handleBeginFrame < ZoneDelegate.runUnary < <anonymous closure>.<anonymous closure> < ._top < zoneSpec.<anonymous closure> < dart.ui._invoke1 < PlatformDispatcher._beginFrame < dart.ui._beginFrame
+1	_NativeCanvas.__drawRRect$Method$FfiNative < _NativeCanvas._drawRRect < _NativeCanvas.drawRRect < RenderPhysicalModel.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < PaintingContext.paintChild < _MixinApplication7&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.paint < RenderObject._paintWithContext < Pai
+-- exclusive
+26	.[Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 []
+11	_EventHandler._sendData [eventhandler_patch.dart]
+11	_EventHandler._timerMillisecondClock [eventhandler_patch.dart]
+4	zoneSpec.<anonymous closure> [pan_starvation_probe.dart]
+4	ImmutableBuffer.__init$Method$FfiNative [painting.dart]
+3	Zone.runUnaryGuarded [zone.dart]
+3	_NativePictureRecorder.__endRecording$Method$FfiNative [painting.dart]
+3	_NativeSceneBuilder.__pushOffset$Method$FfiNative [compositing.dart]
+3	_TimerHeap._swap [timer_impl.dart]
+2	Object._haveSameRuntimeType [object_patch.dart]
+2	Offset.dx [geometry.dart]
+2	_CompactIterator.moveNext [dart:_compact_hash]
+2	_GrowableList._allocateData [growable_array.dart]
+2	Uint32List.Uint32List [typed_data_patch.dart]
+2	ZoneDelegate.run [zone_delegate.dart]
+2	.[Native] /home/user/m/bundle-dev/lib/libflutter_linux_gtk.so+0xee1be2 []
+2	_Timer._queueFromTimeoutEvent [timer_impl.dart]
+2	_NativeCanvas.__drawRect$Method$FfiNative [painting.dart]
+2	PaintingContext.paintChild [object.dart]
+1	.__munmap []
+1	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._init [dart:_compact_hash]
+1	_NativeCanvas.__drawShadow$Method$FfiNative [painting.dart]
+1	_NativeSceneBuilder.__pushTransform$Method$FfiNative [compositing.dart]
+1	RenderProxyBoxWithHitTestBehavior.hitTest [proxy_box.dart]
+1	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add [dart:_compact_hash]
+1	_MixinApplication68&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback [binding.dart]
+1	Offset.+ [geometry.dart]
+1	SemanticsFlags.== [semantics.dart]
+1	.__mmap []
+1	Duration.- [duration.dart]

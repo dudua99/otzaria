@@ -1,0 +1,3 @@
+PANIDLE {"label":"text.idle","tasksPerSec":319.0,"frames":49}
+PANIDLE {"label":"pdf.idle","tasksPerSec":0.6666666666666666,"frames":0}
+PANIDLE {"label":"text.idle","tasksPerSec":342.6666666666667,"frames":52}
