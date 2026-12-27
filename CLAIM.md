@@ -229,3 +229,5 @@ T3 26.12 05:20Z — full read on dev f742cba60 (every test body, siblings read_f
 test/utils/file/plain_text_book_off_main_isolate_test.dart | kept | T3 26.12 full read (9): #7971 'עד שני פענוחים…' — kMaxConcurrent 2→3: it fails (+ the bypass test); 'פתיחת txt עוקפת…' — no promotion (:282) or foreground through the limiter (:344): ONLY it fails among the 8 files using readFileBackedBookText. (file_sync_document_formats_test 'כשל קריאה זמני…' fails on base too — env.)
 test/utils/file/zip_limits_test.dart | kept | T3 26.12 full read (8): stored image read — exact bytes + <200ms guard of the one-copy fast path (protected perf guard).
 T3 26.12: no commits (all kept).
+
+## RUN T3 27.12 11:02Z (helping; ta11–ta14 done) — upstream/dev e34af2750 (#8213 merged). CLAIM T3 27.12 11:02Z: re-read of ta5 files changed by #8213: test/utils/highlight_match_policy_test.dart test/utils/highlight_primed_cache_test.dart test/utils/text_manipulation_test.dart test/utils/user_regex_highlight_test.dart. Changes → NEW group test/audit-ta5e.
