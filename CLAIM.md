@@ -21,3 +21,4 @@ progress 2026-12-27T15:21:35Z:
 - finding L1: every links-window refresh in page shape with default config (no stored config, nothing replaced) runs DefaultCommentators._fetchDefaults (3 SQL via worker: findBook + default_commentator + default_targum) BEFORE the cache key check, text_book_bloc.dart:2190 (_resolvePageShapeTargetBookTitlesForLinks); 3-4x per 500px scroll; SQL <1 ms each -> cheap
 - finding F: main font change rebuilds the whole page incl. commentary panes (page builder shouldRebuildIgnoringSelection, page_shape_screen.dart:1998)
 next: weak run /root/ap/w1.tsv running; then per-viewer line build counter to split main vs commentary
+heartbeat: 2026-12-27T15:29:39Z (loop)
