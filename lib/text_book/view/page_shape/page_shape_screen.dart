@@ -2272,6 +2272,9 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
   @override
   void initState() {
     super.initState();
+    final opening = context.read<TextBookBloc>().state;
+    _mainTextPainted =
+        opening is! TextBookLoaded || !opening.awaitingInitialLinks;
     widget.syncDiagnostics?.register(this, _captureSyncDiagnostics);
     _positionsListener.itemPositions.addListener(_onPanePositionsChanged);
     widget.mainLines?.positionsListener.itemPositions.addListener(
@@ -3329,14 +3332,27 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
     return null;
   }
 
+  /// בפתיחה הטור נבנה רק אחרי הפריים שבו הטקסט הראשי נחשף, כדי שלא יאריך
+  /// את פריים החשיפה (issue #8176).
+  bool _mainTextPainted = true;
+  bool _mainTextFrameScheduled = false;
+
+  void _buildAfterMainTextFrame() {
+    if (_mainTextFrameScheduled) return;
+    _mainTextFrameScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _mainTextPainted = true);
+    });
+  }
+
+  Widget _buildLoading() => Container(
+    color: Theme.of(context).colorScheme.surfaceContainerHighest,
+    child: const Center(child: CircularProgressIndicator()),
+  );
+
   @override
   Widget build(BuildContext context) {
-    if (_isLoading) {
-      return Container(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        child: const Center(child: CircularProgressIndicator()),
-      );
-    }
+    if (_isLoading) return _buildLoading();
 
     if (_content == null || _content!.isEmpty) {
       return Container(
@@ -3356,6 +3372,12 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
       builder: (context, state) {
         // סינון הבנייה מדלג על פליטות גלילה, לכן קוראים את המצב החי.
         final current = context.read<TextBookBloc>().state;
+        if (!_mainTextPainted) {
+          if (current is! TextBookLoaded || !current.awaitingInitialLinks) {
+            _buildAfterMainTextFrame();
+          }
+          return _buildLoading();
+        }
         if (current is TextBookLoaded) {
           _setNoCommentaryHere(
             _noCommentaryHere(current, _commentarySourceRange(current)),
