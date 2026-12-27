@@ -1,8 +1,8 @@
 claim: fix-load-links
 started: 2026-12-27T05:38Z by worker 00-D
-heartbeat: 2026-12-27T05:50:42Z
+heartbeat: 2026-12-27T05:58:47Z
 instructions: notes/load27.md (section load-links) + notes/round24.md + notes/btn.md + FIX.md
-wip: wip/fix-load-links (not yet)
+wip: wip/fix-load-links 19279a4b7 (= perf/links-incoming-type-first-load-links)
 done so far:
 - env: flutter 3.50.1 /opt/fl, library v44 via perf/action-probe-btn tool/perf_probe/fetch_real_library.sh; needs apt libgtk-3-dev zstd sqlite3
 - probe (loadBookLinksRowsInRangeForTesting, official, targets=null, warm, 4-core cloud): Genesis 2-62 -> 16,943 rows 245 ms (inverse 2,588 rows 78 ms); 0-215 -> 34,034 rows 450 ms (inverse 4,818 rows 133 ms)
