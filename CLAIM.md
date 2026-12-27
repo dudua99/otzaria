@@ -9,3 +9,4 @@ running: flutter test -j 1 test/tabs test/text_book in /tmp/m8320 (branch merged
 heartbeat: 2026-12-27T10:53:49Z
 heartbeat: 2026-12-27T11:14:43Z (suites running; format/analyze/ui_lint clean; PR merge-tree checked on dev e34af2750)
 heartbeat: 2026-12-27T11:33:45Z (suites near end)
+done: prbody/re8320-qa b934c14 (READY) 2026-12-27T11:34:14Z
