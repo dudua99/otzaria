@@ -9,7 +9,7 @@ groups={}
 for fn in sorted(glob.glob('/home/user/m/r/*.log')):
     b=fn.split('/')[-1][:-4]; k=re.sub(r'\d+$','',b); groups.setdefault(k,[]).append(load(fn))
 phases=['idle-5s','scroll-active-30','font-size-up','font-size-back','dark-on','dark-off','switch-to-hidden-text','switch-back','font-size-up-2','switch-to-hidden-after-font','drag-and-back-hidden','font-size-back-2','minimized-idle-5s']
-for g in ['dev','font','fh','devw','fontw','fhw']:
+for g in ['dev','font','h','fh','devw','fontw','hw','fhw']:
     runs=[r for r in groups.get(g,[]) if 'font-size-up' in r]
     print(f'== {g} n={len(runs)}')
     for p in phases:
