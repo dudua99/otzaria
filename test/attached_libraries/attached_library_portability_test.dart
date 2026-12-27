@@ -815,8 +815,10 @@ void main() {
         folders: [_oldFolder],
       ),
     ]) {
+      await freshPortability();
       await save(entries: scenario.entries, folders: scenario.folders);
       await portability.recordMove(_oldRoot, _newRoot);
+      expect(portability.hasPending, isTrue, reason: scenario.toString());
       await repository.preparePortablePaths();
       expect(_savedLibraries(), scenario.entries);
       expect(_savedFolders(), scenario.folders);
