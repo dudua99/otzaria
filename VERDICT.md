@@ -1,9 +1,9 @@
-IN PROGRESS
-ענף: test/audit-ta6, ראש 83cf39a32 (מוזג עם upstream/dev e34af2750; 5 קומיטים של בדיקות — קובץ אחד וסוג אחד בכל קומיט).
-כותרת מוצעת לקטע: בדיקות חיפוש: הסרת כפילויות וחיזוק בדיקת Ctrl+Tab
-תיקייה: search — 6 בדיקות הוסרו (כפילויות), 1 חוזקה.
-27.12 (T2): #8213 מוזג (מעבר ל-otzaria_search) — נקראו ~30 קבצים חדשים/משוכתבים (test/search/seforim/*, בדיקות המנוע האמיתי) ושני הקבצים ששוחררו (search_tree_at_scope_selection, search_facet_filtering_rebuild — נשארו; עכשיו #8306 נוגע בהם). 3 בדיקות ביטול מול מנוע מדומה הוסרו: אותו ביטול נבדק מול המנוע האמיתי (lexical_cancellation_real_engine_test, user_regex_engine_test) — 4 מוטציות ב-gateway, בכולן המקבילה נכשלת; קוד המנוע המדומה שרק הן השתמשו בו הוסר איתן.
-קוד מת חדש ב-BODY: SearchEngineGateway.count (אין קורא ב-lib/).
-אימות: test/search בסיס e34af2750 ‏1788/5/2 ← ענף 1782/5/2 (‎-6); 2 הכישלונות זהים ותלויי root (chmod ב-library_index_life_test); כיסוי 3838 = 3838 בקבצים הנוגעים; analyze/format נקיים; רק test/.
-למה IN PROGRESS: חלקים שנכתבו מחדש ב-#8213 בכ-16 קבצים טרם נקראו במלואם (רשימה ב-claim/ta6; סריקה לא מצאה בהם טענות חלשות חדשות).
-החלטה לרכז: CLOSE ta6 ב-QUEUE.md (והענף מוכן ל-QA כפי שהוא), או להמתין לריצה הבאה.
+READY
+ענף: test/audit-ta6, ראש 54d6cc66c (מוזג עם upstream/dev e34af2750; 6 קומיטים של בדיקות — קובץ אחד וסוג אחד בכל קומיט).
+כותרת מוצעת לקטע: בדיקות חיפוש: הסרת כפילויות וחיזוק בדיקות חלשות
+תיקייה: search — 6 בדיקות הוסרו (כפילויות), 2 חוזקו (Ctrl+Tab; priming חכם מול המנוע).
+27.12 (T2): #8213 מוזג — נקראו ~30 קבצים חדשים/משוכתבים; 3 בדיקות ביטול מול מנוע מדומה הוסרו (אותו ביטול נבדק מול המנוע האמיתי), עם מוטציות.
+27.12 (T3, 11:24Z–11:50Z): נקראו 9 הקבצים שנשארו מרשימת T2 (smart_in_book_highlight, search_engine_library, comma_category_facet, html_search_context, search_dialog_build_index_full_library, semantic_search_gateway, tantivy_search_results, index_freshness_update_integration, in_book_search_dialog_isolation): 8 נשארו; ב-smart_in_book_highlight חוזקה "engine smart prime…" (ההדגשה שנבדקה מתקבלת גם בלי priming) — מוטציה ב-seforim_highlight_prime.dart:117: הישנה עוברת, החדשה נכשלת. מועמד שלא שונה: "engine advanced prime paints the walk's matched terms" — אותה חולשה, אבל לא נמצא קלט מתקדם שבו ה-priming משנה הדגשה נראית.
+כל 176 קובצי test/search ברשומה (search_tree_at_scope_selection ו-search_facet_filtering_rebuild נקראו ונשארו; עכשיו #8306 נוגע בהם — לא שונו).
+אימות: test/search בסיס e34af2750 ‏1788/5/2 ← ענף 1782/5/2 (‎-6 = ההסרות); 2 הכישלונות זהים ותלויי root (chmod ב-library_index_life_test). כיסוי test/search כולה 30,614 ← 30,612: שתי שורות תלויות-זמן (indexing_repository.dart:2857-2858, השהיה כל 8ms בבניית סדר הספרים) — מוסבר ב-BODY; seforim_highlight_prime 55 = 55; 4 קבצי הביטול 3838 = 3838 (T2). analyze/format נקיים; רק test/; אף PR פתוח לא נוגע בקבצים.
+מוכן ל-QA (qa-ta6-g) — לא T2 ולא T3 (שניהם כתבו קומיטים בקבוצה).
