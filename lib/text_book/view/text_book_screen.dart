@@ -54,6 +54,8 @@ import 'package:otzaria/widgets/navigation/reader_nav_center.dart';
 import 'package:otzaria/tabs/models/commentators_tab.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/bloc/tabs_state.dart';
+import 'package:otzaria/tabs/models/combined_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
 import 'package:otzaria/text_book/utils/book_versions_action.dart';
 import 'package:otzaria/text_book/utils/dibburim_structure.dart';
@@ -209,6 +211,35 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   final NavPanelSearchHost _searchHost = NavPanelSearchHost();
   late final ValueNotifier<double> _sidebarWidth;
   late final StreamSubscription<SettingsState> _settingsSub;
+  late final StreamSubscription<TabsState> _tabsSub;
+  ValueListenable<TickerModeData>? _tickerMode;
+  SettingsState? _fontDefaultsBeforeHidden;
+
+  bool _isShownIn(TabsState tabs) {
+    final current = tabs.currentTab;
+    return current != null &&
+        leafPanes(current).any((pane) => identical(pane, widget.tab));
+  }
+
+  bool _isHiddenTab() =>
+      _tickerMode?.value.enabled == false &&
+      !_isShownIn(context.read<TabsBloc>().state);
+
+  void _applyFontDefaultsFromHidden() {
+    final before = _fontDefaultsBeforeHidden;
+    if (before == null || !mounted) return;
+    _fontDefaultsBeforeHidden = null;
+    applyBookFontDefaults(
+      context.read<TextBookBloc>(),
+      before,
+      context.read<SettingsBloc>().state,
+    );
+  }
+
+  void _onTickerModeChanged() {
+    if (_tickerMode!.value.enabled) _applyFontDefaultsFromHidden();
+  }
+
   late final StreamSubscription<TextBookState> _textBookSub;
   StreamSubscription<LibraryState>? _libraryReloadSub;
   StreamSubscription<BookmarkState>? _bookmarksSub;
@@ -429,7 +460,12 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
       _sidebarWidth.value = state.sidebarWidth;
 
       if (!mounted) return;
-      applyBookFontDefaults(textBookBloc, previousSettingsState, state);
+      // טאב רקע מחיל גודל גופן פעם אחת כשהוא מוצג, לא בכל שינוי (ובכל גרירה).
+      if (_isHiddenTab()) {
+        _fontDefaultsBeforeHidden ??= previousSettingsState;
+      } else {
+        applyBookFontDefaults(textBookBloc, previousSettingsState, state);
+      }
 
       // משפחת הגופן או כל חריץ בתצוגת הטקסט (גם העתקה וייצוא) — טעינה מחדש
       final isNikudSettingsChange = shouldReloadForNikudSettingsChange(
@@ -467,6 +503,13 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
         }
       } else {
         previousSettingsState = state;
+      }
+    });
+
+    // נבחר בטאב: מחילים לפני הפריים שמציג אותו, כדי שלא יופיע בגופן הישן.
+    _tabsSub = context.read<TabsBloc>().stream.listen((tabs) {
+      if (_fontDefaultsBeforeHidden != null && _isShownIn(tabs)) {
+        _applyFontDefaultsFromHidden();
       }
     });
 
@@ -527,6 +570,11 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final tickerMode = TickerMode.getValuesNotifier(context);
+    if (!identical(tickerMode, _tickerMode)) {
+      _tickerMode?.removeListener(_onTickerModeChanged);
+      _tickerMode = tickerMode..addListener(_onTickerModeChanged);
+    }
     _bookmarkScope = WorkspaceScope.of(context, listen: true);
     final bookmarks = context.read<BookmarkBloc?>();
     if (bookmarks != null) _updateBookBookmarks(bookmarks.state);
@@ -809,6 +857,8 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     _pageShapeSidebarTabNotifier.dispose();
     _pageShapeOpenSettingsNotifier.dispose();
     _settingsSub.cancel();
+    _tabsSub.cancel();
+    _tickerMode?.removeListener(_onTickerModeChanged);
     _textBookSub.cancel();
     _libraryReloadSub?.cancel();
     _bookmarksSub?.cancel();
