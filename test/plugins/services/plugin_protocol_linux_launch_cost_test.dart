@@ -34,7 +34,9 @@ void main() {
             ),
           ).createSync(recursive: true);
         } else if (executable == 'update-desktop-database') {
-          File(p.join(arguments.single, 'mimeinfo.cache')).createSync();
+          File(p.join(arguments.single, 'mimeinfo.cache')).writeAsStringSync(
+            '[MIME Cache]\nx-scheme-handler/otzaria=otzaria.desktop;\n',
+          );
         } else if (executable == 'xdg-mime') {
           final list = File(p.join(home.path, '.config', 'mimeapps.list'));
           final lines = list.existsSync()
@@ -125,6 +127,21 @@ void main() {
       startsWith('update-desktop-database '),
       'xdg-mime default otzaria.desktop x-scheme-handler/otzaria',
       'xdg-mime default otzaria.desktop application/x-otzaria-plugin',
+    ]);
+  }, skip: !Platform.isLinux);
+
+  test('mimeinfo.cache בלי otzaria.desktop נבנה מחדש', () async {
+    await service.ensureRegistered();
+    // ריצה שנקטעה אחרי כתיבת הקובץ, כשהמטמון של אפליקציות אחרות כבר קיים.
+    File(
+      p.join(desktopFile().parent.path, 'mimeinfo.cache'),
+    ).writeAsStringSync('[MIME Cache]\ntext/plain=other.desktop;\n');
+    commands.clear();
+
+    await service.ensureRegistered();
+
+    expect(commands.where((c) => !c.startsWith('which ')), [
+      startsWith('update-desktop-database '),
     ]);
   }, skip: !Platform.isLinux);
 

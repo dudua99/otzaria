@@ -207,12 +207,16 @@ class PluginProtocolRegistrationService {
     if (mimeChanged || !await mimeCompiled.exists()) {
       await _runLinuxCommandIfAvailable('update-mime-database', [mimeDir]);
     }
-    // update-desktop-database מייצר את mimeinfo.cache; קובץ חסר = ריצה שנכשלה.
+    // update-desktop-database רושם את הקובץ ב-mimeinfo.cache; קובץ חסר או
+    // בלי otzaria.desktop (קובץ של אפליקציות אחרות) = ריצה שנכשלה או נקטעה.
+    final mimeCache = File(p.join(applicationsDir.path, 'mimeinfo.cache'));
     if (desktopChanged ||
         removesDesktopFile ||
         (writesDesktopFile &&
-            !await File(p.join(applicationsDir.path, 'mimeinfo.cache'))
-                .exists())) {
+            !(await mimeCache.exists() &&
+                utf8
+                    .decode(await mimeCache.readAsBytes(), allowMalformed: true)
+                    .contains(desktopFileName)))) {
       await _runLinuxCommandIfAvailable('update-desktop-database', [
         applicationsDir.path,
       ]);
