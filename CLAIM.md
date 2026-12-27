@@ -17,5 +17,8 @@ heartbeat: 2026-12-27T14:18:39Z
 heartbeat: 2026-12-27T14:23:46Z
 - rebuilt commits: df21511ef test, c0be91f58 fix (on upstream/dev 2eb9b4caa). CONFLICT with open #8342 (search_bloc split): variant branch perf/facet-rerun-on-8342 = 8342 + 042e3d591 + 714fc7e87 (local /root/wt8342)
 - BODY draft at /root/out/BODY.md
-next: branch test run (96 files, /tmp/related_unit.txt = grep of search_bloc/search_event/ReplaceFacetCounts/full_text_facet_filtering/searching_tab) running -> base run in place (git checkout upstream/dev -- lib; rm new test) -> push perf/facet-rerun-load-newsearch + variant + prbody
 heartbeat: 2026-12-27T14:30:25Z
+- tests: branch +2239 ~1 -1, dev +2236 ~1 -1 (same root-only failure); new test dev +1 -2, branch +3
+- pushed perf/facet-rerun-load-newsearch c0be91f58, variant perf/facet-rerun-on-8342 714fc7e87 (analyze/format only; tests not run: auto mode blocked the worktree test run)
+done: prbody/load-newsearch-fix 969de1f
+2026-12-27T14:54:51Z
