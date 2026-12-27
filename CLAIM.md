@@ -19,3 +19,5 @@ next: interleaved before/after x5 normal + weak (taskset -c 0 + cpulimit -l 40) 
 update 2026-12-27T06:24:01Z
 measured: probe4 normal, probe5 cpulimit40, probe6+7 slow core (share core 0 with 2 busy loops); logs + LOADS.tsv draft here
 next: related tests base vs branch, prbody/load-search-fix
+
+done: prbody/load-search-fix dce1c5e9f (2026-12-27T06:32:23Z)
