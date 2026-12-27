@@ -13,3 +13,8 @@ done so far:
 - flutter 3.50.1 + apt libgtk-3-dev needed for native hooks.
 - projectCorrectionSelection on every word of all 1363 lines: 0 wrong targets (not that layer).
 next: reader selection layer (text_book_screen ~3409, liveRenderedLineSelection), editor highlight.
+
+heartbeat: 2026-12-27T12:18:03Z
+- widget probe (CombinedView, real lines 0-7, mouse drag per word, context menu report): selectedText exact for 12 words, renderedSelection null in test; no extra letter there.
+- running: projection probe with removeNikud/removeTeamim/removePunctuation settings.
+next: commentary-pane path (ContextMenuUtils._reportCommentaryError / restoreCommentarySelection), link-anchor ranges in combined view.
