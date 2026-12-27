@@ -13,3 +13,6 @@ finding: dirty roots on a font change = the outer BlocBuilder<SettingsBloc> of _
 branch: perf/reader-font-buildwhen-load-hidden2 @ 80e32f292 (stacked on c73895501): test ffc5b8b59 (fails on base: Expected 0 Actual 1) + fix buildWhen skips fontSize-only changes
 running: profile build of the branch; old bundle copied to /home/user/m/bundle-lh
 next: 5 interleaved runs bundle-lh vs new (runall2.sh), related tests 41 files, merge-tree, prbody/load-hidden2-fix
+heartbeat: 2026-12-27T09:48:41Z
+measured (wip/fix-load-hidden2 r2/MEDIANS.txt): builds per font change 30,223 -> 21,758; frame 149.0/148.8 -> 118.4/114.0 ms normal; weak 154/170 -> 109/124
+running: profile builds with visible-tab painted-font check (lhbase=c73895501, br=80e32f292); next: one run each, related tests 41 files both, merge-tree, prbody
