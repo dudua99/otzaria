@@ -12,4 +12,8 @@ done so far:
 - FIX branch perf/launch-loads-load-launch @ 030d99254 (2 commits on upstream/dev 5d32e38bf): reader asks ShamorZachorDataProvider.ensureCatalogBookIds (tree without TOC) instead of ensureLoaded (517 stmts, 36,701 TOC rows, 233-362 ms SQL normal / 770-1431 ms weak, all before reveal).
 - equality: test/_ledger_sz_equality_test.dart (local) on v44: 8372 books x 3 tracked sets identical membership; full 355-617 ms vs light 42-51 ms.
 - tests: toolbar_overflow new test fails on dev (Expected 0 Actual 1), passes on branch; provider test passes.
-next: after-build running (flutter build linux --profile --no-pub --dart-define=SENTRY_DSN=), then run_ledger.sh after-n1..3 normal + after-w1..2 weak; compare; related suites base vs branch; analyze/format/ui_lint; merge-tree vs open PRs; LOADS.tsv + BODY/VERDICT -> prbody/load-launch-fix.
+- FINAL branch perf/shamor-zachor-reader-ids-load-launch @ 6d4f99224 (clean 2 commits; perf/launch-loads-load-launch = wip copy with a format nit)
+- 5+5 runs: weak reveal 6305->5197 ms, TextBookLoaded 4808->3526 ms; normal loaded 1230->1099; stmts 1026->514 (compare in wip runs/compare.txt)
+- format/analyze clean, ui_lint no new, merge-tree vs 42 open PRs: no new conflict (#8282 touches same worker, no conflict)
+- related suite branch: +980 -3 (3 = non-test paths in the list); base running (/home/user/work/suite-base.log)
+next: base suite counts -> write prbody/load-launch-fix (BODY.md, VERDICT.md, LOADS.tsv in /home/user/work/out2) -> done line here.
