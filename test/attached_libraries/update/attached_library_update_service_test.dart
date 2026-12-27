@@ -359,6 +359,23 @@ void main() {
       expect(status, isA<AttachedUpdateAvailable>());
     });
 
+    test(
+      'a source that answers 404 is not asked again at the next launch',
+      () async {
+        await attach(database());
+        fetcher.failure = const AttachedUpdateHttpException(
+          HttpStatus.notFound,
+        );
+        await service().runScheduledCheck();
+        expect(recorded, 1);
+
+        // ניתוק אמיתי (בלי תשובה מהשרת) עדיין לא נרשם, כדי לנסות שוב.
+        fetcher.failure = const AttachedUpdateNetworkException('no route');
+        await service().runScheduledCheck();
+        expect(recorded, 1);
+      },
+    );
+
     test('a database with a changed source is never contacted', () async {
       final path = database();
       await attach(path);
