@@ -15,3 +15,4 @@ next: library fix: count only target layouts that move the viewport (correction 
 - app test pushed: fix/scrollbar-thumb-stable-on-estimate-8037-v4 9f628127d (88/88 with fixed lib; fails with de174a405)
 - related suite running: bash /tmp/w/suite.sh (288 files from /tmp/w/related.txt; branch then dev)
 next: suite counts; full library tests on 444a4edf0; analyze/format/ui_lint; merge-tree; BODY/VERDICT + patch
+- 04:18Z real-app probe running: /tmp/w/drive.sh (dev=/tmp/w/rd @51519e9ca, branch=/tmp/w/rb @9f628127d + psl 444a4edf0 via package_config), harness thumb_probe_test.dart (will be in wip), library v41 db, WPE sdk per SHOTS.md
