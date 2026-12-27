@@ -14,3 +14,4 @@ update 2026-12-27T05:58:20Z
 final branch: fix/history-same-place-focus-8142 @ f2c003997 (pushed)
 running: related suites (319 files from /tmp list: grep OpenOrFocusTab|TabsBloc( in test + test/history test/tabs test/bookmarks test/workspaces), branch vs base, json reporter
 next: finish counts -> prbody/8142b-fix (BODY drafted)
+heartbeat: 2026-12-27T06:07:59Z (loop)
