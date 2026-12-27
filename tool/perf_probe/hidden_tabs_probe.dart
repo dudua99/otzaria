@@ -135,6 +135,32 @@ Future<void> phase(String name, Future<void> Function() action) async {
     counts[b.name] = (counts[b.name] ?? 0) + 1;
   }
   final top = counts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+  // Roots of the rebuild cascades: the outermost block inside each BUILD.
+  final blocks = [...timings.timedBlocks]
+    ..sort((a, b) => a.start != b.start ? a.start.compareTo(b.start) : b.end.compareTo(a.end));
+  final roots = <String, int>{};
+  final rootSize = <String, int>{};
+  final stack = <TimedBlock>[];
+  String? currentRoot;
+  for (final b in blocks) {
+    while (stack.isNotEmpty && stack.last.end <= b.start) {
+      stack.removeLast();
+    }
+    if (b.name == 'BUILD') {
+      stack
+        ..clear()
+        ..add(b);
+      currentRoot = null;
+      continue;
+    }
+    if (stack.length == 1 && stack.first.name == 'BUILD') {
+      roots[b.name] = (roots[b.name] ?? 0) + 1;
+      currentRoot = b.name;
+    }
+    if (currentRoot != null) rootSize[currentRoot] = (rootSize[currentRoot] ?? 0) + 1;
+    stack.add(b);
+  }
+  final rootList = rootSize.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
   List<MapEntry<String, int>> sorted(Map<String, int> m) =>
       (m.entries.toList()..sort((a, b) => b.value.compareTo(a.value)));
   out('HTPHASE', {
@@ -146,6 +172,7 @@ Future<void> phase(String name, Future<void> Function() action) async {
     'tasks': tasks - t0,
     'builds': counts.values.fold<int>(0, (a, b) => a + b),
     'topBuilds': {for (final e in top.take(40)) e.key: e.value},
+    'roots': {for (final e in rootList.take(30)) e.key: '${roots[e.key]}x/${e.value}'},
     'timersCreated': {for (final e in sorted(timersCreated).take(25)) e.key: e.value},
     'timersFired': {for (final e in sorted(timersFired).take(25)) e.key: e.value},
   });
