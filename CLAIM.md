@@ -11,3 +11,4 @@ next: test/text_book + test/tabs branch vs 5c11a284a; analyze/ui_lint; retake mi
 heartbeat 2026-12-27T09:07:22Z: built linux debug at d9aca02c7, library v44 in place; running seed + AFTER shots (integration_test/shots_8220_test.dart from prbody/8220b-shots). base unit tests running at 5c11a284a
 heartbeat 2026-12-27T09:22:49Z: shots pushed qa-shots/8220-real2 @ c9c5ef3c3 (after_missing message clean); no new conflicts vs 54 open PRs; ui_lint/format/analyze clean; test/text_book+test/tabs running on branch (/tmp/branch_tests.log) and base 5c11a284a
 next: counts, BODY/VERDICT, prbody/8220c-fix
+heartbeat 2026-12-27T09:33:11Z: suites still running (base +4272, branch +2481); BODY draft in progress
