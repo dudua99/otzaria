@@ -28,3 +28,4 @@ progress 2026-12-27T15:53:37Z:
 - normal content median 1394 -> 1236 ms; weak w1 4203 (8 samples) vs after run1 ~2.8 s / run2 ~9 s (main links read itself 1-4.5 s on weak, page cache under 4G cgroup) -> more weak runs running (/root/ap/w2b.tsv)
 - P2 (next, not done): screen _loadDefaults (cfg) duplicates the bloc's defaults query and waits behind the main links read (cfg start->resolved 540 ms normal, 4.1 s weak)
 next: failing test, commits on perf/page-shape-single-links-load-pageshape, before/after weak runs
+heartbeat: 2026-12-27T15:59:43Z (loop)
