@@ -20,3 +20,4 @@ next: stats, write prbody/re8253c-fix (early data: abc warm 964 vs dev unmarked 
 heartbeat: 2026-12-27T03:37:48Z (loop, series3 running)
 heartbeat: 2026-12-27T03:52:50Z (loop, series3 running)
 heartbeat: 2026-12-27T04:07:53Z (loop, series3 running)
+done: prbody/re8253c-fix 6d3a1f60c8926de4b1fa2dcf315bfe5da0e7342d (NOT READY: branch 910 warm / 1074 cold vs dev unmarked 681 / 597; branch fix/page-shape-initial-links-8176-v4 @ 9cc35b6a2)
