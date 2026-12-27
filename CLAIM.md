@@ -25,3 +25,4 @@ next: dev suite counts (running), then push prbody/re8304-qa
 heartbeat: 2026-12-27T04:57:21Z (loop, related suite running: bash /tmp/w/suite.sh)
 heartbeat: 2026-12-27T05:12:24Z (loop, related suite running: bash /tmp/w/suite.sh)
 heartbeat: 2026-12-27T05:27:26Z (loop, related suite running: bash /tmp/w/suite.sh)
+done: prbody/re8304-qa 9b2a98c (2026-12-27T05:29:03Z) READY + NEEDS LIBRARY MERGE psl/target-layouts-re8304 @ 444a4edf0; app branch @ 9f628127d
