@@ -1,0 +1,109 @@
+--- /tmp/ap_orig.dart	2026-12-27 06:40:57.393075480 +0000
++++ integration_test/support/action_probe.dart	2026-12-27 06:24:44.713401225 +0000
+@@ -544,6 +544,7 @@
+   final sample = ProbeSample(action.name, phase, repetition);
+   try {
+     probeLog('${action.name}: setup');
++    loadMark('SETUP ${action.name} $phase#$repetition');
+     await action.setup?.call(c);
+     await c.settle(timeout: const Duration(seconds: 8));
+   } catch (e) {
+@@ -553,6 +554,7 @@
+     return sample;
+   }
+   probeLog('${action.name}: act');
++  loadMark('ACT ${action.name} $phase#$repetition');
+ 
+   final frames = _Frames.instance;
+   final lag = _LagSampler();
+@@ -609,6 +611,7 @@
+     watching = false;
+     lag.stop();
+   }
++  loadMark('END ${action.name} $phase#$repetition');
+   final after = ProcSnapshot.take();
+   if (countBuilds) {
+     final timings = FlutterTimeline.debugCollect();
+@@ -790,7 +793,7 @@
+ 
+     await _prepareData();
+     final launchClock = Stopwatch()..start();
+-    app.main(const <String>[]);
++    _instrumented(() => app.main(const <String>[]));
+     final c = ProbeContext(tester);
+     _Frames.instance;
+     await c.waitFor(
+@@ -957,3 +960,73 @@
+   probeLog('screen texts: ${join(texts)}');
+   probeLog('screen tooltips: ${join(tips)}');
+ }
++
++void loadMark(String text) {
++  final p = Platform.environment['OTZ_LOAD_LOG'];
++  if (p == null) return;
++  File(p).writeAsStringSync(
++    '${DateTime.now().microsecondsSinceEpoch}\tMARK\t$text\n',
++    mode: FileMode.append,
++  );
++}
++
++String _otzStack() => StackTrace.current
++    .toString()
++    .split('\n')
++    .where((l) => l.contains('package:otzaria/'))
++    .take(5)
++    .map((l) => l.replaceAll(RegExp(r'^#\d+\s+'), '').trim())
++    .join(' < ');
++
++void _otzLog(String kind, String what, [String extra = '']) {
++  final p = Platform.environment['OTZ_LOAD_LOG'];
++  if (p == null) return;
++  File(p).writeAsStringSync(
++    '${DateTime.now().microsecondsSinceEpoch}\tmain\t$kind\t0\t0\t$what $extra\t${_otzStack()}\n',
++    mode: FileMode.append,
++  );
++}
++
++final class _LoadIO extends IOOverrides {
++  @override
++  File createFile(String path) {
++    if (path != Platform.environment['OTZ_LOAD_LOG']) _otzLog('file', path);
++    return super.createFile(path);
++  }
++
++  @override
++  Directory createDirectory(String path) {
++    _otzLog('dir', path);
++    return super.createDirectory(path);
++  }
++}
++
++void _instrumented(void Function() body) {
++  if (Platform.environment['OTZ_LOAD_LOG'] == null) return body();
++  IOOverrides.runWithIOOverrides(
++    () => runZoned(
++      body,
++      zoneSpecification: ZoneSpecification(
++        createTimer: (self, parent, zone, duration, f) {
++          if (duration >= const Duration(milliseconds: 200)) {
++            _otzLog('timer', '${duration.inMilliseconds}ms');
++          }
++          return parent.createTimer(zone, duration, f);
++        },
++        createPeriodicTimer: (self, parent, zone, period, f) {
++          _otzLog('periodic', '${period.inMilliseconds}ms');
++          final origin = _otzStack();
++          return parent.createPeriodicTimer(zone, period, (t) {
++            final p = Platform.environment['OTZ_LOAD_LOG']!;
++            File(p).writeAsStringSync(
++              '${DateTime.now().microsecondsSinceEpoch}\tmain\ttick\t0\t0\t${period.inMilliseconds}ms\t$origin\n',
++              mode: FileMode.append,
++            );
++            f(t);
++          });
++        },
++      ),
++    ),
++    _LoadIO(),
++  );
++}
