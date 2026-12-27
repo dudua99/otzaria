@@ -1,0 +1,196 @@
+From e4da3ce75f22afe41391c353211433aa0735ff36 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Sun, 27 Dec 2026 08:06:09 +0000
+Subject: [PATCH 4/4] =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90:=20=D7=9E?=
+ =?UTF-8?q?=D7=A4=D7=A8=D7=A9=D7=99=20=D7=AA=D7=A0"=D7=9A=20=D7=A9=D7=9B?=
+ =?UTF-8?q?=D7=95=D7=AA=D7=91=D7=99=D7=9D=20=D7=97=D7=99=D7=91=D7=95=D7=A8?=
+ =?UTF-8?q?=20=D7=A8=D7=A6=D7=99=D7=A3=20=D7=A0=D7=A9=D7=90=D7=A8=D7=99?=
+ =?UTF-8?q?=D7=9D=20=D7=A4=D7=99=D7=A8=D7=95=D7=A9,=20=D7=95=D7=9B=D7=95?=
+ =?UTF-8?q?=D7=AA=D7=A8=D7=AA=20=D7=98=D7=95=D7=95=D7=97=20=D7=A0=D7=A1?=
+ =?UTF-8?q?=D7=A4=D7=A8=D7=AA=20=D7=92=D7=9D=20=D7=91=D7=90=D7=9E=D7=A6?=
+ =?UTF-8?q?=D7=A2=20=D7=94=D7=A7=D7=98=D7=A2=20(Otzaria/otzaria#8166)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../sefariasqlite/SefariaLinksImporter.kt     | 36 ++++++++++---
+ .../SefariaTanakhVerseCitationTest.kt         | 54 +++++++++++++++----
+ 2 files changed, 75 insertions(+), 15 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
+index ec92a7a4..e4ea70d0 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
+@@ -379,6 +379,7 @@ internal class SefariaLinksImporter(
+      * range heading «(יד-טו)», a verse between two typed homes, a verse right after a run of typed
+      * homes, or opening words found in that verse and not in the typed home. The kept range is
+      * added to the comment's homes. Reads only the lines of rows the gate would demote.
++     * Rows of the commentators in [TANAKH_ESSAY_COMMENTATORS] are never demoted.
+      */
+     private suspend fun addTanakhTextHomes(
+         rows: Collection<Pair<String, String>>,
+@@ -387,10 +388,13 @@ internal class SefariaLinksImporter(
+         refsByBase: Map<String, RefEntry>,
+         lineKeyToId: Map<Pair<String, Int>, Long>,
+     ): Int {
+-        val candidates = rows.toSet().filter { (dep, base) ->
++        val (essays, candidates) = rows.toSet().filter { (dep, base) ->
+             isSameChapterMishnahCitation(dep, base, segmentAligned = false, homes = seifHomes[dep])
++        }.partition { (dep, _) -> isTanakhEssayCommentator(dep) }
++        if (candidates.isEmpty()) {
++            for ((dep, base) in essays) seifHomes.addHome(dep, base)
++            return essays.size
+         }
+-        if (candidates.isEmpty()) return 0
+         fun lineId(ref: String): Long? = resolveRefs(ref, refsByCanonical, refsByBase).firstOrNull()
+             ?.let { lineKeyToId[it.path to (it.lineIndex - 1)] }
+         val verseRefs = HashSet<String>()
+@@ -417,7 +421,8 @@ internal class SefariaLinksImporter(
+             }?.let { dep to it }
+         }
+         for ((dep, home) in added) seifHomes.addHome(dep, home)
+-        return added.size
++        for ((dep, base) in essays) seifHomes.addHome(dep, base)
++        return added.size + essays.size
+     }
+ 
+     private suspend fun insertSuppressedSides(accumulator: LinkSuppressionAccumulator) {
+@@ -1859,8 +1864,9 @@ internal fun tanakhTextHome(
+     val (chapter, verses) = chapterSegmentRange(baseRef) ?: return null
+     val homeVerses = homeVersesInChapter(homes, title, chapter)
+     val text = plainHebrew(comment)
+-    // «(יד-טו)» / «[ח-ט]» / Malbim's «השאלות (יד-טז)»: the comment heads itself with the verses it expounds.
+-    RANGE_HEADING_REGEX.find(text)?.let { match ->
++    // «(יד-טו)» / «[ח-ט]» / Malbim's «השאלות (יד-טז)»: the comment names the verses it expounds,
++    // at its head or further on (Abarbanel on II Samuel 20:8 «(ט-י) ולזה כאשר יואב»).
++    for (match in RANGE_HEADING_REGEX.findAll(text)) {
+         val first = HEBREW_VERSE_NUMBERS[match.groupValues[1].filter { it !in "\"'״׳" }]
+         val last = HEBREW_VERSE_NUMBERS[match.groupValues[2].filter { it !in "\"'״׳" }]
+         if (first != null && last != null && first <= last && first <= verses.last && verses.first <= last) {
+@@ -1892,6 +1898,24 @@ internal fun tanakhTextHome(
+     return null
+ }
+ 
++/**
++ * Otzaria/otzaria#8166: commentators whose blank rows to another verse of the chapter are kept as
++ * commentary. They write running essays, one segment expounding several verses (Ramban on
++ * Leviticus 14:4 «וטעם על פני השדה» is verse 7), so the text cannot tell a home from a citation.
++ * Read samples of the 2026-12-17 export: more than 2% of their demoted rows were real homes.
++ */
++internal val TANAKH_ESSAY_COMMENTATORS = setOf(
++    "Abarbanel", "Da'at Zekenim", "Ezra ben Solomon", "Haamek Davar", "Ibn Ezra", "Ibn Ezra HaKatzar",
++    "Kitzur Ba'al HaTurim", "Kli Yakar", "Malbim", "Nachal Eshkol", "Ohr Chadash", "Or HaChaim",
++    "Radak", "Ramban", "Rashbam", "Rashi", "Sforno",
++)
++
++/** `Ramban on Genesis 7:8:1`, `Ohr Chadash 1:2:11` → true; Gur Aryeh, Malbim Beur Hamilot → false. */
++internal fun isTanakhEssayCommentator(dependantRef: String): Boolean {
++    val title = dependantRef.trim().substringBeforeLast(' ')
++    return TANAKH_ESSAY_COMMENTATORS.any { title == it || title.startsWith("$it on ") }
++}
++
+ /** Words of a verse line, without its leading «(כו)» number. */
+ internal fun verseTextWords(content: String): List<String> =
+     verseQuoteWords(plainHebrew(content).replace(LEADING_MARK_REGEX, ""))
+@@ -1913,7 +1937,7 @@ private fun List<String>.containsRun(run: List<String>): Boolean =
+ private val HTML_TAG_REGEX = Regex("<[^>]+>")
+ private val HEBREW_POINTS_REGEX = Regex("[\u0591-\u05C7]")
+ private val HEBREW_WORD_REGEX = Regex("[א-ת]+")
+-private val RANGE_HEADING_REGEX = Regex("^\\s*(?:השאלות\\s*:?\\s*|\\[הערה\\s*:\\s*)?[\\[(]\\s*([א-ת\"'״׳]{1,5})\\s*[-–־]\\s*([א-ת\"'״׳]{1,5})\\s*[\\])]")
++private val RANGE_HEADING_REGEX = Regex("[\\[(]\\s*([א-ת\"'״׳]{1,5})\\s*[-–־]\\s*([א-ת\"'״׳]{1,5})\\s*[\\])]")
+ private val LEADING_MARK_REGEX = Regex("^\\s*[\\[(][^\\])]{1,12}[\\])]\\s*")
+ private val DIBUR_END_REGEX = Regex("[.:–,]| - ")
+ private val FINAL_LETTERS = mapOf('ך' to 'כ', 'ם' to 'מ', 'ן' to 'נ', 'ף' to 'פ', 'ץ' to 'צ')
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt
+index d9ccb61d..6677984a 100644
+--- a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt
+@@ -195,6 +195,15 @@ class SefariaTanakhVerseCitationTest {
+         assertEquals("Exodus 16:4-6", tanakhTextHome("Exodus 16:6", setOf("Exodus 16:4"), "<b>(ד-ו)</b> הנני") { _, _ -> emptyList() })
+         // A heading that does not reach the cited verse is no reason to keep it.
+         assertNull(tanakhTextHome("Exodus 16:9", setOf("Exodus 16:4"), "(ד-ו) הנני") { _, _ -> emptyList() })
++        // Otzaria/otzaria#8166 QA: the heading also counts in the middle of the segment (Abarbanel on
++        // II Samuel 20:8, Malbim on Psalms 107:39, Abarbanel on Judges 15:9 of the export).
++        assertEquals("II Samuel 20:9-10", tanakhTextHome("II Samuel 20:10", setOf("II Samuel 20:8"),
++            "כי ראה אותה נופלת בדרך מקרה, (ט-י) ולזה כאשר יואב החזיק בזקנו") { _, _ -> emptyList() })
++        assertEquals("Psalms 107:40-41", tanakhTextHome("Psalms 107:40", setOf("Psalms 107:39"),
++            "וימעטו, ולפעמים ימעטו וישחו, ע\"י עוצר רעה, כי (מ-מא) שפך, העוצר והמושל שכבשם") { _, _ -> emptyList() })
++        assertEquals("Judges 15:15-16", tanakhTextHome("Judges 15:16", setOf("Judges 15:9"),
++            "וזכר שעלו הפלשתים, (יא-יב) וכאשר ידעו זה בני יהודה ירדו, (טו-טז) וימצא לחי החמור") { _, _ -> emptyList() })
++        assertNull(tanakhTextHome("Judges 15:16", setOf("Judges 15:9"), "וזכר שעלו הפלשתים, (יא-יב) וכאשר ידעו זה בני יהודה ירדו") { _, _ -> emptyList() })
+     }
+ 
+     // Verse texts of the export, by verse number.
+@@ -243,10 +252,44 @@ class SefariaTanakhVerseCitationTest {
+ 
+     @Test
+     fun csvPreScanAndDatabaseInsertionDemoteTheCitedVerses() = runBlocking {
++        val types = importedLinkTypes("Gur Aryeh on Shemot")
++        assertEquals("COMMENTARY", types[4L to 5L])
++        assertEquals("REFERENCE", types[1L to 5L])
++        assertEquals("COMMENTARY", types[3L to 5L])
++        // No typed row for 16:32:1: its blank row is left as it was.
++        assertEquals("COMMENTARY", types[2L to 6L])
++        // The range heading keeps 16:16 for 16:15:1.
++        assertEquals("COMMENTARY", types[2L to 7L])
++    }
++
++    // Otzaria/otzaria#8166 QA: the running essays of Ibn Ezra, Ramban and the others keep their
++    // blank rows. The report's own example (Ibn Ezra on Exodus 16:31:1 → 16:15-30) stays commentary.
++    @Test
++    fun anEssayCommentatorKeepsItsBlankRows() = runBlocking {
++        val types = importedLinkTypes("Ibn Ezra on Exodus")
++        assertEquals("COMMENTARY", types[4L to 5L])
++        assertEquals("COMMENTARY", types[1L to 5L])
++        assertEquals("COMMENTARY", types[3L to 5L])
++        assertEquals("COMMENTARY", types[2L to 7L])
++    }
++
++    @Test
++    fun essayCommentatorsAreKnownByTheirTitle() {
++        for (ref in listOf("Ramban on Genesis 7:8:1", "Ibn Ezra on Exodus 16:31:1", "Ibn Ezra HaKatzar on Exodus 28:4:1",
++            "Rashi on I Chronicles 2:18:1", "Malbim on Psalms 107:39:1", "Ohr Chadash 1:2:11", "Or HaChaim on Genesis 1:1:1")) {
++            assertTrue(isTanakhEssayCommentator(ref), ref)
++        }
++        for (ref in listOf("Gur Aryeh on Bereishit 8:6:1", "Malbim Beur Hamilot on Psalms 64:8:1",
++            "David Zvi Hoffmann on Leviticus 4:16:1", "Metzudat David on Judges 5:17:1", "Rashi")) {
++            assertFalse(isTanakhEssayCommentator(ref), ref)
++        }
++    }
++
++    // Link types after importing the rows below with [comment] as the commentary's title.
++    private suspend fun importedLinkTypes(comment: String): Map<Pair<Long, Long>, String> {
+         val root = Files.createTempDirectory("seforim-verse-citation")
+         try {
+             val base = "Exodus"
+-            val comment = "Ibn Ezra on Exodus"
+             val links = Files.createDirectories(root.resolve("links"))
+             // Split the home and the citations across files, with both column orientations.
+             Files.writeString(links.resolve("homes.csv"),
+@@ -300,7 +343,7 @@ class SefariaTanakhVerseCitationTest {
+                     bookMetaById = mapOf(BASE to exodusMeta, COMMENT to commentaryMeta),
+                     refsByPath = entries.groupBy { it.path },
+                 )
+-                val types = driver.getConnection().createStatement().use { statement ->
++                return driver.getConnection().createStatement().use { statement ->
+                     statement.executeQuery(
+                         "SELECT l.sourceLineId, l.targetLineId, ct.name FROM link l " +
+                             "JOIN connection_type ct ON ct.id=l.connectionTypeId"
+@@ -308,13 +351,6 @@ class SefariaTanakhVerseCitationTest {
+                         while (rows.next()) put(rows.getLong(1) to rows.getLong(2), rows.getString(3))
+                     } }
+                 }
+-                assertEquals("COMMENTARY", types[4L to 5L])
+-                assertEquals("REFERENCE", types[1L to 5L])
+-                assertEquals("COMMENTARY", types[3L to 5L])
+-                // No typed row for 16:32:1: its blank row is left as it was.
+-                assertEquals("COMMENTARY", types[2L to 6L])
+-                // The range heading keeps 16:16 for 16:15:1.
+-                assertEquals("COMMENTARY", types[2L to 7L])
+             } finally {
+                 repo.close()
+             }
+-- 
+2.43.0
+

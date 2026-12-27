@@ -46,7 +46,7 @@ def homeset(dep,bt,ch):
     return out
 hdr={}
 EX=[x for x in (sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2] else [])]
-EXEMPT=lambda dep: any(dep.startswith(e+' on ') for e in EX)
+EXEMPT=lambda dt: any(dt==e or dt.startswith(e+' on ') for e in EX)
 why=collections.Counter(); kept=[]; demo=[]
 MINDH=int(sys.argv[1]) if len(sys.argv)>1 else 1
 for x in f:
@@ -57,7 +57,7 @@ for x in f:
     for m in RH.finditer(clean(t)):
         p,q=hn(m[1]),hn(m[2])
         if p and q and p<=q and not(b<p or a>q): r='header'; hdr[(dep,base)]=(p,q); break
-    if not r and EXEMPT(dep): r='exempt'
+    if not r and EXEMPT(dt): r='exempt'
     if not r and hv and any(min(hv)<v<max(hv) for v in range(a,b+1)): r='between'
     if not r:
         w=dh(t)
