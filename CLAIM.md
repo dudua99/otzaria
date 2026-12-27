@@ -5,3 +5,5 @@ wip: wip/qa-7887c (none yet)
 instructions: QA.md + notes/ms27.md (7887c) + prbody/7887c-fix
 done so far: claimed
 next: read BODYs, checkout branch, review, own tests
+progress 2026-12-27T06:59:56Z: 4 author tests + 3 own QA tests fail on base, pass on branch (own tests in /tmp only; will go to prbody). Found: 'event.scale == 1' already in releases 0.9.98.2+807 and 0.9.98.3+809/+14 -> not proven as the reporter's regression. Local uncommitted: drop unreachable _beginScaleIfNeeded call in undecided path (-1 line).
+next: related tests (test/pdf_book + importers of pdf_book) branch vs base, then commit/push the -1 line, prbody/7887c-qa
