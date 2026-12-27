@@ -134,8 +134,7 @@ class ScopeTree {
     return ScopeTree._(rootNodes, nodesByFacet);
   }
 
-  // התיקיות העליונות בסדר מסך הספרייה (topCategoryOrder), בדיוק כמו
-  // library_browser; הרמות הפנימיות ממויינות לפי normalizeOrder.
+  // התיקיות העליונות בסדר הספרייה (topCategoryOrder); הרמות הפנימיות ממויינות לפי normalizeOrder.
   static List<Category> _sortedTop(Library library) =>
       library.subCategories.toList()
         ..sort(SearchCatalogueOrderHelper.subCategoryOrder(library));

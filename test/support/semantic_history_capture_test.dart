@@ -176,7 +176,7 @@ class _Resources {
     whenListen(
       navigation,
       const Stream<NavigationState>.empty(),
-      initialState: const NavigationState(currentScreen: Screen.library),
+      initialState: const NavigationState(currentScreen: Screen.reading),
     );
     whenListen(
       library,
