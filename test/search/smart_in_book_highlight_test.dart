@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/models/search_engine_types.dart';
 import 'package:otzaria/search/search_engine_gateway.dart';
+import 'package:otzaria/search/search_query_builder.dart';
 import 'package:otzaria/utils/text/text_manipulation.dart' as utils;
 import 'package:otzaria_search/otzaria_text.dart' as se;
 
@@ -318,8 +319,18 @@ Future<void> main() async {
     });
 
     test('engine advanced prime paints the walk\'s matched terms', () async {
-      // a prefix walk: the index term that extends the typed word
-      const query = '\u05d0\u05d1';
+      // a typo walk: the index term one edit from the typed word is painted
+      // only from the terms the engine matched; a word one edit away that is
+      // not in the index stays unpainted.
+      const tov = '\u05d8\u05d5\u05d1';
+      const query = '\u05d8\u05d5\u05d5';
+      const options = {
+        '${query}_0': {SearchQueryBuilder.typoToleranceOptionKey: true},
+      };
+      bool painted(String word) => utils
+          .highLight(word, query, searchOptions: options)
+          .contains('color: otzaria-search-hit');
+      expect(painted(tov), isFalse);
       final index = await PrimeIndex.create(lines);
       addTearDown(index.dispose);
       final prepared = Completer<void>();
@@ -334,31 +345,15 @@ Future<void> main() async {
             query: query,
             facets: [],
             searchMode: SearchMode.advanced,
-            searchOptions: {
-              '${query}_0': {
-                '\u05e7\u05d9\u05d3\u05d5\u05de\u05d5\u05ea': false,
-                '\u05e1\u05d9\u05d5\u05de\u05d5\u05ea': true,
-              },
-            },
+            searchOptions: options,
           ),
         );
         await prepared.future.timeout(const Duration(seconds: 30));
       } finally {
         utils.highlightPatternRevision.removeListener(changed);
       }
-      expect(
-        utils.highLight(
-          '\u05d0\u05d1\u05d1',
-          query,
-          searchOptions: const {
-            '${query}_0': {
-              '\u05e7\u05d9\u05d3\u05d5\u05de\u05d5\u05ea': false,
-              '\u05e1\u05d9\u05d5\u05de\u05d5\u05ea': true,
-            },
-          },
-        ),
-        contains('color: otzaria-search-hit'),
-      );
+      expect(painted(tov), isTrue);
+      expect(painted('\u05d8\u05d5\u05d8'), isFalse);
     });
 
     test('מדיניות smart שנשמרה במצב לא מקורב משתמשת במטמון הרגיל', () async {
