@@ -7,3 +7,4 @@ done so far:
 - SeforimAcronymizer patch (2 commits on dcbce5e) in wip: drop bare עי"ר/עי״ר (5 books) and ע"י (חגיגה), add עי"ר קידושין / עי"ר ראש השנה; validate-db + ownership/literal/alias_rules checks pass; ownership case fails before.
 next: real find-ref on v44 vs patched book_acronym (probe from wip/fix-8187 / fv_harness from wip/fix-8301), wide query comparison; then prbody/lib8187-fix.
 heartbeat: 2026-12-27T05:46:36Z running fv harness base (/tmp/l8187/run.sh <app> <db> <out>, qall.txt 5443 queries = q8187 + 8301 q1/wide); patched run next
+done: prbody/lib8187-fix 6c0d0cd (wip/fix-lib8187 65a35bf) 2026-12-27T05:52:09Z
