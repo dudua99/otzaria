@@ -115,6 +115,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    String? clip;
+    debugSelectedTextCopyHandler = (c) => clip = c.plainText;
+    addTearDown(() => debugSelectedTextCopyHandler = null);
     for (final li in const [4, 6, 11]) {
     final plainLine = html_parser.parseFragment(content[li]).text!.trim();
     final key = plainLine.substring(0, 25);
@@ -222,6 +225,16 @@ void main() {
       await g.up();
       await tester.pumpAndSettle();
       print('DPR$dpr L$li word=[${w.group(0)}] next=[${nx.group(0)}] at=${t.key} gap=${gap.toStringAsFixed(1)}');
+      if (const bool.fromEnvironment('copy')) {
+        clip = null;
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyC);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+        await tester.pumpAndSettle();
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+        await tester.pumpAndSettle();
+        print('COPY8332 [$clip]');
+      }
       Element? el;
       for (final e in find.byType(AppContextMenuRegion).evaluate()) {
         final rb = e.renderObject as RenderBox;

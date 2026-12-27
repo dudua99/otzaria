@@ -1,0 +1,2916 @@
+DPR1.0 L4 word=[השותפין] next=[ממש] at=inLast gap=8.9
+COPY8332 [השותפין]
+DPR1.0 L4 word=[השותפין] next=[ממש] at=edge gap=8.9
+COPY8332 [השותפין]
+DPR1.0 L4 word=[השותפין] next=[ממש] at=space1/4 gap=8.9
+COPY8332 [השותפין]
+DPR1.0 L4 word=[השותפין] next=[ממש] at=space1/2 gap=8.9
+COPY8332 [השותפין]
+DPR1.0 L4 word=[השותפין] next=[ממש] at=space3/4 gap=8.9
+COPY8332 [השותפין ]
+DPR1.0 L4 word=[השותפין] next=[ממש] at=next+0 gap=8.9
+COPY8332 [השותפין ]
+DPR1.0 L4 word=[השותפין] next=[ממש] at=next-1 gap=8.9
+COPY8332 [השותפין ]
+DPR1.0 L4 word=[השותפין] next=[ממש] at=next-2 gap=8.9
+COPY8332 [השותפין ]
+DPR1.0 L4 word=[השותפין] next=[ממש] at=next-3 gap=8.9
+COPY8332 [השותפין ]
+DPR1.0 L4 word=[ממש] next=[אין] at=inLast gap=8.9
+COPY8332 [ממש]
+DPR1.0 L4 word=[ממש] next=[אין] at=edge gap=8.9
+COPY8332 [ממש]
+DPR1.0 L4 word=[ממש] next=[אין] at=space1/4 gap=8.9
+COPY8332 [ממש]
+DPR1.0 L4 word=[ממש] next=[אין] at=space1/2 gap=8.9
+COPY8332 [ממש]
+DPR1.0 L4 word=[ממש] next=[אין] at=space3/4 gap=8.9
+COPY8332 [ממש ]
+DPR1.0 L4 word=[ממש] next=[אין] at=next+0 gap=8.9
+COPY8332 [ממש ]
+DPR1.0 L4 word=[ממש] next=[אין] at=next-1 gap=8.9
+COPY8332 [ממש ]
+DPR1.0 L4 word=[ממש] next=[אין] at=next-2 gap=8.9
+COPY8332 [ממש ]
+DPR1.0 L4 word=[ממש] next=[אין] at=next-3 gap=8.9
+COPY8332 [ממש ]
+DPR1.0 L4 word=[אין] next=[משנין] at=inLast gap=8.9
+COPY8332 [אין]
+DPR1.0 L4 word=[אין] next=[משנין] at=edge gap=8.9
+COPY8332 [אין]
+DPR1.0 L4 word=[אין] next=[משנין] at=space1/4 gap=8.9
+COPY8332 [אין]
+DPR1.0 L4 word=[אין] next=[משנין] at=space1/2 gap=8.9
+COPY8332 [אין]
+DPR1.0 L4 word=[אין] next=[משנין] at=space3/4 gap=8.9
+COPY8332 [אין ]
+DPR1.0 L4 word=[אין] next=[משנין] at=next+0 gap=8.9
+COPY8332 [אין ]
+DPR1.0 L4 word=[אין] next=[משנין] at=next-1 gap=8.9
+COPY8332 [אין ]
+DPR1.0 L4 word=[אין] next=[משנין] at=next-2 gap=8.9
+COPY8332 [אין ]
+DPR1.0 L4 word=[אין] next=[משנין] at=next-3 gap=8.9
+COPY8332 [אין ]
+DPR1.0 L4 word=[מן] next=[המנהג] at=inLast gap=8.0
+COPY8332 [מן]
+DPR1.0 L4 word=[מן] next=[המנהג] at=edge gap=8.0
+COPY8332 [מן]
+DPR1.0 L4 word=[מן] next=[המנהג] at=space1/4 gap=8.0
+COPY8332 [מן]
+DPR1.0 L4 word=[מן] next=[המנהג] at=space1/2 gap=8.0
+COPY8332 [מן]
+DPR1.0 L4 word=[מן] next=[המנהג] at=space3/4 gap=8.0
+COPY8332 [מן ]
+DPR1.0 L4 word=[מן] next=[המנהג] at=next+0 gap=8.0
+COPY8332 [מן ]
+DPR1.0 L4 word=[מן] next=[המנהג] at=next-1 gap=8.0
+COPY8332 [מן ]
+DPR1.0 L4 word=[מן] next=[המנהג] at=next-2 gap=8.0
+COPY8332 [מן ]
+DPR1.0 L4 word=[מן] next=[המנהג] at=next-3 gap=8.0
+COPY8332 [מן ]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=inLast gap=8.0
+COPY8332 [המנהג]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=edge gap=8.0
+COPY8332 [המנהג]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=space1/4 gap=8.0
+COPY8332 [המנהג]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=space1/2 gap=8.0
+COPY8332 [המנהג]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=space3/4 gap=8.0
+COPY8332 [המנהג ]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=next+0 gap=8.0
+COPY8332 [המנהג ]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=next-1 gap=8.0
+COPY8332 [המנהג ]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=next-2 gap=8.0
+COPY8332 [המנהג ]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=next-3 gap=8.0
+COPY8332 [המנהג ]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=inLast gap=8.3
+COPY8332 [ויש]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=edge gap=8.3
+COPY8332 [ויש]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=space1/4 gap=8.3
+COPY8332 [ויש]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=space1/2 gap=8.3
+COPY8332 [ויש ]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=space3/4 gap=8.3
+COPY8332 [ויש ]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=next+0 gap=8.3
+COPY8332 [ויש ]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=next-1 gap=8.3
+COPY8332 [ויש ]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=next-2 gap=8.3
+COPY8332 [ויש ]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=next-3 gap=8.3
+COPY8332 [ויש ]
+DPR1.0 L4 word=[מפרשים] next=[שאין] at=inLast gap=8.3
+COPY8332 [מפרשים]
+DPR1.0 L4 word=[מפרשים] next=[שאין] at=edge gap=8.3
+COPY8332 [מפרשים]
+DPR1.0 L4 word=[מפרשים] next=[שאין] at=space1/4 gap=8.3
+COPY8332 [מפרשים]
+DPR1.0 L4 word=[מפרשים] next=[שאין] at=space1/2 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.0 L4 word=[מפרשים] next=[שאין] at=space3/4 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.0 L4 word=[מפרשים] next=[שאין] at=next+0 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.0 L4 word=[מפרשים] next=[שאין] at=next-1 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.0 L4 word=[מפרשים] next=[שאין] at=next-2 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.0 L4 word=[מפרשים] next=[שאין] at=next-3 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.0 L6 word=[שאין] next=[שם] at=inLast gap=10.0
+COPY8332 [שאין]
+DPR1.0 L6 word=[שאין] next=[שם] at=edge gap=10.0
+COPY8332 [שאין]
+DPR1.0 L6 word=[שאין] next=[שם] at=space1/4 gap=10.0
+COPY8332 [שאין]
+DPR1.0 L6 word=[שאין] next=[שם] at=space1/2 gap=10.0
+COPY8332 [שאין]
+DPR1.0 L6 word=[שאין] next=[שם] at=space3/4 gap=10.0
+COPY8332 [שאין ]
+DPR1.0 L6 word=[שאין] next=[שם] at=next+0 gap=10.0
+COPY8332 [שאין ]
+DPR1.0 L6 word=[שאין] next=[שם] at=next-1 gap=10.0
+COPY8332 [שאין ]
+DPR1.0 L6 word=[שאין] next=[שם] at=next-2 gap=10.0
+COPY8332 [שאין ]
+DPR1.0 L6 word=[שאין] next=[שם] at=next-3 gap=10.0
+COPY8332 [שאין ]
+DPR1.0 L6 word=[שם] next=[מנהג] at=inLast gap=10.0
+COPY8332 [שם]
+DPR1.0 L6 word=[שם] next=[מנהג] at=edge gap=10.0
+COPY8332 [שם]
+DPR1.0 L6 word=[שם] next=[מנהג] at=space1/4 gap=10.0
+COPY8332 [שם]
+DPR1.0 L6 word=[שם] next=[מנהג] at=space1/2 gap=10.0
+COPY8332 [שם]
+DPR1.0 L6 word=[שם] next=[מנהג] at=space3/4 gap=10.0
+COPY8332 [שם ]
+DPR1.0 L6 word=[שם] next=[מנהג] at=next+0 gap=10.0
+COPY8332 [שם ]
+DPR1.0 L6 word=[שם] next=[מנהג] at=next-1 gap=10.0
+COPY8332 [שם ]
+DPR1.0 L6 word=[שם] next=[מנהג] at=next-2 gap=10.0
+COPY8332 [שם ]
+DPR1.0 L6 word=[שם] next=[מנהג] at=next-3 gap=10.0
+COPY8332 [שם ]
+DPR1.0 L6 word=[מנהג] next=[לא] at=inLast gap=10.0
+COPY8332 [מנהג]
+DPR1.0 L6 word=[מנהג] next=[לא] at=edge gap=10.0
+COPY8332 [מנהג]
+DPR1.0 L6 word=[מנהג] next=[לא] at=space1/4 gap=10.0
+COPY8332 [מנהג]
+DPR1.0 L6 word=[מנהג] next=[לא] at=space1/2 gap=10.0
+COPY8332 [מנהג]
+DPR1.0 L6 word=[מנהג] next=[לא] at=space3/4 gap=10.0
+COPY8332 [מנהג ]
+DPR1.0 L6 word=[מנהג] next=[לא] at=next+0 gap=10.0
+COPY8332 [מנהג ]
+DPR1.0 L6 word=[מנהג] next=[לא] at=next-1 gap=10.0
+COPY8332 [מנהג ]
+DPR1.0 L6 word=[מנהג] next=[לא] at=next-2 gap=10.0
+COPY8332 [מנהג ]
+DPR1.0 L6 word=[מנהג] next=[לא] at=next-3 gap=10.0
+COPY8332 [מנהג ]
+DPR1.0 L6 word=[לא] next=[סגי] at=inLast gap=10.0
+COPY8332 [לא]
+DPR1.0 L6 word=[לא] next=[סגי] at=edge gap=10.0
+COPY8332 [לא]
+DPR1.0 L6 word=[לא] next=[סגי] at=space1/4 gap=10.0
+COPY8332 [לא]
+DPR1.0 L6 word=[לא] next=[סגי] at=space1/2 gap=10.0
+COPY8332 [לא]
+DPR1.0 L6 word=[לא] next=[סגי] at=space3/4 gap=10.0
+COPY8332 [לא ]
+DPR1.0 L6 word=[לא] next=[סגי] at=next+0 gap=10.0
+COPY8332 [לא ]
+DPR1.0 L6 word=[לא] next=[סגי] at=next-1 gap=10.0
+COPY8332 [לא ]
+DPR1.0 L6 word=[לא] next=[סגי] at=next-2 gap=10.0
+COPY8332 [לא ]
+DPR1.0 L6 word=[לא] next=[סגי] at=next-3 gap=10.0
+COPY8332 [לא ]
+DPR1.0 L6 word=[סגי] next=[להו] at=inLast gap=10.0
+COPY8332 [סגי]
+DPR1.0 L6 word=[סגי] next=[להו] at=edge gap=10.0
+COPY8332 [סגי]
+DPR1.0 L6 word=[סגי] next=[להו] at=space1/4 gap=10.0
+COPY8332 [סגי]
+DPR1.0 L6 word=[סגי] next=[להו] at=space1/2 gap=10.0
+COPY8332 [סגי]
+DPR1.0 L6 word=[סגי] next=[להו] at=space3/4 gap=10.0
+COPY8332 [סגי ]
+DPR1.0 L6 word=[סגי] next=[להו] at=next+0 gap=10.0
+COPY8332 [סגי ]
+DPR1.0 L6 word=[סגי] next=[להו] at=next-1 gap=10.0
+COPY8332 [סגי ]
+DPR1.0 L6 word=[סגי] next=[להו] at=next-2 gap=10.0
+COPY8332 [סגי ]
+DPR1.0 L6 word=[סגי] next=[להו] at=next-3 gap=10.0
+COPY8332 [סגי ]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=inLast gap=8.8
+COPY8332 [איכא]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=edge gap=8.8
+COPY8332 [איכא]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=space1/4 gap=8.8
+COPY8332 [איכא]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=space1/2 gap=8.8
+COPY8332 [איכא]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=space3/4 gap=8.8
+COPY8332 [איכא ]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=next+0 gap=8.8
+COPY8332 [איכא ]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=next-1 gap=8.8
+COPY8332 [איכא ]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=next-2 gap=8.8
+COPY8332 [איכא ]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=next-3 gap=8.8
+COPY8332 [איכא ]
+DPR1.0 L6 word=[מרבוותא] next=[ז"ל] at=inLast gap=8.8
+COPY8332 [מרבוותא]
+DPR1.0 L6 word=[מרבוותא] next=[ז"ל] at=edge gap=8.8
+COPY8332 [מרבוותא]
+DPR1.0 L6 word=[מרבוותא] next=[ז"ל] at=space1/4 gap=8.8
+COPY8332 [מרבוותא]
+DPR1.0 L6 word=[מרבוותא] next=[ז"ל] at=space1/2 gap=8.8
+COPY8332 [מרבוותא]
+DPR1.0 L6 word=[מרבוותא] next=[ז"ל] at=space3/4 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.0 L6 word=[מרבוותא] next=[ז"ל] at=next+0 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.0 L6 word=[מרבוותא] next=[ז"ל] at=next-1 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.0 L6 word=[מרבוותא] next=[ז"ל] at=next-2 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.0 L6 word=[מרבוותא] next=[ז"ל] at=next-3 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.0 L6 word=[האי] next=[דאם] at=inLast gap=8.0
+COPY8332 [האי]
+DPR1.0 L6 word=[האי] next=[דאם] at=edge gap=8.0
+COPY8332 [האי]
+DPR1.0 L6 word=[האי] next=[דאם] at=space1/4 gap=8.0
+COPY8332 [האי]
+DPR1.0 L6 word=[האי] next=[דאם] at=space1/2 gap=8.0
+COPY8332 [האי]
+DPR1.0 L6 word=[האי] next=[דאם] at=space3/4 gap=8.0
+COPY8332 [האי ]
+DPR1.0 L6 word=[האי] next=[דאם] at=next+0 gap=8.0
+COPY8332 [האי ]
+DPR1.0 L6 word=[האי] next=[דאם] at=next-1 gap=8.0
+COPY8332 [האי ]
+DPR1.0 L6 word=[האי] next=[דאם] at=next-2 gap=8.0
+COPY8332 [האי ]
+DPR1.0 L6 word=[האי] next=[דאם] at=next-3 gap=8.0
+COPY8332 [האי ]
+DPR1.0 L6 word=[דאם] next=[נהגו] at=inLast gap=8.0
+COPY8332 [דאם]
+DPR1.0 L6 word=[דאם] next=[נהגו] at=edge gap=8.0
+COPY8332 [דאם]
+DPR1.0 L6 word=[דאם] next=[נהגו] at=space1/4 gap=8.0
+COPY8332 [דאם]
+DPR1.0 L6 word=[דאם] next=[נהגו] at=space1/2 gap=8.0
+COPY8332 [דאם]
+DPR1.0 L6 word=[דאם] next=[נהגו] at=space3/4 gap=8.0
+COPY8332 [דאם ]
+DPR1.0 L6 word=[דאם] next=[נהגו] at=next+0 gap=8.0
+COPY8332 [דאם ]
+DPR1.0 L6 word=[דאם] next=[נהגו] at=next-1 gap=8.0
+COPY8332 [דאם ]
+DPR1.0 L6 word=[דאם] next=[נהגו] at=next-2 gap=8.0
+COPY8332 [דאם ]
+DPR1.0 L6 word=[דאם] next=[נהגו] at=next-3 gap=8.0
+COPY8332 [דאם ]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=inLast gap=8.0
+COPY8332 [נהגו]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=edge gap=8.0
+COPY8332 [נהגו]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=space1/4 gap=8.0
+COPY8332 [נהגו]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=space1/2 gap=8.0
+COPY8332 [נהגו]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=space3/4 gap=8.0
+COPY8332 [נהגו ]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=next+0 gap=8.0
+COPY8332 [נהגו ]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=next-1 gap=8.0
+COPY8332 [נהגו ]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=next-2 gap=8.0
+COPY8332 [נהגו ]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=next-3 gap=8.0
+COPY8332 [נהגו ]
+DPR1.0 L6 word=[שלא] next=[לגדור] at=inLast gap=8.0
+COPY8332 [שלא]
+DPR1.0 L6 word=[שלא] next=[לגדור] at=edge gap=8.0
+COPY8332 [שלא]
+DPR1.0 L6 word=[שלא] next=[לגדור] at=space1/4 gap=8.0
+COPY8332 [שלא]
+DPR1.0 L6 word=[שלא] next=[לגדור] at=space1/2 gap=8.0
+COPY8332 [שלא]
+DPR1.0 L6 word=[שלא] next=[לגדור] at=space3/4 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[שלא] next=[לגדור] at=next+0 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[שלא] next=[לגדור] at=next-1 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[שלא] next=[לגדור] at=next-2 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[שלא] next=[לגדור] at=next-3 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[לגדור] next=[אין] at=inLast gap=8.0
+COPY8332 [לגדור]
+DPR1.0 L6 word=[לגדור] next=[אין] at=edge gap=8.0
+COPY8332 [לגדור]
+DPR1.0 L6 word=[לגדור] next=[אין] at=space1/4 gap=8.0
+COPY8332 [לגדור]
+DPR1.0 L6 word=[לגדור] next=[אין] at=space1/2 gap=8.0
+COPY8332 [לגדור]
+DPR1.0 L6 word=[לגדור] next=[אין] at=space3/4 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L6 word=[לגדור] next=[אין] at=next+0 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L6 word=[לגדור] next=[אין] at=next-1 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L6 word=[לגדור] next=[אין] at=next-2 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L6 word=[לגדור] next=[אין] at=next-3 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=inLast gap=8.0
+COPY8332 [אין]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=edge gap=8.0
+COPY8332 [אין]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=space1/4 gap=8.0
+COPY8332 [אין]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=space1/2 gap=8.0
+COPY8332 [אין]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=space3/4 gap=8.0
+COPY8332 [אין ]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=next+0 gap=8.0
+COPY8332 [אין ]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=next-1 gap=8.0
+COPY8332 [אין ]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=next-2 gap=8.0
+COPY8332 [אין ]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=next-3 gap=8.0
+COPY8332 [אין ]
+DPR1.0 L6 word=[ואין] next=[דינם] at=inLast gap=8.5
+COPY8332 [ואין]
+DPR1.0 L6 word=[ואין] next=[דינם] at=edge gap=8.5
+COPY8332 [ואין]
+DPR1.0 L6 word=[ואין] next=[דינם] at=space1/4 gap=8.5
+COPY8332 [ואין]
+DPR1.0 L6 word=[ואין] next=[דינם] at=space1/2 gap=8.5
+COPY8332 [ואין]
+DPR1.0 L6 word=[ואין] next=[דינם] at=space3/4 gap=8.5
+COPY8332 [ואין ]
+DPR1.0 L6 word=[ואין] next=[דינם] at=next+0 gap=8.5
+COPY8332 [ואין ]
+DPR1.0 L6 word=[ואין] next=[דינם] at=next-1 gap=8.5
+COPY8332 [ואין ]
+DPR1.0 L6 word=[ואין] next=[דינם] at=next-2 gap=8.5
+COPY8332 [ואין ]
+DPR1.0 L6 word=[ואין] next=[דינם] at=next-3 gap=8.5
+COPY8332 [ואין ]
+DPR1.0 L6 word=[דינם] next=[יפה] at=inLast gap=8.5
+COPY8332 [דינם]
+DPR1.0 L6 word=[דינם] next=[יפה] at=edge gap=8.5
+COPY8332 [דינם]
+DPR1.0 L6 word=[דינם] next=[יפה] at=space1/4 gap=8.5
+COPY8332 [דינם]
+DPR1.0 L6 word=[דינם] next=[יפה] at=space1/2 gap=8.5
+COPY8332 [דינם]
+DPR1.0 L6 word=[דינם] next=[יפה] at=space3/4 gap=8.5
+COPY8332 [דינם ]
+DPR1.0 L6 word=[דינם] next=[יפה] at=next+0 gap=8.5
+COPY8332 [דינם ]
+DPR1.0 L6 word=[דינם] next=[יפה] at=next-1 gap=8.5
+COPY8332 [דינם ]
+DPR1.0 L6 word=[דינם] next=[יפה] at=next-2 gap=8.5
+COPY8332 [דינם ]
+DPR1.0 L6 word=[דינם] next=[יפה] at=next-3 gap=8.5
+COPY8332 [דינם ]
+DPR1.0 L6 word=[שכן] next=[דרכם] at=inLast gap=8.0
+COPY8332 [שכן]
+DPR1.0 L6 word=[שכן] next=[דרכם] at=edge gap=8.0
+COPY8332 [שכן]
+DPR1.0 L6 word=[שכן] next=[דרכם] at=space1/4 gap=8.0
+COPY8332 [שכן]
+DPR1.0 L6 word=[שכן] next=[דרכם] at=space1/2 gap=8.0
+COPY8332 [שכן]
+DPR1.0 L6 word=[שכן] next=[דרכם] at=space3/4 gap=8.0
+COPY8332 [שכן ]
+DPR1.0 L6 word=[שכן] next=[דרכם] at=next+0 gap=8.0
+COPY8332 [שכן ]
+DPR1.0 L6 word=[שכן] next=[דרכם] at=next-1 gap=8.0
+COPY8332 [שכן ]
+DPR1.0 L6 word=[שכן] next=[דרכם] at=next-2 gap=8.0
+COPY8332 [שכן ]
+DPR1.0 L6 word=[שכן] next=[דרכם] at=next-3 gap=8.0
+COPY8332 [שכן ]
+DPR1.0 L6 word=[דרכם] next=[לקרב] at=inLast gap=8.0
+COPY8332 [דרכם]
+DPR1.0 L6 word=[דרכם] next=[לקרב] at=edge gap=8.0
+COPY8332 [דרכם]
+DPR1.0 L6 word=[דרכם] next=[לקרב] at=space1/4 gap=8.0
+COPY8332 [דרכם]
+DPR1.0 L6 word=[דרכם] next=[לקרב] at=space1/2 gap=8.0
+COPY8332 [דרכם]
+DPR1.0 L6 word=[דרכם] next=[לקרב] at=space3/4 gap=8.0
+COPY8332 [דרכם ]
+DPR1.0 L6 word=[דרכם] next=[לקרב] at=next+0 gap=8.0
+COPY8332 [דרכם ]
+DPR1.0 L6 word=[דרכם] next=[לקרב] at=next-1 gap=8.0
+COPY8332 [דרכם ]
+DPR1.0 L6 word=[דרכם] next=[לקרב] at=next-2 gap=8.0
+COPY8332 [דרכם ]
+DPR1.0 L6 word=[דרכם] next=[לקרב] at=next-3 gap=8.0
+COPY8332 [דרכם ]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=inLast gap=8.0
+COPY8332 [לקרב]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=edge gap=8.0
+COPY8332 [לקרב]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=space1/4 gap=8.0
+COPY8332 [לקרב]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=space1/2 gap=8.0
+COPY8332 [לקרב]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=space3/4 gap=8.0
+COPY8332 [לקרב ]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=next+0 gap=8.0
+COPY8332 [לקרב ]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=next-1 gap=8.0
+COPY8332 [לקרב ]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=next-2 gap=8.0
+COPY8332 [לקרב ]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=next-3 gap=8.0
+COPY8332 [לקרב ]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=inLast gap=8.0
+COPY8332 [הענינים.]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=edge gap=8.0
+COPY8332 [הענינים.]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=space1/4 gap=8.0
+COPY8332 [הענינים.]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=space1/2 gap=8.0
+COPY8332 [הענינים.]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=space3/4 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=next+0 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=next-1 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=next-2 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=next-3 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.0 L6 word=[כך] next=[נראה] at=inLast gap=8.0
+COPY8332 [כך]
+DPR1.0 L6 word=[כך] next=[נראה] at=edge gap=8.0
+COPY8332 [כך]
+DPR1.0 L6 word=[כך] next=[נראה] at=space1/4 gap=8.0
+COPY8332 [כך]
+DPR1.0 L6 word=[כך] next=[נראה] at=space1/2 gap=8.0
+COPY8332 [כך]
+DPR1.0 L6 word=[כך] next=[נראה] at=space3/4 gap=8.0
+COPY8332 [כך ]
+DPR1.0 L6 word=[כך] next=[נראה] at=next+0 gap=8.0
+COPY8332 [כך ]
+DPR1.0 L6 word=[כך] next=[נראה] at=next-1 gap=8.0
+COPY8332 [כך ]
+DPR1.0 L6 word=[כך] next=[נראה] at=next-2 gap=8.0
+COPY8332 [כך ]
+DPR1.0 L6 word=[כך] next=[נראה] at=next-3 gap=8.0
+COPY8332 [כך ]
+DPR1.0 L6 word=[נראה] next=[לי.] at=inLast gap=8.0
+COPY8332 [נראה]
+DPR1.0 L6 word=[נראה] next=[לי.] at=edge gap=8.0
+COPY8332 [נראה]
+DPR1.0 L6 word=[נראה] next=[לי.] at=space1/4 gap=8.0
+COPY8332 [נראה]
+DPR1.0 L6 word=[נראה] next=[לי.] at=space1/2 gap=8.0
+COPY8332 [נראה]
+DPR1.0 L6 word=[נראה] next=[לי.] at=space3/4 gap=8.0
+COPY8332 [נראה ]
+DPR1.0 L6 word=[נראה] next=[לי.] at=next+0 gap=8.0
+COPY8332 [נראה ]
+DPR1.0 L6 word=[נראה] next=[לי.] at=next-1 gap=8.0
+COPY8332 [נראה ]
+DPR1.0 L6 word=[נראה] next=[לי.] at=next-2 gap=8.0
+COPY8332 [נראה ]
+DPR1.0 L6 word=[נראה] next=[לי.] at=next-3 gap=8.0
+COPY8332 [נראה ]
+DPR1.0 L6 word=[עוד] next=[יש] at=inLast gap=8.1
+COPY8332 [עוד]
+DPR1.0 L6 word=[עוד] next=[יש] at=edge gap=8.1
+COPY8332 [עוד]
+DPR1.0 L6 word=[עוד] next=[יש] at=space1/4 gap=8.1
+COPY8332 [עוד]
+DPR1.0 L6 word=[עוד] next=[יש] at=space1/2 gap=8.1
+COPY8332 [עוד]
+DPR1.0 L6 word=[עוד] next=[יש] at=space3/4 gap=8.1
+COPY8332 [עוד ]
+DPR1.0 L6 word=[עוד] next=[יש] at=next+0 gap=8.1
+COPY8332 [עוד ]
+DPR1.0 L6 word=[עוד] next=[יש] at=next-1 gap=8.1
+COPY8332 [עוד ]
+DPR1.0 L6 word=[עוד] next=[יש] at=next-2 gap=8.1
+COPY8332 [עוד ]
+DPR1.0 L6 word=[עוד] next=[יש] at=next-3 gap=8.1
+COPY8332 [עוד ]
+DPR1.0 L6 word=[יש] next=[מרבוותא] at=inLast gap=8.1
+COPY8332 [יש]
+DPR1.0 L6 word=[יש] next=[מרבוותא] at=edge gap=8.1
+COPY8332 [יש]
+DPR1.0 L6 word=[יש] next=[מרבוותא] at=space1/4 gap=8.1
+COPY8332 [יש]
+DPR1.0 L6 word=[יש] next=[מרבוותא] at=space1/2 gap=8.1
+COPY8332 [יש]
+DPR1.0 L6 word=[יש] next=[מרבוותא] at=space3/4 gap=8.1
+COPY8332 [יש ]
+DPR1.0 L6 word=[יש] next=[מרבוותא] at=next+0 gap=8.1
+COPY8332 [יש ]
+DPR1.0 L6 word=[יש] next=[מרבוותא] at=next-1 gap=8.1
+COPY8332 [יש ]
+DPR1.0 L6 word=[יש] next=[מרבוותא] at=next-2 gap=8.1
+COPY8332 [יש ]
+DPR1.0 L6 word=[יש] next=[מרבוותא] at=next-3 gap=8.1
+COPY8332 [יש ]
+DPR1.0 L6 word=[עראי,] next=[כדי] at=inLast gap=8.0
+COPY8332 [עראי,]
+DPR1.0 L6 word=[עראי,] next=[כדי] at=edge gap=8.0
+COPY8332 [עראי,]
+DPR1.0 L6 word=[עראי,] next=[כדי] at=space1/4 gap=8.0
+COPY8332 [עראי,]
+DPR1.0 L6 word=[עראי,] next=[כדי] at=space1/2 gap=8.0
+COPY8332 [עראי,]
+DPR1.0 L6 word=[עראי,] next=[כדי] at=space3/4 gap=8.0
+COPY8332 [עראי, ]
+DPR1.0 L6 word=[עראי,] next=[כדי] at=next+0 gap=8.0
+COPY8332 [עראי, ]
+DPR1.0 L6 word=[עראי,] next=[כדי] at=next-1 gap=8.0
+COPY8332 [עראי, ]
+DPR1.0 L6 word=[עראי,] next=[כדי] at=next-2 gap=8.0
+COPY8332 [עראי, ]
+DPR1.0 L6 word=[עראי,] next=[כדי] at=next-3 gap=8.0
+COPY8332 [עראי, ]
+DPR1.0 L6 word=[כדי] next=[שלא] at=inLast gap=8.0
+COPY8332 [כדי]
+DPR1.0 L6 word=[כדי] next=[שלא] at=edge gap=8.0
+COPY8332 [כדי]
+DPR1.0 L6 word=[כדי] next=[שלא] at=space1/4 gap=8.0
+COPY8332 [כדי]
+DPR1.0 L6 word=[כדי] next=[שלא] at=space1/2 gap=8.0
+COPY8332 [כדי]
+DPR1.0 L6 word=[כדי] next=[שלא] at=space3/4 gap=8.0
+COPY8332 [כדי ]
+DPR1.0 L6 word=[כדי] next=[שלא] at=next+0 gap=8.0
+COPY8332 [כדי ]
+DPR1.0 L6 word=[כדי] next=[שלא] at=next-1 gap=8.0
+COPY8332 [כדי ]
+DPR1.0 L6 word=[כדי] next=[שלא] at=next-2 gap=8.0
+COPY8332 [כדי ]
+DPR1.0 L6 word=[כדי] next=[שלא] at=next-3 gap=8.0
+COPY8332 [כדי ]
+DPR1.0 L6 word=[שלא] next=[יהא] at=inLast gap=8.0
+COPY8332 [שלא]
+DPR1.0 L6 word=[שלא] next=[יהא] at=edge gap=8.0
+COPY8332 [שלא]
+DPR1.0 L6 word=[שלא] next=[יהא] at=space1/4 gap=8.0
+COPY8332 [שלא]
+DPR1.0 L6 word=[שלא] next=[יהא] at=space1/2 gap=8.0
+COPY8332 [שלא]
+DPR1.0 L6 word=[שלא] next=[יהא] at=space3/4 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[שלא] next=[יהא] at=next+0 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[שלא] next=[יהא] at=next-1 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[שלא] next=[יהא] at=next-2 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[שלא] next=[יהא] at=next-3 gap=8.0
+COPY8332 [שלא ]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=inLast gap=8.0
+COPY8332 [יהא]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=edge gap=8.0
+COPY8332 [יהא]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=space1/4 gap=8.0
+COPY8332 [יהא]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=space1/2 gap=8.0
+COPY8332 [יהא]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=space3/4 gap=8.0
+COPY8332 [יהא ]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=next+0 gap=8.0
+COPY8332 [יהא ]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=next-1 gap=8.0
+COPY8332 [יהא ]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=next-2 gap=8.0
+COPY8332 [יהא ]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=next-3 gap=8.0
+COPY8332 [יהא ]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=inLast gap=8.0
+COPY8332 [זקוק]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=edge gap=8.0
+COPY8332 [זקוק]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=space1/4 gap=8.0
+COPY8332 [זקוק]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=space1/2 gap=8.0
+COPY8332 [זקוק]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=space3/4 gap=8.0
+COPY8332 [זקוק ]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=next+0 gap=8.0
+COPY8332 [זקוק ]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=next-1 gap=8.0
+COPY8332 [זקוק ]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=next-2 gap=8.0
+COPY8332 [זקוק ]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=next-3 gap=8.0
+COPY8332 [זקוק ]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=inLast gap=8.0
+COPY8332 [לבנות]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=edge gap=8.0
+COPY8332 [לבנות]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=space1/4 gap=8.0
+COPY8332 [לבנות]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=space1/2 gap=8.0
+COPY8332 [לבנות]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=space3/4 gap=8.0
+COPY8332 [לבנות ]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=next+0 gap=8.0
+COPY8332 [לבנות ]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=next-1 gap=8.0
+COPY8332 [לבנות ]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=next-2 gap=8.0
+COPY8332 [לבנות ]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=next-3 gap=8.0
+COPY8332 [לבנות ]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=inLast gap=8.3
+COPY8332 [ואינו]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=edge gap=8.3
+COPY8332 [ואינו]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=space1/4 gap=8.3
+COPY8332 [ואינו]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=space1/2 gap=8.3
+COPY8332 [ואינו]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=space3/4 gap=8.3
+COPY8332 [ואינו ]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=next+0 gap=8.3
+COPY8332 [ואינו ]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=next-1 gap=8.3
+COPY8332 [ואינו ]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=next-2 gap=8.3
+COPY8332 [ואינו ]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=next-3 gap=8.3
+COPY8332 [ואינו ]
+DPR1.0 L6 word=[מחוור] next=[בעיני] at=inLast gap=8.3
+COPY8332 [מחוור]
+DPR1.0 L6 word=[מחוור] next=[בעיני] at=edge gap=8.3
+COPY8332 [מחוור]
+DPR1.0 L6 word=[מחוור] next=[בעיני] at=space1/4 gap=8.3
+COPY8332 [מחוור]
+DPR1.0 L6 word=[מחוור] next=[בעיני] at=space1/2 gap=8.3
+COPY8332 [מחוור]
+DPR1.0 L6 word=[מחוור] next=[בעיני] at=space3/4 gap=8.3
+COPY8332 [מחוור ]
+DPR1.0 L6 word=[מחוור] next=[בעיני] at=next+0 gap=8.3
+COPY8332 [מחוור ]
+DPR1.0 L6 word=[מחוור] next=[בעיני] at=next-1 gap=8.3
+COPY8332 [מחוור ]
+DPR1.0 L6 word=[מחוור] next=[בעיני] at=next-2 gap=8.3
+COPY8332 [מחוור ]
+DPR1.0 L6 word=[מחוור] next=[בעיני] at=next-3 gap=8.3
+COPY8332 [מחוור ]
+DPR1.0 L11 word=[ומאתים] next=[בעוד] at=inLast gap=8.0
+COPY8332 [ומאתים]
+DPR1.0 L11 word=[ומאתים] next=[בעוד] at=edge gap=8.0
+COPY8332 [ומאתים]
+DPR1.0 L11 word=[ומאתים] next=[בעוד] at=space1/4 gap=8.0
+COPY8332 [ומאתים]
+DPR1.0 L11 word=[ומאתים] next=[בעוד] at=space1/2 gap=8.0
+COPY8332 [ומאתים]
+DPR1.0 L11 word=[ומאתים] next=[בעוד] at=space3/4 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.0 L11 word=[ומאתים] next=[בעוד] at=next+0 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.0 L11 word=[ומאתים] next=[בעוד] at=next-1 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.0 L11 word=[ומאתים] next=[בעוד] at=next-2 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.0 L11 word=[ומאתים] next=[בעוד] at=next-3 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.0 L11 word=[בעוד] next=[שהוא] at=inLast gap=8.0
+COPY8332 [בעוד]
+DPR1.0 L11 word=[בעוד] next=[שהוא] at=edge gap=8.0
+COPY8332 [בעוד]
+DPR1.0 L11 word=[בעוד] next=[שהוא] at=space1/4 gap=8.0
+COPY8332 [בעוד]
+DPR1.0 L11 word=[בעוד] next=[שהוא] at=space1/2 gap=8.0
+COPY8332 [בעוד]
+DPR1.0 L11 word=[בעוד] next=[שהוא] at=space3/4 gap=8.0
+COPY8332 [בעוד ]
+DPR1.0 L11 word=[בעוד] next=[שהוא] at=next+0 gap=8.0
+COPY8332 [בעוד ]
+DPR1.0 L11 word=[בעוד] next=[שהוא] at=next-1 gap=8.0
+COPY8332 [בעוד ]
+DPR1.0 L11 word=[בעוד] next=[שהוא] at=next-2 gap=8.0
+COPY8332 [בעוד ]
+DPR1.0 L11 word=[בעוד] next=[שהוא] at=next-3 gap=8.0
+COPY8332 [בעוד ]
+DPR1.0 L11 word=[שהוא] next=[מתעסק] at=inLast gap=8.0
+COPY8332 [שהוא]
+DPR1.0 L11 word=[שהוא] next=[מתעסק] at=edge gap=8.0
+COPY8332 [שהוא]
+DPR1.0 L11 word=[שהוא] next=[מתעסק] at=space1/4 gap=8.0
+COPY8332 [שהוא]
+DPR1.0 L11 word=[שהוא] next=[מתעסק] at=space1/2 gap=8.0
+COPY8332 [שהוא]
+DPR1.0 L11 word=[שהוא] next=[מתעסק] at=space3/4 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[שהוא] next=[מתעסק] at=next+0 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[שהוא] next=[מתעסק] at=next-1 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[שהוא] next=[מתעסק] at=next-2 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[שהוא] next=[מתעסק] at=next-3 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[מתעסק] next=[לגדרה] at=inLast gap=8.0
+COPY8332 [מתעסק]
+DPR1.0 L11 word=[מתעסק] next=[לגדרה] at=edge gap=8.0
+COPY8332 [מתעסק]
+DPR1.0 L11 word=[מתעסק] next=[לגדרה] at=space1/4 gap=8.0
+COPY8332 [מתעסק]
+DPR1.0 L11 word=[מתעסק] next=[לגדרה] at=space1/2 gap=8.0
+COPY8332 [מתעסק]
+DPR1.0 L11 word=[מתעסק] next=[לגדרה] at=space3/4 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.0 L11 word=[מתעסק] next=[לגדרה] at=next+0 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.0 L11 word=[מתעסק] next=[לגדרה] at=next-1 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.0 L11 word=[מתעסק] next=[לגדרה] at=next-2 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.0 L11 word=[מתעסק] next=[לגדרה] at=next-3 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.0 L11 word=[לגדרה] next=[לא] at=inLast gap=8.0
+COPY8332 [לגדרה]
+DPR1.0 L11 word=[לגדרה] next=[לא] at=edge gap=8.0
+COPY8332 [לגדרה]
+DPR1.0 L11 word=[לגדרה] next=[לא] at=space1/4 gap=8.0
+COPY8332 [לגדרה]
+DPR1.0 L11 word=[לגדרה] next=[לא] at=space1/2 gap=8.0
+COPY8332 [לגדרה]
+DPR1.0 L11 word=[לגדרה] next=[לא] at=space3/4 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.0 L11 word=[לגדרה] next=[לא] at=next+0 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.0 L11 word=[לגדרה] next=[לא] at=next-1 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.0 L11 word=[לגדרה] next=[לא] at=next-2 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.0 L11 word=[לגדרה] next=[לא] at=next-3 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.0 L11 word=[לא] next=[קדש.] at=inLast gap=8.0
+COPY8332 [לא]
+DPR1.0 L11 word=[לא] next=[קדש.] at=edge gap=8.0
+COPY8332 [לא]
+DPR1.0 L11 word=[לא] next=[קדש.] at=space1/4 gap=8.0
+COPY8332 [לא]
+DPR1.0 L11 word=[לא] next=[קדש.] at=space1/2 gap=8.0
+COPY8332 [לא]
+DPR1.0 L11 word=[לא] next=[קדש.] at=space3/4 gap=8.0
+COPY8332 [לא ]
+DPR1.0 L11 word=[לא] next=[קדש.] at=next+0 gap=8.0
+COPY8332 [לא ]
+DPR1.0 L11 word=[לא] next=[קדש.] at=next-1 gap=8.0
+COPY8332 [לא ]
+DPR1.0 L11 word=[לא] next=[קדש.] at=next-2 gap=8.0
+COPY8332 [לא ]
+DPR1.0 L11 word=[לא] next=[קדש.] at=next-3 gap=8.0
+COPY8332 [לא ]
+DPR1.0 L11 word=[והא] next=[דקתני] at=inLast gap=8.9
+COPY8332 [והא]
+DPR1.0 L11 word=[והא] next=[דקתני] at=edge gap=8.9
+COPY8332 [והא]
+DPR1.0 L11 word=[והא] next=[דקתני] at=space1/4 gap=8.9
+COPY8332 [והא]
+DPR1.0 L11 word=[והא] next=[דקתני] at=space1/2 gap=8.9
+COPY8332 [והא]
+DPR1.0 L11 word=[והא] next=[דקתני] at=space3/4 gap=8.9
+COPY8332 [והא ]
+DPR1.0 L11 word=[והא] next=[דקתני] at=next+0 gap=8.9
+COPY8332 [והא ]
+DPR1.0 L11 word=[והא] next=[דקתני] at=next-1 gap=8.9
+COPY8332 [והא ]
+DPR1.0 L11 word=[והא] next=[דקתני] at=next-2 gap=8.9
+COPY8332 [והא ]
+DPR1.0 L11 word=[והא] next=[דקתני] at=next-3 gap=8.9
+COPY8332 [והא ]
+DPR1.0 L11 word=[דקתני] next=[נפרצה] at=inLast gap=8.9
+COPY8332 [דקתני]
+DPR1.0 L11 word=[דקתני] next=[נפרצה] at=edge gap=8.9
+COPY8332 [דקתני]
+DPR1.0 L11 word=[דקתני] next=[נפרצה] at=space1/4 gap=8.9
+COPY8332 [דקתני]
+DPR1.0 L11 word=[דקתני] next=[נפרצה] at=space1/2 gap=8.9
+COPY8332 [דקתני]
+DPR1.0 L11 word=[דקתני] next=[נפרצה] at=space3/4 gap=8.9
+COPY8332 [דקתני ]
+DPR1.0 L11 word=[דקתני] next=[נפרצה] at=next+0 gap=8.9
+COPY8332 [דקתני ]
+DPR1.0 L11 word=[דקתני] next=[נפרצה] at=next-1 gap=8.9
+COPY8332 [דקתני ]
+DPR1.0 L11 word=[דקתני] next=[נפרצה] at=next-2 gap=8.9
+COPY8332 [דקתני ]
+DPR1.0 L11 word=[דקתני] next=[נפרצה] at=next-3 gap=8.9
+COPY8332 [דקתני ]
+DPR1.0 L11 word=[פעם] next=[שנפרצה] at=inLast gap=8.0
+COPY8332 [פעם]
+DPR1.0 L11 word=[פעם] next=[שנפרצה] at=edge gap=8.0
+COPY8332 [פעם]
+DPR1.0 L11 word=[פעם] next=[שנפרצה] at=space1/4 gap=8.0
+COPY8332 [פעם]
+DPR1.0 L11 word=[פעם] next=[שנפרצה] at=space1/2 gap=8.0
+COPY8332 [פעם]
+DPR1.0 L11 word=[פעם] next=[שנפרצה] at=space3/4 gap=8.0
+COPY8332 [פעם ]
+DPR1.0 L11 word=[פעם] next=[שנפרצה] at=next+0 gap=8.0
+COPY8332 [פעם ]
+DPR1.0 L11 word=[פעם] next=[שנפרצה] at=next-1 gap=8.0
+COPY8332 [פעם ]
+DPR1.0 L11 word=[פעם] next=[שנפרצה] at=next-2 gap=8.0
+COPY8332 [פעם ]
+DPR1.0 L11 word=[פעם] next=[שנפרצה] at=next-3 gap=8.0
+COPY8332 [פעם ]
+DPR1.0 L11 word=[שנפרצה] next=[חייב] at=inLast gap=8.0
+COPY8332 [שנפרצה]
+DPR1.0 L11 word=[שנפרצה] next=[חייב] at=edge gap=8.0
+COPY8332 [שנפרצה]
+DPR1.0 L11 word=[שנפרצה] next=[חייב] at=space1/4 gap=8.0
+COPY8332 [שנפרצה]
+DPR1.0 L11 word=[שנפרצה] next=[חייב] at=space1/2 gap=8.0
+COPY8332 [שנפרצה]
+DPR1.0 L11 word=[שנפרצה] next=[חייב] at=space3/4 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.0 L11 word=[שנפרצה] next=[חייב] at=next+0 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.0 L11 word=[שנפרצה] next=[חייב] at=next-1 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.0 L11 word=[שנפרצה] next=[חייב] at=next-2 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.0 L11 word=[שנפרצה] next=[חייב] at=next-3 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.0 L11 word=[חייב] next=[הוא] at=inLast gap=8.0
+COPY8332 [חייב]
+DPR1.0 L11 word=[חייב] next=[הוא] at=edge gap=8.0
+COPY8332 [חייב]
+DPR1.0 L11 word=[חייב] next=[הוא] at=space1/4 gap=8.0
+COPY8332 [חייב]
+DPR1.0 L11 word=[חייב] next=[הוא] at=space1/2 gap=8.0
+COPY8332 [חייב]
+DPR1.0 L11 word=[חייב] next=[הוא] at=space3/4 gap=8.0
+COPY8332 [חייב ]
+DPR1.0 L11 word=[חייב] next=[הוא] at=next+0 gap=8.0
+COPY8332 [חייב ]
+DPR1.0 L11 word=[חייב] next=[הוא] at=next-1 gap=8.0
+COPY8332 [חייב ]
+DPR1.0 L11 word=[חייב] next=[הוא] at=next-2 gap=8.0
+COPY8332 [חייב ]
+DPR1.0 L11 word=[חייב] next=[הוא] at=next-3 gap=8.0
+COPY8332 [חייב ]
+DPR1.0 L11 word=[הוא] next=[לגדור] at=inLast gap=8.0
+COPY8332 [הוא]
+DPR1.0 L11 word=[הוא] next=[לגדור] at=edge gap=8.0
+COPY8332 [הוא]
+DPR1.0 L11 word=[הוא] next=[לגדור] at=space1/4 gap=8.0
+COPY8332 [הוא]
+DPR1.0 L11 word=[הוא] next=[לגדור] at=space1/2 gap=8.0
+COPY8332 [הוא]
+DPR1.0 L11 word=[הוא] next=[לגדור] at=space3/4 gap=8.0
+COPY8332 [הוא ]
+DPR1.0 L11 word=[הוא] next=[לגדור] at=next+0 gap=8.0
+COPY8332 [הוא ]
+DPR1.0 L11 word=[הוא] next=[לגדור] at=next-1 gap=8.0
+COPY8332 [הוא ]
+DPR1.0 L11 word=[הוא] next=[לגדור] at=next-2 gap=8.0
+COPY8332 [הוא ]
+DPR1.0 L11 word=[הוא] next=[לגדור] at=next-3 gap=8.0
+COPY8332 [הוא ]
+DPR1.0 L11 word=[לגדור] next=[שהוא] at=inLast gap=8.0
+COPY8332 [לגדור]
+DPR1.0 L11 word=[לגדור] next=[שהוא] at=edge gap=8.0
+COPY8332 [לגדור]
+DPR1.0 L11 word=[לגדור] next=[שהוא] at=space1/4 gap=8.0
+COPY8332 [לגדור]
+DPR1.0 L11 word=[לגדור] next=[שהוא] at=space1/2 gap=8.0
+COPY8332 [לגדור]
+DPR1.0 L11 word=[לגדור] next=[שהוא] at=space3/4 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L11 word=[לגדור] next=[שהוא] at=next+0 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L11 word=[לגדור] next=[שהוא] at=next-1 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L11 word=[לגדור] next=[שהוא] at=next-2 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L11 word=[לגדור] next=[שהוא] at=next-3 gap=8.0
+COPY8332 [לגדור ]
+DPR1.0 L11 word=[שהוא] next=[המזיק.] at=inLast gap=8.0
+COPY8332 [שהוא]
+DPR1.0 L11 word=[שהוא] next=[המזיק.] at=edge gap=8.0
+COPY8332 [שהוא]
+DPR1.0 L11 word=[שהוא] next=[המזיק.] at=space1/4 gap=8.0
+COPY8332 [שהוא]
+DPR1.0 L11 word=[שהוא] next=[המזיק.] at=space1/2 gap=8.0
+COPY8332 [שהוא]
+DPR1.0 L11 word=[שהוא] next=[המזיק.] at=space3/4 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[שהוא] next=[המזיק.] at=next+0 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[שהוא] next=[המזיק.] at=next-1 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[שהוא] next=[המזיק.] at=next-2 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[שהוא] next=[המזיק.] at=next-3 gap=8.0
+COPY8332 [שהוא ]
+DPR1.0 L11 word=[ורבינו] next=[תם] at=inLast gap=8.0
+COPY8332 [ורבינו]
+DPR1.0 L11 word=[ורבינו] next=[תם] at=edge gap=8.0
+COPY8332 [ורבינו]
+DPR1.0 L11 word=[ורבינו] next=[תם] at=space1/4 gap=8.0
+COPY8332 [ורבינו]
+DPR1.0 L11 word=[ורבינו] next=[תם] at=space1/2 gap=8.0
+COPY8332 [ורבינו]
+DPR1.0 L11 word=[ורבינו] next=[תם] at=space3/4 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.0 L11 word=[ורבינו] next=[תם] at=next+0 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.0 L11 word=[ורבינו] next=[תם] at=next-1 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.0 L11 word=[ורבינו] next=[תם] at=next-2 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.0 L11 word=[ורבינו] next=[תם] at=next-3 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.0 L11 word=[תם] next=[ז"לּ] at=inLast gap=8.0
+COPY8332 [תם]
+DPR1.0 L11 word=[תם] next=[ז"לּ] at=edge gap=8.0
+COPY8332 [תם]
+DPR1.0 L11 word=[תם] next=[ז"לּ] at=space1/4 gap=8.0
+COPY8332 [תם]
+DPR1.0 L11 word=[תם] next=[ז"לּ] at=space1/2 gap=8.0
+COPY8332 [תם]
+DPR1.0 L11 word=[תם] next=[ז"לּ] at=space3/4 gap=8.0
+COPY8332 [תם ]
+DPR1.0 L11 word=[תם] next=[ז"לּ] at=next+0 gap=8.0
+COPY8332 [תם ]
+DPR1.0 L11 word=[תם] next=[ז"לּ] at=next-1 gap=8.0
+COPY8332 [תם ]
+DPR1.0 L11 word=[תם] next=[ז"לּ] at=next-2 gap=8.0
+COPY8332 [תם ]
+DPR1.0 L11 word=[תם] next=[ז"לּ] at=next-3 gap=8.0
+COPY8332 [תם ]
+DPR1.25 L4 word=[השותפין] next=[ממש] at=inLast gap=8.9
+COPY8332 [השותפין]
+DPR1.25 L4 word=[השותפין] next=[ממש] at=edge gap=8.9
+COPY8332 [השותפין]
+DPR1.25 L4 word=[השותפין] next=[ממש] at=space1/4 gap=8.9
+COPY8332 [השותפין]
+DPR1.25 L4 word=[השותפין] next=[ממש] at=space1/2 gap=8.9
+COPY8332 [השותפין]
+DPR1.25 L4 word=[השותפין] next=[ממש] at=space3/4 gap=8.9
+COPY8332 [השותפין ]
+DPR1.25 L4 word=[השותפין] next=[ממש] at=next+0 gap=8.9
+COPY8332 [השותפין ]
+DPR1.25 L4 word=[השותפין] next=[ממש] at=next-1 gap=8.9
+COPY8332 [השותפין ]
+DPR1.25 L4 word=[השותפין] next=[ממש] at=next-2 gap=8.9
+COPY8332 [השותפין ]
+DPR1.25 L4 word=[השותפין] next=[ממש] at=next-3 gap=8.9
+COPY8332 [השותפין ]
+DPR1.25 L4 word=[ממש] next=[אין] at=inLast gap=8.9
+COPY8332 [ממש]
+DPR1.25 L4 word=[ממש] next=[אין] at=edge gap=8.9
+COPY8332 [ממש]
+DPR1.25 L4 word=[ממש] next=[אין] at=space1/4 gap=8.9
+COPY8332 [ממש]
+DPR1.25 L4 word=[ממש] next=[אין] at=space1/2 gap=8.9
+COPY8332 [ממש]
+DPR1.25 L4 word=[ממש] next=[אין] at=space3/4 gap=8.9
+COPY8332 [ממש ]
+DPR1.25 L4 word=[ממש] next=[אין] at=next+0 gap=8.9
+COPY8332 [ממש ]
+DPR1.25 L4 word=[ממש] next=[אין] at=next-1 gap=8.9
+COPY8332 [ממש ]
+DPR1.25 L4 word=[ממש] next=[אין] at=next-2 gap=8.9
+COPY8332 [ממש ]
+DPR1.25 L4 word=[ממש] next=[אין] at=next-3 gap=8.9
+COPY8332 [ממש ]
+DPR1.25 L4 word=[אין] next=[משנין] at=inLast gap=8.9
+COPY8332 [אין]
+DPR1.25 L4 word=[אין] next=[משנין] at=edge gap=8.9
+COPY8332 [אין]
+DPR1.25 L4 word=[אין] next=[משנין] at=space1/4 gap=8.9
+COPY8332 [אין]
+DPR1.25 L4 word=[אין] next=[משנין] at=space1/2 gap=8.9
+COPY8332 [אין]
+DPR1.25 L4 word=[אין] next=[משנין] at=space3/4 gap=8.9
+COPY8332 [אין ]
+DPR1.25 L4 word=[אין] next=[משנין] at=next+0 gap=8.9
+COPY8332 [אין ]
+DPR1.25 L4 word=[אין] next=[משנין] at=next-1 gap=8.9
+COPY8332 [אין ]
+DPR1.25 L4 word=[אין] next=[משנין] at=next-2 gap=8.9
+COPY8332 [אין ]
+DPR1.25 L4 word=[אין] next=[משנין] at=next-3 gap=8.9
+COPY8332 [אין ]
+DPR1.25 L4 word=[מן] next=[המנהג] at=inLast gap=8.0
+COPY8332 [מן]
+DPR1.25 L4 word=[מן] next=[המנהג] at=edge gap=8.0
+COPY8332 [מן]
+DPR1.25 L4 word=[מן] next=[המנהג] at=space1/4 gap=8.0
+COPY8332 [מן]
+DPR1.25 L4 word=[מן] next=[המנהג] at=space1/2 gap=8.0
+COPY8332 [מן]
+DPR1.25 L4 word=[מן] next=[המנהג] at=space3/4 gap=8.0
+COPY8332 [מן ]
+DPR1.25 L4 word=[מן] next=[המנהג] at=next+0 gap=8.0
+COPY8332 [מן ]
+DPR1.25 L4 word=[מן] next=[המנהג] at=next-1 gap=8.0
+COPY8332 [מן ]
+DPR1.25 L4 word=[מן] next=[המנהג] at=next-2 gap=8.0
+COPY8332 [מן ]
+DPR1.25 L4 word=[מן] next=[המנהג] at=next-3 gap=8.0
+COPY8332 [מן ]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=inLast gap=8.0
+COPY8332 [המנהג]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=edge gap=8.0
+COPY8332 [המנהג]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=space1/4 gap=8.0
+COPY8332 [המנהג]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=space1/2 gap=8.0
+COPY8332 [המנהג]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=space3/4 gap=8.0
+COPY8332 [המנהג ]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=next+0 gap=8.0
+COPY8332 [המנהג ]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=next-1 gap=8.0
+COPY8332 [המנהג ]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=next-2 gap=8.0
+COPY8332 [המנהג ]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=next-3 gap=8.0
+COPY8332 [המנהג ]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=inLast gap=8.3
+COPY8332 [ויש]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=edge gap=8.3
+COPY8332 [ויש]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=space1/4 gap=8.3
+COPY8332 [ויש]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=space1/2 gap=8.3
+COPY8332 [ויש ]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=space3/4 gap=8.3
+COPY8332 [ויש ]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=next+0 gap=8.3
+COPY8332 [ויש ]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=next-1 gap=8.3
+COPY8332 [ויש ]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=next-2 gap=8.3
+COPY8332 [ויש ]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=next-3 gap=8.3
+COPY8332 [ויש ]
+DPR1.25 L4 word=[מפרשים] next=[שאין] at=inLast gap=8.3
+COPY8332 [מפרשים]
+DPR1.25 L4 word=[מפרשים] next=[שאין] at=edge gap=8.3
+COPY8332 [מפרשים]
+DPR1.25 L4 word=[מפרשים] next=[שאין] at=space1/4 gap=8.3
+COPY8332 [מפרשים]
+DPR1.25 L4 word=[מפרשים] next=[שאין] at=space1/2 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.25 L4 word=[מפרשים] next=[שאין] at=space3/4 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.25 L4 word=[מפרשים] next=[שאין] at=next+0 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.25 L4 word=[מפרשים] next=[שאין] at=next-1 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.25 L4 word=[מפרשים] next=[שאין] at=next-2 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.25 L4 word=[מפרשים] next=[שאין] at=next-3 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.25 L6 word=[שאין] next=[שם] at=inLast gap=10.0
+COPY8332 [שאין]
+DPR1.25 L6 word=[שאין] next=[שם] at=edge gap=10.0
+COPY8332 [שאין]
+DPR1.25 L6 word=[שאין] next=[שם] at=space1/4 gap=10.0
+COPY8332 [שאין]
+DPR1.25 L6 word=[שאין] next=[שם] at=space1/2 gap=10.0
+COPY8332 [שאין]
+DPR1.25 L6 word=[שאין] next=[שם] at=space3/4 gap=10.0
+COPY8332 [שאין ]
+DPR1.25 L6 word=[שאין] next=[שם] at=next+0 gap=10.0
+COPY8332 [שאין ]
+DPR1.25 L6 word=[שאין] next=[שם] at=next-1 gap=10.0
+COPY8332 [שאין ]
+DPR1.25 L6 word=[שאין] next=[שם] at=next-2 gap=10.0
+COPY8332 [שאין ]
+DPR1.25 L6 word=[שאין] next=[שם] at=next-3 gap=10.0
+COPY8332 [שאין ]
+DPR1.25 L6 word=[שם] next=[מנהג] at=inLast gap=10.0
+COPY8332 [שם]
+DPR1.25 L6 word=[שם] next=[מנהג] at=edge gap=10.0
+COPY8332 [שם]
+DPR1.25 L6 word=[שם] next=[מנהג] at=space1/4 gap=10.0
+COPY8332 [שם]
+DPR1.25 L6 word=[שם] next=[מנהג] at=space1/2 gap=10.0
+COPY8332 [שם]
+DPR1.25 L6 word=[שם] next=[מנהג] at=space3/4 gap=10.0
+COPY8332 [שם ]
+DPR1.25 L6 word=[שם] next=[מנהג] at=next+0 gap=10.0
+COPY8332 [שם ]
+DPR1.25 L6 word=[שם] next=[מנהג] at=next-1 gap=10.0
+COPY8332 [שם ]
+DPR1.25 L6 word=[שם] next=[מנהג] at=next-2 gap=10.0
+COPY8332 [שם ]
+DPR1.25 L6 word=[שם] next=[מנהג] at=next-3 gap=10.0
+COPY8332 [שם ]
+DPR1.25 L6 word=[מנהג] next=[לא] at=inLast gap=10.0
+COPY8332 [מנהג]
+DPR1.25 L6 word=[מנהג] next=[לא] at=edge gap=10.0
+COPY8332 [מנהג]
+DPR1.25 L6 word=[מנהג] next=[לא] at=space1/4 gap=10.0
+COPY8332 [מנהג]
+DPR1.25 L6 word=[מנהג] next=[לא] at=space1/2 gap=10.0
+COPY8332 [מנהג]
+DPR1.25 L6 word=[מנהג] next=[לא] at=space3/4 gap=10.0
+COPY8332 [מנהג ]
+DPR1.25 L6 word=[מנהג] next=[לא] at=next+0 gap=10.0
+COPY8332 [מנהג ]
+DPR1.25 L6 word=[מנהג] next=[לא] at=next-1 gap=10.0
+COPY8332 [מנהג ]
+DPR1.25 L6 word=[מנהג] next=[לא] at=next-2 gap=10.0
+COPY8332 [מנהג ]
+DPR1.25 L6 word=[מנהג] next=[לא] at=next-3 gap=10.0
+COPY8332 [מנהג ]
+DPR1.25 L6 word=[לא] next=[סגי] at=inLast gap=10.0
+COPY8332 [לא]
+DPR1.25 L6 word=[לא] next=[סגי] at=edge gap=10.0
+COPY8332 [לא]
+DPR1.25 L6 word=[לא] next=[סגי] at=space1/4 gap=10.0
+COPY8332 [לא]
+DPR1.25 L6 word=[לא] next=[סגי] at=space1/2 gap=10.0
+COPY8332 [לא]
+DPR1.25 L6 word=[לא] next=[סגי] at=space3/4 gap=10.0
+COPY8332 [לא ]
+DPR1.25 L6 word=[לא] next=[סגי] at=next+0 gap=10.0
+COPY8332 [לא ]
+DPR1.25 L6 word=[לא] next=[סגי] at=next-1 gap=10.0
+COPY8332 [לא ]
+DPR1.25 L6 word=[לא] next=[סגי] at=next-2 gap=10.0
+COPY8332 [לא ]
+DPR1.25 L6 word=[לא] next=[סגי] at=next-3 gap=10.0
+COPY8332 [לא ]
+DPR1.25 L6 word=[סגי] next=[להו] at=inLast gap=10.0
+COPY8332 [סגי]
+DPR1.25 L6 word=[סגי] next=[להו] at=edge gap=10.0
+COPY8332 [סגי]
+DPR1.25 L6 word=[סגי] next=[להו] at=space1/4 gap=10.0
+COPY8332 [סגי]
+DPR1.25 L6 word=[סגי] next=[להו] at=space1/2 gap=10.0
+COPY8332 [סגי]
+DPR1.25 L6 word=[סגי] next=[להו] at=space3/4 gap=10.0
+COPY8332 [סגי ]
+DPR1.25 L6 word=[סגי] next=[להו] at=next+0 gap=10.0
+COPY8332 [סגי ]
+DPR1.25 L6 word=[סגי] next=[להו] at=next-1 gap=10.0
+COPY8332 [סגי ]
+DPR1.25 L6 word=[סגי] next=[להו] at=next-2 gap=10.0
+COPY8332 [סגי ]
+DPR1.25 L6 word=[סגי] next=[להו] at=next-3 gap=10.0
+COPY8332 [סגי ]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=inLast gap=8.8
+COPY8332 [איכא]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=edge gap=8.8
+COPY8332 [איכא]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=space1/4 gap=8.8
+COPY8332 [איכא]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=space1/2 gap=8.8
+COPY8332 [איכא]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=space3/4 gap=8.8
+COPY8332 [איכא ]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=next+0 gap=8.8
+COPY8332 [איכא ]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=next-1 gap=8.8
+COPY8332 [איכא ]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=next-2 gap=8.8
+COPY8332 [איכא ]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=next-3 gap=8.8
+COPY8332 [איכא ]
+DPR1.25 L6 word=[מרבוותא] next=[ז"ל] at=inLast gap=8.8
+COPY8332 [מרבוותא]
+DPR1.25 L6 word=[מרבוותא] next=[ז"ל] at=edge gap=8.8
+COPY8332 [מרבוותא]
+DPR1.25 L6 word=[מרבוותא] next=[ז"ל] at=space1/4 gap=8.8
+COPY8332 [מרבוותא]
+DPR1.25 L6 word=[מרבוותא] next=[ז"ל] at=space1/2 gap=8.8
+COPY8332 [מרבוותא]
+DPR1.25 L6 word=[מרבוותא] next=[ז"ל] at=space3/4 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.25 L6 word=[מרבוותא] next=[ז"ל] at=next+0 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.25 L6 word=[מרבוותא] next=[ז"ל] at=next-1 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.25 L6 word=[מרבוותא] next=[ז"ל] at=next-2 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.25 L6 word=[מרבוותא] next=[ז"ל] at=next-3 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.25 L6 word=[האי] next=[דאם] at=inLast gap=8.0
+COPY8332 [האי]
+DPR1.25 L6 word=[האי] next=[דאם] at=edge gap=8.0
+COPY8332 [האי]
+DPR1.25 L6 word=[האי] next=[דאם] at=space1/4 gap=8.0
+COPY8332 [האי]
+DPR1.25 L6 word=[האי] next=[דאם] at=space1/2 gap=8.0
+COPY8332 [האי]
+DPR1.25 L6 word=[האי] next=[דאם] at=space3/4 gap=8.0
+COPY8332 [האי ]
+DPR1.25 L6 word=[האי] next=[דאם] at=next+0 gap=8.0
+COPY8332 [האי ]
+DPR1.25 L6 word=[האי] next=[דאם] at=next-1 gap=8.0
+COPY8332 [האי ]
+DPR1.25 L6 word=[האי] next=[דאם] at=next-2 gap=8.0
+COPY8332 [האי ]
+DPR1.25 L6 word=[האי] next=[דאם] at=next-3 gap=8.0
+COPY8332 [האי ]
+DPR1.25 L6 word=[דאם] next=[נהגו] at=inLast gap=8.0
+COPY8332 [דאם]
+DPR1.25 L6 word=[דאם] next=[נהגו] at=edge gap=8.0
+COPY8332 [דאם]
+DPR1.25 L6 word=[דאם] next=[נהגו] at=space1/4 gap=8.0
+COPY8332 [דאם]
+DPR1.25 L6 word=[דאם] next=[נהגו] at=space1/2 gap=8.0
+COPY8332 [דאם]
+DPR1.25 L6 word=[דאם] next=[נהגו] at=space3/4 gap=8.0
+COPY8332 [דאם ]
+DPR1.25 L6 word=[דאם] next=[נהגו] at=next+0 gap=8.0
+COPY8332 [דאם ]
+DPR1.25 L6 word=[דאם] next=[נהגו] at=next-1 gap=8.0
+COPY8332 [דאם ]
+DPR1.25 L6 word=[דאם] next=[נהגו] at=next-2 gap=8.0
+COPY8332 [דאם ]
+DPR1.25 L6 word=[דאם] next=[נהגו] at=next-3 gap=8.0
+COPY8332 [דאם ]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=inLast gap=8.0
+COPY8332 [נהגו]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=edge gap=8.0
+COPY8332 [נהגו]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=space1/4 gap=8.0
+COPY8332 [נהגו]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=space1/2 gap=8.0
+COPY8332 [נהגו]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=space3/4 gap=8.0
+COPY8332 [נהגו ]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=next+0 gap=8.0
+COPY8332 [נהגו ]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=next-1 gap=8.0
+COPY8332 [נהגו ]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=next-2 gap=8.0
+COPY8332 [נהגו ]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=next-3 gap=8.0
+COPY8332 [נהגו ]
+DPR1.25 L6 word=[שלא] next=[לגדור] at=inLast gap=8.0
+COPY8332 [שלא]
+DPR1.25 L6 word=[שלא] next=[לגדור] at=edge gap=8.0
+COPY8332 [שלא]
+DPR1.25 L6 word=[שלא] next=[לגדור] at=space1/4 gap=8.0
+COPY8332 [שלא]
+DPR1.25 L6 word=[שלא] next=[לגדור] at=space1/2 gap=8.0
+COPY8332 [שלא]
+DPR1.25 L6 word=[שלא] next=[לגדור] at=space3/4 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[שלא] next=[לגדור] at=next+0 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[שלא] next=[לגדור] at=next-1 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[שלא] next=[לגדור] at=next-2 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[שלא] next=[לגדור] at=next-3 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[לגדור] next=[אין] at=inLast gap=8.0
+COPY8332 [לגדור]
+DPR1.25 L6 word=[לגדור] next=[אין] at=edge gap=8.0
+COPY8332 [לגדור]
+DPR1.25 L6 word=[לגדור] next=[אין] at=space1/4 gap=8.0
+COPY8332 [לגדור]
+DPR1.25 L6 word=[לגדור] next=[אין] at=space1/2 gap=8.0
+COPY8332 [לגדור]
+DPR1.25 L6 word=[לגדור] next=[אין] at=space3/4 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L6 word=[לגדור] next=[אין] at=next+0 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L6 word=[לגדור] next=[אין] at=next-1 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L6 word=[לגדור] next=[אין] at=next-2 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L6 word=[לגדור] next=[אין] at=next-3 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=inLast gap=8.0
+COPY8332 [אין]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=edge gap=8.0
+COPY8332 [אין]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=space1/4 gap=8.0
+COPY8332 [אין]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=space1/2 gap=8.0
+COPY8332 [אין]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=space3/4 gap=8.0
+COPY8332 [אין ]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=next+0 gap=8.0
+COPY8332 [אין ]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=next-1 gap=8.0
+COPY8332 [אין ]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=next-2 gap=8.0
+COPY8332 [אין ]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=next-3 gap=8.0
+COPY8332 [אין ]
+DPR1.25 L6 word=[ואין] next=[דינם] at=inLast gap=8.5
+COPY8332 [ואין]
+DPR1.25 L6 word=[ואין] next=[דינם] at=edge gap=8.5
+COPY8332 [ואין]
+DPR1.25 L6 word=[ואין] next=[דינם] at=space1/4 gap=8.5
+COPY8332 [ואין]
+DPR1.25 L6 word=[ואין] next=[דינם] at=space1/2 gap=8.5
+COPY8332 [ואין]
+DPR1.25 L6 word=[ואין] next=[דינם] at=space3/4 gap=8.5
+COPY8332 [ואין ]
+DPR1.25 L6 word=[ואין] next=[דינם] at=next+0 gap=8.5
+COPY8332 [ואין ]
+DPR1.25 L6 word=[ואין] next=[דינם] at=next-1 gap=8.5
+COPY8332 [ואין ]
+DPR1.25 L6 word=[ואין] next=[דינם] at=next-2 gap=8.5
+COPY8332 [ואין ]
+DPR1.25 L6 word=[ואין] next=[דינם] at=next-3 gap=8.5
+COPY8332 [ואין ]
+DPR1.25 L6 word=[דינם] next=[יפה] at=inLast gap=8.5
+COPY8332 [דינם]
+DPR1.25 L6 word=[דינם] next=[יפה] at=edge gap=8.5
+COPY8332 [דינם]
+DPR1.25 L6 word=[דינם] next=[יפה] at=space1/4 gap=8.5
+COPY8332 [דינם]
+DPR1.25 L6 word=[דינם] next=[יפה] at=space1/2 gap=8.5
+COPY8332 [דינם]
+DPR1.25 L6 word=[דינם] next=[יפה] at=space3/4 gap=8.5
+COPY8332 [דינם ]
+DPR1.25 L6 word=[דינם] next=[יפה] at=next+0 gap=8.5
+COPY8332 [דינם ]
+DPR1.25 L6 word=[דינם] next=[יפה] at=next-1 gap=8.5
+COPY8332 [דינם ]
+DPR1.25 L6 word=[דינם] next=[יפה] at=next-2 gap=8.5
+COPY8332 [דינם ]
+DPR1.25 L6 word=[דינם] next=[יפה] at=next-3 gap=8.5
+COPY8332 [דינם ]
+DPR1.25 L6 word=[שכן] next=[דרכם] at=inLast gap=8.0
+COPY8332 [שכן]
+DPR1.25 L6 word=[שכן] next=[דרכם] at=edge gap=8.0
+COPY8332 [שכן]
+DPR1.25 L6 word=[שכן] next=[דרכם] at=space1/4 gap=8.0
+COPY8332 [שכן]
+DPR1.25 L6 word=[שכן] next=[דרכם] at=space1/2 gap=8.0
+COPY8332 [שכן]
+DPR1.25 L6 word=[שכן] next=[דרכם] at=space3/4 gap=8.0
+COPY8332 [שכן ]
+DPR1.25 L6 word=[שכן] next=[דרכם] at=next+0 gap=8.0
+COPY8332 [שכן ]
+DPR1.25 L6 word=[שכן] next=[דרכם] at=next-1 gap=8.0
+COPY8332 [שכן ]
+DPR1.25 L6 word=[שכן] next=[דרכם] at=next-2 gap=8.0
+COPY8332 [שכן ]
+DPR1.25 L6 word=[שכן] next=[דרכם] at=next-3 gap=8.0
+COPY8332 [שכן ]
+DPR1.25 L6 word=[דרכם] next=[לקרב] at=inLast gap=8.0
+COPY8332 [דרכם]
+DPR1.25 L6 word=[דרכם] next=[לקרב] at=edge gap=8.0
+COPY8332 [דרכם]
+DPR1.25 L6 word=[דרכם] next=[לקרב] at=space1/4 gap=8.0
+COPY8332 [דרכם]
+DPR1.25 L6 word=[דרכם] next=[לקרב] at=space1/2 gap=8.0
+COPY8332 [דרכם]
+DPR1.25 L6 word=[דרכם] next=[לקרב] at=space3/4 gap=8.0
+COPY8332 [דרכם ]
+DPR1.25 L6 word=[דרכם] next=[לקרב] at=next+0 gap=8.0
+COPY8332 [דרכם ]
+DPR1.25 L6 word=[דרכם] next=[לקרב] at=next-1 gap=8.0
+COPY8332 [דרכם ]
+DPR1.25 L6 word=[דרכם] next=[לקרב] at=next-2 gap=8.0
+COPY8332 [דרכם ]
+DPR1.25 L6 word=[דרכם] next=[לקרב] at=next-3 gap=8.0
+COPY8332 [דרכם ]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=inLast gap=8.0
+COPY8332 [לקרב]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=edge gap=8.0
+COPY8332 [לקרב]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=space1/4 gap=8.0
+COPY8332 [לקרב]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=space1/2 gap=8.0
+COPY8332 [לקרב]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=space3/4 gap=8.0
+COPY8332 [לקרב ]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=next+0 gap=8.0
+COPY8332 [לקרב ]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=next-1 gap=8.0
+COPY8332 [לקרב ]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=next-2 gap=8.0
+COPY8332 [לקרב ]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=next-3 gap=8.0
+COPY8332 [לקרב ]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=inLast gap=8.0
+COPY8332 [הענינים.]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=edge gap=8.0
+COPY8332 [הענינים.]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=space1/4 gap=8.0
+COPY8332 [הענינים.]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=space1/2 gap=8.0
+COPY8332 [הענינים.]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=space3/4 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=next+0 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=next-1 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=next-2 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=next-3 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.25 L6 word=[כך] next=[נראה] at=inLast gap=8.0
+COPY8332 [כך]
+DPR1.25 L6 word=[כך] next=[נראה] at=edge gap=8.0
+COPY8332 [כך]
+DPR1.25 L6 word=[כך] next=[נראה] at=space1/4 gap=8.0
+COPY8332 [כך]
+DPR1.25 L6 word=[כך] next=[נראה] at=space1/2 gap=8.0
+COPY8332 [כך]
+DPR1.25 L6 word=[כך] next=[נראה] at=space3/4 gap=8.0
+COPY8332 [כך ]
+DPR1.25 L6 word=[כך] next=[נראה] at=next+0 gap=8.0
+COPY8332 [כך ]
+DPR1.25 L6 word=[כך] next=[נראה] at=next-1 gap=8.0
+COPY8332 [כך ]
+DPR1.25 L6 word=[כך] next=[נראה] at=next-2 gap=8.0
+COPY8332 [כך ]
+DPR1.25 L6 word=[כך] next=[נראה] at=next-3 gap=8.0
+COPY8332 [כך ]
+DPR1.25 L6 word=[נראה] next=[לי.] at=inLast gap=8.0
+COPY8332 [נראה]
+DPR1.25 L6 word=[נראה] next=[לי.] at=edge gap=8.0
+COPY8332 [נראה]
+DPR1.25 L6 word=[נראה] next=[לי.] at=space1/4 gap=8.0
+COPY8332 [נראה]
+DPR1.25 L6 word=[נראה] next=[לי.] at=space1/2 gap=8.0
+COPY8332 [נראה]
+DPR1.25 L6 word=[נראה] next=[לי.] at=space3/4 gap=8.0
+COPY8332 [נראה ]
+DPR1.25 L6 word=[נראה] next=[לי.] at=next+0 gap=8.0
+COPY8332 [נראה ]
+DPR1.25 L6 word=[נראה] next=[לי.] at=next-1 gap=8.0
+COPY8332 [נראה ]
+DPR1.25 L6 word=[נראה] next=[לי.] at=next-2 gap=8.0
+COPY8332 [נראה ]
+DPR1.25 L6 word=[נראה] next=[לי.] at=next-3 gap=8.0
+COPY8332 [נראה ]
+DPR1.25 L6 word=[עוד] next=[יש] at=inLast gap=8.1
+COPY8332 [עוד]
+DPR1.25 L6 word=[עוד] next=[יש] at=edge gap=8.1
+COPY8332 [עוד]
+DPR1.25 L6 word=[עוד] next=[יש] at=space1/4 gap=8.1
+COPY8332 [עוד]
+DPR1.25 L6 word=[עוד] next=[יש] at=space1/2 gap=8.1
+COPY8332 [עוד]
+DPR1.25 L6 word=[עוד] next=[יש] at=space3/4 gap=8.1
+COPY8332 [עוד ]
+DPR1.25 L6 word=[עוד] next=[יש] at=next+0 gap=8.1
+COPY8332 [עוד ]
+DPR1.25 L6 word=[עוד] next=[יש] at=next-1 gap=8.1
+COPY8332 [עוד ]
+DPR1.25 L6 word=[עוד] next=[יש] at=next-2 gap=8.1
+COPY8332 [עוד ]
+DPR1.25 L6 word=[עוד] next=[יש] at=next-3 gap=8.1
+COPY8332 [עוד ]
+DPR1.25 L6 word=[יש] next=[מרבוותא] at=inLast gap=8.1
+COPY8332 [יש]
+DPR1.25 L6 word=[יש] next=[מרבוותא] at=edge gap=8.1
+COPY8332 [יש]
+DPR1.25 L6 word=[יש] next=[מרבוותא] at=space1/4 gap=8.1
+COPY8332 [יש]
+DPR1.25 L6 word=[יש] next=[מרבוותא] at=space1/2 gap=8.1
+COPY8332 [יש]
+DPR1.25 L6 word=[יש] next=[מרבוותא] at=space3/4 gap=8.1
+COPY8332 [יש ]
+DPR1.25 L6 word=[יש] next=[מרבוותא] at=next+0 gap=8.1
+COPY8332 [יש ]
+DPR1.25 L6 word=[יש] next=[מרבוותא] at=next-1 gap=8.1
+COPY8332 [יש ]
+DPR1.25 L6 word=[יש] next=[מרבוותא] at=next-2 gap=8.1
+COPY8332 [יש ]
+DPR1.25 L6 word=[יש] next=[מרבוותא] at=next-3 gap=8.1
+COPY8332 [יש ]
+DPR1.25 L6 word=[עראי,] next=[כדי] at=inLast gap=8.0
+COPY8332 [עראי,]
+DPR1.25 L6 word=[עראי,] next=[כדי] at=edge gap=8.0
+COPY8332 [עראי,]
+DPR1.25 L6 word=[עראי,] next=[כדי] at=space1/4 gap=8.0
+COPY8332 [עראי,]
+DPR1.25 L6 word=[עראי,] next=[כדי] at=space1/2 gap=8.0
+COPY8332 [עראי,]
+DPR1.25 L6 word=[עראי,] next=[כדי] at=space3/4 gap=8.0
+COPY8332 [עראי, ]
+DPR1.25 L6 word=[עראי,] next=[כדי] at=next+0 gap=8.0
+COPY8332 [עראי, ]
+DPR1.25 L6 word=[עראי,] next=[כדי] at=next-1 gap=8.0
+COPY8332 [עראי, ]
+DPR1.25 L6 word=[עראי,] next=[כדי] at=next-2 gap=8.0
+COPY8332 [עראי, ]
+DPR1.25 L6 word=[עראי,] next=[כדי] at=next-3 gap=8.0
+COPY8332 [עראי, ]
+DPR1.25 L6 word=[כדי] next=[שלא] at=inLast gap=8.0
+COPY8332 [כדי]
+DPR1.25 L6 word=[כדי] next=[שלא] at=edge gap=8.0
+COPY8332 [כדי]
+DPR1.25 L6 word=[כדי] next=[שלא] at=space1/4 gap=8.0
+COPY8332 [כדי]
+DPR1.25 L6 word=[כדי] next=[שלא] at=space1/2 gap=8.0
+COPY8332 [כדי]
+DPR1.25 L6 word=[כדי] next=[שלא] at=space3/4 gap=8.0
+COPY8332 [כדי ]
+DPR1.25 L6 word=[כדי] next=[שלא] at=next+0 gap=8.0
+COPY8332 [כדי ]
+DPR1.25 L6 word=[כדי] next=[שלא] at=next-1 gap=8.0
+COPY8332 [כדי ]
+DPR1.25 L6 word=[כדי] next=[שלא] at=next-2 gap=8.0
+COPY8332 [כדי ]
+DPR1.25 L6 word=[כדי] next=[שלא] at=next-3 gap=8.0
+COPY8332 [כדי ]
+DPR1.25 L6 word=[שלא] next=[יהא] at=inLast gap=8.0
+COPY8332 [שלא]
+DPR1.25 L6 word=[שלא] next=[יהא] at=edge gap=8.0
+COPY8332 [שלא]
+DPR1.25 L6 word=[שלא] next=[יהא] at=space1/4 gap=8.0
+COPY8332 [שלא]
+DPR1.25 L6 word=[שלא] next=[יהא] at=space1/2 gap=8.0
+COPY8332 [שלא]
+DPR1.25 L6 word=[שלא] next=[יהא] at=space3/4 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[שלא] next=[יהא] at=next+0 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[שלא] next=[יהא] at=next-1 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[שלא] next=[יהא] at=next-2 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[שלא] next=[יהא] at=next-3 gap=8.0
+COPY8332 [שלא ]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=inLast gap=8.0
+COPY8332 [יהא]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=edge gap=8.0
+COPY8332 [יהא]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=space1/4 gap=8.0
+COPY8332 [יהא]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=space1/2 gap=8.0
+COPY8332 [יהא]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=space3/4 gap=8.0
+COPY8332 [יהא ]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=next+0 gap=8.0
+COPY8332 [יהא ]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=next-1 gap=8.0
+COPY8332 [יהא ]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=next-2 gap=8.0
+COPY8332 [יהא ]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=next-3 gap=8.0
+COPY8332 [יהא ]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=inLast gap=8.0
+COPY8332 [זקוק]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=edge gap=8.0
+COPY8332 [זקוק]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=space1/4 gap=8.0
+COPY8332 [זקוק]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=space1/2 gap=8.0
+COPY8332 [זקוק]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=space3/4 gap=8.0
+COPY8332 [זקוק ]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=next+0 gap=8.0
+COPY8332 [זקוק ]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=next-1 gap=8.0
+COPY8332 [זקוק ]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=next-2 gap=8.0
+COPY8332 [זקוק ]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=next-3 gap=8.0
+COPY8332 [זקוק ]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=inLast gap=8.0
+COPY8332 [לבנות]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=edge gap=8.0
+COPY8332 [לבנות]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=space1/4 gap=8.0
+COPY8332 [לבנות]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=space1/2 gap=8.0
+COPY8332 [לבנות]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=space3/4 gap=8.0
+COPY8332 [לבנות ]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=next+0 gap=8.0
+COPY8332 [לבנות ]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=next-1 gap=8.0
+COPY8332 [לבנות ]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=next-2 gap=8.0
+COPY8332 [לבנות ]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=next-3 gap=8.0
+COPY8332 [לבנות ]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=inLast gap=8.3
+COPY8332 [ואינו]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=edge gap=8.3
+COPY8332 [ואינו]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=space1/4 gap=8.3
+COPY8332 [ואינו]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=space1/2 gap=8.3
+COPY8332 [ואינו]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=space3/4 gap=8.3
+COPY8332 [ואינו ]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=next+0 gap=8.3
+COPY8332 [ואינו ]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=next-1 gap=8.3
+COPY8332 [ואינו ]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=next-2 gap=8.3
+COPY8332 [ואינו ]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=next-3 gap=8.3
+COPY8332 [ואינו ]
+DPR1.25 L6 word=[מחוור] next=[בעיני] at=inLast gap=8.3
+COPY8332 [מחוור]
+DPR1.25 L6 word=[מחוור] next=[בעיני] at=edge gap=8.3
+COPY8332 [מחוור]
+DPR1.25 L6 word=[מחוור] next=[בעיני] at=space1/4 gap=8.3
+COPY8332 [מחוור]
+DPR1.25 L6 word=[מחוור] next=[בעיני] at=space1/2 gap=8.3
+COPY8332 [מחוור]
+DPR1.25 L6 word=[מחוור] next=[בעיני] at=space3/4 gap=8.3
+COPY8332 [מחוור ]
+DPR1.25 L6 word=[מחוור] next=[בעיני] at=next+0 gap=8.3
+COPY8332 [מחוור ]
+DPR1.25 L6 word=[מחוור] next=[בעיני] at=next-1 gap=8.3
+COPY8332 [מחוור ]
+DPR1.25 L6 word=[מחוור] next=[בעיני] at=next-2 gap=8.3
+COPY8332 [מחוור ]
+DPR1.25 L6 word=[מחוור] next=[בעיני] at=next-3 gap=8.3
+COPY8332 [מחוור ]
+DPR1.25 L11 word=[ומאתים] next=[בעוד] at=inLast gap=8.0
+COPY8332 [ומאתים]
+DPR1.25 L11 word=[ומאתים] next=[בעוד] at=edge gap=8.0
+COPY8332 [ומאתים]
+DPR1.25 L11 word=[ומאתים] next=[בעוד] at=space1/4 gap=8.0
+COPY8332 [ומאתים]
+DPR1.25 L11 word=[ומאתים] next=[בעוד] at=space1/2 gap=8.0
+COPY8332 [ומאתים]
+DPR1.25 L11 word=[ומאתים] next=[בעוד] at=space3/4 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.25 L11 word=[ומאתים] next=[בעוד] at=next+0 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.25 L11 word=[ומאתים] next=[בעוד] at=next-1 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.25 L11 word=[ומאתים] next=[בעוד] at=next-2 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.25 L11 word=[ומאתים] next=[בעוד] at=next-3 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.25 L11 word=[בעוד] next=[שהוא] at=inLast gap=8.0
+COPY8332 [בעוד]
+DPR1.25 L11 word=[בעוד] next=[שהוא] at=edge gap=8.0
+COPY8332 [בעוד]
+DPR1.25 L11 word=[בעוד] next=[שהוא] at=space1/4 gap=8.0
+COPY8332 [בעוד]
+DPR1.25 L11 word=[בעוד] next=[שהוא] at=space1/2 gap=8.0
+COPY8332 [בעוד]
+DPR1.25 L11 word=[בעוד] next=[שהוא] at=space3/4 gap=8.0
+COPY8332 [בעוד ]
+DPR1.25 L11 word=[בעוד] next=[שהוא] at=next+0 gap=8.0
+COPY8332 [בעוד ]
+DPR1.25 L11 word=[בעוד] next=[שהוא] at=next-1 gap=8.0
+COPY8332 [בעוד ]
+DPR1.25 L11 word=[בעוד] next=[שהוא] at=next-2 gap=8.0
+COPY8332 [בעוד ]
+DPR1.25 L11 word=[בעוד] next=[שהוא] at=next-3 gap=8.0
+COPY8332 [בעוד ]
+DPR1.25 L11 word=[שהוא] next=[מתעסק] at=inLast gap=8.0
+COPY8332 [שהוא]
+DPR1.25 L11 word=[שהוא] next=[מתעסק] at=edge gap=8.0
+COPY8332 [שהוא]
+DPR1.25 L11 word=[שהוא] next=[מתעסק] at=space1/4 gap=8.0
+COPY8332 [שהוא]
+DPR1.25 L11 word=[שהוא] next=[מתעסק] at=space1/2 gap=8.0
+COPY8332 [שהוא]
+DPR1.25 L11 word=[שהוא] next=[מתעסק] at=space3/4 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[שהוא] next=[מתעסק] at=next+0 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[שהוא] next=[מתעסק] at=next-1 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[שהוא] next=[מתעסק] at=next-2 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[שהוא] next=[מתעסק] at=next-3 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[מתעסק] next=[לגדרה] at=inLast gap=8.0
+COPY8332 [מתעסק]
+DPR1.25 L11 word=[מתעסק] next=[לגדרה] at=edge gap=8.0
+COPY8332 [מתעסק]
+DPR1.25 L11 word=[מתעסק] next=[לגדרה] at=space1/4 gap=8.0
+COPY8332 [מתעסק]
+DPR1.25 L11 word=[מתעסק] next=[לגדרה] at=space1/2 gap=8.0
+COPY8332 [מתעסק]
+DPR1.25 L11 word=[מתעסק] next=[לגדרה] at=space3/4 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.25 L11 word=[מתעסק] next=[לגדרה] at=next+0 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.25 L11 word=[מתעסק] next=[לגדרה] at=next-1 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.25 L11 word=[מתעסק] next=[לגדרה] at=next-2 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.25 L11 word=[מתעסק] next=[לגדרה] at=next-3 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.25 L11 word=[לגדרה] next=[לא] at=inLast gap=8.0
+COPY8332 [לגדרה]
+DPR1.25 L11 word=[לגדרה] next=[לא] at=edge gap=8.0
+COPY8332 [לגדרה]
+DPR1.25 L11 word=[לגדרה] next=[לא] at=space1/4 gap=8.0
+COPY8332 [לגדרה]
+DPR1.25 L11 word=[לגדרה] next=[לא] at=space1/2 gap=8.0
+COPY8332 [לגדרה]
+DPR1.25 L11 word=[לגדרה] next=[לא] at=space3/4 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.25 L11 word=[לגדרה] next=[לא] at=next+0 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.25 L11 word=[לגדרה] next=[לא] at=next-1 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.25 L11 word=[לגדרה] next=[לא] at=next-2 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.25 L11 word=[לגדרה] next=[לא] at=next-3 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.25 L11 word=[לא] next=[קדש.] at=inLast gap=8.0
+COPY8332 [לא]
+DPR1.25 L11 word=[לא] next=[קדש.] at=edge gap=8.0
+COPY8332 [לא]
+DPR1.25 L11 word=[לא] next=[קדש.] at=space1/4 gap=8.0
+COPY8332 [לא]
+DPR1.25 L11 word=[לא] next=[קדש.] at=space1/2 gap=8.0
+COPY8332 [לא]
+DPR1.25 L11 word=[לא] next=[קדש.] at=space3/4 gap=8.0
+COPY8332 [לא ]
+DPR1.25 L11 word=[לא] next=[קדש.] at=next+0 gap=8.0
+COPY8332 [לא ]
+DPR1.25 L11 word=[לא] next=[קדש.] at=next-1 gap=8.0
+COPY8332 [לא ]
+DPR1.25 L11 word=[לא] next=[קדש.] at=next-2 gap=8.0
+COPY8332 [לא ]
+DPR1.25 L11 word=[לא] next=[קדש.] at=next-3 gap=8.0
+COPY8332 [לא ]
+DPR1.25 L11 word=[והא] next=[דקתני] at=inLast gap=8.9
+COPY8332 [והא]
+DPR1.25 L11 word=[והא] next=[דקתני] at=edge gap=8.9
+COPY8332 [והא]
+DPR1.25 L11 word=[והא] next=[דקתני] at=space1/4 gap=8.9
+COPY8332 [והא]
+DPR1.25 L11 word=[והא] next=[דקתני] at=space1/2 gap=8.9
+COPY8332 [והא]
+DPR1.25 L11 word=[והא] next=[דקתני] at=space3/4 gap=8.9
+COPY8332 [והא ]
+DPR1.25 L11 word=[והא] next=[דקתני] at=next+0 gap=8.9
+COPY8332 [והא ]
+DPR1.25 L11 word=[והא] next=[דקתני] at=next-1 gap=8.9
+COPY8332 [והא ]
+DPR1.25 L11 word=[והא] next=[דקתני] at=next-2 gap=8.9
+COPY8332 [והא ]
+DPR1.25 L11 word=[והא] next=[דקתני] at=next-3 gap=8.9
+COPY8332 [והא ]
+DPR1.25 L11 word=[דקתני] next=[נפרצה] at=inLast gap=8.9
+COPY8332 [דקתני]
+DPR1.25 L11 word=[דקתני] next=[נפרצה] at=edge gap=8.9
+COPY8332 [דקתני]
+DPR1.25 L11 word=[דקתני] next=[נפרצה] at=space1/4 gap=8.9
+COPY8332 [דקתני]
+DPR1.25 L11 word=[דקתני] next=[נפרצה] at=space1/2 gap=8.9
+COPY8332 [דקתני]
+DPR1.25 L11 word=[דקתני] next=[נפרצה] at=space3/4 gap=8.9
+COPY8332 [דקתני ]
+DPR1.25 L11 word=[דקתני] next=[נפרצה] at=next+0 gap=8.9
+COPY8332 [דקתני ]
+DPR1.25 L11 word=[דקתני] next=[נפרצה] at=next-1 gap=8.9
+COPY8332 [דקתני ]
+DPR1.25 L11 word=[דקתני] next=[נפרצה] at=next-2 gap=8.9
+COPY8332 [דקתני ]
+DPR1.25 L11 word=[דקתני] next=[נפרצה] at=next-3 gap=8.9
+COPY8332 [דקתני ]
+DPR1.25 L11 word=[פעם] next=[שנפרצה] at=inLast gap=8.0
+COPY8332 [פעם]
+DPR1.25 L11 word=[פעם] next=[שנפרצה] at=edge gap=8.0
+COPY8332 [פעם]
+DPR1.25 L11 word=[פעם] next=[שנפרצה] at=space1/4 gap=8.0
+COPY8332 [פעם]
+DPR1.25 L11 word=[פעם] next=[שנפרצה] at=space1/2 gap=8.0
+COPY8332 [פעם]
+DPR1.25 L11 word=[פעם] next=[שנפרצה] at=space3/4 gap=8.0
+COPY8332 [פעם ]
+DPR1.25 L11 word=[פעם] next=[שנפרצה] at=next+0 gap=8.0
+COPY8332 [פעם ]
+DPR1.25 L11 word=[פעם] next=[שנפרצה] at=next-1 gap=8.0
+COPY8332 [פעם ]
+DPR1.25 L11 word=[פעם] next=[שנפרצה] at=next-2 gap=8.0
+COPY8332 [פעם ]
+DPR1.25 L11 word=[פעם] next=[שנפרצה] at=next-3 gap=8.0
+COPY8332 [פעם ]
+DPR1.25 L11 word=[שנפרצה] next=[חייב] at=inLast gap=8.0
+COPY8332 [שנפרצה]
+DPR1.25 L11 word=[שנפרצה] next=[חייב] at=edge gap=8.0
+COPY8332 [שנפרצה]
+DPR1.25 L11 word=[שנפרצה] next=[חייב] at=space1/4 gap=8.0
+COPY8332 [שנפרצה]
+DPR1.25 L11 word=[שנפרצה] next=[חייב] at=space1/2 gap=8.0
+COPY8332 [שנפרצה]
+DPR1.25 L11 word=[שנפרצה] next=[חייב] at=space3/4 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.25 L11 word=[שנפרצה] next=[חייב] at=next+0 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.25 L11 word=[שנפרצה] next=[חייב] at=next-1 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.25 L11 word=[שנפרצה] next=[חייב] at=next-2 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.25 L11 word=[שנפרצה] next=[חייב] at=next-3 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.25 L11 word=[חייב] next=[הוא] at=inLast gap=8.0
+COPY8332 [חייב]
+DPR1.25 L11 word=[חייב] next=[הוא] at=edge gap=8.0
+COPY8332 [חייב]
+DPR1.25 L11 word=[חייב] next=[הוא] at=space1/4 gap=8.0
+COPY8332 [חייב]
+DPR1.25 L11 word=[חייב] next=[הוא] at=space1/2 gap=8.0
+COPY8332 [חייב]
+DPR1.25 L11 word=[חייב] next=[הוא] at=space3/4 gap=8.0
+COPY8332 [חייב ]
+DPR1.25 L11 word=[חייב] next=[הוא] at=next+0 gap=8.0
+COPY8332 [חייב ]
+DPR1.25 L11 word=[חייב] next=[הוא] at=next-1 gap=8.0
+COPY8332 [חייב ]
+DPR1.25 L11 word=[חייב] next=[הוא] at=next-2 gap=8.0
+COPY8332 [חייב ]
+DPR1.25 L11 word=[חייב] next=[הוא] at=next-3 gap=8.0
+COPY8332 [חייב ]
+DPR1.25 L11 word=[הוא] next=[לגדור] at=inLast gap=8.0
+COPY8332 [הוא]
+DPR1.25 L11 word=[הוא] next=[לגדור] at=edge gap=8.0
+COPY8332 [הוא]
+DPR1.25 L11 word=[הוא] next=[לגדור] at=space1/4 gap=8.0
+COPY8332 [הוא]
+DPR1.25 L11 word=[הוא] next=[לגדור] at=space1/2 gap=8.0
+COPY8332 [הוא]
+DPR1.25 L11 word=[הוא] next=[לגדור] at=space3/4 gap=8.0
+COPY8332 [הוא ]
+DPR1.25 L11 word=[הוא] next=[לגדור] at=next+0 gap=8.0
+COPY8332 [הוא ]
+DPR1.25 L11 word=[הוא] next=[לגדור] at=next-1 gap=8.0
+COPY8332 [הוא ]
+DPR1.25 L11 word=[הוא] next=[לגדור] at=next-2 gap=8.0
+COPY8332 [הוא ]
+DPR1.25 L11 word=[הוא] next=[לגדור] at=next-3 gap=8.0
+COPY8332 [הוא ]
+DPR1.25 L11 word=[לגדור] next=[שהוא] at=inLast gap=8.0
+COPY8332 [לגדור]
+DPR1.25 L11 word=[לגדור] next=[שהוא] at=edge gap=8.0
+COPY8332 [לגדור]
+DPR1.25 L11 word=[לגדור] next=[שהוא] at=space1/4 gap=8.0
+COPY8332 [לגדור]
+DPR1.25 L11 word=[לגדור] next=[שהוא] at=space1/2 gap=8.0
+COPY8332 [לגדור]
+DPR1.25 L11 word=[לגדור] next=[שהוא] at=space3/4 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L11 word=[לגדור] next=[שהוא] at=next+0 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L11 word=[לגדור] next=[שהוא] at=next-1 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L11 word=[לגדור] next=[שהוא] at=next-2 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L11 word=[לגדור] next=[שהוא] at=next-3 gap=8.0
+COPY8332 [לגדור ]
+DPR1.25 L11 word=[שהוא] next=[המזיק.] at=inLast gap=8.0
+COPY8332 [שהוא]
+DPR1.25 L11 word=[שהוא] next=[המזיק.] at=edge gap=8.0
+COPY8332 [שהוא]
+DPR1.25 L11 word=[שהוא] next=[המזיק.] at=space1/4 gap=8.0
+COPY8332 [שהוא]
+DPR1.25 L11 word=[שהוא] next=[המזיק.] at=space1/2 gap=8.0
+COPY8332 [שהוא]
+DPR1.25 L11 word=[שהוא] next=[המזיק.] at=space3/4 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[שהוא] next=[המזיק.] at=next+0 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[שהוא] next=[המזיק.] at=next-1 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[שהוא] next=[המזיק.] at=next-2 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[שהוא] next=[המזיק.] at=next-3 gap=8.0
+COPY8332 [שהוא ]
+DPR1.25 L11 word=[ורבינו] next=[תם] at=inLast gap=8.0
+COPY8332 [ורבינו]
+DPR1.25 L11 word=[ורבינו] next=[תם] at=edge gap=8.0
+COPY8332 [ורבינו]
+DPR1.25 L11 word=[ורבינו] next=[תם] at=space1/4 gap=8.0
+COPY8332 [ורבינו]
+DPR1.25 L11 word=[ורבינו] next=[תם] at=space1/2 gap=8.0
+COPY8332 [ורבינו]
+DPR1.25 L11 word=[ורבינו] next=[תם] at=space3/4 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.25 L11 word=[ורבינו] next=[תם] at=next+0 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.25 L11 word=[ורבינו] next=[תם] at=next-1 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.25 L11 word=[ורבינו] next=[תם] at=next-2 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.25 L11 word=[ורבינו] next=[תם] at=next-3 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.25 L11 word=[תם] next=[ז"לּ] at=inLast gap=8.0
+COPY8332 [תם]
+DPR1.25 L11 word=[תם] next=[ז"לּ] at=edge gap=8.0
+COPY8332 [תם]
+DPR1.25 L11 word=[תם] next=[ז"לּ] at=space1/4 gap=8.0
+COPY8332 [תם]
+DPR1.25 L11 word=[תם] next=[ז"לּ] at=space1/2 gap=8.0
+COPY8332 [תם]
+DPR1.25 L11 word=[תם] next=[ז"לּ] at=space3/4 gap=8.0
+COPY8332 [תם ]
+DPR1.25 L11 word=[תם] next=[ז"לּ] at=next+0 gap=8.0
+COPY8332 [תם ]
+DPR1.25 L11 word=[תם] next=[ז"לּ] at=next-1 gap=8.0
+COPY8332 [תם ]
+DPR1.25 L11 word=[תם] next=[ז"לּ] at=next-2 gap=8.0
+COPY8332 [תם ]
+DPR1.25 L11 word=[תם] next=[ז"לּ] at=next-3 gap=8.0
+COPY8332 [תם ]
+DPR1.5 L4 word=[השותפין] next=[ממש] at=inLast gap=8.9
+COPY8332 [השותפין]
+DPR1.5 L4 word=[השותפין] next=[ממש] at=edge gap=8.9
+COPY8332 [השותפין]
+DPR1.5 L4 word=[השותפין] next=[ממש] at=space1/4 gap=8.9
+COPY8332 [השותפין]
+DPR1.5 L4 word=[השותפין] next=[ממש] at=space1/2 gap=8.9
+COPY8332 [השותפין]
+DPR1.5 L4 word=[השותפין] next=[ממש] at=space3/4 gap=8.9
+COPY8332 [השותפין ]
+DPR1.5 L4 word=[השותפין] next=[ממש] at=next+0 gap=8.9
+COPY8332 [השותפין ]
+DPR1.5 L4 word=[השותפין] next=[ממש] at=next-1 gap=8.9
+COPY8332 [השותפין ]
+DPR1.5 L4 word=[השותפין] next=[ממש] at=next-2 gap=8.9
+COPY8332 [השותפין ]
+DPR1.5 L4 word=[השותפין] next=[ממש] at=next-3 gap=8.9
+COPY8332 [השותפין ]
+DPR1.5 L4 word=[ממש] next=[אין] at=inLast gap=8.9
+COPY8332 [ממש]
+DPR1.5 L4 word=[ממש] next=[אין] at=edge gap=8.9
+COPY8332 [ממש]
+DPR1.5 L4 word=[ממש] next=[אין] at=space1/4 gap=8.9
+COPY8332 [ממש]
+DPR1.5 L4 word=[ממש] next=[אין] at=space1/2 gap=8.9
+COPY8332 [ממש]
+DPR1.5 L4 word=[ממש] next=[אין] at=space3/4 gap=8.9
+COPY8332 [ממש ]
+DPR1.5 L4 word=[ממש] next=[אין] at=next+0 gap=8.9
+COPY8332 [ממש ]
+DPR1.5 L4 word=[ממש] next=[אין] at=next-1 gap=8.9
+COPY8332 [ממש ]
+DPR1.5 L4 word=[ממש] next=[אין] at=next-2 gap=8.9
+COPY8332 [ממש ]
+DPR1.5 L4 word=[ממש] next=[אין] at=next-3 gap=8.9
+COPY8332 [ממש ]
+DPR1.5 L4 word=[אין] next=[משנין] at=inLast gap=8.9
+COPY8332 [אין]
+DPR1.5 L4 word=[אין] next=[משנין] at=edge gap=8.9
+COPY8332 [אין]
+DPR1.5 L4 word=[אין] next=[משנין] at=space1/4 gap=8.9
+COPY8332 [אין]
+DPR1.5 L4 word=[אין] next=[משנין] at=space1/2 gap=8.9
+COPY8332 [אין]
+DPR1.5 L4 word=[אין] next=[משנין] at=space3/4 gap=8.9
+COPY8332 [אין ]
+DPR1.5 L4 word=[אין] next=[משנין] at=next+0 gap=8.9
+COPY8332 [אין ]
+DPR1.5 L4 word=[אין] next=[משנין] at=next-1 gap=8.9
+COPY8332 [אין ]
+DPR1.5 L4 word=[אין] next=[משנין] at=next-2 gap=8.9
+COPY8332 [אין ]
+DPR1.5 L4 word=[אין] next=[משנין] at=next-3 gap=8.9
+COPY8332 [אין ]
+DPR1.5 L4 word=[מן] next=[המנהג] at=inLast gap=8.0
+COPY8332 [מן]
+DPR1.5 L4 word=[מן] next=[המנהג] at=edge gap=8.0
+COPY8332 [מן]
+DPR1.5 L4 word=[מן] next=[המנהג] at=space1/4 gap=8.0
+COPY8332 [מן]
+DPR1.5 L4 word=[מן] next=[המנהג] at=space1/2 gap=8.0
+COPY8332 [מן]
+DPR1.5 L4 word=[מן] next=[המנהג] at=space3/4 gap=8.0
+COPY8332 [מן ]
+DPR1.5 L4 word=[מן] next=[המנהג] at=next+0 gap=8.0
+COPY8332 [מן ]
+DPR1.5 L4 word=[מן] next=[המנהג] at=next-1 gap=8.0
+COPY8332 [מן ]
+DPR1.5 L4 word=[מן] next=[המנהג] at=next-2 gap=8.0
+COPY8332 [מן ]
+DPR1.5 L4 word=[מן] next=[המנהג] at=next-3 gap=8.0
+COPY8332 [מן ]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=inLast gap=8.0
+COPY8332 [המנהג]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=edge gap=8.0
+COPY8332 [המנהג]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=space1/4 gap=8.0
+COPY8332 [המנהג]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=space1/2 gap=8.0
+COPY8332 [המנהג]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=space3/4 gap=8.0
+COPY8332 [המנהג ]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=next+0 gap=8.0
+COPY8332 [המנהג ]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=next-1 gap=8.0
+COPY8332 [המנהג ]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=next-2 gap=8.0
+COPY8332 [המנהג ]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=next-3 gap=8.0
+COPY8332 [המנהג ]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=inLast gap=8.3
+COPY8332 [ויש]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=edge gap=8.3
+COPY8332 [ויש]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=space1/4 gap=8.3
+COPY8332 [ויש]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=space1/2 gap=8.3
+COPY8332 [ויש ]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=space3/4 gap=8.3
+COPY8332 [ויש ]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=next+0 gap=8.3
+COPY8332 [ויש ]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=next-1 gap=8.3
+COPY8332 [ויש ]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=next-2 gap=8.3
+COPY8332 [ויש ]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=next-3 gap=8.3
+COPY8332 [ויש ]
+DPR1.5 L4 word=[מפרשים] next=[שאין] at=inLast gap=8.3
+COPY8332 [מפרשים]
+DPR1.5 L4 word=[מפרשים] next=[שאין] at=edge gap=8.3
+COPY8332 [מפרשים]
+DPR1.5 L4 word=[מפרשים] next=[שאין] at=space1/4 gap=8.3
+COPY8332 [מפרשים]
+DPR1.5 L4 word=[מפרשים] next=[שאין] at=space1/2 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.5 L4 word=[מפרשים] next=[שאין] at=space3/4 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.5 L4 word=[מפרשים] next=[שאין] at=next+0 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.5 L4 word=[מפרשים] next=[שאין] at=next-1 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.5 L4 word=[מפרשים] next=[שאין] at=next-2 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.5 L4 word=[מפרשים] next=[שאין] at=next-3 gap=8.3
+COPY8332 [מפרשים ]
+DPR1.5 L6 word=[שאין] next=[שם] at=inLast gap=10.0
+COPY8332 [שאין]
+DPR1.5 L6 word=[שאין] next=[שם] at=edge gap=10.0
+COPY8332 [שאין]
+DPR1.5 L6 word=[שאין] next=[שם] at=space1/4 gap=10.0
+COPY8332 [שאין]
+DPR1.5 L6 word=[שאין] next=[שם] at=space1/2 gap=10.0
+COPY8332 [שאין]
+DPR1.5 L6 word=[שאין] next=[שם] at=space3/4 gap=10.0
+COPY8332 [שאין ]
+DPR1.5 L6 word=[שאין] next=[שם] at=next+0 gap=10.0
+COPY8332 [שאין ]
+DPR1.5 L6 word=[שאין] next=[שם] at=next-1 gap=10.0
+COPY8332 [שאין ]
+DPR1.5 L6 word=[שאין] next=[שם] at=next-2 gap=10.0
+COPY8332 [שאין ]
+DPR1.5 L6 word=[שאין] next=[שם] at=next-3 gap=10.0
+COPY8332 [שאין ]
+DPR1.5 L6 word=[שם] next=[מנהג] at=inLast gap=10.0
+COPY8332 [שם]
+DPR1.5 L6 word=[שם] next=[מנהג] at=edge gap=10.0
+COPY8332 [שם]
+DPR1.5 L6 word=[שם] next=[מנהג] at=space1/4 gap=10.0
+COPY8332 [שם]
+DPR1.5 L6 word=[שם] next=[מנהג] at=space1/2 gap=10.0
+COPY8332 [שם]
+DPR1.5 L6 word=[שם] next=[מנהג] at=space3/4 gap=10.0
+COPY8332 [שם ]
+DPR1.5 L6 word=[שם] next=[מנהג] at=next+0 gap=10.0
+COPY8332 [שם ]
+DPR1.5 L6 word=[שם] next=[מנהג] at=next-1 gap=10.0
+COPY8332 [שם ]
+DPR1.5 L6 word=[שם] next=[מנהג] at=next-2 gap=10.0
+COPY8332 [שם ]
+DPR1.5 L6 word=[שם] next=[מנהג] at=next-3 gap=10.0
+COPY8332 [שם ]
+DPR1.5 L6 word=[מנהג] next=[לא] at=inLast gap=10.0
+COPY8332 [מנהג]
+DPR1.5 L6 word=[מנהג] next=[לא] at=edge gap=10.0
+COPY8332 [מנהג]
+DPR1.5 L6 word=[מנהג] next=[לא] at=space1/4 gap=10.0
+COPY8332 [מנהג]
+DPR1.5 L6 word=[מנהג] next=[לא] at=space1/2 gap=10.0
+COPY8332 [מנהג]
+DPR1.5 L6 word=[מנהג] next=[לא] at=space3/4 gap=10.0
+COPY8332 [מנהג ]
+DPR1.5 L6 word=[מנהג] next=[לא] at=next+0 gap=10.0
+COPY8332 [מנהג ]
+DPR1.5 L6 word=[מנהג] next=[לא] at=next-1 gap=10.0
+COPY8332 [מנהג ]
+DPR1.5 L6 word=[מנהג] next=[לא] at=next-2 gap=10.0
+COPY8332 [מנהג ]
+DPR1.5 L6 word=[מנהג] next=[לא] at=next-3 gap=10.0
+COPY8332 [מנהג ]
+DPR1.5 L6 word=[לא] next=[סגי] at=inLast gap=10.0
+COPY8332 [לא]
+DPR1.5 L6 word=[לא] next=[סגי] at=edge gap=10.0
+COPY8332 [לא]
+DPR1.5 L6 word=[לא] next=[סגי] at=space1/4 gap=10.0
+COPY8332 [לא]
+DPR1.5 L6 word=[לא] next=[סגי] at=space1/2 gap=10.0
+COPY8332 [לא]
+DPR1.5 L6 word=[לא] next=[סגי] at=space3/4 gap=10.0
+COPY8332 [לא ]
+DPR1.5 L6 word=[לא] next=[סגי] at=next+0 gap=10.0
+COPY8332 [לא ]
+DPR1.5 L6 word=[לא] next=[סגי] at=next-1 gap=10.0
+COPY8332 [לא ]
+DPR1.5 L6 word=[לא] next=[סגי] at=next-2 gap=10.0
+COPY8332 [לא ]
+DPR1.5 L6 word=[לא] next=[סגי] at=next-3 gap=10.0
+COPY8332 [לא ]
+DPR1.5 L6 word=[סגי] next=[להו] at=inLast gap=10.0
+COPY8332 [סגי]
+DPR1.5 L6 word=[סגי] next=[להו] at=edge gap=10.0
+COPY8332 [סגי]
+DPR1.5 L6 word=[סגי] next=[להו] at=space1/4 gap=10.0
+COPY8332 [סגי]
+DPR1.5 L6 word=[סגי] next=[להו] at=space1/2 gap=10.0
+COPY8332 [סגי]
+DPR1.5 L6 word=[סגי] next=[להו] at=space3/4 gap=10.0
+COPY8332 [סגי ]
+DPR1.5 L6 word=[סגי] next=[להו] at=next+0 gap=10.0
+COPY8332 [סגי ]
+DPR1.5 L6 word=[סגי] next=[להו] at=next-1 gap=10.0
+COPY8332 [סגי ]
+DPR1.5 L6 word=[סגי] next=[להו] at=next-2 gap=10.0
+COPY8332 [סגי ]
+DPR1.5 L6 word=[סגי] next=[להו] at=next-3 gap=10.0
+COPY8332 [סגי ]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=inLast gap=8.8
+COPY8332 [איכא]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=edge gap=8.8
+COPY8332 [איכא]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=space1/4 gap=8.8
+COPY8332 [איכא]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=space1/2 gap=8.8
+COPY8332 [איכא]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=space3/4 gap=8.8
+COPY8332 [איכא ]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=next+0 gap=8.8
+COPY8332 [איכא ]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=next-1 gap=8.8
+COPY8332 [איכא ]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=next-2 gap=8.8
+COPY8332 [איכא ]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=next-3 gap=8.8
+COPY8332 [איכא ]
+DPR1.5 L6 word=[מרבוותא] next=[ז"ל] at=inLast gap=8.8
+COPY8332 [מרבוותא]
+DPR1.5 L6 word=[מרבוותא] next=[ז"ל] at=edge gap=8.8
+COPY8332 [מרבוותא]
+DPR1.5 L6 word=[מרבוותא] next=[ז"ל] at=space1/4 gap=8.8
+COPY8332 [מרבוותא]
+DPR1.5 L6 word=[מרבוותא] next=[ז"ל] at=space1/2 gap=8.8
+COPY8332 [מרבוותא]
+DPR1.5 L6 word=[מרבוותא] next=[ז"ל] at=space3/4 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.5 L6 word=[מרבוותא] next=[ז"ל] at=next+0 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.5 L6 word=[מרבוותא] next=[ז"ל] at=next-1 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.5 L6 word=[מרבוותא] next=[ז"ל] at=next-2 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.5 L6 word=[מרבוותא] next=[ז"ל] at=next-3 gap=8.8
+COPY8332 [מרבוותא ]
+DPR1.5 L6 word=[האי] next=[דאם] at=inLast gap=8.0
+COPY8332 [האי]
+DPR1.5 L6 word=[האי] next=[דאם] at=edge gap=8.0
+COPY8332 [האי]
+DPR1.5 L6 word=[האי] next=[דאם] at=space1/4 gap=8.0
+COPY8332 [האי]
+DPR1.5 L6 word=[האי] next=[דאם] at=space1/2 gap=8.0
+COPY8332 [האי]
+DPR1.5 L6 word=[האי] next=[דאם] at=space3/4 gap=8.0
+COPY8332 [האי ]
+DPR1.5 L6 word=[האי] next=[דאם] at=next+0 gap=8.0
+COPY8332 [האי ]
+DPR1.5 L6 word=[האי] next=[דאם] at=next-1 gap=8.0
+COPY8332 [האי ]
+DPR1.5 L6 word=[האי] next=[דאם] at=next-2 gap=8.0
+COPY8332 [האי ]
+DPR1.5 L6 word=[האי] next=[דאם] at=next-3 gap=8.0
+COPY8332 [האי ]
+DPR1.5 L6 word=[דאם] next=[נהגו] at=inLast gap=8.0
+COPY8332 [דאם]
+DPR1.5 L6 word=[דאם] next=[נהגו] at=edge gap=8.0
+COPY8332 [דאם]
+DPR1.5 L6 word=[דאם] next=[נהגו] at=space1/4 gap=8.0
+COPY8332 [דאם]
+DPR1.5 L6 word=[דאם] next=[נהגו] at=space1/2 gap=8.0
+COPY8332 [דאם]
+DPR1.5 L6 word=[דאם] next=[נהגו] at=space3/4 gap=8.0
+COPY8332 [דאם ]
+DPR1.5 L6 word=[דאם] next=[נהגו] at=next+0 gap=8.0
+COPY8332 [דאם ]
+DPR1.5 L6 word=[דאם] next=[נהגו] at=next-1 gap=8.0
+COPY8332 [דאם ]
+DPR1.5 L6 word=[דאם] next=[נהגו] at=next-2 gap=8.0
+COPY8332 [דאם ]
+DPR1.5 L6 word=[דאם] next=[נהגו] at=next-3 gap=8.0
+COPY8332 [דאם ]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=inLast gap=8.0
+COPY8332 [נהגו]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=edge gap=8.0
+COPY8332 [נהגו]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=space1/4 gap=8.0
+COPY8332 [נהגו]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=space1/2 gap=8.0
+COPY8332 [נהגו]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=space3/4 gap=8.0
+COPY8332 [נהגו ]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=next+0 gap=8.0
+COPY8332 [נהגו ]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=next-1 gap=8.0
+COPY8332 [נהגו ]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=next-2 gap=8.0
+COPY8332 [נהגו ]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=next-3 gap=8.0
+COPY8332 [נהגו ]
+DPR1.5 L6 word=[שלא] next=[לגדור] at=inLast gap=8.0
+COPY8332 [שלא]
+DPR1.5 L6 word=[שלא] next=[לגדור] at=edge gap=8.0
+COPY8332 [שלא]
+DPR1.5 L6 word=[שלא] next=[לגדור] at=space1/4 gap=8.0
+COPY8332 [שלא]
+DPR1.5 L6 word=[שלא] next=[לגדור] at=space1/2 gap=8.0
+COPY8332 [שלא]
+DPR1.5 L6 word=[שלא] next=[לגדור] at=space3/4 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[שלא] next=[לגדור] at=next+0 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[שלא] next=[לגדור] at=next-1 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[שלא] next=[לגדור] at=next-2 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[שלא] next=[לגדור] at=next-3 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[לגדור] next=[אין] at=inLast gap=8.0
+COPY8332 [לגדור]
+DPR1.5 L6 word=[לגדור] next=[אין] at=edge gap=8.0
+COPY8332 [לגדור]
+DPR1.5 L6 word=[לגדור] next=[אין] at=space1/4 gap=8.0
+COPY8332 [לגדור]
+DPR1.5 L6 word=[לגדור] next=[אין] at=space1/2 gap=8.0
+COPY8332 [לגדור]
+DPR1.5 L6 word=[לגדור] next=[אין] at=space3/4 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L6 word=[לגדור] next=[אין] at=next+0 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L6 word=[לגדור] next=[אין] at=next-1 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L6 word=[לגדור] next=[אין] at=next-2 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L6 word=[לגדור] next=[אין] at=next-3 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=inLast gap=8.0
+COPY8332 [אין]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=edge gap=8.0
+COPY8332 [אין]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=space1/4 gap=8.0
+COPY8332 [אין]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=space1/2 gap=8.0
+COPY8332 [אין]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=space3/4 gap=8.0
+COPY8332 [אין ]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=next+0 gap=8.0
+COPY8332 [אין ]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=next-1 gap=8.0
+COPY8332 [אין ]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=next-2 gap=8.0
+COPY8332 [אין ]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=next-3 gap=8.0
+COPY8332 [אין ]
+DPR1.5 L6 word=[ואין] next=[דינם] at=inLast gap=8.5
+COPY8332 [ואין]
+DPR1.5 L6 word=[ואין] next=[דינם] at=edge gap=8.5
+COPY8332 [ואין]
+DPR1.5 L6 word=[ואין] next=[דינם] at=space1/4 gap=8.5
+COPY8332 [ואין]
+DPR1.5 L6 word=[ואין] next=[דינם] at=space1/2 gap=8.5
+COPY8332 [ואין]
+DPR1.5 L6 word=[ואין] next=[דינם] at=space3/4 gap=8.5
+COPY8332 [ואין ]
+DPR1.5 L6 word=[ואין] next=[דינם] at=next+0 gap=8.5
+COPY8332 [ואין ]
+DPR1.5 L6 word=[ואין] next=[דינם] at=next-1 gap=8.5
+COPY8332 [ואין ]
+DPR1.5 L6 word=[ואין] next=[דינם] at=next-2 gap=8.5
+COPY8332 [ואין ]
+DPR1.5 L6 word=[ואין] next=[דינם] at=next-3 gap=8.5
+COPY8332 [ואין ]
+DPR1.5 L6 word=[דינם] next=[יפה] at=inLast gap=8.5
+COPY8332 [דינם]
+DPR1.5 L6 word=[דינם] next=[יפה] at=edge gap=8.5
+COPY8332 [דינם]
+DPR1.5 L6 word=[דינם] next=[יפה] at=space1/4 gap=8.5
+COPY8332 [דינם]
+DPR1.5 L6 word=[דינם] next=[יפה] at=space1/2 gap=8.5
+COPY8332 [דינם]
+DPR1.5 L6 word=[דינם] next=[יפה] at=space3/4 gap=8.5
+COPY8332 [דינם ]
+DPR1.5 L6 word=[דינם] next=[יפה] at=next+0 gap=8.5
+COPY8332 [דינם ]
+DPR1.5 L6 word=[דינם] next=[יפה] at=next-1 gap=8.5
+COPY8332 [דינם ]
+DPR1.5 L6 word=[דינם] next=[יפה] at=next-2 gap=8.5
+COPY8332 [דינם ]
+DPR1.5 L6 word=[דינם] next=[יפה] at=next-3 gap=8.5
+COPY8332 [דינם ]
+DPR1.5 L6 word=[שכן] next=[דרכם] at=inLast gap=8.0
+COPY8332 [שכן]
+DPR1.5 L6 word=[שכן] next=[דרכם] at=edge gap=8.0
+COPY8332 [שכן]
+DPR1.5 L6 word=[שכן] next=[דרכם] at=space1/4 gap=8.0
+COPY8332 [שכן]
+DPR1.5 L6 word=[שכן] next=[דרכם] at=space1/2 gap=8.0
+COPY8332 [שכן]
+DPR1.5 L6 word=[שכן] next=[דרכם] at=space3/4 gap=8.0
+COPY8332 [שכן ]
+DPR1.5 L6 word=[שכן] next=[דרכם] at=next+0 gap=8.0
+COPY8332 [שכן ]
+DPR1.5 L6 word=[שכן] next=[דרכם] at=next-1 gap=8.0
+COPY8332 [שכן ]
+DPR1.5 L6 word=[שכן] next=[דרכם] at=next-2 gap=8.0
+COPY8332 [שכן ]
+DPR1.5 L6 word=[שכן] next=[דרכם] at=next-3 gap=8.0
+COPY8332 [שכן ]
+DPR1.5 L6 word=[דרכם] next=[לקרב] at=inLast gap=8.0
+COPY8332 [דרכם]
+DPR1.5 L6 word=[דרכם] next=[לקרב] at=edge gap=8.0
+COPY8332 [דרכם]
+DPR1.5 L6 word=[דרכם] next=[לקרב] at=space1/4 gap=8.0
+COPY8332 [דרכם]
+DPR1.5 L6 word=[דרכם] next=[לקרב] at=space1/2 gap=8.0
+COPY8332 [דרכם]
+DPR1.5 L6 word=[דרכם] next=[לקרב] at=space3/4 gap=8.0
+COPY8332 [דרכם ]
+DPR1.5 L6 word=[דרכם] next=[לקרב] at=next+0 gap=8.0
+COPY8332 [דרכם ]
+DPR1.5 L6 word=[דרכם] next=[לקרב] at=next-1 gap=8.0
+COPY8332 [דרכם ]
+DPR1.5 L6 word=[דרכם] next=[לקרב] at=next-2 gap=8.0
+COPY8332 [דרכם ]
+DPR1.5 L6 word=[דרכם] next=[לקרב] at=next-3 gap=8.0
+COPY8332 [דרכם ]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=inLast gap=8.0
+COPY8332 [לקרב]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=edge gap=8.0
+COPY8332 [לקרב]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=space1/4 gap=8.0
+COPY8332 [לקרב]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=space1/2 gap=8.0
+COPY8332 [לקרב]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=space3/4 gap=8.0
+COPY8332 [לקרב ]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=next+0 gap=8.0
+COPY8332 [לקרב ]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=next-1 gap=8.0
+COPY8332 [לקרב ]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=next-2 gap=8.0
+COPY8332 [לקרב ]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=next-3 gap=8.0
+COPY8332 [לקרב ]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=inLast gap=8.0
+COPY8332 [הענינים.]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=edge gap=8.0
+COPY8332 [הענינים.]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=space1/4 gap=8.0
+COPY8332 [הענינים.]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=space1/2 gap=8.0
+COPY8332 [הענינים.]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=space3/4 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=next+0 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=next-1 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=next-2 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=next-3 gap=8.0
+COPY8332 [הענינים. ]
+DPR1.5 L6 word=[כך] next=[נראה] at=inLast gap=8.0
+COPY8332 [כך]
+DPR1.5 L6 word=[כך] next=[נראה] at=edge gap=8.0
+COPY8332 [כך]
+DPR1.5 L6 word=[כך] next=[נראה] at=space1/4 gap=8.0
+COPY8332 [כך]
+DPR1.5 L6 word=[כך] next=[נראה] at=space1/2 gap=8.0
+COPY8332 [כך]
+DPR1.5 L6 word=[כך] next=[נראה] at=space3/4 gap=8.0
+COPY8332 [כך ]
+DPR1.5 L6 word=[כך] next=[נראה] at=next+0 gap=8.0
+COPY8332 [כך ]
+DPR1.5 L6 word=[כך] next=[נראה] at=next-1 gap=8.0
+COPY8332 [כך ]
+DPR1.5 L6 word=[כך] next=[נראה] at=next-2 gap=8.0
+COPY8332 [כך ]
+DPR1.5 L6 word=[כך] next=[נראה] at=next-3 gap=8.0
+COPY8332 [כך ]
+DPR1.5 L6 word=[נראה] next=[לי.] at=inLast gap=8.0
+COPY8332 [נראה]
+DPR1.5 L6 word=[נראה] next=[לי.] at=edge gap=8.0
+COPY8332 [נראה]
+DPR1.5 L6 word=[נראה] next=[לי.] at=space1/4 gap=8.0
+COPY8332 [נראה]
+DPR1.5 L6 word=[נראה] next=[לי.] at=space1/2 gap=8.0
+COPY8332 [נראה]
+DPR1.5 L6 word=[נראה] next=[לי.] at=space3/4 gap=8.0
+COPY8332 [נראה ]
+DPR1.5 L6 word=[נראה] next=[לי.] at=next+0 gap=8.0
+COPY8332 [נראה ]
+DPR1.5 L6 word=[נראה] next=[לי.] at=next-1 gap=8.0
+COPY8332 [נראה ]
+DPR1.5 L6 word=[נראה] next=[לי.] at=next-2 gap=8.0
+COPY8332 [נראה ]
+DPR1.5 L6 word=[נראה] next=[לי.] at=next-3 gap=8.0
+COPY8332 [נראה ]
+DPR1.5 L6 word=[עוד] next=[יש] at=inLast gap=8.1
+COPY8332 [עוד]
+DPR1.5 L6 word=[עוד] next=[יש] at=edge gap=8.1
+COPY8332 [עוד]
+DPR1.5 L6 word=[עוד] next=[יש] at=space1/4 gap=8.1
+COPY8332 [עוד]
+DPR1.5 L6 word=[עוד] next=[יש] at=space1/2 gap=8.1
+COPY8332 [עוד]
+DPR1.5 L6 word=[עוד] next=[יש] at=space3/4 gap=8.1
+COPY8332 [עוד ]
+DPR1.5 L6 word=[עוד] next=[יש] at=next+0 gap=8.1
+COPY8332 [עוד ]
+DPR1.5 L6 word=[עוד] next=[יש] at=next-1 gap=8.1
+COPY8332 [עוד ]
+DPR1.5 L6 word=[עוד] next=[יש] at=next-2 gap=8.1
+COPY8332 [עוד ]
+DPR1.5 L6 word=[עוד] next=[יש] at=next-3 gap=8.1
+COPY8332 [עוד ]
+DPR1.5 L6 word=[יש] next=[מרבוותא] at=inLast gap=8.1
+COPY8332 [יש]
+DPR1.5 L6 word=[יש] next=[מרבוותא] at=edge gap=8.1
+COPY8332 [יש]
+DPR1.5 L6 word=[יש] next=[מרבוותא] at=space1/4 gap=8.1
+COPY8332 [יש]
+DPR1.5 L6 word=[יש] next=[מרבוותא] at=space1/2 gap=8.1
+COPY8332 [יש]
+DPR1.5 L6 word=[יש] next=[מרבוותא] at=space3/4 gap=8.1
+COPY8332 [יש ]
+DPR1.5 L6 word=[יש] next=[מרבוותא] at=next+0 gap=8.1
+COPY8332 [יש ]
+DPR1.5 L6 word=[יש] next=[מרבוותא] at=next-1 gap=8.1
+COPY8332 [יש ]
+DPR1.5 L6 word=[יש] next=[מרבוותא] at=next-2 gap=8.1
+COPY8332 [יש ]
+DPR1.5 L6 word=[יש] next=[מרבוותא] at=next-3 gap=8.1
+COPY8332 [יש ]
+DPR1.5 L6 word=[עראי,] next=[כדי] at=inLast gap=8.0
+COPY8332 [עראי,]
+DPR1.5 L6 word=[עראי,] next=[כדי] at=edge gap=8.0
+COPY8332 [עראי,]
+DPR1.5 L6 word=[עראי,] next=[כדי] at=space1/4 gap=8.0
+COPY8332 [עראי,]
+DPR1.5 L6 word=[עראי,] next=[כדי] at=space1/2 gap=8.0
+COPY8332 [עראי,]
+DPR1.5 L6 word=[עראי,] next=[כדי] at=space3/4 gap=8.0
+COPY8332 [עראי, ]
+DPR1.5 L6 word=[עראי,] next=[כדי] at=next+0 gap=8.0
+COPY8332 [עראי, ]
+DPR1.5 L6 word=[עראי,] next=[כדי] at=next-1 gap=8.0
+COPY8332 [עראי, ]
+DPR1.5 L6 word=[עראי,] next=[כדי] at=next-2 gap=8.0
+COPY8332 [עראי, ]
+DPR1.5 L6 word=[עראי,] next=[כדי] at=next-3 gap=8.0
+COPY8332 [עראי, ]
+DPR1.5 L6 word=[כדי] next=[שלא] at=inLast gap=8.0
+COPY8332 [כדי]
+DPR1.5 L6 word=[כדי] next=[שלא] at=edge gap=8.0
+COPY8332 [כדי]
+DPR1.5 L6 word=[כדי] next=[שלא] at=space1/4 gap=8.0
+COPY8332 [כדי]
+DPR1.5 L6 word=[כדי] next=[שלא] at=space1/2 gap=8.0
+COPY8332 [כדי]
+DPR1.5 L6 word=[כדי] next=[שלא] at=space3/4 gap=8.0
+COPY8332 [כדי ]
+DPR1.5 L6 word=[כדי] next=[שלא] at=next+0 gap=8.0
+COPY8332 [כדי ]
+DPR1.5 L6 word=[כדי] next=[שלא] at=next-1 gap=8.0
+COPY8332 [כדי ]
+DPR1.5 L6 word=[כדי] next=[שלא] at=next-2 gap=8.0
+COPY8332 [כדי ]
+DPR1.5 L6 word=[כדי] next=[שלא] at=next-3 gap=8.0
+COPY8332 [כדי ]
+DPR1.5 L6 word=[שלא] next=[יהא] at=inLast gap=8.0
+COPY8332 [שלא]
+DPR1.5 L6 word=[שלא] next=[יהא] at=edge gap=8.0
+COPY8332 [שלא]
+DPR1.5 L6 word=[שלא] next=[יהא] at=space1/4 gap=8.0
+COPY8332 [שלא]
+DPR1.5 L6 word=[שלא] next=[יהא] at=space1/2 gap=8.0
+COPY8332 [שלא]
+DPR1.5 L6 word=[שלא] next=[יהא] at=space3/4 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[שלא] next=[יהא] at=next+0 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[שלא] next=[יהא] at=next-1 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[שלא] next=[יהא] at=next-2 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[שלא] next=[יהא] at=next-3 gap=8.0
+COPY8332 [שלא ]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=inLast gap=8.0
+COPY8332 [יהא]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=edge gap=8.0
+COPY8332 [יהא]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=space1/4 gap=8.0
+COPY8332 [יהא]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=space1/2 gap=8.0
+COPY8332 [יהא]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=space3/4 gap=8.0
+COPY8332 [יהא ]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=next+0 gap=8.0
+COPY8332 [יהא ]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=next-1 gap=8.0
+COPY8332 [יהא ]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=next-2 gap=8.0
+COPY8332 [יהא ]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=next-3 gap=8.0
+COPY8332 [יהא ]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=inLast gap=8.0
+COPY8332 [זקוק]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=edge gap=8.0
+COPY8332 [זקוק]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=space1/4 gap=8.0
+COPY8332 [זקוק]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=space1/2 gap=8.0
+COPY8332 [זקוק]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=space3/4 gap=8.0
+COPY8332 [זקוק ]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=next+0 gap=8.0
+COPY8332 [זקוק ]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=next-1 gap=8.0
+COPY8332 [זקוק ]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=next-2 gap=8.0
+COPY8332 [זקוק ]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=next-3 gap=8.0
+COPY8332 [זקוק ]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=inLast gap=8.0
+COPY8332 [לבנות]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=edge gap=8.0
+COPY8332 [לבנות]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=space1/4 gap=8.0
+COPY8332 [לבנות]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=space1/2 gap=8.0
+COPY8332 [לבנות]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=space3/4 gap=8.0
+COPY8332 [לבנות ]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=next+0 gap=8.0
+COPY8332 [לבנות ]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=next-1 gap=8.0
+COPY8332 [לבנות ]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=next-2 gap=8.0
+COPY8332 [לבנות ]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=next-3 gap=8.0
+COPY8332 [לבנות ]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=inLast gap=8.3
+COPY8332 [ואינו]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=edge gap=8.3
+COPY8332 [ואינו]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=space1/4 gap=8.3
+COPY8332 [ואינו]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=space1/2 gap=8.3
+COPY8332 [ואינו]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=space3/4 gap=8.3
+COPY8332 [ואינו ]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=next+0 gap=8.3
+COPY8332 [ואינו ]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=next-1 gap=8.3
+COPY8332 [ואינו ]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=next-2 gap=8.3
+COPY8332 [ואינו ]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=next-3 gap=8.3
+COPY8332 [ואינו ]
+DPR1.5 L6 word=[מחוור] next=[בעיני] at=inLast gap=8.3
+COPY8332 [מחוור]
+DPR1.5 L6 word=[מחוור] next=[בעיני] at=edge gap=8.3
+COPY8332 [מחוור]
+DPR1.5 L6 word=[מחוור] next=[בעיני] at=space1/4 gap=8.3
+COPY8332 [מחוור]
+DPR1.5 L6 word=[מחוור] next=[בעיני] at=space1/2 gap=8.3
+COPY8332 [מחוור]
+DPR1.5 L6 word=[מחוור] next=[בעיני] at=space3/4 gap=8.3
+COPY8332 [מחוור ]
+DPR1.5 L6 word=[מחוור] next=[בעיני] at=next+0 gap=8.3
+COPY8332 [מחוור ]
+DPR1.5 L6 word=[מחוור] next=[בעיני] at=next-1 gap=8.3
+COPY8332 [מחוור ]
+DPR1.5 L6 word=[מחוור] next=[בעיני] at=next-2 gap=8.3
+COPY8332 [מחוור ]
+DPR1.5 L6 word=[מחוור] next=[בעיני] at=next-3 gap=8.3
+COPY8332 [מחוור ]
+DPR1.5 L11 word=[ומאתים] next=[בעוד] at=inLast gap=8.0
+COPY8332 [ומאתים]
+DPR1.5 L11 word=[ומאתים] next=[בעוד] at=edge gap=8.0
+COPY8332 [ומאתים]
+DPR1.5 L11 word=[ומאתים] next=[בעוד] at=space1/4 gap=8.0
+COPY8332 [ומאתים]
+DPR1.5 L11 word=[ומאתים] next=[בעוד] at=space1/2 gap=8.0
+COPY8332 [ומאתים]
+DPR1.5 L11 word=[ומאתים] next=[בעוד] at=space3/4 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.5 L11 word=[ומאתים] next=[בעוד] at=next+0 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.5 L11 word=[ומאתים] next=[בעוד] at=next-1 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.5 L11 word=[ומאתים] next=[בעוד] at=next-2 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.5 L11 word=[ומאתים] next=[בעוד] at=next-3 gap=8.0
+COPY8332 [ומאתים ]
+DPR1.5 L11 word=[בעוד] next=[שהוא] at=inLast gap=8.0
+COPY8332 [בעוד]
+DPR1.5 L11 word=[בעוד] next=[שהוא] at=edge gap=8.0
+COPY8332 [בעוד]
+DPR1.5 L11 word=[בעוד] next=[שהוא] at=space1/4 gap=8.0
+COPY8332 [בעוד]
+DPR1.5 L11 word=[בעוד] next=[שהוא] at=space1/2 gap=8.0
+COPY8332 [בעוד]
+DPR1.5 L11 word=[בעוד] next=[שהוא] at=space3/4 gap=8.0
+COPY8332 [בעוד ]
+DPR1.5 L11 word=[בעוד] next=[שהוא] at=next+0 gap=8.0
+COPY8332 [בעוד ]
+DPR1.5 L11 word=[בעוד] next=[שהוא] at=next-1 gap=8.0
+COPY8332 [בעוד ]
+DPR1.5 L11 word=[בעוד] next=[שהוא] at=next-2 gap=8.0
+COPY8332 [בעוד ]
+DPR1.5 L11 word=[בעוד] next=[שהוא] at=next-3 gap=8.0
+COPY8332 [בעוד ]
+DPR1.5 L11 word=[שהוא] next=[מתעסק] at=inLast gap=8.0
+COPY8332 [שהוא]
+DPR1.5 L11 word=[שהוא] next=[מתעסק] at=edge gap=8.0
+COPY8332 [שהוא]
+DPR1.5 L11 word=[שהוא] next=[מתעסק] at=space1/4 gap=8.0
+COPY8332 [שהוא]
+DPR1.5 L11 word=[שהוא] next=[מתעסק] at=space1/2 gap=8.0
+COPY8332 [שהוא]
+DPR1.5 L11 word=[שהוא] next=[מתעסק] at=space3/4 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[שהוא] next=[מתעסק] at=next+0 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[שהוא] next=[מתעסק] at=next-1 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[שהוא] next=[מתעסק] at=next-2 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[שהוא] next=[מתעסק] at=next-3 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[מתעסק] next=[לגדרה] at=inLast gap=8.0
+COPY8332 [מתעסק]
+DPR1.5 L11 word=[מתעסק] next=[לגדרה] at=edge gap=8.0
+COPY8332 [מתעסק]
+DPR1.5 L11 word=[מתעסק] next=[לגדרה] at=space1/4 gap=8.0
+COPY8332 [מתעסק]
+DPR1.5 L11 word=[מתעסק] next=[לגדרה] at=space1/2 gap=8.0
+COPY8332 [מתעסק]
+DPR1.5 L11 word=[מתעסק] next=[לגדרה] at=space3/4 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.5 L11 word=[מתעסק] next=[לגדרה] at=next+0 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.5 L11 word=[מתעסק] next=[לגדרה] at=next-1 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.5 L11 word=[מתעסק] next=[לגדרה] at=next-2 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.5 L11 word=[מתעסק] next=[לגדרה] at=next-3 gap=8.0
+COPY8332 [מתעסק ]
+DPR1.5 L11 word=[לגדרה] next=[לא] at=inLast gap=8.0
+COPY8332 [לגדרה]
+DPR1.5 L11 word=[לגדרה] next=[לא] at=edge gap=8.0
+COPY8332 [לגדרה]
+DPR1.5 L11 word=[לגדרה] next=[לא] at=space1/4 gap=8.0
+COPY8332 [לגדרה]
+DPR1.5 L11 word=[לגדרה] next=[לא] at=space1/2 gap=8.0
+COPY8332 [לגדרה]
+DPR1.5 L11 word=[לגדרה] next=[לא] at=space3/4 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.5 L11 word=[לגדרה] next=[לא] at=next+0 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.5 L11 word=[לגדרה] next=[לא] at=next-1 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.5 L11 word=[לגדרה] next=[לא] at=next-2 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.5 L11 word=[לגדרה] next=[לא] at=next-3 gap=8.0
+COPY8332 [לגדרה ]
+DPR1.5 L11 word=[לא] next=[קדש.] at=inLast gap=8.0
+COPY8332 [לא]
+DPR1.5 L11 word=[לא] next=[קדש.] at=edge gap=8.0
+COPY8332 [לא]
+DPR1.5 L11 word=[לא] next=[קדש.] at=space1/4 gap=8.0
+COPY8332 [לא]
+DPR1.5 L11 word=[לא] next=[קדש.] at=space1/2 gap=8.0
+COPY8332 [לא]
+DPR1.5 L11 word=[לא] next=[קדש.] at=space3/4 gap=8.0
+COPY8332 [לא ]
+DPR1.5 L11 word=[לא] next=[קדש.] at=next+0 gap=8.0
+COPY8332 [לא ]
+DPR1.5 L11 word=[לא] next=[קדש.] at=next-1 gap=8.0
+COPY8332 [לא ]
+DPR1.5 L11 word=[לא] next=[קדש.] at=next-2 gap=8.0
+COPY8332 [לא ]
+DPR1.5 L11 word=[לא] next=[קדש.] at=next-3 gap=8.0
+COPY8332 [לא ]
+DPR1.5 L11 word=[והא] next=[דקתני] at=inLast gap=8.9
+COPY8332 [והא]
+DPR1.5 L11 word=[והא] next=[דקתני] at=edge gap=8.9
+COPY8332 [והא]
+DPR1.5 L11 word=[והא] next=[דקתני] at=space1/4 gap=8.9
+COPY8332 [והא]
+DPR1.5 L11 word=[והא] next=[דקתני] at=space1/2 gap=8.9
+COPY8332 [והא]
+DPR1.5 L11 word=[והא] next=[דקתני] at=space3/4 gap=8.9
+COPY8332 [והא ]
+DPR1.5 L11 word=[והא] next=[דקתני] at=next+0 gap=8.9
+COPY8332 [והא ]
+DPR1.5 L11 word=[והא] next=[דקתני] at=next-1 gap=8.9
+COPY8332 [והא ]
+DPR1.5 L11 word=[והא] next=[דקתני] at=next-2 gap=8.9
+COPY8332 [והא ]
+DPR1.5 L11 word=[והא] next=[דקתני] at=next-3 gap=8.9
+COPY8332 [והא ]
+DPR1.5 L11 word=[דקתני] next=[נפרצה] at=inLast gap=8.9
+COPY8332 [דקתני]
+DPR1.5 L11 word=[דקתני] next=[נפרצה] at=edge gap=8.9
+COPY8332 [דקתני]
+DPR1.5 L11 word=[דקתני] next=[נפרצה] at=space1/4 gap=8.9
+COPY8332 [דקתני]
+DPR1.5 L11 word=[דקתני] next=[נפרצה] at=space1/2 gap=8.9
+COPY8332 [דקתני]
+DPR1.5 L11 word=[דקתני] next=[נפרצה] at=space3/4 gap=8.9
+COPY8332 [דקתני ]
+DPR1.5 L11 word=[דקתני] next=[נפרצה] at=next+0 gap=8.9
+COPY8332 [דקתני ]
+DPR1.5 L11 word=[דקתני] next=[נפרצה] at=next-1 gap=8.9
+COPY8332 [דקתני ]
+DPR1.5 L11 word=[דקתני] next=[נפרצה] at=next-2 gap=8.9
+COPY8332 [דקתני ]
+DPR1.5 L11 word=[דקתני] next=[נפרצה] at=next-3 gap=8.9
+COPY8332 [דקתני ]
+DPR1.5 L11 word=[פעם] next=[שנפרצה] at=inLast gap=8.0
+COPY8332 [פעם]
+DPR1.5 L11 word=[פעם] next=[שנפרצה] at=edge gap=8.0
+COPY8332 [פעם]
+DPR1.5 L11 word=[פעם] next=[שנפרצה] at=space1/4 gap=8.0
+COPY8332 [פעם]
+DPR1.5 L11 word=[פעם] next=[שנפרצה] at=space1/2 gap=8.0
+COPY8332 [פעם]
+DPR1.5 L11 word=[פעם] next=[שנפרצה] at=space3/4 gap=8.0
+COPY8332 [פעם ]
+DPR1.5 L11 word=[פעם] next=[שנפרצה] at=next+0 gap=8.0
+COPY8332 [פעם ]
+DPR1.5 L11 word=[פעם] next=[שנפרצה] at=next-1 gap=8.0
+COPY8332 [פעם ]
+DPR1.5 L11 word=[פעם] next=[שנפרצה] at=next-2 gap=8.0
+COPY8332 [פעם ]
+DPR1.5 L11 word=[פעם] next=[שנפרצה] at=next-3 gap=8.0
+COPY8332 [פעם ]
+DPR1.5 L11 word=[שנפרצה] next=[חייב] at=inLast gap=8.0
+COPY8332 [שנפרצה]
+DPR1.5 L11 word=[שנפרצה] next=[חייב] at=edge gap=8.0
+COPY8332 [שנפרצה]
+DPR1.5 L11 word=[שנפרצה] next=[חייב] at=space1/4 gap=8.0
+COPY8332 [שנפרצה]
+DPR1.5 L11 word=[שנפרצה] next=[חייב] at=space1/2 gap=8.0
+COPY8332 [שנפרצה]
+DPR1.5 L11 word=[שנפרצה] next=[חייב] at=space3/4 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.5 L11 word=[שנפרצה] next=[חייב] at=next+0 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.5 L11 word=[שנפרצה] next=[חייב] at=next-1 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.5 L11 word=[שנפרצה] next=[חייב] at=next-2 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.5 L11 word=[שנפרצה] next=[חייב] at=next-3 gap=8.0
+COPY8332 [שנפרצה ]
+DPR1.5 L11 word=[חייב] next=[הוא] at=inLast gap=8.0
+COPY8332 [חייב]
+DPR1.5 L11 word=[חייב] next=[הוא] at=edge gap=8.0
+COPY8332 [חייב]
+DPR1.5 L11 word=[חייב] next=[הוא] at=space1/4 gap=8.0
+COPY8332 [חייב]
+DPR1.5 L11 word=[חייב] next=[הוא] at=space1/2 gap=8.0
+COPY8332 [חייב]
+DPR1.5 L11 word=[חייב] next=[הוא] at=space3/4 gap=8.0
+COPY8332 [חייב ]
+DPR1.5 L11 word=[חייב] next=[הוא] at=next+0 gap=8.0
+COPY8332 [חייב ]
+DPR1.5 L11 word=[חייב] next=[הוא] at=next-1 gap=8.0
+COPY8332 [חייב ]
+DPR1.5 L11 word=[חייב] next=[הוא] at=next-2 gap=8.0
+COPY8332 [חייב ]
+DPR1.5 L11 word=[חייב] next=[הוא] at=next-3 gap=8.0
+COPY8332 [חייב ]
+DPR1.5 L11 word=[הוא] next=[לגדור] at=inLast gap=8.0
+COPY8332 [הוא]
+DPR1.5 L11 word=[הוא] next=[לגדור] at=edge gap=8.0
+COPY8332 [הוא]
+DPR1.5 L11 word=[הוא] next=[לגדור] at=space1/4 gap=8.0
+COPY8332 [הוא]
+DPR1.5 L11 word=[הוא] next=[לגדור] at=space1/2 gap=8.0
+COPY8332 [הוא]
+DPR1.5 L11 word=[הוא] next=[לגדור] at=space3/4 gap=8.0
+COPY8332 [הוא ]
+DPR1.5 L11 word=[הוא] next=[לגדור] at=next+0 gap=8.0
+COPY8332 [הוא ]
+DPR1.5 L11 word=[הוא] next=[לגדור] at=next-1 gap=8.0
+COPY8332 [הוא ]
+DPR1.5 L11 word=[הוא] next=[לגדור] at=next-2 gap=8.0
+COPY8332 [הוא ]
+DPR1.5 L11 word=[הוא] next=[לגדור] at=next-3 gap=8.0
+COPY8332 [הוא ]
+DPR1.5 L11 word=[לגדור] next=[שהוא] at=inLast gap=8.0
+COPY8332 [לגדור]
+DPR1.5 L11 word=[לגדור] next=[שהוא] at=edge gap=8.0
+COPY8332 [לגדור]
+DPR1.5 L11 word=[לגדור] next=[שהוא] at=space1/4 gap=8.0
+COPY8332 [לגדור]
+DPR1.5 L11 word=[לגדור] next=[שהוא] at=space1/2 gap=8.0
+COPY8332 [לגדור]
+DPR1.5 L11 word=[לגדור] next=[שהוא] at=space3/4 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L11 word=[לגדור] next=[שהוא] at=next+0 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L11 word=[לגדור] next=[שהוא] at=next-1 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L11 word=[לגדור] next=[שהוא] at=next-2 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L11 word=[לגדור] next=[שהוא] at=next-3 gap=8.0
+COPY8332 [לגדור ]
+DPR1.5 L11 word=[שהוא] next=[המזיק.] at=inLast gap=8.0
+COPY8332 [שהוא]
+DPR1.5 L11 word=[שהוא] next=[המזיק.] at=edge gap=8.0
+COPY8332 [שהוא]
+DPR1.5 L11 word=[שהוא] next=[המזיק.] at=space1/4 gap=8.0
+COPY8332 [שהוא]
+DPR1.5 L11 word=[שהוא] next=[המזיק.] at=space1/2 gap=8.0
+COPY8332 [שהוא]
+DPR1.5 L11 word=[שהוא] next=[המזיק.] at=space3/4 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[שהוא] next=[המזיק.] at=next+0 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[שהוא] next=[המזיק.] at=next-1 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[שהוא] next=[המזיק.] at=next-2 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[שהוא] next=[המזיק.] at=next-3 gap=8.0
+COPY8332 [שהוא ]
+DPR1.5 L11 word=[ורבינו] next=[תם] at=inLast gap=8.0
+COPY8332 [ורבינו]
+DPR1.5 L11 word=[ורבינו] next=[תם] at=edge gap=8.0
+COPY8332 [ורבינו]
+DPR1.5 L11 word=[ורבינו] next=[תם] at=space1/4 gap=8.0
+COPY8332 [ורבינו]
+DPR1.5 L11 word=[ורבינו] next=[תם] at=space1/2 gap=8.0
+COPY8332 [ורבינו]
+DPR1.5 L11 word=[ורבינו] next=[תם] at=space3/4 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.5 L11 word=[ורבינו] next=[תם] at=next+0 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.5 L11 word=[ורבינו] next=[תם] at=next-1 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.5 L11 word=[ורבינו] next=[תם] at=next-2 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.5 L11 word=[ורבינו] next=[תם] at=next-3 gap=8.0
+COPY8332 [ורבינו ]
+DPR1.5 L11 word=[תם] next=[ז"לּ] at=inLast gap=8.0
+COPY8332 [תם]
+DPR1.5 L11 word=[תם] next=[ז"לּ] at=edge gap=8.0
+COPY8332 [תם]
+DPR1.5 L11 word=[תם] next=[ז"לּ] at=space1/4 gap=8.0
+COPY8332 [תם]
+DPR1.5 L11 word=[תם] next=[ז"לּ] at=space1/2 gap=8.0
+COPY8332 [תם]
+DPR1.5 L11 word=[תם] next=[ז"לּ] at=space3/4 gap=8.0
+COPY8332 [תם ]
+DPR1.5 L11 word=[תם] next=[ז"לּ] at=next+0 gap=8.0
+COPY8332 [תם ]
+DPR1.5 L11 word=[תם] next=[ז"לּ] at=next-1 gap=8.0
+COPY8332 [תם ]
+DPR1.5 L11 word=[תם] next=[ז"לּ] at=next-2 gap=8.0
+COPY8332 [תם ]
+DPR1.5 L11 word=[תם] next=[ז"לּ] at=next-3 gap=8.0
+COPY8332 [תם ]

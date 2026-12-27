@@ -10,3 +10,4 @@
 - cc.txt: CommentaryContent (the commentary pane item) in a plain SelectionArea, NotoRashi 18, windows: same as ps_side (only 3px into narrow letters).
 - dialog_html_highlight_probe_test.dart: CorrectionHtml(markTargetInHtml) for 632 words of 60 markup lines: highlighted text exact; 9 cases add a trailing SPACE when <b> follows the word (HTML whitespace collapse), never a letter.
 - highlight_pixels.txt: painted selection highlight columns vs word boxes (lines with <br> included): highlight never reaches the ink of the next word.
+- copy.txt: --dart-define=copy=true --dart-define=br=true, Ctrl+C after each drag (debugSelectedTextCopyHandler): 1458 cases, copied plain text exact.
