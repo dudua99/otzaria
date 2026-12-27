@@ -17,3 +17,4 @@ done so far:
 - related tests: 160 files; base run in /home/user/base (log /tmp/qa/pdf-base.log), branch re-run on 3a9968c8c (/tmp/qa/pdf-branch.log)
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, prbody/7887c-qa
 heartbeat: 2026-12-27T08:56:33Z base 160 files: 2030 pass / 0 fail; branch run on 3a9968c8c in progress
+done: prbody/7887c-qa 665fd7c2ecf887528399d803c1e68e5d7f59e2ab (2026-12-27T09:03:51Z), branch head 3a9968c8c
