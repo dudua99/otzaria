@@ -11,3 +11,4 @@ heartbeat: 2026-12-27T06:39:30Z
 - pushed QA commits to perf/links-incoming-type-first-load-links: 27879d32b test, f5fee3497 tie-break in mergeLinksByIdentity, 33f37ef8c format. related tests (17 files) base 394/0/1skip, branch 396/0/1skip
 - running: /tmp/ll/time.sh warm/cold normal/weak (cgroup v1 40% 1 core) on heavy.tsv; then plans (qa_plan_test.dart) on v44 + v41
 next: timing table, plans, merge-tree vs open PRs, prbody/load-links-qa
+done: prbody/load-links-qa 4c394466f (branch perf/links-incoming-type-first-load-links 33f37ef8c, wip/qa-load-links 97659f94f) 2026-12-27T07:19:29Z
