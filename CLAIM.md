@@ -16,3 +16,4 @@ progress 11:40Z:
 next: measurements, then VERDICT/BODY
 progress 11:25Z: tests branch 41 files (importers of text_book_screen/reading_screen) 654 passed 0 failed. Measuring now: /home/user/m/runall.sh (dev/font/fh x5 + weak x1, ~40 min); bundles /home/user/m/bundle-{dev,font,fh}; summary /home/user/m/med.py
 next: base test run on dev worktree ~/wt-dev after the measurement; then VERDICT/BODY
+heartbeat: 2026-12-27T11:19:24Z (loop)
