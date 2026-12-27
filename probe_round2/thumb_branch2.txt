@@ -1,0 +1,24 @@
+== שולחן ערוך, אורח חיים@2500#0 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== שולחן ערוך, אורח חיים@2500#0 frames=64 thumbTravel=0.0 travelWithTextStill=0.0 movesWithTextStill=0
+  364	top=481.4	h=44.9	px=202313/450141	anchor=2498:79.0
+== שולחן ערוך, אורח חיים@2500#1 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== שולחן ערוך, אורח חיים@2500#1 frames=58 thumbTravel=0.0 travelWithTextStill=0.0 movesWithTextStill=0
+  430	top=481.4	h=44.9	px=202313/450141	anchor=2498:79.0
+== שולחן ערוך, אורח חיים@2500#2 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== שולחן ערוך, אורח חיים@2500#2 frames=51 thumbTravel=0.0 travelWithTextStill=0.0 movesWithTextStill=0
+  440	top=481.4	h=44.9	px=201173/447671	anchor=2498:79.0
+no text tab for משנה ברורה@6000#0: CombinedTab
+no text tab for משנה ברורה@6000#1: CombinedTab
+no text tab for משנה ברורה@6000#2: CombinedTab
+missing book תלמוד בבלי, יבמות
+== יבמות@2000#0 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== יבמות@2000#0 frames=56 thumbTravel=0.0 travelWithTextStill=0.0 movesWithTextStill=0
+  462	top=512.5	h=45.0	px=157883/324271	anchor=1998:41.0
+== יבמות@2000#1 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== יבמות@2000#1 frames=48 thumbTravel=0.0 travelWithTextStill=0.0 movesWithTextStill=0
+  487	top=512.5	h=45.0	px=157883/324271	anchor=1998:41.0
+== יבמות@2000#2 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== יבמות@2000#2 frames=48 thumbTravel=0.0 travelWithTextStill=0.0 movesWithTextStill=0
+  419	top=512.5	h=45.0	px=157883/324271	anchor=1998:41.0
+missing book רמב"ם, הלכות שבת
+DONE

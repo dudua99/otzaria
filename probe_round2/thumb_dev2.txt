@@ -1,0 +1,46 @@
+== שולחן ערוך, אורח חיים@2500#0 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== שולחן ערוך, אורח חיים@2500#0 frames=54 thumbTravel=10.1 travelWithTextStill=9.9 movesWithTextStill=3
+  401	top=481.4	h=44.9	px=201173/447671	anchor=2498:79.0
+  794	top=479.8	h=45.0	px=202313/450141	anchor=2498:79.0
+  1168	top=479.8	h=44.9	px=202275/449989	anchor=2498:79.0
+  1396	top=479.9	h=45.0	px=202275/449989	anchor=2498:79.0
+  2754	top=472.4	h=44.9	px=216411/491029	anchor=2498:79.0
+  3080	top=471.6	h=45.0	px=215537/490155	anchor=2498:79.0
+== שולחן ערוך, אורח חיים@2500#1 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== שולחן ערוך, אורח חיים@2500#1 frames=57 thumbTravel=9.9 travelWithTextStill=9.9 movesWithTextStill=3
+  417	top=481.4	h=44.9	px=202313/450141	anchor=2498:79.0
+  631	top=479.8	h=44.9	px=202313/450141	anchor=2498:79.0
+  927	top=479.9	h=45.0	px=202275/449989	anchor=2498:79.0
+  2348	top=472.4	h=44.9	px=216411/491029	anchor=2498:79.0
+  2680	top=471.6	h=45.0	px=215537/490155	anchor=2498:79.0
+== שולחן ערוך, אורח חיים@2500#2 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== שולחן ערוך, אורח חיים@2500#2 frames=54 thumbTravel=9.9 travelWithTextStill=9.9 movesWithTextStill=3
+  374	top=481.4	h=44.9	px=202313/450141	anchor=2498:79.0
+  653	top=479.8	h=44.9	px=202313/450141	anchor=2498:79.0
+  983	top=479.9	h=45.0	px=202275/449989	anchor=2498:79.0
+  2472	top=472.4	h=44.9	px=216411/491029	anchor=2498:79.0
+  2840	top=471.6	h=45.0	px=215537/490155	anchor=2498:79.0
+no text tab for משנה ברורה@6000#0: CombinedTab
+no text tab for משנה ברורה@6000#1: CombinedTab
+no text tab for משנה ברורה@6000#2: CombinedTab
+missing book תלמוד בבלי, יבמות
+== יבמות@2000#0 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== יבמות@2000#0 frames=53 thumbTravel=18.8 travelWithTextStill=18.5 movesWithTextStill=2
+  585	top=512.5	h=45.0	px=157883/324271	anchor=1998:41.0
+  782	top=511.8	h=45.0	px=157883/324271	anchor=1998:41.0
+  1409	top=512.1	h=45.0	px=157807/323891	anchor=1998:41.0
+  2406	top=494.3	h=44.9	px=122543/262787	anchor=1998:41.0
+== יבמות@2000#1 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== יבמות@2000#1 frames=55 thumbTravel=18.8 travelWithTextStill=18.5 movesWithTextStill=2
+  347	top=512.5	h=45.0	px=157883/324271	anchor=1998:41.0
+  575	top=511.8	h=45.0	px=157883/324271	anchor=1998:41.0
+  888	top=512.1	h=45.0	px=157807/323891	anchor=1998:41.0
+  2065	top=494.3	h=44.9	px=122543/262787	anchor=1998:41.0
+== יבמות@2000#2 wheelSteps=24 maxThumbStepAgainstWheel=0.0
+== יבמות@2000#2 frames=44 thumbTravel=18.8 travelWithTextStill=18.5 movesWithTextStill=2
+  479	top=512.5	h=45.0	px=157883/324271	anchor=1998:41.0
+  779	top=511.8	h=45.0	px=157883/324271	anchor=1998:41.0
+  1199	top=512.1	h=45.0	px=157807/323891	anchor=1998:41.0
+  2578	top=494.3	h=44.9	px=122543/262787	anchor=1998:41.0
+missing book רמב"ם, הלכות שבת
+DONE
