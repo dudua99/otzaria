@@ -23,3 +23,8 @@ progress 2026-12-27T15:21:35Z:
 next: weak run /root/ap/w1.tsv running; then per-viewer line build counter to split main vs commentary
 heartbeat: 2026-12-27T15:29:39Z (loop)
 heartbeat: 2026-12-27T15:44:41Z (loop)
+progress 2026-12-27T15:53:37Z:
+- MAIN FINDING (P1): switching an open book side->columns ("ps back to columns") reads the main links window TWICE: bloc load at +68 ms (view switch) and a forced RefreshLinksForCurrentWindow('page-shape configuration loaded') at +822 ms with identical targets (default config); the panes' book lookups queue behind it in the read worker (_ranges slot) -> commentary text ready ~1.9 s instead of ~0.9 s (normal). Fix = drop force:true in TextBookBloc._onRefreshLinksForCurrentWindow (only sender = page_shape_screen; every reason changes targets -> signature check reloads). Test 'רענון מאולץ ממתין אינו נבלם במטמון לאחר כשל' (links_load_coalescing_test) relies on the redundant 2nd call -> adapt to failFirst variant.
+- normal content median 1394 -> 1236 ms; weak w1 4203 (8 samples) vs after run1 ~2.8 s / run2 ~9 s (main links read itself 1-4.5 s on weak, page cache under 4G cgroup) -> more weak runs running (/root/ap/w2b.tsv)
+- P2 (next, not done): screen _loadDefaults (cfg) duplicates the bloc's defaults query and waits behind the main links read (cfg start->resolved 540 ms normal, 4.1 s weak)
+next: failing test, commits on perf/page-shape-single-links-load-pageshape, before/after weak runs
