@@ -15,3 +15,4 @@ heartbeat: 2026-12-27T15:07:40Z
 - REGRESSION found + fixed: catalog replaced (library refresh) with same counts kept the old tree. QA commit on wip/qa-load-newsearch 3b33c8b66: ReplaceFacetCounts.catalog + identical(libraryCacheIdentity) guard; new test 'קטלוג שהוחלף בינתיים' fails on branch head, passes on dev and with the fix
 next: test/search full on branch+fix vs base (/home/user/base worktree), merge-tree vs open PRs, then push to perf/facet-rerun-load-newsearch + prbody
 heartbeat: 2026-12-27T15:11:12Z
+heartbeat: 2026-12-27T15:36:30Z (loop)
