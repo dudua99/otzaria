@@ -10,3 +10,9 @@ done so far:
 - code read: open path pdf_book_screen.dart onViewerReady :1780-1825, _loadOutlineAndTitlesInBackground :4084, _loadPdfHeadingsAndLinks :4167, _refreshLinksWindow :4383, page change :4468 (debounced), page map utils/file/page_converter.dart:223 (_pageMapFor: with outline no dedupe of parallel loads, see :286)
 next: real-app PDF named בראשית (companion text book) with outline; count loads (local counter) on open + page turns
 heartbeat: 2026-12-27T06:27:54Z (loop, building/measuring)
+progress 2026-12-27T06:30:29Z:
+wip: wip/fix-load-pdf 73638ecc3 (2 commits on upstream/dev 5d32e38bf: test 3a0eb9cd5, fix 73638ecc3)
+- FOUND (trace, local sqlite3 statement hook + DbReadWorker.request stack, never committed): each PDF open of בראשית (companion text book) reads the first links window TWICE (from _loadPdfHeadingsAndLinks :4253 and _loadOutlineAndTitlesInBackground :4120); first result dropped. ~390 ms (warm) / ~560 ms (cold) of worker SQL wasted, 22.5k+3.7k rows each.
+- fix: in-flight window counts as loaded in _refreshLinksWindow. Test test/pdf_book/pdf_links_window_single_read_test.dart: dev 2 windows, branch 1.
+- measuring: /tmp/w/meas (dev + probe + trace), scenario integration_test/action_probe/loadpdf_test.dart (local), runs: /tmp/w/run-meas.sh <tag> <cpu> <runs>
+next: dev5 normal done -> copy fix into /tmp/w/meas, run fix5 normal; LOADS.tsv; related tests base/branch
