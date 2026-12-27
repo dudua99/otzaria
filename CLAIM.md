@@ -14,3 +14,6 @@ heartbeat: 2026-12-27T17:32:33Z
 - analyze/format clean, ui_lint --check 0 new; merge-tree vs dev clean; PRs touching the files (#3036 #6220 #6319 #7528 #7939 #8156 #8320 #8322 #8323 #8335 #8337): same conflicts with/without branch (6220:23, 6319:31)
 - own race tests (not committed, /tmp only): in-flight same targets 1 call (also on dev), in-flight other targets refetch, failed forced + config -> links kept: all pass
 next: real-app re-measure (tool/perf_probe/run_action_probe.sh from perf/action-probe-btn + wip/fix-load-pageshape/load-pageshape/pageshape_test.dart, weak, --only 'ps back to columns'), then prbody/load-pageshape-qa
+heartbeat: 2026-12-27T17:34:58Z
+- real lib v44 at ~/.cache/otzaria-real-library; probe files of perf/action-probe-btn overlaid untracked in /home/user/otzaria; scenario = wip/fix-load-pageshape:load-pageshape/pageshape_test.dart
+- running: after = dev + instrumentation-final.patch (fix + counters), before = dev + instrumentation.patch: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/pageshape_test.dart --cpu weak --data real --runs 3 --warm 3 --only "ps back to columns" --out X.tsv
