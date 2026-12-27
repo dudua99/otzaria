@@ -122,6 +122,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.0.0"
+  build_cli_annotations:
+    dependency: transitive
+    description:
+      name: build_cli_annotations
+      sha256: e563c2e01de8974566a1998410d3f6f03521788160a02503b0b1f1a46c7b3d95
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.1"
   build_config:
     dependency: transitive
     description:
@@ -714,6 +722,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.3"
+  flutter_rust_bridge:
+    dependency: "direct main"
+    description:
+      name: flutter_rust_bridge
+      sha256: ec69331e2335ab4d456c0a9fc700892c2c85b72b9c0cb39df3ecfe8833d5d5c8
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.13.0"
   flutter_spinbox:
     dependency: "direct main"
     description:
@@ -1228,15 +1244,14 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
-  otzaria_search:
+  otzaria_search_engine:
     dependency: "direct main"
     description:
-      path: otzaria
-      ref: "4e36d34a98ea373a23565df86b42e2d0c869e3be"
-      resolved-ref: "4e36d34a98ea373a23565df86b42e2d0c869e3be"
-      url: "https://github.com/Otzaria/SeforimSearchEngine"
-    source: git
-    version: "0.3.4"
+      name: otzaria_search_engine
+      sha256: fea604e6d0af84e0f134ef7f52c082869b7a4d3fb95ab2eac34d94a89672393d
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.6.2"
   package_config:
     dependency: transitive
     description:
@@ -1379,10 +1394,10 @@ packages:
     dependency: transitive
     description:
       name: petitparser
-      sha256: c57b021ad4ce3cb6a3bb9b8d7dbd204b4d4326456c06557255dc11d454ed2db5
+      sha256: e26319313eacfffd9bd6050936e8f737348774320a1413df686c5568abfa14f8
       url: "https://pub.dev"
     source: hosted
-    version: "7.4.0"
+    version: "7.3.0"
   pinenacl:
     dependency: "direct main"
     description:
@@ -2163,11 +2178,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "7ed40daa976c48dfebd8d011c99ef0139398dfeb"
-      resolved-ref: "7ed40daa976c48dfebd8d011c99ef0139398dfeb"
-      url: "https://github.com/renggli/dart-xml.git"
+      ref: c4257c6ac023a6dd3431d7dcb87a01233013864a
+      resolved-ref: c4257c6ac023a6dd3431d7dcb87a01233013864a
+      url: "https://github.com/Otzaria/dart-xml.git"
     source: git
-    version: "7.4.0"
+    version: "7.2.0"
   yaml:
     dependency: "direct dev"
     description:
