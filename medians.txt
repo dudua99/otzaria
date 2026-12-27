@@ -1,0 +1,8 @@
+m-dev-normal.tsv cold 5 ui_block_ms=67.1 [52-90] lag_run_ms=44.8 [28-47] max_build_ms=58.4 [46-87] ui_cpu_ms=1535.0 [1422-1637] content_ms=318.4 [276-351]
+m-dev-normal.tsv warm 15 ui_block_ms=55.7 [37-130] lag_run_ms=36.2 [4-53] max_build_ms=45.1 [35-91] ui_cpu_ms=1518.8 [1364-1635] content_ms=228.2 [180-291]
+m-br-normal.tsv cold 5 ui_block_ms=49.7 [37-66] lag_run_ms=17.8 [13-26] max_build_ms=20.4 [17-41] ui_cpu_ms=1582.9 [1482-1615] content_ms=337.8 [295-392]
+m-br-normal.tsv warm 15 ui_block_ms=42.0 [32-96] lag_run_ms=12.6 [4-33] max_build_ms=26.1 [15-34] ui_cpu_ms=1533.9 [1415-1660] content_ms=224.9 [186-246]
+all-dev-weak.tsv cold 10 ui_block_ms=108.1 [78-161] lag_run_ms=17.5 [4-48] max_build_ms=66.5 [34-117] ui_cpu_ms=1128.2 [1049-1320] content_ms=381.3 [336-480]
+all-dev-weak.tsv warm 20 ui_block_ms=102.7 [74-299] lag_run_ms=10.4 [4-56] max_build_ms=46.2 [31-107] ui_cpu_ms=1119.3 [834-1322] content_ms=235.4 [208-608]
+all-br-weak.tsv cold 10 ui_block_ms=101.9 [65-312] lag_run_ms=11.1 [0-41] max_build_ms=27.5 [17-83] ui_cpu_ms=1113.2 [786-1304] content_ms=365.1 [318-725]
+all-br-weak.tsv warm 20 ui_block_ms=90.0 [65-134] lag_run_ms=6.5 [0-14] max_build_ms=31.3 [14-51] ui_cpu_ms=1118.9 [1036-1330] content_ms=245.6 [213-366]

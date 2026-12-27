@@ -1,0 +1,21 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	46.3	open aramaic dictionary	cold	0	222.5	351.2		79.3	22	22	22		8380.0	775.1	0	124	46794	14396		79.3	320.8	44.8	34.5	0.0	1474.8	66.6	175.0	0
+normal	1	46.3	open aramaic dictionary	warm	1	108.0	192.6		37.4	22	22	22		8230.0	787.5	0	12	46666	14315		37.4	169.6	26.7	7.9	0.0	1462.0	34.7	111.3	0
+normal	1	46.3	open aramaic dictionary	warm	2	141.5	243.5		49.5	23	23	23		8010.0	791.2	0	40	46616	14439		49.5	51.5	36.4	0.0	0.0	1399.4	40.6	101.9	0
+normal	1	46.3	open aramaic dictionary	warm	3	107.9	197.8		56.3	22	22	22		7970.0	798.0	0	16	46531	14421		56.3	499.7	10.2	15.2	0.0	1364.2	34.9	93.9	0
+normal	1	44.6	open aramaic dictionary	cold	0	186.9	275.9		67.1	22	22	22		8240.0	786.0	0	132	46653	14437		67.1	270.7	34.2	32.7	0.0	1421.5	58.4	149.3	0
+normal	1	44.6	open aramaic dictionary	warm	1	114.9	201.7		93.6	22	22	22		8380.0	793.7	0	8	46493	14351		93.6	209.2	36.2	37.1	0.0	1506.9	60.0	89.0	0
+normal	1	44.6	open aramaic dictionary	warm	2	121.7	228.2		40.1	22	22	22		9140.0	793.5	0	40	46357	14312		40.1	542.4	4.3	5.6	0.0	1572.7	36.7	106.4	0
+normal	1	44.6	open aramaic dictionary	warm	3	138.9	258.6		58.5	22	22	22		8660.0	794.7	0	20	46378	14318		58.5	211.5	47.0	11.2	0.0	1518.8	47.1	119.5	0
+normal	1	34.2	open aramaic dictionary	cold	0	243.4	337.1		51.5	22	22	22		9130.0	777.4	0	156	46441	14355		51.5	91.7	28.2	0.0	0.0	1540.1	46.3	158.1	0
+normal	1	34.2	open aramaic dictionary	warm	1	167.3	257.1		41.8	22	22	22		9550.0	782.1	0	28	46384	14329		41.8	79.9	19.2	20.2	0.0	1536.7	34.9	115.8	0
+normal	1	34.2	open aramaic dictionary	warm	2	110.0	208.3		42.4	22	22	22		8490.0	788.3	0	44	46563	14384		42.4	173.0	34.2	8.1	0.0	1413.6	39.2	124.9	0
+normal	1	34.2	open aramaic dictionary	warm	3	111.3	204.7		44.6	22	22	22		9120.0	788.7	0	20	46618	14313		44.6	181.6	43.5	0.0	0.0	1550.9	41.4	106.1	0
+normal	1	43.4	open aramaic dictionary	cold	0	231.2	318.4		64.5	22	22	22		9370.0	785.6	0	124	46541	14305		64.5	310.8	45.2	8.0	0.0	1535.0	58.0	200.7	0
+normal	1	43.4	open aramaic dictionary	warm	1	120.0	219.3		58.9	22	22	22		8640.0	794.1	0	24	46700	14363		58.9	203.1	47.5	9.0	0.0	1470.6	54.6	126.0	0
+normal	1	43.4	open aramaic dictionary	warm	2	95.7	180.4		52.3	22	22	22		8360.0	796.8	0	4	46701	14385		52.3	175.0	35.8	10.0	0.0	1509.1	45.1	102.8	0
+normal	1	43.4	open aramaic dictionary	warm	3	164.9	275.5		55.7	22	22	22		9820.0	795.9	0	16	46336	14265		55.7	57.7	28.2	27.9	0.0	1537.5	46.4	117.7	0
+normal	1	45.2	open aramaic dictionary	cold	0	205.1	316.6		89.8	21	21	21		9210.0	788.6	0	76	46128	14156		89.8	319.0	46.7	35.2	0.0	1637.1	86.6	166.0	0
+normal	1	45.2	open aramaic dictionary	warm	1	178.3	291.2		68.0	22	22	22		9210.0	792.1	0	60	46550	14340		68.0	264.5	47.8	7.7	0.0	1621.6	59.7	172.0	0
+normal	1	45.2	open aramaic dictionary	warm	2	150.6	262.5		129.8	21	21	21		9420.0	792.6	0	12	46045	14126		129.8	302.6	52.5	49.6	0.0	1635.4	88.9	118.7	1
+normal	1	45.2	open aramaic dictionary	warm	3	167.3	283.5		118.0	21	21	21		9290.0	796.6	0	36	46345	14245		118.0	313.0	53.1	46.5	0.0	1594.4	90.7	147.4	1
