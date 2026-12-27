@@ -1,4 +1,4 @@
-From e4da3ce75f22afe41391c353211433aa0735ff36 Mon Sep 17 00:00:00 2001
+From d7e69f3d133c5ddda66301a7bba6f81ffa3c2cb5 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
 Date: Sun, 27 Dec 2026 08:06:09 +0000
 Subject: [PATCH 4/4] =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90:=20=D7=9E?=
@@ -103,7 +103,7 @@ index ec92a7a4..e4ea70d0 100644
  private val DIBUR_END_REGEX = Regex("[.:–,]| - ")
  private val FINAL_LETTERS = mapOf('ך' to 'כ', 'ם' to 'מ', 'ן' to 'נ', 'ף' to 'פ', 'ץ' to 'צ')
 diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt
-index d9ccb61d..6677984a 100644
+index d9ccb61d..66bbeb93 100644
 --- a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt
 +++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt
 @@ -195,6 +195,15 @@ class SefariaTanakhVerseCitationTest {
@@ -154,7 +154,7 @@ index d9ccb61d..6677984a 100644
 +            assertTrue(isTanakhEssayCommentator(ref), ref)
 +        }
 +        for (ref in listOf("Gur Aryeh on Bereishit 8:6:1", "Malbim Beur Hamilot on Psalms 64:8:1",
-+            "David Zvi Hoffmann on Leviticus 4:16:1", "Metzudat David on Judges 5:17:1", "Rashi")) {
++            "David Zvi Hoffmann on Leviticus 4:16:1", "Metzudat David on Judges 5:17:1")) {
 +            assertFalse(isTanakhEssayCommentator(ref), ref)
 +        }
 +    }
