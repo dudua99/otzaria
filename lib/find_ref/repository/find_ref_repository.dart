@@ -2320,7 +2320,13 @@ class FindRefRepository {
           !sameSectionMatches.contains(r) &&
           !wrongVolume(r),
     );
-    if (!perBookHasSpecificMatch) {
+    // ספר שנקרא בשמו ובראשי התיבות של מסכתו ("יונה ע"ז") — לא כותרת "דף עז".
+    final namedWithTractateInitials = bookHits.any(
+      (hit) =>
+          remainingByHit[hit]!.isEmpty &&
+          queryTokens.any((t) => _isTractateInitials(t, hit.titleTokens)),
+    );
+    if (!perBookHasSpecificMatch && !namedWithTractateInitials) {
       final start = results.length;
       await _awaitCurrent(
         _addGlobalAltTocMatches(
