@@ -11,3 +11,7 @@ heartbeat: 2026-12-27T04:59:37Z
 - wip/fix-btn-tools2b: f30a494cc test, then fix (browse list in AramaicIndex, built in isolate). 186 tests aramaic+dictionary pass.
 next: profile build of branch (worktree /tmp/w/probeb), 5 interleaved runs dev/branch normal+weak for aramaic; then tikkun analysis (row heights vs rowPitch for estimate exactness)
 heartbeat: 2026-12-27T05:14:09Z
+- 05:18Z branch bundle /tmp/w/bundle-br, dev /tmp/w/bundle-dev; first branch run aramaic build 15-30 ms vs dev 39-57.
+- RUNNING: bash /tmp/w/interleave.sh normal 5; then weak 5 (script copies bundle per side, --only 'open aramaic dictionary' --warm 3 --no-build). Re-run: same script, scenario = wip/fix-btn-tools2 tools2_test.dart
+- tikkun target 2 decision: NOT done. reason: first frame with only visible lines = unbuilt rows get estimated extent (package _defaultItemExtentEstimate); rows have only minHeight rowPitch (reader_row.dart:340) + SpecialRow, so no exact estimate; package delays cache area only on fast scroll (render_object.dart:2325).
+next: wait interleave, compare_action_probe.py, related tests base/branch counts, BODY/VERDICT
