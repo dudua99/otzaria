@@ -13,3 +13,10 @@ done so far:
 - h/rules.py simulates the keep-rules: header 50, between 1, adjacent 1, DH 31 links kept; all 50 RANGE-HEADERS kept; issue example still demoted
 - Kotlin: addTanakhTextHomes (post pre-scan, reads lines via repository.getLinesByIds) + tanakhTextHome; SefariaTanakhVerseCitationTest 9/9 pass (JDK 25 at github temurin25 release, h/noandroid.py local only)
 next: full jvmTest base vs branch; revert check; final counts per commentator (incl. Gur Aryeh), own sample of 200 after the fix; BODY; squash into one fix commit + test commit
+heartbeat: 2026-12-27T06:34:29Z
+wip: wip/fix-lib8166c 9edf382 (patches/ = final 0001-0003 on otzaria@eefb4960)
+done so far:
+- rules extended with Malbim «השאלות (X-Y)» (25 more): kept back 108 links; final demoted 5,574 links / 4,124 lines / 162 books; 0 lines left without COMMENTARY
+- full jvmTest branch 1,418/1,418; revert of addTanakhTextHomes -> integration test fails
+- sample of 200 read (sample200.txt)
+next: base jvmTest count (running in /tmp/w/amcheck), write BODY/VERDICT, push prbody/lib8166c-fix
