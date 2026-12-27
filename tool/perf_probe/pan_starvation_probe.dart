@@ -44,6 +44,31 @@ Future<void> _wait(bool Function() ready, String what,
 }
 
 int _pointer = 900;
+// Top-level event-loop tasks seen by zone hooks (timers, port messages,
+// engine callbacks: frames, pointer packets, platform messages, decodes).
+int _depth = 0;
+int taskCount = 0;
+final _taskKinds = <String, int>{};
+bool _countKinds = false;
+R _top<R>(String kind, R Function() f) {
+  if (_depth == 0) {
+    taskCount++;
+    if (_countKinds) _taskKinds[kind] = (_taskKinds[kind] ?? 0) + 1;
+  }
+  _depth++;
+  try {
+    return f();
+  } finally {
+    _depth--;
+  }
+}
+final zoneSpec = ZoneSpecification(
+  run: <R>(self, parent, zone, f) => _top('run', () => parent.run(zone, f)),
+  runUnary: <R, T>(self, parent, zone, f, T a) =>
+      _top('unary', () => parent.runUnary(zone, f, a)),
+  runBinary: <R, T1, T2>(self, parent, zone, f, T1 a, T2 b) =>
+      _top('binary', () => parent.runBinary(zone, f, a, b)),
+);
 Object? _semantics;
 double Function()? scrollReader;
 String Function()? stateReader;
@@ -56,6 +81,7 @@ Future<Map<String, Object?>> pan(String label, Offset at,
     double sign = -1}) async {
   stdout.writeln('PANSTART $label');
   await Future<void>.delayed(const Duration(milliseconds: 250));
+  final tasksBefore = taskCount;
   final frames = <FrameTiming>[];
   void onTimings(List<FrameTiming> t) => frames.addAll(t);
   SchedulerBinding.instance.addTimingsCallback(onTimings);
@@ -96,6 +122,7 @@ Future<Map<String, Object?>> pan(String label, Offset at,
 
   Timer(_poll, tick);
   await done.future;
+  final tasks = taskCount - tasksBefore;
   gestures.handlePointerEvent(PointerPanZoomEndEvent(
       pointer: pointer,
       position: at,
@@ -115,6 +142,7 @@ Future<Map<String, Object?>> pan(String label, Offset at,
   final result = <String, Object?>{
     'label': label,
     'polls': intervals.length,
+    'tasksPerSec': tasks / (duration.inMilliseconds / 1000),
     'expectedPolls': duration.inMilliseconds ~/ 14,
     'intervalP50': q(.5),
     'intervalP90': q(.9),
@@ -139,10 +167,27 @@ Future<Map<String, Object?>> pan(String label, Offset at,
   return result;
 }
 
+Future<void> idle(String label) async {
+  final before = taskCount;
+  final frames = <FrameTiming>[];
+  void onTimings(List<FrameTiming> t) => frames.addAll(t);
+  SchedulerBinding.instance.addTimingsCallback(onTimings);
+  await Future<void>.delayed(const Duration(seconds: 3));
+  SchedulerBinding.instance.removeTimingsCallback(onTimings);
+  stdout.writeln('PANIDLE ${jsonEncode({'label': label, 'tasksPerSec': (taskCount - before) / 3, 'frames': frames.length})}');
+}
+
 Offset _centerOf(Finder f, WidgetController t) => t.getCenter(f.first);
 
 void main() {
-  runZonedGuarded(() async {
+  runZonedGuarded(() => runZoned(_main, zoneSpecification: zoneSpec), (e, s) {
+    stderr.writeln('PANPROBE_ERROR $e\n$s');
+    exit(1);
+  });
+}
+
+Future<void> _main() async {
+  {
     final binding = WidgetsFlutterBinding.ensureInitialized();
     if (Platform.environment['PAN_SEMANTICS'] == '1') {
       // Windows: MSCTF turns semantics on for every user (notes/win-hidden.md).
@@ -193,6 +238,7 @@ void main() {
       scrollReader = () => tab.lines.position.value?.visibleLines.first.toDouble() ?? -1;
       final at = Offset(binding.renderViews.first.size.width / 2,
           binding.renderViews.first.size.height / 2);
+      await idle('text.idle');
       for (var i = 0; i < rounds; i++) {
         await pan('text.steady', at);
         await Future<void>.delayed(const Duration(seconds: 1));
@@ -223,6 +269,7 @@ void main() {
       // Right after open (the report: short gestures lost).
       await pan('pdf.justOpened', at, duration: const Duration(seconds: 2));
       await Future<void>.delayed(const Duration(seconds: 4));
+      await idle('pdf.idle');
       for (var i = 0; i < rounds; i++) {
         await pan('pdf.steady', at);
         await Future<void>.delayed(const Duration(seconds: 1));
@@ -235,8 +282,5 @@ void main() {
     }
     stdout.writeln('PANPROBE_DONE');
     exit(0);
-  }, (e, s) {
-    stderr.writeln('PANPROBE_ERROR $e\n$s');
-    exit(1);
-  });
+  }
 }
