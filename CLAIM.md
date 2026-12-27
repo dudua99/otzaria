@@ -214,3 +214,6 @@ test/plugins/services/plugin_update_check_service_test.dart | kept | T3 26.12 fu
 T3 26.12: no commits (all kept).
 
 ## RUN T3 27.12 10:20Z — upstream/dev e34af2750 (#8213 merged). CLAIM T3 27.12 10:25Z: re-read of test/plugins/services/plugin_external_search_service_test.dart (changed by #8213). Changes → NEW group test/audit-ta12d.
+T3 27.12 10:35Z — re-read on dev e34af2750 (#8213):
+test/plugins/services/plugin_external_search_service_test.dart | kept | T3 27.12 diff re-read (import only)
+No ta12 changes → no test/audit-ta12d.
