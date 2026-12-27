@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:otzaria/startup_probe.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -502,9 +503,9 @@ class DictionaryLookupRepository {
   /// טוען את כל המילונים פעם אחת ומשאיר אותם בזיכרון.
   Future<void> ensureLoaded() async {
     await Future.wait<void>([
-      ensureAcronymsLoaded(),
-      ensureAramaicLoaded(),
-      ensureLaazLoaded(),
+      if (!probeSkip.contains('acr')) probeLoad('dict.acronyms', ensureAcronymsLoaded),
+      if (!probeSkip.contains('ara')) probeLoad('dict.aramaic', ensureAramaicLoaded),
+      probeLoad('dict.laaz', ensureLaazLoaded),
     ]);
   }
 

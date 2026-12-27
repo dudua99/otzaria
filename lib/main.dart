@@ -129,6 +129,7 @@ import 'package:otzaria/plugins/services/plugin_protocol_registration_service.da
 import 'package:otzaria/plugins/utils/plugin_dev_tools_mode.dart';
 import 'package:otzaria/plugins/utils/plugin_safe_mode.dart';
 import 'package:otzaria/core/sentry_event_filter.dart';
+import 'package:otzaria/startup_probe.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 // Updated automatically by version update scripts - do not edit manually
@@ -167,6 +168,7 @@ void _markMainWindowRevealed({required bool bootstrapFailed}) {
     }
   }
   StartupTimeline.instance.finishAtReveal();
+  probeMark('REVEAL');
   NativeIncidentContext.enable();
 }
 
@@ -1017,7 +1019,7 @@ Future<void> _logJobObjectContainmentFailure() async {
 Future<void> _initializeTimeZonesOnly() async {
   try {
     // מקור אחד עם [NotificationService.init] — כולל אזור הזמן.
-    NotificationService.initializeTimeZones();
+    probeSync('tz', NotificationService.initializeTimeZones);
   } catch (error, stackTrace) {
     _logNonFatalInitializationError('Timezone database', error, stackTrace);
   }
@@ -1417,8 +1419,8 @@ Future<void> _runDeferredCacheWarmups() async {
       return false;
     }),
   );
-  unawaited(
-    DictionaryLookupRepository.instance.ensureLoaded().catchError((e) {
+  if (!probeSkip.contains('dict')) unawaited(
+    probeLoad('dict', DictionaryLookupRepository.instance.ensureLoaded).catchError((e) {
       if (kDebugMode) debugPrint('Failed to warm up dictionary: $e');
     }),
   );
@@ -1437,8 +1439,8 @@ Future<void> _runDeferredCacheWarmups() async {
       if (kDebugMode) debugPrint('Failed to warm up GenerationCache: $e');
     }),
   );
-  unawaited(
-    AppFonts.warmUpSystemFontsCache().catchError((e) {
+  if (!probeSkip.contains('fonts')) unawaited(
+    probeLoad('fonts', AppFonts.warmUpSystemFontsCache).catchError((e) {
       if (kDebugMode) debugPrint('Failed to warm up system fonts: $e');
     }),
   );
