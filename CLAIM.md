@@ -29,3 +29,8 @@ progress 2026-12-27T15:53:37Z:
 - P2 (next, not done): screen _loadDefaults (cfg) duplicates the bloc's defaults query and waits behind the main links read (cfg start->resolved 540 ms normal, 4.1 s weak)
 next: failing test, commits on perf/page-shape-single-links-load-pageshape, before/after weak runs
 heartbeat: 2026-12-27T15:59:43Z (loop)
+progress 2026-12-27T16:06:05Z:
+- wip: wip/fix-load-pageshape 094aaa45b (folder load-pageshape/: pageshape_test.dart scenario for integration_test/action_probe (needs origin/perf/action-probe-btn harness), instrumentation.patch (local counters, never commit), TSVs, log extracts)
+- branch perf/page-shape-single-links-load-pageshape @ 38a789ddb: ad7e92605 test (fails on dev: 2 calls), 38a789ddb fix (drop force:true), lib -4 lines
+- weak after (w2b, 3 launches x4): median 2908 ms vs before w1 4203; one launch in w2 was 8-9 s (main links read 4.5 s itself)
+next: weak BEFORE with more launches (rebuild without the bloc change), related test suites branch vs base, merge-tree vs open PRs, prbody
