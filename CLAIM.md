@@ -577,3 +577,5 @@ test/data_providers/sqlite_data_provider_write_session_test.dart test/data_provi
 test/library/bloc/library_refresh_during_indexing_test.dart | kept | T3 27.12 full read (4, #8045; real seforim index)
 test/library/bloc/library_moved_books_reindex_test.dart | kept | T3 27.12 changed cases read (in-memory IndexWriteEngine; indexedBooks==1 still proves only the moved book is rewritten). Note: the name of 'מיזוג אישי: רק הספר שעבר מאונדקס, הסדר מהמיפוי והמזהים יציבים' still promises order/ids, which #8213 says are the engine's now — left as the maintainer wrote it.
 test/library/view/book_preview_pdf_highlight_test.dart | kept | T3 27.12 changed cases read (retry engine via SearchRepository.debugEngine; PrimeIndex)
+
+## RUN T3 27.12 13:21Z (helping; ta11–ta14 done) — upstream/dev 2eb9b4caa. CLAIM T3 27.12 13:35Z: full read (DEPTH RULE) of test/attached_libraries/attached_library_portability_test.dart — never fully audited (skipped for #6385, closed 20.12, then #8213, merged 27.12; only a #8213 diff re-read at 10:52Z). Changes → NEW group test/audit-ta9c.
