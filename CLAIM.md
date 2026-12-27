@@ -15,3 +15,4 @@ done so far:
 - QA finding: restored tab with saved commentators + far scroll while the list loads -> branch eeeb3d7e9 delays the window read until the list resolves (dev 235ms, branch 488ms in own test). Fixed in 5f9b153c6 (gate only when !hasExplicitCommentators); new test 5aed281c4 fails on eeeb3d7e9, passes on dev and 5f9b153c6
 running: suites (test/text_book test/tzurat_hadaf + 49 other files importing text_book_bloc, -j 1) /tmp/runsuite.sh on /home/user/otzaria (5f9b153c6) and /home/user/base (dev 5d32e38bf)
 next: suite counts, analyze/format/ui_lint, merge-tree vs open PRs, QA.md item 8 answers, BODY/VERDICT
+heartbeat: 2026-12-27T08:32:00Z — suites still running (base ~2480 tests in); done also: analyze/format/ui_lint clean at 5f9b153c6, merge-tree dev clean, no new conflict vs PRs touching text_book_bloc (7939 7528 3036 8213 8253; 6319/6220 conflict on dev too); explicit-empty/explicit/fresh variants: 1 read each (dev fresh 2)
