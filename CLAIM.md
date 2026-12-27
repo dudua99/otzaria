@@ -13,3 +13,4 @@ next: compare medians, CPU profile of any gap; decide whether freeze exists in p
 heartbeat: 2026-12-27T00:17:52Z
 heartbeat: 2026-12-27T00:33:04Z (loop)
 heartbeat: 2026-12-27T00:48:06Z (loop)
+done: prbody/re8253b-fix ff9b5d22dea27d2e7b28aeec3a49ddea21d47cbf (NOT READY: profile measurements; branch unchanged; data wip/fix-re8253b @ 1c3ed9988)
