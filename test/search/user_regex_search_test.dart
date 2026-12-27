@@ -4,15 +4,14 @@ import 'package:otzaria/search/search_engine_gateway.dart';
 import 'package:otzaria/search/search_query_builder.dart';
 import 'package:otzaria/search/search_repository.dart';
 import 'package:otzaria/search/utils/user_regex_query.dart';
-import 'package:otzaria_search/otzaria_search.dart'
-    show SearchCancelledException;
 
 import '../support/recording_search_engine.dart';
 import '../support/search_engine_test_init.dart';
 
 /// User regex (`/.../`): detection and the app's matcher on the native
-/// library; routing, counts and cancellation through the app's gateway and
-/// repository over a regex engine fake.
+/// library; routing and counts through the app's gateway and repository over
+/// a regex engine fake. Cancellation against the real engine:
+/// user_regex_engine_test.dart.
 Future<void> main() async {
   final ready = await tryInitSearchEngine();
   const book = '/regex/book';
@@ -144,48 +143,12 @@ Future<void> main() async {
       expect(await gateway.count(engine, request), 2);
       expect(await gateway.countByBook(engine, request), {'id:1': 2});
     });
-
-    test('a cancelled regex: the count fails and the stream closes', () async {
-      final id = LexicalSearchRequestIds.next();
-      await repository.cancelLexicalSearch(id);
-      final request = SearchEngineRequest(
-        query: '/a b/',
-        facets: const [book],
-        limit: 20,
-        cancelRequestId: id,
-      );
-      await expectLater(
-        const SearchEngineGateway().count(engine, request),
-        throwsA(predicate(isSearchCancelledError)),
-      );
-      expect(
-        await repository.searchTextsStreamWithCounts(request).toList(),
-        isEmpty,
-      );
-      // another id is not affected
-      expect(
-        await repository.searchTexts(
-          const SearchEngineRequest(query: '/a b/', facets: [book], limit: 20),
-        ),
-        hasLength(1),
-      );
-    });
   }, skip: ready ? false : searchEngineSkipReason);
 }
 
-/// A regex engine fake: one hit, a progress event, then the totals; a
-/// cancelled id ends the stream with a cancelled update and fails counts as
-/// the seforim engine does.
+/// A regex engine fake: one hit, a progress event, then the totals.
 class _RegexEngine extends RecordingSearchEngine {
-  final cancelled = <int>{};
   final regexRequests = <SearchEngineRequest>[];
-
-  bool _isCancelled(SearchEngineRequest r) =>
-      r.cancelRequestId != null && cancelled.contains(r.cancelRequestId);
-
-  @override
-  Future<void> cancelLexicalSearch(int requestId) async =>
-      cancelled.add(requestId);
 
   UserRegexStreamUpdate _update({
     List<SearchResult> results = const [],
@@ -194,7 +157,6 @@ class _RegexEngine extends RecordingSearchEngine {
     int progressTotal = 0,
     int foundSoFar = 0,
     bool done = false,
-    bool cancelled = false,
   }) => UserRegexStreamUpdate(
     kind: UserRegexKind.crossSpace,
     results: results,
@@ -206,7 +168,7 @@ class _RegexEngine extends RecordingSearchEngine {
     progressTotal: progressTotal,
     truncated: false,
     done: done,
-    cancelled: cancelled,
+    cancelled: false,
   );
 
   @override
@@ -215,10 +177,6 @@ class _RegexEngine extends RecordingSearchEngine {
     required int chunkSize,
   }) async* {
     regexRequests.add(request);
-    if (_isCancelled(request)) {
-      yield _update(done: true, cancelled: true);
-      return;
-    }
     yield _update(progressTotal: 2, foundSoFar: 1);
     yield _update(
       results: [
@@ -240,20 +198,15 @@ class _RegexEngine extends RecordingSearchEngine {
     yield _update(totalCount: 1, bookCounts: const {'id:1': 1}, done: true);
   }
 
-  void _check(SearchEngineRequest r) {
-    regexRequests.add(r);
-    if (_isCancelled(r)) throw SearchCancelledException('search cancelled');
-  }
-
   @override
   Future<CountResult> countUserRegex(SearchEngineRequest r) async {
-    _check(r);
+    regexRequests.add(r);
     return const CountResult(count: 2, truncated: false);
   }
 
   @override
   Future<BookCountResult> countByBookUserRegex(SearchEngineRequest r) async {
-    _check(r);
+    regexRequests.add(r);
     return const BookCountResult(counts: {'id:1': 2}, truncated: false);
   }
 }
