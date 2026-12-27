@@ -16,3 +16,4 @@ wip: wip/fix-load-pdf 73638ecc3 (2 commits on upstream/dev 5d32e38bf: test 3a0eb
 - fix: in-flight window counts as loaded in _refreshLinksWindow. Test test/pdf_book/pdf_links_window_single_read_test.dart: dev 2 windows, branch 1.
 - measuring: /tmp/w/meas (dev + probe + trace), scenario integration_test/action_probe/loadpdf_test.dart (local), runs: /tmp/w/run-meas.sh <tag> <cpu> <runs>
 next: dev5 normal done -> copy fix into /tmp/w/meas, run fix5 normal; LOADS.tsv; related tests base/branch
+heartbeat: 2026-12-27T06:42:57Z (loop, building/measuring)
