@@ -815,7 +815,8 @@ void main() {
 
     test('פוקוס על טאב קיים בלי חיפוש אינו משדר UpdateSearchText', () async {
       final bloc = _newBloc(_FakeTabsRepository());
-      final recorder = _RecordingTextBookBloc();
+      // טעון: לטאב שלא נטען החיפוש נדחה עד הטעינה, ושם לא היה נראה כאן.
+      final recorder = _RecordingTextBookBloc(loaded: true);
       final existingTab = TextBookTab(
         book: TextBook(title: 'ספר א', categoryId: 1),
         index: 0,
