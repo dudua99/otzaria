@@ -26,3 +26,8 @@ heartbeat: 2026-12-27T15:26:19Z
 - writes per action are tiny (tab switch 20-76 KB, switch 4-8 KB, dialogs 0-20 KB); settings adds nothing after close (idle = reader idle). font change: hidden settings adds 1,316 of 35,071 widgets (small, no fix)
 - branch perf/reader-dialog-rebuild-load-settings (local /root/br; also pushed as wip/fix-load-settings-branch): test commit + fix (Builder reads the route; lib +14 -3)
 next: related tests branch vs base, then re-measure (after-normal + weak), merge-tree vs open PRs, prbody
+heartbeat: 2026-12-27T15:49:42Z
+- fix 1 measured (after1-normal, run 1-2): history dialog 20,546 -> ~4,090 widgets, max_build 30.6 -> 6.1 ms; bookmarks 17,913 -> ~1,440, 28.4 -> 4.3 ms; workspace dialog 36,711 -> ~20,250
+- fix 2 found: text_book_screen.dart:530 WorkspaceScope.of(context, listen: true) = context.watch<WorkspaceBloc> in didChangeDependencies -> every WorkspaceState emit rebuilds every reader (dialog LoadWorkspaces emits 2x). Replaced with a stream subscription (same _updateBookBookmarks path). Test + fix committed.
+- branch now 4 commits (wip/fix-load-settings-branch ae1883fd5), lib +24 -4. CONFLICT with open #8306 (ypl, same two ModalRoute lines -> isContentCovered(context), which still calls ModalRoute.of): variant on top of #8306 = wip/fix-load-settings-on8306 (fix 1 only so far)
+next: after2 probe (both fixes) normal + weak for the 5 actions; related tests (/root/out/related.txt, 113 files) branch vs base; add fix 2 to the on8306 variant; prbody
