@@ -103,8 +103,6 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
   /// ≥ [linkLookAheadLines], כדי שגלילה חזרה לא תרוקן שורות שכבר נטענו.
   @visibleForTesting
   static const int linksRetainMarginLines = 400;
-  static const int _initialContentLookBehindLines = 80;
-  static const int _initialContentLookAheadLines = 180;
   static const int _contentLookBehindLines = 120;
   static const int _contentLookAheadLines = 260;
   static const int _contentWarmChunkLines = 640;
@@ -705,13 +703,14 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
 
     final normalizedStart = startLine < 0 ? 0 : startLine;
     for (final range in loadedRanges) {
-      // אין מה לטעון לפני תחילת הספר או אחרי סופו.
+      // חלון שנטען זה עתה מספיק עד שהגלילה מתקרבת לקצהו; אין מה לטעון לפני
+      // תחילת הספר או אחרי סופו.
       final hasStartMargin =
           range.startLine == 0 ||
-          normalizedStart >= range.startLine + reloadThresholdLines;
+          range.startLine <= normalizedStart + reloadThresholdLines;
       final hasEndMargin =
           (totalLines != null && range.endLine >= totalLines - 1) ||
-          endLine <= range.endLine - reloadThresholdLines;
+          range.endLine >= endLine - reloadThresholdLines;
       if (hasStartMargin && hasEndMargin) return true;
     }
 
@@ -1069,10 +1068,10 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       } else {
         final initialRange = await _loadContentWindow(
           book,
-          startLine: visibleIndices.first - _initialContentLookBehindLines,
+          startLine: visibleIndices.first - _contentLookBehindLines,
           firstVisible: visibleIndices.first,
           lastVisible: visibleIndices.first,
-          endLine: visibleIndices.first + _initialContentLookAheadLines,
+          endLine: visibleIndices.first + _contentLookAheadLines,
         );
 
         if (initialRange != null) {
