@@ -914,6 +914,28 @@ void main() {
       },
     );
 
+    test(
+      'a published release that answers 404 later is still logged',
+      () async {
+        AppPaths.debugOverrideDataRootPath(temp.path);
+        addTearDown(() => AppPaths.debugOverrideDataRootPath(null));
+        publish(database());
+        await service().checkOfficialOffers();
+        expect(service().publishedOfficial(), {_id});
+
+        // אחרי הפעלה מחדש הרילייס נעלם: זו תקלה אמיתית, והיא נרשמת.
+        fetcher.missing = true;
+        await service().checkOfficialOffers();
+        await ErrorLogFile.flushPending();
+        expect(
+          'official offer $_id failed'
+              .allMatches(ErrorLogFile.resolveFile().readAsStringSync())
+              .length,
+          1,
+        );
+      },
+    );
+
     test('a manifest with a bad signature is not a publication', () async {
       publish(
         database(),
