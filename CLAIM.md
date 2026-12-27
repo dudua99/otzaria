@@ -11,3 +11,5 @@ next: counts; then the REAL-APP measurement per prbody/load-hidden-fix VERDICT (
 wip: wip/qa-load-hidden 5784c445d (REVIEW.md: everything verified so far + exact next steps)
 interrupted: 2026-12-27T08:03:46Z 00-G stopped at its 3 h run budget (not a failure); tests/analyze/format/conflicts/code review DONE, real-app measurement NOT started
 next: step 1-3 of REVIEW.md in wip/qa-load-hidden (real-app probe dev vs branch normal+weak, the per-book question, then prbody/load-hidden-qa)
+
+takeover: 2026-12-27T08:09:20Z from cf62dba by worker 00-C (resume step 1-3 of REVIEW.md in wip/qa-load-hidden)
