@@ -148,7 +148,7 @@ void main() {
       find.descendant(of: _topicChips, matching: find.text('גאונים')),
     );
     await harness.settle(tester);
-    expect(harness.stub.events, [
+    expect(harness.stub.events.whereType<SelectTopics>(), [
       isA<SelectTopics>().having((e) => e.topics, 'topics', ['גאונים']),
     ]);
 

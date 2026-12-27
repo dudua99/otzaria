@@ -100,10 +100,12 @@ void _scene(
   ResponsiveAct? act,
   ResponsiveAct? verify,
   bool settle = true,
+  bool horizontalScroll = false,
 }) {
   if (settle) {
     testResponsive(
       description,
+      horizontalScroll: horizontalScroll,
       build: build,
       wrapApp: wrapApp,
       scaffold: scaffold,
@@ -498,6 +500,7 @@ void _historyScenes() {
     _scene(
       'היסטוריה, $name',
       settle: name != 'טעינה',
+      horizontalScroll: true, // הלשוניות נגללות כשהטקסט מוגדל
       wrapApp: _navProviders([
         BlocProvider<HistoryBloc>(create: (_) => _StubHistoryBloc(state)),
       ]),

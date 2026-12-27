@@ -243,6 +243,7 @@ class LibraryBookRow extends StatelessWidget {
                   ),
               ],
               tooltip: context.settingsText('כל ספרי המחבר'),
+              tooltipTriggerMode: TooltipTriggerMode.manual,
               style: detailStyle,
             )
           else
@@ -258,6 +259,7 @@ class LibraryBookRow extends StatelessWidget {
                 (category.title, () => onShowCategory(category)),
             ],
             tooltip: context.settingsText('הצג את התיקייה בעץ'),
+            tooltipTriggerMode: TooltipTriggerMode.manual,
             style: detailStyle?.copyWith(color: cs.secondary),
             fullText: path.map((category) => category.title).join(' › '),
           )

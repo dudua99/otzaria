@@ -48,6 +48,7 @@ import 'package:otzaria/tabs/bloc/tabs_state.dart';
 import 'package:otzaria/tabs/models/searching_tab.dart';
 import 'package:otzaria/theme/app_seed_colors.dart';
 import 'package:otzaria/theme/app_theme_data.dart';
+import 'package:otzaria/widgets/text/otzaria_search_field.dart';
 import 'package:otzaria_search_engine/otzaria_search_engine.dart'
     show ResultsOrder, SearchScope, WordMatchMode;
 
@@ -123,6 +124,13 @@ Future<void> _openMoreOptions(WidgetTester tester) async {
   await tester.tap(_moreOptionsButton);
   await tester.pumpAndSettle();
 }
+
+/// כפתורי התוספים של שדה החיפוש.
+PluginSearchFieldExtraActions _pluginActions(WidgetTester tester) =>
+    tester
+            .widget<OtzariaSearchField>(find.byType(OtzariaSearchField).first)
+            .extraActions!
+        as PluginSearchFieldExtraActions;
 
 Future<void> main() async {
   // הווידג'טים הנבדקים קוראים ל-sanitizeQuery/splitQueryWords שמאצילים למנוע
@@ -579,10 +587,7 @@ Future<void> main() async {
       await tester.enterText(find.byType(EditableText).first, 'שלום עולם');
       await tester.pump();
 
-      final actions = tester.widget<PluginSearchFieldActions>(
-        find.byType(PluginSearchFieldActions),
-      );
-      final context = actions.invocationContext!();
+      final context = _pluginActions(tester).invocationContext!();
       final request =
           context[PluginSearchFieldContext.requestKey] as Map<String, dynamic>;
       expect(request['query'], 'שלום עולם');
@@ -654,10 +659,9 @@ Future<void> main() async {
       );
 
       Map<String, dynamic> currentRequest() {
-        final actions = tester.widget<PluginSearchFieldActions>(
-          find.byType(PluginSearchFieldActions),
-        );
-        return actions.invocationContext!()[PluginSearchFieldContext.requestKey]
+        return _pluginActions(
+              tester,
+            ).invocationContext!()[PluginSearchFieldContext.requestKey]
             as Map<String, dynamic>;
       }
 

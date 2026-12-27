@@ -419,6 +419,8 @@ class LibraryRowLinks extends StatelessWidget {
   /// מספר השורות הזמין לכל הקישורים יחד.
   final int maxLines;
   final PointerDownEventListener? onPointerDown;
+
+  /// `manual` כשלחיצה ארוכה על השורה פותחת תפריט, והרמז היה בולע אותה.
   final TooltipTriggerMode? tooltipTriggerMode;
   final bool showFullTextOnOverflow;
 

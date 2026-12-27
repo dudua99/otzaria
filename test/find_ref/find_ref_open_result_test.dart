@@ -251,6 +251,7 @@ Future<OpenOrFocusTab> _openResultEvent(
   );
   if (enterBeforeResults) {
     await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
     return tabsBloc.openEvent;
   }

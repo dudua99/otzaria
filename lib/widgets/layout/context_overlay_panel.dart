@@ -443,24 +443,27 @@ class _ContextOverlayPanelState extends State<ContextOverlayPanel> {
                 child: FloatingPanel(
                   key: _panelKey,
                   color: effectiveBackgroundColor,
-                  child: SizedBox(
-                    width: effectiveWidth,
-                    child: SafeArea(
-                      child: widget.scrollable
-                          ? (_shouldBuildChild
-                                ? _buildScrollableContent(context)
-                                : const SizedBox.shrink())
-                          : Padding(
-                              padding: widget.contentPadding,
-                              child: _shouldBuildChild
-                                  ? (widget.title != null
-                                        ? _buildChildWithTitle(
-                                            context,
-                                            EdgeInsets.zero,
-                                          )
-                                        : widget.child)
-                                  : const SizedBox.shrink(),
-                            ),
+                  // הידית נמשכת לכל הגובה: בקבוצה אחת איתה Tab מדלג בין השורות.
+                  child: FocusTraversalGroup(
+                    child: SizedBox(
+                      width: effectiveWidth,
+                      child: SafeArea(
+                        child: widget.scrollable
+                            ? (_shouldBuildChild
+                                  ? _buildScrollableContent(context)
+                                  : const SizedBox.shrink())
+                            : Padding(
+                                padding: widget.contentPadding,
+                                child: _shouldBuildChild
+                                    ? (widget.title != null
+                                          ? _buildChildWithTitle(
+                                              context,
+                                              EdgeInsets.zero,
+                                            )
+                                          : widget.child)
+                                    : const SizedBox.shrink(),
+                              ),
+                      ),
                     ),
                   ),
                 ),

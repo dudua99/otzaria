@@ -106,7 +106,7 @@ const double _kWindowCaptionButtonsWidth = 138.0;
 const double _kTabMaxWidth = 140.0;
 
 /// רוחב מרבי לגלולת שולחן העבודה, כולל האייקון והריפוד.
-const double _kWorkspaceNameMaxWidth = 170.0;
+const double _kWorkspaceNameMaxWidth = 200.0;
 
 /// מתחת לרוחב הזה כפתור ה-X מוצג בשורת הכרטיסיה רק בטאב הנבחר (כמו כרום).
 /// בטאב אחר הוא מופיע בריחוף מעל התוכן ([_CustomTitleBarState._hoverCloseSlots]),

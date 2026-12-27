@@ -53,8 +53,8 @@ void main() {
     testWidgets('${key.keyLabel} עם מקש צירוף אינו פותח שורה ממוקדת', (
       tester,
     ) async {
-      final harness = await pumpResults(tester, [TextBook(title: 'ספר')]);
-      focusRow(tester, 'ספר');
+      final harness = await pumpResults(tester, [TextBook(title: 'ספר יחיד')]);
+      focusRow(tester, 'ספר יחיד');
       await tester.pump();
       for (final modifier in [
         LogicalKeyboardKey.controlLeft,
@@ -82,7 +82,7 @@ void main() {
       bookVersionsProbeForTesting = (_) async => true;
       addTearDown(() => bookVersionsProbeForTesting = null);
       final semantics = tester.ensureSemantics();
-      final harness = await pumpResults(tester, [TextBook(title: 'ספר')]);
+      final harness = await pumpResults(tester, [TextBook(title: 'ספר יחיד')]);
       await tester.pumpAndSettle();
       final button = find.byTooltip('אפשרויות נוספות');
       final node = tester.getSemantics(button);
@@ -159,14 +159,18 @@ void main() {
   testWidgets(
     'הקלדה נוספת מבטלת את הפתיחה שהמתינה לתוצאות',
     (tester) async {
+      final firstSearch = Completer<BooksAndCategoriesSearch>();
       final harness = await LibraryPanelHarness.live(
         tester,
         library: Library(categories: []),
-        search: (query) => panelResults([TextBook(title: query)]),
+        search: (query) => query == 'ברא'
+            ? firstSearch.future
+            : panelResults([TextBook(title: query)]),
       );
       await tester.enterText(panelSearchField, 'ברא');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.enterText(panelSearchField, 'בראשית');
+      firstSearch.complete(panelResults([TextBook(title: 'ברא')]));
       await tester.pump(const Duration(milliseconds: 300));
       await harness.settle(tester);
       expect(find.text('בראשית'), findsWidgets);

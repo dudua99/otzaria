@@ -1914,17 +1914,11 @@ void main() {
     await tester.tap(_semanticSegment);
     await tester.pumpAndSettle();
 
-    final help = find.byTooltip('איך לנסח שאלה לחיפוש החכם');
-    expect(help, findsOneWidget);
-    await tester.tap(help);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('במילים שלכם'), findsWidgets);
-    expect(find.textContaining('פרטים רלוונטיים'), findsOneWidget);
-    expect(find.textContaining('15 עד 30 מילים'), findsNothing);
-    expect(find.textContaining('דוגמה:'), findsOneWidget);
-    await tester.tap(find.byType(ActionButton).last);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('דוגמה:'), findsNothing);
+    expect(find.text('איך לנסח'), findsOneWidget);
+    expect(find.textContaining('וציינו את ההקשר'), findsOneWidget);
+    expect(find.textContaining('לדוגמה:'), findsOneWidget);
+    // ההסבר גלוי בחלונית, ולכן אין כפתור עזרה נוסף בשדה.
+    expect(find.byTooltip('איך לנסח שאלה לחיפוש החכם'), findsNothing);
 
     // ההמלצה אינה חוסמת: שאילתה של מילה אחת נשלחת כרגיל.
     await tester.enterText(_queryField, 'צדקה');

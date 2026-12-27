@@ -518,7 +518,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(
         tester.getSize(find.byKey(nameKey)).width,
-        lessThanOrEqualTo(170),
+        lessThanOrEqualTo(200),
       );
       final text = tester.widget<Text>(
         find.descendant(of: find.byKey(nameKey), matching: find.byType(Text)),
@@ -576,14 +576,10 @@ void main() {
       expect(shownName(tester), 'עיון');
     }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
-    testWidgets('a single workspace, no WorkspaceBloc or a narrow window '
-        'show no name', (tester) async {
+    testWidgets('a single workspace shows its name; no WorkspaceBloc or a '
+        'narrow window show none', (tester) async {
       await pump(tester, workspaceBloc: blocOf([study]));
-      expect(find.byKey(nameKey), findsNothing);
-      expect(
-        find.byIcon(OtzariaIcons.window_overlap_24_regular),
-        findsOneWidget,
-      );
+      expect(shownName(tester), 'עיון');
 
       await pump(tester);
       expect(tester.takeException(), isNull);
