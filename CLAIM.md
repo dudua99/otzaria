@@ -37,3 +37,5 @@ heartbeat: 2026-12-27T00:01:47Z
 - real sweep, text scale 1.0, window 1100: after folds forward below ~278 (visible at 278); before sweep running with shot at 262
 next: before_narrow + after_narrow shots at 262, push qa-shots/8234-real + prbody/8234-shots + prbody/8234-qa
 heartbeat: 2026-12-27T00:14:54Z (loop)
+
+done: prbody/8234-qa b2ccabeff0807a2570f582ac88a0e33073ee8bd0 (READY; branch head fec8a655f; shots qa-shots/8234-real 3569ae769, report prbody/8234-shots 36537b12e) at 2026-12-27T00:18:33Z
