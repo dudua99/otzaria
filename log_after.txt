@@ -1,0 +1,6 @@
+phase=after lib=/root/.local/share/otzaria/books
+env LANG=he_IL.UTF-8 locale=he
+[after_rashi_shabbat_42] navRail={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} window=1280x800 laazBlocks=13 nonEmptyLaaz=1 textsWithמורס=3
+[after_rashi_shabbat_42] laaz: מורסא — קויטור"א כוויה (פצע מזוהם)
+[after_rashi_shabbat_42] capture rc=0 /home/user/dl/shots/after_rashi_shabbat_42.png PNG 1280x800 1280x800+0+0 8-bit sRGB 197984B 0.000u 0:00.000
+done errors=0
