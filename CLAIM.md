@@ -6,3 +6,10 @@ instructions: FIX.md + QUEUE row 8332
 wip: wip/fix-8332 (none yet)
 done so far: -
 next: read issue, reproduce
+
+heartbeat: 2026-12-27T12:05:05Z
+done so far:
+- v44 seforim.db obtained: github.com/Otzaria/SeforimLibrary/releases/latest/download/seforim-schema7.db.zst.part-000/001 (manifest seforim-schema7.db.zst.manifest.json, db_version 44). Rashba BB = book 2478 (Sefaria source).
+- flutter 3.50.1 + apt libgtk-3-dev needed for native hooks.
+- projectCorrectionSelection on every word of all 1363 lines: 0 wrong targets (not that layer).
+next: reader selection layer (text_book_screen ~3409, liveRenderedLineSelection), editor highlight.
