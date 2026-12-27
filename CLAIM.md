@@ -16,3 +16,4 @@ done so far:
 - own scroll test (slow repo 5/40/150 ms, steps +-1/3/8, warm on/off): branch never more placeholder frames than dev, far fewer requests
 - concern under check: first window 80/180 -> 120/260 is awaited before the first TextBookLoaded => time to first text; measuring with real v44 (/root/db/seforim.db) probe test/perf/zz_qa_open_probe_test.dart (copy in /tmp/qa)
 next: interleaved base/branch open-probe runs, then verdict
+done: prbody/load-reader-qa 4ac5bcb349a90189242e8e3600c1d33830dd145a (2026-12-27T08:29:58Z)
