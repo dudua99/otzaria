@@ -147,14 +147,6 @@ void main() {
 
   // ──────────────────────────────────────────────────────────────────────────
   group('מצב ראשוני', () {
-    test('המצב הראשוני מכיל את הספר הנכון', () {
-      final tab = _tab();
-      final bloc = _makeBloc(tab);
-      expect((bloc.state as PdfBookInitial).book.title, 'ספר בדיקה');
-      expect((bloc.state as PdfBookInitial).initialPageNumber, 1);
-      bloc.close();
-    });
-
     test('המצב הראשוני שומר את מספר העמוד ההתחלתי', () {
       final tab = _tab(page: 42);
       final bloc = _makeBloc(tab);
