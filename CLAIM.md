@@ -269,3 +269,10 @@ NOTE T3 26.12 10:30Z: ledger commit a525f88e6 was SSH-signed by mistake (signing
 ## RUN T3 27.12 07:21Z — nothing to do: upstream/dev 5d32e38bf unchanged since the 04:21Z run. 46 open PRs (search API, heads fetched; new: #8309–#8314); every ta11–ta14 blocker still open. Port: nothing. QA: all 31 -g-fix results checked — every READY has a READY -g-qa; ta6/ta7 IN PROGRESS; no QUEUE CLOSE line. Audit: of 3044 *_test.dart on dev every file has a ledger line; no skipped-only file is free of open PR heads. No branch commits.
 
 ## RUN T3 27.12 10:20Z — upstream/dev e34af2750 (#8213 merged). CLAIM T3 27.12 10:25Z: re-read of ta14 files changed by #8213: test/app_report/app_report_collector_test.dart test/app_report/index_report_snapshot_test.dart test/personal_notes/personal_note_tags_storage_test.dart test/personal_notes/personal_notes_engine_parity_test.dart test/personal_notes/personal_notes_query_plan_test.dart. Changes → NEW group test/audit-ta14e.
+T3 27.12 10:35Z — re-read on dev e34af2750 (#8213):
+test/app_report/app_report_collector_test.dart | kept | T3 27.12 diff re-read (#8213: imports only)
+test/app_report/index_report_snapshot_test.dart | kept | T3 27.12 full read (2 rewritten cases: no index open/read via loadIndexed counter; pending provider snapshot private-free, reads unchanged)
+test/personal_notes/personal_note_tags_storage_test.dart | kept | T3 27.12 diff re-read (libraryPath nullable, isNotNull dropped by #8213 — correct, null is valid now)
+test/personal_notes/personal_notes_engine_parity_test.dart | kept | T3 27.12 full read (fixture ported to SeforimTestLibrary; same assertions)
+test/personal_notes/personal_notes_query_plan_test.dart | kept | T3 27.12 diff re-read (import only)
+No ta14 changes → no test/audit-ta14e.
