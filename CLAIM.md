@@ -11,3 +11,4 @@ heartbeat: 2026-12-27T06:36:10Z
 - format/analyze/ui_lint clean; merge-tree vs 44 open PRs: no new conflict
 - running: /tmp/claude-0/runrel3.sh (test/text_book test/tabs test/personal_notes test/data, -j 1, branch then base)
 next: per-book settings / last position keyed by title?; write BODY + VERDICT
+heartbeat: 2026-12-27T06:44:09Z suites running (branch + base in parallel), VERDICT drafted: READY pending counts
