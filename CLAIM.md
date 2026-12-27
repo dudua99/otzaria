@@ -14,3 +14,4 @@ done so far:
 - branch fix/renamed-book-saved-tab-8220: test+fix 1984 table entry (verified v41 db + patches 41-42,42-43,43-44), test+fix notes migration marker includes table length, test+fix official book with 0 lines -> TextBookError
 next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
 heartbeat: 2026-12-27T05:24:34Z suites running (/tmp/w/suite.sh: flutter test -j 1 test/text_book test/tabs test/personal_notes test/data on branch then base worktree)
+heartbeat: 2026-12-27T05:41:21Z branch suite at +3503, 0 failures so far
