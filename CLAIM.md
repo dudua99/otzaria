@@ -382,3 +382,5 @@ test/history/bloc/history_capture_on_close_test.dart | skipped(open PR #8213) �
 
 ## RUN T2 26.12 21:47Z (upstream/dev 29ee380c6 unchanged since T1 19:50Z; 35 open PRs) — nothing to do.
 Port: none left. QA: every READY -g-fix has a READY -g-qa. Audit: all 3044 *_test.dart on dev are in a ledger. Still blocked (rechecked from open PR heads): ta6 search_tree_at_scope_selection_test + search_facet_filtering_rebuild_test (#8213); ta7 pdf_book_bloc_test + history_capture_on_close_test (#8213), commentator_name_matching_test (#8224), link_anchor_markers_test + commentary_print_markers_test (#7669), printing_screen_export_profile_test (#3036), commentator_links_preview_test (#8114); ta10 tabs_bloc_test (#8213). Note: search_facet_filtering_rebuild_test's old blocker #7085 is closed, but #8213 now touches it. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
+
+## RUN T2 27.12 00:47Z (upstream/dev 29ee380c6 unchanged; 46 open PRs; blockers #8213 #7669 #8224 #3036 #8114 #8079 still open) — nothing to do. Port: none. QA: every READY -g-fix has a READY -g-qa (no NOT READY). Audit: no test change on dev. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
