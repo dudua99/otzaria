@@ -16,3 +16,8 @@ heartbeat: 2026-12-27T14:59:27Z
 - running: first profile build of the probe (~20 min): tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/pageshape_test.dart --cpu normal --data real --runs 1 --warm 2 --count-builds --out /root/ap/n1.tsv
 next: read results, pick candidates (pane BlocBuilder<SettingsBloc> on font change, bloc listener per pane on scroll, hidden tab)
 heartbeat: 2026-12-27T15:14:37Z (loop)
+progress 2026-12-27T15:21:35Z:
+- normal run /root/ap/n2.tsv: builds per action: ps scroll 2450, ps font 4724, ps to side 8168, ps back to columns 12596 (+25 worker reads), ps2 scroll 2431, ps2 font 4792 (hidden 2nd page-shape tab adds ~0-70 builds)
+- finding L1: every links-window refresh in page shape with default config (no stored config, nothing replaced) runs DefaultCommentators._fetchDefaults (3 SQL via worker: findBook + default_commentator + default_targum) BEFORE the cache key check, text_book_bloc.dart:2190 (_resolvePageShapeTargetBookTitlesForLinks); 3-4x per 500px scroll; SQL <1 ms each -> cheap
+- finding F: main font change rebuilds the whole page incl. commentary panes (page builder shouldRebuildIgnoringSelection, page_shape_screen.dart:1998)
+next: weak run /root/ap/w1.tsv running; then per-viewer line build counter to split main vs commentary
