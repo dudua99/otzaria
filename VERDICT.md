@@ -6,3 +6,4 @@ READY
 נקראו גם searching_tab_new_search_test ו-no_free_text_report_test (שוחררו) — הכול נשאר.
 אימות: test/tabs בסיס 1030/0/0 ← ענף 1026/0/0 (‎-4); כיסוי tabs_bloc_test לבדו 4977 = 4977; analyze/format נקיים; רק test/; אף PR פתוח לא נוגע בקובץ.
 כל קובצי ta10 ברשומה; נותרו רק reports/link_target_report_dialog_test + services/link_target_report_service_test — skipped(open PR #8079), כמו בקבוצה ta10. מוכן ל-QA (לא על ידי T2).
+27.12 18:55Z (T2): שים לב — PR פתוח #8342 (פיצול קבצים ארוכים) מפצל את tabs_bloc_test.dart לקובצי part; git merge-tree של test/audit-ta10c מול ראש #8342 (21ab3b9e9) = קונפליקט. אם #8342 ימוזג לפני ה-PR המשולב — צריך להעביר את 4 ההסרות ו-2 החיזוקים לקבצים המפוצלים ולהריץ מחדש את המוטציות. מול upstream/dev a865de22b הענף נקי.
