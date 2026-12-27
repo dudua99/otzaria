@@ -43,3 +43,4 @@ progress 2026-12-27T16:42:13Z:
 next: fill test counts + branch numbers, push prbody/load-pageshape-fix, done line
 heartbeat: 2026-12-27T16:44:49Z (loop)
 heartbeat: 2026-12-27T16:59:51Z (loop)
+done: prbody/load-pageshape-fix 01ec3f0 (branch perf/page-shape-config-links-load-pageshape @ edcb6d546) 2026-12-27T17:09:40Z
