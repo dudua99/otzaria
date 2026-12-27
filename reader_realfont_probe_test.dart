@@ -236,7 +236,7 @@ void main() {
       }
     }
     }
-  });
+  }, variant: TargetPlatformVariant.only(const String.fromEnvironment('plat') == 'android' ? TargetPlatform.android : TargetPlatform.windows));
 }
 
 TextBookLoaded _loadedState() {

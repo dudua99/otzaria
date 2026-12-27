@@ -4,3 +4,9 @@
 - summ.py *.txt: cases/bad.
 - probe_br.txt: --dart-define=br=true, lines 4/6/11 (have <br>), words on the visual line before each \n (where SelectionFillRichText applies its hard-break shift, dx~9.4 measured): 1458 cases, 0 bad.
 - commentary_probe_test.dart: CommentaryListBase harness; mouse/stylus drag and direct SelectionEdgeUpdateEvent give EMPTY selection in this test scene (pen_selection_readers_test notes the same: drag in commentary body collapses in the test scene). Not usable yet.
+- lib_probe_prints.patch: print hooks (reader, page-shape _openErrorReportDialog, commentary _reportCommentaryError, DBGSHIFT in selection_fill_text) — apply on dev e34af2750 to re-run; all probes return before the real dialog.
+- win_*.txt: reader with TargetPlatformVariant.only(windows), --dart-define=br=true: drag 1458 / dbl 162 / dbldrag 162 / shift 162 cases, 0 extra letter.
+- ps_main.txt (page-shape main, FrankRuhl 25) 1269 cases 0; ps_dbl.txt 141 cases 0; ps_side.txt (page-shape commentator column, NotoRashi 18): only 'next-3' into ו/י/ז/נ/ג (4.6-6.4 px wide, see glyph_widths_test.dart) = past the middle of the glyph, the normal nearest-boundary rule.
+- cc.txt: CommentaryContent (the commentary pane item) in a plain SelectionArea, NotoRashi 18, windows: same as ps_side (only 3px into narrow letters).
+- dialog_html_highlight_probe_test.dart: CorrectionHtml(markTargetInHtml) for 632 words of 60 markup lines: highlighted text exact; 9 cases add a trailing SPACE when <b> follows the word (HTML whitespace collapse), never a letter.
+- highlight_pixels.txt: painted selection highlight columns vs word boxes (lines with <br> included): highlight never reaches the ink of the next word.

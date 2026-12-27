@@ -1,0 +1,423 @@
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=dbl gap=9.7
+PROBE8332 sel=[מתני'] rs=0,5 rsText=[מתני']
+PROBE8332 target=[מתני'] tpl=[3]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=dbl gap=9.7
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[3]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=dbl gap=9.7
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[3]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=dbl gap=9.7
+PROBE8332 sel=[וכו'] rs=20,24 rsText=[וכו']
+PROBE8332 target=[וכו'] tpl=[3]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=dbl gap=9.7
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[3]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=dbl gap=9.7
+PROBE8332 sel=[לי] rs=31,33 rsText=[לי]
+PROBE8332 target=[לי] tpl=[3]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=dbl gap=11.5
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[4]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=dbl gap=11.5
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[4]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=dbl gap=11.5
+PROBE8332 sel=[המדינה] rs=10,16 rsText=[המדינה]
+PROBE8332 target=[המדינה] tpl=[4]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=dbl gap=11.5
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[4]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=dbl gap=11.5
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[4]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=dbl gap=11.5
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[4]
+DPR1.0 L4 word=[אין] next=[משנין] at=dbl gap=8.0
+PROBE8332 sel=[אין] rs=1208,1211 rsText=[אין]
+PROBE8332 target=[אין] tpl=[4]
+DPR1.0 L4 word=[משנין] next=[מן] at=dbl gap=8.0
+PROBE8332 sel=[משנין] rs=1212,1217 rsText=[משנין]
+PROBE8332 target=[משנין] tpl=[4]
+DPR1.0 L4 word=[מן] next=[המנהג] at=dbl gap=8.0
+PROBE8332 sel=[מן] rs=1218,1220 rsText=[מן]
+PROBE8332 target=[מן] tpl=[4]
+DPR1.0 L4 word=[המנהג] next=[שלהן.] at=dbl gap=8.0
+PROBE8332 sel=[המנהג] rs=1221,1226 rsText=[המנהג]
+PROBE8332 target=[המנהג] tpl=[4]
+DPR1.0 L4 word=[ויש] next=[מפרשים] at=dbl gap=9.5
+PROBE8332 sel=[ויש] rs=1233,1236 rsText=[ויש]
+PROBE8332 target=[ויש] tpl=[4]
+DPR1.0 L6 word=[בלבנים] next=[זה] at=dbl gap=9.2
+PROBE8332 sel=[בלבנים] rs=0,6 rsText=[בלבנים]
+PROBE8332 target=[בלבנים] tpl=[6]
+DPR1.0 L6 word=[זה] next=[נותן] at=dbl gap=9.2
+PROBE8332 sel=[זה] rs=7,9 rsText=[זה]
+PROBE8332 target=[זה] tpl=[6]
+DPR1.0 L6 word=[נותן] next=[טפח] at=dbl gap=9.2
+PROBE8332 sel=[נותן] rs=10,14 rsText=[נותן]
+PROBE8332 target=[נותן] tpl=[6]
+DPR1.0 L6 word=[טפח] next=[ומחצה] at=dbl gap=9.2
+PROBE8332 sel=[טפח] rs=15,18 rsText=[טפח]
+PROBE8332 target=[טפח] tpl=[6]
+DPR1.0 L6 word=[ומחצה] next=[וזה] at=dbl gap=9.2
+PROBE8332 sel=[ומחצה] rs=19,24 rsText=[ומחצה]
+PROBE8332 target=[ומחצה] tpl=[6]
+DPR1.0 L6 word=[וזה] next=[נותן] at=dbl gap=9.2
+PROBE8332 sel=[וזה] rs=25,28 rsText=[וזה]
+PROBE8332 target=[וזה] tpl=[6]
+DPR1.0 L6 word=[מנהג] next=[לא] at=dbl gap=8.0
+PROBE8332 sel=[מנהג] rs=383,387 rsText=[מנהג]
+PROBE8332 target=[מנהג] tpl=[6]
+DPR1.0 L6 word=[לא] next=[סגי] at=dbl gap=8.0
+PROBE8332 sel=[לא] rs=388,390 rsText=[לא]
+PROBE8332 target=[לא] tpl=[6]
+DPR1.0 L6 word=[סגי] next=[להו] at=dbl gap=8.0
+PROBE8332 sel=[סגי] rs=391,394 rsText=[סגי]
+PROBE8332 target=[סגי] tpl=[6]
+DPR1.0 L6 word=[להו] next=[בהכי.] at=dbl gap=8.0
+PROBE8332 sel=[להו] rs=395,398 rsText=[להו]
+PROBE8332 target=[להו] tpl=[6]
+DPR1.0 L6 word=[איכא] next=[מרבוותא] at=dbl gap=9.3
+PROBE8332 sel=[איכא] rs=405,409 rsText=[איכא]
+PROBE8332 target=[איכא] tpl=[6]
+DPR1.0 L6 word=[נהגו] next=[שלא] at=dbl gap=9.0
+PROBE8332 sel=[נהגו] rs=915,919 rsText=[נהגו]
+PROBE8332 target=[נהגו] tpl=[6]
+DPR1.0 L6 word=[לגדור] next=[אין] at=dbl gap=8.0
+PROBE8332 sel=[לגדור] rs=924,929 rsText=[לגדור]
+PROBE8332 target=[לגדור] tpl=[6]
+DPR1.0 L6 word=[אין] next=[מחייבין.] at=dbl gap=8.0
+PROBE8332 sel=[אין] rs=930,933 rsText=[אין]
+PROBE8332 target=[אין] tpl=[6]
+DPR1.0 L6 word=[ואין] next=[דינם] at=dbl gap=9.8
+PROBE8332 sel=[ואין] rs=943,947 rsText=[ואין]
+PROBE8332 target=[ואין] tpl=[6]
+DPR1.0 L6 word=[לקרב] next=[הענינים.] at=dbl gap=8.6
+PROBE8332 sel=[לקרב] rs=2136,2140 rsText=[לקרב]
+PROBE8332 target=[לקרב] tpl=[6]
+DPR1.0 L6 word=[הענינים.] next=[כך] at=dbl gap=8.6
+PROBE8332 sel=[הענינים] rs=2141,2148 rsText=[הענינים]
+PROBE8332 target=[הענינים] tpl=[6]
+DPR1.0 L6 word=[כך] next=[נראה] at=dbl gap=8.6
+PROBE8332 sel=[כך] rs=2150,2152 rsText=[כך]
+PROBE8332 target=[כך] tpl=[6]
+DPR1.0 L6 word=[עוד] next=[יש] at=dbl gap=9.2
+PROBE8332 sel=[עוד] rs=2162,2165 rsText=[עוד]
+PROBE8332 target=[עוד] tpl=[6]
+DPR1.0 L6 word=[שלא] next=[יהא] at=dbl gap=8.0
+PROBE8332 sel=[שלא] rs=2771,2774 rsText=[שלא]
+PROBE8332 target=[שלא] tpl=[6]
+DPR1.0 L6 word=[יהא] next=[זקוק] at=dbl gap=8.0
+PROBE8332 sel=[יהא] rs=2775,2778 rsText=[יהא]
+PROBE8332 target=[יהא] tpl=[6]
+DPR1.0 L6 word=[זקוק] next=[לבנות] at=dbl gap=8.0
+PROBE8332 sel=[זקוק] rs=2779,2783 rsText=[זקוק]
+PROBE8332 target=[זקוק] tpl=[6]
+DPR1.0 L6 word=[לבנות] next=[תמיד.] at=dbl gap=8.0
+PROBE8332 sel=[לבנות] rs=2784,2789 rsText=[לבנות]
+PROBE8332 target=[לבנות] tpl=[6]
+DPR1.0 L6 word=[ואינו] next=[מחוור] at=dbl gap=8.5
+PROBE8332 sel=[ואינו] rs=2796,2801 rsText=[ואינו]
+PROBE8332 target=[ואינו] tpl=[6]
+DPR1.0 L11 word=[אומר] next=[לו] at=dbl gap=8.9
+PROBE8332 sel=[אומר] rs=6,10 rsText=[אומר]
+PROBE8332 target=[אומר] tpl=[10]
+DPR1.0 L11 word=[לו] next=[גדור.] at=dbl gap=8.9
+PROBE8332 sel=[לו] rs=11,13 rsText=[לו]
+PROBE8332 target=[לו] tpl=[10]
+DPR1.0 L11 word=[גדור.] next=[ואפילו] at=dbl gap=8.9
+PROBE8332 sel=[גדור] rs=14,18 rsText=[גדור]
+PROBE8332 target=[גדור] tpl=[10]
+DPR1.0 L11 word=[ואפילו] next=[לר'] at=dbl gap=8.9
+PROBE8332 sel=[ואפילו] rs=20,26 rsText=[ואפילו]
+PROBE8332 target=[ואפילו] tpl=[10]
+DPR1.0 L11 word=[לר'] next=[יוסי] at=dbl gap=8.9
+PROBE8332 sel=[לר'] rs=27,30 rsText=[לר']
+PROBE8332 target=[לר'] tpl=[10]
+DPR1.0 L11 word=[יוסי] next=[דאמר] at=dbl gap=8.9
+PROBE8332 sel=[יוסי] rs=31,35 rsText=[יוסי]
+PROBE8332 target=[יוסי] tpl=[10]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=dbl gap=9.7
+PROBE8332 sel=[מתני'] rs=0,5 rsText=[מתני']
+PROBE8332 target=[מתני'] tpl=[3]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=dbl gap=9.7
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[3]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=dbl gap=9.7
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[3]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=dbl gap=9.7
+PROBE8332 sel=[וכו'] rs=20,24 rsText=[וכו']
+PROBE8332 target=[וכו'] tpl=[3]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=dbl gap=9.7
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[3]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=dbl gap=9.7
+PROBE8332 sel=[לי] rs=31,33 rsText=[לי]
+PROBE8332 target=[לי] tpl=[3]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=dbl gap=11.5
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[4]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=dbl gap=11.5
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[4]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=dbl gap=11.5
+PROBE8332 sel=[המדינה] rs=10,16 rsText=[המדינה]
+PROBE8332 target=[המדינה] tpl=[4]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=dbl gap=11.5
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[4]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=dbl gap=11.5
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[4]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=dbl gap=11.5
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[4]
+DPR1.25 L4 word=[אין] next=[משנין] at=dbl gap=8.0
+PROBE8332 sel=[אין] rs=1208,1211 rsText=[אין]
+PROBE8332 target=[אין] tpl=[4]
+DPR1.25 L4 word=[משנין] next=[מן] at=dbl gap=8.0
+PROBE8332 sel=[משנין] rs=1212,1217 rsText=[משנין]
+PROBE8332 target=[משנין] tpl=[4]
+DPR1.25 L4 word=[מן] next=[המנהג] at=dbl gap=8.0
+PROBE8332 sel=[מן] rs=1218,1220 rsText=[מן]
+PROBE8332 target=[מן] tpl=[4]
+DPR1.25 L4 word=[המנהג] next=[שלהן.] at=dbl gap=8.0
+PROBE8332 sel=[המנהג] rs=1221,1226 rsText=[המנהג]
+PROBE8332 target=[המנהג] tpl=[4]
+DPR1.25 L4 word=[ויש] next=[מפרשים] at=dbl gap=9.5
+PROBE8332 sel=[ויש] rs=1233,1236 rsText=[ויש]
+PROBE8332 target=[ויש] tpl=[4]
+DPR1.25 L6 word=[בלבנים] next=[זה] at=dbl gap=9.2
+PROBE8332 sel=[בלבנים] rs=0,6 rsText=[בלבנים]
+PROBE8332 target=[בלבנים] tpl=[6]
+DPR1.25 L6 word=[זה] next=[נותן] at=dbl gap=9.2
+PROBE8332 sel=[זה] rs=7,9 rsText=[זה]
+PROBE8332 target=[זה] tpl=[6]
+DPR1.25 L6 word=[נותן] next=[טפח] at=dbl gap=9.2
+PROBE8332 sel=[נותן] rs=10,14 rsText=[נותן]
+PROBE8332 target=[נותן] tpl=[6]
+DPR1.25 L6 word=[טפח] next=[ומחצה] at=dbl gap=9.2
+PROBE8332 sel=[טפח] rs=15,18 rsText=[טפח]
+PROBE8332 target=[טפח] tpl=[6]
+DPR1.25 L6 word=[ומחצה] next=[וזה] at=dbl gap=9.2
+PROBE8332 sel=[ומחצה] rs=19,24 rsText=[ומחצה]
+PROBE8332 target=[ומחצה] tpl=[6]
+DPR1.25 L6 word=[וזה] next=[נותן] at=dbl gap=9.2
+PROBE8332 sel=[וזה] rs=25,28 rsText=[וזה]
+PROBE8332 target=[וזה] tpl=[6]
+DPR1.25 L6 word=[מנהג] next=[לא] at=dbl gap=8.0
+PROBE8332 sel=[מנהג] rs=383,387 rsText=[מנהג]
+PROBE8332 target=[מנהג] tpl=[6]
+DPR1.25 L6 word=[לא] next=[סגי] at=dbl gap=8.0
+PROBE8332 sel=[לא] rs=388,390 rsText=[לא]
+PROBE8332 target=[לא] tpl=[6]
+DPR1.25 L6 word=[סגי] next=[להו] at=dbl gap=8.0
+PROBE8332 sel=[סגי] rs=391,394 rsText=[סגי]
+PROBE8332 target=[סגי] tpl=[6]
+DPR1.25 L6 word=[להו] next=[בהכי.] at=dbl gap=8.0
+PROBE8332 sel=[להו] rs=395,398 rsText=[להו]
+PROBE8332 target=[להו] tpl=[6]
+DPR1.25 L6 word=[איכא] next=[מרבוותא] at=dbl gap=9.3
+PROBE8332 sel=[איכא] rs=405,409 rsText=[איכא]
+PROBE8332 target=[איכא] tpl=[6]
+DPR1.25 L6 word=[נהגו] next=[שלא] at=dbl gap=9.0
+PROBE8332 sel=[נהגו] rs=915,919 rsText=[נהגו]
+PROBE8332 target=[נהגו] tpl=[6]
+DPR1.25 L6 word=[לגדור] next=[אין] at=dbl gap=8.0
+PROBE8332 sel=[לגדור] rs=924,929 rsText=[לגדור]
+PROBE8332 target=[לגדור] tpl=[6]
+DPR1.25 L6 word=[אין] next=[מחייבין.] at=dbl gap=8.0
+PROBE8332 sel=[אין] rs=930,933 rsText=[אין]
+PROBE8332 target=[אין] tpl=[6]
+DPR1.25 L6 word=[ואין] next=[דינם] at=dbl gap=9.8
+PROBE8332 sel=[ואין] rs=943,947 rsText=[ואין]
+PROBE8332 target=[ואין] tpl=[6]
+DPR1.25 L6 word=[לקרב] next=[הענינים.] at=dbl gap=8.6
+PROBE8332 sel=[לקרב] rs=2136,2140 rsText=[לקרב]
+PROBE8332 target=[לקרב] tpl=[6]
+DPR1.25 L6 word=[הענינים.] next=[כך] at=dbl gap=8.6
+PROBE8332 sel=[הענינים] rs=2141,2148 rsText=[הענינים]
+PROBE8332 target=[הענינים] tpl=[6]
+DPR1.25 L6 word=[כך] next=[נראה] at=dbl gap=8.6
+PROBE8332 sel=[כך] rs=2150,2152 rsText=[כך]
+PROBE8332 target=[כך] tpl=[6]
+DPR1.25 L6 word=[עוד] next=[יש] at=dbl gap=9.2
+PROBE8332 sel=[עוד] rs=2162,2165 rsText=[עוד]
+PROBE8332 target=[עוד] tpl=[6]
+DPR1.25 L6 word=[שלא] next=[יהא] at=dbl gap=8.0
+PROBE8332 sel=[שלא] rs=2771,2774 rsText=[שלא]
+PROBE8332 target=[שלא] tpl=[6]
+DPR1.25 L6 word=[יהא] next=[זקוק] at=dbl gap=8.0
+PROBE8332 sel=[יהא] rs=2775,2778 rsText=[יהא]
+PROBE8332 target=[יהא] tpl=[6]
+DPR1.25 L6 word=[זקוק] next=[לבנות] at=dbl gap=8.0
+PROBE8332 sel=[זקוק] rs=2779,2783 rsText=[זקוק]
+PROBE8332 target=[זקוק] tpl=[6]
+DPR1.25 L6 word=[לבנות] next=[תמיד.] at=dbl gap=8.0
+PROBE8332 sel=[לבנות] rs=2784,2789 rsText=[לבנות]
+PROBE8332 target=[לבנות] tpl=[6]
+DPR1.25 L6 word=[ואינו] next=[מחוור] at=dbl gap=8.5
+PROBE8332 sel=[ואינו] rs=2796,2801 rsText=[ואינו]
+PROBE8332 target=[ואינו] tpl=[6]
+DPR1.25 L11 word=[אומר] next=[לו] at=dbl gap=8.9
+PROBE8332 sel=[אומר] rs=6,10 rsText=[אומר]
+PROBE8332 target=[אומר] tpl=[10]
+DPR1.25 L11 word=[לו] next=[גדור.] at=dbl gap=8.9
+PROBE8332 sel=[לו] rs=11,13 rsText=[לו]
+PROBE8332 target=[לו] tpl=[10]
+DPR1.25 L11 word=[גדור.] next=[ואפילו] at=dbl gap=8.9
+PROBE8332 sel=[גדור] rs=14,18 rsText=[גדור]
+PROBE8332 target=[גדור] tpl=[10]
+DPR1.25 L11 word=[ואפילו] next=[לר'] at=dbl gap=8.9
+PROBE8332 sel=[ואפילו] rs=20,26 rsText=[ואפילו]
+PROBE8332 target=[ואפילו] tpl=[10]
+DPR1.25 L11 word=[לר'] next=[יוסי] at=dbl gap=8.9
+PROBE8332 sel=[לר'] rs=27,30 rsText=[לר']
+PROBE8332 target=[לר'] tpl=[10]
+DPR1.25 L11 word=[יוסי] next=[דאמר] at=dbl gap=8.9
+PROBE8332 sel=[יוסי] rs=31,35 rsText=[יוסי]
+PROBE8332 target=[יוסי] tpl=[10]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=dbl gap=9.7
+PROBE8332 sel=[מתני'] rs=0,5 rsText=[מתני']
+PROBE8332 target=[מתני'] tpl=[3]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=dbl gap=9.7
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[3]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=dbl gap=9.7
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[3]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=dbl gap=9.7
+PROBE8332 sel=[וכו'] rs=20,24 rsText=[וכו']
+PROBE8332 target=[וכו'] tpl=[3]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=dbl gap=9.7
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[3]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=dbl gap=9.7
+PROBE8332 sel=[לי] rs=31,33 rsText=[לי]
+PROBE8332 target=[לי] tpl=[3]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=dbl gap=11.5
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[4]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=dbl gap=11.5
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[4]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=dbl gap=11.5
+PROBE8332 sel=[המדינה] rs=10,16 rsText=[המדינה]
+PROBE8332 target=[המדינה] tpl=[4]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=dbl gap=11.5
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[4]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=dbl gap=11.5
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[4]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=dbl gap=11.5
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[4]
+DPR1.5 L4 word=[אין] next=[משנין] at=dbl gap=8.0
+PROBE8332 sel=[אין] rs=1208,1211 rsText=[אין]
+PROBE8332 target=[אין] tpl=[4]
+DPR1.5 L4 word=[משנין] next=[מן] at=dbl gap=8.0
+PROBE8332 sel=[משנין] rs=1212,1217 rsText=[משנין]
+PROBE8332 target=[משנין] tpl=[4]
+DPR1.5 L4 word=[מן] next=[המנהג] at=dbl gap=8.0
+PROBE8332 sel=[מן] rs=1218,1220 rsText=[מן]
+PROBE8332 target=[מן] tpl=[4]
+DPR1.5 L4 word=[המנהג] next=[שלהן.] at=dbl gap=8.0
+PROBE8332 sel=[המנהג] rs=1221,1226 rsText=[המנהג]
+PROBE8332 target=[המנהג] tpl=[4]
+DPR1.5 L4 word=[ויש] next=[מפרשים] at=dbl gap=9.5
+PROBE8332 sel=[ויש] rs=1233,1236 rsText=[ויש]
+PROBE8332 target=[ויש] tpl=[4]
+DPR1.5 L6 word=[בלבנים] next=[זה] at=dbl gap=9.2
+PROBE8332 sel=[בלבנים] rs=0,6 rsText=[בלבנים]
+PROBE8332 target=[בלבנים] tpl=[6]
+DPR1.5 L6 word=[זה] next=[נותן] at=dbl gap=9.2
+PROBE8332 sel=[זה] rs=7,9 rsText=[זה]
+PROBE8332 target=[זה] tpl=[6]
+DPR1.5 L6 word=[נותן] next=[טפח] at=dbl gap=9.2
+PROBE8332 sel=[נותן] rs=10,14 rsText=[נותן]
+PROBE8332 target=[נותן] tpl=[6]
+DPR1.5 L6 word=[טפח] next=[ומחצה] at=dbl gap=9.2
+PROBE8332 sel=[טפח] rs=15,18 rsText=[טפח]
+PROBE8332 target=[טפח] tpl=[6]
+DPR1.5 L6 word=[ומחצה] next=[וזה] at=dbl gap=9.2
+PROBE8332 sel=[ומחצה] rs=19,24 rsText=[ומחצה]
+PROBE8332 target=[ומחצה] tpl=[6]
+DPR1.5 L6 word=[וזה] next=[נותן] at=dbl gap=9.2
+PROBE8332 sel=[וזה] rs=25,28 rsText=[וזה]
+PROBE8332 target=[וזה] tpl=[6]
+DPR1.5 L6 word=[מנהג] next=[לא] at=dbl gap=8.0
+PROBE8332 sel=[מנהג] rs=383,387 rsText=[מנהג]
+PROBE8332 target=[מנהג] tpl=[6]
+DPR1.5 L6 word=[לא] next=[סגי] at=dbl gap=8.0
+PROBE8332 sel=[לא] rs=388,390 rsText=[לא]
+PROBE8332 target=[לא] tpl=[6]
+DPR1.5 L6 word=[סגי] next=[להו] at=dbl gap=8.0
+PROBE8332 sel=[סגי] rs=391,394 rsText=[סגי]
+PROBE8332 target=[סגי] tpl=[6]
+DPR1.5 L6 word=[להו] next=[בהכי.] at=dbl gap=8.0
+PROBE8332 sel=[להו] rs=395,398 rsText=[להו]
+PROBE8332 target=[להו] tpl=[6]
+DPR1.5 L6 word=[איכא] next=[מרבוותא] at=dbl gap=9.3
+PROBE8332 sel=[איכא] rs=405,409 rsText=[איכא]
+PROBE8332 target=[איכא] tpl=[6]
+DPR1.5 L6 word=[נהגו] next=[שלא] at=dbl gap=9.0
+PROBE8332 sel=[נהגו] rs=915,919 rsText=[נהגו]
+PROBE8332 target=[נהגו] tpl=[6]
+DPR1.5 L6 word=[לגדור] next=[אין] at=dbl gap=8.0
+PROBE8332 sel=[לגדור] rs=924,929 rsText=[לגדור]
+PROBE8332 target=[לגדור] tpl=[6]
+DPR1.5 L6 word=[אין] next=[מחייבין.] at=dbl gap=8.0
+PROBE8332 sel=[אין] rs=930,933 rsText=[אין]
+PROBE8332 target=[אין] tpl=[6]
+DPR1.5 L6 word=[ואין] next=[דינם] at=dbl gap=9.8
+PROBE8332 sel=[ואין] rs=943,947 rsText=[ואין]
+PROBE8332 target=[ואין] tpl=[6]
+DPR1.5 L6 word=[לקרב] next=[הענינים.] at=dbl gap=8.6
+PROBE8332 sel=[לקרב] rs=2136,2140 rsText=[לקרב]
+PROBE8332 target=[לקרב] tpl=[6]
+DPR1.5 L6 word=[הענינים.] next=[כך] at=dbl gap=8.6
+PROBE8332 sel=[הענינים] rs=2141,2148 rsText=[הענינים]
+PROBE8332 target=[הענינים] tpl=[6]
+DPR1.5 L6 word=[כך] next=[נראה] at=dbl gap=8.6
+PROBE8332 sel=[כך] rs=2150,2152 rsText=[כך]
+PROBE8332 target=[כך] tpl=[6]
+DPR1.5 L6 word=[עוד] next=[יש] at=dbl gap=9.2
+PROBE8332 sel=[עוד] rs=2162,2165 rsText=[עוד]
+PROBE8332 target=[עוד] tpl=[6]
+DPR1.5 L6 word=[שלא] next=[יהא] at=dbl gap=8.0
+PROBE8332 sel=[שלא] rs=2771,2774 rsText=[שלא]
+PROBE8332 target=[שלא] tpl=[6]
+DPR1.5 L6 word=[יהא] next=[זקוק] at=dbl gap=8.0
+PROBE8332 sel=[יהא] rs=2775,2778 rsText=[יהא]
+PROBE8332 target=[יהא] tpl=[6]
+DPR1.5 L6 word=[זקוק] next=[לבנות] at=dbl gap=8.0
+PROBE8332 sel=[זקוק] rs=2779,2783 rsText=[זקוק]
+PROBE8332 target=[זקוק] tpl=[6]
+DPR1.5 L6 word=[לבנות] next=[תמיד.] at=dbl gap=8.0
+PROBE8332 sel=[לבנות] rs=2784,2789 rsText=[לבנות]
+PROBE8332 target=[לבנות] tpl=[6]
+DPR1.5 L6 word=[ואינו] next=[מחוור] at=dbl gap=8.5
+PROBE8332 sel=[ואינו] rs=2796,2801 rsText=[ואינו]
+PROBE8332 target=[ואינו] tpl=[6]
+DPR1.5 L11 word=[אומר] next=[לו] at=dbl gap=8.9
+PROBE8332 sel=[אומר] rs=6,10 rsText=[אומר]
+PROBE8332 target=[אומר] tpl=[10]
+DPR1.5 L11 word=[לו] next=[גדור.] at=dbl gap=8.9
+PROBE8332 sel=[לו] rs=11,13 rsText=[לו]
+PROBE8332 target=[לו] tpl=[10]
+DPR1.5 L11 word=[גדור.] next=[ואפילו] at=dbl gap=8.9
+PROBE8332 sel=[גדור] rs=14,18 rsText=[גדור]
+PROBE8332 target=[גדור] tpl=[10]
+DPR1.5 L11 word=[ואפילו] next=[לר'] at=dbl gap=8.9
+PROBE8332 sel=[ואפילו] rs=20,26 rsText=[ואפילו]
+PROBE8332 target=[ואפילו] tpl=[10]
+DPR1.5 L11 word=[לר'] next=[יוסי] at=dbl gap=8.9
+PROBE8332 sel=[לר'] rs=27,30 rsText=[לר']
+PROBE8332 target=[לר'] tpl=[10]
+DPR1.5 L11 word=[יוסי] next=[דאמר] at=dbl gap=8.9
+PROBE8332 sel=[יוסי] rs=31,35 rsText=[יוסי]
+PROBE8332 target=[יוסי] tpl=[10]

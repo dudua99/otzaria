@@ -1,0 +1,103 @@
+diff --git a/lib/text_book/view/combined_view/combined_book_screen.dart b/lib/text_book/view/combined_view/combined_book_screen.dart
+index 5f98f25d6..f83b03701 100644
+--- a/lib/text_book/view/combined_view/combined_book_screen.dart
++++ b/lib/text_book/view/combined_view/combined_book_screen.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/text_book/view/text_correction_editor.dart';
+ import 'package:otzaria/text_book/utils/link_target_report.dart';
+ import 'package:otzaria/widgets/navigation/search_result_navigator.dart';
+ import 'package:otzaria/core/windowing/app_window_keys.dart';
+@@ -2051,6 +2052,14 @@ class _CombinedViewState extends State<CombinedView> {
+   }) {
+     final state = context.read<TextBookBloc>().state;
+     if (state is! TextBookLoaded) return;
++    // ignore: avoid_print
++    print('PROBE8332 sel=[$selectedText] rs=${renderedSelection?.selection.start},${renderedSelection?.selection.end} rsText=[${renderedSelection == null ? null : renderedSelection.selection.text.substring(renderedSelection.selection.start, renderedSelection.selection.end)}]');
++    if (renderedSelection != null) {
++      final r = projectCorrectionSelection(originalLine: widget.data[lineIndex], selection: renderedSelection.selection, settings: renderedSelection.settings);
++      // ignore: avoid_print
++      print('PROBE8332 target=[${r?.correction.target}] tpl=[${buildCorrectionTemplate(widget.data[lineIndex], selectedText).target}]');
++    }
++    if (const bool.fromEnvironment('x') == false) return;
+ 
+     ErrorReportHelper.showErrorReportDialog(
+       context: context,
+diff --git a/lib/text_book/view/commentary_list_base.dart b/lib/text_book/view/commentary_list_base.dart
+index af63480df..7c5c2cfa8 100644
+--- a/lib/text_book/view/commentary_list_base.dart
++++ b/lib/text_book/view/commentary_list_base.dart
+@@ -1931,6 +1931,8 @@ class CommentaryListBaseState extends State<CommentaryListBase>
+   /// (כשהרשימה אינה מקוננת בתוך SelectionArea חיצוני). מזין את הטקסט הנבחר
+   /// לצורך העתקה ומסנכרן בעלות בחירה מול אזורים אחרים במסך.
+   void _onListSelectionChanged(String? text) {
++    // ignore: avoid_print
++    print('DBG8332 list sel=[$text] priming=$rtlSelectionPriming');
+     // עדכון מעקב כיוון הגרירה (משמש את RtlSelectionShortcuts לבחירת הקצה).
+     trackRtlSelection(text);
+     // שינוי בחירה זמני בזמן priming — לא לעבד (שמירת טקסט/סנכרון).
+diff --git a/lib/text_book/view/page_shape/simple_text_viewer.dart b/lib/text_book/view/page_shape/simple_text_viewer.dart
+index 28ebfbad2..72e8bfc61 100644
+--- a/lib/text_book/view/page_shape/simple_text_viewer.dart
++++ b/lib/text_book/view/page_shape/simple_text_viewer.dart
+@@ -83,8 +83,7 @@ import 'package:otzaria/text_book/view/tabbed_commentary_panel.dart';
+ import 'package:otzaria/widgets/smart_text/smart_text.dart';
+ import 'package:otzaria/text_book/view/error_report_dialog.dart';
+ import 'package:otzaria/text_book/utils/book_note_report.dart';
+-import 'package:otzaria/text_book/view/text_correction_editor.dart'
+-    show buildCorrectionTemplate;
++import 'package:otzaria/text_book/view/text_correction_editor.dart';
+ import 'package:otzaria/widgets/misc/smooth_wheel_scroll.dart';
+ import 'package:otzaria/widgets/misc/progressive_scrolling.dart';
+ import 'package:otzaria/widgets/misc/keep_selection_focus_node.dart';
+@@ -3208,6 +3207,17 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
+                       reportSelectedText,
+                     ).hasSelection)));
+ 
++    // ignore: avoid_print
++    print('PROBE8332 sel=[$reportSelectedText] rs=${renderedSelection?.selection.start},${renderedSelection?.selection.end} rsText=[${renderedSelection == null ? null : renderedSelection.selection.text.substring(renderedSelection.selection.start, renderedSelection.selection.end)}]');
++    if (renderedSelection != null && reportLineIndex != null) {
++      final r = projectCorrectionSelection(originalLine: widget.content[reportLineIndex], selection: renderedSelection.selection, settings: renderedSelection.settings);
++      // ignore: avoid_print
++      print('PROBE8332 target=[${r?.correction.target}] tpl=[${reportLineIndex}]');
++    } else {
++      // ignore: avoid_print
++      print('PROBE8332 target=[${reportLineIndex == null ? null : buildCorrectionTemplate(widget.content[reportLineIndex], reportSelectedText).target}] tpl=[noRS]');
++    }
++    if (const bool.fromEnvironment('x') == false) return;
+     ErrorReportHelper.showErrorReportDialog(
+       context: context,
+       selectedText: reportSelectedText,
+diff --git a/lib/utils/ui/context_menu_utils.dart b/lib/utils/ui/context_menu_utils.dart
+index 027a2cc21..38e1a4ce2 100644
+--- a/lib/utils/ui/context_menu_utils.dart
++++ b/lib/utils/ui/context_menu_utils.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/text_book/view/text_correction_editor.dart';
+ import 'dart:math' show min;
+ 
+ import 'package:flutter/foundation.dart' show AsyncCallback;
+@@ -474,6 +475,11 @@ class ContextMenuUtils {
+     String? savedSelectedText,
+   }) async {
+     final rawContent = await link.content;
++    // ignore: avoid_print
++    print('PROBE8332 sel=[$savedSelectedText] rs=c rsText=[]');
++    // ignore: avoid_print
++    print('PROBE8332 target=[${buildCorrectionTemplate(rawContent, savedSelectedText ?? '').target}] tpl=[x]');
++    if (const bool.fromEnvironment('x') == false) return;
+     if (!context.mounted) return;
+     final args = commentaryReportArgs(
+       link: link,
+diff --git a/lib/widgets/smart_text/selection_fill_text.dart b/lib/widgets/smart_text/selection_fill_text.dart
+index 2aa41f29b..2d9a68d65 100644
+--- a/lib/widgets/smart_text/selection_fill_text.dart
++++ b/lib/widgets/smart_text/selection_fill_text.dart
+@@ -805,6 +805,8 @@ List<_LineShift> _measureHardBreakShifts(
+     }
+     final dx = left - line.left;
+     if (dx.isFinite && dx > 0.5) {
++      // ignore: avoid_print
++      print('DBGSHIFT dx=$dx at=$i');
+       shifts.add((top: line.top, bottom: line.bottom, left: line.left, dx: dx));
+     }
+   }
