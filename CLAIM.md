@@ -10,3 +10,4 @@ done so far:
 next: failing test commit, then fix: use _pinchScaleDeviation in _beginScaleIfNeeded
 heartbeat: 2026-12-27T06:35:24Z (loop; related tests running: /tmp/w/run.sh on branch + base)
 heartbeat: 2026-12-27T06:50:26Z (loop; related tests running: /tmp/w/run.sh on branch + base)
+done: prbody/7887c-fix d29ae2836 (branch fix/pdf-trackpad-scale-jitter-7887 @ 05647a0b1) 2026-12-27T06:51:20Z
