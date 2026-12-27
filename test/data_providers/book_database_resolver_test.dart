@@ -635,6 +635,55 @@ void main() {
       },
     );
 
+    test(
+      'ספר רשמי שנמצא אינו בודק כתיבה בתיקיית המסדים האישיים',
+      () async {
+        // משתמש עם ספרים אישיים: user_books.db קיים.
+        await UserBooksDatabaseHolder.instance.repository;
+        final catId = await seforimRepo.insertCategory(
+          const migration_models.Category(title: 'תורה'),
+        );
+        await seforimRepo.insertBook(
+          migration_models.Book(
+            categoryId: catId,
+            sourceId: await seforimRepo.insertSource('test', -1),
+            title: 'בראשית',
+            fileType: 'txt',
+          ),
+        );
+
+        final probes = _ProbeCounter();
+        final resolved = await IOOverrides.runWithIOOverrides(
+          () => BookDatabaseResolver.resolveBook(title: 'בראשית'),
+          probes,
+        );
+
+        expect(resolved?.source, BookSource.official);
+        expect(probes.writeProbes, 0);
+        expect(probes.userBooksChecks, 0);
+      },
+    );
+
+    test('ספר שחסר ברשמי עדיין נמצא ב-user_books.db', () async {
+      final userBooksRepo = await UserBooksDatabaseHolder.instance.repository;
+      await userBooksRepo.insertBook(
+        migration_models.Book(
+          categoryId: await userBooksRepo.insertCategory(
+            const migration_models.Category(title: 'ספרים אישיים'),
+          ),
+          sourceId: await userBooksRepo.insertSource('Personal::test', -1),
+          title: 'ספר אישי',
+          fileType: 'txt',
+        ),
+      );
+
+      final resolved = await BookDatabaseResolver.resolveBook(
+        title: 'ספר אישי',
+      );
+
+      expect(resolved?.source, BookSource.user);
+    });
+
     test('מסד מצורף אינו נופל לספר רשמי בשם זהה', () async {
       final catId = await seforimRepo.insertCategory(
         const migration_models.Category(title: 'תורה'),
@@ -821,4 +870,20 @@ void main() {
       },
     );
   });
+}
+
+final class _ProbeCounter extends IOOverrides {
+  int writeProbes = 0;
+  int userBooksChecks = 0;
+
+  @override
+  File createFile(String path) {
+    switch (path.split(Platform.pathSeparator).last) {
+      case '.otzaria_write_probe':
+        writeProbes++;
+      case 'user_books.db':
+        userBooksChecks++;
+    }
+    return super.createFile(path);
+  }
 }
