@@ -13,3 +13,4 @@ progress 2026-12-27T16:08:56Z:
 - own edge tests (/root/qat, commentators size, current-but-ticker-off, split pane, select+deselect before frame, size+family, dispose): branch 6/6
 - running: related suite (importers of text_book_screen/reading_screen/reader_build_policy/per_book_display_settings + test/text_book/view,bloc + test/tabs) flutter test -j 3 on branch and on 636ab8ad8
 next: counts, merge-tree vs dev + open PRs, analyze/format, prbody/load-hidden3-qa
+heartbeat: 2026-12-27T16:23:59Z (loop)
