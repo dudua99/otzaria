@@ -15,3 +15,5 @@ interrupted: 2026-12-27T05:49:42Z 00-C stopped at its 3 h run budget (not a fail
 next: runtime counter run (see NOTES.md 'Next'), fill TODO rows, then implement fix 1 (+2) with counting tests per NOTES.md
 
 takeover: 2026-12-27T05:54:53Z from caf6976 by worker 00-B (previous run interrupted at its budget)
+heartbeat 2026-12-27T05:59:08Z 00-B: code branch perf/attached-404-load-net @ 8a95d75de pushed (fix1: no errors.txt entry for 404 of unpublished official offer; fix2: 404 of a source counts as reached -> daily stamp written). Tests test/attached_libraries/update pass.
+next: fill TODO rows of LOADS.tsv (static, by call site), run related tests base vs branch, prbody/load-net-fix
