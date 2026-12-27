@@ -709,18 +709,16 @@ void main() {
       ],
     );
 
+    // ערך מפורש שווה למצב הנוכחי: היפוך במקום הערך היה סוגר את החלונית.
     blocTest<PdfBookBloc, PdfBookState>(
       'ToggleLeftPane עם ערך מפורש',
       build: () => _makeBloc(_tab()),
-      seed: () => _loaded(showLeftPane: false),
+      seed: () => _loaded(showLeftPane: true),
       act: (b) => b.add(const ToggleLeftPane(true)),
-      expect: () => [
-        isA<PdfBookLoaded>().having(
-          (s) => s.showLeftPane,
-          'showLeftPane',
-          true,
-        ),
-      ],
+      verify: (b) {
+        expect((b.state as PdfBookLoaded).showLeftPane, isTrue);
+        expect(b.tab.showLeftPane.value, isTrue);
+      },
     );
 
     blocTest<PdfBookBloc, PdfBookState>(
@@ -761,16 +759,19 @@ void main() {
       ],
     );
 
-    blocTest<PdfBookBloc, PdfBookState>(
-      'ToggleRightPane סוגר חלונית',
-      build: () => _makeBloc(_tab()),
-      seed: () => _loaded(showRightPane: true),
-      act: (b) => b.add(const ToggleRightPane(show: false)),
-      verify: (b) {
-        final s = b.state as PdfBookLoaded;
-        expect(s.showRightPane, isFalse);
-      },
-    );
+    // show: false סוגר גם כשהחלונית כבר סגורה — היפוך היה פותח אותה.
+    for (final open in [true, false]) {
+      blocTest<PdfBookBloc, PdfBookState>(
+        'ToggleRightPane סוגר חלונית (פתוחה=$open)',
+        build: () => _makeBloc(_tab()),
+        seed: () => _loaded(showRightPane: open),
+        act: (b) => b.add(const ToggleRightPane(show: false)),
+        verify: (b) {
+          final s = b.state as PdfBookLoaded;
+          expect(s.showRightPane, isFalse);
+        },
+      );
+    }
 
     blocTest<PdfBookBloc, PdfBookState>(
       'UpdateRightPaneWidth מעדכן רוחב',
@@ -1403,7 +1404,9 @@ void main() {
         ..add(const SetShowZoomBar(true));
       await Future.delayed(Duration.zero);
       await bloc.close();
-      expect(bloc.isClosed, isTrue);
+      // טיימר ההסתרה (2 שניות) שלא בוטל היה מוסיף אירוע לבלוק סגור.
+      await Future<void>.delayed(const Duration(milliseconds: 2200));
+      expect((bloc.state as PdfBookLoaded).showZoomBar, isTrue);
     });
   });
 }
