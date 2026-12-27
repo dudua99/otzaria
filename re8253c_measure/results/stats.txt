@@ -1,0 +1,8 @@
+a     cold | text med=1663 n=1 [1663-1663] | marked med=1663 n=1 [1663-1663] | commentary med=1027 n=1 [1027-1027]
+a     warm | text med=882 n=5 [845-904] | marked med=882 n=5 [845-904] | commentary med=1151 n=5 [891-1233]
+ab    cold | text med=1211 n=1 [1211-1211] | marked med=1211 n=1 [1211-1211] | commentary med=1211 n=1 [1211-1211]
+ab    warm | text med=921 n=5 [817-995] | marked med=921 n=5 [817-995] | commentary med=1100 n=5 [980-1387]
+abc   cold | text med=2173 n=1 [2173-2173] | marked med=2173 n=1 [2173-2173] | commentary med=2323 n=1 [2323-2323]
+abc   warm | text med=964 n=5 [927-1007] | marked med=964 n=5 [927-1007] | commentary med=1203 n=5 [1088-1353]
+dev   cold | text med=600 n=1 [600-600] | marked med=1380 n=1 [1380-1380] | commentary med=1072 n=1 [1072-1072]
+dev   warm | text med=650 n=5 [561-777] | marked med=932 n=5 [739-989] | commentary med=1092 n=5 [932-1253]

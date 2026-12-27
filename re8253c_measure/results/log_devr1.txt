@@ -1,0 +1,35 @@
+phase=devr1 mode=profile lib=/root/.local/share/otzaria/books
+step: pump 8s
+step: after pump
+step: skip=0
+step: settings
+step: window
+step: library
+step: connect
+vm service connected isolate=isolates/7599718327592163
+[cold] t0epochMs=1798340644706
+{"phase":"devr1","run":"cold","textOnScreenMs":599.859,"markedOnScreenMs":1379.572,"commentaryOnScreenMs":1072.313,"revealObservedMs":159.802,"maxGapMs":282.941,"maxGapAtMs":949.237,"frames":72,"maxBuildMs":115.757,"maxRasterMs":171.902}
+[cold] CPU samples=83 period=1000us window=282ms
+[cold_all] CPU samples=673 period=1000us window=7000ms
+[warm1] t0epochMs=1798340675195
+{"phase":"devr1","run":"warm1","textOnScreenMs":595.312,"markedOnScreenMs":739.43,"commentaryOnScreenMs":1163.086,"revealObservedMs":206.223,"maxGapMs":285.395,"maxGapAtMs":467.792,"frames":70,"maxBuildMs":131.858,"maxRasterMs":181.571}
+[warm1] CPU samples=66 period=1000us window=285ms
+[warm1_all] CPU samples=627 period=1000us window=7000ms
+[warm2] t0epochMs=1798340705522
+{"phase":"devr1","run":"warm2","textOnScreenMs":755.258,"markedOnScreenMs":931.555,"commentaryOnScreenMs":1092.364,"revealObservedMs":256.298,"maxGapMs":297.716,"maxGapAtMs":498.522,"frames":73,"maxBuildMs":136.292,"maxRasterMs":173.062}
+[warm2] CPU samples=92 period=1000us window=297ms
+[warm2_all] CPU samples=626 period=1000us window=7000ms
+[warm3] t0epochMs=1798340735749
+{"phase":"devr1","run":"warm3","textOnScreenMs":777.274,"markedOnScreenMs":927.095,"commentaryOnScreenMs":1252.846,"revealObservedMs":270.921,"maxGapMs":278.083,"maxGapAtMs":687.477,"frames":71,"maxBuildMs":124.18,"maxRasterMs":168.994}
+[warm3] CPU samples=81 period=1000us window=278ms
+[warm3_all] CPU samples=648 period=1000us window=7000ms
+[warm4] t0epochMs=1798340767089
+{"phase":"devr1","run":"warm4","textOnScreenMs":560.815,"markedOnScreenMs":988.981,"commentaryOnScreenMs":988.981,"revealObservedMs":220.475,"maxGapMs":226.571,"maxGapAtMs":1354.587,"frames":75,"maxBuildMs":100.992,"maxRasterMs":161.917}
+[warm4] CPU samples=84 period=1000us window=226ms
+[warm4_all] CPU samples=562 period=1000us window=7000ms
+[warm5] t0epochMs=1798340798797
+{"phase":"devr1","run":"warm5","textOnScreenMs":649.57,"markedOnScreenMs":932.255,"commentaryOnScreenMs":932.255,"revealObservedMs":273.236,"maxGapMs":228.587,"maxGapAtMs":1411.932,"frames":72,"maxBuildMs":102.062,"maxRasterMs":176.631}
+[warm5] CPU samples=82 period=1000us window=228ms
+[warm5_all] CPU samples=525 period=1000us window=7000ms
+finished
+body returned
