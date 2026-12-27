@@ -19,3 +19,4 @@ done so far:
 - running: app tests (96 files grep context_menu) branch+dev in parallel: flutter test -j 1 $(cat list) ; needs apt libgtk-3-dev
 next: collect counts, write prbody/btn-links3-qa
 heartbeat: 2026-12-27T02:51:47Z (loop; running app tests branch+dev)
+done: prbody/btn-links3-qa b64f17927 (READY; branch perf/links-submenu-window-btn-links3 @ a1da2dc3c) 2026-12-27T02:55:51Z
