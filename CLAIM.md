@@ -14,3 +14,4 @@ next: base tests, re-measure with probe (wip/fix-load-hidden hidden_tabs_probe.d
 next: weak numbers, push prbody/load-hidden-fix (VERDICT/BODY/LOADS.tsv)
 - 2026-12-27T07:09:47Z FINAL branch perf/hidden-tab-font-load-hidden @ c73895501 (font only; nikud/punct/font-family reloads stay immediate to avoid old text on show). Old branch perf/hidden-tab-settings-load-hidden superseded. Tests 654/0 vs base 652/0. Weak: 186-202 -> 131-150 ms. Data in wip/fix-load-hidden tool/perf_probe/load-hidden-data.
 next: 5 interleaved normal runs per side finishing (/home/user/m/dev3-5, fix3-5), then prbody/load-hidden-fix
+done: prbody/load-hidden-fix 1679a09a3 (READY, perf/hidden-tab-font-load-hidden @ c73895501)
