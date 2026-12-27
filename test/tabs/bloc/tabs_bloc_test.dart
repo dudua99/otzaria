@@ -3332,12 +3332,13 @@ void main() {
         tabsBloc.add(AddTab(existingTab));
         await tabsBloc.stream.firstWhere((s) => s.tabs.length == 1);
 
-        // pinpoint לסעיף 8 (כפי שזורם מ-coordinator: tab.index == sectionIndex).
+        // pinpoint לסעיף 5. מה-coordinator מגיע tab.index == sectionIndex;
+        // כאן הם שונים, כדי שהשורה תיקבע לפי sectionIndex ולא לפי index.
         final incomingTab = TextBookTab(
           book: TextBook(id: 77, title: 'ויקרא'),
           index: 8,
           pinpointHighlight: 'אהרן',
-          pinpointHighlightSectionIndex: 8,
+          pinpointHighlightSectionIndex: 5,
         );
         tabsBloc.add(OpenOrFocusTab(incomingTab));
 
@@ -3350,7 +3351,7 @@ void main() {
                 as TextBookLoaded;
 
         expect(updated.highlightText, 'אהרן');
-        expect(updated.permanentHighlightLine, 8);
+        expect(updated.permanentHighlightLine, 5);
         expect(tabsBloc.state.tabs, hasLength(1));
 
         await _closeBlocAndAllowDeferredDispose(tabsBloc);
