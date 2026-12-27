@@ -33,6 +33,41 @@ final _checksum = _profile.identity
     .packageFor(SemanticQuantization.int8)!
     .checksum;
 
+/// The bundled catalogue with a model file of [graph]'s bytes; the query
+/// package checksum and the identity file follow it.
+String _catalogueWithGraph(List<int> graph) {
+  final json = jsonDecode(_catalogue) as Map<String, dynamic>;
+  final profile = (json['profiles'] as List).single as Map<String, dynamic>;
+  final files = [
+    profile['graph'] = {
+      ...profile['graph'] as Map,
+      'size': graph.length,
+      'sha256': '${sha256.convert(graph)}',
+    },
+    profile['tokenizer'] as Map,
+  ]..sort((a, b) => '${a['name']}'.compareTo('${b['name']}'));
+  final package = sha256.convert(
+    utf8.encode(
+      [
+        'otzaria-onnx-package-v1\n',
+        for (final file in files)
+          '${file['name']}\t${file['size']}\t${file['sha256']}\n',
+      ].join(),
+    ),
+  );
+  final raw = (profile['identityJson'] as String).replaceFirst(
+    _checksum,
+    '$package',
+  );
+  profile['identityJson'] = raw;
+  profile['identity'] = {
+    ...profile['identity'] as Map,
+    'size': utf8.encode(raw).length,
+    'sha256': '${sha256.convert(utf8.encode(raw))}',
+  };
+  return jsonEncode(json);
+}
+
 SemanticUpdateProgress _progress(String phase, int done, int total) =>
     SemanticUpdateProgress.fromJson({
       'state': 'running',
@@ -129,6 +164,7 @@ void main() {
   late _Updater updater;
   late String vectors;
   String? runtime;
+  String? catalogue;
   var library = 44;
 
   SemanticSearchRepository repository() => SemanticSearchRepository(
@@ -150,7 +186,7 @@ void main() {
     diskSpace: (_) async =>
         const DiskSpaceInfo(volumeId: 'test', freeBytes: 1 << 40),
     catalogClient: SemanticCatalogClient(
-      bundledCatalog: () async => _catalogue,
+      bundledCatalog: () async => catalogue ?? _catalogue,
     ),
   );
 
@@ -173,6 +209,7 @@ void main() {
     settings = FakeSettingsStore();
     updater = _Updater(backend);
     runtime = '/app/onnxruntime';
+    catalogue = null;
     library = 44;
   });
   tearDown(() => root.deleteSync(recursive: true));
@@ -268,9 +305,35 @@ void main() {
     });
 
     test('offers the engine only an intact model file', () async {
-      installSegmentSet(graph: [1]);
-      await repository().enableAndDownload();
-      expect(updater.requests.single.localFiles, isEmpty);
+      final graph = utf8.encode('graph');
+      catalogue = _catalogueWithGraph(graph);
+      final profile = SemanticModelCatalog.parse(catalogue!).preferred!;
+      for (final (bytes, offered) in [
+        ([1], false),
+        (utf8.encode('graff'), false),
+        (graph, true),
+      ]) {
+        if (Directory(vectors).existsSync()) {
+          Directory(vectors).deleteSync(recursive: true);
+        }
+        installSegmentSet(graph: bytes);
+        await repository().enableAndDownload();
+        final model = p.join(
+          root.path,
+          'otzaria',
+          profile.folder,
+          'model.onnx',
+        );
+        expect(
+          {
+            for (final MapEntry(:key, :value)
+                in updater.requests.last.localFiles.entries)
+              key: value.path,
+          },
+          offered ? {'${profile.release.baseUrl}/model.onnx': model} : isEmpty,
+          reason: '$bytes',
+        );
+      }
     });
   });
 
