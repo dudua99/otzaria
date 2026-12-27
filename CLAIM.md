@@ -21,3 +21,4 @@ progress 2026-12-27T06:42:58Z: normal 5 runs dev vs fix: content (links ready) c
 progress 2026-12-27T06:55:47Z: branch perf/pdf-links-window-once-load-pdf @ 73638ecc3 pushed; weak 3 runs: content cold 8608->5192, warm 7460->4826. data in wip/fix-load-pdf-data. running related tests (142 files) branch /tmp/w/app and base /tmp/w/base: /tmp/w/runrel.sh. next: counts -> prbody/load-pdf-fix
 heartbeat: 2026-12-27T06:57:59Z (loop, building/measuring)
 heartbeat: 2026-12-27T07:13:01Z (loop, building/measuring)
+heartbeat: 2026-12-27T07:28:04Z (loop, building/measuring)
