@@ -1,0 +1,14 @@
+NOT READY
+אין רווח לבד: load-font בלי load-hidden חוסך 1 ms ו-60 בנייות בשינוי גופן (‎-0.6%‎, בתוך הרעש). לא לפתוח PR ל-load-font לבד. לא להפיל את load-hidden: הוא מוסיף ‎-84 ms‎ מעל load-font (הרבה מעל 25 ms).
+ענף (לעיון בלבד): perf/reader-font-buildwhen-load-font @ f14ef8c49, שני commits על upstream/dev e34af2750: הבדיקה 0df85051a (קובץ חדש test/text_book/view/text_book_reader_font_build_test.dart, כדי לא להתנגש בקובץ הבדיקה של load-hidden), ואחריה התיקון = בדיוק ה-diff של lib מ-c73895501 ל-62b8b87cc (‏+6 / -1).
+- מדידה: הכלי של load-hidden2 (hidden_tabs_probe.dart, htrun.sh עם HT_NOMARK=1), Linux profile על Xvfb, ספרייה v44, ‏14 טקסט + 2 PDF + חיפוש. ארבעה bundles על dev החדש: dev, ‏font (הענף), ‏h (dev + load-hidden בלבד), ‏fh (font + load-hidden). 5 ריצות לסירוגין לכל אחד, ועוד ריצה weak (‏taskset ליבה אחת).
+- font-size-up, חציון ms / בנייות: dev ‏184.6 / 37,260; font ‏183.5 / 37,200; h ‏130.2 / 30,223; fh ‏99.8 / 21,758.
+- font-size-back: dev ‏187.8; font ‏198.4; h ‏132.3; fh ‏93.7. גרירה וחזרה בזמן טאב מוסתר: dev ‏199.9 / 77,426; font ‏203.0 / 77,457; h ‏181.0 / 65,617; fh ‏107.2 / 48,612.
+- weak (ריצה אחת): up/back ‏dev 189.7/211.3; font 184.1/209.2; h 128.9/144.8; fh 94.5/104.4.
+- התשובה לשאלה: load-hidden מעל load-font: ‏183.5 → 99.8 ms (‎-84 ms‎, ‎-15,442 בנייות). load-font מעל load-hidden: ‏130.2 → 99.8 ms (‎-30 ms‎, ‎-8,465 בנייות). כלומר load-font שווה משהו רק אחרי load-hidden (כמו load-hidden2).
+- למה אין רווח לבד: בלי load-hidden כל טאב רקע עדיין מקבל UpdateFontSize מ-applyBookFontDefaults (text_book_screen.dart:432), ה-TextBookLoaded.fontSize שלו משתנה, ו-shouldRebuildReader בונה את ה-BlocConsumer, כלומר את כל הקורא, בכל מקרה. ה-buildWhen חוסך רק את הבנייה הכפולה של ה-BlocBuilder החיצוני באותו פריים. זה גם מה ש-load-hidden מצא ב-proto1-outer-buildwhen.diff ‏(37.2k).
+- ההתנגשות: load-hidden (perf/hidden-tab-font-load-hidden @ c73895501) מול #8320 ‏(636ab8ad8): CONFLICT ב-text_book_screen.dart (merge-tree). load-font מול #8320: נקי. ההמלצה: לפתור את load-hidden מעל #8320 אחרי שהוא ימוזג (או לבנות אותו מחדש על הענף של #8320), ואז load-hidden2 (= load-font) מעליו.
+- בדיקות: 41 הקבצים שמייבאים את text_book_screen / reading_screen: ענף 654 עברו / 0 נכשלו; dev ‏(40 קבצים, בלי החדש) 652 / 0. הבדיקה החדשה נכשלת על dev (Expected 0, Actual 1). analyze ו-format נקיים, ui_lint rc 0.
+- התנגשויות של הענף: merge-tree נקי מול #8318 #8309 #8306 #8156 #7528 #3036 #8320 #8120 #8307 ומול load-hidden. ל-#6220 אותן התנגשויות כמו מול dev.
+- הנתונים: wip/fix-load-font, תיקייה load-font-data (MEDIANS.txt, שורות HT של כל הלוגים, runall.sh, runh.sh, build.sh). שחזור: build.sh <worktree> (‏flutter build linux --profile -t tool/perf_probe/hidden_tabs_probe.dart), ואז runall.sh; הסיכום med.py.
+- אין הגדרה חדשה, אין pubspec, אין PR ואין תגובות. בדיקה ויזואלית לא נחוצה.
