@@ -9,3 +9,9 @@ done so far:
 - v44 facts: laaz book 5813 outgoing REFERENCE 4781 (3788 to 'רש"י על X', 3552 distinct rashi lines, 74 rashi books). Scout's 1,620/12 books was partial (probe only iterated 12 titles)
 - old test "ignores REFERENCE" came with e803ea91a (Nathaniel, 23.7) with no stated reason
 next: build libzstandard_linux_plugin.so for flutter test probe; dump map; check 200 random lines text; run 16 laaz test files branch/base
+heartbeat: 2026-12-27T08:11:35Z
+- probe (real v44 via app API): dev 0 lines; branch 3552 lines / 3788 entries (74 rashi books); merged with #8314: identical map
+- v44 REFERENCE->Rashi == v16 COMMENTARY->Rashi: 3785/3786 same (entry, rashi heRef); 1 moved to correct line, 2 extra (were REFERENCE in v16 too), both correct
+- auto text check all 3788: 3546 own line; sample 200 lines (seed 20261227): 196 right, 4 wrong line (same in v16 data)
+- tests 16 laaz files: branch 319 pass; dev+new test 318 pass 1 fail (the REFERENCE test)
+next: open-PR conflicts, analyze/format, clean branch fix/laaz-reference-links, BODY/VERDICT, real-app pictures (needs WPE setup)
