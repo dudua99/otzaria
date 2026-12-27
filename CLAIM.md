@@ -18,3 +18,4 @@ next: app tests, shrink diff, real-app Linux measurement dev vs branch normal+we
 heartbeat: 2026-12-27T05:13:05Z
 running: real-app series /home/user/w/series.sh (interleaved dev/branch, normal+weak, 4 launches a side; readerb2 scenario, --count-builds). Re-run: copy series.sh from wip/fix-btn-links4-data; worktrees = upstream/dev or branch + 'git checkout origin/perf/action-probe-btn -- tool/perf_probe integration_test' + readerb2_test.dart.
 single tries (normal, 1 launch): links submenu dev 497 ms reaction / 566 block / 72609 widgets; branch 110 / 45 / 7037 (no hack).
+heartbeat: 2026-12-27T05:28:07Z (loop)
