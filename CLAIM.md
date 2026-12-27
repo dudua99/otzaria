@@ -13,3 +13,5 @@ done so far:
 next(old): exempt those too, fresh sample 2 of 200 from the remaining set; then Kotlin patch 0004 + tests, jvmTest
 next: jvmTest (/tmp/w/run1.sh, then full :sefariasqlite:jvmTest base libb-base + branch via h/gt.sh), harness kotlin-out -> regate with exemptions, BODY/VERDICT
 heartbeat: 2026-12-27T08:06:33Z
+
+done: prbody/lib8166d-fix 8213186 (NOT READY, COORDINATOR DECISION: quality bar leaves gate ~ Gur Aryeh only; report example Ibn Ezra Exodus 16:31 not fixed)
