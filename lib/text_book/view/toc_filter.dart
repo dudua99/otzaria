@@ -16,12 +16,18 @@ List<TocEntry> filterTocEntriesForSearch(
   final dafQueryKey = rawQuery.contains('.') || rawQuery.contains(':')
       ? null
       : _amudQueryKey(query);
+  // פסיק מפריד בין כותרת לתת-כותרת ("כא, ב"), כמו בהפניות של איתור המקורות.
+  final parts = [
+    for (final part in rawQuery.split(','))
+      if (normalizeFindQuery(part) case final p when p.isNotEmpty) ' $p ',
+  ];
 
   return [
     for (final entry in _filterEntries(
       entries,
       query,
       dafQueryKey: dafQueryKey,
+      parts: parts.length > 1 ? parts : const [],
       skipFirst: true,
     ))
       entry.toTocEntry(null),
@@ -38,6 +44,10 @@ final _amudQueryPattern = RegExp(r'^(?:דף )?([א-ת]{1,4}) (?:ע|עמוד )?([
 /// הטקסט שלפיו נקבעת ההתאמה.
 String _matchText(TocEntry entry) =>
     _matchTextCache[entry] ??= normalizeFindText(entry.text);
+
+/// האם [part] (מרופד ברווחים) מופיע בכותרת כמילים שלמות: "כא" אינו "קכא".
+bool _hasWords(TocEntry entry, String part) =>
+    ' ${_matchText(entry)} '.contains(part);
 
 int? _amudQueryKey(String query) {
   final match = _amudQueryPattern.firstMatch(query);
@@ -105,6 +115,8 @@ List<_RetainedEntry> _filterEntries(
   List<TocEntry> entries,
   String query, {
   int? dafQueryKey,
+  List<String> parts = const [],
+  int matchedParts = 0,
   bool skipFirst = false,
 }) {
   List<_RetainedEntry>? kept;
@@ -117,13 +129,22 @@ List<_RetainedEntry> _filterEntries(
           normalizedQuery: query,
           normalizedPrimaryText: _matchText(entry),
         );
+    // החלקים שלפני האחרון מותאמים לאבות לפי הסדר, והאחרון לכותרת עצמה.
+    final last = parts.length - 1;
+    final chainMatches =
+        !isTitle && matchedParts == last && _hasWords(entry, parts[last]);
     final selfMatches =
         literalMatches ||
+        chainMatches ||
         (!isTitle && dafQueryKey != null && _dafTitleKey(entry) == dafQueryKey);
     final children = _filterEntries(
       entry.children,
       query,
       dafQueryKey: dafQueryKey,
+      parts: parts,
+      matchedParts: matchedParts < last && _hasWords(entry, parts[matchedParts])
+          ? matchedParts + 1
+          : matchedParts,
     );
     if (!selfMatches && children.isEmpty) continue;
 
