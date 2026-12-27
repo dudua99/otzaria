@@ -28,3 +28,4 @@ running: related tests on base, then test/text_book on branch and base (logs /tm
 next: write prbody/8327-fix (BODY.md + VERDICT.md)
 heartbeat: 2026-12-27T12:34:23Z full test/text_book running (branch ~2650 tests so far), BODY drafted; next: counts -> prbody/8327-fix
 heartbeat: 2026-12-27T12:50:21Z branch test/text_book 4165 pass ~1 skip 0 fail; base run in progress
+done: prbody/8327-fix d5ad050fe (READY, branch fix/toc-filter-heading-chain-8327 c390dc332) 2026-12-27T12:53:32Z
