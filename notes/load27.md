@@ -20,3 +20,14 @@ Then implement the best 1-2 of the unit on one branch, a test that COUNTS. The r
 - load-tools: calendar, tools, notes, printing, settings: what is loaded when the tool is only registered but not opened.
 - load-db: the SQL itself. Every statement of lib/ (grep) with EXPLAIN QUERY PLAN on v44: full scans, temp b-trees, missing index, SELECT of unused columns, N+1. A missing index that belongs to the library build = a patch note for SeforimLibrary, with the size it adds.
 The plugins part and the Windows-only part are measured by the coordinator.
+
+## Measured on Windows (coordinator, 27.12, profile build, clean profile, library v44). Do not measure again, start from here
+- At rest, nothing updating: 0 frames in 4 s. No endless animation. Timers at rest: SessionContextSnapshot every 3 s (0.7 ms), nothing else worth touching.
+- First launch: 102 delta manifests downloaded one after the other (37 s) although the library was already the latest; the start of indexing waits for it. FIXED: otzaria_library_updater#62; the app part (pass the local version, new pin) = row upd62-app after the merge. load-net: do not work on it.
+
+## load-links - the links of Genesis (first unit of this round)
+- Opening Genesis writes "Slow book links read" again and again: lines 2-62 = 2.7 s, lines 0-215 = 2.2 s, the same 0-215 again 3 s later = 2.3 s, all in the read worker (so every other read of the app waits behind it).
+- Forward links are cheap (30-50 ms). The cost is `_loadInverseSourceRows`: 17,800 incoming links for 61 lines, 31,400 for 216 lines, 85% of them LINKER; each one joined to line, book, range, anchor, then copied to the UI isolate and turned into Link objects.
+- Questions, in this order: (1) who uses the incoming rows when the links pane is closed and no word is clicked (marks in the text? counters? the context menu?). Every reader by file:line. (2) Why the same window is read twice, and why 2-62 and then 0-215. (3) Does the first text of the book wait for it (settleInitialWait)? How long until the text is shown and until the marks are shown? (4) Memory of 31,000 Link objects, and what is released when the tab is hidden.
+- Directions: read the incoming rows only when something shows them; per line and not per window; a count instead of rows; a lighter first query (id, line) and details on demand; no second read of the same window. The result on screen must be the same. Check also Berakhot, Shabbat, Orach Chayim, Psalms (heavy incoming) and a book without incoming links.
+- Coordinate with btn-links3 / btn-links4 (the submenu "קישורים"): read their branch first, no conflict.
