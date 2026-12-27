@@ -22,3 +22,4 @@ done so far:
 running: harness author set (q_all 6515) dev vs qa-fix, and my set on qa-fix; outputs /root/qaw/outA_*.tsv out_qa2.tsv
 next: compare, related suites (-j 1) branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, push to fix branch, prbody/re8297-qa
 heartbeat: 2026-12-27T02:57:34Z (loop)
+heartbeat: 2026-12-27T03:03:00Z running related suites branch(/root/qa ad12fa083) vs base(/root/base dev e0da4da24): flutter test --no-pub -j 1 $(cat tests.txt) (165 entries: test/find_ref + files importing find_ref_*/seforim_repository), logs /root/qaw/suite_*.log; harness after fix: author set 6483 same/32 add (= author), mine 2544 same/97 add, only the false hit removed
