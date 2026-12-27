@@ -1,0 +1,62 @@
+diff --git a/lib/text_book/bloc/text_book_bloc.dart b/lib/text_book/bloc/text_book_bloc.dart
+index 1f397c970..90600d061 100644
+--- a/lib/text_book/bloc/text_book_bloc.dart
++++ b/lib/text_book/bloc/text_book_bloc.dart
+@@ -1459,6 +1459,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+       }
+ 
+       _pendingOpeningCommentators = null;
++      debugPrint('[T8253] ${DateTime.now().millisecondsSinceEpoch} emitLoaded awaiting=${loadedState.awaitingInitialLinks} anchorReady=${readyAnchorLines?.length}');
+       emit(loadedState);
+       _openAttempt?.finish(BookOpenOutcome.loaded);
+       // מיקום שפורסם לפני הטעינה (ניווט לטאב באמצע LoadContent) לא שודר.
+@@ -3632,6 +3633,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+       return;
+     }
+     _initialLinksWaitTimer?.cancel();
++    debugPrint('[T8253] ${DateTime.now().millisecondsSinceEpoch} settledEvent sig=${signature != null}');
+     emit(current.copyWith(awaitingInitialLinks: false));
+   }
+ 
+@@ -3730,6 +3732,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+       }
+       add(const SetLinksLoading(true));
+ 
++      debugPrint('[T8253] ${DateTime.now().millisecondsSinceEpoch} linksStart resolved=$openingSelectionResolved targets=${targetBookTitles?.length} win=${window.start}-${window.end}');
+       final links = await repository.getBookLinksInRange(
+         book,
+         startIndex: window.start,
+@@ -3737,6 +3740,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+         targetBookTitles: targetBookTitles,
+       );
+ 
++      debugPrint('[T8253] ${DateTime.now().millisecondsSinceEpoch} linksDone n=${links.length}');
+       if (loadGeneration != _linksLoadGeneration) return;
+       if (isClosed || state is! TextBookLoaded) return;
+       final currentState = state as TextBookLoaded;
+@@ -3937,6 +3941,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+             currentState.awaitingInitialLinks && !settlesInitialWait,
+       ),
+     );
++    debugPrint('[T8253] ${DateTime.now().millisecondsSinceEpoch} applyLinks settles=$settlesInitialWait n=${processedLinks.links.length}');
+     if (settlesInitialWait) _initialLinksWaitTimer?.cancel();
+ 
+     // טעינת דורות הספרים מראש למטמון, כדי שתפריט ההקשר יוכל למיין סינכרונית.
+@@ -3980,6 +3985,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+     UpdateAvailableCommentators event,
+     Emitter<TextBookState> emit,
+   ) {
++    debugPrint('[T8253] ${DateTime.now().millisecondsSinceEpoch} updateAvailableCommentators restored=${event.restoredSelection?.length}');
+     if (state is TextBookLoaded) {
+       final currentState = state as TextBookLoaded;
+ 
+@@ -4162,7 +4168,9 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+       final sortOrder = BookSortOrder.fromName(
+         Settings.getValue<String>(SettingsRepository.keyBookSortOrder),
+       );
++      debugPrint('[T8253] ${DateTime.now().millisecondsSinceEpoch} commentatorsStart');
+       final detailed = await repository.getCommentatorsDetailed(book);
++      debugPrint('[T8253] ${DateTime.now().millisecondsSinceEpoch} commentatorsDetailed n=${detailed.commentators.length}');
+       final commentatorsData = (
+         all: [for (final item in detailed.commentators) item.title],
+         rare: detailed.rare,

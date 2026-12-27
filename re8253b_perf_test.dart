@@ -98,8 +98,7 @@ Future<void> _waitUntil(WidgetTester tester, bool Function() ok,
       if (y >= 0 && y < h && plain.trim().length >= 20) {
         n++;
         // "(ב) ג אסור" — a marker letter right after the seif number.
-        if (RegExp(r'^\([א-ת]+\)\s*:?\s*[א-ת]{1,2}\s').hasMatch(plain.trim()) &&
-            !plain.trim().startsWith(RegExp(r'^\([א-ת]+\)\s*:?\s*אסור'))) {
+        if (RegExp(r'^\(ב\)\s*:?\s*ג\s').hasMatch(plain.trim())) {
           marked = true;
         }
       }
@@ -209,6 +208,10 @@ Future<void> _cpuReport(String name, int fromMicros, int toMicros) async {
       buf.writeln('${e.value}\t${nameOf(e.key)}');
     }
     File('$_out/cpu_${_phase}_$name.txt').writeAsStringSync(buf.toString());
+    File('$_out/stacks_${_phase}_$name.json').writeAsStringSync(jsonEncode([
+      for (final sm in list)
+        [for (final i in (sm.stack ?? const <int>[])) nameOf(i)],
+    ]));
   } catch (e) {
     _note('[$name] cpu failed: $e');
   }
