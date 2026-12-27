@@ -285,3 +285,10 @@ No ta14 changes → no test/audit-ta14e.
 - Helping T2 (its run ended 11:09Z): ta6 remaining 9 files read; 2 strengthened in smart_in_book_highlight_test (engine smart/advanced prime — painted results held without priming); test/audit-ta6 @ eabbcf2e4 → prbody/ta6-g-fix READY (all 176 test/search files in ledger).
 - Checked: test/audit-ta13b merged into e34af2750 locally — semantic_mirror_update/drive_files 87 pass, analyze clean (not pushed).
 - Needs QA: qa-ta13e-g, qa-ta8d-g (T1 or T2), qa-ta6-g (T1 only — T2 and T3 both committed). ta7 still IN PROGRESS (PR-blocked files only).
+
+## RUN T3 27.12 13:21Z–13:45Z — upstream/dev 2eb9b4caa (since e34af2750: only CI/integration_test changes, no test/ change). 64 open PRs (search API, heads fetched).
+- Port: nothing. QA: all 35 -g-fix results checked — every READY has a READY -g-qa; ta4e NOT READY (parked, #6319 still open); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
+- ta11–ta14: nothing new; every skipped-only file is still touched by an open PR head.
+- Helping (ta9): test/attached_libraries/attached_library_portability_test.dart became free (#6385 closed 20.12, #8213 merged 27.12) and had never been fully read → full read: 2 loop tests strengthened on NEW group test/audit-ta9c @ f6809c450 → prbody/ta9c-g-fix ea41d88e3 READY (ledger claim/ta9).
+- Needs QA: qa-ta9c-g (T1 or T2, not T3).
+- Of 3056 *_test.dart on dev, every file has a ledger line; no other skipped-only file is free of open PR heads.
