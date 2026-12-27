@@ -19,7 +19,7 @@ def clean(s):
     s=re.sub(r'[\u0591-\u05C7]','',s)
     return s
 def words(s): return [w.translate(FIN) for w in re.findall(r'[א-ת]+',s)]
-RH=re.compile(r'^\s*[\[(]\s*([א-ת"\'״׳]{1,5})\s*[-–־]\s*([א-ת"\'״׳]{1,5})\s*[\])]')
+RH=re.compile(r'^\s*(?:השאלות\s*:?\s*|\[הערה\s*:\s*)?[\[(]\s*([א-ת"\'״׳]{1,5})\s*[-–־]\s*([א-ת"\'״׳]{1,5})\s*[\])]')
 def rng(b):
     m=re.match(r'(.*) (\d+):(\d+)(?:-(\d+))?$',b); return m[1],int(m[2]),int(m[3]),int(m[4] or m[3])
 vcache={}

@@ -1,15 +1,33 @@
-From a77ad0ac4f67ab768b35ac1aec3c407b975fe5c9 Mon Sep 17 00:00:00 2001
+From f515facaea116a58239d7ca2001ebbf8a9703a89 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
-Date: Sun, 27 Dec 2026 06:22:46 +0000
-Subject: [PATCH 3/3] wip 8166c
+Date: Sun, 27 Dec 2026 06:31:46 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90:=20=D7=9E?=
+ =?UTF-8?q?=D7=A4=D7=A8=D7=A9=20=D7=AA=D7=A0"=D7=9A=20=D7=A0=D7=A9=D7=90?=
+ =?UTF-8?q?=D7=A8=20=D7=A4=D7=99=D7=A8=D7=95=D7=A9=20=D7=A2=D7=9C=20=D7=A4?=
+ =?UTF-8?q?=D7=A1=D7=95=D7=A7=20=D7=A9=D7=94=D7=98=D7=A7=D7=A1=D7=98=20?=
+ =?UTF-8?q?=D7=A9=D7=9C=D7=95=20=D7=9E=D7=A6=D7=99=D7=91=20=D7=90=D7=95?=
+ =?UTF-8?q?=D7=AA=D7=95=20=D7=A2=D7=9C=D7=99=D7=95=20(Otzaria/otzaria#8166?=
+ =?UTF-8?q?)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+כשיש ספק, הקטע נשאר פירוש. אחרי הסריקה המוקדמת, לכל שורה ריקה שהשער של
+הפסוקים היה מוריד, קוראים את שורת הקטע ואת הפסוקים, ומוסיפים בית כשהטקסט
+מציב את הקטע גם על הפסוק הזה:
+- כותרת טווח בראש הקטע: «(יד-טו)», «[ח-ט]», «השאלות (יד-טז)» של המלבי"ם
+  (75 שורות בייצוא 2026-12-17, למשל רמב"ן בראשית ז, ח «[ח-ט]»).
+- פסוק בין שני בתים (ספורנו בראשית א, ז עם בתים ז ו-ט: פסוק ח).
+- פסוק שצמוד לרצף של בתים (רמב"ן שמות ט, יח-יט: «הירא את דבר ה'», פסוק כ).
+- הד"ה נמצא בפסוק המורד ולא בבית (אבן עזרא ויקרא ד, כח «וטעם ונסלח לו»: פסוק כו).
+נקראות רק השורות של שורות שהשער היה מוריד (כ-5,800 בייצוא).
 ---
- .../sefariasqlite/SefariaLinksImporter.kt     | 172 +++++++++++++++++-
- .../SefariaTanakhVerseCitationTest.kt         | 131 ++++++++++++-
- 2 files changed, 295 insertions(+), 8 deletions(-)
+ .../sefariasqlite/SefariaLinksImporter.kt     | 171 +++++++++++++++++-
+ .../SefariaTanakhVerseCitationTest.kt         | 163 ++++++++++++++++-
+ 2 files changed, 326 insertions(+), 8 deletions(-)
 
 diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
-index d1cb5f8b..a1cd69ae 100644
+index d1cb5f8b..ec92a7a4 100644
 --- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
 +++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
 @@ -253,9 +253,11 @@ internal class SefariaLinksImporter(
@@ -51,7 +69,7 @@ index d1cb5f8b..a1cd69ae 100644
          TypedCommentaryEvidence(
              dafAlignedPairs = aligned,
              mishnah = MishnahCommentaryEvidence(mishnahAligned, mishnahHomes),
-@@ -363,6 +373,54 @@ internal class SefariaLinksImporter(
+@@ -363,6 +373,53 @@ internal class SefariaLinksImporter(
          )
      }
  
@@ -89,24 +107,23 @@ index d1cb5f8b..a1cd69ae 100644
 +            repository.getLinesByIds(chunk).forEach { content[it.id] = it.content }
 +        }
 +        val verseWords = HashMap<String, List<String>>()
-+        var kept = 0
-+        for ((dep, base) in candidates) {
-+            val comment = idByRef[dep]?.let(content::get) ?: continue
++        // Every row is judged by the typed homes alone; the homes are added afterwards.
++        val added = candidates.mapNotNull { (dep, base) ->
++            val comment = idByRef[dep]?.let(content::get) ?: return@mapNotNull null
 +            val title = base.trim().substringBeforeLast(' ')
-+            val home = tanakhTextHome(base, seifHomes[dep].orEmpty(), comment) { chapter, verse ->
++            tanakhTextHome(base, seifHomes[dep].orEmpty(), comment) { chapter, verse ->
 +                val ref = "$title $chapter:$verse"
 +                verseWords.getOrPut(ref) { idByRef[ref]?.let(content::get)?.let(::verseTextWords).orEmpty() }
-+            } ?: continue
-+            seifHomes.addHome(dep, home)
-+            kept++
++            }?.let { dep to it }
 +        }
-+        return kept
++        for ((dep, home) in added) seifHomes.addHome(dep, home)
++        return added.size
 +    }
 +
      private suspend fun insertSuppressedSides(accumulator: LinkSuppressionAccumulator) {
          val result = accumulator.drainSuppressed(SefariaImportTuning.LINK_BATCH_SIZE) {
              repository.insertLinkSuppressedSidesBatch(it)
-@@ -1760,8 +1818,112 @@ internal fun isSameChapterMishnahCitation(
+@@ -1760,8 +1817,112 @@ internal fun isSameChapterMishnahCitation(
      return segmentAligned && segments.first == segments.last && depSegment != segments.first
  }
  
@@ -152,7 +169,7 @@ index d1cb5f8b..a1cd69ae 100644
 +    val (chapter, verses) = chapterSegmentRange(baseRef) ?: return null
 +    val homeVerses = homeVersesInChapter(homes, title, chapter)
 +    val text = plainHebrew(comment)
-+    // «(יד-טו)» / «[ח-ט]»: the comment heads itself with the verses it expounds.
++    // «(יד-טו)» / «[ח-ט]» / Malbim's «השאלות (יד-טז)»: the comment heads itself with the verses it expounds.
 +    RANGE_HEADING_REGEX.find(text)?.let { match ->
 +        val first = HEBREW_VERSE_NUMBERS[match.groupValues[1].filter { it !in "\"'״׳" }]
 +        val last = HEBREW_VERSE_NUMBERS[match.groupValues[2].filter { it !in "\"'״׳" }]
@@ -206,7 +223,7 @@ index d1cb5f8b..a1cd69ae 100644
 +private val HTML_TAG_REGEX = Regex("<[^>]+>")
 +private val HEBREW_POINTS_REGEX = Regex("[\u0591-\u05C7]")
 +private val HEBREW_WORD_REGEX = Regex("[א-ת]+")
-+private val RANGE_HEADING_REGEX = Regex("^\\s*[\\[(]\\s*([א-ת\"'״׳]{1,5})\\s*[-–־]\\s*([א-ת\"'״׳]{1,5})\\s*[\\])]")
++private val RANGE_HEADING_REGEX = Regex("^\\s*(?:השאלות\\s*:?\\s*|\\[הערה\\s*:\\s*)?[\\[(]\\s*([א-ת\"'״׳]{1,5})\\s*[-–־]\\s*([א-ת\"'״׳]{1,5})\\s*[\\])]")
 +private val LEADING_MARK_REGEX = Regex("^\\s*[\\[(][^\\])]{1,12}[\\])]\\s*")
 +private val DIBUR_END_REGEX = Regex("[.:–,]| - ")
 +private val FINAL_LETTERS = mapOf('ך' to 'כ', 'ם' to 'מ', 'ן' to 'נ', 'ף' to 'פ', 'ץ' to 'צ')
@@ -221,7 +238,7 @@ index d1cb5f8b..a1cd69ae 100644
      val chapter = match.groupValues[1].toIntOrNull() ?: return null
      val first = match.groupValues[2].toIntOrNull() ?: return null
 diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt
-index f0af4081..dbff18d8 100644
+index f0af4081..d9ccb61d 100644
 --- a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt
 +++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaTanakhVerseCitationTest.kt
 @@ -15,6 +15,8 @@ import org.junit.Test
@@ -233,13 +250,13 @@ index f0af4081..dbff18d8 100644
  import kotlin.test.assertTrue
  
  // Otzaria/otzaria#8166 (#1509): blank rows from a Tanakh comment to other verses of its
-@@ -91,6 +93,122 @@ class SefariaTanakhVerseCitationTest {
+@@ -91,6 +93,154 @@ class SefariaTanakhVerseCitationTest {
          assertFalse(isTanakhBaseText(null))
      }
  
 +    // Otzaria/otzaria#8166 QA: when in doubt the comment stays commentary. Every comment of the
-+    // 2026-12-17 export that heads itself with a verse range («(יד-טו)», «[ח-ט]») over a verse its
-+    // typed rows leave out keeps that verse.
++    // 2026-12-17 export that heads itself with a verse range («(יד-טו)», «[ח-ט]», «השאלות (יד-טז)»)
++    // over a verse its typed rows leave out keeps that verse: the 50 rows the QA found, and 25 more.
 +    private class Case(val comment: String, val cited: String, val homes: Set<String>, val opening: String)
 +
 +    private val rangeHeadings = listOf(
@@ -253,6 +270,7 @@ index f0af4081..dbff18d8 100644
 +        Case("Malbim Beur Hamilot on Psalms 62:12:1", "Psalms 62:13", setOf("Psalms 62:12"), "(יב-יג) ולך ה'. אלהים מדת הדין לרשעים בע"),
 +        Case("Malbim Beur Hamilot on Psalms 81:15:1", "Psalms 81:16", setOf("Psalms 81:15"), "(טו-טז) אויביהם צריהם, משנאי ה'. בארתי ל"),
 +        Case("Malbim Beur Hamilot on Psalms 85:12:1", "Psalms 85:13", setOf("Psalms 85:12"), "(יב-יג) תצמח. תחלת הצמיחה, ותתן יבולה הו"),
++        Case("Malbim on Nehemiah 2:12:1", "Nehemiah 2:18", setOf("Nehemiah 2:12"), "השאלות:(יב - יח) מדוע לא הגיד לאדם מה שר"),
 +        Case("Malbim on Psalms 106:32:1", "Psalms 106:33", setOf("Psalms 106:32"), "(לב-לג) ויקציפו, ע\"י שהקציפו על מי מריבה"),
 +        Case("Malbim on Psalms 107:31:1", "Psalms 107:32", setOf("Psalms 107:31"), "(לא-לב) יודו, וירוממוהו, כי בהגיעם לארצם"),
 +        Case("Malbim on Psalms 81:12:1", "Psalms 81:13", setOf("Psalms 81:12"), "(יב-יג) ולא, אבל ע\"י שישראל לא שמע לקולי"),
@@ -268,6 +286,12 @@ index f0af4081..dbff18d8 100644
 +        Case("Abarbanel on II Samuel 4:5:1", "II Samuel 4:6", setOf("II Samuel 4:5"), "(ה-ו) ולפי הפירוש הראשון יאמר שבאו האנשי"),
 +        Case("Abarbanel on II Samuel 4:9:1", "II Samuel 4:10", setOf("II Samuel 4:9"), "(ט-י) וזכר שדוד חרה אפו בראותו המרי והקש"),
 +        Case("Abarbanel on Judges 11:36:1", "Judges 11:37", setOf("Judges 11:36"), "(לו-לז) והיא השיבתהו שיקים נדרו, אך בקשה"),
++        Case("Malbim on Daniel 2:4:1", "Daniel 2:6", setOf("Daniel 2:4"), "השאלות:(ד - ח) מ\"ש חלמא אמר, הוא דברי סכ"),
++        Case("Malbim on Daniel 2:8:1", "Daniel 2:9", setOf("Daniel 2:8"), "השאלות:(ח - ט) מ\"ש די עדנא אתם זבנין, וכ"),
++        Case("Malbim on Daniel 3:8:1", "Daniel 3:12", setOf("Daniel 3:8"), "השאלות:(ח - יב) מ\"ש שאכלו קורציהן די יהו"),
++        Case("Malbim on Daniel 3:2:1", "Daniel 3:3", setOf("Daniel 3:2"), "השאלות:(ב - ז) מן הפקודה נראה שלא אסף רק"),
++        Case("Malbim on Daniel 3:2:1", "Daniel 3:7", setOf("Daniel 3:2"), "השאלות:(ב - ז) מן הפקודה נראה שלא אסף רק"),
++        Case("Malbim on Daniel 9:7:1", "Daniel 9:9", setOf("Daniel 9:7"), "השאלות:(ז - ט) כפל לנו בושת הפנים וכל הל"),
 +        Case("Ramban on Genesis 7:18:1", "Genesis 7:19", setOf("Genesis 7:18"), "[יח-יט] וטעם ויגברו המים והמים גברו, שנת"),
 +        Case("Ramban on Genesis 7:8:1", "Genesis 7:9", setOf("Genesis 7:8"), "[ח-ט] מן הבהמה הטהורה ומן הבהמה אשר איננ"),
 +        Case("Malbim on Hosea 6:7:1", "Hosea 6:8", setOf("Hosea 6:7"), "(ז-ח) והמה עתה יספר החוזה באיזה אופן נהר"),
@@ -276,6 +300,15 @@ index f0af4081..dbff18d8 100644
 +        Case("Malbim on I Kings 2:15:1", "I Kings 2:22", setOf("I Kings 2:15"), "(טו-כב) השאלות: איך הסכיל אדוניה לדבר כד"),
 +        Case("Malbim on I Kings 5:1:1", "I Kings 5:7", setOf("I Kings 5:1"), "(א-ח) השאלות: לפי הסדר הי\"ל לסדר תחלה וי"),
 +        Case("Malbim on I Kings 7:15:1", "I Kings 7:19", setOf("I Kings 7:15"), "(טו-כב) השאלות: בכאן אמר שהיה גובהן י\"ח "),
++        Case("Malbim on I Samuel 10:11:1", "I Samuel 10:12", setOf("I Samuel 10:11"), "השאלות (יא-יב) מה היה הוכוח בין העם ובין"),
++        Case("Malbim on I Samuel 13:6:1", "I Samuel 13:7", setOf("I Samuel 13:6"), "השאלות (ו-ז) תחלה אמר שישראל צעקו אחרי ש"),
++        Case("Malbim on I Samuel 14:13:1", "I Samuel 14:15", setOf("I Samuel 14:13"), "השאלות (יג-טו) הלא אנשי המצבה ראו שהם שנ"),
++        Case("Malbim on I Samuel 14:1:1", "I Samuel 14:3", setOf("I Samuel 14:1"), "השאלות (א-ז) למה אמר בפסוק א' לכה ונעברה"),
++        Case("Malbim on I Samuel 14:1:1", "I Samuel 14:6", setOf("I Samuel 14:1"), "השאלות (א-ז) למה אמר בפסוק א' לכה ונעברה"),
++        Case("Malbim on I Samuel 18:14:1", "I Samuel 18:15", setOf("I Samuel 18:14"), "השאלות (יד-טז) מ\"ש שדוד השכיל ויגר מפניו"),
++        Case("Malbim on I Samuel 20:14:1", "I Samuel 20:16", setOf("I Samuel 20:14"), "השאלות (יד-טז) באו פה חמשה שלילות באין מ"),
++        Case("Malbim on I Samuel 2:31:1", "I Samuel 2:32", setOf("I Samuel 2:31"), "השאלות (לא-לג) למה כפל מהיות זקן בביתך, "),
++        Case("Malbim on I Samuel 9:15:1", "I Samuel 9:16", setOf("I Samuel 9:15"), "השאלות (טו-טז) מה זה שכפל כי ראיתי את עמ"),
 +        Case("Malbim on II Kings 13:10:1", "II Kings 13:14", setOf("II Kings 13:10"), "(י-יד) השאלות: לפי החשבון מלך בשנת הארבע"),
 +        Case("Malbim on II Kings 5:5:1", "II Kings 5:6", setOf("II Kings 5:5"), "(ה-ו) השאלות: למה שלח אל המלך, היה לו לש"),
 +        Case("Malbim on II Kings 6:8:1", "II Kings 6:9", setOf("II Kings 6:8"), "(ח-ט) ומלך ארם ספר עוד מגדולת אלישע דברי"),
@@ -286,6 +319,7 @@ index f0af4081..dbff18d8 100644
 +        Case("Imrei Da'at on Proverbs 16:16:1", "Proverbs 16:19", setOf("Proverbs 16:16"), "[טז-יט] קנה חכמה וכו׳. מסלת ישרים וכו׳. "),
 +        Case("Imrei Da'at on Proverbs 20:18:1", "Proverbs 20:21", setOf("Proverbs 20:18"), "[יח-כא] מחשבות בעצה וכו'. גולה סוד וכו׳."),
 +        Case("Imrei Da'at on Proverbs 28:26:1", "Proverbs 28:28", setOf("Proverbs 28:26"), "[כו-כח] בקום רשעים. כשרשעים יהיה להם כח "),
++        Case("Malbim on Isaiah 36:4:2", "Isaiah 36:5", setOf("Isaiah 36:4"), "[הערה: (ד'-י\"א) מה הבטחון אשר בטח חזקיהו"),
 +        Case("Malbim Beur Hamilot on Jeremiah 10:2:1", "Jeremiah 10:3", setOf("Jeremiah 10:2"), "(ב-ג) אל דרך הגוים. חקות העמים עם חשוב מ"),
 +        Case("Malbim on Jeremiah 26:22:1", "Jeremiah 26:23", setOf("Jeremiah 26:22"), "(כב-כג) וישלח המלך ויבאהו ממצרים, והלא ה"),
 +        Case("Malbim on Jeremiah 29:16:1", "Jeremiah 29:17", setOf("Jeremiah 29:16"), "(טז-יז) כי כה אמר ה' שלא לבד שלא ישובו ב"),
@@ -293,17 +327,32 @@ index f0af4081..dbff18d8 100644
 +        Case("Malbim on Jeremiah 33:4:1", "Jeremiah 33:5", setOf("Jeremiah 33:4"), "(ד-ה) אל הסוללות ואל החרב באים להלחם ר\"ל"),
 +        Case("Tikvat Enosh on Job 4:1:1", "Job 4:2", setOf("Job 4:1"), "[א-ד] והשיב לו אליפז התמני כי הי׳ הראשון"),
 +        Case("Malbim Beur Hamilot on Job 4:3:1", "Job 4:4", setOf("Job 4:3"), "(ג-ד) ידים רפות תחזק. וברכים כרעות תאמץ."),
++        Case("Malbim on Joshua 10:15:1", "Joshua 10:21", setOf("Joshua 10:15"), "השאלות(טו - כא) פה אמר ששב לגלגל ובפסוק "),
++        Case("Malbim on Joshua 3:9:1", "Joshua 3:12", setOf("Joshua 3:9"), "השאלות(י - יג) מ\"ש בזאת תדעון, אם מוסב ע"),
++        Case("Malbim on Joshua 6:16:1", "Joshua 6:20", setOf("Joshua 6:16"), "השאלות(טז - כ) מ\"ש תקעו הכהנים ויאמר יהו"),
++        Case("Malbim on Joshua 6:22:1", "Joshua 6:25", setOf("Joshua 6:22"), "השאלות(כב - כה) למרגלים אמר שיחיו את רחב"),
++        Case("Malbim on Judges 18:15:1", "Judges 18:20", setOf("Judges 18:15"), "השאלות(טו - כ) למה כפל ויבואו בית הנער ו"),
++        Case("Malbim on Judges 20:18:1", "Judges 20:22", setOf("Judges 20:18"), "השאלות(יח - כט) למה נגפו ישראל שתי פעמים"),
++        Case("Malbim on Judges 20:18:1", "Judges 20:27-28", setOf("Judges 20:18"), "השאלות(יח - כט) למה נגפו ישראל שתי פעמים"),
++        Case("Malbim on Judges 8:5:1", "Judges 8:15", setOf("Judges 8:5"), "השאלות(ה-יז) הוא דבר לאנשי סכות ומדוע ענ"),
 +    )
 +
 +    @Test
 +    fun aRangeHeadingKeepsEveryVerseOfItsRange() {
-+        assertEquals(50, rangeHeadings.size)
++        assertEquals(75, rangeHeadings.size)
 +        for (case in rangeHeadings) {
 +            val home = tanakhTextHome(case.cited, case.homes, case.opening) { _, _ -> emptyList() }
 +            assertNotNull(home, case.comment)
 +            assertEquals(ConnectionType.COMMENTARY,
 +                infer(case.comment, case.cited, verseHomes = mapOf(case.comment to case.homes + home)), case.comment)
 +        }
++        // Malbim's questions on a passage, and a note over a range.
++        assertEquals("I Samuel 18:14-16", tanakhTextHome("I Samuel 18:15", setOf("I Samuel 18:14"),
++            "השאלות (יד-טז) מ\"ש שדוד השכיל ויגר מפניו") { _, _ -> emptyList() })
++        assertEquals("Daniel 2:4-8", tanakhTextHome("Daniel 2:6", setOf("Daniel 2:4"),
++            "השאלות:(ד - ח) מ\"ש חלמא אמר") { _, _ -> emptyList() })
++        assertEquals("Isaiah 36:4-11", tanakhTextHome("Isaiah 36:5", setOf("Isaiah 36:4"),
++            "[הערה: (ד'-י\"א) מה הבטחון אשר בטח חזקיהו") { _, _ -> emptyList() })
 +        assertEquals("Exodus 16:4-6", tanakhTextHome("Exodus 16:6", setOf("Exodus 16:4"), "<b>(ד-ו)</b> הנני") { _, _ -> emptyList() })
 +        // A heading that does not reach the cited verse is no reason to keep it.
 +        assertNull(tanakhTextHome("Exodus 16:9", setOf("Exodus 16:4"), "(ד-ו) הנני") { _, _ -> emptyList() })
@@ -356,7 +405,7 @@ index f0af4081..dbff18d8 100644
      @Test
      fun csvPreScanAndDatabaseInsertionDemoteTheCitedVerses() = runBlocking {
          val root = Files.createTempDirectory("seforim-verse-citation")
-@@ -100,12 +218,15 @@ class SefariaTanakhVerseCitationTest {
+@@ -100,12 +250,15 @@ class SefariaTanakhVerseCitationTest {
              val links = Files.createDirectories(root.resolve("links"))
              // Split the home and the citations across files, with both column orientations.
              Files.writeString(links.resolve("homes.csv"),
@@ -374,7 +423,7 @@ index f0af4081..dbff18d8 100644
  
              val driver = JdbcSqliteDriver("jdbc:sqlite::memory:")
              SeforimDb.Schema.create(driver)
-@@ -129,10 +250,12 @@ class SefariaTanakhVerseCitationTest {
+@@ -129,10 +282,12 @@ class SefariaTanakhVerseCitationTest {
                      RefEntry("$base 16:31", "טז, לא", base, 4),
                      RefEntry("$comment 16:31:1", "טז, לא, א", comment, 1),
                      RefEntry("$comment 16:32:1", "טז, לב, א", comment, 2),
@@ -388,7 +437,7 @@ index f0af4081..dbff18d8 100644
                  }
                  repo.insertLinesBatch(lines)
                  SefariaLinksImporter(repo, IdAllocatorBindings(InMemoryIdAllocator.load(path = null), repo),
-@@ -158,6 +281,8 @@ class SefariaTanakhVerseCitationTest {
+@@ -158,6 +313,8 @@ class SefariaTanakhVerseCitationTest {
                  assertEquals("COMMENTARY", types[3L to 5L])
                  // No typed row for 16:32:1: its blank row is left as it was.
                  assertEquals("COMMENTARY", types[2L to 6L])

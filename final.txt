@@ -1,0 +1,34 @@
+final demoted v44 COMMENTARY links 5574 comment lines 4124 books 162 rows 5601
+lib8166 (QA count) links 5682 kept back 108
+by commentator:
+  Ramban	1702
+  Rashi	647
+  Gur Aryeh	578
+  Or HaChaim	560
+  Ibn Ezra	469
+  Malbim	399
+  Radak	266
+  Kli Yakar	192
+  Abarbanel	160
+  Rashbam	150
+  Sforno	146
+  Haamek Davar	135
+  Da'at Zekenim	107
+  Malbim Beur Hamilot	20
+  David Zvi Hoffmann	18
+  Metzudat David	16
+  Kitzur Ba'al HaTurim	11
+  Nachal Eshkol	9
+  Ezra ben Solomon	9
+  Ibn Ezra HaKatzar	8
+  Ralbag	8
+  Ohr Chadash	3
+  Metzudat Zion	2
+  Masat Moshe	2
+  Minchat Shai	2
+  Torah Temimah	1
+  Ta'alumot Chokhmah	1
+  Megillat Setarim	1
+  Chomat Anakh	1
+  Imrei Da'at	1
+comment lines left without COMMENTARY 0
