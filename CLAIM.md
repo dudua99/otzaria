@@ -16,3 +16,8 @@ done so far (2):
 - ui_lint: no new; merge-tree vs 62 open PRs: no new conflict
 running: base suite in ../base (worktree of upstream/dev); real-app AFTER shots: bash /tmp/env/run_phase.sh after (harness integration_test/shots_8333a_test.dart, local only)
 next: BEFORE shots on upstream/dev, push qa-shots/8333-real, prbody/8333a-fix
+heartbeat: 2026-12-27T13:36:17Z
+- final branch fix/duplicate-library-id-message-8333 @ 23de63c70 (test 20b0dd7b6 + fix), pushed; same tree as wip/fix-8333a aca90987c
+- real shots pushed: qa-shots/8333-real @ 3d516284f
+running: branch suite rerun (/tmp/rel.txt list) - base was +1779 ~3 -0
+next: write prbody/8333a-fix
