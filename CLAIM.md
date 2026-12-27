@@ -26,3 +26,4 @@ done so far: final branch fix/scrollbar-thumb-stable-on-estimate-8037-v4 @ 1ff99
 running: related suites (244 test files) branch vs base, -j 1 (~25 min). re-run: flutter test --no-pub -j 1 <files importing the widget or its users>
 next: write prbody/re8304-fix (NOT READY, NEEDS LIBRARY MERGE) with the library patch file
 heartbeat: 2026-12-27T02:45:32Z (loop)
+heartbeat: 2026-12-27T03:00:35Z (loop)
