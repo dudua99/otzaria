@@ -21,3 +21,4 @@ wip: wip/qa-load-hidden 37788d4 (probe/hidden_tabs_probe.dart = author's probe +
 done so far: both profile bundles built (/home/user/dev, /home/user/br); smoke run on dev OK (HTFRAME shows painted font per frame)
 running: /home/user/m/runall.sh (5 interleaved normal + 2 weak per side, ~35 min); re-run = build bundles then runall.sh
 next: htshow.py on /home/user/m/r/*.log, check HTFRAME of branch (first onstage frame = new font), write prbody/load-hidden-qa
+heartbeat: 2026-12-27T08:35:12Z (loop 00-C)
