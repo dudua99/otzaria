@@ -10,3 +10,8 @@ done so far:
 - flutter 3.50.1 at /root/flutter, pub get ok, base upstream/dev 2eb9b4caa
 - code read: history/bookmarks/workspaces all go through UserStateListStore.mutate: worker decodes JSON, sends raw list to UI isolate, UI runs fromJson of EVERY entry + apply + toJson of every entry (history cap 200 per group; workspaces decode every tab of every workspace)
 next: probe test (test/zz_probe) timing one history save / workspace save / bookmark add with realistic sizes; then decide
+heartbeat: 2026-12-27T15:02:03Z
+wip: wip/fix-load-settings ee904ba23 (probe/ = scenario for tool/perf_probe/run_action_probe.sh + unit probes)
+- unit probes (JIT, normal, 4 cores): history save with 200 entries = 4.2 ms UI isolate (fromJson+toJson of all), whole mutate 24 ms (mostly worker Isolate.run); workspace save 5 ws x 15 tabs = 2.6 ms UI
+- installed libgtk-3-dev zstd xvfb openbox, he_IL locale; library v44 downloading to ~/.cache/otzaria-real-library; profile build of probe/loadsettings_test.dart running (/root/probe/build.log)
+next: run_action_probe.sh --scenario integration_test/action_probe/loadsettings_test.dart --cpu normal --runs 3 and --cpu weak --runs 2 (write_kb/syscw per action), then LOADS.tsv
