@@ -359,3 +359,23 @@ T1 27.12: other dev test changes since 29ee380c6 are blocked by open PRs: test/b
 
 ## RUN T3 27.12 10:20Z — upstream/dev e34af2750 (#8213 merged: new otzaria_search engine). Audit of ta13 files the merge added or changed (new files never audited; changed files: full re-read of each changed test).
 CLAIM T3 27.12 10:25Z: NEW test/indexing/repository/user_pdf_index_engine_test.dart test/semantic_search/engine/app_semantic_host_scope_test.dart test/semantic_search/engine/embedded_text_test.dart test/semantic_search/engine/keyed_semantic_backend_test.dart test/semantic_search/engine/resolved_result_list_test.dart test/semantic_search/engine/vector_line_resolver_test.dart test/semantic_search/engine/vector_set_fixture.dart test/semantic_search/semantic_keyed_update_test.dart; CHANGED by #8213: test/indexing/** and test/semantic_search/** files in git diff 5d32e38bf..e34af2750. Changes → NEW group test/audit-ta13e (ta13–ta13d READY+QA, not touched).
+T3 27.12 11:05Z — audit on dev e34af2750 (#8213). NEW GROUP ta13e: test/audit-ta13e @ 901c09591, result prbody/ta13e-g-fix (READY, needs QA qa-ta13e-g, not T3).
+test/indexing/repository/user_pdf_index_engine_test.dart | kept | T3 27.12 full read (2: unchanged PDF not re-marked; delete+optimize frees space)
+test/semantic_search/engine/app_semantic_host_scope_test.dart | kept | T3 27.12 full read (7 decl. incl. mode/dictionary loops)
+test/semantic_search/engine/embedded_text_test.dart | kept | T3 27.12 full read (18 published-key samples + empty line)
+test/semantic_search/engine/keyed_semantic_backend_test.dart | kept | T3 27.12 full read (12; env-gated SEFORIM_SEMANTIC_TEST_LIBRARY, CI job only — not run here)
+test/semantic_search/engine/resolved_result_list_test.dart | kept | T3 27.12 full read (10)
+test/semantic_search/engine/vector_line_resolver_test.dart | kept | T3 27.12 full read (17)
+test/semantic_search/engine/vector_set_fixture.dart | kept | helper used by 2 files (protected)
+test/semantic_search/semantic_keyed_update_test.dart | batch ta13e-1 (FIX-WEAK x1: "offers the engine only an intact model file" tested only the reject path → custom 5-byte catalogue: wrong size / same size other SHA rejected, intact offered; a507533ca) | 24 kept
+test/indexing/services/release_index_builder_cli_test.dart | batch ta13e-1 (FIX-WEAK x1: absolute paths → all three; cb4fa7379) | 21 kept (rewritten by #8213, full read)
+test/indexing/repository/indexing_pause_economy_test.dart | batch ta13e-1 (FIX-WEAK x1: "ושומר אותו לריצות הבאות" now asserts saved economy/normal; 901c09591) | new #8213 case kept
+test/indexing/repository/orphan_official_index_entries_native_test.dart | kept | T3 27.12 full read (7, ported to seforim backend)
+test/indexing/bloc/indexing_bloc_test.dart | kept | T3 27.12 changed case (#7735 appliedModes) kept
+test/indexing/repository/indexing_repository_test.dart | kept | T3 27.12 changed cases (engineWait < delay; hostReadsDatabases pair) kept; book-order group removed by #8213 with the API
+test/indexing/repository/attached_library_index_test.dart test/indexing/repository/indexing_lifecycle_test.dart test/indexing/repository/library_batch_indexing_test.dart test/indexing/repository/load_text_book_source_test.dart | kept | T3 27.12 diff re-read (fakes → IndexWriteEngine; cases removed by #8213 with LibraryLineSource)
+test/semantic_search/semantic_personal_scope_engine_test.dart | kept | T3 27.12 full read (1, rewritten: BookCatalog.booksFor incl. notes book)
+test/semantic_search/smart_result_highlight_test.dart | kept | T3 27.12 changed case read (SeforimTestLibrary)
+test/semantic_search/{semantic_compact_pardes,semantic_mirror_update,semantic_passage_model_download,semantic_query_options,semantic_results_bloc,semantic_results_restart_races,semantic_results_screen,semantic_results_source,semantic_search_dialog,semantic_search_repository,semantic_search_session,semantic_search_tab,semantic_slow_search_log,semantic_test_support,semantic_ui_test_support}_test.dart | kept | T3 27.12 diff re-read (imports/type renames only)
+Runs: indexing/services+semantic_search base 916/12/1 = branch 916/12/1 (semantic_models_test chmod case fails as root on both); indexing/repository 333/0/0 = 333/0/0; coverage no line lost (+1).
+Note: test/audit-ta13b (semantic_mirror_update_test, READY+QA) still merges cleanly into e34af2750.
