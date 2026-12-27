@@ -3,3 +3,7 @@ item: qa-8333a — independent QA of prbody/8333a-fix (fix/duplicate-library-id-
 instructions: WORKER.md + QA.md
 wip: none yet
 next: setup flutter, run checks
+progress 2026-12-27T14:05:14Z:
+- base (upstream/dev 2eb9b4caa): 3 new tests fail; branch: 32/32 pass; merge-tree vs dev clean
+- finding: panel tooltip holder = first other with != duplicateSlug, may name an unreachable/invalid lib; fix -> == ok
+next: QA commit + test, related suites branch vs base, analyze/format/ui_lint, open PR merge-tree
