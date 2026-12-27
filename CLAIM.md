@@ -22,3 +22,4 @@ heartbeat: 2026-12-27T11:49:30Z (loop)
 progress 12:15Z: measured dev/font/fh x5 + weak (data wip/fix-load-font 2d45adf56 load-font-data/MEDIANS.txt). RESULT: font alone ~0 (font-size-up builds 37,260 -> 37,200, 184.6 -> 183.5 ms); font+hidden 21,758 builds, 99.8 ms. base tests 40 files 652/0, branch 41 files 654/0. merge-tree clean vs open PRs (#6220 same as dev).
 running: load-hidden-only bundle (/home/user/m/runh.sh) 5+1 runs, for the full table
 next: VERDICT (load-font alone NOT worth it; keep load-hidden) + BODY, prbody/load-font-fix
+heartbeat: 2026-12-27T12:04:32Z (loop)
