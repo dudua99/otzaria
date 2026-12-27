@@ -1,0 +1,36 @@
+MARK	1798366216589290	comm
+COMM-INIT	1798366216621459	state=71331834 tab=334457972 src=502733692 complete=false	_PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:242)
+COMM-ENSURE	1798366216621741	state=71331834 src=502733692	_PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:549) <- _PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:262)
+ALL-LINKS	1798366216633803	בראשית	DatabaseLibraryProvider.getAllLinksForBook (package:otzaria/data/data_providers/database_library_provider.dart:5348) <- TextBook.links (package:otzaria/models/books.dart:256) <- _PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:555)
+ALL-LINKS	1798366221050897	אוצר לעזי רש"י	DatabaseLibraryProvider.getAllLinksForBook (package:otzaria/data/data_providers/database_library_provider.dart:5348) <- DictionaryLookupRepository._defaultLoadLaazLinks (package:otzaria/tools/dictionary/repository/dictionary_lookup_repository.dart:1121) <- DictionaryLookupRepository._loadLaazLinksInternal (package:otzaria/tools/dictionary/repository/dictionary_lookup_repository.dart:995)
+MARK	1798366261756919	comm-end
+COMM-DISPOSE	1798366261782692	state=71331834	_PdfCommentatorsTabScreenState.dispose (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:702)
+MARK	1798366266475744	comm
+COMM-INIT	1798366266506445	state=1031498212 tab=1043670944 src=57899193 complete=false	_PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:242)
+COMM-ENSURE	1798366266506735	state=1031498212 src=57899193	_PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:549) <- _PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:262)
+ALL-LINKS	1798366266518957	בראשית	DatabaseLibraryProvider.getAllLinksForBook (package:otzaria/data/data_providers/database_library_provider.dart:5348) <- TextBook.links (package:otzaria/models/books.dart:256) <- _PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:555)
+MARK	1798366311651884	comm-end
+COMM-DISPOSE	1798366311692014	state=1031498212	_PdfCommentatorsTabScreenState.dispose (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:702)
+MARK	1798366316428992	comm
+COMM-INIT	1798366316456365	state=1048158315 tab=394524647 src=238046548 complete=false	_PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:242)
+COMM-ENSURE	1798366316456672	state=1048158315 src=238046548	_PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:549) <- _PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:262)
+ALL-LINKS	1798366316473485	בראשית	DatabaseLibraryProvider.getAllLinksForBook (package:otzaria/data/data_providers/database_library_provider.dart:5348) <- TextBook.links (package:otzaria/models/books.dart:256) <- _PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:555)
+MARK	1798366361597867	comm-end
+COMM-DISPOSE	1798366361617202	state=1048158315	_PdfCommentatorsTabScreenState.dispose (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:702)
+MARK	1798366379308936	comm
+COMM-INIT	1798366379349563	state=349734080 tab=281966989 src=187928043 complete=false	_PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:242)
+COMM-ENSURE	1798366379349882	state=349734080 src=187928043	_PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:549) <- _PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:262)
+ALL-LINKS	1798366379359071	בראשית	DatabaseLibraryProvider.getAllLinksForBook (package:otzaria/data/data_providers/database_library_provider.dart:5348) <- TextBook.links (package:otzaria/models/books.dart:256) <- _PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:555)
+ALL-LINKS	1798366382948204	אוצר לעזי רש"י	DatabaseLibraryProvider.getAllLinksForBook (package:otzaria/data/data_providers/database_library_provider.dart:5348) <- DictionaryLookupRepository._defaultLoadLaazLinks (package:otzaria/tools/dictionary/repository/dictionary_lookup_repository.dart:1121) <- DictionaryLookupRepository._loadLaazLinksInternal (package:otzaria/tools/dictionary/repository/dictionary_lookup_repository.dart:995)
+MARK	1798366424695025	comm-end
+COMM-DISPOSE	1798366424735029	state=349734080	_PdfCommentatorsTabScreenState.dispose (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:702)
+MARK	1798366429959060	comm
+COMM-INIT	1798366430003820	state=65799385 tab=676894625 src=976070407 complete=false	_PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:242)
+COMM-ENSURE	1798366430004282	state=65799385 src=976070407	_PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:549) <- _PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:262)
+ALL-LINKS	1798366430030447	בראשית	DatabaseLibraryProvider.getAllLinksForBook (package:otzaria/data/data_providers/database_library_provider.dart:5348) <- TextBook.links (package:otzaria/models/books.dart:256) <- _PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:555)
+MARK	1798366475140848	comm-end
+COMM-DISPOSE	1798366475175860	state=65799385	_PdfCommentatorsTabScreenState.dispose (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:702)
+MARK	1798366479902584	comm
+COMM-INIT	1798366479929751	state=836999969 tab=17578050 src=407494206 complete=false	_PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:242)
+COMM-ENSURE	1798366479930087	state=836999969 src=407494206	_PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:549) <- _PdfCommentatorsTabScreenState.initState (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:262)
+ALL-LINKS	1798366479939159	בראשית	DatabaseLibraryProvider.getAllLinksForBook (package:otzaria/data/data_providers/database_library_provider.dart:5348) <- TextBook.links (package:otzaria/models/books.dart:256) <- _PdfCommentatorsTabScreenState._ensureDataLoaded (package:otzaria/pdf_book/view/pdf_commentators_tab_screen.dart:555)

@@ -1,0 +1,20 @@
+run-1/app.log:[action-probe] 10:10:12.929 pdf commentary open: setup
+run-1/app.log:[action-probe] 10:10:16.554 pdf commentary open: act
+run-1/app.log:💾 Found 149630 links for book "בראשית"
+run-1/app.log:💾 Found 11812 links for book "אוצר לעזי רש"י"
+run-1/app.log:[action-probe] 10:11:03.349 pdf commentary open: setup
+run-1/app.log:[action-probe] 10:11:06.467 pdf commentary open: act
+run-1/app.log:💾 Found 149630 links for book "בראשית"
+run-1/app.log:[action-probe] 10:11:53.192 pdf commentary open: setup
+run-1/app.log:[action-probe] 10:11:56.421 pdf commentary open: act
+run-1/app.log:💾 Found 149630 links for book "בראשית"
+run-2/app.log:[action-probe] 10:12:56.077 pdf commentary open: setup
+run-2/app.log:[action-probe] 10:12:59.270 pdf commentary open: act
+run-2/app.log:💾 Found 149630 links for book "בראשית"
+run-2/app.log:💾 Found 11812 links for book "אוצר לעזי רש"י"
+run-2/app.log:[action-probe] 10:13:45.640 pdf commentary open: setup
+run-2/app.log:[action-probe] 10:13:49.949 pdf commentary open: act
+run-2/app.log:💾 Found 149630 links for book "בראשית"
+run-2/app.log:[action-probe] 10:14:36.661 pdf commentary open: setup
+run-2/app.log:[action-probe] 10:14:39.896 pdf commentary open: act
+run-2/app.log:💾 Found 149630 links for book "בראשית"

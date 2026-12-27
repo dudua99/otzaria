@@ -1,0 +1,53 @@
+diff --git a/lib/data/data_providers/database_library_provider.dart b/lib/data/data_providers/database_library_provider.dart
+index 3ddcc9b1d..1dd157823 100644
+--- a/lib/data/data_providers/database_library_provider.dart
++++ b/lib/data/data_providers/database_library_provider.dart
+@@ -1,6 +1,7 @@
+ import 'dart:async';
+ import 'dart:collection';
+ import 'dart:io';
++import 'package:otzaria/probe_trace.dart';
+ import 'dart:isolate';
+ 
+ import 'package:otzaria/text_book/repository/book_notes_repository.dart';
+@@ -5344,6 +5345,7 @@ class DatabaseLibraryProvider implements LibraryProvider, LinkLinesProvider {
+     String fileType, {
+     BookSource source = BookSource.official,
+   }) async {
++    probeTrace('ALL-LINKS', title);
+     // ראה הערה ב-_runBookLoadInIsolate: ה-Isolate.run עצמו
+     // חייב להיווצר בתוך פונקציה ברמת קובץ, אחרת `this` עלול להיתפס.
+     return _readTarget(source, [], 'getAllLinksForBook "$title"', (
+diff --git a/lib/pdf_book/view/pdf_commentators_tab_screen.dart b/lib/pdf_book/view/pdf_commentators_tab_screen.dart
+index d2cd3e750..60335cd81 100644
+--- a/lib/pdf_book/view/pdf_commentators_tab_screen.dart
++++ b/lib/pdf_book/view/pdf_commentators_tab_screen.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe_trace.dart';
+ import 'dart:async';
+ 
+ import 'package:otzaria/theme/app_density.dart';
+@@ -238,6 +239,7 @@ class _PdfCommentatorsTabScreenState extends State<PdfCommentatorsTabScreen>
+   @override
+   void initState() {
+     super.initState();
++    probeTrace('COMM-INIT', 'state=${identityHashCode(this)} tab=${identityHashCode(widget.tab)} src=${identityHashCode(widget.tab.sourceTab)} complete=${widget.tab.sourceTab.linksAreComplete}');
+     _focus = FocusRepository.of(context);
+     final settingsBloc = context.read<SettingsBloc>();
+     var defaultFontSize = settingsBloc.state.commentatorsFontSize;
+@@ -544,6 +546,7 @@ class _PdfCommentatorsTabScreenState extends State<PdfCommentatorsTabScreen>
+     // בעוד מסך ה-PDF ממלא את tab.links בחלון סביב המיקום בלבד —
+     // לכן משדרגים לרשימה המלאה גם כשהחלון כבר מולא.
+     if (!tab.linksAreComplete) {
++      probeTrace('COMM-ENSURE', 'state=${identityHashCode(this)} src=${identityHashCode(tab)}');
+       try {
+         final library = await DataRepository.instance.library;
+         final textBook =
+@@ -696,6 +699,7 @@ class _PdfCommentatorsTabScreenState extends State<PdfCommentatorsTabScreen>
+ 
+   @override
+   void dispose() {
++    probeTrace('COMM-DISPOSE', 'state=${identityHashCode(this)}');
+     _navPeek.dispose();
+     _hiddenSelectionSubscription?.cancel();
+     _fontSettingsSubscription?.cancel();
