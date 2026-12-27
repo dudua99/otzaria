@@ -7,3 +7,7 @@ instructions: QUEUE re8253b + FIX.md + notes/round24.md + notes/linuxshots/SHOTS
 done so far:
 - 2026-12-26T23:54:15Z env setup started (flutter 3.50.1, apt, library v41)
 next: profile build harness (flutter drive --profile -d linux) measuring time-to-text + CPU samples of the freeze, n>=5 per side
+- 2026-12-27T00:17:52Z profile harness works (wip/fix-re8253b). First profile cold open on the branch: marked text on screen 1.63 s, max UI gap 0.71 s (debug build showed 3-5 s freeze)
+- running: bash /tmp/w/series.sh (after/before x3 launches, 6 opens each); re-run: see wip README
+next: compare medians, CPU profile of any gap; decide whether freeze exists in profile
+heartbeat: 2026-12-27T00:17:52Z
