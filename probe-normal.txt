@@ -1,0 +1,6 @@
+PROFILE normal books 8372
+check dev median 7952 us [11640, 7840, 8998, 7952, 7883, 8961, 7839]
+check fix median 3721 us [4106, 3579, 3722, 3626, 3557, 3721, 3755]
+booksForIndexing dev median 4673 us [4606, 4665, 4783, 5954, 4673, 5792, 4659]
+booksForIndexing fix median 487 us [480, 507, 487, 504, 470, 533, 463]
+00:01 +1: All tests passed!

@@ -1,0 +1,6 @@
+PROFILE weak books 8372
+check dev median 8843 us [15808, 10179, 9926, 8699, 8756, 8843, 8719]
+check fix median 4037 us [5042, 4971, 3941, 4134, 4032, 4037, 4018]
+booksForIndexing dev median 5818 us [5851, 5818, 5024, 6207, 5105, 6444, 5036]
+booksForIndexing fix median 499 us [657, 576, 499, 465, 544, 495, 497]
+00:03 +1: All tests passed!

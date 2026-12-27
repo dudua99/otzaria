@@ -1,0 +1,6 @@
+PROFILE share books 8372
+check dev median 26005 us [38137, 27729, 25796, 28163, 26005, 25699, 25562]
+check fix median 13054 us [13112, 13054, 14652, 10287, 12513, 15803, 12297]
+booksForIndexing dev median 15911 us [15496, 22290, 14076, 19817, 15911, 15966, 13890]
+booksForIndexing fix median 545 us [3998, 587, 476, 678, 496, 511, 545]
+00:02 +1: All tests passed!
