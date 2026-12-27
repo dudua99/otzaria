@@ -395,3 +395,5 @@ ta6: no test/search change. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
 
 ## RUN T2 27.12 06:47Z (upstream/dev 5d32e38bf — only #8296 since d9be5e5e5, its test/pdf_book/pdf_toolbar_book_title_test.dart already re-read by T3 04:25Z, kept; 51 open PRs; blockers #8213 #7669 #8224 #3036 #8114 #8079 still open) — nothing to do.
 Port: none. QA: every READY -g-fix has a READY -g-qa (no NOT READY; ta6/ta7 IN PROGRESS). No QUEUE CLOSE line. test/audit-ta6/-ta7/-ta10/-ta10b merge cleanly into 5d32e38bf. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
+
+CLAIM T2 27.12 09:55Z: upstream/dev e34af2750 — #8213 MERGED (search moved to otzaria_search / SeforimSearchEngine): 239 test files changed. Blocker #8213 gone. Auditing now: the new/changed files in test/search (incl. new test/search/seforim/), then the freed files search_tree_at_scope_selection_test + search_facet_filtering_rebuild_test; ta7/ta10 freed files after. Group branch test/audit-ta6 merged with new dev.
