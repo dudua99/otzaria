@@ -1,0 +1,55 @@
+--- /home/user/statement.dart.orig	2026-12-27 05:57:52.737032763 +0000
++++ statement.dart	2026-12-27 05:57:52.749928592 +0000
+@@ -6,6 +6,20 @@
+ import 'database.dart';
+ import 'exception.dart';
+ import 'utils.dart';
++import 'dart:io' as _io;
++import 'dart:isolate' as _iso;
++
++final String? _ledgerDir = _io.Platform.environment['LEDGER_DIR'];
++_io.RandomAccessFile? _ledgerFile;
++void _ledger(String kind, String sql, int us, int rows) {
++  final dir = _ledgerDir;
++  if (dir == null) return;
++  _ledgerFile ??= _io.File('$dir/sql-${_io.pid}-${_iso.Isolate.current.hashCode}.tsv').openSync(mode: _io.FileMode.append);
++  final t = DateTime.now().microsecondsSinceEpoch;
++  final one = sql.replaceAll(RegExp(r'\s+'), ' ');
++  _ledgerFile!.writeStringSync('$t\t${_iso.Isolate.current.debugName}\t$kind\t$us\t$rows\t$one\n');
++}
++
+ 
+ base class StatementImplementation extends CommonPreparedStatement {
+   // Note: Implementations of this have platform-specific finalizers on them.
+@@ -292,8 +306,10 @@
+ 
+     reset();
+     _bindParams(parameters);
+-
+-    return _selectResults();
++    final sw = Stopwatch()..start();
++    final r = _selectResults();
++    _ledger('select', sql, sw.elapsedMicroseconds, r.length);
++    return r;
+   }
+ 
+   @override
+@@ -302,7 +318,9 @@
+ 
+     reset();
+     _bindParams(parameters);
++    final sw = Stopwatch()..start();
+     _execute();
++    _ledger('exec', sql, sw.elapsedMicroseconds, 0);
+   }
+ 
+   @override
+@@ -311,7 +329,7 @@
+ 
+     reset();
+     _bindParams(parameters);
+-
++    _ledger('iter', sql, 0, -1);
+     return _currentCursor = _ActiveCursorIterator(this);
+   }
+ 

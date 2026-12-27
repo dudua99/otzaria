@@ -1,0 +1,4 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	209.6	scroll just opened משנה ברורה@9000	cold	0	236.9			123.4	201	201	201		69200.0	815.2	0	132	155422	59765	content not found	123.4	21515.2	4.4	17.6	59.1	7236.1	68.4	151.8	6
+weak	1	283.1	scroll just opened משנה ברורה@9000	cold	0	196.9			208.4	197	197	197		67200.0	821.7	96	132	156004	60006	content not found	208.4	12866.7	22.8	165.4	118.3	7175.7	12.8	147.2	1
+weak	1	218.1	scroll just opened משנה ברורה@9000	cold	0	180.5			193.1	194	194	194		67880.0	858.3	0	124	155512	59800	content not found	193.1	8701.8	22.4	160.3	118.2	7525.0	64.7	163.1	3
