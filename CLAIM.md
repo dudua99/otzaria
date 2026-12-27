@@ -12,3 +12,4 @@ running: full index build of v44 with the new engine: flutter test test/eng99/bu
 next: after the build, run report queries (probe/queries_test.dart) + code checks for UI/semantic issues
 heartbeat: 2026-12-27T10:04:30Z
 heartbeat: 2026-12-27T10:19:32Z (loop)
+done: prbody/eng99-fix 104c8ad73 (wip/eng99 92b4599) 2026-12-27T10:20:21Z
