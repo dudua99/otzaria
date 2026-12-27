@@ -16,3 +16,4 @@ next: 5 interleaved runs bundle-lh vs new (runall2.sh), related tests 41 files, 
 heartbeat: 2026-12-27T09:48:41Z
 measured (wip/fix-load-hidden2 r2/MEDIANS.txt): builds per font change 30,223 -> 21,758; frame 149.0/148.8 -> 118.4/114.0 ms normal; weak 154/170 -> 109/124
 running: profile builds with visible-tab painted-font check (lhbase=c73895501, br=80e32f292); next: one run each, related tests 41 files both, merge-tree, prbody
+done: prbody/load-hidden2-fix 0e7c27764 (READY; branch perf/reader-font-buildwhen-load-hidden2 @ 80e32f292; wip/fix-load-hidden2 86e1157) 2026-12-27T10:06:04Z 00-C
