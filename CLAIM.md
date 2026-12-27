@@ -11,3 +11,4 @@ done so far:
 - own tests: A->B->A move OK, concurrent first calls agree; folder deleted externally after first use -> dev recreates it, branch SqliteException (no in-app flow deletes the current folder; Windows locks it via open user_state.db) = non-blocking note
 next: related suites base vs branch (-j 1), analyze/format/ui_lint, merge-tree vs open PRs, prbody/load-library3-qa
 heartbeat: 2026-12-27T09:11:07Z (loop 00-D, suites running: /tmp/runsuite.sh)
+done: prbody/load-library3-qa 80a4650 (READY, branch head c2f59b6d3 unchanged) 2026-12-27T09:25:27Z
