@@ -1,0 +1,49 @@
+mode	book	read	rows_base	rows_branch	base_ms	branch_ms	delta
+warm	בראשית	anchors	0	0	106.2	28.6	-73%
+warm	בראשית	window	21567	21567	435.3	361.5	-17%
+warm	ברכות	anchors	0	0	9.1	2.7	-70%
+warm	ברכות	window	4975	4975	78.4	69.6	-11%
+warm	שבת	anchors	0	0	11.4	4.9	-57%
+warm	שבת	window	4333	4333	75.8	70.5	-7%
+warm	שולחן ערוך, אורח חיים	anchors	51	51	8.7	5.3	-40%
+warm	שולחן ערוך, אורח חיים	window	5815	5815	82.2	78.1	-5%
+warm	תהילים	anchors	0	0	34.1	12.0	-65%
+warm	תהילים	window	9937	9937	186.8	159.3	-15%
+warm	אגרא דכלה	anchors	28	28	1.1	1.4	+33%
+warm	אגרא דכלה	window	746	746	10.8	10.5	-3%
+cold	בראשית	anchors	0	0	437.6	104.0	-76%
+cold	בראשית	window	21567	21567	773.8	687.9	-11%
+cold	ברכות	anchors	0	0	100.3	14.6	-85%
+cold	ברכות	window	4975	4975	289.6	204.4	-29%
+cold	שבת	anchors	0	0	118.4	35.1	-70%
+cold	שבת	window	4333	4333	291.4	218.1	-25%
+cold	שולחן ערוך, אורח חיים	anchors	51	51	73.0	35.3	-52%
+cold	שולחן ערוך, אורח חיים	window	5815	5815	215.4	182.3	-15%
+cold	תהילים	anchors	0	0	217.3	80.5	-63%
+cold	תהילים	window	9937	9937	504.0	411.7	-18%
+cold	אגרא דכלה	anchors	28	28	6.7	7.7	+15%
+cold	אגרא דכלה	window	746	746	26.5	27.0	+2%
+weak-warm	בראשית	anchors	0	0	298.8	92.6	-69%
+weak-warm	בראשית	window	21567	21567	1395.2	1076.9	-23%
+weak-warm	ברכות	anchors	0	0	9.8	4.3	-56%
+weak-warm	ברכות	window	4975	4975	209.7	202.0	-4%
+weak-warm	שבת	anchors	0	0	15.0	5.6	-63%
+weak-warm	שבת	window	4333	4333	203.8	208.3	+2%
+weak-warm	שולחן ערוך, אורח חיים	anchors	51	51	69.1	6.2	-91%
+weak-warm	שולחן ערוך, אורח חיים	window	5815	5815	210.3	208.6	-1%
+weak-warm	תהילים	anchors	0	0	98.1	15.7	-84%
+weak-warm	תהילים	window	9937	9937	516.9	474.5	-8%
+weak-warm	אגרא דכלה	anchors	28	28	1.2	1.8	+53%
+weak-warm	אגרא דכלה	window	746	746	12.0	13.3	+11%
+weak-cold	בראשית	anchors	0	0	745.3	193.6	-74%
+weak-cold	בראשית	window	21567	21567	2203.4	1515.1	-31%
+weak-cold	ברכות	anchors	0	0	169.9	16.6	-90%
+weak-cold	ברכות	window	4975	4975	658.8	365.9	-44%
+weak-cold	שבת	anchors	0	0	200.8	97.4	-51%
+weak-cold	שבת	window	4333	4333	578.2	355.4	-39%
+weak-cold	שולחן ערוך, אורח חיים	anchors	51	51	127.3	44.2	-65%
+weak-cold	שולחן ערוך, אורח חיים	window	5815	5815	444.0	326.3	-27%
+weak-cold	תהילים	anchors	0	0	438.9	104.4	-76%
+weak-cold	תהילים	window	9937	9937	1017.3	707.5	-30%
+weak-cold	אגרא דכלה	anchors	28	28	9.2	8.4	-9%
+weak-cold	אגרא דכלה	window	746	746	33.2	73.1	+120%
