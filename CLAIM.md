@@ -31,3 +31,4 @@ heartbeat: 2026-12-27T15:49:42Z
 - fix 2 found: text_book_screen.dart:530 WorkspaceScope.of(context, listen: true) = context.watch<WorkspaceBloc> in didChangeDependencies -> every WorkspaceState emit rebuilds every reader (dialog LoadWorkspaces emits 2x). Replaced with a stream subscription (same _updateBookBookmarks path). Test + fix committed.
 - branch now 4 commits (wip/fix-load-settings-branch ae1883fd5), lib +24 -4. CONFLICT with open #8306 (ypl, same two ModalRoute lines -> isContentCovered(context), which still calls ModalRoute.of): variant on top of #8306 = wip/fix-load-settings-on8306 (fix 1 only so far)
 next: after2 probe (both fixes) normal + weak for the 5 actions; related tests (/root/out/related.txt, 113 files) branch vs base; add fix 2 to the on8306 variant; prbody
+heartbeat: 2026-12-27T16:06:39Z after2 normal done (history 4,059 / bookmarks 1,426 / workspace 3,680 widgets); weak after2 running; branch tests running
