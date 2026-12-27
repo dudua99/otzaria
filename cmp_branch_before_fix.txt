@@ -1,0 +1,83 @@
+QAOUT
+open Offset(20.0, 20.0) PointerDeviceKind.mouse f1 107464195 
+open Offset(20.0, 20.0) PointerDeviceKind.mouse settled 3628119537 Rect.fromLTRB(20.0, 20.0, 250.0, 708.0)
+shrink f1 4120967493 Rect.fromLTRB(20.0, 20.0, 250.0, 708.0)
+deferred f1 4120967493 Rect.fromLTRB(20.0, 20.0, 250.0, 708.0)
+deferred settled 1321040581 Rect.fromLTRB(20.0, 8.0, 340.0, 744.0) ex=null
+dark 154883684 Rect.fromLTRB(20.0, 8.0, 340.0, 412.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+open Offset(20.0, 20.0) PointerDeviceKind.touch f1 107464195 
+open Offset(20.0, 20.0) PointerDeviceKind.touch settled 2654189445 Rect.fromLTRB(52.0, 8.0, 282.0, 696.0)
+shrink f1 2641317453 Rect.fromLTRB(52.0, 8.0, 282.0, 696.0)
+deferred f1 2641317453 Rect.fromLTRB(52.0, 8.0, 282.0, 696.0)
+deferred settled 809625541 Rect.fromLTRB(52.0, 8.0, 372.0, 744.0) ex=null
+dark 2524747876 Rect.fromLTRB(52.0, 8.0, 372.0, 412.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+open Offset(1260.0, 20.0) PointerDeviceKind.mouse f1 107464195 
+open Offset(1260.0, 20.0) PointerDeviceKind.mouse settled 954021248 Rect.fromLTRB(1030.0, 20.0, 1260.0, 708.0)
+shrink f1 952135971 Rect.fromLTRB(1030.0, 20.0, 1260.0, 708.0)
+deferred f1 952135971 Rect.fromLTRB(1030.0, 20.0, 1260.0, 708.0)
+deferred settled 3424379609 Rect.fromLTRB(372.0, 8.0, 692.0, 744.0) ex=null
+dark 3441917105 Rect.fromLTRB(372.0, 8.0, 692.0, 412.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+open Offset(1260.0, 20.0) PointerDeviceKind.touch f1 107464195 
+open Offset(1260.0, 20.0) PointerDeviceKind.touch settled 2719026533 Rect.fromLTRB(998.0, 8.0, 1228.0, 696.0)
+shrink f1 952135971 Rect.fromLTRB(998.0, 8.0, 1228.0, 696.0)
+deferred f1 952135971 Rect.fromLTRB(998.0, 8.0, 1228.0, 696.0)
+deferred settled 952135971 Rect.fromLTRB(908.0, 8.0, 1228.0, 744.0) ex=null
+dark 3977873136 Rect.fromLTRB(908.0, 8.0, 1228.0, 412.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+open Offset(20.0, 780.0) PointerDeviceKind.mouse f1 107464195 
+open Offset(20.0, 780.0) PointerDeviceKind.mouse settled 4020017725 Rect.fromLTRB(20.0, 104.0, 250.0, 792.0)
+shrink f1 4276602221 Rect.fromLTRB(20.0, 104.0, 250.0, 792.0)
+deferred f1 4276602221 Rect.fromLTRB(20.0, 104.0, 250.0, 792.0)
+deferred settled 1321040581 Rect.fromLTRB(20.0, 8.0, 340.0, 744.0) ex=null
+dark 154883684 Rect.fromLTRB(20.0, 8.0, 340.0, 412.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+open Offset(20.0, 780.0) PointerDeviceKind.touch f1 107464195 
+open Offset(20.0, 780.0) PointerDeviceKind.touch settled 3588930109 Rect.fromLTRB(20.0, 60.0, 250.0, 748.0)
+shrink f1 2645649805 Rect.fromLTRB(20.0, 60.0, 250.0, 748.0)
+deferred f1 2645649805 Rect.fromLTRB(20.0, 60.0, 250.0, 748.0)
+deferred settled 1845510213 Rect.fromLTRB(20.0, 12.0, 340.0, 748.0) ex=null
+dark 666763936 Rect.fromLTRB(20.0, 12.0, 340.0, 416.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+open Offset(1260.0, 780.0) PointerDeviceKind.mouse f1 107464195 
+open Offset(1260.0, 780.0) PointerDeviceKind.mouse settled 385434141 Rect.fromLTRB(1030.0, 104.0, 1260.0, 792.0)
+shrink f1 952135971 Rect.fromLTRB(1030.0, 104.0, 1260.0, 792.0)
+deferred f1 952135971 Rect.fromLTRB(1030.0, 104.0, 1260.0, 792.0)
+deferred settled 3424379609 Rect.fromLTRB(372.0, 8.0, 692.0, 744.0) ex=null
+dark 3441917105 Rect.fromLTRB(372.0, 8.0, 692.0, 412.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+open Offset(1260.0, 780.0) PointerDeviceKind.touch f1 107464195 
+open Offset(1260.0, 780.0) PointerDeviceKind.touch settled 3767493149 Rect.fromLTRB(1030.0, 60.0, 1260.0, 748.0)
+shrink f1 952135971 Rect.fromLTRB(1030.0, 60.0, 1260.0, 748.0)
+deferred f1 952135971 Rect.fromLTRB(1030.0, 60.0, 1260.0, 748.0)
+deferred settled 1245899834 Rect.fromLTRB(372.0, 12.0, 692.0, 748.0) ex=null
+dark 983593136 Rect.fromLTRB(372.0, 12.0, 692.0, 416.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+open Offset(640.0, 400.0) PointerDeviceKind.mouse f1 107464195 
+open Offset(640.0, 400.0) PointerDeviceKind.mouse settled 3024934269 Rect.fromLTRB(410.0, 104.0, 640.0, 792.0)
+shrink f1 3473267101 Rect.fromLTRB(410.0, 104.0, 640.0, 792.0)
+deferred f1 3473267101 Rect.fromLTRB(410.0, 104.0, 640.0, 792.0)
+deferred settled 230019077 Rect.fromLTRB(320.0, 8.0, 640.0, 744.0) ex=null
+dark 253236068 Rect.fromLTRB(320.0, 8.0, 640.0, 412.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+open Offset(640.0, 400.0) PointerDeviceKind.touch f1 107464195 
+open Offset(640.0, 400.0) PointerDeviceKind.touch settled 3171379837 Rect.fromLTRB(378.0, 104.0, 608.0, 792.0)
+shrink f1 1912548509 Rect.fromLTRB(378.0, 104.0, 608.0, 792.0)
+deferred f1 1912548509 Rect.fromLTRB(378.0, 104.0, 608.0, 792.0)
+deferred settled 581221125 Rect.fromLTRB(288.0, 8.0, 608.0, 744.0) ex=null
+dark 452916580 Rect.fromLTRB(288.0, 8.0, 608.0, 412.0)
+second f1 3977873136 
+second 113628525 Rect.fromLTRB(300.0, 8.0, 620.0, 412.0) ex=null
+dispose ex=null
+QAEND
