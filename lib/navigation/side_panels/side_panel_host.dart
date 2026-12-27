@@ -100,6 +100,7 @@ class _SidePanelHostState extends State<SidePanelHost> {
       return ContextOverlayPanel(
         isOpen: _controller.isOpen,
         onClose: _controller.close,
+        onEscape: _controller.back,
         alignment: AlignmentDirectional.centerStart,
         width: SidePanelHost.width,
         minWidth: 300,

@@ -50,6 +50,9 @@ class ContextOverlayPanel extends StatefulWidget {
   /// callback לסגירת הפאנל
   final VoidCallback onClose;
 
+  /// פעולת ESC במקום [onClose], לתוכן שחוזר קודם מעמוד משנה.
+  final VoidCallback? onEscape;
+
   /// תוכן הפאנל
   final Widget child;
 
@@ -99,6 +102,7 @@ class ContextOverlayPanel extends StatefulWidget {
     super.key,
     required this.isOpen,
     required this.onClose,
+    this.onEscape,
     required this.child,
     this.width = SidePaneSpecs.overlayPanelWidth,
     this.alignment = AlignmentDirectional.centerEnd,
@@ -225,7 +229,7 @@ class _ContextOverlayPanelState extends State<ContextOverlayPanel> {
       if (isEditableTextFocusTarget()) {
         return KeyEventResult.ignored;
       }
-      panel.widget.onClose();
+      (panel.widget.onEscape ?? panel.widget.onClose)();
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -233,7 +237,7 @@ class _ContextOverlayPanelState extends State<ContextOverlayPanel> {
 
   KeyEventResult _onKeyEvent(FocusNode node, KeyEvent event) {
     if (!widget.isOpen || !_isEscapeDown(event)) return KeyEventResult.ignored;
-    widget.onClose();
+    (widget.onEscape ?? widget.onClose)();
     return KeyEventResult.handled;
   }
 

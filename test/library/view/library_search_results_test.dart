@@ -233,7 +233,11 @@ void main() {
 
     await harness.show(
       tester,
-      state.copyWith(searchQuery: 'ספר ', searchResults: results),
+      state.copyWith(
+        searchQuery: 'ספר ',
+        searchResults: results,
+        searchCategoryResults: state.searchCategoryResults,
+      ),
     );
     expect(tester.widget(find.byType(LibraryBookRow).first), same(row));
   });
@@ -249,7 +253,7 @@ void main() {
     expect(find.text('לא נמצא ספר בשם הזה'), findsOneWidget);
 
     // המצב הריק עוקב אחרי השדה גם כשהתוצאות עצמן לא השתנו.
-    harness.query.text = 'otzaria://book/בראשית';
+    harness.query.text = 'otzaria://open/book/5';
     await harness.settle(tester);
     expect(find.text('זהו קישור ישיר'), findsOneWidget);
     expect(find.text('פתיחת קישור'), findsOneWidget);
@@ -258,7 +262,7 @@ void main() {
     // קישור שלא נפתח נשאר בשדה, והחלונית נשארת פתוחה.
     await tester.tap(find.text('פתיחת קישור'));
     await harness.settle(tester);
-    expect(harness.query.text, 'otzaria://book/בראשית');
+    expect(harness.query.text, 'otzaria://open/book/5');
     expect(harness.panels.isOpen, isTrue);
   });
 }
