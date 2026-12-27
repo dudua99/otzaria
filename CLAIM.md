@@ -6,4 +6,6 @@ instructions: WORKER.md + notes/load27.md (load-library)
 wip: wip/fix-load-library (not yet)
 done so far:
 - claimed
-next: setup flutter + library v44, read btn-* VERDICTs of library area
+- env ready: flutter 3.50.1, probe env, library v44+index in ~/.cache/otzaria-real-library
+next: instrument sqlite3 (pub-cache, local only) + run action probe library/findref scenarios
+heartbeat: 2026-12-27T06:07:06Z
