@@ -10,3 +10,4 @@ done so far:
 - 0 lines left with no COMMENTARY (confirmed).
 - FOUND: 50 links where the comment's own header declares a verse range covering the demoted verse, e.g. Ramban Gen 7:8:1 '[ח-ט]' -> 7:9 demoted, Malbim Ezek 21:14:1 '(יד-טו)' -> 21:15. True home lost -> NOT READY candidate.
 next: tests base/branch running (/tmp/w/runtests.sh), then try a fix for range headers or write NOT READY.
+heartbeat 2026-12-27T05:59:51Z: base jvmTest 1409/1409 pass; branch suite running (/tmp/w/runtests.sh); VERDICT draft = NOT READY (range headers)
