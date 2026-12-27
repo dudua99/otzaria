@@ -684,7 +684,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     // במסך צר מיקוד יזום פותח את מקלדת המערכת על ספר שרק רצו לקרוא.
     if (!NavPanelSearch.isWide(context) ||
         !TickerMode.valuesOf(context).enabled ||
-        ModalRoute.of(context)?.isCurrent == false) {
+        _route?.isCurrent == false) {
       return;
     }
     final activePane = context.read<TabsBloc>().state.activePane;
@@ -995,12 +995,23 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     );
   }
 
+  /// ה-route של הקורא, ל-isCurrent בלבד.
+  ModalRoute<Object?>? _route;
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final reader = _buildReader(context);
     return LineScrollScope(
       controller: widget.tab.lines,
-      child: _buildReader(context),
+      // התלות של ModalRoute.of בונה מחדש רק את ה-Builder כשנפתח דיאלוג, ולא
+      // את הקורא: אותו מופע מוחזר.
+      child: Builder(
+        builder: (context) {
+          _route = ModalRoute.of(context);
+          return reader;
+        },
+      ),
     );
   }
 
@@ -1146,7 +1157,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
                 // פוקוס כשהמשתמש נמצא בדיאלוג מעל המסך (חיפוש/איתור) או
                 // בשדה קלט כלשהו — חטיפה כזו סוגרת את המקלדת מיד אחרי
                 // שנפתחה (ראה תקדים דומה ב-resolveLeftPaneSearchFocus).
-                if (!(ModalRoute.of(context)?.isCurrent ?? true)) {
+                if (!(_route?.isCurrent ?? true)) {
                   return;
                 }
                 if (isTextInputFocusNode(FocusManager.instance.primaryFocus)) {
