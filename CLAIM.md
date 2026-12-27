@@ -16,3 +16,5 @@ update 2026-12-27T08:17:30Z:
 done so far: BEFORE dev 5d32e38bf and AFTER 5c11a284a captured (restored session, library v44); qa-shots/8220-real @ 29377d671 pushed.
 finding: AFTER missing-book screen shows "Bad state: הספר לא נמצא במסד הנתונים" (StateError.toString in TextBookError -> OtzariaErrorState details).
 next: push prbody/8220b-shots (BODY with links, VERDICT NOT READY: Bad state prefix, REPORT, harness)
+
+done: prbody/8220b-shots a3d98b5 (VERDICT NOT READY: "Bad state: " prefix on the new error screen; shots qa-shots/8220-real @ 29377d671) 2026-12-27T08:18:14Z
