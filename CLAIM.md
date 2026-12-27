@@ -11,3 +11,10 @@ done so far:
 - commit 1 5772ef775: test/pdf_book/pdf_toolbar_book_title_test.dart from fix/pdf-title-not-selectable-8235 (0da0c6c83)
 - commit 2 015ec1015: shared lib/book_common/view/reader_book_title.dart (ReaderBookTitle + startTruncatedTitle), used by text_book_screen _buildTitle and pdf_book_screen _buildPdfCenter; analyze clean
 next: build native assets (pdfium), run test/pdf_book + test/text_book title tests on branch and base, ui_lint, merge-tree vs open PRs, write prbody/8296r-fix
+
+2026-12-27T02:12:02Z progress
+wip: wip/fix-8296r; final branch fix/shared-book-title-8296r @ b2bb2b6b9 pushed
+done so far:
+- test fails 5/5 on dev (Expected <0>), passes 5/5 on branch
+- needs libgtk-3-dev for native assets (apt)
+next: running related suites (/tmp/tests.txt = files importing text_book_screen/pdf_book_screen + test/pdf_book) on branch and base worktree /home/user/base: flutter test -j 1 $(cat /tmp/tests.txt)
