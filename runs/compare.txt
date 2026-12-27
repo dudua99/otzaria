@@ -1,16 +1,24 @@
-before-normal (n=3): reveal=1601, loaded=1377, stmts=1026, sql_ms=2619, pre_reveal_stmts=736, pre_reveal_sql_ms=986, sz_stmts=517, sz_sql_ms=311
+before-normal (n=5): reveal=1459, loaded=1230, stmts=1026, sql_ms=2355, pre_reveal_stmts=755, pre_reveal_sql_ms=952, sz_stmts=517, sz_sql_ms=285
     {'reveal': 1844, 'loaded': 1630, 'stmts': 1026, 'sql_ms': 3110, 'pre_reveal_stmts': 736, 'pre_reveal_sql_ms': 1392, 'sz_stmts': 517, 'sz_sql_ms': 362}
     {'reveal': 1601, 'loaded': 1377, 'stmts': 1026, 'sql_ms': 2619, 'pre_reveal_stmts': 735, 'pre_reveal_sql_ms': 986, 'sz_stmts': 517, 'sz_sql_ms': 311}
     {'reveal': 1419, 'loaded': 1188, 'stmts': 1026, 'sql_ms': 2283, 'pre_reveal_stmts': 768, 'pre_reveal_sql_ms': 910, 'sz_stmts': 517, 'sz_sql_ms': 233}
+    {'reveal': 1419, 'loaded': 1217, 'stmts': 1026, 'sql_ms': 2355, 'pre_reveal_stmts': 768, 'pre_reveal_sql_ms': 902, 'sz_stmts': 517, 'sz_sql_ms': 242}
+    {'reveal': 1459, 'loaded': 1230, 'stmts': 1026, 'sql_ms': 2305, 'pre_reveal_stmts': 755, 'pre_reveal_sql_ms': 952, 'sz_stmts': 517, 'sz_sql_ms': 285}
 after-normal (n=5): reveal=1400, loaded=1099, stmts=514, sql_ms=1997, pre_reveal_stmts=261, pre_reveal_sql_ms=689, sz_stmts=5, sz_sql_ms=72
     {'reveal': 1436, 'loaded': 1151, 'stmts': 514, 'sql_ms': 1997, 'pre_reveal_stmts': 261, 'pre_reveal_sql_ms': 689, 'sz_stmts': 5, 'sz_sql_ms': 77}
     {'reveal': 1105, 'loaded': 930, 'stmts': 514, 'sql_ms': 1853, 'pre_reveal_stmts': 221, 'pre_reveal_sql_ms': 409, 'sz_stmts': 5, 'sz_sql_ms': 43}
     {'reveal': 1487, 'loaded': 1156, 'stmts': 514, 'sql_ms': 1918, 'pre_reveal_stmts': 261, 'pre_reveal_sql_ms': 808, 'sz_stmts': 5, 'sz_sql_ms': 72}
     {'reveal': 1400, 'loaded': 1099, 'stmts': 514, 'sql_ms': 2108, 'pre_reveal_stmts': 262, 'pre_reveal_sql_ms': 657, 'sz_stmts': 5, 'sz_sql_ms': 52}
     {'reveal': 1344, 'loaded': 1081, 'stmts': 514, 'sql_ms': 2110, 'pre_reveal_stmts': 255, 'pre_reveal_sql_ms': 693, 'sz_stmts': 5, 'sz_sql_ms': 72}
-before-weak (n=2): reveal=6397, loaded=4852, stmts=1026, sql_ms=12649, pre_reveal_stmts=767, pre_reveal_sql_ms=3919, sz_stmts=517, sz_sql_ms=1100
+before-weak (n=5): reveal=6305, loaded=4808, stmts=1026, sql_ms=12461, pre_reveal_stmts=768, pre_reveal_sql_ms=4000, sz_stmts=517, sz_sql_ms=1047
     {'reveal': 6602, 'loaded': 4609, 'stmts': 1026, 'sql_ms': 11544, 'pre_reveal_stmts': 773, 'pre_reveal_sql_ms': 3608, 'sz_stmts': 517, 'sz_sql_ms': 770}
     {'reveal': 6193, 'loaded': 5095, 'stmts': 1026, 'sql_ms': 13755, 'pre_reveal_stmts': 761, 'pre_reveal_sql_ms': 4230, 'sz_stmts': 517, 'sz_sql_ms': 1431}
-after-weak (n=2): reveal=4863, loaded=3458, stmts=514, sql_ms=10893, pre_reveal_stmts=256, pre_reveal_sql_ms=2830, sz_stmts=5, sz_sql_ms=316
+    {'reveal': 6391, 'loaded': 4589, 'stmts': 1026, 'sql_ms': 12461, 'pre_reveal_stmts': 773, 'pre_reveal_sql_ms': 4073, 'sz_stmts': 517, 'sz_sql_ms': 982}
+    {'reveal': 6305, 'loaded': 5119, 'stmts': 1026, 'sql_ms': 11003, 'pre_reveal_stmts': 768, 'pre_reveal_sql_ms': 4000, 'sz_stmts': 517, 'sz_sql_ms': 1101}
+    {'reveal': 6014, 'loaded': 4808, 'stmts': 1026, 'sql_ms': 13183, 'pre_reveal_stmts': 714, 'pre_reveal_sql_ms': 3320, 'sz_stmts': 517, 'sz_sql_ms': 1047}
+after-weak (n=5): reveal=5197, loaded=3526, stmts=514, sql_ms=10964, pre_reveal_stmts=256, pre_reveal_sql_ms=2756, sz_stmts=5, sz_sql_ms=316
     {'reveal': 5197, 'loaded': 3391, 'stmts': 514, 'sql_ms': 10755, 'pre_reveal_stmts': 256, 'pre_reveal_sql_ms': 2693, 'sz_stmts': 5, 'sz_sql_ms': 317}
     {'reveal': 4528, 'loaded': 3526, 'stmts': 514, 'sql_ms': 11032, 'pre_reveal_stmts': 256, 'pre_reveal_sql_ms': 2967, 'sz_stmts': 5, 'sz_sql_ms': 316}
+    {'reveal': 5307, 'loaded': 3417, 'stmts': 514, 'sql_ms': 10964, 'pre_reveal_stmts': 256, 'pre_reveal_sql_ms': 3140, 'sz_stmts': 5, 'sz_sql_ms': 419}
+    {'reveal': 5991, 'loaded': 3594, 'stmts': 514, 'sql_ms': 11003, 'pre_reveal_stmts': 261, 'pre_reveal_sql_ms': 2678, 'sz_stmts': 5, 'sz_sql_ms': 299}
+    {'reveal': 5093, 'loaded': 3704, 'stmts': 514, 'sql_ms': 9904, 'pre_reveal_stmts': 256, 'pre_reveal_sql_ms': 2756, 'sz_stmts': 5, 'sz_sql_ms': 289}
