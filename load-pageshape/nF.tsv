@@ -1,0 +1,5 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	49.0	ps back to columns	cold	0	111.0	992.4	3363.8	126.5	14	14	14		4750.0	885.6	28	48	43442	3137		126.5	629.4	32.3	13.3	0.0	467.4	31.2	98.2	1
+normal	1	49.0	ps back to columns	warm	1	92.1	966.0		98.5	13	13	13		5490.0	902.3	0	16	82560	15223		98.5	564.4	50.4	46.0	0.0	1256.7	35.1	106.3	0
+normal	1	49.0	ps back to columns	warm	2	100.3	959.3		174.6	13	13	13		5840.0	908.1	0	40	82034	15033		174.6	559.6	90.9	71.8	0.0	1420.4	20.0	100.1	1
+normal	1	49.0	ps back to columns	warm	3	97.3	923.8		200.8	13	13	13		5790.0	901.2	0	72	82439	15182		200.8	615.8	78.6	59.7	0.0	1321.5	34.0	96.2	1
