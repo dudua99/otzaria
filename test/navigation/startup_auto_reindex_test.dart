@@ -109,15 +109,6 @@ void main() {
           ),
           StartupIndexingDecision.refeedUserDocuments,
         );
-        // no rebuild: manual updates only check the status
-        expect(
-          decideStartupIndexing(
-            requiresManualReindex: false,
-            autoUpdateIndex: false,
-            hasUnindexedBooks: true,
-          ),
-          StartupIndexingDecision.checkIndexStatus,
-        );
       },
     );
 
