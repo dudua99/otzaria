@@ -3,3 +3,8 @@ worker: 00-W5
 started: 2026-12-27T05:02:43Z
 instructions: FIX.md + notes/ms27.md section 8220b
 plan: reproduce #8220 (saved tab of a renamed book = blank page) as failing test, root fix, result prbody/8220b-fix
+heartbeat: 2026-12-27T05:05:27Z
+done so far:
+- dev already has a verified rename table (lib/data/official_book_title_renames.dart, ypl c95be017c, PR #7940 rejected id-only lookup because of book splits e.g. 3875)
+- id 1984 is NOT in the table; its title changed in the v42->v43 delta (patch-v42-v43 upsert_book 1984 'חידושי הרמב"ן על בבא בתרא', 952 lines); 1984 absent from v40-v41 and v41-v42 patches; 2463 IS in the table
+next: read v41 full DB title of 1984 (old side), check every rename in v40..v44 deltas vs table, failing test, add verified entry; plus check empty-content blank page path
