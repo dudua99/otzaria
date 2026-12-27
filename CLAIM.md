@@ -8,3 +8,4 @@ done so far:
 next: wait for related suites (/tmp/branch_tests.log, /tmp/base_tests.log; cmd: flutter test -j 1 on 290 files from git grep app_paths|user_books_database_holder|directory_writability|personal_notes_database|book_database_resolver in test/), then prbody/load-library3-fix. analyze/format/ui_lint clean; merge-tree vs 50 open PRs clean
 heartbeat: 2026-12-27T08:03:08Z
 heartbeat: 2026-12-27T08:17:40Z
+done: prbody/load-library3-fix dd56bf6 (2026-12-27T08:37:02Z)
