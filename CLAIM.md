@@ -13,3 +13,9 @@ findings:
 - #7323 (2 tests): TextBookScreen requests content focus only in a post-frame callback of the BlocBuilder build; on dev the show-reload emitted a state -> build -> focus. Real regression (Ctrl+Tab from plugin tab on Windows): fix = run the same focus request when TickerMode turns enabled.
 - #6160 (3 page-shape tests): fixture artifact. Test emits full content into the bloc bypassing flag tracking, then ApplyBookContentRanges(1500) -> loadedLineFlags all false except 1500; page shape draws unloaded lines empty. dev's show reload re-marked 0-260. Real app paths always set flags. Fix fixture: apply full content range via bloc.
 next: implement in lib/text_book/view/text_book_screen.dart + fixture, run test/tabs + test/text_book branch vs base
+heartbeat: 2026-12-27T10:13:36Z
+wip: wip/fix-re8320 ff9266f1f
+done so far:
+- fix + fixture committed (ff9266f1f), focus test file 22/22 pass; 7323 fails without lib fix
+running: flutter test -j 1 test/tabs test/text_book on branch (/home/user/otzaria) and dev (/home/user/base), logs /tmp/suite-*.log
+next: compare counts, merge-tree vs dev e34af2750 and open PRs, push branch, write prbody
