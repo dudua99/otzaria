@@ -212,6 +212,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   late final StreamSubscription<TextBookState> _textBookSub;
   StreamSubscription<LibraryState>? _libraryReloadSub;
   StreamSubscription<BookmarkState>? _bookmarksSub;
+  StreamSubscription<WorkspaceScope>? _workspacesSub;
   WorkspaceScope _bookmarkScope = WorkspaceScope.all;
   ValueListenable<TickerModeData>? _tickerModeNotifier;
 
@@ -549,7 +550,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
       _tickerModeNotifier?.removeListener(_onTickerModeChanged);
       _tickerModeNotifier = tickerMode..addListener(_onTickerModeChanged);
     }
-    _bookmarkScope = WorkspaceScope.of(context, listen: true);
+    _bookmarkScope = WorkspaceScope.of(context);
     final bookmarks = context.read<BookmarkBloc?>();
     if (bookmarks != null) _updateBookBookmarks(bookmarks.state);
     _syncSearchHostActiveTab();
@@ -641,6 +642,11 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     _bookmarkScope = WorkspaceScope.of(context);
     _hasBookmarks = _hasVisibleBookmarks(bloc.state);
     _bookmarksSub = bloc.stream.listen(_updateBookBookmarks);
+    // מנוי ולא watch: watch בנה מחדש את הקורא בכל עדכון של השולחנות.
+    _workspacesSub = WorkspaceScope.changes(context)?.listen((scope) {
+      _bookmarkScope = scope;
+      _updateBookBookmarks(bloc.state);
+    });
   }
 
   bool _hasVisibleBookmarks(BookmarkState state) {
@@ -835,6 +841,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     _textBookSub.cancel();
     _libraryReloadSub?.cancel();
     _bookmarksSub?.cancel();
+    _workspacesSub?.cancel();
     super.dispose();
   }
 
