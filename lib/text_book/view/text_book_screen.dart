@@ -214,6 +214,9 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   StreamSubscription<BookmarkState>? _bookmarksSub;
   WorkspaceScope _bookmarkScope = WorkspaceScope.all;
   ValueListenable<TickerModeData>? _tickerModeNotifier;
+
+  /// בקשת הפוקוס לתוכן מהבנייה האחרונה של הספר הטעון.
+  void Function(Duration)? _focusContentAfterFrame;
   bool _pendingTextDisplayPolicyReload = false;
   bool _pendingFontFamilyReload = false;
   bool _pendingNikudSettingsReload = false;
@@ -525,76 +528,17 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     );
   }
 
-  /// בקשת focus אוטומטית לתוכן אחרי כל בנייה של הספר הטעון, וגם כשהטאב מוצג
-  /// שוב: טאב רקע שנשמר חי לא נבנה מחדש בהצגה, ובלי הבקשה הפוקוס נשאר חונה
-  /// בשורש אחרי שהתצוגה איבדה פוקוס (טאב תוסף ב-Windows, issue #7323).
-  void _focusContentAfterFrame() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) {
-        return;
-      }
-      final state = context.read<TextBookBloc>().state;
-      if (state is! TextBookLoaded) {
-        return;
-      }
-
-      // hasPrimaryFocus ולא hasFocus: ה-Focus הזה עוטף
-      // את כל גוף המסך (כולל פאנל החיפוש), ו-hasFocus מחזיר true
-      // גם כשצאצא (שדה החיפוש) ממוקד. unfocus כזה היה מסיר פוקוס
-      // מכל התת-עץ ומבריח את הסמן משדה החיפוש בכל הקלדה. כאן
-      // משחררים פוקוס רק אם ה-node הזה עצמו מחזיק בפוקוס.
-      if (state.showPageShapeView && _bookContentFocusNode.hasPrimaryFocus) {
-        _bookContentFocusNode.unfocus();
-        return;
-      }
-
-      // ה-callback הזה נרשם בכל build — כולל כשפתיחת מקלדת
-      // וירטואלית משנה את ה-viewport וגורמת rebuild. אסור לחטוף
-      // פוקוס כשהמשתמש נמצא בדיאלוג מעל המסך (חיפוש/איתור) או
-      // בשדה קלט כלשהו — חטיפה כזו סוגרת את המקלדת מיד אחרי
-      // שנפתחה (ראה תקדים דומה ב-resolveLeftPaneSearchFocus).
-      if (!(ModalRoute.of(context)?.isCurrent ?? true)) {
-        return;
-      }
-      if (isTextInputFocusNode(FocusManager.instance.primaryFocus)) {
-        return;
-      }
-      // בטאב מפוצל רק החלונית הפעילה תופסת פוקוס: rebuild של
-      // חלונית אחרת (טעינת טווח תוכן) היה חוטף אותו באמצע גלילה.
-      final activePane = context.read<TabsBloc>().state.activePane;
-      if (activePane != null && !identical(activePane, widget.tab)) {
-        return;
-      }
-      // כשהמקלדת עוברת ל-WebView, הפוקוס של Flutter חונה בשורש
-      // העץ. בקשה ממסך הספר במצב הזה תחזיר את המקלדת ל-Flutter.
-      if (PluginTextReaderRegistry.instance.usesPlugin(widget.tab) &&
-          _bookContentFocusNode.nearestScope?.hasFocus != true) {
-        return;
-      }
-
-      if (!_bookContentFocusNode.hasFocus &&
-          !textSearchFocusNode.hasFocus &&
-          !navigationSearchFocusNode.hasFocus &&
-          !altTitlesSearchFocusNode.hasFocus) {
-        // ממקד את אזור הגלילה (ProgressiveScroll) דרך ה-requester
-        // שרשם CombinedView; הוא צאצא של ה-Focus הזה,
-        // לכן Ctrl+P/Home וכו' ממשיכים לעבוד. fallback ל-node הזה
-        // אם אין requester. בצורת הדף ה-requester של SimpleTextViewer
-        // ממקד את התוכן; בלעדיו הפוקוס נשאר חונה בשורש אחרי
-        // שהתצוגה איבדה פוקוס (טאב תוסף ב-Windows), ו-Flutter לא
-        // מבקש מהמערכת להחזיר את פוקוס החלון (issue #7323).
-        final didFocus =
-            _focusRepository?.requestTabContentFocus(widget.tab) ?? false;
-        if (!didFocus && !state.showPageShapeView) {
-          _bookContentFocusNode.requestFocus();
-        }
-      }
-    });
-    WidgetsBinding.instance.ensureVisualUpdate();
-  }
-
+  /// טאב רקע שנשמר חי לא נבנה מחדש כשהוא מוצג; בלי בקשת הפוקוס כאן הוא
+  /// נשאר חונה בשורש אחרי שהתצוגה איבדה פוקוס (טאב תוסף ב-Windows,
+  /// issue #7323).
   void _onTickerModeChanged() {
-    if (_tickerModeNotifier?.value.enabled ?? false) _focusContentAfterFrame();
+    final focusContent = _focusContentAfterFrame;
+    if (focusContent == null ||
+        !(_tickerModeNotifier?.value.enabled ?? false)) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback(focusContent);
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   @override
@@ -1179,7 +1123,70 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
             }
 
             if (state is TextBookLoaded) {
-              _focusContentAfterFrame();
+              // בקשת focus אוטומטית כשהספר נטען, וגם כשהטאב מוצג שוב
+              // (_onTickerModeChanged).
+              _focusContentAfterFrame = (_) {
+                if (!mounted) {
+                  return;
+                }
+
+                // hasPrimaryFocus ולא hasFocus: ה-Focus הזה עוטף
+                // את כל גוף המסך (כולל פאנל החיפוש), ו-hasFocus מחזיר true
+                // גם כשצאצא (שדה החיפוש) ממוקד. unfocus כזה היה מסיר פוקוס
+                // מכל התת-עץ ומבריח את הסמן משדה החיפוש בכל הקלדה. כאן
+                // משחררים פוקוס רק אם ה-node הזה עצמו מחזיק בפוקוס.
+                if (state.showPageShapeView &&
+                    _bookContentFocusNode.hasPrimaryFocus) {
+                  _bookContentFocusNode.unfocus();
+                  return;
+                }
+
+                // ה-callback הזה נרשם בכל build — כולל כשפתיחת מקלדת
+                // וירטואלית משנה את ה-viewport וגורמת rebuild. אסור לחטוף
+                // פוקוס כשהמשתמש נמצא בדיאלוג מעל המסך (חיפוש/איתור) או
+                // בשדה קלט כלשהו — חטיפה כזו סוגרת את המקלדת מיד אחרי
+                // שנפתחה (ראה תקדים דומה ב-resolveLeftPaneSearchFocus).
+                if (!(ModalRoute.of(context)?.isCurrent ?? true)) {
+                  return;
+                }
+                if (isTextInputFocusNode(FocusManager.instance.primaryFocus)) {
+                  return;
+                }
+                // בטאב מפוצל רק החלונית הפעילה תופסת פוקוס: rebuild של
+                // חלונית אחרת (טעינת טווח תוכן) היה חוטף אותו באמצע גלילה.
+                final activePane = context.read<TabsBloc>().state.activePane;
+                if (activePane != null && !identical(activePane, widget.tab)) {
+                  return;
+                }
+                // כשהמקלדת עוברת ל-WebView, הפוקוס של Flutter חונה בשורש
+                // העץ. בקשה ממסך הספר במצב הזה תחזיר את המקלדת ל-Flutter.
+                if (PluginTextReaderRegistry.instance.usesPlugin(widget.tab) &&
+                    _bookContentFocusNode.nearestScope?.hasFocus != true) {
+                  return;
+                }
+
+                if (!_bookContentFocusNode.hasFocus &&
+                    !textSearchFocusNode.hasFocus &&
+                    !navigationSearchFocusNode.hasFocus &&
+                    !altTitlesSearchFocusNode.hasFocus) {
+                  // ממקד את אזור הגלילה (ProgressiveScroll) דרך ה-requester
+                  // שרשם CombinedView; הוא צאצא של ה-Focus הזה,
+                  // לכן Ctrl+P/Home וכו' ממשיכים לעבוד. fallback ל-node הזה
+                  // אם אין requester. בצורת הדף ה-requester של SimpleTextViewer
+                  // ממקד את התוכן; בלעדיו הפוקוס נשאר חונה בשורש אחרי
+                  // שהתצוגה איבדה פוקוס (טאב תוסף ב-Windows), ו-Flutter לא
+                  // מבקש מהמערכת להחזיר את פוקוס החלון (issue #7323).
+                  final didFocus =
+                      _focusRepository?.requestTabContentFocus(widget.tab) ??
+                      false;
+                  if (!didFocus && !state.showPageShapeView) {
+                    _bookContentFocusNode.requestFocus();
+                  }
+                }
+              };
+              WidgetsBinding.instance.addPostFrameCallback(
+                _focusContentAfterFrame!,
+              );
 
               return Focus(
                 focusNode: _bookContentFocusNode,
