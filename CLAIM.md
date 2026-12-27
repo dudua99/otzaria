@@ -10,3 +10,4 @@ done so far:
 - tz DB init 37 ms sync on main isolate before reveal (main.dart:768 -> _initializeTimeZonesOnly): many tz.getLocation users in calendar -> next (risky)
 - acronyms 280 ms / +44 MB RSS, aramaic 202 ms / +27 MB at launch: needed by the first right click (shows nothing until loaded) -> keep
 next: weak numbers, related tests base/branch, merge-tree, LOADS.tsv, prbody/load-tools-fix
+done: prbody/load-tools-fix 5b12f63 (READY, perf/laaz-at-need-load-tools @ 607ec27af) 2026-12-27T06:31:34Z
