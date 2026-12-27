@@ -7,3 +7,7 @@ done so far:
 - flutter 3.50.1 from storage.googleapis.com
 next: flutter pub get on upstream/dev e34af2750, write a dart probe that builds an otzaria_search index for the report books and runs the report queries via app repositories
 heartbeat: 2026-12-27T09:58:05Z
+wip: wip/eng99 (probe/*.dart)
+running: full index build of v44 with the new engine: flutter test test/eng99/build_index_test.dart in /root/dev (upstream/dev e34af2750 + probe), log /root/eng99lib/build.log
+next: after the build, run report queries (probe/queries_test.dart) + code checks for UI/semantic issues
+heartbeat: 2026-12-27T10:04:30Z
