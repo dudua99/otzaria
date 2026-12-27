@@ -7,6 +7,8 @@ wip: wip/fix-load-library (not yet)
 done so far:
 - claimed
 - env ready: flutter 3.50.1, probe env, library v44+index in ~/.cache/otzaria-real-library
-next: instrument sqlite3 (pub-cache, local only) + run action probe library/findref scenarios
+- probe run1 (sql log): preview loads links 15k+4.6k rows ~310ms (NEEDED: inline links/anchors drawn in preview); find-ref open cold AltTocFlatIndexBuild 970ms/490k rows (palmoni5 warm-up a6b00fc2f); history open 40 stmts 1ms
+next: run2 with file/timer logging + typing letters + idle; logs /root/work/ap (local only)
 heartbeat: 2026-12-27T06:07:06Z
 heartbeat: 2026-12-27T06:24:12Z (loop)
+heartbeat: 2026-12-27T06:25:17Z
