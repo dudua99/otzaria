@@ -27,3 +27,4 @@ done so far:
 - branch suite: 1899 pass, 2 fail = pdf_page_keys (fixed in 925b9b906, 35/35 now) + support file wrongly listed (load error, not a test)
 - ui_lint no new, format/analyze clean, merge-tree: only #8296 itself conflicts
 next: base suite running in /home/user/base (log /tmp/suite-base.log), then prbody/8296r-fix (draft BODY in scratchpad)
+heartbeat: 2026-12-27T02:57:16Z (loop, suites running)
