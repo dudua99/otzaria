@@ -32,6 +32,8 @@ import 'package:otzaria/indexing/bloc/indexing_bloc.dart';
 import 'package:otzaria/indexing/bloc/indexing_event.dart';
 import 'package:otzaria/indexing/bloc/indexing_state.dart';
 import 'package:otzaria/attached_libraries/external_link_work_status.dart';
+import 'package:otzaria/search/seforim/seforim_backend.dart';
+import 'package:otzaria/search/seforim/seforim_index_work_status.dart';
 import 'package:otzaria/attached_libraries/repository/external_link_repository.dart';
 import 'package:otzaria/indexing/indexing_work_status.dart';
 import 'package:otzaria/indexing/indexing_resource_mode_listener.dart';
@@ -647,6 +649,7 @@ class MainWindowScreenState extends State<MainWindowScreen>
   StreamSubscription<Object?>? _semanticWorkStatusSub;
   SemanticWorkStatusReporter? _semanticWorkStatus;
   ExternalLinkWorkStatusReporter? _externalLinkWorkStatus;
+  SeforimIndexWorkStatusReporter? _seforimIndexWorkStatus;
 
   SemanticWorkStatusReporter _createSemanticWorkStatus() {
     final cubit = context.read<WorkStatusCubit>();
@@ -679,6 +682,11 @@ class MainWindowScreenState extends State<MainWindowScreen>
     final workStatus = context.read<WorkStatusCubit>();
     _externalLinkWorkStatus = ExternalLinkWorkStatusReporter(
       repository: ExternalLinkRepository.instance,
+      upsert: workStatus.upsert,
+      remove: workStatus.remove,
+    );
+    _seforimIndexWorkStatus = SeforimIndexWorkStatusReporter(
+      progress: SeforimBackend.instance.progress,
       upsert: workStatus.upsert,
       remove: workStatus.remove,
     );
@@ -1339,10 +1347,14 @@ class MainWindowScreenState extends State<MainWindowScreen>
     final hasUnindexedBooks =
         !requiresManualReindex &&
         await _indexingRepository.hasUnindexedBooks(library);
+    final lostLibraryIndex =
+        !autoUpdateIndex && await _indexingRepository.lostLibraryIndex();
     if (!mounted || !context.mounted) {
       return;
     }
 
+    final userDocuments = _indexingRepository
+        .unindexedUserDocumentsAfterRebuild(library);
     final pendingReconciliation = _pendingHiddenReconciliation(
       library,
       onSettled: _onStartupIndexingSettled,
@@ -1352,6 +1364,8 @@ class MainWindowScreenState extends State<MainWindowScreen>
       autoUpdateIndex: autoUpdateIndex,
       hasUnindexedBooks: hasUnindexedBooks,
       hasPendingHiddenReconciliation: pendingReconciliation != null,
+      hasUnindexedUserDocuments: userDocuments.isNotEmpty,
+      lostLibraryIndex: lostLibraryIndex,
     );
 
     switch (decision) {
@@ -1383,6 +1397,18 @@ class MainWindowScreenState extends State<MainWindowScreen>
         }
         _tryStartDeferredStartupWork();
         return;
+      case StartupIndexingDecision.promptLibraryBuild:
+        if (await _showStartupManualReindexDialog(
+          context,
+          library,
+          reset: false,
+        )) {
+          _tryStartDeferredStartupWork();
+          return;
+        }
+        if (!mounted || !context.mounted) return;
+        if (userDocuments.isNotEmpty) continue refeedUserDocuments;
+        continue checkIndexStatus;
       case StartupIndexingDecision.startIndexing:
         _startupWorkGate.markIndexingDecisionResolved(expectIndexing: true);
         _tryStartDeferredStartupWork();
@@ -1390,6 +1416,19 @@ class MainWindowScreenState extends State<MainWindowScreen>
           StartIndexing(library, onSettled: _onStartupIndexingSettled),
         );
         return;
+      refeedUserDocuments:
+      case StartupIndexingDecision.refeedUserDocuments:
+        _startupWorkGate.markIndexingDecisionResolved(expectIndexing: true);
+        _tryStartDeferredStartupWork();
+        context.read<IndexingBloc>().add(
+          RunIndexing(
+            library,
+            books: userDocuments,
+            onSettled: _onStartupIndexingSettled,
+          ),
+        );
+        return;
+      checkIndexStatus:
       case StartupIndexingDecision.checkIndexStatus:
         _startupWorkGate.markIndexingDecisionResolved(expectIndexing: false);
         _tryStartDeferredStartupWork();
@@ -1421,10 +1460,12 @@ class MainWindowScreenState extends State<MainWindowScreen>
     _tryStartDeferredStartupWork();
   }
 
+  /// [reset] - האינדקס הקיים נמחק לפני הבנייה; אחרת אין אינדקס, רק בונים.
   Future<bool> _showStartupManualReindexDialog(
     BuildContext context,
-    library_model.Library library,
-  ) async {
+    library_model.Library library, {
+    bool reset = true,
+  }) async {
     if (_isShowingStartupManualReindexDialog) {
       return false;
     }
@@ -1434,16 +1475,22 @@ class MainWindowScreenState extends State<MainWindowScreen>
     try {
       final result = await showTwoActionsDialog(
         context: context,
-        title: 'נדרש איפוס אינדקס',
-        content: 'האינדקס הקיים אינו מעודכן ביחס לשינויים האחרונים בחיפוש. עד שתבצע איפוס ואינדוקס מחדש, ייתכן שחלק מיכולות החיפוש לא יעבדו כראוי.',
+        title: reset
+            ? 'נדרש איפוס אינדקס'
+            : context.settingsText('אינדקס החיפוש דורש בנייה מחדש'),
+        content: reset
+            ? 'האינדקס הקיים אינו מעודכן ביחס לשינויים האחרונים בחיפוש. עד שתבצע איפוס ואינדוקס מחדש, ייתכן שחלק מיכולות החיפוש לא יעבדו כראוי.'
+            : context.settingsText(
+                'האינדקס הקיים נבנה בגרסה קודמת של מנוע החיפוש, ויש לבנות אותו מחדש כדי לחפש. הבנייה רצה ברקע, וניתן להמשיך לעיין בספרים בינתיים.',
+              ),
         cancelText: 'אחר כך',
-        confirmText: 'אפס ועדכן',
+        confirmText: reset ? 'אפס ועדכן' : context.settingsText('בנה אינדקס'),
       );
       if (!mounted || !context.mounted || result != true) {
         return false;
       }
 
-      if (!await _indexingRepository.clearIndex()) {
+      if (reset && !await _indexingRepository.clearIndex()) {
         return false;
       }
       if (!mounted || !context.mounted) {
@@ -2030,6 +2077,7 @@ class MainWindowScreenState extends State<MainWindowScreen>
     _readerLocationTracker?.dispose();
     _semanticWorkStatusSub?.cancel();
     _externalLinkWorkStatus?.dispose();
+    _seforimIndexWorkStatus?.dispose();
     pageController.dispose();
     super.dispose();
   }

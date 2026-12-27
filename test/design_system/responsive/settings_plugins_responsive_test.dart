@@ -57,7 +57,6 @@ import 'package:otzaria/settings/widgets/settings_tab_scroll_view.dart';
 import 'package:otzaria/tools/calendar/bloc/calendar_cubit.dart';
 import 'package:otzaria/widgets/misc/expanding_chevron.dart';
 import 'package:otzaria/widgets/navigation/responsive_action_bar.dart';
-import 'package:otzaria_search_engine/otzaria_search_engine.dart';
 import 'package:path/path.dart' as p;
 
 import '../../test_helpers/memory_cache_provider.dart';
@@ -84,12 +83,6 @@ class _MockAttachedLibrariesBloc
 
 class _MockIndexingBloc extends MockBloc<IndexingEvent, IndexingState>
     implements IndexingBloc {}
-
-class _OpenEngine implements SearchEngine {
-  @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      throw UnimplementedError('$invocation');
-}
 
 class _StubCalendarCubit extends Cubit<CalendarState> implements CalendarCubit {
   _StubCalendarCubit(super.initialState);
@@ -361,9 +354,7 @@ void main() {
     File(p.join(temp.path, AppPaths.portableMarkerFileName)).createSync();
     AppPaths.debugOverrideResolvedExecutable(p.join(temp.path, 'otzaria.exe'));
     AppPaths.debugOverrideDataRootPath(temp.path);
-    TantivyDataProvider.instance = TantivyDataProvider.forTesting(
-      Future.value(_OpenEngine()),
-    );
+    TantivyDataProvider.instance = TantivyDataProvider.forTesting();
     // פתיחת מסד התוספים מחוץ ל-FakeAsync של testWidgets, שבו ה-IO הראשון נתקע.
     await PluginSystemDatabase.instance.close();
     await PluginRegistryRepository().getPermission('warmup', 'warmup');
