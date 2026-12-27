@@ -1,0 +1,76 @@
+reveal at 4528 ms after main
+SQL per isolate (count, ms): [('SqliteOpen', 177, 3), ('db_read_worker', 140, 9097), ('_RemoteRunner._remoteExecute', 73, 994), ('main', 64, 7), ('PluginDbRead', 20, 0), ('find_ref_db_worker', 13, 930), ('CacheWrite', 12, 0), ('UserStateRead', 10, 0), ('DbCapabilitiesProbe', 5, 1)]
+
+TOP SQL by time:
+  4761.8ms n=    3 rows=  44684 preRev=   1 first=   3301ms [db_read_worker] WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.source || <asynchronous suspension>
+  2817.0ms n=    3 rows=  12026 preRev=   1 first=   3503ms [db_read_worker] WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIn || <asynchronous suspension>
+   830.6ms n=    1 rows=  41579 preRev=   0 first=   6033ms [find_ref_db_worker] SELECT a.bookId, a.term, b.title FROM book_acronym a LEFT JOIN book b ON b.id = a.bookId ORDER BY a.bookId || <asynchronous suspension>
+   774.7ms n=    1 rows=    115 preRev=   1 first=   4310ms [db_read_worker] SELECT DISTINCT g.targetBookId, b.title AS targetBookTitle, a.name AS author, SUM(g.linkCount) AS linkCount FROM ( SELECT l.targetBookId, COUNT(*) AS linkCount  || <asynchronous suspension>
+   716.6ms n=    1 rows=   8372 preRev=   1 first=   2132ms [db_read_worker] SELECT * FROM book ORDER BY orderIndex, title; || <asynchronous suspension>
+   313.8ms n=    1 rows=   8372 preRev=   1 first=   1529ms [_RemoteRunner._remoteExecute] SELECT id, categoryId, title, orderIndex, totalLines, isBaseBook, heRef, sourceId, NULL AS isPersonal FROM book ORDER BY orderIndex, title || 
+   304.7ms n=    1 rows=   8372 preRev=   1 first=   3931ms [_RemoteRunner._remoteExecute] SELECT id, title, categoryId, orderIndex, N AS leadsShelf, heShortDesc, heDesc, NULL AS storedFileType, NULL AS storedFilePath FROM book ORDER BY orderIndex, ti || 
+    98.0ms n=    1 rows=   8285 preRev=   1 first=   4515ms [_RemoteRunner._remoteExecute] SELECT b.title, GROUP_CONCAT(DISTINCT g.name) as generationName FROM book b JOIN book_generation bg ON bg.bookId = b.id JOIN generation g ON g.id = bg.generatio || 
+    97.8ms n=    1 rows=   8372 preRev=   0 first=   7516ms [find_ref_db_worker] SELECT b.id, b.title, CASE WHEN b.isBaseBook = N THEN (SELECT r.title FROM category_closure cc JOIN category r ON r.id = cc.ancestorId WHERE cc.descendantId = b || <asynchronous suspension>
+    94.6ms n=    1 rows=   1498 preRev=   1 first=   4104ms [_RemoteRunner._remoteExecute] SELECT * FROM category ORDER BY orderIndex, title, id || 
+    86.2ms n=    1 rows=   7514 preRev=   1 first=   4204ms [_RemoteRunner._remoteExecute] SELECT ba.bookId, a.name FROM book_author ba JOIN author a ON a.id = ba.authorId ORDER BY ba.bookId, a.name || 
+    76.1ms n=    1 rows=      1 preRev=   1 first=   2808ms [_RemoteRunner._remoteExecute] SELECT dict FROM zstd_dict || 
+    12.4ms n=    1 rows=      1 preRev=   1 first=   2824ms [db_read_worker] SELECT dict FROM zstd_dict || <asynchronous suspension>
+     7.1ms n=    1 rows=    847 preRev=   1 first=   1418ms [_RemoteRunner._remoteExecute] SELECT id, title, categoryId FROM book WHERE id IN (SELECT bookId FROM book_protection UNION SELECT bookId FROM book_banner) || 
+     7.0ms n=    1 rows=    847 preRev=   1 first=   1227ms [_RemoteRunner._remoteExecute] SELECT bb.bookId, b.title, n.text FROM book_banner bb JOIN banner n ON n.id = bb.bannerId JOIN book b ON b.id = bb.bookId || 
+     5.3ms n=    1 rows=   1498 preRev=   0 first=  14209ms [main] SELECT * FROM category ORDER BY orderIndex, title; || <asynchronous suspension>
+     4.5ms n=    1 rows=   1498 preRev=   1 first=   2507ms [db_read_worker] SELECT * FROM category ORDER BY orderIndex, title; || <asynchronous suspension>
+     3.9ms n=   12 rows=   2199 preRev=   4 first=   2811ms [db_read_worker] SELECT l.*, COALESCE(lc.content, ?) AS content FROM line l LEFT JOIN line_content lc ON lc.id = l.id WHERE l.bookId = ? AND l.lineIndex >= ? AND l.lineIndex <=  || <asynchronous suspension>
+     1.9ms n=    3 rows=      0 preRev=   2 first=   4414ms [SqliteOpen] PRAGMA journal_mode=WAL || 
+     1.9ms n=    1 rows=   1498 preRev=   1 first=   1699ms [_RemoteRunner._remoteExecute] SELECT id, parentId, title, level, orderIndex FROM category ORDER BY orderIndex, title || 
+     1.6ms n=    1 rows=   3916 preRev=   0 first=   9815ms [db_read_worker] SELECT lc.content FROM line l LEFT JOIN line_content lc ON lc.id = l.id WHERE l.bookId = ? ORDER BY l.lineIndex; || <asynchronous suspension>
+     1.3ms n=    7 rows=   1232 preRev=   7 first=   4417ms [_RemoteRunner._remoteExecute] SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UN || 
+     1.0ms n=    1 rows=      0 preRev=   1 first=   2830ms [_RemoteRunner._remoteExecute] SELECT l.id AS lineId, lc.content AS content FROM line l LEFT JOIN line_content lc ON lc.id = l.id WHERE l.bookId = ? AND EXISTS (SELECT N FROM line_note n WHER || 
+     0.9ms n=   18 rows=     18 preRev=   9 first=   2526ms [db_read_worker] SELECT * FROM book WHERE title = ? LIMIT N; || <asynchronous suspension>
+     0.9ms n=    7 rows=    959 preRev=   7 first=   4416ms [_RemoteRunner._remoteExecute] SELECT type, name, sql FROM sqlite_master WHERE type IN (?…) || 
+     0.6ms n=    1 rows=     96 preRev=   1 first=   4312ms [db_read_worker] SELECT s.key AS structureKey, e.level AS level, l.lineIndex AS lineIndex, t.text AS label, lc.content AS line0, (SELECT pc.content FROM line p JOIN line_content || <asynchronous suspension>
+     0.6ms n=    1 rows=      0 preRev=   1 first=   1413ms [db_read_worker] PRAGMA cache_size=-N || <asynchronous suspension>
+     0.5ms n=    1 rows=    354 preRev=   1 first=   3530ms [_RemoteRunner._remoteExecute] SELECT l.lineIndex AS lineIndex, d.charStart AS charStart, d.span AS span FROM line l JOIN line_divine_name d ON d.lineId = l.id WHERE l.bookId = ? ORDER BY l.l || 
+     0.5ms n=    1 rows=      0 preRev=   1 first=    322ms [main] PRAGMA journal_mode=WAL || <asynchronous suspension>
+     0.4ms n=    1 rows=      0 preRev=   1 first=   2921ms [find_ref_db_worker] PRAGMA cache_size=-N || <asynchronous suspension>
+     0.4ms n=    1 rows=      0 preRev=   1 first=   2899ms [_RemoteRunner._remoteExecute] SELECT l.id AS lineId, l.lineIndex AS lineIndex, n.noteIndex AS noteIndex, n.charPos AS charPos, n.hasMarker AS hasMarker, n.body AS body FROM line l JOIN line_ || 
+     0.4ms n=   19 rows=      1 preRev=   9 first=   2527ms [db_read_worker] SELECT a.* FROM author a JOIN book_author ba ON a.id = ba.authorId WHERE ba.bookId = ? || <asynchronous suspension>
+     0.3ms n=    1 rows=    137 preRev=   1 first=    632ms [DbCapabilitiesProbe] SELECT type, name, sql FROM sqlite_master WHERE type IN (?…) || 
+     0.3ms n=   19 rows=     20 preRev=   9 first=   2527ms [db_read_worker] SELECT pd.* FROM pub_date pd JOIN book_pub_date bpd ON pd.id = bpd.pubDateId WHERE bpd.bookId = ? || <asynchronous suspension>
+     0.2ms n=    2 rows=      0 preRev=   2 first=    514ms [main] BEGIN EXCLUSIVE || <asynchronous suspension>
+     0.2ms n=    1 rows=      1 preRev=   1 first=   2921ms [find_ref_db_worker] SELECT COUNT(*) FROM book; || <asynchronous suspension>
+     0.2ms n=    1 rows=    137 preRev=   1 first=   2922ms [find_ref_db_worker] SELECT type, name, sql FROM sqlite_master WHERE type IN (?…) || <asynchronous suspension>
+     0.2ms n=    1 rows=      0 preRev=   1 first=   2899ms [_RemoteRunner._remoteExecute] SELECT l.lineIndex AS lineIndex, d.noteIndex AS noteIndex, d.charStart AS charStart, d.span AS span FROM line l JOIN line_note_divine_name d ON d.lineId = l.id  || 
+     0.2ms n=    1 rows=     51 preRev=   1 first=   2925ms [find_ref_db_worker] SELECT t.*, tt.text, COALESCE(l.lineIndex, t.lineId) as lineIndex FROM tocEntry t JOIN tocText tt ON t.textId = tt.id LEFT JOIN line l ON t.lineId = l.id WHERE  || <asynchronous suspension>
+     0.2ms n=    1 rows=    176 preRev=   1 first=    633ms [DbCapabilitiesProbe] SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UN || 
+     0.2ms n=    4 rows=      1 preRev=   4 first=   1118ms [main] SELECT octet_length(payload_json) AS n FROM lists WHERE box = ? AND key = ? || <asynchronous suspension>
+     0.2ms n=    1 rows=      1 preRev=   1 first=    631ms [DbCapabilitiesProbe] PRAGMA schema_version || 
+     0.2ms n=    1 rows=    176 preRev=   1 first=   1415ms [db_read_worker] SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UN || <asynchronous suspension>
+     0.2ms n=   19 rows=      0 preRev=   9 first=   2527ms [db_read_worker] SELECT t.* FROM topic t JOIN book_topic bt ON t.id = bt.topicId WHERE bt.bookId = ? || <asynchronous suspension>
+     0.2ms n=    1 rows=    176 preRev=   1 first=   2924ms [find_ref_db_worker] SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UN || <asynchronous suspension>
+
+TOP SQL by count:
+n=   19      0.4ms [db_read_worker] SELECT a.* FROM author a JOIN book_author ba ON a.id = ba.authorId WHERE ba.bookId = ? || <asynchronous suspension>
+n=   19      0.2ms [db_read_worker] SELECT t.* FROM topic t JOIN book_topic bt ON t.id = bt.topicId WHERE bt.bookId = ? || <asynchronous suspension>
+n=   19      0.2ms [db_read_worker] SELECT pp.* FROM pub_place pp JOIN book_pub_place bpp ON pp.id = bpp.pubPlaceId WHERE bpp.bookId = ? || <asynchronous suspension>
+n=   19      0.3ms [db_read_worker] SELECT pd.* FROM pub_date pd JOIN book_pub_date bpd ON pd.id = bpd.pubDateId WHERE bpd.bookId = ? || <asynchronous suspension>
+n=   18      0.9ms [db_read_worker] SELECT * FROM book WHERE title = ? LIMIT N; || <asynchronous suspension>
+n=   12      3.9ms [db_read_worker] SELECT l.*, COALESCE(lc.content, ?) AS content FROM line l LEFT JOIN line_content lc ON lc.id = l.id WHERE l.bookId = ?  || <asynchronous suspension>
+n=    9      0.1ms [SqliteOpen] PRAGMA busy_timeout=N || 
+n=    8      0.1ms [_RemoteRunner._remoteExecute] PRAGMA query_only=ON || 
+n=    8      0.0ms [_RemoteRunner._remoteExecute] PRAGMA temp_store=MEMORY || 
+n=    8      0.0ms [_RemoteRunner._remoteExecute] PRAGMA mmap_size=N || 
+n=    7      0.9ms [_RemoteRunner._remoteExecute] SELECT type, name, sql FROM sqlite_master WHERE type IN (?…) || 
+n=    7      1.3ms [_RemoteRunner._remoteExecute] SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? || 
+n=    5      0.0ms [PluginDbRead] PRAGMA busy_timeout=N || 
+n=    5      0.1ms [PluginDbRead] PRAGMA journal_mode || 
+n=    5      0.0ms [PluginDbRead] PRAGMA synchronous=NORMAL || 
+n=    5      0.1ms [PluginDbRead] SELECT plugin_id, type, scope, record_key, payload_json FROM plugin_published_record WHERE type = ? || 
+n=    5      0.0ms [UserStateRead] PRAGMA busy_timeout=N || 
+n=    4      0.0ms [SqliteOpen] BEGIN IMMEDIATE || 
+n=    4      0.1ms [_RemoteRunner._remoteExecute] SELECT id FROM book WHERE title = ? LIMIT N || 
+n=    4      0.2ms [main] SELECT octet_length(payload_json) AS n FROM lists WHERE box = ? AND key = ? || <asynchronous suspension>
+n=    4      0.0ms [main] SELECT payload_json FROM lists WHERE box = ? AND key = ? || <asynchronous suspension>
+n=    3      0.0ms [_RemoteRunner._remoteExecute] PRAGMA busy_timeout=N || 
+n=    3      1.9ms [SqliteOpen] PRAGMA journal_mode=WAL || 
+n=    3      0.0ms [SqliteOpen] PRAGMA busy_timeout || 
+n=    3      0.0ms [SqliteOpen] ROLLBACK || 
