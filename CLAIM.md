@@ -12,3 +12,4 @@ heartbeat 2026-12-27T09:07:22Z: built linux debug at d9aca02c7, library v44 in p
 heartbeat 2026-12-27T09:22:49Z: shots pushed qa-shots/8220-real2 @ c9c5ef3c3 (after_missing message clean); no new conflicts vs 54 open PRs; ui_lint/format/analyze clean; test/text_book+test/tabs running on branch (/tmp/branch_tests.log) and base 5c11a284a
 next: counts, BODY/VERDICT, prbody/8220c-fix
 heartbeat 2026-12-27T09:33:11Z: suites still running (base +4272, branch +2481); BODY draft in progress
+done: prbody/8220c-fix 2a32bdddaa86 (branch fix/renamed-book-saved-tab-8220 @ d9aca02c7, shots qa-shots/8220-real2 @ c9c5ef3c3) 2026-12-27T09:49:57Z
