@@ -3659,6 +3659,18 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
         !_shouldLoadLinksForState(runtimeStateBeforeWindowCheck)) {
       return;
     }
+    // טורי צורת הדף נקבעים רק כשרשימת המפרשים של הפתיחה נטענת. בקשה לפני כן
+    // יוצאת בלי יעדים ומעכבת את הבקשה של הבחירה שתוכרע; הכרעת הבחירה שולחת
+    // בקשה משלה (issue #8176).
+    if (runtimeStateBeforeWindowCheck is TextBookLoaded &&
+        runtimeStateBeforeWindowCheck.showPageShapeView &&
+        runtimeStateBeforeWindowCheck.awaitingInitialLinks &&
+        !_openingSelectionResolved &&
+        _openingCommentatorsReady?.isCompleted == false &&
+        targetBookTitlesOverride == null &&
+        !forceLoadAll) {
+      return;
+    }
 
     // נועלים גם את פתרון היעדים; הבקשה הממתינה האחרונה שומרת את ההקשר שלה.
     if (_isLoadingLinks) {
@@ -4331,6 +4343,9 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
     if (isClosed || current is! TextBookLoaded) return;
     if (current.book.title != book.title) return;
     _openingSelectionResolved = true;
+    // צורת הדף: רשימת המפרשים שפורסמה עוד לא הוחלה, ובלעדיה הטורים לא ידועים.
+    // החלת הרשימה שולחת את הבקשה (issue #8176).
+    if (current.showPageShapeView && !current.commentatorsLoaded) return;
     _loadLinksInBackground(book, current.visibleIndices);
   }
 
