@@ -17,3 +17,9 @@ heartbeat: 2026-12-27T07:25Z
 - branch perf/reader-loads-load-reader @ 84217ca52 pushed: 981f8f77a test (dev: 1408 re-read lines, 30 vs 9 requests), 84217ca52 fix (rule flipped to a margin inside the window; first window = regular 120/260, initial 80/180 constants removed; lib net -1)
 - running: test/text_book -j 1 in /home/user/lrc (branch) and /home/user/base (dev), logs /home/user/logs/suite-*.log
 next: harness on branch (h-fix.txt), probe real app before/after (split view scroll), merge-tree vs PRs touching text_book_bloc.dart, LOADS.tsv + BODY
+heartbeat: 2026-12-27T07:05Z
+- harness branch vs dev (h-dev.txt / h-fix.txt in wip): open בראשית 9->5 reads 15->13 states; scroll just-opened משנה ברורה@9000 618->37 reads 413->219 states; שו"ע@2500 500->24; tab show x5 ברכות 20->5
+- merge-tree vs all 44 open PRs: no new conflict
+- real app fix build: open בראשית 5 textRange, 0 ApplyBookContentRange (dev 9-11 / 2-3); scroll just opened MB@9000: 18 textRange, 136-155 states
+- running: dev build probe (ld/dev2), suites test/text_book -j 2 in /home/user/lrc + /home/user/base
+next: dev numbers, then weak pair if time, VERDICT/BODY (draft in wip load-reader/BODY.md)
