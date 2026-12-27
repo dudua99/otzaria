@@ -145,7 +145,7 @@ import 'package:otzaria/shortcuts/shortcut_helper.dart';
 import 'package:otzaria/pdf_book/utils/pdf_shortcut_bindings.dart';
 import 'package:otzaria/pdf_book/models/pdf_reading_location.dart';
 import 'package:otzaria/pdf_book/models/pdf_book_render_observation.dart';
-import 'package:otzaria/book_common/view/reading_history_tooltip.dart';
+import 'package:otzaria/book_common/view/reader_history_items.dart';
 import 'package:otzaria/pdf_book/view/widgets/pdf_navigation_back_scope.dart';
 import 'package:otzaria/shortcuts/shortcut_validator.dart';
 import 'package:otzaria/utils/link_helpers.dart';
@@ -4768,8 +4768,7 @@ class _PdfBookScreenState extends State<PdfBookScreen>
                           onToggle: () => _setLeftPaneVisibility(!showLeftPane),
                         ),
                       ),
-                      AppTopBarItem(widget: _buildHistoryBackButton()),
-                      ?_buildHistoryForwardItem(context, loaded: loaded),
+                      ..._buildHistoryItems(context, loaded: loaded),
                     ],
                     center: _buildPdfCenter(context),
                     trailingItems: [
@@ -5845,80 +5844,41 @@ class _PdfBookScreenState extends State<PdfBookScreen>
     return result;
   }
 
-  Widget _buildHistoryBackButton() =>
-      BlocSelector<PdfBookBloc, PdfBookState, bool>(
-        bloc: _bloc,
-        selector: (state) => state is PdfBookLoaded,
-        builder: (context, loaded) => ListenableBuilder(
-          listenable: Listenable.merge([
-            widget.tab.navigationHistory,
-            widget.tab.outline,
-          ]),
-          builder: (context, _) {
-            final previous = loaded
-                ? widget.tab.navigationHistory.previous
-                : const <PdfReadingLocation>[];
-            final page = previous.firstOrNull?.pageNumber;
-            return BarSplitButton<int>(
-              key: const ValueKey('pdf-back-location'),
-              tooltip: historyTooltip(
-                context,
-                page == null ? '' : _describePage(context, page),
-                'חזרה למיקום הקודם',
-                'חזרה אל {place}',
-              ),
-              icon: FluentIcons.bookmark_24_regular,
-              compact: AppDensity.of(context).isCompact,
-              onPressed: page == null ? null : _returnToPreviousLocation,
-              entries: [
-                for (var index = 0; index < previous.length; index++)
-                  AppMenuEntry(
-                    value: index,
-                    label: _describePage(context, previous[index].pageNumber),
-                  ),
-              ],
-              onSelected: (index) => _travelToLocation(
-                previous[index],
-                (current) => pdf_events.ReturnToPreviousPdfLocation(
-                  current,
-                  previous[index],
-                  index,
-                ),
-              ),
-              menuTooltip: context.settingsText('מיקומים קודמים בספר'),
-            );
-          },
-        ),
-      );
-
-  /// "קדימה" צמוד ל"חזרה", כמו בדפדפן, ומופיע רק כשיש לאן להתקדם. בחלונית
-  /// שאין בה מקום לידו הוא עובר ל"עוד ⋮" (ראו [AppTopBar.mergeFoldedIntoTrailingMenu]).
-  AppTopBarItem? _buildHistoryForwardItem(
+  List<AppTopBarItem> _buildHistoryItems(
     BuildContext context, {
     required bool loaded,
   }) {
-    final page = loaded ? widget.tab.navigationHistory.next?.pageNumber : null;
-    if (page == null) return null;
-    final tooltip = historyTooltip(
+    final history = widget.tab.navigationHistory;
+    String? place(PdfReadingLocation? location) => loaded && location != null
+        ? _describePage(context, location.pageNumber)
+        : null;
+    return readerHistoryItems(
       context,
-      _describePage(context, page),
-      'מעבר קדימה',
-      'מעבר קדימה אל {place}',
-    );
-    return AppTopBarItem(
-      priority: AppTopBarPriority.normal,
-      menuAction: AppTopBarMenuAction(
-        label: tooltip,
-        icon: FluentIcons.arrow_right_24_regular,
-        onPressed: _goForwardLocation,
+      back: ReaderBackButton(
+        keyPrefix: 'pdf',
+        history: history,
+        place: () => place(history.last),
+        onBack: _returnToPreviousLocation,
+        previous: (context) {
+          final previous = history.previous;
+          return (
+            labels: [
+              for (final location in previous)
+                _describePage(context, location.pageNumber),
+            ],
+            go: (index) => _travelToLocation(
+              previous[index],
+              (current) => pdf_events.ReturnToPreviousPdfLocation(
+                current,
+                previous[index],
+                index,
+              ),
+            ),
+          );
+        },
       ),
-      widget: BarButton.icon(
-        key: const ValueKey('pdf-forward-location'),
-        tooltip: tooltip,
-        icon: FluentIcons.arrow_right_24_regular,
-        compact: AppDensity.of(context).isCompact,
-        onPressed: _goForwardLocation,
-      ),
+      forward: place(history.next),
+      onForward: _goForwardLocation,
     );
   }
 
