@@ -7,3 +7,9 @@ wip: wip/fix-lib8166c 60ef8f2
 done so far:
 - data downloaded (see wip README), QA harness reproduces 5,682 v44 COMMENTARY links demoted
 next: design = after pre-scan, for Tanakh deps whose blank same-chapter rows would be demoted, read comment + verse text from the repository and ADD homes (range header, span between homes, DH found in demoted verse not home); measure on harness; Kotlin + tests
+heartbeat: 2026-12-27T06:22:48Z
+wip: wip/fix-lib8166c f48c7c6 (patches-wip/ = 3 patches on otzaria@eefb4960: QA's 0001+0002 + wip commit)
+done so far:
+- h/rules.py simulates the keep-rules: header 50, between 1, adjacent 1, DH 31 links kept; all 50 RANGE-HEADERS kept; issue example still demoted
+- Kotlin: addTanakhTextHomes (post pre-scan, reads lines via repository.getLinesByIds) + tanakhTextHome; SefariaTanakhVerseCitationTest 9/9 pass (JDK 25 at github temurin25 release, h/noandroid.py local only)
+next: full jvmTest base vs branch; revert check; final counts per commentator (incl. Gur Aryeh), own sample of 200 after the fix; BODY; squash into one fix commit + test commit
