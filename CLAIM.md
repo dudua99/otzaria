@@ -292,3 +292,7 @@ No ta14 changes → no test/audit-ta14e.
 - Helping (ta9): test/attached_libraries/attached_library_portability_test.dart became free (#6385 closed 20.12, #8213 merged 27.12) and had never been fully read → full read: 2 loop tests strengthened on NEW group test/audit-ta9c @ f6809c450 → prbody/ta9c-g-fix ea41d88e3 READY (ledger claim/ta9).
 - Needs QA: qa-ta9c-g (T1 or T2, not T3).
 - Of 3056 *_test.dart on dev, every file has a ledger line; no other skipped-only file is free of open PR heads.
+
+## RUN T3 27.12 16:21Z–16:35Z — nothing to do: upstream/dev 2eb9b4caa unchanged since the 13:21Z run. 68 open PRs (search API, heads fetched; closed since 13:00Z: #8221 #8273, neither touches a skipped-only test file).
+- Port: nothing. QA: all -g-fix results checked — every READY has a READY -g-qa; ta4e NOT READY (parked, #6319 still open); ta7 IN PROGRESS (T2, claim/ta7 pushed 15:50Z). No QUEUE CLOSE line.
+- Audit: of 3056 *_test.dart on dev every file has a ledger line; every skipped-only file is still touched by an open PR head (#6319 #8224 #7669 #6283 #8306 #8156 #8343 #3036 #8157 #8335 #8337 #6220 #8046).
