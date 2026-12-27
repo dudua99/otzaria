@@ -139,6 +139,9 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
   /// מפעילה חיפוש חוזר עם אותה שאילתה ואותן אפשרויות — התוצאה זהה ממילא.
   String? _facetCountsSignature;
 
+  /// ספירות המנוע לפי ספר שמהן נבנו הספירות שב-state.
+  Map<String, int>? _facetBookCounts;
+
   /// מקור הפרמטרים המתקדמים בחיפוש-מחדש פנימי — הם חיים באירוע בלבד.
   UpdateSearchQuery? _lastUserSearch;
 
@@ -454,8 +457,12 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
                 : LexicalSearchPhase.streamingResults,
             total: update.totalCount,
           );
+          // אותה חתימה ואותן ספירות (מיון אחר, חזרה לשורש): העץ שב-state נכון.
           final countsForTree =
-              scopeEqualsSearch && update is! SearchCountProgress
+              scopeEqualsSearch &&
+                  update is! SearchCountProgress &&
+                  !(shouldSkipFacetRecount &&
+                      mapEquals(bookCounts, _facetBookCounts))
               ? bookCounts
               : null;
           if (countsForTree != null) {
@@ -853,6 +860,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     // החתימה נשמרת רק כשהספירות באמת נכנסות ל-state, כדי שהדילוג על ספירה
     // חוזרת לעולם לא יסתמך על ספירות שנזרקו בגלל requestId ישן.
     _facetCountsSignature = event.signature;
+    _facetBookCounts = event.bookCounts;
     emit(
       state.copyWith(facetCounts: event.facetCounts, facetCountsPending: false),
     );

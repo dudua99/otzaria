@@ -145,6 +145,7 @@ extension _SearchBlocFacets on SearchBloc {
           aggregated,
           requestId: requestId,
           signature: signature,
+          bookCounts: bookCounts,
         ),
       );
     } catch (error, stack) {
