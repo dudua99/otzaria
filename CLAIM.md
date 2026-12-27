@@ -290,3 +290,7 @@ Correction: some 'T3 26.12 HH:MMZ' stamps I wrote in ledgers ta11/ta12/ta5/ta4/t
 Open for the coordinator: QA of ta3d-g and ta2d-g; ta6/ta7 still blocked by open PRs #8213 #7669 #8224 #3036 #8114.
 
 ## RUN T3 27.12 10:20Z — upstream/dev e34af2750 (#8213 merged). CLAIM T3 27.12 10:25Z: re-read of ta11 files changed by #8213: test/core/app_paths_test.dart (+66) test/core/attached_library_portable_drive_test.dart (-4). Changes → NEW group test/audit-ta11c.
+T3 27.12 10:35Z — re-read on dev e34af2750 (#8213):
+test/core/app_paths_test.dart | kept | T3 27.12 new group read (4 cases "index folder stays when the old engine's index is removed": system / system+custom prebuilt / user prebuilt+old folder / user old folder only — each a distinct getIndexPath branch, before and after removeForeignIndex)
+test/core/attached_library_portable_drive_test.dart | kept | T3 27.12 diff re-read (configureEngineSource stub removed with the API)
+No ta11 changes → no test/audit-ta11c.
