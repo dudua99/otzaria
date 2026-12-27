@@ -102,16 +102,19 @@ void main() {
     expect(results.first.reference, endsWith('סימן ק"ב'));
   });
 
-  test('"שיעורי רבי דוד פוברסקי פסחים קב" — סימן קב בפסחים עדיין נמצא', () async {
-    seedLibrary(const [_poverskyPesachim, _poverskyBavaKamma]);
-    final results = await buildFindRefRepo(
-      tocEntries: const {
-        8163: [_simanKav],
-      },
-    ).findRefs('שיעורי רבי דוד פוברסקי פסחים קב');
+  test(
+    '"שיעורי רבי דוד פוברסקי פסחים קב" — סימן קב בפסחים עדיין נמצא',
+    () async {
+      seedLibrary(const [_poverskyPesachim, _poverskyBavaKamma]);
+      final results = await buildFindRefRepo(
+        tocEntries: const {
+          8163: [_simanKav],
+        },
+      ).findRefs('שיעורי רבי דוד פוברסקי פסחים קב');
 
-    expect(results, isNotEmpty);
-    expect(results.first.title, _poverskyPesachim.title);
-    expect(results.first.reference, endsWith('סימן ק"ב'));
-  });
+      expect(results, isNotEmpty);
+      expect(results.first.title, _poverskyPesachim.title);
+      expect(results.first.reference, endsWith('סימן ק"ב'));
+    },
+  );
 }
