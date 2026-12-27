@@ -32,3 +32,8 @@ heartbeat: 2026-12-27T15:49:42Z
 - branch now 4 commits (wip/fix-load-settings-branch ae1883fd5), lib +24 -4. CONFLICT with open #8306 (ypl, same two ModalRoute lines -> isContentCovered(context), which still calls ModalRoute.of): variant on top of #8306 = wip/fix-load-settings-on8306 (fix 1 only so far)
 next: after2 probe (both fixes) normal + weak for the 5 actions; related tests (/root/out/related.txt, 113 files) branch vs base; add fix 2 to the on8306 variant; prbody
 heartbeat: 2026-12-27T16:06:39Z after2 normal done (history 4,059 / bookmarks 1,426 / workspace 3,680 widgets); weak after2 running; branch tests running
+heartbeat: 2026-12-27T16:08:57Z
+- branch suite on first version: 3,164 pass / 4 skip / 1 fail = plugin_reader_location_keeps_focus_test (mock WorkspaceBloc returns null stream). Fixed: subscription moved into WorkspaceScope.changes() (try/catch like WorkspaceScope.of). Final commit 4 = 1bbab3a8f (wip/fix-load-settings-branch2), lib +31 -4.
+- after2 normal: history 4,059 / bookmarks 1,426 / workspace 3,680 widgets (before 20,546 / 17,913 / 36,711); max_build 6.2 / 4.1 / 6.4 ms (before 30.6 / 28.4 / 42.7). after2 weak max_build 4.4 / 4.4 / 5.8 ms
+- running: branch suite (/root/out/tests_branch2.log, 119 files /root/out/related2.txt) + base suite (/root/base, tests_base.log) + before-weak probe (/root/out/before-weak.tsv, dev lib swapped in /home/user/otzaria; final lib saved /tmp/tbs_final.dart /tmp/ws_final.dart)
+next: medians, LOADS.tsv, merge-tree, push perf/reader-dialog-rebuild-load-settings + on8306 variant + prbody/load-settings-fix
