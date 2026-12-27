@@ -1838,6 +1838,9 @@ class RenderSuperSliverList extends RenderSliverMultiBoxAdaptor
         !identical(_pendingTarget!.owner, _extentManager.revealOwner)) {
       _completePendingTarget();
     }
+    if (_pendingTarget != null) {
+      ++_extentManager.targetLayouts;
+    }
     final anchoredHeader = _header;
     final headerItem = anchoredHeader == null
         ? null

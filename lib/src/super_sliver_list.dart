@@ -372,6 +372,19 @@ class ListController extends ChangeNotifier {
   List<ItemPosition>? computeItemPositions() =>
       _delegate?.delegate.computeItemPositions();
 
+  /// How many layouts of the attached list moved toward or landed on a
+  /// requested target: [jumpToIndex], the jump that starts [scrollToIndex] and
+  /// the initial index. Starts at 0 for every attached list.
+  ///
+  /// Those layouts move the content on purpose, yet like the corrections that
+  /// keep the visible content in place (measured extents replacing estimates,
+  /// padding, header anchoring) they change the scroll pixels without a
+  /// [ScrollUpdateNotification]. Comparing this count between two
+  /// [ScrollMetricsNotification]s tells the two apart without inspecting any
+  /// child, for example for a scrollbar that keeps its thumb still while only
+  /// estimates change.
+  int get targetLayouts => _delegate?.targetLayouts ?? 0;
+
   /// Maps viewport scroll pixels to an item; null outside this list's content.
   int? indexForScrollOffset(double pixels) =>
       _delegate?.delegate.indexForScrollOffset(pixels);
