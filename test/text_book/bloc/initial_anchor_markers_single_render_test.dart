@@ -30,6 +30,7 @@ class _Repository extends TextBookRepository {
     this.noCommentators = false,
     this.anchorQuery,
     this.unfilteredLinks,
+    this.contentGate,
   }) : super(fileSystem: FileSystemData.instance);
 
   final int anchoredLine;
@@ -41,13 +42,22 @@ class _Repository extends TextBookRepository {
   final Future<Set<int>> Function()? anchorQuery;
   final Future<List<Link>> Function()? unfilteredLinks;
 
+  /// התוכן נטען רק כשהוא מסתיים.
+  final Future<void>? contentGate;
+
+  /// מספר השליפות של רשימת המפרשים.
+  var commentatorsRequests = 0;
+
   /// היעדים שבהם נטענו הקישורים, לפי הסדר.
   final linkRequests = <List<String>?>[];
 
   final _lines = List.generate(400, (i) => 'שורה $i');
 
   @override
-  Future<String> getBookContent(TextBook book) async => _lines.join('\n');
+  Future<String> getBookContent(TextBook book) async {
+    await contentGate;
+    return _lines.join('\n');
+  }
 
   @override
   Future<BookContentRange?> getBookContentRange(
@@ -57,6 +67,7 @@ class _Repository extends TextBookRepository {
     int? maxChars,
     bool budgetFromEnd = false,
   }) async {
+    await contentGate;
     final start = startLine.clamp(0, _lines.length - 1);
     final end = endLine.clamp(start, _lines.length - 1);
     return BookContentRange(
@@ -73,6 +84,7 @@ class _Repository extends TextBookRepository {
   @override
   Future<({List<CommentatorInfo> commentators, Set<String> rare})>
   getCommentatorsDetailed(TextBook book) async {
+    commentatorsRequests++;
     await Future<void>.delayed(commentatorsDelay);
     return (
       commentators: noCommentators
@@ -147,8 +159,9 @@ TextBookBloc _open(
   bool isReader = true,
   bool showPageShapeView = false,
   List<String>? commentators,
+  String title = 'ספר בדיקה',
 }) {
-  final book = TextBook(title: 'ספר בדיקה', source: BookSource.user);
+  final book = TextBook(title: title, source: BookSource.user);
   final bloc = TextBookBloc(
     repository: repository,
     initialState: TextBookInitial.named(
@@ -322,6 +335,39 @@ void main() {
           'הבקשה הראשונה יצאה בלי יעדים לפני שטורי צורת הדף נקבעו, והבקשה של '
           'הבחירה שהוכרעה חיכתה לה',
     );
+  });
+
+  test('רשימת המפרשים נשלפת במקביל לתוכן הספר, ולא אחרי ההצגה, ופעם אחת '
+      '(issue #8176)', () async {
+    final content = Completer<void>();
+    addTearDown(() {
+      if (!content.isCompleted) content.complete();
+    });
+    final repository = _Repository(
+      anchoredLine: 10,
+      contentGate: content.future,
+    );
+    // ספר אחר: התוכן של 'ספר בדיקה' כבר במטמון מבדיקות קודמות.
+    final bloc = _open(
+      repository,
+      index: 10,
+      showPageShapeView: true,
+      title: 'ספר בדיקה לרשימת המפרשים',
+    );
+    addTearDown(bloc.close);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(bloc.state, isNot(isA<TextBookLoaded>()));
+    expect(
+      repository.commentatorsRequests,
+      1,
+      reason: 'רשימת המפרשים נשלפת רק אחרי שהתוכן נטען והספר הוצג',
+    );
+
+    content.complete();
+    await bloc.stream
+        .firstWhere((s) => s is TextBookLoaded && s.commentatorsLoaded)
+        .timeout(const Duration(seconds: 10));
+    expect(repository.commentatorsRequests, 1);
   });
 
   test('שאילתת עוגנים איטית אינה מעכבת את פתיחת הספר: כשאין ציונים בשורות '

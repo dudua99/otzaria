@@ -224,7 +224,12 @@ void main() {
         ),
       );
       await repository.started.future.timeout(const Duration(seconds: 3));
-      final opening = bloc.state as TextBookLoaded;
+      // רשימת המפרשים נשלפת במקביל לתוכן, ולכן עוד לפני ה-Loaded (#8176).
+      final opening =
+          await bloc.stream
+                  .firstWhere((state) => state is TextBookLoaded)
+                  .timeout(const Duration(seconds: 3))
+              as TextBookLoaded;
       expect(opening.activeCommentators, isEmpty);
       expect(opening.linksLoading, isTrue);
 

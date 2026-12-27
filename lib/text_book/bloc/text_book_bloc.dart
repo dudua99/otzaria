@@ -1029,6 +1029,13 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
     // את הטעינה (TextBookError) כשהן נדרשות למטה, ולא כשגיאה לא-מטופלת.
     final bookNotesFuture = _bookNotesLoader(book);
     bookNotesFuture.then<void>((_) {}, onError: (Object _) {});
+    // רשימת המפרשים נשלפת במקביל לתוכן: בצורת הדף הטורים, ואיתם בקשת
+    // הקישורים והצגת הטקסט, ממתינים לה (issue #8176).
+    final commentatorsBook = book;
+    final commentatorsFuture = event.loadCommentators
+        ? repository.getCommentatorsDetailed(book)
+        : null;
+    commentatorsFuture?.then<void>((_) {}, onError: (Object _) {});
 
     // ספר שנפתח עם חיפוש פעיל (מתוצאות חיפוש או טאב משוחזר): מזינים ברקע את
     // תבנית ההדגשה מבוססת-האינדקס, במקביל לטעינת התוכן — כך הרינדור מדגיש
@@ -1479,7 +1486,12 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       }
 
       if (event.loadCommentators) {
-        _loadCommentatorsInBackground(book);
+        _loadCommentatorsInBackground(
+          book,
+          detailedFuture: identical(book, commentatorsBook)
+              ? commentatorsFuture
+              : null,
+        );
       }
 
       _enrichHeCategoriesInBackground(book, enrichment);
@@ -4128,6 +4140,8 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
   Future<void> _loadCommentatorsInBackground(
     TextBook book, {
     bool restoreSelection = true,
+    Future<({List<CommentatorInfo> commentators, Set<String> rare})>?
+    detailedFuture,
   }) async {
     final groupsGeneration = ++_commentatorGroupsLoadGeneration;
     final openingGeneration = restoreSelection
@@ -4174,7 +4188,8 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       final sortOrder = BookSortOrder.fromName(
         Settings.getValue<String>(SettingsRepository.keyBookSortOrder),
       );
-      final detailed = await repository.getCommentatorsDetailed(book);
+      final detailed =
+          await (detailedFuture ?? repository.getCommentatorsDetailed(book));
       final commentatorsData = (
         all: [for (final item in detailed.commentators) item.title],
         rare: detailed.rare,
