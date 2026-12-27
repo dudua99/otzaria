@@ -18,3 +18,4 @@ wip: wip/fix-load-pdf 73638ecc3 (2 commits on upstream/dev 5d32e38bf: test 3a0eb
 next: dev5 normal done -> copy fix into /tmp/w/meas, run fix5 normal; LOADS.tsv; related tests base/branch
 heartbeat: 2026-12-27T06:42:57Z (loop, building/measuring)
 progress 2026-12-27T06:42:58Z: normal 5 runs dev vs fix: content (links ready) cold 2038->1365 ms, warm 1962->1332; worker SQL/open 1269->713 ms; window reads 2->1 (52,507->27,630 rows). running weak fix3 then dev3 (needs meas revert of pdf_book_screen.dart to dev).
+progress 2026-12-27T06:55:47Z: branch perf/pdf-links-window-once-load-pdf @ 73638ecc3 pushed; weak 3 runs: content cold 8608->5192, warm 7460->4826. data in wip/fix-load-pdf-data. running related tests (142 files) branch /tmp/w/app and base /tmp/w/base: /tmp/w/runrel.sh. next: counts -> prbody/load-pdf-fix
