@@ -11,3 +11,4 @@ next: profile build harness (flutter drive --profile -d linux) measuring time-to
 - running: bash /tmp/w/series.sh (after/before x3 launches, 6 opens each); re-run: see wip README
 next: compare medians, CPU profile of any gap; decide whether freeze exists in profile
 heartbeat: 2026-12-27T00:17:52Z
+heartbeat: 2026-12-27T00:33:04Z (loop)
