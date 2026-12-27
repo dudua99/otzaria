@@ -3345,14 +3345,14 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
     });
   }
 
-  Widget _buildLoading() => Container(
-    color: Theme.of(context).colorScheme.surfaceContainerHighest,
-    child: const Center(child: CircularProgressIndicator()),
-  );
-
   @override
   Widget build(BuildContext context) {
-    if (_isLoading) return _buildLoading();
+    if (_isLoading) {
+      return Container(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        child: const Center(child: CircularProgressIndicator()),
+      );
+    }
 
     if (_content == null || _content!.isEmpty) {
       return Container(
@@ -3376,7 +3376,10 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
           if (current is! TextBookLoaded || !current.awaitingInitialLinks) {
             _buildAfterMainTextFrame();
           }
-          return _buildLoading();
+          return ColoredBox(
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
+            child: const LoadingIndicator(),
+          );
         }
         if (current is TextBookLoaded) {
           _setNoCommentaryHere(
