@@ -1,0 +1,19 @@
+== שולחן ערוך, אורח חיים@2500#0 frames=55 thumbTravel=0.0 travelWithTextStill=0.0 movesWithTextStill=0
+  386	top=481.4	h=44.9	px=201173/447671	anchor=2498:79.0
+== שולחן ערוך, אורח חיים@2500#1 frames=44 thumbTravel=0.0 travelWithTextStill=0.0 movesWithTextStill=0
+  683	top=481.4	h=44.9	px=202313/450141	anchor=2498:79.0
+== שולחן ערוך, אורח חיים@2500#2 frames=37 thumbTravel=0.0 travelWithTextStill=0.0 movesWithTextStill=0
+  558	top=481.4	h=44.9	px=202313/450141	anchor=2498:79.0
+EXC Bad state: No element
+#0      Iterable.last (dart:core/iterable.dart:679)
+#1      _body (file:///tmp/w/rb/integration_test/thumb_probe_test.dart:125)
+<asynchronous suspension>
+#2      main.<anonymous closure> (file:///tmp/w/rb/integration_test/thumb_probe_test.dart:65)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723)
+<asynchronous suspension>
+
