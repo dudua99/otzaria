@@ -10,3 +10,8 @@ done so far:
 - flutter 3.50.1 at /root/sdk/flutter; worktrees /root/qa (branch 89475f5bf) /root/base (dev e0da4da24); pub get ok
 - v44 DB downloaded + sha256 verified, at /root/db/seforim.db (SeforimLibrary release v44-20261218123905 parts 000+001, zstd)
 next: own query set (amud order, chapter books with ':', shared exact aliases, AltToc books) through harness wip/fix-re8297-data fv_harness_test.dart on dev and branch; SQL check of every added location; tests branch vs base
+heartbeat: 2026-12-27T02:52:30Z
+done so far:
+- own query set /root/qaw/q_mine.txt (2641; 2341 not in author's set) through fv harness, dev vs branch: 2543 same, 98 location added first, rest identical
+- FOUND: 'הגהות הבח על ריף ב' -> 'דף ד:' (book 2325, TOC only 'דף א.' + 'דף ד:'): side letter of the amud mark matched as daf numeral when the query has no mark
+next: failing unit test for that case, fix in _soleTocTarget/_altTocCompetes (amud side not a location word), rerun harness, suites
