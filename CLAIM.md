@@ -4,3 +4,10 @@ worker: 00-W6
 plan: refactor the book-title toolbar widget into one shared widget used by text reader and PDF reader (notes/re8296.md), title not selectable in both. Result prbody/8296r-fix.
 instructions: FIX.md + notes/re8296.md
 wip: wip/fix-8296r (not yet)
+
+2026-12-27T02:02:32Z progress
+wip: wip/fix-8296r 015ec1015
+done so far:
+- commit 1 5772ef775: test/pdf_book/pdf_toolbar_book_title_test.dart from fix/pdf-title-not-selectable-8235 (0da0c6c83)
+- commit 2 015ec1015: shared lib/book_common/view/reader_book_title.dart (ReaderBookTitle + startTruncatedTitle), used by text_book_screen _buildTitle and pdf_book_screen _buildPdfCenter; analyze clean
+next: build native assets (pdfium), run test/pdf_book + test/text_book title tests on branch and base, ui_lint, merge-tree vs open PRs, write prbody/8296r-fix
