@@ -16,3 +16,4 @@ next: wide comparison on v44 dev vs branch with harness from wip/fix-findref-ver
 heartbeat: 2026-12-27T02:06:27Z
 running: wide comparison, harness fv_harness_test.dart (from wip/fix-findref-verify) copied to test/find_ref/ in worktrees base(dev 51519e9ca), v3(3d07be796), branch; FV_DB=v44 FV_Q=q_all.txt (6515 queries: gen.py 1865 new + findref-verify 3929 + qa 751) FV_TOP=200; queries+gen.py will be in wip/fix-re8297-data
 heartbeat: 2026-12-27T02:21:35Z (loop)
+heartbeat: 2026-12-27T02:36:37Z (loop)
