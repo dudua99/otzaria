@@ -125,7 +125,7 @@ class ExtentManager with ChangeNotifier {
 
   Object? revealOwner;
 
-  /// Number of layouts that moved toward or landed on a requested target.
+  /// Number of layout passes that moved the viewport toward a requested target.
   int targetLayouts = 0;
 
   /// Destination for item positions computed after each layout.

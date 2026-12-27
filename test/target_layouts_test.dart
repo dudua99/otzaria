@@ -84,4 +84,20 @@ void main() {
     expect(controller.anchor!.index, 0);
     expect(list.targetLayouts, count);
   });
+
+  testWidgets("a jump to the current position is not counted", (tester) async {
+    final controller = ItemScrollController();
+    await tester.pumpWidget(_host(controller, initialIndex: 500));
+    await tester.pumpAndSettle();
+    final list = controller.listController!;
+    final position = controller.scrollController!.position;
+    final pixels = position.pixels;
+    final count = list.targetLayouts;
+
+    controller.restoreAnchor(controller.anchor!);
+    await tester.pump();
+
+    expect(position.pixels, pixels);
+    expect(list.targetLayouts, count);
+  });
 }

@@ -372,9 +372,10 @@ class ListController extends ChangeNotifier {
   List<ItemPosition>? computeItemPositions() =>
       _delegate?.delegate.computeItemPositions();
 
-  /// How many layouts of the attached list moved toward or landed on a
-  /// requested target: [jumpToIndex], the jump that starts [scrollToIndex] and
-  /// the initial index. Starts at 0 for every attached list.
+  /// How many layout passes of the attached list moved the viewport toward a
+  /// requested target: [jumpToIndex], the final landing of [scrollToIndex]
+  /// and the initial index. A target that is already in place is not counted.
+  /// Starts at 0 for every attached list.
   ///
   /// Those layouts move the content on purpose, yet like the corrections that
   /// keep the visible content in place (measured extents replacing estimates,
