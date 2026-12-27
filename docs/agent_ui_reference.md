@@ -208,7 +208,7 @@ A first "delete" button in a list or card is `neutral` or an icon button; the ir
 | Expanding card | `ExpandableCard(header:, isExpanded:, children:)`, also in settings | `lib/widgets/layout/expandable_card.dart`, `lib/settings/widgets/expandable_settings_tile.dart` |
 | Expand arrow | `ExpandingChevron(isExpanded:, style: ExpandingChevronStyle.accordion/tree)` | `lib/widgets/misc/expanding_chevron.dart` |
 | Read-only tag or counter | `MetaChip(label:, tone: MetaChipTone.…, size: MetaChipSize.regular/small)` | `lib/widgets/layout/meta_chip.dart` |
-| Icon badge in a row | `ListIconBadge(icon:)` | `lib/widgets/lists/list_icon_badge.dart` |
+| Dense row in a side panel or a title bar menu | `CompactListRow` | `lib/widgets/lists/compact_list_row.dart` |
 | Section heading | `AppSectionLabel('…')` | `lib/widgets/text/app_section_label.dart` |
 
 - An `AppCard` has radius 8, an `outlineVariant` border and no shadow. Do not rebuild it with `Container` + `BoxDecoration`. Raw `Card` fails UIL-012.
