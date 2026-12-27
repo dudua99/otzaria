@@ -18,3 +18,5 @@ heartbeat: 2026-12-27T12:18:03Z
 - widget probe (CombinedView, real lines 0-7, mouse drag per word, context menu report): selectedText exact for 12 words, renderedSelection null in test; no extra letter there.
 - running: projection probe with removeNikud/removeTeamim/removePunctuation settings.
 next: commentary-pane path (ContextMenuUtils._reportCommentaryError / restoreCommentarySelection), link-anchor ranges in combined view.
+
+done: prbody/8332-fix 0d65d3d05 (NOT READY / NEEDS REPORT; not reproduced on dev e34af2750 with v44 text). wip: wip/fix-8332 5e24a1a
