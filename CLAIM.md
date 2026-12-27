@@ -10,3 +10,4 @@ done so far:
 - fail-on-base: 3 new tests fail on dev 5d32e38bf (5/2/2 probes), pass on c2f59b6d3; the 2 chmod tests fail on both (root)
 - own tests: A->B->A move OK, concurrent first calls agree; folder deleted externally after first use -> dev recreates it, branch SqliteException (no in-app flow deletes the current folder; Windows locks it via open user_state.db) = non-blocking note
 next: related suites base vs branch (-j 1), analyze/format/ui_lint, merge-tree vs open PRs, prbody/load-library3-qa
+heartbeat: 2026-12-27T09:11:07Z (loop 00-D, suites running: /tmp/runsuite.sh)
