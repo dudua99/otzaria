@@ -287,8 +287,7 @@ class _DateCell extends StatelessWidget {
                           : enabled
                           ? cs.onSurface
                           : Theme.of(context).disabledColor,
-                      fontWeight:
-                          isToday ? FontWeight.bold : FontWeight.normal,
+                      fontWeight: isToday ? FontWeight.bold : FontWeight.normal,
                     ),
                   ),
                 ),
