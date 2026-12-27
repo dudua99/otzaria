@@ -16,3 +16,4 @@ heartbeat: 2026-12-27T05:14:09Z
 - tikkun target 2 decision: NOT done. reason: first frame with only visible lines = unbuilt rows get estimated extent (package _defaultItemExtentEstimate); rows have only minHeight rowPitch (reader_row.dart:340) + SpecialRow, so no exact estimate; package delays cache area only on fast scroll (render_object.dart:2325).
 next: wait interleave, compare_action_probe.py, related tests base/branch counts, BODY/VERDICT
 heartbeat: 2026-12-27T05:33:59Z (loop)
+heartbeat: 2026-12-27T05:49:02Z (loop)
