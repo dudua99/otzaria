@@ -41,3 +41,4 @@ heartbeat: 2026-12-27T16:23:04Z
 - weak: history react 201->129, block 123->54, max_build 61->4.4; bookmarks 172->127 / 107->48 / 30->4.4; workspace 205->120 / 160->93 / 94->5.8 (raw in wip/fix-load-settings probe/raw)
 - conflicts: branch+#8306 and branch+#8320 conflict (dev+PR clean). Variants: wip/fix-load-settings-on8306b (df67e23a5), wip/fix-load-settings-on8320 (9b017053d); key tests (44) pass on both; the new tests fail on both PR heads (problem survives them)
 next: wait suites (tests_branch2.log, tests_base.log), write prbody/load-settings-fix, push perf/reader-dialog-rebuild-load-settings + perf/reader-dialog-rebuild-on-8306 + perf/reader-dialog-rebuild-on-8320
+done: prbody/load-settings-fix bb4ae70df (branch perf/reader-dialog-rebuild-load-settings @ 1bbab3a8f; variants perf/reader-dialog-rebuild-on-8306 @ df67e23a5, perf/reader-dialog-rebuild-on-8320 @ 9b017053d) 2026-12-27T16:30:43Z
