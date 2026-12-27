@@ -12,3 +12,8 @@ done so far:
 - commentators list query (getCommentatorsDetailed) 40-180 ms per open in read worker; SQL rewrite only 80->60 ms -> rejected, next = covering index in library (load-db)
 next: weak runs of cold 'open בראשית' dev vs without SZ ensureLoaded at reader initState (upper bound); decide A; count-builds for scroll
 heartbeat: 2026-12-27T06:30Z
+heartbeat: 2026-12-27T07:25Z
+- FOUND (main win): isContentWindowSufficient required the loaded range to extend 60 lines BEYOND the wanted window, while a load brings exactly the window -> a fresh window never sufficed: every visible-indices update re-read the whole window until warm-up finished; in split view + library preview (warming off) on EVERY scroll step. Bloc harness real v44 (test/perf/lr_open_probe_test.dart local, wip run_harness.sh): open בראשית 9 range reads (4 re-read the start); משנה ברורה@9000 scroll 200 steps before warm: 618 range reads, 413 states; שו"ע@2500: 500 reads.
+- branch perf/reader-loads-load-reader @ 84217ca52 pushed: 981f8f77a test (dev: 1408 re-read lines, 30 vs 9 requests), 84217ca52 fix (rule flipped to a margin inside the window; first window = regular 120/260, initial 80/180 constants removed; lib net -1)
+- running: test/text_book -j 1 in /home/user/lrc (branch) and /home/user/base (dev), logs /home/user/logs/suite-*.log
+next: harness on branch (h-fix.txt), probe real app before/after (split view scroll), merge-tree vs PRs touching text_book_bloc.dart, LOADS.tsv + BODY
