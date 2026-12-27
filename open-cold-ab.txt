@@ -1,0 +1,12 @@
+base run1 PROBE open#0 1157 ms 
+w run1 PROBE open#0 1009 ms 
+base run2 PROBE open#0 1137 ms 
+w run2 PROBE open#0 960 ms 
+base run3 PROBE open#0 1141 ms 
+w run3 PROBE open#0 950 ms 
+base run4 PROBE open#0 1130 ms 
+w run4 PROBE open#0 973 ms 
+base run5 PROBE open#0 1129 ms 
+w run5 PROBE open#0 976 ms 
+base run6 PROBE open#0 1107 ms 
+w run6 PROBE open#0 932 ms 

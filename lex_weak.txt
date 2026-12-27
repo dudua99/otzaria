@@ -1,0 +1,5 @@
+read_us=24000 translation_us=147418 acronyms_us=1057452 rss_delta_kb=65852 60338909
+read_us=23805 translation_us=146403 acronyms_us=1038092 rss_delta_kb=65464 379219484
+read_us=19991 translation_us=154231 acronyms_us=1039706 rss_delta_kb=64808 787808194
+read_us=11696 translation_us=154472 acronyms_us=1031344 rss_delta_kb=66104 166597068
+read_us=23905 translation_us=154889 acronyms_us=1026486 rss_delta_kb=65584 374497729
