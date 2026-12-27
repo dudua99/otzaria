@@ -9,3 +9,4 @@ done so far:
 - env: needs apt libgtk-3-dev for super_native_extensions native assets
 next: failing test commit, then fix: use _pinchScaleDeviation in _beginScaleIfNeeded
 heartbeat: 2026-12-27T06:35:24Z (loop; related tests running: /tmp/w/run.sh on branch + base)
+heartbeat: 2026-12-27T06:50:26Z (loop; related tests running: /tmp/w/run.sh on branch + base)
