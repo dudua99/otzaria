@@ -22,3 +22,4 @@ done so far: both profile bundles built (/home/user/dev, /home/user/br); smoke r
 running: /home/user/m/runall.sh (5 interleaved normal + 2 weak per side, ~35 min); re-run = build bundles then runall.sh
 next: htshow.py on /home/user/m/r/*.log, check HTFRAME of branch (first onstage frame = new font), write prbody/load-hidden-qa
 heartbeat: 2026-12-27T08:35:12Z (loop 00-C)
+heartbeat: 2026-12-27T08:50:15Z (loop 00-C)
