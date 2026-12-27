@@ -126,8 +126,8 @@ Future<void> phase(String name, Future<void> Function() action) async {
   final dirty = <String, int>{};
   if (Platform.environment['HT_DIRTY'] == '1') {
     debugOnRebuildDirtyWidget = (element, builtOnce) {
-      if (!builtOnce) return;
-      final chain = element.debugGetCreatorChain(6);
+      if (!element.dirty) return;
+      final chain = element.debugGetCreatorChain(14);
       final key = '${element.widget.runtimeType} <= $chain';
       dirty[key] = (dirty[key] ?? 0) + 1;
     };
@@ -372,6 +372,7 @@ Future<void> _main() async {
   });
   final size = settings.state.fontSize;
   await phase('font-size-up', () async {
+    watchFrames('visible-font-up', first, 6);
     settings.add(UpdateFontSize(size + 2));
   });
   await phase('font-size-back', () async {

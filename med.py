@@ -6,8 +6,8 @@ def load(fn):
             j=json.loads(l[8:]); d[j['phase']]=j
     return d
 groups={}
-for fn in sorted(glob.glob('/home/user/m/r/*.log')):
-    k=re.sub(r'\d+\.log$','',fn.split('/')[-1]); groups.setdefault(k,[]).append(load(fn))
+for fn in sorted(glob.glob('/home/user/m/r2/*.log')):
+    b=fn.split('/')[-1][:-4]; k=('lh2' if re.fullmatch(r'lh2\d',b) else 'lh' if re.fullmatch(r'lh\d',b) else re.sub(r'\d+$','',b)); groups.setdefault(k,[]).append(load(fn))
 phases=['idle-5s','scroll-active-30','font-size-up','font-size-back','dark-on','dark-off','switch-to-hidden-text','switch-back','font-size-up-2','switch-to-hidden-after-font','drag-and-back-hidden','font-size-back-2','minimized-idle-5s']
 for g,runs in groups.items():
     runs=[r for r in runs if 'font-size-up' in r]

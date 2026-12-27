@@ -1,0 +1,511 @@
+
+(org.otzaria.Otzaria:21027): dbind-WARNING **: 09:46:25.481: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(org.otzaria.Otzaria:21027): Atk-CRITICAL **: 09:46:25.626: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).
+The Dart VM service is listening on http://127.0.0.1:44431/F06Ri--SP9U=/
+HTPID 21027
+Pdfrx cache directory set to: /tmp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 5ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+🔎 תאימות אינדקס: missing_index (נמצא: null, נדרש: 12)
+📚 נקראו 0 ספרים מאונדקסים מהאינדקס
+[BooksCache] Seeded 8372 books from catalog
+⏱️ Transaction (books+categories): 171ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 42ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 310ms
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+Library version from schema_meta: 44
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /home/user/m/htroot.eQov/databases/cache.db
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - שמות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_d00490a47b730d609c2d923efd1b250b5b8da225.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - ויקרא
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_153dac5654ab01cd4a887273540e639e9784b54b.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - במדבר
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_4d5bfec412c5706c37990c386de753c8eee32b11.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - דברים
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_e9500e917950d6e04d41b1ca128d802355d7ab73.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - תהילים
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_ccf33b0797bd00e7ed45610d4432c752ad2505d6.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - משלי
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_f1f525bc305fe0fb2636a78089b1832a8c32abe1.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: הוספת טאב חדש - שבת
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_68a57d0798718ae7b26f8a72c5d5f0a415b923f9.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - עירובין
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_cfecfc2cdf6ced484c3ee9457db39577cd759633.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - פסחים
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_26c96c8f3cc1a6ce6035b2cd91ebeeed227a247c.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - יומא
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_d5fb01ae5c4f9e23ff66dc9cab9d713a4992a47f.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+DEBUG: הוספת טאב חדש - משנה ברורה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_ddab6036aa12a46b97388240de632d8a0a73c344.json
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_4847b598eb4db42f71e1219d082f7065fedc865b.json
+📁 File does not exist
+📁 File does not exist
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_4847b598eb4db42f71e1219d082f7065fedc865b.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+DEBUG: saved: null, returning: 0
+HTMISSING שולחן ערוך אורח חיים
+DEBUG: הוספת טאב חדש - מסילת ישרים
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_5ce792b9e9457ec0bca4bf28534a766c47f13d4f.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+🔧 PdfBookTab created: book=pdf0, pageNumber=3
+DEBUG: הוספת טאב חדש - pdf0
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_3b86d248524c296e6dd188850020db9c9f6f61bd.json
+📁 File does not exist
+Book not found in DB for headings: pdf0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PdfDocument initial load: PdfDocumentRefKey(/home/user/m/pdf/gemara.pdf) (57 ms)
+PdfViewer: Loaded 40 of 40 pages in 6 ms
+🔧 PdfBookTab created: book=pdf1, pageNumber=3
+DEBUG: הוספת טאב חדש - pdf1
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /home/user/m/htroot.eQov/per_book_settings/settings_a494901e58a84ca95009b4ec3beb1e24c6a802d1.json
+📁 File does not exist
+Book not found in DB for headings: pdf1
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PdfDocument initial load: PdfDocumentRefKey(/home/user/m/pdf/gemara2.pdf) (16 ms)
+PdfViewer: Loaded 60 of 60 pages in 13 ms
+DEBUG: הוספת טאב חדש - חיפוש
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching search.completed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+HTPHASE {"phase":"idle-5s","ms":7003,"frames":0,"buildMsMax":0,"buildMsSum":0.0,"tasks":5,"builds":0,"topBuilds":{},"roots":{},"timersCreated":{"#3      new Timer (dart:async/timer.dart:48)":2},"timersFired":{"#3      new Timer (dart:async/timer.dart:48)":2}}
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+HTPHASE {"phase":"scroll-active-30","ms":10555,"frames":32,"buildMsMax":16.815,"buildMsSum":69.85500000000002,"tasks":3122,"builds":4400,"topBuilds":{"Listener":247,"BUILD":189,"Semantics":124,"RawGestureDetector":108,"Padding":101,"MouseRegion":94,"_GestureSemantics":91,"SelectionRegistrarScope":90,"RepaintBoundary":88,"SizedBox":83,"GestureDetector":76,"LayoutBuilder":71,"DecoratedBox":70,"KeyedSubtree":69,"Expanded":68,"NotificationListener<ScrollNotification>":66,"Semantics.updateChildren":64,"NotificationListener<ScrollMetricsNotification>":64,"Semantics.ensureGeometry":64,"Semantics.ensureSemanticsNode":64,"AutomaticKeepAlive":62,"KeepAlive":62,"_SelectionKeepAlive":62,"IndexedSemantics":62,"ValueListenableBuilder<bool>":62,"NotificationListener<KeepAliveNotification>":62,"Column":61,"Builder":51,"ConstrainedBox":50,"Container":49,"CustomPaint":41,"Row":41,"Stack":37,"Positioned":34,"ListenableBuilder":34,"_FocusInheritedScope":33,"COMPOSITING":32,"SEMANTICS (root)":32,"SEMANTICS":32,"Focus":32},"roots":{"KeyedSubtree":"26x/888","Row":"3x/743","CustomPaint":"26x/701","MouseRegion":"31x/434","ScrollablePositionedList":"1x/308","SplitBookNextPartButton":"30x/270","BlocBuilder<TextBookBloc, TextBookState>":"3x/255","ScrollablePositionedListScrollbar":"31x/241","ValueListenableBuilder<String>":"1x/91","Stack":"2x/67","SelectionCopyShortcuts":"1x/60","Padding":"1x/56","_InheritedProviderScope<TextBookBloc?>":"30x/30","SmartTextWidget":"2x/18","NotificationListener<ScrollNotification>":"1x/16","ClipRect":"1x/5","ValueListenableBuilder<bool>":"1x/4","AdaptiveSidePane":"1x/4","LayoutBuilder":"1x/1"},"timersCreated":{"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":31,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":30,"#3      new Timer (dart:async/timer.dart:48)":1},"timersFired":{"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":29,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":29,"#3      new Timer (dart:async/timer.dart:48)":1}}
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+HTPHASE {"phase":"font-size-up","ms":2002,"frames":2,"buildMsMax":108.795,"buildMsSum":109.539,"tasks":1179,"builds":21758,"topBuilds":{"Semantics":1552,"Listener":887,"Padding":873,"MouseRegion":666,"SizedBox":538,"RawGestureDetector":428,"CustomPaint":412,"DefaultSelectionStyle":389,"_FocusInheritedScope":362,"Focus":360,"Builder":356,"BUILD":353,"IconTheme":347,"GestureDetector":342,"LayoutBuilder":314,"ConstrainedBox":313,"Center":312,"BlocBuilder<SettingsBloc, SettingsState>":307,"DecoratedBox":292,"RichText":291,"ListenableBuilder":274,"Container":272,"DefaultTextStyle":248,"AnimatedDefaultTextStyle":248,"Actions":245,"_ActionsScope":245,"BlocListener<SettingsBloc, SettingsState>":244,"_InkFeatures":240,"NotificationListener<LayoutChangedNotification>":240,"Material":240,"ExcludeSemantics":231,"Icon":229,"InkWell":226,"_InkResponseStateWidget":226,"_ParentInkResponseProvider":226,"SmartTextWidget":213,"SelectionFillRichText":208,"ReaderLineBlock":204,"PluginCorrectionParagraph":204,"SelectionFillText":204},"roots":{"Row":"22x/8834","Stack":"10x/2405","LibraryGridKeyNavigator":"1x/2229","ScrollablePositionedList":"1x/2012","CustomPaint":"192x/1953","BlocBuilder<SettingsBloc, SettingsState>":"222x/1556","SingleChildScrollView":"1x/579","Column":"2x/477","Padding":"15x/255","BlocBuilder<TextBookBloc, TextBookState>":"4x/254","BlocListener<SearchBloc, SearchState>":"1x/119","CustomScrollView":"1x/113","OtzariaSearchActionScope":"1x/84","Text":"33x/69","KeyedSubtree":"2x/66","ListenableBuilder":"18x/60","SelectionCopyShortcuts":"1x/60","SmartTextWidget":"9x/58","MouseRegion":"4x/56","TantivyFullTextSearch":"1x/41","IgnorePointer":"1x/31","SplitBookNextPartButton":"2x/23","Transform":"2x/20","NotificationListener<ScrollNotification>":"1x/16","ScrollablePositionedListScrollbar":"1x/8","AdaptiveSidePane":"2x/8","BlocBuilder<PluginSystemBloc, PluginSystemState>":"1x/6","_InheritedProviderScope<TextBookBloc?>":"2x/2","_TextButtonWithIconChild":"2x/2","TextButton":"2x/2"},"timersCreated":{"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":2,"#3      new Timer (dart:async/timer.dart:48)":1,"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1},"timersFired":{"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1,"#3      new Timer (dart:async/timer.dart:48)":1}}
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+HTPHASE {"phase":"font-size-back","ms":2002,"frames":2,"buildMsMax":124.16,"buildMsSum":124.959,"tasks":1176,"builds":21764,"topBuilds":{"Semantics":1552,"Listener":882,"Padding":878,"MouseRegion":670,"SizedBox":542,"RawGestureDetector":426,"CustomPaint":416,"DefaultSelectionStyle":389,"_FocusInheritedScope":362,"Focus":360,"Builder":355,"BUILD":355,"IconTheme":347,"GestureDetector":341,"LayoutBuilder":313,"ConstrainedBox":313,"Center":312,"BlocBuilder<SettingsBloc, SettingsState>":302,"RichText":291,"DecoratedBox":291,"ListenableBuilder":278,"Container":272,"DefaultTextStyle":248,"AnimatedDefaultTextStyle":248,"Actions":245,"_ActionsScope":245,"BlocListener<SettingsBloc, SettingsState>":243,"_InkFeatures":240,"NotificationListener<LayoutChangedNotification>":240,"Material":240,"ExcludeSemantics":231,"Icon":229,"InkWell":226,"_InkResponseStateWidget":226,"_ParentInkResponseProvider":226,"SmartTextWidget":217,"SelectionFillRichText":212,"ReaderLineBlock":208,"PluginCorrectionParagraph":208,"SelectionFillText":208},"roots":{"Row":"22x/8834","Stack":"10x/2405","LibraryGridKeyNavigator":"1x/2229","CustomPaint":"198x/2030","ScrollablePositionedList":"1x/1880","BlocBuilder<SettingsBloc, SettingsState>":"218x/1552","SingleChildScrollView":"1x/579","Column":"2x/477","BlocBuilder<TextBookBloc, TextBookState>":"4x/254","Padding":"13x/219","KeyedSubtree":"5x/165","BlocListener<SearchBloc, SearchState>":"1x/119","CustomScrollView":"1x/113","OtzariaSearchActionScope":"1x/84","Text":"33x/69","SelectionCopyShortcuts":"1x/60","ListenableBuilder":"18x/60","SmartTextWidget":"9x/57","MouseRegion":"4x/56","TantivyFullTextSearch":"1x/41","IgnorePointer":"1x/31","SplitBookNextPartButton":"2x/23","Transform":"2x/20","NotificationListener<ScrollNotification>":"1x/16","AdaptiveSidePane":"2x/8","ScrollablePositionedListScrollbar":"1x/8","BlocBuilder<PluginSystemBloc, PluginSystemState>":"1x/6","_TextButtonWithIconChild":"2x/2","TextButton":"2x/2","WidgetPlaceholder":"2x/2"},"timersCreated":{"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":2,"#3      new Timer (dart:async/timer.dart:48)":1,"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1},"timersFired":{"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1,"#3      new Timer (dart:async/timer.dart:48)":1}}
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+HTPHASE {"phase":"dark-on","ms":2002,"frames":2,"buildMsMax":162.791,"buildMsSum":273.88,"tasks":1826,"builds":57673,"topBuilds":{"Semantics":3740,"Listener":2241,"Padding":1877,"MouseRegion":1570,"SizedBox":1292,"RawGestureDetector":1145,"_FocusInheritedScope":1112,"Focus":1102,"Builder":1078,"DefaultSelectionStyle":1030,"AnimatedDefaultTextStyle":958,"GestureDetector":924,"IconTheme":883,"BUILD":857,"ConstrainedBox":852,"Center":844,"RichText":843,"CustomPaint":818,"Material":805,"DefaultTextStyle":759,"LayoutBuilder":717,"_InkResponseStateWidget":716,"Container":704,"Icon":683,"DecoratedBox":672,"_ActionsScope":654,"Actions":654,"_InkFeatures":585,"NotificationListener<LayoutChangedNotification>":585,"Theme":575,"_GestureSemantics":571,"ExcludeSemantics":569,"SelectionFillText":561,"_ParentInkResponseProvider":548,"_MaterialInterior":537,"SelectionFillRichText":526,"ListenableBuilder":517,"Tooltip":516,"InkWell":500,"InheritedCupertinoTheme":479},"roots":{"Row":"40x/13428","Stack":"49x/7479","LibraryGridKeyNavigator":"3x/6687","BlocBuilder<SettingsBloc, SettingsState>":"240x/5218","_NestedHook":"85x/4264","ScrollablePositionedList":"2x/4024","CustomPaint":"310x/3163","SingleChildScrollView":"5x/1739","Padding":"34x/900","_InkResponseStateWidget":"216x/842","_BackgroundTabMediaQuery":"51x/612","Text":"334x/554","Column":"6x/520","BlocBuilder<TextBookBloc, TextBookState>":"2x/502","AnimatedTheme":"145x/488","AnimatedDefaultTextStyle":"349x/464","Icon":"177x/441","_NavTreeRowSurface":"48x/416","SelectionFillText":"224x/404","IgnorePointer":"9x/279","OtzariaSearchActionScope":"3x/237","Material":"216x/222","_MaterialInterior":"155x/214","Builder":"205x/213","Tooltip":"116x/178","Theme":"151x/177","ClipRect":"36x/169","VirtualWindowFrame":"2x/166","OverflowTooltipText":"64x/160","AppContextMenuRegion":"158x/158"},"timersCreated":{"DbReadWorker.request (package:otzaria/data/data_providers/db_read_worker.dart:557)":2,"#3      new Timer (dart:async/timer.dart:48)":1,"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1},"timersFired":{"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"#3      new Timer (dart:async/timer.dart:48)":1}}
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+HTPHASE {"phase":"dark-off","ms":2006,"frames":5,"buildMsMax":144.142,"buildMsSum":426.574,"tasks":1828,"builds":57673,"topBuilds":{"Semantics":3740,"Listener":2241,"Padding":1877,"MouseRegion":1570,"SizedBox":1292,"RawGestureDetector":1145,"_FocusInheritedScope":1112,"Focus":1102,"Builder":1078,"DefaultSelectionStyle":1030,"AnimatedDefaultTextStyle":958,"GestureDetector":924,"IconTheme":883,"BUILD":857,"ConstrainedBox":852,"Center":844,"RichText":843,"CustomPaint":818,"Material":805,"DefaultTextStyle":759,"LayoutBuilder":717,"_InkResponseStateWidget":716,"Container":704,"Icon":683,"DecoratedBox":672,"_ActionsScope":654,"Actions":654,"_InkFeatures":585,"NotificationListener<LayoutChangedNotification>":585,"Theme":575,"_GestureSemantics":571,"ExcludeSemantics":569,"SelectionFillText":561,"_ParentInkResponseProvider":548,"_MaterialInterior":537,"SelectionFillRichText":526,"ListenableBuilder":517,"Tooltip":516,"InkWell":500,"InheritedCupertinoTheme":479},"roots":{"Row":"40x/13428","Stack":"49x/7479","LibraryGridKeyNavigator":"3x/6687","BlocBuilder<SettingsBloc, SettingsState>":"240x/5218","_NestedHook":"85x/4264","ScrollablePositionedList":"2x/4024","CustomPaint":"304x/3105","SingleChildScrollView":"5x/1739","Padding":"40x/959","_InkResponseStateWidget":"215x/841","_BackgroundTabMediaQuery":"51x/612","Text":"328x/554","Column":"6x/519","BlocBuilder<TextBookBloc, TextBookState>":"2x/502","AnimatedTheme":"145x/489","AnimatedDefaultTextStyle":"347x/462","Icon":"178x/443","_NavTreeRowSurface":"48x/416","SelectionFillText":"222x/372","IgnorePointer":"9x/279","OtzariaSearchActionScope":"3x/237","Material":"212x/222","_MaterialInterior":"154x/213","Builder":"205x/212","Tooltip":"114x/178","Theme":"148x/175","VirtualWindowFrame":"2x/166","ClipRect":"35x/166","OverflowTooltipText":"64x/160","AppContextMenuRegion":"158x/158"},"timersCreated":{"DbReadWorker.request (package:otzaria/data/data_providers/db_read_worker.dart:557)":2,"#3      new Timer (dart:async/timer.dart:48)":1,"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1},"timersFired":{"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"#3      new Timer (dart:async/timer.dart:48)":1}}
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+HTPHASE {"phase":"switch-to-hidden-text","ms":2006,"frames":9,"buildMsMax":107.328,"buildMsSum":196.622,"tasks":582,"builds":10467,"topBuilds":{"Listener":800,"Semantics":404,"RawGestureDetector":329,"_GestureSemantics":268,"RepaintBoundary":268,"SelectionRegistrarScope":240,"_FocusInheritedScope":235,"Padding":234,"BUILD":219,"MouseRegion":211,"Focus":202,"Builder":196,"GestureDetector":189,"SizedBox":175,"DefaultSelectionStyle":165,"DecoratedBox":162,"IconTheme":159,"KeyedSubtree":157,"LayoutBuilder":154,"AppContextMenuRegion":137,"CustomPaint":135,"_SelectionKeepAlive":134,"IndexedSemantics":134,"NotificationListener<KeepAliveNotification>":134,"KeepAlive":134,"AutomaticKeepAlive":134,"Column":131,"EnhancedGestureDetector":130,"ContextMenuRegion":124,"SelectionContainer":123,"BlocListener<SettingsBloc, SettingsState>":120,"BlocBuilder<SettingsBloc, SettingsState>":120,"_ChildBuilder":117,"ItemSelectionContainer":117,"ReaderItemBox":117,"ListenableBuilder":117,"InheritedCupertinoTheme":112,"SelectionFillRichText":111,"SmartTextWidget":99,"PluginCorrectionParagraph":95},"roots":{"ScrollablePositionedList":"3x/3438","Row":"5x/1955","CustomPaint":"91x/936","BlocBuilder<TabsBloc, TabsState>":"2x/545","KeyedSubtree":"16x/528","ReaderSurfaceScope":"1x/520","BlocBuilder<TextBookBloc, TextBookState>":"4x/505","_InkResponseStateWidget":"20x/242","Focus":"85x/232","AnimatedBuilder":"17x/187","SelectionCopyShortcuts":"3x/180","Stack":"5x/157","Padding":"16x/128","AnimatedTheme":"22x/106","Builder":"7x/61","NotificationListener<ScrollNotification>":"3x/49","MouseRegion":"3x/42","CombinedView":"2x/34","_FocusInheritedScope":"30x/30","BlocSelector<TabsBloc, TabsState, bool>":"2x/26","_InheritedProviderScope<HistoryBloc?>":"1x/20","Material":"19x/19","Tooltip":"18x/18","ClipRect":"4x/18","AppTopBarLayout":"2x/17","_IconButtonM3":"15x/15","_MaterialInterior":"15x/15","IconButton":"15x/15","EnhancedGestureDetector":"13x/13","AppContextMenuRegion":"13x/13"},"timersCreated":{"DbReadWorker.request (package:otzaria/data/data_providers/db_read_worker.dart:557)":10,"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":2,"TabsRepository.saveCurrentTabIndex (package:otzaria/tabs/tabs_repository.dart:397)":1,"#3      new Timer (dart:async/timer.dart:48)":1,"HistoryBloc._onCaptureStateForHistory (package:otzaria/history/bloc/history_bloc.dart:459)":1,"TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3433)":1},"timersFired":{"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":2,"TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3433)":1,"TabsRepository.saveCurrentTabIndex (package:otzaria/tabs/tabs_repository.dart:397)":1,"HistoryBloc._onCaptureStateForHistory (package:otzaria/history/bloc/history_bloc.dart:459)":1,"#3      new Timer (dart:async/timer.dart:48)":1}}
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+HTPHASE {"phase":"switch-back","ms":2007,"frames":6,"buildMsMax":115.705,"buildMsSum":159.02,"tasks":422,"builds":8788,"topBuilds":{"Listener":691,"Semantics":325,"RawGestureDetector":276,"RepaintBoundary":236,"_GestureSemantics":234,"SelectionRegistrarScope":208,"Padding":206,"BUILD":196,"_FocusInheritedScope":191,"MouseRegion":177,"Focus":173,"Builder":159,"SizedBox":156,"GestureDetector":153,"DecoratedBox":140,"KeyedSubtree":138,"LayoutBuilder":132,"DefaultSelectionStyle":131,"IconTheme":127,"CustomPaint":121,"AutomaticKeepAlive":118,"KeepAlive":118,"NotificationListener<KeepAliveNotification>":118,"_SelectionKeepAlive":118,"IndexedSemantics":118,"Column":113,"ContextMenuRegion":108,"AppContextMenuRegion":108,"SelectionContainer":107,"BlocBuilder<SettingsBloc, SettingsState>":104,"BlocListener<SettingsBloc, SettingsState>":104,"EnhancedGestureDetector":101,"ReaderItemBox":101,"ItemSelectionContainer":101,"_ChildBuilder":101,"ListenableBuilder":101,"InheritedCupertinoTheme":96,"SelectionFillRichText":90,"SmartTextWidget":89,"SelectionFillText":86},"roots":{"ScrollablePositionedList":"3x/1909","Row":"4x/1696","KeyedSubtree":"45x/1530","CustomPaint":"86x/914","BlocBuilder<TabsBloc, TabsState>":"2x/545","ReaderSurfaceScope":"1x/520","BlocBuilder<TextBookBloc, TextBookState>":"3x/253","Focus":"85x/196","AnimatedBuilder":"17x/187","SelectionCopyShortcuts":"3x/180","Builder":"6x/115","Stack":"3x/90","Padding":"11x/49","NotificationListener<ScrollNotification>":"3x/48","MouseRegion":"3x/42","CombinedView":"2x/34","SmartTextWidget":"3x/33","AppTopBarLayout":"2x/32","_FocusInheritedScope":"28x/28","BlocSelector<TabsBloc, TabsState, bool>":"2x/26","ClipRect":"4x/18","_InheritedProviderScope<HistoryBloc?>":"1x/18","Consumer<ShamorZachorDataProvider>":"2x/6","Material":"4x/5","Theme":"4x/5","RichText":"4x/4","Align":"4x/4","_SelectableIconButton":"4x/4","Icon":"4x/4","Center":"4x/4"},"timersCreated":{"DbReadWorker.request (package:otzaria/data/data_providers/db_read_worker.dart:557)":2,"TabsRepository.saveCurrentTabIndex (package:otzaria/tabs/tabs_repository.dart:397)":1,"#3      new Timer (dart:async/timer.dart:48)":1,"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":1,"HistoryBloc._onCaptureStateForHistory (package:otzaria/history/bloc/history_bloc.dart:459)":1,"TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3433)":1},"timersFired":{"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":1,"TabsRepository.saveCurrentTabIndex (package:otzaria/tabs/tabs_repository.dart:397)":1,"TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3433)":1,"HistoryBloc._onCaptureStateForHistory (package:otzaria/history/bloc/history_bloc.dart:459)":1,"#3      new Timer (dart:async/timer.dart:48)":1}}
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+HTPHASE {"phase":"font-size-up-2","ms":2001,"frames":2,"buildMsMax":145.901,"buildMsSum":146.71900000000002,"tasks":1184,"builds":21824,"topBuilds":{"Semantics":1552,"Listener":901,"Padding":871,"MouseRegion":664,"SizedBox":536,"RawGestureDetector":434,"CustomPaint":410,"DefaultSelectionStyle":389,"_FocusInheritedScope":362,"Focus":360,"Builder":359,"BUILD":359,"IconTheme":347,"GestureDetector":345,"LayoutBuilder":317,"ConstrainedBox":313,"Center":312,"BlocBuilder<SettingsBloc, SettingsState>":310,"DecoratedBox":294,"RichText":291,"ListenableBuilder":272,"Container":272,"DefaultTextStyle":248,"AnimatedDefaultTextStyle":248,"BlocListener<SettingsBloc, SettingsState>":247,"Actions":245,"_ActionsScope":245,"_InkFeatures":240,"NotificationListener<LayoutChangedNotification>":240,"Material":240,"ExcludeSemantics":231,"Icon":229,"InkWell":226,"_InkResponseStateWidget":226,"_ParentInkResponseProvider":226,"SmartTextWidget":211,"SelectionFillRichText":206,"_GestureSemantics":203,"ReaderLineBlock":202,"PluginCorrectionParagraph":202},"roots":{"Row":"22x/8834","Stack":"10x/2405","LibraryGridKeyNavigator":"1x/2229","ScrollablePositionedList":"1x/2012","CustomPaint":"191x/1964","BlocBuilder<SettingsBloc, SettingsState>":"222x/1556","SingleChildScrollView":"1x/579","Column":"2x/477","BlocBuilder<TextBookBloc, TextBookState>":"4x/254","Padding":"14x/227","KeyedSubtree":"4x/147","BlocListener<SearchBloc, SearchState>":"1x/119","CustomScrollView":"1x/113","OtzariaSearchActionScope":"1x/84","Text":"33x/66","SelectionCopyShortcuts":"1x/60","ListenableBuilder":"18x/60","SmartTextWidget":"9x/57","MouseRegion":"4x/56","TantivyFullTextSearch":"1x/41","IgnorePointer":"1x/31","SplitBookNextPartButton":"2x/23","Transform":"2x/20","NotificationListener<ScrollNotification>":"1x/16","AdaptiveSidePane":"2x/8","ScrollablePositionedListScrollbar":"1x/8","BlocBuilder<PluginSystemBloc, PluginSystemState>":"1x/6","_TextButtonWithIconChild":"2x/2","TextButton":"2x/2","_InheritedProviderScope<TextBookBloc?>":"2x/2"},"timersCreated":{"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":2,"#3      new Timer (dart:async/timer.dart:48)":1,"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1},"timersFired":{"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1,"#3      new Timer (dart:async/timer.dart:48)":1}}
+HTEXPECT {"globalFont":29.0}
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+HTFRAME {"label":"after-font","n":1,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+HTFRAME {"label":"after-font","n":2,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+HTFRAME {"label":"after-font","n":3,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+HTFRAME {"label":"after-font","n":4,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+HTFRAME {"label":"after-font","n":5,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+HTFRAME {"label":"after-font","n":6,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+HTFRAME {"label":"after-font","n":7,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+HTFRAME {"label":"after-font","n":8,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+HTPHASE {"phase":"switch-to-hidden-after-font","ms":2002,"frames":6,"buildMsMax":55.566,"buildMsSum":66.02100000000002,"tasks":717,"builds":7440,"topBuilds":{"Listener":547,"Semantics":289,"RawGestureDetector":225,"_FocusInheritedScope":201,"RepaintBoundary":186,"_GestureSemantics":180,"Focus":169,"BUILD":161,"SelectionRegistrarScope":156,"Padding":153,"DefaultSelectionStyle":139,"MouseRegion":137,"IconTheme":136,"GestureDetector":131,"Builder":131,"SizedBox":115,"KeyedSubtree":109,"DecoratedBox":108,"LayoutBuilder":102,"InheritedCupertinoTheme":101,"AppContextMenuRegion":94,"NotificationListener<KeepAliveNotification>":93,"AutomaticKeepAlive":93,"KeepAlive":93,"_SelectionKeepAlive":93,"IndexedSemantics":93,"EnhancedGestureDetector":88,"Column":85,"CustomPaint":84,"ContextMenuRegion":82,"SelectionContainer":80,"BlocBuilder<SettingsBloc, SettingsState>":78,"BlocListener<SettingsBloc, SettingsState>":78,"_ChildBuilder":76,"ItemSelectionContainer":76,"ReaderItemBox":76,"ListenableBuilder":71,"Theme":71,"SelectionFillRichText":69,"_InheritedTheme":67},"roots":{"ScrollablePositionedList":"2x/2149","Row":"3x/1218","CustomPaint":"54x/560","BlocBuilder<TabsBloc, TabsState>":"2x/545","ReaderSurfaceScope":"1x/520","KeyedSubtree":"13x/429","BlocBuilder<TextBookBloc, TextBookState>":"4x/255","_InkResponseStateWidget":"20x/242","Focus":"85x/235","AnimatedBuilder":"17x/187","SelectionCopyShortcuts":"2x/121","AnimatedTheme":"22x/106","Stack":"3x/90","Padding":"14x/79","Builder":"7x/61","MouseRegion":"3x/42","_InheritedProviderScope<HistoryBloc?>":"1x/35","NotificationListener<ScrollNotification>":"2x/32","_FocusInheritedScope":"27x/27","BlocSelector<TabsBloc, TabsState, bool>":"2x/26","ClipRect":"4x/19","Material":"18x/19","CombinedView":"2x/18","AppTopBarLayout":"2x/17","Tooltip":"17x/17","IconButton":"15x/15","_IconButtonM3":"15x/15","_MaterialInterior":"15x/15","BarButton":"13x/13","EnhancedGestureDetector":"12x/12"},"timersCreated":{"DbReadWorker.request (package:otzaria/data/data_providers/db_read_worker.dart:557)":13,"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":3,"TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3433)":2,"TabsRepository.saveCurrentTabIndex (package:otzaria/tabs/tabs_repository.dart:397)":1,"#3      new Timer (dart:async/timer.dart:48)":1,"HistoryBloc._onCaptureStateForHistory (package:otzaria/history/bloc/history_bloc.dart:459)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1},"timersFired":{"TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3433)":2,"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":1,"TabsRepository.saveCurrentTabIndex (package:otzaria/tabs/tabs_repository.dart:397)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1,"HistoryBloc._onCaptureStateForHistory (package:otzaria/history/bloc/history_bloc.dart:459)":1,"#3      new Timer (dart:async/timer.dart:48)":1}}
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+HTEXPECT {"globalFont":29.0}
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+HTFRAME {"label":"drag-back","n":1,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+HTFRAME {"label":"drag-back","n":2,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+HTFRAME {"label":"drag-back","n":3,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+HTFRAME {"label":"drag-back","n":4,"viewers":1,"onstage":true,"blocFont":29.0,"paintedFonts":[29.0]}
+HTPHASE {"phase":"drag-and-back-hidden","ms":3066,"frames":7,"buildMsMax":203.514,"buildMsSum":482.69499999999994,"tasks":2712,"builds":48427,"topBuilds":{"Semantics":3537,"Listener":1915,"Padding":1878,"MouseRegion":1426,"SizedBox":1143,"_FocusInheritedScope":955,"DefaultSelectionStyle":941,"Focus":933,"RawGestureDetector":916,"IconTheme":849,"CustomPaint":847,"Builder":769,"BUILD":755,"GestureDetector":738,"Center":701,"ConstrainedBox":687,"LayoutBuilder":649,"RichText":641,"DecoratedBox":622,"Container":603,"Actions":570,"_ActionsScope":566,"ListenableBuilder":555,"DefaultTextStyle":548,"AnimatedDefaultTextStyle":548,"Material":547,"_InkFeatures":528,"NotificationListener<LayoutChangedNotification>":528,"BlocBuilder<SettingsBloc, SettingsState>":519,"_InkResponseStateWidget":513,"Icon":512,"ExcludeSemantics":512,"_ParentInkResponseProvider":505,"InkWell":503,"BlocListener<SettingsBloc, SettingsState>":472,"Tooltip":459,"OverlayPortal":450,"RawTooltip":448,"_OverlayPortal":447,"_ExclusiveMouseRegion":445},"roots":{"Row":"48x/19870","Stack":"27x/5056","LibraryGridKeyNavigator":"2x/4458","CustomPaint":"378x/3924","ScrollablePositionedList":"5x/3118","BlocBuilder<SettingsBloc, SettingsState>":"363x/3027","SingleChildScrollView":"2x/1158","BlocBuilder<TextBookBloc, TextBookState>":"14x/1016","Column":"4x/954","KeyedSubtree":"19x/657","BlocBuilder<TabsBloc, TabsState>":"2x/545","ReaderSurfaceScope":"1x/520","Padding":"27x/441","SelectionCopyShortcuts":"5x/300","TextBookViewerBloc":"1x/256","BlocListener<SearchBloc, SearchState>":"2x/238","CustomScrollView":"2x/226","Focus":"85x/194","AnimatedBuilder":"17x/187","OtzariaSearchActionScope":"2x/168","Text":"71x/142","MouseRegion":"10x/140","ListenableBuilder":"37x/121","_InkResponseStateWidget":"14x/92","SmartTextWidget":"18x/84","TantivyFullTextSearch":"2x/82","NotificationListener<ScrollNotification>":"5x/80","IgnorePointer":"2x/62","AnimatedTheme":"16x/58","Transform":"4x/40"},"timersCreated":{"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":8,"#3      new Timer (dart:async/timer.dart:48)":3,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":3,"DbReadWorker.request (package:otzaria/data/data_providers/db_read_worker.dart:557)":3,"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":2,"TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3433)":2,"TabsRepository.saveCurrentTabIndex (package:otzaria/tabs/tabs_repository.dart:397)":1,"HistoryBloc._onCaptureStateForHistory (package:otzaria/history/bloc/history_bloc.dart:459)":1},"timersFired":{"#3      new Timer (dart:async/timer.dart:48)":3,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":3,"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":2,"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":2,"TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3433)":2,"TabsRepository.saveCurrentTabIndex (package:otzaria/tabs/tabs_repository.dart:397)":1,"HistoryBloc._onCaptureStateForHistory (package:otzaria/history/bloc/history_bloc.dart:459)":1}}
+PluginRuntimeDispatcher: Dispatching settings.changed
+PluginRuntimeDispatcher: Dispatching theme.changed
+HTFRAME {"label":"drag-back","n":5,"viewers":1,"onstage":true,"blocFont":25.0,"paintedFonts":[25.0]}
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+HTFRAME {"label":"drag-back","n":6,"viewers":1,"onstage":true,"blocFont":25.0,"paintedFonts":[25.0]}
+HTPHASE {"phase":"font-size-back-2","ms":2001,"frames":3,"buildMsMax":115.905,"buildMsSum":116.904,"tasks":1053,"builds":20417,"topBuilds":{"Semantics":1552,"Padding":845,"Listener":737,"MouseRegion":639,"SizedBox":511,"DefaultSelectionStyle":389,"CustomPaint":385,"RawGestureDetector":368,"_FocusInheritedScope":362,"Focus":360,"IconTheme":347,"Builder":326,"BUILD":323,"ConstrainedBox":313,"GestureDetector":312,"Center":312,"RichText":290,"LayoutBuilder":281,"Container":272,"DecoratedBox":262,"DefaultTextStyle":248,"AnimatedDefaultTextStyle":248,"ListenableBuilder":247,"_ActionsScope":245,"Actions":245,"Material":240,"_InkFeatures":240,"NotificationListener<LayoutChangedNotification>":240,"BlocBuilder<SettingsBloc, SettingsState>":240,"ExcludeSemantics":231,"Icon":229,"_InkResponseStateWidget":226,"_ParentInkResponseProvider":226,"InkWell":226,"BlocListener<SettingsBloc, SettingsState>":211,"OverlayPortal":198,"_OverlayPortal":198,"_ShapeBorderPaint":197,"Tooltip":197,"RawTooltip":197},"roots":{"Row":"21x/8828","Stack":"10x/2405","LibraryGridKeyNavigator":"1x/2229","CustomPaint":"167x/1722","BlocBuilder<SettingsBloc, SettingsState>":"185x/1513","ScrollablePositionedList":"1x/890","SingleChildScrollView":"1x/579","Column":"2x/477","BlocBuilder<TextBookBloc, TextBookState>":"4x/254","Padding":"13x/218","KeyedSubtree":"6x/198","BlocListener<SearchBloc, SearchState>":"1x/119","CustomScrollView":"1x/113","OtzariaSearchActionScope":"1x/84","Text":"34x/68","SelectionCopyShortcuts":"1x/60","ListenableBuilder":"18x/60","MouseRegion":"4x/56","SmartTextWidget":"8x/53","TantivyFullTextSearch":"1x/41","IgnorePointer":"1x/31","Transform":"2x/20","ValueListenableBuilder<bool>":"1x/16","NotificationListener<ScrollNotification>":"1x/16","AdaptiveSidePane":"2x/8","SplitBookNextPartButton":"2x/8","ScrollablePositionedListScrollbar":"1x/8","BlocBuilder<PluginSystemBloc, PluginSystemState>":"1x/6","TextButton":"2x/2","_TextButtonWithIconChild":"2x/2"},"timersCreated":{"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":2,"#3      new Timer (dart:async/timer.dart:48)":1,"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1},"timersFired":{"DeclarativePluginHostService._onSettingsChanged (package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart:236)":1,"ReaderLocationTracker._scheduleLocationCheck (package:otzaria/plugins/services/reader_location_tracker.dart:124)":1,"TextBookBloc._onReadingPosition (package:otzaria/text_book/bloc/text_book_bloc.dart:2346)":1,"#3      new Timer (dart:async/timer.dart:48)":1}}
+HTMINIMIZE
+HTPHASE {"phase":"minimized-idle-5s","ms":7003,"frames":0,"buildMsMax":0,"buildMsSum":0.0,"tasks":4,"builds":0,"topBuilds":{},"roots":{},"timersCreated":{"#3      new Timer (dart:async/timer.dart:48)":2},"timersFired":{"#3      new Timer (dart:async/timer.dart:48)":2}}
+HTDONE
+exit 0
