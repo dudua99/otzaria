@@ -1,0 +1,14 @@
+NOT READY
+מקרה שבו המשתמש מקבל פחות: קישורים ממפרש שהמשתמש ייבא לא מוצגים בספר הרשמי שנפתח בעליית האפליקציה.
+ענף שנבדק: perf/user-books-on-miss-load-library2 @ 7cfd21a78. לא נדחפו קומיטים לענף.
+הסיבה: ב-dev כל פתיחה של ספר רשמי פתחה את user_books.db כתופעת לוואי (_loadUserBooksRepositoryIfExists → UserBooksDatabaseHolder.instance.repository). הפתיחה הזאת קובעת את openDbPath ומגדירה את configureSearchLineSource. user_links_loader.dart מחזיר רשימה ריקה כש-openDbPath == null: loadUserLinksForBook ‏(:30), ‏loadUserCommentatorDetails ‏(:143) ו-loadResolvedUserCommentatorTargets ‏(:165). הוא נקרא מ-text_book_repository.dart:255/297 לכל חלון קישורים. בענף, אם הספר נמצא ברשמי, user_books.db לא נפתח.
+בעלייה, מי שפותח אותו בענף הוא רק ה-prune ברקע של LibraryBloc ‏(library_bloc.dart:263, _pruneRemovedCustomFoldersIfNeeded). אבל LoadLibrary נשלח בכוונה רק אחרי שתוכן הספר הפעיל מוצג (main_window_screen.dart:1025-1061, ההערה "3. רק אז משגרים את LoadLibrary"), ובנוסף יש לפניו בניית הקטלוג (300-700ms). לכן הכרטיסייה המשוחזרת טוענת את הקישורים שלה לפני שהמסד נפתח. חלון Dart שנפתח עם כרטיסייה (_skipsEagerLibraryLoad) לא טוען את הספרייה בכלל. חיפשתי פותחים אחרים בעלייה: alt-toc ו-inline marks רצים רק לספר אישי, find_ref נפתח רק כשמשתמשים בו, ‏_appendUserBooksToLibrary רץ בתוך הקטלוג. לא מצאתי פותח אחר.
+הוכחה: בדיקה דטרמיניסטית שלי, wip/qa-load-library2 @ 65ec0f0, הקובץ qa_ll2_user_links_test.dart. user_books.db קיים ובו קישור ממפרש-משתמש אל בראשית, אבל המסד עוד לא נפתח, כמו אחרי הפעלה. פותחים את בראשית (getBookTocFromDb + enrichHeCategories) ואז קוראים ל-loadUserLinksForBook:
+  dev: openDbPath=…/user_books.db, ‏links=1 (עובר). בענף: openDbPath=null, ‏links=0 (נכשל).
+  רשימת מפרשי-המשתמש (loadUserCommentatorDetails) נחסמת באותו תנאי openDbPath. בדקתי את זה בקוד, לא בבדיקה (ההכנה שלי לא הספיקה כדי להציג מפרש גם ב-dev).
+מה כן תקין בענף: הסמנטיקה לכל מועמד, הסדר, ה-fallback לשם קודם (legacy) אחרי כל המועמדים, מסד מצורף, throwIfUnavailable ו-getLinkContentLines שווים ל-dev. בדיקת הספירה של המחבר נכשלת על dev ‏(2) ועוברת בענף. book_database_resolver_test: בענף 34/34 עוברות. ב-dev עם קובץ הבדיקה של הענף 33/34, ונכשלת רק בדיקת הספירה, כצפוי.
+כיווני תיקון להחלטת הרכז (לא מימשתי):
+ (א) לפתוח את user_books.db, אם הוא קיים, מוקדם בעלייה, לפני שחזור הכרטיסיות. זה בדיקת כתיבה אחת לכל הפעלה, במקום שתיים לכל פתיחת ספר.
+ (ב) ב-user_links_loader: כש-openDbPath == null והקובץ קיים, לפתוח את ה-holder (await) במקום להחזיר רשימה ריקה. ההחזרה הריקה נועדה לא ליצור מסד ריק. אז צריך לבדוק את הקיום בלי resolveDbPath בכל קריאה, למשל לזכור את הנתיב ב-AppPaths.
+ (ג) לזכור ב-AppPaths את תוצאת _writableDatabasesDirectory ולאפס אותה בהחלפת מיקום. כך ה-probe יורד בלי לשנות מי פותח את המסד, ואז כל שינוי ה-Stream מיותר.
+לא נבדק: הרצה באפליקציה אמיתית. המסקנה נשענת על סדר העלייה בקוד ועל הבדיקה. כדאי שהרכז יבדוק ב-Windows: לייבא קישורי משתמש לספר רשמי, להשאיר אותו פתוח, להפעיל מחדש ולראות אם הקישורים מוצגים בחלון הראשון.
