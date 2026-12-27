@@ -19,3 +19,4 @@ done so far:
 - fix + fixture committed (ff9266f1f), focus test file 22/22 pass; 7323 fails without lib fix
 running: flutter test -j 1 test/tabs test/text_book on branch (/home/user/otzaria) and dev (/home/user/base), logs /tmp/suite-*.log
 next: compare counts, merge-tree vs dev e34af2750 and open PRs, push branch, write prbody
+heartbeat: 2026-12-27T10:28:38Z (loop)
