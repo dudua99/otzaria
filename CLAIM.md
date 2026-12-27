@@ -392,3 +392,6 @@ New test cases on dev (read in full, all issue-tagged regression tests with exac
 - ta10 test/reports/link_target_report_dialog_test.dart (+2 via loop he/en, #8279: guidance text says '2,000 is the typed text length', ambiguous old wording absent, both before and after over-limit input, findsNWidgets(2)) — file still skipped(open PR #8079).
 - ta13 (T3 area, outside mine) test/semantic_search/semantic_models_test.dart (+1, #8167: offline message contains 'לכבות את המצב הלא מקוון' and not 'לכבות אותו') — real assertion; not recorded in claim/ta13.
 ta6: no test/search change. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
+
+## RUN T2 27.12 06:47Z (upstream/dev 5d32e38bf — only #8296 since d9be5e5e5, its test/pdf_book/pdf_toolbar_book_title_test.dart already re-read by T3 04:25Z, kept; 51 open PRs; blockers #8213 #7669 #8224 #3036 #8114 #8079 still open) — nothing to do.
+Port: none. QA: every READY -g-fix has a READY -g-qa (no NOT READY; ta6/ta7 IN PROGRESS). No QUEUE CLOSE line. test/audit-ta6/-ta7/-ta10/-ta10b merge cleanly into 5d32e38bf. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
