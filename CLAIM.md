@@ -20,3 +20,4 @@ done so far:
 running: flutter test -j 1 test/tabs test/text_book on branch (/home/user/otzaria) and dev (/home/user/base), logs /tmp/suite-*.log
 next: compare counts, merge-tree vs dev e34af2750 and open PRs, push branch, write prbody
 heartbeat: 2026-12-27T10:28:38Z (loop)
+heartbeat: 2026-12-27T10:43:40Z (loop)
