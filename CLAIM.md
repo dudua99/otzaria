@@ -10,3 +10,4 @@ heartbeat: 2026-12-27T12:17:19Z
 done so far:
 - diff fec8a655f..baf0d58a2 read line by line: PDF last==previous.first, outer toolbar listens to history+outline+loaded, critical item menuAction unused, BarSplitButton arrow path same menu
 next: suites branch vs fec8a655f running (pdf_book text_book/view text_book/utils small_screens book_common widgets), analyze/format/ui_lint, merge-tree vs dev + open PRs
+heartbeat: 2026-12-27T12:36:18Z (loop; suites running: bash /tmp/run.sh + /tmp/runbase.sh)
