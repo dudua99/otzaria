@@ -1,0 +1,22 @@
+phase=devr3 mode=profile lib=/root/.local/share/otzaria/books
+step: pump 8s
+step: after pump
+step: skip=0
+step: settings
+step: window
+step: library
+step: connect
+vm service connected isolate=isolates/300878554405299
+[cold] t0epochMs=1798343195679
+{"phase":"devr3","run":"cold","textOnScreenMs":593.579,"markedOnScreenMs":1315.648,"commentaryOnScreenMs":1056.206,"revealObservedMs":167.733,"maxGapMs":293.484,"maxGapAtMs":921.807,"frames":71,"maxBuildMs":117.836,"maxRasterMs":189.126}
+[cold] CPU samples=74 period=1000us window=293ms
+[cold_all] CPU samples=612 period=1000us window=7000ms
+[warm1] t0epochMs=1798343224913
+{"phase":"devr3","run":"warm1","textOnScreenMs":504.702,"markedOnScreenMs":930.017,"commentaryOnScreenMs":930.017,"revealObservedMs":196.717,"maxGapMs":685.767,"maxGapAtMs":732.995,"frames":74,"maxBuildMs":552.227,"maxRasterMs":144.84}
+[warm1] CPU samples=335 period=1000us window=685ms
+[warm1_all] CPU samples=883 period=1000us window=7000ms
+[warm2] t0epochMs=1798343254029
+{"phase":"devr3","run":"warm2","textOnScreenMs":552.925,"markedOnScreenMs":832.579,"commentaryOnScreenMs":1038.184,"revealObservedMs":207.696,"maxGapMs":304.078,"maxGapAtMs":426.181,"frames":74,"maxBuildMs":142.249,"maxRasterMs":160.574}
+[warm2] CPU samples=92 period=1000us window=304ms
+[warm2_all] CPU samples=571 period=1000us window=7000ms
+[warm3] t0epochMs=1798343283229
