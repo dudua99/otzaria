@@ -46,6 +46,7 @@ Future<void> _wait(bool Function() ready, String what,
 int _pointer = 900;
 Object? _semantics;
 double Function()? scrollReader;
+String Function()? stateReader;
 
 /// One two-finger gesture: [duration] long, [speed] px/ms, polled like
 /// Windows. Returns stats of the poll intervals and the frames.
@@ -64,6 +65,7 @@ Future<Map<String, Object?>> pan(String label, Offset at,
   gestures.handlePointerEvent(PointerPanZoomStartEvent(
       pointer: pointer, position: at, timeStamp: Duration.zero));
   final intervals = <double>[];
+  final trace = <String>[];
   final clock = Stopwatch()..start();
   var last = 0;
   var total = Offset.zero;
@@ -73,6 +75,9 @@ Future<Map<String, Object?>> pan(String label, Offset at,
     final dtMs = (now - last) / 1000;
     last = now;
     intervals.add(dtMs);
+    if (trace.length < 400) {
+      trace.add('${(now / 1000).round()}:${scrollReader?.call().round()}');
+    }
     final delta = Offset(0, sign * speed * dtMs);
     total += delta;
     gestures.handlePointerEvent(PointerPanZoomUpdateEvent(
@@ -127,6 +132,8 @@ Future<Map<String, Object?>> pan(String label, Offset at,
     'movedPx': total.dy,
     'viewMoved': before == null ? null : scrollReader!() - before,
     'semantics': _semantics != null,
+    'state': stateReader?.call(),
+    'trace': trace.join(' '),
   };
   stdout.writeln('PANPROBE ${jsonEncode(result)}');
   return result;
@@ -210,6 +217,9 @@ void main() {
           'pdf ready');
       final at = _centerOf(find.byType(PdfViewer), tester);
       scrollReader = () => tab.pdfViewerController.visibleRect.top;
+      stateReader = () =>
+          '${tab.pdfViewerController.pageNumber} ${tab.pdfViewerController.visibleRenderState.value.name} '
+          'overlay=${find.byType(RawGestureDetector).evaluate().length}';
       // Right after open (the report: short gestures lost).
       await pan('pdf.justOpened', at, duration: const Duration(seconds: 2));
       await Future<void>.delayed(const Duration(seconds: 4));
