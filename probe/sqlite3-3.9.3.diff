@@ -1,0 +1,65 @@
+--- /home/user/work/statement.dart.orig	2026-12-27 05:45:49.786182893 +0000
++++ /root/.pub-cache/hosted/pub.dev/sqlite3-3.9.3/lib/src/implementation/statement.dart	2026-12-27 05:45:49.802307238 +0000
+@@ -6,6 +6,7 @@
+ import 'database.dart';
+ import 'exception.dart';
+ import 'utils.dart';
++import '_ledger.dart';
+ 
+ base class StatementImplementation extends CommonPreparedStatement {
+   // Note: Implementations of this have platform-specific finalizers on them.
+@@ -289,20 +290,24 @@
+   @override
+   ResultSet selectWith(StatementParameters parameters) {
+     _ensureNotFinalized();
+-
++    final sw = Stopwatch()..start();
+     reset();
+     _bindParams(parameters);
+ 
+-    return _selectResults();
++    final r = _selectResults();
++    ledgerSql('select', sql, sw.elapsedMicroseconds, r.length);
++    return r;
+   }
+ 
+   @override
+   void executeWith(StatementParameters parameters) {
+     _ensureNotFinalized();
+ 
++    final sw = Stopwatch()..start();
+     reset();
+     _bindParams(parameters);
+     _execute();
++    ledgerSql('exec', sql, sw.elapsedMicroseconds, -1);
+   }
+ 
+   @override
+@@ -312,6 +317,7 @@
+     reset();
+     _bindParams(parameters);
+ 
++    ledgerSql('iterate', sql, 0, -1);
+     return _currentCursor = _ActiveCursorIterator(this);
+   }
+ 
+--- /home/user/work/database.dart.orig	2026-12-27 05:45:49.787739093 +0000
++++ /root/.pub-cache/hosted/pub.dev/sqlite3-3.9.3/lib/src/implementation/database.dart	2026-12-27 05:45:49.802829355 +0000
+@@ -14,6 +14,7 @@
+ import 'exception.dart';
+ import 'statement.dart';
+ import 'utils.dart';
++import '_ledger.dart';
+ 
+ base class DatabaseImplementation implements CommonDatabase {
+   final RawSqliteBindings bindings;
+@@ -295,7 +296,9 @@
+       // at once.
+       ensureOpen();
+ 
++      final sw = Stopwatch()..start();
+       final result = database.sqlite3_exec(sql);
++      ledgerSql('execRaw', sql, sw.elapsedMicroseconds, -1);
+       if (result != SqlError.SQLITE_OK) {
+         throwException(
+           this,
