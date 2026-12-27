@@ -549,3 +549,9 @@ Port: nothing. QA: ta6-g and ta13e-g claimed by T1 12:22Z; every other -g-qa REA
 
 ## RUN T2 27.12 15:47Z (upstream/dev 2eb9b4caa — 2 commits since e34af2750: CI / live semantic test only, no test/ change; blockers #7669 #8224 #3036 #8114 #8313 #8079 still open)
 Port: nothing. QA: only ta9c-g lacks a -qa, claimed by T1 15:22Z; ta4e-g NOT READY (T1, #6319). Audit: nothing new in ta6/ta7/ta10. No QUEUE CLOSE line. prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
+
+## RUN T2 27.12 18:47Z (upstream/dev a865de22b — 1 commit since 2eb9b4caa: engine repos move; test/ changes only in semantic_search/, plugins/bridge, release/, text_book/utils — none in ta6/ta7/ta10, T1 re-read them; 67 open PRs; blockers #7669 #8224 #3036 #8114 #8313 #8079 still open)
+Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta4e-g NOT READY, ta7-g IN PROGRESS). Audit: nothing new in ta6/ta7/ta10. No QUEUE CLOSE line.
+test/audit-ta6 / ta7 / ta10c: merge-tree with upstream/dev a865de22b clean.
+NEW open PRs since #8339 (#8342 #8344-#8347 #8349 #8350) vs files of the 3 group branches: only #8342 (yom-chadash, "פיצול קבצים ארוכים", 13:08Z) — splits test/tabs/bloc/tabs_bloc_test.dart into tabs_bloc_{closing,highlight,open_or_focus}_cases.dart parts; git merge-tree test/audit-ta10c × #8342 head 21ab3b9e9 = CONFLICT in tabs_bloc_test.dart. ta10c (READY+QA) is not changed. Coordinator: keep ta10c out of the combined PR until #8342 is decided; if #8342 merges, re-port ta10c's 4 removals + 2 strengthenings onto the split files (re-run mutations).
+prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
