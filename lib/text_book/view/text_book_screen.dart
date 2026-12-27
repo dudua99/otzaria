@@ -54,6 +54,8 @@ import 'package:otzaria/widgets/navigation/reader_nav_center.dart';
 import 'package:otzaria/tabs/models/commentators_tab.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/bloc/tabs_state.dart';
+import 'package:otzaria/tabs/models/combined_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
 import 'package:otzaria/text_book/utils/book_versions_action.dart';
 import 'package:otzaria/text_book/utils/dibburim_structure.dart';
@@ -209,6 +211,21 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   final NavPanelSearchHost _searchHost = NavPanelSearchHost();
   late final ValueNotifier<double> _sidebarWidth;
   late final StreamSubscription<SettingsState> _settingsSub;
+  late final StreamSubscription<TabsState> _tabsSub;
+  late final VoidCallback _applyDeferredSettings;
+  ValueListenable<TickerModeData>? _tickerMode;
+  bool _settingsChangedWhileHidden = false;
+
+  void _applySettingsChangedWhileHidden() {
+    if (!_settingsChangedWhileHidden || !mounted) return;
+    _settingsChangedWhileHidden = false;
+    _applyDeferredSettings();
+  }
+
+  void _onTickerModeChanged() {
+    if (_tickerMode!.value.enabled) _applySettingsChangedWhileHidden();
+  }
+
   late final StreamSubscription<TextBookState> _textBookSub;
   StreamSubscription<LibraryState>? _libraryReloadSub;
   StreamSubscription<BookmarkState>? _bookmarksSub;
@@ -425,10 +442,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     String previousFontFamily = settingsBloc.state.fontFamily;
     SettingsState previousSettingsState = settingsBloc.state;
 
-    _settingsSub = settingsBloc.stream.listen((state) {
-      _sidebarWidth.value = state.sidebarWidth;
-
-      if (!mounted) return;
+    void applySettings(SettingsState state) {
       applyBookFontDefaults(textBookBloc, previousSettingsState, state);
 
       // משפחת הגופן או כל חריץ בתצוגת הטקסט (גם העתקה וייצוא) — טעינה מחדש
@@ -467,6 +481,27 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
         }
       } else {
         previousSettingsState = state;
+      }
+    }
+
+    _applyDeferredSettings = () => applySettings(settingsBloc.state);
+    _settingsSub = settingsBloc.stream.listen((state) {
+      _sidebarWidth.value = state.sidebarWidth;
+      if (!mounted) return;
+      // טאב רקע מחיל גופן/ניקוד/פיסוק פעם אחת כשהוא מוצג, לא בכל שינוי.
+      if (_tickerMode?.value.enabled == false) {
+        _settingsChangedWhileHidden = true;
+        return;
+      }
+      applySettings(state);
+    });
+    // נבחר בטאב: מחילים לפני הפריים שמציג אותו, כדי שלא יופיע בגופן הישן.
+    _tabsSub = context.read<TabsBloc>().stream.listen((tabs) {
+      final current = tabs.currentTab;
+      if (_settingsChangedWhileHidden &&
+          current != null &&
+          leafPanes(current).any((pane) => identical(pane, widget.tab))) {
+        _applySettingsChangedWhileHidden();
       }
     });
 
@@ -527,6 +562,11 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final tickerMode = TickerMode.getValuesNotifier(context);
+    if (!identical(tickerMode, _tickerMode)) {
+      _tickerMode?.removeListener(_onTickerModeChanged);
+      _tickerMode = tickerMode..addListener(_onTickerModeChanged);
+    }
     _bookmarkScope = WorkspaceScope.of(context, listen: true);
     final bookmarks = context.read<BookmarkBloc?>();
     if (bookmarks != null) _updateBookBookmarks(bookmarks.state);
@@ -809,6 +849,8 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     _pageShapeSidebarTabNotifier.dispose();
     _pageShapeOpenSettingsNotifier.dispose();
     _settingsSub.cancel();
+    _tabsSub.cancel();
+    _tickerMode?.removeListener(_onTickerModeChanged);
     _textBookSub.cancel();
     _libraryReloadSub?.cancel();
     _bookmarksSub?.cancel();
