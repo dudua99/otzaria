@@ -9,3 +9,4 @@ done so far:
 - all 54 kosher_dart names vs v41 AltToc 'Parasha' roots: one hit each, start verse = @hebcal/leyning aliyah 1 for all
 - cost: ~28 us per weeklyParasha call (JIT, test)
 next: tests branch/base, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
+done: prbody/8227f-qa 941cc2a01 (2026-12-27T06:20:13Z) READY
