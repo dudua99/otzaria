@@ -10,3 +10,4 @@ done so far:
 - fix 784899f1b: ReaderBackButton._showHistory lists each label once (newest occurrence); stack untouched
 next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs (#8307), prbody/8331-fix
 heartbeat: 2026-12-27T12:02:28Z
+done: prbody/8331-fix 6bbeb3e (fix branch fix/back-history-duplicates-8331 @ 784899f1b) 2026-12-27T12:13:16Z
