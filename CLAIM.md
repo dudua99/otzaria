@@ -35,3 +35,4 @@ progress 2026-12-27T16:06:05Z:
 - weak after (w2b, 3 launches x4): median 2908 ms vs before w1 4203; one launch in w2 was 8-9 s (main links read 4.5 s itself)
 next: weak BEFORE with more launches (rebuild without the bloc change), related test suites branch vs base, merge-tree vs open PRs, prbody
 heartbeat: 2026-12-27T16:14:45Z (loop)
+heartbeat: 2026-12-27T16:29:47Z (loop)
