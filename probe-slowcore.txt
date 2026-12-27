@@ -1,0 +1,5 @@
+PROFILE share
+A dev warmed (links only) median 614 ms [709, 746, 614, 589, 572]
+B branch parallel median 745 ms [783, 770, 730, 727, 745]
+C dev cold sequential median 1122 ms [1083, 1045, 1122, 1164, 1197]
+EQUAL compared=99995 nonEmpty=0

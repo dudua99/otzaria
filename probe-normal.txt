@@ -1,0 +1,5 @@
+PROFILE normal
+A dev warmed (links only) median 209 ms [230, 209, 237, 181, 189]
+B branch parallel median 198 ms [198, 239, 223, 185, 186]
+C dev cold sequential median 338 ms [338, 338, 343, 325, 318]
+EQUAL compared=14995 nonEmpty=0
