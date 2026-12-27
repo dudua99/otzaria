@@ -1,0 +1,1296 @@
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=inLast gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=edge gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=space1/4 gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=space1/2 gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=space3/4 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=next+0 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=next-1 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=next-2 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=next-3 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=inLast gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=edge gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=space1/4 gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=space1/2 gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=space3/4 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=next+0 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=next-1 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=next-2 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=next-3 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=inLast gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=edge gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=space1/4 gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=space1/2 gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=space3/4 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=next+0 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=next-1 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=next-2 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=next-3 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=inLast gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=edge gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=space1/4 gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=space1/2 gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=space3/4 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=next+0 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=next-1 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=next-2 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=next-3 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=inLast gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=edge gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=space1/4 gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=space1/2 gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=space3/4 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=next+0 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=next-1 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=next-2 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=next-3 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=inLast gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=edge gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=space1/4 gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=space1/2 gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=space3/4 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=next+0 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=next-1 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=next-2 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=next-3 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.0 L3 word=[אמאי] next=[לא] at=inLast gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[אמאי] next=[לא] at=edge gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[אמאי] next=[לא] at=space1/4 gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[אמאי] next=[לא] at=space1/2 gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[אמאי] next=[לא] at=space3/4 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[אמאי] next=[לא] at=next+0 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[אמאי] next=[לא] at=next-1 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[אמאי] next=[לא] at=next-2 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[אמאי] next=[לא] at=next-3 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[לא] next=[תני] at=inLast gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[לא] next=[תני] at=edge gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[לא] next=[תני] at=space1/4 gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[לא] next=[תני] at=space1/2 gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[לא] next=[תני] at=space3/4 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[לא] next=[תני] at=next+0 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[לא] next=[תני] at=next-1 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[לא] next=[תני] at=next-2 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[לא] next=[תני] at=next-3 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=inLast gap=8.8
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[הכל]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=edge gap=8.8
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[הכל]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=space1/4 gap=8.8
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[הכל]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=space1/2 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=space3/4 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=next+0 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=next-1 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=next-2 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=next-3 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=inLast gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=edge gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=space1/4 gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=space1/2 gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=space3/4 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=next+0 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=next-1 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=next-2 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=next-3 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=inLast gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=edge gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=space1/4 gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=space1/2 gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=space3/4 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=next+0 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=next-1 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=next-2 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=next-3 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=inLast gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=edge gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=space1/4 gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=space1/2 gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=space3/4 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=next+0 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=next-1 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=next-2 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=next-3 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=inLast gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=edge gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=space1/4 gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=space1/2 gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=space3/4 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=next+0 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=next-1 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=next-2 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=next-3 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=inLast gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=edge gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=space1/4 gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=space1/2 gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=space3/4 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=next+0 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=next-1 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=next-2 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=next-3 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=inLast gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=edge gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=space1/4 gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=space1/2 gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=space3/4 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=next+0 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=next-1 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=next-2 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=next-3 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.0 L4 word=[ודבר] next=[של] at=inLast gap=8.8
+PROBE8332 sel=[ודבר] rs=40,44 rsText=[ודבר]
+PROBE8332 target=[ודבר] tpl=[ודבר]
+DPR1.0 L4 word=[ודבר] next=[של] at=edge gap=8.8
+PROBE8332 sel=[ודבר] rs=40,44 rsText=[ודבר]
+PROBE8332 target=[ודבר] tpl=[ודבר]
+DPR1.0 L4 word=[ודבר] next=[של] at=space1/4 gap=8.8
+PROBE8332 sel=[ודבר] rs=40,44 rsText=[ודבר]
+PROBE8332 target=[ודבר] tpl=[ודבר]
+DPR1.0 L4 word=[ודבר] next=[של] at=space1/2 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.0 L4 word=[ודבר] next=[של] at=space3/4 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.0 L4 word=[ודבר] next=[של] at=next+0 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.0 L4 word=[ודבר] next=[של] at=next-1 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.0 L4 word=[ודבר] next=[של] at=next-2 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.0 L4 word=[ודבר] next=[של] at=next-3 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=inLast gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=edge gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=space1/4 gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=space1/2 gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=space3/4 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=next+0 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=next-1 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=next-2 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=next-3 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=inLast gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=edge gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=space1/4 gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=space1/2 gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=space3/4 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=next+0 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=next-1 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=next-2 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=next-3 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=inLast gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=edge gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=space1/4 gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=space1/2 gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=space3/4 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=next+0 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=next-1 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=next-2 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=next-3 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=inLast gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=edge gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=space1/4 gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=space1/2 gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=space3/4 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=next+0 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=next-1 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=next-2 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=next-3 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=inLast gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=edge gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=space1/4 gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=space1/2 gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=space3/4 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=next+0 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=next-1 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=next-2 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=next-3 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=inLast gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=edge gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=space1/4 gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=space1/2 gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=space3/4 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=next+0 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=next-1 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=next-2 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=next-3 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.25 L3 word=[אמאי] next=[לא] at=inLast gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[אמאי] next=[לא] at=edge gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[אמאי] next=[לא] at=space1/4 gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[אמאי] next=[לא] at=space1/2 gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[אמאי] next=[לא] at=space3/4 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[אמאי] next=[לא] at=next+0 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[אמאי] next=[לא] at=next-1 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[אמאי] next=[לא] at=next-2 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[אמאי] next=[לא] at=next-3 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[לא] next=[תני] at=inLast gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[לא] next=[תני] at=edge gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[לא] next=[תני] at=space1/4 gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[לא] next=[תני] at=space1/2 gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[לא] next=[תני] at=space3/4 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[לא] next=[תני] at=next+0 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[לא] next=[תני] at=next-1 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[לא] next=[תני] at=next-2 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[לא] next=[תני] at=next-3 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=inLast gap=8.8
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[הכל]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=edge gap=8.8
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[הכל]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=space1/4 gap=8.8
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[הכל]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=space1/2 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=space3/4 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=next+0 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=next-1 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=next-2 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=next-3 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=inLast gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=edge gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=space1/4 gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=space1/2 gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=space3/4 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=next+0 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=next-1 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=next-2 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=next-3 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=inLast gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=edge gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=space1/4 gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=space1/2 gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=space3/4 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=next+0 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=next-1 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=next-2 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=next-3 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=inLast gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=edge gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=space1/4 gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=space1/2 gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=space3/4 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=next+0 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=next-1 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=next-2 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=next-3 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=inLast gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=edge gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=space1/4 gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=space1/2 gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=space3/4 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=next+0 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=next-1 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=next-2 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=next-3 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=inLast gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=edge gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=space1/4 gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=space1/2 gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=space3/4 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=next+0 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=next-1 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=next-2 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=next-3 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=inLast gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=edge gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=space1/4 gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=space1/2 gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=space3/4 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=next+0 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=next-1 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=next-2 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=next-3 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.25 L4 word=[ודבר] next=[של] at=inLast gap=8.8
+PROBE8332 sel=[ודבר] rs=40,44 rsText=[ודבר]
+PROBE8332 target=[ודבר] tpl=[ודבר]
+DPR1.25 L4 word=[ודבר] next=[של] at=edge gap=8.8
+PROBE8332 sel=[ודבר] rs=40,44 rsText=[ודבר]
+PROBE8332 target=[ודבר] tpl=[ודבר]
+DPR1.25 L4 word=[ודבר] next=[של] at=space1/4 gap=8.8
+PROBE8332 sel=[ודבר] rs=40,44 rsText=[ודבר]
+PROBE8332 target=[ודבר] tpl=[ודבר]
+DPR1.25 L4 word=[ודבר] next=[של] at=space1/2 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.25 L4 word=[ודבר] next=[של] at=space3/4 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.25 L4 word=[ודבר] next=[של] at=next+0 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.25 L4 word=[ודבר] next=[של] at=next-1 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.25 L4 word=[ודבר] next=[של] at=next-2 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.25 L4 word=[ודבר] next=[של] at=next-3 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=inLast gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=edge gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=space1/4 gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=space1/2 gap=8.9
+PROBE8332 sel=[מתני':] rs=0,6 rsText=[מתני':]
+PROBE8332 target=[מתני':] tpl=[מתני':]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=space3/4 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=next+0 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=next-1 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=next-2 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=next-3 gap=8.9
+PROBE8332 sel=[מתני': ] rs=0,7 rsText=[מתני': ]
+PROBE8332 target=[null] tpl=[מתני':]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=inLast gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=edge gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=space1/4 gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=space1/2 gap=8.9
+PROBE8332 sel=[השותפין] rs=7,14 rsText=[השותפין]
+PROBE8332 target=[השותפין] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=space3/4 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=next+0 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=next-1 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=next-2 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=next-3 gap=8.9
+PROBE8332 sel=[השותפין ] rs=7,15 rsText=[השותפין ]
+PROBE8332 target=[השותפין ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=inLast gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=edge gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=space1/4 gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=space1/2 gap=8.9
+PROBE8332 sel=[שרצו] rs=15,19 rsText=[שרצו]
+PROBE8332 target=[שרצו] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=space3/4 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=next+0 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=next-1 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=next-2 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=next-3 gap=8.9
+PROBE8332 sel=[שרצו ] rs=15,20 rsText=[שרצו ]
+PROBE8332 target=[שרצו ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=inLast gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=edge gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=space1/4 gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=space1/2 gap=8.9
+PROBE8332 sel=[וכו'.] rs=20,25 rsText=[וכו'.]
+PROBE8332 target=[וכו'.] tpl=[וכו'.]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=space3/4 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=next+0 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=next-1 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=next-2 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=next-3 gap=8.9
+PROBE8332 sel=[וכו'. ] rs=20,26 rsText=[וכו'. ]
+PROBE8332 target=[null] tpl=[וכו'.]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=inLast gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=edge gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=space1/4 gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=space1/2 gap=8.9
+PROBE8332 sel=[תמיה] rs=26,30 rsText=[תמיה]
+PROBE8332 target=[תמיה] tpl=[תמיה]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=space3/4 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=next+0 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=next-1 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=next-2 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=next-3 gap=8.9
+PROBE8332 sel=[תמיה ] rs=26,31 rsText=[תמיה ]
+PROBE8332 target=[תמיה ] tpl=[תמיה ]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=inLast gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=edge gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=space1/4 gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=space1/2 gap=8.9
+PROBE8332 sel=[לי,] rs=31,34 rsText=[לי,]
+PROBE8332 target=[לי,] tpl=[לי,]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=space3/4 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=next+0 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=next-1 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=next-2 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=next-3 gap=8.9
+PROBE8332 sel=[לי, ] rs=31,35 rsText=[לי, ]
+PROBE8332 target=[לי, ] tpl=[לי, ]
+DPR1.5 L3 word=[אמאי] next=[לא] at=inLast gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[אמאי] next=[לא] at=edge gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[אמאי] next=[לא] at=space1/4 gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[אמאי] next=[לא] at=space1/2 gap=8.9
+PROBE8332 sel=[אמאי] rs=35,39 rsText=[אמאי]
+PROBE8332 target=[אמאי] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[אמאי] next=[לא] at=space3/4 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[אמאי] next=[לא] at=next+0 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[אמאי] next=[לא] at=next-1 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[אמאי] next=[לא] at=next-2 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[אמאי] next=[לא] at=next-3 gap=8.9
+PROBE8332 sel=[אמאי ] rs=35,40 rsText=[אמאי ]
+PROBE8332 target=[אמאי ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[לא] next=[תני] at=inLast gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[לא] next=[תני] at=edge gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[לא] next=[תני] at=space1/4 gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[לא] next=[תני] at=space1/2 gap=8.9
+PROBE8332 sel=[לא] rs=40,42 rsText=[לא]
+PROBE8332 target=[לא] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[לא] next=[תני] at=space3/4 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[לא] next=[תני] at=next+0 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[לא] next=[תני] at=next-1 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[לא] next=[תני] at=next-2 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[לא] next=[תני] at=next-3 gap=8.9
+PROBE8332 sel=[לא ] rs=40,43 rsText=[לא ]
+PROBE8332 target=[לא ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=inLast gap=8.8
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[הכל]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=edge gap=8.8
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[הכל]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=space1/4 gap=8.8
+PROBE8332 sel=[הכל] rs=0,3 rsText=[הכל]
+PROBE8332 target=[הכל] tpl=[הכל]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=space1/2 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=space3/4 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=next+0 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=next-1 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=next-2 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=next-3 gap=8.8
+PROBE8332 sel=[הכל ] rs=0,4 rsText=[הכל ]
+PROBE8332 target=[הכל ] tpl=[הכל ]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=inLast gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=edge gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=space1/4 gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=space1/2 gap=8.8
+PROBE8332 sel=[כמנהג] rs=4,9 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=space3/4 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=next+0 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=next-1 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=next-2 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=next-3 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=4,10 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=inLast gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=edge gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=space1/4 gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=space1/2 gap=8.8
+PROBE8332 sel=[המדינה.] rs=10,17 rsText=[המדינה.]
+PROBE8332 target=[המדינה.] tpl=[המדינה.]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=space3/4 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=next+0 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=next-1 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=next-2 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=next-3 gap=8.8
+PROBE8332 sel=[המדינה. ] rs=10,18 rsText=[המדינה. ]
+PROBE8332 target=[null] tpl=[המדינה.]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=inLast gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=edge gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=space1/4 gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=space1/2 gap=8.8
+PROBE8332 sel=[י"א] rs=18,21 rsText=[י"א]
+PROBE8332 target=[י"א] tpl=[י"א]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=space3/4 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=next+0 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=next-1 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=next-2 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=next-3 gap=8.8
+PROBE8332 sel=[י"א ] rs=18,22 rsText=[י"א ]
+PROBE8332 target=[י"א ] tpl=[י"א ]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=inLast gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=edge gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=space1/4 gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=space1/2 gap=8.8
+PROBE8332 sel=[כמנהג] rs=22,27 rsText=[כמנהג]
+PROBE8332 target=[כמנהג] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=space3/4 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=next+0 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=next-1 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=next-2 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=next-3 gap=8.8
+PROBE8332 sel=[כמנהג ] rs=22,28 rsText=[כמנהג ]
+PROBE8332 target=[כמנהג ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=inLast gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=edge gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=space1/4 gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=space1/2 gap=8.8
+PROBE8332 sel=[בניני] rs=28,33 rsText=[בניני]
+PROBE8332 target=[בניני] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=space3/4 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=next+0 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=next-1 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=next-2 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=next-3 gap=8.8
+PROBE8332 sel=[בניני ] rs=28,34 rsText=[בניני ]
+PROBE8332 target=[בניני ] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=inLast gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=edge gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=space1/4 gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=space1/2 gap=8.8
+PROBE8332 sel=[העיר.] rs=34,39 rsText=[העיר.]
+PROBE8332 target=[העיר.] tpl=[העיר.]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=space3/4 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=next+0 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=next-1 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=next-2 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=next-3 gap=8.8
+PROBE8332 sel=[העיר. ] rs=34,40 rsText=[העיר. ]
+PROBE8332 target=[העיר. ] tpl=[העיר. ]
+DPR1.5 L4 word=[ודבר] next=[של] at=inLast gap=8.8
+PROBE8332 sel=[ודבר] rs=40,44 rsText=[ודבר]
+PROBE8332 target=[ודבר] tpl=[ודבר]
+DPR1.5 L4 word=[ודבר] next=[של] at=edge gap=8.8
+PROBE8332 sel=[ודבר] rs=40,44 rsText=[ודבר]
+PROBE8332 target=[ודבר] tpl=[ודבר]
+DPR1.5 L4 word=[ודבר] next=[של] at=space1/4 gap=8.8
+PROBE8332 sel=[ודבר] rs=40,44 rsText=[ודבר]
+PROBE8332 target=[ודבר] tpl=[ודבר]
+DPR1.5 L4 word=[ודבר] next=[של] at=space1/2 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.5 L4 word=[ודבר] next=[של] at=space3/4 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.5 L4 word=[ודבר] next=[של] at=next+0 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.5 L4 word=[ודבר] next=[של] at=next-1 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.5 L4 word=[ודבר] next=[של] at=next-2 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]
+DPR1.5 L4 word=[ודבר] next=[של] at=next-3 gap=8.8
+PROBE8332 sel=[ודבר ] rs=40,45 rsText=[ודבר ]
+PROBE8332 target=[ודבר ] tpl=[ודבר ]

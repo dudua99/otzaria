@@ -1,0 +1,144 @@
+DPR1.0 L3 word=[מתני':] next=[השותפין] at=dbldrag gap=8.9
+PROBE8332 sel=[מתני': השותפין] rs=0,14 rsText=[מתני': השותפין]
+PROBE8332 target=[null] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[השותפין] next=[שרצו] at=dbldrag gap=8.9
+PROBE8332 sel=[השותפין שרצו] rs=7,19 rsText=[השותפין שרצו]
+PROBE8332 target=[השותפין שרצו] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[שרצו] next=[וכו'.] at=dbldrag gap=8.9
+PROBE8332 sel=[שרצו וכו'] rs=15,24 rsText=[שרצו וכו']
+PROBE8332 target=[שרצו וכו'] tpl=[שרצו וכו']
+DPR1.0 L3 word=[וכו'.] next=[תמיה] at=dbldrag gap=8.9
+PROBE8332 sel=[וכו'. תמיה] rs=20,30 rsText=[וכו'. תמיה]
+PROBE8332 target=[null] tpl=[WHOLE LINE]
+DPR1.0 L3 word=[תמיה] next=[לי,] at=dbldrag gap=8.9
+PROBE8332 sel=[תמיה לי] rs=26,33 rsText=[תמיה לי]
+PROBE8332 target=[תמיה לי] tpl=[תמיה לי]
+DPR1.0 L3 word=[לי,] next=[אמאי] at=dbldrag gap=8.9
+PROBE8332 sel=[לי, אמאי] rs=31,39 rsText=[לי, אמאי]
+PROBE8332 target=[לי, אמאי] tpl=[לי, אמאי]
+DPR1.0 L3 word=[אמאי] next=[לא] at=dbldrag gap=8.9
+PROBE8332 sel=[אמאי לא] rs=35,42 rsText=[אמאי לא]
+PROBE8332 target=[אמאי לא] tpl=[אמאי לא]
+DPR1.0 L3 word=[לא] next=[תני] at=dbldrag gap=8.9
+PROBE8332 sel=[לא תני] rs=40,46 rsText=[לא תני]
+PROBE8332 target=[לא תני] tpl=[לא תני]
+DPR1.0 L4 word=[הכל] next=[כמנהג] at=dbldrag gap=8.8
+PROBE8332 sel=[הכל כמנהג] rs=0,9 rsText=[הכל כמנהג]
+PROBE8332 target=[הכל כמנהג] tpl=[הכל כמנהג]
+DPR1.0 L4 word=[כמנהג] next=[המדינה.] at=dbldrag gap=8.8
+PROBE8332 sel=[כמנהג המדינה] rs=4,16 rsText=[כמנהג המדינה]
+PROBE8332 target=[כמנהג המדינה] tpl=[כמנהג המדינה]
+DPR1.0 L4 word=[המדינה.] next=[י"א] at=dbldrag gap=8.8
+PROBE8332 sel=[המדינה. י"א] rs=10,21 rsText=[המדינה. י"א]
+PROBE8332 target=[null] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[י"א] next=[כמנהג] at=dbldrag gap=8.8
+PROBE8332 sel=[י"א כמנהג] rs=18,27 rsText=[י"א כמנהג]
+PROBE8332 target=[י"א כמנהג] tpl=[י"א כמנהג]
+DPR1.0 L4 word=[כמנהג] next=[בניני] at=dbldrag gap=8.8
+PROBE8332 sel=[כמנהג בניני] rs=22,33 rsText=[כמנהג בניני]
+PROBE8332 target=[כמנהג בניני] tpl=[כמנהג בניני]
+DPR1.0 L4 word=[בניני] next=[העיר.] at=dbldrag gap=8.8
+PROBE8332 sel=[בניני העיר] rs=28,38 rsText=[בניני העיר]
+PROBE8332 target=[בניני העיר] tpl=[WHOLE LINE]
+DPR1.0 L4 word=[העיר.] next=[ודבר] at=dbldrag gap=8.8
+PROBE8332 sel=[העיר. ודבר] rs=34,44 rsText=[העיר. ודבר]
+PROBE8332 target=[העיר. ודבר] tpl=[העיר. ודבר]
+DPR1.0 L4 word=[ודבר] next=[של] at=dbldrag gap=8.8
+PROBE8332 sel=[ודבר של] rs=40,47 rsText=[ודבר של]
+PROBE8332 target=[ודבר של] tpl=[ודבר של]
+DPR1.25 L3 word=[מתני':] next=[השותפין] at=dbldrag gap=8.9
+PROBE8332 sel=[מתני': השותפין] rs=0,14 rsText=[מתני': השותפין]
+PROBE8332 target=[null] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[השותפין] next=[שרצו] at=dbldrag gap=8.9
+PROBE8332 sel=[השותפין שרצו] rs=7,19 rsText=[השותפין שרצו]
+PROBE8332 target=[השותפין שרצו] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[שרצו] next=[וכו'.] at=dbldrag gap=8.9
+PROBE8332 sel=[שרצו וכו'] rs=15,24 rsText=[שרצו וכו']
+PROBE8332 target=[שרצו וכו'] tpl=[שרצו וכו']
+DPR1.25 L3 word=[וכו'.] next=[תמיה] at=dbldrag gap=8.9
+PROBE8332 sel=[וכו'. תמיה] rs=20,30 rsText=[וכו'. תמיה]
+PROBE8332 target=[null] tpl=[WHOLE LINE]
+DPR1.25 L3 word=[תמיה] next=[לי,] at=dbldrag gap=8.9
+PROBE8332 sel=[תמיה לי] rs=26,33 rsText=[תמיה לי]
+PROBE8332 target=[תמיה לי] tpl=[תמיה לי]
+DPR1.25 L3 word=[לי,] next=[אמאי] at=dbldrag gap=8.9
+PROBE8332 sel=[לי, אמאי] rs=31,39 rsText=[לי, אמאי]
+PROBE8332 target=[לי, אמאי] tpl=[לי, אמאי]
+DPR1.25 L3 word=[אמאי] next=[לא] at=dbldrag gap=8.9
+PROBE8332 sel=[אמאי לא] rs=35,42 rsText=[אמאי לא]
+PROBE8332 target=[אמאי לא] tpl=[אמאי לא]
+DPR1.25 L3 word=[לא] next=[תני] at=dbldrag gap=8.9
+PROBE8332 sel=[לא תני] rs=40,46 rsText=[לא תני]
+PROBE8332 target=[לא תני] tpl=[לא תני]
+DPR1.25 L4 word=[הכל] next=[כמנהג] at=dbldrag gap=8.8
+PROBE8332 sel=[הכל כמנהג] rs=0,9 rsText=[הכל כמנהג]
+PROBE8332 target=[הכל כמנהג] tpl=[הכל כמנהג]
+DPR1.25 L4 word=[כמנהג] next=[המדינה.] at=dbldrag gap=8.8
+PROBE8332 sel=[כמנהג המדינה] rs=4,16 rsText=[כמנהג המדינה]
+PROBE8332 target=[כמנהג המדינה] tpl=[כמנהג המדינה]
+DPR1.25 L4 word=[המדינה.] next=[י"א] at=dbldrag gap=8.8
+PROBE8332 sel=[המדינה. י"א] rs=10,21 rsText=[המדינה. י"א]
+PROBE8332 target=[null] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[י"א] next=[כמנהג] at=dbldrag gap=8.8
+PROBE8332 sel=[י"א כמנהג] rs=18,27 rsText=[י"א כמנהג]
+PROBE8332 target=[י"א כמנהג] tpl=[י"א כמנהג]
+DPR1.25 L4 word=[כמנהג] next=[בניני] at=dbldrag gap=8.8
+PROBE8332 sel=[כמנהג בניני] rs=22,33 rsText=[כמנהג בניני]
+PROBE8332 target=[כמנהג בניני] tpl=[כמנהג בניני]
+DPR1.25 L4 word=[בניני] next=[העיר.] at=dbldrag gap=8.8
+PROBE8332 sel=[בניני העיר] rs=28,38 rsText=[בניני העיר]
+PROBE8332 target=[בניני העיר] tpl=[WHOLE LINE]
+DPR1.25 L4 word=[העיר.] next=[ודבר] at=dbldrag gap=8.8
+PROBE8332 sel=[העיר. ודבר] rs=34,44 rsText=[העיר. ודבר]
+PROBE8332 target=[העיר. ודבר] tpl=[העיר. ודבר]
+DPR1.25 L4 word=[ודבר] next=[של] at=dbldrag gap=8.8
+PROBE8332 sel=[ודבר של] rs=40,47 rsText=[ודבר של]
+PROBE8332 target=[ודבר של] tpl=[ודבר של]
+DPR1.5 L3 word=[מתני':] next=[השותפין] at=dbldrag gap=8.9
+PROBE8332 sel=[מתני': השותפין] rs=0,14 rsText=[מתני': השותפין]
+PROBE8332 target=[null] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[השותפין] next=[שרצו] at=dbldrag gap=8.9
+PROBE8332 sel=[השותפין שרצו] rs=7,19 rsText=[השותפין שרצו]
+PROBE8332 target=[השותפין שרצו] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[שרצו] next=[וכו'.] at=dbldrag gap=8.9
+PROBE8332 sel=[שרצו וכו'] rs=15,24 rsText=[שרצו וכו']
+PROBE8332 target=[שרצו וכו'] tpl=[שרצו וכו']
+DPR1.5 L3 word=[וכו'.] next=[תמיה] at=dbldrag gap=8.9
+PROBE8332 sel=[וכו'. תמיה] rs=20,30 rsText=[וכו'. תמיה]
+PROBE8332 target=[null] tpl=[WHOLE LINE]
+DPR1.5 L3 word=[תמיה] next=[לי,] at=dbldrag gap=8.9
+PROBE8332 sel=[תמיה לי] rs=26,33 rsText=[תמיה לי]
+PROBE8332 target=[תמיה לי] tpl=[תמיה לי]
+DPR1.5 L3 word=[לי,] next=[אמאי] at=dbldrag gap=8.9
+PROBE8332 sel=[לי, אמאי] rs=31,39 rsText=[לי, אמאי]
+PROBE8332 target=[לי, אמאי] tpl=[לי, אמאי]
+DPR1.5 L3 word=[אמאי] next=[לא] at=dbldrag gap=8.9
+PROBE8332 sel=[אמאי לא] rs=35,42 rsText=[אמאי לא]
+PROBE8332 target=[אמאי לא] tpl=[אמאי לא]
+DPR1.5 L3 word=[לא] next=[תני] at=dbldrag gap=8.9
+PROBE8332 sel=[לא תני] rs=40,46 rsText=[לא תני]
+PROBE8332 target=[לא תני] tpl=[לא תני]
+DPR1.5 L4 word=[הכל] next=[כמנהג] at=dbldrag gap=8.8
+PROBE8332 sel=[הכל כמנהג] rs=0,9 rsText=[הכל כמנהג]
+PROBE8332 target=[הכל כמנהג] tpl=[הכל כמנהג]
+DPR1.5 L4 word=[כמנהג] next=[המדינה.] at=dbldrag gap=8.8
+PROBE8332 sel=[כמנהג המדינה] rs=4,16 rsText=[כמנהג המדינה]
+PROBE8332 target=[כמנהג המדינה] tpl=[כמנהג המדינה]
+DPR1.5 L4 word=[המדינה.] next=[י"א] at=dbldrag gap=8.8
+PROBE8332 sel=[המדינה. י"א] rs=10,21 rsText=[המדינה. י"א]
+PROBE8332 target=[null] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[י"א] next=[כמנהג] at=dbldrag gap=8.8
+PROBE8332 sel=[י"א כמנהג] rs=18,27 rsText=[י"א כמנהג]
+PROBE8332 target=[י"א כמנהג] tpl=[י"א כמנהג]
+DPR1.5 L4 word=[כמנהג] next=[בניני] at=dbldrag gap=8.8
+PROBE8332 sel=[כמנהג בניני] rs=22,33 rsText=[כמנהג בניני]
+PROBE8332 target=[כמנהג בניני] tpl=[כמנהג בניני]
+DPR1.5 L4 word=[בניני] next=[העיר.] at=dbldrag gap=8.8
+PROBE8332 sel=[בניני העיר] rs=28,38 rsText=[בניני העיר]
+PROBE8332 target=[בניני העיר] tpl=[WHOLE LINE]
+DPR1.5 L4 word=[העיר.] next=[ודבר] at=dbldrag gap=8.8
+PROBE8332 sel=[העיר. ודבר] rs=34,44 rsText=[העיר. ודבר]
+PROBE8332 target=[העיר. ודבר] tpl=[העיר. ודבר]
+DPR1.5 L4 word=[ודבר] next=[של] at=dbldrag gap=8.8
+PROBE8332 sel=[ודבר של] rs=40,47 rsText=[ודבר של]
+PROBE8332 target=[ודבר של] tpl=[ודבר של]
