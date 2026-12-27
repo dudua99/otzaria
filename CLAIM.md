@@ -16,3 +16,5 @@ heartbeat: 2026-12-27T06:05Z
 - wip/fix-8138b: test commit (find_ref_section_initials_after_al_test.dart, 4 fail on dev) + fix (BookAliasRules.sectionAbbreviation + _tractateNameAt in find_ref_repository.dart). Real v44: all Pobarsky/Maharam Chariff queries now right.
 - running: wide comparison dev vs branch, /root/fv/qall.txt 8195 queries (findref-verify queries + QA q2 + QA 751 + new 3551 section-family set). harness: see heartbeat 1.
 next: diff dev vs branch, then flutter test test/find_ref + importers on both, analyze, format, ui_lint, merge-tree, BODY/VERDICT
+heartbeat: 2026-12-27T05:32:19Z
+- first comparison: 259 better, 2 worse + ~70 others; found regression "מאירי שבת עז" (empty) -> _namesTractate now reads name after bare על too; rerunning /root/fv/fix2.tsv
