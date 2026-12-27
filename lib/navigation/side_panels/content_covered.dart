@@ -5,8 +5,11 @@ import 'package:otzaria/navigation/title_bar_flyout/title_bar_flyout_controller.
 /// האם משהו פתוח מעל הספר: דיאלוג, חלונית מסרגל הניווט או תפריט כותרת צף.
 /// מיקוד יזום של תוכן הספר היה חוטף ממנו את המקלדת. החלונית והתפריט אינם
 /// Route, ולכן בדיקת `isCurrent` לבדה אינה רואה אותם.
-bool isContentCovered(BuildContext context) {
-  if (ModalRoute.of(context)?.isCurrent == false) return true;
+///
+/// [route]: ה-route שהמסך כבר מחזיק. ModalRoute.of רושם את [context] לכל
+/// שינוי ב-route, וכך כל דיאלוג בונה אותו מחדש בפתיחה ובסגירה.
+bool isContentCovered(BuildContext context, {ModalRoute<Object?>? route}) {
+  if ((route ?? ModalRoute.of(context))?.isCurrent == false) return true;
   if (SidePanelsController.of(context).isOpen) return true;
   final flyouts = TitleBarFlyoutController.of(context);
   return flyouts.flyout != null && !flyouts.isDocked;
