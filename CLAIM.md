@@ -13,3 +13,4 @@ next: run test/book_common/view, commit fix, related suite branch vs base, prbod
 next: counts -> push branch feat/commentator-preview-load-on-scroll-8171, prbody/8171f-fix (draft BODY in container /tmp/w/pb2)
 heartbeat: 2026-12-27T06:01:50Z (loop, related suites running: bash /tmp/w/fsuite.sh f|fb, 155 files)
 heartbeat: 2026-12-27T06:16:52Z (loop, related suites running: bash /tmp/w/fsuite.sh f|fb, 155 files)
+done: prbody/8171f-fix 41a901d (2026-12-27T06:20:21Z) READY; branch feat/commentator-preview-load-on-scroll-8171 @ 82f2eadbb
