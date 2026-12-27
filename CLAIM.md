@@ -18,3 +18,4 @@ next: open-PR conflicts, analyze/format, clean branch fix/laaz-reference-links, 
 heartbeat: 2026-12-27T08:13:39Z
 - clean branch pushed: fix/laaz-reference-links @ 56e37b9ca (test d3a191152 + fix; tree == 0b4177105). open PRs >=8150: only #8314 touches files, merge clean, merged map identical, 138 dictionary tests pass. analyze/format/ui_lint clean
 next: real-app shots (procedure notes/linuxshots/SHOTS.md, build like prbody/8296s-shots REPORT.md), then prbody/laaz-empty-qa. If shots fail: READY + shots row
+done: prbody/laaz-empty-qa 701629c (READY; branch fix/laaz-reference-links @ 56e37b9ca; shots qa-shots/laaz-empty-real @ 79b9021c7) 2026-12-27T08:25:24Z
