@@ -12,3 +12,4 @@ progress 2026-12-27T00:05:54Z:
 - category: 483 gap queries in 57 series, 301 fail on dev (gap.json in wip).
 running: wide compare 5303 queries dev vs rule vs rule2 (/tmp/w/wide_*.tsv)
 next: diff wide results, write prbody/8301-fix NOT READY LIBRARY.
+done: prbody/8301-fix 010dc5aba (NOT READY LIBRARY: SeforimAcronymizer collective 'ציון לנפש חיה'->'צלח'; data wip/fix-8301 93b8f50) 2026-12-27T00:13:38Z
