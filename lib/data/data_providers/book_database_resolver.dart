@@ -81,26 +81,30 @@ class BookDatabaseResolver {
     bool officialOnly = false,
     bool throwIfUnavailable = false,
   }) async {
-    final List<ResolvedBookRepositoryCandidate> candidates;
-    if (officialOnly) {
-      final repository = await _loadOfficialRepository();
-      candidates = repository == null
-          ? const <ResolvedBookRepositoryCandidate>[]
-          : <ResolvedBookRepositoryCandidate>[
-              ResolvedBookRepositoryCandidate(
-                repository: repository,
-                source: BookSource.official,
-              ),
-            ];
-    } else {
-      candidates = await _loadRepositoryCandidates(preferSource: preferSource);
+    if (throwIfUnavailable && !preferSource.isAttached) {
+      await _loadOfficialRepository();
+      if (SqliteDataProvider.instance.isClosedForExternalWrite) {
+        throw const DbReadWorkerSuspended();
+      }
     }
 
-    if (throwIfUnavailable &&
-        !preferSource.isAttached &&
-        SqliteDataProvider.instance.isClosedForExternalWrite) {
-      throw const DbReadWorkerSuspended();
+    final candidates = <ResolvedBookRepositoryCandidate>[];
+    final order = officialOnly
+        ? const <BookSource>[BookSource.official]
+        : _sourceOrder(preferSource);
+    await for (final candidate in _repositoryCandidates(order)) {
+      candidates.add(candidate);
+      final book = await resolveBookInCandidates(
+        title: title,
+        candidates: [candidate],
+        categoryId: categoryId,
+        fileType: fileType,
+        filePath: filePath,
+        allowLegacyOfficialTitle: false,
+      );
+      if (book != null) return book;
     }
+
     if (throwIfUnavailable &&
         candidates.isEmpty &&
         preferSource is AttachedBookSource &&
@@ -109,13 +113,9 @@ class BookDatabaseResolver {
       throw StateError('Cannot read attached library ${preferSource.slug}');
     }
 
-    return resolveBookInCandidates(
-      title: title,
-      candidates: candidates,
-      categoryId: categoryId,
-      fileType: fileType,
-      filePath: filePath,
-    );
+    return filePath == null || filePath.trim().isEmpty
+        ? resolveLegacyOfficialBook(title, candidates, fileType: fileType)
+        : null;
   }
 
   /// מאתר ספר ב-DB לפי `bookId` במסד של [source] בלבד — מרחבי ה-id של
@@ -135,10 +135,10 @@ class BookDatabaseResolver {
     );
   }
 
-  static Future<List<ResolvedBookRepositoryCandidate>>
-  loadRepositoryCandidates({BookSource preferSource = BookSource.official}) {
-    return _loadRepositoryCandidates(preferSource: preferSource);
-  }
+  /// מועמדי המסדים לפי הסדר; כל מסד נטען רק כשמבקשים את המועמד שלו.
+  static Stream<ResolvedBookRepositoryCandidate> loadRepositoryCandidates({
+    BookSource preferSource = BookSource.official,
+  }) => _repositoryCandidates(_sourceOrder(preferSource));
 
   static Future<ResolvedDbBookRecord?> resolveBookInCandidates({
     required String title,
@@ -259,26 +259,25 @@ class BookDatabaseResolver {
     int categoryId,
   ) => repository.getCategoryPath(categoryId);
 
-  /// מועמדי המסדים לפי הסדר: [preferSource] תחילה, ואחריו רשמי ואז אישי.
+  /// [preferSource] תחילה, ואחריו רשמי ואז אישי.
   /// מסד מצורף אינו נופל לשאר המסדים — ספר בשם זהה שם הוא ספר אחר.
-  static Future<List<ResolvedBookRepositoryCandidate>>
-  _loadRepositoryCandidates({required BookSource preferSource}) async {
-    final order = preferSource.isAttached
-        ? <BookSource>{preferSource}
-        : <BookSource>{preferSource, BookSource.official, BookSource.user};
-    final candidates = <ResolvedBookRepositoryCandidate>[];
+  static Set<BookSource> _sourceOrder(BookSource preferSource) =>
+      preferSource.isAttached
+      ? {preferSource}
+      : {preferSource, BookSource.official, BookSource.user};
+
+  static Stream<ResolvedBookRepositoryCandidate> _repositoryCandidates(
+    Iterable<BookSource> order,
+  ) async* {
     for (final source in order) {
       final repository = await _loadRepositoryFor(source);
       if (repository != null) {
-        candidates.add(
-          ResolvedBookRepositoryCandidate(
-            repository: repository,
-            source: source,
-          ),
+        yield ResolvedBookRepositoryCandidate(
+          repository: repository,
+          source: source,
         );
       }
     }
-    return candidates;
   }
 
   /// המאגר של [source], או null כשהמסד אינו קיים או אינו נגיש.
