@@ -16,3 +16,4 @@ heartbeat: 2026-12-27T05:02:10Z (loop)
 - 05:03Z FINDING from real shots: in PDF the split title Row (mainAxisSize.max) pushed the page counter 28px away from the title (#4945). Test f7ede0a52 (reader_nav_center_test, fails 34px), fix 983c4dcb8 (Row mainAxisSize.min). wip/fix-8296s @983c4dcb8. Re-running AFTER shots on 983c4dcb8; BEFORE run (dev 5d32e38bf) done in /tmp/w/out2.
 next: shots compare, suites (old ones ran on c04135564 -> rerun the touched test files on 983c4dcb8), analyze, push qa-shots, BODY/VERDICT
 heartbeat: 2026-12-27T05:17:14Z (loop)
+done: prbody/8296s-fix eb3d53e5d (READY; branch refactor/shared-reader-book-title-8296s @983c4dcb8; shots qa-shots/8296s-real 2fdf3e4d6, report prbody/8296s-shots f2bbf1469) 2026-12-27T05:29:39Z
