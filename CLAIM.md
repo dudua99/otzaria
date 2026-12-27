@@ -36,3 +36,8 @@ progress 2026-12-27T16:06:05Z:
 next: weak BEFORE with more launches (rebuild without the bloc change), related test suites branch vs base, merge-tree vs open PRs, prbody
 heartbeat: 2026-12-27T16:14:45Z (loop)
 heartbeat: 2026-12-27T16:29:47Z (loop)
+progress 2026-12-27T16:42:13Z:
+- FINAL branch perf/page-shape-config-links-load-pageshape @ edcb6d546 (d8d3ff788 test, edcb6d546 fix: RefreshLinksForCurrentWindow.force (default true); only 'page-shape configuration loaded' sends force:false). Older perf/page-shape-single-links-load-pageshape (drop force everywhere) is ABANDONED: breaks heading_section_selection_test.
+- BODY/VERDICT/LOADS drafts in container /root/out (will push prbody/load-pageshape-fix)
+- running: flutter test test/text_book -j 2 on branch (/root/base) and dev (/root/dev0); then probe of the final branch normal+weak 'ps back to columns'
+next: fill test counts + branch numbers, push prbody/load-pageshape-fix, done line
