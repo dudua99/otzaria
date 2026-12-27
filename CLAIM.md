@@ -16,3 +16,8 @@ takeover: 2026-12-27T08:09:20Z from cf62dba by worker 00-C (resume step 1-3 of R
 heartbeat: 2026-12-27T08:12:19Z 00-C
 done so far (00-C): env ready (Flutter 3.50.1 /opt/flutter, probe env /opt/otzaria-probe-env.sh via setup_linux_probe_env.sh of perf/action-probe-btn, library v44 at /root/.cache/otzaria-real-library/v44-20261218123905 verified); worktrees /home/user/dev (5d32e38bf) and /home/user/br (c73895501)
 next: pub get + prepare_native_build_dependencies in both, copy tool/perf_probe/hidden_tabs_probe.dart from wip/fix-load-hidden (+ first-frame font check), flutter build linux --profile -t tool/perf_probe/hidden_tabs_probe.dart in both, htrun.sh 5 interleaved normal + weak
+update 2026-12-27T08:34:36Z 00-C:
+wip: wip/qa-load-hidden 37788d4 (probe/hidden_tabs_probe.dart = author's probe + HTFRAME first-frame font check + drag-and-back-hidden phase; probe/runall.sh)
+done so far: both profile bundles built (/home/user/dev, /home/user/br); smoke run on dev OK (HTFRAME shows painted font per frame)
+running: /home/user/m/runall.sh (5 interleaved normal + 2 weak per side, ~35 min); re-run = build bundles then runall.sh
+next: htshow.py on /home/user/m/r/*.log, check HTFRAME of branch (first onstage frame = new font), write prbody/load-hidden-qa
