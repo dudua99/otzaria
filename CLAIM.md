@@ -8,3 +8,8 @@ progress 2026-12-27T16:03:06Z:
 done so far:
 - diff review (lib +50/-7 text_book_screen.dart): buildWhen relies on SettingsState Equatable props = all fields (checked); applyBookFontDefaults also covers commentatorsFontSize; no other build-time read of SettingsState.fontSize under the outer builder (RenderSettings only)
 next: new test fail-on-base (636ab8ad8) / pass on branch, own edge tests (split pane, font family + size while hidden, commentators size), suite branch vs base
+progress 2026-12-27T16:08:56Z:
+- new test: base 636ab8ad8 3 fail/1 pass, branch 4/4
+- own edge tests (/root/qat, commentators size, current-but-ticker-off, split pane, select+deselect before frame, size+family, dispose): branch 6/6
+- running: related suite (importers of text_book_screen/reading_screen/reader_build_policy/per_book_display_settings + test/text_book/view,bloc + test/tabs) flutter test -j 3 on branch and on 636ab8ad8
+next: counts, merge-tree vs dev + open PRs, analyze/format, prbody/load-hidden3-qa
