@@ -1,0 +1,124 @@
+### anchorLinesOnly=true rows=0 ms=693
+---  WITH win AS ( SELECT id, bookId, lineIndex FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) SELECT w.lineInde
+2	0	MERGE (UNION)
+4	2	LEFT
+16	4	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+27	4	SEARCH l USING INDEX idx_link_source_targetorder (sourceLineId=?)
+37	4	CORRELATED SCALAR SUBQUERY 3
+41	37	SEARCH ss USING COVERING INDEX sqlite_autoindex_link_suppressed_side_1 (linkId=? AND side=?)
+50	4	SEARCH la EXISTS USING COVERING INDEX sqlite_autoindex_link_anchor_1 (linkId=? AND side=?)
+55	4	SEARCH tl USING INTEGER PRIMARY KEY (rowid=?)
+58	4	SEARCH tb USING INTEGER PRIMARY KEY (rowid=?)
+69	2	RIGHT
+83	69	SCAN ct
+158	69	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+169	69	SEARCH l USING INDEX idx_link_target_line (targetLineId=?)
+227	69	CORRELATED SCALAR SUBQUERY 5
+231	227	SEARCH sourceSuppressed USING COVERING INDEX sqlite_autoindex_link_suppressed_side_1 (linkId=? AND side=?)
+244	69	CORRELATED SCALAR SUBQUERY 6
+248	244	SEARCH sourceCoverage USING COVERING INDEX sqlite_autoindex_link_coverage_1 (lineId=? AND linkId=? AND side=?)
+259	69	CORRELATED SCALAR SUBQUERY 7
+263	259	SEARCH ss USING COVERING INDEX sqlite_autoindex_link_suppressed_side_1 (linkId=? AND side=?)
+272	69	SEARCH la EXISTS USING COVERING INDEX sqlite_autoindex_link_anchor_1 (linkId=? AND side=?)
+277	69	SEARCH sb USING INTEGER PRIMARY KEY (rowid=?)
+280	69	SEARCH sl USING INTEGER PRIMARY KEY (rowid=?)
+291	69	USE TEMP B-TREE FOR ORDER BY
+### anchorLinesOnly=false rows=32314 ms=1671
+---  WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId,
+3	0	MATERIALIZE anchors
+5	3	COMPOUND QUERY
+6	5	LEFT-MOST SUBQUERY
+10	6	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+21	6	SEARCH l USING INDEX idx_link_source_targetorder (sourceLineId=?)
+37	5	UNION ALL
+39	37	SEARCH lc USING COVERING INDEX sqlite_autoindex_link_coverage_1 (lineId=?)
+43	37	LIST SUBQUERY 3
+45	43	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+79	0	MATERIALIZE la
+87	79	SEARCH link_anchor USING INDEX sqlite_autoindex_link_anchor_1 (linkId=? AND side=?)
+91	79	LIST SUBQUERY 5
+92	91	COMPOUND QUERY
+93	92	LEFT-MOST SUBQUERY
+97	93	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+108	93	SEARCH l USING INDEX idx_link_source_targetorder (sourceLineId=?)
+122	92	UNION ALL
+124	122	SEARCH lc USING COVERING INDEX sqlite_autoindex_link_coverage_1 (lineId=?)
+128	122	LIST SUBQUERY 3
+130	128	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+222	0	MATERIALIZE lal
+230	222	SEARCH link_anchor USING INDEX sqlite_autoindex_link_anchor_1 (linkId=? AND side=?)
+234	222	LIST SUBQUERY 7
+235	234	COMPOUND QUERY
+236	235	LEFT-MOST SUBQUERY
+240	236	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+251	236	SEARCH l USING INDEX idx_link_source_targetorder (sourceLineId=?)
+265	235	UNION ALL
+267	265	SEARCH lc USING COVERING INDEX sqlite_autoindex_link_coverage_1 (lineId=?)
+271	265	LIST SUBQUERY 3
+273	271	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+361	0	SCAN a
+363	0	SEARCH l USING INTEGER PRIMARY KEY (rowid=?)
+367	0	CORRELATED SCALAR SUBQUERY 9
+371	367	SEARCH ss USING COVERING INDEX sqlite_autoindex_link_suppressed_side_1 (linkId=? AND side=?)
+380	0	SEARCH sl USING INTEGER PRIMARY KEY (rowid=?)
+383	0	SEARCH tl USING INTEGER PRIMARY KEY (rowid=?)
+386	0	SEARCH tb USING INTEGER PRIMARY KEY (rowid=?)
+389	0	SEARCH ct USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN
+394	0	SEARCH lr USING INDEX sqlite_autoindex_link_range_1 (linkId=? AND side=?) LEFT-JOIN
+402	0	SEARCH rl USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN
+411	0	BLOOM FILTER ON la (linkId=?)
+424	0	SEARCH la USING AUTOMATIC COVERING INDEX (linkId=?) LEFT-JOIN
+438	0	BLOOM FILTER ON lal (linkId=?)
+449	0	SEARCH lal USING AUTOMATIC COVERING INDEX (linkId=?) LEFT-JOIN
+494	0	USE TEMP B-TREE FOR ORDER BY
+---  WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM connection_type wct CROSS JOIN link l O
+3	0	MATERIALIZE anchors
+5	3	COMPOUND QUERY
+6	5	LEFT-MOST SUBQUERY
+14	6	SCAN wct
+89	6	SEARCH l USING INDEX idx_link_target_line (targetLineId=?)
+93	6	LIST SUBQUERY 1
+95	93	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+121	6	SEARCH l USING INTEGER PRIMARY KEY (rowid=?)
+125	6	CORRELATED SCALAR SUBQUERY 7
+129	125	SEARCH ss USING COVERING INDEX sqlite_autoindex_link_suppressed_side_1 (linkId=? AND side=?)
+139	6	BLOOM FILTER ON ct (id=?)
+218	6	SEARCH ct USING INTEGER PRIMARY KEY (rowid=?)
+278	6	CORRELATED SCALAR SUBQUERY 5
+282	278	SEARCH sourceSuppressed USING COVERING INDEX sqlite_autoindex_link_suppressed_side_1 (linkId=? AND side=?)
+295	6	CORRELATED SCALAR SUBQUERY 6
+299	295	SEARCH sourceCoverage USING COVERING INDEX sqlite_autoindex_link_coverage_1 (lineId=? AND linkId=? AND side=?)
+318	5	UNION ALL
+323	318	SEARCH lc USING COVERING INDEX sqlite_autoindex_link_coverage_1 (lineId=?)
+327	318	LIST SUBQUERY 3
+329	327	SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)
+353	318	SEARCH l USING INTEGER PRIMARY KEY (rowid=?)
+358	318	CORRELATED SCALAR SUBQUERY 7
+362	358	SEARCH ss USING COVERING INDEX sqlite_autoindex_link_suppressed_side_1 (linkId=? AND side=?)
+372	318	BLOOM FILTER ON ct (id=?)
+451	318	SEARCH ct USING INTEGER PRIMARY KEY (rowid=?)
+511	318	CORRELATED SCALAR SUBQUERY 5
+515	511	SEARCH sourceSuppressed USING COVERING INDEX sqlite_autoindex_link_suppressed_side_1 (linkId=? AND side=?)
+528	318	CORRELATED SCALAR SUBQUERY 6
+532	528	SEARCH sourceCoverage USING COVERING INDEX sqlite_autoindex_link_coverage_1 (lineId=? AND linkId=? AND side=?)
+554	0	MATERIALIZE la
+562	554	SEARCH link_anchor USING INDEX sqlite_autoindex_link_anchor_1 (linkId=? AND side=?)
+566	554	LIST SUBQUERY 9
+569	566	SCAN anchors
+637	0	MATERIALIZE lal
+645	637	SEARCH link_anchor USING INDEX sqlite_autoindex_link_anchor_1 (linkId=? AND side=?)
+649	637	LIST SUBQUERY 11
+652	649	SCAN anchors
+716	0	SCAN a
+718	0	SEARCH l USING INTEGER PRIMARY KEY (rowid=?)
+721	0	SEARCH tl USING INTEGER PRIMARY KEY (rowid=?)
+724	0	SEARCH sb USING INTEGER PRIMARY KEY (rowid=?)
+727	0	SEARCH sl USING INTEGER PRIMARY KEY (rowid=?)
+730	0	SEARCH ct USING INTEGER PRIMARY KEY (rowid=?)
+733	0	SEARCH lr USING INDEX sqlite_autoindex_link_range_1 (linkId=? AND side=?) LEFT-JOIN
+741	0	SEARCH rl USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN
+750	0	BLOOM FILTER ON la (linkId=?)
+763	0	SEARCH la USING AUTOMATIC COVERING INDEX (linkId=?) LEFT-JOIN
+777	0	BLOOM FILTER ON lal (linkId=?)
+788	0	SEARCH lal USING AUTOMATIC COVERING INDEX (linkId=?) LEFT-JOIN
+866	0	USE TEMP B-TREE FOR ORDER BY
