@@ -11,3 +11,7 @@ next: run scrollbar test file on branch / #8304 code / dev; own adversarial test
 - branch scrollbar tests 87/87; library tests 639 pass/44 skip
 - FINDING QA10: in-place jump (restoreAnchor / settle in reading_segment_navigation) counts a target layout but sends no ScrollMetricsNotification; the next pure estimate change is seen as a jump -> thumb moves 99px, content 0
 next: library fix: count only target layouts that move the viewport (correction / leading-space relayout), + library test; app test from QA10; rerun suites
+- 04:12Z library fix pushed: psl/target-layouts-re8304 444a4edf0 (count only layouts that move the viewport; +test, fails on de174a405)
+- app test pushed: fix/scrollbar-thumb-stable-on-estimate-8037-v4 9f628127d (88/88 with fixed lib; fails with de174a405)
+- related suite running: bash /tmp/w/suite.sh (288 files from /tmp/w/related.txt; branch then dev)
+next: suite counts; full library tests on 444a4edf0; analyze/format/ui_lint; merge-tree; BODY/VERDICT + patch
