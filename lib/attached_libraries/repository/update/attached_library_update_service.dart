@@ -203,11 +203,15 @@ class AttachedLibraryUpdateService {
     }
     await restorePending();
     var reachedAll = true;
+    _answeredNotFound.clear();
     for (final library in _repository.libraries.where(isEligible)) {
       final status = await check(library);
-      if (status case AttachedUpdateFailed(
-        error: AttachedUpdateError.network || AttachedUpdateError.hostRejected,
-      )) {
+      if (status
+          case AttachedUpdateFailed(
+            error: AttachedUpdateError.network ||
+                AttachedUpdateError.hostRejected,
+          )
+          when !_answeredNotFound.contains(library.path)) {
         reachedAll = false;
       }
       if (library.isOfficial && status is AttachedUpdateAvailable) {
@@ -216,6 +220,9 @@ class AttachedLibraryUpdateService {
     }
     if (reachedAll) await _recordCheck();
   }
+
+  /// השרת ענה 404: הגענו אליו, ואין טעם לבדוק שוב לפני המועד הבא.
+  final _answeredNotFound = <String>{};
 
   /// בדיקה ידנית או אוטומטית של מסד אחד.
   Future<AttachedUpdateStatus> check(AttachedLibrary library) async {
@@ -278,6 +285,9 @@ class AttachedLibraryUpdateService {
       await _savePending(library.path, offer);
       return finish(AttachedUpdateAvailable(planned));
     } catch (e, st) {
+      if (e case AttachedUpdateHttpException(statusCode: HttpStatus.notFound)) {
+        _answeredNotFound.add(library.path);
+      }
       _log(
         'check ${library.slug} (${Uri.tryParse(source.manifestUrl)?.host})',
         e,
