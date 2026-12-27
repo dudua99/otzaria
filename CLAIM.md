@@ -22,3 +22,4 @@ heartbeat: 2026-12-27T05:42:51Z
 - added guards: first-remaining-token, stripped (alias swallowed initials), no global AltToc when a book is named with tractate initials (יונה ע"ז). rerunning fix4.tsv
 heartbeat: 2026-12-27T05:51:15Z
 - comparison fix4: 268 better, 1 debatable (פרדס רימונים ע"ז עז: daf 77 not in AZ -> none), 37 neutral. suites running (/root/fv/t_*.log). CONFLICT with open PR #8298 (same lines) -> stacked variant in worktree ../on8298 (pr/8298 + fix, resolved)
+done: prbody/8138b-fix 868218c32 (READY, DEPENDS ON #8298; branches fix/find-ref-tractate-initials-after-al-8138 @ b0cb0d7c0 and -on8298 @ d7c6a14dd) 2026-12-27T06:00:24Z
