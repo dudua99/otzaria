@@ -286,8 +286,13 @@ Future<void> main() async {
     });
 
     test('engine smart prime through the operations needs no fetch', () async {
+      // distance 1: the index term tov of the typed word is painted only from
+      // the terms the engine matched; a word one edit away that is not in the
+      // index stays unpainted.
       const tov = '\u05d8\u05d5\u05d1';
-      const query = '"\u05d9\u05d3\u05d5\u05d3 $tov"';
+      const query = '\u05d8\u05d5\u05d5';
+      const text = '$tov \u05d8\u05d5\u05d8';
+      expect(_paintedWords(text, query, distance: 1), isEmpty);
       final index = await PrimeIndex.create(lines);
       addTearDown(index.dispose);
       final prepared = Completer<void>();
@@ -302,13 +307,14 @@ Future<void> main() async {
             query: query,
             facets: [],
             searchMode: SearchMode.fuzzy,
+            distance: 1,
           ),
         );
         await prepared.future.timeout(const Duration(seconds: 30));
       } finally {
         utils.highlightPatternRevision.removeListener(changed);
       }
-      expect(_paintedWords('$_name $tov', query), [_name, tov]);
+      expect(_paintedWords(text, query, distance: 1), [tov]);
     });
 
     test('engine advanced prime paints the walk\'s matched terms', () async {
