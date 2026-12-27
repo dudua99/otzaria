@@ -80,6 +80,7 @@ class ShamorZachorDataProvider with ChangeNotifier {
   // שאילתות) נטען כשמשתמשים בשמור וזכור עצמו.
   Set<int>? _catalogBookIds;
   Future<void>? _catalogBookIdsLoad;
+  bool _hasRequestedCatalogBookIds = false;
 
   /// האם [bookId] בעץ; null כשעוד לא ידוע.
   bool? containsBook(int bookId) =>
@@ -87,6 +88,7 @@ class ShamorZachorDataProvider with ChangeNotifier {
 
   /// טוען את מזהי הספרים שבעץ, כשהעץ עצמו עוד לא נטען.
   Future<void> ensureCatalogBookIds() {
+    _hasRequestedCatalogBookIds = true;
     if (hasData || _catalogBookIds != null) return Future.value();
     return _catalogBookIdsLoad ??= _loadCatalogBookIds(
       _generation,
@@ -212,10 +214,16 @@ class ShamorZachorDataProvider with ChangeNotifier {
     _error = null;
     _loadFuture = null;
     _isLoading = false;
+    _catalogBookIdsLoad = null;
     if (_hasRequestedData && _sqliteDataProvider!.repository != null) {
       unawaited(loadAllData());
     } else {
       notifyListeners();
+      // קורא פתוח צריך לדעת שוב אם הספר במעקב, גם אחרי עדכון ספרייה.
+      if (_hasRequestedCatalogBookIds &&
+          _sqliteDataProvider!.repository != null) {
+        unawaited(ensureCatalogBookIds());
+      }
     }
   }
 
