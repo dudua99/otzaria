@@ -21,3 +21,4 @@ heartbeat: 2026-12-27T13:36:17Z
 - real shots pushed: qa-shots/8333-real @ 3d516284f
 running: branch suite rerun (/tmp/rel.txt list) - base was +1779 ~3 -0
 next: write prbody/8333a-fix
+done: prbody/8333a-fix bd52158f40e392d48c82c1a026175ba3c1e9585e (READY, branch fix/duplicate-library-id-message-8333 @ 23de63c70, shots qa-shots/8333-real @ 3d516284f)
