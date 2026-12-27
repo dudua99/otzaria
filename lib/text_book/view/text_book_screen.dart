@@ -64,7 +64,7 @@ import 'package:otzaria/text_display/text_display_exports.dart';
 import 'package:otzaria/text_book/bloc/text_book_event.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/text_book/view/reading_viewport/line_scroll_controller.dart';
-import 'package:otzaria/book_common/view/reader_history_items.dart';
+import 'package:otzaria/book_common/view/reading_history_tooltip.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
 import 'package:otzaria/data/book_identity.dart';
 import 'package:otzaria/library/bloc/library_bloc.dart';
@@ -1244,7 +1244,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
             null => null,
           },
           onForward: () => unawaited(widget.tab.lines.goForward()),
-          backFolds: true,
+          backPriority: AppTopBarPriority.normal,
         ),
         if (state.showPageShapeView)
           AppTopBarItem(

@@ -16,9 +16,12 @@ String historyTooltip(
   String place,
   String generic,
   String withPlace,
-) => place.trim().isEmpty
-    ? context.settingsText(generic)
-    : context.settingsText(withPlace, args: {'place': place.trim()});
+) {
+  final trimmed = place.trim();
+  return trimmed.isEmpty
+      ? context.settingsText(generic)
+      : context.settingsText(withPlace, args: {'place': trimmed});
+}
 
 /// רשימת "חזרה" בפתיחת התפריט, מהקרוב לרחוק; [go] לא זז אם ההיסטוריה השתנתה.
 typedef ReaderBackList = ({List<String> labels, void Function(int index) go});
@@ -30,16 +33,14 @@ List<AppTopBarItem> readerHistoryItems(
   required ReaderBackButton back,
   required String? forward,
   required VoidCallback onForward,
-  bool backFolds = false,
+  AppTopBarPriority backPriority = AppTopBarPriority.critical,
 }) {
   final forwardTooltip = forward == null
       ? null
       : historyTooltip(context, forward, 'מעבר קדימה', 'מעבר קדימה אל {place}');
   return [
     AppTopBarItem(
-      priority: backFolds
-          ? AppTopBarPriority.normal
-          : AppTopBarPriority.critical,
+      priority: backPriority,
       menuAction: AppTopBarMenuAction(
         label: context.settingsText('חזרה למיקום הקודם'),
         icon: FluentIcons.bookmark_24_regular,
@@ -140,10 +141,9 @@ class _ReaderBackButtonState extends State<ReaderBackButton> {
           ),
       ],
     );
-    if (!mounted || !identical(widget.history, history) || selected == null) {
-      return;
+    if (mounted && identical(widget.history, history) && selected != null) {
+      list.go(selected);
     }
-    list.go(selected);
   }
 
   @override
