@@ -36,3 +36,4 @@ heartbeat: 2026-12-27T00:01:47Z
 - real shots done: before/after bar, after menu (real click on עמוד 5 -> page 5, back [3], forward [9,7]), split 322 (forward visible both)
 - real sweep, text scale 1.0, window 1100: after folds forward below ~278 (visible at 278); before sweep running with shot at 262
 next: before_narrow + after_narrow shots at 262, push qa-shots/8234-real + prbody/8234-shots + prbody/8234-qa
+heartbeat: 2026-12-27T00:14:54Z (loop)
