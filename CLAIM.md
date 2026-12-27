@@ -14,3 +14,4 @@ next: per-book settings / last position keyed by title?; write BODY + VERDICT
 heartbeat: 2026-12-27T06:44:09Z suites running (branch + base in parallel), VERDICT drafted: READY pending counts
 heartbeat: 2026-12-27T06:55:57Z suites ~40% (branch 2594, base 2078)
 heartbeat: 2026-12-27T07:07:46Z suites: branch 5363, base 3473
+done: prbody/8220b-qa b0ed43f (READY, no commits pushed) 2026-12-27T07:19:51Z
