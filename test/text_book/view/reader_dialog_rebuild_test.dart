@@ -11,6 +11,9 @@ import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/view/text_book_scaffold.dart';
 import 'package:otzaria/text_book/view/text_book_screen.dart';
 import 'package:otzaria/utils/text/text_manipulation.dart' as text_utils;
+import 'package:otzaria/workspaces/bloc/workspace_bloc.dart';
+import 'package:otzaria/workspaces/bloc/workspace_state.dart';
+import 'package:otzaria/workspaces/workspace.dart';
 
 import '../../test_helpers/memory_cache_provider.dart';
 import '../../test_helpers/reader_screen_rig.dart';
@@ -26,28 +29,35 @@ void main() {
     await text_utils.splitByEra(const []);
   });
 
-  testWidgets('דיאלוג מעל הקורא אינו בונה אותו מחדש', (tester) async {
+  Future<ReaderRig> pumpReader(
+    WidgetTester tester, {
+    WorkspaceBloc? workspaces,
+  }) async {
     tester.view.physicalSize = const Size(1200, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final rig = ReaderRig.create();
     addTearDown(rig.dispose);
-    await tester.pumpWidget(
-      rig.wrap(
-        MaterialApp(
-          home: Builder(
-            builder: (context) => TextBookViewerBloc(
-              tab: context.read<TabsBloc>().state.tabs.single as TextBookTab,
-              isInCombinedView: false,
-              openBookCallback: (_) {},
-            ),
-          ),
+    Widget app = MaterialApp(
+      home: Builder(
+        builder: (context) => TextBookViewerBloc(
+          tab: context.read<TabsBloc>().state.tabs.single as TextBookTab,
+          isInCombinedView: false,
+          openBookCallback: (_) {},
         ),
       ),
     );
+    if (workspaces != null) {
+      app = BlocProvider<WorkspaceBloc>.value(value: workspaces, child: app);
+    }
+    await tester.pumpWidget(rig.wrap(app));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
+    return rig;
+  }
 
+  /// בניות של הקורא מכאן ואילך.
+  int Function() countReaderBuilds() {
     var readerBuilds = 0;
     debugOnRebuildDirtyWidget = (element, _) {
       final widget = element.widget;
@@ -56,6 +66,12 @@ void main() {
       }
     };
     addTearDown(() => debugOnRebuildDirtyWidget = null);
+    return () => readerBuilds;
+  }
+
+  testWidgets('דיאלוג מעל הקורא אינו בונה אותו מחדש', (tester) async {
+    await pumpReader(tester);
+    final readerBuilds = countReaderBuilds();
 
     final focusedBefore = FocusManager.instance.primaryFocus;
     expect(focusedBefore, isNotNull);
@@ -66,13 +82,42 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('דיאלוג'), findsOneWidget);
-    expect(readerBuilds, 0, reason: 'פתיחת הדיאלוג');
+    expect(readerBuilds(), 0, reason: 'פתיחת הדיאלוג');
 
     Navigator.of(context).pop();
     await tester.pumpAndSettle();
     expect(find.text('דיאלוג'), findsNothing);
-    expect(readerBuilds, 0, reason: 'סגירת הדיאלוג');
+    expect(readerBuilds(), 0, reason: 'סגירת הדיאלוג');
     // הפוקוס חוזר לקורא גם בלי בנייה מחדש שלו.
     expect(FocusManager.instance.primaryFocus, same(focusedBefore));
   });
+
+  testWidgets('עדכון של שולחן העבודה אינו בונה מחדש את הקורא', (tester) async {
+    final workspaces = _TestWorkspaceBloc(
+      WorkspaceState(
+        workspaces: [Workspace(id: 'a', name: 'א', tabs: [])],
+        activeWorkspaceId: 'a',
+      ),
+    );
+    addTearDown(workspaces.close);
+    await pumpReader(tester, workspaces: workspaces);
+    final readerBuilds = countReaderBuilds();
+
+    // כמו פתיחת חלון השולחנות: LoadWorkspaces פולט טעינה ואז את הרשימה.
+    workspaces.push(workspaces.state.copyWith(isLoading: true));
+    await tester.pump();
+    workspaces.push(workspaces.state.copyWith(isLoading: false));
+    await tester.pump();
+    expect(readerBuilds(), 0);
+  });
+}
+
+class _TestWorkspaceBloc extends Cubit<WorkspaceState>
+    implements WorkspaceBloc {
+  _TestWorkspaceBloc(super.initial);
+
+  void push(WorkspaceState state) => emit(state);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
