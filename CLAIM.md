@@ -17,3 +17,4 @@ done so far:
 - format/analyze clean, ui_lint no new, merge-tree vs 42 open PRs: no new conflict (#8282 touches same worker, no conflict)
 - related suite branch: +980 -3 (3 = non-test paths in the list); base running (/home/user/work/suite-base.log)
 next: base suite counts -> write prbody/load-launch-fix (BODY.md, VERDICT.md, LOADS.tsv in /home/user/work/out2) -> done line here.
+done: prbody/load-launch-fix a14e129 (2026-12-27T06:57:32Z)
