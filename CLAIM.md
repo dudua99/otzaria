@@ -13,3 +13,4 @@ done so far:
 - test/text_book on branch: 4171 pass / 1 skip / 1 fail (book_sort_order, fixed after); base suite running in /tmp/w/basewt
 - measurement series script: /tmp/w/series.sh (copy in wip at finish): abc/dev x4, a/ab x2, base x1 launches, each 1 cold + 5 warm
 next: run series, stats (/tmp/w/stats.py), write prbody/re8253c-fix
+heartbeat: 2026-12-27T03:08:16Z (loop, series running: /tmp/w/series.sh)
