@@ -9,3 +9,8 @@ heartbeat: 2026-12-27T17:23:34Z
 - flutter 3.50.1 /root/sdk/flutter (+ apt libgtk-3-dev); worktrees /home/user/otzaria (qa @ edcb6d546), /home/user/base (upstream/dev 2eb9b4caa)
 - fail-on-base: base + test = compile error (force param); base + test + event.dart only = test 'טעינת ההגדרה אחרי טעינה...' fails (2 calls); branch 11/11 coalescing pass
 next: related suites branch vs base (test/text_book/bloc + test/text_book/view/page_shape), own race tests (pending force downgrade, shared config change)
+heartbeat: 2026-12-27T17:32:33Z
+- suites (test/text_book/bloc + view/page_shape + page_shape_toggle) -j1: branch +769 ~0 -0, base +767 ~0 -0
+- analyze/format clean, ui_lint --check 0 new; merge-tree vs dev clean; PRs touching the files (#3036 #6220 #6319 #7528 #7939 #8156 #8320 #8322 #8323 #8335 #8337): same conflicts with/without branch (6220:23, 6319:31)
+- own race tests (not committed, /tmp only): in-flight same targets 1 call (also on dev), in-flight other targets refetch, failed forced + config -> links kept: all pass
+next: real-app re-measure (tool/perf_probe/run_action_probe.sh from perf/action-probe-btn + wip/fix-load-pageshape/load-pageshape/pageshape_test.dart, weak, --only 'ps back to columns'), then prbody/load-pageshape-qa
