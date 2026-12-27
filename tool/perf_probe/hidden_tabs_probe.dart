@@ -94,10 +94,12 @@ final spec = ZoneSpecification(
 );
 
 int frames = 0;
+final frameBuilds = <double>[];
 
 void out(String tag, Object data) => stdout.writeln('$tag ${jsonEncode(data)}');
 
 Future<void> mark(String name) async {
+  if (Platform.environment['HT_NOMARK'] == '1') return;
   stdout.writeln('HTMARK $name');
   // The host takes a heap snapshot (gc) and RSS; wait for its ack file.
   final ack = File('${Platform.environment['HT_OUT']}.ack');
@@ -114,6 +116,7 @@ Future<void> phase(String name, Future<void> Function() action) async {
   timersFired.clear();
   final t0 = tasks;
   final f0 = frames;
+  frameBuilds.clear();
   debugProfileBuildsEnabled = true;
   FlutterTimeline.debugCollectionEnabled = true;
   FlutterTimeline.debugReset();
@@ -138,6 +141,8 @@ Future<void> phase(String name, Future<void> Function() action) async {
     'phase': name,
     'ms': ms,
     'frames': frames - f0,
+    'buildMsMax': frameBuilds.isEmpty ? 0 : frameBuilds.reduce((a, b) => a > b ? a : b),
+    'buildMsSum': frameBuilds.fold<double>(0, (a, b) => a + b),
     'tasks': tasks - t0,
     'builds': counts.values.fold<int>(0, (a, b) => a + b),
     'topBuilds': {for (final e in top.take(40)) e.key: e.value},
@@ -208,7 +213,10 @@ Future<void> _main() async {
   final binding = WidgetsFlutterBinding.ensureInitialized();
   final tester = LiveWidgetController(binding);
   await prepareData(env['HT_ROOT']!);
-  SchedulerBinding.instance.addTimingsCallback((t) => frames += t.length);
+  SchedulerBinding.instance.addTimingsCallback((t) {
+    frames += t.length;
+    frameBuilds.addAll(t.map((f) => f.buildDuration.inMicroseconds / 1000));
+  });
   stdout.writeln('HTPID $pid');
   app.main(const []);
   await waitFor(
@@ -225,7 +233,8 @@ Future<void> _main() async {
   context.read<NavigationBloc>().add(const NavigateToScreen(Screen.reading));
   final all = library.getAllBooks().whereType<TextBook>().toList();
   final opened = <TextBookTab>[];
-  for (final title in titles) {
+  final maxTexts = int.parse(env['HT_TEXTS'] ?? '99');
+  for (final title in titles.take(maxTexts)) {
     final book = all.where((b) => b.title == title).firstOrNull;
     if (book == null) {
       stdout.writeln('HTMISSING $title');
@@ -248,10 +257,12 @@ Future<void> _main() async {
     await Future<void>.delayed(const Duration(seconds: 3));
     await mark('M-pdf-${i + 1}');
   }
-  final search = SearchingTab('חיפוש', 'בראשית ברא');
-  tabsBloc.add(AddTab(search));
-  await Future<void>.delayed(const Duration(seconds: 4));
-  await mark('M-search');
+  if (env['HT_SEARCH'] != '0') {
+    final search = SearchingTab('חיפוש', 'בראשית ברא');
+    tabsBloc.add(AddTab(search));
+    await Future<void>.delayed(const Duration(seconds: 4));
+    await mark('M-search');
+  }
 
   // Activate the first text tab; everything else is hidden.
   final first = opened.first;
@@ -276,7 +287,7 @@ Future<void> _main() async {
   await phase('dark-on', () async => settings.add(const UpdateDarkMode(true)));
   await phase('dark-off', () async => settings.add(const UpdateDarkMode(false)));
   await phase('switch-to-hidden-text', () async {
-    tabsBloc.add(SetCurrentTab(tabsBloc.state.tabs.indexOf(opened[7])));
+    tabsBloc.add(SetCurrentTab(tabsBloc.state.tabs.indexOf(opened[opened.length > 7 ? 7 : opened.length - 1])));
   });
   await phase('switch-back', () async {
     tabsBloc.add(SetCurrentTab(tabsBloc.state.tabs.indexOf(first)));
