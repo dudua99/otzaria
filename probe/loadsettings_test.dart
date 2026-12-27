@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/bookmarks/view/bookmark_screen.dart';
 import 'package:otzaria/history/view/history_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otzaria/settings/engine/settings_bloc.dart';
+import 'package:otzaria/settings/engine/settings_event.dart';
 import 'package:otzaria/settings/search/settings_search_field.dart';
 import 'package:otzaria/settings/view/settings_screen.dart';
 import 'package:otzaria/settings/widgets/settings_card.dart';
@@ -85,7 +88,24 @@ Finder _perBookSwitch() => find.byWidgetPredicate(
 bool _perBookWas = false;
 int _target = 0;
 
+ProbeAction font(String name) => ProbeAction(
+  name,
+  setup: (c) async {
+    await ensureTabs(c);
+    await toReader(c);
+  },
+  act: (c) async {
+    final bloc = c.appContext.read<SettingsBloc>();
+    _fontTarget = bloc.state.fontSize == 26 ? 28 : 26;
+    bloc.add(UpdateFontSize(_fontTarget));
+    await c.waitFor(() => bloc.state.fontSize == _fontTarget, 'font');
+  },
+  expect: (c) => find.byType(Scaffold),
+);
+double _fontTarget = 26;
+
 void main() => runActionProbe([
+  font('font change, settings never opened'),
   ProbeAction(
     'tab switch 15 +2s',
     setup: (c) async {
@@ -145,6 +165,7 @@ void main() => runActionProbe([
     act: (c) => Future<void>.delayed(const Duration(seconds: 10)),
     expect: (c) => find.byType(Scaffold),
   ),
+  font('font change, settings hidden'),
   ProbeAction(
     'history dialog open',
     setup: (c) async {
