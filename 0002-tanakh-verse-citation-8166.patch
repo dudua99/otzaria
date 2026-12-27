@@ -1,0 +1,164 @@
+From 63d1b1f7474474db2994343428212d11bd624ee2 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Sun, 27 Dec 2026 05:27:29 +0000
+Subject: [PATCH 2/3] =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90:=20=D7=A9?=
+ =?UTF-8?q?=D7=95=D7=A8=D7=94=20=D7=A8=D7=99=D7=A7=D7=94=20=D7=9E=D7=9E?=
+ =?UTF-8?q?=D7=A4=D7=A8=D7=A9=20=D7=AA=D7=A0"=D7=9A=20=D7=9C=D7=A4=D7=A1?=
+ =?UTF-8?q?=D7=95=D7=A7=20=D7=90=D7=97=D7=A8=20=D7=91=D7=A4=D7=A8=D7=A7?=
+ =?UTF-8?q?=D7=95=20=D7=94=D7=99=D7=90=20=D7=94=D7=A4=D7=A0=D7=99=D7=94=20?=
+ =?UTF-8?q?=D7=95=D7=9C=D7=90=20=D7=A4=D7=99=D7=A8=D7=95=D7=A9=20(Otzaria/?=
+ =?UTF-8?q?otzaria#8166)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+קטע מפרש על התנ"ך שספריא מקשרת אותו בשורה מפורשת (commentary) לפסוק שלו,
+ובשורה ריקה לפסוק אחר באותו פרק שהוא רק מזכיר — הוצג כפירוש גם על הפסוק
+המוזכר. למשל אבן עזרא על שמות טז, לא ("הנה הזכיר למעלה הנסים שנעשו במן")
+מקושר בשורה ריקה לשמות טז, טו-ל, ולכן הופיע בחלונית המפרשים על טז, טו.
+
+השער של #310 (שו"ע, Otzaria/otzaria#8042) חל עכשיו גם על ספרי התנ"ך:
+הסריקה המוקדמת אוספת את הבית המפורש של כל קטע מפרש על תנ"ך, ושורה ריקה
+לפסוק או לטווח פסוקים באותו פרק שאינו חופף לבית נשמרת כ-REFERENCE. קטע בלי
+שורה מפורשת, ושורה שחופפת לבית, נשארים כמו שהיו. הבדיקה מקבלת עכשיו גם טווח
+בצד הבסיס (טז, טו-ל), שקודם דילג על השער.
+---
+ .../sefariasqlite/SefariaLinksImporter.kt     | 55 +++++++++++++------
+ 1 file changed, 39 insertions(+), 16 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
+index cee0a72d..d1cb5f8b 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaLinksImporter.kt
+@@ -231,7 +231,8 @@ internal class SefariaLinksImporter(
+      * Baal HaMaor, Milchamot) never reach a same-daf majority and stay exempt.
+      *
+      * The same pass gathers [MishnahCommentaryEvidence] for the blank-row mishnah gate,
+-     * and the typed homes of the comments on שולחן ערוך for the blank-row se'if gate.
++     * and the typed homes of the comments on שולחן ערוך and on Tanakh for the blank-row
++     * se'if / verse gate.
+      */
+     private suspend fun computeTypedCommentaryEvidence(
+         csvFiles: List<Path>,
+@@ -247,12 +248,14 @@ internal class SefariaLinksImporter(
+         val mishnahDifferByPair = ConcurrentHashMap<Pair<Long, Long>, LongAdder>()
+         val mishnahHomes = ConcurrentHashMap<String, Set<String>>()
+         val seifHomes = ConcurrentHashMap<String, Set<String>>()
+-        // Resolve numeric rows only if one endpoint can be a Mishnah base; otherwise this
+-        // would resolve both sides of virtually every Tanakh or halakhah commentary row too.
++        // Resolve numeric rows only if one endpoint can be a Mishnah, שולחן ערוך or Tanakh
++        // base; other halakhah commentary rows need no homes.
+         val bases = bookMetaById.values.filter(::isMishnahBaseText)
+         val baseTitles = bases.mapNotNullTo(HashSet()) { it.enTitle?.let(::canonicalCitation) }
+         val hasUnnamedBase = bases.any { it.enTitle == null }
+         val seifBaseTitles = SHULCHAN_ARUKH_TITLES.mapTo(HashSet(), ::canonicalCitation)
++        bookMetaById.values.filter(::isTanakhBaseText)
++            .mapNotNullTo(seifBaseTitles) { it.enTitle?.let(::canonicalCitation) }
+         csvFiles.map { file ->
+             launch(Dispatchers.IO) {
+                 Files.newBufferedReader(file).use { reader ->
+@@ -314,7 +317,7 @@ internal class SefariaLinksImporter(
+                                     continue
+                                 }
+                                 val (depRef, baseRef) = if (tgtDependsOnSrc) c2 to c1 else c1 to c2
+-                                if (isShulchanArukhBaseText(bookMetaById[pair.second])) {
++                                if (isPointHomeBaseText(bookMetaById[pair.second])) {
+                                     seifHomes.addHome(depRef, baseRef)
+                                     continue
+                                 }
+@@ -352,7 +355,7 @@ internal class SefariaLinksImporter(
+             "Mishnah pre-scan: ${mishnahHomes.size} commentary segments with typed homes; " +
+                 "$scanned pairs, ${mishnahAligned.size} segment-aligned"
+         }
+-        logger.i { "Shulchan Arukh pre-scan: ${seifHomes.size} commentary segments with typed homes" }
++        logger.i { "Shulchan Arukh / Tanakh pre-scan: ${seifHomes.size} commentary segments with typed homes" }
+         TypedCommentaryEvidence(
+             dafAlignedPairs = aligned,
+             mishnah = MishnahCommentaryEvidence(mishnahAligned, mishnahHomes),
+@@ -1662,7 +1665,8 @@ private val KNOWN_MULTI_MISHNAH_COMMENTARY = mapOf(
+ internal class TypedCommentaryEvidence(
+     val dafAlignedPairs: Set<Pair<Long, Long>>,
+     val mishnah: MishnahCommentaryEvidence,
+-    // Otzaria/otzaria#8042: the se'ifim each comment on שולחן ערוך expounds by its typed rows.
++    // Otzaria/otzaria#8042, #8166: the se'ifim / verses each comment on שולחן ערוך or on
++    // Tanakh expounds by its typed rows.
+     val seifHomes: Map<String, Set<String>> = emptyMap(),
+ )
+ 
+@@ -1691,6 +1695,14 @@ private val SHULCHAN_ARUKH_TITLES = setOf(
+ internal fun isShulchanArukhBaseText(meta: BookMeta?): Boolean =
+     meta != null && meta.dependence == null && meta.enTitle in SHULCHAN_ARUKH_TITLES
+ 
++/** A book of Tanakh as a base text (not its commentaries or targumim). */
++internal fun isTanakhBaseText(meta: BookMeta?): Boolean =
++    meta != null && meta.dependence == null && meta.topCategoryEn == "Tanakh"
++
++// Bases whose comments are placed by their typed rows on one se'if / verse (see seifHomes).
++private fun isPointHomeBaseText(meta: BookMeta?): Boolean =
++    isShulchanArukhBaseText(meta) || isTanakhBaseText(meta)
++
+ // Require at least 10 agreements and at least 20 agreements for each disagreement
+ // (Boaz on Mishnah Niddah has only 2 rows, both by chance on their own number).
+ private const val MISHNAH_ALIGNMENT_RATIO = 20L
+@@ -1732,20 +1744,29 @@ internal fun isSameChapterMishnahCitation(
+ ): Boolean {
+     if (KNOWN_MULTI_MISHNAH_COMMENTARY[baseRef]?.contains(dependantRef) == true) return false
+     val depSegment = dependantSegmentIndex(dependantRef) ?: return false
+-    val (chapter, segment) = mishnahChapterSegment(baseRef) ?: return false
++    // A range inside the chapter (`Exodus 16:15-30`) is a citation only if no home overlaps it.
++    val (chapter, segments) = chapterSegmentRange(baseRef) ?: return false
+     val baseTitle = baseRef.trim().substringBeforeLast(' ')
+     var hasHome = false
+     for (home in homes.orEmpty()) {
+         if (home.substringBeforeLast(' ') != baseTitle) continue
+         hasHome = true
+-        val match = MISHNAH_HOME_REGEX.matchEntire(home.substringAfterLast(' ')) ?: return false
+-        val homeChapter = match.groupValues[1].toIntOrNull() ?: return false
+-        val first = match.groupValues[2].toIntOrNull() ?: return false
+-        val last = match.groups[3]?.let { it.value.toIntOrNull() ?: return false } ?: first
+-        if (last < first || homeChapter == chapter && segment in first..last) return false
++        val (homeChapter, homeSegments) = chapterSegmentRange(home) ?: return false
++        if (homeChapter == chapter && homeSegments.first <= segments.last && segments.first <= homeSegments.last) {
++            return false
++        }
+     }
+     if (hasHome) return true
+-    return segmentAligned && depSegment != segment
++    return segmentAligned && segments.first == segments.last && depSegment != segments.first
++}
++
++/** `Exodus 16:15-30` → (16, 15..30), `Exodus 16:31` → (16, 31..31); null for other shapes. */
++private fun chapterSegmentRange(ref: String): Pair<Int, IntRange>? {
++    val match = MISHNAH_HOME_REGEX.matchEntire(ref.trim().substringAfterLast(' ')) ?: return null
++    val chapter = match.groupValues[1].toIntOrNull() ?: return null
++    val first = match.groupValues[2].toIntOrNull() ?: return null
++    val last = match.groups[3]?.let { it.value.toIntOrNull() ?: return null } ?: first
++    return if (last < first) null else chapter to first..last
+ }
+ 
+ /**
+@@ -1764,8 +1785,8 @@ internal fun isSameChapterMishnahCitation(
+  * segment-level cross-references in [KNOWN_SEGMENT_CROSS_REFERENCES]. Mishnah
+  * commentaries are per-mishnah, so inside one chapter [mishnahEvidence] demotes
+  * a link to another mishnah (see [isSameChapterMishnahCitation]).
+- * On שולחן ערוך, [seifHomes] demotes a link to a se'if that the comment's typed
+- * rows do not place it on, inside its own siman.
++ * On שולחן ערוך and on Tanakh, [seifHomes] demotes a link to a se'if / verse (or a range
++ * of them) that the comment's typed rows do not place it on, inside its own siman / chapter.
+  *
+  * Daf-style tokens (`4b` vs `11a`) are compared only when [dafAlignedPairs] contains the
+  * (dependant, base) book pair — i.e. the pair's explicitly-typed commentary rows proved
+@@ -1813,7 +1834,9 @@ internal fun inferBlankConnectionType(
+         // Otzaria/otzaria#8042: a comment whose typed rows place it on one se'if links,
+         // blank, to the other se'ifim of its siman that it cites («כדלקמן סכ"ה»).
+         // Those rows are citations; COMMENTARY would show the comment on every cited se'if.
+-        if (inferred == ConnectionType.COMMENTARY && isShulchanArukhBaseText(baseMeta) &&
++        // Otzaria/otzaria#8166: the same on Tanakh. «הנה הזכיר למעלה הנסים שנעשו במן» in Ibn
++        // Ezra on Exodus 16:31 is a blank row to 16:15-30, shown on those verses as commentary.
++        if (inferred == ConnectionType.COMMENTARY && isPointHomeBaseText(baseMeta) &&
+             isSameChapterMishnahCitation(
+                 dependantRef = dependantRef,
+                 baseRef = baseRef,
+-- 
+2.43.0
+
