@@ -7,3 +7,7 @@ wip: wip/qa-re8304 (none yet)
 done so far:
 - 03:57Z env: Flutter 3.50.1, apt gtk deps; worktrees /tmp/w/{psl,app,dev}; app uses local package_config -> /tmp/w/psl (pubspec override, pubspec restored)
 next: run scrollbar test file on branch / #8304 code / dev; own adversarial tests (same-layout scroll+estimate, jump before frame, wheel/drag/keys/track, separated+reverse, header anchoring, list swap, cost), library tests, related suite
+- 04:09Z wip: wip/qa-re8304 3d8443c (qa_re8304_test.dart = own tests; run: copy into app test/widgets, flutter test --plain-name QA)
+- branch scrollbar tests 87/87; library tests 639 pass/44 skip
+- FINDING QA10: in-place jump (restoreAnchor / settle in reading_segment_navigation) counts a target layout but sends no ScrollMetricsNotification; the next pure estimate change is seen as a jump -> thumb moves 99px, content 0
+next: library fix: count only target layouts that move the viewport (correction / leading-space relayout), + library test; app test from QA10; rerun suites
