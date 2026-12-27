@@ -16,3 +16,4 @@ progress 2026-12-27T10:21:23Z:
 next: counts, prbody/load-hidden2-qa
 progress 2026-12-27T10:40:42Z: related 128 files: base c73895501 1965 pass / 1 fail (new test), 80e32f292 1966 pass. running same on 62b8b87cc in /home/user/qa2 (/tmp/final.log)
 next: counts of final head, write prbody/load-hidden2-qa
+done: prbody/load-hidden2-qa 5494357 (READY, branch 62b8b87cc) 2026-12-27T10:47:37Z
