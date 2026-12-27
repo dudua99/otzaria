@@ -300,3 +300,6 @@ No ta14 changes → no test/audit-ta14e.
 ## RUN T3 27.12 19:21Z — nothing to do: upstream/dev a865de22b (since 2eb9b4caa: only a865de22b = closed #8343, 8 test files). T1 already re-read all of them at 18:21–19:05Z (claim/ta13, ta2, ta4, ta1) — ta13 ×4 kept with mutations; no ta14 file changed. 67 open PRs (search API); every other blocker still open (#6319 #8224 #7669 #6283 #8306 #8156 #3036 #8157 #8335 #8337 #6220 #8046 #8079).
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa; ta10c-g-fix newer than its qa only by T2's #8342 conflict note (no branch change); ta4e NOT READY (#6319 open); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
 - Audit: no unaudited unblocked file in ta11–ta14. No branch commits.
+
+## RUN T2 27.12 21:47Z (helping; ta6/ta7/ta10 done) — upstream/dev a865de22b → 16ebf775f (#8282 book.unlisted merged). Read in full on dev 16ebf775f, siblings compared; all green there (7 files 67 pass / 12 skip — the skips are the env-gated live semantic cases of keyed_semantic_backend_test).
+test/personal_notes/personal_notes_book_key_test.dart | kept | T2 27.12 +1 'ספר לא מוצג עם הערות מקבל שורה, אלא אם שורה מוצגת כבר מכסה אותו' — unlistedBooksWithNotes exact ['הגהות'] over 4 off-tree inputs (covered by listed row, no notes, listed off-tree version) — only test of the function
