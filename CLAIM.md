@@ -12,5 +12,8 @@ heartbeat: 2026-12-27T15:03:16Z
 - merge-tree of branch vs open PRs touching text_book_screen.dart (8156 8157 8306 8307 8309 8318 8320 8335 8337 3036 7528): clean; 6220 = same 6 conflicts as vs dev
 - PDFs for the probe: generated (/root/tools/mkpdf.py, 120 + 80 pages), not the earlier gemara files -> absolute numbers not comparable to load-font, only dev vs branch here
 - building bundles: /root/tools/build.sh /root/bdev (636ab8ad8) and /root/bh3 (branch) -> build/linux/x64/profile/bundle
-next: runall (5x alternating dev/h3 + weak) with HT_NOMARK=1 htrun.sh; med.py
 heartbeat: 2026-12-27T15:06:13Z
+- tests branch: 2595 passed / 0 failed (194 files, log on wip/fix-load-hidden3 load-hidden3-data/tests_branch.log); base 636ab8ad8 running
+- bundles built: /home/user/m/bundle-dev (636ab8ad8), /home/user/m/bundle-hh (branch). sanity dev run: font-size-up builds 37,260 = same as load-font dev
+next: after base tests: /home/user/m/runall.sh (5x alternating dev/hh + weak, ~25 min), then python3 /home/user/m/med.py; then prbody/load-hidden3-fix
+heartbeat: 2026-12-27T15:19:07Z
