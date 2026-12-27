@@ -20,3 +20,5 @@ heartbeat: 2026-12-27T04:27:16Z (loop, related suite running: bash /tmp/w/suite.
 - 04:35Z real app round 1 (in wip probe_round1): dev thumb moves ~10px with text anchor fixed (2498:79) x3; branch 0.0 x3. round 2 (more books + wheel) running: drive.sh dev2/branch2
 - base: branch test file on dev = 71 pass / 17 fail
 heartbeat: 2026-12-27T04:42:19Z (loop, related suite running: bash /tmp/w/suite.sh)
+- 04:55Z round 2 done (wip probe_round2): dev SA 9.9px / Yevamot 18.5px with text still, branch 0.0; wheel never against direction. branch suite 4763/2 skip/0 fail. library 640/44/0. draft BODY at /tmp/w/pb (container only)
+next: dev suite counts (running), then push prbody/re8304-qa
