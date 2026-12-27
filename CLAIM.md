@@ -288,3 +288,5 @@ New groups (need independent QA, not T3): ta3d-g test/audit-ta3d @ 924910da6 (#7
 All other files kept. Notes for maintainers (lib, not changed): fetchUpdates filters only 'present' by requested ids, not 'updates' (plugin_update_check_service.dart:105-111); Aramaic dictionary query that normalizes to empty but is not blank shows no-results, not browse.
 Correction: some 'T3 26.12 HH:MMZ' stamps I wrote in ledgers ta11/ta12/ta5/ta4/ta8 this run ran ahead of the real clock (e.g. '05:35Z' was really ~05:05Z); the content is right.
 Open for the coordinator: QA of ta3d-g and ta2d-g; ta6/ta7 still blocked by open PRs #8213 #7669 #8224 #3036 #8114.
+
+## RUN T3 27.12 10:20Z — upstream/dev e34af2750 (#8213 merged). CLAIM T3 27.12 10:25Z: re-read of ta11 files changed by #8213: test/core/app_paths_test.dart (+66) test/core/attached_library_portable_drive_test.dart (-4). Changes → NEW group test/audit-ta11c.
