@@ -17,3 +17,4 @@ running: suites (test/text_book test/tzurat_hadaf + 49 other files importing tex
 next: suite counts, analyze/format/ui_lint, merge-tree vs open PRs, QA.md item 8 answers, BODY/VERDICT
 heartbeat: 2026-12-27T08:32:00Z — suites still running (base ~2480 tests in); done also: analyze/format/ui_lint clean at 5f9b153c6, merge-tree dev clean, no new conflict vs PRs touching text_book_bloc (7939 7528 3036 8213 8253; 6319/6220 conflict on dev too); explicit-empty/explicit/fresh variants: 1 read each (dev fresh 2)
 done: prbody/load-links2-qa adc38fb2c (READY; branch perf/links-opening-single-read-load-links2 @ 5f9b153c6) 2026-12-27T08:53:28Z
+done: prbody/load-links2-qa 6e15d2c (supplement: queue row 3 cases + merge with #8317) 2026-12-27T08:56:08Z
