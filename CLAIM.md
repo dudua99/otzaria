@@ -15,3 +15,5 @@ done so far:
 - reader (CombinedView) with REAL font FrankRuhlCLM, dpr 1/1.25/1.5, Rashba lines 3-5 + br lines 4/6/11: drag released in last letter/edge/space 1/4,1/2,3/4/first 0-3px of next word, double-click, double-click+drag, shift+arrows: selectedText, live range, projected target all exact (0 bad of ~2000).
 - Rashba has <br> in 311/1363 lines -> SelectionFillRichText hard-break shift (dx~9.4) active; still exact.
 next: page-shape view probe; commentary pane harness (selection empty in test scene); diff of selection code since 0.9.98.3.
+
+done: prbody/8332b-fix 5d62fa0 (NOT READY / NEEDS REPORT; still clean in reader, page-shape, commentary content, dialog highlight, copy; real fonts, windows platform). wip: wip/fix-8332b 1dc9bb6
