@@ -316,3 +316,6 @@ T3 26.12: NEW group test/audit-ta2d @ 457b81555 (ta2 merged #7805, ta2b/ta2c REA
 T3 27.12 11:10Z — re-read on dev e34af2750 (#8213), all kept, no commits:
 test/plugins/bridge/plugin_search_line_regex_engine_test.dart | kept | T3 27.12 full read (NEW, 4: chunks ≤50 then total/bookCounts, next page offset, >100,000 → truncated, cancel mid-scan)
 test/plugins/bridge/plugin_bridge_adapter_test.dart test/plugins/bridge/plugin_search_api_test.dart test/plugins/bridge/plugin_semantic_api_test.dart test/plugins/bridge/plugin_semantic_bridge_test.dart test/plugins/view/plugin_correction_highlight_test.dart | kept | T3 27.12 diff re-read (engine types moved to app models; imports only)
+
+## RUN T1 27.12 18:21Z — upstream/dev 2eb9b4caa → a865de22b (archived engine repositories removed)
+test/plugins/bridge/plugin_semantic_bridge_test.dart | kept | T1 27.12 diff re-read on dev a865de22b (2 passage-graph cases removed upstream with the passage download; no new case)
