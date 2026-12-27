@@ -555,3 +555,10 @@ Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta4e-g NOT READY, ta7-g
 test/audit-ta6 / ta7 / ta10c: merge-tree with upstream/dev a865de22b clean.
 NEW open PRs since #8339 (#8342 #8344-#8347 #8349 #8350) vs files of the 3 group branches: only #8342 (yom-chadash, "פיצול קבצים ארוכים", 13:08Z) — splits test/tabs/bloc/tabs_bloc_test.dart into tabs_bloc_{closing,highlight,open_or_focus}_cases.dart parts; git merge-tree test/audit-ta10c × #8342 head 21ab3b9e9 = CONFLICT in tabs_bloc_test.dart. ta10c (READY+QA) is not changed. Coordinator: keep ta10c out of the combined PR until #8342 is decided; if #8342 merges, re-port ta10c's 4 removals + 2 strengthenings onto the split files (re-run mutations).
 prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
+
+## RUN T2 27.12 21:47Z (upstream/dev 16ebf775f — 15 commits since a865de22b, #8282 book.unlisted; blockers #7669 #8224 #3036 #8114 #8313 #8079 still open; #8342 still open)
+Port: nothing. QA: nothing open (every READY -g-fix has a READY -g-qa; ta7-g IN PROGRESS). No QUEUE CLOSE line.
+Audit: #8282 added cases in ta6 (4 search files) and ta10 (2 shamor_zachor files) — read in full, all kept (claim/ta6, claim/ta10). Helping: the other #8282 cases in ta9 (4 files), ta13 (2), ta14 (1) — read, all kept, recorded in their ledgers. Nothing new in ta7.
+Group branches test/audit-ta6 / ta7 / ta10 / ta10b / ta10c: merge-tree with 16ebf775f clean. New open PRs #8358 (engine v0.3.5: app_seforim_db_test, library_index_life_test) #8361 (search_dialog_scope_lazy_test) #8362 (CI) — none touches a group-branch file.
+Note: `git fetch upstream dev` in this clone kept returning a stale 2025 ref; `git fetch https://github.com/Otzaria/otzaria.git refs/heads/dev` + update-ref worked.
+prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
