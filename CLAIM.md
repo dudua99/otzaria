@@ -23,3 +23,4 @@ progress 12:15Z: measured dev/font/fh x5 + weak (data wip/fix-load-font 2d45adf5
 running: load-hidden-only bundle (/home/user/m/runh.sh) 5+1 runs, for the full table
 next: VERDICT (load-font alone NOT worth it; keep load-hidden) + BODY, prbody/load-font-fix
 heartbeat: 2026-12-27T12:04:32Z (loop)
+done: prbody/load-font-fix 7ef87e1a3 (NOT READY: no win alone; keep load-hidden, +84 ms on top). data wip/fix-load-font 950cdc671
