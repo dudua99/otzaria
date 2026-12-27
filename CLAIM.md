@@ -16,3 +16,8 @@ heartbeat: 2026-12-27T15:07:40Z
 next: test/search full on branch+fix vs base (/home/user/base worktree), merge-tree vs open PRs, then push to perf/facet-rerun-load-newsearch + prbody
 heartbeat: 2026-12-27T15:11:12Z
 heartbeat: 2026-12-27T15:36:30Z (loop)
+- base suite (184 files) +2589 ~5 -2; branch+fix (185) +2593 ~5 -2; same 2 root-only failures (library_index_life_test)
+- QA fix PUSHED: perf/facet-rerun-load-newsearch 3b33c8b66, perf/facet-rerun-on-8342 8259fbde1 (alt branch: author's 3 test files +45)
+- result QA = READY, BODY.md + VERDICT.md written, but the push of prbody/load-newsearch-qa was refused by the session permission check (auto mode). Files exist only in that session; waits for the owner.
+STOP-TAKEOVER: QA finished; only the prbody push is missing (blocked by permission check). Do not redo; owner decides.
+2026-12-27T15:46:03Z
