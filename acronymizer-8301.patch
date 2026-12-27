@@ -1,0 +1,10 @@
+--- a/data/acronymizer.sql
++++ b/data/acronymizer.sql
+@@ (after the last AliasRules row, id 140) @@
+ INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(140,'phrase','אליהו רבא','אליהו רבה');
++INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(141,'collective','ציון לנפש חיה','צלח');
+--- a/data/alias_rules_cases.tsv
++++ b/data/alias_rules_cases.tsv
+@@ (append) @@
++ציון לנפש חיה על פסחים	צלח על פסחים
++ציון לנפש חיה ביצה	צלח ביצה
