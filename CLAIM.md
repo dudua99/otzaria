@@ -22,3 +22,4 @@ progress 2026-12-27T15:21:35Z:
 - finding F: main font change rebuilds the whole page incl. commentary panes (page builder shouldRebuildIgnoringSelection, page_shape_screen.dart:1998)
 next: weak run /root/ap/w1.tsv running; then per-viewer line build counter to split main vs commentary
 heartbeat: 2026-12-27T15:29:39Z (loop)
+heartbeat: 2026-12-27T15:44:41Z (loop)
