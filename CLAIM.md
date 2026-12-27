@@ -20,3 +20,4 @@ done so far:
 - full jvmTest branch 1,418/1,418; revert of addTanakhTextHomes -> integration test fails
 - sample of 200 read (sample200.txt)
 next: base jvmTest count (running in /tmp/w/amcheck), write BODY/VERDICT, push prbody/lib8166c-fix
+heartbeat: 2026-12-27T06:37:59Z (loop, full jvmTest running: h/gt.sh)
