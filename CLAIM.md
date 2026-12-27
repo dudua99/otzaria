@@ -13,3 +13,5 @@ heartbeat: 2026-12-27T04:47:08Z (loop)
 - no new conflicts vs 40 open PRs; ui_lint exit 0
 next: finish shots rerun, suite counts, flutter analyze, push qa-shots/8296s-real, BODY/VERDICT
 heartbeat: 2026-12-27T05:02:10Z (loop)
+- 05:03Z FINDING from real shots: in PDF the split title Row (mainAxisSize.max) pushed the page counter 28px away from the title (#4945). Test f7ede0a52 (reader_nav_center_test, fails 34px), fix 983c4dcb8 (Row mainAxisSize.min). wip/fix-8296s @983c4dcb8. Re-running AFTER shots on 983c4dcb8; BEFORE run (dev 5d32e38bf) done in /tmp/w/out2.
+next: shots compare, suites (old ones ran on c04135564 -> rerun the touched test files on 983c4dcb8), analyze, push qa-shots, BODY/VERDICT
