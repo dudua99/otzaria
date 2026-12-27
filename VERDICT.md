@@ -1,0 +1,17 @@
+READY
+ענף: perf/hidden-tab-font-load-hidden3 @ b65417696. חמישה commits מעל הענף של #8320 (perf/reader-loads-load-reader @ 636ab8ad8, שמעל upstream/dev e34af2750; dev עכשיו 2eb9b4caa, merge-tree נקי). ה-PR נפתח רק אחרי ש-#8320 ימוזג (אז ה-diff יהיה רק החמישה). אם #8320 ישתנה לפני המיזוג: rebase של החמישה על הראש החדש.
+כותרת PR: "ביצועים: שינוי גודל הגופן לא בונה מחדש את טאבי הרקע ואת הקורא (load-hidden + load-font)". Refs #1692. מחליף את load-hidden ו-load-hidden2/load-font (אין לפתוח אותם בנפרד).
+- מה נעשה: cherry-pick של b2087eb08 c73895501 ffc5b8b59 80e32f292 62b8b87cc (load-hidden + load-hidden2 כולל תיקון ה-QA, ה-lib שלו = load-font) על 636ab8ad8. התנגשות אחת: שני הצדדים הוסיפו listener של TickerMode ב-didChangeDependencies. נפתר עם השדה של #8320 (_tickerModeNotifier) ו-_onTickerModeChanged אחד: אם ה-TickerMode דלוק, קודם _applyFontDefaultsFromHidden (load-hidden), אחר כך בקשת הפוקוס של #8320 כמו שהייתה. _isHiddenTab קורא את אותו notifier. השדה והפונקציה הכפולים של load-hidden נמחקו. ההיגיון של #8320 לא השתנה.
+- lib: ‎+50 / -7‎ (net +43; לפני כן load-hidden +51/-1 ו-load-hidden2 +5/-1, החיבור חסך שורות).
+- מדידה (אותו כלי של load-font: hidden_tabs_probe.dart, htrun.sh עם HT_NOMARK=1; Linux profile על Xvfb, ספרייה v44, 14 טקסט + 2 PDF + חיפוש). dev = 636ab8ad8 (#8320), hh = הענף. 5 ריצות לסירוגין + ריצה weak לכל צד, ועוד 3 זוגות בסדר הפוך.
+  - font-size-up / back, חציון buildMsMax: dev 206.3 / 214.2, ענף 121.0 / 120.5 ms. בנייות 37,260 → 21,758 (זהה למספר של fh ב-load-font). weak: 258.9/255.2 → 119.6/131.1.
+  - drag-and-back-hidden: 215.0 ms / 77,426 → 121.0 ms / 48,612. font-size-back-2: 216.4 → 113.8.
+  - switch-to-hidden-after-font: max 48.2 → 48.4, sum 78.7 → 84.9 (+6 ms, צפוי: הטאב מחיל את השינוי).
+  - גלילה / switch-back: אותן בנייות ופריימים. sum גבוה יותר בענף בסדר dev-ראשון; בסדר הפוך שווה (גלילה 95.6/78.2/80.4 מול 97.6/79.9/79.8; switch-back 84/68/100 מול 66/99/94) = אפקט סדר.
+  - איכות: HTFRAME בכל ריצה (גודל הגופן המצויר בכל פריים): visible-font-up, after-font, drag-back זהים בשני הצדדים; טאב רקע מצויר ב-29 מהפריים הראשון.
+  - ה-PDF-ים של הכלי כאן נוצרו מקומית (load-hidden3-data/mkpdf.py, 120 + 80 עמודים) ולא קובצי הגמרא של הריצות הקודמות, לכן להשוות רק בין הצדדים כאן.
+- בדיקות: text_book_hidden_tab_settings_test.dart על הענף 4/4; על 636ab8ad8: 3 נכשלות (Expected 0, Actual 1), הרביעית (LoadContent חי) נכשלת רק על 80e32f292 כמו ב-QA של load-hidden2. 194 קבצים (מייבאי text_book_screen / reading_screen / reader_build_policy / per_book_display_settings + test/text_book/view + test/text_book/bloc + test/tabs, ‏flutter test -j 3, Flutter 3.50.1): ענף 2,595 עברו / 0 נכשלו; 636ab8ad8 (בלי הקובץ החדש) 2,591 / 0. כולל reading_screen_text_input_focus_test.dart של #8320 (#7323) שעובר על הענף.
+- analyze, format נקיים; ui_lint --check: תקין (baseline 0 חדשות).
+- התנגשויות: merge-tree של הענף נקי מול upstream/dev 2eb9b4caa ומול PR-ים שנוגעים ב-text_book_screen.dart: #8156 #8157 #8306 #8307 #8309 #8318 #8320 #8335 #8337 #3036 #7528. ל-#6220 אותן 6 התנגשויות כמו מול dev.
+- הנתונים והכלי: wip/fix-load-hidden3, תיקייה load-hidden3-data (build.sh, htrun.sh, hthost.py, runall.sh, runrev.sh, med.py, mkpdf.py, hidden_tabs_probe.dart, r/MEDIANS.txt, שורות HT של כל 18 הלוגים, לוגי הבדיקות). שחזור: build.sh <worktree> (‏flutter build linux --profile -t tool/perf_probe/hidden_tabs_probe.dart, אחרי העתקת הקובץ), runall.sh, med.py. ספרייה: fetch_real_library.sh מ-perf/action-probe-btn.
+- אין הגדרה חדשה, אין pubspec, אין PR ואין תגובות. בדיקה ויזואלית לא נחוצה: הגופן המצויר נבדק בכל פריים בכלי.
