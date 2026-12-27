@@ -14,3 +14,10 @@ done so far:
 - v44 data: Shulchan Aruch / Mishnah Berurah TOC has ONE level (סימן only; seif is only in line heRef/line_ref), many Torah commentaries have פרק > פסוק
 - design: comma-separated query -> last part whole-word on the entry, earlier parts whole-word on ancestors top-down; no-comma queries unchanged
 next: failing test in test/text_book/toc_filter_test.dart (group issue #8327), then fix in toc_filter.dart
+heartbeat: 2026-12-27T12:06:38Z
+wip: wip/fix-8327 d8984e795 (test 01faf899f + fix; local fix commit message amended -> 4c2be5f11, same tree)
+done so far:
+- test fails on base expected; passes on branch (toc_filter_test 8/8)
+- 200 real v44 books x plain queries: branch output in /opt/cmp (container-only), base run in progress
+- timing on branch, Shulchan Aruch OC / Mishnah Berurah per keypress: median ~75-245us
+next: diff base vs branch plain queries, test/text_book on both, analyze/format/ui_lint, merge-tree vs open PRs, result
