@@ -1,0 +1,162 @@
+From de174a405fef992ab870e2062a9efbe8dc1834fe Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Sun, 27 Dec 2026 02:12:53 +0000
+Subject: [PATCH] ListController.targetLayouts: layouts that moved toward or
+ landed on a requested target
+
+---
+ lib/src/extent_manager.dart    |  3 ++
+ lib/src/render_object.dart     |  3 ++
+ lib/src/super_sliver_list.dart | 13 +++++
+ test/target_layouts_test.dart  | 87 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 106 insertions(+)
+ create mode 100644 test/target_layouts_test.dart
+
+diff --git a/lib/src/extent_manager.dart b/lib/src/extent_manager.dart
+index 5736e7a..1d52ed8 100644
+--- a/lib/src/extent_manager.dart
++++ b/lib/src/extent_manager.dart
+@@ -125,6 +125,9 @@ class ExtentManager with ChangeNotifier {
+ 
+   Object? revealOwner;
+ 
++  /// Number of layouts that moved toward or landed on a requested target.
++  int targetLayouts = 0;
++
+   /// Destination for item positions computed after each layout.
+   ItemPositionsSink? itemPositionsSink;
+ 
+diff --git a/lib/src/render_object.dart b/lib/src/render_object.dart
+index 248bc1a..488c73d 100644
+--- a/lib/src/render_object.dart
++++ b/lib/src/render_object.dart
+@@ -1838,6 +1838,9 @@ class RenderSuperSliverList extends RenderSliverMultiBoxAdaptor
+         !identical(_pendingTarget!.owner, _extentManager.revealOwner)) {
+       _completePendingTarget();
+     }
++    if (_pendingTarget != null) {
++      ++_extentManager.targetLayouts;
++    }
+     final anchoredHeader = _header;
+     final headerItem = anchoredHeader == null
+         ? null
+diff --git a/lib/src/super_sliver_list.dart b/lib/src/super_sliver_list.dart
+index cc787ae..b6502b1 100644
+--- a/lib/src/super_sliver_list.dart
++++ b/lib/src/super_sliver_list.dart
+@@ -372,6 +372,19 @@ class ListController extends ChangeNotifier {
+   List<ItemPosition>? computeItemPositions() =>
+       _delegate?.delegate.computeItemPositions();
+ 
++  /// How many layouts of the attached list moved toward or landed on a
++  /// requested target: [jumpToIndex], the jump that starts [scrollToIndex] and
++  /// the initial index. Starts at 0 for every attached list.
++  ///
++  /// Those layouts move the content on purpose, yet like the corrections that
++  /// keep the visible content in place (measured extents replacing estimates,
++  /// padding, header anchoring) they change the scroll pixels without a
++  /// [ScrollUpdateNotification]. Comparing this count between two
++  /// [ScrollMetricsNotification]s tells the two apart without inspecting any
++  /// child, for example for a scrollbar that keeps its thumb still while only
++  /// estimates change.
++  int get targetLayouts => _delegate?.targetLayouts ?? 0;
++
+   /// Maps viewport scroll pixels to an item; null outside this list's content.
+   int? indexForScrollOffset(double pixels) =>
+       _delegate?.delegate.indexForScrollOffset(pixels);
+diff --git a/test/target_layouts_test.dart b/test/target_layouts_test.dart
+new file mode 100644
+index 0000000..d34f255
+--- /dev/null
++++ b/test/target_layouts_test.dart
+@@ -0,0 +1,87 @@
++import "package:flutter/material.dart";
++import "package:flutter_test/flutter_test.dart";
++import "package:positioned_sliver_list/positioned_list.dart";
++
++/// Items are 100 px high but estimated at 40 px, so every newly measured item
++/// above the visible one corrects the scroll pixels.
++Widget _host(ItemScrollController controller, {int? initialIndex}) =>
++    MaterialApp(
++      home: Align(
++        alignment: Alignment.topLeft,
++        child: SizedBox(
++          width: 300,
++          height: 600,
++          child: ScrollablePositionedList.builder(
++            itemScrollController: controller,
++            itemCount: 1000,
++            initialScrollIndex: initialIndex ?? 0,
++            estimateExtent: (_, _) => 40,
++            itemBuilder: (_, index) =>
++                SizedBox(height: 100, child: Text("$index")),
++          ),
++        ),
++      ),
++    );
++
++void main() {
++  testWidgets("counts the layouts of a requested jump", (tester) async {
++    final controller = ItemScrollController();
++    await tester.pumpWidget(_host(controller));
++    final list = controller.listController!;
++    final before = list.targetLayouts;
++
++    controller.jumpTo(index: 500);
++    await tester.pump();
++
++    expect(controller.anchor!.index, 500);
++    expect(list.targetLayouts, greaterThan(before));
++  });
++
++  testWidgets("counts the initial index", (tester) async {
++    final controller = ItemScrollController();
++    await tester.pumpWidget(_host(controller, initialIndex: 500));
++
++    expect(controller.anchor!.index, 500);
++    expect(controller.listController!.targetLayouts, greaterThan(0));
++  });
++
++  testWidgets("estimate corrections and scrolling are not counted", (
++    tester,
++  ) async {
++    final controller = ItemScrollController();
++    await tester.pumpWidget(_host(controller, initialIndex: 500));
++    final list = controller.listController!;
++    final position = controller.scrollController!.position;
++    final count = list.targetLayouts;
++
++    // Scrolling up measures items above the anchor and corrects the pixels.
++    var corrected = false;
++    for (var step = 0; step < 20; step++) {
++      final pixels = position.pixels;
++      position.jumpTo(pixels - 50);
++      await tester.pump();
++      if ((position.pixels - (pixels - 50)).abs() > 0.5) corrected = true;
++    }
++    for (var step = 0; step < 5; step++) {
++      position.jumpTo(position.pixels + 30);
++      await tester.pump();
++    }
++
++    expect(corrected, isTrue);
++    expect(list.targetLayouts, count);
++  });
++
++  testWidgets("a jump canceled before layout is not counted", (tester) async {
++    final controller = ItemScrollController();
++    await tester.pumpWidget(_host(controller));
++    final list = controller.listController!;
++    final count = list.targetLayouts;
++
++    controller.jumpTo(index: 500);
++    list.cancelPositioning();
++    await tester.pump();
++
++    expect(controller.anchor!.index, 0);
++    expect(list.targetLayouts, count);
++  });
++}
+-- 
+2.43.0
+
