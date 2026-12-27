@@ -1,0 +1,156 @@
+diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
+index 70942a974..3a946fea5 100644
+--- a/lib/data/data_providers/db_read_worker.dart
++++ b/lib/data/data_providers/db_read_worker.dart
+@@ -535,6 +535,7 @@ class DbReadWorker {
+     String method,
+     Map<String, Object?> args,
+   ) async {
++    if (method != 'batch') zzProbeCount(method, args);
+     final generation = _generation;
+     // קודם ההשהיה: worker תקוע היה שולח את הקורא לפתוח את הקובץ באמצע כתיבה.
+     if (_suspendedForExternalWrite || _closedUntilReopen) {
+@@ -844,6 +845,7 @@ class DbReadWorker {
+   /// כמו [request], אבל בקשות שנשלחות באותו סבב סינכרוני (למשל כל המפרשים
+   /// שנבנו באותו פריים) יוצאות ל-worker כבקשה אחת.
+   static Future<Object?> batched(String method, Map<String, Object?> args) {
++    zzProbeCount('b:$method', args);
+     if (_suspendedForExternalWrite || _closedUntilReopen) {
+       return Future.error(const DbReadWorkerSuspended());
+     }
+@@ -1686,3 +1688,29 @@ void _workerMain(_Bootstrap bootstrap) {
+     drain();
+   });
+ }
++
++
++// ZZ PROBE (local only, never commit)
++final Map<String, int> zzProbeCounts = {};
++bool zzProbeStacks = false;
++final Stopwatch zzProbeClock = Stopwatch()..start();
++final List<String> zzProbeLog = [];
++void zzProbeCount(String method, Map<String, Object?> args) {
++  var key = method;
++  if (zzProbeStacks) {
++    final frames = StackTrace.current
++        .toString()
++        .split('\n')
++        .where((l) => l.contains('package:otzaria/') && !l.contains('db_read_worker'))
++        .take(9)
++        .map((l) => l.replaceAll(RegExp(r'^#\d+\s+'), '').replaceAll('package:otzaria/', ''))
++        .join(' < ');
++    key = '$method @ $frames';
++    zzProbeLog.add('${zzProbeClock.elapsedMilliseconds} $method ${args['bookId'] ?? ''} @ ${frames.split(' < ').skip(3).take(4).join(' < ')}');
++  }
++  zzProbeCounts[key] = (zzProbeCounts[key] ?? 0) + 1;
++}
++
++void zzMark(String what) {
++  if (zzProbeStacks) zzProbeLog.add('${zzProbeClock.elapsedMilliseconds} MARK $what');
++}
+diff --git a/lib/text_book/bloc/text_book_bloc.dart b/lib/text_book/bloc/text_book_bloc.dart
+index bec4d7734..f9e6feb04 100644
+--- a/lib/text_book/bloc/text_book_bloc.dart
++++ b/lib/text_book/bloc/text_book_bloc.dart
+@@ -4023,11 +4023,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+     _linksWorkspaceId = event.workspaceId;
+     _pageShapeTargets = event.pageShapeTargets;
+     final currentState = state as TextBookLoaded;
+-    _loadLinksInBackground(
+-      currentState.book,
+-      currentState.visibleIndices,
+-      force: true,
+-    );
++    _loadLinksInBackground(currentState.book, currentState.visibleIndices);
+   }
+ 
+   void _onLoadAllLinksForIndices(
+diff --git a/lib/text_book/view/page_shape/page_shape_screen.dart b/lib/text_book/view/page_shape/page_shape_screen.dart
+index c91a03d5a..c51f3d729 100644
+--- a/lib/text_book/view/page_shape/page_shape_screen.dart
++++ b/lib/text_book/view/page_shape/page_shape_screen.dart
+@@ -58,6 +58,7 @@ import 'package:otzaria/settings/engine/app_settings_store.dart';
+ import 'package:collection/collection.dart';
+ 
+ import 'dart:async';
++import 'package:otzaria/data/data_providers/db_read_worker.dart' show zzMark;
+ import 'dart:isolate';
+ 
+ import 'package:otzaria/app_report/services/page_shape_sync_diagnostics.dart';
+@@ -409,6 +410,7 @@ class _PageShapeScreenState extends State<PageShapeScreen>
+   }
+ 
+   Future<void> _loadConfiguration({bool onlyIfChanged = false}) async {
++    zzMark('cfg start');
+     final applyTextMaxWidth = PageShapeSettingsManager.getApplyTextMaxWidth();
+     if (_applyTextMaxWidth != applyTextMaxWidth) {
+       setState(() => _applyTextMaxWidth = applyTextMaxWidth);
+@@ -471,6 +473,7 @@ class _PageShapeScreenState extends State<PageShapeScreen>
+     }
+ 
+     if (workspaceId != _activeWorkspaceId) return;
++    zzMark('cfg resolved');
+     setState(() {
+       _leftCommentator = commentators['left'];
+       _rightCommentator = commentators['right'];
+@@ -619,6 +622,7 @@ class _PageShapeScreenState extends State<PageShapeScreen>
+   /// מפרשי-העל מתגלים מסיכום הקישורים של כל מפרש שנבחר בטור (גם בטור מוסתר),
+   /// ב-worker ופעם אחת לכל מפרש.
+   Future<void> _discoverSuperCommentators() async {
++    zzMark('super start');
+     final bloc = context.read<TextBookBloc>();
+     final state = bloc.state;
+     if (state is! TextBookLoaded) return;
+@@ -2963,6 +2967,7 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
+   }
+ 
+   Future<void> _loadCommentary({bool allowRetry = true}) async {
++    zzMark('pane load ${widget.commentatorName}');
+     if (!mounted) return;
+     _loadRetry?.cancel();
+     final request = _commentaryRequest = Object();
+@@ -3035,6 +3040,7 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
+         // סינון קישורים לפי שם המפרש ולפי סוג הקישור (COMMENTARY/TARGUM)
+         _refreshRelevantLinks(state);
+       }
++    zzMark('pane text ${widget.commentatorName}');
+ 
+       await _loadCommentaryText(state, commentatorName, request);
+     } catch (error, stackTrace) {
+@@ -3065,6 +3071,7 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
+         .map((link) => link.targetSource)
+         .where((source) => source.isAttached)
+         .firstOrNull;
++    zzMark('pane resolve $commentatorName');
+     final record = await BookDatabaseResolver.resolveBook(
+       title: commentatorName,
+       preferSource: attachedSource ?? BookSource.official,
+@@ -3136,6 +3143,7 @@ class _CommentaryPaneState extends State<_CommentaryPane> {
+         targetIndex,
+         request,
+       );
++      zzMark('pane window ${widget.commentatorName} $loadedWindow');
+       if (!_isCurrentRequest(request)) return;
+       if (loadedWindow) {
+         unawaited(_initCommentaryAnchors(book));
+diff --git a/lib/text_book/view/page_shape/simple_text_viewer.dart b/lib/text_book/view/page_shape/simple_text_viewer.dart
+index 28ebfbad2..628473674 100644
+--- a/lib/text_book/view/page_shape/simple_text_viewer.dart
++++ b/lib/text_book/view/page_shape/simple_text_viewer.dart
+@@ -3880,6 +3880,8 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
+           if (isMultiLine) {
+             return _buildMultiLineItem(itemLines, state, lineContext, noteMap);
+           }
++          final zzKey = widget.isMainText ? 'MAIN' : (widget.bookTitle ?? '?');
++          zzLineBuilds[zzKey] = (zzLineBuilds[zzKey] ?? 0) + 1;
+           final textWidget = ReaderLineBlock(
+             lineIndex: primaryLineIndex,
+             child: _lineTextWidget(
+@@ -4437,3 +4439,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
+ class _CopyTextIntent extends Intent {
+   const _CopyTextIntent();
+ }
++
++
++// ZZ PROBE (local only, never commit)
++final Map<String, int> zzLineBuilds = {};

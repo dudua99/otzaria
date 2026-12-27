@@ -1,0 +1,9 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	278.3	ps back to columns	cold	0	141.3	2715.8		577.3	22	22	22		8520.0	890.5	0	48	79554	14085		577.3	2177.9	56.2	495.9	339.2	1348.9	106.6	163.3	6
+weak	1	278.3	ps back to columns	warm	1	174.0	2917.0		765.9	23	23	23		9320.0	899.8	0	48	79729	14172		765.9	2185.1	92.2	629.9	405.9	1398.9	161.1	168.7	8
+weak	1	278.3	ps back to columns	warm	2	152.1	2988.9		793.1	21	21	21		8780.0	910.9	0	48	79461	14081		793.1	2310.5	99.1	641.8	406.0	1323.2	100.3	166.8	9
+weak	1	278.3	ps back to columns	warm	3	119.6	2732.3		674.4	21	21	21		8490.0	905.4	0	64	78736	13809		674.4	2105.0	72.3	552.9	353.8	1259.3	108.8	126.4	11
+weak	2	284.5	ps back to columns	cold	0	1585.5	9195.2		1298.3	12	12	12		5540.0	921.7	0	44	77162	13408		1298.3	6296.1	40.6	346.5	766.6	1232.7	197.1	1058.9	22
+weak	2	284.5	ps back to columns	warm	1	1796.6	8278.2		900.2	10	10	10		5040.0	925.3	0	68	76609	13180		900.2	5078.8	79.6	739.2	466.3	1157.9	153.8	1110.8	19
+weak	2	284.5	ps back to columns	warm	2	1820.4	9179.2		972.5	11	11	11		5460.0	939.7	0	64	75972	13016		972.5	5587.9	54.7	903.1	547.6	1217.2	368.6	1160.1	23
+weak	2	284.5	ps back to columns	warm	3	1392.6	9492.3		998.0	13	13	13		5570.0	929.7	0	120	76714	13281		998.0	5473.2	20.2	251.0	598.4	1143.9	151.1	992.6	18
