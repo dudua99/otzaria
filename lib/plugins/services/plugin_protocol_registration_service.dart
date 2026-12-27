@@ -15,7 +15,26 @@ typedef WindowsRegistrationEntry = ({
   RegistryValue value,
 });
 
+/// מריץ פקודת מערכת בלינוקס; ניתן להחלפה בבדיקות.
+typedef LinuxCommandRunner = Future<ProcessResult> Function(
+  String executable,
+  List<String> arguments,
+);
+
 class PluginProtocolRegistrationService {
+  PluginProtocolRegistrationService({
+    @visibleForTesting this._environment,
+    @visibleForTesting LinuxCommandRunner? runCommand,
+  }) : _runCommand = runCommand ?? _runInShell;
+
+  final Map<String, String>? _environment;
+  final LinuxCommandRunner _runCommand;
+
+  static Future<ProcessResult> _runInShell(
+    String executable,
+    List<String> arguments,
+  ) => Process.run(executable, arguments, runInShell: true);
+
   static const String scheme = 'otzaria';
   static const String pluginFileExtension = '.otzplugin';
   static const String pluginFileProgId = 'OtzariaPluginFile';
@@ -103,7 +122,8 @@ class PluginProtocolRegistrationService {
   ];
 
   Future<void> _ensureLinuxRegistration() async {
-    final home = Platform.environment['HOME'] ?? '';
+    final environment = _environment ?? Platform.environment;
+    final home = environment['HOME'] ?? '';
     if (home.isEmpty) {
       throw Exception('לא ניתן לאתר את תיקיית הבית לרישום פרוטוקול בלינוקס');
     }
@@ -140,7 +160,7 @@ class PluginProtocolRegistrationService {
     // קובץ באותו שם ב-~/.local/share/applications דורס את זה של החבילה,
     // ושייך למשתמש. נוגעים רק בעותק שהאפליקציה עצמה כתבה ולא שונה.
     final hasSystemEntry = hasSystemLinuxDesktopEntry(
-      Platform.environment['XDG_DATA_DIRS'],
+      environment['XDG_DATA_DIRS'],
       userDesktopFile: desktopFile.path,
     );
     final writesDesktopFile = desktopFileIsOurs && !hasSystemEntry;
@@ -281,12 +301,12 @@ class PluginProtocolRegistrationService {
     String executable,
     List<String> arguments,
   ) async {
-    final lookup = await Process.run('which', [executable], runInShell: true);
+    final lookup = await _runCommand('which', [executable]);
     if (lookup.exitCode != 0) {
       return;
     }
 
-    final result = await Process.run(executable, arguments, runInShell: true);
+    final result = await _runCommand(executable, arguments);
     if (result.exitCode != 0) {
       throw Exception(
         'רישום פרוטוקול בלינוקס נכשל עבור $executable: ${result.stderr}'.trim(),
