@@ -15,3 +15,9 @@ Next (in this order):
 Extra facts for the next worker:
 - test/attached_libraries/update/attached_library_update_service_test.dart:482 'a missing manifest remains a network failure' fixes the STATUS of a 404 as AttachedUpdateError.network (keep it). check() returns only the status, so runScheduledCheck cannot tell a 404 from offline today: fix 2 needs check() (or the fetch) to say "the server answered" without changing the shown status. Scheduled-check tests: same file, group 'scheduled check' (:322, counters fetcher.calls / recorded).
 - Official offers: test/attached_libraries/update/official_attached_library_test.dart (_FakeFetcher.urls counts requests; releases without a manifest answer 404 at :74).
+
+## 00-B takeover (27.12)
+- Branch perf/attached-404-load-net (from upstream/dev 5d32e38bf), 4 commits: test + fix for finding 1 (log only), test + fix for finding 2 (stamp after a 404). +19/-4 lines in lib.
+- Finding 1: the request is kept on purpose (same-session discovery, see LOADS.tsv row 1); only the errors.txt entry of a never-published offer goes away.
+- Finding 2: a private set _answeredNotFound (cleared at the start of each runScheduledCheck) tells the loop that the server answered 404.
+- Rows filled: reachability probe, magic dictionary, external catalog. Still TODO (not inspected): plugin update/allowlist (coordinator), semantic catalog, calendar ICS/Google, biographies, search feedback; no runtime counter run.
