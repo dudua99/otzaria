@@ -20,3 +20,8 @@ done so far:
 - app: test file 87 cases: branch 87/0; pr-8304 code 85/2 (+T1 fails too after fix of the test => 3 review tests fail); dev 71/16
 - local test run needs .dart_tool/package_config.json pointed at the patched package (never committed) + libgtk-3-dev
 next: related suites branch vs dev, analyze/format/ui_lint, merge-tree, final branch + prbody (NOT READY / NEEDS LIBRARY MERGE)
+
+heartbeat: 2026-12-27T02:30:29Z
+done so far: final branch fix/scrollbar-thumb-stable-on-estimate-8037-v4 @ 1ff99924b pushed (test commit + fix commit)
+running: related suites (244 test files) branch vs base, -j 1 (~25 min). re-run: flutter test --no-pub -j 1 <files importing the widget or its users>
+next: write prbody/re8304-fix (NOT READY, NEEDS LIBRARY MERGE) with the library patch file
