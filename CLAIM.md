@@ -14,3 +14,4 @@ progress 2026-12-27T16:08:56Z:
 - running: related suite (importers of text_book_screen/reading_screen/reader_build_policy/per_book_display_settings + test/text_book/view,bloc + test/tabs) flutter test -j 3 on branch and on 636ab8ad8
 next: counts, merge-tree vs dev + open PRs, analyze/format, prbody/load-hidden3-qa
 heartbeat: 2026-12-27T16:23:59Z (loop)
+done: prbody/load-hidden3-qa c3e449c4c (READY; wip/qa-load-hidden3 e3930f8aa) 2026-12-27T16:25:48Z
