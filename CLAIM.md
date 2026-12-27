@@ -12,3 +12,4 @@ done so far:
 - SeforimLibrary base branch = otzaria (NOT master). Test commit 4f6b856f (SefariaTanakhVerseCitationTest) on fix/tanakh-verse-citation-8166; fix in working tree.
 - build locally: JDK25 from github adoptium temurin25 jdk-25.0.5+8; local-only noandroid.py (drop android plugin + stub androidx Stable); never commit those.
 next: run :sefariasqlite:jvmTest base (running) and branch; commit fix; write prbody/lib8166-fix (BODY, VERDICT, patch, TABLE).
+done: prbody/lib8166-fix 29131b4 (2026-12-27T05:40:59Z)
