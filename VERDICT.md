@@ -1,0 +1,20 @@
+READY
+ענף perf/links-submenu-window-btn-links4 @ f37603cb2 על upstream/dev ‏5d32e38bf: 9 הקומיטים של perf/links-submenu-window-btn-links3 @ a1da2dc3c (cherry-pick נקי) + bd3888efa (בדיקות קורא מסך שנכשלות עם התנאי) + f37603cb2 (בלי התנאי !semanticsEnabled; מתג בדיקה debugBuildAllMenuRows במקום להשוות עם semantics דולק). אין PR.
+כותרת PR: תפריט הקשר: בתת-תפריט ארוך נבנות רק השורות שליד התצוגה. ‏Refs #1692.
+
+מה נעשה לפי השורה בתור:
+1. בלי התנאי: החלון פועל גם כשעץ הנגישות דולק (Windows: MSCTF, ‏Linux: תמיד).
+2. קורא מסך (בדיקות widget עם semantics דולק, כולן נכשלות/לא רלוונטיות על הבסיס עם התנאי): פעולת scrollUp של הפאנל עד הסוף נותנת אותם מקומות גלילה כמו בניית כל השורות, ו-tap בעץ על השורה האחרונה (945) פותח אותה; showOnScreen על השורה הבנויה האחרונה בונה את הבאות עד 945; מקלדת (Down, Down, Left, Up) מגיעה לשורה 945, היא בעץ, ו-Enter פותח אותה; didGainAccessibilityFocus + SemanticsAction.focus על שורה 1 ואז גלילה 100%/50%/0%/100%: אין חריגה, ואחר כך tap על שורה 1 עובד; השורה הנסתרת של הרוחב (תווית ארוכה בשורה 900) אינה בעץ עד שהשורה עצמה נבנית. בכל השלבים פחות מ-80 שורות בנויות.
+3. מיקום (scrollChildCount / scrollIndex / indexInParent): לא נוסף, ולכן לא "כמו ListView" במובן הזה. ניסיתי: IndexedSemantics לכל שורה ו-render object שמוסיף scrollChildCount/scrollIndex. בתוך ה-Scrollable של Flutter יש Semantics(explicitChildNodes: true) מתחת ל-_ScrollSemantics, ולכן כל config כזה יוצר צומת חדש (עטיפה נוספת לשורות) במקום להגיע לצומת הגלילה; ה-SingleChildScrollView של SubmenuButton אינו מקבל semanticChildCount, וגם ב-dev אין שום ערך מאלה. בנוסף, מנועי Windows ו-Linux של Flutter 3.50.1 מעתיקים scroll_child_count/scroll_index (shell/platform/common/accessibility_bridge.cc שורות 604-605) אבל אינם ממפים אותם ל-UIA/ATK. כלומר משתמש קורא מסך ב-desktop אינו מאבד דבר לעומת dev בזה; ב-Android גם dev אינו נותן "פריט x מתוך y". כתוב ב-BODY תחת "להחלטת המתחזקים". מה שקורא מסך כן מאבד לעומת dev: הוא רואה בעץ רק את השורות שליד התצוגה (כ-55 מתוך 946) ולא את כולן, בדיוק כמו ListView.
+4. בדיקות הפיקסלים משווים עכשיו לבנייה של כל השורות דרך debugBuildAllMenuRows (@visibleForTesting, לא הגדרה), עם semantics דולק. בבדיקת התווית המאוחרת התווית מגיעה עכשיו בין פריימים (tester.idle אחרי complete), כמו מ-DB באפליקציה. אם היא מגיעה באמצע פריים (מצב שקיים רק ב-fake async), עם semantics דולק החלון מעדכן את הרוחב פריים אחד לפני בניית כל השורות (לא אחרי).
+5. הקטנת ה-diff: לא מצאתי קיצור בטוח. נבדקו ונדחו: הסרת computeDryLayout/intrinsic height של המרווח (ברירת המחדל של RenderProxyBox מחזירה גובה של שורה אחת, תוצאה שגויה בשקט אם מישהו שואל), הסרת המעקב אחרי TextScaler (רוחב שגוי אחרי שינוי הגדלת טקסט כשהתפריט פתוח). נטו ב-lib ‏+455 (היה ‎+451; ‎+4 של המתג).
+
+מדידה באפליקציה האמיתית ב-Linux בלי שום שינוי מקומי (profile, Xvfb, v44, בראשית שורה 2, 4+4 הפעלות לסירוגין לכל מעבד, 16 דגימות לתא, חציון (מינימום)):
+- קישורים normal: תגובה 509(460)→108(94), חסימת UI ‏570(531)→36(26), build ארוך 377→22, widgets ‏72,609→7,027, RSS ‏1,010→865.
+- קישורים weak: תגובה 2,099(1,764)→122(117), חסימה 2,405(2,074)→80(60), build ארוך 1,895→22, widgets ‏72,609→7,017, RSS ‏1,021→861.
+- מפרשים (לא הורע): normal תגובה 107(96)→97(81), חסימה 36(29)→30(22); weak תגובה 124(117)→124(93), חסימה 80(72)→84(58) (חציון +4 בתוך הרעש, מינימום טוב יותר).
+קבצים: SUMMARY.tsv, ‏dev-*.tsv, ‏branch-*.tsv, ‏series.sh, ‏summ.py, ‏readerb2_test.dart (גם ב-wip/fix-btn-links4-data). שחזור: שני worktrees (upstream/dev והענף) + `git checkout origin/perf/action-probe-btn -- tool/perf_probe integration_test` + readerb2_test.dart, ואז series.sh.
+
+בדיקות: חבילה ענף 216/216, dev ‏191/191; אפליקציה 75 קבצים (-j 4) ענף 1,378/1,378, dev ‏1,375/1,375 (+3 = app_context_menu_long_submenu_test). analyze/format נקיים, ui_lint זהה ל-dev. merge-tree מול 40 ה-PR הפתוחים: אין התנגשות חדשה (#8156 ו-#3036 נוגעים בחבילה, בלי התנגשות).
+אין שינוי חזותי מכוון; ב-Linux האפליקציה האמיתית משתמשת עכשיו בחלון (7,027 widgets), הפיקסלים זהים לבניית כל השורות בבדיקות.
+בדיקה מקומית מומלצת ב-Windows עם NVDA/Narrator: לחיצה ימנית → קישורים בבראשית א,ב; מעבר בין השורות עם קורא המסך מעבר לתצוגה (האם הוא גולל ומגיע לשורות הבאות), חצים/Home/End/Enter.
