@@ -7,3 +7,4 @@ done so far:
 - reviewed 7eb8b8191 fixture: release still exercised (content>=2000, loaded lines outside window); flags now consistent like the app
 running: flutter test -j 1 test/tabs test/text_book in /tmp/m8320 (branch merged with dev e34af2750, commit aac6bf36c) and /tmp/dev8320 (dev), logs /tmp/m8320.log /tmp/dev8320.log
 heartbeat: 2026-12-27T10:53:49Z
+heartbeat: 2026-12-27T11:14:43Z (suites running; format/analyze/ui_lint clean; PR merge-tree checked on dev e34af2750)
