@@ -1,7 +1,7 @@
 ## test/search
 ## מה השתנה
-סקירה של קבצי בדיקה בתיקייה `test/search/` (8 קבצים, כ-140 בדיקות: קבצים שנוספו או השתחררו מאז הסקירה הקודמת, וארבעה קבצים שבדיקות נוספו בהם ונקראו עכשיו במלואן). השינוי נוגע בשלושה קובצי בדיקה:
-- שלוש בדיקות הוסרו כי בדיקות אחרות באותו קובץ בודקות את אותו מסלול באותו קלט, עם טענות שוות או חזקות יותר.
+סקירה של קבצי בדיקה בתיקייה `test/search/` (8 קבצים, כ-140 בדיקות: קבצים שנוספו או השתחררו מאז הסקירה הקודמת, וארבעה קבצים שבדיקות נוספו בהם ונקראו עכשיו במלואן), ואחרי המעבר למנוע `otzaria_search` (#8213) — כ-30 קבצים חדשים או שנכתבו מחדש (`test/search/seforim/` ובדיקות המנוע האמיתי). השינוי נוגע בחמישה קובצי בדיקה:
+- שש בדיקות הוסרו כי בדיקות אחרות בודקות את אותו מסלול באותו קלט, עם טענות שוות או חזקות יותר: שלוש באותו קובץ, ושלוש בדיקות ביטול מול מנוע מדומה שאותו ביטול נבדק מול המנוע האמיתי.
 - בדיקה אחת חוזקה: היא בדקה תוצאה שלא הייתה משתנה גם כשההתנהגות נשברת.
 
 שאר הבדיקות שנבדקו נשארו: כל אחת בודקת מסלול או זרימה משלה. באף אחת מהבדיקות שהוסרו אין תג issue בשם (התג #3103 מופיע בהערה מעל הבדיקה הראשונה, והוא נשאר מעל הבדיקות הבאות שבודקות את אותו כפתור).
@@ -12,18 +12,22 @@
 | 2 | `d68329236` | `test/search/typing_layout_fix_suggestion_test.dart:107` — «Ctrl+Tab (מעבר טאבים) אינו נבלע גם כשההצעה מוצגת» | `TypingLayoutFixSuggestion._handleFieldKey` (`lib/search/view/layout_fix_suggestion_banner.dart:191`) — יירוט Tab בשדות החיפוש, איתור המקורות ועיון הספרייה (`enhanced_search_field.dart:187`, `find_ref_dialog.dart:1330`, `library_browser.dart:1485`) | הבדיקה בדקה רק שהטקסט נשאר `akuo`. גם Tab שנבלע ומעביר את הפוקוס להצעה אינו משנה את הטקסט, כך שבליעת Ctrl+Tab לא הייתה נתפסת | אין (קובץ הבאנר `layout_fix_suggestion_banner_test.dart` אינו בודק מקלדת) | חוזקה: קיצור Ctrl+Tab מעל השדה (כמו מעבר הטאבים באפליקציה) חייב לקבל את המקש פעם אחת, והפוקוס נשאר בשדה. מוטציה: הסרת `!keyboard.isControlPressed` — הבדיקה הישנה עוברת, החדשה נכשלת (Expected 1, Actual 0) |
 | 3 | `f2569d737` | `test/search/scope_tree_test.dart:289` — «isFacetCovered: נבחר ישירות או תחת אב נבחר» | `ScopeTree.isFacetCovered` / `_findCoveringFacet` (`lib/search/utils/scope_tree.dart:264`, `:376`); תפריט היקף החיפוש (`search_scope_menu.dart:1133`, `:1318`) | כל אחת משלוש השורות שלה נבדקת היום באותו קובץ: כיסוי מ-`'/'` ב-:214, כיסוי מאב ב-:171, ואח שאינו מכסה ב-:222 (`'/מדרש/הלכה'` אינו מכוסה כשנשאר `'/מדרש/אגדה'`) | `scope_tree_test.dart:214` «כיסוי נעצר בגבול מקטע ומשמר תחום שורש», `:171` «בדיקת כיסוי אינה סורקת אלפי בחירות שאינן אבות», `:222` «ביטול מבחירת שורש מסיר גם אב כפול בכל סדר הכנסה» | הוסרה — כפילות. שלוש מוטציות ב-`_findCoveringFacet`: ביטול כיסוי השורש (נכשלות :214, :222 ועוד 5), ביטול כיסוי האב (נכשלות :171 ועוד 6), אח נחשב מכסה (נכשלות :222, :214 ועוד 12) |
 | 4 | `f2569d737` | `test/search/scope_tree_test.dart:738` — «קריאה חוזרת על אותה ספרייה מחזירה את אותו מופע» | `ScopeTree.fromLibrary` — המטמון לפי זהות הספרייה (`scope_tree.dart:56`) | הבדיקה המקבילה בודקת את אותה זהות גם כשספרייה אחרת נבנתה באמצע; בדיקה נוספת בודקת `identical` על אותה ספרייה | `scope_tree_test.dart:747` «החלפת ספרייה ובחזרה אליה משתמשת שוב בעץ הנכון», `:570` «שני תפריטים על אותו עץ מקלידים לסירוגין» | הוסרה — כפילות. מוטציה: `fromLibrary` בונה תמיד עץ חדש (בלי `_cache`) — שתיהן נכשלות, וגם הבנייה האסינכרונית |
+| 5 | `a1dcd4b74` | `test/search/lexical_search_cancellation_test.dart:61` — «a cancelled lexical count fails with a cancellation error» | `SearchEngineGateway.count` (`lib/search/search_engine_gateway.dart:551`) — אין לו קורא ב-`lib/` (ראו קוד מת) | בדקה מול מנוע מדומה שהספירה מעבירה את שגיאת הביטול ושמזהה אחר אינו מושפע. הבדיקה המקבילה בודקת את אותה ספירה מול המנוע האמיתי, בשלושת מצבי החיפוש, ושמזהה אחר מחזיר תוצאות | `test/search/lexical_cancellation_real_engine_test.dart:44` «$mode: זרם, עמוד וספירה מכבדים ביטול» | הוסרה — כפילות. מוטציה: הספירה בולעת את שגיאת הביטול ומחזירה 0 — המקבילה נכשלת בשלושת המצבים |
+| 6 | `a1dcd4b74` | `test/search/lexical_search_cancellation_test.dart:84` — «a cancelled lexical stream closes without results» | `SearchRepository.searchTextsStreamWithCounts` (`lib/search/search_repository.dart:162`) → `SearchEngineGateway.searchStreamWithCounts` (`search_engine_gateway.dart:519`); זרם החיפוש של `SearchBloc` (`search_bloc.dart:424`) ושל גשר התוספים (`plugin_bridge_adapter.dart:3384`) | זרם עם מזהה שבוטל, מול המנוע המדומה; הבדיקה המקבילה מריצה את אותו זרם מול המנוע האמיתי (chunkSize 1, שלושת המצבים) ובודקת שאין תוצאות | `lexical_cancellation_real_engine_test.dart:44` | הוסרה — כפילות. מוטציה: הזרם מאבד את מזהה הביטול — המקבילה נכשלת בשלושת המצבים. חלקי המנוע המדומה ששתי הבדיקות האלה בלבד השתמשו בהם (ספירה וזרם) הוסרו איתן |
+| 7 | `83cf39a32` | `test/search/user_regex_search_test.dart:148` — «a cancelled regex: the count fails and the stream closes» | ספירה וזרם של חיפוש `/…/` דרך `SearchEngineGateway` (`search_engine_gateway.dart:556`, `:526`), מאותם קוראים כמו בשורה 6 | מול מנוע מדומה; הבדיקה המקבילה בודקת את אותה ספירה ואותו זרם של חיפוש `/…/` מול המנוע האמיתי | `test/search/user_regex_engine_test.dart:70` «רג'קס שבוטל: ספירה נכשלת וה-stream נסגר» | הוסרה — כפילות. מוטציות: ספירת `/…/` בולעת את שגיאת הביטול; זרם `/…/` מאבד את מזהה הביטול — בשתיהן המקבילה נכשלת. קוד הביטול במנוע המדומה, שרק הבדיקה הזו השתמשה בו, הוסר איתה |
 
 ## קוד מת (לא שונה ב-PR הזה)
 - `ScopeTree.fromLibrary` (הבנאי הסינכרוני, `lib/search/utils/scope_tree.dart:56`): אין לו קורא ב-`lib/` — הקוד משתמש ב-`ScopeTree.fromLibraryAsync` (`search_scope_menu.dart:117`, `history_screen.dart:468`) וב-`ScopeTree.cachedFor`. הוא משמש רק את הבדיקות (`scope_tree_test.dart` ועוד 4 קבצים).
+- `SearchEngineGateway.count` (`lib/search/search_engine_gateway.dart:551`): אין לו קורא ב-`lib/` — האפליקציה סופרת דרך `searchAndCount` והזרם המשולב, וספירה לפי ספר דרך `countByBook` (`tantivy_data_provider.dart:267`). משתמשים בו רק בדיקות (`lexical_cancellation_real_engine_test.dart`, `user_regex_engine_test.dart`, `user_regex_search_test.dart`).
 
 ## בדיקות
-- `test/search/` כולה, Flutter 3.50.1 על Linux, בסיס upstream/dev ‏`f742cba60` מול הענף:
-  - בסיס: 1650 עברו, 4 דולגו, 0 נכשלו.
-  - ענף: 1647 עברו, 4 דולגו, 0 נכשלו.
-  - ההפרש (‎-3) הוא שלוש הבדיקות שהוסרו.
-- כיסוי (`--coverage` על `test/search/`, בסיס מול ענף): `scope_tree.dart`, `layout_fix_suggestion_banner.dart` ו-`search_navigation_tree.dart` — 0 שורות איבדו כיסוי. בכל `lib/` הופיע הפרש רק בשורות ספירת התוצאות לפי ספר (`search_engine_gateway.dart:905–925`, `tantivy_data_provider.dart:885–890`), שתלויות בתזמון הספירה בבדיקות אחרות; אף אחד מהקבצים ששונו אינו מגיע למנוע החיפוש.
+- `test/search/` כולה, Flutter 3.50.1 על Linux עם המנוע `otzaria_search` (הבדיקות מול המנוע האמיתי רצו, לא דולגו), בסיס upstream/dev ‏`e34af2750` מול הענף:
+  - בסיס: 1788 עברו, 5 דולגו, 2 נכשלו.
+  - ענף: 1782 עברו, 5 דולגו, 2 נכשלו.
+  - ההפרש (‎-6) הוא שש הבדיקות שהוסרו. שני הכישלונות זהים בשני הצדדים ותלויי סביבה: `library_index_life_test.dart` «an update that failed is reported, and offered again» ו-«an index that could not be removed has to be reset again» נשענים על `chmod` לתיקייה לקריאה בלבד, והבדיקה רצה כאן כ-root, שכותב גם לתיקייה כזו.
+- כיסוי: ארבעת הקבצים של שורות 5–7 (שני הקבצים שהשתנו ושתי הבדיקות המקבילות מול המנוע האמיתי) עם `--coverage`, בסיס מול ענף — אותן 3838 שורות מכוסות ב-`lib/`, אף שורה לא אבדה. בשורות 1–4 (בדיקה על `f742cba60`): `scope_tree.dart`, `layout_fix_suggestion_banner.dart` ו-`search_navigation_tree.dart` — 0 שורות איבדו כיסוי.
 - כל המוטציות בטבלה הורצו בעותק נפרד של הקוד.
-- `dart analyze` ו-`dart format --output=none --set-exit-if-changed` על שלושת הקבצים: נקי.
-- `git diff --stat upstream/dev...HEAD`: רק שלושת קובצי הבדיקה; אף PR פתוח לא נוגע בהם.
+- `dart analyze` ו-`dart format --output=none --set-exit-if-changed` על חמשת הקבצים: נקי.
+- `git diff --stat upstream/dev...HEAD`: רק חמשת קובצי הבדיקה; אף אחד מ-56 ה-PR הפתוחים (27.12) לא נוגע בהם.
 
 <!-- SUITE -->
