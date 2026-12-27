@@ -22,6 +22,7 @@ import 'package:otzaria/attached_libraries/repository/update/attached_update_fil
 import 'package:otzaria/attached_libraries/repository/update/attached_update_host_policy.dart';
 import 'package:otzaria/attached_libraries/repository/update/attached_update_signature.dart';
 import 'package:otzaria/core/app_paths.dart';
+import 'package:otzaria/core/error_log_file.dart';
 import 'package:otzaria/empty_library/services/library_package/package_folder.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/settings/engine/settings_repository.dart';
@@ -57,6 +58,9 @@ class _FakeFetcher extends AttachedUpdateFetcher {
   final releases = <int, ({Uint8List manifest, Uint8List signature})>{};
   bool offline = false;
 
+  /// הכתובת הקבועה עונה 404, כמו רילייס שטרם פורסם.
+  bool missing = false;
+
   @override
   Future<({Uint8List manifest, Uint8List signature})> fetchSignedManifest(
     String manifestUrl, {
@@ -66,6 +70,7 @@ class _FakeFetcher extends AttachedUpdateFetcher {
     if (offline) {
       throw const AttachedUpdateNetworkException('no route to host');
     }
+    if (missing) throw const AttachedUpdateHttpException(HttpStatus.notFound);
     if (manifestUrl.startsWith(_releasePrefix)) {
       final version = int.parse(
         manifestUrl.substring(_releasePrefix.length).split('/').first,
@@ -876,6 +881,38 @@ void main() {
       // The mark is stored, so it survives a restart (and being offline).
       expect(service().publishedOfficial(), {_id});
     });
+
+    test(
+      'a release not published yet (404) is not logged as a failure',
+      () async {
+        AppPaths.debugOverrideDataRootPath(temp.path);
+        addTearDown(() => AppPaths.debugOverrideDataRootPath(null));
+        Future<int> loggedOffers() async {
+          await ErrorLogFile.flushPending();
+          final log = ErrorLogFile.resolveFile();
+          if (!log.existsSync()) return 0;
+          return 'official offer $_id failed'
+              .allMatches(log.readAsStringSync())
+              .length;
+        }
+
+        fetcher.missing = true;
+        final svc = service();
+        for (var open = 0; open < 3; open++) {
+          await svc.checkOfficialOffers();
+        }
+        expect(fetcher.urls, hasLength(3));
+        expect(svc.officialStatusOf(_id), isA<AttachedUpdateFailed>());
+        expect(await loggedOffers(), 0);
+
+        // ניתוק אמיתי עדיין נרשם.
+        fetcher
+          ..missing = false
+          ..offline = true;
+        await svc.checkOfficialOffers();
+        expect(await loggedOffers(), 1);
+      },
+    );
 
     test('a manifest with a bad signature is not a publication', () async {
       publish(
