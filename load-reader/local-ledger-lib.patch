@@ -1,0 +1,75 @@
+diff --git a/integration_test/webview_render_check_test.dart b/integration_test/webview_render_check_test.dart
+index 796003775..a2fc61849 100644
+--- a/integration_test/webview_render_check_test.dart
++++ b/integration_test/webview_render_check_test.dart
+@@ -514,11 +514,8 @@ void main() {
+             await dataDir.delete(recursive: true);
+           } on FileSystemException catch (error) {
+             final code = error.osError?.errorCode;
+-            // The closing WebView2 processes still hold, or delete, these files.
+             if (code != ERROR_SHARING_VIOLATION.code &&
+-                code != ERROR_DIR_NOT_EMPTY.code &&
+-                code != ERROR_FILE_NOT_FOUND.code &&
+-                code != ERROR_PATH_NOT_FOUND.code) {
++                code != ERROR_DIR_NOT_EMPTY.code) {
+               rethrow;
+             }
+             _report({'phase': 'reportCaptureCleanup', 'errorCode': code});
+diff --git a/lib/app_bloc_observer.dart b/lib/app_bloc_observer.dart
+index 7c097b503..e08007077 100644
+--- a/lib/app_bloc_observer.dart
++++ b/lib/app_bloc_observer.dart
+@@ -1,15 +1,28 @@
++import 'dart:io';
+ import 'package:flutter/foundation.dart';
+ import 'package:flutter_bloc/flutter_bloc.dart';
+ 
++final String? _ledgerDirBloc = Platform.environment['LEDGER_DIR'];
++void _blocLedger(String kind, Object bloc, Object? what) {
++  final d = _ledgerDirBloc;
++  if (d == null) return;
++  File('$d/bloc.tsv').writeAsStringSync(
++    '${DateTime.now().microsecondsSinceEpoch}\t$kind\t${bloc.runtimeType}\t${what.runtimeType}\n',
++    mode: FileMode.append,
++  );
++}
++
+ class AppBlocObserver extends BlocObserver {
+   @override
+   void onEvent(Bloc bloc, Object? event) {
+     super.onEvent(bloc, event);
++    _blocLedger('event', bloc, event);
+   }
+ 
+   @override
+   void onChange(BlocBase bloc, Change change) {
+     super.onChange(bloc, change);
++    _blocLedger('change', bloc, change.nextState);
+   }
+ 
+   @override
+diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
+index baa6f28cb..b1baf097d 100644
+--- a/lib/data/data_providers/db_read_worker.dart
++++ b/lib/data/data_providers/db_read_worker.dart
+@@ -1,3 +1,4 @@
++import 'dart:io' as lio;
+ import 'dart:async';
+ import 'dart:collection';
+ import 'dart:isolate';
+@@ -548,7 +549,15 @@ class DbReadWorker {
+     final reservation = _ReadReservation(bytes);
+     slot.reads.add(reservation);
+     slot.pendingBytes += bytes;
++    final ledgerSw = Stopwatch()..start();
+     final run = _requestOnSlot(slot, method, args, generation).whenComplete(() {
++      final d = lio.Platform.environment['LEDGER_DIR'];
++      if (d != null) {
++        lio.File('$d/worker.tsv').writeAsStringSync(
++          '${DateTime.now().microsecondsSinceEpoch}\t$method\t${ledgerSw.elapsedMicroseconds}\t${_describeArgs(args)}\t${StackTrace.current.toString().split('\n').skip(2).take(6).map((l) => l.replaceAll(RegExp(r'\s+'), ' ')).join(' | ')}\n',
++          mode: lio.FileMode.append,
++        );
++      }
+       slot.reads.remove(reservation);
+       slot.pendingBytes -= bytes;
+       if (slot.reads.isEmpty && slot.instance == null) slot.stalled = false;
