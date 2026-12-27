@@ -1,0 +1,75 @@
+diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
+index baa6f28cb..2e99f4df4 100644
+--- a/lib/data/data_providers/db_read_worker.dart
++++ b/lib/data/data_providers/db_read_worker.dart
+@@ -21,6 +21,7 @@ import 'package:otzaria/migration/models/line.dart';
+ import 'package:otzaria/models/book_source.dart';
+ import 'package:otzaria/models/links.dart';
+ import 'package:otzaria/utils/file/document_format.dart';
++import 'package:otzaria/ledger_probe.dart';
+ 
+ /// חיבור RO פתוח ויכולותיו, כפי שה-worker מעביר לטעינות הטווח.
+ typedef ReadOnlyConnection = ({
+@@ -1221,7 +1222,13 @@ class DbReadWorker {
+     final completer = Completer<Object?>();
+     _pending[id] = completer;
+     _commandPort!.send({'id': id, 'method': method, 'args': args});
+-    return completer.future;
++    if (!ledgerOn) return completer.future;
++    final sw = Stopwatch()..start();
++    final creator = ledgerFrames(0, 5);
++    final argSummary = args.entries.map((e) => '${e.key}=${e.value is List ? 'list${(e.value as List).length}' : e.value.toString().length > 60 ? e.value.toString().substring(0, 60) : e.value}').join(',');
++    return completer.future.whenComplete(() {
++      ledger('dbw', '$method($argSummary)', sw.elapsedMicroseconds, creator);
++    });
+   }
+ 
+   void _handleMessage(dynamic message) {
+diff --git a/lib/main.dart b/lib/main.dart
+index 70bb86d5f..a6914dc69 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -130,6 +130,7 @@ import 'package:otzaria/plugins/utils/plugin_dev_tools_mode.dart';
+ import 'package:otzaria/plugins/utils/plugin_safe_mode.dart';
+ import 'package:otzaria/core/sentry_event_filter.dart';
+ import 'package:sentry_flutter/sentry_flutter.dart';
++import 'package:otzaria/ledger_probe.dart';
+ 
+ // Updated automatically by version update scripts - do not edit manually
+ const int _latestReleasedBuildNumber = 99803;
+@@ -167,6 +168,7 @@ void _markMainWindowRevealed({required bool bootstrapFailed}) {
+     }
+   }
+   StartupTimeline.instance.finishAtReveal();
++  ledger('REVEAL', 'window revealed');
+   NativeIncidentContext.enable();
+ }
+ 
+@@ -345,7 +347,17 @@ bool _isIgnorableHardwareKeyboardAssertion(String errorString) {
+ /// 2. Initializes Sentry for error tracking
+ /// 3. Ensures Flutter bindings are initialized
+ /// 4. Launches the main application widget
+-void main(List<String> args) async {
++void main(List<String> args) {
++  if (ledgerOn) {
++    HttpOverrides.global = LedgerHttpOverrides();
++    ledger('MAIN', 'start');
++    runZoned(() => _ledgerMain(args), zoneSpecification: ledgerZone());
++    return;
++  }
++  _ledgerMain(args);
++}
++
++void _ledgerMain(List<String> args) async {
+   // debugPrint פזור במאות נקודות קריאה בלי עטיפת kDebugMode; ב-release הפלט
+   // עדיין מפורמט ונשלח ל-stdout שאיש לא רואה — מנוטרל כאן במרוכז לכל התוכנה.
+   if (kReleaseMode) {
+@@ -584,7 +596,7 @@ Future<void> _runAppBootstrap() async {
+     }
+   }
+ 
+-  Bloc.observer = AppBlocObserver();
++  Bloc.observer = ledgerOn ? LedgerBlocObserver(AppBlocObserver()) : AppBlocObserver();
+ 
+   if (kDebugMode) {
+     Logger.root.level = Level.ALL;
