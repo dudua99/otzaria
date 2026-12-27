@@ -8,3 +8,8 @@ done so far:
 - dev already has a verified rename table (lib/data/official_book_title_renames.dart, ypl c95be017c, PR #7940 rejected id-only lookup because of book splits e.g. 3875)
 - id 1984 is NOT in the table; its title changed in the v42->v43 delta (patch-v42-v43 upsert_book 1984 'חידושי הרמב"ן על בבא בתרא', 952 lines); 1984 absent from v40-v41 and v41-v42 patches; 2463 IS in the table
 next: read v41 full DB title of 1984 (old side), check every rename in v40..v44 deltas vs table, failing test, add verified entry; plus check empty-content blank page path
+heartbeat: 2026-12-27T05:18:25Z
+wip: wip/fix-8220b 5c11a284a64dc0e576b6f055158081fd46fbdc49
+done so far:
+- branch fix/renamed-book-saved-tab-8220: test+fix 1984 table entry (verified v41 db + patches 41-42,42-43,43-44), test+fix notes migration marker includes table length, test+fix official book with 0 lines -> TextBookError
+next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
