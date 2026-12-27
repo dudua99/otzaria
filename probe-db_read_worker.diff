@@ -1,0 +1,34 @@
+diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
+index baa6f28cb..e03d32841 100644
+--- a/lib/data/data_providers/db_read_worker.dart
++++ b/lib/data/data_providers/db_read_worker.dart
+@@ -1,3 +1,4 @@
++import 'dart:io';
+ import 'dart:async';
+ import 'dart:collection';
+ import 'dart:isolate';
+@@ -363,6 +364,16 @@ Future<List<Map<String, Object?>>> _readBatchOnFreshConnection(
+ 
+ /// שני חיבורי RO עצלים: טווחים וקישורים באחד, ספרים שלמים בשני.
+ /// קריאת ספר אינה מעכבת פתיחה וגלילה של ספר אחר.
++void _probeReq(String method, Map<String, Object?> args) {
++  final path = Platform.environment['PROBE_SQL_TRACE'];
++  if (path == null) return;
++  final frames = StackTrace.current.toString().split('\n')
++      .where((l) => l.contains('package:otzaria/') && !l.contains('db_read_worker.dart') && !l.contains('database_library_provider.dart'))
++      .take(4).map((l) => l.replaceAll(RegExp(r'^#\d+\s+'), '').replaceAll(RegExp(r'\s+'), ' ')).join(' <- ');
++  final a = args.entries.where((e) => e.key != 'dbPath').map((e) { final v = '${e.value}'; return '${e.key}=${v.length > 40 ? v.substring(0, 40) : v}'; }).join(',');
++  File(path).writeAsStringSync('REQ\t${DateTime.now().microsecondsSinceEpoch}\t$method\t$a\t$frames\n', mode: FileMode.append);
++}
++
+ class DbReadWorker {
+   DbReadWorker._(this._slot);
+ 
+@@ -531,6 +542,7 @@ class DbReadWorker {
+     String method,
+     Map<String, Object?> args,
+   ) async {
++    _probeReq(method, args);
+     final generation = _generation;
+     // קודם ההשהיה: worker תקוע היה שולח את הקורא לפתוח את הקובץ באמצע כתיבה.
+     if (_suspendedForExternalWrite || _closedUntilReopen) {

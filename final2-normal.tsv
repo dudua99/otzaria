@@ -1,0 +1,7 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	44.8	pdf open	cold	0	199.1	1578.8		76.6	7	7	7		7210.0	900.2	0	272	74675	15803		76.6	1263.7	72.9	0.1	0.0	1644.6	10.6	392.1	0
+normal	1	44.8	pdf open	warm	1	178.4	1376.3	13251.4	139.2	10	10	10		6620.0	926.9	0	48	64394	12598		139.2	632.5	3.5	5.1	0.0	1190.0	23.4	191.7	1
+normal	1	44.8	pdf open	warm	2	177.0	1545.9		133.3	10	10	10		7910.0	966.0	0	68	73260	15383		133.3	618.8	5.6	2.8	0.0	1829.2	26.0	208.8	3
+normal	2	43.1	pdf open	cold	0	188.5	1648.3		229.5	8	8	8		7780.0	895.3	0	236	74542	15780		229.5	1491.7	112.8	50.4	0.0	1679.3	12.6	413.0	1
+normal	2	43.1	pdf open	warm	1	220.1	1788.9		117.9	10	10	10		8470.0	940.8	0	96	74018	15698		117.9	1606.0	114.4	4.4	0.0	1769.6	16.2	206.9	1
+normal	2	43.1	pdf open	warm	2	159.4	1343.3		96.1	11	11	11		7080.0	964.5	0	72	72828	15233		96.1	1160.2	68.6	9.3	0.0	1351.8	20.2	198.5	0
