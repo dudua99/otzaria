@@ -397,3 +397,36 @@ ta6: no test/search change. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
 Port: none. QA: every READY -g-fix has a READY -g-qa (no NOT READY; ta6/ta7 IN PROGRESS). No QUEUE CLOSE line. test/audit-ta6/-ta7/-ta10/-ta10b merge cleanly into 5d32e38bf. Coordinator: CLOSE ta6 / CLOSE ta7 or wait.
 
 CLAIM T2 27.12 09:55Z: upstream/dev e34af2750 — #8213 MERGED (search moved to otzaria_search / SeforimSearchEngine): 239 test files changed. Blocker #8213 gone. Auditing now: the new/changed files in test/search (incl. new test/search/seforim/), then the freed files search_tree_at_scope_selection_test + search_facet_filtering_rebuild_test; ta7/ta10 freed files after. Group branch test/audit-ta6 merged with new dev.
+
+## RUN T2 27.12 09:47Z — upstream/dev e34af2750: #8213 MERGED (search moved to otzaria_search / SeforimSearchEngine; 239 test files changed). Flutter 3.50.1 + native engine loaded (tests not skipped).
+Blockers now: #8213 gone. New open PRs touching ta6 files (56 open, checked from refs/pull/*/head): #8306 (search_tree_at_scope_selection_test, search_facet_filtering_rebuild_test, search_dialog_test + 20 scope/facet files), #8072, #8046, #8156.
+T2 27.12 — full read on dev e34af2750 (every test body; siblings compared):
+test/search/search_tree_at_scope_selection_test.dart | kept | T2 27.12 full read (1, #7441: exact results 3→2→1 and both folder rows stay); freed by #8213 but now touched by open #8306 — nothing to change
+test/search/search_facet_filtering_rebuild_test.dart | kept | T2 27.12 full read (7): each a distinct rebuild/no-rebuild trigger (identical() of the tree); also touched by open #8306 — nothing to change
+test/search/seforim/book_dimension_filter_test.dart | kept | T2 27.12 new file (2): AND between dimensions / OR inside one
+test/search/seforim/fuzzy_distance_translation_test.dart | kept | T2 27.12 new file (6): clamp table + per-word distance loop (7 → 2) + exact sends none
+test/search/seforim/memory_release_test.dart | kept | T2 27.12 new file (1)
+test/search/seforim/cross_line_scope_test.dart | kept | T2 27.12 new file (5): through SearchRepository (app path); engine_request_test 'בלי סדר, באותה פסקה…' runs the same modes on the engine operations directly (other layer) and has no distance-2 negative — both kept
+test/search/seforim/highlight_prime_test.dart | kept | T2 27.12 new file (2)
+test/search/seforim/seforim_economy_indexing_test.dart | kept | T2 27.12 new file (1)
+test/search/seforim/remove_foreign_index_test.dart | kept | T2 27.12 new file (6; one macOS-only)
+test/search/seforim/app_seforim_db_test.dart | kept | T2 27.12 new file (4)
+test/search/seforim/user_document_keys_test.dart | kept | T2 27.12 new file (3)
+test/search/seforim/personal_book_order_test.dart | kept | T2 27.12 new file (1)
+test/search/seforim/magic_dictionary_search_test.dart | kept | T2 27.12 new file (4)
+test/search/seforim/engine_request_test.dart | kept | T2 27.12 new file (14)
+test/search/seforim/seforim_results_test.dart | kept | T2 27.12 new file (~30, all exact values)
+test/search/seforim/seforim_index_writer_test.dart | kept | T2 27.12 new file (10; read to :300 in full, rest by asserts)
+test/search/seforim/seforim_snippet_test.dart | kept | T2 27.12 new file — read to :140 in full (8 exact-HTML cases + random property test); rest NOT yet read
+test/search/hidden_books_search_filter_test.dart | kept | T2 27.12 new file (3)
+test/search/library_refresh_search_test.dart | kept | T2 27.12 new file (1): SqliteDataProvider dispose/initialize — different from library_write_session_search (nested closeForExternalWrite)
+test/search/library_write_session_search_test.dart | kept | T2 27.12 new file (1)
+test/search/superscript_letters_engine_test.dart | kept | T2 27.12 new file (3 × 255 samples)
+test/search/user_regex_engine_test.dart | kept | T2 27.12 new file (6)
+test/search/pdf_word_highlight_engine_test.dart | kept | T2 27.12 new file (5)
+test/search/lexical_cancellation_real_engine_test.dart | kept | T2 27.12 new file (4)
+test/search/lexical_cancellation_contract_test.dart | kept | T2 27.12 re-read after #8213 rewrite (5)
+test/search/lexical_search_cancellation_test.dart | kept | T2 27.12 re-read after #8213 rewrite (7)
+NEXT RUN (ta6): not yet read after #8213 — test/search/seforim/library_index_job_test.dart (412 lines), library_index_life_test.dart (1143), the rest of seforim_snippet_test (:140–381); and the rewritten parts of smart_in_book_search_test, smart_in_book_highlight_test, index_freshness_warner_test, search_streaming_real_engine_test, any_word_order_engine_test, highlight_engine_distance_parity_test, reader_highlight_retry_test, search_snapshot_test, search_engine_library_test, search_results_export_engine_test, snippet_note_annotations_engine_test, reader_selection_footnote_engine_test, comma_category_facet_test (the other ~70 changed files got 1–2 import/name lines only).
+Candidates seen, NOT changed (need a mutation proof first): user_regex_search_test 'routing through the gateway' group (fake engine) vs user_regex_engine_test (real engine, same repository/gateway path, same assertions) — 'the combined stream carries…' and 'a cancelled regex…' look duplicated except SearchCountProgress; lexical_search_cancellation_test 'a cancelled lexical count…' / '…stream closes without results' (fake) vs lexical_cancellation_real_engine_test (real). Both fake suites were written in #8213 on purpose; decide with a mutation run.
+test/audit-ta6 merges cleanly into e34af2750 (merge not pushed; no new ta6 commits). prbody/ta6-g-fix stays IN PROGRESS (unread files above).
