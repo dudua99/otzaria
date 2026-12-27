@@ -13,3 +13,5 @@ done so far:
 - finding 3: 3 report-queue timers read the DB every 5 min with an empty queue (small)
 interrupted: 2026-12-27T05:49:42Z 00-C stopped at its 3 h run budget (not a failure); nothing implemented yet
 next: runtime counter run (see NOTES.md 'Next'), fill TODO rows, then implement fix 1 (+2) with counting tests per NOTES.md
+
+takeover: 2026-12-27T05:54:53Z from caf6976 by worker 00-B (previous run interrupted at its budget)
