@@ -15,3 +15,9 @@ wip: wip/fix-load-settings ee904ba23 (probe/ = scenario for tool/perf_probe/run_
 - unit probes (JIT, normal, 4 cores): history save with 200 entries = 4.2 ms UI isolate (fromJson+toJson of all), whole mutate 24 ms (mostly worker Isolate.run); workspace save 5 ws x 15 tabs = 2.6 ms UI
 - installed libgtk-3-dev zstd xvfb openbox, he_IL locale; library v44 downloading to ~/.cache/otzaria-real-library; profile build of probe/loadsettings_test.dart running (/root/probe/build.log)
 next: run_action_probe.sh --scenario integration_test/action_probe/loadsettings_test.dart --cpu normal --runs 3 and --cpu weak --runs 2 (write_kb/syscw per action), then LOADS.tsv
+heartbeat: 2026-12-27T15:05:43Z
+wip: wip/fix-load-settings 569643e3c
+- env: tool/perf_probe/setup_linux_probe_env.sh done (from origin/perf/action-probe-btn, checked out uncommitted in /home/user/otzaria); library v44 ready (no index)
+- lead: settings page is KeepAlivePage in the main PageView (main_window_screen.dart:4133): after the first visit it stays mounted, so its BlocBuilder<SettingsBloc> without buildWhen rebuild on every setting changed in the reader. Scenario measures font change before vs after a settings visit.
+- running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/loadsettings_test.dart --cpu normal --data real --runs 3 --warm 2 --count-builds --out /root/out/before-normal.tsv
+next: weak run (--cpu weak --runs 2), LOADS.tsv; if hidden settings rebuild is big -> failing count test + fix
