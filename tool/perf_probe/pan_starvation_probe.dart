@@ -1,0 +1,216 @@
+// LOCAL measurement probe for #7887 (never committed to an app PR branch).
+// Emulates the Windows trackpad path: direct_manipulation is polled by a
+// re-armed 14 ms timer on the UI thread; every poll delivers one
+// PointerPanZoomUpdate with the movement since the previous poll. A busy UI
+// thread delays the poll, so the user sees few updates with big jumps.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/app.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/main.dart' as app;
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_event.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/pdf_book/view/pdf_book_screen.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/models/pdf_tab.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/core/startup_timeline.dart';
+import 'package:otzaria/settings/services/per_book_settings_service.dart';
+import 'package:pdfrx/pdfrx.dart';
+
+import '../../integration_test/support/perf_fixture.dart';
+
+const _poll = Duration(milliseconds: 14);
+
+Future<void> _wait(bool Function() ready, String what,
+    {Duration timeout = const Duration(seconds: 90)}) async {
+  final clock = Stopwatch()..start();
+  while (!ready()) {
+    if (clock.elapsed > timeout) throw TimeoutException(what, timeout);
+    await Future<void>.delayed(const Duration(milliseconds: 16));
+  }
+}
+
+int _pointer = 900;
+
+/// One two-finger gesture: [duration] long, [speed] px/ms, polled like
+/// Windows. Returns stats of the poll intervals and the frames.
+Future<Map<String, Object?>> pan(String label, Offset at,
+    {Duration duration = const Duration(seconds: 3),
+    double speed = 0.25,
+    double sign = -1}) async {
+  final frames = <FrameTiming>[];
+  void onTimings(List<FrameTiming> t) => frames.addAll(t);
+  SchedulerBinding.instance.addTimingsCallback(onTimings);
+  final pointer = ++_pointer;
+  final gestures = GestureBinding.instance;
+  gestures.handlePointerEvent(PointerPanZoomStartEvent(
+      pointer: pointer, position: at, timeStamp: Duration.zero));
+  final intervals = <double>[];
+  final clock = Stopwatch()..start();
+  var last = 0;
+  var total = Offset.zero;
+  final done = Completer<void>();
+  void tick() {
+    final now = clock.elapsedMicroseconds;
+    final dtMs = (now - last) / 1000;
+    last = now;
+    intervals.add(dtMs);
+    final delta = Offset(0, sign * speed * dtMs);
+    total += delta;
+    gestures.handlePointerEvent(PointerPanZoomUpdateEvent(
+      pointer: pointer,
+      position: at,
+      pan: total,
+      panDelta: delta,
+      timeStamp: Duration(microseconds: now),
+    ));
+    if (clock.elapsed >= duration) {
+      done.complete();
+    } else {
+      Timer(_poll, tick);
+    }
+  }
+
+  Timer(_poll, tick);
+  await done.future;
+  gestures.handlePointerEvent(PointerPanZoomEndEvent(
+      pointer: pointer,
+      position: at,
+      timeStamp: Duration(microseconds: clock.elapsedMicroseconds)));
+  await Future<void>.delayed(const Duration(milliseconds: 300));
+  SchedulerBinding.instance.removeTimingsCallback(onTimings);
+  final sorted = [...intervals]..sort();
+  double q(double f) => sorted[(f * (sorted.length - 1)).round()];
+  final blocked = intervals.fold<double>(
+      0, (s, d) => s + (d > 14 ? d - 14 : 0));
+  final builds = frames.map((f) => f.buildDuration.inMicroseconds / 1000).toList()
+    ..sort();
+  final rasters =
+      frames.map((f) => f.rasterDuration.inMicroseconds / 1000).toList()..sort();
+  double fq(List<double> l, double f) =>
+      l.isEmpty ? 0 : l[(f * (l.length - 1)).round()];
+  final result = <String, Object?>{
+    'label': label,
+    'polls': intervals.length,
+    'expectedPolls': duration.inMilliseconds ~/ 14,
+    'intervalP50': q(.5),
+    'intervalP90': q(.9),
+    'intervalMax': sorted.last,
+    'gaps>50': intervals.where((d) => d > 50).length,
+    'gaps>100': intervals.where((d) => d > 100).length,
+    'blockedMsTotal': blocked,
+    'blockedShare': blocked / duration.inMilliseconds,
+    'frames': frames.length,
+    'buildP50': fq(builds, .5),
+    'buildP90': fq(builds, .9),
+    'buildMax': fq(builds, 1),
+    'rasterP50': fq(rasters, .5),
+    'rasterMax': fq(rasters, 1),
+    'movedPx': total.dy,
+  };
+  stdout.writeln('PANPROBE ${jsonEncode(result)}');
+  return result;
+}
+
+Offset _centerOf(Finder f, WidgetController t) => t.getCenter(f.first);
+
+void main() {
+  runZonedGuarded(() async {
+    final binding = WidgetsFlutterBinding.ensureInitialized();
+    final tester = LiveWidgetController(binding);
+    final env = Platform.environment;
+    final root = Directory(env['PERF_DATA_DIR']!);
+    final fixture = PerfFixture(root);
+    await fixture.prepare(preparationOnly: false);
+    app.main(const []);
+    await _wait(
+        () =>
+            binding.rootElement != null &&
+            find.byType(App).evaluate().isNotEmpty &&
+            StartupTimeline.instance.toJson()['revealMs'] != null,
+        'app');
+    await Future<void>.delayed(const Duration(seconds: 3));
+    final context = tester.element(find.byType(App));
+    final tabs = context.read<TabsBloc>();
+    final library = await DataRepository.instance.library;
+    final rounds = int.parse(env['PAN_ROUNDS'] ?? '3');
+    final which = (env['PAN_WHICH'] ?? 'text,pdf').split(',');
+
+    if (which.contains('text')) {
+      final book = library
+          .getAllBooks()
+          .whereType<TextBook>()
+          .singleWhere((b) => b.title == perfBooks.keys.last);
+      final tab = TextBookTab(
+          book: book,
+          index: 1,
+          commentators: const [],
+          splitedView: false,
+          showPageShapeView: false);
+      context.read<NavigationBloc>().add(const NavigateToScreen(Screen.reading));
+      tabs.add(AddTab(tab));
+      await _wait(
+          () =>
+              tab.bloc.state is TextBookLoaded &&
+              tab.lines.isAttached &&
+              !tab.lines.isNavigating,
+          'text');
+      await Future<void>.delayed(const Duration(seconds: 3));
+      final at = Offset(binding.renderViews.first.size.width / 2,
+          binding.renderViews.first.size.height / 2);
+      for (var i = 0; i < rounds; i++) {
+        await pan('text.steady', at);
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+      tabs.add(CloseAllTabs());
+      await _wait(() => tabs.state.tabs.isEmpty, 'closed');
+      await Future<void>.delayed(const Duration(seconds: 2));
+    }
+
+    if (which.contains('pdf')) {
+      final path = env['PAN_PDF'] ?? fixture.pdfPath;
+      final tab = PdfBookTab(
+          book: PdfBook(title: 'מדידה', path: path),
+          pageNumber: int.parse(env['PAN_PAGE'] ?? '1'))
+        ..savedLayoutMode = PdfLayoutMode.regularView;
+      context.read<NavigationBloc>().add(const NavigateToScreen(Screen.reading));
+      tabs.add(AddTab(tab));
+      await _wait(
+          () =>
+              find.byType(PdfBookScreen).evaluate().isNotEmpty &&
+              tab.pdfViewerController.isReady,
+          'pdf ready');
+      final at = _centerOf(find.byType(PdfViewer), tester);
+      // Right after open (the report: short gestures lost).
+      await pan('pdf.justOpened', at, duration: const Duration(seconds: 2));
+      await Future<void>.delayed(const Duration(seconds: 4));
+      for (var i = 0; i < rounds; i++) {
+        await pan('pdf.steady', at);
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+      // Faster gesture: more pages enter per second.
+      for (var i = 0; i < rounds; i++) {
+        await pan('pdf.fast', at, speed: 1.5, sign: i.isEven ? 1 : -1);
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+    }
+    stdout.writeln('PANPROBE_DONE');
+    exit(0);
+  }, (e, s) {
+    stderr.writeln('PANPROBE_ERROR $e\n$s');
+    exit(1);
+  });
+}
