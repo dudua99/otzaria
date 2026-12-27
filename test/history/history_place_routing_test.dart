@@ -164,14 +164,26 @@ void main() {
       );
       expect(bloc.state.tabs, hasLength(2));
       expect(bloc.state.currentTab, same(open));
+      // השורה גלויה במסך אף שאינה השורה העליונה.
+      open.lines.reportExternalLine(48, visibleLines: [48, 49, 50, 51, 52]);
+      await send(SetCurrentTab(1));
       await send(
         OpenOrFocusTab(
-          TextBookTab(book: book, index: 400)..historySlot = 'c',
+          TextBookTab(book: book, index: 51)..historySlot = 'c',
+          matchHistorySlot: true,
+        ),
+      );
+      expect(bloc.state.tabs, hasLength(2));
+      expect(bloc.state.currentTab, same(open));
+      expect(open.index, 48);
+      await send(
+        OpenOrFocusTab(
+          TextBookTab(book: book, index: 400)..historySlot = 'd',
           matchHistorySlot: true,
         ),
       );
       expect(bloc.state.tabs, hasLength(3));
-      expect(open.index, 50);
+      expect(open.index, 48);
     },
   );
 
