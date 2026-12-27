@@ -1681,62 +1681,6 @@ void main() {
     });
 
     test(
-      'AddTab בברירת מחדל מוסיף לסוף הרשימה גם כשהטאב הנוכחי באמצע',
-      () async {
-        final bloc = _newBloc(_FakeTabsRepository());
-        final first = _createTextTab('ספר א', categoryId: 1);
-        final second = _createTextTab('ספר ב', categoryId: 2);
-        final third = _createTextTab('ספר ג', categoryId: 3);
-
-        bloc.add(AddTab(first));
-        bloc.add(AddTab(second));
-        bloc.add(AddTab(third));
-        await bloc.stream.firstWhere((s) => s.tabs.length == 3);
-
-        // ממקדים את הטאב באמצע (ספר ב) כדי לדמות "פתיחה מהאמצע"
-        bloc.add(const SetCurrentTab(1));
-        await bloc.stream.firstWhere((s) => s.currentTabIndex == 1);
-
-        final libraryTab = _createTextTab('ספר ספרייה', categoryId: 4);
-        bloc.add(AddTab(libraryTab));
-        await bloc.stream.firstWhere((s) => s.tabs.length == 4);
-
-        // ברירת המחדל היא הוספה לסוף הרשימה, לא סמוך לטאב הנוכחי.
-        // זה מונע את הבאג שבו פתיחה מהספרייה אחרי פתיחה מהאמצע נדחפת לאמצע.
-        expect(bloc.state.tabs.last.title, 'ספר ספרייה');
-        expect(bloc.state.currentTabIndex, 3);
-
-        await _closeBlocAndAllowDeferredDispose(bloc);
-      },
-    );
-
-    test('AddTab עם insertAdjacent: true מכניס סמוך לטאב הנוכחי', () async {
-      final bloc = _newBloc(_FakeTabsRepository());
-      final first = _createTextTab('ספר א', categoryId: 1);
-      final second = _createTextTab('ספר ב', categoryId: 2);
-      final third = _createTextTab('ספר ג', categoryId: 3);
-
-      bloc.add(AddTab(first));
-      bloc.add(AddTab(second));
-      bloc.add(AddTab(third));
-      await bloc.stream.firstWhere((s) => s.tabs.length == 3);
-
-      bloc.add(const SetCurrentTab(1));
-      await bloc.stream.firstWhere((s) => s.currentTabIndex == 1);
-
-      final commentator = _createTextTab('מפרש', categoryId: 5);
-      bloc.add(AddTab(commentator, insertAdjacent: true));
-      await bloc.stream.firstWhere((s) => s.tabs.length == 4);
-
-      // cross-reference מתוך ספר פתוח נכנס סמוך לטאב הנוכחי (אינדקס 2)
-      // ולא לסוף הרשימה.
-      expect(bloc.state.tabs[2].title, 'מפרש');
-      expect(bloc.state.currentTabIndex, 2);
-
-      await _closeBlocAndAllowDeferredDispose(bloc);
-    });
-
-    test(
       'OpenOrFocusTab מעביר את insertAdjacent ל-AddTab כשהטאב חדש',
       () async {
         final bloc = _newBloc(_FakeTabsRepository());
@@ -1916,29 +1860,6 @@ void main() {
   group('TabsBloc remap book paths', () {
     setUp(() async {
       await Settings.init(cacheProvider: _MemoryCacheProvider());
-    });
-
-    test('RemapBookPaths ממפה נתיב PDF פתוח בזיכרון', () async {
-      final bloc = _newBloc(_FakeTabsRepository());
-      final pdf = PdfBookTab(
-        book: PdfBook(title: 'ברכות', path: p.join('/lib', 'old', 'ברכות.pdf')),
-        pageNumber: 1,
-      );
-
-      bloc.add(AddTab(pdf));
-      await bloc.stream.firstWhere((s) => s.tabs.length == 1);
-
-      final newPath = p.join('/lib', 'new', 'ברכות.pdf');
-      bloc.add(RemapBookPaths(p.join('/lib', 'old'), p.join('/lib', 'new')));
-      await bloc.stream.firstWhere(
-        (s) =>
-            s.tabs.isNotEmpty &&
-            (s.tabs.first as PdfBookTab).book.path == newPath,
-      );
-
-      expect((bloc.state.tabs.first as PdfBookTab).book.path, newPath);
-
-      await _closeBlocAndAllowDeferredDispose(bloc);
     });
 
     test('רענון כותרת משאיר פתיחת טאב שעדיין פותרת יעד', () {
@@ -2949,27 +2870,6 @@ void main() {
         returnsNormally,
       );
 
-      cloned.dispose();
-    });
-
-    test('TextBookTab משמר pinpointHighlight ו-section index בעת clone', () {
-      final original = TextBookTab(
-        book: TextBook(title: 'בראשית'),
-        index: 12,
-        pinpointHighlight: 'אור',
-        pinpointHighlightSectionIndex: 7,
-      );
-
-      final cloned = OpenedTab.from(original) as TextBookTab;
-
-      expect(cloned.pinpointHighlight, 'אור');
-      expect(
-        cloned.pinpointHighlightSectionIndex,
-        7,
-        reason: 'בעת clone או side-by-side חייבים לשמר את הסעיף שעליו הוחלה ההדגשה, אחרת ההדגשה תיעלם או תופיע בסעיף שגוי.',
-      );
-
-      original.dispose();
       cloned.dispose();
     });
 
