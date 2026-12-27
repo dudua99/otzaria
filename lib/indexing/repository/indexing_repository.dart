@@ -770,7 +770,7 @@ class IndexingRepository {
   Future<void> _readIndexedBooks() async {
     try {
       final keys = await (await _writer()).getIndexedFilePaths();
-      _tantivyDataProvider.indexedFilePaths.addAll(keys);
+      _tantivyDataProvider.addIndexedBooks(keys);
     } catch (e) {
       debugPrint('⚠️ רשימת הספרים שבאינדקס לא נקראה: $e');
     }

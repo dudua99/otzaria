@@ -31,7 +31,9 @@ IndexingWarningMode? resolveIndexingWarningMode({
   required bool inProgressDismissed,
   bool indexingDeferred = false,
 }) {
+  // בזמן בנייה הרשימה ריקה עד סוף הריצה, אבל מה שכבר נכתב ניתן לחיפוש.
   if (providerInitialized &&
+      state is! IndexingInProgress &&
       TantivyDataProvider.instance.indexedFilePaths.isEmpty) {
     return IndexingWarningMode.missing;
   }
@@ -42,12 +44,15 @@ IndexingWarningMode? resolveIndexingWarningMode({
   return null;
 }
 
-/// האם האינדקס חסר או שאיפוסו נכשל. אתחול רגיל עדיין יכול להסתיים בהצלחה.
+/// האם האינדקס חסר או שאיפוסו נכשל. אתחול רגיל עדיין יכול להסתיים בהצלחה,
+/// ובזמן בנייה החיפוש רץ על הספרים שכבר נכתבו.
 bool isSearchBlockedByMissingIndex({required bool providerInitialized}) {
   final provider = TantivyDataProvider.instanceIfCreated;
   return provider != null &&
       (provider.indexResetFailed.value ||
-          (providerInitialized && provider.indexedFilePaths.isEmpty));
+          (providerInitialized &&
+              provider.indexedFilePaths.isEmpty &&
+              !provider.isIndexing.value));
 }
 
 /// וידג'ט באנר אזהרה (ללא state חיצוני). השתמש ב-[IndexingWarningContainer]
@@ -56,6 +61,9 @@ class IndexingWarning extends StatelessWidget {
   final VoidCallback? onDismiss;
   final IndexingWarningMode mode;
 
+  /// שורה שנייה מתחת להודעה, למשל כמה ספרים כבר אונדקסו.
+  final String? detail;
+
   /// מרווח חיצוני; מחוץ לבאנר, כך שכשאין אזהרה לא נשאר רווח ריק.
   final EdgeInsetsGeometry margin;
 
@@ -63,6 +71,7 @@ class IndexingWarning extends StatelessWidget {
     super.key,
     this.onDismiss,
     this.mode = IndexingWarningMode.inProgress,
+    this.detail,
     this.margin = EdgeInsets.zero,
   });
 
@@ -99,10 +108,13 @@ class IndexingWarning extends StatelessWidget {
           Icon(FluentIcons.warning_24_regular, color: icon),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              message,
-              textAlign: TextAlign.start,
-              style: TextStyle(color: text),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(message, style: TextStyle(color: text)),
+                if (detail case final detail?)
+                  Text(detail, style: TextStyle(color: text)),
+              ],
             ),
           ),
           if (onDismiss != null && mode == IndexingWarningMode.inProgress)
@@ -158,8 +170,21 @@ class IndexingWarningContainer extends StatelessWidget {
                   indexingDeferred: indexingDeferred,
                 );
                 if (mode == null) return const SizedBox.shrink();
+                final total = state.totalBooks ?? 0;
                 return IndexingWarning(
                   mode: mode,
+                  detail:
+                      state is IndexingInProgress &&
+                          !state.isScanning &&
+                          total > 0
+                      ? context.settingsText(
+                          '{processed} מתוך {total} ספרים',
+                          args: {
+                            'processed': state.booksProcessed ?? 0,
+                            'total': total,
+                          },
+                        )
+                      : null,
                   margin: margin,
                   onDismiss: mode == IndexingWarningMode.inProgress
                       ? onDismiss

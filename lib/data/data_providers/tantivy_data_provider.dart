@@ -79,6 +79,15 @@ class TantivyDataProvider {
   /// The indexed books' keys (the file path the results carry).
   final Set<String> indexedFilePaths = {};
 
+  /// Notifies when [addIndexedBooks] added books, also after a run that the
+  /// user stopped.
+  final ValueNotifier<int> indexedBooksAdded = ValueNotifier(0);
+
+  void addIndexedBooks(Iterable<String> filePaths) {
+    indexedFilePaths.addAll(filePaths);
+    indexedBooksAdded.value++;
+  }
+
   /// Bumped whenever [indexedFilePaths] is reloaded from the index, and when the
   /// index is closed.
   int indexedFilePathsGeneration = 0;

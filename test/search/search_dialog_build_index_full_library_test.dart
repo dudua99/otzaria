@@ -22,6 +22,8 @@ import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
 import 'package:otzaria/navigation/bloc/navigation_event.dart';
 import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/search/view/search_dialog.dart';
+import 'package:otzaria/widgets/controls/action_buttons.dart';
+import 'package:otzaria/widgets/text/otzaria_search_field.dart';
 
 import '../support/search_engine_test_init.dart';
 import '../test_helpers/memory_cache_provider.dart';
@@ -45,6 +47,7 @@ Future<_MockIndexingBloc> _pumpMissingIndexDialog(
   WidgetTester tester, {
   required Library fullLibrary,
   required Library visibleLibrary,
+  IndexingState? indexingState,
 }) async {
   final previousLibrary = DataRepository.instance.cachedLibraryFutureForTesting;
   DataRepository.instance.library = Future.value(fullLibrary);
@@ -66,7 +69,7 @@ Future<_MockIndexingBloc> _pumpMissingIndexDialog(
   whenListen(
     indexingBloc,
     const Stream<IndexingState>.empty(),
-    initialState: IndexingInitial(),
+    initialState: indexingState ?? IndexingInitial(),
   );
   whenListen(
     navigationBloc,
@@ -81,6 +84,7 @@ Future<_MockIndexingBloc> _pumpMissingIndexDialog(
   addTearDown(() async {
     provider.isInitialized.value = previousInitialized;
     provider.isIndexingDeferred.value = false;
+    provider.isIndexing.value = false;
     provider.indexedFilePaths.addAll(previousPaths);
     if (previousLibrary != null) {
       DataRepository.instance.library = previousLibrary;
@@ -120,6 +124,71 @@ Future<void> main() async {
   setUp(() async {
     await Settings.init(cacheProvider: MemoryCacheProvider());
   });
+
+  final submit = find.byKey(const ValueKey('search-dialog-submit'));
+  bool canSubmit(WidgetTester tester) =>
+      tester.widget<ActionButton>(submit).onPressed != null;
+  final oneBook = Library(categories: [])
+    ..books.add(TextBook(id: 1, title: 'ספר'));
+
+  testWidgets('בלי אינדקס כל פקדי החיפוש נשארים, ולצדם ההודעה', (
+    tester,
+  ) async {
+    await _pumpMissingIndexDialog(
+      tester,
+      fullLibrary: oneBook,
+      visibleLibrary: oneBook,
+    );
+
+    expect(find.text('אינדקס החיפוש לא קיים'), findsOneWidget);
+    expect(find.byType(OtzariaSearchField), findsOneWidget);
+    expect(find.text('מתקדם').hitTestable(), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'בראשית');
+    expect(canSubmit(tester), isFalse);
+  }, skip: !engineReady);
+
+  // רשימת הספרים שבאינדקס נקראת רק בסוף הריצה.
+  testWidgets('בזמן בנייה, גם מושהית, אפשר לחפש במה שכבר אונדקס', (
+    tester,
+  ) async {
+    TantivyDataProvider.instance.isIndexing.value = true;
+    await _pumpMissingIndexDialog(
+      tester,
+      fullLibrary: oneBook,
+      visibleLibrary: oneBook,
+      indexingState: const IndexingInProgress(
+        booksProcessed: 40,
+        totalBooks: 8000,
+        isPaused: true,
+      ),
+    );
+
+    expect(find.text('אינדקס החיפוש לא קיים'), findsNothing);
+    expect(find.text('בנה אינדקס'), findsNothing);
+    expect(find.text('40 מתוך 8000 ספרים'), findsOneWidget);
+    expect(find.byType(OtzariaSearchField), findsOneWidget);
+    expect(canSubmit(tester), isTrue);
+  }, skip: !engineReady);
+
+  testWidgets('בנייה שנעצרה באמצע משאירה את החיפוש זמין', (tester) async {
+    final provider = TantivyDataProvider.instance;
+    provider.isIndexing.value = true;
+    await _pumpMissingIndexDialog(
+      tester,
+      fullLibrary: oneBook,
+      visibleLibrary: oneBook,
+    );
+    addTearDown(provider.indexedFilePaths.clear);
+
+    provider.isIndexing.value = false;
+    await tester.pumpAndSettle();
+    expect(canSubmit(tester), isFalse);
+
+    provider.addIndexedBooks(['id:1']);
+    await tester.pumpAndSettle();
+    expect(canSubmit(tester), isTrue);
+    expect(find.text('אינדקס החיפוש לא קיים'), findsNothing);
+  }, skip: !engineReady);
 
   // העץ של LibraryBloc מסונן מהסתרות; אינדוקס עליו בנה סדר קטלוגי אחר
   // מזה של העלייה, ומזהי המסמכים החדשים התנגשו בקיימים.

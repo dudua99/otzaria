@@ -70,6 +70,23 @@ void main() {
     },
   );
 
+  testWidgets('בנייה ראשונה מציגה התקדמות, ולא "אינדקס לא קיים"', (
+    tester,
+  ) async {
+    index.indexedFilePaths.clear();
+    whenListen(
+      bloc,
+      const Stream<IndexingState>.empty(),
+      initialState: const IndexingInProgress(
+        booksProcessed: 40,
+        totalBooks: 8000,
+      ),
+    );
+    await pumpWarning(tester);
+    expect(find.text(_inProgressText), findsOneWidget);
+    expect(find.text('40 מתוך 8000 ספרים'), findsOneWidget);
+  });
+
   testWidgets('אזהרה שהמשתמש סגר אינה חוזרת בזמן הדחייה', (tester) async {
     index.isIndexingDeferred.value = true;
     await pumpWarning(tester, dismissed: true);

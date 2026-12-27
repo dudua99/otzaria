@@ -82,6 +82,7 @@ import 'package:otzaria/tools/measurement_converter/measurement_converter_screen
 import 'package:otzaria/tools/view/tools_launcher_panel.dart';
 import 'package:otzaria/widgets/layout/context_overlay_panel.dart';
 import 'package:otzaria/widgets/text/otzaria_search_field.dart';
+import 'package:otzaria/data/data_providers/tantivy_data_provider.dart';
 import 'package:otzaria/widgets/feedback/app_info_banner.dart';
 import 'package:otzaria/tools/tool_catalog_entry.dart';
 
@@ -1079,6 +1080,37 @@ Future<void> main() async {
           name: 'כפתור החיפוש',
         );
       }
+
+      testResponsive(
+        'בלי אינדקס',
+        viewports: _matrix,
+        wrapApp: _searchEnv(),
+        build: (_) {
+          final provider = TantivyDataProvider.instance;
+          final initialized = provider.isInitialized.value;
+          final indexed = {...provider.indexedFilePaths};
+          provider.indexedFilePaths.clear();
+          provider.isInitialized.value = true;
+          addTearDown(() {
+            provider.isInitialized.value = initialized;
+            provider.indexedFilePaths.addAll(indexed);
+          });
+          return _searchPanel(
+            () => SearchDialog(
+              initialSearchMode: SearchMode.advanced,
+              pluginSearchDialogRegistry: _registry(),
+              semanticRepository: _FakeSemanticRepository(
+                SemanticAvailability.initial,
+              ),
+            ),
+          );
+        },
+        verify: (tester, run) async {
+          await verifyPanel(tester, run);
+          expect(find.text('אינדקס החיפוש לא קיים'), findsOneWidget);
+          expect(find.byType(OtzariaSearchField), findsWidgets);
+        },
+      );
 
       testResponsive(
         'מצב מדויק',

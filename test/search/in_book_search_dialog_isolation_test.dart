@@ -502,6 +502,9 @@ class _IdleIndex extends Fake implements TantivyDataProvider {
   final ValueNotifier<bool> isIndexing = ValueNotifier(false);
   @override
   final ValueNotifier<bool> isIndexingDeferred = ValueNotifier(false);
+
+  @override
+  final ValueNotifier<int> indexedBooksAdded = ValueNotifier(0);
   @override
   final Set<String> indexedFilePaths = {};
 }

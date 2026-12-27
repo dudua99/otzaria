@@ -26,6 +26,7 @@ import 'package:otzaria/search/seforim/library_index_job.dart';
 import 'package:otzaria/search/seforim/seforim_backend.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/widgets/feedback/indexing_warning.dart';
 import 'package:otzaria_search/otzaria_search.dart' as se;
 import 'package:otzaria_search/seforim_db.dart' show IndexBuildCancelled;
 import 'package:path/path.dart' as p;
@@ -296,6 +297,36 @@ void main() {
 
     expect((await index()).completed, isTrue);
     expect(await found('שורה'), linesOf([1, 2, 3, 4]));
+  });
+
+  test('a build in progress is searched as it is written', () async {
+    if (!engine) return markTestSkipped(searchEngineSkipReason);
+    expect(await found('שורה'), isEmpty);
+    bool blocked() => isSearchBlockedByMissingIndex(
+      providerInitialized: provider.isInitialized.value,
+    );
+    expect(blocked(), isTrue);
+
+    provider.isIndexing.value = true;
+    addTearDown(() => provider.isIndexing.value = false);
+    expect(
+      () => LibraryIndexJob.runHere(
+        dbPath: library.dbPath,
+        dir: library.libraryIndex,
+        options: SeforimBackend.indexOptions,
+        order: const [1, 2, 3, 4],
+        buildLinesPerCommit: 1,
+        onBook: (job, progress) => progress.done == 2 ? job.cancel() : null,
+      ),
+      throwsA(isA<IndexBuildCancelled>()),
+    );
+    expect(provider.indexedFilePaths, isEmpty);
+    expect(blocked(), isFalse);
+    // המנוע בודק אם האינדקס השתנה פעם בשנייה לכל היותר
+    await Future<void>.delayed(const Duration(milliseconds: 1100));
+    final lines = await found('שורה');
+    expect(lines, isNotEmpty);
+    expect(lines.length, lessThan(_books * 5));
   });
 
   test('what a stopped build wrote is searched, and only it', () async {

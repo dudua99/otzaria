@@ -36,7 +36,7 @@ import 'package:otzaria/indexing/bloc/indexing_state.dart';
 import 'package:otzaria/navigation/side_panels/side_panel_frame.dart';
 import 'package:otzaria/navigation/side_panels/side_panels_controller.dart';
 import 'package:otzaria/navigation/view/main_window_screen.dart';
-import 'package:otzaria/widgets/feedback/otzaria_empty_state.dart';
+import 'package:otzaria/widgets/feedback/app_info_banner.dart';
 import 'package:otzaria/search/bloc/search_bloc.dart';
 import 'package:otzaria/search/bloc/search_state.dart';
 import 'package:otzaria/search/bloc/search_event.dart';
@@ -567,110 +567,93 @@ class _SearchDialogState extends State<SearchDialog> {
     }
   }
 
+  /// מצב האינדקס בראש האפשרויות. הפקדים נשארים זמינים בכל מצב.
   Widget _buildIndexWarning() {
-    return IndexingWarningContainer(
-      inProgressDismissed: _indexInProgressWarningDismissed,
-      onDismiss: () => setState(() => _indexInProgressWarningDismissed = true),
-      // הרווח בבאנר עצמו: בלי אזהרה אין רווח ריק מעל בורר המצב.
-      margin: const EdgeInsetsDirectional.only(
-        top: AppTokens.spaceXS,
-        bottom: 12,
-      ),
+    // הרווח בהודעה עצמה: בלי אזהרה לא נשאר רווח ריק.
+    const margin = EdgeInsetsDirectional.only(
+      top: AppTokens.spaceXS,
+      bottom: 12,
+    );
+    return _SearchBlockedBuilder(
+      builder: (context, blocked) => blocked
+          ? Padding(padding: margin, child: _buildIndexMissingNotice())
+          : IndexingWarningContainer(
+              inProgressDismissed: _indexInProgressWarningDismissed,
+              onDismiss: () =>
+                  setState(() => _indexInProgressWarningDismissed = true),
+              margin: margin,
+            ),
     );
   }
 
-  /// מסך ריק במקום פקדי החיפוש כשאין אינדקס — עם בניית אינדקס או מעבר
-  /// להגדרות הספרייה.
-  Widget _buildIndexMissingState(IndexingState indexingState) {
-    final cs = Theme.of(context).colorScheme;
-    final isBuilding = indexingState is IndexingInProgress;
-    final processed = indexingState.booksProcessed ?? 0;
-    final total = indexingState.totalBooks ?? 0;
-    // אינדקס בסכמה ישנה אינו נפתח, ואינדוקס רגיל נדחה עליו עד שיאופס.
+  /// הודעה שאין אינדקס, עם בנייתו או מעבר להגדרות הספרייה.
+  Widget _buildIndexMissingNotice() {
     final provider = TantivyDataProvider.instance;
     final resetFailed = provider.indexResetFailed.value;
-    final rebuildRequired = provider.requiresManualReindex;
-    return OtzariaEmptyState.large(
-      icon: OtzariaIcons.search_24_regular,
-      title: isBuilding
-          ? context.settingsText('אינדקס החיפוש בבנייה')
-          : rebuildRequired
-          ? context.settingsText('אינדקס החיפוש דורש בנייה מחדש')
-          : context.settingsText('אינדקס החיפוש לא קיים'),
-      message: isBuilding
-          ? context.settingsText(
-              'החיפוש יתאפשר כשבניית האינדקס תסתיים. ניתן להמשיך לעיין בספרים בינתיים.',
-            )
-          : resetFailed
-          ? LibraryMessages.searchIndexResetFailed
-          : rebuildRequired
-          ? context.settingsText(
-              'האינדקס הקיים נבנה בגרסה קודמת של מנוע החיפוש, ויש לבנות אותו מחדש כדי לחפש. הבנייה רצה ברקע, וניתן להמשיך לעיין בספרים בינתיים.',
-            )
-          : context.settingsText(
-              'כדי לחפש בתוכן הספרים יש לבנות תחילה את אינדקס החיפוש. הבנייה רצה ברקע, וניתן להמשיך לעיין בספרים בינתיים.',
-            ),
-      body: isBuilding
-          ? Column(
-              children: [
-                LinearProgressIndicator(
-                  value: total > 0 ? processed / total : null,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppInfoBanner(
+          tone: AppInfoBannerTone.warning,
+          title: resetFailed
+              ? context.settingsText('אינדקס החיפוש דורש בנייה מחדש')
+              : context.settingsText('אינדקס החיפוש לא קיים'),
+          message: resetFailed
+              ? LibraryMessages.searchIndexResetFailed
+              : context.settingsText(
+                  'כדי לחפש בתוכן הספרים יש לבנות תחילה את אינדקס החיפוש. הבנייה רצה ברקע, וניתן להמשיך לעיין בספרים בינתיים.',
                 ),
-                if (total > 0) ...[
-                  const SizedBox(height: AppTokens.spaceSM),
-                  Text(
-                    context.settingsText(
-                      '{processed} מתוך {total} ספרים',
-                      args: {'processed': processed, 'total': total},
+        ),
+        const SizedBox(height: AppTokens.spaceSM),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppTokens.spaceSM,
+          runSpacing: AppTokens.spaceXS,
+          children: [
+            // אינדוקס בזמן העדכון היה קורא ממסד שהעדכון סוגר ומחליף.
+            ValueListenableBuilder<bool>(
+              valueListenable: provider.isIndexingDeferred,
+              builder: (context, deferred, _) => deferred
+                  ? Text(
+                      context.settingsText(
+                        'האינדקס ייבנה אוטומטית בסיום עדכון הספרייה.',
+                      ),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                      textAlign: TextAlign.center,
+                    )
+                  : ActionButton.neutral(
+                      text: resetFailed
+                          ? context.settingsText('אפס ובנה מחדש')
+                          : context.settingsText('בנה אינדקס'),
+                      icon: FluentIcons.play_24_regular,
+                      onPressed: () async {
+                        final indexingBloc = context.read<IndexingBloc>();
+                        // העץ המלא: העץ של LibraryBloc מסונן מהסתרות.
+                        final library = await DataRepository.instance.library;
+                        indexingBloc.add(
+                          resetFailed
+                              ? ResetAndIndex(library)
+                              : StartIndexing(library),
+                        );
+                      },
                     ),
-                    style: TextStyle(color: cs.onSurfaceVariant),
-                  ),
-                ],
-              ],
-            )
-          : null,
-      actions: [
-        if (!isBuilding)
-          // אינדוקס בזמן העדכון היה קורא ממסד שהעדכון סוגר ומחליף.
-          ValueListenableBuilder<bool>(
-            valueListenable: TantivyDataProvider.instance.isIndexingDeferred,
-            builder: (context, deferred, _) => deferred
-                ? Text(
-                    context.settingsText(
-                      'האינדקס ייבנה אוטומטית בסיום עדכון הספרייה.',
-                    ),
-                    style: TextStyle(color: cs.onSurfaceVariant),
-                    textAlign: TextAlign.center,
-                  )
-                : ActionButton.recommended(
-                    text: rebuildRequired
-                        ? context.settingsText('אפס ובנה מחדש')
-                        : context.settingsText('בנה אינדקס'),
-                    icon: FluentIcons.play_24_regular,
-                    onPressed: () async {
-                      final indexingBloc = context.read<IndexingBloc>();
-                      // העץ המלא: העץ של LibraryBloc מסונן מהסתרות.
-                      final library = await DataRepository.instance.library;
-                      indexingBloc.add(
-                        rebuildRequired
-                            ? ResetAndIndex(library)
-                            : StartIndexing(library),
-                      );
-                    },
-                  ),
-          ),
-        ActionButton.neutral(
-          text: context.settingsText('הגדרות ספרייה'),
-          icon: FluentIcons.settings_24_regular,
-          onPressed: () {
-            final mainScreen = AppWindowKeys.of(
-              context,
-            ).mainWindowScreen.currentState;
-            SidePanelScope.closeSurface(context);
-            mainScreen?.handleInternalDeepLink(
-              'otzaria://open/settings/library',
-            );
-          },
+            ),
+            ActionButton.ghost(
+              text: context.settingsText('הגדרות ספרייה'),
+              onPressed: () {
+                final mainScreen = AppWindowKeys.of(
+                  context,
+                ).mainWindowScreen.currentState;
+                SidePanelScope.closeSurface(context);
+                mainScreen?.handleInternalDeepLink(
+                  'otzaria://open/settings/library',
+                );
+              },
+            ),
+          ],
         ),
       ],
     );
@@ -2300,7 +2283,6 @@ class _SearchDialogState extends State<SearchDialog> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _buildIndexWarning(),
           if (_editedSemanticTab?.lockedBookFacet == null)
             _buildModeSelector(context, state, availability),
           if (canType) ...[
@@ -2719,14 +2701,7 @@ class _SearchDialogState extends State<SearchDialog> {
                 title: _title(),
                 subtitle: context.settingsText('בתוך הטקסט של כל הספרים'),
                 footer: _buildPanelFooter(),
-                child: _IndexMissingGate(
-                  missingBuilder: (state) => Center(
-                    child: SingleChildScrollView(
-                      child: _buildIndexMissingState(state),
-                    ),
-                  ),
-                  child: _withSearchState(_buildPanelContent),
-                ),
+                child: _withSearchState(_buildPanelContent),
               ),
             ),
           ),
@@ -2792,7 +2767,7 @@ class _SearchDialogState extends State<SearchDialog> {
                       padding: bodyPadding,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: body,
+                        children: [_buildIndexWarning(), ...body],
                       ),
                     ),
                   ],
@@ -2930,29 +2905,20 @@ class _SearchDialogState extends State<SearchDialog> {
     );
   }
 
-  Widget _buildSubmit() {
-    final provider = TantivyDataProvider.instance;
-    return ListenableBuilder(
-      listenable: Listenable.merge([
-        provider.isInitialized,
-        provider.indexResetFailed,
-      ]),
-      builder: (context, _) => _withSemanticAvailability(
-        (availability) => _buildSearchButton(
-          blocked: isSearchBlockedByMissingIndex(
-            providerInitialized: provider.isInitialized.value,
-          ),
-          semanticBlocked:
-              (_lockedSemanticBookFacet != null || _isSemanticActive) &&
-              (availability == null ||
-                  !canRunSemanticSearch(
-                    availability,
-                    debug: widget.semanticDebugPreview,
-                  )),
-        ),
+  Widget _buildSubmit() => _SearchBlockedBuilder(
+    builder: (context, blocked) => _withSemanticAvailability(
+      (availability) => _buildSearchButton(
+        blocked: blocked,
+        semanticBlocked:
+            (_lockedSemanticBookFacet != null || _isSemanticActive) &&
+            (availability == null ||
+                !canRunSemanticSearch(
+                  availability,
+                  debug: widget.semanticDebugPreview,
+                )),
       ),
-    );
-  }
+    ),
+  );
 
   Widget _buildSearchButton({
     required bool blocked,
@@ -3040,12 +3006,7 @@ class _SearchDialogState extends State<SearchDialog> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: _IndexMissingGate(
-                  missingBuilder: _buildIndexMissingState,
-                  child: _withSearchState(_buildInBookContent),
-                ),
-              ),
+              Expanded(child: _withSearchState(_buildInBookContent)),
               const Divider(height: 1),
               _buildFooter(),
             ],
@@ -3091,13 +3052,12 @@ class _SearchDialogState extends State<SearchDialog> {
   }
 }
 
-/// מציג את [missingBuilder] במקום [child] כל עוד אין אינדקס חיפוש; מתעדכן
-/// גם כשהאינדוקס מסתיים (רשימת הספרים המאונדקסים אינה ניתנת להאזנה).
-class _IndexMissingGate extends StatelessWidget {
-  const _IndexMissingGate({required this.missingBuilder, required this.child});
+/// בונה לפי [isSearchBlockedByMissingIndex], ומתעדכן גם כשריצת אינדוקס
+/// מתחילה, מסתיימת או נעצרת באמצע.
+class _SearchBlockedBuilder extends StatelessWidget {
+  const _SearchBlockedBuilder({required this.builder});
 
-  final Widget Function(IndexingState state) missingBuilder;
-  final Widget child;
+  final Widget Function(BuildContext context, bool blocked) builder;
 
   @override
   Widget build(BuildContext context) {
@@ -3106,15 +3066,18 @@ class _IndexMissingGate extends StatelessWidget {
       listenable: Listenable.merge([
         provider.isInitialized,
         provider.indexResetFailed,
+        provider.isIndexing,
+        provider.indexedBooksAdded,
       ]),
       builder: (context, _) => BlocBuilder<IndexingBloc, IndexingState>(
-        buildWhen: IndexingInProgress.bookProgressChanged,
-        builder: (context, state) =>
-            isSearchBlockedByMissingIndex(
-              providerInitialized: provider.isInitialized.value,
-            )
-            ? missingBuilder(state)
-            : child,
+        buildWhen: (previous, current) =>
+            previous.runtimeType != current.runtimeType,
+        builder: (context, _) => builder(
+          context,
+          isSearchBlockedByMissingIndex(
+            providerInitialized: provider.isInitialized.value,
+          ),
+        ),
       ),
     );
   }
