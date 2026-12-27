@@ -231,3 +231,6 @@ test/utils/file/zip_limits_test.dart | kept | T3 26.12 full read (8): stored ima
 T3 26.12: no commits (all kept).
 
 ## RUN T3 27.12 11:02Z (helping; ta11–ta14 done) — upstream/dev e34af2750 (#8213 merged). CLAIM T3 27.12 11:02Z: re-read of ta5 files changed by #8213: test/utils/highlight_match_policy_test.dart test/utils/highlight_primed_cache_test.dart test/utils/text_manipulation_test.dart test/utils/user_regex_highlight_test.dart. Changes → NEW group test/audit-ta5e.
+T3 27.12 11:10Z — re-read on dev e34af2750 (#8213), all kept, no commits:
+test/utils/highlight_match_policy_test.dart test/utils/highlight_primed_cache_test.dart test/utils/user_regex_highlight_test.dart | kept | T3 27.12 diff re-read (imports; HighlightPattern no longer const)
+test/utils/text_manipulation_test.dart | kept | T3 27.12 diff re-read (imports, non-const HighlightPattern, one case re-wrapped by #8213 — same assertion)
