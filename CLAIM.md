@@ -30,3 +30,9 @@ heartbeat: 2026-12-26T23:45:25Z
 - real shots: BEFORE done (dev 29ee380c6, /home/user/base), AFTER running (/home/user/after @ fec8a655f). Harness = /home/user/shots_8234_test.dart (will be in prbody/8234-shots).
 next: AFTER shots, push qa-shots/8234-real + prbody/8234-shots, then prbody/8234-qa
 heartbeat: 2026-12-26T23:59:52Z (loop)
+
+heartbeat: 2026-12-27T00:01:47Z
+- dev 70 files (dev versions of the 2 edited test files): 963/0; branch 965/0
+- real shots done: before/after bar, after menu (real click on עמוד 5 -> page 5, back [3], forward [9,7]), split 322 (forward visible both)
+- real sweep, text scale 1.0, window 1100: after folds forward below ~278 (visible at 278); before sweep running with shot at 262
+next: before_narrow + after_narrow shots at 262, push qa-shots/8234-real + prbody/8234-shots + prbody/8234-qa
