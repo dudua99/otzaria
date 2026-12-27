@@ -30,3 +30,6 @@ done so far:
 - AOT bench lexicon parse: normal 390 ms CPU, slow core ~1.2 s, RSS +65 MB peak (probe/ in wip)
 running: /root/probe/suite.sh w|base (158 related files, flutter test -j 1)
 next: suite counts, analyze/format/ui_lint, merge-tree vs open PRs, LOADS.tsv, prbody/load-engine-fix
+
+heartbeat: 
+heartbeat: 10:27Z suites still running (w +2776 -3, base +2726 -3 at 8.5 min); LOADS.tsv + BODY draft local
