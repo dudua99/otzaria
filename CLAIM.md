@@ -8,3 +8,4 @@ instructions: FIX.md + QUEUE line 8220c + prbody/8220b-shots VERDICT/REPORT
 done so far:
 - test 444e41b8b (exact message) fails on 5c11a284a, passes at d9aca02c7 (private _BookNotFound exception, toString = Hebrew)
 next: test/text_book + test/tabs branch vs 5c11a284a; analyze/ui_lint; retake missing_book shot pair with integration_test/shots_8220_test.dart from prbody/8220b-shots
+heartbeat 2026-12-27T09:07:22Z: built linux debug at d9aca02c7, library v44 in place; running seed + AFTER shots (integration_test/shots_8220_test.dart from prbody/8220b-shots). base unit tests running at 5c11a284a
