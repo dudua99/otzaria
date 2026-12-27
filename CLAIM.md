@@ -17,3 +17,4 @@ wip: wip/fix-load-pdf 73638ecc3 (2 commits on upstream/dev 5d32e38bf: test 3a0eb
 - measuring: /tmp/w/meas (dev + probe + trace), scenario integration_test/action_probe/loadpdf_test.dart (local), runs: /tmp/w/run-meas.sh <tag> <cpu> <runs>
 next: dev5 normal done -> copy fix into /tmp/w/meas, run fix5 normal; LOADS.tsv; related tests base/branch
 heartbeat: 2026-12-27T06:42:57Z (loop, building/measuring)
+progress 2026-12-27T06:42:58Z: normal 5 runs dev vs fix: content (links ready) cold 2038->1365 ms, warm 1962->1332; worker SQL/open 1269->713 ms; window reads 2->1 (52,507->27,630 rows). running weak fix3 then dev3 (needs meas revert of pdf_book_screen.dart to dev).
