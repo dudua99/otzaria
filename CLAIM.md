@@ -368,3 +368,7 @@ test/widgets/commentary/links_list_selected_text_drag_test.dart | kept | T3 26.1
 test/widgets/smart_text/simple_inline_html_test.dart | kept | T3 26.12 full read (new case): underline keeps the base color over a colored child — exact colors.
 test/widgets/middle_click_autoscroll_test.dart | batch ta3-7 (REFACTOR 2→1 924910da6: #7949 TapRegion-outside :642 and MenuAnchor-outside :665 hit the same MouseRegion line (:364); opaque:false fails both, nothing tells them apart → one test with both assertions; it fails under the mutation) | rest kept
 T3 26.12: NEW group test/audit-ta3d @ 924910da6 (ta3 and ta3c are READY+QA, untouched); test/widgets/*_test.dart base 921/0/0 → branch 920/0/0; coverage 10383 = 10383; prbody/ta3d-g-fix a2d709c7a READY — needs QA qa-ta3d-g (not T3).
+
+## RUN T3 27.12 11:25Z (helping) — upstream/dev e34af2750 (#8213). Re-read of ta3 files changed by #8213:
+test/widgets/smart_text/render_settings_test.dart | kept | T3 27.12 diff re-read (import only)
+test/widgets/smart_text/text_renderer_service_test.dart | kept | T3 27.12 diff re-read (import only)
