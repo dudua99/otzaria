@@ -185,6 +185,47 @@ void main() {
   );
 
   blocTest<TextBookBloc, TextBookState>(
+    'רענון אחרי טעינה של אותם מפרשים ואותו חלון אינו שולף שוב',
+    build: createBloc,
+    seed: loaded,
+    act: (bloc) async {
+      repository.gate.complete();
+      bloc.add(workspace);
+      await _waitFor(() => (bloc.state as TextBookLoaded).links.isNotEmpty);
+      await _settle();
+      // כך נשלח "page-shape configuration loaded" במעבר לתצוגת טורים.
+      bloc.add(workspace);
+      await _settle();
+      await _waitFor(() => !(bloc.state as TextBookLoaded).linksLoading);
+    },
+    verify: (bloc) {
+      expect(repository.calls.map((call) => call.targets), [
+        [SeforimFixtureIds.rashiTitle],
+      ]);
+      expect((bloc.state as TextBookLoaded).links, isNotEmpty);
+    },
+  );
+
+  blocTest<TextBookBloc, TextBookState>(
+    'רענון עם מפרשים אחרים שולף שוב',
+    build: createBloc,
+    seed: loaded,
+    act: (bloc) async {
+      repository.gate.complete();
+      bloc.add(workspace);
+      await _waitFor(() => (bloc.state as TextBookLoaded).links.isNotEmpty);
+      await _settle();
+      bloc.add(global);
+      await _waitFor(() => repository.calls.length == 2);
+      await _waitFor(() => !(bloc.state as TextBookLoaded).linksLoading);
+    },
+    verify: (_) => expect(repository.calls.map((call) => call.targets), [
+      [SeforimFixtureIds.rashiTitle],
+      <String>[],
+    ]),
+  );
+
+  blocTest<TextBookBloc, TextBookState>(
     'שחזור מפרש לצד טורי צורת הדף טוען את כל היעדים בשאילתה אחת',
     build: createBloc,
     seed: () => loaded().copyWith(availableCommentators: const []),
