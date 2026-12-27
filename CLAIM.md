@@ -15,3 +15,7 @@ wip: wip/fix-load-search f02430c68 (branch perf/startup-index-check-load-search:
 - L1 duplicate check measured (see above), kept as ledger row
 - probe saved here: load_search_probe_test.dart (put it in test/perf/ of the worktree, OTZARIA_REAL_DB=<v44 seforim.db>)
 next: interleaved before/after x5 normal + weak (taskset -c 0 + cpulimit -l 40) after the 8142b shards end; LOADS.tsv; related tests base vs branch; prbody
+
+update 2026-12-27T06:24:01Z
+measured: probe4 normal, probe5 cpulimit40, probe6+7 slow core (share core 0 with 2 busy loops); logs + LOADS.tsv draft here
+next: related tests base vs branch, prbody/load-search-fix
