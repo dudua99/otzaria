@@ -15,3 +15,9 @@ done so far:
 - own query set /root/qaw/q_mine.txt (2641; 2341 not in author's set) through fv harness, dev vs branch: 2543 same, 98 location added first, rest identical
 - FOUND: 'הגהות הבח על ריף ב' -> 'דף ד:' (book 2325, TOC only 'דף א.' + 'דף ד:'): side letter of the amud mark matched as daf numeral when the query has no mark
 next: failing unit test for that case, fix in _soleTocTarget/_altTocCompetes (amud side not a location word), rerun harness, suites
+heartbeat: 2026-12-27T02:54:25Z
+wip: wip/qa-re8297 ad12fa083 (on top of 89475f5bf: test e7e06bb98 fails on 89475f5bf, fix ad12fa083 in _locationWords strips amud side)
+done so far:
+- test + fix pushed to wip/qa-re8297 (not yet to the fix branch)
+running: harness author set (q_all 6515) dev vs qa-fix, and my set on qa-fix; outputs /root/qaw/outA_*.tsv out_qa2.tsv
+next: compare, related suites (-j 1) branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, push to fix branch, prbody/re8297-qa
