@@ -9,3 +9,8 @@ done so far:
 - fix: TabsBloc._singleTabMatches with matchHistorySlot and a different slot -> focus when the open tab shows the same place (_showsSamePlace: same PDF page, text same line or line in visibleLines)
 next: related test suites branch vs base, analyze/format/ui_lint, conflicts, prbody
 heartbeat: 2026-12-27T05:52:57Z (loop)
+
+update 2026-12-27T05:58:20Z
+final branch: fix/history-same-place-focus-8142 @ f2c003997 (pushed)
+running: related suites (319 files from /tmp list: grep OpenOrFocusTab|TabsBloc( in test + test/history test/tabs test/bookmarks test/workspaces), branch vs base, json reporter
+next: finish counts -> prbody/8142b-fix (BODY drafted)
