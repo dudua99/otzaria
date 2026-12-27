@@ -13,3 +13,4 @@ wip: wip/fix-load-startup2 b1f69941d (probe/ = README, app-hooks.diff, run_one.s
 done so far: profile build with probe at /home/user/build (dev e34af2750 + probe); trial normal run: tz 4.3 ms sync main isolate; dict acr 0.7 ms + ara 1.5 ms + laaz 20 ms sync; fonts 0.5 ms sync; heap after GC 139-143 MB. getRetainedSize not in this VM -> heap diff with PROBE_SKIP.
 running: probe/batch.sh (5x normal none/acr,ara/fonts + 5x weak none), ~35 min, log /home/user/probe/batch.log
 next: analyse runs/*/probe.json + mem.json; decide per thresholds (25 ms weak UI / 20 MB kept)
+heartbeat: 2026-12-27T13:15:55Z (loop)
