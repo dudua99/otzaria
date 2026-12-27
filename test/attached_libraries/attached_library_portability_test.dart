@@ -118,6 +118,15 @@ void main() {
     },
   );
 
+  // מעבר שכבר הושלם נשמר בהגדרות, ואז recordMove של אותו מעבר לא רושם
+  // כלום. כל תרחיש בלולאה מתחיל לכן מהגדרות ריקות ומ-portability חדש.
+  Future<void> freshPortability() async {
+    cache = _FailingCache();
+    await Settings.init(cacheProvider: cache);
+    portability = newPortability();
+    AttachedLibraryPortability.instance = portability;
+  }
+
   void newRepository() {
     repository = AttachedLibrariesRepository(
       registry: registry,
@@ -703,45 +712,49 @@ void main() {
       (
         path: _oldFile,
         existing: {_newFile},
-        result: const AttachedLibraryProbeResult(
+        result: AttachedLibraryProbeResult(
           slug: 'another',
           fingerprint: _fingerprint,
           bookCount: 2,
-          capabilities: {AttachedLibraryCapability.toc},
+          capabilities: const {AttachedLibraryCapability.toc},
+          updateSource: _pin,
         ),
       ),
       (
         path: _oldFile,
         existing: {_newFile},
-        result: const AttachedLibraryProbeResult(
+        result: AttachedLibraryProbeResult(
           slug: 'extra',
-          fingerprint: AttachedLibraryFingerprint(
+          fingerprint: const AttachedLibraryFingerprint(
             size: 4097,
             modifiedMs: 123456,
             dbVersion: '4',
           ),
           bookCount: 2,
-          capabilities: {AttachedLibraryCapability.toc},
+          capabilities: const {AttachedLibraryCapability.toc},
+          updateSource: _pin,
         ),
       ),
       (
         path: _oldFile,
         existing: {_newFile},
-        result: const AttachedLibraryProbeResult(
+        result: AttachedLibraryProbeResult(
           slug: 'extra',
           fingerprint: _fingerprint,
           bookCount: 3,
-          capabilities: {AttachedLibraryCapability.toc},
+          capabilities: const {AttachedLibraryCapability.toc},
+          updateSource: _pin,
         ),
       ),
       (
         path: _oldFile,
         existing: {_newFile},
-        result: const AttachedLibraryProbeResult(
+        result: AttachedLibraryProbeResult(
           slug: 'extra',
           fingerprint: _fingerprint,
           bookCount: 2,
-          capabilities: {},
+          capabilities: const {},
+          updateSource: _pin,
         ),
       ),
       (
@@ -762,11 +775,13 @@ void main() {
         ),
       ),
     ]) {
+      await freshPortability();
       final original = _entry(path: scenario.path);
       await save(entries: [original]);
       existing = scenario.existing;
       probe = (_) async => scenario.result;
       await portability.recordMove(_oldRoot, _newRoot);
+      expect(portability.hasPending, isTrue, reason: scenario.toString());
       await repository.preparePortablePaths();
       expect(_savedLibraries(), [original], reason: scenario.toString());
     }
