@@ -1,0 +1,3016 @@
+[
+{
+"file": "lib/attached_libraries/repository/attached_library_probe.dart",
+"line": 114,
+"sql": "SELECT COUNT(*) FROM book",
+"status": "ok",
+"plan": [
+"SCAN book USING COVERING INDEX idx_book_source"
+]
+},
+{
+"file": "lib/attached_libraries/repository/attached_library_probe.dart",
+"line": 165,
+"sql": "SELECT key, value FROM schema_meta WHERE key IN ('library_id', 'library_name', 'library_folder', 'db_version', '${AttachedLibraryUpdateSource.metaManifestUrlKey}', '${AttachedLibraryUpdateSource.metaPublicKeyKey}')",
+"status": "err",
+"plan": [
+"Incorrect number of bindings supplied. The current statement uses 0, and there are 2 supplied."
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_core.dart",
+"line": 174,
+"sql": "SELECT id, $category AS categoryId FROM book WHERE title = ? ORDER BY id LIMIT 64",
+"status": "ok",
+"plan": [
+"SEARCH book USING COVERING INDEX idx_book_title (title=?)"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_core.dart",
+"line": 288,
+"sql": "SELECT $heRef AS heRef FROM line WHERE bookId = ? AND lineIndex = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex=?)"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_core.dart",
+"line": 400,
+"sql": "SELECT e.sourceBookId AS sourceBookId, e.sourceLineIndex AS sourceLineIndex, b.title AS sourceTitle, $category AS sourceCategoryId, $heRef AS sourceHeRef, e.targetTitle AS targetTitle, ${col('targetSource')}, ${col('targetRef')}, ${col('targetLineIndex')}, ${col('connectionType')} FROM external_link e JOIN book b ON b.id = e.sourceBookId WHERE 1 = 1 ${bookId != null ? 'AND e.sourceBookId = ?' : ''",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_core.dart",
+"line": 516,
+"sql": "SELECT id FROM book WHERE title = ? AND categoryId = ? ORDER BY id LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH book USING INDEX idx_book_title (title=?)"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_core.dart",
+"line": 518,
+"sql": "SELECT id FROM book WHERE title = ? ORDER BY id LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH book USING COVERING INDEX idx_book_title (title=?)"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 833,
+"sql": "SELECT DISTINCT targetSource, targetTitle FROM $_indexTable",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 907,
+"sql": "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 966,
+"sql": "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_meta'",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 972,
+"sql": "SELECT value FROM schema_meta WHERE key = 'db_version'",
+"status": "ok",
+"plan": [
+"SEARCH schema_meta USING INDEX sqlite_autoindex_schema_meta_1 (key=?)"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 1013,
+"sql": "WITH served(slug, fingerprint) AS (VALUES $pairPlaceholders) SELECT i.sourceSlug, i.sourceBookId, i.sourceTitle, i.sourceCategoryId, i.sourceLineIndex, i.sourceHeRef, i.targetLineIndex, i.connectionType FROM $_indexTable i JOIN $_metaTable m ON m.sourceSlug = i.sourceSlug JOIN served s ON s.slug = m.sourceSlug AND s.fingerprint = m.fingerprint JOIN $_targetTable t ON t.sourceSlug = i.sourceSlug AN",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 1176,
+"sql": "SELECT sourceSlug, fingerprint, targetsSignature FROM $_metaTable",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 1204,
+"sql": "SELECT COUNT(*) AS c FROM $_indexTable WHERE sourceSlug = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 1274,
+"sql": "SELECT 1 FROM $_targetTable WHERE sourceSlug = ? LIMIT 1",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 1304,
+"sql": "SELECT sourceBookId, sourceLineIndex FROM $_indexTable WHERE sourceSlug = ? ORDER BY sourceBookId DESC, sourceLineIndex DESC LIMIT 1",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 1420,
+"sql": "SELECT sourceSlug FROM $_metaTable WHERE targetsSignature LIKE ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/attached_libraries/repository/external_link_repository.dart",
+"line": 1427,
+"sql": "SELECT sourceSlug FROM $_metaTable WHERE targetsSignature LIKE ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 94,
+"sql": "SELECT payload_json FROM pending_reports WHERE kind = ? AND json_extract(payload_json, '$.id') = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 127,
+"sql": "SELECT id, kind, payload_json, created_at FROM pending_reports WHERE ${_kindPredicate(additionalKind)}${whereField == null ? :",
+"status": "err",
+"plan": [
+"unrecognized token: \"$\""
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 181,
+"sql": "SELECT id FROM pending_reports WHERE ${_kindPredicate(additionalKind)} AND id>? ORDER BY id LIMIT ?",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 197,
+"sql": "SELECT json_extract(payload_json, ?) AS value FROM pending_reports WHERE ${_kindPredicate(additionalKind)} AND id=?",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 222,
+"sql": "SELECT id,kind,$payload AS payload_json,created_at FROM pending_reports WHERE ${_kindPredicate(additionalKind)} AND id=?",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 246,
+"sql": "SELECT id, kind, created_at, json_remove(payload_json, ?) AS payload_json, COALESCE(json_array_length(payload_json, ?), 0) AS array_length FROM pending_reports WHERE ${_kindPredicate(additionalKind)} ORDER BY id",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 266,
+"sql": "SELECT id,kind,payload_json,created_at FROM pending_reports WHERE ${_kindPredicate(additionalKind)} AND id=?",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 277,
+"sql": "SELECT payload_json FROM lists WHERE box=? AND key=?",
+"status": "err",
+"plan": [
+"no such table: lists"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 340,
+"sql": "SELECT id FROM pending_reports WHERE ${_kindPredicate(additionalKind)} AND ($predicate) ORDER BY id",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 356,
+"sql": "SELECT id, kind, payload_json, created_at FROM pending_reports WHERE ${_kindPredicate(additionalKind)} AND json_type(payload_json, ?) = 'text' AND json_extract(payload_json, ?) = ? ORDER BY id LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 418,
+"sql": "SELECT COUNT(*) FROM pending_reports WHERE ${_kindPredicate(additionalKind)}",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/pending_report_store.dart",
+"line": 441,
+"sql": "SELECT $counted AS kept_count, $matching AS matching_ids FROM pending_reports WHERE kind = ?",
+"status": "err",
+"plan": [
+"no such table: pending_reports"
+]
+},
+{
+"file": "lib/core/user_state/user_state_database.dart",
+"line": 474,
+"sql": "SELECT * FROM $table",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/core/user_state/user_state_database.dart",
+"line": 502,
+"sql": "SELECT max(seq) FROM sqlite_sequence WHERE name = 'pending_reports' AND typeof(seq) = 'integer'",
+"status": "err",
+"plan": [
+"no such table: sqlite_sequence"
+]
+},
+{
+"file": "lib/core/user_state/user_state_list_store.dart",
+"line": 134,
+"sql": "SELECT octet_length(payload_json) AS n FROM lists WHERE box = ? AND key = ?",
+"status": "err",
+"plan": [
+"no such table: lists"
+]
+},
+{
+"file": "lib/core/user_state/user_state_list_store.dart",
+"line": 143,
+"sql": "SELECT payload_json FROM lists WHERE box = ? AND key = ?",
+"status": "err",
+"plan": [
+"no such table: lists"
+]
+},
+{
+"file": "lib/core/user_state/window_session_store.dart",
+"line": 175,
+"sql": "SELECT bounds_json FROM window_sessions WHERE slot = ?",
+"status": "err",
+"plan": [
+"no such table: window_sessions"
+]
+},
+{
+"file": "lib/core/user_state/window_session_store.dart",
+"line": 185,
+"sql": "SELECT active_workspace_id FROM window_sessions WHERE slot = ?",
+"status": "err",
+"plan": [
+"no such table: window_sessions"
+]
+},
+{
+"file": "lib/core/user_state/window_session_store.dart",
+"line": 202,
+"sql": "SELECT * FROM window_sessions WHERE slot = ?",
+"status": "err",
+"plan": [
+"no such table: window_sessions"
+]
+},
+{
+"file": "lib/core/user_state/window_session_store.dart",
+"line": 211,
+"sql": "SELECT * FROM window_sessions WHERE slot > 0 ORDER BY slot",
+"status": "err",
+"plan": [
+"no such table: window_sessions"
+]
+},
+{
+"file": "lib/core/user_state/window_session_store.dart",
+"line": 224,
+"sql": "SELECT * FROM window_sessions WHERE slot > 0 ORDER BY slot",
+"status": "err",
+"plan": [
+"no such table: window_sessions"
+]
+},
+{
+"file": "lib/core/user_state/window_session_store.dart",
+"line": 270,
+"sql": "SELECT slot FROM window_sessions WHERE slot > 0 ORDER BY slot",
+"status": "err",
+"plan": [
+"no such table: window_sessions"
+]
+},
+{
+"file": "lib/data/cache/acronyms_cache.dart",
+"line": 195,
+"sql": "SELECT a.bookId, a.term, b.title FROM book_acronym a LEFT JOIN book b ON b.id = a.bookId",
+"status": "ok",
+"plan": [
+"SCAN a",
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN"
+]
+},
+{
+"file": "lib/data/cache/acronyms_cache.dart",
+"line": 197,
+"sql": "SELECT bookId, term FROM book_acronym",
+"status": "ok",
+"plan": [
+"SCAN book_acronym"
+]
+},
+{
+"file": "lib/data/cache/generation_cache.dart",
+"line": 49,
+"sql": "SELECT b.id AS bookId, g.name AS generationName FROM book b JOIN book_generation bg ON bg.bookId = b.id JOIN generation g ON g.id = bg.generationId",
+"status": "ok",
+"plan": [
+"SCAN g",
+"SEARCH bg USING INDEX idx_book_generation_generation (generationId=?)",
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/data/cache/generation_cache.dart",
+"line": 260,
+"sql": "SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table' AND name IN ('book_generation', 'generation')",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/data/data_providers/book_text_reader.dart",
+"line": 24,
+"sql": "SELECT $select FROM line l ${split ?",
+"status": "err",
+"plan": [
+"unrecognized token: \"$\""
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 275,
+"sql": "SELECT 1 FROM sqlite_schema WHERE type = 'index' AND name = ?",
+"status": "ok",
+"plan": [
+"SCAN sqlite_schema"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 372,
+"sql": "SELECT id, fileSize, lastModified FROM book WHERE filePath = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such column: fileSize"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 442,
+"sql": "SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? )",
+"status": "ok",
+"plan": [
+"SEARCH l USING COVERING INDEX idx_link_target_line (targetLineId=?)",
+"LIST SUBQUERY 1",
+"SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 502,
+"sql": "WITH win AS ( SELECT id, bookId, lineIndex FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) SELECT w.lineIndex AS sourceLineIndex FROM win w $linkJoin link l ON l.sourceLineId = w.id ${official ? 'AND +l.sourceBookId = w.bookId' : ''} JOIN line tl ON tl.id = l.targetLineId JOIN book tb ON tb.id = l.targetBookId WHERE EXISTS (SELECT 1 FROM link_anchor la WHERE la.linkId = l.id AND la.side",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 581,
+"sql": "SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) AND l.targetBookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH l USING INDEX idx_link_target_line (targetLineId=?)",
+"LIST SUBQUERY 1",
+"SEARCH line USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex>? AND lineIndex<?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 603,
+"sql": "SELECT id, targetLineId FROM link WHERE targetBookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH link USING INDEX idx_link_target_book (targetBookId=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 628,
+"sql": "WITH $anchorSource(linkId, anchorLineId) AS ( $windowLinksArm $coverageArm ) $filteredAnchors SELECT tl.lineIndex as sourceLineIndex, sl.lineIndex as targetLineIndex, sl.heRef as targetLineHeRef, sb.title as targetBookTitle, sb.categoryId as targetCategoryId, sb.id as targetBookId, NULL as targetFileType, $rangeEndSelect $anchorSelect $provenanceSelect $connectionTypeExpr as connectionTypeName FRO",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 693,
+"sql": "SELECT bookId, baseBookId FROM book_base_text",
+"status": "ok",
+"plan": [
+"SCAN book_base_text"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 695,
+"sql": "SELECT commentatorBookId, bookId FROM default_commentator",
+"status": "ok",
+"plan": [
+"SCAN default_commentator USING COVERING INDEX sqlite_autoindex_default_commentator_1"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 700,
+"sql": "WITH RECURSIVE decl(bookId, baseId) AS (${declarations.join(' UNION ALL ')}), ancestors(id) AS ( SELECT baseId FROM decl WHERE bookId = ? UNION SELECT d.baseId FROM decl d JOIN ancestors a ON d.bookId = a.id ) SELECT id FROM ancestors UNION SELECT d.bookId FROM decl d JOIN ancestors a ON d.baseId = a.id WHERE d.bookId != ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 755,
+"sql": "SELECT id, name FROM connection_type WHERE name IS NOT NULL",
+"status": "ok",
+"plan": [
+"SCAN connection_type"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 805,
+"sql": "WITH win(id) AS ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN (SELECT id FROM win) $bookFilter $typeFilter ${hasRanges ? \"\"\" UNION ALL SELECT lc.linkId, lc.lineId FROM link_coverage lc ${typeIds == null ? '' : 'CROSS JOIN link l ON l.id = lc.linkId'} WHERE lc.side = 1 AND lc",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 864,
+"sql": "SELECT id FROM book WHERE title = ? AND categoryId = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH book USING INDEX idx_book_title (title=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 865,
+"sql": "SELECT id FROM book WHERE title = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH book USING COVERING INDEX idx_book_title (title=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1026,
+"sql": "WITH anchors(linkId, anchorLineId) AS ( SELECT id, sourceLineId FROM link WHERE sourceBookId = ? $coverageArm ) SELECT l.sourceLineId, l.targetLineId, sl.lineIndex as sourceLineIndex, tl.lineIndex as targetLineIndex, tl.heRef as targetLineHeRef, tb.title as targetBookTitle, tb.categoryId as targetCategoryId, tb.id as targetBookId, NULL as targetFileType, ${_rangeEndSelectColumns(hasLinkRanges)} ${",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1084,
+"sql": "WITH anchors(linkId) AS ( SELECT id FROM link WHERE sourceBookId = ? $coverageArm ), -- ספירה לפי מזהים לפני ה-JOIN לשמות: שליפת ספר ושם סוג לכל קישור -- (עשרות אלפים בספר גדול) היא רוב זמן השאילתה. counts AS ( SELECT l.targetBookId, l.connectionTypeId, COUNT(*) AS n FROM anchors a JOIN link l ON l.id = a.linkId WHERE 1=1 $suppressedFilter GROUP BY l.targetBookId, l.connectionTypeId ) SELECT tb.ti",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1197,
+"sql": "SELECT sb.title as targetBookTitle, $inverseTypeExpr as connectionTypeName, COUNT(*) as linkCount FROM link l JOIN book sb ON l.sourceBookId = sb.id JOIN connection_type ct ON l.connectionTypeId = ct.id WHERE l.targetBookId = ? AND ct.name IN ($typePlaceholders) $inverseBookFilter $inverseSuppressed GROUP BY sb.title, connectionTypeName",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1221,
+"sql": "SELECT (SELECT sl.lineIndex FROM line sl WHERE sl.bookId = ? AND EXISTS (SELECT 1 FROM link l WHERE l.sourceLineId = sl.id AND +l.sourceBookId = sl.bookId) ORDER BY sl.lineIndex DESC LIMIT 1) as maxIdx",
+"status": "ok",
+"plan": [
+"SCAN CONSTANT ROW",
+"SCALAR SUBQUERY 2",
+"SEARCH sl USING COVERING INDEX idx_line_book_index (bookId=?)",
+"SEARCH l EXISTS USING INDEX idx_link_source_targetorder (sourceLineId=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1225,
+"sql": "SELECT MAX(sl.lineIndex) as maxIdx FROM link l CROSS JOIN line sl ON sl.id = l.sourceLineId WHERE l.sourceBookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH l USING INDEX idx_link_source_book (sourceBookId=?)",
+"SEARCH sl USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1228,
+"sql": "SELECT MAX(sl.lineIndex) as maxIdx FROM link l JOIN line sl ON sl.id = l.sourceLineId WHERE l.sourceBookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH l USING INDEX idx_link_source_book (sourceBookId=?)",
+"SEARCH sl USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1246,
+"sql": "SELECT 1 FROM link WHERE sourceBookId = ? LIMIT 1 OFFSET 255",
+"status": "ok",
+"plan": [
+"SEARCH link USING COVERING INDEX idx_link_source_book (sourceBookId=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1303,
+"sql": "SELECT id FROM book WHERE id = ? AND title = ?${capabilities.hasBookCategories ?",
+"status": "err",
+"plan": [
+"unrecognized token: \"$\""
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1385,
+"sql": "WITH $windowSql $coverageArm ) SELECT sl.lineIndex as sourceLineIndex, tl.lineIndex as targetLineIndex, tl.heRef as targetLineHeRef, tb.title as targetBookTitle, tb.categoryId as targetCategoryId, tb.id as targetBookId, NULL as targetFileType, ${_rangeEndSelectColumns(hasLinkRanges)} ${_anchorSelectColumns(hasLinkAnchor)} ct.name as connectionTypeName FROM anchors a JOIN link l ON l.id = a.linkId ",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1454,
+"sql": "SELECT * FROM alt_toc_structure WHERE bookId = ?$nonEmptyOnly ORDER BY id",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1522,
+"sql": "SELECT 1 FROM book_base_text WHERE bookId = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH book_base_text USING COVERING INDEX sqlite_autoindex_book_base_text_1 (bookId=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1535,
+"sql": "SELECT l.lineIndex AS lineIndex, t.text AS label, CASE WHEN s.key = 'Seifim' THEN $seifLine END AS line FROM alt_toc_structure s JOIN alt_toc_entry e ON e.structureId = s.id JOIN tocText t ON t.id = e.textId JOIN line l ON l.id = e.lineId WHERE s.bookId = ? AND s.key IN ('Simanim', 'Seifim') AND e.hasChildren = 0",
+"status": "ok",
+"plan": [
+"SEARCH s USING COVERING INDEX sqlite_autoindex_alt_toc_structure_1 (bookId=? AND key=?)",
+"SEARCH e USING INDEX idx_alt_toc_entry_structure (structureId=?)",
+"SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH l USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1564,
+"sql": "SELECT s.key AS structureKey, e.level AS level, l.lineIndex AS lineIndex, t.text AS label, lc.content AS line0, (SELECT pc.content FROM line p JOIN line_content pc ON pc.id = p.id WHERE p.bookId = l.bookId AND p.lineIndex = l.lineIndex - 1) AS line1, (SELECT pc.content FROM line p JOIN line_content pc ON pc.id = p.id WHERE p.bookId = l.bookId AND p.lineIndex = l.lineIndex - 2) AS line2 FROM alt_to",
+"status": "ok",
+"plan": [
+"SEARCH s USING COVERING INDEX sqlite_autoindex_alt_toc_structure_1 (bookId=?)",
+"SEARCH e USING INDEX idx_alt_toc_entry_structure (structureId=?)",
+"SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH l USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH lc USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN",
+"CORRELATED SCALAR SUBQUERY 1",
+"SEARCH p USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex=?)",
+"SEARCH pc USING INTEGER PRIMARY KEY (rowid=?)",
+"CORRELATED SCALAR SUBQUERY 2",
+"SEARCH p USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex=?)",
+"SEARCH pc USING INTEGER PRIMARY KEY (rowid=?)",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1580,
+"sql": "SELECT s.key AS structureKey, e.level AS level, l.lineIndex AS lineIndex, t.text AS label, l.content AS line0, (SELECT p.content FROM line p WHERE p.bookId = l.bookId AND p.lineIndex = l.lineIndex - 1) AS line1, (SELECT p.content FROM line p WHERE p.bookId = l.bookId AND p.lineIndex = l.lineIndex - 2) AS line2 FROM alt_toc_structure s JOIN alt_toc_entry e ON e.structureId = s.id JOIN tocText t ON ",
+"status": "err",
+"plan": [
+"no such column: l.content"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1666,
+"sql": "SELECT MIN(s.id) AS id FROM alt_toc_structure s JOIN book b ON b.id = s.bookId WHERE b.id = ? AND b.title = ? AND s.key = 'Parasha'",
+"status": "ok",
+"plan": [
+"SEARCH s USING COVERING INDEX sqlite_autoindex_alt_toc_structure_1 (bookId=? AND key=?)",
+"SEARCH b USING COVERING INDEX idx_book_title (title=? AND rowid=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1688,
+"sql": "WITH RECURSIVE ancestors(lineIndex, lineReference, id, parentId, level, textId) AS ( SELECT l.lineIndex, $lineReference, e.id, e.parentId, e.level, e.textId FROM line l JOIN line_alt_toc a ON a.lineId = l.id JOIN alt_toc_entry e ON e.id = a.altTocEntryId AND e.structureId = a.structureId WHERE l.bookId = ? AND e.structureId = ? AND l.lineIndex IN ($placeholders) UNION SELECT a.lineIndex, a.lineRef",
+"status": "ok",
+"plan": [
+"CO-ROUTINE ancestors",
+"SETUP",
+"SEARCH l USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex=?)",
+"SEARCH a USING INDEX sqlite_autoindex_line_alt_toc_1 (lineId=? AND structureId=?)",
+"SEARCH e USING INTEGER PRIMARY KEY (rowid=?)",
+"RECURSIVE STEP",
+"SCAN a",
+"SEARCH e USING INTEGER PRIMARY KEY (rowid=?)",
+"SCAN a",
+"SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1772,
+"sql": "SELECT lineIndex, dhDisplay FROM line_dh WHERE bookId = ? ORDER BY lineIndex",
+"status": "ok",
+"plan": [
+"SEARCH line_dh USING PRIMARY KEY (bookId=?)",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1822,
+"sql": "SELECT l.lineIndex AS lineIndex, d.charStart AS charStart, d.span AS span FROM line l JOIN line_divine_name d ON d.lineId = l.id WHERE l.bookId = ? ORDER BY l.lineIndex, d.charStart",
+"status": "ok",
+"plan": [
+"SEARCH l USING COVERING INDEX idx_line_book_index (bookId=?)",
+"SEARCH d USING PRIMARY KEY (lineId=?)",
+"USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1878,
+"sql": "SELECT l.id AS lineId, l.lineIndex AS lineIndex, n.noteIndex AS noteIndex, n.charPos AS charPos, n.hasMarker AS hasMarker, n.body AS body FROM line l JOIN line_note n ON n.lineId = l.id WHERE l.bookId = ? ORDER BY l.lineIndex, n.noteIndex",
+"status": "ok",
+"plan": [
+"SEARCH l USING COVERING INDEX idx_line_book_index (bookId=?)",
+"SEARCH n USING PRIMARY KEY (lineId=?)",
+"USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 1928,
+"sql": "SELECT l.lineIndex AS lineIndex, d.noteIndex AS noteIndex, d.charStart AS charStart, d.span AS span FROM line l JOIN line_note_divine_name d ON d.lineId = l.id WHERE l.bookId = ? ORDER BY l.lineIndex, d.noteIndex, d.charStart",
+"status": "ok",
+"plan": [
+"SEARCH l USING COVERING INDEX idx_line_book_index (bookId=?)",
+"SEARCH d USING PRIMARY KEY (lineId=?)",
+"USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 2048,
+"sql": "SELECT totalLines FROM book WHERE id = ?",
+"status": "ok",
+"plan": [
+"SEARCH book USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 2049,
+"sql": "SELECT COUNT(*) FROM line WHERE bookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH line USING COVERING INDEX idx_line_book_index (bookId=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 2064,
+"sql": "SELECT id FROM book_version WHERE bookId = ? AND versionTitle = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH book_version USING COVERING INDEX sqlite_autoindex_book_version_1 (bookId=? AND versionTitle=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 2075,
+"sql": "SELECT CASE WHEN l.heRef IS NULL THEN lc.content WHEN vl.lineId IS NULL THEN '' ELSE COALESCE(vl.content, lc.content, '') END AS content FROM line l LEFT JOIN line_content lc ON lc.id = l.id LEFT JOIN version_line vl ON vl.versionId = ? AND vl.lineId = l.id WHERE l.bookId = ? AND l.lineIndex >= ? AND l.lineIndex <= ? ORDER BY l.lineIndex$order",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 2085,
+"sql": "SELECT CASE WHEN l.heRef IS NULL THEN l.content ELSE COALESCE(vl.content, '') END AS content FROM line l LEFT JOIN version_line vl ON vl.versionId = ? AND vl.lineId = l.id WHERE l.bookId = ? AND l.lineIndex >= ? AND l.lineIndex <= ? ORDER BY l.lineIndex$order",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 2095,
+"sql": "SELECT lc.content AS content FROM line l LEFT JOIN line_content lc ON lc.id = l.id WHERE l.bookId = ? AND l.lineIndex >= ? AND l.lineIndex <= ? ORDER BY l.lineIndex$order",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 2099,
+"sql": "SELECT content FROM line WHERE bookId = ? AND lineIndex >= ? AND lineIndex <= ? ORDER BY lineIndex$order",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 2307,
+"sql": "SELECT bv.versionTitle, bv.heVersionTitle, bv.versionSource, bv.priority, bv.license, bv.versionNotes, bv.heVersionNotes, bv.hasContent, $startLine AS startLine, $endLine AS endLine FROM book_version bv WHERE bv.bookId = ? ORDER BY bv.hasContent DESC, bv.priority DESC, bv.versionTitle",
+"status": "ok",
+"plan": [
+"SEARCH bv USING INDEX idx_book_version_book (bookId=?)",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 2351,
+"sql": "SELECT b.title, ${capabilities.hasBookCategories ? 'b.categoryId' : '0 AS categoryId'} FROM book b WHERE b.id IN ( SELECT bookId FROM book_version GROUP BY bookId HAVING COUNT(*) >= 2 OR MAX(hasContent) = 1 )",
+"status": "ok",
+"plan": [
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?)",
+"LIST SUBQUERY 1",
+"SCAN book_version USING INDEX idx_book_version_book"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 6047,
+"sql": "SELECT lineIndex, heRef FROM line WHERE bookId = ? AND lineIndex IN ($placeholders)",
+"status": "ok",
+"plan": [
+"SEARCH line USING INDEX idx_line_book_index (bookId=? AND lineIndex=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 6163,
+"sql": "SELECT e.*, t.text FROM alt_toc_entry e JOIN tocText t ON e.textId = t.id WHERE e.structureId = ? ORDER BY e.id",
+"status": "ok",
+"plan": [
+"SEARCH e USING INDEX idx_alt_toc_entry_structure (structureId=?)",
+"SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 6205,
+"sql": "SELECT e.id, e.parentId, e.level, l.lineIndex, t.text FROM alt_toc_entry e JOIN tocText t ON e.textId = t.id LEFT JOIN line l ON e.lineId = l.id WHERE e.structureId = ? ORDER BY e.id",
+"status": "ok",
+"plan": [
+"SEARCH e USING INDEX idx_alt_toc_entry_structure (structureId=?)",
+"SEARCH t USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH l USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 6255,
+"sql": "SELECT b.title as bookTitle, l.lineIndex, l.heRef FROM alt_toc_entry e JOIN line l ON e.lineId = l.id JOIN book b ON l.bookId = b.id LEFT JOIN alt_toc_entry child ON child.id = ( SELECT id FROM alt_toc_entry WHERE structureId = e.structureId AND parentId = e.id ORDER BY id LIMIT 1 ) LEFT JOIN line childLine ON child.lineId = childLine.id WHERE e.structureId = ? AND e.id = ? AND (child.id IS NULL O",
+"status": "ok",
+"plan": [
+"SEARCH e USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH l USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH child USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN",
+"CORRELATED SCALAR SUBQUERY 1",
+"SEARCH alt_toc_entry USING INDEX idx_alt_toc_entry_parent (parentId=?)",
+"SEARCH childLine USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 6279,
+"sql": "SELECT b.title as bookTitle, l.lineIndex, l.heRef FROM line_alt_toc lat JOIN line l ON lat.lineId = l.id JOIN book b ON l.bookId = b.id WHERE lat.structureId = ? AND lat.altTocEntryId = ? ORDER BY b.title, l.lineIndex",
+"status": "ok",
+"plan": [
+"SEARCH lat USING INDEX idx_line_alt_toc_entry (altTocEntryId=?)",
+"SEARCH l USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?)",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 6331,
+"sql": "SELECT lat.altTocEntryId FROM line_alt_toc lat JOIN line l ON lat.lineId = l.id JOIN book b ON l.bookId = b.id WHERE b.title = ? AND l.lineIndex = ? AND lat.structureId = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH b USING COVERING INDEX idx_book_title (title=?)",
+"SEARCH l USING COVERING INDEX idx_line_book_index (bookId=? AND lineIndex=?)",
+"SEARCH lat USING INDEX sqlite_autoindex_line_alt_toc_1 (lineId=? AND structureId=?)"
+]
+},
+{
+"file": "lib/data/data_providers/database_library_provider.dart",
+"line": 6365,
+"sql": "SELECT t.text AS title, l.lineIndex AS lineIndex FROM book b JOIN alt_toc_structure s ON s.bookId = b.id JOIN alt_toc_entry e ON e.structureId = s.id JOIN tocText t ON t.id = e.textId JOIN line l ON l.id = e.lineId WHERE b.title = ? ${categoryId == null ? '' : 'AND b.categoryId = ?'} AND s.key = 'Chapters' AND e.level = 0 ORDER BY l.lineIndex",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/data/data_providers/user_books_catalog_reader.dart",
+"line": 37,
+"sql": "SELECT versionBookId, primaryBookId, primarySource, primaryTitle, primaryCategoryPath, versionTitle, versionNotes, priority FROM user_book_version",
+"status": "err",
+"plan": [
+"no such table: user_book_version"
+]
+},
+{
+"file": "lib/data/data_providers/user_books_catalog_reader.dart",
+"line": 45,
+"sql": "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'user_attached_book_version'",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/data/data_providers/user_books_catalog_reader.dart",
+"line": 52,
+"sql": "SELECT versionDb, versionBookTitle, primarySource, primaryTitle, primaryCategoryPath, versionTitle, versionNotes, priority FROM user_attached_book_version",
+"status": "err",
+"plan": [
+"no such table: user_attached_book_version"
+]
+},
+{
+"file": "lib/external_catalog/repository/external_catalog_repository.dart",
+"line": 154,
+"sql": "SELECT hb_id, otzaria_id FROM otzaria_hebrew_books WHERE hb_id IN ($placeholders) ORDER BY hb_id, is_best DESC, confidence DESC, otzaria_id",
+"status": "err",
+"plan": [
+"no such table: otzaria_hebrew_books"
+]
+},
+{
+"file": "lib/external_catalog/repository/external_catalog_repository.dart",
+"line": 228,
+"sql": "SELECT b.* FROM otzaria_otzar_hahochma m JOIN otzar_hahochma b ON b.book_id = m.oh_id WHERE m.otzaria_id = ? ORDER BY m.is_best DESC, CASE m.confidence WHEN 'certain' THEN 0 WHEN 'likely' THEN 1 ELSE 2 END, m.oh_id LIMIT 20",
+"status": "err",
+"plan": [
+"no such table: otzaria_otzar_hahochma"
+]
+},
+{
+"file": "lib/external_catalog/repository/external_catalog_repository.dart",
+"line": 256,
+"sql": "SELECT $select FROM otzaria_hebrew_books WHERE $where ORDER BY is_best DESC, confidence DESC LIMIT 20",
+"status": "err",
+"plan": [
+"no such table: otzaria_hebrew_books"
+]
+},
+{
+"file": "lib/external_catalog/repository/external_catalog_repository.dart",
+"line": 296,
+"sql": "SELECT value FROM db_meta WHERE key = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: db_meta"
+]
+},
+{
+"file": "lib/external_catalog/repository/external_catalog_repository.dart",
+"line": 372,
+"sql": "SELECT value FROM db_meta WHERE key = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: db_meta"
+]
+},
+{
+"file": "lib/external_catalog/repository/external_catalog_repository.dart",
+"line": 883,
+"sql": "SELECT * FROM $tableName WHERE $idColumn IN ($placeholders)",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/external_catalog/repository/external_catalog_repository.dart",
+"line": 894,
+"sql": "SELECT * FROM $tableName ORDER BY title COLLATE NOCASE",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/find_ref/repository/find_ref_db_isolate.dart",
+"line": 1243,
+"sql": "SELECT b.id, b.collectiveTitleHe, b.sourceId, ba.authorId FROM book b JOIN book_author ba ON ba.bookId = b.id WHERE b.collectiveTitleHe <> '' AND b.sourceId IS NOT NULL ORDER BY b.id, ba.authorId",
+"status": "ok",
+"plan": [
+"SCAN b",
+"SEARCH ba USING COVERING INDEX sqlite_autoindex_book_author_1 (bookId=?)"
+]
+},
+{
+"file": "lib/find_ref/repository/find_ref_db_isolate.dart",
+"line": 1276,
+"sql": "SELECT a.bookId, a.term, b.title FROM book_acronym a LEFT JOIN book b ON b.id = a.bookId ORDER BY a.bookId",
+"status": "ok",
+"plan": [
+"SCAN a USING COVERING INDEX sqlite_autoindex_book_acronym_1",
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN"
+]
+},
+{
+"file": "lib/find_ref/repository/find_ref_db_isolate.dart",
+"line": 1278,
+"sql": "SELECT bookId, term FROM book_acronym ORDER BY bookId",
+"status": "ok",
+"plan": [
+"SCAN book_acronym USING COVERING INDEX sqlite_autoindex_book_acronym_1"
+]
+},
+{
+"file": "lib/find_ref/repository/find_ref_db_isolate.dart",
+"line": 1284,
+"sql": "SELECT id, kind, pattern, replacement FROM book_alias_rule",
+"status": "ok",
+"plan": [
+"SCAN book_alias_rule"
+]
+},
+{
+"file": "lib/find_ref/repository/find_ref_db_isolate.dart",
+"line": 1304,
+"sql": "SELECT b.id, b.title, CASE WHEN b.isBaseBook = 1 THEN (SELECT r.title FROM category_closure cc JOIN category r ON r.id = cc.ancestorId WHERE cc.descendantId = b.categoryId AND r.parentId IS NULL LIMIT 1) END AS root FROM book b",
+"status": "ok",
+"plan": [
+"SCAN b",
+"CORRELATED SCALAR SUBQUERY 1",
+"SEARCH cc USING INDEX idx_category_closure_descendant (descendantId=?)",
+"SEARCH r USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/find_ref/repository/find_ref_db_isolate.dart",
+"line": 1310,
+"sql": "SELECT id, title FROM book",
+"status": "ok",
+"plan": [
+"SCAN book USING COVERING INDEX idx_book_title"
+]
+},
+{
+"file": "lib/find_ref/repository/find_ref_repository.dart",
+"line": 3342,
+"sql": "SELECT $present FROM $table ORDER BY id",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/indexing/utils/book_facet_metadata_cache.dart",
+"line": 32,
+"sql": "SELECT ba.bookId AS bookId, a.name AS name FROM book_author ba JOIN author a ON a.id = ba.authorId",
+"status": "ok",
+"plan": [
+"SCAN a",
+"SEARCH ba USING INDEX idx_book_author_author (authorId=?)"
+]
+},
+{
+"file": "lib/indexing/utils/book_facet_metadata_cache.dart",
+"line": 39,
+"sql": "SELECT id FROM book WHERE isBaseBook = 1",
+"status": "ok",
+"plan": [
+"SCAN book"
+]
+},
+{
+"file": "lib/indexing/utils/book_source_hashes.dart",
+"line": 119,
+"sql": "SELECT id, contentHash FROM book",
+"status": "ok",
+"plan": [
+"SCAN book"
+]
+},
+{
+"file": "lib/indexing/utils/book_source_hashes.dart",
+"line": 141,
+"sql": "SELECT 1 FROM book LIMIT 1 OFFSET ?",
+"status": "ok",
+"plan": [
+"SCAN book USING COVERING INDEX idx_book_source"
+]
+},
+{
+"file": "lib/library_update/services/library_db_locks.dart",
+"line": 166,
+"sql": "SELECT count(*) FROM sqlite_master",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/migration/database/daos/book_dao.dart",
+"line": 113,
+"sql": "SELECT id, title, $categoryColumn, ${col('orderIndex')}, $leadsShelf, ${col('fileType')}, ${col('filePath')}, ${col('heShortDesc')}, ${col('heDesc')} FROM book ${capabilities.hasColumn('book', 'fileType') ? \"WHERE COALESCE(fileType, '') NOT IN ('link', 'url')\" : ''} ORDER BY $order",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/migration/database/daos/book_dao.dart",
+"line": 128,
+"sql": "SELECT id, title, $categoryColumn, ${col('orderIndex')}, $leadsShelf, ${col('heShortDesc')}, ${col('heDesc')}$storedFileColumns FROM book ORDER BY $order",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/migration/database/daos/book_dao.dart",
+"line": 146,
+"sql": "SELECT ba.bookId, a.name FROM book_author ba JOIN author a ON a.id = ba.authorId ORDER BY ba.bookId, a.name",
+"status": "ok",
+"plan": [
+"SCAN ba USING COVERING INDEX sqlite_autoindex_book_author_1",
+"SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+"USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+]
+},
+{
+"file": "lib/migration/database/daos/book_dao.dart",
+"line": 220,
+"sql": "SELECT ba.bookId, a.id, a.name FROM book_author ba JOIN author a ON ba.authorId = a.id ORDER BY ba.bookId",
+"status": "ok",
+"plan": [
+"SCAN ba USING COVERING INDEX sqlite_autoindex_book_author_1",
+"SEARCH a USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/daos/book_dao.dart",
+"line": 228,
+"sql": "SELECT bt.bookId, t.id, t.name FROM book_topic bt JOIN topic t ON bt.topicId = t.id ORDER BY bt.bookId",
+"status": "ok",
+"plan": [
+"SCAN bt USING COVERING INDEX sqlite_autoindex_book_topic_1",
+"SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/daos/book_dao.dart",
+"line": 236,
+"sql": "SELECT bpp.bookId, pp.id, pp.name FROM book_pub_place bpp JOIN pub_place pp ON bpp.pubPlaceId = pp.id ORDER BY bpp.bookId",
+"status": "ok",
+"plan": [
+"SCAN bpp USING COVERING INDEX sqlite_autoindex_book_pub_place_1",
+"SEARCH pp USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/daos/book_dao.dart",
+"line": 244,
+"sql": "SELECT bpd.bookId, pd.id, pd.date FROM book_pub_date bpd JOIN pub_date pd ON bpd.pubDateId = pd.id ORDER BY bpd.bookId",
+"status": "ok",
+"plan": [
+"SCAN bpd USING COVERING INDEX sqlite_autoindex_book_pub_date_1",
+"SEARCH pd USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/daos/category_dao.dart",
+"line": 41,
+"sql": "SELECT * FROM category ORDER BY $order",
+"status": "ok",
+"plan": [
+"SCAN category",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/migration/database/daos/database.dart",
+"line": 283,
+"sql": "SELECT value FROM schema_meta WHERE key = 'db_schema_version' LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH schema_meta USING INDEX sqlite_autoindex_schema_meta_1 (key=?)"
+]
+},
+{
+"file": "lib/migration/database/daos/line_dh_dao.dart",
+"line": 32,
+"sql": "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'line_dh' LIMIT 1",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/migration/database/daos/line_dh_dao.dart",
+"line": 62,
+"sql": "SELECT d.bookId, d.lineIndex, d.dhDisplay AS display, l.id AS lineId, l.heRef FROM line_dh d JOIN line l ON l.bookId = d.bookId AND l.lineIndex = d.lineIndex WHERE d.bookId = ? AND $match ORDER BY d.lineIndex LIMIT ?",
+"status": "ok",
+"plan": [
+"SEARCH d USING PRIMARY KEY (bookId=?)",
+"SEARCH l USING INDEX idx_line_book_index (bookId=? AND lineIndex=?)",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/migration/database/daos/line_ref_dao.dart",
+"line": 62,
+"sql": "SELECT $columns FROM line_ref lr ${official ?",
+"status": "err",
+"plan": [
+"unrecognized token: \"$\""
+]
+},
+{
+"file": "lib/migration/database/daos/link_dao.dart",
+"line": 44,
+"sql": "SELECT 1 FROM link WHERE sourceBookId = ? LIMIT 1 OFFSET 31",
+"status": "ok",
+"plan": [
+"SEARCH link USING COVERING INDEX idx_link_source_book (sourceBookId=?)"
+]
+},
+{
+"file": "lib/migration/database/daos/link_dao.dart",
+"line": 51,
+"sql": "SELECT (SELECT lineIndex FROM line WHERE bookId = ? ORDER BY lineIndex LIMIT 1) AS firstIdx, (SELECT lineIndex FROM line WHERE bookId = ? ORDER BY lineIndex DESC LIMIT 1) AS lastIdx",
+"status": "ok",
+"plan": [
+"SCAN CONSTANT ROW",
+"SCALAR SUBQUERY 1",
+"SEARCH line USING COVERING INDEX idx_line_book_index (bookId=?)",
+"SCALAR SUBQUERY 2",
+"SEARCH line USING COVERING INDEX idx_line_book_index (bookId=?)"
+]
+},
+{
+"file": "lib/migration/database/daos/link_dao.dart",
+"line": 87,
+"sql": "SELECT 1 FROM link WHERE sourceBookId = ? LIMIT 1 OFFSET ?",
+"status": "ok",
+"plan": [
+"SEARCH link USING COVERING INDEX idx_link_source_book (sourceBookId=?)"
+]
+},
+{
+"file": "lib/migration/database/daos/link_dao.dart",
+"line": 164,
+"sql": "SELECT bookId FROM book_base_text WHERE baseBookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH book_base_text USING INDEX idx_book_base_text_base (baseBookId=?)"
+]
+},
+{
+"file": "lib/migration/database/db_capabilities.dart",
+"line": 267,
+"sql": "SELECT type, name, sql FROM sqlite_master WHERE type IN ('table', 'index')",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/migration/database/db_capabilities.dart",
+"line": 285,
+"sql": "SELECT '$t' AS t, name FROM pragma_table_info('$t')",
+"status": "err",
+"plan": [
+"Incorrect number of bindings supplied. The current statement uses 0, and there are 2 supplied."
+]
+},
+{
+"file": "lib/migration/database/line_content_codec.dart",
+"line": 49,
+"sql": "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'zstd_dict'",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/migration/database/line_content_codec.dart",
+"line": 53,
+"sql": "SELECT id FROM zstd_dict ORDER BY id",
+"status": "ok",
+"plan": [
+"SCAN zstd_dict"
+]
+},
+{
+"file": "lib/migration/database/line_content_codec.dart",
+"line": 60,
+"sql": "SELECT dict FROM zstd_dict",
+"status": "ok",
+"plan": [
+"SCAN zstd_dict"
+]
+},
+{
+"file": "lib/migration/database/line_content_encoder.dart",
+"line": 180,
+"sql": "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'zstd_dict'",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/migration/database/line_content_encoder.dart",
+"line": 183,
+"sql": "SELECT id FROM zstd_dict ORDER BY id DESC",
+"status": "ok",
+"plan": [
+"SCAN zstd_dict"
+]
+},
+{
+"file": "lib/migration/database/line_content_encoder.dart",
+"line": 188,
+"sql": "SELECT dict FROM zstd_dict WHERE id = ?",
+"status": "ok",
+"plan": [
+"SEARCH zstd_dict USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/line_content_encoder.dart",
+"line": 209,
+"sql": "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'zstd_dict'",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/migration/database/line_content_encoder.dart",
+"line": 214,
+"sql": "SELECT dict FROM zstd_dict ORDER BY id DESC LIMIT 1",
+"status": "ok",
+"plan": [
+"SCAN zstd_dict"
+]
+},
+{
+"file": "lib/migration/database/line_content_encoder.dart",
+"line": 237,
+"sql": "SELECT dict = ?2 FROM zstd_dict WHERE id = ?1",
+"status": "ok",
+"plan": [
+"SEARCH zstd_dict USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/line_content_encoder.dart",
+"line": 245,
+"sql": "SELECT dict FROM zstd_dict",
+"status": "ok",
+"plan": [
+"SCAN zstd_dict"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 385,
+"sql": "SELECT (SELECT MIN(id) FROM alt_toc_entry) AS lo, (SELECT MAX(id) FROM alt_toc_entry) AS hi, (SELECT COUNT(*) FROM alt_toc_entry) AS n",
+"status": "ok",
+"plan": [
+"SCAN CONSTANT ROW",
+"SCALAR SUBQUERY 1",
+"SEARCH alt_toc_entry",
+"SCALAR SUBQUERY 2",
+"SEARCH alt_toc_entry",
+"SCALAR SUBQUERY 3",
+"SCAN alt_toc_entry USING COVERING INDEX idx_alt_toc_entry_line"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 405,
+"sql": "SELECT id, bookId FROM alt_toc_structure",
+"status": "ok",
+"plan": [
+"SCAN alt_toc_structure USING COVERING INDEX idx_alt_toc_structure_book"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 411,
+"sql": "SELECT id, title, orderIndex FROM book WHERE id IN (SELECT bookId FROM alt_toc_structure)",
+"status": "ok",
+"plan": [
+"SEARCH book USING INTEGER PRIMARY KEY (rowid=?)",
+"LIST SUBQUERY 1",
+"SCAN alt_toc_structure USING COVERING INDEX idx_alt_toc_structure_book"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 433,
+"sql": "SELECT DISTINCT textId FROM alt_toc_entry",
+"status": "ok",
+"plan": [
+"SCAN alt_toc_entry USING COVERING INDEX idx_alt_toc_entry_text"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 452,
+"sql": "SELECT id, text FROM tocText WHERE id IN ($placeholders)",
+"status": "ok",
+"plan": [
+"SEARCH tocText USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 476,
+"sql": "SELECT n.altTocEntryId, n.number, e.textId FROM alt_toc_entry_number n CROSS JOIN alt_toc_entry e ON e.id = n.altTocEntryId WHERE typeof(n.number) = 'integer' AND n.number > 0",
+"status": "ok",
+"plan": [
+"SCAN n",
+"SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 524,
+"sql": "SELECT e.id, e.structureId, e.textId, e.level, e.parentId, e.lineId, l.lineIndex, l.bookId FROM alt_toc_entry e LEFT JOIN line l ON l.id = e.lineId WHERE e.id >= ? AND e.id < ? ORDER BY e.id",
+"status": "ok",
+"plan": [
+"SEARCH e USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)",
+"SEARCH l USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 528,
+"sql": "SELECT id, structureId, textId, level, parentId, lineId FROM alt_toc_entry WHERE id >= ? AND id < ? ORDER BY id",
+"status": "ok",
+"plan": [
+"SEARCH alt_toc_entry USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 580,
+"sql": "SELECT 1 FROM sqlite_master WHERE type = 'index' AND name = 'idx_alt_toc_entry_line'",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 593,
+"sql": "SELECT id, $weightColumn AS weight FROM book WHERE id IN (SELECT bookId FROM alt_toc_structure) ORDER BY id",
+"status": "ok",
+"plan": [
+"SEARCH book USING INTEGER PRIMARY KEY (rowid=?)",
+"LIST SUBQUERY 1",
+"SCAN alt_toc_structure USING COVERING INDEX idx_alt_toc_structure_book"
+]
+},
+{
+"file": "lib/migration/database/repository/alt_toc_flat_index.dart",
+"line": 632,
+"sql": "SELECT l.id AS id, l.lineIndex AS lineIndex FROM line l INDEXED BY idx_line_book_index WHERE l.bookId IN ($placeholders) AND $filter",
+"status": "ok",
+"plan": [
+"SEARCH l USING COVERING INDEX idx_line_book_index (bookId=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 250,
+"sql": "SELECT t.id AS tocId, sl.lineIndex AS lineIndex FROM tocEntry t JOIN line sl ON sl.id = t.lineId WHERE t.bookId = ? AND t.lineId IS NOT NULL ORDER BY sl.lineIndex ASC, t.level ASC, t.id ASC",
+"status": "ok",
+"plan": [
+"SEARCH t USING INDEX idx_toc_book (bookId=?)",
+"SEARCH sl USING INTEGER PRIMARY KEY (rowid=?)",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 270,
+"sql": "SELECT id, lineIndex FROM line WHERE bookId = ? ORDER BY lineIndex ASC",
+"status": "ok",
+"plan": [
+"SEARCH line USING COVERING INDEX idx_line_book_index (bookId=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 321,
+"sql": "SELECT id, parentId FROM category",
+"status": "ok",
+"plan": [
+"SCAN category USING COVERING INDEX idx_category_parent"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 378,
+"sql": "SELECT descendantId FROM category_closure WHERE ancestorId = ?",
+"status": "ok",
+"plan": [
+"SEARCH category_closure USING COVERING INDEX sqlite_autoindex_category_closure_1 (ancestorId=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 404,
+"sql": "SELECT $sourceName AS sourceName, $filePath FROM category_closure c CROSS JOIN book b ON b.categoryId = c.descendantId $sourceJoin WHERE c.ancestorId = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 617,
+"sql": "SELECT a.* FROM author a JOIN book_author ba ON a.id = ba.authorId WHERE ba.bookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH ba USING COVERING INDEX sqlite_autoindex_book_author_1 (bookId=?)",
+"SEARCH a USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 634,
+"sql": "SELECT t.* FROM topic t JOIN book_topic bt ON t.id = bt.topicId WHERE bt.bookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH bt USING COVERING INDEX sqlite_autoindex_book_topic_1 (bookId=?)",
+"SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 651,
+"sql": "SELECT pp.* FROM pub_place pp JOIN book_pub_place bpp ON pp.id = bpp.pubPlaceId WHERE bpp.bookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH bpp USING COVERING INDEX sqlite_autoindex_book_pub_place_1 (bookId=?)",
+"SEARCH pp USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 668,
+"sql": "SELECT pd.* FROM pub_date pd JOIN book_pub_date bpd ON pd.id = bpd.pubDateId WHERE bpd.bookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH bpd USING COVERING INDEX sqlite_autoindex_book_pub_date_1 (bookId=?)",
+"SEARCH pd USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 692,
+"sql": "SELECT name FROM author WHERE ${words.map((_) => \"name LIKE ? ESCAPE",
+"status": "err",
+"plan": [
+"unrecognized token: \"$\""
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 709,
+"sql": "SELECT bt.bookId AS bookId, bt.baseBookId AS baseBookId, b.title AS baseTitle FROM book_base_text bt JOIN book b ON b.id = bt.baseBookId",
+"status": "ok",
+"plan": [
+"SCAN bt",
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1024,
+"sql": "SELECT * FROM source WHERE id = ?",
+"status": "ok",
+"plan": [
+"SEARCH source USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1034,
+"sql": "SELECT * FROM source WHERE name = ?",
+"status": "ok",
+"plan": [
+"SEARCH source USING COVERING INDEX sqlite_autoindex_source_1 (name=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1311,
+"sql": "SELECT 1 FROM line WHERE bookId = ? ${uniqueTitleClause}LIMIT 1",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1346,
+"sql": "SELECT l.lineIndex FROM alt_toc_structure st JOIN alt_toc_entry r ON r.structureId = st.id AND r.parentId IS NULL JOIN alt_toc_entry b ON b.structureId = st.id AND b.parentId = r.id JOIN alt_toc_entry e ON e.structureId = st.id AND e.parentId = b.id JOIN line l ON l.id = e.lineId AND l.bookId = st.bookId WHERE st.bookId = ? AND st.key = ? AND r.textId = (SELECT id FROM tocText WHERE text = ?) AND ",
+"status": "ok",
+"plan": [
+"SEARCH st USING COVERING INDEX sqlite_autoindex_alt_toc_structure_1 (bookId=? AND key=?)",
+"SEARCH e USING INDEX idx_alt_toc_entry_text (textId=?)",
+"SCALAR SUBQUERY 3",
+"SEARCH tocText USING COVERING INDEX sqlite_autoindex_tocText_1 (text=?)",
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?)",
+"SCALAR SUBQUERY 2",
+"SEARCH tocText USING COVERING INDEX sqlite_autoindex_tocText_1 (text=?)",
+"SEARCH r USING INDEX idx_alt_toc_entry_structure (structureId=? AND rowid=?)",
+"SCALAR SUBQUERY 1",
+"SEARCH tocText USING COVERING INDEX sqlite_autoindex_tocText_1 (text=?)",
+"SEARCH l USING INTEGER PRIMARY KEY (rowid=?)",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1371,
+"sql": "SELECT lineIndex FROM line WHERE bookId = ? AND lineIndex > ? AND (heRef IS NULL OR substr(ltrim(heRef), 1, ?) <> ?) ORDER BY lineIndex LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH line USING INDEX idx_line_book_index (bookId=? AND lineIndex>?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1445,
+"sql": "SELECT heRef FROM line WHERE bookId = ? AND lineIndex = ?",
+"status": "ok",
+"plan": [
+"SEARCH line USING INDEX idx_line_book_index (bookId=? AND lineIndex=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1463,
+"sql": "WITH RECURSIVE chain(id, parentId, textId, level) AS ( SELECT te.id, te.parentId, te.textId, te.level FROM line l JOIN line_toc lt ON lt.lineId = l.id JOIN tocEntry te ON te.id = lt.tocEntryId WHERE l.bookId = ? AND l.lineIndex = ? UNION ALL SELECT te.id, te.parentId, te.textId, te.level FROM tocEntry te JOIN chain c ON te.id = c.parentId)",
+"status": "err",
+"plan": [
+"incomplete input"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1474,
+"sql": "SELECT t.text FROM chain c CROSS JOIN tocText t ON t.id = c.textId WHERE c.level > 0 ORDER BY c.level",
+"status": "err",
+"plan": [
+"no such table: chain"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1496,
+"sql": "SELECT value FROM db_meta WHERE key = ?",
+"status": "err",
+"plan": [
+"no such table: db_meta"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1504,
+"sql": "SELECT DISTINCT l.bookId FROM line l WHERE l.heRef IS NOT NULL AND l.heRef <> '' AND NOT EXISTS (SELECT 1 FROM line_ref lr WHERE lr.bookId = l.bookId)",
+"status": "ok",
+"plan": [
+"SCAN l USING INDEX idx_line_book_index",
+"CORRELATED SCALAR SUBQUERY 1",
+"SEARCH lr USING PRIMARY KEY (bookId=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1512,
+"sql": "SELECT DISTINCT l.bookId, b.title, l.heRef FROM line l JOIN book b ON b.id = l.bookId WHERE l.heRef LIKE '%,%,%'",
+"status": "ok",
+"plan": [
+"SCAN b USING COVERING INDEX idx_book_title",
+"SEARCH l USING INDEX idx_line_book_index (bookId=?)",
+"USE TEMP B-TREE FOR DISTINCT"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1526,
+"sql": "SELECT 1 FROM line_ref WHERE bookId = ? AND refKeyHash = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH line_ref USING PRIMARY KEY (bookId=? AND refKeyHash=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1876,
+"sql": "SELECT id, name FROM connection_type",
+"status": "ok",
+"plan": [
+"SCAN connection_type"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1903,
+"sql": "SELECT id FROM connection_type WHERE name = ?",
+"status": "ok",
+"plan": [
+"SEARCH connection_type USING COVERING INDEX sqlite_autoindex_connection_type_1 (name=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1921,
+"sql": "SELECT id FROM connection_type WHERE name = ?",
+"status": "ok",
+"plan": [
+"SEARCH connection_type USING COVERING INDEX sqlite_autoindex_connection_type_1 (name=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1958,
+"sql": "SELECT b.id as targetBookId, b.title as targetBookTitle, ${hasAuthors ? 'a.name' : 'NULL'} as author, COUNT(l.id) as linkCount FROM link l JOIN book b ON l.targetBookId = b.id ${hasAuthors ? 'LEFT JOIN book_author ba ON b.id = ba.bookId LEFT JOIN author a ON ba.authorId = a.id' : ''} WHERE l.sourceBookId = ? GROUP BY b.id, b.title${hasAuthors ? ', a.name' : ''} ORDER BY b.title",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 1993,
+"sql": "SELECT g.id, g.name FROM book b LEFT JOIN book_generation bg ON bg.bookId = b.id LEFT JOIN generation g ON g.id = bg.generationId WHERE b.id = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH bg USING COVERING INDEX sqlite_autoindex_book_generation_1 (bookId=?) LEFT-JOIN",
+"SEARCH g USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 2026,
+"sql": "SELECT g.id, g.name FROM book b LEFT JOIN book_generation bg ON bg.bookId = b.id LEFT JOIN generation g ON g.id = bg.generationId WHERE b.title = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH b USING COVERING INDEX idx_book_title (title=?)",
+"SEARCH bg USING COVERING INDEX sqlite_autoindex_book_generation_1 (bookId=?) LEFT-JOIN",
+"SEARCH g USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 2611,
+"sql": "SELECT 1 FROM tocEntry t JOIN tocText tt ON tt.id = t.textId WHERE t.bookId = ? AND t.level != 0 LIMIT 2",
+"status": "ok",
+"plan": [
+"SEARCH t USING INDEX idx_toc_book (bookId=?)",
+"SEARCH tt USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 2756,
+"sql": "SELECT e.id, e.structureId FROM alt_toc_entry e JOIN alt_toc_structure s ON s.id = e.structureId WHERE s.bookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH s USING COVERING INDEX idx_alt_toc_structure_book (bookId=?)",
+"SEARCH e USING COVERING INDEX idx_alt_toc_entry_structure (structureId=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 2797,
+"sql": "SELECT id, lineIndex FROM line WHERE bookId = ? AND +id IN (SELECT value FROM json_each(?))",
+"status": "ok",
+"plan": [
+"SEARCH line USING COVERING INDEX idx_line_book_index (bookId=?)",
+"LIST SUBQUERY 1",
+"SCAN json_each VIRTUAL TABLE INDEX 1:",
+"CREATE BLOOM FILTER"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 2819,
+"sql": "SELECT id, lineIndex FROM line WHERE id IN ($placeholders)",
+"status": "ok",
+"plan": [
+"SEARCH line USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 2848,
+"sql": "SELECT t.id, tt.text, t.level, t.textId, t.lineId, t.parentId, $tocLineIndex FROM tocEntry t JOIN tocText tt ON t.textId = tt.id WHERE t.bookId = ?",
+"status": "ok",
+"plan": [
+"SEARCH t USING INDEX idx_toc_book (bookId=?)",
+"SEARCH tt USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 3555,
+"sql": "SELECT e.id, t.text, e.level, e.lineId, e.parentId, e.textId, ${numbered ? 'n.number' : 'NULL'} AS number FROM alt_toc_entry e JOIN tocText t ON e.textId = t.id ${numbered ? \"LEFT JOIN alt_toc_entry_number n ON n.altTocEntryId = e.id AND typeof(n.number) = 'integer' AND n.number > 0\" : ''} WHERE e.structureId IN ( SELECT id FROM alt_toc_structure WHERE bookId = ? )",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 3622,
+"sql": "SELECT DISTINCT bookId FROM alt_toc_structure",
+"status": "ok",
+"plan": [
+"SCAN alt_toc_structure USING COVERING INDEX idx_alt_toc_structure_book"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 3837,
+"sql": "SELECT bookId, level FROM book_protection",
+"status": "ok",
+"plan": [
+"SCAN book_protection"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 3845,
+"sql": "SELECT bb.bookId, b.title, n.text FROM book_banner bb JOIN banner n ON n.id = bb.bannerId JOIN book b ON b.id = bb.bookId",
+"status": "ok",
+"plan": [
+"SCAN bb",
+"SEARCH n USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 3861,
+"sql": "SELECT bookId FROM book_protection",
+"status": "ok",
+"plan": [
+"SCAN book_protection"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 3862,
+"sql": "SELECT bookId FROM book_banner",
+"status": "ok",
+"plan": [
+"SCAN book_banner"
+]
+},
+{
+"file": "lib/migration/database/repository/seforim_repository.dart",
+"line": 3865,
+"sql": "SELECT id, title, $categoryColumn FROM book WHERE id IN ($idSources)",
+"status": "ok",
+"plan": [
+"SEARCH book USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/migration/database/sqlite3_utils.dart",
+"line": 237,
+"sql": "SELECT count(*) FROM sqlite_schema",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/migration/sync/file_sync_service.dart",
+"line": 1039,
+"sql": "SELECT path, fileSize, lastModified, fileChanged, converterVersion FROM user_scan_failure",
+"status": "err",
+"plan": [
+"no such table: user_scan_failure"
+]
+},
+{
+"file": "lib/personal_notes/search/personal_notes_search_sql.dart",
+"line": 147,
+"sql": "SELECT book_id, COUNT(*) AS count, MAX(updated_at) AS updated FROM personal_notes GROUP BY book_id ORDER BY book_id COLLATE personal_notes_text",
+"status": "err",
+"plan": [
+"no such table: personal_notes"
+]
+},
+{
+"file": "lib/personal_notes/search/personal_notes_search_sql.dart",
+"line": 162,
+"sql": "SELECT MIN(value) AS tag, personal_notes_tag_key(value) AS tag_key FROM personal_notes, json_each(tags) WHERE personal_notes_tag_key(value) != '' GROUP BY tag_key ORDER BY tag_key COLLATE personal_notes_text",
+"status": "err",
+"plan": [
+"no such table: personal_notes"
+]
+},
+{
+"file": "lib/personal_notes/search/personal_notes_search_sql.dart",
+"line": 174,
+"sql": "SELECT COUNT(*) FROM personal_notes WHERE $_missing",
+"status": "err",
+"plan": [
+"no such table: personal_notes"
+]
+},
+{
+"file": "lib/personal_notes/search/personal_notes_search_sql.dart",
+"line": 187,
+"sql": "SELECT * FROM personal_notes ORDER BY ${_sortSql(PersonalNotesSortOrder.bookLocation)}",
+"status": "err",
+"plan": [
+"no such table: personal_notes"
+]
+},
+{
+"file": "lib/personal_notes/search/personal_notes_search_sql.dart",
+"line": 292,
+"sql": "SELECT COUNT(*) FILTER (WHERE $_bookFilter) AS total, COUNT(*) AS all_books FROM personal_notes ${where(clauses)}",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/search/personal_notes_search_sql.dart",
+"line": 302,
+"sql": "SELECT COUNT(*) AS total FROM personal_notes $scopedWhere",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/search/personal_notes_search_sql.dart",
+"line": 319,
+"sql": "SELECT * FROM personal_notes $scopedWhere ORDER BY ${_sortSql(options.sortOrder)} LIMIT ? OFFSET ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 155,
+"sql": "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 159,
+"sql": "SELECT 1 FROM $_tableMeta WHERE key = 'content_search_version' AND value = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 169,
+"sql": "SELECT $_columnId, $_columnContentPlain, $_columnContent FROM $_tableNotes",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 201,
+"sql": "SELECT CAST(value AS INTEGER) FROM $_tableMeta WHERE key = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 315,
+"sql": "SELECT * FROM $_tableNotes WHERE $_columnBookId = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 365,
+"sql": "SELECT $_columnBookId FROM $_tableNotes WHERE $_columnId = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 376,
+"sql": "SELECT * FROM $_tableNotes WHERE $_columnId = ? LIMIT 1",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 386,
+"sql": "SELECT $_columnBookId, COUNT(*) as note_count, MAX($_columnUpdatedAt) as last_updated FROM $_tableNotes GROUP BY $_columnBookId ORDER BY $_columnBookId ASC",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 408,
+"sql": "SELECT $_columnUpdatedAt FROM $_tableNotes",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 432,
+"sql": "SELECT * FROM $_tableUserBookKeys",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 439,
+"sql": "SELECT generation FROM $_tableUserBookKeys",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 471,
+"sql": "SELECT * FROM $_tableNotes WHERE $_columnId = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 505,
+"sql": "SELECT value FROM $_tableMeta WHERE key = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/personal_notes/storage/personal_notes_database.dart",
+"line": 533,
+"sql": "SELECT 1 FROM $_tableNotes WHERE $_columnId = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_correction_draft_store.dart",
+"line": 73,
+"sql": "SELECT value FROM $counterTable WHERE id = 1",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_correction_draft_store.dart",
+"line": 87,
+"sql": "SELECT * FROM $table WHERE plugin_id = ? AND draft_id = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_correction_draft_store.dart",
+"line": 300,
+"sql": "SELECT * FROM $table WHERE plugin_id = ? AND (changes_json != '[]' OR conflicts_json != '[]') ORDER BY updated_at DESC",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_correction_draft_store.dart",
+"line": 344,
+"sql": "SELECT epoch FROM $purgeTable WHERE plugin_id = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 137,
+"sql": "SELECT 1 FROM plugin_installation LIMIT 0",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 212,
+"sql": "SELECT plugin_id, install_path$devRootColumn FROM plugin_installation",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 319,
+"sql": "SELECT plugin_id FROM plugin_installation WHERE plugin_id = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 422,
+"sql": "SELECT plugin_id, user_order FROM plugin_installation",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 437,
+"sql": "SELECT g.group_id, g.name, g.section, COALESCE(p.plugin_id, t.tool_id) AS member_id FROM plugin_group g LEFT JOIN plugin_group_member p ON p.group_id = g.group_id AND g.section = 'plugins' LEFT JOIN builtin_tool_group_member t ON t.group_id = g.group_id AND g.section = 'tools' ORDER BY g.sort_order, g.group_id, COALESCE(p.position, t.position), member_id",
+"status": "err",
+"plan": [
+"no such table: plugin_group"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 665,
+"sql": "SELECT 1 FROM plugin_group WHERE group_id = ? AND section = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_group"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 672,
+"sql": "SELECT 1 FROM $table WHERE $column = ? AND group_id = ?",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 706,
+"sql": "SELECT * FROM plugin_installation",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 861,
+"sql": "SELECT total_changes() AS c, data_version AS v FROM pragma_data_version",
+"status": "ok",
+"plan": [
+"SCAN pragma_data_version VIRTUAL TABLE INDEX 0:"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 874,
+"sql": "SELECT p.*, COALESCE(( SELECT granted FROM plugin_permission_grant WHERE plugin_id = p.plugin_id AND permission = 'network.access' ), 0) AS network_access_granted, COALESCE(( SELECT granted FROM plugin_permission_grant WHERE plugin_id = p.plugin_id AND permission = 'app.run_on_startup' ), 0) AS run_on_startup_granted FROM plugin_installation p",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 924,
+"sql": "SELECT 1 FROM plugin_installation WHERE enabled = 1 LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 930,
+"sql": "SELECT * FROM plugin_installation WHERE plugin_id = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 974,
+"sql": "SELECT 1 FROM plugin_installation WHERE plugin_id = ?1 UNION ALL SELECT 1 FROM plugin_permission_grant WHERE plugin_id = ?1 UNION ALL SELECT 1 FROM plugin_kv_store WHERE plugin_id = ?1 UNION ALL SELECT 1 FROM plugin_published_record WHERE plugin_id = ?1 LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: plugin_published_record"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 992,
+"sql": "SELECT permission, granted FROM plugin_permission_grant WHERE plugin_id = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_permission_grant"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1000,
+"sql": "SELECT * FROM plugin_installation WHERE plugin_id = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1058,
+"sql": "SELECT permission FROM plugin_permission_grant WHERE plugin_id = ? AND granted = 1",
+"status": "err",
+"plan": [
+"no such table: plugin_permission_grant"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1296,
+"sql": "SELECT p.* FROM plugin_installation p JOIN plugin_permission_grant button ON button.plugin_id = p.plugin_id JOIN plugin_permission_grant nav ON nav.plugin_id = p.plugin_id WHERE p.enabled = 1 AND button.permission = ? AND button.granted = 1 AND nav.permission = 'navigation.write' AND nav.granted = 1",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1342,
+"sql": "SELECT p.* FROM plugin_installation p JOIN plugin_permission_grant g ON g.plugin_id = p.plugin_id WHERE p.plugin_id = ? AND p.enabled = 1 AND g.permission = 'navigation.write' AND g.granted = 1",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1351,
+"sql": "SELECT 1 FROM plugin_permission_grant WHERE plugin_id = ? AND permission = ? AND granted = 0",
+"status": "err",
+"plan": [
+"no such table: plugin_permission_grant"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1389,
+"sql": "SELECT granted FROM plugin_permission_grant WHERE plugin_id = ? AND permission = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_permission_grant"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1408,
+"sql": "SELECT * FROM plugin_permission_grant WHERE plugin_id = ? ORDER BY permission",
+"status": "err",
+"plan": [
+"no such table: plugin_permission_grant"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1566,
+"sql": "SELECT key, $value AS v FROM plugin_kv_store WHERE plugin_id = ? AND namespace = ? AND key IN ($placeholders)",
+"status": "err",
+"plan": [
+"no such table: plugin_kv_store"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1663,
+"sql": "SELECT key FROM plugin_kv_store WHERE plugin_id = ? AND namespace = ? ORDER BY key",
+"status": "err",
+"plan": [
+"no such table: plugin_kv_store"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1713,
+"sql": "SELECT payload_json FROM plugin_published_record WHERE type = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_published_record"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1724,
+"sql": "SELECT * FROM plugin_published_record WHERE plugin_id = ? ORDER BY type, scope, record_key",
+"status": "err",
+"plan": [
+"no such table: plugin_published_record"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1743,
+"sql": "SELECT plugin_id, type, scope, record_key, payload_json FROM plugin_published_record WHERE type = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_published_record"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1780,
+"sql": "SELECT EXISTS(SELECT 1 FROM plugin_kv_store WHERE plugin_id = ?) OR EXISTS(SELECT 1 FROM plugin_published_record WHERE plugin_id = ?) AS has_data",
+"status": "err",
+"plan": [
+"no such table: plugin_kv_store"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1808,
+"sql": "SELECT permission, granted, granted_at FROM plugin_permission_grant WHERE plugin_id = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_permission_grant"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1812,
+"sql": "SELECT namespace, key, value_json, updated_at FROM plugin_kv_store WHERE plugin_id = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_kv_store"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1816,
+"sql": "SELECT type, scope, record_key, payload_json, version, created_at, updated_at, expires_at FROM plugin_published_record WHERE plugin_id = ?",
+"status": "err",
+"plan": [
+"no such table: plugin_published_record"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1874,
+"sql": "SELECT p.* FROM plugin_installation p JOIN plugin_permission_grant nav ON nav.plugin_id = p.plugin_id WHERE p.plugin_id = ? AND nav.permission = 'navigation.write' AND nav.granted = 1",
+"status": "err",
+"plan": [
+"no such table: plugin_installation"
+]
+},
+{
+"file": "lib/plugins/storage/plugin_system_database.dart",
+"line": 1891,
+"sql": "SELECT 1 FROM plugin_permission_grant WHERE plugin_id = ? AND permission = ? AND granted = 1",
+"status": "err",
+"plan": [
+"no such table: plugin_permission_grant"
+]
+},
+{
+"file": "lib/reports/repository/report_draft_store.dart",
+"line": 62,
+"sql": "SELECT * FROM report_drafts ${kind == null ? :",
+"status": "err",
+"plan": [
+"unrecognized token: \"$\""
+]
+},
+{
+"file": "lib/reports/repository/report_draft_store.dart",
+"line": 73,
+"sql": "SELECT d.*, a.payload_json AS attachments_json FROM report_drafts d LEFT JOIN report_draft_attachments a ON a.draft_id = d.id WHERE d.id = ?",
+"status": "err",
+"plan": [
+"no such table: report_drafts"
+]
+},
+{
+"file": "lib/reports/repository/report_draft_store.dart",
+"line": 157,
+"sql": "SELECT revision FROM report_drafts WHERE id=?",
+"status": "err",
+"plan": [
+"no such table: report_drafts"
+]
+},
+{
+"file": "lib/services/data_collection_service.dart",
+"line": 46,
+"sql": "SELECT value FROM schema_meta WHERE key = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH schema_meta USING INDEX sqlite_autoindex_schema_meta_1 (key=?)"
+]
+},
+{
+"file": "lib/settings/l10n/settings_catalogs.g.dart",
+"line": 231,
+"sql": "Select a Folder from this Computer",
+"status": "err",
+"plan": [
+"no such table: this"
+]
+},
+{
+"file": "lib/settings/l10n/settings_catalogs.g.dart",
+"line": 239,
+"sql": "Select the folder that contains the library files — on the device or on a memory card, including a folder extracted from the downloaded file. Android does not allow picking the Download folder itself: copy the files into a folder inside it",
+"status": "err",
+"plan": [
+"near \"that\": syntax error"
+]
+},
+{
+"file": "lib/settings/services/backup_service.dart",
+"line": 891,
+"sql": "SELECT id, title, categoryId, sourceId FROM book LIMIT 0",
+"status": "ok",
+"plan": [
+"SCAN book"
+]
+},
+{
+"file": "lib/settings/services/backup_service.dart",
+"line": 892,
+"sql": "SELECT id, title, parentId FROM category LIMIT 0",
+"status": "ok",
+"plan": [
+"SCAN category"
+]
+},
+{
+"file": "lib/settings/services/backup_service.dart",
+"line": 893,
+"sql": "SELECT id, bookId, lineIndex, content FROM line LIMIT 0",
+"status": "err",
+"plan": [
+"no such column: content"
+]
+},
+{
+"file": "lib/tools/shamor_zachor/services/mishnah_tracking_catalog.dart",
+"line": 39,
+"sql": "SELECT name FROM source WHERE id = ?",
+"status": "ok",
+"plan": [
+"SEARCH source USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/tools/shamor_zachor/services/mishnah_tracking_catalog.dart",
+"line": 42,
+"sql": "SELECT id, bookId, lineIndex, heRef FROM line WHERE bookId = ? AND (trim(heRef) <> ? OR NOT EXISTS (SELECT 1 FROM tocEntry WHERE tocEntry.bookId = line.bookId AND tocEntry.lineId = line.id)) ORDER BY lineIndex, id",
+"status": "ok",
+"plan": [
+"SEARCH line USING INDEX idx_line_book_index (bookId=?)",
+"CORRELATED SCALAR SUBQUERY 1",
+"SEARCH tocEntry USING INDEX idx_toc_line (lineId=?)"
+]
+},
+{
+"file": "lib/tools/shamor_zachor/services/shamor_zachor_bootstrap_worker.dart",
+"line": 45,
+"sql": "SELECT id, categoryId, title, orderIndex, totalLines, isBaseBook, $optionalColumns FROM book ORDER BY orderIndex, title",
+"status": "ok",
+"plan": [
+"SCAN book USING INDEX idx_book_order",
+"USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+]
+},
+{
+"file": "lib/tools/shamor_zachor/services/shamor_zachor_bootstrap_worker.dart",
+"line": 57,
+"sql": "SELECT id, parentId, title, level, orderIndex FROM category ORDER BY orderIndex, title",
+"status": "ok",
+"plan": [
+"SCAN category USING INDEX idx_category_order",
+"USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+]
+},
+{
+"file": "lib/tools/shamor_zachor/services/shamor_zachor_bootstrap_worker.dart",
+"line": 226,
+"sql": "SELECT t.*, tt.text, COALESCE(l.lineIndex, t.lineId) as lineIndex FROM tocEntry t JOIN tocText tt ON t.textId = tt.id LEFT JOIN line l ON t.lineId = l.id WHERE t.bookId = ? ORDER BY COALESCE(l.lineIndex, t.lineId) ASC, CASE WHEN t.id < 0 THEN -t.id ELSE t.id END ASC",
+"status": "ok",
+"plan": [
+"SEARCH t USING INDEX idx_toc_book (bookId=?)",
+"SEARCH tt USING INTEGER PRIMARY KEY (rowid=?)",
+"SEARCH l USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN",
+"USE TEMP B-TREE FOR ORDER BY"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/daf_commentary_repository.dart",
+"line": 115,
+"sql": "SELECT id FROM book WHERE title=?",
+"status": "ok",
+"plan": [
+"SEARCH book USING COVERING INDEX idx_book_title (title=?)"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/daf_commentary_repository.dart",
+"line": 142,
+"sql": "SELECT DISTINCT b.id AS id FROM book b JOIN line l ON l.bookId=b.id WHERE b.title=? AND l.heRef=? LIMIT 2",
+"status": "ok",
+"plan": [
+"SEARCH b USING COVERING INDEX idx_book_title (title=?)",
+"SEARCH l USING INDEX idx_line_book_index (bookId=?)"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/daf_commentary_repository.dart",
+"line": 148,
+"sql": "SELECT lineIndex FROM line WHERE bookId = ? AND heRef = ? LIMIT 2",
+"status": "ok",
+"plan": [
+"SEARCH line USING INDEX idx_line_book_index (bookId=?)"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/daf_commentary_repository.dart",
+"line": 187,
+"sql": "SELECT id FROM book WHERE title=? LIMIT 2",
+"status": "ok",
+"plan": [
+"SEARCH book USING COVERING INDEX idx_book_title (title=?)"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/daf_source_coverage.dart",
+"line": 405,
+"sql": "SELECT title FROM book WHERE id=?",
+"status": "ok",
+"plan": [
+"SEARCH book USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/daf_source_coverage.dart",
+"line": 515,
+"sql": "SELECT title FROM book WHERE id=?",
+"status": "ok",
+"plan": [
+"SEARCH book USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 112,
+"sql": "SELECT e.id FROM fixed_page_edition e WHERE $_currentEdition AND json_type($_recipe,'\\$.books') IS NOT 'array'",
+"status": "err",
+"plan": [
+"no such table: fixed_page_edition"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 119,
+"sql": "SELECT e.id,e.title,e.formatVersion,$_requiredRenderer, ($_recipe)->'\\$.presentation' AS presentation, ($_recipe)->'\\$.books' AS books, EXISTS(SELECT 1 FROM json_each($_recipe,'\\$.recipe.fonts') f WHERE f.key LIKE 'FrankRuehlCLM%') AS frankRuehl FROM fixed_page_edition e WHERE $_readyEdition ORDER BY e.id",
+"status": "err",
+"plan": [
+"no such table: fixed_page_edition"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 152,
+"sql": "SELECT 1 FROM fixed_page_page p WHERE p.editionId=? GROUP BY p.volume HAVING MIN(p.ordinal)<>0 OR MAX(p.ordinal)<>COUNT(*)-1 OR COUNT(DISTINCT p.ordinal)<>COUNT(*) OR MAX(typeof(p.ordinal)<>'integer' OR typeof(p.volume)<>'text' OR typeof(p.page)<>'text') LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: fixed_page_page"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 202,
+"sql": "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+"status": "ok",
+"plan": [
+"SCAN sqlite_master"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 294,
+"sql": "SELECT s.bookId AS bookId,b.title AS title FROM fixed_page_source_book s JOIN book b ON b.id=s.bookId WHERE s.editionId=?",
+"status": "err",
+"plan": [
+"no such table: fixed_page_source_book"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 317,
+"sql": "SELECT DISTINCT json_extract($record,'$src.bookId') AS bookId, json_extract($record,'$src.title') AS title, CASE WHEN c.type<>'object' THEN 1$run ELSE json_type(c.value,'$src.bookId') IS NOT 'integer' OR json_type(c.value,'$src.title') IS NOT 'text' OR json_type(c.value,'$src.firstLine') IS NOT 'integer' OR json_type(c.value,'$src.lastLine') IS NOT 'integer' OR json_type(c.value,'$src.contentSha25",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 353,
+"sql": "SELECT volume,page,payloadSha256,coverageJson FROM fixed_page_page WHERE editionId=?",
+"status": "err",
+"plan": [
+"no such table: fixed_page_page"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 415,
+"sql": "SELECT volume,page,ordinal FROM fixed_page_page WHERE editionId=? ORDER BY volume,ordinal",
+"status": "err",
+"plan": [
+"no such table: fixed_page_page"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 426,
+"sql": "SELECT bookId FROM fixed_page_source_book WHERE editionId=?",
+"status": "err",
+"plan": [
+"no such table: fixed_page_source_book"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 489,
+"sql": "SELECT volume,page,coverageJson FROM fixed_page_page WHERE editionId=?",
+"status": "err",
+"plan": [
+"no such table: fixed_page_page"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 523,
+"sql": "SELECT f.editionId,f.name,f.sha256,f.boldName,b.sha256 AS boldSha256 FROM fixed_page_font f JOIN fixed_page_edition e ON e.id=f.editionId LEFT JOIN fixed_page_font b ON b.editionId=f.editionId AND b.name=f.boldName AND ${_pinnedFont('b')} WHERE ${_pinnedFont('f')}",
+"status": "err",
+"plan": [
+"no such table: fixed_page_font"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 564,
+"sql": "SELECT ${shared ? 'd' : 'f'}.data,$_requiredRenderer FROM fixed_page_font f JOIN fixed_page_edition e ON e.id=f.editionId ${shared ? 'JOIN fixed_page_font_data d ON d.sha256=f.sha256' : ''} WHERE f.editionId=? AND f.name=? AND f.sha256=? AND $_readyEdition AND ${_pinnedFont('f')}",
+"status": "err",
+"plan": [
+"near \".\": syntax error"
+]
+},
+{
+"file": "lib/tzurat_hadaf/repository/integrated_page_database.dart",
+"line": 653,
+"sql": "SELECT p.payload,p.payloadSha256, ${anchored == null ? 'p.coverageJson' : 'NULL AS coverageJson'}, e.formatVersion,$_requiredRenderer FROM fixed_page_page p JOIN fixed_page_edition e ON e.id=p.editionId WHERE p.editionId=? AND p.volume=? AND p.page=? AND $_readyEdition",
+"status": "err",
+"plan": [
+"no such table: fixed_page_page"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 36,
+"sql": "SELECT id FROM book WHERE id = ? AND title = ?",
+"status": "ok",
+"plan": [
+"SEARCH book USING INTEGER PRIMARY KEY (rowid=?)"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 42,
+"sql": "SELECT id FROM book WHERE filePath = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such column: filePath"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 48,
+"sql": "SELECT id FROM book WHERE title = ?1 AND (?2 IS NULL OR categoryId = ?2) LIMIT 1",
+"status": "err",
+"plan": [
+"Incorrect number of bindings supplied. The current statement uses 2, and there are 3 supplied."
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 59,
+"sql": "SELECT id, bookId, key, heTitle FROM user_alt_toc_structure WHERE bookId = ? ORDER BY position, id",
+"status": "err",
+"plan": [
+"no such table: user_alt_toc_structure"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 126,
+"sql": "SELECT * FROM user_alt_toc_entry WHERE structureId = ? ORDER BY id",
+"status": "err",
+"plan": [
+"no such table: user_alt_toc_entry"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 147,
+"sql": "SELECT id, parentId, level, lineIndex, text FROM user_alt_toc_entry WHERE structureId = ? ORDER BY id",
+"status": "err",
+"plan": [
+"no such table: user_alt_toc_entry"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 160,
+"sql": "SELECT e.id, e.parentId, e.level, e.lineIndex, e.text FROM user_alt_toc_entry e JOIN user_alt_toc_structure s ON s.id = e.structureId WHERE s.bookId = ? ORDER BY e.id",
+"status": "err",
+"plan": [
+"no such table: user_alt_toc_entry"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 202,
+"sql": "SELECT b.title, b.categoryId FROM user_alt_toc_structure s JOIN book b ON b.id = s.bookId WHERE s.id = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: user_alt_toc_structure"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 226,
+"sql": "SELECT id FROM user_alt_toc_entry WHERE structureId = ? AND lineIndex IS NOT NULL AND lineIndex <= ? ORDER BY lineIndex DESC, level DESC, id DESC LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: user_alt_toc_entry"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 241,
+"sql": "SELECT e.lineIndex, e.text FROM user_alt_toc_structure s JOIN user_alt_toc_entry e ON e.structureId = s.id WHERE s.bookId = ? AND s.key IN ('Simanim', 'Seifim') AND e.hasChildren = 0 AND e.lineIndex IS NOT NULL",
+"status": "err",
+"plan": [
+"no such table: user_alt_toc_structure"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_alt_toc_repository.dart",
+"line": 250,
+"sql": "SELECT s.key, e.id, e.parentId, e.level, e.lineIndex, e.text FROM user_alt_toc_structure s JOIN user_alt_toc_entry e ON e.structureId = s.id WHERE s.bookId = ? AND ((s.key = 'Topic' AND e.lineIndex IS NOT NULL) OR s.key IN ('Parasha', 'פרשות')) ORDER BY e.id",
+"status": "err",
+"plan": [
+"no such table: user_alt_toc_structure"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 63,
+"sql": "SELECT 1 FROM ${e.key} WHERE ${e.value} LIMIT 1",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 136,
+"sql": "SELECT id FROM generation WHERE name = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH generation USING COVERING INDEX sqlite_autoindex_generation_1 (name=?)"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 146,
+"sql": "SELECT id FROM book WHERE title = ? AND categoryId = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH book USING INDEX idx_book_title (title=?)"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 149,
+"sql": "SELECT id FROM book WHERE title = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH book USING COVERING INDEX idx_book_title (title=?)"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 172,
+"sql": "SELECT id FROM author WHERE name = ? LIMIT 1",
+"status": "ok",
+"plan": [
+"SEARCH author USING COVERING INDEX sqlite_autoindex_author_1 (name=?)"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 325,
+"sql": "SELECT signature FROM user_sidecar_file WHERE path = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: user_sidecar_file"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 336,
+"sql": "SELECT d.title, d.categoryId, b.id, b.lastModified, b.totalLines FROM user_sidecar_link_book d LEFT JOIN book b ON b.title = d.title AND (d.categoryId = -1 OR b.categoryId = d.categoryId) WHERE d.path = ? ORDER BY d.title, d.categoryId, b.id",
+"status": "err",
+"plan": [
+"no such table: user_sidecar_link_book"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 395,
+"sql": "SELECT path FROM user_sidecar_file WHERE path LIKE ? ESCAPE '\\\\'",
+"status": "err",
+"plan": [
+"no such table: user_sidecar_file"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 415,
+"sql": "SELECT id, filePath, fileType, lastModified, fileSize FROM book WHERE title = ? AND categoryId = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such column: filePath"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 420,
+"sql": "SELECT id, filePath, fileType, lastModified, fileSize FROM book WHERE title = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such column: filePath"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 454,
+"sql": "SELECT id, fileType, lastModified, fileSize FROM book WHERE title = ? AND categoryId = ? AND sourceId = (SELECT id FROM source WHERE name = ?) AND (filePath IS NULL OR trim(filePath) = '') AND fileType IN ('txt', 'text') LIMIT 2",
+"status": "err",
+"plan": [
+"no such column: fileType"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 484,
+"sql": "SELECT id, fileType, lastModified FROM book WHERE filePath = ? LIMIT 1",
+"status": "err",
+"plan": [
+"no such column: fileType"
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 636,
+"sql": "SELECT * FROM user_link WHERE sourceTitle = ? AND sourceIsUserBook = ? AND sourceDb IS ? AND ${_bookExists(",
+"status": "err",
+"plan": [
+"unrecognized token: \"$\""
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 681,
+"sql": "SELECT ul.* FROM user_link ul WHERE ul.targetTitle = ? AND ul.targetIsUserBook = ? AND ul.targetDb IS ? AND UPPER(ul.connectionType) != ? AND ${_bookExists(",
+"status": "err",
+"plan": [
+"unrecognized token: \"$\""
+]
+},
+{
+"file": "lib/user_content_import/repository/user_content_repository.dart",
+"line": 799,
+"sql": "SELECT targetTitle AS title, targetIsUserBook AS isUserBook, targetDb AS db, targetCategoryId AS categoryId$targetIdentity FROM user_link WHERE sourceTitle = ? AND sourceIsUserBook = ? AND sourceDb IS ? AND ${_bookExists(",
+"status": "err",
+"plan": [
+"near \"?\": syntax error"
+]
+},
+{
+"file": "lib/user_content_import/services/user_import_library.dart",
+"line": 139,
+"sql": "SELECT id, name, originPath, kind, enabled, importedAt FROM user_import_file ORDER BY importedAt DESC, id DESC",
+"status": "err",
+"plan": [
+"no such table: user_import_file"
+]
+},
+{
+"file": "lib/user_content_import/services/user_import_library.dart",
+"line": 148,
+"sql": "SELECT 1 FROM user_import_file LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: user_import_file"
+]
+},
+{
+"file": "lib/user_content_import/services/user_import_library.dart",
+"line": 156,
+"sql": "SELECT content FROM user_import_file WHERE id = ?",
+"status": "err",
+"plan": [
+"no such table: user_import_file"
+]
+},
+{
+"file": "lib/user_content_import/services/user_import_library.dart",
+"line": 181,
+"sql": "SELECT 1 FROM user_import_file LIMIT 1",
+"status": "err",
+"plan": [
+"no such table: user_import_file"
+]
+},
+{
+"file": "lib/user_content_import/services/user_import_library.dart",
+"line": 379,
+"sql": "SELECT id, name, originPath, content FROM user_import_file WHERE enabled = 1 ORDER BY id",
+"status": "err",
+"plan": [
+"no such table: user_import_file"
+]
+}
+]
