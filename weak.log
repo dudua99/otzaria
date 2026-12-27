@@ -1,0 +1,6 @@
+base: entries=11356 decode cold=497ms warmMedian=186ms browsePartMedian=8ms browsePartMin=6ms
+otzaria: entries=11356 decode cold=699ms warmMedian=202ms browsePartMedian=7ms browsePartMin=7ms
+base: entries=11356 decode cold=600ms warmMedian=184ms browsePartMedian=8ms browsePartMin=7ms
+otzaria: entries=11356 decode cold=719ms warmMedian=203ms browsePartMedian=8ms browsePartMin=6ms
+base: entries=11356 decode cold=606ms warmMedian=185ms browsePartMedian=14ms browsePartMin=7ms
+otzaria: entries=11356 decode cold=784ms warmMedian=202ms browsePartMedian=8ms browsePartMin=8ms
