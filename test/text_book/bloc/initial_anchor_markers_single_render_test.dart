@@ -274,6 +274,56 @@ void main() {
     );
   });
 
+  test('פתיחה בצורת הדף: אין בקשת קישורים בלי יעדים לפני שרשימת המפרשים '
+      'נטענת, והבקשה של הבחירה שהוכרעה אינה ממתינה לה (issue #8176)', () async {
+    // אין מפרשים בחלונית: טור צורת הדף נקבע רק מרשימת המפרשים, שנטענת לאט.
+    await Settings.setValue<String>(
+      'page_shape_book_ספר בדיקה',
+      'left|$_commentator||right|null||bottom|null||bottomRight|null',
+    );
+    addTearDown(
+      () => Settings.setValue<String?>('page_shape_book_ספר בדיקה', null),
+    );
+    final repository = _Repository(
+      anchoredLine: 10,
+      commentatorsDelay: const Duration(milliseconds: 200),
+    );
+    final bloc = _open(
+      repository,
+      index: 10,
+      showPageShapeView: true,
+      commentators: const [],
+    );
+    addTearDown(bloc.close);
+    final shown = Completer<TextBookLoaded>();
+    var reported = false;
+    final sub = bloc.stream.listen((state) {
+      if (state is! TextBookLoaded) return;
+      if (!reported) {
+        reported = true;
+        bloc.add(const UpdateVisibleIndecies([10, 11, 12]));
+      }
+      if (!state.awaitingInitialLinks && !shown.isCompleted) {
+        shown.complete(state);
+      }
+    });
+    addTearDown(sub.cancel);
+
+    final first = await shown.future.timeout(
+      const Duration(seconds: 10),
+      onTimeout: () => fail('הטקסט לא הוצג כלל'),
+    );
+    expect(_hasAnchorMarker(first, 10), isTrue);
+    // null — שאילתת העוגנים (כל היעדים), ולא בקשת הקישורים של הקורא.
+    expect(
+      repository.linkRequests.whereType<List<String>>(),
+      everyElement(isNotEmpty),
+      reason:
+          'הבקשה הראשונה יצאה בלי יעדים לפני שטורי צורת הדף נקבעו, והבקשה של '
+          'הבחירה שהוכרעה חיכתה לה',
+    );
+  });
+
   test('שאילתת עוגנים איטית אינה מעכבת את פתיחת הספר: כשאין ציונים בשורות '
       'הנראות, הטקסט מוצג כשהקישורים נטענים (issue #8176)', () async {
     for (final pageShape in [false, true]) {
