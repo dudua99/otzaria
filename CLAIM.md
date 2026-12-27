@@ -8,3 +8,10 @@ next: read QA.md, BODY.md, diff
 update 2026-12-27T08:07:51Z:
 done so far: diff read (text_book_bloc.dart:2033 gate on _openingCommentatorsReady), Flutter 3.50.1 in /opt/flutter, pub get ok
 next: fail-on-base (worktree ../base upstream/dev 5d32e38bf), own tests: restored tab with explicit commentators + scroll during pending list; suites test/text_book + test/tzurat_hadaf
+update 2026-12-27T08:18:52Z:
+wip: wip/qa-load-links2 5f9b153c6 (also pushed to perf/links-opening-single-read-load-links2)
+done so far:
+- fail-on-base: opening_links_single_read_test fails on dev [[], [c]], passes on branch
+- QA finding: restored tab with saved commentators + far scroll while the list loads -> branch eeeb3d7e9 delays the window read until the list resolves (dev 235ms, branch 488ms in own test). Fixed in 5f9b153c6 (gate only when !hasExplicitCommentators); new test 5aed281c4 fails on eeeb3d7e9, passes on dev and 5f9b153c6
+running: suites (test/text_book test/tzurat_hadaf + 49 other files importing text_book_bloc, -j 1) /tmp/runsuite.sh on /home/user/otzaria (5f9b153c6) and /home/user/base (dev 5d32e38bf)
+next: suite counts, analyze/format/ui_lint, merge-tree vs open PRs, QA.md item 8 answers, BODY/VERDICT
