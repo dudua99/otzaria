@@ -13,3 +13,4 @@ progress 2026-12-27T02:03:51Z:
 - running: 114 app test files (grep of context_menu users in test/) branch vs base worktree, flutter test -j 1, logs /root/logs/{branch,base}.log
 next: compare counts, ui_lint, merge-tree vs open PRs, write prbody/btn-links3-fix
 heartbeat: 2026-12-27T02:18:46Z (loop)
+done: prbody/btn-links3-fix c677e70ce (branch perf/links-submenu-window-btn-links3 @ 936c9aab7) 2026-12-27T02:19:45Z
