@@ -11,3 +11,8 @@ wip: wip/fix-shots-8220b abf5c63 (harness shots_8220_test.dart: MODE=seed writes
 done so far: env ready (Flutter 3.50.1 /opt/flutter, WPE SDK + lunar libs + libjpeg62, clang-14), library v44-20261218123905 at ~/.local/share/otzaria/books (sha verified by manifest); dev worktree /root/app at 5d32e38bf
 next: Xvfb :99 + openbox; flutter test integration_test/shots_8220_test.dart -d linux --dart-define=MODE=seed then MODE=shot PHASE=before; then checkout 5c11a284a and repeat PHASE=after
 heartbeat: 2026-12-27T08:16:02Z (loop)
+
+update 2026-12-27T08:17:30Z:
+done so far: BEFORE dev 5d32e38bf and AFTER 5c11a284a captured (restored session, library v44); qa-shots/8220-real @ 29377d671 pushed.
+finding: AFTER missing-book screen shows "Bad state: הספר לא נמצא במסד הנתונים" (StateError.toString in TextBookError -> OtzariaErrorState details).
+next: push prbody/8220b-shots (BODY with links, VERDICT NOT READY: Bad state prefix, REPORT, harness)
