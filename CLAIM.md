@@ -3,3 +3,8 @@ time: 2026-12-27T08:52:44Z
 worker: 00-W6
 what: 8220c - error screen should show only Hebrew text (no 'Bad state:'), retake missing_book shot pair, prbody/8220c-fix
 instructions: FIX.md + QUEUE line 8220c + prbody/8220b-shots
+wip: wip/fix-8220c d9aca02c7
+instructions: FIX.md + QUEUE line 8220c + prbody/8220b-shots VERDICT/REPORT
+done so far:
+- test 444e41b8b (exact message) fails on 5c11a284a, passes at d9aca02c7 (private _BookNotFound exception, toString = Hebrew)
+next: test/text_book + test/tabs branch vs 5c11a284a; analyze/ui_lint; retake missing_book shot pair with integration_test/shots_8220_test.dart from prbody/8220b-shots
