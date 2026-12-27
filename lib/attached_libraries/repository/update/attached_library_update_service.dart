@@ -682,7 +682,12 @@ class AttachedLibraryUpdateService {
         await _rememberOfficialPublication(entry.libraryId);
         _set(key, AttachedUpdateAvailable(offer));
       } catch (e, st) {
-        _log('official offer ${entry.libraryId}', e, st);
+        // 404 של מסד שטרם פורסם הוא המצב הצפוי, לא כשל לדיווח.
+        if (published.contains(entry.libraryId) ||
+            e is! AttachedUpdateHttpException ||
+            e.statusCode != HttpStatus.notFound) {
+          _log('official offer ${entry.libraryId}', e, st);
+        }
         _set(key, AttachedUpdateFailed(errorOf(e)));
       }
     }
