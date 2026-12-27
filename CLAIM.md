@@ -21,3 +21,4 @@ running: flutter test -j 1 test/tabs test/text_book on branch (/home/user/otzari
 next: compare counts, merge-tree vs dev e34af2750 and open PRs, push branch, write prbody
 heartbeat: 2026-12-27T10:28:38Z (loop)
 heartbeat: 2026-12-27T10:43:40Z (loop)
+done: prbody/re8320-fix 16ad1f4 (branch perf/reader-loads-load-reader @ f79101fab) 2026-12-27T10:49:26Z
