@@ -423,3 +423,6 @@ test/release/release_draft_workflow_test.dart | kept | T3 27.12 diff re-read ('d
 test/support/seforim_prime_engine.dart test/support/seforim_test_library.dart test/support/small_seforim_library.dart test/support/search_engine_test_init.dart test/support/personal_notes_search_host.dart test/support/recording_search_engine.dart | kept | helpers used by many files (protected)
 Runs: test/installer base 450/130/3 = branch 450/130/3 (3 release_packaging cases need zstd, missing here, on both); coverage 637 = 637.
 CORRECTION T3 27.12 11:35Z: test/installer/installer_scripts_test.dart is listed in notes/testaudit-openprs.txt and open PR #6319 still edits it (merge-tree vs its head conflicts) — I should have skipped it. prbody/ta4e-g-fix is now NOT READY (on hold until #6319 merges/closes; then merge dev, re-run, READY). Ledger: test/installer/installer_scripts_test.dart | skipped(open PR #6319) — strengthening parked on test/audit-ta4e @ 0caefb689.
+
+## RUN T1 27.12 18:21Z — upstream/dev 2eb9b4caa → a865de22b (archived engine repositories removed)
+test/release/semantic_release_components_test.dart | kept | T1 27.12 diff re-read on dev a865de22b (fake GitHub URL and expected repository renamed to Otzaria/SeforimSemanticSearch; exact asserts unchanged; no new case)
