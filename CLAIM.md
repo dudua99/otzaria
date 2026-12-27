@@ -352,3 +352,7 @@ test/audit-ta10c @ f057fced1 pushed; prbody/ta10c-g-fix 6fed88bdd READY (test/ta
 T2 27.12 18:55Z: OPEN PR #8342 (yom-chadash, file split, head 21ab3b9e9) splits test/tabs/bloc/tabs_bloc_test.dart into part files — git merge-tree with test/audit-ta10c = CONFLICT. ta10c not changed (READY+QA); if #8342 merges, re-port ta10c onto the split files. Details in claim/ta7 run line 18:47Z.
 
 ## RUN T2 27.12 21:47Z — upstream/dev 16ebf775f (#8282). CLAIM T2 27.12 22:05Z: new cases in test/shamor_zachor/shamor_zachor_bootstrap_worker_test.dart test/shamor_zachor/shamor_zachor_data_provider_test.dart — auditing now.
+NOTE T2: the claim line above says 22:05Z — the real time was 21:51Z.
+test/shamor_zachor/shamor_zachor_bootstrap_worker_test.dart | kept | T2 27.12 #8282 addition inside 'loadCategoryTree…': worker path, base book with unlisted=1 not offered unless tracked — exact relevantBookCount 1/2
+test/shamor_zachor/shamor_zachor_data_provider_test.dart | kept | T2 27.12 +1 'מסלול הגיבוי קורא את book.unlisted מהמסד, גם כשהקאש ריק' — fallback path (loader throws, BooksCache cleared): untracked unlisted base book absent, tracked present; parallel 'loadAllData falls back…' (:158) has no unlisted case and keeps its own id/'לא במעקב' asserts — no overlap to merge
+Runs: both files green on dev 16ebf775f (part of 128/2/0 run; the 2 failures are root/chmod in test/search). test/audit-ta10c unchanged; #8342 still open (conflict noted 18:47Z stands).
