@@ -10,3 +10,4 @@ done so far:
 - Ctrl+Tab / Ctrl+W do NOT compare the full pressed set (matchesShortcut / isControlPressed); LogicalKeySet shortcuts (Ctrl+F text_book_screen.dart:2916 etc.) DO
 - Windows: library releases focus from host on hide (native_focus.h releaseFocusFromHost via syncHostWindowVisibility); native requestFocus/MoveFocus has no visibility check; Dart returnKeyboardFromHiddenPluginWebView is macOS-only
 next: check #8179 vs bee86f422, write tests, decide READY / NOT READY
+done: prbody/8257b-fix c336b3237 (NOT READY, Windows check)
