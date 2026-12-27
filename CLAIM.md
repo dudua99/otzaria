@@ -20,3 +20,10 @@ done so far:
 next: running related suites (/tmp/tests.txt = files importing text_book_screen/pdf_book_screen + test/pdf_book) on branch and base worktree /home/user/base: flutter test -j 1 $(cat /tmp/tests.txt)
 heartbeat: 2026-12-27T02:27:12Z (loop, suites running)
 heartbeat: 2026-12-27T02:42:14Z (loop, suites running)
+
+2026-12-27T02:53:26Z progress
+branch fix/shared-book-title-8296r @ 925b9b906 (3 commits) pushed
+done so far:
+- branch suite: 1899 pass, 2 fail = pdf_page_keys (fixed in 925b9b906, 35/35 now) + support file wrongly listed (load error, not a test)
+- ui_lint no new, format/analyze clean, merge-tree: only #8296 itself conflicts
+next: base suite running in /home/user/base (log /tmp/suite-base.log), then prbody/8296r-fix (draft BODY in scratchpad)
