@@ -21,3 +21,8 @@ done so far:
 - 200 real v44 books x plain queries: branch output in /opt/cmp (container-only), base run in progress
 - timing on branch, Shulchan Aruch OC / Mishnah Berurah per keypress: median ~75-245us
 next: diff base vs branch plain queries, test/text_book on both, analyze/format/ui_lint, merge-tree vs open PRs, result
+heartbeat: 2026-12-27T12:20:46Z
+final branch pushed: fix/toc-filter-heading-chain-8327 c390dc332 (2 commits on e34af2750)
+done so far: plain queries identical base vs branch (4853 queries, 200 v44 books); timing plain within noise; related tests branch 189/189; ui_lint no new; merge-tree vs 61 open PRs no new conflict
+running: related tests on base, then test/text_book on branch and base (logs /tmp/rel_base.log /tmp/tb_*.log, container-only)
+next: write prbody/8327-fix (BODY.md + VERDICT.md)
