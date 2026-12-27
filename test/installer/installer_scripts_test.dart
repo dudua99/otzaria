@@ -1713,7 +1713,9 @@ void main() {
         final delete = body.indexOf(
           r"DeleteFile(ExpandConstant('{app}\search_engine.dll'));",
         );
-        expect(delete, greaterThan(body.indexOf(postInstall[name]!)));
+        final guard = body.indexOf(postInstall[name]!);
+        expect(guard, isNonNegative);
+        expect(delete, greaterThan(guard));
         expect(
           _section(_script(name), 'InstallDelete'),
           isNot(contains('search_engine.dll')),
