@@ -12,3 +12,4 @@ heartbeat: 2026-12-27T04:47:08Z (loop)
 - 04:48Z real app builds OK (/tmp/w/shots worktree, harness /tmp/w/shots_8296s_test.dart, runner /tmp/w/runshot.sh <phase>). Run 1 (1280/760): PDF 1280 differs only in title box 275x17+524+61; PDF 760 and text 1280/760 pixel-identical (AE=0). Rerunning with 1800/1280/760.
 - no new conflicts vs 40 open PRs; ui_lint exit 0
 next: finish shots rerun, suite counts, flutter analyze, push qa-shots/8296s-real, BODY/VERDICT
+heartbeat: 2026-12-27T05:02:10Z (loop)
