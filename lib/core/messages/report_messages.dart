@@ -17,7 +17,7 @@ abstract class ReportMessages {
   static const linkTargetReview =
       'ההצעה תישלח לצוות אוצריא לבדיקת יעד הקישור. השינוי ייבחן בידי עורך.';
   static const linkTargetRequired =
-      'יש לציין יעד מדויק מוצע, עד 2000 תווים. אפשר לשמור טיוטה חלקית בכל עת.';
+      'יש לכתוב בשדה את היעד המדויק המוצע (אורך הטקסט: עד 2,000 תווים). אפשר לשמור טיוטה חלקית בכל עת.';
   static const unreadableSavedReports =
       'חלק מהדיווחים נשמרו במבנה שגרסה זו אינה יכולה לקרוא. הם נשמרו ללא שינוי; ניתן לגבות אותם ולפתוח בגרסה תואמת.';
   static const reportQueueReadFailed =
@@ -223,4 +223,11 @@ abstract class ReportMessages {
   static const String appReportCaptureFailed = 'לא ניתן היה ללכוד את המסך.';
   static const String appReportCaptureTooLarge =
       'הצילום או ההקלטה חורגים ממגבלת הגודל המותרת גם לאחר כיווץ.';
+  static const String offlineScriptIsLarge =
+      'הדיווחים כוללים קבצים מצורפים, ולכן קובץ השליחה גדול.';
+  static const String pluginReportImagesUnconfirmed =
+      'השרת לא אישר שכל התמונות נשמרו. הדיווח נשאר בתור עם התמונות '
+      'ויישלח שוב.';
+  static const String pluginReportNoLongerQueued =
+      'הדיווח כבר נשלח או הוסר מהתור, ולכן השינוי לא נשמר.';
 }

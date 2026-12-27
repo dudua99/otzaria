@@ -205,6 +205,9 @@ class LinkHoverPreviewContent extends StatefulWidget {
   /// הקטע שמעליו ברצף קטעים; כותרת זהה לשלו אינה חוזרת (#7729, כמו #4616).
   final Link? previousLink;
 
+  /// נגלל מתחת לגוף, והכותרת נשארת קבועה מעל שניהם (#8169).
+  final Widget? trailing;
+
   const LinkHoverPreviewContent({
     super.key,
     required this.link,
@@ -218,6 +221,7 @@ class LinkHoverPreviewContent extends StatefulWidget {
     this.maxFontSize,
     this.selectionSource,
     this.previousLink,
+    this.trailing,
   });
 
   @override
@@ -380,8 +384,9 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
           },
         );
         final repeatsPrevious = _repeatsPrevious;
-        final shownTitle = repeatsPrevious == null
-            ? title
+        // כותרת שחוזרת על הקודמת מוסתרת יחד עם הקו שמתחתיה.
+        Widget unlessRepeated(Widget child) => repeatsPrevious == null
+            ? child
             : FutureBuilder<bool>(
                 future: repeatsPrevious,
                 // עד שהכתובות נטענות משווים את החלופיות, כדי שלא תהבהב כותרת.
@@ -391,8 +396,9 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                   previousDisplayTitle: null,
                 ),
                 builder: (context, repeats) =>
-                    repeats.data ?? false ? const SizedBox.shrink() : title,
+                    repeats.data ?? false ? const SizedBox.shrink() : child,
               );
+        final shownTitle = unlessRepeated(title);
         return LayoutBuilder(
           builder: (context, constraints) => Column(
             mainAxisSize: MainAxisSize.min,
@@ -411,12 +417,14 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                 )
               else
                 padded(shownTitle),
-              padded(
-                Divider(
-                  height: compact ? AppTokens.spaceSM : AppTokens.spaceMD,
+              unlessRepeated(
+                padded(
+                  Divider(
+                    height: compact ? AppTokens.spaceSM : AppTokens.spaceMD,
+                  ),
                 ),
               ),
-              Flexible(
+              _flexibleBody(
                 child: FutureBuilder<String>(
                   future: link.content,
                   builder: (context, snapshot) {
@@ -488,6 +496,7 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
                           renderSettings,
                         ) ??
                         text;
+                    if (widget.trailing != null) return padded(content);
                     if (maxContentLines == null) {
                       return SingleChildScrollView(
                         primary: false,
@@ -541,6 +550,23 @@ class _LinkHoverPreviewContentState extends State<LinkHoverPreviewContent> {
           ),
         );
       },
+    );
+  }
+
+  /// הגוף, ומתחתיו [LinkHoverPreviewContent.trailing] באותו אזור גלילה.
+  Widget _flexibleBody({required Widget child}) {
+    final trailing = widget.trailing;
+    return Flexible(
+      child: trailing == null
+          ? child
+          : SingleChildScrollView(
+              primary: false,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [child, trailing],
+              ),
+            ),
     );
   }
 }
