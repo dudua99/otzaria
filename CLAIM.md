@@ -2,3 +2,9 @@ claim: qa-load-hidden by worker 00-G at 2026-12-27T07:20:49Z
 what: independent QA of prbody/load-hidden-fix (perf/hidden-tab-font-load-hidden @ c73895501) per QA.md + notes/load27.md + notes/btn.md section 0
 instructions: QA.md + notes/load27.md + notes/round24.md + notes/btn.md
 next: code review of the diff, own widget tests for quick sequences / split / second window, related tests base vs branch, then real-app probe (wip/fix-load-hidden tool) if time
+heartbeat: 2026-12-27T07:54:03Z
+done so far:
+- code review of c73895501 (text_book_screen.dart +51/-1): deferral only when TickerMode off AND not a leaf of TabsBloc.currentTab; split panes, settings route over the shown tab, reparenting covered by the TickerMode fallback; font-family/nikud reloads stay immediate; per-tab font size is not persisted, so a hidden tab closed before being shown loses nothing.
+- open question NOT proven: per-book font (enablePerBookSettings) of a tab still loading while hidden + a global font change in that window: dev applies per-book last, branch applies the global one at show. A widget test with real per-book file did not reach _loadPerBookSettings (neither on dev), so no claim.
+- running: related tests (41 files importing text_book_screen/reading_screen) base /tmp/app vs branch /tmp/lh
+next: counts; then the REAL-APP measurement per prbody/load-hidden-fix VERDICT (build tool/perf_probe/hidden_tabs_probe.dart from wip/fix-load-hidden on dev and on the branch, htrun.sh normal+weak, 5 interleaved runs) -> prbody/load-hidden-qa
