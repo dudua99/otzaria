@@ -18,3 +18,4 @@ done so far:
 - package 211/211; analyze/format clean; ui_lint identical to dev; merge-tree: no new conflict vs 42 open PRs; dev e0da4da24 merges clean (no merge needed)
 - running: app tests (96 files grep context_menu) branch+dev in parallel: flutter test -j 1 $(cat list) ; needs apt libgtk-3-dev
 next: collect counts, write prbody/btn-links3-qa
+heartbeat: 2026-12-27T02:51:47Z (loop; running app tests branch+dev)
