@@ -9,3 +9,4 @@ done so far:
 next: running focused tests on branch (log /tmp/tb.log) and base worktree ../base8307 at pr-8307; then BODY/VERDICT, push same branch fix/pdf-back-history-menu-8234 (ff), prbody/8307r-fix
 heartbeat: 2026-12-27T11:02:27Z
 wip-head: a4fa46bbe (merge-tree vs #8306/#8309 clean)
+heartbeat: 2026-12-27T11:27:09Z (loop)
