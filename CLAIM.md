@@ -17,3 +17,4 @@ heartbeat: 2026-12-27T03:08:16Z (loop, series running: /tmp/w/series.sh)
 - 03:22Z container restarted mid-series; round-1 results (abc/dev/a/ab n=1 launch) saved in wip/fix-re8253c re8253c_measure/results; clean branch fix/page-shape-initial-links-8176-v4 (local, 3 commits on e74bf35cb) = A, B(+test fix), C
 - series3 running (abc/dev rounds 2-4, base 1). If dead: re-run re8253c_measure/series*.sh setup per FIX/SHOTS env.
 next: stats, write prbody/re8253c-fix (early data: abc warm 964 vs dev unmarked 650 -> likely NOT READY)
+heartbeat: 2026-12-27T03:37:48Z (loop, series3 running)
