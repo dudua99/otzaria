@@ -8,3 +8,9 @@ done so far:
 - branch perf/reader-font-buildwhen-load-font from upstream/dev e34af2750: lib diff = c73895501..62b8b87cc (applies cleanly); new test file test/text_book/view/text_book_reader_font_build_test.dart (harness of load-hidden test, only the 2 load-hidden2 tests)
 - Flutter 3.50.1 in ~/flutter; apt CI deps installing
 next: commit test (fail on dev) + fix, push wip; then build profile probe (wip/fix-load-hidden2 hidden_tabs_probe.dart) for dev / dev+font / dev+font+load-hidden, 5 runs each normal + 1 weak
+progress 11:40Z:
+- pushed perf/reader-font-buildwhen-load-font = wip/fix-load-font @ f14ef8c49 (test 0df85051a fails on dev Expected 0 Actual 1; passes on branch)
+- env: ~/probe/setup_linux_probe_env.sh (from perf/action-probe-btn) done; library v44 via fetch_real_library.sh
+- building profile probe (wip/fix-load-hidden2:hidden_tabs_probe.dart) in 3 worktrees: dev e34af2750, font f14ef8c49, font+load-hidden (diff 5d32e38bf..c73895501 lib applied on f14ef8c49)
+- run: htrun.sh from wip/fix-load-hidden2 with HT_NOMARK=1, 5 alternating runs normal + 1 weak each
+next: measurements, then VERDICT/BODY
