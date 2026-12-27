@@ -41,3 +41,4 @@ progress 2026-12-27T16:42:13Z:
 - BODY/VERDICT/LOADS drafts in container /root/out (will push prbody/load-pageshape-fix)
 - running: flutter test test/text_book -j 2 on branch (/root/base) and dev (/root/dev0); then probe of the final branch normal+weak 'ps back to columns'
 next: fill test counts + branch numbers, push prbody/load-pageshape-fix, done line
+heartbeat: 2026-12-27T16:44:49Z (loop)
