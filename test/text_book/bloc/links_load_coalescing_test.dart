@@ -26,8 +26,6 @@ class _Repository extends TextBookRepository {
   final calls = <({List<String>? targets, int start})>[];
   final gate = Completer<void>();
   bool failFirst = false;
-  bool failSecond = false;
-  Completer<void>? secondCallGate;
 
   @override
   Future<List<Link>> getBookLinksInRange(
@@ -41,10 +39,6 @@ class _Repository extends TextBookRepository {
     if (calls.length == 1) {
       await gate.future;
       if (failFirst) throw StateError('כשל בדיקה');
-    }
-    if (calls.length == 2) {
-      await secondCallGate?.future;
-      if (failSecond) throw StateError('כשל בדיקה אחרי חלון שמור');
     }
     return [
       for (final target in targets ?? [SeforimFixtureIds.rashiTitle])
@@ -283,26 +277,21 @@ void main() {
   }
 
   blocTest<TextBookBloc, TextBookState>(
-    'רענון מאולץ ממתין אינו נבלם במטמון לאחר כשל',
+    'רענון ממתין אינו נבלם במטמון לאחר כשל',
     build: createBloc,
     seed: loaded,
     act: (bloc) async {
-      repository.gate.complete();
+      repository.failFirst = true;
       bloc.add(workspace);
-      await _waitFor(
-        () => (bloc.state as TextBookLoaded).links.isNotEmpty,
-      );
-      repository.secondCallGate = Completer<void>();
-      repository.failSecond = true;
-      bloc.add(workspace);
-      await _waitFor(() => repository.calls.length == 2);
+      await _waitFor(() => repository.calls.length == 1);
       bloc.add(workspace);
       await _settle();
-      repository.secondCallGate!.complete();
-      await _waitFor(() => repository.calls.length == 3);
+      repository.gate.complete();
+      await _waitFor(() => repository.calls.length == 2);
+      await _waitFor(() => (bloc.state as TextBookLoaded).links.isNotEmpty);
       await _settle();
     },
-    verify: (_) => expect(repository.calls, hasLength(3)),
+    verify: (_) => expect(repository.calls, hasLength(2)),
   );
 
   blocTest<TextBookBloc, TextBookState>(

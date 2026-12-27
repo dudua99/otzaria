@@ -4023,11 +4023,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
     _linksWorkspaceId = event.workspaceId;
     _pageShapeTargets = event.pageShapeTargets;
     final currentState = state as TextBookLoaded;
-    _loadLinksInBackground(
-      currentState.book,
-      currentState.visibleIndices,
-      force: true,
-    );
+    _loadLinksInBackground(currentState.book, currentState.visibleIndices);
   }
 
   void _onLoadAllLinksForIndices(
