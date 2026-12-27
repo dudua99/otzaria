@@ -546,3 +546,6 @@ Still blocked (open PR heads 27.12, 56 open): link_anchor_* + commentary_print_m
 
 ## RUN T2 27.12 12:47Z (upstream/dev e34af2750 unchanged; 62 open PRs; blockers #7669 #8224 #3036 #8114 #8313 still open)
 Port: nothing. QA: ta6-g and ta13e-g claimed by T1 12:22Z; every other -g-qa READY. Audit: all 3056 *_test.dart on dev are in a ledger; #8213 re-reads done in every area. New open PRs #8334–#8339 touch no file of test/audit-ta6 / ta7 / ta10c. prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
+
+## RUN T2 27.12 15:47Z (upstream/dev 2eb9b4caa — 2 commits since e34af2750: CI / live semantic test only, no test/ change; blockers #7669 #8224 #3036 #8114 #8313 #8079 still open)
+Port: nothing. QA: only ta9c-g lacks a -qa, claimed by T1 15:22Z; ta4e-g NOT READY (T1, #6319). Audit: nothing new in ta6/ta7/ta10. No QUEUE CLOSE line. prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
