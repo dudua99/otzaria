@@ -15,7 +15,7 @@ heartbeat: 2026-12-27T15:03:16Z
 heartbeat: 2026-12-27T15:06:13Z
 - tests branch: 2595 passed / 0 failed (194 files, log on wip/fix-load-hidden3 load-hidden3-data/tests_branch.log); base 636ab8ad8 running
 - bundles built: /home/user/m/bundle-dev (636ab8ad8), /home/user/m/bundle-hh (branch). sanity dev run: font-size-up builds 37,260 = same as load-font dev
-next: after base tests: /home/user/m/runall.sh (5x alternating dev/hh + weak, ~25 min), then python3 /home/user/m/med.py; then prbody/load-hidden3-fix
 heartbeat: 2026-12-27T15:19:07Z
 heartbeat: 2026-12-27T15:34:10Z (loop)
 heartbeat: 2026-12-27T15:49:13Z (loop)
+done: prbody/load-hidden3-fix 47fc975 (READY; branch perf/hidden-tab-font-load-hidden3 @ b65417696, PR only after #8320 merged)
