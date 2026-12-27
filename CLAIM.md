@@ -13,3 +13,6 @@ interrupted: 2026-12-27T08:03:46Z 00-G stopped at its 3 h run budget (not a fail
 next: step 1-3 of REVIEW.md in wip/qa-load-hidden (real-app probe dev vs branch normal+weak, the per-book question, then prbody/load-hidden-qa)
 
 takeover: 2026-12-27T08:09:20Z from cf62dba by worker 00-C (resume step 1-3 of REVIEW.md in wip/qa-load-hidden)
+heartbeat: 2026-12-27T08:12:19Z 00-C
+done so far (00-C): env ready (Flutter 3.50.1 /opt/flutter, probe env /opt/otzaria-probe-env.sh via setup_linux_probe_env.sh of perf/action-probe-btn, library v44 at /root/.cache/otzaria-real-library/v44-20261218123905 verified); worktrees /home/user/dev (5d32e38bf) and /home/user/br (c73895501)
+next: pub get + prepare_native_build_dependencies in both, copy tool/perf_probe/hidden_tabs_probe.dart from wip/fix-load-hidden (+ first-frame font check), flutter build linux --profile -t tool/perf_probe/hidden_tabs_probe.dart in both, htrun.sh 5 interleaved normal + weak
