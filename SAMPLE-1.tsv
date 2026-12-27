@@ -1,0 +1,202 @@
+# seed 81664, pool: gate after rule A, 5 named commentators exempt (2,595 links); excludes sample200.txt, RANGE-HEADERS, MY-SAMPLE.tsv and the earlier samples here
+n	v44_link_id	comment	demoted_base	homes	label
+0	9294100	Rashi on Numbers 11:16:1	Numbers 11:14	[16]	reference
+1	6380725	Rashi on Jeremiah 27:16:1	Jeremiah 27:20	[16]	reference
+2	9196010	Gur Aryeh on Shemot 27:18:1	Exodus 27:12	[18]	reference
+3	7663665	Rashi on Daniel 11:9:1	Daniel 11:8	[9]	reference
+4	9226777	Gur Aryeh on Vayikra 11:8:1	Leviticus 11:7	[8]	reference
+5	8142290	Ibn Ezra on Genesis 46:10:1	Genesis 46:12	[10]	doubt
+6	9032721	Ibn Ezra on Exodus 22:26:3	Exodus 22:23	[26]	reference
+7	7687780	Ibn Ezra on Daniel 2:28:1	Daniel 2:11	[28]	reference
+8	8781596	Ibn Ezra on Leviticus 27:3:2	Leviticus 27:6	[3]	doubt
+9	7597346	Radak on I Chronicles 6:13:1	I Chronicles 6:18	[13]	reference
+10	9056912	Gur Aryeh on Shemot 22:6:1	Exodus 22:7	[6]	reference
+11	8781569	Ibn Ezra on Leviticus 27:2:2	Leviticus 27:12	[2]	doubt
+12	8312072	Gur Aryeh on Bereishit 4:3:1	Genesis 4:4	[3]	reference
+13	7583612	Radak on I Chronicles 3:5:2	I Chronicles 3:6-8	[5]	reference
+14	8123412	Rashi on II Chronicles 24:3:1	II Chronicles 24:22	[3]	reference
+15	7084081	Ibn Ezra on Genesis 1:31:1	Genesis 1:20	[31]	reference
+16	9031326	Rashbam on Exodus 22:26:1	Exodus 22:22	[26]	reference
+17	9092179	Ibn Ezra on Deuteronomy 31:15:1	Deuteronomy 31:23	[15]	doubt
+18	9350290	Rashi on Isaiah 40:6:2	Isaiah 40:9	[6]	doubt
+19	8799103	Gur Aryeh on Shemot 19:15:2	Exodus 19:11	[15]	reference
+20	7690231	Ibn Ezra on Daniel 2:27:1	Daniel 2:2	[27]	reference
+21	7952607	Radak on I Samuel 1:24:1	I Samuel 1:25	[24]	REAL HOME
+22	7971427	Sforno on Leviticus 22:21:1	Leviticus 22:22	[21]	REAL HOME
+23	7788688	Rashi on Daniel 8:14:1	Daniel 8:26	[14]	reference
+24	8799115	Gur Aryeh on Shemot 19:15:1	Exodus 19:11	[15]	reference
+25	7630721	Da'at Zekenim on Numbers 4:37:1	Numbers 4:18	[37]	reference
+26	7475678	Rashi on Genesis 28:20:3	Genesis 28:15	[20]	reference
+27	8920241	Rashi on Deuteronomy 26:16:2	Deuteronomy 26:10	[16]	reference
+28	8534884	Gur Aryeh on Shemot 12:43:1	Exodus 12:28	[43]	reference
+29	7120609	Gur Aryeh on Bereishit 1:29:1	Genesis 1:30	[29]	doubt
+30	9261085	Ibn Ezra on Deuteronomy 3:16:1	Deuteronomy 3:17	[16]	doubt
+31	9313991	Gur Aryeh on Shemot 30:33:1	Exodus 30:31	[33]	reference
+32	8146452	Radak on II Chronicles 30:2:2	II Chronicles 30:5	[2]	reference
+33	8786934	Gur Aryeh on Shemot 18:13:3	Exodus 18:27	[13]	reference
+34	7660126	Rashi on Job 32:21:1	Job 32:3	[21]	reference
+35	9423027	Sforno on Numbers 1:49:1	Numbers 1:2	[49]	reference
+36	8437366	Gur Aryeh on Bereishit 8:5:1	Genesis 8:4	[5]	reference
+37	7776764	Ibn Ezra on Genesis 34:14:1	Genesis 34:7	[14]	doubt
+38	9164807	Gur Aryeh on Bamidbar 7:3:1	Numbers 7:5	[3]	reference
+39	8144405	Radak on II Chronicles 30:2:1	II Chronicles 30:18	[2]	reference
+40	9398957	Rashbam on Exodus 34:28:1	Exodus 34:1	[28]	reference
+41	7389096	Gur Aryeh on Bereishit 26:2:2	Genesis 26:3	[2]	reference
+42	7511395	Gur Aryeh on Bereishit 29:27:4	Genesis 29:22	[27]	reference
+43	6145500	Gur Aryeh on Shemot 7:16:1	Exodus 7:26	[16]	reference
+44	9149251	Gur Aryeh on Bamidbar 1:2:1	Numbers 1:20-43	[2]	reference
+45	8458278	Gur Aryeh on Bereishit 9:23:2	Genesis 9:25	[23]	reference
+46	9496677	Metzudat Zion on Isaiah 57:19:2	Isaiah 57:20	[19]	reference
+47	9232309	Gur Aryeh on Vayikra 18:9:2	Leviticus 18:11	[9]	reference
+48	6785013	Haamek Davar on Genesis 13:5:1	Genesis 13:1	[5]	doubt
+49	9313401	Rashi on Isaiah 37:7:1	Isaiah 37:9	[7]	reference
+50	7811348	Gur Aryeh on Bereishit 36:2:2	Genesis 36:20	[2]	reference
+51	6329705	Rashi on Ezekiel 21:14:2	Ezekiel 21:16	[14]	reference
+52	9132824	Rashi on Psalms 144:7:1	Psalms 144:10	[7]	reference
+53	8784195	Ibn Ezra on Leviticus 8:34:1	Leviticus 8:2	[34]	reference
+54	6217812	Rashi on Numbers 35:23:3	Numbers 35:24	[23]	reference
+55	9091992	Rashi on Deuteronomy 31:7:1	Deuteronomy 31:23	[7]	reference
+56	6810637	Rashi on Genesis 14:24:1	Genesis 14:14	[24]	reference
+57	7674236	Gur Aryeh on Bereishit 31:49:1	Genesis 31:50	[49]	doubt
+58	7242158	Nachal Eshkol on Ruth 2:15:1	Ruth 2:5	[15]	doubt
+59	7735732	Ibn Ezra on Daniel 4:28:1	Daniel 4:31	[28]	reference
+60	9226798	Gur Aryeh on Vayikra 11:8:1	Leviticus 11:5	[8]	reference
+61	9137543	Sforno on Deuteronomy 32:31:2	Deuteronomy 32:27	[31]	reference
+62	7985238	David Zvi Hoffmann on Leviticus 4:16:1	Leviticus 4:8	[16]	reference
+63	6235342	Haamek Davar on Numbers 31:48:1	Numbers 31:54	[48]	reference
+64	8092986	Radak on II Chronicles 13:20:1	II Chronicles 13:15	[20]	reference
+65	7716128	Rashi on Zechariah 14:8:1	Zechariah 14:4	[8]	reference
+66	7545809	Radak on I Chronicles 25:2:1	I Chronicles 25:5	[2]	reference
+67	7649916	Rashi on Genesis 31:31:1	Genesis 31:26	[31]	reference
+68	9437121	Ibn Ezra on Exodus 35:15:1	Exodus 35:12	[15]	reference
+69	9272834	Rashbam on Exodus 2:16:1	Exodus 2:18	[16]	doubt
+70	9506230	Ibn Ezra on Exodus 40:2:1	Exodus 40:18	[2]	reference
+71	7585172	Radak on I Chronicles 4:18:3	I Chronicles 4:17	[18]	doubt
+72	11440798	David Zvi Hoffmann on Leviticus 6:2:1	Leviticus 6:5	[2]	doubt
+73	7932641	Gur Aryeh on Bereishit 39:10:1	Genesis 39:7	[10]	reference
+74	6121574	Gur Aryeh on Shemot 6:9:5	Exodus 6:5	[9]	reference
+75	9234482	Gur Aryeh on Vayikra 1:14:1	Leviticus 1:3	[14]	reference
+76	7588226	Rashi on Leviticus 14:28:1	Leviticus 14:17	[28]	reference
+77	6905293	Rashi on Genesis 17:5:1	Genesis 17:15	[5]	reference
+78	8439032	Rashi on II Samuel 23:39:1	II Samuel 23:24	[39]	reference
+79	6136012	Gur Aryeh on Shemot 7:22:2	Exodus 7:13	[22]	reference
+80	9273529	Gur Aryeh on Shemot 2:16:1	Exodus 2:19	[16]	reference
+81	7573940	Radak on I Chronicles 29:10:1	I Chronicles 29:9	[10]	reference
+82	6939792	Gur Aryeh on Bereishit 18:13:1	Genesis 18:12	[13]	reference
+83	6734696	Rashi on Genesis 11:8:1	Genesis 11:4	[8]	reference
+84	9251737	Haamek Davar on Exodus 29:14:1	Exodus 29:36	[14]	reference
+85	7516005	Sforno on Leviticus 11:2:1	Leviticus 11:45	[2]	reference
+86	6497388	Rashi on Ezekiel 40:6:1	Ezekiel 40:17	[6]	reference
+87	9446051	Ibn Ezra on Exodus 35:34:1	Exodus 35:35	[34]	REAL HOME
+88	8088390	Gur Aryeh on Bereishit 43:28:1	Genesis 43:26	[28]	reference
+89	7946148	David Zvi Hoffmann on Leviticus 20:21:3	Leviticus 20:17	[21]	reference
+90	11440771	David Zvi Hoffmann on Leviticus 5:22:3	Leviticus 5:4	[22]	reference
+91	7141914	Haamek Davar on Genesis 1:20:1	Genesis 1:7	[20]	reference
+92	7527249	Rashi on I Chronicles 1:1:1	I Chronicles 1:43	[1]	reference
+93	7825496	Sforno on Genesis 36:2:1	Genesis 36:9	[2]	REAL HOME
+94	7241952	Nachal Eshkol on Ruth 1:19:1	Ruth 1:20	[19]	REAL HOME
+95	9267788	Rashbam on Deuteronomy 3:24:1	Deuteronomy 3:23	[24]	reference
+96	6962596	Ibn Ezra on Genesis 18:21:2	Genesis 18:23-24	[21]	REAL HOME
+97	8152081	Radak on II Chronicles 32:30:1	II Chronicles 32:3	[30]	reference
+98	8778599	Ibn Ezra on Leviticus 23:10:1	Leviticus 23:9	[10]	reference
+99	7739645	Ibn Ezra on Daniel 4:18:1	Daniel 4:9	[18]	reference
+100	9380822	Rashi on Psalms 80:20:1	Psalms 80:4	[20]	reference
+101	8230526	Rashi on II Kings 17:1:1	II Kings 17:4	[1]	reference
+102	9228665	Gur Aryeh on Vayikra 13:6:1	Leviticus 13:7	[6]	reference
+103	8322710	Rashi on II Kings 7:17:1	II Kings 7:2	[17]	reference
+104	7743007	Ibn Ezra on Genesis 33:20:2	Genesis 33:17	[20]	reference
+105	9234488	Gur Aryeh on Vayikra 1:14:1	Leviticus 1:10	[14]	reference
+106	7255297	Ibn Ezra on Genesis 23:17:1	Genesis 23:4	[17]	reference
+107	7815402	Rashi on Genesis 36:12:1	Genesis 36:29	[12]	reference
+108	9186824	Sforno on Exodus 26:29:1	Exodus 26:28	[29]	doubt
+109	9211769	Rashi on Exodus 27:5:1	Exodus 27:8	[5]	reference
+110	8048194	Haamek Davar on Genesis 41:24:1	Genesis 41:8	[24]	reference
+111	7802306	Rashi on Nehemiah 9:2:1	Nehemiah 9:13	[2]	reference
+112	7575626	Radak on I Chronicles 2:25:1	I Chronicles 2:18-20	[25]	reference
+113	9122031	Rashbam on Exodus 24:1:3	Exodus 24:15-16	[1]	doubt
+114	7627346	Rashi on Leviticus 15:3:2	Leviticus 15:14	[3]	reference
+115	7092927	Rashi on Genesis 1:22:1	Genesis 1:25	[22]	reference
+116	7547813	Radak on I Chronicles 26:15:1	I Chronicles 26:17-18	[15]	REAL HOME
+117	9449897	Rashi on Numbers 22:26:1	Numbers 22:23	[26]	reference
+118	9230808	Gur Aryeh on Vayikra 16:13:2	Leviticus 16:2	[13]	reference
+119	8436485	Ibn Ezra on Deuteronomy 11:6:3	Deuteronomy 11:7	[6]	doubt
+120	8460617	Haamek Davar on Exodus 10:12:3	Exodus 10:15	[12]	reference
+121	7606855	Da'at Zekenim on Exodus 33:15:2	Exodus 33:3	[15]	reference
+122	7627805	Rashi on I Kings 11:15:1	I Kings 11:17	[15]	doubt
+123	8111901	Gur Aryeh on Bereishit 44:29:2	Genesis 44:27	[29]	reference
+124	8778674	Ibn Ezra on Leviticus 23:11:1	Leviticus 23:14	[11]	reference
+125	6972681	Ibn Ezra on Genesis 18:13:2	Genesis 18:3	[13]	reference
+126	11440188	David Zvi Hoffmann on Leviticus 19:33:1	Leviticus 19:18	[33]	reference
+127	7587268	Radak on I Chronicles 4:22:1	I Chronicles 4:23	[22]	reference
+128	9105706	Rashi on Isaiah 14:19:5	Isaiah 14:25	[19]	reference
+129	8715405	Rashi on Exodus 16:20:3	Exodus 16:24	[20]	reference
+130	7546543	Radak on I Chronicles 25:1:2	I Chronicles 25:9	[1]	reference
+131	8205573	Rashi on Leviticus 2:4:1	Leviticus 2:1	[4]	reference
+132	9163270	Gur Aryeh on Shemot 25:2:4	Exodus 25:3	[2]	reference
+133	9419148	Rashbam on Exodus 34:10:1	Exodus 34:35	[10]	reference
+134	8662204	Rashi on Deuteronomy 19:15:1	Deuteronomy 19:16	[15]	reference
+135	9164415	Gur Aryeh on Bamidbar 7:12:2	Numbers 7:17	[12]	doubt
+136	9221570	Gur Aryeh on Shemot 28:40:2	Exodus 28:2	[40]	reference
+137	9162062	Gur Aryeh on Bamidbar 4:22:1	Numbers 4:23	[22]	reference
+138	7867555	Rashbam on Genesis 37:23:1	Genesis 37:33	[23]	reference
+139	6600274	Rashi on Ezra 10:20:1	Ezra 10:23	[20]	reference
+140	7803974	Gur Aryeh on Bereishit 35:8:1	Genesis 35:9	[8]	reference
+141	6157775	Rashi on Numbers 30:15:1	Numbers 30:13	[15]	reference
+142	6724811	Rashi on Genesis 11:32:1	Genesis 11:26	[32]	reference
+143	7253003	Rashbam on Genesis 23:18:1	Genesis 23:20	[18]	REAL HOME
+144	8998579	Sforno on Deuteronomy 28:14:1	Deuteronomy 28:63	[14]	reference
+145	7556281	Rashi on Leviticus 13:37:1	Leviticus 13:30	[37]	reference
+146	6230074	Haamek Davar on Numbers 23:30:1	Numbers 23:2	[30]	reference
+147	9225734	Gur Aryeh on Vayikra 11:26:2	Leviticus 11:39	[26]	doubt
+148	9544334	Rashi on Isaiah 62:9:1	Isaiah 62:8	[9]	reference
+149	6118154	Rashi on Numbers 27:1:1	Numbers 27:4	[1]	reference
+150	8148936	Haamek Davar on Genesis 46:8:1	Genesis 46:26	[8]	reference
+151	9433019	Sforno on Numbers 20:8:1	Numbers 20:24	[8]	reference
+152	7543801	Radak on I Chronicles 24:3:1	I Chronicles 24:6	[3]	reference
+153	6858946	Radak on Genesis 15:17:4	Genesis 15:18	[17]	doubt
+154	8101521	Ibn Ezra on Genesis 44:5:1	Genesis 44:15	[5]	reference
+155	9228750	Gur Aryeh on Vayikra 13:8:1	Leviticus 13:6	[8]	reference
+156	7383627	Rashi on Hosea 10:12:1	Hosea 10:13	[12]	reference
+157	8772822	Ibn Ezra on Leviticus 18:18:1	Leviticus 18:27	[18]	reference
+158	9224374	Gur Aryeh on Vayikra 10:14:1	Leviticus 10:13	[14]	reference
+159	7084050	Ibn Ezra on Genesis 1:11:1	Genesis 1:20	[11]	reference
+160	8006283	Gur Aryeh on Bereishit 40:5:1	Genesis 40:9	[5]	reference
+161	6994613	Gur Aryeh on Bereishit 19:22:1	Genesis 19:13	[22]	reference
+162	9227734	Gur Aryeh on Vayikra 13:2:1	Leviticus 13:4	[2]	reference
+163	7160247	Rashi on Genesis 20:11:1	Genesis 20:2	[11]	reference
+164	9160173	Gur Aryeh on Bamidbar 32:38:2	Numbers 32:37	[38]	reference
+165	8939660	Rashbam on Deuteronomy 26:11:1	Deuteronomy 26:2	[11]	REAL HOME
+166	6660121	Ezra ben Solomon on Song of Songs 7:6:2	Song of Songs 7:8	[6]	REAL HOME
+167	9226539	Gur Aryeh on Vayikra 11:41:1	Leviticus 11:42	[41]	reference
+168	8163363	Ibn Ezra on Genesis 47:19:2	Genesis 47:14	[19]	reference
+169	6533832	Chomat Anakh on Song of Songs 5:2:1	Song of Songs 5:3	[2]	doubt
+170	9256121	Gur Aryeh on Shemot 29:43:1	Exodus 29:42	[43]	reference
+171	8997794	Ibn Ezra on Exodus 21:8:1	Exodus 21:37	[8]	reference
+172	9223731	Rashi on Exodus 28:4:2	Exodus 28:27	[4]	reference
+173	9273719	Gur Aryeh on Shemot 2:20:1	Exodus 2:19	[20]	reference
+174	8879398	Gur Aryeh on Shemot 20:8:1	Exodus 20:11	[8]	reference
+175	8643643	Rashi on Deuteronomy 18:22:1	Deuteronomy 18:15	[22]	reference
+176	8033847	Sforno on Leviticus 23:39:1	Leviticus 23:37	[39]	reference
+177	7055114	Ibn Ezra on Genesis 1:9:1	Genesis 1:10	[9]	reference
+178	8192255	Ibn Ezra on Genesis 48:13:1	Genesis 48:10	[13]	reference
+179	6237081	Haamek Davar on Numbers 35:12:1	Numbers 35:24	[12]	reference
+180	7613882	Rashi on Genesis 30:27:1	Genesis 30:24	[27]	reference
+181	8848854	Ibn Ezra on Psalms 3:8:2	Psalms 3:9	[8]	REAL HOME
+182	7857637	Rashbam on Genesis 37:2:2	Genesis 37:26-27	[2]	reference
+183	8796030	Ibn Ezra on Numbers 15:3:1	Numbers 15:8	[3]	reference
+184	9247706	Gur Aryeh on Vayikra 4:20:1	Leviticus 4:19	[20]	reference
+185	8990281	Ibn Ezra on Exodus 21:31:1	Exodus 21:32	[31]	reference
+186	9240244	Rashi on Exodus 29:24:1	Exodus 29:10	[24]	reference
+187	6811315	Rashi on Genesis 14:24:1	Genesis 14:15	[24]	reference
+188	7894495	Ibn Ezra on Genesis 38:1:1	Genesis 38:16	[1]	reference
+189	9313785	Sforno on Numbers 12:6:1	Numbers 12:2	[6]	reference
+190	9286560	Rashi on Psalms 46:4:2	Psalms 46:2	[4]	reference
+191	8799976	Ibn Ezra on Numbers 20:8:1	Numbers 20:13	[8]	reference
+192	9455749	Rashi on Exodus 38:7:2	Exodus 38:1	[7]	reference
+193	7568304	Ibn Ezra on Genesis 2:14:1	Genesis 2:3	[14]	reference
+194	9252468	Gur Aryeh on Vayikra 8:28:2	Leviticus 8:21	[28]	reference
+195	8861561	Rashbam on Exodus 1:1:1	Exodus 1:3	[1]	reference
+196	8881795	Ibn Ezra on Exodus 20:1:1	Exodus 20:12	[1]	reference
+197	9057052	Rashi on Exodus 22:8:3	Exodus 22:7	[8]	reference
+198	7575535	Radak on I Chronicles 2:42:2	I Chronicles 2:18	[42]	REAL HOME
+199	6180909	Rashi on Isaiah 8:21:1	Isaiah 8:11	[21]	reference

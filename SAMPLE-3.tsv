@@ -1,0 +1,202 @@
+# seed 81666, pool: final gate before Kitzur Ba'al HaTurim (665 links); excludes sample200.txt, RANGE-HEADERS, MY-SAMPLE.tsv and the earlier samples here
+n	v44_link_id	comment	demoted_base	homes	label
+0	8422061	Gur Aryeh on Bereishit 8:6:1	Genesis 8:11	[6]	reference
+1	9227015	Gur Aryeh on Vayikra 12:2:3	Leviticus 12:5	[2]	reference
+2	9231993	Gur Aryeh on Vayikra 18:15:1	Leviticus 18:11	[15]	reference
+3	8456092	Gur Aryeh on Devarim 12:20:1	Deuteronomy 12:21	[20]	reference
+4	9173247	Gur Aryeh on Shemot 25:2:5	Exodus 25:7	[2]	reference
+5	9159579	Gur Aryeh on Bamidbar 31:43:1	Numbers 31:47	[43]	reference
+6	7118144	Gur Aryeh on Bereishit 1:1:8	Genesis 1:3	[1]	reference
+7	7159203	Gur Aryeh on Bereishit 20:17:1	Genesis 20:18	[17]	reference
+8	9226959	Gur Aryeh on Vayikra 12:2:2	Leviticus 12:5	[2]	reference
+9	7982713	Metzudat David on I Samuel 23:6:2	I Samuel 23:2	[6]	reference
+10	8444397	Gur Aryeh on Bereishit 9:11:1	Genesis 9:12	[11]	reference
+11	9242787	Gur Aryeh on Vayikra 24:7:1	Leviticus 24:6	[7]	reference
+12	7996448	Minchat Shai on Joshua 6:17:1	Joshua 6:1	[17]	reference
+13	9427015	Gur Aryeh on Devarim 8:4:2	Deuteronomy 8:3	[4]	reference
+14	9241663	Gur Aryeh on Vayikra 23:17:3	Leviticus 23:16	[17]	reference
+15	8569000	Gur Aryeh on Devarim 15:9:1	Deuteronomy 15:8	[9]	reference
+16	8474655	Gur Aryeh on Shemot 10:1:1	Exodus 10:3	[1]	reference
+17	6416753	Malbim Beur Hamilot on Ezekiel 30:16:1	Ezekiel 30:6	[16]	reference
+18	8171692	Gur Aryeh on Bereishit 47:24:1	Genesis 47:26	[24]	reference
+19	9230574	Gur Aryeh on Vayikra 15:32:1	Leviticus 15:33	[32]	reference
+20	9280240	Gur Aryeh on Devarim 3:12:1	Deuteronomy 3:8	[12]	reference
+21	7493638	Gur Aryeh on Bereishit 28:10:1	Genesis 28:5	[10]	reference
+22	9268523	Gur Aryeh on Shemot 2:14:1	Exodus 2:13	[14]	reference
+23	8061313	Metzudat David on Judges 18:28:5	Judges 18:27	[28]	reference
+24	8955666	Gur Aryeh on Devarim 27:12:2	Deuteronomy 27:14	[12]	reference
+25	9195893	Gur Aryeh on Shemot 27:18:1	Exodus 27:11	[18]	reference
+26	9145637	Gur Aryeh on Bamidbar 16:15:1	Numbers 16:2	[15]	reference
+27	8501107	Gur Aryeh on Shemot 12:7:2	Exodus 12:13	[7]	reference
+28	7024144	Gur Aryeh on Bereishit 19:18:1	Genesis 19:7	[18]	reference
+29	6736030	Gur Aryeh on Bereishit 11:7:1	Genesis 11:4	[7]	reference
+30	9229111	Gur Aryeh on Shemot 28:40:2	Exodus 28:35	[40]	reference
+31	6395167	Malbim Beur Hamilot on Ezekiel 27:26:1	Ezekiel 27:8	[26]	reference
+32	9531450	Gur Aryeh on Shemot 4:9:1	Exodus 4:4	[9]	reference
+33	9196977	Metzudat David on Psalms 18:51:1	Psalms 18:50	[51]	doubt
+34	9160073	Gur Aryeh on Bamidbar 32:32:1	Numbers 32:19	[32]	reference
+35	8431921	Gur Aryeh on Devarim 11:26:1	Deuteronomy 11:29	[26]	reference
+36	6970663	Gur Aryeh on Bereishit 18:32:1	Genesis 18:28	[32]	reference
+37	8712532	Gur Aryeh on Devarim 20:10:1	Deuteronomy 20:13	[10]	reference
+38	9196651	Gur Aryeh on Shemot 27:18:1	Exodus 27:16	[18]	reference
+39	9380917	Gur Aryeh on Shemot 33:15:1	Exodus 33:14	[15]	reference
+40	6957620	Gur Aryeh on Bereishit 18:22:2	Genesis 18:20	[22]	reference
+41	9160840	Gur Aryeh on Bamidbar 35:23:1	Numbers 35:22	[23]	reference
+42	7858671	Gur Aryeh on Bereishit 37:28:1	Genesis 37:27	[28]	reference
+43	14161489	Gur Aryeh on Vayikra 7:26:2	Leviticus 7:27	[26]	reference
+44	9248391	Gur Aryeh on Vayikra 5:13:1	Leviticus 5:4	[13]	reference
+45	14151282	Gur Aryeh on Devarim 11:18:1	Deuteronomy 11:21	[18]	reference
+46	6116854	Gur Aryeh on Shemot 6:28:1	Exodus 6:29	[28]	doubt
+47	8531995	Gur Aryeh on Shemot 12:6:2	Exodus 12:26	[6]	reference
+48	8975479	Gur Aryeh on Devarim 28:6:1	Deuteronomy 28:19	[6]	reference
+49	9242723	Gur Aryeh on Vayikra 24:6:2	Leviticus 24:4	[6]	reference
+50	8363744	Gur Aryeh on Bereishit 6:16:2	Genesis 6:15	[16]	reference
+51	9228875	Gur Aryeh on Vayikra 14:10:1	Leviticus 14:19	[10]	reference
+52	9231793	Gur Aryeh on Vayikra 17:3:1	Leviticus 17:4	[3]	reference
+53	7536314	Gur Aryeh on Bereishit 2:14:1	Genesis 2:13	[14]	reference
+54	8183889	Gur Aryeh on Bereishit 47:29:5	Genesis 47:30	[29]	reference
+55	9152434	Gur Aryeh on Bamidbar 22:10:1	Numbers 22:16	[10]	reference
+56	9038235	Gur Aryeh on Devarim 2:9:1	Deuteronomy 2:19	[9]	reference
+57	9225495	Gur Aryeh on Vayikra 11:1:3	Leviticus 11:29	[1]	reference
+58	9241493	Gur Aryeh on Vayikra 23:16:1	Leviticus 23:15	[16]	reference
+59	9168973	Gur Aryeh on Shemot 25:39:1	Exodus 25:38	[39]	reference
+60	8506465	Gur Aryeh on Shemot 12:18:1	Exodus 12:15	[18]	reference
+61	7988316	David Zvi Hoffmann on Leviticus 5:21:1	Leviticus 5:4	[21]	reference
+62	9353732	Gur Aryeh on Devarim 5:12:1	Deuteronomy 5:8	[12]	reference
+63	7294290	Gur Aryeh on Bereishit 24:17:1	Genesis 24:43	[17]	reference
+64	9248368	Gur Aryeh on Vayikra 5:13:1	Leviticus 5:11	[13]	reference
+65	7377781	Gur Aryeh on Bereishit 26:20:1	Genesis 26:19	[20]	reference
+66	7894518	Gur Aryeh on Bereishit 38:15:1	Genesis 38:16	[15]	reference
+67	8530075	Gur Aryeh on Shemot 12:22:1	Exodus 12:23	[22]	reference
+68	8989236	Gur Aryeh on Devarim 28:47:1	Deuteronomy 28:48	[47]	reference
+69	8006288	Gur Aryeh on Bereishit 40:10:1	Genesis 40:9	[10]	reference
+70	7482869	Gur Aryeh on Bereishit 28:17:1	Genesis 28:19	[17]	reference
+71	8496700	Gur Aryeh on Shemot 12:43:1	Exodus 12:11	[43]	reference
+72	8070212	Gur Aryeh on Bereishit 42:38:1	Genesis 42:37	[38]	reference
+73	6890563	Kitzur Ba'al HaTurim on Genesis 16:7:1	Genesis 16:8	[7]	reference
+74	9247553	Gur Aryeh on Vayikra 4:12:1	Leviticus 4:21	[12]	reference
+75	8461652	Gur Aryeh on Devarim 12:27:2	Deuteronomy 12:26	[27]	reference
+76	8186478	Gur Aryeh on Bereishit 47:11:1	Genesis 47:4	[11]	reference
+77	8424600	Gur Aryeh on Bereishit 8:5:2	Genesis 8:14	[5]	reference
+78	7534586	Gur Aryeh on Bereishit 2:14:1	Genesis 2:11	[14]	reference
+79	9141269	Gur Aryeh on Bamidbar 11:22:1	Numbers 11:23	[22]	reference
+80	9249010	Gur Aryeh on Vayikra 5:2:1	Leviticus 5:3	[2]	reference
+81	8023123	Gur Aryeh on Bereishit 41:50:1	Genesis 41:30	[50]	reference
+82	9319976	Gur Aryeh on Devarim 4:45:1	Deuteronomy 4:46	[45]	reference
+83	9227614	Gur Aryeh on Vayikra 13:18:3	Leviticus 13:19	[18]	reference
+84	6123528	Gur Aryeh on Shemot 6:2:3	Exodus 6:6	[2]	reference
+85	7280822	Malbim Beur Hamilot on Proverbs 1:30:1	Proverbs 1:25	[30]	reference
+86	9091522	Gur Aryeh on Devarim 31:6:2	Deuteronomy 31:22	[6]	reference
+87	9528018	Gur Aryeh on Shemot 4:26:1	Exodus 4:25	[26]	reference
+88	8413645	Gur Aryeh on Devarim 11:14:1	Deuteronomy 11:22	[14]	reference
+89	6168451	Gur Aryeh on Shemot 8:5:2	Exodus 8:26	[5]	reference
+90	7908261	Metzudat David on Joshua 15:25:1	Joshua 15:23	[25]	reference
+91	9154082	Gur Aryeh on Bamidbar 23:23:1	Numbers 23:21	[23]	reference
+92	7985037	David Zvi Hoffmann on Leviticus 4:13:5	Leviticus 4:3	[13]	reference
+93	9142630	Gur Aryeh on Bamidbar 13:2:1	Numbers 13:1	[2]	reference
+94	7182002	Gur Aryeh on Bereishit 21:14:3	Genesis 21:19	[14]	reference
+95	9157374	Gur Aryeh on Bamidbar 28:15:3	Numbers 28:11	[15]	reference
+96	7333180	Gur Aryeh on Bereishit 25:19:1	Genesis 25:21	[19]	reference
+97	9386588	Gur Aryeh on Shemot 33:12:1	Exodus 33:2	[12]	reference
+98	9243384	Gur Aryeh on Vayikra 25:26:1	Leviticus 25:25	[26]	reference
+99	7910871	Gur Aryeh on Bereishit 38:8:1	Genesis 38:9	[8]	reference
+100	9245589	Gur Aryeh on Vayikra 27:27:1	Leviticus 27:10	[27]	reference
+101	9225689	Gur Aryeh on Vayikra 11:26:1	Leviticus 11:4	[26]	reference
+102	9167286	Gur Aryeh on Shemot 25:31:2	Exodus 25:33	[31]	reference
+103	9522052	Gur Aryeh on Shemot 4:18:1	Exodus 4:19	[18]	reference
+104	6802858	Gur Aryeh on Bereishit 13:7:2	Genesis 13:9	[7]	reference
+105	9225349	Gur Aryeh on Vayikra 11:12:1	Leviticus 11:10	[12]	reference
+106	9224364	Gur Aryeh on Vayikra 10:14:1	Leviticus 10:12	[14]	reference
+107	7930782	David Zvi Hoffmann on Leviticus 16:4:1	Leviticus 16:12	[4]	reference
+108	9142723	Gur Aryeh on Bamidbar 13:2:3	Numbers 13:18	[2]	reference
+109	9253145	Gur Aryeh on Vayikra 9:23:1	Leviticus 9:24	[23]	reference
+110	8767426	Gur Aryeh on Devarim 22:8:1	Deuteronomy 22:12	[8]	reference
+111	9159291	Gur Aryeh on Bamidbar 31:26:1	Numbers 31:27	[26]	reference
+112	9247912	Gur Aryeh on Vayikra 4:26:1	Leviticus 4:23	[26]	reference
+113	9243286	Gur Aryeh on Vayikra 25:24:2	Leviticus 25:26	[24]	reference
+114	8024827	Gur Aryeh on Bereishit 41:8:4	Genesis 41:33	[8]	reference
+115	7833961	Gur Aryeh on Bereishit 37:10:1	Genesis 37:11	[10]	reference
+116	9164425	Gur Aryeh on Bamidbar 7:12:2	Numbers 7:18	[12]	reference
+117	7428887	Gur Aryeh on Bereishit 27:19:1	Genesis 27:32	[19]	reference
+118	8655155	Gur Aryeh on Devarim 18:6:1	Deuteronomy 18:8	[6]	reference
+119	7839358	Gur Aryeh on Bereishit 37:15:1	Genesis 37:16	[15]	reference
+120	7286857	Gur Aryeh on Bereishit 24:8:1	Genesis 24:3	[8]	reference
+121	8819639	Gur Aryeh on Shemot 19:23:1	Exodus 19:24	[23]	reference
+122	8121682	Gur Aryeh on Bereishit 45:12:1	Genesis 45:13	[12]	reference
+123	9251335	Gur Aryeh on Vayikra 7:1:1	Leviticus 7:6	[1]	reference
+124	9158089	Gur Aryeh on Bamidbar 30:11:1	Numbers 30:10	[11]	reference
+125	9227887	Gur Aryeh on Vayikra 13:32:1	Leviticus 13:28	[32]	reference
+126	14176949	Metzudat David on Joshua 19:18:1	Joshua 19:16	[18]	reference
+127	8515529	Gur Aryeh on Shemot 12:49:1	Exodus 12:19	[49]	reference
+128	6888430	Kitzur Ba'al HaTurim on Genesis 16:4:1	Genesis 16:5	[4]	reference
+129	9175531	Gur Aryeh on Devarim 32:21:1	Deuteronomy 32:8	[21]	reference
+130	8617798	Gur Aryeh on Shemot 14:15:3	Exodus 14:11	[15]	reference
+131	8019030	Gur Aryeh on Bereishit 41:4:1	Genesis 41:21	[4]	reference
+132	9241824	Gur Aryeh on Vayikra 23:20:1	Leviticus 23:19	[20]	reference
+133	13413570	Malbim Beur Hamilot on Proverbs 14:15:2	Proverbs 14:8	[15]	reference
+134	6106109	Kitzur Ba'al HaTurim on Exodus 6:3:1	Exodus 6:2	[3]	doubt
+135	7145949	Torah Temimah on Lamentations 1:18:2	Lamentations 1:1	[18]	reference
+136	9226450	Gur Aryeh on Vayikra 11:40:4	Leviticus 11:39	[40]	reference
+137	9535606	Malbim Beur Hamilot on Isaiah 60:1:1	Isaiah 60:3	[1]	reference
+138	9229634	Gur Aryeh on Vayikra 14:43:2	Leviticus 14:39	[43]	reference
+139	9140563	Gur Aryeh on Bamidbar 10:35:1	Numbers 10:33	[35]	reference
+140	9225563	Gur Aryeh on Vayikra 11:23:1	Leviticus 11:20	[23]	reference
+141	11440280	David Zvi Hoffmann on Leviticus 21:15:1	Leviticus 21:14	[15]	reference
+142	9075598	Gur Aryeh on Devarim 31:12:1	Deuteronomy 31:10	[12]	reference
+143	8662374	Gur Aryeh on Shemot 15:2:1	Exodus 15:13	[2]	reference
+144	14173157	Ralbag on I Chronicles 12:34:1	I Chronicles 12:38	[34]	doubt
+145	7992524	David Zvi Hoffmann on Leviticus 7:33:1	Leviticus 7:8	[33]	reference
+146	8371259	Kitzur Ba'al HaTurim on Genesis 6:19:1	Genesis 6:20	[19]	REAL HOME
+147	9157577	Gur Aryeh on Bamidbar 28:31:1	Numbers 28:30	[31]	reference
+148	8103973	Gur Aryeh on Bereishit 44:10:1	Genesis 44:17	[10]	reference
+149	9262925	Kitzur Ba'al HaTurim on Deuteronomy 3:23:1	Deuteronomy 3:22	[23]	reference
+150	9155893	Gur Aryeh on Bamidbar 26:13:3	Numbers 26:58	[13]	reference
+151	8728126	Gur Aryeh on Shemot 16:4:2	Exodus 16:32	[4]	reference
+152	9145615	Gur Aryeh on Bamidbar 16:15:1	Numbers 16:1	[15]	reference
+153	8956287	Gur Aryeh on Shemot 21:9:1	Exodus 21:11	[9]	reference
+154	6647715	Metzudat Zion on Ecclesiastes 1:1:1	Ecclesiastes 1:13	[1]	reference
+155	7955741	Metzudat David on I Samuel 1:9:2	I Samuel 1:7	[9]	reference
+156	9228811	Gur Aryeh on Vayikra 13:8:2	Leviticus 13:6	[8]	reference
+157	9360827	Gur Aryeh on Shemot 32:29:2	Exodus 32:28	[29]	reference
+158	8501119	Gur Aryeh on Shemot 12:12:6	Exodus 12:13	[12]	reference
+159	9230581	Gur Aryeh on Vayikra 15:32:1	Leviticus 15:20-22	[32]	reference
+160	9160106	Gur Aryeh on Bamidbar 32:36:1	Numbers 32:34	[36]	doubt
+161	9481089	Gur Aryeh on Shemot 3:14:1	Exodus 3:13	[14]	reference
+162	9145296	Gur Aryeh on Bamidbar 15:5:1	Numbers 15:9	[5]	reference
+163	9314024	Gur Aryeh on Shemot 30:13:1	Exodus 30:31	[13]	reference
+164	7940129	Gur Aryeh on Bereishit 3:7:1	Genesis 3:10	[7]	reference
+165	8704775	Gur Aryeh on Shemot 16:7:1	Exodus 16:10	[7]	reference
+166	9245599	Gur Aryeh on Vayikra 27:27:1	Leviticus 27:11	[27]	reference
+167	9196806	Gur Aryeh on Shemot 27:18:2	Exodus 27:17	[18]	reference
+168	7292506	Gur Aryeh on Bereishit 24:8:1	Genesis 24:4	[8]	reference
+169	9160290	Gur Aryeh on Bamidbar 33:1:2	Numbers 33:18	[1]	reference
+170	7868633	Ohr Chadash 1:2:20	Esther 1:3	[2]	doubt
+171	8661247	Gur Aryeh on Shemot 15:5:1	Exodus 15:12	[5]	reference
+172	8259126	Ralbag on II Kings 22:2:1	II Kings 22:19	[2]	reference
+173	9155938	Gur Aryeh on Bamidbar 26:24:1	Numbers 26:21	[24]	reference
+174	9161503	Gur Aryeh on Bamidbar 3:29:1	Numbers 3:35	[29]	reference
+175	8697977	Gur Aryeh on Devarim 1:1:3	Deuteronomy 1:3	[1]	reference
+176	8475648	Gur Aryeh on Devarim 12:4:2	Deuteronomy 12:5	[4]	reference
+177	9225392	Gur Aryeh on Vayikra 11:13:1	Leviticus 11:42	[13]	reference
+178	6137582	Gur Aryeh on Shemot 7:14:1	Exodus 7:15	[14]	reference
+179	7687743	Gur Aryeh on Bereishit 32:11:1	Genesis 32:12	[11]	reference
+180	9144464	Gur Aryeh on Devarim 32:42:1	Deuteronomy 32:32	[42]	reference
+181	9238793	Gur Aryeh on Vayikra 20:5:1	Leviticus 20:3	[5]	reference
+182	8843156	Gur Aryeh on Devarim 23:4:1	Deuteronomy 23:9	[4]	reference
+183	9140907	Gur Aryeh on Bamidbar 11:10:1	Numbers 11:5	[10]	reference
+184	7150867	Gur Aryeh on Bereishit 20:12:1	Genesis 20:11	[12]	reference
+185	9245104	Gur Aryeh on Devarim 34:12:2	Deuteronomy 34:11	[12]	reference
+186	9196000	Gur Aryeh on Shemot 27:10:2	Exodus 27:12	[10]	reference
+187	7900246	Gur Aryeh on Bereishit 38:15:1	Genesis 38:24	[15]	reference
+188	8539728	Gur Aryeh on Devarim 14:7:1	Deuteronomy 14:6	[7]	reference
+189	7855562	Gur Aryeh on Bereishit 37:28:1	Genesis 37:25	[28]	reference
+190	7973239	Minchat Shai on Esther 9:27:1	Esther 9:23	[27]	reference
+191	9230331	Gur Aryeh on Vayikra 15:23:1	Leviticus 15:21	[23]	reference
+192	8424585	Gur Aryeh on Bereishit 8:13:1	Genesis 8:14	[13]	reference
+193	9124849	Gur Aryeh on Shemot 24:16:2	Exodus 24:18	[16]	reference
+194	7783574	Ralbag on Nehemiah 12:17:1	Nehemiah 12:5	[17]	reference
+195	7892399	Metzudat David on Joshua 12:9:1	Joshua 12:7	[9]	reference
+196	8817821	Gur Aryeh on Shemot 19:24:1	Exodus 19:21-22	[24]	reference
+197	7118158	Gur Aryeh on Bereishit 1:14:1	Genesis 1:3	[14]	reference
+198	8422852	Gur Aryeh on Bereishit 8:6:1	Genesis 8:12	[6]	reference
+199	7883959	Gur Aryeh on Bereishit 37:10:1	Genesis 37:9	[10]	reference
