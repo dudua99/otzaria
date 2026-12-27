@@ -14,3 +14,5 @@ progress 11:40Z:
 - building profile probe (wip/fix-load-hidden2:hidden_tabs_probe.dart) in 3 worktrees: dev e34af2750, font f14ef8c49, font+load-hidden (diff 5d32e38bf..c73895501 lib applied on f14ef8c49)
 - run: htrun.sh from wip/fix-load-hidden2 with HT_NOMARK=1, 5 alternating runs normal + 1 weak each
 next: measurements, then VERDICT/BODY
+progress 11:25Z: tests branch 41 files (importers of text_book_screen/reading_screen) 654 passed 0 failed. Measuring now: /home/user/m/runall.sh (dev/font/fh x5 + weak x1, ~40 min); bundles /home/user/m/bundle-{dev,font,fh}; summary /home/user/m/med.py
+next: base test run on dev worktree ~/wt-dev after the measurement; then VERDICT/BODY
