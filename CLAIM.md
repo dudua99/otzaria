@@ -14,3 +14,4 @@ done so far: profile build with probe at /home/user/build (dev e34af2750 + probe
 running: probe/batch.sh (5x normal none/acr,ara/fonts + 5x weak none), ~35 min, log /home/user/probe/batch.log
 next: analyse runs/*/probe.json + mem.json; decide per thresholds (25 ms weak UI / 20 MB kept)
 heartbeat: 2026-12-27T13:15:55Z (loop)
+done: prbody/load-startup2-fix 2d6e16f (SCOUT DONE, all three below the rule) 2026-12-27T13:30:31Z
