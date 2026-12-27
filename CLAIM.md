@@ -4,9 +4,12 @@ worker: 00-W2
 what: queue item re8253c per notes (see QUEUE.md row)
 instructions: FIX.md + notes/re8253c.md + WORKER.md
 base branch: fix/page-shape-initial-links-8176-v3 @ e74bf35cb; harness wip/fix-re8253b @ 1c3ed9988
-wip: wip/fix-re8253c b28230362 (on top of e74bf35cb)
+wip: wip/fix-re8253c 1640697902 (on top of e74bf35cb)
 done so far:
 - 02:00Z env ready (Flutter 3.50.1, WPE sdk+sonames, library v41 db+index sha256 ok)
 - A committed e0a7b4edf (+test), B committed b28230362 (+test); test files pass
 - dev profile build at /tmp/w/dev (29ee380c6); harness = wip/fix-re8253b re8253b_perf_test.dart, run: bash run.sh <dir> <phase> 6
-next: step C (columns content after first painted main-text frame), then measurement series (dev / e74bf35cb / A / A+B / A+B+C)
+- C committed dbff7b4adc + 1640697902 (LoadingIndicator, ui_lint clean); test fix for book_sort_order_loading_test (B changes order) committed
+- test/text_book on branch: 4171 pass / 1 skip / 1 fail (book_sort_order, fixed after); base suite running in /tmp/w/basewt
+- measurement series script: /tmp/w/series.sh (copy in wip at finish): abc/dev x4, a/ab x2, base x1 launches, each 1 cold + 5 warm
+next: run series, stats (/tmp/w/stats.py), write prbody/re8253c-fix
