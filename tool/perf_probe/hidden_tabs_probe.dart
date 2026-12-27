@@ -319,6 +319,16 @@ Future<void> _main() async {
   await phase('switch-back', () async {
     tabsBloc.add(SetCurrentTab(tabsBloc.state.tabs.indexOf(first)));
   });
+  // The deferred apply: a font change, then the user opens a hidden tab.
+  await phase('font-size-up-2', () async {
+    settings.add(UpdateFontSize(size + 4));
+  });
+  await phase('switch-to-hidden-after-font', () async {
+    tabsBloc.add(SetCurrentTab(tabsBloc.state.tabs.indexOf(opened[opened.length > 9 ? 9 : opened.length - 1])));
+  });
+  await phase('font-size-back-2', () async {
+    settings.add(UpdateFontSize(size));
+  });
   stdout.writeln('HTMINIMIZE');
   await Future<void>.delayed(const Duration(seconds: 2));
   await phase('minimized-idle-5s',
