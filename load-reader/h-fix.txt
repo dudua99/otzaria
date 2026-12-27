@@ -1,0 +1,25 @@
+### בראשית from=0 noquiet=
+OPEN emits=13 calls={toc: 1, range: 5, links: 2} lines=1584 ranges=0-0   (237 ms) 1-260 budget   (43 ms) 261-900 budget   (687 ms) 901-1540 budget   (329 ms) 1541-2180 budget   (6 ms)
+VERSION 2
+SCROLL 200 steps emits=202 calls={links: 1} ranges=
+TABSWITCH x5 emits=0 calls={}
+### ברכות from=0 noquiet=
+OPEN emits=13 calls={toc: 1, range: 7, links: 2} lines=2875 ranges=0-0   (201 ms) 1-260 budget   (42 ms) 261-900 budget   (15 ms) 901-1540 budget   (7 ms) 1541-2180 budget   (8 ms) 2181-2820 budget   (24 ms) 2821-3460 budget   (27 ms)
+VERSION 2
+SCROLL 200 steps emits=202 calls={links: 1} ranges=
+TABSWITCH x5 emits=2 calls={range: 5}
+### משנה ברורה from=0 noquiet=
+OPEN emits=16 calls={toc: 1, range: 30, links: 2} lines=18119 ranges=0-0   (163 ms) 1-260 budget   (31 ms) 261-900 budget   (7 ms) 901-1540 budget   (6 ms) 1541-2180 budget   (6 ms) 2181-2820 budget   (5 ms) 2821-3460 budget   (4 ms) 3461-4100 budget   (5 ms) 4101-4740 budget   (4 ms) 4741-5380 budget   (7 ms) 5381-6020 budget   (6 ms) 6021-6660 budget   (5 ms) 6661-7300 budget   (4 ms) 7301-7940 budget   (4 ms) 7941-8580 budget   (6 ms) 8581-9220 budget   (4 ms) 9221-9860 budget   (4 ms) 9861-10500 budget   (3 ms) 10501-11140 budget   (4 ms) 11141-11780 budget   (3 ms) 11781-12420 budget   (4 ms) 12421-13060 budget   (5 ms) 13061-13700 budget   (10 ms) 13701-14340 budget   (4 ms) 14341-14980 budget   (4 ms) 14981-15620 budget   (3 ms) 15621-16260 budget   (4 ms) 16261-16900 budget   (4 ms) 16901-17540 budget   (4 ms) 17541-18180 budget   (3 ms)
+VERSION 5
+SCROLL 200 steps emits=202 calls={links: 1} ranges=
+TABSWITCH x5 emits=5 calls={range: 29}
+### משנה ברורה from=9000 noquiet=1
+OPEN emits=2 calls={toc: 1, range: 3} lines=18119 ranges=9000-9000   (229 ms) 8880-8999 budget   (48 ms) 9001-9260 budget   (31 ms)
+VERSION 1
+SCROLL 200 steps emits=219 calls={links: 3, range: 37} ranges=9054-9061   (4 ms) 8934-9053 budget   (6 ms) 9062-9321 budget   (2 ms) 9115-9122   (2 ms) 8995-9114 budget   (2 ms) 9123-9382 budget   (7 ms) 9176-9183   (11 ms) 9056-9175 budget   (1 ms) 9184-9443 budget   (3 ms) 9444-10083 budget   (19 ms) 10084-10723 budget   (11 ms) 10724-11363 budget   (6 ms) 11364-12003 budget   (6 ms) 12004-12643 budget   (10 ms) 12644-13283 budget   (7 ms) 13284-13923 budget   (4 ms) 13924-14563 budget   (9 ms) 14564-15203 budget   (4 ms) 15204-15843 budget   (3 ms) 15844-16483 budget   (4 ms) 16484-17123 budget   (8 ms) 17124-17763 budget   (13 ms) 17764-18403 budget   (6 ms) 8240-8879 budget   (16 ms) 7600-8239 budget   (16 ms) 6960-7599 budget   (14 ms) 6320-6959 budget   (11 ms) 5680-6319 budget   (5 ms) 5040-5679 budget   (4 ms) 4400-5039 budget   (4 ms) 3760-4399 budget   (4 ms) 3120-3759 budget   (10 ms) 2480-3119 budget   (5 ms) 1840-2479 budget   (4 ms) 1200-1839 budget   (4 ms) 560-1199 budget   (10 ms) 0-639 budget   (4 ms)
+TABSWITCH x5 emits=6 calls={range: 29}
+### שולחן ערוך, אורח חיים from=2500 noquiet=1
+OPEN emits=2 calls={toc: 1, range: 3} lines=5554 ranges=2500-2500   (196 ms) 2380-2499 budget   (54 ms) 2501-2760 budget   (26 ms)
+VERSION 1
+SCROLL 200 steps emits=219 calls={links: 3, range: 24} ranges=2554-2561   (71 ms) 2434-2553 budget   (17 ms) 2562-2821 budget   (19 ms) 2558-2565   (21 ms) 2438-2557 budget   (5 ms) 2566-2825 budget   (18 ms) 2619-2626   (6 ms) 2499-2618 budget   (7 ms) 2627-2886 budget   (11 ms) 2620-2627   (4 ms) 2500-2619 budget   (8 ms) 2628-2887 budget   (9 ms) 2681-2688   (1 ms) 2561-2680 budget   (7 ms) 2689-2948 budget   (4 ms) 2949-3588 budget   (35 ms) 3589-4228 budget   (6 ms) 4229-4868 budget   (6 ms) 4869-5508 budget   (19 ms) 5509-6148 budget   (3 ms) 1740-2379 budget   (7 ms) 1100-1739 budget   (9 ms) 460-1099 budget   (5 ms) 0-639 budget   (5 ms)
+TABSWITCH x5 emits=4 calls={range: 10}
