@@ -4434,10 +4434,16 @@ class FindRefRepository {
     return false;
   }
 
+  /// השאילתה נוקבת במסכת של [title] (מה שאחרי "על" / "על מסכת", או הכותרת
+  /// עצמה), ולכן ראשי תיבות של מסכת אחרת שבה הם דף ("מאירי שבת עז").
   static bool _namesTractate(List<String> query, List<String> title) {
+    final al = title.lastIndexOf('על');
     final start =
         _tractateNameAt(title)?.start ??
-        (title.isNotEmpty && (title.first == 'מסכת' || title.first == 'משנה')
+        (al > 0
+            ? al + 1
+            : title.isNotEmpty &&
+                  (title.first == 'מסכת' || title.first == 'משנה')
             ? 1
             : 0);
     final name = title.skip(start).join(' ');

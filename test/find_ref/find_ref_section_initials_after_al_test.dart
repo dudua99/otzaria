@@ -117,4 +117,23 @@ void main() {
       expect(results.first.reference, endsWith('סימן ק"ב'));
     },
   );
+
+  // "עז" הוא ראשי התיבות של "מאירי על עבודה זרה", אבל השאילתה נוקבת בשבת.
+  test('"מאירי שבת עז" — דף עז בשבת, גם כשיש מאירי על עבודה זרה', () async {
+    seedLibrary(const [
+      (id: 6000, title: 'מאירי על שבת', acronyms: <String>[]),
+      (id: 6001, title: 'מאירי על עבודה זרה', acronyms: <String>[]),
+    ]);
+    final results = await buildFindRefRepo(
+      tocEntries: const {
+        6000: [
+          {'reference': 'דף עז.', 'segment': 7, 'level': 2},
+        ],
+      },
+    ).findRefs('מאירי שבת עז');
+
+    expect(results, isNotEmpty);
+    expect(results.first.title, 'מאירי על שבת');
+    expect(results.first.reference, 'דף עז.');
+  });
 }
