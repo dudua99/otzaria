@@ -166,21 +166,14 @@ void main() {
   // ──────────────────────────────────────────────────────────────────────────
   group('טעינת מסמך - LoadPdfDocument', () {
     blocTest<PdfBookBloc, PdfBookState>(
-      'קובץ שלא קיים → PdfBookError',
+      'קובץ שלא קיים → PdfBookError "הספר איננו קיים"',
       build: () => _makeBloc(_tab()),
       act: (b) => _addAndAwaitState(b, const LoadPdfDocument()),
-      expect: () => [isA<PdfBookError>()],
-    );
-
-    blocTest<PdfBookBloc, PdfBookState>(
-      'שגיאת "ספר איננו קיים" כשהקובץ לא נמצא',
-      build: () => _makeBloc(_tab()),
-      act: (b) => _addAndAwaitState(b, const LoadPdfDocument()),
-      verify: (b) {
-        final s = b.state as PdfBookError;
-        expect(s.message, 'הספר איננו קיים');
-        expect(s.book.title, 'ספר בדיקה');
-      },
+      expect: () => [
+        isA<PdfBookError>()
+            .having((s) => s.message, 'message', 'הספר איננו קיים')
+            .having((s) => s.book.title, 'book.title', 'ספר בדיקה'),
+      ],
     );
 
     test('מתקן נתיב PDF ישן לפי הספרייה הפעילה לפני בדיקת קיום', () async {
@@ -248,15 +241,6 @@ void main() {
   // ──────────────────────────────────────────────────────────────────────────
   group('מסמך מוכן - DocumentReady', () {
     blocTest<PdfBookBloc, PdfBookState>(
-      'DocumentReady מ-Loading → PdfBookLoaded',
-      build: () => _makeBloc(_tab()),
-      seed: () => PdfBookLoading(book: _book()),
-      act: (b) =>
-          b.add(DocumentReady(documentRef: _FakeDocumentRef(), totalPages: 50)),
-      expect: () => [isA<PdfBookLoaded>()],
-    );
-
-    blocTest<PdfBookBloc, PdfBookState>(
       'DocumentReady מ-Initial → PdfBookLoaded',
       build: () => _makeBloc(_tab()),
       act: (b) =>
@@ -265,16 +249,16 @@ void main() {
     );
 
     blocTest<PdfBookBloc, PdfBookState>(
-      'DocumentReady מגדיר totalPages נכון',
+      'DocumentReady מ-Loading → PdfBookLoaded עם totalPages נכון',
       build: () => _makeBloc(_tab()),
       seed: () => PdfBookLoading(book: _book()),
       act: (b) =>
           b.add(DocumentReady(documentRef: _FakeDocumentRef(), totalPages: 42)),
-      verify: (b) {
-        final s = b.state as PdfBookLoaded;
-        expect(s.totalPages, 42);
-        expect(s.isLoading, isFalse);
-      },
+      expect: () => [
+        isA<PdfBookLoaded>()
+            .having((s) => s.totalPages, 'totalPages', 42)
+            .having((s) => s.isLoading, 'isLoading', false),
+      ],
     );
 
     blocTest<PdfBookBloc, PdfBookState>(
