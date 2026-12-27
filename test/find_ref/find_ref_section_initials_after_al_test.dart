@@ -136,4 +136,40 @@ void main() {
     expect(results.first.title, 'מאירי על שבת');
     expect(results.first.reference, 'דף עז.');
   });
+
+  test('"פסקי תוספות ע"ז עז" — הראשון שם המסכת, השני הסימן', () async {
+    seedLibrary(const [
+      (id: 6010, title: 'פסקי תוספות על עבודה זרה', acronyms: <String>[]),
+    ]);
+    final results = await buildFindRefRepo(
+      tocEntries: const {
+        6010: [
+          {'reference': 'פירוש עז', 'segment': 7, 'level': 2},
+        ],
+      },
+    ).findRefs('פסקי תוספות ע"ז עז');
+
+    expect(results, isNotEmpty);
+    expect(results.first.reference, endsWith('פירוש עז'), reason: results.map((r) => r.reference).join(' | '));
+  });
+
+  // מסכת שנקראה בשמה לפני "עז" — עז הוא דף, גם בספר שאינו "על" מסכת.
+  test('"מרדכי עירובין עז" — דף עז בעירובין, גם כשיש מרדכי על ע"ז', () async {
+    seedLibrary(const [
+      (id: 6020, title: 'יגיעות מרדכי חלק ב', acronyms: <String>[]),
+      (id: 6021, title: 'מרדכי על עבודה זרה', acronyms: <String>[]),
+    ]);
+    final results = await buildFindRefRepo(
+      tocEntries: const {
+        6020: [
+          {'reference': 'מסכת עירובין דף עז.', 'segment': 7, 'level': 2},
+        ],
+      },
+    ).findRefs('מרדכי עירובין עז');
+
+    expect(
+      results.map((r) => r.reference),
+      contains(endsWith('מסכת עירובין דף עז.')),
+    );
+  });
 }

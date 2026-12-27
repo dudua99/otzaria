@@ -2424,12 +2424,13 @@ class FindRefRepository {
     for (var i = 0; i < bookHits.length; i++) {
       final hit = bookHits[i];
       final remainingTokens = remainingByHit[hit]!;
-      if (remainingTokens.isEmpty ||
-          (remainingTokens.any(
-                (t) =>
-                    tractateInitials.contains(t) &&
-                    !_isExplicitPageToken(queryTokens, t),
-              ) &&
+      // רק כשראשי התיבות באים מיד אחרי השם: "מרדכי עירובין עז" ו"פסקי
+      // תוספות ע"ז עז" (כשהראשון כבר נבלע בשם) — עז הוא דף.
+      final first = remainingTokens.firstOrNull;
+      if (first == null ||
+          (tractateInitials.contains(first) &&
+              !_isExplicitPageToken(queryTokens, first) &&
+              !_isTractateInitials(first, hit.titleTokens) &&
               !_namesTractate(queryTokens, hit.titleTokens))) {
         continue;
       }
@@ -4413,9 +4414,11 @@ class FindRefRepository {
         remaining.removeAt(idx);
       }
     }
+    // כינוי שכבר בלע את ראשי התיבות ("פסקי תוספות עז") משאיר את השני כדף.
     final initials = remaining.indexWhere(
       (t) =>
           _isTractateInitials(t, titleTokens) &&
+          !stripped.contains(t) &&
           !_namesTractate(queryTokens, titleTokens) &&
           !_isExplicitPageToken(queryTokens, t),
     );
