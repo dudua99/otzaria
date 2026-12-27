@@ -13,3 +13,7 @@ done so far:
 - branch perf/links-opening-single-read-load-links2 @ 254347e27 (test c397941c9 fails on dev [[], [c]]; fix: skip visible-index load while _openingCommentatorsReady pending)
 running: real-app after run (/tmp/w/run3.log), related tests test/text_book + test/tzurat_hadaf branch (../ll2wt) and base (../base)
 next: compare reads before/after, restored start not yet checked, part (b) analysis, BODY/VERDICT
+heartbeat: 2026-12-27T07:17:56Z
+done so far: branch perf/links-opening-single-read-load-links2 @ eeeb3d7e9 (3rd commit adapts 2 #6610 tests: their early load now comes from ToggleLeftPane). Before (dev, 5 launches): every fresh Genesis opening 2 reads (sum 1346-1790 ms, commentaries 1582-2268 ms after anchors); restored tab with saved commentator 1 read. After (3 launches) 1 read.
+running: after 5 launches (/tmp/w/run5.log), suites test/text_book+tzurat_hadaf on ll2wt/base
+next: summarize, (b) stays 'next' with numbers (Genesis 0-211: 15,464 unanchored references rows, 0 anchored), BODY/VERDICT
