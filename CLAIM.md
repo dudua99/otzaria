@@ -14,3 +14,7 @@ done so far:
 - finding: scrollChildCount/scrollIndex cannot be set on Flutter's SubmenuButton panel (SingleChildScrollView, Semantics(explicitChildNodes) inside _ScrollSemantics); Windows/Linux engines copy scroll_child_count/scroll_index but never map them to UIA/ATK (accessibility_bridge.cc 604-605)
 - probe env set up (/opt/otzaria-probe-env.sh), library v44 at ~/.cache/otzaria-real-library
 next: app tests, shrink diff, real-app Linux measurement dev vs branch normal+weak (readerb2 scenario from prbody/btn-links2-fix, worktrees /home/user/probe(dev) /home/user/probe2(branch))
+
+heartbeat: 2026-12-27T05:13:05Z
+running: real-app series /home/user/w/series.sh (interleaved dev/branch, normal+weak, 4 launches a side; readerb2 scenario, --count-builds). Re-run: copy series.sh from wip/fix-btn-links4-data; worktrees = upstream/dev or branch + 'git checkout origin/perf/action-probe-btn -- tool/perf_probe integration_test' + readerb2_test.dart.
+single tries (normal, 1 launch): links submenu dev 497 ms reaction / 566 block / 72609 widgets; branch 110 / 45 / 7037 (no hack).
