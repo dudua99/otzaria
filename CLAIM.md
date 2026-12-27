@@ -26,3 +26,4 @@ final branch pushed: fix/toc-filter-heading-chain-8327 c390dc332 (2 commits on e
 done so far: plain queries identical base vs branch (4853 queries, 200 v44 books); timing plain within noise; related tests branch 189/189; ui_lint no new; merge-tree vs 61 open PRs no new conflict
 running: related tests on base, then test/text_book on branch and base (logs /tmp/rel_base.log /tmp/tb_*.log, container-only)
 next: write prbody/8327-fix (BODY.md + VERDICT.md)
+heartbeat: 2026-12-27T12:34:23Z full test/text_book running (branch ~2650 tests so far), BODY drafted; next: counts -> prbody/8327-fix
