@@ -8,7 +8,9 @@ done so far:
 - claimed
 - env ready: flutter 3.50.1, probe env, library v44+index in ~/.cache/otzaria-real-library
 - probe run1 (sql log): preview loads links 15k+4.6k rows ~310ms (NEEDED: inline links/anchors drawn in preview); find-ref open cold AltTocFlatIndexBuild 970ms/490k rows (palmoni5 warm-up a6b00fc2f); history open 40 stmts 1ms
-next: run2 with file/timer logging + typing letters + idle; logs /root/work/ap (local only)
+- run2: idle on library = only SessionContextSnapshot 3s; book open/preview = 2x isDirectoryWritable write probe (fsync) via BookDatabaseResolver user-books candidate, ~0.5ms each on Linux; search grid eager 100 cards: max build 363-426ms normal (library_browser.dart:2036, file deleted by draft #8306 -> next)
+next: count-builds run3, then write LOADS.tsv + prbody (likely SCOUT DONE)
 heartbeat: 2026-12-27T06:07:06Z
 heartbeat: 2026-12-27T06:24:12Z (loop)
 heartbeat: 2026-12-27T06:25:17Z
+heartbeat: 2026-12-27T06:38:47Z
