@@ -17,3 +17,5 @@ next: library fix: count only target layouts that move the viewport (correction 
 next: suite counts; full library tests on 444a4edf0; analyze/format/ui_lint; merge-tree; BODY/VERDICT + patch
 - 04:18Z real-app probe running: /tmp/w/drive.sh (dev=/tmp/w/rd @51519e9ca, branch=/tmp/w/rb @9f628127d + psl 444a4edf0 via package_config), harness thumb_probe_test.dart (will be in wip), library v41 db, WPE sdk per SHOTS.md
 heartbeat: 2026-12-27T04:27:16Z (loop, related suite running: bash /tmp/w/suite.sh)
+- 04:35Z real app round 1 (in wip probe_round1): dev thumb moves ~10px with text anchor fixed (2498:79) x3; branch 0.0 x3. round 2 (more books + wheel) running: drive.sh dev2/branch2
+- base: branch test file on dev = 71 pass / 17 fail
