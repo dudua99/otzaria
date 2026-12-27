@@ -68,7 +68,10 @@ Future<void> main() async {
       build: (config, log) async => seen = config,
     );
     expect(code, ReleaseIndexBuilderCliExitCode.success);
-    expect(p.isAbsolute(seen!.indexPath), isTrue);
+    expect(
+      (seen!.libraryPath, seen!.indexPath, seen!.dataPath),
+      (p.absolute('a'), p.absolute('b'), p.absolute('c')),
+    );
   });
 
   test('index meta carries what the release pipeline checks', () {
