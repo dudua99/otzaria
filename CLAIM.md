@@ -9,3 +9,4 @@ done so far:
 - probe harness = origin/perf/action-probe-btn (worktree /tmp/w/probe); setup_linux_probe_env.sh running
 - code read: open path pdf_book_screen.dart onViewerReady :1780-1825, _loadOutlineAndTitlesInBackground :4084, _loadPdfHeadingsAndLinks :4167, _refreshLinksWindow :4383, page change :4468 (debounced), page map utils/file/page_converter.dart:223 (_pageMapFor: with outline no dedupe of parallel loads, see :286)
 next: real-app PDF named בראשית (companion text book) with outline; count loads (local counter) on open + page turns
+heartbeat: 2026-12-27T06:27:54Z (loop, building/measuring)
