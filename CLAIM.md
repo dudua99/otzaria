@@ -12,3 +12,5 @@ done so far:
 - same type-first window in _loadInverseSourceRows official: inverse 125->70 ms warm, 300->165 cold (Genesis 0-215, 3 commentators)
 next: equality probe 300 cases base vs new, then commit test+fix on perf/links-inverse-type-first-load-links
 old next: find the caller of 2-62 + the duplicate 0-215 (instrument _loadOnReadWorker 'linksRange' with stack in real app / widget test), then measure dropping LINKER rows early (filter by connectionTypeId in window arm via idx_link_type_target_line)
+
+done: prbody/load-links-fix 0d9a82a (READY, perf/links-incoming-type-first-load-links @ 19279a4b7) 2026-12-27T06:10:50Z
