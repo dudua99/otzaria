@@ -8,3 +8,8 @@ done so far:
 - reproduced: 5 failures in test/tabs/reading_screen_text_input_focus_test.dart on branch (Linux, flutter 3.50.1)
 - env: needs apt libgtk-3-dev for super_native_extensions
 next: find why focus on show depends on content reload
+heartbeat: 2026-12-27T10:09:29Z
+findings:
+- #7323 (2 tests): TextBookScreen requests content focus only in a post-frame callback of the BlocBuilder build; on dev the show-reload emitted a state -> build -> focus. Real regression (Ctrl+Tab from plugin tab on Windows): fix = run the same focus request when TickerMode turns enabled.
+- #6160 (3 page-shape tests): fixture artifact. Test emits full content into the bloc bypassing flag tracking, then ApplyBookContentRanges(1500) -> loadedLineFlags all false except 1500; page shape draws unloaded lines empty. dev's show reload re-marked 0-260. Real app paths always set flags. Fix fixture: apply full content range via bloc.
+next: implement in lib/text_book/view/text_book_screen.dart + fixture, run test/tabs + test/text_book branch vs base
