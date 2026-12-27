@@ -134,7 +134,8 @@ extension _SearchBlocFacets on SearchBloc {
     try {
       await firstResultFrame;
       if (stale()) return;
-      final library = await DataRepository.instance.library;
+      final catalog = DataRepository.instance.library;
+      final library = await catalog;
       if (stale()) return;
       final aggregated = FacetHelper.buildFacetCountsFromBookCounts(
         bookCounts,
@@ -146,6 +147,7 @@ extension _SearchBlocFacets on SearchBloc {
           requestId: requestId,
           signature: signature,
           bookCounts: bookCounts,
+          catalog: catalog,
         ),
       );
     } catch (error, stack) {
