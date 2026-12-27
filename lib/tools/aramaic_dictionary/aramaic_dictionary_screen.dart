@@ -162,8 +162,6 @@ class _AramaicDictionaryScreenState extends State<AramaicDictionaryScreen>
       widget.repository ?? DictionaryLookupRepository.instance;
   List<Map<String, String>> _dictionaryData = [];
   List<Map<String, String>> _filteredResults = [];
-  // כל הערכים, ערך אחד לכל מפתח, לפי האלף-בית; נבנה רק בעיון הראשון.
-  List<Map<String, String>>? _browseEntries;
   int _browseCount = kAramaicBrowseStep;
   bool _isLoading = true;
   bool _loadFailed = false;
@@ -216,7 +214,6 @@ class _AramaicDictionaryScreenState extends State<AramaicDictionaryScreen>
 
       setState(() {
         _dictionaryData = buildAramaicRows(entries, normalizedKeys);
-        _browseEntries = null;
         _hebrewPlainReady = false;
         _isLoading = false;
       });
@@ -335,8 +332,7 @@ class _AramaicDictionaryScreenState extends State<AramaicDictionaryScreen>
 
   /// בלי מילת חיפוש: כל הערכים כמו במילון רגיל, [kAramaicBrowseStep] בכל פעם.
   Widget _buildBrowseList() {
-    final entries = _browseEntries ??= mergeAramaicMatches(_dictionaryData)
-      ..sort((a, b) => a['aramaicPlain']!.compareTo(b['aramaicPlain']!));
+    final entries = _dictionaryRepository.getAramaicBrowseEntries();
     if (entries.isEmpty) {
       return const OtzariaEmptyState(
         icon: OtzariaIcons.alef_near_alef_stam_24_filled,
@@ -360,8 +356,8 @@ class _AramaicDictionaryScreenState extends State<AramaicDictionaryScreen>
         }
         final entry = entries[index];
         return AramaicResultCard(
-          aramaic: entry['aramaic']!,
-          hebrew: entry['hebrew']!,
+          aramaic: entry.aramaic,
+          hebrew: entry.hebrew,
           onSearch: _searchFor,
         );
       },

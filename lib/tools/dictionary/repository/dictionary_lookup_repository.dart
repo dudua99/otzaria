@@ -432,6 +432,7 @@ typedef AramaicIndex = ({
   Set<String> terms,
   Map<String, List<int>> positionsByTerm,
   List<({String normalized, List<String> words})> index,
+  List<AramaicDictionaryEntry> browse,
 });
 
 /// Repository משותף לטעינה וחיפוש במילוני הכלים.
@@ -482,6 +483,7 @@ class DictionaryLookupRepository {
   List<String> _aramaicDictionaryNames = const <String>[];
   // מקביל ל-_aramaicEntries: הנרמול נעשה פעם אחת בטעינה ולא בכל תפריט הקשר.
   List<({String normalized, List<String> words})> _aramaicIndex = const [];
+  List<AramaicDictionaryEntry> _aramaicBrowse = const [];
 
   /// מפתח מנורמל ← מיקומי הערכים. נבנה בפעם הראשונה שנדרש ומתאפס בכל טעינה.
   Map<String, List<int>>? _aramaicPositionsByKey;
@@ -587,6 +589,9 @@ class DictionaryLookupRepository {
   List<AramaicDictionaryEntry> getAllAramaicEntries() {
     return List<AramaicDictionaryEntry>.unmodifiable(_aramaicEntries);
   }
+
+  /// ערך אחד לכל מפתח (ממוזג, "פשיטא" קודם), לפי סדר המפתחות; לעיון בלי חיפוש.
+  List<AramaicDictionaryEntry> getAramaicBrowseEntries() => _aramaicBrowse;
 
   /// בודק אם הטקסט נראה כמו ראשי תיבות.
   bool isLikelyAcronym(String raw) => _acronymMarks.hasMatch(raw);
@@ -935,6 +940,7 @@ class DictionaryLookupRepository {
       loaded.entries.map((entry) => entry.dictionary).toSet(),
     );
     _aramaicIndex = loaded.index;
+    _aramaicBrowse = loaded.browse;
     _aramaicPositionsByKey = null;
     _aramaicPhraseStarts = null;
   }
@@ -944,9 +950,11 @@ class DictionaryLookupRepository {
   ) {
     final positionsByTerm = <String, List<int>>{};
     final aramaicIndex = <({String normalized, List<String> words})>[];
+    final byKey = <String, List<AramaicDictionaryEntry>>{};
 
     for (final (i, entry) in aramaicEntries.indexed) {
       final normalizedEntry = _normalizeAramaic(entry.aramaic);
+      (byKey[normalizedEntry] ??= []).add(entry);
       final words = _splitAramaicWords(normalizedEntry);
       aramaicIndex.add((
         normalized: normalizedEntry,
@@ -973,6 +981,24 @@ class DictionaryLookupRepository {
         ),
       ),
       index: List.unmodifiable(aramaicIndex),
+      browse: List.unmodifiable([
+        for (final key in byKey.keys.toList()..sort())
+          _mergeAramaicGroup(byKey[key]!),
+      ]),
+    );
+  }
+
+  static AramaicDictionaryEntry _mergeAramaicGroup(
+    List<AramaicDictionaryEntry> group,
+  ) {
+    if (group.length == 1) return group.single;
+    bool isPeshita(AramaicDictionaryEntry e) =>
+        e.dictionary == AramaicDictionaryEntry.peshitaDictionary;
+    final ordered = [...group.where(isPeshita), ...group.whereNot(isPeshita)];
+    return AramaicDictionaryEntry(
+      aramaic: ordered.first.aramaic,
+      hebrew: mergeAramaicMeanings(ordered.map((e) => e.hebrew)),
+      dictionary: ordered.first.dictionary,
     );
   }
 
@@ -1196,6 +1222,7 @@ class DictionaryLookupRepository {
     _aramaicPositionsByTerm = const {};
     _aramaicDictionaryNames = const <String>[];
     _aramaicIndex = const [];
+    _aramaicBrowse = const [];
     _aramaicPositionsByKey = null;
     _aramaicPhraseStarts = null;
   }
