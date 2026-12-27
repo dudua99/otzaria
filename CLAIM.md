@@ -22,3 +22,4 @@ progress 2026-12-27T06:55:47Z: branch perf/pdf-links-window-once-load-pdf @ 7363
 heartbeat: 2026-12-27T06:57:59Z (loop, building/measuring)
 heartbeat: 2026-12-27T07:13:01Z (loop, building/measuring)
 heartbeat: 2026-12-27T07:28:04Z (loop, building/measuring)
+done: prbody/load-pdf-fix 9831b8d (2026-12-27T07:30:18Z) READY branch perf/pdf-links-window-once-load-pdf @ 3053659ba
