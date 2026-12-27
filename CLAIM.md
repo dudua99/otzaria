@@ -1,5 +1,8 @@
 claim: fix-re8304
-time: 2026-12-27T01:54:49Z
+time: 2026-12-27T01:55:06Z
 worker: 00-W7 (one-shot)
-what: refactor book-title toolbar widget shared by text reader and PDF reader (notes/re8296.md, Refs #8235)
-instructions: FIX.md + notes/re8296.md + QUEUE row 8296r
+what: 4th round of #8037 (scrollbar thumb), per QUEUE row re8304
+instructions: FIX.md + notes/re8304.md + QUEUE row re8304
+wip: wip/fix-re8304 (not yet)
+done so far: claimed
+next: setup flutter, fetch closed PR #8304 head, reproduce the 3 review problems as failing tests
