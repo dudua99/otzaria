@@ -21,3 +21,4 @@ done so far:
 - sample of 200 read (sample200.txt)
 next: base jvmTest count (running in /tmp/w/amcheck), write BODY/VERDICT, push prbody/lib8166c-fix
 heartbeat: 2026-12-27T06:37:59Z (loop, full jvmTest running: h/gt.sh)
+done: prbody/lib8166c-fix 1744e2f (2026-12-27T06:38:43Z)
