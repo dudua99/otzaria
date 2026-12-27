@@ -5665,12 +5665,14 @@ class DatabaseLibraryProvider implements LibraryProvider, LinkLinesProvider {
     }
 
     try {
-      final candidates = await BookDatabaseResolver.loadRepositoryCandidates(
-        preferSource: link.targetSource,
-      );
+      final candidates = <ResolvedBookRepositoryCandidate>[];
       ResolvedDbBookRecord? resolvedBook;
       findBook:
-      for (final candidate in candidates) {
+      await for (final candidate
+          in BookDatabaseResolver.loadRepositoryCandidates(
+            preferSource: link.targetSource,
+          )) {
+        candidates.add(candidate);
         for (final title in targetTitles) {
           resolvedBook = await BookDatabaseResolver.resolveBookInCandidates(
             title: title,

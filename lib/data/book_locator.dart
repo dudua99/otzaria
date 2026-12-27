@@ -140,11 +140,11 @@ class BookLocator {
       final preferSource = BookDatabaseResolver.likelySource(
         categoryPath: category.path,
       );
-      final repositories = await BookDatabaseResolver.loadRepositoryCandidates(
+      final repositories = BookDatabaseResolver.loadRepositoryCandidates(
         preferSource: preferSource,
       );
 
-      for (final candidate in repositories) {
+      await for (final candidate in repositories) {
         final categories = await candidate.repository.getRootCategories();
         final categoryId = await _findCategoryIdByPath(
           candidate.repository,
