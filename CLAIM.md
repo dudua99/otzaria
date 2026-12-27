@@ -13,3 +13,4 @@ heartbeat: 2026-12-27T10:43:20Z
 - head: branch tests + test/printing 761 pass; analyze/format clean (33 files)
 - running: head test/text_book test/widgets test/book_common (/root/head-b.log), base: branch tests copied + test/printing
 - env note: native build needed apt libgtk-3-dev + reinstall rust 1.99.0 toolchain
+heartbeat: 2026-12-27T11:08:18Z (loop; head suite running /root/head-b.log)
