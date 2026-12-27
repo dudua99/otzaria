@@ -1,0 +1,2 @@
+lib8166d WIP (00-W3). Data: /tmp/w/data as in wip/fix-lib8166c README (v44 release asset seforim-schema7.db.zst.part-000/001 of v44-20261218123905; SefariaExport release 2026-12-17_17-12-50085246524-1 asset sefaria-exports-...tar.zst; sha256 match the manifests). h/unz.py db + sef, ln -s sefx sef.
+Harness: wip/fix-lib8166c h/ (sim.py, gate2.py, mapdb.py -> 5,682) + h/rules_d.py / h/final_d.py here (rule A: range header anywhere; EXEMPT=comma list of commentator prefixes "X on ").
