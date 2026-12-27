@@ -9,7 +9,9 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -70,6 +72,38 @@ final zoneSpec = ZoneSpecification(
       _top('binary', () => parent.runBinary(zone, f, a, b)),
 );
 Object? _semantics;
+int semUpdates = 0;
+int semChanged = 0;
+int semNodes = 0;
+Map<int, int> _semPrev = {};
+void _onSemantics() {
+  final owner = RendererBinding.instance.rootPipelineOwner;
+  SemanticsNode? root;
+  void find(PipelineOwner o) {
+    root ??= o.semanticsOwner?.rootSemanticsNode;
+    o.visitChildren(find);
+  }
+  find(owner);
+  if (root == null) return;
+  semUpdates++;
+  final now = <int, int>{};
+  void walk(SemanticsNode n) {
+    final d = n.getSemanticsData();
+    now[n.id] = Object.hash(n.rect, n.transform, d.label, d.value, d.flagsCollection, d.actions, d.scrollPosition, n.childrenCount);
+    n.visitChildren((c) {
+      walk(c);
+      return true;
+    });
+  }
+  walk(root!);
+  var changed = 0;
+  now.forEach((id, h) {
+    if (_semPrev[id] != h) changed++;
+  });
+  semChanged += changed;
+  semNodes = now.length;
+  _semPrev = now;
+}
 double Function()? scrollReader;
 String Function()? stateReader;
 
@@ -82,6 +116,8 @@ Future<Map<String, Object?>> pan(String label, Offset at,
   stdout.writeln('PANSTART $label');
   await Future<void>.delayed(const Duration(milliseconds: 250));
   final tasksBefore = taskCount;
+  final semBefore = semUpdates;
+  final semChangedBefore = semChanged;
   final frames = <FrameTiming>[];
   void onTimings(List<FrameTiming> t) => frames.addAll(t);
   SchedulerBinding.instance.addTimingsCallback(onTimings);
@@ -143,6 +179,9 @@ Future<Map<String, Object?>> pan(String label, Offset at,
     'label': label,
     'polls': intervals.length,
     'tasksPerSec': tasks / (duration.inMilliseconds / 1000),
+    'semUpdates': semUpdates - semBefore,
+    'semChangedNodes': semChanged - semChangedBefore,
+    'semTreeNodes': semNodes,
     'expectedPolls': duration.inMilliseconds ~/ 14,
     'intervalP50': q(.5),
     'intervalP90': q(.9),
@@ -192,6 +231,10 @@ Future<void> _main() async {
     if (Platform.environment['PAN_SEMANTICS'] == '1') {
       // Windows: MSCTF turns semantics on for every user (notes/win-hidden.md).
       _semantics = binding.ensureSemantics();
+      binding.addSemanticsEnabledListener(() {});
+      SchedulerBinding.instance.addPersistentFrameCallback((_) {
+        SchedulerBinding.instance.addPostFrameCallback((_) => _onSemantics());
+      });
     }
     final tester = LiveWidgetController(binding);
     final env = Platform.environment;
