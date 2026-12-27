@@ -17,3 +17,6 @@ next: real-app re-measure (tool/perf_probe/run_action_probe.sh from perf/action-
 heartbeat: 2026-12-27T17:34:58Z
 - real lib v44 at ~/.cache/otzaria-real-library; probe files of perf/action-probe-btn overlaid untracked in /home/user/otzaria; scenario = wip/fix-load-pageshape:load-pageshape/pageshape_test.dart
 - running: after = dev + instrumentation-final.patch (fix + counters), before = dev + instrumentation.patch: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/pageshape_test.dart --cpu weak --data real --runs 3 --warm 3 --only "ps back to columns" --out X.tsv
+heartbeat: 2026-12-27T17:50:54Z
+- after weak done (3 runs x 4): main-window linksRange from the bloc = 1 per switch; numbers in the container only so far
+- running before weak (dev + counters only; NOTE wip instrumentation.patch also contains the older no-force bloc change, revert text_book_bloc.dart to dev after applying it)
