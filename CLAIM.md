@@ -20,3 +20,4 @@ heartbeat: 2026-12-27T17:34:58Z
 heartbeat: 2026-12-27T17:50:54Z
 - after weak done (3 runs x 4): main-window linksRange from the bloc = 1 per switch; numbers in the container only so far
 - running before weak (dev + counters only; NOTE wip instrumentation.patch also contains the older no-force bloc change, revert text_book_bloc.dart to dev after applying it)
+done: prbody/load-pageshape-qa e73e468bb (READY) 2026-12-27T18:02:56Z
