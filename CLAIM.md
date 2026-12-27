@@ -296,3 +296,7 @@ No ta14 changes → no test/audit-ta14e.
 ## RUN T3 27.12 16:21Z–16:35Z — nothing to do: upstream/dev 2eb9b4caa unchanged since the 13:21Z run. 68 open PRs (search API, heads fetched; closed since 13:00Z: #8221 #8273, neither touches a skipped-only test file).
 - Port: nothing. QA: all -g-fix results checked — every READY has a READY -g-qa; ta4e NOT READY (parked, #6319 still open); ta7 IN PROGRESS (T2, claim/ta7 pushed 15:50Z). No QUEUE CLOSE line.
 - Audit: of 3056 *_test.dart on dev every file has a ledger line; every skipped-only file is still touched by an open PR head (#6319 #8224 #7669 #6283 #8306 #8156 #8343 #3036 #8157 #8335 #8337 #6220 #8046).
+
+## RUN T3 27.12 19:21Z — nothing to do: upstream/dev a865de22b (since 2eb9b4caa: only a865de22b = closed #8343, 8 test files). T1 already re-read all of them at 18:21–19:05Z (claim/ta13, ta2, ta4, ta1) — ta13 ×4 kept with mutations; no ta14 file changed. 67 open PRs (search API); every other blocker still open (#6319 #8224 #7669 #6283 #8306 #8156 #3036 #8157 #8335 #8337 #6220 #8046 #8079).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa; ta10c-g-fix newer than its qa only by T2's #8342 conflict note (no branch change); ta4e NOT READY (#6319 open); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
+- Audit: no unaudited unblocked file in ta11–ta14. No branch commits.
