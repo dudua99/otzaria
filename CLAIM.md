@@ -12,3 +12,5 @@ next: read results (h1.mem, HTPHASE lines), build LOADS.tsv, pick 1-2 fixes
 next: base tests, re-measure with probe (wip/fix-load-hidden hidden_tabs_probe.dart) normal + weak, LOADS.tsv, prbody
 - 2026-12-27T06:51:37Z branch tests 654/0 fail, base 652/0 fail (41 files importing text_book_screen/reading_screen); analyze/format/ui_lint clean; merge-tree vs #8120 #7528 #6220: no new conflict. Normal: font change 37.3k->30.2k builds, UI frame 181-195->119-133 ms. Weak runs in progress (/home/user/m/devw.log, fixw.log).
 next: weak numbers, push prbody/load-hidden-fix (VERDICT/BODY/LOADS.tsv)
+- 2026-12-27T07:09:47Z FINAL branch perf/hidden-tab-font-load-hidden @ c73895501 (font only; nikud/punct/font-family reloads stay immediate to avoid old text on show). Old branch perf/hidden-tab-settings-load-hidden superseded. Tests 654/0 vs base 652/0. Weak: 186-202 -> 131-150 ms. Data in wip/fix-load-hidden tool/perf_probe/load-hidden-data.
+next: 5 interleaved normal runs per side finishing (/home/user/m/dev3-5, fix3-5), then prbody/load-hidden-fix
