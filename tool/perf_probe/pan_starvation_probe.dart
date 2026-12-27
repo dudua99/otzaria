@@ -44,6 +44,8 @@ Future<void> _wait(bool Function() ready, String what,
 }
 
 int _pointer = 900;
+Object? _semantics;
+double Function()? scrollReader;
 
 /// One two-finger gesture: [duration] long, [speed] px/ms, polled like
 /// Windows. Returns stats of the poll intervals and the frames.
@@ -51,9 +53,12 @@ Future<Map<String, Object?>> pan(String label, Offset at,
     {Duration duration = const Duration(seconds: 3),
     double speed = 0.25,
     double sign = -1}) async {
+  stdout.writeln('PANSTART $label');
+  await Future<void>.delayed(const Duration(milliseconds: 250));
   final frames = <FrameTiming>[];
   void onTimings(List<FrameTiming> t) => frames.addAll(t);
   SchedulerBinding.instance.addTimingsCallback(onTimings);
+  final before = scrollReader?.call();
   final pointer = ++_pointer;
   final gestures = GestureBinding.instance;
   gestures.handlePointerEvent(PointerPanZoomStartEvent(
@@ -120,6 +125,8 @@ Future<Map<String, Object?>> pan(String label, Offset at,
     'rasterP50': fq(rasters, .5),
     'rasterMax': fq(rasters, 1),
     'movedPx': total.dy,
+    'viewMoved': before == null ? null : scrollReader!() - before,
+    'semantics': _semantics != null,
   };
   stdout.writeln('PANPROBE ${jsonEncode(result)}');
   return result;
@@ -130,10 +137,17 @@ Offset _centerOf(Finder f, WidgetController t) => t.getCenter(f.first);
 void main() {
   runZonedGuarded(() async {
     final binding = WidgetsFlutterBinding.ensureInitialized();
+    if (Platform.environment['PAN_SEMANTICS'] == '1') {
+      // Windows: MSCTF turns semantics on for every user (notes/win-hidden.md).
+      _semantics = binding.ensureSemantics();
+    }
     final tester = LiveWidgetController(binding);
     final env = Platform.environment;
     final root = Directory(env['PERF_DATA_DIR']!);
     final fixture = PerfFixture(root);
+    if (!File('${root.path}/.otzaria-perf-fixture').existsSync()) {
+      await fixture.prepare(preparationOnly: true);
+    }
     await fixture.prepare(preparationOnly: false);
     app.main(const []);
     await _wait(
@@ -169,6 +183,7 @@ void main() {
               !tab.lines.isNavigating,
           'text');
       await Future<void>.delayed(const Duration(seconds: 3));
+      scrollReader = () => tab.lines.position.value?.visibleLines.first.toDouble() ?? -1;
       final at = Offset(binding.renderViews.first.size.width / 2,
           binding.renderViews.first.size.height / 2);
       for (var i = 0; i < rounds; i++) {
@@ -194,6 +209,7 @@ void main() {
               tab.pdfViewerController.isReady,
           'pdf ready');
       final at = _centerOf(find.byType(PdfViewer), tester);
+      scrollReader = () => tab.pdfViewerController.visibleRect.top;
       // Right after open (the report: short gestures lost).
       await pan('pdf.justOpened', at, duration: const Duration(seconds: 2));
       await Future<void>.delayed(const Duration(seconds: 4));
