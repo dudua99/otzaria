@@ -1206,14 +1206,15 @@ void main() {
 
     // גלילה של 10 פיקסלים למטה, ובאותה פריסה אומדן חדש לשורה שבהמשך.
     fixture.pixels.jumpTo(5010);
-    final update = fixture.item.updateEstimatedExtents({90: 2000});
+    final update = fixture.item.updateEstimatedExtents({90: 1100});
     await tester.pump();
     await update;
+    await tester.pump();
 
     expect(position.pixels, closeTo(5010, 0.01));
     expect(
       position.maxScrollExtent - position.minScrollExtent,
-      closeTo(range + 1900, 0.01),
+      closeTo(range + 1000, 0.01),
     );
     expect(tester.getRect(_thumb).top, greaterThanOrEqualTo(top));
   });
