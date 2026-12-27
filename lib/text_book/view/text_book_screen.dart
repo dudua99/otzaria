@@ -19,6 +19,8 @@ import 'package:otzaria/bookmarks/view/book_bookmarks_action.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_state.dart';
 import 'package:otzaria/workspaces/workspace_scope.dart';
+import 'package:otzaria/workspaces/bloc/workspace_bloc.dart';
+import 'package:otzaria/workspaces/bloc/workspace_state.dart';
 import 'package:otzaria/bookmarks/models/bookmark.dart';
 import 'package:otzaria/bookmarks/view/bookmark_screen.dart';
 import 'package:otzaria/book_common/view/parallel_editions_action.dart';
@@ -213,6 +215,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   late final StreamSubscription<TextBookState> _textBookSub;
   StreamSubscription<LibraryState>? _libraryReloadSub;
   StreamSubscription<BookmarkState>? _bookmarksSub;
+  StreamSubscription<WorkspaceState>? _workspacesSub;
   WorkspaceScope _bookmarkScope = WorkspaceScope.all;
   bool _pendingTextDisplayPolicyReload = false;
   bool _pendingFontFamilyReload = false;
@@ -528,7 +531,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _bookmarkScope = WorkspaceScope.of(context, listen: true);
+    _bookmarkScope = WorkspaceScope.of(context);
     final bookmarks = context.read<BookmarkBloc?>();
     if (bookmarks != null) _updateBookBookmarks(bookmarks.state);
     _syncSearchHostActiveTab();
@@ -620,6 +623,11 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     _bookmarkScope = WorkspaceScope.of(context);
     _hasBookmarks = _hasVisibleBookmarks(bloc.state);
     _bookmarksSub = bloc.stream.listen(_updateBookBookmarks);
+    // מנוי ולא watch: watch בנה מחדש את הקורא בכל עדכון של השולחנות.
+    _workspacesSub = context.read<WorkspaceBloc?>()?.stream.listen((state) {
+      _bookmarkScope = WorkspaceScope.fromState(state);
+      _updateBookBookmarks(bloc.state);
+    });
   }
 
   bool _hasVisibleBookmarks(BookmarkState state) {
@@ -813,6 +821,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     _textBookSub.cancel();
     _libraryReloadSub?.cancel();
     _bookmarksSub?.cancel();
+    _workspacesSub?.cancel();
     super.dispose();
   }
 
