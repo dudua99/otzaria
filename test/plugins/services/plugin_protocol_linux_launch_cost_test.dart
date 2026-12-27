@@ -127,4 +127,31 @@ void main() {
       'xdg-mime default otzaria.desktop application/x-otzaria-plugin',
     ]);
   }, skip: !Platform.isLinux);
+
+  test('isDefaultLinuxHandlerIn', () {
+    const ours =
+        '[Default Applications]\n'
+        'x-scheme-handler/otzaria=otzaria.desktop;\n'
+        'application/x-otzaria-plugin=otzaria.desktop;other.desktop;\n';
+    expect(
+      PluginProtocolRegistrationService.isDefaultLinuxHandlerIn(ours),
+      isTrue,
+    );
+    expect(
+      PluginProtocolRegistrationService.isDefaultLinuxHandlerIn(
+        ours.replaceFirst('plugin=otzaria.desktop;', 'plugin=other.desktop;'),
+      ),
+      isFalse,
+    );
+    expect(
+      PluginProtocolRegistrationService.isDefaultLinuxHandlerIn(
+        ours.replaceFirst('[Default Applications]', '[Added Associations]'),
+      ),
+      isFalse,
+    );
+    expect(
+      PluginProtocolRegistrationService.isDefaultLinuxHandlerIn(''),
+      isFalse,
+    );
+  });
 }

@@ -167,16 +167,19 @@ class PluginProtocolRegistrationService {
     final removesDesktopFile =
         existingEntry != null && desktopFileIsOurs && hasSystemEntry;
 
+    // כמו קובץ ה-MIME: כותבים ומריצים את כלי המערכת רק כשמשהו השתנה, ולא
+    // בכל הפעלה (שש הרצות תהליך וכתיבה עם fsync בכל עלייה).
+    var desktopChanged = false;
     if (writesDesktopFile) {
       await applicationsDir.create(recursive: true);
-      await desktopFile.writeAsString(
+      desktopChanged = await writeIfChanged(
+        desktopFile,
         buildLinuxDesktopEntry(
           executable: executable,
           scheme: scheme,
           pluginMimeType: pluginMimeType,
           iconPath: File(iconPath).existsSync() ? iconPath : null,
         ),
-        flush: true,
       );
     } else if (removesDesktopFile) {
       await desktopFile.delete();
@@ -204,12 +207,18 @@ class PluginProtocolRegistrationService {
     if (mimeChanged || !await mimeCompiled.exists()) {
       await _runLinuxCommandIfAvailable('update-mime-database', [mimeDir]);
     }
-    if (writesDesktopFile || removesDesktopFile) {
+    // update-desktop-database מייצר את mimeinfo.cache; קובץ חסר = ריצה שנכשלה.
+    if (desktopChanged ||
+        removesDesktopFile ||
+        (writesDesktopFile &&
+            !await File(p.join(applicationsDir.path, 'mimeinfo.cache'))
+                .exists())) {
       await _runLinuxCommandIfAvailable('update-desktop-database', [
         applicationsDir.path,
       ]);
     }
-    if (writesDesktopFile) {
+    if (writesDesktopFile &&
+        (desktopChanged || !await _isDefaultLinuxHandler(environment, home))) {
       await _runLinuxCommandIfAvailable('xdg-mime', [
         'default',
         desktopFileName,
@@ -282,6 +291,53 @@ class PluginProtocolRegistrationService {
         iconsRoot,
       ]);
     }
+  }
+
+  /// האם `mimeapps.list` של המשתמש כבר קובע את [desktopFileName] כברירת
+  /// המחדל לקישורי [scheme] ולקובצי התוספים — מה ש-`xdg-mime default` כותב.
+  /// קובץ חסר, אחר או במיקום אחר = לא (והרישום ירוץ כמו קודם).
+  Future<bool> _isDefaultLinuxHandler(
+    Map<String, String> environment,
+    String home,
+  ) async {
+    final configHome = environment['XDG_CONFIG_HOME'];
+    final file = File(
+      p.join(
+        configHome == null || configHome.isEmpty
+            ? p.join(home, '.config')
+            : configHome,
+        'mimeapps.list',
+      ),
+    );
+    try {
+      if (!await file.exists()) return false;
+      return isDefaultLinuxHandlerIn(await file.readAsString());
+    } on FileSystemException {
+      return false;
+    }
+  }
+
+  /// [mimeAppsList] קובע את [desktopFileName] כברירת המחדל הראשונה גם לקישורי
+  /// [scheme] וגם ל-[pluginMimeType].
+  @visibleForTesting
+  static bool isDefaultLinuxHandlerIn(String mimeAppsList) {
+    final wanted = {'x-scheme-handler/$scheme', pluginMimeType};
+    var inDefaults = false;
+    for (final raw in const LineSplitter().convert(mimeAppsList)) {
+      final line = raw.trim();
+      if (line.startsWith('[')) {
+        inDefaults = line == '[Default Applications]';
+        continue;
+      }
+      if (!inDefaults) continue;
+      final separator = line.indexOf('=');
+      if (separator <= 0) continue;
+      final key = line.substring(0, separator).trim();
+      if (!wanted.contains(key)) continue;
+      final first = line.substring(separator + 1).split(';').first.trim();
+      if (first == desktopFileName) wanted.remove(key);
+    }
+    return wanted.isEmpty;
   }
 
   /// כותב רק כשהתוכן שונה, כדי לא לגעת בכל הפעלה בקבצים שכבר מעודכנים.
