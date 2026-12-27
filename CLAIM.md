@@ -1,6 +1,6 @@
-claim: 7887c
-time: 2026-12-27T06:08:40Z
+claim: qa-8138b
+time: 2026-12-27T06:08:53Z
 worker: 00-W4
-instructions: WORKER.md + FIX.md + notes/ms27.md section 7887c
-wip: wip/fix-7887c (not yet)
-next: read trackpad_pan_recognizer.dart, tests at PdfBookScreen level with scale jitter
+instructions: WORKER.md + QA.md + QUEUE row 8138b qa
+wip: wip/qa-8138b (not yet)
+next: checkout fix/find-ref-tractate-initials-after-al-8138-on8298 @ d7c6a14dd, own query set on v44
