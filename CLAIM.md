@@ -276,3 +276,12 @@ test/personal_notes/personal_note_tags_storage_test.dart | kept | T3 27.12 diff 
 test/personal_notes/personal_notes_engine_parity_test.dart | kept | T3 27.12 full read (fixture ported to SeforimTestLibrary; same assertions)
 test/personal_notes/personal_notes_query_plan_test.dart | kept | T3 27.12 diff re-read (import only)
 No ta14 changes → no test/audit-ta14e.
+
+## RUN T3 27.12 10:20Z–12:00Z — SUMMARY. upstream/dev e34af2750 (#8213 merged: search moved to otzaria_search; 239 test files changed).
+- Port: nothing. QA: claimed qa-ta10c-g → prbody/ta10c-g-qa READY (all 6 mutations, 1030→1026, coverage 4977=4977 reproduced; no commits).
+- ta11/ta12/ta14: #8213 changes re-read, all kept. ta13: new group test/audit-ta13e @ 901c09591 → prbody/ta13e-g-fix READY (3 strengthened: release_index_builder_cli, semantic_keyed_update, indexing_pause_economy).
+- Helping (T1 list, T1 last ran 09:22Z): ta1, ta2, ta5 #8213 changes all kept; ta4: test/audit-ta4e (installer_scripts_test strengthened) → prbody/ta4e-g-fix NOT READY — the file is on testaudit-openprs and open PR #6319 edits it (my miss; parked until #6319 closes).
+- Helping (no list): ta3, ta9 all kept; ta8: test/audit-ta8d @ 596b770c0 → prbody/ta8d-g-fix READY (duplicate assertion in startup_auto_reindex_test).
+- Helping T2 (its run ended 11:09Z): ta6 remaining 9 files read; 2 strengthened in smart_in_book_highlight_test (engine smart/advanced prime — painted results held without priming); test/audit-ta6 @ eabbcf2e4 → prbody/ta6-g-fix READY (all 176 test/search files in ledger).
+- Checked: test/audit-ta13b merged into e34af2750 locally — semantic_mirror_update/drive_files 87 pass, analyze clean (not pushed).
+- Needs QA: qa-ta13e-g, qa-ta8d-g (T1 or T2), qa-ta6-g (T1 only — T2 and T3 both committed). ta7 still IN PROGRESS (PR-blocked files only).
