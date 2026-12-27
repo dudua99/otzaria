@@ -30,3 +30,4 @@ done so far:
 - base suite (dev) still running /root/qaw/suite_base.log; branch suite must be RE-RUN on final head (was killed: files changed mid-run)
 running: harness q_author + q_mine on new head -> /root/qaw/outA_qa3.tsv out_qa3.tsv
 next: compare vs base outs (outA_base.tsv, out_base.tsv), rerun branch suite, push commits to fix/find-ref-numeral-location-7955-v4, prbody/re8297-qa
+heartbeat: 2026-12-27T03:12:36Z (loop)
