@@ -19,3 +19,4 @@ heartbeat: 2026-12-27T05:33:59Z (loop)
 heartbeat: 2026-12-27T05:49:02Z (loop)
 - 05:49Z normal 5 pairs (m-*-normal.tsv): max_build cold 58->20, warm 45->26; lag_run 45->18 / 36->13; ui_block 67->50 / 56->42; content same.
 - weak 5 pairs: warm max_build 54->32, ui_block 107->92; COLD bimodal on branch (content 318/348/463/655/725 vs dev 364-480): isolate competes for the single core. Running 5 more weak cold pairs (TAG=2 WARM=1). If cold weak stays worse -> switch to lazy build on first browse in the repository (like _aramaicPositionsByKey), cold = dev.
+heartbeat: 2026-12-27T06:04:04Z (loop)
