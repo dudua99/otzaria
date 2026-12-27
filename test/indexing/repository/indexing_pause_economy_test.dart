@@ -156,13 +156,18 @@ void main() {
       final repository = IndexingRepository(provider);
       expect(repository.isEconomyIndexing, isFalse);
 
+      String? saved() =>
+          Settings.getValue<String>(SettingsRepository.keyIndexingResourceMode);
+
       await repository.setEconomyIndexing(true);
       expect(repository.isEconomyIndexing, isTrue);
       expect(provider.engineInstance.economyCalls, [true]);
+      expect(saved(), IndexingResourceMode.economy.name);
 
       await repository.setEconomyIndexing(false);
       expect(repository.isEconomyIndexing, isFalse);
       expect(provider.engineInstance.economyCalls, [true, false]);
+      expect(saved(), IndexingResourceMode.normal.name);
     });
 
     test('כשל במנוע אינו משנה את המצב שנשמר', () async {
