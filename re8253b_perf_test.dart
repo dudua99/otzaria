@@ -294,6 +294,7 @@ Future<void> _body(WidgetTester tester, IntegrationTestWidgetsFlutterBinding bin
       ctx.read<NavigationBloc>().add(NavigateToScreen(Screen.reading));
       await tester.pump();
       final tab = tabs.state.tabs.whereType<TextBookTab>().last;
+      _note('[$name] t0epochMs=${t0 ~/ 1000}');
       int? textObs, markedObs, commObs, revealObs;
       var prevUs = DateTime.now().microsecondsSinceEpoch;
       var prevTl = developer.Timeline.now;

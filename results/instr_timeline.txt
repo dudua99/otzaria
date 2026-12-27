@@ -1,0 +1,56 @@
+[T8253] 1798332831667 emitLoaded awaiting=true anchorReady=null
+[T8253] 1798332831667 commentatorsStart
+[T8253] 1798332831877 commentatorsDetailed n=30
+[T8253] 1798332831946 linksStart resolved=false targets=0 win=100-456
+[T8253] 1798332832248 linksDone n=2228
+[T8253] 1798332832297 applyLinks settles=false n=2228
+[T8253] 1798332832787 updateAvailableCommentators restored=null
+[T8253] 1798332832894 linksStart resolved=false targets=3 win=99-455
+[T8253] 1798332833281 linksDone n=3315
+[T8253] 1798332833408 applyLinks settles=true n=3315
+[PERF] [cold] t0epochMs=1798332846429
+[T8253] 1798332846498 emitLoaded awaiting=true anchorReady=null
+[T8253] 1798332846498 commentatorsStart
+[T8253] 1798332846735 commentatorsDetailed n=30
+[T8253] 1798332846781 linksStart resolved=false targets=0 win=100-456
+[T8253] 1798332846804 updateAvailableCommentators restored=null
+[T8253] 1798332846914 linksDone n=2228
+[T8253] 1798332846925 linksStart resolved=true targets=3 win=99-455
+[T8253] 1798332846929 applyLinks settles=false n=2228
+[T8253] 1798332847113 linksDone n=3315
+[T8253] 1798332847129 applyLinks settles=true n=3315
+[PERF] {"phase":"instrAfter","run":"cold","textOnScreenMs":1108.673,"markedOnScreenMs":1108.673,"commentaryOnScreenMs":1108.673,"revealObservedMs":880.359,"maxGapMs":251.629,"maxGapAtMs":1627.553,"frames":68,"maxBuildMs":126.137,"maxRasterMs":211.888}
+[PERF] [warm1] t0epochMs=1798332877546
+[T8253] 1798332877694 emitLoaded awaiting=true anchorReady=null
+[T8253] 1798332877694 commentatorsStart
+[T8253] 1798332877924 commentatorsDetailed n=30
+[T8253] 1798332877947 updateAvailableCommentators restored=null
+[T8253] 1798332877953 linksStart resolved=false targets=3 win=100-450
+[T8253] 1798332878246 linksDone n=3294
+[T8253] 1798332878275 applyLinks settles=false n=3294
+[T8253] 1798332878293 settledEvent sig=true
+[PERF] {"phase":"instrAfter","run":"warm1","textOnScreenMs":1156.417,"markedOnScreenMs":1156.417,"commentaryOnScreenMs":1294.155,"revealObservedMs":977.039,"maxGapMs":284.557,"maxGapAtMs":692.482,"frames":65,"maxBuildMs":133.809,"maxRasterMs":181.457}
+[PERF] [warm2] t0epochMs=1798332908371
+[T8253] 1798332908500 emitLoaded awaiting=true anchorReady=null
+[T8253] 1798332908501 commentatorsStart
+[T8253] 1798332908680 commentatorsDetailed n=30
+[T8253] 1798332908751 linksStart resolved=false targets=0 win=100-456
+[T8253] 1798332908760 updateAvailableCommentators restored=null
+[T8253] 1798332908913 linksDone n=2228
+[T8253] 1798332908927 linksStart resolved=true targets=3 win=99-455
+[T8253] 1798332908929 applyLinks settles=false n=2228
+[T8253] 1798332909079 linksDone n=3315
+[T8253] 1798332909114 applyLinks settles=true n=3315
+[PERF] {"phase":"instrAfter","run":"warm2","textOnScreenMs":1082.339,"markedOnScreenMs":1082.339,"commentaryOnScreenMs":1082.339,"revealObservedMs":870.684,"maxGapMs":228.136,"maxGapAtMs":1442.221,"frames":71,"maxBuildMs":108.698,"maxRasterMs":161.75}
+[PERF] [warm3] t0epochMs=1798332938049
+[T8253] 1798332938125 emitLoaded awaiting=true anchorReady=null
+[T8253] 1798332938125 commentatorsStart
+[T8253] 1798332938300 commentatorsDetailed n=30
+[T8253] 1798332938405 linksStart resolved=false targets=0 win=100-456
+[T8253] 1798332938410 updateAvailableCommentators restored=null
+[T8253] 1798332938577 linksDone n=2228
+[T8253] 1798332938583 linksStart resolved=true targets=3 win=99-455
+[T8253] 1798332938586 applyLinks settles=false n=2228
+[T8253] 1798332938712 linksDone n=3315
+[T8253] 1798332938739 applyLinks settles=true n=3315
+[PERF] {"phase":"instrAfter","run":"warm3","textOnScreenMs":985.299,"markedOnScreenMs":985.299,"commentaryOnScreenMs":985.299,"revealObservedMs":804.097,"maxGapMs":216.673,"maxGapAtMs":1405.154,"frames":71,"maxBuildMs":97.416,"maxRasterMs":157.328}

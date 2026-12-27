@@ -1,0 +1,5 @@
+run	emitLoaded	commentatorsDetailed	updateAvailableCommentators	linksStart	linksStartResolved	applySettles	revealObserved	textOnScreen
+cold	69	306	375	352	496	700	880	1109
+warm1	148	378	401	407	-	747	977	1156
+warm2	129	309	389	380	556	743	871	1082
+warm3	76	251	361	356	534	690	804	985
