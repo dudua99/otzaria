@@ -1,0 +1,69 @@
+== scroll just opened משנה ברורה@9000 [cold] window 69.5s: 1217 statements, 2369 rows, 125 ms in sqlite
+       3x     312 rows     44.2 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+       3x    1189 rows     23.7 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+     390x     390 rows     20.0 ms  [db_read_worker]  SELECT id FROM book WHERE title = ? AND categoryId = ? LIMIT N
+       2x       2 rows     15.9 ms  [db_read_worker]  WITH RECURSIVE chain(id, parentId, textId, level) AS ( SELECT te.id, te.parentId, te.textId, te.level FROM line l JOIN line_toc lt ON lt.lineId = l.id JOIN tocEntry te ON te.id = lt.tocEntryId WHERE l.bookId = ? AND l.li
+       1x      21 rows     10.6 ms  [db_read_worker]   WITH RECURSIVE decl(bookId, baseId) AS (SELECT bookId, baseBookId FROM book_base_text UNION ALL SELECT commentatorBookId, bookId FROM default_commentator), ancestors(id) AS ( SELECT baseId FROM decl WHERE bookId = ? UNI
+       2x      38 rows      8.1 ms  [db_read_worker]  SELECT l.targetBookId, b.title AS targetBookTitle, b.categoryId AS targetCategoryId, NULL AS targetFileType, MIN(ct.name) AS connectionType, MIN(tl.lineIndex) AS minTargetLineIndex, MAX(tl.lineIndex) AS maxTargetLineInde
+     390x     390 rows      2.2 ms  [db_read_worker]  SELECT totalLines FROM book WHERE id = ?
+       6x       6 rows      0.3 ms  [db_read_worker]  SELECT * FROM book WHERE title = ? AND categoryId = ? LIMIT N;
+       1x       1 rows      0.1 ms  [db_read_worker]  PRAGMA schema_version
+       6x       6 rows      0.1 ms  [db_read_worker]   SELECT a.* FROM author a JOIN book_author ba ON a.id = ba.authorId WHERE ba.bookId = ? 
+       6x       0 rows      0.1 ms  [db_read_worker]   SELECT t.* FROM topic t JOIN book_topic bt ON t.id = bt.topicId WHERE bt.bookId = ? 
+       3x       3 rows      0.1 ms  [db_read_worker]  SELECT id FROM book WHERE id = ? AND title = ? AND categoryId = ?
+== scroll just opened משנה ברורה@9000 [warm1] window 71.0s: 1227 statements, 2350 rows, 134 ms in sqlite
+       3x    1184 rows     52.1 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+       3x     312 rows     50.4 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+     402x     402 rows     19.7 ms  [db_read_worker]  SELECT id FROM book WHERE title = ? AND categoryId = ? LIMIT N
+       1x      21 rows      6.2 ms  [db_read_worker]   WITH RECURSIVE decl(bookId, baseId) AS (SELECT bookId, baseBookId FROM book_base_text UNION ALL SELECT commentatorBookId, bookId FROM default_commentator), ancestors(id) AS ( SELECT baseId FROM decl WHERE bookId = ? UNI
+     402x     402 rows      2.9 ms  [db_read_worker]  SELECT totalLines FROM book WHERE id = ?
+       1x      19 rows      2.7 ms  [db_read_worker]  SELECT l.targetBookId, b.title AS targetBookTitle, b.categoryId AS targetCategoryId, NULL AS targetFileType, MIN(ct.name) AS connectionType, MIN(tl.lineIndex) AS minTargetLineIndex, MAX(tl.lineIndex) AS maxTargetLineInde
+       2x       2 rows      0.2 ms  [db_read_worker]  SELECT * FROM book WHERE title = ? AND categoryId = ? LIMIT N;
+       3x       3 rows      0.1 ms  [db_read_worker]  SELECT id FROM book WHERE id = ? AND title = ? AND categoryId = ?
+       2x       2 rows      0.0 ms  [db_read_worker]   SELECT a.* FROM author a JOIN book_author ba ON a.id = ba.authorId WHERE ba.bookId = ? 
+       2x       3 rows      0.0 ms  [db_read_worker]   SELECT pd.* FROM pub_date pd JOIN book_pub_date bpd ON pd.id = bpd.pubDateId WHERE bpd.bookId = ? 
+       2x       0 rows      0.0 ms  [db_read_worker]   SELECT t.* FROM topic t JOIN book_topic bt ON t.id = bt.topicId WHERE bt.bookId = ? 
+       2x       0 rows      0.0 ms  [db_read_worker]   SELECT pp.* FROM pub_place pp JOIN book_pub_place bpp ON pp.id = bpp.pubPlaceId WHERE bpp.bookId = ? 
+== scroll just opened שולחן ערוך אורח חיים@2500 [cold] window 25.0s: 3 statements, 3515 rows, 207 ms in sqlite
+       1x     632 rows    105.5 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+       1x    2882 rows    101.1 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+       1x       1 rows      0.1 ms  [db_read_worker]  SELECT id FROM book WHERE id = ? AND title = ? AND categoryId = ?
+== scroll just opened שולחן ערוך אורח חיים@2500 [warm1] window 24.9s: 747 statements, 4066 rows, 914 ms in sqlite
+       1x      31 rows    505.5 ms  [db_read_worker]  SELECT DISTINCT g.targetBookId, b.title AS targetBookTitle, a.name AS author, SUM(g.linkCount) AS linkCount FROM ( SELECT l.targetBookId, COUNT(*) AS linkCount FROM link l JOIN connection_type ct ON l.connectionTypeId = 
+       1x     632 rows    228.8 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+       1x    2882 rows    151.4 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+       1x       1 rows     13.6 ms  [db_read_worker]  SELECT id FROM book WHERE id = ? AND title = ? AND categoryId = ?
+     244x     244 rows     12.3 ms  [db_read_worker]  SELECT id FROM book WHERE title = ? AND categoryId = ? LIMIT N
+     244x     244 rows      2.2 ms  [db_read_worker]  SELECT totalLines FROM book WHERE id = ?
+       2x       2 rows      0.1 ms  [db_read_worker]  SELECT * FROM book WHERE title = ? AND categoryId = ? LIMIT N;
+       1x       2 rows      0.1 ms  [main]  WITH RECURSIVE ancestors(id, parentId) AS ( SELECT id, parentId FROM category WHERE id = ? UNION SELECT parent.id, parent.parentId FROM ancestors JOIN category AS parent ON parent.id = ancestors.parentId ) SELECT categor
+       1x       1 rows      0.1 ms  [db_read_worker]  PRAGMA schema_version
+       1x      21 rows      0.0 ms  [db_read_worker]  SELECT bookId FROM book_base_text WHERE baseBookId = ?
+       1x       4 rows      0.0 ms  [db_read_worker]  SELECT b.title AS targetBookTitle, dc.position, b.id AS targetBookId FROM default_commentator dc JOIN book b ON dc.commentatorBookId = b.id WHERE dc.bookId = ? ORDER BY dc.position;
+       1x       1 rows      0.0 ms  [db_read_worker]   SELECT a.* FROM author a JOIN book_author ba ON a.id = ba.authorId WHERE ba.bookId = ? 
+== open בראשית [cold] window 15.6s: 108 statements, 47381 rows, 2401 ms in sqlite
+       2x   32169 rows   1334.7 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+       3x   14106 rows    652.7 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+       1x       0 rows    281.0 ms  [db_read_worker]   WITH win AS ( SELECT id, bookId, lineIndex FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) SELECT w.lineIndex AS sourceLineIndex FROM win w CROSS JOIN link l ON l.sourceLineId = w.id AND +l.sourceBookId = w.b
+       1x     115 rows    123.1 ms  [db_read_worker]  SELECT DISTINCT g.targetBookId, b.title AS targetBookTitle, a.name AS author, SUM(g.linkCount) AS linkCount FROM ( SELECT l.targetBookId, COUNT(*) AS linkCount FROM link l JOIN connection_type ct ON l.connectionTypeId = 
+       2x     192 rows      6.2 ms  [db_read_worker]   SELECT s.key AS structureKey, e.level AS level, l.lineIndex AS lineIndex, t.text AS label, lc.content AS line0, (SELECT pc.content FROM line p JOIN line_content pc ON pc.id = p.id WHERE p.bookId = l.bookId AND p.lineInd
+      21x      21 rows      0.8 ms  [_RemoteRunner._remoteExecute,d]  SELECT id FROM book WHERE title = ? AND categoryId = ? LIMIT N
+       2x     352 rows      0.4 ms  [_RemoteRunner._remoteExecute]  SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION 
+       2x     274 rows      0.3 ms  [_RemoteRunner._remoteExecute]  SELECT type, name, sql FROM sqlite_master WHERE type IN (?,..)
+       5x       5 rows      0.2 ms  [db_read_worker]  SELECT * FROM book WHERE title = ? AND categoryId = ? LIMIT N;
+       1x       0 rows      0.2 ms  [db_read_worker]  WITH RECURSIVE chain(id, parentId, textId, level) AS ( SELECT te.id, te.parentId, te.textId, te.level FROM line l JOIN line_toc lt ON lt.lineId = l.id JOIN tocEntry te ON te.id = lt.tocEntryId WHERE l.bookId = ? AND l.li
+       2x       4 rows      0.2 ms  [main]  WITH RECURSIVE ancestors(id, parentId) AS ( SELECT id, parentId FROM category WHERE id = ? UNION SELECT parent.id, parent.parentId FROM ancestors JOIN category AS parent ON parent.id = ancestors.parentId ) SELECT categor
+       1x      51 rows      0.2 ms  [find_ref_db_worker]  SELECT t.*, tt.text, COALESCE(l.lineIndex, t.lineId) as lineIndex FROM tocEntry t JOIN tocText tt ON t.textId = tt.id LEFT JOIN line l ON t.lineId = l.id WHERE t.bookId = ? ORDER BY COALESCE(l.lineIndex, t.lineId) ASC, C
+== open בראשית [warm1] window -1.0s: 81 statements, 42658 rows, 1915 ms in sqlite
+       2x   32169 rows    994.2 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+       1x       0 rows    330.1 ms  [db_read_worker]   WITH win AS ( SELECT id, bookId, lineIndex FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) SELECT w.lineIndex AS sourceLineIndex FROM win w CROSS JOIN link l ON l.sourceLineId = w.id AND +l.sourceBookId = w.b
+       1x     115 rows    315.8 ms  [db_read_worker]  SELECT DISTINCT g.targetBookId, b.title AS targetBookTitle, a.name AS author, SUM(g.linkCount) AS linkCount FROM ( SELECT l.targetBookId, COUNT(*) AS linkCount FROM link l JOIN connection_type ct ON l.connectionTypeId = 
+       2x    9495 rows    271.8 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+       1x      96 rows      0.7 ms  [db_read_worker]   SELECT s.key AS structureKey, e.level AS level, l.lineIndex AS lineIndex, t.text AS label, lc.content AS line0, (SELECT pc.content FROM line p JOIN line_content pc ON pc.id = p.id WHERE p.bookId = l.bookId AND p.lineInd
+      15x      15 rows      0.6 ms  [_RemoteRunner._remoteExecute,d]  SELECT id FROM book WHERE title = ? AND categoryId = ? LIMIT N
+       2x     352 rows      0.3 ms  [_RemoteRunner._remoteExecute]  SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION ALL SELECT ? AS t, name FROM pragma_table_info(?) UNION 
+       1x       0 rows      0.2 ms  [db_read_worker]  WITH RECURSIVE chain(id, parentId, textId, level) AS ( SELECT te.id, te.parentId, te.textId, te.level FROM line l JOIN line_toc lt ON lt.lineId = l.id JOIN tocEntry te ON te.id = lt.tocEntryId WHERE l.bookId = ? AND l.li
+       4x       4 rows      0.2 ms  [db_read_worker]  SELECT * FROM book WHERE title = ? AND categoryId = ? LIMIT N;
+       1x      51 rows      0.2 ms  [find_ref_db_worker]  SELECT t.*, tt.text, COALESCE(l.lineIndex, t.lineId) as lineIndex FROM tocEntry t JOIN tocText tt ON t.textId = tt.id LEFT JOIN line l ON t.lineId = l.id WHERE t.bookId = ? ORDER BY COALESCE(l.lineIndex, t.lineId) ASC, C
+       2x     274 rows      0.2 ms  [_RemoteRunner._remoteExecute]  SELECT type, name, sql FROM sqlite_master WHERE type IN (?,..)
+       1x       2 rows      0.2 ms  [main]  WITH RECURSIVE ancestors(id, parentId) AS ( SELECT id, parentId FROM category WHERE id = ? UNION SELECT parent.id, parent.parentId FROM ancestors JOIN category AS parent ON parent.id = ancestors.parentId ) SELECT categor

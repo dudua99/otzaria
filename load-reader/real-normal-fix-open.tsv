@@ -1,0 +1,5 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	75.9	scroll just opened משנה ברורה@9000	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:01:00.000000: waiting for book משנה ברורה									
+normal	1	75.9	scroll just opened משנה ברורה@9000	warm	1				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:01:00.000000: waiting for book משנה ברורה									
+normal	1	75.9	open בראשית	cold	0	525.3	525.3		208.6	16	16	16		8600.0	938.6	43724	424	87218	12936		208.6	210.6	25.0	42.4	0.0	1755.6	86.4	425.7	7
+normal	1	75.9	open בראשית	warm	1	273.9	405.7		174.8	15	15	15		7270.0	937.6	0	156	83747	12274		174.8	3054.9	26.5	91.0	0.0	1568.9	68.5	211.7	5

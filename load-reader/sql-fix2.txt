@@ -1,0 +1,35 @@
+== scroll just opened משנה ברורה@9000 [cold] window 66.9s: 98 statements, 1640 rows, 82 ms in sqlite
+       3x    1188 rows     27.8 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+       3x      57 rows     24.1 ms  [db_read_worker]  SELECT l.targetBookId, b.title AS targetBookTitle, b.categoryId AS targetCategoryId, NULL AS targetFileType, MIN(ct.name) AS connectionType, MIN(tl.lineIndex) AS minTargetLineIndex, MAX(tl.lineIndex) AS maxTargetLineInde
+       3x     313 rows     20.1 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+       1x      21 rows      7.8 ms  [db_read_worker]   WITH RECURSIVE decl(bookId, baseId) AS (SELECT bookId, baseBookId FROM book_base_text UNION ALL SELECT commentatorBookId, bookId FROM default_commentator), ancestors(id) AS ( SELECT baseId FROM decl WHERE bookId = ? UNI
+      18x      18 rows      0.8 ms  [db_read_worker]  SELECT id FROM book WHERE title = ? AND categoryId = ? LIMIT N
+       6x       6 rows      0.5 ms  [db_read_worker]  SELECT * FROM book WHERE title = ? AND categoryId = ? LIMIT N;
+       3x       3 rows      0.1 ms  [db_read_worker]  SELECT id FROM book WHERE id = ? AND title = ? AND categoryId = ?
+       1x       1 rows      0.1 ms  [db_read_worker]  PRAGMA schema_version
+      18x      18 rows      0.1 ms  [db_read_worker]  SELECT totalLines FROM book WHERE id = ?
+       6x       6 rows      0.1 ms  [db_read_worker]   SELECT a.* FROM author a JOIN book_author ba ON a.id = ba.authorId WHERE ba.bookId = ? 
+       6x       9 rows      0.1 ms  [db_read_worker]   SELECT pd.* FROM pub_date pd JOIN book_pub_date bpd ON pd.id = bpd.pubDateId WHERE bpd.bookId = ? 
+       6x       0 rows      0.0 ms  [db_read_worker]   SELECT t.* FROM topic t JOIN book_topic bt ON t.id = bt.topicId WHERE bt.bookId = ? 
+== scroll just opened משנה ברורה@9000 [warm1] window 67.6s: 82 statements, 1604 rows, 72 ms in sqlite
+       3x     312 rows     26.8 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+       3x    1188 rows     22.3 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+       1x      21 rows      8.7 ms  [db_read_worker]   WITH RECURSIVE decl(bookId, baseId) AS (SELECT bookId, baseBookId FROM book_base_text UNION ALL SELECT commentatorBookId, bookId FROM default_commentator), ancestors(id) AS ( SELECT baseId FROM decl WHERE bookId = ? UNI
+       1x      14 rows      7.2 ms  [db_read_worker]  SELECT l.*, COALESCE(lc.content, ?) AS content FROM line l LEFT JOIN line_content lc ON lc.id = l.id WHERE l.bookId = ? AND l.lineIndex >= ? AND l.lineIndex <= ? ORDER BY l.lineIndex;
+       1x      19 rows      4.1 ms  [db_read_worker]  SELECT l.targetBookId, b.title AS targetBookTitle, b.categoryId AS targetCategoryId, NULL AS targetFileType, MIN(ct.name) AS connectionType, MIN(tl.lineIndex) AS minTargetLineIndex, MAX(tl.lineIndex) AS maxTargetLineInde
+       1x       1 rows      1.5 ms  [db_read_worker]  WITH RECURSIVE chain(id, parentId, textId, level) AS ( SELECT te.id, te.parentId, te.textId, te.level FROM line l JOIN line_toc lt ON lt.lineId = l.id JOIN tocEntry te ON te.id = lt.tocEntryId WHERE l.bookId = ? AND l.li
+      18x      18 rows      0.8 ms  [db_read_worker]  SELECT id FROM book WHERE title = ? AND categoryId = ? LIMIT N
+       3x       3 rows      0.3 ms  [db_read_worker]  SELECT * FROM book WHERE title = ? AND categoryId = ? LIMIT N;
+       3x       3 rows      0.1 ms  [db_read_worker]  SELECT id FROM book WHERE id = ? AND title = ? AND categoryId = ?
+      18x      18 rows      0.1 ms  [db_read_worker]  SELECT totalLines FROM book WHERE id = ?
+       3x       3 rows      0.0 ms  [db_read_worker]   SELECT a.* FROM author a JOIN book_author ba ON a.id = ba.authorId WHERE ba.bookId = ? 
+       3x       4 rows      0.0 ms  [db_read_worker]   SELECT pd.* FROM pub_date pd JOIN book_pub_date bpd ON pd.id = bpd.pubDateId WHERE bpd.bookId = ? 
+== scroll just opened שולחן ערוך אורח חיים@2500 [cold] window 23.7s: 3 statements, 3510 rows, 201 ms in sqlite
+       1x     629 rows    111.8 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+       1x    2880 rows     89.2 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+       1x       1 rows      0.0 ms  [db_read_worker]  SELECT id FROM book WHERE id = ? AND title = ? AND categoryId = ?
+== scroll just opened שולחן ערוך אורח חיים@2500 [warm1] window -1.0s: 4 statements, 3584 rows, 238 ms in sqlite
+       1x     636 rows    149.6 ms  [db_read_worker]   WITH win(id, bookId) AS ( SELECT id, bookId FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ), anchors(linkId, anchorLineId) AS ( SELECT l.id, l.sourceLineId FROM win w CROSS JOIN link l ON l.sourceLineId = w.i
+       1x    2946 rows     88.3 ms  [db_read_worker]   WITH window_anchors(linkId, anchorLineId) AS ( SELECT l.id, l.targetLineId FROM link l WHERE l.targetLineId IN ( SELECT id FROM line WHERE bookId = ? AND lineIndex BETWEEN ? AND ? ) UNION ALL SELECT lc.linkId, lc.lineId
+       1x       1 rows      0.0 ms  [db_read_worker]  PRAGMA schema_version
+       1x       1 rows      0.0 ms  [db_read_worker]  SELECT id FROM book WHERE id = ? AND title = ? AND categoryId = ?

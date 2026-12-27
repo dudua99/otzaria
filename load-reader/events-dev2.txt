@@ -1,0 +1,89 @@
+== scroll just opened משנה ברורה@9000 [cold]
+   worker textRange                 390x    3727.9 ms (wall, incl. queue)
+   worker batch                       8x     131.0 ms (wall, incl. queue)
+   worker linksRange                  3x     103.8 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           261
+   event  TextBookBloc                 UpdateVisibleIndecies                    130
+   event  TextBookBloc                 UpdateShownCommentators                  130
+   event  TextBookBloc                 ApplyBookContentRange                    130
+   event  TextBookBloc                 SetLinksLoading                          3
+   event  TextBookBloc                 _ApplyLinksWindow                        3
+== scroll just opened משנה ברורה@9000 [warm]
+   worker textRange                 402x    4507.2 ms (wall, incl. queue)
+   worker linksRange                  3x     202.4 ms (wall, incl. queue)
+   worker batch                       3x      24.8 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           270
+   event  TextBookBloc                 UpdateVisibleIndecies                    134
+   event  TextBookBloc                 UpdateShownCommentators                  134
+   event  TextBookBloc                 ApplyBookContentRange                    134
+   event  TextBookBloc                 SetLinksLoading                          3
+   event  TextBookBloc                 _ApplyLinksWindow                        3
+   event  TextBookBloc                 InitialLinksSettled                      1
+== scroll just opened שולחן ערוך אורח חיים@2500 [cold]
+   worker linksRange                  1x     257.5 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           77
+   event  TextBookBloc                 UpdateVisibleIndecies                    75
+   event  TextBookBloc                 UpdateShownCommentators                  75
+   event  TextBookBloc                 SetLinksLoading                          1
+   event  TextBookBloc                 _ApplyLinksWindow                        1
+== scroll just opened שולחן ערוך אורח חיים@2500 [warm]
+   worker textRange                 244x    8238.7 ms (wall, incl. queue)
+   worker batch                       3x    1908.1 ms (wall, incl. queue)
+   worker linksRange                  1x     496.7 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           167
+   event  TextBookBloc                 UpdateVisibleIndecies                    84
+   event  TextBookBloc                 UpdateShownCommentators                  83
+   event  TextBookBloc                 ApplyBookContentRange                    79
+   event  TextBookBloc                 ApplyBookContentRanges                   2
+   event  TextBookBloc                 UpdateResolvedBookId                     1
+   event  TextBookBloc                 UpdateAvailableCommentators              1
+   event  TextBookBloc                 SetLinksLoading                          1
+   event  TextBookBloc                 _ApplyLinksWindow                        1
+== open בראשית [cold]
+   worker textRange                  16x    4729.6 ms (wall, incl. queue)
+   worker linksRange                  4x    3347.4 ms (wall, incl. queue)
+   worker batch                       7x    1629.5 ms (wall, incl. queue)
+   worker inlineSectionMarks          2x    1094.4 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           19
+   event  TextBookBloc                 ApplyBookContentRange                    6
+   event  TextBookBloc                 UpdateShownCommentators                  4
+   event  TextBookBloc                 _ApplyLinksWindow                        3
+   event  TextBookBloc                 UpdateVisibleIndecies                    3
+   event  TextBookBloc                 UpdateResolvedBookId                     2
+   event  TextBookBloc                 SetLinksLoading                          2
+   event  TabsBloc                     OpenOrFocusTab                           1
+   event  NavigationBloc               NavigateToScreen                         1
+   event  NavigationBloc               SyncScreenWithActivePane                 1
+   event  HistoryBloc                  CaptureStateForHistory                   1
+   event  TextBookBloc                 SetTabVisibility                         1
+   event  TextBookBloc                 LoadContent                              1
+   change TextBookBloc                 TextBookLoading                          1
+   event  TextBookBloc                 UpdateDivineNames                        1
+   event  PersonalNotesBloc            LoadPersonalNotes                        1
+   event  TextBookBloc                 UpdateAvailableCommentators              1
+   event  TextBookBloc                 UpdateCommentators                       1
+   event  TextBookBloc                 ApplyBookContentRanges                   1
+== open בראשית [warm]
+   worker textRange                  11x    2731.5 ms (wall, incl. queue)
+   worker linksRange                  3x    2170.1 ms (wall, incl. queue)
+   worker batch                       6x    1599.6 ms (wall, incl. queue)
+   worker inlineSectionMarks          1x     235.7 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           14
+   event  TextBookBloc                 ApplyBookContentRange                    3
+   event  TextBookBloc                 UpdateShownCommentators                  3
+   event  TextBookBloc                 UpdateVisibleIndecies                    2
+   event  TextBookBloc                 SetLinksLoading                          2
+   event  TextBookBloc                 _ApplyLinksWindow                        2
+   event  TabsBloc                     OpenOrFocusTab                           1
+   event  NavigationBloc               NavigateToScreen                         1
+   event  NavigationBloc               SyncScreenWithActivePane                 1
+   event  HistoryBloc                  CaptureStateForHistory                   1
+   event  TextBookBloc                 SetTabVisibility                         1
+   event  TextBookBloc                 LoadContent                              1
+   change TextBookBloc                 TextBookLoading                          1
+   event  TextBookBloc                 UpdateDivineNames                        1
+   event  PersonalNotesBloc            LoadPersonalNotes                        1
+   event  TextBookBloc                 UpdateResolvedBookId                     1
+   event  TextBookBloc                 UpdateAvailableCommentators              1
+   event  TextBookBloc                 UpdateCommentators                       1
+   event  TextBookBloc                 ApplyBookContentRanges                   1

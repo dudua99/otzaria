@@ -1,0 +1,131 @@
+== open בראשית [cold]
+   worker textRange                  11x    2021.0 ms (wall, incl. queue)
+   worker linksRange                  3x    1277.5 ms (wall, incl. queue)
+   worker batch                       6x     829.3 ms (wall, incl. queue)
+   worker inlineSectionMarks          1x      53.3 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           14
+   event  TextBookBloc                 ApplyBookContentRange                    3
+   event  TextBookBloc                 UpdateVisibleIndecies                    2
+   event  TextBookBloc                 UpdateShownCommentators                  2
+   event  TextBookBloc                 SetLinksLoading                          2
+   event  TextBookBloc                 _ApplyLinksWindow                        2
+   event  TabsBloc                     OpenOrFocusTab                           1
+   event  NavigationBloc               NavigateToScreen                         1
+   event  NavigationBloc               SyncScreenWithActivePane                 1
+   event  TextBookBloc                 SetTabVisibility                         1
+   event  TextBookBloc                 LoadContent                              1
+   change TextBookBloc                 TextBookLoading                          1
+   event  TextBookBloc                 UpdateDivineNames                        1
+   event  PersonalNotesBloc            LoadPersonalNotes                        1
+   event  TextBookBloc                 UpdateAvailableCommentators              1
+   event  TextBookBloc                 UpdateCommentators                       1
+   event  TextBookBloc                 UpdateResolvedBookId                     1
+   event  TextBookBloc                 ApplyBookContentRanges                   1
+== open בראשית [warm]
+   worker batch                       6x    1356.6 ms (wall, incl. queue)
+   worker textRange                   9x    1297.3 ms (wall, incl. queue)
+   worker linksRange                  3x    1097.8 ms (wall, incl. queue)
+   worker inlineSectionMarks          1x      80.1 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           15
+   event  TextBookBloc                 UpdateShownCommentators                  3
+   event  TextBookBloc                 UpdateVisibleIndecies                    2
+   event  TextBookBloc                 SetLinksLoading                          2
+   event  TextBookBloc                 _ApplyLinksWindow                        2
+   event  TextBookBloc                 ApplyBookContentRange                    2
+   event  TabsBloc                     OpenOrFocusTab                           1
+   event  NavigationBloc               NavigateToScreen                         1
+   event  NavigationBloc               SyncScreenWithActivePane                 1
+   event  HistoryBloc                  CaptureStateForHistory                   1
+   event  TextBookBloc                 SetTabVisibility                         1
+   event  TextBookBloc                 LoadContent                              1
+   change TextBookBloc                 TextBookLoading                          1
+   event  TextBookBloc                 UpdateDivineNames                        1
+   event  PersonalNotesBloc            LoadPersonalNotes                        1
+   event  TextBookBloc                 UpdateResolvedBookId                     1
+   event  TextBookBloc                 ApplyBookContentRanges                   1
+   event  TextBookBloc                 UpdateAvailableCommentators              1
+   event  TextBookBloc                 UpdateCommentators                       1
+== open ברכות [cold]
+   worker textRange                  11x     336.2 ms (wall, incl. queue)
+   worker linksRange                  3x     295.9 ms (wall, incl. queue)
+   worker batch                       6x     272.0 ms (wall, incl. queue)
+   worker inlineSectionMarks          1x      87.8 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           13
+   event  TextBookBloc                 ApplyBookContentRange                    2
+   event  TextBookBloc                 UpdateShownCommentators                  2
+   event  TextBookBloc                 SetLinksLoading                          2
+   event  TextBookBloc                 _ApplyLinksWindow                        2
+   event  TabsBloc                     OpenOrFocusTab                           1
+   event  NavigationBloc               NavigateToScreen                         1
+   event  NavigationBloc               SyncScreenWithActivePane                 1
+   event  HistoryBloc                  CaptureStateForHistory                   1
+   event  TextBookBloc                 SetTabVisibility                         1
+   event  TextBookBloc                 LoadContent                              1
+   change TextBookBloc                 TextBookLoading                          1
+   event  TextBookBloc                 UpdateDivineNames                        1
+   event  TextBookBloc                 UpdateResolvedBookId                     1
+   event  PersonalNotesBloc            LoadPersonalNotes                        1
+   event  TextBookBloc                 UpdateVisibleIndecies                    1
+   event  TextBookBloc                 UpdateAvailableCommentators              1
+   event  TextBookBloc                 UpdateCommentators                       1
+   event  TextBookBloc                 ApplyBookContentRanges                   1
+== open ברכות [warm]
+   worker batch                       6x     317.4 ms (wall, incl. queue)
+   worker textRange                  11x     283.7 ms (wall, incl. queue)
+   worker linksRange                  3x     207.7 ms (wall, incl. queue)
+   worker inlineSectionMarks          1x      25.9 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           14
+   event  TextBookBloc                 ApplyBookContentRange                    2
+   event  TextBookBloc                 UpdateShownCommentators                  2
+   event  TextBookBloc                 SetLinksLoading                          2
+   event  TextBookBloc                 _ApplyLinksWindow                        2
+   event  TabsBloc                     OpenOrFocusTab                           1
+   event  NavigationBloc               NavigateToScreen                         1
+   event  NavigationBloc               SyncScreenWithActivePane                 1
+   event  HistoryBloc                  CaptureStateForHistory                   1
+   event  TextBookBloc                 SetTabVisibility                         1
+   event  TextBookBloc                 LoadContent                              1
+   change TextBookBloc                 TextBookLoading                          1
+   event  TextBookBloc                 UpdateDivineNames                        1
+   event  PersonalNotesBloc            LoadPersonalNotes                        1
+   event  TextBookBloc                 UpdateVisibleIndecies                    1
+   event  TextBookBloc                 UpdateResolvedBookId                     1
+   event  TextBookBloc                 UpdateAvailableCommentators              1
+   event  TextBookBloc                 UpdateCommentators                       1
+   event  TextBookBloc                 ApplyBookContentRanges                   1
+== scroll 200 lines בראשית [cold]
+   worker linksRange                  1x     579.7 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           75
+   event  TextBookBloc                 UpdateVisibleIndecies                    73
+   event  TextBookBloc                 UpdateShownCommentators                  68
+   event  TextBookBloc                 SetLinksLoading                          1
+   event  TextBookBloc                 _ApplyLinksWindow                        1
+== scroll 200 lines בראשית [warm]
+   worker linksRange                  1x     729.7 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           70
+   event  TextBookBloc                 UpdateVisibleIndecies                    68
+   event  TextBookBloc                 UpdateShownCommentators                  62
+   event  TextBookBloc                 SetLinksLoading                          1
+   event  TextBookBloc                 _ApplyLinksWindow                        1
+== switch tab and back [cold]
+   worker textRange                   7x      88.0 ms (wall, incl. queue)
+   worker batch                       6x      59.5 ms (wall, incl. queue)
+   event  TextBookBloc                 SetTabVisibility                         4
+   event  TabsBloc                     SetCurrentTab                            2
+   event  NavigationBloc               SyncScreenWithActivePane                 2
+   event  HistoryBloc                  CaptureStateForHistory                   2
+   change TextBookBloc                 TextBookLoaded                           2
+   event  TextBookBloc                 ApplyBookContentRange                    1
+   event  TextBookBloc                 ApplyBookContentRanges                   1
+   event  HistoryBloc                  BulkAddHistory                           1
+== switch tab and back [warm]
+   worker textRange                   7x     116.0 ms (wall, incl. queue)
+   worker batch                       6x      56.4 ms (wall, incl. queue)
+   event  TextBookBloc                 SetTabVisibility                         4
+   event  TabsBloc                     SetCurrentTab                            2
+   event  NavigationBloc               SyncScreenWithActivePane                 2
+   event  HistoryBloc                  CaptureStateForHistory                   2
+   change TextBookBloc                 TextBookLoaded                           2
+   event  TextBookBloc                 ApplyBookContentRange                    1
+   event  TextBookBloc                 ApplyBookContentRanges                   1
+   event  HistoryBloc                  BulkAddHistory                           1

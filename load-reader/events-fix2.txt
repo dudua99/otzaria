@@ -1,0 +1,37 @@
+== scroll just opened משנה ברורה@9000 [cold]
+   worker textRange                  18x     254.2 ms (wall, incl. queue)
+   worker batch                       9x     215.1 ms (wall, incl. queue)
+   worker linksRange                  3x     102.1 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           155
+   event  TextBookBloc                 UpdateVisibleIndecies                    143
+   event  TextBookBloc                 UpdateShownCommentators                  143
+   event  TextBookBloc                 ApplyBookContentRange                    6
+   event  TextBookBloc                 SetLinksLoading                          3
+   event  TextBookBloc                 _ApplyLinksWindow                        3
+   event  TextBookBloc                 InitialLinksSettled                      1
+== scroll just opened משנה ברורה@9000 [warm]
+   worker textRange                  18x     144.5 ms (wall, incl. queue)
+   worker linksRange                  3x     112.2 ms (wall, incl. queue)
+   worker batch                       4x      48.4 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           136
+   event  TextBookBloc                 UpdateVisibleIndecies                    124
+   event  TextBookBloc                 UpdateShownCommentators                  124
+   event  TextBookBloc                 ApplyBookContentRange                    6
+   event  TextBookBloc                 SetLinksLoading                          3
+   event  TextBookBloc                 _ApplyLinksWindow                        3
+== scroll just opened שולחן ערוך אורח חיים@2500 [cold]
+   worker linksRange                  1x     237.4 ms (wall, incl. queue)
+   worker textRange                   1x      81.4 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           66
+   event  TextBookBloc                 UpdateVisibleIndecies                    63
+   event  TextBookBloc                 UpdateShownCommentators                  63
+   event  TextBookBloc                 ApplyBookContentRanges                   1
+   event  TextBookBloc                 SetLinksLoading                          1
+   event  TextBookBloc                 _ApplyLinksWindow                        1
+== scroll just opened שולחן ערוך אורח חיים@2500 [warm]
+   worker linksRange                  1x     353.2 ms (wall, incl. queue)
+   change TextBookBloc                 TextBookLoaded                           76
+   event  TextBookBloc                 UpdateVisibleIndecies                    74
+   event  TextBookBloc                 UpdateShownCommentators                  72
+   event  TextBookBloc                 SetLinksLoading                          1
+   event  TextBookBloc                 _ApplyLinksWindow                        1

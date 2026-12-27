@@ -1,0 +1,7 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	71.9	scroll just opened משנה ברורה@9000	cold	0	513.6			211.5	145	145	145		52530.0	826.2	872	588	138781	55291	content not found	211.5	27173.2	7.8	15.8	0.0	8073.4	77.6	256.4	18
+normal	1	71.9	scroll just opened משנה ברורה@9000	warm	1	255.9			164.5	149	149	149		55650.0	832.7	0	576	135285	54108	content not found	164.5	20538.2	39.4	122.3	0.0	8798.2	90.1	278.3	16
+normal	1	71.9	scroll just opened שולחן ערוך אורח חיים@2500	cold	0	219.5	9967.6		213.2	85	85	85		21790.0	860.5	0	44	55123	17208		213.2	4680.1	7.0	14.9	0.0	2991.6	32.1	191.5	2
+normal	1	71.9	scroll just opened שולחן ערוך אורח חיים@2500	warm	1	215.9	12273.4	24603.4	200.0	98	98	98		26190.0	877.7	0	340	44449	15489		200.0	13217.6	73.5	114.6	0.0	4141.1	174.1	233.7	17
+normal	1	71.9	open בראשית	cold	0	619.4	619.4		274.1	14	14	14		7870.0	999.1	1268	148	93030	12636		274.1	276.1	40.8	111.7	0.0	1663.9	101.0	308.6	9
+normal	1	71.9	open בראשית	warm	1	228.9	467.3		167.2	17	17	17		7920.0	989.3	0	168	85011	13107		167.2	261.1	4.2	3.6	0.0	1809.0	70.0	221.5	4
