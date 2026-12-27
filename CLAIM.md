@@ -37,3 +37,7 @@ heartbeat: 2026-12-27T16:08:57Z
 - after2 normal: history 4,059 / bookmarks 1,426 / workspace 3,680 widgets (before 20,546 / 17,913 / 36,711); max_build 6.2 / 4.1 / 6.4 ms (before 30.6 / 28.4 / 42.7). after2 weak max_build 4.4 / 4.4 / 5.8 ms
 - running: branch suite (/root/out/tests_branch2.log, 119 files /root/out/related2.txt) + base suite (/root/base, tests_base.log) + before-weak probe (/root/out/before-weak.tsv, dev lib swapped in /home/user/otzaria; final lib saved /tmp/tbs_final.dart /tmp/ws_final.dart)
 next: medians, LOADS.tsv, merge-tree, push perf/reader-dialog-rebuild-load-settings + on8306 variant + prbody/load-settings-fix
+heartbeat: 2026-12-27T16:23:04Z
+- weak: history react 201->129, block 123->54, max_build 61->4.4; bookmarks 172->127 / 107->48 / 30->4.4; workspace 205->120 / 160->93 / 94->5.8 (raw in wip/fix-load-settings probe/raw)
+- conflicts: branch+#8306 and branch+#8320 conflict (dev+PR clean). Variants: wip/fix-load-settings-on8306b (df67e23a5), wip/fix-load-settings-on8320 (9b017053d); key tests (44) pass on both; the new tests fail on both PR heads (problem survives them)
+next: wait suites (tests_branch2.log, tests_base.log), write prbody/load-settings-fix, push perf/reader-dialog-rebuild-load-settings + perf/reader-dialog-rebuild-on-8306 + perf/reader-dialog-rebuild-on-8320
