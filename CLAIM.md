@@ -14,3 +14,4 @@ heartbeat: 2026-12-27T10:43:20Z
 - running: head test/text_book test/widgets test/book_common (/root/head-b.log), base: branch tests copied + test/printing
 - env note: native build needed apt libgtk-3-dev + reinstall rust 1.99.0 toolchain
 heartbeat: 2026-12-27T11:08:18Z (loop; head suite running /root/head-b.log)
+done: prbody/rb7669-qa ae6d85505 (READY) 2026-12-27T11:23:01Z
