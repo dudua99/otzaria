@@ -22,3 +22,4 @@ done so far: normal 5+5 launches done: fresh opening before 2 reads (sum median 
 running: weak 3+3 (/tmp/w/run6.log, run7.log)
 final branch: perf/links-opening-single-read-load-links2 @ eeeb3d7e9 (perf/links-opening-once-load-links2 = accidental duplicate, same tree, could not delete)
 next: BODY/VERDICT -> prbody/load-links2-fix
+done: prbody/load-links2-fix ddb609fed (2026-12-27T08:02:04Z) READY (a) branch perf/links-opening-single-read-load-links2 @ eeeb3d7e9; (b) not done, next
