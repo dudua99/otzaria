@@ -1,0 +1,3 @@
+scenario=integration_test/action_probe/loadsettings_test.dart cpu=normal (none) data=real release=v44-20261218123905 runs=3 warm=2
+machine: 4 cpus,  Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+commit: 2eb9b4caa3fd54a459d2079825359fdccb051618 dirty=yes
