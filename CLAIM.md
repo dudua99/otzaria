@@ -18,3 +18,4 @@ heartbeat: 2026-12-27T03:08:16Z (loop, series running: /tmp/w/series.sh)
 - series3 running (abc/dev rounds 2-4, base 1). If dead: re-run re8253c_measure/series*.sh setup per FIX/SHOTS env.
 next: stats, write prbody/re8253c-fix (early data: abc warm 964 vs dev unmarked 650 -> likely NOT READY)
 heartbeat: 2026-12-27T03:37:48Z (loop, series3 running)
+heartbeat: 2026-12-27T03:52:50Z (loop, series3 running)
