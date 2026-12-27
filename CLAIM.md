@@ -15,3 +15,6 @@ heartbeat: 2026-12-27T08:11:35Z
 - auto text check all 3788: 3546 own line; sample 200 lines (seed 20261227): 196 right, 4 wrong line (same in v16 data)
 - tests 16 laaz files: branch 319 pass; dev+new test 318 pass 1 fail (the REFERENCE test)
 next: open-PR conflicts, analyze/format, clean branch fix/laaz-reference-links, BODY/VERDICT, real-app pictures (needs WPE setup)
+heartbeat: 2026-12-27T08:13:39Z
+- clean branch pushed: fix/laaz-reference-links @ 56e37b9ca (test d3a191152 + fix; tree == 0b4177105). open PRs >=8150: only #8314 touches files, merge clean, merged map identical, 138 dictionary tests pass. analyze/format/ui_lint clean
+next: real-app shots (procedure notes/linuxshots/SHOTS.md, build like prbody/8296s-shots REPORT.md), then prbody/laaz-empty-qa. If shots fail: READY + shots row
