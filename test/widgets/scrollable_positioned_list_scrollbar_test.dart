@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/widgets/feedback/scrollable_positioned_list_scrollbar.dart';
@@ -1193,6 +1194,97 @@ void main() {
     return book;
   }
 
+  testWidgets('גלילה ועדכון אומדן באותה פריסה אינם מחזירים את האגודל לאחור', (
+    tester,
+  ) async {
+    final fixture = await _pumpList(tester);
+    final position = fixture.pixels.position;
+    fixture.pixels.jumpTo(5000);
+    await tester.pumpAndSettle();
+    final top = tester.getRect(_thumb).top;
+    final range = position.maxScrollExtent - position.minScrollExtent;
+
+    // גלילה של 10 פיקסלים למטה, ובאותה פריסה אומדן חדש לשורה שבהמשך.
+    fixture.pixels.jumpTo(5010);
+    final update = fixture.item.updateEstimatedExtents({90: 2000});
+    await tester.pump();
+    await update;
+
+    expect(position.pixels, closeTo(5010, 0.01));
+    expect(
+      position.maxScrollExtent - position.minScrollExtent,
+      closeTo(range + 1900, 0.01),
+    );
+    expect(tester.getRect(_thumb).top, greaterThanOrEqualTo(top));
+  });
+
+  testWidgets('קפיצה שקטה אחרי גלילה ולפני הפריים הבא מביאה את האגודל ליעד', (
+    tester,
+  ) async {
+    final fixture = await _pumpList(tester);
+    final position = fixture.pixels.position;
+    fixture.pixels.jumpTo(5000);
+    await tester.pumpAndSettle();
+    // אומדן חדש לשורה שבהמשך בלי תנועה: האגודל נשאר במקומו ואינו פיזי עוד.
+    final top = tester.getRect(_thumb).top;
+    final update = fixture.item.updateEstimatedExtents({90: 2000});
+    await tester.pumpAndSettle();
+    await update;
+    expect(tester.getRect(_thumb).top, closeTo(top, 0.01));
+
+    fixture.pixels.jumpTo(5010);
+    fixture.item.jumpTo(index: 30);
+    await tester.pumpAndSettle();
+
+    expect(position.pixels, closeTo(3000, 0.01));
+    _expectPhysicalThumb(tester, fixture);
+  });
+
+  testWidgets('גלילה רגילה אינה קוראת את מידות השורות מחוץ לפריסה', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final item = ItemScrollController();
+    final pixels = ScrollController(keepScrollOffset: false);
+    addTearDown(pixels.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ScrollablePositionedListScrollbar(
+            scrollController: item,
+            itemCount: 1000,
+            child: ScrollablePositionedList.builder(
+              itemScrollController: item,
+              scrollController: pixels,
+              itemCount: 1000,
+              // הרשימה מחזיקה ישירות את השורות, כך שכל קריאת מידות נספרת.
+              addAutomaticKeepAlives: false,
+              addRepaintBoundaries: false,
+              addSemanticIndexes: false,
+              itemBuilder: (_, _) => const _CountingRow(),
+            ),
+          ),
+        ),
+      ),
+    );
+    pixels.jumpTo(50000);
+    await tester.pumpAndSettle();
+    for (var step = 0; step < 3; step++) {
+      pixels.jumpTo(pixels.offset + 1);
+      await tester.pump();
+    }
+
+    _RenderCountingRow.reads = 0;
+    for (var step = 0; step < 20; step++) {
+      pixels.jumpTo(pixels.offset + 1);
+      await tester.pump();
+    }
+
+    expect(_RenderCountingRow.reads, 0);
+  });
+
   for (final down in [true, false]) {
     testWidgets('גלגלת אחרי הפתיחה מזיזה את האגודל בלי קפיצה: down=$down', (
       tester,
@@ -1747,4 +1839,30 @@ Future<_SettlingBook> _pumpSettlingBook(
   );
   await tester.pump();
   return book;
+}
+
+/// שורה בגובה 100 שסופרת קריאות של מידותיה מחוץ לבנייה, לפריסה ולציור.
+class _CountingRow extends LeafRenderObjectWidget {
+  const _CountingRow();
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderCountingRow();
+}
+
+class _RenderCountingRow extends RenderBox {
+  static int reads = 0;
+
+  @override
+  Size get size {
+    if (SchedulerBinding.instance.schedulerPhase !=
+        SchedulerPhase.persistentCallbacks) {
+      reads++;
+    }
+    return super.size;
+  }
+
+  @override
+  void performLayout() {
+    size = constraints.constrain(Size(constraints.maxWidth, 100));
+  }
 }

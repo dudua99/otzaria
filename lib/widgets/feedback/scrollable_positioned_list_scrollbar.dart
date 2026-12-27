@@ -265,7 +265,7 @@ class _ScrollablePositionedListScrollbarState
     return _shownTop;
   }
 
-  /// אגודל מדויק נשאר מדויק בגרירה ובגלילה, כל עוד היחס החדש אינו מאחורי
+  /// אגודל מדויק נשאר מדויק בגלילה, כל עוד היחס החדש אינו מאחורי
   /// המקום שהאגודל הציג לפני הגלילה. מדידת שורות באותה פריסה אינה מחזירה
   /// אותו נגד כיוון הגלילה, ושינוי אומדנים בלי תנועה אינו מזיז אותו.
   double _exactAfterLayout(
@@ -273,10 +273,10 @@ class _ScrollablePositionedListScrollbarState
     double physical,
     ScrollMetrics metrics,
   ) {
+    // בגרירה האגודל מציג את היחס שלפיו הסמן מזיז את הטקסט.
+    if (_isDragging) return physical;
     final scrolled = _scrolledSinceLayout;
-    if (scrolled.abs() <= precisionErrorTolerance) {
-      return _isDragging ? physical : shown;
-    }
+    if (scrolled.abs() <= precisionErrorTolerance) return shown;
     final forward =
         _progress(metrics.pixels, metrics) >
         _progress(metrics.pixels - scrolled, metrics);
