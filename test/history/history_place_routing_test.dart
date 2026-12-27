@@ -136,6 +136,45 @@ void main() {
     },
   );
 
+  test(
+    'היסטוריה: מקום אחר באותו עמוד ממקד את הטאב הפתוח (issue #8142)',
+    () async {
+      final open = _pdf(10, slot: 'a');
+      await send(AddTab(open));
+      await send(AddTab(_pdf(1, path: '/b.pdf')));
+      await send(OpenOrFocusTab(_pdf(10, slot: 'b'), matchHistorySlot: true));
+      expect(bloc.state.tabs, hasLength(2));
+      expect(bloc.state.currentTab, same(open));
+      expect(open.historySlot, 'a');
+    },
+  );
+
+  test(
+    'היסטוריה: מקום אחר בשורה שמוצגת בטאב טקסט פתוח ממקד אותו (issue #8142)',
+    () async {
+      final book = TextBook(id: 7, title: 'ספר');
+      final open = TextBookTab(book: book, index: 50)..historySlot = 'a';
+      await send(AddTab(open));
+      await send(AddTab(_pdf(1)));
+      await send(
+        OpenOrFocusTab(
+          TextBookTab(book: book, index: 50)..historySlot = 'b',
+          matchHistorySlot: true,
+        ),
+      );
+      expect(bloc.state.tabs, hasLength(2));
+      expect(bloc.state.currentTab, same(open));
+      await send(
+        OpenOrFocusTab(
+          TextBookTab(book: book, index: 400)..historySlot = 'c',
+          matchHistorySlot: true,
+        ),
+      );
+      expect(bloc.state.tabs, hasLength(3));
+      expect(open.index, 50);
+    },
+  );
+
   test('אותו slot בספר שונה אינו ממקד ספר אחר', () async {
     final first = _pdf(10, slot: 'a');
     await send(AddTab(first));
