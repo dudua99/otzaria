@@ -10,3 +10,4 @@ done so far:
 - probe: lib/probe_trace.dart (uncommitted) writes a stack for every getAllLinksForBook + commentators State init/dispose
 running: profile build + run-meas (scenario loadpdf_test.dart --only 'pdf commentary open'), base upstream/dev e34af2750
 next: read /tmp trace -> who makes the 2nd getAllLinksForBook; then fix + counting test
+done: prbody/load-pdfct-fix 02dab95 (NOT READY: CAUSE DISPROVEN) 2026-12-27T10:15:39Z
