@@ -11,3 +11,7 @@ done so far:
 - env: flutter 3.50.1 /opt/flutter, v44 db at /root/.local/share/otzaria/books/seforim.db (indexes ok), action probe harness from origin/perf/action-probe-btn copied untracked
 - scope left for this unit: page turn/scroll sync of panes, font change, back to regular view, two page-shape tabs one hidden, reads for commentaries not shown
 next: setup_linux_probe_env.sh running, then build profile probe with page-shape scenario
+heartbeat: 2026-12-27T14:59:27Z
+- env ready (setup_linux_probe_env.sh OK, v44 in ~/.cache/otzaria-real-library). scenario integration_test/action_probe/pageshape_test.dart (local) + local DbReadWorker.request counter (zzProbeCount, never commit)
+- running: first profile build of the probe (~20 min): tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/pageshape_test.dart --cpu normal --data real --runs 1 --warm 2 --count-builds --out /root/ap/n1.tsv
+next: read results, pick candidates (pane BlocBuilder<SettingsBloc> on font change, bloc listener per pane on scroll, hidden tab)
