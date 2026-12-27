@@ -33,3 +33,5 @@ next: suite counts, analyze/format/ui_lint, merge-tree vs open PRs, LOADS.tsv, p
 
 heartbeat: 
 heartbeat: 10:27Z suites still running (w +2776 -3, base +2726 -3 at 8.5 min); LOADS.tsv + BODY draft local
+
+done: prbody/load-engine-fix 6c9b016 (READY; branch perf/search-lexicons-on-demand-load-engine @ 144763258)
