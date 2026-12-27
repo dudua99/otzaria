@@ -8,3 +8,4 @@ done so far:
 - failing tests in test/history/history_place_routing_test.dart (2 new, fail on dev 5d32e38bf)
 - fix: TabsBloc._singleTabMatches with matchHistorySlot and a different slot -> focus when the open tab shows the same place (_showsSamePlace: same PDF page, text same line or line in visibleLines)
 next: related test suites branch vs base, analyze/format/ui_lint, conflicts, prbody
+heartbeat: 2026-12-27T05:52:57Z (loop)
