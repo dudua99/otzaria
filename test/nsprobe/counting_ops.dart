@@ -1,6 +1,7 @@
 // load-newsearch probe (not for a PR): counts every call the app makes into
 // the engine operations, with the creator taken from the stack.
 import 'package:otzaria/search/models/search_engine_types.dart';
+import 'package:otzaria/search/models/search_match_policy.dart';
 import 'package:otzaria/search/search_engine_gateway.dart';
 
 final calls = <String, int>{};

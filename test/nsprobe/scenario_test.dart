@@ -18,6 +18,7 @@ import 'real_library.dart';
 
 final events = <String, int>{};
 var transitions = 0;
+var treeBuilds = 0;
 
 class _Obs extends BlocObserver {
   @override
@@ -31,6 +32,18 @@ class _Obs extends BlocObserver {
   void onTransition(Bloc bloc, Transition transition) {
     super.onTransition(bloc, transition);
     transitions++;
+    final p = transition.currentState as SearchState;
+    final c = transition.nextState as SearchState;
+    // the facet tree's buildWhen (full_text_facet_filtering.dart:306)
+    if (p.facetCounts != c.facetCounts ||
+        p.currentFacets != c.currentFacets ||
+        p.isCounting != c.isCounting ||
+        p.facetCountsPending != c.facetCountsPending ||
+        !identical(p.executedQuery, c.executedQuery) ||
+        (p.isLoading && p.results.isEmpty) !=
+            (c.isLoading && c.results.isEmpty)) {
+      treeBuilds++;
+    }
   }
 }
 
@@ -44,12 +57,13 @@ void reset() {
   resetCalls();
   events.clear();
   transitions = 0;
+  treeBuilds = 0;
 }
 
 void report(String action, int ms) {
   final c = calls.entries.map((e) => '${e.key}=${e.value}').join(',');
   final ev = events.entries.map((e) => '${e.key}=${e.value}').join(',');
-  row('$action\t${ms}ms\tengine[$c]\tevents[$ev]\tstates=$transitions');
+  row('$action\t${ms}ms\tengine[$c]\tevents[$ev]\tstates=$transitions\ttree=$treeBuilds');
   for (final e in callers.entries) {
     for (final c in e.value.entries) {
       row('  caller ${e.key} x${c.value}: ${c.key}');
