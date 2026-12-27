@@ -1,0 +1,231 @@
+diff --git a/lib/text_book/view/reader_shamor_zachor_actions.dart b/lib/text_book/view/reader_shamor_zachor_actions.dart
+index 9adc31947..85373ebb5 100644
+--- a/lib/text_book/view/reader_shamor_zachor_actions.dart
++++ b/lib/text_book/view/reader_shamor_zachor_actions.dart
+@@ -40,9 +40,8 @@ mixin ReaderShamorZachorActions<T extends StatefulWidget> on State<T> {
+   bool isBookTrackedInShamorZachor(Book book) {
+     if (!isOfficialSeforimBook(book)) return false;
+     try {
+-      final dataProvider = context.read<ShamorZachorDataProvider>();
+-      if (!dataProvider.hasData) return false;
+-      return dataProvider.getBookById(book.id!) != null;
++      return context.read<ShamorZachorDataProvider>().containsBook(book.id!) ??
++          false;
+     } catch (e) {
+       debugPrint('Error checking if book is tracked: $e');
+       return false;
+diff --git a/lib/text_book/view/text_book_screen.dart b/lib/text_book/view/text_book_screen.dart
+index 5fc90e414..49da33fb8 100644
+--- a/lib/text_book/view/text_book_screen.dart
++++ b/lib/text_book/view/text_book_screen.dart
+@@ -118,7 +118,6 @@ import 'package:otzaria/text_book/utils/reader_plugin_menu_entries.dart'
+     show withSelectionEventDivineNames;
+ import 'package:otzaria/core/messages/plugin_messages.dart';
+ import 'package:otzaria/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart';
+-import 'package:otzaria/tools/shamor_zachor/providers/shamor_zachor_progress_provider.dart';
+ import 'package:otzaria/core/messages/settings_messages.dart';
+ import 'package:otzaria/settings/services/custom_folders/bloc/custom_folders_bloc.dart';
+ import 'package:otzaria/settings/services/per_book_settings_service.dart';
+@@ -323,7 +322,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
+   void initState() {
+     super.initState();
+ 
+-    // טעינת נתוני שמור וזכור ברקע כדי שהמצב יהיה נכון בפתיחת ספר
++    // כפתור שמור וזכור צריך לדעת אם הספר במעקב
+     WidgetsBinding.instance.addPostFrameCallback((_) {
+       if (!mounted) {
+         return;
+@@ -331,11 +330,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
+ 
+       _resolveBookVersions();
+ 
+-      context.read<ShamorZachorDataProvider>().ensureLoaded().then((_) {
+-        if (mounted) {
+-          context.read<ShamorZachorProgressProvider>().ensureLoaded();
+-        }
+-      });
++      context.read<ShamorZachorDataProvider>().ensureCatalogBookIds();
+     });
+ 
+     // האזנה לקיצורי הניווט הגלובליים (קטע/דף-פרק קודם והבא).
+diff --git a/lib/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart b/lib/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart
+index 232ade407..1dad5e7da 100644
+--- a/lib/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart
++++ b/lib/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart
+@@ -76,6 +76,41 @@ class ShamorZachorDataProvider with ChangeNotifier {
+   ShamorZachorError? get error => _error;
+   bool get hasData => _allBookData.isNotEmpty;
+ 
++  // לכפתור בקורא מספיק לדעת אם הספר בעץ; העץ המלא (פרקי כל ספרי הבסיס, מאות
++  // שאילתות) נטען כשמשתמשים בשמור וזכור עצמו.
++  Set<int>? _catalogBookIds;
++  Future<void>? _catalogBookIdsLoad;
++
++  /// האם [bookId] בעץ; null כשעוד לא ידוע.
++  bool? containsBook(int bookId) =>
++      hasData ? getBookById(bookId) != null : _catalogBookIds?.contains(bookId);
++
++  /// טוען את מזהי הספרים שבעץ, כשהעץ עצמו עוד לא נטען.
++  Future<void> ensureCatalogBookIds() {
++    if (hasData || _catalogBookIds != null) return Future.value();
++    return _catalogBookIdsLoad ??= _loadCatalogBookIds(
++      _generation,
++    ).whenComplete(() => _catalogBookIdsLoad = null);
++  }
++
++  Future<void> _loadCatalogBookIds(int generation) async {
++    final sqlite = _sqliteDataProvider;
++    if (sqlite == null || !sqlite.isInitialized) return;
++    _loadTrackedBooksList();
++    try {
++      final ids = await ShamorZachorBootstrapWorker.loadCatalogBookIds(
++        dbPath: sqlite.dbPath,
++        trackedBookIds: _trackedBookIds.toList(),
++      );
++      if (!_isCurrent(generation)) return;
++      _catalogBookIds = ids;
++      notifyListeners();
++    } catch (e) {
++      // כמו בטעינת העץ: נופלים לטעינה המלאה.
++      if (_isCurrent(generation)) await loadAllData();
++    }
++  }
++
+   /// הקטגוריה הווירטואלית "כל הספרים": קטגוריות העל של [allBookData], בסדרן.
+   BookCategory get allBooksCategory => BookCategory(
+     name: 'כל הספרים',
+@@ -172,6 +207,7 @@ class ShamorZachorDataProvider with ChangeNotifier {
+   void _onRepositoryChanged() {
+     _generation++;
+     _allBookData = {};
++    _catalogBookIds = null;
+     _tocCache.clear();
+     _error = null;
+     _loadFuture = null;
+@@ -1056,6 +1092,7 @@ class ShamorZachorDataProvider with ChangeNotifier {
+ 
+   /// Save tracked books lists to Hive
+   Future<void> _saveTrackedBooksList() async {
++    _catalogBookIds = null;
+     try {
+       await Future.wait([
+         Settings.setValue<String>(
+diff --git a/lib/tools/shamor_zachor/services/shamor_zachor_bootstrap_worker.dart b/lib/tools/shamor_zachor/services/shamor_zachor_bootstrap_worker.dart
+index 635014237..ee12dfb91 100644
+--- a/lib/tools/shamor_zachor/services/shamor_zachor_bootstrap_worker.dart
++++ b/lib/tools/shamor_zachor/services/shamor_zachor_bootstrap_worker.dart
+@@ -24,6 +24,37 @@ class ShamorZachorBootstrapWorker {
+       }),
+     );
+   }
++
++  /// מזהי הספרים שבעץ, בלי פרקי הספרים: מספיק לכפתור של הקורא.
++  static Future<Set<int>> loadCatalogBookIds({
++    required String dbPath,
++    required List<int> trackedBookIds,
++  }) {
++    return Isolate.run(() {
++      final tree = _loadCategoryTreeInWorker({
++        'dbPath': dbPath,
++        'trackedBookIds': trackedBookIds,
++        'withSections': false,
++      });
++      // כמו בבניית העץ בספק: קטגוריית-על בשם כפול דורסת את הקודמת.
++      final roots = {
++        for (final category in tree['categories'] as List)
++          (category as Map)['name']: category,
++      };
++      final ids = <int>{};
++      void collect(Map category) {
++        for (final book in (category['books'] as Map).values) {
++          ids.add((book as Map)['id'] as int);
++        }
++        for (final sub in category['subcategories'] as List? ?? const []) {
++          collect(sub as Map);
++        }
++      }
++
++      roots.values.forEach(collect);
++      return ids;
++    });
++  }
+ }
+ 
+ Map<String, dynamic> _loadCategoryTreeInWorker(Map<String, dynamic> request) {
+@@ -31,6 +62,7 @@ Map<String, dynamic> _loadCategoryTreeInWorker(Map<String, dynamic> request) {
+   final trackedBookIds = (request['trackedBookIds'] as List)
+       .cast<int>()
+       .toSet();
++  final withSections = request['withSections'] as bool? ?? true;
+ 
+   final db = sqlite3.sqlite3.open(dbPath, mode: sqlite3.OpenMode.readOnly);
+   try {
+@@ -92,6 +124,7 @@ Map<String, dynamic> _loadCategoryTreeInWorker(Map<String, dynamic> request) {
+         booksByCatId: booksByCatId,
+         inheritedContentType: null,
+         parentPath: const [],
++        withSections: withSections,
+       );
+       if (builtCat != null) {
+         topCategories.add(builtCat);
+@@ -117,6 +150,7 @@ Map<String, dynamic>? _buildRecursiveCategory({
+   required Map<int, List<Map<String, dynamic>>> booksByCatId,
+   required String? inheritedContentType,
+   required List<String> parentPath,
++  required bool withSections,
+ }) {
+   final title = currentCat['title'] as String;
+   var contentType = inheritedContentType ?? 'text';
+@@ -139,6 +173,7 @@ Map<String, dynamic>? _buildRecursiveCategory({
+       dbBook: dbBook,
+       contentType: contentType,
+       categoryPath: currentPath,
++      withSections: withSections,
+     );
+   }
+ 
+@@ -152,6 +187,7 @@ Map<String, dynamic>? _buildRecursiveCategory({
+       booksByCatId: booksByCatId,
+       inheritedContentType: contentType,
+       parentPath: currentPath,
++      withSections: withSections,
+     );
+     if (subcategory != null) {
+       validSubcategories.add(subcategory);
+@@ -183,20 +219,25 @@ Map<String, dynamic> _convertBookToDetails({
+   required Map<String, dynamic> dbBook,
+   required String contentType,
+   required List<String> categoryPath,
++  required bool withSections,
+ }) {
+   final totalLines = dbBook['totalLines'] as int? ?? 0;
+   final endPage = totalLines > 0 ? totalLines : 1;
+-  final sections = _loadTocForBook(
+-    db,
+-    dbBook['id'] as int,
+-    totalLines > 0 ? totalLines : 100,
+-  );
+-  final mishnah = loadMishnahTrackingCatalog(
+-    db,
+-    dbBook,
+-    sections.map(BookSection.fromJson).toList(),
+-    capabilities: capabilities,
+-  );
++  final sections = withSections
++      ? _loadTocForBook(
++          db,
++          dbBook['id'] as int,
++          totalLines > 0 ? totalLines : 100,
++        )
++      : const <Map<String, dynamic>>[];
++  final mishnah = withSections
++      ? loadMishnahTrackingCatalog(
++          db,
++          dbBook,
++          sections.map(BookSection.fromJson).toList(),
++          capabilities: capabilities,
++        )
++      : null;
+ 
+   return {
+     'contentType': contentType,

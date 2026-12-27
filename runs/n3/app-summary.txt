@@ -1,0 +1,84 @@
+{'MAIN': 1, 'periodic': 6, 'timer': 144, 'blocCreate': 19, 'blocEvent': 36, 'blocChange': 33, 'http': 3, 'tick': 25, 'dbw': 39, 'REVEAL': 1}
+
+== periodic (6)
+n=   3      0.0ms first=  1418ms  300000ms || <asynchronous suspension>
+n=   1      0.0ms first=     0ms  250ms || <asynchronous suspension>
+n=   1      0.0ms first=  1418ms  900000ms || <asynchronous suspension>
+n=   1      0.0ms first=  1545ms  3000ms || <asynchronous suspension> <- <asynchronous suspension>
+
+== tick (25)
+n=  20     11.0ms first=  4547ms  3000ms || <asynchronous suspension> <- <asynchronous suspension>
+n=   5      0.0ms first=   282ms  250ms || <asynchronous suspension>
+
+== http (3)
+n=   1      0.0ms first=   276ms  https://github.com/Otzaria/otzaria/releases/latest || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=   551ms  https://api.github.com/repos/Otzaria/otzaria/releases/latest || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=   941ms  https://api.github.com/repos/Otzaria/SeforimLibrary/releases/latest || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+
+== dbw (39)
+n=  35   4733.3ms first=   628ms  batch || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   3   1815.5ms first=  1180ms  linksRange || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   1     20.0ms first=  1351ms  inlineSectionMarks || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+
+== blocEvent (36)
+n=   3      0.0ms first=   275ms  SettingsBloc.ExternalSettingChanged || 
+n=   2      0.0ms first=  1334ms  TextBookBloc.UpdateShownCommentators || 
+n=   2      0.0ms first=  1334ms  TextBookBloc.SetLinksLoading || 
+n=   2      0.0ms first=  2247ms  TextBookBloc._ApplyLinksWindow || 
+n=   2      0.0ms first=  2960ms  TextBookBloc.ApplyBookContentRange || 
+n=   1      0.0ms first=   207ms  SettingsBloc.LoadSettings || 
+n=   1      0.0ms first=   215ms  TabsBloc.LoadTabs || 
+n=   1      0.0ms first=   221ms  NavigationBloc.CheckLibrary || 
+n=   1      0.0ms first=   226ms  WorkspaceBloc.LoadWorkspaces || 
+n=   1      0.0ms first=   234ms  HistoryBloc.LoadHistory || 
+n=   1      0.0ms first=   240ms  PluginSystemBloc.SeedBundledPlugins || 
+n=   1      0.0ms first=   243ms  PluginSystemBloc.LoadPlugins || 
+n=   1      0.0ms first=   276ms  NavigationBloc.SyncScreenWithActivePane || 
+n=   1      0.0ms first=   276ms  HistoryBloc.CaptureStateForHistory || 
+n=   1      0.0ms first=   279ms  HistoryBloc.SetCurrentWorkspaceName || 
+n=   1      0.0ms first=   303ms  TextBookBloc.SetTabVisibility || 
+n=   1      0.0ms first=   304ms  TextBookBloc.LoadContent || 
+n=   1      0.0ms first=  1328ms  PersonalNotesBloc.LoadPersonalNotes || 
+n=   1      0.0ms first=  1330ms  TextBookBloc.UpdateVisibleIndecies || 
+n=   1      0.0ms first=  1336ms  TextBookBloc.UpdateDivineNames || 
+n=   1      0.0ms first=  1414ms  TextBookBloc.UpdateResolvedBookId || 
+n=   1      0.0ms first=  1544ms  TextBookBloc.UpdateAvailableCommentators || 
+n=   1      0.0ms first=  1544ms  TextBookBloc.UpdateCommentators || 
+n=   1      0.0ms first=  1890ms  LibraryBloc.LoadLibrary || 
+n=   1      0.0ms first=  1891ms  IndexingBloc.SyncBookOrder || 
+n=   1      0.0ms first=  1899ms  IndexingBloc.ReconcileHiddenIndex || 
+n=   1      0.0ms first=  1899ms  IndexingBloc.DropOrphanedIndexEntries || 
+n=   1      0.0ms first=  1899ms  TabsBloc.RefreshCatalogTitles || 
+n=   1      0.0ms first=  1917ms  IndexingBloc.CheckIndexStatus || 
+n=   1      0.0ms first=  3192ms  TextBookBloc.ApplyBookContentRanges || 
+
+== timer (144)
+n=  41      0.0ms first=     8ms  0ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=  36      0.0ms first=   322ms  10000ms || 
+n=  15      0.0ms first=   276ms  150ms || 
+n=   8      0.0ms first=   199ms  20000ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   6      0.0ms first=   456ms  0ms || <asynchronous suspension>
+n=   3      0.0ms first=     0ms  20000ms || <asynchronous suspension>
+n=   3      0.0ms first=    36ms  0ms || <asynchronous suspension> <- <asynchronous suspension>
+n=   3      0.0ms first=   130ms  20000ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   3      0.0ms first=   278ms  25ms || 
+n=   3      0.0ms first=  1418ms  2000ms || <asynchronous suspension>
+n=   3      0.0ms first=  3483ms  0ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   2      0.0ms first=   199ms  15000ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   2      0.0ms first=  1415ms  10000ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=   199ms  15000ms || <asynchronous suspension>
+n=   1      0.0ms first=   223ms  8000ms || 
+n=   1      0.0ms first=   275ms  5000ms || <asynchronous suspension>
+n=   1      0.0ms first=   277ms  0ms || 
+n=   1      0.0ms first=   279ms  1500ms || <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=   279ms  31883219ms || <asynchronous suspension>
+n=   1      0.0ms first=   307ms  20000ms || 
+n=   1      0.0ms first=   551ms  15000ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=   830ms  3000ms || <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=   854ms  10000ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=   941ms  5000ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=  1162ms  120000ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=  1188ms  160ms || <asynchronous suspension> <- <asynchronous suspension>
+n=   1      0.0ms first=  1330ms  160ms || 
+n=   1      0.0ms first=  1358ms  160ms || <asynchronous suspension>
+n=   1      0.0ms first=  1641ms  5000ms || <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension> <- <asynchronous suspension>
