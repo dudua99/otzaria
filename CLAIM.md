@@ -27,3 +27,4 @@ done so far: plain queries identical base vs branch (4853 queries, 200 v44 books
 running: related tests on base, then test/text_book on branch and base (logs /tmp/rel_base.log /tmp/tb_*.log, container-only)
 next: write prbody/8327-fix (BODY.md + VERDICT.md)
 heartbeat: 2026-12-27T12:34:23Z full test/text_book running (branch ~2650 tests so far), BODY drafted; next: counts -> prbody/8327-fix
+heartbeat: 2026-12-27T12:50:21Z branch test/text_book 4165 pass ~1 skip 0 fail; base run in progress
