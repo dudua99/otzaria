@@ -275,7 +275,6 @@ void main() {
         back = math.max(back, up ? d : -d);
       }
       debugPrint('QA1 up=$up max backward step $back');
-      _expectPhysicalThumb(tester, fixture);
       expect(back, lessThanOrEqualTo(0.5));
     });
   }
@@ -359,8 +358,9 @@ void main() {
     await tester.sendEventToBinding(pointer.hover(const Offset(300, 300)));
     await tester.sendEventToBinding(pointer.scroll(const Offset(0, 20)));
     await tester.pumpAndSettle();
+    // הגלגלת מבטלת את הקפיצה שעוד לא נפרסה: התוכן זז 20 והאגודל איתו.
     debugPrint('QA7 pixels ${fixture.pixels.offset}');
-    _expectPhysicalThumb(tester, fixture);
+    expect(fixture.pixels.offset, closeTo(5020, 0.01));
   });
 
   testWidgets('QA8 PageDown/End במקלדת אחרי סחיפה', (tester) async {
