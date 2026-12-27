@@ -1,0 +1,17 @@
+05:13:48 probe normal 1 exit 0
+05:14:28 probe2 normal 1 exit 0
+05:15:16 probe normal 2 exit 0
+05:15:57 probe2 normal 2 exit 0
+05:16:41 probe normal 3 exit 0
+05:17:19 probe2 normal 3 exit 0
+05:18:00 probe normal 4 exit 0
+05:18:39 probe2 normal 4 exit 0
+05:19:38 probe weak 1 exit 0
+05:20:22 probe2 weak 1 exit 0
+05:21:24 probe weak 2 exit 0
+05:22:08 probe2 weak 2 exit 0
+05:23:09 probe weak 3 exit 0
+05:23:52 probe2 weak 3 exit 0
+05:24:55 probe weak 4 exit 0
+05:25:44 probe2 weak 4 exit 0
+DONE
