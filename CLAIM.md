@@ -413,3 +413,5 @@ T3 26.12: no commits (all kept).
 
 T1 26.12 19:05Z — upstream/dev moved f742cba60 → 29ee380c6 (#8246, #8260, shard rebalance 0c1950baa). New case in T1 area:
 test/ci/test_shards_test.dart | kept | T1 26.12 full read of the new case "files that finish below timing precision still have a cost" (10 files × 0 s, 5 shards → exactly 2 each): mutation _fileOverheadSeconds 1.0→0.0 (tool/ci/test_shards.dart) → only it fails (+5 -1); the other 5 cases use non-zero/fallback weights. No commits.
+
+## RUN T3 27.12 11:02Z (helping; ta11–ta14 done) — upstream/dev e34af2750 (#8213 merged). CLAIM T3 27.12 11:02Z: re-read of ta4 files changed by #8213: test/installer/installer_scripts_test.dart test/installer/release_packaging_test.dart test/release/release_draft_workflow_test.dart test/release/semantic_release_components_test.dart test/support/seforim_prime_engine.dart test/support/seforim_test_library.dart test/support/small_seforim_library.dart test/support/search_engine_test_init.dart test/support/personal_notes_search_host.dart test/support/recording_search_engine.dart. Changes → NEW group test/audit-ta4e.
