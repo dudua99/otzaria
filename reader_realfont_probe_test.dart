@@ -72,15 +72,15 @@ void main() {
         ..addFont(rootBundle.load('fonts/FrankRuehlCLM-Bold.ttf'));
       await f.load();
     });
-    tester.view.physicalSize = Size(1400 * dpr, 1000 * dpr);
+    tester.view.physicalSize = Size(1400 * dpr, 6000 * dpr);
     tester.view.devicePixelRatio = dpr;
     addTearDown(tester.view.reset);
     final all = (jsonDecode(File('/tmp/w8332/rashba.json').readAsStringSync()) as List).cast<String>();
-    final content = all.sublist(0, 8);
+    final content = all.sublist(0, 12);
     final loaded = _loadedState().copyWith(
       book: TextBook(title: 'רשב״א על בבא בתרא', id: 2478),
       content: content,
-      visibleIndices: const [0, 1, 2, 3, 4, 5, 6, 7],
+      visibleIndices: const [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
     );
     final textBloc = _RecordingTextBookBloc(loaded);
     final tab = TextBookTab(book: loaded.book, index: 0, blocOverride: textBloc);
@@ -115,7 +115,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final li in [3, 4, 5]) {
+    for (final li in const [4, 6, 11]) {
     final plainLine = html_parser.parseFragment(content[li]).text!.trim();
     final key = plainLine.substring(0, 25);
     RenderParagraph? para;
@@ -131,7 +131,17 @@ void main() {
     final all = RegExp(r'\S+').allMatches(text).toList();
     final words = [...all.take(6), ...all.skip(all.length - 3)];
     final ws = all;
-    for (var wi = 0; wi < ws.length - 1 && wi < 8; wi++) {
+    final pick = <int>{};
+    if (const bool.fromEnvironment('br')) {
+      for (var i = text.indexOf('\n'); i >= 0; i = text.indexOf('\n', i + 1)) {
+        final before = ws.lastIndexWhere((m) => m.end <= i);
+        for (var k = before - 6; k <= before + 2; k++) { if (k >= 0 && k < ws.length - 1) pick.add(k); }
+      }
+      print('BR count=${'\n'.allMatches(text).length} picks=${pick.length}');
+    } else {
+      for (var k = 0; k < 8 && k < ws.length - 1; k++) { pick.add(k); }
+    }
+    for (final wi in pick) {
       final w = ws[wi];
       final nx = ws[wi + 1];
       final boxes = p.getBoxesForSelection(TextSelection(baseOffset: w.start, extentOffset: w.end));
@@ -157,7 +167,7 @@ void main() {
       final mode = const String.fromEnvironment('mode', defaultValue: 'drag');
       if (mode == 'dbl' || mode == 'dbldrag' || mode == 'shift') {
         final c = p.localToGlobal(rect.center);
-        if (c.dy > 990 || c.dy < 0) continue;
+        if (c.dy > 5990 || c.dy < 0) continue;
         if (mode == 'shift') {
           // click before the first letter, then shift+left arrow (RTL: forward) word length times
           final g0 = await tester.startGesture(p.localToGlobal(Offset(rect.right - 0.5, y)), kind: PointerDeviceKind.mouse);
@@ -202,7 +212,7 @@ void main() {
       }
       for (final t in targets.entries) {
       final to = p.localToGlobal(Offset(t.value, y));
-      if (to.dy > 990 || to.dy < 0) continue;
+      if (to.dy > 5990 || to.dy < 0) continue;
       final g = await tester.startGesture(from, kind: PointerDeviceKind.mouse);
       await tester.pump(const Duration(milliseconds: 50));
       await g.moveTo(Offset.lerp(from, to, 0.5)!);
