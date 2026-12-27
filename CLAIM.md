@@ -10,3 +10,4 @@ progress 2026-12-27T16:44:19Z:
 next: fail-on-base of new tests, suites test/text_book test/tabs test/workspaces test/bookmarks branch vs base (/home/user/base), merge-tree vs open PRs
 heartbeat: 2026-12-27T16:59:36Z (loop)
 heartbeat: 2026-12-27T17:14:38Z (loop)
+done: prbody/load-settings-qa 0b91dc1ee (2026-12-27T17:24:28Z) READY, no QA commits on the fix branch
