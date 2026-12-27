@@ -1,0 +1,24 @@
+{
+ "reachable_total_mb": 180.7387237548828,
+ "DictionaryLookupRepository": {
+  "count": 1,
+  "retained_mb": 10.251113891601562,
+  "fields": {
+   "_sortedAcronymKeys": 0.17,
+   "_acronymsByKey": 3.83,
+   "_originalAcronymByKey": 1.42,
+   "_acronymNumberVariantsByKey": 0.2,
+   "_aramaicEntries": 1.15,
+   "_aramaicPositionsByTerm": 0.8,
+   "_aramaicIndex": 0.93,
+   "_laazEntries": 0.64
+  }
+ },
+ "LocationDatabase": {
+  "count": 1,
+  "retained_mb": 1.34490966796875,
+  "fields": {
+   "_locations": 1.34
+  }
+ }
+}

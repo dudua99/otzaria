@@ -1,0 +1,2 @@
+VmHWM:	  868480 kB
+VmRSS:	  867160 kB

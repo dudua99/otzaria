@@ -1,0 +1,182 @@
+{
+ "heap": {
+  "type": "MemoryUsage",
+  "heapUsage": 126036048,
+  "heapCapacity": 130932736,
+  "externalUsage": 28608
+ },
+ "classes": {
+  "Class": [
+   3177792,
+   16551
+  ],
+  "Function": [
+   7673040,
+   95913
+  ],
+  "ClosureData": [
+   1062960,
+   22145
+  ],
+  "Field": [
+   3957024,
+   41219
+  ],
+  "Script": [
+   387360,
+   4842
+  ],
+  "Library": [
+   612288,
+   4252
+  ],
+  "WeakArray": [
+   2097824,
+   2
+  ],
+  "Code": [
+   15886240,
+   99289
+  ],
+  "InstructionsSection": [
+   28013056,
+   1
+  ],
+  "ObjectPool": [
+   1163008,
+   2
+  ],
+  "PcDescriptors": [
+   279120,
+   5450
+  ],
+  "CodeSourceMap": [
+   10533296,
+   78490
+  ],
+  "TypeArguments": [
+   507104,
+   9393
+  ],
+  "_Type": [
+   972912,
+   20269
+  ],
+  "_FunctionType": [
+   1018160,
+   12727
+  ],
+  "_Closure": [
+   598656,
+   12070
+  ],
+  "_Record": [
+   982992,
+   25283
+  ],
+  "_Map": [
+   762688,
+   11917
+  ],
+  "_ConstMap": [
+   325568,
+   5087
+  ],
+  "_Set": [
+   264448,
+   4132
+  ],
+  "_List": [
+   27834672,
+   238676
+  ],
+  "_ImmutableList": [
+   3343808,
+   25979
+  ],
+  "_GrowableList": [
+   5194240,
+   162320
+  ],
+  "_OneByteString": [
+   11354448,
+   168831
+  ],
+  "_TwoByteString": [
+   27135504,
+   424970
+  ],
+  "_Int8List": [
+   279264,
+   2680
+  ],
+  "_Uint8List": [
+   614928,
+   2099
+  ],
+  "_Int32List": [
+   1218848,
+   1107
+  ],
+  "_Uint32List": [
+   4827616,
+   10873
+  ],
+  "CatalogBook": [
+   267904,
+   8372
+  ],
+  "BookOrderEntry": [
+   267904,
+   8372
+  ],
+  "TextBook": [
+   1875328,
+   8372
+  ],
+  "BookCompositeKey": [
+   803712,
+   16744
+  ],
+  "BookCacheEntry": [
+   535808,
+   8372
+  ],
+  "IconData": [
+   260208,
+   5421
+  ],
+  "SemanticsConfiguration": [
+   1272192,
+   3313
+  ],
+  "AttributedString": [
+   455232,
+   14226
+  ],
+  "_RenderObjectSemantics": [
+   409536,
+   2844
+  ],
+  "TextStyle": [
+   234976,
+   1049
+  ],
+  "SemanticsProperties": [
+   300160,
+   469
+  ],
+  "SingleChildRenderObjectElement": [
+   353088,
+   2452
+  ],
+  "CreationLocation": [
+   580560,
+   12095
+  ],
+  "_HashSetEntry": [
+   271056,
+   5647
+  ]
+ }
+}

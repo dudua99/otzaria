@@ -1,0 +1,36 @@
+{
+ "tz": {
+  "sync_us": 3962,
+  "callbacks": 1,
+  "max_us": 3962,
+  "start_ms": 0,
+  "end_ms": 3
+ },
+ "REVEAL": {
+  "sync_us": 0,
+  "callbacks": 0,
+  "max_us": 0,
+  "at_ms": 2154
+ },
+ "dict": {
+  "sync_us": 25,
+  "callbacks": 1,
+  "max_us": 25,
+  "start_ms": 2291,
+  "end_ms": 2857
+ },
+ "dict.laaz": {
+  "sync_us": 773,
+  "callbacks": 16,
+  "max_us": 199,
+  "start_ms": 2291,
+  "end_ms": 2857
+ },
+ "fonts": {
+  "sync_us": 138,
+  "callbacks": 5,
+  "max_us": 99,
+  "start_ms": 2291,
+  "end_ms": 2567
+ }
+}

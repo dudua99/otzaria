@@ -1,0 +1,50 @@
+{
+ "tz": {
+  "sync_us": 9958,
+  "callbacks": 1,
+  "max_us": 9958,
+  "start_ms": 0,
+  "end_ms": 9
+ },
+ "REVEAL": {
+  "sync_us": 0,
+  "callbacks": 0,
+  "max_us": 0,
+  "at_ms": 3474
+ },
+ "dict": {
+  "sync_us": 11803,
+  "callbacks": 2,
+  "max_us": 11566,
+  "start_ms": 4684,
+  "end_ms": 9590
+ },
+ "dict.acronyms": {
+  "sync_us": 530,
+  "callbacks": 10,
+  "max_us": 257,
+  "start_ms": 4684,
+  "end_ms": 9590
+ },
+ "dict.aramaic": {
+  "sync_us": 406,
+  "callbacks": 6,
+  "max_us": 296,
+  "start_ms": 4685,
+  "end_ms": 7297
+ },
+ "dict.laaz": {
+  "sync_us": 1093,
+  "callbacks": 16,
+  "max_us": 275,
+  "start_ms": 4685,
+  "end_ms": 9196
+ },
+ "fonts": {
+  "sync_us": 13365,
+  "callbacks": 5,
+  "max_us": 13333,
+  "start_ms": 4685,
+  "end_ms": 5478
+ }
+}
