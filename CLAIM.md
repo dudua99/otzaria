@@ -12,3 +12,4 @@ progress 2026-12-27T02:03:51Z:
 - package tests 207/207; format/analyze clean
 - running: 114 app test files (grep of context_menu users in test/) branch vs base worktree, flutter test -j 1, logs /root/logs/{branch,base}.log
 next: compare counts, ui_lint, merge-tree vs open PRs, write prbody/btn-links3-fix
+heartbeat: 2026-12-27T02:18:46Z (loop)
