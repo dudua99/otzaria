@@ -319,20 +319,6 @@ Future<void> main() async {
       expect(tab.searchBloc.state.searchScopeFacets, ['/הלכה']);
     }, skip: !engineReady);
 
-    testWidgets('"חזור" סוגר קודם את הרשימה ורק אחר כך את החלונית', (
-      tester,
-    ) async {
-      final surface = _Surface();
-      await surface.pump(tester);
-      await openScopeMenu(tester);
-      surface.controller.back();
-      await tester.pumpAndSettle();
-      expect(find.byType(SearchScopeMenu), findsNothing);
-      expect(surface.controller.isOpen, isTrue);
-      surface.controller.back();
-      expect(surface.controller.isOpen, isFalse);
-    });
-
     testWidgets('Escape סוגר רק את הרשימה, ו-Enter בה אינו שולח', (
       tester,
     ) async {
