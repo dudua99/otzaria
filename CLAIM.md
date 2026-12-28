@@ -18,3 +18,5 @@ heartbeat: 2026-12-28T11:23:33Z
 - conflict: open PR #8156 (mmichaelush) rewrites the same NavigationBar block in main_window -> 1 conflict there (bottom_nav_labels conflict avoided by placing oneLine at class end). Variant on top of #8156 prepared in worktree ../on8156 (fix inside BottomNavLabels.destination)
 - shots env: setup.sh done (WPE + lunar libs + libjpeg), library v41 downloading (/home/user/shots/lib.sh)
 next: shots harness from prbody/8372-shots shots_8372_test.dart, 432 px window, 5 pinned tools; then prbody
+heartbeat: 2026-12-28T11:25:01Z
+running: real-app BEFORE build+shots: in /home/user/otzaria detached upstream/dev, integration_test/shots_8387_test.dart (copy of harness, not committed; harness saved on wip after run), flutter test -d linux, window 432x800, Hebrew, 5 pinned tools
