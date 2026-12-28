@@ -1491,67 +1491,77 @@ class _PersonalNotesManagerScreenState
                     icon: Icon(FluentIcons.note_24_regular),
                   ),
                 ),
+                // הכפתורים ליד הכותרת כשיש מקום, ומתחתיה (בסוף השורה) כשאין,
+                // למשל במגע במסך צר.
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                  child: OverflowBar(
+                    alignment: MainAxisAlignment.spaceBetween,
+                    overflowAlignment: OverflowBarAlignment.end,
+                    spacing: AppTokens.spaceSM,
                     children: [
-                      Text(
-                        isMissing
-                            ? 'הערה ללא מיקום'
-                            : note.isGeneralNote
-                            ? 'הערה כללית'
-                            : note.isBookNote
-                            ? 'הערה על הספר'
-                            : note.title,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: cs.primary,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            isMissing
+                                ? 'הערה ללא מיקום'
+                                : note.isGeneralNote
+                                ? 'הערה כללית'
+                                : note.isBookNote
+                                ? 'הערה על הספר'
+                                : note.title,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: cs.primary,
+                                ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          if (locationRef != null)
+                            Text(
+                              locationRef,
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(color: cs.onSurfaceVariant),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                        ],
                       ),
-                      if (locationRef != null)
-                        Text(
-                          locationRef,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(color: cs.onSurfaceVariant),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                      NoteActions(
+                        onEdit: () => _editNote(note),
+                        onDelete: () => _deleteNote(note),
+                        isExpanded: isExpanded,
+                        onToggleExpansion: () => setState(() {
+                          if (!_expandedNoteIds.remove(note.id)) {
+                            _expandedNoteIds.add(note.id);
+                          }
+                        }),
+                        extraAction: isMissing
+                            ? AppIconButton(
+                                size: AppIconButtonSize.small,
+                                tooltip: note.pdfAnchor != null
+                                    ? 'פתח PDF לשינוי המיקום'
+                                    : 'מיקום מחדש',
+                                icon: const Icon(
+                                  FluentIcons.location_24_regular,
+                                ),
+                                onPressed: () => _repositionMissing(note),
+                              )
+                            : note.isGeneralNote
+                            ? null
+                            : AppIconButton(
+                                size: AppIconButtonSize.small,
+                                tooltip: 'פתח ספר בשורה',
+                                icon: const Icon(
+                                  OtzariaIcons.otzaria_icon_2_page_24_regular,
+                                ),
+                                onPressed: () => _openNoteInBook(note),
+                              ),
+                      ),
                     ],
                   ),
-                ),
-                const SizedBox(width: AppTokens.spaceSM),
-                NoteActions(
-                  onEdit: () => _editNote(note),
-                  onDelete: () => _deleteNote(note),
-                  isExpanded: isExpanded,
-                  onToggleExpansion: () => setState(() {
-                    if (!_expandedNoteIds.remove(note.id)) {
-                      _expandedNoteIds.add(note.id);
-                    }
-                  }),
-                  extraAction: isMissing
-                      ? AppIconButton(
-                          size: AppIconButtonSize.small,
-                          tooltip: note.pdfAnchor != null
-                              ? 'פתח PDF לשינוי המיקום'
-                              : 'מיקום מחדש',
-                          icon: const Icon(FluentIcons.location_24_regular),
-                          onPressed: () => _repositionMissing(note),
-                        )
-                      : note.isGeneralNote
-                      ? null
-                      : AppIconButton(
-                          size: AppIconButtonSize.small,
-                          tooltip: 'פתח ספר בשורה',
-                          icon: const Icon(
-                            OtzariaIcons.otzaria_icon_2_page_24_regular,
-                          ),
-                          onPressed: () => _openNoteInBook(note),
-                        ),
                 ),
               ],
             ),
