@@ -13,3 +13,5 @@ done so far: notes screen tests 33/33 pass on wip. apt CI deps installed; v41 li
 next: verify new tests fail on f854917a4; related suites branch vs PR head; ui_lint; merge-tree; real shots (before=f854917a4 PR head, after=wip, + bookmarks screen)
 progress 2026-12-28T08:40:24Z: suites running (branch vs PR head f854917a4, logs local); shots env ready (WPE+lunar libs+libjpeg62, v41 db). harness = prbody/7982-shots harness + GroupedListRow rows + bookmarks dialog shot. merge-tree vs upstream/dev 68c5cad04: clean.
 next: real shots before=f854917a4 after=wip head; then BODY/VERDICT
+progress 2026-12-28T09:00:12Z: wip/fix-8027u b92e8a4eb (6 commits on PR head). Targeted tests 302/302 pass. BEFORE shots done (~/shots/out, local). AFTER rerun on b92e8a4eb running. ui_lint --check ok (baseline 560->557, CI_ENFORCEMENT updated).
+next: full suite rerun on branch (first run had 8 failures, all fixed in 825a807d1/b92e8a4eb), push qa-shots/8027u-real, BODY/VERDICT
