@@ -346,7 +346,7 @@ test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | T3 2
 - Other results: ta10c/ta9/ta9b -g-fix newer than their qa only by notes / T1's dev-merge (as before); ta3e NOT READY (net empty, not to include); ta4e NOT READY (parked); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
 - Audit: no unaudited unblocked file in ta11–ta14. No commits on group branches.
 
-## RUN T3 28.12 22:20Z–23:25Z — upstream/dev aec3621e8 → 0f9235cde (#8321 #8386 #8305 #8310 #8239 #8267). 67 open PRs (search API, heads fetched).
+## RUN T3 28.12 22:20Z–22:45Z — upstream/dev aec3621e8 → 0f9235cde (#8321 #8386 #8305 #8310 #8239 #8267). 67 open PRs (search API, heads fetched).
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c/ta9/ta9b newer only by notes / dev-merge, as before); ta3e NOT READY (net empty); ta4e NOT READY (parked); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
 - ta13: find_ref_heading_definite_article_test (#8310) already read by T1 21:31Z (kept). No other ta11–ta14 file changed.
 - Helping, changed on dev: ta8 semantic_data_panel_offline_test (#8239, new, 12 cases) kept; ta3 long_line_chunks_test (#8267, +4) kept — 31 pass.
