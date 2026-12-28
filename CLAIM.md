@@ -3,3 +3,10 @@ time: 2026-12-28T15:55:25Z
 worker: 00-W5
 instructions: WORKER.md + FIX.md + notes/new28.md (After the merge of #8306, merge8306)
 next: merge each listed open PR into upstream/dev 6e2933a3e, analyze + tests
+heartbeat: 2026-12-28T16:07:45Z
+done so far:
+- all 16 PRs fetched (upstream pull/N/head), git merge-tree vs dev 6e2933a3e: 0 text conflicts for all 16
+- env: flutter 3.50.1, apt libgtk-3-dev needed for native assets in flutter test
+running: per PR in worktree: merge into dev, flutter analyze (whole project), flutter test on tests changed by the PR + tests importing touched lib files; baseline = same union (714 files) on plain dev
+re-run: test list = changed tests + 'git grep package:otzaria/<lib file>' in test/ on the merged tree
+next: compare per-test results PR vs dev baseline; l10n regen check for 8349 + 8079; VERDICT table
