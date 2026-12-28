@@ -319,3 +319,7 @@ test/plugins/bridge/plugin_bridge_adapter_test.dart test/plugins/bridge/plugin_s
 
 ## RUN T1 27.12 18:21Z — upstream/dev 2eb9b4caa → a865de22b (archived engine repositories removed)
 test/plugins/bridge/plugin_semantic_bridge_test.dart | kept | T1 27.12 diff re-read on dev a865de22b (2 passage-graph cases removed upstream with the passage download; no new case)
+
+## RUN T1 28.12 15:21Z — upstream/dev 68c5cad04 → 6e2933a3e (5acf9a271 library/find-ref/search as side panels, b0845628c, 6e2933a3e)
+test/plugins/models/plugin_permission_labels_test.dart | kept | T1 28.12 diff re-read (expected label text 'בספרייה' instead of 'במסך הספרייה' — exact list assert unchanged)
+(test/plugins/services/plugin_settings_access_policy_test.dart is ta12.)
