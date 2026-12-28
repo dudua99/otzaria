@@ -10,3 +10,4 @@ done so far:
 running: per PR in worktree: merge into dev, flutter analyze (whole project), flutter test on tests changed by the PR + tests importing touched lib files; baseline = same union (714 files) on plain dev
 re-run: test list = changed tests + 'git grep package:otzaria/<lib file>' in test/ on the merged tree
 next: compare per-test results PR vs dev baseline; l10n regen check for 8349 + 8079; VERDICT table
+heartbeat: 2026-12-28T16:18:11Z — 8397 OK (analyze 0, 300/300); 8396 analyze 0, 1 failure in plugin_bridge_adapter_test (write-failure test, suspect root env; waiting for dev baseline). l10n regen 8349/8079 identical. Merged 8320 keeps isContentCovered guard.
