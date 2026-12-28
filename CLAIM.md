@@ -311,3 +311,7 @@ test/personal_notes/personal_notes_book_key_test.dart | kept | T2 27.12 +1 'ספ
 ## RUN T3 28.12 01:20Z — nothing to do: upstream/dev 16ebf775f → 68c5cad04 (#8358 engine v0.3.5, #8361, #8362, #8368). Test changes only in test/search (3 files, ta6) — T1 read them 00:30Z (claim/ta6, all kept). No ta11–ta14 file changed. PRs closed since 21:30Z: #8358 #8361 #8362 #8368 — none is a blocker of a skipped-only file. 68 open PRs (search API).
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c-g-fix newer only by the #8342 note); ta4e NOT READY (parked, #6319 open); ta7 IN PROGRESS (T2, claim/ta7 00:51Z). No QUEUE CLOSE line.
 - Audit: no unaudited unblocked file in ta11–ta14. No branch commits.
+
+## RUN T3 28.12 04:20Z — nothing to do: upstream/dev 68c5cad04 unchanged since the 01:20Z run. PRs closed since: only #8361 (already covered, not a blocker). 68 open PRs (search API).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c-g-fix newer only by the #8342 note); ta4e NOT READY (parked, #6319 open); ta7 IN PROGRESS (T2, claim/ta7 03:49Z). No QUEUE CLOSE line.
+- Audit: no unaudited unblocked file in ta11–ta14. No branch commits.
