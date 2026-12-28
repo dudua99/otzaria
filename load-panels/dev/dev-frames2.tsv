@@ -1,0 +1,11 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	52.1	library typing letters	cold	0	525.7	3232.9		237.8	29	29	29		23780.0	995.0	0	72	44920	14075		237.8	3047.3	152.6	72.0	0.0	2585.8	195.2	303.1	3
+normal	1	52.1	library typing letters	builds	1	441.1	2849.8		186.2	29	29	29	14772	22450.0	1034.0	0	76	45811	14428		186.2	2666.8	118.7	55.9	0.0	2416.7	151.5	256.7	1
+normal	1	52.1	library filter one-shot	cold	0	457.1	835.4		93.4	19	19	19		15770.0	985.4	0	44	43944	13544		93.4	95.4	32.9	30.9	0.0	1913.9	11.4	265.8	0
+normal	1	52.1	library filter one-shot	builds	1	300.8	852.9		76.9	20	20	20	2994	15290.0	995.1	0	80	44055	13597		76.9	556.7	39.8	17.6	0.0	1928.4	16.1	201.7	0
+normal	1	52.1	library open folder	cold	0	246.3	246.3		55.5	3	3	3		4730.0	1000.5	0	12	45089	13804		55.5	57.5	31.2	11.7	0.0	1836.8	19.6	228.9	0
+normal	1	52.1	library open folder	builds	1	248.4			78.5	3	3	3	3081	8100.0	1024.3	0	48	120483	43993	content not found	78.5	143.6	56.9	13.1	0.0	4141.3	23.1	222.5	0
+normal	1	52.1	library close	cold	0	187.4	600.1		24.2	4	4	4		4470.0	1012.9	0	12	47479	14642		24.2	512.1	4.3	9.9	0.0	1777.3	6.6	158.6	0
+normal	1	52.1	library close	builds	1	202.5	651.1		25.4	4	4	4	2033	4410.0	1018.8	0	20	47333	14648		25.4	10933.7	0.2	0.0	0.0	1693.1	9.9	176.4	0
+normal	1	52.1	switch library to findref	cold	0	231.5	231.5		44.3	20	20	20		15680.0	1083.0	0	168	53320	14161		44.3	50.6	39.8	0.3	0.0	1739.6	20.3	221.2	0
+normal	1	52.1	switch library to findref	builds	1	172.9	172.9		39.1	20	20	20	3881	14180.0	1103.3	0	20	44634	13861		39.1	62.9	36.6	0.0	0.0	1754.3	19.1	199.3	0
