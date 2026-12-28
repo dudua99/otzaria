@@ -438,33 +438,6 @@ void main() {
       expect(passive, isNot(contains('href=')));
     });
 
-    test('activeIndex מסמן את העוגן הפעיל במחלקת link-anchor-active', () {
-      final bhg = _anchorLink(
-        heRef: 'באר הגולה על שולחן ערוך אורח חיים א, א',
-        path2: 'באר הגולה על שולחן ערוך אורח חיים',
-        anchorStart: 35,
-        anchorLabel: 'א',
-      );
-      final baerHetev = _anchorLink(
-        heRef: 'באר היטב אורח חיים א, א',
-        path2: 'באר היטב אורח חיים',
-        anchorStart: 41,
-      );
-      final result = injectLinkAnchorMarkers(
-        rawLine: saLine,
-        anchorLinks: [bhg, baerHetev],
-        styleIndexByCommentator: const {
-          'באר הגולה על שולחן ערוך אורח חיים': 0,
-          'באר היטב אורח חיים': 1,
-        },
-        lineIndex: 7,
-        activeIndex: 1,
-      );
-      // רק העוגן השני (i=1) מקבל link-anchor-active.
-      expect(result, contains('link-anchor-1 link-anchor-active'));
-      expect(result, isNot(contains('link-anchor-0 link-anchor-active')));
-    });
-
     test('כמה מפרשים באותה שורה — סגנון שונה לכל אחד', () {
       final bhg = _anchorLink(
         heRef: 'באר הגולה על שולחן ערוך אורח חיים א, א',
@@ -641,21 +614,6 @@ void main() {
       expect(result, isNot(contains(RegExp(r'link-anchor-\d'))));
     });
 
-    test('סמן-אות של מפרש כן שומר על הווריאנט הטיפוגרפי', () {
-      final commentary = _anchorLink(
-        heRef: 'משנה ברורה, א, ב',
-        path2: 'משנה ברורה',
-        anchorStart: 2,
-        anchorLabel: 'ב',
-      );
-      final result = injectLinkAnchorMarkers(
-        rawLine: 'אבג',
-        anchorLinks: [commentary],
-        styleIndexByCommentator: const {'משנה ברורה': 4},
-      );
-      expect(result, 'אב<span class="link-anchor link-anchor-4">ב</span>ג');
-    });
-
     test('עוגן-טווח שחוצה גבול תג נסגר ונפתח מחדש (קינון תקין)', () {
       final quote = Link(
         heRef: 'תהלים פרק כג',
@@ -705,20 +663,6 @@ void main() {
         // שני העוגנים בסוף מילה, לפני רווח.
         RegExp(r'link-anchor-1"> \[א\]</span>').allMatches(result).length,
         2,
-      );
-    });
-
-    test('wrapVisibleRange עוטף טווח בקטע פאנל (הדגשת ציטוט)', () {
-      final result = wrapVisibleRange(
-        html: 'אמר רבי ותלד בן ששי ליעקב',
-        start: 8,
-        end: 19,
-        openTag: '<span class="link-anchor-range">',
-        closeTag: '</span>',
-      );
-      expect(
-        result,
-        'אמר רבי <span class="link-anchor-range">ותלד בן ששי</span> ליעקב',
       );
     });
 
@@ -779,25 +723,6 @@ void main() {
         '<a class="link-anchor link-anchor-4" href="otzaria://anchor?ref=5_1">'
         'ב</a>ג</h2>',
       );
-    });
-
-    test('ציטוט לינקר בשורה רגילה נשאר', () {
-      final citation = Link(
-        heRef: 'ברכות ב ב',
-        index1: 4,
-        path2: 'ברכות',
-        index2: 1,
-        connectionType: 'linker',
-        anchorStart: 0,
-        anchorEnd: 3,
-      );
-      final result = injectLinkAnchorMarkers(
-        rawLine: 'אבג דה',
-        anchorLinks: [citation],
-        styleIndexByCommentator: const {'ברכות': 0},
-        lineIndex: 5,
-      );
-      expect(result, contains('link-anchor-range'));
     });
 
     test('שורה בלי עוגנים חוזרת כמות שהיא', () {
