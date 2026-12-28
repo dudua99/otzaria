@@ -10,3 +10,4 @@ next: count builds / statements per panel action (widget test on real v44 + prob
 - scenario + instruments pushed: wip/fix-load-panels 16c685d (load-panels/loadpanels_test.dart, ap.patch on integration_test/support/action_probe.dart of perf/action-probe-btn, sq.patch on pub-cache sqlite3-3.9.3)
 - RUNNING: dev 6e2933a3e profile build + 1 run normal with --count-builds: OTZ_LOAD_LOG=/root/wk/dev1.log tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/loadpanels_test.dart --cpu normal --data real --runs 1 --warm 1 --count-builds --out dev-normal.tsv
 next: read results; then old screens on 68c5cad04 = numbers from prbody/load-library-fix LOADS.tsv (L16 etc.)
+heartbeat: 2026-12-28T16:18:54Z (loop)
