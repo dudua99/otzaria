@@ -1,10 +1,10 @@
 import 'package:otzaria/models/books.dart';
 import 'package:otzaria/bookmarks/models/semantic_search_history.dart';
+import 'package:otzaria/search/models/search_engine_types.dart';
 import 'package:otzaria/bookmarks/utils/search_history_key.dart';
 import 'package:otzaria/bookmarks/utils/reading_history_key.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/utils/file/hive_utils.dart';
-import 'package:otzaria_search_engine/otzaria_search_engine.dart';
 import 'package:otzaria/text_book/utils/reading_position.dart';
 import 'package:path/path.dart' as p;
 
@@ -217,6 +217,7 @@ class Bookmark {
     String? historySlot,
     Map<String, dynamic>? navigationHistory,
     String? workspaceId,
+    DateTime? createdAt,
   }) {
     return Bookmark(
       ref: ref,
@@ -244,7 +245,7 @@ class Bookmark {
       targetKind: targetKind,
       pdfCommentatorsHeading: pdfCommentatorsHeading,
       label: clearLabel ? null : (label ?? this.label),
-      createdAt: createdAt,
+      createdAt: createdAt ?? this.createdAt,
       readingAnchor: readingAnchor,
       markerReference: markerReference,
       historySlot: historySlot ?? this.historySlot,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:otzaria/theme/app_input_tokens.dart';
 import 'package:otzaria/theme/app_surface_colors.dart';
 import 'package:otzaria/theme/app_theme_data.dart';
 import 'package:otzaria/theme/app_tokens.dart';
@@ -121,6 +122,12 @@ class AppSurfaces {
   static Color barButtonSelected(ColorScheme cs) =>
       cs.onSurface.withValues(alpha: 0.12);
 
+  /// מילוי שדה חיפוש, חד-שורתי ורב-שורתי.
+  static Color searchFieldFill(ColorScheme cs, {bool focused = false}) =>
+      focused
+      ? cs.primary.withValues(alpha: AppInputTokens.focusedAlpha)
+      : cs.onSurface.withValues(alpha: AppInputTokens.unfocusedAlpha);
+
   // ── מצבי שורה (DD-06): מקור אחד ל"נבחר", "בפוקוס", "בריחוף" ו"בחירה מרובה".
 
   /// רקע שורה נבחרת: רשימה, עץ, כרטיס, צ'יפ וכרטיסייה ברשימה. "נבחר"
@@ -169,6 +176,20 @@ class AppSurfaces {
   /// קומת המפרש — מפריע פחות לרצף הקריאה.
   static Color anchorMarkerTone(Color link, double opacity) =>
       link.withValues(alpha: link.a * opacity);
+
+  /// גוון כותרת בגוף הספר לפי רמתה (`h1`–`h6`): h1 ו-h2 בצבע הטקסט, ומ-h3
+  /// ומטה באפור (צבע הטקסט מעורבב ברקע), בהיר יותר בכל רמה.
+  /// `null`: צבע הטקסט. המדרגות קטנות, כדי שכותרת לא תיראה כמו קישור
+  /// ([readerLink]): בערכות "לבן" ו"אפור" גם הוא אפור, ועמום מ-h6.
+  static Color? headingTone(ColorScheme cs, String? tag) {
+    final fade = switch (tag) {
+      'h3' => 0.12,
+      'h4' => 0.16,
+      'h5' || 'h6' => 0.20,
+      _ => null,
+    };
+    return fade == null ? null : Color.lerp(cs.onSurface, cs.surface, fade);
+  }
 
   /// תג "לפי הגדרה אחרת" ("כמו הניקוד", DD-32) כשהוא בחור: מילוי ומסגרת.
   static Color followChipFill(ColorScheme cs) =>

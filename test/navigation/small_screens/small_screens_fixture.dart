@@ -32,7 +32,6 @@ import 'package:otzaria/library/bloc/library_bloc.dart';
 import 'package:otzaria/library/bloc/library_event.dart';
 import 'package:otzaria/library/bloc/library_state.dart';
 import 'package:otzaria/library/models/library.dart';
-import 'package:otzaria/library/models/library_navigation_history.dart';
 import 'package:otzaria/library_update/bloc/library_update_bloc.dart';
 import 'package:otzaria/models/books.dart';
 import 'package:otzaria/models/links.dart';
@@ -69,7 +68,7 @@ import 'package:otzaria/tools/shamor_zachor/providers/shamor_zachor_progress_pro
 import 'package:otzaria/work_status/work_status_cubit.dart';
 import 'package:otzaria/workspaces/bloc/workspace_bloc.dart';
 import 'package:otzaria/workspaces/bloc/workspace_state.dart';
-import 'package:otzaria_search_engine/otzaria_search_engine.dart';
+import 'package:otzaria/search/models/search_engine_types.dart';
 import 'package:provider/provider.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:window_manager/window_manager.dart' show TitleBarStyle;
@@ -155,8 +154,6 @@ class _TabsBloc extends _Cubit<TabsState> implements TabsBloc {
 
 class _LibraryBloc extends _Cubit<LibraryState> implements LibraryBloc {
   _LibraryBloc(super.initialState);
-  @override
-  final navigationHistory = LibraryNavigationHistory();
   @override
   void add(LibraryEvent event) {}
   @override
@@ -459,11 +456,13 @@ Widget Function(Widget app) smallScreenProviders(
   final navigation = _NavBloc(
     NavigationState(
       currentScreen: switch (screen) {
-        SmallScreen.home => Screen.library,
-        SmallScreen.reader || SmallScreen.pdf => Screen.reading,
+        SmallScreen.home ||
+        SmallScreen.reader ||
+        SmallScreen.pdf => Screen.reading,
         SmallScreen.search => Screen.search,
         SmallScreen.settings => Screen.settings,
       },
+      startsEmpty: tabs.isEmpty,
     ),
   );
   final settings = _SettingsBloc(
@@ -479,7 +478,6 @@ Widget Function(Widget app) smallScreenProviders(
   final libraryBloc = _LibraryBloc(
     LibraryState(
       library: library,
-      currentCategory: library,
       isLoading: false,
     ),
   );

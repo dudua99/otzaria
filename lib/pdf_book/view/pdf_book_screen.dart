@@ -1,4 +1,5 @@
 import 'package:otzaria/core/external_link_launcher.dart';
+import 'package:otzaria/navigation/side_panels/content_covered.dart';
 import 'package:otzaria/widgets/navigation/book_view_fit_action.dart';
 import 'package:otzaria/utils/navigation/talmud_bavli_open_format.dart';
 import 'package:otzaria/pdf_book/view/book_view_turn_button.dart';
@@ -25,7 +26,6 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:otzaria/widgets/misc/app_selection_area.dart';
 import 'package:otzaria/widgets/misc/app_menu_exports.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_state.dart';
@@ -658,6 +658,8 @@ class _PdfBookScreenState extends State<PdfBookScreen>
       widget.tab.pageNumber = 1;
     }
     _initialPageNumber = widget.tab.pageNumber;
+    // pageNumber כבר כולל את היעד הממתין.
+    widget.tab.takePendingPageJump();
     pdfController = PdfViewerController();
     widget.tab.pdfViewerController = pdfController;
     _searchIndexRestorer = PdfSearchIndexRestorer(
@@ -884,7 +886,7 @@ class _PdfBookScreenState extends State<PdfBookScreen>
     if (!widget.tab.showLeftPane.value ||
         !TickerMode.valuesOf(context).enabled ||
         !_isActivePane(context.read<TabsBloc>().state) ||
-        ModalRoute.of(context)?.isCurrent == false) {
+        isContentCovered(context)) {
       return;
     }
     final index = _leftPaneTabController!.index;
@@ -1720,8 +1722,14 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         });
 
         final totalPages = document.pages.length;
+        final pendingJump = widget.tab.takePendingPageJump();
+        // בלי זה דפדוף או רענון הבאים היו חוזרים ליעד שקדם לקפיצה.
+        if (pendingJump != null) _lastInitiatedTargetPage = null;
         final initialTargetPage =
-            (_initialPageNumber ?? replacementPage ?? widget.tab.pageNumber)
+            (pendingJump ??
+                    _initialPageNumber ??
+                    replacementPage ??
+                    widget.tab.pageNumber)
                 .clamp(1, totalPages);
         final restoredViewport = _pdfFontReloadViewport.restore(
           document,
@@ -2774,6 +2782,8 @@ class _PdfBookScreenState extends State<PdfBookScreen>
   }) async {
     final controller = widget.tab.pdfViewerController;
     if (!controller.isReady || controller.pageNumber == null) {
+      // הניווט המאוחר גובר על קפיצה שעוד ממתינה.
+      widget.tab.takePendingPageJump();
       _initialPageNumber = pageNumber;
       return;
     }
@@ -4344,6 +4354,7 @@ class _PdfBookScreenState extends State<PdfBookScreen>
 
   // pdfrx פותח טעינה מחדש באותו מפתח בעמוד ההתחלתי; onDocumentChanged כבר קבע את היעד.
   int? _initialViewerPage(PdfDocument document, PdfViewerController viewer) =>
+      widget.tab.pendingPageJump ??
       _pdfFontReloadViewport.initialPage(document, viewer) ??
       _initialPageNumber;
 
@@ -5378,12 +5389,8 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         _setRightPaneVisibility(false);
       },
       initialTabIndex: _rightPaneInitialTabIndex,
-      onTabChanged: (index) {
-        if (_currentRightPaneTabIndex == index) return;
-        setState(() {
-          _currentRightPaneTabIndex = index;
-        });
-      },
+      // נקרא רק בזמן פעולה (תפריט הקשר, הוספת הערה, קיצורים) — לא בבנייה.
+      onTabChanged: (index) => _currentRightPaneTabIndex = index,
       openFilterNotifier: _openPdfFilterNotifier,
     );
   }
@@ -6239,14 +6246,12 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         if (value.isNotEmpty && !value.contains(widget.tab.book.title)) {
           displayTitle = '${widget.tab.book.title}, $value';
         }
-        return AppSelectionArea(
-          child: AppTopBarTitle(
-            child: Text(
-              displayTitle,
-              style: AppTopBar.titleStyle(context),
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-            ),
+        return AppTopBarTitle(
+          child: Text(
+            displayTitle,
+            style: AppTopBar.titleStyle(context),
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
           ),
         );
       },

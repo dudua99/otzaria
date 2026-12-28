@@ -44,7 +44,9 @@ import 'package:otzaria/settings/services/backup/backup_rotation.dart';
 import 'package:otzaria/core/ui_snack.dart';
 import 'package:otzaria/library/bloc/library_bloc.dart';
 import 'package:otzaria/library/bloc/library_state.dart';
+import 'package:otzaria/library/models/library.dart';
 import 'package:otzaria/library_update/bloc/library_update_bloc.dart';
+import 'package:otzaria/models/books.dart';
 import 'package:otzaria/library_update/changes_notes/library_changes_notes.dart';
 import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
 import 'package:otzaria/navigation/bloc/navigation_event.dart';
@@ -378,6 +380,16 @@ class _SystemSettingsTabState extends State<SystemSettingsTab> {
   /// נסגרה בינתיים, והנתיב החדש עדיין צריך להישמר.
   late final SettingsBloc _settingsBloc;
 
+  /// מה שנטען אחרי הפתיחה בונה מחדש רק את הכרטיס שמציג אותו.
+  final _versionsLoaded = ValueNotifier<int>(0);
+  final _backupLoaded = ValueNotifier<int>(0);
+
+  void _setLoaded(ValueNotifier<int> card, VoidCallback update) {
+    if (!mounted) return;
+    update();
+    card.value++;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -410,13 +422,13 @@ class _SystemSettingsTabState extends State<SystemSettingsTab> {
     _loadBackupStatus();
     _loadResolvedBackupPath();
     AppPaths.getDefaultBackupPath().then((p) {
-      if (mounted) setState(() => _defaultBackupPath = p);
+      _setLoaded(_backupLoaded, () => _defaultBackupPath = p);
     });
   }
 
   void _loadResolvedBackupPath() {
     AppPaths.getBackupPath().then((path) {
-      if (mounted) setState(() => _resolvedBackupPath = path);
+      _setLoaded(_backupLoaded, () => _resolvedBackupPath = path);
     });
   }
 
@@ -437,15 +449,14 @@ class _SystemSettingsTabState extends State<SystemSettingsTab> {
     var counts = (library: 0, personal: 0);
     try {
       final library = await DataRepository.instance.library;
-      final books = library.getAllBooks();
+      final books = _listedBooks(library);
       final personal = books.where((book) => book.isPersonalBook).length;
       counts = (library: books.length - personal, personal: personal);
     } catch (_) {
       // נשארים אפסים.
     }
 
-    if (!mounted) return;
-    setState(() {
+    _setLoaded(_versionsLoaded, () {
       _appVersion = appReleaseVersion(packageInfo);
       _libraryVersion = libVersion;
       _bookCounts = counts;
@@ -474,6 +485,8 @@ class _SystemSettingsTabState extends State<SystemSettingsTab> {
       _openAdvancedSection,
     );
     unawaited(_settingsSubscription.cancel());
+    _versionsLoaded.dispose();
+    _backupLoaded.dispose();
     super.dispose();
   }
 
@@ -501,10 +514,9 @@ class _SystemSettingsTabState extends State<SystemSettingsTab> {
   Future<void> _loadBackupStatus() async {
     final status = await BackupService.analyzeBackupStatus();
     if (!mounted) return;
-    setState(() => _backupStatus = status);
+    _setLoaded(_backupLoaded, () => _backupStatus = status);
     final overview = await BackupMaintenance.getOverview();
-    if (!mounted) return;
-    setState(() => _backupOverview = overview);
+    _setLoaded(_backupLoaded, () => _backupOverview = overview);
   }
 
   String _formatBytes(int bytes) {
@@ -541,13 +553,19 @@ class _SystemSettingsTabState extends State<SystemSettingsTab> {
     return '$base\n$now';
   }
 
+  /// בלי ספרים שהספרייה הגדירה כלא מוצגים ([Book.listing]).
+  static List<Book> _listedBooks(Library library) => [
+    for (final book in library.getAllBooks())
+      if (book.listing.isListed) book,
+  ];
+
   Future<void> _openBooksListDialog(BuildContext context) async {
     try {
       final library = await DataRepository.instance.library;
       if (!context.mounted) return;
       await showBooksListDialog(
         context: context,
-        books: library.getAllBooks(),
+        books: _listedBooks(library),
       );
     } catch (e) {
       if (!mounted) return;
@@ -631,7 +649,11 @@ class _SystemSettingsTabState extends State<SystemSettingsTab> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // 1. גרסאות + נתיב ספרייה
-                  _buildVersionAndPathSection(context, state),
+                  ListenableBuilder(
+                    listenable: _versionsLoaded,
+                    builder: (context, _) =>
+                        _buildVersionAndPathSection(context, state),
+                  ),
 
                   // מוצגים רק בחלק מההתקנות.
                   const PortableShortcutPanel(),
@@ -647,7 +669,11 @@ class _SystemSettingsTabState extends State<SystemSettingsTab> {
                   const SemanticDataPanel(),
 
                   // 4. מתקדם (גיבוי + מצב סייפר)
-                  _buildAdvancedSection(context, state),
+                  ListenableBuilder(
+                    listenable: _backupLoaded,
+                    builder: (context, _) =>
+                        _buildAdvancedSection(context, state),
+                  ),
 
                   // 6. איפוס
                   _buildResetSection(context),
