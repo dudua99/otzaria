@@ -859,3 +859,5 @@ T1 28.12 18:35Z: upstream/dev still 6e2933a3e (handled 16:30Z). Port: nothing. p
 
 ## RUN T1 28.12 21:23Z — upstream/dev 6e2933a3e → 58c150322 (#8334 #8321 #8386 #8305 #8310)
 CLAIM T1 28.12 21:23Z: test/text_book/view/alt_toc_sidebar_unnamed_user_structure_test.dart (new, #8278) — auditing now
+test/text_book/view/alt_toc_sidebar_unnamed_user_structure_test.dart | kept | T1 28.12 full read on dev 58c150322 (#8278, 2 cases): unnamed user structure ('כותרות') → user level 1 first in the tree (exact titles.take(2), and 'כותרות' absent); named single structure stays root (exact 3-title list). Mutation _isUnnamedUserStructure → structure.isUserBook only: case 2 fails. No sibling test covers user-book single structures (alt_toc_sidebar* tests use library books). 2/2 green.
+T1 28.12 21:31Z: ta1 done for dev 58c150322; no commits.
