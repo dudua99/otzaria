@@ -1,0 +1,5 @@
+Shell: PROBE 2026-12-28T08:48:09.570107Z mode=open books=8372
+Shell: PROBE 2026-12-28T08:48:09.686159Z needs: build: false, update: false, to write: 0, stale: 0
+Shell: PROBE 2026-12-28T08:48:09.705052Z opened; backgroundMergeRunning=true
+Shell: PROBE 2026-12-28T08:49:48.806373Z merge ended
+Shell: PROBE 2026-12-28T08:49:48.809476Z closed

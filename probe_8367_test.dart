@@ -45,6 +45,19 @@ void main() {
     );
     log('needs: $needs');
     if (mode == 'needs') return;
+    if (mode == 'open') {
+      // what the app's SeforimLibrary.open does to the folder: a normal handle
+      final index = SeforimIndex.open(dir);
+      log('opened; backgroundMergeRunning=${index.backgroundMergeRunning}');
+      while (index.backgroundMergeRunning) {
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+      index.waitBackgroundMerge();
+      log('merge ended');
+      index.closeAndWait();
+      log('closed');
+      return;
+    }
     IndexBuildStage? stage;
     Timer? cancelTimer;
     late LibraryIndexJob job;

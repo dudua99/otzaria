@@ -1,0 +1,4 @@
+Shell: PROBE 2026-12-28T08:50:01.026237Z mode=build books=8372
+Shell: PROBE 2026-12-28T08:50:01.121412Z needs: build: false, update: false, to write: 0, stale: 0
+Shell: PROBE 2026-12-28T08:50:01.156580Z DONE left: build: false, update: false, to write: 0, stale: 0
+Shell: PROBE 2026-12-28T08:50:01.184374Z needs after: build: false, update: false, to write: 0, stale: 0
