@@ -15,3 +15,4 @@ done so far:
 next: patched v44 db (insert book_acronym rows by title) + fv_harness_test.dart from wip/fix-8301 on upstream/dev 68c5cad04, queries = 8301 q1+wide + rosh queries; compare
 progress 2026-12-28T10:01:07Z: running harness (fv_harness_test.dart from wip/fix-8301) on upstream/dev 68c5cad04, base=v44 vs patched=v44+11 book_acronym rows (2044/2045/2047/2046/2032/2035), queries = rosh.txt(896)+wip/fix-8379 queries+8301 q1+q8187+wide = 6320. Re-run: FV_REAL_ACR=1 FV_DB=<db> FV_Q=qall.txt FV_OUT=x.tsv FV_TOP=8 flutter test test/find_ref/fv_harness_test.dart
 progress 2026-12-28T10:18:50Z: dropped 'פסקי הרא"ש בב"מ/בב"ק' (removed Rosh BM from bare 'ב"מ פרק ב'/'ב"מ כה'); final 9 aliases; re-running full compare (final.db) on dev and dev+#8385 (796630d78)
+done: prbody/8379a-fix 9ef05b8 (wip/fix-8379a 9390b87) 2026-12-28T10:25:48Z
