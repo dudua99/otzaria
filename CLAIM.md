@@ -9,3 +9,7 @@ next: find why "דף" kills the Rosh book hit (find_ref_repository.dart ~2460/45
 heartbeat: 2026-12-28T08:28:57Z
 - fix commit 796630d78 on wip/fix-8379 (test 852942037); real-lib compare: 28/3964 changed, all were empty before
 next: test/find_ref suite branch vs base, analyze, ui_lint, merge-tree, shots, prbody
+heartbeat: 2026-12-28T08:41:48Z
+- tests: test/find_ref branch +1340 ~6, base +1335 ~6; 27 importer files 769/3/4 both (4 = root readonly env); analyze/format/ui_lint clean; merge-tree vs open PRs 8298 8306 8308 8364 clean
+- branch fix/find-ref-rosh-daf-8379 @ 796630d78 pushed
+next: real-app shots (SHOTS.md), then prbody/8379-fix
