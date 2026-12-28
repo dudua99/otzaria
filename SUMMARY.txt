@@ -1,0 +1,13 @@
+8367b results (dev 68c5cad04, engine otzaria_search a4748615, Linux, 4 cores)
+DB = Otzarya-Unofficial-Books db-v58 (3,378 books, 1.65 GB, 3.48 GB text), real writer SeforimBackend.indexWriter + IndexCommitPolicy
+u_noopt (Linux): run 9:18 min, 6 policy commits + 64MB writer commits; during run up to 80 segs / 486 files / 5.2 GB;
+  end of run 3.59 GB 438 files 72 segs; +2 min 5.00 GB 446 files (dead files until next writer open);
+  close -> 3.34 GB; reopen merges: peak 6.13 GB, end 3.07 GB 15 files 1 seg.
+  21 books changed: +16 MB, 22 files 2 segs; next reopen -> 3.07 GB 15 files 1 seg.
+u_winsim (LD_PRELOAD: unlink of a file mapped by the process -> EACCES, like Windows):
+  12 files (2 segments) refused during the run; up to 104 segs / 624 files / 5.85 GB;
+  after reopen: 3.07 GB 15 files 1 seg (refused files deleted at a later writer open). Same end state.
+economy: only thread priority (engine lines.rs low_priority_threads) - no file effect, not run.
+old engine: 0.9.98.3+809 pubspec.lock = otzaria_search_engine 7.0.1. Its root files are all matched by
+  _foreignIndexFiles except otzaria_book_order.json, otzaria_book_numbers.json, otzaria_book_order.lock (KBs)
+  and .otzaria-prepare-* spool temps (only after an interrupted old run). .otzaria-retired-segments/ exists only from 7.4.0.
