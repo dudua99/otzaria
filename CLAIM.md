@@ -7,3 +7,9 @@ wip: wip/re-8027 ae0605f2a (PR #8027 2 commits cherry-picked clean on dev 6e2933
 done so far:
 - PR head f854917a4 rebases on dev 6e2933a3e without conflict
 next: tests + rework notes rows to CompactListRow/CompactListHeader (add optional body slot to CompactListRow)
+heartbeat: 2026-12-28T16:05:49Z
+wip: wip/re-8027 f50d2cfa6
+done so far:
+- commits: test (CompactListRow/CompactListHeader rows) + rework (CompactListRow gets body + trailingTooltip; notes rows on it)
+- env: flutter 3.50.1 at /root/sdk/flutter; apt libgtk-3-dev needed for super_native_extensions native assets
+next: run test/personal_notes, design_system, widgets/lists on branch + dev; ui_lint; merge-tree; real shots
