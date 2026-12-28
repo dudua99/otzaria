@@ -15,3 +15,7 @@ done so far:
 - (1) NOT reproduced on dev: thumb x 690-698, text right 684 (6px gap) at dpr 1/1.25/1.5 — #7500 854f29fe8 already fixed it
 next: base vs branch related tests, ui_lint, merge-tree vs open PRs, BODY/VERDICT
 heartbeat: 2026-12-28T08:18:18Z
+update 2026-12-28T08:22:22Z: final branch fix/popup-scroll-pixel-snap-8357 @ 33cfd45f6 (pushed). Old fix/commentary-popup-scroll-8357 is OBSOLETE (it moved the settings class -> new conflict with #8046/#8156).
+done: merge-tree vs 69 open PRs: no new conflict; ui_lint: 0 new; analyze/format clean
+running: /tmp/runtests.sh (47 related test files, branch then base worktree /home/user/base) — re-run: flutter test -j 1 <files> on both
+next: BODY.md/VERDICT.md -> prbody/8357-fix
