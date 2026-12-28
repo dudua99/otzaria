@@ -234,3 +234,8 @@ T3 26.12: no commits (all kept).
 T3 27.12 11:10Z — re-read on dev e34af2750 (#8213), all kept, no commits:
 test/utils/highlight_match_policy_test.dart test/utils/highlight_primed_cache_test.dart test/utils/user_regex_highlight_test.dart | kept | T3 27.12 diff re-read (imports; HighlightPattern no longer const)
 test/utils/text_manipulation_test.dart | kept | T3 27.12 diff re-read (imports, non-const HighlightPattern, one case re-wrapped by #8213 — same assertion)
+
+## RUN T1 28.12 15:21Z — upstream/dev 68c5cad04 → 6e2933a3e (5acf9a271 library/find-ref/search as side panels, b0845628c, 6e2933a3e)
+test/utils/navigation/book_open_coordinator_batch_test.dart test/utils/navigation/book_open_coordinator_new_instance_test.dart test/utils/talmud_bavli_library_open_test.dart | kept | T1 28.12 diff re-read (non-reading screen Screen.library → Screen.settings; asserts unchanged)
+test/utils/navigation/book_open_coordinator_close_return_test.dart | kept | T1 28.12 diff re-read: close-return rule now keyed by BookOpenCoordinator(fromLibrary:) instead of the current screen (Screen.library gone); table (false→'א', true→'ג') keeps both outcomes; the Screen.search row was dropped upstream with the screen
+test/utils/ui/fullscreen_helper_test.dart | kept | T1 28.12 diff re-read (Screen.library/find removed; 'blocks in settings' + macOS/Windows navigation cases now use Screen.settings; exact bool asserts)
