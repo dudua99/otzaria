@@ -607,3 +607,9 @@ test/bookmarks/book_bookmark_menu_guard_test.dart | kept | protected repo-scan (
 test/book_common/view/book_source_dialog_test.dart | kept | T2 28.12: lib change only adds the anchored-popover branch (anchor != null) and onOpenBiography; the centred-dialog path the file tests is unchanged
 test/pdf_book/pdf_bookmarks_navigation_test.dart | kept | T2 28.12: pdf_book_screen change is ModalRoute.isCurrent → isContentCovered (focus guard), not on the bookmark navigation path
 T2 28.12 17:00Z — also QA'd ta3e (NOT READY, removal restored) and ta8e (READY), and wrote prbody/ta6b-g-fix (READY) — see claim/ta3, claim/ta8, claim/ta6.
+
+## RUN T2 28.12 18:47Z — upstream/dev 6e2933a3e → aec3621e8 (#8334: only test/workspaces/workspaces_view_test.dart, ta8)
+Port: nothing. QA: prbody/ta6b-g-fix READY without -qa — reserved for T3 (T1 built it, T2 wrote the result); not taken. ta4e-g NOT READY (#6319 open). ta7-g IN PROGRESS. No QUEUE CLOSE line.
+Blockers still open (search 18:50Z): #7669 #8224 #3036 #8114 #8313 #8079 #8342 #6319. New open PRs #8396 #8397 touch no test file.
+Audit: all 3022 test files on dev are in some ledger. Files recorded only as skipped(open PR): 18, all still touched by an open PR except test/navigation/find_ref_selection_keep_test.dart (#8221 gone) → fully read, kept (claim/ta8 9dc3410a3). No commits; no group branch changed.
+prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
