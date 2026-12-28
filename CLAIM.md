@@ -12,3 +12,6 @@ next: count builds / statements per panel action (widget test on real v44 + prob
 next: read results; then old screens on 68c5cad04 = numbers from prbody/load-library-fix LOADS.tsv (L16 etc.)
 heartbeat: 2026-12-28T16:18:54Z (loop)
 heartbeat: 2026-12-28T16:33:57Z (loop)
+- 16:50Z dev run done, pushed wip/fix-load-panels 3e18858 (load-panels/dev/: tsv, probe lines, statement log). Findings so far: library panel 0 SQL per action; typing 'שולחן ערוך' 14,853 builds (old screen 58,798), max build 132-192 ms normal (old 384-436); library open 6,112 builds max build 70-112 ms, second open the same (session key rebuilds all); close 2,058 builds; switch library->findref 7,332; findref as before (AltToc prewarm L9 known)
+- RUNNING: builds pass with rebuild-root attribution (local probe edit) -> /root/wk/dev-roots.tsv
+next: find the owner of library-open / close builds (suspect MainWindowScreen setState in _onSidePanelChanged), fix best 1-2 with counting test
