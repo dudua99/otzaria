@@ -13,3 +13,4 @@ done so far:
 - QA fix commit on wip/qa-8378r: letter gate also requires no "אלף" word-thousands heading in the book; new test fails on d013136cb, passes with fix
 next: re-run probe (own + author's 234 queries) with fix, suites branch vs base, push to fix/find-ref-thousands-8378, prbody/8378r-qa
 heartbeat: 2026-12-28T11:07:47Z (loop; suites running: flutter test -j 1 test/find_ref test/utils test/migration test/data_providers test/data)
+done: prbody/8378r-qa 692d7ff24 (READY; QA commit f54f3b046 on fix/find-ref-thousands-8378) 2026-12-28T11:07:48Z
