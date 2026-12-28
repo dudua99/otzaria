@@ -12,3 +12,4 @@ done so far:
 - probe_8367b_test.dart drives SeforimBackend.indexWriter (real user index writer) with IndexCommitPolicy; 40-book smoke ok
 running: full run PROBE_OPTIMIZE=0 PROBE_CHANGE=20 (log ~/runs/u_noopt.log)
 next: OPT=1 run, economy run, Windows unlink-of-mapped-file simulation (LD_PRELOAD), removeForeignIndex path
+heartbeat: 2026-12-28T09:36:45Z (loop)
