@@ -161,12 +161,14 @@ void main() {
   });
 
   // Icons (code point and font in angle brackets) and tooltips (in quotes).
-  testWidgets('icons of the main text menu', (tester) async {
+  testWidgets('main text of an official book with commentators, with icons', (
+    tester,
+  ) async {
     expect(
       await menuFor(
         tester,
         book: TextBook(title: 'ספר בדיקה', id: 7),
-        availableCommentators: const ['רש"י'],
+        availableCommentators: const ['רש"י', 'רמב"ן'],
         withIcons: true,
       ),
       [
@@ -189,52 +191,13 @@ void main() {
         '  ---',
         '  הצג את כל ראשונים',
         '  רש"י',
+        '  רמב"ן',
         'קישורים <e027 OtzariaIcons otzaria_icons> (disabled)',
         '---',
         'הוסף סימניה לקטע זה <f1e9 FluentSystemIcons-Regular fluentui_system_icons>',
         'דווח על טעות בספר <f3f2 FluentSystemIcons-Regular fluentui_system_icons>',
         '---',
         'העתק את כל הפסקה <f381 FluentSystemIcons-Regular fluentui_system_icons>',
-      ],
-    );
-  });
-
-  testWidgets('main text of an official book with commentators', (
-    tester,
-  ) async {
-    expect(
-      await menuFor(
-        tester,
-        book: TextBook(title: 'ספר בדיקה', id: 7),
-        availableCommentators: const ['רש"י', 'רמב"ן'],
-      ),
-      [
-        '[חיפוש (disabled) | העתקה (disabled) | הערה | קישור >]',
-        'העתק כ... (disabled)',
-        '  ניקוד (disabled) [x]',
-        '  טעמים (disabled) [x]',
-        '  פיסוק (disabled) [x]',
-        '  שם הוי"ה ככתבו (disabled)',
-        '  ציוני המפרשים (disabled) [x]',
-        '  ---',
-        '  העתק (disabled)',
-        '  כמו בתצוגה (disabled)',
-        '---',
-        'חיפוש',
-        'מפרשים על פסקה זו',
-        '  בחר מפרשים מרובים',
-        '  ---',
-        '  הצג את כל המפרשים על פסקה זו',
-        '  ---',
-        '  הצג את כל ראשונים',
-        '  רש"י',
-        '  רמב"ן',
-        'קישורים (disabled)',
-        '---',
-        'הוסף סימניה לקטע זה',
-        'דווח על טעות בספר',
-        '---',
-        'העתק את כל הפסקה',
       ],
     );
   });
