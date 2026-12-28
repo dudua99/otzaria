@@ -28,3 +28,4 @@ wip: wip/re-8027 b8dbcc251
 - fixed: body now under the whole row (hover no longer re-wraps preview); contract tests for it
 - BEFORE shots done (local /root/shots/out), AFTER rerun + suites branch then base running: /tmp/runsuite.sh <wt> <log>
 next: push qa-shots/re8027-real, counts, prbody/re8027-fix
+heartbeat: 2026-12-28T16:36:45Z qa-shots/re8027-real @ 11d46021b pushed; suites running
