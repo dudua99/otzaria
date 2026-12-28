@@ -1307,6 +1307,68 @@ Future<void> main() async {
       },
     );
 
+    // #8276 (scout re8292): קריאה שנייה ל-app.openUrl בזמן שדיאלוג האישור
+    // של הראשונה פתוח נכשלת מיד — בלי לחכות 30 שניות. תוסף שמציג גיבוי
+    // ("הכתובת הועתקה") בכישלון מציג אותו לצד הדיאלוג, "במקביל".
+    test(
+      'app.openUrl שני בזמן שדיאלוג האישור פתוח נכשל מיד ב-error.forbidden',
+      () async {
+        final decision = Completer<bool>();
+        var prompts = 0;
+        final gated = PluginBridgeAdapter(
+          _buildInstalledPlugin(permissions: const ['app.open_url']),
+          dependencies: PluginBridgeDependencies(
+            historyBloc: _MockHistoryBloc(),
+            tabsBloc: _StubTabsBloc(),
+            navigationBloc: _MockNavigationBloc(),
+            calendarCubit: _StubCalendarCubit(
+              _buildCalendarState(DateTime(2026, 1, 1), inIsrael: true),
+            ),
+            workspaceBloc: _MockWorkspaceBloc(),
+            searchRepository: _MockSearchRepository(),
+            personalNotesRepository: _MockPersonalNotesRepository(),
+            bookOpenCoordinator: _MockBookOpenCoordinator(),
+            themePayloadBuilder: () => <String, dynamic>{},
+            showConfirmDialog: ({required title, required content}) {
+              prompts++;
+              return decision.future;
+            },
+            showWarningDialog: ({
+              required title,
+              required content,
+              required subtitle,
+            }) async => true,
+          ),
+          pluginRepository: _StubPluginRegistryRepository(),
+        );
+        const url = 'https://concordance.example.org/page?id=1';
+
+        final first = gated.execute('app', 'openUrl', {'url': url});
+        await pumpEventQueue();
+        expect(prompts, 1, reason: 'הדיאלוג של הקריאה הראשונה פתוח');
+
+        Object? secondError;
+        final stopwatch = Stopwatch()..start();
+        try {
+          await gated.execute('app', 'openUrl', {'url': url});
+        } catch (e) {
+          secondError = e;
+        }
+        stopwatch.stop();
+
+        expect(
+          secondError.toString(),
+          contains('error.forbidden: A system dialog is already open'),
+        );
+        expect(stopwatch.elapsed, lessThan(const Duration(seconds: 1)));
+        expect(decision.isCompleted, isFalse, reason: 'המשתמש עוד לא ענה');
+        expect(prompts, 1, reason: 'לא נפתח דיאלוג שני');
+
+        decision.complete(false);
+        expect(await first, isFalse);
+      },
+    );
+
     group('app.openUrl — "אל תשאל שוב"', () {
       late _StubPluginRegistryRepository repo;
       late _RecordingUrlLauncher launcher;
