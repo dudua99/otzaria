@@ -162,3 +162,49 @@ book of v44 (SA OC has inline notes, siman/seif marks, divine names) and a real 
 nikud removed, divine names setting on/off, book partly loaded (lazy lines: is the open reader's content list still made of empty
 placeholders? that would give exactly "empty lines"). FIX.md flow: failing test first, history, root cause. If the plugin is public, read its
 code for the API it calls. If nothing on the app side returns empty text, say which API and state is still untested.
+
+# After the merge of #8306 (28.12 16:12Z merge: dev = 6e2933a3e)
+Library, find-ref, search scope, bookmarks, history and workspaces are now side panels / menus; library_browser.dart, grid_items.dart,
+category_preview_panel.dart, search_scope_menu, workspace_switcher_dialog, list_icon_badge are gone. Old notes that name these files: look for
+the new place first (git log --follow, git show --stat 5acf9a271 b0845628c 6e2933a3e). Work on the current upstream/dev.
+Rules for every "re" row here: rebased work goes to a NEW branch wip/re-<PR>, never to the head branch of the open PR (the coordinator moves
+it). Say in VERDICT.md the head sha, what changed against the old head, tests on dev and on the branch, merge-tree against our other open PRs,
+and give the complete updated BODY.md.
+
+## re8386 (PR #8386, #8373 "Save for later" in the english UI)
+Only conflict: lib/settings/l10n/settings_catalogs.g.dart (generated). Rebase the 3 commits on dev, take settings_en.arb as merged, run
+`dart run tool/generate_settings_l10n.dart`, amend the generated file into the commit that changed the arb. Also look whether #8306 added new
+strings about the same queue that need the same wording. Small job.
+
+## re8299 (PR #8299, #8277 official shelf before books only when the query opens a word of its name)
+library_browser.dart is deleted. The same order is now in lib/library/view/library_result_filters.dart (shelves before books, about :35; check).
+First reproduce the issue on the new panel with a failing test, then put the fix of the PR there (the helper in data_repository.dart may stay),
+and move the tests of the old grid test to the new panel's tests. If #8306 already solved it, prove it and say so: then the PR is closed.
+REAL SHOTS of the new panel before/after.
+
+## re8027 (PR #8027, #7982 notes screen, both maintainers want it like the other list screens)
+The finished work is wip/fix-8027u @ b92e8a4eb on the old design. #8306 replaced the rows of bookmarks / history / workspaces with
+CompactListRow and rewrote ItemsListView. Adapt the notes screen to the new shared row and group header: reuse what #8306 has, do not bring
+back GroupedListRow or ListIconBadge, no second style. Keep the note actions (edit, open in the book, relocate, delete, expand/collapse), the
+full text on demand, narrow screen, english UI, both densities. Smaller diff than before is the goal. REAL SHOTS: notes next to history in the
+new design, light + dark. State clearly what a maintainer should decide, if anything.
+
+## 8348 order of the books in the library (0.9.99)
+Read the issue itself first (gh or web). It waited for #8306 because the library screen was replaced. Check on the new library panel whether the
+order the reporter complains about is still there, where the order comes from (library data or the app), and fix only an app bug. If it is
+the order field of the library data, write exactly which rows and which repo (SeforimLibrary / otzaria-library) and stop.
+
+## merge8306 (check, no code unless something is broken)
+These open PRs of ours touch files that #8306 changed and still merge without a text conflict: 8397 8396 8385 8384 8382 8349 8320 8319 8318
+8309 8308 8307 8298 8144 8079 7417. For each: merge into dev in a worktree, `dart analyze` on the touched files and their users, run the tests
+the PR adds or changes + the test files of the touched widgets. Report per PR OK / BROKEN with the reason (deleted class, renamed test helper,
+new caller that needs the same fix, a string that #8306 changed, a behaviour of the new panels the PR should also cover). For 8349 and 8079
+also regenerate the l10n catalog and see that the result is identical. A BROKEN one with a small fix: put it on wip/re-<PR>. Table in VERDICT.md.
+
+## load-panels (speed of the new panels of #8306, owner's speed round)
+Read notes/load27.md fully (method, thresholds) and prbody/load-library-fix:LOADS.tsv (the old screens). Real v44 + index, 15 text tabs, normal +
+weak. Measure the NEW library panel, find-ref panel, search panel + scope, bookmarks / history / workspaces menus and the page-size book
+preview: first open, second open, typing letters, open folder, switch panel, close. What is read and built at launch for a panel nobody
+opened, what stays alive when it is closed, what is read twice, how many rows are built, what every key press costs. Compare to the numbers
+of the old screens (dev 68c5cad04). Then the best 1-2 fixes over the threshold, smallest diff, counting test first. No user-visible change.
+A regression of #8306 against the old screens comes before anything else.
