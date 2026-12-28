@@ -1504,21 +1504,19 @@ class _PersonalNotesManagerScreenState
                             : note.isBookNote
                             ? 'הערה על הספר'
                             : note.title,
-                        style: TextStyle(
-                          fontSize: AppTokens.fontLG,
-                          fontWeight: FontWeight.bold,
-                          color: cs.primary,
-                        ),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: cs.primary,
+                            ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                       if (locationRef != null)
                         Text(
                           locationRef,
-                          style: TextStyle(
-                            fontSize: AppTokens.fontMD,
-                            color: cs.onSurfaceVariant,
-                          ),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: cs.onSurfaceVariant),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
