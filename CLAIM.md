@@ -406,3 +406,5 @@ the other modified ta8 files (find_ref_selection_keep, library_search_autofocus_
 Deleted on dev (gone with the code): test/navigation/main_window_lazy_library_build_test.dart test/navigation/small_screens/small_screens_library_preview_test.dart test/navigation/tools_launcher_close_on_nav_test.dart
 
 ## QA T2 28.12 16:50Z — qa-ta8e-g: READY (prbody/ta8e-g-qa e20f46758). test/audit-ta8e @ c84e48924: mutation history_time.dart:21 -1 → 0 repeated — dev test passes 17/17, branch test fails; test/navigation base 830 pass / 1 fail = branch 830 / 1 (same root case navigation_repository_test #1483); analyze/format clean; only test/; no open PR touches the file.
+
+## CLAIM T2 28.12 19:05Z — test/navigation/find_ref_selection_keep_test.dart (blocker #8221 no longer open; only diff re-read so far): full read. upstream/dev aec3621e8.
