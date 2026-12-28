@@ -73,14 +73,16 @@ abstract final class BottomNavLabels {
     required bool labelVisible,
   }) {
     if (labelVisible) {
-      return NavigationDestination(
-        tooltip: '',
-        // פעולה שהמשתמש ביטל את הקיצור שלה — בלי tooltip ריק.
-        icon: shortcut.isEmpty
-            ? icon
-            : Tooltip(preferBelow: false, message: shortcut, child: icon),
-        selectedIcon: selectedIcon,
-        label: label,
+      return _oneLine(
+        NavigationDestination(
+          tooltip: '',
+          // פעולה שהמשתמש ביטל את הקיצור שלה — בלי tooltip ריק.
+          icon: shortcut.isEmpty
+              ? icon
+              : Tooltip(preferBelow: false, message: shortcut, child: icon),
+          selectedIcon: selectedIcon,
+          label: label,
+        ),
       );
     }
     return ShortcutTooltip(
@@ -88,13 +90,15 @@ abstract final class BottomNavLabels {
       shortcut: shortcut,
       preferBelow: false,
       verticalOffset: _tooltipOffset,
-      child: NavigationDestination(
-        tooltip: '',
-        icon: shortcut.isEmpty
-            ? icon
-            : Semantics(tooltip: shortcut, child: icon),
-        selectedIcon: selectedIcon,
-        label: label,
+      child: _oneLine(
+        NavigationDestination(
+          tooltip: '',
+          icon: shortcut.isEmpty
+              ? icon
+              : Semantics(tooltip: shortcut, child: icon),
+          selectedIcon: selectedIcon,
+          label: label,
+        ),
       ),
     );
   }
@@ -120,4 +124,17 @@ abstract final class BottomNavLabels {
       themed?.resolve(const {}) ?? fallback,
     ];
   }
+
+  /// יעד שהתווית שלו תמיד בשורה אחת, ותווית ארוכה נקטעת בשלוש נקודות.
+  ///
+  /// NavigationBar מצייר את התווית ב־Text בלי maxLines: תווית שלא נכנסת
+  /// ברוחב של יעד (הנבחרת ב־onlyShowSelected) נשברה לשתי שורות ויותר, גם
+  /// באמצע מילה, והאייקון שלה עלה מעל השאר (#8387). ה־Material של הסרגל
+  /// מאפס את DefaultTextStyle, ולכן העטיפה היא על כל יעד ולא על הסרגל.
+  static Widget _oneLine(Widget destination) => DefaultTextStyle.merge(
+    maxLines: 1,
+    softWrap: false,
+    overflow: TextOverflow.ellipsis,
+    child: destination,
+  );
 }
