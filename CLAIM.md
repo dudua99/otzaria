@@ -7,3 +7,4 @@ progress 2026-12-28T08:52:09Z: analyze/format/ui_lint clean; merge-tree: only #8
 next: counts, rerun test/navigation on 77f8a77fc, write prbody/8372-qa
 heartbeat 2026-12-28T09:01:20Z: suites at ~2200 tests
 heartbeat 2026-12-28T09:11:21Z: suites at ~3900
+heartbeat 2026-12-28T09:19:24Z: big suites done (branch 4493/4/3, base 4486/4/3 same fails); re-running test/navigation on 77f8a77fc
