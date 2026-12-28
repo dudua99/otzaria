@@ -11,3 +11,5 @@ progress 2026-12-28T08:36:35Z:
 wip: wip/fix-8027u 26a40df0d (3 commits on top of PR head f854917a4: test, shared parts refactor, notes rows)
 done so far: notes screen tests 33/33 pass on wip. apt CI deps installed; v41 library downloading to ~/dl.
 next: verify new tests fail on f854917a4; related suites branch vs PR head; ui_lint; merge-tree; real shots (before=f854917a4 PR head, after=wip, + bookmarks screen)
+progress 2026-12-28T08:40:24Z: suites running (branch vs PR head f854917a4, logs local); shots env ready (WPE+lunar libs+libjpeg62, v41 db). harness = prbody/7982-shots harness + GroupedListRow rows + bookmarks dialog shot. merge-tree vs upstream/dev 68c5cad04: clean.
+next: real shots before=f854917a4 after=wip head; then BODY/VERDICT
