@@ -613,3 +613,6 @@ Port: nothing. QA: prbody/ta6b-g-fix READY without -qa — reserved for T3 (T1 b
 Blockers still open (search 18:50Z): #7669 #8224 #3036 #8114 #8313 #8079 #8342 #6319. New open PRs #8396 #8397 touch no test file.
 Audit: all 3022 test files on dev are in some ledger. Files recorded only as skipped(open PR): 18, all still touched by an open PR except test/navigation/find_ref_selection_keep_test.dart (#8221 gone) → fully read, kept (claim/ta8 9dc3410a3). No commits; no group branch changed.
 prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
+
+## RUN T2 28.12 21:47Z — upstream/dev 58c150322 (its test/ changes are ta1/ta4/ta10/ta13, all read by T1 21:31Z). #7669 CLOSED unmerged 20:58Z; no other open PR (69, heads fetched 22:00Z) touches its dev files.
+CLAIM T2 28.12 22:05Z: test/book_common/utils/link_anchor_markers_test.dart + test/printing/commentary_print_markers_test.dart (freed from #7669) — auditing now on test/audit-ta7.
