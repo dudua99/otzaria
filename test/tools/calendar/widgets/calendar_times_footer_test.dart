@@ -87,9 +87,9 @@ void main() {
   testWidgets('בשבת בלי פרשה נשאר רק הדף היומי, בתחתית (PR #8312)', (
     tester,
   ) async {
-    // שבת חול המועד פסח תשפ"ז — אין פרשה; הכפתור מציג את הפרשה הבאה או
-    // נעלם, ובשני המקרים הדף היומי נשאר בתחתית.
-    await _pumpPanel(tester, height: 2200, date: DateTime(2027, 4, 24));
+    // שבת סוכות תשפ"ז — אין פרשה; הכפתור מציג את הפרשה הבאה או נעלם, ובשני
+    // המקרים הכפתור האחרון בתחתית.
+    await _pumpPanel(tester, height: 2200, date: DateTime(2026, 9, 26));
     final panel = tester.getRect(find.byKey(_panelKey));
     final last = find.textContaining('פרשת השבוע').evaluate().isEmpty
         ? _daf()
