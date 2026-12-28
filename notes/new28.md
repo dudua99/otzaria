@@ -117,3 +117,24 @@ Rule: tokens typed as letter + number get the other spellings only when the head
 (Radbaz 3-6 in v41). Typed "elef KH" and typed "TTRKH" stay as in the branch. Tests: Sefer Chasidim "siman A B" gives exactly the dev result;
 all Radbaz cases stay. Same 218 real queries, dev against branch. Update BODY.md (drop the open question). Plain commit on the same branch.
 Result prbody/8378r-fix with the complete BODY.md for the PR.
+
+## 8312b calendar: the buttons stay at the bottom (maintainer request on open PR #8312, 28.12)
+Nathaniel-260 on PR #8312: "make it attached to the bottom permanently". Today the daf-yomi button and the new parasha button are the last
+children of the scrolling column in calendar_times_panel.dart, so with many zmanim they are scrolled out of view, and in a tall window they
+float right under the times. Wanted: both buttons in a fixed footer of the times panel, always visible at its bottom edge, and only the part
+above them scrolls. Check every layout that uses the panel (wide side panel, narrow / phone layout, where the panel may be inside another
+scroll view with unbounded height: there keep them as the last items), short window 1280x600, large text, compact density, a Shabbat without
+parasha, english UI. No new setting, no new color. Widget tests: buttons visible without scrolling in a short panel; they sit at the bottom in
+a tall one. Branch: feat/calendar-parasha-link-8227 (head of PR #8312), plain commits, push to that branch. REAL SHOTS before/after (tall and
+short window) and the full updated BODY.md in prbody/8312b-fix.
+
+## 8387 names under the icons in a narrow window (issue by maintainer Nathaniel-260, 28.12)
+Text of the issue: "no uniform line height, and a long word is cut". The attached image is 432x97 px, which fits the bottom NavigationBar of
+the narrow layout (do NOT open the image). Start: lib/navigation/view/bottom_nav_labels.dart (allFit measures against
+barWidth/labels.length), _buildBottomNavBar + _buildBarDestinations in main_window_screen.dart; pinned tools and plugins add destinations with
+long names. Reproduce at widths 360-600 with 0-4 pinned tools, hebrew + english, text scale 1.0/1.3, both densities, selected and unselected:
+find where a label wraps to two lines, is cut, or makes icons sit at different heights (onlyShowSelected still shows a long selected label in
+a narrow slot; the font of the bar may load after the measurement; pinned icons may have another size). One line per label, never cut in the
+middle of a word without an ellipsis, all icons on one line. If the bottom bar is clean in every case, look at the other narrow places that
+show icon + name (tools screen, reader "more" bar) and say what you checked. Check overlap with open PRs #8306 #8046 #8156 first. FIX.md flow,
+REAL SHOTS at 432 px. Fixes #8387 only if reproduced.
