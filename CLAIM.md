@@ -10,3 +10,4 @@ done so far:
 next: tests test/reports + l10n tests on branch and base, analyze, merge-tree, prbody
 heartbeat 2026-12-28T16:22:35Z: branch tests 1189 pass/18 skip (test/reports, test/settings/l10n, 54 *report*_test outside); base run in progress; merge-tree vs 43 open PRs: no new conflict
 next: prbody/re8386-fix
+done: prbody/re8386-fix 0f3983f
