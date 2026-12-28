@@ -6,7 +6,7 @@ BEFORE: e34af2750 (merge-base of the PR = the base the PR was written on). AFTER
 
 Not as planned:
 - run 1 of AFTER on a fresh data root showed the tour (tour visible: 1) and the 'אינדוקס ספרים' toast + a progress indicator; its PNGs were discarded. Run 2 (used) is clean: tour 0, progressIndicators=0, snackbars=0, dialogs=0; the indexing texts in the log are labels of the library settings page.
-- every run (BEFORE on e34af2750 too) logs a framework semantics assertion during the first frames ('identical(childRenderObject, parentRenderObject)' in _SemanticsGeometry.computeChildGeometry, then 'node.built'), so flutter test ends 'Some tests failed' (EXIT 79) after all shots were taken. It is the same on the base, i.e. not from the PR; debug-only semantics, no effect on painting.
+- every run (BEFORE on e34af2750 too) logs a framework semantics assertion during the first frames ('identical(childRenderObject, parentRenderObject)' in _SemanticsGeometry.computeChildGeometry, then 'node.built'), It is the same on the base, i.e. not from the PR; debug-only semantics, no effect on painting. flutter test then ends 'Some tests failed' (EXIT 79) only because the harness calls exit(0) after the last shot ('did not complete'); no test assertion failed.
 
 ## after log (run 2)
 ```
