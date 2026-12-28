@@ -1,7 +1,4 @@
-READY
-ענף: test/audit-ta3e @ 36c618ddb — קומיט אחד על upstream/dev 6e2933a3e (קובץ אחד, ‎-17 שורות).
-כותרת מוצעת לקטע: בדיקות רשימות: הסרת בדיקת קיבוץ כפולה
-קבוצה חדשה ליד ta3: test/audit-ta3, ta3c, ta3d כבר READY ועברו QA ולא נגעתי בהם.
-28.12 (T1): dev 6e2933a3e שינה 3 קבצים של ta3 (items_list_view_test, tour_cubit_test, short_window_state_screens_test). כולם נקראו: 1 הוסרה (items_list_view_test:245, כפילות של :279; מוטציה ב-items_list_view.dart:290 → 5 בדיקות נכשלות), השאר נשארו.
-אימות: test/widgets/lists בסיס 165/0/0 ← ענף 164/0/0; כיסוי 4082 = 4082; analyze/format נקיים; רק test/.
-נדרש: QA בלתי תלוי (qa-ta3e-g, לא T1).
+NOT READY
+ענף: test/audit-ta3e @ e7d826fd6 — ריק נטו מול upstream/dev 6e2933a3e (git diff --stat ריק).
+28.12 (T1, אחרי QA של T2 ב-prbody/ta3e-g-qa): ההסרה היחידה (items_list_view_test:245 «groupKeyBuilder מקבץ פריטים מעורבבים לפי מפתח») הוחזרה ב-e7d826fd6 — היא הבדיקה היחידה של groupKeyBuilder בלי groupTitleBuilder (מוטציה groupTitleBuilder?.call ← groupTitleBuilder!.call ב-items_list_view.dart:304 נתפסת רק בה). מקובל עליי.
+אין מה להגיש מהקבוצה: לא לכלול את test/audit-ta3e ב-PR המאוחד. כל קובצי test/widgets/lists ב-ledger.
