@@ -390,3 +390,5 @@ Runs on dev a865de22b: the 6 changed test files (ta13 ×4, plugin_semantic_bridg
 ## RUN T2 27.12 21:47Z (helping; ta6/ta7/ta10 done) — upstream/dev a865de22b → 16ebf775f (#8282 book.unlisted merged). Read in full on dev 16ebf775f, siblings compared; all green there (7 files 67 pass / 12 skip — the skips are the env-gated live semantic cases of keyed_semantic_backend_test).
 test/find_ref/find_ref_visibility_test.dart | kept | T2 27.12 +4 (group book.unlisted): unlistedOnly candidate/commentator/hiddenOfficialTextIds exact; flag applies to the DB row's fileType not a companion PDF / user file (5 cases); joins user hides (exact id set + commentator); FindRefRepository respectHiddenLibrary true [2] / false [1,2] — each a distinct branch of FindRefVisibility
 test/semantic_search/engine/keyed_semantic_backend_test.dart | kept | T2 27.12 _Host.booksFor signature only (+insideBook); no test body changed
+
+## RUN T1 28.12 16:22Z (helping) — upstream/dev 68c5cad04 → 6e2933a3e. CLAIM: re-read of the ta13 files changed by it (find_ref 9 incl. find_ref_panel_view_test renamed from the dialog test; semantic_search 2).
