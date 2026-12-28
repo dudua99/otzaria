@@ -1,6 +1,6 @@
-From 26f9b75ddd637821d4ef8c917b739f6c37a988d8 Mon Sep 17 00:00:00 2001
+From 6ccde992865b74ddea721ae94f0e2049fe71a8e8 Mon Sep 17 00:00:00 2001
 From: dudua99 <99@9900.co.il>
-Date: Mon, 28 Dec 2026 09:58:15 +0000
+Date: Mon, 28 Dec 2026 10:18:28 +0000
 Subject: [PATCH 2/2] =?UTF-8?q?=D7=9B=D7=99=D7=A0=D7=95=D7=99=D7=99=D7=9D:?=
  =?UTF-8?q?=20'=D7=A8=D7=90"=D7=A9=20=D7=91=D7=91"=D7=9E',=20'=D7=91"?=
  =?UTF-8?q?=D7=A7',=20'=D7=91"=D7=91',=20'=D7=A2"=D7=96',=20'=D7=A8"=D7=94?=
@@ -14,54 +14,50 @@ Content-Transfer-Encoding: 8bit
 איתור "ראש בבמ דף כה" / "רא"ש בב"מ" באוצריא לא מצא את פסקי הרא"ש על בבא מציעא:
 לספר יש "רא"ש על בבא מציעא" ו"פסקי הרא"ש ב"מ", אבל אין כינוי של "רא"ש" עם
 קיצור המסכת. נוספו לפסקי הרא"ש:
-- בבא מציעא: רא"ש בב"מ, רא"ש ב"מ, פסקי הרא"ש בב"מ
-- בבא קמא: רא"ש בב"ק, רא"ש ב"ק, פסקי הרא"ש בב"ק
+- בבא מציעא: רא"ש בב"מ, רא"ש ב"מ
+- בבא קמא: רא"ש בב"ק, רא"ש ב"ק
 - בבא בתרא: רא"ש בב"ב, רא"ש ב"ב
 - עבודה זרה: רא"ש ע"ז; ראש השנה: רא"ש ר"ה; מועד קטן: רא"ש מו"ק
 לאף אחד מהשמות האלה (בנרמול של check-alias-ownership) אין בעלים אחר.
 
 Signed-off-by: dudua99 <99@9900.co.il>
 ---
- data/acronymizer.sql | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ data/acronymizer.sql | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/data/acronymizer.sql b/data/acronymizer.sql
-index f2b3046..c292249 100644
+index f2b3046..3610152 100644
 --- a/data/acronymizer.sql
 +++ b/data/acronymizer.sql
-@@ -45128,6 +45128,17 @@ INSERT INTO Acronyms(id,acronym) VALUES(61761,'מהר"ם חריף ב"ב');
+@@ -45128,6 +45128,15 @@ INSERT INTO Acronyms(id,acronym) VALUES(61761,'מהר"ם חריף ב"ב');
  INSERT INTO Acronyms(id,acronym) VALUES(61762,'עי"ר קידושין');
  INSERT INTO Acronyms(id,acronym) VALUES(61763,'עי"ר ראש השנה');
  INSERT INTO Acronyms(id,acronym) VALUES(61764,'רבינו חננאל תענית');
 +INSERT INTO Acronyms(id,acronym) VALUES(61765,'רא"ש בב"מ');
 +INSERT INTO Acronyms(id,acronym) VALUES(61766,'רא"ש ב"מ');
-+INSERT INTO Acronyms(id,acronym) VALUES(61767,'פסקי הרא"ש בב"מ');
-+INSERT INTO Acronyms(id,acronym) VALUES(61768,'רא"ש בב"ק');
-+INSERT INTO Acronyms(id,acronym) VALUES(61769,'רא"ש ב"ק');
-+INSERT INTO Acronyms(id,acronym) VALUES(61770,'פסקי הרא"ש בב"ק');
-+INSERT INTO Acronyms(id,acronym) VALUES(61771,'רא"ש בב"ב');
-+INSERT INTO Acronyms(id,acronym) VALUES(61772,'רא"ש ב"ב');
-+INSERT INTO Acronyms(id,acronym) VALUES(61773,'רא"ש ע"ז');
-+INSERT INTO Acronyms(id,acronym) VALUES(61774,'רא"ש ר"ה');
-+INSERT INTO Acronyms(id,acronym) VALUES(61775,'רא"ש מו"ק');
++INSERT INTO Acronyms(id,acronym) VALUES(61767,'רא"ש בב"ק');
++INSERT INTO Acronyms(id,acronym) VALUES(61768,'רא"ש ב"ק');
++INSERT INTO Acronyms(id,acronym) VALUES(61769,'רא"ש בב"ב');
++INSERT INTO Acronyms(id,acronym) VALUES(61770,'רא"ש ב"ב');
++INSERT INTO Acronyms(id,acronym) VALUES(61771,'רא"ש ע"ז');
++INSERT INTO Acronyms(id,acronym) VALUES(61772,'רא"ש ר"ה');
++INSERT INTO Acronyms(id,acronym) VALUES(61773,'רא"ש מו"ק');
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(2,1,2);
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(5,2,5);
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(8,2,8);
-@@ -88731,6 +88742,17 @@ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65044,8,29100);
+@@ -88731,6 +88740,15 @@ INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65044,8,29100);
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65045,4669,61762);
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65046,4670,61763);
  INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65047,5528,61764);
 +INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65048,4861,61765);
 +INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65049,4861,61766);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65050,4861,61767);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65050,4862,61767);
 +INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65051,4862,61768);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65052,4862,61769);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65053,4862,61770);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65054,4860,61771);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65055,4860,61772);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65056,4879,61773);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65057,4883,61774);
-+INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65058,4872,61775);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65052,4860,61769);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65053,4860,61770);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65054,4879,61771);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65055,4883,61772);
++INSERT INTO BookAcronyms(id,book_id,acronym_id) VALUES(65056,4872,61773);
  INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(1,'collective','רמבם על משנה','פירוש המשניות');
  INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(2,'collective','רמבם על משנה','פרוש המשניות');
  INSERT INTO AliasRules(id,kind,pattern,replacement) VALUES(3,'collective','רמבם על משנה','פיהמ');
