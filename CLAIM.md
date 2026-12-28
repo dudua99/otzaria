@@ -434,3 +434,5 @@ test/support/small_seforim_library.dart | kept | T1 28.12 diff re-read (#8282: S
 test/perf/design_system_hot_paths_perf_test.dart | kept | T1 28.12 diff re-read: 'library_list' (LibraryBrowser list/grid, removed from lib) → 'library_panel' (LibraryPanelHarness, tree + results views, 300 books; open + 30 drags recorded) — perf guard, protected
 test/support/side_panel_harness.dart | kept | T1 28.12 NEW helper (SidePanelsController per window, SidePanelTestArea/Surface) — used by 18 test files (protected)
 test/unit/mocks/mock_settings_repository.mocks.dart | kept | T1 28.12 generated mock: 3 removed settings methods dropped
+
+CLAIM T1 28.12 21:23Z (dev 58c150322, #8321): test/tools/dictionary/laaz_rashi_line_lookup_test.dart (changed) — auditing now
