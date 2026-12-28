@@ -189,10 +189,7 @@ back GroupedListRow or ListIconBadge, no second style. Keep the note actions (ed
 full text on demand, narrow screen, english UI, both densities. Smaller diff than before is the goal. REAL SHOTS: notes next to history in the
 new design, light + dark. State clearly what a maintainer should decide, if anything.
 
-## 8348 order of the books in the library (0.9.99)
-Read the issue itself first (gh or web). It waited for #8306 because the library screen was replaced. Check on the new library panel whether the
-order the reporter complains about is still there, where the order comes from (library data or the app), and fix only an app bug. If it is
-the order field of the library data, write exactly which rows and which repo (SeforimLibrary / otzaria-library) and stop.
+## 8348 is a UI suggestion (author name on the folder of a book with commentators): waits for a maintainer, do not take.
 
 ## merge8306 (check, no code unless something is broken)
 These open PRs of ours touch files that #8306 changed and still merge without a text conflict: 8397 8396 8385 8384 8382 8349 8320 8319 8318

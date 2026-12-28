@@ -3,7 +3,7 @@ re8386 fix (28.12 TOP, small: conflict of our open PR #8386 with the new dev. Re
 re8299 fix (28.12 TOP: open PR #8299 conflicts, its file was deleted by #8306; move the fix to the new library panel. Read notes/new28.md section "After the merge of #8306" and section re8299 fully, then FIX.md. Result prbody/re8299-fix. No PR, no comments.)
 re8027 fix (28.12 TOP: notes screen, PR #8027, adapt to the new list rows of #8306. Read notes/new28.md section "After the merge of #8306" and section re8027 fully, then FIX.md. Result prbody/re8027-fix. No PR, no comments.)
 merge8306 qa (28.12 TOP: do our open PRs still work on dev after #8306. Read notes/new28.md section "After the merge of #8306" and section merge8306 fully, then FIX.md. Result prbody/merge8306-fix. No PR, no comments.)
-8348 bug (28.12, 0.9.99: order of the books in the library, was waiting for #8306. Read notes/new28.md section "After the merge of #8306" and section 8348 fully, then FIX.md. Result prbody/8348-fix. No PR, no comments.)
+WAIT-MAINT(28.12: a suggestion, show the author on the folder of a book with commentators; no maintainer decision) 8348
 load-panels perf (28.12 owner - speed: the new side panels of #8306. Read notes/new28.md section "After the merge of #8306" and section load-panels fully, then FIX.md. Result prbody/load-panels-fix. No PR, no comments.)
 DONE(PR #8396) 8390 bug (28.12 TOP: a plugin gets empty text for a book that is open in a tab. Read notes/new28.md section 8390. Result prbody/8390-fix. No comments.)
 DONE(SeforimLibrary PR #336) 8393 library (28.12 TOP: Maharsha is typed OTHER on Tosafot in 19 tractates, so it is missing from the commentators. Read notes/new28.md section 8393. Result prbody/8393-fix. No PR.)
