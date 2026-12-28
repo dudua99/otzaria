@@ -1,0 +1,410 @@
+Haflaah on Ketubot                            -> Rashi on Ketubot                    DS   193 DP  1711 r 0.11 typedDS    96 share 0.50  | Acharonim on Talmud / Rishonim on Talmud
+Arukh LaNer on Rosh Hashanah                  -> Tosafot on Rosh Hashanah            DS   239 DP   330 r 0.72 typedDS   210 share 0.88  | Acharonim on Talmud / Rishonim on Talmud
+Arukh LaNer on Rosh Hashanah                  -> Rashi on Rosh Hashanah              DS    50 DP   330 r 0.15 typedDS    43 share 0.86  | Acharonim on Talmud / Rishonim on Talmud
+Arukh LaNer on Sanhedrin                      -> Rashi on Sanhedrin                  DS   295 DP  1404 r 0.21 typedDS   233 share 0.79  | Acharonim on Talmud / Rishonim on Talmud
+Bartenura on Mishnah Bava Kamma               -> Ikar Tosafot Yom Tov on Mishnah Bav DS   157 DP   329 r 0.48 typedDS   157 share 1.00  | Bartenura / Ikar Tosafot Yom Tov
+Bartenura on Mishnah Kiddushin                -> Ikar Tosafot Yom Tov on Mishnah Kid DS   127 DP   173 r 0.73 typedDS   127 share 1.00  | Bartenura / Ikar Tosafot Yom Tov
+Bartenura on Mishnah Megillah                 -> Ikar Tosafot Yom Tov on Mishnah Meg DS    79 DP   162 r 0.49 typedDS    79 share 1.00  | Bartenura / Ikar Tosafot Yom Tov
+Bartenura on Mishnah Nedarim                  -> Ikar Tosafot Yom Tov on Mishnah Ned DS   144 DP   337 r 0.43 typedDS   144 share 1.00  | Bartenura / Ikar Tosafot Yom Tov
+Beur Reuven on Bava Kamma                     -> Rashi on Bava Kamma                 DS   668 DP  2508 r 0.27 typedDS   641 share 0.96  | Modern Commentary on Talmud / Rishonim on Talmud
+Chatam Sofer on Shulchan Arukh, Orach Chayim  -> Magen Avraham                       DS   510 DP   770 r 0.66 typedDS   492 share 0.96  | Commentary / Commentary
+Chiddushei HaRim on Gittin                    -> Tosafot on Gittin                   DS   115 DP   227 r 0.51 typedDS    42 share 0.37  | Acharonim on Talmud / Rishonim on Talmud
+Chiddushei HaRim on Ketubot                   -> Tosafot on Ketubot                  DS   115 DP   219 r 0.53 typedDS    47 share 0.41  | Acharonim on Talmud / Rishonim on Talmud
+Chiddushei Rabbi Akiva Eiger on Bava Metzia   -> Tosafot on Bava Metzia              DS   108 DP   117 r 0.92 typedDS    35 share 0.32 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chiddushei Rabbi Akiva Eiger on Gittin        -> Tosafot on Gittin                   DS    65 DP    77 r 0.84 typedDS    24 share 0.37 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chiddushei Rabbi Akiva Eiger on Ketubot       -> Tosafot on Ketubot                  DS   228 DP   316 r 0.72 typedDS    64 share 0.28  | Acharonim on Talmud / Rishonim on Talmud
+Chiddushei Rabbi Akiva Eiger on Shabbat       -> Tosafot on Shabbat                  DS    58 DP   128 r 0.45 typedDS    12 share 0.21  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Chatam Sofer on Bava Batra          -> Tosafot on Bava Batra               DS    82 DP   380 r 0.22 typedDS     0 share 0.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Chatam Sofer on Chullin             -> Tosafot on Chullin                  DS   183 DP  1116 r 0.16 typedDS     1 share 0.01  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Chatam Sofer on Gittin              -> Tosafot on Gittin                   DS   170 DP   912 r 0.19 typedDS     0 share 0.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Chatam Sofer on Ketubot             -> Tosafot on Ketubot                  DS    64 DP   533 r 0.12 typedDS     0 share 0.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Chatam Sofer on Niddah              -> Tosafot on Niddah                   DS    60 DP   472 r 0.13 typedDS     0 share 0.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Chatam Sofer on Shabbat             -> Tosafot on Shabbat                  DS   174 DP   510 r 0.34 typedDS     0 share 0.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Chatam Sofer on Shevuot             -> Tosafot on Shevuot                  DS   141 DP   222 r 0.64 typedDS     0 share 0.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Avodah Zarah            -> Tosafot on Avodah Zarah             DS   114 DP   305 r 0.37 typedDS    58 share 0.51  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Bava Batra              -> Tosafot on Bava Batra               DS   522 DP   541 r 0.96 typedDS   473 share 0.91 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Bava Batra              -> Rashbam on Bava Batra               DS    94 DP   541 r 0.17 typedDS    93 share 0.99  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Bava Kamma              -> Tosafot on Bava Kamma               DS   365 DP   407 r 0.90 typedDS   341 share 0.93 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Bava Metzia             -> Tosafot on Bava Metzia              DS   421 DP   550 r 0.77 typedDS   410 share 0.97  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Bava Metzia             -> Rashi on Bava Metzia                DS    86 DP   550 r 0.16 typedDS    85 share 0.99  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Beitzah                 -> Tosafot on Beitzah                  DS    77 DP   132 r 0.58 typedDS    65 share 0.84  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Bekhorot                -> Rashi on Bekhorot                   DS    73 DP   291 r 0.25 typedDS    36 share 0.49  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Bekhorot                -> Tosafot on Bekhorot                 DS   115 DP   291 r 0.40 typedDS    24 share 0.21  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Berakhot                -> Tosafot on Berakhot                 DS   236 DP   293 r 0.81 typedDS   226 share 0.96 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Chagigah                -> Tosafot on Chagigah                 DS   117 DP   159 r 0.74 typedDS   114 share 0.97  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Chullin                 -> Tosafot on Chullin                  DS   206 DP   515 r 0.40 typedDS    45 share 0.22  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Eruvin                  -> Tosafot on Eruvin                   DS   446 DP   675 r 0.66 typedDS   417 share 0.93  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Eruvin                  -> Rashi on Eruvin                     DS    93 DP   675 r 0.14 typedDS    93 share 1.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Gittin                  -> Tosafot on Gittin                   DS   436 DP   489 r 0.89 typedDS   401 share 0.92 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Ketubot                 -> Rashi on Ketubot                    DS    53 DP   660 r 0.08 typedDS    53 share 1.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Ketubot                 -> Tosafot on Ketubot                  DS   651 DP   660 r 0.99 typedDS   556 share 0.85 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Kiddushin               -> Tosafot on Kiddushin                DS   345 DP   425 r 0.81 typedDS   319 share 0.92 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Makkot                  -> Tosafot on Makkot                   DS   123 DP   146 r 0.84 typedDS   111 share 0.90 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Megillah                -> Tosafot on Megillah                 DS    54 DP   107 r 0.50 typedDS    46 share 0.85  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Menachot                -> Tosafot on Menachot                 DS    67 DP   105 r 0.64 typedDS    46 share 0.69  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Moed Katan              -> Tosafot on Moed Katan               DS   102 DP   146 r 0.70 typedDS    92 share 0.90  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Nedarim                 -> Rashi on Nedarim                    DS   170 DP   344 r 0.49 typedDS   149 share 0.88  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Nedarim                 -> Ran on Nedarim                      DS   187 DP   344 r 0.54 typedDS   158 share 0.84  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Niddah                  -> Tosafot on Niddah                   DS   259 DP   373 r 0.69 typedDS   240 share 0.93  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Niddah                  -> Rashi on Niddah                     DS    56 DP   373 r 0.15 typedDS    56 share 1.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Pesachim                -> Tosafot on Pesachim                 DS   500 DP   625 r 0.80 typedDS   462 share 0.92 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Pesachim                -> Rashi on Pesachim                   DS    87 DP   625 r 0.14 typedDS    78 share 0.90  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Rosh Hashanah           -> Tosafot on Rosh Hashanah            DS   180 DP   242 r 0.74 typedDS   179 share 0.99  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Rosh Hashanah           -> Rashi on Rosh Hashanah              DS    50 DP   242 r 0.21 typedDS    50 share 1.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Sanhedrin               -> Tosafot on Sanhedrin                DS   279 DP   463 r 0.60 typedDS   260 share 0.93  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Sanhedrin               -> Rashi on Sanhedrin                  DS    89 DP   463 r 0.19 typedDS    70 share 0.79  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Shabbat                 -> Tosafot on Shabbat                  DS   724 DP   906 r 0.80 typedDS   695 share 0.96  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Shabbat                 -> Rashi on Shabbat                    DS   136 DP   906 r 0.15 typedDS   130 share 0.96  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Shevuot                 -> Tosafot on Shevuot                  DS   199 DP   205 r 0.97 typedDS   183 share 0.92 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Sotah                   -> Rashi on Sotah                      DS    56 DP   261 r 0.21 typedDS    51 share 0.91  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Sotah                   -> Tosafot on Sotah                    DS   121 DP   261 r 0.46 typedDS   107 share 0.88  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Sukkah                  -> Tosafot on Sukkah                   DS   102 DP   146 r 0.70 typedDS    87 share 0.85  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Taanit                  -> Rashi on Taanit                     DS    70 DP   148 r 0.47 typedDS    66 share 0.94  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Yevamot                 -> Rashi on Yevamot                    DS    51 DP   354 r 0.14 typedDS    51 share 1.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Yevamot                 -> Tosafot on Yevamot                  DS   214 DP   354 r 0.60 typedDS   173 share 0.81  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Yevamot; Alternate Vers -> Tosafot on Yevamot                  DS   193 DP   253 r 0.76 typedDS   121 share 0.63  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Yoma                    -> Rashi on Yoma                       DS   144 DP   490 r 0.29 typedDS   144 share 1.00  | Acharonim on Talmud / Rishonim on Talmud
+Chidushei Halachot on Yoma                    -> Tosafot on Yoma                     DS   304 DP   490 r 0.62 typedDS   295 share 0.97  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Bava Batra                 -> Tosafot on Bava Batra               DS   257 DP   754 r 0.34 typedDS   203 share 0.79  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Bava Batra                 -> Rashbam on Bava Batra               DS   402 DP   754 r 0.53 typedDS   399 share 0.99  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Bava Kamma                 -> Rashi on Bava Kamma                 DS   172 DP   290 r 0.59 typedDS   126 share 0.73  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Bava Kamma                 -> Tosafot on Bava Kamma               DS   147 DP   290 r 0.51 typedDS    97 share 0.66  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Bava Metzia                -> Tosafot on Bava Metzia              DS   151 DP   388 r 0.39 typedDS   115 share 0.76  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Bava Metzia                -> Rashi on Bava Metzia                DS   214 DP   388 r 0.55 typedDS   163 share 0.76  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Beitzah                    -> Rashi on Beitzah                    DS   169 DP   311 r 0.54 typedDS   147 share 0.87  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Berakhot                   -> Tosafot on Berakhot                 DS    81 DP   203 r 0.40 typedDS    55 share 0.68  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Berakhot                   -> Rashi on Berakhot                   DS    92 DP   203 r 0.45 typedDS    71 share 0.77  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Chullin                    -> Rashi on Chullin                    DS   171 DP   353 r 0.48 typedDS    50 share 0.29  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Chullin                    -> Tosafot on Chullin                  DS   107 DP   353 r 0.30 typedDS    18 share 0.17  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Eruvin                     -> Tosafot on Eruvin                   DS   273 DP   567 r 0.48 typedDS   221 share 0.81  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Eruvin                     -> Rashi on Eruvin                     DS   302 DP   567 r 0.53 typedDS   238 share 0.79  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Gittin                     -> Rashi on Gittin                     DS    75 DP   237 r 0.32 typedDS    47 share 0.63  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Gittin                     -> Tosafot on Gittin                   DS   179 DP   237 r 0.76 typedDS   120 share 0.67  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Ketubot                    -> Rashi on Ketubot                    DS   110 DP   366 r 0.30 typedDS    82 share 0.75  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Ketubot                    -> Tosafot on Ketubot                  DS   248 DP   366 r 0.68 typedDS   199 share 0.80  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Kiddushin                  -> Rashi on Kiddushin                  DS   105 DP   198 r 0.53 typedDS    73 share 0.70  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Kiddushin                  -> Tosafot on Kiddushin                DS    88 DP   198 r 0.44 typedDS    53 share 0.60  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Niddah                     -> Tosafot on Niddah                   DS   107 DP   520 r 0.21 typedDS    22 share 0.21  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Niddah                     -> Rashi on Niddah                     DS   185 DP   520 r 0.36 typedDS    87 share 0.47  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Pesachim                   -> Tosafot on Pesachim                 DS   165 DP   328 r 0.50 typedDS   126 share 0.76  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Pesachim                   -> Rashi on Pesachim                   DS   167 DP   328 r 0.51 typedDS   131 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Sanhedrin                  -> Rashi on Sanhedrin                  DS   316 DP   955 r 0.33 typedDS   150 share 0.47  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Shabbat                    -> Tosafot on Shabbat                  DS   355 DP   955 r 0.37 typedDS   276 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Shabbat                    -> Rashi on Shabbat                    DS   525 DP   955 r 0.55 typedDS   409 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Shevuot                    -> Rashi on Shevuot                    DS    95 DP   178 r 0.53 typedDS    69 share 0.73  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Shevuot                    -> Tosafot on Shevuot                  DS    92 DP   178 r 0.52 typedDS    64 share 0.70  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Sotah                      -> Rashi on Sotah                      DS   189 DP   306 r 0.62 typedDS   152 share 0.80  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Sotah                      -> Tosafot on Sotah                    DS   156 DP   306 r 0.51 typedDS   125 share 0.80  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Sukkah                     -> Rashi on Sukkah                     DS   129 DP   318 r 0.41 typedDS   103 share 0.80  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Sukkah                     -> Tosafot on Sukkah                   DS   185 DP   318 r 0.58 typedDS   168 share 0.91  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Yevamot                    -> Rashi on Yevamot                    DS   344 DP   614 r 0.56 typedDS   275 share 0.80  | Acharonim on Talmud / Rishonim on Talmud
+Chokhmat Shlomo on Yevamot                    -> Tosafot on Yevamot                  DS   281 DP   614 r 0.46 typedDS   212 share 0.75  | Acharonim on Talmud / Rishonim on Talmud
+Dagul MeRevava on Shulchan Arukh, Orach Chayi -> Magen Avraham                       DS   188 DP   276 r 0.68 typedDS   185 share 0.98  | Commentary / Commentary
+Divrey Chamudot on Berakhot                   -> Rosh on Berakhot                    DS   852 DP    39 r 21.85 typedDS   852 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Divrey Chamudot on Niddah                     -> Rosh on Niddah                      DS   233 DP    79 r 2.95 typedDS   233 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Dor Revi'i on Chullin                         -> Rashi on Chullin                    DS   139 DP  1273 r 0.11 typedDS    83 share 0.60  | Acharonim on Talmud / Rishonim on Talmud
+Dor Revi'i on Chullin                         -> Tosafot on Chullin                  DS   403 DP  1273 r 0.32 typedDS   230 share 0.57  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Avodah Zarah                 -> Tosafot on Avodah Zarah             DS    74 DP   103 r 0.72 typedDS    53 share 0.72  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Bava Batra                   -> Tosafot on Bava Batra               DS    73 DP   151 r 0.48 typedDS    53 share 0.73  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Bava Kamma                   -> Tosafot on Bava Kamma               DS   147 DP   248 r 0.59 typedDS    80 share 0.54  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Bava Metzia                  -> Tosafot on Bava Metzia              DS    72 DP    71 r 1.01 typedDS     0 share 0.00 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Berakhot                     -> Tosafot on Berakhot                 DS    56 DP   171 r 0.33 typedDS    36 share 0.64  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Chullin                      -> Tosafot on Chullin                  DS    72 DP   163 r 0.44 typedDS    45 share 0.62  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Eruvin                       -> Tosafot on Eruvin                   DS   114 DP   161 r 0.71 typedDS    52 share 0.46  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Gittin                       -> Tosafot on Gittin                   DS    83 DP   167 r 0.50 typedDS    63 share 0.76  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Menachot                     -> Tosafot on Menachot                 DS    54 DP    94 r 0.57 typedDS    31 share 0.57  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Nedarim                      -> Ran on Nedarim                      DS    81 DP   132 r 0.61 typedDS    70 share 0.86  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Pesachim                     -> Tosafot on Pesachim                 DS    75 DP   161 r 0.47 typedDS    57 share 0.76  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Shabbat                      -> Tosafot on Shabbat                  DS   230 DP   425 r 0.54 typedDS   137 share 0.60  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Shabbat                      -> Rashi on Shabbat                    DS    89 DP   425 r 0.21 typedDS    66 share 0.74  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Yevamot                      -> Tosafot on Yevamot                  DS    95 DP   191 r 0.50 typedDS    56 share 0.59  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Yoma                         -> Tosafot on Yoma                     DS    52 DP   112 r 0.46 typedDS    33 share 0.63  | Acharonim on Talmud / Rishonim on Talmud
+Gilyon HaShas on Zevachim                     -> Tosafot on Zevachim                 DS    96 DP   137 r 0.70 typedDS    49 share 0.51  | Acharonim on Talmud / Rishonim on Talmud
+Gur Aryeh on Bamidbar                         -> Rashi on Numbers                    DS   899 DP   940 r 0.96 typedDS   808 share 0.90 CHAIN | Gur Aryeh / Rashi
+Gur Aryeh on Bereishit                        -> Rashi on Genesis                    DS  1605 DP  1771 r 0.91 typedDS  1422 share 0.89 CHAIN | Gur Aryeh / Rashi
+Gur Aryeh on Devarim                          -> Rashi on Deuteronomy                DS   701 DP   770 r 0.91 typedDS   653 share 0.93 CHAIN | Gur Aryeh / Rashi
+Gur Aryeh on Shemot                           -> Rashi on Exodus                     DS  1066 DP  1194 r 0.89 typedDS   959 share 0.90 CHAIN | Gur Aryeh / Rashi
+Gur Aryeh on Vayikra                          -> Rashi on Leviticus                  DS   970 DP  1072 r 0.90 typedDS   866 share 0.89 CHAIN | Gur Aryeh / Rashi
+Haggahot Imrei Barukh on Shulchan Arukh, Chos -> Me'irat Einayim on Shulchan Arukh,  DS   100 DP   603 r 0.17 typedDS    71 share 0.71  | Commentary / Commentary
+Haggahot Imrei Barukh on Shulchan Arukh, Chos -> Netivot HaMishpat, Beurim on Shulch DS    95 DP   603 r 0.16 typedDS    95 share 1.00  | Commentary / Commentary
+Haggahot Imrei Barukh on Shulchan Arukh, Chos -> Siftei Kohen on Shulchan Arukh, Cho DS   245 DP   603 r 0.41 typedDS   231 share 0.94  | Commentary / Commentary
+Haggahot Ya'avetz on Bekhorot                 -> Rashi on Bekhorot                   DS    51 DP   219 r 0.23 typedDS    20 share 0.39  | Acharonim on Talmud / Rishonim on Talmud
+Haggahot Ya'avetz on Bekhorot                 -> Tosafot on Bekhorot                 DS    79 DP   219 r 0.36 typedDS    33 share 0.42  | Acharonim on Talmud / Rishonim on Talmud
+Haggahot Ya'avetz on Chullin                  -> Rashi on Chullin                    DS   172 DP   421 r 0.41 typedDS    52 share 0.30  | Acharonim on Talmud / Rishonim on Talmud
+Haggahot Ya'avetz on Chullin                  -> Tosafot on Chullin                  DS   131 DP   421 r 0.31 typedDS    33 share 0.25  | Acharonim on Talmud / Rishonim on Talmud
+Haggahot Ya'avetz on Niddah                   -> Tosafot on Niddah                   DS    64 DP   319 r 0.20 typedDS    19 share 0.30  | Acharonim on Talmud / Rishonim on Talmud
+Haggahot Ya'avetz on Niddah                   -> Rashi on Niddah                     DS    98 DP   319 r 0.31 typedDS    32 share 0.33  | Acharonim on Talmud / Rishonim on Talmud
+Haggahot Ya'avetz on Tamid                    -> Mefaresh on Tamid                   DS    53 DP    76 r 0.70 typedDS    43 share 0.81  | Acharonim on Talmud / Rishonim on Talmud
+Haggahot Ya'avetz on Temurah                  -> Rashi on Temurah                    DS    72 DP   166 r 0.43 typedDS    34 share 0.47  | Acharonim on Talmud / Rishonim on Talmud
+Harchev Davar on Deuteronomy                  -> Haamek Davar on Deuteronomy         DS    51 DP     1 r 51.00 typedDS    51 share 1.00 CHAIN | Harchev Davar / Haamek Davar
+Harchev Davar on Exodus                       -> Haamek Davar on Exodus              DS    83 DP     3 r 27.67 typedDS    83 share 1.00 CHAIN | Harchev Davar / Haamek Davar
+Harchev Davar on Genesis                      -> Haamek Davar on Genesis             DS    93 DP    14 r 6.64 typedDS    92 share 0.99 CHAIN | Harchev Davar / Haamek Davar
+Harchev Davar on Leviticus                    -> Haamek Davar on Leviticus           DS    64 DP     3 r 21.33 typedDS    64 share 1.00 CHAIN | Harchev Davar / Haamek Davar
+Harchev Davar on Numbers                      -> Haamek Davar on Numbers             DS    61 DP     2 r 30.50 typedDS    61 share 1.00 CHAIN | Harchev Davar / Haamek Davar
+Ikar Tosafot Yom Tov on Mishnah Arakhin       -> Bartenura on Mishnah Arakhin        DS    93 DP   164 r 0.57 typedDS    93 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Bava Batra    -> Bartenura on Mishnah Bava Batra     DS   230 DP   452 r 0.51 typedDS   230 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Bava Metzia   -> Bartenura on Mishnah Bava Metzia    DS   218 DP   393 r 0.55 typedDS   218 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Beitzah       -> Bartenura on Mishnah Beitzah        DS    96 DP   138 r 0.70 typedDS    96 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Bekhorot      -> Bartenura on Mishnah Bekhorot       DS   143 DP   244 r 0.59 typedDS   143 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Berakhot      -> Bartenura on Mishnah Berakhot       DS    69 DP   134 r 0.51 typedDS    69 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Chullin       -> Bartenura on Mishnah Chullin        DS   170 DP   267 r 0.64 typedDS   170 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Demai         -> Bartenura on Mishnah Demai          DS    54 DP   112 r 0.48 typedDS    54 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Eduyot        -> Bartenura on Mishnah Eduyot         DS    70 DP   129 r 0.54 typedDS    70 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Eruvin        -> Bartenura on Mishnah Eruvin         DS   167 DP   271 r 0.62 typedDS   167 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Gittin        -> Bartenura on Mishnah Gittin         DS   143 DP   314 r 0.46 typedDS   143 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Kelim         -> Bartenura on Mishnah Kelim          DS   344 DP   589 r 0.58 typedDS   344 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Keritot       -> Bartenura on Mishnah Keritot        DS    76 DP   122 r 0.62 typedDS    76 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Ketubot       -> Bartenura on Mishnah Ketubot        DS   181 DP   387 r 0.47 typedDS   181 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Kilayim       -> Bartenura on Mishnah Kilayim        DS    91 DP   153 r 0.59 typedDS    91 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Maaser Sheni  -> Bartenura on Mishnah Maaser Sheni   DS    57 DP    96 r 0.59 typedDS    57 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Makhshirin    -> Bartenura on Mishnah Makhshirin     DS    54 DP    97 r 0.56 typedDS    54 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Makkot        -> Bartenura on Mishnah Makkot         DS    69 DP   143 r 0.48 typedDS    69 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Meilah        -> Bartenura on Mishnah Meilah         DS    72 DP   116 r 0.62 typedDS    72 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Menachot      -> Bartenura on Mishnah Menachot       DS   164 DP   302 r 0.54 typedDS   164 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Mikvaot       -> Bartenura on Mishnah Mikvaot        DS    80 DP   146 r 0.55 typedDS    80 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Moed Katan    -> Bartenura on Mishnah Moed Katan     DS    50 DP    99 r 0.51 typedDS    50 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Nazir         -> Bartenura on Mishnah Nazir          DS   111 DP   211 r 0.53 typedDS   111 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Negaim        -> Bartenura on Mishnah Negaim         DS   143 DP   266 r 0.54 typedDS   143 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Niddah        -> Bartenura on Mishnah Niddah         DS   120 DP   184 r 0.65 typedDS   120 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Oholot        -> Bartenura on Mishnah Oholot         DS   192 DP   347 r 0.55 typedDS   192 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Parah         -> Bartenura on Mishnah Parah          DS   108 DP   204 r 0.53 typedDS   108 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Peah          -> Bartenura on Mishnah Peah           DS   104 DP   168 r 0.62 typedDS   104 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Pesachim      -> Bartenura on Mishnah Pesachim       DS   146 DP   236 r 0.62 typedDS   146 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Rosh Hashanah -> Bartenura on Mishnah Rosh Hashanah  DS    53 DP   114 r 0.46 typedDS    53 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Sanhedrin     -> Bartenura on Mishnah Sanhedrin      DS   182 DP   380 r 0.48 typedDS   182 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Shabbat       -> Bartenura on Mishnah Shabbat        DS   203 DP   339 r 0.60 typedDS   203 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Sheviit       -> Bartenura on Mishnah Sheviit        DS    70 DP   157 r 0.45 typedDS    70 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Shevuot       -> Bartenura on Mishnah Shevuot        DS   105 DP   205 r 0.51 typedDS   105 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Sotah         -> Bartenura on Mishnah Sotah          DS   103 DP   233 r 0.44 typedDS   103 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Sukkah        -> Bartenura on Mishnah Sukkah         DS    99 DP   210 r 0.47 typedDS    99 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Tahorot       -> Bartenura on Mishnah Tahorot        DS    96 DP   153 r 0.63 typedDS    96 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Tamid         -> Bartenura on Mishnah Tamid          DS    65 DP   155 r 0.42 typedDS    65 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Temurah       -> Bartenura on Mishnah Temurah        DS    65 DP   108 r 0.60 typedDS    65 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Terumot       -> Bartenura on Mishnah Terumot        DS    73 DP   163 r 0.45 typedDS    73 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Yevamot       -> Bartenura on Mishnah Yevamot        DS   184 DP   432 r 0.43 typedDS   184 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Yoma          -> Bartenura on Mishnah Yoma           DS    71 DP   169 r 0.42 typedDS    71 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Zavim         -> Bartenura on Mishnah Zavim          DS    58 DP    89 r 0.65 typedDS    58 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Mishnah Zevachim      -> Bartenura on Mishnah Zevachim       DS   183 DP   329 r 0.56 typedDS   183 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Ikar Tosafot Yom Tov on Pirkei Avot           -> Bartenura on Pirkei Avot            DS   110 DP   301 r 0.37 typedDS   110 share 1.00  | Ikar Tosafot Yom Tov / Bartenura
+Kessef HaKodashim on Shulchan Arukh, Choshen  -> Siftei Kohen on Shulchan Arukh, Cho DS    52 DP   580 r 0.09 typedDS    37 share 0.71  | Commentary / Commentary
+Ketzot HaChoshen on Shulchan Arukh, Choshen M -> Siftei Kohen on Shulchan Arukh, Cho DS   135 DP  1982 r 0.07 typedDS     0 share 0.00  | Commentary / Commentary
+Korban Netanel on Beitzah                     -> Rosh on Beitzah                     DS   318 DP    16 r 19.88 typedDS   318 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Eruvin                      -> Rosh on Eruvin                      DS   531 DP    49 r 10.84 typedDS   531 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Gittin                      -> Rosh on Gittin                      DS   647 DP    50 r 12.94 typedDS   647 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Ketubot                     -> Rosh on Ketubot                     DS   665 DP    36 r 18.47 typedDS   665 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Kiddushin                   -> Rosh on Kiddushin                   DS   348 DP    17 r 20.47 typedDS   348 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Megillah                    -> Rosh on Megillah                    DS   240 DP    14 r 17.14 typedDS   240 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Nedarim                     -> Rosh on Nedarim                     DS   214 DP    31 r 6.90 typedDS   214 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Pesachim                    -> Rosh on Pesachim                    DS   457 DP    37 r 12.35 typedDS   457 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Rosh Hashanah               -> Rosh on Rosh Hashanah               DS   181 DP     6 r 30.17 typedDS   181 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Sukkah                      -> Rosh on Sukkah                      DS   341 DP    21 r 16.24 typedDS   340 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Taanit                      -> Rosh on Taanit                      DS   200 DP     7 r 28.57 typedDS   200 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Korban Netanel on Yevamot                     -> Rosh on Yevamot                     DS   234 DP    39 r 6.00 typedDS   234 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Maadaney Yom Tov on Berakhot                  -> Rosh on Berakhot                    DS  1504 DP    86 r 17.49 typedDS  1504 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Maadaney Yom Tov on Niddah                    -> Rosh on Niddah                      DS   462 DP    59 r 7.83 typedDS   462 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Magen Avraham                                 -> Eliyah Rabbah on Shulchan Arukh, Or DS   722 DP  8585 r 0.08 typedDS     0 share 0.00  | Commentary / Commentary
+Maharam on Avodah Zarah                       -> Tosafot on Avodah Zarah             DS   109 DP   275 r 0.40 typedDS    50 share 0.46  | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Bava Batra                         -> Tosafot on Bava Batra               DS   190 DP   181 r 1.05 typedDS   144 share 0.76 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Bava Kamma                         -> Tosafot on Bava Kamma               DS   234 DP   243 r 0.96 typedDS   179 share 0.76 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Bava Metzia                        -> Tosafot on Bava Metzia              DS   338 DP   354 r 0.95 typedDS   247 share 0.73 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Bava Metzia                        -> Rashi on Bava Metzia                DS    65 DP   354 r 0.18 typedDS    20 share 0.31  | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Beitzah                            -> Tosafot on Beitzah                  DS   115 DP   105 r 1.10 typedDS    75 share 0.65 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Chullin                            -> Rashi on Chullin                    DS    55 DP   490 r 0.11 typedDS     7 share 0.13  | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Chullin                            -> Tosafot on Chullin                  DS   185 DP   490 r 0.38 typedDS    53 share 0.29  | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Eruvin                             -> Tosafot on Eruvin                   DS    94 DP    63 r 1.49 typedDS    44 share 0.47 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Gittin                             -> Tosafot on Gittin                   DS   134 DP   116 r 1.16 typedDS   102 share 0.76 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Ketubot                            -> Tosafot on Ketubot                  DS    92 DP    70 r 1.31 typedDS    59 share 0.64 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Niddah                             -> Tosafot on Niddah                   DS   109 DP   258 r 0.42 typedDS    37 share 0.34  | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Pesachim                           -> Tosafot on Pesachim                 DS   121 DP   111 r 1.09 typedDS    49 share 0.40 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Sanhedrin                          -> Tosafot on Sanhedrin                DS    69 DP    66 r 1.05 typedDS     5 share 0.07 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Shabbat                            -> Tosafot on Shabbat                  DS   640 DP   821 r 0.78 typedDS   453 share 0.71  | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Shabbat                            -> Rashi on Shabbat                    DS   213 DP   821 r 0.26 typedDS   105 share 0.49  | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Sukkah                             -> Tosafot on Sukkah                   DS   289 DP   274 r 1.05 typedDS   217 share 0.75 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam on Yevamot                            -> Tosafot on Yevamot                  DS   243 DP   178 r 1.37 typedDS   155 share 0.64 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Bava Kamma                  -> Tosafot on Bava Kamma               DS   232 DP   133 r 1.74 typedDS   154 share 0.66 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Bava Metzia                 -> Tosafot on Bava Metzia              DS   662 DP   416 r 1.59 typedDS   489 share 0.74 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Bava Metzia                 -> Rashi on Bava Metzia                DS   243 DP   416 r 0.58 typedDS   175 share 0.72  | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Beitzah                     -> Rashi on Beitzah                    DS    69 DP   132 r 0.52 typedDS    54 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Beitzah                     -> Tosafot on Beitzah                  DS   156 DP   132 r 1.18 typedDS   121 share 0.78 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Chullin                     -> Rashi on Chullin                    DS   144 DP   386 r 0.37 typedDS    39 share 0.27  | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Chullin                     -> Tosafot on Chullin                  DS   305 DP   386 r 0.79 typedDS   127 share 0.42  | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Gittin                      -> Rashi on Gittin                     DS   168 DP   504 r 0.33 typedDS   118 share 0.70  | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Gittin                      -> Tosafot on Gittin                   DS   817 DP   504 r 1.62 typedDS   644 share 0.79 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Ketubot                     -> Rashi on Ketubot                    DS   188 DP   940 r 0.20 typedDS   132 share 0.70  | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Ketubot                     -> Tosafot on Ketubot                  DS   740 DP   940 r 0.79 typedDS   668 share 0.90  | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Sanhedrin                   -> Tosafot on Sanhedrin                DS    62 DP    32 r 1.94 typedDS    19 share 0.31 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Zevachim                    -> Tosafot on Zevachim                 DS    78 DP   116 r 0.67 typedDS    50 share 0.64  | Acharonim on Talmud / Rishonim on Talmud
+Maharam Schiff on Zevachim                    -> Rashi on Zevachim                   DS    99 DP   116 r 0.85 typedDS    72 share 0.73 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Nekudot HaKesef on Shulchan Arukh, Yoreh De'a -> Siftei Kohen on Shulchan Arukh, Yor DS    64 DP   607 r 0.11 typedDS    59 share 0.92  | Commentary / Commentary
+Nekudot HaKesef on Shulchan Arukh, Yoreh De'a -> Turei Zahav on Shulchan Arukh, Yore DS   537 DP   607 r 0.88 typedDS   537 share 1.00 CHAIN | Commentary / Commentary
+Netiv Chayim on Shulchan Arukh, Orach Chayim  -> Turei Zahav on Shulchan Arukh, Orac DS    68 DP   558 r 0.12 typedDS    68 share 1.00  | Commentary / Commentary
+Netiv Chayim on Shulchan Arukh, Orach Chayim  -> Magen Avraham                       DS   420 DP   558 r 0.75 typedDS   420 share 1.00  | Commentary / Commentary
+Netivot HaMishpat, Beurim on Shulchan Arukh,  -> Siftei Kohen on Shulchan Arukh, Cho DS   112 DP  2928 r 0.04 typedDS     0 share 0.00  | Commentary / Commentary
+Netivot HaMishpat, Hidushim on Shulchan Arukh -> Me'irat Einayim on Shulchan Arukh,  DS   250 DP  4165 r 0.06 typedDS     0 share 0.00  | Commentary / Commentary
+Onkelos Exodus                                -> Rashi on Exodus                     DS   108 DP  1210 r 0.09 typedDS     0 share 0.00  | Onkelos / Rashi
+Onkelos Exodus                                -> Ramban on Exodus                    DS    51 DP  1210 r 0.04 typedDS     0 share 0.00  | Onkelos / Ramban
+Onkelos Genesis                               -> Ramban on Genesis                   DS    72 DP  1533 r 0.05 typedDS     1 share 0.01  | Onkelos / Ramban
+Onkelos Genesis                               -> Rashi on Genesis                    DS   112 DP  1533 r 0.07 typedDS     0 share 0.00  | Onkelos / Rashi
+Onkelos Numbers                               -> Rashi on Numbers                    DS    67 DP  1288 r 0.05 typedDS     0 share 0.00  | Onkelos / Rashi
+Penei Yehoshua on Bava Kamma                  -> Rashi on Bava Kamma                 DS   137 DP   598 r 0.23 typedDS    99 share 0.72  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Bava Kamma                  -> Tosafot on Bava Kamma               DS   471 DP   598 r 0.79 typedDS   186 share 0.39  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Bava Metzia                 -> Tosafot on Bava Metzia              DS   381 DP   644 r 0.59 typedDS   239 share 0.63  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Bava Metzia                 -> Rashi on Bava Metzia                DS   119 DP   644 r 0.18 typedDS    98 share 0.82  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Beitzah                     -> Tosafot on Beitzah                  DS    96 DP   280 r 0.34 typedDS     0 share 0.00  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Berakhot                    -> Tosafot on Berakhot                 DS   129 DP   476 r 0.27 typedDS     3 share 0.02  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Gittin                      -> Rashi on Gittin                     DS   116 DP   834 r 0.14 typedDS    90 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Gittin                      -> Tosafot on Gittin                   DS   553 DP   834 r 0.66 typedDS   339 share 0.61  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Ketubot                     -> Rashi on Ketubot                    DS   153 DP  1065 r 0.14 typedDS   106 share 0.69  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Ketubot                     -> Tosafot on Ketubot                  DS   686 DP  1065 r 0.64 typedDS   381 share 0.56  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Kiddushin                   -> Rashi on Kiddushin                  DS    74 DP   773 r 0.10 typedDS    53 share 0.72  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Pesachim                    -> Tosafot on Pesachim                 DS   220 DP   441 r 0.50 typedDS   128 share 0.58  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Pesachim                    -> Rashi on Pesachim                   DS    75 DP   441 r 0.17 typedDS    53 share 0.71  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Rosh Hashanah               -> Tosafot on Rosh Hashanah            DS    96 DP   174 r 0.55 typedDS     0 share 0.00  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Shabbat                     -> Tosafot on Shabbat                  DS   343 DP   633 r 0.54 typedDS   202 share 0.59  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Shabbat                     -> Rashi on Shabbat                    DS    68 DP   633 r 0.11 typedDS    43 share 0.63  | Acharonim on Talmud / Rishonim on Talmud
+Penei Yehoshua on Sukkah                      -> Tosafot on Sukkah                   DS    79 DP   214 r 0.37 typedDS     0 share 0.00  | Acharonim on Talmud / Rishonim on Talmud
+Pilpula Charifta on Avodah Zarah              -> Rosh on Avodah Zarah                DS   600 DP    29 r 20.69 typedDS   600 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Pilpula Charifta on Bava Batra                -> Rosh on Bava Batra                  DS   590 DP    28 r 21.07 typedDS   590 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Pilpula Charifta on Bava Metzia               -> Rosh on Bava Metzia                 DS   128 DP    31 r 4.13 typedDS   128 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Pilpula Charifta on Sanhedrin                 -> Rosh on Sanhedrin                   DS   108 DP    17 r 6.35 typedDS   108 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Pilpula Charifta on Shevuot                   -> Rosh on Shevuot                     DS   228 DP     5 r 45.60 typedDS   228 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Arakhin                     -> Tosafot on Arakhin                  DS    50 DP    72 r 0.69 typedDS    49 share 0.98  | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Avodah Zarah                -> Tosafot on Avodah Zarah             DS   164 DP   184 r 0.89 typedDS   164 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Bava Batra                  -> Tosafot on Bava Batra               DS   380 DP   424 r 0.90 typedDS   380 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Bava Kamma                  -> Tosafot on Bava Kamma               DS   283 DP   312 r 0.91 typedDS   283 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Bava Metzia                 -> Tosafot on Bava Metzia              DS   397 DP   433 r 0.92 typedDS   396 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Beitzah                     -> Tosafot on Beitzah                  DS   135 DP   140 r 0.96 typedDS   135 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Bekhorot                    -> Tosafot on Bekhorot                 DS   140 DP   162 r 0.86 typedDS   140 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Berakhot                    -> Tosafot on Berakhot                 DS   197 DP   216 r 0.91 typedDS   197 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Chullin                     -> Tosafot on Chullin                  DS   364 DP   398 r 0.91 typedDS   364 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Eruvin                      -> Tosafot on Eruvin                   DS   213 DP   232 r 0.92 typedDS   213 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Gittin                      -> Tosafot on Gittin                   DS   313 DP   342 r 0.92 typedDS   313 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Ketubot                     -> Tosafot on Ketubot                  DS   124 DP   429 r 0.29 typedDS   123 share 0.99  | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Kiddushin                   -> Tosafot on Kiddushin                DS   152 DP   168 r 0.90 typedDS   152 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Megillah                    -> Tosafot on Megillah                 DS   114 DP   119 r 0.96 typedDS   114 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Menachot                    -> Tosafot on Menachot                 DS   241 DP   275 r 0.88 typedDS   241 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Moed Katan                  -> Tosafot on Moed Katan               DS   136 DP   146 r 0.93 typedDS   136 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Nedarim                     -> Tosafot on Nedarim                  DS    70 DP    90 r 0.78 typedDS    70 share 1.00  | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Niddah                      -> Tosafot on Niddah                   DS   152 DP   169 r 0.90 typedDS   152 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Pesachim                    -> Tosafot on Pesachim                 DS   339 DP   374 r 0.91 typedDS   339 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Rosh Hashanah               -> Tosafot on Rosh Hashanah            DS    71 DP    80 r 0.89 typedDS    71 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Sanhedrin                   -> Tosafot on Sanhedrin                DS   134 DP   158 r 0.85 typedDS   134 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Shabbat                     -> Tosafot on Shabbat                  DS   496 DP   539 r 0.92 typedDS   496 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Shevuot                     -> Tosafot on Shevuot                  DS    92 DP   107 r 0.86 typedDS    92 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Sukkah                      -> Tosafot on Sukkah                   DS   137 DP   157 r 0.87 typedDS   137 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Taanit                      -> Tosafot on Taanit                   DS    51 DP    53 r 0.96 typedDS    51 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Yevamot                     -> Tosafot on Yevamot                  DS   255 DP   295 r 0.86 typedDS   255 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Yoma                        -> Tosafot on Yoma                     DS    66 DP    75 r 0.88 typedDS    66 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Piskei Tosafot on Zevachim                    -> Tosafot on Zevachim                 DS    76 DP    95 r 0.80 typedDS    76 share 1.00 CHAIN | Rishonim on Talmud / Rishonim on Talmud
+Pitchei Teshuva on Shulchan Arukh, Choshen Mi -> Siftei Kohen on Shulchan Arukh, Cho DS    57 DP  2311 r 0.02 typedDS     0 share 0.00  | Commentary / Commentary
+Rabbi Akiva Eiger on Shulchan Arukh, Choshen  -> Me'irat Einayim on Shulchan Arukh,  DS   221 DP  1928 r 0.11 typedDS   216 share 0.98  | Commentary / Commentary
+Rabbi Akiva Eiger on Shulchan Arukh, Choshen  -> Siftei Kohen on Shulchan Arukh, Cho DS   512 DP  1928 r 0.27 typedDS   504 share 0.98  | Commentary / Commentary
+Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De -> Siftei Kohen on Shulchan Arukh, Yor DS   463 DP  1510 r 0.31 typedDS   450 share 0.97  | Commentary / Commentary
+Rabbi Akiva Eiger on Shulchan Arukh, Yoreh De -> Turei Zahav on Shulchan Arukh, Yore DS   207 DP  1510 r 0.14 typedDS   207 share 1.00  | Commentary / Commentary
+Ramban on Deuteronomy                         -> Rashi on Deuteronomy                DS   106 DP   859 r 0.12 typedDS     0 share 0.00  | Ramban / Rashi
+Ramban on Exodus                              -> Ibn Ezra on Exodus                  DS    92 DP  1424 r 0.06 typedDS     0 share 0.00  | Ramban / Ibn Ezra
+Ramban on Exodus                              -> Rashi on Exodus                     DS   156 DP  1424 r 0.11 typedDS     0 share 0.00  | Ramban / Rashi
+Ramban on Genesis                             -> Ibn Ezra on Genesis                 DS    62 DP  1564 r 0.04 typedDS     1 share 0.02  | Ramban / Ibn Ezra
+Ramban on Genesis                             -> Rashi on Genesis                    DS   256 DP  1564 r 0.16 typedDS     0 share 0.00  | Ramban / Rashi
+Ramban on Leviticus                           -> Rashi on Leviticus                  DS   142 DP   847 r 0.17 typedDS     0 share 0.00  | Ramban / Rashi
+Ramban on Numbers                             -> Rashi on Numbers                    DS    97 DP   801 r 0.12 typedDS     0 share 0.00  | Ramban / Rashi
+Rashash on Arakhin                            -> Tosafot on Arakhin                  DS   114 DP   232 r 0.49 typedDS    82 share 0.72  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Arakhin                            -> Rashi on Arakhin                    DS    87 DP   232 r 0.38 typedDS    64 share 0.74  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Avodah Zarah                       -> Tosafot on Avodah Zarah             DS   294 DP   480 r 0.61 typedDS   219 share 0.74  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Avodah Zarah                       -> Rashi on Avodah Zarah               DS   160 DP   480 r 0.33 typedDS   137 share 0.86  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Bava Batra                         -> Tosafot on Bava Batra               DS   584 DP  1268 r 0.46 typedDS   431 share 0.74  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Bava Batra                         -> Rashbam on Bava Batra               DS   465 DP  1268 r 0.37 typedDS   450 share 0.97  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Bava Kamma                         -> Rashi on Bava Kamma                 DS   118 DP   385 r 0.31 typedDS    67 share 0.57  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Bava Kamma                         -> Tosafot on Bava Kamma               DS   205 DP   385 r 0.53 typedDS   119 share 0.58  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Bava Metzia                        -> Tosafot on Bava Metzia              DS   297 DP   715 r 0.42 typedDS   207 share 0.70  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Bava Metzia                        -> Rashi on Bava Metzia                DS   264 DP   715 r 0.37 typedDS   215 share 0.81  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Beitzah                            -> Rashi on Beitzah                    DS    78 DP   172 r 0.45 typedDS    49 share 0.63  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Beitzah                            -> Tosafot on Beitzah                  DS    75 DP   172 r 0.44 typedDS    41 share 0.55  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Bekhorot                           -> Rashi on Bekhorot                   DS   199 DP   492 r 0.40 typedDS   157 share 0.79  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Bekhorot                           -> Tosafot on Bekhorot                 DS   265 DP   492 r 0.54 typedDS   204 share 0.77  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Berakhot                           -> Tosafot on Berakhot                 DS    89 DP   316 r 0.28 typedDS    62 share 0.70  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Berakhot                           -> Rashi on Berakhot                   DS   104 DP   316 r 0.33 typedDS    83 share 0.80  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Chagigah                           -> Tosafot on Chagigah                 DS    93 DP   166 r 0.56 typedDS    73 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Chullin                            -> Rashi on Chullin                    DS   415 DP   952 r 0.44 typedDS   343 share 0.83  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Chullin                            -> Tosafot on Chullin                  DS   495 DP   952 r 0.52 typedDS   339 share 0.68  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Eruvin                             -> Tosafot on Eruvin                   DS   151 DP   435 r 0.35 typedDS    95 share 0.63  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Eruvin                             -> Rashi on Eruvin                     DS   170 DP   435 r 0.39 typedDS   142 share 0.84  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Gittin                             -> Rashi on Gittin                     DS   269 DP   699 r 0.38 typedDS   212 share 0.79  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Gittin                             -> Tosafot on Gittin                   DS   410 DP   699 r 0.59 typedDS   293 share 0.71  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Keritot                            -> Rashi on Keritot                    DS   116 DP   227 r 0.51 typedDS    89 share 0.77  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Ketubot                            -> Rashi on Ketubot                    DS   213 DP   735 r 0.29 typedDS   177 share 0.83  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Ketubot                            -> Tosafot on Ketubot                  DS   475 DP   735 r 0.65 typedDS   335 share 0.71  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Kiddushin                          -> Rashi on Kiddushin                  DS   240 DP   699 r 0.34 typedDS   183 share 0.76  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Kiddushin                          -> Tosafot on Kiddushin                DS   357 DP   699 r 0.51 typedDS   279 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Megillah                           -> Rashi on Megillah                   DS   106 DP   285 r 0.37 typedDS    82 share 0.77  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Meilah                             -> Rashi on Meilah                     DS    65 DP   149 r 0.44 typedDS    47 share 0.72  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Meilah                             -> Tosafot on Meilah                   DS    98 DP   149 r 0.66 typedDS    76 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Menachot                           -> Rashi on Menachot                   DS   157 DP    27 r 5.81 typedDS     2 share 0.01 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Menachot                           -> Tosafot on Menachot                 DS    98 DP    27 r 3.63 typedDS     3 share 0.03 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Moed Katan                         -> Rashi on Moed Katan                 DS    78 DP   236 r 0.33 typedDS    59 share 0.76  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Moed Katan                         -> Tosafot on Moed Katan               DS   145 DP   236 r 0.61 typedDS   109 share 0.75  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Nazir                              -> Tosafot on Nazir                    DS   195 DP   264 r 0.74 typedDS   131 share 0.67  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Nazir                              -> Rashi on Nazir                      DS    75 DP   264 r 0.28 typedDS    56 share 0.75  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Nedarim                            -> Ran on Nedarim                      DS   233 DP   268 r 0.87 typedDS   174 share 0.75 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Nedarim                            -> Commentary of the Rosh on Nedarim   DS   151 DP   268 r 0.56 typedDS    76 share 0.50  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Niddah                             -> Tosafot on Niddah                   DS   303 DP   617 r 0.49 typedDS   211 share 0.70  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Niddah                             -> Rashi on Niddah                     DS   255 DP   617 r 0.41 typedDS   207 share 0.81  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Pesachim                           -> Tosafot on Pesachim                 DS   255 DP   663 r 0.38 typedDS   175 share 0.69  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Pesachim                           -> Rashi on Pesachim                   DS   243 DP   663 r 0.37 typedDS   177 share 0.73  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Pesachim                           -> Rashbam on Pesachim                 DS    54 DP   663 r 0.08 typedDS    38 share 0.70  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Rosh Hashanah                      -> Tosafot on Rosh Hashanah            DS    96 DP   254 r 0.38 typedDS    67 share 0.70  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Rosh Hashanah                      -> Rashi on Rosh Hashanah              DS    71 DP   254 r 0.28 typedDS    54 share 0.76  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Sanhedrin                          -> Tosafot on Sanhedrin                DS   153 DP   753 r 0.20 typedDS   112 share 0.73  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Sanhedrin                          -> Rashi on Sanhedrin                  DS   403 DP   753 r 0.54 typedDS   337 share 0.84  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Shabbat                            -> Tosafot on Shabbat                  DS   283 DP   694 r 0.41 typedDS   174 share 0.61  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Shabbat                            -> Rashi on Shabbat                    DS   271 DP   694 r 0.39 typedDS   216 share 0.80  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Shevuot                            -> Rashi on Shevuot                    DS   100 DP   326 r 0.31 typedDS    75 share 0.75  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Shevuot                            -> Tosafot on Shevuot                  DS   198 DP   326 r 0.61 typedDS   147 share 0.74  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Sotah                              -> Rashi on Sotah                      DS   110 DP   340 r 0.32 typedDS    97 share 0.88  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Sukkah                             -> Rashi on Sukkah                     DS   150 DP   343 r 0.44 typedDS    87 share 0.58  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Sukkah                             -> Tosafot on Sukkah                   DS   123 DP   343 r 0.36 typedDS    67 share 0.54  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Taanit                             -> Rashi on Taanit                     DS    98 DP   200 r 0.49 typedDS    76 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Temurah                            -> Tosafot on Temurah                  DS    84 DP   223 r 0.38 typedDS    53 share 0.63  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Temurah                            -> Rashi on Temurah                    DS   100 DP   223 r 0.45 typedDS    87 share 0.87  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Yevamot                            -> Rashi on Yevamot                    DS   187 DP   623 r 0.30 typedDS   146 share 0.78  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Yevamot                            -> Tosafot on Yevamot                  DS   343 DP   623 r 0.55 typedDS   228 share 0.66  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Yoma                               -> Rashi on Yoma                       DS   223 DP   602 r 0.37 typedDS   184 share 0.83  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Zevachim                           -> Tosafot on Zevachim                 DS   139 DP   431 r 0.32 typedDS    90 share 0.65  | Acharonim on Talmud / Rishonim on Talmud
+Rashash on Zevachim                           -> Rashi on Zevachim                   DS   182 DP   431 r 0.42 typedDS   141 share 0.77  | Acharonim on Talmud / Rishonim on Talmud
+Rashba on Berakhot                            -> Chiddushei HaRa'ah on Berakhot      DS    58 DP   561 r 0.10 typedDS     0 share 0.00  | Rishonim on Talmud / Rishonim on Talmud
+Rashba on Kiddushin                           -> Reshimot Shiurim on Kiddushin       DS    56 DP   593 r 0.09 typedDS     0 share 0.00  | Rishonim on Talmud / Modern Commentary on Talmud
+Rashba on Yevamot                             -> Tosafot on Yevamot                  DS    51 DP  1293 r 0.04 typedDS     0 share 0.00  | Rishonim on Talmud / Rishonim on Talmud
+Rashi on Bava Batra                           -> Rashash on Bava Batra               DS    62 DP  1222 r 0.05 typedDS    53 share 0.85  | Rishonim on Talmud / Acharonim on Talmud
+Rashi on Kiddushin                            -> Reshimot Shiurim on Kiddushin       DS   142 DP  3991 r 0.04 typedDS    14 share 0.10  | Rishonim on Talmud / Modern Commentary on Talmud
+Reshimot Shiurim on Bava Kamma                -> Rashi on Bava Kamma                 DS   130 DP  4354 r 0.03 typedDS    51 share 0.39  | Modern Commentary on Talmud / Rishonim on Talmud
+Reshimot Shiurim on Bava Metzia               -> Rashi on Bava Metzia                DS   148 DP  3804 r 0.04 typedDS    44 share 0.30  | Modern Commentary on Talmud / Rishonim on Talmud
+Reshimot Shiurim on Berakhot                  -> Rashi on Berakhot                   DS   114 DP  1376 r 0.08 typedDS    14 share 0.12  | Modern Commentary on Talmud / Rishonim on Talmud
+Reshimot Shiurim on Sukkah                    -> Rashi on Sukkah                     DS   104 DP  2412 r 0.04 typedDS    23 share 0.22  | Modern Commentary on Talmud / Rishonim on Talmud
+Reshimot Shiurim on Yevamot                   -> Rashi on Yevamot                    DS   129 DP  3174 r 0.04 typedDS    31 share 0.24  | Modern Commentary on Talmud / Rishonim on Talmud
+Rif Berakhot                                  -> Chiddushei HaRa'ah on Berakhot      DS   105 DP   540 r 0.19 typedDS    73 share 0.70  | Rishonim on Talmud / Rishonim on Talmud
+Rosh on Nedarim                               -> Chidushei Halachot on Nedarim       DS    54 DP   144 r 0.38 typedDS    54 share 1.00  | Rishonim on Talmud / Acharonim on Talmud
+Sha'arei Teshuvah on Shulchan Arukh, Orach Ch -> Magen Avraham                       DS    72 DP  1469 r 0.05 typedDS     0 share 0.00  | Commentary / Commentary
+Tosafot on Bava Kamma                         -> Beur Reuven on Bava Kamma           DS  1428 DP  1566 r 0.91 typedDS  1354 share 0.95 CHAIN | Rishonim on Talmud / Modern Commentary on Talmud
+Tosafot on Bava Kamma                         -> Reshimot Shiurim on Bava Kamma      DS   481 DP  1566 r 0.31 typedDS   190 share 0.40  | Rishonim on Talmud / Modern Commentary on Talmud
+Tosafot on Bava Metzia                        -> Reshimot Shiurim on Bava Metzia     DS   236 DP  1384 r 0.17 typedDS    73 share 0.31  | Rishonim on Talmud / Modern Commentary on Talmud
+Tosafot on Beitzah                            -> Chokhmat Shlomo on Beitzah          DS   137 DP   298 r 0.46 typedDS   126 share 0.92  | Rishonim on Talmud / Acharonim on Talmud
+Tosafot on Berakhot                           -> Tziyyun LeNefesh Chayyah on Berakho DS   248 DP   583 r 0.43 typedDS   121 share 0.49  | Rishonim on Talmud / Acharonim on Talmud
+Tosafot on Berakhot                           -> Chiddushei HaRa'ah on Berakhot      DS    64 DP   583 r 0.11 typedDS     0 share 0.00  | Rishonim on Talmud / Rishonim on Talmud
+Tosafot on Berakhot                           -> Reshimot Shiurim on Berakhot        DS   219 DP   583 r 0.38 typedDS    85 share 0.39  | Rishonim on Talmud / Modern Commentary on Talmud
+Tosafot on Ketubot                            -> Haflaah on Ketubot                  DS  1209 DP  1546 r 0.78 typedDS   354 share 0.29  | Rishonim on Talmud / Acharonim on Talmud
+Tosafot on Kiddushin                          -> Penei Yehoshua on Kiddushin         DS   345 DP   752 r 0.46 typedDS   209 share 0.61  | Rishonim on Talmud / Acharonim on Talmud
+Tosafot on Kiddushin                          -> Reshimot Shiurim on Kiddushin       DS   246 DP   752 r 0.33 typedDS    65 share 0.26  | Rishonim on Talmud / Modern Commentary on Talmud
+Tosafot on Megillah                           -> Rashash on Megillah                 DS    76 DP   249 r 0.31 typedDS    51 share 0.67  | Rishonim on Talmud / Acharonim on Talmud
+Tosafot on Sanhedrin                          -> Chokhmat Shlomo on Sanhedrin        DS   101 DP   772 r 0.13 typedDS    12 share 0.12  | Rishonim on Talmud / Acharonim on Talmud
+Tosafot on Sanhedrin                          -> Arukh LaNer on Sanhedrin            DS   558 DP   772 r 0.72 typedDS   433 share 0.78  | Rishonim on Talmud / Acharonim on Talmud
+Tosafot on Shevuot                            -> Reshimot Shiurim on Shevuot         DS   109 DP   610 r 0.18 typedDS    59 share 0.54  | Rishonim on Talmud / Modern Commentary on Talmud
+Tosafot on Sotah                              -> Rashash on Sotah                    DS   153 DP   334 r 0.46 typedDS   123 share 0.80  | Rishonim on Talmud / Acharonim on Talmud
+Tosafot on Sukkah                             -> Reshimot Shiurim on Sukkah          DS   120 DP   574 r 0.21 typedDS    12 share 0.10  | Rishonim on Talmud / Modern Commentary on Talmud
+Tosafot on Yevamot                            -> Reshimot Shiurim on Yevamot         DS   319 DP  1678 r 0.19 typedDS    68 share 0.21  | Rishonim on Talmud / Modern Commentary on Talmud
+Tosafot on Yoma                               -> Rashash on Yoma                     DS   185 DP   564 r 0.33 typedDS   121 share 0.65  | Rishonim on Talmud / Acharonim on Talmud
+Tosafot Rabbi Akiva Eiger on Mishnah Shabbat  -> Bartenura on Mishnah Shabbat        DS    72 DP   188 r 0.38 typedDS    72 share 1.00  | Tosafot Rabbi Akiva Eiger / Bartenura
+Tziyyun LeNefesh Chayyah on Berakhot          -> Rashi on Berakhot                   DS   127 DP  1005 r 0.13 typedDS    85 share 0.67  | Acharonim on Talmud / Rishonim on Talmud
+Tziyyun LeNefesh Chayyah on Shabbat           -> Tosafot on Shabbat                  DS   256 DP   320 r 0.80 typedDS    64 share 0.25 CHAIN | Acharonim on Talmud / Rishonim on Talmud
+Tziyyun LeNefesh Chayyah on Shabbat           -> Rashi on Shabbat                    DS    61 DP   320 r 0.19 typedDS    28 share 0.46  | Acharonim on Talmud / Rishonim on Talmud
+Urim VeTumim, Tumim                           -> Siftei Kohen on Shulchan Arukh, Cho DS    63 DP  1834 r 0.03 typedDS     0 share 0.00  | Commentary / Commentary
+Yad Avraham on Shulchan Arukh, Yoreh Deah     -> Siftei Kohen on Shulchan Arukh, Yor DS    53 DP   658 r 0.08 typedDS    22 share 0.42  | Commentary / Commentary

@@ -1,0 +1,3 @@
+Scripts run from the Sefaria export dir (links/, schemas/, json/ of 2026-12-17_17-12-50085246524-1).
+pairs.py -> pairs.pkl; an*.py = density tables; cls3.py = row classification + 40-row sample (seed 8393).
+Final patch: branch fix/maharsha-tosafot-base-8393.
