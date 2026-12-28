@@ -217,3 +217,7 @@ T3 26.12: no commits (all kept).
 T3 27.12 10:35Z — re-read on dev e34af2750 (#8213):
 test/plugins/services/plugin_external_search_service_test.dart | kept | T3 27.12 diff re-read (import only)
 No ta12 changes → no test/audit-ta12d.
+
+## RUN T1 28.12 16:30Z (helping) — upstream/dev 68c5cad04 → 6e2933a3e. Claim + result in one.
+test/plugins/services/plugin_settings_access_policy_test.dart | kept | diff re-read (removed setting key keyLibraryViewMode dropped from the list)
+No commits.
