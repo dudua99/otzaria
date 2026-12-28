@@ -18,3 +18,4 @@ next: full suite rerun on branch (first run had 8 failures, all fixed in 825a807
 progress 2026-12-28T09:11:45Z: shots pushed qa-shots/8027u-real @ 3e309ba86. New tests fail on f854917a4 (3), pass on branch. Full suite rerun on b92e8a4eb running (base: 4021 pass ~3 skip 0 fail).
 finding: maintainer PR #8306 (Y-PLONI) deletes list_icon_badge.dart and rewrites ItemsListView rows into CompactListRow (history/bookmarks as menus) -> conflict + the design matched here is going away. VERDICT will be NOT READY / MAINTAINER DECISION, no push to PR branch.
 next: wait suite, write prbody/8027u-fix
+done: prbody/8027u-fix 4f30778707fabd383085d65ae5b92863bdf3b214 (NOT READY, MAINTAINER DECISION #8306); wip/fix-8027u b92e8a4eb; shots qa-shots/8027u-real 3e309ba86 2026-12-28T09:20:11Z
