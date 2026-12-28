@@ -334,7 +334,7 @@ class _NoteTileState extends State<NoteTile> {
               ],
             ),
           ),
-          _NoteActions(
+          NoteActions(
             onEdit: _startInlineEdit,
             onDelete: widget.onDelete,
             isExpanded: _isExpanded,
@@ -357,14 +357,17 @@ class _NoteTileState extends State<NoteTile> {
   }
 }
 
-class _NoteActions extends StatelessWidget {
+/// כפתורי ההערה: עריכה, פעולה נוספת, מחיקה ופתיחה/סגירה של הנוסח המלא.
+/// משותפים להערה שליד הספר ולמסך ההערות (#7982).
+class NoteActions extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final bool isExpanded;
   final VoidCallback onToggleExpansion;
   final Widget? extraAction;
 
-  const _NoteActions({
+  const NoteActions({
+    super.key,
     required this.onEdit,
     required this.onDelete,
     required this.isExpanded,

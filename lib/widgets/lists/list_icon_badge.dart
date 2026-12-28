@@ -8,6 +8,9 @@ class ListIconBadge extends StatelessWidget {
 
   const ListIconBadge({super.key, required this.icon});
 
+  /// רוחב התיבה וגובהה.
+  static const double size = 40;
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -17,8 +20,8 @@ class ListIconBadge extends StatelessWidget {
         borderRadius: AppTokens.borderRadiusAll,
       ),
       child: SizedBox(
-        width: 40,
-        height: 40,
+        width: size,
+        height: size,
         child: IconTheme.merge(
           data: IconThemeData(
             size: AppTokens.iconMD,

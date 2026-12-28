@@ -1,3 +1,4 @@
+import 'package:otzaria/widgets/lists/grouped_list_parts.dart';
 import 'package:otzaria/widgets/lists/list_icon_badge.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
 import 'package:flutter/material.dart';
@@ -331,40 +332,21 @@ class _ItemsListViewState extends State<ItemsListView> {
     return rows;
   }
 
-  Widget _buildHeaderRow(BuildContext context, String? title) {
-    if (title == null || title.isEmpty) {
-      return const SizedBox(height: 12);
-    }
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(
-        top: AppTokens.spaceMD,
-        bottom: AppTokens.spaceSM,
-      ),
-      child: Text(
-        title,
-        style: theme.textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: theme.colorScheme.primary,
-        ),
-      ),
-    );
-  }
-
   /// מחיל את סגנון [AppCard.section] על כל שורה בנפרד כדי לשמור על וירטואליזציה.
   Widget _buildCardRow(BuildContext context, _ListRow row) {
     final entry = row.entry!;
     final rowContent = _buildItemRow(context, entry.value, entry.key);
-    Widget content = ValueListenableBuilder<int>(
-      valueListenable: _focusedOriginalIndex,
-      child: rowContent,
-      builder: (context, focusedOriginalIndex, child) {
-        final isFocused = entry.key == focusedOriginalIndex;
-        final cs = Theme.of(context).colorScheme;
-        // אותו מבנה בכל מצב, כדי שמעבר פוקוס לא יבנה מחדש את תוכן השורה.
-        return Material(
-          color: AppSurfaces.card(context),
-          child: DecoratedBox(
+    return GroupedListRow(
+      isFirstInGroup: row.isFirstInGroup,
+      isLastInGroup: row.isLastInGroup,
+      child: ValueListenableBuilder<int>(
+        valueListenable: _focusedOriginalIndex,
+        child: rowContent,
+        builder: (context, focusedOriginalIndex, child) {
+          final isFocused = entry.key == focusedOriginalIndex;
+          final cs = Theme.of(context).colorScheme;
+          // אותו מבנה בכל מצב, כדי שמעבר פוקוס לא יבנה מחדש את תוכן השורה.
+          return DecoratedBox(
             position: DecorationPosition.foreground,
             decoration: isFocused
                 ? AppSurfaces.focusRingDecoration(cs)
@@ -375,27 +357,10 @@ class _ItemsListViewState extends State<ItemsListView> {
               ),
               child: child,
             ),
-          ),
-        );
-      },
-    );
-
-    const radius = Radius.circular(AppTokens.radius);
-    content = ClipRRect(
-      borderRadius: BorderRadius.vertical(
-        top: row.isFirstInGroup ? radius : Radius.zero,
-        bottom: row.isLastInGroup ? radius : Radius.zero,
+          );
+        },
       ),
-      child: content,
     );
-
-    if (!row.isLastInGroup) {
-      content = Padding(
-        padding: const EdgeInsets.only(bottom: AppCard.sectionSpacing),
-        child: content,
-      );
-    }
-    return content;
   }
 
   Widget _buildRowsList(BuildContext context, List<_ListRow> rows) {
@@ -410,7 +375,7 @@ class _ItemsListViewState extends State<ItemsListView> {
         itemBuilder: (context, index) {
           final row = rows[index];
           return row.isHeader
-              ? _buildHeaderRow(context, row.headerTitle)
+              ? GroupedListHeader(title: row.headerTitle)
               : _buildCardRow(context, row);
         },
       ),
