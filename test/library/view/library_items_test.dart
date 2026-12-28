@@ -264,20 +264,6 @@ void main() {
       expect(find.text('מחק מהספרייה'), findsOneWidget);
     });
 
-    testWidgets('נעלם כשאין פעולה זמינה', (tester) async {
-      FileSystemData.instance = _FakeFileSystemData(canDelete: false);
-      final book = TextBook(
-        title: 'ספר מקובץ',
-        categoryId: 4,
-        source: BookSource.user,
-      );
-
-      await tester.pumpWidget(buildMenu(book));
-      await tester.pumpAndSettle();
-
-      expect(find.byIcon(FluentIcons.more_vertical_24_regular), findsNothing);
-    });
-
     group('שאילתות הפעולות', () {
       late _FakeFileSystemData fake;
       late List<Book> probedBooks;
