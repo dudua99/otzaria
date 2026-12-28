@@ -78,6 +78,8 @@ Future<void> _closeFlyout(ProbeContext c) async {
   await c.settle();
 }
 
+int _rowsBefore = 0;
+
 final actions = <ProbeAction>[
   ProbeAction(
     'library first open',
@@ -119,8 +121,13 @@ final actions = <ProbeAction>[
   ProbeAction(
     'library open folder',
     setup: _openLibrary,
-    act: (c) => c.tap(_categoryRow().first),
-    expect: (c) => find.byType(LibraryBookRow).hitTestable(),
+    act: (c) async {
+      _rowsBefore = _categoryRow().evaluate().length;
+      await c.tap(_categoryRow().first);
+    },
+    expect: (c) => _categoryRow().evaluate().length > _rowsBefore
+        ? _categoryRow().first
+        : find.byKey(const ValueKey('never')),
     reset: _closePanel,
   ),
   ProbeAction(

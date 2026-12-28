@@ -12,6 +12,8 @@ for line in open(path,encoding='utf-8',errors='replace'):
         seg = ('act ' if k=='ACT' else 'setup ' if k=='SETUP' else 'after ')+rest
         continue
     if len(p)<7: continue
+    if not p[3].isdigit(): p=[p[0],p[1]+"|"+p[2]]+p[3:]
+    if len(p)<7 or not p[3].isdigit(): continue
     ts,iso,kind,us,rows,sql,st=p[:7]
     d=segs.setdefault(seg,collections.defaultdict(lambda:[0,0,0]))
     frame=st.split(' < ')[0] if st else ''
