@@ -3,3 +3,8 @@ time: 2026-12-28T09:54:23Z
 worker: 00-W4
 what: narrow single-letter thousands reading (notes/new28.md section 8378r) on fix/find-ref-thousands-8378
 instructions: FIX.md + notes/new28.md section 8378r
+wip: wip/fix-8378r d013136cb (commit on top of fix/find-ref-thousands-8378 @ 0de2168c2)
+done so far:
+- rule implemented (typedLetter + findRefHeadingHasLetterThousands), unit tests 5/5 pass
+next: real-library v44 probe (seforim-schema7.db.zst.part-000/001 of release v44-20261218123905) dev vs 0de2168c2 vs new; suites; BODY
+heartbeat: 2026-12-28T10:02:20Z
