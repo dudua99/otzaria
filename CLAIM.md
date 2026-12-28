@@ -12,3 +12,7 @@ heartbeat: 2026-12-28T12:08:30Z
 - FOUND: on 035b8f0f2 a times panel shorter than the buttons overflows (700x300 phone landscape: panel 105px, RenderFlex overflowed by 19/20/32 px at text scale 1/1.3/1.5); base 44132a72a clean
 - wip/qa-8312b: a20666225 failing test, 0830fb39f fix (fixed footer only when panel >= textScaler.scale(180), else old all-scroll layout)
 next: probes on fix, suites branch vs 035b8f0f2 vs 44132a72a, analyze/ui_lint, merge-tree, push to feat/calendar-parasha-link-8227, prbody/8312b-qa
+heartbeat: 2026-12-28T12:15:27Z
+- fix amended locally: 82c4ce070 (hasBoundedHeight guard; first version broke unbounded panels) on top of a20666225; wip/qa-8312b still has the older 0830fb39f
+running: flutter test -j 1 test/tools/calendar + personal_tools_responsive on branch (base 44132a72a: +1052 ~12 -3, the 3 fails = the new footer tests)
+next: counts, push to feat/calendar-parasha-link-8227, prbody/8312b-qa
