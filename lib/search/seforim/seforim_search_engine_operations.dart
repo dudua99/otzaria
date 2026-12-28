@@ -139,14 +139,15 @@ class SeforimSearchEngineOperations extends SearchEngineOperations
       _negativeSpacing(o, r);
       _multiWordAlternatives(o);
     }
-    // hidden library books stay out of the search (Otzaria drops them from its index)
+    // a search inside an open book reads it also when it is hidden
     o.books = _catalog.booksFor(
       r.facets,
-      hidden: const HiddenLibraryStore().load(),
+      hidden: r.insideBook ? null : const HiddenLibraryStore().load(),
     );
     o.crossLine =
         !forceExact && mode != tr.SearchMode.fuzzy && _crossesLines(o);
-    o.maxExpandedTerms = _maxForms;
+    // the texts decide a regex of a whole line: a capped word would lose lines
+    o.maxExpandedTerms = o.lineRegex == null ? _maxForms : 0;
     o.capInScope = true;
     _orderBy(o, r.order);
     return o;
@@ -482,6 +483,8 @@ class SeforimSearchEngineOperations extends SearchEngineOperations
       SearchEngineRequest(
         query: exact ? words.map((w) => w.$1).join(' ') : r.query,
         facets: r.facets,
+        lineRanges: r.lineRanges,
+        insideBook: r.insideBook,
         order: r.order,
         searchMode: exact ? SearchMode.exact : SearchMode.fuzzy,
         distance: exact ? 0 : r.distance,
