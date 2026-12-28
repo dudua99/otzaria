@@ -19,3 +19,4 @@ done so far:
 - flutter analyze clean, format clean, ui_lint 0 new; merge-tree of the other 15 PRs vs wip/re-8384 clean
 - 8349 + 8079 l10n regen on merge: identical
 next: real shots per notes/linuxshots/SHOTS.md (English UI, history flyout, dev vs wip/re-8384) -> qa-shots/re8384-real; then prbody/merge8306-qa
+done: prbody/merge8306-qa 85d1aa9a7 (2026-12-28T18:24:37Z); wip/re-8384 bb5176611; qa-shots/re8384-real 77d467de7
