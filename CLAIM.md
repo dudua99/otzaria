@@ -300,3 +300,8 @@ test/core/external_uri_router_test.dart | kept | diff re-read (otzaria://open/li
 test/core/focus_repository_library_home_test.dart | kept | comment only
 test/core/windowing/mac_menu_bar_test.dart | kept | diff re-read (library menu item opens SidePanel.library and sends no navigation; tools item closes panels/flyouts) — exact
 No commits.
+
+## RUN T3 28.12 16:20Z — upstream/dev 68c5cad04 → 6e2933a3e (side-panel refactor: library / find-ref / search as side panels). Changed tests of this area re-read in full on dev 6e2933a3e (changed test bodies + siblings); run on dev: 16 files of ta11–ta14 687 pass / 2 skip (macOS-only mac_menu_bar) / 0 fail. No branch commits.
+test/core/external_uri_router_test.dart | kept | T3 28.12 re-read — open/library now OpenLibraryAction (field-less, isA is exact)
+test/core/focus_repository_library_home_test.dart | kept | T3 28.12 re-read — comment only
+test/core/windowing/mac_menu_bar_test.dart | kept | T3 28.12 re-read — expects SidePanel.library + no navigation event, no flyout (macOS-only, skipped on Linux)
