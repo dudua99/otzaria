@@ -84,3 +84,21 @@ It must be a fix that stands alone (find the user-visible case that is broken to
 ## re8292 (closed PR #8292, issue #8276)
 The PR was closed because the second message was never found. Install the plugins that open links from the public store list, open a link,
 answer slowly, answer twice, two links in a row: is there any order of events that shows the two messages of the report? Only then a fix.
+
+## 8367b second round: the index folder of 28-31 GB, the exact setup of the report
+Facts of the public report: Windows, updated on 24.12 from 0.9.98 (old engine) to a build of dev, library v44 (index "current"), one
+attached database = the unofficial books, latest release, 3,378 books, 1.6 GB, linked; personal documents in the index: 3,417;
+economy mode; "merging 0/0", job "build"; before that day the folder was ~10 GB, at the end 28.7 GB; 2,612 files. Read prbody/8367-fix first
+(library index alone is clean), do not measure that again. Measure what was NOT measured:
+(1) the USER index with that attached database (the public release file): size after indexing, number of files, one more run, a run after
+the database file changed, economy mode on and off. 2,612 files = many segments that never merge?
+(2) the update path: an old Tantivy index at the root of the index folder + the new one: is the old one deleted after the build
+(removeForeignIndex), and when it is locked or the free space is too small?
+(3) Windows cannot delete a file that is still mapped: simulate it (chattr +i or a patched delete that fails while a reader is open) in
+commits and merges of the user index: do the old files pile up on every commit, and who deletes them later?
+Fix only in the app; a finding in the engine = facts in the VERDICT, no PR there.
+
+## 8373s shots
+English UI captures for branch fix/english-save-for-later-8373 @ 5a886b3e1, the states in the REAL SHOTS comment of prbody/8373-qa BODY.md,
+per notes/linuxshots/SHOTS.md, push to qa-shots/8373-real. Then prbody/8373s-fix: VERDICT first line READY, BODY.md = prbody/8373-qa BODY.md
+with the comment replaced by the before/after images pinned to the commit.
