@@ -1,0 +1,363 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 111.0.0 (112.0.0 available)
+! analyzer 14.7.0 (overridden) (14.8.0 available)
+! android_file_picker 2.4.1-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at 180ab5 in packages/file_picker_android (overridden)
+  archive 4.7.1 (4.8.3 available)
+! bidi 3.0.0 (overridden) (3.0.1 available)
+  build_runner 2.17.1 (2.17.2 available)
+  built_collection 5.1.2 (6.0.0 available)
+! characters 1.4.2-wip from git https://github.com/Otzaria/core at 47e8fc in pkgs/characters (overridden)
+! collection 1.20.0-wip from git https://github.com/Otzaria/core at 47e8fc in pkgs/collection (overridden)
+  cross_file 0.3.5+5 (0.4.1 available)
+! csslib 1.0.3-wip from git https://github.com/Otzaria/tools at 15f1b1 in pkgs/csslib (overridden)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  cupertino_ui 1.0.2 (1.1.8 available)
+  dart_pre_commit 6.1.5 (discontinued replaced by dart_test_tools)
+! device_info_plus 13.3.0 (overridden)
+! equatable 3.0.0 from git https://github.com/Otzaria/equatable.git at c2b2d6 (overridden)
+! file_picker_darwin 2.7.1-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at 180ab5 in packages/file_picker_darwin (overridden)
+! file_picker_linux 2.1.1-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at 180ab5 in packages/file_picker_linux (overridden)
+! file_picker_web 4.3.1-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at 180ab5 in packages/file_picker_web (overridden)
+  flutter_bloc 9.1.3 (9.1.4 available)
+! flutter_inappwebview_android 1.2.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_android (overridden)
+! flutter_inappwebview_ios 1.2.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_ios (overridden)
+! flutter_inappwebview_linux 0.1.0-beta.1 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_linux (overridden)
+! flutter_inappwebview_macos 1.2.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_macos (overridden)
+! flutter_inappwebview_platform_interface 1.4.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_platform_interface (overridden)
+! flutter_inappwebview_windows 0.7.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_windows (overridden)
+  flutter_keyboard_visibility_linux 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_macos 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_platform_interface 2.0.0 (3.0.0 available)
+  flutter_keyboard_visibility_windows 1.0.0 (2.0.0 available)
+  flutter_local_notifications 23.1.0 (23.2.0 available)
+  flutter_local_notifications_web 2.0.1 (2.1.1 available)
+! flutter_local_notifications_windows 4.0.1 from git https://github.com/Otzaria/flutter_local_notifications at f69910 in flutter_local_notifications_windows (overridden)
+  flutter_markdown_plus 1.1.0 (2.0.2 available)
+! flutter_widget_from_html_core 0.18.0 from git https://github.com/Otzaria/flutter_widget_from_html at f36c51 in packages/core (overridden)
+  hive_ce 2.25.0 (2.27.0 available)
+! html 0.15.8 from git https://github.com/Otzaria/tools at 846fb2 in pkgs/html (overridden)
+  http_parser 4.1.2 (4.1.3 available)
+  image 4.13.1 (4.15.1 available)
+  injector 3.0.0 (4.0.0 available)
+! irondash_engine_context 0.6.0-dev.0 from git https://github.com/Otzaria/irondash at f7c318 in engine_context/dart (overridden)
+  isolate_channel 0.6.3 (0.6.4 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+! markdown 7.4.1-wip from git https://github.com/Otzaria/tools at d58b80 in pkgs/markdown (overridden)
+! matcher 0.12.20 (overridden)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  mockito 5.9.0 (5.9.1 available)
+  native_toolchain_c 0.19.6 (0.19.7 available)
+  native_toolchain_rust 1.1.1 (1.2.0 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+! pdf 3.13.2 from git https://github.com/Otzaria/dart_pdf at c19042 in pdf (overridden)
+  pdf_widget_wrapper 1.0.4 (1.0.5 available)
+! pdfrx 3.8.1 from git https://github.com/Otzaria/pdfrx at b6f533 in packages/pdfrx (overridden)
+  pdfrx_engine 0.10.9 (0.11.1 available)
+! provider 6.1.6 from git https://github.com/Otzaria/provider at 087ccb in packages/provider (overridden)
+  qr 3.0.3 (4.0.1 available)
+  screen_retriever 0.2.2 (0.4.2 available)
+  sentry 10.8.0 (10.10.0 available)
+  sentry_dart_plugin 3.7.0 (3.9.0 available)
+  sentry_flutter 10.8.0 (10.10.0 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  sqlite3 3.9.3 (3.9.4 available)
+! super_native_extensions 0.10.0-dev.2 from path packages/super_native_extensions (overridden)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.6.1+1 (3.6.1+3 available)
+  system_info2 4.2.0 (4.2.2 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+! timezone 0.11.3-wip from git https://github.com/Otzaria/labs.git at de9078 in pkgs/timezone (overridden)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics_compiler 1.3.8 (1.3.10 available)
+! xml 7.4.0 from git https://github.com/renggli/dart-xml.git at 7ed40d (overridden)
+  zstandard 1.5.0 (1.6.0 available)
+  zstandard_android 1.5.0 (1.6.0 available)
+  zstandard_ios 1.5.0 (1.6.0 available)
+  zstandard_linux 1.5.0 (1.6.0 available)
+  zstandard_macos 1.5.0 (1.6.0 available)
+  zstandard_native 1.5.0 (1.6.0 available)
+  zstandard_platform_interface 1.5.6 (1.6.0 available)
+  zstandard_web 1.5.6 (1.6.0 available)
+  zstandard_windows 1.5.0 (1.6.0 available)
+Got dependencies!
+1 package is discontinued.
+62 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/user/otzaria/test/_probe/probe_8367b_test.dart
+00:00 +0: probe 8367b
+[GenerationCache] DB not initialized; skipping warmup
+[BookFacetMetadataCache] DB not initialized; skipping
+[GenerationCache] DB not initialized; skipping warmup
+[BooksCache] DB not initialized; skipping warmup
+[ReferenceBooksCache] aborting warmUp — BooksCache not loaded; next warmUp() will retry
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+Shell: PROBE 2026-12-28T09:33:51.060980Z user dir /tmp/small_seforimKOBUAU/index/user optimize=false economy=false
+Shell: PROBE 2026-12-28T09:33:51.073492Z RUN first books=3378 start bytes=3535 files=7 segs=0
+Shell: PROBE 2026-12-28T09:33:56.075068Z SAMPLE bytes=18080035 files=15 segs=1
+Shell: PROBE 2026-12-28T09:34:01.083151Z SAMPLE bytes=108529577 files=29 segs=3
+Shell: PROBE 2026-12-28T09:34:04.280863Z book 500/3378 0:00:13.208003
+Shell: PROBE 2026-12-28T09:34:06.073612Z SAMPLE bytes=91010924 files=33 segs=4
+Shell: PROBE 2026-12-28T09:34:11.073644Z SAMPLE bytes=138238628 files=38 segs=5
+Shell: PROBE 2026-12-28T09:34:16.073313Z SAMPLE bytes=161040194 files=45 segs=6
+Shell: PROBE 2026-12-28T09:34:21.073563Z SAMPLE bytes=200499760 files=50 segs=7
+Shell: PROBE 2026-12-28T09:34:26.073435Z SAMPLE bytes=234464620 files=57 segs=8
+Shell: PROBE 2026-12-28T09:34:31.073633Z SAMPLE bytes=275813784 files=62 segs=9
+Shell: PROBE 2026-12-28T09:34:36.073691Z SAMPLE bytes=321297279 files=69 segs=10
+Shell: PROBE 2026-12-28T09:34:41.076130Z SAMPLE bytes=344198758 files=74 segs=11
+Shell: PROBE 2026-12-28T09:34:46.076403Z SAMPLE bytes=448736358 files=88 segs=13
+Shell: PROBE 2026-12-28T09:34:51.075330Z SAMPLE bytes=421926605 files=93 segs=14
+Shell: PROBE 2026-12-28T09:34:56.073551Z SAMPLE bytes=467109801 files=98 segs=15
+Shell: PROBE 2026-12-28T09:35:01.088400Z SAMPLE bytes=507058307 files=105 segs=16
+Shell: PROBE 2026-12-28T09:35:06.076787Z SAMPLE bytes=552729751 files=114 segs=18
+Shell: PROBE 2026-12-28T09:35:11.075685Z SAMPLE bytes=780554706 files=117 segs=18
+Shell: PROBE 2026-12-28T09:35:16.092888Z SAMPLE bytes=978410349 files=134 segs=21
+Shell: PROBE 2026-12-28T09:35:21.087726Z SAMPLE bytes=922924001 files=134 segs=21
+Shell: PROBE 2026-12-28T09:35:26.078590Z SAMPLE bytes=676943418 files=135 segs=21
+Shell: PROBE 2026-12-28T09:35:26.948129Z COMMIT 1 at book 785 bytes=676845235 files=144 segs=23
+Shell: PROBE 2026-12-28T09:35:31.076918Z SAMPLE bytes=783415634 files=145 segs=23
+Shell: PROBE 2026-12-28T09:35:36.075372Z SAMPLE bytes=1187229178 files=164 segs=26
+Shell: PROBE 2026-12-28T09:35:41.079986Z SAMPLE bytes=879317465 files=157 segs=25
+Shell: PROBE 2026-12-28T09:35:46.074795Z SAMPLE bytes=1257644742 files=176 segs=28
+Shell: PROBE 2026-12-28T09:35:51.075540Z SAMPLE bytes=1460271403 files=183 segs=29
+Shell: PROBE 2026-12-28T09:35:56.082577Z SAMPLE bytes=1316268031 files=176 segs=28
+Shell: PROBE 2026-12-28T09:36:01.075619Z SAMPLE bytes=853247005 files=177 segs=28
+Shell: PROBE 2026-12-28T09:36:06.073986Z SAMPLE bytes=855267332 files=177 segs=28
+Shell: PROBE 2026-12-28T09:36:11.073804Z SAMPLE bytes=1126138107 files=195 segs=31
+Shell: PROBE 2026-12-28T09:36:16.133224Z SAMPLE bytes=1272684988 files=204 segs=33
+Shell: PROBE 2026-12-28T09:36:21.076975Z SAMPLE bytes=1707120005 files=207 segs=33
+Shell: PROBE 2026-12-28T09:36:26.078352Z SAMPLE bytes=1876211196 files=228 segs=37
+Shell: PROBE 2026-12-28T09:36:31.218173Z SAMPLE bytes=1421398923 files=222 segs=36
+Shell: PROBE 2026-12-28T09:36:36.074720Z SAMPLE bytes=1383647112 files=225 segs=36
+Shell: PROBE 2026-12-28T09:36:41.081550Z SAMPLE bytes=1662335848 files=225 segs=36
+Shell: PROBE 2026-12-28T09:36:46.074531Z SAMPLE bytes=1296207420 files=238 segs=39
+Shell: PROBE 2026-12-28T09:36:51.093217Z SAMPLE bytes=1688333098 files=243 segs=39
+Shell: PROBE 2026-12-28T09:36:56.075460Z SAMPLE bytes=2117407066 files=264 segs=43
+Shell: PROBE 2026-12-28T09:36:59.510960Z COMMIT 2 at book 797 bytes=1391715480 files=256 segs=42
+Shell: PROBE 2026-12-28T09:37:01.075551Z SAMPLE bytes=1464078746 files=256 segs=42
+Shell: PROBE 2026-12-28T09:37:06.075057Z SAMPLE bytes=1947234157 files=267 segs=43
+Shell: PROBE 2026-12-28T09:37:11.075209Z SAMPLE bytes=1420256827 files=268 segs=44
+Shell: PROBE 2026-12-28T09:37:16.074628Z SAMPLE bytes=1813940081 files=277 segs=45
+Shell: PROBE 2026-12-28T09:37:21.083237Z SAMPLE bytes=2580256671 files=294 segs=48
+Shell: PROBE 2026-12-28T09:37:26.081008Z SAMPLE bytes=1955622956 files=282 segs=46
+Shell: PROBE 2026-12-28T09:37:31.078548Z SAMPLE bytes=2103494324 files=285 segs=46
+Shell: PROBE 2026-12-28T09:37:36.078194Z SAMPLE bytes=2361521637 files=300 segs=49
+Shell: PROBE 2026-12-28T09:37:41.077544Z SAMPLE bytes=2040388762 files=306 segs=50
+Shell: PROBE 2026-12-28T09:37:46.078204Z SAMPLE bytes=2223864322 files=309 segs=50
+Shell: PROBE 2026-12-28T09:37:50.860909Z book 1000/3378 0:03:59.788770
+Shell: PROBE 2026-12-28T09:37:51.075712Z SAMPLE bytes=1722639869 files=316 segs=52
+Shell: PROBE 2026-12-28T09:37:56.077105Z SAMPLE bytes=1962005392 files=324 segs=53
+Shell: PROBE 2026-12-28T09:38:01.088532Z SAMPLE bytes=2865631775 files=343 segs=56
+Shell: PROBE 2026-12-28T09:38:06.082204Z SAMPLE bytes=1922368181 files=341 segs=56
+Shell: PROBE 2026-12-28T09:38:11.080150Z SAMPLE bytes=2455663320 files=363 segs=60
+Shell: PROBE 2026-12-28T09:38:16.074990Z SAMPLE bytes=2756520639 files=358 segs=59
+Shell: PROBE 2026-12-28T09:38:21.074924Z SAMPLE bytes=2194401184 files=355 segs=58
+Shell: PROBE 2026-12-28T09:38:26.079008Z SAMPLE bytes=2217887796 files=366 segs=61
+Shell: PROBE 2026-12-28T09:38:31.076921Z SAMPLE bytes=2879270865 files=371 segs=61
+Shell: PROBE 2026-12-28T09:38:36.129180Z SAMPLE bytes=3450011539 files=392 segs=65
+Shell: PROBE 2026-12-28T09:38:37.930174Z COMMIT 3 at book 1327 bytes=2291187111 files=378 segs=63
+Shell: PROBE 2026-12-28T09:38:41.083543Z SAMPLE bytes=2810790248 files=382 segs=63
+Shell: PROBE 2026-12-28T09:38:46.214778Z SAMPLE bytes=3290298644 files=385 segs=63
+Shell: PROBE 2026-12-28T09:38:51.081920Z SAMPLE bytes=3501945743 files=405 segs=67
+Shell: PROBE 2026-12-28T09:38:56.115707Z SAMPLE bytes=3070048873 files=400 segs=66
+Shell: PROBE 2026-12-28T09:39:01.075644Z SAMPLE bytes=2271730869 files=396 segs=65
+Shell: PROBE 2026-12-28T09:39:06.081327Z SAMPLE bytes=2378970339 files=408 segs=68
+Shell: PROBE 2026-12-28T09:39:07.121133Z book 1500/3378 0:05:16.048178
+Shell: PROBE 2026-12-28T09:39:11.083378Z SAMPLE bytes=2855280713 files=413 segs=68
+Shell: PROBE 2026-12-28T09:39:16.124161Z SAMPLE bytes=3543313925 files=434 segs=72
+Shell: PROBE 2026-12-28T09:39:21.075334Z SAMPLE bytes=3297218996 files=428 segs=71
+Shell: PROBE 2026-12-28T09:39:26.088375Z SAMPLE bytes=3290209929 files=445 segs=74
+Shell: PROBE 2026-12-28T09:39:31.099772Z SAMPLE bytes=4025011229 files=447 segs=74
+Shell: PROBE 2026-12-28T09:39:36.079729Z SAMPLE bytes=2741823953 files=436 segs=72
+Shell: PROBE 2026-12-28T09:39:41.083638Z SAMPLE bytes=3804167190 files=458 segs=76
+Shell: PROBE 2026-12-28T09:39:46.078515Z SAMPLE bytes=2786770740 files=446 segs=74
+Shell: PROBE 2026-12-28T09:39:51.079574Z SAMPLE bytes=3451250568 files=449 segs=74
+Shell: PROBE 2026-12-28T09:39:56.083423Z SAMPLE bytes=2998954910 files=462 segs=77
+Shell: PROBE 2026-12-28T09:40:01.079386Z SAMPLE bytes=3077396978 files=466 segs=77
+Shell: PROBE 2026-12-28T09:40:06.078566Z SAMPLE bytes=3946127743 files=468 segs=77
+Shell: PROBE 2026-12-28T09:40:09.759085Z COMMIT 4 at book 1829 bytes=3168311688 files=474 segs=79
+Shell: PROBE 2026-12-28T09:40:11.082608Z SAMPLE bytes=3322609078 files=474 segs=79
+Shell: PROBE 2026-12-28T09:40:16.089117Z SAMPLE bytes=3433821068 files=479 segs=79
+Shell: PROBE 2026-12-28T09:40:21.083053Z SAMPLE bytes=4300692444 files=500 segs=83
+Shell: PROBE 2026-12-28T09:40:26.077507Z SAMPLE bytes=2962338566 files=482 segs=80
+Shell: PROBE 2026-12-28T09:40:28.134943Z book 2000/3378 0:06:37.062797
+Shell: PROBE 2026-12-28T09:40:31.083076Z SAMPLE bytes=3108360275 files=485 segs=80
+Shell: PROBE 2026-12-28T09:40:36.081286Z SAMPLE bytes=4327705213 files=506 segs=84
+Shell: PROBE 2026-12-28T09:40:41.248647Z SAMPLE bytes=4773757020 files=506 segs=84
+Shell: PROBE 2026-12-28T09:40:46.076980Z SAMPLE bytes=3928683395 files=502 segs=83
+Shell: PROBE 2026-12-28T09:40:51.075851Z SAMPLE bytes=4430619984 files=506 segs=83
+Shell: PROBE 2026-12-28T09:40:56.078546Z SAMPLE bytes=3113809192 files=510 segs=85
+Shell: PROBE 2026-12-28T09:41:01.089947Z SAMPLE bytes=3857624430 files=521 segs=86
+Shell: PROBE 2026-12-28T09:41:06.090358Z SAMPLE bytes=4689639355 files=542 segs=90
+Shell: PROBE 2026-12-28T09:41:11.119206Z SAMPLE bytes=3775816670 files=528 segs=88
+Shell: PROBE 2026-12-28T09:41:16.087279Z SAMPLE bytes=3770846631 files=532 segs=88
+Shell: PROBE 2026-12-28T09:41:21.080669Z SAMPLE bytes=4648262404 files=554 segs=92
+Shell: PROBE 2026-12-28T09:41:26.080264Z SAMPLE bytes=5010099848 files=546 segs=91
+Shell: PROBE 2026-12-28T09:41:31.094087Z SAMPLE bytes=3852412169 files=544 segs=90
+Shell: PROBE 2026-12-28T09:41:36.142541Z SAMPLE bytes=4809131041 files=566 segs=94
+Shell: PROBE 2026-12-28T09:41:41.080591Z SAMPLE bytes=4526233018 files=559 segs=93
+Shell: PROBE 2026-12-28T09:41:46.083950Z SAMPLE bytes=4786375211 files=565 segs=94
+Shell: PROBE 2026-12-28T09:41:46.676233Z COMMIT 5 at book 2258 bytes=3799165867 files=566 segs=95
+Shell: PROBE 2026-12-28T09:41:46.991115Z book 2500/3378 0:07:55.918986
+Shell: PROBE 2026-12-28T09:41:51.077719Z SAMPLE bytes=4391389831 files=570 segs=95
+Shell: PROBE 2026-12-28T09:41:56.077155Z SAMPLE bytes=4833199042 files=571 segs=95
+Shell: PROBE 2026-12-28T09:42:01.101482Z SAMPLE bytes=5494375519 files=590 segs=99
+Shell: PROBE 2026-12-28T09:42:06.083471Z SAMPLE bytes=4143172696 files=578 segs=97
+Shell: PROBE 2026-12-28T09:42:11.096023Z SAMPLE bytes=4775783720 files=581 segs=97
+Shell: PROBE 2026-12-28T09:42:16.090281Z SAMPLE bytes=4825222337 files=585 segs=97
+Shell: PROBE 2026-12-28T09:42:21.080502Z SAMPLE bytes=5794783535 files=606 segs=101
+Shell: PROBE 2026-12-28T09:42:26.104163Z SAMPLE bytes=5542287924 files=592 segs=99
+Shell: PROBE 2026-12-28T09:42:31.083916Z SAMPLE bytes=5485906264 files=595 segs=99
+Shell: PROBE 2026-12-28T09:42:36.159304Z SAMPLE bytes=6247405194 files=604 segs=100
+Shell: PROBE 2026-12-28T09:42:41.088108Z SAMPLE bytes=6277781807 files=616 segs=103
+Shell: PROBE 2026-12-28T09:42:46.077012Z SAMPLE bytes=5944131759 files=606 segs=101
+Shell: PROBE 2026-12-28T09:42:51.088056Z SAMPLE bytes=4801827439 files=601 segs=100
+Shell: PROBE 2026-12-28T09:42:56.096225Z SAMPLE bytes=5610139105 files=624 segs=104
+Shell: PROBE 2026-12-28T09:43:01.088119Z SAMPLE bytes=4464866159 files=611 segs=102
+Shell: PROBE 2026-12-28T09:43:06.084558Z SAMPLE bytes=4586450100 files=607 segs=101
+Shell: PROBE 2026-12-28T09:43:11.085215Z SAMPLE bytes=5309625069 files=613 segs=102
+Shell: PROBE 2026-12-28T09:43:16.095977Z SAMPLE bytes=5803092696 files=636 segs=106
+Shell: PROBE 2026-12-28T09:43:21.092211Z SAMPLE bytes=6644060751 files=638 segs=106
+Shell: PROBE 2026-12-28T09:43:25.940196Z COMMIT 6 at book 2931 bytes=4710439200 files=624 segs=104
+Shell: PROBE 2026-12-28T09:43:26.084539Z SAMPLE bytes=4729244153 files=624 segs=104
+Shell: PROBE 2026-12-28T09:43:31.092791Z SAMPLE bytes=5342226027 files=625 segs=104
+Shell: PROBE 2026-12-28T09:43:36.080785Z SAMPLE bytes=6576803575 files=637 segs=105
+Shell: PROBE 2026-12-28T09:43:41.085121Z SAMPLE bytes=7474737523 files=656 segs=109
+Shell: PROBE 2026-12-28T09:43:46.082264Z SAMPLE bytes=7047459191 files=651 segs=110
+Shell: PROBE 2026-12-28T09:43:50.216180Z book 3000/3378 0:09:59.144051
+Shell: PROBE 2026-12-28T09:43:51.090292Z SAMPLE bytes=4373732328 files=640 segs=106
+Shell: PROBE 2026-12-28T09:43:56.114017Z SAMPLE bytes=5250001887 files=662 segs=110
+Shell: PROBE 2026-12-28T09:44:01.249707Z SAMPLE bytes=6113629571 files=671 segs=111
+Shell: PROBE 2026-12-28T09:44:05.216139Z COMMIT final 7 bytes=3861124386 files=588 segs=98 0:10:14.143993
+Shell: PROBE 2026-12-28T09:44:06.080971Z SAMPLE bytes=3938099254 files=588 segs=98
+Shell: PROBE 2026-12-28T09:44:11.078948Z SAMPLE bytes=4457057662 files=592 segs=98
+Shell: PROBE 2026-12-28T09:44:16.081031Z SAMPLE bytes=5852030758 files=594 segs=98
+Shell: PROBE 2026-12-28T09:44:21.077079Z SAMPLE bytes=6260810355 files=594 segs=98
+Shell: PROBE 2026-12-28T09:44:26.076698Z SAMPLE bytes=6362322921 files=595 segs=98
+Shell: PROBE 2026-12-28T09:44:31.078549Z SAMPLE bytes=7097635695 files=596 segs=98
+Shell: PROBE 2026-12-28T09:44:36.077492Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:44:41.076793Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:44:46.076956Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:44:51.077120Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:44:56.076757Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:01.077190Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:06.077960Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:11.077740Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:16.078267Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:21.077820Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:26.077866Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:31.077733Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:36.078374Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:41.077812Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:46.078454Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:51.077534Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:45:56.077369Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:46:01.083375Z SAMPLE bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:46:05.249104Z SETTLED after first bytes=7350231878 files=596 segs=98
+Shell: PROBE 2026-12-28T09:46:05.333256Z CLOSED bytes=7350231878 files=596 segs=98
+[GenerationCache] Loaded generations for 0 books (+0 user books)
+[BookFacetMetadataCache] Loaded authors for 0 books, 0 base books
+Shell: PROBE 2026-12-28T09:46:06.105002Z SAMPLE bytes=5133502717 files=593 segs=98
+Shell: PROBE 2026-12-28T09:46:06.818594Z REOPENED bytes=3138389499 files=574 segs=94
+Shell: PROBE 2026-12-28T09:46:11.078952Z SAMPLE bytes=3188294209 files=578 segs=95
+Shell: PROBE 2026-12-28T09:46:16.079515Z SAMPLE bytes=3316130791 files=578 segs=95
+Shell: PROBE 2026-12-28T09:46:21.131720Z SAMPLE bytes=3419395797 files=578 segs=95
+Shell: PROBE 2026-12-28T09:46:26.077242Z SAMPLE bytes=3526349672 files=578 segs=95
+Shell: PROBE 2026-12-28T09:46:31.077304Z SAMPLE bytes=3614842879 files=578 segs=95
+Shell: PROBE 2026-12-28T09:46:36.077404Z SAMPLE bytes=3707338136 files=578 segs=95
+Shell: PROBE 2026-12-28T09:46:41.077360Z SAMPLE bytes=3816561504 files=578 segs=95
+Shell: PROBE 2026-12-28T09:46:46.078738Z SAMPLE bytes=3913669202 files=578 segs=95
+Shell: PROBE 2026-12-28T09:46:51.079257Z SAMPLE bytes=4013766601 files=578 segs=95
+Shell: PROBE 2026-12-28T09:46:56.079261Z SAMPLE bytes=4119431313 files=578 segs=95
+Shell: PROBE 2026-12-28T09:47:01.078882Z SAMPLE bytes=4209160399 files=579 segs=95
+Shell: PROBE 2026-12-28T09:47:06.077860Z SAMPLE bytes=4723671539 files=580 segs=95
+Shell: PROBE 2026-12-28T09:47:11.078698Z SAMPLE bytes=5497893903 files=580 segs=95
+Shell: PROBE 2026-12-28T09:47:16.076898Z SAMPLE bytes=5958746674 files=550 segs=95
+Shell: PROBE 2026-12-28T09:47:21.073585Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:47:26.072868Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:47:31.072766Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:47:36.072705Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:47:41.072782Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:47:46.072752Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:47:51.072858Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:47:56.072780Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:48:01.073015Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:48:06.072609Z SAMPLE bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:48:06.844100Z SETTLED after reopen bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:48:06.844961Z RUN changed books=21 start bytes=3074628157 files=15 segs=1
+Shell: PROBE 2026-12-28T09:48:10.129799Z COMMIT final 8 bytes=3090726298 files=22 segs=2 0:00:03.285167
+Shell: PROBE 2026-12-28T09:48:11.073046Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:48:16.072892Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:48:21.072815Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:48:26.076415Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:48:31.074334Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:48:36.073031Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:48:41.072780Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:48:46.073121Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:48:51.072870Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:48:56.072812Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:01.072960Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:06.073002Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:11.072783Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:16.072749Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:21.072866Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:26.072760Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:31.072775Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:36.072711Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:41.072956Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:46.072747Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:51.073006Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:49:56.072844Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:50:01.072996Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:50:06.073023Z SAMPLE bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:50:10.159896Z SETTLED after changed bytes=3090726298 files=22 segs=2
+Shell: PROBE 2026-12-28T09:50:11.072449Z SAMPLE bytes=3099619942 files=28 segs=3
+Shell: PROBE 2026-12-28T09:50:11.406701Z REOPENED2 bytes=3101479076 files=28 segs=3
+Shell: PROBE 2026-12-28T09:50:16.072864Z SAMPLE bytes=3202225593 files=28 segs=3
+Shell: PROBE 2026-12-28T09:50:21.072583Z SAMPLE bytes=3365268630 files=28 segs=3
+Shell: PROBE 2026-12-28T09:50:26.072758Z SAMPLE bytes=3525824408 files=28 segs=3
+Shell: PROBE 2026-12-28T09:50:31.072897Z SAMPLE bytes=3675742885 files=28 segs=3
+Shell: PROBE 2026-12-28T09:50:36.072666Z SAMPLE bytes=3839008430 files=28 segs=3
+Shell: PROBE 2026-12-28T09:50:41.072649Z SAMPLE bytes=4005178813 files=28 segs=3
+Shell: PROBE 2026-12-28T09:50:46.072728Z SAMPLE bytes=4161443311 files=29 segs=3
+Shell: PROBE 2026-12-28T09:50:51.073008Z SAMPLE bytes=4690255614 files=30 segs=3
+Shell: PROBE 2026-12-28T09:50:56.072698Z SAMPLE bytes=5506973514 files=30 segs=3
+Shell: PROBE 2026-12-28T09:51:01.072799Z SAMPLE bytes=3077607411 files=19 segs=3
+Shell: PROBE 2026-12-28T09:51:06.073423Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:11.072628Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:16.072523Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:21.072720Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:26.072782Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:31.072698Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:36.072784Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:41.072644Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:46.072806Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:51.072792Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:51:56.072587Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:52:01.072571Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:52:06.072834Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:52:11.072635Z SAMPLE bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:52:11.431712Z SETTLED after reopen2 bytes=3074577320 files=15 segs=1
+Shell: PROBE 2026-12-28T09:52:11.638323Z search hits 1000
+Shell: PROBE 2026-12-28T09:52:11.638840Z END bytes=3074577320 files=15 segs=1
+18:21 +1: (tearDownAll)
+18:22 +1: All tests passed!
