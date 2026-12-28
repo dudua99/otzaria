@@ -1,8 +1,8 @@
-## pdf_book/, bookmarks/, tzurat_hadaf/
+## pdf_book/, bookmarks/, tzurat_hadaf/, history/
 ## מה השתנה
-סקירה של קובצי בדיקה בתיקיות `test/pdf_book/`, `test/bookmarks/`, `test/book_common/`, `test/book_aliases/`, `test/printing/` ו-`test/tzurat_hadaf/`: הבדיקות שנוספו ל-dev בארבעה קבצים, קריאה מלאה של 19 קבצים שנוספו בהם בדיקות (כ-400 בדיקות), ועכשיו גם הבדיקות החדשות של קפיצה ב-PDF לפני חישוב הפריסה (`pdf_reader_position_test.dart`, 4) ושל מספר ההפקות בפתיחת חלון ההדפסה (`printing_screen_open_preview_count_test.dart`, 4). בנוסף נקרא במלואו `pdf_book_bloc_test.dart` (84 בדיקות), שעד עכשיו לא נבדק כי PR פתוח נגע בו. השינוי נוגע בשבעה קובצי בדיקה:
+סקירה של קובצי בדיקה בתיקיות `test/pdf_book/`, `test/bookmarks/`, `test/book_common/`, `test/book_aliases/`, `test/printing/` ו-`test/tzurat_hadaf/`: הבדיקות שנוספו ל-dev בארבעה קבצים, קריאה מלאה של 19 קבצים שנוספו בהם בדיקות (כ-400 בדיקות), ועכשיו גם הבדיקות החדשות של קפיצה ב-PDF לפני חישוב הפריסה (`pdf_reader_position_test.dart`, 4) ושל מספר ההפקות בפתיחת חלון ההדפסה (`printing_screen_open_preview_count_test.dart`, 4). בנוסף נקרא במלואו `pdf_book_bloc_test.dart` (84 בדיקות), שעד עכשיו לא נבדק כי PR פתוח נגע בו, ואחרי מעבר הספרייה, האיתור והחיפוש לחלוניות צד נקראו שוב 11 קובצי הבדיקה של סימניות, היסטוריה ו-`book_common` ששונו בו (כולל `history_time_test.dart` החדש). השינוי נוגע בשמונה קובצי בדיקה:
 - 8 בדיקות הוסרו כי בדיקות אחרות מריצות את אותו קוד באותו קלט, עם טענות שוות או חזקות יותר, ובדיקה אחת הוסרה כי בדקה רק את מה שהבדיקה עצמה העבירה (בכל אחת הורצה מוטציה בקוד, והבדיקות שנשארו נכשלות).
-- 6 בדיקות חוזקו: הן בדקו תוצאה שלא הייתה משתנה גם כשההתנהגות נשברת.
+- 7 בדיקות חוזקו: הן בדקו תוצאה שלא הייתה משתנה גם כשההתנהגות נשברת.
 - 2 זוגות של בדיקות על אותו קלט אוחדו, כל זוג לבדיקה אחת עם כל הטענות של שתיהן.
 
 באף אחת מהבדיקות שהוסרו אין תג issue.
@@ -26,27 +26,30 @@
 | 15 | `7d1708ae2` | `test/pdf_book/pdf_book_bloc_test.dart:780` «ToggleRightPane סוגר חלונית» | `PdfBookBloc._onToggleRightPane` (`pdf_book_bloc.dart:681`), מ-`_setRightPaneVisibility` (`pdf_book_screen.dart:507`) | מחלונית פתוחה עם `show: false` — גם היפוך נותן `false` | אין | חוזקה: לולאה גם על חלונית שכבר סגורה (נשארת סגורה). מוטציה: `event.show ?? !current.showRightPane` ← `!current.showRightPane` — הישנה עוברת, החדשה נכשלת (פתוחה=false) |
 | 16 | `7d1708ae2` | `test/pdf_book/pdf_book_bloc_test.dart:1414` «close() בזמן שפס הזום פעיל לא קורס» | `PdfBookBloc.close` (`pdf_book_bloc.dart:154`) וטיימר הסתרת פס הזום (`:641`, 2 שניות), שמופעל מ-`pdf_book_screen.dart:4490` | בדקה רק `bloc.isClosed` מיד אחרי הסגירה — לפני שהטיימר יורה, כך שטיימר שלא בוטל לא נתפס בה | אין | חוזקה: ממתינה 2.2 שניות אחרי הסגירה ובודקת שהמצב לא השתנה. מוטציה: הסרת `_zoomBarTimer?.cancel()` מ-`close()` — הישנה עוברת, החדשה נכשלת |
 | 17 | `8e6ba42bf` | `test/pdf_book/pdf_book_bloc_test.dart:150` «המצב הראשוני מכיל את הספר הנכון» | הבנאי של `PdfBookBloc` (`pdf_book_bloc.dart:77`) מעביר את `initialState` כמו שהוא (`super(initialState)`) | בודקת רק את ה-`PdfBookInitial` שהבדיקה עצמה העבירה לבנאי | `pdf_book_bloc_test.dart:168` (הבדיקה המאוחדת בשורה 12, שם הספר במצב השגיאה); `pdf_book_load_diagnostics_test.dart` «קובץ חסר: נרשם כשל וניסיון פתיחה שנכשל» | הוסרה — לא בודקת דבר. מוטציה: הבנאי מחליף את ספר המצב ההתחלתי בספר בלי כותרת — שתי המקבילות נכשלות. «המצב הראשוני שומר את מספר העמוד ההתחלתי» נשארה: מוטציה `initialPageNumber` ← 1 נתפסת רק בה |
+| 18 | `50a48fc51` | `test/history/history_time_test.dart:14` — «השבוע האחרון — יום בשבוע» | `historyTimeLabel` (`lib/history/view/history_time.dart:15`), נקרא מחלונית ההיסטוריה (`history_screen.dart:450`) לשעה / יום / תאריך בכל שורה | הקבוצה הקודמת בדקה שאתמול מקבל שעה, אבל אף קלט לא בדק את הצד השני של הגבול — ששלשום כבר מקבל יום בשבוע — ולכן הזזת הגבול ביום לא נתפסה (בגבול של השבוע יש קלט משני הצדדים: 19.12 ו-18.12) | אין (זה קובץ הבדיקה היחיד של הפונקציה) | חוזקה: נוסף שלשום 23:59 ← `'יום ד׳'`. מוטציה: ‎`-1` ← ‎`-2` ב-`history_time.dart:20` (שלשום מוצג כשעה) — הבדיקה הישנה עוברת, החדשה נכשלת (`'23:59'`) |
 
 ### מה נשאר ולמה (דוגמאות)
 - `pdf_shaped_font_test.dart:85`, `fixed_page_presentation_test.dart:222`/`:234`, `talmud_daf_availability_test.dart:209` — כל אחת הבדיקה היחידה של המסלול שלה.
 - `talmud_daf_index_map_test.dart` «15 and 16 are written טו / טז» — בדיקת הסבב (stem ↔ תווית) לבדה מקבלת כל כתיב עקבי; רק זו בודקת את הכתיב.
 - `pdf_reader_position_test.dart` «קפיצה אחרי חישוב הפריסה גוברת על עמוד הפתיחה» והמקרים שבשורה 11 — כל אחד נכשל במוטציה משלו (קפיצה שאינה ממתינה כשעמוד הצופה עוד לא נקבע; ניווט שאינו מבטל קפיצה ממתינה; `onDocumentChanged` שמתעלם מהקפיצה).
 - `printing_screen_open_preview_count_test.dart` (4) — כל מקרה נכשל לבדו במוטציה משלו: רענון גם כשהפלט לא השתנה; התעלמות מהמכסות בהחלטה לרענן (שני מקרים); רענון לפני שהתצוגה החלה (ממתין לטיימר); מפתח מכסה לפי כותרת במקום זהות הספר.
+- קובצי הסימניות וההיסטוריה ששונו במעבר לחלוניות צד (`bookmark_delete_affordance_test`, `bookmark_screen_group_only_test`, `bookmark_screen_workspace_filter_test`, `book_bookmark_last_position_test`, `history_screen_test`, `history_location_display_test`, `history_search_display_test`, `commentators_tab_top_bar_test`) — עודכנו לממשק החדש בלי לאבד טענה (אישור בתוך החלונית ולא בדיאלוג, ספירת קריאות מדויקת אחרי `pumpAndSettle`, לחיצה אמיתית על «ערוך תיאור» במקום קריאה ישירה ל-`onEdit`).
 - `pdf_book_full_journey_test.dart` «ניווט קדימה ואחורה» — הבדיקה היחידה של `NavigateToPreviousTab`/`NavigateToNextTab` (קיצורי המקלדת ב-`keyboard_shortcuts.dart:747`).
 
 ## קוד מת (לא שונה ב-PR הזה)
 - `PdfBookInitial.initialPageNumber` (`lib/pdf_book/bloc/pdf_book_state.dart:46`): נקבע ב-`pdf_book_screen.dart:690` ומועתק ב-`pdf_book_bloc.dart:596` כשמשנים תצוגה לפני הטעינה, אבל אף קוד לא קורא אותו — הקורא לוקח את עמוד הפתיחה מ-`widget.tab.pageNumber` (`pdf_book_screen.dart:659`). הבדיקה היחידה שלו: `pdf_book_bloc_test.dart` «המצב הראשוני שומר את מספר העמוד ההתחלתי».
 
 ## בדיקות
-- `test/pdf_book/`, `test/bookmarks/` ו-`test/tzurat_hadaf/` יחד, Flutter 3.50.1 על Linux, בסיס upstream/dev ‏`e34af2750` מול הענף (אחרי מיזוג dev והשינויים ב-`pdf_book_bloc_test.dart`):
-  - בסיס: 2122 עברו, 9 דולגו, 0 נכשלו.
-  - ענף: 2112 עברו, 9 דולגו, 0 נכשלו.
-  - ההפרש (‎-10): תשע הבדיקות שהוסרו, ועוד שתי בדיקות שנעלמו באיחוד שני הזוגות, פחות מקרה אחד שנוסף בלולאה של «ToggleRightPane סוגר חלונית» (חלונית פתוחה/סגורה).
+- `test/pdf_book/`, `test/bookmarks/`, `test/tzurat_hadaf/` ו-`test/history/` יחד, Flutter 3.50.1 על Linux, בסיס upstream/dev ‏`6e2933a3e` מול הענף (אחרי מיזוג dev):
+  - בסיס: 2313 עברו, 9 דולגו, 0 נכשלו.
+  - ענף: 2303 עברו, 9 דולגו, 0 נכשלו.
+  - ההפרש (‎-10): תשע הבדיקות שהוסרו, ועוד שתי בדיקות שנעלמו באיחוד שני הזוגות, פחות מקרה אחד שנוסף בלולאה של «ToggleRightPane סוגר חלונית» (חלונית פתוחה/סגורה). החיזוק ב-`history_time_test.dart` מוסיף טענה ולא בדיקה.
 - כיסוי (`--coverage` על שלוש התיקיות, בסיס `29ee380c6` מול הענף לפני `pdf_book_bloc_test.dart`): 0 שורות אבדו ב-`pdf_scrollbar.dart`, `bookmark_bloc.dart`, `pdf_tab.dart` ו-`pdf_book_bloc.dart`. ב-`tabs_bloc.dart` (60 שורות) וב-`tabs_event.dart` (2) שורות שבתיקיות האלה רק בדיקות הטאבים שהוסרו (שורות 2–3) הריצו — כל 62 השורות מכוסות בהרצת `test/tabs/bloc/` ו-`reading_snapshot_test.dart`, שם נמצאות הבדיקות המקבילות.
 - `pdf_book_bloc_test.dart` עם `--coverage`, הקובץ מ-dev מול הקובץ בענף: אותן 392 שורות מכוסות ב-`pdf_book_bloc.dart`, אף שורה לא אבדה.
 - `pdf_commentary_lazy_list_test.dart` עם `--coverage`, לפני ואחרי החיזוק: אותן שורות מכוסות (`context_menu_utils.dart` 50, `error_report_dialog.dart` 22, `pdf_commentary_panel.dart` 730) — הבדיקה הישנה כבר הריצה את המסלול, רק לא בדקה אותו.
+- `test/history/` עם `--coverage`, בסיס `6e2933a3e` מול הענף: 191 = 191 בדיקות; `history_time.dart` ‏11/12 שורות בשניהם. ההבדל היחיד בכל הקבצים: `error_log_file.dart:202` (ההמתנה ב-`flushPending` רצה רק כשכתיבת רקע עוד לא הסתיימה — תלוי תזמון, לא בדיקה שהשתנתה).
 - כל המוטציות בטבלה הורצו בעותק נפרד של הקוד.
-- `dart analyze` ו-`dart format --output=none --set-exit-if-changed` על שבעת הקבצים: נקי.
-- `git diff --stat upstream/dev...HEAD`: רק שבעת קובצי הבדיקה (85 שורות נוספו, 210 הוסרו); אף אחד מ-56 ה-PR הפתוחים (27.12) לא נוגע בהם.
+- `dart analyze` ו-`dart format --output=none --set-exit-if-changed` על שמונת הקבצים: נקי.
+- `git diff --stat upstream/dev...HEAD`: רק שמונת קובצי הבדיקה (86 שורות נוספו, 210 הוסרו); אף אחד מ-79 ה-PR הפתוחים (28.12) לא נוגע בהם.
 
 <!-- SUITE -->
