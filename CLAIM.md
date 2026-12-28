@@ -10,3 +10,4 @@ next: flutter test -j 1 test/find_ref on branch (/home/user/otzaria) and dev (/h
 progress 2026-12-28T09:30:45Z: test/find_ref branch +1340 ~6 -0; dev(+new test file) +1337 ~6 -3 (=1335 + 2 new pass, 3 new fail). analyze/format/ui_lint clean; merge-tree clean vs dev and PRs 8273 8297 8298 8306 8308 8364. Own edge queries (volume + daf, daf w/o number, daf+amud) OK.
 running: flutter test -j 1 on the 27 non-find_ref test files importing find_ref, branch then base (logs /home/user/rel_*.log, local)
 next: counts, then prbody/8379-qa; plan: READY but Fixes -> Refs #8379 (headline query "ראש בבמ" still needs SeforimAcronymizer data)
+done: prbody/8379-qa  (2026-12-28T09:38:26Z) READY, Fixes->Refs
