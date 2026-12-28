@@ -9,3 +9,4 @@ done so far:
 - failing test b609bf2ca (test/library/view/library_search_results_test.dart, 2 tests #8277) fails on dev 6e2933a3e: ['ספר הפלאה','פלאי הכנסת','פלא יועץ']
 - fix in library_result_filters.dart displayedLibraryResults + helper from PR #8299 in data_repository.dart; file passes 13/13
 next: full test/library + test/data/repository on branch and dev, merge-tree, real shots, prbody
+heartbeat: 2026-12-28T16:26:02Z (loop, building linux app for real shots)
