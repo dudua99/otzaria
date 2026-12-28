@@ -18,3 +18,5 @@ progress 2026-12-28T08:29:30Z:
 - running: flutter test -j 1 test/find_ref test/utils test/migration test/data_providers test/data on branch and base worktree; logs /tmp/suite_{branch,base}.log
 next: compare counts, ui_lint, merge-tree vs open PRs, write prbody/8378-fix
 heartbeat 2026-12-28T08:41:00Z: suites still running (branch +4461 -3, base +4601 -3)
+done: prbody/8378-fix eeddfc9 (READY, branch fix/find-ref-thousands-8378 @ 0de2168c2)
+at: 2026-12-28T08:45:14Z
