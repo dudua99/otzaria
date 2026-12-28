@@ -382,5 +382,34 @@ Future<void> main() async {
     final tab = surface.events.whereType<AddTab>().single.tab as SearchingTab;
     expect(tab.searchOptions['עולם_1']?['קידומות דקדוקיות'], isTrue);
     expect(tab.searchOptions['אור_0']?['קידומות דקדוקיות'] ?? false, isFalse);
+
+    // "החלה על כל המילים" מעתיקה את הגדרות המילה לכולן, והנקודה נעלמת.
+    await tester.pumpWidget(const SizedBox.shrink());
+    final applied = _Surface();
+    await applied.pump(
+      tester,
+      request: const SearchPanelRequest(initialSearchMode: SearchMode.advanced),
+    );
+    await tester.enterText(_query, 'אור עולם');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(second);
+    await tester.tap(second);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(chip);
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    expect(dot, findsOneWidget);
+    final applyAll = find.text('החלה על כל המילים');
+    await tester.ensureVisible(applyAll);
+    await tester.tap(applyAll);
+    await tester.pumpAndSettle();
+    expect(dot, findsNothing);
+    expect(applyAll, findsNothing);
+    await tester.tap(_submit);
+    await tester.pumpAndSettle();
+    final all = applied.events.whereType<AddTab>().single.tab as SearchingTab;
+    expect(all.useGlobalSearchOptions.value, isTrue);
+    expect(all.globalSearchOptions['קידומות דקדוקיות'], isTrue);
+    expect(all.searchOptions, isEmpty);
   }, skip: !engineReady);
 }
