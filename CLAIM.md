@@ -7,3 +7,7 @@ wip: wip/fix-8027u (base = PR branch feat/notes-screen-full-width-7982 @ f854917
 done so far: read PR #8027 diff, ItemsListView (bookmarks/history), NoteTile. Flutter 3.50.1 at ~/sdk/flutter.
 plan: notes screen grid -> full-width grouped rows like bookmarks/history (shared header + row frame extracted from ItemsListView); actions in one trailing row in NoteTile order (edit, open/reposition, delete, open/close).
 next: implement, tests, real shots before(PR head)/after + bookmarks screen for comparison
+progress 2026-12-28T08:36:35Z:
+wip: wip/fix-8027u 26a40df0d (3 commits on top of PR head f854917a4: test, shared parts refactor, notes rows)
+done so far: notes screen tests 33/33 pass on wip. apt CI deps installed; v41 library downloading to ~/dl.
+next: verify new tests fail on f854917a4; related suites branch vs PR head; ui_lint; merge-tree; real shots (before=f854917a4 PR head, after=wip, + bookmarks screen)
