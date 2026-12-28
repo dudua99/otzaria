@@ -413,3 +413,5 @@ test/navigation/find_ref_selection_keep_test.dart | kept | T2 28.12 full read on
 ## RUN T3 28.12 19:20Z (helping) — upstream/dev 6e2933a3e → aec3621e8 (#8334, only test/workspaces/workspaces_view_test.dart). Claim + result in one.
 test/workspaces/workspaces_view_test.dart | kept | T3 28.12 diff re-read on dev aec3621e8 (22 pass): rename test now a Windows+Android variant — search field focused on Windows only, hover to show row buttons, asserts hasPrimaryFocus on the rename field + search unfocused + full selection (stronger than before); searchFocus helper moved to top level (same body, used by the desktop group). Mutation compact_row_edit.dart:29 requestFocus removed → both variants + #7245 fail. Note for the coordinator: the test name no longer carries "#6993" (tag only in the comment above it) — upstream's change, not ours.
 No commits.
+
+CLAIM T3 28.12 22:35Z (dev 0f9235cde, #8239): test/settings/panels/semantic_data_panel_offline_test.dart (new) — auditing now
