@@ -374,3 +374,6 @@ test/widgets/smart_text/render_settings_test.dart | kept | T3 27.12 diff re-read
 test/widgets/smart_text/text_renderer_service_test.dart | kept | T3 27.12 diff re-read (import only)
 
 ## RUN T1 28.12 16:20Z (helping) — upstream/dev 68c5cad04 → 6e2933a3e. CLAIM: re-read of the 3 ta3 files changed by it (tour/tour_cubit_test, widgets/lists/items_list_view_test, widgets/short_window_state_screens_test). Changes → NEW group test/audit-ta3e.
+test/widgets/lists/items_list_view_test.dart | batch ta3e-1 (REMOVE-DUP x1 ':245 groupKeyBuilder מקבץ פריטים מעורבבים לפי מפתח' — same interleaved input + expectGrouped as :279 'groupTitleBuilder שמחזיר null לא מציג כותרת' (which also asserts no headers); grouping in _buildDisplayRows does not depend on groupTitleBuilder; mutation items_list_view.dart:290 if(true) → :279, :262 + 3 flexible-search cases fail; commit 36c618ddb on NEW group test/audit-ta3e) | rest re-read after rewrite (cards → CompactListHeader groups), kept
+test/tour/tour_cubit_test.dart | kept | diff re-read (bookCard spotlight rect case dropped upstream with the grid card)
+test/widgets/short_window_state_screens_test.dart | kept | diff re-read (LibraryEmptyStateWidget group dropped with the widget; tools empty state cases unchanged)
