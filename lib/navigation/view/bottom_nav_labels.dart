@@ -58,6 +58,18 @@ abstract final class BottomNavLabels {
       ? NavigationDestinationLabelBehavior.alwaysShow
       : NavigationDestinationLabelBehavior.onlyShowSelected;
 
+  /// סגנון התווית כמו ש־NavigationBar פותר אותו: מערכת הנושא של הסרגל, ואם
+  /// אין — labelMedium (ברירת המחדל של M3). יעד נבחר ויעד שלא נבחר נמדדים
+  /// שניהם, למקרה שהמשקל שונה ביניהם.
+  static List<TextStyle?> _labelStyles(BuildContext context) {
+    final themed = NavigationBarTheme.of(context).labelTextStyle;
+    final fallback = Theme.of(context).textTheme.labelMedium;
+    return [
+      themed?.resolve(const {WidgetState.selected}) ?? fallback,
+      themed?.resolve(const {}) ?? fallback,
+    ];
+  }
+
   /// יעד שהתווית שלו תמיד בשורה אחת, ותווית ארוכה נקטעת בשלוש נקודות.
   ///
   /// NavigationBar מצייר את התווית ב־Text בלי maxLines: תווית שלא נכנסת
@@ -70,16 +82,4 @@ abstract final class BottomNavLabels {
     overflow: TextOverflow.ellipsis,
     child: destination,
   );
-
-  /// סגנון התווית כמו ש־NavigationBar פותר אותו: מערכת הנושא של הסרגל, ואם
-  /// אין — labelMedium (ברירת המחדל של M3). יעד נבחר ויעד שלא נבחר נמדדים
-  /// שניהם, למקרה שהמשקל שונה ביניהם.
-  static List<TextStyle?> _labelStyles(BuildContext context) {
-    final themed = NavigationBarTheme.of(context).labelTextStyle;
-    final fallback = Theme.of(context).textTheme.labelMedium;
-    return [
-      themed?.resolve(const {WidgetState.selected}) ?? fallback,
-      themed?.resolve(const {}) ?? fallback,
-    ];
-  }
 }
