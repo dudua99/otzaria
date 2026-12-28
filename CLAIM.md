@@ -11,3 +11,4 @@ done so far:
 - failing test test/tools/calendar/widgets/calendar_times_footer_test.dart (3 tests fail on PR head 44132a72a)
 - fix in calendar_times_panel.dart (LayoutBuilder: bounded -> Expanded(scroll) + footer; unbounded -> as before), test/tools/calendar 796 pass 12 skip
 next: base run, analyze/ui_lint, merge-tree, squash test commits onto PR branch, real shots (notes/linuxshots/SHOTS.md), prbody
+heartbeat: 2026-12-28T11:29:27Z (loop, real shots build)
