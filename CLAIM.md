@@ -562,3 +562,8 @@ Audit: #8282 added cases in ta6 (4 search files) and ta10 (2 shamor_zachor files
 Group branches test/audit-ta6 / ta7 / ta10 / ta10b / ta10c: merge-tree with 16ebf775f clean. New open PRs #8358 (engine v0.3.5: app_seforim_db_test, library_index_life_test) #8361 (search_dialog_scope_lazy_test) #8362 (CI) — none touches a group-branch file.
 Note: `git fetch upstream dev` in this clone kept returning a stale 2025 ref; `git fetch https://github.com/Otzaria/otzaria.git refs/heads/dev` + update-ref worked.
 prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
+
+## RUN T2 28.12 00:47Z (upstream/dev 68c5cad04 — unchanged since T1 00:21Z; its only test/ changes (#8361, engine v0.3.5) are in ta6 and T1 already read them, all kept; blockers #7669 #8224 #3036 #8114 #8313 #8079 #8342 still not in dev)
+Port: nothing. QA: nothing open (every READY -g-fix has a READY -g-qa; ta4e-g NOT READY (T1); ta7-g IN PROGRESS). Audit: nothing new in ta6/ta7/ta10. No QUEUE CLOSE line.
+test/audit-ta6 / ta7 / ta10 / ta10b / ta10c: merge-tree with 68c5cad04 clean. New PRs #8364 (plugins/bridge, find_ref tests), #8368, #8369 (deps/CI): none touches a ta6/ta7/ta10 file or a group-branch file.
+prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
