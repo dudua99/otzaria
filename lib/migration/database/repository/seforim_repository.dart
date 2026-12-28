@@ -2332,16 +2332,24 @@ extension BookAcronymRepository on SeforimRepository {
     // כמו ב-AltToc ([altTocFlatMatchesAll], #4895): כתיב מלא/חסר ("ריבית" ←
     // "רבית") רק כשהכתיב שבשאילתה לא השלים את ההפניה — "דינים" שקיים נשאר.
     final spelled = _tocSpellingVariants(cache, queryTokens);
-    if (spelled == null) return exact;
-    final variant = await _getTocEntriesForQuery(
-      bookId,
-      bookTitle,
-      cache,
-      spelled,
-    );
-    return variant.any((entry) => entry['partialMatch'] != true)
-        ? variant
-        : exact;
+    // מספר מעל אלף בכתיב שבכותרות הספר ("אלף כה" ← "תתרכה", #8378).
+    for (final variantTokens in [
+      ?spelled,
+      for (final (:tokens, :number) in findRefThousandsSpellings(queryTokens))
+        if (cache.all.any((e) => findRefHeadingHasNumber(e.ownTokens, number)))
+          tokens,
+    ]) {
+      final variant = await _getTocEntriesForQuery(
+        bookId,
+        bookTitle,
+        cache,
+        variantTokens,
+      );
+      if (variant.any((entry) => entry['partialMatch'] != true)) {
+        return variant;
+      }
+    }
+    return exact;
   }
 
   /// מילות הכותרות של כל ספר — נבנות פעם אחת לכל קאש TOC.
