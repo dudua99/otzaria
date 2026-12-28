@@ -439,7 +439,9 @@ void main() {
         matching: find.byType(CompactListRow),
       ),
     );
-    expect(row('ברכות').trailingText, isNotEmpty);
+    // היום ואתמול — שעה, ולא יום בשבוע.
+    expect(row('ברכות').trailingText, '00:00');
+    expect(row('שבת').trailingText, matches(RegExp(r'^\d\d:\d\d$')));
     expect(row('עירובין').trailingText, isNull);
   }, variant: desktop);
 
