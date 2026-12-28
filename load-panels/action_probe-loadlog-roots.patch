@@ -1,0 +1,196 @@
+--- /root/wk/ap_base.dart	2026-12-28 16:52:26.240800652 +0000
++++ /root/wk/ap_now.dart	2026-12-28 16:52:26.240800652 +0000
+@@ -544,6 +544,7 @@
+   final sample = ProbeSample(action.name, phase, repetition);
+   try {
+     probeLog('${action.name}: setup');
++    loadMark('SETUP ${action.name} $phase#$repetition');
+     await action.setup?.call(c);
+     await c.settle(timeout: const Duration(seconds: 8));
+   } catch (e) {
+@@ -553,6 +554,7 @@
+     return sample;
+   }
+   probeLog('${action.name}: act');
++  loadMark('ACT ${action.name} $phase#$repetition');
+ 
+   final frames = _Frames.instance;
+   final lag = _LagSampler();
+@@ -609,6 +611,7 @@
+     watching = false;
+     lag.stop();
+   }
++  loadMark('END ${action.name} $phase#$repetition');
+   final after = ProcSnapshot.take();
+   if (countBuilds) {
+     final timings = FlutterTimeline.debugCollect();
+@@ -631,6 +634,86 @@
+       '${action.name}: built ${sample.rebuilds}: '
+       '${top.map((e) => '${e.key}=${e.value}').join(', ')}',
+     );
++    // Rebuild roots: builds not nested inside another build (the element that
++    // was dirty), with the size and time of the subtree each one built.
++    final blocks = timings.timedBlocks
++        .where((b) => !phaseName.hasMatch(b.name) && b.name != 'Animate')
++        .toList()
++      ..sort((a, b) => a.start != b.start
++          ? a.start.compareTo(b.start)
++          : b.end.compareTo(a.end));
++    final rootCount = <String, int>{};
++    final rootSize = <String, int>{};
++    final rootUs = <String, double>{};
++    final childSize = <String, int>{};
++    final stack = <dynamic>[];
++    final names = <String>[];
++    for (final b in blocks) {
++      while (stack.isNotEmpty && (stack.last.end as double) <= b.start) {
++        stack.removeLast();
++        names.removeLast();
++      }
++      if (stack.isEmpty) {
++        rootCount[b.name] = (rootCount[b.name] ?? 0) + 1;
++        rootUs[b.name] = (rootUs[b.name] ?? 0) + (b.end - b.start);
++        rootSize[b.name] = (rootSize[b.name] ?? 0) + 1;
++      } else {
++        rootSize[names.first] = (rootSize[names.first] ?? 0) + 1;
++        // every ancestor path counts this build in its subtree
++        final full = [...names, b.name];
++        for (var d = 2; d <= full.length && d <= 60; d++) {
++          final pre = full.take(d).join('>');
++          childSize[pre] = (childSize[pre] ?? 0) + 1;
++        }
++      }
++      stack.add(b);
++      names.add(b.name);
++    }
++    // The slowest LAYOUT frames: what was built inside each one.
++    final allBlocks = timings.timedBlocks.toList()
++      ..sort((a, b) => a.start.compareTo(b.start));
++    final layouts = allBlocks.where((b) => b.name == 'LAYOUT (root)' || b.name == 'BUILD').toList()
++      ..sort((a, b) => (b.end - b.start).compareTo(a.end - a.start));
++    for (final f in layouts.take(3)) {
++      final inner = blocks.where((b) => b.start >= f.start && b.end <= f.end).toList();
++      final byType = <String, int>{};
++      final byTypeUs = <String, double>{};
++      for (final b in inner) {
++        byType[b.name] = (byType[b.name] ?? 0) + 1;
++        byTypeUs[b.name] = (byTypeUs[b.name] ?? 0) + (b.end - b.start);
++      }
++      final named = byTypeUs.entries.where((e) => !e.key.startsWith('_')).toList()
++        ..sort((a, b) => b.value.compareTo(a.value));
++      probeLog('${action.name}: frame ${f.name} ${((f.end - f.start) / 1000).toStringAsFixed(1)}ms, ${inner.length} builds; inclusive: '
++          '${named.take(30).map((e) => '${e.key}x${byType[e.key]}=${(e.value / 1000).toStringAsFixed(1)}').join(', ')}');
++    }
++    final roots = rootSize.entries.toList()
++      ..sort((a, b) => b.value.compareTo(a.value));
++    probeLog(
++      '${action.name}: roots: '
++      '${roots.take(20).map((e) => '${e.key}x${rootCount[e.key]}=${e.value}/${((rootUs[e.key] ?? 0) / 1000).toStringAsFixed(1)}ms').join(', ')}',
++    );
++    // Named owners: the deepest non-framework widgets that hold >= 150 builds.
++    final framework = RegExp(r'^(_|Semantics|Listener|MouseRegion|Focus|Actions|Builder|Padding|SizedBox|Center|Align|Container|DecoratedBox|ConstrainedBox|RawGestureDetector|GestureDetector|InkWell|Material|DefaultTextStyle|IconTheme|Text|RichText|Row|Column|Flex|Expanded|Flexible|Stack|Positioned|KeyedSubtree|RepaintBoundary|ValueListenableBuilder|ListenableBuilder|AnimatedBuilder|LayoutBuilder|Consumer|BlocBuilder|BlocListener|Provider|InheritedProvider|MultiBlocListener|Directionality|MediaQuery|Theme|AnimatedTheme|Opacity|Transform|ClipRect|ClipRRect|CustomPaint|Offstage|Visibility|TickerMode|FocusScope|FocusTraversalGroup|Shortcuts|CallbackShortcuts|Tooltip|Overlay|NotificationListener|Scrollable|Viewport|SliverList|IgnorePointer|AbsorbPointer|MetaData|Ink|InkResponse|Icon|ExcludeSemantics|MergeSemantics|BlockSemantics)')
++      ;
++    final owners = childSize.entries
++        .where((e) => e.value >= 150)
++        .map((e) {
++          final parts = e.key.split('>');
++          final named = [for (final x in parts) if (!framework.hasMatch(x)) x];
++          return MapEntry('${parts.length}:${named.length > 4 ? named.sublist(named.length - 4).join('>') : named.join('>')}', e.value);
++        })
++        .toList();
++    final best = <String, int>{};
++    for (final o in owners) {
++      final k = o.key.substring(o.key.indexOf(':') + 1);
++      if ((best[k] ?? 0) < o.value) best[k] = o.value;
++    }
++    final bestList = best.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
++    probeLog(
++      '${action.name}: owners: '
++      '${bestList.take(40).map((e) => '${e.key}=${e.value}').join(' | ')}',
++    );
+   }
+ 
+   final window = frames.all.sublist(firstFrame);
+@@ -790,7 +873,7 @@
+ 
+     await _prepareData();
+     final launchClock = Stopwatch()..start();
+-    app.main(const <String>[]);
++    _instrumented(() => app.main(const <String>[]));
+     final c = ProbeContext(tester);
+     _Frames.instance;
+     await c.waitFor(
+@@ -957,3 +1040,73 @@
+   probeLog('screen texts: ${join(texts)}');
+   probeLog('screen tooltips: ${join(tips)}');
+ }
++
++void loadMark(String text) {
++  final p = Platform.environment['OTZ_LOAD_LOG'];
++  if (p == null) return;
++  File(p).writeAsStringSync(
++    '${DateTime.now().microsecondsSinceEpoch}\tMARK\t$text\n',
++    mode: FileMode.append,
++  );
++}
++
++String _otzStack() => StackTrace.current
++    .toString()
++    .split('\n')
++    .where((l) => l.contains('package:otzaria/'))
++    .take(5)
++    .map((l) => l.replaceAll(RegExp(r'^#\d+\s+'), '').trim())
++    .join(' < ');
++
++void _otzLog(String kind, String what, [String extra = '']) {
++  final p = Platform.environment['OTZ_LOAD_LOG'];
++  if (p == null) return;
++  File(p).writeAsStringSync(
++    '${DateTime.now().microsecondsSinceEpoch}\tmain\t$kind\t0\t0\t$what $extra\t${_otzStack()}\n',
++    mode: FileMode.append,
++  );
++}
++
++final class _LoadIO extends IOOverrides {
++  @override
++  File createFile(String path) {
++    if (path != Platform.environment['OTZ_LOAD_LOG']) _otzLog('file', path);
++    return super.createFile(path);
++  }
++
++  @override
++  Directory createDirectory(String path) {
++    _otzLog('dir', path);
++    return super.createDirectory(path);
++  }
++}
++
++void _instrumented(void Function() body) {
++  if (Platform.environment['OTZ_LOAD_LOG'] == null) return body();
++  IOOverrides.runWithIOOverrides(
++    () => runZoned(
++      body,
++      zoneSpecification: ZoneSpecification(
++        createTimer: (self, parent, zone, duration, f) {
++          if (duration >= const Duration(milliseconds: 200)) {
++            _otzLog('timer', '${duration.inMilliseconds}ms');
++          }
++          return parent.createTimer(zone, duration, f);
++        },
++        createPeriodicTimer: (self, parent, zone, period, f) {
++          _otzLog('periodic', '${period.inMilliseconds}ms');
++          final origin = _otzStack();
++          return parent.createPeriodicTimer(zone, period, (t) {
++            final p = Platform.environment['OTZ_LOAD_LOG']!;
++            File(p).writeAsStringSync(
++              '${DateTime.now().microsecondsSinceEpoch}\tmain\ttick\t0\t0\t${period.inMilliseconds}ms\t$origin\n',
++              mode: FileMode.append,
++            );
++            f(t);
++          });
++        },
++      ),
++    ),
++    _LoadIO(),
++  );
++}
