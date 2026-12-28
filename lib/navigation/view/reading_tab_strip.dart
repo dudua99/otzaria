@@ -11,7 +11,6 @@ import 'package:otzaria/core/windowing/external_tab_drag.dart';
 import 'package:otzaria/core/windowing/tab_drag_preview.dart';
 import 'package:otzaria/navigation/view/tab_thumbnail_tooltip.dart';
 import 'package:otzaria/navigation/view/tab_visuals.dart';
-import 'package:otzaria/settings/l10n/settings_text.dart';
 import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/view/pane_drop_target.dart';
 import 'package:otzaria/theme/app_shadows.dart';
@@ -1026,7 +1025,7 @@ class _DraggableTabState extends State<_DraggableTab> {
     if (size == null || size.isEmpty) return null;
 
     return composeTabContentPlaceholder(
-      title: context.contentText(widget.tab.title),
+      title: widget.tab.title,
       icon: tabTypeIconData(widget.tab),
       background: widget.stripColor,
       foreground: Theme.of(context).colorScheme.onSurface,

@@ -2085,12 +2085,14 @@ class _WorkspaceSwitchButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // בלי WorkspaceBloc (בדיקות) ה-tooltip נשאר כמקודם.
-    final (name, several) = context.select<WorkspaceBloc?, (String?, bool)>(
+    final (active, several) = context.select<WorkspaceBloc?, (String?, bool)>(
       (bloc) => (
         bloc?.state.activeWorkspace?.name,
         (bloc?.state.workspaces.length ?? 0) > 1,
       ),
     );
+    // שם עברי בכרום LTR: הפיסוק בסופו נשאר בצד שלו (issue #8372).
+    final name = active == null ? null : context.contentText(active);
     final plainTooltip = context.settingsText(
       'החלף שולחן עבודה ({shortcut})',
       args: {'shortcut': shortcut},
@@ -2113,7 +2115,6 @@ class _WorkspaceSwitchButton extends StatelessWidget {
         onPressed: onPressed,
       );
     }
-    final shownName = context.contentText(name);
     final theme = Theme.of(context);
     final height = AppIconButtonSize.small.extent(
       compact: AppDensity.of(context).isCompact,
@@ -2151,10 +2152,7 @@ class _WorkspaceSwitchButton extends StatelessWidget {
             final textRoom =
                 constraints.maxWidth - padding * 2 - iconSize - iconLabelGap;
             final painter = TextPainter(
-              text: TextSpan(
-                text: shownName,
-                style: theme.textTheme.bodyMedium,
-              ),
+              text: TextSpan(text: name, style: theme.textTheme.bodyMedium),
               textDirection: Directionality.of(context),
               textScaler: textScaler,
               maxLines: 1,
@@ -2172,9 +2170,9 @@ class _WorkspaceSwitchButton extends StatelessWidget {
               ),
               child: BarButton.text(
                 key: const ValueKey('title-bar-workspace-name'),
-                text: shownName,
+                text: name,
                 icon: OtzariaIcons.window_overlap_24_regular,
-                tooltip: truncated ? '$shownName\n$plainTooltip' : plainTooltip,
+                tooltip: truncated ? '$name\n$plainTooltip' : plainTooltip,
                 maxLines: 1,
                 onPressed: onPressed,
               ),
