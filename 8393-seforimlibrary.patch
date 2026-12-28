@@ -1,0 +1,260 @@
+From d75df942168d715316a857c0bc77622caac24e9c Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Mon, 28 Dec 2026 12:21:03 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=AA=20=D7=90?=
+ =?UTF-8?q?=D7=99=D7=9E=D7=95=D7=AA:=20=D7=9E=D7=94=D7=A8=D7=A9"=D7=90=20?=
+ =?UTF-8?q?=D7=9E=D7=A6=D7=94=D7=99=D7=A8=20=D7=A2=D7=9C=20=D7=94=D7=AA?=
+ =?UTF-8?q?=D7=95=D7=A1=D7=A4=D7=95=D7=AA=20=D7=A9=D7=9C=20=D7=9E=D7=A1?=
+ =?UTF-8?q?=D7=9B=D7=AA=D7=95=20(Otzaria/otzaria#8393)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../SefariaBaseTextCorrectionsTest.kt         | 86 ++++++++++++++++++-
+ 1 file changed, 84 insertions(+), 2 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBaseTextCorrectionsTest.kt b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBaseTextCorrectionsTest.kt
+index a856a7d2..0e59413f 100644
+--- a/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBaseTextCorrectionsTest.kt
++++ b/generator/sefariasqlite/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBaseTextCorrectionsTest.kt
+@@ -24,14 +24,89 @@ class SefariaBaseTextCorrectionsTest {
+         val corrections = SefariaBaseTextCorrections.load(javaClass.classLoader)
+ 
+         assertEquals(
+-            listOf("Chidushei Agadot on Keritot", "Malbim on Leviticus", "Mechokekei Yehudah; Karnei Ohr",
+-                "Mechokekei Yehudah; Yahel Ohr", "Pardes Yosef", "Turei Zahav on Shulchan Arukh, Choshen Mishpat"),
++            (listOf("Chidushei Agadot on Keritot", "Malbim on Leviticus", "Mechokekei Yehudah; Karnei Ohr",
++                "Mechokekei Yehudah; Yahel Ohr", "Pardes Yosef", "Turei Zahav on Shulchan Arukh, Choshen Mishpat") +
++                MAHARSHA_TRACTATES.map { "Chidushei Halachot on $it" }).sorted(),
+             corrections.unusedBookTitles(),
+         )
+         val keritot = corrections.apply("Chidushei Agadot on Keritot", JsonArray(listOf(JsonPrimitive("Chullin"))), logger)
+         assertEquals(listOf("Keritot"), titles(keritot))
+     }
+ 
++    // Otzaria/otzaria#8393: Sefaria types Maharsha's rows to the Tosafot of its tractate as commentary, but the
++    // index declares only the tractate; without the declaration they were oriented only where link density
++    // happened to chain Tosafot (9 of the 28 tractates) and fell to OTHER elsewhere.
++    @Test
++    fun maharshaDeclaresTheTosafotOfItsOwnTractate() {
++        val corrections = SefariaBaseTextCorrections.load(javaClass.classLoader)
++
++        for (tractate in MAHARSHA_TRACTATES) {
++            val declared = JsonArray(listOf(JsonPrimitive(tractate)))
++            assertEquals(
++                listOf(tractate, "Tosafot on $tractate"),
++                titles(corrections.apply("Chidushei Halachot on $tractate", declared, logger)),
++            )
++        }
++        // Horayot and Nedarim have no Maharsha row to Tosafot; Chidushei Agadot is another work.
++        for (book in listOf("Chidushei Halachot on Horayot", "Chidushei Halachot on Nedarim", "Chidushei Agadot on Shabbat")) {
++            val declared = JsonArray(listOf(JsonPrimitive(book.substringAfter(" on "))))
++            assertSame(declared, corrections.apply(book, declared, logger), book)
++        }
++    }
++
++    @Test
++    fun aSecondCorrectedBaseKeepsTheTractatesOwnReferencesStripped() = runBlocking {
++        val tempDir = Files.createTempDirectory("seforim-base-corrections-maharsha")
++        val schemaDir = Files.createDirectories(tempDir.resolve("schemas"))
++        val jsonDir = Files.createDirectories(tempDir.resolve("json"))
++        val title = "Chidushei Halachot on Shabbat"
++        Files.writeString(
++            schemaDir.resolve("Shabbat.json"),
++            """{"title": "Shabbat", "heTitle": "שבת", "categories": ["Talmud", "Bavli"],
++               "schema": {"title": "Shabbat", "heTitle": "שבת"}}""",
++        )
++        Files.writeString(
++            schemaDir.resolve("Tosafot on Shabbat.json"),
++            """{"title": "Tosafot on Shabbat", "heTitle": "תוספות על שבת", "dependence": "Commentary",
++               "base_text_titles": ["Shabbat"], "categories": ["Talmud", "Bavli", "Rishonim on Talmud"],
++               "schema": {"title": "Tosafot on Shabbat", "heTitle": "תוספות על שבת"}}""",
++        )
++        Files.writeString(
++            schemaDir.resolve("$title.json"),
++            """{"title": "$title", "heTitle": "חידושי הלכות על שבת", "dependence": "Commentary",
++               "base_text_titles": ["Shabbat"], "categories": ["Talmud", "Bavli", "Acharonim on Talmud"],
++               "schema": {"title": "$title", "heTitle": "חידושי הלכות על שבת",
++                 "depth": 1, "addressTypes": ["Integer"], "sectionNames": ["Paragraph"], "heSectionNames": ["פסקה"]}}""",
++        )
++        val bookDir = Files.createDirectories(jsonDir.resolve(title))
++        Files.writeString(
++            bookDir.resolve("merged.json"),
++            """{"title": "$title", "heTitle": "חידושי הלכות על שבת", "text": ["בתוספות ועיין (שבת דף ה.)"]}""",
++        )
++
++        suspend fun read(corrections: SefariaBaseTextCorrections): BookPayload {
++            val reader = SefariaBookPayloadReader(
++                Json { ignoreUnknownKeys = true; coerceInputValues = true },
++                logger,
++                baseTextCorrections = corrections,
++            )
++            val lookup = reader.buildSchemaLookup(schemaDir)
++            return reader.readBooksInParallel(jsonDir, schemaDir, lookup).single { it.enTitle == title }
++        }
++
++        val asShipped = read(SefariaBaseTextCorrections.Empty)
++        val corrected = read(SefariaBaseTextCorrections.load(javaClass.classLoader))
++
++        assertEquals(listOf(normalizeTitleKey("Shabbat")), asShipped.declaredBaseTextTitleKeys)
++        assertEquals(
++            listOf(normalizeTitleKey("Shabbat"), normalizeTitleKey("Tosafot on Shabbat")),
++            corrected.declaredBaseTextTitleKeys,
++        )
++        for (payload in listOf(asShipped, corrected)) {
++            assertTrue(payload.lines.any { "(דף ה.)" in it && "שבת דף" !in it }, payload.lines.toString())
++        }
++    }
++
+     @Test
+     fun removesThenAddsKeepingTheDeclaredOrder() {
+         val corrections = SefariaBaseTextCorrections.parse(
+@@ -127,3 +202,10 @@ class SefariaBaseTextCorrectionsTest {
+         assertTrue(corrected.lines.any { "(דף ה.) ושם (חולין דף ה.)" in it }, corrected.lines.toString())
+     }
+ }
++
++private val MAHARSHA_TRACTATES = listOf(
++    "Avodah Zarah", "Bava Batra", "Bava Kamma", "Bava Metzia", "Beitzah", "Bekhorot", "Berakhot", "Chagigah",
++    "Chullin", "Eruvin", "Gittin", "Ketubot", "Kiddushin", "Makkot", "Megillah", "Menachot", "Moed Katan",
++    "Niddah", "Pesachim", "Rosh Hashanah", "Sanhedrin", "Shabbat", "Shevuot", "Sotah", "Sukkah", "Taanit",
++    "Yevamot", "Yoma",
++)
+-- 
+2.43.0
+
+
+From f4dd62c62c0bf8ca75986ef2c8e16db0f68153d1 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Mon, 28 Dec 2026 12:21:03 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?base=5Ftext=5Fcorrections:=20=D7=9E=D7=94?=
+ =?UTF-8?q?=D7=A8=D7=A9"=D7=90=20=D7=9E=D7=A6=D7=94=D7=99=D7=A8=20=D7=A2?=
+ =?UTF-8?q?=D7=9C=20=D7=94=D7=AA=D7=95=D7=A1=D7=A4=D7=95=D7=AA=20=D7=A9?=
+ =?UTF-8?q?=D7=9C=20=D7=9E=D7=A1=D7=9B=D7=AA=D7=95=20(Otzaria/otzaria#8393?=
+ =?UTF-8?q?)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ספריא מסמנת 6,456 קישורים של חידושי הלכות למהרש"א לתוספות של אותה מסכת כ-commentary,
+אבל האינדקס מצהיר רק על המסכת. הכיוון נקבע אז רק כשהשרשור לפי צפיפות הוסיף את
+התוספות (יחס 0.8 ומעלה): ב-9 מסכתות. ב-19 האחרות (שבת 724/906 = 0.799) הקישורים
+ירדו ל-OTHER, ומהרש"א לא הופיע במפרשי התוספות.
+
+28 שורות add, לכל כרך שיש לו קישורים כאלה, כך שהתוצאה כבר לא תלויה ביחס.
+ספר שתיקון הוסיף לו את פירוש המסכת כבסיס שני שומר את המסכת להסרת שם המסכת
+מההפניות שלו (sameTractateHeTitle); הצהרות של ספריא עצמה עם כמה בסיסים לא משתנות.
+---
+ .../SefariaBaseTextCorrections.kt             |  3 ++
+ .../sefariasqlite/SefariaBookPayloadReader.kt | 27 +++++++++-----
+ .../resources/base_text_corrections.tsv       | 36 +++++++++++++++++++
+ 3 files changed, 58 insertions(+), 8 deletions(-)
+
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBaseTextCorrections.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBaseTextCorrections.kt
+index b4152e03..820f1b96 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBaseTextCorrections.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBaseTextCorrections.kt
+@@ -43,6 +43,9 @@ internal class SefariaBaseTextCorrections(
+         return JsonArray(entries)
+     }
+ 
++    /** Whether [bookTitle] has a reviewed correction. */
++    fun corrects(bookTitle: String): Boolean = bookTitle in byBookTitle
++
+     /** Corrected books that no schema read so far carried: renamed or removed upstream. */
+     fun unusedBookTitles(): List<String> = byBookTitle.keys.filterNot { it in appliedBookTitles }.sorted()
+ 
+diff --git a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+index a657a781..016175d6 100644
+--- a/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
++++ b/generator/sefariasqlite/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/sefariasqlite/SefariaBookPayloadReader.kt
+@@ -342,7 +342,9 @@ internal class SefariaBookPayloadReader(
+             schemaJson["base_text_titles"]?.jsonArray ?: schemaObj["base_text_titles"]?.jsonArray,
+             logger,
+         )
+-        val sameTractateHeTitle = sameTractateHeTitle(declaredBaseTextTitles, schemaDir, schemaLookup)
++        val sameTractateHeTitle = sameTractateHeTitle(
++            declaredBaseTextTitles, schemaDir, schemaLookup, baseTextCorrections.corrects(englishTitle),
++        )
+         // merged.json "versions" is a list of [title, url] pairs. A single
+         // entry means the merged text IS that version verbatim — the
+         // precondition for exact charLevelData offsets.
+@@ -584,14 +586,23 @@ internal class SefariaBookPayloadReader(
+         declaredBaseTextTitles: JsonArray?,
+         schemaDir: Path,
+         schemaLookup: Map<String, Path>,
++        corrected: Boolean,
+     ): String? {
+-        val baseTitle = when (val el = declaredBaseTextTitles?.singleOrNull()) {
+-            is JsonPrimitive -> el.contentOrNull
+-            is JsonObject -> el["en"]?.stringOrNull()
+-            else -> null
+-        } ?: return null
+-        val basePath = resolveSchemaPath(baseTitle, null, null, schemaDir, schemaLookup) ?: return null
+-        val baseJson = json.parseToJsonElement(basePath.readText()).jsonObject
++        val bases = declaredBaseTextTitles.orEmpty().mapNotNull { el ->
++            val baseTitle = when (el) {
++                is JsonPrimitive -> el.contentOrNull
++                is JsonObject -> el["en"]?.stringOrNull()
++                else -> null
++            } ?: return@mapNotNull null
++            val basePath = resolveSchemaPath(baseTitle, null, null, schemaDir, schemaLookup) ?: return@mapNotNull null
++            json.parseToJsonElement(basePath.readText()).jsonObject
++        }
++        // A reviewed correction can add the tractate's commentary as a second base (Maharsha → Tosafot,
++        // Otzaria/otzaria#8393); the tractate is then the one base that is not itself a commentary.
++        // Sefaria's own multi-base declarations (HaMaor → Rif) keep their references as before.
++        val baseJson = bases.singleOrNull()
++            ?: bases.filter { it["dependence"]?.stringOrNull() == null }.singleOrNull()?.takeIf { corrected }
++            ?: return null
+         val categories = (baseJson["categories"] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty()
+         if (categories.take(2) != listOf("Talmud", "Bavli")) return null
+         return (baseJson["heTitle"]?.stringOrNull() ?: baseJson["schema"]?.jsonObject?.get("heTitle")?.stringOrNull())
+diff --git a/generator/sefariasqlite/src/jvmMain/resources/base_text_corrections.tsv b/generator/sefariasqlite/src/jvmMain/resources/base_text_corrections.tsv
+index f2b9a77c..93081612 100644
+--- a/generator/sefariasqlite/src/jvmMain/resources/base_text_corrections.tsv
++++ b/generator/sefariasqlite/src/jvmMain/resources/base_text_corrections.tsv
+@@ -36,3 +36,39 @@ Mechokekei Yehudah; Yahel Ohr	add	Ibn Ezra HaKatzar on Exodus
+ # Same omission; 871 and 246 inline tags.
+ Mechokekei Yehudah; Karnei Ohr	add	Ibn Ezra on Exodus
+ Mechokekei Yehudah; Karnei Ohr	add	Ibn Ezra HaKatzar on Exodus
++
++# Maharsha (Chidushei Halachot) explains the Tosafot of its tractate as much as the Gemara: its segments open
++# with "תוס' בד"ה ..." and Sefaria types 6,456 of its rows to the same tractate's Tosafot as commentary. The index
++# declares only the tractate, so the rows were oriented only where link density chained Tosafot (ratio >= 0.8:
++# 9 tractates); in the other 19 (Shabbat 724/906 = 0.799) they fell to OTHER and Maharsha was missing from
++# Tosafot's commentators. Otzaria/otzaria#8393. Every volume with such rows is listed, so the result no longer
++# depends on the ratio. Checked against the Sefaria export 2026-12-17_17-12-50085246524-1 (library v44).
++# https://www.sefaria.org/Chidushei_Halachot_on_Shabbat.105b.1
++Chidushei Halachot on Avodah Zarah	add	Tosafot on Avodah Zarah
++Chidushei Halachot on Bava Batra	add	Tosafot on Bava Batra
++Chidushei Halachot on Bava Kamma	add	Tosafot on Bava Kamma
++Chidushei Halachot on Bava Metzia	add	Tosafot on Bava Metzia
++Chidushei Halachot on Beitzah	add	Tosafot on Beitzah
++Chidushei Halachot on Bekhorot	add	Tosafot on Bekhorot
++Chidushei Halachot on Berakhot	add	Tosafot on Berakhot
++Chidushei Halachot on Chagigah	add	Tosafot on Chagigah
++Chidushei Halachot on Chullin	add	Tosafot on Chullin
++Chidushei Halachot on Eruvin	add	Tosafot on Eruvin
++Chidushei Halachot on Gittin	add	Tosafot on Gittin
++Chidushei Halachot on Ketubot	add	Tosafot on Ketubot
++Chidushei Halachot on Kiddushin	add	Tosafot on Kiddushin
++Chidushei Halachot on Makkot	add	Tosafot on Makkot
++Chidushei Halachot on Megillah	add	Tosafot on Megillah
++Chidushei Halachot on Menachot	add	Tosafot on Menachot
++Chidushei Halachot on Moed Katan	add	Tosafot on Moed Katan
++Chidushei Halachot on Niddah	add	Tosafot on Niddah
++Chidushei Halachot on Pesachim	add	Tosafot on Pesachim
++Chidushei Halachot on Rosh Hashanah	add	Tosafot on Rosh Hashanah
++Chidushei Halachot on Sanhedrin	add	Tosafot on Sanhedrin
++Chidushei Halachot on Shabbat	add	Tosafot on Shabbat
++Chidushei Halachot on Shevuot	add	Tosafot on Shevuot
++Chidushei Halachot on Sotah	add	Tosafot on Sotah
++Chidushei Halachot on Sukkah	add	Tosafot on Sukkah
++Chidushei Halachot on Taanit	add	Tosafot on Taanit
++Chidushei Halachot on Yevamot	add	Tosafot on Yevamot
++Chidushei Halachot on Yoma	add	Tosafot on Yoma
+-- 
+2.43.0
+
