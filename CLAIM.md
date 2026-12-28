@@ -14,3 +14,4 @@ heartbeat: 2026-12-28T08:41:48Z
 - branch fix/find-ref-rosh-daf-8379 @ 796630d78 pushed
 next: real-app shots (SHOTS.md), then prbody/8379-fix
 heartbeat: 2026-12-28T09:02:30Z (loop, shots build running: bash ~/shots/run.sh before|after)
+done: prbody/8379-fix 955b5cf6f (READY; branch fix/find-ref-rosh-daf-8379 @ 796630d78; shots qa-shots/8379-real @ 730b43db2; wip/fix-8379 @ 7134b76bc has harness+logs)
