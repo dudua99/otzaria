@@ -397,3 +397,16 @@ test/find_ref/find_ref_deep_link_test.dart | kept | diff re-read ('השאילת�
 test/find_ref/find_ref_open_result_test.dart test/find_ref/find_ref_bloc_test.dart test/find_ref/find_ref_commentators_test.dart test/find_ref/find_ref_format_choice_test.dart test/find_ref/find_ref_personal_ranking_test.dart test/find_ref/find_ref_toc_batch_worker_test.dart test/find_ref/helpers/find_ref_format_harness.dart | kept | diff re-read (FindRefDialog → FindRefPanel, #8038 group kept; asserts unchanged)
 test/semantic_search/semantic_search_dialog_test.dart test/semantic_search/in_book_semantic_search_dialog_test.dart | kept | diff re-read (order row SearchChoiceRow.value, scope row, new help texts exact)
 No commits.
+
+## RUN T3 28.12 16:20Z — upstream/dev 68c5cad04 → 6e2933a3e (side-panel refactor: library / find-ref / search as side panels). Changed tests of this area re-read in full on dev 6e2933a3e (changed test bodies + siblings); run on dev: 16 files of ta11–ta14 687 pass / 2 skip (macOS-only mac_menu_bar) / 0 fail. No branch commits.
+test/find_ref/find_ref_panel_view_test.dart | kept | T3 28.12 re-read (renamed from find_ref_dialog_view_test.dart) — 4 new tests: personal toggle at field edge (rects), toggle semantics + focus return, text from library panel searched without typing (calls 1 + row shown), new library text replaces old results on reopen. Overlap with 'preserves restored query and cache' (calls==1) checked: each has unique assertions (cache/same state vs row shown), different groups — kept, no merge
+test/find_ref/find_ref_open_result_test.dart | kept | T3 28.12 re-read — dialog→panel harness; reopen helper asserts panel built; frames list now includes the first frame (stronger)
+test/find_ref/find_ref_deep_link_test.dart | kept | T3 28.12 re-read — openPanel counter, controller text + repository query asserted; sibling 'q ריק' distinct
+test/find_ref/find_ref_bloc_test.dart | kept | T3 28.12 re-read — names/comments only
+test/find_ref/find_ref_commentators_test.dart | kept | T3 28.12 re-read — comment only
+test/find_ref/find_ref_format_choice_test.dart | kept | T3 28.12 re-read — FindRefPanel type rename
+test/find_ref/find_ref_personal_ranking_test.dart | kept | T3 28.12 re-read — group name only
+test/find_ref/find_ref_toc_batch_worker_test.dart | kept | T3 28.12 re-read — comment only
+test/find_ref/helpers/find_ref_format_harness.dart | kept | T3 28.12 re-read — helper, side-panel harness
+test/semantic_search/semantic_search_dialog_test.dart | kept | T3 28.12 re-read — scope/choice/switch rows via harness; help text now inline (issue #3170 test keeps tag + short-query submit)
+test/semantic_search/in_book_semantic_search_dialog_test.dart | kept | T3 28.12 re-read — scope menu harness (readScopeMenu/setSearchScope)
