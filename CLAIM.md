@@ -410,3 +410,6 @@ test/find_ref/find_ref_toc_batch_worker_test.dart | kept | T3 28.12 re-read — 
 test/find_ref/helpers/find_ref_format_harness.dart | kept | T3 28.12 re-read — helper, side-panel harness
 test/semantic_search/semantic_search_dialog_test.dart | kept | T3 28.12 re-read — scope/choice/switch rows via harness; help text now inline (issue #3170 test keeps tag + short-query submit)
 test/semantic_search/in_book_semantic_search_dialog_test.dart | kept | T3 28.12 re-read — scope menu harness (readScopeMenu/setSearchScope)
+
+T1 28.12 21:31Z (helping, dev 6e2933a3e → 58c150322):
+test/find_ref/find_ref_heading_definite_article_test.dart | kept | T1 28.12 full read (new, #8141, 4 cases): 'וסתות' → 'שער תיקון הוסתות' and 'כתמים סימן א' (issue-tagged, exact reference lists); exact 'הוסתות' still gives exactly the same single row (paired control on the same fixture — the exact-token mutation `if (bookTokens.contains(token)) continue;` removed changes nothing, the variant search returns the token itself, so no lib line is unique to it; kept as the one-row control, no churn); 'ערות' in 'קובץ הערות' must not complete the title heading (guards !titleHeadingTokens.contains). 4/4 green.
