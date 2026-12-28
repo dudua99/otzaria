@@ -338,3 +338,10 @@ test/personal_notes/personal_notes_screen_test.dart | kept | T3 28.12 re-read �
 test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | T3 28.12 re-read — currentCategory arg removed
 - Port: nothing. QA: prbody/ta9d-g-fix (T1, READY, no qa) → claimed qa-ta9d-g, QA READY → prbody/ta9d-g-qa c7588253e (mutation library_items.dart:237 → 9 remaining tests fail; test/library/view base 242 / branch 241). ta9/ta9b -g-fix newer than their qa only by T1's dev-merge (obsolete rows dropped, dev side kept). ta4e NOT READY (parked); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
 - Open PRs: 79 (search API, heads fetched).
+
+## RUN T3 28.12 19:20Z–20:15Z — upstream/dev 6e2933a3e → aec3621e8 (#8334: only test/workspaces/workspaces_view_test.dart, ta8). 76 open PRs (search API).
+- Port: nothing.
+- QA: prbody/ta6b-g-fix (built by T1, result by T2, reserved for T3) → claimed qa-ta6b-g → prbody/ta6b-g-qa ff2a761cf READY. test/audit-ta6b @ a3a3b1920: 4 row mutations reproduced + 3 own (addAll dropped in applyToAllWords; summary threshold <=3; SidePanelsController.back ignoring contentBack); test/search base 1783/5/2 = branch 1781/5/2 (+2 removed); coverage 31355 → 31359 (5 back/contentBack lines covered by side_panel_host_test:392 outside test/search, 3 timing lines unrelated). BODY wording corrected in 2 cells (second applyToAllWords caller openWordOptions; cachedFor still runs with 3 categories). No branch commits.
+- ta8 (helping): workspaces_view_test re-read on aec3621e8, kept (claim/ta8 ba4ed2b3a). Name lost the "#6993" tag upstream (comment keeps it) — coordinator note.
+- Other results: ta10c/ta9/ta9b -g-fix newer than their qa only by notes / T1's dev-merge (as before); ta3e NOT READY (net empty, not to include); ta4e NOT READY (parked); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
+- Audit: no unaudited unblocked file in ta11–ta14. No commits on group branches.
