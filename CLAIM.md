@@ -17,3 +17,4 @@ progress 2026-12-28T08:29:30Z:
 - v44 probe: 212 queries base vs branch: only 2 intended changes (Radbaz אלף כה / אלף תקעא)
 - running: flutter test -j 1 test/find_ref test/utils test/migration test/data_providers test/data on branch and base worktree; logs /tmp/suite_{branch,base}.log
 next: compare counts, ui_lint, merge-tree vs open PRs, write prbody/8378-fix
+heartbeat 2026-12-28T08:41:00Z: suites still running (branch +4461 -3, base +4601 -3)
