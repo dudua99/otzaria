@@ -20,3 +20,6 @@ done so far:
 - ui_lint baseline 490->487, CI_ENFORCEMENT.md synced, catalog test ok
 running: /tmp/runsuite.sh <worktree> <log> (personal_notes bookmarks history workspaces design_system widgets/lists title_bar_flyout) on branch
 next: same suite on dev worktree, merge-tree vs open PRs, real shots (notes/linuxshots/SHOTS.md), prbody/re8027-fix
+heartbeat: 2026-12-28T16:15:44Z
+- real shots: env ready (WPE+lunar libs+libjpeg62 in /opt/wpe-sdk/lib, library v41 sha ok); harness /root/shots/shots_re8027_test.dart (local); running BEFORE (dev 6e2933a3e) in worktree /home/user/shotwt
+next: AFTER run (checkout wip/re-8027 in shotwt), push qa-shots/re8027-real, base suite, merge-tree, prbody/re8027-fix
