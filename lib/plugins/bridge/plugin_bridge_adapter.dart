@@ -1,4 +1,7 @@
 import 'dart:async';
+
+import 'package:otzaria/search/models/search_engine_types.dart';
+
 import 'dart:convert';
 import 'dart:typed_data';
 // dart:io מגדיר Link משלו (קישור בקובץ־מערכת) שמתנגש ב-Link של הקישורים.
@@ -79,8 +82,6 @@ import 'package:otzaria/plugins/bridge/plugin_icon_api.dart';
 import 'package:otzaria/plugins/bridge/plugin_search_api.dart';
 import 'package:otzaria/plugins/bridge/plugin_semantic_bridge.dart';
 import 'package:otzaria/plugins/bridge/plugin_save_target.dart';
-import 'package:otzaria_search_engine/otzaria_search_engine.dart'
-    show SearchStreamUpdate;
 import 'package:otzaria/utils/file/text_encoding.dart';
 import 'package:otzaria/utils/navigation/book_open_coordinator.dart';
 import 'package:otzaria/utils/text/text_manipulation.dart';
@@ -131,6 +132,7 @@ import 'package:otzaria/history/bloc/history_event.dart';
 import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
 import 'package:otzaria/navigation/bloc/navigation_event.dart';
 import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/navigation/side_panels/side_panels_controller.dart';
 import 'package:otzaria/tools/calendar/bloc/calendar_cubit.dart';
 import 'package:otzaria/tools/calendar/helpers/zmanim_background.dart';
 import 'package:otzaria/tools/calendar/models/calendar_location.dart';
@@ -5583,8 +5585,10 @@ class PluginBridgeAdapter {
         final Screen screen;
         switch (target) {
           case 'library':
-            screen = Screen.library;
-            break;
+            final panels = SidePanelsController.forWindow(
+              _windowDependencies.windowKeys ?? AppWindowKeys.current,
+            )..open(SidePanel.library);
+            return panels.shows(SidePanel.library);
           case 'reading':
             screen = Screen.reading;
             break;

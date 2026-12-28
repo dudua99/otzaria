@@ -18,7 +18,6 @@ import 'package:otzaria/indexing/bloc/indexing_state.dart';
 import 'package:otzaria/library/bloc/library_bloc.dart';
 import 'package:otzaria/library/bloc/library_event.dart';
 import 'package:otzaria/library/bloc/library_state.dart';
-import 'package:otzaria/library/models/library_navigation_history.dart';
 import 'package:otzaria/library_update/bloc/library_update_bloc.dart';
 import 'package:otzaria/models/books.dart';
 import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
@@ -58,7 +57,6 @@ import 'package:otzaria/settings/widgets/settings_tab_scroll_view.dart';
 import 'package:otzaria/tools/calendar/bloc/calendar_cubit.dart';
 import 'package:otzaria/widgets/misc/expanding_chevron.dart';
 import 'package:otzaria/widgets/navigation/responsive_action_bar.dart';
-import 'package:otzaria_search_engine/otzaria_search_engine.dart';
 import 'package:path/path.dart' as p;
 
 import '../../test_helpers/memory_cache_provider.dart';
@@ -73,10 +71,7 @@ class _MockNavigationBloc extends MockBloc<NavigationEvent, NavigationState>
     implements NavigationBloc {}
 
 class _MockLibraryBloc extends MockBloc<LibraryEvent, LibraryState>
-    implements LibraryBloc {
-  @override
-  final navigationHistory = LibraryNavigationHistory();
-}
+    implements LibraryBloc {}
 
 class _MockLibraryUpdateBloc
     extends MockBloc<LibraryUpdateEvent, LibraryUpdateState>
@@ -88,12 +83,6 @@ class _MockAttachedLibrariesBloc
 
 class _MockIndexingBloc extends MockBloc<IndexingEvent, IndexingState>
     implements IndexingBloc {}
-
-class _OpenEngine implements SearchEngine {
-  @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      throw UnimplementedError('$invocation');
-}
 
 class _StubCalendarCubit extends Cubit<CalendarState> implements CalendarCubit {
   _StubCalendarCubit(super.initialState);
@@ -365,9 +354,7 @@ void main() {
     File(p.join(temp.path, AppPaths.portableMarkerFileName)).createSync();
     AppPaths.debugOverrideResolvedExecutable(p.join(temp.path, 'otzaria.exe'));
     AppPaths.debugOverrideDataRootPath(temp.path);
-    TantivyDataProvider.instance = TantivyDataProvider.forTesting(
-      Future.value(_OpenEngine()),
-    );
+    TantivyDataProvider.instance = TantivyDataProvider.forTesting();
     // פתיחת מסד התוספים מחוץ ל-FakeAsync של testWidgets, שבו ה-IO הראשון נתקע.
     await PluginSystemDatabase.instance.close();
     await PluginRegistryRepository().getPermission('warmup', 'warmup');
