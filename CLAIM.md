@@ -16,3 +16,6 @@ heartbeat: 2026-12-28T16:33:57Z (loop)
 - RUNNING: builds pass with rebuild-root attribution (local probe edit) -> /root/wk/dev-roots.tsv
 next: find the owner of library-open / close builds (suspect MainWindowScreen setState in _onSidePanelChanged), fix best 1-2 with counting test
 heartbeat: 2026-12-28T16:49:00Z (loop)
+- 17:35Z REGRESSION found: library panel open = 6,112 builds, max frame 70-112 ms normal (old library screen 'library open from reader' max build 8.8-21.8 ms, react 79-132 vs 201-655 ms). Cause: SidePanelHost KeyedSubtree(session) + ContextOverlayPanel disposes child after close -> every open builds ~16 visible rows x ~150-180 widgets (frame: LAYOUT 106 ms, LibraryCategoryRow x16 = 66 ms inclusive). 0 SQL. Old screen was a KeepAlivePage.
+- typing/filter: big improvement vs old (14,853 vs 58,798 builds). findref: same loads as before.
+next: per-row widget composition (test/zz_probe/row_count_test.dart local), decide: lighter row vs keep-alive (maintainer decision: session-per-open is by design)
