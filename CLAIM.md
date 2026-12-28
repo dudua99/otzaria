@@ -392,3 +392,8 @@ test/find_ref/find_ref_visibility_test.dart | kept | T2 27.12 +4 (group book.unl
 test/semantic_search/engine/keyed_semantic_backend_test.dart | kept | T2 27.12 _Host.booksFor signature only (+insideBook); no test body changed
 
 ## RUN T1 28.12 16:22Z (helping) — upstream/dev 68c5cad04 → 6e2933a3e. CLAIM: re-read of the ta13 files changed by it (find_ref 9 incl. find_ref_panel_view_test renamed from the dialog test; semantic_search 2).
+test/find_ref/find_ref_panel_view_test.dart | kept | T1 28.12 rename re-read (ex find_ref_dialog_view_test; dialog→panel wording; 4 new cases real: personal toggle stays at the field edge after typing + clear (geometry), toggle announces state and refocuses the field, text handed from the library panel runs once without typing, new handed text replaces previous results; header-strip/footer-color case dropped with the dialog)
+test/find_ref/find_ref_deep_link_test.dart | kept | diff re-read ('השאילתה נכתבת בשדה ורצה, והחלונית נפתחת': openCalls 1 + controller.text + repository.queries exact)
+test/find_ref/find_ref_open_result_test.dart test/find_ref/find_ref_bloc_test.dart test/find_ref/find_ref_commentators_test.dart test/find_ref/find_ref_format_choice_test.dart test/find_ref/find_ref_personal_ranking_test.dart test/find_ref/find_ref_toc_batch_worker_test.dart test/find_ref/helpers/find_ref_format_harness.dart | kept | diff re-read (FindRefDialog → FindRefPanel, #8038 group kept; asserts unchanged)
+test/semantic_search/semantic_search_dialog_test.dart test/semantic_search/in_book_semantic_search_dialog_test.dart | kept | diff re-read (order row SearchChoiceRow.value, scope row, new help texts exact)
+No commits.
