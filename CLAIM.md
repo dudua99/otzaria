@@ -9,3 +9,4 @@ done so far:
 - env: flutter 3.50.1 /root/flutter, apt libgtk-3-dev needed
 running: flutter test test/library test/data/repository on branch (/home/user/otzaria) and base (/home/user/base)
 next: own edge-case tests (helper on real v44 shelf titles), merge-tree, prbody/re8299-qa
+done: prbody/re8299-qa 80a8ab4e4a86c1682f8a8e7d003449c57a93e939 (2026-12-28T16:58:11Z) READY
