@@ -94,4 +94,15 @@ extension SettingsTextExtension on BuildContext {
     context: context,
     args: args,
   );
+
+  /// תוכן עברי שאינו מתורגם (שם ספר, כרטיסיה, שולחן עבודה) בתוך הכרום.
+  /// בשפה אחרת הכרום LTR (`ChromeDirectionality`), והפיסוק בקצה השם היה
+  /// עובר לתחילתו (issue #8372). המיקום נשאר כמו היום; רק הכיוון הפנימי.
+  /// כל שורה מבודדת לחוד: בידוד אינו חוצה סוף פסקה.
+  String contentText(String text) {
+    final isSource =
+        SettingsTextScope.languageOf(this) == SettingsLanguage.source;
+    if (isSource) return text;
+    return text.split('\n').map((line) => _isolateBidi(line, false)).join('\n');
+  }
 }

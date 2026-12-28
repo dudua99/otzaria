@@ -1286,7 +1286,7 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
           // אין כאן כותרת כלל, ולכן ה-tooltip הוא הדרך היחידה לזהות את
           // הכרטיסיה — ומוצג בכל שטחה.
           child: Tooltip(
-            message: tabTooltipOf(tab),
+            message: context.contentText(tabTooltipOf(tab)),
             child: Stack(
               children: [
                 Row(
@@ -2113,6 +2113,7 @@ class _WorkspaceSwitchButton extends StatelessWidget {
         onPressed: onPressed,
       );
     }
+    final shownName = context.contentText(name);
     final theme = Theme.of(context);
     final height = AppIconButtonSize.small.extent(
       compact: AppDensity.of(context).isCompact,
@@ -2150,7 +2151,10 @@ class _WorkspaceSwitchButton extends StatelessWidget {
             final textRoom =
                 constraints.maxWidth - padding * 2 - iconSize - iconLabelGap;
             final painter = TextPainter(
-              text: TextSpan(text: name, style: theme.textTheme.bodyMedium),
+              text: TextSpan(
+                text: shownName,
+                style: theme.textTheme.bodyMedium,
+              ),
               textDirection: Directionality.of(context),
               textScaler: textScaler,
               maxLines: 1,
@@ -2168,9 +2172,9 @@ class _WorkspaceSwitchButton extends StatelessWidget {
               ),
               child: BarButton.text(
                 key: const ValueKey('title-bar-workspace-name'),
-                text: name,
+                text: shownName,
                 icon: OtzariaIcons.window_overlap_24_regular,
-                tooltip: truncated ? '$name\n$plainTooltip' : plainTooltip,
+                tooltip: truncated ? '$shownName\n$plainTooltip' : plainTooltip,
                 maxLines: 1,
                 onPressed: onPressed,
               ),
