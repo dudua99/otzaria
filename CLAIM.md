@@ -19,3 +19,4 @@ update 2026-12-28T08:22:22Z: final branch fix/popup-scroll-pixel-snap-8357 @ 33c
 done: merge-tree vs 69 open PRs: no new conflict; ui_lint: 0 new; analyze/format clean
 running: /tmp/runtests.sh (47 related test files, branch then base worktree /home/user/base) — re-run: flutter test -j 1 <files> on both
 next: BODY.md/VERDICT.md -> prbody/8357-fix
+done: prbody/8357-fix 2d1c90757 (READY, branch fix/popup-scroll-pixel-snap-8357 @ 33cfd45f6) 2026-12-28T08:35:18Z
