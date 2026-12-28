@@ -12,3 +12,4 @@ re-run: test list = changed tests + 'git grep package:otzaria/<lib file>' in tes
 next: compare per-test results PR vs dev baseline; l10n regen check for 8349 + 8079; VERDICT table
 heartbeat: 2026-12-28T16:18:11Z — 8397 OK (analyze 0, 300/300); 8396 analyze 0, 1 failure in plugin_bridge_adapter_test (write-failure test, suspect root env; waiting for dev baseline). l10n regen 8349/8079 identical. Merged 8320 keeps isContentCovered guard.
 heartbeat: 2026-12-28T16:37:58Z — 8385 8384 8382 8349 OK so far; running 8320 then the rest; dev baseline at ~7450 tests
+heartbeat: 2026-12-28T16:58:02Z — 8320 OK (3385 tests); continuing 8319..
