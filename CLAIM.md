@@ -8,3 +8,4 @@ done so far:
 - fix 304fbf910 in _loadPluginTextSection: unloaded line read via TextBookRepository.getBookContentRange, reader profile kept
 - getBookContent with open windowed reader is fine (guard test)
 next: flutter test -j 1 test/plugins/bridge on branch and ../base; analyze; ui_lint; merge-tree vs open PRs; prbody/8390-fix
+done: prbody/8390-fix 3055fe6 (2026-12-28T12:20:03Z)
