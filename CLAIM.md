@@ -20,3 +20,4 @@ heartbeat: 2026-12-28T11:23:33Z
 next: shots harness from prbody/8372-shots shots_8372_test.dart, 432 px window, 5 pinned tools; then prbody
 heartbeat: 2026-12-28T11:25:01Z
 running: real-app BEFORE build+shots: in /home/user/otzaria detached upstream/dev, integration_test/shots_8387_test.dart (copy of harness, not committed; harness saved on wip after run), flutter test -d linux, window 432x800, Hebrew, 5 pinned tools
+done: prbody/8387-fix b0e21094a197e90d6cdeec5bc13b0655b2217a3d (2026-12-28T11:39:25Z) branch fix/bottom-nav-labels-8387 @ 2438a0820, shots qa-shots/8387-real
