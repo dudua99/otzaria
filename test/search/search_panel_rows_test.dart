@@ -86,5 +86,14 @@ void main() {
     await tester.tap(find.byType(TextField));
     await tester.pumpAndSettle();
     expect(field.textEditingValue.selection.isCollapsed, isTrue);
+
+    // ההקלדה נשלחת מיד, ומספר מחוץ לטווח נחתך אליו גם בשדה.
+    await tester.enterText(find.byType(TextField), '7');
+    await tester.pump();
+    expect(sent, [7]);
+    await tester.enterText(find.byType(TextField), '45');
+    await tester.pump();
+    expect(sent, [7, 30]);
+    expect(field.textEditingValue.text, '30');
   });
 }
