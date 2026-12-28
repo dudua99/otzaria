@@ -356,3 +356,5 @@ NOTE T2: the claim line above says 22:05Z — the real time was 21:51Z.
 test/shamor_zachor/shamor_zachor_bootstrap_worker_test.dart | kept | T2 27.12 #8282 addition inside 'loadCategoryTree…': worker path, base book with unlisted=1 not offered unless tracked — exact relevantBookCount 1/2
 test/shamor_zachor/shamor_zachor_data_provider_test.dart | kept | T2 27.12 +1 'מסלול הגיבוי קורא את book.unlisted מהמסד, גם כשהקאש ריק' — fallback path (loader throws, BooksCache cleared): untracked unlisted base book absent, tracked present; parallel 'loadAllData falls back…' (:158) has no unlisted case and keeps its own id/'לא במעקב' asserts — no overlap to merge
 Runs: both files green on dev 16ebf775f (part of 128/2/0 run; the 2 failures are root/chmod in test/search). test/audit-ta10c unchanged; #8342 still open (conflict noted 18:47Z stands).
+
+## RUN T2 28.12 15:47Z — upstream/dev 68c5cad04 → 6e2933a3e (side panels). CLAIM T2 28.12 15:55Z: re-read of test/tabs/reading_screen_regression_test.dart and test/tabs/recent_books_empty_state_test.dart (changed by 5acf9a271..6e2933a3e). Any change → NEW group test/audit-ta10d (ta10/ta10b/ta10c are READY + QA).
