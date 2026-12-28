@@ -12,6 +12,7 @@ void main() {
   });
 
   test('השבוע האחרון — יום בשבוע', () {
+    expect(label(DateTime(2026, 12, 23, 23, 59)), 'יום ד׳');
     expect(label(DateTime(2026, 12, 20, 9)), 'יום א׳');
     expect(label(DateTime(2026, 12, 19, 9)), 'שבת');
   });
