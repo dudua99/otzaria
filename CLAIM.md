@@ -15,3 +15,4 @@ wip: wip/fix-8367 12da27ef8fb6ac3ba165311f285a8f6b0e85ec98
 - run1: v44 fresh build on Linux = 1.92GB final, peak 4.14GB during merge (2.2x), no leftovers (runs/run1.tsv)
 next: kill -9 mid-merge (killrun.sh kill1 60) then rerun job and check leftover removal; cancel mid-merge; Windows mmapped-delete path by code
 heartbeat: 2026-12-28T08:45:08Z (loop)
+done: prbody/8367-fix 1b9471ccd (NOT READY / NEEDS REPORT) 2026-12-28T08:50:46Z
