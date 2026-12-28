@@ -13,3 +13,5 @@ heartbeat: 2026-12-28T08:53:48Z
 done so far:
 - own real-library probe (v41, 218 queries base vs branch): only Radbaz thousands + 'ספר חסידים סימן א ב'-type (bare letter -> 1002 in books with tav headings) change; timing within noise
 next: suites results, merge-tree, prbody/8378-qa
+
+done: prbody/8378-qa e854de4 (READY, no QA commits)
