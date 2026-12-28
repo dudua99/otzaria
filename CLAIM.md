@@ -380,3 +380,5 @@ test/widgets/short_window_state_screens_test.dart | kept | diff re-read (Library
 
 ## QA T2 28.12 16:45Z — qa-ta3e-g: NOT READY. The only removal (items_list_view_test.dart:245 'groupKeyBuilder מקבץ פריטים מעורבבים לפי מפתח') is NOT a duplicate: it is the only test that passes groupKeyBuilder WITHOUT groupTitleBuilder (:279 passes a builder returning null — other branch of line 304). Mutation items_list_view.dart:304 groupTitleBuilder?.call → groupTitleBuilder!.call: only the removed test fails (test/widgets/lists + bookmarks + history without it: 495 pass). Restored by revert commit e7d826fd6 on test/audit-ta3e → branch is net-empty vs dev 6e2933a3e. prbody/ta3e-g-qa 18a32948b: do not include ta3e in the combined PR.
 test/widgets/lists/items_list_view_test.dart | kept (QA T2 28.12: ta3e-1 removal reverted, e7d826fd6)
+
+CLAIM T3 28.12 22:35Z (dev 0f9235cde, #8267): test/widgets/smart_text/long_line_chunks_test.dart (changed) — auditing now
