@@ -1,0 +1,11 @@
+READY
+re8299: PR #8299 (#8277) moved to the new library panel of #8306. #8306 did NOT solve it: on dev 6e2933a3e the real app (v44) shows 25 "ספר הפלאה" shelves first for "פלא", "פלא יועץ" not on screen; the new failing test gives ['ספר הפלאה', 'פלאי הכנסת', 'פלא יועץ'].
+New branch (not the PR head branch): wip/re-8299 @ 924d221cac710d29bb418f05664519a6b8b14d24, 2 commits on upstream/dev 6e2933a3e:
+- b609bf2ca test first (test/library/view/library_search_results_test.dart, 2 tests next to #2691: "פלא" order, "זוהר" alternate spelling keeps the shelf first)
+- 924d221ca fix: displayedLibraryResults (lib/library/view/library_result_filters.dart) puts an official shelf in `shelves` only when bookSearchTitleStartsQueryWords(title, query); helper copied unchanged from PR head 751e334e8 (lib/data/repository/data_repository.dart, incl. the QA fix 751e334e8 for alternate spellings).
+Changed against the old head 751e334e8: library_browser.dart is gone, so the condition moved to library_result_filters.dart; the grid/list tests of the deleted library_search_results_grid_test.dart are replaced by the 2 tests on the new panel (the panel has only list rows). Helper identical. Behaviour identical to the old head.
+Tests: test/library + test/data/repository: branch 599 passed / 0 failed; dev with the new test file 598 / 1 failed (the new "פלא" test only). dart analyze, dart format clean; ui_lint no violations in the touched files.
+merge-tree (dev vs branch, against PR heads 8397 8396 8394 8388 8386 8385 8384 8382 8349 8342 8320 8319 8318 8312 8309 8308 8307 8298 8144 8079 8027 7417 7669): no new conflicts (8386 conflicts already with dev, unchanged).
+Real shots (app, Linux, v44, 1280x800, Hebrew UI): qa-shots/8277-real2 @ 2ba560565 (before 6e2933a3e / after 924d221ca; "פלא" and "משנה"; harness shots_8277_test.dart on that branch, local only). Before-phase had the indexing toast (no index installed, allowed by SHOTS.md); after-phase none. The widget-tree log of both phases is in REPORT.md.
+Maintainers decide (in BODY): (1) prefix vs whole word (as before); (2) NEW: "יש סדר למשנה" (ל + משנה) now goes after the books for "משנה" too, the same rule that demotes "ספר הפלאה".
+BODY.md is the complete updated body for #8299 (title unchanged: תיקון issue #8277 — מדף רשמי קודם לספרים רק כשהשאילתה פותחת מילה בשמו). pubspec.lock untouched.
