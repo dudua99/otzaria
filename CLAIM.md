@@ -6,3 +6,6 @@ done so far:
 - reproduced on v44 (release v44-20261218123905, seforim-schema7.db.zst.part-000/001) with the findref-verify harness (wip/fix-findref-verify:fv_harness_test.dart, FV_DB/FV_Q/FV_OUT env): "ראש בבא מציעא דף כה" -> 0, "ראש בבא מציעא כה" -> book 2044, "ראש בבמ"/"רא\"ש בב\"מ" -> 0, "בבמ דף כה" -> Gemara ok
 - env: apt libgtk-3-dev needed for super_native_extensions rust build in flutter test
 next: find why "דף" kills the Rosh book hit (find_ref_repository.dart ~2460/4583/4610), failing test, fix
+heartbeat: 2026-12-28T08:28:57Z
+- fix commit 796630d78 on wip/fix-8379 (test 852942037); real-lib compare: 28/3964 changed, all were empty before
+next: test/find_ref suite branch vs base, analyze, ui_lint, merge-tree, shots, prbody
