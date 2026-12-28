@@ -1,0 +1,9 @@
+NOT READY
+NEEDS REPORT: בלוג התוסף hadabadra-concordance בדוח 387bc59f לחפש שורת ERROR של app.openUrl סביב הלחיצה: (א) "RPC error app.openUrl: Exception: error.forbidden: A system dialog is already open" = קריאה שנייה בזמן שהדיאלוג פתוח, שתי ההודעות מיד (הוכח כאן); (ב) "RPC timeout: app.openUrl" = timeout של 30 שניות (התיאוריה של #8292); (ג) אין שורת ERROR של app.openUrl = הגיבוי של התוסף רץ בלי כישלון מהאפליקציה (למשל לפי app.getConnectivity במצב מנותק), קוד התוסף.
+scout re8292 (PR #8292 נסגר, issue #8276). dev 68c5cad04.
+התוסף לא הותקן: החנות (otzaria.org) חסומה ברשת של הסביבה, וקוד התוסף hadabadra-concordance אינו בגיטהאב (חיפוש code/repositories: רק השורה ב-plugin_network_allowlist.txt). לכן לא נבדק מתי התוסף מציג את הודעת "הועתקה".
+נמצא סדר אירועים שמראה את שתי ההודעות יחד, בלי 30 שניות: קריאה שנייה ל-app.openUrl (לחיצה כפולה, או שני מאזינים לאותה לחיצה) בזמן שהדיאלוג של הראשונה פתוח. _confirmOpenUrl (plugin_bridge_adapter.dart, 739bf11a4) זורק מיד error.forbidden: A system dialog is already open, התוסף מקבל שגיאה ומציג את הגיבוי שלו, והדיאלוג נשאר פתוח.
+הוכחה: בדיקה ב-test/plugins/bridge/plugin_bridge_adapter_test.dart ("app.openUrl שני בזמן שדיאלוג האישור פתוח נכשל מיד ב-error.forbidden"), עוברת על dev (מתעדת את ההתנהגות): השגיאה חוזרת תוך פחות משנייה, לפני שהמשתמש ענה, ולא נפתח דיאלוג שני. wip/fix-re8292 @ 533f4d17c. בקבוצת app.openUrl: 12/12 עוברות.
+האפליקציה עצמה לא קוראת ל-openUrl פעמיים: הסקריפטים המוזרקים (plugin_sdk_scripts, plugin_linkify_script) לא קוראים ל-app.openUrl, והקישורים האוטומטיים הם רק otzaria://.
+API_REFERENCE מתעד ש-app.openUrl מחזיר true או false, ולא מזכיר את error.forbidden בקריאה כפולה.
+אין תיקון בענף הזה. כיוון אפשרי אם (א) יאומת בלוג: קריאה שנייה לאותה כתובת בזמן שהדיאלוג פתוח מצטרפת לתשובת הראשונה במקום להיכשל, או מחזירה false. זו החלטה של המתחזקים, וצריך לאמת קודם בלוג.
