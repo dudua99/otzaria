@@ -138,3 +138,27 @@ a narrow slot; the font of the bar may load after the measurement; pinned icons 
 middle of a word without an ellipsis, all icons on one line. If the bottom bar is clean in every case, look at the other narrow places that
 show icon + name (tools screen, reader "more" bar) and say what you checked. Check overlap with open PRs #8306 #8046 #8156 first. FIX.md flow,
 REAL SHOTS at 432 px. Fixes #8387 only if reproduced.
+
+## 8393 Maharsha is not offered as a commentator on Tosafot (data, SeforimLibrary)
+Measured on v44 (table link, Maharsha Chidushei Halachot <-> Tosafot of the same tractate, baseProvenance 0):
+- type COMMENTARY in 9 tractates: BB, BK, Berachot, Gittin, Makkot, Ketubot, Pesachim, Kiddushin, Shevuot.
+- type OTHER in 19 tractates, so the pane does not list it: BM 420, Beitza 77, Bechorot 115, Chagiga 116, Chullin 206, Yevamot 214, Yoma 301,
+  Megilla 54, Moed Katan 102, Menachot 67, Nidda 258, Sota 120, Sukka 102, Sanhedrin 279, AZ 114, Eruvin 445, RH 180, Shabbat 722, Taanit 33.
+- none: Horayot, Nedarim. Maharam on Tosafot is COMMENTARY in all 17 tractates.
+Job: in Otzaria/SeforimLibrary (read its current main first, and open PRs) find where the type comes from (Sefaria link csv? a type rule in the
+generator?) and why the 19 differ; fix at the source of the decision so that same-tractate Maharsha links to Tosafot become COMMENTARY with the
+right direction (Tosafot = base). Check that a line of Maharsha on the Gemara / Rashi that only mentions Tosafot is not turned into a
+commentary: sample 40 of the OTHER links by hand and report the share that is right. Do the same count for the other super-commentaries on
+Tosafot and Rashi (Maharshal, Pnei Yehoshua, Maharam Schiff, Rashash, Korban Netanel...) and report where the same split exists; fix them only
+if the same rule covers them. Test in that repo + before/after counts. A patch in wip/fix-8393 + prbody/8393-fix (body for a SeforimLibrary PR,
+Refs Otzaria/otzaria#8393). No push there, no PR. Do not touch the linker.
+
+## 8390 plugin gets empty text for a book that is open (Shulchan Aruch OC, plugin "ve'ata kitvu" com.user.otzaria-notebooks 0.20.2)
+Reporter (0.9.99+99900, Windows, v44): with SA OC open in a tab the plugin shows empty lines; closing the book -> text appears; opening again
+-> empty again. So the app side depends on "book is open". Start: getBookContent in lib/plugins/bridge/plugin_bridge_adapter.dart (branch with
+readerState = _openReaderStateFor(book) -> PluginDivineNamesFilter.resolve / spansFor -> _filteredBookContent in compute), the raw text cache by
+UID, PluginBookContentGate. Also the per-line / range / toc / links calls of the bridge that use the open reader state. Reproduce with a real
+book of v44 (SA OC has inline notes, siman/seif marks, divine names) and a real TextBookBloc open on it, every reader state: notes on/off,
+nikud removed, divine names setting on/off, book partly loaded (lazy lines: is the open reader's content list still made of empty
+placeholders? that would give exactly "empty lines"). FIX.md flow: failing test first, history, root cause. If the plugin is public, read its
+code for the API it calls. If nothing on the app side returns empty text, say which API and state is still untested.

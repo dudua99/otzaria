@@ -1,7 +1,9 @@
 # 27.12 11:34 IL: #8213 is merged. dev = e34af2750: the search engine is now otzaria_search (SeforimSearchEngine). New branches start from the new dev; old branches: merge-tree against it before READY.
-8312b fix (28.12 TOP maintainer request: open PR #8312, daf-yomi + parasha buttons fixed at the bottom of the times panel. Read notes/new28.md section 8312b. Result prbody/8312b-fix. No comments.)
-8387 bug (28.12 TOP maintainer issue: icon names in a narrow window, uneven line height and a long word is cut. Read notes/new28.md section 8387. Result prbody/8387-fix. No comments.)
-DONE(READY -> qa) 8378r fix (28.12 TOP: last change before the PR of #8378, small. Read notes/new28.md section 8378r. Result prbody/8378r-fix. No PR, no comments.)
+8390 bug (28.12 TOP: a plugin gets empty text for a book that is open in a tab. Read notes/new28.md section 8390. Result prbody/8390-fix. No comments.)
+8393 library (28.12 TOP: Maharsha is typed OTHER on Tosafot in 19 tractates, so it is missing from the commentators. Read notes/new28.md section 8393. Result prbody/8393-fix. No PR.)
+DONE(READY -> qa) 8312b fix (28.12 TOP maintainer request: open PR #8312, daf-yomi + parasha buttons fixed at the bottom of the times panel. Read notes/new28.md section 8312b. Result prbody/8312b-fix. No comments.)
+DONE(READY -> qa) 8387 bug (28.12 TOP maintainer issue: icon names in a narrow window, uneven line height and a long word is cut. Read notes/new28.md section 8387. Result prbody/8387-fix. No comments.)
+DONE(PR #8394) 8378r fix (28.12 TOP: last change before the PR of #8378, small. Read notes/new28.md section 8378r. Result prbody/8378r-fix. No PR, no comments.)
 DONE(PR SeforimAcronymizer#155) 8379a library (28.12: data for SeforimAcronymizer: "rosh BBM", "rosh BB\"M", BBK, BBB and the same short forms for the books of Rosh on every tractate, as written under the open question of prbody/8379-qa BODY.md. Check open PRs #150 #151 there first; a patch on their main + its tests + how many queries change on v44 and that no other book is hit. Result prbody/8379a-fix. No push there, no PR.)
 DONE(needs folder listing from the reporter) 8367b bug (28.12 TOP owner: index folder of 28 GB, second round with the exact setup of the report. Read notes/new28.md section 8367b fully, then FIX.md. Result prbody/8367b-fix. No PR, no comments.)
 DONE(PR #8386) 8373s shots (28.12 TOP: English UI captures. Read notes/new28.md section 8373s. Result prbody/8373s-fix. No PR, no comments.)
