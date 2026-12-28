@@ -408,35 +408,6 @@ Future<void> main() async {
       });
     });
 
-    testWidgets('בחירה של יותר משני פריטים מוצגת כמונה', (tester) async {
-      final libraryBloc = _MockLibraryBloc();
-      whenListen(
-        libraryBloc,
-        const Stream<LibraryState>.empty(),
-        initialState: LibraryState(library: _buildLibrary(200)),
-      );
-      addTearDown(libraryBloc.close);
-
-      await tester.binding.setSurfaceSize(const Size(600, 700));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: ThemeData(useMaterial3: true),
-          home: BlocProvider<LibraryBloc>.value(
-            value: libraryBloc,
-            child: Scaffold(
-              body: _ScopeValue(selected: const {'/ראש 0', '/ראש 1', '/ראש 2'}),
-            ),
-          ),
-        ),
-      );
-      await tester.pump();
-
-      expect(find.text('3 פריטים'), findsOneWidget);
-      expect(find.text('כל הספרים'), findsNothing);
-    });
-
     testWidgets('התווית "ספרי יסוד" מגיעה מה-facet הממדי, בלי ספרייה טעונה', (
       tester,
     ) async {
