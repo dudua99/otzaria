@@ -14,3 +14,4 @@ running: suites (/tmp/run.sh: flutter test -j 1 test/find_ref test/utils test/mi
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT, push branch fix/find-ref-thousands-8378 + prbody/8378r-fix
 heartbeat: 2026-12-28T10:06:41Z
 heartbeat: 2026-12-28T10:21:43Z (loop)
+done: prbody/8378r-fix b043a9064 (branch fix/find-ref-thousands-8378 @ d013136cb) 2026-12-28T10:31:18Z
