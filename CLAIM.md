@@ -33,3 +33,4 @@ heartbeat: 2026-12-28T16:50:53Z suite branch running
 heartbeat: 2026-12-28T16:59:04Z branch suite 4163 pass 3 skip 0 fail; base suite running
 heartbeat: 2026-12-28T17:09:22Z base suite running; new tests fail on 415f8a528 (5 + contract compile)
 heartbeat: 2026-12-28T17:19:35Z base suite running
+done: prbody/re8027-fix 26cb4a1f3 (READY; wip/re-8027 @ b8dbcc251; shots qa-shots/re8027-real @ 11d46021b) 2026-12-28T17:29:43Z
