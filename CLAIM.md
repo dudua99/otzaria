@@ -18,3 +18,5 @@ next: full suites running (/home/user/w/run.sh: flutter test -j 2 on test/naviga
 
 heartbeat: 2026-12-28T08:26:13Z
 next: real shots (English UI) building in /home/user/shotwt (BEFORE=upstream/dev 68c5cad04), harness integration_test/shots_8372_test.dart (local only); tests branch vs base running
+
+done: prbody/8372-fix 5d4c500 (branch fix/hebrew-title-direction-8372 @ 77f8a77fc, shots qa-shots/8372-real @ 4f197ed60, prbody/8372-shots)
