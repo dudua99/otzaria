@@ -11,3 +11,7 @@ done so far:
 - fix fb1b9a428: context.contentText (FSI isolate, settings_text.dart) on tab titles/tooltips/workspace name/context menu/drag placeholder
 - root cause 1060b0572 (ChromeDirectionality)
 next: run test/navigation test/settings branch vs base, ui_lint, merge-tree, real shots, prbody
+
+heartbeat: 2026-12-28T08:20:25Z
+wip: wip/fix-8372 4db91e82a
+next: full suites running (/home/user/w/run.sh: flutter test -j 2 on test/navigation test/settings test/tabs test/core/windowing test/design_system/responsive test/workspaces + every test file with SettingsLanguage.english), branch vs base; then real shots (English UI), prbody
