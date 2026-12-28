@@ -7,3 +7,5 @@ done so far:
 - v44 DB at /tmp/lib44 (release v44-20261218123905 seforim-schema7.db.zst parts 000+001)
 next: per-daf link coverage RCh Shabbat vs other tractates; 8377 attached DB; 8355 biographies package
 heartbeat: 2026-12-28T08:26:35Z
+done: prbody/8360-fix cbbd413 (NOT READY, LIBRARY x3)
+time: 2026-12-28T08:30:56Z
