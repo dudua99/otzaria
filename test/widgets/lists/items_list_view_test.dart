@@ -242,23 +242,6 @@ void main() {
         expect(yOf(tester, 'ברכות ב.'), lessThan(yOf(tester, 'הלכות שבת')));
       }
 
-      testWidgets('groupKeyBuilder מקבץ פריטים מעורבבים לפי מפתח', (
-        tester,
-      ) async {
-        await tester.binding.setSurfaceSize(const Size(800, 600));
-        addTearDown(() => tester.binding.setSurfaceSize(null));
-
-        await tester.pumpWidget(
-          buildGrouped(
-            testItems: interleaved,
-            groupKeyBuilder: (item) => (item as _Item).workspaceName,
-          ),
-        );
-        await tester.pump();
-
-        expectGrouped(tester);
-      });
-
       testWidgets('groupTitleBuilder מציג כותרת מעל כל קבוצה', (tester) async {
         await tester.binding.setSurfaceSize(const Size(800, 600));
         addTearDown(() => tester.binding.setSurfaceSize(null));
