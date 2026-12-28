@@ -6,3 +6,7 @@ done so far:
 - setup started: tool/perf_probe/setup_linux_probe_env.sh, fetch_real_library.sh (DB only; new engine index not prebuilt), flutter 3.50.1 in /opt/flutter
 - reading code: side_panel_host.dart (child disposed after close via ContextOverlayPanel timer: no STAYS ALIVE there), library_panel.dart
 next: count builds / statements per panel action (widget test on real v44 + probe), compare to old screens dev 68c5cad04
+- 16:10Z env ready (flutter /opt/flutter, library v44 in ~/.cache/otzaria-real-library, no search index: new engine has no prebuilt index -> search panel shows the index-missing view only)
+- scenario + instruments pushed: wip/fix-load-panels 16c685d (load-panels/loadpanels_test.dart, ap.patch on integration_test/support/action_probe.dart of perf/action-probe-btn, sq.patch on pub-cache sqlite3-3.9.3)
+- RUNNING: dev 6e2933a3e profile build + 1 run normal with --count-builds: OTZ_LOAD_LOG=/root/wk/dev1.log tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/loadpanels_test.dart --cpu normal --data real --runs 1 --warm 1 --count-builds --out dev-normal.tsv
+next: read results; then old screens on 68c5cad04 = numbers from prbody/load-library-fix LOADS.tsv (L16 etc.)
