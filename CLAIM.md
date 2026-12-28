@@ -294,3 +294,9 @@ T3 27.12 10:35Z — re-read on dev e34af2750 (#8213):
 test/core/app_paths_test.dart | kept | T3 27.12 new group read (4 cases "index folder stays when the old engine's index is removed": system / system+custom prebuilt / user prebuilt+old folder / user old folder only — each a distinct getIndexPath branch, before and after removeForeignIndex)
 test/core/attached_library_portable_drive_test.dart | kept | T3 27.12 diff re-read (configureEngineSource stub removed with the API)
 No ta11 changes → no test/audit-ta11c.
+
+## RUN T1 28.12 16:30Z (helping) — upstream/dev 68c5cad04 → 6e2933a3e (side panels). Claim + result in one: the 3 core/ files changed by it.
+test/core/external_uri_router_test.dart | kept | diff re-read (otzaria://open/library → isA<OpenLibraryAction>() — the action type is the whole result)
+test/core/focus_repository_library_home_test.dart | kept | comment only
+test/core/windowing/mac_menu_bar_test.dart | kept | diff re-read (library menu item opens SidePanel.library and sends no navigation; tools item closes panels/flyouts) — exact
+No commits.
