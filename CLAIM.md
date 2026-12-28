@@ -575,3 +575,7 @@ prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
 ## RUN T2 28.12 06:47Z (upstream/dev 68c5cad04 — unchanged since 00:47Z; 68 open PRs, none new after #8369; blockers #7669 #8224 #3036 #8114 #8313 #8079 #8342 still open)
 Port: nothing. QA: nothing open (every READY -g-fix has a READY -g-qa; ta4e-g NOT READY (T1); ta7-g IN PROGRESS). Audit: nothing new in ta6/ta7/ta10 (dev unchanged). No QUEUE CLOSE line.
 prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
+
+## RUN T2 28.12 09:47Z (upstream/dev 68c5cad04 — unchanged since 00:47Z; 70 open PRs: new #8381 (text_book links_load_coalescing_test), #8382 (widgets link_preview_scroll_pixel_snap_test) — neither touches a ta6/ta7/ta10 file or a group-branch file; blockers #7669 #8224 #3036 #8114 #8313 #8079 #8342 still open)
+Port: nothing. QA: nothing open (every READY -g-fix has a READY -g-qa; ta4e-g NOT READY (T1); ta7-g IN PROGRESS). Audit: nothing new in ta6/ta7/ta10 (dev unchanged). No QUEUE CLOSE line.
+prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
