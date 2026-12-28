@@ -9,3 +9,9 @@ done so far:
 - #7500 (854f29fe8) already puts the bar in the panel margin; #4278 settings pixel snap = 20b428f24 (ypl)
 next: widget test measuring thumb vs text rect and per-frame physical y of content at DPR 1/1.25/1.5
 heartbeat: 2026-12-28T08:09:08Z
+wip: wip/fix-8357 1042ac1c4 (final branch fix/commentary-popup-scroll-8357 = d6f782c8d test + de0f3cf2d fix, local; pushed next)
+done so far:
+- (2) reproduced: test/widgets/misc/link_preview_scroll_pixel_snap_test.dart fails on dev at dpr 1.25/1.5 (lines move {0,1} px in same step); fix = ypl's settings snap (20b428f24) moved to lib/widgets/misc/scroll_pixel_snap.dart and used in LinkHoverPreviewContent + InlineBookNotePreviewContent; 6/6 pass
+- (1) NOT reproduced on dev: thumb x 690-698, text right 684 (6px gap) at dpr 1/1.25/1.5 — #7500 854f29fe8 already fixed it
+next: base vs branch related tests, ui_lint, merge-tree vs open PRs, BODY/VERDICT
+heartbeat: 2026-12-28T08:18:18Z
