@@ -11,3 +11,6 @@ done so far:
 - app code read: lib/search/seforim/library_index_job.dart (_write noMerge open, _waitForMerge), seforim_backend.dart (makeRoomForLibraryBuild: libraryBuildBytes = db size, built files counted as free), engine lines.rs collect_garbage (Windows: mmapped files cannot be deleted, retried at next write/writer open)
 next: build v44 library index headless (LibraryIndexJob.runHere in a flutter test), sample dir size every 5s; then cancel / kill mid-merge / second run
 heartbeat: 2026-12-28T08:30:06Z (loop)
+wip: wip/fix-8367 12da27ef8fb6ac3ba165311f285a8f6b0e85ec98
+- run1: v44 fresh build on Linux = 1.92GB final, peak 4.14GB during merge (2.2x), no leftovers (runs/run1.tsv)
+next: kill -9 mid-merge (killrun.sh kill1 60) then rerun job and check leftover removal; cancel mid-merge; Windows mmapped-delete path by code
