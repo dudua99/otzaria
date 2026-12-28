@@ -579,3 +579,8 @@ prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
 ## RUN T2 28.12 09:47Z (upstream/dev 68c5cad04 — unchanged since 00:47Z; 70 open PRs: new #8381 (text_book links_load_coalescing_test), #8382 (widgets link_preview_scroll_pixel_snap_test) — neither touches a ta6/ta7/ta10 file or a group-branch file; blockers #7669 #8224 #3036 #8114 #8313 #8079 #8342 still open)
 Port: nothing. QA: nothing open (every READY -g-fix has a READY -g-qa; ta4e-g NOT READY (T1); ta7-g IN PROGRESS). Audit: nothing new in ta6/ta7/ta10 (dev unchanged). No QUEUE CLOSE line.
 prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
+
+## RUN T2 28.12 12:47Z (upstream/dev 68c5cad04 — unchanged since 00:47Z; blockers #7669 #8224 #3036 #8114 #8313 #8079 #8342 (and #6319 for ta4e) still open)
+Port: nothing. QA: nothing open (every READY -g-fix has a READY -g-qa; ta4e-g NOT READY (T1); ta7-g IN PROGRESS). Audit: nothing new in ta6/ta7/ta10 (dev unchanged). No QUEUE CLOSE line.
+New open PRs #8384 #8385 #8386 #8388 #8391 #8392 #8394 #8395: #8386 touches reports/reporting_visual_qa_test, #8388 search/search_facet_counts_rerun_test, #8395 search/seforim/library_index_life_test (all already kept in the ledgers) — none touches a file of test/audit-ta6 / ta7 / ta10 / ta10b / ta10c.
+prbody/ta7-g-fix stays IN PROGRESS. Coordinator: CLOSE ta7 or wait.
