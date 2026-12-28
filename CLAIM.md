@@ -13,3 +13,10 @@ done so far:
 - commits: test (CompactListRow/CompactListHeader rows) + rework (CompactListRow gets body + trailingTooltip; notes rows on it)
 - env: flutter 3.50.1 at /root/sdk/flutter; apt libgtk-3-dev needed for super_native_extensions native assets
 next: run test/personal_notes, design_system, widgets/lists on branch + dev; ui_lint; merge-tree; real shots
+heartbeat: 2026-12-28T16:11:52Z
+wip: wip/re-8027 df8391043
+done so far:
+- CompactListRow gets only an optional body (+9 lines); notes rows = CompactListRow + CompactListHeader; date chip in body (phone overflow otherwise)
+- ui_lint baseline 490->487, CI_ENFORCEMENT.md synced, catalog test ok
+running: /tmp/runsuite.sh <worktree> <log> (personal_notes bookmarks history workspaces design_system widgets/lists title_bar_flyout) on branch
+next: same suite on dev worktree, merge-tree vs open PRs, real shots (notes/linuxshots/SHOTS.md), prbody/re8027-fix
