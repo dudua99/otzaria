@@ -372,3 +372,5 @@ T3 26.12: NEW group test/audit-ta3d @ 924910da6 (ta3 and ta3c are READY+QA, unto
 ## RUN T3 27.12 11:25Z (helping) — upstream/dev e34af2750 (#8213). Re-read of ta3 files changed by #8213:
 test/widgets/smart_text/render_settings_test.dart | kept | T3 27.12 diff re-read (import only)
 test/widgets/smart_text/text_renderer_service_test.dart | kept | T3 27.12 diff re-read (import only)
+
+## RUN T1 28.12 16:20Z (helping) — upstream/dev 68c5cad04 → 6e2933a3e. CLAIM: re-read of the 3 ta3 files changed by it (tour/tour_cubit_test, widgets/lists/items_list_view_test, widgets/short_window_state_screens_test). Changes → NEW group test/audit-ta3e.
