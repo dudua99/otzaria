@@ -1,0 +1,23 @@
+lib=/root/.local/share/otzaria/books
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+phase=before
+[rosh] nav "איתור" at Rect.fromLTRB(1228.6, 152.0, 1257.4, 168.0)
+[rosh] after tap FindRefDialog=0
+xwininfo:  Absolute upper-left X: 0 Absolute upper-left Y: 0 Width: 1280 Height: 800 
+window origin x=0 y=0
+[rosh] FindRefDialog=1
+[rosh] editableTexts=1
+[rosh] query="ראש בבא מציעא דף כה" field="ראש בבא מציעא דף כה"
+[rosh] partialMsg=0 roshTitle=0 mbTitle=0
+[rosh] texts=[, איתור מקורות, הקלד מקור מדויק והספר ייפתח במקומו, , מה לאתר, מקור, לדוגמה: בראשית פרק א, , , כלול ספרים אישיים, , לא הצלחנו לאתר את הספר "ראש בבא מציעא דף כה", נסה טקסט אחר לאיתור הספר המבוקש, או חפש את הטקסט עצמו במאגר, , פתח חיפוש טקסט, Enter פותח את המקור המסומן, מקשי החצים מנווטים בין התוצאות, , סגור]
+pre-shot before_rosh navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=1
+ready before_rosh window=1280x800 view=1280x800 dpr=1.0
+[mb] FindRefDialog=1
+[mb] editableTexts=1
+[mb] query="משנה ברורה דף כה" field="משנה ברורה דף כה"
+[mb] partialMsg=0 roshTitle=0 mbTitle=0
+[mb] texts=[, איתור מקורות, הקלד מקור מדויק והספר ייפתח במקומו, , מה לאתר, מקור, לדוגמה: בראשית פרק א, , , כלול ספרים אישיים, , לא הצלחנו לאתר את הספר "משנה ברורה דף כה", נסה טקסט אחר לאיתור הספר המבוקש, או חפש את הטקסט עצמו במאגר, , פתח חיפוש טקסט, Enter פותח את המקור המסומן, מקשי החצים מנווטים בין התוצאות, , סגור]
+pre-shot before_mb navRail he={ספרייה: 2, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=1
+ready before_mb window=1280x800 view=1280x800 dpr=1.0
+done
