@@ -13,3 +13,8 @@ heartbeat: 2026-12-28T11:14:11Z
 - analyze clean, ui_lint no new
 running: flutter test -j 1 test/navigation on branch and on ../base (upstream/dev)
 next: counts, merge-tree vs open PRs (8306 8046 8156), real shots at 432 px, prbody
+heartbeat: 2026-12-28T11:23:33Z
+- test/navigation -j1: branch +791 -1, base +789 -1 (same pre-existing fail navigation_repository_test #1483, root perms)
+- conflict: open PR #8156 (mmichaelush) rewrites the same NavigationBar block in main_window -> 1 conflict there (bottom_nav_labels conflict avoided by placing oneLine at class end). Variant on top of #8156 prepared in worktree ../on8156 (fix inside BottomNavLabels.destination)
+- shots env: setup.sh done (WPE + lunar libs + libjpeg), library v41 downloading (/home/user/shots/lib.sh)
+next: shots harness from prbody/8372-shots shots_8372_test.dart, 432 px window, 5 pinned tools; then prbody
