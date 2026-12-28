@@ -16,3 +16,4 @@ heartbeat: 2026-12-28T12:15:27Z
 - fix amended locally: 82c4ce070 (hasBoundedHeight guard; first version broke unbounded panels) on top of a20666225; wip/qa-8312b still has the older 0830fb39f
 running: flutter test -j 1 test/tools/calendar + personal_tools_responsive on branch (base 44132a72a: +1052 ~12 -3, the 3 fails = the new footer tests)
 next: counts, push to feat/calendar-parasha-link-8227, prbody/8312b-qa
+done: prbody/8312b-qa 307df99bb (READY; branch feat/calendar-parasha-link-8227 @ 82c4ce070, overflow fix for short panels) 2026-12-28T12:21:05Z
