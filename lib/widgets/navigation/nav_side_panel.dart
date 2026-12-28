@@ -75,6 +75,9 @@ class NavSidePanel extends StatefulWidget {
   final Widget paneContent;
   final AlignmentDirectional alignment;
   final double paneWidth;
+
+  /// ראו [AdaptiveSidePane.followsDensity].
+  final bool followsDensity;
   final double minMainContentWidth;
   final VoidCallback onClose;
   final VoidCallback? onOpen;
@@ -104,6 +107,7 @@ class NavSidePanel extends StatefulWidget {
     this.minPaneWidth = 220,
     this.maxPaneWidth,
     this.onPaneWidthChanged,
+    this.followsDensity = true,
     this.onPaneResizeEnd,
     this.onLayoutModeChanged,
     this.autoHandleResponsiveVisibility = true,
@@ -202,6 +206,7 @@ class _NavSidePanelState extends State<NavSidePanel> {
       mainContent: widget.mainContent,
       paneContent: widget.paneContent,
       paneWidth: widget.paneWidth,
+      followsDensity: widget.followsDensity,
       minMainContentWidth: widget.minMainContentWidth,
       onClose: floating && peek != null ? peek.dismiss : widget.onClose,
       onOpen: widget.onOpen,
@@ -275,6 +280,10 @@ class _NavPanelTabHeaderState extends State<NavPanelTabHeader> {
         child: widget.leadingTab == null
             ? TabBar(
                 controller: widget.controller,
+                // במצומצם החלונית צרה: הריפוד הרגיל (16) היה לוקח מהתווית.
+                labelPadding: AppDensity.of(context).isCompact
+                    ? const EdgeInsets.symmetric(horizontal: AppTokens.spaceXS)
+                    : null,
                 splashBorderRadius: AppTokens.borderRadiusAll,
                 tabs: [
                   for (var i = 0; i < widget.tabs.length; i++)
