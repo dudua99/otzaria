@@ -2085,14 +2085,12 @@ class _WorkspaceSwitchButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // בלי WorkspaceBloc (בדיקות) ה-tooltip נשאר כמקודם.
-    final (active, several) = context.select<WorkspaceBloc?, (String?, bool)>(
+    final (name, several) = context.select<WorkspaceBloc?, (String?, bool)>(
       (bloc) => (
         bloc?.state.activeWorkspace?.name,
         (bloc?.state.workspaces.length ?? 0) > 1,
       ),
     );
-    // שם עברי בכרום LTR: הפיסוק בסופו נשאר בצד שלו (issue #8372).
-    final name = active == null ? null : context.contentText(active);
     final plainTooltip = context.settingsText(
       'החלף שולחן עבודה ({shortcut})',
       args: {'shortcut': shortcut},
@@ -2170,9 +2168,12 @@ class _WorkspaceSwitchButton extends StatelessWidget {
               ),
               child: BarButton.text(
                 key: const ValueKey('title-bar-workspace-name'),
-                text: name,
+                // שם עברי בכרום LTR: הפיסוק בסופו בצד שלו (issue #8372).
+                text: context.contentText(name),
                 icon: OtzariaIcons.window_overlap_24_regular,
-                tooltip: truncated ? '$name\n$plainTooltip' : plainTooltip,
+                tooltip: truncated
+                    ? '${context.contentText(name)}\n$plainTooltip'
+                    : plainTooltip,
                 maxLines: 1,
                 onPressed: onPressed,
               ),
