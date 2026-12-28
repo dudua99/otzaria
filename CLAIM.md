@@ -14,3 +14,5 @@ done so far:
 - build: JDK25 /opt/jdk25 from github temurin, local-only hack /tmp/noandroid.py (dl.google.com blocked), LANG=C.UTF-8
 next: tests on branch (SefariaBaseTextCorrectionsTest), full :sefariasqlite:jvmTest base vs branch, BODY/VERDICT
 old: sample 40 OTHER rows by text; decide base_text_corrections.tsv vs rule; same table for Rashash/Chokhmat Shlomo/Penei Yehoshua/Gilyon HaShas/Maharam Schiff
+
+done: prbody/8393-fix 4b4965ecbfe51b916c68cc4c95367649bfd89e39 (2026-12-28T12:22:50Z)
