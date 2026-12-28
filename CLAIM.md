@@ -221,3 +221,6 @@ No ta12 changes → no test/audit-ta12d.
 ## RUN T1 28.12 16:30Z (helping) — upstream/dev 68c5cad04 → 6e2933a3e. Claim + result in one.
 test/plugins/services/plugin_settings_access_policy_test.dart | kept | diff re-read (removed setting key keyLibraryViewMode dropped from the list)
 No commits.
+
+## RUN T3 28.12 16:20Z — upstream/dev 68c5cad04 → 6e2933a3e (side-panel refactor: library / find-ref / search as side panels). Changed tests of this area re-read in full on dev 6e2933a3e (changed test bodies + siblings); run on dev: 16 files of ta11–ta14 687 pass / 2 skip (macOS-only mac_menu_bar) / 0 fail. No branch commits.
+test/plugins/services/plugin_settings_access_policy_test.dart | kept | T3 28.12 re-read — keyLibraryViewMode removed from the list (setting removed in lib)
