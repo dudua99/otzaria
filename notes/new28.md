@@ -109,3 +109,11 @@ the danger: same title, another book. Prepare a data patch only for works where 
 the same person as the biography entry (proof per row: ids, names, dates), and "zichron zot" -> "zichron zot (Lublin)". Everything doubtful
 goes to a separate list, not to the patch. Follow the rules and the validation of that repo. Result prbody/8355m-fix: the patch, the count,
 30 random rows checked by hand. No push to that repo, no PR.
+
+## 8378r narrow the reading of a single letter as a thousand
+Branch fix/find-ref-thousands-8378 @ 0de2168c2 (QA READY). Before the PR: "siman A B" is a common way to write siman 1, seif 2, so in Sefer
+Chasidim, Ta'amei HaMinhagim and the other books that write thousands only as "TT.." or "elef .." the letter must NOT be read as a thousand.
+Rule: tokens typed as letter + number get the other spellings only when the headings of that book write thousands with a letter themselves
+(Radbaz 3-6 in v41). Typed "elef KH" and typed "TTRKH" stay as in the branch. Tests: Sefer Chasidim "siman A B" gives exactly the dev result;
+all Radbaz cases stay. Same 218 real queries, dev against branch. Update BODY.md (drop the open question). Plain commit on the same branch.
+Result prbody/8378r-fix with the complete BODY.md for the PR.
