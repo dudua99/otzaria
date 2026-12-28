@@ -315,3 +315,7 @@ test/personal_notes/personal_notes_book_key_test.dart | kept | T2 27.12 +1 'ספ
 ## RUN T3 28.12 04:20Z — nothing to do: upstream/dev 68c5cad04 unchanged since the 01:20Z run. PRs closed since: only #8361 (already covered, not a blocker). 68 open PRs (search API).
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c-g-fix newer only by the #8342 note); ta4e NOT READY (parked, #6319 open); ta7 IN PROGRESS (T2, claim/ta7 03:49Z). No QUEUE CLOSE line.
 - Audit: no unaudited unblocked file in ta11–ta14. No branch commits.
+
+## RUN T3 28.12 07:20Z — nothing to do: upstream/dev 68c5cad04 unchanged since the 04:20Z run. No PR closed since 04:00Z; 68 open PRs (search API).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c-g-fix newer only by the #8342 note); ta4e NOT READY (parked, #6319 open); ta7 IN PROGRESS (T2, claim/ta7 06:48Z). No QUEUE CLOSE line.
+- Audit: no unaudited unblocked file in ta11–ta14. No branch commits.
