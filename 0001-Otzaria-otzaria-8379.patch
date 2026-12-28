@@ -1,0 +1,42 @@
+From 8d06b22278c655b56acc0d5054c2b68c613afc91 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Mon, 28 Dec 2026 09:57:40 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=AA=20=D7=91?=
+ =?UTF-8?q?=D7=A2=D7=9C=D7=95=D7=AA:=20'=D7=A8=D7=90"=D7=A9=20=D7=91=D7=91?=
+ =?UTF-8?q?"=D7=9E',=20'=D7=91"=D7=A7',=20'=D7=91"=D7=91',=20'=D7=A2"?=
+ =?UTF-8?q?=D7=96',=20'=D7=A8"=D7=94'=20=D7=95'=D7=9E=D7=95"=D7=A7'=20?=
+ =?UTF-8?q?=D7=A9=D7=99=D7=99=D7=9B=D7=99=D7=9D=20=D7=9C=D7=A4=D7=A1=D7=A7?=
+ =?UTF-8?q?=D7=99=20=D7=94=D7=A8=D7=90"=D7=A9=20=D7=A2=D7=9C=20=D7=94?=
+ =?UTF-8?q?=D7=9E=D7=A1=D7=9B=D7=AA=20(Otzaria/otzaria#8379)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: dudua99 <99@9900.co.il>
+---
+ data/alias_ownership_cases.tsv | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/data/alias_ownership_cases.tsv b/data/alias_ownership_cases.tsv
+index 1000520..d864019 100644
+--- a/data/alias_ownership_cases.tsv
++++ b/data/alias_ownership_cases.tsv
+@@ -85,3 +85,15 @@
+ ר״חננאל דברים	-
+ ר"ח פסחים	רבינו חננאל על מסכת פסחים
+ ר"ח שבועות	רבינו חננאל על מסכת שבועות
++ראש בבמ	פסקי הראש על בבא מציעא
++רא"ש בב"מ	פסקי הראש על בבא מציעא
++רא"ש ב"מ	פסקי הראש על בבא מציעא
++פסקי הרא"ש בב"מ	פסקי הראש על בבא מציעא
++רא"ש בב"ק	פסקי הראש על בבא קמא
++רא"ש ב"ק	פסקי הראש על בבא קמא
++פסקי הרא"ש בב"ק	פסקי הראש על בבא קמא
++רא"ש בב"ב	פסקי הראש על בבא בתרא
++רא"ש ב"ב	פסקי הראש על בבא בתרא
++רא"ש ע"ז	פסקי הראש על עבודה זרה
++רא"ש ר"ה	פסקי הראש על ראש השנה
++רא"ש מו"ק	פסקי הראש על מועד קטן
+-- 
+2.43.0
+
