@@ -23,3 +23,8 @@ next: same suite on dev worktree, merge-tree vs open PRs, real shots (notes/linu
 heartbeat: 2026-12-28T16:15:44Z
 - real shots: env ready (WPE+lunar libs+libjpeg62 in /opt/wpe-sdk/lib, library v41 sha ok); harness /root/shots/shots_re8027_test.dart (local); running BEFORE (dev 6e2933a3e) in worktree /home/user/shotwt
 next: AFTER run (checkout wip/re-8027 in shotwt), push qa-shots/re8027-real, base suite, merge-tree, prbody/re8027-fix
+heartbeat: 2026-12-28T16:32:34Z
+wip: wip/re-8027 b8dbcc251
+- fixed: body now under the whole row (hover no longer re-wraps preview); contract tests for it
+- BEFORE shots done (local /root/shots/out), AFTER rerun + suites branch then base running: /tmp/runsuite.sh <wt> <log>
+next: push qa-shots/re8027-real, counts, prbody/re8027-fix
