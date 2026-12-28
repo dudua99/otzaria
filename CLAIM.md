@@ -13,3 +13,4 @@ done so far:
 running: full run PROBE_OPTIMIZE=0 PROBE_CHANGE=20 (log ~/runs/u_noopt.log)
 next: OPT=1 run, economy run, Windows unlink-of-mapped-file simulation (LD_PRELOAD), removeForeignIndex path
 heartbeat: 2026-12-28T09:36:45Z (loop)
+heartbeat: 2026-12-28T09:51:49Z (loop)
