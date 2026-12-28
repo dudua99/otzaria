@@ -15,3 +15,6 @@ next: run test/navigation test/settings branch vs base, ui_lint, merge-tree, rea
 heartbeat: 2026-12-28T08:20:25Z
 wip: wip/fix-8372 4db91e82a
 next: full suites running (/home/user/w/run.sh: flutter test -j 2 on test/navigation test/settings test/tabs test/core/windowing test/design_system/responsive test/workspaces + every test file with SettingsLanguage.english), branch vs base; then real shots (English UI), prbody
+
+heartbeat: 2026-12-28T08:26:13Z
+next: real shots (English UI) building in /home/user/shotwt (BEFORE=upstream/dev 68c5cad04), harness integration_test/shots_8372_test.dart (local only); tests branch vs base running
