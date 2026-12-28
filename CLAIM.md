@@ -870,3 +870,5 @@ T3 28.12 22:40Z: group test/audit-ta1e @ 0174a532e (1 commit on upstream/dev 0f9
 
 ## QA T2 28.12 22:52Z — qa-ta1e-g: READY (prbody/ta1e-g-qa 7fc81ed1e). test/audit-ta1e @ 0174a532e: merged test is a superset of the removed copy (same book id 7, 2 commentators, all 26 lines + icons; withIcons only changes describeContextMenu); mutation commentators_menu.dart:157 take(1) reproduced (dev file: only the removed copy fails; branch: merged test fails). page_shape base 0f9235cde 395/0/0 → branch 394/0/0; folder coverage 24912 = 24912; analyze/format clean; merge-tree with 39ade0388 clean; no open PR (69) touches the file.
 test/text_book/view/page_shape/simple_text_viewer_menu_entries_test.dart | QA T2 28.12 READY (ta1e-g)
+
+CLAIM T2 28.12 22:56Z (helping, dev 39ade0388, #8281): test/text_book/view/combined_view/combined_book_screen_test.dart (+320, new cases for anchor-preview row rebuilds) — auditing now. Any change → NEW group test/audit-ta1f.
