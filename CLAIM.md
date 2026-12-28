@@ -429,3 +429,8 @@ test/release/semantic_release_components_test.dart | kept | T1 27.12 diff re-rea
 
 ## RUN T1 28.12 00:21Z — upstream/dev a865de22b → 68c5cad04 (#8282 book.unlisted, #8361, engine v0.3.5)
 test/support/small_seforim_library.dart | kept | T1 28.12 diff re-read (#8282: SELECT * and listing: BookListing.fromDb(unlisted) on each TextBook — helper used by many files, protected)
+
+## RUN T1 28.12 15:21Z — upstream/dev 68c5cad04 → 6e2933a3e (5acf9a271 library/find-ref/search as side panels, b0845628c, 6e2933a3e)
+test/perf/design_system_hot_paths_perf_test.dart | kept | T1 28.12 diff re-read: 'library_list' (LibraryBrowser list/grid, removed from lib) → 'library_panel' (LibraryPanelHarness, tree + results views, 300 books; open + 30 drags recorded) — perf guard, protected
+test/support/side_panel_harness.dart | kept | T1 28.12 NEW helper (SidePanelsController per window, SidePanelTestArea/Surface) — used by 18 test files (protected)
+test/unit/mocks/mock_settings_repository.mocks.dart | kept | T1 28.12 generated mock: 3 removed settings methods dropped
