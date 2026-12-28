@@ -9,3 +9,5 @@ done so far:
 - 8373: test b68b979224 fails on dev, fix ddf5ddd25f (arb+catalog)
 next: related tests branch vs base, then shots (English report form)
 heartbeat: 2026-12-28T08:16:36Z
+done: prbody/8373-fix 422fed6 (READY, shots needed; 8370 NOT READY maintainer decision)
+time: 2026-12-28T08:24:45Z
