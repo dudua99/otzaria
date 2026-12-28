@@ -7,3 +7,4 @@ progress 2026-12-28T08:17:04Z: env ready (flutter 3.50.1, WPE+lunar libs, lib v4
 next: flutter test integration_test/shots_8349s_test.dart -d linux --dart-define=SHOTS_DIR=... --dart-define=PHASE=after
 heartbeat: 2026-12-28T08:32:07Z (loop)
 heartbeat: 2026-12-28T08:47:09Z (loop)
+done: prbody/8349s-fix a2312847039677569edcd8601042f4130a4a2e88 (shots qa-shots/8333b-real e2b2bf74c)
