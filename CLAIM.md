@@ -382,3 +382,4 @@ test/widgets/short_window_state_screens_test.dart | kept | diff re-read (Library
 test/widgets/lists/items_list_view_test.dart | kept (QA T2 28.12: ta3e-1 removal reverted, e7d826fd6)
 
 CLAIM T3 28.12 22:35Z (dev 0f9235cde, #8267): test/widgets/smart_text/long_line_chunks_test.dart (changed) — auditing now
+test/widgets/smart_text/long_line_chunks_test.dart | kept | T3 28.12 diff read + siblings on dev 0f9235cde (#8265/#8267, +4 cases): spaceless 200k-char word → exact join + every chunk ≤ kLongLineChunkChars+kLongWordChars (issue tag); grapheme boundaries (ניקוד, emoji, ZWJ, flag, skin tone × every shift) → every start on a cluster boundary; spaceless word inside a styled span / LRI isolate → null (the in-word path; the older 'ספאן מעוצב ארוך' :130 and 'בידוד' :152 cases use spaced text, so they never reach it); widget: SmartTextWidget paragraphs ≤ limit + full text (issue tag). Run on dev: 31 pass.
