@@ -295,6 +295,38 @@ void main() {
       expect(env.bloc.state.isChangingTabs, isFalse);
     },
   );
+  // re8073b (#7883): הקפאת הכרטיסיות בעת יצירת האירוע. כתיבה שממתינה בתור
+  // מחזירה כרטיסייה שכבר הוסרה גם מהשמירה וגם מהחלון — כמו גיזום כרטיסיות של
+  // תוסף מושבת (שלב ב׳, עדיין לא קיים ב-dev).
+  test(
+    'queued pin does not bring back a tab removed while it waited',
+    () async {
+      final keep = ToolTab(toolId: 'other.tool', title: 'keep');
+      final plugin = ToolTab(toolId: 'test.plugin', title: 'plugin');
+      final env = await _Harness.create(live: [keep, plugin]);
+      final gate = env.repository.blockNextMutation();
+      env.bloc.add(RenameWorkspace(workspaceId: 'C', newName: 'C2'));
+      await gate.started.future;
+      final saved = Completer<bool>();
+      env.bloc.add(
+        SetWorkspacePinned(
+          workspaceId: 'A',
+          isPinned: true,
+          tabsToSave: env.live,
+          onCompleted: saved.complete,
+        ),
+      );
+      // חלון אחר גוזם את הכרטיסייה מהשמירה, והחלון הזה סוגר אותה.
+      env.repository.items = [
+        for (final w in env.repository.items)
+          w.id == 'A' ? w.copyWith(tabs: [_Tab('keep')]) : w,
+      ];
+      env.live = [keep];
+      gate.release.complete();
+      expect(await saved.future, isTrue);
+      expect(env.titles('A'), ['keep']);
+    },
+  );
 }
 
 class _Harness {
