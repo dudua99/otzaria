@@ -345,3 +345,10 @@ test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | T3 2
 - ta8 (helping): workspaces_view_test re-read on aec3621e8, kept (claim/ta8 ba4ed2b3a). Name lost the "#6993" tag upstream (comment keeps it) — coordinator note.
 - Other results: ta10c/ta9/ta9b -g-fix newer than their qa only by notes / T1's dev-merge (as before); ta3e NOT READY (net empty, not to include); ta4e NOT READY (parked); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
 - Audit: no unaudited unblocked file in ta11–ta14. No commits on group branches.
+
+## RUN T3 28.12 22:20Z–23:25Z — upstream/dev aec3621e8 → 0f9235cde (#8321 #8386 #8305 #8310 #8239 #8267). 67 open PRs (search API, heads fetched).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c/ta9/ta9b newer only by notes / dev-merge, as before); ta3e NOT READY (net empty); ta4e NOT READY (parked); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
+- ta13: find_ref_heading_definite_article_test (#8310) already read by T1 21:31Z (kept). No other ta11–ta14 file changed.
+- Helping, changed on dev: ta8 semantic_data_panel_offline_test (#8239, new, 12 cases) kept; ta3 long_line_chunks_test (#8267, +4) kept — 31 pass.
+- Closed unmerged since 19:00Z: #7669 #8335 #8157 #8347 #8325 #8307. Freed only by #7669: ta1 simple_text_viewer_menu_entries_test (1 merge → NEW group test/audit-ta1e @ 0174a532e, prbody/ta1e-g-fix READY e656abc1f, needs qa-ta1e-g not T3), ta1 selected_text_copy_test kept, ta3 anchor_marker_display_contract_test kept; ta7 link_anchor_markers + commentary_print_markers claimed by T2 22:05Z. semantic_data_panel_folder_actions/paths (ta8 skip list) no longer exist on dev. Every other skipped file is still touched by an open PR (#6319 #6220 #6283 #8337 #3036 #8156 #8046 #8224).
+- Env note: native assets need libgtk-3-dev (apt) before the first test run.
