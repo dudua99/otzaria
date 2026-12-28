@@ -15,3 +15,4 @@ heartbeat: 2026-12-28T12:33:18Z
 - v44 DB checked (release v44-20261218123905): book_base_text of all Maharsha = tractate only (also the 9 chained); 29/30 Maharsha halachot volumes have their own alt structure; only Moed Katan (2918) has Chapters (inherited); Tosafot MK chapters = MK chapters (same names, same amuds) -> chooseDafBoundaryBase keeps MK as donor -> no alt-TOC change
 - running: JAVA_HOME=/opt/jdk25 ./gradlew :sefariasqlite:jvmTest in /home/user/w/base (main 7dbe66d8) then /home/user/w/br (branch), local hack tools/noandroid.py (strip android target + Stable stub), logs /home/user/w/{base,br}.log
 next: compare counts, merge-tree vs open SeforimLibrary PRs, own sample of 40 rows (other seed), write prbody/8393-qa
+done: prbody/8393-qa 050146349a1bf93132d7a89e1c0472ce549ed85d (2026-12-28T12:45:05Z)
