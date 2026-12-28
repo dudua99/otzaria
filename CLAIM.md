@@ -7,3 +7,9 @@ instructions: QUEUE line 8379a + prbody/8379-qa BODY.md (להחלטת המתחז
 done so far:
 - SeforimAcronymizer PRs #150 #151 both MERGED (master 08578e8)
 next: add literal aliases ראש בב"מ / רא"ש בב"מ (+בבמ forms) etc for all Rosh tractates in data/acronymizer.sql via export-canonical.sh; ownership tests; v44 find-ref measurement
+progress 2026-12-28T09:58:33Z:
+wip: wip/fix-8379a 995c6b5
+done so far:
+- patch on SeforimAcronymizer master 08578e8: 2 commits (ownership tests 12 fail before; data 11 aliases on 6 Rosh books, export-canonical). validate-db vs latest release ok, ownership 96/0, literal 225/0, rules ok, unittest ok
+- v44 seforim.db downloaded (parts sha match manifest) at /home/user/v44 (container only)
+next: patched v44 db (insert book_acronym rows by title) + fv_harness_test.dart from wip/fix-8301 on upstream/dev 68c5cad04, queries = 8301 q1+wide + rosh queries; compare
