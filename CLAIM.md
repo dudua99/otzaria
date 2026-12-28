@@ -436,3 +436,4 @@ test/support/side_panel_harness.dart | kept | T1 28.12 NEW helper (SidePanelsCon
 test/unit/mocks/mock_settings_repository.mocks.dart | kept | T1 28.12 generated mock: 3 removed settings methods dropped
 
 CLAIM T1 28.12 21:23Z (dev 58c150322, #8321): test/tools/dictionary/laaz_rashi_line_lookup_test.dart (changed) — auditing now
+test/tools/dictionary/laaz_rashi_line_lookup_test.dart | kept | T1 28.12 diff read on dev 58c150322 (#8321): the old "REFERENCE is ignored" case became "REFERENCE link to Rashi loads" (hasLength(1); the only entry the loader has) + a table of LINKER/OTHER/QUOTATION ignored (isEmpty) — exactly the new condition in dictionary_lookup_repository.dart:998-1003, both sides guarded, no parallel test elsewhere. Green.
