@@ -332,3 +332,9 @@ test/personal_notes/personal_notes_book_key_test.dart | kept | T2 27.12 +1 'ספ
 test/personal_notes/personal_notes_screen_test.dart | kept | diff re-read (currentCategory removed; rebuild case now drives authorFilter + reset instead of preview/category — still asserts the notes tree is not rebuilt)
 test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | currentCategory removed only
 No commits.
+
+## RUN T3 28.12 16:20Z — upstream/dev 68c5cad04 → 6e2933a3e (side-panel refactor: library / find-ref / search as side panels). Changed tests of this area re-read in full on dev 6e2933a3e (changed test bodies + siblings); run on dev: 16 files of ta11–ta14 687 pass / 2 skip (macOS-only mac_menu_bar) / 0 fail. No branch commits.
+test/personal_notes/personal_notes_screen_test.dart | kept | T3 28.12 re-read — rebuild test now emits authorFilter + initial (non-catalog fields; buildWhen LibraryState.catalogChanged at personal_notes_screen.dart:1034); currentCategory args removed
+test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | T3 28.12 re-read — currentCategory arg removed
+- Port: nothing. QA: prbody/ta9d-g-fix (T1, READY, no qa) → claimed qa-ta9d-g, QA READY → prbody/ta9d-g-qa c7588253e (mutation library_items.dart:237 → 9 remaining tests fail; test/library/view base 242 / branch 241). ta9/ta9b -g-fix newer than their qa only by T1's dev-merge (obsolete rows dropped, dev side kept). ta4e NOT READY (parked); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
+- Open PRs: 79 (search API, heads fetched).
