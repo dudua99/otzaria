@@ -327,3 +327,8 @@ test/personal_notes/personal_notes_book_key_test.dart | kept | T2 27.12 +1 'ספ
 ## RUN T3 28.12 13:20Z — nothing to do: upstream/dev 68c5cad04 unchanged since the 10:20Z run. No PR closed since 00:15Z (#8361); 80 open PRs (search API) — blockers #6319 #7669 #8224 #3036 #8114 #8313 #8079 all still open.
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa; ta4e NOT READY (parked, #6319 open); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
 - Audit: no unaudited unblocked file in ta11–ta14. No branch commits.
+
+## RUN T1 28.12 16:30Z (helping) — upstream/dev 68c5cad04 → 6e2933a3e. Claim + result in one.
+test/personal_notes/personal_notes_screen_test.dart | kept | diff re-read (currentCategory removed; rebuild case now drives authorFilter + reset instead of preview/category — still asserts the notes tree is not rebuilt)
+test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | currentCategory removed only
+No commits.
