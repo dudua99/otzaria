@@ -426,3 +426,6 @@ CORRECTION T3 27.12 11:35Z: test/installer/installer_scripts_test.dart is listed
 
 ## RUN T1 27.12 18:21Z — upstream/dev 2eb9b4caa → a865de22b (archived engine repositories removed)
 test/release/semantic_release_components_test.dart | kept | T1 27.12 diff re-read on dev a865de22b (fake GitHub URL and expected repository renamed to Otzaria/SeforimSemanticSearch; exact asserts unchanged; no new case)
+
+## RUN T1 28.12 00:21Z — upstream/dev a865de22b → 68c5cad04 (#8282 book.unlisted, #8361, engine v0.3.5)
+test/support/small_seforim_library.dart | kept | T1 28.12 diff re-read (#8282: SELECT * and listing: BookListing.fromDb(unlisted) on each TextBook — helper used by many files, protected)
