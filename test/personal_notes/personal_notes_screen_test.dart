@@ -10,7 +10,6 @@ import 'package:otzaria/core/app_paths.dart';
 import 'package:otzaria/core/messages/common_messages.dart';
 import 'package:otzaria/core/windowing/dialog_owner.dart';
 import 'package:otzaria/personal_notes/services/personal_notes_import_export_service.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -38,7 +37,7 @@ import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/tools/calendar/bloc/calendar_cubit.dart';
 import 'package:otzaria/tools/calendar/helpers/calendar_date_helpers.dart';
 import 'package:otzaria/settings/engine/settings_repository.dart';
-import 'package:otzaria/widgets/layout/app_card.dart';
+import 'package:otzaria/widgets/lists/grouped_list_parts.dart';
 import 'package:otzaria/widgets/lists/nav_tree_tile.dart';
 
 import '../test_helpers/memory_cache_provider.dart';
@@ -1022,10 +1021,7 @@ void main() {
 
     int builtCount(Finder finder) => finder.evaluate().length;
     final headers = builtCount(
-      find.byIcon(
-        FluentIcons.text_align_right_24_regular,
-        skipOffstage: false,
-      ),
+      find.byType(GroupedListHeader, skipOffstage: false),
     );
     final tocBuilders = builtCount(
       find.byWidgetPredicate(
@@ -1268,9 +1264,9 @@ void main() {
     expect(find.text('קבלה'), findsOneWidget);
   });
 
-  // שאלה פתוחה 5 (הוכרע B): במגע הכרטיס 188 וכפתורים של 48; במחשב 170 ו-32.
+  // שאלה פתוחה 5 (הוכרע B): במגע כפתורים של 48, במחשב 32.
   testWidgets(
-    'כפתורי כרטיס ההערה: 48 במגע בכרטיס גבוה יותר, צמודים במחשב',
+    'כפתורי שורת ההערה: 48 במגע, צמודים במחשב, ונכנסים בשורה',
     (tester) async {
       tester.view.physicalSize = const Size(1200, 800);
       tester.view.devicePixelRatio = 1;
@@ -1287,15 +1283,8 @@ void main() {
           .first;
       expect(tester.getSize(delete), Size.square(touch ? 48 : 32));
       final row = find
-          .ancestor(
-            of: find.text('כותרת 0'),
-            matching: find.byWidgetPredicate(
-              (w) => w is SizedBox && w.height != null && w.height! > 100,
-            ),
-          )
+          .ancestor(of: find.text('כותרת 0'), matching: find.byType(InkWell))
           .first;
-      expect(tester.getSize(row).height, touch ? 188 : 170);
-      // שלושת הכפתורים נכנסים בכרטיס, בלי גלישה.
       expect(tester.takeException(), isNull);
       expect(
         tester.getRect(delete).bottom,
@@ -1308,7 +1297,7 @@ void main() {
     }),
   );
 
-  testWidgets('כרטיסי ההערות נשארים שלושה בשורה ובסדר השורות', (tester) async {
+  testWidgets('שורות ההערות נשארות אחת מתחת לשנייה ובסדרן', (tester) async {
     tester.view.physicalSize = const Size(1200, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -1318,12 +1307,9 @@ void main() {
     final first = tester.getTopLeft(find.text('כותרת 0'));
     final second = tester.getTopLeft(find.text('כותרת 1'));
     final third = tester.getTopLeft(find.text('כותרת 2'));
-    final fourth = tester.getTopLeft(find.text('כותרת 3'));
-    expect(second.dy, first.dy);
-    expect(third.dy, first.dy);
-    expect({first.dx, second.dx, third.dx}, hasLength(3));
-    expect(fourth.dy, greaterThan(first.dy));
-    expect(fourth.dx, first.dx);
+    expect(second.dy, greaterThan(first.dy));
+    expect(third.dy, greaterThan(second.dy));
+    expect({first.dx, second.dx, third.dx}, hasLength(1));
 
     await tester.scrollUntilVisible(
       find.text('כותרת 39'),
@@ -1334,30 +1320,37 @@ void main() {
   });
 
   testWidgets(
-    'ספר עם פחות הערות משורה מלאה פורש את כרטיסיו לכל הרוחב (#7982)',
+    'כל שורות ההערות ברוחב הרשימה, כמו בסימניות ובהיסטוריה (#7982)',
     (tester) async {
       tester.view.physicalSize = const Size(1600, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
 
-      await pumpScreenWithManyNotes(tester, books: 2, count: 1);
+      // ספר אחד עם הערה אחת וספר עם ארבע: אותו רוחב בכל השורות.
+      await pumpScreenWithManyNotes(tester, books: 2, count: 4);
 
       final list = tester.getRect(find.byType(ListView).last);
-      final card = tester.getRect(
-        find
-            .ancestor(of: find.text('כותרת 0'), matching: find.byType(AppCard))
-            .first,
+      final rows = find.ancestor(
+        of: find.text('כותרת 0'),
+        matching: find.byType(InkWell),
       );
-      // ריפוד הרשימה 16 מכל צד; הכרטיס היחיד של הספר תופס את כל השורה.
-      expect(card.width, moreOrLessEquals(list.width - 32, epsilon: 1));
+      final more = find.ancestor(
+        of: find.text('כותרת 3'),
+        matching: find.byType(InkWell),
+      );
+      // ריפוד הרשימה 16 מכל צד.
+      for (final row in [rows.first, more.first]) {
+        expect(
+          tester.getRect(row).width,
+          moreOrLessEquals(list.width - 32, epsilon: 1),
+        );
+      }
     },
   );
 
   testWidgets(
-    'כפתור "פתח" בכרטיס מציג את כל נוסח ההערה ו"סגור" מקצר שוב (#7982)',
-    (
-      tester,
-    ) async {
+    'כפתור "פתח" בשורת ההערה מציג את כל נוסחה ו"סגור" מקצר שוב (#7982)',
+    (tester) async {
       tester.view.physicalSize = const Size(1600, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -1369,29 +1362,38 @@ void main() {
       final tail = find.textContaining('סוף ההערה 1', findRichText: true);
       expect(tail, findsNothing);
 
-      final expand = find.ancestor(
+      final row = find.ancestor(
         of: find.text('כותרת 1'),
-        matching: find.byType(AppCard),
+        matching: find.byType(InkWell),
       );
-      Finder toggle(String tooltip) =>
-          find.descendant(of: expand.first, matching: find.byTooltip(tooltip));
-      final rowHeight = tester.getSize(expand.first).height;
+      Finder button(String tooltip) =>
+          find.descendant(of: row.first, matching: find.byTooltip(tooltip));
+      final rowHeight = tester.getSize(row.first).height;
+      // הכפתור בשורה אחת עם העריכה והמחיקה, כמו בהערה שליד הספר.
+      expect(
+        tester.getCenter(button('פתח')).dy,
+        tester.getCenter(button('מחיקה')).dy,
+      );
+      expect(
+        tester.getCenter(button('עריכה')).dy,
+        tester.getCenter(button('מחיקה')).dy,
+      );
 
-      await tester.tap(toggle('פתח'));
+      await tester.tap(button('פתח'));
       await tester.pumpAndSettle();
       expect(tail, findsOneWidget);
       expect(tester.takeException(), isNull);
-      expect(tester.getSize(expand.first).height, greaterThan(rowHeight));
-      // שאר הכרטיסים בשורה נשארים בגובהם ובתצוגה המקוצרת.
+      expect(tester.getSize(row.first).height, greaterThan(rowHeight));
+      // שאר ההערות נשארות בתצוגה המקוצרת.
       expect(
         find.textContaining('סוף ההערה 0', findRichText: true),
         findsNothing,
       );
 
-      await tester.tap(toggle('סגור'));
+      await tester.tap(button('סגור'));
       await tester.pumpAndSettle();
       expect(tail, findsNothing);
-      expect(tester.getSize(expand.first).height, rowHeight);
+      expect(tester.getSize(row.first).height, rowHeight);
     },
   );
 
