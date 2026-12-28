@@ -14,3 +14,4 @@ heartbeat: 2026-12-28T16:18:11Z — 8397 OK (analyze 0, 300/300); 8396 analyze 0
 heartbeat: 2026-12-28T16:37:58Z — 8385 8384 8382 8349 OK so far; running 8320 then the rest; dev baseline at ~7450 tests
 heartbeat: 2026-12-28T16:58:02Z — 8320 OK (3385 tests); continuing 8319..
 heartbeat: 2026-12-28T17:18:21Z — dev baseline done (7 root-only permission failures); 8319 8318 OK; running 8309 (m-dev) and 8144 (m-base)
+heartbeat: 2026-12-28T17:36:54Z — 8144 8309 8079 8308 7417 done; 8307 then 8298 left
