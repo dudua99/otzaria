@@ -102,3 +102,10 @@ Fix only in the app; a finding in the engine = facts in the VERDICT, no PR there
 English UI captures for branch fix/english-save-for-later-8373 @ 5a886b3e1, the states in the REAL SHOTS comment of prbody/8373-qa BODY.md,
 per notes/linuxshots/SHOTS.md, push to qa-shots/8373-real. Then prbody/8373s-fix: VERDICT first line READY, BODY.md = prbody/8373-qa BODY.md
 with the comment replaced by the before/after images pinned to the commit.
+
+## 8355m data: more biography works linked to books (repo Otzaria/toldot-gedolei-yisrael)
+prbody/8360-fix: 192 of 6,200 works have `books`; 618 unmapped works have a book with the identical title in v44. Closed app PR #5660 shows
+the danger: same title, another book. Prepare a data patch only for works where the title is identical AND the author of the book in v44 is
+the same person as the biography entry (proof per row: ids, names, dates), and "zichron zot" -> "zichron zot (Lublin)". Everything doubtful
+goes to a separate list, not to the patch. Follow the rules and the validation of that repo. Result prbody/8355m-fix: the patch, the count,
+30 random rows checked by hand. No push to that repo, no PR.

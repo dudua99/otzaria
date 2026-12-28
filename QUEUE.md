@@ -1,6 +1,7 @@
 # 27.12 11:34 IL: #8213 is merged. dev = e34af2750: the search engine is now otzaria_search (SeforimSearchEngine). New branches start from the new dev; old branches: merge-tree against it before READY.
 8367b bug (28.12 TOP owner: index folder of 28 GB, second round with the exact setup of the report. Read notes/new28.md section 8367b fully, then FIX.md. Result prbody/8367b-fix. No PR, no comments.)
 8373s shots (28.12 TOP: English UI captures. Read notes/new28.md section 8373s. Result prbody/8373s-fix. No PR, no comments.)
+8355m library (28.12: biographies, map works to books only with proof of the same author. Read notes/new28.md section 8355m. Result prbody/8355m-fix. No PR, no push to the data repo, no comments.)
 DONE(READY -> qa) 8372 bug (28.12 TOP owner: English UI: the final sign of a Hebrew title is at the wrong end. Read notes/new28.md section 8372 fully, then FIX.md. Result prbody/8372-fix. No PR, no comments.)
 DONE(NOT READY: import vs restore, maintainer decision) 8371 bug (28.12 TOP owner: a restored backup on a new computer brings tabs and history but not the settings. Read notes/new28.md section 8371 fully, then FIX.md. Result prbody/8371-fix. No PR, no comments.)
 DONE(READY -> qa) 8357 bug (28.12 TOP owner: popup commentary window: uneven scroll + scrollbar over the text. Read notes/new28.md section 8357 fully, then FIX.md. Result prbody/8357-fix. No PR, no comments.)
