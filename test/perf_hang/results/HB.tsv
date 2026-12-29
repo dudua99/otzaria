@@ -65,3 +65,5 @@ reporter+2605770176+5289d278d6	pageshape4-partial after-jump frame 4	mounted=0	u
 reporter+2605770176+5289d278d6	pageshape4-partial after-jump frame 5	mounted=0	unmounted=0	rows=192	us=31340
 reporter+2605770176+5289d278d6	pageshape4-partial after-jump frame 6	mounted=0	unmounted=0	rows=192	us=32149
 reporter+2605770176+5289d278d6	pageshape4-partial close	mounted=1	unmounted=8566	rows=0	us=48946
+dev-26b643ca2	restore3 first frame	mounted=2519	unmounted=4	rows=26
+dev-26b643ca2	restore3 after harness visits	mounted=4345	unmounted=949	rows=50
