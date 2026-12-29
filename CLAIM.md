@@ -18,3 +18,4 @@ next:
 3. re-run scripts/split_check.py upstream/dev HEAD (expect only listed renames; verify with a rename-map script as in this claim history)
 4. proof 4: full flutter test branch vs upstream/dev in shards (3040 test files), proof 5: Xvfb start log, proof 6: main.dart import path; TABLE.tsv + VERDICT + prbody/split29e-fix
 heartbeat: 2026-12-29T17:34:38Z resumed by U1 (same run); working on rtf_to_otzaria.dart tables
+heartbeat: 2026-12-29T17:39:17Z rtf: rtf_tables.dart (part, extension _RtfTables on _RtfParser + _RtfCellDef/_RtfCell/_RtfRow) and rtf_embedded_units.dart (part, extension _RtfEmbeddedUnits: _emitFootnote/_emitTextBox/_emitPicture); no renames, split_check only part/extension headers; rtf 1305->1093; related tests = dev; wip 3ca0ce70bf
