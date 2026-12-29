@@ -11,3 +11,4 @@ heartbeat: 2026-12-29T22:48:39Z
 done so far: split_check whole range MISSING 440 = sum of the 6 branches (2+79+37+57+256+9), each part same patch-id as its source branch; names gone = only private renames already listed by the parts. merge-tree vs 71 open PRs + our fix branches: no new conflict. flutter analyze clean, format clean (69 files), ui_lint exit 0.
 running: full flutter test, branch (/home/user/otzaria) and dev (/tmp/w/base worktree), 'flutter test -j 2 --reporter expanded' (re-run the same to reproduce).
 next: compare counts/failures, TABLE.tsv (join of the 6 tables), BODY/VERDICT.
+heartbeat: 2026-12-29T23:03:41Z (loop, full suite running)
