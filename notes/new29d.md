@@ -81,3 +81,22 @@ Open PR #7669 (markers) touches the same drawing: check merge-tree.
 With PR #8419 and PR #8156 merged together, side_panels_density_test "in compact mode more books fit" throws "LibraryStickyHeaders was used after being
 disposed" (alone too): _RenderStickyLayout.headers is final, so a tree that moves to a new panel state keeps the headers of the old one. Debug only
 (assert). Check again when the second of the two is merged. Also expectations: row 44 -> 38, touch 44 -> 48, 10 rail items -> 9 with PR #8436.
+
+## notes8488: #8488 notes on commentaries ignore "show only notes of the visible text"
+lib/personal_notes/widgets/commentary_notes_section.dart (374da65e, #1637, later #5989). Prove with a failing test: with the filter ON, notes on
+commentary lines that are not linked to the visible text lines are still listed. Fix: the SAME existing filter applies to this section (use the
+link data of the visible lines, as the commentary pane does; no second mapping). Filter OFF = as today. Check also the PDF notes sidebar.
+The second wish (switch the section off completely) = a new setting: do NOT build it, write it under "for maintainers".
+
+## ref8486: #8486 find-ref: "תשובות הרשבא תשובה קלג" does not offer part 1, whose units are called "סימן"
+Real library data needed (TOC of all parts: how are the units called in each part?). Look for an existing alias mechanism in lib/find_ref
+(alt_toc_flat_entry.dart, unit words) before adding one. Rule wanted: in responsa books the unit words סימן and תשובה (and their short forms that
+already exist) are the same for matching; an exact word match ranks first. Prove no change for books that have BOTH levels (סימן and inside it תשובה)
+and for non-responsa books: compare results before/after on a list of at least 200 queries. Do not slow down typing: branch perf29-find works on the
+same code, read its NOTES first and check merge-tree.
+
+## keys8487: #8487 (suggestion) collapse/expand an open commentator with the arrow keys
+Scout first: what do the arrows do today in the commentary pane, the links pane and the PDF pane, and what does our open PR #8144 (arrows between
+commentators + focus) add. If the arrows are free when a header has the focus: propose the smallest change ON TOP of #8144's approach.
+Direction in RTL: left = expand, right = collapse (as the reporter says and as the tree widgets of the app do: check). Result = design + size, no code
+unless it is under ~40 lines and touches no key that is in use.
