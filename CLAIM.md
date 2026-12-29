@@ -10,3 +10,4 @@ update 2026-12-29T05:15:33Z: flutter 3.50.1 at /home/user/flutter (needs apt lib
 next: failing tests for regression 1 (selection after width change) and 2 (original nbsp after סעיף, no source) on d457e8b6a; comparison of designs in VERDICT.
 update 2026-12-29T05:22:07Z: wip/fix-re7669 @ 1b6a2d177 = d457e8b6a + 2 failing tests (fail on old head, pass on dev) + engine probes. Measured: placeholder allows a line break after it; glue (nbsp before tag) loses "gap larger" in 106/764 widths.
 next: write prbody/re7669-fix NOT READY with design comparison (maintainer decision).
+done: prbody/re7669-fix cc60c4465 (NOT READY, maintainer decision; wip/fix-re7669 @ 1b6a2d177) 2026-12-29T05:22:59Z
