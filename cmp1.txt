@@ -1,0 +1,14 @@
+queries 2583 changed 15
+NEW rows naming ANOTHER tractate/section: 0 in 0 queries
+NEW rows naming no tractate: 0 in 0 queries
+LOST titles naming the query tractate: 8
+  L onon | מרומי שדה על הרא"ש ר"ה דף ל | מרומי שדה על מסכת ראש השנה
+  L onon | מרומי שדה על הרא"ש ר"ה דף ל | מרומי שדה על מסכת ראש השנה
+  L tw-only | הגהות שבת ב"מ | הגהות הב"ח על רי"ף שבת
+  L tw-only | הגהות שבת ב"מ | הגהות הב"ח על רי"ף שבת
+  L tw-only | הגהות ברכות ב"מ | הגהות הב"ח על רי"ף ברכות
+  L tw-only | הגהות ברכות ב"מ | הגהות הב"ח על רי"ף ברכות
+  L tw-only | ב"ח ב"מ דף ל | הגהות הב"ח על רי"ף בבא מציעא
+  L tw-only | ב"ח ב"מ דף ל | הגהות הב"ח על רי"ף בבא מציעא
+top-1 transitions: {('none', 'ok'): 6, ('foreign', 'none'): 2, ('ok', 'none'): 1, ('ok', 'ok'): 2, ('foreign', 'ok'): 2}
+median us dev 17376 br 17898
