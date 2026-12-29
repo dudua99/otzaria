@@ -1,3 +1,9 @@
-claim: fix-8442b by worker 99-U7 (started 2026-12-29T14:47:25Z)
+claim: fix-8442b by worker 99-U7 (started 2026-12-29T14:49Z)
 instructions: FIX.md + notes/round29.md section 8442 + prbody/8442-qa VERDICT + notes/8442-input.md
-next: read notes
+wip: wip/fix-8442b cb517b95c (on fix/ctrl-tab-focus-after-plugin-8442 @ bb69255a2)
+done so far:
+- fix: appWindowIsForegroundNow() in plugin_webview_focus.dart (Win32 GetForegroundWindow pid == ours; else appIsActiveNow), used in reading_screen listener
+- tests: group #8442 now sends unfocused THEN inactive (engine order); new 25/25; old fix bb69255a2 23/25; dev 23/25 (same 2 fail)
+- Windows proof: branch tmp/ctrltab8442 (integration_test/ctrl_tab_plugin_focus_windows_test.dart, child EDIT window takes focus => real WM_KILLFOCUS; notepad case), run 52547771957, variants new/old/dev
+next: read run logs, delete tmp/ctrltab8442, final branch, BODY/VERDICT -> prbody/8442b-fix
+heartbeat: 2026-12-29T15:03:23Z
