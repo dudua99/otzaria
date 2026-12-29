@@ -247,6 +247,10 @@ void main() {
       for (final e in observer.events) {
         say('REC $e');
       }
+      for (final e in trace) {
+        say('TRACE $e');
+      }
+      trace.clear();
     });
 
     await pumpReadingScreen(
@@ -329,6 +333,68 @@ void main() {
     expect(identical(pane, tabs[1]), isTrue, reason: log.join('\n'));
   });
 
+  testWidgets('8442 control: child focus, no tab switch', (tester) async {
+    void say(String s) {
+      // ignore: avoid_print
+      print('P8442c $s');
+    }
+
+    final observer = _Observer(say);
+    WidgetsBinding.instance.addObserver(observer);
+    addTearDown(() {
+      WidgetsBinding.instance.removeObserver(observer);
+      observer.dispose();
+      for (final e in observer.events) {
+        say('REC $e');
+      }
+      for (final e in trace) {
+        say('TRACE $e');
+      }
+      trace.clear();
+    });
+    await pumpReadingScreen(
+      tester,
+      tabCount: 2,
+      openSearch: false,
+      extraTabs: [ToolTab(toolId: 'demo.plugin', title: 'תוסף')],
+    );
+    final view = _flutterView();
+    final root = GetAncestor(view, GA_ROOT);
+    keybd_event(VK_MENU, 0, 0, 0);
+    SetForegroundWindow(root);
+    keybd_event(VK_MENU, 0, KEYEVENTF_KEYUP, 0);
+    await showTab(tester, 1);
+    await showTab(tester, 2);
+    await settle(tester);
+    phase = 'ctrl-child-focus';
+    final child = using(
+      (arena) => CreateWindowEx(
+        WINDOW_EX_STYLE(0),
+        arena.pcwstr('EDIT'),
+        arena.pcwstr('plugin'),
+        WINDOW_STYLE(WS_CHILD | WS_VISIBLE),
+        0,
+        0,
+        50,
+        20,
+        root,
+        null,
+        null,
+        null,
+      ).value,
+    );
+    SetFocus(child);
+    await settle(tester);
+    phase = 'ctrl-wait';
+    await settle(tester);
+    await settle(tester);
+    say(
+      'control end: focus=${GetFocus().address} child=${child.address} view=${view.address} '
+      'lifecycle=${WidgetsBinding.instance.lifecycleState}',
+    );
+    DestroyWindow(child);
+  });
+
   testWidgets('8442 real Windows: another app in front — focus is not stolen', (
     tester,
   ) async {
@@ -345,6 +411,10 @@ void main() {
       for (final e in observer.events) {
         say('REC $e');
       }
+      for (final e in trace) {
+        say('TRACE $e');
+      }
+      trace.clear();
     });
     await pumpReadingScreen(
       tester,
@@ -394,8 +464,12 @@ void main() {
   });
 }
 
+final trace = <String>[];
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
+    trace.add(
+      '[$phase] t=${DateTime.now().millisecondsSinceEpoch % 100000} focus=${GetFocus().address}',
+    );
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 100)),
     );
