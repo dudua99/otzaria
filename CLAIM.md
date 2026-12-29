@@ -15,3 +15,4 @@ heartbeat: 2026-12-29T06:17:43Z
 - running suites: bash scratchpad/suite2.sh (test/find_ref + 19 importers; branch be66359e9 vs merge-base 68c5cad04 in ../old7)
 next: counts, prbody/8385q-qa
 heartbeat: 2026-12-29T06:30:21Z
+done: prbody/8385q-qa 8ea1b7128 (READY; branch fix/find-ref-rosh-daf-8379-q @ be66359e92)
