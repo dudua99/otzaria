@@ -11,3 +11,4 @@ heartbeat: 2026-12-29T22:13:19Z
 - merge with #7669 (d457e8b6a) clean, 3 selection tests pass on merged tree (26)
 - running: related suite branch vs base (detached, /tmp logs); real-app shots BEFORE build (harness local only: personal DOCX with w:highlight, drag selection, light+dark)
 next: AFTER shots, suite counts, verdict
+heartbeat: 2026-12-29T23:00:43Z shots harness working (BEFORE phase), suites at ~5200/5700
