@@ -8,3 +8,4 @@ done so far:
 - own v44 check (full findRefs, harness of 8411): 1158 queries on the 128 affected books: 842 only root removed, 16 better; control 3842 queries: 13 changed, all only root removed
 - running: 200 test files branch vs base (list /root/w/q23/tests.txt = files importing seforim_repository + find_ref + migration)
 next: counts, analyze/format, merge-tree, prbody/8423-qa
+done: prbody/8423-qa 6fc9b4a
