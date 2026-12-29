@@ -9,3 +9,7 @@ wip: none (QA only)
 done so far: 8138c diff identical in content to QA'd 8138b (only line offsets); merge-tree vs dev 4cadac8d8 clean
 running: test/find_ref + test/book_aliases (92 files) branch then base; v44 DB download (tool/perf_probe/fetch_real_library.sh from wip/fix-btn-harness)
 next: own false-match queries with wip/fix-8138c-data fv_harness_test.dart, branch vs dev
+
+2026-12-29T06:53:41Z
+done so far: v44 DB at ~/.cache/otzaria-real-library (fetch_real_library.sh); own query set 3927 queries (gen.py in scratchpad: explicit al, explicit daf/siman marker, full section name + number equal to an abbreviation, bare initials, controls without sections)
+next: run fv_harness_test (wip/fix-8138c-data) on branch and dev after the find_ref suites
