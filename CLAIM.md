@@ -364,3 +364,8 @@ T1 29.12: no commits (kept).
 - Helping (#8309, shared ReaderBookTitle): pdf_page_keys + pdf_toolbar_book_title (ta7), text_book_title_overflow (ta1), reader_nav_center (ta3) — all kept, with mutations (claim/ta7 abe19ce32, claim/ta1 0f5b307a6, claim/ta3 69fcb2bfc). Green 90/90 on dev.
 - Coordinator note (lib, not changed): in reader_book_title.dart:105, `fillWidth ? MainAxisSize.max : MainAxisSize.min`: the min branch cannot be observed any more, because without fillWidth the title is split only when it overflows (line 71), and then the Row fills the width either way.
 - Audit: no unaudited unblocked file in ta11–ta14. No commits on group branches.
+
+## RUN T3 29.12 04:21Z–04:56Z — upstream/dev 3cdceaebb → 2f553ff46 (#8312 #8313 #8314 #8316 #8317 #8318). 55 open PRs (search API, heads fetched); no blocker of a ta11–ta14 skipped file closed; no ta11–ta14 test file changed.
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa except my own new ta9e-g (needs qa-ta9e-g, not T3); ta3e/ta4e NOT READY (as before); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
+- Helping, changed on dev and not yet read by others: ta9 link_range_queries_regression_test (#8317) → 1 strengthened ('בלי LINKER' had no LINKER input) → NEW group test/audit-ta9e @ 10270bf2c, prbody/ta9e-g-fix READY f755a1ba2; ta1 link_processing_test (#8317) kept; ta10 shamor_zachor_data_provider_test (#8318, 4 cases) kept; ta1 text_book_toolbar_overflow_test (#8318) kept — all with mutations (claim/ta9, claim/ta1, claim/ta10). #8312/#8313/#8314/#8316 files already read by T1/T2.
+- Audit: no unaudited unblocked file in ta11–ta14 (575 test files, all in a ledger). No commits on ta11–ta14 group branches.
