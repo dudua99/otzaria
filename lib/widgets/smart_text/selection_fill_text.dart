@@ -290,7 +290,7 @@ class _RenderSelectionFillParagraph extends RenderParagraph {
     if (_markPainter != null) markNeedsPaint();
   }
 
-  ({InlineSpan text, _MarkColors? colors})? _markInput;
+  ({InlineSpan text, Color? mark})? _markInput;
   TextPainter? _markPainter;
   TextPainter? _selectionMaskPainter;
   ({InlineSpan text, _MarkColors colors, Color selection})? _selectionMaskInput;
@@ -303,17 +303,17 @@ class _RenderSelectionFillParagraph extends RenderParagraph {
 
   @override
   set text(InlineSpan value) {
-    final colors = _markColors;
+    final mark = _markColors?.background;
     final previous = _markInput;
     if (previous != null &&
         identical(previous.text, value) &&
-        previous.colors == colors) {
+        previous.mark == mark) {
       return;
     }
-    _markInput = (text: value, colors: colors);
-    final foreground = colors == null
+    _markInput = (text: value, mark: mark);
+    final foreground = mark == null
         ? value
-        : _withoutBackgroundsUnderSelection(value, colors.search);
+        : _withoutBackgroundsUnderSelection(value, _markColors!.search);
     if (identical(foreground, value)) {
       if (_markPainter != null) {
         _markPainter!.dispose();
@@ -325,7 +325,7 @@ class _RenderSelectionFillParagraph extends RenderParagraph {
       }
     } else {
       (_markPainter ??= TextPainter(textDirection: textDirection)).text =
-          _backgroundsOnly(value, colors!);
+          _backgroundsOnly(value, _markColors!);
       markNeedsPaint();
     }
     final previousText = text;
