@@ -193,10 +193,23 @@ bool _isSiman(String token) => token == 'סימן' || token == 'סי';
 bool isStructureWord(String token) =>
     _isSiman(token) || _structureWordGroups.any((g) => g.contains(token));
 
+/// מילה שיכולה להתאים לכותרת בשם חלופי: מילת מבנה, או "שאלה"/"תשובה"
+/// מול "סימן" (בשו"ת הרשב"א חלק א "סימן", ושאר החלקים "תשובה", #8486).
+bool hasStructureAlias(String token) =>
+    isStructureWord(token) || responsaUnitWords.contains(token);
+
 /// האם כותרת הערך [ownTokens] נקראת בשם חלופי של מילת המבנה [token].
-/// ל"סימן" החלופות הן [responsaUnitWords].
-bool matchesOtherStructureWord(String token, List<String> ownTokens) {
+/// ל"סימן" החלופות הן [responsaUnitWords], ולהן "סימן" — אלא אם "סימן"
+/// כבר כתוב ב-[queryTokens] ("תשובה סימן א" אינו "סימן סימן א").
+bool matchesOtherStructureWord(
+  String token,
+  List<String> ownTokens, {
+  List<String> queryTokens = const [],
+}) {
   if (_isSiman(token)) return responsaUnitWords.any(ownTokens.contains);
+  if (responsaUnitWords.contains(token)) {
+    return !queryTokens.any(_isSiman) && ownTokens.contains('סימן');
+  }
   for (final group in _structureWordGroups) {
     if (group.contains(token)) {
       return ownTokens.any((t) => t != token && group.contains(t));

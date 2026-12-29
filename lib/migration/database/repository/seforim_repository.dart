@@ -3356,12 +3356,16 @@ extension BookAcronymRepository on SeforimRepository {
 
       // "סימן מז" מול "שאלה מז", "כלל לה" מול "שער לה": רק בכותרת שבה גם
       // המספר שאחריו.
-      if (found.isEmpty && isStructureWord(token) && i + 1 < tokens.length) {
+      if (found.isEmpty && hasStructureAlias(token) && i + 1 < tokens.length) {
         final next = hebrewTokenAlternatives(tokens[i + 1]);
         found = searchScope
             .where(
               (e) =>
-                  matchesOtherStructureWord(token, e.ownTokens) &&
+                  matchesOtherStructureWord(
+                    token,
+                    e.ownTokens,
+                    queryTokens: tokens,
+                  ) &&
                   next.any(e.ownTokens.contains),
             )
             .toList();
@@ -3482,7 +3486,8 @@ extension BookAcronymRepository on SeforimRepository {
 
     // שם חלופי למילת מבנה ("סימן מז" מול "שאלה מז") — רק בכותרת העלה עצמה.
     bool isAlias(String token, _CachedTocEntry e) =>
-        structureAliases && matchesOtherStructureWord(token, e.ownTokens);
+        structureAliases &&
+        matchesOtherStructureWord(token, e.ownTokens, queryTokens: tokens);
     final cite = parseDafCitation(tokens);
     final implicitDaf = cache.hasBareDafHeadings && tokens.contains('דף');
     final lastAlts = hebrewTokenAlternatives(tokens.last);
@@ -3527,7 +3532,7 @@ extension BookAcronymRepository on SeforimRepository {
     // "תשובה ב" רק כשאין בספר "סימן ב" מילולי.
     if (matches.isNotEmpty ||
         structureAliases ||
-        !tokens.any(isStructureWord)) {
+        !tokens.any(hasStructureAlias)) {
       return matches;
     }
     return _searchTocFlat(
@@ -3760,7 +3765,11 @@ extension BookAcronymRepository on SeforimRepository {
         }
         // כמו ב-[_searchTocFlat]: שם חלופי רק בכותרת העלה עצמה.
         if (structureAliases &&
-            matchesOtherStructureWord(tokens[i], ownTokens)) {
+            matchesOtherStructureWord(
+              tokens[i],
+              ownTokens,
+              queryTokens: tokens,
+            )) {
           continue;
         }
         return false;
@@ -3768,7 +3777,7 @@ extension BookAcronymRepository on SeforimRepository {
       return true;
     });
     if (structureAliases ||
-        !tokens.any(isStructureWord) ||
+        !tokens.any(hasStructureAlias) ||
         matches.isNotEmpty) {
       return matches;
     }
