@@ -14,6 +14,7 @@ import 'package:otzaria/plugins/services/plugin_usage_tracker.dart';
 import 'package:otzaria/plugins/services/plugin_user_folder_grants.dart';
 import 'package:otzaria/plugins/utils/plugin_last_used_text.dart';
 import 'package:otzaria/plugins/services/plugin_new_tab_page_registry.dart';
+import 'package:otzaria/plugins/view/plugin_actions.dart';
 import 'package:otzaria/plugins/view/plugin_new_tab_page_choice.dart';
 import 'package:otzaria/plugins/view/widgets/plugin_permission_rows.dart';
 import 'package:otzaria/plugins/services/plugin_new_tab_page_service.dart';
@@ -27,20 +28,24 @@ import 'package:otzaria/settings/widgets/settings_card.dart';
 import 'package:otzaria/theme/theme_exports.dart';
 import 'package:path/path.dart' as p;
 
-/// מחיקת תוסף אחד, כמו ב-[showDeletePluginsDialog]; תוסף פיתוח מנותק בלי אישור.
+/// מחיקת תוסף אחד, כמו ב-[showDeletePluginsDialog]. תוסף פיתוח מנותק בלי
+/// אישור, אלא אם הניתוק יסגור כרטיסיות פתוחות שלו (#7883).
 Future<bool> showDeletePluginDialog(
   BuildContext context,
   InstalledPlugin plugin,
 ) async {
   if (!plugin.isDevelopment) return showDeletePluginsDialog(context, [plugin]);
-  context.read<PluginSystemBloc>().add(
-    DetachDevelopmentPluginRequested(plugin.pluginId),
-  );
+  final bloc = context.read<PluginSystemBloc>();
+  if (!await confirmDetachingPluginWithOpenTabs(context, plugin)) {
+    return false;
+  }
+  bloc.add(DetachDevelopmentPluginRequested(plugin.pluginId));
   return true;
 }
 
 /// אישור אחד למחיקת תוסף אחד או יותר, עם השמות. תוסף פיתוח רק מנותק.
 /// [onlyIfUnused]: מי שנעשה בו שימוש בזמן שהדיאלוג פתוח אינו נמחק.
+/// כשהמחיקה תסגור כרטיסיות פתוחות של התוספים, הדיאלוג אומר זאת (#7883).
 ///
 /// מחזירה `true` אם המשתמש אישר והמחיקה הופעלה, `false` אם ביטל.
 Future<bool> showDeletePluginsDialog(
@@ -51,6 +56,8 @@ Future<bool> showDeletePluginsDialog(
   if (plugins.isEmpty) return false;
   final bloc = context.read<PluginSystemBloc>();
   final names = plugins.map((p) => p.name).join('\n• ');
+  final tabsNote = await openPluginTabsNote(context, plugins);
+  if (!context.mounted) return false;
   final confirmed = await showWarningDialog(
     context: context,
     title: context.settingsText(
@@ -65,9 +72,12 @@ Future<bool> showDeletePluginsDialog(
             'האם למחוק {count} תוספים?\n\n• {names}',
             args: {'count': plugins.length, 'names': names},
           ),
-    subtitle: context.settingsText(
-      'פעולה זו אינה הפיכה! נתוני התוסף יימחקו, וגם טיוטות תיקון שלא נשלחו.',
-    ),
+    subtitle: [
+      context.settingsText(
+        'פעולה זו אינה הפיכה! נתוני התוסף יימחקו, וגם טיוטות תיקון שלא נשלחו.',
+      ),
+      ?tabsNote,
+    ].join('\n\n'),
     confirmText: context.settingsText('מחק'),
   );
   if (confirmed != true) return false;
@@ -79,6 +89,39 @@ Future<bool> showDeletePluginsDialog(
     ),
   );
   return true;
+}
+
+/// אחרי התקנת תוסף שיש לו תוספים ישנים באותו שם: שואל אם להסיר את הישנים,
+/// ומזהיר כשהם יסגרו כרטיסיות פתוחות (#7883). "השאר" לא מסיר דבר.
+Future<void> showRemoveDuplicatePluginsDialog(
+  BuildContext context,
+  PluginSystemDuplicateNameDetected state,
+) async {
+  final bloc = context.read<PluginSystemBloc>();
+  final versions = state.duplicates.map((p) => p.version).join(', ');
+  final tabsNote = await openPluginTabsNote(context, state.duplicates);
+  if (!context.mounted) return;
+  final value = await showWarningDialog(
+    context: context,
+    title: 'נמצא תוסף ישן באותו שם',
+    content: state.duplicates.length == 1
+        ? 'מותקן אצלך תוסף נוסף בשם "${state.pluginName}" (גרסה $versions) '
+              'שאינו קשור לגרסה ${state.installedVersion} שהותקנה כעת.'
+        : 'מותקנים אצלך ${state.duplicates.length} תוספים נוספים בשם '
+              '"${state.pluginName}" (גרסאות $versions) שאינם קשורים '
+              'לגרסה ${state.installedVersion} שהותקנה כעת.',
+    subtitle: [
+      'האם להסיר את הישן? כך יישאר תוסף אחד בלבד בשם זה.',
+      ?tabsNote,
+    ].join('\n\n'),
+    cancelText: 'השאר',
+    confirmText: 'הסר את הישן',
+  );
+  if (value == true) {
+    bloc.add(UninstallPluginsRequested(state.duplicates));
+  } else {
+    bloc.add(LoadPlugins());
+  }
 }
 
 /// דיאלוג אישור לאיפוס כל הנתונים שהתוסף אגר (KV, אירועי לוח, התראות, קבצים).
