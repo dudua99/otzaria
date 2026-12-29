@@ -17,3 +17,9 @@ done so far: PluginTabClosures log (lib/plugins/services/plugin_tab_closures.dar
   TabsBloc.pluginClosureSeq, PluginTabClosureWatcher (open_tool_tab.dart) replaces static closedByUser, WorkspaceBloc stamps snapshot seq at add(),
   warning reads repo + unsaved-changes + unreadable workspaces. test/tools/plugin_tabs_close_history_workspaces_test.dart ported: 12/12 pass.
 next: port plugin_tabs_partial_list_test, plugin_disable_other_window_test, backup_service_test, close_plugin_pane_in_split_test; then new scenario tests (25.12 1-4 + frozen snapshot)
+
+heartbeat 2026-12-29T05:59:40Z: wip: wip/fix-re8073c 33625660c
+done so far: implementation complete; flutter analyze clean; new tests test/workspaces/plugin_tab_closures_workspace_test.dart (8, real sqlite, mutation-checked),
+  25.12 #1/#2 warning tests (plugin_tabs_warning_other_window_test.dart), 25.12 #3/#4 (plugin_disable_other_window_test.dart); all ported old tests pass.
+running: related suite on branch + base: flutter test -j 2 test/plugins test/tools test/tabs test/workspaces test/navigation test/settings/services/backup_service_test.dart (logs /tmp/suite_*.log, not persisted)
+next: compare counts branch vs base, ui_lint, merge-tree vs dev, BODY/VERDICT (shots: dialog text unchanged except new lines -> decide)
