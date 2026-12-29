@@ -47,3 +47,21 @@ reporter-4630305394	pageshape4-partial close	mounted=1	unmounted=30995	rows=0	us
 reporter-4630305394	pageshape4 far-jump	mounted=9876	unmounted=8192	rows=285	us=1260530
 reporter-4630305394	pageshape4 after-jump frame 1	mounted=6528	unmounted=6528	rows=285	us=1044294
 reporter-4630305394	pageshape4 close	mounted=1	unmounted=10748	rows=0	us=60214
+reporter+2605770176+5289d278d6	regular open	mounted=2000	unmounted=4	items=40	us=1006139
+reporter+2605770176+5289d278d6	regular far-jump	mounted=2010	unmounted=1720	items=134	us=183969
+reporter+2605770176+5289d278d6	regular jump-back	mounted=2107	unmounted=2010	items=49	us=191201
+reporter+2605770176+5289d278d6	regular close	mounted=1	unmounted=2387	items=0	us=29510
+reporter+2605770176+5289d278d6	continuous open	mounted=679	unmounted=4	items=21	us=297101
+reporter+2605770176+5289d278d6	continuous far-jump	mounted=30	unmounted=399	items=2	us=14574
+reporter+2605770176+5289d278d6	continuous jump-back	mounted=399	unmounted=30	items=21	us=89517
+reporter+2605770176+5289d278d6	continuous close	mounted=1	unmounted=679	items=0	us=12799
+reporter+2605770176+5289d278d6	pageshape far-jump	mounted=1474	unmounted=1440	items=134	us=111684
+reporter+2605770176+5289d278d6	pageshape close	mounted=1	unmounted=1745	items=0	us=12732
+reporter+2605770176+5289d278d6	pageshape4-partial far-jump	mounted=7694	unmounted=8432	rows=192	us=943300
+reporter+2605770176+5289d278d6	pageshape4-partial after-jump frame 1	mounted=6528	unmounted=6528	rows=192	us=832379
+reporter+2605770176+5289d278d6	pageshape4-partial after-jump frame 2	mounted=0	unmounted=0	rows=192	us=51291
+reporter+2605770176+5289d278d6	pageshape4-partial after-jump frame 3	mounted=0	unmounted=0	rows=192	us=31366
+reporter+2605770176+5289d278d6	pageshape4-partial after-jump frame 4	mounted=0	unmounted=0	rows=192	us=32039
+reporter+2605770176+5289d278d6	pageshape4-partial after-jump frame 5	mounted=0	unmounted=0	rows=192	us=31340
+reporter+2605770176+5289d278d6	pageshape4-partial after-jump frame 6	mounted=0	unmounted=0	rows=192	us=32149
+reporter+2605770176+5289d278d6	pageshape4-partial close	mounted=1	unmounted=8566	rows=0	us=48946
