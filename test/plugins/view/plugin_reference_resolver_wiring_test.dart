@@ -36,9 +36,15 @@ void main() {
           'resolveReference: buildPluginReferenceResolver(findRefRepository),',
         ),
       );
+      // בלי respectHidden, ‏library.resolveRef מחזיר גם ספרים שהמשתמש הסתיר.
       expect(
         source,
-        contains('resolveVisibleReference: buildPluginReferenceResolver('),
+        matches(
+          RegExp(
+            r'resolveVisibleReference: buildPluginReferenceResolver\(\s*'
+            r'findRefRepository,\s*respectHidden: true,?\s*\)',
+          ),
+        ),
       );
     });
   }
