@@ -12,3 +12,4 @@ done so far:
 - replay (recognizer+axis lock+fling) at 10.12 2e78cbd90 / 25.12 f742cba60 / dev bcaafd11b: 25.12 == dev; sparse 1-2 update strokes now fling (12px nudge -> +80px), 10.12 no fling. pdfrx scroll path (_onWheelDelta, physics delegate) unchanged 3.2->3.8.1.
 - suspect 2: next PanZoomStart during fling -> onInterrupt -> physics stop() drops the eased remainder of the stroke's own last pan update (sparse update = 60-128px)
 next: measure with the real pdfrx physics, then failing test + fix
+done: prbody/pad8413-fix c27a02a (NOT READY: maintainer decision #6985 sparse fling + reporter info; wip/fix-pad8413 ef1ac7783)
