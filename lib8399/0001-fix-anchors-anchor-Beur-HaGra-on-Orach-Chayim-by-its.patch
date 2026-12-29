@@ -1,0 +1,130 @@
+From 52f141a09804b2e31a091199488a0f91359c2c90 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Tue, 29 Dec 2026 06:31:33 +0000
+Subject: [PATCH] fix(anchors): anchor Beur HaGra on Orach Chayim by its
+ dibburim (Otzaria/otzaria#8399)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Sefaria's Shulchan Arukh, Orach Chayim carries no inline marker for Beur
+HaGra (Yoreh De'ah, Even HaEzer and Choshen Mishpat do), so none of its
+9,476 links had a base-side anchor. Its refs number the comments within
+each seif, like Biur Halacha: add a per-seif dibbur rule. The first
+comment of a seif opens with that seif's own number (ס"ג, סי"ג, סעי' א),
+which is not part of the quotation and is dropped only when it equals
+the comment's seif.
+---
+ .../common/anchors/DibburMatchedAnchors.kt    | 26 ++++++++++-
+ .../anchors/DibburMatchedAnchorsTest.kt       | 44 +++++++++++++++++++
+ 2 files changed, 69 insertions(+), 1 deletion(-)
+
+diff --git a/generator/common/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatchedAnchors.kt b/generator/common/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatchedAnchors.kt
+index b7418be..8dbe249 100644
+--- a/generator/common/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatchedAnchors.kt
++++ b/generator/common/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatchedAnchors.kt
+@@ -41,6 +41,14 @@ internal val DIBBUR_ANCHOR_RULES = listOf(
+         commentsPerSeif = true,
+         sourceName = "Sefaria",
+     ),
++    // Otzaria/otzaria#8399: Sefaria's Orach Chayim has no marker for Beur HaGra (the other three parts
++    // do), and its refs number the Gra's comments within each seif.
++    DibburAnchorRule(
++        commentaryTitleGlob = "ביאור הגר\"א על שולחן ערוך אורח חיים",
++        baseTitleGlob = "שולחן ערוך, אורח חיים",
++        commentsPerSeif = true,
++        sourceName = "Sefaria",
++    ),
+     // Sefaria's Sefer HaChinuch has no marker for Minchat Chinuch, and often links a comment to
+     // the mitzvah's first paragraph rather than the one it quotes.
+     DibburAnchorRule(
+@@ -180,6 +188,21 @@ internal fun commentLabel(heRef: String?, perSeif: Boolean = false): CommentLabe
+     return if (parts[3] == "א") CommentLabel.Letter(parts[2], parts[1]) else CommentLabel.LaterSegment
+ }
+ 
++// "ס\"ג", "סי\"ג", "סעי' א" or a bare "ה": the seif number that opens a seif's first comment (Beur HaGra).
++private val SEIF_LABEL = Regex("""^\s*(?:ס(?:עי(?:ף|['׳])?\s*([א-ת]{1,3})|([א-ת]{0,2}["״'׳][א-ת]?))|([א-ת]))[\s.]+""")
++
++/**
++ * [dibbur] without an opening seif number, when that number is the comment's own seif
++ * ([chapter] = "siman, seif"); the quotation follows it. Any other opening stays.
++ */
++internal fun withoutSeifLabel(dibbur: String, chapter: String): String {
++    val m = SEIF_LABEL.find(dibbur) ?: return dibbur
++    val number = m.groupValues.drop(1).first { it.isNotEmpty() }.filter { it in 'א'..'ת' }
++    val seif = chapter.substringAfterLast(',').trim()
++    if (number.isEmpty() || hebrewNumber(number) != hebrewNumber(seif)) return dibbur
++    return dibbur.substring(m.range.last + 1)
++}
++
+ private fun anchorRule(conn: Connection, rule: DibburAnchorRule, batchSize: Int): DibburAnchorReport {
+     val perSeif = rule.commentsPerSeif
+     var candidates = 0
+@@ -240,7 +263,8 @@ private fun anchorRule(conn: Connection, rule: DibburAnchorRule, batchSize: Int)
+                     CommentLabel.None -> { noLabel++; continue }
+                 }
+                 val dh = DhExtractor.extract(rs.getString(5) ?: "", DhExtractor.Format.BOLD)
+-                val tokens = dh?.let { DibburMatcher.tokens(it.display) }.orEmpty()
++                val quoted = dh?.display?.let { if (perSeif) withoutSeifLabel(it, label.chapter) else it }
++                val tokens = quoted?.let { DibburMatcher.tokens(it) }.orEmpty()
+                 if (tokens.isEmpty()) {
+                     noDibbur++
+                     continue
+diff --git a/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatchedAnchorsTest.kt b/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatchedAnchorsTest.kt
+index d1603de..f609600 100644
+--- a/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatchedAnchorsTest.kt
++++ b/generator/common/src/jvmTest/kotlin/io/github/kdroidfilter/seforimlibrary/common/anchors/DibburMatchedAnchorsTest.kt
+@@ -445,6 +445,50 @@ class DibburMatchedAnchorsTest {
+         assertEquals(anchors, query(db, "SELECT linkId, charStart, charEnd, label FROM link_anchor ORDER BY linkId"))
+     }
+ 
++    @Test
++    fun `a seif's own number before the Gra's dibbur is not part of the quotation`() {
++        assertEquals("וחוץ מניגוב כו'", withoutSeifLabel("ס\"ג וחוץ מניגוב כו'", "קעג, ג"))
++        assertEquals("מצא ארנקי", withoutSeifLabel("סי\"ג מצא ארנקי", "רסו, יג"))
++        assertEquals("יתגבר כו' לעבודת כו'", withoutSeifLabel("סעי' א יתגבר כו' לעבודת כו'", "א, א"))
++        assertEquals("טוב כו'", withoutSeifLabel("ה טוב כו'", "א, ה"))
++        // Another seif's number, or a word that only reads as a number, stays.
++        assertEquals("ס\"ח ינענע כו'", withoutSeifLabel("ס\"ח ינענע כו'", "תרנא, יא"))
++        assertEquals("סדר כו'", withoutSeifLabel("סדר כו'", "תרכא, ה"))
++        assertEquals("כארי לעמוד", withoutSeifLabel("כארי לעמוד", "א, א"))
++    }
++
++    @Test
++    fun `Beur HaGra on Orach Chayim anchors after each dibbur, numbered within the seif`() {
++        // Otzaria/otzaria#8399: Sefaria's Orach Chayim carries no marker for the Gra, whose
++        // refs number the comments within each seif (siman 1, seif 1, comments 1–3).
++        val seif = "(א) יתגבר כארי לעמוד בבוקר לעבודת בוראו שיהא הוא מעורר השחר"
++        val gra = "ביאור הגר\"א על שולחן ערוך אורח חיים"
++        val db = db(
++            baseLines = listOf(seif),
++            comments = listOf(
++                "$gra, א, א, א" to "<b>סעי' א יתגבר כו' לעבודת כו'. </b>כמ\"ש בפרק ה' דאבות",
++                "$gra, א, א, ב" to "<b>כארי לעמוד. </b>מ\"ר פ' בלק",
++                "$gra, א, א, ג" to "<b>שיהא כו'. </b>ירושלמי פ\"ק דברכות",
++            ),
++            links = listOf(Triple(1L, 0, 0), Triple(2L, 0, 1), Triple(3L, 0, 2)),
++            commentaryTitle = gra,
++            baseTitle = "שולחן ערוך, אורח חיים",
++        )
++
++        val report = connect(db).use { buildDibburMatchedAnchors(it, logger) }
++
++        assertEquals(3, report.written)
++        assertEquals(
++            listOf(
++                listOf<Any?>(1, after(seif, "יתגבר"), null, "א"),
++                listOf<Any?>(2, after(seif, "לעמוד"), null, "ב"),
++                listOf<Any?>(3, after(seif, "שיהא"), null, "ג"),
++            ),
++            query(db, "SELECT linkId, charStart, charEnd, label FROM link_anchor ORDER BY linkId"),
++        )
++        assertEquals(0, connect(db).use { buildDibburMatchedAnchors(it, logger) }.written)
++    }
++
+     @Test
+     fun `per-seif comments are told apart by seif, also on a rerun`() {
+         val first = "(א) יתגבר כארי לעמוד בבוקר"
+-- 
+2.43.0
+
