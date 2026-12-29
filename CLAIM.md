@@ -8,3 +8,4 @@ next: compare, related tests branch vs base, review
 heartbeat: 2026-12-29T15:51:31Z
 finding: name + extra word + section initials (התוספות רי"ד ב"ק, התוספות ר"י הזקן ב"ק, רא"ש כתב יד ר"ה) -> new off-tractate false rows vs dev (12 queries); cause: 'first' rule from 4865a7ce9
 running: test/find_ref test/book_aliases on both
+done: prbody/8437r-qa 16b1fe4 (NOT READY: name+word+initials false rows)
