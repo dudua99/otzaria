@@ -12,6 +12,7 @@ import 'package:otzaria/tabs/models/combined_tab.dart';
 import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/tool_tab.dart';
 import 'package:otzaria/tabs/tabs_repository.dart';
+import 'package:otzaria/plugins/services/plugin_tab_closures.dart';
 import 'package:otzaria/tools/open_tool_tab.dart';
 
 import '../helpers/memory_settings_cache.dart';
@@ -92,10 +93,17 @@ void main() {
     });
 
     await tester.runAsync(() async {
-      closeTabsOfPluginClosedByUser(
-        (pluginId: 'disabled.plugin', source: repository),
+      final closures = PluginTabClosures.memory();
+      final watcher = PluginTabClosureWatcher(
         tabs: tabsBloc,
         plugins: pluginBloc,
+        closures: closures,
+      )..start();
+      addTearDown(watcher.dispose);
+      await closures.record(
+        'disabled.plugin',
+        PluginTabClosureKind.disable,
+        origin: repository,
       );
       await tabsBloc.stream
           .firstWhere((s) => s.tabs.length == 1)

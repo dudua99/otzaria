@@ -9,7 +9,9 @@ import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/plugins/models/plugin_manifest.dart';
 import 'package:otzaria/plugins/repository/plugin_registry_repository.dart';
+import 'package:otzaria/plugins/services/plugin_installer_service.dart';
 import 'package:otzaria/plugins/services/plugin_new_tab_page_service.dart';
+import 'package:otzaria/plugins/services/plugin_tab_closures.dart';
 import 'package:otzaria/plugins/storage/plugin_system_database.dart';
 import 'package:otzaria/plugins/utils/plugin_safe_mode.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
@@ -62,6 +64,22 @@ class _WindowBRepository extends PluginRegistryRepository {
   }
 }
 
+/// הסרה שמחקה את רשומת התוסף ונכשלה אחר כך בניקוי (סקירת 25.12, סעיף 4).
+class _FailingCleanupInstaller extends PluginInstallerService {
+  _FailingCleanupInstaller(this.repo) : super(repository: repo);
+  final PluginRegistryRepository repo;
+
+  @override
+  Future<void> uninstallPlugin(
+    String pluginId, {
+    Future<void> Function()? onDeleted,
+  }) async {
+    await repo.deletePlugin(pluginId);
+    await onDeleted?.call();
+    throw const FileSystemException('cleanup failed');
+  }
+}
+
 class _TabsRepository extends TabsRepository {
   @override
   List<OpenedTab> loadTabs({bool newRuntime = false}) => const [];
@@ -80,8 +98,8 @@ class _TabsRepository extends TabsRepository {
 }
 
 /// #7883 סבב 3: לכל חלון `PluginSystemBloc` ומאגר משלו. השבתה או הסרה בחלון
-/// א׳ מגיעה לחלון ב׳ כאירוע מפורש שמזהה את התוסף
-/// (`PluginRegistryRepository.closedByUser`), ולא דרך טעינה מחדש של הרשימה —
+/// א׳ מגיעה לחלון ב׳ כרשומה מפורשת ביומן שמזהה את התוסף
+/// (`PluginTabClosures`), ולא דרך טעינה מחדש של הרשימה —
 /// כך רצף מהיר של השבתה והפעלה לא מאבד את הסגירה, ושינוי קבוצות לא טוען את
 /// כל התוספים בחלונות האחרים.
 void main() {
@@ -91,8 +109,10 @@ void main() {
   PluginSystemBloc? windowA;
   _WindowBRepository? repositoryB;
   PluginSystemBloc? windowB;
+  late PluginTabClosures closures;
 
   setUp(() async {
+    closures = PluginTabClosures.memory();
     PluginSafeMode.resetForTesting();
     PluginNewTabPageService.instance.resetQueueForTesting();
     tempDir = await Directory.systemTemp.createTemp('plugin_other_window_');
@@ -114,15 +134,23 @@ void main() {
   });
 
   /// שני החלונות, כל אחד עם בלוק ומאגר משלו על אותו מסד.
-  Future<void> openWindows() async {
+  Future<void> openWindows({bool failingCleanupInA = false}) async {
     await PluginRegistryRepository(
       database: database,
     ).savePluginWithPermissions(_plugin(), const {});
+    final repositoryA = PluginRegistryRepository(database: database);
     windowA = PluginSystemBloc(
-      repository: PluginRegistryRepository(database: database),
+      repository: repositoryA,
+      installerService: failingCleanupInA
+          ? _FailingCleanupInstaller(repositoryA)
+          : null,
+      tabClosures: closures,
     );
     repositoryB = _WindowBRepository(database: database);
-    windowB = PluginSystemBloc(repository: repositoryB!);
+    windowB = PluginSystemBloc(
+      repository: repositoryB!,
+      tabClosures: closures,
+    );
     for (final bloc in [windowA!, windowB!]) {
       bloc.add(LoadPlugins());
       await bloc.stream
@@ -146,8 +174,11 @@ void main() {
 
   /// חלון ב׳ עם כרטיסיית התוסף (שפתוחה רק בו), שמאזין לאירוע כמו
   /// `MainWindowScreen`. מחזיר את הכרטיסיות של חלון ב׳ אחרי [act].
-  Future<List<String>> windowBTabsAfter(Future<void> Function() act) async {
-    await openWindows();
+  Future<List<String>> windowBTabsAfter(
+    Future<void> Function() act, {
+    bool failingCleanupInA = false,
+  }) async {
+    await openWindows(failingCleanupInA: failingCleanupInA);
     final tabs = TabsBloc(repository: _TabsRepository());
     addTearDown(tabs.close);
     tabs.add(
@@ -157,11 +188,12 @@ void main() {
       ], 0),
     );
     await tabs.stream.firstWhere((s) => s.tabs.length == 2);
-    final subscription = PluginRegistryRepository.closedByUser.listen(
-      (closed) =>
-          closeTabsOfPluginClosedByUser(closed, tabs: tabs, plugins: windowB!),
-    );
-    addTearDown(subscription.cancel);
+    final watcher = PluginTabClosureWatcher(
+      tabs: tabs,
+      plugins: windowB!,
+      closures: closures,
+    )..start();
+    addTearDown(watcher.dispose);
     await act();
     await Future<void>.delayed(const Duration(milliseconds: 300));
     return [
@@ -210,6 +242,43 @@ void main() {
     expect(tabs, [_calendar]);
   });
 
+  test('סקירת 25.12, סעיף 4: הסרה שמחקה את הרשומה ונכשלה בניקוי עדיין '
+      'סוגרת את הכרטיסייה בחלון ב׳ ומרעננת את רשימת התוספים שם', () async {
+    final tabs = await windowBTabsAfter(() async {
+      windowA!.add(const UninstallPluginRequested(_pluginId));
+      await windowB!.stream
+          .firstWhere(
+            (s) =>
+                s is PluginSystemLoaded &&
+                !s.plugins.any((p) => p.pluginId == _pluginId),
+          )
+          .timeout(const Duration(seconds: 10));
+    }, failingCleanupInA: true);
+
+    expect(tabs, [_calendar]);
+  });
+
+  test('סקירת 25.12, סעיף 3: חלון ב׳ כבר טען את ההשבתה — הפעלה מחדש בחלון '
+      'א׳ מרעננת גם אותו', () async {
+    await openWindows();
+    final tabs = TabsBloc(repository: _TabsRepository());
+    addTearDown(tabs.close);
+    final watcher = PluginTabClosureWatcher(
+      tabs: tabs,
+      plugins: windowB!,
+      closures: closures,
+    )..start();
+    addTearDown(watcher.dispose);
+
+    final disabledInB = stateOf(windowB!, enabled: false);
+    windowA!.add(const DisablePluginRequested(_pluginId));
+    await disabledInB;
+    final enabledInB = stateOf(windowB!, enabled: true);
+    windowA!.add(const EnablePluginRequested(_pluginId));
+
+    await enabledInB;
+  });
+
   test(
     'יצירת קבוצה בחלון א׳ אינה טוענת את התוספים בחלון ב׳ (סעיף 4)',
     () async {
@@ -235,16 +304,18 @@ void main() {
     await openWindows();
     final tabs = TabsBloc(repository: _TabsRepository());
     addTearDown(tabs.close);
-    final subscription = PluginRegistryRepository.closedByUser.listen(
-      (closed) =>
-          closeTabsOfPluginClosedByUser(closed, tabs: tabs, plugins: windowB!),
-    );
-    addTearDown(subscription.cancel);
+    final watcher = PluginTabClosureWatcher(
+      tabs: tabs,
+      plugins: windowB!,
+      closures: closures,
+    )..start();
+    addTearDown(watcher.dispose);
     final readsBefore = repositoryB!.reads;
 
+    final disabledInB = stateOf(windowB!, enabled: false);
     windowA!.add(const DisablePluginRequested(_pluginId));
     await stateOf(windowA!, enabled: false);
-    await stateOf(windowB!, enabled: false);
+    await disabledInB;
     await Future<void>.delayed(const Duration(milliseconds: 500));
 
     expect(repositoryB!.reads, readsBefore + 1);
