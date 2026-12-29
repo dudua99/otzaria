@@ -2,3 +2,11 @@ claim: fix-taam8469
 time: 2026-12-29T17:57:45Z
 worker: 99-U1
 instructions: FIX.md + notes/new29d.md section taam8469
+
+update: 2026-12-29T18:13:00Z
+wip: wip/fix-taam8469 ee757ebba
+done so far:
+- failing test test/search/snippet_taamim_font_test.dart (4 fail on dev) + gematria card test
+- fix in SnippetBuilder (_taamimFallbackFamily) + personal notes, pdf empty query, gematria, correction editor
+- root cause f70c1cef2 (#2727) without c071ba2bf (#1028) fallback
+next: related suites branch vs base (../base worktree), ui_lint, merge-tree, real shots
