@@ -887,3 +887,4 @@ Green 90/90 (with the 3 sibling files). T3 29.12: no commits (kept).
 ## RUN T3 29.12 04:20Z (helping) — upstream/dev 3cdceaebb → 113769dc5 (#8312 #8313 #8314 #8316 #8317)
 CLAIM T3 29.12 04:35Z: test/text_book/utils/link_processing_test.dart (+17 from #8317) — auditing now. Any change → NEW group test/audit-ta1f.
 test/text_book/utils/link_processing_test.dart | kept | T3 29.12 diff read on dev 113769dc5 (#8317): new 'שורה בודדת לפני טווח שמתחיל בה, בלי תלות בסדר הקלט' — both input orders, exact index2End order [null, 5]; mergeLinksByIdentity group re-read (sort test :260 covers index1/path2/index2 only). Mutation: index2End tie-break → return 0 → only this test fails (8 files importing link_processing.dart: 115 pass, 1 fail). No open PR touches it. No commits.
+CLAIM T3 29.12 04:52Z: test/text_book/view/text_book_toolbar_overflow_test.dart (+10 from #8318, dev 2f553ff46) — auditing now. Any change → NEW group test/audit-ta1f.
