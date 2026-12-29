@@ -15,3 +15,4 @@ next: AFTER real run, shots branch, related suites, prbody.
 heartbeat: 2026-12-29T22:33:14Z
 done so far: AFTER real run: 10/0/10/12 in all 3 views. shots qa-shots/heads8496-real d54d664b0. final branch fix/heading-under-section-heading-8496 pushed. merge-tree: no new conflicts (moved the param to avoid #8337/#3036). ui_lint clean.
 next: suites branch vs base (/tmp/w/suite_*.log), prbody/heads8496-fix.
+done: prbody/heads8496-fix d6d0578e0 (branch fix/heading-under-section-heading-8496 @ 76c9fed72) 2026-12-29T22:44:32Z
