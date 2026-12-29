@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -15,6 +16,8 @@ import 'package:otzaria/models/links.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/settings/engine/settings_state.dart';
+import 'package:otzaria/theme/app_tokens.dart';
+import 'package:otzaria/widgets/controls/action_buttons.dart';
 import 'package:otzaria/widgets/misc/app_selection_area.dart';
 import 'package:otzaria/widgets/misc/link_context_menu_entry.dart';
 import 'package:otzaria/widgets/misc/link_preview_overlay.dart';
@@ -57,6 +60,7 @@ void main() {
     VoidCallback? onOpen,
     double height = 300,
     bool selectable = false,
+    TextDirection textDirection = TextDirection.ltr,
   }) async {
     final preview = CommentatorLinksPreview(
       links: links,
@@ -71,7 +75,12 @@ void main() {
               child: SizedBox(
                 width: 380,
                 height: height,
-                child: selectable ? AppSelectionArea(child: preview) : preview,
+                child: Directionality(
+                  textDirection: textDirection,
+                  child: selectable
+                      ? AppSelectionArea(child: preview)
+                      : preview,
+                ),
               ),
             ),
           ),
@@ -115,6 +124,82 @@ void main() {
     expect(readSegments(), [1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
+  testWidgets('גלילה לסוף הרשימה טוענת את הקטעים הבאים בלי לחיצה (#8171)', (
+    tester,
+  ) async {
+    await mount(tester, links(40));
+    final position = tester
+        .state<ScrollableState>(
+          find
+              .ancestor(
+                of: find.textContaining('הצג עוד'),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        )
+        .position;
+    expect(position.extentAfter, greaterThan(position.viewportDimension));
+
+    // כל הגעה לסוף מוסיפה מנה אחת בלבד, גם כשהגלילה ממשיכה באותו פריים.
+    for (final expected in [8, 13]) {
+      position.jumpTo(position.maxScrollExtent - 1);
+      position.jumpTo(position.maxScrollExtent);
+      await settle(tester);
+      expect(built(tester), expected);
+      expect(find.text('הצג עוד (${40 - expected})'), findsOneWidget);
+    }
+  });
+
+  group('הצגת עוד במקלדת ברשימה נגללת', () {
+    Future<void> focusShowMore(WidgetTester tester) async {
+      await mount(tester, links(40), textDirection: TextDirection.rtl);
+      bool buttonFocused() =>
+          FocusManager.instance.primaryFocus?.context
+              ?.findAncestorWidgetOfExactType<ActionButton>()
+              ?.text
+              .startsWith('הצג עוד') ??
+          false;
+
+      for (var i = 0; i < 8 && !buttonFocused(); i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await settle(tester);
+        expect(built(tester), 3);
+      }
+      expect(buttonFocused(), isTrue);
+    }
+
+    testWidgets('Tab חושף את הכפתור ו-Enter טוען מנה', (tester) async {
+      await focusShowMore(tester);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await settle(tester);
+
+      expect(built(tester), 8);
+    });
+
+    testWidgets('גלגלת ו-Enter באותו פריים טוענים מנה אחת', (tester) async {
+      await focusShowMore(tester);
+      final scrollable = find
+          .ancestor(
+            of: find.text('הצג עוד (37)'),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      final position = tester.state<ScrollableState>(scrollable).position;
+      position.jumpTo(0);
+      await tester.sendEventToBinding(
+        PointerScrollEvent(
+          position: tester.getCenter(scrollable),
+          scrollDelta: Offset(0, position.maxScrollExtent),
+        ),
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await settle(tester);
+
+      expect(built(tester), 8);
+    });
+  });
+
   testWidgets('הרשימה גוללת בתוך גובה החלונית ואינה גדלה אחריה', (
     tester,
   ) async {
@@ -133,9 +218,10 @@ void main() {
     expect(scrollable.position.maxScrollExtent, greaterThan(0));
 
     await tester.tap(find.text('הצג עוד (37)'), warnIfMissed: false);
+    // גלילה לסוף מוסיפה מנה בעצמה (#8171).
     scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
     await settle(tester);
-    await tester.tap(find.textContaining('הצג עוד'));
+    scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
     await settle(tester);
 
     expect(tester.getSize(panel).height, 300);
@@ -394,6 +480,47 @@ void main() {
 
     expect(find.text('רש"י על בראשית'), findsOneWidget);
     expect(find.byIcon(FluentIcons.open_24_regular), findsOneWidget);
+  });
+
+  // issue #8165: הקו שמתחת לכותרת שייך לכותרת. כשהכותרת מוסתרת כי היא חוזרת
+  // על הקודמת, גם הקו לא מוצג, כדי שלא יופיע קו מפריד בין קטע לקטע.
+  testWidgets('קטעים באותו מקום: קו אחד מתחת לכותרת, בלי קו בין קטעים', (
+    tester,
+  ) async {
+    const reference = 'רש"י על בראשית, א, א';
+    await mount(tester, [
+      for (var i = 1; i <= 3; i++) _PreviewLink(2, i, i, reference: reference),
+    ], height: 2000);
+
+    expect(built(tester), 3);
+    expect(find.byType(Divider), findsOneWidget);
+  });
+
+  testWidgets('מקום חדש מקבל כותרת וקו משלו', (tester) async {
+    await mount(tester, [
+      _PreviewLink(2, 1, 1, reference: 'רש"י על בראשית, א, א'),
+      _PreviewLink(2, 2, 2, reference: 'רש"י על בראשית, א, א'),
+      _PreviewLink(2, 3, 3, reference: 'רש"י על בראשית, א, ב'),
+    ], height: 2000);
+
+    expect(find.byType(Divider), findsNWidgets(2));
+  });
+
+  // #8165 (המשך): בלי הכותרת והקו של קטע שחוזר על הקודם, המרווח בין קטע
+  // לקטע נשאר רווח ריק בלבד. המתחזק ביקש שיישאר מרווח, אבל צר יותר.
+  testWidgets('קטעים באותו מקום: מרווח צר בין גוף לגוף', (tester) async {
+    const reference = 'רש"י על בראשית, א, א';
+    await mount(tester, [
+      for (var i = 1; i <= 2; i++) _PreviewLink(2, i, i, reference: reference),
+    ], height: 2000);
+
+    final bodies = find.byType(SmartTextWidget);
+    expect(bodies, findsNWidgets(2));
+    final gap =
+        tester.getTopLeft(bodies.at(1)).dy -
+        tester.getBottomLeft(bodies.at(0)).dy;
+    expect(gap, greaterThan(0));
+    expect(gap, lessThan(AppTokens.spaceLG));
   });
 }
 

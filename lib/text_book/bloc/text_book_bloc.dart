@@ -37,6 +37,7 @@ import 'package:otzaria/utils/text/ref_helper.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/data/data_providers/database_library_provider.dart';
 import 'package:otzaria/data/data_providers/sqlite_data_provider.dart';
+import 'package:otzaria/search/search_repository.dart';
 import 'package:otzaria/search/in_book_search_preferences.dart';
 import 'package:otzaria/search/reader_highlight_pattern.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
@@ -1421,8 +1422,9 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
       }
 
       _initialLinksWaitTimer?.cancel();
+      _openingSelectionResolved =
+          !event.loadCommentators || hasExplicitCommentators;
       if (initialAnchorLines != null) {
-        _openingSelectionResolved = hasExplicitCommentators;
         _initialAnchorLines = initialAnchorLines;
         final remainingWait = _initialLinksWaitLimit - initialLinksWait.elapsed;
         if (_initialAnchorLines.isNotEmpty && remainingWait > Duration.zero) {
@@ -2028,7 +2030,10 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
 
       _loadContentRangeInBackground(currentState.book, event.visibleIndecies);
 
-      if (_shouldLoadLinksForVisibleIndicesChange(currentState)) {
+      // בלי בחירה מפורשת הקריאה נדחית עד שמפרשי הפתיחה ידועים, כמו
+      // ב-_onLoadContent; אחרת החלון נקרא בלי יעדים ושוב איתם.
+      if (_openingSelectionResolved &&
+          _shouldLoadLinksForVisibleIndicesChange(currentState)) {
         _loadLinksInBackground(
           currentState.book,
           event.visibleIndecies,

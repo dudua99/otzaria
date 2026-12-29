@@ -103,7 +103,7 @@ dependencies:
       ref: v1.4.2
       path: package
   # ed25519 לאימות עדכוני מסדים מצורפים — Dart טהור, בלי תלויות.
-  pinenacl: ^0.6.0
+  pinenacl: ^0.7.0
   path: ^1.9.1
   http: ^1.7.0
   # מ-1.5.1 zstd מקושר סטטית ב-SPM (macOS/iOS) ונשמרים רק ~10 סמלים; libzstd
@@ -117,9 +117,14 @@ dependencies:
   googleapis_auth: ^2.4.0
   characters: ^1.4.1
   collection: ^1.19.1
-  # ה-runtime של גשר Rust חייב להתאים ל-ABI של מנוע החיפוש.
-  flutter_rust_bridge: "2.13.0"
-  otzaria_search_engine: 7.6.2
+  # The full-text and semantic search engine (Otzaria/SeforimSearchEngine,
+  # Dart package otzaria/): one native library, seforim_search_native, fetched
+  # by the package's build hook. Pinned to the commit of the engine's v0.3.5.
+  otzaria_search:
+    git:
+      url: https://github.com/Otzaria/SeforimSearchEngine
+      path: otzaria
+      ref: a4748615cd927e261c3c23639f92ae56e4cb6c85
   # חוזה הדיווחים מול השרת, משותף עם "עדכוני אוצריא" (Dart טהור).
   otzaria_report_contract:
     path: packages/otzaria_report_contract
@@ -128,7 +133,7 @@ dependencies:
   seforim_library_updater:
     git:
       url: https://github.com/Otzaria/otzaria_library_updater
-      ref: 4abff001766417d92aa1956a02de3bae274c46e9
+      ref: e81763be15f0a515f5d5cca3ab15b0ae67760b0d
   # הפורק מסנן הודעות חלון לפי HWND, כדי שמצב החלון הראשי לא יחול על חלונות
   # נוספים, ומקבע את קצוות שינוי הגודל לפי המסך תחת RTL (#3187).
   # תיקוני כפתורי הכותרת (ציור, ריחוף, נגישות ומטמון אייקונים) נשארים על 0.5.2.
@@ -325,12 +330,11 @@ dependency_overrides:
       ref: 180ab56efeb18a171acad58790290135566a950b
       path: packages/file_picker_web
 
-  # main של upstream עם שיפור הסריקה renggli/dart-xml#219.
-  # TODO: לחזור לגרסה הרשמית לאחר מיזוג #219 ושחרורו.
+  # TODO: לחזור ל-pub.dev אחרי שחרור גרסה שאחרי 7.4.0, הכוללת את renggli/dart-xml#219.
   xml:
     git:
-      url: https://github.com/Otzaria/dart-xml.git
-      ref: c4257c6ac023a6dd3431d7dcb87a01233013864a
+      url: https://github.com/renggli/dart-xml.git
+      ref: 7ed40daa976c48dfebd8d011c99ef0139398dfeb
 
 flutter_launcher_icons:
   android: true
@@ -396,7 +400,7 @@ flutter:
     - assets/Acronyms.json
     - assets/search_acronyms.json
     - assets/support_organizations.json
-    # זהות המודל הסמנטי (model.json מ-otzaria-semantic-search)
+    # זהות המודל הסמנטי (model.json מ-Otzaria/SeforimSemanticSearch)
     - assets/semantic/catalog.json
     - assets/semantic/meivin-qa491-onnx/
     - assets/semantic/meivin-qa491-windows-onnx/
@@ -491,3 +495,8 @@ dart_pre_commit:
   # כבויים: תלויות רבות מוצמדות בכוונה, וזה היה חוסם כל קומיט.
   outdated: false
   pull-up-dependencies: false
+
+# The build hook of otzaria_search downloads the library of the engine release
+# its commit pins, checked by SHA-256. Local development against an engine
+# checkout: an untracked pubspec_overrides.yaml with
+#   dependency_overrides: {otzaria_search: {path: <engine>/otzaria}}

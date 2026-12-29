@@ -1,4 +1,5 @@
 import 'package:otzaria/core/external_link_launcher.dart';
+import 'package:otzaria/navigation/side_panels/content_covered.dart';
 import 'package:otzaria/widgets/navigation/book_view_fit_action.dart';
 import 'package:otzaria/utils/navigation/talmud_bavli_open_format.dart';
 import 'package:otzaria/pdf_book/view/book_view_turn_button.dart';
@@ -25,7 +26,6 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:otzaria/widgets/misc/app_selection_area.dart';
 import 'package:otzaria/widgets/misc/app_menu_exports.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_state.dart';
@@ -146,6 +146,7 @@ import 'package:otzaria/pdf_book/utils/pdf_shortcut_bindings.dart';
 import 'package:otzaria/pdf_book/models/pdf_reading_location.dart';
 import 'package:otzaria/pdf_book/models/pdf_book_render_observation.dart';
 import 'package:otzaria/book_common/view/reading_history_tooltip.dart';
+import 'package:otzaria/book_common/view/reader_book_title.dart';
 import 'package:otzaria/pdf_book/view/widgets/pdf_navigation_back_scope.dart';
 import 'package:otzaria/shortcuts/shortcut_validator.dart';
 import 'package:otzaria/utils/link_helpers.dart';
@@ -169,11 +170,16 @@ class PdfBookScreen extends StatefulWidget {
   /// מספר חלוניות ה-PDF בטאב — קובע את חלקו של ה-viewer בתקציב הזיכרון.
   final int pdfPaneCount;
 
+  /// מקור חלונות הקישורים; בבדיקות — כדי לספור קריאות.
+  @visibleForTesting
+  final TextBookRepository? linksRepository;
+
   const PdfBookScreen({
     super.key,
     required this.tab,
     this.isInCombinedView = false,
     this.pdfPaneCount = 1,
+    this.linksRepository,
   });
 
   /// תצפית נקודתית לכלי מדידה: אינה רושמת מאזין, מרנדרת או שומרת תמונות.
@@ -658,6 +664,8 @@ class _PdfBookScreenState extends State<PdfBookScreen>
       widget.tab.pageNumber = 1;
     }
     _initialPageNumber = widget.tab.pageNumber;
+    // pageNumber כבר כולל את היעד הממתין.
+    widget.tab.takePendingPageJump();
     pdfController = PdfViewerController();
     widget.tab.pdfViewerController = pdfController;
     _searchIndexRestorer = PdfSearchIndexRestorer(
@@ -884,7 +892,7 @@ class _PdfBookScreenState extends State<PdfBookScreen>
     if (!widget.tab.showLeftPane.value ||
         !TickerMode.valuesOf(context).enabled ||
         !_isActivePane(context.read<TabsBloc>().state) ||
-        ModalRoute.of(context)?.isCurrent == false) {
+        isContentCovered(context)) {
       return;
     }
     final index = _leftPaneTabController!.index;
@@ -1720,8 +1728,14 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         });
 
         final totalPages = document.pages.length;
+        final pendingJump = widget.tab.takePendingPageJump();
+        // בלי זה דפדוף או רענון הבאים היו חוזרים ליעד שקדם לקפיצה.
+        if (pendingJump != null) _lastInitiatedTargetPage = null;
         final initialTargetPage =
-            (_initialPageNumber ?? replacementPage ?? widget.tab.pageNumber)
+            (pendingJump ??
+                    _initialPageNumber ??
+                    replacementPage ??
+                    widget.tab.pageNumber)
                 .clamp(1, totalPages);
         final restoredViewport = _pdfFontReloadViewport.restore(
           document,
@@ -2774,6 +2788,8 @@ class _PdfBookScreenState extends State<PdfBookScreen>
   }) async {
     final controller = widget.tab.pdfViewerController;
     if (!controller.isReady || controller.pageNumber == null) {
+      // הניווט המאוחר גובר על קפיצה שעוד ממתינה.
+      widget.tab.takePendingPageJump();
       _initialPageNumber = pageNumber;
       return;
     }
@@ -4344,6 +4360,7 @@ class _PdfBookScreenState extends State<PdfBookScreen>
 
   // pdfrx פותח טעינה מחדש באותו מפתח בעמוד ההתחלתי; onDocumentChanged כבר קבע את היעד.
   int? _initialViewerPage(PdfDocument document, PdfViewerController viewer) =>
+      widget.tab.pendingPageJump ??
       _pdfFontReloadViewport.initialPage(document, viewer) ??
       _initialPageNumber;
 
@@ -4365,9 +4382,11 @@ class _PdfBookScreenState extends State<PdfBookScreen>
   int? _linksWindowStart; // 1-based, כולל
   int? _linksWindowEnd;
   int _linksWindowRequestId = 0;
-  late final TextBookRepository _linksRepository = TextBookRepository(
-    fileSystem: FileSystemData.instance,
-  );
+  // החלון שבטעינה: שני מסלולי הפתיחה ביקשו אותו חלון פעמיים.
+  ({int startLine, int endLine, Future<void> load})? _linksWindowPending;
+  late final TextBookRepository _linksRepository =
+      widget.linksRepository ??
+      TextBookRepository(fileSystem: FileSystemData.instance);
 
   /// טוען חלון קישורים חדש אם הטווח הנוכחי מתקרב לקצה החלון הטעון.
   Future<void> _refreshLinksWindow() async {
@@ -4376,21 +4395,27 @@ class _PdfBookScreenState extends State<PdfBookScreen>
     final range = _getCurrentPdfLinesRange();
     if (range == null) return;
 
+    final pending = _linksWindowPending;
     final window = PdfLinksWindowPolicy.nextWindow(
       rangeStart: range.startLine,
       rangeEnd: range.endLine,
-      loadedStart: _linksWindowStart,
-      loadedEnd: _linksWindowEnd,
+      loadedStart: pending?.startLine ?? _linksWindowStart,
+      loadedEnd: pending?.endLine ?? _linksWindowEnd,
     );
-    if (window == null) return;
-    // טעינה מוקדמת לפני הקצה: החלון הישן עדיין מכסה את הטווח המוצג, ובנייה
-    // נוספת של החלונית הייתה מציגה בדיוק אותם מפרשים.
-    final shownRangeCovered =
-        _linksWindowStart != null &&
-        _linksWindowEnd != null &&
-        range.startLine >= _linksWindowStart! &&
-        range.endLine <= _linksWindowEnd!;
+    if (window == null) return pending?.load;
+    final load = _loadLinksWindow(textBook, window);
+    _linksWindowPending = (
+      startLine: window.startLine,
+      endLine: window.endLine,
+      load: load,
+    );
+    return load;
+  }
 
+  Future<void> _loadLinksWindow(
+    TextBook textBook,
+    ({int startLine, int endLine}) window,
+  ) async {
     final requestId = ++_linksWindowRequestId;
     late final List<otz_links.Link> loaded;
     try {
@@ -4445,9 +4470,19 @@ class _PdfBookScreenState extends State<PdfBookScreen>
     } catch (e, stackTrace) {
       debugPrint('Failed to load PDF links window: $e\n$stackTrace');
       return;
+    } finally {
+      if (requestId == _linksWindowRequestId) _linksWindowPending = null;
     }
     // הצרכנים (פאנל מפרשים, תפריט הקשר) מסתמכים על מיון לפי index1.
     loaded.sort((a, b) => a.index1.compareTo(b.index1));
+    // דפדוף בזמן טעינה מוקדמת עשוי לצאת מהחלון הישן ולהצטרף לטעינה.
+    final shownRange = _getCurrentPdfLinesRange();
+    final shownRangeCovered =
+        shownRange != null &&
+        _linksWindowStart != null &&
+        _linksWindowEnd != null &&
+        shownRange.startLine >= _linksWindowStart! &&
+        shownRange.endLine <= _linksWindowEnd!;
     widget.tab.setLinksForSource(loaded, sourceBook: textBook);
     _linksWindowStart = window.startLine;
     _linksWindowEnd = window.endLine;
@@ -5378,12 +5413,8 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         _setRightPaneVisibility(false);
       },
       initialTabIndex: _rightPaneInitialTabIndex,
-      onTabChanged: (index) {
-        if (_currentRightPaneTabIndex == index) return;
-        setState(() {
-          _currentRightPaneTabIndex = index;
-        });
-      },
+      // נקרא רק בזמן פעולה (תפריט הקשר, הוספת הערה, קיצורים) — לא בבנייה.
+      onTabChanged: (index) => _currentRightPaneTabIndex = index,
       openFilterNotifier: _openPdfFilterNotifier,
     );
   }
@@ -6239,15 +6270,9 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         if (value.isNotEmpty && !value.contains(widget.tab.book.title)) {
           displayTitle = '${widget.tab.book.title}, $value';
         }
-        return AppSelectionArea(
-          child: AppTopBarTitle(
-            child: Text(
-              displayTitle,
-              style: AppTopBar.titleStyle(context),
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
+        return ReaderBookTitle(
+          title: displayTitle,
+          bookTitle: widget.tab.book.title,
         );
       },
     );
