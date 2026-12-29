@@ -1,0 +1,25 @@
+name: copy-installer
+on:
+  push:
+    branches: [tools/installer-full-2912c]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52598214871 -R dudua99/otzaria -n otzaria-windows-installer-full -D x
+          test "$(find x -name '*.exe' | wc -l)" = 1
+          mv "$(find x -name '*.exe')" otzaria-0.9.98.3-9904-windows-full-installer-library45.exe
+          ls -l otzaria-0.9.98.3-9904-windows-full-installer-library45.exe
+          sha256sum otzaria-0.9.98.3-9904-windows-full-installer-library45.exe > otzaria-0.9.98.3-9904-windows-full-installer-library45.exe.sha256
+          split -b 1500M -d -a 2 otzaria-0.9.98.3-9904-windows-full-installer-library45.exe otzaria-0.9.98.3-9904-windows-full-installer-library45.exe.part-
+          rm otzaria-0.9.98.3-9904-windows-full-installer-library45.exe
+          sha256sum otzaria-0.9.98.3-9904-windows-full-installer-library45.exe.part-* >> otzaria-0.9.98.3-9904-windows-full-installer-library45.exe.sha256
+          cat otzaria-0.9.98.3-9904-windows-full-installer-library45.exe.sha256
+          gh release upload '0.9.98.3+9904' otzaria-0.9.98.3-9904-windows-full-installer-library45.exe.part-* otzaria-0.9.98.3-9904-windows-full-installer-library45.exe.sha256 -R dudua99/otzaria
