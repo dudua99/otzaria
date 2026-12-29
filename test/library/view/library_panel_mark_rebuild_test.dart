@@ -78,4 +78,38 @@ void main() {
     await harness.submit(tester);
     expect(harness.openedTitles, ['ספר 0']);
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+  testWidgets('אות נוספת אחרי שהתוצאות הגיעו אינה בונה מחדש את התוצאות', (
+    tester,
+  ) async {
+    final library = panelLibrary([]);
+    library.books.addAll([
+      for (var i = 0; i < 200; i++)
+        TextBook(title: 'ספר $i', order: i, category: library),
+    ]);
+    final harness = await LibraryPanelHarness.live(
+      tester,
+      library: library,
+      search: (_) => panelResults(library.books),
+    );
+    await harness.search(tester, 'ספר');
+    expect(
+      find.byType(LibraryRow, skipOffstage: false).evaluate().length,
+      greaterThan(20),
+    );
+
+    var rebuilt = 0;
+    debugOnRebuildDirtyWidget = (element, _) {
+      if (element.widget is LibraryRow) rebuilt++;
+    };
+    addTearDown(() => debugOnRebuildDirtyWidget = null);
+    await tester.enterText(panelSearchField, 'ספרי');
+    await tester.pump();
+    debugOnRebuildDirtyWidget = null;
+
+    expect(rebuilt, 0);
+    await tester.pump(const Duration(milliseconds: 300));
+    await harness.settle(tester);
+    expect(harness.repository!.queries, ['ספר', 'ספרי']);
+  });
 }
