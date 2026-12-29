@@ -23,3 +23,4 @@ done so far: implementation complete; flutter analyze clean; new tests test/work
   25.12 #1/#2 warning tests (plugin_tabs_warning_other_window_test.dart), 25.12 #3/#4 (plugin_disable_other_window_test.dart); all ported old tests pass.
 running: related suite on branch + base: flutter test -j 2 test/plugins test/tools test/tabs test/workspaces test/navigation test/settings/services/backup_service_test.dart (logs /tmp/suite_*.log, not persisted)
 next: compare counts branch vs base, ui_lint, merge-tree vs dev, BODY/VERDICT (shots: dialog text unchanged except new lines -> decide)
+heartbeat: 2026-12-29T06:15:03Z (loop, suites running)
