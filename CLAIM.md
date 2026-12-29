@@ -13,3 +13,4 @@ heartbeat: 2026-12-29T14:55:12Z
 - run 52546315597: base crashes 0xC000041D every run, cdb: FlutterDesktopMessengerSetCallback+0x26 <- BinaryMessengerImpl::SetMessageHandler <- ~CustomPlatformView (cc:226) <- ~FlutterInappwebviewWindowsPlugin <- FlutterDesktopViewControllerDestroy <- ~FlutterViewController; fix exits 0 (plain, listener)
 - native v2 run pushed (same tmp branch) for e3343d6f8 / 3c5fea1b7
 heartbeat: 2026-12-29T15:05:28Z
+done: prbody/crash8447-fix 11e81e54b (2026-12-29T15:18:29Z)
