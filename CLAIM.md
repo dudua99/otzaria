@@ -12,3 +12,8 @@ interrupted: run time limit of worker U10 (2026-12-29T13:42:12Z); take over free
 resumed: 2026-12-29T13:42:18Z same worker, continuing (ignore interrupted above)
 heartbeat: 2026-12-29T13:59:17Z bisect find-ref typing: rel 5.45s, Dec2 cb75f8faa 7.09, Dec11 8.18, Dec16 8.10, dev 8.55 (sum of medians, 398 prefixes)
 heartbeat: 2026-12-29T14:18:49Z Oct18 66297e22f 4.81s; #6471 862228e35 +16% (7.26->8.43, 2 runs each)
+wip: wip/fix-perf29-reg 42c3147 (perf29-reg/FINDINGS.md: table, scripts, raw TSVs)
+done so far:
+- find-ref typing: release 0.9.98.3 5.45s -> dev 8.55s (+57%), creep Nov-Dec; #6471 +16% repeatable; SDK upgrade 0; since 27.12 none
+next: FINDINGS.md "next" 1-3 (per-stage counters to find the grown stage; other scenarios not started)
+interrupted: 2026-12-29T14:33:37Z worker U10 run time limit; take over freely
