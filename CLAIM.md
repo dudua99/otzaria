@@ -10,3 +10,4 @@ heartbeat: 2026-12-29T05:54:11Z
 - timing median 17.1 vs 17.0 ms
 next: suites both sides, analyze, prbody
 heartbeat: 2026-12-29T06:06:54Z
+done: prbody/8424-qa 73aabb2 (READY; no new commits; wip/qa-8424)
