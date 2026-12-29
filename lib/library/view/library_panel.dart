@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/foundation.dart'
-    show ValueListenable, defaultTargetPlatform;
+    show ValueListenable, defaultTargetPlatform, setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -904,7 +904,7 @@ class _LibraryPanelState extends State<LibraryPanel> {
         p.searchCategoryResults != c.searchCategoryResults ||
         p.selectedTopics != c.selectedTopics ||
         p.searchScope != c.searchScope ||
-        p.selectedMatchFilters != c.selectedMatchFilters,
+        !setEquals(p.selectedMatchFilters, c.selectedMatchFilters),
     builder: (context, state) {
       _showsTree = false;
       _shownTreeRows = null;
