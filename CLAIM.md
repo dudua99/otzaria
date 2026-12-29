@@ -7,5 +7,5 @@ done so far:
 - fix: tractateWordMatched blocks initials strip; section-only initials block TOC only for hits titled "X על Y"
 - tests: 5 new fail on 8138c head, pass with fix
 running: full measurement 17,648 queries (8195 writer + 3601 QA + 5852 new names x sections) FV_TOP=50, dev (../base) and branch, outputs /tmp/w/m/{base,branch}.tsv (rerun: FV_DB=... FV_RULES=1 FV_TOP=50 FV_Q=q_all.txt FV_OUT=... flutter test test/fv_harness_test.dart)
-next: compare (a)(b)(c), push data to wip/fix-8437r-data, BODY/VERDICT
-heartbeat: 2026-12-29T14:19:40Z
+next: tests branch vs base running (/tmp/w/t_*.log), analyze, merge-tree, push data wip/fix-8437r-data, BODY/VERDICT. fix commits on wip/fix-8437r (b69573e23); measurement done: (a) 5 explained, (b) 0 new vs 8138c, 30 fewer
+heartbeat: 2026-12-29T14:39:40Z
