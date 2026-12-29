@@ -12,3 +12,7 @@ heartbeat: 2026-12-29T19:44:26Z
 - epub: 7f? epub_package.dart (EpubArchiveFiles, decodeEpubBytes, normalizeEpubPath, epubDirOf, resolveEpubHref, epubElementsByLocal, findEpubOpfPath, EpubManifestItem, parseEpubManifest, parseEpubSpine), epub_image_resolver.dart (EpubImageResolver), e1319a9a9 epubAttr/hasEpubType -> epub_package.dart, 82bdecdde epub_toc.dart (EpubTocRef, parseEpubTocEntries); epub 1133->756
 next: html_to_otzaria.dart 1699 (block style/css, lists, tables); then proofs
 heartbeat: 2026-12-29T19:53:10Z
+- html: 209f50262 html_css.dart (HtmlBlockStyle, htmlCssDirection, htmlCssTextAlign, htmlContentColor, htmlDecorationColorToken, htmlUnderlineKindOf, htmlCssContentColor, isHtmlBoldDeclaration), 8f0b5642a html_charset.dart (decodeHtmlBytes); html 1699->1494 (rest = one recursive walk, stays)
+- full suite: fork Actions run 52601846166 on tmp/split29e2-suite-1798574292 (dev 26b643ca2 vs branch 8f0b5642a, 5 shards); read with gh api repos/dudua99/otzaria/actions/runs/52601846166/jobs + logs
+next: proofs 1 (split_check + rename map), 2 (name counts), 3 analyze/ui_lint, 5 Xvfb, 6; TABLE.tsv; VERDICT; prbody/split29e2-fix
+heartbeat: 2026-12-29T19:58:45Z
