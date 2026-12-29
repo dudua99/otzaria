@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -187,6 +188,23 @@ void main() {
       'plugin tab open',
     );
     await sleepMs(4000);
+    final controller = PluginRuntimeDispatcher.instance.controllerOf(
+      _id,
+      instanceId: pluginTab.instanceId,
+    )!;
+    await controller.evaluateJavascript(
+      source: "window.__qa=[];window.addEventListener('keydown',function(e){window.__qa.push(e.key+'|c'+e.ctrlKey+'|s'+e.shiftKey+'|t'+e.isTrusted+'|p'+e.defaultPrevented)},true);",
+    );
+    Future<String> js() async =>
+        '${await controller.evaluateJavascript(source: "JSON.stringify({keys:window.__qa,n:(window.__otzariaHostShortcuts||[]).length,fixed:(window.__otzariaHostShortcuts||[]).filter(function(s){return s.id.indexOf('fixed:')==0}).map(function(s){return s.id+'/'+s.key+'/'+s.codes}).slice(0,3),bridge:!!window.flutter_inappwebview,active:document.activeElement&&document.activeElement.tagName})")}';
+    final flutterKeys = <String>[];
+    bool onKey(KeyEvent e) {
+      flutterKeys.add('${e.runtimeType}:${e.logicalKey.keyLabel}');
+      return false;
+    }
+
+    HardwareKeyboard.instance.addHandler(onKey);
+    addTearDown(() => HardwareKeyboard.instance.removeHandler(onKey));
     final view = flutterView();
     final root = GetAncestor(view, GA_ROOT);
     _keybd(VK_MENU, 0, 0, 0);
@@ -226,8 +244,13 @@ void main() {
         'foregroundOurs=${GetAncestor(GetForegroundWindow(), GA_ROOT).address == root.address} '
         'lifecycle=${WidgetsBinding.instance.lifecycleState}',
       );
+      flutterKeys.clear();
       ctrlShiftTab();
       await sleepMs(1500);
+      say(
+        'cycle=$cycle js=${await js()} flutterKeys=$flutterKeys primary=${FocusManager.instance.primaryFocus}',
+      );
+      flutterKeys.clear();
       final i1 = tabs.state.currentTabIndex;
       final f1 = GetFocus();
       say(
@@ -237,6 +260,7 @@ void main() {
       ctrlShiftTab();
       await sleepMs(1500);
       final i2 = tabs.state.currentTabIndex;
+      say('cycle=$cycle after2 flutterKeys=$flutterKeys js=${await js()}');
       final f2 = GetFocus();
       say(
         'cycle=$cycle after 2nd: current=$i2 focus=${cls(f2)} '

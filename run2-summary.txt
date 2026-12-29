@@ -1,0 +1,52 @@
+===== branch
+P8442R tabs=3 pluginIndex=2 titles=[מדידה קצרה, מדידה בינונית, תוסף]
+P8442R cycle=1 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=1 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=1 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=1 RESULT STUCK (2 -> 2 -> 2)
+P8442R cycle=2 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=2 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=2 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=2 RESULT STUCK (2 -> 2 -> 2)
+P8442R cycle=3 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=3 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=3 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=3 RESULT STUCK (2 -> 2 -> 2)
+P8442R cycle=4 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=4 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=4 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=4 RESULT STUCK (2 -> 2 -> 2)
+P8442R cycle=5 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=5 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=5 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=5 RESULT STUCK (2 -> 2 -> 2)
+P8442R SUMMARY stuck=5 of 5
+##[group]❌ loading D:/a/otzaria/otzaria/integration_test/ctrl_tab_real_plugin_windows_test.dart (failed after test completion)
+Failed to load "D:/a/otzaria/otzaria/integration_test/ctrl_tab_real_plugin_windows_test.dart":
+##[error]1 test passed, 1 failed.
+===== dev
+P8442R tabs=3 pluginIndex=2 titles=[מדידה קצרה, מדידה בינונית, תוסף]
+P8442R cycle=1 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=1 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=1 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=1 RESULT STUCK (2 -> 2 -> 2)
+P8442R cycle=2 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=2 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=2 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=2 RESULT STUCK (2 -> 2 -> 2)
+P8442R cycle=3 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=3 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=3 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=3 RESULT STUCK (2 -> 2 -> 2)
+P8442R cycle=4 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=4 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=4 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=4 RESULT STUCK (2 -> 2 -> 2)
+P8442R cycle=5 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=5 after 1st: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=5 after 2nd: current=2 focus=Chrome_WidgetWin_0 focusIsView=false lifecycle=AppLifecycleState.inactive
+P8442R cycle=5 RESULT STUCK (2 -> 2 -> 2)
+P8442R SUMMARY stuck=5 of 5
+##[group]❌ loading D:/a/otzaria/otzaria/integration_test/ctrl_tab_real_plugin_windows_test.dart (failed after test completion)
+Failed to load "D:/a/otzaria/otzaria/integration_test/ctrl_tab_real_plugin_windows_test.dart":
+##[error]1 test passed, 1 failed.
