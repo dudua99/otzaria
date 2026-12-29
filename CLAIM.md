@@ -3,3 +3,9 @@ UTC: 2026-12-29T13:32:01Z
 worker: U10
 instructions: notes/round29.md (perf29 rules + perf29-reg) + notes/round24.md + notes/btn.md 7-12
 plan: start with find-ref letter-by-letter (30 real queries, v44, real worker): 0.9.98.3+809 (f6921637a) vs upstream/dev; count lookups/statements per letter
+wip: wip/fix-perf29-reg c628709 (perf29-reg/FINDINGS.md)
+done so far:
+- find-ref letter by letter, v44, real worker: no regression since 27.12 (e34af2750 8.75-9.2s vs dev 8.55s, 398 prefixes); open #8385+#8437 8.26s
+- release 0.9.98.3 does not compile with Flutter 3.50.1 (needs its patched SDK)
+next: see perf29-reg/FINDINGS.md "next" (SDK of 0.9.98.3 or baseline e34af2750; Linux profile scenarios)
+interrupted: run time limit of worker U10 (2026-12-29T13:42:12Z); take over freely
