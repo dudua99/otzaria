@@ -45,3 +45,4 @@ heartbeat: 2026-12-29T18:10:46Z
 - TABLE.tsv drafted; open-PR check: no new conflict; #8342 also touches .github/workflows/android_webview_startup_probe.yml (adjacent lines, merges clean)
 next: wait for full suites (/tmp/w/full_sc.log, /tmp/w/full_base.log), compare, push refactor/split-c-2912 + prbody/split29c-fix
 heartbeat: 2026-12-29T18:15:36Z full suite restarted on branch only, -j 4 (/tmp/w/full_sc4.log; cd /tmp/w/sc && flutter test -j 4 -r expanded); dev side = split29a's full run on the same dev sha 26b643ca2 (41,367 pass / 334 skip / 20 env failures, prbody/split29a-fix env_failures.txt)
+heartbeat: 2026-12-29T18:19:54Z (loop; full suites: /tmp/w/full_sc.log vs /tmp/w/full_base.log, flutter test -j 2 -r expanded)
