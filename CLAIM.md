@@ -355,3 +355,5 @@ test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | T3 2
 
 ## RUN T1 29.12 (helping) — upstream/dev → cb4800b9e (#8027 notes screen full width)
 CLAIM T1 29.12 01:05Z: test/personal_notes/personal_notes_screen_test.dart (changed) — auditing now. Any change → NEW group test/audit-ta14e.
+test/personal_notes/personal_notes_screen_test.dart | kept | T1 29.12 diff read on dev cb4800b9e (#8027): helper pumpScreenWithManyNotes gets contentFor (content via jsonEncode); +2 issue #7982 cases (protected): a book with fewer notes than a row → its single card spans list width − 32 (±1); "פתח" shows the note tail, card grows, a sibling stays collapsed, "סגור" restores the exact height. Green 2/2.
+T1 29.12: no commits (kept).
