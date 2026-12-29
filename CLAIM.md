@@ -12,3 +12,5 @@ what: independent QA of prbody/hang-sem-fix (QA.md + notes/hang29.md)
 2026-12-29T18:28:39Z wip: wip/qa-hang-sem 2ecbd232b. done: page-shape twin fixed (e4cbc7f1f test, 07c0c5bef fix); found regression of 7cbdd580e: book that loads under a dialog no longer gets focus on close (88cd2a597 test fails on branch, passes on dev; 2ecbd232b fix). merge-tree: no new conflicts with 66 open PRs. running: suites branch+dev (same dirs), logs /tmp/w/suite-*.log. next: counts, ui_lint, push to fix/dialog-rebuilds-background-tabs-8418, prbody/hang-sem-qa.
 
 2026-12-29T18:32:02Z heartbeat (loop, suites running)
+
+2026-12-29T18:47:06Z heartbeat (loop, suites running)
