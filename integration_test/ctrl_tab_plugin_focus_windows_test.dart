@@ -241,7 +241,13 @@ void main() {
 
     final observer = _Observer(say);
     WidgetsBinding.instance.addObserver(observer);
-    addTearDown(() => WidgetsBinding.instance.removeObserver(observer));
+    addTearDown(() {
+      WidgetsBinding.instance.removeObserver(observer);
+      observer.dispose();
+      for (final e in observer.events) {
+        say('REC $e');
+      }
+    });
 
     await pumpReadingScreen(
       tester,
@@ -287,6 +293,7 @@ void main() {
         null,
       ).value,
     );
+    phase = 'child-focus';
     SetFocus(child);
     await settle(tester);
     final focusInChild = GetFocus().address == child.address;
@@ -298,6 +305,7 @@ void main() {
     );
 
     // Ctrl+Shift+Tab שהתוסף מעביר: מעבר לטאב הספר שכבר נפתח.
+    phase = 'tab-switch';
     await showTab(tester, 1);
     await settle(tester);
     final focusNow = GetFocus();
@@ -331,7 +339,13 @@ void main() {
 
     final observer = _Observer(say);
     WidgetsBinding.instance.addObserver(observer);
-    addTearDown(() => WidgetsBinding.instance.removeObserver(observer));
+    addTearDown(() {
+      WidgetsBinding.instance.removeObserver(observer);
+      observer.dispose();
+      for (final e in observer.events) {
+        say('REC $e');
+      }
+    });
     await pumpReadingScreen(
       tester,
       tabCount: 2,
@@ -356,6 +370,7 @@ void main() {
       );
       other = _topWindowOfPid(proc.pid);
     }
+    phase = 'notepad';
     keybd_event(VK_MENU, 0, 0, 0);
     SetForegroundWindow(other);
     keybd_event(VK_MENU, 0, KEYEVENTF_KEYUP, 0);
@@ -427,14 +442,40 @@ HWND _topWindowOfPid(int pid) {
   });
 }
 
+String phase = 'setup';
+
 class _Observer with WidgetsBindingObserver {
-  _Observer(this.say);
+  _Observer(this.say) {
+    FocusManager.instance.addListener(_onFocus);
+  }
   final void Function(String) say;
+  final events = <String>[];
+  FocusNode? _last;
+  void _onFocus() {
+    final now = FocusManager.instance.primaryFocus;
+    if (identical(now, _last)) return;
+    _last = now;
+    final frames = StackTrace.current
+        .toString()
+        .split('\n')
+        .where(
+          (l) =>
+              l.contains('package:otzaria') ||
+              l.contains('focus_manager') ||
+              l.contains('view.dart'),
+        )
+        .take(14)
+        .join(' | ');
+    events.add('[$phase] primary=$now  STACK: $frames');
+  }
+
+  void dispose() => FocusManager.instance.removeListener(_onFocus);
   @override
-  void didChangeViewFocus(ViewFocusEvent event) => say('event: $event');
+  void didChangeViewFocus(ViewFocusEvent event) =>
+      events.add('[$phase] event: $event');
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) =>
-      say('event: lifecycle $state');
+      events.add('[$phase] event: lifecycle $state');
 }
 
 Future<void> showTab(WidgetTester tester, int index, {OpenedTab? pane}) async {

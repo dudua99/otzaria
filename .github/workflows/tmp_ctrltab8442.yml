@@ -27,14 +27,6 @@ jobs:
         run: |
           flutter test integration_test/ctrl_tab_plugin_focus_windows_test.dart -d windows --timeout 5m 2>&1 | Tee-Object -FilePath new.log
           exit $LASTEXITCODE
-      - name: old fix bb69255a2
-        id: oldfix
-        continue-on-error: true
-        shell: pwsh
-        run: |
-          git checkout bb69255a2 -- lib/tabs/reading_screen.dart
-          flutter test integration_test/ctrl_tab_plugin_focus_windows_test.dart -d windows --timeout 5m 2>&1 | Tee-Object -FilePath old.log
-          exit $LASTEXITCODE
       - name: dev 26b643ca2
         id: dev
         continue-on-error: true
@@ -47,7 +39,7 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          foreach ($v in 'new','old','dev') { Write-Host "===== $v"; if (Test-Path "$v.log") { Select-String -Path "$v.log" -Pattern 'P8442|\+\d+|Expected|Actual|failed|passed' | ForEach-Object { $_.Line } } }
+          foreach ($v in 'new','old','dev') { Write-Host "===== $v"; if (Test-Path "$v.log") { Select-String -Path "$v.log" -Pattern 'P8442|Expected|Actual|failed|passed' | ForEach-Object { $_.Line } } }
           Write-Host "outcomes new=${{ steps.newfix.outcome }} old=${{ steps.oldfix.outcome }} dev=${{ steps.dev.outcome }}"
       - uses: actions/upload-artifact@v7.0.2
         if: always()
