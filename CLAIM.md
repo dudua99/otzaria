@@ -20,3 +20,20 @@ shard: test/plugins	+5257 ~17 -1	fail:1#6313aa68	+5257 ~17 -1	fail:1#6313aa68
 next: remaining shards (printing..workspaces, ROOT), flutter analyze, prbody/split29d2-fix
 heartbeat: 2026-12-29T19:42:15Z (loop) shards done: 39
 heartbeat: 2026-12-29T19:57:17Z (loop) shards done: 46
+---
+2026-12-29T19:58:26Z
+done: flutter analyze whole project clean (sb @ 9c1813b56), dart format clean on 7 files, ui_lint exit 0
+shard results so far:
+shard: test/plugins	+5257 ~17 -1	fail:1#6313aa68	+5257 ~17 -1	fail:1#6313aa68
+shard: test/printing	+469	fail:0#d41d8cd9	+469	fail:0#d41d8cd9
+shard: test/release	+307 ~15 -1	fail:1#f65ad572	+307 ~15 -1	fail:1#f65ad572
+shard: test/reports	+157	fail:0#d41d8cd9	+157	fail:0#d41d8cd9
+shard: test/search	+1793 ~5 -2	fail:2#6258f17f	+1793 ~5 -2	fail:2#6258f17f
+shard: test/search_feedback	+140	fail:0#d41d8cd9	+140	fail:0#d41d8cd9
+shard: test/semantic_search	+881 ~13 -1	fail:1#dd4812df	+881 ~13 -1	fail:1#dd4812df
+shard: test/services	+206 ~18	fail:0#d41d8cd9	+206 ~18	fail:0#d41d8cd9
+shard: test/settings	+1425 ~2 -2	fail:2#d7d9b466	+1425 ~2 -2	fail:2#d7d9b466
+shard: test/shamor_zachor	+222	fail:0#d41d8cd9	+222	fail:0#d41d8cd9
+shard: test/shortcuts	+353	fail:0#d41d8cd9	+353	fail:0#d41d8cd9
+shard: test/support	+0 ~6	fail:0#d41d8cd9	+0 ~6	fail:0#d41d8cd9
+shard: test/tabs	+1034	fail:0#d41d8cd9	+1034	fail:0#d41d8cd9
