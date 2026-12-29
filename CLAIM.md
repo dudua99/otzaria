@@ -630,3 +630,8 @@ T1 29.12: no commits (kept).
 
 ## RUN T3 29.12 (helping) — upstream/dev → 3cdceaebb (#8309 shared reader title)
 CLAIM T3 29.12 01:25Z: test/pdf_book/pdf_page_keys_test.dart test/pdf_book/pdf_toolbar_book_title_test.dart (changed) — auditing now. Any change → NEW group.
+test/pdf_book/pdf_page_keys_test.dart | kept | T3 29.12 diff read on dev 3cdceaebb (#8309): title finder now matches ReaderBookTitle.title == the expected TOC title (a split title is two Text) — still the exact title per page key.
+test/pdf_book/pdf_toolbar_book_title_test.dart | kept | T3 29.12 diff read (#8309): the Text pieces are joined and compared to the exact title (split = 2 Text); selectable/counter checks unchanged.
+Mutations in lib/book_common/view/reader_book_title.dart (scratch worktree, dev 3cdceaebb): M2 Row mainAxisSize always min → ONLY text_book_title_overflow "the split title fills the center" fails; M3 split condition (fillWidth || titleOverflows) → true → ONLY reader_nav_center "כותרת PDF באנגלית שנכנסת שומרת על סדר הקריאה ב-RTL" fails; M1 always max → nothing fails, because without fillWidth the title is split only when it overflows, and then the Row fills the width either way (min vs max not observable — lib note, not a test gap).
+Green on dev: pdf_page_keys + pdf_toolbar_book_title + text_book_title_overflow + reader_nav_center 90/90.
+T3 29.12: no commits (kept).
