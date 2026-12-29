@@ -20,3 +20,5 @@ done so far:
 next: real-app shots per notes/linuxshots/SHOTS.md, harness adapted from prbody/8278-shots:shots_8278_test.dart (book with explicit 'כותרות' column). Then prbody/8305b-fix.
 running: env setup (apt, WPE SDK, library v41) in background
 heartbeat: 2026-12-29T05:47:21Z (loop)
+
+done: prbody/8305b-fix 99713eb23 (2026-12-29T05:50:52Z); branch fix/explicit-default-structure-name-8305b @ f3c9ec2ae; shots qa-shots/8305b-real @ 91e074d5e
