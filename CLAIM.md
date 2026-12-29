@@ -12,3 +12,5 @@ done so far:
 next: related suites branch vs base (../base worktree), ui_lint, merge-tree, real shots
 
 heartbeat: 2026-12-29T18:17:52Z running related suites branch+base (/tmp/w/*.log), shots harness prepared
+
+heartbeat: 2026-12-29T18:33:08Z shots done qa-shots/taam8469-real d9fd2c374 (global before Rubik / after FrankRuhlCLM); suites still running
