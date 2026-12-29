@@ -3870,6 +3870,9 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
       primaryLine: primaryLineIndex,
     );
 
+    final sectionHeadings = isMultiLine
+        ? null
+        : _sectionHeadingsByLine[primaryLineIndex];
     // בלי אנימציה: טיקר לכל שורה הופך פירוק המוני של שורות לריבועי.
     final Widget gutterChild = Container(
       decoration: BoxDecoration(color: backgroundColor),
@@ -3886,6 +3889,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
               buildReaderLineSpec(primaryLineIndex, lineContext),
               state,
               notesForLine,
+              belowSectionHeadings: sectionHeadings != null,
             ),
           );
           // בטור מפרש רש"י: לעזי רש"י מתחת לשורה (מסתתר לבד אם אין).
@@ -3910,9 +3914,6 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
       ),
     );
 
-    final sectionHeadings = isMultiLine
-        ? null
-        : _sectionHeadingsByLine[primaryLineIndex];
     // EnhancedGestureDetector ולא GestureDetector רגיל: לחיצה משולשת לבחירת
     // פסקה ב-SelectableRegion חייבת לא לזלוג ל-onTap שמאפס את הבחירה.
     final item = Builder(
@@ -4272,8 +4273,9 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
   Widget _lineTextWidget(
     ReaderLineSpec spec,
     TextBookLoaded state,
-    List<PersonalNote> notesForLine,
-  ) {
+    List<PersonalNote> notesForLine, {
+    bool belowSectionHeadings = false,
+  }) {
     final lineIndex = spec.lineIndex;
     final main = widget.isMainText;
     final hasOwnAnchors = widget.anchorLinksByLine != null;
@@ -4290,6 +4292,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
       highlightSourceText: main ? spec.sourceText : null,
       widgetKey: ValueKey('html_simple_text_$lineIndex'),
       settings: spec.settings,
+      belowSectionHeadings: belowSectionHeadings,
       onOpenBook: widget.openBookCallback,
       onNoteTap: notesForLine.isEmpty
           ? null

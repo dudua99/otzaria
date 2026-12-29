@@ -120,7 +120,13 @@ class SmartTextWidget extends StatelessWidget {
     this.highlightBookDbId,
     this.highlightBookType,
     this.highlightBookSource,
+    this.belowSectionHeadings = false,
   });
+
+  /// השורה מוצגת מיד מתחת לכותרות מוזרקות ([sectionHeadingsHtml]). שורה שכולה
+  /// כותרת מתרחקת אז מהן רק כמו מהשורה שמתחתיה: הרווח העליון של כותרת מפריד
+  /// אותה מטקסט, לא מכותרת אחרת (issue #8496).
+  final bool belowSectionHeadings;
 
   @override
   Widget build(BuildContext context) {
@@ -161,6 +167,7 @@ class SmartTextWidget extends StatelessWidget {
               : const [],
           shownHtml,
         ),
+        belowSectionHeadings: belowSectionHeadings,
       );
       if (hadran == null) return content;
       return Padding(
@@ -183,11 +190,18 @@ class SmartTextWidget extends StatelessWidget {
   }
 
   /// רווח לפני הכותרת ואחריה, לפי רמתה (ראו [AppFonts.headingSpacing]).
-  static Widget _withHeadingSpacing(String? headingTag, Widget child) {
+  static Widget _withHeadingSpacing(
+    String? headingTag,
+    Widget child, {
+    required bool belowSectionHeadings,
+  }) {
     if (headingTag == null) return child;
     final (top, bottom) = AppFonts.headingSpacing(headingTag);
     return Padding(
-      padding: EdgeInsets.only(top: top, bottom: bottom),
+      padding: EdgeInsets.only(
+        top: belowSectionHeadings ? bottom : top,
+        bottom: bottom,
+      ),
       child: child,
     );
   }
