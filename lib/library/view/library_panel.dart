@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/foundation.dart' show ValueListenable, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -1108,10 +1108,10 @@ class _LibraryPanelState extends State<LibraryPanel> {
         vertical: AppTokens.spaceXS,
       ),
       itemCount: itemCount,
-      itemBuilder: (context, index) => ValueListenableBuilder(
-        valueListenable: _marked,
-        builder: (context, marked, _) =>
-            itemBuilder(context, index, marked == index),
+      itemBuilder: (context, index) => _MarkedRow(
+        marked: _marked,
+        index: index,
+        builder: itemBuilder,
       ),
     ),
   );
@@ -1186,6 +1186,58 @@ class _LibraryPanelState extends State<LibraryPanel> {
 }
 
 /// הרקע של שורה: שורות של אותה תיקייה עליונה נראות ככרטיס אחד.
+/// נבנית מחדש רק כשהסימון שלה משתנה, ולא בכל מעבר של הסימון בין שורות.
+class _MarkedRow extends StatefulWidget {
+  const _MarkedRow({
+    required this.marked,
+    required this.index,
+    required this.builder,
+  });
+
+  final ValueListenable<int> marked;
+  final int index;
+  final Widget Function(BuildContext, int index, bool isMarked) builder;
+
+  @override
+  State<_MarkedRow> createState() => _MarkedRowState();
+}
+
+class _MarkedRowState extends State<_MarkedRow> {
+  bool get _isMarked => widget.marked.value == widget.index;
+  late bool _builtMarked = _isMarked;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.marked.addListener(_onMarked);
+  }
+
+  @override
+  void didUpdateWidget(_MarkedRow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.marked != widget.marked) {
+      oldWidget.marked.removeListener(_onMarked);
+      widget.marked.addListener(_onMarked);
+    }
+  }
+
+  void _onMarked() {
+    if (_isMarked != _builtMarked) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    widget.marked.removeListener(_onMarked);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _builtMarked = _isMarked;
+    return widget.builder(context, widget.index, _builtMarked);
+  }
+}
+
 class _RowCard extends StatelessWidget {
   const _RowCard({
     super.key,
