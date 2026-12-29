@@ -9,3 +9,4 @@ next: build Linux app, BEFORE=upstream/dev 8a2758fb2, AFTER=cherry-pick of fix/c
 - harness: integration_test/shots_re8073cs_test.dart (local only); plugin = design-gallery packaged copy calling ui.setUnsavedChanges on plugin.boot
 - BEFORE branch = upstream/dev 8a2758fb2; AFTER = cherry-pick 26d891e0d..045df2724 onto it (e6181c84b, clean)
 next: run BEFORE then AFTER with shot_watch.sh; push qa-shots/re8073cs-real; prbody/re8073cs-fix
+done: prbody/re8073cs-fix 324bf626c (shots qa-shots/re8073cs-real 58d461a61) 2026-12-29T11:08:23Z
