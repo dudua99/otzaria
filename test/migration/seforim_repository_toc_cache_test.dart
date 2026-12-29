@@ -677,6 +677,53 @@ void main() {
         expect(results.map((r) => r['reference']), ['תשובות סימן ה']);
       });
 
+      // issue #8486 — שו"ת הרשב"א חלק א קורא לתשובות "סימן", ושאר החלקים "תשובה".
+      for (final keyword in ['תשובה', 'שאלה']) {
+        test('"$keyword קלג" מוצא את "סימן קלג" (#8486)', () async {
+          final bookId = await buildResponsaBook('שות הרשבא חלק א', [
+            'סימן א',
+            'סימן קלג',
+          ]);
+          final results = await repository.getTocEntriesForReference(
+            bookId,
+            'שות הרשבא חלק א',
+            queryTokens: [keyword, 'קלג'],
+          );
+          expect(results.map((r) => r['reference']), [
+            'שות הרשבא חלק א סימן קלג',
+          ]);
+        });
+      }
+
+      test('כותרת "תשובה" מילולית קודמת ל"סימן" באותו ספר (#8486)', () async {
+        final bookId = await buildResponsaBook('תשובות', [
+          'סימן ה',
+          'תשובה ה',
+        ]);
+        final results = await repository.getTocEntriesForReference(
+          bookId,
+          'תשובות',
+          queryTokens: ['תשובה', 'ה'],
+        );
+        expect(results.map((r) => r['reference']), ['תשובות תשובה ה']);
+      });
+
+      test(
+        '"תשובה" שאחריה מילה ולא מספר אינה מחליפה את "סימן" (#8486)',
+        () async {
+          final bookId = await buildResponsaBook('ספר', ['סימן א']);
+          final results = await repository.getTocEntriesForReference(
+            bookId,
+            'ספר',
+            queryTokens: ['תשובה', 'סימן', 'א'],
+          );
+          expect(
+            results.map((r) => r['reference']),
+            isNot(contains('ספר סימן א')),
+          );
+        },
+      );
+
       // issue #4893 — אותה רמה נקראת "כלל" בציטוט ו"שער" בספר.
       test('"כלל לה" מוצא את "שער לה"', () async {
         final bookId = await buildResponsaBook('איסור והיתר', [
