@@ -9,3 +9,4 @@ done so far:
 - failing test (page_shape_settings_panel_narrow_test.dart group 8493) fails on dev at width 298/318 scale 1.0, 318 scale 1.15; passes with fix
 - root: _labelFits measured after narrow layout; minIntrinsicWidth after narrow layout = broken piece (Skia)
 next: related tests branch vs base, analyze/format/ui_lint, merge-tree, prbody
+done: prbody/seg8493-fix b91b522 (branch fix/segmented-label-word-break-8493 @ 7e1782bed)
