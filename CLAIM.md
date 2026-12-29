@@ -8,4 +8,5 @@ done so far:
 - tests: 5 new fail on 8138c head, pass with fix
 running: full measurement 17,648 queries (8195 writer + 3601 QA + 5852 new names x sections) FV_TOP=50, dev (../base) and branch, outputs /tmp/w/m/{base,branch}.tsv (rerun: FV_DB=... FV_RULES=1 FV_TOP=50 FV_Q=q_all.txt FV_OUT=... flutter test test/fv_harness_test.dart)
 next: timing run base5/branch5 (parallel), push data, prbody/8437r-fix. final branch fix/find-ref-tractate-initials-after-al-8138d @ 286166744 (pushed); BODY draft /tmp/w/out
-heartbeat: 2026-12-29T15:04:23Z
+heartbeat: 2026-12-29T15:12:44Z
+done: prbody/8437r-fix d452eeb (branch fix/find-ref-tractate-initials-after-al-8138d @ 286166744, ff variant -8138d-ff @ 79b3683c3, data wip/fix-8437r-data c54086c)
