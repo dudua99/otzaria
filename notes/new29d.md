@@ -100,3 +100,37 @@ Scout first: what do the arrows do today in the commentary pane, the links pane 
 commentators + focus) add. If the arrows are free when a header has the focus: propose the smallest change ON TOP of #8144's approach.
 Direction in RTL: left = expand, right = collapse (as the reporter says and as the tree widgets of the app do: check). Result = design + size, no code
 unless it is under ~40 lines and touches no key that is in use.
+
+## seg8493: #8493 page shape settings: the label "קטגוריה" breaks in the middle of the word
+AppSegmentedControl, _labelFits: with maxLabelLines == 2 a single word that breaks inside itself is not counted as clipped (see notes/in/8493.md).
+Prove with a test at the panel widths that exist (and text scale 1.0-1.3): the longest WORD of the label must fit in one line, otherwise go to the short
+labels / two rows. #7664 is the history. Check all users of the control (grep) for layout changes; golden/baseline must not grow.
+
+## report8494: #8494 no "report wrong link target" in the hover previews of the right-click menu
+buildLinkContextMenuEntry and CommentatorLinksPreview._preview do not pass onReportTarget (#7631 has it elsewhere). Pass the same action built by
+ContextMenuUtils.linkTargetReportAction; the SOURCE is the book and line of the menu, the target is the link. Personal books: null, stays null.
+Test both sub-menus + that the report has the right source/target. No new UI kind.
+
+## heads8496: #8496 spacing between the headings at the start of a book (שמות / פרשת שמות / ראשון / פרק א)
+#8226 / PR #8245 fixed only parasha -> aliyah and is not in the reporter's build. Measure in dev the gaps between every pair of consecutive headings
+(h1-h2-aliyah-h3-text) in the regular view, combined view and page shape, in px at the default font. If a gap in dev is still visibly out of line (say which),
+propose ONE rule and show before/after screenshots. If dev is already even: say so with the numbers, no code.
+
+## pad8413: #8413 PDF scrolling with two fingers on a touchpad: sometimes stuck, sometimes jumps
+NEW information from the reporter (29.12): touchpad, two fingers; build of Friday 25.12; "the developer builds before were much better".
+#8324 (merged 29.12) fixed scale jitter -> pinch, but that code is from 22.10, so it does not explain why it got worse lately. Find what changed in touchpad
+PDF scrolling between ~10.12 and 25.12 (git log on lib/pdf_book, the pdfrx version in pubspec.lock, trackpad recognizer, axis lock, fling), replay the same
+touchpad event streams (dense, sparse, jitter, slow start) on: the commit of ~10.12, of 25.12, dev. Result: table px moved per event stream. If dev = the good old
+version: say "covered by #8324" with numbers. Otherwise test + fix.
+
+## hang8498: #8498 [hang] 11 s in the accessibility bridge (UpdateComputedHypertext -> GetInnerText -> Utf8ToUtf16)
+Same signature as #8100, closed by the engine otzaria-3.50.1-native.2. Question to answer from the ENGINE SOURCE of that build (public fork): does the fix
+cover this path too? (a) yes: quote file/lines, result = "covered". (b) no: how many conversions per update, size of the change in the engine; no engine PR without
+the coordinator. Also: does PR #8480 lower the size of the semantics update here (library update in the background while reading)? Say only what is measured.
+
+## split29join: join of the split branches
+Branches: refactor/split-a c9cb9daba, -b 14d1b4fe3, -c 2f4b3a4ab, -d 9c1813b56, -e 68be2b56f, -f ba0d7811e (all -2912). New branch refactor/split-join-2912 on the
+newest upstream/dev: cherry-pick every commit, keep all of them, no squash, author dudua99, no attribution lines. Open PRs of others/ours that touch the same files:
+list all with merge-tree; a file with a NEW conflict with an open PR (ours too: print8476 = fix/print-remember-choices-8476 touches printing_screen.dart,
+#8481 touches fonts/search) -> say so in the VERDICT, the split goes AFTER it. One TABLE.tsv in Hebrew: file, lines before, lines after, new files, what moved, proof.
+Then split_check over the whole range, full suite vs dev (parts), analyze, format, ui_lint. BODY.md in Hebrew. QA is a separate row.
