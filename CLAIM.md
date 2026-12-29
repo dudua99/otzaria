@@ -437,3 +437,6 @@ test/unit/mocks/mock_settings_repository.mocks.dart | kept | T1 28.12 generated 
 
 CLAIM T1 28.12 21:23Z (dev 58c150322, #8321): test/tools/dictionary/laaz_rashi_line_lookup_test.dart (changed) — auditing now
 test/tools/dictionary/laaz_rashi_line_lookup_test.dart | kept | T1 28.12 diff read on dev 58c150322 (#8321): the old "REFERENCE is ignored" case became "REFERENCE link to Rashi loads" (hasLength(1); the only entry the loader has) + a table of LINKER/OTHER/QUOTATION ignored (isEmpty) — exactly the new condition in dictionary_lookup_repository.dart:998-1003, both sides guarded, no parallel test elsewhere. Green.
+
+## RUN T1 29.12 03:21Z — upstream/dev 3cdceaebb → bb0321f00 (#8312 calendar parasha link, #8313 commentator preview scroll, #8314 laaz at need)
+CLAIM T1 29.12 03:40Z (dev bb0321f00): test/tools/calendar/helpers/parasha_navigation_test.dart test/tools/calendar/widgets/calendar_times_footer_test.dart test/tools/calendar/widgets/calendar_weekly_parasha_test.dart test/tools/dictionary/laaz_load_at_need_test.dart (new) — auditing now. Any change → NEW group test/audit-ta4f.
