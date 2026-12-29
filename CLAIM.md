@@ -13,3 +13,6 @@ done so far:
 next: run with JS/Flutter key instrumentation (tmp branch pushed), find where the key stops
 heartbeat: 2026-12-29T17:17:48Z
 heartbeat: 2026-12-29T17:23:18Z (run 52573060034 instrumentation)
+- run 52573060034: keys reach the plugin JS (trusted keydown), but flutterKeys=[]: no forward. Cause found in the PROBE: keybd_event with scan 0 -> e.code empty -> fixed:ctrl+shift+tab (codes Tab) does not match. Fixed with MapVirtualKey scan codes.
+next: run 4 (scan codes + keyboard-only scenario like the reporter)
+heartbeat: 2026-12-29T17:38:34Z
