@@ -82,3 +82,14 @@ The Android check is done by the coordinator.
 "ביאור הגר"א על שולחן ערוך אורח חיים": 0 of 9,476 links have an anchor, in the other three parts 95-99%. The book has three levels in OC (siman,
 seif, letter) and two in the others. Make the anchor step handle three levels, count before / after, verify 30 random anchors against the text.
 Patch + body in wip/fix-lib8399 and prbody/lib8399-fix, no push to that repo. Do not touch the linker.
+
+# Added 29.12 13:00 (resume)
+## 8429 (search in the library shows links to the HebrewBooks site although a local folder is set)
+No milestone, bug, owner approved new issues. Read the triage in the issue body. Path: DataRepository.findBooksAndCategories, FileSystemData.getHebrewBooks
+(folder scan, PdfBook when a file is found). Find the real cases where a book that IS in the folder still opens the site: file names (number only, prefix,
+subfolder, upper case .PDF, "Hebrewbooks_org_123.pdf"), folder set after the list was cached, folder on a slow or missing drive, a second window. Failing test
+first. If a book is not in the folder and therefore stays a link, that is by design: say so in VERDICT with the numbers and write one short question for the reporter.
+## Shots rows (8412s, re7915s, re8073cs, re8307s)
+Code and QA are done. Only REAL SHOTS before / after of the built Linux app with library 44, per the "REAL SHOTS NEEDED" comment in prbody/<K>-qa BODY.md.
+Push the images like in earlier rows, put pinned links into the BODY, remove the comment, result in prbody/<K>s-fix (VERDICT.md + full BODY.md). No code changes.
+If the shot shows a fault: NOT READY and describe it.

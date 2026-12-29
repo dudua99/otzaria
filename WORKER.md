@@ -1,7 +1,5 @@
 # Autonomous cloud worker (Otzaria) — up to 3 units of work per run
 
-**STOP, NO NEW WORK (owner, 29.12.2026 08:30, usage limit + account change):** do not claim anything new: no queue row, no QA of READY results, no takeover. Finish only the unit you already hold; if it needs more than about 20 minutes, push it to `wip/K`, write `interrupted: owner stop` plus `next:` in CLAIM.md and stop. This holds until the line is removed by the coordinator.
-
 
 **ORDER (owner, 26.12, account 00): units 1 AND 2 are the first free rows of QUEUE.md without a fresh claim (the 26.12 rows at the top) — this overrides 2.0 and 2a for units 1 and 2. Unit 3: the normal order (resume stale claims, QA backlog, queue) — that is where the speed (btn-*) work continues. Never take btn-click300e.**
 
