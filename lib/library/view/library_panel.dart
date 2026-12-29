@@ -122,6 +122,10 @@ class _LibraryPanelState extends State<LibraryPanel> {
   final _listPositions = ItemPositionsListener.create();
   bool _showsTree = false;
 
+  /// השורות שהבנייה האחרונה הציגה; החצים נעים עליהן בלי לבנות אותן שוב.
+  List<LibraryTreeRow>? _shownTreeRows;
+  List<_ResultRow>? _shownResultRows;
+
   TextEditingController get _query => _focus.librarySearchController;
 
   LibraryBloc get _bloc => context.read<LibraryBloc>();
@@ -373,12 +377,8 @@ class _LibraryPanelState extends State<LibraryPanel> {
     ];
   }
 
-  int get _rowCount {
-    final state = _bloc.state;
-    if (state.searchResults != null) return _resultRows(state).length;
-    final library = state.library;
-    return library == null ? 0 : _treeRows(library).length;
-  }
+  int get _rowCount =>
+      (_shownResultRows?.length ?? 0) + (_shownTreeRows?.length ?? 0);
 
   void _moveMark(int target) {
     final count = _rowCount;
@@ -907,6 +907,8 @@ class _LibraryPanelState extends State<LibraryPanel> {
         p.selectedMatchFilters != c.selectedMatchFilters,
     builder: (context, state) {
       _showsTree = false;
+      _shownTreeRows = null;
+      _shownResultRows = null;
       final library = state.library;
       if (state.error != null || library == null && !state.isLoading) {
         return OtzariaErrorState(
@@ -948,7 +950,7 @@ class _LibraryPanelState extends State<LibraryPanel> {
   );
 
   Widget _buildTree(Library library) {
-    final rows = _treeRows(library);
+    final rows = _shownTreeRows = _treeRows(library);
     if (rows.isEmpty) {
       return OtzariaEmptyState(
         icon: FluentIcons.library_24_regular,
@@ -1000,7 +1002,7 @@ class _LibraryPanelState extends State<LibraryPanel> {
   }
 
   Widget _buildResults(LibraryState state) {
-    final rows = _resultRows(state);
+    final rows = _shownResultRows = _resultRows(state);
     final hasAnyResults =
         state.searchResults!.isNotEmpty ||
         (state.searchCategoryResults?.isNotEmpty ?? false);
