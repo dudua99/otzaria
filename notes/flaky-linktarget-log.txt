@@ -1,0 +1,235 @@
+# link_target_report_dialog_test hangs (job 162546248575, PR 8436 @ 24c2ad936, shard 4/5; earlier: job 160846833280, 27.12)
+--- line 9414
+##[error]a.exe is 2 bytes on the draft but the build reported 3
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: verifyReleaseDraft מול השרת רשימת הנכסים נקראת על פני כמה עמודים
+The draft holds all 130 reported assets
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh every upload attempt runs under an outer deadline that kills a stalled curl
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh מעלה, רושם גודל ו-sha256, ומעתיק את נכסי ה-JSON לרשומה
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh macOS hashes and uploads without GNU timeout
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh קובץ חובה חסר מפיל את ההעלאה
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh קובץ זהה שכבר עלה אינו עולה שוב, ועותק ישן מוחלף
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh העלאה שנכשלה מנוסה שוב
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh published identical assets are recorded without a mutation or draft read
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh published releases reject new best-effort assets
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh published releases reject replacement best-effort assets
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh publication after deletion prevents the replacement upload
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh publication after a failed upload stops the next attempt
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh publication after the last failure prevents cleanup deletion
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh publication between files stops the remaining uploads
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh a draft response must identify the target and contain a boolean flag
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh כשל סמלים ברשות אינו מונע העלאת מתקין ורשומה
+Shell: Error reading library version from schema_meta: SqliteException(1): while preparing statement, no such table: schema_meta, SQL logic error (code 1)
+Shell:   Causing statement: SELECT value FROM schema_meta WHERE key = ? LIMIT 1
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh סמלים שעלו בהצלחה נכללים ברשומה וסמלים חסרים מותרים
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: ספר שאינו מספריא: אין אפשרות "דיווח חופשי"
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh כשל העלאה של מתקין חובה עדיין מפיל את ההעלאה
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: ספריא, שורה ארוכה מהתקרה: אין דיווח חופשי ואין שליחה
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: טיוטה שמקור הספר השתנה מאז שמירתה: לא מפנה לדיווח חופשי
+✅ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: a preview reports the book containing the anchor: main=true
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: טיוטה ישנה בלי הצעת תיקון: פירוט לבדו אינו מאפשר שליחה
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: הודעות העורך אינן מפנות לדיווח חופשי
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh קובץ optional קיים שנכשל בהעלאה עדיין נחשב לכשל
+Shell: Error reading library version from schema_meta: SqliteException(1): while preparing statement, no such table: schema_meta, SQL logic error (code 1)
+Shell:   Causing statement: SELECT value FROM schema_meta WHERE key = ? LIMIT 1
+Shell: Library version from schema_meta: 1
+✅ /home/runner/work/otzaria/otzaria/test/reports/plugin_report_images_backup_test.dart: גיבוי ושחזור: דיווח תוסף עם תמונות חוזר לתור V2 ושדה מוגן
+--- line 9427
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh publication after a failed upload stops the next attempt
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh publication after the last failure prevents cleanup deletion
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh publication between files stops the remaining uploads
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh a draft response must identify the target and contain a boolean flag
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh כשל סמלים ברשות אינו מונע העלאת מתקין ורשומה
+Shell: Error reading library version from schema_meta: SqliteException(1): while preparing statement, no such table: schema_meta, SQL logic error (code 1)
+Shell:   Causing statement: SELECT value FROM schema_meta WHERE key = ? LIMIT 1
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh סמלים שעלו בהצלחה נכללים ברשומה וסמלים חסרים מותרים
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: ספר שאינו מספריא: אין אפשרות "דיווח חופשי"
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh כשל העלאה של מתקין חובה עדיין מפיל את ההעלאה
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: ספריא, שורה ארוכה מהתקרה: אין דיווח חופשי ואין שליחה
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: טיוטה שמקור הספר השתנה מאז שמירתה: לא מפנה לדיווח חופשי
+✅ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: a preview reports the book containing the anchor: main=true
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: טיוטה ישנה בלי הצעת תיקון: פירוט לבדו אינו מאפשר שליחה
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: הודעות העורך אינן מפנות לדיווח חופשי
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh קובץ optional קיים שנכשל בהעלאה עדיין נחשב לכשל
+Shell: Error reading library version from schema_meta: SqliteException(1): while preparing statement, no such table: schema_meta, SQL logic error (code 1)
+Shell:   Causing statement: SELECT value FROM schema_meta WHERE key = ? LIMIT 1
+Shell: Library version from schema_meta: 1
+✅ /home/runner/work/otzaria/otzaria/test/reports/plugin_report_images_backup_test.dart: גיבוי ושחזור: דיווח תוסף עם תמונות חוזר לתור V2 ושדה מוגן
+✅ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: a preview reports the book containing the anchor: main=false
+Library providers initialized in FileSystemData
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: ספריא ממקדת בחירה יחידה שניתנת לאימות בלי טווח חי
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh FULL מעל הסף עולה כחלקים ומניפסט, בלי סקריפטי הרכבה
+Shell: Error reading library version from schema_meta: SqliteException(1): while preparing statement, no such table: schema_meta, SQL logic error (code 1)
+Shell:   Causing statement: SELECT value FROM schema_meta WHERE key = ? LIMIT 1
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh סקריפטי ההרכבה עולים כשהם מועברים במפורש
+Shell: Library version from schema_meta: 1
+--- line 9442
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: טיוטה ישנה בלי הצעת תיקון: פירוט לבדו אינו מאפשר שליחה
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: הודעות העורך אינן מפנות לדיווח חופשי
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh קובץ optional קיים שנכשל בהעלאה עדיין נחשב לכשל
+Shell: Error reading library version from schema_meta: SqliteException(1): while preparing statement, no such table: schema_meta, SQL logic error (code 1)
+Shell:   Causing statement: SELECT value FROM schema_meta WHERE key = ? LIMIT 1
+Shell: Library version from schema_meta: 1
+✅ /home/runner/work/otzaria/otzaria/test/reports/plugin_report_images_backup_test.dart: גיבוי ושחזור: דיווח תוסף עם תמונות חוזר לתור V2 ושדה מוגן
+✅ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: a preview reports the book containing the anchor: main=false
+Library providers initialized in FileSystemData
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: ספריא ממקדת בחירה יחידה שניתנת לאימות בלי טווח חי
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh FULL מעל הסף עולה כחלקים ומניפסט, בלי סקריפטי הרכבה
+Shell: Error reading library version from schema_meta: SqliteException(1): while preparing statement, no such table: schema_meta, SQL logic error (code 1)
+Shell:   Causing statement: SELECT value FROM schema_meta WHERE key = ? LIMIT 1
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh סקריפטי ההרכבה עולים כשהם מועברים במפורש
+Shell: Library version from schema_meta: 1
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: ספריא פותחת את עורך השורה ללא טווח בחירה מאומת — מילה חוזרת
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh split_release_asset.sh בלי GNU split מפיק אותם חלקים
+✅ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: a daf preview reports the original link range: pageShape=false
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+✅ /home/runner/work/otzaria/otzaria/test/release/release_draft_upload_test.dart: upload_release_assets.sh שם DEB עם + עולה, מוחלף ונרשם כמות שהוא
+Shell: Error reading library version from schema_meta: SqliteException(1): while preparing statement, no such table: schema_meta, SQL logic error (code 1)
+Shell:   Causing statement: SELECT value FROM schema_meta WHERE key = ? LIMIT 1
+Shell: Library version from schema_meta: 1
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: ספריא פותחת את עורך השורה ללא טווח בחירה מאומת — בחירה חוצה תגית
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: הערת שוליים בספר מדיקטה: מוצע תיקון עצמי באתר
+✅ /home/runner/work/otzaria/otzaria/test/reports/qa_book_delivery_revision_test.dart: QA old book delivery can finish without deleting a newer draft revision
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: הערת שוליים בספר שאינו מדיקטה: הודעה בלבד, בלי טופס
+✅ /home/runner/work/otzaria/otzaria/test/reports/qa_book_delivery_revision_test.dart: שמירה בתור משתמשת בכתובת שאושרה גם לאחר שינוי בהגדרות
+✅ /home/runner/work/otzaria/otzaria/test/reports/qa_book_delivery_revision_test.dart: QA both deliberate book queue actions preserve their distinct content
+✅ /home/runner/work/otzaria/otzaria/test/reports/no_free_text_report_test.dart: ספר אישי (אין מקור רשמי להצעת תיקון): טופס הדיווח לא נפתח
+--- line 17398
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=ג, pageNumber=1
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=ג, pageNumber=1
+✅ /home/runner/work/otzaria/otzaria/test/workspaces/workspace_split_tabs_test.dart: מצב שנשמר בגרסה שתמכה בקינון מפרשי PDF שישבו בעומק אינם שורדים את השחזור
+🔧 PdfBookTab created: book=מקור, pageNumber=1
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=מקור, pageNumber=1
+✅ /home/runner/work/otzaria/otzaria/test/workspaces/workspace_split_tabs_test.dart: מצב שנשמר בגרסה שתמכה בקינון הכרטיסייה הפעילה נשארת אותה כרטיסייה אחרי פירוק הקינון
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=ג, pageNumber=1
+🔧 PdfBookTab created: book=אחרון, pageNumber=1
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=ג, pageNumber=1
+🔧 PdfBookTab created: book=אחרון, pageNumber=1
+✅ /home/runner/work/otzaria/otzaria/test/workspaces/workspace_split_tabs_test.dart: מצב שנשמר בגרסה שתמכה בקינון אינדקס פעיל שחורג אחרי הגיזום נחסם לגבולות הרשימה
+🔧 PdfBookTab created: book=יחיד, pageNumber=1
+🔧 PdfBookTab created: book=יחיד, pageNumber=1
+##[endgroup]
+##[group]❌ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: a daf preview reports the original link range: pageShape=true (failed)
+TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+dart:isolate  _RawReceivePort._handleMessage
+##[endgroup]
+##[group]❌ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: the preview report tooltip follows the interface language (failed)
+TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+dart:isolate  _RawReceivePort._handleMessage
+##[endgroup]
+##[group]❌ loading /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart (failed after test completion)
+Bad state: Cannot close sink while adding stream.
+package:stream_channel/src/guarantee_channel.dart 180:7      _GuaranteeSink.close
+package:flutter_tools/src/test/flutter_platform.dart 773:43  FlutterPlatform._startTest
+##[endgroup]
+--- line 17402
+🔧 PdfBookTab created: book=ג, pageNumber=1
+✅ /home/runner/work/otzaria/otzaria/test/workspaces/workspace_split_tabs_test.dart: מצב שנשמר בגרסה שתמכה בקינון מפרשי PDF שישבו בעומק אינם שורדים את השחזור
+🔧 PdfBookTab created: book=מקור, pageNumber=1
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=מקור, pageNumber=1
+✅ /home/runner/work/otzaria/otzaria/test/workspaces/workspace_split_tabs_test.dart: מצב שנשמר בגרסה שתמכה בקינון הכרטיסייה הפעילה נשארת אותה כרטיסייה אחרי פירוק הקינון
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=ג, pageNumber=1
+🔧 PdfBookTab created: book=אחרון, pageNumber=1
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=ג, pageNumber=1
+🔧 PdfBookTab created: book=אחרון, pageNumber=1
+✅ /home/runner/work/otzaria/otzaria/test/workspaces/workspace_split_tabs_test.dart: מצב שנשמר בגרסה שתמכה בקינון אינדקס פעיל שחורג אחרי הגיזום נחסם לגבולות הרשימה
+🔧 PdfBookTab created: book=יחיד, pageNumber=1
+🔧 PdfBookTab created: book=יחיד, pageNumber=1
+##[endgroup]
+##[group]❌ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: a daf preview reports the original link range: pageShape=true (failed)
+TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+dart:isolate  _RawReceivePort._handleMessage
+##[endgroup]
+##[group]❌ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: the preview report tooltip follows the interface language (failed)
+TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+dart:isolate  _RawReceivePort._handleMessage
+##[endgroup]
+##[group]❌ loading /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart (failed after test completion)
+Bad state: Cannot close sink while adding stream.
+package:stream_channel/src/guarantee_channel.dart 180:7      _GuaranteeSink.close
+package:flutter_tools/src/test/flutter_platform.dart 773:43  FlutterPlatform._startTest
+##[endgroup]
+One or more uncaught errors occurred shutting down:
+  Bad state: Cannot add event while adding stream.
+##[error]ריצת הטסטים חרגה ממגבלת 32 דקות
+##[error]Process completed with exit code 124.
+--- line 17406
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=מקור, pageNumber=1
+✅ /home/runner/work/otzaria/otzaria/test/workspaces/workspace_split_tabs_test.dart: מצב שנשמר בגרסה שתמכה בקינון הכרטיסייה הפעילה נשארת אותה כרטיסייה אחרי פירוק הקינון
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=ג, pageNumber=1
+🔧 PdfBookTab created: book=אחרון, pageNumber=1
+🔧 PdfBookTab created: book=א, pageNumber=1
+🔧 PdfBookTab created: book=ב, pageNumber=1
+🔧 PdfBookTab created: book=ג, pageNumber=1
+🔧 PdfBookTab created: book=אחרון, pageNumber=1
+✅ /home/runner/work/otzaria/otzaria/test/workspaces/workspace_split_tabs_test.dart: מצב שנשמר בגרסה שתמכה בקינון אינדקס פעיל שחורג אחרי הגיזום נחסם לגבולות הרשימה
+🔧 PdfBookTab created: book=יחיד, pageNumber=1
+🔧 PdfBookTab created: book=יחיד, pageNumber=1
+##[endgroup]
+##[group]❌ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: a daf preview reports the original link range: pageShape=true (failed)
+TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+dart:isolate  _RawReceivePort._handleMessage
+##[endgroup]
+##[group]❌ /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart: the preview report tooltip follows the interface language (failed)
+TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+dart:isolate  _RawReceivePort._handleMessage
+##[endgroup]
+##[group]❌ loading /home/runner/work/otzaria/otzaria/test/reports/link_target_report_dialog_test.dart (failed after test completion)
+Bad state: Cannot close sink while adding stream.
+package:stream_channel/src/guarantee_channel.dart 180:7      _GuaranteeSink.close
+package:flutter_tools/src/test/flutter_platform.dart 773:43  FlutterPlatform._startTest
+##[endgroup]
+One or more uncaught errors occurred shutting down:
+  Bad state: Cannot add event while adding stream.
+##[error]ריצת הטסטים חרגה ממגבלת 32 דקות
+##[error]Process completed with exit code 124.
+##[group]Run actions/upload-artifact@v7.0.2
+with:
+  name: test-results-4
+  path: test-results.json
