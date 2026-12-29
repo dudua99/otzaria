@@ -14,3 +14,5 @@ next: related suites branch vs base (../base worktree), ui_lint, merge-tree, rea
 heartbeat: 2026-12-29T18:17:52Z running related suites branch+base (/tmp/w/*.log), shots harness prepared
 
 heartbeat: 2026-12-29T18:33:08Z shots done qa-shots/taam8469-real d9fd2c374 (global before Rubik / after FrankRuhlCLM); suites still running
+
+done: prbody/taam8469-fix 1b981b2fe151a7af26eaac029c74bfb8a039bfc8 (branch fix/search-taamim-font-8469 @ ee757ebba, shots qa-shots/taam8469-real d9fd2c374, report prbody/taam8469-shots)
