@@ -9,3 +9,7 @@ next: reproduce on dev, then symmetric alias תשובה/שאלה -> סימן
 heartbeat: 2026-12-29T22:42:16Z
 wip: wip/fix-ref8486 c26e3c73a (test 991dbc0b1 + fix)
 running: harness dev (../base8486) vs branch on /tmp/q8486.txt (1054 targeted) + q_all.txt (17648 from wip/fix-8437r-data)
+heartbeat: 2026-12-29T22:59:25Z
+wip: wip/fix-ref8486 9cc90511f (alias restricted to books under root category שו״ת + next number in heading; altToc unchanged)
+done: dev vs first fix on 18,702 queries: 18,499 identical, 203 changed all with תשובה/שאלה
+running: full rerun /tmp/qq_br3.tsv; next: compare, related tests branch vs base, final 2-commit branch fix/find-ref-responsa-unit-words-8486
