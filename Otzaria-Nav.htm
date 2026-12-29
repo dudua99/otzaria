@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אוצריא · חזרה לעיון מההגדרות</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fff9f2;--rail:#f8f1e7;--paper:#fffefa;--ink:#221e18;--sub:#595146;--line:#e3dace;--tint:#f1e0c5;--accent:#805610;--edge:#9b8f80;--h:44px;--r:74px;--s:210px;color-scheme:light}
+html.dark{--bg:#201c17;--rail:#28231e;--paper:#302b24;--ink:#f8eee2;--sub:#dcd1c3;--line:#51483e;--tint:#57452b;--accent:#f2c476;--edge:#988c7e;color-scheme:dark}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;border:0;background:none;cursor:pointer;border-radius:8px}
+button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+header{height:var(--h);background:var(--rail);display:flex;align-items:center;border-bottom:1px solid var(--line);color:var(--sub);flex:none}
+.sys,.quick{display:flex;align-items:center;gap:20px;padding:0 18px}.sys{gap:28px}.sys svg{width:16px}.quick svg{width:20px}
+#caption{flex:1;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:650;gap:5px}
+#caption button{padding:6px 17px;gap:10px;font-size:14px;margin-top:5px;border-radius:8px 8px 0 0}#caption button.on{background:var(--paper);box-shadow:0 1px var(--paper)}#caption svg{width:18px}
+main{flex:1;min-height:0;display:flex;position:relative}
+nav{overflow:auto;scrollbar-width:thin;background:var(--rail);width:var(--r);flex:none;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px}
+.rail{width:100%;flex-direction:column;gap:1px;min-height:62px;font-size:13px;color:var(--sub)}
+.rail:last-child{margin-block-start:auto}.rail i{display:grid;place-items:center;width:56px;height:36px;border-radius:8px}
+.rail svg{width:24px;height:24px}.rail.on{color:var(--ink);font-weight:650}.rail.on i,.selected,.seg button[aria-pressed=true]{background:var(--tint);color:var(--ink)}
+#settings{display:flex;flex:1;min-width:0}
+aside{width:var(--s);flex:none;display:flex;flex-direction:column;padding:26px 10px 10px}
+h1,h2,h3{margin:0}h1{display:flex;align-items:center;gap:8px;font-size:24px;min-height:44px;margin:0 3px 17px;font-weight:700}
+h1{padding-inline-start:10px}
+#back{position:relative;width:36px;height:36px;background:var(--tint);color:var(--ink);border-radius:8px;flex:none}
+#back:hover{background:var(--accent);color:var(--bg)}#back svg{height:20px;width:20px;stroke-width:2}
+html[dir=rtl] #back svg{transform:scaleX(-1)}
+#back:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;top:calc(100% + 5px);inset-inline-start:0;font-size:13px;font-weight:400;white-space:nowrap;border-radius:5px;background:var(--ink);color:var(--bg);padding:6px 12px;z-index:3;pointer-events:none}
+#categories{overflow:auto;scrollbar-width:thin}#categories button{width:100%;min-height:42px;justify-content:flex-start;padding:8px 14px;gap:11px;font-size:14px;margin-bottom:4px;text-align:start;color:var(--sub)}
+#categories .selected{font-weight:700;color:var(--ink)}
+.pane{flex:1;min-width:0;display:flex;flex-direction:column}
+.heading,.inner{width:min(860px,100%);padding:0 16px;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:26px;margin-block:0 3px}
+h2{font-size:28px;line-height:44px}
+.search{display:flex;align-items:center;gap:9px;width:min(260px,47%);border:1px solid var(--edge);border-radius:8px;padding:8px 13px;color:var(--sub);font-size:14px}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+input{background:none;width:100%;min-width:0;outline:none!important;border:none}input::placeholder{color:var(--sub)}
+#scroll,#reader{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;flex:1}
+.inner{padding-bottom:32px}
+h3{font-weight:650;font-size:15px;color:var(--accent);padding:21px 16px 9px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:0 18px}
+.row{display:flex;align-items:center;gap:15px;padding:17px 0;min-height:73px}.row+.row{border-top:1px solid var(--line)}
+.row>svg{color:var(--sub);width:23px;height:23px}.label{flex:1;font-size:16px;font-weight:500}.label small{display:block;color:var(--sub);font-size:13px;font-weight:400;margin-top:3px;line-height:1.6}
+.seg,select{border:1px solid var(--edge);border-radius:8px;display:inline-flex;font-size:14px;background:var(--paper);overflow:hidden}
+select{cursor:pointer;padding:8px 14px;min-width:148px}.seg button{padding:8px 16px;min-width:76px;border-radius:0}.seg button+button{border-inline-start:1px solid var(--edge)}
+.seg button[aria-pressed=true]{font-weight:600}.seg svg{width:16px;height:16px}.seg button:focus-visible{outline-offset:-3px}
+.toggle{width:47px;height:27px;border:1px solid var(--edge);border-radius:20px;padding:4px;justify-content:start;background:var(--rail)}
+.toggle:before{content:'';background:var(--sub);width:15px;height:15px;border-radius:50%}.toggle[aria-checked=true]{background:var(--accent);border-color:var(--accent);justify-content:end}
+.toggle[aria-checked=true]:before{background:var(--paper);height:19px;width:19px}
+.colors{display:flex;gap:11px;flex-wrap:wrap}.colors button{background:var(--swatch);width:25px;height:25px;border-radius:50%;color:white;box-shadow:inset 0 0 0 1px #0001}.colors button[aria-pressed=true]{outline:1.5px solid var(--accent);outline-offset:3px}.colors svg{width:16px;stroke-width:2.4}
+#reader{background:var(--paper);min-width:0}.bookbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:11px 22px}.bookbar span{display:flex;gap:24px;color:var(--sub)}
+article{max-width:740px;margin:auto;padding:44px 32px 120px;font:26px/2 "David","Times New Roman",serif;text-align:justify}article h2{text-align:center;font-size:31px;color:var(--accent)}article p{margin:18px auto 48px}article sup{font-size:14px;color:var(--accent);padding-inline-end:5px}
+footer{display:flex;align-items:center;gap:16px;flex:none;min-height:58px;padding:9px 22px;background:#27241f;color:#fffaf1;font-size:14px;flex-wrap:wrap}
+footer b{display:flex;gap:9px;align-items:center}footer b svg{color:#e8bf7f}#hint{flex:1;color:#e2dcd3;font-size:13px}
+footer .seg{background:#393630;border-color:#615b53;font-size:13px}footer .seg button{min-width:0;padding:6px 14px;border-color:#615b53;color:#eee}
+footer .seg button[aria-pressed=true]{color:#302211;background:#f3d5a6}footer button:hover{background:#504b42}
+.compact{--r:54px}.compact .rail{min-height:48px;font-size:11px}.compact .rail i{width:40px;height:30px}.compact .row{min-height:55px;padding-block:10px}
+#notice{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:8px;font-size:14px;text-align:center}
+@media(max-width:980px){:root{--s:182px}.row{flex-wrap:wrap;gap:10px}.label{min-width:40%}.row>:nth-child(3){margin-inline-start:auto}.seg button{min-width:0;padding:7px 10px}#hint{display:none}footer b{margin-inline-end:auto}.quick,.sys{gap:12px}.heading{flex-wrap:wrap}.search{min-width:160px}}
+@media(max-width:740px){:root{--r:56px;--s:145px}.sys,.quick{display:none}.rail{font-size:11px}.rail i{width:42px}h1{font-size:19px;gap:6px}#back{width:36px;height:36px}aside{padding:15px 4px}#categories button{padding:9px;gap:6px;font-size:13px}.heading{padding-top:14px;gap:5px}h2{font-size:21px}.search{width:100%;min-width:0}.inner,.heading{padding-inline:9px}.row>svg{display:none}.card{padding:0 10px}.row .label{min-width:100%;font-size:14px}.seg{max-width:100%;font-size:12px}.seg button{min-width:0;padding:6px;flex-wrap:wrap}.row>:nth-child(3){margin-inline-start:0}footer{gap:8px;padding:8px 10px}footer b{font-size:12px}footer .seg button{padding:6px 9px}}
+@media(max-width:540px){:root{--s:52px}h1 span,#categories span,footer b{display:none}h1{margin:0 auto 12px}h1{display:none}#categories button{justify-content:center}.label small{font-size:12px}footer{justify-content:space-around}article{padding:25px 18px;font-size:21px}.bookbar span{gap:6px}.bookbar{padding:8px}.bookbar svg{width:17px}}
+</style>
+<header><button id="back"></button><div class="quick" aria-hidden="true"></div><div id="caption"></div><div class="sys" aria-hidden="true"></div></header>
+<main>
+<nav></nav>
+<section id="settings">
+<aside><h1><span></span></h1><div id="categories"></div></aside>
+<div class="pane"><div class="heading"><h2></h2><label class="search"><input type="search"></label></div>
+<div id="scroll"><div class="inner"></div></div></div>
+</section>
+<section id="reader" hidden><div class="bookbar"><span></span><b dir="rtl"></b><span></span></div><article dir="rtl" lang="he"></article></section>
+<div id="notice" role="status" hidden></div>
+</main>
+<footer><b></b><div id="hint"></div><div class="seg" id="mode"></div><div class="seg" id="languages" dir="ltr"></div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const icons={
+ back:'M20 12H4m8-8-8 8 8 8',check:'m4 12 5 5L20 6',library:'M3 4h4v16H3zM10 4h3v16h-3zM15 5l3-1 4 15-3 1z',
+ find:'M12 6Q7 3 2 5v14q4-2 9 0M12 6q5-3 10-1v6M12 6v6M20 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0m-1 3 3 3',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5',
+ tools:'M3 4h7v7H3zM3 14h7v7H3zM13 14h7v7h-7zm0-8 4.5-4.5L22 6l-4.5 4.5z',
+ plugins:'M4 4h5a3 3 0 1 1 6 0h5v6a3 3 0 1 0 0 6v4h-6a3 3 0 1 0-6 0H4v-6a3 3 0 1 1 0-6Z',
+ gear:'m9 4 1-2h4l1 2 2 1 2.5-.3 2 3.6-1.7 2v3.4l1.7 2-2 3.6L17 19l-2 1-1 2h-4l-1-2-2-1-2.5.3-2-3.6 1.7-2v-3.4l-1.7-2 2-3.6L7 5zM16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0',
+ brush:'M10 14 20 3q2-1 1 2L13 17M10 14Q5 12 5 17q0 3-3 4 10 2 11-4z',
+ font:'M3 20 9 4l6 16M5 15h8m3-3h6m-3 0v8',keyboard:'M2 5h20v14H2zM5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8',
+ info:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 11v6m0-10v.5',
+ lang:'M3 6h12M9 3v3m3 0Q10 14 3 17M5 9q2 4 6 6m1 6 5-13 5 13m-8-4h6',
+ theme:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20M15 4v16m3-14v12',
+ palette:'M12 2C6 2 2 6 2 12s5 10 10 10c4 0 0-5 3-6s7 1 7-5-5-9-10-9ZM7 10h.5M11 6.5h.5M16 8h.5M6 14h.5',
+ lines:'M4 5h16M4 10h16M4 15h16M4 20h16',tab:'M3 5h18v14H3zM3 10h18M10 5v5m5 0V5',
+ history:'M3 4v6h6M4 9a9 9 0 1 1 0 7m8-9v5l4 2',mark:'M6 3h12v18l-6-4-6 4z',screen:'M2 4h20v13H2zM8 21h8m-4 0v-4',
+ full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',close:'M5 5l14 14M5 19 19 5',max:'M4 4h16v16H4z',min:'M3 12h18'
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>';
+const tr=s=>s.split('|')[+en]||s.split('|')[0];
+let en=false,proposed=true,settings=true,category=0,book=0,timer;
+const state={theme:0,density:1,tabs:0,color:0,newTab:true};
+const rail=['library ספרייה|Library','find איתור|Locate','book עיון|Learn','search חיפוש|Search','tools כלים|Tools','plugins הרחבות|Extensions','gear הגדרות|Settings'];
+const cats=['brush מראה|Appearance','font כתב|Text','library ספרייה|Library','tools כלים|Tools','keyboard קיצורי מקשים|Shortcuts','gear מערכת|System','info אודות|About'];
+const split=s=>[s.slice(0,s.indexOf(' ')),tr(s.slice(s.indexOf(' ')+1))];
+const buttons=(entries,active,fn,withCheck=false)=>entries.map((s,i)=>'<button aria-pressed="'+(i===active)+'" onclick="'+fn+'('+i+')">'+(withCheck&&i===active?icon('check'):'')+tr(s)+'</button>').join('');
+const groups=[
+ ['שפת ההגדרות|Settings language',['lang','שפת ההגדרות|Settings language','language','השפה של שורת הכותרת, סרגל הניווט, ההגדרות וטופסי הדיווח. תוכן הספרים נשאר בשפת המקור.|Changes the title bar, navigation, settings and report forms. Books keep their original language.']],
+ ['ערכת נושא|Theme',['theme','מצב ערכת נושא|Theme mode','theme',['בהיר|Light','מערכת|System','כהה|Dark']],['palette','צבע בסיס|Base color','color']],
+ ['תצוגה|Display',['lines','צפיפות ממשק|Interface density','density',['רגיל|Normal','אוטומטי|Auto','מצומצם|Compact']],['tab','פתיחת ספרים בכרטיסייה חדשה|Open books in a new tab','newTab','שמירת מקומות נפרדים באותו ספר|Keep separate places in the same book'],['tab','מיקום הכרטיסיות|Tab position','tabs',['למעלה|Top','בצד|Side']],['full','הסתרת סרגל הכלים במסך מלא|Hide toolbar in full screen','fullscreen']],
+ ['תצוגת PDF|PDF display',['book','תצוגת ספר ב־PDF|Book view for PDFs','pdf']],
+ ['חלוניות עזר|Side panels',['library','פתיחת חלונית הניווט בפתיחת ספר|Open navigation when opening a book','panel'],['book','הצגת המפרשים בחלונית בצד|Show commentaries in a side panel','side']]
+];
+const palette=['#805610','#795548','#b34539','#9d477a','#6c55ae','#345ba0','#007b78','#447d42','#596b77'];
+const names=['חום זהבהב|Golden brown','חום|Brown','אדום|Red','ורוד|Pink','סגול|Purple','כחול|Blue','טורקיז|Teal','ירוק|Green','אפור|Grey'];
+function row([ic,title,key,extra]){
+ let control;
+ if(key==='language')control='<select aria-label="'+tr(title)+'" onchange="language(this.selectedIndex)"><option>עברית</option><option '+(en?'selected':'')+'>English</option></select>';
+ else if(key==='color')control='<div class="colors">'+palette.map((c,i)=>'<button style="--swatch:'+c+'" aria-label="'+tr(names[i])+'" aria-pressed="'+(i===state.color)+'" onclick="changeColor('+i+')">'+(i===state.color?icon('check'):'')+'</button>').join('')+'</div>';
+ else if(Array.isArray(extra))control='<div class="seg">'+buttons(extra,state[key],'set'+key,true)+'</div>';
+ else control='<button class="toggle" role="switch" aria-label="'+tr(title)+'" aria-checked="'+!!state[key]+'" onclick="toggleSetting(\''+key+'\')"></button>';
+ return '<div class="row">'+icon(ic)+'<div class="label">'+tr(title)+(typeof extra==='string'?'<small>'+tr(extra)+'</small>':'')+'</div>'+control+'</div>';
+}
+function settheme(i){state.theme=i;document.documentElement.classList.toggle('dark',i===2||(i===1&&matchMedia('(prefers-color-scheme: dark)').matches));applyColor();renderRows()}
+function setdensity(i){state.density=i;document.body.classList.toggle('compact',i===2);renderRows()}
+function settabs(i){state.tabs=i;renderRows()}
+function toggleSetting(k){state[k]=!state[k];renderRows()}
+function changeColor(i){state.color=i;applyColor();renderRows()}
+function applyColor(){let s=document.documentElement.style;s.removeProperty('--accent');s.removeProperty('--tint');if(state.color){const c=palette[state.color];s.setProperty('--accent',document.documentElement.classList.contains('dark')?'color-mix(in srgb,'+c+' 40%,white)':c);s.setProperty('--tint','color-mix(in srgb,'+c+' 22%,var(--paper))')}}
+function renderRows(){
+ const q=$('input').value.trim().toLowerCase();
+ $('.heading h2').textContent=q?tr('תוצאות חיפוש|Search results'):split(cats[category])[1];
+ $('.inner').innerHTML=groups.map(([title,...rows])=>{
+ const matches=rows.filter(r=>[tr(title),tr(r[1]),typeof r[3]==='string'?tr(r[3]):''].join(' ').toLowerCase().includes(q));
+ return matches.length?'<h3>'+tr(title)+'</h3><div class="card">'+matches.map(row).join('')+'</div>':'';
+ }).join('')||'<h3>'+tr('לא נמצאו תוצאות במראה|No results in Appearance')+'</h3>';
+}
+function limited(){clearTimeout(timer);$('#notice').textContent=tr('ההדמיה מתמקדת במעבר בין הגדרות לעיון.|This preview covers navigation between Settings and Reading.');$('#notice').hidden=false;timer=setTimeout(()=>$('#notice').hidden=true,2400)}
+function language(i){en=!!i;$('input').value='';render()}
+function mode(i){proposed=!!i;render()}
+function go(toSettings){settings=toSettings;render();(settings&&proposed?$('#back'):$('.rail:last-child')).focus({preventScroll:true})}
+function navigate(k){if(k==='gear')go(true);else if(k==='book')go(false);else limited()}
+function selectBook(i){book=i;render();$('#reader').scrollTop=0}
+const books=['תהילים קכ״א','תהילים קכ״ב'];
+const verses=[
+ ['שיר למעלות אשא עיני אל ההרים מאין יבא עזרי','עזרי מעם ה׳ עשה שמים וארץ','אל יתן למוט רגלך אל ינום שמרך','הנה לא ינום ולא יישן שומר ישראל','ה׳ שמרך ה׳ צלך על יד ימינך','יומם השמש לא יככה וירח בלילה','ה׳ ישמרך מכל רע ישמר את נפשך','ה׳ ישמר צאתך ובואך מעתה ועד עולם'],
+ ['שיר המעלות לדוד שמחתי באמרים לי בית ה׳ נלך','עמדות היו רגלינו בשעריך ירושלם','ירושלם הבנויה כעיר שחברה לה יחדו','ששם עלו שבטים שבטי י־ה עדות לישראל להדות לשם ה׳','כי שמה ישבו כסאות למשפט כסאות לבית דוד','שאלו שלום ירושלם ישליו אהביך','יהי שלום בחילך שלוה בארמנותיך','למען אחי ורעי אדברה נא שלום בך','למען בית ה׳ אלהינו אבקשה טוב לך']
+];
+function render(){
+ document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'he';
+ document.body.classList.toggle('before',!proposed);$('#notice').hidden=true;
+ $('#settings').hidden=!settings;$('#reader').hidden=settings;
+ const title=tr('הגדרות|Settings');
+ $('#caption').innerHTML=settings?title:books.map((s,i)=>'<button class="'+(book===i?'on':'')+'" onclick="selectBook('+i+')">'+icon('book')+'<bdi>'+s+'</bdi></button>').join('');
+ $('nav').innerHTML=rail.map(s=>{const [k,label]=split(s);if(proposed&&k==='book')return '';const on=settings?k==='gear':k==='book';return '<button class="rail '+(on?'on':'')+'" onclick="navigate(\''+k+'\')" '+(on?'aria-current="page"':'')+'><i>'+icon(k)+'</i>'+label+'</button>'}).join('');
+ $('h1 span').textContent=title;$('#back').hidden=!proposed||!settings;$('#back').setAttribute('aria-label',tr('חזרה|Back'));
+ $('#categories').innerHTML=cats.map((s,i)=>{const [k,label]=split(s);return '<button title="'+label+'" class="'+(i===category?'selected':'')+'" onclick="'+(i?'limited()':'clearSearch()')+'">'+icon(k)+'<span>'+label+'</span></button>'}).join('');
+ $('input').placeholder=tr('חיפוש בהגדרות|Search settings');$('input').setAttribute('aria-label',$('input').placeholder);
+ renderRows();
+ $('.bookbar b').textContent=books[book];
+ if($('article').dataset.book!==String(book)){
+ $('article').dataset.book=book;$('article').innerHTML=[book,1-book].map(i=>'<h2>'+books[i]+'</h2><p>'+verses[i].map((s,j)=>'<sup>'+'אבגדהוזחט'[j]+'</sup>'+s+'׃').join(' ')+'</p>').join('')}
+ $('footer b').innerHTML=icon('book')+tr('אוצריא · הדמיית ניווט|Otzaria · Navigation preview');
+ $('#hint').textContent=tr(settings?(proposed?'לחצו על החץ בפינה העליונה כדי לחזור לספר הפתוח.|Use the arrow in the top corner to return to the open book.':'במצב הקיים חוזרים לספר דרך ״עיון״ בסרגל הצד.|In the current layout, select Learn in the sidebar.'):'לחצו על גלגל השיניים בתחתית הסרגל כדי לפתוח שוב את ההגדרות.|Select the gear at the bottom of the sidebar to reopen Settings.');
+ $('#mode').innerHTML=buttons(['מצב קיים|Current','הצעה|Proposed'],+proposed,'mode');
+ $('#languages').innerHTML=buttons(['עברית','English'],+en,'language');
+}
+function clearSearch(){$('input').value='';renderRows();$('#scroll').scrollTop=0}
+$('#back').innerHTML=icon('back');$('#back').onclick=()=>go(false);
+$('.search').insertAdjacentHTML('afterbegin',icon('search'));
+$('input').oninput=()=>{renderRows();$('#scroll').scrollTop=0};
+$('.quick').innerHTML=['history','mark','screen'].map(icon).join('');
+$('.sys').innerHTML=['full','min','max','close'].map(icon).join('');
+$('.bookbar span').innerHTML=icon('lines')+icon('search');
+$('.bookbar span:last-child').innerHTML=icon('mark')+icon('font');
+render();
+</script>
+</html>
