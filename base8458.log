@@ -1,0 +1,117 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Waiting for another flutter command to release the startup lock...
+00:00 +0: loading /home/user/base8458/test/fv_harness_test.dart
+00:00 +0: findref-verify harness
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+fv rules loaded rows=41579
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /tmp/otzaria_test_data_TRDAHT/databases/cache.db
+fv 0/4698
+⏱️ Metadata + providers init: 36ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+⏱️ Transaction (books+categories): 199ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 150ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 492ms
+[FindRef] relevance-tie cap truncated 145 → 100
+fv 100/4698
+fv 200/4698
+fv 300/4698
+fv 400/4698
+fv 500/4698
+fv 600/4698
+fv 700/4698
+fv 800/4698
+fv 900/4698
+fv 1000/4698
+fv 1100/4698
+fv 1200/4698
+fv 1300/4698
+fv 1400/4698
+fv 1500/4698
+fv 1600/4698
+fv 1700/4698
+fv 1800/4698
+fv 1900/4698
+fv 2000/4698
+fv 2100/4698
+fv 2200/4698
+fv 2300/4698
+fv 2400/4698
+[FindRef] relevance-tie cap truncated 285 → 100
+[FindRef] relevance-tie cap truncated 400 → 100
+[FindRef] relevance-tie cap truncated 384 → 100
+[FindRef] relevance-tie cap truncated 146 → 100
+fv 2500/4698
+fv 2600/4698
+fv 2700/4698
+fv 2800/4698
+[FindRef] relevance-tie cap truncated 285 → 100
+[FindRef] relevance-tie cap truncated 400 → 100
+[FindRef] relevance-tie cap truncated 394 → 100
+[FindRef] relevance-tie cap truncated 146 → 100
+fv 2900/4698
+fv 3000/4698
+fv 3100/4698
+fv 3200/4698
+fv 3300/4698
+[FindRef] relevance-tie cap truncated 145 → 100
+fv 3400/4698
+fv 3500/4698
+fv 3600/4698
+fv 3700/4698
+fv 3800/4698
+[FindRef] relevance-tie cap truncated 203 → 100
+[FindRef] relevance-tie cap truncated 203 → 100
+[FindRef] relevance-tie cap truncated 203 → 100
+[FindRef] relevance-tie cap truncated 345 → 100
+fv 3900/4698
+[FindRef] relevance-tie cap truncated 392 → 100
+[FindRef] relevance-tie cap truncated 620 → 100
+[FindRef] relevance-tie cap truncated 691 → 100
+[FindRef] relevance-tie cap truncated 692 → 100
+[FindRef] relevance-tie cap truncated 691 → 100
+fv 4000/4698
+[FindRef] relevance-tie cap truncated 296 → 100
+[FindRef] relevance-tie cap truncated 1680 → 100
+[FindRef] relevance-tie cap truncated 296 → 100
+[FindRef] relevance-tie cap truncated 457 → 100
+[FindRef] relevance-tie cap truncated 819 → 100
+[FindRef] relevance-tie cap truncated 414 → 100
+[FindRef] relevance-tie cap truncated 191 → 100
+[FindRef] relevance-tie cap truncated 628 → 100
+[FindRef] relevance-tie cap truncated 191 → 100
+fv 4100/4698
+fv 4200/4698
+[FindRef] relevance-tie cap truncated 697 → 100
+[FindRef] relevance-tie cap truncated 697 → 100
+[FindRef] relevance-tie cap truncated 697 → 100
+[FindRef] relevance-tie cap truncated 135 → 100
+[FindRef] relevance-tie cap truncated 135 → 100
+[FindRef] relevance-tie cap truncated 135 → 100
+fv 4300/4698
+[FindRef] relevance-tie cap truncated 2646 → 100
+[FindRef] relevance-tie cap truncated 203 → 100
+[FindRef] relevance-tie cap truncated 2611 → 100
+fv 4400/4698
+[FindRef] relevance-tie cap truncated 504 → 100
+[FindRef] relevance-tie cap truncated 503 → 100
+[FindRef] relevance-tie cap truncated 504 → 100
+fv 4500/4698
+fv 4600/4698
+[FindRef] relevance-tie cap truncated 695 → 100
+[FindRef] relevance-tie cap truncated 1181 → 100
+01:48 +1: (tearDownAll)
+01:48 +1: All tests passed!
