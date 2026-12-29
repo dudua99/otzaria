@@ -3,3 +3,6 @@ worker: 00-B
 what: QA of prbody/scout29-fix (branch fix/pdf-commentators-tab-line-range-8403 @ d8434e0b2) per QA.md
 instructions: QA.md + notes/new29b.md section 8403+8422
 next: diff, base-fail proof, tests
+heartbeat: 2026-12-29T07:46:45Z
+- diff verified vs pdfTextLineRangeForPageRange (+1) and DB index1=lineIndex+1; new test fails on base, branch 28/28 in the 2 files
+next: related suites running (test/pdf_book + importers) branch vs base
