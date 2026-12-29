@@ -6,3 +6,6 @@ heartbeat: 2026-12-29T22:39:09Z
 findings: v44 Rashba parts 8623-8625 (א-ג, orderIndex 999) TOC level2 'סימן N'; parts ד-ז 'תשובה N'. Existing alias only one way: query סימן -> heading שאלה/תשובה (matchesOtherStructureWord, 6ca1ba7a6 #2707, 322577a5f #4893).
 harness: fv_harness_test.dart from wip/fix-8437r-data (FV_DB/FV_Q/FV_OUT/FV_TOP/FV_RULES=1); library v44 at ~/lib44/seforim.db
 next: reproduce on dev, then symmetric alias תשובה/שאלה -> סימן
+heartbeat: 2026-12-29T22:42:16Z
+wip: wip/fix-ref8486 c26e3c73a (test 991dbc0b1 + fix)
+running: harness dev (../base8486) vs branch on /tmp/q8486.txt (1054 targeted) + q_all.txt (17648 from wip/fix-8437r-data)
