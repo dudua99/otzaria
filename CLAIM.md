@@ -16,3 +16,4 @@ heartbeat: 2026-12-29T20:51:31Z (loop U10)
 heartbeat: 2026-12-29T21:06:34Z (loop U10)
 - 21:08:57 dev bcaafd11b idle visible 600 s: 1.44 s CPU (0.24%), render 1.17 s, UI 0.17 s/654 wakeups, sentry-http 600, tantivy-warm-gc 600 (engine page warmer, ReloadPolicy::Manual), dart:io 452. results in wip/fix-perf29-idle results/dev1.out.txt
 next: hidden phase, then instrumented run (/tmp/w/bundle-instr, measure/apply.sh) to attribute UI wakeups + frames
+heartbeat: 2026-12-29T21:21:36Z (loop U10)
