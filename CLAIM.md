@@ -426,3 +426,4 @@ Green: the 3 files 49/49.
 T1 29.12: no commits (all kept).
 
 CLAIM T1 29.12 06:50Z: test/audit-ta13c conflicts with upstream/dev cfbd210aa (find_ref_tractate_initials_tail_test.dart, changed by #8298) — merging dev into it now.
+T1 29.12 06:56Z: test/audit-ta13c merged with upstream/dev cfbd210aa → 7924004be (conflict in find_ref_tractate_initials_tail_test.dart: #8298 only re-wrapped that case; branch side kept). Mutation :4563 !_namesTractate → true re-verified on new dev (dev file passes, new no-'דף' input fails). test/find_ref dev 1366/0/6 → branch 1367/0/6. prbody/ta13c-g-fix 822ceb94c and -g-qa updated (READY stands). All 44 group branches now merge-tree clean with cfbd210aa.
