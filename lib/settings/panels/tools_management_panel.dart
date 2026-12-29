@@ -889,10 +889,19 @@ class _ActionBar extends StatelessWidget {
     }
   }
 
-  void _onToggleEnabled(BuildContext context) {
+  Future<void> _onToggleEnabled(BuildContext context) async {
     final shouldEnable = !_allSelectedPluginsEnabled;
     final bloc = context.read<PluginSystemBloc>();
-    for (final p in _selectedPlugins) {
+    final plugins = _selectedPlugins.toList();
+    // דיאלוג אחד לכל התוספים שנבחרו, ורק כשהשבתתם תסגור כרטיסיות.
+    if (!shouldEnable &&
+        !await confirmDisablingPluginsWithOpenTabs(
+          context,
+          plugins.where((p) => p.savedEnabled).toList(),
+        )) {
+      return;
+    }
+    for (final p in plugins) {
       if (shouldEnable) {
         bloc.add(EnablePluginRequested(p.pluginId));
       } else {
@@ -961,6 +970,8 @@ class _ActionBar extends StatelessWidget {
     final names = plugins.map((p) => p.name).join('\n• ');
     // קוראים ל-bloc *לפני* ה-await כדי לא להחזיק BuildContext חוצה גבולות async
     final bloc = context.read<PluginSystemBloc>();
+    final tabsNote = await openPluginTabsNote(context, plugins);
+    if (!context.mounted) return;
     final confirmed = await showWarningDialog(
       context: context,
       title: context.settingsText('למחוק את התוספים?'),
@@ -968,9 +979,12 @@ class _ActionBar extends StatelessWidget {
         'האם למחוק {count} תוסף(ים)?\n\n• {names}',
         args: {'count': plugins.length, 'names': names},
       ),
-      subtitle: context.settingsText(
-        'פעולה זו אינה הפיכה! נתוני התוסף יימחקו, וגם טיוטות תיקון שלא נשלחו.',
-      ),
+      subtitle: [
+        context.settingsText(
+          'פעולה זו אינה הפיכה! נתוני התוסף יימחקו, וגם טיוטות תיקון שלא נשלחו.',
+        ),
+        ?tabsNote,
+      ].join('\n\n'),
       confirmText: context.settingsText('מחק'),
     );
     if (confirmed != true) return;

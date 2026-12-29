@@ -83,8 +83,13 @@ class _StubInstaller extends PluginInstallerService {
   final _FakeRepo repo;
 
   @override
-  Future<void> uninstallPlugin(String pluginId) async =>
-      repo.plugins.remove(pluginId);
+  Future<void> uninstallPlugin(
+    String pluginId, {
+    Future<void> Function()? onDeleted,
+  }) async {
+    repo.plugins.remove(pluginId);
+    await onDeleted?.call();
+  }
 }
 
 void main() {

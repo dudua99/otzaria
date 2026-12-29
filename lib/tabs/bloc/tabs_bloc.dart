@@ -89,6 +89,20 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
   final Future<OpenedTab> Function(OpenedTab tab) _withCompanion;
   final List<_ClosedTabEntry> _recentlyClosedTabs = <_ClosedTabEntry>[];
 
+  int? _pluginClosureSeq;
+
+  /// עד איזו רשומה ביומן סגירות התוספים (`PluginTabClosures`, #7883) הכרטיסיות
+  /// החיות כבר נקיות; null — עוד לא ידוע (היומן לא נקרא). צילום של
+  /// הכרטיסיות לשולחן עבודה נושא את הערך הזה, וכך המאגר יודע אילו השבתות
+  /// מאוחרות ממנו עוד צריך לגזום מהצילום.
+  int? get pluginClosureSeq => _pluginClosureSeq;
+
+  /// הכרטיסיות החיות נקיות עד [seq] — למשל בקריאה הראשונה של היומן, כשכל
+  /// הרשומות בו קדמו לחלון.
+  void markPluginClosuresSeen(int seq) {
+    if (seq > (_pluginClosureSeq ?? -1)) _pluginClosureSeq = seq;
+  }
+
   /// מתי כל כרטיסיה הוצגה לאחרונה, לחזרה לקודמתה ולסגירת הפעילה.
   final Expando<int> _lastViewedAt = Expando<int>();
   int _viewClock = 0;
@@ -405,6 +419,7 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
     on<UpdateSplitRatio>(_onUpdateSplitRatio, transformer: sequential());
     on<SwapSideBySideTabs>(_onSwapSideBySideTabs, transformer: sequential());
     on<ClosePane>(_onClosePane, transformer: sequential());
+    on<PrunePluginTabs>(_onPrunePluginTabs, transformer: sequential());
     on<DetachPane>(_onDetachPane, transformer: sequential());
     on<SetActivePane>(_onSetActivePane, transformer: sequential());
 
@@ -2242,6 +2257,70 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
 
     // אין לשחרר את הטאב המפוצל כי האחות ממשיכה להיות מוצגת.
     _disposeTabLater(event.pane);
+  }
+
+  /// ראו [PrunePluginTabs]. חלונית בטאב מפוצל נסגרת כמו ב-[ClosePane], וכרטיסייה
+  /// רגילה כמו ב-[RemoveTabs] — אבל בלי רישום בהיסטוריית הסגירות.
+  void _onPrunePluginTabs(PrunePluginTabs event, Emitter<TabsState> emit) {
+    // באותו צעד סינכרוני שבו הכרטיסיות נגזמות — צילום שנלקח מעכשיו כבר נקי.
+    if (event.seq case final seq?) markPluginClosuresSeen(seq);
+    bool keep(OpenedTab pane) =>
+        pane is! ToolTab ||
+        !pane.isPlugin ||
+        !event.pluginIds.contains(pane.toolId);
+
+    var historyChanged = false;
+    for (var i = _recentlyClosedTabs.length - 1; i >= 0; i--) {
+      final entry = _recentlyClosedTabs[i];
+      final kept = prunePanes(entry.tab, keep);
+      if (identical(kept, entry.tab)) continue;
+      historyChanged = true;
+      if (kept == null) {
+        _recentlyClosedTabs.removeAt(i).tab.dispose();
+      } else {
+        for (final pane in leafPanes(entry.tab).where((p) => !keep(p))) {
+          pane.dispose();
+        }
+        _recentlyClosedTabs[i] = _ClosedTabEntry(
+          tab: kept,
+          originalIndex: entry.originalIndex,
+        );
+      }
+    }
+
+    final removed = <OpenedTab>{};
+    final closedPanes = <OpenedTab>[];
+    final newTabs = <OpenedTab>[];
+    for (final tab in state.tabs) {
+      final kept = prunePanes(tab, keep);
+      if (kept == null) {
+        removed.add(tab);
+      } else if (!identical(kept, tab)) {
+        // חלונית שנשארה מטאב מפוצל יורשת את ההצמדה, כמו ב-ClosePane.
+        if (tab.isPinned) kept.isPinned = true;
+        _inheritViewTime(tab, kept);
+        closedPanes.addAll(leafPanes(tab).where((pane) => !keep(pane)));
+        newTabs.add(kept);
+      } else {
+        newTabs.add(tab);
+      }
+    }
+    if (removed.isEmpty && closedPanes.isEmpty) {
+      // הרשימה אינה חלק מה-state, ולכן רק forceUpdate מרענן את מי שמציג אותה.
+      if (historyChanged) emit(state.copyWith(forceUpdate: true));
+      return;
+    }
+
+    _emitAndSaveTabs(
+      emit,
+      newTabs,
+      currentTabIndex: removed.isEmpty
+          ? null
+          : activeIndexAfterRemoving(removed, grouped: true),
+    );
+    for (final tab in [...removed, ...closedPanes]) {
+      _disposeTabLater(tab);
+    }
   }
 
   Future<void> _onDetachPane(DetachPane event, Emitter<TabsState> emit) async {

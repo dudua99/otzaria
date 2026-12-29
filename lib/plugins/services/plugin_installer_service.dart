@@ -399,10 +399,17 @@ class PluginInstallerService {
     }
   }
 
-  Future<void> uninstallPlugin(String pluginId) async {
+  ///
+  /// [onDeleted] נקרא מיד אחרי שרשומת התוסף נמחקה מהמסד — נקודת ההתחייבות
+  /// של ההסרה — ולפני הניקוי, כך שכשל בניקוי אינו מבטל את מה שכבר קרה.
+  Future<void> uninstallPlugin(
+    String pluginId, {
+    Future<void> Function()? onDeleted,
+  }) async {
     final plugin = await _repository.getPlugin(pluginId);
     if (plugin != null) {
       await _repository.deletePlugin(pluginId);
+      await onDeleted?.call();
       await _trustStore.forget(pluginId);
       await _deletePluginDataDirs(pluginId);
       await _deleteDirIfExists(plugin.installPath);
