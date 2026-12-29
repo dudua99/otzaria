@@ -12,3 +12,4 @@ heartbeat: 2026-12-29T17:23:13Z
 - runs done: q.txt 2583 (0 new foreign rows, 15 changed), q2.txt 1445 short-initials names (10 foreign rows in 6 queries, all from pre-8437s commits: 'ש"ס ב"מ' -> תפארת מנחם על ש"ס ברכות מב via _namesTractate(title 'על שס'); 'מ"א ע"ז יח' -> מאירת עיניים חו"מ עז יח), full-name variants 3422 unchanged dev->branch
 - new tests: dev 6/18 pass, 286166744 15/18, branch 18/18
 next: suites test/find_ref+book_aliases running (logs /tmp/w/m/suite_*.log), then analyze/format, merge-tree, push wip/qa-8437s data, prbody
+done: prbody/8437s-qa 83503ddb9 (2026-12-29T17:34:21Z); data wip/qa-8437s cf237faeb
