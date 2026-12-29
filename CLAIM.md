@@ -11,3 +11,9 @@ heartbeat: 2026-12-29T05:16:09Z
 - running real-lib compare: 5825 queries (wip-8379 queries.txt + 1861 'על' queries), branch then base
 next: compare, commit fix, suites, prbody
 heartbeat: 2026-12-29T05:18:25Z
+- fix 869916f22 (test 6e006277a) pushed: branch fix/find-ref-al-word-8424; wip/fix-8424 @ b54388c4d has wip-8424/ (queries, compare, harness)
+- real lib: 5825 queries, 511 changed, all contain 'על', 360 empty->found, 0 found->empty; 367/511 identical to dev without 'על'
+- analyze/format/ui_lint clean; no open PR (54) touches the 2 files
+- running: bash scratchpad/suite.sh (test/find_ref + 20 importers, branch then ../base)
+next: suite counts, prbody/8424-fix
+heartbeat: 2026-12-29T05:25:39Z
