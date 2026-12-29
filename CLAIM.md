@@ -18,3 +18,4 @@ done so far: smoke run (Xvfb, worktree /tmp/w/join @ 18507b5e1): 0 FLUTTER ERROR
 running: full suites (branch + dev) ~1/3 done.
 next: compare failures, push prbody/split29join-fix.
 heartbeat: 2026-12-29T23:33:47Z (loop, full suite running)
+heartbeat: 2026-12-29T23:48:49Z (loop, full suite running)
