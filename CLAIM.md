@@ -427,3 +427,6 @@ T1 29.12: no commits (all kept).
 
 CLAIM T1 29.12 06:50Z: test/audit-ta13c conflicts with upstream/dev cfbd210aa (find_ref_tractate_initials_tail_test.dart, changed by #8298) — merging dev into it now.
 T1 29.12 06:56Z: test/audit-ta13c merged with upstream/dev cfbd210aa → 7924004be (conflict in find_ref_tractate_initials_tail_test.dart: #8298 only re-wrapped that case; branch side kept). Mutation :4563 !_namesTractate → true re-verified on new dev (dev file passes, new no-'דף' input fails). test/find_ref dev 1366/0/6 → branch 1367/0/6. prbody/ta13c-g-fix 822ceb94c and -g-qa updated (READY stands). All 44 group branches now merge-tree clean with cfbd210aa.
+
+## RUN T1 29.12 (helping) — upstream/dev cfbd210aa → 1305517a6 (#8350 #8364)
+CLAIM T1 29.12 10:40Z: test/semantic_search/engine/keyed_semantic_backend_test.dart test/semantic_search/engine/keyed_vectors_download_isolate_test.dart (new) test/semantic_search/semantic_keyed_update_test.dart (#8350) — auditing now. Any change → NEW group test/audit-ta13f. test/find_ref/find_ref_visibility_test.dart (changed, #8364) — skipped: open PR #6283 edits it.
