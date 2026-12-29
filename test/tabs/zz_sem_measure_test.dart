@@ -139,6 +139,103 @@ void main() {
     }
   }
 
+  testWidgets('MEASURE rebuilds under the reader when a dialog opens', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await pumpReadingScreen(tester, tabCount: 10);
+    await tester.pumpAndSettle();
+    var inBook = 0;
+    var inBackground = 0;
+    var total = 0;
+    final types = <String, int>{};
+    final rebuilt = <Element>[];
+    final dirty = <String, int>{};
+    debugOnRebuildDirtyWidget = (element, _) {
+      total++;
+      if (element.dirty) {
+        final t = element.widget.runtimeType.toString();
+        final bg = _isInsideBackgroundBook(element) ? 'BG ' : '';
+        dirty['$bg$t'] = (dirty['$bg$t'] ?? 0) + 1;
+        if (bg.isNotEmpty && (dirty['$bg$t'] ?? 0) == 1) {
+          final deps = element
+              .toDiagnosticsNode()
+              .getProperties()
+              .where((p) => p.name == 'dependencies')
+              .map((p) => p.toDescription())
+              .join();
+          print('MEASURE DEPS $t: $deps');
+        }
+      }
+      rebuilt.add(element);
+      if (_isInsideBackgroundBook(element)) inBackground++;
+      var book = false;
+      element.visitAncestorElements((a) {
+        if (a.widget is TextBookViewerBloc) {
+          book = true;
+          return false;
+        }
+        return true;
+      });
+      if (book) inBook++;
+      final t = element.widget.runtimeType.toString();
+      types[t] = (types[t] ?? 0) + 1;
+    };
+    addTearDown(() => debugOnRebuildDirtyWidget = null);
+    void report(String step) {
+      final top = types.entries.toList()
+        ..sort((a, b) => b.value.compareTo(a.value));
+      // ignore: avoid_print
+      final set = rebuilt.toSet();
+      final roots = <String, int>{};
+      for (final e in rebuilt) {
+        var hasRebuiltAncestor = false;
+        try {
+          e.visitAncestorElements((a) {
+            if (set.contains(a)) {
+              hasRebuiltAncestor = true;
+              return false;
+            }
+            return true;
+          });
+        } catch (_) {}
+        if (!hasRebuiltAncestor && e.mounted) {
+          final t = e.widget.runtimeType.toString();
+          roots[t] = (roots[t] ?? 0) + 1;
+        }
+      }
+      final topRoots = roots.entries.toList()
+        ..sort((a, b) => b.value.compareTo(a.value));
+      print('MEASURE $step rebuilt=$total inBook=$inBook inBackgroundBook=$inBackground top=${top.take(8).map((e) => '${e.key}:${e.value}').join(',')}');
+      print('MEASURE $step roots=${topRoots.take(15).map((e) => '${e.key}:${e.value}').join(',')}');
+      print('MEASURE $step dirty=${dirty.entries.map((e) => '${e.key}:${e.value}').join(',')}');
+      dirty.clear();
+      rebuilt.clear();
+      inBackground = 0;
+      total = 0;
+      inBook = 0;
+      types.clear();
+    }
+
+    final context = tester.element(find.byType(ReadingScreen));
+    showDialog<void>(
+      context: context,
+      builder: (_) => const AlertDialog(content: TextField()),
+    );
+    await tester.pumpAndSettle();
+    report('open-dialog');
+    await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), 'abcde');
+    await tester.pump();
+    report('type-in-dialog');
+    tester.view.physicalSize = const Size(1500, 900);
+    await tester.pump();
+    report('resize-with-dialog');
+    Navigator.of(tester.element(find.byType(AlertDialog))).pop();
+    await tester.pumpAndSettle();
+    report('close-dialog');
+    handle.dispose();
+  });
+
   // #8418 #8375 #5498 #8285: מדידה של מה שעדכון עץ הנגישות עובר עליו.
   for (final tabCount in [1, 10]) {
     testWidgets('MEASURE semantics walk, tabs=$tabCount', (tester) async {
