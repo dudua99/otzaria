@@ -9,3 +9,4 @@ progress 2026-12-29T10:53:01Z:
 - harness = shots_8234_test.dart from prbody/8234-shots (bar, arrow menu, split, narrow 264).
 - env: tool/perf_probe/setup_linux_probe_env.sh + fetch_real_library.sh from perf/action-probe-btn (library v44), Flutter 3.50.1.
 next: build BEFORE, run harness (normal + NARROW SHOT_W=264), then AFTER; push qa-shots/re8307s-real, prbody/re8307s-fix
+heartbeat 2026-12-29T11:11:14Z: BEFORE (dev 8a2758fb2) wide run done (keep_before, clean: no indexing toast in the 2nd run). Running BEFORE narrow (NARROW=true SHOT_W=264). next: AFTER build (/root/work/after) wide + narrow, then push.
