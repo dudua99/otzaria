@@ -10,3 +10,7 @@ done so far:
 - dev 8b45a5be5: "שבת כג ב בגמרא/גמרא/גמ'/במשנה/מתניתין/בסוגיה" all give both mishna+bavli as partial; "מתני'/גמרא/סוגיית/מתניתין שבת כג ב" give nothing
 - plan: strip deciding word (first/last token), run normal path, drop opposite kind by top category (משנה vs תלמוד בבלי/ירושלמי)
 next: implement in _findRefs (find_ref_repository.dart), failing test first
+heartbeat: 2026-12-29T05:38:16Z
+- wip: wip/fix-8411 @ 76320b652 (test c5651501d, fix e78404bc4 on dev 8b45a5be5, + wip-8411/ harness+queries 3842)
+- running: FV_DB=/root/lib44/seforim.db FV_Q=wip-8411/queries.txt FV_OUT=full_{dev,br}.tsv FV_TOP=100 flutter test test/fv/fv_harness_test.dart (dev worktree and branch)
+next: diff full_dev vs full_br, classify changes, related tests, analyze, merge-tree, prbody
