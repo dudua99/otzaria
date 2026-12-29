@@ -9,3 +9,4 @@ done so far:
 - root cause: preview-opened report not in pendingReports; its draft write continuation stays in fake zone; tearDown flushWrites waits forever (reproduced with 3s write delay -> first test hangs forever)
 - test 4c2f1512c fails on dev (revision 0 vs 1, no hang), fix passes, all preview tests pass with 3s write delay
 next: run test/reports branch+base, 20 repeats under load, prbody
+heartbeat: 2026-12-29T16:04:30Z repeats running (/tmp/w/fl/rep2.sh 12), BODY/VERDICT drafted
