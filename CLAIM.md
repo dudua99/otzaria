@@ -9,3 +9,4 @@ done so far:
 - release 0.9.98.3 does not compile with Flutter 3.50.1 (needs its patched SDK)
 next: see perf29-reg/FINDINGS.md "next" (SDK of 0.9.98.3 or baseline e34af2750; Linux profile scenarios)
 interrupted: run time limit of worker U10 (2026-12-29T13:42:12Z); take over freely
+resumed: 2026-12-29T13:42:18Z same worker, continuing (ignore interrupted above)
