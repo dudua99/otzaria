@@ -7,3 +7,8 @@ next: setup flutter, start
 wip: wip/fix-re8307 546e4a8e0
 done so far: branch fix/pdf-back-touch-targets-re8307 = upstream/dev 2f553ff46 + cherry-pick of the 7 commits of PR #8307 (clean)
 next: failing hit-test test (touch, 48x48 per part, both densities, RTL/LTR), then BarSplitButton touch targets
+
+2026-12-29T05:14:55Z
+wip: wip/fix-re8307 6d3f82ac2
+done so far: BarSplitButton 48x48 per part when Theme.materialTapTargetSize==padded (android/iOS); toolbarWidth(compact,{touch}); ActionButtonData.touchToolbarWidth for the overflow math; test test/widgets/controls/bar_split_button_touch_target_test.dart (21 pass; touch cases fail on dev)
+next: build clean final branch (test commit then fix commit), run related suites branch vs base, analyze, ui_lint, merge-tree vs open PRs (#8419), real shots
