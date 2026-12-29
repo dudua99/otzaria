@@ -21,3 +21,25 @@ reporter in Hebrew if it is still open.
 ## hang8470: #8470 hang, unmount of a huge tree, book "Tur", 13 tabs
 Same family as #8302 (section hang-build in notes/hang29.md: proven fixed in dev by 2605770176 + 5289d278d6 for page shape and the
 regular view). Nothing to do unless a report from a build that contains them arrives. Covered by hang-build.
+
+## groupbm8472: #8472 a group bookmark with two places in the same PDF opens only one of them
+Code reading (prove it): BookmarkScreen._openGroup sends OpenOrFocusTab(navigateToPositionIfReused: true) for every item, and
+TabsBloc._onOpenOrFocusTab then matches by the book only (ignoreLocation), so the second item of the same book reuses the tab that the
+first item has just opened and only moves it. Test first (fails on dev): group of text A, text B, PDF p.5, same PDF p.40 -> 4 tabs,
+each at its place, focus on the first. Same for two places in one TEXT book, and for two different files of one tractate (must work
+already). Keep: a book that was open BEFORE the group was opened is reused and moved (once), a group opened twice does not pile up
+tabs, inBackground path, last focus on the first item (that event has no navigate flag: check it lands on the right one of the two).
+Look also at the other places that open a list of saved books (workspace restore, history groups, session): report only.
+reuseOnlyAtSameLocation already exists in the event: prefer it to a new flag if it gives the right result. No new setting.
+
+## wordlink8475: #8475 link with a highlight is a page long, and in Word its display name cannot be changed
+SCOUT, no code before the answer. Read #5714 and PR #5717 first (same complaint, closed with "open a new one for the rest").
+(1) Which part of the link is long and what is the shortest form that still finds the same text on open (first and last words +
+hash / length?), old links must keep working, and what happens after a library update. Numbers for selections of 50, 500, 5000 letters.
+(2) The clipboard gets plain text only. Which package that is ALREADY in pubspec can write text + HTML (<a href>) on Windows, Linux,
+macOS, Android; what Word does with an address over 255 / 2083 characters. Result: one recommended minimal direction, its diff size,
+and the questions that only a maintainer can answer.
+
+## hang closures 29.12 18:09Z (palmoni5)
+Closed: 8285 8286 8287 8288 8435 8441 (fixed by the mass row build fix), 8302 8470 (duplicate of 5994), 8340 7517 (memory), 8462 (fixed in
+dev). Still open and ours until 31.12: 5994 8280 8375 8389 8402 8418 5498 5131.
