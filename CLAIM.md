@@ -19,3 +19,4 @@ next: results -> TABLE.tsv, VERDICT, prbody/split29d-fix; full suite + Xvfb star
 2026-12-29T12:59:43Z
 running: full flutter test -j 2 on branch (/tmp/fullb.log) and upstream/dev (/tmp/fullbase.log) in parallel. Re-run: flutter test -j 2 in each tree.
 done: analyze whole project clean; calendar+font tests 206 files: branch 4643/~24/-1 = base 4643/~24/-1 (same env failure plugin_bridge_adapter_test protected-file, root)
+heartbeat: 2026-12-29T13:14:45Z (loop)
