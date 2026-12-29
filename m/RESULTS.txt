@@ -1,0 +1,13 @@
+capture supported=1
+RESULT variant=A-held-lock raster_ops=0 mode=Create(0.9.98.3) protect=1 hold_ms=1500 frames=53 frames_on_ui_thread=53 max_handler_ms=0 max_ui_loop_gap_ms=25
+RESULT variant=A-held-lock raster_ops=0 mode=CreateFreeThreaded(dev) protect=1 hold_ms=1500 frames=50 frames_on_ui_thread=0 max_handler_ms=0 max_ui_loop_gap_ms=25
+RESULT variant=A-held-lock raster_ops=0 mode=Create(0.9.98.3) protect=1 hold_ms=1500 frames=51 frames_on_ui_thread=51 max_handler_ms=0 max_ui_loop_gap_ms=25
+RESULT variant=A-held-lock raster_ops=0 mode=CreateFreeThreaded(dev) protect=1 hold_ms=1500 frames=53 frames_on_ui_thread=0 max_handler_ms=0 max_ui_loop_gap_ms=21
+RESULT variant=A-held-lock raster_ops=0 mode=Create(0.9.98.3) protect=1 hold_ms=1500 frames=50 frames_on_ui_thread=50 max_handler_ms=0 max_ui_loop_gap_ms=25
+RESULT variant=A-held-lock raster_ops=0 mode=CreateFreeThreaded(dev) protect=1 hold_ms=1500 frames=51 frames_on_ui_thread=0 max_handler_ms=0 max_ui_loop_gap_ms=24
+RESULT variant=B-shared-handle-stress raster_ops=10547 mode=Create(0.9.98.3) protect=1 hold_ms=4000 frames=172 frames_on_ui_thread=172 max_handler_ms=30 max_ui_loop_gap_ms=50
+RESULT variant=B-shared-handle-stress raster_ops=11073 mode=CreateFreeThreaded(dev) protect=1 hold_ms=4000 frames=176 frames_on_ui_thread=0 max_handler_ms=3 max_ui_loop_gap_ms=28
+RESULT variant=B-shared-handle-stress raster_ops=10589 mode=Create(0.9.98.3) protect=1 hold_ms=4000 frames=175 frames_on_ui_thread=175 max_handler_ms=32 max_ui_loop_gap_ms=49
+RESULT variant=B-shared-handle-stress raster_ops=11118 mode=CreateFreeThreaded(dev) protect=1 hold_ms=4000 frames=178 frames_on_ui_thread=0 max_handler_ms=1 max_ui_loop_gap_ms=25
+RESULT variant=B-shared-handle-stress raster_ops=10299 mode=Create(0.9.98.3) protect=1 hold_ms=4000 frames=179 frames_on_ui_thread=179 max_handler_ms=23 max_ui_loop_gap_ms=47
+RESULT variant=B-shared-handle-stress raster_ops=11141 mode=CreateFreeThreaded(dev) protect=1 hold_ms=4000 frames=180 frames_on_ui_thread=0 max_handler_ms=0 max_ui_loop_gap_ms=25
