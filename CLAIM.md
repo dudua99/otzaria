@@ -13,3 +13,8 @@ heartbeat: 2026-12-29T05:09:08Z
 - first finding: "מסכת שקלים דף יח" -> branch offers "מאירי על מסכת שקלים" (no plain Bavli Shekalim book?) = suspicious
 next: diff full_dev vs full_br, classify
 heartbeat: 2026-12-29T05:15:13Z
+- round 1: 3891/12493 changed (3889 were empty on dev). labels: 3807 right, 47 wrong, 37 doubtful. Wrong classes: rank-2 'title contains' picks (מסכת שקלים->מאירי, מסכת תמיד->באורי הגרא, רי"ף על X->הגהות הב"ח, ש"ך יו"ד->הקדמת הש"ך), plus picks that equal dev's own top for the bare name (רש"ש X -> on Mishna, יד דוד -> on Rambam)
+- fix: no partial offer when best rank == 2. test+fix: on dev wip-8385q 907dd4f10/552465105; on PR head: branch fix/find-ref-rosh-daf-8379-q a6faf039c/181a98070 (not pushed yet)
+- wip/fix-8385q @ 473da12dd has data
+next: full rerun dev vs new (full_br2.tsv), find_ref suite, analyze, push branch, prbody
+heartbeat: 2026-12-29T05:32:29Z
