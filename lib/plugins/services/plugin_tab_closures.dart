@@ -146,10 +146,17 @@ class PluginTabClosures extends ChangeNotifier {
 
   /// רושם החלטה של המשתמש. נקרא **אחרי** שהבחירה נשמרה במסד התוספים, ולפני
   /// כל ניקוי שעלול להיכשל — כדי שכשל בניקוי לא יבלע את האירוע.
+  ///
+  /// [origin] — מי שרשם (מאגר התוספים של החלון היוזם), כדי שהחלון הזה לא
+  /// יטען את רשימת התוספים פעם נוספת ([originOf]).
   Future<PluginTabClosure> record(
     String pluginId,
-    PluginTabClosureKind kind,
-  ) async {
+    PluginTabClosureKind kind, {
+    Object? origin,
+  }) async {
+    // הקריאה הראשונה קודמת לרשומה, כדי שחלון שזה עתה עלה יראה בה רשומה חדשה
+    // ולא את קו הבסיס שלו.
+    await ensureLoaded();
     late PluginTabClosure entry;
     final saved = await _list.mutate((current) {
       final last = current.fold<int>(0, (max, e) => e.seq > max ? e.seq : max);
@@ -159,9 +166,15 @@ class PluginTabClosures extends ChangeNotifier {
           ? next.sublist(next.length - maxEntries)
           : next;
     });
+    if (origin != null) _origins[entry.seq] = origin;
     _apply(saved);
     return entry;
   }
+
+  final Map<int, Object> _origins = {};
+
+  /// מי שרשם את [seq] בתהליך הזה; null — חלון אחר או תהליך אחר.
+  Object? originOf(int seq) => _origins[seq];
 
   /// הרשומות הסוגרות שאחרי [seq]; [seq] null — אין (תוכן ידוע כעדכני).
   Iterable<PluginTabClosure> closingAfter(int? seq) => seq == null

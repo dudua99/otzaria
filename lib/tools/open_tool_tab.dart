@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:otzaria/core/messages/library_messages.dart';
@@ -9,7 +11,7 @@ import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_bloc.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_event.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
-import 'package:otzaria/plugins/repository/plugin_registry_repository.dart';
+import 'package:otzaria/plugins/services/plugin_tab_closures.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
@@ -277,23 +279,91 @@ void closeUninstalledPluginTabs(BuildContext context) {
   }
 }
 
-/// המשתמש השבית או הסיר את [closed] (`PluginRegistryRepository.closedByUser`):
-/// סוגר את הכרטיסיות שלו בחלון של [tabs] — בלי היסטוריית הסגירות — ורק בחלון
-/// שבו נעשתה הפעולה ([plugins] שלו הוא המקור) מוציא אותן גם מכל שולחנות
-/// העבודה השמורים, פעם אחת (#7883). חלון אחר טוען את רשימת התוספים מחדש.
-void closeTabsOfPluginClosedByUser(
-  PluginClosedByUser closed, {
-  required TabsBloc tabs,
-  required PluginSystemBloc plugins,
-  WorkspaceBloc? workspaces,
-}) {
-  final ids = {closed.pluginId};
-  tabs.add(PrunePluginTabs(ids));
-  if (!identical(closed.source, plugins.repository)) {
-    // בלי זה החלון הזה ממשיך להציג את התוסף כפעיל ולהציע לפתוח אותו.
-    plugins.add(LoadPlugins());
-  } else if (workspaces != null) {
-    workspaces.add(PrunePluginTabsFromWorkspaces(ids));
+/// צורך את יומן השבתות והסרות התוספים ([PluginTabClosures], #7883) בחלון אחד.
+///
+/// על כל רשומה שהחלון עוד לא ראה: סוגר את הכרטיסיות של התוסף בחלון — בלי
+/// היסטוריית הסגירות — ובחלון שבו נעשתה הפעולה גם מחיל את היומן על שולחנות
+/// העבודה השמורים (טעינה שכותבת את הגיזום). חלון אחר טוען את רשימת התוספים
+/// מחדש, כדי שלא ימשיך להציג את התוסף במצבו הקודם — גם אחרי הפעלה מחדש.
+///
+/// הסגירה נגזרת רק מהיומן, ולא מהשוואת רשימות: רענון, שחזור מגיבוי, עלייה
+/// ומצב בטוח אינם רושמים בו דבר, ולכן אינם סוגרים ואינם מוחקים כלום.
+class PluginTabClosureWatcher {
+  PluginTabClosureWatcher({
+    required this.tabs,
+    required this.plugins,
+    this.workspaces,
+    PluginTabClosures? closures,
+  }) : closures = closures ?? PluginTabClosures.instance;
+
+  final TabsBloc tabs;
+  final PluginSystemBloc plugins;
+  final WorkspaceBloc? workspaces;
+  final PluginTabClosures closures;
+
+  /// הרשומה האחרונה שהחלון כבר צרך; null — היומן עוד לא נקרא.
+  int? _seen;
+  bool _disposed = false;
+
+  void start() {
+    closures.addListener(_onChanged);
+    if (closures.isLoaded) {
+      _setBaseline();
+    } else {
+      unawaited(
+        closures.ensureLoaded().then((_) {
+          if (!_disposed && _seen == null && closures.isLoaded) _setBaseline();
+        }),
+      );
+    }
+  }
+
+  /// מה שכבר ביומן כשהחלון עלה קדם לו: הכרטיסיות ששוחזרו לחלון נחשבות
+  /// עדכניות, כמו ב-dev (כרטיסייה של תוסף מושבת מציגה "התוסף מושבת").
+  void _setBaseline() {
+    _seen = closures.latestSeq;
+    tabs.markPluginClosuresSeen(closures.latestSeq);
+  }
+
+  void _onChanged() {
+    if (_disposed || tabs.isClosed) return;
+    final seen = _seen;
+    if (seen == null) {
+      _setBaseline();
+      return;
+    }
+    final fresh = closures.entries.where((e) => e.seq > seen).toList();
+    if (fresh.isEmpty) return;
+    _seen = fresh.last.seq;
+    // סינכרוני, באותו צעד שבו היומן התעדכן: מעבר שולחן שגוזם את היעד לפי
+    // היומן ([WorkspaceRepository.applyClosures]) ושולח ReplaceAllTabs רואה
+    // מצב אחד עם הגיזום כאן.
+    tabs.add(
+      PrunePluginTabs({
+        for (final e in fresh)
+          if (e.closesTabs) e.pluginId,
+      }, seq: fresh.last.seq),
+    );
+    final own = fresh.every(
+      (e) => identical(closures.originOf(e.seq), plugins.repository),
+    );
+    if (!own && !plugins.isClosed) plugins.add(LoadPlugins());
+    final ws = workspaces;
+    if (ws != null &&
+        !ws.isClosed &&
+        fresh.any(
+          (e) =>
+              e.closesTabs &&
+              identical(closures.originOf(e.seq), plugins.repository),
+        )) {
+      // טעינה מוצלחת כותבת את הגיזום של השולחנות השמורים.
+      ws.add(LoadWorkspaces());
+    }
+  }
+
+  void dispose() {
+    _disposed = true;
+    closures.removeListener(_onChanged);
   }
 }
 

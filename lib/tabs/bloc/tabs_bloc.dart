@@ -89,6 +89,20 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
   final Future<OpenedTab> Function(OpenedTab tab) _withCompanion;
   final List<_ClosedTabEntry> _recentlyClosedTabs = <_ClosedTabEntry>[];
 
+  int? _pluginClosureSeq;
+
+  /// עד איזו רשומה ביומן סגירות התוספים (`PluginTabClosures`, #7883) הכרטיסיות
+  /// החיות כבר נקיות; null — עוד לא ידוע (היומן לא נקרא). צילום של
+  /// הכרטיסיות לשולחן עבודה נושא את הערך הזה, וכך המאגר יודע אילו השבתות
+  /// מאוחרות ממנו עוד צריך לגזום מהצילום.
+  int? get pluginClosureSeq => _pluginClosureSeq;
+
+  /// הכרטיסיות החיות נקיות עד [seq] — למשל בקריאה הראשונה של היומן, כשכל
+  /// הרשומות בו קדמו לחלון.
+  void markPluginClosuresSeen(int seq) {
+    if (seq > (_pluginClosureSeq ?? -1)) _pluginClosureSeq = seq;
+  }
+
   /// מתי כל כרטיסיה הוצגה לאחרונה, לחזרה לקודמתה ולסגירת הפעילה.
   final Expando<int> _lastViewedAt = Expando<int>();
   int _viewClock = 0;
@@ -2248,6 +2262,8 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
   /// ראו [PrunePluginTabs]. חלונית בטאב מפוצל נסגרת כמו ב-[ClosePane], וכרטיסייה
   /// רגילה כמו ב-[RemoveTabs] — אבל בלי רישום בהיסטוריית הסגירות.
   void _onPrunePluginTabs(PrunePluginTabs event, Emitter<TabsState> emit) {
+    // באותו צעד סינכרוני שבו הכרטיסיות נגזמות — צילום שנלקח מעכשיו כבר נקי.
+    if (event.seq case final seq?) markPluginClosuresSeen(seq);
     bool keep(OpenedTab pane) =>
         pane is! ToolTab ||
         !pane.isPlugin ||

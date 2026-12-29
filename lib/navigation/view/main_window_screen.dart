@@ -648,7 +648,7 @@ class MainWindowScreenState extends State<MainWindowScreen>
   late final ProcessDuties _duties;
 
   StreamSubscription<Object?>? _semanticWorkStatusSub;
-  StreamSubscription<PluginClosedByUser>? _pluginClosedByUserSub;
+  PluginTabClosureWatcher? _pluginTabClosures;
   SemanticWorkStatusReporter? _semanticWorkStatus;
   ExternalLinkWorkStatusReporter? _externalLinkWorkStatus;
   SeforimIndexWorkStatusReporter? _seforimIndexWorkStatus;
@@ -674,17 +674,11 @@ class MainWindowScreenState extends State<MainWindowScreen>
     _prevSettingsState = context.read<SettingsBloc>().state;
     _indexUpdateMode = _prevSettingsState.indexUpdateMode;
     // השבתה או הסרה של תוסף בכל חלון סוגרת את הכרטיסיות שלו גם כאן (#7883).
-    _pluginClosedByUserSub = PluginRegistryRepository.closedByUser.listen((
-      closed,
-    ) {
-      if (!mounted) return;
-      closeTabsOfPluginClosedByUser(
-        closed,
-        tabs: context.read<TabsBloc>(),
-        plugins: context.read<PluginSystemBloc>(),
-        workspaces: context.read<WorkspaceBloc>(),
-      );
-    });
+    _pluginTabClosures = PluginTabClosureWatcher(
+      tabs: context.read<TabsBloc>(),
+      plugins: context.read<PluginSystemBloc>(),
+      workspaces: context.read<WorkspaceBloc>(),
+    )..start();
     // מאזין לזרם סטטי בלבד: המאגר הסמנטי לא נוצר עד שמשתמשים בו.
     _semanticWorkStatusSub = SemanticSearchRepository.sharedAvailabilityChanges
         .listen((availability) {
@@ -2070,7 +2064,7 @@ class MainWindowScreenState extends State<MainWindowScreen>
     _tourCubit.close();
     _readerLocationTracker?.dispose();
     _semanticWorkStatusSub?.cancel();
-    _pluginClosedByUserSub?.cancel();
+    _pluginTabClosures?.dispose();
     _externalLinkWorkStatus?.dispose();
     _seforimIndexWorkStatus?.dispose();
     pageController.dispose();
