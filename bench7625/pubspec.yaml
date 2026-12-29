@@ -1,0 +1,7 @@
+name: bench7625
+publish_to: none
+environment:
+  sdk: ^3.10.0
+dependencies:
+  otzaria_search:
+    path: /root/.pub-cache/git/SeforimSearchEngine-a4748615cd927e261c3c23639f92ae56e4cb6c85/otzaria
