@@ -9,3 +9,4 @@ next: read run logs, delete tmp/ctrltab8442, final branch, BODY/VERDICT -> prbod
 heartbeat: 2026-12-29T15:03:23Z
 heartbeat: 2026-12-29T15:13:09Z (Windows run 52547771957 building; related 18 files 315/315 pass on branch)
 heartbeat: 2026-12-29T15:26:39Z (run 1: lifecycle=inactive confirmed on real Windows, but dev also returned focus in probe; run 52551826753 instruments who requests focus)
+heartbeat: 2026-12-29T15:43:07Z (run 52551826753: on dev too a native focused event returns after tab switch without app request; control run 52554927940)
