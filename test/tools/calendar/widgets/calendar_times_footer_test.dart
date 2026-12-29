@@ -84,17 +84,16 @@ void main() {
     expect(daf.bottom, lessThan(parasha.top));
   });
 
-  testWidgets('בשבת בלי פרשה נשאר רק הדף היומי, בתחתית (PR #8312)', (
+  testWidgets('בשבת בלי פרשה: כפתור הפרשה הבאה, בתחתית (PR #8312)', (
     tester,
   ) async {
-    // שבת סוכות תשפ"ז — אין פרשה; הכפתור מציג את הפרשה הבאה או נעלם, ובשני
-    // המקרים הכפתור האחרון בתחתית.
+    // שבת סוכות תשפ"ז ושבת שמיני עצרת אחריה — בלי פרשה; הכפתור מציג את
+    // בראשית, הפרשה של השבת שאחריהן, והוא האחרון בתחתית.
     await _pumpPanel(tester, height: 2200, date: DateTime(2026, 9, 26));
     final panel = tester.getRect(find.byKey(_panelKey));
-    final last = find.textContaining('פרשת השבוע').evaluate().isEmpty
-        ? _daf()
-        : find.textContaining('פרשת השבוע');
-    expect(panel.bottom - tester.getRect(last).bottom, lessThan(48));
+    final parasha = find.text('פרשת השבוע: בראשית');
+    expect(parasha, findsOneWidget);
+    expect(panel.bottom - tester.getRect(parasha).bottom, lessThan(48));
   });
 
   testWidgets('חלונית נמוכה מהכפתורים: בלי גלישה, והכול נגלל כמו קודם', (
