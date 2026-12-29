@@ -1,0 +1,14 @@
+./run_idle.sh: line 15: 20847 Killed                  "$bundle/otzaria" > "$root/first.log" 2>&1
+user_state: /tmp/w/idle/root.OOvT/home/.local/share/otzaria/databases/user_state.db
+before [(1, 0, 2)]
+after [(1, 0, 2232)]
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+No Visual Studio installation found with the requested Microsoft.VisualStudio.Component.VC.Tools.x86.x64 component.
+
+before true
+after false
+{"phase": "launch", "seconds": 60.0, "cpu_ms_total": 8060, "cpu_pct_of_core": 13.433, "cpu_ms_by_thread": {"otzaria": 1470, "llvmpipe-2": 1430, "llvmpipe-0": 1380, "llvmpipe-1": 1280, "llvmpipe-3": 1170, "io.flutter.rast": 630, "DartWorker": 600, "io.flutter.io": 100}, "wakeups_by_thread": {"otzaria": 2096, "llvmpipe-3": 863, "llvmpipe-0": 839, "llvmpipe-2": 823, "llvmpipe-1": 779, "DartWorker": 725, "io.flutter.rast": 614, "dart:io EventHa": 174, "sentry-http": 60, "tantivy-warm-gc": 57, "gdbus": 39, "io.flutter.io": 24, "otzaria:disk$0": 13, "dart:io Process": 12, "ReceiveQueue": 5}, "rss_mb_end": 725}
+{"phase": "idle", "seconds": 600.0, "cpu_ms_total": 1440, "cpu_pct_of_core": 0.24, "cpu_ms_by_thread": {"llvmpipe-0": 300, "llvmpipe-2": 300, "llvmpipe-1": 290, "llvmpipe-3": 250, "otzaria": 170, "dart:io EventHa": 40, "tantivy-warm-gc": 40, "io.flutter.rast": 30, "sentry-http": 20}, "wakeups_by_thread": {"otzaria": 654, "sentry-http": 600, "tantivy-warm-gc": 600, "dart:io EventHa": 452, "llvmpipe-2": 226, "llvmpipe-1": 220, "llvmpipe-0": 201, "llvmpipe-3": 192, "io.flutter.rast": 133}, "rss_mb_end": 732}
