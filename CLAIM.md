@@ -369,3 +369,8 @@ T1 29.12: no commits (kept).
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa except my own new ta9e-g (needs qa-ta9e-g, not T3); ta3e/ta4e NOT READY (as before); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
 - Helping, changed on dev and not yet read by others: ta9 link_range_queries_regression_test (#8317) → 1 strengthened ('בלי LINKER' had no LINKER input) → NEW group test/audit-ta9e @ 10270bf2c, prbody/ta9e-g-fix READY f755a1ba2; ta1 link_processing_test (#8317) kept; ta10 shamor_zachor_data_provider_test (#8318, 4 cases) kept; ta1 text_book_toolbar_overflow_test (#8318) kept — all with mutations (claim/ta9, claim/ta1, claim/ta10). #8312/#8313/#8314/#8316 files already read by T1/T2.
 - Audit: no unaudited unblocked file in ta11–ta14 (575 test files, all in a ledger). No commits on ta11–ta14 group branches.
+
+## RUN T3 29.12 07:21Z–07:35Z — upstream/dev 2f553ff46 → cfbd210aa (#8317 #8318 #8319 #8323 #8324 #8336). No ta11–ta14 test file changed; the 6 changed test files (pdf_book ×3, search/seforim, text_book/bloc ×2) were already read by T1 06:43–06:57Z (claim/ta7, ta6, ta1).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta9e-g-qa 06:34Z, ta13c-g-qa 06:56Z); ta3e/ta4e NOT READY (as before); ta7 IN PROGRESS (T2, blockers #8224 #3036 #8114 open). No QUEUE CLOSE line.
+- Blockers of ta11–ta14 skipped files: #6319 #8224 #8114 #6283 #8156 #8046 #3036 #8079 #6220 #8342 all still open (search API 07:25Z); PRs closed since 04:00Z (#8317 #8318 #8319 #8323 #8324 #8336) block none of them.
+- Audit: no unaudited unblocked file in ta11–ta14. No commits on group branches.
