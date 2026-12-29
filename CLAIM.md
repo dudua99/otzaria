@@ -9,3 +9,9 @@ wip: wip/fix-split29d e0e602dda (3 commits on upstream/dev 26b643ca2: app_fonts.
 renames: _sfnt{SupportsHebrew,Scripts,SupportsTaamim,MapsSpace,CoversAny,Category} -> sfnt* (top-level); _FontFaceInfo -> SystemFontFaceStyle; _FamilyAccumulator -> SystemFontFamilyAccumulator; _faceKey -> systemFontFaceKey; _splitFaceKey -> splitSystemFontFaceKey
 done so far: dart analyze lib/theme clean, format clean, split_check: only renames/static-drop/formatter rewraps
 next: flutter analyze whole project, ref counts, full test branch vs base (shards), Xvfb start; then calendar_times_panel.dart (not started)
+---
+2026-12-29T12:47:07Z
+wip: wip/fix-split29d 9c1813b56 (5 commits: app_fonts x3, calendar_times_panel x2 -> calendar_time_entry.dart, zman_card.dart)
+done so far: split_check explained, ref counts equal, ui_lint 0 new
+running: flutter analyze + flutter test -j 3 on 206 test files (calendar|fonts) branch then ../base (upstream/dev)
+next: results -> TABLE.tsv, VERDICT, prbody/split29d-fix; full suite + Xvfb start left for QA/next run if time runs out
