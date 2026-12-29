@@ -6,3 +6,4 @@ done so far: repro fails dev (3) passes branch (20/20); analyze/format/uilint cl
 running: related 60 test files branch+base
 next: counts -> prbody/seg8493-qa
 heartbeat: 2026-12-29T23:07:13Z
+done: prbody/seg8493-qa c72ac3fc4 2026-12-29T23:11:01Z
