@@ -8,3 +8,4 @@ done so far:
 - dev 2f553ff46 result: wheel x1 100px/16 frames, rebuilt 2515 widgets in 90 frames; touch drag 200px -> 180px
 next: run probe on old7 (c76871f957), compare
 heartbeat: 2026-12-29T05:54:02Z
+done: prbody/8413-fix 5b2ad6896d (NOT READY, NEEDS REPORT; probe wip/fix-8413 @ cbde887b32)
