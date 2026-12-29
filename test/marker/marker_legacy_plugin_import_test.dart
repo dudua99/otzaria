@@ -189,9 +189,9 @@ void main() {
 
       await tester.tap(find.text('הסר'));
       await tester.pumpAndSettle();
-      expect(plugins.events.last, isA<UninstallPluginRequested>());
-      final uninstall = plugins.events.last as UninstallPluginRequested;
-      expect(uninstall.pluginId, kLegacyMarkerPluginId);
+      expect(plugins.events.last, isA<UninstallPluginsRequested>());
+      final uninstall = plugins.events.last as UninstallPluginsRequested;
+      expect(uninstall.plugins.single.pluginId, kLegacyMarkerPluginId);
       expect(uninstall.deleteCorrectionDrafts, isTrue);
       expect(await repository.countAll(), 2);
     },

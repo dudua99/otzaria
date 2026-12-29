@@ -70,13 +70,16 @@ class _FailingCleanupInstaller extends PluginInstallerService {
   final PluginRegistryRepository repo;
 
   @override
-  Future<void> uninstallPlugin(
+  Future<bool> uninstallPlugin(
     String pluginId, {
-    Future<void> Function()? onDeleted,
+    InstalledPlugin? approved,
+    bool Function()? isStillApproved,
+    bool deleteCorrectionDrafts = false,
+    FutureOr<void> Function()? onRemoved,
   }) async {
-    await repo.deletePlugin(pluginId);
-    await onDeleted?.call();
-    throw const FileSystemException('cleanup failed');
+    await repo.deletePlugin(approved!);
+    await onRemoved?.call();
+    throw const PluginRemovalUnfinished(FileSystemException('cleanup failed'));
   }
 }
 
@@ -135,9 +138,8 @@ void main() {
 
   /// שני החלונות, כל אחד עם בלוק ומאגר משלו על אותו מסד.
   Future<void> openWindows({bool failingCleanupInA = false}) async {
-    await PluginRegistryRepository(
-      database: database,
-    ).savePluginWithPermissions(_plugin(), const {});
+    await PluginRegistryRepository(database: database)
+        .savePluginWithPermissions(_plugin(), const {});
     final repositoryA = PluginRegistryRepository(database: database);
     windowA = PluginSystemBloc(
       repository: repositoryA,
@@ -147,10 +149,7 @@ void main() {
       tabClosures: closures,
     );
     repositoryB = _WindowBRepository(database: database);
-    windowB = PluginSystemBloc(
-      repository: repositoryB!,
-      tabClosures: closures,
-    );
+    windowB = PluginSystemBloc(repository: repositoryB!, tabClosures: closures);
     for (final bloc in [windowA!, windowB!]) {
       bloc.add(LoadPlugins());
       await bloc.stream
@@ -213,7 +212,7 @@ void main() {
 
   test('הסרה בחלון א׳ סוגרת את הכרטיסייה שפתוחה רק בחלון ב׳', () async {
     final tabs = await windowBTabsAfter(() async {
-      windowA!.add(const UninstallPluginRequested(_pluginId));
+      windowA!.add(UninstallPluginsRequested([_plugin()]));
       await windowA!.stream
           .firstWhere(
             (s) =>
@@ -245,7 +244,7 @@ void main() {
   test('סקירת 25.12, סעיף 4: הסרה שמחקה את הרשומה ונכשלה בניקוי עדיין '
       'סוגרת את הכרטיסייה בחלון ב׳ ומרעננת את רשימת התוספים שם', () async {
     final tabs = await windowBTabsAfter(() async {
-      windowA!.add(const UninstallPluginRequested(_pluginId));
+      windowA!.add(UninstallPluginsRequested([_plugin()]));
       await windowB!.stream
           .firstWhere(
             (s) =>

@@ -289,7 +289,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        (bloc.recorded.single as UninstallPluginRequested).pluginId,
+        (bloc.recorded.single as UninstallPluginsRequested)
+            .plugins
+            .single
+            .pluginId,
         _pluginId,
       );
     });

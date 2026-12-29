@@ -10,7 +10,9 @@ import 'package:otzaria/plugins/models/plugin_permission_labels.dart';
 import 'package:otzaria/plugins/models/plugin_valid_permissions.dart';
 import 'package:otzaria/plugins/repository/plugin_registry_repository.dart';
 import 'package:otzaria/plugins/services/plugin_trusted_link_targets.dart';
+import 'package:otzaria/plugins/services/plugin_usage_tracker.dart';
 import 'package:otzaria/plugins/services/plugin_user_folder_grants.dart';
+import 'package:otzaria/plugins/utils/plugin_last_used_text.dart';
 import 'package:otzaria/plugins/services/plugin_new_tab_page_registry.dart';
 import 'package:otzaria/plugins/view/plugin_actions.dart';
 import 'package:otzaria/plugins/view/plugin_new_tab_page_choice.dart';
@@ -26,41 +28,58 @@ import 'package:otzaria/settings/widgets/settings_card.dart';
 import 'package:otzaria/theme/theme_exports.dart';
 import 'package:path/path.dart' as p;
 
-/// פונקציה משותפת לדיאלוג אישור מחיקת תוסף — קוראת מ-tools_management_panel
-/// ומ-PluginSettingsScreen.
-///
-/// מחזירה `true` אם המשתמש אישר ומחיקה הופעלה, `false` אם ביטל.
+/// מחיקת תוסף אחד, כמו ב-[showDeletePluginsDialog]; תוסף פיתוח מנותק בלי אישור.
 Future<bool> showDeletePluginDialog(
   BuildContext context,
   InstalledPlugin plugin,
 ) async {
+  if (!plugin.isDevelopment) return showDeletePluginsDialog(context, [plugin]);
   final bloc = context.read<PluginSystemBloc>();
-  if (plugin.isDevelopment) {
-    // הסרת תוסף פיתוח אינה מוחקת קבצים ואין בה דיאלוג — אלא אם היא תסגור
-    // כרטיסיות פתוחות שלו (#7883).
-    if (!await confirmDetachingPluginWithOpenTabs(context, plugin)) {
-      return false;
-    }
-    bloc.add(DetachDevelopmentPluginRequested(plugin.pluginId));
-    return true;
-  }
-  final tabsNote = await openPluginTabsNote(context, [plugin]);
+  if (!await confirmDetachingPluginWithOpenTabs(context, plugin)) return false;
+  bloc.add(DetachDevelopmentPluginRequested(plugin.pluginId));
+  return true;
+}
+
+/// אישור אחד למחיקת תוסף אחד או יותר, עם השמות. תוסף פיתוח רק מנותק.
+/// [onlyIfUnused]: מי שנעשה בו שימוש בזמן שהדיאלוג פתוח אינו נמחק.
+///
+/// מחזירה `true` אם המשתמש אישר והמחיקה הופעלה, `false` אם ביטל.
+Future<bool> showDeletePluginsDialog(
+  BuildContext context,
+  List<InstalledPlugin> plugins, {
+  bool onlyIfUnused = false,
+}) async {
+  if (plugins.isEmpty) return false;
+  final bloc = context.read<PluginSystemBloc>();
+  final names = plugins.map((p) => p.name).join('\n• ');
+  final tabsNote = await openPluginTabsNote(context, plugins);
   if (!context.mounted) return false;
   final confirmed = await showWarningDialog(
     context: context,
-    title: 'למחוק את התוסף סופית?',
-    content: 'האם אתה בטוח שברצונך למחוק את התוסף "${plugin.name}"?',
+    title: context.settingsText(
+      plugins.length == 1 ? 'למחוק את התוסף?' : 'למחוק את התוספים?',
+    ),
+    content: plugins.length == 1
+        ? context.settingsText('האם למחוק את "{name}"?', args: {'name': names})
+        : context.settingsText(
+            'האם למחוק {count} תוספים?\n\n• {names}',
+            args: {'count': plugins.length, 'names': names},
+          ),
     subtitle: [
-      'המחיקה תכלול את כל נתוני התוסף, המטמון והפעולות שלו, '
-          'וגם טיוטות תיקון שלא נשלחו. הליך זה סופי.',
+      context.settingsText(
+        'פעולה זו אינה הפיכה! נתוני התוסף יימחקו, וגם טיוטות תיקון שלא נשלחו.',
+      ),
       ?tabsNote,
     ].join('\n\n'),
-    cancelText: 'ביטול',
-    confirmText: 'מחק',
+    confirmText: context.settingsText('מחק'),
   );
   if (confirmed != true) return false;
   bloc.add(
-    UninstallPluginRequested(plugin.pluginId, deleteCorrectionDrafts: true),
+    UninstallPluginsRequested(
+      plugins,
+      deleteCorrectionDrafts: true,
+      onlyIfUnused: onlyIfUnused,
+    ),
   );
   return true;
 }
@@ -92,9 +111,7 @@ Future<void> showRemoveDuplicatePluginsDialog(
     confirmText: 'הסר את הישן',
   );
   if (value == true) {
-    for (final p in state.duplicates) {
-      bloc.add(UninstallPluginRequested(p.pluginId));
-    }
+    bloc.add(UninstallPluginsRequested(state.duplicates));
   } else {
     bloc.add(LoadPlugins());
   }
@@ -270,10 +287,7 @@ class _PluginSettingsScreenState extends State<PluginSettingsScreen> {
       _missingParent(permission, plugin) == null;
 
   Widget _permissionTile(String p, InstalledPlugin currentPlugin) {
-    final info = getPermissionInfo(
-      p,
-      manifest: currentPlugin.manifest,
-    );
+    final info = getPermissionInfo(p, manifest: currentPlugin.manifest);
     final missingParent = _missingParent(p, currentPlugin);
     final isGranted = _isEffectivelyGranted(p, currentPlugin);
     final isSensitive = p == pluginRunOnStartupPermission;
@@ -292,9 +306,7 @@ class _PluginSettingsScreenState extends State<PluginSettingsScreen> {
     final description = p == pluginNewTabPagePermission
         ? context.settingsText(
             'פתיחת דף התוסף בכפתור "+". רק תוסף אחד יכול לקבל הרשאה זו. בעל הכפתור כעת: {owner}',
-            args: {
-              'owner': _newTabOwnerName ?? context.settingsText('אין'),
-            },
+            args: {'owner': _newTabOwnerName ?? context.settingsText('אין')},
           )
         : info.description;
     return SettingsSwitchTile(
@@ -316,16 +328,10 @@ class _PluginSettingsScreenState extends State<PluginSettingsScreen> {
       onChanged: (val) async {
         if (p == pluginNewTabPagePermission && val) {
           try {
-            await choosePluginNewTabPage(
-              context,
-              currentPlugin,
-              _repo,
-            );
+            await choosePluginNewTabPage(context, currentPlugin, _repo);
             await _loadPermissions();
           } catch (error) {
-            UiSnack.showError(
-              PluginMessages.updatePermissionError(error),
-            );
+            UiSnack.showError(PluginMessages.updatePermissionError(error));
           }
           return;
         }
@@ -521,6 +527,7 @@ class _PluginIdentity extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final author = plugin.manifest.author.trim();
+    final lastUsed = PluginUsageTracker.instance.lastUsedOf(plugin.pluginId);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -548,14 +555,16 @@ class _PluginIdentity extends StatelessWidget {
             ),
             if (author.isNotEmpty) MetaChip(label: author),
             if (plugin.isDevelopment)
-              const MetaChip(
-                icon: FluentIcons.code_24_regular,
-                label: 'פיתוח',
-              ),
+              const MetaChip(icon: FluentIcons.code_24_regular, label: 'פיתוח'),
             if (totalCount > 0)
               MetaChip(
                 icon: FluentIcons.shield_checkmark_24_regular,
                 label: '$grantedCount מתוך $totalCount הרשאות מופעלות',
+              ),
+            if (lastUsed != null)
+              MetaChip(
+                icon: FluentIcons.clock_24_regular,
+                label: pluginLastUsedText(context, lastUsed),
               ),
           ],
         ),

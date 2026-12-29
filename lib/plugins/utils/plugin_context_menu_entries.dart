@@ -14,6 +14,7 @@ import 'package:otzaria/plugins/services/plugin_page_launcher.dart';
 import 'package:otzaria/plugins/services/plugin_runtime_dispatcher.dart';
 import 'package:otzaria/plugins/utils/plugin_filter_book_resolver.dart';
 import 'package:otzaria/plugins/utils/plugin_icon_resolver.dart';
+import 'package:otzaria/plugins/services/plugin_usage_tracker.dart';
 import 'package:otzaria/widgets/misc/app_popup_menu.dart';
 import 'package:provider/provider.dart';
 
@@ -85,10 +86,7 @@ Map<String, dynamic> pluginSelectionRangesPayload(
     'currentIndex': target.section,
     if (pages) 'pageNumber': target.section,
     'sourceSelectedText': target.range.exactText,
-    'sourceRange': {
-      ...target.range.toJson(),
-      'bookUid': ?identity['bookUid'],
-    },
+    'sourceRange': {...target.range.toJson(), 'bookUid': ?identity['bookUid']},
   };
   return switch (ranges) {
     [] => const {},
@@ -96,11 +94,7 @@ Map<String, dynamic> pluginSelectionRangesPayload(
     _ => {
       'sections': [
         for (final range in ranges)
-          {
-            ...identity,
-            'currentRef': refOf(range.section),
-            ...fields(range),
-          },
+          {...identity, 'currentRef': refOf(range.section), ...fields(range)},
       ],
     },
   };
@@ -241,6 +235,7 @@ AppContextMenuEntry _buildEntry({
 }) {
   if (item.type == 'separator') return const AppContextMenuEntry.divider();
   void withSelection(void Function(Map<String, dynamic> selection) send) {
+    PluginUsageTracker.instance.recordUse(pluginId);
     final resolve = resolveSelection;
     if (resolve == null) return send(selection);
     // טקסט שלא נקרא אינו היתר: התוסף מקבל את הלחיצה בלי הטקסט.
@@ -383,6 +378,7 @@ Future<void> dispatchPluginContextMenuItemClick({
   required Map<String, dynamic> selection,
   PluginSelectionActionDispatcher? selectionActionDispatcher,
 }) async {
+  PluginUsageTracker.instance.recordUse(pluginId);
   final payload = _clickPayload(item: item, selection: selection);
   if (item.action case final action?) {
     await selectionActionDispatcher?.call(pluginId, action, payload);

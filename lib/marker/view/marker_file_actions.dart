@@ -160,9 +160,7 @@ Future<void> importMarkerFromLegacyPlugin(
   transfer ??= MarkerTransfer();
   final MarkerImportPreview? preview;
   try {
-    preview = await transfer.previewLegacyPlugin(
-      books: _libraryIndex(context),
-    );
+    preview = await transfer.previewLegacyPlugin(books: _libraryIndex(context));
   } catch (error) {
     debugPrint('Marker legacy read failed: $error');
     UiSnack.showError(MarkerMessages.importLegacyReadFailed);
@@ -220,12 +218,7 @@ Future<void> _offerLegacyUninstall(
     confirmText: context.settingsText('הסר'),
   );
   if (confirmed != true) return;
-  bloc.add(
-    UninstallPluginRequested(
-      kLegacyMarkerPluginId,
-      deleteCorrectionDrafts: true,
-    ),
-  );
+  bloc.add(UninstallPluginsRequested([plugin], deleteCorrectionDrafts: true));
 }
 
 /// מחזיר את תוצאת הייבוא, או null כשבוטל או נכשל לפני שנכתב דבר.
