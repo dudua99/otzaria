@@ -12,3 +12,4 @@ done so far:
 - env ready (setup_linux_probe_env.sh), library v44 at ~/.cache/otzaria-real-library
 - static: new search engine otzaria_search (pure Dart) has no watcher -> tantivy 2 wakeups/s of btn-idle gone
 next: profile build of dev bcaafd11b running (/tmp/w/build.sh); then idle_probe.py (wip/fix-btn-idle measure/) with 15 restored tabs, phases launch:60,idle:600,hidden:300
+heartbeat: 2026-12-29T20:51:31Z (loop U10)
