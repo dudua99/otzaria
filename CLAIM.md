@@ -12,3 +12,4 @@ done so far:
 - run 52569317474: real WebView2 takes focus (GetFocus=Chrome_WidgetWin_0), but Ctrl+Shift+Tab via keybd_event does not switch even once, on dev AND branch (5/5). summary in wip/fix-8442c run2-summary.txt
 next: run with JS/Flutter key instrumentation (tmp branch pushed), find where the key stops
 heartbeat: 2026-12-29T17:17:48Z
+heartbeat: 2026-12-29T17:23:18Z (run 52573060034 instrumentation)
