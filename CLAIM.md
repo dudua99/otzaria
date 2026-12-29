@@ -352,3 +352,6 @@ test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | T3 2
 - Helping, changed on dev: ta8 semantic_data_panel_offline_test (#8239, new, 12 cases) kept; ta3 long_line_chunks_test (#8267, +4) kept — 31 pass.
 - Closed unmerged since 19:00Z: #7669 #8335 #8157 #8347 #8325 #8307. Freed only by #7669: ta1 simple_text_viewer_menu_entries_test (1 merge → NEW group test/audit-ta1e @ 0174a532e, prbody/ta1e-g-fix READY e656abc1f, needs qa-ta1e-g not T3), ta1 selected_text_copy_test kept, ta3 anchor_marker_display_contract_test kept; ta7 link_anchor_markers + commentary_print_markers claimed by T2 22:05Z. semantic_data_panel_folder_actions/paths (ta8 skip list) no longer exist on dev. Every other skipped file is still touched by an open PR (#6319 #6220 #6283 #8337 #3036 #8156 #8046 #8224).
 - Env note: native assets need libgtk-3-dev (apt) before the first test run.
+
+## RUN T1 29.12 (helping) — upstream/dev → cb4800b9e (#8027 notes screen full width)
+CLAIM T1 29.12 01:05Z: test/personal_notes/personal_notes_screen_test.dart (changed) — auditing now. Any change → NEW group test/audit-ta14e.
