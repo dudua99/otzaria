@@ -47,3 +47,4 @@ echo ALLDONE >> $OUT
 ```
 shard results so far are appended below as "shard: <dir> branch <counts> base <counts>".
 TABLE.tsv/BODY.md draft: not yet pushed (in prbody at finish).
+heartbeat: 2026-12-29T13:29:48Z (loop)
