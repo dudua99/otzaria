@@ -12,3 +12,4 @@ heartbeat: 2026-12-29T22:13:19Z
 - running: related suite branch vs base (detached, /tmp logs); real-app shots BEFORE build (harness local only: personal DOCX with w:highlight, drag selection, light+dark)
 next: AFTER shots, suite counts, verdict
 heartbeat: 2026-12-29T23:00:43Z shots harness working (BEFORE phase), suites at ~5200/5700
+heartbeat: 2026-12-29T23:11:22Z suites done: branch 5738 pass/9 skip, dev 5736/9; AFTER shots ok (0 yellow px selected vs 10838 on dev); rerunning BEFORE for clean log; next perf timing + push qa-shots + prbody
