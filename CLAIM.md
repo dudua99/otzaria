@@ -23,3 +23,4 @@ heartbeat: 2026-12-29T13:42:42Z (loop, full flutter test running: branch then ba
 heartbeat: 2026-12-29T13:57:46Z (loop, full flutter test running: branch then base, logs /tmp/t-*.log)
 heartbeat: 2026-12-29T14:12:49Z (loop, full flutter test running: branch then base, logs /tmp/t-*.log)
 heartbeat: 2026-12-29T14:27:52Z (loop, full flutter test running: branch then base, logs /tmp/t-*.log)
+done: prbody/split29a-fix 226abf8, branch refactor/split-a-2912 c9cb9daba (2026-12-29T14:30:09Z)
