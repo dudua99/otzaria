@@ -1,0 +1,9 @@
+HN	chars=10000	json_bytes=20171	jsonEncode_us=323	saveDraft_sync_us=603	saveDraft_total_us=1452	reopen_us=14824	hive_bytes=214008	restored=true
+HN	chars=50000	json_bytes=100171	jsonEncode_us=415	saveDraft_sync_us=924	saveDraft_total_us=2322	reopen_us=10477	hive_bytes=1064916	restored=true
+HN	chars=100000	json_bytes=200171	jsonEncode_us=735	saveDraft_sync_us=1507	saveDraft_total_us=3611	reopen_us=15399	hive_bytes=2128584	restored=false
+HN	chars=1000000	json_bytes=2000171	jsonEncode_us=15235	saveDraft_sync_us=12619	saveDraft_total_us=30196	reopen_us=127944	hive_bytes=21274044	restored=false
+HN	200x50K	worst_sync_us=5698	hive_bytes_open=3016803	hive_bytes_after_close=3016803	reopen_us=34311
+HL	chars=10000	paragraphs=false	open_us=635788	keystroke_median_us=59975	line_widgets=1
+HL	chars=10000	paragraphs=true	open_us=128841	keystroke_median_us=60359	line_widgets=46
+HL	chars=50000	paragraphs=false	open_us=104212	keystroke_median_us=43081	line_widgets=1
+HL	chars=50000	paragraphs=true	open_us=185395	keystroke_median_us=58774	line_widgets=227
