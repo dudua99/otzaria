@@ -7,3 +7,5 @@ next: full flutter test shards wip vs 26b643ca2, then autosquash branch refactor
 2026-12-29T19:14:51Z running: /tmp/w/shards.sh (flutter test -j 2 per top-level test entry) on wip/fix-split29b 87fffd2c2 and on 26b643ca2; re-run the same if interrupted. next: compare, autosquash to refactor/split-b-2912, split_check, prbody/split29b2-fix
 
 2026-12-29T19:22:10Z branch refactor/split-b-2912 @ 14d1b4fe3 pushed (autosquash of wip 87fffd2c2, identical tree, 18 commits, analyze clean at every commit). split_check: all 79 MISSING / 126 ADDED explained mechanically (static prefix, trailing comma, braces after wrap). merge-tree clean vs dev bcaafd11b, 0 new conflicts with 66 open PRs, none touches the 3 files. running: shards. next: compare shard SUMMARY, prbody/split29b2-fix (TABLE.tsv with new SHAs).
+
+2026-12-29T19:29:54Z heartbeat (loop, shards running)
