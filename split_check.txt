@@ -1,0 +1,170 @@
+
+MISSING code: 57
+  x1 if (face != null) yield MapEntry(_faceKey(path, index), face);
+  x1 final builders = <String, _FamilyAccumulator>{};
+  x1 final allBuilders = <String, _FamilyAccumulator>{};
+  x1 final sourcePath = _splitFaceKey(face.key).path;
+  x2 () => _FamilyAccumulator(family),
+  x1 allAcc.addDescription(_sfntScripts(bytes), info.monospace);
+  x1 if (!_sfntSupportsHebrew(bytes) || !_sfntMapsSpace(bytes)) continue;
+  x1 category: _sfntCategory(bytes),
+  x1 supportsTaamim: _sfntSupportsTaamim(bytes),
+  x1 static bool _sfntSupportsHebrew(Uint8List data) => _sfntCoversAny(
+  x1 static Set<String> _sfntScripts(Uint8List data) {
+  x1 _sfntCoversAny(data, (start, end) {
+  x1 static const List<({String name, int start, int end})> _scriptRanges = [
+  x1 static bool _sfntSupportsTaamim(Uint8List data) => _sfntCoversAny(
+  x1 static bool _sfntMapsSpace(Uint8List data) => _sfntCoversAny(
+  x1 static bool _sfntCoversAny(
+  x1 if (_sfntCoversAny(data, overlaps, fontOffset, codePoint)) {
+  x1 final encDirSize =
+  x1 encodingRecordsOffset + cmapNumTables * encodingRecordSize;
+  x1 static FontCategory _sfntCategory(Uint8List data, [int base = 0]) {
+  x1 final cat = _sfntCategory(data, fontOffset);
+  x1 return bytes != null && _sfntMapsSpace(bytes) ? bytes : null;
+  x1 !_sfntMapsSpace(bytes)) {
+  x1 static bool _isBoldSibling(_FontFaceInfo regular, _FontFaceInfo candidate) {
+  x1 static _FontFaceInfo? _sfntFaceInfo(Uint8List data) {
+  x1 return _FontFaceInfo(
+  x1 _sfntSupportsHebrew(data);
+  x1 _sfntSupportsTaamim(data);
+  x1 static FontCategory debugSfntCategory(Uint8List data) => _sfntCategory(data);
+  x1 String _faceKey(String path, int index) => '$path$_faceKeySeparator$index';
+  x1 ({String path, int? index}) _splitFaceKey(String key) {
+  x1 class _FontFaceInfo {
+  x1 const _FontFaceInfo({
+  x1 class _FamilyAccumulator {
+  x1 _FamilyAccumulator(this.family);
+  x1 required _FontFaceInfo info,
+  x1 final regular = _splitFaceKey(_regularPath ?? _boldPath!);
+  x1 final bold = boldKey == null ? null : _splitFaceKey(boldKey);
+  x1 CalendarTimeEntry? _pairedEntry(
+  x1 final paired = _pairedEntry(def, visible[j], dailyTimes);
+  x1 Widget card(CalendarTimeEntry entry, _ZmanRowLayout layout) =>
+  x1 _ZmanCard(
+  x1 final layout = _ZmanRowLayout.of(
+  x3 _runZmanAlertOp(
+  x1 void _runZmanAlertOp(Future<void> future) {
+  x1 class _ZmanRowLayout {
+  x1 const _ZmanRowLayout({
+  x1 factory _ZmanRowLayout.of(
+  x1 return _ZmanRowLayout(
+  x1 (e) => _ZmanCard._segmentsOf(e).any((s) => s.label.isNotEmpty),
+  x1 class _ZmanCard extends StatelessWidget {
+  x1 final _ZmanRowLayout layout;
+  x1 const _ZmanCard({
+  x1 _runZmanAlertOp(cubit.cancelZmanAlertPreference(timeId: option.id));
+
+MISSING imports/comments/brackets: 3
+  x1 /// התווית נבנית כ-"<כותרת> <שעה>" (`_pairedEntry`); מפרקים ברווח האחרון.
+  x1 // `_pairedEntry` בונה את alertOptions באותו סדר ובאותה נוכחות כמו
+  x1 // כותרת ממורכזת כמו ב-_ZmanCard
+
+ADDED code: 61
+  x1 ) {
+  x1 if (face != null) yield MapEntry(systemFontFaceKey(path, index), face);
+  x1 final builders = <String, SystemFontFamilyAccumulator>{};
+  x1 final allBuilders = <String, SystemFontFamilyAccumulator>{};
+  x1 final sourcePath = splitSystemFontFaceKey(face.key).path;
+  x2 () => SystemFontFamilyAccumulator(family),
+  x1 allAcc.addDescription(sfntScripts(bytes), info.monospace);
+  x1 if (!sfntSupportsHebrew(bytes) || !sfntMapsSpace(bytes)) continue;
+  x1 category: sfntCategory(bytes),
+  x1 supportsTaamim: sfntSupportsTaamim(bytes),
+  x1 return bytes != null && sfntMapsSpace(bytes) ? bytes : null;
+  x1 !sfntMapsSpace(bytes)) {
+  x1 static bool _isBoldSibling(
+  x1 SystemFontFaceStyle regular,
+  x1 SystemFontFaceStyle candidate,
+  x1 static SystemFontFaceStyle? _sfntFaceInfo(Uint8List data) {
+  x1 return SystemFontFaceStyle(
+  x1 sfntSupportsHebrew(data);
+  x1 sfntSupportsTaamim(data);
+  x1 static FontCategory debugSfntCategory(Uint8List data) => sfntCategory(data);
+  x1 bool sfntSupportsHebrew(Uint8List data) => sfntCoversAny(
+  x1 Set<String> sfntScripts(Uint8List data) {
+  x1 sfntCoversAny(data, (start, end) {
+  x1 const List<({String name, int start, int end})> _scriptRanges = [
+  x1 bool sfntSupportsTaamim(Uint8List data) => sfntCoversAny(
+  x1 bool sfntMapsSpace(Uint8List data) => sfntCoversAny(
+  x1 bool sfntCoversAny(
+  x1 if (sfntCoversAny(data, overlaps, fontOffset, codePoint)) {
+  x1 final encDirSize = encodingRecordsOffset + cmapNumTables * encodingRecordSize;
+  x1 FontCategory sfntCategory(Uint8List data, [int base = 0]) {
+  x1 final cat = sfntCategory(data, fontOffset);
+  x1 String systemFontFaceKey(String path, int index) =>
+  x1 '$path$_faceKeySeparator$index';
+  x1 ({String path, int? index}) splitSystemFontFaceKey(String key) {
+  x1 class SystemFontFaceStyle {
+  x1 const SystemFontFaceStyle({
+  x1 class SystemFontFamilyAccumulator {
+  x1 SystemFontFamilyAccumulator(this.family);
+  x1 required SystemFontFaceStyle info,
+  x1 final regular = splitSystemFontFaceKey(_regularPath ?? _boldPath!);
+  x1 final bold = boldKey == null ? null : splitSystemFontFaceKey(boldKey);
+  x1 CalendarTimeEntry? pairedCalendarTimeEntry(
+  x1 as zmanim_helpers;
+  x1 super.key,
+  x1 final paired = pairedCalendarTimeEntry(def, visible[j], dailyTimes);
+  x1 Widget card(CalendarTimeEntry entry, ZmanRowLayout layout) => ZmanCard(
+  x1 final layout = ZmanRowLayout.of(
+  x3 runZmanAlertOp(
+  x1 void runZmanAlertOp(Future<void> future) {
+  x1 class ZmanRowLayout {
+  x1 const ZmanRowLayout({
+  x1 factory ZmanRowLayout.of(
+  x1 return ZmanRowLayout(
+  x1 (e) => ZmanCard._segmentsOf(e).any((s) => s.label.isNotEmpty),
+  x1 class ZmanCard extends StatelessWidget {
+  x1 final ZmanRowLayout layout;
+  x1 const ZmanCard({
+  x1 runZmanAlertOp(cubit.cancelZmanAlertPreference(timeId: option.id));
+
+ADDED imports/parts/extensions/comments/brackets: 28
+  x1 import 'dart:typed_data';
+  x1 import 'package:flutter/material.dart';
+  x1 import 'package:otzaria/utils/file/sfnt_bytes.dart';
+  x1 import 'package:otzaria/utils/file/system_font_locator.dart';
+  x3 import 'package:otzaria/theme/font_models.dart';
+  x1 import 'package:otzaria/theme/sfnt_font_coverage.dart';
+  x1 import 'package:otzaria/theme/system_font_family_accumulator.dart';
+  x1 export 'package:otzaria/theme/font_models.dart';
+  x1 import 'package:otzaria/tools/calendar/models/zman_definition.dart';
+  x1 import 'dart:async';
+  x1 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+  x1 import 'package:flutter_bloc/flutter_bloc.dart';
+  x1 import 'package:otzaria/core/messages/tools_messages.dart';
+  x1 import 'package:otzaria/core/ui_snack.dart';
+  x1 import 'package:otzaria/theme/theme_exports.dart';
+  x1 import 'package:otzaria/tools/calendar/bloc/calendar_cubit.dart';
+  x1 import 'package:otzaria/tools/calendar/helpers/zmanim_helpers.dart'
+  x1 import 'package:otzaria/tools/calendar/dialogs/calendar_zman_alert_dialog.dart';
+  x1 import 'package:otzaria/widgets/widgets_exports.dart';
+  x2 import 'package:otzaria/tools/calendar/widgets/calendar_time_entry.dart';
+  x1 import 'package:otzaria/tools/calendar/widgets/zman_card.dart';
+  x1 export 'package:otzaria/tools/calendar/widgets/calendar_time_entry.dart';
+  x1 // כותרת ממורכזת כמו ב-ZmanCard
+  x1 /// התווית נבנית כ-"<כותרת> <שעה>" (`pairedCalendarTimeEntry`); מפרקים ברווח האחרון.
+  x1 // `pairedCalendarTimeEntry` בונה את alertOptions באותו סדר ובאותה נוכחות כמו
+
+RUNS
+  lib/theme/font_models.dart: 114 lines, 3 blocks
+  lib/theme/sfnt_font_coverage.dart: 296 lines, 23 blocks
+  lib/theme/system_font_family_accumulator.dart: 107 lines, 21 blocks
+  lib/tools/calendar/widgets/calendar_time_entry.dart: 114 lines, 3 blocks
+  lib/tools/calendar/widgets/zman_card.dart: 536 lines, 28 blocks
+
+NAMES top-level: 23 -> 30
+  gone: ['_FamilyAccumulator', '_FontFaceInfo', '_ZmanCard', '_ZmanRowLayout', '_pairedEntry', '_runZmanAlertOp']
+  new: ['SystemFontFaceStyle', 'SystemFontFamilyAccumulator', 'ZmanCard', 'ZmanRowLayout', 'pairedCalendarTimeEntry', 'runZmanAlertOp', 'sfntCategory', 'sfntCoversAny', 'sfntMapsSpace', 'sfntScripts', 'sfntSupportsHebrew', 'sfntSupportsTaamim', 'systemFontFaceKey']
+
+SIZES
+  lib/theme/app_fonts.dart: 1632 -> 1130
+  lib/theme/font_models.dart: 0 -> 114
+  lib/theme/sfnt_font_coverage.dart: 0 -> 296
+  lib/theme/system_font_family_accumulator.dart: 0 -> 107
+  lib/tools/calendar/widgets/calendar_time_entry.dart: 0 -> 114
+  lib/tools/calendar/widgets/calendar_times_panel.dart: 1387 -> 757
+  lib/tools/calendar/widgets/zman_card.dart: 0 -> 536
+
+RESULT: CHECK: something is missing

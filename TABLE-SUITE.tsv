@@ -1,0 +1,64 @@
+תיקייה	ענף	כשלים בענף	בסיס 26b643ca2	כשלים בבסיס
+test/android_update	+40	fail:0#d41d8cd9	+40	fail:0#d41d8cd9
+test/app_report	+559	fail:0#d41d8cd9	+559	fail:0#d41d8cd9
+test/app_scope	+37	fail:0#d41d8cd9	+37	fail:0#d41d8cd9
+test/attached_libraries	+490 ~13	fail:0#d41d8cd9	+490 ~13	fail:0#d41d8cd9
+test/book_aliases	+34	fail:0#d41d8cd9	+34	fail:0#d41d8cd9
+test/book_common	+593	fail:0#d41d8cd9	+593	fail:0#d41d8cd9
+test/book_protection	+43	fail:0#d41d8cd9	+43	fail:0#d41d8cd9
+test/bookmarks	+140 ~1	fail:0#d41d8cd9	+140 ~1	fail:0#d41d8cd9
+test/ci	+17	fail:0#d41d8cd9	+17	fail:0#d41d8cd9
+test/core	+1541 ~10 -2	fail:2#a871ca76	+1541 ~10 -2	fail:2#a871ca76
+test/data	+290 ~1	fail:0#d41d8cd9	+290 ~1	fail:0#d41d8cd9
+test/data_providers	+629 ~2	fail:0#d41d8cd9	+629 ~2	fail:0#d41d8cd9
+test/dependencies	+1	fail:0#d41d8cd9	+1	fail:0#d41d8cd9
+test/design_system	+2543	fail:0#d41d8cd9	+2543	fail:0#d41d8cd9
+test/divine_names	+58	fail:0#d41d8cd9	+58	fail:0#d41d8cd9
+test/empty_library	+252 -1	fail:1#48ad6d2e	+252 -1	fail:1#48ad6d2e
+test/external_catalog	+63	fail:0#d41d8cd9	+63	fail:0#d41d8cd9
+test/find_ref	+1377 ~6	fail:0#d41d8cd9	+1377 ~6	fail:0#d41d8cd9
+test/fixtures	no tests
+test/goldens	+1 ~33	fail:0#d41d8cd9	+1 ~33	fail:0#d41d8cd9
+test/helpers	+7	fail:0#d41d8cd9	+7	fail:0#d41d8cd9
+test/history	+195	fail:0#d41d8cd9	+195	fail:0#d41d8cd9
+test/indexing	+554	fail:0#d41d8cd9	+554	fail:0#d41d8cd9
+test/installer	+450 ~130 -3	fail:3#c1513f86	+450 ~130 -3	fail:3#c1513f86
+test/library	+453	fail:0#d41d8cd9	+453	fail:0#d41d8cd9
+test/library_update	+797 ~4 -4	fail:4#8ad8bec2	+797 ~4 -4	fail:4#8ad8bec2
+test/macos	+3 ~1	fail:0#d41d8cd9	+3 ~1	fail:0#d41d8cd9
+test/migration	+381 ~2 -3	fail:3#5a284101	+381 ~2 -3	fail:3#5a284101
+test/models	+172	fail:0#d41d8cd9	+172	fail:0#d41d8cd9
+test/navigation	+830 -1	fail:1#d7da02da	+830 -1	fail:1#d7da02da
+test/pdf_book	+1315	fail:0#d41d8cd9	+1315	fail:0#d41d8cd9
+test/perf	+12	fail:0#d41d8cd9	+12	fail:0#d41d8cd9
+test/personal_notes	+1005 ~2	fail:0#d41d8cd9	+1005 ~2	fail:0#d41d8cd9
+test/plugins	+5257 ~17 -1	fail:1#6313aa68	+5257 ~17 -1	fail:1#6313aa68
+test/printing	+469	fail:0#d41d8cd9	+469	fail:0#d41d8cd9
+test/release	+307 ~15 -1	fail:1#f65ad572	+307 ~15 -1	fail:1#f65ad572
+test/reports	+157	fail:0#d41d8cd9	+157	fail:0#d41d8cd9
+test/search	+1793 ~5 -2	fail:2#6258f17f	+1793 ~5 -2	fail:2#6258f17f
+test/search_feedback	+140	fail:0#d41d8cd9	+140	fail:0#d41d8cd9
+test/semantic_search	+881 ~13 -1	fail:1#dd4812df	+881 ~13 -1	fail:1#dd4812df
+test/services	+206 ~18	fail:0#d41d8cd9	+206 ~18	fail:0#d41d8cd9
+test/settings	+1425 ~2 -2	fail:2#d7d9b466	+1425 ~2 -2	fail:2#d7d9b466
+test/shamor_zachor	+222	fail:0#d41d8cd9	+222	fail:0#d41d8cd9
+test/shortcuts	+353	fail:0#d41d8cd9	+353	fail:0#d41d8cd9
+test/support	+0 ~6	fail:0#d41d8cd9	+0 ~6	fail:0#d41d8cd9
+test/tabs	+1034	fail:0#d41d8cd9	+1034	fail:0#d41d8cd9
+test/test_helpers	no tests (only helpers)
+test/windows	no tests
+test/text_book	+4186 ~1	fail:0#d41d8cd9	+4186 ~1	fail:0#d41d8cd9
+test/text_display	+93	fail:0#d41d8cd9	+93	fail:0#d41d8cd9
+test/theme	+285	fail:0#d41d8cd9	+285	fail:0#d41d8cd9
+test/tool	+608 ~2	fail:0#d41d8cd9	+608 ~2	fail:0#d41d8cd9
+test/tools	+2057 ~19	fail:0#d41d8cd9	+2057 ~19	fail:0#d41d8cd9
+test/tour	+95	fail:0#d41d8cd9	+95	fail:0#d41d8cd9
+test/tzurat_hadaf	+673 ~8	fail:0#d41d8cd9	+673 ~8	fail:0#d41d8cd9
+test/unit	+74	fail:0#d41d8cd9	+74	fail:0#d41d8cd9
+test/update	+601 ~5 -1	fail:1#af2371b2	+601 ~5 -1	fail:1#af2371b2
+test/user_content_import	+282	fail:0#d41d8cd9	+282	fail:0#d41d8cd9
+test/utils	+2640 ~46	fail:0#d41d8cd9	+2640 ~46	fail:0#d41d8cd9
+test/widgets	+2507	fail:0#d41d8cd9	+2507	fail:0#d41d8cd9
+test/work_status	+31	fail:0#d41d8cd9	+31	fail:0#d41d8cd9
+test/workspaces	+102	fail:0#d41d8cd9	+102	fail:0#d41d8cd9
+test/ROOT	+9	fail:0#d41d8cd9	+9	fail:0#d41d8cd9
