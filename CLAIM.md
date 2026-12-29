@@ -2,3 +2,9 @@ claim: fix-split29d2
 worker: 99-U7 (routine otzaria worker 99-U7)
 started: 2026-12-29T19:11:15Z
 instructions: notes/round29.md (split29 rules) + claim/fix-split29d + wip/fix-split29d
+---
+2026-12-29T19:12:09Z
+continues: claim/fix-split29d b90c24368 (same routine 99-U7, earlier run interrupted 14:39Z)
+wip: wip/fix-split29d 9c1813b56 (unchanged; merge-tree with upstream/dev bcaafd11b clean, dev moved by 1 commit only)
+running: shards.sh (script in claim/fix-split29d) branch /home/user/sb vs base 26b643ca2, remaining shards from test/plugins on; results in /tmp/w/sh/out.tsv, appended here as they come
+next: finish shards, Xvfb proof 5, prbody/split29d2-fix
