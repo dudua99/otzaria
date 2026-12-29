@@ -8,3 +8,4 @@ next: tests branch vs base
 heartbeat: 2026-12-29T06:07:21Z
 done so far: fail-on-base proven (2 new tests fail on 2f553ff46, pass on f7ae3a180)
 running: related suites (/tmp/rel.txt) branch+base: flutter test -j 1 $(cat /tmp/rel.txt)
+done: prbody/8412-qa 41be496
