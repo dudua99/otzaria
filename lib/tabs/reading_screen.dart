@@ -24,7 +24,7 @@ import 'package:otzaria/personal_notes/bloc/personal_notes_bloc.dart';
 import 'package:otzaria/plugins/services/plugin_runtime_dispatcher.dart';
 import 'package:otzaria/plugins/services/plugin_text_reader_registry.dart';
 import 'package:otzaria/plugins/services/plugin_webview_focus.dart'
-    show returnKeyboardFromHiddenPluginWebView;
+    show appIsActiveNow, returnKeyboardFromHiddenPluginWebView;
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
 import 'package:otzaria/tabs/bloc/tabs_state.dart';
@@ -110,6 +110,10 @@ class ReadingScreenState extends State<ReadingScreen>
   ({OpenedTab tab, OpenedTab? pane})? _pendingTabFocus;
   bool _tabFocusScheduled = false;
   bool _viewBlurred = false;
+
+  /// התצוגה איבדה פוקוס כשתוסף היה מוצג: הפוקוס עבר ל-WebView בתוך החלון,
+  /// ולא לחלון אחר. מעבר לטאב שאינו תוסף צריך להחזיר אותו ל-Flutter (#8442).
+  bool _blurredByPlugin = false;
 
   /// מדכא את [_syncPageController] בזמן החלקה והתיישבות, כדי
   /// ש-jumpToPage של הסנכרון לא יקפיץ את התצוגה באמצע.
@@ -306,6 +310,10 @@ class ReadingScreenState extends State<ReadingScreen>
   void didChangeViewFocus(ViewFocusEvent event) {
     if (event.viewId != _viewId) return;
     _viewBlurred = event.state == ViewFocusState.unfocused;
+    _blurredByPlugin =
+        _viewBlurred &&
+        (_blurredByPlugin ||
+            paneShowsPlugin(context.read<TabsBloc>().state.activePane));
     if (!_viewBlurred) _scheduleTabContentFocus();
   }
 
@@ -549,6 +557,13 @@ class ReadingScreenState extends State<ReadingScreen>
               !identical(previous.currentTab, current.currentTab),
           listener: (context, state) {
             _rememberContentFocusOnTabChange(state);
+            // ב-Windows הפוקוס הנייטיבי נשאר ב-WebView המוסתר, ורק בקשת פוקוס
+            // של Flutter מחזירה אותו לחלון; אחרת המקשים אובדים עד לחיצה.
+            if (_blurredByPlugin &&
+                appIsActiveNow() &&
+                !paneShowsPlugin(state.activePane)) {
+              _viewBlurred = _blurredByPlugin = false;
+            }
             _requestTabContentFocus(state);
           },
         ),
