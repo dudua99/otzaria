@@ -2,7 +2,7 @@
 ב-#8458 הדגימה היחידה הראתה את ה-thread הראשי ממתין 13.6 שניות, בלי CPU, בתוך `NtUserMessageCall` ← `RealDefWindowProcW` ← `uxtheme OnDwpSysCommand` ← `DefWindowProcW` ← ה-window proc שלנו, כלומר בזמן טיפול ב-`WM_SYSCOMMAND` (מזעור/שחזור/הגדלה/הזזה/תפריט). רשומת התקיעה לא אומרת איזו פקודה רצה, וגם לא למי ה-UI ממתין, ולכן אי אפשר לדעת מה גרם לה.
 
 ## מה נבדק על Windows אמיתי
-הבדיקה רצה על windows-2025 ב-workflow זמני (הענפים כבר נמחקו). קראתי ל-`DefWindowProc(WM_SYSCOMMAND)` מה-thread הראשי בזמן שחלון אחר, שמחובר לחלון הראשי, לא שולף הודעות 10 שניות:
+הבדיקה רצה על windows-2025 ב-workflow זמני . קראתי ל-`DefWindowProc(WM_SYSCOMMAND)` מה-thread הראשי בזמן שחלון אחר, שמחובר לחלון הראשי, לא שולף הודעות 10 שניות:
 
 | חלון מחובר שאינו שולף | SC_MINIMIZE | SC_MAXIMIZE | SC_RESTORE (מהגדלה) |
 |---|---|---|---|

@@ -2,7 +2,7 @@ READY
 אבחון בלבד (שלב 3 ב-notes/crash29.md), Refs #8458: מקרה בקוד שלנו לא הוכח.
 ענף: fix/syscommand-hang-diag-8458 @ 8c8ada219, מבוסס על upstream/dev 26b643ca2, 2 קומיטים (בדיקה ואז תיקון).
 כותרת ה-PR: תיקון issue #8458 — רשומת תקיעה מציינת פקודת מערכת ושרשרת המתנה
-מה הוכח ב-windows-2025 (workflow זמני; הענפים tmp/probe8458-* נמחקו; המקור והתוצאות ב-wip/fix-hang8458):
+מה הוכח ב-windows-2025 (workflow זמני; המקור והתוצאות ב-wip/fix-hang8458. ⚠️ הענפים tmp/probe8458-1..4 לא נמחקו: ה-proxy חוסם מחיקת ענפים (git push --delete ו-API). צריך למחוק אותם מקומית):
 - popup בבעלות החלון הראשי, שה-thread שלו (מתהליך אחר או מאותו תהליך) אינו שולף הודעות, חוסם את SC_MINIMIZE, SC_MAXIMIZE ו-SC_RESTORE (מהגדלה) לכל משך התקיעה, עם ה-stack של הדיווח, ו-IsHungAppWindow מחזיר TRUE. WS_CHILD מתהליך אחר אינו חוסם.
 - WebView2 158 לא חסם אף פקודה. נבדק במצב חלון ובמצב composition, עם השהיה של הדפדפן, של ה-GPU, של ה-renderer ושל כולם יחד, עם renderer עסוק, ועם תפריט הקשר, select ו-tooltip פתוחים (אלה שייכים לחלון של הדפדפן ולא לחלון שלנו). ההשערה לא אומתה.
 - ב-runner אין חלון בבעלות החלון הראשי ב-thread אחר.
