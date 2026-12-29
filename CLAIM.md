@@ -10,3 +10,5 @@ what: independent QA of prbody/hang-sem-fix (QA.md + notes/hang29.md)
 2026-12-29T18:16:59Z wip: wip/qa-hang-sem 07c0c5bef (test e4cbc7f1f + fix for page-shape twin). running: flutter test -j 2 test/tabs test/navigation test/text_book test/pdf_book test/widgets test/shortcuts test/tzurat_hadaf on branch (otzaria) and dev (../base), logs /tmp/w/suite-*.log. next: compare counts, merge-tree vs open PRs, push to fix branch, prbody/hang-sem-qa.
 
 2026-12-29T18:28:39Z wip: wip/qa-hang-sem 2ecbd232b. done: page-shape twin fixed (e4cbc7f1f test, 07c0c5bef fix); found regression of 7cbdd580e: book that loads under a dialog no longer gets focus on close (88cd2a597 test fails on branch, passes on dev; 2ecbd232b fix). merge-tree: no new conflicts with 66 open PRs. running: suites branch+dev (same dirs), logs /tmp/w/suite-*.log. next: counts, ui_lint, push to fix/dialog-rebuilds-background-tabs-8418, prbody/hang-sem-qa.
+
+2026-12-29T18:32:02Z heartbeat (loop, suites running)
