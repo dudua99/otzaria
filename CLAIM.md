@@ -11,3 +11,4 @@ done so far:
 next: related suites branch vs dev (test/widgets/smart_text test/text_book test/tzurat_hadaf + importers of selection_fill_text), merge-tree vs open PRs (#7669), real shots per notes/linuxshots/SHOTS.md (docx personal book with Word highlight, select text, before/after) -> qa-shots/selmark8484-real, then branch fix/selection-over-book-background-8484 + prbody/selmark8484-fix
 heartbeat: 2026-12-29T20:32:55Z
 heartbeat: 2026-12-29T20:43:59Z final branch fix/selection-over-book-background-8484 @ 7814cd4ae (test c95be3a32 + fix; tree == wip); merge-tree clean with #7669 after keeping the text setter as on dev; related suites running (test/widgets/smart_text test/text_book test/tzurat_hadaf + 16 importers) branch vs dev
+done: prbody/selmark8484-fix 7ffb7b6; branch fix/selection-over-book-background-8484 @ 4c44674d4 (READY, REAL SHOTS NEEDED) 2026-12-29T20:59:52Z
