@@ -8,3 +8,7 @@ next: read run logs (gh api repos/dudua99/otzaria/actions/runs?branch=tmp/qa8442
 heartbeat: 2026-12-29T16:39:40Z
 heartbeat: 2026-12-29T16:53:32Z (run 52565969513 branch step running)
 heartbeat: 2026-12-29T17:04:19Z (run 52569317474)
+done so far:
+- run 52569317474: real WebView2 takes focus (GetFocus=Chrome_WidgetWin_0), but Ctrl+Shift+Tab via keybd_event does not switch even once, on dev AND branch (5/5). summary in wip/fix-8442c run2-summary.txt
+next: run with JS/Flutter key instrumentation (tmp branch pushed), find where the key stops
+heartbeat: 2026-12-29T17:17:48Z
