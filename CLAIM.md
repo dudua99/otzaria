@@ -7,3 +7,4 @@ conflict: #3036 rewrites same lines; non-conflicting variant would break compile
 running: new test on base (slow, maybe a hang on dev)
 next: related 145 files branch vs base, resolution merge with refs/pr/3036 + tests, prbody
 heartbeat: 2026-12-29T23:22:29Z
+done: prbody/notes8488-qa 2026-12-29T23:37:52Z (branch head fc874c0c2)
