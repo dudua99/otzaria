@@ -1,0 +1,126 @@
+name: tmp split29e2 smoke
+on:
+  push:
+    branches: ['tmp/split29e2-smoke-*']
+jobs:
+  smoke:
+    name: smoke ${{ matrix.side }}
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [dev, branch]
+    runs-on: ubuntu-26.04
+    # ה-SDK של WPE נבנה ומופץ עבור Debian Bookworm. זהה את סביבת הבנייה
+    # לבדיקת ההפצה: על Ubuntu 24.04 ה-try_compile של WPEPlatform נכשל אף
+    # שה-PC modules נמצאים, ולכן אינו מייצג build נתמך של המוצר.
+    container:
+      image: debian:bookworm-slim
+    timeout-minutes: 55
+    defaults:
+      run:
+        shell: bash
+    env:
+      RUSTUP_HOME: ${{ github.workspace }}/.rustup
+      CARGO_HOME: ${{ github.workspace }}/.cargo
+      WPE_SDK: /opt/wpe-sdk
+      PKG_CONFIG_PATH: /opt/wpe-sdk/lib/pkgconfig
+      LD_LIBRARY_PATH: /opt/wpe-sdk/lib
+      LIBRARY_PATH: /opt/wpe-sdk/lib
+      # התוסף jni מפעיל FindJNI בזמן CMake; בקונטיינר אין JAVA_HOME ברירת מחדל.
+      JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+      # Flutter בוחר clang++ עבור Linux. Clang 14 של Bookworm אינו מכיר
+      # דגל אזהרה אופציונלי של nlohmann/json, לכן רק diagnostic זה אינו -Werror.
+      CC: clang
+      CXX: clang++
+      CFLAGS: -Wno-error=unknown-warning-option
+      CXXFLAGS: -Wno-error=unknown-warning-option
+
+    steps:
+      # הפעולה חייבת לרוץ לפני checkout: הקונטיינר המינימלי לא כולל git,
+      # curl, unzip או zstd, הנדרשים ל-actions ול-SDK.
+      - name: Prepare Linux build container
+        run: |
+          set -euo pipefail
+          apt-get update -y
+          apt-get install -y ca-certificates curl git jq unzip xz-utils zstd
+          # ה-Flutter SDK מוזרק מה-runner בבעלות משתמש אחר. זהו קונטיינר
+          # חד-פעמי של CI, וכל עץ git בו מגיע מה-workflow עצמו.
+          git config --global --add safe.directory '*'
+
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ matrix.side == 'dev' && '26b643ca2044f5a1fde9e79670010d0fef982034' || '8f0b5642a492c62ff6a6eeef1f63f5928a773dba' }}
+      - name: Get smoke test
+        uses: actions/checkout@v7.0.1
+        with:
+          path: smokesrc
+
+      - name: Setup Flutter
+        uses: ./.github/actions/setup-flutter
+        with:
+          # ה-cache של הקונטיינר נשמר על ענף הבסיס ב-warm_flutter_cache.yml.
+          flutter-version: 3.50.1
+
+      - name: Install Linux build dependencies
+        run: |
+          set -euo pipefail
+          apt-get update -y
+          apt-get install -y build-essential clang-14 cmake \
+            libblkid1 libcurl4-openssl-dev libglib2.0-dev libgtk-3-dev \
+            liblzma5 liblzma-dev libsecret-1-dev libsoup-3.0-dev \
+            libwebkit2gtk-4.1-dev libxkbcommon-dev ninja-build \
+            openjdk-17-jdk-headless pkg-config xvfb xauth
+          update-alternatives --install /usr/bin/clang clang /usr/bin/clang-14 100
+          update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-14 100
+
+      # Bookworm-slim has no rustup. Unpublished crate hashes fall back to
+      # building the Git-pinned engine from source in its build hook.
+      - name: Install Rust for native source fallback
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify native Rust toolchain
+        run: |
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          rustc -Vv
+          cargo -V
+          rustup show
+
+      - name: Download prebuilt WPE runtime SDK
+        env:
+          WPE_RUNTIME_SHA256: ca7e706c0ec2f66623fede2c369e3e13339448843e125f2ccd1553f4a3c4bcaf
+          WPE_RUNTIME_VERSION: 2.48.7
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset="wpe-runtime-${WPE_RUNTIME_VERSION}-linux-x86_64.tar.zst"
+          bash tool/ci/download_verified_wpe_sdk.sh \
+            x86_64 "$WPE_RUNTIME_VERSION" "$WPE_RUNTIME_SHA256" "/tmp/$asset"
+          mkdir -p /opt
+          tar -C /opt -I zstd -xf "/tmp/$asset"
+          test -f "$WPE_SDK/lib/pkgconfig/wpe-webkit-2.0.pc"
+          pkg-config --print-errors --exists \
+            wpe-webkit-2.0 wpe-platform-2.0 wpe-platform-headless-2.0 wpe-1.0
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Search engine from source (pinned commit)
+        uses: ./.github/actions/seforim-engine-from-source
+
+      - name: Prepare verified native build dependencies
+        run: |
+          python3 -m unittest tool.ci.test_prepare_native_build_dependencies -v
+          python3 tool/ci/prepare_native_build_dependencies.py --platform linux --arch x64
+
+      - name: Smoke under Xvfb
+        run: |
+          set +e
+          apt-get install -y xvfb xauth dbus-x11 >/dev/null
+          cp smokesrc/smoke/smoke_split29e_test.dart integration_test/
+          git log -1 --format='SHA %H'
+          timeout 40m xvfb-run -a -s '-screen 0 1400x900x24' flutter test integration_test/smoke_split29e_test.dart -d linux > smoke.txt 2>&1
+          echo "EXIT $?"
+          grep -E 'SMOKE|FLUTTER ERROR|All tests|Some tests|EXCEPTION' smoke.txt | head -60
+          tail -25 smoke.txt
+
