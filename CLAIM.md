@@ -8,3 +8,4 @@ next: decide: title-scan index (base work 70%) or report PARTIAL
 heartbeat: 2026-12-29T21:14:38Z (loop)
 2026-12-29T21:23:41Z progress: branch perf/find-2912 @ 16cebc5c4c (count test 534fc5731 + filter 16cebc5c4). AOT A/B -5.0..-5.5%, identical results. AOT profile attribution in wip. running test/find_ref branch+base
 next: TABLE.tsv + prbody (PARTIAL, below 20%)
+2026-12-29T21:28:55Z done: prbody/perf29-find-fix 5f692b570 (NOT READY / PARTIAL: -5% AOT, below 20%; branch perf/find-2912 @ 16cebc5c4)
