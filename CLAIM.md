@@ -7,3 +7,4 @@ done so far:
 - test/app_report/view/app_report_capture_host_test.dart: 3 fail on dev, 5/5 pass on branch
 next: run test/app_report on branch + base, analyze, ui_lint, real shots per SHOTS.md (visual? behavior only), write prbody/shot8453-fix
 heartbeat: 2026-12-29T15:32:21Z
+done: prbody/shot8453-fix b01d59769 (2026-12-29T15:40:27Z)
