@@ -8,3 +8,4 @@ done so far: code review of routes; format commit check (dev file fails dart for
 running: 126 related test files branch vs dev (/tmp/r_*.log)
 next: conflicts, verdict
 heartbeat: 2026-12-29T23:28:42Z suites ~900/1950; conflicts vs 72 open PRs: none new
+done: prbody/report8494-qa 42abd4d6e4b809b9fb12e437c693d61d3755e8e1 2026-12-29T23:37:01Z
