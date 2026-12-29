@@ -3,6 +3,8 @@
 
 **ORDER (owner, 26.12, account 00): units 1 AND 2 are the first free rows of QUEUE.md without a fresh claim (the 26.12 rows at the top) — this overrides 2.0 and 2a for units 1 and 2. Unit 3: the normal order (resume stale claims, QA backlog, queue) — that is where the speed (btn-*) work continues. Never take btn-click300e.**
 
+**ROUND 29 (owner, 29.12.2026): the rows `split29*` and `perf29*` are REGULAR work for every worker, and so is their QA (`prbody/split29*-fix`, `prbody/perf29*-fix`). notes/round29.md wins over FIX.md and round24.md where they differ (splitting files is allowed there). Order: issue rows first, then these. A split29/perf29 unit is a big unit: one per run.**
+
 **NO WORK on Otzaria/otzaria_search_engine (maintainer Y-PLONI, 25.12: the repo is being archived, no new PRs there). An item whose fix needs a change in that repo -> NOT READY with that reason.**
 
 **ISSUES FIRST (owner, 16.12.2026: "focus now on the issues, not on the tests"):** regular workers (00-A, 00-C, 00-D, U1–U10) take ONLY issue work: fix items, QA of issue fixes (`qa-<N>`), shots, reworks. Skip EVERY test-audit item — `ta*` fixes AND the QA of `prbody/ta*-fix` results (step 2a / notes/testaudit.md section 4). Test work is done only by the three test workers T1–T3 (notes/testaudit.md, section "T WORKERS"). If no issue item is free, finish immediately.
