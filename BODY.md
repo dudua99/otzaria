@@ -3,7 +3,7 @@
 ## מה השתנה
 קובץ אחד: `test/utils/file/download_space_test.dart` — בדיקה אחת הוסרה כי היא כפילות של בדיקה חזקה ממנה. שאר הבדיקות של הקובץ (12), ושל `zstd_parts_extraction_test.dart` ו-`download_eta_estimator_test.dart` שהשתנו ב-#8293, נקראו במלואן ונשארו.
 
-נבדקו: 3 קבצים, 26 בדיקות (download_space 13, zstd_parts_extraction 5, ובקובץ download_eta_estimator — המקרה שהשתנה). נשארו: 25. הוסרה — כפילות: 1.
+נבדקו: 3 קבצים, 19 בדיקות (download_space 13, zstd_parts_extraction 5, ובקובץ download_eta_estimator — המקרה שהשתנה). נשארו: 18. הוסרה — כפילות: 1.
 
 | # | קומיט | בדיקה (קובץ:שורה, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה לחיזוק) |
 |---|---|---|---|---|---|---|
