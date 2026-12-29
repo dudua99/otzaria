@@ -12,3 +12,6 @@ next: read GAP lines from /tmp run log; decide rule.
 heartbeat: 2026-12-29T22:27:01Z
 done so far: real app dev bcaafd11b, v44, font 25, 1280x800: gaps שמות->פרשת שמות 10, פרשת->ראשון 0, ראשון->פרק א 20, פרק א->verse 12 (regular=combined=pageshape). wip/fix-heads8496: test 4d4612c55 (fails on dev by 10), fix 127d622aa (SmartTextWidget.belowSectionHeadings: top spacing = own bottom spacing).
 next: AFTER real run, shots branch, related suites, prbody.
+heartbeat: 2026-12-29T22:33:14Z
+done so far: AFTER real run: 10/0/10/12 in all 3 views. shots qa-shots/heads8496-real d54d664b0. final branch fix/heading-under-section-heading-8496 pushed. merge-tree: no new conflicts (moved the param to avoid #8337/#3036). ui_lint clean.
+next: suites branch vs base (/tmp/w/suite_*.log), prbody/heads8496-fix.
