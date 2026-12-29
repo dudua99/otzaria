@@ -386,3 +386,6 @@ test/widgets/smart_text/long_line_chunks_test.dart | kept | T3 28.12 diff read +
 
 CLAIM T3 28.12 22:32Z (dev 0f9235cde): test/widgets/smart_text/anchor_marker_display_contract_test.dart — freed (its only blocker #7669 closed 28.12 20:58Z unmerged; no open PR head of 67 touches it) — auditing now
 test/widgets/smart_text/anchor_marker_display_contract_test.dart | kept | T3 28.12 full read on dev 0f9235cde (22 pass): whole group tagged issue #2075 (protected); every case asserts exact geometry / style / tap target in both render paths (SmartTextWidget and ContinuousReadingParagraph). :291 (two identical '[א]' markers route to 0_0/0_1, exact texts) and :326 (distinct looks + routing) share a fixture, but each asserts what the other does not — kept both. No weak assertion found (contains('א') at :252 still tells labels א/ב apart).
+
+## RUN T1 29.12 (helping) — upstream/dev → cb4800b9e (#8303 selection line)
+CLAIM T1 29.12 00:50Z: test/widgets/misc/selection_row_regression_test.dart (NEW) test/widgets/misc/app_selection_area_right_click_outside_test.dart (changed) — auditing now. Any change → NEW group test/audit-ta3f.
