@@ -7,6 +7,7 @@ import 'package:otzaria/android_update/view/android_update_view.dart';
 import 'package:otzaria/theme/app_density.dart';
 import 'package:otzaria/theme/app_tokens.dart';
 import 'package:otzaria/widgets/controls/bar_button.dart';
+import 'package:otzaria/widgets/controls/shortcut_tooltip.dart';
 import 'package:otzaria/theme/layout_tokens.dart';
 import 'package:otzaria/plugins/view/safe_mode_controls.dart';
 import 'package:otzaria/work_status/work_status_title_chips.dart';
@@ -545,13 +546,9 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     icon: const Icon(FluentIcons.history_24_regular),
                     isSelected: isOpen ? true : null,
-                    tooltip: context.settingsText(
-                      'הצג היסטוריה ({shortcut})',
-                      args: {
-                        'shortcut': ShortcutHelper.formatShortcutForDisplay(
-                          historyShortcut,
-                        ),
-                      },
+                    tooltip: context.settingsText('הצג היסטוריה'),
+                    shortcut: ShortcutHelper.formatShortcutForDisplay(
+                      historyShortcut,
                     ),
                     onPressed: () => flyouts.toggle(TitleBarFlyout.history),
                   ),
@@ -564,13 +561,9 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     icon: const Icon(FluentIcons.bookmark_multiple_24_regular),
                     isSelected: isOpen ? true : null,
-                    tooltip: context.settingsText(
-                      'הצג סימניות ({shortcut})',
-                      args: {
-                        'shortcut': ShortcutHelper.formatShortcutForDisplay(
-                          bookmarksShortcut,
-                        ),
-                      },
+                    tooltip: context.settingsText('הצג סימניות'),
+                    shortcut: ShortcutHelper.formatShortcutForDisplay(
+                      bookmarksShortcut,
                     ),
                     onPressed: () => flyouts.toggle(TitleBarFlyout.bookmarks),
                   ),
@@ -643,10 +636,7 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
             child: Center(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(
-                  title,
-                  style: textStyle,
-                ),
+                child: Text(title, style: textStyle),
               ),
             ),
           ),
@@ -1105,9 +1095,7 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
           color: AppSurfaces.readerBackground(context),
           height: _topBarHeight,
           child: Row(
-            children: [
-              Expanded(child: _buildScrollableTabsArea(state)),
-            ],
+            children: [Expanded(child: _buildScrollableTabsArea(state))],
           ),
         );
       },
@@ -1362,12 +1350,6 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
     final isSelected = index == state.currentTabIndex;
     final closeTabShortcut =
         Settings.getValue<String>('key-shortcut-close-tab') ?? 'ctrl+w';
-    final closeTabLabel = context.settingsText('סגור כרטיסייה');
-    // קיצור הסגירה פועל רק על הכרטיסיה הפעילה.
-    final closeTabTooltip = isSelected
-        ? '$closeTabLabel '
-              '(${ShortcutHelper.formatShortcutForDisplay(closeTabShortcut)})'
-        : closeTabLabel;
 
     final isTabHovered = identical(_hoveredTab.value, tab);
     final showLeadingDivider = _showLeadingDivider(state, index);
@@ -1619,7 +1601,15 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
                                   ),
                                   if (showClose)
                                     _tabCloseButton(
-                                      tooltip: closeTabTooltip,
+                                      tooltip: context.settingsText(
+                                        'סגור כרטיסייה',
+                                      ),
+                                      // הקיצור סוגר רק את הכרטיסיה הפעילה.
+                                      shortcut: isSelected
+                                          ? ShortcutHelper.formatShortcutForDisplay(
+                                              closeTabShortcut,
+                                            )
+                                          : '',
                                       width: closeExtent,
                                       onPressed: () => closeTab(tab, context),
                                     ),
@@ -1864,10 +1854,7 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
               end: AlignmentDirectional.centerStart,
               stops: stops,
               colors: colors,
-            ).createShader(
-              bounds,
-              textDirection: direction,
-            );
+            ).createShader(bounds, textDirection: direction);
           },
           child: child,
         );
@@ -1887,6 +1874,7 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
   /// כפתור ה-X של כרטיסיה, או של חלונית בתוך כרטיסיה מפוצלת.
   Widget _tabCloseButton({
     required String tooltip,
+    String shortcut = '',
     required double width,
     required VoidCallback onPressed,
   }) {
@@ -1894,6 +1882,7 @@ class _CustomTitleBarState extends State<CustomTitleBar> {
       metaData: _kTabCloseButtonHitMarker,
       child: TabCloseButton(
         tooltip: tooltip,
+        shortcut: shortcut,
         size: Size(width, _kTabCloseExtent),
         // X זעיר (בכרטיסיה הצרה ביותר) אינו גולש מחוץ לכרטיסיה.
         iconSize: width < _kTabCloseMinExtent ? width : _kTabCloseIconSize,
@@ -2117,10 +2106,7 @@ class _WorkspaceSwitchButton extends StatelessWidget {
     final name = context.select<WorkspaceBloc?, String?>(
       (bloc) => bloc?.state.activeWorkspace?.name,
     );
-    final plainTooltip = context.settingsText(
-      'החלף שולחן עבודה ({shortcut})',
-      args: {'shortcut': shortcut},
-    );
+    final plainTooltip = context.settingsText('החלף שולחן עבודה');
     final windowClass = WindowClass.of(context);
     if (name == null ||
         windowClass == WindowClass.compact ||
@@ -2133,9 +2119,10 @@ class _WorkspaceSwitchButton extends StatelessWidget {
         tooltip: name == null
             ? plainTooltip
             : context.settingsText(
-                'החלף שולחן עבודה ({shortcut}) · נוכחי: {name}',
-                args: {'shortcut': shortcut, 'name': name},
+                'החלף שולחן עבודה · נוכחי: {name}',
+                args: {'name': name},
               ),
+        shortcut: shortcut,
         onPressed: onPressed,
       );
     }
@@ -2168,7 +2155,9 @@ class _WorkspaceSwitchButton extends StatelessWidget {
       // רווח קטן לפני הכרטיסיות, שהמשטח לא ייגע בכרטיסיה הראשונה.
       padding: const EdgeInsetsDirectional.only(end: AppTokens.spaceXS),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _kWorkspaceNameMaxWidth),
+        constraints: BoxConstraints(
+          maxWidth: AppDensity.widthOf(context, _kWorkspaceNameMaxWidth),
+        ),
         child: LayoutBuilder(
           builder: (context, constraints) {
             // שם שנחתך בשלוש נקודות מוצג במלואו ב-tooltip. שם שנכנס אינו
@@ -2189,29 +2178,26 @@ class _WorkspaceSwitchButton extends StatelessWidget {
             )..layout(maxWidth: math.max(0.0, textRoom));
             final truncated = painter.didExceedMaxLines;
             painter.dispose();
-            final button = Theme(
+            return Theme(
               data: theme.copyWith(
                 // ui-lint: allow UIL-041 — כפתור שם שולחן העבודה צבוע כשאר כפתורי סרגל הכותרת (title-bar-workspace-name)
                 textButtonTheme: TextButtonThemeData(style: style),
-                tooltipTheme: truncated
-                    ? theme.tooltipTheme.copyWith(excludeFromSemantics: true)
-                    : null,
               ),
-              child: BarButton.text(
-                key: const ValueKey('title-bar-workspace-name'),
-                // שם עברי בכרום LTR: הפיסוק בסופו בצד שלו (issue #8372).
-                text: context.contentText(name),
-                icon: OtzariaIcons.window_overlap_24_regular,
-                tooltip: truncated
+              child: ShortcutTooltip(
+                label: truncated
                     ? '${context.contentText(name)}\n$plainTooltip'
                     : plainTooltip,
-                maxLines: 1,
-                onPressed: onPressed,
+                shortcut: shortcut,
+                semanticsTooltip: labelWithShortcut(plainTooltip, shortcut),
+                child: BarButton.text(
+                  key: const ValueKey('title-bar-workspace-name'),
+                  // שם עברי בכרום LTR: הפיסוק בסופו בצד שלו (issue #8372).
+                  text: context.contentText(name),
+                  icon: OtzariaIcons.window_overlap_24_regular,
+                  maxLines: 1,
+                  onPressed: onPressed,
+                ),
               ),
-            );
-            return Semantics(
-              tooltip: truncated ? plainTooltip : null,
-              child: button,
             );
           },
         ),

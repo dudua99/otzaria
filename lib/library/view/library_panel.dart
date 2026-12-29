@@ -115,9 +115,7 @@ class _LibraryPanelState extends State<LibraryPanel>
 
   bool _isSettingsOpen = false;
   final _settingsFocus = FocusScopeNode(debugLabel: 'library_settings');
-  final _settingsButtonFocus = FocusNode(
-    debugLabel: 'library_settings_button',
-  );
+  final _settingsButtonFocus = FocusNode(debugLabel: 'library_settings_button');
 
   /// נשמר כי ב-dispose אסור לחפש ב-context.
   late final AppWindowKeys _window;
@@ -424,10 +422,8 @@ class _LibraryPanelState extends State<LibraryPanel>
             duration: duration,
             curve: AppTokens.curveExit,
           ),
-          jump: () => _listController.jumpTo(
-            index: header,
-            offset: fold.restingTop,
-          ),
+          jump: () =>
+              _listController.jumpTo(index: header, offset: fold.restingTop),
         ),
       );
     });
@@ -1001,11 +997,9 @@ class _LibraryPanelState extends State<LibraryPanel>
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppTokens.spaceMD,
-          AppTokens.spaceSM,
-          AppTokens.spaceMD,
-          AppTokens.spaceSM,
+        padding: EdgeInsets.symmetric(
+          horizontal: AppDensity.of(context).panelPadding,
+          vertical: AppDensity.of(context).spacing(AppTokens.spaceSM),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1023,10 +1017,7 @@ class _LibraryPanelState extends State<LibraryPanel>
         ),
       ),
       Expanded(
-        child: KeyedSubtree(
-          key: tourKeys.libraryTree,
-          child: _buildContent(),
-        ),
+        child: KeyedSubtree(key: tourKeys.libraryTree, child: _buildContent()),
       ),
     ],
   );
@@ -1045,9 +1036,7 @@ class _LibraryPanelState extends State<LibraryPanel>
         PluginSearchField.library,
         // החיפוש הוא תמיד בכל הספרייה, ולכן אין תיקייה נוכחית.
         invocationContext: () => {PluginSearchFieldContext.categoryPathKey: ''},
-        place: PluginFilterBook(
-          categoryPath: () => _bloc.state.library?.path,
-        ),
+        place: PluginFilterBook(categoryPath: () => _bloc.state.library?.path),
       ),
       onChanged: _onQueryChanged,
       onSubmitted: _submitQuery,
@@ -1210,9 +1199,7 @@ class _LibraryPanelState extends State<LibraryPanel>
         state.searchResults!.isNotEmpty ||
         (state.searchCategoryResults?.isNotEmpty ?? false);
     if (!hasAnyResults && state.isSearching) {
-      return LoadingIndicator.compact(
-        message: context.settingsText('מחפש...'),
-      );
+      return LoadingIndicator.compact(message: context.settingsText('מחפש...'));
     }
     // צמצום פעיל חל גם על החיפוש הבא, ולכן חייב להישאר גלוי וניתן לביטול.
     if (!hasAnyResults && !state.searchScope.isActive) return _buildNoResults();
@@ -1220,7 +1207,9 @@ class _LibraryPanelState extends State<LibraryPanel>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppTokens.spaceMD),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppDensity.of(context).panelPadding,
+          ),
           child: LibraryResultFilters(
             state: state,
             resultCount: rows.length,
@@ -1314,9 +1303,9 @@ class _LibraryPanelState extends State<LibraryPanel>
       initialScrollIndex: initialIndex.clamp(0, itemCount - 1),
       initialAlignment: hasInitial ? initialAlignment : 0,
       initialOffset: hasInitial ? initialOffset : 0,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppTokens.spaceMD,
-        vertical: AppTokens.spaceXS,
+      padding: EdgeInsets.symmetric(
+        horizontal: AppDensity.of(context).panelPadding,
+        vertical: AppDensity.of(context).spacing(AppTokens.spaceXS),
       ),
       itemCount: itemCount,
       // המפתחות שומרים את מצב השורות שזזות כשתיקייה מעליהן נפתחת.
@@ -1456,7 +1445,9 @@ class _LibrarySettingsSection extends StatelessWidget {
     // תוכן של מסך ההגדרות: הכיווניות לפי שפת ההגדרות.
     textDirection: SettingsTextScope.languageOf(context).textDirection,
     child: SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: AppTokens.spaceSMD),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppDensity.of(context).spacing(AppTokens.spaceSMD),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1533,11 +1524,7 @@ class _LibrarySettingsSheetState extends State<_LibrarySettingsSheet>
   void _settle() {
     final duration = AppMotion.duration(context, AppTokens.animPanelSlide);
     if (widget.isOpen) {
-      _controller.animateTo(
-        1,
-        duration: duration,
-        curve: AppTokens.curveEnter,
-      );
+      _controller.animateTo(1, duration: duration, curve: AppTokens.curveEnter);
     } else {
       _controller.animateBack(
         0,

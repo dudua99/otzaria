@@ -11,6 +11,7 @@ import 'package:otzaria/models/books.dart';
 import 'package:otzaria/settings/l10n/settings_text.dart';
 import 'package:otzaria/theme/theme_exports.dart';
 import 'package:otzaria/widgets/controls/bar_button.dart';
+import 'package:otzaria/widgets/lists/nav_tree_tile.dart';
 import 'package:otzaria/widgets/misc/expanding_chevron.dart';
 
 /// הגובה המזערי של שורה בתוך תיקייה פתוחה: מעט צפוף מהתיקייה העליונה.
@@ -80,6 +81,9 @@ class _ScrollActivityScope extends InheritedNotifier<ValueNotifier<bool>> {
   const _ScrollActivityScope({required super.notifier, required super.child});
 }
 
+/// הגובה של לחצן המידע ושל התפריט שבקצה השורה.
+const double _kEdgeControlSize = 28;
+
 /// שורה בחלונית הספרייה: סמל, שם, שורות פירוט ופקדים בקצה.
 ///
 /// ההזחה והרקע של [level] מגיעים מ-`LibraryBranchSurface`.
@@ -127,9 +131,8 @@ class LibraryRow extends StatefulWidget {
   static const double iconSize = 14;
 
   static TextStyle? detailStyle(BuildContext context) =>
-      Theme.of(context).textTheme.bodySmall?.copyWith(
-        color: Theme.of(context).colorScheme.onSurfaceVariant,
-      );
+      Theme.of(context).textTheme.bodySmall
+          ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
 
   @override
   State<LibraryRow> createState() => _LibraryRowState();
@@ -152,7 +155,19 @@ class _LibraryRowState extends State<LibraryRow> {
     final isTouch = BarButton.isTouch(context);
     final isTopCategory = isExpanded != null && !isInner;
     final markedBorder = isMarked ? AppSurfaces.selectedBorder(context) : null;
-    final iconBox = isInner ? _kInnerIconBox : _kIconBox;
+    final density = AppDensity.of(context);
+    // במגע הגובה נשאר כמו ברגיל: השורה (44) נמוכה מיעד מגע מלא גם בו.
+    final isTight =
+        density.isCompact &&
+        AppDensity.minTapTarget(context) < kMinInteractiveDimension;
+    final vertical = isTight
+        ? density.treeRowVerticalPadding
+        : AppTokens.spaceSM;
+    final iconBox = density.isCompact
+        ? NavTreeTile.iconBoxSizeOf(context)
+        : isInner
+        ? _kInnerIconBox
+        : _kIconBox;
     final row = Semantics(
       selected: isMarked,
       expanded: isExpanded,
@@ -176,7 +191,7 @@ class _LibraryRowState extends State<LibraryRow> {
               minHeight: isTouch && (isInner || isExpanded != null)
                   ? kMinInteractiveDimension
                   : isInner
-                  ? kLibraryInnerRowHeight
+                  ? (isTight ? 0 : kLibraryInnerRowHeight)
                   : 0,
             ),
             child: Padding(
@@ -187,14 +202,17 @@ class _LibraryRowState extends State<LibraryRow> {
                       AppTokens.space2XS,
                       AppTokens.spaceXS,
                     )
-                  : const EdgeInsetsDirectional.fromSTEB(
-                      AppTokens.spaceMD,
-                      AppTokens.spaceSM,
-                      AppTokens.spaceSM,
-                      AppTokens.spaceSM,
+                  : EdgeInsetsDirectional.fromSTEB(
+                      density.panelPadding,
+                      vertical,
+                      density.spacing(AppTokens.spaceSM),
+                      vertical,
                     ),
               child: Row(
                 children: [
+                  // תיקייה בלי לחצן מידע נמוכה מספר; במצומצם כל השורות שוות.
+                  if (density.isCompact)
+                    const SizedBox(height: _kEdgeControlSize),
                   Container(
                     width: iconBox,
                     height: iconBox,

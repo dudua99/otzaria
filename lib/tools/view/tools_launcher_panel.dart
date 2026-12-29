@@ -171,8 +171,18 @@ const double kToolGridScrollbarGutter = 14;
 
 /// מספר העמודות ברשת לרוחב נתון. הרוחב שמועבר הוא זה שנשאר לקוביות — כלומר
 /// לאחר הפחתת [kToolGridScrollbarGutter].
+///
+/// [compact] (צפיפות מצומצמת): קוביות של 72 ועד 6 בשורה, כך שבפאנל ברוחב
+/// ברירת המחדל נכנסות חמש במקום ארבע.
 @visibleForTesting
-int toolGridColumns(double width) => ToolTileMetrics.columnsFor(width);
+int toolGridColumns(double width, {bool compact = false}) => compact
+    ? (width / kToolTileTargetWidthCompact).floor().clamp(2, 6)
+    : ToolTileMetrics.columnsFor(width);
+
+/// רוחב היעד לקובייה בצפיפות מצומצמת. בפחות מ-76 מילה כמו "Biographies"
+/// נשברת באמצע.
+@visibleForTesting
+const double kToolTileTargetWidthCompact = 76;
 
 /// האינדקס המסומן הבא בניווט מקלדת. `-1` = אין סימון, והחץ הראשון מסמן את
 /// הקובייה הראשונה.
@@ -985,9 +995,7 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
       title: context.settingsText('פירוק קבוצה'),
       content: group.isToolsSection
           ? context.settingsText('הכלים יחזרו לרשימה הראשית.')
-          : context.settingsText(
-              'התוספים יישארו מותקנים ויחזרו לרשימת הכלים.',
-            ),
+          : context.settingsText('התוספים יישארו מותקנים ויחזרו לרשימת הכלים.'),
       confirmText: context.settingsText('פירוק קבוצה'),
       icon: FluentIcons.folder_open_24_regular,
     );
@@ -1006,10 +1014,7 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
       SettingsTextScope.languageOfStatic(context),
     );
     final announcement = target == null
-        ? context.settingsText(
-            '{item} הוצא מהקבוצה',
-            args: {'item': itemLabel},
-          )
+        ? context.settingsText('{item} הוצא מהקבוצה', args: {'item': itemLabel})
         : context.settingsText(
             '{item} נוסף ל{group}',
             args: {'item': itemLabel, 'group': target.name},
@@ -1192,6 +1197,7 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
       hiddenOfflineCount: hiddenOfflineCount,
     );
 
+    final density = AppDensity.of(context);
     final panel = PluginDropZone(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1199,15 +1205,15 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
           _buildHeader(),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.all(AppTokens.spaceMD),
+              padding: EdgeInsets.all(density.panelPadding),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _buildSearchField(entries),
-                  const SizedBox(height: AppTokens.spaceMD),
+                  SizedBox(height: density.spacing(AppTokens.spaceMD)),
                   if (activeGroup != null) ...[
                     _buildGroupNavigation(activeGroup, entries.length),
-                    const SizedBox(height: AppTokens.spaceSM),
+                    SizedBox(height: density.spacing(AppTokens.spaceSM)),
                   ],
                   Expanded(
                     child: Stack(
@@ -1324,6 +1330,10 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
       icon: OtzariaIcons.search_24_regular,
       hintText: widget.section == ToolsLauncherSection.extensions
           ? context.settingsText('חיפוש הרחבה')
+          // בחלונית שהצטמצמה הרמז המלא נחתך, והכותרת אומרת במה מחפשים.
+          : AppDensity.widthScaleOf(context) <
+                AppDensity.mediumWindowWidthFactor
+          ? context.settingsText('חיפוש...')
           : context.settingsText('חיפוש כלי או תוסף'),
       onChanged: _onQueryChanged,
       onClear: () => _onQueryChanged(''),
@@ -1499,9 +1509,7 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
                 Expanded(
                   child: dragging
                       ? Text(
-                          context.settingsText(
-                            'גרור לכאן כדי להוציא מהקבוצה',
-                          ),
+                          context.settingsText('גרור לכאן כדי להוציא מהקבוצה'),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.bodySmall?.copyWith(
@@ -1554,7 +1562,10 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final gridWidth = constraints.maxWidth - kToolGridScrollbarGutter;
-        final columns = toolGridColumns(gridWidth);
+        final columns = toolGridColumns(
+          gridWidth,
+          compact: AppDensity.of(context).isCompact,
+        );
         _keyboardColumns = columns;
         final groups = groupToolEntries(entries, section: widget.section);
         final theme = Theme.of(context);
@@ -1602,6 +1613,7 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
     required ThemeData theme,
     Widget? footer,
   }) {
+    final density = AppDensity.of(context);
     final slivers = <Widget>[
       if (widget.section == ToolsLauncherSection.extensions)
         SliverPadding(
@@ -1617,14 +1629,14 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
       final isNewLabel = i == 0 || group.label != groups[i - 1].label;
       if (i > 0 && isNewLabel) {
         slivers.add(
-          const SliverPadding(
+          SliverPadding(
             // ui-lint: allow UIL-021 — המרווח בימין הפיזי בכוונה, מול פס הגלילה שמוצמד לימין (EdgeScrollbarBehavior.right, q10 Q16 A)
             padding: EdgeInsets.only(
-              top: AppTokens.spaceMD,
+              top: density.spacing(AppTokens.spaceMD),
               right: kToolGridScrollbarGutter,
-              bottom: AppTokens.spaceSM,
+              bottom: density.spacing(AppTokens.spaceSM),
             ),
-            sliver: SliverToBoxAdapter(child: Divider(height: 1)),
+            sliver: const SliverToBoxAdapter(child: Divider(height: 1)),
           ),
         );
       }
@@ -1632,10 +1644,10 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
         slivers.add(
           SliverPadding(
             // ui-lint: allow UIL-021 — המרווח בימין הפיזי בכוונה, מול פס הגלילה שמוצמד לימין (EdgeScrollbarBehavior.right, q10 Q16 A)
-            padding: const EdgeInsets.only(
-              top: AppTokens.spaceSM,
+            padding: EdgeInsets.only(
+              top: density.spacing(AppTokens.spaceSM),
               right: kToolGridScrollbarGutter,
-              bottom: AppTokens.spaceSM,
+              bottom: density.spacing(AppTokens.spaceSM),
             ),
             sliver: SliverToBoxAdapter(
               child: Row(
@@ -1700,8 +1712,8 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
             key: _gridSectionKeys[i],
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: columns,
-              mainAxisSpacing: AppTokens.spaceSM,
-              crossAxisSpacing: AppTokens.spaceSM,
+              mainAxisSpacing: density.listItemGap,
+              crossAxisSpacing: density.listItemGap,
               childAspectRatio: 1.0,
             ),
             delegate: SliverChildBuilderDelegate(
@@ -1731,7 +1743,7 @@ class _ToolsLauncherPanelState extends State<ToolsLauncherPanel> {
           child: Column(
             children: [
               SizedBox(key: _gridEndKey, height: 0),
-              const SizedBox(height: AppTokens.spaceMD),
+              SizedBox(height: density.spacing(AppTokens.spaceMD)),
               ?footer,
             ],
           ),
@@ -1838,11 +1850,7 @@ const String kPluginStoreUrl =
 /// מרווח מול פס הגלילה של הרשת, לתוכן שמתחת לקוביות ומעליהן.
 EdgeInsets _scrollbarGutterPadding({double top = 0, double bottom = 0}) =>
     // ui-lint: allow UIL-021 — המרווח בימין הפיזי בכוונה, מול פס הגלילה שמוצמד לימין (EdgeScrollbarBehavior.right, q10 Q16 A)
-    EdgeInsets.only(
-      top: top,
-      right: kToolGridScrollbarGutter,
-      bottom: bottom,
-    );
+    EdgeInsets.only(top: top, right: kToolGridScrollbarGutter, bottom: bottom);
 
 /// הבהרה קבועה בראש מסך ההרחבות.
 class _IndependentExtensionsNotice extends StatelessWidget {
@@ -2348,6 +2356,9 @@ class ToolTile extends StatelessWidget {
   /// זה הגודל בחלונית הרגילה; בחלונית רחבה הוא גדל באותו יחס כמו האייקון.
   static const double maxGroupIconSize = AppTokens.iconXL;
 
+  /// אייקון כלי בצפיפות מצומצמת, שבה הקובייה קטנה ([kToolTileTargetWidthCompact]).
+  static const double maxIconSizeCompact = 32;
+
   final ToolCatalogEntry entry;
   final bool isOpen;
   final bool isHighlighted;
@@ -2423,7 +2434,10 @@ class ToolTile extends StatelessWidget {
                                         gridWidth,
                                       ),
                                     );
-                              final maxIconSize = gridWidth == null
+                              final maxIconSize =
+                                  AppDensity.of(context).isCompact
+                                  ? maxIconSizeCompact
+                                  : gridWidth == null
                                   ? ToolTileMetrics.maxIconSize
                                   : ToolTileMetrics.maxIconSizeFor(gridWidth);
                               return Column(
