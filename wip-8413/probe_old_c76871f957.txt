@@ -1,0 +1,7 @@
+PROBE8413
+wheel x1	moved=100.0	movingFrames=16/90	rebuilt=2563	wallMs=808
+wheel x5	moved=500.0	movingFrames=15/90	rebuilt=2313	wallMs=724
+trackpad 200px	moved=200.0	movingFrames=14/90	rebuilt=2165	wallMs=681
+touch drag 200px	moved=180.0	movingFrames=0/90	rebuilt=135	wallMs=547
+idle	moved=0.0	movingFrames=0/90	rebuilt=0	wallMs=540
+
