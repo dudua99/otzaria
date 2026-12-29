@@ -1,0 +1,40 @@
+## מה היה שבור
+
+`test/reports/link_target_report_dialog_test.dart` נתקע ב-CI ל-10 דקות והפך PRים לאדומים. שתי בדיקות נכשלו על timeout:
+- `a daf preview reports the original link range: pageShape=true`
+- `the preview report tooltip follows the interface language`, שבאה מיד אחריה
+
+התקיעה תלויה בתזמון ולכן לא שוחזרה במחשב מהיר (גם לא ב-prbody/flaky29b-qa).
+
+## הסיבה
+
+- בבדיקות התצוגה המקדימה הדיווח נפתח מכפתור "דווח על יעד הקישור". הוא לא נפתח דרך `_Harness.open`, ולכן אינו ברשימה `pendingReports`.
+- `_Harness.close()` סוגר את הדיאלוג. בעקבות זה `BookReportDraftCubit.close` כותב את הטיוטה ל-`user_state.db` דרך תור הכתיבות של `UserStateDatabase` ו-`Isolate.run`.
+- `close()` לא ממתין לכתיבה הזו, כי היא לא ב-`pendingReports`. כשה-isolate של הכתיבה איטי (CI עמוס), גוף הבדיקה מסתיים לפני שהכתיבה חוזרת.
+- ההמשך של הכתיבה נרשם באזור השעון המדומה של `testWidgets`. אחרי שגוף הבדיקה מסתיים איש כבר לא מקדם את האזור הזה.
+- `UserStateDatabase.instance.flushWrites()` ב-`tearDown` ממתין לזנב התור הזה לנצח. זו הבדיקה הראשונה שנתקעת.
+- ה-`tearDown` של הבדיקה הבאה ממתין לאותו זנב, ולכן גם היא נתקעת.
+
+## הוכחה
+
+- **התקיעה עצמה:** הוספתי באופן זמני, בלי commit, `sleep(3s)` בכתיבה ב-isolate (`_withWriteConnection`), עם סימונים בכל שלב. הבדיקה הראשונה בקובץ נתקעה לגמרי, וגם `--timeout 60s` לא עצר אותה. הסימון האחרון לפני התקיעה היה מיד לפני `UserStateDatabase.instance.flushWrites()` ב-`tearDown`, והתור הכיל כתיבה אחת: `ReportDraftStore.write` מ-`BookReportDraftCubit.close`, שנרשמה מחוץ לאזור ה-root.
+- **אחרי התיקון, עם אותה השהיה של 3 שניות:** כל 7 בדיקות התצוגה המקדימה עוברות.
+- **בדיקת האימות:** `closing the fixture waits for a slow draft write of a preview report`.
+  - היא פותחת דיווח בלי `pendingReports`, כמו כפתור התצוגה המקדימה.
+  - היא נועלת את `user_state.db` לשנייה אחת כדי לדמות דיסק איטי, סוגרת, ובודקת שהטיוטה נכתבה.
+  - על dev היא נכשלת מיד (revision 0 במקום 1). היא לא נתקעת, כי ה-`finally` שלה מסיים את הכתיבה.
+
+## התיקון
+
+ב-`_Harness.close()`, אחרי `finishPreviewReads`, נוספה המתנה ל-`UserStateDatabase.instance.flushWrites` דרך `reportIo`. `reportIo` מקדם את השעון המדומה בזמן ההמתנה, ולכן הכתיבה נגמרת בתוך גוף הבדיקה. זה לא timeout ארוך יותר: מה שהיה תלוי בתזמון מסתיים עכשיו בתוך הבדיקה. אין שינוי בקוד האפליקציה, כי בתוכנה עצמה אין שעון מדומה, והכתיבה ברקע תקינה.
+
+Refs #5216
+
+## בדיקות
+
+- `flutter test -j 4 test/reports`: בענף 158 עוברות (157 של dev ועוד בדיקת האימות); ב-dev 157 עוברות. אין כישלונות.
+- `link_target_report_dialog_test.dart` רץ ברצף תחת עומס CPU (6 לולאות על 4 ליבות): 8/8 עברו (41 בדיקות בכל ריצה; עצרתי אחרי 8 ריצות מתוך 12 בגלל מגבלת הזמן של הריצה)
+- `dart analyze` ו-`dart format --set-exit-if-changed` נקיים. רק קובץ הבדיקה השתנה.
+- `git merge-tree` מול 62 ה-PRים הפתוחים: אין התנגשות חדשה. #8079 נוגע באותו קובץ, ונמזג איתו בלי התנגשות.
+
+<!-- SUITE -->
