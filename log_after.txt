@@ -1,0 +1,26 @@
+phase=after lib=/root/.local/share/otzaria/books archive=/tmp/w/design-gallery.otzplugin exists=true
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he platform=TargetPlatform.linux
+start workspaces=[שולחן עבודה 1:0] tabs=0
+after/startup navRail he={ספרייה: 1, איתור: 1, עיון: 2, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+plugin com.otzaria.design-gallery name=גלריית עיצוב enabled=true savedEnabled=true
+unsaved via plugin JS ui.setUnsavedChanges: true message=טיוטת השוואה בגלריה עדיין לא נשמרה.
+scenario1 before disable tabs=[TextBookTab:ברכות, ToolTab:גלריית עיצוב] otherWindows=[] unsavedInRegistry=true plugin.savedEnabled=true workspaces=[שולחן עבודה 1*:[]]
+scenario1 dialog: dialogs=1 texts=[, להשבית את התוסף?, שים לב: נמצאו כרטיסיות פתוחות של התוסף "גלריית עיצוב". הן ייסגרו. | ב"גלריית עיצוב" יש שינויים שלא נשמרו. | טיוטת השוואה בגלריה עדיין לא נשמרה. | הסגירה תמחק את השינויים שלא נשמרו, ביטול, השבת]
+pre-shot 1_disable_unsaved navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=1
+ready 1_disable_unsaved window=1400x900 errorWidgets=0
+scenario1: tapped ביטול
+scenario1 after tabs=[TextBookTab:ברכות, ToolTab:גלריית עיצוב] otherWindows=[] unsavedInRegistry=true plugin.savedEnabled=true workspaces=[שולחן עבודה 1*:[]]
+scenario2 original workspaces payload length=77
+scenario2 workspaces row damaged; read error=FormatException
+scenario2 before disable tabs=[TextBookTab:ברכות] otherWindows=[] unsavedInRegistry=false plugin.savedEnabled=true workspaces=[שולחן עבודה 1*:[]]
+scenario2 dialog: dialogs=1 texts=[, להשבית את התוסף?, לא ניתן לקרוא את שולחנות העבודה השמורים. אם יש בהם כרטיסיות של התוסף, הן ייסגרו., ביטול, השבת]
+pre-shot 2_disable_workspaces_unreadable navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=1
+ready 2_disable_workspaces_unreadable window=1400x900 errorWidgets=0
+scenario2: tapped ביטול
+scenario2 payload restored readable=1
+scenario2 after tabs=[TextBookTab:ברכות] otherWindows=[] unsavedInRegistry=false plugin.savedEnabled=true workspaces=[שולחן עבודה 1*:[]]
+finished
+11:02:31 watching /tmp/w/shots_after
+11:04:25 captured 1_disable_unsaved wid=8388611 size=1400x900
+11:04:40 captured 2_disable_workspaces_unreadable wid=8388611 size=1400x900
+11:04:46 finished

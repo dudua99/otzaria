@@ -1,0 +1,28 @@
+phase=before lib=/root/.local/share/otzaria/books archive=/tmp/w/design-gallery.otzplugin exists=true
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he platform=TargetPlatform.linux
+start workspaces=[שולחן עבודה 1:0] tabs=0
+before/startup navRail he={ספרייה: 1, איתור: 1, עיון: 2, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+plugin com.otzaria.design-gallery name=גלריית עיצוב enabled=true savedEnabled=true
+unsaved via plugin JS ui.setUnsavedChanges: true message=טיוטת השוואה בגלריה עדיין לא נשמרה.
+scenario1 before disable tabs=[TextBookTab:ברכות, ToolTab:גלריית עיצוב] otherWindows=[] unsavedInRegistry=true plugin.savedEnabled=true workspaces=[שולחן עבודה 1*:[]]
+pluginState -> PluginSystemLoaded
+scenario1 dialog: dialogs=0 texts=[]
+pre-shot 1_disable_unsaved navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 1_disable_unsaved window=1400x900 errorWidgets=0
+scenario1 after tabs=[TextBookTab:ברכות, ToolTab:גלריית עיצוב] otherWindows=[] unsavedInRegistry=false plugin.savedEnabled=false workspaces=[שולחן עבודה 1*:[]]
+pluginState -> PluginSystemLoaded
+scenario2 original workspaces payload length=77
+scenario2 workspaces row damaged; read error=FormatException
+scenario2 before disable tabs=[TextBookTab:ברכות] otherWindows=[] unsavedInRegistry=false plugin.savedEnabled=true workspaces=[שולחן עבודה 1*:[]]
+pluginState -> PluginSystemLoaded
+scenario2 dialog: dialogs=0 texts=[]
+pre-shot 2_disable_workspaces_unreadable navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready 2_disable_workspaces_unreadable window=1400x900 errorWidgets=0
+scenario2 payload restored readable=1
+scenario2 after tabs=[TextBookTab:ברכות] otherWindows=[] unsavedInRegistry=false plugin.savedEnabled=false workspaces=[שולחן עבודה 1*:[]]
+pluginState -> PluginSystemLoaded
+finished
+11:05:26 watching /tmp/w/shots_before
+11:06:09 captured 1_disable_unsaved wid=8388611 size=1400x900
+11:06:25 captured 2_disable_workspaces_unreadable wid=8388611 size=1400x900
+11:06:32 finished
