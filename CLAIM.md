@@ -40,3 +40,7 @@ wip: the 6 commits of wip/fix-split29c cherry-picked unchanged onto upstream/dev
 done so far: split_check (MISSING 37 = listed renames/prefixes, names gone 0), grep counts, flutter analyze whole project clean, format clean, ui_lint --check 0, spec freshness + source-reading tests pass
 next: full flutter test branch vs dev (/tmp/w/sc vs /tmp/w/base), Xvfb start, merge-tree vs open PRs, TABLE.tsv, prbody/split29c-fix
 heartbeat: 2026-12-29T18:04:51Z (loop; full suites: /tmp/w/full_sc.log vs /tmp/w/full_base.log, flutter test -j 2 -r expanded)
+heartbeat: 2026-12-29T18:10:46Z
+- proof 5 done: Linux WPE build (profile) of integration_test/installed_plugin_resource_probe_test.dart at 2f4b3a4ab, run_installed_plugin_linux.py: status passed, errors [], contractErrors [], 0 FLUTTER ERROR (real app.main, plugins installed from pinned store 2.13 = validator, PluginTabPage opened). Debug build of the app also OK.
+- TABLE.tsv drafted; open-PR check: no new conflict; #8342 also touches .github/workflows/android_webview_startup_probe.yml (adjacent lines, merges clean)
+next: wait for full suites (/tmp/w/full_sc.log, /tmp/w/full_base.log), compare, push refactor/split-c-2912 + prbody/split29c-fix
