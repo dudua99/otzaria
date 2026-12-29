@@ -8,3 +8,4 @@ done so far:
 - fix in bookmark_screen.dart _openGroup (reuseOnlyAtSameLocation for later items of the same book); test passes 6/6
 next: related tests branch vs base, merge-tree, prbody
 heartbeat: 2026-12-29T19:06:15Z
+done: prbody/groupbm8472-fix fix/group-bookmark-same-book-8472 23f156117
