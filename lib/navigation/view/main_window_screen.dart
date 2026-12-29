@@ -136,7 +136,6 @@ import 'package:otzaria/tabs/services/windows_jump_list_service.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_bloc.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_event.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
-import 'package:otzaria/plugins/view/plugin_settings_screen.dart';
 import 'package:otzaria/plugins/bloc/plugin_updates_cubit.dart';
 import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/plugins/models/plugin_install_decision.dart';
@@ -162,7 +161,7 @@ import 'package:otzaria/models/books.dart';
 import 'package:otzaria/plugins/view/plugin_background_host.dart';
 import 'package:otzaria/plugins/view/plugin_install_screen.dart';
 import 'package:otzaria/plugins/view/plugin_settings_screen.dart'
-    show showDeletePluginsDialog;
+    show showDeletePluginsDialog, showRemoveDuplicatePluginsDialog;
 import 'package:otzaria/plugins/view/unused_plugins_dialog.dart';
 import 'package:otzaria/settings/panels/tools_management_panel.dart';
 import 'package:otzaria/settings/search/settings_search_registry.dart';
