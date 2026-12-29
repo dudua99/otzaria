@@ -24,3 +24,5 @@ done so far: implementation complete; flutter analyze clean; new tests test/work
 running: related suite on branch + base: flutter test -j 2 test/plugins test/tools test/tabs test/workspaces test/navigation test/settings/services/backup_service_test.dart (logs /tmp/suite_*.log, not persisted)
 next: compare counts branch vs base, ui_lint, merge-tree vs dev, BODY/VERDICT (shots: dialog text unchanged except new lines -> decide)
 heartbeat: 2026-12-29T06:15:03Z (loop, suites running)
+
+done: prbody/re8073c-fix 1023659 (branch fix/close-disabled-plugin-tabs-7883-v3 @ 045df2724, READY, needs independent QA)
