@@ -4,3 +4,4 @@ what: flaky29b per notes/new29b.md + FIX.md (three flaky tests)
 instructions: FIX.md + notes/new29b.md section flaky29b
 wip: wip/fix-flaky29b (not yet)
 next: setup flutter, analyse page_shape_super_commentary_wait_test, semantic_drive_files_test, link_target_report_dialog_test
+heartbeat: 2026-12-29T06:29:42Z flutter+deps installed; reproducing semantic_drive_files under load
