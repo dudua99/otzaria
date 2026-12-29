@@ -22,3 +22,4 @@ branch pushed: fix/dialog-rebuilds-background-tabs-8418 @ 7cbdd580e
 branch suite: 9873 passed, 1 skipped, 1 failed (navigation_repository_test 'מסד שאינו קריא' = chmod as root)
 running: same suite on dev (/tmp/suite_dev.log)
 next: push prbody/hang-sem-fix (draft body ready)
+done: prbody/hang-sem-fix 3ea89bdbb (2026-12-29T17:47:20Z) READY (Refs), branch fix/dialog-rebuilds-background-tabs-8418 @ 7cbdd580e
