@@ -35,3 +35,38 @@ progress 2026-12-29T12:54:03Z: wip 28faded2e — semantic: +semantic_model_files
 progress 2026-12-29T13:00:10Z: wip 3ba72dd52 — library_update: +library_delta_step_checks.dart (310), +library_full_download.dart (273), +library_step_apply.dart (387); library_update_repository.dart 2568 -> 822. test/library_update 797/4/4 = dev after every commit. next: empty_library_bloc.dart download section
 progress 2026-12-29T13:03:25Z: wip f3f9145ae — empty_library: +empty_library_download.dart (297), +empty_library_assets.dart (472); bloc 2716 -> 1962. test/empty_library branch 252/0/1 = dev 252/0/1 (same failing test).
 progress 2026-12-29T13:06:00Z: wip 87fffd2c2 — empty_library: +empty_library_import.dart (392), +empty_library_storage_location.dart (260); bloc now 1329. test/empty_library 252/0/1 = dev.
+
+## 2026-12-29T13:16:57Z handoff (worker 99-U1, run time budget reached)
+interrupted: 3h run budget; ONLY proof 4 (full flutter test branch vs dev) + final branch/prbody are missing. Free to take over now.
+wip: wip/fix-split29b 87fffd2c2 (19 commits over dev 26b643ca2 incl. 1 fixup!)
+done so far (all verified on this wip head):
+- split_check.py upstream/dev HEAD: MISSING imports/comments 0; names 29->29; every MISSING/ADDED code line is a static qualification required inside an extension (SemanticSearchRepository./LibraryUpdateRepository./EmptyLibraryBloc.<static>), the formatter wrap of such a line, or one of 4 if-statements that got braces because the qualified line no longer fits 80 cols (curly_braces lint): semantic_download_job (_isBrokenDelta rethrow), semantic_model_files (_isCancellation rethrow), empty_library_assets (_recoverLegacyTalmudReplacement return), empty_library_import (importsDb await). No logic change.
+- public names moved only in the 4 small library_update files (13 names): git grep reference counts lib+test+integration_test+tool equal dev vs branch; old file imports+re-exports them, no caller changed. All other moves are private instance methods into part files with public-named extensions, the pattern semantic_keyed_update.dart already uses.
+- flutter analyze (whole project): No issues. dart format: clean. ui_lint --check: 0 new (no baseline entries for these files). No workflow/doc/tool reads these paths as text.
+- tests -j 4, branch vs dev 26b643ca2: test/library_update 797/4/4 = 797/4/4; test/semantic_search 881/13/1 vs 880/13/2 (dev extra = flaky semantic_drive_files 'ביטול אינו משחרר כונן', known in flaky29b); test/empty_library 252/0/1 = 252/0/1; the 8 other test files that import the 3 libraries 1068 pass both.
+- Xvfb Linux debug build (v44 library): app starts, Hebrew UI, settings > ספרייה and > חיפוש tabs open, 0 FLUTTER ERROR (harness = shots harness of prbody/8412s-fix reduced to start+settings).
+- open PRs 29.12 13:10Z (58): none touches the 3 original files.
+next:
+1. full flutter test in independent shards on the wip head AND on its base (same machine): same counts, same failures
+2. git checkout -b refactor/split-b-2912 wip/fix-split29b && GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash upstream/dev-base (26b643ca2) -> squashes 84847baf7 into 20e432a3e; re-run split_check; push branch
+3. prbody/split29b-fix: TABLE.tsv below (fix the commit column to the new SHAs) + VERDICT (READY, the proofs above, the 4 brace changes and the static qualifications listed)
+4. optional (owner target 300-800): the 4 small library_update files (30-70 lines) could be one 'library_update_contract.dart'; remaining big files: semantic_search_repository.dart 1283 (public API + statics + helpers section 'עזרים'), empty_library_bloc.dart 1329 (handlers + static DB-file helpers 780-1270), library_update_repository.dart 822.
+TABLE.tsv draft:
+    קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+    lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_update_progress.dart	59	שלבי העדכון ומצב ההתקדמות (LibraryUpdatePhase, LibraryUpdateProgress, LibraryUpdateProgressCallback)	20e432a3e + fixup 84847baf7
+    lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_delta_apply_result.dart	70	תוצאת החלת דלתא והחריגות שנושאות אותה	a15f0b472
+    lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_update_exceptions.dart	69	חריגות מקום, גודל קובץ, FAT32, קריאה בלבד, מסד נעול	5ee774d1b
+    lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_update_service.dart	30	הממשק LibraryUpdateService ו-FullDbReplacedCallback	b87e919f1
+    lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_delta_run.dart	604	ריצת הדלתא: מקטעים, צעדים, סיום ואיחוד (part)	28faded2e
+    lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_delta_step_checks.dart	310	הכנת צעד ובדיקותיו: פריסת patch, prefetch, סטייה, טבלאות נדחות, הרשאות, מקום (part)	1024bde5a
+    lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_full_download.dart	273	החלפת המסד בהורדה מלאה (part)	139837ba6
+    lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_step_apply.dart	387	החלת צעד בתור המסד, נעילת כתיבה, סימוני אימות, גלגול לאחור ולוגים (part)	3ba72dd52
+    lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_availability_compute.dart	139	חישוב הזמינות, הסכמה ושידור השינויים (part)	7f9316052
+    lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_session_open.dart	150	פתיחת המנוע, חימום וסגירת הסשן (part)	d91db8fb2
+    lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_compaction.dart	90	איחוד הסט ברקע ופינוי הגיבוי (part)	08cdb8ea4
+    lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_download_job.dart	625	עבודת ההורדה וההתקנה, הורדת הוקטורים, מקום ודיווח התקדמות (part)	bb2daeb89 + 3f791945c
+    lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_model_files.dart	199	קבצי רכיב החיפוש: חסרים, הבטחה, ניקוי ישנים, הורדה (part)	ab78c6d20
+    lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_download.dart	297	בקשת ההורדה והודעות הכשל (part)	d1f0f287c
+    lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_assets.dart	472	הורדת הקבצים וחילוצם (part)	f3f9145ae
+    lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_import.dart	392	ייבוא ספרייה קיימת: תיקייה, במקום, חבילה, נכסים (part)	85e2c2e14
+    lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_storage_location.dart	260	בחירת מיקום ובדיקת מקום פנוי (part)	87fffd2c2
