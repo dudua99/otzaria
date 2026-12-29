@@ -13,3 +13,4 @@ heartbeat: 2026-12-29T22:13:19Z
 next: AFTER shots, suite counts, verdict
 heartbeat: 2026-12-29T23:00:43Z shots harness working (BEFORE phase), suites at ~5200/5700
 heartbeat: 2026-12-29T23:11:22Z suites done: branch 5738 pass/9 skip, dev 5736/9; AFTER shots ok (0 yellow px selected vs 10838 on dev); rerunning BEFORE for clean log; next perf timing + push qa-shots + prbody
+done: prbody/selmark8484-qa 1ac7e35527dfeddec484ee4a740287a5cdd59e99 (READY; shots qa-shots/selmark8484-real 83191d65e, report prbody/selmark8484-shots) 2026-12-29T23:17:10Z
