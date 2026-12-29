@@ -8,3 +8,4 @@ done so far:
 - delay 12s: branch fails 'The real report operation must finish' then tearDown flushWrites still hangs (limit: writes > ~10s)
 running: stress loop of the file under CPU load (6 runs)
 next: related tests test/reports branch vs dev, analyze/format, merge-tree, prbody/flaky29c-qa
+done: prbody/flaky29c-qa 94e1cd47f44c1ec55cd0fa5978cc978efe8b7b80 (branch fix/flaky-link-target-report-29c @ e5f352325, no commits)
