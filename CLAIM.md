@@ -18,3 +18,6 @@ next: run 4 (scan codes + keyboard-only scenario like the reporter)
 heartbeat: 2026-12-29T17:38:34Z
 heartbeat: 2026-12-29T17:40:43Z (run 4)
 heartbeat: 2026-12-29T17:49:01Z (run 4 52576882114)
+- run 52576882114 (scan codes): dev 0/5 stuck and branch 0/5 stuck, click scenario AND keyboard-only scenario (1.5s between presses). summary wip/fix-8442c run4-summary.txt
+next: run 5 = fast presses (250ms) + focus return time, then write prbody/8442c-fix (NOT READY if dev not stuck)
+heartbeat: 2026-12-29T17:56:18Z
