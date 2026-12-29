@@ -15,3 +15,7 @@ wip: wip/fix-split29d 9c1813b56 (5 commits: app_fonts x3, calendar_times_panel x
 done so far: split_check explained, ref counts equal, ui_lint 0 new
 running: flutter analyze + flutter test -j 3 on 206 test files (calendar|fonts) branch then ../base (upstream/dev)
 next: results -> TABLE.tsv, VERDICT, prbody/split29d-fix; full suite + Xvfb start left for QA/next run if time runs out
+---
+2026-12-29T12:59:43Z
+running: full flutter test -j 2 on branch (/tmp/fullb.log) and upstream/dev (/tmp/fullbase.log) in parallel. Re-run: flutter test -j 2 in each tree.
+done: analyze whole project clean; calendar+font tests 206 files: branch 4643/~24/-1 = base 4643/~24/-1 (same env failure plugin_bridge_adapter_test protected-file, root)
