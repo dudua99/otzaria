@@ -307,5 +307,41 @@ void main() {
       );
     }
     say('SUMMARY keyboard-scenario stuck=$kbStuck of 5');
+    // הקשות מהירות (250ms), וכמה זמן עד שהפוקוס הנייטיבי חוזר ל-Flutter.
+    var fastStuck = 0;
+    for (var cycle = 1; cycle <= 5; cycle++) {
+      tabs.add(const SetCurrentTab(0));
+      await sleepMs(1500);
+      ctrlShiftTab(); // אל התוסף
+      await sleepMs(1500);
+      final atPlugin = tabs.state.currentTabIndex;
+      final sw = Stopwatch()..start();
+      ctrlShiftTab(); // מהתוסף אל הספר
+      int? backMs;
+      while (sw.elapsedMilliseconds < 250) {
+        if (backMs == null && GetFocus().address == view.address) {
+          backMs = sw.elapsedMilliseconds;
+        }
+        await sleepMs(10);
+      }
+      final mid = tabs.state.currentTabIndex;
+      ctrlShiftTab(); // מהר, אל הספר הקודם
+      while (sw.elapsedMilliseconds < 2000) {
+        if (backMs == null && GetFocus().address == view.address) {
+          backMs = sw.elapsedMilliseconds;
+        }
+        await sleepMs(10);
+      }
+      final last = tabs.state.currentTabIndex;
+      final ok =
+          atPlugin == pluginIndex &&
+          mid == pluginIndex - 1 &&
+          last == pluginIndex - 2;
+      if (!ok) fastStuck++;
+      say(
+        'fast cycle=$cycle tabs=0->$atPlugin->$mid->$last focusBackMs=$backMs ${ok ? 'OK' : 'STUCK'}',
+      );
+    }
+    say('SUMMARY fast-scenario stuck=$fastStuck of 5');
   }, timeout: const Timeout(Duration(minutes: 8)));
 }
