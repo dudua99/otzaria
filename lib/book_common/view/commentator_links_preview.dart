@@ -103,12 +103,16 @@ class CommentatorLinksPreview extends StatefulWidget {
   /// נקרא בלחיצה על כותרת הקטע הראשון, אחרי סגירת החלונית.
   final VoidCallback onOpen;
 
+  /// "דווח על יעד הקישור" של כל קטע (#8494); null — בלי כפתור.
+  final VoidCallback? Function(Link link)? reportActionForLink;
+
   const CommentatorLinksPreview({
     super.key,
     required this.links,
     required this.onOpen,
     this.displayProfile,
     this.maxFontSize,
+    this.reportActionForLink,
   });
 
   @override
@@ -176,27 +180,36 @@ class _CommentatorLinksPreviewState extends State<CommentatorLinksPreview> {
     super.dispose();
   }
 
-  Widget _preview(Link link, {Link? previous}) => LinkHoverPreviewContent(
-    // הראשון עוטף את אזור הגלילה של כולם, ולכן אינו מוחלף עם הקטע.
-    key: previous == null && widget.links.length > 1 ? null : ObjectKey(link),
-    link: link,
-    previousLink: previous,
-    displayProfile: widget.displayProfile,
-    maxFontSize: widget.maxFontSize,
-    trailing: previous == null ? _rest() : null,
-    selectionSource: _selectionArea == null
-        ? null
-        : (
-            scope: this,
-            wrapBody: (child, settings) => _trackBody(link, child, settings),
-          ),
-    onOpen: previous != null
-        ? null
-        : () {
-            LinkPreviewOverlay.dismiss(window: AppWindowKeys.of(context));
-            widget.onOpen();
-          },
-  );
+  Widget _preview(Link link, {Link? previous}) {
+    final report = widget.reportActionForLink?.call(link);
+    return LinkHoverPreviewContent(
+      // הראשון עוטף את אזור הגלילה של כולם, ולכן אינו מוחלף עם הקטע.
+      key: previous == null && widget.links.length > 1 ? null : ObjectKey(link),
+      link: link,
+      previousLink: previous,
+      displayProfile: widget.displayProfile,
+      maxFontSize: widget.maxFontSize,
+      trailing: previous == null ? _rest() : null,
+      selectionSource: _selectionArea == null
+          ? null
+          : (
+              scope: this,
+              wrapBody: (child, settings) => _trackBody(link, child, settings),
+            ),
+      onOpen: previous != null
+          ? null
+          : () {
+              LinkPreviewOverlay.dismiss(window: AppWindowKeys.of(context));
+              widget.onOpen();
+            },
+      onReportTarget: report == null
+          ? null
+          : () {
+              LinkPreviewOverlay.dismiss(window: AppWindowKeys.of(context));
+              report();
+            },
+    );
+  }
 
   // כותרת הראשון קבועה כמו בקטע בודד; השאר נגללים מתחת לגוף שלו (#8169).
   @override
