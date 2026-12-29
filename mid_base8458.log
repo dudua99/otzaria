@@ -2,3 +2,39 @@
    We strongly recommend running the flutter tool without superuser privileges.
   /
 📎
+00:00 +0: loading /home/user/base8458/test/fv_harness_test.dart
+00:00 +0: findref-verify harness
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+fv rules loaded rows=41579
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /tmp/otzaria_test_data_ABRSJR/databases/cache.db
+fv 0/1296
+⏱️ Metadata + providers init: 25ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+⏱️ Transaction (books+categories): 243ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 130ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 471ms
+fv 100/1296
+fv 200/1296
+fv 300/1296
+fv 400/1296
+fv 500/1296
+fv 600/1296
+fv 700/1296
+fv 800/1296
+fv 900/1296
+fv 1000/1296
+fv 1100/1296
+fv 1200/1296
+00:40 +1: (tearDownAll)
+00:40 +1: All tests passed!
