@@ -19,3 +19,10 @@ heartbeat 2026-12-29T06:26:00Z
 - real shots running: harness integration_test/shots_8405_test.dart (untracked, copy in /tmp/w), env /tmp/w/env.sh (from wip/fix-shots-8278), Beit Yosef line 31021 query הרשב"א
 - note: stray branch wip/fix-8405-branch (same commits as fix branch) could not be deleted (403)
 next: AFTER shots, qa-shots/8405-real, prbody/8405-fix
+
+heartbeat 2026-12-29T07:00:01Z
+- FOUND: default in-book search (exact, distance 0) = simple search = local worker, not the engine -> worker window added (anchorLine) too
+- FINAL branch fix/in-book-search-around-open-place-8405 @ 6415911fa (test 4fe12b15a, fix b17b7e7b0, test move). Old fix/in-book-search-beyond-1000-8405 is WIP only.
+- tests: branch 1045 pass / base 1037 pass (52 vs 51 files), +8 new; lint clean; no new conflicts (8346 resolved by separate test file)
+- worker cost on real Beit Yosef (worker_meas*.tsv): anchor far = 200-700ms (full scan, same as any word <1000 hits on dev)
+next: AFTER shot (bash /tmp/w/run_phase.sh after), qa-shots/8405-real, prbody/8405-fix
