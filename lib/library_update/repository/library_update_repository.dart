@@ -563,7 +563,12 @@ class LibraryUpdateRepository implements LibraryUpdateService {
       stageClock.close();
       run.timings.record('$label apply (total)', applyTimer.elapsed);
     }
-    await _recordAppliedStep(run, chunk.last, chunkResult, steps: chunk.length);
+    await _recordAppliedStep(
+      run,
+      chunk.last,
+      chunkResult,
+      steps: chunk.length,
+    );
   }
 
   /// צעד אחד: קבלת ה-patch, החלתו, וניקויו (נשמר רק כשהמסד היה נעול).
