@@ -40,7 +40,7 @@ jobs:
         shell: pwsh
         run: |
           foreach ($v in 'new','old','dev') { Write-Host "===== $v"; if (Test-Path "$v.log") { Select-String -Path "$v.log" -Pattern 'P8442|Expected|Actual|failed|passed' | ForEach-Object { $_.Line } } }
-          Write-Host "outcomes new=${{ steps.newfix.outcome }} old=${{ steps.oldfix.outcome }} dev=${{ steps.dev.outcome }}"
+          Write-Host "outcomes new=${{ steps.newfix.outcome }} dev=${{ steps.dev.outcome }}"
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with: {name: logs, path: '*.log'}
