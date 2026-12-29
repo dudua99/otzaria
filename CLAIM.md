@@ -873,3 +873,6 @@ test/text_book/view/page_shape/simple_text_viewer_menu_entries_test.dart | QA T2
 
 CLAIM T2 28.12 22:56Z (helping, dev 39ade0388, #8281): test/text_book/view/combined_view/combined_book_screen_test.dart (+320, new cases for anchor-preview row rebuilds) — auditing now. Any change → NEW group test/audit-ta1f.
 test/text_book/view/combined_view/combined_book_screen_test.dart | kept | T2 28.12 diff read on dev 39ade0388 (#8281, +6 cases btn-readerA3): open/close an anchor preview rebuilds exactly 1 row (identical() per row) + active class on/off; font size change in the same frame (open and close) rebuilds every row; correction session + anchor in one frame, both orders (the `??=` vs `= false` ordering — each order a different path), every PluginCorrectionParagraph sessionActive; two anchors on one line → only that row rebuilt (same() for the rest); close + open another line's anchor in one frame → exactly one active row. No sibling checks row preservation (combined_view_notes_rebuild_test = notes list, :1872 = popup reuse). File 75/0/0 on dev 39ade0388.
+
+## RUN T1 29.12 00:21Z — upstream/dev 58c150322 → cb4800b9e (#8239, #8267, #8281, #8027, #8298, #8293, #8303)
+CLAIM T1 29.12 00:35Z (dev cb4800b9e, #8303): test/text_book/view/page_shape/simple_text_viewer_right_click_outside_selection_test.dart (changed) — auditing now
