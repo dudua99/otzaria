@@ -644,11 +644,13 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
                   ),
                 )
                 .tabs;
-            return target.copyWith(
-              tabs: [..._cloneTabs(target.tabs), ...moved],
-            ).withPluginClosureSeq(
-              _repository.currentClosureSeq ?? target.pluginClosureSeq,
-            );
+            return target
+                .copyWith(
+                  tabs: [..._cloneTabs(target.tabs), ...moved],
+                )
+                .withPluginClosureSeq(
+                  _repository.currentClosureSeq ?? target.pluginClosureSeq,
+                );
           }
           return w;
         }).toList();

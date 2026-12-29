@@ -134,7 +134,11 @@ Future<PluginTabsToClose> pluginTabsToClose(
 ) async {
   final ids = plugins.map((p) => p.pluginId).toSet();
   if (ids.isEmpty) {
-    return (hasTabs: false, savedUnknown: false, unsaved: const <UnsavedTabEntry>[]);
+    return (
+      hasTabs: false,
+      savedUnknown: false,
+      unsaved: const <UnsavedTabEntry>[],
+    );
   }
   final live = pluginToolTabsOf([
     ...InProcessTabDrops.current.openTabsOfOtherWindows(

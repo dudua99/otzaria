@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -10,6 +12,7 @@ import 'package:otzaria/plugins/bloc/plugin_system_event.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/plugins/models/plugin_manifest.dart';
+import 'package:otzaria/plugins/services/plugin_unsaved_changes_registry.dart';
 import 'package:otzaria/plugins/view/plugin_actions.dart';
 import 'package:otzaria/plugins/view/plugin_settings_screen.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
@@ -17,6 +20,10 @@ import 'package:otzaria/tabs/bloc/tabs_event.dart';
 import 'package:otzaria/tabs/bloc/tabs_state.dart';
 import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/tool_tab.dart';
+import 'package:otzaria/tabs/utils/confirm_close_tabs.dart';
+import 'package:otzaria/workspaces/bloc/workspace_bloc.dart';
+import 'package:otzaria/workspaces/bloc/workspace_state.dart';
+import 'package:otzaria/workspaces/workspace.dart';
 
 class _RecordingPluginSystemBloc
     extends Bloc<PluginSystemEvent, PluginSystemState>
@@ -69,10 +76,24 @@ InstalledPlugin _plugin({String id = _pluginId, String version = '1.0.0'}) =>
 ToolTab _pluginTab([String id = _pluginId]) =>
     ToolTab(toolId: id, title: 'תוסף בדיקה');
 
+/// שולחנות שהקריאה שלהם נכשלת (סקירת 25.12, סעיף 2).
+class _UnreadableWorkspaces extends Cubit<WorkspaceState>
+    implements WorkspaceBloc {
+  _UnreadableWorkspaces() : super(WorkspaceState.initial());
+
+  @override
+  Future<List<Workspace>> savedWorkspaces() async =>
+      throw const FileSystemException('database is locked');
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 Future<_RecordingPluginSystemBloc> _pumpAction(
   WidgetTester tester,
   void Function(BuildContext) action, {
   List<OpenedTab> tabs = const [],
+  WorkspaceBloc? workspaces,
 }) async {
   final bloc = _RecordingPluginSystemBloc();
   addTearDown(bloc.close);
@@ -87,6 +108,8 @@ Future<_RecordingPluginSystemBloc> _pumpAction(
         providers: [
           BlocProvider<PluginSystemBloc>.value(value: bloc),
           BlocProvider<TabsBloc>.value(value: tabsBloc),
+          if (workspaces != null)
+            BlocProvider<WorkspaceBloc>.value(value: workspaces),
         ],
         child: Scaffold(
           body: Builder(
@@ -134,6 +157,65 @@ void main() {
     await tester.tap(find.text('ביטול'));
     await tester.pumpAndSettle();
     expect(bloc.recorded, isEmpty);
+  });
+
+  testWidgets('סקירת 25.12, סעיף 1: לכרטיסייה בחלון אחר יש שינויים שלא '
+      'נשמרו — האזהרה אומרת זאת, עם ההודעה שהתוסף מסר', (tester) async {
+    final tab = _pluginTab();
+    final key = (pluginId: _pluginId, instanceId: tab.instanceId);
+    PluginUnsavedChangesRegistry.instance.set(
+      key,
+      hasChanges: true,
+      message: 'הטיוטה עוד לא נשלחה',
+    );
+    addTearDown(
+      () => PluginUnsavedChangesRegistry.instance.removeInstance(key),
+    );
+    _openInOtherWindow([tab]);
+    final bloc = await _pumpAction(
+      tester,
+      (context) => togglePluginEnabled(context, _plugin()),
+    );
+
+    await tester.tap(find.text('הפעל פעולה'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining(_warning), findsOneWidget);
+    expect(
+      find.textContaining('ב"תוסף בדיקה" יש שינויים שלא נשמרו.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('הטיוטה עוד לא נשלחה'), findsOneWidget);
+    expect(find.textContaining(unsavedChangesDialogSubtitle), findsOneWidget);
+    await tester.tap(find.text('ביטול'));
+    await tester.pumpAndSettle();
+    expect(bloc.recorded, isEmpty);
+  });
+
+  testWidgets('סקירת 25.12, סעיף 2: השולחנות השמורים לא נקראו — שואלים בכל '
+      'זאת, ולא ממשיכים כאילו אין כרטיסיות', (tester) async {
+    final workspaces = _UnreadableWorkspaces();
+    addTearDown(workspaces.close);
+    final bloc = await _pumpAction(
+      tester,
+      (context) => togglePluginEnabled(context, _plugin()),
+      workspaces: workspaces,
+    );
+
+    await tester.tap(find.text('הפעל פעולה'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'לא ניתן לקרוא את שולחנות העבודה השמורים. אם יש בהם כרטיסיות של '
+        'התוסף, הן ייסגרו.',
+      ),
+      findsOneWidget,
+    );
+    expect(bloc.recorded, isEmpty);
+    await tester.tap(find.text('השבת'));
+    await tester.pumpAndSettle();
+    expect(bloc.recorded.single, isA<DisablePluginRequested>());
   });
 
   testWidgets('מחיקה כשהכרטיסייה פתוחה רק בחלון אחר — האזהרה בדיאלוג', (

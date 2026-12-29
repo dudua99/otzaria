@@ -78,8 +78,7 @@ class WorkspaceRepository {
   }
 
   /// סימן המים לצילום חדש של חלון שאינו יודע את שלו: הרשומה האחרונה הידועה.
-  int? get currentClosureSeq =>
-      closures.isLoaded ? closures.latestSeq : null;
+  int? get currentClosureSeq => closures.isLoaded ? closures.latestSeq : null;
 
   /// אות שרשימת השולחנות שונתה בחלון אחר.
   Stream<void> get remoteChanges => _list.remoteChanges;
