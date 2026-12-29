@@ -145,3 +145,19 @@ without a new setting, size, open/merged PR about it, decision needed from whom.
 fix/report-target-in-menu-previews-8494 @ 033eae2f7: hover preview in both sub-menus of the right-click menu. (c) selmark8484 if its QA did not make them
 (see prbody/selmark8484-qa). dev = bcaafd11b. One build of dev, one build with all branches merged locally. Push the PNG files to qa-shots/<K>-real and write the raw URLs
 in prbody/shots30-fix. Never open the images; prove the state by widget text/geometry in the log.
+
+## perf30 (three rows; round29.md perf29 rules hold: AOT/profile numbers, A/B in the same process or >= 5 repeats, identical results, >= 20% or it is not taken)
+Before starting read btn-areas.md + perf-avoid-files.md + the VERDICTs of perf29-*: never repeat a measured/rejected candidate. Files with an open PR
+of others: do not touch.
+### perf30-weak: the ten everyday actions on a weak computer
+Linux profile build, library, 2 cores, CPU limited to about a quarter (cgroup/taskset + cpulimit; write how). Actions, 7 repeats each, time from the input event to the
+last changed frame + longest frame: open a book from the library panel, open from find-ref, switch between 10 tabs, open/close the search panel, the find-ref panel,
+the commentary pane, settings, page shape, scroll 200 lines, close a tab. Sort by the longest frame. For the worst THREE: CPU profile, cause, fix (one commit each).
+### perf30-first: the FIRST use after launch
+First text search, first find-ref query, first open of a book, first commentary pane, first settings: first use vs second use (ms). Where the gap is > 300 ms: what is
+built/loaded for the first time, is it needed, can it be smaller or lazy. AGENTS.md "Startup Path" is binding: nothing new may run before the first frame,
+and no preloading that costs a user who never uses the feature.
+### perf30-mem: memory with many tabs
+15 text tabs + 2 PDF + page shape open: RSS and Dart heap after launch, after visiting every tab, after closing all but one, after 5 minutes. Which objects stay after
+closing (heap snapshot by class, retaining path)? A real leak (grows with every open/close cycle, 20 cycles) = its own bug row with a failing test. Otherwise only
+savings >= 20 MB per ten tabs.
