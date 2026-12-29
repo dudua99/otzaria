@@ -11,6 +11,7 @@ import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/plugins/models/plugin_manifest.dart';
 import 'package:otzaria/plugins/repository/plugin_registry_repository.dart';
+import 'package:otzaria/plugins/services/plugin_tab_closures.dart';
 import 'package:otzaria/plugins/services/plugin_new_tab_page_service.dart';
 import 'package:otzaria/plugins/storage/plugin_system_database.dart';
 import 'package:otzaria/plugins/utils/plugin_safe_mode.dart';
@@ -74,17 +75,26 @@ class _TabsRepository extends TabsRepository {
   ) async {}
 }
 
+/// היומן של התהליך בבדיקה (#7883) — בזיכרון.
+late PluginTabClosures _closures;
+
+/// המאגר האמיתי (הגיזום לפי היומן), על רשימה בזיכרון במקום המסד.
 class _WorkspaceRepository extends WorkspaceRepository {
-  _WorkspaceRepository(List<Workspace> initial) : workspaces = List.of(initial);
+  _WorkspaceRepository(List<Workspace> initial)
+    : workspaces = List.of(initial),
+      super(closures: _closures);
 
   List<Workspace> workspaces;
 
   @override
-  Future<(List<Workspace>, String?)> loadWorkspaces() async =>
-      (List<Workspace>.of(workspaces), workspaces.first.id);
+  Future<List<Workspace>> readStoredWorkspaces() async =>
+      List<Workspace>.of(workspaces);
 
   @override
-  Future<List<Workspace>> mutateWorkspaces(
+  Future<String?> readActiveWorkspaceId() async => workspaces.first.id;
+
+  @override
+  Future<List<Workspace>> writeStoredWorkspaces(
     List<Workspace> Function(List<Workspace> current) apply,
   ) async {
     workspaces = List.of(apply(List.of(workspaces)));
@@ -132,6 +142,7 @@ void main() {
   late Directory tempDir;
 
   setUp(() async {
+    _closures = PluginTabClosures.memory();
     PluginSafeMode.resetForTesting();
     PluginNewTabPageService.instance.resetQueueForTesting();
     tempDir = await Directory.systemTemp.createTemp('plugin_partial_list_');
@@ -205,15 +216,13 @@ void main() {
         ),
       ),
     );
-    final subscription = PluginRegistryRepository.closedByUser.listen(
-      (closed) => closeTabsOfPluginClosedByUser(
-        closed,
-        tabs: tabs,
-        plugins: plugins,
-        workspaces: workspaces,
-      ),
-    );
-    addTearDown(subscription.cancel);
+    final watcher = PluginTabClosureWatcher(
+      tabs: tabs,
+      plugins: plugins,
+      workspaces: workspaces,
+      closures: _closures,
+    )..start();
+    addTearDown(watcher.dispose);
     await tester.runAsync(() async {
       plugins.add(LoadPlugins());
       await plugins.stream
@@ -247,6 +256,7 @@ void main() {
     ).savePluginWithPermissions(plugin, const {});
     return PluginSystemBloc(
       repository: repository ?? PluginRegistryRepository(database: database),
+      tabClosures: _closures,
     );
   }
 
@@ -354,14 +364,12 @@ void main() {
         child: const SizedBox(),
       ),
     );
-    final subscription = PluginRegistryRepository.closedByUser.listen(
-      (closed) => closeTabsOfPluginClosedByUser(
-        closed,
-        tabs: tabs,
-        plugins: bloc,
-      ),
-    );
-    addTearDown(subscription.cancel);
+    final watcher = PluginTabClosureWatcher(
+      tabs: tabs,
+      plugins: bloc,
+      closures: _closures,
+    )..start();
+    addTearDown(watcher.dispose);
     Future<void> settle() async {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 300)),
