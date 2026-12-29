@@ -7,3 +7,4 @@ done so far:
 - fix 67d139c39: creditName resolved in codec, card label = credit name (+ ': title' when the same credit repeats)
 next: related tests branch vs base, ui_lint, merge-tree vs open PRs, real-app shots, prbody
 heartbeat: 2026-12-29T05:42:48Z
+done: prbody/bio29-fix c46fa4b33 (branch fix/biography-source-label-bio29 @ 67d139c39, shots qa-shots/bio29-real @ bbebfd800) 2026-12-29T05:55:17Z
