@@ -12,3 +12,4 @@ heartbeat: 2026-12-29T11:42:07Z
 - fix pushed: 0875b1ce4 on fix/flaky-tests-5216 (60s real-time deadline). Proof: worker 4s -> old 8/9, new 9/9.
 next: 50 runs under load on 0875b1ce4 (rep.sh in wip/qa-flaky29b), then base comparison, then prbody/flaky29b-qa
 heartbeat: 2026-12-29T11:52:17Z fix50 15/15 so far
+done: prbody/flaky29b-qa 9b9f32ec8 (READY, branch head 0875b1ce4) 2026-12-29T12:30:49Z
