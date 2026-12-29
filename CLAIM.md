@@ -11,3 +11,4 @@ done so far:
 - fail-on-base: 2 new tests fail on dev 26d891e0d, 42/42 pass on branch f3c9ec2ae
 next: related suite (110 files: tests importing user_content_import/alt_toc + plugins bridge) branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, prbody/8305b-qa
 heartbeat: 2026-12-29T06:22:53Z (loop)
+done: prbody/8305b-qa 1ec515e (READY) 2026-12-29T06:24:04Z
