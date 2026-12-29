@@ -10,3 +10,4 @@ next: fail-on-base, own scenarios (dialog reopen after shot w/ context menu, foc
 heartbeat: 2026-12-29T15:56:35Z
 done: fail-on-base 3/5 fail; own 15 scenarios pass on branch (test/qa_tmp, not committed). title bar is INSIDE inner surface (body claim wrong)
 next: test/app_report + test/core/windowing suites branch vs base, analyze/format/ui_lint, merge-tree
+done: prbody/shot8453-qa 3939b926c (READY, branch head unchanged 1abbbbf53)
