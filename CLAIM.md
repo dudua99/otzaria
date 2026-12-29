@@ -616,3 +616,6 @@ test/library/view/library_topics_chips_test.dart test/library/view/library_list_
 test/library/view/library_panel_harness.dart | kept | NEW helper used by 20+ library tests (protected)
 test/library_update/library_update_bloc_test.dart test/library_update/library_update_work_status_test.dart | kept | diff re-read (onCancel parameter; +1 case: every running status offers 'ביטול העדכון' and calls onCancel once — exact)
 => every ta9 file changed by 6e2933a3e is re-read. Group test/audit-ta9d (1 removal) → READY.
+
+## RUN T1 29.12 (helping) — upstream/dev 58c150322 → cb4800b9e (#8293 unpack from DB parts)
+CLAIM T1 29.12 00:42Z: test/empty_library/empty_library_bloc_test.dart test/empty_library/library_space_estimate_test.dart test/library_update/library_update_repository_test.dart (diff read of #8293 changes) — auditing now. Any change → NEW group test/audit-ta9e.
