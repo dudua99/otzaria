@@ -24,3 +24,4 @@ heartbeat: 2026-12-29T17:56:18Z
 heartbeat: 2026-12-29T17:58:25Z (run 5)
 heartbeat: 2026-12-29T18:04:33Z (run 5 52580068239)
 heartbeat: 2026-12-29T18:12:40Z (run 5)
+done: prbody/8442c-fix 15c0754 (NOT READY: dev not stuck with a real WebView2, 0/5 x3 scenarios) 2026-12-29T18:15:50Z
