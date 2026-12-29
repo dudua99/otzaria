@@ -12,6 +12,7 @@ import 'package:otzaria/plugins/repository/plugin_registry_repository.dart';
 import 'package:otzaria/plugins/services/plugin_trusted_link_targets.dart';
 import 'package:otzaria/plugins/services/plugin_user_folder_grants.dart';
 import 'package:otzaria/plugins/services/plugin_new_tab_page_registry.dart';
+import 'package:otzaria/plugins/view/plugin_actions.dart';
 import 'package:otzaria/plugins/view/plugin_new_tab_page_choice.dart';
 import 'package:otzaria/plugins/view/widgets/plugin_permission_rows.dart';
 import 'package:otzaria/plugins/services/plugin_new_tab_page_service.dart';
@@ -35,16 +36,25 @@ Future<bool> showDeletePluginDialog(
 ) async {
   final bloc = context.read<PluginSystemBloc>();
   if (plugin.isDevelopment) {
+    // הסרת תוסף פיתוח אינה מוחקת קבצים ואין בה דיאלוג — אלא אם היא תסגור
+    // כרטיסיות פתוחות שלו (#7883).
+    if (!await confirmDetachingPluginWithOpenTabs(context, plugin)) {
+      return false;
+    }
     bloc.add(DetachDevelopmentPluginRequested(plugin.pluginId));
     return true;
   }
+  final tabsNote = await openPluginTabsNote(context, [plugin]);
+  if (!context.mounted) return false;
   final confirmed = await showWarningDialog(
     context: context,
     title: 'למחוק את התוסף סופית?',
     content: 'האם אתה בטוח שברצונך למחוק את התוסף "${plugin.name}"?',
-    subtitle:
-        'המחיקה תכלול את כל נתוני התוסף, המטמון והפעולות שלו, '
-        'וגם טיוטות תיקון שלא נשלחו. הליך זה סופי.',
+    subtitle: [
+      'המחיקה תכלול את כל נתוני התוסף, המטמון והפעולות שלו, '
+          'וגם טיוטות תיקון שלא נשלחו. הליך זה סופי.',
+      ?tabsNote,
+    ].join('\n\n'),
     cancelText: 'ביטול',
     confirmText: 'מחק',
   );
@@ -53,6 +63,41 @@ Future<bool> showDeletePluginDialog(
     UninstallPluginRequested(plugin.pluginId, deleteCorrectionDrafts: true),
   );
   return true;
+}
+
+/// אחרי התקנת תוסף שיש לו תוספים ישנים באותו שם: שואל אם להסיר את הישנים,
+/// ומזהיר כשהם יסגרו כרטיסיות פתוחות (#7883). "השאר" לא מסיר דבר.
+Future<void> showRemoveDuplicatePluginsDialog(
+  BuildContext context,
+  PluginSystemDuplicateNameDetected state,
+) async {
+  final bloc = context.read<PluginSystemBloc>();
+  final versions = state.duplicates.map((p) => p.version).join(', ');
+  final tabsNote = await openPluginTabsNote(context, state.duplicates);
+  if (!context.mounted) return;
+  final value = await showWarningDialog(
+    context: context,
+    title: 'נמצא תוסף ישן באותו שם',
+    content: state.duplicates.length == 1
+        ? 'מותקן אצלך תוסף נוסף בשם "${state.pluginName}" (גרסה $versions) '
+              'שאינו קשור לגרסה ${state.installedVersion} שהותקנה כעת.'
+        : 'מותקנים אצלך ${state.duplicates.length} תוספים נוספים בשם '
+              '"${state.pluginName}" (גרסאות $versions) שאינם קשורים '
+              'לגרסה ${state.installedVersion} שהותקנה כעת.',
+    subtitle: [
+      'האם להסיר את הישן? כך יישאר תוסף אחד בלבד בשם זה.',
+      ?tabsNote,
+    ].join('\n\n'),
+    cancelText: 'השאר',
+    confirmText: 'הסר את הישן',
+  );
+  if (value == true) {
+    for (final p in state.duplicates) {
+      bloc.add(UninstallPluginRequested(p.pluginId));
+    }
+  } else {
+    bloc.add(LoadPlugins());
+  }
 }
 
 /// דיאלוג אישור לאיפוס כל הנתונים שהתוסף אגר (KV, אירועי לוח, התראות, קבצים).

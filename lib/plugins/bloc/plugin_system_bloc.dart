@@ -14,6 +14,7 @@ import 'package:otzaria/plugins/storage/plugin_system_database.dart';
 import 'package:otzaria/plugins/services/bundled_plugin_seed_service.dart';
 import 'package:otzaria/plugins/services/plugin_installer_service.dart';
 import 'package:otzaria/plugins/services/plugin_runtime_dispatcher.dart';
+import 'package:otzaria/plugins/services/plugin_tab_closures.dart';
 import 'package:otzaria/plugins/services/context_menu_registry.dart';
 import 'package:otzaria/plugins/services/plugin_shortcut_registry.dart';
 import 'package:otzaria/plugins/services/plugin_toolbar_registry.dart';
@@ -49,6 +50,7 @@ import 'package:otzaria/tools/calendar/services/calendar_alerts_client.dart';
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:developer' as developer;
 import 'dart:io';
 
 import 'package:path/path.dart' as path;
@@ -69,6 +71,9 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
   final PluginDevWatchService devWatchService;
   final DeclarativePluginHost? declarativeHost;
   final PluginToolbarRegistry? toolbarRegistry;
+
+  /// יומן הסגירות (#7883); null — [PluginTabClosures.instance].
+  final PluginTabClosures? tabClosures;
   final bool _sharedDevWatcher;
   StreamSubscription<PluginDevFsChange>? _devWatchSub;
   StreamSubscription<TabsState>? _readerStateSub;
@@ -111,6 +116,7 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
     PluginInstallResultsLog? installResultsLog,
     CalendarAlertsClient? alertsClient,
     this.processDuties,
+    this.tabClosures,
   }) : _alertsOverride = alertsClient,
        _installResultsLog =
            installResultsLog ?? PluginInstallResultsLog.instance,
@@ -915,7 +921,11 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
       PluginLibraryBooksRegistry.instance.removePlugin(event.pluginId);
       PluginNewTabPageRegistry.instance.remove(event.pluginId);
       await _cancelPluginNotifications(event.pluginId);
-      await _installerService.uninstallPlugin(event.pluginId);
+      await _installerService.uninstallPlugin(
+        event.pluginId,
+        onDeleted: () =>
+            _recordTabClosure(event.pluginId, PluginTabClosureKind.remove),
+      );
       _pluginCalendarEventsRemoved();
       PluginNewTabPageRegistry.instance.remove(event.pluginId);
       add(LoadPlugins());
@@ -1000,6 +1010,7 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
       final plugin = await repository.getPlugin(event.pluginId);
       if (plugin != null) {
         await repository.savePlugin(plugin.copyWith(enabled: true));
+        await _recordTabClosure(event.pluginId, PluginTabClosureKind.enable);
         PluginRuntimeDispatcher.instance.invalidatePlugin(event.pluginId);
         add(LoadPlugins());
       }
@@ -1021,6 +1032,7 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
       final plugin = await repository.getPlugin(event.pluginId);
       if (plugin != null) {
         await repository.savePlugin(plugin.copyWith(enabled: false));
+        await _recordTabClosure(event.pluginId, PluginTabClosureKind.disable);
         PluginNewTabPageRegistry.instance.remove(event.pluginId);
         PluginRuntimeDispatcher.instance.invalidatePlugin(event.pluginId);
         add(LoadPlugins());
@@ -1038,6 +1050,11 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
   }) async {
     try {
       await repository.saveEnabledChoice(pluginId, enabled);
+      // בחירה מפורשת של המשתמש, גם במצב בטוח. מצב בטוח עצמו אינו רושם דבר.
+      await _recordTabClosure(
+        pluginId,
+        enabled ? PluginTabClosureKind.enable : PluginTabClosureKind.disable,
+      );
       UiSnack.show(PluginMessages.safeModeChoiceSaved(enabled: enabled));
       add(LoadPlugins());
     } catch (e) {
@@ -1045,6 +1062,29 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
         enabled
             ? PluginMessages.enablePluginError(e)
             : PluginMessages.disablePluginError(e),
+      );
+    }
+  }
+
+  /// רושם ביומן הסגירות ([PluginTabClosures], #7883) החלטה של המשתמש שכבר
+  /// נשמרה במסד התוספים. כשל ברישום אינו מבטל את ההחלטה; הכרטיסיות נשארות
+  /// עם הודעת "התוסף מושבת", כמו לפני #7883.
+  Future<void> _recordTabClosure(
+    String pluginId,
+    PluginTabClosureKind kind,
+  ) async {
+    try {
+      await (tabClosures ?? PluginTabClosures.instance).record(
+        pluginId,
+        kind,
+        origin: repository,
+      );
+    } catch (error, stackTrace) {
+      developer.log(
+        'Failed to record plugin tab closure',
+        error: error,
+        stackTrace: stackTrace,
+        name: 'PluginSystemBloc',
       );
     }
   }
@@ -1204,6 +1244,7 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
       PluginNewTabPageRegistry.instance.remove(event.pluginId);
       PluginFileServer.instance.revokeAllForPlugin(event.pluginId);
       await repository.detachDevelopmentPlugin(event.pluginId);
+      await _recordTabClosure(event.pluginId, PluginTabClosureKind.remove);
       PluginNewTabPageRegistry.instance.remove(event.pluginId);
       devWatchService.stopWatcher(event.pluginId);
       add(LoadPlugins());
