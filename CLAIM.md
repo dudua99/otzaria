@@ -357,3 +357,10 @@ test/personal_notes/personal_notes_manager_general_notes_test.dart | kept | T3 2
 CLAIM T1 29.12 01:05Z: test/personal_notes/personal_notes_screen_test.dart (changed) — auditing now. Any change → NEW group test/audit-ta14e.
 test/personal_notes/personal_notes_screen_test.dart | kept | T1 29.12 diff read on dev cb4800b9e (#8027): helper pumpScreenWithManyNotes gets contentFor (content via jsonEncode); +2 issue #7982 cases (protected): a book with fewer notes than a row → its single card spans list width − 32 (±1); "פתח" shows the note tail, card grows, a sibling stays collapsed, "סגור" restores the exact height. Green 2/2.
 T1 29.12: no commits (kept).
+
+## RUN T3 29.12 01:21Z–01:45Z — upstream/dev cb4800b9e → 3cdceaebb (#8308, #8309). Closed since 22:00Z: #8309 #8308 #8303 #8298 #8293 #8281 #8267 #8027, all merged (search API); no blocker of a skipped file closed (#6319 #8224 #8114 #8313 #6283 #8156 #8046 #3036 #8079 #6220 still open).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c/ta9/ta9b newer only by notes / dev-merge, as before); ta3e NOT READY (net empty); ta4e NOT READY (parked); ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
+- ta13: #8308 files (find_ref_numeral_tail_location / find_ref_bloc / find_ref_toc_batch_worker) already kept by T1 00:46Z.
+- Helping (#8309, shared ReaderBookTitle): pdf_page_keys + pdf_toolbar_book_title (ta7), text_book_title_overflow (ta1), reader_nav_center (ta3) — all kept, with mutations (claim/ta7 abe19ce32, claim/ta1 0f5b307a6, claim/ta3 69fcb2bfc). Green 90/90 on dev.
+- Coordinator note (lib, not changed): in reader_book_title.dart:105, `fillWidth ? MainAxisSize.max : MainAxisSize.min`: the min branch cannot be observed any more, because without fillWidth the title is split only when it overflows (line 71), and then the Row fills the width either way.
+- Audit: no unaudited unblocked file in ta11–ta14. No commits on group branches.
