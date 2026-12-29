@@ -34,7 +34,7 @@ static void Pump() {
   while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageW(&m); }
 }
 
-static int Run(int mode, int holdMs, bool protect) {
+static int Run(int mode, int holdMs, bool protect, int variant) {
   com_ptr<ID3D11Device> device;
   com_ptr<ID3D11DeviceContext> ctx;
   check_hresult(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_WARP, nullptr, D3D11_CREATE_DEVICE_BGRA_SUPPORT,
@@ -48,7 +48,7 @@ static int Run(int mode, int holdMs, bool protect) {
   Compositor compositor;
   auto visual = compositor.CreateSpriteVisual();
   auto brush = compositor.CreateColorBrush(winrt::Windows::UI::Color{255, 255, 255, 255});
-  visual.Size({64, 64});
+  visual.Size({1280, 720});
   visual.Brush(brush);
   auto item = GraphicsCaptureItem::CreateFromVisual(visual);
   auto pool = mode == 1
@@ -58,6 +58,7 @@ static int Run(int mode, int holdMs, bool protect) {
   std::atomic<int> frames{0}, onUi{0};
   std::atomic<long long> maxHandlerMs{0};
   com_ptr<ID3D11Texture2D> staging;
+  std::atomic<HANDLE> shared{nullptr};
   pool.FrameArrived([&](Direct3D11CaptureFramePool const& sender, auto const&) {
     auto frame = sender.TryGetNextFrame();
     if (!frame) return;
@@ -68,10 +69,18 @@ static int Run(int mode, int holdMs, bool protect) {
       D3D11_TEXTURE2D_DESC d{};
       tex->GetDesc(&d);
       d.BindFlags = 0; d.MiscFlags = 0; d.Usage = D3D11_USAGE_DEFAULT; d.CPUAccessFlags = 0;
+      if (variant == 1) d.MiscFlags = D3D11_RESOURCE_MISC_SHARED;
       check_hresult(device->CreateTexture2D(&d, nullptr, staging.put()));
+      if (variant == 1) {
+        HANDLE h = nullptr;
+        check_hresult(staging.as<IDXGIResource>()->GetSharedHandle(&h));
+        shared = h;
+      }
     }
+    if (variant == 0) mt->Enter();  // waits while another thread holds the device lock
     ctx->CopyResource(staging.get(), tex.get());  // as the plugin's handler does
     ctx->Flush();
+    if (variant == 0) mt->Leave();
     const long long ms = duration_cast<milliseconds>(steady_clock::now() - t0).count();
     long long prev = maxHandlerMs.load();
     while (ms > prev && !maxHandlerMs.compare_exchange_weak(prev, ms)) {}
@@ -85,13 +94,35 @@ static int Run(int mode, int holdMs, bool protect) {
   if (frames == 0) { printf("mode=%d NO_FRAMES\n", mode); return 2; }
 
   std::atomic<bool> held{false};
-  std::thread holder([&] {
-    mt->Enter();  // another thread keeps the device lock, like the raster thread in the report
-    held = true;
-    std::this_thread::sleep_for(milliseconds(holdMs));
-    mt->Leave();
-  });
-  while (!held) std::this_thread::yield();
+  std::atomic<bool> stop{false};
+  std::atomic<int> rasterOps{0};
+  std::thread holder;
+  if (variant == 0) {
+    holder = std::thread([&] {
+      mt->Enter();  // another thread keeps the device lock, like the raster thread in the report
+      held = true;
+      std::this_thread::sleep_for(milliseconds(holdMs));
+      mt->Leave();
+    });
+    while (!held) std::this_thread::yield();
+  } else {
+    holder = std::thread([&] {
+      // "raster" thread: a second WARP device (ANGLE's) opens the shared texture, samples it, releases it.
+      com_ptr<ID3D11Device> d2; com_ptr<ID3D11DeviceContext> c2;
+      check_hresult(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_WARP, nullptr, D3D11_CREATE_DEVICE_BGRA_SUPPORT,
+                                      nullptr, 0, D3D11_SDK_VERSION, d2.put(), nullptr, c2.put()));
+      com_ptr<ID3D11Texture2D> local;
+      while (!stop) {
+        com_ptr<ID3D11Texture2D> opened;
+        if (SUCCEEDED(d2->OpenSharedResource(shared.load(), __uuidof(ID3D11Texture2D), opened.put_void()))) {
+          if (!local) { D3D11_TEXTURE2D_DESC d{}; opened->GetDesc(&d); d.MiscFlags = 0; check_hresult(d2->CreateTexture2D(&d, nullptr, local.put())); }
+          c2->CopyResource(local.get(), opened.get());
+          c2->Flush();
+          ++rasterOps;
+        }
+      }
+    });
+  }
   long long maxGap = 0;
   auto last = steady_clock::now();
   const auto end = last + milliseconds(holdMs + 1500);
@@ -105,11 +136,12 @@ static int Run(int mode, int holdMs, bool protect) {
     maxGap = (std::max)(maxGap, (long long)duration_cast<milliseconds>(now - last).count());
     last = now;
   }
+  stop = true;
   holder.join();
   session.Close();
   pool.Close();
-  printf("RESULT mode=%s protect=%d hold_ms=%d frames=%d frames_on_ui_thread=%d max_handler_ms=%lld max_ui_loop_gap_ms=%lld\n",
-         mode == 1 ? "CreateFreeThreaded(dev)" : "Create(0.9.98.3)", protect ? 1 : 0, holdMs, frames.load(), onUi.load(),
+  printf("RESULT variant=%s raster_ops=%d mode=%s protect=%d hold_ms=%d frames=%d frames_on_ui_thread=%d max_handler_ms=%lld max_ui_loop_gap_ms=%lld\n",
+         variant == 0 ? "A-held-lock" : "B-shared-handle-stress", rasterOps.load(), mode == 1 ? "CreateFreeThreaded(dev)" : "Create(0.9.98.3)", protect ? 1 : 0, holdMs, frames.load(), onUi.load(),
          maxHandlerMs.load(), maxGap);
   return 0;
 }
@@ -121,7 +153,8 @@ int main() {
   winrt::Windows::System::DispatcherQueueController controller{nullptr};
   check_hresult(CreateDispatcherQueueController(o, reinterpret_cast<ABI::Windows::System::IDispatcherQueueController**>(put_abi(controller))));
   int rc = 0;
-  for (int rep = 0; rep < 3; ++rep)
-    for (int mode = 0; mode < 2; ++mode) rc |= Run(mode, 1500, true);
+  for (int variant = 0; variant < 2; ++variant)
+    for (int rep = 0; rep < 3; ++rep)
+      for (int mode = 0; mode < 2; ++mode) rc |= Run(mode, variant == 0 ? 1500 : 4000, true, variant);
   return rc;
 }
