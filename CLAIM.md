@@ -8,3 +8,8 @@ done so far:
 - v44 db from release v44-20261218123905 (seforim-schema7.db.zst.part-000/001) -> /root/eng99lib/library/seforim.db; Beit Yosef = book id 3900, 38714 lines
 - building index with wip/fix-load-newsearch test/nsprobe/build_index_test.dart (needs apt libgtk-3-dev clang cmake ninja-build)
 next: measure engine time/memory for all hits of "רשב\"א" in Beit Yosef (limit 0 vs 1001), then decide: all hits vs window around position
+
+heartbeat 2026-12-29T06:13:29Z
+- design: window of 1000 around the open line (searchBookAroundLine in in_book_search_settings.dart); "all hits" rejected: 8339 hits = ~1.07s vs 140ms (v44, Beit Yosef "כתב")
+- branch fix/in-book-search-beyond-1000-8405 pushed (test 561cae817 + fix); real engine check around.tsv (this branch)
+next: regression tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, real shots (count text changes), BODY/VERDICT
