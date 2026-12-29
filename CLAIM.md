@@ -44,3 +44,4 @@ heartbeat: 2026-12-29T18:10:46Z
 - proof 5 done: Linux WPE build (profile) of integration_test/installed_plugin_resource_probe_test.dart at 2f4b3a4ab, run_installed_plugin_linux.py: status passed, errors [], contractErrors [], 0 FLUTTER ERROR (real app.main, plugins installed from pinned store 2.13 = validator, PluginTabPage opened). Debug build of the app also OK.
 - TABLE.tsv drafted; open-PR check: no new conflict; #8342 also touches .github/workflows/android_webview_startup_probe.yml (adjacent lines, merges clean)
 next: wait for full suites (/tmp/w/full_sc.log, /tmp/w/full_base.log), compare, push refactor/split-c-2912 + prbody/split29c-fix
+heartbeat: 2026-12-29T18:15:36Z full suite restarted on branch only, -j 4 (/tmp/w/full_sc4.log; cd /tmp/w/sc && flutter test -j 4 -r expanded); dev side = split29a's full run on the same dev sha 26b643ca2 (41,367 pass / 334 skip / 20 env failures, prbody/split29a-fix env_failures.txt)
