@@ -7,3 +7,8 @@ interrupted: 2026-12-29T15:46:23Z released by 99-U8 seconds after claiming (took
 takeover: 2026-12-29T20:35:59Z from 908d362b1d30e282032e0a65bcff6ff8eabb1cfe (worker U10)
 instructions: notes/round29.md (perf29 rules + section perf29-idle) + FIX.md
 next: read round29.md, setup
+wip: wip/fix-perf29-idle (none yet)
+done so far:
+- env ready (setup_linux_probe_env.sh), library v44 at ~/.cache/otzaria-real-library
+- static: new search engine otzaria_search (pure Dart) has no watcher -> tantivy 2 wakeups/s of btn-idle gone
+next: profile build of dev bcaafd11b running (/tmp/w/build.sh); then idle_probe.py (wip/fix-btn-idle measure/) with 15 restored tabs, phases launch:60,idle:600,hidden:300
