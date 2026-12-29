@@ -12,3 +12,6 @@ next: failing hit-test test (touch, 48x48 per part, both densities, RTL/LTR), th
 wip: wip/fix-re8307 6d3f82ac2
 done so far: BarSplitButton 48x48 per part when Theme.materialTapTargetSize==padded (android/iOS); toolbarWidth(compact,{touch}); ActionButtonData.touchToolbarWidth for the overflow math; test test/widgets/controls/bar_split_button_touch_target_test.dart (21 pass; touch cases fail on dev)
 next: build clean final branch (test commit then fix commit), run related suites branch vs base, analyze, ui_lint, merge-tree vs open PRs (#8419), real shots
+
+2026-12-29T05:31:10Z
+heartbeat (loop): suites running: /tmp/w/run.sh (flutter test -j 1 on 129 related files, branch then base)
