@@ -1,0 +1,48 @@
+### WebView2 COMPOSITION controller
+  windows attached to top (pid 5764):
+    child  000000000003020A class=Chrome_WidgetWin_0 pid=5764 tid=4216 visible=1 parent=000000000002020C
+    owned  00000000000601D6 class=IME pid=5764 tid=4216 visible=0
+  process 2252 kind 2
+  process 2556 kind 2
+  process 5728 kind 1
+  process 5732 kind 0
+  process 7184 kind 4
+  -- context menu open: top-level windows of browser pid 5732:
+     0000000000010240 class=Chrome_WidgetWin_0 visible=0 owner=0000000000000000 (top=000000000002020C)
+     0000000000010236 class=Base_PowerMessageWindow visible=0 owner=0000000000000000 (top=000000000002020C)
+     000000000001026E class=Chrome_WidgetWin_2 visible=1 owner=0000000000010266 (top=000000000002020C)
+     0000000000010266 class=Chrome_WidgetWin_1 visible=1 owner=0000000000000000 (top=000000000002020C)
+     000000000001023A class=IME visible=0 owner=0000000000010236 (top=000000000002020C)
+  windows attached to top (pid 5764):
+    child  000000000003020A class=Chrome_WidgetWin_0 pid=5764 tid=4216 visible=1 parent=000000000002020C
+    owned  0000000000010270 class=Chrome_WidgetWin_0 pid=5764 tid=4216 visible=1
+    owned  00000000000601D6 class=IME pid=5764 tid=4216 visible=0
+  context menu open + BROWSER suspended:
+  SC_MINIMIZE took 16ms
+  -- select dropdown open: top-level windows of browser pid 5732:
+     0000000000010240 class=Chrome_WidgetWin_0 visible=0 owner=0000000000000000 (top=000000000002020C)
+     0000000000010236 class=Base_PowerMessageWindow visible=0 owner=0000000000000000 (top=000000000002020C)
+     000000000002026E class=Chrome_WidgetWin_1 visible=1 owner=0000000000010266 (top=000000000002020C)
+     0000000000010266 class=Chrome_WidgetWin_1 visible=1 owner=0000000000000000 (top=000000000002020C)
+     000000000001023A class=IME visible=0 owner=0000000000010236 (top=000000000002020C)
+  windows attached to top (pid 5764):
+    child  000000000003020A class=Chrome_WidgetWin_0 pid=5764 tid=4216 visible=1 parent=000000000002020C
+    owned  0000000000020272 class=Chrome_WidgetWin_0 pid=5764 tid=4216 visible=1
+    owned  00000000000601D6 class=IME pid=5764 tid=4216 visible=0
+  select dropdown open + BROWSER suspended:
+  SC_MINIMIZE took 16ms
+  -- tooltip shown: top-level windows of browser pid 5732:
+     000000000001027A class=Chrome_WidgetWin_0 visible=0 owner=0000000000000000 (top=000000000002020C)
+     0000000000010240 class=Chrome_WidgetWin_0 visible=0 owner=0000000000000000 (top=000000000002020C)
+     0000000000010236 class=Base_PowerMessageWindow visible=0 owner=0000000000000000 (top=000000000002020C)
+     0000000000030272 class=Chrome_WidgetWin_1 visible=1 owner=0000000000010266 (top=000000000002020C)
+     0000000000010266 class=Chrome_WidgetWin_1 visible=1 owner=0000000000000000 (top=000000000002020C)
+     000000000001023A class=IME visible=0 owner=0000000000010236 (top=000000000002020C)
+  windows attached to top (pid 5764):
+    child  000000000003020A class=Chrome_WidgetWin_0 pid=5764 tid=4216 visible=1 parent=000000000002020C
+    owned  0000000000030274 class=Chrome_WidgetWin_0 pid=5764 tid=4216 visible=1
+    owned  00000000000601D6 class=IME pid=5764 tid=4216 visible=0
+  tooltip shown + BROWSER suspended:
+  SC_MINIMIZE took 15ms
+DONE
+http.https://github.com/.extraheader
