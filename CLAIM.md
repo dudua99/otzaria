@@ -16,3 +16,4 @@ progress 2026-12-29T12:46:49Z:
 - proof 5: tzurat_hadaf_probe on Linux/Xvfb with writeTestDb fixed-page DB (8 pages): open/flip/zoom/pan, 0 FLUTTER ERROR.
 - running full flutter test branch (/tmp/t-branch.json), then base (/home/user/base).
 next: main app Xvfb start, flutter analyze, ui_lint, base suite, compare, prbody.
+heartbeat: 2026-12-29T12:57:32Z (loop, full flutter test running: branch then base, logs /tmp/t-*.log)
