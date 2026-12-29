@@ -1,6 +1,8 @@
 # 29.12: #8447 (crash) and #8458 (hang). The owner asked for these two ONCE, although crash/hang reports normally belong to palmoni5. Public file: no private report data.
 No PR, no comments. Result prbody/<K>-fix, VERDICT.md + BODY.md (hebrew, factual).
 
+COORDINATOR: the owner approved (29.12) opening the PR for crash8447 from our account, after READY + independent QA. PR in Otzaria/flutter_inappwebview first; the pin in otzaria only after it is merged there. Workers still open no PR.
+
 ## crash8447 (#8447) — decoded by the coordinator with real symbols
 Engine symbols: palmoni5/flutter release otzaria-3.50.1-native.1 (exact). Plugin / runner symbols: two later builds with the same plugin pin (d56dcc4eb), both give the same functions for all addresses; not the exact PDB.
 ```
