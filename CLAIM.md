@@ -13,3 +13,9 @@ heartbeat 2026-12-29T06:13:29Z
 - design: window of 1000 around the open line (searchBookAroundLine in in_book_search_settings.dart); "all hits" rejected: 8339 hits = ~1.07s vs 140ms (v44, Beit Yosef "כתב")
 - branch fix/in-book-search-beyond-1000-8405 pushed (test 561cae817 + fix); real engine check around.tsv (this branch)
 next: regression tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, real shots (count text changes), BODY/VERDICT
+
+heartbeat 2026-12-29T06:26:00Z
+- tests: branch 614 pass / base 611 pass (+ missing new file), same 36 files; analyze/format/ui_lint clean; merge-tree: no new conflicts (PRs 7939, 8046, 8156 touch the files; 8046/8156 conflict in docs same as on dev)
+- real shots running: harness integration_test/shots_8405_test.dart (untracked, copy in /tmp/w), env /tmp/w/env.sh (from wip/fix-shots-8278), Beit Yosef line 31021 query הרשב"א
+- note: stray branch wip/fix-8405-branch (same commits as fix branch) could not be deleted (403)
+next: AFTER shots, qa-shots/8405-real, prbody/8405-fix
