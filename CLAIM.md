@@ -8,3 +8,7 @@ continues: claim/fix-split29d b90c24368 (same routine 99-U7, earlier run interru
 wip: wip/fix-split29d 9c1813b56 (unchanged; merge-tree with upstream/dev bcaafd11b clean, dev moved by 1 commit only)
 running: shards.sh (script in claim/fix-split29d) branch /home/user/sb vs base 26b643ca2, remaining shards from test/plugins on; results in /tmp/w/sh/out.tsv, appended here as they come
 next: finish shards, Xvfb proof 5, prbody/split29d2-fix
+---
+2026-12-29T19:25:54Z
+done: proof 1 re-run (split_check 26b643ca2..9c1813b56: all MISSING lines are the listed renames; char-multiset check after rename map: only 'as zmanim_helpers;', 'super.key,' and one formatter comma added); proof 6 (new files import only a subset of the original files' imports); proof 5 on branch: Linux debug build + Xvfb, v41 DB, app.main, 13 Hebrew system fonts scanned, calendar ToolTab: CalendarTimesPanel 1, ZmanCard 14, settings opened, 0 FLUTTER ERROR (harness integration_test/smoke_split29d_test.dart, local only)
+running: same smoke on 26b643ca2 vs branch to diff the font scan; shards continue
