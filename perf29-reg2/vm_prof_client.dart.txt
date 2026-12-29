@@ -1,0 +1,100 @@
+// Connects to a paused `flutter test --start-paused` VM, enables the
+// profiler, resumes, waits for the test isolate to finish its work and
+// prints the top functions by exclusive and inclusive samples.
+// usage: dart run bin/prof.dart <ws-uri> <seconds-to-sample> <out>
+import 'dart:async';
+import 'dart:io';
+
+import 'package:vm_service/vm_service.dart';
+import 'package:vm_service/vm_service_io.dart';
+
+Future<void> main(List<String> args) async {
+  final service = await vmServiceConnectUri(args[0]);
+  await service.setFlag('profile_period', '1000');
+  final vm = await service.getVM();
+  final isolates = vm.isolates!;
+  final t0 = (await service.getVMTimelineMicros()).timestamp!;
+  for (final i in isolates) {
+    try {
+      await service.resume(i.id!);
+    } catch (_) {}
+  }
+  // resume isolates that start later (the test isolate)
+  await service.streamListen(EventStreams.kDebug);
+  service.onDebugEvent.listen((e) async {
+    if (e.kind == EventKind.kPauseStart || e.kind == EventKind.kPauseExit) {
+      try {
+        await service.resume(e.isolate!.id!);
+      } catch (_) {}
+    }
+  });
+  final done = File(args[1]);
+  final excl = <String, Map<String, int>>{};
+  final incl = <String, Map<String, int>>{};
+  final counts = <String, int>{};
+  var from = t0;
+  String name(ProfileFunction pf) {
+    final f = pf.function;
+    if (f is FuncRef) {
+      final owner = f.owner;
+      final o = owner is ClassRef
+          ? owner.name
+          : owner is FuncRef
+          ? owner.name
+          : '';
+      return '$o.${f.name}';
+    }
+    if (f is NativeFunction) return 'native ${f.name}';
+    return '$f';
+  }
+
+  while (true) {
+    final finished = done.existsSync();
+    await Future<void>.delayed(const Duration(seconds: 2));
+    final now = (await service.getVMTimelineMicros()).timestamp!;
+    final vm2 = await service.getVM();
+    for (final i in vm2.isolates!) {
+      CpuSamples s;
+      try {
+        s = await service.getCpuSamples(i.id!, from, now - from);
+      } catch (e) {
+        continue;
+      }
+      final key = i.name ?? i.id!;
+      final fns = s.functions!;
+      final ex = excl[key] ??= {};
+      final inc = incl[key] ??= {};
+      for (final sample in s.samples ?? const <CpuSample>[]) {
+        final stack = sample.stack!;
+        if (stack.isEmpty) continue;
+        counts[key] = (counts[key] ?? 0) + 1;
+        final top = name(fns[stack.first]);
+        ex[top] = (ex[top] ?? 0) + 1;
+        for (final n in {for (final f in stack) name(fns[f])}) {
+          inc[n] = (inc[n] ?? 0) + 1;
+        }
+      }
+    }
+    from = now;
+    if (finished) break;
+  }
+  final out = StringBuffer();
+  for (final key in counts.keys) {
+    out.writeln('== isolate $key samples=${counts[key]}');
+    out.writeln('-- exclusive');
+    for (final e in (excl[key]!.entries.toList()
+          ..sort((a, b) => b.value.compareTo(a.value)))
+        .take(45)) {
+      out.writeln('${e.value}\t${e.key}');
+    }
+    out.writeln('-- inclusive');
+    for (final e in (incl[key]!.entries.toList()
+          ..sort((a, b) => b.value.compareTo(a.value)))
+        .take(80)) {
+      out.writeln('${e.value}\t${e.key}');
+    }
+  }
+  File(args[2]).writeAsStringSync(out.toString());
+  await service.dispose();
+  exit(0);
+}

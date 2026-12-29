@@ -1,0 +1,10 @@
+findRefsForQuery	1296	19469.4ms
+multiWord	909	11398.6ms
+detectBooks	1296	6272.7ms
+rt:tocBatch	756	4609.1ms
+rt:searchAltTocFlat	822	2453.2ms
+singleWord	387	1507.2ms
+rt:lineRefs	726	660.9ms
+rt:partialLineRefs	717	542.9ms
+ensureLoaded	1296	84.2ms
+rt:altBookIds	1	8.8ms
