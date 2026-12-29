@@ -8,3 +8,4 @@ done so far:
 running: flutter test test/search branch vs base
 next: analyze/format/ui_lint, merge-tree, real shots? (UI behavior only, no visual change) BODY/VERDICT
 heartbeat: 2026-12-29T15:16:41Z
+done: prbody/scope8451-fix 3717be3 (branch fix/foundational-scope-8451 @ c0eb79809)
