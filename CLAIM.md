@@ -6,3 +6,8 @@ done so far:
 - running own query set (scratchpad qa_q.txt, ~5000: random titles+daf, two-word/last-word+daf, acronyms+daf, commentator+tractate+daf/amud, siman books+daf) dev (../base) vs branch with fv_harness
 next: classify changes, suites, merge-tree, prbody/8385q-qa
 heartbeat: 2026-12-29T06:04:26Z
+- own set 5,285 queries: 3,278 changed (all empty on dev); 3,261 = dev top1 without daf; wrong: rank6 fuzzy 7/9, rank5 1/1, rank1 ירושלמי x5 (known) + 'משנה על X עמוד' x4 + 'רא"ש חגיגה'
+- author set 12,493: no rank 5/6 suggestions
+- QA commits on fix/find-ref-rosh-daf-8379-q: test + fix (best < 5) pushed
+next: re-run both sets on new head, suites, prbody/8385q-qa
+heartbeat: 2026-12-29T06:17:43Z
