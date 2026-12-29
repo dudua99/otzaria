@@ -12,3 +12,4 @@ done: fix passes new tests + 56 ProgressiveScroll tests; analyze/format/ui_lint 
 running: /tmp/w/run2.sh suites branch vs base (512 test files: widgets, shortcuts, text_book/view + importers)
 next: counts, fail-on-base counts, prbody/8401b-fix
 heartbeat: 2026-12-29T06:09:13Z suites still running
+done: prbody/8401b-fix 940ce3186 (READY, fix/arrow-hold-lost-key-up-8401b @ 13677248f) 2026-12-29T06:19:10Z
