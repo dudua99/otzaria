@@ -13,7 +13,7 @@ final Stopwatch _clock = Stopwatch()..start();
 String _site() {
   final lines = StackTrace.current.toString().split('\n');
   for (final l in lines) {
-    if (l.contains('idle_counters.dart') || l.contains('dart:async')) continue;
+    if (l.contains('idle_counters') || l.contains('dart:async')) continue;
     if (l.contains('package:otzaria/') || l.contains('package:')) {
       final m = RegExp(r'\((package:[^)]+)\)').firstMatch(l);
       if (m != null) return m.group(1)!.replaceAll(RegExp(r':\d+$'), '');

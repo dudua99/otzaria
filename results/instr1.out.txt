@@ -1,0 +1,14 @@
+./run_idle.sh: line 15: 22105 Killed                  "$bundle/otzaria" > "$root/first.log" 2>&1
+user_state: /tmp/w/idle/root.peQf/home/.local/share/otzaria/databases/user_state.db
+before [(1, 0, 2)]
+after [(1, 0, 2232)]
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+before true
+after false
+{"phase": "launch", "seconds": 60.0, "cpu_ms_total": 10410, "cpu_pct_of_core": 17.349, "cpu_ms_by_thread": {"llvmpipe-0": 1920, "llvmpipe-1": 1860, "llvmpipe-2": 1700, "llvmpipe-3": 1690, "otzaria": 1490, "DartWorker": 970, "io.flutter.rast": 660, "io.flutter.io": 120}, "wakeups_by_thread": {"otzaria": 2169, "llvmpipe-0": 1042, "llvmpipe-2": 1031, "llvmpipe-3": 997, "llvmpipe-1": 993, "io.flutter.rast": 818, "DartWorker": 700, "dart:io EventHa": 204, "sentry-http": 58, "tantivy-warm-gc": 56, "gdbus": 36, "io.flutter.io": 31, "ReceiveQueue": 13, "otzaria:disk$0": 12, "dart:io Process": 12}, "rss_mb_end": 720}
+{"phase": "idle", "seconds": 300.0, "cpu_ms_total": 740, "cpu_pct_of_core": 0.247, "cpu_ms_by_thread": {"llvmpipe-1": 200, "llvmpipe-3": 160, "llvmpipe-0": 130, "llvmpipe-2": 120, "otzaria": 100, "dart:io EventHa": 20, "io.flutter.rast": 10}, "wakeups_by_thread": {"otzaria": 352, "sentry-http": 300, "tantivy-warm-gc": 300, "dart:io EventHa": 242, "llvmpipe-2": 123, "llvmpipe-3": 115, "llvmpipe-1": 114, "llvmpipe-0": 107, "io.flutter.rast": 69}, "rss_mb_end": 720}
+{"phase": "hidden", "seconds": 120.0, "cpu_ms_total": 80, "cpu_pct_of_core": 0.067, "cpu_ms_by_thread": {"otzaria": 50, "dart:io EventHa": 10, "sentry-http": 10, "tantivy-warm-gc": 10}, "wakeups_by_thread": {"otzaria": 181, "sentry-http": 120, "tantivy-warm-gc": 120, "dart:io EventHa": 111}, "rss_mb_end": 710}
+0
