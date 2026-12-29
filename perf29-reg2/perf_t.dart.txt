@@ -1,0 +1,34 @@
+// LOCAL ONLY — never committed.
+class PerfT {
+  static final Map<String, int> us = {};
+  static final Map<String, int> n = {};
+  static T sync<T>(String k, T Function() f) {
+    final sw = Stopwatch()..start();
+    try {
+      return f();
+    } finally {
+      us[k] = (us[k] ?? 0) + sw.elapsedMicroseconds;
+      n[k] = (n[k] ?? 0) + 1;
+    }
+  }
+
+  static Future<T> async<T>(String k, Future<T> Function() f) async {
+    final sw = Stopwatch()..start();
+    try {
+      return await f();
+    } finally {
+      us[k] = (us[k] ?? 0) + sw.elapsedMicroseconds;
+      n[k] = (n[k] ?? 0) + 1;
+    }
+  }
+
+  static String dump() {
+    final keys = us.keys.toList()..sort((a, b) => us[b]!.compareTo(us[a]!));
+    return [for (final k in keys) '$k\t${n[k]}\t${(us[k]! / 1000).toStringAsFixed(1)}ms'].join('\n');
+  }
+
+  static void clear() {
+    us.clear();
+    n.clear();
+  }
+}

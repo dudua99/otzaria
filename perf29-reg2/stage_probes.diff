@@ -1,0 +1,218 @@
+diff --git a/lib/find_ref/repository/find_ref_db_isolate.dart b/lib/find_ref/repository/find_ref_db_isolate.dart
+index 70d69f5f5..dd706e05d 100644
+--- a/lib/find_ref/repository/find_ref_db_isolate.dart
++++ b/lib/find_ref/repository/find_ref_db_isolate.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/core/perf_t.dart';
+ import 'dart:async';
+ import 'dart:isolate';
+ 
+@@ -683,7 +684,7 @@ class FindRefDbIsolate {
+       if (cancellable) 'scope': searchScope,
+       if (background) 'lane': _backgroundLane,
+     });
+-    return completer.future;
++    return PerfT.async('rt:$method', () => completer.future);
+   }
+ 
+   /// מקדם את מחזור השאילתות ומורה ל-worker לזרוק כל בקשה **ממתינה** של
+diff --git a/lib/find_ref/repository/find_ref_repository.dart b/lib/find_ref/repository/find_ref_repository.dart
+index cda359a63..c97b4a67a 100644
+--- a/lib/find_ref/repository/find_ref_repository.dart
++++ b/lib/find_ref/repository/find_ref_repository.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/core/perf_t.dart';
+ import 'dart:async';
+ import 'dart:io';
+ import 'dart:isolate';
+@@ -1033,6 +1034,8 @@ class FindRefRepository {
+     bool preferBavli = false,
+     FindRefVisibility? visibility,
+   }) async {
++ final __sw = Stopwatch()..start();
++ try {
+     try {
+       final occupied = <AltTocResultKey>[];
+       final replaceable = <AltTocResultKey>[];
+@@ -1166,7 +1169,8 @@ class FindRefRepository {
+     } catch (e, st) {
+       debugPrint('[FindRef] Global AltToc fallback failed: $e\n$st');
+     }
+-  }
++  } finally { PerfT.us["altTocMatches"] = (PerfT.us["altTocMatches"] ?? 0) + __sw.elapsedMicroseconds; PerfT.n["altTocMatches"] = (PerfT.n["altTocMatches"] ?? 0) + 1; }
++}
+ 
+   /// סוג הקובץ והנתיב של ספר מ-[BooksCache], לאייקון של תוצאת AltToc גלובלית
+   /// (שורת ה-AltToc עצמה אינה נושאת אותם). ספר שאינו במטמון נשאר כברירת מחדל.
+@@ -1463,7 +1467,7 @@ class FindRefRepository {
+       respectHidden: respectHidden,
+       preferences: preferences,
+     );
+-    final literalResults = await search(ref);
++    final literalResults = await PerfT.async('findRefsForQuery', () => search(ref));
+     if ((expanded == ref && namedLaws == null) ||
+         literalResults.any(_isSpecificReference)) {
+       return literalResults;
+@@ -1520,9 +1524,9 @@ class FindRefRepository {
+       debugPrint('[FindRef] Database not initialized');
+       await _throwLibraryUnavailable();
+     }
+-    await _ensureReferenceBooksLoaded();
++    await PerfT.async('ensureLoaded', () => _ensureReferenceBooksLoaded());
+ 
+-    final visibility = await _currentVisibility(respectHidden: respectHidden);
++    final visibility = await PerfT.async('visibility', () => _currentVisibility(respectHidden: respectHidden));
+     final personal = preferences == null || preferences.isEmpty
+         ? null
+         : _PersonalRanking(
+@@ -1652,7 +1656,7 @@ class FindRefRepository {
+             result,
+       ];
+     }
+-    var detection = _detectBooks(books, queryTokens);
++    var detection = PerfT.sync('detectBooks', () => _detectBooks(books, queryTokens));
+     // קידומת סוגה אינה נגרעת משם מדויק ("שו"ת חתם סופר").
+     // בשאר המקרים הזיהוי בלעדיה גובר רק כשהוא מכסה יותר טוקנים.
+     if (queryTokens.length > 1 &&
+@@ -1671,7 +1675,7 @@ class FindRefRepository {
+       }
+     }
+ 
+-    final results = await resultsFor(queryTokens, books, detection);
++    final results = await PerfT.async('resultsFor', () => resultsFor(queryTokens, books, detection));
+     final soleResult = results.singleOrNull;
+     // שו"ת/תשובות עוברים קודם בהחלפת הסוגה, שמוצאת את השם המלא.
+     if (queryTokens.length > 1 &&
+@@ -2139,6 +2143,8 @@ class FindRefRepository {
+   Future<List<DbReferenceResult>> _singleWordResults(
+     _FindRefSearch search,
+   ) async {
++ final __sw = Stopwatch()..start();
++ try {
+     final queryTokens = search.queryTokens;
+     final results = <DbReferenceResult>[];
+     final directMatches = <DbReferenceResult>{};
+@@ -2179,7 +2185,8 @@ class FindRefRepository {
+       personal: search.personal,
+     );
+     return await _awaitCurrent(_enrichWithPaths(ranked));
+-  }
++  } finally { PerfT.us["singleWord"] = (PerfT.us["singleWord"] ?? 0) + __sw.elapsedMicroseconds; PerfT.n["singleWord"] = (PerfT.n["singleWord"] ?? 0) + 1; }
++}
+ 
+   bool _preferBavli(_BookDetection detection, List<String> queryTokens) =>
+       detection.hits.any((hit) {
+@@ -2200,6 +2207,8 @@ class FindRefRepository {
+     _FindRefSearch search,
+     SeforimRepository? repository,
+   ) async {
++ final __sw = Stopwatch()..start();
++ try {
+     final queryTokens = search.queryTokens;
+     final detection = search.detection;
+     final preferBavli = _preferBavli(detection, queryTokens);
+@@ -2388,7 +2397,8 @@ class FindRefRepository {
+     return await _awaitCurrent(
+       _enrichWithPaths(withLocationFirst(located, ranked)),
+     );
+-  }
++  } finally { PerfT.us["multiWord"] = (PerfT.us["multiWord"] ?? 0) + __sw.elapsedMicroseconds; PerfT.n["multiWord"] = (PerfT.n["multiWord"] ?? 0) + 1; }
++}
+ 
+   /// [located] בראש [ranked], בלי ההופעה שלו שם. ההשוואה כוללת את המסד:
+   /// ספר מצורף באותו `bookId` ובאותה הפניה הוא ספר אחר.
+@@ -3642,6 +3652,8 @@ class FindRefRepository {
+     Future<Map<int, _ExactLine>> Function(List<int> bookIds, String refKey)?
+     resolveLineRefs,
+   }) async {
++ final __sw = Stopwatch()..start();
++ try {
+     final queryTokens = search.queryTokens;
+     final folderMatchLengths = <ReferenceBookHit, int>{};
+     // רק המילה האחרונה עשויה להיות באמצע הקלדה, וראשי-תיבות בגרשיים הם מילה שלמה
+@@ -3877,7 +3889,8 @@ class FindRefRepository {
+       }
+     }
+     return out;
+-  }
++  } finally { PerfT.us["secondary"] = (PerfT.us["secondary"] ?? 0) + __sw.elapsedMicroseconds; PerfT.n["secondary"] = (PerfT.n["secondary"] ?? 0) + 1; }
++}
+ 
+   /// שם התיקייה ואחריו הכותרת ('שות פלוני חלק א'): בספרים אישיים שם הספר יושב
+   /// לרוב על התיקייה. רק לספרים שהמנוע לא מצא בצירוף [phrase].
+@@ -3973,6 +3986,8 @@ class FindRefRepository {
+   Future<List<DbReferenceResult>> _enrichWithPaths(
+     List<DbReferenceResult> results,
+   ) async {
++ final __sw = Stopwatch()..start();
++ try {
+     // Only fetch paths for results that don't already have one set.
+     // Personal books have bookPath='ספרים אישיים' pre-set; enriching them via
+     // the official DB would overwrite that with a colliding official book's path
+@@ -4014,7 +4029,8 @@ class FindRefRepository {
+       return r.copyWith(bookPath: path);
+     }).toList();
+     return _dropTalmudBavliPdfRefs(enriched);
+-  }
++  } finally { PerfT.us["enrich"] = (PerfT.us["enrich"] ?? 0) + __sw.elapsedMicroseconds; PerfT.n["enrich"] = (PerfT.n["enrich"] ?? 0) + 1; }
++}
+ 
+   /// מילות הכותרת והכינוי חולקות ציון כיסוי, כדי שכינוי קצר לא ידחק נושא
+   /// מפורש או כינוי ארוך יותר ממכסת חיפושי תוכן העניינים.
+@@ -4023,6 +4039,8 @@ class FindRefRepository {
+     List<String> queryTokens,
+     Map<ReferenceBookHit, int> coverage,
+   ) {
++ final __sw = Stopwatch()..start();
++ try {
+     final hits = detection.hits;
+     final significant = _significantTokens(queryTokens);
+     if (hits.length <= _maxTocLookups || significant.length < 2) return hits;
+@@ -4043,7 +4061,8 @@ class FindRefRepository {
+           return c != 0 ? c : a.index.compareTo(b.index);
+         });
+     return [for (final e in indexed) e.hit];
+-  }
++  } finally { PerfT.us["prioritize"] = (PerfT.us["prioritize"] ?? 0) + __sw.elapsedMicroseconds; PerfT.n["prioritize"] = (PerfT.n["prioritize"] ?? 0) + 1; }
++}
+ 
+   /// כרך אחר דורש התאמה פנימית כשהתגלה כרך מבוקש עם אותו שם חיבור.
+   static Map<String, List<({String unit, int number})>> _volumeRequirements(
+@@ -4637,6 +4656,8 @@ class FindRefRepository {
+     List<DbReferenceResult> results, {
+     List<String> queryTokens = const [],
+   }) {
++ final __sw = Stopwatch()..start();
++ try {
+     final seen = <String>{};
+     final out = <DbReferenceResult>[];
+     final bookKeys = [for (final r in results) _dedupeBookKey(r)];
+@@ -4680,7 +4701,8 @@ class FindRefRepository {
+     }
+ 
+     return out;
+-  }
++  } finally { PerfT.us["dedupe"] = (PerfT.us["dedupe"] ?? 0) + __sw.elapsedMicroseconds; PerfT.n["dedupe"] = (PerfT.n["dedupe"] ?? 0) + 1; }
++}
+ 
+   /// An AltToc leaf on the line right under a TOC heading ("[סימן כה] ..." vs
+   /// "סימן כה") that covers no query token the heading lacks: same place.
+@@ -4763,6 +4785,8 @@ class FindRefRepository {
+     String rawQuery = '',
+     _PersonalRanking? personal,
+   }) {
++ final __sw = Stopwatch()..start();
++ try {
+     if (results.length < 2) return results;
+     final quotedWords = quotedWordsOf(rawQuery, _normalizeForMatch);
+     final punctuationAgrees = <String, bool>{};
+@@ -5021,7 +5045,8 @@ class FindRefRepository {
+     }
+ 
+     return _rankedItems(decorated, kept, end, rankQuery, personal);
+-  }
++  } finally { PerfT.us["rank"] = (PerfT.us["rank"] ?? 0) + __sw.elapsedMicroseconds; PerfT.n["rank"] = (PerfT.n["rank"] ?? 0) + 1; }
++}
+ 
+   /// [kept] — מה שנשאר מ-[decorated] אחרי החיתוך ב-[cutoff]. בלי העדפות זה
+   /// הפלט כולו; איתן הסידור האישי רק מזיז שורות בתוכו ומוסיף מעטות.
