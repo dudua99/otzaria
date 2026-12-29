@@ -11,3 +11,9 @@ plan: persisted closure log (user-state list, seq per disable/remove/enable entr
   WorkspaceRepository applies entries > watermark on load (in memory) and inside every mutate (frozen snapshots carry their capture seq);
   backup restore resets watermarks to the current max (not an event); warning counts all windows + all saved workspaces and warns when they cannot be read.
 next: flutter SDK setup, then port the 4+4+4 review scenarios to failing tests
+
+heartbeat 2026-12-29T05:52:42Z: wip: wip/fix-re8073c 7aa956a9b
+done so far: PluginTabClosures log (lib/plugins/services/plugin_tab_closures.dart), Workspace.pluginClosureSeq, WorkspaceRepository prune on load/mutate,
+  TabsBloc.pluginClosureSeq, PluginTabClosureWatcher (open_tool_tab.dart) replaces static closedByUser, WorkspaceBloc stamps snapshot seq at add(),
+  warning reads repo + unsaved-changes + unreadable workspaces. test/tools/plugin_tabs_close_history_workspaces_test.dart ported: 12/12 pass.
+next: port plugin_tabs_partial_list_test, plugin_disable_other_window_test, backup_service_test, close_plugin_pane_in_split_test; then new scenario tests (25.12 1-4 + frozen snapshot)
