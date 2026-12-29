@@ -59,3 +59,26 @@ for (a): the opposite arrow is pressed and its KeyUp goes to another window. Bot
 failing tests through the real reader (CombinedView), check also PDF, page shape and the side pane, then the root fix that the last unit
 describes: remember only arrows this widget itself received, and stop the hold when the focus goes to a descendant that handles arrows. Keep
 key repeat and the change of direction. BODY: Refs #8401 and say honestly that the reporter's own steps are not known.
+
+## flaky29b (#5216; the coordinator read the logs of 28 failed "Test (shard)" jobs, 14.12 to 27.12)
+About 20 of 28 are not tests: exit 100 (apt), 22 / 35 (curl) or a checkout problem of the runner, mostly 15-16.12 and 24-27.12. Real test failures:
+- test/text_book/view/page_shape/page_shape_super_commentary_wait_test.dart: 16.12 ("החלפת האב היחיד ... משמרת את הטור bottom", "מפרש שמור שאינו
+  ברשימה ... אינו נתקע") and 27.12 ("... bottomRight", "משחזר מפרש על יחיד בטור left"). That run also passed the 32 minute limit.
+- test/semantic_search/semantic_drive_files_test.dart: 22.12 and 25.12, "ביטול אינו משחרר כונן לפני שקריאה חוסמת באמת חזרה".
+- test/reports/link_target_report_dialog_test.dart: 27.12, "a preview reports the book containing the anchor" main=true/false, hung 10 minutes twice.
+- once each: test/data_providers/custom_folder_add_worker_test.dart (16.12), test/utils/file/plain_text_book_off_main_isolate_test.dart (21.12).
+First three: find the cause (repeat under CPU load, --concurrency as in CI, random order), fix the cause in the test or in the code. Not a longer
+timeout, not a retry. Check git log whether one was fixed since. ONE branch. Say in VERDICT which fix is a real bug of the app.
+
+## 8138c = section 8138b above (the old key has an old result; take the branch ...-on8298 @ d7c6a14dd or f9946d5d6, the newer one)
+## re8253c = section re8253 above (the old key has an old result: prbody/re8253-fix, branch fix/page-shape-initial-links-8176-v3)
+
+## re8307 qa
+Y-PLONI found a second fault: choosing an outdated entry of the list is refused, but it still changes the target of PageDown (page 1, outdated
+choice of page 5, PageDown goes to 6 instead of 2). The result does not mention it: test first, fix if it is still there. Take the REAL SHOTS.
+The Android check is done by the coordinator.
+
+## lib8399 (library data, SeforimLibrary, branch otzaria)
+"ביאור הגר"א על שולחן ערוך אורח חיים": 0 of 9,476 links have an anchor, in the other three parts 95-99%. The book has three levels in OC (siman,
+seif, letter) and two in the others. Make the anchor step handle three levels, count before / after, verify 30 random anchors against the text.
+Patch + body in wip/fix-lib8399 and prbody/lib8399-fix, no push to that repo. Do not touch the linker.
