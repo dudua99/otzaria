@@ -18,3 +18,4 @@ heartbeat: 2026-12-29T19:27:12Z (loop) shards done: 34
 done: proof 5 compared: same smoke on 26b643ca2 and on 9c1813b56: logs identical (13 Hebrew system fonts with the same category/taamim per font, calendar ZmanCard 14, settings open), 0 FLUTTER ERROR both
 shard: test/plugins	+5257 ~17 -1	fail:1#6313aa68	+5257 ~17 -1	fail:1#6313aa68
 next: remaining shards (printing..workspaces, ROOT), flutter analyze, prbody/split29d2-fix
+heartbeat: 2026-12-29T19:42:15Z (loop) shards done: 39
