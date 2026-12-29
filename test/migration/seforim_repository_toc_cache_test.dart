@@ -607,9 +607,14 @@ void main() {
     group('SeforimRepository — שם חלופי למילת מבנה', () {
       Future<int> buildResponsaBook(
         String title,
-        List<String> headings,
-      ) async {
-        final catId = await createCategory();
+        List<String> headings, {
+        String? category,
+      }) async {
+        final catId = category == null
+            ? await createCategory()
+            : await repository.insertCategory(
+                Category(title: category, parentId: null, level: 0),
+              );
         final bookId = await createBook(catId, title);
         await insertLines(
           bookId,
@@ -683,7 +688,7 @@ void main() {
           final bookId = await buildResponsaBook('שות הרשבא חלק א', [
             'סימן א',
             'סימן קלג',
-          ]);
+          ], category: 'שו״ת');
           final results = await repository.getTocEntriesForReference(
             bookId,
             'שות הרשבא חלק א',
@@ -699,7 +704,7 @@ void main() {
         final bookId = await buildResponsaBook('תשובות', [
           'סימן ה',
           'תשובה ה',
-        ]);
+        ], category: 'שו״ת');
         final results = await repository.getTocEntriesForReference(
           bookId,
           'תשובות',
@@ -723,6 +728,22 @@ void main() {
           );
         },
       );
+
+      test('"תשובה ה" אינו מחליף "סימן ה" בספר שאינו שו"ת (#8486)', () async {
+        final bookId = await buildResponsaBook('טור', [
+          'סימן א',
+          'סימן ה',
+        ], category: 'הלכה');
+        final results = await repository.getTocEntriesForReference(
+          bookId,
+          'טור',
+          queryTokens: ['תשובה', 'ה'],
+        );
+        expect(
+          results.map((r) => r['reference']),
+          isNot(contains('טור סימן ה')),
+        );
+      });
 
       // issue #4893 — אותה רמה נקראת "כלל" בציטוט ו"שער" בספר.
       test('"כלל לה" מוצא את "שער לה"', () async {

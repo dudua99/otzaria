@@ -2911,8 +2911,7 @@ class FindRefRepository {
       (token) =>
           hebrewTokenAlternatives(token).any(refTokens.contains) ||
           matchesOtherVolumeWord(token, refTokens) ||
-          (!hasLiteralTocMatch &&
-              matchesOtherStructureWord(token, refTokens, queryTokens: query)),
+          (!hasLiteralTocMatch && matchesOtherStructureWord(token, refTokens)),
     );
     for (final entry in toc.altToc) {
       final ref = entry['reference'] as String;

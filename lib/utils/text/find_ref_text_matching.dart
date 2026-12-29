@@ -199,8 +199,9 @@ bool hasStructureAlias(String token) =>
     isStructureWord(token) || responsaUnitWords.contains(token);
 
 /// האם כותרת הערך [ownTokens] נקראת בשם חלופי של מילת המבנה [token].
-/// ל"סימן" החלופות הן [responsaUnitWords], ולהן "סימן" — אלא אם "סימן"
-/// כבר כתוב ב-[queryTokens] ("תשובה סימן א" אינו "סימן סימן א").
+/// ל"סימן" החלופות הן [responsaUnitWords]. להן "סימן", רק כשב-[queryTokens]
+/// אחריהן מספר שגם הוא בכותרת ("תשובה קלג" מול "סימן קלג"), ו"סימן" אינו
+/// כתוב בשאילתה עצמה.
 bool matchesOtherStructureWord(
   String token,
   List<String> ownTokens, {
@@ -208,7 +209,13 @@ bool matchesOtherStructureWord(
 }) {
   if (_isSiman(token)) return responsaUnitWords.any(ownTokens.contains);
   if (responsaUnitWords.contains(token)) {
-    return !queryTokens.any(_isSiman) && ownTokens.contains('סימן');
+    final at = queryTokens.indexOf(token);
+    return at >= 0 &&
+        at + 1 < queryTokens.length &&
+        !queryTokens.any(_isSiman) &&
+        ownTokens.contains('סימן') &&
+        readsAsHebrewNumber(queryTokens[at + 1]) &&
+        hebrewTokenAlternatives(queryTokens[at + 1]).any(ownTokens.contains);
   }
   for (final group in _structureWordGroups) {
     if (group.contains(token)) {
