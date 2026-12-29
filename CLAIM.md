@@ -7,3 +7,4 @@ done so far:
 running: harness on v44 for q_mid (1296), q_mine (4698), q_all (17648) -> /root/fv/b5_*.tsv (re-run: FV_DB=/root/v44/seforim.db FV_RULES=1 FV_TOP=50 FV_Q=... FV_OUT=... flutter test test/fv_harness_test.dart)
 heartbeat: 2026-12-29T16:33:52Z
 next: compare with dev TSVs (wip/qa-8437r base8458/mid_base8458, wip/fix-8437r-data base.tsv.gz), new branch -8138e on upstream/dev, tests, BODY
+heartbeat: 2026-12-29T16:48:55Z (loop)
