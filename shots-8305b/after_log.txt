@@ -1,0 +1,56 @@
+lib=/root/.local/share/otzaria/books
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+tabs at start: 0
+phase=after
+folder /root/otzaria-8305b-books: [ספר בדיקה בלי מבנה.txt, ספר בדיקה בלי מבנה.כותרות.csv, ספר בדיקה מבנה כותרות.txt, ספר בדיקה מבנה כותרות.כותרות.csv]
+unnamed csv:
+רמה,כותרת,שורה
+1,חלק ראשון,2
+2,פרק א,3
+3,סעיף א,4
+3,סעיף ב,5
+2,פרק ב,6
+3,סעיף א,7
+1,חלק שני,8
+2,פרק א,9
+3,סעיף א,10
+2,פרק ב,11
+3,סעיף א,12
+
+named csv:
+מבנה,רמה,כותרת,שורה
+כותרות,1,חלק ראשון,2
+כותרות,2,פרק א,3
+כותרות,2,פרק ב,6
+כותרות,1,חלק שני,8
+כותרות,2,פרק א,9
+כותרות,2,פרק ב,11
+
+folder registered before=true folders=[/root/otzaria-8305b-books]
+scan done message=הסריקה הושלמה: 0 ספרים נוספו, 2 עודכנו error=null
+[after_unnamed] book "ספר בדיקה בלי מבנה" user=true source=u lines=14 leftPane=true
+[after_unnamed] "כותרות" texts=1
+[after_unnamed] click tab at Offset(1055.0, 125.5)
+xwininfo:  Absolute upper-left X: 0 Absolute upper-left Y: 0 Width: 1280 Height: 800 
+window origin x=0 y=0
+[after_unnamed] tiles=[חלק ראשון(level=2,children=true,expanded=false,x=1191), חלק שני(level=2,children=true,expanded=false,x=1191)]
+pre-shot after_unnamed navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready after_unnamed window=1280x800 view=1280x800 dpr=1.0
+[after_unnamed] collapse-all buttons=1
+[after_unnamed] button isCollapsed=true
+[after_unnamed_expanded] tiles=[חלק ראשון(level=2,children=true,expanded=true,x=1191), פרק א(level=3,children=true,expanded=true,x=1191), סעיף א(level=4,children=false,expanded=false,x=1191), סעיף ב(level=4,children=false,expanded=false,x=1191), פרק ב(level=3,children=true,expanded=true,x=1191), סעיף א(level=4,children=false,expanded=false,x=1191), חלק שני(level=2,children=true,expanded=true,x=1191), פרק א(level=3,children=true,expanded=true,x=1191), סעיף א(level=4,children=false,expanded=false,x=1191), פרק ב(level=3,children=true,expanded=true,x=1191), סעיף א(level=4,children=false,expanded=false,x=1191)]
+pre-shot after_unnamed_expanded navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready after_unnamed_expanded window=1280x800 view=1280x800 dpr=1.0
+[after_named] book "ספר בדיקה מבנה כותרות" user=true source=u lines=14 leftPane=true
+[after_named] "כותרות" texts=1
+[after_named] click tab at Offset(1055.0, 125.5)
+[after_named] tiles=[כותרות(level=0,children=true,expanded=true,x=1191), חלק ראשון(level=2,children=true,expanded=false,x=1191), חלק שני(level=2,children=true,expanded=false,x=1191)]
+pre-shot after_named navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready after_named window=1280x800 view=1280x800 dpr=1.0
+[after_named] collapse-all buttons=1
+[after_named] button isCollapsed=true
+[after_named_expanded] tiles=[כותרות(level=0,children=true,expanded=true,x=1191), חלק ראשון(level=2,children=true,expanded=true,x=1191), פרק א(level=3,children=false,expanded=false,x=1191), פרק ב(level=3,children=false,expanded=false,x=1191), חלק שני(level=2,children=true,expanded=true,x=1191), פרק א(level=3,children=false,expanded=false,x=1191), פרק ב(level=3,children=false,expanded=false,x=1191)]
+pre-shot after_named_expanded navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 2, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} hebrewUi=true indexingTexts=[] progressIndicators=0 snackbars=0 dialogs=0
+ready after_named_expanded window=1280x800 view=1280x800 dpr=1.0
+done
