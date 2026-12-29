@@ -1274,6 +1274,7 @@ const Map<String, Map<String, String>> kSettingsCatalogs = {
     'לא ניתן לפתוח את תוצאות החיפוש להדפסה': 'Could not open the search results for printing',
     'לא ניתן לקבוע את גרסת הספרייה המותקנת.': 'The installed library version could not be determined.',
     'לא ניתן לקרוא את הדיווחים השמורים. נסו שוב; הדיווחים לא נמחקו.': 'The saved reports could not be read. Try again; no reports were deleted.',
+    'לא ניתן לקרוא את שולחנות העבודה השמורים. אם יש בהם כרטיסיות של התוסף, הן ייסגרו.': 'The saved workspaces could not be read. Any tabs of the plugin in them will be closed.',
     'לא ניתן לשחזר דיווחים שנמחקו.': 'Deleted reports cannot be restored.',
     'לא ניתן לשמור את הטיוטה. הטופס נשאר פתוח; נסו שוב.': 'The draft could not be saved. The form remains open; please try again.',
     'לא ניתן לשמור את קבוצת התוספים. בדוק אם הקבוצה השתנתה ונסה שוב.': 'Could not save the plugin group. Check whether it changed, then try again.',
