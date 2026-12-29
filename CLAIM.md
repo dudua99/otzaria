@@ -41,3 +41,7 @@ heartbeat: 2026-12-29T20:12:20Z (loop) shards done: 46
 heartbeat: 2026-12-29T20:27:23Z (loop) shards done: 48
 heartbeat: 2026-12-29T20:42:26Z (loop) shards done: 52
 heartbeat: 2026-12-29T20:57:29Z (loop) shards done: 59
+---
+2026-12-29T21:05:40Z
+shards: all 60 equal (branch vs 26b643ca2), 41369/362/22 both
+done: prbody/split29d2-fix ada8f44, branch refactor/split-d-2912 9c1813b56
