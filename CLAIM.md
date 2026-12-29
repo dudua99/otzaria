@@ -635,3 +635,7 @@ test/pdf_book/pdf_toolbar_book_title_test.dart | kept | T3 29.12 diff read (#830
 Mutations in lib/book_common/view/reader_book_title.dart (scratch worktree, dev 3cdceaebb): M2 Row mainAxisSize always min → ONLY text_book_title_overflow "the split title fills the center" fails; M3 split condition (fillWidth || titleOverflows) → true → ONLY reader_nav_center "כותרת PDF באנגלית שנכנסת שומרת על סדר הקריאה ב-RTL" fails; M1 always max → nothing fails, because without fillWidth the title is split only when it overflows, and then the Row fills the width either way (min vs max not observable — lib note, not a test gap).
 Green on dev: pdf_page_keys + pdf_toolbar_book_title + text_book_title_overflow + reader_nav_center 90/90.
 T3 29.12: no commits (kept).
+
+## RUN T1 29.12 (helping) — upstream/dev 3cdceaebb → bb0321f00 (#8313 commentator preview loads more on scroll)
+test/book_common/view/commentator_notes_preview_test.dart | kept | T1 29.12 diff read on dev bb0321f00 (#8313): new case 'גלילה לסוף ההערות טוענת את הבאות בלי לחיצה (#8171)' (issue-tagged): scrollUntilVisible → exactly initial+step shown and 'הצג עוד (12)'; copy-limit loop adapted (scroll may load by itself, tap only when the button is still there) — same final assert (button gone). Green 22/0/0 with the #8312/#8314 files.
+test/book_common/view/commentator_links_preview_test.dart | skipped(open PR #8114) | changed by #8313 (+89); #8114 still open 29.12 03:30Z and edits it.
