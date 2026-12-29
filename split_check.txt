@@ -1,0 +1,71 @@
+
+MISSING code: 2
+  x1 _setTransform(scale.clamp(_minimumScale(g), maxScale), Offset(t.x, t.y));
+  x1 next = (_scale * factor).clamp(_minimumScale(g), maxScale).toDouble();
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 10
+  x1 _setTransform(
+  x1 scale.clamp(_minimumScale(g), TalmudDafPagerState.maxScale),
+  x1 Offset(t.x, t.y),
+  x1 next = (_scale * factor)
+  x1 .clamp(_minimumScale(g), TalmudDafPagerState.maxScale)
+  x1 .toDouble();
+  x1 TalmudDafPager,
+  x1 TalmudDafPagerState,
+  x1 DafSegmentTap,
+  x1 dafMarkSegmentSource;
+
+ADDED imports/parts/extensions/comments/brackets: 36
+  x1 import 'dart:async';
+  x1 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+  x1 import 'package:flutter/material.dart';
+  x1 import 'package:flutter_bloc/flutter_bloc.dart';
+  x1 import 'package:otzaria/tzurat_hadaf/bloc/talmud_daf_bloc.dart';
+  x1 import 'package:otzaria/tzurat_hadaf/bloc/talmud_daf_event.dart';
+  x1 import 'package:otzaria/tzurat_hadaf/bloc/talmud_daf_state.dart';
+  x1 import 'package:otzaria/tzurat_hadaf/models/talmud_daf_ref.dart';
+  x1 import 'package:otzaria/widgets/feedback/otzaria_error_state.dart';
+  x1 import 'package:tzurat_hadaf/tzurat_hadaf.dart';
+  x1 import '../models/daf_reader_actions.dart';
+  x1 import '../repository/daf_divine_names.dart';
+  x1 import '../repository/talmud_daf_repository.dart';
+  x1 import 'package:otzaria/text_display/models/text_display_profile.dart';
+  x1 import 'daf_selection_actions.dart';
+  x1 import 'daf_highlights.dart';
+  x1 part 'talmud_daf_pager_toolbar.dart';
+  x1 part 'talmud_daf_pager_zoom.dart';
+  x1 part 'talmud_daf_pager_context_menu.dart';
+  x1 part 'talmud_daf_pager_keyboard.dart';
+  x4 }
+  x1 );
+  x4 part of 'talmud_daf_pager.dart';
+  x1 extension _DafPagerContextMenu on TalmudDafPagerState {
+  x1 extension _DafPagerKeyboard on TalmudDafPagerState {
+  x1 extension _DafPagerToolbar on TalmudDafPagerState {
+  x1 extension _DafPagerZoom on TalmudDafPagerState {
+  x1 export 'talmud_daf_pager.dart'
+  x1 show
+  x1 import 'talmud_daf_pager.dart';
+
+RUNS
+  lib/tzurat_hadaf/view/talmud_daf_pager.dart: 1677 lines, 7 blocks
+  lib/tzurat_hadaf/view/talmud_daf_pager_context_menu.dart: 115 lines, 2 blocks
+  lib/tzurat_hadaf/view/talmud_daf_pager_keyboard.dart: 169 lines, 2 blocks
+  lib/tzurat_hadaf/view/talmud_daf_pager_toolbar.dart: 133 lines, 2 blocks
+  lib/tzurat_hadaf/view/talmud_daf_pager_zoom.dart: 135 lines, 12 blocks
+
+NAMES top-level: 11 -> 11
+  gone: []
+  new: []
+
+SIZES
+  lib/tzurat_hadaf/view/talmud_daf_pager.dart: 0 -> 1677
+  lib/tzurat_hadaf/view/talmud_daf_pager_context_menu.dart: 0 -> 115
+  lib/tzurat_hadaf/view/talmud_daf_pager_keyboard.dart: 0 -> 169
+  lib/tzurat_hadaf/view/talmud_daf_pager_toolbar.dart: 0 -> 133
+  lib/tzurat_hadaf/view/talmud_daf_pager_zoom.dart: 0 -> 135
+  lib/tzurat_hadaf/view/talmud_daf_view.dart: 2446 -> 267
+
+RESULT: CHECK: something is missing

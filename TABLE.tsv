@@ -1,0 +1,7 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/tzurat_hadaf/view/talmud_daf_view.dart	2446	267	lib/tzurat_hadaf/view/talmud_daf_pager.dart	2207	הווידג׳ט TalmudDafPager והמצב שלו (TalmudDafPagerState), הטיפוס DafSegmentTap, הפונקציה dafMarkSegmentSource, המחוון _DelayedLoading והסוג _Edge. הקובץ המקורי משאיר את TalmudDafView ואת TalmudDafNavigator, ומייצא את השמות הציבוריים שעברו	36879035b
+lib/tzurat_hadaf/view/talmud_daf_pager.dart	2207	2079	lib/tzurat_hadaf/view/talmud_daf_pager_toolbar.dart	133	סרגל הכלים הצף של הדף (_toolbar): פריסה, הגדלה והקטנה, התאמה, חלונית המפרשים, הדפסה והעתקה	9bc2b6aaf
+lib/tzurat_hadaf/view/talmud_daf_pager.dart	2079	1953	lib/tzurat_hadaf/view/talmud_daf_pager_zoom.dart	135	הגדלה, התאמה לרוחב או לעמוד, גרירה וגלגלת, ושמירה ושחזור של קנה המידה לכל ספר	1a710cdd0
+lib/tzurat_hadaf/view/talmud_daf_pager.dart	1953	1842	lib/tzurat_hadaf/view/talmud_daf_pager_context_menu.dart	115	תפריט ההקשר (יעד הלחיצה, הכנת התפריט, האזור) וסמן העכבר מעל טקסט	38487a7a2
+lib/tzurat_hadaf/view/talmud_daf_pager.dart	1842	1677	lib/tzurat_hadaf/view/talmud_daf_pager_keyboard.dart	169	קיצורי המקלדת: חצים, PageUp/PageDown, רווח, Home/End, הזזת הבחירה, Ctrl+A, Ctrl+C ו-Ctrl+P	c9cb9daba
+lib/printing/view/printing_screen.dart	3685	3685	-	-	לא פוצל: PR פתוח #3036 (מרקר מובנה) משנה את הקובץ	-
