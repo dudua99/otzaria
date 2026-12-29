@@ -123,6 +123,7 @@ class TextBookSearchViewState extends State<TextBookSearchView>
   List<TextSearchResult> searchResults = [];
   final _regexSnippetHighlighter = UserRegexSnippetHighlighter();
   bool _resultsTruncated = false;
+  bool _resultsAroundOpenPlace = false;
   bool _isSearching = false;
   String _searchRequestText = '';
 
@@ -502,25 +503,40 @@ class TextBookSearchViewState extends State<TextBookSearchView>
           _matchPolicy.proximityScope == SearchScope.wordDistance &&
           (_searchMode != SearchMode.fuzzy ||
               _matchPolicy.querySemantics == SearchQuerySemantics.smart);
+      final cancelRequestId = _engineSearch.next();
+
+      final bookRange = BookLineRange(
+        filePath: BookIdentity.indexedFilePath(bookState.book),
+        start: section?.start ?? 0,
+        end: end == null || !includeContinuation
+            ? end
+            : (end == 0xFFFFFFFF ? null : end + 1),
+      );
       final rawResults = await searchBookWithEngine(
         widget.searchRepository,
         query: query,
         limit: kInBookEngineFetchLimit,
-        bookRange: BookLineRange(
-          filePath: BookIdentity.indexedFilePath(bookState.book),
-          start: section?.start ?? 0,
-          end: end == null || !includeContinuation
-              ? end
-              : (end == 0xFFFFFFFF ? null : end + 1),
-        ),
+        bookRange: bookRange,
         settings: _settings,
-        cancelRequestId: _engineSearch.next(),
+        cancelRequestId: cancelRequestId,
       );
+      // יותר הופעות מהמוצגות: אלה שסביב המקום הפתוח, לא רק הראשונות.
+      final aroundOpenPlace = bookState.visibleIndices.isEmpty
+          ? null
+          : await searchBookAroundLine(
+              widget.searchRepository,
+              first: rawResults,
+              anchorLine: bookState.visibleIndices.first,
+              query: query,
+              settings: _settings,
+              bookRange: bookRange,
+              cancelRequestId: cancelRequestId,
+            );
 
       final expectedTitle = bookState.book.title.trim();
 
       final sorted =
-          rawResults
+          (aroundOpenPlace ?? rawResults)
               .where((r) => !r.isPdf && r.title.trim() == expectedTitle)
               .where((r) {
                 if (section == null) return true;
@@ -542,7 +558,9 @@ class TextBookSearchViewState extends State<TextBookSearchView>
               return a.text.compareTo(b.text);
             });
 
-      final (shown: results, :truncated) = limitInBookResults(sorted);
+      final (shown: results, :truncated) = aroundOpenPlace == null
+          ? limitInBookResults(sorted)
+          : (shown: sorted, truncated: true);
 
       debugPrint(
         '📚 TextBookSearch: rawResults=${rawResults.length}, '
@@ -605,6 +623,7 @@ class TextBookSearchViewState extends State<TextBookSearchView>
         _applySearchResults(
           _convertSearchResults(results),
           truncated: truncated,
+          aroundOpenPlace: aroundOpenPlace != null,
         );
         // מספרי השורות מהמנוע הם הבסיס לגלילה ולהדגשה — דריפט תוכן מחטיא
         // בשקט, ולכן מוצגת אזהרה לא-חוסמת לצד התוצאות.
@@ -636,6 +655,7 @@ class TextBookSearchViewState extends State<TextBookSearchView>
   void _applySearchResults(
     List<TextSearchResult> results, {
     bool truncated = false,
+    bool aroundOpenPlace = false,
   }) {
     // השורות שהתקבלו הן מקור האמת להדגשה במדיניות התאמה שאינה ברירת המחדל:
     // האפליקציה אינה מנחשת מה המנוע היה מחזיר (ראו TextBookLoaded).
@@ -692,6 +712,7 @@ class TextBookSearchViewState extends State<TextBookSearchView>
     setState(() {
       searchResults = results;
       _resultsTruncated = truncated;
+      _resultsAroundOpenPlace = aroundOpenPlace;
       _isSearching = false;
       _selectedSearchResultIndex = selectedIndex;
       _selectedResultLine = selectedIndex != null
@@ -712,14 +733,15 @@ class TextBookSearchViewState extends State<TextBookSearchView>
   /// המונה סופר הופעות; כשחלקן חולקות קטע מצוין גם מספר המקומות שברשימה.
   String _resultCountText({required int rows}) {
     final total = searchResults.length;
+    final shown = _resultsAroundOpenPlace ? 'שסביב המקום הפתוח' : 'הראשונות';
     if (rows == total) {
       return _resultsTruncated
-          ? 'מוצגות $total התוצאות הראשונות'
+          ? 'מוצגות $total התוצאות $shown'
           : 'נמצאו $total תוצאות';
     }
     final inRows = rows == 1 ? 'במקום אחד' : 'ב־$rows מקומות';
     return _resultsTruncated
-        ? 'מוצגות $total ההופעות הראשונות $inRows'
+        ? 'מוצגות $total ההופעות $shown $inRows'
         : 'נמצאו $total הופעות $inRows';
   }
 
