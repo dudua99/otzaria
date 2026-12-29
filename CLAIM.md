@@ -7,3 +7,4 @@ heartbeat: 2026-12-29T07:46:45Z
 - diff verified vs pdfTextLineRangeForPageRange (+1) and DB index1=lineIndex+1; new test fails on base, branch 28/28 in the 2 files
 next: related suites running (test/pdf_book + importers) branch vs base
 heartbeat: 2026-12-29T08:05:31Z suites still running (branch at +1243)
+heartbeat: 2026-12-29T08:22:38Z branch suites 1696/0; base suites running
