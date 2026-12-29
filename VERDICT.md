@@ -1,0 +1,36 @@
+READY
+‏split29f: פיצלתי 3 מתוך 6 הקבצים שבשורה, ועוד וידג'ט אחד מקובץ רביעי. 5 קומיטים, וכל אחד מהם מעביר קובץ אחד.
+- ענף: refactor/split-f-2912 @ ba0d7811e, על dev ‏26b643ca2.
+- הקבצים שפוצלו:
+  - find_ref_db_isolate.dart: מ-1685 שורות ל-775. נוספו alt_toc_flat_match.dart ‏(275) ו-find_ref_db_worker.dart ‏(645, קובץ part).
+  - keyed_semantic_backend.dart: מ-1347 שורות ל-969. נוסף keyed_semantic_host.dart ‏(389).
+  - dictionary_lookup_repository.dart: מ-1244 שורות ל-845. נוסף dictionary_entries.dart ‏(403).
+  - book_detail_screen.dart: מ-1438 שורות ל-1358. נוסף widgets/section_title_link.dart ‏(86).
+- לא פוצלו, והסיבה מפורטת ב-TABLE.tsv:
+  - שני ה-providers של שמור וזכור (1205 ו-1178 שורות). כל אחד מהם הוא ChangeNotifier אחד עם מצב פרטי משותף. 5 קובצי בדיקות יורשים מהם ודורסים מתודות, ולכן העברת מתודות ל-extension הייתה משנה את אופן הקריאה להן.
+  - ה-State של book_detail_screen. הוא מסך אחד, וכל פונקציות הבנייה שלו חולקות את אותו מצב.
+- שינויי שמות: ‏`_SectionTitleLink` נקרא עכשיו `SectionTitleLink` ‏(widgets/, ונוסף לו `super.key` בגלל use_key_in_widget_constructors). ‏`_SectionTitleLinkState` נשאר פרטי, בקובץ החדש.
+- part: ‏find_ref_db_worker.dart. הפרוטוקול בין FindRefDbIsolate ל-worker פרטי (`_Bootstrap`, `_workerMain`, `_backgroundLane`), והעברתו ל-part חסכה הפיכה של שלושת השמות לציבוריים.
+- נתיבי הייבוא הישנים ממשיכים לעבוד: כל קובץ מקורי מייצא את מה שיצא ממנו (3 שורות export). לא שיניתי אף קורא.
+- הוכחה 1, ‏split_check מול dev:
+  - MISSING code 9, ‏ADDED code 7, ‏NAMES 36 -> 36, ‏gone ['_SectionTitleLink'], ‏new ['SectionTitleLink'].
+  - 6 מה-MISSING הם שינוי השם. 3 הם שמות ברשימת show של import, ‏(normalizeForFindRefMatch, PlacedHit, SearchOptions), שעברו לרשימה של הקובץ החדש: אותו שם, בשורה אחרת.
+  - ה-ADDED: שינוי השם, ו-`super.key` אחד.
+  - לא חסרה שורת קוד אחת.
+- הוכחה 2: ספרתי את ההפניות לכל שם שהועבר, ב-lib, ב-test וב-integration_test, בלי שורות import. המספרים זהים ב-dev ובענף: Acronym(12), AcronymCatalog(18), Aramaic(154), Laaz(47), ParsedAramaicMeaning(16), Presentation(29), KeyedSemanticHost(6), AppKeyedSemanticHost(10), matchAltTocFlatIndex(17), AltTocQualifiedReferences(5), _workerMain(8), _Bootstrap(25), _Job(14), _TocBatchProgress(4), _backgroundLane(3), SectionTitleLink(6=6).
+- הוכחה 3: ‏flutter analyze על כל הפרויקט: No issues. ‏dart format נקי. ‏ui_lint --check: 0 חדשות, ‏baseline לא השתנה.
+- הוכחה 4: הסוללה המלאה רצה ב-Actions של ה-fork, ‏run 52576215425: ‏5 shards לכל צד, לפי tool/ci/test_shards.dart.
+  - dev ‏26b643ca2: ‏3015 קבצים, עברו 39,590, דולגו 191, כישלון אחד: "כונן תקוע ומעקב אחר קריאות ביטול..." (shard 3).
+  - ענף 11d72e077: ‏3015 קבצים, עברו 39,590, דולגו 191, כישלון אחד: "בדיקת מקום מאוחרת שומרת שגיאת הכנה..." (shard 0).
+  - כל אחד משני הכישלונות עובר בצד השני. השני עבר גם מקומית בענף 6 פעמים מתוך 6, ואינו מייבא אף קובץ שנגעתי בו. שניהם רגישים לתזמון.
+  - הקומיט האחרון (ba0d7811e) משנה רק את DESIGN_SYSTEM.md. 48 הבדיקות שקוראות את המסמך עברו עליו.
+- הוכחה 5: האפליקציה האמיתית (Linux, ‏Xvfb, ספרייה v41) על ענף זה.
+  - עלתה ופתחה את ראשי התיבות, את הארמית ואת שמור וזכור.
+  - נפתח מסך הספר (BookDetailScreen) עם 13 SectionTitleLink.
+  - שאילתות איתור החזירו תוצאות: ‏"ברכות ב" 96, ‏"רמב"ם הלכות שבת פרק א" 1, ‏"שולחן ערוך אורח חיים סימן א" 100.
+  - המילונים נטענו. ‏KeyedSemanticBackend נבנה עם AppKeyedSemanticHost.
+  - 0 שורות FLUTTER ERROR.
+- הוכחה 6: אין ייבוא חדש בנתיב של main.dart. כל ייבוא בקבצים החדשים כבר היה בקובץ המקורי.
+- merge-tree נקי מול dev. מול 65 ה-PR הפתוחים אין התנגשות חדשה. 5 PR נוגעים ב-DESIGN_SYSTEM.md (#8419 #8392 #8315 #8156 #8046), וכולם נקיים מול הענף.
+- נמצא בדרך: אין.
+- לידיעת הרכז: ענפי tmp/split29f-suite-1798565690 ו-tmp/split29f-base-1798565634 נשארו ב-fork. ה-proxy לא מאפשר למחוק ענפים.
