@@ -185,7 +185,7 @@ jobs:
             exit 0
           fi
           for attempt in 1 2 3; do
-            tag=$(gh api repos/Otzaria/SeforimLibrary/releases/latest --jq .tag_name) && [ -n "$tag" ] && break
+            tag=$(gh api repos/Otzaria/SeforimLibrary/releases/tags/v45-20261229144852 --jq .tag_name) && [ -n "$tag" ] && break
             [ "$attempt" = 3 ] && { echo "::error::cannot resolve the latest SeforimLibrary release"; exit 1; }
             sleep 10
           done
