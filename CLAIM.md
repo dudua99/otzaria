@@ -2,3 +2,5 @@ claim: 2026-12-29T20:40:42Z worker 99-U1
 instructions: notes/round29.md perf29 rules + prbody/perf29-reg2-fix VERDICT + wip/fix-perf29-reg2 perf29-reg2/NOTES.md
 wip: wip/fix-perf29-find (none yet)
 next: read NOTES.md, set up library v44 + harness
+2026-12-29T20:55:13Z progress: wip/fix-perf29-find ab115e46f (perf29-find/NOTES.md). alias bigram mask: identical results, -4.1% findRefs (A/B), -7.6% rambam. below 20%.
+next: decide: title-scan index (base work 70%) or report PARTIAL
