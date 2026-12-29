@@ -1,0 +1,29 @@
+name: tmp probe 8458
+on: push
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: webview2 sdk
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2 -OutFile wv2.zip
+          Expand-Archive wv2.zip wv2
+          Get-ChildItem -Recurse wv2/build/native | Select-Object -First 20 FullName
+          reg query "HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" /v pv
+      - name: build
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do set VS=%%i
+          call "%VS%\VC\Auxiliary\Build\vcvars64.bat"
+          cl /nologo /EHsc /Zi /O1 /std:c++17 /DWV2 /Iwv2\build\native\include probe.cpp /link /DEBUG /LIBPATH:wv2\build\native\x64 || exit /b 1
+          copy "%ProgramFiles(x86)%\Windows Kits\10\Debuggers\x64\dbghelp.dll" .
+          copy "%ProgramFiles(x86)%\Windows Kits\10\Debuggers\x64\symsrv.dll" .
+      - name: run popups
+        shell: pwsh
+        timeout-minutes: 10
+        env:
+          POPUPS: "1"
+        run: ./probe.exe wv2comp

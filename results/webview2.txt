@@ -1,0 +1,773 @@
+### WebView2 HWND controller
+  windows attached to top (pid 6936):
+    child  000000000002013E class=Chrome_WidgetWin_0 pid=6936 tid=1176 visible=1 parent=000000000004006C
+    child  0000000000010226 class=Chrome_WidgetWin_1 pid=8768 tid=7740 visible=1 parent=000000000002013E
+    child  0000000000010228 class=Chrome_RenderWidgetHostHWND pid=8768 tid=7740 visible=1 parent=0000000000010226
+    child  0000000000010230 class=Intermediate D3D Window pid=2364 tid=2920 visible=1 parent=0000000000010226
+    owned  00000000000301CC class=IME pid=6936 tid=1176 visible=0
+  process 2364 kind 4
+  process 3528 kind 2
+  process 4208 kind 1
+  process 6812 kind 2
+  process 8768 kind 0
+===== scenario: WebView2 HWND controller, other side running =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took     15ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   9766ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x470
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x470
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x470
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 HWND controller, other side BROWSER process suspended =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took     16ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x4c6
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x4c6
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x4c6
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 HWND controller, other side GPU process suspended =====
+SC_MINIMIZE            took     15ms  (showCmd now 2)
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took     16ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8032ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x517
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x517
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x517
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 HWND controller, other side RENDERER suspended =====
+SC_MINIMIZE            took     15ms  (showCmd now 2)
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took     16ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x568
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8015ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x568
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8031ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x568
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 HWND controller, other side ALL webview processes suspended =====
+SC_MINIMIZE            took     16ms  (showCmd now 2)
+SC_RESTORE(from min)   took     31ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x5b9
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8015ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x5b9
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x5b9
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 HWND controller, other side renderer BUSY (JS loop) =====
+SC_MINIMIZE            took     16ms  (showCmd now 2)
+SC_RESTORE(from min)   took     16ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x601
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x601
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8031ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x601
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=6936 tid=1176 status=3
+  -- IsHungAppWindow at +6s: false/returned
+DONE
+##[group]Run ./probe.exe wv2comp
+[36;1m./probe.exe wv2comp[0m
+shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+##[endgroup]
+### WebView2 COMPOSITION controller
+  windows attached to top (pid 1188):
+    child  000000000006017C class=Chrome_WidgetWin_0 pid=1188 tid=5052 visible=1 parent=0000000000040206
+    owned  00000000000401CC class=IME pid=1188 tid=5052 visible=0
+  process 2984 kind 1
+  process 6440 kind 2
+  process 6472 kind 4
+  process 7512 kind 0
+  process 9048 kind 2
+===== scenario: WebView2 COMPOSITION controller, other side running =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8546ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x470
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x470
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x470
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 COMPOSITION controller, other side BROWSER process suspended =====
+SC_MINIMIZE            took     16ms  (showCmd now 2)
+SC_RESTORE(from min)   took     15ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x4c6
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x4c6
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8015ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x4c6
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 COMPOSITION controller, other side GPU process suspended =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took     15ms  (showCmd now 1)
+SC_MAXIMIZE            took     16ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x517
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x517
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x517
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 COMPOSITION controller, other side RENDERER suspended =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x568
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8015ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x568
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x568
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 COMPOSITION controller, other side ALL webview processes suspended =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took     16ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took     15ms  (showCmd now 1)
+SC_MOVE                took   8015ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x5b9
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x5b9
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x5b9
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WebView2 COMPOSITION controller, other side renderer BUSY (JS loop) =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took     15ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   8015ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x601
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   8015ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x601
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   8000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     uxtheme!DoMsgDefault+0x2d
+     uxtheme!OnDwpSysCommand+0x56
+     uxtheme!_ThemeDefWindowProc+0x75f
+     uxtheme!ThemeDefWindowProcW+0x11
+     USER32!DefWindowProcW+0xca
+     probe!RunScenarioFn+0x102
+     probe!RunWebView+0x601
+     probe!wmain+0x403
+     probe!__scrt_common_main_seh+0x10f
+     KERNEL32!BaseThreadInitThunk+0x17
+     ntdll!RtlUserThreadStart+0x2c
+  -- wait chain at +2s:
+  [0] thread pid=1188 tid=5052 status=3
+  -- IsHungAppWindow at +6s: false/returned
+DONE
+Cleaning up orphan processes
+Terminate orphan process: pid (6624) (vctip)

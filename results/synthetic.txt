@@ -1,0 +1,426 @@
+===== scenario: no other window, other side pumping =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   7281ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WS_CHILD from another PROCESS, other side pumping =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took     16ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   6016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WS_CHILD from another PROCESS, other side NOT pumping (Sleep 10s) =====
+SC_MINIMIZE            took     16ms  (showCmd now 2)
+SC_RESTORE(from min)   took     15ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: owned WS_POPUP from another PROCESS, other side pumping =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: owned WS_POPUP from another PROCESS, other side NOT pumping (Sleep 10s) =====
+SC_MINIMIZE            took   9813ms  (showCmd now 2)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=9024 tid=10140 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took   9797ms  (showCmd now 3)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=9024 tid=10140 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_RESTORE(from max)   took   9813ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=9024 tid=10140 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_MOVE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   6015ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WS_CHILD from another THREAD (same process), other side pumping =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: WS_CHILD from another THREAD (same process), other side NOT pumping (Sleep 10s) =====
+SC_MINIMIZE            took   9797ms  (showCmd now 2)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=2676 tid=9212 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_RESTORE(from min)   took   9813ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=2676 tid=9212 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_MAXIMIZE            took   9797ms  (showCmd now 3)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=2676 tid=9212 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_RESTORE(from max)   took   9797ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=2676 tid=9212 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_MOVE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   6016ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   6015ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: owned WS_POPUP from another THREAD (same process), other side pumping =====
+SC_MINIMIZE            took      0ms  (showCmd now 2)
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took      0ms  (showCmd now 3)
+SC_RESTORE(from max)   took      0ms  (showCmd now 1)
+SC_MOVE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+===== scenario: owned WS_POPUP from another THREAD (same process), other side NOT pumping (Sleep 10s) =====
+SC_MINIMIZE            took   9797ms  (showCmd now 2)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=2676 tid=8428 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_RESTORE(from min)   took      0ms  (showCmd now 1)
+SC_MAXIMIZE            took   9797ms  (showCmd now 3)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=2676 tid=8428 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_RESTORE(from max)   took   9797ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  [1] object type=2 status=6
+  [2] thread pid=2676 tid=8428 status=3
+  -- IsHungAppWindow at +6s: TRUE
+SC_MOVE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_SIZE                took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+SC_KEYMENU             took   6000ms  (showCmd now 1)
+  -- UI stack at +2s:
+     win32u!NtUserMessageCall+0x14
+     USER32!RealDefWindowProcWorker+0xcb
+     USER32!RealDefWindowProcW+0x134
+     ?+0x7ffd9cea43cd
+     ?+0x11da2fed70
+  -- wait chain at +2s:
+  [0] thread pid=2676 tid=8620 status=3
+  -- IsHungAppWindow at +6s: false/returned
+DONE
