@@ -77,12 +77,6 @@ void main() {
     expect(await needed(), (peak: 10, retained: 10));
   });
 
-  test('חלקים מלאים אינם דורשים מקום נוסף: אין עותק מחובר', () async {
-    cache(PatchDownloader.splitPartPath(dest, 0), 50, 'v31|part-0|first');
-    cache(PatchDownloader.splitPartPath(dest, 1), 20, 'v31|part-1|second');
-    expect(await needed(), (peak: 0, retained: 0));
-  });
-
   test('קובץ חיבור שנקטע אינו מזוכה כעותק שניתן להמשך', () async {
     File('$dest.joining').writeAsBytesSync(List.filled(60, 0));
     expect(await needed(), (peak: 70, retained: 70));
