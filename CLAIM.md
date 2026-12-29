@@ -883,3 +883,6 @@ CLAIM T3 29.12 01:25Z: test/text_book/view/text_book_title_overflow_test.dart (c
 test/text_book/view/text_book_title_overflow_test.dart | kept | T3 29.12 diff read on dev 3cdceaebb (#8309, +1): 'the split title fills the center' — combined view, row.size.width == maxWidth; the only test of fillWidth → MainAxisSize.max (M2 always-min fails only it). Import of startTruncatedTitle moved to reader_book_title.dart.
 Mutations in lib/book_common/view/reader_book_title.dart (scratch worktree, dev 3cdceaebb): M2 Row mainAxisSize always min → ONLY text_book_title_overflow "the split title fills the center" fails; M3 split condition (fillWidth || titleOverflows) → true → ONLY reader_nav_center "כותרת PDF באנגלית שנכנסת שומרת על סדר הקריאה ב-RTL" fails; M1 always max → nothing fails, because without fillWidth the title is split only when it overflows, and then the Row fills the width either way (min vs max not observable — lib note, not a test gap).
 Green 90/90 (with the 3 sibling files). T3 29.12: no commits (kept).
+
+## RUN T3 29.12 04:20Z (helping) — upstream/dev 3cdceaebb → 113769dc5 (#8312 #8313 #8314 #8316 #8317)
+CLAIM T3 29.12 04:35Z: test/text_book/utils/link_processing_test.dart (+17 from #8317) — auditing now. Any change → NEW group test/audit-ta1f.
