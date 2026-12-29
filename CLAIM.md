@@ -877,3 +877,6 @@ test/text_book/view/combined_view/combined_book_screen_test.dart | kept | T2 28.
 ## RUN T1 29.12 00:21Z — upstream/dev 58c150322 → cb4800b9e (#8239, #8267, #8281, #8027, #8298, #8293, #8303)
 CLAIM T1 29.12 00:35Z (dev cb4800b9e, #8303): test/text_book/view/page_shape/simple_text_viewer_right_click_outside_selection_test.dart (changed) — auditing now
 test/text_book/view/page_shape/simple_text_viewer_right_click_outside_selection_test.dart | kept | T1 29.12 diff read on dev cb4800b9e (#8303): line 1 now wraps (60 filler words) so the 2nd 'ראשונה' is on another display line; new step: right-click on unselected 'ועוד' in the SAME display line keeps the selection (selectedSearch findsOneWidget) — the #8269 fix (live selection ranges), then the other-line click still clears it. Issue-tagged (#7928/#8269), exact finds; green (1/1).
+
+## RUN T3 29.12 (helping) — upstream/dev → 3cdceaebb (#8309 shared reader title)
+CLAIM T3 29.12 01:25Z: test/text_book/view/text_book_title_overflow_test.dart (changed) — auditing now. Any change → NEW group.
