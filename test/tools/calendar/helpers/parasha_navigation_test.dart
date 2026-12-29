@@ -16,10 +16,10 @@ const _library = [
 ];
 
 final _entries = [
+  // אחת העליות, לפני השורשים ובשם של פרשה: לעולם אינה יעד.
+  (id: 999, parentId: 0, level: 1, lineIndex: 5, text: 'בראשית'),
   for (var i = 0; i < _library.length; i++)
     (id: i, parentId: null, level: 0, lineIndex: i * 10, text: _library[i]),
-  // אחת העליות: לעולם אינה יעד.
-  (id: 999, parentId: 0, level: 1, lineIndex: 5, text: 'בראשית'),
 ];
 
 void main() {
