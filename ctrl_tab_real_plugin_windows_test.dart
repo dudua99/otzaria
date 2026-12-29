@@ -1,0 +1,251 @@
+// #8442: Ctrl+Shift+Tab twice after a click inside a REAL plugin WebView2,
+// in the real app (app.main) with a really installed plugin. Windows only.
+import 'dart:async';
+import 'dart:ffi' hide Size;
+import 'dart:io';
+
+import 'package:ffi/ffi.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_event.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/plugins/bloc/plugin_system_bloc.dart';
+import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
+import 'package:otzaria/plugins/models/installed_plugin.dart';
+import 'package:otzaria/plugins/models/plugin_manifest.dart';
+import 'package:otzaria/plugins/repository/plugin_registry_repository.dart';
+import 'package:otzaria/plugins/services/plugin_runtime_dispatcher.dart';
+import 'package:otzaria/plugins/services/plugin_webview_runtime.dart';
+import 'package:otzaria/plugins/view/plugin_tab_page.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/tabs/models/tool_tab.dart';
+import 'package:path/path.dart' as p;
+import 'package:win32/win32.dart';
+
+import 'support/installed_plugin_app.dart';
+import 'support/perf_fixture.dart';
+
+const _id = 'org.otzaria.qa8442';
+const _html = '''<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8">
+<body style="margin:0;background:#eef"><textarea id="t" style="width:95vw;height:90vh;font-size:24px">כאן</textarea></body></html>''';
+
+void say(String s) {
+  // ignore: avoid_print
+  print('P8442R $s');
+}
+
+String cls(HWND h) => using((a) {
+  final b = a<Uint16>(128).cast<Utf16>();
+  GetClassName(h, PWSTR(b), 128);
+  return b.toDartString();
+});
+
+final _user32 = DynamicLibrary.open('user32.dll');
+final _keybd = _user32
+    .lookupFunction<
+      Void Function(Uint8, Uint8, Uint32, IntPtr),
+      void Function(int, int, int, int)
+    >('keybd_event');
+final _mouse = _user32
+    .lookupFunction<
+      Void Function(Uint32, Uint32, Uint32, Uint32, IntPtr),
+      void Function(int, int, int, int, int)
+    >('mouse_event');
+final _setCursor = _user32
+    .lookupFunction<Int32 Function(Int32, Int32), int Function(int, int)>(
+      'SetCursorPos',
+    );
+
+HWND flutterView() {
+  final pid = GetCurrentProcessId();
+  return using((arena) {
+    var top = HWND(nullptr);
+    while (true) {
+      top = FindWindowEx(
+        null,
+        top,
+        arena.pcwstr('FLUTTER_RUNNER_WIN32_WINDOW'),
+        null,
+      ).value;
+      if (top.isNull) throw StateError('no runner window');
+      final q = arena<Uint32>();
+      GetWindowThreadProcessId(top, q);
+      if (q.value != pid) continue;
+      final view = FindWindowEx(
+        top,
+        null,
+        arena.pcwstr('FLUTTERVIEW'),
+        null,
+      ).value;
+      if (!view.isNull) return view;
+    }
+  });
+}
+
+Future<void> sleepMs(int ms) =>
+    Future<void>.delayed(Duration(milliseconds: ms));
+
+Future<void> waitFor(bool Function() c, String what, {int seconds = 60}) async {
+  final sw = Stopwatch()..start();
+  while (!c()) {
+    if (sw.elapsed.inSeconds > seconds) throw TimeoutException(what);
+    await sleepMs(50);
+  }
+}
+
+void ctrlShiftTab() {
+  _keybd(VK_CONTROL, 0, 0, 0);
+  _keybd(VK_SHIFT, 0, 0, 0);
+  _keybd(VK_TAB, 0, 0, 0);
+  _keybd(VK_TAB, 0, KEYEVENTF_KEYUP, 0);
+  _keybd(VK_SHIFT, 0, KEYEVENTF_KEYUP, 0);
+  _keybd(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0);
+}
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+
+  testWidgets('8442 real plugin WebView2: Ctrl+Shift+Tab twice', (
+    tester,
+  ) async {
+    final temp = await Directory(
+      await Directory.systemTemp.resolveSymbolicLinks(),
+    ).createTemp('qa8442-');
+    final fixture = PerfFixture(Directory(p.join(temp.path, 'app')));
+    await fixture.prepare(preparationOnly: true);
+    final dir = await Directory(p.join(temp.path, 'plugin')).create();
+    await File(p.join(dir.path, 'index.html')).writeAsString(_html);
+    final manifest = PluginManifest.fromJson({
+      'schemaVersion': 1,
+      'id': _id,
+      'name': 'בדיקת 8442',
+      'version': '1.0.0',
+      'entrypoint': 'index.html',
+      'permissions': ['reader.context_menu'],
+      'network': {'enabled': false},
+      'contributes': {
+        'toolTab': {'allowMultipleInstances': true},
+      },
+    });
+    final now = DateTime.utc(2020);
+    await PluginRegistryRepository().savePluginWithPermissions(
+      InstalledPlugin(
+        pluginId: _id,
+        name: manifest.name,
+        version: manifest.version,
+        installPath: dir.path,
+        entrypointPath: 'index.html',
+        enabled: true,
+        pinned: false,
+        manifest: manifest,
+        installedAt: now,
+        updatedAt: now,
+      ),
+      {'reader.context_menu': true},
+    );
+
+    final context = await startInstalledProbeApp(tester);
+    final tabs = context.read<TabsBloc>();
+    final plugins = context.read<PluginSystemBloc>();
+    await waitFor(
+      () => switch (plugins.state) {
+        PluginSystemLoaded(:final plugins) => plugins.any(
+          (x) => x.pluginId == _id,
+        ),
+        _ => false,
+      },
+      'plugin loaded',
+    );
+    final titles = perfBooks.keys.take(2).toList();
+    for (final t in titles) {
+      tabs.add(AddTab(TextBookTab(book: TextBook(title: t), index: 0)));
+    }
+    context.read<NavigationBloc>().add(NavigateToScreen(Screen.reading));
+    final pluginTab = ToolTab(
+      toolId: _id,
+      title: 'תוסף',
+      allowMultipleInstances: true,
+    );
+    tabs.add(AddTab(pluginTab));
+    await waitFor(
+      () =>
+          tabs.state.currentTab == pluginTab &&
+          PluginRuntimeDispatcher.instance.controllerOf(
+                _id,
+                instanceId: pluginTab.instanceId,
+              ) !=
+              null,
+      'plugin tab open',
+    );
+    await sleepMs(4000);
+    final view = flutterView();
+    final root = GetAncestor(view, GA_ROOT);
+    _keybd(VK_MENU, 0, 0, 0);
+    SetForegroundWindow(root);
+    _keybd(VK_MENU, 0, KEYEVENTF_KEYUP, 0);
+    await sleepMs(500);
+    // ביקור בשני הספרים ובחזרה לתוסף, כמו אצל המדווח.
+    final n = tabs.state.tabs.length;
+    final pluginIndex = tabs.state.tabs.indexOf(pluginTab);
+    say(
+      'tabs=$n pluginIndex=$pluginIndex titles=${tabs.state.tabs.map((t) => t.title).toList()}',
+    );
+    for (final i in [pluginIndex - 1, pluginIndex - 2, pluginIndex]) {
+      tabs.add(SetCurrentTab(i));
+      await sleepMs(1500);
+    }
+    var stuck = 0;
+    for (var cycle = 1; cycle <= 5; cycle++) {
+      tabs.add(SetCurrentTab(pluginIndex));
+      await sleepMs(1500);
+      final box = tester.getRect(find.byType(PluginTabPage).first);
+      final dpr = tester.view.devicePixelRatio;
+      final pt = calloc<POINT>()
+        ..ref.x = (box.center.dx * dpr).round()
+        ..ref.y = (box.center.dy * dpr).round();
+      ClientToScreen(view, pt);
+      _setCursor(pt.ref.x, pt.ref.y);
+      calloc.free(pt);
+      await sleepMs(200);
+      _mouse(0x0002, 0, 0, 0, 0); // LEFTDOWN
+      _mouse(0x0004, 0, 0, 0, 0); // LEFTUP
+      await sleepMs(1200);
+      final f0 = GetFocus();
+      say(
+        'cycle=$cycle after click: current=${tabs.state.currentTabIndex} '
+        'focus=${cls(f0)} focusIsView=${f0.address == view.address} '
+        'foregroundOurs=${GetAncestor(GetForegroundWindow(), GA_ROOT).address == root.address} '
+        'lifecycle=${WidgetsBinding.instance.lifecycleState}',
+      );
+      ctrlShiftTab();
+      await sleepMs(1500);
+      final i1 = tabs.state.currentTabIndex;
+      final f1 = GetFocus();
+      say(
+        'cycle=$cycle after 1st: current=$i1 focus=${cls(f1)} '
+        'focusIsView=${f1.address == view.address} lifecycle=${WidgetsBinding.instance.lifecycleState}',
+      );
+      ctrlShiftTab();
+      await sleepMs(1500);
+      final i2 = tabs.state.currentTabIndex;
+      final f2 = GetFocus();
+      say(
+        'cycle=$cycle after 2nd: current=$i2 focus=${cls(f2)} '
+        'focusIsView=${f2.address == view.address} lifecycle=${WidgetsBinding.instance.lifecycleState}',
+      );
+      final ok = i1 == pluginIndex - 1 && i2 == pluginIndex - 2;
+      if (!ok) stuck++;
+      say(
+        'cycle=$cycle RESULT ${ok ? 'second switch worked' : 'STUCK'} ($pluginIndex -> $i1 -> $i2)',
+      );
+    }
+    say('SUMMARY stuck=$stuck of 5');
+  }, timeout: const Timeout(Duration(minutes: 8)));
+}
