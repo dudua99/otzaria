@@ -16,6 +16,7 @@ libdata29 library (29.12 #8420 + #8415. Read notes/new29.md top + its section fu
 bio29 bug (29.12 #8425 + #8426. Read notes/new29.md top + its section fully, then FIX.md. Result prbody/bio29-fix. No PR, no comments.)
 re8073c fix (29.12 TOP owner approved: closed PR #8073, full solution, big. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/re8073c-fix. No PR, no comments.)
 8138b fix (29.12 small, ready branch. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/8138b-fix. No PR, no comments.)
+8401b bug (29.12 endless scroll, two proven paths. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/8401b-fix. No PR, no comments.)
 8413 bug (29.12 PDF scrolling regression. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/8413-fix. No PR, no comments.)
 8405 bug (29.12 in-book search, 1000 results. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/8405-fix. No PR, no comments.)
 re7915 fix (29.12 closed PR #7915 on the new engine. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/re7915-fix. No PR, no comments.)

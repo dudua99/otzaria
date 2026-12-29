@@ -52,3 +52,10 @@ test or the code. No longer timeouts as a fix. ONE branch for all.
 #7096 #6974 #6433. For each: does it exist already on dev (then the exact path for the user), is there a maintainer decision (quote), and if
 not: the smallest design without a new setting, size S/M/L, files, risk. Result prbody/sug29-fix: one hebrew table sorted: exists / decided and
 can start / needs one yes-no question (write the question) / recommend no. Be short.
+
+## 8401b (#8401, after prbody/8401-fix: two real ways to an endless scroll were proven in a widget test)
+Continue from wip/fix-8401 @ 1d65c0769. The user step for (b) is simple: a mouse click on a commentator below the text while the arrow is held;
+for (a): the opposite arrow is pressed and its KeyUp goes to another window. Both match the report ("only a restart stops"). Turn both into
+failing tests through the real reader (CombinedView), check also PDF, page shape and the side pane, then the root fix that the last unit
+describes: remember only arrows this widget itself received, and stop the hold when the focus goes to a descendant that handles arrows. Keep
+key repeat and the change of direction. BODY: Refs #8401 and say honestly that the reporter's own steps are not known.
