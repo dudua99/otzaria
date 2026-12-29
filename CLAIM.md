@@ -416,3 +416,5 @@ test/find_ref/find_ref_heading_definite_article_test.dart | kept | T1 28.12 full
 
 ## RUN T1 29.12 (helping) — upstream/dev → cb4800b9e (#8298 find-ref tractate initials)
 CLAIM T1 29.12 01:00Z: test/find_ref/find_ref_tractate_initials_tail_test.dart (changed) — auditing now. Any change → NEW group test/audit-ta13f.
+test/find_ref/find_ref_tractate_initials_tail_test.dart | kept | T1 29.12 diff read on dev cb4800b9e (#8298, +4 cases): 'ב"ב צה' → first = בבא בתרא, no רשב"א על בבא קמא; 'ע"ז ז.' → first = עבודה זרה, no אבן עזרא; 'מש טו' → משנה שבת present (removing the acronym exemption at find_ref_repository.dart:2449 fails only this case: the hit is skipped entirely, so presence is the right check); two books sharing an abbreviation both stay full TOC matches (containsAll ids). Each a different branch of the tractate-initials skip; existing :164 case only re-wrapped by the formatter. Green 12/12.
+T1 29.12: no commits (kept).
