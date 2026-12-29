@@ -12,3 +12,4 @@ done so far: split_check whole range MISSING 440 = sum of the 6 branches (2+79+3
 running: full flutter test, branch (/home/user/otzaria) and dev (/tmp/w/base worktree), 'flutter test -j 2 --reporter expanded' (re-run the same to reproduce).
 next: compare counts/failures, TABLE.tsv (join of the 6 tables), BODY/VERDICT.
 heartbeat: 2026-12-29T23:03:41Z (loop, full suite running)
+heartbeat: 2026-12-29T23:18:44Z (loop, full suite running)
