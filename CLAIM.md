@@ -8,3 +8,4 @@ running: harness on v44 for q_mid (1296), q_mine (4698), q_all (17648) -> /root/
 heartbeat: 2026-12-29T16:33:52Z
 next: compare with dev TSVs (wip/qa-8437r base8458/mid_base8458, wip/fix-8437r-data base.tsv.gz), new branch -8138e on upstream/dev, tests, BODY
 heartbeat: 2026-12-29T16:48:55Z (loop)
+done: prbody/8437s-fix cb7f58898 (branch fix/find-ref-tractate-initials-after-al-8138e @ 0dd0e9fbc, ff 64a83aff0)
