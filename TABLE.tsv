@@ -1,0 +1,7 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/plugins/view/plugin_tab_page.dart	1224	1179	lib/plugins/view/plugin_tab_webview_config.dart	54	הגדרות ה-WebView של טאב תוסף ומזהי המחוות שלו (buildPluginTabWebViewSettings, pluginTabWebViewGestureRecognizers). הקובץ הישן מייצא את שניהם.	1122346eb
+lib/plugins/services/plugin_extended_validator.dart	2262	1042	lib/plugins/services/plugin_script_comment_stripper.dart	271	הסרת הערות JS ו-HTML מקוד התוסף לפני הסריקה (מחלקה PluginScriptCommentStripper)	70c98cb00
+lib/plugins/services/plugin_extended_validator.dart			lib/plugins/services/plugin_design_compliance_check.dart	276	בדיקת תאימות העיצוב של קבצי HTML ו-CSS, ‏DesignComplianceReport ו-_CssChunk (מחלקה PluginDesignComplianceCheck). הקובץ הישן מייצא את DesignComplianceReport.	be0d2d184
+lib/plugins/services/plugin_extended_validator.dart			lib/plugins/services/plugin_startup_contributions_validation.dart	579	הבדיקה של contributes.startup (קובץ part, פונקציה פרטית אחת)	6e54f7acd
+lib/plugins/services/plugin_extended_validator.dart			lib/plugins/services/plugin_network_manifest_validation.dart	134	הבדיקה של הצהרות הרשת במניפסט (מחלקה PluginNetworkManifestValidation)	8df976c8e
+lib/plugins/services/plugin_correction_session_service.dart	1424	1315	lib/plugins/services/plugin_correction_session.dart	112	המחלקה הפרטית _Session (קובץ part, בלי שינוי באף שורה)	2f4b3a4ab

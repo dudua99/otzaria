@@ -1,0 +1,136 @@
+
+MISSING code: 37
+  x1 _validateNetwork(manifestJson, declaredPermissions, errors, warnings);
+  x1 _markupFileRe.hasMatch(relName) ? _withoutHtmlComments(text) : text,
+  x2 _requireMinVersion(
+  x1 final design = _checkDesignCompliance(files);
+  x1 _searchUiOptionsMinVersion,
+  x3 _validateBookFilters(
+  x1 static void _validateStartupContributions(
+  x1 _startupContributionsMinVersion,
+  x1 '$_startupContributionsMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 _validateWhenConditions(manifest, startup, startupMap, errors);
+  x2 _validateNewTabItems(
+  x1 _validateContextMenuActions(
+  x1 _searchSubmitRoutingMinVersion,
+  x1 '$_searchSubmitRoutingMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 _searchResultsActionMinVersion,
+  x1 '$_searchResultsActionMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 _searchResultsActionIconMinVersion,
+  x1 _validateSearchFieldActions(
+  x1 _externalEditionsMinVersion,
+  x1 '$_externalEditionsMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 _validateLibraryBooks(manifest, startup, declaredPermissions, errors);
+  x1 _declarativeProgramsMinVersion,
+  x1 '$_declarativeProgramsMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 for (final entry in _commandMinVersions.entries) {
+  x1 _boundToolbarOpenPluginMinVersion,
+  x1 '$_boundToolbarOpenPluginMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 for (final entry in _actionMinVersions.entries) {
+  x1 static void _validateNetwork(
+  x1 final cleaned = _stripCommentsForScan(text);
+  x1 _stripCommentsForScan(html ? _withoutHtmlComments(text) : text);
+  x1 static String _withoutHtmlComments(String text) {
+  x1 static String _stripCommentsForScan(String text) {
+  x1 static DesignComplianceReport _checkDesignCompliance(
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 55
+  x1 abstract final class PluginDesignComplianceCheck {
+  x1 static DesignComplianceReport check(
+  x1 PluginNetworkManifestValidation.validate(
+  x1 manifestJson,
+  x2 declaredPermissions,
+  x3 errors,
+  x1 warnings,
+  x2 manifest,
+  x1 _markupFileRe.hasMatch(relName)
+  x1 ? PluginScriptCommentStripper.withoutHtmlComments(text)
+  x1 : text,
+  x1 final design = PluginDesignComplianceCheck.check(files);
+  x1 final cleaned = PluginScriptCommentStripper.stripComments(text);
+  x1 PluginScriptCommentStripper.stripComments(
+  x1 html ? PluginScriptCommentStripper.withoutHtmlComments(text) : text,
+  x1 abstract final class PluginNetworkManifestValidation {
+  x1 static void validate(
+  x1 abstract final class PluginScriptCommentStripper {
+  x1 static String withoutHtmlComments(String text) {
+  x1 static String stripComments(String text) {
+  x1 void _validateStartupContributions(
+  x1 PluginExtendedValidator._startupContributionsMinVersion,
+  x1 '${PluginExtendedValidator._startupContributionsMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 PluginExtendedValidator._validateWhenConditions(
+  x2 startup,
+  x1 startupMap,
+  x2 PluginExtendedValidator._validateNewTabItems(
+  x3 PluginExtendedValidator._validateBookFilters(
+  x1 PluginExtendedValidator._validateContextMenuActions(
+  x1 PluginExtendedValidator._searchSubmitRoutingMinVersion,
+  x1 '${PluginExtendedValidator._searchSubmitRoutingMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 PluginExtendedValidator._searchResultsActionMinVersion,
+  x1 '${PluginExtendedValidator._searchResultsActionMinVersion}, אך minAppVersion שהוצהר הוא '
+  x2 PluginExtendedValidator._requireMinVersion(
+  x1 PluginExtendedValidator._searchResultsActionIconMinVersion,
+  x1 PluginExtendedValidator._searchUiOptionsMinVersion,
+  x1 PluginExtendedValidator._validateSearchFieldActions(
+  x1 PluginExtendedValidator._externalEditionsMinVersion,
+  x1 '${PluginExtendedValidator._externalEditionsMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 PluginExtendedValidator._validateLibraryBooks(
+  x1 PluginExtendedValidator._declarativeProgramsMinVersion,
+  x1 '${PluginExtendedValidator._declarativeProgramsMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 for (final entry in PluginExtendedValidator._commandMinVersions.entries) {
+  x1 PluginExtendedValidator._boundToolbarOpenPluginMinVersion,
+  x1 '${PluginExtendedValidator._boundToolbarOpenPluginMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 for (final entry in PluginExtendedValidator._actionMinVersions.entries) {
+
+ADDED imports/parts/extensions/comments/brackets: 29
+  x1 part of 'plugin_correction_session_service.dart';
+  x4 );
+  x3 }
+  x1 import 'dart:convert';
+  x1 import 'package:flutter/foundation.dart';
+  x1 part 'plugin_correction_session.dart';
+  x1 import 'dart:io';
+  x1 /// בדיקת תאימות העיצוב של קבצי ה-HTML וה-CSS של תוסף.
+  x1 import 'package:otzaria/plugins/services/plugin_design_compliance_check.dart';
+  x1 import 'package:otzaria/plugins/services/plugin_network_manifest_validation.dart';
+  x1 import 'package:otzaria/plugins/services/plugin_script_comment_stripper.dart';
+  x1 export 'package:otzaria/plugins/services/plugin_design_compliance_check.dart'
+  x1 show DesignComplianceReport;
+  x1 part 'plugin_startup_contributions_validation.dart';
+  x1 /// בדיקת הצהרות הרשת של תוסף (allowlist מול הרשאות) בזמן הוולידציה.
+  x1 /// מסיר הערות ו-regex literals מקוד של תוסף לפני סריקת הקריאות ל-API.
+  x1 part of 'plugin_extended_validator.dart';
+  x1 import 'package:flutter/gestures.dart';
+  x1 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+  x1 import 'package:otzaria/plugins/services/plugin_asset_scheme.dart';
+  x1 import 'package:otzaria/plugins/services/plugin_download_handler.dart';
+  x1 import 'package:otzaria/plugins/view/plugin_tab_webview_config.dart';
+  x1 export 'package:otzaria/plugins/view/plugin_tab_webview_config.dart'
+  x1 show buildPluginTabWebViewSettings, pluginTabWebViewGestureRecognizers;
+
+RUNS
+  lib/plugins/services/plugin_correction_session.dart: 112 lines, 1 blocks
+  lib/plugins/services/plugin_design_compliance_check.dart: 276 lines, 7 blocks
+  lib/plugins/services/plugin_network_manifest_validation.dart: 134 lines, 6 blocks
+  lib/plugins/services/plugin_script_comment_stripper.dart: 271 lines, 8 blocks
+  lib/plugins/services/plugin_startup_contributions_validation.dart: 579 lines, 62 blocks
+  lib/plugins/view/plugin_tab_webview_config.dart: 54 lines, 1 blocks
+
+NAMES top-level: 23 -> 27
+  gone: []
+  new: ['PluginDesignComplianceCheck', 'PluginNetworkManifestValidation', 'PluginScriptCommentStripper', '_validateStartupContributions']
+
+SIZES
+  lib/plugins/services/plugin_correction_session.dart: 0 -> 112
+  lib/plugins/services/plugin_correction_session_service.dart: 1426 -> 1317
+  lib/plugins/services/plugin_design_compliance_check.dart: 0 -> 276
+  lib/plugins/services/plugin_extended_validator.dart: 2262 -> 1042
+  lib/plugins/services/plugin_network_manifest_validation.dart: 0 -> 134
+  lib/plugins/services/plugin_script_comment_stripper.dart: 0 -> 271
+  lib/plugins/services/plugin_startup_contributions_validation.dart: 0 -> 579
+  lib/plugins/view/plugin_tab_page.dart: 1224 -> 1179
+  lib/plugins/view/plugin_tab_webview_config.dart: 0 -> 54
+
+RESULT: CHECK: something is missing
