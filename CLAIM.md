@@ -14,3 +14,22 @@ paused: 2026-12-29T12:35:14Z run time budget of worker 99-U9 ends; no long job r
 resumed: 2026-12-29T12:35:28Z same worker 99-U9 continues on wip/fix-split29c (validator: code scanning section) until ~13:40Z
 heartbeat: 2026-12-29T12:41:25Z wip/fix-split29c @ a73038137: +comment stripper (2817ba134) +design compliance; test/plugins/services +2366 ~12 pass
 heartbeat: 2026-12-29T12:44:35Z wip/fix-split29c @ 7486187e0: +startup contributions part file (validator 2262->1165). NOTE for QA: prefixing inside strings needs ${...} (fixed, checked by whitespace-normalized compare)
+
+== HANDOVER 2026-12-29T12:49:19Z (worker 99-U9) ==
+wip: wip/fix-split29c 7cd0fe7d1 (6 commits on upstream/dev 8a2758fb2, each analyze-clean, each one file)
+done so far (each commit: flutter analyze lib/plugins test/plugins clean; dart format clean on touched files):
+- 368b4021d plugin_tab_page.dart 1224->1179: buildPluginTabWebViewSettings + pluginTabWebViewGestureRecognizers -> plugin_tab_webview_config.dart (54). Old file exports both. android_webview_startup_probe.yml paths +new file. test/plugins/view +722 ~4 pass.
+- 2817ba134 validator: JS/HTML comment lexer -> plugin_script_comment_stripper.dart (271), class PluginScriptCommentStripper. RENAMES: _stripCommentsForScan->stripComments, _withoutHtmlComments->withoutHtmlComments (3 call sites).
+- a73038137 validator: design compliance + DesignComplianceReport + _CssChunk -> plugin_design_compliance_check.dart (276), class PluginDesignComplianceCheck. RENAME: _checkDesignCompliance->PluginDesignComplianceCheck.check. Validator exports DesignComplianceReport.
+- 7486187e0 validator: _validateStartupContributions (~570 lines) -> part plugin_startup_contributions_validation.dart (579) as a private top-level function; 17 class statics prefixed PluginExtendedValidator. ; inside strings ${PluginExtendedValidator._x} (a plain $PluginExtendedValidator._x would interpolate the TYPE: caught and fixed before commit). Whitespace/comma-normalized compare with the original block: identical.
+- 77f574afc validator: _validateNetwork -> plugin_network_manifest_validation.dart (134), class PluginNetworkManifestValidation.validate. Normalized compare identical. Validator now 2262->1042.
+- 7cd0fe7d1 correction service 1424->1315: private class _Session -> part plugin_correction_session.dart (112), zero line changes.
+- test/plugins/services after each validator commit: +2366 ~12 all pass; the 24 test files importing the correction service: +562 pass.
+- split_check.py upstream/dev HEAD: MISSING code 37 (all = the renames/prefixes above + formatter rewrap of those call lines), names gone 0, new names 4. Still to LIST line by line in VERDICT.
+- Decided NOT to move: plugin_tab_page top-level helpers buildPluginTabBody/buildSetHostShortcutsScript/shouldHandleCreationFailure (@visibleForTesting + used inside the file -> moving = invalid_use_of_visible_for_testing_member); _PluginTabPageState (~980 lines, one State + mixin, one subject). Correction service write cycle _scheduleWrite/_write calls notifyListeners (protected) -> cannot go into an extension without a wrapper.
+- TABLE.tsv rows (draft): plugin_tab_page.dart 1224->1179 plugin_tab_webview_config.dart 54 / plugin_extended_validator.dart 2262->1042: plugin_script_comment_stripper.dart 271, plugin_design_compliance_check.dart 276, plugin_startup_contributions_validation.dart 579, plugin_network_manifest_validation.dart 134 / plugin_correction_session_service.dart 1424->1315: plugin_correction_session.dart 112.
+next:
+1. Optional more splits: validator manifest checks (book filters .. context menu, ~590 lines, used by the startup part via prefixes) and correction service (still 1315: drafts listing/ack 994-1080, paragraph edit API 1082-1300?) - only where move-only is possible.
+2. Mandatory proofs of notes/round29.md: split_check listing, git grep counts for every moved name (PluginScriptCommentStripper etc.), ui_lint, FULL flutter test branch vs upstream/dev in shards (3040 test files - too long for the rest of this run), Xvfb start with plugin tab opened, merge-tree vs open PRs.
+3. TABLE.tsv (Hebrew) + VERDICT + prbody/split29c-fix.
+interrupted: 2026-12-29T12:49:19Z run time budget of worker 99-U9; no process left running. Takeover welcome.
