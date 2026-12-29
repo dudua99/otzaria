@@ -23,20 +23,26 @@ DONE(29.12 READY -> print8476 qa) print8476 bug (29.12 #8476. Read notes/new29d.
 DONE(29.12 READY -> link8478 qa) link8478 bug (29.12 #8478. Read notes/new29d.md section link8478 fully, then FIX.md. Result prbody/link8478-fix. No PR, no comments.)
 DONE(29.12 PR #8499) link8478 qa (29.12 independent QA per QA.md of prbody/link8478-fix: branch fix/link-dialog-ctrl-enter-8478 @ 72a7aa043. Check in the real widget: Enter alone unchanged, multi-line fields, Esc, focus after switching tabs, the editor behind does not also get Ctrl+Enter, mobile keyboard. Result prbody/link8478-qa. No PR.)
 selmark8484 qa (29.12 independent QA per QA.md of prbody/selmark8484-fix: branch fix/selection-over-book-background-8484 @ 4c44674d4. Check dark theme, search current-result colour (#2198), permanentMark (#6756), text colour on selection, merged tree with #7669 = run the selection tests on it, speed of painting a long line. Make REAL app screenshots before/after (DOCX with highlight). Result prbody/selmark8484-qa. No PR.)
-pad8413 bug (29.12 #8413. Read notes/new29d.md section pad8413 fully, then FIX.md. Result prbody/pad8413-fix. No PR, no comments.)
-hang8498 scout (29.12 hang, allowed until 31.12. Read notes/new29d.md section hang8498 fully. Result prbody/hang8498-fix. No PR, no comments.)
-seg8493 bug (29.12 #8493. Read notes/new29d.md section seg8493 fully, then FIX.md. Result prbody/seg8493-fix. No PR, no comments.)
-report8494 bug (29.12 #8494. Read notes/new29d.md section report8494 fully, then FIX.md. Result prbody/report8494-fix. No PR, no comments.)
+WAIT-REPORTER(30.12 asked laptop model + build after 29.12; sparse touchpad fling of #6985 is the only change) pad8413 bug (29.12 #8413. Read notes/new29d.md section pad8413 fully, then FIX.md. Result prbody/pad8413-fix. No PR, no comments.)
+WAIT-MAINT(30.12 asked palmoni5 for the engine dll hash; native.2 does not cover this path) hang8498 scout (29.12 hang, allowed until 31.12. Read notes/new29d.md section hang8498 fully. Result prbody/hang8498-fix. No PR, no comments.)
+DONE(30.12 READY -> qa) seg8493 bug (29.12 #8493. Read notes/new29d.md section seg8493 fully, then FIX.md. Result prbody/seg8493-fix. No PR, no comments.)
+DONE(30.12 READY -> qa) report8494 bug (29.12 #8494. Read notes/new29d.md section report8494 fully, then FIX.md. Result prbody/report8494-fix. No PR, no comments.)
+report8494 qa (30.12 independent QA per QA.md of prbody/report8494-fix: branch fix/report-target-in-menu-previews-8494 @ 033eae2f7. Check the SOURCE in every route (open book, sibling commentaries on the source, commentary column in page shape), personal books, PDF untouched. The formatting-only change of the typedef in target_line_links_service.dart: is it what CI dart format wants? if not, drop it. Result prbody/report8494-qa. No PR.)
+notes8488 qa (30.12 independent QA per QA.md of prbody/notes8488-fix: branch fix/commentary-notes-visible-filter-8488 @ 9b994baf9. Check: _syncVisibleSource is called inside build and starts async work: any setState during build or flicker when scrolling fast? commentator title with quotes/variants vs bookId; notes of a range; no visible lines yet; a note on a commentary segment without a link. Result prbody/notes8488-qa. No PR.)
+heads8496 qa (30.12 independent QA per QA.md of prbody/heads8496-fix: branch fix/heading-under-section-heading-8496 @ 76c9fed72. Check every place that shows injected headings, books whose first line is h1/h3, text scale, scroll position after opening. Result prbody/heads8496-qa. No PR.)
+seg8493 qa (30.12 independent QA per QA.md of prbody/seg8493-fix: branch fix/segmented-label-word-break-8493 @ 7e1782bed. All users of AppSegmentedControl. Result prbody/seg8493-qa. No PR.)
+shots30 scout (30.12 real screenshots for seg8493, report8494, selmark8484. Read notes/new29d.md section shots30 fully. Result prbody/shots30-fix. No PR.)
+sug30 scout (30.12 eight issues that were never in the queue. Read notes/new29d.md section sug30 fully. Result prbody/sug30-fix with TABLE.tsv. No PR, no comments.)
 split29join refactor (29.12 owner: one PR for all splits. Read notes/round29.md split29 rules + notes/new29d.md section split29join fully. Result prbody/split29join-fix with TABLE.tsv. No PR.)
-heads8496 scout (29.12 #8496. Read notes/new29d.md section heads8496 fully. Result prbody/heads8496-fix. No PR, no comments.)
+DONE(30.12 READY -> qa) heads8496 scout (29.12 #8496. Read notes/new29d.md section heads8496 fully. Result prbody/heads8496-fix. No PR, no comments.)
 WAIT(PR #8436 draft, forum) 8491 bug
 WAIT-MAINT(29.12 folder cards view removed on purpose in #8306, team decides) 8492 feature
 WAIT-LIB(29.12 grace after meals as a separate book) 8495 feature
 WAIT-MAINT(29.12 probably #7925 / PR #7978, a user already answered there) 8497 bug
-print8476 qa (29.12 independent QA per QA.md of prbody/print8476-fix: branch fix/print-remember-choices-8476 @ b94f56d54. Check: corrupt/partial JSON, removed font, PDF source, page shape, protected books, mobile, a book without commentaries, 2 per sheet remembered, and that the first open without stored choices equals dev. Result prbody/print8476-qa. No PR.)
-notes8488 bug (29.12 #8488. Read notes/new29d.md section notes8488 fully, then FIX.md. Result prbody/notes8488-fix. No PR, no comments.)
+DONE(30.12 PR #8500) print8476 qa (29.12 independent QA per QA.md of prbody/print8476-fix: branch fix/print-remember-choices-8476 @ b94f56d54. Check: corrupt/partial JSON, removed font, PDF source, page shape, protected books, mobile, a book without commentaries, 2 per sheet remembered, and that the first open without stored choices equals dev. Result prbody/print8476-qa. No PR.)
+DONE(30.12 READY -> qa) notes8488 bug (29.12 #8488. Read notes/new29d.md section notes8488 fully, then FIX.md. Result prbody/notes8488-fix. No PR, no comments.)
 ref8486 bug (29.12 #8486. Read notes/new29d.md section ref8486 fully, then FIX.md. Result prbody/ref8486-fix. No PR, no comments.)
-keys8487 scout (29.12 #8487. Read notes/new29d.md section keys8487 fully. Result prbody/keys8487-fix. No PR, no comments.)
+WAIT-MAINT(30.12 question posted: arrows open/close) keys8487 scout (29.12 #8487. Read notes/new29d.md section keys8487 fully. Result prbody/keys8487-fix. No PR, no comments.)
 WAIT-MAINT(29.12 library data: the marker at the start of chapters in the Bavli is not uniform; team decides add/remove) 8489 bug
 WAIT-MAINT(29.12 new feature: colour a word list; related #8341) 8490 feature
 DONE(29.12 READY -> selmark8484 qa) selmark8484 bug (29.12 #8484. Read notes/new29d.md section selmark8484 fully, then FIX.md. Result prbody/selmark8484-fix. No PR, no comments.)

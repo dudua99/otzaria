@@ -134,3 +134,14 @@ newest upstream/dev: cherry-pick every commit, keep all of them, no squash, auth
 list all with merge-tree; a file with a NEW conflict with an open PR (ours too: print8476 = fix/print-remember-choices-8476 touches printing_screen.dart,
 #8481 touches fonts/search) -> say so in the VERDICT, the split goes AFTER it. One TABLE.tsv in Hebrew: file, lines before, lines after, new files, what moved, proof.
 Then split_check over the whole range, full suite vs dev (parts), analyze, format, ui_lint. BODY.md in Hebrew. QA is a separate row.
+
+## sug30: short check of issues that were never in the queue: 8430 8363 7880 7867 7851 7720 8006 8080
+Read notes/in/<N>.md (8080: also notes/8080 if there). One table row for each: what is asked, is it already in dev (prove), bug or suggestion, is it possible
+without a new setting, size, open/merged PR about it, decision needed from whom. A real BUG that can be reproduced: write it as "ROW: <key> bug ..." ready for the queue.
+7851 and 7720 are library links (not the app): give the exact link data that is missing. No code.
+
+## shots30: REAL app screenshots before/after for three READY branches (Linux build + Xvfb + library, like heads8496-shots did)
+(a) seg8493 = fix/segmented-label-word-break-8493 @ 7e1782bed: page shape settings panel, narrow, text scale 1.0. (b) report8494 =
+fix/report-target-in-menu-previews-8494 @ 033eae2f7: hover preview in both sub-menus of the right-click menu. (c) selmark8484 if its QA did not make them
+(see prbody/selmark8484-qa). dev = bcaafd11b. One build of dev, one build with all branches merged locally. Push the PNG files to qa-shots/<K>-real and write the raw URLs
+in prbody/shots30-fix. Never open the images; prove the state by widget text/geometry in the log.
