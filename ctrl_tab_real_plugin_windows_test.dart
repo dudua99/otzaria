@@ -101,13 +101,21 @@ Future<void> waitFor(bool Function() c, String what, {int seconds = 60}) async {
   }
 }
 
+// כמו מקלדת אמיתית: עם scan code, ממנו הדפדפן גוזר את e.code.
+void key(int vk, {bool up = false}) => _keybd(
+  vk,
+  MapVirtualKey(vk, MAPVK_VK_TO_VSC),
+  up ? KEYEVENTF_KEYUP : 0,
+  0,
+);
+
 void ctrlShiftTab() {
-  _keybd(VK_CONTROL, 0, 0, 0);
-  _keybd(VK_SHIFT, 0, 0, 0);
-  _keybd(VK_TAB, 0, 0, 0);
-  _keybd(VK_TAB, 0, KEYEVENTF_KEYUP, 0);
-  _keybd(VK_SHIFT, 0, KEYEVENTF_KEYUP, 0);
-  _keybd(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0);
+  key(VK_CONTROL);
+  key(VK_SHIFT);
+  key(VK_TAB);
+  key(VK_TAB, up: true);
+  key(VK_SHIFT, up: true);
+  key(VK_CONTROL, up: true);
 }
 
 void main() {
@@ -193,10 +201,10 @@ void main() {
       instanceId: pluginTab.instanceId,
     )!;
     await controller.evaluateJavascript(
-      source: "window.__qa=[];window.addEventListener('keydown',function(e){window.__qa.push(e.key+'|c'+e.ctrlKey+'|s'+e.shiftKey+'|t'+e.isTrusted+'|p'+e.defaultPrevented)},true);",
+      source: "window.__qa=[];window.__qaLast=function(){return window.__qa.slice(-6)};window.addEventListener('keydown',function(e){window.__qa.push(e.key+'/'+e.code+'|c'+e.ctrlKey+'|s'+e.shiftKey+'|t'+e.isTrusted+'|p'+e.defaultPrevented)},true);",
     );
     Future<String> js() async =>
-        '${await controller.evaluateJavascript(source: "JSON.stringify({keys:window.__qa,n:(window.__otzariaHostShortcuts||[]).length,fixed:(window.__otzariaHostShortcuts||[]).filter(function(s){return s.id.indexOf('fixed:')==0}).map(function(s){return s.id+'/'+s.key+'/'+s.codes}).slice(0,3),bridge:!!window.flutter_inappwebview,active:document.activeElement&&document.activeElement.tagName})")}';
+        '${await controller.evaluateJavascript(source: "JSON.stringify({keys:window.__qa.slice(-6),n:(window.__otzariaHostShortcuts||[]).length,fixed:(window.__otzariaHostShortcuts||[]).filter(function(s){return s.id.indexOf('fixed:')==0}).map(function(s){return s.id+'/'+s.key+'/'+s.codes}).slice(0,3),bridge:!!window.flutter_inappwebview,active:document.activeElement&&document.activeElement.tagName})")}';
     final flutterKeys = <String>[];
     bool onKey(KeyEvent e) {
       flutterKeys.add('${e.runtimeType}:${e.logicalKey.keyLabel}');
@@ -272,6 +280,32 @@ void main() {
         'cycle=$cycle RESULT ${ok ? 'second switch worked' : 'STUCK'} ($pluginIndex -> $i1 -> $i2)',
       );
     }
-    say('SUMMARY stuck=$stuck of 5');
+    say('SUMMARY click-scenario stuck=$stuck of 5');
+    // כמו אצל המדווח: רק מקלדת, בלי לחיצה בתוסף. ספר -> תוסף -> ספר -> ספר.
+    var kbStuck = 0;
+    for (var cycle = 1; cycle <= 5; cycle++) {
+      tabs.add(const SetCurrentTab(0));
+      await sleepMs(1500);
+      final seen = <int>[tabs.state.currentTabIndex];
+      final focus = <String>[];
+      for (var k = 0; k < 3; k++) {
+        flutterKeys.clear();
+        ctrlShiftTab();
+        await sleepMs(1500);
+        seen.add(tabs.state.currentTabIndex);
+        final f = GetFocus();
+        focus.add(
+          '${cls(f)}${f.address == view.address ? '*' : ''}/${flutterKeys.length}',
+        );
+      }
+      final ok =
+          seen.join(',') ==
+          '0,$pluginIndex,${pluginIndex - 1},${pluginIndex - 2}';
+      if (!ok) kbStuck++;
+      say(
+        'kb cycle=$cycle tabs=${seen.join('->')} focus=$focus ${ok ? 'OK' : 'STUCK'} js=${await js()}',
+      );
+    }
+    say('SUMMARY keyboard-scenario stuck=$kbStuck of 5');
   }, timeout: const Timeout(Duration(minutes: 8)));
 }
