@@ -1,0 +1,62 @@
+name: tmp split29f full suite
+on:
+  push:
+    branches: ['tmp/split29f-suite-*']
+jobs:
+  test:
+    name: ${{ matrix.side }} shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [dev, branch]
+        shard: [0, 1, 2, 3, 4]
+    env:
+      OTZARIA_REQUIRE_CODEC_TESTS: '1'
+      OTZARIA_REQUIRE_SEARCH_ENGINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.side == 'dev' && '26b643ca2044f5a1fde9e79670010d0fef982034' || '11d72e077058af375ed4f65f4685316170c7dd17' }}
+      - uses: ./.github/actions/setup-flutter
+        with:
+          flutter-version: 3.50.1
+      - run: flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/seforim-engine-from-source
+      - run: dart run tool/generate_search_index.dart || (sleep 15; dart run tool/generate_search_index.dart)
+      - run: dart run tool/generate_settings_l10n.dart
+      - name: dictionary
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/Otzaria/SeforimLibrary/cdc5a50fc5c831284e190ad15791b72af8198a57/generator/common/src"
+          mkdir -p build/test_fixtures
+          curl -fsSL --retry 3 -o build/test_fixtures/line_content.zdict "$base/jvmMain/resources/zstd/line_content.zdict"
+      - name: fpc
+        run: |
+          f=$(dart tool/ci/test_shards.dart ${{ matrix.shard }} 5)
+          if grep -Eq 'full_installer_semantic_model_test\.dart' <<< "$f"; then sudo bash tool/ci/apt_get_update.sh; sudo apt-get install -y --no-install-recommends fp-compiler; fi
+      - name: tests
+        run: |
+          set +e
+          git log -1 --format='SHA %H'
+          mapfile -t files < <(dart tool/ci/test_shards.dart ${{ matrix.shard }} 5)
+          echo "FILES ${#files[@]}"
+          timeout --kill-after=20s 38m flutter test -j 4 --file-reporter json:r.json "${files[@]}" > out.txt 2>&1
+          echo "EXIT $?"
+          tail -3 out.txt
+          python3 - <<'PY'
+          import json
+          tests={}; res={}
+          for l in open('r.json'):
+              try: e=json.loads(l)
+              except Exception: continue
+              if e.get('type')=='testStart': tests[e['test']['id']]=e['test']['name']
+              if e.get('type')=='testDone' and not e.get('hidden'):
+                  res[e['testID']]=('skip' if e.get('skipped') else e['result'])
+          from collections import Counter
+          c=Counter(res.values())
+          print('SUMMARY pass=%d skip=%d fail=%d error=%d'%(c['success'],c['skip'],c['failure'],c['error']))
+          for k,v in res.items():
+              if v in('failure','error'): print('FAILED:',tests.get(k))
+          PY
