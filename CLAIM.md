@@ -18,3 +18,4 @@ heartbeat: 2026-12-29T05:18:25Z
 next: suite counts, prbody/8424-fix
 heartbeat: 2026-12-29T05:25:39Z
 heartbeat: 2026-12-29T05:33:27Z (loop)
+done: prbody/8424-fix f831706a4 (READY; branch fix/find-ref-al-word-8424 @ 869916f22; wip/fix-8424 @ b54388c4d)
