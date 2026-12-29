@@ -9,6 +9,7 @@ import 'package:otzaria/migration/database/daos/database.dart';
 import 'package:otzaria/migration/database/db_capabilities.dart';
 import 'package:otzaria/migration/database/query_loader.dart';
 import 'package:otzaria/migration/database/untrusted_database.dart';
+import 'package:otzaria/models/link_types.dart';
 import 'package:path/path.dart' as path;
 
 const _baseBook = 1;
@@ -389,7 +390,37 @@ void main() {
     final db = sqlite3.sqlite3.openInMemory();
     addTearDown(db.close);
     _buildFixture(db, _Shape.seforim);
+    // קישור LINKER נכנס לשורה שבחלון: חלון הקישורים ההפוך לא קורא אותו.
+    const linkerLinkId = 900001;
+    db.execute('''
+      INSERT INTO connection_type VALUES (5, 'LINKER');
+      INSERT INTO link (id, sourceBookId, targetBookId, sourceLineId,
+        targetLineId, connectionTypeId)
+        VALUES ($linkerLinkId, $_otherBook, $_baseBook,
+          ${_lineId(_otherBook, 0)}, ${_lineId(_baseBook, 0)}, 5);
+    ''');
     final capabilities = DbCapabilities.probe(db);
+    final windowParams = [_baseBook, 0, _linesPerBook - 1];
+    final inboundLinks = db
+        .select('''SELECT l.id FROM link l JOIN line t ON t.id = l.targetLineId
+          WHERE t.bookId = ? AND t.lineIndex BETWEEN ? AND ?''', windowParams)
+        .map((row) => row['id'] as int)
+        .toSet();
+    final inverseTypes = LinkTypes.inverseQueryTypes(
+      bidirectional: capabilities.hasLinkSuppressedSide,
+    );
+    final windowLinks = db
+        .select(
+          'WITH anchors(linkId, anchorLineId) AS '
+          '(${officialInverseWindowLinksSql(inverseTypes)}) '
+          'SELECT linkId FROM anchors',
+          windowParams,
+        )
+        .map((row) => row['linkId'] as int)
+        .toSet();
+    expect(inboundLinks, contains(linkerLinkId));
+    expect(windowLinks, inboundLinks.difference({linkerLinkId}));
+
     for (final anchorLinesOnly in [true, false]) {
       final statements = <String>[];
       db.trace = sqlite3.SqliteTraceCallback(
