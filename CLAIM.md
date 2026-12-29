@@ -10,3 +10,4 @@ heartbeat: 2026-12-29T06:25:54Z
 QA fixes pushed to feat/search-nav-jump-7625: da0f95d78+6c203639a (mid-window jump asks engine; exhausted total), 964137bc8+6bf260199 (latest click wins)
 running: /tmp/w/run2.sh suites (251 files: test/search + importers) branch head 6bf260199 vs base 2f553ff46
 next: counts, prbody/re7915-qa
+done: prbody/re7915-qa e5e569a54 (READY + REAL SHOTS NEEDED; branch feat/search-nav-jump-7625 @ 6bf260199) 2026-12-29T06:43:27Z
