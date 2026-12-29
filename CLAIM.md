@@ -7,3 +7,4 @@ done so far:
 - Windows proof: branch tmp/ctrltab8442 (integration_test/ctrl_tab_plugin_focus_windows_test.dart, child EDIT window takes focus => real WM_KILLFOCUS; notepad case), run 52547771957, variants new/old/dev
 next: read run logs, delete tmp/ctrltab8442, final branch, BODY/VERDICT -> prbody/8442b-fix
 heartbeat: 2026-12-29T15:03:23Z
+heartbeat: 2026-12-29T15:13:09Z (Windows run 52547771957 building; related 18 files 315/315 pass on branch)
