@@ -1,0 +1,386 @@
+== isolate main samples=45324
+-- exclusive
+5239	_StringBase._substringMatches
+4659	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData
+2836	_StringBase.indexOf
+2598	BookTitleIndex._matchBook
+2520	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._init
+1281	_TwoByteString.==
+1262	_SendPort._sendInternal
+1262	_StringBase._substringUncheckedNative
+1068	AcronymCandidateBooks.contains
+788	_StringBase.isEmpty
+726	_StringBase._concatRangeNative
+722	_StringBase.hashCode
+663	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._getKeyOrData
+583	_GrowableList.[]
+491	BookTitleIndex.searchBatch
+471	ListBase.contains
+451	_Int32List.[]
+433	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.putIfAbsent
+422	ListBase.any
+340	BookTitleIndex._exactAcronymMatch
+335	_StringBase.[]
+333	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add
+322	_HashBase._hashPattern
+313	FindRefDbIsolate.searchAltTocFlat
+309	_Array.[]
+304	__ConstSet&_LinkedHashImmutableBase&SetMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode&_LinkedHashSetMixin._getKeyOrData
+303	_GrowableList.length
+303	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.contains
+290	_StringBase.contains
+257	_Smi.hashCode
+250	_GrowableList.add
+215	ReferenceBookHit.rankOrder
+214	.bookNameMatchToken
+210	_QueryScan._compareHits
+206	_GrowableList.elementAt
+200	ListIterator.moveNext
+193	_Future._asyncCompleteWithValue
+190	.compareFindRefMatchClass
+182	FindRefRepository._officialBookRank
+178	FindRefRepository._dedupeRefs
+177	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._set
+174	__ConstSet&_LinkedHashImmutableBase&SetMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode._hashCode
+162	_GrowableList.iterator
+158	_GrowableList._grow
+151	_Array.length
+-- inclusive
+42301	bindCallback.<anonymous closure>
+42162	._microtaskLoop
+42162	._startMicrotaskLoop
+29064	FindRefRepository._findRefsForQuery
+25674	FindRefRepository._detectBooks
+25511	_BookSearch.search
+25490	_BookSearch._searchBatch
+25481	ReferenceBooksCache.searchBatch
+25480	BookTitleIndex.searchBatch
+21209	BookTitleIndex._matchBook
+8627	_StringBase.indexOf
+8589	_StringBase.contains
+8072	FindRefRepository._multiWordResults
+6027	_StringBase._substringMatches
+5472	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData
+5389	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]
+4924	_Future._propagateToListeners
+4915	_propagateToListeners.handleValueCallback
+4820	_Future._completeWithValue
+3808	ListBase.any
+3427	FindRefRepository._rankResults
+3323	_asyncCompleteWithValue.<anonymous closure>
+3283	_rankResults.<anonymous closure>
+3246	_findRefsForQuery.resultsFor
+3163	FindRefRepository._altBookRanks
+2931	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.putIfAbsent
+2920	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._insert
+2864	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._rehash
+2860	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._init
+2832	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]=
+2750	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._set
+2624	BookTitleIndex._exactAcronymMatch
+2457	_GrowableList._GrowableList.generate
+2044	.bookNameMatchToken
+1961	buildFindRefRepository.<anonymous closure>
+1821	_QueryScan.mayHaveAcronymMatch
+1718	_StringBase.split
+1680	ListBase.contains
+1606	AcronymCandidateBooks.contains
+1545	<anonymous closure>.<anonymous closure>
+1526	FindRefRepository._dbHitResults
+1518	ListBase.sort
+1518	Sort.sort
+1517	Sort._doSort
+1507	Sort._dualPivotQuicksort
+1481	.bookNameSpellingForm
+1453	_StringBase.substring
+1428	.bookNameMatchForm
+1375	FindRefRepository._dedupeRefs
+1374	FindRefRepository._singleWordResults
+1352	_StringBase._substringUnchecked
+1281	_TwoByteString.==
+1262	_StringBase._substringUncheckedNative
+1262	_SendPort.send
+1262	_SendPort._sendInternal
+1254	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.contains
+1212	_Set.addAll
+1193	FindRefDbIsolate.searchAltTocFlat
+1185	FindRefDbIsolate._request
+1183	_QueryScan.select
+1179	_QueryScan._topK
+1166	__Set&_LinkedHashBase&SetMixin.addAll
+1141	LinkedHashSet.LinkedHashSet.of
+1134	_RawReceivePort._handleMessage
+1102	__ConstSet&_LinkedHashImmutableBase&SetMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode&_LinkedHashSetMixin&_UnmodifiableSetMixin&_ImmutableLinkedHashSetMixin.contains
+1098	FindRefRepository._bookMatchRanks
+1081	_findRefsForQuery.searchFor
+994	.findRefHeadingTokens
+986	FindRefRepository._getRemainingTokens
+955	__ConstSet&_LinkedHashImmutableBase&SetMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode&_LinkedHashSetMixin.contains
+951	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._getKeyOrData
+915	_StreamController.add
+898	Iterable.toSet
+897	_StreamController._add
+894	_SyncStreamController._sendData
+887	__ConstSet&_LinkedHashImmutableBase&SetMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode&_LinkedHashSetMixin._getKeyOrData
+876	ListIterator.moveNext
+857	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.add
+844	_BufferingStreamSubscription._add
+843	_BufferingStreamSubscription._sendData
+== isolate find_ref_db_worker samples=17025
+-- exclusive
+1779	._matchAltTocFlatIndex
+1119	_EventHandler._sendData
+821	.sqlite3_step
+801	ListBase.contains
+663	_GrowableList.add
+466	_SendPort._sendInternal
+321	_TwoByteString.==
+305	_StringBase._concatRangeNative
+285	_matchAltTocFlatIndex.coversRequired
+272	_GrowableList.[]
+270	_matchAltTocFlatIndex.bitsOf
+261	AltTocFlatIndex.textSlotOf
+259	_RegExp._ExecuteMatch
+238	_GrowableList._allocateData
+231	AltTocQueryWord.inTokens
+229	AltTocFlatIndex.dafNumberSlotOf
+209	.sqlite3_column_type
+187	__Int32List&_TypedIntListBase&_TypedListMixin.fillRange
+183	.sqlite3_prepare_v3
+174	ListIterator.moveNext
+163	.sqlite3_column_int64
+146	_StringBase._substringUncheckedNative
+143	BookAcronymRepository._searchAltTocTokens.<anonymous closure>
+133	AltTocFlatIndex.parentOf
+132	_GrowableList._grow
+129	_GrowableList.length
+129	_StringBase.[]
+128	ListBase.any
+124	WhereIterator.current
+117	_Array.[]
+110	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData
+109	_ArrayIterator.moveNext
+104	_GrowableList._GrowableList
+101	_StringBase.hashCode
+99	AltTocQueryWord.matches
+90	<anonymous closure>.<anonymous closure>
+86	AltTocFlatIndex.bookSlotOf
+80	_GrowableList.elementAt
+77	__ConstSet&_LinkedHashImmutableBase&SetMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode&_LinkedHashSetMixin._getKeyOrData
+75	BookAcronymRepository._searchTocHierarchically.<anonymous closure>
+73	Uint32List.Uint32List
+72	WhereIterator.moveNext
+70	._spellsWithExtra
+68	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._findValueOrInsertPoint
+68	BookAcronymRepository._searchTocFlat.<anonymous closure>
+-- inclusive
+14547	_RawReceivePort._handleMessage
+14429	_Timer._handleMessage
+14327	_Timer._runTimers
+13263	._runPendingImmediateCallback
+13261	._startMicrotaskLoop
+13260	._microtaskLoop
+6360	_workerMain.drain
+5815	_workerMain.dispatch
+5558	.matchAltTocFlatIndex
+5557	.altTocFlatMatchChapter
+5557	.altTocFlatMatchesAll
+5557	matchAltTocFlatIndex.match
+5556	match.<anonymous closure>
+5554	._matchAltTocFlatIndex
+4583	_Future._propagateToListeners
+4579	_propagateToListeners.handleValueCallback
+4556	_Future._completeWithValue
+3065	List.List.of
+3000	_GrowableList._GrowableList.of
+2906	Iterable.toList
+2890	_GrowableList._GrowableList._ofOther
+2818	.BookAcronymRepository.getTocEntriesForReference
+2817	WhereIterator.moveNext
+2798	.BookAcronymRepository._buildTocCacheForBook
+2631	.BookAcronymRepository._getTocEntriesForQuery
+2625	.BookAcronymRepository._getTocEntriesForTokens
+2191	_matchAltTocFlatIndex.coversRequired
+1638	DatabaseImplementation.select
+1566	.BookAcronymRepository._searchTocFlat
+1476	_matchAltTocFlatIndex.bitsOf
+1465	BookAcronymRepository._searchTocFlat.<anonymous closure>
+1409	CommonPreparedStatement.select
+1409	StatementImplementation.selectWith
+1387	StatementImplementation._selectResults
+1247	ListBase.contains
+1160	ListBase.any
+1122	_Timer._notifyEventHandler
+1122	AltTocQueryWord.inTokens
+1120	<anonymous closure>.<anonymous closure>
+1120	_Timer._cancelWakeup
+1119	_EventHandler._sendData
+1119	_sendData._sendData
+1016	_GrowableList.add
+980	_workerMain.tocBatchStep
+944	BookAcronymRepository._getTocEntriesForTokens.#flat#initializer
+937	.BookAcronymRepository.getAltTocEntriesForReference
+904	.BookAcronymRepository._searchTocHierarchically
+822	StatementImplementation._step
+821	FfiStatement.sqlite3_step
+821	.sqlite3_step
+733	.BookAcronymRepository._lineIndexesForBook
+700	.findRefHeadingTokens
+678	BookAcronymRepository._searchAltTocTokens.<anonymous closure>
+648	.hebrewTokenAlternatives
+574	__CastListBase&_CastIterableBase&ListMixin.every
+504	StatementImplementation._readValue
+467	_SendPort.send
+466	_SendPort._sendInternal
+460	BookAcronymRepository._searchTocHierarchically.<anonymous closure>
+457	ListIterator.moveNext
+438	_workerMain.reply
+427	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.putIfAbsent
+403	BookAcronymRepository._buildTocCacheForBook.<anonymous closure>
+376	_StringBase.split
+365	_GrowableList._grow
+358	_GrowableList._growToNextCapacity
+351	.matchDafCitation
+340	_StringBase._interpolate
+337	LineRefDao.candidatesForBooks
+321	_TwoByteString.==
+319	.isStructureWord
+305	_StringBase._concatRangeNative
+272	_GrowableList.[]
+271	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]=
+261	AltTocFlatIndex.textSlotOf
+259	_RegExp._ExecuteMatch
+259	__ConstSet&_LinkedHashImmutableBase&SetMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode&_LinkedHashSetMixin&_UnmodifiableSetMixin&_ImmutableLinkedHashSetMixin.contains
+252	AltTocQueryWord.matches
+248	_matchAltTocFlatIndex.dafMatches
+248	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._set
+== children of FindRefRepository._findRefsForQuery total=29064
+25674	FindRefRepository._detectBooks
+3246	_findRefsForQuery.resultsFor
+89	FindRefRepository._rankResults
+17	FindRefRepository._bookMatchRanks
+10	FindRefRepository._truncatedLastWordHits
+8	FindRefRepository._parseQuery
+3	FindRefRepository._detectEraQuery
+3	_Future._completeWithValue
+2	FindRefRepository._awaitCurrent
+2	SqliteDataProvider.repository
+1	__ConstSet&_LinkedHashImmutableBase&SetMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode&_LinkedHashSetMixin&_UnmodifiableSetMixin&_ImmutableLinkedHashSetMixin.contains
+1	FindRefRepository._enrichWithPaths
+1	(self)
+1	_BookSearch._BookSearch
+1	_Future._thenAwait
+1	_Array.length
+1	FindRefRepository._bookResult
+1	SqliteDataProvider.instance
+1	FindRefRepository._isExactAliasBookResult
+1	_Array.first
+== children of BookTitleIndex.searchBatch total=25480
+21209	BookTitleIndex._matchBook
+1228	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]
+1183	_QueryScan.select
+757	BookTitleIndex._titleAliasMatches
+491	(self)
+436	ListIterator.moveNext
+133	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.putIfAbsent
+33	_OneByteString.==
+3	_QueryScan.canPruneBy
+2	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]=
+1	_GrowableList.add
+1	.normalizeForFindRefMatch
+1	Iterable.toList
+1	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.add
+1	ListBase.sort
+== children of BookTitleIndex._matchBook total=21209
+3894	_StringBase.contains
+2792	ListBase.any
+2624	BookTitleIndex._exactAcronymMatch
+2598	(self)
+1821	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]
+1821	_QueryScan.mayHaveAcronymMatch
+1044	__Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin.contains
+658	._spellingVariantStart
+513	.IterableExtension.firstWhereOrNull
+445	_matchBook.hit
+398	__ConstSet&_LinkedHashImmutableBase&SetMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode&_LinkedHashSetMixin&_UnmodifiableSetMixin&_ImmutableLinkedHashSetMixin.contains
+354	BookTitleIndex._aliasesOf
+326	ListBase.contains
+231	_GrowableList.[]
+220	ReferenceBooksCache._acronymTailIsTitleWords
+202	.bookNameMatchForm
+184	BookTitleIndex._fuzzyMatchedTerm
+178	_StringBase.startsWith
+141	_Array.[]
+132	_TwoByteString.==
+123	BookTitleIndex._matchAcronymsFor
+118	_QueryScan.add
+103	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.isEmpty
+57	_QueryScan.addTractateAlias
+56	_QueryScan.mayBeInAlias
+== children of FindRefRepository._multiWordResults total=8072
+2320	FindRefRepository._rankResults
+1526	FindRefRepository._dbHitResults
+1062	FindRefRepository._dedupeRefs
+986	FindRefRepository._getRemainingTokens
+678	FindRefRepository._prioritizeByTitleCoverage
+431	FindRefRepository._aliasPhraseLength
+319	FindRefRepository.suppressDeeperVariants
+283	FindRefRepository._resolveExactLines
+127	FindRefRepository._planTocLookups
+66	FindRefRepository._titleWordSection
+40	(self)
+29	FindRefRepository._enrichWithPaths
+28	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]=
+26	FindRefRepository._tokensAfterRange
+22	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]
+20	_GrowableList.addAll
+12	_Future._completeWithValue
+11	FindRefRepository._soleNamedLocation
+10	_Set.addAll
+10	FindRefRepository._dibburResults
+9	FindRefRepository._preferBavli
+8	LinkedHashSet.LinkedHashSet.of
+8	FindRefRepository._amudMarkTokens
+6	ListIterator.moveNext
+6	FindRefRepository._volumeRequirements
+== callers of hot leaves
+2232	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._init < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._rehash < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._insert < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._set < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]= < FindRefRepository._altBookRanks < bindCallback.<anonymous closure>
+2193	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch
+1540	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch < _BookSearch.search
+1463	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < ListBase.any < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch
+1243	_StringBase.indexOf < _StringBase.contains < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch < _BookSearch.search
+1065	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch < _BookSearch.search < FindRefRepository._detectBooks
+751	_StringBase.indexOf < _StringBase.contains < ListBase.any < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch
+614	_TwoByteString.== < ListBase.contains < BookTitleIndex._exactAcronymMatch < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch
+402	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < _titleAliasMatches.check < BookTitleIndex._titleAliasMatches < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch
+300	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < _matchBook.hit < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch
+228	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._init < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._rehash < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._insert < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.putIfAbsent < _rankResults.<anonymous closure> < _GrowableList._GrowableList.generate < FindRefRepository._rankResults
+225	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < AcronymsCache.getAcronymsForBook < getAcronymsForBook.getAcronymsForBook < BookTitleIndex._aliasesOf < BookTitleIndex._exactAcronymMatch < BookTitleIndex._matchBook
+212	_TwoByteString.== < ListBase.contains < ListBase.any < BookTitleIndex._exactAcronymMatch < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch
+209	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < .bookNameSpellingForm < .bookNameMatchToken < MappedListIterable.elementAt < ListIterable.join
+207	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < ReferenceBooksCache.getCategoryPathForBookSync < getCategoryPathForBookSync.getCategoryPathForBookSync < FindRefRepository._officialBookRank < FindRefRepository._altBookRanks < bindCallback.<anonymous closure>
+190	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < AcronymsCache.getAcronymsForBook < getAcronymsForBook.getAcronymsForBook < BookTitleIndex._aliasesOf < BookTitleIndex._matchBook < BookTitleIndex.searchBatch
+165	_TwoByteString.== < ListBase.contains < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch < _BookSearch.search
+140	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < .bookNameSpellingForm < .bookNameMatchToken < MappedIterator.moveNext < __Set&_LinkedHashBase&SetMixin.addAll
+140	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < FindRefRepository.suppressDeeperVariants < FindRefRepository._multiWordResults < bindCallback.<anonymous closure> < ._microtaskLoop < ._startMicrotaskLoop
+132	_TwoByteString.== < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch < _BookSearch.search < FindRefRepository._detectBooks
+125	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < BooksCache.getBookById < FindRefRepository._altBookRanks < bindCallback.<anonymous closure> < ._microtaskLoop < ._startMicrotaskLoop
+118	_StringBase.indexOf < _StringAllMatchesIterator.moveNext < _StringBase.split < ReferenceBooksCache._acronymTailIsTitleWords < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch
+107	_StringBase._substringMatches < _StringBase.startsWith < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch < _BookSearch.search
+106	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < .bookNameSpellingForm < .bookNameMatchToken < _getRemainingTokens.<anonymous closure> < ListBase.indexWhere
+101	_StringBase.indexOf < _StringBase.contains < .bookNameSpellingForm < .bookNameMatchToken < MappedIterator.moveNext < __Set&_LinkedHashBase&SetMixin.addAll < _Set.addAll
+92	_StringBase._substringMatches < _StringBase.startsWith < startsWith.startsWith < .IterableExtension.firstWhereOrNull < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch
+86	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < .bookNameSpellingForm < .bookNameMatchToken < ._spellingVariantStart < BookTitleIndex._matchBook
+83	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < _titleAliasMatches.check < BookTitleIndex._titleAliasMatches < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch
+80	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < FindRefRepository._officialBookRank < FindRefRepository._altBookRanks < bindCallback.<anonymous closure> < ._microtaskLoop < ._startMicrotaskLoop
+77	_StringBase.indexOf < _StringBase.contains < .bookNameSpellingForm < .bookNameMatchToken < ._spellingVariantStart < BookTitleIndex._matchBook < BookTitleIndex.searchBatch
+72	_TwoByteString.== < ListBase.contains < AltTocQueryWord.inTokens < _matchAltTocFlatIndex.bitsOf < _matchAltTocFlatIndex.coversRequired < ._matchAltTocFlatIndex < match.<anonymous closure>
+69	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < BookTitleIndex._aliasesOf < BookTitleIndex._exactAcronymMatch < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch
+66	_TwoByteString.== < AltTocQueryWord.matches < AltTocQueryWord.inTokens < _matchAltTocFlatIndex.bitsOf < _matchAltTocFlatIndex.coversRequired < ._matchAltTocFlatIndex < match.<anonymous closure>
+66	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < .bookNameSpellingForm < .bookNameMatchToken < FindRefRepository._getRemainingTokens < FindRefRepository._multiWordResults
+63	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < .bookNameMatchForm < FindRefRankQuery.wholeTitleWords < <anonymous closure>.<anonymous closure> < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.putIfAbsent
+59	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < BookTitleIndex._aliasesOf < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch
+59	_StringBase.indexOf < _StringBase.contains < _titleAliasMatches.check < BookTitleIndex._titleAliasMatches < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch < _BookSearch._searchBatch
+57	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[] < BookTitleIndex._matchAcronymsFor < BookTitleIndex._exactAcronymMatch < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch
+52	_StringBase._substringMatches < _StringBase.indexOf < _StringBase.contains < .bookNameMatchForm < FindRefRankQuery.titleMatch < <anonymous closure>.<anonymous closure> < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.putIfAbsent
+52	__Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData < __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.containsKey < BookTitleIndex._aliasesOf < BookTitleIndex._exactAcronymMatch < BookTitleIndex._matchBook < BookTitleIndex.searchBatch < ReferenceBooksCache.searchBatch

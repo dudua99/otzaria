@@ -1,0 +1,202 @@
+// BENCH ONLY (wip/fix-perf29-find): never committed to a PR branch.
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/data/cache/acronyms_cache.dart';
+import 'package:otzaria/data/cache/books_cache.dart';
+import 'package:otzaria/find_ref/repository/find_ref_db_isolate.dart';
+import 'package:otzaria/find_ref/repository/find_ref_factory.dart';
+import 'package:otzaria/find_ref/repository/db_reference_result.dart';
+import 'package:otzaria/find_ref/repository/reference_books_cache.dart';
+import 'package:otzaria/find_ref/repository/reference_books_cache.dart' as rbc show debugAbNoMask;
+import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/utils/text/text_manipulation.dart';
+import 'package:sqlite3/sqlite3.dart' as sqlite3;
+import 'package:flutter/widgets.dart';
+
+
+/// In-memory [CacheProvider] for use in tests.
+/// Replaces [HiveCache] so tests don't need a real file-system Hive box.
+class MemoryCacheProvider extends CacheProvider {
+  final Map<String, Object?> _values = {};
+
+  @override
+  Future<void> init() async {}
+
+  @override
+  bool containsKey(String key) => _values.containsKey(key);
+
+  @override
+  Set getKeys() => _values.keys.toSet();
+
+  @override
+  bool? getBool(String key, {bool? defaultValue}) =>
+      _values[key] as bool? ?? defaultValue;
+
+  @override
+  double? getDouble(String key, {double? defaultValue}) =>
+      _values[key] as double? ?? defaultValue;
+
+  @override
+  int? getInt(String key, {int? defaultValue}) =>
+      _values[key] as int? ?? defaultValue;
+
+  @override
+  String? getString(String key, {String? defaultValue}) =>
+      _values[key] as String? ?? defaultValue;
+
+  @override
+  T? getValue<T>(String key, {T? defaultValue}) {
+    final value = _values[key];
+    if (value is T) return value;
+    return defaultValue;
+  }
+
+  @override
+  Future<void> remove(String key) async => _values.remove(key);
+
+  @override
+  Future<void> removeAll() async => _values.clear();
+
+  @override
+  Future<void> setBool(String key, bool? value) async => _values[key] = value;
+
+  @override
+  Future<void> setDouble(String key, double? value) async =>
+      _values[key] = value;
+
+  @override
+  Future<void> setInt(String key, int? value) async => _values[key] = value;
+
+  @override
+  Future<void> setObject<T>(String key, T? value) async => _values[key] = value;
+
+  @override
+  Future<void> setString(String key, String? value) async =>
+      _values[key] = value;
+}
+
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final env = Platform.environment;
+  final dbPath = env['FV_DB'];
+  final sw0 = Stopwatch()..start();
+      await Settings.init(cacheProvider: MemoryCacheProvider());
+      await Settings.setValue<String>(
+        SettingsRepository.keyDbEffectivePath,
+        dbPath!,
+      );
+      var acronymsRaw = <int, List<String>>{};
+      final db = sqlite3.sqlite3.open(dbPath, mode: sqlite3.OpenMode.readOnly);
+      try {
+        final books = db.select(
+          'SELECT id, title, categoryId, orderIndex FROM book',
+        );
+        final categories = {
+          for (final row in db.select(
+            'SELECT id, parentId, title FROM category',
+          ))
+            row['id'] as int: (
+              parentId: row['parentId'] as int?,
+              title: row['title'] as String,
+            ),
+        };
+        String pathOf(int categoryId) {
+          final titles = <String>[];
+          for (
+            var c = categories[categoryId];
+            c != null && titles.length < 20;
+            c = c.parentId == null ? null : categories[c.parentId]
+          ) {
+            titles.insert(0, c.title);
+          }
+          return titles.join(', ');
+        }
+
+        final entries = <BookCacheEntry>[
+          for (final row in books)
+            BookCacheEntry(
+              id: row['id'] as int,
+              title: row['title'] as String,
+              filePath: '',
+              fileType: 'txt',
+              categoryId: row['categoryId'] as int,
+              orderIndex: (row['orderIndex'] as num).toDouble(),
+            ),
+        ];
+        BooksCache.instance.setBooksForTesting(entries);
+        final acronymsByBook = <int, List<String>>{};
+        for (final row in db.select('SELECT bookId, term FROM book_acronym')) {
+          acronymsByBook
+              .putIfAbsent(row['bookId'] as int, () => [])
+              .add(row['term'] as String);
+        }
+        acronymsRaw = acronymsByBook;
+        ReferenceBooksCache.instance
+          ..setFsPdfBooksForTesting(const [])
+          ..seedForTesting(
+            normalizedTitles: {
+              for (final b in entries) b.id: normalizeForFindRefMatch(b.title),
+            },
+            categoryPaths: {
+              for (final b in entries) b.id: pathOf(b.categoryId),
+            },
+          );
+      } finally {
+        db.close();
+      }
+
+      final repo = buildFindRefRepository(respectHiddenLibrary: false);
+      final worker = await FindRefDbIsolate.instance();
+      // כינויים כמו באפליקציה: כללי הכינויים והכותרות מה-worker האמיתי.
+      final real = await worker.getBookAcronymCache();
+      AcronymsCache.instance.setAcronymsForTesting(
+        acronymsRaw,
+        aliasRules: real.aliasRules,
+        titlesByBookId: real.titlesByBookId,
+      );
+      void cleanup() {
+        repo.dispose();
+        worker.disposeForTesting();
+        BooksCache.instance.clear();
+        AcronymsCache.instance.clear();
+        ReferenceBooksCache.instance.clear();
+      }
+      await worker.prewarmAltTocFlat();
+
+      final queries = File(Platform.environment['FV_Q']!)
+          .readAsLinesSync()
+          .where((l) => l.trim().isNotEmpty)
+          .toList();
+      final cache = ReferenceBooksCache.instance;
+      for (final q in queries) { await repo.findRefs(q); }
+      final reps = int.parse(Platform.environment['FV_REP'] ?? '5');
+      final out = StringBuffer();
+      final sw = Stopwatch();
+      for (var i = 0; i < queries.length; i++) {
+        final q = queries[i];
+        final t = {false: <int>[], true: <int>[]};
+        String? fpA, fpB;
+        for (var rep = 0; rep < reps; rep++) {
+          for (final off in rep.isEven ? [false, true] : [true, false]) {
+            rbc.debugAbNoMask = off;
+            sw..reset()..start();
+            final hits = await repo.findRefs(q);
+            t[off]!.add(sw.elapsedMicroseconds);
+            final fp = hits.map((h) => '${h.bookId}:${h.reference}:${h.segment}').join(',');
+            if (off) { fpA = fp; } else { fpB = fp; }
+          }
+        }
+        rbc.debugAbNoMask = false;
+        t[false]!.sort(); t[true]!.sort();
+        out.writeln('$i\t$q\t${t[true]![reps ~/ 2]}\t${t[false]![reps ~/ 2]}\t${fpA == fpB}');
+      }
+      File(Platform.environment['FV_OUT']!).writeAsStringSync(out.toString());
+    
+  cleanup;
+  stdout.writeln('BENCH DONE in ${sw0.elapsed}');
+  File('${env['FV_OUT']!}.done').writeAsStringSync('ok');
+  if (env['FV_HOLD'] != null) await Future<void>.delayed(const Duration(seconds: 8));
+  exit(0);
+}
