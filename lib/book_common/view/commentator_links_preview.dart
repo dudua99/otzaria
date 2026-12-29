@@ -97,14 +97,15 @@ class _ShowMoreButtonState extends State<_ShowMoreButton> {
 /// וכותרת שחוזרת על הקודמת אינה חוזרת (#7729). מה שמוצג הוא גם מה שנבחר ומועתק.
 class CommentatorLinksPreview extends StatefulWidget {
   final List<Link> links;
+
+  /// "דווח על יעד הקישור" של כל קטע (#8494); null — בלי כפתור.
+  final VoidCallback? Function(Link link)? reportActionForLink;
+
   final TextDisplayProfile? displayProfile;
   final double? maxFontSize;
 
   /// נקרא בלחיצה על כותרת הקטע הראשון, אחרי סגירת החלונית.
   final VoidCallback onOpen;
-
-  /// "דווח על יעד הקישור" של כל קטע (#8494); null — בלי כפתור.
-  final VoidCallback? Function(Link link)? reportActionForLink;
 
   const CommentatorLinksPreview({
     super.key,
@@ -180,36 +181,37 @@ class _CommentatorLinksPreviewState extends State<CommentatorLinksPreview> {
     super.dispose();
   }
 
-  Widget _preview(Link link, {Link? previous}) {
+  VoidCallback? _reportAction(Link link) {
     final report = widget.reportActionForLink?.call(link);
-    return LinkHoverPreviewContent(
-      // הראשון עוטף את אזור הגלילה של כולם, ולכן אינו מוחלף עם הקטע.
-      key: previous == null && widget.links.length > 1 ? null : ObjectKey(link),
-      link: link,
-      previousLink: previous,
-      displayProfile: widget.displayProfile,
-      maxFontSize: widget.maxFontSize,
-      trailing: previous == null ? _rest() : null,
-      selectionSource: _selectionArea == null
-          ? null
-          : (
-              scope: this,
-              wrapBody: (child, settings) => _trackBody(link, child, settings),
-            ),
-      onOpen: previous != null
-          ? null
-          : () {
-              LinkPreviewOverlay.dismiss(window: AppWindowKeys.of(context));
-              widget.onOpen();
-            },
-      onReportTarget: report == null
-          ? null
-          : () {
-              LinkPreviewOverlay.dismiss(window: AppWindowKeys.of(context));
-              report();
-            },
-    );
+    if (report == null) return null;
+    return () {
+      LinkPreviewOverlay.dismiss(window: AppWindowKeys.of(context));
+      report();
+    };
   }
+
+  Widget _preview(Link link, {Link? previous}) => LinkHoverPreviewContent(
+    // הראשון עוטף את אזור הגלילה של כולם, ולכן אינו מוחלף עם הקטע.
+    key: previous == null && widget.links.length > 1 ? null : ObjectKey(link),
+    link: link,
+    previousLink: previous,
+    displayProfile: widget.displayProfile,
+    maxFontSize: widget.maxFontSize,
+    onReportTarget: _reportAction(link),
+    trailing: previous == null ? _rest() : null,
+    selectionSource: _selectionArea == null
+        ? null
+        : (
+            scope: this,
+            wrapBody: (child, settings) => _trackBody(link, child, settings),
+          ),
+    onOpen: previous != null
+        ? null
+        : () {
+            LinkPreviewOverlay.dismiss(window: AppWindowKeys.of(context));
+            widget.onOpen();
+          },
+  );
 
   // כותרת הראשון קבועה כמו בקטע בודד; השאר נגללים מתחת לגוף שלו (#8169).
   @override

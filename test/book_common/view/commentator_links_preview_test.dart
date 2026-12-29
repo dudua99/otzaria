@@ -64,9 +64,9 @@ void main() {
     VoidCallback? Function(Link link)? reportActionForLink,
   }) async {
     final preview = CommentatorLinksPreview(
+      reportActionForLink: reportActionForLink,
       links: links,
       onOpen: onOpen ?? () {},
-      reportActionForLink: reportActionForLink,
     );
     await tester.pumpWidget(
       BlocProvider<SettingsBloc>.value(
@@ -403,32 +403,6 @@ void main() {
     expect(find.textContaining('הצג עוד'), findsNothing);
   });
 
-  // issue #8494: כל קטע בהצצה מדווח על הקישור שלו.
-  testWidgets('כפתור "דווח על יעד הקישור" בכל קטע מדווח על הקטע שלו', (
-    tester,
-  ) async {
-    final reported = <int>[];
-    await mount(
-      tester,
-      links(2),
-      reportActionForLink: (link) =>
-          () => reported.add(link.index2),
-    );
-
-    final buttons = find.byTooltip('דווח על יעד הקישור');
-    expect(buttons, findsNWidgets(2));
-    await tester.tap(buttons.last);
-    await tester.pump();
-
-    expect(reported, [2]);
-  });
-
-  testWidgets('בלי פעולת דיווח אין כפתור דיווח', (tester) async {
-    await mount(tester, links(2));
-
-    expect(find.byTooltip('דווח על יעד הקישור'), findsNothing);
-  });
-
   testWidgets('כותרת קטע קוראת ל-onOpen', (tester) async {
     var opened = 0;
     await mount(tester, links(2), onOpen: () => opened++);
@@ -549,6 +523,32 @@ void main() {
         tester.getBottomLeft(bodies.at(0)).dy;
     expect(gap, greaterThan(0));
     expect(gap, lessThan(AppTokens.spaceLG));
+  });
+
+  // issue #8494: כל קטע בהצצה מדווח על הקישור שלו.
+  testWidgets('כפתור "דווח על יעד הקישור" בכל קטע מדווח על הקטע שלו', (
+    tester,
+  ) async {
+    final reported = <int>[];
+    await mount(
+      tester,
+      links(2),
+      reportActionForLink: (link) =>
+          () => reported.add(link.index2),
+    );
+
+    final buttons = find.byTooltip('דווח על יעד הקישור');
+    expect(buttons, findsNWidgets(2));
+    await tester.tap(buttons.last);
+    await tester.pump();
+
+    expect(reported, [2]);
+  });
+
+  testWidgets('בלי פעולת דיווח אין כפתור דיווח', (tester) async {
+    await mount(tester, links(2));
+
+    expect(find.byTooltip('דווח על יעד הקישור'), findsNothing);
   });
 }
 

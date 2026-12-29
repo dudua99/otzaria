@@ -127,10 +127,10 @@ List<AppContextMenuEntry> buildCommentatorsContextMenuChildren({
           ? null
           : (context) => CommentatorLinksPreview(
               links: previewLinks,
+              reportActionForLink: reportActionForLink,
               displayProfile: displayProfile,
               maxFontSize: maxFontSize,
               onOpen: pick,
-              reportActionForLink: reportActionForLink,
             ),
     );
   }

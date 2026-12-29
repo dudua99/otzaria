@@ -59,8 +59,6 @@ import 'package:otzaria/data/repository/text_book_repository.dart';
 import 'package:otzaria/book_common/view/book_source_dialog.dart';
 import 'package:otzaria/book_common/utils/default_commentators.dart';
 import 'package:otzaria/utils/ui/commentary_pane_policy.dart';
-import 'package:otzaria/utils/ui/context_menu_utils.dart' show ContextMenuUtils;
-import 'package:otzaria/models/link_target_report.dart';
 import 'package:otzaria/models/links.dart' as otz_links;
 import 'package:otzaria/models/link_types.dart';
 import 'package:otzaria/services/commentary_service.dart';
@@ -1282,11 +1280,6 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         showOpenLinksPaneEntry: showOpenLinksPaneEntry,
         onOpenLinksPane: _openLinksPane,
         onOpenLink: (link) => _openLinkTarget(menuContext, link),
-        reportActionForLink: (link) => _menuLinkReportAction(
-          link,
-          tapPosition,
-          hasSelection: hasTextSelection,
-        ),
       ),
       hasTextSelection: hasTextSelection,
       selection: selection,
@@ -1307,28 +1300,6 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         hasSelection: hasTextSelection,
         loadedText: selectedText,
       ),
-    );
-  }
-
-  /// "דווח על יעד הקישור" בהצצת קישור מתפריט ההקשר (#8494): המקור הוא ספר
-  /// הטקסט של ה-PDF, כמו בחלונית הקישורים.
-  VoidCallback? _menuLinkReportAction(
-    otz_links.Link link,
-    Offset tapPosition, {
-    required bool hasSelection,
-  }) {
-    final tab = widget.tab;
-    final sourceBook = tab.linkSourceBook;
-    if (sourceBook == null || link.index1 < 1 || link.index2 < 1) return null;
-    final page = _menuPageNumber(tapPosition, hasSelection: hasSelection);
-    return ContextMenuUtils.linkTargetReportAction(
-      context: context,
-      linkContext: LinkTargetReportContext(
-        sourceBook: sourceBook,
-        link: link,
-        readerReference: '${tab.book.title}, ${pdfPageRef(tab, page)}',
-      ),
-      fontSize: context.read<SettingsBloc>().state.commentatorsFontSize,
     );
   }
 

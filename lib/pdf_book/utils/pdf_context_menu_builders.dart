@@ -32,13 +32,11 @@ import 'package:otzaria/widgets/misc/app_menu_exports.dart';
 
 /// הפריט "קישורים" של עמוד PDF. תת־התפריט נבנה בעצלתיים, כדי שפתיחת התפריט
 /// לא תמתין לפתרון ההפניות; בלי קישורים נשארים בו פריט החלונית והמפריד.
-/// [reportActionForLink] — "דווח על יעד הקישור" בהצצות (#8494).
 AppContextMenuEntry buildPdfLinksContextMenuEntry({
   required List<otz_links.Link> relevantLinks,
   required bool showOpenLinksPaneEntry,
   required VoidCallback onOpenLinksPane,
   required void Function(otz_links.Link link) onOpenLink,
-  VoidCallback? Function(otz_links.Link link)? reportActionForLink,
 }) {
   final openPaneEntry = showOpenLinksPaneEntry
       ? AppContextMenuEntry(
@@ -57,7 +55,6 @@ AppContextMenuEntry buildPdfLinksContextMenuEntry({
             isLoading: false,
             openPaneEntry: openPaneEntry,
             onOpenLink: onOpenLink,
-            reportActionForLink: reportActionForLink,
           ),
   );
 }
