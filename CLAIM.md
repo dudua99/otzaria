@@ -4,3 +4,8 @@ wip: wip/fix-scout29 (none yet)
 done so far:
 - claimed
 next: 8422 git log of continuous-reading button; 8403 Sukkah PDF line range vs commentator links on v44
+progress 2026-12-29T05:59:35Z:
+- 8422: by design (737bd1723 / 8eb72dcde, doc comment + test category_id_routing_test excludes commentators); continuous mode merges lines between TOC lines (reading_layout.dart) -> commentators' separate DH lines would merge.
+- 8403: v44 data is complete for Sukkah (Rashi 2646/2645 lines linked, all on the right amud; Tosafot 450/451).
+- 8403 app bug found: PdfCommentatorsTabScreen._getLineRangeForPara + _linesForNavItem + headingParagraphs give 0-based line indices, pdfLinkInVisibleScope compares with link.index1 (1-based, database_library_provider.dart:971). Whole-amud mode drops last line of each amud (915/15628 links on Sukkah) and shows prev amud's last line; paragraph mode shows the previous line's commentary.
+next: flutter 3.50.1 setup, failing test on _getLineRangeForPara range vs index1, fix (+1), branch fix/pdf-commentators-tab-line-range-8403
