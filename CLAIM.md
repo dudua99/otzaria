@@ -627,3 +627,6 @@ T2 28.12 23:00Z run summary (dev 58c150322 → 39ade0388): ta7 link_anchor_marke
 CLAIM T1 29.12 00:55Z: test/book_common/selection/selection_hit_test_test.dart (#8303, changed) — auditing now. A change → commits on test/audit-ta7 (IN PROGRESS group).
 test/book_common/selection/selection_hit_test_test.dart | kept | T1 29.12 diff read on dev cb4800b9e (#8303): substring/within-area cases moved to a wrapped 2-row layout (pumpWrappedRichText: 'AAAA' top row, 'BBBB' bottom) because the same display row now counts as on-selection — same true/false asserts; repeated-text hint case now 'BBBB BBBB' hint 5 (both outcomes kept). +2: issue #8269 row case (x=140 unselected word and x=350 empty row space → true; protected) and 'within-area without a registrar keeps the original box hit' (empty space on the selection's row → false: the row extension needs a registrar). Distinct branches, exact bools. Green 20/20 (variants).
 T1 29.12: no commits (kept).
+
+## RUN T3 29.12 (helping) — upstream/dev → 3cdceaebb (#8309 shared reader title)
+CLAIM T3 29.12 01:25Z: test/pdf_book/pdf_page_keys_test.dart test/pdf_book/pdf_toolbar_book_title_test.dart (changed) — auditing now. Any change → NEW group.
