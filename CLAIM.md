@@ -639,3 +639,6 @@ T3 29.12: no commits (kept).
 ## RUN T1 29.12 (helping) — upstream/dev 3cdceaebb → bb0321f00 (#8313 commentator preview loads more on scroll)
 test/book_common/view/commentator_notes_preview_test.dart | kept | T1 29.12 diff read on dev bb0321f00 (#8313): new case 'גלילה לסוף ההערות טוענת את הבאות בלי לחיצה (#8171)' (issue-tagged): scrollUntilVisible → exactly initial+step shown and 'הצג עוד (12)'; copy-limit loop adapted (scroll may load by itself, tap only when the button is still there) — same final assert (button gone). Green 22/0/0 with the #8312/#8314 files.
 test/book_common/view/commentator_links_preview_test.dart | skipped(open PR #8114) | changed by #8313 (+89); #8114 still open 29.12 03:30Z and edits it.
+
+## RUN T2 29.12 04:07Z — upstream/dev bb0321f00 → f69e21f78 (#8316 history focuses an open tab that already shows the place)
+CLAIM T2 29.12: test/history/history_place_routing_test.dart (+80 from #8316) — auditing now. Any change → NEW group test/audit-ta7b (test/audit-ta7 stays as is).
