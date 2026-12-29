@@ -10,3 +10,4 @@ done so far:
 next: see perf29-reg/FINDINGS.md "next" (SDK of 0.9.98.3 or baseline e34af2750; Linux profile scenarios)
 interrupted: run time limit of worker U10 (2026-12-29T13:42:12Z); take over freely
 resumed: 2026-12-29T13:42:18Z same worker, continuing (ignore interrupted above)
+heartbeat: 2026-12-29T13:59:17Z bisect find-ref typing: rel 5.45s, Dec2 cb75f8faa 7.09, Dec11 8.18, Dec16 8.10, dev 8.55 (sum of medians, 398 prefixes)
