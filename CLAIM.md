@@ -18,4 +18,4 @@ heartbeat: 2026-12-29T15:19:40Z
 - WebView2 popups (context menu/select/tooltip, composition): owned by a browser-own window, not ours; minimize with browser suspended 15ms -> WebView2 hypothesis NOT reproduced anywhere.
 - code: branch fix/syscommand-hang-diag-8458 (also pushed as wip/fix-hang8458-code): test/windows/ui_wait_chain_test.cpp + CI steps, windows/runner/ui_wait_chain.h, SysCommandScope + WCT line in hang_monitor.cpp
 next: verify on windows (tmp/probe8458-4: exact CI step + e2e with the real hang monitor), dart tests (startup_watchdog_test etc.), BODY/VERDICT
-done: prbody/hang8458-fix 1f16972 (branch fix/syscommand-hang-diag-8458 @ 8c8ada219); tmp/probe8458-* deleted
+done: prbody/hang8458-fix 1f16972 (branch fix/syscommand-hang-diag-8458 @ 8c8ada219); tmp/probe8458-1..4 NOT deleted (proxy blocks branch deletion)
