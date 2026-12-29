@@ -43,3 +43,23 @@ and the questions that only a maintainer can answer.
 ## hang closures 29.12 18:09Z (palmoni5)
 Closed: 8285 8286 8287 8288 8435 8441 (fixed by the mass row build fix), 8302 8470 (duplicate of 5994), 8340 7517 (memory), 8462 (fixed in
 dev). Still open and ours until 31.12: 5994 8280 8375 8389 8402 8418 5498 5131.
+
+## print8476: #8476 the print screen forgets the choices
+Only the destination is saved (_destinationKey in lib/printing/view/printing_screen.dart). Remember the LAST USED choices that describe how the
+user prints (font, size, commentaries on/off, margins, layout...), with the same mechanism as the destination: no new item in the settings
+screen, no new dialog. NOT remembered: anything that belongs to the book (range of lines / pages, chosen commentators of another book).
+List every field of the screen in BODY.md with remembered yes/no and why. A saved value that is no longer valid (font removed, value out of range)
+falls back to the default of today. Side problem from the triage (a system font in the list is replaced in the PDF because only
+AppFonts.fontPaths is loaded): prove it; if true it is a SEPARATE problem = separate branch, say so in the verdict.
+Tests: choose, close, open = same choices; first run = the defaults of today. Check open PRs that touch lib/printing first.
+
+## link8478: #8478 Ctrl+Enter saves the "add link" dialog in a personal note
+lib/personal_notes/widgets/personal_note_link_dialog.dart. Ctrl+Enter (Cmd+Enter on macOS) from EVERY field and tab of the dialog does exactly
+what the save button does, including disabled state and validation. Follow the existing pattern of personal_note_editor_dialog.dart.
+Plain Enter does not change. PR #3036 rewrites personal notes: check merge-tree and keep the diff tiny.
+
+## folder8479: #8479 delete a whole sub-folder in personal books
+SCOUT, no code. What happens today for the root folder ("delete from the library": files on disk? rows in the DB? next sync?), for one book, and
+for a sub-folder. What a sub-folder delete can mean (hide / remove rows / delete files), what the next sync does in each case, and
+the smallest correct option without a new setting. Files of the user are never deleted from the disk without an explicit choice. Result: ONE short
+question in Hebrew for the maintainers with 2-3 options and a recommendation.
