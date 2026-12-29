@@ -13,3 +13,4 @@ heartbeat: 2026-12-29T17:31:59Z — full suites running: dev in /home/user/base 
 done: split_check (only show-list reflow + rename), ref counts equal, flutter analyze clean, ui_lint ok
 heartbeat: 2026-12-29T17:38:07Z — local full suites too slow (3040 files at ~13 files/min) -> killed; full suite on fork Actions: run 52576215425 branch tmp/split29f-suite-1798565690 (workflow tmp_split29f.yml, dev+branch x 5 shards). Xvfb smoke build running locally (integration_test/smoke_split29f_test.dart, not committed).
 branch pushed: refactor/split-f-2912 11d72e077
+done: prbody/split29f-fix 8c7b6bc (2026-12-29T18:00:16Z); branch refactor/split-f-2912 ba0d7811e
