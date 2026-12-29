@@ -7,6 +7,7 @@ import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/plugins/models/plugin_manifest.dart';
 import 'package:otzaria/plugins/repository/plugin_registry_repository.dart';
+import 'package:otzaria/plugins/services/plugin_tab_closures.dart';
 import 'package:otzaria/plugins/view/plugin_actions.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
@@ -60,20 +61,28 @@ class _TabsRepository extends TabsRepository {
   ) async {}
 }
 
+/// היומן של התהליך בבדיקה (#7883) — בזיכרון.
+late PluginTabClosures _closures;
+
+/// המאגר האמיתי (הגיזום לפי היומן), על רשימה בזיכרון במקום המסד.
 class _WorkspaceRepository extends WorkspaceRepository {
   _WorkspaceRepository(List<Workspace> initial, this._activeId)
-    : workspaces = List.of(initial);
+    : workspaces = List.of(initial),
+      super(closures: _closures);
 
   List<Workspace> workspaces;
   final String _activeId;
   int writes = 0;
 
   @override
-  Future<(List<Workspace>, String?)> loadWorkspaces() async =>
-      (List<Workspace>.of(workspaces), _activeId);
+  Future<List<Workspace>> readStoredWorkspaces() async =>
+      List<Workspace>.of(workspaces);
 
   @override
-  Future<List<Workspace>> mutateWorkspaces(
+  Future<String?> readActiveWorkspaceId() async => _activeId;
+
+  @override
+  Future<List<Workspace>> writeStoredWorkspaces(
     List<Workspace> Function(List<Workspace> current) apply,
   ) async {
     writes++;
@@ -121,6 +130,7 @@ List<String> _ids(Iterable<OpenedTab> tabs) => [
 void main() {
   setUp(() async {
     await Settings.init(cacheProvider: MemorySettingsCache());
+    _closures = PluginTabClosures.memory();
   });
 
   Future<
@@ -164,6 +174,13 @@ void main() {
     final pluginBloc = _PluginStateBloc(
       PluginSystemLoaded([_plugin(enabled: true)]),
     );
+    final watcher = PluginTabClosureWatcher(
+      tabs: tabsBloc,
+      plugins: pluginBloc,
+      workspaces: workspaceBloc,
+      closures: _closures,
+    )..start();
+    addTearDown(watcher.dispose);
     late BuildContext context;
     await tester.pumpWidget(
       MultiBlocProvider(
@@ -196,12 +213,24 @@ void main() {
     );
   }
 
+  Future<void> record(
+    WidgetTester tester,
+    String pluginId, {
+    required Object origin,
+  }) => tester.runAsync(
+    () => _closures.record(
+      pluginId,
+      PluginTabClosureKind.disable,
+      origin: origin,
+    ),
+  );
+
   Future<void> settle(WidgetTester tester) => tester.runAsync(
     () => Future<void>.delayed(const Duration(milliseconds: 200)),
   );
 
-  /// המשתמש משבית את התוסף בחלון הזה: הרשימה מתעדכנת, ואירוע ההשבתה
-  /// (`PluginRegistryRepository.closedByUser`) מגיע למאזין של החלון.
+  /// המשתמש משבית את התוסף בחלון הזה: הרשימה מתעדכנת, וההשבתה נרשמת ביומן
+  /// (`PluginTabClosures`) שהמאזין של החלון צורך.
   Future<void> disable(
     WidgetTester tester,
     ({
@@ -213,12 +242,7 @@ void main() {
     env,
   ) async {
     env.plugins.set(PluginSystemLoaded([_plugin(enabled: false)]));
-    closeTabsOfPluginClosedByUser(
-      (pluginId: _pluginId, source: env.plugins.repository),
-      tabs: env.tabs,
-      plugins: env.plugins,
-      workspaces: env.workspaces,
-    );
+    await record(tester, _pluginId, origin: env.plugins.repository);
     await settle(tester);
     // המאזין של רשימת הכרטיסיות רץ על כל שינוי בה, ואינו משנה דבר.
     closeUninstalledPluginTabs(env.context());
@@ -467,12 +491,7 @@ void main() {
       );
 
       // האירוע הגיע מחלון אחר (מאגר אחר): נסגרת רק הכרטיסייה החיה.
-      closeTabsOfPluginClosedByUser(
-        (pluginId: _pluginId, source: PluginRegistryRepository()),
-        tabs: env.tabs,
-        plugins: env.plugins,
-        workspaces: env.workspaces,
-      );
+      await record(tester, _pluginId, origin: PluginRegistryRepository());
       await settle(tester);
 
       expect(env.tabs.state.tabs, isEmpty);
@@ -503,12 +522,7 @@ void main() {
       env.plugins.set(const PluginSystemLoaded([]));
       closeUninstalledPluginTabs(env.context());
       await settle(tester);
-      closeTabsOfPluginClosedByUser(
-        (pluginId: 'no.tabs.plugin', source: env.plugins.repository),
-        tabs: env.tabs,
-        plugins: env.plugins,
-        workspaces: env.workspaces,
-      );
+      await record(tester, 'no.tabs.plugin', origin: env.plugins.repository);
       await settle(tester);
 
       expect(repository.writes, 0);

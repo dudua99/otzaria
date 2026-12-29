@@ -1,5 +1,6 @@
 import 'dart:developer' as developer;
 
+import 'package:flutter/foundation.dart';
 import 'package:otzaria/core/user_state/user_state_list_store.dart';
 import 'package:otzaria/core/user_state/user_state_slot.dart';
 import 'package:otzaria/core/user_state/window_session_store.dart';
@@ -22,7 +23,9 @@ class WorkspaceRepository {
     WindowSessionStore? sessions,
     int? Function()? slot,
     PluginTabClosures? closures,
-  }) : _closures = closures,
+  }) : // מאגר על מסד אחר (בדיקות, כלים) קורא גם את היומן מאותו מסד.
+       _closures =
+           closures ?? (store == null ? null : PluginTabClosures(store: store)),
        _list = UserStateListRepository<Workspace>(
          boxName: boxName,
          key: workspacesKey,
@@ -56,7 +59,7 @@ class WorkspaceRepository {
   /// אחרת רשומות שעוד לא נקראו היו נחשבות כאילו כבר הוחלו.
   Workspace applyClosures(Workspace workspace, {bool stamp = false}) {
     final log = closures;
-    final ids = log.closedPluginIdsAfter(workspace.pluginClosureSeq);
+    final ids = log.closedPluginIdsAfter(workspace.pluginClosureSeq ?? 0);
     var result = ids.isEmpty
         ? workspace
         : workspace.withoutPanes((pane) => !isPluginPaneOf(pane, ids));
@@ -64,6 +67,14 @@ class WorkspaceRepository {
       result = result.withPluginClosureSeq(log.latestSeq);
     }
     return result;
+  }
+
+  /// שולחנות משחזור או מייבוא מגיבוי: סימן המים מתקדם לרשומה האחרונה בלי
+  /// גיזום — השבתה ישנה אינה מוחקת מהם דבר, כי שחזור אינו החלטה להשבית.
+  Future<List<Workspace>> stampRestored(List<Workspace> workspaces) async {
+    await closures.ensureLoaded();
+    final seq = currentClosureSeq;
+    return [for (final w in workspaces) w.withPluginClosureSeq(seq)];
   }
 
   /// סימן המים לצילום חדש של חלון שאינו יודע את שלו: הרשומה האחרונה הידועה.
@@ -79,7 +90,7 @@ class WorkspaceRepository {
   /// בגלל קריאה שלא הצליחה נראה תקין, ושחזור ממנו מוחק את כל השולחנות.
   Future<(List<Workspace>, String?)> loadWorkspaces() async {
     await closures.ensureLoaded();
-    final raw = await _list.load();
+    final raw = await readStoredWorkspaces();
     // הגיזום כאן רק בזיכרון: טעינה אינה כותבת. מי שטען בהצלחה שומר אותו
     // ([hasUnappliedClosures]).
     final workspaces = [for (final w in raw) applyClosures(w)];
@@ -87,10 +98,7 @@ class WorkspaceRepository {
       for (var i = 0; i < raw.length; i++) identical(raw[i], workspaces[i]),
     ].contains(false);
     try {
-      final slot = _slot();
-      var currentId = slot == null
-          ? null
-          : await _sessions.loadActiveWorkspaceId(slot);
+      var currentId = await readActiveWorkspaceId();
       // חלון ללא שולחן פעיל מתחיל על הראשון; חלון חדש מקבל אחד רק כשהמשתמש
       // בוחר — כך שני חלונות אינם נועלים על אותו שולחן בלי כוונה.
       if (currentId != null && !workspaces.any((w) => w.id == currentId)) {
@@ -122,13 +130,30 @@ class WorkspaceRepository {
     List<Workspace> Function(List<Workspace> current) apply,
   ) async {
     await closures.ensureLoaded();
-    final saved = await _list.mutate(
+    final saved = await writeStoredWorkspaces(
       (current) => [
         for (final w in apply(current)) applyClosures(w, stamp: true),
       ],
     );
     _hasUnappliedClosures = false;
     return saved;
+  }
+
+  /// השולחנות כפי שנשמרו, בלי גיזום. מקום ההחלפה של בדיקות.
+  @protected
+  Future<List<Workspace>> readStoredWorkspaces() => _list.load();
+
+  /// הכתיבה האטומית עצמה, בלי גיזום. מקום ההחלפה של בדיקות.
+  @protected
+  Future<List<Workspace>> writeStoredWorkspaces(
+    List<Workspace> Function(List<Workspace> current) apply,
+  ) => _list.mutate(apply);
+
+  /// מזהה השולחן הפעיל השמור של החלון הזה.
+  @protected
+  Future<String?> readActiveWorkspaceId() async {
+    final slot = _slot();
+    return slot == null ? null : _sessions.loadActiveWorkspaceId(slot);
   }
 
   /// שומר את מזהה השולחן הפעיל **של החלון הזה**.
@@ -155,11 +180,7 @@ class WorkspaceRepository {
     List<Workspace> workspaces,
     String? currentWorkspaceId,
   ) async {
-    await closures.ensureLoaded();
-    final seq = currentClosureSeq;
-    await _list.overwrite([
-      for (final w in workspaces) w.withPluginClosureSeq(seq),
-    ]);
+    await _list.overwrite(await stampRestored(workspaces));
     await saveActiveWorkspaceId(currentWorkspaceId);
   }
 }

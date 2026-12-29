@@ -68,9 +68,16 @@ class PluginTabClosures extends ChangeNotifier {
         toJson: (entry) => entry.toJson(),
         store: store,
       ) {
-    _changes = _store.changes
+    _changes = _store!.changes
         .where((c) => c.box == boxName && c.key == listKey)
         .listen((_) => unawaited(refresh()));
+  }
+
+  /// יומן בזיכרון בלבד, בלי מסד — לבדיקות.
+  @visibleForTesting
+  PluginTabClosures.memory() : _store = null, _list = null {
+    _changes = null;
+    _loaded = true;
   }
 
   static PluginTabClosures? _instance;
@@ -90,9 +97,9 @@ class PluginTabClosures extends ChangeNotifier {
   /// שהשולחן נטען אפילו פעם אחת.
   static const int maxEntries = 500;
 
-  final UserStateListStore _store;
-  final UserStateListRepository<PluginTabClosure> _list;
-  late final StreamSubscription<void> _changes;
+  final UserStateListStore? _store;
+  final UserStateListRepository<PluginTabClosure>? _list;
+  late final StreamSubscription<void>? _changes;
 
   List<PluginTabClosure> _entries = const [];
   bool _loaded = false;
@@ -121,8 +128,10 @@ class PluginTabClosures extends ChangeNotifier {
   }
 
   Future<void> _read() async {
+    final list = _list;
+    if (list == null) return;
     try {
-      final loaded = await _list.load();
+      final loaded = await list.load();
       loaded.sort((a, b) => a.seq.compareTo(b.seq));
       _apply(loaded);
     } catch (error, stackTrace) {
@@ -158,14 +167,19 @@ class PluginTabClosures extends ChangeNotifier {
     // ולא את קו הבסיס שלו.
     await ensureLoaded();
     late PluginTabClosure entry;
-    final saved = await _list.mutate((current) {
+    List<PluginTabClosure> append(List<PluginTabClosure> current) {
       final last = current.fold<int>(0, (max, e) => e.seq > max ? e.seq : max);
       entry = PluginTabClosure(seq: last + 1, pluginId: pluginId, kind: kind);
       final next = [...current, entry]..sort((a, b) => a.seq.compareTo(b.seq));
       return next.length > maxEntries
           ? next.sublist(next.length - maxEntries)
           : next;
-    });
+    }
+
+    final list = _list;
+    final saved = list == null
+        ? append(List.of(_entries))
+        : await list.mutate(append);
     if (origin != null) _origins[entry.seq] = origin;
     _apply(saved);
     return entry;
@@ -176,19 +190,18 @@ class PluginTabClosures extends ChangeNotifier {
   /// מי שרשם את [seq] בתהליך הזה; null — חלון אחר או תהליך אחר.
   Object? originOf(int seq) => _origins[seq];
 
-  /// הרשומות הסוגרות שאחרי [seq]; [seq] null — אין (תוכן ידוע כעדכני).
-  Iterable<PluginTabClosure> closingAfter(int? seq) => seq == null
-      ? const []
-      : _entries.where((e) => e.seq > seq && e.closesTabs);
+  /// הרשומות הסוגרות שאחרי [seq].
+  Iterable<PluginTabClosure> closingAfter(int seq) =>
+      _entries.where((e) => e.seq > seq && e.closesTabs);
 
   /// מזהי התוספים שהכרטיסיות שלהם נסגרו אחרי [seq].
-  Set<String> closedPluginIdsAfter(int? seq) => {
+  Set<String> closedPluginIdsAfter(int seq) => {
     for (final entry in closingAfter(seq)) entry.pluginId,
   };
 
   @override
   void dispose() {
-    _changes.cancel();
+    _changes?.cancel();
     super.dispose();
   }
 }
