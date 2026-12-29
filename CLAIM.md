@@ -10,3 +10,5 @@ done so far:
 - fix in SnippetBuilder (_taamimFallbackFamily) + personal notes, pdf empty query, gematria, correction editor
 - root cause f70c1cef2 (#2727) without c071ba2bf (#1028) fallback
 next: related suites branch vs base (../base worktree), ui_lint, merge-tree, real shots
+
+heartbeat: 2026-12-29T18:17:52Z running related suites branch+base (/tmp/w/*.log), shots harness prepared
