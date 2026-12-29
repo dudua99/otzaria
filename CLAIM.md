@@ -7,3 +7,5 @@ done so far:
 - continuous: 30 el in both. loaded page shape+4: 16.4k (rep) vs 10.9k (dev) over 2 frames, bounded
 next: write prbody/hang-build-fix (NOT READY: covered by dev). Open: split view + 4 commentators, restore of 3 tabs, v44 real text, CPU-throttled timing
 heartbeat: 2026-12-29T16:33:35Z
+done: prbody/hang-build-fix 8e47f4c (NOT READY: covered by dev via 2605770176 + 5289d278d6, proven by element counts on 4630305394 vs dev vs 4630305394+2 commits)
+2026-12-29T16:35:52Z
