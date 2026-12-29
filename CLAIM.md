@@ -26,3 +26,4 @@ heartbeat: 2026-12-29T14:57:54Z
 result branches: perf/new-2912c 01e89fe62 (main: win3 only, no conflict with open PRs); perf/new-2912-after8419 1ddc81017 (wins 1-2 on top, conflict with open #8419 of Nathaniel in library_panel.dart -> held)
 done so far: test/library etc. 946 on 2912c vs 945 base; ui_lint 0 new
 next: nav/search suite on 2912c (running, log /tmp), write prbody/perf29-new-fix
+done: prbody/perf29-new-fix 0784053c0 (main perf/new-2912c 01e89fe62; held perf/new-2912-after8419 1ddc81017)
