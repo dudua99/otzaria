@@ -11,3 +11,4 @@ next: failing test (temp-table shadow on the attached UI connection, like 242478
 - #8389 measured: synthetic user DB 3,199 books + 2,918-line book (8.7M chars): getLines whole book 80ms on UI, window 10-16ms -> reads do not explain 50s/10s; no speculative fix
 - #7517 listByKind: already off UI in dev 4784fe93bc (16.12)
 next: related tests branch vs dev, analyze/format/ui_lint, merge-tree open PRs, prbody/hang-db-fix
+done: prbody/hang-db-fix e4f2796f2f5b0a8024a18a4babb8666a75293185 (branch fix/attached-commentators-off-ui-8402 @ 82019f0a5)
