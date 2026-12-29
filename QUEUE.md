@@ -21,6 +21,8 @@ DONE(PR #8481) taam8469 qa (29.12 TOP #8469: independent QA of prbody/taam8469-f
 DONE(READY -> qa -> PR #8482) groupbm8472 bug (29.12 #8472. Read notes/new29d.md section groupbm8472 fully, then FIX.md. Result prbody/groupbm8472-fix. No PR, no comments.)
 print8476 bug (29.12 #8476. Read notes/new29d.md section print8476 fully, then FIX.md. Result prbody/print8476-fix. No PR, no comments.)
 link8478 bug (29.12 #8478. Read notes/new29d.md section link8478 fully, then FIX.md. Result prbody/link8478-fix. No PR, no comments.)
+selmark8484 bug (29.12 #8484. Read notes/new29d.md section selmark8484 fully, then FIX.md. Result prbody/selmark8484-fix. No PR, no comments.)
+copystyle8483 bug (29.12 #8483. Read notes/new29d.md section copystyle8483 fully, then FIX.md. Result prbody/copystyle8483-fix. No PR, no comments.)
 folder8479 scout (29.12 #8479. Read notes/new29d.md section folder8479 fully. Result prbody/folder8479-fix. No PR, no comments.)
 perf29-find perf (29.12 owner: speed. Typing in find-ref became 57% slower since 0.9.98.3. Read notes/round29.md perf29 rules, then prbody/perf29-reg2-fix:VERDICT.md + wip/fix-perf29-reg2 NOTES.md. Do step 1 (index of aliases by term, identical results on all 432 prefixes) and prove the attribution of the rest in an AOT/profile build. Branch perf/find-2912. Result prbody/perf29-find-fix with TABLE.tsv. No PR.)
 WAIT-MAINT(shorten m to the first words when a range exists? display name when copying to Word?) wordlink8475 scout (29.12 #8475. Read notes/new29d.md section wordlink8475 fully. Result prbody/wordlink8475-fix. No PR, no comments.)

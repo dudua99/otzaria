@@ -63,3 +63,21 @@ SCOUT, no code. What happens today for the root folder ("delete from the library
 for a sub-folder. What a sub-folder delete can mean (hide / remove rows / delete files), what the next sync does in each case, and
 the smallest correct option without a new setting. Files of the user are never deleted from the disk without an explicit choice. Result: ONE short
 question in Hebrew for the maintainers with 2-3 options and a recommendation.
+
+## copystyle8483: #8483 copy from a personal Word book loses the styles
+Reproduce with a real DOCX fixture built in the test (bold, italic, underline, colour, highlight, size, heading): convert as the app does, open as
+a personal TextBook, select (a) inside one line, (b) a whole line, (c) several lines, copy, and read what is written to the clipboard (HTML and plain).
+Then the same for a library book: is it only personal books? Find where each style is lost (sliceHtmlBySelection returns null -> plain text? the span
+colours? a setting "copy without formatting"? which default?). Fix at the root, one fix for all books. The plain-text copy does not change.
+
+## selmark8484: #8484 selecting text that already has a highlight: the selection is invisible
+The title says "from personal books": the triage looked at the personal NOTES, that is probably wrong. Main case: a DOCX with Word highlight (yellow
+background) shown in the reader. #6756 / PR #6789 (c9b198ec3) fixed the selection over AppSurfaces.permanentMark only: check whether a background
+that comes from the HTML of the book (docx_to_otzaria: which attribute?) is covered in dev, in the regular view, combined view, commentary pane, page shape.
+Second case, only if proven: text with highlight in the note viewer / Quill editor = a separate problem, say so. Test first (fails on dev), real screenshots before/after.
+Open PR #7669 (markers) touches the same drawing: check merge-tree.
+
+## sticky8419x8156 (note for the coordinator, no work now)
+With PR #8419 and PR #8156 merged together, side_panels_density_test "in compact mode more books fit" throws "LibraryStickyHeaders was used after being
+disposed" (alone too): _RenderStickyLayout.headers is final, so a tree that moves to a new panel state keeps the headers of the old one. Debug only
+(assert). Check again when the second of the two is merged. Also expectations: row 44 -> 38, touch 44 -> 48, 10 rail items -> 9 with PR #8436.
