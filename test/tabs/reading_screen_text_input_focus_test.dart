@@ -13,6 +13,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:otzaria/tabs/view/active_pane_marker.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,6 +24,7 @@ import 'package:otzaria/core/windowing/app_window_controller.dart';
 import 'package:otzaria/core/windowing/app_window_id.dart';
 import 'package:otzaria/core/windowing/app_window_keys.dart';
 import 'package:otzaria/core/windowing/app_window_scope.dart';
+import 'package:otzaria/core/windowing/window_fullscreen_cubit.dart';
 import 'package:otzaria/data/data_providers/file_system_data_provider.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
 import 'package:otzaria/library/models/library.dart';
@@ -30,6 +32,9 @@ import 'package:otzaria/models/books.dart';
 import 'package:otzaria/models/links.dart';
 import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
 import 'package:otzaria/personal_notes/personal_notes_system.dart';
+import 'package:otzaria/plugins/bloc/plugin_system_bloc.dart';
+import 'package:otzaria/plugins/bloc/plugin_system_event.dart';
+import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/settings/engine/settings_state.dart';
@@ -38,6 +43,7 @@ import 'package:otzaria/tabs/bloc/tabs_state.dart';
 import 'package:otzaria/tabs/models/combined_tab.dart';
 import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/tabs/models/tool_tab.dart';
 import 'package:otzaria/tabs/reading_screen.dart';
 import 'package:otzaria/history/bloc/history_bloc.dart';
 import 'package:otzaria/history/bloc/history_event.dart';
@@ -78,6 +84,7 @@ void main() {
     TextDirection direction = TextDirection.rtl,
     Widget Function(Widget)? wrap,
     bool sameBook = false,
+    List<OpenedTab> extraTabs = const [],
   }) async {
     await Settings.init(cacheProvider: MemoryCacheProvider());
     DataRepository.instance.library = Future.value(
@@ -90,6 +97,16 @@ void main() {
     final historyBloc = _FakeHistoryBloc();
     final navigationBloc = StubNavigationBloc();
     final settingsBloc = StubSettingsBloc(SettingsState.initial());
+    final fullscreenCubit = WindowFullscreenCubit(
+      initial: false,
+      persist: (_) async {},
+    );
+    final pluginSystemBloc = _StubPluginSystemBloc();
+    whenListen(
+      pluginSystemBloc,
+      const Stream<PluginSystemState>.empty(),
+      initialState: PluginSystemInitial(),
+    );
     final sharedBook = sameBook ? TextBook(title: 'ספר משותף') : null;
     tabs = [
       for (var i = 0; i < tabCount; i++)
@@ -114,9 +131,14 @@ void main() {
           );
         }(),
     ];
-    final List<OpenedTab> visibleTabs = splitFirstTab
-        ? [CombinedTab(rightTab: tabs[0], leftTab: tabs[1]), ...tabs.skip(2)]
-        : tabs;
+    final List<OpenedTab> visibleTabs = [
+      if (splitFirstTab) ...[
+        CombinedTab(rightTab: tabs[0], leftTab: tabs[1]),
+        ...tabs.skip(2),
+      ] else
+        ...tabs,
+      ...extraTabs,
+    ];
     tabsBloc = _TestTabsBloc(TabsState(tabs: visibleTabs, currentTabIndex: 0));
 
     tester.view.physicalSize = const Size(1600, 900);
@@ -132,6 +154,7 @@ void main() {
       }
       await tabsBloc.close();
       await settingsBloc.close();
+      await fullscreenCubit.close();
       await historyBloc.close();
       await navigationBloc.close();
       await bookmarkBloc.close();
@@ -159,6 +182,8 @@ void main() {
           BlocProvider<TourCubit>.value(value: tourCubit),
           BlocProvider<HistoryBloc>.value(value: historyBloc),
           BlocProvider<NavigationBloc>.value(value: navigationBloc),
+          BlocProvider<WindowFullscreenCubit>.value(value: fullscreenCubit),
+          BlocProvider<PluginSystemBloc>.value(value: pluginSystemBloc),
         ],
         child: ValueListenableBuilder<ThemeMode>(
           valueListenable: themeMode,
@@ -831,6 +856,76 @@ void main() {
       );
     }
   });
+
+  // issue #8442: אחרי Ctrl+Tab מטאב תוסף לטאב ספר שכבר נפתח קודם, הספר לא
+  // נבנה מחדש ולכן לא מבקש פוקוס בעצמו. מסך העיון דילג על בקשת הפוקוס כי
+  // התצוגה "איבדה פוקוס" — אבל את הפוקוס לקח ה-WebView של התוסף בתוך החלון.
+  group('מעבר מטאב תוסף לטאב שכבר נפתח (issue #8442)', () {
+    Future<void> leavePluginTab(
+      WidgetTester tester, {
+      bool pageShape = false,
+      bool appDeactivated = false,
+    }) async {
+      await pumpReadingScreen(
+        tester,
+        tabCount: 2,
+        openSearch: false,
+        pageShapeTabs: {if (pageShape) 1},
+        extraTabs: [ToolTab(toolId: 'demo.plugin', title: 'תוסף')],
+      );
+      await showTab(tester, 1);
+      await showTab(tester, 2);
+      tester.binding.handleViewFocusChanged(
+        ViewFocusEvent(
+          viewId: tester.view.viewId,
+          state: ViewFocusState.unfocused,
+          direction: ViewFocusDirection.undefined,
+        ),
+      );
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus, isA<FocusScopeNode>());
+      if (appDeactivated) {
+        final previous = tester.binding.lifecycleState;
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        addTearDown(
+          () => tester.binding.handleAppLifecycleStateChanged(
+            previous ?? AppLifecycleState.detached,
+          ),
+        );
+      }
+
+      await showTab(tester, 1);
+      await tester.pump();
+    }
+
+    for (final pageShape in [false, true]) {
+      testWidgets(
+        '${pageShape ? 'צורת הדף' : 'תצוגה רגילה'}: התוכן ממוקד בלי לחיצה',
+        (tester) async {
+          await leavePluginTab(tester, pageShape: pageShape);
+
+          final primary = FocusManager.instance.primaryFocus;
+          expect(primary, isNot(isA<FocusScopeNode>()), reason: '$primary');
+          final marker = primary?.context
+              ?.findAncestorWidgetOfExactType<ActivePaneMarker>();
+          expect(marker?.pane, same(tabs[1]), reason: '$primary');
+        },
+        variant: TargetPlatformVariant.only(TargetPlatform.windows),
+      );
+    }
+
+    testWidgets(
+      'האפליקציה ברקע — הפוקוס לא נחטף',
+      (tester) async {
+        await leavePluginTab(tester, appDeactivated: true);
+
+        expect(FocusManager.instance.primaryFocus, isA<FocusScopeNode>());
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.windows),
+    );
+  });
 }
 
 Future<void> showTab(WidgetTester tester, int index, {OpenedTab? pane}) async {
@@ -853,6 +948,10 @@ Future<void> showTab(WidgetTester tester, int index, {OpenedTab? pane}) async {
   // גם חימום התוכן של הטאב שהוסתר (160ms) מסתיים.
   await tester.pump(const Duration(milliseconds: 200));
 }
+
+class _StubPluginSystemBloc
+    extends MockBloc<PluginSystemEvent, PluginSystemState>
+    implements PluginSystemBloc {}
 
 class _FakeHistoryBloc extends Bloc<HistoryEvent, HistoryState>
     implements HistoryBloc {
