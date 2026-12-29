@@ -12,4 +12,5 @@ progress 2026-12-29T06:00:19Z:
 - wip/fix-re7915-app a3aba290a (on upstream/dev 2f553ff46): firstRowOf in SeforimSearchEngineOperations + BookCatalog.catalogueIds + test/search/seforim/first_row_of_facet_test.dart (5/5 pass, real engine)
 - key finding: FEASIBLE app-only for the default setup (generation order, no grouping) and catalogue: find the row from counts.byBook in <0.2 ms, window at that row 0.5-1 ms, vs 0.15-3.5 s for all pages before (closed PRs) and 6-22 ms for dev's filter query. Relevance + groupings need an engine API in SeforimSearchEngine or a fallback (maintainer decision).
 next: app side per bench7625/DESIGN.md "Next" 1-5 on wip/fix-re7915-app (bloc JumpToFacet bound to run, resultsStart window + LoadEarlierResults, view numbering/anchoring, tree click), failing tests of Y-PLONI's faults first; then branch feat/search-nav-jump-7625, real shots, prbody/re7915-fix.
-interrupted: run budget of worker 00-W6 ends; design+measure+locator done, UI implementation next — take over now.
+(interrupted line withdrawn: clock misread, 00-W6 continues)
+heartbeat: 2026-12-29T06:00:30Z 00-W6 continues with next 1-5
