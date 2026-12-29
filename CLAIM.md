@@ -39,3 +39,4 @@ instructions: notes/round29.md split29 rules + FIX.md
 wip: the 6 commits of wip/fix-split29c cherry-picked unchanged onto upstream/dev 26b643ca2 -> branch refactor/split-c-2912 (pushed as wip/fix-split29c-r)
 done so far: split_check (MISSING 37 = listed renames/prefixes, names gone 0), grep counts, flutter analyze whole project clean, format clean, ui_lint --check 0, spec freshness + source-reading tests pass
 next: full flutter test branch vs dev (/tmp/w/sc vs /tmp/w/base), Xvfb start, merge-tree vs open PRs, TABLE.tsv, prbody/split29c-fix
+heartbeat: 2026-12-29T18:04:51Z (loop; full suites: /tmp/w/full_sc.log vs /tmp/w/full_base.log, flutter test -j 2 -r expanded)
