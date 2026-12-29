@@ -44,6 +44,13 @@ class Workspace extends Equatable {
   /// מתעדכנות רק בשמירה מפורשת.
   final bool isPinned;
 
+  /// סימן המים של יומן סגירות התוספים (`PluginTabClosures`, #7883): הכרטיסיות
+  /// כאן כבר נקיות מכל השבתה או הסרה עד ה-seq הזה, ורשומה מאוחרת ממנו עוד
+  /// תיגזם מהן בטעינה ובכתיבה הבאות. `null` — תוכן שמקורו אינו צילום של חלון
+  /// (שולחן מגרסה קודמת, שחזור או ייבוא מגיבוי): הוא נחשב עדכני ואינו נגזם
+  /// לפי רשומות ישנות, כי שחזור מגיבוי אינו החלטה להשבית.
+  final int? pluginClosureSeq;
+
   Workspace({
     String? id,
     required this.name,
@@ -51,6 +58,7 @@ class Workspace extends Equatable {
     this.activeTabIndex = 0,
     this.activePane,
     this.isPinned = false,
+    this.pluginClosureSeq,
   }) : id = id ?? _generateId();
 
   static int _idCounter = 0;
@@ -79,16 +87,34 @@ class Workspace extends Equatable {
       activeTabIndex: activeTabIndex ?? this.activeTabIndex,
       activePane: activePane,
       isPinned: isPinned ?? this.isPinned,
+      pluginClosureSeq: pluginClosureSeq,
     );
   }
+
+  /// אותו שולחן עם סימן מים אחר ([pluginClosureSeq]).
+  Workspace withPluginClosureSeq(int? seq) => seq == pluginClosureSeq
+      ? this
+      : Workspace(
+          id: id,
+          name: name,
+          tabs: tabs,
+          activeTabIndex: activeTabIndex,
+          activePane: activePane,
+          isPinned: isPinned,
+          pluginClosureSeq: seq,
+        );
 
   /// מחליף את תוכן שולחן העבודה. שלושת השדות נקבעים **יחד**: צד החלונית
   /// הפעילה חסר משמעות בלי הטאבים שאליהם הוא מתייחס, ו-`null` כאן פירושו
   /// תמיד "אין חלונית פעילה" ולא "אל תיגע".
+  ///
+  /// [pluginClosureSeq] — ה-seq שהכרטיסיות החדשות נקיות עד אליו (צילום של
+  /// חלון); בלי ערך נשאר זה של השולחן.
   Workspace withTabs({
     required List<OpenedTab> tabs,
     required int activeTabIndex,
     required String? activePane,
+    int? pluginClosureSeq,
   }) {
     return Workspace(
       id: id,
@@ -97,6 +123,7 @@ class Workspace extends Equatable {
       activeTabIndex: activeTabIndex,
       activePane: activePane,
       isPinned: isPinned,
+      pluginClosureSeq: pluginClosureSeq ?? this.pluginClosureSeq,
     );
   }
 
@@ -188,6 +215,9 @@ class Workspace extends Equatable {
           : restored.currentIndex.clamp(0, tabs.length - 1),
       activePane: side,
       isPinned: json['isPinned'] == true,
+      pluginClosureSeq: json['pluginClosureSeq'] is int
+          ? json['pluginClosureSeq'] as int
+          : null,
     );
   }
 
@@ -217,9 +247,12 @@ class Workspace extends Equatable {
       'currentTab': safeIndex,
       'activePane': ?persistedSide,
       if (isPinned) 'isPinned': true,
+      'pluginClosureSeq': ?pluginClosureSeq,
     };
   }
 
+  /// בלי [pluginClosureSeq]: סימן המים הוא מידע של המאגר, ושינוי שלו לבדו
+  /// אינו שינוי שהמשתמש רואה.
   @override
   List<Object?> get props => [
     id,
