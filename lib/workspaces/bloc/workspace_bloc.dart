@@ -14,7 +14,9 @@ import 'package:otzaria/workspaces/bloc/workspace_state.dart';
 import 'package:otzaria/workspaces/workspace.dart';
 import 'package:otzaria/workspaces/workspace_delete_cleanup.dart';
 import 'package:otzaria/workspaces/workspace_repository.dart';
+import 'package:otzaria/tabs/models/combined_tab.dart' show leafPanes;
 import 'package:otzaria/tabs/models/tab.dart';
+import 'package:otzaria/tabs/models/tool_tab.dart';
 
 /// מנהל שולחנות עבודה; ה-UI מוסר את הכרטיסיות החיות ומחליף אותן בעת מעבר.
 class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
@@ -113,6 +115,8 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
         await _onMoveTabsToWorkspace(event, emit);
       } else if (event is SetWorkspacePinned) {
         await _onSetWorkspacePinned(event, emit);
+      } else if (event is PrunePluginTabsFromWorkspaces) {
+        await _onPrunePluginTabs(event, emit);
       }
     }, transformer: sequential());
   }
@@ -479,6 +483,46 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
     } finally {
       event.onCompleted?.call(completed);
     }
+  }
+
+  Future<void> _onPrunePluginTabs(
+    PrunePluginTabsFromWorkspaces event,
+    Emitter<WorkspaceState> emit,
+  ) async {
+    bool keep(OpenedTab pane) =>
+        pane is! ToolTab ||
+        !pane.isPlugin ||
+        !event.pluginIds.contains(pane.toolId);
+    try {
+      // נקרא מהמאגר ולא מה-state, שאולי עוד לא נטען. בלי כרטיסייה של התוסף
+      // באף שולחן אין כתיבה, וגם לא הודעה לחלונות האחרים.
+      final (current, _) = await _repository.loadWorkspaces();
+      if (!current.any((w) => w.tabs.expand(leafPanes).any((p) => !keep(p)))) {
+        return;
+      }
+      final saved = await _repository.mutateWorkspaces(
+        (current) => [for (final w in current) w.withoutPanes(keep)],
+      );
+      emit(state.copyWith(workspaces: saved, clearError: true));
+    } catch (e) {
+      UiSnack.showError(NotesMessages.workspaceSaveFailed, window: _windowKeys);
+      emit(state.copyWith(error: 'Failed to remove plugin tabs: $e'));
+    }
+  }
+
+  /// השולחנות השמורים שהעותק השמור שלהם הוא מה שיחזור; כשהם עוד לא נטענו —
+  /// מהמאגר. בלי השולחן הפעיל כאן או בחלון מוצג אחר כשאינו מקובע: שם הכרטיסיות
+  /// החיות קובעות, והעותק השמור מתיישן עד היציאה ממנו (`tabsOf`).
+  Future<List<Workspace>> savedWorkspaces() async {
+    final (all, activeId) = state.isLoading
+        ? await _repository.loadWorkspaces()
+        : (state.workspaces, state.activeWorkspaceId);
+    return [
+      for (final w in all)
+        if (w.isPinned ||
+            (w.id != activeId && !(isOpenInOtherWindow?.call(w.id) ?? false)))
+          w,
+    ];
   }
 
   Future<void> _onSetWorkspacePinned(

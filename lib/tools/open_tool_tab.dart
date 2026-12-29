@@ -7,7 +7,9 @@ import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
 import 'package:otzaria/navigation/bloc/navigation_event.dart';
 import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_bloc.dart';
+import 'package:otzaria/plugins/bloc/plugin_system_event.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
+import 'package:otzaria/plugins/repository/plugin_registry_repository.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
@@ -16,6 +18,8 @@ import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/tool_tab.dart';
 import 'package:otzaria/tools/tool_catalog_entry.dart';
 import 'package:otzaria/tools/tool_query.dart';
+import 'package:otzaria/workspaces/bloc/workspace_bloc.dart';
+import 'package:otzaria/workspaces/bloc/workspace_event.dart';
 
 export 'package:otzaria/tabs/models/tool_tab.dart'
     show
@@ -226,6 +230,20 @@ List<ToolTab> orphanedPluginToolTabs(
       .toList();
 }
 
+/// הכרטיסיות הפתוחות של התוספים [pluginIds], גם מוצמדות וגם חלוניות בתוך טאב
+/// מפוצל — אלה שהשבתת התוספים או הסרתם תסגור.
+List<ToolTab> pluginToolTabsOf(
+  Iterable<OpenedTab> tabs,
+  Iterable<String> pluginIds,
+) {
+  final ids = pluginIds.toSet();
+  return tabs
+      .expand(leafPanes)
+      .whereType<ToolTab>()
+      .where((tab) => tab.isPlugin && ids.contains(tab.toolId))
+      .toList();
+}
+
 /// כמו [orphanedPluginToolTabs], לפי מצב מערכת התוספים.
 ///
 /// כל עוד הרשימה עדיין נטענת מוחזרת רשימה ריקה: באותו רגע אין דרך לדעת מה
@@ -256,6 +274,26 @@ void closeUninstalledPluginTabs(BuildContext context) {
   );
   for (final tab in orphaned) {
     tabsBloc.add(RemoveTab(tab));
+  }
+}
+
+/// המשתמש השבית או הסיר את [closed] (`PluginRegistryRepository.closedByUser`):
+/// סוגר את הכרטיסיות שלו בחלון של [tabs] — בלי היסטוריית הסגירות — ורק בחלון
+/// שבו נעשתה הפעולה ([plugins] שלו הוא המקור) מוציא אותן גם מכל שולחנות
+/// העבודה השמורים, פעם אחת (#7883). חלון אחר טוען את רשימת התוספים מחדש.
+void closeTabsOfPluginClosedByUser(
+  PluginClosedByUser closed, {
+  required TabsBloc tabs,
+  required PluginSystemBloc plugins,
+  WorkspaceBloc? workspaces,
+}) {
+  final ids = {closed.pluginId};
+  tabs.add(PrunePluginTabs(ids));
+  if (!identical(closed.source, plugins.repository)) {
+    // בלי זה החלון הזה ממשיך להציג את התוסף כפעיל ולהציע לפתוח אותו.
+    plugins.add(LoadPlugins());
+  } else if (workspaces != null) {
+    workspaces.add(PrunePluginTabsFromWorkspaces(ids));
   }
 }
 
