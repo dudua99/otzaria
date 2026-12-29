@@ -1,0 +1,30 @@
+/tmp/oc.log:CENSUS	base	10765	681	7	134
+/tmp/oc.log:CENSUS	opened3	12789	816	8	135
+/tmp/oc.log:CENSUS	openclose3	10765	681	7	134
+/tmp/oc.log:CENSUS	opened6	12789	816	8	135
+/tmp/oc.log:CENSUS	openclose6	10765	681	7	134
+/tmp/oc.log:CENSUS	opened9	12789	816	8	135
+/tmp/oc.log:CENSUS	openclose9	10765	681	7	134
+/tmp/oc.log:CENSUS	opened12	12789	816	8	135
+/tmp/oc.log:CENSUS	openclose12	10765	681	7	134
+/tmp/oc.log:CENSUS	panes12	10918	701	7	154
+/tmp/oc.log:CENSUS	panes24	10918	701	7	154
+/tmp/oc.log:CENSUS	panes36	10918	701	7	154
+/tmp/oc.log:CENSUS	panes48	10918	701	7	154
+/tmp/oc.log:CENSUS	end	11338	705	7	158
+/tmp/tt.log:CENSUS	acr-base	2929	205	24	24
+/tmp/tt.log:CENSUS	acr-scroll50	3714	260	24	24
+/tmp/tt.log:CENSUS	acr-scroll100	2929	205	24	24
+/tmp/tt.log:CENSUS	acr-scroll150	3557	249	24	24
+/tmp/tt.log:CENSUS	acr-scroll200	2929	205	24	24
+/tmp/tt.log:CENSUS	acr-top	2929	205	24	24
+/tmp/tt.log:TEARDOWN	ownMode=false	N=250	tabNotifierListeners=2757	providers=2761	ms=106
+/tmp/tt.log:TEARDOWN	ownMode=false	N=500	tabNotifierListeners=5507	providers=5511	ms=226
+/tmp/tt.log:TEARDOWN	ownMode=false	N=1000	tabNotifierListeners=11007	providers=11011	ms=1016
+/tmp/tt.log:TEARDOWN	ownMode=false	N=2000	tabNotifierListeners=22007	providers=22011	ms=2463
+/tmp/tt.log:TEARDOWN	ownMode=true	N=250	tabNotifierListeners=7	providers=2761	ms=77
+/tmp/tt.log:TEARDOWN	ownMode=true	N=500	tabNotifierListeners=7	providers=5511	ms=235
+/tmp/tt.log:TEARDOWN	ownMode=true	N=1000	tabNotifierListeners=7	providers=11011	ms=683
+/tmp/tt.log:TEARDOWN	ownMode=true	N=2000	tabNotifierListeners=7	providers=22011	ms=2447
+/tmp/tt.log:JUMP	dev=false	cardsBuiltInJump=2689	tabNotifierListenersAfter=194	frameMs=16845
+/tmp/tt.log:JUMP	dev=true	cardsBuiltInJump=17	tabNotifierListenersAfter=7	frameMs=51
