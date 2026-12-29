@@ -43,7 +43,8 @@ Link? declaredSectionSourceForLine(List<Link>? links) {
 }
 
 /// פסקת הסעיף היא השורה המסומנת, או הראשונה אחרי כותרת עצמאית.
-/// לא חוצים כותרת נוספת: היא כבר שייכת לסעיף אחר או לחלוקה פנימית.
+/// כותרת ברמה אחת מתחת פותחת את חלוקת המשנה הראשונה (סימן ← ס"ק, #8455);
+/// כותרת אחרת שייכת כבר לסעיף אחר, ולא חוצים אותה.
 int? sectionSourceLine(
   List<String> lines,
   int lineIndex, {
@@ -52,10 +53,16 @@ int? sectionSourceLine(
 }) {
   if (lineIndex < 0 || lineIndex >= lines.length) return null;
   if (marker != null && marker.isNotEmpty) return lineIndex;
-  if (_heading.firstMatch(lines[lineIndex]) == null) return null;
+  final level = _heading.firstMatch(lines[lineIndex])?.group(2);
+  if (level == null) return null;
+  final subLevel = '${int.parse(level) + 1}';
   for (var line = lineIndex + 1; line < lines.length; line++) {
     if (isLineLoaded?.call(line) == false) return null;
     final text = lines[line];
+    final sub = _heading.firstMatch(text);
+    if (sub?.group(2) == subLevel && !_nestedHeading.hasMatch(sub!.group(3)!)) {
+      continue;
+    }
     if (_nestedHeading.hasMatch(text)) return null;
     if (stripHtmlIfNeeded(text).trim().isNotEmpty) return line;
   }
