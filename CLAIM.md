@@ -14,3 +14,4 @@ progress 2026-12-29T06:00:19Z:
 next: app side per bench7625/DESIGN.md "Next" 1-5 on wip/fix-re7915-app (bloc JumpToFacet bound to run, resultsStart window + LoadEarlierResults, view numbering/anchoring, tree click), failing tests of Y-PLONI's faults first; then branch feat/search-nav-jump-7625, real shots, prbody/re7915-fix.
 (interrupted line withdrawn: clock misread, 00-W6 continues)
 heartbeat: 2026-12-29T06:00:30Z 00-W6 continues with next 1-5
+heartbeat 2026-12-29T06:06:16Z: wip/fix-re7915-app da6bd937b: 4 commits (engine test, locator, bloc tests, app fix: JumpToFacet/LoadEarlierResults/resultsStart/view). next: related suites branch vs base, widget check of the view jump, real shots, prbody
