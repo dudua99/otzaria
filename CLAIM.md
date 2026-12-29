@@ -10,3 +10,4 @@ done so far:
 - cost 500 long snippets: dev 62-64ms vs branch 64-68ms (noise)
 next: related suites branch vs base: flutter test -j 1 $(cat /tmp/testlist.txt) in /home/user/otzaria and /home/user/base
 heartbeat: 2026-12-29T19:07:51Z
+heartbeat: 2026-12-29T19:29:24Z suites running (~3400 tests done each side)
