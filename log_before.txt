@@ -1,0 +1,33 @@
+phase=before portable=false lib=/root/.local/share/otzaria/books
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+awaiting library
+library ok
+book="ברכות" cats=null
+source title="ברכות" index=41 linkSelectedLine=41 selectedIndex=41 visible=[41, 42, 43, 44] active=[רש"י על ברכות, תוספות על ברכות] pageShape=false split=true links=4300 linksLoading=false awaiting=false linksByLine=222 at41=2
+source pane requested: commentaryPaneOpen=true
+[1] commentary-ish widgets: {ReadingTabsSidePanel: 1, PaneDropTarget: 1, SplitPaneView: 1, NavPanelPaneWidthScope: 1, PaneCard: 1, PaneDragHandleScope: 1, ActivePaneMarker: 1, NavSidePanel: 1, AdaptiveSidePane: 2, FloatingPanel: 3, TabbedCommentaryPanel: 1, PanelTabHeader: 1, PanelTab: 3, CommentaryListBase: 1, CommentaryPanelToolbar: 1, CommentatorsFilterButton: 1, _CommentaryGroupHeader: 1, _CommentaryLinkItem: 2, CommentaryContent: 2, CommentarySelectionTracker: 2, LaazCommentarySubBlock: 2, NavPanelToggleButton: 1, SidePanelHost: 1, ContextOverlayPanel: 2}
+[1] source now title="ברכות" index=41 linkSelectedLine=41 selectedIndex=41 visible=[41, 42, 43, 44] active=[רש"י על ברכות, תוספות על ברכות] pageShape=false split=true links=4300 linksLoading=false awaiting=false linksByLine=222 at41=2
+[1] list size=Size(350.0, 731.0) types=[TextBookStateBuilder, BlocBuilder<TextBookBloc, TextBookState>, BlocListener<TextBookBloc, TextBookState>, Column, Padding, CommentaryPanelToolbar, IconButtonTheme, LayoutBuilder, ConstrainedBox, Center, Row, CommentatorsFilterButton, IconButton, Semantics, Material, PhysicalShape, CustomPaint, NotificationListener<LayoutChangedNotification>, AnimatedDefaultTextStyle, DefaultTextStyle, Tooltip, RawTooltip, OverlayPortal, Listener, MouseRegion, AnimatedTheme, Theme, CupertinoTheme, InheritedCupertinoTheme, IconTheme, DefaultSelectionStyle, InkWell, Actions, Focus, Builder, GestureDetector, RawGestureDetector, Align, Icon, ExcludeSemantics, SizedBox, RichText, Flexible, FutureBuilder<List<Link>>, SelectionCopyShortcuts, Shortcuts, FutureBuilder<List<LinkGroup>>, ProgressiveScroll, RtlSelectionShortcuts, SelectedTextDragRegion, DragPreservingSelectionArea, DragPreservingSelectableRegion, TapRegion, CompositedTransformTarget, SelectableRegionSelectionStatusScope, SelectionContainer, SelectionRegistrarScope, PenSelectionGestures, ScrollablePositionedListScrollbar, Expanded, NotificationListener<ScrollMetricsNotification>, NotificationListener<ScrollNotification>, ScrollConfiguration, SmoothWheelScroll, NotificationListener<ScrollStartNotification>, ScrollablePositionedList, NotificationListener<ScrollUpdateNotification>, CustomScrollView, Scrollable, IgnorePointer, Viewport, SliverPadding, SuperSliverList, KeyedSubtree, AutomaticKeepAlive, KeepAlive, NotificationListener<KeepAliveNotification>, IndexedSemantics, RepaintBoundary, ExpandingChevron]
+[1] diag chipKeys=[] line41=[רבנו יונה על ברכות:OTHER, רש"י על ברכות:REFERENCE]
+[1] pane texts: [, מפרשים, , קישורים, , הערות, , , , , , , רש"י]
+[1] CommentaryContent on screen: 2 [רש"י על ברכות, רש"י על ברכות]
+[1] double click on "רש"י על ברכות" index2=48 text="מאי קסבר כו' – הוה ליה לומר זמן הניכר: "
+[1_commentary_pane_dblclick] tabs=[ברכות, רש"י על ברכות] current=1
+[1_commentary_pane_dblclick] opened title="רש"י על ברכות" index=47 linkSelectedLine=null selectedIndex=null visible=[47, 48, 49, 50] active=[יד דוד על ברכות, מרומי שדה על מסכת ברכות, ראש יוסף על ברכות, שפת אמת על ברכות] pageShape=false split=true links=492 linksLoading=false awaiting=false linksByLine=236 at41=1
+[1_commentary_pane_dblclick] new tab commentaryPaneOpen=null paneItems=[] paneTexts=[]
+pre-shot 1_commentary_pane_dblclick navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} indexingTexts=[] progress=0 snackbars=0 dialogs=0 errorWidgets=0
+ready 1_commentary_pane_dblclick window=1400x900
+source title="ברכות" index=41 linkSelectedLine=41 selectedIndex=41 visible=[41, 42, 43, 44] active=[רש"י על ברכות, תוספות על ברכות] pageShape=true split=true links=4238 linksLoading=false awaiting=false linksByLine=221 at41=2
+[2] commentator columns: [רש"י על ברכות, תוספות על ברכות]
+[2] double click in column "רש"י על ברכות" at Offset(1187.8, 204.3) text="לאו ר' אליעזר היא – והא דקתני "
+[2_page_shape_dblclick] tabs=[ברכות, רש"י על ברכות] current=1
+[2_page_shape_dblclick] opened title="רש"י על ברכות" index=46 linkSelectedLine=null selectedIndex=null visible=[46, 47, 48, 49] active=[יד דוד על ברכות, מרומי שדה על מסכת ברכות, ראש יוסף על ברכות, שפת אמת על ברכות] pageShape=false split=true links=491 linksLoading=false awaiting=false linksByLine=235 at41=1
+[2_page_shape_dblclick] new tab commentaryPaneOpen=null paneItems=[] paneTexts=[]
+pre-shot 2_page_shape_dblclick navRail he={ספרייה: 1, איתור: 1, עיון: 1, חיפוש: 1, כלים: 1, הגדרות: 1} en={Library: 0, Find: 0, Learn: 0, Search: 0, Tools: 0, Settings: 0} indexingTexts=[] progress=0 snackbars=0 dialogs=0 errorWidgets=0
+ready 2_page_shape_dblclick window=1400x900
+finished
+12:18:00 watching /root/probe/shots_before
+12:19:13 captured 1_commentary_pane_dblclick wid=8388611 size=1400x900
+12:19:32 captured 2_page_shape_dblclick wid=8388611 size=1400x900
+12:19:34 finished
