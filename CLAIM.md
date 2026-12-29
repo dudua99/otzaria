@@ -16,3 +16,5 @@ what: independent QA of prbody/hang-sem-fix (QA.md + notes/hang29.md)
 2026-12-29T18:47:06Z heartbeat (loop, suites running)
 
 2026-12-29T19:02:09Z heartbeat (loop, suites running)
+
+2026-12-29T19:10:20Z done: prbody/hang-sem-qa e50b56782 (READY, branch fix/dialog-rebuilds-background-tabs-8418 @ 2ecbd232b)
