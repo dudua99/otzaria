@@ -19,3 +19,4 @@ heartbeat: 2026-12-29T05:49:03Z
 - measurement 3842 queries: only deciding-word queries change; branch == dev(query without word) minus other side 395/395
 - running related tests branch+base (list in /root/w/tests.txt: test/find_ref test/book_aliases ...)
 next: counts, write prbody/8411-fix
+done: prbody/8411-fix 3458ef8 (branch fix/find-ref-mishna-gemara-word-8411 @ 22ab8582a)
