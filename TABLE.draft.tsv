@@ -1,0 +1,5 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/utils/file/text_encoding.dart	1377	1256	lib/utils/file/legacy_codepages.dart	127	טבלאות דפי-הקוד הישנים (1255, 1252, 862, ISO-8859-8) והפענוח לפיהן	fd9ad9ce75
+lib/utils/file/text_encoding.dart	1256	1164	lib/utils/file/text_plausibility.dart	92	סיווג התווים ומדד הסבירות של טקסט	6534e637b6
+lib/utils/file/text_encoding.dart	1164	1030	lib/utils/file/utf8_scan.dart	138	אימות UTF-8 קפדני	0002223a0a
+lib/utils/file/html_to_otzaria.dart	1860	1699	lib/utils/file/html_image_resolver.dart	166	פתרון התמונות של ממיר ה-HTML (data URI וקבצים מקומיים)	5866f01917
