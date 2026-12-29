@@ -16,3 +16,9 @@ done so far:
 - win1 library panel arrow rebuilds 48->2 rows (test+fix)
 - win2 library panel arrow re-sorts whole tree: 25,820 order reads per 2 keys -> 0 (test+fix)
 next: search scope menu author query on cursor move (search_scope_menu.dart _onQueryChanged), find_ref_visibility allowsCandidate early return, chronology per open
+heartbeat: 2026-12-29T14:42:25Z
+wip: perf/new-2912b 2a1c4a17e (3 wins, 6 commits)
+done so far:
+- win3 library results: first letter after results rebuilt all result rows (46) via identity compare of selectedMatchFilters -> 0
+- branch tests: test/library+side_panels+responsive 948 pass; test/navigation+search+focus 2630 pass, 5 skip, 3 fail (root-permission tests? check base)
+next: base test run in ../base (running), ui_lint, merge-tree vs open PRs, BODY/TABLE
