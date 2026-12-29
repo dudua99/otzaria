@@ -13,3 +13,4 @@ next: continue extractions on wip/fix-split29c (one commit per new file), then t
 paused: 2026-12-29T12:35:14Z run time budget of worker 99-U9 ends; no long job running. Takeover welcome.
 resumed: 2026-12-29T12:35:28Z same worker 99-U9 continues on wip/fix-split29c (validator: code scanning section) until ~13:40Z
 heartbeat: 2026-12-29T12:41:25Z wip/fix-split29c @ a73038137: +comment stripper (2817ba134) +design compliance; test/plugins/services +2366 ~12 pass
+heartbeat: 2026-12-29T12:44:35Z wip/fix-split29c @ 7486187e0: +startup contributions part file (validator 2262->1165). NOTE for QA: prefixing inside strings needs ${...} (fixed, checked by whitespace-normalized compare)
