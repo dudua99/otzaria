@@ -26,3 +26,5 @@ heartbeat 2026-12-29T07:00:01Z
 - tests: branch 1045 pass / base 1037 pass (52 vs 51 files), +8 new; lint clean; no new conflicts (8346 resolved by separate test file)
 - worker cost on real Beit Yosef (worker_meas*.tsv): anchor far = 200-700ms (full scan, same as any word <1000 hits on dev)
 next: AFTER shot (bash /tmp/w/run_phase.sh after), qa-shots/8405-real, prbody/8405-fix
+
+done: prbody/8405-fix 96a02e77ff15ac8fc21d3c05083de2b33d4725e1 (fix branch fix/in-book-search-around-open-place-8405 @ 6415911fa, shots qa-shots/8405-real @ 4c5fa6456) 2026-12-29T07:02:16Z
