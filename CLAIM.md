@@ -11,3 +11,4 @@ done so far:
 next: related suites branch vs base: flutter test -j 1 $(cat /tmp/testlist.txt) in /home/user/otzaria and /home/user/base
 heartbeat: 2026-12-29T19:07:51Z
 heartbeat: 2026-12-29T19:29:24Z suites running (~3400 tests done each side)
+done: prbody/taam8469-qa 108f672 (wip/qa-taam8469 98fb4dcf4) 2026-12-29T19:38:08Z
