@@ -27,3 +27,4 @@ next:
 1. maybe merge the 4 small files into fewer (owner target 300-800 lines; they are 30-70 each) - decide
 2. the class bodies: LibraryUpdateRepository (~2200 lines), EmptyLibraryBloc (2716, bloc ~2500 + public DatabaseReleaseAsset/UnsupportedDbSchemaException at the end), SemanticSearchRepository (2442, already has part files semantic_keyed_update/semantic_mirror_update) -> part files with private extensions by subject
 3. proofs 2-6 of round29 split rules, TABLE.tsv, VERDICT; build refactor/split-b-2912 with GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash upstream/dev
+resumed: 2026-12-29T12:35:48Z same worker 99-U1 (the interrupted line above was a clock misreading; ~75 min left in this run) - continuing from next: step 2
