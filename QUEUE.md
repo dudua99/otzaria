@@ -12,7 +12,7 @@ DONE(READY -> 8411c qa) 8411b fix (29.12 QA found a regression: books whose shor
 DONE(READY) re8073c qa (29.12 independent QA of prbody/re8073c-fix per QA.md.)
 DONE(READY -> shots + Android check) re8307 qa (29.12 branch fix/pdf-back-touch-targets-re8307 @ 5ce5ea96a, NOT by the session that wrote it, QA.md. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/re8307-qa. No PR, no comments.)
 DONE(PR #8437) 8138c fix (29.12 small, ready branch. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/8138c-fix. No PR, no comments.)
-re8253c fix (29.12 closed PR #8253, measure again. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/re8253c-fix. No PR, no comments.)
+COVERED(measured 27.12, WAIT-USER below) re8253c fix (29.12 closed PR #8253, measure again. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/re8253c-fix. No PR, no comments.)
 split29a refactor (29.12 owner: split long files. Read notes/round29.md fully (split29 rules). Files: lib/printing/view/printing_screen.dart 3685, lib/tzurat_hadaf/view/talmud_daf_view.dart 2446. Branch refactor/split-a-2912. Result prbody/split29a-fix with TABLE.tsv. No PR.)
 split29b refactor (29.12 owner: split long files. Read notes/round29.md fully (split29 rules). Files: lib/empty_library/bloc/empty_library_bloc.dart 2716, lib/library_update/repository/library_update_repository.dart 2568, lib/semantic_search/repository/semantic_search_repository.dart 2442. Branch refactor/split-b-2912. Result prbody/split29b-fix with TABLE.tsv. No PR.)
 perf29-reg perf (29.12 owner: speed. Read notes/round29.md fully (perf29 rules + section perf29-reg). Branch perf/reg-2912. Result prbody/perf29-reg-fix with TABLE.tsv. No PR.)
