@@ -17,3 +17,4 @@ heartbeat: 2026-12-29T05:18:25Z
 - running: bash scratchpad/suite.sh (test/find_ref + 20 importers, branch then ../base)
 next: suite counts, prbody/8424-fix
 heartbeat: 2026-12-29T05:25:39Z
+heartbeat: 2026-12-29T05:33:27Z (loop)
