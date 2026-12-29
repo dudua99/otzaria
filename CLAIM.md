@@ -889,3 +889,8 @@ CLAIM T3 29.12 04:35Z: test/text_book/utils/link_processing_test.dart (+17 from 
 test/text_book/utils/link_processing_test.dart | kept | T3 29.12 diff read on dev 113769dc5 (#8317): new 'שורה בודדת לפני טווח שמתחיל בה, בלי תלות בסדר הקלט' — both input orders, exact index2End order [null, 5]; mergeLinksByIdentity group re-read (sort test :260 covers index1/path2/index2 only). Mutation: index2End tie-break → return 0 → only this test fails (8 files importing link_processing.dart: 115 pass, 1 fail). No open PR touches it. No commits.
 CLAIM T3 29.12 04:52Z: test/text_book/view/text_book_toolbar_overflow_test.dart (+10 from #8318, dev 2f553ff46) — auditing now. Any change → NEW group test/audit-ta1f.
 test/text_book/view/text_book_toolbar_overflow_test.dart | kept | T3 29.12 diff read on dev 2f553ff46 (#8318): new 'פתיחת הקורא אינה טוענת את עץ שמור וזכור' — sweep of widths with the fixed-page view, fake provider counts ensureLoaded, expect 0. Mutation: initState back to ensureLoaded() (text_book_screen.dart:335) → only this case fails (29 cases with shamor_zachor_data_provider_test). No commits.
+
+## RUN T1 29.12 06:22Z — upstream/dev 2f553ff46 → 4cadac8d8 (#8319 #8323 #8324)
+CLAIM T1 29.12 
+## RUN T1 29.12 06:22Z — upstream/dev 2f553ff46 → 4cadac8d8 (#8319 #8323 #8324)
+CLAIM T1 29.12 06:34Z (dev 4cadac8d8, #8323): test/text_book/bloc/opening_links_single_read_test.dart (new) test/text_book/bloc/initial_anchor_markers_single_render_test.dart (changed) — auditing now. Any change → NEW group test/audit-ta1f.
