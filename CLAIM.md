@@ -365,3 +365,6 @@ No commits for ta10 (no ta10d group). Open PRs (79, heads fetched 28.12 16:10Z):
 
 T1 28.12 21:31Z (helping, dev 6e2933a3e → 58c150322):
 test/reports/reporting_visual_qa_test.dart | kept | T1 28.12 diff read (#8373): two message texts updated to 'saved for later' + new exact assertion that the app-report-queue button reads 'Save for later' (the only English-label check of that button). File green on dev 58c150322 (with 3 other files: 37/0/0).
+
+## RUN T3 29.12 (helping) — upstream/dev 113769dc5 → 2f553ff46 (#8318)
+CLAIM T3 29.12 04:52Z: test/shamor_zachor/shamor_zachor_data_provider_test.dart (+118 from #8318) — auditing now. Any change → NEW group test/audit-ta10d.
