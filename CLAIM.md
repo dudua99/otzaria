@@ -13,3 +13,7 @@ heartbeat: 2026-12-29T22:59:25Z
 wip: wip/fix-ref8486 9cc90511f (alias restricted to books under root category שו״ת + next number in heading; altToc unchanged)
 done: dev vs first fix on 18,702 queries: 18,499 identical, 203 changed all with תשובה/שאלה
 running: full rerun /tmp/qq_br3.tsv; next: compare, related tests branch vs base, final 2-commit branch fix/find-ref-responsa-unit-words-8486
+heartbeat: 2026-12-29T23:10:07Z
+final branch fix/find-ref-responsa-siman-8486 @ e059f3583 (2 commits, tree == wip 9cc90511f)
+harness final: 18,702 q: 18,563 identical, 139 changed (all responsa words; 249 new rows all in שו״ת books)
+running: related tests branch vs base (/tmp/T8486.txt)
