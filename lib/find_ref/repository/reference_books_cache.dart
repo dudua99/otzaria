@@ -1174,8 +1174,9 @@ class BookTitleIndex {
   /// [titleMatchTokens] של [_matchTitles], בעצלתיים — רק מעטים מגיעים למסלול שצריך אותם.
   final Map<int, Set<String>> _matchTitleTokens = <int, Set<String>>{};
 
-  /// כינויי הספר ב-[bookNameAcronymForm], לפי אותו סדר. נבנים מחדש כשהקאש נטען מחדש.
-  final _matchAcronyms = <int, (List<String>, _AcronymForms)>{};
+  /// כינויי הספר ב-[bookNameAcronymForm], לפי אותו סדר, וחתימת הביגרמים של
+  /// כל כינוי ([_aliasBigramMask]). נבנים מחדש כשהקאש נטען מחדש.
+  final _matchAcronyms = <int, (List<String>, _AcronymForms, Uint32List)>{};
 
   /// [bookAliasesOf] לספרים שיש להם כינוי נגזר, לפי זהות הרשימה המילולית.
   final _aliasLists = <int, (List<String>?, List<String>?)>{};
@@ -1547,7 +1548,7 @@ class BookTitleIndex {
       // ענף הכינויים לא נבדק — אין מידע שמותר לפסול בו.
       mask = _mayMatchAll;
       if (matchRank > 0 && scan.mayHaveAcronymMatch(book.id)) {
-        titleAliasMatch = _exactAcronymMatch(book.id, scan.acronymQueries);
+        titleAliasMatch = _exactAcronymMatch(book.id, scan);
         exactAlias = titleAliasMatch == _ExactAcronymMatch.direct;
       }
     } else if (parentMask & _acronymMay != 0 &&
@@ -1556,11 +1557,15 @@ class BookTitleIndex {
       final normalizedAcronyms = _aliasesOf(book.id);
       if (normalizedAcronyms != null) {
         final matchAcronyms = _matchAcronymsFor(book.id, normalizedAcronyms);
+        final aliasMasks = _matchAcronyms[book.id]!.$3;
         final literalCount = _acronymsOf(book.id)?.length ?? 0;
         // עצל: רק התאמת-תחילית של ראשי-תיבות צריכה את טוקני הכותרת.
         Set<String>? titleTokens;
         final queries = scan.acronymQueries;
         for (var i = 0; i < normalizedAcronyms.length; i++) {
+          // כל השוואה כאן דורשת שצורת כינוי תכיל צורת שאילתה; כינוי שחסר בו
+          // ביגרם של כל צורות השאילתה אינו משנה דבר — מדלגים בלי השוואת מחרוזות.
+          if (!scan.mayBeInAlias(aliasMasks[i])) continue;
           debugAliasTermChecks++;
           final a = normalizedAcronyms[i];
           final direct = matchAcronyms.direct[i];
@@ -1742,11 +1747,15 @@ class BookTitleIndex {
     return mask;
   }
 
-  _ExactAcronymMatch? _exactAcronymMatch(int bookId, _AcronymForms queries) {
+  _ExactAcronymMatch? _exactAcronymMatch(int bookId, _QueryScan scan) {
     final acronyms = _aliasesOf(bookId);
     if (acronyms == null) return null;
     final forms = _matchAcronymsFor(bookId, acronyms);
+    final masks = _matchAcronyms[bookId]!.$3;
+    final queries = scan.acronymQueries;
+    // שוויון מחייב הכלה: כינוי שחתימתו פוסלת כל צורת שאילתה אינו נבדק.
     bool mayEqual(int i) {
+      if (!scan.mayBeInAlias(masks[i])) return false;
       debugAliasTermChecks++;
       return true;
     }
@@ -1788,7 +1797,16 @@ class BookTitleIndex {
           ? relaxed.map(bookNameTractateAcronymForm).toList(growable: false)
           : relaxed,
     );
-    _matchAcronyms[bookId] = (acronyms, forms);
+    _matchAcronyms[bookId] = (
+      acronyms,
+      forms,
+      Uint32List.fromList([
+        for (var i = 0; i < acronyms.length; i++)
+          _aliasBigramMask(forms.direct[i]) |
+              _aliasBigramMask(forms.relaxed[i]) |
+              _aliasBigramMask(forms.tractate[i]),
+      ]),
+    );
     return forms;
   }
 
@@ -2164,6 +2182,16 @@ typedef _TitleAliasIndex = ({
 /// שאילתה אחת בתוך סריקה משותפת: אוספת התאמות ובוחרת רק את הטובות ביותר.
 enum _ExactAcronymMatch { direct, relaxed, tractate }
 
+/// חתימת 32 סיביות של צמדי התווים הסמוכים ב-[text]: מחרוזת שמכילה מחרוזת
+/// אחרת מכילה גם את כל הצמדים שלה, ולכן גם את כל סיביות החתימה שלה.
+int _aliasBigramMask(String text) {
+  var mask = 0;
+  for (var i = 0; i + 1 < text.length; i++) {
+    mask |= 1 << ((text.codeUnitAt(i) * 31 + text.codeUnitAt(i + 1)) & 31);
+  }
+  return mask;
+}
+
 class _QueryScan {
   _QueryScan(
     this.q,
@@ -2207,6 +2235,24 @@ class _QueryScan {
 
   /// ראו [BookTitleIndex._titleAliasMatches]; נקבע לפני סריקת הספרים.
   Map<int, int> titleAliasMatches = const {};
+
+  /// חתימות [_aliasBigramMask] של כל צורות השאילתה ב-[acronymQueries].
+  late final List<int> _formMasks = [
+    for (final form in {
+      ...acronymQueries.direct,
+      ...acronymQueries.relaxed,
+      ...acronymQueries.tractate,
+    })
+      _aliasBigramMask(form),
+  ];
+
+  /// האם כינוי בחתימה [aliasMask] עשוי להכיל צורה כלשהי של השאילתה.
+  bool mayBeInAlias(int aliasMask) {
+    for (final mask in _formMasks) {
+      if (mask & ~aliasMask == 0) return true;
+    }
+    return false;
+  }
 
   bool mayHaveAcronymMatch(int bookId) {
     for (final c in acronymCandidates) {
