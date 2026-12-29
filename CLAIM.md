@@ -10,3 +10,4 @@ done so far:
 - talmud_daf_view.dart split, 5 commits on refactor/split-a-2912 = wip/fix-split29a c9cb9daba: view 267, pager 1677, parts toolbar/zoom/context_menu/keyboard (extensions; setState methods stay in the class: invalid_use_of_protected_member in extensions).
 - split_check: names 11->11, MISSING 2 = maxScale qualified as TalmudDafPagerState.maxScale (needed in extension).
 next: proofs: grep counts, flutter analyze, ui_lint, full flutter test branch vs base (shards), Xvfb run.
+heartbeat: 2026-12-29T12:42:29Z (loop, full flutter test running: branch then base, logs /tmp/t-*.log)
