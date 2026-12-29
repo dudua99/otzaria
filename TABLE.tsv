@@ -1,0 +1,18 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_update_progress.dart	59	שלבי העדכון ומצב ההתקדמות (LibraryUpdatePhase, LibraryUpdateProgress, LibraryUpdateProgressCallback)	779d22cae
+lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_delta_apply_result.dart	70	תוצאת החלת דלתא והחריגות שנושאות אותה	ef2bb0db1
+lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_update_exceptions.dart	69	חריגות מקום, גודל קובץ, FAT32, קריאה בלבד, מסד נעול	2220fadcd
+lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_update_service.dart	30	הממשק LibraryUpdateService ו-FullDbReplacedCallback	59c3280a2
+lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_delta_run.dart	604	ריצת הדלתא: מקטעים, צעדים, סיום ואיחוד (part)	73d27027c
+lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_delta_step_checks.dart	310	הכנת צעד ובדיקותיו: פריסת patch, prefetch, סטייה, טבלאות נדחות, הרשאות, מקום (part)	78cde7a4f
+lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_full_download.dart	273	החלפת המסד בהורדה מלאה (part)	5111832f9
+lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_step_apply.dart	387	החלת צעד בתור המסד, נעילת כתיבה, סימוני אימות, גלגול לאחור ולוגים (part)	9bc4c6fae
+lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_availability_compute.dart	139	חישוב הזמינות, הסכמה ושידור השינויים (part)	54522536b
+lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_session_open.dart	150	פתיחת המנוע, חימום וסגירת הסשן (part)	52e83e593
+lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_compaction.dart	90	איחוד הסט ברקע ופינוי הגיבוי (part)	46b849184
+lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_download_job.dart	625	עבודת ההורדה וההתקנה, הורדת הוקטורים, מקום ודיווח התקדמות (part)	df9d87826 + b67f94597
+lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_model_files.dart	199	קבצי רכיב החיפוש: חסרים, הבטחה, ניקוי ישנים, הורדה (part)	0052a764f
+lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_download.dart	297	בקשת ההורדה והודעות הכשל (part)	be6cf7a13
+lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_assets.dart	472	הורדת הקבצים וחילוצם (part)	154a3f65f
+lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_import.dart	392	ייבוא ספרייה קיימת: תיקייה, במקום, חבילה, נכסים (part)	d971eba48
+lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_storage_location.dart	260	בחירת מיקום ובדיקת מקום פנוי (part)	14d1b4fe3
