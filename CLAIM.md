@@ -10,3 +10,9 @@ done so far:
 - flutter 3.50.1 at /root/sdk/flutter, pub get OK on upstream/dev 26b643ca2
 - 42 first-parent merges since 27.12 listed; reviewing lib diffs (side panels 5acf9a271, #8282, #8364, find-ref PRs)
 next: pick candidates, write count tests
+heartbeat: 2026-12-29T14:27:01Z
+wip: perf/new-2912b da0cf8330 (CLEAN branch; perf/new-2912 + wip/fix-perf29-new are an older unformatted copy, ignore)
+done so far:
+- win1 library panel arrow rebuilds 48->2 rows (test+fix)
+- win2 library panel arrow re-sorts whole tree: 25,820 order reads per 2 keys -> 0 (test+fix)
+next: search scope menu author query on cursor move (search_scope_menu.dart _onQueryChanged), find_ref_visibility allowsCandidate early return, chronology per open
