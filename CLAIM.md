@@ -3,3 +3,7 @@ started: 2026-12-29T15:45:40Z
 worker: 99-U8
 next: setup
 interrupted: 2026-12-29T15:46:23Z released by 99-U8 seconds after claiming (took qa-crash8447 instead, issue rows first). No work done. Free to take immediately.
+
+takeover: 2026-12-29T20:35:59Z from 908d362b1d30e282032e0a65bcff6ff8eabb1cfe (worker U10)
+instructions: notes/round29.md (perf29 rules + section perf29-idle) + FIX.md
+next: read round29.md, setup
