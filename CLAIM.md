@@ -17,3 +17,4 @@ heartbeat: 2026-12-29T23:10:07Z
 final branch fix/find-ref-responsa-siman-8486 @ e059f3583 (2 commits, tree == wip 9cc90511f)
 harness final: 18,702 q: 18,563 identical, 139 changed (all responsa words; 249 new rows all in שו״ת books)
 running: related tests branch vs base (/tmp/T8486.txt)
+done: prbody/ref8486-fix 78c3f90 READY fix/find-ref-responsa-siman-8486 @ e059f3583
