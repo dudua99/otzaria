@@ -48,3 +48,20 @@ echo ALLDONE >> $OUT
 shard results so far are appended below as "shard: <dir> branch <counts> base <counts>".
 TABLE.tsv/BODY.md draft: not yet pushed (in prbody at finish).
 heartbeat: 2026-12-29T13:29:48Z (loop)
+---
+2026-12-29T13:40:29Z shard results (dir, branch counts, base counts):
+shard: test/android_update	+40	fail:0#d41d8cd9	+40	fail:0#d41d8cd9
+shard: test/app_report	+559	fail:0#d41d8cd9	+559	fail:0#d41d8cd9
+shard: test/app_scope	+37	fail:0#d41d8cd9	+37	fail:0#d41d8cd9
+shard: test/attached_libraries	+490 ~13	fail:0#d41d8cd9	+490 ~13	fail:0#d41d8cd9
+shard: test/book_aliases	+34	fail:0#d41d8cd9	+34	fail:0#d41d8cd9
+shard: test/book_common	+593	fail:0#d41d8cd9	+593	fail:0#d41d8cd9
+shard: test/book_protection	+43	fail:0#d41d8cd9	+43	fail:0#d41d8cd9
+shard: test/bookmarks	+140 ~1	fail:0#d41d8cd9	+140 ~1	fail:0#d41d8cd9
+shard: test/ci	+17	fail:0#d41d8cd9	+17	fail:0#d41d8cd9
+shard: test/core	+1541 ~10 -2	fail:2#a871ca76	+1541 ~10 -2	fail:2#a871ca76
+shard: test/data	+290 ~1	fail:0#d41d8cd9	+290 ~1	fail:0#d41d8cd9
+shard: test/data_providers	+629 ~2	fail:0#d41d8cd9	+629 ~2	fail:0#d41d8cd9
+shard: test/dependencies	+1	fail:0#d41d8cd9	+1	fail:0#d41d8cd9
+shard: test/design_system	+2543	fail:0#d41d8cd9	+2543	fail:0#d41d8cd9
+shard: test/divine_names	+58	fail:0#d41d8cd9	+58	fail:0#d41d8cd9
