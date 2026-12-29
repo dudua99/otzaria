@@ -26,3 +26,6 @@ heartbeat (loop): suites running: /tmp/w/run.sh (flutter test -j 1 on 129 relate
 
 2026-12-29T06:01:14Z
 heartbeat (loop): suites running: /tmp/w/run.sh (flutter test -j 1 on 129 related files, branch then base)
+
+2026-12-29T06:05:52Z
+done: prbody/re8307-fix 9f3c64a10 (branch fix/pdf-back-touch-targets-re8307 @ 5ce5ea96a)
