@@ -45,6 +45,8 @@ import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/tabs/models/tool_tab.dart';
 import 'package:otzaria/tabs/reading_screen.dart';
+import 'package:otzaria/plugins/services/plugin_webview_focus.dart'
+    show debugWin32ForegroundProbe;
 import 'package:otzaria/history/bloc/history_bloc.dart';
 import 'package:otzaria/history/bloc/history_event.dart';
 import 'package:otzaria/history/bloc/history_state.dart';
@@ -861,10 +863,13 @@ void main() {
   // נבנה מחדש ולכן לא מבקש פוקוס בעצמו. מסך העיון דילג על בקשת הפוקוס כי
   // התצוגה "איבדה פוקוס" — אבל את הפוקוס לקח ה-WebView של התוסף בתוך החלון.
   group('מעבר מטאב תוסף לטאב שכבר נפתח (issue #8442)', () {
+    // הסדר של המנוע ב-Windows: WM_KILLFOCUS על ה-view מפיק גם unfocused וגם
+    // inactive, כי ה-view הוא החלון היחיד שה-lifecycle סופר. כך זה גם כשה-WebView
+    // שבתוך החלון לוקח את המקלדת וגם במעבר לאפליקציה אחרת; רק Win32 מבחין.
     Future<void> leavePluginTab(
       WidgetTester tester, {
       bool pageShape = false,
-      bool appDeactivated = false,
+      required bool ourWindowInForeground,
     }) async {
       await pumpReadingScreen(
         tester,
@@ -875,6 +880,8 @@ void main() {
       );
       await showTab(tester, 1);
       await showTab(tester, 2);
+      debugWin32ForegroundProbe = () => ourWindowInForeground;
+      addTearDown(() => debugWin32ForegroundProbe = null);
       tester.binding.handleViewFocusChanged(
         ViewFocusEvent(
           viewId: tester.view.viewId,
@@ -882,19 +889,15 @@ void main() {
           direction: ViewFocusDirection.undefined,
         ),
       );
+      final previous = tester.binding.lifecycleState;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      addTearDown(
+        () => tester.binding.handleAppLifecycleStateChanged(
+          previous ?? AppLifecycleState.detached,
+        ),
+      );
       await tester.pump();
       expect(FocusManager.instance.primaryFocus, isA<FocusScopeNode>());
-      if (appDeactivated) {
-        final previous = tester.binding.lifecycleState;
-        tester.binding.handleAppLifecycleStateChanged(
-          AppLifecycleState.inactive,
-        );
-        addTearDown(
-          () => tester.binding.handleAppLifecycleStateChanged(
-            previous ?? AppLifecycleState.detached,
-          ),
-        );
-      }
 
       await showTab(tester, 1);
       await tester.pump();
@@ -902,9 +905,14 @@ void main() {
 
     for (final pageShape in [false, true]) {
       testWidgets(
-        '${pageShape ? 'צורת הדף' : 'תצוגה רגילה'}: התוכן ממוקד בלי לחיצה',
+        '${pageShape ? 'צורת הדף' : 'תצוגה רגילה'}: הפוקוס ב-WebView שבתוך '
+        'החלון — התוכן ממוקד בלי לחיצה',
         (tester) async {
-          await leavePluginTab(tester, pageShape: pageShape);
+          await leavePluginTab(
+            tester,
+            pageShape: pageShape,
+            ourWindowInForeground: true,
+          );
 
           final primary = FocusManager.instance.primaryFocus;
           expect(primary, isNot(isA<FocusScopeNode>()), reason: '$primary');
@@ -917,9 +925,9 @@ void main() {
     }
 
     testWidgets(
-      'האפליקציה ברקע — הפוקוס לא נחטף',
+      'אפליקציה אחרת בחזית — הפוקוס לא נחטף',
       (tester) async {
-        await leavePluginTab(tester, appDeactivated: true);
+        await leavePluginTab(tester, ourWindowInForeground: false);
 
         expect(FocusManager.instance.primaryFocus, isA<FocusScopeNode>());
       },

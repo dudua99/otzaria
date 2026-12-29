@@ -24,7 +24,7 @@ import 'package:otzaria/personal_notes/bloc/personal_notes_bloc.dart';
 import 'package:otzaria/plugins/services/plugin_runtime_dispatcher.dart';
 import 'package:otzaria/plugins/services/plugin_text_reader_registry.dart';
 import 'package:otzaria/plugins/services/plugin_webview_focus.dart'
-    show appIsActiveNow, returnKeyboardFromHiddenPluginWebView;
+    show appWindowIsForegroundNow, returnKeyboardFromHiddenPluginWebView;
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
 import 'package:otzaria/tabs/bloc/tabs_state.dart';
@@ -559,8 +559,9 @@ class ReadingScreenState extends State<ReadingScreen>
             _rememberContentFocusOnTabChange(state);
             // ב-Windows הפוקוס הנייטיבי נשאר ב-WebView המוסתר, ורק בקשת פוקוס
             // של Flutter מחזירה אותו לחלון; אחרת המקשים אובדים עד לחיצה.
+            // ה-lifecycle כבר inactive כאן, ולכן שואלים את Win32 על החלון.
             if (_blurredByPlugin &&
-                appIsActiveNow() &&
+                appWindowIsForegroundNow() &&
                 !paneShowsPlugin(state.activePane)) {
               _viewBlurred = _blurredByPlugin = false;
             }

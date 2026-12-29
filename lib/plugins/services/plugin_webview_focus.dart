@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ffi' show AllocatorAlloc, Uint32, Uint32Pointer;
 import 'dart:io' show Platform;
 
 import 'package:ffi/ffi.dart';
@@ -150,6 +151,36 @@ void returnKeyboardFromHiddenPluginWebView(int viewId) {
 bool appIsActiveNow() {
   final state = WidgetsBinding.instance.lifecycleState;
   return state == null || state == AppLifecycleState.resumed;
+}
+
+/// מבדיקות בלבד: מחליף את השאלה של Win32 האם החלון שבחזית הוא שלנו.
+@visibleForTesting
+bool Function()? debugWin32ForegroundProbe;
+
+/// האם חלון של האפליקציה בחזית, גם כשהמקלדת ב-WebView של תוסף.
+///
+/// ב-Windows אי אפשר לשאול את [appIsActiveNow]: כשה-WebView לוקח את המקלדת,
+/// ה-view של Flutter מקבל WM_KILLFOCUS, וה-lifecycle שהמנוע גוזר ממנו נהיה
+/// inactive בדיוק כמו במעבר לאפליקציה אחרת (#8442). Win32 מבחין בין השניים:
+/// החלון העליון שבחזית שייך לתהליך שלנו רק אם הפוקוס נשאר בתוכו.
+bool appWindowIsForegroundNow() {
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
+    final probe =
+        debugWin32ForegroundProbe ??
+        (Platform.isWindows ? _foregroundWindowIsOursWin32 : null);
+    if (probe != null) return probe();
+  }
+  return appIsActiveNow();
+}
+
+bool _foregroundWindowIsOursWin32() {
+  final foreground = GetForegroundWindow();
+  if (foreground.isNull) return false;
+  return using((arena) {
+    final pid = arena<Uint32>();
+    GetWindowThreadProcessId(foreground, pid);
+    return pid.value == GetCurrentProcessId();
+  });
 }
 
 /// שם ערוץ ה-platform view של `flutter_inappwebview_windows` עבור [viewId].
