@@ -16,3 +16,4 @@ heartbeat: 2026-12-29T19:53:10Z
 - full suite: fork Actions run 52601846166 on tmp/split29e2-suite-1798574292 (dev 26b643ca2 vs branch 8f0b5642a, 5 shards); read with gh api repos/dudua99/otzaria/actions/runs/52601846166/jobs + logs
 next: proofs 1 (split_check + rename map), 2 (name counts), 3 analyze/ui_lint, 5 Xvfb, 6; TABLE.tsv; VERDICT; prbody/split29e2-fix
 heartbeat: 2026-12-29T19:58:45Z
+heartbeat: 2026-12-29T20:04:13Z proofs 1,2,3,6 done (split_check residual = formatter rewraps only; name counts equal; analyze/format/ui_lint clean; imports subset). waiting: suite run 52601846166, smoke run 52602726218 (tmp/split29e2-smoke-1798574590, bookworm+xvfb, dev vs branch). TABLE draft in /tmp only

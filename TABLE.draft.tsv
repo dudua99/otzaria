@@ -1,0 +1,18 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/utils/file/text_encoding.dart	1377	1256	lib/utils/file/legacy_codepages.dart	127	טבלאות דפי-הקוד הישנים (1255, 1252, 862, ISO-8859-8) והפענוח לפיהן	fd9ad9ce75
+lib/utils/file/text_encoding.dart	1256	1164	lib/utils/file/text_plausibility.dart	92	סיווג התווים ומדד הסבירות של טקסט	6534e637b6
+lib/utils/file/text_encoding.dart	1164	1030	lib/utils/file/utf8_scan.dart	138	אימות UTF-8 קפדני	0002223a0a
+lib/utils/file/html_to_otzaria.dart	1860	1699	lib/utils/file/html_image_resolver.dart	166	פתרון התמונות של ממיר ה-HTML (data URI וקבצים מקומיים)	5866f01917
+lib/utils/file/rtf_to_otzaria.dart	1305	1185	lib/utils/file/rtf_tables.dart	125	בניית הטבלאות (תא, שורה, מיזוגים) ומחלקות התא והשורה	7545421d4c
+lib/utils/file/rtf_to_otzaria.dart	1185	1093	lib/utils/file/rtf_embedded_units.dart	96	הערות שוליים, תיבות טקסט ותמונות	3ca0ce70bf
+lib/utils/file/odt_to_otzaria.dart	1274	867	lib/utils/file/odt_style_model.dart	409	מודל הסגנונות: סגנון, מסגרת, עיצוב מחושב, רמת רשימה, והקשר המסמך (פתירת ירושת סגנונות, מונים של הערות ורשימות)	f736c75a2c
+lib/utils/file/odt_to_otzaria.dart	867	593	lib/utils/file/odt_package_resources.dart	283	קריאת המשאבים מתוך חבילת ה-ODT: סגנונות, תמונות רקע, סגנונות רשימה, הגדרות הערות ותמונות	20ca1febc0
+lib/utils/file/epub_to_otzaria.dart	1133	986	lib/utils/file/epub_package.dart	158	מבנה החבילה: קבצי הארכיון, נתיבים, מציאת ה-OPF, ה-manifest וה-spine	7f1f3e179c
+lib/utils/file/epub_to_otzaria.dart	986	906	lib/utils/file/epub_image_resolver.dart	84	פתרון התמונות של ממיר ה-EPUB, עם תקרת ההטמעה	0a5b7dbe95
+lib/utils/file/epub_to_otzaria.dart	906	889	lib/utils/file/epub_package.dart	176	קריאת מאפייני EPUB: epub:type ומאפייני namespace (מצטרף לקובץ החבילה)	e1319a9a9a
+lib/utils/file/epub_to_otzaria.dart	889	756	lib/utils/file/epub_toc.dart	141	קריאת תוכן העניינים המוטמע: nav של EPUB3 ו-NCX של EPUB2	82bdecddeb
+lib/utils/file/html_to_otzaria.dart	1699	1555	lib/utils/file/html_css.dart	151	קריאת ה-CSS: יישור וכיווניות של בלוק, צבע טקסט, צבע וסוג של קו תחתי, מודגש	209f50262a
+lib/utils/file/html_to_otzaria.dart	1555	1494	lib/utils/file/html_charset.dart	64	זיהוי הקידוד: BOM והצהרת meta charset	8f0b5642a4
+lib/utils/file/text_encoding.dart	1030	1030	-	-	נשאר כך: שאר הקובץ הוא צנרת זיהוי אחת; הניקוד של הקידודים הישנים חולק את _Window, _quality ו-_minLegacyScore עם שאר הקובץ	-
+lib/utils/file/html_to_otzaria.dart	1494	1494	-	-	נשאר כך: הליכה על בלוקים, רשימות, טבלאות ו-inline קוראות זו לזו בצורה רקורסיבית ומשתמשות ב-_HtmlContext; פיצול היה דורש לחשוף עשרות שמות פרטיים	-
+lib/utils/file/rtf_to_otzaria.dart	1093	1093	-	-	נשאר כך: ה-parser הוא מחלקה אחת עם מצב פרטי משותף; מה שנשאר הוא לולאת ה-parser ומילות הבקרה	-

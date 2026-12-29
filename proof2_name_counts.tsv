@@ -1,0 +1,47 @@
+old	new	dev	branch	equal
+_mapLegacyByte	mapLegacyByte	7	7	yes
+_decodeLegacy	decodeLegacyRange	2	2	yes
+_RuneClass	RuneClass	31	31	yes
+_classifyRune	classifyRune	4	4	yes
+_Plausibility	TextPlausibility	8	8	yes
+_Utf8Scan	Utf8Scan	9	9	yes
+_scanUtf8	scanUtf8	3	3	yes
+_utf8ProbeRunes	utf8ProbeRunes	6	6	yes
+_HtmlImageResolver	HtmlImageResolver	4	4	yes
+_ResolvedImage	ResolvedImage	27	27	yes
+_OdtStyle	OdtStyle	9	9	yes
+_OdtFrameStyle	OdtFrameStyle	4	4	yes
+_Formatting	OdtFormatting	10	10	yes
+_OdtListLevel	OdtListLevel	7	7	yes
+_OdtContext	OdtContext	12	12	yes
+_fileNamed	odtFileNamed	4	4	yes
+_decodeXml	decodeOdtXml	6	4	NO (old left 2, new on dev 0)
+_extractStyles	extractOdtStyles	2	2	yes
+_extractFillImages	extractOdtFillImages	2	2	yes
+_extractListStyles	extractOdtListStyles	2	2	yes
+_extractNoteFormats	extractOdtNoteFormats	2	2	yes
+_extractImages	extractOdtImages	5	2	NO (old left 3, new on dev 0)
+_ArchiveFiles	EpubArchiveFiles	7	7	yes
+_decodeBytes	decodeEpubBytes	6	6	yes
+_normalizePath	normalizeEpubPath	7	5	NO (old left 2, new on dev 0)
+_dirOf	epubDirOf	6	6	yes
+_resolveHref	resolveEpubHref	5	5	yes
+_elementsByLocal	epubElementsByLocal	5	5	yes
+_findOpfPath	findEpubOpfPath	2	2	yes
+_ManifestItem	EpubManifestItem	9	9	yes
+_parseManifest	parseEpubManifest	2	2	yes
+_parseSpine	parseEpubSpine	2	2	yes
+_EpubImageResolver	EpubImageResolver	4	4	yes
+_attr	epubAttr	10	4	NO (old left 6, new on dev 0)
+_hasEpubType	hasEpubType	5	5	yes
+_TocRef	EpubTocRef	5	5	yes
+_parseTocEntries	parseEpubTocEntries	2	2	yes
+_BlockStyle	HtmlBlockStyle	20	20	yes
+_cssDirection	htmlCssDirection	6	6	yes
+_cssTextAlign	htmlCssTextAlign	4	4	yes
+_htmlContentColor	htmlContentColor	2	2	yes
+_decorationColorToken	htmlDecorationColorToken	2	2	yes
+_underlineKindOf	htmlUnderlineKindOf	2	2	yes
+_contentColor	htmlCssContentColor	5	5	yes
+_isBoldDeclaration	isHtmlBoldDeclaration	2	2	yes
+_decodeHtmlBytes	decodeHtmlBytes	2	2	yes
