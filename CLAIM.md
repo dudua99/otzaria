@@ -19,3 +19,4 @@ done so far:
 - analyze/format/ui_lint clean; merge-tree vs 54 open PRs: no new conflict
 next: real-app shots per notes/linuxshots/SHOTS.md, harness adapted from prbody/8278-shots:shots_8278_test.dart (book with explicit 'כותרות' column). Then prbody/8305b-fix.
 running: env setup (apt, WPE SDK, library v41) in background
+heartbeat: 2026-12-29T05:47:21Z (loop)
