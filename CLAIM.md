@@ -18,3 +18,4 @@ heartbeat: 2026-12-29T05:27:42Z BEFORE shots ok (dev 2f553ff46, local /root/shot
 heartbeat: 2026-12-29T05:38:46Z
 - pushed feat/notes-screen-compact-rows-7982 @ 0b82ef457; qa-shots/re8027n-real @ dcf5134fa; branch suite 4168/3/0; analyze/format/ui_lint clean; new tests fail on dev
 next: base suite count (/tmp/base.log), prbody/re8027n-fix
+done: prbody/re8027n-fix 448d1ccf2 (READY; feat/notes-screen-compact-rows-7982 @ 0b82ef457; shots qa-shots/re8027n-real @ dcf5134fa) 2026-12-29T05:49:13Z
