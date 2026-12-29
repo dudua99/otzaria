@@ -8,3 +8,8 @@ done so far:
 - harness = wip/fix-8379:wip-8379/fv_harness_test.dart (FV_DB/FV_Q/FV_OUT env)
 next: build >=5000 queries in families, run dev vs branch, diff, classify
 heartbeat: 2026-12-29T05:09:08Z
+- harness+12493 queries (families.tsv) on wip/fix-8385q @ ad90cabd5; needs apt libgtk-3-dev
+- running: FV_DB=~/lib44/seforim.db FV_Q=queries.txt FV_OUT=full_{dev,br}.tsv flutter test test/fv/fv_harness_test.dart in worktrees of dev 2f553ff46 and dev+fix (cherry-pick)
+- first finding: "מסכת שקלים דף יח" -> branch offers "מאירי על מסכת שקלים" (no plain Bavli Shekalim book?) = suspicious
+next: diff full_dev vs full_br, classify
+heartbeat: 2026-12-29T05:15:13Z
