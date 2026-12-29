@@ -17,3 +17,4 @@ heartbeat: 2026-12-29T17:23:18Z (run 52573060034 instrumentation)
 next: run 4 (scan codes + keyboard-only scenario like the reporter)
 heartbeat: 2026-12-29T17:38:34Z
 heartbeat: 2026-12-29T17:40:43Z (run 4)
+heartbeat: 2026-12-29T17:49:01Z (run 4 52576882114)
