@@ -14,3 +14,4 @@ heartbeat: 2026-12-29T05:12:04Z
 - env: flutter 3.50.1 /opt/fl, apt+WPE+lunar libs+libjpeg62 done, library v41 sha ok
 - running: suite branch then base (flutter test -j 1 $(test/personal_notes test/bookmarks test/history test/workspaces test/design_system test/widgets/lists test/navigation/title_bar_flyout_test.dart)) logs /tmp/branch.log /tmp/base.log
 next: real shots with harness of qa-shots/re8027-real:shots_re8027_test.dart (BEFORE dev 2f553ff46, AFTER branch), push qa-shots/re8027n-real, prbody
+heartbeat: 2026-12-29T05:27:42Z BEFORE shots ok (dev 2f553ff46, local /root/shots/out/s_before_*), AFTER running in /home/user/shotwt; harness = re8027 harness + choose the 'פתח' nearest the long note
