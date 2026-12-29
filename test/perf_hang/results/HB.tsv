@@ -1,0 +1,49 @@
+# build	scenario	mounted	unmounted	rows-after	us(test VM, indicative)
+# synthetic book 4507 lines (like YD in #8288); counts matter, us is debug test VM
+dev-26b643ca2	regular open	mounted=1942	unmounted=4	items=38	us=1168441
+dev-26b643ca2	regular far-jump	mounted=4797	unmounted=1638	items=117	us=539180
+dev-26b643ca2	regular jump-back	mounted=2026	unmounted=4797	items=47	us=254738
+dev-26b643ca2	regular close	mounted=1	unmounted=2330	items=0	us=55142
+dev-26b643ca2	continuous open	mounted=724	unmounted=4	items=21	us=322362
+dev-26b643ca2	continuous far-jump	mounted=30	unmounted=420	items=2	us=18236
+dev-26b643ca2	continuous jump-back	mounted=420	unmounted=30	items=21	us=124077
+dev-26b643ca2	continuous close	mounted=1	unmounted=724	items=0	us=16785
+dev-26b643ca2	pageshape far-jump	mounted=1876	unmounted=1486	items=134	us=122166
+dev-26b643ca2	pageshape close	mounted=1	unmounted=2153	items=0	us=13071
+dev-26b643ca2	pageshape4 far-jump	mounted=3627	unmounted=2613	rows=259	us=668725
+dev-26b643ca2	pageshape4 after-jump frame 1	mounted=7296	unmounted=6308	rows=285	us=1187862
+dev-26b643ca2	pageshape4 after-jump frame 2	mounted=0	unmounted=0	rows=285	us=58597
+dev-26b643ca2	pageshape4 after-jump frame 3	mounted=0	unmounted=0	rows=285	us=31471
+dev-26b643ca2	pageshape4 after-jump frame 4	mounted=0	unmounted=0	rows=285	us=39385
+dev-26b643ca2	pageshape4 after-jump frame 5	mounted=0	unmounted=0	rows=285	us=32415
+dev-26b643ca2	pageshape4 after-jump frame 6	mounted=0	unmounted=0	rows=285	us=33135
+dev-26b643ca2	pageshape4 close	mounted=1	unmounted=11878	rows=0	us=88813
+dev-26b643ca2	pageshape4-partial far-jump	mounted=1484	unmounted=2613	rows=166	us=455658
+dev-26b643ca2	pageshape4-partial after-jump frame 1	mounted=7296	unmounted=6308	rows=192	us=1066188
+dev-26b643ca2	pageshape4-partial after-jump frame 2	mounted=0	unmounted=0	rows=192	us=53052
+dev-26b643ca2	pageshape4-partial after-jump frame 3	mounted=0	unmounted=0	rows=192	us=34145
+dev-26b643ca2	pageshape4-partial after-jump frame 4	mounted=0	unmounted=0	rows=192	us=31884
+dev-26b643ca2	pageshape4-partial after-jump frame 5	mounted=0	unmounted=0	rows=192	us=32051
+dev-26b643ca2	pageshape4-partial after-jump frame 6	mounted=0	unmounted=0	rows=192	us=31373
+dev-26b643ca2	pageshape4-partial close	mounted=1	unmounted=9735	rows=0	us=73807
+reporter-4630305394	regular open	mounted=2000	unmounted=4	items=40	us=1020873
+reporter-4630305394	regular far-jump	mounted=36040	unmounted=1720	items=901	us=2378204
+reporter-4630305394	regular jump-back	mounted=2107	unmounted=36040	items=49	us=318253
+reporter-4630305394	regular close	mounted=1	unmounted=2387	items=0	us=37010
+reporter-4630305394	continuous open	mounted=679	unmounted=4	items=21	us=331989
+reporter-4630305394	continuous far-jump	mounted=30	unmounted=399	items=2	us=13800
+reporter-4630305394	continuous jump-back	mounted=399	unmounted=30	items=21	us=101029
+reporter-4630305394	continuous close	mounted=1	unmounted=679	items=0	us=11983
+reporter-4630305394	pageshape far-jump	mounted=29733	unmounted=1440	items=901	us=1680735
+reporter-4630305394	pageshape close	mounted=1	unmounted=30004	items=0	us=69224
+reporter-4630305394	pageshape4-partial far-jump	mounted=30123	unmounted=8192	rows=907	us=2403092
+reporter-4630305394	pageshape4-partial after-jump frame 1	mounted=6528	unmounted=6528	rows=907	us=1175889
+reporter-4630305394	pageshape4-partial after-jump frame 2	mounted=0	unmounted=0	rows=907	us=53600
+reporter-4630305394	pageshape4-partial after-jump frame 3	mounted=0	unmounted=0	rows=907	us=31305
+reporter-4630305394	pageshape4-partial after-jump frame 4	mounted=0	unmounted=0	rows=907	us=32288
+reporter-4630305394	pageshape4-partial after-jump frame 5	mounted=0	unmounted=0	rows=907	us=31495
+reporter-4630305394	pageshape4-partial after-jump frame 6	mounted=0	unmounted=0	rows=907	us=31846
+reporter-4630305394	pageshape4-partial close	mounted=1	unmounted=30995	rows=0	us=90358
+reporter-4630305394	pageshape4 far-jump	mounted=9876	unmounted=8192	rows=285	us=1260530
+reporter-4630305394	pageshape4 after-jump frame 1	mounted=6528	unmounted=6528	rows=285	us=1044294
+reporter-4630305394	pageshape4 close	mounted=1	unmounted=10748	rows=0	us=60214

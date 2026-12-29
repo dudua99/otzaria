@@ -34,6 +34,7 @@ import 'package:otzaria/text_book/view/page_shape/simple_text_viewer.dart';
 import 'package:otzaria/text_book/view/reader_line/reader_line_render.dart';
 
 import 'package:otzaria/settings/engine/app_settings_store.dart';
+
 import '../test_helpers/memory_cache_provider.dart';
 import '../test_helpers/stub_navigation_bloc.dart';
 import '../test_helpers/stub_personal_notes_bloc.dart';
@@ -51,6 +52,7 @@ const _bottom = 'Tosafot';
 const _bottomRight = 'Ran';
 const _all = [_left, _right, _bottom, _bottomRight];
 const _lineCount = 4507;
+var _partial = false;
 
 List<String> _lines(String title) => [
   for (var i = 0; i < _lineCount; i++) '$title paragraph $i',
@@ -224,7 +226,10 @@ class _TextBookRepository extends TextBookRepository {
   final List<Link> _links;
 
   @override
-  Future<String> getBookContent(TextBook book) async => _content.join('\n');
+  Future<String> getBookContent(TextBook book) async {
+    if (_partial) return Completer<String>().future;
+    return _content.join('\n');
+  }
 
   @override
   Future<BookContentRange?> getBookContentRange(
@@ -233,7 +238,19 @@ class _TextBookRepository extends TextBookRepository {
     required int endLine,
     int? maxChars,
     bool budgetFromEnd = false,
-  }) async => null;
+  }) async {
+    if (!_partial) return null;
+    // רק החלון הראשון נטען; כל טווח אחר "בדרך" (כמו מחשב איטי).
+    if (startLine > 1500) return Completer<BookContentRange?>().future;
+    final start = startLine.clamp(0, 1500);
+    final end = endLine.clamp(start, 1500);
+    return BookContentRange(
+      startLine: start,
+      endLine: end,
+      totalLines: _lineCount,
+      lines: _content.sublist(start, end + 1),
+    );
+  }
 
   @override
   Future<bool> supportsContinuousReadingMode(TextBook book) async => false;
@@ -341,6 +358,7 @@ Future<void> _measure(
 
 void main() {
   setUpAll(() => Settings.init(cacheProvider: MemoryCacheProvider()));
+  tearDown(() => _partial = false);
   testWidgets('page shape + 4 commentators: far jump', (tester) async {
     final links = [
       for (var i = 1; i <= _lineCount; i++)
@@ -372,4 +390,57 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
   });
+  testWidgets('page shape + 4 commentators: far jump, main text partly loaded', (
+    tester,
+  ) async {
+    final links = [
+      for (var i = 1; i <= _lineCount; i++)
+        for (final t in _all) _link(i, t, i),
+    ];
+    _partial = true;
+    final (bloc, tab) = await pumpPageShape4(
+      tester,
+      initialIndex: 11,
+      links: links,
+    );
+    await _pumpUntil(
+      tester,
+      () =>
+          !(bloc.state as TextBookLoaded).linksLoading &&
+          (bloc.state as TextBookLoaded).links.isNotEmpty,
+    );
+    await _pumpFor(tester);
+    await _pumpFor(tester);
+    // ignore: avoid_print
+    print(
+      'HB\tpageshape4 settled\trows=${_rows()}\telements=${_elements().length}',
+    );
+    await _measure(tester, 'pageshape4-partial far-jump', () {
+      unawaited(tab.lines.jumpToLine(3900));
+    });
+    for (var i = 0; i < 6; i++) {
+      await _measure(
+        tester,
+        'pageshape4-partial after-jump frame ${i + 1}',
+        () async {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 30)),
+          );
+        },
+      );
+    }
+    await _pumpFor(tester);
+    await _measure(tester, 'pageshape4-partial close', () async {
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  });
+}
+
+Future<void> _pumpFor(WidgetTester tester) async {
+  for (var i = 0; i < 20; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+  }
 }
