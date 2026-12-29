@@ -14,6 +14,7 @@ import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
 import 'package:otzaria/navigation/bloc/navigation_event.dart';
 import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_bloc.dart';
+import 'package:otzaria/plugins/bloc/plugin_system_event.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/plugins/models/plugin_manifest.dart';
@@ -120,6 +121,9 @@ void main() {
     ).createTemp('qa8442-');
     final fixture = PerfFixture(Directory(p.join(temp.path, 'app')));
     await fixture.prepare(preparationOnly: true);
+    final context = await startInstalledProbeApp(tester);
+    final tabs = context.read<TabsBloc>();
+    final plugins = context.read<PluginSystemBloc>();
     final dir = await Directory(p.join(temp.path, 'plugin')).create();
     await File(p.join(dir.path, 'index.html')).writeAsString(_html);
     final manifest = PluginManifest.fromJson({
@@ -151,9 +155,7 @@ void main() {
       {'reader.context_menu': true},
     );
 
-    final context = await startInstalledProbeApp(tester);
-    final tabs = context.read<TabsBloc>();
-    final plugins = context.read<PluginSystemBloc>();
+    plugins.add(LoadPlugins());
     await waitFor(
       () => switch (plugins.state) {
         PluginSystemLoaded(:final plugins) => plugins.any(
