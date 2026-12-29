@@ -12,3 +12,4 @@ done so far:
 next: continue extractions on wip/fix-split29c (one commit per new file), then the mandatory proofs of notes/round29.md (split_check.py, git grep counts, analyze/format/ui_lint, full flutter test branch vs dev in shards, Xvfb start), TABLE.tsv, prbody/split29c-fix.
 paused: 2026-12-29T12:35:14Z run time budget of worker 99-U9 ends; no long job running. Takeover welcome.
 resumed: 2026-12-29T12:35:28Z same worker 99-U9 continues on wip/fix-split29c (validator: code scanning section) until ~13:40Z
+heartbeat: 2026-12-29T12:41:25Z wip/fix-split29c @ a73038137: +comment stripper (2817ba134) +design compliance; test/plugins/services +2366 ~12 pass
