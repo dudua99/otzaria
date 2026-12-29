@@ -12,3 +12,4 @@ progress 2026-12-29T22:19:20Z: final branch fix/report-target-in-menu-previews-8
 running: related 168 test files branch vs base (/tmp/w/run.sh, list = tests importing touched lib files)
 next: counts -> push branch -> prbody
 heartbeat: 2026-12-29T22:29:13Z (loop, related suites running: /tmp/w/run.sh)
+heartbeat: 2026-12-29T22:44:15Z (loop, related suites running: /tmp/w/run.sh)
