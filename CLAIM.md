@@ -12,3 +12,18 @@ done so far:
 - library_update_repository.dart: 4 move-only extractions (progress, delta result, exceptions, service interface); old file imports+exports them; a fixup! commit restores one line the formatter (run before pub get, so without the repo's trailing_commas config) had joined -> squash it into commit 1 when building refactor/split-b-2912 (GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash upstream/dev)
 - split_check.py upstream/dev HEAD: MISSING 0, names 18->18, RESULT OK
 next: the big class bodies (LibraryUpdateRepository ~2200 lines, EmptyLibraryBloc ~2500, SemanticSearchRepository ~2300, already has 2 parts) need part files + private extensions; then proofs 2-6 (ref counts, analyze, full flutter test branch+base, Xvfb start)
+
+## 2026-12-29T12:35:39Z
+interrupted: run time budget (3h) reached by worker 99-U1; free to take over now.
+wip: wip/fix-split29b 84847baf7 (5 commits over dev 26b643ca2: 4 move-only extractions + 1 fixup! to autosquash into the first)
+done so far:
+- library_update_repository.dart 2568 -> 2354: library_update_progress.dart (59), library_delta_apply_result.dart (70), library_update_exceptions.dart (69), library_update_service.dart (30); old file imports + re-exports them, so no caller changed
+- split_check.py upstream/dev HEAD: MISSING code 0, ADDED code 0, names 18->18, RESULT OK
+- flutter analyze lib/library_update test/library_update: clean; dart format clean (run pub get in the worktree FIRST, otherwise the trailing_commas config is not read and the formatter joins untouched calls)
+- flutter test -j 4 test/library_update: branch 797 pass/4 skip/4 fail = dev 26b643ca2 797/4/4 (same 4: library_update_repository_test SQLITE_READONLY x2 + blocked folder x2, they fail only as root)
+- no open PR (55 listed 29.12) touches the 3 files; ui_lint baseline has no entry for them
+- full base suite: not finished (killed at 9 min, +4405 ~35 -5 at that point) - re-run in shards
+next:
+1. maybe merge the 4 small files into fewer (owner target 300-800 lines; they are 30-70 each) - decide
+2. the class bodies: LibraryUpdateRepository (~2200 lines), EmptyLibraryBloc (2716, bloc ~2500 + public DatabaseReleaseAsset/UnsupportedDbSchemaException at the end), SemanticSearchRepository (2442, already has part files semantic_keyed_update/semantic_mirror_update) -> part files with private extensions by subject
+3. proofs 2-6 of round29 split rules, TABLE.tsv, VERDICT; build refactor/split-b-2912 with GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash upstream/dev
