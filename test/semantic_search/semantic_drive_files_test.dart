@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
 
@@ -20,12 +19,14 @@ Future<void> _stuckHasher((SendPort, String) args) async {
   await ReceivePort().first;
 }
 
+/// קריאה חוסמת אמיתית: פתיחת ה-FIFO [_gate] לקריאה חוזרת רק כשהבדיקה פותחת
+/// אותו לכתיבה, ולא אחרי זמן קבוע שראנר עמוס עלול לעבור.
 Future<void> _blockingHasher((SendPort, String) args) async {
-  final sleep = DynamicLibrary.process()
-      .lookupFunction<Uint32 Function(Uint32), int Function(int)>('sleep');
   args.$1.send(0);
-  sleep(2);
+  File(_gate(args.$2)).openSync().closeSync();
 }
+
+String _gate(String path) => p.join(p.dirname(path), 'gate');
 
 /// ה-isolate מסתיים בלי לדווח כלום.
 Future<void> _silentHasher((SendPort, String) args) async {}
@@ -257,6 +258,7 @@ void main() {
     });
 
     test('ביטול אינו משחרר כונן לפני שקריאה חוסמת באמת חזרה', () async {
+      expect(Process.runSync('mkfifo', [_gate(path())]).exitCode, 0);
       final monitor = MirrorReadMonitor();
       final cancel = SemanticCancelHandle();
       final running = Completer<void>();
@@ -276,6 +278,8 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 1600));
       final pendingRead = monitor.pendingSourceReads();
       expect(pendingRead, isNotNull);
+      // הכונן חוזר: הקריאה החוסמת מסתיימת.
+      await (await File(_gate(path())).open(mode: FileMode.writeOnly)).close();
       await pendingRead;
       expect(monitor.pendingSourceReads(), isNull);
     }, skip: Platform.isWindows);
