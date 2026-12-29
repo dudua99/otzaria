@@ -4,3 +4,4 @@ wip: wip/fix-perf29-find (none yet)
 next: read NOTES.md, set up library v44 + harness
 2026-12-29T20:55:13Z progress: wip/fix-perf29-find ab115e46f (perf29-find/NOTES.md). alias bigram mask: identical results, -4.1% findRefs (A/B), -7.6% rambam. below 20%.
 next: decide: title-scan index (base work 70%) or report PARTIAL
+2026-12-29T20:56:37Z heartbeat: building linux profile with lib/main_bench.dart (wip) in /home/user/perf for AOT attribution
