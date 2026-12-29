@@ -9,3 +9,6 @@ done so far (on top of split29e 3ca0ce70bf):
 - analyze clean, test/utils/file 1427 pass/42 skip
 next: epub_to_otzaria.dart map; then proofs (split_check, name counts, full suite shards, Xvfb, TABLE, VERDICT)
 heartbeat: 2026-12-29T19:44:26Z
+- epub: 7f? epub_package.dart (EpubArchiveFiles, decodeEpubBytes, normalizeEpubPath, epubDirOf, resolveEpubHref, epubElementsByLocal, findEpubOpfPath, EpubManifestItem, parseEpubManifest, parseEpubSpine), epub_image_resolver.dart (EpubImageResolver), e1319a9a9 epubAttr/hasEpubType -> epub_package.dart, 82bdecdde epub_toc.dart (EpubTocRef, parseEpubTocEntries); epub 1133->756
+next: html_to_otzaria.dart 1699 (block style/css, lists, tables); then proofs
+heartbeat: 2026-12-29T19:53:10Z
