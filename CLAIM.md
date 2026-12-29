@@ -8,3 +8,6 @@ done so far:
 - fix: reportActionForLink threaded into paragraph links / commentators / sibling / target-line / PDF links previews
 next: base run of the test (expect fail), related suites branch vs base, ui_lint, flutter analyze, merge-tree vs open PRs, prbody
 heartbeat: 2026-12-29T22:10:37Z
+progress 2026-12-29T22:19:20Z: final branch fix/report-target-in-menu-previews-8494 @ 033eae2f7 (local; tree = wip a3a9f53c5d3cccb4f78c2dcf4cb63924e3f21af0). PDF dropped (conflict #3036). merge-tree vs 71 open PRs: no new conflict. analyze clean, ui_lint 0 new. dev: test fails (compile + runtime probe).
+running: related 168 test files branch vs base (/tmp/w/run.sh, list = tests importing touched lib files)
+next: counts -> push branch -> prbody
