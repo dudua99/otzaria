@@ -1,0 +1,22 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+built 3000 books, 900000 lines in 266s
+order	category	row	find_us	rows_at_0_ms	rows_at_row_ms	check	pages_before	pages_before_ms	filter_first_page_ms	engine_scan_ms
+generation	cat2	600/450000	122	39.8	1.2	ok	12	11.8	22.4	-
+generation	cat15	4650/450000	15	0.9	0.8	ok	93	75.1	18.2	-
+generation	cat30	11550/450000	24	0.7	0.6	ok	231	132.7	14.5	-
+# generation: search 4.7 ms, 450000 rows, 3000 books
+catalog	cat2	15000/450000	10	1.2	0.8	ok	300	149.0	9.3	-
+catalog	cat15	210000/450000	109	1.3	0.5	ok	4200	1846.8	6.9	-
+catalog	cat30	435000/450000	147	0.4	0.4	ok	8700	3539.7	6.5	-
+# catalog: search 1.2 ms, 450000 rows, 3000 books
+relevance	cat2	15000/450000	3	1.0	0.5	ok	300	132.5	6.1	187.7
+relevance	cat15	210000/450000	1	0.8	0.4	ok	4200	1641.3	6.5	163.0
+relevance	cat30	435000/450000	1	0.9	0.4	ok	8700	3437.7	6.0	205.2
+# relevance: search 0.6 ms, 450000 rows, 3000 books
+
+real	4m46.233s
+user	2m44.923s
+sys	2m6.890s
