@@ -1154,6 +1154,10 @@ class BookTitleIndex {
   final _ExtraBooksMatcher? _extraBooks;
   final bool Function(BookCacheEntry)? _isMishnahTractate;
 
+  /// בדיקות בלבד: מספר הכינויים שצורותיהם הושוו לשאילתה כמחרוזות.
+  @visibleForTesting
+  static int debugAliasTermChecks = 0;
+
   static List<String>? _noAcronyms(int bookId) => null;
   static AcronymCandidateBooks? _noAcronymFilter(String normalizedQuery) =>
       null;
@@ -1557,6 +1561,7 @@ class BookTitleIndex {
         Set<String>? titleTokens;
         final queries = scan.acronymQueries;
         for (var i = 0; i < normalizedAcronyms.length; i++) {
+          debugAliasTermChecks++;
           final a = normalizedAcronyms[i];
           final direct = matchAcronyms.direct[i];
           final relaxed = matchAcronyms.relaxed[i];
@@ -1741,25 +1746,35 @@ class BookTitleIndex {
     final acronyms = _aliasesOf(bookId);
     if (acronyms == null) return null;
     final forms = _matchAcronymsFor(bookId, acronyms);
+    bool mayEqual(int i) {
+      debugAliasTermChecks++;
+      return true;
+    }
+
     final literalCount = _acronymsOf(bookId)?.length ?? 0;
     for (var i = 0; i < forms.direct.length; i++) {
-      if (queries.direct.contains(forms.direct[i])) {
+      if (mayEqual(i) && queries.direct.contains(forms.direct[i])) {
         // כינוי נגזר — באותה שכבת גיבוי של השמטת מילת קישור.
         return i < literalCount
             ? _ExactAcronymMatch.direct
             : _ExactAcronymMatch.relaxed;
       }
     }
-    if (forms.relaxed.any(queries.relaxed.contains)) {
-      return _ExactAcronymMatch.relaxed;
+    for (var i = 0; i < forms.relaxed.length; i++) {
+      if (mayEqual(i) && queries.relaxed.contains(forms.relaxed[i])) {
+        return _ExactAcronymMatch.relaxed;
+      }
     }
     if (identical(forms.tractate, forms.relaxed) &&
         identical(queries.tractate, queries.relaxed)) {
       return null;
     }
-    return forms.tractate.any(queries.tractate.contains)
-        ? _ExactAcronymMatch.tractate
-        : null;
+    for (var i = 0; i < forms.tractate.length; i++) {
+      if (mayEqual(i) && queries.tractate.contains(forms.tractate[i])) {
+        return _ExactAcronymMatch.tractate;
+      }
+    }
+    return null;
   }
 
   _AcronymForms _matchAcronymsFor(int bookId, List<String> acronyms) {
