@@ -424,3 +424,5 @@ test/find_ref/find_ref_bloc_test.dart | kept | T1 29.12 diff read (#8308, +1): p
 test/find_ref/find_ref_toc_batch_worker_test.dart | kept | T1 29.12 diff read (#8308, +1): getSoleTocLocation through the isolate — exact reference/segment/locationTokens, null without a target, amud-mark fallback to 'ספר 2 פרק ב' (the only isolate-path test of soleTocLocation).
 Green: the 3 files 49/49.
 T1 29.12: no commits (all kept).
+
+CLAIM T1 29.12 06:50Z: test/audit-ta13c conflicts with upstream/dev cfbd210aa (find_ref_tractate_initials_tail_test.dart, changed by #8298) — merging dev into it now.
