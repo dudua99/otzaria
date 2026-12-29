@@ -1,7 +1,8 @@
+# **STOP, NO NEW WORK (owner, 29.12.2026 08:30, usage limit + account change):** do not claim anything new: no queue row, no QA of READY results, no takeover. Finish only the unit you already hold; if it needs more than about 20 minutes, push it to `wip/K`, write `interrupted: owner stop` plus `next:` in CLAIM.md and stop. This holds until the line is removed by the coordinator.
 # 27.12 11:34 IL: #8213 is merged. dev = e34af2750: the search engine is now otzaria_search (SeforimSearchEngine). New branches start from the new dev; old branches: merge-tree against it before READY.
 re8307 qa (29.12 branch fix/pdf-back-touch-targets-re8307 @ 5ce5ea96a, NOT by the session that wrote it, QA.md. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/re8307-qa. No PR, no comments.)
 8138c fix (29.12 small, ready branch. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/8138c-fix. No PR, no comments.)
-re8253c fix (29.12 closed PR #8253, measure again. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/re8253c-fix. No PR, no comments.)
+WAIT-RESUME(owner stop 29.12) re8253c fix (29.12 closed PR #8253, measure again. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/re8253c-fix. No PR, no comments.)
 flaky29b bug (29.12 three flaky tests, data is there. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/flaky29b-fix. No PR, no comments.)
 lib8399 library (29.12 Gra on OC has no anchors. Read notes/new29b.md top + its section fully, then FIX.md. Result prbody/lib8399-fix. No PR, no comments.)
 8411 qa (29.12 own queries, other than those of the author. Independent QA of prbody/8411-fix per QA.md, branch fix/find-ref-mishna-gemara-word-8411 @ 22ab8582a; NOT by the session that wrote it. Result prbody/8411-qa with VERDICT.md + full BODY.md. No PR, no comments.)
