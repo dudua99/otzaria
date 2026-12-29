@@ -43,6 +43,7 @@ Future<void> main() async {
     WidgetTester tester, {
     required int openLine,
     int hits = 3000,
+    bool simpleSearch = false,
   }) async {
     final repository = _BookHitsRepository(hits);
     final textBookBloc = StubTextBookBloc(_loadedState(openLine));
@@ -67,12 +68,15 @@ Future<void> main() async {
           ],
           child: Scaffold(
             body: TextBookSearchView(
-              contentLoader: () async => const ['שורה א'],
+              // חיפוש פשוט (בלי מרווח) סורק את שורות הספר ב-worker.
+              contentLoader: () async => [
+                for (var i = 0; i < hits; i++) 'שורה $i ידע תדע זרעך',
+              ],
               lines: LineScrollController(),
               focusNode: focusNode,
               closeLeftPaneCallback: () {},
               initialQuery: 'תדע זרעך',
-              initialSearchDistance: 2,
+              initialSearchDistance: simpleSearch ? 0 : 2,
               searchRepository: repository,
             ),
           ),
@@ -80,7 +84,7 @@ Future<void> main() async {
       ),
     );
     await tester.pump();
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < (simpleSearch ? 30 : 8); i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );
@@ -130,7 +134,55 @@ Future<void> main() async {
     },
     skip: !engineReady,
   );
+
+  group('חיפוש פשוט — סריקת שורות הספר', () {
+    testWidgets(
+      'המקום הפתוח אחרי 1000 ההופעות הראשונות — ההופעה שבו ברשימה',
+      (tester) async {
+        await pumpAt(tester, openLine: 2500, simpleSearch: true);
+
+        expect(_snippet('שורה 2500 ידע'), findsOneWidget);
+        expect(_snippet('שורה 0 ידע'), findsNothing);
+        expect(
+          find.text('מוצגות 1000 התוצאות שסביב המקום הפתוח'),
+          findsOneWidget,
+        );
+      },
+      skip: !engineReady,
+    );
+
+    testWidgets(
+      'המקום הפתוח בסוף הספר — 1000 ההופעות האחרונות, עד האחרונה',
+      (tester) async {
+        await pumpAt(tester, openLine: 2990, simpleSearch: true);
+
+        expect(_snippet('שורה 2990 ידע'), findsOneWidget);
+        expect(_snippet('שורה 1999 ידע'), findsNothing);
+        expect(
+          find.text('מוצגות 1000 התוצאות שסביב המקום הפתוח'),
+          findsOneWidget,
+        );
+      },
+      skip: !engineReady,
+    );
+
+    testWidgets(
+      'המקום הפתוח בתחילת הספר — 1000 הראשונות',
+      (tester) async {
+        await pumpAt(tester, openLine: 100, simpleSearch: true);
+
+        expect(_snippet('שורה 100 ידע'), findsOneWidget);
+        expect(find.text('מוצגות 1000 התוצאות הראשונות'), findsOneWidget);
+      },
+      skip: !engineReady,
+    );
+  });
 }
+
+/// שורת תוצאה שה-snippet שלה (טקסט מודגש) מכיל את [text].
+Finder _snippet(String text) => find.byWidgetPredicate(
+  (widget) => widget is RichText && widget.text.toPlainText().contains(text),
+);
 
 /// ספר שבו הופעה אחת בכל שורה, 0 עד [hits]-1, בסדר הספר — כמו המנוע.
 class _BookHitsRepository extends SearchRepository {

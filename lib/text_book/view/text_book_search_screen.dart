@@ -398,6 +398,8 @@ class TextBookSearchViewState extends State<TextBookSearchView>
     int requestId,
   ) async {
     var truncated = false;
+    var aroundOpenPlace = false;
+    final visible = context.read<TextBookBloc>().state;
     final List<TextSearchResult> effectiveResults;
     try {
       effectiveResults = widget.simpleSearchRunner != null
@@ -410,6 +412,10 @@ class TextBookSearchViewState extends State<TextBookSearchView>
                   ? null
                   : (start: section.start, end: section.end),
               onTruncated: (t) => truncated = t,
+              anchorLine: visible is TextBookLoaded
+                  ? visible.visibleIndices.firstOrNull
+                  : null,
+              onSkippedBefore: (skipped) => aroundOpenPlace = skipped,
               isCurrent: () => mounted && requestId == _activeSearchRequestId,
             );
     } catch (e) {
@@ -420,7 +426,11 @@ class TextBookSearchViewState extends State<TextBookSearchView>
       return;
     }
     if (mounted && requestId == _activeSearchRequestId) {
-      _applySearchResults(effectiveResults, truncated: truncated);
+      _applySearchResults(
+        effectiveResults,
+        truncated: truncated,
+        aroundOpenPlace: aroundOpenPlace,
+      );
     }
   }
 
