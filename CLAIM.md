@@ -11,3 +11,8 @@ done so far:
 - split_check: names 11->11, MISSING 2 = maxScale qualified as TalmudDafPagerState.maxScale (needed in extension).
 next: proofs: grep counts, flutter analyze, ui_lint, full flutter test branch vs base (shards), Xvfb run.
 heartbeat: 2026-12-29T12:42:29Z (loop, full flutter test running: branch then base, logs /tmp/t-*.log)
+progress 2026-12-29T12:46:49Z:
+- proof 2 grep counts OK; token check equal.
+- proof 5: tzurat_hadaf_probe on Linux/Xvfb with writeTestDb fixed-page DB (8 pages): open/flip/zoom/pan, 0 FLUTTER ERROR.
+- running full flutter test branch (/tmp/t-branch.json), then base (/home/user/base).
+next: main app Xvfb start, flutter analyze, ui_lint, base suite, compare, prbody.
