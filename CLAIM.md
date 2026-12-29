@@ -623,3 +623,6 @@ test/empty_library/empty_library_bloc_test.dart | kept | T1 29.12 diff read on d
 test/empty_library/library_space_estimate_test.dart | kept | T1 29.12 diff read (#8293): additionalDownloadSpace call gets downloader + url (new required params); assertions unchanged.
 test/library_update/library_update_repository_test.dart | kept | T1 29.12 diff read (#8293): applyFullDownload split case now uses fullDbPartsExtractor (fullDbExtractor → fail()), exact part basenames, no joined .zst beside the parts, real decompressPartsForTest — DB version 2 + marker exact.
 T1 29.12: no commits (all kept).
+
+## RUN T3 29.12 04:20Z (helping) — upstream/dev 3cdceaebb → 113769dc5 (#8317)
+CLAIM T3 29.12 04:35Z: test/data_providers/link_range_queries_regression_test.dart (+90 from #8317) — auditing now. Any change → NEW group test/audit-ta9e.
