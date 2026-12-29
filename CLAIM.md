@@ -1,3 +1,10 @@
 claim: fix-8405 by worker 00-E at 2026-12-29T05:47:26Z
 instructions: FIX.md + notes/new29b.md section 8405 (+ notes/new29.md top)
 what: in-book search shows only first 1000 results; reproduce on v44, find why 1000, smallest design (lazy pages / window around position)
+
+heartbeat 2026-12-29T05:54:39Z
+done so far:
+- root: engine in-book request (catalogue order = line order) limit kInBookEngineFetchLimit=1001, display cap kInBookResultsShown=1000 (lib/search/in_book_search_settings.dart:344, 308e1f6aa/defe0c888); local worker cap _maxSearchResults=1000 (section_search_utils.dart:20, mosh-dvd a0efa8f1f 2026-02-07)
+- v44 db from release v44-20261218123905 (seforim-schema7.db.zst.part-000/001) -> /root/eng99lib/library/seforim.db; Beit Yosef = book id 3900, 38714 lines
+- building index with wip/fix-load-newsearch test/nsprobe/build_index_test.dart (needs apt libgtk-3-dev clang cmake ninja-build)
+next: measure engine time/memory for all hits of "רשב\"א" in Beit Yosef (limit 0 vs 1001), then decide: all hits vs window around position
