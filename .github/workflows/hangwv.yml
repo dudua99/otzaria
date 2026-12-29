@@ -1,0 +1,19 @@
+name: tmp hang-webview warp
+on: push
+jobs:
+  m:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $vcvars = Join-Path $vs 'VC/Auxiliary/Build/vcvars64.bat'
+          cmd /c "call `"$vcvars`" >nul && cl /nologo /std:c++20 /EHsc /permissive- /DNOMINMAX m\warpstall.cpp /link d3d11.lib dxgi.lib windowsapp.lib CoreMessaging.lib user32.lib"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\warpstall.exe
+          exit $LASTEXITCODE
