@@ -17,3 +17,4 @@ heartbeat: 2026-12-29T23:27:51Z
 done so far: smoke run (Xvfb, worktree /tmp/w/join @ 18507b5e1): 0 FLUTTER ERROR across calendar, shamor zachor, 2 dictionaries, ברכות fixed+regular, שמות, settings, search. No new package imported in lib. TABLE.tsv built (60 rows, new SHAs).
 running: full suites (branch + dev) ~1/3 done.
 next: compare failures, push prbody/split29join-fix.
+heartbeat: 2026-12-29T23:33:47Z (loop, full suite running)
