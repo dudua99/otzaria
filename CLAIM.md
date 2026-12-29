@@ -17,3 +17,8 @@ heartbeat: 2026-12-29T16:34:00Z
 FIX: branch wip/fix-hang-sem-fix (= fix/dialog-rebuilds-background-tabs-8418 local) fb1dffc4b test (fails on dev: 3984 background rebuilds), 7cbdd580e fix (RouteStatusAnchor in content_covered.dart; ReadingScreen._cachedTabView wraps each tab). 10 tabs: open dialog rebuild 7212 -> 572, background 6003 -> 27 (framework TapRegion only).
 running: flutter test -j 2 test/tabs test/navigation test/text_book test/pdf_book test/widgets on branch (/tmp/suite_branch.log), then same on dev
 next: dev suite, analyze/format/ui_lint, merge-tree vs open PRs (#7417 touches reading_screen.dart), write prbody/hang-sem-fix (Refs #8418 #8375 #5498 #8285 — not proven to be the whole 13s)
+heartbeat: 2026-12-29T17:10:15Z
+branch pushed: fix/dialog-rebuilds-background-tabs-8418 @ 7cbdd580e
+branch suite: 9873 passed, 1 skipped, 1 failed (navigation_repository_test 'מסד שאינו קריא' = chmod as root)
+running: same suite on dev (/tmp/suite_dev.log)
+next: push prbody/hang-sem-fix (draft body ready)
