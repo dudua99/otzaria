@@ -1,0 +1,16 @@
+# 29.12, third list: new issues 8449 8451 8453 8454 8455 (threads in notes/in/<N>.md). Public file: no private report data.
+Same rules as notes/new29.md. One problem = one branch. No PR, no comments. Result prbody/<K>-fix with VERDICT.md (READY / NOT READY / NO BUG + evidence) + complete BODY.md (hebrew, factual).
+The triage text in the threads was written by a bot: a lead, not proof. Check on upstream/dev AND say whether 0.9.98.3 behaves the same.
+
+## scope8451 (#8451: "ספרי יסוד" + תנ"ך still searches the commentators)
+Reproduce on the real v44: list exactly which books are in scope for each foundational group (תנ"ך, משנה, בבלי, ירושלמי, ...), compare FoundationalBookClassifier (path) with BookFacetMetadataCache.baseBookIds (book.isBaseBook) and with the group they are shown under. Which books enter that are not the text itself, and through which source? Also the combination of the group with a category chosen in the tree (AND / OR). Real bug → failing test, history (git log -S), small root fix, before/after table of books per group. Only a wish to separate source and commentary (#8366) → NO BUG with the evidence. No new setting.
+
+## shot8453 (#8453: "צלם מסך" in the report bar closes open lists before the shot)
+app_report_recording_overlay.dart, app.dart, app_report_capture_coordinator.dart. Failing widget test first, with the real overlay: an open menu of each kind the app uses (MenuAnchor / TapRegion, PopupMenuButton / showMenu = modal route, search autocomplete overlay, context menu), press the button → the captured frame must contain the open list. Note that a modal barrier may swallow the first click, so check that the button is reachable at all. Small fix, no new setting, no change for the video recording. Images: compare pixels by code, never open them.
+
+## font8449 (#8449: letters with nikud "jump" in Guttman-Soncino, fine in Word)
+The font is commercial: do not download or commit it. Work from the code: what does the reader do to a system font that Word does not (our OpenType shaper fork, fallback per letter, height / strut, splitting a word into spans, synthetic weight)? Build a small test font (fontTools, own glyphs) with old-style Hebrew nikud: (a) no GPOS mark, (b) presentation forms FB1D-FB4E only, (c) marks with an advance width, and see in which case a letter moves up/down, on plain Flutter against our path. Same as plain Flutter → NOT OURS + minimal repro and the upstream issue if one exists (search first). Ours → failing test + fix.
+
+## lib29c (SeforimLibrary: #8454 and #8455, two separate answers and branches)
+- #8454: book 3259 "רש"ר הירש על התורה" has 12 lines in v44 (checked). Find the origin (sourceId 1), whether the source itself holds only these lines, and how many other books are such stubs (few lines although the text they explain is long): list them. Policy question for the maintainers = write options, do not remove books. #7863 (no permission for the text) was closed as not planned.
+- #8455: Shach against Taz on Yoreh Deah: (1) the title "סימן צח" is a link in one and not in the other, (2) a title line for every ס"ק, (3) the place of "[סעיף א]". For each: from the source text or from our generator? (1) looks like a gap of the link step (#6296): if it is ours → failing test + fix + count over all books that gain a link. (2)+(3): only describe, no change.

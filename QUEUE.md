@@ -1,6 +1,13 @@
 # 27.12 11:34 IL: #8213 is merged. dev = e34af2750: the search engine is now otzaria_search (SeforimSearchEngine). New branches start from the new dev; old branches: merge-tree against it before READY.
 8437r fix (29.12 TOP, a maintainer waits: false matches in our open PR #8437, רא"ש ר"ה. Read notes/8437r.md fully, then FIX.md. Result prbody/8437r-fix. No PR, no comments.)
 8442b fix (29.12 second round of Ctrl+Tab after a plugin tab: QA proved from the engine source that lifecycleState is inactive on real Windows exactly in the bug scenario, so the fix does nothing there. Read prbody/8442-qa VERDICT.md + notes/8442-input.md + notes/round29.md section 8442, then FIX.md. Decide by the Win32 foreground window (GetForegroundWindow root == our window), as in plugin_webview_focus.dart; test the real engine order: unfocused, then inactive, then back to the book. PROVE it on a real Windows: a temporary workflow on windows-2025 in a tmp/* fork branch with a time limit, that sends real WM_KILLFOCUS by focusing a child window; delete the branch at the end. Continue fix/ctrl-tab-focus-after-plugin-8442 @ bb69255a2. Result prbody/8442b-fix. No PR, no comments.)
+scope8451 bug (29.12 #8451. Read notes/new29c.md top + its section fully, then FIX.md. Result prbody/scope8451-fix. No PR, no comments.)
+shot8453 bug (29.12 #8453. Read notes/new29c.md top + its section fully, then FIX.md. Result prbody/shot8453-fix. No PR, no comments.)
+lib29c library (29.12 #8454 + #8455. Read notes/new29c.md top + its section fully, then FIX.md. Result prbody/lib29c-fix. No PR, no comments.)
+font8449 scout (29.12 #8449. Read notes/new29c.md top + its section fully, then FIX.md. Result prbody/font8449-fix. No PR, no comments.)
+WAIT-REPORTER(needs_human: how does it fail, empty tab or error?) 8448 bug (29.12 hebrewbooks plugin does not open)
+COVERED(needs the decision of #7874) 8450 feature (29.12 restore position in search results)
+DONE(the library screen with this button was removed in dev by 5acf9a271; only unreleased/old builds have it) 8452 bug (29.12 up button in the root folder)
 DONE(PR #8459) 8411c qa (29.12 independent QA of the second round of #8411. Read notes/round29.md section 8411c fully, then QA.md. Result prbody/8411c-qa. No PR, no comments.)
 DONE(NOT READY -> 8442b) 8442 bug (29.12 Ctrl+Tab stuck after a plugin tab. Read notes/round29.md section 8442 + notes/8442-input.md, then FIX.md. Result prbody/8442-fix. No PR, no comments.)
 WAIT-REPORTER(not reproduced, v44 links are complete) 8443 scout (29.12 Tosafot missing in the commentators tab, Chullin 112a. Read notes/round29.md section 8443 + notes/8443-input.md, then FIX.md. Result prbody/8443-fix. No PR, no comments.)
