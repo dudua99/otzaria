@@ -1,0 +1,94 @@
+[36;1mWrite-Host "outcomes branch=success dev=success"[0m
+===== branch
+P8442R tabs=3 pluginIndex=2 titles=[מדידה קצרה, מדידה בינונית, תוסף]
+P8442R cycle=1 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=1 js={"keys":["Alt/|cfalse|sfalse|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpad1"],"bridge":true,"active":"BODY"} flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shi
+P8442R cycle=1 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=1 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Alt/|cfalse|sfalse|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl
+P8442R cycle=1 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=1 RESULT second switch worked (2 -> 1 -> 0)
+P8442R cycle=2 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=2 js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpa
+P8442R cycle=2 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=2 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","T
+P8442R cycle=2 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=2 RESULT second switch worked (2 -> 1 -> 0)
+P8442R cycle=3 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=3 js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpa
+P8442R cycle=3 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=3 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","T
+P8442R cycle=3 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=3 RESULT second switch worked (2 -> 1 -> 0)
+P8442R cycle=4 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=4 js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpa
+P8442R cycle=4 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=4 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","T
+P8442R cycle=4 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=4 RESULT second switch worked (2 -> 1 -> 0)
+P8442R cycle=5 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=5 js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpa
+P8442R cycle=5 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=5 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","T
+P8442R cycle=5 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=5 RESULT second switch worked (2 -> 1 -> 0)
+P8442R SUMMARY click-scenario stuck=0 of 5
+P8442R kb cycle=1 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R kb cycle=2 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R kb cycle=3 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R kb cycle=4 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R kb cycle=5 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R SUMMARY keyboard-scenario stuck=0 of 5
+P8442R fast cycle=1 tabs=0->2->1->0 focusBackMs=100 OK
+P8442R fast cycle=2 tabs=0->2->1->0 focusBackMs=94 OK
+P8442R fast cycle=3 tabs=0->2->1->0 focusBackMs=102 OK
+P8442R fast cycle=4 tabs=0->2->1->0 focusBackMs=93 OK
+P8442R fast cycle=5 tabs=0->2->1->0 focusBackMs=99 OK
+P8442R SUMMARY fast-scenario stuck=0 of 5
+🎉 1 test passed.
+===== dev
+P8442R tabs=3 pluginIndex=2 titles=[מדידה קצרה, מדידה בינונית, תוסף]
+P8442R cycle=1 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=1 js={"keys":["Alt/|cfalse|sfalse|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpad1"],"bridge":true,"active":"BODY"} flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shi
+P8442R cycle=1 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=1 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Alt/|cfalse|sfalse|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl
+P8442R cycle=1 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=1 RESULT second switch worked (2 -> 1 -> 0)
+P8442R cycle=2 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=2 js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpa
+P8442R cycle=2 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=2 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","T
+P8442R cycle=2 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=2 RESULT second switch worked (2 -> 1 -> 0)
+P8442R cycle=3 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=3 js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpa
+P8442R cycle=3 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=3 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","T
+P8442R cycle=3 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=3 RESULT second switch worked (2 -> 1 -> 0)
+P8442R cycle=4 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=4 js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpa
+P8442R cycle=4 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=4 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","T
+P8442R cycle=4 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=4 RESULT second switch worked (2 -> 1 -> 0)
+P8442R cycle=5 after click: current=2 focus=Chrome_WidgetWin_0 focusIsView=false foregroundOurs=true lifecycle=AppLifecycleState.inactive
+P8442R cycle=5 js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undefined/Tab","fixed:ctrl+shift+tab/undefined/Tab","fixed:ctrl+1/undefined/Digit1,Numpa
+P8442R cycle=5 after 1st: current=1 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=5 after2 flutterKeys=[KeyDownEvent:Control Left, KeyDownEvent:Shift Left, KeyDownEvent:Tab, KeyUpEvent:Tab, KeyUpEvent:Shift Left, KeyUpEvent:Control Left] js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","T
+P8442R cycle=5 after 2nd: current=0 focus=FLUTTERVIEW focusIsView=true lifecycle=AppLifecycleState.resumed
+P8442R cycle=5 RESULT second switch worked (2 -> 1 -> 0)
+P8442R SUMMARY click-scenario stuck=0 of 5
+P8442R kb cycle=1 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R kb cycle=2 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R kb cycle=3 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R kb cycle=4 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R kb cycle=5 tabs=0->2->1->0 focus=[Chrome_WidgetWin_0/6, FLUTTERVIEW*/6, FLUTTERVIEW*/6] OK js={"keys":["Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse","Control/ControlLeft|ctrue|sfalse|ttrue|pfalse","Shift/ShiftLeft|ctrue|strue|ttrue|pfalse","Tab/Tab|ctrue|strue|ttrue|pfalse"],"n":26,"fixed":["fixed:ctrl+tab/undef
+P8442R SUMMARY keyboard-scenario stuck=0 of 5
+P8442R fast cycle=1 tabs=0->2->1->0 focusBackMs=119 OK
+P8442R fast cycle=2 tabs=0->2->1->0 focusBackMs=116 OK
+P8442R fast cycle=3 tabs=0->2->1->0 focusBackMs=98 OK
+P8442R fast cycle=4 tabs=0->2->1->0 focusBackMs=117 OK
+P8442R fast cycle=5 tabs=0->2->1->0 focusBackMs=113 OK
+P8442R SUMMARY fast-scenario stuck=0 of 5
+🎉 1 test passed.
+outcomes branch=success dev=success
