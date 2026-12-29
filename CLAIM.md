@@ -11,3 +11,4 @@ final branch: fix/arrow-hold-lost-key-up-8401b @ 13677248f (test b3cd92be2 + fix
 done: fix passes new tests + 56 ProgressiveScroll tests; analyze/format/ui_lint clean; no open PR touches progressive_scrolling.dart
 running: /tmp/w/run2.sh suites branch vs base (512 test files: widgets, shortcuts, text_book/view + importers)
 next: counts, fail-on-base counts, prbody/8401b-fix
+heartbeat: 2026-12-29T06:09:13Z suites still running
