@@ -239,3 +239,6 @@ test/utils/text_manipulation_test.dart | kept | T3 27.12 diff re-read (imports, 
 test/utils/navigation/book_open_coordinator_batch_test.dart test/utils/navigation/book_open_coordinator_new_instance_test.dart test/utils/talmud_bavli_library_open_test.dart | kept | T1 28.12 diff re-read (non-reading screen Screen.library → Screen.settings; asserts unchanged)
 test/utils/navigation/book_open_coordinator_close_return_test.dart | kept | T1 28.12 diff re-read: close-return rule now keyed by BookOpenCoordinator(fromLibrary:) instead of the current screen (Screen.library gone); table (false→'א', true→'ג') keeps both outcomes; the Screen.search row was dropped upstream with the screen
 test/utils/ui/fullscreen_helper_test.dart | kept | T1 28.12 diff re-read (Screen.library/find removed; 'blocks in settings' + macOS/Windows navigation cases now use Screen.settings; exact bool asserts)
+
+## RUN T1 29.12 00:21Z — upstream/dev 58c150322 → cb4800b9e (#8293 unpack from DB parts)
+CLAIM T1 29.12 00:35Z (dev cb4800b9e, #8293): test/utils/download_eta_estimator_test.dart test/utils/file/download_space_test.dart test/utils/file/zstd_parts_extraction_test.dart (changed/new) — auditing now
