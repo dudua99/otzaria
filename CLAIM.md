@@ -28,3 +28,4 @@ next:
 2. the class bodies: LibraryUpdateRepository (~2200 lines), EmptyLibraryBloc (2716, bloc ~2500 + public DatabaseReleaseAsset/UnsupportedDbSchemaException at the end), SemanticSearchRepository (2442, already has part files semantic_keyed_update/semantic_mirror_update) -> part files with private extensions by subject
 3. proofs 2-6 of round29 split rules, TABLE.tsv, VERDICT; build refactor/split-b-2912 with GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash upstream/dev
 resumed: 2026-12-29T12:35:48Z same worker 99-U1 (the interrupted line above was a clock misreading; ~75 min left in this run) - continuing from next: step 2
+progress 2026-12-29T12:38:28Z: proof 2 ref counts equal for all 13 moved names (dev=branch, lib+test+integration_test+tool); flutter analyze whole project clean; ui_lint --check 0 new. Base full suite running (flutter test in /home/user/base @26b643ca2), branch run next.
