@@ -11,3 +11,4 @@ done so far:
 next: reproduce page_shape_super_commentary_wait_test under load (taskset -c 0 + busy loops)
 heartbeat: 2026-12-29T06:51:40Z
 - page_shape: REPRODUCED deterministically with DbReadWorker.workerSetUpForTesting = sleep(2s): 'החלפת האב ... left' fails (dropdown lacks שער הציון) -> fixed-iteration waits. fix: condition waits
+heartbeat: 2026-12-29T07:19:38Z semantic fix reworked to FFI write on FIFO (kill-window race found); final runs
