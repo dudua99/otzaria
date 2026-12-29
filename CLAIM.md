@@ -8,3 +8,4 @@ heartbeat: 2026-12-29T07:46:45Z
 next: related suites running (test/pdf_book + importers) branch vs base
 heartbeat: 2026-12-29T08:05:31Z suites still running (branch at +1243)
 heartbeat: 2026-12-29T08:22:38Z branch suites 1696/0; base suites running
+done: prbody/scout29-qa 73b5296 (READY, no new commits)
