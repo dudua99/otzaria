@@ -227,9 +227,14 @@ partitionToolbarActionsForWidth({
   required bool overflowAlreadyRequired,
   int? maxVisibleButtons,
   double minButtonWidth = 0,
+  bool touch = false,
 }) {
-  double widthOf(ActionButtonData action) =>
-      math.max(action.toolbarWidth ?? standardButtonWidth, minButtonWidth);
+  double widthOf(ActionButtonData action) => math.max(
+    (touch ? action.touchToolbarWidth : null) ??
+        action.toolbarWidth ??
+        standardButtonWidth,
+    minButtonWidth,
+  );
 
   // Validation מפורש: כל action חייב actionId לפני כל לוגיקה. // validate
   for (final action in actions) {
@@ -466,6 +471,7 @@ class _ResponsiveActionBarState extends State<ResponsiveActionBar> {
               topBarFolds.isNotEmpty,
           maxVisibleButtons: widget.maxVisibleButtons,
           minButtonWidth: touch ? standardButtonWidth : 0,
+          touch: touch,
         );
 
         final visibleActions = partition.visible;
@@ -752,6 +758,9 @@ class ActionButtonData {
   /// null = רוחב BarButton רגיל.
   final double? toolbarWidth;
 
+  /// הרוחב במגע ([BarButton.isTouch]), כשהוא שונה מ-[toolbarWidth].
+  final double? touchToolbarWidth;
+
   /// הזהות של הפעולה לצורך קביעת מיקומה בסדר ה-overflow.
   ///
   /// נדרש לכל ActionButtonData שמועבר לרשימת `actions` של
@@ -766,6 +775,7 @@ class ActionButtonData {
     this.onPressed,
     this.submenuItems,
     this.toolbarWidth,
+    this.touchToolbarWidth,
     this.actionId,
   });
 
@@ -851,6 +861,7 @@ class ActionButtonData {
       tooltip: tooltip,
       onPressed: onPressed,
       toolbarWidth: BarSplitButton.toolbarWidth(compact),
+      touchToolbarWidth: BarSplitButton.toolbarWidth(compact, touch: true),
       actionId: actionId,
       submenuItems: [
         ActionButtonData(

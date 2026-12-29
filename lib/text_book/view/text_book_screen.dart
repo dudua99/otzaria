@@ -1504,6 +1504,10 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
           toolbarWidth: BarSplitButton.toolbarWidth(
             AppDensity.of(context).isCompact,
           ),
+          touchToolbarWidth: BarSplitButton.toolbarWidth(
+            AppDensity.of(context).isCompact,
+            touch: true,
+          ),
           onPressed: () => toggleTextBookNikud(context, state, TextTarget.body),
         ),
 
