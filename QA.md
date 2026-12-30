@@ -47,3 +47,5 @@ GIT IDENTITY (mandatory, before any commit): commits must be authored by the for
 
 ## LESSON 30.12 (#8548)
 A change inside a callback that is handed to a package must be tested through the REGISTERED callback, not only through a helper it calls. `callback: (args) async {... args.firstOrNull ...}`: the parameter type of the package is `Function`, so `args` is dynamic, extension members (firstOrNull, firstWhereOrNull, ...) throw NoSuchMethodError at run time, analyze is silent, and every plugin call failed. 5,456 green unit tests and a QA pass missed it; only the "Actual app" CI jobs saw it. For any change in lib/plugins/bridge, webview handlers or method-channel handlers: type the parameters, and add a test that calls what was registered.
+
+LESSON 30.12 (#8564, closed by a maintainer): a change of colours or theme is checked in EVERY state (selected, focused, hovered, disabled, current), not only at rest. Measure the text against the pixels really painted under it. The QA screenshots showed no selected row, so 1:1 contrast passed QA and review.
