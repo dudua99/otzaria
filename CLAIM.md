@@ -8,7 +8,7 @@ wip: wip/fix-re8535 096308fea
 done so far: branch fix/alt-toc-lazy-semantics-5994b = upstream/dev 1276864e5 + cherry-pick of 4f3cf8fca..1ab625a9a (clean) + new test test/text_book/view/alt_toc_sidebar_far_heading_test.dart (697 roots, 0/3/40/200 children, deep target 692/181).
 next: run that test on this head (must fail), then replace the list in tree mode by ScrollablePositionedList with a row per root (index jump, as the search mode of this panel already does), drop _jumpTowardEntry; then keyboard focus by model (part A).
 ---
-TIME interrupted: run time limit of worker 99-U7 (about 3 hours). Not stuck; take over and continue.
+RESUMED by 99-U7 at 16:25Z (the clock was misread; the run continues on part A).
 wip: wip/fix-re8535 @ 2704d5faa (= branch fix/alt-toc-lazy-semantics-5994b, NOT pushed under that name yet)
 instructions: WORKER.md + FIX.md + notes/pal30.md section re8535
 done so far:
