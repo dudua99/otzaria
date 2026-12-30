@@ -202,3 +202,19 @@ The triage says the fix is JavaScriptHandlerJsonResult. DO NOT TRUST that: the s
 3. List the bridge methods that can return large or number-heavy data without a limit (getBookContent, search, semantic.nearest, database query, network.fetch, storage...), with the size of a realistic answer on the library.
 4. Fix at the root for ALL methods if the numbers support it, without changing what a plugin receives (same types, null, big ints, NaN, Unicode line separators, `</script>`); a failing test first. If the root is in flutter_inappwebview, say so (branch in that repo's fork, never a pin to our fork in pubspec). If no realistic method reaches seconds, say NOT REPRODUCED and add only what the report lacks (plugin id + method + reply size, once, when a reply is large), no private text in the log.
 Rules: no PR, no comments, never tag palmoni5.
+
+## re8535 (30.12, PR #8535 closed by Y-PLONI 15:4xZ; issue #5994)
+Our own QA missed both, because its far-scroll tests used roots of equal height. What the maintainer found (read his full comment on PR #8535):
+A. After a manual scroll the active heading may be outside the build window. Arrow down from the search field, and moving with the arrows at the edge of the cache, can only focus rows that are already built. The existing focus target is lost, including the behaviour fixed in #3247.
+B. The automatic scroll to a far heading guesses by the height of the built rows and gives up after 4 jumps. With branches of different heights the target may never be built; the highlight was already updated, so a further move inside the same heading does not retry. Example: the seifim structure of Mishna Berura, 697 roots with subtrees of very different sizes.
+Direction he checked: the existing ScrollablePositionedList reaches a root by INDEX (solves B). The full fix also needs focus order by the TREE MODEL, and moving the focus after the target row is mounted (solves A).
+Do:
+1. Start from fix/alt-toc-lazy-semantics-5994 @ 1ab625a9a, new branch fix/alt-toc-lazy-semantics-5994b on the latest upstream/dev. Remove the estimate (_jumpTowardEntry) entirely.
+2. Tests FIRST, on real shapes: roots with 0, 3, 40 and 200 visible descendants mixed, 697 roots; the active heading is a deep descendant inside a tall branch (its root is built but the row itself is far below: index alone is not enough). They must fail on the closed branch.
+3. Keyboard: arrow down/up from the search field and inside the list, across the cache edge in both directions, Home/End/PageUp/PageDown if they exist today, after a manual scroll away from the active heading, with expanded and collapsed branches, several structures, chips mode, RTL. Compare key by key with upstream/dev: the same focused heading after every key press.
+4. A failed scroll must be retried or must not mark the heading as handled.
+5. Keep the gain (21,129 -> 32 semantics nodes per scroll) and measure again; also opening the panel and expand all.
+6. Look first whether another tree in the app already solves focus by model with a lazy list (nav side panel, library tree, TOC) and reuse it. If the complete change becomes large, say so in VERDICT.md with the size and the parts, before polishing.
+Rules: no PR, no comments, never tag palmoni5.
+
+LESSON for QA of any lazy list: item heights in tests must differ as in the real library, and every key press is compared with dev when the target row is not built.
