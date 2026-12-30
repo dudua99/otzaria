@@ -8,3 +8,7 @@ wip: wip/fix-dialog8480b fc98739b6 (test/tabs/zz_measure_test.dart = measurement
 done so far:
 - measured on dev 87075345d (widget harness of reading_screen_background_resize_test, 4/12 tabs): dialog open+close rebuilds in ReadingScreen chrome (outside books) 332 (4 tabs) / 748 (12 tabs) elements: ReadingScreen.didChangeDependencies depends on ModalRoute.isCurrentOf -> whole build (per-tab wrappers) rebuilt. Books: fg 193 (focus moves, legit), bg 18-66 TapRegion (Flutter, known). snack: 85 fg + 82 rs; tooltip: only hover, fg 157.
 next: move route dependency to a leaf widget above the reading body (RouteStatusAnchor with leaf context), counting test first
+heartbeat: 2026-12-30T23:29:27Z
+done so far:
+- test commit + fix commit on local branch perf/dialog-8480b (in wip/fix-dialog8480b merge commits): RouteStatusScope leaf in content_covered.dart; dialog cycle with 12 tabs: rebuilds 1192 -> 520, first frame (debug test) 16.6 -> 12.9 ms median.
+next: running related suites branch vs base (test/tabs navigation text_book pdf_book widgets shortcuts tzurat_hadaf search), then analyze/ui_lint/merge-tree, prbody.
