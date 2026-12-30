@@ -117,6 +117,7 @@ class CalendarCubit extends Cubit<CalendarState> {
   final Completer<void> _initializationCompleter = Completer<void>();
   Timer? _todayRefreshTimer;
   int _pluginRefreshGeneration = 0;
+  Future<void>? _pluginRefresh;
   int _calendarWidgetCount = 0;
 
   // רשת חודש מכילה עד 42 ימים; אין להרחיב את כל ההיסטוריה לטווחי ימים.
@@ -351,23 +352,36 @@ class CalendarCubit extends Cubit<CalendarState> {
     String? currentWorkspaceId,
     String? currentBookId,
     String? currentBookUid,
-  }) async {
-    // בולע קריאות ישנות: רק הקריאה האחרונה שמסיימת מורשית ל-emit.
-    final generation = ++_pluginRefreshGeneration;
+  }) {
+    ++_pluginRefreshGeneration;
     _pluginScope = (
       workspaceId: currentWorkspaceId,
       bookId: currentBookId,
       bookUid: currentBookUid,
     );
-
-    final pluginEvents = await _pluginCalendarAdapter.loadAndMergePluginEvents(
-      [],
-      currentWorkspaceId: currentWorkspaceId,
-      currentBookId: currentBookId,
-      currentBookUid: currentBookUid,
+    // טעינה אחת בכל רגע: כל טעינה מפענחת את כל הרשומות ב-isolate הראשי, ותוסף
+    // שמפרסם אירועים ברצף מבקש רענון על כל אחד (#8514). בקשות שמגיעות בזמן
+    // טעינה מתאחדות לטעינה אחת נוספת, לפי ההיקף האחרון.
+    return _pluginRefresh ??= _loadPluginEvents().whenComplete(
+      () => _pluginRefresh = null,
     );
+  }
 
-    if (isClosed || generation != _pluginRefreshGeneration) return;
+  Future<void> _loadPluginEvents() async {
+    int generation;
+    List<CustomEvent> pluginEvents;
+    do {
+      generation = _pluginRefreshGeneration;
+      final scope = _pluginScope;
+      pluginEvents = await _pluginCalendarAdapter.loadAndMergePluginEvents(
+        [],
+        currentWorkspaceId: scope.workspaceId,
+        currentBookId: scope.bookId,
+        currentBookUid: scope.bookUid,
+      );
+      if (isClosed) return;
+      // רשומות שנקראו לפני בקשה חדשה עלולות להיות ישנות.
+    } while (generation != _pluginRefreshGeneration);
 
     // קריאת אירועי המשתמש מה-state הנוכחי (אחרי ה-await, כדי לא לדרוס אירועים
     // שנטענו ב-_initializeCalendar בזמן שהמתנו לתשובת ה-DB)

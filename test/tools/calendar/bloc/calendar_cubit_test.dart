@@ -727,10 +727,16 @@ void main() {
       expect(cubit.state.events.single, event);
       final staleRefresh = cubit.refreshPluginEvents();
 
-      await cubit.deleteEvent(event.id, pluginScope: event.pluginScope);
+      // המחיקה ממתינה לטעינה שכבר רצה ולטעינה אחת אחריה (#8514).
+      final deleting = cubit.deleteEvent(
+        event.id,
+        pluginScope: event.pluginScope,
+      );
+      await Future<void>.delayed(Duration.zero);
       expect(cubit.state.events, isEmpty);
       initializing.complete([event]);
       refreshing.complete([event]);
+      await deleting;
       await cubit.initialized;
       await staleRefresh;
 
