@@ -1,0 +1,43 @@
+From 6f30d1335bf84a564170b9ac2125889a2afbecf4 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 30 Dec 2026 21:25:28 +0000
+Subject: [PATCH] =?UTF-8?q?=D7=97=D7=95=D7=96=D7=94=20=D7=94=D7=93=D7=99?=
+ =?UTF-8?q?=D7=95=D7=95=D7=97:=20=D7=9B=D7=9C=D7=9C=20=D7=94=D7=A0=D7=99?=
+ =?UTF-8?q?=D7=AA=D7=95=D7=91=20=D7=94=D7=A8=D7=97=D7=91=20=D7=9C=D7=A7?=
+ =?UTF-8?q?=D7=99=D7=A9=D7=95=D7=A8=D7=99=20=D7=A1=D7=A4=D7=A8=D7=99=D7=90?=
+ =?UTF-8?q?=20(=D7=A0=D7=9E=D7=93=D7=93=20=D7=91=D7=A1=D7=A4=D7=A8=D7=99?=
+ =?UTF-8?q?=D7=99=D7=94=20v44)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ packages/otzaria_report_contract/README.md | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/packages/otzaria_report_contract/README.md b/packages/otzaria_report_contract/README.md
+index 3c215c647..355d231f6 100644
+--- a/packages/otzaria_report_contract/README.md
++++ b/packages/otzaria_report_contract/README.md
+@@ -87,11 +87,13 @@ The source retains its real `source_folder`, including Sefaria or Dicta.
+ provider of an official target book, in the same form; it is absent when unknown
+ and in reports of older clients. The website routes a link of Sefaria to Sefaria
+ with a copy to Otzaria: not a missing link, both books in namespace `o`, both
+-providers Sefaria, and a connection type that only Sefaria's export writes
+-(`EIN_MISHPAT`, `MESORAT_HASHAS`, `QUOTATION`, `MISHNAH_IN_TALMUD`,
+-`SUPER_COMMENTARY`, `SIFREI_MITZVOT`, `ESSAY`, `ALLUSION`, `LITURGY`,
+-`ELUCIDATION`, `EXPLICATION`, `LAW`, `SUMMARY`). Every other link-target report
+-goes to Otzaria only. `connectionType` is the stored type of the database; a
++providers Sefaria, and a connection type that Sefaria's export writes between
++Sefaria books (`COMMENTARY`, `SUPER_COMMENTARY`, `TARGUM`, `REFERENCE`,
++`MIDRASH`, `OTHER`, `QUOTATION`, `MESORAT_HASHAS`, `EIN_MISHPAT`,
++`MISHNAH_IN_TALMUD`, `SIFREI_MITZVOT`, `ESSAY`, `ALLUSION`, `LITURGY`,
++`ELUCIDATION`, `EXPLICATION`, `LAW`, `SUMMARY`). `LINKER`, `RELATED`,
++`FOOTNOTES`, `SOURCE` and unknown types, and every other link-target report,
++go to Otzaria only. `connectionType` is the stored type of the database; a
+ mirrored link reads `SOURCE`. `sourceBook.source` and `targetBook.source` are
+ database namespaces (`o`, `u`, or `d:<slug>`), not the text provider. Book IDs are local to those namespaces and library builds;
+ source/target titles, locators, versions and the library version accompany them.
+-- 
+2.43.0
+
