@@ -13,3 +13,4 @@ heartbeat: 2026-12-30T01:14:34Z (loop)
 progress 2026-12-30T01:27:13Z: full run done (wip b928b0559b114939affa582adc298ca0fe9af193): Dart heap flat over 20 cycles (-0.17 MB/cycle), RSS +24.5 MB/cycle, plateau ~cycle 14; malloc_trim frees 142 MB after closing 17 tabs, only 52 MB at cycle 16. Running variants pdf/shape/text (bash /tmp/w/variants.sh, VARIANT dart-define).
 next: attribute native growth to a tab kind, write prbody/perf30-mem-fix with TABLE.tsv
 heartbeat: 2026-12-30T01:29:37Z (loop)
+heartbeat: 2026-12-30T01:44:40Z (loop)
