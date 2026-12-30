@@ -16,12 +16,16 @@ import 'package:otzaria/plugins/services/plugin_new_tab_page_service.dart';
 import 'package:otzaria/plugins/services/plugin_page_launcher.dart';
 import 'package:otzaria/plugins/storage/plugin_system_database.dart';
 import 'package:otzaria/plugins/utils/plugin_safe_mode.dart';
+import 'package:otzaria/plugins/services/plugin_tab_closures.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 
 import '../../test_helpers/memory_cache_provider.dart';
 
 class _TestPluginSystemBloc extends PluginSystemBloc {
-  _TestPluginSystemBloc({required super.repository});
+  // יומן הסגירות בזיכרון (#7883): השבתה והפעלה כותבות ליומן, והיומן האמיתי
+  // היה כותב למסד מצב המשתמש בתוך תיקיית הבדיקה בזמן שהיא נמחקת.
+  _TestPluginSystemBloc({required super.repository})
+    : super(tabClosures: PluginTabClosures.memory());
 
   Completer<void>? nextLoad;
 
