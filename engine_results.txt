@@ -1,0 +1,5 @@
+engine probe (pdfrx_engine 0.10.9 + pdfium_dart 0.4.5 native assets, flutter test on host, no UI), 2 PDFs (gen_pdfs.js), open + render 5 pages 1400px + loadText + dispose:
+KEEP=0 (dispose): init anon 250.8 -> c1 265.6 -> c10 278.9 -> c20 279.3 -> c30 280.0 MB  => plateau, no pdfium leak
+KEEP=1 (never dispose): init 242.5 -> c1 259.6 -> c10 294.4 -> c20 316.9 -> c30 350.9 MB => ~1.5 MB per open document (control)
+=> app +237MB first open / +15.6MB per cycle is NOT pdfium documents left open (that would be ~3 MB/cycle) unless the app does far more per doc.
+cmd: KEEP=0|1 PDFS=a.pdf,b.pdf CYCLES=30 flutter test test/zz_pdfmem/engine_probe_test.dart
