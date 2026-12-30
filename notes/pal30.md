@@ -31,6 +31,8 @@ Do: 1. unit test on the engine (TextInputModel / KeyboardManager with the messag
 2. Fix at the root in the engine: GetText / SendStateUpdate must not die on a lone surrogate and a pair must be inserted as one unit. Patch + test, as a branch if a push is possible, otherwise a patch file in prbody. Check flutter/flutter for an existing issue / PR first.
 3. Our side: is there a place in lib/ that cuts a pair in a TextField (LengthLimitingTextInputFormatter counts characters, so it is safe; look at our own formatters and controllers)? Only a real path gets a fix.
 Do not write the content of the text anywhere, only sizes and character classes.
+UPDATE 08:10Z (coordinator): the engine fix EXISTS: palmoni5/flutter PR #2 (patch 120, base = native.2, not merged, not released). The coordinator ports it to the old engine (Y-PLONI/flutter otzaria-3.47.9). So do NOT write an engine patch.
+What is left for this item: only the app side (step 3) and how the caret gets inside an emoji in right-to-left text (flutter#181759) in OUR fields: a widget test with RtlTextField + emoji. Nothing found -> NOT READY, short.
 
 ## crashgc (#5982 + its family, #6269): heap damage found by the concurrent GC marker; released layer in ContainerLayer::PrerollChildren (arm64)
 Different addresses on different machines. The only useful direction: native writers of our own. List every FFI / native code that writes into Dart owned memory or keeps a pointer after its lifetime

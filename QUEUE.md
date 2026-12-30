@@ -53,7 +53,7 @@ WAIT-MAINT(30.12 by design #7139, question asked) text8422 bug (30.12 #8422, the
 DONE(30.12 PR opened) dlverify30shots scout (30.12 Read notes/new29d.md section dlverify30shots fully. Result prbody/dlverify30shots-fix. No PR.)
 hang8514 scout (30.12 TOP hang, allowed until 31.12. Read notes/new29d.md section hang8514 fully, stack added. Result prbody/hang8514-fix. No PR, no comments.)
 crash8463 fix (30.12 TOP crash, owner allowed. Read notes/pal30.md rules + section crash8463 fully. Result prbody/crash8463-fix. No PR, no comments.)
-crash8338 fix (30.12 TOP crash, owner allowed. Read notes/pal30.md rules + section crash8338 fully. Result prbody/crash8338-fix. No PR, no comments.)
+crash8338 fix (UPDATED 08:10Z: engine fix exists, only the app side is left. 30.12 TOP crash, owner allowed. Read notes/pal30.md rules + section crash8338 fully. Result prbody/crash8338-fix. No PR, no comments.)
 crashgc scout (30.12 crash #5982 #6269, owner allowed. Read notes/pal30.md rules + section crashgc fully. Result prbody/crashgc-fix. No PR, no comments.)
 home7892 fix (30.12 #7892 small UI. Read notes/pal30.md rules + section home7892 fully, then FIX.md. Result prbody/home7892-fix. No PR, no comments.)
 gersh5303 scout (30.12 #5303. Read notes/pal30.md rules + section gersh5303 fully. Result prbody/gersh5303-fix. No PR, no comments.)
