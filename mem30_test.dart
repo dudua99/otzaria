@@ -33,6 +33,7 @@ import 'package:window_manager/window_manager.dart';
 const _out = String.fromEnvironment('MEM_OUT', defaultValue: '/tmp/w/mem');
 const _cycles = int.fromEnvironment('CYCLES', defaultValue: 20);
 const _waitMin = int.fromEnvironment('WAIT_MIN', defaultValue: 5);
+const _variant = String.fromEnvironment('VARIANT');
 
 void _note(String s) {
   // ignore: avoid_print
@@ -270,6 +271,7 @@ Future<void> _body(WidgetTester tester) async {
       await _pumpFor(tester, const Duration(seconds: 5));
     }
 
+    if (_variant.isEmpty) {
     await openSet(titles);
     _note('tabs open=${tabs.state.tabs.length} (${tabs.state.tabs.map((t) => t.runtimeType).toSet()})');
     await probe.snap('opened');
@@ -279,11 +281,11 @@ Future<void> _body(WidgetTester tester) async {
     _note('after close tabs=${tabs.state.tabs.length} recentlyClosed=${tabs.recentlyClosedTabs.length}');
     final closed = await probe.snap('closed_all_but_one');
     await _pumpFor(tester, Duration(minutes: _waitMin));
-    final later = await probe.snap('after_${_waitMin}min');
+    final later0 = await probe.snap('after_${_waitMin}min');
 
     // classes of the app that stay after closing (vs launch)
     final stay = <String>[];
-    for (final e in later.entries) {
+    for (final e in later0.entries) {
       final b0 = base[e.key]?.$1 ?? 0;
       if (e.value.$4.startsWith('package:otzaria') && e.value.$1 > b0) {
         stay.add('${e.key} ${e.value.$1 - b0} (+${(e.value.$2 - (base[e.key]?.$2 ?? 0)) ~/ 1024} KB)');
@@ -293,7 +295,7 @@ Future<void> _body(WidgetTester tester) async {
     for (final s in stay) {
       _note('  STAY $s');
     }
-    final topGrow = later.entries
+    final topGrow = later0.entries
         .map((e) => (e.key, e.value.$2 - (base[e.key]?.$2 ?? 0), e.value.$3))
         .where((e) => e.$2 > 256 * 1024)
         .toList()
@@ -306,13 +308,24 @@ Future<void> _body(WidgetTester tester) async {
       if (e.$3.isNotEmpty) await probe.retain(e.$1, e.$3, n: 1);
     }
     _note('closed snapshot classes=${closed.length}');
+    }
+    final later = await probe.snap('before_cycles');
 
     // ---- leak cycles: open 6 text + page shape + 1 PDF, visit, close ----
     const cycleTitles = ['בראשית', 'ברכות', 'שבת', 'תהילים', 'משנה ברורה', 'ספר החינוך'];
     Map<String, (int, int, String, String)>? c1;
     Map<String, (int, int, String, String)> cLast = later;
     for (var c = 1; c <= _cycles; c++) {
-      await openSet(cycleTitles, pdfs: 1);
+      switch (_variant) {
+        case 'text':
+          await openSet(cycleTitles, shape: false, pdfs: 0);
+        case 'pdf':
+          await openSet(const [], shape: false, pdfs: 2);
+        case 'shape':
+          await openSet(const [], shape: true, pdfs: 0);
+        default:
+          await openSet(cycleTitles, pdfs: 1);
+      }
       await visitAll();
       await closeAllButOne();
       cLast = await probe.snap('cycle_$c');

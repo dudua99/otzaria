@@ -1,23 +1,23 @@
 lib=/root/.local/share/otzaria/books mode=profile
-connected isolates=[main, find_ref_db_worker, Closure: ((String, String)) => ({Map<String, List<String>> byKey, Map<String, List<String>> numberVariantsByKey, Map<String, String> originalByKey, List<String> sortedKeys}), _RemoteRunner._remoteExecute]
-launch rss=1075.8 MB mainHeap=169.8 mainExt=0.0 allHeap=363.5 allExt=0.1 isolates=3
-launch at 17s
+connected isolates=[main, db_read_worker, find_ref_db_worker, _RemoteRunner._remoteExecute]
+launch rss=1201.4 MB (RssAnon:630112kB RssFile:590076kB) mainHeap=180.1 mainExt=0.0 allHeap=547.1 allExt=0.2 isolates=4
+launch at 16s
 tabs open=18 ({TextBookTab, CombinedTab, PdfBookTab})
-opened rss=1497.4 MB mainHeap=294.4 mainExt=6.6 allHeap=1121.5 allExt=0.8 isolates=5
-visited rss=1570.9 MB mainHeap=298.9 mainExt=5.8 allHeap=1123.5 allExt=0.8 isolates=5
+opened rss=1526.6 MB (RssAnon:945012kB RssFile:608196kB) mainHeap=301.9 mainExt=8.1 allHeap=1153.6 allExt=0.8 isolates=5
+visited rss=1585.3 MB (RssAnon:1005000kB RssFile:608324kB) mainHeap=276.2 mainExt=0.2 allHeap=1166.1 allExt=0.8 isolates=6
 after close tabs=1 recentlyClosed=10
-closed_all_but_one rss=1405.1 MB mainHeap=192.7 mainExt=0.0 allHeap=1419.0 allExt=0.6 isolates=5
-after_0min rss=1423.0 MB mainHeap=193.6 mainExt=0.0 allHeap=978.3 allExt=0.8 isolates=5
-app classes above launch after close+wait: 294
+closed_all_but_one rss=1473.8 MB (RssAnon:890840kB RssFile:608324kB) mainHeap=199.0 mainExt=0.0 allHeap=897.2 allExt=0.1 isolates=5
+after_5min rss=1354.7 MB (RssAnon:768988kB RssFile:608288kB) mainHeap=197.3 mainExt=0.0 allHeap=763.9 allExt=0.1 isolates=5
+app classes above launch after close+wait: 255
   STAY MenuPresentation@menu_presentation.dart 45 (+2 KB)
   STAY AppMenuEntry@menu_models.dart 3 (+0 KB)
   STAY WorkspaceScope@workspace_scope.dart 1 (+0 KB)
-  STAY _RenderCacheKey@text_renderer_service.dart 489 (+22 KB)
-  STAY RenderSettings@render_settings.dart 535 (+125 KB)
-  STAY InlineHtmlDocument@inline_html_document.dart 482 (+22 KB)
-  STAY InlineHtmlLine@inline_html_document.dart 482 (+22 KB)
+  STAY _RenderCacheKey@text_renderer_service.dart 445 (+20 KB)
+  STAY RenderSettings@render_settings.dart 491 (+115 KB)
+  STAY InlineHtmlDocument@inline_html_document.dart 440 (+20 KB)
+  STAY InlineHtmlLine@inline_html_document.dart 440 (+20 KB)
   STAY InlineLink@inline_html_document.dart 31 (+0 KB)
-  STAY InlineRun@inline_html_document.dart 987 (+46 KB)
+  STAY InlineRun@inline_html_document.dart 888 (+41 KB)
   STAY ActionButtonData@responsive_action_bar.dart 22 (+1 KB)
   STAY ReaderNavPlacement@reader_nav_center.dart 1 (+0 KB)
   STAY NavPanelSearchHost@nav_panel_search.dart 1 (+0 KB)
@@ -25,8 +25,7 @@ app classes above launch after close+wait: 294
   STAY AppTopBarFoldEntry@app_top_bar_overflow.dart 2 (+0 KB)
   STAY AppTopBarMenuAction@app_top_bar_overflow.dart 1 (+0 KB)
   STAY AppTopBarItem@app_top_bar.dart 3 (+0 KB)
-  STAY _PreviewSlot@link_preview_overlay.dart 1 (+0 KB)
-  STAY JumpAwareItemScrollController@jump_aware_item_scroll_controller.dart 12 (+0 KB)
+  STAY JumpAwareItemScrollController@jump_aware_item_scroll_controller.dart 11 (+0 KB)
   STAY ScrollbarTargetLabelController@scrollbar_target_label.dart 1 (+0 KB)
   STAY _TocRefLookup@ref_helper.dart 2 (+0 KB)
   STAY _DictionaryLoad@dictionary_lookup_repository.dart 2 (+0 KB)
@@ -34,93 +33,63 @@ app classes above launch after close+wait: 294
   STAY TextDisplayPolicy@text_display_policy.dart 2 (+0 KB)
   STAY TextDisplayLayer@text_display_layer.dart 8 (+0 KB)
   STAY SiblingCommentariesController@sibling_commentaries_menu.dart 1 (+0 KB)
-  STAY LineScrollController@line_scroll_controller.dart 12 (+2 KB)
-  STAY _Target@line_scroll_controller.dart 11 (+0 KB)
+  STAY LineScrollController@line_scroll_controller.dart 11 (+2 KB)
+  STAY _Target@line_scroll_controller.dart 10 (+0 KB)
   STAY ReadingViewportBinding@line_scroll_controller.dart 1 (+0 KB)
-  STAY ReaderItemBoxes@reader_line_render.dart 12 (+0 KB)
-  STAY PageShapePluginController@page_shape_plugin_api.dart 12 (+0 KB)
+  STAY ReaderItemBoxes@reader_line_render.dart 11 (+0 KB)
+  STAY PageShapePluginController@page_shape_plugin_api.dart 11 (+0 KB)
   STAY _ActiveCommentarySlot@simple_text_viewer.dart 1 (+0 KB)
   STAY SelectionLineCache@combined_book_screen.dart 1 (+0 KB)
   STAY ReadingSegments@reading_segments.dart 3 (+0 KB)
   STAY ReadingSegment@reading_segments.dart 94 (+4 KB)
   STAY ReadingLineRange@reading_segments.dart 94 (+2 KB)
-  STAY ReadingAnchor@reading_position.dart 19 (+0 KB)
-  STAY ReadingPosition@reading_position.dart 12 (+0 KB)
+  STAY ReadingAnchor@reading_position.dart 3 (+0 KB)
+  STAY ReadingPosition@reading_position.dart 11 (+0 KB)
   STAY _LayoutMemo@reading_layout.dart 2 (+0 KB)
   STAY ReadingLayout@reading_layout.dart 2 (+0 KB)
-  STAY ReadingExtentWorkerQueue@reading_extent_worker_queue.dart 1 (+0 KB)
   STAY ReadingExtentEstimates@reading_extent_estimates.dart 1 (+0 KB)
   STAY ReadingExtentMetrics@reading_extent_estimates.dart 1 (+0 KB)
   STAY LatestDafHeadingSource@daf_heading_range.dart 2 (+0 KB)
   STAY ParagraphCommentatorsCache@commentators_context_menu.dart 1 (+0 KB)
   STAY ReaderSelectionCopyRegistration@reader_selection_copy_service.dart 1 (+0 KB)
-  STAY ReaderSelectionCopyRegistry@reader_selection_copy_service.dart 1 (+0 KB)
-  STAY BookNotesRepository@book_notes_repository.dart 1 (+0 KB)
   STAY ContentLineChanges@content_line_changes.dart 3 (+0 KB)
   STAY _NikudScan@text_book_state.dart 3 (+0 KB)
-  STAY _ClosedTabEntry@tabs_bloc.dart 10 (+0 KB)
+  STAY _ClosedTabEntry@tabs_bloc.dart 9 (+0 KB)
   STAY SearchEngineRequest@search_engine_gateway.dart 1 (+0 KB)
-  STAY ReaderSectionSyncGate@reader_section_sync_gate.dart 1 (+0 KB)
-  STAY ReaderSectionContentTracker@reader_section_content_tracker.dart 1 (+0 KB)
-  STAY PluginRestoreStateStore@plugin_restore_state_store.dart 1 (+0 KB)
   STAY _SectionListenable@plugin_highlight_registry.dart 42 (+1 KB)
-  STAY PluginExternalEditionsRegistry@plugin_external_editions_registry.dart 1 (+0 KB)
-  STAY PluginRegistryRepository@plugin_registry_repository.dart 1 (+0 KB)
   STAY PersonalNotesLineIndex@note_collection_utils.dart 1 (+0 KB)
   STAY PersonalNotesService@personal_notes_service.dart 1 (+0 KB)
   STAY PersonalNotesRepository@personal_notes_repository.dart 1 (+0 KB)
   STAY PdfViewerActivity@pdf_viewer_activity.dart 1 (+0 KB)
-  STAY TextBookTab@text_tab.dart 12 (+5 KB)
+  STAY TextBookTab@text_tab.dart 11 (+4 KB)
   STAY _TabDragSession@reading_tab_strip.dart 1 (+0 KB)
   STAY _TabStripGeometry@reading_tab_strip.dart 1 (+0 KB)
   STAY Link@links.dart 21032 (+3943 KB)
   STAY LinkAnchorSpan@links.dart 187 (+5 KB)
   STAY TocEntry@books.dart 751 (+35 KB)
-  STAY PdfBook@books.dart 4 (+0 KB)
-  STAY TextBook@books.dart 18 (+4 KB)
-  STAY SeforimRepository@seforim_repository.dart 1 (+0 KB)
-  STAY _GrowableNativeBuffer@line_content_codec.dart 2 (+0 KB)
-  STAY _ZstdDictDecoder@line_content_codec.dart 1 (+0 KB)
-  STAY LineContentCodec@line_content_codec.dart 1 (+0 KB)
-  STAY DbCapabilities@db_capabilities.dart 1 (+0 KB)
-  STAY TocDao@toc_dao.dart 1 (+0 KB)
-  STAY LinkDao@link_dao.dart 1 (+0 KB)
+  STAY PdfBook@books.dart 2 (+0 KB)
+  STAY TextBook@books.dart 2 (+0 KB)
   STAY LineDao@line_dao.dart 1 (+0 KB)
-  STAY MyDatabase@database.dart 1 (+0 KB)
-  STAY BookDao@book_dao.dart 1 (+0 KB)
-  STAY AuthorDao@author_dao.dart 2 (+0 KB)
-  STAY ExternalCatalogRepository@external_catalog_repository.dart 1 (+0 KB)
-  STAY DivineNamesRepository@divine_names_repository.dart 1 (+0 KB)
-  STAY DivineNameSpans@divine_name_spans.dart 17 (+0 KB)
-  STAY UserStateListRepository@user_state_list_repository.dart 2 (+0 KB)
+  STAY DivineNameSpans@divine_name_spans.dart 15 (+0 KB)
   STAY TextBookRepository@text_book_repository.dart 2 (+0 KB)
-  STAY _Bootstrap@db_read_worker.dart 1 (+0 KB)
-  STAY DbReadWorker@db_read_worker.dart 1 (+0 KB)
-  STAY BookmarkRepository@bookmark_repository.dart 1 (+0 KB)
-  STAY Bookmark@bookmark.dart 19 (+4 KB)
-  STAY BookmarkState@bookmark_state.dart 1 (+0 KB)
-  STAY BookProtectionRepository@book_protection_repository.dart 1 (+0 KB)
+  STAY Bookmark@bookmark.dart 1 (+0 KB)
   STAY LinkAnchorVariant@link_anchor_variants.dart 42 (+1 KB)
-  STAY BookChronologyRepository@book_chronology_repository.dart 1 (+0 KB)
   STAY BookOpenAttempt@recent_book_opens.dart 11 (+1 KB)
   STAY _AdaptiveTopBarLayout@app_top_bar.dart 1 (+0 KB)
   STAY _TopBarLayoutDelegate@app_top_bar.dart 1 (+0 KB)
   STAY _LiveTipPositionDelegate@tour_overlay_screen.dart 1 (+0 KB)
   STAY _RevealClipper@app_top_bar.dart 1 (+0 KB)
   STAY TabBackgroundPainter@tab_background_painter.dart 1 (+0 KB)
-  STAY TourInteraction@live_tip.dart 36 (+1 KB)
-  STAY TourState@tour_state.dart 1 (+0 KB)
+  STAY TourInteraction@live_tip.dart 32 (+1 KB)
   STAY TextBookLoaded@text_book_state.dart 3 (+1 KB)
-  STAY TextBookInitial@text_book_state.dart 12 (+2 KB)
+  STAY TextBookInitial@text_book_state.dart 11 (+2 KB)
   STAY PersonalNotesState@personal_notes_state.dart 1 (+0 KB)
   STAY CommentatorGroup@commentator_group.dart 14 (+0 KB)
-  STAY BookmarkBloc@bookmark_bloc.dart 1 (+0 KB)
   STAY TextBookBloc@text_book_bloc.dart 2 (+1 KB)
   STAY PersonalNotesBloc@personal_notes_bloc.dart 1 (+0 KB)
   STAY _SmartTextWidgetFactory@smart_text_widget.dart 2 (+0 KB)
   STAY _DeferredSelectable@drag_preserving_selection.dart 1 (+0 KB)
   STAY _FoldParentData@app_top_bar_overflow.dart 2 (+0 KB)
-  STAY ShamorZachorDataProvider@shamor_zachor_data_provider.dart 1 (+0 KB)
   STAY _ItemSelectionDelegate@item_selection_container.dart 42 (+9 KB)
   STAY _EmptyAreaDoubleTapRecognizer@custom_title_bar.dart 2 (+0 KB)
   STAY TouchPinchScaleRecognizer@touch_pinch_scale_recognizer.dart 1 (+0 KB)
@@ -129,19 +98,12 @@ app classes above launch after close+wait: 294
   STAY TabContentVerticalDragRecognizer@tab_content_vertical_drag_recognizer.dart 1 (+0 KB)
   STAY _PreserveSelectionLongPressRecognizer@context_menu_region.dart 45 (+8 KB)
   STAY _PreserveSelectionSecondaryTapRecognizer@context_menu_region.dart 45 (+3 KB)
-  STAY BiographiesRepository@biographies_repository.dart 1 (+0 KB)
   STAY TextSelectionManager@text_selection_manager.dart 1 (+0 KB)
   STAY SelectionSyncController@selection_sync_controller.dart 1 (+0 KB)
-  STAY TabPageShapeLayout@tab_page_shape_layout.dart 12 (+0 KB)
-  STAY PluginNewTabPageRegistry@plugin_new_tab_page_registry.dart 1 (+0 KB)
-  STAY PluginHighlightRevealService@plugin_highlight_reveal_service.dart 1 (+0 KB)
+  STAY TabPageShapeLayout@tab_page_shape_layout.dart 11 (+0 KB)
   STAY _SectionChannel@plugin_highlight_registry.dart 84 (+3 KB)
-  STAY PluginHighlightRegistry@plugin_highlight_registry.dart 1 (+0 KB)
-  STAY PluginCorrectionSessionService@plugin_correction_session_service.dart 1 (+0 KB)
-  STAY PluginToolbarRegistry@plugin_toolbar_registry.dart 1 (+0 KB)
   STAY NavPanelPeekController@nav_side_panel.dart 1 (+0 KB)
   STAY NavigationKeyTracker@navigation_key_tracker.dart 2 (+0 KB)
-  STAY _AvailabilityLifecycle@talmud_daf_availability.dart 1 (+0 KB)
   STAY KeepSelectionOnWindowBlurFocusNode@keep_selection_focus_node.dart 1 (+0 KB)
   STAY _RenderSelectionFillParagraph@selection_fill_text.dart 45 (+17 KB)
   STAY _RenderAdaptiveTopBar@app_top_bar.dart 1 (+0 KB)
@@ -151,7 +113,6 @@ app classes above launch after close+wait: 294
   STAY RenderCtrlWheelZoom@ctrl_wheel_zoom.dart 1 (+0 KB)
   STAY RenderReaderItemBox@reader_line_render.dart 42 (+7 KB)
   STAY RenderReaderLineBlock@reader_line_render.dart 42 (+7 KB)
-  STAY _RenderWindowCaptionRegion@window_caption_hit_test.dart 1 (+0 KB)
   STAY RenderTabContentBoundary@tab_drag_preview.dart 1 (+0 KB)
   STAY _RenderAutoScrollBarrier@middle_click_autoscroll.dart 1 (+0 KB)
   STAY FormattedCopyAction@selection_copy_shortcuts.dart 1 (+0 KB)
@@ -304,35 +265,50 @@ app classes above launch after close+wait: 294
   STAY TabThumbnailScope@tab_thumbnail_tooltip.dart 1 (+0 KB)
   STAY _LinksByLineMap@link_processing.dart 2 (+0 KB)
 top classes by bytes above launch (after wait):
-  GROW _TwoByteString@dart:core +6522 KB
+  GROW _TwoByteString@dart:core +5159 KB
   GROW Link@links.dart +3943 KB
-  GROW _List@dart:core +3273 KB
-  GROW _OneByteString@dart:core +1969 KB
-  GROW _Record@dart:core +1250 KB
-  GROW SemanticsConfiguration@semantics.dart +711 KB
-  GROW _Uint32List@dart:typed_data +594 KB
-  GROW _GrowableList@dart:core +529 KB
-  GROW _Map@dart:_compact_hash +435 KB
-  GROW TextStyle@text_style.dart +381 KB
-  GROW _Closure@dart:core +308 KB
-  GROW _ImmutableList@dart:core +307 KB
-  GROW _WeakProperty@dart:core +271 KB
-  GROW AttributedString@semantics.dart +262 KB
+  GROW _List@dart:core +2612 KB
+  GROW _OneByteString@dart:core +1934 KB
+  GROW _Record@dart:core +1201 KB
+  GROW SemanticsConfiguration@semantics.dart +671 KB
+  GROW _GrowableList@dart:core +483 KB
+  GROW _Map@dart:_compact_hash +407 KB
+  GROW _Uint32List@dart:typed_data +352 KB
+  GROW TextStyle@text_style.dart +323 KB
+  GROW _ImmutableList@dart:core +304 KB
+  GROW _Closure@dart:core +292 KB
+  GROW _WeakProperty@dart:core +270 KB
   RETAIN _TwoByteString@dart:core (user global): _TwoByteString <- ReaderLocationTracker._lastSignature@3349013836 <- Context.0[0] <- _Closure <- _BroadcastSubscription._onData@5048458 <- _BroadcastSubscription._next@5048458 <- _BroadcastSubscription._next@5048458 <- _BroadcastSubscription._next@5048458 <- _BroadcastSubscription._next@5048458 <- _BroadcastSubscription._next@5048458 <- _BroadcastSubscription._next@5048458 <- _BroadcastSubscription._next@5048458 <- _BroadcastSubscription._next@5048458 <- _BroadcastSubscription._next@5048458 <- _BroadcastSubscription._next@5048458 <- TextBookTab._stateSubscription@256346770 <- _List.0[0] <- CompactLinkedIdentityHashSet <- TabThumbnailCache._live@2999012360 <- AppWindowKeys.tabThumbnails <- _WindowUiLifetime.keys <- _CreateInheritedProviderState._value@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- SingleChildStatelessElement._child@69042623 <- _NestedHookElement._child@69042623 <- _NestedElement._child@69042623 <- StatelessElement._child@69042623 <- Context.1[1] <- _Closure <- BlocProvider._create@1113394996 <- _NestedHookElement._wrappedChild@222485488 <- _List.11[11] <- _Set <- _NestedElement.nodes <- _NestedHook.owner <- _NestedHookElement._injectedChild@222485488 <- _InheritedProviderScopeElement._child@69042623 <- _List.1[1] <- _CompressedNode.keyValuePairs <- _List.31[31]
-  RETAIN Link@links.dart (user global): Link <- _ImmutableList.127[127] <- _Map{key} <- _LinksByLineMap._memo@3073494773 <- TextBookLoaded.linksByLine <- Context.1[1] <- _Closure <- ListenableBuilder.builder <- ExcludeFocus.child <- StatelessElement._widget@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- _InheritedNotifierElement._child@69042623 <- StatefulElement._child@69042623 <- _HashMapEntry.key <- _List.5[5] <- _HashMap._buckets@4220832 <- _InheritedNotifierElement._dependents@69042623 <- StatefulElement._child@69042623 <- _HashMapEntry.key <- _List.5[5] <- _HashMap._buckets@4220832 <- _InheritedNotifierElement._dependents@69042623 <- StatefulElement._child@69042623 <- FocusNode._context@73042876 <- _GrowableList.3[3] <- FocusNode._ancestors@73042876 <- _GrowableList.12[12] <- FocusNode._children@73042876 <- FocusNode._parent@73042876 <- _FocusState._internalNode@761492240 <- StatefulElement._state@69042623 <- InheritedElement._child@69042623 <- StatefulElement._child@69042623 <- _ActionsState._element@69042623 <- _Closure <- _GrowableList.0[0]
+  RETAIN Link@links.dart (user global): Link <- _ImmutableList.127[127] <- _Map{key} <- _LinksByLineMap._memo@3073494773 <- TextBookLoaded.linksByLine <- Context.1[1] <- _Closure <- ListenableBuilder.builder <- ExcludeFocus.child <- StatelessElement._widget@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- _InheritedNotifierElement._child@69042623 <- StatefulElement._child@69042623 <- _HashMapEntry.key <- _List.6[6] <- _HashMap._buckets@4220832 <- _InheritedNotifierElement._dependents@69042623 <- StatefulElement._child@69042623 <- _HashMapEntry.key <- _List.4[4] <- _HashMap._buckets@4220832 <- _InheritedNotifierElement._dependents@69042623 <- StatefulElement._child@69042623 <- FocusNode._context@73042876 <- _GrowableList.3[3] <- FocusNode._ancestors@73042876 <- _GrowableList.12[12] <- FocusNode._children@73042876 <- FocusNode._parent@73042876 <- _FocusState._internalNode@761492240 <- StatefulElement._state@69042623 <- InheritedElement._child@69042623 <- StatefulElement._child@69042623 <- _ActionsState._element@69042623 <- _Closure <- _GrowableList.0[0]
   RETAIN _List@dart:core (class table): 
   RETAIN _OneByteString@dart:core (class table): 
-closed snapshot classes=3838
-cycle_1 rss=1407.0 MB mainHeap=191.2 mainExt=0.0 allHeap=681.3 allExt=0.2 isolates=5
-cycle_2 rss=1450.0 MB mainHeap=191.6 mainExt=0.0 allHeap=690.0 allExt=0.2 isolates=5
-classes (package:*) growing >=1 instance/cycle between cycle 1 and 2: 4
-  CYCLEGROW TextStyle@text_style.dart cycle1=2746 cycle2=2748
-  CYCLEGROW ReadingAnchor@reading_position.dart cycle1=22 cycle2=24
-  CYCLEGROW TextBook@books.dart cycle1=8392 cycle2=8394
-  CYCLEGROW Bookmark@bookmark.dart cycle1=21 cycle2=23
-  RETAIN TextStyle@text_style.dart (user global): TextStyle <- TooltipThemeData.textStyle <- ThemeData.tooltipTheme <- ThemeDataTween.begin <- _AnimatedThemeState._data@150067045 <- _Closure <- _List.69[69] <- ValueNotifier._listeners@43102275 <- _AnimatedContainerState._tickerModeNotifier@86311458 <- StatefulElement._state@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- StatefulElement._child@69042623 <- StatelessElement._child@69042623 <- _List.6[6] <- MultiChildRenderObjectElement._children@69042623 <- _LayoutBuilderElement._child@199188862 <- StatefulElement._child@69042623 <- SingleChildStatelessElement._child@69042623 <- _HashMapEntry.key <- _List.9[9] <- _HashMap._buckets@4220832 <- _InheritedProviderScopeElement._dependents@69042623 <- _Closure <- _List.0[0] <- ShamorZachorDataProvider._listeners@43102275 <- _Closure <- _List.0[0] <- ValueNotifier._listeners@43102275 <- SqliteDataProvider._repositoryChanges@388411362 <- DatabaseLibraryProvider._sqliteProvider@1155305964 <- _Map{key} <- LibraryProviderManager._bookToProvider@2796250536 <- FileSystemData._providerManager@2795106027 <- DataRepository._fileSystemData@1709154452 <- LibraryBloc._repository@262342424 <- Context.0[0]
+closed snapshot classes=3738
+cycle_1 rss=1432.8 MB (RssAnon:848844kB RssFile:608352kB) mainHeap=201.8 mainExt=0.0 allHeap=825.7 allExt=0.1 isolates=5
+cycle_2 rss=1477.7 MB (RssAnon:894792kB RssFile:608352kB) mainHeap=202.7 mainExt=0.0 allHeap=833.6 allExt=0.1 isolates=5
+cycle_3 rss=1540.8 MB (RssAnon:959352kB RssFile:608352kB) mainHeap=199.2 mainExt=0.0 allHeap=721.8 allExt=0.1 isolates=5
+cycle_4 rss=1612.1 MB (RssAnon:1032416kB RssFile:608352kB) mainHeap=198.1 mainExt=0.0 allHeap=734.9 allExt=0.1 isolates=5
+cycle_5 rss=1561.0 MB (RssAnon:980100kB RssFile:608352kB) mainHeap=199.4 mainExt=0.0 allHeap=724.4 allExt=0.1 isolates=5
+cycle_6 rss=1612.3 MB (RssAnon:1032592kB RssFile:608408kB) mainHeap=199.1 mainExt=0.0 allHeap=726.7 allExt=0.1 isolates=5
+cycle_7 rss=1697.6 MB (RssAnon:1119864kB RssFile:608408kB) mainHeap=192.3 mainExt=0.0 allHeap=726.9 allExt=0.1 isolates=5
+cycle_8 rss=1734.4 MB (RssAnon:1157592kB RssFile:608408kB) mainHeap=199.4 mainExt=0.0 allHeap=722.1 allExt=0.1 isolates=5
+cycle_9 rss=1714.4 MB (RssAnon:1137148kB RssFile:608408kB) mainHeap=199.6 mainExt=0.0 allHeap=726.4 allExt=0.1 isolates=5
+cycle_10 rss=1771.7 MB (RssAnon:1195768kB RssFile:608408kB) mainHeap=199.7 mainExt=0.0 allHeap=726.8 allExt=0.1 isolates=5
+cycle_11 rss=1719.5 MB (RssAnon:1142360kB RssFile:608408kB) mainHeap=201.6 mainExt=0.0 allHeap=737.6 allExt=0.1 isolates=5
+cycle_12 rss=1803.0 MB (RssAnon:1227808kB RssFile:608408kB) mainHeap=191.7 mainExt=0.0 allHeap=727.0 allExt=0.1 isolates=5
+cycle_13 rss=1855.5 MB (RssAnon:1281548kB RssFile:608408kB) mainHeap=191.3 mainExt=0.0 allHeap=726.0 allExt=0.1 isolates=5
+cycle_14 rss=1942.5 MB (RssAnon:1370696kB RssFile:608408kB) mainHeap=199.7 mainExt=0.0 allHeap=727.1 allExt=0.1 isolates=5
+cycle_15 rss=1885.3 MB (RssAnon:1312132kB RssFile:608408kB) mainHeap=199.1 mainExt=0.0 allHeap=727.3 allExt=0.1 isolates=5
+cycle_16 rss=1912.8 MB (RssAnon:1340232kB RssFile:608408kB) mainHeap=198.4 mainExt=0.0 allHeap=834.4 allExt=0.1 isolates=5
+cycle_17 rss=1857.9 MB (RssAnon:1284164kB RssFile:608408kB) mainHeap=199.6 mainExt=0.0 allHeap=726.6 allExt=0.1 isolates=5
+cycle_18 rss=1890.7 MB (RssAnon:1317640kB RssFile:608408kB) mainHeap=192.0 mainExt=0.0 allHeap=727.0 allExt=0.1 isolates=5
+cycle_19 rss=1888.5 MB (RssAnon:1315340kB RssFile:608408kB) mainHeap=199.2 mainExt=0.0 allHeap=727.3 allExt=0.1 isolates=5
+cycle_20 rss=1872.5 MB (RssAnon:1299012kB RssFile:608408kB) mainHeap=199.0 mainExt=0.0 allHeap=727.3 allExt=0.1 isolates=5
+classes (package:*) growing >=1 instance/cycle between cycle 1 and 20: 3
+  CYCLEGROW ReadingAnchor@reading_position.dart cycle1=28 cycle20=66
+  CYCLEGROW TextBook@books.dart cycle1=8399 cycle20=8437
+  CYCLEGROW Bookmark@bookmark.dart cycle1=27 cycle20=65
   RETAIN ReadingAnchor@reading_position.dart (user global): ReadingAnchor <- Context.5[5] <- Context.parent_ <- Context.parent_ <- _Closure <- ReaderItemBox.onUnmount <- _Record.item <- _Map{key} <- _CombinedViewState._readerItems@3211284802 <- StatefulElement._state@69042623 <- StatefulElement._child@69042623 <- SingleChildStatefulElement._child@69042623 <- SingleChildStatefulElement._child@69042623 <- _BlocListenerBaseState._element@69042623 <- Context.0[0] <- _Closure <- _BroadcastSubscription._onData@5048458 <- _BroadcastSubscription._next@5048458 <- _BlocListenerBaseState._subscription@1112099720 <- SingleChildStatefulElement._state@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- _LayoutBuilderElement._child@199188862 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- _DragTargetState._element@69042623 <- RenderMetaData.metaData <- RenderTabContentBoundary._child@56266271 <- RenderRepaintBoundary._child@56266271 <- SingleChildRenderObjectElement._renderObject@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- _NotificationElement._child@69042623 <- ParentDataElement._child@69042623 <- StatefulElement._child@69042623
-  RETAIN TextBook@books.dart (user global): TextBook <- _GrowableList.4[4] <- Category.books <- _GrowableList.0[0] <- Category.subCategories <- _GrowableList.15[15] <- Library.subCategories <- DataRepository._lastSuccessfulLibrary@1709154452 <- LibraryBloc._repository@262342424 <- Context.0[0] <- _Closure <- _ForwardingStreamSubscription._onData@5048458 <- _Closure <- _ForwardingStreamSubscription._onDone@5048458 <- _Closure <- _BroadcastSubscription._onDone@5048458 <- _BroadcastSubscription._previous@5048458 <- _BroadcastSubscription._previous@5048458 <- _AsyncBroadcastStreamController._lastSubscription@5048458 <- _BroadcastStream._controller@5048458 <- _MapStream._source@5048458 <- _WhereStream._source@5048458 <- _ForwardingStreamSubscription._stream@5048458 <- TextBookBloc._bookSortOrderSubscription@375041715 <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocBuilderBaseState._state@1110505903 <- Context.0[0] <- _Closure <- Context.1[1] <- _Closure <- _GrowableList.0[0] <- _Dependency.selectors <- _HashMapEntry.value <- _List.125[125] <- _HashMap._buckets@4220832 <- _InheritedProviderScopeElement._dependents@69042623 <- Context.0[0] <- _Closure <- _BroadcastSubscription._onData@5048458
-  RETAIN Bookmark@bookmark.dart (user global): Bookmark <- _GrowableList.22[22] <- HistoryLoaded.history <- HistoryBloc._state@270502097 <- Context.0[0] <- _Closure <- _ForwardingStreamSubscription._onData@5048458 <- _Closure <- _BroadcastSubscription._onDone@5048458 <- _BroadcastSubscription._previous@5048458 <- _BroadcastSubscription._previous@5048458 <- _AsyncBroadcastStreamController._lastSubscription@5048458 <- UserStateListStore._changes@2968114924 <- SentReportsCounter._lists@2449449904 <- SentReportHistory._counter@2445170307 <- AppReportService._sentHistory@2381229199 <- AppReportBloc._service@2376055307 <- _BlocListenerBaseState._bloc@1112099720 <- Context.0[0] <- _Closure <- _BroadcastSubscription._onData@5048458 <- _BroadcastSubscription._next@5048458 <- _Closure <- _ValueInheritedProviderState._removeListener@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- _List.7[7] <- _CompressedNode.keyValuePairs <- _List.29[29] <- _FullNode.descendants <- PersistentHashMap._root@681137193 <- InheritedElement._inheritedElements@69042623 <- InheritedElement._child@69042623 <- _HashSetEntry.key <- _List.4[4] <- _HashSet._buckets@4220832 <- StatelessElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623
-after_clear_recently_closed rss=1475.7 MB mainHeap=194.0 mainExt=0.0 allHeap=687.4 allExt=0.2 isolates=5
-finished at 180s
+  RETAIN TextBook@books.dart (user global): TextBook <- _GrowableList.4[4] <- Category.books <- _GrowableList.0[0] <- Category.subCategories <- _GrowableList.15[15] <- Library.subCategories <- DataRepository._lastSuccessfulLibrary@1709154452 <- LibraryBloc._repository@262342424 <- Context.0[0] <- _Closure <- _ForwardingStreamSubscription._onData@5048458 <- _Closure <- _ForwardingStreamSubscription._onDone@5048458 <- _Closure <- _BroadcastSubscription._onDone@5048458 <- _BroadcastSubscription._previous@5048458 <- _BroadcastSubscription._previous@5048458 <- _AsyncBroadcastStreamController._lastSubscription@5048458 <- _BroadcastStream._controller@5048458 <- _MapStream._source@5048458 <- _WhereStream._source@5048458 <- _ForwardingStreamSubscription._stream@5048458 <- TextBookBloc._bookSortOrderSubscription@375041715 <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1112099720 <- Context.0[0] <- _Closure <- Context.1[1] <- _Closure <- _GrowableList.0[0] <- _Dependency.selectors <- _HashMapEntry.value <- _List.126[126] <- _HashMap._buckets@4220832 <- _InheritedProviderScopeElement._dependents@69042623 <- Context.0[0] <- _Closure <- _BroadcastSubscription._onData@5048458
+  RETAIN Bookmark@bookmark.dart (user global): Bookmark <- _GrowableList.64[64] <- HistoryLoaded.history <- HistoryBloc._state@270502097 <- _CreateInheritedProviderState._value@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- _List.9[9] <- _CompressedNode.keyValuePairs <- _List.18[18] <- _FullNode.descendants <- PersistentHashMap._root@681137193 <- StatefulElement._inheritedElements@69042623 <- _MaterialState._element@69042623 <- _RenderInkFeatures.vsync <- RenderCustomPaint._child@56266271 <- RenderPhysicalShape._child@56266271 <- RenderConstrainedBox._child@56266271 <- _RenderInputPadding._child@56266271 <- RenderSemanticsAnnotations._child@56266271 <- RenderWrap._lastChild@56266271 <- RenderFlex._lastChild@56266271 <- RenderPadding._child@56266271 <- RenderDecoratedBox._child@56266271 <- _RenderInkFeatures._child@56266271 <- RenderCustomPaint._child@56266271 <- RenderPhysicalShape._child@56266271 <- RenderCustomSingleChildLayoutBox._child@56266271 <- SingleChildRenderObjectElement._renderObject@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- _LayoutBuilderElement._child@199188862 <- _Closure <- _RenderLayoutBuilder._callback@199188862 <- _RenderTheater._lastChild@56266271 <- _OverlayEntryWidgetState._theater@202319124 <- ValueNotifier._value@43102275 <- OverlayEntry._overlayEntryStateNotifier@202319124 <- _GrowableList.3[3] <- OverlayState._entries@202319124 <- OverlayEntry._overlay@202319124
+after_clear_recently_closed rss=1875.7 MB (RssAnon:1302248kB RssFile:608408kB) mainHeap=200.8 mainExt=0.0 allHeap=722.1 allExt=0.1 isolates=5
+finished at 1139s
