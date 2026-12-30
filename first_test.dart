@@ -3,11 +3,13 @@
 // first use in the process; the warm samples use other queries / books, so no
 // result cache answers them.
 // Run: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/first_test.dart --only '<name>' ...
+import 'dart:convert';
 import 'dart:developer' as dev;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/app_report/services/recent_book_opens.dart';
 import 'package:otzaria/find_ref/view/find_ref_panel.dart';
 import 'package:otzaria/library/view/library_rows.dart';
 import 'package:otzaria/navigation/view/reading_tab_strip.dart';
@@ -84,6 +86,11 @@ bool _mark1(bool done) {
 }
 
 Future<void> _printWindow(String name) async {
+  final attempts = RecentBookOpens.instance.collect()['attempts'] as List;
+  if (attempts.isNotEmpty) {
+    // ignore: avoid_print
+    print('OPENPHASES $name ${jsonEncode(attempts.first)}');
+  }
   if (_t0 != null && _t1 != null) {
     // ignore: avoid_print
     print('TLWIN $name $_t0 $_t1');

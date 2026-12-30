@@ -1,0 +1,84 @@
+diff --git a/lib/app_report/services/recent_book_opens.dart b/lib/app_report/services/recent_book_opens.dart
+index b83c8b4fd..3b255b82e 100644
+--- a/lib/app_report/services/recent_book_opens.dart
++++ b/lib/app_report/services/recent_book_opens.dart
+@@ -226,7 +226,8 @@ class BookOpenAttempt {
+     if (_id != null) 'id': _id,
+     if (_stalled) 'stalled': true,
+     if (_stalled && _phase != null && _finalOutcome == null) 'phase': _phase,
+-    if (_stalled && (_phase != null || _phaseMs.isNotEmpty))
++    // MEASUREMENT ONLY (perf30-first2, not committed): always
++    if (_phase != null || _phaseMs.isNotEmpty)
+       'phases': _phaseDurations(),
+   };
+ 
+diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
+index 70942a974..f94276e56 100644
+--- a/lib/data/data_providers/db_read_worker.dart
++++ b/lib/data/data_providers/db_read_worker.dart
+@@ -445,6 +445,18 @@ class DbReadWorker {
+             worker._lifecycleRecovery != null,
+       );
+ 
++  /// ה-worker של קריאות הטווח נוצר בבקשה הראשונה, כלומר בתוך פתיחת הספר
++  /// הראשונה אחרי ההפעלה (כ-100ms במחשב חלש). [warmUp] יוצר אותו מראש, אחרי
++  /// חשיפת החלון. אינו עושה דבר כשהמסד משוחרר או כשה-worker כבר קיים.
++  static Future<void> warmUp() async {
++    if (isReleased) return;
++    try {
++      await _instanceOrSpawn(_ranges);
++    } catch (_) {
++      // חימום בלבד: הבקשה הראשונה תנסה שוב.
++    }
++  }
++
+   static Future<DbReadWorker> _instanceOrSpawn(_WorkerSlot slot) {
+     final existing = slot.instance;
+     if (existing != null && !existing._disposed) return Future.value(existing);
+@@ -477,6 +489,14 @@ class DbReadWorker {
+   }
+ 
+   static Future<DbReadWorker> _spawn(_WorkerSlot slot) async {
++    final firstT = Stopwatch()..start(); // MEASUREMENT ONLY
++    try { return await _spawnInner(slot); } finally {
++      // ignore: avoid_print
++      print('FIRSTT ${DateTime.now().toIso8601String()} spawn ${slot.name} ${firstT.elapsedMilliseconds}ms');
++    }
++  }
++
++  static Future<DbReadWorker> _spawnInner(_WorkerSlot slot) async {
+     await QueryLoader.initialize();
+     final service = DbReadWorker._(slot);
+     service._messagesSub = service._receivePort.listen(service._handleMessage);
+@@ -552,7 +572,10 @@ class DbReadWorker {
+     final reservation = _ReadReservation(bytes);
+     slot.reads.add(reservation);
+     slot.pendingBytes += bytes;
++    final firstT = Stopwatch()..start(); // MEASUREMENT ONLY
+     final run = _requestOnSlot(slot, method, args, generation).whenComplete(() {
++      // ignore: avoid_print
++      print('FIRSTT ${DateTime.now().toIso8601String()} req ${slot.name} $method ${firstT.elapsedMilliseconds}ms');
+       slot.reads.remove(reservation);
+       slot.pendingBytes -= bytes;
+       if (slot.reads.isEmpty && slot.instance == null) slot.stalled = false;
+diff --git a/lib/main.dart b/lib/main.dart
+index 8065bfb4b..b4f076047 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -46,6 +46,7 @@ import 'package:otzaria/settings/engine/settings_repository.dart';
+ import 'package:otzaria/update/differential/swap_recovery.dart';
+ import 'package:otzaria/tabs/services/windows_jump_list_service.dart';
+ import 'package:otzaria/tabs/tabs_repository.dart';
++import 'package:otzaria/data/data_providers/db_read_worker.dart';
+ import 'package:otzaria/data/repository/data_repository.dart';
+ import 'package:path_provider/path_provider.dart';
+ import 'package:otzaria/app_bloc_observer.dart';
+@@ -1422,6 +1423,8 @@ Future<void> _runDeferredCacheWarmups() async {
+       if (kDebugMode) debugPrint('Failed to warm up dictionary: $e');
+     }),
+   );
++  // פתיחת הספר הראשונה לא תמתין ל-spawn של ה-worker (perf30-first).
++  unawaited(DbReadWorker.warmUp());
+   unawaited(
+     BooksCache.instance.warmUp().catchError((e) {
+       if (kDebugMode) debugPrint('Failed to warm up BooksCache: $e');

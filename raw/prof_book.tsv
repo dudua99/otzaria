@@ -1,0 +1,10 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	38.3	first book open	cold	0	187.2	701.0		127.2	13	13	13		7880.0	876.1	32	140	60929	14658		127.2	548.4	73.0	37.3	0.0	1582.0	98.2	182.9	2
+normal	1	38.3	first book open	warm	1	175.1	501.7		136.9	12	12	12		9360.0	1170.3	0	60	51865	14020		136.9	13268.2	135.5	0.0	0.0	1984.0	51.7	167.0	5
+normal	1	38.3	first book open	warm	2	151.8	481.0		115.1	10	10	10		9160.0	1126.6	0	64	54412	13993		115.1	10738.7	115.0	0.0	0.0	2049.0	37.4	168.1	1
+normal	2	40.3	first book open	cold	0	181.6	598.3		61.1	12	12	12		7020.0	864.4	0	196	61053	14728		61.1	388.2	59.1	1.8	0.0	1584.9	39.2	170.3	0
+normal	2	40.3	first book open	warm	1	146.5	465.1		125.2	11	11	11		8800.0	1184.4	0	64	51981	13950		125.2	12878.6	124.2	0.0	0.0	1960.6	33.9	173.3	2
+normal	2	40.3	first book open	warm	2	192.4	488.8		129.0	10	10	10		9280.0	1176.3	0	32	54627	13897		129.0	10454.3	127.5	0.0	0.0	1991.3	54.7	158.3	3
+normal	3	37.0	first book open	cold	0	165.1	580.4		108.0	13	13	13		6880.0	879.4	0	176	61107	14665		108.0	176.8	4.9	1.0	0.0	1481.4	61.2	168.3	1
+normal	3	37.0	first book open	warm	1	182.5	501.7		133.5	11	11	11		9430.0	1070.3	0	60	52164	14053		133.5	13364.8	133.4	0.0	0.0	2049.1	43.2	164.4	5
+normal	3	37.0	first book open	warm	2	226.8	551.7		157.3	11	11	11		9950.0	1183.7	0	68	53842	13722		157.3	247.7	5.5	8.2	0.0	2095.8	49.3	165.1	3

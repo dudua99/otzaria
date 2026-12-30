@@ -28,11 +28,28 @@ while True:
             break
     time.sleep(0.2)
 
-ws = websocket.create_connection(uri.replace("http://", "ws://").rstrip("/") + "/ws", timeout=120)
+ws = None
 _id = 0
 
 
+def connect():
+    global ws
+    ws = websocket.create_connection(uri.replace("http://", "ws://").rstrip("/") + "/ws", timeout=120)
+
+
+connect()
+
+
 def call(method, **params):
+    try:
+        return _call(method, **params)
+    except websocket.WebSocketException:
+        # the service drops the connection on some isolates: reconnect once
+        connect()
+        return _call(method, **params)
+
+
+def _call(method, **params):
     global _id
     _id += 1
     ws.send(json.dumps({"jsonrpc": "2.0", "id": str(_id), "method": method, "params": params}))
@@ -62,7 +79,13 @@ def fname(f):
 
 def report(name, t0, t1):
     out = []
-    for iso in call("getVM")["isolates"]:
+    isolates = call("getVM")["isolates"]
+    # the main isolate first: a dropped connection must not cost it
+    isolates.sort(key=lambda i: 0 if i.get("name", "").startswith("main") else 1)
+    for iso in isolates:
+        # getCpuSamples on this isolate stops the VM service (seen 30.12)
+        if "book search" in iso.get("name", ""):
+            continue
         try:
             s = call("getCpuSamples", isolateId=iso["id"], timeOriginMicros=t0, timeExtentMicros=t1 - t0)
         except Exception as e:  # noqa: BLE001
