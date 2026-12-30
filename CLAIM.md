@@ -26,3 +26,4 @@ done so far:
 - related tests (376 files: test/text_book + importers, -j 2): branch +4635 ~1 -0, base(dev bcaafd11b) +4632 ~1 -0 (3 new tests)
 - ui_lint: no new; analyze touched files clean
 next: profile build + weak measurement in worktree /home/user/meas (dev + perf/action-probe-btn tool + measure30 scenario), --runs 2 --warm 2 --count-builds, dev then branch
+heartbeat: 2026-12-30T06:41:18Z profile build + weak run of dev in /home/user/meas (tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/reader_links_scroll_test.dart --cpu weak --runs 2 --warm 2 --count-builds); needs tool/perf_probe/setup_linux_probe_env.sh first
