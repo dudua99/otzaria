@@ -1,0 +1,49 @@
+name: tmp-fs0x0
+on:
+  push:
+    branches: ['tmp/fs0x0-*']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    env:
+      UseMultiToolTask: 'true'
+      EnforceProcessCountAcrossBuilds: 'true'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      SENTRY_NATIVE_FETCH_METHOD: git
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 10}
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/seforim-engine-from-source
+      - uses: dtolnay/rust-toolchain@stable
+      - shell: pwsh
+        run: python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --with-sentry
+      - name: probe on the branch (fix/layout-swap-5994)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          flutter test integration_test/fs0x0_probe_windows_test.dart -d windows -r expanded --timeout 5m 2>&1 | Tee-Object -Variable out
+          Write-Output "RESULT branch exit=$LASTEXITCODE"
+      - name: probe on dev lib (bcaafd11bb8175be5ac6375223f3190893d7b788)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          git checkout bcaafd11bb8175be5ac6375223f3190893d7b788 -- lib/theme/app_density.dart lib/navigation/view/main_window_screen.dart
+          git diff --stat HEAD
+          flutter test integration_test/fs0x0_probe_windows_test.dart -d windows -r expanded --timeout 5m 2>&1 | Tee-Object -Variable out
+          Write-Output "RESULT dev exit=$LASTEXITCODE"
+          git checkout HEAD -- lib
+      - name: probe on the branch, again
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          flutter test integration_test/fs0x0_probe_windows_test.dart -d windows -r expanded --timeout 5m 2>&1 | Tee-Object -Variable out
+          Write-Output "RESULT branch2 exit=$LASTEXITCODE"
