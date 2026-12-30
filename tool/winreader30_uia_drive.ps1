@@ -68,19 +68,29 @@ public static class W {
 '@
 [W]::Watch()
 
+
+$msok = $false
+try {
+  Add-Type -ReferencedAssemblies Accessibility -TypeDefinition (Get-Content -Raw -Encoding UTF8 "$PSScriptRoot\winreader30_msaa.cs")
+  $msok = $true
+  "msaa loaded" | Out-File -Append "$io\u3.log" -Encoding utf8
+} catch { "msaa load failed: $_" | Out-File -Append "$io\u3.log" -Encoding utf8 }
 $u3ok = $false
 try {
   $pk = "$io\interop"
   New-Item -ItemType Directory -Force $pk | Out-Null
   Invoke-WebRequest -UseBasicParsing -Uri 'https://www.nuget.org/api/v2/package/Interop.UIAutomationClient/10.19041.0' -OutFile "$pk\i.zip"
-  Expand-Archive -Force "$pk\i.zip" "$pk\x"
-  $dll = (Get-ChildItem -Recurse "$pk\x" -Filter Interop.UIAutomationClient.dll | Where-Object { $_.FullName -match 'net4' } | Select-Object -First 1).FullName
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  if (Test-Path "$pk\x") { Remove-Item -Recurse -Force "$pk\x" }
+  [System.IO.Compression.ZipFile]::ExtractToDirectory("$pk\i.zip", "$pk\x")
+  $dll = "$pk\x\lib\net45\Interop.UIAutomationClient.dll"
+  if (-not (Test-Path $dll)) { $dll = $null }
   if (-not $dll) { $dll = (Get-ChildItem -Recurse "$pk\x" -Filter Interop.UIAutomationClient.dll | Select-Object -First 1).FullName }
   Add-Type -Path $dll
   Add-Type -ReferencedAssemblies $dll -TypeDefinition (Get-Content -Raw -Encoding UTF8 "$PSScriptRoot\winreader30_u3.cs")
   $u3ok = $true
-  "u3 loaded from $dll" | Out-File -Append "$io\driver.log" -Encoding utf8
-} catch { "u3 load failed: $_" | Out-File -Append "$io\driver.log" -Encoding utf8 }
+  "u3 loaded from $dll" | Out-File -Append "$io\u3.log" -Encoding utf8
+} catch { "u3 load failed: $_ $($_.Exception | Format-List -Force | Out-String)" | Out-File -Append "$io\u3.log" -Encoding utf8 }
 
 $A = [System.Windows.Automation.AutomationElement]
 $props = @(
@@ -149,7 +159,8 @@ function Dump($win, $path) {
 }
 
 function Focused() {
-  if ($u3ok) { return [U3]::Focused() }
+  $mf = ''; if ($msok) { try { $mf = " || msaa: " + [M]::Focus($hwnd) } catch { $mf = " || msaa ERR" } }
+  if ($u3ok) { return ([U3]::Focused() + $mf) }
   try {
     $f = $A::FocusedElement
     $c = $f.Current
@@ -161,7 +172,7 @@ function Focused() {
       if ($sel.Length -gt 0) { $rects = $sel[0].GetBoundingRectangles(); $tp = "text-sel-rects=$($rects.Length)" + $(if ($rects.Length) { ' ' + $rects[0] } else { '' }) }
       else { $tp = 'text-no-sel' }
     } catch { $tp = 'no-text-pattern' }
-    return (@(($c.ControlType.ProgrammaticName -replace 'ControlType\.', ''), (Clip $c.Name), (Clip $c.AutomationId), ('{0:0},{1:0},{2:0}x{3:0}' -f $r.X, $r.Y, $r.Width, $r.Height), $tp) -join "`t")
+    return (@(($c.ControlType.ProgrammaticName -replace 'ControlType\.', ''), (Clip $c.Name), (Clip $c.AutomationId), ('{0:0},{1:0},{2:0}x{3:0}' -f $r.X, $r.Y, $r.Width, $r.Height), $tp) -join "`t") + $mf
   } catch { return "ERR $_" }
 }
 
@@ -183,7 +194,8 @@ foreach ($t in 0, 5, 15, 30) {
   $prev = $t
   $c2 = -1; try { $c2 = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition).Count } catch {}
   $c3 = -1; if ($u3ok) { try { $c3 = [U3]::Count($hwnd) } catch { $c3 = "ERR $_" } }
-  $diag.Add("t+${t}s uia2-raw-descendants=$c2 uia3-descendants=$c3")
+  $cm = -1; if ($msok) { try { $cm = [M]::Count($hwnd) } catch { $cm = "ERR $_" } }
+  $diag.Add("t+${t}s uia2-raw-descendants=$c2 uia3-descendants=$c3 msaa-nodes=$cm")
 }
 [IO.File]::WriteAllLines("$io\diag.txt", $diag, [Text.Encoding]::UTF8)
 $global:log = New-Object System.Collections.Generic.List[string]
@@ -195,6 +207,7 @@ function Snap($name) {
   $sw = [Diagnostics.Stopwatch]::StartNew()
   $path = ("$io\uia-{0:00}-$name.tsv" -f $global:n)
   if ($u3ok) { try { [IO.File]::WriteAllText($path, [U3]::Dump($hwnd, 8000), [Text.Encoding]::UTF8) } catch { "ERR $_" | Out-File $path } } else { Dump $win $path }
+  if ($msok) { try { [IO.File]::WriteAllText(($path -replace 'uia-', 'msaa-'), [M]::Walk($hwnd, 8000), [Text.Encoding]::UTF8) } catch { "ERR $_" | Out-File ($path -replace 'uia-', 'msaa-') } }
   L "== snap $($global:n) $name ($($sw.ElapsedMilliseconds) ms) focus: $(Focused)"
 }
 function Keys($name, $count) {
