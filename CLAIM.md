@@ -18,3 +18,7 @@ done so far:
 - text search NOT measurable: v44 prebuilt index is the old tantivy layout at index/ root; dev (since #8213) reads index/library -> "אינדקס החיפוש לא קיים"
 next: running /tmp/w/runall.sh = --only per action, 5 launches, warm 2 (book open, commentary, settings, find-ref) -> /tmp/w/ap/normal_*.tsv
 heartbeat: 2026-12-30T04:15:25Z
+done so far:
+- normal (4 cores), 5 launches each, content_ms median cold vs warm: book open 476 vs 347; settings 210 vs 147; commentary 92 vs 78; find-ref 612 vs 537-640 (no gap). All gaps < 300ms on normal
+next: /tmp/w/run2.sh: weak (1 core 40%) book open / settings / find-ref (+ commentary weak already: 131-246 cold vs 94-282 warm after the first launch)
+heartbeat: 2026-12-30T04:34:12Z
