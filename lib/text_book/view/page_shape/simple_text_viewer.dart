@@ -2512,8 +2512,13 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
               ? kParagraphCommentatorsMenuLabel
               : kSectionCommentatorsMenuLabel,
           commentatorsEnabled: state.availableCommentators.isNotEmpty,
+          // הקורא אינו נבנה מחדש כשרק דגל טעינת הקישורים משתנה
+          // (shouldRebuildReader): תת-התפריט קורא את המצב העדכני.
           commentatorChildrenBuilder: () => _buildCommentatorsMenuItems(
-            state,
+            switch (bloc.state) {
+              final TextBookLoaded current => current,
+              _ => state,
+            },
             index,
             commentatorsSelection,
           ),
@@ -2901,13 +2906,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
       notesProtection: state.protection,
       displayProfile: state.commentaryDisplayProfile,
       maxFontSize: widget.fontSize,
-      // הקורא אינו נבנה מחדש כשרק הדגל משתנה (shouldRebuildReader).
-      linksLoading:
-          switch (bloc.state) {
-            TextBookLoaded(:final linksLoading) => linksLoading,
-            _ => state.linksLoading,
-          } ||
-          isLoading,
+      linksLoading: state.linksLoading || isLoading,
       showAllLabel: section == null
           ? 'הצג את כל המפרשים על פסקה זו'
           : 'הצג את כל המפרשים על קטע זה',
