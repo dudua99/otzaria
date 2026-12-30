@@ -12,3 +12,4 @@ heartbeat: 2026-12-30T15:27:13Z
 wip: wip/qa-src8433 89208c779
 - found: ghost button text 13.5/11/5 px below label baseline (scale 1/1.3/2); test d1fb8a81c fails on 0d9fed546; fix 89208c779 (row baseline option)
 next: related suite branch vs base, analyze/format/ui_lint, merge-tree, push to fix branch, prbody
+done: prbody/src8433-qa ce1befd (fix branch head 89208c779)
