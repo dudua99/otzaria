@@ -1,0 +1,49 @@
+name: hang8537 probe (tmp)
+on:
+  push:
+    branches: ['tmp/hang8537-probe']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flutter 3.50.1
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.1-stable.zip -OutFile flutter.zip
+          Expand-Archive flutter.zip -DestinationPath C:\
+          "C:\flutter\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Build
+        shell: pwsh
+        working-directory: hang_probe
+        run: |
+          flutter config --enable-windows-desktop --no-analytics
+          flutter create --platforms=windows --project-name hang_probe .
+          flutter pub get
+          flutter build windows --release
+      - name: Run
+        shell: pwsh
+        working-directory: hang_probe
+        timeout-minutes: 30
+        run: |
+          $out = "$env:GITHUB_WORKSPACE\probe_out.txt"
+          $p = Start-Process -FilePath build\windows\x64\runner\Release\hang_probe.exe -ArgumentList $out -PassThru
+          $ok = $p.WaitForExit(1700000)
+          if (-not $ok) { Stop-Process -Id $p.Id -Force; "KILLED after timeout" | Out-File -Append $out }
+          Get-Content $out
+          (Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction SilentlyContinue).pv | Out-File -Append $out
+      - name: Save results
+        if: always()
+        shell: bash
+        run: |
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git config commit.gpgsign false
+          mkdir -p results
+          cp probe_out.txt results/probe_out_${GITHUB_RUN_ID}.txt || echo "no output" > results/probe_out_${GITHUB_RUN_ID}.txt
+          git add results
+          git commit -m "probe results ${GITHUB_RUN_ID}"
+          git push origin HEAD:tmp/hang8537-probe
