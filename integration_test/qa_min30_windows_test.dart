@@ -9,7 +9,9 @@ import 'package:window_manager/window_manager.dart';
 
 // QA of min30 (not for the PR): more window paths on the real runner.
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  // engine-driven frames are drawn as in the app (default policy skips them)
+  b.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
   final binding = SchedulerBinding.instance;
 
   Future<void> waitFor(bool Function() done, String what) async {
