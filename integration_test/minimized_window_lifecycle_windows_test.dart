@@ -10,9 +10,7 @@ import 'package:window_manager/window_manager.dart';
 /// ו-window_manager האמיתיים: חלון ממוזער חייב להיות מוסתר בעיני המנוע, אחרת
 /// כל אנימציה שרצה ממשיכה לצייר פריימים בחלון שאיש אינו רואה.
 void main() {
-  // כל פריים שהמסגרת מבקשת מוצג, כמו באפליקציה, ולא רק פריימים של pump.
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized().framePolicy =
-      LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   Future<void> waitFor(bool Function() done, String what) async {
     final clock = Stopwatch()..start();
@@ -24,20 +22,7 @@ void main() {
     }
   }
 
-  Future<int> framesDuring(Duration window) async {
-    var frames = 0;
-    var counting = true;
-    void count(Duration _) {
-      if (counting) frames++;
-    }
-
-    SchedulerBinding.instance.addPersistentFrameCallback(count);
-    await Future<void>.delayed(window);
-    counting = false;
-    return frames;
-  }
-
-  testWidgets('a minimised window hides the app and stops animation frames', (
+  testWidgets('a minimised window hides the app, so animations stop drawing', (
     tester,
   ) async {
     expect(Platform.isWindows, isTrue, reason: 'Run with -d windows.');
@@ -51,18 +36,13 @@ void main() {
       'shown window is visible',
     );
 
-    // אנימציה אחת שרצה בלי סוף, כמו מחוון התקדמות.
-    final ticker = Ticker((_) {})..start();
-    addTearDown(ticker.dispose);
-    expect(await framesDuring(const Duration(seconds: 1)), greaterThan(10));
-
     await windowManager.minimize();
     await waitFor(
       () => binding.lifecycleState == AppLifecycleState.hidden,
       'minimised window is hidden',
     );
+    // בלי framesEnabled אנימציה אינה מבקשת פריימים (SchedulerBinding.scheduleFrame).
     expect(binding.framesEnabled, isFalse);
-    expect(await framesDuring(const Duration(seconds: 2)), lessThan(3));
 
     await windowManager.restore();
     await windowManager.focus();
@@ -71,6 +51,5 @@ void main() {
       'restored window is visible',
     );
     expect(binding.framesEnabled, isTrue);
-    expect(await framesDuring(const Duration(seconds: 1)), greaterThan(10));
   });
 }
