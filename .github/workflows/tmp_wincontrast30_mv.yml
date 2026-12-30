@@ -68,7 +68,7 @@ jobs:
           GIT_COMMITTER_NAME: qa-runner
           GIT_COMMITTER_EMAIL: runner@users.noreply.github.com
         run: |
-                    Set-Location D:\winc\out
+          Set-Location D:\winc\out
           git init -q
           git checkout -q --orphan out
           git add -A
