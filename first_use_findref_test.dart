@@ -114,6 +114,9 @@ void main() {
         titlesByBookId: data.titlesByBookId,
       );
       debugPrint('FU acronym_cache_ms=${lap()}');
+      // כמו main.dart בעלייה.
+      await ReferenceBooksCache.instance.warmUp();
+      debugPrint('FU reference_books_warm_ms=${lap()}');
       // פתיחת החלונית: חימום ברקע.
       final warm = Future.wait([
         repo.prewarmGlobalAltToc(),
@@ -122,6 +125,21 @@ void main() {
       if (mode == 'afterWarm') {
         await warm;
         debugPrint('FU panel_prewarm_ms=${lap()}');
+      }
+      for (final pre in (Platform.environment['FU_PRE'] ?? '').split(',')) {
+        if (pre.isEmpty) continue;
+        sw.reset();
+        switch (pre) {
+          case 'works':
+            await worker.getBookCollectiveWorks();
+          case 'base':
+            await worker.getBookBaseTexts();
+          case 'alt':
+            await worker.getAltStructureBookIds();
+          default:
+            await repo.findRefs(pre);
+        }
+        debugPrint('FU pre "$pre" ms=${sw.elapsedMilliseconds}');
       }
       final queries = (Platform.environment['FU_Q'] ??
               'ברכות ב,שבת קיב,משנה ברורה סימן א,רמבם הלכות שבת פרק ג,ברכות ב')
