@@ -7,3 +7,6 @@ done so far:
 - rule proven from SeforimLibrary ecc36f15a: stored types EIN_MISHPAT MESORAT_HASHAS QUOTATION MISHNAH_IN_TALMUD SUPER_COMMENTARY + named Sefaria types are written only from Sefaria's CSV; COMMENTARY/REFERENCE/RELATED/OTHER/TARGUM/MIDRASH/FOOTNOTES/LINKER/SOURCE can be ours -> Otzaria
 - website: branch feat/link-report-origin-8507 local (linkBelongsToSefaria in link-target.js, new fixture case wrong_target_sefaria_link, link-route.test.mjs 34/34)
 next: app fix (targetBook.sourceFolder from resolveLinkTargetSourceFolder in error_report_dialog.dart + contract _keys), suites, website.patch, prbody
+heartbeat: 2026-12-30T20:36:18Z
+done so far: app branch feat/link-report-origin-8507 @ 61ff49f08 pushed; website patch ready (base c30372d7c); related app suites branch done (+1938 -3), dev running (/tmp/claude-0/runrel.sh)
+next: compare suites, write prbody/linkroute8507-fix (BODY-app.md, BODY-website.md, website.patch, VERDICT.md)
