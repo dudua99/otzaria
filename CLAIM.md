@@ -21,3 +21,4 @@ done so far (added):
 - 3 failing tests of the WIP's fix 2 adapted (permission_revoke: assert repo got recordTabClosure; uninstall_race: real DB journal, table cleared + ensureLoaded in setUp)
 running: suite test/plugins test/tools test/workspaces backup_service tools_management_panel test/tabs -> /tmp/cl2.log
 next: check suite; then fix 4 (closed windows: WindowSession watermark or prune ViewWindowOpener._closed + kept slots; count them in pluginTabsToClose), fix 5 (drag in flight), then split WIP into clean commits on fix/close-disabled-plugin-tabs-7883-v5, BODY with commit-point table (NOTES-close7883e.md)
+heartbeat: 2026-12-30T23:48:40Z wip 33153a4e9 (NOTES updated with progress + design for fix 4/5); suite running, no failures so far
