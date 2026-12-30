@@ -18,3 +18,5 @@ next: B = flutter test test/all8440/cost_test.dart --dart-define=INBOOK_LIMIT=<1
 wip: wip/fix-all8440 382ec485c (raw TSVs in test/all8440/data)
 done so far: A done. B worker path done at 1000/3000/5000/10000/none (4 cores) and 1000/5000 (taskset 2 cores). Engine path via the screen returns 0 in this harness (facets [] + gateway) -> engine measured directly in test/all8440/engine_test.dart: ~1.5 s per 1000 hits, linear (BY: 1000 -> 1.45 s, 5000 -> 7.4 s, 8339 -> 12 s).
 next: /tmp/w/B/chain3.sh (weak none worker, extreme 'לא' BY worker, parts_test C, engine weak), then TABLE.tsv + ANSWER.md + VERDICT.md -> prbody/all8440-fix.
+---
+2026-12-30T15:54:06Z done: prbody/all8440-fix 3b60414 (wip/fix-all8440 @ 6f0909217)
