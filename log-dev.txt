@@ -1,0 +1,44 @@
+app up=true
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE plain-open | paneOpen=true results=625 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE plain-next1 | paneOpen=true results=625 blocSearch="בשר" selected=23 | reader hits=0 current=0 paragraphs=47
+CASE plain-next5 | paneOpen=true results=625 blocSearch="בשר" selected=191 | reader hits=0 current=0 paragraphs=47
+shot plain-next5 1028x751 top: #fff8f4:58% #f3e6da:24% #fbdebc:5%
+pane text fields=1
+CASE typed-open | paneOpen=true results=625 blocSearch="בשר" selected=191 | reader hits=0 current=0 paragraphs=47
+CASE typed-next1 | paneOpen=true results=625 blocSearch="בשר" selected=270 | reader hits=0 current=0 paragraphs=47
+CASE typed-next3 | paneOpen=true results=625 blocSearch="בשר" selected=302 | reader hits=0 current=0 paragraphs=47
+shot typed-next3 1028x751 top: #fff8f4:61% #f3e6da:22% #fbdebc:6%
+CASE after-switch-back | paneOpen=true results=625 blocSearch="בשר" selected=302 | reader hits=0 current=0 paragraphs=49
+CASE after-switch-next1 | paneOpen=true results=625 blocSearch="בשר" selected=302 | reader hits=0 current=0 paragraphs=49
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE opt קידומות דקדוקיות open | paneOpen=true results=577 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE opt קידומות דקדוקיות next2 | paneOpen=true results=577 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE opt סיומות דקדוקיות open | paneOpen=true results=365 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE opt סיומות דקדוקיות next2 | paneOpen=true results=365 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE opt כתיב מלא/חסר open | paneOpen=true results=340 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE opt כתיב מלא/חסר next2 | paneOpen=true results=340 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE opt חלק ממילה open | paneOpen=true results=622 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE opt חלק ממילה next2 | paneOpen=true results=622 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE opt קידומות open | paneOpen=true results=578 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE opt קידומות next2 | paneOpen=true results=578 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE opt סיומות open | paneOpen=true results=373 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE opt סיומות next2 | paneOpen=true results=373 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE opt שגיאות כתיב open | paneOpen=true results=340 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE opt שגיאות כתיב next2 | paneOpen=true results=340 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE two-words open | paneOpen=true results=13 blocSearch="בשר בחלב" selected=null | reader hits=0 current=0 paragraphs=46
+CASE two-words next2 | paneOpen=true results=13 blocSearch="בשר בחלב" selected=834 | reader hits=0 current=0 paragraphs=47
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+CASE advanced open | paneOpen=true results=625 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE advanced next2 | paneOpen=true results=625 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+CASE combined open | paneOpen=true results=625 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+CASE combined next2 | paneOpen=true results=625 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+shot combined-next2 1028x751 top: #fff8f4:58% #f3e6da:25% #fbdebc:5%
+done

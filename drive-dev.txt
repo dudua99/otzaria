@@ -1,0 +1,366 @@
+Building Windows application...                                   438.8s
+√ Built build\windows\x64\runner\Profile\otzaria.exe
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:52184/u70JJGD3XBE=/
+VMServiceFlutterDriver: Isolate found with number: 3955162077976943
+VMServiceFlutterDriver: Isolate 3955162077976943 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+00:00 +0: hl8552 matrix
+Setting PdfrxEntryFunctions instance: Instance of '_CooperativePdfiumPreloadGate'
+VMServiceFlutterDriver: Connected to Flutter application.
+Pdfrx cache directory set to: C:\Users\RUNNER~1\AppData\Local\Temp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 0ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+⏱️ Transaction (books+categories): 221ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 37ms
+[BooksCache] Loaded 8372 books into shared cache
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 305ms
+WINC app up=true
+Library version from schema_meta: 44
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at D:\winc\data\databases\cache.db
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📁 File does not exist
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+WINC CASE plain-open | paneOpen=true results=625 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE plain-next1 | paneOpen=true results=625 blocSearch="בשר" selected=23 | reader hits=0 current=0 paragraphs=47
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE plain-next5 | paneOpen=true results=625 blocSearch="בשר" selected=191 | reader hits=0 current=0 paragraphs=47
+WINC shot plain-next5 1028x751 top: #fff8f4:58% #f3e6da:24% #fbdebc:5%
+WINC pane text fields=1
+WINC CASE typed-open | paneOpen=true results=625 blocSearch="בשר" selected=191 | reader hits=0 current=0 paragraphs=47
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE typed-next1 | paneOpen=true results=625 blocSearch="בשר" selected=270 | reader hits=0 current=0 paragraphs=47
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE typed-next3 | paneOpen=true results=625 blocSearch="בשר" selected=302 | reader hits=0 current=0 paragraphs=47
+WINC shot typed-next3 1028x751 top: #fff8f4:61% #f3e6da:22% #fbdebc:6%
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE after-switch-back | paneOpen=true results=625 blocSearch="בשר" selected=302 | reader hits=0 current=0 paragraphs=49
+WINC CASE after-switch-next1 | paneOpen=true results=625 blocSearch="בשר" selected=302 | reader hits=0 current=0 paragraphs=49
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+📚 TextBookSearch: rawResults=0, filteredResults=0, title="שולחן ערוך, יורה דעה"
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt קידומות דקדוקיות open | paneOpen=true results=577 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt קידומות דקדוקיות next2 | paneOpen=true results=577 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+📚 TextBookSearch: rawResults=0, filteredResults=0, title="שולחן ערוך, יורה דעה"
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt סיומות דקדוקיות open | paneOpen=true results=365 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt סיומות דקדוקיות next2 | paneOpen=true results=365 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+📚 TextBookSearch: rawResults=0, filteredResults=0, title="שולחן ערוך, יורה דעה"
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt כתיב מלא/חסר open | paneOpen=true results=340 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt כתיב מלא/חסר next2 | paneOpen=true results=340 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+📚 TextBookSearch: rawResults=0, filteredResults=0, title="שולחן ערוך, יורה דעה"
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt חלק ממילה open | paneOpen=true results=622 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt חלק ממילה next2 | paneOpen=true results=622 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+📚 TextBookSearch: rawResults=0, filteredResults=0, title="שולחן ערוך, יורה דעה"
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt קידומות open | paneOpen=true results=578 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt קידומות next2 | paneOpen=true results=578 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+📚 TextBookSearch: rawResults=0, filteredResults=0, title="שולחן ערוך, יורה דעה"
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt סיומות open | paneOpen=true results=373 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt סיומות next2 | paneOpen=true results=373 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+📚 TextBookSearch: rawResults=0, filteredResults=0, title="שולחן ערוך, יורה דעה"
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt שגיאות כתיב open | paneOpen=true results=340 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE opt שגיאות כתיב next2 | paneOpen=true results=340 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE two-words open | paneOpen=true results=13 blocSearch="בשר בחלב" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE two-words next2 | paneOpen=true results=13 blocSearch="בשר בחלב" selected=834 | reader hits=0 current=0 paragraphs=47
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE advanced open | paneOpen=true results=625 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE advanced next2 | paneOpen=true results=625 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Loaded per-book settings for: o__61__שולחן ערוך, יורה דעה
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE combined open | paneOpen=true results=625 blocSearch="בשר" selected=null | reader hits=0 current=0 paragraphs=46
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC CASE combined next2 | paneOpen=true results=625 blocSearch="בשר" selected=128 | reader hits=0 current=0 paragraphs=47
+WINC shot combined-next2 1028x751 top: #fff8f4:58% #f3e6da:25% #fbdebc:5%
+WINC done
+03:24 +1: (tearDownAll)
+Warning: integration_test plugin was not detected.
+
+If you're running the tests with `flutter drive`, please make sure your tests
+are in the `integration_test/` directory of your package and use
+`flutter test $path_to_test` to run it instead.
+
+If you're running the tests with Android instrumentation or XCTest, this means
+that you are not capturing test results properly! See the following link for
+how to set up the integration_test plugin:
+
+https://docs.flutter.dev/testing/integration-tests
+
+03:24 +2: All tests passed!
+All tests passed.
