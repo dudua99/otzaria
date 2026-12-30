@@ -17,7 +17,7 @@ import 'package:otzaria/text_book/models/search_results.dart';
 import 'package:otzaria/text_book/utils/inline_notes_utils.dart' as notes;
 import 'package:otzaria/utils/text/text_manipulation.dart' as utils;
 
-const int _maxSearchResults = 1000;
+const int _maxSearchResults = int.fromEnvironment('INBOOK_LIMIT', defaultValue: 1000);
 const int _searchChunkSize = 128;
 
 // הקשר קצר מגבול תצוגת ה-snippet במסך (220 תווים), כדי שהתצוגה לא תחתוך
@@ -662,8 +662,10 @@ class _SearchWorkerHost {
     final type = message['type'] as String?;
     switch (type) {
       case 'result':
+        final a8440Got = DateTime.now().microsecondsSinceEpoch;
         final rawResults = message['results'] as List<dynamic>? ?? const [];
-        completer.complete((
+        final a8440Sw = Stopwatch()..start();
+        final a8440Out = (
           results: rawResults
               .cast<Map<dynamic, dynamic>>()
               .map(
@@ -682,7 +684,13 @@ class _SearchWorkerHost {
               .toList(growable: false),
           truncated: message['truncated'] as bool? ?? false,
           skippedBefore: message['skippedBefore'] as bool? ?? false,
-        ));
+        );
+        debugPrint(
+          'A8440T worker scanMs=${((message['a8440Sent'] as int) - (message['a8440Start'] as int)) / 1000} '
+          'transferMs=${(a8440Got - (message['a8440Sent'] as int)) / 1000} '
+          'decodeMs=${a8440Sw.elapsedMicroseconds / 1000} n=${rawResults.length}',
+        );
+        completer.complete(a8440Out);
         break;
       case 'canceled':
         completer.complete(_noResults);
@@ -789,6 +797,7 @@ class SectionSearchWorkerRuntime {
         final request = _queuedRequest!;
         _queuedRequest = null;
         final requestId = request['requestId'] as int;
+        final a8440Start = DateTime.now().microsecondsSinceEpoch;
 
         try {
           final contentId = request['contentId'] as int?;
@@ -1005,6 +1014,8 @@ class SectionSearchWorkerRuntime {
             'results': results,
             'truncated': truncated,
             if (skippedBefore) 'skippedBefore': true,
+            'a8440Start': a8440Start,
+            'a8440Sent': DateTime.now().microsecondsSinceEpoch,
           });
         } catch (error) {
           _mainSendPort.send({

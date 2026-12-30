@@ -522,6 +522,7 @@ class TextBookSearchViewState extends State<TextBookSearchView>
             ? end
             : (end == 0xFFFFFFFF ? null : end + 1),
       );
+      final a8440Sw = Stopwatch()..start();
       final rawResults = await searchBookWithEngine(
         widget.searchRepository,
         query: query,
@@ -543,6 +544,8 @@ class TextBookSearchViewState extends State<TextBookSearchView>
               cancelRequestId: cancelRequestId,
             );
 
+      final a8440Engine = a8440Sw.elapsedMicroseconds / 1000;
+      a8440Sw.reset();
       final expectedTitle = bookState.book.title.trim();
 
       final sorted =
@@ -572,6 +575,9 @@ class TextBookSearchViewState extends State<TextBookSearchView>
           ? limitInBookResults(sorted)
           : (shown: sorted, truncated: true);
 
+      debugPrint(
+        'A8440T engine searchMs=$a8440Engine sortMs=${a8440Sw.elapsedMicroseconds / 1000} raw=${rawResults.length} around=${aroundOpenPlace?.length}',
+      );
       debugPrint(
         '📚 TextBookSearch: rawResults=${rawResults.length}, '
         'filteredResults=${results.length}, title="$expectedTitle"',
@@ -630,8 +636,11 @@ class TextBookSearchViewState extends State<TextBookSearchView>
       }
 
       if (mounted && requestId == _activeSearchRequestId) {
+        final a8440Conv = Stopwatch()..start();
+        final a8440Converted = _convertSearchResults(results);
+        debugPrint('A8440T convertMs=${a8440Conv.elapsedMicroseconds / 1000}');
         _applySearchResults(
-          _convertSearchResults(results),
+          a8440Converted,
           truncated: truncated,
           aroundOpenPlace: aroundOpenPlace != null,
         );
@@ -663,6 +672,19 @@ class TextBookSearchViewState extends State<TextBookSearchView>
   }
 
   void _applySearchResults(
+    List<TextSearchResult> results, {
+    bool truncated = false,
+    bool aroundOpenPlace = false,
+  }) {
+    final a8440Sw = Stopwatch()..start();
+    try {
+      _a8440Apply(results, truncated: truncated, aroundOpenPlace: aroundOpenPlace);
+    } finally {
+      debugPrint('A8440T applyMs=${a8440Sw.elapsedMicroseconds / 1000} n=${results.length}');
+    }
+  }
+
+  void _a8440Apply(
     List<TextSearchResult> results, {
     bool truncated = false,
     bool aroundOpenPlace = false,
@@ -1055,6 +1077,7 @@ class TextBookSearchViewState extends State<TextBookSearchView>
     });
 
     // יצירת רשימה מקובצת - כותרת מופיעה רק כשהיא משתנה
+    final a8440Group = Stopwatch()..start();
     final List<_GroupedResultItem> items = [];
     String? lastAddress;
     for (
@@ -1083,6 +1106,9 @@ class TextBookSearchViewState extends State<TextBookSearchView>
       );
     }
 
+    if (searchResults.isNotEmpty) {
+      debugPrint('A8440T groupMs=${a8440Group.elapsedMicroseconds / 1000} items=${items.length}');
+    }
     return SearchPaneBase(
       searchController: searchTextController,
       searchFieldExtraActions: PluginSearchFieldExtraActions(

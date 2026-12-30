@@ -393,7 +393,7 @@ class InBookEngineSearchCancellation {
 }
 
 /// How many results an in-book search pane shows.
-const int kInBookResultsShown = 1000;
+const int kInBookResultsShown = int.fromEnvironment('INBOOK_LIMIT', defaultValue: 1000);
 
 /// One extra matching row distinguishes a full page from a truncated result.
 const int kInBookEngineFetchLimit = kInBookResultsShown + 1;
