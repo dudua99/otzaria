@@ -252,12 +252,26 @@ void main() {
 
     // הדגשות בטקסט הספר (לא ברשימת התוצאות): span בצבע searchHit או על רקע
     // התוצאה הנוכחית.
+    var paneHits = 0;
     ({int hits, int current, int paragraphs}) readerHits() {
       final hit = AppSurfaces.searchHit(cs());
       final curBg = AppSurfaces.searchHitCurrentBackground(cs());
       var hits = 0, current = 0, paragraphs = 0;
-      for (final e in find.byType(RichText).evaluate()) {
-        if (e.findAncestorWidgetOfExactType<TextBookSearchView>() != null) {
+      paneHits = 0;
+      for (final e in find
+          .byWidgetPredicate((w) => w is RichText, skipOffstage: true)
+          .evaluate()) {
+        final inPane =
+            e.findAncestorWidgetOfExactType<TextBookSearchView>() != null;
+        if (inPane) {
+          final ro = e.renderObject;
+          if (ro is RenderParagraph) {
+            ro.text.visitChildren((span) {
+              final c = span.style?.color;
+              if (c != null && c.toARGB32() == hit.toARGB32()) paneHits++;
+              return true;
+            });
+          }
           continue;
         }
         final ro = e.renderObject;
@@ -288,7 +302,7 @@ void main() {
       _log(
         'CASE $name | paneOpen=${p != null} results=${p?.searchResults.length} '
         'blocSearch="${loaded?.searchText}" selected=${loaded?.selectedIndex} '
-        '| reader hits=${h.hits} current=${h.current} paragraphs=${h.paragraphs}',
+        '| reader hits=${h.hits} current=${h.current} paragraphs=${h.paragraphs} | paneHits=$paneHits',
       );
     }
 
@@ -376,7 +390,8 @@ void main() {
         matching: find.byType(TextField),
       );
       _log('pane text fields=${field.evaluate().length}');
-      await tester.enterText(field.first, 'יין');
+      pane()!.searchTextController.text = 'יין';
+      tester.widget<TextField>(field.first).onChanged?.call('יין');
       await _waitUntil(
         tester,
         () =>
