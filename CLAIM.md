@@ -20,3 +20,4 @@ heartbeat 2026-12-30T15:02:31Z
 done (takeover run): deterministic proof printing: loader answers after 1.5 s real time (Zone.root delay) -> dev fda3fbe5c 3/4 FAIL (switch row missing / line missing), branch 6c68133b7 4/4 pass. merge-tree vs upstream/dev clean, no dev change in the touched files.
 running: branch 20x under stress-ng --cpu nproc (/tmp/fl/loop_br.sh), re-run: same script
 next: BODY/VERDICT prbody/flaky30-fix
+heartbeat 2026-12-30T15:15:55Z stress loop 20/20
