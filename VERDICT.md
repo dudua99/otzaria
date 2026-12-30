@@ -1,0 +1,7 @@
+READY
+Branch: feat/open-pdf-system-reader-8505 @ ba7fa086c (2 commits on upstream/dev bcaafd11b: 3c043379f test, ba7fa086c feature). lib: +63/-1 (new open_pdf_externally.dart 50 lines, library_panel +2, pdf_book_screen +9/-1, arb + catalog +1 each). No new setting.
+Feature (suggestion #8505, small, as notes/new29d.md asked): "פתיחה בקורא PDF של המחשב" in the right-click menu of a PDF book, in the library panel and inside an open PDF. Desktop only, only a PdfBook whose file exists (in the reader: the file really opened); goes through launchExternalUrl, so safer mode with a password asks for it (#7990). PDF books have no publisher protection (book_protection is DB books only).
+Tests: new test fails on dev (missing function), passes on the branch (4/4). Related: test/library/view + test/pdf_book + test/settings/l10n with -j 1: branch 1716 pass / 0 fail / 0 skip; base 1712 / 0 / 0.
+analyze + format clean on touched files; ui_lint: no new violations. merge-tree vs all 77 open PRs: no NEW conflict (#3036 and #8157 avoided: entry added at the menuBuilder call site, label "פתיחה…" sorts away from #8157's catalog key).
+Real shots: qa-shots/8505-real @ 0d864247b (Linux profile build, Xvfb, Hebrew, library v44): PDF context menu before/after; logs prove entry present false/true. Library-panel menu not shot (no PDF book in the test library; same function).
+For maintainers (in BODY): wording and place of the entry; Android not included.
