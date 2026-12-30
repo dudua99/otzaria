@@ -32,3 +32,7 @@ done so far:
 - CPU samples (normal): main isolate only ~100-130ms busy in the ~500ms cold window -> the wait is off the UI isolate. getCpuSamples on "book search worker" kills the VM service (skip it)
 next: weak run with RecentBookOpens phase durations printed (temporary lib change, not committed) -> which phase (content/toc/bookInfo/...) carries the first-open gap
 heartbeat: 2026-12-30T05:02:43Z
+done so far:
+- weak phases (RecentBookOpens, 5 launches): first open bloc load ~400ms (content ~200, toc ~80, anchorLines ~130) vs later ~125ms (content ~25, toc ~14, anchorLines ~60). Rest of the ~500ms gap is outside the bloc.
+next: /tmp/w/phase2.sh: FIRSTT prints in DbReadWorker._spawn / request (temporary) -> is the first content wait the lazy worker spawn?
+heartbeat: 2026-12-30T05:14:05Z
