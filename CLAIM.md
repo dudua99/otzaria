@@ -3,3 +3,9 @@ time: 2026-12-30T18:33:29Z
 worker: U10
 instructions: notes/winacc30.md part C (audit, no code), TABLE.tsv
 what: UIA audit of the real app on windows-2025 runner
+wip: wip/fix-winreader30 0d642ec1d
+done so far:
+- probe: integration_test/winreader30_uia_audit_test.dart (full app on PerfFixture, stages library/findref/reader/contextmenu/dialog/snack/commentary/inbook/search/settings/pdf) + tool/winreader30_uia_dump.ps1 (UIA control view dump + real keys, focus, caret)
+- windows run 52814771320 on tmp/winreader30-1; results go to branch tmp/winreader30-out-<run id>
+next: read results, write TABLE.tsv + BODY.md, prbody/winreader30-fix
+heartbeat: 2026-12-30T18:37:40Z
