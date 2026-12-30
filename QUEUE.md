@@ -60,6 +60,8 @@ WAIT-MAINT(30.12 selection and scrolling of the Tur by seif; refused before as a
 WAIT-MAINT(30.12 default commentators per part of Shulchan Aruch) 8530 suggestion
 WAIT-LIB(30.12 content) 8529 8532
 WAIT-ENGINE(30.12 fixed in engine master 007abe70, not in v0.3.5; needs release + pin) idxsize8533 bug (30.12 #8533 index 8 GB -> 11 GB with the new engine. Read notes/pal30.md rules + section idxsize8533 fully, then FIX.md. Result prbody/idxsize8533-fix. No PR, no comments.)
+src8433 fix (30.12 TOP PRIORITY maintainer request on PR #8433: fold the sources. Read notes/pal30.md section src8433 fully, then FIX.md. Result prbody/src8433-fix. No PR, no comments.)
+all8440 scout (30.12 TOP PRIORITY maintainer question on PR #8440: cost of showing all results. Read notes/pal30.md section all8440 fully. Result prbody/all8440-fix. No PR, no comments.)
 idxfiles8533 qa (30.12 small. Independent QA per QA.md of branch fix/index-size-8533 @ 0fd39578d (body in prbody/idxsize8533-fix). Check hard: nothing is deleted when the root holds a live index or only other files, a custom index folder, a prebuilt index; the two failing library_index_life tests are really the same on dev and why. Result prbody/idxfiles8533-qa. No PR, no comments.)
 perf30-new2 perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/pal30.md section perf30-new2 fully. Result prbody/perf30-new2-fix. No PR, no comments.)
 fs0x0 scout (30.12 one Windows measurement for PR #8525. Read notes/pal30.md section fs0x0 fully. Result prbody/fs0x0-fix. No PR, no comments.)

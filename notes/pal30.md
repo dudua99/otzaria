@@ -151,3 +151,22 @@ Steady state is not larger (+1.4%). The growth = orphan segment files of the use
 
 ## perf30-new2
 Same job as perf29-new (notes/round29.md), for everything merged into dev since 29.12 12:00Z (`git log --since=2026-12-29T12:00Z --first-parent upstream/dev`): for every merge that touches lib/ — what it loads, listens to, rebuilds or writes, when, and whether anybody needs it at that moment. Measure 0.9.98.3-style user actions on the merge base before 29.12 against the newest dev (launch with 15 tabs, open a book, switch tabs, library panel, find-ref letter by letter, print screen): anything more than 10% slower or with more queries / rebuilds → find the merge, fix at the root without losing what it gave. Skip hunks of open PRs (perf/reader-rebuilds-3012b, #8518, #8525, #8535, #8536 are ours). One branch perf/new-3012, commit pairs, TABLE.tsv. Nothing found = say so with the numbers.
+
+## src8433
+Maintainer Y-PLONI on PR #8433 (30.12 14:27Z): the change is approved, and in addition the sources in the biography card must sit under a fold button; the links must NOT be visible by default ("the program is offline first").
+Work on the PR branch itself: fix/biography-source-label-bio29 (head af6107172b; rebase on the newest upstream/dev, keep the commits).
+1. lib/tools/biographies/widgets/biography_card.dart: the "מקורות" row becomes a fold header, closed by default, using the fold widget / style that the card or the app already has (look for the existing expander in this card and in the shared widgets first; no new design, no new setting, no colour overrides). Open/closed is per card, not stored. Closed = no link in the widget tree.
+2. Keyboard: Tab reaches the header, Enter/Space toggles. Screen reader: expanded/collapsed state and the label. RTL arrow direction by the rule of the repo (RtlIcon / OtzariaIcons).
+3. Every place that shows the card (biography screen, dialog from a book, print/copy/share if there is one, plugin API stays as it is). Copying the text of the card must not lose what it gave before.
+4. Tests, first failing: closed by default, opens by tap and by keyboard, labels as before after opening; another card opens closed. Update the test of the PR to open the fold first.
+5. Real screenshots (REAL app, same place and window as the ones in the PR): R. Shlomo Zalman Lifshitz closed and open, light, plus R. Yochanan open. Push to qa-shots/src8433-real and give the links and the text for the PR body. Do not look at the images.
+Result prbody/src8433-fix (BODY.md = the full new body of the PR, short). Independent QA is a separate row. No push to the PR branch: push to fix/biography-source-fold-src8433, the coordinator moves it. No PR, no comments.
+
+## all8440
+Y-PLONI asked on PR #8440 (30.12 14:25Z): how expensive would it be to show ALL results, or at least all of them in 85-90% of the normal books (except very long books or a very common word)? They want raw numbers. Measure only, no code change in the PR branch.
+Library v44, real engine, Linux profile build; normal and weak (2 cores).
+A. Distribution. For all books of the library and about 40 queries (10 rare, 15 normal single words, 10 two-word phrases, 5 very common such as "כתב", "ו", "אמר"): the number of hits per book. Table: the share of (book, query) pairs with hits > 0 that fit into 1,000 / 2,000 / 3,000 / 5,000 / 10,000, for all books, for books by length (up to 5,000 lines, 5,000-15,000, above), and by the kind of query.
+B. Cost at a limit of 1,000 / 3,000 / 5,000 / 10,000 / none, both paths (simple search in the worker, engine path), in Beit Yosef, one middle-size book and one tractate of the Talmud: time to the first list, time of the longest UI block (conversion, grouping, first build), memory of the results, time of a scroll to the end of the list and of a click on a far result, and typing a further letter while it runs.
+C. Which part is expensive: search, text of the snippets, transfer between isolates, grouping, widgets. Is a list with lazy snippets (only line numbers for all, text only for visible rows) possible with what exists, and about how many lines of code.
+D. A recommendation in three sentences: the limit that covers 90% and what it costs.
+Result prbody/all8440-fix: VERDICT.md + TABLE.tsv + ANSWER.md = the comment for the maintainer, Hebrew, at most 12 lines plus one table, starting with the answer. No PR, no comments.
