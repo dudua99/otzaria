@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -390,6 +391,67 @@ void main() {
         contains('סעיף ${_targetRoot + 1}/11'),
         reason: 'בחלון: ${shown.take(3)} ... ${shown.reversed.take(2)}',
       );
+    },
+  );
+
+  testWidgets(
+    'מקלדת אחרי גלילה הרחק מהסעיף המסומן: כניסה לרשימה ואז חצים — אותו '
+    'רצף כמו ב-dev',
+    (tester) async {
+      await tester.runAsync(setUpDb);
+      final bloc = await pumpSidebar(tester);
+      await expandAll(tester);
+      await readAt(tester, bloc, 2);
+      await scrollToTop(tester);
+      // כניסה לרשימה (focusPaneContent / Tab) בוחרת את השורה המסומנת, שסדר
+      // המעבר שלה -1.
+      final selectedRow = FocusManager.instance.rootScope.descendants
+          .firstWhere(
+            (n) =>
+                n.debugLabel == 'navTreeRow' &&
+                n.context
+                        ?.findAncestorWidgetOfExactType<NavTreeTile>()
+                        ?.isSelected ==
+                    true,
+          );
+      selectedRow.requestFocus();
+      await tester.pumpAndSettle();
+      final steps = <String>[];
+      void record() {
+        final ctx = FocusManager.instance.primaryFocus?.context;
+        final tile = ctx == null
+            ? null
+            : (ctx.widget is NavTreeTile
+                  ? ctx.widget as NavTreeTile
+                  : ctx.findAncestorWidgetOfExactType<NavTreeTile>());
+        steps.add(
+          '${tile?.title}:${titlesOnScreen(tester).contains(tile?.title)}',
+        );
+      }
+
+      record();
+      for (final key in [
+        LogicalKeyboardKey.arrowDown,
+        LogicalKeyboardKey.arrowDown,
+        LogicalKeyboardKey.arrowUp,
+        LogicalKeyboardKey.arrowUp,
+        LogicalKeyboardKey.arrowUp,
+      ]) {
+        await tester.sendKeyEvent(key);
+        await tester.pumpAndSettle();
+        record();
+      }
+      // ignore: avoid_print
+      print('KEYSEQ $steps');
+      final t = _targetRoot + 1;
+      final c = _targetChild + 1;
+      expect(steps.skip(1), [
+        'סעיף $t/${c + 1}:true',
+        'סעיף $t/${c + 2}:true',
+        'סעיף $t/${c + 1}:true',
+        'סעיף $t/$c:true',
+        'סעיף $t/${c - 1}:true',
+      ]);
     },
   );
 }
