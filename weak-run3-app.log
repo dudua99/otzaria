@@ -1,0 +1,130 @@
+
+(org.otzaria.Otzaria:25078): dbind-WARNING **: 03:21:42.240: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(org.otzaria.Otzaria:25078): Atk-CRITICAL **: 03:21:42.596: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).
+The Dart VM service is listening on http://127.0.0.1:39775/YWDH8aohtLE=/
+Pdfrx cache directory set to: /tmp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 36ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+
+** (org.otzaria.Otzaria:25078): WARNING **: 03:21:44.813: Timed out waiting for OpenGL frame of size 1280x800 (have 1280x720)
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+⏱️ Transaction (books+categories): 840ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+[BooksCache] Loaded 8372 books into shared cache
+⏱️ Category tree build: 1186ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 2531ms
+[action-probe] 03:21:47.194 app up in 3600 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu/action_probe_weak; calibration 208.9 ms, library /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/books
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+Library version from schema_meta: 44
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/databases/cache.db
+[action-probe] 03:21:59.254 semantics enabled: true
+[action-probe] 03:21:59.254 idle 2 s: 0 frames; builds: 
+[action-probe] 03:21:59.255 open page shape: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+[action-probe] 03:22:02.785 open page shape: act
+💾 Found 11812 links for book "אוצר לעזי רש"י"
+[action-probe] 03:22:18.780 open page shape cold#0 reaction=298.769 content=298.769 quiet=null block=274.78 cpu=6190.0 lag=274.78@3300.348 run=24.571 wait=220.615 throttled=167.692 ui_cpu=1549.333 build=196.921 raster=215.839 
+[action-probe] 03:22:18.897 open page shape: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:22:22.575 open page shape: act
+[action-probe] 03:22:38.014 open page shape warm#1 reaction=206.773 content=206.773 quiet=null block=81.138 cpu=3190.0 lag=81.138@97.76 run=26.006 wait=53.236 throttled=53.221 ui_cpu=1429.459 build=68.597 raster=119.855 
+[action-probe] 03:22:38.016 open page shape: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+📁 Looking for file: /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+[action-probe] 03:22:41.844 open page shape: act
+[action-probe] 03:22:57.177 open page shape warm#2 reaction=105.433 content=105.433 quiet=null block=71.819 cpu=3740.0 lag=71.819@10939.933 run=20.984 wait=42.159 throttled=33.799 ui_cpu=1442.811 build=9.321 raster=100.125 
+[action-probe] 03:22:57.287 page shape page down: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[SHAPE] scrollables=3
+[action-probe] 03:23:04.394 page shape page down: act
+[action-probe] 03:23:04.407 screen texts: שולחן עבודה 1 | ברכות | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות | רש"י על ברכות | תוספות על ברכות
+[action-probe] 03:23:04.408 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הגדרות תצוגת טורים | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה
+[action-probe] 03:23:04.520 page shape page down cold#0 reaction=null content=null quiet=null block=0.0 cpu=40.0 lag=0.0@0.0 run=0.0 wait=0.0 throttled=0.0 ui_cpu=5.168 build=0.0 raster=0.0 Null check operator used on a null value
+[action-probe] 03:23:04.521 page shape page down: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[SHAPE] scrollables=3
+[action-probe] 03:23:11.496 page shape page down: act
+[action-probe] 03:23:11.638 screen texts: שולחן עבודה 1 | ברכות | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות | רש"י על ברכות | תוספות על ברכות
+[action-probe] 03:23:11.685 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הגדרות תצוגת טורים | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה
+[action-probe] 03:23:12.390 page shape page down warm#1 reaction=null content=null quiet=null block=0.0 cpu=50.0 lag=0.0@0.0 run=0.0 wait=0.0 throttled=0.0 ui_cpu=8.24 build=0.0 raster=0.0 Null check operator used on a null value
+[action-probe] 03:23:12.392 page shape page down: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[SHAPE] scrollables=3
+[action-probe] 03:23:19.092 page shape page down: act
+[action-probe] 03:23:19.104 screen texts: שולחן עבודה 1 | ברכות | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות | רש"י על ברכות | תוספות על ברכות
+[action-probe] 03:23:19.106 screen tooltips: הצג היסטוריה (CTRL + H) | הצג סימניות (CTRL + SHIFT + B) | החלף שולחן עבודה (CTRL + K) | חיפוש כרטיסיות (CTRL + SHIFT + A) | סגור כרטיסייה (CTRL + W) | הגדרות תצוגת הספרים | מסך מלא | מזער | הגדל | סגור | CTRL + L | CTRL + O | CTRL + R | CTRL + SHIFT + F | CTRL + M | CTRL + ,‎ | הצג מפרשים | חזרה למיקום הקודם | מיקומים קודמים בספר | הגדרות תצוגת טורים | הדף/פרק הקודם | הקטע הקודם | הקטע הבא | הדף/פרק הבא | עוד פעולות | הקטן את גודל הטקסט (CTRL + -‎) | הגדל את גודל הטקסט (CTRL + =‎) | חיפוש (CTRL + F) | הצג כטקסט רציף | הסתר ניקוד | תצוגת הטקסט: ניקוד, טעמים, פיסוק, ציוני מפרשים ושמות הקודש | בחר תצוגה
+[action-probe] 03:23:19.685 page shape page down warm#2 reaction=null content=null quiet=null block=0.0 cpu=70.0 lag=0.0@0.0 run=0.0 wait=0.0 throttled=0.0 ui_cpu=8.835 build=0.0 raster=0.0 Null check operator used on a null value
+[action-probe] 03:23:19.687 page shape scroll columns: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[SHAPE] scrollables=3
+[action-probe] 03:23:25.880 page shape scroll columns: act
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:23:42.596 page shape scroll columns cold#0 reaction=154.555 content=446.785 quiet=null block=285.283 cpu=10780.0 lag=285.283@2688.486 run=38.431 wait=234.654 throttled=175.724 ui_cpu=1940.918 build=148.561 raster=139.809 
+[action-probe] 03:23:42.598 page shape scroll columns: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[SHAPE] scrollables=3
+[action-probe] 03:23:49.502 page shape scroll columns: act
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:24:06.775 page shape scroll columns warm#1 reaction=181.974 content=716.246 quiet=null block=383.805 cpu=9060.0 lag=383.805@2507.964 run=54.639 wait=308.688 throttled=197.9 ui_cpu=1843.418 build=195.988 raster=118.558 
+[action-probe] 03:24:06.776 page shape scroll columns: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-dev.work/run-3/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[SHAPE] scrollables=3
+[action-probe] 03:24:13.781 page shape scroll columns: act
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:24:30.903 page shape scroll columns warm#2 reaction=107.339 content=363.757 quiet=null block=271.822 cpu=9290.0 lag=271.822@3188.995 run=27.635 wait=173.505 throttled=176.402 ui_cpu=1902.872 build=149.628 raster=124.541 
+[action-probe] 03:24:30.906 done

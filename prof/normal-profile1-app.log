@@ -1,0 +1,700 @@
+
+(org.otzaria.Otzaria:5369): dbind-WARNING **: 03:43:44.774: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(org.otzaria.Otzaria:5369): Atk-CRITICAL **: 03:43:44.926: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).
+The Dart VM service is listening on http://127.0.0.1:45515/s27RGODJdjw=/
+Pdfrx cache directory set to: /tmp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 2ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+
+** (org.otzaria.Otzaria:5369): WARNING **: 03:43:45.522: Timed out waiting for OpenGL frame of size 1280x800 (have 1280x720)
+⏱️ Transaction (books+categories): 266ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 89ms
+[BooksCache] Loaded 8372 books into shared cache
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 408ms
+[action-probe] 03:43:45.812 app up in 676 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu; calibration 45.0 ms, library /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/books
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/databases/cache.db
+Library version from schema_meta: 44
+[action-probe] 03:43:57.869 semantics enabled: true
+[action-probe] 03:43:57.869 idle 2 s: 0 frames; builds: 
+[action-probe] 03:43:57.871 open page shape: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:44:00.351 open page shape: act
+💾 Found 11812 links for book "אוצר לעזי רש"י"
+[PROF] open page shape samples=454 of 5187 window=16764ms
+  INCL
+    47.8% Zone.runGuarded (zone.dart)
+    29.1% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback (binding.dart)
+    28.6% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame (binding.dart)
+    28.2% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame (binding.dart)
+    27.5% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame (binding.dart)
+    26.4% _invoke (hooks.dart)
+    26.4% PlatformDispatcher._drawFrame (platform_dispatcher.dart)
+    26.4% _drawFrame (hooks.dart)
+    23.8% _RenderLayoutBuilder.performLayout (layout_builder.dart)
+    23.8% RenderObject.layout (object.dart)
+    21.8% ChildLayoutHelper.layoutChild (layout_helper.dart)
+    21.4% <anonymous closure> (zone.dart)
+    20.5% _microtaskLoop (schedule_microtask.dart)
+    20.5% _startMicrotaskLoop (schedule_microtask.dart)
+    20.0% _MixinApplication228&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame (binding.dart)
+    20.0% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback (binding.dart)
+    19.8% RenderFlex.performLayout (flex.dart)
+    19.8% RenderFlex._computeSizes (flex.dart)
+    19.6% _MixinApplication46&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.performLayout (proxy_box.dart)
+    19.2% RenderObject._layoutWithoutResize (object.dart)
+    19.2% PipelineOwner.flushLayout (object.dart)
+    16.5% ComponentElement.performRebuild (framework.dart)
+    16.5% _Future._propagateToListeners (future_impl.dart)
+    16.5% Element.rebuild (framework.dart)
+    16.5% handleValueCallback (future_impl.dart)
+    16.3% Element.updateChild (framework.dart)
+    16.3% RenderStack._computeSize (stack.dart)
+    16.3% RenderStack.performLayout (stack.dart)
+    16.1% _Future._completeWithValue (future_impl.dart)
+    15.9% _performLayoutInner (render_object.dart)
+    15.9% ExtentManager.performLayout (extent_manager.dart)
+    15.9% RenderSuperSliverList.performLayout (render_object.dart)
+    15.9% RenderSuperSliverList._performLayoutInner (render_object.dart)
+    15.9% RenderSuperSliverList.layout (render_object.dart)
+    15.9% RenderViewport.performLayout (viewport.dart)
+    15.9% StatefulElement.performRebuild (framework.dart)
+    15.6% RenderTapRegion.layout (tap_region.dart)
+    15.6% RenderViewport._attemptLayout (viewport.dart)
+    15.6% RenderViewportBase.layoutChildSequence (viewport.dart)
+    15.6% RenderSliverPadding.performLayout (sliver_padding.dart)
+    15.6% RenderSliverEdgeInsetsPadding.performLayout (sliver_padding.dart)
+    15.4% RenderLeaderLayer.performLayout (proxy_box.dart)
+    15.4% <anonymous closure> (future_impl.dart)
+    14.3% RenderConstrainedBox.performLayout (proxy_box.dart)
+    13.2% BuildOwner.buildScope (framework.dart)
+  SELF
+    10.6% _NativeParagraph._layout (text.dart)
+    4.8% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98b6f ()
+    3.7% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 ()
+    3.5% __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData (compact_hash.dart)
+    2.2% _GrowableList._allocateData (growable_array.dart)
+    2.0% _StringBase._substringMatches (string_patch.dart)
+    2.0% visibleReadingCharCount (reading_extent_estimates.dart)
+    1.8% _RegExp._ExecuteMatch (regexp_patch.dart)
+    1.8% _SendPort._sendInternal (isolate_patch.dart)
+    1.8% __munmap ()
+    1.5% _AbstractType.toString (type_patch.dart)
+    1.5% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98b71 ()
+    1.3% _NativeParagraph.__paint$Method$FfiNative (text.dart)
+    1.3% _StringBase.indexOf (string_patch.dart)
+    1.1% _RawReceivePort._handleMessage (isolate_patch.dart)
+    0.9% Object.runtimeType (object_patch.dart)
+    0.9% _StringBase.lastIndexOf (string_patch.dart)
+    0.9% _linkFromRow (database_library_provider.dart)
+    0.7% _GrowableList.sublist (growable_array.dart)
+    0.7% _RenderObjectSemantics.markNeedsUpdate (object.dart)
+    0.7% _RenderObjectSemantics.parent (object.dart)
+    0.7% _OneByteString.== (string_patch.dart)
+    0.7% handleValueCallback (future_impl.dart)
+    0.7% RenderObject.isRepaintBoundary (object.dart)
+    0.7% PlatformDispatcher._scheduleFrame (platform_dispatcher.dart)
+    0.7% _RawReceivePort._RawReceivePort._ (isolate_patch.dart)
+    0.7% _EventHandler._timerMillisecondClock (eventhandler_patch.dart)
+    0.7% _HashMap.[]= (collection_patch.dart)
+    0.7% [Native] /home/user/otzaria/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so+0x1013d36 ()
+    0.4% _reportTaskEvent (timeline.dart)
+    0.4% Offset.& (geometry.dart)
+    0.4% _GrowableList.addAll (growable_array.dart)
+    0.4% _CompressedNode.get (persistent_hash_map.dart)
+    0.4% _NativeParagraph.__dispose$Method$FfiNative (text.dart)
+    0.4% _TwoByteString.== (string_patch.dart)
+    0.4% PaintingContext.paintChild (object.dart)
+    0.4% LinkTypes._isCanonical (link_types.dart)
+    0.4% _Closure.== (function.dart)
+    0.4% _HashSet.add (collection_patch.dart)
+    0.4% InheritedElement.removeDependent (framework.dart)
+    0.4% _Closure._computeHash (function.dart)
+    0.4% SemanticsConfiguration.SemanticsConfiguration (semantics.dart)
+    0.4% __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._init (compact_hash.dart)
+    0.4% SemanticsConfiguration.isSemanticBoundary (semantics.dart)
+    0.4% _SemanticsConfigurationProvider.effective (object.dart)
+[action-probe] 03:44:23.876 open page shape cold#0 reaction=107.784 content=107.784 quiet=null block=49.502 cpu=5590.0 lag=49.502@802.574 run=21.772 wait=13.321 throttled=0.0 ui_cpu=1946.709 build=46.168 raster=190.946 
+[action-probe] 03:44:23.878 open page shape: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+[action-probe] 03:44:26.776 open page shape: act
+[PROF] open page shape samples=155 of 4363 window=16770ms
+  INCL
+    36.1% Zone.runGuarded (zone.dart)
+    27.1% _RawReceivePort._handleMessage (isolate_patch.dart)
+    26.5% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback (binding.dart)
+    26.5% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame (binding.dart)
+    26.5% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame (binding.dart)
+    24.5% _invoke (hooks.dart)
+    23.9% _Timer._handleMessage (timer_impl.dart)
+    23.9% _drawFrame (hooks.dart)
+    23.9% PlatformDispatcher._drawFrame (platform_dispatcher.dart)
+    21.9% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback (binding.dart)
+    21.9% _MixinApplication228&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame (binding.dart)
+    20.6% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame (binding.dart)
+    16.1% StatefulElement.performRebuild (framework.dart)
+    16.1% Element.rebuild (framework.dart)
+    15.5% _Timer._runTimers (timer_impl.dart)
+    15.5% ComponentElement.performRebuild (framework.dart)
+    14.8% Element.updateChild (framework.dart)
+    14.2% Element.updateChildren (framework.dart)
+    14.2% MultiChildRenderObjectElement.update (framework.dart)
+    14.2% StatefulElement.update (framework.dart)
+    14.2% SingleChildRenderObjectElement.update (framework.dart)
+    13.5% StatelessElement.update (framework.dart)
+    13.5% ProxyElement.update (framework.dart)
+    12.9% Zone.runUnaryGuarded (zone.dart)
+    12.9% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 ()
+    12.9% BuildOwner.buildScope (framework.dart)
+    11.6% <anonymous closure> (zone.dart)
+    11.6% _MixinApplication246&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutCallbackMixin.runLayoutCallback (object.dart)
+    11.6% RenderObject.invokeLayoutCallback (object.dart)
+    11.6% PipelineOwner._enableMutationsToDirtySubtrees (object.dart)
+    11.6% <anonymous closure> (object.dart)
+    11.6% <anonymous closure> (object.dart)
+    11.6% _MixinApplication247&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutCallbackMixin&RenderAbstractLayoutBuilderMixin.layoutCallback (layout_builder.dart)
+    11.6% _LayoutBuilderElement._rebuildWithConstraints (layout_builder.dart)
+    11.6% _rebuildWithConstraints (layout_builder.dart)
+    11.0% _RenderLayoutBuilder.performLayout (layout_builder.dart)
+    11.0% <anonymous closure> (zone.dart)
+    10.3% SessionContextSnapshot.record (session_context_snapshot.dart)
+    10.3% <anonymous closure> (zone.dart)
+    9.7% RenderObject.layout (object.dart)
+    9.0% RenderObject._layoutWithoutResize (object.dart)
+    9.0% PipelineOwner.flushLayout (object.dart)
+    9.0% updateChildCallback (layout_builder.dart)
+    9.0% Iterable.forEach (iterable.dart)
+    9.0% <anonymous closure> (session_context_snapshot.dart)
+  SELF
+    12.9% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 ()
+    5.8% _EventHandler._timerMillisecondClock (eventhandler_patch.dart)
+    2.6% <anonymous closure> (app_context_snapshot.dart)
+    2.6% _AbstractType.toString (type_patch.dart)
+    1.9% _GrowableList._allocateData (growable_array.dart)
+    1.9% _RegExp._ExecuteMatch (regexp_patch.dart)
+    1.9% FlutterView.__render$Method$FfiNative (window.dart)
+    1.9% _reportTaskEvent (timeline.dart)
+    1.9% __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData (compact_hash.dart)
+    1.3% Element.renderObject (framework.dart)
+    1.3% Offset.& (geometry.dart)
+    1.3% Object.runtimeType (object_patch.dart)
+    1.3% _HashSet.add (collection_patch.dart)
+    1.3% _NativeParagraph.__getClosestGlyphInfoForOffset$Method$FfiNative (text.dart)
+    1.3% _Timer._compareTo (timer_impl.dart)
+    1.3% <anonymous closure> (zone.dart)
+    1.3% _SendPort._sendInternal (isolate_patch.dart)
+    1.3% handleValueCallback (future_impl.dart)
+    1.3% Zone.runUnaryGuarded (zone.dart)
+    1.3% _RawReceivePort._handleMessage (isolate_patch.dart)
+    0.6% ListBase.reduce (list.dart)
+    0.6% TapRegionRegistry.maybeOf (tap_region.dart)
+    0.6% TextRendererService._processingOnlySettings (text_renderer_service.dart)
+    0.6% State.didUpdateWidget (framework.dart)
+    0.6% SliverChildBuilderDelegate.build (scroll_delegate.dart)
+    0.6% StatelessElement.update (framework.dart)
+    0.6% SplayTreeMap.[] (splay_tree.dart)
+    0.6% _DefaultSemanticsGestureDelegate._getVerticalDragUpdateHandler (gesture_detector.dart)
+    0.6% _Array.iterator (array.dart)
+    0.6% __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.keys (compact_hash.dart)
+    0.6% AnimatedContainer.AnimatedContainer (implicit_animations.dart)
+    0.6% _NativePictureRecorder.__constructor$Method$FfiNative (painting.dart)
+    0.6% _NativeCanvas.drawPath (painting.dart)
+    0.6% _NativeParagraph.__paint$Method$FfiNative (text.dart)
+    0.6% Float64List.Float64List (typed_data_patch.dart)
+    0.6% SemanticsFlags._initSemanticsFlags (semantics.dart)
+    0.6% _GrowableList._GrowableList (growable_array.dart)
+    0.6% _RenderObjectSemantics.parent (object.dart)
+    0.6% _SemanticsConfigurationProvider.effective (object.dart)
+    0.6% _GrowableList.elementAt (growable_array.dart)
+    0.6% <anonymous closure> (simple_text_viewer.dart)
+    0.6% _StringBase._substringMatches (string_patch.dart)
+    0.6% RenderSuperSliverList._contentChildScrollOffset (render_object.dart)
+    0.6% TabsState._resolveActivePane (tabs_state.dart)
+    0.6% <anonymous closure> (future.dart)
+[action-probe] 03:44:50.590 open page shape warm#1 reaction=105.479 content=105.479 quiet=null block=34.801 cpu=4850.0 lag=34.801@506.632 run=5.673 wait=10.086 throttled=0.0 ui_cpu=1951.726 build=15.791 raster=79.318 
+[action-probe] 03:44:50.592 open page shape: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+[action-probe] 03:44:53.379 open page shape: act
+[PROF] open page shape samples=150 of 4263 window=16780ms
+  INCL
+    38.0% Zone.runGuarded (zone.dart)
+    34.0% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback (binding.dart)
+    30.7% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame (binding.dart)
+    30.7% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame (binding.dart)
+    30.7% _invoke (hooks.dart)
+    30.7% PlatformDispatcher._drawFrame (platform_dispatcher.dart)
+    30.7% _drawFrame (hooks.dart)
+    26.7% _MixinApplication228&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame (binding.dart)
+    26.7% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback (binding.dart)
+    24.7% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame (binding.dart)
+    18.0% StatefulElement.update (framework.dart)
+    18.0% Element.updateChild (framework.dart)
+    18.0% ComponentElement.performRebuild (framework.dart)
+    18.0% StatefulElement.performRebuild (framework.dart)
+    18.0% Element.rebuild (framework.dart)
+    17.3% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 ()
+    16.7% SingleChildRenderObjectElement.update (framework.dart)
+    15.3% _RawReceivePort._handleMessage (isolate_patch.dart)
+    15.3% ProxyElement.update (framework.dart)
+    14.7% MultiChildRenderObjectElement.update (framework.dart)
+    14.7% Element.updateChildren (framework.dart)
+    14.7% StatelessElement.update (framework.dart)
+    14.0% _Timer._handleMessage (timer_impl.dart)
+    13.3% BuildOwner.buildScope (framework.dart)
+    12.7% PipelineOwner.flushSemantics (object.dart)
+    12.0% <anonymous closure> (object.dart)
+    12.0% _LayoutBuilderElement._rebuildWithConstraints (layout_builder.dart)
+    12.0% _rebuildWithConstraints (layout_builder.dart)
+    12.0% _MixinApplication247&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutCallbackMixin&RenderAbstractLayoutBuilderMixin.layoutCallback (layout_builder.dart)
+    12.0% <anonymous closure> (object.dart)
+    12.0% PipelineOwner._enableMutationsToDirtySubtrees (object.dart)
+    11.3% RenderObject.invokeLayoutCallback (object.dart)
+    11.3% _MixinApplication246&RenderBox&RenderObjectWithChildMixin&RenderObjectWithLayoutCallbackMixin.runLayoutCallback (object.dart)
+    11.3% _RenderLayoutBuilder.performLayout (layout_builder.dart)
+    9.3% updateChildCallback (layout_builder.dart)
+    9.3% RenderObject.layout (object.dart)
+    9.3% RenderObject._layoutWithoutResize (object.dart)
+    9.3% _Timer._runTimers (timer_impl.dart)
+    8.7% PipelineOwner.flushLayout (object.dart)
+    8.7% _InheritedNotifierElement.update (inherited_notifier.dart)
+    7.3% <anonymous closure> (zone.dart)
+    7.3% StatefulElement.build (framework.dart)
+    7.3% Iterable.forEach (iterable.dart)
+    6.7% _startMicrotaskLoop (schedule_microtask.dart)
+    6.7% Zone.runUnaryGuarded (zone.dart)
+  SELF
+    17.3% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 ()
+    4.0% _EventHandler._timerMillisecondClock (eventhandler_patch.dart)
+    2.7% _GrowableList._allocateData (growable_array.dart)
+    2.7% _AbstractType.toString (type_patch.dart)
+    2.7% __munmap ()
+    2.0% <anonymous closure> (app_context_snapshot.dart)
+    2.0% Map.Map._fromLiteral (map_patch.dart)
+    1.3% Offset.dy (geometry.dart)
+    1.3% RenderObject.getTransformTo (object.dart)
+    1.3% __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.keys (compact_hash.dart)
+    1.3% Element.updateChild (framework.dart)
+    1.3% _StringBase._substringMatches (string_patch.dart)
+    1.3% _NativePictureRecorder.__endRecording$Method$FfiNative (painting.dart)
+    1.3% _RenderObjectSemantics.isBlockingPreviousSibling (object.dart)
+    1.3% FlutterView.__render$Method$FfiNative (window.dart)
+    1.3% _reportTaskEvent (timeline.dart)
+    1.3% _TimerHeap.removeFirst (timer_impl.dart)
+    1.3% _RawReceivePort._handleMessage (isolate_patch.dart)
+    0.7% SelectionFillText.build (selection_fill_text.dart)
+    0.7% Element.renderObject (framework.dart)
+    0.7% _GrowableList._grow (growable_array.dart)
+    0.7% State._widget= (framework.dart)
+    0.7% StatelessElement.build (framework.dart)
+    0.7% Tween.transform (tween.dart)
+    0.7% RenderSemanticsGestureHandler.onVerticalDragUpdate= (proxy_box.dart)
+    0.7% _IdentityThemeDataCacheKey.== (theme_data.dart)
+    0.7% _OneByteString._concatAll (string_patch.dart)
+    0.7% ListBase.where (list.dart)
+    0.7% Element.widget (framework.dart)
+    0.7% _GrowableList.elementAt (growable_array.dart)
+    0.7% _HashMap.[]= (collection_patch.dart)
+    0.7% _MixinApplication51&RenderBox&ContainerRenderObjectMixin&RenderBoxContainerDefaultsMixin.defaultHitTestChildren (box.dart)
+    0.7% buildAnnotatedLineHtml (note_inline_render.dart)
+    0.7% __ConstMap&_LinkedHashImmutableBase&MapMixin&_HashBase&_OperatorEqualsAndCanonicalHashCode._hashCode (compact_hash.dart)
+    0.7% visit (reader_line_render.dart)
+    0.7% SemanticsFlags.copyWith (semantics.dart)
+    0.7% _GrowableList.add (growable_array.dart)
+    0.7% SemanticsConfiguration.copy (semantics.dart)
+    0.7% __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin.[]= (compact_hash.dart)
+    0.7% SemanticsConfiguration.isMergingSemanticsOfDescendants (semantics.dart)
+    0.7% _GrowableList.addAll (growable_array.dart)
+    0.7% _isTextInputWidget (simple_text_viewer.dart)
+    0.7% _Array.first (array.dart)
+    0.7% PlatformDispatcher.___sendPlatformMessage$Method$FfiNative (platform_dispatcher.dart)
+    0.7% _AnimatedState._handleChange (transitions.dart)
+[action-probe] 03:45:17.292 open page shape warm#2 reaction=94.924 content=94.924 quiet=null block=41.426 cpu=5000.0 lag=41.426@522.657 run=10.441 wait=7.834 throttled=0.0 ui_cpu=1988.813 build=10.888 raster=88.817 
+[action-probe] 03:45:17.298 switch to page shape tab: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+[SHAPE] scrollables=3
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:45:24.783 switch to page shape tab: act
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:45:40.148 switch to page shape tab cold#0 reaction=120.833 content=199.992 quiet=null block=49.413 cpu=6390.0 lag=49.413@63.886 run=45.473 wait=0.0 throttled=0.0 ui_cpu=2020.751 build=24.404 raster=125.15 
+[action-probe] 03:45:40.153 switch to page shape tab: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+[SHAPE] scrollables=3
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:45:47.803 switch to page shape tab: act
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:46:03.176 switch to page shape tab warm#1 reaction=103.534 content=177.135 quiet=null block=66.315 cpu=6250.0 lag=66.315@660.526 run=24.657 wait=25.223 throttled=0.0 ui_cpu=2072.458 build=22.242 raster=92.272 
+[action-probe] 03:46:03.182 switch to page shape tab: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+[SHAPE] scrollables=3
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+DEBUG: saved: null, returning: 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:46:11.113 switch to page shape tab: act
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[action-probe] 03:46:26.638 switch to page shape tab warm#2 reaction=130.713 content=206.326 quiet=null block=52.588 cpu=6860.0 lag=52.588@260.725 run=13.174 wait=17.576 throttled=0.0 ui_cpu=2146.091 build=27.629 raster=121.006 
+[action-probe] 03:46:26.639 page shape scroll columns: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[SHAPE] scrollables=3
+[action-probe] 03:46:32.654 page shape scroll columns: act
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[PROF] scroll columns samples=1737 of 5600 window=17437ms
+  INCL
+    64.0% Zone.runGuarded (zone.dart)
+    59.0% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback (binding.dart)
+    58.5% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame (binding.dart)
+    58.1% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame (binding.dart)
+    57.7% _invoke (hooks.dart)
+    57.6% PlatformDispatcher._drawFrame (platform_dispatcher.dart)
+    57.4% _drawFrame (hooks.dart)
+    53.5% _MixinApplication228&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame (binding.dart)
+    53.3% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback (binding.dart)
+    51.0% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame (binding.dart)
+    35.5% RenderObject.layout (object.dart)
+    31.5% RenderObject._layoutWithoutResize (object.dart)
+    31.4% PipelineOwner.flushLayout (object.dart)
+    30.6% Element.updateChild (framework.dart)
+    29.1% ComponentElement.performRebuild (framework.dart)
+    29.1% Element.rebuild (framework.dart)
+    28.4% StatefulElement.performRebuild (framework.dart)
+    25.7% RenderSuperSliverList._performLayoutInner (render_object.dart)
+    25.6% ExtentManager.performLayout (extent_manager.dart)
+    25.5% _performLayoutInner (render_object.dart)
+    25.3% RenderSuperSliverList.performLayout (render_object.dart)
+    24.5% RenderSuperSliverList.layout (render_object.dart)
+    24.5% RenderSliverEdgeInsetsPadding.performLayout (sliver_padding.dart)
+    24.1% RenderSliverPadding.performLayout (sliver_padding.dart)
+    24.1% RenderViewport.performLayout (viewport.dart)
+    24.0% RenderViewport._attemptLayout (viewport.dart)
+    24.0% RenderViewportBase.layoutChildSequence (viewport.dart)
+    21.9% BuildOwner.buildScope (framework.dart)
+    21.4% RenderSliverMultiBoxAdaptor.insertAndLayoutChild (sliver_multi_box_adaptor.dart)
+    21.2% <anonymous closure> (object.dart)
+    21.2% addTrailingChild (render_object.dart)
+    21.1% PipelineOwner._enableMutationsToDirtySubtrees (object.dart)
+    21.0% _MixinApplication46&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.performLayout (proxy_box.dart)
+    20.8% RenderObject.invokeLayoutCallback (object.dart)
+    18.9% SliverMultiBoxAdaptorElement.updateChild (sliver.dart)
+    16.3% RenderConstrainedBox.performLayout (proxy_box.dart)
+    15.7% RenderPadding.performLayout (shifted_box.dart)
+    15.6% RenderCustomPaint.performLayout (custom_paint.dart)
+    15.5% SingleChildRenderObjectElement.update (framework.dart)
+    15.4% MultiChildRenderObjectElement.update (framework.dart)
+    15.4% StatefulElement.update (framework.dart)
+    15.3% Element.updateChildren (framework.dart)
+    15.0% StatelessElement.update (framework.dart)
+    14.6% TextPainter.layout (text_painter.dart)
+    14.6% ProxyElement.update (framework.dart)
+  SELF
+    9.7% _NativeParagraph._layout (text.dart)
+    2.5% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98b6f ()
+    2.1% _NativeParagraph.__paint$Method$FfiNative (text.dart)
+    2.1% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 ()
+    1.7% _NativeParagraphBuilder.__constructor$Method$FfiNative (text.dart)
+    1.7% _StringBase._substringMatches (string_patch.dart)
+    1.6% _SemanticsConfigurationProvider.original (object.dart)
+    1.5% _NativeSemanticsUpdateBuilder.__updateNode$Method$FfiNative (semantics.dart)
+    1.5% _HashSet.add (collection_patch.dart)
+    1.4% FlutterView.__updateSemantics$Method$FfiNative (window.dart)
+    1.4% _GrowableList.add (growable_array.dart)
+    1.3% _SemanticsConfigurationProvider.effective (object.dart)
+    1.2% _NativeParagraphBuilder.__build$Method$FfiNative (text.dart)
+    1.1% _reportTaskEvent (timeline.dart)
+    1.0% __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData (compact_hash.dart)
+    0.9% _EventHandler._timerMillisecondClock (eventhandler_patch.dart)
+    0.9% _RegExp._ExecuteMatch (regexp_patch.dart)
+    0.8% _HashMap.[]= (collection_patch.dart)
+    0.8% RenderObject.getTransformTo (object.dart)
+    0.7% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98d6e ()
+    0.7% _RenderObjectSemantics.isBlockingPreviousSibling (object.dart)
+    0.7% _NativeParagraph.__getClosestGlyphInfoForOffset$Method$FfiNative (text.dart)
+    0.7% _AbstractType.toString (type_patch.dart)
+    0.7% Element.updateChild (framework.dart)
+    0.7% _NativeParagraph.__getBoxesForRange$Method$FfiNative (text.dart)
+    0.7% Object._haveSameRuntimeType (object_patch.dart)
+    0.7% _GrowableList._grow (growable_array.dart)
+    0.6% SemanticsFlags._initSemanticsFlags (semantics.dart)
+    0.6% _GrowableList._allocateData (growable_array.dart)
+    0.6% SemanticsConfiguration.SemanticsConfiguration (semantics.dart)
+    0.6% _NativeParagraphBuilder.__pushStyle$Method$FfiNative (text.dart)
+    0.6% _GrowableList.elementAt (growable_array.dart)
+    0.6% _NativeParagraph.__dispose$Method$FfiNative (text.dart)
+    0.5% _SendPort._sendInternal (isolate_patch.dart)
+    0.5% _NativeParagraphBuilder.__addText$Method$FfiNative (text.dart)
+    0.5% _NativePictureRecorder.__endRecording$Method$FfiNative (painting.dart)
+    0.5% ListIterator.moveNext (iterable.dart)
+    0.5% Element.renderObject (framework.dart)
+    0.5% _GrowableList.iterator (growable_array.dart)
+    0.5% _StringBase.indexOf (string_patch.dart)
+    0.5% _GrowableList._GrowableList (growable_array.dart)
+    0.5% Map.Map._fromLiteral (map_patch.dart)
+    0.5% _InactiveElements._unmount (framework.dart)
+    0.5% [Native] /home/user/otzaria/build/linux/x64/profile/bundle/lib/libflutter_linux_gtk.so+0x1010bcc ()
+    0.4% RenderObject.parent (object.dart)
+[action-probe] 03:46:57.538 page shape scroll columns cold#0 reaction=118.882 content=416.276 quiet=null block=125.403 cpu=11960.0 lag=125.403@1897.903 run=60.729 wait=54.42 throttled=0.0 ui_cpu=2818.684 build=73.719 raster=128.999 
+[action-probe] 03:46:57.541 page shape scroll columns: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[SHAPE] scrollables=3
+[action-probe] 03:47:03.546 page shape scroll columns: act
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[PROF] scroll columns samples=1532 of 5921 window=17481ms
+  INCL
+    68.2% Zone.runGuarded (zone.dart)
+    62.5% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback (binding.dart)
+    62.3% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame (binding.dart)
+    61.8% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame (binding.dart)
+    61.2% _invoke (hooks.dart)
+    61.1% PlatformDispatcher._drawFrame (platform_dispatcher.dart)
+    60.9% _drawFrame (hooks.dart)
+    55.7% _MixinApplication228&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame (binding.dart)
+    55.7% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback (binding.dart)
+    52.3% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame (binding.dart)
+    30.5% RenderObject.layout (object.dart)
+    27.7% PipelineOwner.flushLayout (object.dart)
+    27.6% RenderObject._layoutWithoutResize (object.dart)
+    26.4% Element.updateChild (framework.dart)
+    25.2% ComponentElement.performRebuild (framework.dart)
+    25.2% Element.rebuild (framework.dart)
+    24.7% StatefulElement.performRebuild (framework.dart)
+    22.7% RenderSuperSliverList._performLayoutInner (render_object.dart)
+    22.4% ExtentManager.performLayout (extent_manager.dart)
+    22.3% _performLayoutInner (render_object.dart)
+    22.3% RenderSuperSliverList.performLayout (render_object.dart)
+    21.9% RenderSuperSliverList.layout (render_object.dart)
+    21.7% RenderSliverEdgeInsetsPadding.performLayout (sliver_padding.dart)
+    21.6% RenderSliverPadding.performLayout (sliver_padding.dart)
+    21.3% RenderViewportBase.layoutChildSequence (viewport.dart)
+    21.3% RenderViewport._attemptLayout (viewport.dart)
+    21.1% RenderViewport.performLayout (viewport.dart)
+    20.0% BuildOwner.buildScope (framework.dart)
+    19.5% PipelineOwner.flushSemantics (object.dart)
+    18.5% <anonymous closure> (object.dart)
+    18.1% PipelineOwner._enableMutationsToDirtySubtrees (object.dart)
+    17.8% RenderObject.invokeLayoutCallback (object.dart)
+    17.5% _MixinApplication46&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.performLayout (proxy_box.dart)
+    17.0% RenderSliverMultiBoxAdaptor.insertAndLayoutChild (sliver_multi_box_adaptor.dart)
+    16.8% SliverMultiBoxAdaptorElement.updateChild (sliver.dart)
+    16.8% addTrailingChild (render_object.dart)
+    14.4% RenderConstrainedBox.performLayout (proxy_box.dart)
+    13.6% RenderPadding.performLayout (shifted_box.dart)
+    13.6% StatefulElement.update (framework.dart)
+    13.6% RenderCustomPaint.performLayout (custom_paint.dart)
+    13.3% SingleChildRenderObjectElement.update (framework.dart)
+    13.2% MultiChildRenderObjectElement.update (framework.dart)
+    12.9% TextPainter.layout (text_painter.dart)
+    12.9% Element.updateChildren (framework.dart)
+    12.9% _RenderSelectionFillParagraph.performLayout (selection_fill_text.dart)
+  SELF
+    9.5% _NativeParagraph._layout (text.dart)
+    2.6% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 ()
+    2.4% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98b6f ()
+    2.1% _NativeParagraph.__paint$Method$FfiNative (text.dart)
+    2.0% FlutterView.__updateSemantics$Method$FfiNative (window.dart)
+    1.9% _NativeSemanticsUpdateBuilder.__updateNode$Method$FfiNative (semantics.dart)
+    1.4% _SendPort._sendInternal (isolate_patch.dart)
+    1.2% _NativeParagraph.__getBoxesForRange$Method$FfiNative (text.dart)
+    1.2% _NativeParagraph.__getClosestGlyphInfoForOffset$Method$FfiNative (text.dart)
+    1.2% _StringBase._substringMatches (string_patch.dart)
+    1.1% _GrowableList.add (growable_array.dart)
+    1.1% _reportTaskEvent (timeline.dart)
+    1.1% SemanticsFlags._initSemanticsFlags (semantics.dart)
+    1.1% _GrowableList._grow (growable_array.dart)
+    1.0% _NativeParagraphBuilder.__constructor$Method$FfiNative (text.dart)
+    0.8% _RenderObjectSemantics.parent (object.dart)
+    0.8% _HashMap.[]= (collection_patch.dart)
+    0.8% ListIterator.moveNext (iterable.dart)
+    0.8% Element.updateChild (framework.dart)
+    0.8% _AbstractType.toString (type_patch.dart)
+    0.7% _GrowableList._allocateData (growable_array.dart)
+    0.7% _NativeParagraph.__dispose$Method$FfiNative (text.dart)
+    0.7% _HashSet.add (collection_patch.dart)
+    0.7% Map.Map._fromLiteral (map_patch.dart)
+    0.7% _RenderObjectSemantics.isBlockingPreviousSibling (object.dart)
+    0.7% _EventHandler._timerMillisecondClock (eventhandler_patch.dart)
+    0.6% _NativeParagraphBuilder.__build$Method$FfiNative (text.dart)
+    0.6% _StringBase.lastIndexOf (string_patch.dart)
+    0.6% FlutterView.__render$Method$FfiNative (window.dart)
+    0.5% SemanticsConfiguration.isSemanticBoundary (semantics.dart)
+    0.5% _NativeEngineLayer._dispose$Method$FfiNative (painting.dart)
+    0.5% _RegExp._ExecuteMatch (regexp_patch.dart)
+    0.5% RenderObject.getTransformTo (object.dart)
+    0.5% _SemanticsConfigurationProvider.original (object.dart)
+    0.5% _InactiveElements._unmount (framework.dart)
+    0.5% _NativePictureRecorder.__endRecording$Method$FfiNative (painting.dart)
+    0.5% _NativeParagraphBuilder.__pushStyle$Method$FfiNative (text.dart)
+    0.5% Object.hash (object.dart)
+    0.5% Object._haveSameRuntimeType (object_patch.dart)
+    0.5% __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData (compact_hash.dart)
+    0.5% Object.runtimeType (object_patch.dart)
+    0.5% _NativeParagraphBuilder.__addText$Method$FfiNative (text.dart)
+    0.5% _GrowableList.iterator (growable_array.dart)
+    0.5% __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add (compact_hash.dart)
+    0.5% _GrowableList.elementAt (growable_array.dart)
+[action-probe] 03:47:27.985 page shape scroll columns warm#1 reaction=108.305 content=387.182 quiet=null block=129.829 cpu=11930.0 lag=129.829@366.473 run=54.688 wait=48.51 throttled=0.0 ui_cpu=2582.013 build=53.277 raster=98.641 
+[action-probe] 03:47:27.986 page shape scroll columns: setup
+DEBUG: הוספת טאב חדש - ברכות
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: /tmp/ap/shape-prof.work/run-1/home/.local/share/otzaria/per_book_settings/settings_d63e45149b35f4da14d04e4218582ebb0d6da795.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[SHAPE] scrollables=3
+[action-probe] 03:47:33.649 page shape scroll columns: act
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[PROF] scroll columns samples=1527 of 5873 window=17295ms
+  INCL
+    66.1% Zone.runGuarded (zone.dart)
+    61.2% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._invokeFrameCallback (binding.dart)
+    60.9% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding.handleDrawFrame (binding.dart)
+    60.4% _MixinApplication223&BindingBase&GestureBinding&SchedulerBinding._handleDrawFrame (binding.dart)
+    59.9% _invoke (hooks.dart)
+    59.7% PlatformDispatcher._drawFrame (platform_dispatcher.dart)
+    59.6% _drawFrame (hooks.dart)
+    55.3% _MixinApplication228&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding&WidgetsBinding.drawFrame (binding.dart)
+    55.2% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding._handlePersistentFrameCallback (binding.dart)
+    52.7% _MixinApplication227&BindingBase&GestureBinding&SchedulerBinding&ServicesBinding&PaintingBinding&SemanticsBinding&RendererBinding.drawFrame (binding.dart)
+    33.2% RenderObject.layout (object.dart)
+    30.1% RenderObject._layoutWithoutResize (object.dart)
+    30.1% PipelineOwner.flushLayout (object.dart)
+    28.0% Element.updateChild (framework.dart)
+    27.4% Element.rebuild (framework.dart)
+    27.4% ComponentElement.performRebuild (framework.dart)
+    27.0% StatefulElement.performRebuild (framework.dart)
+    22.6% RenderSuperSliverList._performLayoutInner (render_object.dart)
+    22.5% _performLayoutInner (render_object.dart)
+    22.5% ExtentManager.performLayout (extent_manager.dart)
+    22.4% RenderSuperSliverList.performLayout (render_object.dart)
+    22.4% RenderSuperSliverList.layout (render_object.dart)
+    22.1% RenderSliverEdgeInsetsPadding.performLayout (sliver_padding.dart)
+    22.0% RenderSliverPadding.performLayout (sliver_padding.dart)
+    21.7% RenderViewport.performLayout (viewport.dart)
+    21.6% RenderViewport._attemptLayout (viewport.dart)
+    21.5% RenderViewportBase.layoutChildSequence (viewport.dart)
+    21.2% BuildOwner.buildScope (framework.dart)
+    20.4% RenderSliverMultiBoxAdaptor.insertAndLayoutChild (sliver_multi_box_adaptor.dart)
+    20.2% addTrailingChild (render_object.dart)
+    19.6% <anonymous closure> (object.dart)
+    19.3% PipelineOwner._enableMutationsToDirtySubtrees (object.dart)
+    19.3% _MixinApplication46&RenderBox&RenderObjectWithChildMixin&RenderProxyBoxMixin.performLayout (proxy_box.dart)
+    19.0% RenderObject.invokeLayoutCallback (object.dart)
+    17.8% PipelineOwner.flushSemantics (object.dart)
+    16.3% SliverMultiBoxAdaptorElement.updateChild (sliver.dart)
+    16.2% StatefulElement.update (framework.dart)
+    16.0% SingleChildRenderObjectElement.update (framework.dart)
+    15.8% MultiChildRenderObjectElement.update (framework.dart)
+    15.8% Element.updateChildren (framework.dart)
+    15.5% StatelessElement.update (framework.dart)
+    15.3% RenderConstrainedBox.performLayout (proxy_box.dart)
+    14.7% RenderPadding.performLayout (shifted_box.dart)
+    14.6% ProxyElement.update (framework.dart)
+    14.6% RenderCustomPaint.performLayout (custom_paint.dart)
+  SELF
+    10.1% _NativeParagraph._layout (text.dart)
+    4.6% [Native] /lib/x86_64-linux-gnu/libc.so.6+0x98dd7 ()
+    1.7% _NativeSemanticsUpdateBuilder.__updateNode$Method$FfiNative (semantics.dart)
+    1.6% _NativeParagraph.__paint$Method$FfiNative (text.dart)
+    1.6% _HashSet.add (collection_patch.dart)
+    1.6% FlutterView.__updateSemantics$Method$FfiNative (window.dart)
+    1.4% Element.updateChild (framework.dart)
+    1.3% __Map&_LinkedHashBase&MapMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashMapMixin._getValueOrData (compact_hash.dart)
+    1.2% _RegExp._ExecuteMatch (regexp_patch.dart)
+    1.2% _SemanticsConfigurationProvider.original (object.dart)
+    1.0% _HashMap.[]= (collection_patch.dart)
+    1.0% _NativeParagraph.__getClosestGlyphInfoForOffset$Method$FfiNative (text.dart)
+    1.0% _StringBase._substringMatches (string_patch.dart)
+    1.0% _EventHandler._timerMillisecondClock (eventhandler_patch.dart)
+    0.9% _NativeParagraphBuilder.__constructor$Method$FfiNative (text.dart)
+    0.8% SemanticsFlags._initSemanticsFlags (semantics.dart)
+    0.8% _GrowableList.[] (growable_array.dart)
+    0.7% _GrowableList._grow (growable_array.dart)
+    0.7% _reportTaskEvent (timeline.dart)
+    0.7% PaintingContext.paintChild (object.dart)
+    0.7% _GrowableList.add (growable_array.dart)
+    0.7% _NativeParagraphBuilder.__addText$Method$FfiNative (text.dart)
+    0.7% Object._haveSameRuntimeType (object_patch.dart)
+    0.7% _SendPort._sendInternal (isolate_patch.dart)
+    0.7% SemanticsConfiguration.isSemanticBoundary (semantics.dart)
+    0.7% _GrowableList._allocateData (growable_array.dart)
+    0.7% RenderObject.getTransformTo (object.dart)
+    0.7% _NativeParagraphBuilder.__build$Method$FfiNative (text.dart)
+    0.6% _RenderObjectSemantics.isBlockingPreviousSibling (object.dart)
+    0.6% _GrowableList.addAll (growable_array.dart)
+    0.6% _NativeParagraphBuilder.__pushStyle$Method$FfiNative (text.dart)
+    0.6% Map.Map._fromLiteral (map_patch.dart)
+    0.6% _AbstractType.toString (type_patch.dart)
+    0.6% _RenderObjectSemantics.parent (object.dart)
+    0.5% Element.renderObject (framework.dart)
+    0.5% _NativeParagraph.__getBoxesForRange$Method$FfiNative (text.dart)
+    0.5% __Set&_LinkedHashBase&SetMixin&_HashBase&_OperatorEqualsAndHashCode&_LinkedHashSetMixin._add (compact_hash.dart)
+    0.5% TextDisplayResolver.resolve (text_display_resolver.dart)
+    0.5% _NativeParagraph.__dispose$Method$FfiNative (text.dart)
+    0.5% _GrowableList.elementAt (growable_array.dart)
+    0.5% SemanticsConfiguration.SemanticsConfiguration (semantics.dart)
+    0.5% _NativeParagraph.__getBoxesForPlaceholders$Method$FfiNative (text.dart)
+    0.5% _SemanticsConfigurationProvider.effective (object.dart)
+    0.5% _GrowableList._GrowableList (growable_array.dart)
+    0.4% StatefulElement.update (framework.dart)
+[action-probe] 03:47:58.210 page shape scroll columns warm#2 reaction=103.243 content=399.82 quiet=null block=98.359 cpu=11400.0 lag=98.359@1679.867 run=61.178 wait=31.863 throttled=0.0 ui_cpu=2648.799 build=64.926 raster=116.658 
+[action-probe] 03:47:58.215 done

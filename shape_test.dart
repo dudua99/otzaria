@@ -49,6 +49,7 @@ bool _moved(ProbeContext c, double by) {
 }
 
 Future<void> _openBook(ProbeContext c) async {
+  await _ensureProfiler();
   await c.closeAllTabs();
   await c.openBook('ברכות');
   await c.waitFor(() => _loaded(c), 'book loaded');
@@ -85,13 +86,20 @@ const _profile = bool.fromEnvironment('SHAPE_PROFILE');
 int _t0 = 0, _t1 = 0;
 vms.VmService? _svc;
 
-Future<void> _dumpProfile(String label) async {
-  if (!_profile || _t1 <= _t0) return;
+Future<void> _ensureProfiler() async {
+  if (!_profile || _svc != null) return;
   final info = await dev.Service.getInfo();
   final u = info.serverUri!;
-  _svc ??= await vms_io.vmServiceConnectUri(
+  _svc = await vms_io.vmServiceConnectUri(
     u.replace(scheme: 'ws', path: '${u.path}ws').toString(),
   );
+  await _svc!.setFlag('profiler', 'true');
+  await _svc!.setFlag('profile_period', '250');
+}
+
+Future<void> _dumpProfile(String label) async {
+  if (!_profile || _t1 <= _t0) return;
+  await _ensureProfiler();
   final vm = await _svc!.getVM();
   final main = vm.isolates!.firstWhere((i) => i.name == 'main');
   final cs = await _svc!.getCpuSamples(main.id!, _t0, _t1 - _t0);
@@ -103,22 +111,38 @@ Future<void> _dumpProfile(String label) async {
     return '$n (${url.split('/').last})';
   }
   final self = <int, int>{}, incl = <int, int>{};
-  final samples = cs.samples ?? const <vms.CpuSample>[];
+  bool probe(int i) {
+    final u = fns[i].resolvedUrl ?? '';
+    return u.endsWith('action_probe.dart') || u.endsWith('shape_test.dart');
+  }
+  final samples = [
+    for (final s in cs.samples ?? const <vms.CpuSample>[])
+      if ((s.stack ?? const <int>[]).isNotEmpty && !s.stack!.any(probe) &&
+          !s.stack!.any((i) => name(i).startsWith('_EventHandler._sendData')))
+        s,
+  ];
   for (final s in samples) {
-    final st = s.stack ?? const <int>[];
-    if (st.isEmpty) continue;
+    final st = s.stack!;
     self[st.first] = (self[st.first] ?? 0) + 1;
     for (final i in st.toSet()) {
       incl[i] = (incl[i] ?? 0) + 1;
     }
   }
   final n = samples.length;
+  String app(Map<int, int> m) {
+    final e = m.entries
+        .where((x) => (fns[x.key].resolvedUrl ?? '').contains('otzaria/lib/') ||
+            (fns[x.key].resolvedUrl ?? '').startsWith('package:otzaria'))
+        .toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    return e.take(40).map((x) => '    ${(100 * x.value / n).toStringAsFixed(1)}% ${name(x.key)} ${fns[x.key].resolvedUrl}').join('\n');
+  }
   String top(Map<int, int> m) {
     final e = m.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     return e.take(45).map((x) => '    ${(100 * x.value / n).toStringAsFixed(1)}% ${name(x.key)}').join('\n');
   }
   // ignore: avoid_print
-  print('[PROF] $label samples=$n window=${(_t1 - _t0) ~/ 1000}ms\n  INCL\n${top(incl)}\n  SELF\n${top(self)}');
+  print('[PROF] $label samples=$n of ${cs.samples?.length} window=${(_t1 - _t0) ~/ 1000}ms\n  INCL\n${top(incl)}\n  SELF\n${top(self)}\n  APP\n${app(incl)}');
 }
 
 void main() => runActionProbe([
