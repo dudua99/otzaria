@@ -18,3 +18,4 @@ wip: wip/fix-wincontrast30 75fa4ae53 (2 commits: test, then fix; note: this wip 
 running: real Windows probe tmp/wincontrast30-1 (actions run 52792473433, integration_test/windows_contrast_probe_test.dart); local related tests branch vs base (/tmp/runtests.sh)
 next: read probe log, BODY/VERDICT, prbody/wincontrast30-fix
 heartbeat: 2026-12-30T16:48:55Z probe run 52792473433 still building; wip 4468b47fe
+heartbeat: 2026-12-30T17:02:05Z waiting for probe run 52792473433
