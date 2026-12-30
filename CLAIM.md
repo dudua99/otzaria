@@ -13,3 +13,4 @@ next: run related tests branch vs base, merge-tree vs #8510 #8460 #8506, write T
 heartbeat: 2026-12-30T22:25:55Z (loop, tests running)
 heartbeat: 2026-12-30T22:40:57Z (loop, tests running)
 heartbeat: 2026-12-30T22:56:00Z (loop, tests running)
+done: prbody/motion30b-fix e95c100; branch fix/windows-reduced-motion-3012-v2 @ 4c55f5882 (2026-12-30T23:05:08Z)
