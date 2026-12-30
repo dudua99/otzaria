@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:otzaria/widgets/navigation/responsive_action_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -160,6 +161,96 @@ void main() {
       reason: 'רוחבים עם overflow בסרגל: $overflowWidths',
     );
   }
+
+  testWidgets(
+    'גלילה שלא משנה את הכותרת לא פורסת שוב את הסרגל העליון',
+    (tester) async {
+      final book = TextBook(title: 'ספר בדיקה');
+      final initial = _loadedState(book);
+      final bloc = _ToolbarTextBookBloc(initial);
+      final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
+      final tabsBloc = _TestTabsBloc(
+        TabsState(tabs: [tab], currentTabIndex: 0),
+      );
+      final settingsBloc = StubSettingsBloc(SettingsState.initial());
+      final navigationBloc = StubNavigationBloc();
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+        await bloc.close();
+        await tabsBloc.close();
+        await settingsBloc.close();
+        await navigationBloc.close();
+        tab.dispose();
+      });
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(1200, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await _pumpTextBookScreen(
+        tester,
+        tab: tab,
+        textBookBloc: bloc,
+        tabsBloc: tabsBloc,
+        settingsBloc: settingsBloc,
+        focusRepository: focusRepository,
+        shamorZachorDataProvider: shamorZachorDataProvider,
+        shamorZachorProgressProvider: shamorZachorProgressProvider,
+        bookmarkBloc: bookmarkBloc,
+        personalNotesBloc: personalNotesBloc,
+        tourCubit: tourCubit,
+        navigationBloc: navigationBloc,
+      );
+      await tester.pump(const Duration(seconds: 1));
+
+      final topBar = find.byWidgetPredicate(
+        (w) => w.runtimeType.toString() == '_AdaptiveTopBarMultiChildLayout',
+      );
+      expect(topBar, findsOneWidget);
+      final barLabel = tester.renderObject(topBar).toStringShort();
+
+      Future<int> barLayoutsFor(List<TextBookLoaded> states) async {
+        var count = 0;
+        final originalDebugPrint = debugPrint;
+        debugPrint = (String? message, {int? wrapWidth}) {
+          if (message != null &&
+              message.startsWith('markNeedsLayout() called for $barLabel')) {
+            count++;
+          }
+        };
+        debugPrintMarkNeedsLayoutStacks = true;
+        try {
+          for (final state in states) {
+            bloc.emitState(state);
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 16));
+          }
+        } finally {
+          debugPrintMarkNeedsLayoutStacks = false;
+          debugPrint = originalDebugPrint;
+        }
+        return count;
+      }
+
+      // בגלילה הקורא נבנה מחדש כשקישורי החלון החדש נטענים, אבל הכותרת
+      // והמיקום שבסרגל לא משתנים.
+      expect(
+        await barLayoutsFor([
+          for (var i = 1; i <= 3; i++)
+            initial.copyWith(visibleIndices: [i - 1, i], linksLoading: i.isOdd),
+        ]),
+        0,
+      );
+      // כותרת שהשתנתה כן נפרסת.
+      expect(
+        await barLayoutsFor([
+          initial.copyWith(visibleIndices: const [2], currentTitle: 'סימן ב'),
+        ]),
+        greaterThan(0),
+      );
+    },
+  );
 
   testWidgets(
     'fixed page host toolbar renders at narrow and wide widths',
@@ -374,7 +465,7 @@ class _MemoryCacheProvider extends CacheProvider {
 }
 
 // The fixed-page strategy wires commentary access even before any selection.
-class _ToolbarTextBookBloc extends StubTextBookBloc {
+class _ToolbarTextBookBloc extends EmittingStubTextBookBloc {
   _ToolbarTextBookBloc(super.initialState);
 
   final TextBookRepository _repository = _ToolbarRepository();
