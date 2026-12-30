@@ -48,6 +48,7 @@ const _targetRoot = 155; // 155 % 4 == 3: ענף של 200 סעיפים
 const _targetChild = 180;
 var _targetId = 0;
 var _prevRootId = 0;
+var _siblingId = 0;
 
 /// #5994 (סבב שני, PR #8535): ברשימה עצלה הגלילה לכותרת רחוקה ניחשה לפי
 /// גובה השורות הבנויות וויתרה אחרי 4 קפיצות. בענפים בגבהים שונים (כמו
@@ -105,16 +106,22 @@ void main() {
           [childId, rootId, childId],
         );
         if (r == _targetRoot && c == _targetChild) _targetId = childId;
+        if (r == _targetRoot && c == 10) _siblingId = childId;
       }
     }
     db.execute('COMMIT');
     db.execute(
-      'INSERT INTO line (id, bookId, lineIndex, content) VALUES (6, ?, 3, ?)',
-      [SeforimFixtureIds.bereshitId, 'שורה ד'],
+      'INSERT INTO line (id, bookId, lineIndex, content) VALUES (6, ?, 3, ?), (7, ?, 4, ?)',
+      [
+        SeforimFixtureIds.bereshitId,
+        'שורה ד',
+        SeforimFixtureIds.bereshitId,
+        'שורה ה',
+      ],
     );
     db.execute(
-      'INSERT INTO line_alt_toc VALUES (2, 1, 100), (3, 1, ?), (6, 1, ?)',
-      [_targetId, _prevRootId],
+      'INSERT INTO line_alt_toc VALUES (2, 1, 100), (3, 1, ?), (6, 1, ?), (7, 1, ?)',
+      [_targetId, _prevRootId, _siblingId],
     );
     db.execute('UPDATE line SET content = ? WHERE id = 2', [_line]);
     db.close();
@@ -366,6 +373,25 @@ void main() {
       },
     );
   }
+
+  testWidgets(
+    'גלילה ידנית הרחק מהענף המסומן ואז מעבר בקריאה לסעיף אחר באותו ענף: '
+    'הסעיף מוצג',
+    (tester) async {
+      await tester.runAsync(setUpDb);
+      final bloc = await pumpSidebar(tester);
+      await expandAll(tester);
+      await readAt(tester, bloc, 2);
+      await scrollToTop(tester);
+      await readAt(tester, bloc, 4);
+      final shown = titlesOnScreen(tester);
+      expect(
+        shown,
+        contains('סעיף ${_targetRoot + 1}/11'),
+        reason: 'בחלון: ${shown.take(3)} ... ${shown.reversed.take(2)}',
+      );
+    },
+  );
 }
 
 /// שאילתות המסד רצות ב-isolate וזקוקות לזמן אמיתי, בזו אחר זו.
@@ -382,7 +408,7 @@ TextBookLoaded _loadedState(TextBook book, {required int visibleLine}) {
   return TextBookLoaded(
     book: book,
     showLeftPane: true,
-    content: const ['בראשית א', _line, 'שורה ג', 'שורה ד'],
+    content: const ['בראשית א', _line, 'שורה ג', 'שורה ד', 'שורה ה'],
     fontSize: 18,
     showSplitView: false,
     activeCommentators: const [],
