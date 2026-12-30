@@ -10,3 +10,4 @@ heartbeat: 2026-12-30T08:13:12Z
 wip: wip/fix-crash8463 (harness + NOTES.md)
 - PROVEN: stock 3.47.7 ASan heap-use-after-free at ax_platform_node_delegate_base.cc:269 (GetName) on stale delegate after rejected update; native.2 0 stale (fuzz 5x12300 commits); native.2 minus patch 100 -> 8280 stale. Covered by patch 100.
 next: symbolize hang sample 3 with 3.47.7 pdb (does patch 110 cover it?), then write prbody/crash8463-fix
+done: prbody/crash8463-fix 006db167e 2026-12-30T08:15:09Z
