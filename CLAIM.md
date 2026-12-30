@@ -9,3 +9,4 @@ done so far:
 interrupted: 3-hour run limit of worker 99-U7
 next: small steady layout, e.g. (a) the PDF part as its own second line of the detail that stays reserved for the whole run once a PDF was seen (or always while isCreatingIndex), and (b) fixed card width (SizedBox width 380 / Expanded column) + tabular figures for the numbers; then test passes at x1.0 and x1.3, check compact density and a second panel (multi-item _WorkItemRow), related tests test/indexing test/work_status vs dev, prbody/jitter8546-fix.
 resumed: 2026-12-30T19:15:39Z same worker (clock check: 2h used, not 3) — STILL WORKING, do not take over
+done: prbody/jitter8546-fix 98f8c3ccd (READY; branch fix/indexing-panel-steady-8546 @ 0f1c1aa3f) 2026-12-30T19:24:26Z
