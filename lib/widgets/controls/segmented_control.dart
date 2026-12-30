@@ -213,7 +213,8 @@ class AppSegmentedControl<T> extends StatelessWidget {
           (hasIcons || showSelectedIcon
               ? iconExtra + _iconWidth(o)
               : labelOnly);
-      if (options.length != 2) return _labelFits(context, o.label, available);
+      if (!_labelFits(context, o.label, available)) return false;
+      if (options.length != 2) return true;
       // מודדים כמו התווית בלחצן, כולל ריווח נגישות וגופן הפלטפורמה.
       return !textOverflows(
         context: context,
@@ -338,17 +339,21 @@ class AppSegmentedControl<T> extends StatelessWidget {
         final segmentWidth = constraints.maxWidth / options.length;
         if (!twoRowsWhenClipped || options.length <= 2) {
           // תווית קצרה מוצגת גם כשהמלאה לא נכנסת במדידה, ולא נחתכת.
-          return _build(
-            context,
-            cs,
-            options,
-            narrow:
-                segmentWidth < narrowBelowSegmentWidth ||
-                (options.length == 2 &&
-                    options.any((o) => o.shortLabel != null) &&
-                    !_fullLabelsFit(context, segmentWidth)),
-            tight: false,
-          );
+          final narrow =
+              segmentWidth < narrowBelowSegmentWidth ||
+              (options.length == 2 &&
+                  options.any((o) => o.shortLabel != null) &&
+                  !_fullLabelsFit(context, segmentWidth));
+          // כשהתוויות נכנסות, הפריסה בדיוק כמו קודם. מילה לא נשברת ולא
+          // נחתכת: אחרת אותו סדר כמו ב-[twoRowsWhenClipped] (#8493).
+          final fit = _fitOf(context, segmentWidth);
+          if (fit == _Fit.full ||
+              (narrow && fit == _Fit.narrow) ||
+              _fitOf(context, constraints.maxWidth) == _Fit.clipped) {
+            // גם אפשרות בשורה לבדה לא תיכנס: הפריסה של היום, והתווית המלאה
+            // בריחוף.
+            return _build(context, cs, options, narrow: narrow, tight: false);
+          }
         }
         // שורה אחת, ואם צריך בריווח הצר, לפני שתי שורות (PR #8506).
         for (final tight in const [false, true]) {
@@ -363,7 +368,7 @@ class AppSegmentedControl<T> extends StatelessWidget {
             );
           }
         }
-        return _buildTwoRows(context, cs, constraints.maxWidth);
+        return _buildRows(context, cs, constraints.maxWidth);
       },
     );
   }
@@ -372,24 +377,33 @@ class AppSegmentedControl<T> extends StatelessWidget {
   /// אחד: קו משותף ביניהם ([_JoinedRows]), ועיגול רק בפינות החיצוניות. הנבחר
   /// מסומן בשורה שלו, והשורה השנייה בלי בחירה. החצים עוברים בין המקטעים כמו
   /// בשורה אחת (ובין השורות למעלה ולמטה), ו-Tab בסדר הקריאה.
-  Widget _buildTwoRows(
+  /// כשגם שתי שורות אינן מספיקות (וכך תמיד בשתי אפשרויות): אפשרות אחת בכל
+  /// שורה, באותה מסגרת.
+  Widget _buildRows(
     BuildContext context,
     ColorScheme cs,
     double width,
   ) {
-    final perRow = (options.length + 1) ~/ 2;
-    final rows = [options.sublist(0, perRow), options.sublist(perRow)];
-    // באותה פריסה בשתי השורות: אם צריך, גם כאן התוויות הקצרות בלי אייקונים.
+    var perRow = (options.length + 1) ~/ 2;
+    while (perRow > 1 && _fitOf(context, width / perRow) == _Fit.clipped) {
+      perRow = (perRow + 1) ~/ 2;
+    }
+    if (perRow >= options.length) perRow = 1;
+    final rows = [
+      for (var i = 0; i < options.length; i += perRow)
+        options.sublist(i, math.min(i + perRow, options.length)),
+    ];
+    // באותה פריסה בכל השורות: אם צריך, גם כאן התוויות הקצרות בלי אייקונים.
     final narrow = _fitOf(context, width / perRow) != _Fit.full;
     final corner = AppTokens.borderRadiusAll.topLeft;
-    final radii = [
-      BorderRadius.vertical(top: corner),
-      BorderRadius.vertical(bottom: corner),
-    ];
+    BorderRadius radiusOf(int i) => BorderRadius.vertical(
+      top: i == 0 ? corner : Radius.zero,
+      bottom: i == rows.length - 1 ? corner : Radius.zero,
+    );
     return FocusTraversalGroup(
       child: _JoinedRows(
         inset: _tapTargetVerticalPadding(context, _style(context, cs)) / 2,
-        frontRow: rows[1].any((o) => o.value == currentValue) ? 1 : 0,
+        frontRow: rows.indexWhere((r) => r.any((o) => o.value == currentValue)),
         children: [
           for (var i = 0; i < rows.length; i++)
             _build(
@@ -398,7 +412,7 @@ class AppSegmentedControl<T> extends StatelessWidget {
               rows[i],
               narrow: narrow,
               tight: false,
-              radius: radii[i],
+              radius: radiusOf(i),
             ),
         ],
       ),
