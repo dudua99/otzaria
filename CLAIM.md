@@ -18,3 +18,4 @@ heartbeat: 2026-12-30T01:56:31Z
 - plugin spec generator/freshness test OK; workflow paths include new plugin_tab_webview_config.dart
 next: wait full suites (/tmp/w/full_*.log), compare failures, push prbody/split29join-qa
 heartbeat: 2026-12-30T02:02:10Z
+heartbeat: 2026-12-30T02:02:28Z (loop)
