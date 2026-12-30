@@ -19,3 +19,4 @@ done so far:
 - diagnostics: PluginBridgeHandler.encodeReply + PluginReplySizeLog (>=4M chars, once per plugin+method, no content); test 3/3
 - running: test/plugins branch (/tmp/w/h) vs dev 486fd4ace (/tmp/w/sb)
 next: compare suites, analyze/format/ui_lint, merge-tree, delete tmp/hang8537-probe, prbody/hang8537-fix (VERDICT READY diagnostics only, Refs #8537)
+heartbeat: 2026-12-30T16:03:33Z (suites running; OOM killed 2 runs at ~16:03, restarted with fewer in parallel)
