@@ -57,6 +57,51 @@ class _HeldPluginSource implements CalendarPluginSource {
   Future<void> removePluginEvent(String eventId, String scope) async {}
 }
 
+/// מקור שמחזיר את הרשומות הנוכחיות אחרי משימה אחת, כמו תשובה מהמסד.
+class _AutoPluginSource implements CalendarPluginSource {
+  final List<CustomEvent> Function() records;
+
+  _AutoPluginSource(this.records);
+
+  @override
+  Future<List<CustomEvent>> loadAndMergePluginEvents(
+    List<CustomEvent> existingEvents, {
+    String? currentWorkspaceId,
+    String? currentBookId,
+    String? currentBookUid,
+  }) async {
+    final snapshot = records();
+    await Future<void>.delayed(Duration.zero);
+    return snapshot;
+  }
+
+  @override
+  Future<void> removePluginEvent(String eventId, String scope) async {}
+}
+
+Future<CalendarCubit> _cubitWith(CalendarPluginSource source) async {
+  final owner = CalendarAlertsOwner(
+    store: MemoryAlertsStore(),
+    notifications: FakeNotificationService(),
+    pluginEvents: () async => const [],
+    dedupeDuplicates: false,
+  );
+  final cubit = CalendarCubit(
+    settingsRepository: InMemoryCalendarSettingsRepository(),
+    alertsClient: LocalCalendarAlertsClient(owner),
+    googleCalendarService: FakeGoogleCalendarService(),
+    pluginCalendarAdapter: source,
+  );
+  addTearDown(() async {
+    await cubit.close();
+    await owner.idle;
+    owner.dispose();
+  });
+  await cubit.initialized;
+  await pumpEventQueue();
+  return cubit;
+}
+
 CustomEvent _pluginEvent(String id) => CustomEvent(
   id: id,
   title: id,
@@ -194,6 +239,29 @@ void main() {
       source.loads.last.complete([_pluginEvent('p:2')]);
       await next;
       expect(pluginIds(), ['p:2']);
+    });
+
+    test('בקשה ממאזין ל-emit של הטעינה אינה הולכת לאיבוד', () async {
+      source.held = false;
+      var records = <CustomEvent>[];
+      final auto = _AutoPluginSource(() => records);
+      final cubit2 = await _cubitWith(auto);
+      records = [_pluginEvent('p:1')];
+      var asked = false;
+      final sub = cubit2.stream.listen((_) {
+        if (asked) return;
+        asked = true;
+        records = [_pluginEvent('p:1'), _pluginEvent('p:2')];
+        cubit2.refreshPluginEvents();
+      });
+      addTearDown(sub.cancel);
+      await cubit2.refreshPluginEvents();
+      await pumpEventQueue();
+
+      expect(
+        cubit2.state.events.where((e) => e.id.contains(':')).map((e) => e.id),
+        ['p:1', 'p:2'],
+      );
     });
   });
 }
