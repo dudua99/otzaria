@@ -6,7 +6,6 @@ import 'dart:developer' as dev;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -104,9 +103,11 @@ class _Probe {
       );
     }
     final rss = _rss();
+    final split = File("/proc/self/status").readAsLinesSync().where((l) => l.startsWith("RssAnon") || l.startsWith("RssFile")).map((l) => l.replaceAll(RegExp(r"\s+"), "")).join(" ");
     _json({
       'label': label,
       'rssMb': rss,
+      'rssSplit': split,
       'mainHeapMb': _mb(mm.heapUsage ?? 0),
       'mainExtMb': _mb(mm.externalUsage ?? 0),
       'allHeapMb': _mb(heapAll),
@@ -119,7 +120,7 @@ class _Probe {
       },
     });
     _note(
-      '$label rss=$rss MB mainHeap=${_mb(mm.heapUsage ?? 0)} mainExt=${_mb(mm.externalUsage ?? 0)} '
+      '$label rss=$rss MB ($split) mainHeap=${_mb(mm.heapUsage ?? 0)} mainExt=${_mb(mm.externalUsage ?? 0)} '
       'allHeap=${_mb(heapAll)} allExt=${_mb(extAll)} isolates=${isolates.length}',
     );
     return classes;
@@ -164,8 +165,19 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
 
-  testWidgets('perf30-mem', timeout: Timeout.none, (tester) async {
+  testWidgets('perf30-mem', timeout: Timeout.none, semanticsEnabled: false, (tester) async {
     Directory(_out).createSync(recursive: true);
+    try {
+      await _body(tester);
+    } catch (e, st) {
+      _note('BODY FAILED $e\n$st');
+      rethrow;
+    }
+  });
+}
+
+Future<void> _body(WidgetTester tester) async {
+  {
     WidgetsApp.debugAllowBannerOverride = false;
     final sw = Stopwatch()..start();
     app.main(const <String>[]);
@@ -181,10 +193,6 @@ void main() {
     final probe = _Probe();
     await probe.connect();
     await _pumpFor(tester, const Duration(seconds: 10));
-    for (var i = 0; i < 3; i++) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await _pumpFor(tester, const Duration(milliseconds: 300));
-    }
     tabs.add(CloseAllTabs());
     await windowManager.setSize(const Size(1400, 900));
     await windowManager.setPosition(Offset.zero);
@@ -331,5 +339,5 @@ void main() {
     await probe.snap('after_clear_recently_closed');
     _note('finished at ${sw.elapsed.inSeconds}s');
     await probe.s.dispose();
-  });
+  }
 }
