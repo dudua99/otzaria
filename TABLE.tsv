@@ -1,0 +1,5 @@
+פעולה	שלב	דגימות	פריים ארוך חציון (ms)	פריים ארוך מקסימום (ms)	עצירת UI חציון (ms)	תגובה חציון (ms)	תוכן חציון (ms)	פריימים
+open page shape	cold	3	130	197	293	169	169	11
+open page shape	warm	6	10	69	53	130	130	7
+page shape scroll columns	cold	3	149	168	226	129	387	23
+page shape scroll columns	warm	6	143	196	253	132	374	24
