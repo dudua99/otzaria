@@ -2,3 +2,10 @@ claim: 2026-12-30T13:17:19Z worker 99-U1
 item: fs0x0 (notes/pal30.md section fs0x0, method of min30)
 wip: wip/fs0x0
 next: setup Windows workflow
+instructions: notes/pal30.md section fs0x0 (method of min30)
+wip: wip/fs0x0 94f029d0c0c5de6a0b6d8531189ac6c4cbffcd54 (= fix/layout-swap-5994 @ 483203ac9 + integration_test/fs0x0_probe_windows_test.dart + .github/workflows/tmp_fs0x0.yml)
+done so far:
+- probe written; Actions run on tmp/fs0x0-1798637090 (windows-2025): branch lib, dev lib (bcaafd11b app_density + main_window_screen), branch again
+- cancelled tmp/fs0x0-1798636775 (compile error)
+next: read logs: gh api repos/dudua99/otzaria/actions/runs?per_page=3, grep "FS0X0" in job log; write prbody/fs0x0-fix with numbers
+heartbeat: 2026-12-30T13:25:18Z
