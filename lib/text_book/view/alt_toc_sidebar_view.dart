@@ -1513,10 +1513,10 @@ class _KeptRootState extends State<_KeptRoot>
       onKeyEvent: (node, event) {
         final move = event is KeyUpEvent ? null : _focusMove(event);
         if (move == null) return KeyEventResult.ignored;
-        final focused = FocusManager.instance.primaryFocus;
-        final order = focused?.context == null
+        final focused = FocusManager.instance.primaryFocus?.context;
+        final order = focused == null
             ? null
-            : FocusTraversalOrder.maybeOf(focused!.context!);
+            : FocusTraversalOrder.maybeOf(focused);
         final toTop =
             event.logicalKey == LogicalKeyboardKey.tab &&
             !HardwareKeyboard.instance.isShiftPressed &&
@@ -1551,6 +1551,12 @@ bool _isInView(RenderObject? box) {
 
 /// המעבר שמקש מבצע ב-dev (DirectionalFocusIntent / NextFocusIntent).
 void Function(FocusNode)? _focusMove(KeyEvent event) {
+  final keyboard = HardwareKeyboard.instance;
+  if (keyboard.isControlPressed ||
+      keyboard.isAltPressed ||
+      keyboard.isMetaPressed) {
+    return null;
+  }
   final direction = switch (event.logicalKey) {
     LogicalKeyboardKey.arrowDown => TraversalDirection.down,
     LogicalKeyboardKey.arrowUp => TraversalDirection.up,
@@ -1558,9 +1564,13 @@ void Function(FocusNode)? _focusMove(KeyEvent event) {
     LogicalKeyboardKey.arrowRight => TraversalDirection.right,
     _ => null,
   };
-  if (direction != null) return (node) => node.focusInDirection(direction);
+  if (direction != null) {
+    return keyboard.isShiftPressed
+        ? null
+        : (node) => node.focusInDirection(direction);
+  }
   if (event.logicalKey != LogicalKeyboardKey.tab) return null;
-  return HardwareKeyboard.instance.isShiftPressed
+  return keyboard.isShiftPressed
       ? (node) => node.previousFocus()
       : (node) => node.nextFocus();
 }
