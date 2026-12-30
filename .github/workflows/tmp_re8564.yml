@@ -11,9 +11,9 @@ jobs:
       matrix:
         include:
           - label: before
-            src: 0cd5500596712a5db93e3f65ef10c784beb83096
+            src: 0059c747f3d3b0a450c71958fcb1aa5744d005e6
           - label: after
-            src: a47a0083c935b9ba9bba635b246f8ac34d67ef38
+            src: 0081fa8fc2627a35bc28a68684b1475ba94a1569
     runs-on: windows-2025
     timeout-minutes: 90
     env:

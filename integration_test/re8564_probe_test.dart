@@ -10,6 +10,7 @@ import 'dart:ui' as ui;
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -37,6 +38,7 @@ import 'package:otzaria/text_book/bloc/text_book_event.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/tour/models/live_tip.dart';
 import 'package:otzaria/tour/models/tour_steps.dart';
+import 'package:otzaria/widgets/navigation/nav_side_panel.dart';
 import 'package:path/path.dart' as p;
 
 const _out = String.fromEnvironment('WINC_OUT');
@@ -308,7 +310,7 @@ Future<void> _audit(WidgetTester tester, String name) async {
         if (q < (icon ? 3.0 : 4.5)) {
           bad++;
           final label = icon ? 'icon' : (t.length > 20 ? t.substring(0, 20) : t);
-          worst.add((q, '"$label" ${hx(fg)}/${hx(bg)}=${q.toStringAsFixed(2)}'));
+          worst.add((q, '"$label" ${hx(fg)}/${hx(bg)}=${q.toStringAsFixed(2)} @${it.$2.left.round()},${it.$2.top.round()} [${_chain(it.$1)}]'));
         }
       }
     }
@@ -318,6 +320,43 @@ Future<void> _audit(WidgetTester tester, String name) async {
   } catch (e, st) {
     _log('audit $name FAILED $e ${st.toString().split('\n').take(3).join(' ')}');
   }
+}
+
+const _skipChain = {
+  'RichText', 'Text', 'Icon', 'RtlIcon', 'Semantics', 'Padding', 'Align',
+  'Center', 'SizedBox', 'ConstrainedBox', 'DefaultTextStyle', 'IconTheme',
+  'Builder', 'MouseRegion', 'Listener', 'RepaintBoundary', 'KeyedSubtree',
+  'Expanded', 'Flexible', 'Row', 'Column', 'Flex', 'Stack', 'Positioned',
+  'AnimatedDefaultTextStyle', 'FadeTransition', 'ScaleTransition',
+  'AnimatedSwitcher', 'MergeSemantics', 'ExcludeSemantics', 'Container',
+  'DecoratedBox', 'ColoredBox', 'ClipRRect', 'ClipPath', 'Material',
+  'InkWell', 'InkResponse', 'GestureDetector', 'RawGestureDetector',
+  'Focus', 'Actions', 'Shortcuts', 'FocusScope', 'Tooltip', 'Opacity',
+  'Transform', 'AnimatedContainer', 'AnimatedScale', 'IconTheme',
+  'IconButtonTheme', 'Theme', 'AnimatedTheme', 'ListenableBuilder',
+  'AnimatedBuilder', 'ValueListenableBuilder', 'LayoutBuilder',
+  'IntrinsicHeight', 'IntrinsicWidth', 'LimitedBox', 'Offstage',
+  'TickerMode', 'Visibility', 'FittedBox', 'UnconstrainedBox',
+  'ContainedTooltip', 'ButtonStyleButton', 'IconButton', 'TextButton',
+  'ListTileTheme', 'BlockSemantics', 'IgnorePointer', 'AbsorbPointer',
+  'Directionality', 'MediaQuery', 'CustomPaint', 'PhysicalModel',
+  'PhysicalShape', 'AnimatedPhysicalModel', 'AnimatedOpacity', 'Ink',
+};
+
+/// סוגי הווידג'טים מעל טקסט (מה שאינו מבני), כדי לדעת מה צויר.
+String _chain(RenderObject r) {
+  final c = r.debugCreator;
+  if (c is! DebugCreator) return '?';
+  final names = <String>[];
+  c.element.visitAncestorElements((e) {
+    final n = e.widget.runtimeType.toString().split('<').first;
+    if (!n.startsWith('_') && !_skipChain.contains(n) &&
+        (names.isEmpty || names.last != n)) {
+      names.add(n);
+    }
+    return names.length < 7;
+  });
+  return names.join('<');
 }
 
 int _count(bool Function(Widget) p) => find.byWidgetPredicate(p).evaluate().length;
@@ -382,14 +421,80 @@ void main() {
       }
     }
 
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: const Offset(5, 700));
+
+    Future<void> hover(Finder f) async {
+      await mouse.moveTo(tester.getCenter(f));
+      await _pumpFor(tester, const Duration(milliseconds: 700));
+    }
+
+    Future<void> openToc() async {
+      tab.bloc.add(const ToggleLeftPane(true));
+      await _pumpFor(tester, const Duration(seconds: 2));
+      final navTab = find.descendant(
+        of: find.byType(NavPanelTabHeader),
+        matching: find.text('ניווט'),
+      );
+      _log('toc tab labels=${navTab.evaluate().length}');
+      if (navTab.evaluate().isNotEmpty) {
+        await tester.tap(navTab.first, warnIfMissed: false);
+        await _pumpFor(tester, const Duration(seconds: 3));
+      }
+    }
+
     Future<void> captureSet(String state) async {
       _log('state $state flag=${_flag()} sys=${_sys()}');
       // תוכן העניינים: הכותרת הנוכחית מסומנת.
       panels().close();
       await _pumpFor(tester, const Duration(seconds: 2));
-      _log('toc selected tiles=${_count((w) => w.runtimeType.toString() == 'NavTreeTile' && (w as dynamic).isSelected == true)}');
+      await openToc();
+      final tiles = find.byWidgetPredicate(
+        (w) => w.runtimeType.toString() == 'NavTreeTile',
+      );
+      final selectedTiles = find.byWidgetPredicate(
+        (w) =>
+            w.runtimeType.toString() == 'NavTreeTile' &&
+            (w as dynamic).isSelected == true,
+      );
+      _log('toc tiles=${tiles.evaluate().length} '
+          'selected tiles=${selectedTiles.evaluate().length}');
       await _shot(tester, '$state-toc');
       await _audit(tester, '$state-toc');
+      // ריחוף מעל הכותרת הנבחרת ומעל כותרת אחרת.
+      if (selectedTiles.evaluate().isNotEmpty) {
+        await hover(selectedTiles.first);
+        await _audit(tester, '$state-toc-hover-selected');
+        await _shot(tester, '$state-toc-hover-selected');
+      }
+      final others = find.byWidgetPredicate(
+        (w) =>
+            w.runtimeType.toString() == 'NavTreeTile' &&
+            (w as dynamic).isSelected == false,
+      );
+      if (others.evaluate().isNotEmpty) {
+        await hover(others.first);
+        await _audit(tester, '$state-toc-hover-other');
+      }
+      // פוקוס מקלדת על הכותרת הנבחרת (Tab בתוך העץ).
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await _pumpFor(tester, const Duration(milliseconds: 600));
+      await _audit(tester, '$state-toc-tabkey');
+      await mouse.moveTo(const Offset(5, 700));
+      await _pumpFor(tester, const Duration(milliseconds: 400));
+      // הפריט הנבחר בסרגל הניווט, בריחוף.
+      final rail = find.byWidgetPredicate(
+        (w) =>
+            w.runtimeType.toString() == 'NavRailItem' &&
+            (w as dynamic).isSelected == true,
+      );
+      _log('rail selected=${rail.evaluate().length}');
+      if (rail.evaluate().isNotEmpty) {
+        await hover(rail.first);
+        await _audit(tester, '$state-rail-hover');
+        await mouse.moveTo(const Offset(5, 700));
+        await _pumpFor(tester, const Duration(milliseconds: 400));
+      }
       // ספרייה: חיפוש ומעבר בחיצים.
       panels().open(SidePanel.library);
       await _pumpFor(tester, const Duration(seconds: 4));
