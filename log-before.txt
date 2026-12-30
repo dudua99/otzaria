@@ -1,0 +1,12 @@
+label=before sys(start)=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 flag=false
+app up=true
+books=8372
+off-step settings materialAppRebuilt=false
+off-step reading materialAppRebuilt=false
+off-step scroll materialAppRebuilt=false
+off-step scroll-back materialAppRebuilt=false
+off: MaterialApp rebuilds over 4 unrelated actions = 0
+scroll-cost off frames=160 build p50=1053us p90=1805us raster p50=1453us p90=1794us
+state off flag=false sys=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+shot off-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+shot off-settings 1028x751 top: #f6ede5:49% #fff8f4:35% #f3e6da:6%
