@@ -7,3 +7,4 @@ merge-tree: no new conflict with the 77 open PRs (3036 avoided by adding the ent
 running: flutter test -j 1 test/library/view test/pdf_book test/settings/l10n on branch (/tmp/f) and base (/tmp/base)
 next: compare counts, write prbody/pdfext8505-fix (shots: real app needed? menu entry = visual -> REAL SHOTS NEEDED note)
 heartbeat 2026-12-30T01:48:29Z: shots done qa-shots/8505-real 0d864247b; ui_lint/format clean; tests still running (branch ~1100, base ~1070)
+done: prbody/pdfext8505-fix 6cdf63ae81e7629caaf66dbbe2dd5c0dd20bcc3d 2026-12-30T02:02:10Z
