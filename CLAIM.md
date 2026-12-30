@@ -15,3 +15,8 @@ heartbeat: 2026-12-30T18:33:44Z
 - Windows probe: run 52812738574 on tmp/winmotion30-1798655148 (delete branch at the end)
 - related suites running: 111 files branch / 110 dev
 next: read probe logs (PROBE lines), counts, prbody/winmotion30-fix
+heartbeat: 2026-12-30T18:56:11Z
+- probe 2 (run 52815657201): initial read OK on real Windows (1.9 ms, VM has animations off -> app saw it); live changes from an in-process SPI call did NOT arrive.
+- branch now @ 9ef3f2174 ('read' re-reads). probe 3 on tmp/winmotion30-1798656943: external PowerShell SPI change + live reads.
+- tmp branches to delete (delete is refused here, 403): tmp/winmotion30-1798655148, -1798656142, -1798656943
+next: read probe 3; if live change from another process arrives -> READY; else add re-read on WM_ACTIVATE or report.
