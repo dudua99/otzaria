@@ -10,3 +10,4 @@ next: app fix (targetBook.sourceFolder from resolveLinkTargetSourceFolder in err
 heartbeat: 2026-12-30T20:36:18Z
 done so far: app branch feat/link-report-origin-8507 @ 61ff49f08 pushed; website patch ready (base c30372d7c); related app suites branch done (+1938 -3), dev running (/tmp/claude-0/runrel.sh)
 next: compare suites, write prbody/linkroute8507-fix (BODY-app.md, BODY-website.md, website.patch, VERDICT.md)
+done: prbody/linkroute8507-fix 78ef6539784bf02729677a8214d398c486c0d4fa (2026-12-30T20:47:10Z); app feat/link-report-origin-8507 @ 61ff49f08
