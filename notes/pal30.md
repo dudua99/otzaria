@@ -64,3 +64,20 @@ Goal: find the RegExp by measuring, not by guessing.
 3. Compare the async frame count and the order (InvokeClosure -> 18 Dart frames -> RegExp) with each candidate's call depth: this only ranks candidates, it does not prove.
 4. A candidate that takes >= 1 s on a realistic input on the main isolate is a bug of its own: failing test (time growth or match count, not wall clock) -> root fix -> branch fix/regex-main-isolate-8514 from upstream/dev. The PR body says "Refs #8514" and states openly that the link to the report is not proven.
 5. Nothing found: NOT READY + the ledger. Do not invent.
+
+## regex8514-qa (coordinator review of 8d9ef12f5, 09:20Z)
+Gap to prove and fix: `_pluginRefresh` is cleared in `whenComplete`, i.e. some microtasks AFTER the do/while check and the emit. A request that arrives in between (a stream listener of the emit, another microtask) raises the generation but gets the finished future: that refresh is LOST. dev has no such gap.
+- Write a failing test first: a listener of cubit.stream that adds a record and calls refreshPluginEvents on the first emit; the new record must appear.
+- Fix: clear `_pluginRefresh` synchronously before the emit (try/finally around the loop inside the loader), no new flag.
+- Also: a load that fails while a newer request is waiting. On dev the newer request loads by itself. Keep that: the newer request must not be lost because the older load failed. Test it.
+Push the fix commits to fix/regex-main-isolate-8514 and say so in the verdict.
+
+## swap5994
+#5994 (42 s, 0.9.98.3) + the report attached 30.12 (7.9 s and 9.6 s). NEW clue: the disposed state in the new report is `_SelectableAnimatedBuilderState`. In Flutter 3.47.7 and 3.50.1 this class exists only in material/navigation_bar.dart and navigation_drawer.dart, NOT in the selection code (the automatic triage is wrong about SelectionArea). Our only user is the bottom NavigationBar of lib/navigation/view/main_window_screen.dart (tag f6921637a3 line 4083, dev bcaafd11b line 4306).
+So the tree that is thrown away contains the bottom bar: the main window switches between the narrow and the wide layout.
+1. When does the switch happen? width/height/orientation thresholds; window minimised or restored (size 0 or very small on Windows), snapped, moved to another monitor, sleep/lock, reveal. Check what size Flutter gets when a Windows window is minimised.
+2. Does the switch also dispose the CONTENT (reader, tabs, library), or only the bar? Count unmounted elements and disposed states per switch, with 0 / 3 / 10 open tabs and a tool open. A subtree without a stable key / GlobalKey that moves in the tree is rebuilt from zero.
+3. Time of one switch for N, 2N, 4N elements (TickerMode listener removal is linear per listener, so the total is quadratic). Release/profile numbers if possible.
+4. If the content is disposed: that is the root cause candidate. Failing test (content State survives the switch) -> minimal fix -> branch fix/layout-swap-5994 from upstream/dev. Also #8418 if it is the same root.
+5. If dev already keeps the content: prove it on the tag vs dev and name the commit -> ALREADY FIXED.
+Two causes = two branches. No guessing: numbers.
