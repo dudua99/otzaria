@@ -1,0 +1,58 @@
+name: tmp-winsem30
+on:
+  push:
+    branches: ['tmp/winsem30-run*']
+permissions:
+  contents: write
+jobs:
+  msaa:
+    runs-on: windows-2025
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [before, after]
+    env:
+      UseMultiToolTask: 'true'
+      EnforceProcessCountAcrossBuilds: 'true'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      SENTRY_NATIVE_FETCH_METHOD: git
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 0}
+      - name: Before = lib of dev
+        if: matrix.variant == 'before'
+        shell: bash
+        run: git checkout 87075345d -- lib && git status --short | head
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/seforim-engine-from-source
+      - uses: dtolnay/rust-toolchain@stable
+      - shell: pwsh
+        run: python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --with-sentry
+      - name: MSAA walk of the full app
+        shell: pwsh
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          New-Item -ItemType Directory -Force C:\ws30 | Out-Null
+          Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',"$PWD\tool\winsem30_msaa.ps1" -RedirectStandardOutput C:\ws30\dumper.out -RedirectStandardError C:\ws30\dumper.err
+          flutter test integration_test/winsem30_msaa_test.dart -d windows -r expanded --timeout 40m 2>&1 | Tee-Object -FilePath C:\ws30\flutter.log
+          Write-Output "RESULT exit=$LASTEXITCODE"
+      - name: Push results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /c/ws30
+          cd /c/ws30
+          git init -q -b out
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git add -A
+          git commit -qm "winsem30 ${{ matrix.variant }} run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/tmp/winsem30-out-${{ matrix.variant }}-${{ github.run_id }}
