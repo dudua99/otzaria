@@ -27,3 +27,4 @@ next: finish suites, rerun test/settings on branch (files swapped briefly during
 heartbeat: 2026-12-30T15:35:05Z suites still running
 heartbeat: 2026-12-30T15:39:49Z (loop; running related suites branch+base: flutter test -j 1 on dirs in CLAIM)
 heartbeat: 2026-12-30T15:54:52Z (loop; running related suites branch+base: flutter test -j 1 on dirs in CLAIM)
+heartbeat: 2026-12-30T16:03:30Z (suites running; OOM killed 2 runs at ~16:03, restarted with fewer in parallel)
