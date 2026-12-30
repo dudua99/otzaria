@@ -14,3 +14,4 @@ done so far (2):
 - now: run on tmp/fs0x0-1798639486 with a positive control (setSize 600x500) + Win32 client rects of top and child HWND
 next: read FS0X0 lines of that run; write prbody/fs0x0-fix
 heartbeat: 2026-12-30T14:04:52Z
+done: prbody/fs0x0-fix 7d4b762244f402c60ed5238383b4b4011ce7ee5c (2026-12-30T14:25:10Z)
