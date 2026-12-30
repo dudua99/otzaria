@@ -1,0 +1,650 @@
+From 060a77ba2ab7629750f57879c6048522e6155a4f Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 30 Dec 2026 20:28:01 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?=D7=91=D7=93=D7=99=D7=A7=D7=AA=20=D7=90?=
+ =?UTF-8?q?=D7=99=D7=9E=D7=95=D7=AA:=20=D7=93=D7=99=D7=95=D7=95=D7=97=20?=
+ =?UTF-8?q?=D7=A2=D7=9C=20=D7=A7=D7=99=D7=A9=D7=95=D7=A8=20=D7=A9=D7=9C=20?=
+ =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90=20=D7=A0=D7=A9=D7=9C=D7=97=20?=
+ =?UTF-8?q?=D7=9C=D7=90=D7=95=D7=A6=D7=A8=D7=99=D7=90=20=D7=91=D7=9C=D7=91?=
+ =?UTF-8?q?=D7=93=20(=D7=91=D7=A7=D7=A9=D7=AA=20=D7=9E=D7=AA=D7=97=D7=96?=
+ =?UTF-8?q?=D7=A7=20=D7=91-Otzaria/otzaria#8507)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../link_problem_reports_schema2.json         | 197 ++++++++++++++++++
+ src/lib/corrections/link-route.test.mjs       | 138 ++++++++++++
+ 2 files changed, 335 insertions(+)
+ create mode 100644 src/lib/corrections/link-route.test.mjs
+
+diff --git a/docs/text-corrections/fixtures/link_problem_reports_schema2.json b/docs/text-corrections/fixtures/link_problem_reports_schema2.json
+index 9c88d16b..56f325be 100644
+--- a/docs/text-corrections/fixtures/link_problem_reports_schema2.json
++++ b/docs/text-corrections/fixtures/link_problem_reports_schema2.json
+@@ -797,6 +797,203 @@
+       },
+       "canonical": "{\"book_title\":\"ספר המקור\",\"context_text\":\"ראה ברכות\",\"correction\":null,\"current_ref\":\"ספר המקור א\",\"error_details\":\"הקישור מפנה לפסקה הבאה.\",\"file_path\":\"אוצריא/ספר המקור.txt\",\"library_version\":\"27\",\"line_index\":11,\"link_context\":{\"line_index_base\":1,\"readerReference\":null,\"selectedText\":\"ברכות\",\"sourceBook\":{\"categoryId\":7,\"externalLibraryId\":null,\"filePath\":\"אוצריא/ספר המקור.txt\",\"fileType\":\"txt\",\"id\":42,\"source\":\"o\",\"title\":\"ספר המקור\",\"versionTitle\":\"מהדורה א\"},\"sourceLines\":{\"first\":12,\"last\":13},\"sourceReference\":\"ספר המקור א\",\"sourceText\":null,\"version\":1},\"link_problem\":\"missing_link\",\"proposed_target\":\"ברכות ב ע״א\",\"report_kind\":\"link_target\",\"selected_text\":\"ברכות ב א\",\"source_folder\":\"sefaria\",\"v\":1}",
+       "sha256": "5b026dcd5454273df91fee5d520154e464788771f9a3e848266b892e0036bf4e"
++    },
++    {
++      "name": "wrong_target_sefaria_link",
++      "payload": {
++        "report_id": "link-problem-sefaria-link",
++        "sender_email": "reporter@example.com",
++        "subject": "דיווח על קישור: הקישור לא נכון",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_number": 12,
++        "selected_text": "ברכות ב א",
++        "error_details": "",
++        "context_text": "ראה ברכות",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "source_folder": "sefaria",
++        "library_version": "27",
++        "created_at": "2026-12-02T12:00:00.000Z",
++        "schema_version": 2,
++        "report_kind": "link_target",
++        "location": {
++          "line_index": 11,
++          "book_id": 42,
++          "library_build_id": "27",
++          "he_ref": "ספר המקור א"
++        },
++        "source_hint": {
++          "source_folder": "sefaria",
++          "library_relative_path": "אוצריא/ספר המקור.txt",
++          "repo_path": null
++        },
++        "client": {
++          "app_version": "test",
++          "platform": "linux"
++        },
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "linkedText": "ברכות ב א",
++          "targetBook": {
++            "id": 99,
++            "title": "ברכות",
++            "path": "אוצריא/תלמוד/ברכות.txt",
++            "source": "o",
++            "categoryId": 8,
++            "fileType": "txt",
++            "sourceFolder": "sefaria"
++          },
++          "targetLines": {
++            "first": 50,
++            "last": 53,
++            "heRef": "ברכות ב א",
++            "heRefEnd": "ברכות ב ב"
++          },
++          "connectionType": "MESORAT_HASHAS",
++          "anchor": {
++            "start": 4,
++            "end": 9,
++            "label": "ברכות",
++            "offsetsAreRaw": false,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes",
++            "spans": [
++              {
++                "start": 4,
++                "end": 9,
++                "label": "ברכות"
++              },
++              {
++                "start": 40,
++                "end": 45,
++                "label": "ברכות"
++              }
++            ]
++          },
++          "targetAnchor": {
++            "start": 3,
++            "end": 8,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          },
++          "legacySpan": {
++            "start": null,
++            "end": null,
++            "unit": "utf16_code_units",
++            "coordinate_space": "raw_text"
++          },
++          "selectedAnchorIndex": null
++        },
++        "link_problem": "wrong_target",
++        "content_digest": "5c55b36b37cd7c88ac157a380b280dcae1747a3cafa23ad67396c13085c087ca"
++      },
++      "digestInput": {
++        "v": 1,
++        "report_kind": "link_target",
++        "book_title": "ספר המקור",
++        "current_ref": "ספר המקור א",
++        "line_index": 11,
++        "selected_text": "ברכות ב א",
++        "error_details": "",
++        "context_text": "ראה ברכות",
++        "source_folder": "sefaria",
++        "file_path": "אוצריא/ספר המקור.txt",
++        "library_version": "27",
++        "correction": null,
++        "link_context": {
++          "version": 1,
++          "line_index_base": 1,
++          "sourceBook": {
++            "id": 42,
++            "title": "ספר המקור",
++            "source": "o",
++            "categoryId": 7,
++            "versionTitle": "מהדורה א",
++            "fileType": "txt",
++            "filePath": "אוצריא/ספר המקור.txt",
++            "externalLibraryId": null
++          },
++          "sourceLines": {
++            "first": 12,
++            "last": 13
++          },
++          "sourceReference": "ספר המקור א",
++          "sourceText": "<b>ראה</b> ברכות &amp; 😀",
++          "readerReference": null,
++          "linkedText": "ברכות ב א",
++          "targetBook": {
++            "id": 99,
++            "title": "ברכות",
++            "path": "אוצריא/תלמוד/ברכות.txt",
++            "source": "o",
++            "categoryId": 8,
++            "fileType": "txt",
++            "sourceFolder": "sefaria"
++          },
++          "targetLines": {
++            "first": 50,
++            "last": 53,
++            "heRef": "ברכות ב א",
++            "heRefEnd": "ברכות ב ב"
++          },
++          "connectionType": "MESORAT_HASHAS",
++          "anchor": {
++            "start": 4,
++            "end": 9,
++            "label": "ברכות",
++            "offsetsAreRaw": false,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes",
++            "spans": [
++              {
++                "start": 4,
++                "end": 9,
++                "label": "ברכות"
++              },
++              {
++                "start": 40,
++                "end": 45,
++                "label": "ברכות"
++              }
++            ]
++          },
++          "targetAnchor": {
++            "start": 3,
++            "end": 8,
++            "unit": "utf16_code_units",
++            "coordinate_space": "visible_text_with_notes"
++          },
++          "legacySpan": {
++            "start": null,
++            "end": null,
++            "unit": "utf16_code_units",
++            "coordinate_space": "raw_text"
++          },
++          "selectedAnchorIndex": null
++        },
++        "link_problem": "wrong_target",
++        "proposed_target": null
++      },
++      "canonical": "{\"book_title\":\"ספר המקור\",\"context_text\":\"ראה ברכות\",\"correction\":null,\"current_ref\":\"ספר המקור א\",\"error_details\":\"\",\"file_path\":\"אוצריא/ספר המקור.txt\",\"library_version\":\"27\",\"line_index\":11,\"link_context\":{\"anchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":9,\"label\":\"ברכות\",\"offsetsAreRaw\":false,\"spans\":[{\"end\":9,\"label\":\"ברכות\",\"start\":4},{\"end\":45,\"label\":\"ברכות\",\"start\":40}],\"start\":4,\"unit\":\"utf16_code_units\"},\"connectionType\":\"MESORAT_HASHAS\",\"legacySpan\":{\"coordinate_space\":\"raw_text\",\"end\":null,\"start\":null,\"unit\":\"utf16_code_units\"},\"line_index_base\":1,\"linkedText\":\"ברכות ב א\",\"readerReference\":null,\"selectedAnchorIndex\":null,\"sourceBook\":{\"categoryId\":7,\"externalLibraryId\":null,\"filePath\":\"אוצריא/ספר המקור.txt\",\"fileType\":\"txt\",\"id\":42,\"source\":\"o\",\"title\":\"ספר המקור\",\"versionTitle\":\"מהדורה א\"},\"sourceLines\":{\"first\":12,\"last\":13},\"sourceReference\":\"ספר המקור א\",\"sourceText\":\"<b>ראה</b> ברכות &amp; 😀\",\"targetAnchor\":{\"coordinate_space\":\"visible_text_with_notes\",\"end\":8,\"start\":3,\"unit\":\"utf16_code_units\"},\"targetBook\":{\"categoryId\":8,\"fileType\":\"txt\",\"id\":99,\"path\":\"אוצריא/תלמוד/ברכות.txt\",\"source\":\"o\",\"sourceFolder\":\"sefaria\",\"title\":\"ברכות\"},\"targetLines\":{\"first\":50,\"heRef\":\"ברכות ב א\",\"heRefEnd\":\"ברכות ב ב\",\"last\":53},\"version\":1},\"link_problem\":\"wrong_target\",\"proposed_target\":null,\"report_kind\":\"link_target\",\"selected_text\":\"ברכות ב א\",\"source_folder\":\"sefaria\",\"v\":1}",
++      "sha256": "5c55b36b37cd7c88ac157a380b280dcae1747a3cafa23ad67396c13085c087ca"
+     }
+   ]
+ }
+diff --git a/src/lib/corrections/link-route.test.mjs b/src/lib/corrections/link-route.test.mjs
+new file mode 100644
+index 00000000..b26a9d18
+--- /dev/null
++++ b/src/lib/corrections/link-route.test.mjs
+@@ -0,0 +1,138 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { validateIntakePayload } from './payload.js';
++import { SEFARIA_LINK_TYPES, linkBelongsToSefaria } from './link-target.js';
++import { reachesOtzariaInbox } from './report-email.js';
++import {
++  REPORTING_ERRORS_RECIPIENT,
++  SEFARIA_ERRORS_RECIPIENT,
++  buildEmailBodies,
++  getEmailRecipients,
++} from '../errorReportLogic.js';
++
++const fixtures = JSON.parse(readFileSync(new URL('../../../docs/text-corrections/fixtures/link_problem_reports_schema2.json', import.meta.url), 'utf8'));
++const byName = (name) => structuredClone(fixtures.cases.find((c) => c.name === name).payload);
++const sefariaLink = () => byName('wrong_target_sefaria_link');
++
++function variant(change) {
++  const payload = sefariaLink();
++  change(payload, payload.link_context);
++  return payload;
++}
++
++const recipientsOf = (payload) => getEmailRecipients(payload.source_folder, payload.report_kind, payload);
++
++test('link route: the shared Sefaria case validates and goes to Sefaria with a copy to Otzaria', () => {
++  const payload = sefariaLink();
++  assert.equal(validateIntakePayload(structuredClone(payload)).ok, true);
++  assert.equal(linkBelongsToSefaria(payload), true);
++  assert.deepEqual(recipientsOf(payload), {
++    primary: SEFARIA_ERRORS_RECIPIENT,
++    cc: REPORTING_ERRORS_RECIPIENT,
++    isSefariaOnly: false,
++    isSefariaLink: true,
++  });
++  assert.equal(reachesOtzariaInbox(payload.source_folder, payload.report_kind), true);
++});
++
++// type x provider of both books x namespaces x problem kind x old client
++const OTZARIA_CASES = [
++  ['LINKER (our linker)', (p, c) => { c.connectionType = 'LINKER'; }],
++  ['COMMENTARY (derived links and reviewed corrections are ours too)', (p, c) => { c.connectionType = 'COMMENTARY'; }],
++  ['REFERENCE (in-text refs resolved by us, retyped rows)', (p, c) => { c.connectionType = 'REFERENCE'; }],
++  ['RELATED (Tur and Shulchan Arukh, parallel sections)', (p, c) => { c.connectionType = 'RELATED'; }],
++  ['OTHER (rows downgraded by us)', (p, c) => { c.connectionType = 'OTHER'; }],
++  ['TARGUM (schema inference)', (p, c) => { c.connectionType = 'TARGUM'; }],
++  ['MIDRASH (reclassified provenance rows)', (p, c) => { c.connectionType = 'MIDRASH'; }],
++  ['FOOTNOTES (our companion notes)', (p, c) => { c.connectionType = 'FOOTNOTES'; }],
++  ['SOURCE (mirror: real type unknown)', (p, c) => { c.connectionType = 'SOURCE'; }],
++  ['lower case type', (p, c) => { c.connectionType = 'mesorat_hashas'; }],
++  ['target book not from Sefaria', (p, c) => { c.targetBook.sourceFolder = 'Tashma'; }],
++  ['source book not from Sefaria', (p) => { p.source_folder = 'Dicta'; }],
++  ['target book of the user', (p, c) => { c.targetBook.source = 'u'; }],
++  ['source book of an attached library named sefaria', (p, c) => { c.sourceBook.source = 'd:sefaria'; }],
++  ['old client: no targetBook.sourceFolder', (p, c) => { delete c.targetBook.sourceFolder; }],
++  ['target provider unknown (null)', (p, c) => { c.targetBook.sourceFolder = null; }],
++];
++
++for (const [name, change] of OTZARIA_CASES) {
++  test(`link route: ${name} -> Otzaria only`, () => {
++    const payload = variant(change);
++    assert.equal(linkBelongsToSefaria(payload), false);
++    assert.deepEqual(recipientsOf(payload), { primary: REPORTING_ERRORS_RECIPIENT, cc: null, isSefariaOnly: false });
++    const { text } = buildEmailBodies(payload, []);
++    assert.match(text, /נתוני הקישור המלאים/);
++  });
++}
++
++test('link route: a missing link and the older shared cases stay with Otzaria', () => {
++  for (const c of fixtures.cases.filter((x) => x.name !== 'wrong_target_sefaria_link')) {
++    assert.equal(linkBelongsToSefaria(c.payload), false, c.name);
++    assert.equal(recipientsOf(c.payload).primary, REPORTING_ERRORS_RECIPIENT, c.name);
++  }
++  const missing = byName('missing_link');
++  missing.link_context.targetBook = { source: 'o', sourceFolder: 'sefaria' };
++  missing.link_context.connectionType = 'MESORAT_HASHAS';
++  assert.equal(linkBelongsToSefaria(missing), false);
++});
++
++for (const type of SEFARIA_LINK_TYPES) {
++  test(`link route: ${type} between two Sefaria books -> Sefaria`, () => {
++    for (const problem of ['target', 'not_a_link', 'wrong_target']) {
++      const payload = variant((p, c) => {
++        c.connectionType = type;
++        p.link_problem = problem;
++        if (problem === 'target') p.proposed_target = 'ברכות ב ע״א';
++      });
++      assert.equal(linkBelongsToSefaria(payload), true, problem);
++      assert.equal(recipientsOf(payload).primary, SEFARIA_ERRORS_RECIPIENT, problem);
++      assert.equal(recipientsOf(payload).cc, REPORTING_ERRORS_RECIPIENT, problem);
++    }
++  });
++}
++
++test('link route: the validator accepts reports with and without the new field and rejects a bad one', () => {
++  assert.equal(validateIntakePayload(variant((p, c) => { delete c.targetBook.sourceFolder; })).error, 'digest_mismatch');
++  for (const name of ['not_a_link', 'wrong_target_without_target']) {
++    assert.equal(validateIntakePayload(byName(name)).ok, true, name);
++  }
++  const tooLong = variant((p, c) => { c.targetBook.sourceFolder = 'x'.repeat(201); });
++  assert.equal(validateIntakePayload(tooLong).error, 'invalid_link_book');
++  const notString = variant((p, c) => { c.targetBook.sourceFolder = 7; });
++  assert.equal(validateIntakePayload(notString).error, 'invalid_link_book');
++  const onSource = variant((p, c) => { c.sourceBook.sourceFolder = 'sefaria'; });
++  assert.equal(validateIntakePayload(onSource).error, 'invalid_link_book');
++});
++
++test('link route: the mail to Sefaria is readable for them and has no internal data', () => {
++  const payload = variant((p, c) => {
++    c.sourceReference = 'ספר המקור, סימן א';
++    c.targetLines.heRef = 'ברכות ב׳ א:ג';
++    c.targetLines.heRefEnd = 'ברכות ב׳ א:ה';
++    p.error_details = 'הקישור <b>מפנה</b> לפסקה הבאה.';
++  });
++  const { html, text } = buildEmailBodies(payload, [REPORTING_ERRORS_RECIPIENT]);
++  assert.match(text, /סוג הבעיה: הקישור לא נכון/);
++  assert.match(text, /מקור הקישור: ספר המקור, סימן א/);
++  assert.match(text, /קישור למקור: https:\/\/www\.sefaria\.org\//);
++  assert.match(text, /יעד הקישור: ברכות ב׳ א:ג — ברכות ב׳ א:ה/);
++  assert.ok(text.includes(`קישור ליעד: https://www.sefaria.org/${encodeURIComponent('ברכות ב׳ א:ג')}`));
++  assert.match(text, /סוג הקישור: mesorat hashas/);
++  assert.match(text, /הסבר המדווח:\nהקישור <b>מפנה<\/b> לפסקה הבאה\./);
++  assert.match(text, new RegExp(`עותק נשלח גם ל: ${REPORTING_ERRORS_RECIPIENT}`));
++  assert.ok(!text.includes('היעד המוצע'), 'no proposal, no empty section');
++  for (const body of [html, text]) {
++    assert.ok(!body.includes('נתוני הקישור המלאים'), 'no JSON evidence');
++    assert.ok(!body.includes('"targetAnchor"'));
++    assert.ok(!body.includes('אוצריא/'), 'no file paths');
++    assert.ok(!/שורות (המקור|היעד)/.test(body), 'no line numbers');
++  }
++  assert.match(html, /הקישור &lt;b&gt;מפנה&lt;\/b&gt;/);
++  assert.match(html, /<a href="https:\/\/www\.sefaria\.org\//);
++});
++
++test('link route: a proposal is shown to Sefaria when there is one', () => {
++  const payload = variant((p) => { p.link_problem = 'target'; p.proposed_target = 'ברכות ג ע״א'; });
++  assert.match(buildEmailBodies(payload, []).text, /היעד המוצע:\nברכות ג ע״א/);
++});
+-- 
+2.43.0
+
+
+From 20eee588e2c83e69fb5e1162501e633c8a605b39 Mon Sep 17 00:00:00 2001
+From: dudua99 <99@9900.co.il>
+Date: Wed, 30 Dec 2026 20:28:01 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?=D7=93=D7=99=D7=95=D7=95=D7=97=20=D7=A2?=
+ =?UTF-8?q?=D7=9C=20=D7=A7=D7=99=D7=A9=D7=95=D7=A8=20=D7=A9=D7=9C=20=D7=A1?=
+ =?UTF-8?q?=D7=A4=D7=A8=D7=99=D7=90=20=D7=A0=D7=A9=D7=9C=D7=97=20=D7=9C?=
+ =?UTF-8?q?=D7=A1=D7=A4=D7=A8=D7=99=D7=90,=20=D7=A2=D7=9D=20=D7=A2=D7=95?=
+ =?UTF-8?q?=D7=AA=D7=A7=20=D7=A7=D7=91=D7=95=D7=A2=20=D7=9C=D7=90=D7=95?=
+ =?UTF-8?q?=D7=A6=D7=A8=D7=99=D7=90?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+בקשת המתחזק ב-Otzaria/otzaria#8507. ההכרעה בפונקציה אחת, linkBelongsToSefaria
+(link-target.js): לא קישור חסר, שני הספרים ב-namespace o, ספק הטקסט של שניהם
+ספריא (source_folder ו-targetBook.sourceFolder החדש), וסוג קישור שרק הייצוא של
+ספריא כותב. סוגים שגם המחולל של SeforimLibrary כותב או משנה (LINKER, COMMENTARY,
+REFERENCE, RELATED, OTHER, TARGUM, MIDRASH, FOOTNOTES) ו-SOURCE נשארים אצל אוצריא.
+המייל לספריא קריא להם: מראי מקום, קישורים ל-sefaria.org, סוג הבעיה, היעד המוצע
+והסבר המדווח, בלי מזהים פנימיים, מספרי שורות ו-JSON. דיווח בלי השדה החדש (לקוח
+ישן) נשאר כמו קודם.
+---
+ docs/text-corrections/CONTRACT.md   | 16 +++++--
+ src/lib/corrections/link-target.js  | 33 +++++++++++++-
+ src/lib/corrections/report-email.js |  2 +-
+ src/lib/errorReportLogic.js         | 68 ++++++++++++++++++++++++++---
+ 4 files changed, 107 insertions(+), 12 deletions(-)
+
+diff --git a/docs/text-corrections/CONTRACT.md b/docs/text-corrections/CONTRACT.md
+index c7f96afc..aa599092 100644
+--- a/docs/text-corrections/CONTRACT.md
++++ b/docs/text-corrections/CONTRACT.md
+@@ -272,7 +272,7 @@ service_capacity         unsupported_capability   manual_required
+ | `line_index_base: 1` | `sourceLines.first/last` ו־`targetLines.first/last` הם מספרי שורה החל מ־1, כולל הקצוות. `location.line_index` נשאר 0-based וחייב להתאים לתחילת המקור. |
+ | `sourceBook` | `id`, `title`, `source`, `categoryId`, `versionTitle`, `fileType`, `filePath`, `externalLibraryId`. `source` הוא namespace הספר באפליקציה (`o`, `u`, `d:...`), ולא תיקיית מקור הטקסט. |
+ | `sourceReference`, `sourceText`, `readerReference`, `linkedText` | מראה מקום, טקסט המקור הגולמי כפי שנשמר, הקשר קורא וקישור מוצג. נתונים שאינם זמינים עשויים להיות `null`; כותרת קישור מוצגת אינה בהכרח ציטוט מילולי. |
+-| `targetBook`, `targetLines` | זהות ונתיב ספר היעד, מספרי שורות ומראי מקום `heRef`/`heRefEnd`, כפי שהיו בספרייה שדווחה. `targetBook.path` הוא locator לא ריק של האפליקציה ועשוי להיות שם ספר בלבד; הוא אינו בהכרח נתיב קובץ. |
++| `targetBook`, `targetLines` | זהות ונתיב ספר היעד, מספרי שורות ומראי מקום `heRef`/`heRefEnd`, כפי שהיו בספרייה שדווחה. `targetBook.path` הוא locator לא ריק של האפליקציה ועשוי להיות שם ספר בלבד; הוא אינו בהכרח נתיב קובץ. `targetBook.sourceFolder` (רשות, עד 200, הרחבה 2026-12-30) הוא תיקיית מקור הטקסט של ספר היעד, באותה משמעות של `source_folder` של המקור; לקוח ישן אינו שולח אותו. |
+ | `connectionType` | סוג הקישור בפועל. מנגנון התיקונים ב־SeforimLibrary מטפל ב־`LINKER`; סוגים אחרים דורשים טיפול אצל יוצר הקישורים המתאים. |
+ | `anchor` | `start`, `end`, `label`, `offsetsAreRaw`, וכל `spans` הידועים. `unit` תמיד `utf16_code_units`; `coordinate_space` הוא `raw_text` או `visible_text_with_notes`, בהתאם ל־`offsetsAreRaw`. |
+ | `targetAnchor`, `legacySpan` | הראשון במרחב `visible_text_with_notes` של היעד, והשני במרחב `raw_text`; היחידות מפורשות גם כשאין offset. |
+@@ -287,8 +287,18 @@ service_capacity         unsupported_capability   manual_required
+ עשויות להיות מוצגות בלי להיכלל בשדה הגולמי הזה.
+ 
+ השרת שומר את הנתונים כ־`ErrorReport.linkContext` ו־`proposedTarget`, ואת המקור האמיתי
+-ב־`sourceFolder`. הוא שולח לאוצריא בלבד את ההצעה ואת מלוא ההקשר המובנה, עם escaping
+-ב־HTML. מפתח מניעת כפילות המייל נגזר מ־`content_digest` שחישב השרת לפני קיצור שדות התצוגה.
++ב־`sourceFolder`. הוא שולח לאוצריא את ההצעה ואת מלוא ההקשר המובנה, עם escaping
++ב־HTML. **קישור של ספריא** (`linkBelongsToSefaria` ב־`src/lib/corrections/link-target.js`) נשלח
++לספריא כנמען ראשי, עם עותק קבוע לאוצריא, במייל קריא לספריא (מראי מקום ספריא, קישורים
++ל־sefaria.org, סוג הבעיה, היעד המוצע והסבר המדווח; בלי מזהים פנימיים, מספרי שורות ו־JSON).
++קישור של ספריא = סוג הבעיה אינו `missing_link`, שני הספרים ב־namespace `o`, `source_folder`
++ו־`targetBook.sourceFolder` מכילים `sefaria`, ו־`connectionType` הוא אחד מהסוגים שרק הייצוא של
++ספריא כותב: `EIN_MISHPAT`, `MESORAT_HASHAS`, `QUOTATION`, `MISHNAH_IN_TALMUD`, `SUPER_COMMENTARY`,
++`SIFREI_MITZVOT`, `ESSAY`, `ALLUSION`, `LITURGY`, `ELUCIDATION`, `EXPLICATION`, `LAW`, `SUMMARY`.
++כל השאר נשאר אצל אוצריא בלבד, כי גם המחולל של SeforimLibrary כותב אותם בין ספרי ספריא:
++`LINKER`, `COMMENTARY` (קישורי פירוש נגזרים, תיקונים מאושרים), `REFERENCE`, `RELATED`, `OTHER`,
++`TARGUM`, `MIDRASH`, `FOOTNOTES`, וכן `SOURCE` (מראה של קישור הפוך שסוגו האמיתי אינו ידוע).
++דיווח בלי `targetBook.sourceFolder` (לקוח ישן) נשאר אצל אוצריא בלבד. מפתח מניעת כפילות המייל נגזר מ־`content_digest` שחישב השרת לפני קיצור שדות התצוגה.
+ אותו קישור שדווח שוב בגרסת ספרייה אחרת נשלח לבדיקה מול ה־artifact של אותה גרסה.
+ הדיווח נמצא ב־`email_only`, והאירוע `report_received`
+ מציין `link_target_review`. הוא אינו נכנס לרשימת תיקוני הטקסט, לשירות הבדיקה או
+diff --git a/src/lib/corrections/link-target.js b/src/lib/corrections/link-target.js
+index b83c8628..6f6866dd 100644
+--- a/src/lib/corrections/link-target.js
++++ b/src/lib/corrections/link-target.js
+@@ -27,20 +27,49 @@ const closed = (value, keys) => object(value) && Object.keys(value).every((key)
+ const optionalString = (value, max) => value == null || (typeof value === 'string' && value.length <= max);
+ const nonblank = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+ const optionalId = (value) => value == null || Number.isSafeInteger(value);
++const SEFARIA_FOLDER_RE = /sefaria/i;
++
++/**
++ * Stored link types that only Sefaria's export writes (SeforimLibrary, generator/sefariasqlite).
++ * Every other type can also be written or retyped by Otzaria and is not listed:
++ * LINKER (our linker); COMMENTARY, REFERENCE, RELATED, OTHER, TARGUM, MIDRASH (derived links,
++ * reviewed corrections, Tur/Shulchan Arukh, in-text refs, downgraded rows, schema inference);
++ * FOOTNOTES (our companion notes); SOURCE (a mirror whose real type is unknown).
++ */
++export const SEFARIA_LINK_TYPES = new Set([
++  'EIN_MISHPAT', 'MESORAT_HASHAS', 'QUOTATION', 'MISHNAH_IN_TALMUD', 'SUPER_COMMENTARY',
++  'SIFREI_MITZVOT', 'ESSAY', 'ALLUSION', 'LITURGY', 'ELUCIDATION', 'EXPLICATION', 'LAW', 'SUMMARY',
++]);
++
++/**
++ * True only when the reported link is Sefaria's own: both books are official library books whose
++ * text comes from Sefaria, and the type is one that Otzaria never writes. A missing link, a book of
++ * the user or of an attached library, or a report of a client without `targetBook.sourceFolder`
++ * stays with Otzaria. When in doubt: Otzaria.
++ */
++export function linkBelongsToSefaria(payload) {
++  if (payload?.report_kind !== LINK_TARGET_KIND || linkProblemOf(payload) === 'missing_link') return false;
++  const c = payload.link_context;
++  if (!object(c) || !object(c.sourceBook) || !object(c.targetBook)) return false;
++  return c.sourceBook.source === 'o' && c.targetBook.source === 'o'
++    && typeof payload.source_folder === 'string' && SEFARIA_FOLDER_RE.test(payload.source_folder)
++    && typeof c.targetBook.sourceFolder === 'string' && SEFARIA_FOLDER_RE.test(c.targetBook.sourceFolder)
++    && SEFARIA_LINK_TYPES.has(c.connectionType);
++}
+ const offset = (value) => Number.isSafeInteger(value) && value >= 0;
+ const fail = (error, status = 400) => ({ ok: false, status, error });
+ 
+ function book(value, source) {
+   const fields = source
+     ? ['id', 'title', 'source', 'categoryId', 'versionTitle', 'fileType', 'filePath', 'externalLibraryId']
+-    : ['id', 'title', 'path', 'source', 'categoryId', 'fileType'];
++    : ['id', 'title', 'path', 'source', 'categoryId', 'fileType', 'sourceFolder'];
+   return closed(value, fields) && nonblank(value.title, 500)
+     && optionalId(value.id) && optionalId(value.categoryId)
+     && optionalString(value.source, 200) && optionalString(value.fileType, 100)
+     && (source
+       ? optionalString(value.versionTitle, 1000) && optionalString(value.filePath, 2000)
+         && optionalString(value.externalLibraryId, 200)
+-      : nonblank(value.path, 2000));
++      : nonblank(value.path, 2000) && optionalString(value.sourceFolder, 200));
+ }
+ 
+ function lines(value, target) {
+diff --git a/src/lib/corrections/report-email.js b/src/lib/corrections/report-email.js
+index 302cbe6d..203a022f 100644
+--- a/src/lib/corrections/report-email.js
++++ b/src/lib/corrections/report-email.js
+@@ -174,7 +174,7 @@ export async function notifyReportByEmail(payload, { transportFactory = createSm
+     const transporter = transportFactory();
+     const senderValidation = validateEmail(payload.sender_email);
+     const replyTo = senderValidation.isValid ? payload.sender_email : undefined;
+-    const emailInfo = getEmailRecipients(payload.source_folder, payload.report_kind);
++    const emailInfo = getEmailRecipients(payload.source_folder, payload.report_kind, payload);
+     const candidateRecipients = sourceOnly
+       ? sourceRecipients(payload.source_folder, payload.report_kind)
+       : [...new Set([emailInfo.primary, emailInfo.cc].map(normalizeRecipient).filter(Boolean))];
+diff --git a/src/lib/errorReportLogic.js b/src/lib/errorReportLogic.js
+index 331efca8..76e778a8 100644
+--- a/src/lib/errorReportLogic.js
++++ b/src/lib/errorReportLogic.js
+@@ -2,7 +2,7 @@ import crypto from 'crypto';
+ import { normalizeEmailInput, validateEmail } from './validation-utils.js';
+ import { computeNewLine } from './corrections/payload.js';
+ import { computeContentDigest, ocj1Digest } from './corrections/ocj1.js';
+-import { LINK_PROBLEM_LABELS, linkProblemOf } from './corrections/link-target.js';
++import { LINK_PROBLEM_LABELS, linkBelongsToSefaria, linkProblemOf } from './corrections/link-target.js';
+ 
+ // לוגיקה טהורה עבור src/app/api/reportingerrors/route.js — ולידציה, נירמול,
+ // חישוב טביעת אצבע/נמענים ובניית תוכן המייל. לא תלוי ב-request/response של
+@@ -210,8 +210,20 @@ export function getDedupCutoff(referenceDate = new Date()) {
+   return cutoff;
+ }
+ 
+-export function getEmailRecipients(sourceFolder, reportKind) {
+-  // The generated link belongs to Otzaria even when the underlying text has another source.
++/**
++ * [payload] is needed only for link_target: the decision comes from linkBelongsToSefaria alone.
++ * A link of Sefaria goes to Sefaria, and Otzaria always gets a copy (it keeps the link corrections).
++ */
++export function getEmailRecipients(sourceFolder, reportKind, payload = null) {
++  if (reportKind === 'link_target' && linkBelongsToSefaria(payload)) {
++    return {
++      primary: SEFARIA_ERRORS_RECIPIENT,
++      cc: REPORTING_ERRORS_RECIPIENT,
++      isSefariaOnly: false,
++      isSefariaLink: true
++    };
++  }
++  // Every other link belongs to Otzaria even when the underlying text has another source.
+   if (reportKind === 'link_target' || !sourceFolder) {
+     return {
+       primary: REPORTING_ERRORS_RECIPIENT,
+@@ -421,7 +433,9 @@ function correctionContextLabel(context) {
+ }
+ 
+ function emailView(payload) {
+-  if (payload.report_kind === 'link_target') return { linkTarget: linkTargetView(payload) };
++  if (payload.report_kind === 'link_target') {
++    return linkBelongsToSefaria(payload) ? { sefariaLinkReport: sefariaLinkView(payload) } : { linkTarget: linkTargetView(payload) };
++  }
+   const isSefariaSource = getEmailRecipients(payload.source_folder, payload.report_kind).isSefariaOnly;
+   // הצעת תיקון נשלחת במייל רק למקור החיצוני (לאוצריא היא נכנסת למערכת התיקונים),
+   // וכל מקור צריך לאתר את המקום בחיפוש בטקסט שלו.
+@@ -444,8 +458,9 @@ function sefariaSourceLine(payload) {
+ }
+ 
+ // ספריא מעתיקים מהמייל לחיפוש ולמערכת שלהם: טקסט רציף בלי מסגרות.
++const toCcList = (ccRecipients) => (Array.isArray(ccRecipients) ? ccRecipients : [ccRecipients]).filter(Boolean);
++
+ function sefariaSections(payload, ccRecipients, { sefariaLink, snippets, currentText }) {
+-  const ccList = (Array.isArray(ccRecipients) ? ccRecipients : [ccRecipients]).filter(Boolean);
+   const sections = [{ label: 'מקור', value: sefariaSourceLine(payload), inline: true }];
+   if (sefariaLink) sections.push({ label: 'קישור', value: sefariaLink, inline: true, link: true });
+   if (snippets) {
+@@ -469,6 +484,10 @@ function sefariaSections(payload, ccRecipients, { sefariaLink, snippets, current
+       { label: 'פירוט הטעות', value: payload.error_details },
+     );
+   }
++  return { sections, footer: sefariaFooter(payload, toCcList(ccRecipients)) };
++}
++
++function sefariaFooter(payload, ccList) {
+   const footer = [
+     'דווח דרך אוצריא',
+     `שולח: ${payload.sender_email}`,
+@@ -476,11 +495,42 @@ function sefariaSections(payload, ccRecipients, { sefariaLink, snippets, current
+     `מזהה דיווח: ${payload.report_id}`,
+   ];
+   if (ccList.length > 0) footer.push(`עותק נשלח גם ל: ${ccList.join(', ')}`);
+-  return { sections, footer };
++  return footer;
++}
++
++/**
++ * A link of Sefaria, for Sefaria: Sefaria's own refs and links to sefaria.org, the problem and the
++ * reporter's words. No internal ids, line numbers or offsets; the full evidence stays in the report.
++ */
++function sefariaLinkView(payload) {
++  const c = payload.link_context;
++  const problem = linkProblemOf(payload);
++  const oneLine = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
++  const sourceRef = oneLine(c.sourceReference || payload.current_ref);
++  const sourceTitle = oneLine(c.sourceBook.title);
++  const targetRef = oneLine(c.targetLines.heRef) || oneLine(c.targetBook.title);
++  const targetEnd = oneLine(c.targetLines.heRefEnd);
++  const sections = [
++    { label: 'סוג הבעיה', value: LINK_PROBLEM_LABELS[problem], inline: true },
++    { label: 'מקור הקישור', value: !sourceRef || sourceRef.startsWith(sourceTitle) ? sourceRef || sourceTitle : `${sourceTitle}, ${sourceRef}`, inline: true },
++  ];
++  const sourceLink = buildSefariaLink(c.sourceBook.title, sourceRef, null);
++  if (sourceLink) sections.push({ label: 'קישור למקור', value: sourceLink, inline: true, link: true });
++  sections.push({ label: 'יעד הקישור', value: targetEnd ? `${targetRef} — ${targetEnd}` : targetRef, inline: true });
++  const targetLink = buildSefariaLink(c.targetBook.title, '', c.targetLines.heRef);
++  if (targetLink) sections.push({ label: 'קישור ליעד', value: targetLink, inline: true, link: true });
++  sections.push({ label: 'סוג הקישור', value: String(c.connectionType).toLowerCase().replace(/_/g, ' '), inline: true });
++  if (payload.proposed_target?.trim()) sections.push({ label: 'היעד המוצע', value: payload.proposed_target });
++  if (String(payload.error_details ?? '').trim()) sections.push({ label: 'הסבר המדווח', value: payload.error_details });
++  return { sections };
+ }
+ 
+ function renderSefariaText(payload, ccRecipients, view) {
+   const { sections, footer } = sefariaSections(payload, ccRecipients, view);
++  return renderSefariaBlocksText(sections, footer);
++}
++
++function renderSefariaBlocksText(sections, footer) {
+   const blocks = sections.map(({ label, value, inline }) =>
+     !label ? value : inline ? `${label}: ${value}` : `${label}:\n${value}`);
+   return [...blocks, ['--', ...footer].join('\n')].join('\n\n');
+@@ -488,6 +538,10 @@ function renderSefariaText(payload, ccRecipients, view) {
+ 
+ function renderSefariaHtml(payload, ccRecipients, view) {
+   const { sections, footer } = sefariaSections(payload, ccRecipients, view);
++  return renderSefariaBlocksHtml(sections, footer);
++}
++
++function renderSefariaBlocksHtml(sections, footer) {
+   const paragraph = ({ label, value, inline, link }) => {
+     const escapedValue = escapeHtml(value);
+     const shown = link
+@@ -518,6 +572,7 @@ export function buildHtml(payload, ccRecipients = []) {
+ 
+ function renderHtml(payload, ccRecipients, view) {
+   if (view.linkTarget) return renderLinkTargetHtml(view.linkTarget);
++  if (view.sefariaLinkReport) return renderSefariaBlocksHtml(view.sefariaLinkReport.sections, sefariaFooter(payload, toCcList(ccRecipients)));
+   if (view.isSefariaSource) return renderSefariaHtml(payload, ccRecipients, view);
+   const { snippets } = view;
+   const escaped = Object.fromEntries(
+@@ -570,6 +625,7 @@ export function buildText(payload, ccRecipients = []) {
+ 
+ function renderText(payload, ccRecipients, view) {
+   if (view.linkTarget) return renderLinkTargetText(view.linkTarget);
++  if (view.sefariaLinkReport) return renderSefariaBlocksText(view.sefariaLinkReport.sections, sefariaFooter(payload, toCcList(ccRecipients)));
+   if (view.isSefariaSource) return renderSefariaText(payload, ccRecipients, view);
+   const { snippets } = view;
+   const lines = [
+-- 
+2.43.0
+
