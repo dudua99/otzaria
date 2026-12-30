@@ -14,3 +14,4 @@ progress 2026-12-30T01:27:13Z: full run done (wip b928b0559b114939affa582adc298c
 next: attribute native growth to a tab kind, write prbody/perf30-mem-fix with TABLE.tsv
 heartbeat: 2026-12-30T01:29:37Z (loop)
 heartbeat: 2026-12-30T01:44:40Z (loop)
+done: prbody/perf30-mem-fix 494ab84de54e3da1acc7e6fb304f38a170034ecc (2026-12-30T01:50:28Z)
