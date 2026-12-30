@@ -26,3 +26,4 @@ done so far:
 - Windows run: branch tmp/re8564-run1, workflow tmp-re8564, run 52843436791 (before=0cd550059 = 3a2c1889f rebased, after=a47a0083c); results pushed by runner to tmp/re8564-out-<label>-<run>
 next: normal-theme pixel identity vs dev; related suites branch vs base; ui_lint; squash wip into fix commit; read Windows results; BODY/VERDICT.
 heartbeat: 2026-12-30T21:43:02Z (loop)
+heartbeat: 2026-12-30T21:58:04Z (loop)
