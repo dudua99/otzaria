@@ -6,3 +6,12 @@ instructions: FIX.md + prbody/re8564-fix VERDICT/BODY + notes/pal30.md sections 
 wip: wip/fix-re8564c (not yet)
 done so far: -
 next: read notes, fetch branch feat/windows-contrast-theme-3012b @ 0059c747f and tmp/re8564-run1
+
+update 2026-12-30T23:24:55Z:
+wip: wip/fix-re8564c 0081fa8fc (worktree from feat/windows-contrast-theme-3012b @ 0059c747f)
+done so far:
+- point 1 (rail icon 2B2B2B/000000=1.48, 000000/000000): it is NOT NavRailItem but NavPanelToggleButton (lib/widgets/navigation/nav_side_panel.dart:395 colour onSecondaryContainer on window bg). Fixed with AppSurfaces.selectedLabel.
+- point 2 (find-ref icon on 2C2C3A / 1F3A1B): selected bar buttons (AppSurfaces.barButtonSelected = 12% onSurface, icon onSecondaryContainer). Fixed: barButtonSelected = secondaryContainer in contrast; BarSplitButton selected uses onSelectedTheme.
+- test/theme/contrast_pairs_test.dart +50 cases: fail on 0059c747f (38 pairs), 290/290 pass after (a783b7498 test, 0081fa8fc fix)
+- Windows probe improved (widget chain of every failing item, opens TOC tab via NavPanelTabHeader 'ניווט', hover/focus states): branch tmp/re8564-run2, run 52861562884 (before=0059c747f, after=0081fa8fc). Output branches tmp/re8564-out-{before,after}-52861562884.
+next: read log-after.txt of that run; check toc tiles>0; then full related tests vs dev, analyze, BODY.
