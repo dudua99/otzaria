@@ -21,3 +21,4 @@ done (takeover run): deterministic proof printing: loader answers after 1.5 s re
 running: branch 20x under stress-ng --cpu nproc (/tmp/fl/loop_br.sh), re-run: same script
 next: BODY/VERDICT prbody/flaky30-fix
 heartbeat 2026-12-30T15:15:55Z stress loop 20/20
+done: prbody/flaky30-fix 7ef76a4c2 (branch test/flaky-3012 @ 6c68133b7) 2026-12-30T15:29:53Z
