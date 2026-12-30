@@ -3,3 +3,10 @@ worker: U10
 time: 2026-12-30T13:56:18Z
 will: independent QA per QA.md of prbody/perf30-joinB-fix (perf/reader-rebuilds-3012b @ 50085c31e)
 instructions: QA.md + notes/round29.md + notes/pal30.md perf30-joinB
+
+heartbeat: 2026-12-30T13:58:00Z
+done so far:
+- diff reviewed (text_book_screen.dart, workspace_scope.dart); merge-tree with dev fda3fbe5c clean
+- new tests: dev 1 pass / 4 fail, branch 5 pass
+running: flutter test -j 2 test/text_book test/tabs test/workspaces test/bookmarks on branch (/home/user/otzaria) and dev (/tmp/w/base)
+next: quality-first breaking scenarios (own zoom, split view, second window), merge-tree vs open PRs, prbody/perf30-joinB-qa
