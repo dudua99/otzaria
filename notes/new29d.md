@@ -237,3 +237,10 @@ Branch perf/reader-links-3012, base upstream/dev, failing count test first.
 Branch fix/download-verify-progress-3012 @ be97821a7 vs upstream/dev bcaafd11b, real app on Xvfb, Hebrew, empty library, local HTTP server like in prbody/dl8508-fix (first part
 > 64 MB; make the verification long enough to shoot, e.g. a big part + a weak cgroup). Before: bar stands, frozen time. After: "מאמת את הקובץ…" with a time that goes down.
 Push to qa-shots/dlverify30-real, prove the texts from the widget log, never open an image. Result prbody/dlverify30shots-fix.
+
+## hoshen8512: #8512 find-ref: "חו"מ" gives חומת אנך and not Choshen Mishpat of the Tur / Shulchan Aruch
+Library v44, real worker. (1) What do "חומ", "חו"מ", "חו״מ" and the same for "או"ח", "יו"ד", "אבה"ע" return today (all rows, dev)? (2) Is the short form in the acronym table of
+the library for these books (data) and what rank does it get (exact alias = 4?) against a title PREFIX match "חומת"? (3) git log -S: did it work before (regression)?
+Palmoni5 on #8078: aliases are added in the site and come with the next library: so if the alias is missing in the data -> LIBRARY, no code. If the alias IS there and an exact
+short form with a gershayim typed by the user loses to a prefix of a longer word -> ranking bug: failing test + smallest fix, with cmpstrict on the big query sets
+(wip/fix-ref8486c-data, wip/qa-ref8486c-data): list every query whose first 5 rows change. Open PRs on the same file: 8511 8459 8437 8432 8431.
