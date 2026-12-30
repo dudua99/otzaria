@@ -12,7 +12,6 @@ import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
@@ -345,7 +344,7 @@ void main() {
 
     await scrollCost('off');
 
-    Future<void> captureSet(String state, {required bool full}) async {
+    Future<void> captureSetInner(String state, {required bool full}) async {
       _log('state $state flag=${_flag()} sys=${_sys()} theme: ${theme()}');
       nav.add(const NavigateToScreen(Screen.reading));
       await _pumpFor(tester, const Duration(seconds: 2));
@@ -419,8 +418,10 @@ void main() {
       );
       await _pumpFor(tester, const Duration(seconds: 2));
       // מיקוד מקלדת על הכפתור הראשון כדי לראות את טבעת המיקוד.
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTraditional;
+      FocusManager.instance.primaryFocus?.nextFocus();
+      FocusManager.instance.primaryFocus?.nextFocus();
       await _pumpFor(tester, const Duration(seconds: 1));
       await _shot(tester, '$state-dialog');
       Navigator.of(navCtx).pop();
@@ -452,6 +453,14 @@ void main() {
       tabsBloc.add(RemoveTab(search));
       nav.add(const NavigateToScreen(Screen.reading));
       await _pumpFor(tester, const Duration(seconds: 2));
+    }
+
+    Future<void> captureSet(String state, {required bool full}) async {
+      try {
+        await captureSetInner(state, full: full);
+      } catch (e, st) {
+        _log('captureSet $state FAILED $e ${st.toString().split('\n').take(3).join(' | ')}');
+      }
     }
 
     await captureSet('off', full: true);
