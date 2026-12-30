@@ -18,3 +18,10 @@ done so far:
 - commit 1 (test only) d50cb7c18: test/support/contrast_audit.dart (pixel detector) + test/theme/contrast_pairs_test.dart — fails on 3a2c1889f (1.00–1.91)
 - fix wip: WindowsContrastTheme.onSelected / AppSurfaces.onSelectedTheme + OnSelectedRow widget (paired highlight/highlightText scheme), selectedLabel, selectedTint, lineTint; applied to nav_tree_tile, app_card, result_card_frame, nav_rail_item, status_chip, library_rows, history tab, find_ref tiles. contrast_pairs_test 230/230 pass.
 next: remaining sites (calendar_top_bar, mark_range_dialog, shamor book_detail, tour card, action_buttons, segmented_control, pdf_thumbnails, tools_launcher, plugin_group_member_tile, tab_search_menu, custom_title_bar, text_correction_editor, TabBar theme); normal-theme pixel identity test; related suites; Windows run.
+
+heartbeat: 2026-12-30T21:28:00Z
+wip: wip/fix-re8564 a47a0083c
+done so far:
+- all sites converted (see wip commits); test/theme 529/529 pass
+- Windows run: branch tmp/re8564-run1, workflow tmp-re8564, run 52843436791 (before=0cd550059 = 3a2c1889f rebased, after=a47a0083c); results pushed by runner to tmp/re8564-out-<label>-<run>
+next: normal-theme pixel identity vs dev; related suites branch vs base; ui_lint; squash wip into fix commit; read Windows results; BODY/VERDICT.
