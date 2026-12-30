@@ -11,3 +11,4 @@ done so far:
 - fix: LineScrollController.scrollToLine via AppMotion.controller; 10 sites fixed; UIL-023 extended (tokens, moveTo/animateScroll/animateBack)
 next: run related tests branch vs base, merge-tree vs #8510 #8460 #8506, write TABLE + BODY/VERDICT; push as fix/windows-reduced-motion-3012-v2 (no force push)
 heartbeat: 2026-12-30T22:25:55Z (loop, tests running)
+heartbeat: 2026-12-30T22:40:57Z (loop, tests running)
