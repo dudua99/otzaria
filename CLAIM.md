@@ -13,3 +13,4 @@ next: related suites (a running), then Windows MSAA before/after run (tmp/winsem
 done: analyze/format clean, ui_lint 0 new (baseline unchanged), merge-tree vs 38 open PRs: no new conflict (all 3 branches)
 running: Windows run 52862414971 (workflow tmp-winsem30 on tmp/winsem30-run1, before/after matrix, results to tmp/winsem30-out-{before,after}-52862414971); local suites /tmp/w/run_bc.sh
 next: read MSAA results (settings switch rows role, reader 'הצג מפרשים' node size, nav toggle name, top-edge empty nodes), write prbody/winsem30-fix (BODY.md with 3 sections + VERDICT per branch), push fix branches
+heartbeat: 2026-12-30T23:58:45Z waiting on Windows run 52862414971 (MSAA step) + local suites
