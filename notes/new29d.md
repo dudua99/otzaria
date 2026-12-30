@@ -171,3 +171,14 @@ smaller correct rule or say so. Then chk.py on both query sets: bad = 0, and the
 Scout first: existing menu entries of a PDF book (library panel, open PDF book, tab), launchLocalFile, "open location". Rules: only a book that is a real file on the disk
 (personal / library PDF folder), never a protected or encrypted book and never in the state where external opening is blocked (cipher mode: external_link_launcher);
 desktop only. No new setting. If it is <= ~60 lines: build it with tests, BODY.md with "for maintainers: wording and place". Otherwise only the design.
+
+## pdfmem30: memory that stays after a PDF is closed (found by perf30-mem)
+Read prbody/perf30-mem-fix:BODY.md fully; harness on wip/fix-perf30-mem @ 1447113c7. Measured: first PDF +237 MB native that never comes back, +15.6 MB per open/close
+cycle of 2 files. Attribute it: heaptrack (or jemalloc/LD_PRELOAD profile) on the Linux profile build, 10 cycles of open + read 5 pages + close. Who holds: pdfium document,
+page/font caches, bitmaps (ui.Image not disposed), raster cache, the pdfrx worker isolate, the text extraction of the search? Then decide:
+(a) a missing dispose/close in OUR code -> failing test + fix, one commit; (b) in pdfrx -> minimal repro + exact place, no upstream PR without the coordinator;
+(c) allocator fragmentation / a bounded cache -> numbers, no code. Our open PRs #8457 and #8439 touch the PDF code: check that you do not repeat them.
+
+## perf30-shape: page shape on the weak computer (the one action perf30-weak could not measure)
+Continue from wip/fix-perf30-weak @ f4d23b049 (its "next:"): fix the finder, measure open page shape / switch page / scroll columns, 6 samples each. Longest frame > 150 ms
+of UI thread work that is not text layout: profile, fix >= 20%. page_shape_screen.dart and simple_text_viewer.dart have open PRs of others: only new hunks.

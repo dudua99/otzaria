@@ -34,13 +34,17 @@ DONE(30.12 PR opened) seg8493 qa (30.12 independent QA per QA.md of prbody/seg84
 DONE(30.12) shots30 scout (30.12 real screenshots for seg8493, report8494, selmark8484. Read notes/new29d.md section shots30 fully. Result prbody/shots30-fix. No PR.)
 DONE(30.12: no app bug; 7851 7720 linker; 8363 8080 8006 8430 maintainers; 7880 owner; 7867 paused) sug30 scout (30.12 eight issues that were never in the queue. Read notes/new29d.md section sug30 fully. Result prbody/sug30-fix with TABLE.tsv. No PR, no comments.)
 DONE(30.12 NOT READY: 9 wrong rows -> ref8486b) ref8486 qa (30.12 independent QA per QA.md of prbody/ref8486-fix: branch fix/find-ref-responsa-siman-8486 @ e059f3583. Check: books under the responsa root that have BOTH levels, "שאלה" as a word of a title, typing speed on 100 queries that contain תשובה, AltToc unchanged, conflict with PR #8431 / #8437 / #8459. Result prbody/ref8486-qa. No PR.)
-ref8486b bug (30.12 #8486 second round. Read notes/new29d.md section ref8486b fully. Result prbody/ref8486b-fix. No PR, no comments.)
+DONE(30.12 READY 6050520a9 -> ref8486b qa) ref8486b bug (30.12 #8486 second round. Read notes/new29d.md section ref8486b fully. Result prbody/ref8486b-fix. No PR, no comments.)
 pdfext8505 feature (30.12 #8505. Read notes/new29d.md section pdfext8505 fully, then FIX.md. Result prbody/pdfext8505-fix. No PR, no comments.)
-perf30-weak perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/new29d.md section perf30-weak fully. Branch perf/weak-3012. Result prbody/perf30-weak-fix with TABLE.tsv. No PR.)
+DONE(30.12 nothing to remove; page shape -> perf30-shape) perf30-weak perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/new29d.md section perf30-weak fully. Branch perf/weak-3012. Result prbody/perf30-weak-fix with TABLE.tsv. No PR.)
+ref8486b qa (30.12 independent QA per QA.md of prbody/ref8486b-fix: branch fix/find-ref-responsa-siman-8486 @ 6050520a9, chk.py bad=0 on both sets + a new set of your own. Result prbody/ref8486b-qa. No PR.)
+split29join qa (30.12 independent QA of prbody/split29join-fix: branch refactor/split-join-2912 @ 18507b5e1: nothing lost, every public name still importable, part files, full suite vs dev, app starts. Result prbody/split29join-qa. No PR.)
+pdfmem30 bug (30.12 owner: speed/memory. Read notes/new29d.md section pdfmem30 fully. Result prbody/pdfmem30-fix. No PR, no comments.)
+perf30-shape perf (30.12 owner: speed. Read notes/new29d.md section perf30-shape fully. Branch perf/shape-3012. Result prbody/perf30-shape-fix. No PR.)
 perf30-first perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/new29d.md section perf30-first fully. Branch perf/first-3012. Result prbody/perf30-first-fix with TABLE.tsv. No PR.)
-perf30-mem perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/new29d.md section perf30-mem fully. Branch perf/mem-3012. Result prbody/perf30-mem-fix with TABLE.tsv. No PR.)
+DONE(30.12 no Dart leak; native PDF memory -> pdfmem30) perf30-mem perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/new29d.md section perf30-mem fully. Branch perf/mem-3012. Result prbody/perf30-mem-fix with TABLE.tsv. No PR.)
 WAIT(more reports; one sample, engine only, slow disk at launch, like #6034) 8501 bug
-split29join refactor (29.12 owner: one PR for all splits. Read notes/round29.md split29 rules + notes/new29d.md section split29join fully. Result prbody/split29join-fix with TABLE.tsv. No PR.)
+DONE(30.12 READY 18507b5e1 -> split29join qa) split29join refactor (29.12 owner: one PR for all splits. Read notes/round29.md split29 rules + notes/new29d.md section split29join fully. Result prbody/split29join-fix with TABLE.tsv. No PR.)
 DONE(30.12 READY -> qa) heads8496 scout (29.12 #8496. Read notes/new29d.md section heads8496 fully. Result prbody/heads8496-fix. No PR, no comments.)
 WAIT(PR #8436 draft, forum) 8491 bug
 WAIT-MAINT(29.12 folder cards view removed on purpose in #8306, team decides) 8492 feature
