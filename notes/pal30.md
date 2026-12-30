@@ -130,3 +130,6 @@ Result prbody/perf30-joinB-fix. No PR.
 3. The library itself has a root folder with this name (library/אוצריא/...), so two segments with the same name in one path is the prime suspect.
 4. Fails-before test, root fix (last or real root instead of the first match), branch fix/plugin-folder-name-8531, `Fixes #8531` only if the reported situation is reproduced; else NOT READY + the exact question for the reporter.
 Result prbody/plug8531-fix. No PR, no comments.
+
+## flaky30
+Seen 30.12 on #8311 (Linux shard 3/5), same base green on dev, so timing only: test/printing/printing_screen_divine_names_test.dart (settle() waits a fixed 40 x 10 ms of real time; should wait for the condition) and test/find_ref/find_ref_format_safety_test.dart "אין מיפוי אמין" (pumpFormatUntil limit). Make both wait for the condition with a generous bound, no weaker expectation. Prove with a loaded CPU (stress on all cores), before and after, 20 runs each. Goes into the ONE test PR, not a PR of its own. Result prbody/flaky30-fix.
