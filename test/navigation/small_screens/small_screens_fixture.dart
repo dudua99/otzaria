@@ -322,7 +322,7 @@ TextBookLoaded smallScreenBook(TextBook book, {bool commentary = false}) =>
     TextBookLoaded(
       book: book,
       showLeftPane: false,
-      content: smallScreenGenesis,
+      content: [for (var i = 0; i < debugSemLines; i++) smallScreenGenesis[i % smallScreenGenesis.length]],
       fontSize: 25,
       showSplitView: commentary,
       activeCommentators: commentary ? const ['רש"י'] : const [],
@@ -341,8 +341,12 @@ TextBookLoaded smallScreenBook(TextBook book, {bool commentary = false}) =>
       searchMode: SearchMode.exact,
     );
 
+int debugSemLines = 11;
+int debugSemTabs = 1;
+int debugSemResults = 8;
+
 List<SearchResult> smallScreenResults() => [
-  for (var i = 0; i < 8; i++)
+  for (var i = 0; i < debugSemResults; i++)
     SearchResult(
       id: BigInt.from(i + 1),
       title: [
@@ -427,7 +431,15 @@ Widget Function(Widget app) smallScreenProviders(
       final book = TextBook(title: 'בראשית');
       bookBloc = _TextBookBloc(smallScreenBook(book, commentary: true));
       openTab = TextBookTab(book: book, index: 0, blocOverride: bookBloc);
-      tabs = [openTab];
+      tabs = [
+        for (var t = 1; t < debugSemTabs; t++)
+          TextBookTab(
+            book: TextBook(title: 'ספר $t'),
+            index: 0,
+            blocOverride: _TextBookBloc(smallScreenBook(TextBook(title: 'ספר $t'), commentary: true)),
+          ),
+        openTab,
+      ];
     case SmallScreen.pdf:
       openTab = PdfBookTab(
         book: PdfBook(title: 'ספר בדיקה', path: pdfPath!),
@@ -438,7 +450,7 @@ Widget Function(Widget app) smallScreenProviders(
       searchBloc = _SearchBloc(
         SearchState(
           searchQuery: 'בראשית ברא',
-          totalResults: 8,
+          totalResults: debugSemResults,
           results: smallScreenResults(),
         ),
       );
@@ -474,7 +486,7 @@ Widget Function(Widget app) smallScreenProviders(
       readingTabsPlacement: readingTabsPlacement,
     ),
   );
-  final tabsBloc = _TabsBloc(TabsState(tabs: tabs, currentTabIndex: 0));
+  final tabsBloc = _TabsBloc(TabsState(tabs: tabs, currentTabIndex: tabs.length - 1));
   final libraryBloc = _LibraryBloc(
     LibraryState(
       library: library,
