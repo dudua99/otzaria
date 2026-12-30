@@ -1288,32 +1288,72 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
             widget: _buildPageShapeSettingsButton(context, state),
           ),
       ],
-      center: widget.isInCombinedView
-          ? _buildTitle(state)
-          : ReaderNavCenter(
-              placement: _navPlacement,
-              title: _buildTitle(state),
-              prevMajorTooltip: state.showFixedPageView
-                  ? 'הדף הקודם'
-                  : 'הדף/פרק הקודם',
-              prevMinorTooltip: state.showFixedPageView
-                  ? context.settingsText('העמוד הקודם')
-                  : 'הקטע הקודם',
-              nextMinorTooltip: state.showFixedPageView
-                  ? context.settingsText('העמוד הבא')
-                  : 'הקטע הבא',
-              nextMajorTooltip: state.showFixedPageView
-                  ? 'הדף הבא'
-                  : 'הדף/פרק הבא',
-              onPrevMajor: _onNavPreviousToc,
-              onPrevMinor: _onNavPreviousSegment,
-              onNextMinor: _onNavNextSegment,
-              onNextMajor: _onNavNextToc,
-            ),
+      center: _stableCenter(
+        widget.isInCombinedView
+            ? _buildTitle(state)
+            : ReaderNavCenter(
+                placement: _navPlacement,
+                title: _buildTitle(state),
+                prevMajorTooltip: state.showFixedPageView
+                    ? 'הדף הקודם'
+                    : 'הדף/פרק הקודם',
+                prevMinorTooltip: state.showFixedPageView
+                    ? context.settingsText('העמוד הקודם')
+                    : 'הקטע הקודם',
+                nextMinorTooltip: state.showFixedPageView
+                    ? context.settingsText('העמוד הבא')
+                    : 'הקטע הבא',
+                nextMajorTooltip: state.showFixedPageView
+                    ? 'הדף הבא'
+                    : 'הדף/פרק הבא',
+                onPrevMajor: _onNavPreviousToc,
+                onPrevMinor: _onNavPreviousSegment,
+                onNextMinor: _onNavNextSegment,
+                onNextMajor: _onNavNextToc,
+              ),
+      ),
       trailingItems: [
         AppTopBarItem(flexible: true, widget: _buildActions(context, state)),
       ],
     );
+  }
+
+  Widget? _center;
+  List<Object?> _centerValues = const [];
+
+  /// מחזיר את המרכז הקודם כשכל מה שהוא מציג זהה. הקורא נבנה מחדש גם בגלילה
+  /// (טעינת קישורים וקטעי תוכן), וה-LayoutBuilder שבכותרת ובחיצים פורס אז
+  /// מחדש את כל הסרגל העליון אף שלא השתנה בו דבר.
+  Widget _stableCenter(Widget center) {
+    final nav = center is ReaderNavCenter ? center : null;
+    final title = nav?.title ?? center;
+    final values = <Object?>[
+      nav != null,
+      title.runtimeType,
+      if (title is ReaderBookTitle) ...[
+        title.title,
+        title.bookTitle,
+        title.subtitle,
+        title.fillWidth,
+        title.headings?.length,
+        ...?title.headings,
+      ],
+      if (nav != null) ...[
+        nav.prevMajorTooltip,
+        nav.prevMinorTooltip,
+        nav.nextMinorTooltip,
+        nav.nextMajorTooltip,
+        nav.onPrevMajor,
+        nav.onPrevMinor,
+        nav.onNextMinor,
+        nav.onNextMajor,
+      ],
+    ];
+    if (_center == null || !listEquals(values, _centerValues)) {
+      _center = center;
+      _centerValues = values;
+    }
+    return _center!;
   }
 
   /// כפתור הגדרות צורת הדף.
