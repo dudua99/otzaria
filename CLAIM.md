@@ -28,3 +28,5 @@ next: normal-theme pixel identity vs dev; related suites branch vs base; ui_lint
 heartbeat: 2026-12-30T21:43:02Z (loop)
 heartbeat: 2026-12-30T21:58:04Z (loop)
 heartbeat: 2026-12-30T22:13:06Z (loop)
+
+done: prbody/re8564-fix d8e999c (NOT READY: 3 small leftovers, see VERDICT; branch feat/windows-contrast-theme-3012b @ 0059c747f; tmp/re8564-run1 kept for the follow-up probe)
