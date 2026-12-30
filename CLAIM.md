@@ -20,3 +20,7 @@ heartbeat: 2026-12-30T23:24:45Z
 - tests test/core/windowing: branch 489 pass 2 skip, dev 480 pass 2 skip. merge-tree 37 open PRs: no new conflict. ui_lint: 0 new. bench 5000-line field: no measurable cost.
 next: read caret.tsv (tmp/caret30-out-before-52861509281, tmp/caret30-out-after-52862696849), write BODY/VERDICT, delete tmp/caret30-*
 heartbeat: 2026-12-30T23:36:57Z
+- commit 4 80dcd3992: resend on AppLifecycleState.resumed (engine recreates caret at 0,0 on WM_SETFOCUS). test 10/10.
+- probe run4 52864644450 on tmp/caret30-run4 (both variants, ASCII driver, notepad step). runs 1-3 cancelled/failed (gitignore, PS 5.1 encoding).
+next: read tmp/caret30-out-{after,before}-52864644450 caret.tsv; BODY/VERDICT; delete tmp/caret30-*
+heartbeat: 2026-12-30T23:45:58Z
