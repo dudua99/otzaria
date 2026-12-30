@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [after, before]
+        variant: [after]
     env:
       UseMultiToolTask: 'true'
       EnforceProcessCountAcrossBuilds: 'true'
@@ -20,12 +20,12 @@ jobs:
       FLUTTER_SUPPRESS_ANALYTICS: 'true'
     steps:
       - uses: actions/checkout@v7.0.1
-        with: {fetch-depth: 6}
+        with: {fetch-depth: 8}
       - name: Before = dev (lib + windows of the base commit)
         if: matrix.variant == 'before'
         shell: bash
         run: |
-          git checkout HEAD~3 -- lib windows
+          git checkout 87075345d -- lib windows .gitignore
           git log -4 --oneline
           test ! -f windows/runner/system_caret.cpp
       - uses: ./.github/actions/setup-flutter
