@@ -1,0 +1,10 @@
+ריצה	הגדרת glibc	RssAnon בעלייה (MB)	אחרי מחזור 1 (MB)	אחרי מחזור 10 (MB)	עלייה ראשונה (MB)	שיפוע מחזורים 1-10 (MB למחזור)	קובץ
+ברירת מחדל א	אין	598	751	1006	+153	+28.3	runs/default_smaps_log.txt
+ברירת מחדל ב	אין	551	767	987	+216	+24.4	(בלוג ה-claim; ריצה עם smaps, הקובץ נדרס)
+ברירת מחדל ג	אין	—	800	967	—	+18.5	runs/default_uicounts_log.txt
+heaptrack	אין	639	774	1028	+135	+28.3	runs/heaptrack_run_log.txt
+סף mmap קבוע א	MALLOC_MMAP_THRESHOLD_=1048576	479	549	541	+70	-0.9	runs/mmap1M_log.txt
+סף mmap קבוע ב	MALLOC_MMAP_THRESHOLD_=1048576	474	522	526	+47	+0.5	runs/mmap1M_run2_log.txt
+שתי זירות	MALLOC_ARENA_MAX=2	544	716	723	+172	+0.8	runs/arena2_log.txt
+מנוע בלבד (pdfium, בלי ממשק), 30 מחזורים, dispose	אין	251	266	279 (ב-30: 280)	+15	+1.5 ואז שטוח	engine_results.txt
+מנוע בלבד, בלי dispose (ביקורת)	אין	243	260	294 (ב-30: 351)	+17	+3.5 (1.5 למסמך)	engine_results.txt
