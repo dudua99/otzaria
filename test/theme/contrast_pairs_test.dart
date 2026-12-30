@@ -173,6 +173,18 @@ List<Case> cases() => [
     ),
   ],
   (
+    name: 'TabBar',
+    build: () => const DefaultTabController(
+      length: 2,
+      child: TabBar(
+        tabs: [
+          Tab(text: 'תוכן', icon: Icon(Icons.list)),
+          Tab(text: 'חיפוש', icon: Icon(Icons.search)),
+        ],
+      ),
+    ),
+  ),
+  (
     name: 'AppIconButton tonal',
     build: () => AppIconButton(
       icon: const Icon(Icons.add),

@@ -417,7 +417,10 @@ class LibraryBookRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    // האייקון יושב על רקע הבחירה כשהשורה מסומנת.
+    final cs =
+        (isMarked ? AppSurfaces.onSelectedTheme(theme) : theme).colorScheme;
     final book = this.book;
     final isExternal = book is ExternalLibraryBook;
     final detailStyle = LibraryRow.detailStyle(context);
@@ -517,7 +520,11 @@ class LibraryShowMoreRow extends StatelessWidget {
     icon: Icon(
       FluentIcons.more_horizontal_24_regular,
       size: LibraryRow.iconSize,
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
+      color: isMarked
+          ? AppSurfaces.onSelectedTheme(
+              Theme.of(context),
+            ).colorScheme.onSurfaceVariant
+          : Theme.of(context).colorScheme.onSurfaceVariant,
     ),
     title: context.settingsText(
       'הצג עוד {count} ספרים',

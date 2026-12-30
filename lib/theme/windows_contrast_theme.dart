@@ -88,6 +88,10 @@ class WindowsContrastTheme {
     final button = colors.readableButtonText;
     return theme.copyWith(
       disabledColor: colors.grayText,
+      // הלשונית הנבחרת יושבת על צבע הבחירה.
+      tabBarTheme: theme.tabBarTheme.copyWith(
+        labelColor: cs.onSecondaryContainer,
+      ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: theme.outlinedButtonTheme.style?.copyWith(
           foregroundColor: WidgetStateProperty.resolveWith(
