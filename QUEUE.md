@@ -51,7 +51,8 @@ MOVED(30.12 -> perf30-first2) perf30-first perf (30.12 owner: speed. Read notes/
 DONE(30.12 no change) perf30-first2 perf (30.12 owner: speed. Continue perf30-first, which was cut by a time limit: read notes/round29.md perf29 rules + notes/new29d.md section perf30-first, and NOTES.md on wip/fix-perf30-first @ c74dbeba6. Branch perf/first-3012. Result prbody/perf30-first2-fix. No PR.)
 WAIT-MAINT(30.12 by design #7139, question asked) text8422 bug (30.12 #8422, the reporter answered. Read notes/new29d.md section text8422 fully. Branch fix/text-display-button-8422. Result prbody/text8422-fix. No PR, no comments.)
 DONE(30.12 PR opened) dlverify30shots scout (30.12 Read notes/new29d.md section dlverify30shots fully. Result prbody/dlverify30shots-fix. No PR.)
-swap5994 qa (30.12 TOP hang. Read notes/pal30.md section swap5994-qa fully, then QA.md. Result prbody/swap5994-qa. No PR, no comments.)
+DONE(30.12 PR 8525) swap5994 qa (30.12 TOP hang. Read notes/pal30.md section swap5994-qa fully, then QA.md. Result prbody/swap5994-qa. No PR, no comments.)
+WAIT-LIB(30.12 bold of the opening words comes from the source text of the book) 8524 bug
 idxmem8521 bug (30.12 hang #8521, allowed until 31.12. Read notes/pal30.md rules + section idxmem8521 fully. Branch fix/indexing-memory-8521. Result prbody/idxmem8521-fix. No PR, no comments.)
 sem5994 bug (30.12 hang, second stall of #5994. Read notes/pal30.md rules + section sem5994 fully. Result prbody/sem5994-fix. No PR, no comments.)
 min30 perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/pal30.md section min30 fully. Branch perf/minimised-3012. Result prbody/min30-fix. No PR.)
@@ -76,7 +77,7 @@ WAIT(more reports; one sample, engine only, slow disk at launch, like #6034) 850
 DONE(30.12 READY 18507b5e1 -> split29join qa) split29join refactor (29.12 owner: one PR for all splits. Read notes/round29.md split29 rules + notes/new29d.md section split29join fully. Result prbody/split29join-fix with TABLE.tsv. No PR.)
 DONE(30.12 READY -> qa) heads8496 scout (29.12 #8496. Read notes/new29d.md section heads8496 fully. Result prbody/heads8496-fix. No PR, no comments.)
 WAIT(PR #8436 draft, forum) 8491 bug
-WAIT-MAINT(29.12 folder cards view removed on purpose in #8306, team decides) 8492 feature
+CLOSED(30.12 Y-PLONI: decided, no) 8492 feature
 CLOSED(30.12 Y-PLONI: not a book, only as a plugin) 8495 feature
 WAIT-MAINT(29.12 probably #7925 / PR #7978, a user already answered there) 8497 bug
 DONE(30.12 PR #8500) print8476 qa (29.12 independent QA per QA.md of prbody/print8476-fix: branch fix/print-remember-choices-8476 @ b94f56d54. Check: corrupt/partial JSON, removed font, PDF source, page shape, protected books, mobile, a book without commentaries, 2 per sheet remembered, and that the first open without stored choices equals dev. Result prbody/print8476-qa. No PR.)
@@ -108,7 +109,7 @@ DONE(READY 9c1813b56 -> split29join) split29d2 refactor (29.12 owner: split long
 DONE(READY 2f4b3a4ab -> split29join) split29c refactor (29.12 owner: split long files. Read notes/round29.md fully (split29 rules). Files: lib/plugins/services/plugin_extended_validator.dart 2262, lib/plugins/services/plugin_correction_session_service.dart 1424, lib/plugins/view/plugin_tab_page.dart 1224. Branch refactor/split-c-2912. Result prbody/split29c-fix with TABLE.tsv. No PR.)
 DONE(READY 14d1b4fe3 -> split29join) split29b2 refactor (29.12 owner: split long files. Read notes/round29.md fully (split29 rules). Files: lib/empty_library/bloc/empty_library_bloc.dart 2716, lib/library_update/repository/library_update_repository.dart 2568, lib/semantic_search/repository/semantic_search_repository.dart 2442. Branch refactor/split-b-2912. Result prbody/split29b-fix with TABLE.tsv. No PR.) CONTINUE: an earlier run stopped at its time limit; read claim/fix-split29b and wip/fix-split29b first, continue the same branch. Results go to prbody/split29b2-fix.
 DONE(29.12 idle is clean, no change) perf29-idle perf (29.12 owner: speed. Read notes/round29.md fully (perf29 rules + section perf29-idle). Branch perf/idle-2912. Result prbody/perf29-idle-fix with TABLE.tsv. No PR.)
-WAIT-REPORTER(needs_human: how does it fail, empty tab or error?) 8448 bug (29.12 hebrewbooks plugin does not open)
+CLOSED(30.12 Y-PLONI: plugins are not part of the app) 8448 bug (29.12 hebrewbooks plugin does not open)
 COVERED(needs the decision of #7874) 8450 feature (29.12 restore position in search results)
 DONE(the library screen with this button was removed in dev by 5acf9a271; only unreleased/old builds have it) 8452 bug (29.12 up button in the root folder)
 DONE(PR #8459) 8411c qa (29.12 independent QA of the second round of #8411. Read notes/round29.md section 8411c fully, then QA.md. Result prbody/8411c-qa. No PR, no comments.)
