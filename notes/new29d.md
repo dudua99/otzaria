@@ -196,3 +196,13 @@ extraction, progress), and its history up to upstream/dev: #8293, 2915b685, 5be9
 (1) the server stops sending in the middle of a part without closing the connection: is there an idle timeout, a retry, a message? (2) connection reset; (3) the app goes to
 the background / screen off for a few minutes (Android: only read the code, note ANDROID-LOCAL-CHECK); (4) a server that ignores Range. Already fixed on dev after 99802? Then
 say by which commit and stop. A case where the screen stays with a counting clock and nothing happens = bug: failing test + smallest fix. Open PRs on the same files: check first.
+
+## ref8486c-qa (coordinator)
+The fix changed the ranking cut (_rankResults), so the QA must be on ORDER too: dev vs branch, all rows, own new query set (>= 400, incl. books that are not שו"ת and
+queries with exactly 19-21 and 99-101 dev rows). Every dev row that disappears = listed. Also cap: can the list grow without limit when all rows are unitAlias? Merge with
+refactor/split-join-2912 @ 18507b5e1 conflicts in find_ref_db_isolate.dart: expected, only report which hunk.
+
+## perf30-join: one PR of all speed work of 29-30.12
+Base: perf/new-2912c @ ac06b6068 (READY+QA). Add what perf30-first / perf30-shape / earlier READY perf branches of notes/new29*.md marked "held for the joined PR" bring
+(only with a measured gain; perf/new-2912-after8419 stays out until PR 8419 is merged). Rebase on upstream/dev, commits kept (no squash), merge-tree vs all open PRs and vs
+refactor/split-join-2912. BODY.md: one table row per commit: what was unnecessary, before, after, how measured. Take this only after perf30-first AND perf30-shape are done.
