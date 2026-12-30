@@ -30,3 +30,12 @@ for lim in L:
     print(f'limit {lim}: books with some non-common query over it {len(over)} ({100*len(over)/len(books):.2f}%), with any query {len(overall)} ({100*len(overall)/len(books):.2f}%)')
 top=sorted(rows,key=lambda r:-r[4])[:15]
 for r in top: print(r)
+print('--- normal books (<=15,000 lines), no very common word ---')
+nb=[b for b,n in books.items() if n<=15000]
+for lim in L:
+    over=set(r[0] for r in rows if r[2]!='common' and r[1]<=15000 and r[4]>lim)
+    rs=[r for r in rows if r[2]!='common' and r[1]<=15000]
+    print(f'limit {lim}: books all-fit {100-100*len(over)/len(nb):.2f}% ({len(nb)} books); pairs fit {pct(rs,lim):.2f}%')
+print('--- books where all 40 queries fit ---')
+for lim in L:
+    over=set(r[0] for r in rows if r[4]>lim); print(lim, f'{100-100*len(over)/len(books):.1f}%')
