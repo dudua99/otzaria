@@ -1,0 +1,5 @@
+QA[H-up] סימן 160:true@60 | after scroll: סימן 160:false@-8064 | סעיף 159/40:true@60
+QA[C] fields=1 | targetOnScreen=false
+QA[F] Page Down=סעיף 156/181:false@415224 | Arrow Down=סעיף 156/182:true@558 | Home=סעיף 156/182:true@558 | Arrow Up=סעיף 156/181:true@515
+QA[G] Arrow Left=reader:false@12 | Arrow Right=reader:false@12 | Arrow Down=reader:false@12
+QA[H-down] סימן 160:true@60 | after scroll: סימן 160:false@1260 | סעיף 160/1:true@558

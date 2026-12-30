@@ -514,7 +514,11 @@ void main() {
 
   String state(WidgetTester tester) {
     final t = focusedTitle();
-    return '$t:${titlesOnScreen(tester).contains(t)}';
+    final box = FocusManager.instance.primaryFocus?.context?.findRenderObject();
+    final y = box is RenderBox && box.attached && box.hasSize
+        ? box.localToGlobal(Offset.zero).dy
+        : null;
+    return '$t:${titlesOnScreen(tester).contains(t)}@${y?.isFinite == true ? y!.round() : y}';
   }
 
   void report(String name, List<String> steps) {
@@ -544,7 +548,7 @@ void main() {
       await tester.pumpAndSettle();
       steps.add(state(tester));
       report('A-${down ? 'down' : 'up'}', steps);
-      expect(steps.last, endsWith(':true'));
+      expect(steps.last, contains(':true@'));
     });
   }
 
@@ -565,7 +569,7 @@ void main() {
     await tester.pumpAndSettle();
     final s = state(tester);
     report('A3', [s]);
-    expect(s, 'סעיף ${_targetRoot + 1}/${_targetChild + 5}:true');
+    expect(s, startsWith('סעיף ${_targetRoot + 1}/${_targetChild + 5}:true'));
   });
 
   testWidgets('QA B: collapse the marked branch while the focus is in it',
@@ -582,13 +586,19 @@ void main() {
     );
     tester.widget<NavTreeTile>(root).onToggleExpand!();
     await tester.pumpAndSettle();
-    final steps = [state(tester)];
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pumpAndSettle();
-    steps.add(state(tester));
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
-    await tester.pumpAndSettle();
-    steps.add(state(tester));
+    String where() {
+      final ctx = FocusManager.instance.primaryFocus?.context;
+      final box = ctx?.findRenderObject();
+      final y = box is RenderBox && box.hasSize ? box.localToGlobal(Offset.zero).dy : null;
+      final pos = tester.state<ScrollableState>(list()).position;
+      return '${state(tester)} y=$y off=${pos.pixels.toStringAsFixed(0)}/${pos.maxScrollExtent.toStringAsFixed(0)} shown=${titlesOnScreen(tester).take(3)}..${titlesOnScreen(tester).reversed.take(2)}';
+    }
+    final steps = [where()];
+    for (final k in [LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowUp]) {
+      await tester.sendKeyEvent(k);
+      await tester.pumpAndSettle();
+      steps.add('${k.keyLabel}: ${where()}');
+    }
     report('B', steps);
     expect(tester.takeException(), isNull);
   });
@@ -716,6 +726,55 @@ void main() {
     }
     report('G', steps);
   });
+  for (final up in [true, false]) {
+    testWidgets('QA H: focus on the header of a tall branch, scroll inside the '
+        'same branch (it stays in view), then arrow ${up ? 'up' : 'down'}',
+        (tester) async {
+      await tester.runAsync(setUpDb);
+      await pumpSidebar(tester);
+      await expandAll(tester);
+      final pos = tester.state<ScrollableState>(list()).position;
+      // סימן 156 (200 סעיפים): כותרת בראש החלון
+      pos.jumpTo(pos.maxScrollExtent);
+      await tester.pumpAndSettle();
+      Finder header(String t) => find.ancestor(
+        of: find.text(t),
+        matching: find.byType(NavTreeTile),
+      );
+      // גוללים מעלה עד שכותרת 'סימן 160' בנויה וגלויה
+      for (var i = 0; i < 40 && header('סימן 160').evaluate().isEmpty; i++) {
+        pos.jumpTo(pos.pixels - 400);
+        await tester.pumpAndSettle();
+      }
+      final row = tester
+          .widget<NavTreeTile>(header('סימן 160'));
+      final focusNode = FocusManager.instance.rootScope.descendants.firstWhere(
+        (n) =>
+            n.debugLabel == 'navTreeRow' &&
+            n.context?.findAncestorWidgetOfExactType<NavTreeTile>() == row,
+      );
+      focusNode.requestFocus();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(header('סימן 160'));
+      await tester.pumpAndSettle();
+      final steps = [state(tester)];
+      if (up) {
+        pos.jumpTo(pos.maxScrollExtent); // נשארים בתוך הענף של סימן 160
+      } else {
+        // הפוקוס על כותרת סימן 160, גוללים מעלה בתוך ענף 159 (40 סעיפים)
+        pos.jumpTo(pos.pixels - 1200);
+      }
+      await tester.pumpAndSettle();
+      steps.add('after scroll: ${state(tester)}');
+      await tester.sendKeyEvent(
+        up ? LogicalKeyboardKey.arrowUp : LogicalKeyboardKey.arrowDown,
+      );
+      await tester.pumpAndSettle();
+      steps.add(state(tester));
+      report('H-${up ? 'up' : 'down'}', steps);
+    });
+  }
+
 }
 
 /// שאילתות המסד רצות ב-isolate וזקוקות לזמן אמיתי, בזו אחר זו.
