@@ -9,3 +9,4 @@ done so far:
 - Windows run 52815745210 on tmp/wincontrast30-qa-run1 (before=1276864e5 / after=66483a166, full App + library v44, profile); results are pushed by the job to tmp/winc30-out-<label>-52815745210
 next: local tests branch vs base, merge-tree, read run results, assemble qa-shots/wincontrast30-real
 heartbeat: 2026-12-30T18:49:37Z run 52815745210 at the probe step; local tests running (branch then base, list in scratch)
+heartbeat: 2026-12-30T19:02:42Z run1 'after' OK up to settings (key event failed in profile); run2 52817999256 on tmp/wincontrast30-qa-run2 (wip c0d8b072f). local branch tests ~2700 pass
