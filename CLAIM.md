@@ -12,3 +12,4 @@ heartbeat: 2026-12-30T07:32:16Z
 - Tur 380: only acronym 'טור חו"מ' -> _matchBook rank 5 (contains, reference_books_cache.dart ~1627); 'חומת אנך' x16 = title prefix rank 1, 'תנחומא' rank 2 -> 23 rows, Tur cut. Same for או"ח but fewer competitors -> Tur #4.
 - running: git bisect (first-parent) in /tmp/bis between 66297e22f7 (broken) and ef214a6049 (fixed), script /tmp/w8512/bis.sh (harness, query חו"מ, top row == שולחן ערוך, חושן משפט).
 next: name the fixing commit; write NOT READY (ALREADY FIXED for שו"ע, LIBRARY/MAINTAINER for Tur).
+done: prbody/hoshen8512-fix b46dd9d9cf (NOT READY, ALREADY FIXED b4f867089e PR #4218; Tur = LIBRARY alias) 2026-12-30T08:03:57Z
