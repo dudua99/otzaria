@@ -1,0 +1,8 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	36.6	scroll 400px, 15 tabs	cold	0	81.6	153.8	987.4	31.2	8	8	8		2320.0	985.8	0	4	3960	1129		31.2	186.6	18.6	0.3	0.0	160.5	6.8	89.0	0
+normal	1	36.6	scroll 400px, 15 tabs	warm	1	73.6	139.3	965.2	22.9	9	9	9		2400.0	985.0	0	0	3907	1122		22.9	97.1	2.8	4.1	0.0	126.5	2.6	85.6	0
+normal	1	36.6	scroll 400px, 15 tabs	warm	2	86.0	151.6	964.1	28.6	8	8	8		2160.0	988.7	0	0	3984	1141		28.6	115.7	6.2	9.3	0.0	126.0	2.9	88.7	0
+normal	1	36.6	scroll 400px, 15 tabs	warm	3	101.9	167.8		21.6	8	8	8		3050.0	989.7	0	0	48278	14716		21.6	259.3	3.0	5.6	0.0	909.6	5.0	77.1	0
+normal	1	36.6	scroll 400px, 15 tabs	warm	4	95.7	189.9		16.8	8	8	8		3610.0	989.3	0	0	48370	14747		16.8	556.4	4.0	0.1	0.0	1003.2	7.3	94.1	0
+normal	1	36.6	scroll 400px, 15 tabs	warm	5	95.8	162.5	6214.1	24.2	8	8	8		2810.0	989.6	0	0	20679	6253		24.2	553.1	3.0	9.4	0.0	478.2	3.2	87.8	0
+normal	1	36.6	scroll 400px, 15 tabs	builds	6	95.7	164.3		28.2	8	8	8	2269	3460.0	989.2	0	0	48211	14684		28.2	208.2	12.2	15.9	0.0	936.3	16.3	117.4	0
