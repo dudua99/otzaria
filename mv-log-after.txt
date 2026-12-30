@@ -1,0 +1,10 @@
+multiview=true
+opened=true windows=1
+off main{surface=fffff8f4 onSurface=ff201b13 primary=ff805610} second{surface=fffff8f4 onSurface=ff201b13 primary=ff805610}
+shot second-off 1008x743
+nightsky main{surface=ff000000 onSurface=ffffffff primary=ff8080ff} second{surface=ff000000 onSurface=ffffffff primary=ff8080ff}
+shot second-nightsky 1008x743
+yellow main{surface=ff000000 onSurface=ffffff00 primary=ff00ffff} second{surface=ff000000 onSurface=ffffff00 primary=ff00ffff}
+shot second-yellow 1008x743
+off-again main{surface=fffff8f4 onSurface=ff201b13 primary=ff805610} second{surface=fffff8f4 onSurface=ff201b13 primary=ff805610}
+shot second-offagain 1008x743
