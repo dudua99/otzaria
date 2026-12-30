@@ -1,0 +1,4 @@
+﻿t+0s uia2-raw-descendants=1 uia3-descendants=-1
+t+5s uia2-raw-descendants=1 uia3-descendants=-1
+t+15s uia2-raw-descendants=1 uia3-descendants=-1
+t+30s uia2-raw-descendants=1 uia3-descendants=-1

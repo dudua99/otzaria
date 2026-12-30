@@ -1,0 +1,4 @@
+﻿depth	ctype	name	autoid	class	enabled	focusable	hasfocus	offscreen	rect	help	status	patterns	toggle	expand	selected	value	live	heading
+0	Window	אוצריא		FLUTTER_RUNNER_WIN32_WINDOW					40,40,1044x720									
+1	Pane	FLUTTERVIEW		FLUTTERVIEW					48,41,1028x711									
+# nodes=2 ms=7
