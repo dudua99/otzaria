@@ -20,3 +20,4 @@ heartbeat: 2026-12-30T18:56:11Z
 - branch now @ 9ef3f2174 ('read' re-reads). probe 3 on tmp/winmotion30-1798656943: external PowerShell SPI change + live reads.
 - tmp branches to delete (delete is refused here, 403): tmp/winmotion30-1798655148, -1798656142, -1798656943
 next: read probe 3; if live change from another process arrives -> READY; else add re-read on WM_ACTIVATE or report.
+done: prbody/winmotion30-fix 243479db8 (READY + WINDOWS-LOCAL-CHECK; branch fix/windows-reduced-motion-3012 @ 9ef3f2174) 2026-12-30T19:13:23Z
