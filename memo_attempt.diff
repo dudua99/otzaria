@@ -1,0 +1,123 @@
+diff --git a/lib/library/view/library_panel.dart b/lib/library/view/library_panel.dart
+index 2eb7fb24b..620ec5801 100644
+--- a/lib/library/view/library_panel.dart
++++ b/lib/library/view/library_panel.dart
+@@ -237,6 +237,44 @@ class _LibraryPanelState extends State<LibraryPanel>
+     deathYears: _deathYears,
+   );
+ 
++  /// שורות העץ מהבנייה האחרונה, עם הקלט שממנו נבנו.
++  ({
++    Library library,
++    Set<String> expanded,
++    Set<String> full,
++    Object order,
++    Map<Book, int> years,
++    List<LibraryTreeRow> rows,
++  })?
++  _shownTree;
++
++  /// [_treeRows] בלי מגירה שנסגרת. החצים נעים על השורות של הבנייה האחרונה
++  /// בלי למיין שוב; אם הקלט השתנה מאז (תיקייה שנפתחה עוד לפני הבנייה) הן
++  /// נבנות מחדש. הבנייה עצמה תמיד בונה מחדש.
++  List<LibraryTreeRow> _currentTreeRows(Library library, {bool build = false}) {
++    final order = context.read<SettingsBloc>().state.bookSortOrder;
++    final shown = _shownTree;
++    if (!build &&
++        shown != null &&
++        identical(shown.library, library) &&
++        identical(shown.years, _deathYears) &&
++        shown.order == order &&
++        setEquals(shown.expanded, _memory.expandedPaths) &&
++        setEquals(shown.full, _memory.fullPaths)) {
++      return shown.rows;
++    }
++    final rows = _treeRows(library);
++    _shownTree = (
++      library: library,
++      expanded: {..._memory.expandedPaths},
++      full: {..._memory.fullPaths},
++      order: order,
++      years: _deathYears,
++      rows: rows,
++    );
++    return rows;
++  }
++
+   // ── חיפוש ────────────────────────────────────────────────────────────────
+ 
+   void _onQueryChanged(String value) {
+@@ -487,11 +525,22 @@ class _LibraryPanelState extends State<LibraryPanel>
+     ];
+   }
+ 
++  /// [_resultRows] של אותו מצב: החצים לא מסננים מחדש את כל התוצאות.
++  (LibraryState, List<_ResultRow>)? _shownResults;
++
++  List<_ResultRow> _currentResultRows(LibraryState state) {
++    final shown = _shownResults;
++    if (shown != null && identical(shown.$1, state)) return shown.$2;
++    final rows = _resultRows(state);
++    _shownResults = (state, rows);
++    return rows;
++  }
++
+   int get _rowCount {
+     final state = _bloc.state;
+-    if (state.searchResults != null) return _resultRows(state).length;
++    if (state.searchResults != null) return _currentResultRows(state).length;
+     final library = state.library;
+-    return library == null ? 0 : _treeRows(library).length;
++    return library == null ? 0 : _currentTreeRows(library).length;
+   }
+ 
+   void _moveMark(int target) {
+@@ -527,7 +576,7 @@ class _LibraryPanelState extends State<LibraryPanel>
+       var inset = 0.0;
+       if (_showsTree && library != null) {
+         _sticky.expect(index);
+-        inset = _sticky.insetOf(_treeRows(library)[index].level);
++        inset = _sticky.insetOf(_currentTreeRows(library)[index].level);
+       }
+       _listController.jumpTo(
+         index: index,
+@@ -559,7 +608,7 @@ class _LibraryPanelState extends State<LibraryPanel>
+     final index = _marked.value;
+     if (index < 0) return;
+     if (state.searchResults != null) {
+-      final rows = _resultRows(state);
++      final rows = _currentResultRows(state);
+       if (index >= rows.length) return;
+       final row = rows[index];
+       if (row.category case final category?) {
+@@ -571,7 +620,7 @@ class _LibraryPanelState extends State<LibraryPanel>
+     }
+     final library = state.library;
+     if (library == null) return;
+-    final rows = _treeRows(library);
++    final rows = _currentTreeRows(library);
+     if (index >= rows.length) return;
+     final row = rows[index];
+     switch (row.kind) {
+@@ -1121,8 +1170,11 @@ class _LibraryPanelState extends State<LibraryPanel>
+   );
+ 
+   Widget _buildTree(Library library) {
++    final closing = _drawers.closingPaths;
+     final entries = _drawers.entriesOf(
+-      _treeRows(library, closingPaths: _drawers.closingPaths),
++      closing.isEmpty
++          ? _currentTreeRows(library, build: true)
++          : _treeRows(library, closingPaths: closing),
+     );
+     if (entries.isEmpty) {
+       return OtzariaEmptyState(
+@@ -1217,7 +1269,7 @@ class _LibraryPanelState extends State<LibraryPanel>
+   }
+ 
+   Widget _buildResults(LibraryState state) {
+-    final rows = _resultRows(state);
++    final rows = _currentResultRows(state);
+     final hasAnyResults =
+         state.searchResults!.isNotEmpty ||
+         (state.searchCategoryResults?.isNotEmpty ?? false);

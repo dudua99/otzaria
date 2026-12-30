@@ -1,0 +1,6 @@
+איפה	מה המשתמש עושה	לפני	אחרי	מה השתנה	commit
+lib/library/view/library_panel.dart	חץ בחלונית הספרייה, 1,000 ספרים (שורות שנבנות מחדש)	48	2	_MarkedRow במקום ValueListenableBuilder לכל שורה	858da19bb
+lib/library/view/library_panel.dart	חץ + פריים, 1,000 ספרים (debug)	237-255ms	39-41ms	אותו commit	858da19bb
+lib/library/view/library_panel.dart	חץ + פריים, 5,000 ספרים (debug)	176-179ms	36-37ms	אותו commit	858da19bb
+lib/library/view/library_panel.dart	מסננים לפי תוכן	-	-	כבר ב-dev (397d7e548, #8518): הושמט	-
+lib/library/view/library_panel.dart	חץ בלי מיון מחדש (handler בלבד / חץ+פריים)	1.4-2.8ms / 39-41ms	0.8ms / 32-41ms	מתחת ל-20%: הושמט (memo_attempt.diff)	-
