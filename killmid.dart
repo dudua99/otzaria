@@ -9,9 +9,10 @@ Future<void> main(List<String> a) async {
     return 'bytes=$bytes idx=${fs.where((f) => f.path.endsWith('.idx')).length} store=${fs.where((f) => f.path.endsWith('.store')).length} files=${fs.length}';
   }
   print('${a[2]} start ${state()}');
+  final sw = Stopwatch()..start();
   final i = SeforimIndex.openShared(a[0]);
   if (a[2] == 'hold') { await Future<void>.delayed(const Duration(seconds: 60)); }
   while (i.backgroundMergeRunning) { await Future<void>.delayed(const Duration(milliseconds: 100)); }
   i.closeAndWait();
-  print('${a[2]} end ${state()}');
+  print('${a[2]} end ${state()} ms=${sw.elapsedMilliseconds}');
 }

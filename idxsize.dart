@@ -47,7 +47,24 @@ Future<void> main(List<String> a) async {
   await flush();
   stage('committed', dir);
   if (Platform.environment['STOP_AFTER_COMMIT'] != null) { await user.close(); await worker.close(); return; }
-  // as the app's startMerge: close, reopen (the open merges); wait as _mergeEnded does
+  // as the app's startMerge: _filesSettled, updateUserDocuments(merge: false), _filesSettled, reopen
+  Future<void> settled() async {
+    Map<String, int> sizes() => {for (final f in Directory(dir).listSync()) f.path: f.statSync().size};
+    var before = <String, int>{}, now = sizes();
+    final sw = Stopwatch()..start();
+    bool same(Map<String, int> x, Map<String, int> y) => x.length == y.length && x.entries.every((e) => y[e.key] == e.value);
+    while (!same(before, now) && sw.elapsed < const Duration(minutes: 1)) {
+      before = now;
+      await Future<void>.delayed(const Duration(seconds: 2));
+      now = sizes();
+    }
+  }
+  if (Platform.environment['APP_FLOW'] != null) {
+    await settled();
+    await user.update(merge: false, threads: 1);
+    await settled();
+    stage('settled', dir);
+  }
   await user.close();
   (user, _) = await UserIndex.open(worker, dir, library: opts);
   final ro = SeforimIndex.openReadOnly(dir);
