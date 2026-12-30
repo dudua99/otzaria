@@ -9,3 +9,4 @@ done so far:
 next: Linux profile build + harness wip/fix-perf30-mem mem30_test.dart VARIANT=pdf under heaptrack; check PdfViewer page image cache / raster / GL (Xvfb llvmpipe) and closed tabs (_ClosedTabEntry keeps PdfViewerController)
 heartbeat: 2026-12-30T02:04:54Z
 heartbeat: 2026-12-30T02:07:28Z building linux profile with integration_test/mem30_test.dart VARIANT=pdf (cmd: flutter build linux --profile -t integration_test/mem30_test.dart --dart-define=MEM_OUT=/tmp/w/mem_pdf --dart-define=CYCLES=10 --dart-define=WAIT_MIN=0 --dart-define=VARIANT=pdf)
+heartbeat: 2026-12-30T02:15:13Z reproduced (no heaptrack): VARIANT=pdf c1 RssAnon 992MB -> c10 1525MB (+59MB/cycle), Dart heap flat 176-193MB. Running heaptrack: heaptrack -o /tmp/w/ht/app build/linux/x64/profile/bundle/otzaria (bundle built with -t integration_test/mem30_test.dart VARIANT=pdf CYCLES=10)
