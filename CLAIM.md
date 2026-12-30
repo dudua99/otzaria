@@ -11,3 +11,4 @@ heartbeat: 2026-12-30T10:20:34Z
 progress 2026-12-30T10:26:35Z:
 - FOUND: lib/text_book/view/alt_toc_sidebar_view.dart builds the whole tree in ONE ListView item; selection change / scroll of the pane re-walks semantics of every tile: 250 tiles 5,362 updateChildren calls, 500 10,612, 1000 21,112 (linear). hover constant 298. harness test/semperf/sem_alttoc_test.dart on wip.
 next: try Semantics(container:true) per tile vs lazy flatten; failing count test; fix branch fix/alt-toc-semantics-5994
+progress 0.000000Tprogress 2026-12-30T10:41:05Z: fix branch fix/alt-toc-lazy-semantics-5994 (test 509ded2d3, fix 914665d35); running flutter test -j 2 test/text_book on branch and base (worktree ../base). next: suite counts, patched-SDK numbers after fix, merge-tree, prbody
