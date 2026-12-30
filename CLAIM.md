@@ -11,3 +11,10 @@ done so far:
 - branch feat/windows-contrast-theme-3012b = 3a2c1889f rebased cleanly on upstream/dev 0c56c6f67 (local)
 - env: flutter 3.50.1 at /opt/flutter, apt libgtk-3-dev needed for native assets in flutter test
 next: test/support/contrast_audit.dart (pixel detector), component gallery test for 5 palettes; push to wip/fix-re8564
+
+heartbeat: 2026-12-30T21:21:43Z
+wip: wip/fix-re8564 a32a39faa
+done so far:
+- commit 1 (test only) d50cb7c18: test/support/contrast_audit.dart (pixel detector) + test/theme/contrast_pairs_test.dart — fails on 3a2c1889f (1.00–1.91)
+- fix wip: WindowsContrastTheme.onSelected / AppSurfaces.onSelectedTheme + OnSelectedRow widget (paired highlight/highlightText scheme), selectedLabel, selectedTint, lineTint; applied to nav_tree_tile, app_card, result_card_frame, nav_rail_item, status_chip, library_rows, history tab, find_ref tiles. contrast_pairs_test 230/230 pass.
+next: remaining sites (calendar_top_bar, mark_range_dialog, shamor book_detail, tour card, action_buttons, segmented_control, pdf_thumbnails, tools_launcher, plugin_group_member_tile, tab_search_menu, custom_title_bar, text_correction_editor, TabBar theme); normal-theme pixel identity test; related suites; Windows run.
