@@ -9,3 +9,4 @@ progress 2026-12-30T04:23:37Z: FOUND (1) hasExactAlias flipped by unitAlias rows
 next: cmp, then push to fix/find-ref-responsa-siman-8486, related tests, prbody
 progress 2026-12-30T04:39:00Z: 3rd finding: generic acronym 'שות' (7 books in v44) -> 13 bad rows on own set; fix 93aae7dab (tests 0572a8bcd). wip/qa-ref8486c @ 93aae7dab. dev results identical to author's both_dev2 (0 diffs). running own+both on 93aae7dab (/root/qa/run2.sh)
 next: cmpstrict both sets, related tests branch vs dev, push branch, prbody
+done: prbody/ref8486c-qa 9de63f1 (READY; branch fix/find-ref-responsa-siman-8486 @ 93aae7dab) 2026-12-30T04:55:23Z
