@@ -1,0 +1,132 @@
+Building Windows application...                                   436.0s
+√ Built build\windows\x64\runner\Debug\otzaria.exe
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:51110/W4V-JZrVc8o=/
+VMServiceFlutterDriver: Isolate found with number: 4683891628605779
+VMServiceFlutterDriver: Isolate 4683891628605779 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+00:00 +0: re8564 selected rows
+VMServiceFlutterDriver: Connected to Flutter application.
+WINC label=after sys(start)=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 flag=false
+Setting PdfrxEntryFunctions instance: Instance of '_CooperativePdfiumPreloadGate'
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Initialized connection types cache: {COMMENTARY: 1, SUPER_COMMENTARY: 2, TARGUM: 3, REFERENCE: 4, SOURCE: 5, MIDRASH: 6, QUOTATION: 7, MESORAT_HASHAS: 8, EIN_MISHPAT: 9, DIBUR_HAMATCHIL: 10, PARSHANUT: 11, MISHNAH_IN_TALMUD: 12, RELATED: 13, OTHER: 14, LINKER: 15, SIFREI_MITZVOT: 16, ESSAY: 17, ALLUSION: 18, LITURGY: 19, ELUCIDATION: 20, EXPLICATION: 21, LAW: 22, SUMMARY: 23, FOOTNOTES: 24}
+Pdfrx cache directory set to: C:\Users\RUNNER~1\AppData\Local\Temp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 31ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+WINC app up=true
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+⏱️ Transaction (books+categories): 574ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+[BooksCache] Loaded 8372 books into shared cache
+⏱️ Category tree build: 219ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 1094ms
+WINC books=8372
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+Library version from schema_meta: 44
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at D:\winc\data\databases\cache.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+INFO: BackgroundSyncInitializer: Scheduling background sync in 2 seconds...
+INFO: BackgroundSyncInitializer: Background file sync skipped because offline mode is active or software and book updates are disabled
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+WINC state off flag=false sys=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000
+WINC toc tab labels=1
+WINC toc tiles=12 selected tiles=1
+WINC shot off-toc 1028x751 top: #fff8f4:68% #f3e6da:19% #201b13:2%
+WINC audit off-toc texts=94 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+WINC audit off-toc-hover-selected texts=94 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+WINC shot off-toc-hover-selected 1028x751 top: #fff8f4:68% #f3e6da:19% #201b13:2%
+WINC audit off-toc-hover-other texts=94 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+WINC audit off-toc-tabkey texts=94 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+WINC rail selected=1
+WINC audit off-rail-hover texts=95 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+WINC shot off-library 1028x751 top: #ddd7d3:38% #fff8f4:25% #f6ede5:8%
+WINC audit off-library texts=181 below=2 worst: "icon" 938b83/ede0d4=2.59 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 938b83/ede0d4=2.59 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+📚 [UserBooksDB] Opening user_books.db at D:\winc\data\databases\user_books.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+WINC shot off-findref 1028x751 top: #ddd7d3:38% #fff8f4:22% #f6ede5:8%
+WINC audit off-findref texts=136 below=2 worst: "icon" 938b83/ede0d4=2.59 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 938b83/ede0d4=2.59 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+WINC shot off-tools 1028x751 top: #ddd7d3:38% #f6ede5:31% #f3e6da:7%
+WINC audit off-tools texts=126 below=2 worst: "icon" 938b83/ede0d4=2.59 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 938b83/ede0d4=2.59 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+WINC shot off-plugins 1028x751 top: #ddd7d3:38% #f6ede5:27% #f3e6da:7%
+WINC audit off-plugins texts=110 below=2 worst: "icon" 938b83/ede0d4=2.59 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 938b83/ede0d4=2.59 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+WINC set "High Contrast #2" flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32
+WINC state nightsky flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32
+WINC toc tab labels=1
+WINC toc tiles=12 selected tiles=1
+WINC shot nightsky-toc 1028x751 top: #000000:88% #ffffff:3% #d6b4fd:2%
+WINC audit nightsky-toc texts=94 below=0 worst: 
+WINC audit nightsky-toc-hover-selected texts=94 below=0 worst: 
+WINC shot nightsky-toc-hover-selected 1028x751 top: #000000:88% #ffffff:3% #121212:2%
+WINC audit nightsky-toc-hover-other texts=94 below=0 worst: 
+WINC audit nightsky-toc-tabkey texts=94 below=0 worst: 
+WINC rail selected=1
+WINC audit nightsky-rail-hover texts=95 below=0 worst: 
+WINC shot nightsky-library 1028x751 top: #000000:87% #d6b4fd:3% #0f0f1f:2%
+WINC audit nightsky-library texts=181 below=4 worst: "ניווט" 2b2b2b/0f0f1f=1.34 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "icon" 2b2b2b/000000=1.48 @895,101 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "פרק ב" 2b2b2b/000000=1.48 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener] | "פרק ג" ffffff/d6b4fd=1.78 @687,343 [OverflowTooltipText<OnSelectedRow<DefaultSelectionStyle<NotificationListener<FocusTraversalOrder<NavTreeTile<ContextMenuRegion]
+WINC shot nightsky-findref 1028x751 top: #000000:86% #d6b4fd:4% #0f0f1f:2%
+WINC audit nightsky-findref texts=136 below=2 worst: "ניווט" 2b2b2b/0f0f1f=1.34 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "icon" 2b2b2b/000000=1.48 @895,101 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget]
+WINC shot nightsky-tools 1028x751 top: #000000:90% #0f0f1f:2% #dddddd:2%
+WINC audit nightsky-tools texts=126 below=3 worst: "ניווט" 2b2b2b/0f0f1f=1.34 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "icon" 2b2b2b/000000=1.48 @895,101 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "פרק ב" 2b2b2b/000000=1.48 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener]
+WINC shot nightsky-plugins 1028x751 top: #000000:91% #0f0f1f:2% #dddddd:2%
+WINC audit nightsky-plugins texts=110 below=3 worst: "ניווט" 2b2b2b/0f0f1f=1.34 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "icon" 2b2b2b/000000=1.48 @895,101 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "פרק ב" 2b2b2b/000000=1.48 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener]
+WINC yellow-on-black ret=1
+WINC state yellow flag=true sys=000000/ffff00/00ffff/00c000/ffff00/000000/000000/ffff00
+WINC toc tab labels=1
+WINC toc tiles=12 selected tiles=1
+WINC shot yellow-toc 1028x751 top: #000000:88% #ffff00:5% #121200:2%
+WINC audit yellow-toc texts=94 below=0 worst: 
+WINC audit yellow-toc-hover-selected texts=94 below=0 worst: 
+WINC shot yellow-toc-hover-selected 1028x751 top: #000000:88% #ffff00:5% #121200:2%
+WINC audit yellow-toc-hover-other texts=94 below=0 worst: 
+WINC audit yellow-toc-tabkey texts=94 below=0 worst: 
+WINC rail selected=1
+WINC audit yellow-rail-hover texts=95 below=0 worst: 
+WINC shot yellow-library 1028x751 top: #000000:87% #ffff00:3% #001f1f:2%
+WINC audit yellow-library texts=181 below=4 worst: "icon" 000000/000000=1.00 @895,101 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "פרק ב" 000000/000000=1.00 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener] | "פרק ג" ffff00/ffff00=1.00 @687,343 [OverflowTooltipText<OnSelectedRow<DefaultSelectionStyle<NotificationListener<FocusTraversalOrder<NavTreeTile<ContextMenuRegion] | "ניווט" 000000/001f1f=1.22 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget]
+WINC shot yellow-findref 1028x751 top: #000000:86% #ffff00:5% #001f1f:2%
+WINC audit yellow-findref texts=136 below=2 worst: "icon" 000000/000000=1.00 @895,101 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "ניווט" 000000/001f1f=1.22 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget]
+WINC shot yellow-tools 1028x751 top: #000000:90% #001f1f:2% #ffff00:2%
+WINC audit yellow-tools texts=126 below=3 worst: "icon" 000000/000000=1.00 @895,101 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "פרק ב" 000000/000000=1.00 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener] | "ניווט" 000000/001f1f=1.22 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget]
+WINC shot yellow-plugins 1028x751 top: #000000:91% #001f1f:2% #dddd00:2%
+WINC audit yellow-plugins texts=110 below=3 worst: "icon" 000000/000000=1.00 @895,101 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "פרק ב" 000000/000000=1.00 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener] | "ניווט" 000000/001f1f=1.22 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget]
+WINC shot offagain-toc 1028x751 top: #fff8f4:68% #f3e6da:19% #201b13:2%
+WINC done
+02:59 +1: (tearDownAll)
+Warning: integration_test plugin was not detected.
+
+If you're running the tests with `flutter drive`, please make sure your tests
+are in the `integration_test/` directory of your package and use
+`flutter test $path_to_test` to run it instead.
+
+If you're running the tests with Android instrumentation or XCTest, this means
+that you are not capturing test results properly! See the following link for
+how to set up the integration_test plugin:
+
+https://docs.flutter.dev/testing/integration-tests
+
+02:59 +2: All tests passed!
+All tests passed.
