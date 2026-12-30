@@ -14,3 +14,10 @@ done so far (99-U7):
 - fix 3 done (7bfec478f): PluginTabClosures.readLatestSeqSync (sync read of plugin_tab_closure); WorkspaceRepository.replaceWorkspaces + new addRestoredWorkspaces stamp inside the write step; backup merge import uses it; stampRestored removed. Tests: 2 new in plugin_tab_closures_workspace_test (merge import paused write + disable -> tab kept; fails with v3 order).
 - closure suite running (test/plugins test/tools test/workspaces backup_service_test tools_management_panel_test): log /tmp/cl.log
 next: fix 1 (approval re-check in pluginTabsToClose / DisablePluginRequested carries approved map; prune skips tabs with unapproved unsaved edits), then 4 (closed windows), 5 (drag), per NOTES-close7883e.md
+heartbeat: 2026-12-30T23:41:36Z
+wip: wip/fix-close7883e-r2 2b945722d
+done so far (added):
+- fix 1 (b47c31d45): PluginUnsavedChangesRegistry.markShownForClosing / mayCloseForPluginClosure; openPluginTabsNote marks what it shows; hasUnshownPluginEdits re-check right before bloc.add in all 4 confirm paths (re-asks); TabsBloc._onPrunePluginTabs keeps panes with unshown edits. Tests: test/tools/plugin_tabs_unapproved_edits_test.dart (3), plugin_open_tabs_warning_test (1, re-ask).
+- 3 failing tests of the WIP's fix 2 adapted (permission_revoke: assert repo got recordTabClosure; uninstall_race: real DB journal, table cleared + ensureLoaded in setUp)
+running: suite test/plugins test/tools test/workspaces backup_service tools_management_panel test/tabs -> /tmp/cl2.log
+next: check suite; then fix 4 (closed windows: WindowSession watermark or prune ViewWindowOpener._closed + kept slots; count them in pluginTabsToClose), fix 5 (drag in flight), then split WIP into clean commits on fix/close-disabled-plugin-tabs-7883-v5, BODY with commit-point table (NOTES-close7883e.md)
