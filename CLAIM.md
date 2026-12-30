@@ -7,3 +7,5 @@ progress 2026-12-30T04:03:09Z: flutter 3.50.1 + v44 db ready; own set /root/qa (
 next: cmpstrict + order compare + cap growth check
 progress 2026-12-30T04:23:37Z: FOUND (1) hasExactAlias flipped by unitAlias rows -> dev order broken + 2 dev rows lost ('שות תשובה יב'); (2) 108 rows uncapped ('ראש תשובה א'). fix 234c9a751 on wip/qa-ref8486c (tests 22e5d429c). running own set + both.txt on new head
 next: cmp, then push to fix/find-ref-responsa-siman-8486, related tests, prbody
+progress 2026-12-30T04:39:00Z: 3rd finding: generic acronym 'שות' (7 books in v44) -> 13 bad rows on own set; fix 93aae7dab (tests 0572a8bcd). wip/qa-ref8486c @ 93aae7dab. dev results identical to author's both_dev2 (0 diffs). running own+both on 93aae7dab (/root/qa/run2.sh)
+next: cmpstrict both sets, related tests branch vs dev, push branch, prbody
