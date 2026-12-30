@@ -13,3 +13,4 @@ progress 2026-12-30T10:26:35Z:
 next: try Semantics(container:true) per tile vs lazy flatten; failing count test; fix branch fix/alt-toc-semantics-5994
 progress 0.000000Tprogress 2026-12-30T10:41:05Z: fix branch fix/alt-toc-lazy-semantics-5994 (test 509ded2d3, fix 914665d35); running flutter test -j 2 test/text_book on branch and base (worktree ../base). next: suite counts, patched-SDK numbers after fix, merge-tree, prbody
 progress 2026-12-30T11:05:10Z: branch head 17c3d637d, 5 commits; post-fix measurements done (scroll 32 vs 5379; tiles 16 vs 1001). next: suite counts, prbody
+heartbeat 2026-12-30T11:12:43Z: final suites running (branch head 17c3d637d vs base); BODY/VERDICT/TABLE drafted in container, next: push prbody/sem5994-fix
