@@ -219,3 +219,21 @@ Read prbody/dl8508-fix fully. After part-000 (1.99 GB) the ranges are joined and
 passed before? Then the smallest change: pass them on, show the existing wording of a verification step if there is one (new text only if there is none, through the catalog),
 clear the frozen time estimate. Same place for the update path if it has the same gap. Failing test first (events emitted during verification). Files changed by our open PRs
 #8485 / #8510 (empty_library_assets.dart is a new part file there): base = upstream/dev, report the conflict with 8510. Body line: "Refs #8508" (not proven to be the report).
+
+## text8422: #8422, the reporter answered (30.12 05:03Z): "it was mine, and it was the TEXT DISPLAY button" (תצוגת הטקסט), not continuous reading
+Books: Ritva, Shaf, Meiri, Beit Meir, Kovetz Shitot Kamai; Windows, 0.9.98+99803, library 44, build of the reader toolbar. Read notes/in/8422.md and what scout29 found.
+When is the "תצוגת הטקסט" button of the reader toolbar not shown: per book type, per width (goes to the overflow menu?), per toolbar settings, after a side panel is open, after
+a restored tab? Reproduce with the real toolbar at normal widths and with these books. Changed in git log lately (toolbar actions, ToolbarActionId)? Regression -> failing test +
+smallest fix. If it is hidden on purpose or moved to the menu: say where it is now and stop. No comment on the issue.
+
+## readerlinks30: the whole reader is rebuilt twice for every window of links while scrolling
+Found by topbar30 (read prbody/topbar30-fix:VERDICT.md, option א). shouldRebuildReader (text_book_screen.dart:987) lets linksLoading / links / awaitingInitialLinks / contentVersion
+through. Who below really needs each field (simple_text_viewer.dart:2904 reads state.linksLoading; files with open PRs of others: only new hunks)? Give that widget its own narrow
+BlocSelector and filter the field out of shouldRebuildReader. Nothing visible may change: link underlines, commentary panel, loading marks, page shape, PDF. Measure in the app
+(profile build, weak cgroup): rebuild count of the reader per 40 wheel steps and longest frame, before/after, 6 samples. Gain < 10% of UI time of the scroll: report only.
+Branch perf/reader-links-3012, base upstream/dev, failing count test first.
+
+## dlverify30shots: real shots for dlverify30
+Branch fix/download-verify-progress-3012 @ be97821a7 vs upstream/dev bcaafd11b, real app on Xvfb, Hebrew, empty library, local HTTP server like in prbody/dl8508-fix (first part
+> 64 MB; make the verification long enough to shoot, e.g. a big part + a weak cgroup). Before: bar stands, frozen time. After: "מאמת את הקובץ…" with a time that goes down.
+Push to qa-shots/dlverify30-real, prove the texts from the widget log, never open an image. Result prbody/dlverify30shots-fix.
