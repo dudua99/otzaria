@@ -17,3 +17,8 @@ heartbeat: 2026-12-30T10:29:02Z
 heartbeat: 2026-12-30T10:50:35Z
 - Linux plain done: minimised 600 s = 0 frames (lifecycle hidden); recurring: sqlite_memory_release retry 2 s x297 (while indexing busy), session snapshot 3 s x200 (rewrites last_context.json each time while indexing), report flush 5 min
 - Linux ticker run + Windows run in progress
+heartbeat: 2026-12-30T11:06:56Z
+- FOUND (Windows job 1, deleted branch): minimise = lifecycle inactive (never hidden), view stays 1008x711, one Ticker = ~63 fps while minimised, CPU 317 s / 600 s (53% core) vs visible 0.56 s/60 s. Cause: window_manager returns 0 on WM_SIZE SIZE_MINIMIZED (fe6ee34 upstream), engine never sees the view hidden.
+wip: wip/fix-min30 223e606c1 (test 6b27c2140 + runner fix 223e606c1: ProcessExternalWindowMessage for the view on WM_SIZE min/restore/max + WM_SHOWWINDOW)
+- Windows job 2 running: tmp/min30-1798628804 (integration test fix vs dev + counters after fix)
+next: read job 2 log, then related tests/analyze, BODY/VERDICT/TABLE, delete tmp branch
