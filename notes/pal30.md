@@ -178,3 +178,17 @@ LESSON: a widget test that sets 0x0 by hand proves nothing about Windows. Measur
 ## Y-PLONI 14:30Z — "זיהויי שווא / פספוס" (8481 8466 8459 8511) + 8507: answered 14:37Z
 - 8481: measured on all 8,068,680 lines of v44. 0 false positives. Two misses in the shared `AppFonts` rule (also in the book today): a font counts as supporting if it maps ANY taam (34 of 88 Hebrew Windows faces lack only U+05A2; 368 lines in 14 books), and meteg / sof pasuq / paseq (missing in Rubik) are not in the pattern (41,855 / 1,776 / 42 lines without taamim). Asked whether to open a separate PR → WAIT-MAINT, no code before an answer.
 - 8507: link-target reports always go to Otzaria by contract, also for Sefaria books. Asked whether to open an issue → WAIT-MAINT.
+
+## seg8506 (30.12, maintainer comment on our open PR #8506, issue #8493)
+Nathaniel, about the "after" picture: "it looks like two unrelated rows". He is right: `_buildTwoRows` in `lib/widgets/controls/segmented_control.dart` draws two separate SegmentedButtons with an 8 px gap.
+Continue the PR branch fix/segmented-label-word-break-8493 @ 7e1782bed on a NEW branch fix/segmented-label-word-break-8493b, rebased on the latest upstream/dev.
+1. First prefer ONE row: the segment padding is 12 on each side, so at the default panel width (318) the word "קטגוריה" (48.8) misses by about one pixel. Before going to two rows, measure the row with the tighter padding (8 = AppTokens.spaceSM) and use it if no word breaks. The padding that is drawn and the padding that is measured must be the same function. Verify the real numbers, do not trust mine.
+2. Where two rows are still needed, they must read as ONE control: no gap, one outer frame with a shared line between the rows, rounded only at the outer corners. Prefer the simplest code; no new setting, no new public option if it can be avoided.
+3. All users of twoRowsWhenClipped (settings_card, search_dialog, search_results_export, error_report_dialog): keyboard arrows, Tab order, selected frame ("white" theme), touch targets, RTL corners, text scale 1.0/1.15/1.3/2.0, dark theme.
+4. Tests: default width stays in ONE row without a broken word; narrow width = joined rows. Keep the 15 existing tests. Goldens only if they really change: say which.
+5. Real app pictures of the same panel, before (dev) / after, at 350 and at a narrow width with two rows; pushed to qa-shots/seg8506-real. BODY.md = full new PR body.
+
+## re8446 (30.12, our open PR #8446, approved for testing, conflicts since dev 283ae3762 = #8157 and maybe #8079)
+Branch fix/close-disabled-plugin-tabs-7883-v3 @ c615c61a5d90abd1b5f84f9eb1aa8984c38852fe. Conflicts: lib/tools/open_tool_tab.dart, test/plugins/bloc/plugin_system_bloc_correction_drafts_test.dart, test/plugins/bloc/plugin_system_bloc_uninstall_notifications_test.dart.
+Rebase on the latest upstream/dev into a NEW branch fix/close-disabled-plugin-tabs-7883-v4 (do not push to -v3). Read #8157 first: it adds a bulk removal of unused plugins. The point of #8446 is that EVERY explicit disable / removal writes to the journal and closes the tabs, with the warning; so the new bulk removal must go through it too (test first: it fails before). Nothing of #8157 may be lost.
+Tests: everything under test/plugins, test/tools, test/workspaces, test/settings/panels and test/settings/services, branch against dev. BODY.md = the full PR body, updated (keep "Fixes #7883"), with one paragraph about the bulk removal.
