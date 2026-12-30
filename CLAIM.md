@@ -8,3 +8,4 @@ done so far:
 - guard test simple_text_viewer_menu_entries_test 'commentators of the paragraph show the links loading state' (passes on dev)
 - note: flutter test needs apt libgtk-3-dev + rustup 1.99.0 (super_native_extensions native build)
 next: fix reader_build_policy.dart (ignore linksLoading/awaitingInitialLinks) + simple_text_viewer menu reads live linksLoading; then related tests vs dev, app measurement
+heartbeat: 2026-12-30T06:11:30Z running related tests (test/text_book + importers) on branch and base with flutter test -j 1
