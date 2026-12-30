@@ -849,8 +849,8 @@ void main() {
     await tester.tap(find.text('מחק'));
     await tester.pumpAndSettle();
 
-    expect(find.text('למחוק את התוספים?'), findsOneWidget);
-    // תוסף אחד שנבחר — האזהרה נוקבת בשמו, כמו בהשבתה.
+    // תוסף אחד שנבחר — הכותרת ביחיד (#8157), והאזהרה נוקבת בשמו, כמו בהשבתה.
+    expect(find.text('למחוק את התוסף?'), findsOneWidget);
     expect(
       find.textContaining(
         'שים לב: נמצאו כרטיסיות פתוחות של התוסף "תוסף-A". הן ייסגרו.',
