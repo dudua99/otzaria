@@ -125,6 +125,7 @@ void main() {
   Future<_TestTextBookBloc> pumpSidebar(
     WidgetTester tester, {
     int visibleLine = 1,
+    bool rtl = false,
   }) async {
     final book = TextBook(
       title: SeforimFixtureIds.bereshitTitle,
@@ -145,13 +146,16 @@ void main() {
         home: Scaffold(
           body: BlocProvider<TextBookBloc>.value(
             value: bloc,
-            child: SizedBox(
-              width: 400,
-              height: 800,
-              child: AltTocSidebarView(
-                book: book,
-                closeLeftPaneCallback: () {},
-                lines: lines,
+            child: Directionality(
+              textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+              child: SizedBox(
+                width: 400,
+                height: 800,
+                child: AltTocSidebarView(
+                  book: book,
+                  closeLeftPaneCallback: () {},
+                  lines: lines,
+                ),
               ),
             ),
           ),
@@ -235,6 +239,62 @@ void main() {
     expectSelectedVisible(tester, 'סעיף 1-999');
     // ignore: avoid_print
     print('QA built tiles with one root of 1000: ${find.byType(NavTreeTile, skipOffstage: false).evaluate().length}');
+  });
+
+  void expectCentred(WidgetTester tester, String text) {
+    final tile = find.ancestor(of: find.text(text), matching: find.byType(NavTreeTile));
+    final rect = tester.getRect(tile);
+    final list = tester.getRect(find.byType(ListView));
+    // ignore: avoid_print
+    print('QA centre $text: tile ${rect.center.dy} list ${list.center.dy}');
+    expect((rect.center.dy - list.center.dy).abs(), lessThan(rect.height));
+  }
+
+  for (final rtl in [false, true]) {
+    testWidgets('QA: far heading is centred, no frame left at rest (rtl $rtl)', (tester) async {
+      await tester.runAsync(() => setUpDb(targetRoot: 699));
+      final bloc = await pumpSidebar(tester, rtl: rtl);
+      expect(tester.binding.hasScheduledFrame, isFalse);
+      await moveTo(tester, bloc, 2);
+      expectSelectedVisible(tester, 'סימן 700');
+      expectCentred(tester, 'סימן 700');
+      expect(tester.binding.hasScheduledFrame, isFalse);
+      await tester.pump(const Duration(seconds: 2));
+      expect(tester.binding.hasScheduledFrame, isFalse);
+    });
+  }
+
+  testWidgets('QA: expand all, then a far child is centred and few rows are built', (tester) async {
+    await tester.runAsync(() => setUpDb(roots: 300, kids: 3, targetRoot: 250, targetKid: 2));
+    final bloc = await pumpSidebar(tester);
+    await tester.tap(find.byTooltip('הרחב הכל'));
+    await tester.pumpAndSettle();
+    expect(find.text('סעיף 1-1'), findsOneWidget);
+    final built = find.byType(NavTreeTile, skipOffstage: false).evaluate().length;
+    // ignore: avoid_print
+    print('QA built after expand all (300x3): $built');
+    expect(built, lessThan(80));
+    await moveTo(tester, bloc, 2);
+    expectSelectedVisible(tester, 'סעיף 251-3');
+    expectCentred(tester, 'סעיף 251-3');
+    expect(tester.binding.hasScheduledFrame, isFalse);
+  });
+
+  testWidgets('QA: heading search finds a far heading and clearing returns the lazy list', (tester) async {
+    await tester.runAsync(() => setUpDb(targetRoot: 10));
+    await pumpSidebar(tester);
+    final field = find.byType(TextField);
+    // ignore: avoid_print
+    print('QA text fields: ${field.evaluate().length}');
+    await tester.enterText(field.first, 'סימן 999');
+    await tester.pumpAndSettle();
+    // ignore: avoid_print
+    print('QA search hits: ${find.text('סימן 999').evaluate().length}');
+    expect(find.text('סימן 999'), findsWidgets);
+    await tester.enterText(field.first, '');
+    await tester.pumpAndSettle();
+    expect(find.text('סימן 1'), findsOneWidget);
+    expect(find.byType(NavTreeTile, skipOffstage: false).evaluate().length, lessThan(60));
   });
 }
 
