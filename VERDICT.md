@@ -1,0 +1,3 @@
+NOT READY
+ALREADY FIXED: e34af27504 PR #8213 (engine switch to otzaria_search / SeforimSearchEngine, now v0.3.5 a4748615 on dev bcaafd11b). Full index build of library v44 on dev: anon peak 0.92 GB for the whole test process (0.67 GB above its start), 7.5 min; 0.9.98.3's engine (otzaria_search_engine 7.0.1) used a 300 MB writer heap + 4 book workers x 96 MB buffers. No app-side memory knob left: economy changes only CPU priority (measured: same peak), and the peak is in the engine's merge, after the app's writer is closed. No code change. Open PRs for #8521 not checked (api.github.com refused for Otzaria/otzaria here).
+worker: 99-U7, measurements on wip/fix-idxmem8521 @ 42b71febfb (test/idxmem, tool/idxmem)

@@ -1,0 +1,5 @@
+run	cores	economy	books	total_s	writing_s	merge_s	anon_start_MB	anon_end_of_writing_MB	anon_peak_MB	file_mapped_peak_MB	VmHWM_MB
+dev bcaafd11b normal	4	no	8372	448	330	118	246	631	900	2380	3280
+dev bcaafd11b economy	4	yes	8372	781	672	109	247	597	937	2381	3279
+dev bcaafd11b normal	2 (taskset)	no	8372	445	337	108	246	612	880	2370	3250
+0.9.98.3 report (Windows, whole app)	?	?	library 45	933 (whole indexing run, with PDF)	-	-	-	-	private 4376	-	working set 1973
