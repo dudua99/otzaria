@@ -1,0 +1,71 @@
+file:line	widget	options	twoRows	maxLines	expand	labels
+lib/app_report/view/app_report_dialog.dart:460	AppSegmentedControl	1	False	1	True	$context.settingsText(appReportTypeLabel(type))
+lib/app_report/view/crash_prompt_dialog.dart:362	AppSegmentedControl	3	False	1	True	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/attached_libraries/view/attached_libraries_panel.dart:721	AppSegmentedControl	2	False	2	False	$placement.separateLabel | $placement.mergeLabel
+lib/personal_notes/widgets/note_location_editor.dart:80	AppSegmentedControl	3	False	1	True	מילים | שורות | כל הספר
+lib/personal_notes/widgets/personal_note_link_dialog.dart:191	AppSegmentedControl	3	False	1	True	הדבקת קישור | קישור להערה | קישור לספר
+lib/personal_notes/widgets/personal_notes_export_dialog.dart:214	AppSegmentedControl	1	False	1	True	$_labelForMode(mode))
+lib/search/view/search_dialog.dart:2045	AppSegmentedControl	1	True	1	True	$context.settingsText(choice.label)
+lib/search/view/search_results_export.dart:460	AppSegmentedControl	2	True	1	True	$context.settingsText( | $context.settingsText(
+lib/settings/dialogs/books_list_dialog.dart:148	AppSegmentedControl	2	False	1	True	$context.settingsText( | $context.settingsText(
+lib/settings/dialogs/hidden_books_picker_dialog.dart:187	AppSegmentedControl	2	False	1	True	$context.settingsText( | $context.settingsText(
+lib/settings/panels/app_reports_panel.dart:84	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/panels/app_reports_panel.dart:648	AppSegmentedControl	1	False	1	True	$widget.typeLabel(type))
+lib/settings/panels/calendar_settings_panel.dart:172	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/panels/calendar_settings_panel.dart:284	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/panels/custom_folders_panel.dart:521	AppSegmentedControl	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/panels/plugin_reports_panel.dart:465	AppSegmentedControl	1	False	1	True	$widget.typeLabel(type))
+lib/settings/panels/semantic_data_panel.dart:92	SettingsSegmentedTile	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/panels/semantic_data_panel.dart:330	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/panels/tikkun_korim_settings_panel.dart:111	SettingsSegmentedTile	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/panels/tikkun_korim_settings_panel.dart:133	SettingsSegmentedTile	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/panels/tikkun_korim_settings_panel.dart:152	SettingsSegmentedTile	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/shortcuts/dynamic_shortcut_dialog.dart:134	SettingsSegmentedTile	3	False	1	False	$t( | $t( | $t(
+lib/settings/shortcuts/dynamic_shortcut_dialog.dart:154	SettingsSegmentedTile	2	False	1	False	$t( | $t(
+lib/settings/shortcuts/dynamic_shortcut_dialog.dart:168	SettingsSegmentedTile	?	False	1	False	
+lib/settings/shortcuts/dynamic_shortcut_dialog.dart:176	SettingsSegmentedTile	4	False	1	False	$t( | $t( | $t( | $t(
+lib/settings/shortcuts/dynamic_shortcut_dialog.dart:196	SettingsSegmentedTile	?	False	1	False	
+lib/settings/shortcuts/dynamic_shortcut_dialog.dart:243	SettingsSegmentedTile	3	False	1	False	$t( | $t( | $t(
+lib/settings/shortcuts/dynamic_shortcut_dialog.dart:263	SettingsSegmentedTile	?	False	1	False	
+lib/settings/tabs/design_settings_tab.dart:221	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/tabs/design_settings_tab.dart:295	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/tabs/design_settings_tab.dart:354	SettingsSegmentedTile	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/tabs/library_settings_tab.dart:716	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/tabs/library_settings_tab.dart:756	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/tabs/system_settings_tab.dart:700	SettingsSegmentedTile	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/tabs/system_settings_tab.dart:757	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/tabs/system_settings_tab.dart:1462	SettingsSegmentedTile	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/tabs/text_display_settings_section.dart:306	SettingsSegmentedTile	2	False	1	False	$t( | $t(
+lib/settings/tabs/text_display_settings_section.dart:319	SettingsSegmentedTile	2	False	1	False	$t( | $t(
+lib/settings/tabs/text_display_settings_section.dart:329	SettingsSegmentedTile	2	False	1	False	$t( | $t(
+lib/settings/tabs/text_display_settings_section.dart:339	SettingsSegmentedTile	3	False	1	False	$t( | $t( | $t(
+lib/settings/tabs/text_settings_tab.dart:411	SettingsSegmentedTile	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/tabs/text_settings_tab.dart:475	SettingsSegmentedTile	3	False	1	False	$context.settingsText( | $context.settingsText( | $context.settingsText(
+lib/settings/widgets/download_network_settings_tile.dart:19	SettingsSegmentedTile	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/settings/widgets/settings_card.dart:297	SettingsSegmentedTile	?	False	1	False	
+lib/settings/widgets/settings_card.dart:917	SettingsSegmentedTile	?	False	1	False	
+lib/settings/widgets/settings_card.dart:1052	AppSegmentedControl	?	False	1	False	
+lib/text_book/view/error_report_dialog.dart:1770	AppSegmentedControl	3	True	1	True	$context.settingsText(LinkProblem.notALink.label) | $context.settingsText(LinkProblem.wrongTarget.label) | $context.settingsText(LinkProblem.correctTarget.label)
+lib/text_book/view/page_shape/page_shape_settings_panel.dart:625	SettingsSegmentedTile	3	False	1	False	ספר זה | שולחן עבודה זה | גלובלי
+lib/text_book/view/page_shape/page_shape_settings_panel.dart:677	SettingsSegmentedTile	?	False	1	False	
+lib/text_book/view/text_book_export_dialog.dart:86	SettingsSegmentedTile	2	False	1	False	ככתבם | בכינוי
+lib/text_book/view/text_correction_editor.dart:618	AppSegmentedControl	2	False	1	False	$context.settingsText( | $context.settingsText(
+lib/text_book/view/text_correction_editor.dart:689	AppSegmentedControl	2	False	1	True	$context.settingsText( | $context.settingsText(
+lib/text_display/view/text_display_profile_editor.dart:423	SettingsSegmentedTile	?	False	1	False	
+lib/tools/aramaic_dictionary/aramaic_dictionary_screen.dart:324	AppSegmentedControl	2	False	1	False	ארמית לעברית | עברית לארמית
+lib/tools/calendar/dialogs/calendar_event_dialog.dart:1201	SettingsSegmentedTile	2	False	1	False	אדר א׳ | אדר ב׳
+lib/tools/calendar/dialogs/calendar_print_dialog.dart:121	AppSegmentedControl	1	False	1	True	$view.singular)
+lib/tools/calendar/widgets/calendar_events_panel.dart:164	AppSegmentedControl	3	False	1	False	יום | קרובים | הכל
+lib/tools/calendar/widgets/calendar_top_bar.dart:452	AppSegmentedControl	2	False	1	True	לוח עברי | לוח לועזי
+lib/tools/calendar/widgets/calendar_top_bar.dart:894	AppSegmentedControl	2	False	1	False	שבוע | חודש
+lib/tools/shamor_zachor/screens/shamor_zachor_main_screen.dart:239	AppSegmentedControl	2	False	1	False	בתהליך | הושלם
+lib/tools/shamor_zachor/screens/shamor_zachor_main_screen.dart:266	AppSegmentedControl	1	False	1	False	הכל
+lib/tools/shamor_zachor/widgets/mark_range_dialog.dart:132	AppSegmentedControl	2	False	1	True	סמן | בטל סימון
+lib/tools/tikkun_korim/export/tikkun_export_dialog.dart:223	AppSegmentedControl	?	False	1	True	
+lib/tools/tikkun_korim/export/tikkun_export_dialog.dart:249	AppSegmentedControl	2	False	1	True	עמודים מקוריים | זרימה רציפה
+lib/tools/tikkun_korim/export/tikkun_export_dialog.dart:267	AppSegmentedControl	3	False	1	True	שני הטורים | סת"ם בלבד | מנוקד בלבד
+lib/tools/tikkun_korim/view/widgets/tikkun_settings_panel.dart:127	SettingsSegmentedTile	2	False	1	False	סת"ם בימין | ניקוד בימין
+lib/tools/tikkun_korim/view/widgets/tikkun_settings_panel.dart:169	SettingsSegmentedTile	2	False	1	False	פרשת השבוע | מיקום אחרון
+lib/tools/tikkun_korim/view/widgets/tikkun_settings_panel.dart:180	SettingsSegmentedTile	2	False	1	False	אשכנז | ספרדי
+lib/tools/tikkun_korim/view/widgets/tikkun_settings_panel.dart:190	SettingsSegmentedTile	2	False	1	False	ארץ ישראל | חוץ לארץ
+lib/tools/tikkun_korim/view/widgets/tikkun_settings_panel.dart:200	SettingsSegmentedTile	3	False	1	False	משולב | טעם עליון | טעם תחתון
