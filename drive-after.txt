@@ -1,0 +1,111 @@
+Building Windows application...                                   348.6s
+√ Built build\windows\x64\runner\Debug\otzaria.exe
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:54877/rjCrU3jO3H8=/
+VMServiceFlutterDriver: Isolate found with number: 2411993059741003
+VMServiceFlutterDriver: Isolate 2411993059741003 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+00:00 +0: re8564 selected rows
+VMServiceFlutterDriver: Connected to Flutter application.
+WINC label=after sys(start)=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 flag=false
+Setting PdfrxEntryFunctions instance: Instance of '_CooperativePdfiumPreloadGate'
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Initialized connection types cache: {COMMENTARY: 1, SUPER_COMMENTARY: 2, TARGUM: 3, REFERENCE: 4, SOURCE: 5, MIDRASH: 6, QUOTATION: 7, MESORAT_HASHAS: 8, EIN_MISHPAT: 9, DIBUR_HAMATCHIL: 10, PARSHANUT: 11, MISHNAH_IN_TALMUD: 12, RELATED: 13, OTHER: 14, LINKER: 15, SIFREI_MITZVOT: 16, ESSAY: 17, ALLUSION: 18, LITURGY: 19, ELUCIDATION: 20, EXPLICATION: 21, LAW: 22, SUMMARY: 23, FOOTNOTES: 24}
+Pdfrx cache directory set to: C:\Users\RUNNER~1\AppData\Local\Temp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+WINC app up=true
+⏱️ Metadata + providers init: 29ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+⏱️ Transaction (books+categories): 413ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+[BooksCache] Loaded 8372 books into shared cache
+⏱️ Category tree build: 168ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 828ms
+WINC books=8372
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+Library version from schema_meta: 44
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at D:\winc\data\databases\cache.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+INFO: BackgroundSyncInitializer: Scheduling background sync in 2 seconds...
+INFO: BackgroundSyncInitializer: Background file sync skipped because offline mode is active or software and book updates are disabled
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+WINC state off flag=false sys=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000
+WINC toc selected tiles=0
+WINC shot off-toc 1028x751 top: #fff8f4:76% #f3e6da:13% #201b13:3%
+WINC audit off-toc texts=78 below=2 worst: "icon" 978f87/f3e6da=2.61 | "icon" 978f87/f3e6da=2.61
+WINC shot off-library 1028x751 top: #ddd7d3:40% #fff8f4:25% #f6ede5:8%
+WINC audit off-library texts=165 below=2 worst: "icon" 938b83/ede0d4=2.59 | "icon" 938b83/ede0d4=2.59
+📚 [UserBooksDB] Opening user_books.db at D:\winc\data\databases\user_books.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+WINC shot off-findref 1028x751 top: #ddd7d3:40% #fff8f4:22% #f6ede5:8%
+WINC audit off-findref texts=120 below=2 worst: "icon" 938b83/ede0d4=2.59 | "icon" 938b83/ede0d4=2.59
+WINC shot off-tools 1028x751 top: #ddd7d3:40% #f6ede5:31% #f3e6da:7%
+WINC audit off-tools texts=118 below=2 worst: "icon" 938b83/ede0d4=2.59 | "icon" 938b83/ede0d4=2.59
+WINC shot off-plugins 1028x751 top: #ddd7d3:40% #f6ede5:27% #f3e6da:7%
+WINC audit off-plugins texts=94 below=2 worst: "icon" 938b83/ede0d4=2.59 | "icon" 938b83/ede0d4=2.59
+WINC set "High Contrast #2" flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32
+WINC state nightsky flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32
+WINC toc selected tiles=0
+WINC shot nightsky-toc 1028x751 top: #000000:90% #ffffff:3% #bcbcbc:1%
+WINC audit nightsky-toc texts=78 below=1 worst: "icon" 2b2b2b/000000=1.48
+WINC shot nightsky-library 1028x751 top: #000000:89% #d6b4fd:3% #0f0f1f:2%
+WINC audit nightsky-library texts=165 below=1 worst: "icon" 2b2b2b/000000=1.48
+WINC shot nightsky-findref 1028x751 top: #000000:88% #d6b4fd:4% #0f0f1f:2%
+WINC audit nightsky-findref texts=120 below=2 worst: "icon" 2b2b2b/2c2c3a=1.03 | "icon" 2b2b2b/000000=1.48
+WINC shot nightsky-tools 1028x751 top: #000000:92% #0f0f1f:2% #d6b4fd:1%
+WINC audit nightsky-tools texts=118 below=1 worst: "icon" 2b2b2b/000000=1.48
+WINC shot nightsky-plugins 1028x751 top: #000000:93% #0f0f1f:2% #dddddd:1%
+WINC audit nightsky-plugins texts=94 below=1 worst: "icon" 2b2b2b/000000=1.48
+WINC yellow-on-black ret=1
+WINC state yellow flag=true sys=000000/ffff00/00ffff/00c000/ffff00/000000/000000/ffff00
+WINC toc selected tiles=0
+WINC shot yellow-toc 1028x751 top: #000000:91% #ffff00:3% #bcbc00:1%
+WINC audit yellow-toc texts=78 below=1 worst: "icon" 000000/000000=1.00
+WINC shot yellow-library 1028x751 top: #000000:89% #ffff00:3% #001f1f:2%
+WINC audit yellow-library texts=165 below=1 worst: "icon" 000000/000000=1.00
+WINC shot yellow-findref 1028x751 top: #000000:88% #ffff00:5% #001f1f:2%
+WINC audit yellow-findref texts=120 below=2 worst: "icon" 000000/000000=1.00 | "icon" 000000/1f3a1b=1.68
+WINC shot yellow-tools 1028x751 top: #000000:92% #001f1f:2% #ffff00:2%
+WINC audit yellow-tools texts=118 below=1 worst: "icon" 000000/000000=1.00
+WINC shot yellow-plugins 1028x751 top: #000000:93% #001f1f:2% #dddd00:1%
+WINC audit yellow-plugins texts=94 below=1 worst: "icon" 000000/000000=1.00
+WINC shot offagain-toc 1028x751 top: #fff8f4:76% #f3e6da:13% #201b13:3%
+WINC done
+02:23 +1: (tearDownAll)
+Warning: integration_test plugin was not detected.
+
+If you're running the tests with `flutter drive`, please make sure your tests
+are in the `integration_test/` directory of your package and use
+`flutter test $path_to_test` to run it instead.
+
+If you're running the tests with Android instrumentation or XCTest, this means
+that you are not capturing test results properly! See the following link for
+how to set up the integration_test plugin:
+
+https://docs.flutter.dev/testing/integration-tests
+
+02:23 +2: All tests passed!
+All tests passed.
