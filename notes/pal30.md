@@ -55,3 +55,12 @@ Read the last status in the thread (28.11): 39 tasks done; partial: M01, M02, Q0
 Then do the ones that belong to otzaria and have a measured gain, one commit per task with before/after numbers, on perf/pdf5538-3012. Changes that belong to pdfrx: only a description, no pin to a personal fork.
 
 COORDINATOR 30.12: old engine PR opened: Y-PLONI/flutter, branch dudua99:fix/text-split-surrogate-pairs-3.47.9 (port of palmoni5/flutter#2). #8338 is closed by palmoni5/flutter#2 only after an engine release + releases.json update in otzaria.
+
+## regex8514
+Follow-up of hang8514 (read prbody/hang8514-fix BODY.md first). Proven: the UI isolate was inside a Dart `RegExp` match (irregexp bytecode INTERPRETER, so no compiled code) called from a microtask, 33 s, in a build equal to dev. The caller is unknown (18 app.so frames, no symbols available: the CI run is not reachable).
+Goal: find the RegExp by measuring, not by guessing.
+1. Ledger: every RegExp in lib/ and in our own packages (otzaria_*, packages/*) that can run on the main isolate after an `await` / in a `then` / microtask, on text whose size depends on a book, a page, a note, a clipboard or a query. TSV: file:line, pattern, input, max size, sync/async caller, main isolate yes/no.
+2. For every row that can be superlinear (nested quantifiers, `.*?` with a missing terminator, lookbehind, alternation over many terms, a scan restarted per match, building one huge alternation): run it on real library v44 text and on worst-case text, sizes n, 2n, 4n. Report the growth and the time. Remember that a loop of many cheap matches over a whole book also looks like this stack.
+3. Compare the async frame count and the order (InvokeClosure -> 18 Dart frames -> RegExp) with each candidate's call depth: this only ranks candidates, it does not prove.
+4. A candidate that takes >= 1 s on a realistic input on the main isolate is a bug of its own: failing test (time growth or match count, not wall clock) -> root fix -> branch fix/regex-main-isolate-8514 from upstream/dev. The PR body says "Refs #8514" and states openly that the link to the report is not proven.
+5. Nothing found: NOT READY + the ledger. Do not invent.
