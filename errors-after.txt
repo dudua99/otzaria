@@ -1,0 +1,24 @@
+=== FlutterError 2026-12-30T18:54:31.558950Z ===
+Version: 0.9.98+99803
+Exception: Null check operator used on a null value
+Library: Flutter test framework
+Context: running a test
+Information: wincontrast qa
+
+Stack:
+#0      KeyEventSimulator._findPhysicalKey (package:flutter_test/src/event_simulation.dart:692)
+#1      KeyEventSimulator.simulateKeyDownEvent (package:flutter_test/src/event_simulation.dart:762)
+#2      simulateKeyDownEvent (package:flutter_test/src/event_simulation.dart:894)
+#3      WidgetController.sendKeyEvent (package:flutter_test/src/controller.dart:2218)
+#4      main.<anonymous closure>.captureSet (file:///D:/a/otzaria/otzaria/integration_test/wincontrast_qa_probe_test.dart:422)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///D:/a/otzaria/otzaria/integration_test/wincontrast_qa_probe_test.dart:457)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723)
+<asynchronous suspension>
+
+

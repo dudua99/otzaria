@@ -1,0 +1,83 @@
+Building Windows application...                                   389.3s
+√ Built build\windows\x64\runner\Profile\otzaria.exe
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:59719/FhqXWa7u6HA=/
+VMServiceFlutterDriver: Isolate found with number: 1112350608939255
+VMServiceFlutterDriver: Isolate 1112350608939255 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+00:00 +0: wincontrast qa
+WINC label=after sys(start)=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 flag=false
+Setting PdfrxEntryFunctions instance: Instance of '_CooperativePdfiumPreloadGate'
+VMServiceFlutterDriver: Connected to Flutter application.
+Pdfrx cache directory set to: C:\Users\RUNNER~1\AppData\Local\Temp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 0ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+WINC app up=true
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+⏱️ Transaction (books+categories): 376ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 31ms
+[BooksCache] Loaded 8372 books into shared cache
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 440ms
+WINC books=8372
+Library version from schema_meta: 44
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at D:\winc\data\databases\cache.db
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📄 JSON content: {"activeCommentators":["רש\"י על בראשית","רמב\"ן על בראשית"]}
+✅ Saved per-book settings for: o__2__בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC off-step settings materialAppRebuilt=false
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC off-step reading materialAppRebuilt=false
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC off-step scroll materialAppRebuilt=false
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC off-step scroll-back materialAppRebuilt=false
+WINC off: MaterialApp rebuilds over 4 unrelated actions = 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC scroll-cost off frames=160 build p50=851us p90=1639us raster p50=995us p90=1892us
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC state off flag=false sys=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+WINC shot off-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC shot off-settings 1028x751 top: #f6ede5:49% #fff8f4:35% #f3e6da:6%
+PluginRuntimeDispatcher: Dispatching navigation.changed
+00:44 +1: (tearDownAll)
+Warning: integration_test plugin was not detected.
+
+If you're running the tests with `flutter drive`, please make sure your tests
+are in the `integration_test/` directory of your package and use
+`flutter test $path_to_test` to run it instead.
+
+If you're running the tests with Android instrumentation or XCTest, this means
+that you are not capturing test results properly! See the following link for
+how to set up the integration_test plugin:
+
+https://docs.flutter.dev/testing/integration-tests
+
+00:44 +2: All tests passed!
+All tests passed.
