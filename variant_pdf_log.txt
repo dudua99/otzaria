@@ -1,0 +1,63 @@
+lib=/root/.local/share/otzaria/books mode=profile
+connected isolates=[main, db_read_worker, find_ref_db_worker]
+launch rss=1175.4 MB (RssAnon:603908kB RssFile:589668kB) mainHeap=179.1 mainExt=0.0 allHeap=496.8 allExt=0.1 isolates=4
+launch at 16s
+before_cycles rss=1166.9 MB (RssAnon:595188kB RssFile:589668kB) mainHeap=181.6 mainExt=0.0 allHeap=728.9 allExt=1.1 isolates=4
+cycle_1 rss=1408.1 MB (RssAnon:838516kB RssFile:593328kB) mainHeap=182.2 mainExt=0.0 allHeap=643.4 allExt=0.1 isolates=5
+cycle_2 rss=1413.1 MB (RssAnon:843624kB RssFile:593328kB) mainHeap=181.9 mainExt=0.0 allHeap=661.2 allExt=0.1 isolates=5
+cycle_3 rss=1482.6 MB (RssAnon:914812kB RssFile:593328kB) mainHeap=182.0 mainExt=0.0 allHeap=664.4 allExt=0.1 isolates=5
+cycle_4 rss=1521.3 MB (RssAnon:954496kB RssFile:593328kB) mainHeap=187.6 mainExt=0.0 allHeap=662.0 allExt=0.1 isolates=5
+cycle_5 rss=1483.3 MB (RssAnon:915544kB RssFile:593328kB) mainHeap=172.4 mainExt=0.0 allHeap=665.2 allExt=0.1 isolates=5
+cycle_6 rss=1507.4 MB (RssAnon:940268kB RssFile:593328kB) mainHeap=187.6 mainExt=0.0 allHeap=662.0 allExt=0.1 isolates=5
+cycle_7 rss=1522.7 MB (RssAnon:955884kB RssFile:593328kB) mainHeap=182.1 mainExt=0.0 allHeap=662.7 allExt=0.1 isolates=5
+cycle_8 rss=1513.7 MB (RssAnon:946672kB RssFile:593328kB) mainHeap=182.4 mainExt=0.0 allHeap=665.9 allExt=0.1 isolates=5
+cycle_9 rss=1568.7 MB (RssAnon:1002956kB RssFile:593328kB) mainHeap=179.1 mainExt=0.0 allHeap=663.3 allExt=0.1 isolates=5
+cycle_10 rss=1551.5 MB (RssAnon:985344kB RssFile:593328kB) mainHeap=180.3 mainExt=0.0 allHeap=664.7 allExt=0.1 isolates=5
+classes (package:*) growing >=1 instance/cycle between cycle 1 and 10: 40
+  CYCLEGROW Breadcrumb@breadcrumb.dart cycle1=25 cycle10=100
+  CYCLEGROW TextStyle@text_style.dart cycle1=1081 cycle10=1116
+  CYCLEGROW PdfBookTab@pdf_tab.dart cycle1=2 cycle10=11
+  CYCLEGROW PdfBook@books.dart cycle1=3 cycle10=12
+  CYCLEGROW Bookmark@bookmark.dart cycle1=65 cycle10=74
+  CYCLEGROW BookOpenAttempt@recent_book_opens.dart cycle1=3 cycle10=12
+  CYCLEGROW IndexedSlot@framework.dart cycle1=385 cycle10=397
+  CYCLEGROW SemanticsConfiguration@semantics.dart cycle1=2570 cycle10=2655
+  CYCLEGROW AttributedString@semantics.dart cycle1=10921 cycle10=11271
+  CYCLEGROW Ticker@ticker.dart cycle1=184 cycle10=195
+  CYCLEGROW _SemanticsConfigurationProvider@object.dart cycle1=2175 cycle10=2245
+  CYCLEGROW _SemanticsParentData@object.dart cycle1=1482 cycle10=1540
+  CYCLEGROW LayerHandle@layer.dart cycle1=2417 cycle10=2493
+  CYCLEGROW _LayoutCacheStorage@box.dart cycle1=2170 cycle10=2240
+  CYCLEGROW BoxConstraints@box.dart cycle1=1120 cycle10=1150
+  CYCLEGROW _LinearTextScaler@text_scaler.dart cycle1=284 cycle10=296
+  CYCLEGROW TextPainter@text_painter.dart cycle1=368 cycle10=386
+  CYCLEGROW _CompressedNode@persistent_hash_map.dart cycle1=715 cycle10=755
+  CYCLEGROW _FullNode@persistent_hash_map.dart cycle1=554 cycle10=586
+  CYCLEGROW PersistentHashMap@persistent_hash_map.dart cycle1=579 cycle10=611
+  CYCLEGROW AnimationController@animation_controller.dart cycle1=221 cycle10=232
+  CYCLEGROW CurvedAnimation@animations.dart cycle1=206 cycle10=217
+  CYCLEGROW PdfViewerController@pdf_viewer.dart cycle1=2 cycle10=11
+  CYCLEGROW ParentData@object.dart cycle1=1454 cycle10=1498
+  CYCLEGROW BoxParentData@box.dart cycle1=328 cycle10=342
+  CYCLEGROW FlexParentData@flex.dart cycle1=223 cycle10=232
+  CYCLEGROW _RenderObjectSemantics@object.dart cycle1=2175 cycle10=2245
+  CYCLEGROW PdfLocationHistory@pdf_reading_location.dart cycle1=2 cycle10=11
+  CYCLEGROW ValueNotifier@listen.dart cycle1=149 cycle10=241
+  CYCLEGROW TextEditingController@editable_text.dart cycle1=6 cycle10=15
+  CYCLEGROW RenderSemanticsAnnotations@proxy_box.dart cycle1=449 cycle10=463
+  CYCLEGROW SemanticsProperties@semantics.dart cycle1=449 cycle10=463
+  CYCLEGROW StatefulElement@framework.dart cycle1=1042 cycle10=1076
+  CYCLEGROW StatelessElement@framework.dart cycle1=671 cycle10=704
+  CYCLEGROW InheritedElement@framework.dart cycle1=451 cycle10=479
+  CYCLEGROW MultiChildRenderObjectElement@framework.dart cycle1=209 cycle10=220
+  CYCLEGROW SingleChildRenderObjectElement@framework.dart cycle1=1869 cycle10=1926
+  CYCLEGROW Semantics@basic.dart cycle1=375 cycle10=389
+  CYCLEGROW HashedObserverList@observer_list.dart cycle1=252 cycle10=263
+  CYCLEGROW ObserverList@observer_list.dart cycle1=414 cycle10=433
+  RETAIN Breadcrumb@breadcrumb.dart (user global): Breadcrumb <- _List.113[113] <- ListQueue._table@4220832 <- Scope._breadcrumbs@2881235545 <- _StackItem.scope <- _List.0[0] <- ListQueue._table@4220832 <- Hub._stack@2871201102 <- FieldRef
+  RETAIN TextStyle@text_style.dart (user global): TextStyle <- TextSpan.style <- TextPainter._text@99105366 <- RenderParagraph._textPainter@218149678 <- RenderTransform._child@56266271 <- RenderPositionedBox._child@56266271 <- RenderConstrainedBox._child@56266271 <- RenderExcludeSemantics._child@56266271 <- RenderSemanticsAnnotations._child@56266271 <- RenderAnimatedOpacity._child@56266271 <- _Closure <- _Map{key} <- HashedObserverList._map@53023516 <- AnimationController._listeners@133091803 <- _AnimatedOpacityState.controller <- StatefulElement._state@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- StatefulElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _InheritedNotifierElement._child@69042623 <- StatefulElement._child@69042623 <- FocusNode._context@73042876 <- _GrowableList.1[1] <- _FocusTraversalGroupNode._children@73042876 <- _GrowableList.0[0] <- FocusNode._children@73042876 <- _GrowableList.0[0] <- _FocusTraversalGroupNode._children@73042876 <- _GrowableList.0[0] <- FocusNode._children@73042876 <- _FocusState._internalNode@761492240 <- StatefulElement._state@69042623
+  RETAIN PdfBookTab@pdf_tab.dart (user global): PdfBookTab <- _List.0[0] <- CompactLinkedIdentityHashSet <- TabThumbnailCache._live@2999012360 <- AppWindowKeys.tabThumbnails <- _WindowUiLifetime.keys <- _CreateInheritedProviderState._value@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- SingleChildStatelessElement._child@69042623 <- _NestedHookElement._child@69042623 <- _NestedElement._child@69042623 <- StatelessElement._child@69042623 <- Context.1[1] <- _Closure <- BlocProvider._create@1113394996 <- _NestedHookElement._wrappedChild@222485488 <- _List.11[11] <- _Set <- _NestedElement.nodes <- _NestedHook.owner <- _NestedHookElement._injectedChild@222485488 <- _InheritedProviderScopeElement._child@69042623 <- _List.1[1] <- _CompressedNode.keyValuePairs <- _List.31[31] <- _FullNode.descendants <- PersistentHashMap._root@681137193 <- StatefulElement._inheritedElements@69042623 <- _ShortcutsState._element@69042623 <- _Closure <- FocusNode.onKeyEvent <- _GrowableList.9[9] <- FocusNode._ancestors@73042876 <- _GrowableList.17[17] <- FocusScopeNode._children@73042876 <- _GrowableList.0[0] <- FocusScopeNode._focusedChildren@73042876 <- _GrowableList.1[1] <- FocusScopeNode._focusedChildren@73042876 <- _GrowableList.0[0]
+  RETAIN PdfBook@books.dart (user global): PdfBook <- PdfBookTab.book <- _ClosedTabEntry.tab <- _GrowableList.8[8] <- TabsBloc._recentlyClosedTabs@260402369 <- _CreateInheritedProviderState._value@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- _List.1[1] <- _CompressedNode.keyValuePairs <- _List.21[21] <- _FullNode.descendants <- PersistentHashMap._root@681137193 <- SingleChildStatefulElement._inheritedElements@69042623 <- _BlocListenerBaseState._element@69042623 <- Context.0[0] <- _Closure <- _BroadcastSubscription._onData@5048458 <- _BroadcastSubscription._previous@5048458 <- _BroadcastSubscription._previous@5048458 <- _BroadcastSubscription._previous@5048458 <- _BroadcastSubscription._previous@5048458 <- _BroadcastSubscription._previous@5048458 <- _BroadcastSubscription._previous@5048458 <- _ManagedUpdateHostState._settingsSubscription@3330224326 <- StatefulElement._state@69042623 <- _HashMapEntry.key <- _HashMapEntry.next <- _List.7[7] <- _HashMap._buckets@4220832 <- InheritedElement._dependents@69042623 <- _InheritedNotifierElement._child@69042623 <- _List.1[1] <- _CompressedNode.keyValuePairs <- _List.21[21] <- _CompressedNode.keyValuePairs <- PersistentHashMap._root@681137193 <- _NestedHookElement._inheritedElements@69042623 <- _List.7[7] <- _Set <- _NestedElement.nodes
+  RETAIN Bookmark@bookmark.dart (user global): Bookmark <- _GrowableList.73[73] <- HistoryLoaded.history <- HistoryBloc._state@270502097 <- _CreateInheritedProviderState._value@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- _List.9[9] <- _CompressedNode.keyValuePairs <- _List.18[18] <- _FullNode.descendants <- PersistentHashMap._root@681137193 <- InheritedElement._inheritedElements@69042623 <- InheritedElement._child@69042623 <- _HashSetEntry.key <- _List.1[1] <- _HashSet._buckets@4220832 <- StatelessElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- InheritedElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _InheritedNotifierElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- StatefulElement._child@69042623 <- _ActionsState._element@69042623 <- _Closure <- _GrowableList.0[0] <- ObserverList._list@53023516 <- CallbackAction._listeners@115441002 <- _Map{key} <- _InkResponseState._actionMap@134059085 <- _Closure
+after_clear_recently_closed rss=1555.9 MB (RssAnon:989836kB RssFile:593328kB) mainHeap=184.2 mainExt=0.0 allHeap=644.3 allExt=0.1 isolates=5
+finished at 191s
