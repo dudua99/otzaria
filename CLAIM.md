@@ -15,3 +15,4 @@ done so far:
 - dev under stress-ng --cpu 4: 20/20 pass (not reproduced); harsh (taskset -c 0 + stress-ng --cpu 4 --taskset 0): 2/2 pass on dev before stop (~2 min/run)
 - test/printing + test/find_ref on branch: 1854 passed, 6 skipped, 0 failed (-j 2)
 next: (1) a deterministic proof for printing on dev (e.g. slow real work inside runAsync window) or the harsh 20-run before/after: flaky30-data/harsh.sh <worktree> <out> 20; (2) analyze/format clean already; (3) BODY/VERDICT prbody/flaky30-fix (goes into the ONE test PR, Refs #5216 style)
+takeover: 2026-12-30T14:59:55Z from 089e057c0 by worker 99-U8 (new run)
