@@ -24,9 +24,9 @@ double timeIt(RegExp re, String s) {
 
 void main(List<String> args) {
   final regs = jsonDecode(File(args[0]).readAsStringSync()) as List;
-  final only = args.length > 1 ? int.parse(args[1]) : -1;
+  final from = int.parse(args[1]); final to = int.parse(args[2]);
   for (var idx = 0; idx < regs.length; idx++) {
-    if (only >= 0 && idx != only) continue;
+    if (idx < from || idx >= to) continue;
     final r = regs[idx] as Map;
     if (r['interp'] == true) continue;
     RegExp re;
