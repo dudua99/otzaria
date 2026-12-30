@@ -13,3 +13,8 @@ done so far:
 - env: setup_linux_probe_env.sh OK, stock Flutter 3.50.1 (3.47.9 too old), library v44 + index in ~/.cache/otzaria-real-library
 next: profile build running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/first_test.dart --cpu normal --runs 1 --warm 2 (tool files from origin/perf/action-probe-btn, not committed); then --only per action, 5 runs each
 heartbeat: 2026-12-30T04:04:43Z
+done so far:
+- profile build OK (stock Flutter 3.50.1). Smoke: find-ref cold content 612ms vs warm 537-640ms in the app = no first-use gap
+- text search NOT measurable: v44 prebuilt index is the old tantivy layout at index/ root; dev (since #8213) reads index/library -> "אינדקס החיפוש לא קיים"
+next: running /tmp/w/runall.sh = --only per action, 5 launches, warm 2 (book open, commentary, settings, find-ref) -> /tmp/w/ap/normal_*.tsv
+heartbeat: 2026-12-30T04:15:25Z
