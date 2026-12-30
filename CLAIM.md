@@ -8,3 +8,4 @@ wip: wip/qa-wincontrast30 3c773b81b (probe integration_test/wincontrast_qa_probe
 done so far:
 - Windows run 52815745210 on tmp/wincontrast30-qa-run1 (before=1276864e5 / after=66483a166, full App + library v44, profile); results are pushed by the job to tmp/winc30-out-<label>-52815745210
 next: local tests branch vs base, merge-tree, read run results, assemble qa-shots/wincontrast30-real
+heartbeat: 2026-12-30T18:49:37Z run 52815745210 at the probe step; local tests running (branch then base, list in scratch)
