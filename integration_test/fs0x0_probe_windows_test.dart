@@ -2,7 +2,7 @@
 // האם ה-view של Flutter מקבל 0×0, כמה פעמים העץ נבנה, וכמה פעמים הצפיפות
 // התהפכה (= theme.changed לתוספים, AppDensityListener).
 // הרצה: flutter test integration_test/fs0x0_probe_windows_test.dart -d windows
-import 'dart:ffi';
+import 'dart:ffi' hide Size;
 import 'dart:io';
 
 import 'package:ffi/ffi.dart';
@@ -124,7 +124,9 @@ class _Content extends StatelessWidget {
     final leaves = List.generate(200, (_) => const _Leaf());
     return compact
         ? Column(children: [Wrap(children: leaves)])
-        : Row(children: [Expanded(child: Wrap(children: leaves))]);
+        : Row(
+            children: [Expanded(child: Wrap(children: leaves))],
+          );
   }
 }
 
