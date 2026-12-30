@@ -1,0 +1,15 @@
+At D:\a\otzaria\otzaria\tool\caret30_drive.ps1:116 char:40
++ Fg; [C]::Unicode(' '); [C]::Unicode('x`x"x?xcxTx¦'); Snap 'type hebre ...
++                                        ~
+Missing ')' in method call.
+At D:\a\otzaria\otzaria\tool\caret30_drive.ps1:116 char:40
++ ... ; [C]::Unicode(' '); [C]::Unicode('x`x"x?xcxTx¦'); Snap 'type hebrew'
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+Unexpected token 'x"x?xcxTx¦'); Snap 'type' in expression or statement.
+At D:\a\otzaria\otzaria\tool\caret30_drive.ps1:124 char:30
++ Fg; [C]::Unicode('x`x"xTxx"'); Snap 'type search'
++                              ~
+Unexpected token ')' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingEndParenthesisInMethodCall
+ 
