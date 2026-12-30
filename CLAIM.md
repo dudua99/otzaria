@@ -8,3 +8,4 @@ done so far:
 - library v44 downloaded; own query set built (1062 queries + 2266 typing prefixes) from both-level responsa books, books with תשובה/שאלה in title, non-responsa
 next: run fv harness on dev vs branch, compare; merge-tree vs #8431 #8437 #8459
 heartbeat: 2026-12-30T00:08:53Z
+done: prbody/ref8486-qa ed338290c015c088bc9570d45e7b3483fb00e163 (NOT READY)
