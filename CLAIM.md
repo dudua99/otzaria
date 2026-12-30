@@ -18,3 +18,4 @@ heartbeat: 2026-12-30T11:46:27Z
 - economy run: 781 s, maxAnon 960 MB, same file peak -> economy = CPU only, no memory effect
 - old engine 7.0.1 (0.9.98.3): DEFAULT_WRITER_HEAP_SIZE 300 MB desktop + 4 book workers x 96 MB buffers; dev: 64 MB heap, 2 threads
 next: 2-core run (/opt/run/r2.log), then fake-sampler test + BODY/VERDICT (likely ALREADY FIXED by #8213 engine switch)
+done: prbody/idxmem8521-fix 696cecb (2026-12-30T11:55:55Z)
