@@ -249,3 +249,8 @@ short form with a gershayim typed by the user loses to a prefix of a longer word
 Read notes/hang29.md rules and notes/in/8514.md. Dart build-id f436e35de38069fdc956b7648b907371, commit 4c3b02908cee: find the CI run and its symbols; decode app.so offsets.
 Not found: rebuild that commit with the same Flutter for Windows only if a CI symbols artifact exists; do not guess names. Then: what runs on the UI isolate while a library
 update is running and a plugin tab is open (63 ms CPU of 250 = mostly waiting, 21,121 page faults)? One sample only: a fix needs a reproduction. Otherwise say what is missing.
+Added by the coordinator from the full report (build ci-52081562296; engine PDB 566DEC81E1AB4280938FA1AD25DEF69E1 = the patched engine of that build, native.1 or native.2? say which):
+process up for 13.7 hours; 30 s before the hang two update downloads had timed out; 41 threads; other threads idle. NOT proven to be accessibility: symbolize flutter_windows first.
+UI stack: +0x902d87 +0x9025bc +0x9048e7 +0x916634 +0x7f6844 +0x7f4e22 +0x841eb5 | app.so 2d0bc4f 13fc0fb 2cf9335 15077c1 15076b5 1fb7b3c 1fb77d6 2cfb9ac 13d5dc6 13e57d0 13e56a0 13c3b19 13c380c 13c3783 13bff4b 13bfe05 13bfdcb 2d0b99f |
++0x81f3ad +0x81faff +0x81ff9f +0xde5430 +0x74f6ba +0x72b313 +0xe1ee8 +0xd7307 +0x1b937 +0x33e36 +0x35e05 +0x35f1b | user32 | otzaria.exe+0x22ff0 +0x3c709
+21,121 page faults in 33 s with 63 of 250 ms CPU: memory brought back from disk after the app was idle for hours is a serious candidate; check whether the top frames are a GC (old space sweep / mark on the UI isolate).

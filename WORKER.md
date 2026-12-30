@@ -75,3 +75,5 @@ If you hit a usage limit or an unrecoverable environment problem, push whatever 
 `nohup setsid bash -c 'while sleep 900; do cd <claim worktree> && git pull -q --rebase && date -u +"heartbeat: %FT%TZ (loop)" >> CLAIM.md && git commit -qam "heartbeat loop" && git push -q; done' >/dev/null 2>&1 &`
 Kill it when the job ends.
 Before a TAKEOVER, read CLAIM.md: if it has a `STOP-TAKEOVER` line, do not take over.
+
+**30.12:** never write `@palmoni5` anywhere (they are away). Name maintainers without the @ sign.

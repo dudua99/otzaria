@@ -6,18 +6,31 @@ is needed, do not invent a stack. No reproduction and no proven cause = NOT READ
 Every temporary Windows job: time limit, tmp/* branch, delete at the end. Save progress to wip/fix-<key> after each step.
 NOT in scope: #7516 (palmoni5 has flutter_inappwebview PR #95), #8447 (our PR #94), #6367 (another session).
 
+NEVER write @palmoni5 (or any @ mention of them) in BODY / VERDICT / commits: they are away and will not answer. Do not wait for them: decide, or say what is missing.
+The coordinator already read the reports and the minidumps. More data from a report = write exactly what you need in VERDICT.md.
+Symbols of 0.9.98.3: stock Flutter 3.47.7 windows-x64-release, flutter_windows.dll.pdb 1BB4BE3D46A54495B92D87B986E47D301.
+
 ## crash8463 (#8463): access violation in get_accName -> GetNameAsString16 -> GetName (ax_platform_node_delegate_base.cc:269), read at 0x13
 The report is from 0.9.98.3 (stock engine 3.47.7). dev now uses palmoni5/flutter otzaria-3.50.1-native.2 with patches 080 (child already deleted, flutter#197435), 090, 100 (stale pointers
-after a rejected update, flutter#198221), 110. Question: is this path covered? Read the engine source with the patches: who owns the node a COM client still holds after the tree node is deleted
+after a rejected update, flutter#198221), 110. From the minidump: memcpy(dst fresh allocation, src=0x13, len=0x15), so the std::string of the name (21 bytes) was read from node data that was already freed / overwritten.
+Return addresses: +0x8f88f5, +0x8f5752, +0x92e8df, then UIAutomationCore (31db30, d4250), OLEACC (3f47, 534d, 678b), all on the UI thread while it dispatches window messages.
+The SAME report also has a hang of 321 s in the accessibility code, six days earlier (one more proof that an accessibility client is active). Symbolize it: does patch 110 cover it?
+  sample 3: +0xfe5524 +0xf8222f +0x112c5 +0x10fec +0x3a3e4 +0x39739 +0x937a0f +0x8fe41e +0x903e06 +0x903e6b (x3) +0x904338 +0x91d54d +0x92818f +0x927fd4 +0x90a33a +0x90945e +0x3be75 +0x19a90 +0xdabb5
+Question: is this path covered? Read the engine source with the patches: who owns the node a COM client still holds after the tree node is deleted
 (AXPlatformNodeWin::Destroy, delegate_ = nullptr, FlutterPlatformNodeDelegate lifetime, MSAA proxy / temp id). Reproduce in the engine's accessibility unit tests or with a small Windows job:
 hold IAccessible, delete / reparent the node, call get_accName. Test on the stock engine and on native.2.
 Covered -> prove it by the test on both sides, name the patch, write the closing text. Not covered -> smallest patch + test, as a branch in our own fork of the engine only if it can be pushed; otherwise a patch file in prbody.
 
-## crash8338 (#8338): fail-fast in _invoke_watson, candidate stack TextInputPlugin::TextHook -> SendStateUpdate -> TextInputModel::GetText -> Utf16ToUtf8 (std::wstring_convert "bad conversion")
-The stack is a scan, not a real unwind. Two different ideas, test both by counting, in the engine text input code:
-(a) an UNPAIRED SURROGATE in the model (emoji / rare character deleted or selected by half, IME, a paste cut in the middle, a maxLength formatter or our own substring that cuts a pair) -> to_bytes throws -> crash;
-(b) huge text (see #5131 / #5152, the limit in personal notes). For (a): does a lone surrogate typed or set from Dart (setEditingState) crash the current engine on Windows? Find every place in lib/ where a
-TextEditingController value or selection can cut a pair (length limiters, custom formatters, RtlTextField, delete word, nikud helpers). Real path found -> failing test + root fix in our code; engine part described or patched.
+## crash8338 (#8338): the text in a Flutter text field ENDS WITH HALF AN EMOJI -> the engine dies while converting it
+Found in the minidump (not a guess): the engine converts a UTF-16 text of 0xa05 = 2,565 units (first = r14, last = rbx, distance 5,130 bytes) and has reached its END; the conversion buffer on the stack holds the bytes
+9F 91 8F F0 9F 8F BB F0, i.e. the end of an emoji with a skin tone (F0 9F 91 8F | F0 9F 8F BB) followed by a single F0, the first byte of one more 4-byte character whose second half is missing.
+So the text ends with a lone HIGH surrogate. Return addresses in stack order (candidates): +0x2f6f +0x20ec +0x39b33 +0x1a6b +0x2ea1 +0x3a2b8 +0x34b3 +0x39554 +0x240d5 +0x9424a6 +0x36a2e +0x34de9 +0x34764 +0x2ab3e +0x2abce +0x2b2c5
++0x1ee46 +0x2407e +0x2759f +0x24465 +0x243b5 +0x24312 (KeyboardManager::DispatchText -> TextInputPlugin::TextHook -> SendStateUpdate -> GetText -> Utf16ToUtf8). Text typed / inserted through the keyboard path (emoji panel, held key), not a paste.
+Main hypothesis to test: an emoji arrives as two WM_CHAR (high, then low); in some case (repeat, held key, VK_PACKET, a message between the halves, an interleaved setEditingState from Dart) only the high half reaches TextHook. 2,565 units = the key or the click was repeated many times.
+Do: 1. unit test on the engine (TextInputModel / KeyboardManager with the message sequences) and a small Windows job with a real TextField: SendInput KEYEVENTF_UNICODE with pairs, many times fast, and with a lone high half. Does it die in 3.47.7? In the engine used by dev?
+2. Fix at the root in the engine: GetText / SendStateUpdate must not die on a lone surrogate and a pair must be inserted as one unit. Patch + test, as a branch if a push is possible, otherwise a patch file in prbody. Check flutter/flutter for an existing issue / PR first.
+3. Our side: is there a place in lib/ that cuts a pair in a TextField (LengthLimitingTextInputFormatter counts characters, so it is safe; look at our own formatters and controllers)? Only a real path gets a fix.
+Do not write the content of the text anywhere, only sizes and character classes.
 
 ## crashgc (#5982 + its family, #6269): heap damage found by the concurrent GC marker; released layer in ContainerLayer::PrerollChildren (arm64)
 Different addresses on different machines. The only useful direction: native writers of our own. List every FFI / native code that writes into Dart owned memory or keeps a pointer after its lifetime

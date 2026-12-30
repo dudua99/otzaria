@@ -51,7 +51,7 @@ MOVED(30.12 -> perf30-first2) perf30-first perf (30.12 owner: speed. Read notes/
 DONE(30.12 no change) perf30-first2 perf (30.12 owner: speed. Continue perf30-first, which was cut by a time limit: read notes/round29.md perf29 rules + notes/new29d.md section perf30-first, and NOTES.md on wip/fix-perf30-first @ c74dbeba6. Branch perf/first-3012. Result prbody/perf30-first2-fix. No PR.)
 WAIT-MAINT(30.12 by design #7139, question asked) text8422 bug (30.12 #8422, the reporter answered. Read notes/new29d.md section text8422 fully. Branch fix/text-display-button-8422. Result prbody/text8422-fix. No PR, no comments.)
 DONE(30.12 PR opened) dlverify30shots scout (30.12 Read notes/new29d.md section dlverify30shots fully. Result prbody/dlverify30shots-fix. No PR.)
-hang8514 scout (30.12 hang, allowed until 31.12. Read notes/new29d.md section hang8514 fully. Result prbody/hang8514-fix. No PR, no comments.)
+hang8514 scout (30.12 TOP hang, allowed until 31.12. Read notes/new29d.md section hang8514 fully, stack added. Result prbody/hang8514-fix. No PR, no comments.)
 crash8463 fix (30.12 TOP crash, owner allowed. Read notes/pal30.md rules + section crash8463 fully. Result prbody/crash8463-fix. No PR, no comments.)
 crash8338 fix (30.12 TOP crash, owner allowed. Read notes/pal30.md rules + section crash8338 fully. Result prbody/crash8338-fix. No PR, no comments.)
 crashgc scout (30.12 crash #5982 #6269, owner allowed. Read notes/pal30.md rules + section crashgc fully. Result prbody/crashgc-fix. No PR, no comments.)
