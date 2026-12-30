@@ -22,3 +22,6 @@ heartbeat: 2026-12-30T11:06:56Z
 wip: wip/fix-min30 223e606c1 (test 6b27c2140 + runner fix 223e606c1: ProcessExternalWindowMessage for the view on WM_SIZE min/restore/max + WM_SHOWWINDOW)
 - Windows job 2 running: tmp/min30-1798628804 (integration test fix vs dev + counters after fix)
 next: read job 2 log, then related tests/analyze, BODY/VERDICT/TABLE, delete tmp branch
+heartbeat: 2026-12-30T11:22:46Z
+- related tests (7 files reading runner source): branch 100 pass / dev 100 pass; ui_lint clean; merge-tree vs 84 open PRs: no new conflict
+- Windows job 2 (run 52737070439) in profile build/phases
