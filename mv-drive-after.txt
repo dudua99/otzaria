@@ -1,0 +1,127 @@
+Building Windows application...                                   430.2s
+√ Built build\windows\x64\runner\Debug\otzaria.exe
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:58333/Ww3hOqQ8n0k=/
+VMServiceFlutterDriver: Isolate found with number: 5271277010416295
+VMServiceFlutterDriver: Isolate 5271277010416295 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+Setting PdfrxEntryFunctions instance: Instance of '_CooperativePdfiumPreloadGate'
+VMServiceFlutterDriver: Connected to Flutter application.
+Non-fatal initialization error in Orphaned DB backup recovery: FileSystemException: Library directory is unavailable, path = 'D:\a\otzaria\otzaria\build\windows\x64\runner\Debug\otzaria_data\books'
+#0      EmptyLibraryBloc._withLibraryOperationLocks (package:otzaria/empty_library/bloc/empty_library_bloc.dart:803:9)
+<asynchronous suspension>
+#1      _recoverOrphanedDbBackup (package:otzaria/main.dart:911:5)
+<asynchronous suspension>
+#2      StartupTimeline.phase (package:otzaria/core/startup_timeline.dart:63:14)
+<asynchronous suspension>
+#3      _initializeRestartableRuntime (package:otzaria/main.dart:939:3)
+<asynchronous suspension>
+#4      _ensureBootstrapInitialized.<anonymous closure> (package:otzaria/main.dart:1471:13)
+<asynchronous suspension>
+#5      _AppBootstrapState.initState.<anonymous closure> (package:otzaria/main.dart:1640:15)
+<asynchronous suspension>
+
+Pdfrx cache directory set to: C:\Users\RUNNER~1\AppData\Local\Temp
+WINC-MV multiview=true
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+Library path does not exist: D:\a\otzaria\otzaria\build\windows\x64\runner\Debug\otzaria_data\books
+[GenerationCache] DB not initialized; skipping warmup
+[BooksCache] DB not initialized; skipping warmup
+[ReferenceBooksCache] aborting warmUp — BooksCache not loaded; next warmUp() will retry
+reading the indexed books failed: Bad state: seforim.db not found
+BLoC error in IndexingBloc: Bad state: seforim.db not found
+#0      SeforimBackend._openNow (package:otzaria/search/seforim/seforim_backend.dart:1170:37)
+<asynchronous suspension>
+#1      IndexLoadDiagnostics.phase (package:otzaria/indexing/services/indexing_diagnostics.dart:88:22)
+<asynchronous suspension>
+#2      SeforimBackend._current (package:otzaria/search/seforim/seforim_backend.dart:703:14)
+<asynchronous suspension>
+#3      SeforimBackend.indexWriter (package:otzaria/search/seforim/seforim_backend.dart:566:5)
+<asynchronous suspension>
+#4      TantivyDataProvider.indexWriter (package:otzaria/data/data_providers/tantivy_data_provider.dart:175:7)
+<asynchronous suspension>
+#5      IndexingRepository.syncBookOrder (package:otzaria/indexing/repository/indexing_repository.dart:2931:22)
+<asynchronous suspension>
+#6      IndexingBloc._onIndexingWork (package:otzaria/indexing/bloc/indexing_bloc.dart:220:7)
+<asynchronous suspension>
+#7      new IndexingBloc.<anonymous closure> (package:otzaria/indexing/bloc/indexing_bloc.dart:68:9)
+<asynchronous suspension>
+#8      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+! עדכון סדר הספרים במנוע נכשל: Bad state: seforim.db not found
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following StateError was thrown:
+Bad state: seforim.db not found
+
+When the exception was thrown, this was the stack:
+#0      SeforimBackend._openNow (package:otzaria/search/seforim/seforim_backend.dart:1170:37)
+<asynchronous suspension>
+#1      IndexLoadDiagnostics.phase (package:otzaria/indexing/services/indexing_diagnostics.dart:88:22)
+<asynchronous suspension>
+#2      SeforimBackend._current (package:otzaria/search/seforim/seforim_backend.dart:703:14)
+<asynchronous suspension>
+#3      SeforimBackend.indexWriter (package:otzaria/search/seforim/seforim_backend.dart:566:5)
+<asynchronous suspension>
+#4      TantivyDataProvider.indexWriter (package:otzaria/data/data_providers/tantivy_data_provider.dart:175:7)
+<asynchronous suspension>
+#5      IndexingRepository.syncBookOrder (package:otzaria/indexing/repository/indexing_repository.dart:2931:22)
+<asynchronous suspension>
+#6      IndexingBloc._onIndexingWork (package:otzaria/indexing/bloc/indexing_bloc.dart:220:7)
+<asynchronous suspension>
+#7      new IndexingBloc.<anonymous closure> (package:otzaria/indexing/bloc/indexing_bloc.dart:68:9)
+<asynchronous suspension>
+#8      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+════════════════════════════════════════════════════════════════════════════════════════════════════
+[GenerationCache] DB not initialized; skipping warmup
+[BooksCache] DB not initialized; skipping warmup
+[ReferenceBooksCache] aborting warmUp — BooksCache not loaded; next warmUp() will retry
+! עדכון סדר הספרים במנוע נכשל: Bad state: seforim.db not found
+[BooksCache] DB not initialized; skipping warmup
+[AcronymsCache] DB not initialized; skipping warmup
+[GenerationCache] DB not initialized; skipping warmup
+[ReferenceBooksCache] aborting warmUp — BooksCache not loaded; next warmUp() will retry
+PluginRuntimeDispatcher: Dispatching workspace.changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+! האינדקס אינו נפתח — האינדוקס מושהה: Bad state: seforim.db not found
+INFO: BackgroundSyncInitializer: Scheduling background sync in 2 seconds...
+INFO: BackupService: Creating backup at: D:\a\otzaria\otzaria\build\windows\x64\runner\Debug\otzaria_data\backups\otzaria_backup_2026-12-30T19-35-41.273330.json
+INFO: BackupService: Backup directory: D:\a\otzaria\otzaria\build\windows\x64\runner\Debug\otzaria_data\backups
+INFO: BackupService: Writing backup data (20 keys)...
+INFO: BackupService: JSON size: 1758 characters
+INFO: BackupService: Backup file written successfully
+INFO: BackupService: File exists: true, Size: 1768 bytes
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+WINC-MV opened=true windows=1
+WINC-MV off main{surface=fffff8f4 onSurface=ff201b13 primary=ff805610} second{surface=fffff8f4 onSurface=ff201b13 primary=ff805610}
+WINC-MV shot second-off 1008x743
+[sentry] INFO using database path "D:\a\otzaria\otzaria\build\windows\x64\runner\Debug\otzaria_data\logs\.sentry-native"
+[sentry] WARN the provided DSN "" is not valid
+[sentry] DEBUG starting transport
+[sentry] DEBUG starting background worker thread
+[sentry] DEBUG background worker thread started
+INFO: BackgroundSyncInitializer: Starting background file sync...
+WARNING: BackgroundSyncInitializer: SQLite database not initialized, skipping sync
+[sentry] DEBUG starting backend
+[sentry] DEBUG processing and pruning old runs
+[sentry] DEBUG sending envelope
+[sentry] DEBUG submitting task to background worker thread
+[sentry] DEBUG executing task on worker thread
+WINC-MV nightsky main{surface=ff000000 onSurface=ffffffff primary=ff8080ff} second{surface=ff000000 onSurface=ffffffff primary=ff8080ff}
+WINC-MV shot second-nightsky 1008x743
+WINC-MV yellow main{surface=ff000000 onSurface=ffffff00 primary=ff00ffff} second{surface=ff000000 onSurface=ffffff00 primary=ff00ffff}
+WINC-MV shot second-yellow 1008x743
+WINC-MV off-again main{surface=fffff8f4 onSurface=ff201b13 primary=ff805610} second{surface=fffff8f4 onSurface=ff201b13 primary=ff805610}
+WINC-MV shot second-offagain 1008x743
++0: second window follows the contrast theme
+
+RESULT {"log":["multiview=true","opened=true windows=1","off main{surface=fffff8f4 onSurface=ff201b13 primary=ff805610} second{surface=fffff8f4 onSurface=ff201b13 primary=ff805610}","shot second-off 1008x743","nightsky main{surface=ff000000 onSurface=ffffffff primary=ff8080ff} second{surface=ff000000 onSurface=ffffffff primary=ff8080ff}","shot second-nightsky 1008x743","yellow main{surface=ff000000 onSurface=ffffff00 primary=ff00ffff} second{surface=ff000000 onSurface=ffffff00 primary=ff00ffff}","shot second-yellow 1008x743","off-again main{surface=fffff8f4 onSurface=ff201b13 primary=ff805610} second{surface=fffff8f4 onSurface=ff201b13 primary=ff805610}","shot second-offagain 1008x743"]}
+
++1: All tests passed!
+
