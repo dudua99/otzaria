@@ -1,0 +1,47 @@
+name: tmp-qa-min30
+on:
+  push:
+    branches: ['tmp/qa-min30-*']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      UseMultiToolTask: 'true'
+      EnforceProcessCountAcrossBuilds: 'true'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      SENTRY_NATIVE_FETCH_METHOD: git
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 5}
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/seforim-engine-from-source
+      - uses: dtolnay/rust-toolchain@stable
+      - shell: pwsh
+        run: python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --with-sentry
+      - name: QA scenarios with the fix
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          flutter test integration_test/qa_min30_windows_test.dart -d windows -r expanded --timeout 4m 2>&1 | Tee-Object -Variable out
+          Write-Output "RESULT qa-fix exit=$LASTEXITCODE"
+      - name: author test with the fix
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          flutter test integration_test/minimized_window_lifecycle_windows_test.dart -d windows -r expanded --timeout 3m 2>&1 | Tee-Object -Variable out
+          Write-Output "RESULT author-fix exit=$LASTEXITCODE"
+      - name: QA scenarios on the dev runner
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          git checkout bcaafd11b -- windows/runner/flutter_window.cpp
+          flutter test integration_test/qa_min30_windows_test.dart -d windows -r expanded --timeout 4m 2>&1 | Tee-Object -Variable out
+          Write-Output "RESULT qa-dev exit=$LASTEXITCODE"
