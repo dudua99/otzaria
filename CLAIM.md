@@ -7,3 +7,7 @@ heartbeat: 2026-12-30T12:37:36Z
 - code review of flutter_window.cpp: correct for min/restore/max/hide; risk: framesEnabled=false while hidden -> endOfFrame waits (startup minimised defers LoadLibrary until restore; text warm loop pauses); indexing_yield checks framesEnabled (safe)
 - Windows job running: branch tmp/qa-min30-1798634218 (workflow tmp_qamin30.yml: QA scenarios fix + author test + QA on dev runner). Delete the branch at the end.
 next: read job log (gh api repos/dudua99/otzaria/actions/runs?branch=...), then VERDICT/BODY prbody/min30-qa
+heartbeat: 2026-12-30T12:51:12Z
+- run 52751402372: fix: author test PASS; QA: resize visible, minimise -> hidden OK, timers; endOfFrame not completed after restore (suspect test framePolicy fadePointers). dev runner: minimise stays inactive (FAIL as expected)
+- rerun 52753633728 with framePolicy fullyLive + logs (branch tmp/qa-min30-1798634218)
+next: read log, VERDICT/BODY prbody/min30-qa, delete tmp branch
