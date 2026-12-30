@@ -17,3 +17,4 @@ update 2026-12-30T15:13:12Z
 - running: related suites branch vs dev (/tmp dirs list: test/widgets settings text_book design_system goldens search reports tools/calendar theme personal_notes attached_libraries navigation)
 - running: real shots BEFORE (dev 283ae3762) with harness integration_test/shots_seg8506_test.dart (local; based on prbody/heads8496-shots harness; opens ברכות page shape, gear key reader-page-shape-settings, scope tile, drag ResizableDragHandle to ~260)
 next: AFTER shots, push qa-shots/seg8506-real, BODY/VERDICT
+heartbeat: 2026-12-30T15:24:44Z (loop; running related suites branch+base: flutter test -j 1 on dirs in CLAIM)
