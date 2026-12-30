@@ -21,3 +21,8 @@ done so far:
 - simple_text_viewer change moved to the commentatorChildrenBuilder call site (live bloc.state) to avoid a new conflict with our open PR #8507; merge-tree vs 10 PRs touching the files: no new conflicts
 - library v44 ready in ~/.cache/otzaria-real-library
 next: related tests running (-j 2, 376 files, branch + base); then measurement (profile build, weak), scenario in wip measure30/
+heartbeat: 2026-12-30T06:38:18Z
+done so far:
+- related tests (376 files: test/text_book + importers, -j 2): branch +4635 ~1 -0, base(dev bcaafd11b) +4632 ~1 -0 (3 new tests)
+- ui_lint: no new; analyze touched files clean
+next: profile build + weak measurement in worktree /home/user/meas (dev + perf/action-probe-btn tool + measure30 scenario), --runs 2 --warm 2 --count-builds, dev then branch
