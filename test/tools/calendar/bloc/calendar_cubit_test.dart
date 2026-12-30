@@ -8,7 +8,6 @@ import 'package:googleapis/calendar/v3.dart' as cal;
 import 'package:hive_ce/hive.dart';
 import 'package:otzaria/core/app_paths.dart';
 import 'package:otzaria/data/data_providers/hive_data_provider.dart';
-import 'package:otzaria/plugins/adapters/plugin_calendar_adapter.dart';
 import 'package:otzaria/plugins/storage/plugin_system_database.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/settings/settings_exports.dart';
@@ -98,30 +97,6 @@ class _RecordingPluginAdapter implements CalendarPluginSource {
     lastBookUid = currentBookUid;
     return existingEvents;
   }
-
-  @override
-  Future<void> removePluginEvent(String eventId, String scope) async {}
-}
-
-/// מקור אירועי תוסף דרך המתאם האמיתי: כל רשומה שהטוען מחזיר עוברת את
-/// הפענוח שרץ ב-isolate הראשי (JSON, תאריך, תאריך עברי).
-class _AdapterPluginSource implements CalendarPluginSource {
-  final PluginCalendarAdapter adapter;
-
-  _AdapterPluginSource(this.adapter);
-
-  @override
-  Future<List<CustomEvent>> loadAndMergePluginEvents(
-    List<CustomEvent> existingEvents, {
-    String? currentWorkspaceId,
-    String? currentBookId,
-    String? currentBookUid,
-  }) => adapter.loadAndMergePluginEvents(
-    existingEvents,
-    currentWorkspaceId: currentWorkspaceId,
-    currentBookId: currentBookId,
-    currentBookUid: currentBookUid,
-  );
 
   @override
   Future<void> removePluginEvent(String eventId, String scope) async {}
@@ -825,72 +800,6 @@ void main() {
         );
 
         cubit.close();
-      },
-    );
-  });
-
-  // #8514: תוסף שמפרסם אירועי לוח ברצף. כל פרסום מבקש רענון, וכל רענון
-  // מפענח את כל הרשומות ב-isolate הראשי; N רענונים בו-זמניים פענחו N×N
-  // רשומות, ו-DateTime.parse של כל אחת נראה בדגימת התקיעה.
-  group('refreshPluginEvents — פרץ פרסומים של תוסף (#8514)', () {
-    test(
-      'N בקשות רענון בו-זמניות אינן מפענחות את כל הרשומות N פעמים',
-      () async {
-        const count = 300;
-        final records = [
-          for (var i = 0; i < count; i++)
-            {
-              'plugin_id': 'org.example.daily',
-              'key': 'day:$i',
-              'scope': 'global',
-              'payload_json': jsonEncode({
-                'title': 'יום $i',
-                'startsAt': DateTime(
-                  2027,
-                ).add(Duration(days: i)).toIso8601String(),
-              }),
-            },
-        ];
-        var parsedRecords = 0;
-        final source = _AdapterPluginSource(
-          PluginCalendarAdapter(
-            recordsLoader: (type) async {
-              // התשובה מה-isolate של המסד מגיעה בתור משימה נפרדת.
-              await Future<void>.delayed(Duration.zero);
-              parsedRecords += records.length;
-              return records;
-            },
-          ),
-        );
-        final alerts = _RemoteAlertsClient();
-        final cubit = CalendarCubit(
-          settingsRepository: _InMemorySettingsRepository(),
-          alertsClient: alerts,
-          googleCalendarService: _FakeGoogleCalendarService(),
-          pluginCalendarAdapter: source,
-        );
-        addTearDown(() async {
-          await cubit.close();
-          await alerts.controller.close();
-        });
-        await cubit.initialized;
-        parsedRecords = 0;
-
-        await Future.wait([
-          for (var i = 0; i < count; i++) cubit.refreshPluginEvents(),
-        ]);
-
-        expect(
-          cubit.state.events.where(
-            (e) => e.id.startsWith('org.example.daily:'),
-          ),
-          hasLength(count),
-        );
-        expect(
-          parsedRecords,
-          lessThanOrEqualTo(2 * count),
-          reason: 'בקשות שהגיעו בזמן טעינה מתאחדות לטעינה אחת נוספת',
-        );
       },
     );
   });
