@@ -161,3 +161,13 @@ and no preloading that costs a user who never uses the feature.
 15 text tabs + 2 PDF + page shape open: RSS and Dart heap after launch, after visiting every tab, after closing all but one, after 5 minutes. Which objects stay after
 closing (heap snapshot by class, retaining path)? A real leak (grows with every open/close cycle, 20 cycles) = its own bug row with a failing test. Otherwise only
 savings >= 20 MB per ten tabs.
+
+## ref8486b: second round of ref8486 after the QA found wrong rows
+Read prbody/ref8486-qa:VERDICT.md fully. Same branch fix/find-ref-responsa-siman-8486 (from e059f3583; no force push). Do (a): no reverse alternative in a book that has its
+own תשובה/שאלה headings, and (b): only for a book whose name was read in full, with the unit word AFTER the phrase of the name. If (b) needs more than ~40 lines: find a
+smaller correct rule or say so. Then chk.py on both query sets: bad = 0, and the wanted queries of #8486 still work. Put the doc comment of _TocBookCache back. Update BODY.md.
+
+## pdfext8505: #8505 (suggestion) open the PDF file in the default reader of the computer, from the right-click menu
+Scout first: existing menu entries of a PDF book (library panel, open PDF book, tab), launchLocalFile, "open location". Rules: only a book that is a real file on the disk
+(personal / library PDF folder), never a protected or encrypted book and never in the state where external opening is blocked (cipher mode: external_link_launcher);
+desktop only. No new setting. If it is <= ~60 lines: build it with tests, BODY.md with "for maintainers: wording and place". Otherwise only the design.
