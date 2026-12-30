@@ -15,3 +15,4 @@ done so far:
 - native harness with the engine's own TextInputModel + fml: SetText(caret 14) accepted, AddText("x"), GetText -> std::range_error wstring_convert::to_bytes -> abort.
 - patch: fml Utf16ToUtf8/Utf8ToUtf16 replace invalid with U+FFFD (no wstring_convert), TextInputModel SetText/SetSelection snap out of pairs. 10 new tests fail before, 185/185 pass after; 40,000 fuzz cases = python decoder. Files identical in native.2 source 6d5933cd.
 next: try real Linux app repro (apt gtk3-dev), then BODY/VERDICT -> prbody/crash8338-fix
+done: prbody/crash8338-fix 381e8e3
