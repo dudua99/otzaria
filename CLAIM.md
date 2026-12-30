@@ -22,3 +22,8 @@ done so far (added):
 running: suite test/plugins test/tools test/workspaces backup_service tools_management_panel test/tabs -> /tmp/cl2.log
 next: check suite; then fix 4 (closed windows: WindowSession watermark or prune ViewWindowOpener._closed + kept slots; count them in pluginTabsToClose), fix 5 (drag in flight), then split WIP into clean commits on fix/close-disabled-plugin-tabs-7883-v5, BODY with commit-point table (NOTES-close7883e.md)
 heartbeat: 2026-12-30T23:48:40Z wip 33153a4e9 (NOTES updated with progress + design for fix 4/5); suite running, no failures so far
+heartbeat: 2026-12-30T23:59:20Z
+wip: wip/fix-close7883e-r2 2a106b3d2  (USE THIS, not wip/fix-close7883e)
+done so far: fix 2 (99-U8) + its broken tests adapted; fix 3; fix 1 (UI re-check + prune safety net). All details + design for fix 4/5 in NOTES-close7883e.md on the wip branch (section "Progress 30.12 23:45Z").
+interrupted: this run's time budget (worker 99-U7, 3 units). Continue from next:
+next: fix 4 (closed windows keep plugin tabs after disable: store closure seq with the closed session, baseline the restored window's PluginTabClosureWatcher at it), then fix 5 (drag in flight), then build the clean branch fix/close-disabled-plugin-tabs-7883-v5 (test commit before each fix), full related tests vs dev, merge-tree, BODY with the commit-point table.
