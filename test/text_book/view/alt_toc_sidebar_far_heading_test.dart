@@ -47,6 +47,7 @@ const _sizes = [0, 3, 40, 200];
 const _targetRoot = 155; // 155 % 4 == 3: ענף של 200 סעיפים
 const _targetChild = 180;
 var _targetId = 0;
+var _prevRootId = 0;
 
 /// #5994 (סבב שני, PR #8535): ברשימה עצלה הגלילה לכותרת רחוקה ניחשה לפי
 /// גובה השורות הבנויות וויתרה אחרי 4 קפיצות. בענפים בגבהים שונים (כמו
@@ -81,6 +82,7 @@ void main() {
     var id = 100;
     for (var r = 0; r < _roots; r++) {
       final rootId = id++;
+      if (r == _targetRoot - 1) _prevRootId = rootId;
       final children = _sizes[r % _sizes.length];
       db.execute('INSERT INTO tocText VALUES (?, ?)', [
         rootId,
@@ -106,9 +108,14 @@ void main() {
       }
     }
     db.execute('COMMIT');
-    db.execute('INSERT INTO line_alt_toc VALUES (2, 1, 100), (3, 1, ?)', [
-      _targetId,
-    ]);
+    db.execute(
+      'INSERT INTO line (id, bookId, lineIndex, content) VALUES (6, ?, 3, ?)',
+      [SeforimFixtureIds.bereshitId, 'שורה ד'],
+    );
+    db.execute(
+      'INSERT INTO line_alt_toc VALUES (2, 1, 100), (3, 1, ?), (6, 1, ?)',
+      [_targetId, _prevRootId],
+    );
     db.execute('UPDATE line SET content = ? WHERE id = 2', [_line]);
     db.close();
 
@@ -325,6 +332,40 @@ void main() {
       expect(focused!.context, isNotNull);
     },
   );
+
+  /// כותרות שבחלון בפועל (גם כשכל העץ הוא פריט אחד, כמו ב-dev).
+  List<String> titlesOnScreen(WidgetTester tester) => [
+    for (final e in find.byType(NavTreeTile, skipOffstage: false).evaluate())
+      if (e.renderObject case final RenderBox box
+          when box.attached && box.hasSize)
+        if (box.localToGlobal(Offset.zero).dy case final top
+            when top + box.size.height > 0 && top < 800)
+          (e.widget as NavTreeTile).title,
+  ];
+
+  for (final expanded in [true, false]) {
+    testWidgets(
+      'אחרי מעבר לכותרת רחוקה, חזרה בקריאה לסימן הקודם מציגה את הענף שלו '
+      '(${expanded ? 'הכל פתוח' : 'ענפים סגורים'})',
+      (tester) async {
+        await tester.runAsync(setUpDb);
+        final bloc = await pumpSidebar(tester);
+        if (expanded) await expandAll(tester);
+        await readAt(tester, bloc, 2);
+        expectTargetOnScreen(tester);
+        await readAt(tester, bloc, 3);
+        final shown = titlesOnScreen(tester);
+        expect(
+          shown.where(
+            (t) =>
+                t == 'סימן $_targetRoot' || t.startsWith('סעיף $_targetRoot/'),
+          ),
+          isNotEmpty,
+          reason: 'בחלון: ${shown.take(3)} ... ${shown.reversed.take(2)}',
+        );
+      },
+    );
+  }
 }
 
 /// שאילתות המסד רצות ב-isolate וזקוקות לזמן אמיתי, בזו אחר זו.
