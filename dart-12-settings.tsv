@@ -1,0 +1,86 @@
+nodes=85
+0	0							0	0	1028	711
+1	5							0	0	1028	711
+2	6							0	0	1028	711
+3	7					scopesRoute		0	0	1028	711
+4	8						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	198	39
+4	9				Show history (CTRL + H)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	10				Show bookmarks (CTRL + SHIFT + B)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	46				Switch workspace (CTRL + K)			0	0	130	32
+5	47	שולחן עבודה 1				isButton,isFocused,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	130	32
+4	374	Settings					scrollLeft,scrollRight,scrollUp,scrollDown	0	0	692	39
+4	14				Minimize	isButton,hasEnabledState,isEnabled	tap	0	0	46	39
+4	15				Maximize	isButton,hasEnabledState,isEnabled	tap	0	0	46	39
+4	16				Close	isButton,hasEnabledState,isEnabled	tap	0	0	46	39
+4	17					hasImplicitScrolling		0	0	74	671
+5	18	Library			CTRL + L	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	19				CTRL + L	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	20	Find			CTRL + O	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	21				CTRL + O	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	22	Learn			CTRL + R	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	23				CTRL + R	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	24	Search			CTRL + SHIFT + F	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	25				CTRL + SHIFT + F	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	26	Tools			CTRL + M	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	27				CTRL + M	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	28	Extensions				hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	29					isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	30	Settings			CTRL + ,‎	hasSelectedState,isSelected,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	31				CTRL + ,‎	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+4	33							0	0	953	671
+5	40							0	0	953	671
+6	375	Settings Appearance				isFocusable	focus	0	0	953	671
+7	376							0	0	190	566
+8	384					hasImplicitScrolling		0	0	190	566
+9	377	Appearance				hasSelectedState,isSelected,isFocusable	tap,focus	0	0	190	44
+9	378	Text				hasSelectedState,isFocusable	tap,focus	0	0	190	44
+9	379	Library				hasSelectedState,isFocusable	tap,focus	0	0	190	44
+9	380	Tools				hasSelectedState,isFocusable	tap,focus	0	0	190	44
+9	381	Keyboard Shortcuts				hasSelectedState,isFocusable	tap,focus	0	0	190	44
+9	382	System				hasSelectedState,isFocusable	tap,focus	0	0	190	44
+9	383	About				hasSelectedState,isFocusable	tap,focus	0	0	190	44
+7	385	Search Settings				isTextField,hasEnabledState,isEnabled,isFocusable	tap,didGainAccessibilityFocus,didLoseAccessibilityFocus,focus	0	0	260	36
+7	386							0	0	743	603
+8	436					hasImplicitScrolling	scrollUp,scrollToOffset	0	0	743	603
+9	387	Settings Language				isHeader		0	0	141	24
+9	388	Settings Language Title bar, navigation bar, settings, dialogs and reporting for…				hasSelectedState,hasEnabledState,isEnabled		0	0	711	78
+10	389	Automatic				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	150	32
+9	390	Theme				isHeader		0	0	52	24
+9	391	Theme The system will use light colors				hasSelectedState,hasEnabledState,isEnabled,isFocusable	focus	0	0	711	64
+10	392	Light				hasSelectedState,isSelected,isButton,hasEnabledState,isEnabled,isInMutuallyExclusiveGroup,isFocusable	tap,focus	0	0	116	32
+11	393	Light				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	116	32
+10	394	System				hasSelectedState,isButton,hasEnabledState,isEnabled,isInMutuallyExclusiveGroup,isFocusable	tap,focus	0	0	116	32
+11	395	System				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	116	32
+10	396	Dark				hasSelectedState,isButton,hasEnabledState,isEnabled,isInMutuallyExclusiveGroup,isFocusable	tap,focus	0	0	116	32
+11	397	Dark				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	116	32
+9	398	System Color Golden Brown				hasSelectedState,hasEnabledState,isEnabled		0	0	711	64
+10	399	Change Color				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	135	32
+9	400	Display				isHeader		0	0	56	24
+9	401	Toolbar Density Currently Normal, by window size				hasSelectedState,hasEnabledState,isEnabled,isFocusable	focus	0	0	711	64
+10	402	Normal				hasSelectedState,isButton,hasEnabledState,isEnabled,isInMutuallyExclusiveGroup,isFocusable	tap,focus	0	0	140	32
+11	403	Normal				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	140	32
+10	404	Automatic				hasSelectedState,isSelected,isButton,hasEnabledState,isEnabled,isInMutuallyExclusiveGroup,isFocusable	tap,focus	0	0	140	32
+11	405	Automatic				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	140	32
+10	406	Compact				hasSelectedState,isButton,hasEnabledState,isEnabled,isInMutuallyExclusiveGroup,isFocusable	tap,focus	0	0	140	32
+11	407	Compact				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	140	32
+9	408							0	0	711	78
+10	409	Open books in a new tab For a normal open, a book that is already open opens in …				hasSelectedState,isButton,hasEnabledState,isEnabled,hasToggledState,isFocusable	tap,focus	0	0	711	78
+11	410					hasEnabledState,isEnabled,hasToggledState,isFocusable	tap,focus	0	0	60	40
+9	411	Tab strip position Tabs appear in the title bar strip				hasSelectedState,hasEnabledState,isEnabled,isFocusable	focus	0	0	711	55
+10	412	Top				hasSelectedState,isSelected,isButton,hasEnabledState,isEnabled,isInMutuallyExclusiveGroup,isFocusable	tap,focus	0	0	104	32
+11	413	Top				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	104	32
+10	414	Side				hasSelectedState,isButton,hasEnabledState,isEnabled,isInMutuallyExclusiveGroup,isFocusable	tap,focus	0	0	104	32
+11	415	Side				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	104	32
+9	416					isHidden		0	0	711	64
+10	417	Hide the toolbar in full screen The toolbar appears when the mouse is at the top…				hasSelectedState,isButton,hasEnabledState,isEnabled,isHidden,hasToggledState,isToggled,isFocusable	tap,focus	0	0	711	64
+11	418					hasEnabledState,isEnabled,hasToggledState,isToggled,isFocusable	tap,focus	0	0	60	40
+9	419	PDF view				isHeader,isHidden		0	0	70	24
+9	420					isHidden		0	0	711	64
+10	421	Sefer view for PDFs All PDF seforim will open in the regular view				hasSelectedState,isButton,hasEnabledState,isEnabled,isHidden,hasToggledState,isFocusable	tap,focus	0	0	711	64
+11	422					hasEnabledState,isEnabled,hasToggledState,isFocusable	tap,focus	0	0	60	40
+9	423	Side Panels				isHeader,isHidden		0	0	86	24
+4	41							0	0	953	671
+4	42							0	0	1028	711
+2	43						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8
+2	44						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	1012	8
+2	45						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8

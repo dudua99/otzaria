@@ -1,0 +1,1 @@
+semanticsEnabled after first UIA dump: true

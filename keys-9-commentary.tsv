@@ -1,0 +1,23 @@
+﻿fg=True foreground=262502 hwnd=262502 focusEvents=204
+start	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+0	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#6	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#7	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#8	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#9	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#10	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#11	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#12	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#13	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#14	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#15	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#16	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#17	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#18	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#19	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+tab#20	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	focusEvents+2	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+lastFocusEvent=ControlType.Pane|FLUTTERVIEW total=242

@@ -1,0 +1,17 @@
+nodes=16
+0	0							0	0	1028	711
+1	5							0	0	1028	711
+2	199							0	0	1028	711
+2	200							0	0	1028	711
+3	201					scopesRoute		0	0	1028	711
+4	202							0	0	1028	711
+5	203							0	0	1028	711
+6	204	בדיקת נגישות				scopesRoute,namesRoute		0	0	400	185
+7	205	בדיקת נגישות						0	0	108	23
+7	206					hasImplicitScrolling		0	0	400	64
+8	207	שדה				isTextField,isFocused,hasEnabledState,isEnabled,isFocusable	tap,setSelection,didGainAccessibilityFocus,didLoseAccessibilityFocus,setText,focus	0	0	352	48
+7	208	Cancel				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	90	32
+7	209	Save				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	78	32
+2	43						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8
+2	44						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	1012	8
+2	45						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8

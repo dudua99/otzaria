@@ -1,0 +1,60 @@
+nodes=59
+0	0							0	0	1028	711
+1	5							0	0	1028	711
+2	6							0	0	1028	711
+3	7					scopesRoute		0	0	1028	711
+4	8						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	198	39
+4	9				Show history (CTRL + H)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	10				Show bookmarks (CTRL + SHIFT + B)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	46				Switch workspace (CTRL + K)			0	0	130	32
+5	47	שולחן עבודה 1				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	130	32
+4	12	Learn					scrollLeft,scrollRight,scrollUp,scrollDown	0	0	692	39
+4	14				Minimize	isButton,hasEnabledState,isEnabled	tap	0	0	46	39
+4	15				Maximize	isButton,hasEnabledState,isEnabled	tap	0	0	46	39
+4	16				Close	isButton,hasEnabledState,isEnabled	tap	0	0	46	39
+4	17					hasImplicitScrolling		0	0	74	671
+5	18	Library			CTRL + L	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	19				CTRL + L	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	20	Find			CTRL + O	hasSelectedState,isSelected,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	21				CTRL + O	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	22	Learn			CTRL + R	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	23				CTRL + R	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	24	Search			CTRL + SHIFT + F	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	25				CTRL + SHIFT + F	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	26	Tools			CTRL + M	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	27				CTRL + M	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	28	Extensions				hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	29					isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	30	Settings			CTRL + ,‎	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	31				CTRL + ,‎	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+4	33							0	0	953	671
+5	40							0	0	953	671
+6	34							0	0	953	671
+7	35					hasImplicitScrolling		0	0	953	671
+8	36	אוצריא						0	0	118	44
+8	37	פותחים ספר מהספרייה או מהאיתור ומתחילים ללמוד						0	0	383	24
+8	38	דפדף בספרייה				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	156	32
+8	39	איתור מקור				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	136	32
+4	41						tap	0	0	953	671
+5	58	Find Sources						0	0	440	649
+6	59	Find Sources						0	0	103	23
+6	60	Type an exact reference and the book opens right there						0	0	312	16
+6	61				Close	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+6	62					hasImplicitScrolling		0	0	440	64
+7	63					isFocusable	focus	0	0	408	48
+8	64	⁨e.g. בראשית פרק א⁩				isTextField,isFocused,hasEnabledState,isEnabled,isFocusable	tap,setSelection,didGainAccessibilityFocus,didLoseAccessibilityFocus,setText,focus	0	0	408	48
+9	65				Include personal books	hasSelectedState,isSelected,isButton,hasEnabledState,isEnabled,hasToggledState,isToggled,isFocusable	tap,focus	0	0	32	32
+10	66				Include personal books	hasSelectedState,isSelected,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+6	67					hasImplicitScrolling		0	0	440	495
+7	68	Find an exact reference						0	0	178	24
+7	69	Type a book name and a location in it. Acronyms are supported, and a pasted dire…						0	0	392	40
+7	70	Examples						0	0	55	16
+7	71	שו"ע או"ח יב				hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	99	30
+7	72	רמב"ם תפילה ב				hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	116	30
+7	73	תהילים פרק כג				hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	113	30
+6	74	Enter opens the highlighted result; arrow keys move between results						0	0	408	16
+5	48	Resize handle — drag or use the arrow keys				isFocusable,isSlider	scrollLeft,scrollRight,scrollUp,scrollDown,increase,decrease	0	0	24	649
+4	42							0	0	1028	711
+2	43						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8
+2	44						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	1012	8
+2	45						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8

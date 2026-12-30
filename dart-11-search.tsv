@@ -1,0 +1,120 @@
+nodes=119
+0	0							0	0	1028	711
+1	5							0	0	1028	711
+2	6							0	0	1028	711
+3	7					scopesRoute		0	0	1028	711
+4	8						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	198	40
+4	9				Show history (CTRL + H)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	10				Show bookmarks (CTRL + SHIFT + B)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	46				Switch workspace (CTRL + K)			0	0	130	32
+5	47	שולחן עבודה 1				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	130	32
+4	86				Search tabs (CTRL + SHIFT + A)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	87						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	566	40
+5	88						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	566	40
+5	89							0	0	566	40
+6	300					isFocusable	focus	0	0	140	40
+7	301	מדידה בינונית			מדידה בינונית	hasSelectedState,isSelected,isButton	tap,longPress	0	0	140	40
+8	302				Close tab (CTRL + W)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	25	25
+4	93						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	40	32
+4	94				Sefer Display Settings	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	95				Full screen		tap	0	0	46	40
+4	14				Minimize	isButton,hasEnabledState,isEnabled	tap	0	0	46	40
+4	15				Maximize	isButton,hasEnabledState,isEnabled	tap	0	0	46	40
+4	16				Close	isButton,hasEnabledState,isEnabled	tap	0	0	46	40
+4	17					hasImplicitScrolling		0	0	74	671
+5	18	Library			CTRL + L	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	19				CTRL + L	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	20	Find			CTRL + O	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	21				CTRL + O	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	22	Learn			CTRL + R	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	23				CTRL + R	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	24	Search			CTRL + SHIFT + F	hasSelectedState,isSelected,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	25				CTRL + SHIFT + F	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	26	Tools			CTRL + M	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	27				CTRL + M	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	28	Extensions				hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	29					isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	30	Settings			CTRL + ,‎	hasSelectedState,isButton,isFocused,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	31				CTRL + ,‎	isButton,isFocused,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+4	33							0	0	953	671
+5	40							0	0	953	671
+6	34							0	0	953	671
+7	82							0	0	953	671
+8	85							0	0	953	671
+9	298					isFocusable	focus	0	0	953	671
+10	303	Show commentaries				isButton	tap,scrollLeft,scrollRight,scrollUp,scrollDown	0	0	953	615
+11	358					isFocusable	tap,scrollUp,scrollDown,focus	0	0	953	610
+12	304							0	0	941	610
+13	344					hasImplicitScrolling	scrollUp,scrollToOffset	0	0	941	610
+14	305	פרק מדידה 0					longPress	0	0	897	88
+14	306	שורה 1: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.					longPress	0	0	897	37
+14	307	שורה 2: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.					longPress	0	0	897	37
+14	308	שורה 3: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.					longPress	0	0	897	37
+14	309	שורה 4: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.					longPress	0	0	897	37
+14	310	שורה 5: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.					longPress	0	0	897	37
+14	311	שורה 6: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.					longPress	0	0	897	37
+14	312	שורה 7: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.					longPress	0	0	897	37
+14	313	שורה 8: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.					longPress	0	0	897	37
+14	314	שורה 9: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.					longPress	0	0	897	37
+14	315	שורה 10: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…					longPress	0	0	897	37
+14	316	שורה 11: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…					longPress	0	0	897	37
+14	317	שורה 12: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…					longPress	0	0	897	37
+14	318	שורה 13: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…					longPress	0	0	897	37
+14	319	שורה 14: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…					longPress	0	0	897	37
+14	320	שורה 15: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…					longPress	0	0	897	4
+14	321	שורה 16: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	322	שורה 17: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	323	שורה 18: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	324	שורה 19: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	325	שורה 20: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	326	שורה 21: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	327	שורה 22: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	328	שורה 23: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	329	שורה 24: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	330	שורה 25: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	331	שורה 26: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	332	שורה 27: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	333	שורה 28: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	334	שורה 29: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	335	שורה 30: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	336	שורה 31: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	337	פרק מדידה 1				isHidden	longPress	0	0	897	88
+14	338	שורה 33: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	339	שורה 34: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	340	שורה 35: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	341	שורה 36: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	342	שורה 37: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	37
+14	343	שורה 38: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC…				isHidden	longPress	0	0	897	17
+10	345	Show navigation מדידה בינונית						0	0	953	56
+11	346					isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	347				Back to previous location			0	0	38	40
+11	348				Previous locations in this sefer			0	0	24	40
+11	349				הדף/פרק הקודם	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	350				הקטע הקודם	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	351				הקטע הבא	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	352				הדף/פרק הבא	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	353				More Actions	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	354				הקטן את גודל הטקסט (CTRL + -‎)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	355				הגדל את גודל הטקסט (CTRL + =‎)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	356				חיפוש (CTRL + F)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	357				Choose View	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+4	41						tap	0	0	953	671
+5	360	Library Search						0	0	440	649
+6	361	Library Search						0	0	116	23
+6	362	Inside the text of all seforim						0	0	159	16
+6	363				Close	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+6	364					hasImplicitScrolling		0	0	440	333
+7	365					hasImplicitScrolling		0	0	440	333
+8	366	No search index						0	0	160	29
+8	367	To search the text of the books, build the search index first. It runs in the ba…						0	0	392	72
+8	368	Build index				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	392	32
+8	369	Library settings				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	392	32
+6	370							0	0	40	40
+7	371				Search defaults	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+6	372				No index exists; this search cannot run without an index			0	0	109	32
+7	373	Search				isButton,hasEnabledState		0	0	109	32
+5	359	Resize handle — drag or use the arrow keys				isFocusable,isSlider	scrollLeft,scrollRight,scrollUp,scrollDown,increase,decrease	0	0	24	649
+4	42							0	0	1028	711
+2	43						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8
+2	44						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	1012	8
+2	45						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8

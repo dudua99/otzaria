@@ -1,0 +1,3 @@
+﻿fg=True foreground=262502 hwnd=262502 focusEvents=200
+start	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	hwndCaret=1114658 rc=646,372,647,373 flags=0 hwndFocus=1114658
+lastFocusEvent=ControlType.Pane|FLUTTERVIEW total=200
