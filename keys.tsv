@@ -1,0 +1,202 @@
+﻿
+### home
+== snap 1 home (129 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+tab#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#6	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#7	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#8	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#9	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#10	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#11	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#12	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#13	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#14	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#15	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#16	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#17	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#18	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#19	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#20	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#21	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#22	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#23	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#24	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#25	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+shifttab#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+shifttab#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+shifttab#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+
+### library
+combo ctrl+l	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+== snap 2 library (8 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+down#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+down#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+down#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+down#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+down#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+down#6	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+right#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#6	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#7	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+tab#8	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+1	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+== snap 3 library-after (8 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+
+### findref
+combo ctrl+o	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+caret Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+type	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	hwndCaret=131446 rc=0,0,1,1 flags=0 hwndFocus=131446
+== snap 4 findref (8 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+enter#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+== snap 5 reader (8 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+
+### reader-keys
+tab#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#6	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#7	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#8	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#9	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#10	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#11	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#12	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#13	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#14	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#15	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#16	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#17	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#18	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#19	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#20	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+pagedown#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+== snap 6 reader-after-keys (8 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+
+### ctxmenu-keyboard
+combo shift+f10	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+== snap 7 ctx-shiftf10 (6 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+escape#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+== snap 8 ctx-appskey (6 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+escape#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+
+### ctxmenu-mouse
+== snap 9 ctx-mouse (6 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+down#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+escape#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+
+### commentary
+invoke 'מפרשים' not found
+
+### inbook
+combo ctrl+f	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+type	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+enter#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+== snap 10 inbook (7 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+tab#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#6	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#7	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#8	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#9	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#10	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+down#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+escape#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+
+### bookmark-dialog
+combo ctrl+b	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+== snap 11 dialog-bookmark (6 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+tab#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+tab#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+escape#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+
+### history
+combo ctrl+h	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+== snap 12 history (6 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+escape#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+
+### search
+combo ctrl+shift+f	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+caret Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+type	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	hwndCaret=131446 rc=60,111,61,112 flags=0 hwndFocus=131446
+== snap 13 search (6 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+enter#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+== snap 14 search-results (9 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+tab#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#6	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#7	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#8	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#9	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#10	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#11	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#12	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+down#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+down#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+down#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+
+### settings
+combo ctrl+comma	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+== snap 15 settings (7 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+tab#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#4	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#5	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#6	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#7	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#8	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#9	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#10	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#11	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#12	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#13	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#14	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#15	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=459,152,460,153 flags=0 hwndFocus=131446
+tab#16	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+tab#17	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+tab#18	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+tab#19	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+tab#20	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+tab#21	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+tab#22	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+tab#23	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+tab#24	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+tab#25	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+down#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+down#2	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+down#3	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+== snap 16 settings-after (7 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+
+### more
+combo ctrl+m	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+== snap 17 tools (7 ms) focus: Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern
+escape#1	Pane	FLUTTERVIEW		48,41,1028x711	no-text-pattern	ev+0	hwndCaret=131446 rc=792,96,793,97 flags=0 hwndFocus=131446
+lastFocusEvent=ControlType.Pane|FLUTTERVIEW total=40
