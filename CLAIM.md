@@ -9,3 +9,4 @@ running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_
 heartbeat: 2026-12-30T03:12:22Z
 heartbeat: 2026-12-30T03:27:24Z (loop)
 heartbeat: 2026-12-30T03:42:27Z (loop)
+done: prbody/perf30-shape-fix 747c6c001 (2026-12-30T03:57:02Z)
