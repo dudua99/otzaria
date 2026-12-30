@@ -11,3 +11,4 @@ next: local tests branch vs base, merge-tree, read run results, assemble qa-shot
 heartbeat: 2026-12-30T18:49:37Z run 52815745210 at the probe step; local tests running (branch then base, list in scratch)
 heartbeat: 2026-12-30T19:02:42Z run1 'after' OK up to settings (key event failed in profile); run2 52817999256 on tmp/wincontrast30-qa-run2 (wip c0d8b072f). local branch tests ~2700 pass
 heartbeat: 2026-12-30T19:18:57Z run2 done -> qa-shots/wincontrast30-real @ 5fa897d26 (20 states, before/after). second-window run on tmp/wincontrast30-mv-run1 (wip 2611d00db). next: base tests counts, mv result, BODY/VERDICT
+heartbeat: 2026-12-30T19:27:58Z mv run 52822382723 running; base tests running
