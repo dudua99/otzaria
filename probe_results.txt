@@ -1,0 +1,43 @@
+flutter merged threads? platform="Windows Server 2025 Datacenter" 10.0 (Build 26100)
+data num1 json=1016742 chars gen=2ms dartEncode=11ms dartEncodeAsString=2ms
+RESULT shape=num mb=1 kind=map js=45ms jsParse=0ms ok=true maxDartGap=20ms maxPlatformRoundTrip=20ms wall=46ms error=null
+RESULT shape=num mb=1 kind=json js=28ms jsParse=0ms ok=true maxDartGap=18ms maxPlatformRoundTrip=0ms wall=28ms error=null
+RESULT shape=num mb=1 kind=string js=28ms jsParse=2ms ok=true maxDartGap=18ms maxPlatformRoundTrip=0ms wall=29ms error=null
+RESULT shape=num mb=1 kind=chunks js=33ms jsParse=2ms ok=true maxDartGap=16ms maxPlatformRoundTrip=16ms wall=33ms error=null
+data num5 json=5082772 chars gen=6ms dartEncode=76ms dartEncodeAsString=12ms
+RESULT shape=num mb=5 kind=map js=201ms jsParse=0ms ok=true maxDartGap=75ms maxPlatformRoundTrip=76ms wall=202ms error=null
+RESULT shape=num mb=5 kind=json js=135ms jsParse=0ms ok=true maxDartGap=74ms maxPlatformRoundTrip=75ms wall=135ms error=null
+RESULT shape=num mb=5 kind=string js=135ms jsParse=8ms ok=true maxDartGap=74ms maxPlatformRoundTrip=74ms wall=136ms error=null
+RESULT shape=num mb=5 kind=chunks js=154ms jsParse=10ms ok=true maxDartGap=20ms maxPlatformRoundTrip=21ms wall=155ms error=null
+data num20 json=20332254 chars gen=54ms dartEncode=256ms dartEncodeAsString=57ms
+RESULT shape=num mb=20 kind=map js=805ms jsParse=0ms ok=true maxDartGap=288ms maxPlatformRoundTrip=288ms wall=805ms error=null
+RESULT shape=num mb=20 kind=json js=539ms jsParse=0ms ok=true maxDartGap=286ms maxPlatformRoundTrip=286ms wall=539ms error=null
+RESULT shape=num mb=20 kind=string js=553ms jsParse=34ms ok=true maxDartGap=289ms maxPlatformRoundTrip=290ms wall=554ms error=null
+RESULT shape=num mb=20 kind=chunks js=605ms jsParse=40ms ok=true maxDartGap=20ms maxPlatformRoundTrip=19ms wall=605ms error=null
+data num50 json=50830859 chars gen=146ms dartEncode=663ms dartEncodeAsString=120ms
+RESULT shape=num mb=50 kind=map js=2149ms jsParse=0ms ok=true maxDartGap=701ms maxPlatformRoundTrip=701ms wall=2150ms error=null
+RESULT shape=num mb=50 kind=json js=1521ms jsParse=0ms ok=true maxDartGap=715ms maxPlatformRoundTrip=715ms wall=1522ms error=null
+RESULT shape=num mb=50 kind=string js=1545ms jsParse=94ms ok=true maxDartGap=731ms maxPlatformRoundTrip=732ms wall=1545ms error=null
+RESULT shape=num mb=50 kind=chunks js=1512ms jsParse=111ms ok=true maxDartGap=27ms maxPlatformRoundTrip=27ms wall=1513ms error=null
+data text1 json=554638 chars gen=5ms dartEncode=2ms dartEncodeAsString=4ms
+RESULT shape=text mb=1 kind=map js=38ms jsParse=0ms ok=true maxDartGap=22ms maxPlatformRoundTrip=22ms wall=38ms error=null
+RESULT shape=text mb=1 kind=json js=35ms jsParse=0ms ok=true maxDartGap=26ms maxPlatformRoundTrip=0ms wall=35ms error=null
+RESULT shape=text mb=1 kind=string js=36ms jsParse=0ms ok=true maxDartGap=26ms maxPlatformRoundTrip=0ms wall=37ms error=null
+RESULT shape=text mb=1 kind=chunks js=44ms jsParse=0ms ok=true maxDartGap=25ms maxPlatformRoundTrip=25ms wall=44ms error=null
+data text5 json=2779828 chars gen=29ms dartEncode=18ms dartEncodeAsString=20ms
+RESULT shape=text mb=5 kind=map js=190ms jsParse=0ms ok=true maxDartGap=112ms maxPlatformRoundTrip=112ms wall=191ms error=null
+RESULT shape=text mb=5 kind=json js=170ms jsParse=0ms ok=true maxDartGap=107ms maxPlatformRoundTrip=107ms wall=171ms error=null
+RESULT shape=text mb=5 kind=string js=177ms jsParse=1ms ok=true maxDartGap=110ms maxPlatformRoundTrip=110ms wall=177ms error=null
+RESULT shape=text mb=5 kind=chunks js=203ms jsParse=2ms ok=true maxDartGap=41ms maxPlatformRoundTrip=55ms wall=203ms error=null
+data text20 json=11152895 chars gen=98ms dartEncode=55ms dartEncodeAsString=95ms
+RESULT shape=text mb=20 kind=map js=777ms jsParse=0ms ok=true maxDartGap=433ms maxPlatformRoundTrip=433ms wall=778ms error=null
+RESULT shape=text mb=20 kind=json js=717ms jsParse=0ms ok=true maxDartGap=429ms maxPlatformRoundTrip=429ms wall=717ms error=null
+RESULT shape=text mb=20 kind=string js=785ms jsParse=7ms ok=true maxDartGap=456ms maxPlatformRoundTrip=457ms wall=786ms error=null
+RESULT shape=text mb=20 kind=chunks js=824ms jsParse=7ms ok=true maxDartGap=44ms maxPlatformRoundTrip=55ms wall=825ms error=null
+data text50 json=27929395 chars gen=291ms dartEncode=179ms dartEncodeAsString=236ms
+RESULT shape=text mb=50 kind=map js=2196ms jsParse=0ms ok=true maxDartGap=1076ms maxPlatformRoundTrip=1076ms wall=2197ms error=null
+RESULT shape=text mb=50 kind=json js=2091ms jsParse=0ms ok=true maxDartGap=1093ms maxPlatformRoundTrip=1094ms wall=2091ms error=null
+RESULT shape=text mb=50 kind=string js=2129ms jsParse=35ms ok=true maxDartGap=1130ms maxPlatformRoundTrip=1130ms wall=2130ms error=null
+RESULT shape=text mb=50 kind=chunks js=2297ms jsParse=40ms ok=true maxDartGap=62ms maxPlatformRoundTrip=64ms wall=2298ms error=null
+FINISHED
+158.0.4370.61
