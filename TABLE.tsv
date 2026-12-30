@@ -1,0 +1,71 @@
+מקום	סוג	איך
+lib/app_report/services/crash_report_flow.dart:80	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/core/ui_snack.dart:145	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/core/ui_snack.dart:159	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/indexing/bloc/indexing_bloc.dart:62	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/library/view/book_preview_panel.dart:333	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/library/view/library_drawer_motion.dart:176	כבר מכוסה	המשך מ-AppMotion.duration (שורה 57)
+lib/library/view/library_panel.dart:1547	כבר מכוסה	המשך מ-AppMotion.duration ב-_settle
+lib/migration/sync/background_db_sync_worker.dart:101	לא אנימציה	זמן שנמדד (תוצאת סנכרון)
+lib/navigation/view/main_window_screen.dart:1348	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/navigation/view/reading_tab_strip.dart:248	לא היה מכוסה, תוקן	AppMotion.scrollPosition
+lib/navigation/view/reading_tab_strip.dart:250	לא היה מכוסה, תוקן	AppMotion.scrollPosition (אותה קריאה)
+lib/pdf_book/bloc/pdf_book_bloc.dart:508	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/bloc/pdf_book_bloc.dart:567	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/bloc/pdf_book_bloc.dart:818	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/view/pdf_book_screen.dart:488	כבר מכוסה	TabController.animateTo: animationDuration = AppMotion.tabSwitch
+lib/pdf_book/view/pdf_book_screen.dart:560	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/view/pdf_book_screen.dart:1783	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/view/pdf_book_screen.dart:3224	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/view/pdf_book_screen.dart:3226	כבר מכוסה	המשך מ-AppMotion.duration (3211)
+lib/pdf_book/view/pdf_book_screen.dart:3235	כבר מכוסה	המשך מ-AppMotion.duration (3211)
+lib/pdf_book/view/pdf_book_screen.dart:3255	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/view/pdf_book_screen.dart:3879	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/view/pdf_book_screen.dart:5683	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/view/pdf_book_screen.dart:5784	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/view/pdf_book_screen.dart:6746	לא אנימציה	Duration.zero (קפיצה)
+lib/pdf_book/view/pdf_commentary_panel.dart:811	כבר מכוסה	TabController.animateTo: animationDuration = AppMotion.tabSwitch
+lib/pdf_book/view/pdf_commentators_tab_screen.dart:466	כבר מכוסה	TabController.animateTo: animationDuration = AppMotion.tabSwitch
+lib/pdf_book/view/pdf_commentators_tab_screen.dart:475	כבר מכוסה	TabController.animateTo: animationDuration = AppMotion.tabSwitch
+lib/plugins/services/plugin_reader_actions.dart:109	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/plugins/view/plugin_new_tab_page_choice.dart:57	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/settings/panels/custom_folders_panel.dart:192	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/tabs/bloc/tabs_bloc.dart:988	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/tabs/bloc/tabs_bloc.dart:1183	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/tabs/view/pane_drag_handle.dart:270	לא היה מכוסה, תוקן	AppMotion.duration
+lib/text_book/view/alt_toc_sidebar_view.dart:817	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/combined_view/combined_book_screen.dart:1314	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/combined_view/combined_book_screen.dart:1333	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/combined_view/combined_book_screen.dart:1415	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/text_book/view/commentators_tab_screen.dart:1021	כבר מכוסה	TabController.animateTo: animationDuration = AppMotion.tabSwitch
+lib/text_book/view/commentators_tab_screen.dart:1053	כבר מכוסה	TabController.animateTo: animationDuration = AppMotion.tabSwitch
+lib/text_book/view/error_report_dialog.dart:1085	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/text_book/view/page_shape/page_shape_screen.dart:1175	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/page_shape/page_shape_screen.dart:3320	לא היה מכוסה, תוקן	AppMotion.scroll + jumpBy
+lib/text_book/view/page_shape/simple_text_viewer.dart:1243	לא היה מכוסה, תוקן	AppMotion.scroll + jumpBy
+lib/text_book/view/page_shape/simple_text_viewer.dart:1406	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/page_shape/simple_text_viewer.dart:1623	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/text_book/view/page_shape/simple_text_viewer.dart:2178	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/page_shape/simple_text_viewer.dart:2199	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/page_shape/simple_text_viewer.dart:2227	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/page_shape/simple_text_viewer.dart:2241	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/page_shape/simple_text_viewer.dart:2270	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/reading_viewport/line_scroll_controller.dart:425	לא אנימציה	Duration.zero (קפיצה)
+lib/text_book/view/tabbed_commentary_panel.dart:147	כבר מכוסה	TabController.animateTo: animationDuration = AppMotion.tabSwitch
+lib/text_book/view/tabbed_commentary_panel.dart:329	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/text_book_screen.dart:2417	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/text_book_screen.dart:2533	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/text_book_screen.dart:3600	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/text_book_screen.dart:3612	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/text_book_search_screen.dart:851	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/text_book/view/toc_navigator_screen.dart:212	תוקן בשורש	scrollToLine: LineScrollController מעביר את המשך דרך AppMotion.controller
+lib/theme/app_motion.dart:70	כבר מכוסה	AppMotion עצמו
+lib/tools/calendar/bloc/calendar_cubit.dart:610	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/tools/calendar/bloc/calendar_cubit.dart:1944	לא אנימציה	משך הצגת הודעה (UiSnack)
+lib/tools/view/tools_launcher_panel.dart:2562	לא היה מכוסה, תוקן	AppMotion.duration
+lib/widgets/controls/bar_split_button.dart:236	לא היה מכוסה, תוקן	AppMotion.duration
+lib/widgets/layout/expandable_card.dart:59	לא היה מכוסה, תוקן	AppMotion.controller (כבר כוסה ב-didChangeDependencies; שונה בשביל הכלל)
+lib/widgets/misc/keyboard_dialog_navigation.dart:226	לא היה מכוסה, תוקן	AppMotion.duration (moveTo קופץ במשך 0)
+lib/widgets/navigation/app_top_bar.dart:353	לא היה מכוסה, תוקן	AppMotion.controller (כבר כוסה ב-didChangeDependencies; שונה בשביל הכלל)
+lib/widgets/navigation/app_top_bar.dart:443	כבר מכוסה	משך הבקר מ-AppMotion.duration ב-didChangeDependencies
+lib/widgets/navigation/app_top_bar.dart:706	לא היה מכוסה, תוקן	AppMotion.controller (כבר כוסה ב-didChangeDependencies; שונה בשביל הכלל)
