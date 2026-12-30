@@ -332,7 +332,7 @@ const _skipChain = {
   'DecoratedBox', 'ColoredBox', 'ClipRRect', 'ClipPath', 'Material',
   'InkWell', 'InkResponse', 'GestureDetector', 'RawGestureDetector',
   'Focus', 'Actions', 'Shortcuts', 'FocusScope', 'Tooltip', 'Opacity',
-  'Transform', 'AnimatedContainer', 'AnimatedScale', 'IconTheme',
+  'Transform', 'AnimatedContainer', 'AnimatedScale',
   'IconButtonTheme', 'Theme', 'AnimatedTheme', 'ListenableBuilder',
   'AnimatedBuilder', 'ValueListenableBuilder', 'LayoutBuilder',
   'IntrinsicHeight', 'IntrinsicWidth', 'LimitedBox', 'Offstage',
