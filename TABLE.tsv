@@ -1,0 +1,61 @@
+ענף	קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+a	lib/tzurat_hadaf/view/talmud_daf_view.dart	2446	267	lib/tzurat_hadaf/view/talmud_daf_pager.dart	2207	הווידג׳ט TalmudDafPager והמצב שלו (TalmudDafPagerState), הטיפוס DafSegmentTap, הפונקציה dafMarkSegmentSource, המחוון _DelayedLoading והסוג _Edge. הקובץ המקורי משאיר את TalmudDafView ואת TalmudDafNavigator, ומייצא את השמות הציבוריים שעברו	216df1094
+a	lib/tzurat_hadaf/view/talmud_daf_pager.dart	2207	2079	lib/tzurat_hadaf/view/talmud_daf_pager_toolbar.dart	133	סרגל הכלים הצף של הדף (_toolbar): פריסה, הגדלה והקטנה, התאמה, חלונית המפרשים, הדפסה והעתקה	91cec57f6
+a	lib/tzurat_hadaf/view/talmud_daf_pager.dart	2079	1953	lib/tzurat_hadaf/view/talmud_daf_pager_zoom.dart	135	הגדלה, התאמה לרוחב או לעמוד, גרירה וגלגלת, ושמירה ושחזור של קנה המידה לכל ספר	9701e9259
+a	lib/tzurat_hadaf/view/talmud_daf_pager.dart	1953	1842	lib/tzurat_hadaf/view/talmud_daf_pager_context_menu.dart	115	תפריט ההקשר (יעד הלחיצה, הכנת התפריט, האזור) וסמן העכבר מעל טקסט	5dcca19cb
+a	lib/tzurat_hadaf/view/talmud_daf_pager.dart	1842	1677	lib/tzurat_hadaf/view/talmud_daf_pager_keyboard.dart	169	קיצורי המקלדת: חצים, PageUp/PageDown, רווח, Home/End, הזזת הבחירה, Ctrl+A, Ctrl+C ו-Ctrl+P	4ab06e57f
+a	lib/printing/view/printing_screen.dart	3685	3685	-	-	לא פוצל: PR פתוח #3036 (מרקר מובנה) משנה את הקובץ	-
+b	lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_update_progress.dart	59	שלבי העדכון ומצב ההתקדמות (LibraryUpdatePhase, LibraryUpdateProgress, LibraryUpdateProgressCallback)	ed63b8f2a
+b	lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_delta_apply_result.dart	70	תוצאת החלת דלתא והחריגות שנושאות אותה	189d441a5
+b	lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_update_exceptions.dart	69	חריגות מקום, גודל קובץ, FAT32, קריאה בלבד, מסד נעול	d8ab4f8af
+b	lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_update_service.dart	30	הממשק LibraryUpdateService ו-FullDbReplacedCallback	c3a7a75ea
+b	lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_delta_run.dart	604	ריצת הדלתא: מקטעים, צעדים, סיום ואיחוד (part)	84e3942bc
+b	lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_delta_step_checks.dart	310	הכנת צעד ובדיקותיו: פריסת patch, prefetch, סטייה, טבלאות נדחות, הרשאות, מקום (part)	db1db4e50
+b	lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_full_download.dart	273	החלפת המסד בהורדה מלאה (part)	208a0d799
+b	lib/library_update/repository/library_update_repository.dart	2568	822	lib/library_update/repository/library_step_apply.dart	387	החלת צעד בתור המסד, נעילת כתיבה, סימוני אימות, גלגול לאחור ולוגים (part)	37f83997c
+b	lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_availability_compute.dart	139	חישוב הזמינות, הסכמה ושידור השינויים (part)	ddffa6acd
+b	lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_session_open.dart	150	פתיחת המנוע, חימום וסגירת הסשן (part)	0d5dfbf89
+b	lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_compaction.dart	90	איחוד הסט ברקע ופינוי הגיבוי (part)	bf76cc49b
+b	lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_download_job.dart	625	עבודת ההורדה וההתקנה, הורדת הוקטורים, מקום ודיווח התקדמות (part)	7ad603531 + 606306047
+b	lib/semantic_search/repository/semantic_search_repository.dart	2442	1283	lib/semantic_search/repository/semantic_model_files.dart	199	קבצי רכיב החיפוש: חסרים, הבטחה, ניקוי ישנים, הורדה (part)	69ffd42ba
+b	lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_download.dart	297	בקשת ההורדה והודעות הכשל (part)	19c12a09a
+b	lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_assets.dart	472	הורדת הקבצים וחילוצם (part)	4e6cb9318
+b	lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_import.dart	392	ייבוא ספרייה קיימת: תיקייה, במקום, חבילה, נכסים (part)	71be53e94
+b	lib/empty_library/bloc/empty_library_bloc.dart	2716	1329	lib/empty_library/bloc/empty_library_storage_location.dart	260	בחירת מיקום ובדיקת מקום פנוי (part)	daf1f201a
+c	lib/plugins/view/plugin_tab_page.dart	1224	1179	lib/plugins/view/plugin_tab_webview_config.dart	54	הגדרות ה-WebView של טאב תוסף ומזהי המחוות שלו (buildPluginTabWebViewSettings, pluginTabWebViewGestureRecognizers). הקובץ הישן מייצא את שניהם.	f119564e3
+c	lib/plugins/services/plugin_extended_validator.dart	2262	1042	lib/plugins/services/plugin_script_comment_stripper.dart	271	הסרת הערות JS ו-HTML מקוד התוסף לפני הסריקה (מחלקה PluginScriptCommentStripper)	bbabd561c
+c	lib/plugins/services/plugin_extended_validator.dart			lib/plugins/services/plugin_design_compliance_check.dart	276	בדיקת תאימות העיצוב של קבצי HTML ו-CSS, ‏DesignComplianceReport ו-_CssChunk (מחלקה PluginDesignComplianceCheck). הקובץ הישן מייצא את DesignComplianceReport.	4fc42bfa0
+c	lib/plugins/services/plugin_extended_validator.dart			lib/plugins/services/plugin_startup_contributions_validation.dart	579	הבדיקה של contributes.startup (קובץ part, פונקציה פרטית אחת)	6bf12b9f7
+c	lib/plugins/services/plugin_extended_validator.dart			lib/plugins/services/plugin_network_manifest_validation.dart	134	הבדיקה של הצהרות הרשת במניפסט (מחלקה PluginNetworkManifestValidation)	2c8ed8fa0
+c	lib/plugins/services/plugin_correction_session_service.dart	1424	1315	lib/plugins/services/plugin_correction_session.dart	112	המחלקה הפרטית _Session (קובץ part, בלי שינוי באף שורה)	6e9206a94
+d	lib/theme/app_fonts.dart	1632	1523	lib/theme/font_models.dart	114	מחלקות הנתונים של הגופנים: FontCategory, FontInfo, SystemFontScanResult, SystemFontFamilyFaces. app_fonts.dart מייצא אותן הלאה, כך שאף קורא לא השתנה	99983d3bf
+d	lib/theme/app_fonts.dart	1523	1231	lib/theme/sfnt_font_coverage.dart	296	קריאת טבלאות SFNT: האם הגופן מכסה עברית, טעמים ורווח, אילו סקריפטים הוא מכסה, והאם הוא serif או sans-serif. השמות _sfnt* הפכו לפונקציות sfnt* ברמת הקובץ	ec90cf1aa
+d	lib/theme/app_fonts.dart	1231	1130	lib/theme/system_font_family_accumulator.dart	107	צבירת ה-faces של כל משפחה בזמן סריקת גופני המערכת ובחירת ה-face הרגיל והבולד. שינויי שמות: _FamilyAccumulator→SystemFontFamilyAccumulator, _FontFaceInfo→SystemFontFaceStyle, _faceKey→systemFontFaceKey, _splitFaceKey→splitSystemFontFaceKey	b7b5cb09d
+d	lib/tools/calendar/widgets/calendar_times_panel.dart	1387	1278	lib/tools/calendar/widgets/calendar_time_entry.dart	114	מודלי זמני הלוח (CalendarTimeEntry, CalendarTimeAlertOption) והבנייה שלהם מהגדרת זמן: entryFromZmanDefinition, ו-_pairedEntry ששמו עכשיו pairedCalendarTimeEntry. הפאנל מייצא אותם הלאה	090239dcd
+d	lib/tools/calendar/widgets/calendar_times_panel.dart	1278	757	lib/tools/calendar/widgets/zman_card.dart	536	כרטיס זמן בודד בגריד, עם השורה המשותפת, הצבעים, המקטעים, פורמט דקות ההתראה והפעלת פעולת ההתראה ברקע. שינויי שמות: _ZmanCard→ZmanCard (נוסף super.key בגלל כלל ה-lint לווידג׳ט ציבורי), _ZmanRowLayout→ZmanRowLayout, _runZmanAlertOp→runZmanAlertOp	5892c1c8a
+e	lib/utils/file/text_encoding.dart	1377	1256	lib/utils/file/legacy_codepages.dart	127	טבלאות דפי-הקוד הישנים (1255, 1252, 862, ISO-8859-8) והפענוח לפיהן	2a29fe4d5
+e	lib/utils/file/text_encoding.dart	1256	1164	lib/utils/file/text_plausibility.dart	92	סיווג התווים ומדד הסבירות של טקסט	487a69d1c
+e	lib/utils/file/text_encoding.dart	1164	1030	lib/utils/file/utf8_scan.dart	138	אימות UTF-8 קפדני	c4cec4ef3
+e	lib/utils/file/html_to_otzaria.dart	1860	1699	lib/utils/file/html_image_resolver.dart	166	פתרון התמונות של ממיר ה-HTML (data URI וקבצים מקומיים)	34a44d410
+e	lib/utils/file/rtf_to_otzaria.dart	1305	1185	lib/utils/file/rtf_tables.dart	125	בניית הטבלאות (תא, שורה, מיזוגים) ומחלקות התא והשורה	779352331
+e	lib/utils/file/rtf_to_otzaria.dart	1185	1093	lib/utils/file/rtf_embedded_units.dart	96	הערות שוליים, תיבות טקסט ותמונות	10ea52418
+e	lib/utils/file/odt_to_otzaria.dart	1274	867	lib/utils/file/odt_style_model.dart	409	מודל הסגנונות: סגנון, מסגרת, עיצוב מחושב, רמת רשימה, והקשר המסמך (פתירת ירושת סגנונות, מונים של הערות ורשימות)	c7c753258
+e	lib/utils/file/odt_to_otzaria.dart	867	593	lib/utils/file/odt_package_resources.dart	283	קריאת המשאבים מתוך חבילת ה-ODT: סגנונות, תמונות רקע, סגנונות רשימה, הגדרות הערות ותמונות	114e6b1ab
+e	lib/utils/file/epub_to_otzaria.dart	1133	986	lib/utils/file/epub_package.dart	158	מבנה החבילה: קבצי הארכיון, נתיבים, מציאת ה-OPF, ה-manifest וה-spine	085f1ea26
+e	lib/utils/file/epub_to_otzaria.dart	986	906	lib/utils/file/epub_image_resolver.dart	84	פתרון התמונות של ממיר ה-EPUB, עם תקרת ההטמעה	69f8a8cbc
+e	lib/utils/file/epub_to_otzaria.dart	906	889	lib/utils/file/epub_package.dart	176	קריאת מאפייני EPUB: epub:type ומאפייני namespace (מצטרף לקובץ החבילה)	f1b6d8f8c
+e	lib/utils/file/epub_to_otzaria.dart	889	756	lib/utils/file/epub_toc.dart	141	קריאת תוכן העניינים המוטמע: nav של EPUB3 ו-NCX של EPUB2	bebb0640d
+e	lib/utils/file/html_to_otzaria.dart	1699	1555	lib/utils/file/html_css.dart	151	קריאת ה-CSS: יישור וכיווניות של בלוק, צבע טקסט, צבע וסוג של קו תחתי, מודגש	be8322cb7
+e	lib/utils/file/html_to_otzaria.dart	1555	1494	lib/utils/file/html_charset.dart	64	זיהוי הקידוד: BOM והצהרת meta charset	f2680d28b
+e	lib/utils/file/text_encoding.dart	1030	1030	-	-	נשאר כך: שאר הקובץ הוא צנרת זיהוי אחת; הניקוד של הקידודים הישנים חולק את _Window, _quality ו-_minLegacyScore עם שאר הקובץ	-
+e	lib/utils/file/html_to_otzaria.dart	1494	1494	-	-	נשאר כך: הליכה על בלוקים, רשימות, טבלאות ו-inline קוראות זו לזו בצורה רקורסיבית ומשתמשות ב-_HtmlContext; פיצול היה דורש לחשוף עשרות שמות פרטיים	-
+e	lib/utils/file/rtf_to_otzaria.dart	1093	1093	-	-	נשאר כך: ה-parser הוא מחלקה אחת עם מצב פרטי משותף; מה שנשאר הוא לולאת ה-parser ומילות הבקרה	-
+f	lib/tools/dictionary/repository/dictionary_lookup_repository.dart	1244	845	lib/tools/dictionary/repository/dictionary_entries.dart	403	מחלקות הערכים של המילונים: ראשי תיבות, ארמית, לעזי רש"י, ופענוח הפירושים של המילון הארמי (ParsedAramaicMeaning, AramaicDictionaryEntryPresentation)	614e4ca6e
+f	lib/semantic_search/engine/keyed_semantic_backend.dart	1347	969	lib/semantic_search/engine/keyed_semantic_host.dart	389	הממשק KeyedSemanticHost ומימושו AppKeyedSemanticHost: מה שהמנוע הסמנטי צריך מהאפליקציה (worker, צד הטקסט המלא, סדר ספרים, ספרים מוסתרים, פתיחת שורה)	f2d2477e5
+f	lib/find_ref/repository/find_ref_db_isolate.dart	1685	775	lib/find_ref/repository/alt_toc_flat_match.dart	275	ההתאמה של שאילתה לתוכן העניינים השטוח (matchAltTocFlatIndex) והמחלקה AltTocQualifiedReferences. פונקציות טהורות, בלי מצב של ה-isolate	8f584c247
+f	lib/find_ref/repository/find_ref_db_isolate.dart	1685	775	lib/find_ref/repository/find_ref_db_worker.dart	645	צד ה-worker: נקודת הכניסה _workerMain, התור (_Job), ה-bootstrap והטיפול בכל בקשה. קובץ part, כי הפרוטוקול בין שני הצדדים פרטי	88aacee89
+f	lib/tools/shamor_zachor/screens/book_detail_screen.dart	1438	1358	lib/tools/shamor_zachor/widgets/section_title_link.dart	86	הווידג'ט של כותרת הלכה שלחיצה עליה פותחת את הספר (היה _SectionTitleLink, עכשיו SectionTitleLink)	3896708a3
+f	lib/tools/shamor_zachor/providers/shamor_zachor_progress_provider.dart	1205	1205	—	—	לא פוצל: ChangeNotifier אחד שכל המתודות שלו חולקות מצב פרטי. כדי לפצל צריך להעביר מתודות ציבוריות ל-extension, וזה משנה את אופן הקריאה להן: fakes בבדיקות שדורסים אותן יפסיקו לעבוד	—
+f	lib/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart	1178	1178	—	—	לא פוצל, מאותה סיבה. מה שאפשר להוציא בלי גישה פרטית הוא רק שתי פונקציות סטטיות של PDF, כ-55 שורות	—
+f	lib/tools/shamor_zachor/screens/book_detail_screen.dart	1438	1358	—	—	מה שנשאר הוא State אחד של המסך. כל פונקציות הבנייה שלו חולקות את אותו מצב (הרחבות, גלילה, עמודות), ולכן הוא נשאר כמו שהוא	—
+f	docs/design-system/DESIGN_SYSTEM.md	—	—	—	—	עדכון השם במסמך מערכת העיצוב: book_detail_screen._SectionTitleLink נקרא עכשיו section_title_link.SectionTitleLink	18507b5e1

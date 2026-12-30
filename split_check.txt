@@ -1,0 +1,720 @@
+
+MISSING code: 440
+  x1 validateSources: () => _validateReplacementSources(
+  x1 errorMessage: packageImportErrorMessage(e, assistantFiles: false),
+  x1 await _withLibraryOperationLocks(targetPath, () async {
+  x1 await _accessGate.verifyReleased(_dbPathIn(backupPath));
+  x3 await _cleanupCommittedImport(
+  x1 () => _discardBackupDir(backupDir!),
+  x2 await _restoreDatabaseFiles(backupDir, backupPath!);
+  x1 await clearFilePickerCache();
+  x1 await _validateReplacementSources(
+  x1 errorMessage: packageImportErrorMessage(
+  x1 final stagedDb = _dbPathIn(staged.booksDir);
+  x1 ...await _presentComponents(staged.booksDir),
+  x1 if (!await promoteStagedImport(staged.booksDir, target)) {
+  x1 if (!importsDb && !await File(_dbPathIn(target)).exists()) {
+  x1 '${_extractTitle(component)}\n'
+  x1 if (importsDb) await _checkDbSchemaOffThread(_dbPathIn(staging));
+  x1 if (!await promoteStagedImport(staging, target)) {
+  x1 : await _presentComponents(directoryPath);
+  x1 fallbackRatio: _fallbackExpansion(asset),
+  x1 await _withLibraryOperationLocks(libraryPath, () async {
+  x1 if (await File(_dbPathIn(libraryPath)).exists()) {
+  x1 final certificateFailure = _certificateFailure(error);
+  x1 await _hasReusableAssets(_downloadAssets, _downloadDir)) {
+  x1 hasReusable: (directory) => _hasReusableAssets(activeAssets, directory),
+  x1 stallTimeout: _downloadStallTimeout,
+  x1 await _writeTalmudVersionMarker(staging.path, version);
+  x1 if (!await _recoverLegacyTalmudReplacement(outputDir)) return;
+  x1 if (hadPrevious) await _deleteEntity(previous.path);
+  x1 await _deleteEntity(staging.path);
+  x1 normalizeForFindRefMatch,
+  x1 if (_hasWindowsReadOnlyAttribute(dbPath)) {
+  x1 final verifyTotalHint = await _readIntQuietly(hintFile);
+  x1 final verifyTableBytes = await _readTableBytesQuietly(tableBytesFile);
+  x2 applyProgress: _fraction(rowsDone, rowsTotal),
+  x4 applyProgress: _fraction(done, total),
+  x1 await _writeTableBytesQuietly(run.tableBytesFile, mergedTableBytes);
+  x1 await _writeIntQuietly(run.hintFile, run.lastVerifyDone);
+  x1 final changeCounter = await _databaseChangeCounter(dbPath);
+  x1 await _databaseChangeCounter(dbPath) != changeCounter ||
+  x1 () => _verifyTablesInIsolateWithProgress(
+  x1 final resumeToken = _fullDbResumeToken(asset);
+  x1 () => _verifyFullDbInIsolate(newDbPath, plan.targetVersion),
+  x1 if (error is FileSystemException && _isPermissionError(error)) {
+  x1 () => _applyPatchInIsolate(
+  x1 final local = await _readLocalVersion(versionReader, dbPath);
+  x1 report.dbVersionAfter = (await _readLocalVersion(
+  x1 _validateNetwork(manifestJson, declaredPermissions, errors, warnings);
+  x1 _markupFileRe.hasMatch(relName) ? _withoutHtmlComments(text) : text,
+  x2 _requireMinVersion(
+  x1 final design = _checkDesignCompliance(files);
+  x1 _searchUiOptionsMinVersion,
+  x3 _validateBookFilters(
+  x1 static void _validateStartupContributions(
+  x1 _startupContributionsMinVersion,
+  x1 '$_startupContributionsMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 _validateWhenConditions(manifest, startup, startupMap, errors);
+  x2 _validateNewTabItems(
+  x1 _validateContextMenuActions(
+  x1 _searchSubmitRoutingMinVersion,
+  x1 '$_searchSubmitRoutingMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 _searchResultsActionMinVersion,
+  x1 '$_searchResultsActionMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 _searchResultsActionIconMinVersion,
+  x1 _validateSearchFieldActions(
+  x1 _externalEditionsMinVersion,
+  x1 '$_externalEditionsMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 _validateLibraryBooks(manifest, startup, declaredPermissions, errors);
+  x1 _declarativeProgramsMinVersion,
+  x1 '$_declarativeProgramsMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 for (final entry in _commandMinVersions.entries) {
+  x1 _boundToolbarOpenPluginMinVersion,
+  x1 '$_boundToolbarOpenPluginMinVersion, אך minAppVersion שהוצהר הוא '
+  x1 for (final entry in _actionMinVersions.entries) {
+  x1 static void _validateNetwork(
+  x1 final cleaned = _stripCommentsForScan(text);
+  x1 _stripCommentsForScan(html ? _withoutHtmlComments(text) : text);
+  x1 static String _withoutHtmlComments(String text) {
+  x1 static String _stripCommentsForScan(String text) {
+  x1 static DesignComplianceReport _checkDesignCompliance(
+  x1 PlacedHit,
+  x1 SearchOptions,
+  x1 if (identical(this, _instance)) {
+  x1 _sharedChanges.add(next);
+  x2 _log('consent', error, stackTrace);
+  x1 _log('warmUp', error, stackTrace);
+  x1 _log('disable', error, stackTrace);
+  x1 final failure = _failureOf(error);
+  x1 _log('download', error, stackTrace);
+  x1 _jobTotalBytes = _jobModelBytes + _downloadSizeOf(chain ?? [?release]);
+  x1 await _ensureOwnedOrAbsent(paths.vectorsDirectory, allowEmpty: true);
+  x1 await _ensureOwnedOrAbsent(paths.vectorsDownloadDirectory);
+  x1 if (chain == null || !_isBrokenDelta(error)) rethrow;
+  x1 _log('delta ${release.releaseTag}', error, stackTrace);
+  x4 _log('cleanup', error, stackTrace);
+  x1 _windowsIdentityFile(paths),
+  x2 _log('install', failure, StackTrace.current);
+  x1 _log('compact', failure, StackTrace.current);
+  x1 _log('compact', error, stackTrace);
+  x1 await _ensureOwnedOrAbsent(
+  x1 await _checkPublishedIdentity(partial, identity);
+  x1 await _hasLinkedModelFiles(paths) ||
+  x1 if (zipped == null || cancelled() || _isCancellation(error)) rethrow;
+  x1 _log('download ${file.name}; trying ${zipped.name}', error, stackTrace);
+  x1 if (face != null) yield MapEntry(_faceKey(path, index), face);
+  x1 final builders = <String, _FamilyAccumulator>{};
+  x1 final allBuilders = <String, _FamilyAccumulator>{};
+  x1 final sourcePath = _splitFaceKey(face.key).path;
+  x2 () => _FamilyAccumulator(family),
+  x1 allAcc.addDescription(_sfntScripts(bytes), info.monospace);
+  x1 if (!_sfntSupportsHebrew(bytes) || !_sfntMapsSpace(bytes)) continue;
+  x1 category: _sfntCategory(bytes),
+  x1 supportsTaamim: _sfntSupportsTaamim(bytes),
+  x1 static bool _sfntSupportsHebrew(Uint8List data) => _sfntCoversAny(
+  x1 static Set<String> _sfntScripts(Uint8List data) {
+  x1 _sfntCoversAny(data, (start, end) {
+  x1 static const List<({String name, int start, int end})> _scriptRanges = [
+  x1 static bool _sfntSupportsTaamim(Uint8List data) => _sfntCoversAny(
+  x1 static bool _sfntMapsSpace(Uint8List data) => _sfntCoversAny(
+  x1 static bool _sfntCoversAny(
+  x1 if (_sfntCoversAny(data, overlaps, fontOffset, codePoint)) {
+  x1 final encDirSize =
+  x1 encodingRecordsOffset + cmapNumTables * encodingRecordSize;
+  x1 static FontCategory _sfntCategory(Uint8List data, [int base = 0]) {
+  x1 final cat = _sfntCategory(data, fontOffset);
+  x1 return bytes != null && _sfntMapsSpace(bytes) ? bytes : null;
+  x1 !_sfntMapsSpace(bytes)) {
+  x1 static bool _isBoldSibling(_FontFaceInfo regular, _FontFaceInfo candidate) {
+  x1 static _FontFaceInfo? _sfntFaceInfo(Uint8List data) {
+  x1 return _FontFaceInfo(
+  x1 _sfntSupportsHebrew(data);
+  x1 _sfntSupportsTaamim(data);
+  x1 static FontCategory debugSfntCategory(Uint8List data) => _sfntCategory(data);
+  x1 String _faceKey(String path, int index) => '$path$_faceKeySeparator$index';
+  x1 ({String path, int? index}) _splitFaceKey(String key) {
+  x1 class _FontFaceInfo {
+  x1 const _FontFaceInfo({
+  x1 class _FamilyAccumulator {
+  x1 _FamilyAccumulator(this.family);
+  x1 required _FontFaceInfo info,
+  x1 final regular = _splitFaceKey(_regularPath ?? _boldPath!);
+  x1 final bold = boldKey == null ? null : _splitFaceKey(boldKey);
+  x1 CalendarTimeEntry? _pairedEntry(
+  x1 final paired = _pairedEntry(def, visible[j], dailyTimes);
+  x1 Widget card(CalendarTimeEntry entry, _ZmanRowLayout layout) =>
+  x1 _ZmanCard(
+  x1 final layout = _ZmanRowLayout.of(
+  x3 _runZmanAlertOp(
+  x1 void _runZmanAlertOp(Future<void> future) {
+  x1 class _ZmanRowLayout {
+  x1 const _ZmanRowLayout({
+  x1 factory _ZmanRowLayout.of(
+  x1 return _ZmanRowLayout(
+  x1 (e) => _ZmanCard._segmentsOf(e).any((s) => s.label.isNotEmpty),
+  x1 class _ZmanCard extends StatelessWidget {
+  x1 final _ZmanRowLayout layout;
+  x1 const _ZmanCard({
+  x1 _runZmanAlertOp(cubit.cancelZmanAlertPreference(timeId: option.id));
+  x2 child: _SectionTitleLink(
+  x1 class _SectionTitleLink extends StatefulWidget {
+  x1 const _SectionTitleLink({
+  x1 State<_SectionTitleLink> createState() => _SectionTitleLinkState();
+  x1 class _SectionTitleLinkState extends State<_SectionTitleLink> {
+  x1 _setTransform(scale.clamp(_minimumScale(g), maxScale), Offset(t.x, t.y));
+  x1 next = (_scale * factor).clamp(_minimumScale(g), maxScale).toDouble();
+  x1 final files = _ArchiveFiles(archive);
+  x1 final opfPath = _findOpfPath(files);
+  x1 opf = xml.XmlDocument.parse(_decodeBytes(opfBytes));
+  x1 final opfDir = _dirOf(opfPath);
+  x1 final manifest = _parseManifest(opf, opfDir);
+  x1 final spine = _parseSpine(opf, manifest);
+  x1 images: _EpubImageResolver(
+  x1 stripSelfClosingRawTextTags(_decodeBytes(chapterBytes)),
+  x1 for (final t in _parseTocEntries(files, manifest)) {
+  x2 ctx.baseDir = _dirOf(ch.path);
+  x1 class _TocRef {
+  x1 const _TocRef(this.pathLower, this.fragment, this.title, this.depth);
+  x1 List<_TocRef> _parseTocEntries(
+  x1 _ArchiveFiles files,
+  x3 Map<String, _ManifestItem> manifest,
+  x1 final entries = <_TocRef>[];
+  x1 final path = _resolveHref(baseDir, href);
+  x1 entries.add(_TocRef(path.toLowerCase(), fragment, title, depth));
+  x1 stripSelfClosingRawTextTags(_decodeBytes(bytes)),
+  x1 final navBase = _dirOf(item.path);
+  x1 if (_hasEpubType(nav, const {'toc'})) {
+  x1 doc = xml.XmlDocument.parse(_decodeBytes(bytes));
+  x1 final ncxBase = _dirOf(item.path);
+  x1 for (final meta in _elementsByLocal(opf, 'meta')) {
+  x1 class _ArchiveFiles {
+  x1 _ArchiveFiles(Archive archive) {
+  x1 final normalized = _normalizePath(file.name);
+  x2 final _ArchiveFiles files;
+  x1 final _EpubImageResolver images;
+  x1 String _decodeBytes(List<int> bytes) => decodeTextBytesSmart(
+  x1 String _normalizePath(String path) {
+  x1 String _dirOf(String path) {
+  x1 String _resolveHref(String baseDir, String href) {
+  x1 if (h.startsWith('/')) return _normalizePath(h);
+  x1 return _normalizePath(baseDir.isEmpty ? h : '$baseDir/$h');
+  x1 Iterable<xml.XmlElement> _elementsByLocal(xml.XmlNode root, String local) =>
+
+MISSING imports/comments/brackets: 9
+  x1 import 'package:otzaria/search/seforim/noted_line.dart'
+  x1 show noteBreak, notedLinesOf;
+  x1 /// התווית נבנית כ-"<כותרת> <שעה>" (`_pairedEntry`); מפרקים ברווח האחרון.
+  x1 // `_pairedEntry` בונה את alertOptions באותו סדר ובאותה נוכחות כמו
+  x1 // כותרת ממורכזת כמו ב-_ZmanCard
+  x1 /// פותר `src` של תמונה. מחזיר [_ResolvedImage.missing] כשאין מה להציג —
+  x1 /// עיצוב הבלוק עצמו — נצמד רק לבלוק שנפלט כשורה אחת (ראו [_BlockStyle.css]).
+  x1 /// התכונות ש-[_BlockStyle] כבר כותב בעצמו — כתיבתן שוב מתוך ה-`style` המקורי
+  x1 /// ([sanitizeCssColor], [cssVerticalAlign], [_cssTextAlign]) לפני שהוא נכנס
+
+ADDED code: 523
+  x3 ),
+  x1 identity,
+  x1 return;
+  x1 stallTimeout: EmptyLibraryBloc._downloadStallTimeout,
+  x2 rethrow;
+  x1 await EmptyLibraryBloc._writeTalmudVersionMarker(staging.path, version);
+  x1 if (!await EmptyLibraryBloc._recoverLegacyTalmudReplacement(outputDir)) {
+  x1 if (hadPrevious) await EmptyLibraryBloc._deleteEntity(previous.path);
+  x1 await EmptyLibraryBloc._deleteEntity(staging.path);
+  x2 ) {
+  x1 e,
+  x2 dbPath,
+  x1 target,
+  x2 )) {
+  x1 await EmptyLibraryBloc._withLibraryOperationLocks(libraryPath, () async {
+  x1 if (await File(EmptyLibraryBloc._dbPathIn(libraryPath)).exists()) {
+  x1 final certificateFailure = EmptyLibraryBloc._certificateFailure(error);
+  x1 await EmptyLibraryBloc._hasReusableAssets(
+  x1 _downloadAssets,
+  x1 _downloadDir,
+  x1 hasReusable: (directory) =>
+  x1 EmptyLibraryBloc._hasReusableAssets(activeAssets, directory),
+  x1 validateSources: () => EmptyLibraryBloc._validateReplacementSources(
+  x2 errorMessage: EmptyLibraryBloc.packageImportErrorMessage(
+  x1 assistantFiles: false,
+  x1 await EmptyLibraryBloc._withLibraryOperationLocks(targetPath, () async {
+  x1 await _accessGate.verifyReleased(
+  x1 EmptyLibraryBloc._dbPathIn(backupPath),
+  x3 await EmptyLibraryBloc._cleanupCommittedImport(
+  x1 () => EmptyLibraryBloc._discardBackupDir(backupDir!),
+  x2 await EmptyLibraryBloc._restoreDatabaseFiles(backupDir, backupPath!);
+  x1 await EmptyLibraryBloc.clearFilePickerCache();
+  x1 await EmptyLibraryBloc._validateReplacementSources(
+  x1 final stagedDb = EmptyLibraryBloc._dbPathIn(staged.booksDir);
+  x1 ...await EmptyLibraryBloc._presentComponents(staged.booksDir),
+  x1 if (!await EmptyLibraryBloc.promoteStagedImport(
+  x1 staged.booksDir,
+  x1 if (!importsDb &&
+  x1 !await File(EmptyLibraryBloc._dbPathIn(target)).exists()) {
+  x1 '${EmptyLibraryBloc._extractTitle(component)}\n'
+  x1 if (importsDb) {
+  x1 await _checkDbSchemaOffThread(EmptyLibraryBloc._dbPathIn(staging));
+  x1 if (!await EmptyLibraryBloc.promoteStagedImport(staging, target)) {
+  x1 : await EmptyLibraryBloc._presentComponents(directoryPath);
+  x1 fallbackRatio: EmptyLibraryBloc._fallbackExpansion(asset),
+  x1 if (LibraryUpdateRepository._hasWindowsReadOnlyAttribute(dbPath)) {
+  x1 final verifyTotalHint = await LibraryUpdateRepository._readIntQuietly(
+  x1 hintFile,
+  x1 final verifyTableBytes =
+  x1 await LibraryUpdateRepository._readTableBytesQuietly(tableBytesFile);
+  x2 applyProgress: LibraryUpdateRepository._fraction(rowsDone, rowsTotal),
+  x4 applyProgress: LibraryUpdateRepository._fraction(done, total),
+  x1 await LibraryUpdateRepository._writeTableBytesQuietly(
+  x1 run.tableBytesFile,
+  x1 mergedTableBytes,
+  x1 await LibraryUpdateRepository._writeIntQuietly(
+  x1 run.hintFile,
+  x1 run.lastVerifyDone,
+  x2 stackTrace,
+  x1 final changeCounter =
+  x1 await LibraryUpdateRepository._databaseChangeCounter(dbPath);
+  x1 await LibraryUpdateRepository._databaseChangeCounter(
+  x1 ) !=
+  x1 changeCounter ||
+  x1 () => LibraryUpdateRepository._verifyTablesInIsolateWithProgress(
+  x1 final resumeToken = LibraryUpdateRepository._fullDbResumeToken(asset);
+  x1 newDbPath,
+  x1 () => LibraryUpdateRepository._verifyFullDbInIsolate(
+  x1 plan.targetVersion,
+  x1 if (error is FileSystemException &&
+  x1 LibraryUpdateRepository._isPermissionError(error)) {
+  x1 () => LibraryUpdateRepository._applyPatchInIsolate(
+  x1 final local = await LibraryUpdateRepository._readLocalVersion(
+  x1 versionReader,
+  x1 report.dbVersionAfter = (await LibraryUpdateRepository._readLocalVersion(
+  x1 abstract final class PluginDesignComplianceCheck {
+  x1 static DesignComplianceReport check(
+  x1 PluginNetworkManifestValidation.validate(
+  x1 manifestJson,
+  x2 declaredPermissions,
+  x3 errors,
+  x1 warnings,
+  x2 manifest,
+  x1 _markupFileRe.hasMatch(relName)
+  x1 ? PluginScriptCommentStripper.withoutHtmlComments(text)
+  x1 : text,
+  x1 final design = PluginDesignComplianceCheck.check(files);
+  x1 final cleaned = PluginScriptCommentStripper.stripComments(text);
+  x1 PluginScriptCommentStripper.stripComments(
+  x1 html ? PluginScriptCommentStripper.withoutHtmlComments(text) : text,
+  x1 abstract final class PluginNetworkManifestValidation {
+  x1 static void validate(
+  x1 abstract final class PluginScriptCommentStripper {
+  x1 static String withoutHtmlComments(String text) {
+  x1 static String stripComments(String text) {
+  x1 void _validateStartupContributions(
+  x1 PluginExtendedValidator._startupContributionsMinVersion,
+  x1 '${PluginExtendedValidator._startupContributionsMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 PluginExtendedValidator._validateWhenConditions(
+  x2 startup,
+  x1 startupMap,
+  x2 PluginExtendedValidator._validateNewTabItems(
+  x3 PluginExtendedValidator._validateBookFilters(
+  x1 PluginExtendedValidator._validateContextMenuActions(
+  x1 PluginExtendedValidator._searchSubmitRoutingMinVersion,
+  x1 '${PluginExtendedValidator._searchSubmitRoutingMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 PluginExtendedValidator._searchResultsActionMinVersion,
+  x1 '${PluginExtendedValidator._searchResultsActionMinVersion}, אך minAppVersion שהוצהר הוא '
+  x2 PluginExtendedValidator._requireMinVersion(
+  x1 PluginExtendedValidator._searchResultsActionIconMinVersion,
+  x1 PluginExtendedValidator._searchUiOptionsMinVersion,
+  x1 PluginExtendedValidator._validateSearchFieldActions(
+  x1 PluginExtendedValidator._externalEditionsMinVersion,
+  x1 '${PluginExtendedValidator._externalEditionsMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 PluginExtendedValidator._validateLibraryBooks(
+  x1 PluginExtendedValidator._declarativeProgramsMinVersion,
+  x1 '${PluginExtendedValidator._declarativeProgramsMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 for (final entry in PluginExtendedValidator._commandMinVersions.entries) {
+  x1 PluginExtendedValidator._boundToolbarOpenPluginMinVersion,
+  x1 '${PluginExtendedValidator._boundToolbarOpenPluginMinVersion}, אך minAppVersion שהוצהר הוא '
+  x1 for (final entry in PluginExtendedValidator._actionMinVersions.entries) {
+  x2 super.key,
+  x1 if (identical(this, SemanticSearchRepository._instance)) {
+  x1 SemanticSearchRepository._sharedChanges.add(next);
+  x2 SemanticSearchRepository._log('consent', error, stackTrace);
+  x1 SemanticSearchRepository._log('compact', failure, StackTrace.current);
+  x1 SemanticSearchRepository._log('compact', error, stackTrace);
+  x1 final failure = SemanticSearchRepository._failureOf(error);
+  x1 SemanticSearchRepository._log('download', error, stackTrace);
+  x1 _jobTotalBytes =
+  x1 _jobModelBytes +
+  x1 SemanticSearchRepository._downloadSizeOf(chain ?? [?release]);
+  x3 await SemanticSearchRepository._ensureOwnedOrAbsent(
+  x1 paths.vectorsDirectory,
+  x1 allowEmpty: true,
+  x1 paths.vectorsDownloadDirectory,
+  x1 if (chain == null || !SemanticSearchRepository._isBrokenDelta(error)) {
+  x2 SemanticSearchRepository._log(
+  x1 'delta ${release.releaseTag}',
+  x2 error,
+  x4 SemanticSearchRepository._log('cleanup', error, stackTrace);
+  x1 SemanticSearchRepository._windowsIdentityFile(paths),
+  x2 SemanticSearchRepository._log('install', failure, StackTrace.current);
+  x1 await SemanticSearchRepository._checkPublishedIdentity(
+  x1 partial,
+  x1 await SemanticSearchRepository._hasLinkedModelFiles(paths) ||
+  x1 cancelled() ||
+  x1 if (zipped == null ||
+  x1 SemanticSearchRepository._isCancellation(error)) {
+  x1 'download ${file.name}; trying ${zipped.name}',
+  x1 SemanticSearchRepository._log('warmUp', error, stackTrace);
+  x1 SemanticSearchRepository._log('disable', error, stackTrace);
+  x1 if (face != null) yield MapEntry(systemFontFaceKey(path, index), face);
+  x1 final builders = <String, SystemFontFamilyAccumulator>{};
+  x1 final allBuilders = <String, SystemFontFamilyAccumulator>{};
+  x1 final sourcePath = splitSystemFontFaceKey(face.key).path;
+  x2 () => SystemFontFamilyAccumulator(family),
+  x1 allAcc.addDescription(sfntScripts(bytes), info.monospace);
+  x1 if (!sfntSupportsHebrew(bytes) || !sfntMapsSpace(bytes)) continue;
+  x1 category: sfntCategory(bytes),
+  x1 supportsTaamim: sfntSupportsTaamim(bytes),
+  x1 return bytes != null && sfntMapsSpace(bytes) ? bytes : null;
+  x1 !sfntMapsSpace(bytes)) {
+  x1 static bool _isBoldSibling(
+  x1 SystemFontFaceStyle regular,
+  x1 SystemFontFaceStyle candidate,
+  x1 static SystemFontFaceStyle? _sfntFaceInfo(Uint8List data) {
+  x1 return SystemFontFaceStyle(
+  x1 sfntSupportsHebrew(data);
+  x1 sfntSupportsTaamim(data);
+  x1 static FontCategory debugSfntCategory(Uint8List data) => sfntCategory(data);
+  x1 bool sfntSupportsHebrew(Uint8List data) => sfntCoversAny(
+  x1 Set<String> sfntScripts(Uint8List data) {
+  x1 sfntCoversAny(data, (start, end) {
+  x1 const List<({String name, int start, int end})> _scriptRanges = [
+  x1 bool sfntSupportsTaamim(Uint8List data) => sfntCoversAny(
+  x1 bool sfntMapsSpace(Uint8List data) => sfntCoversAny(
+  x1 bool sfntCoversAny(
+  x1 if (sfntCoversAny(data, overlaps, fontOffset, codePoint)) {
+  x1 final encDirSize = encodingRecordsOffset + cmapNumTables * encodingRecordSize;
+  x1 FontCategory sfntCategory(Uint8List data, [int base = 0]) {
+  x1 final cat = sfntCategory(data, fontOffset);
+  x1 String systemFontFaceKey(String path, int index) =>
+  x1 '$path$_faceKeySeparator$index';
+  x1 ({String path, int? index}) splitSystemFontFaceKey(String key) {
+  x1 class SystemFontFaceStyle {
+  x1 const SystemFontFaceStyle({
+  x1 class SystemFontFamilyAccumulator {
+  x1 SystemFontFamilyAccumulator(this.family);
+  x1 required SystemFontFaceStyle info,
+  x1 final regular = splitSystemFontFaceKey(_regularPath ?? _boldPath!);
+  x1 final bold = boldKey == null ? null : splitSystemFontFaceKey(boldKey);
+  x1 CalendarTimeEntry? pairedCalendarTimeEntry(
+  x1 as zmanim_helpers;
+  x1 final paired = pairedCalendarTimeEntry(def, visible[j], dailyTimes);
+  x1 Widget card(CalendarTimeEntry entry, ZmanRowLayout layout) => ZmanCard(
+  x1 final layout = ZmanRowLayout.of(
+  x3 runZmanAlertOp(
+  x1 void runZmanAlertOp(Future<void> future) {
+  x1 class ZmanRowLayout {
+
+ADDED imports/parts/extensions/comments/brackets: 260
+  x4 part of 'empty_library_bloc.dart';
+  x1 extension EmptyLibraryAssets on EmptyLibraryBloc {
+  x16 );
+  x26 }
+  x3 import 'dart:async';
+  x1 import 'dart:convert';
+  x1 import 'dart:io';
+  x1 import 'dart:isolate';
+  x1 import 'package:otzaria/core/messages/library_messages.dart';
+  x2 import 'package:flutter/foundation.dart';
+  x1 part 'empty_library_download.dart';
+  x1 part 'empty_library_assets.dart';
+  x1 part 'empty_library_import.dart';
+  x1 part 'empty_library_storage_location.dart';
+  x1 extension EmptyLibraryDownload on EmptyLibraryBloc {
+  x1 extension EmptyLibraryImport on EmptyLibraryBloc {
+  x1 extension EmptyLibraryStorageLocation on EmptyLibraryBloc {
+  x1 import 'package:otzaria/find_ref/repository/alt_toc_flat_entry.dart';
+  x1 import 'package:otzaria/migration/database/repository/seforim_repository.dart';
+  x1 import 'package:otzaria/utils/text/text_manipulation.dart'
+  x1 show
+  x1 import 'package:otzaria/find_ref/repository/alt_toc_flat_match.dart';
+  x1 show normalizeForFindRefMatch;
+  x1 export 'package:otzaria/find_ref/repository/alt_toc_flat_match.dart';
+  x1 part 'find_ref_db_worker.dart';
+  x1 part of 'find_ref_db_isolate.dart';
+  x2 import 'package:seforim_library_updater/seforim_library_updater.dart'
+  x1 show PatchApplyResult;
+  x4 part of 'library_update_repository.dart';
+  x1 extension LibraryDeltaRun on LibraryUpdateRepository {
+  x1 extension LibraryDeltaStepChecks on LibraryUpdateRepository {
+  x1 extension LibraryFullDownload on LibraryUpdateRepository {
+  x1 extension LibraryStepApply on LibraryUpdateRepository {
+  x1 import 'package:otzaria/data/sqlite/sqlite3_api.dart' as sqlite3;
+  x1 import '../services/library_db_locks.dart' show describeSqliteError;
+  x2 import 'library_delta_apply_result.dart';
+  x1 import 'library_update_exceptions.dart';
+  x2 import 'library_update_progress.dart';
+  x1 import 'library_update_service.dart';
+  x1 export 'library_delta_apply_result.dart';
+  x1 export 'library_update_exceptions.dart';
+  x1 export 'library_update_progress.dart';
+  x1 export 'library_update_service.dart';
+  x1 part 'library_delta_run.dart';
+  x1 part 'library_delta_step_checks.dart';
+  x1 part 'library_full_download.dart';
+  x1 part 'library_step_apply.dart';
+  x1 show LibraryUpdatePlan;
+  x1 part of 'plugin_correction_session_service.dart';
+  x1 import 'package:otzaria/core/ui_snack.dart';
+  x1 part 'plugin_correction_session.dart';
+  x1 /// בדיקת תאימות העיצוב של קבצי ה-HTML וה-CSS של תוסף.
+  x1 import 'package:otzaria/plugins/services/plugin_design_compliance_check.dart';
+  x1 import 'package:otzaria/plugins/services/plugin_network_manifest_validation.dart';
+  x1 import 'package:otzaria/plugins/services/plugin_script_comment_stripper.dart';
+  x1 export 'package:otzaria/plugins/services/plugin_design_compliance_check.dart'
+  x1 show DesignComplianceReport;
+  x1 part 'plugin_startup_contributions_validation.dart';
+  x1 /// בדיקת הצהרות הרשת של תוסף (allowlist מול הרשאות) בזמן הוולידציה.
+  x1 /// מסיר הערות ו-regex literals מקוד של תוסף לפני סריקת הקריאות ל-API.
+  x1 part of 'plugin_extended_validator.dart';
+  x3 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+  x3 import 'package:flutter/material.dart';
+  x2 import 'package:flutter_bloc/flutter_bloc.dart';
+  x1 import 'package:flutter/gestures.dart';
+  x1 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+  x1 import 'package:otzaria/plugins/services/plugin_asset_scheme.dart';
+  x1 import 'package:otzaria/plugins/services/plugin_download_handler.dart';
+  x1 import 'package:otzaria/widgets/feedback/otzaria_error_state.dart';
+  x1 import 'package:otzaria/plugins/view/plugin_tab_webview_config.dart';
+  x1 export 'package:otzaria/plugins/view/plugin_tab_webview_config.dart'
+  x1 show buildPluginTabWebViewSettings, pluginTabWebViewGestureRecognizers;
+  x6 import 'dart:typed_data';
+  x1 import 'package:otzaria/search/models/search_engine_types.dart'
+  x1 show ResultsOrder;
+  x1 import 'package:otzaria/search/seforim/noted_line.dart' show noteBreak;
+  x1 import 'package:otzaria/semantic_search/engine/keyed_semantic_host.dart';
+  x1 import 'package:otzaria/semantic_search/engine/resolved_result_list.dart';
+  x1 import 'package:otzaria/semantic_search/models/semantic_engine_types.dart';
+  x1 import 'package:otzaria/semantic_search/models/semantic_search_request.dart';
+  x1 import 'package:otzaria_search/otzaria_search.dart'
+  x1 export 'package:otzaria/semantic_search/engine/keyed_semantic_host.dart';
+  x1 import 'package:otzaria/search/seforim/noted_line.dart' show notedLinesOf;
+  x1 show PlacedHit, SearchCancelToken, SearchOptions;
+  x5 part of 'semantic_search_repository.dart';
+  x1 extension SemanticAvailabilityCompute on SemanticSearchRepository {
+  x1 extension SemanticCompaction on SemanticSearchRepository {
+  x1 extension SemanticDownloadJob on SemanticSearchRepository {
+  x1 extension SemanticModelFiles on SemanticSearchRepository {
+  x1 part 'semantic_availability_compute.dart';
+  x1 part 'semantic_session_open.dart';
+  x1 part 'semantic_compaction.dart';
+  x1 part 'semantic_download_job.dart';
+  x1 part 'semantic_model_files.dart';
+  x1 extension SemanticSessionOpen on SemanticSearchRepository {
+  x1 import 'package:otzaria/utils/file/sfnt_bytes.dart';
+  x1 import 'package:otzaria/utils/file/system_font_locator.dart';
+  x3 import 'package:otzaria/theme/font_models.dart';
+  x1 import 'package:otzaria/theme/sfnt_font_coverage.dart';
+  x1 import 'package:otzaria/theme/system_font_family_accumulator.dart';
+  x1 export 'package:otzaria/theme/font_models.dart';
+  x1 import 'package:otzaria/tools/calendar/models/zman_definition.dart';
+  x1 import 'package:otzaria/core/messages/tools_messages.dart';
+  x2 import 'package:otzaria/theme/theme_exports.dart';
+  x1 import 'package:otzaria/tools/calendar/bloc/calendar_cubit.dart';
+  x1 import 'package:otzaria/tools/calendar/helpers/zmanim_helpers.dart'
+  x1 import 'package:otzaria/tools/calendar/dialogs/calendar_zman_alert_dialog.dart';
+  x1 import 'package:otzaria/widgets/widgets_exports.dart';
+  x2 import 'package:otzaria/tools/calendar/widgets/calendar_time_entry.dart';
+  x1 import 'package:otzaria/tools/calendar/widgets/zman_card.dart';
+  x1 export 'package:otzaria/tools/calendar/widgets/calendar_time_entry.dart';
+  x1 // כותרת ממורכזת כמו ב-ZmanCard
+  x1 /// התווית נבנית כ-"<כותרת> <שעה>" (`pairedCalendarTimeEntry`); מפרקים ברווח האחרון.
+  x1 // `pairedCalendarTimeEntry` בונה את alertOptions באותו סדר ובאותה נוכחות כמו
+  x1 import 'package:otzaria/utils/text/text_manipulation.dart' as utils;
+  x1 import 'package:otzaria/tools/dictionary/repository/dictionary_entries.dart';
+  x1 export 'package:otzaria/tools/dictionary/repository/dictionary_entries.dart';
+  x1 import '../widgets/section_title_link.dart';
+  x2 import 'package:otzaria/utils/file/document_format.dart';
+  x1 import 'package:otzaria/tzurat_hadaf/bloc/talmud_daf_bloc.dart';
+  x1 import 'package:otzaria/tzurat_hadaf/bloc/talmud_daf_event.dart';
+  x1 import 'package:otzaria/tzurat_hadaf/bloc/talmud_daf_state.dart';
+  x1 import 'package:otzaria/tzurat_hadaf/models/talmud_daf_ref.dart';
+  x1 import 'package:tzurat_hadaf/tzurat_hadaf.dart';
+  x1 import '../models/daf_reader_actions.dart';
+  x1 import '../repository/daf_divine_names.dart';
+  x1 import '../repository/talmud_daf_repository.dart';
+  x1 import 'package:otzaria/text_display/models/text_display_profile.dart';
+  x1 import 'daf_selection_actions.dart';
+  x1 import 'daf_highlights.dart';
+  x1 part 'talmud_daf_pager_toolbar.dart';
+  x1 part 'talmud_daf_pager_zoom.dart';
+  x1 part 'talmud_daf_pager_context_menu.dart';
+  x1 part 'talmud_daf_pager_keyboard.dart';
+  x4 part of 'talmud_daf_pager.dart';
+  x1 extension _DafPagerContextMenu on TalmudDafPagerState {
+  x1 extension _DafPagerKeyboard on TalmudDafPagerState {
+  x1 extension _DafPagerToolbar on TalmudDafPagerState {
+  x1 extension _DafPagerZoom on TalmudDafPagerState {
+  x1 export 'talmud_daf_pager.dart'
+  x1 import 'talmud_daf_pager.dart';
+  x2 import 'package:otzaria/utils/file/embedded_media.dart';
+  x3 import 'package:otzaria/utils/file/epub_package.dart';
+  x2 import 'package:archive/archive.dart';
+  x3 import 'package:html/dom.dart' as dom;
+  x3 import 'package:xml/xml.dart' as xml;
+  x2 import 'package:otzaria/utils/file/zip_limits.dart';
+  x1 import 'package:html/parser.dart' as html_parser;
+  x1 import 'package:otzaria/utils/file/epub_image_resolver.dart';
+  x1 import 'package:otzaria/utils/file/epub_toc.dart';
+  x1 import 'package:otzaria/utils/file/html_to_otzaria.dart'
+  x1 show collapseHtmlWhitespace, stripSelfClosingRawTextTags;
+  x2 import 'package:otzaria/utils/text/inline_style.dart';
+  x1 /// פותר `src` של תמונה. מחזיר [ResolvedImage.missing] כשאין מה להציג —
+  x1 import 'package:otzaria/utils/file/html_charset.dart';
+  x1 import 'package:otzaria/utils/file/html_css.dart';
+  x1 import 'package:otzaria/utils/file/html_image_resolver.dart';
+  x1 /// עיצוב הבלוק עצמו — נצמד רק לבלוק שנפלט כשורה אחת (ראו [HtmlBlockStyle.css]).
+  x1 /// התכונות ש-[HtmlBlockStyle] כבר כותב בעצמו — כתיבתן שוב מתוך ה-`style` המקורי
+  x1 /// ([sanitizeCssColor], [cssVerticalAlign], [htmlCssTextAlign]) לפני שהוא נכנס
+  x1 import 'package:otzaria/utils/file/text_encoding_models.dart';
+  x2 import 'package:otzaria/utils/file/odt_style_model.dart';
+  x1 import 'package:otzaria/utils/file/odt_package_resources.dart';
+  x2 part of 'rtf_to_otzaria.dart';
+  x1 extension _RtfEmbeddedUnits on _RtfParser {
+  x1 extension _RtfTables on _RtfParser {
+  x1 part 'rtf_embedded_units.dart';
+  x1 part 'rtf_tables.dart';
+  x1 import 'package:otzaria/utils/file/legacy_codepages.dart';
+  x2 import 'package:otzaria/utils/file/text_plausibility.dart';
+  x1 import 'package:otzaria/utils/file/utf8_scan.dart';
+  x1 export 'package:otzaria/utils/file/legacy_codepages.dart'
+  x1 show decodeCodepageByte;
+
+RUNS
+  lib/empty_library/bloc/empty_library_assets.dart: 472 lines, 12 blocks
+  lib/empty_library/bloc/empty_library_download.dart: 297 lines, 16 blocks
+  lib/empty_library/bloc/empty_library_import.dart: 392 lines, 56 blocks
+  lib/empty_library/bloc/empty_library_storage_location.dart: 260 lines, 8 blocks
+  lib/find_ref/repository/alt_toc_flat_match.dart: 275 lines, 3 blocks
+  lib/find_ref/repository/find_ref_db_worker.dart: 645 lines, 1 blocks
+  lib/library_update/repository/library_delta_apply_result.dart: 70 lines, 1 blocks
+  lib/library_update/repository/library_delta_run.dart: 604 lines, 37 blocks
+  lib/library_update/repository/library_delta_step_checks.dart: 310 lines, 9 blocks
+  lib/library_update/repository/library_full_download.dart: 273 lines, 13 blocks
+  lib/library_update/repository/library_step_apply.dart: 387 lines, 10 blocks
+  lib/library_update/repository/library_update_exceptions.dart: 69 lines, 2 blocks
+  lib/library_update/repository/library_update_progress.dart: 59 lines, 1 blocks
+  lib/library_update/repository/library_update_service.dart: 30 lines, 2 blocks
+  lib/plugins/services/plugin_correction_session.dart: 112 lines, 1 blocks
+  lib/plugins/services/plugin_design_compliance_check.dart: 276 lines, 7 blocks
+  lib/plugins/services/plugin_network_manifest_validation.dart: 134 lines, 6 blocks
+  lib/plugins/services/plugin_script_comment_stripper.dart: 271 lines, 8 blocks
+  lib/plugins/services/plugin_startup_contributions_validation.dart: 579 lines, 62 blocks
+  lib/plugins/view/plugin_tab_webview_config.dart: 54 lines, 1 blocks
+  lib/semantic_search/engine/keyed_semantic_host.dart: 389 lines, 1 blocks
+  lib/semantic_search/repository/semantic_availability_compute.dart: 139 lines, 9 blocks
+  lib/semantic_search/repository/semantic_compaction.dart: 90 lines, 7 blocks
+  lib/semantic_search/repository/semantic_download_job.dart: 625 lines, 38 blocks
+  lib/semantic_search/repository/semantic_model_files.dart: 199 lines, 25 blocks
+  lib/semantic_search/repository/semantic_session_open.dart: 150 lines, 5 blocks
+  lib/theme/font_models.dart: 114 lines, 3 blocks
+  lib/theme/sfnt_font_coverage.dart: 296 lines, 23 blocks
+  lib/theme/system_font_family_accumulator.dart: 107 lines, 21 blocks
+  lib/tools/calendar/widgets/calendar_time_entry.dart: 114 lines, 3 blocks
+  lib/tools/calendar/widgets/zman_card.dart: 536 lines, 28 blocks
+  lib/tools/dictionary/repository/dictionary_entries.dart: 403 lines, 1 blocks
+  lib/tools/shamor_zachor/widgets/section_title_link.dart: 86 lines, 10 blocks
+  lib/tzurat_hadaf/view/talmud_daf_pager.dart: 1677 lines, 7 blocks
+  lib/tzurat_hadaf/view/talmud_daf_pager_context_menu.dart: 115 lines, 2 blocks
+  lib/tzurat_hadaf/view/talmud_daf_pager_keyboard.dart: 169 lines, 2 blocks
+  lib/tzurat_hadaf/view/talmud_daf_pager_toolbar.dart: 133 lines, 2 blocks
+  lib/tzurat_hadaf/view/talmud_daf_pager_zoom.dart: 135 lines, 12 blocks
+  lib/utils/file/epub_image_resolver.dart: 84 lines, 8 blocks
+  lib/utils/file/epub_package.dart: 176 lines, 57 blocks
+  lib/utils/file/epub_toc.dart: 141 lines, 28 blocks
+  lib/utils/file/html_charset.dart: 64 lines, 3 blocks
+  lib/utils/file/html_css.dart: 151 lines, 38 blocks
+  lib/utils/file/html_image_resolver.dart: 166 lines, 61 blocks
+  lib/utils/file/legacy_codepages.dart: 127 lines, 8 blocks
+  lib/utils/file/odt_package_resources.dart: 283 lines, 33 blocks
+  lib/utils/file/odt_style_model.dart: 409 lines, 32 blocks
+  lib/utils/file/rtf_embedded_units.dart: 96 lines, 2 blocks
+  lib/utils/file/rtf_tables.dart: 125 lines, 2 blocks
+  lib/utils/file/text_plausibility.dart: 92 lines, 42 blocks
+  lib/utils/file/utf8_scan.dart: 138 lines, 24 blocks
+
+NAMES top-level: 367 -> 378
+  gone: ['_ArchiveFiles', '_BlockStyle', '_EpubImageResolver', '_FamilyAccumulator', '_FontFaceInfo', '_Formatting', '_HtmlImageResolver', '_ManifestItem', '_OdtContext', '_OdtFrameStyle', '_OdtListLevel', '_OdtStyle', '_Plausibility', '_ResolvedImage', '_RuneClass', '_SectionTitleLink', '_TocRef', '_Utf8Scan', '_ZmanCard', '_ZmanRowLayout', '_attr', '_classifyRune', '_contentColor', '_cssDirection', '_cssTextAlign', '_decodeBytes', '_decodeHtmlBytes', '_decodeLegacy', '_decodeXml', '_decorationColorToken', '_dirOf', '_elementsByLocal', '_extractFillImages', '_extractImages', '_extractListStyles', '_extractNoteFormats', '_extractStyles', '_fileNamed', '_findOpfPath', '_hasEpubType', '_htmlContentColor', '_mapLegacyByte', '_normalizePath', '_pairedEntry', '_parseManifest', '_parseSpine', '_parseTocEntries', '_resolveHref', '_runZmanAlertOp', '_scanUtf8', '_underlineKindOf', '_utf8ProbeRunes']
+  new: ['EpubArchiveFiles', 'EpubImageResolver', 'EpubManifestItem', 'EpubTocRef', 'HtmlBlockStyle', 'HtmlImageResolver', 'OdtContext', 'OdtFormatting', 'OdtFrameStyle', 'OdtListLevel', 'OdtStyle', 'PluginDesignComplianceCheck', 'PluginNetworkManifestValidation', 'PluginScriptCommentStripper', 'ResolvedImage', 'RuneClass', 'SectionTitleLink', 'SystemFontFaceStyle', 'SystemFontFamilyAccumulator', 'TextPlausibility', 'Utf8Scan', 'ZmanCard', 'ZmanRowLayout', '_validateStartupContributions', 'classifyRune', 'decodeEpubBytes', 'decodeHtmlBytes', 'decodeLegacyRange', 'decodeOdtXml', 'epubAttr', 'epubDirOf', 'epubElementsByLocal', 'extractOdtFillImages', 'extractOdtImages', 'extractOdtListStyles', 'extractOdtNoteFormats', 'extractOdtStyles', 'findEpubOpfPath', 'hasEpubType', 'htmlContentColor', 'htmlCssContentColor', 'htmlCssDirection', 'htmlCssTextAlign', 'htmlDecorationColorToken', 'htmlUnderlineKindOf', 'mapLegacyByte', 'normalizeEpubPath', 'odtFileNamed', 'pairedCalendarTimeEntry', 'parseEpubManifest', 'parseEpubSpine', 'parseEpubTocEntries', 'resolveEpubHref', 'runZmanAlertOp', 'scanUtf8', 'sfntCategory', 'sfntCoversAny', 'sfntMapsSpace', 'sfntScripts', 'sfntSupportsHebrew', 'sfntSupportsTaamim', 'systemFontFaceKey', 'utf8ProbeRunes']
+
+SIZES
+  lib/empty_library/bloc/empty_library_assets.dart: 0 -> 472
+  lib/empty_library/bloc/empty_library_bloc.dart: 2716 -> 1329
+  lib/empty_library/bloc/empty_library_download.dart: 0 -> 297
+  lib/empty_library/bloc/empty_library_import.dart: 0 -> 392
+  lib/empty_library/bloc/empty_library_storage_location.dart: 0 -> 260
+  lib/find_ref/repository/alt_toc_flat_match.dart: 0 -> 275
+  lib/find_ref/repository/find_ref_db_isolate.dart: 1685 -> 775
+  lib/find_ref/repository/find_ref_db_worker.dart: 0 -> 645
+  lib/library_update/repository/library_delta_apply_result.dart: 0 -> 70
+  lib/library_update/repository/library_delta_run.dart: 0 -> 604
+  lib/library_update/repository/library_delta_step_checks.dart: 0 -> 310
+  lib/library_update/repository/library_full_download.dart: 0 -> 273
+  lib/library_update/repository/library_step_apply.dart: 0 -> 387
+  lib/library_update/repository/library_update_exceptions.dart: 0 -> 69
+  lib/library_update/repository/library_update_progress.dart: 0 -> 59
+  lib/library_update/repository/library_update_repository.dart: 2568 -> 822
+  lib/library_update/repository/library_update_service.dart: 0 -> 30
+  lib/plugins/services/plugin_correction_session.dart: 0 -> 112
+  lib/plugins/services/plugin_correction_session_service.dart: 1426 -> 1317
+  lib/plugins/services/plugin_design_compliance_check.dart: 0 -> 276
+  lib/plugins/services/plugin_extended_validator.dart: 2262 -> 1042
+  lib/plugins/services/plugin_network_manifest_validation.dart: 0 -> 134
+  lib/plugins/services/plugin_script_comment_stripper.dart: 0 -> 271
+  lib/plugins/services/plugin_startup_contributions_validation.dart: 0 -> 579
+  lib/plugins/view/plugin_tab_page.dart: 1224 -> 1179
+  lib/plugins/view/plugin_tab_webview_config.dart: 0 -> 54
+  lib/semantic_search/engine/keyed_semantic_backend.dart: 1347 -> 969
+  lib/semantic_search/engine/keyed_semantic_host.dart: 0 -> 389
+  lib/semantic_search/repository/semantic_availability_compute.dart: 0 -> 139
+  lib/semantic_search/repository/semantic_compaction.dart: 0 -> 90
+  lib/semantic_search/repository/semantic_download_job.dart: 0 -> 625
+  lib/semantic_search/repository/semantic_model_files.dart: 0 -> 199
+  lib/semantic_search/repository/semantic_search_repository.dart: 2442 -> 1283
+  lib/semantic_search/repository/semantic_session_open.dart: 0 -> 150
+  lib/theme/app_fonts.dart: 1632 -> 1130
+  lib/theme/font_models.dart: 0 -> 114
+  lib/theme/sfnt_font_coverage.dart: 0 -> 296
+  lib/theme/system_font_family_accumulator.dart: 0 -> 107
+  lib/tools/calendar/widgets/calendar_time_entry.dart: 0 -> 114
+  lib/tools/calendar/widgets/calendar_times_panel.dart: 1387 -> 757
+  lib/tools/calendar/widgets/zman_card.dart: 0 -> 536
+  lib/tools/dictionary/repository/dictionary_entries.dart: 0 -> 403
+  lib/tools/dictionary/repository/dictionary_lookup_repository.dart: 1244 -> 845
+  lib/tools/shamor_zachor/screens/book_detail_screen.dart: 1438 -> 1358
+  lib/tools/shamor_zachor/widgets/section_title_link.dart: 0 -> 86
+  lib/tzurat_hadaf/view/talmud_daf_pager.dart: 0 -> 1677
+  lib/tzurat_hadaf/view/talmud_daf_pager_context_menu.dart: 0 -> 115
+  lib/tzurat_hadaf/view/talmud_daf_pager_keyboard.dart: 0 -> 169
+  lib/tzurat_hadaf/view/talmud_daf_pager_toolbar.dart: 0 -> 133
+  lib/tzurat_hadaf/view/talmud_daf_pager_zoom.dart: 0 -> 135
+  lib/tzurat_hadaf/view/talmud_daf_view.dart: 2446 -> 267
+  lib/utils/file/epub_image_resolver.dart: 0 -> 84
+  lib/utils/file/epub_package.dart: 0 -> 176
+  lib/utils/file/epub_to_otzaria.dart: 1133 -> 756
+  lib/utils/file/epub_toc.dart: 0 -> 141
+  lib/utils/file/html_charset.dart: 0 -> 64
+  lib/utils/file/html_css.dart: 0 -> 151
+  lib/utils/file/html_image_resolver.dart: 0 -> 166
+  lib/utils/file/html_to_otzaria.dart: 1860 -> 1494
+  lib/utils/file/legacy_codepages.dart: 0 -> 127
+  lib/utils/file/odt_package_resources.dart: 0 -> 283
+  lib/utils/file/odt_style_model.dart: 0 -> 409
+  lib/utils/file/odt_to_otzaria.dart: 1274 -> 593
+  lib/utils/file/rtf_embedded_units.dart: 0 -> 96
+  lib/utils/file/rtf_tables.dart: 0 -> 125
+  lib/utils/file/rtf_to_otzaria.dart: 1305 -> 1093
+  lib/utils/file/text_encoding.dart: 1377 -> 1030
+  lib/utils/file/text_plausibility.dart: 0 -> 92
+  lib/utils/file/utf8_scan.dart: 0 -> 138
+
+RESULT: CHECK: something is missing
