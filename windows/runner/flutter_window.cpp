@@ -1082,6 +1082,12 @@ bool FlutterWindow::OnCreate() {
         result->NotImplemented();
       });
 
+  // הצבעים עצמם נקראים ב-Dart (GetSysColor); מכאן רק ההודעה על שינוי.
+  system_colors_channel_ =
+      std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(), "otzaria/system_colors",
+          &flutter::StandardMethodCodec::GetInstance());
+
   // ערוץ ה-Jump List: Dart שולח "updateTabs" עם קטגוריה לכל חלון גלוי.
   // הבנייה עצמה רצה על thread עובד — ראו jump_list::UpdateAsync.
   jumplist_channel_ =
@@ -1187,6 +1193,7 @@ void FlutterWindow::OnDestroy() {
   splash_channel_.reset();
   multiwindow_channel_.reset();
   jumplist_channel_.reset();
+  system_colors_channel_.reset();
   process_control_channel_.reset();
   if (flutter_controller_) {
     flutter_controller_.reset();
@@ -1287,6 +1294,11 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   // העברה ל-window_manager הייתה משחררת את Ctrl לפני אירוע הגלילה.
   if (message == WM_NCACTIVATE && wparam && hwnd == attention_flash_target_) {
     return Win32Window::MessageHandler(hwnd, message, wparam, lparam);
+  }
+
+  // משודרת לכל החלונות העליונים, ולכן מגיעה לחלון הראשי גם כשהוא מוסתר.
+  if (message == WM_SYSCOLORCHANGE && system_colors_channel_) {
+    system_colors_channel_->InvokeMethod("changed", nullptr);
   }
 
   // Give Flutter, including plugins, an opportunity to handle window messages.

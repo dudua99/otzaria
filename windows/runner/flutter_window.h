@@ -91,6 +91,10 @@ class FlutterWindow : public Win32Window {
   // החלונות הגלויים, בכל שינוי.
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
       jumplist_channel_;
+  // ערוץ צבעי המערכת (otzaria/system_colors): "changed" בכל WM_SYSCOLORCHANGE,
+  // כי מעבר בין שתי ערכות ניגודיות לא משנה את דגל ה-highContrast של המנוע.
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
+      system_colors_channel_;
   std::atomic_bool force_exit_watchdog_armed_ = false;
 
   // Win32 Job Object that contains this process plus any child processes
