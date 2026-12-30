@@ -1,0 +1,94 @@
+import 'dart:ffi';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:otzaria/theme/app_motion.dart';
+import 'package:otzaria/theme/system_motion.dart';
+
+// winmotion30 probe (not for the PR): real runner, real Win32 settings.
+typedef _SpiNative = Int32 Function(Uint32, Uint32, Pointer<Void>, Uint32);
+typedef _SpiDart = int Function(int, int, Pointer<Void>, int);
+
+const _spiSetClientAreaAnimation = 0x1043;
+const _spiSetMessageDuration = 0x2017;
+const _spifSendChange = 0x2;
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final spi = DynamicLibrary.open('user32.dll')
+      .lookupFunction<_SpiNative, _SpiDart>('SystemParametersInfoW');
+  void set(int action, int value) => stdout.writeln(
+    'PROBE set 0x${action.toRadixString(16)}=$value -> '
+    '${spi(action, 0, Pointer<Void>.fromAddress(value), _spifSendChange)}',
+  );
+  Future<bool> waitFor(bool Function() done) async {
+    final clock = Stopwatch()..start();
+    while (!done()) {
+      if (clock.elapsed > const Duration(seconds: 5)) return false;
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    stdout.writeln('PROBE   arrived after ${clock.elapsedMilliseconds} ms');
+    return true;
+  }
+
+  testWidgets('winmotion30 probe', (tester) async {
+    expect(Platform.isWindows, isTrue);
+    final clock = Stopwatch()..start();
+    await SystemMotion.init();
+    stdout.writeln(
+      'PROBE init ${clock.elapsedMicroseconds} us: off=${SystemMotion.animationsOff.value} '
+      'reducedByPlatform=${AppMotion.reducedByPlatform} '
+      'snack3s=${SystemMotion.messageDuration(const Duration(seconds: 3))}',
+    );
+    final reads = <bool>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => SystemMotionScope(child: child!),
+        home: Builder(
+          builder: (context) {
+            reads.add(MediaQuery.disableAnimationsOf(context));
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    stdout.writeln('PROBE MediaQuery.disableAnimations=${reads.last}');
+
+    set(_spiSetClientAreaAnimation, 0);
+    final off = await waitFor(() => SystemMotion.animationsOff.value);
+    await tester.pump();
+    stdout.writeln(
+      'PROBE animations OFF: arrived=$off reducedByPlatform=${AppMotion.reducedByPlatform} '
+      'MediaQuery.disableAnimations=${reads.last}',
+    );
+
+    set(_spiSetMessageDuration, 15);
+    await waitFor(
+      () =>
+          SystemMotion.messageDuration(const Duration(seconds: 3)) !=
+          const Duration(seconds: 3),
+    );
+    stdout.writeln(
+      'PROBE message 15s: snack3s=${SystemMotion.messageDuration(const Duration(seconds: 3))}',
+    );
+
+    set(_spiSetClientAreaAnimation, 1);
+    final on = await waitFor(() => !SystemMotion.animationsOff.value);
+    await tester.pump();
+    stdout.writeln(
+      'PROBE animations ON: arrived=$on reducedByPlatform=${AppMotion.reducedByPlatform} '
+      'MediaQuery.disableAnimations=${reads.last}',
+    );
+    set(_spiSetMessageDuration, 5);
+    await waitFor(
+      () =>
+          SystemMotion.messageDuration(const Duration(seconds: 3)) ==
+          const Duration(seconds: 3),
+    );
+    stdout.writeln(
+      'PROBE message 5s: snack3s=${SystemMotion.messageDuration(const Duration(seconds: 3))}',
+    );
+  });
+}
