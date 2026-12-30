@@ -25,3 +25,7 @@ next: read job 2 log, then related tests/analyze, BODY/VERDICT/TABLE, delete tmp
 heartbeat: 2026-12-30T11:22:46Z
 - related tests (7 files reading runner source): branch 100 pass / dev 100 pass; ui_lint clean; merge-tree vs 84 open PRs: no new conflict
 - Windows job 2 (run 52737070439) in profile build/phases
+heartbeat: 2026-12-30T11:52:57Z
+- Windows job 2: fix verified in the real app: minimised = hidden, 0 frames, ticker 1.1 s CPU / 300 s (dev 317.6 s / 600 s); restore = resumed, frames back, view size kept
+- final branch (local) perf/minimised-3012-final @ 1a6e5a3ed (test 685e8d689 with framePolicy fullyLive + fix); job 3 tmp/min30-1798631306 runs the integration test dev vs fix
+- tmp branches cannot be deleted from here (git push --delete and API both 403): tmp/min30-1798625822, -1798628804, -1798631306
