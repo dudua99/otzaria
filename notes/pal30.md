@@ -170,3 +170,7 @@ B. Cost at a limit of 1,000 / 3,000 / 5,000 / 10,000 / none, both paths (simple 
 C. Which part is expensive: search, text of the snippets, transfer between isolates, grouping, widgets. Is a list with lazy snippets (only line numbers for all, text only for visible rows) possible with what exists, and about how many lines of code.
 D. A recommendation in three sentences: the limit that covers 90% and what it costs.
 Result prbody/all8440-fix: VERDICT.md + TABLE.tsv + ANSWER.md = the comment for the maintainer, Hebrew, at most 12 lines plus one table, starting with the answer. No PR, no comments.
+
+## swap5994 — closed
+PR #8525 was closed 30.12: measured on real Windows (prbody/fs0x0-fix), the engine drops 0x0 metrics (Shell::ValidateViewportMetrics), also when minimising from full screen. Minimising rebuilds nothing. Do not resubmit. The disposed bottom bar in the report of #5994 needs another explanation (a real change of width/height across the threshold).
+LESSON: a widget test that sets 0x0 by hand proves nothing about Windows. Measure the premise in the real app before a PR.
