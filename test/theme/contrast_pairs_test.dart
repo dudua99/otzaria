@@ -205,6 +205,95 @@ List<Case> cases() => [
         tone: tone,
       ),
     ),
+  // גוונים חצי שקופים מעל רקע החלון, עם הטקסט שמצויר עליהם בפועל.
+  for (final (name, bg, fgs)
+      in <
+        (
+          String,
+          Color Function(ColorScheme),
+          List<Color Function(ColorScheme)>,
+        )
+      >[
+        (
+          'highlightedLineBackground',
+          AppSurfaces.highlightedLineBackground,
+          [(cs) => cs.onSurface, AppSurfaces.readerLink],
+        ),
+        (
+          'permanentMark',
+          AppSurfaces.permanentMark,
+          [AppSurfaces.onPermanentMark, AppSurfaces.readerLink],
+        ),
+        (
+          'searchHitCurrentBackground',
+          AppSurfaces.searchHitCurrentBackground,
+          [AppSurfaces.searchHitCurrent],
+        ),
+        (
+          'selectedReaderLine',
+          AppSurfaces.selectedReaderLine,
+          [(cs) => cs.onSurface, AppSurfaces.readerLink],
+        ),
+        (
+          'dragTargetHighlight',
+          AppSurfaces.dragTargetHighlight,
+          [(cs) => cs.onSurface],
+        ),
+        ('focusedRow', AppSurfaces.focusedRow, [(cs) => cs.onSurface]),
+        ('hoverRow', AppSurfaces.hoverRow, [(cs) => cs.onSurface]),
+        (
+          'barButtonSelected',
+          AppSurfaces.barButtonSelected,
+          [(cs) => cs.onSurface],
+        ),
+        (
+          'multiSelected',
+          AppSurfaces.multiSelected,
+          [(cs) => cs.onSurface, (cs) => cs.onPrimaryContainer],
+        ),
+        (
+          'calendarSpecialDay',
+          AppSurfaces.calendarSpecialDay,
+          [(cs) => cs.onSurface],
+        ),
+        (
+          'calendarSpecialDayCard',
+          AppSurfaces.calendarSpecialDayCard,
+          [
+            AppSurfaces.onCalendarSpecialDayCard,
+            AppSurfaces.onCalendarSpecialDayCardVariant,
+          ],
+        ),
+        ('calendarToday', AppSurfaces.calendarToday, [(cs) => cs.onSurface]),
+        (
+          'togglePill active',
+          (cs) => AppSurfaces.togglePill(cs, active: true),
+          [(cs) => cs.onSurface],
+        ),
+        ('followChipFill', AppSurfaces.followChipFill, [(cs) => cs.primary]),
+        (
+          'semanticPassageHighlight',
+          AppSurfaces.semanticPassageHighlight,
+          [(cs) => cs.onSurface],
+        ),
+      ])
+    (
+      name: 'tint $name',
+      build: () => Builder(
+        builder: (context) {
+          final cs = Theme.of(context).colorScheme;
+          return ColoredBox(
+            color: bg(cs),
+            child: Column(
+              children: [
+                for (final fg in fgs)
+                  Text('טקסט על הגוון', style: TextStyle(color: fg(cs))),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
   (
     name: 'selectedRow + onSelectedRow',
     build: () => Builder(
@@ -242,9 +331,12 @@ Widget _host(ThemeData theme, Widget child) => RepaintBoundary(
 void main() {
   for (final MapEntry(key: palette, value: colors) in palettes.entries) {
     group(palette, () {
-      final theme = WindowsContrastTheme.build(colors, compactMenuMode: false);
       for (final c in cases()) {
         testWidgets(c.name, (tester) async {
+          final theme = WindowsContrastTheme.build(
+            colors,
+            compactMenuMode: false,
+          );
           await tester.binding.setSurfaceSize(const Size(400, 300));
           addTearDown(() => tester.binding.setSurfaceSize(null));
           await tester.pumpWidget(_host(theme, c.build()));
