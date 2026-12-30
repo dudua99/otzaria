@@ -206,3 +206,16 @@ refactor/split-join-2912 @ 18507b5e1 conflicts in find_ref_db_isolate.dart: expe
 Base: perf/new-2912c @ ac06b6068 (READY+QA). Add what perf30-first / perf30-shape / earlier READY perf branches of notes/new29*.md marked "held for the joined PR" bring
 (only with a measured gain; perf/new-2912-after8419 stays out until PR 8419 is merged). Rebase on upstream/dev, commits kept (no squash), merge-tree vs all open PRs and vs
 refactor/split-join-2912. BODY.md: one table row per commit: what was unnecessary, before, after, how measured. Take this only after perf30-first2 AND perf30-shape are done.
+
+## topbar30: the top bar is laid out again on every scroll frame
+Found by perf30-shape (wip/fix-perf30-shape @ 06d457885, 3.5% of the scroll profile): _AdaptiveTopBarLayout is laid out on every frame while the text scrolls. Find who marks
+it dirty (which listener / setState / position notifier), in the regular text view, page shape and PDF. If a value that did not change causes it: compare before notifying, or
+move the listener down to the one widget that shows the position. Test: a scroll that does not change the shown title/position = 0 layouts of the bar. Measure before/after.
+Branch perf/topbar-3012, base upstream/dev, no conflict with perf/new-2912c. Below 1% gain or > ~30 lines: only report.
+
+## dlverify30: the first download stands still at 73% while the file is verified (measured by dl8508)
+Read prbody/dl8508-fix fully. After part-000 (1.99 GB) the ranges are joined and sha256 runs with no report to the screen: the bar stands and "נותרו כ-20 שניות" is frozen
+(24-25 s on a fast cloud machine, longer on a phone). The updater already offers onVerifyProgress/onAssembleProgress; _downloadAsset does not pass them. Check git log: was it
+passed before? Then the smallest change: pass them on, show the existing wording of a verification step if there is one (new text only if there is none, through the catalog),
+clear the frozen time estimate. Same place for the update path if it has the same gap. Failing test first (events emitted during verification). Files changed by our open PRs
+#8485 / #8510 (empty_library_assets.dart is a new part file there): base = upstream/dev, report the conflict with 8510. Body line: "Refs #8508" (not proven to be the report).
