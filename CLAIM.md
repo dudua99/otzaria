@@ -28,3 +28,4 @@ done so far:
 next: profile build + weak measurement in worktree /home/user/meas (dev + perf/action-probe-btn tool + measure30 scenario), --runs 2 --warm 2 --count-builds, dev then branch
 heartbeat: 2026-12-30T06:41:18Z profile build + weak run of dev in /home/user/meas (tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/reader_links_scroll_test.dart --cpu weak --runs 2 --warm 2 --count-builds); needs tool/perf_probe/setup_linux_probe_env.sh first
 heartbeat: 2026-12-30T06:56:00Z dev measured (/tmp/w/m/dev.tsv, to push to wip); branch measuring
+done: prbody/readerlinks30-fix 509d703 (NOT READY, report only: no measurable in-app gain)
