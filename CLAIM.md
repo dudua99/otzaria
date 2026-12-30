@@ -41,3 +41,4 @@ done so far:
 - candidate: DbReadWorker.warmUp() (spawn only) in main.dart _runDeferredCacheWarmups (after reveal), like the WebView2 prewarm
 next: /tmp/w/ab.sh = weak 5 launches B (warm-up) then A (dev), same instrumentation -> /tmp/w/ap/ab_{A,B}.tsv; need >=20% of the cold open
 heartbeat: 2026-12-30T05:21:55Z
+done: prbody/perf30-first2-fix 971971c (NOT READY / SCOUT DONE, no code; wip d43ed8d)
