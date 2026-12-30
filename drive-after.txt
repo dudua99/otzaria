@@ -1,0 +1,5 @@
+Building Windows application...                                 
+integration_test/re8564_probe_test.dart(325,20): error G8388A750: Constant evaluation error: [D:\a\otzaria\otzaria\build\windows\x64\flutter\flutter_assemble.vcxproj]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Microsoft\VC\v180\Microsoft.CppCommon.targets(254,5): error MSB8066: Custom build for 'D:\a\otzaria\otzaria\build\windows\x64\CMakeFiles\c7904100b64675fbc70765d0066c2226\flutter_windows.dll.rule;D:\a\otzaria\otzaria\build\windows\x64\CMakeFiles\d94be97e2900ae763f7f2d0d37f01d7d\flutter_assemble.rule;D:\a\otzaria\otzaria\windows\flutter\CMakeLists.txt' exited with code 1. [D:\a\otzaria\otzaria\build\windows\x64\flutter\flutter_assemble.vcxproj]
+Building Windows application...                                   180.8s
+Build process failed.
