@@ -13,3 +13,4 @@ next: same file on dev worktree (slow), compare QA[...] lines; then 12 alt_toc f
 heartbeat: 2026-12-30T20:42:53Z (loop)
 progress 2026-12-30T20:54:54Z: found gap H (focus on header of a tall branch, scroll inside the same branch, arrow up stuck; dev goes to previous branch). Test b09e03aac + fix 4ffbc709e pushed to fix/alt-toc-lazy-semantics-5994b. Branch+dev merge: 12 alt_toc files 82/82, analyze clean, ui_lint clean.
 next: dev baseline counts (running per-file in /home/user/base), then prbody/re8535c-qa
+done: prbody/re8535c-qa 4ac71a6c8 (branch fix/alt-toc-lazy-semantics-5994b @ 4ffbc709e) 2026-12-30T20:57:12Z
