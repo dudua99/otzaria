@@ -40,6 +40,7 @@ import 'package:otzaria/data/data_providers/library_provider_manager.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
 import 'package:otzaria/models/book_source.dart';
 import 'package:otzaria/models/books.dart';
+import 'package:otzaria/pdf_book/utils/open_pdf_externally.dart';
 import 'package:otzaria/pdf_book/utils/centered_text_search_session.dart';
 import 'package:otzaria/pdf_book/utils/pdf_chapter_outline.dart';
 import 'package:otzaria/pdf_book/utils/pdf_color_filter.dart';
@@ -1293,14 +1294,19 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         anchor: noteAnchor,
         selectedText: selectedText,
       ),
-    )..addAll(
-      _pdfPluginEntries(
+    )..addAll([
+      ?openPdfExternallyMenuEntry(
+        menuContext,
+        widget.tab.book,
+        resolvedPath: _resolvedPdfPath,
+      ),
+      ..._pdfPluginEntries(
         menuContext,
         tapPosition,
         hasSelection: hasTextSelection,
         loadedText: selectedText,
       ),
-    );
+    ]);
   }
 
   List<AppContextMenuEntry> _pdfPluginEntries(

@@ -1844,6 +1844,7 @@ const Map<String, Map<String, String>> kSettingsCatalogs = {
     'פתח ב-GitHub': 'Open on GitHub',
     'פתח בחלון חדש': 'Open in new window',
     'פתח בכרטיסייה חדשה': 'Open in new tab',
+    'פתח בקורא PDF של המחשב': 'Open in the Computer\'s PDF Reader',
     'פתח בתצוגת PDF': 'Open in PDF view',
     'פתח בתצוגת טקסט': 'Open in text view',
     'פתח דיווח #{number}': 'Open issue #{number}',
