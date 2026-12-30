@@ -45,8 +45,9 @@ DONE(30.12 PR opened) split29join qa (30.12 independent QA of prbody/split29join
 DONE(30.12 no leak: glibc arenas, Linux only) pdfmem30 bug (30.12 owner: speed/memory. Read notes/new29d.md section pdfmem30 fully. Result prbody/pdfmem30-fix. No PR, no comments.)
 ref8486c qa (30.12 independent QA per QA.md of prbody/ref8486c-fix: branch fix/find-ref-responsa-siman-8486 @ 097463bdf + read notes/new29d.md section ref8486c-qa. Result prbody/ref8486c-qa. No PR.)
 perf30-shape perf (30.12 owner: speed. Read notes/new29d.md section perf30-shape fully. Branch perf/shape-3012. Result prbody/perf30-shape-fix. No PR.)
-perf30-first perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/new29d.md section perf30-first fully. Branch perf/first-3012. Result prbody/perf30-first-fix with TABLE.tsv. No PR.)
-perf30-join perf (30.12 ONLY after prbody/perf30-first-fix and prbody/perf30-shape-fix exist, else skip this line. Read notes/new29d.md section perf30-join. Branch perf/join-3012. Result prbody/perf30-join-fix. No PR.)
+MOVED(30.12 -> perf30-first2) perf30-first perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/new29d.md section perf30-first fully. Branch perf/first-3012. Result prbody/perf30-first-fix with TABLE.tsv. No PR.)
+perf30-first2 perf (30.12 owner: speed. Continue perf30-first, which was cut by a time limit: read notes/round29.md perf29 rules + notes/new29d.md section perf30-first, and NOTES.md on wip/fix-perf30-first @ c74dbeba6. Branch perf/first-3012. Result prbody/perf30-first2-fix. No PR.)
+perf30-join perf (30.12 ONLY after prbody/perf30-first2-fix and prbody/perf30-shape-fix exist, else skip this line. Read notes/new29d.md section perf30-join. Branch perf/join-3012. Result prbody/perf30-join-fix. No PR.)
 DONE(30.12 no Dart leak; native PDF memory -> pdfmem30) perf30-mem perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/new29d.md section perf30-mem fully. Branch perf/mem-3012. Result prbody/perf30-mem-fix with TABLE.tsv. No PR.)
 WAIT(more reports; one sample, engine only, slow disk at launch, like #6034) 8501 bug
 DONE(30.12 READY 18507b5e1 -> split29join qa) split29join refactor (29.12 owner: one PR for all splits. Read notes/round29.md split29 rules + notes/new29d.md section split29join fully. Result prbody/split29join-fix with TABLE.tsv. No PR.)

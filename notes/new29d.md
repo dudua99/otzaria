@@ -205,4 +205,4 @@ refactor/split-join-2912 @ 18507b5e1 conflicts in find_ref_db_isolate.dart: expe
 ## perf30-join: one PR of all speed work of 29-30.12
 Base: perf/new-2912c @ ac06b6068 (READY+QA). Add what perf30-first / perf30-shape / earlier READY perf branches of notes/new29*.md marked "held for the joined PR" bring
 (only with a measured gain; perf/new-2912-after8419 stays out until PR 8419 is merged). Rebase on upstream/dev, commits kept (no squash), merge-tree vs all open PRs and vs
-refactor/split-join-2912. BODY.md: one table row per commit: what was unnecessary, before, after, how measured. Take this only after perf30-first AND perf30-shape are done.
+refactor/split-join-2912. BODY.md: one table row per commit: what was unnecessary, before, after, how measured. Take this only after perf30-first2 AND perf30-shape are done.
