@@ -22,12 +22,15 @@ import 'package:otzaria/tabs/bloc/tabs_state.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/view/combined_view/combined_book_screen.dart';
+import 'package:otzaria/text_book/view/text_book_scaffold.dart';
 import 'package:otzaria/text_book/view/text_book_screen.dart';
 import 'package:otzaria/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart';
 import 'package:otzaria/tools/shamor_zachor/providers/shamor_zachor_progress_provider.dart';
 import 'package:otzaria/tour/bloc/tour_cubit.dart';
 import 'package:provider/provider.dart';
 import 'package:otzaria/text_book/utils/reading_position.dart';
+import 'package:otzaria/widgets/smart_text/smart_text.dart';
 
 import '../../test_helpers/stub_navigation_bloc.dart';
 import '../../test_helpers/stub_settings_bloc.dart';
@@ -160,6 +163,118 @@ void main() {
       reason: 'רוחבים עם overflow בסרגל: $overflowWidths',
     );
   }
+
+  testWidgets(
+    'חלון קישורים בגלילה בונה את הקורא פעם אחת, לא פעמיים',
+    (tester) async {
+      // בכל חלון קישורים חדש הבלוק פולט linksLoading=true ואחר כך את
+      // הקישורים. רק השני משנה משהו בקורא (קווי הקישור מ-linksByLine); הראשון
+      // נקרא רק בתפריט ההקשר, שקורא את המצב העדכני בפתיחתו.
+      final book = TextBook(title: 'ספר בדיקה');
+      final initial = _loadedState(book);
+      final bloc = _ToolbarTextBookBloc(initial);
+      final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
+      final tabsBloc = _TestTabsBloc(
+        TabsState(tabs: [tab], currentTabIndex: 0),
+      );
+      final settingsBloc = StubSettingsBloc(SettingsState.initial());
+      final navigationBloc = StubNavigationBloc();
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
+        await bloc.close();
+        await tabsBloc.close();
+        await settingsBloc.close();
+        await navigationBloc.close();
+        tab.dispose();
+      });
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(1200, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await _pumpTextBookScreen(
+        tester,
+        tab: tab,
+        textBookBloc: bloc,
+        tabsBloc: tabsBloc,
+        settingsBloc: settingsBloc,
+        focusRepository: focusRepository,
+        shamorZachorDataProvider: shamorZachorDataProvider,
+        shamorZachorProgressProvider: shamorZachorProgressProvider,
+        bookmarkBloc: bookmarkBloc,
+        personalNotesBloc: personalNotesBloc,
+        tourCubit: tourCubit,
+        navigationBloc: navigationBloc,
+      );
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(CombinedView), findsOneWidget);
+      expect(find.byType(SmartTextWidget), findsWidgets);
+
+      var state = initial;
+      Future<({int reader, int lines})> buildsFor(
+        List<TextBookLoaded Function(TextBookLoaded)> steps,
+      ) async {
+        var reader = 0;
+        var lines = 0;
+        final previous = debugOnRebuildDirtyWidget;
+        debugOnRebuildDirtyWidget = (element, _) {
+          if (element.widget is TextBookScaffold) reader++;
+          if (element.widget is SmartTextWidget) lines++;
+        };
+        try {
+          for (final step in steps) {
+            state = step(state);
+            bloc.emitState(state);
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 16));
+          }
+        } finally {
+          debugOnRebuildDirtyWidget = previous;
+        }
+        return (reader: reader, lines: lines);
+      }
+
+      Link link(int line) => Link(
+        heRef: 'רש"י $line',
+        index1: line,
+        path2: 'רש"י',
+        index2: line,
+        connectionType: 'commentary',
+      );
+
+      // שלושה חלונות קישורים בגלילה.
+      final windows = await buildsFor([
+        for (var i = 1; i <= 3; i++) ...[
+          (s) => s.copyWith(visibleIndices: [i], linksLoading: true),
+          (s) => s.copyWith(
+            links: [link(i)],
+            linksByLine: {
+              i: [link(i)],
+            },
+            linksLoading: false,
+          ),
+        ],
+      ]);
+      expect(windows.reader, 3);
+
+      // טעינה שנכשלה: אין קישורים חדשים ואין מה לבנות.
+      final failed = await buildsFor([
+        (s) => s.copyWith(linksLoading: true),
+        (s) => s.copyWith(linksLoading: false),
+      ]);
+      expect(failed, (reader: 0, lines: 0));
+
+      // סיום ההמתנה לקישורי הפתיחה: הכיסוי מאזין לשדה בעצמו.
+      state = state.copyWith(awaitingInitialLinks: true);
+      bloc.emitState(state);
+      await tester.pump();
+      final settled = await buildsFor([
+        (s) => s.copyWith(awaitingInitialLinks: false),
+      ]);
+      expect(settled, (reader: 0, lines: 0));
+    },
+  );
 
   testWidgets(
     'fixed page host toolbar renders at narrow and wide widths',
@@ -374,7 +489,7 @@ class _MemoryCacheProvider extends CacheProvider {
 }
 
 // The fixed-page strategy wires commentary access even before any selection.
-class _ToolbarTextBookBloc extends StubTextBookBloc {
+class _ToolbarTextBookBloc extends EmittingStubTextBookBloc {
   _ToolbarTextBookBloc(super.initialState);
 
   final TextBookRepository _repository = _ToolbarRepository();

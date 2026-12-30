@@ -183,14 +183,19 @@ void main() {
       expect(shouldRebuildReader(before, after), isTrue);
     });
 
-    test('סיום טעינת הקישורים מצדיק בנייה מחדש', () {
+    test('דגל טעינת הקישורים לבדו אינו מצדיק בנייה מחדש', () {
+      // נקרא רק בתפריט ההקשר, שקורא את המצב העדכני בפתיחתו; הקישורים עצמם
+      // מגיעים ב-linksByLine (ראו הבדיקה למעלה).
       final before = _loaded();
-      final after = before.copyWith(
-        linksLoading: !before.linksLoading,
-        visibleIndices: const [9],
-      );
-
-      expect(shouldRebuildReader(before, after), isTrue);
+      for (final after in [
+        before.copyWith(
+          linksLoading: !before.linksLoading,
+          visibleIndices: const [9],
+        ),
+        before.copyWith(awaitingInitialLinks: !before.awaitingInitialLinks),
+      ]) {
+        expect(shouldRebuildReader(before, after), isFalse);
+      }
     });
 
     test('מצב שאינו טעון תמיד נבנה', () {

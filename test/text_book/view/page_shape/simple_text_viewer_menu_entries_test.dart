@@ -56,16 +56,20 @@ void main() {
     void Function(List<AppContextMenuEntry> entries)? onMenu,
     bool withIcons = false,
     List<Link> links = const [],
+    bool withoutParagraphLinks = false,
+    TextBookLoaded Function(TextBookLoaded state)? afterMount,
   }) async {
     await tester.binding.setSurfaceSize(const Size(900, 700));
     addTearDown(() => tester.binding.setSurfaceSize(null));
+    final initial = _loadedState(
+      book: book ?? TextBook(title: 'ספר בדיקה'),
+      availableCommentators: availableCommentators,
+      commentatorGroups: commentatorGroups,
+      links: links,
+    );
     final bloc = _TextBookBloc(
-      _loadedState(
-        book: book ?? TextBook(title: 'ספר בדיקה'),
-        availableCommentators: availableCommentators,
-        commentatorGroups: commentatorGroups,
-        links: links,
-      ),
+      withoutParagraphLinks ? initial.copyWith(linksByLine: const {}) : initial,
+      repositoryCommentators: withoutParagraphLinks ? const [] : null,
     );
     final settingsBloc = StubSettingsBloc(SettingsState.initial());
     final notesBloc = StubPersonalNotesBloc(const PersonalNotesState.initial());
@@ -103,6 +107,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    if (afterMount != null) {
+      bloc.emitState(afterMount(bloc.state as TextBookLoaded));
+      await tester.pump();
+    }
 
     final regionFinder = find.byType(AppContextMenuRegion).at(selectLine ?? 0);
     if (selectLine != null) {
@@ -196,6 +204,38 @@ void main() {
         '---',
         'העתק את כל הפסקה <f381 FluentSystemIcons-Regular fluentui_system_icons>',
       ],
+    );
+  });
+
+  testWidgets('commentators of the paragraph show the links loading state', (
+    tester,
+  ) async {
+    // טעינת קישורי החלון אינה בונה מחדש את הקורא; התפריט קורא את המצב
+    // העדכני בפתיחתו.
+    Future<List<String>> commentatorsMenu({required bool linksLoading}) async {
+      final menu = await menuFor(
+        tester,
+        availableCommentators: const ['רש"י'],
+        withoutParagraphLinks: true,
+        afterMount: (state) => state.copyWith(linksLoading: linksLoading),
+      );
+      final start = menu.indexOf('מפרשים על פסקה זו');
+      expect(start, isNot(-1), reason: '$menu');
+      return menu
+          .skip(start + 1)
+          .takeWhile((line) => line.startsWith('  '))
+          .toList();
+    }
+
+    expect(
+      await commentatorsMenu(linksLoading: true),
+      contains(
+        '  טוען מפרשים… (disabled)',
+      ),
+    );
+    expect(
+      await commentatorsMenu(linksLoading: false),
+      isNot(contains('  טוען מפרשים… (disabled)')),
     );
   });
 
@@ -535,13 +575,17 @@ TextBookLoaded _loadedState({
 
 class _TextBookBloc extends Bloc<TextBookEvent, TextBookState>
     implements TextBookBloc {
-  _TextBookBloc(super.initialState) {
+  _TextBookBloc(super.initialState, {this.repositoryCommentators}) {
     on<TextBookEvent>((event, emit) {});
   }
 
+  final List<String>? repositoryCommentators;
+
+  void emitState(TextBookState next) => emit(next);
+
   @override
   late final TextBookRepository repository = _TextBookRepository(
-    (state as TextBookLoaded).availableCommentators,
+    repositoryCommentators ?? (state as TextBookLoaded).availableCommentators,
   );
 
   @override
