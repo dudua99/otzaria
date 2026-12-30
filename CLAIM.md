@@ -12,3 +12,4 @@ heartbeat: 2026-12-30T20:43:03Z
 - related tests running (74 files, branch vs base 758f2854c); Linux build env ready (WPE in /opt/wpe-sdk, library v41 in ~/.local/share/otzaria, biographies v0.6.1)
 next: real shots BEFORE=758f2854c AFTER=309884f34 with integration_test/shots_srcalign_test.dart (local only), then prbody.
 heartbeat: 2026-12-30T20:56:33Z
+done: prbody/srcalign8433-fix 6f872efa6 (branch fix/biography-source-label-bio29-align 309884f34, shots qa-shots/srcalign8433-real c6aec7ad3) 2026-12-30T21:31:15Z
