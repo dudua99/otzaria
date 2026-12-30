@@ -20,3 +20,4 @@ done so far:
 - running: test/plugins branch (/tmp/w/h) vs dev 486fd4ace (/tmp/w/sb)
 next: compare suites, analyze/format/ui_lint, merge-tree, delete tmp/hang8537-probe, prbody/hang8537-fix (VERDICT READY diagnostics only, Refs #8537)
 heartbeat: 2026-12-30T16:03:33Z (suites running; OOM killed 2 runs at ~16:03, restarted with fewer in parallel)
+done: prbody/hang8537-fix 2ca2296f5b12bfd328f5230b94491f5a2aced1ef (2026-12-30T16:22:23Z); tmp/hang8537-probe deleted
