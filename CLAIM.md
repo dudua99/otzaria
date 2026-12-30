@@ -7,3 +7,4 @@ done so far:
 - found: request arriving during a load that then throws was dropped (dev loads it); test cee185da8 fails on 8d9ef12f5, fix 996a9faff
 - 7 own break tests (publish during load, listener right after emit, microtask behind completion, close during load) pass
 next: related suites branch vs dev (-j 1), merge-tree, prbody/regex8514-qa
+2026-12-30T09:24:59Z done: prbody/regex8514-qa (NOT READY covered by #8519), branch head 996a9faff
