@@ -1,0 +1,17 @@
+screen	setup	render_objects	semantics_nodes	full_enable_updateChildren	full_enable_ms_debug	small_change	small_change_updateChildren_dev	small_change_updateChildren_branch	grows_with_N	note
+home (library start)	MainWindowScreen fixture 1280x800	637	37	567	6	hover x16 / tooltip	403 / 55+21	same	no	root dirty only when a tooltip opens (overlay), 55 objects
+reader	1 tab, 50/200 lines	1753	87	1614	20-73	hover x16	280	same	no	reader list is lazy; lines do not change counts
+reader	3 tabs, 50/200 lines	1890	93	1745	20-37	-	-	-	no	background tabs are not visited (keep-alive skipped)
+reader	10 tabs, 50/200 lines	2368	114	2202	14-24	-	-	-	no	+tab headers only
+reader continuous text	1 tab, 50/100/200/400 lines	1332-1458	64	-	-	hover x16	280	same	no	paragraph per chapter
+search	fixture, 50/200 results	1431	73	1314	17-22	hover x16	557	same	no	results list lazy (SuperSliverList, #8480 note)
+settings	fixture	1349	80	-	-	hover x16	396	same	no	
+alt TOC pane (מבנים)	250 headings	dev 251 tiles / branch 16	25-26	-	-	scroll pane 40px	5379	32	YES (dev)	whole tree was ONE ListView item
+alt TOC pane (מבנים)	500 headings	dev 501 / branch 16	25-26	-	-	scroll pane 40px	10629	32	YES (dev)	
+alt TOC pane (מבנים)	1000 headings	dev 1001 / branch 16	25-26	-	-	scroll pane 40px	21129	32	YES (dev)	
+alt TOC pane (מבנים)	250 headings x3 children expanded	dev 1001 / branch 17	29-33	-	-	scroll pane 40px	32382	9	YES (dev)	
+alt TOC pane (מבנים)	250 headings	-	-	-	-	reader moves to heading in the middle (select + scroll animation)	10760	1871	YES (dev)	same final offset 5607 and row position on both
+alt TOC pane (מבנים)	500 headings	-	-	-	-	same	21260	1871	YES (dev)	final offset 11357 on both
+alt TOC pane (מבנים)	1000 headings	-	-	-	-	same	42260	1871	YES (dev)	final offset 22857 on both
+alt TOC pane (מבנים)	250x3 expanded	-	-	-	-	same	64866	3070	YES (dev)	final offset 23581.5 on both
+alt TOC pane (מבנים)	any	-	-	-	-	hover x10	298-302	153-303	no	
