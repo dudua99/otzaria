@@ -1,0 +1,4 @@
+﻿depth	ctype	localizedType	name	autoid	class	enabled	focusable	hasfocus	offscreen	rect	help	status	patterns	toggle	expand	selected	value	live	heading	legacyRole	legacyState	legacyDefaultAction	fullDescription
+0	50032	window	אוצריא		FLUTTER_RUNNER_WIN32_WINDOW	True	False	True	False	40,40,1044x720				2	3	False		0	80050	0	0		
+1	50033	pane	FLUTTERVIEW		FLUTTERVIEW	True	False	True	False	48,41,1028x711				2	3	False		0	80050	0	0		
+# nodes=2

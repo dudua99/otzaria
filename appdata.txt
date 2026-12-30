@@ -1,0 +1,6 @@
+
+FullName                                Length
+--------                                ------
+C:\wr30fx\app-data\app_preferences.hive   1373
+
+

@@ -1,0 +1,53 @@
+﻿depth	role	name	state	value	description	defaultAction	help	location
+0	pane							48,41,1028x711
+1	grouping		focusable,selectable					48,41,1028x711
+2	grouping		focusable,selectable					48,41,1028x711
+3	grouping		focusable,selectable					48,41,1028x711
+4	grouping		focusable,selectable					48,41,1028x711
+5	text		focusable,selectable					48,41,198x39
+5	push button	Close	focusable,selectable					1030,41,46x39
+5	push button	Maximize	focusable,selectable					984,41,46x39
+5	push button	Minimize	focusable,selectable					938,41,46x39
+5	text	Learn	focusable,selectable					245,41,693x39
+5	grouping		focusable,selectable					48,81,74x671
+6	push button	Library. CTRL + L	focusable,selectable					48,85,74x58
+6	push button	Find. CTRL + O	selected,focusable,selectable					48,151,74x58
+6	push button	Learn. CTRL + R	focusable,selectable					48,217,74x58
+6	push button	Search. CTRL + SHIFT + F	focusable,selectable					48,283,74x58
+6	push button	Tools. CTRL + M	focusable,selectable					48,349,74x58
+6	push button	Extensions	focusable,selectable					48,415,74x58
+6	push button	Settings. CTRL + ,‎	focusable,selectable					48,690,74x58
+5	grouping		focusable,selectable					123,81,953x671
+6	slider	Resize handle — drag or use the arrow keys	focusable,selectable					569,91,24x649
+6	grouping	Find Sources	focusable,selectable					133,91,440x649
+7	text	Find Sources	focusable,selectable					389,99,104x23
+7	text	Type an exact reference and the book opens right there	focusable,selectable					181,124,312x16
+7	push button	Close	focusable,selectable					141,99,40x41
+7	grouping		focusable,selectable					133,149,440x64
+8	grouping		focusable,selectable					149,157,408x48
+9	editable text	⁨e.g. בראשית פרק א⁩	focusable,selectable					149,157,408x48
+10	push button	Include personal books	selected,focusable,selectable					151,165,32x32
+7	grouping		focusable,selectable					133,213,440x495
+8	text	Find an exact reference	focusable,selectable					263,419,180x25
+8	text	Type a book name and a location in it. Acronyms are supported, and a pasted direct link op...	focusable,selectable					157,451,392x41
+8	text	Examples	focusable,selectable					316,507,56x17
+8	push button	תהילים פרק כג	focusable,selectable					401,531,114x31
+8	push button	שמות פרק כ	focusable,selectable					295,531,99x31
+8	push button	משלי פרק ג	focusable,selectable					191,531,97x31
+7	text	Enter opens the highlighted result; arrow keys move between results	focusable,selectable					149,716,408x16
+5	grouping		focusable,selectable					123,81,953x671
+6	grouping		focusable,selectable					123,81,953x671
+7	grouping		focusable,selectable					123,81,953x671
+8	grouping		focusable,selectable					123,81,953x671
+9	text	אוצריא	focusable,selectable					540,430,119x45
+9	text	פותחים ספר מהספרייה או מהאיתור ומתחילים ללמוד	focusable,selectable					407,482,385x25
+9	push button	דפדף בספרייה	focusable,selectable					593,530,157x33
+9	push button	איתור מקור	focusable,selectable					449,530,137x33
+5	grouping	Switch workspace (CTRL + K)	focusable,selectable					112,44,130x33
+6	push button	שולחן עבודה 1	focusable,selectable					112,44,130x33
+5	push button	Show bookmarks (CTRL + SHIFT + B)	focusable,selectable					80,44,32x33
+5	push button	Show history (CTRL + H)	focused,focusable,selectable					48,44,32x33
+3	text		focusable,selectable					1068,41,8x8
+3	text		focusable,selectable					56,41,1012x8
+3	text		focusable,selectable					48,41,8x8
+# nodes=51

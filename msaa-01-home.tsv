@@ -1,0 +1,35 @@
+﻿depth	role	name	state	value	description	defaultAction	help	location
+0	pane							48,41,1028x711
+1	grouping		focusable,selectable					48,41,1028x711
+2	grouping		focusable,selectable					48,41,1028x711
+3	grouping		focusable,selectable					48,41,1028x711
+4	grouping		focusable,selectable					48,41,1028x711
+5	text		focusable,selectable					48,41,198x39
+5	push button	Close	focusable,selectable					1030,41,46x39
+5	push button	Maximize	focusable,selectable					984,41,46x39
+5	push button	Minimize	focusable,selectable					938,41,46x39
+5	text	Learn	focusable,selectable					245,41,693x39
+5	grouping		focusable,selectable					48,81,74x671
+6	push button	Library. CTRL + L	focusable,selectable					48,85,74x58
+6	push button	Find. CTRL + O	focusable,selectable					48,151,74x58
+6	push button	Learn. CTRL + R	selected,focusable,selectable					48,217,74x58
+6	push button	Search. CTRL + SHIFT + F	focusable,selectable					48,283,74x58
+6	push button	Tools. CTRL + M	focusable,selectable					48,349,74x58
+6	push button	Extensions	focusable,selectable					48,415,74x58
+6	push button	Settings. CTRL + ,‎	focusable,selectable					48,690,74x58
+5	grouping		focusable,selectable					123,81,953x671
+6	grouping		focusable,selectable					123,81,953x671
+7	grouping		focusable,selectable					123,81,953x671
+8	grouping		focusable,selectable					123,81,953x671
+9	text	אוצריא	focusable,selectable					540,430,119x45
+9	text	פותחים ספר מהספרייה או מהאיתור ומתחילים ללמוד	focusable,selectable					407,482,385x25
+9	push button	דפדף בספרייה	focusable,selectable					593,530,157x33
+9	push button	איתור מקור	focusable,selectable					449,530,137x33
+5	grouping	Switch workspace (CTRL + K)	focusable,selectable					112,44,130x33
+6	push button	שולחן עבודה 1	focusable,selectable					112,44,130x33
+5	push button	Show bookmarks (CTRL + SHIFT + B)	focusable,selectable					80,44,32x33
+5	push button	Show history (CTRL + H)	focusable,selectable					48,44,32x33
+3	text		focusable,selectable					1068,41,8x8
+3	text		focusable,selectable					56,41,1012x8
+3	text		focusable,selectable					48,41,8x8
+# nodes=33
