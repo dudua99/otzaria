@@ -16,3 +16,4 @@ progress 2026-12-30T11:47:05Z:
 - running: related suites /tmp/runs/run.sh (list = test/text_book test/tabs test/workspaces test/bookmarks + importers), then dev; profile build of joinb-data/joinb_test.dart in worktree /home/user/m (dev side first)
 next: measure dev vs branch 3x alternating normal + weak, compare_action_probe.py; BODY/VERDICT/TABLE
 heartbeat: 2026-12-30T12:35:13Z measurements normal x3 done (wip joinb-data/r), weak runs ending; suites paused (SIGSTOP pgid 32248)
+heartbeat: 2026-12-30T12:50:24Z (loop)
