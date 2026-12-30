@@ -42,19 +42,19 @@ Future<void> main(List<String> a) async {
     final doc = UserDocuments.fromPdfPages(v['path'] as String, 'otz1;m=1;s=2;t=3', pages);
     pending.add((doc.key, doc.stamp, doc.lines, true));
     bytes += ps.fold(0, (s, p) => s + utf8.encode(p).length);
-    if (bytes >= 64 << 20) await flush();
+    if (bytes >= (int.tryParse(Platform.environment["FLUSH_MB"] ?? "") ?? 64) << 20) await flush();
   }
   await flush();
   stage('committed', dir);
+  if (Platform.environment['STOP_AFTER_COMMIT'] != null) { await user.close(); await worker.close(); return; }
+  // as the app's startMerge: close, reopen (the open merges); wait as _mergeEnded does
   await user.close();
   (user, _) = await UserIndex.open(worker, dir, library: opts);
-  while (true) {
-    final ro = SeforimIndex.openReadOnly(dir);
-    final busy = ro.backgroundMergeRunning;
-    ro.closeAndWait();
-    if (!busy) break;
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+  final ro = SeforimIndex.openReadOnly(dir);
+  while (ro.backgroundMergeRunning) {
+    await Future<void>.delayed(const Duration(milliseconds: 100));
   }
+  ro.closeAndWait();
   stage('reopened', dir);
   await user.update(merge: true, threads: 1);
   stage('merged', dir);
