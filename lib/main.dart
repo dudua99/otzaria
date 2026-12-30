@@ -5,6 +5,7 @@
 /// It includes features for dark mode, customizable themes, and local storage management.
 library;
 
+import 'package:otzaria/idle_counters_local.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -345,7 +346,12 @@ bool _isIgnorableHardwareKeyboardAssertion(String errorString) {
 /// 2. Initializes Sentry for error tracking
 /// 3. Ensures Flutter bindings are initialized
 /// 4. Launches the main application widget
-void main(List<String> args) async {
+void main(List<String> args) => runZoned(
+  () { _realMain(args); },
+  zoneSpecification: idleCounterZone(),
+);
+
+Future<void> _realMain(List<String> args) async {
   // debugPrint פזור במאות נקודות קריאה בלי עטיפת kDebugMode; ב-release הפלט
   // עדיין מפורמט ונשלח ל-stdout שאיש לא רואה — מנוטרל כאן במרוכז לכל התוכנה.
   if (kReleaseMode) {
@@ -636,6 +642,7 @@ Future<void> _runAppBootstrap() async {
   // בלי לפנות ל-singleton גלובלי. היום יש חלון אחד, ולכן הבקר הוא של
   // החלון הראשי; ריבוי חלונות יזריק כאן בקר אחר לכל עץ.
   _maybeScheduleDebugSecondWindow();
+  startIdleCounterDump();
 
   runApp(
     AppWindowScope(
