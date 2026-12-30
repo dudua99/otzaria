@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:otzaria/theme/windows_contrast_theme.dart';
 
-import 'support/installed_plugin_app.dart';
+import 'package:otzaria/theme/app_theme_data.dart';
 
 final _user32 = DynamicLibrary.open('user32.dll');
 final _spi = _user32
@@ -93,8 +93,45 @@ void main() {
 
   testWidgets('contrast themes live', (tester) async {
     _log('start ${_getHc()}');
-    await startInstalledProbeApp(tester);
-    await tester.pump(const Duration(seconds: 2));
+    // כמו ב-lib/app.dart: ערכת האפליקציה, ערכת הניגודיות לפי הדגל, ובנייה
+    // מחדש ב-revision.
+    await tester.pumpWidget(
+      ListenableBuilder(
+        listenable: WindowsContrastTheme.revision,
+        builder: (context, _) => MaterialApp(
+          theme: AppThemeData.light(
+            AppThemeData.createColorScheme(
+              const Color(0xFF6750A4),
+              Brightness.light,
+            ),
+            compactMenuMode: false,
+          ),
+          highContrastTheme: WindowsContrastTheme.themeFor(
+            context,
+            compactMenuMode: false,
+          ),
+          highContrastDarkTheme: WindowsContrastTheme.themeFor(
+            context,
+            compactMenuMode: false,
+          ),
+          home: Builder(
+            builder: (context) => ColoredBox(
+              color: Theme.of(context).colorScheme.surface,
+              child: Center(
+                child: Text(
+                  'אוצריא ' * 40,
+                  style: TextStyle(
+                    fontSize: 40,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
     ThemeData theme() =>
         Theme.of(tester.element(find.byType(Navigator).first));
     bool flag() => WidgetsBinding

@@ -143,55 +143,64 @@ void main() {
     },
   );
 
-  testWidgets('switching the Windows option off returns exactly the app theme', (
-    tester,
-  ) async {
-    WindowsContrastTheme.debugIsWindows = true;
-    WindowsContrastTheme.debugColors = WindowsSystemColors.nightSky;
-    late ThemeData on;
-    late ThemeData off;
-    await tester.pumpWidget(
-      _app(
-        highContrast: true,
-        themeMode: ThemeMode.light,
-        onTheme: (t) => on = t,
-      ),
-    );
-    await tester.pumpWidget(
-      _app(
-        highContrast: false,
-        themeMode: ThemeMode.light,
-        onTheme: (t) => off = t,
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(on.colorScheme.surface, const Color(0xFF000000));
-    final appLight = AppThemeData.createColorScheme(
-      const Color(0xFF6750A4),
-      Brightness.light,
-    );
-    expect(off.colorScheme, appLight);
-    expect(AppSurfaces.headingTone(off.colorScheme, 'h4'), isNotNull);
-  });
+  testWidgets(
+    'switching the Windows option off returns exactly the app theme',
+    (
+      tester,
+    ) async {
+      WindowsContrastTheme.debugIsWindows = true;
+      WindowsContrastTheme.debugColors = WindowsSystemColors.nightSky;
+      late ThemeData on;
+      late ThemeData off;
+      await tester.pumpWidget(
+        _app(
+          highContrast: true,
+          themeMode: ThemeMode.light,
+          onTheme: (t) => on = t,
+        ),
+      );
+      await tester.pumpWidget(
+        _app(
+          highContrast: false,
+          themeMode: ThemeMode.light,
+          onTheme: (t) => off = t,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(on.colorScheme.surface, const Color(0xFF000000));
+      final appLight = AppThemeData.createColorScheme(
+        const Color(0xFF6750A4),
+        Brightness.light,
+      );
+      expect(off.colorScheme, appLight);
+      expect(AppSurfaces.headingTone(off.colorScheme, 'h4'), isNotNull);
+    },
+  );
 
-  testWidgets('other systems keep what they have when their contrast flag is on', (
-    tester,
-  ) async {
-    WindowsContrastTheme.debugIsWindows = false;
-    WindowsContrastTheme.debugColors = WindowsSystemColors.nightSky;
-    late ThemeData theme;
-    await tester.pumpWidget(
-      _app(
-        highContrast: true,
-        themeMode: ThemeMode.light,
-        onTheme: (t) => theme = t,
-      ),
-    );
-    expect(
-      theme.colorScheme,
-      AppThemeData.createColorScheme(const Color(0xFF6750A4), Brightness.light),
-    );
-  });
+  testWidgets(
+    'other systems keep what they have when their contrast flag is on',
+    (
+      tester,
+    ) async {
+      WindowsContrastTheme.debugIsWindows = false;
+      WindowsContrastTheme.debugColors = WindowsSystemColors.nightSky;
+      late ThemeData theme;
+      await tester.pumpWidget(
+        _app(
+          highContrast: true,
+          themeMode: ThemeMode.light,
+          onTheme: (t) => theme = t,
+        ),
+      );
+      expect(
+        theme.colorScheme,
+        AppThemeData.createColorScheme(
+          const Color(0xFF6750A4),
+          Brightness.light,
+        ),
+      );
+    },
+  );
 
   testWidgets(
     'a change between two contrast themes (WM_SYSCOLORCHANGE) bumps the revision',
