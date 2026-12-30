@@ -12,3 +12,4 @@ done: found+fixed plugin theme.changed density from View size while minimised: t
 own scenarios OK: start 0x0, one dim 0, DPR/textScale restore, keyboard insets rebuilds = dev, rotation, dialog/focus/semantics, minimised cost = dev
 next: related suites branch vs dev, analyze/format/ui_lint, merge-tree open PRs, prbody
 heartbeat: 2026-12-30T10:23:32Z
+done: prbody/swap5994-qa (branch head 483203ac9)
