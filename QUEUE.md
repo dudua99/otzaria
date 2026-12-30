@@ -51,7 +51,8 @@ MOVED(30.12 -> perf30-first2) perf30-first perf (30.12 owner: speed. Read notes/
 DONE(30.12 no change) perf30-first2 perf (30.12 owner: speed. Continue perf30-first, which was cut by a time limit: read notes/round29.md perf29 rules + notes/new29d.md section perf30-first, and NOTES.md on wip/fix-perf30-first @ c74dbeba6. Branch perf/first-3012. Result prbody/perf30-first2-fix. No PR.)
 WAIT-MAINT(30.12 by design #7139, question asked) text8422 bug (30.12 #8422, the reporter answered. Read notes/new29d.md section text8422 fully. Branch fix/text-display-button-8422. Result prbody/text8422-fix. No PR, no comments.)
 DONE(30.12 PR opened) dlverify30shots scout (30.12 Read notes/new29d.md section dlverify30shots fully. Result prbody/dlverify30shots-fix. No PR.)
-regex8514 bug (30.12 TOP hang, allowed until 31.12. Read notes/pal30.md rules + section regex8514 fully. Result prbody/regex8514-fix. No PR, no comments.)
+regex8514 qa (30.12 TOP hang. Independent QA per QA.md of prbody/regex8514-fix: branch fix/regex-main-isolate-8514 @ 8d9ef12f5. Check hard: no lost refresh when a publish arrives DURING a running load (last write must win and be shown), errors in a load do not block later loads, two windows, plugin removed/disabled while loading, the callers that await the refresh still get the NEW data, dispose during load. Fails-before proof. Result prbody/regex8514-qa. No PR, no comments.)
+DONE(30.12 READY 8d9ef12f5 -> regex8514 qa) regex8514 bug (30.12 TOP hang, allowed until 31.12. Read notes/pal30.md rules + section regex8514 fully. Result prbody/regex8514-fix. No PR, no comments.)
 WAIT(PR #8436 draft + forum; removing the find button = team decision) 8517 suggestion
 WAIT-MAINT(new content tool, maybe a plugin) 8515 suggestion
 DONE(30.12 engine side decoded: RegExp on the UI isolate; app symbols missing -> regex8514) hang8514 scout (30.12 TOP hang, allowed until 31.12. Read notes/new29d.md section hang8514 fully, stack added. Result prbody/hang8514-fix. No PR, no comments.)
@@ -60,7 +61,7 @@ DONE(30.12 fix = palmoni5/flutter#2 + Y-PLONI/flutter#1, waits for an engine rel
 WAIT-INFO(30.12 no proven cause, needs a minidump of 0.9.99+) crashgc scout (30.12 crash #5982 #6269, owner allowed. Read notes/pal30.md rules + section crashgc fully. Result prbody/crashgc-fix. No PR, no comments.)
 DONE(30.12 fixed by #8306; closure waits for the owner) home7892 fix (30.12 #7892 small UI. Read notes/pal30.md rules + section home7892 fully, then FIX.md. Result prbody/home7892-fix. No PR, no comments.)
 DONE(30.12 not our font) gersh5303 scout (30.12 #5303. Read notes/pal30.md rules + section gersh5303 fully. Result prbody/gersh5303-fix. No PR, no comments.)
-pdf5538 perf (30.12 #5538. Read notes/pal30.md rules + section pdf5538 fully. Result prbody/pdf5538-fix with TABLE.tsv. No PR, no comments.)
+WAIT-MAINT(30.12 no gain in our code; the rest belongs to pdfrx) pdf5538 perf (30.12 #5538. Read notes/pal30.md rules + section pdf5538 fully. Result prbody/pdf5538-fix with TABLE.tsv. No PR, no comments.)
 DONE(30.12 fixed by #4218; closure waits for the owner) hoshen8512 bug (30.12 #8512. Read notes/new29d.md section hoshen8512 fully. Branch fix/find-ref-hoshen-mishpat-8512. Result prbody/hoshen8512-fix. No PR, no comments.)
 DONE(30.12 no gain, report only) readerlinks30 perf (30.12 owner: speed. Read notes/new29d.md section readerlinks30 fully. Result prbody/readerlinks30-fix. No PR.)
 DONE(30.12 PR 8518) perf30-join perf (30.12 ONLY after prbody/readerlinks30-fix exists, else skip this line. Read notes/new29d.md section perf30-join. Branch perf/join-3012. Result prbody/perf30-join-fix. No PR.)
