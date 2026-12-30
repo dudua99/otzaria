@@ -6,4 +6,4 @@ READY
 3. השינוי: PluginBridgeHandler.encodeReply מקודד את התשובה (אותו jsonEncode שרץ עד עכשיו בתוך flutter_inappwebview, פעם אחת), ו-PluginReplySizeLog רושם תשובה מעל 4M תווים פעם אחת לכל תוסף ושיטה: מזהה, שיטה מהקטלוג (אחרת unknown), אורך וזמן קידוד. בלי תוכן. התוסף מקבל בדיוק אותו JSON.
 בדיקות: test/plugins בענף 5454/17/1 מול dev 5451/17/1. הכישלון זהה בשניהם (בדיקת הרשאת כתיבה שנכשלת כשרצים כ-root). analyze, format ו-ui_lint נקיים. merge-tree מול 82 PR: אין התנגשות.
 NEEDS REPORT: בדוח התקיעה הבא, מ-ErrorLogFile: הרשומה "Large plugin RPC reply" (Plugin/Method/ReplyChars). אם אין רשומה כזו, התשובה הייתה קטנה מ-4M תווים, וצריך לחפש רצף של הרבה תשובות בזו אחר זו.
-ענף המדידה הזמני tmp/hang8537-probe נמחק. הקוד של המדידה (main.dart + workflow) נמצא ב-prbody/hang8537-fix.
+ענף המדידה הזמני tmp/hang8537-probe לא נמחק: ה-proxy כאן מסרב למחיקת ענפים (git push --delete נכשל, וה-API החזיר 403). צריך למחוק אותו ידנית. ה-workflow בו רץ רק ב-push לענף הזה. הקוד של המדידה (main.dart + workflow) נמצא ב-prbody/hang8537-fix.
