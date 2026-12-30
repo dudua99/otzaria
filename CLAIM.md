@@ -16,3 +16,4 @@ done so far:
 - fix 2 (097463bdf): same for the 100 cap (חב חלק ב תשובה יב, שות הרשבא תשובה תתקמ).
 - remaining drops: global AltToc fallback rows (תשובות מהרים שאלה ה, רא"ש תשובה ה) — dev skips global AltToc once a named book matches (same as the סימן query on dev); 3 wrong rows (בן פורת, תרומת הדשן x2).
 next: rerun branch on both.txt at 097463bdf, cmpstrict, related tests branch vs dev, BODY/VERDICT.
+done: prbody/ref8486c-fix c459741 (branch fix/find-ref-responsa-siman-8486 @ 097463bdf) 2026-12-30T03:42:38Z
