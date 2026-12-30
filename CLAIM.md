@@ -9,3 +9,8 @@ done so far:
 - cancelled tmp/fs0x0-1798636775 (compile error)
 next: read logs: gh api repos/dudua99/otzaria/actions/runs?per_page=3, grep "FS0X0" in job log; write prbody/fs0x0-fix with numbers
 heartbeat: 2026-12-30T13:25:18Z
+done so far (2):
+- run 52762550657 (tmp/fs0x0-1798638265): fullscreen + SW_MINIMIZE / SC_MINIMIZE / Win+D: view stays 1024x768 (no 0x0) on dev AND branch; lifecycle hidden, framesEnabled false; 0 rebuilds, 0 density flips; windowManager.minimize() in fullscreen = no-op
+- now: run on tmp/fs0x0-1798639486 with a positive control (setSize 600x500) + Win32 client rects of top and child HWND
+next: read FS0X0 lines of that run; write prbody/fs0x0-fix
+heartbeat: 2026-12-30T14:04:52Z
