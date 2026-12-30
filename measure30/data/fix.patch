@@ -1,0 +1,41 @@
+diff --git a/lib/text_book/utils/reader_build_policy.dart b/lib/text_book/utils/reader_build_policy.dart
+index 380dbf7bb..09066efab 100644
+--- a/lib/text_book/utils/reader_build_policy.dart
++++ b/lib/text_book/utils/reader_build_policy.dart
+@@ -21,8 +21,17 @@ bool shouldRebuildReader(TextBookState previous, TextBookState current) {
+   // Preserve the legacy safeguard for callers that replace content without
+   // updating contentVersion.
+   if (!listEquals(previous.content, current.content)) return true;
++  // props משווים את הקישורים לפי מספרם בלבד, ו-linksByLine אינו בהם כלל.
++  if (!identical(previous.links, current.links) ||
++      !identical(previous.linksByLine, current.linksByLine)) {
++    return true;
++  }
+   return previous.copyWith(
+         visibleIndices: current.visibleIndices,
++        // דגלי טעינת הקישורים: תפריט ההקשר קורא אותם מהמצב העדכני בפתיחתו,
++        // וכיסוי הפתיחה מאזין לשדה בעצמו. הקישורים מגיעים ב-linksByLine.
++        linksLoading: current.linksLoading,
++        awaitingInitialLinks: current.awaitingInitialLinks,
+         // נגזר מהגלילה לחלונית הקישורים, שנבנית בעצמה; הקורא נגזר מ-linksByLine.
+         visibleLinks: identical(previous.linksByLine, current.linksByLine)
+             ? current.visibleLinks
+diff --git a/lib/text_book/view/page_shape/simple_text_viewer.dart b/lib/text_book/view/page_shape/simple_text_viewer.dart
+index 28ebfbad2..e3a4d3cbe 100644
+--- a/lib/text_book/view/page_shape/simple_text_viewer.dart
++++ b/lib/text_book/view/page_shape/simple_text_viewer.dart
+@@ -2512,8 +2512,13 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
+               ? kParagraphCommentatorsMenuLabel
+               : kSectionCommentatorsMenuLabel,
+           commentatorsEnabled: state.availableCommentators.isNotEmpty,
++          // הקורא אינו נבנה מחדש כשרק דגל טעינת הקישורים משתנה
++          // (shouldRebuildReader): תת-התפריט קורא את המצב העדכני.
+           commentatorChildrenBuilder: () => _buildCommentatorsMenuItems(
+-            state,
++            switch (bloc.state) {
++              final TextBookLoaded current => current,
++              _ => state,
++            },
+             index,
+             commentatorsSelection,
+           ),
