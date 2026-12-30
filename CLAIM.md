@@ -16,3 +16,7 @@ done so far:
 - test/printing + test/find_ref on branch: 1854 passed, 6 skipped, 0 failed (-j 2)
 next: (1) a deterministic proof for printing on dev (e.g. slow real work inside runAsync window) or the harsh 20-run before/after: flaky30-data/harsh.sh <worktree> <out> 20; (2) analyze/format clean already; (3) BODY/VERDICT prbody/flaky30-fix (goes into the ONE test PR, Refs #5216 style)
 takeover: 2026-12-30T14:59:55Z from 089e057c0 by worker 99-U8 (new run)
+heartbeat 2026-12-30T15:02:31Z
+done (takeover run): deterministic proof printing: loader answers after 1.5 s real time (Zone.root delay) -> dev fda3fbe5c 3/4 FAIL (switch row missing / line missing), branch 6c68133b7 4/4 pass. merge-tree vs upstream/dev clean, no dev change in the touched files.
+running: branch 20x under stress-ng --cpu nproc (/tmp/fl/loop_br.sh), re-run: same script
+next: BODY/VERDICT prbody/flaky30-fix
