@@ -375,21 +375,44 @@ void main() {
       }
     }
 
-    TextBookTab? main;
-    await guard('plain', () async {
-      final tab = main = await openYd();
-      await measure('plain-open', tab);
-      await next('plain-next1', tab, 1);
-      await next('plain-next5', tab, 4);
-      await _shot(tester, 'plain-next5');
+    Future<void> walk(String name, TextBookTab tab, int n) async {
+      for (var i = 0; i < n; i++) {
+        pane()?.moveBetweenResults(1);
+        await _pumpFor(tester, const Duration(milliseconds: 2500));
+        final st = tab.bloc.state as TextBookLoaded;
+        final sel = st.selectedIndex;
+        final p = pane();
+        final r = p?.searchResults.where((x) => x.index == sel).firstOrNull;
+        final raw = sel != null && sel < st.content.length
+            ? st.content[sel].replaceAll(RegExp(r'<[^>]*>'), '')
+            : '';
+        final q = st.searchText;
+        final at = raw.indexOf(q);
+        final around = at < 0
+            ? raw.substring(0, raw.length.clamp(0, 70))
+            : raw.substring(
+                (at - 30).clamp(0, raw.length),
+                (at + q.length + 30).clamp(0, raw.length),
+              );
+        final h = readerHits();
+        _log(
+          'WALK $name #$i line=$sel hits=${h.hits} lineHasExact=${at >= 0} '
+          'snippet="${r?.snippet.replaceAll(RegExp(r'<[^>]*>'), '').replaceAll('\n', ' ')}" '
+          'text="$around"',
+        );
+      }
+    }
+
+    await guard('walk-basar', () async {
+      final tab = await openYd();
+      await walk('בשר', tab, 12);
     });
-    await guard('typed-second-search', () async {
-      final tab = main!;
+    await guard('walk-yayin-typed', () async {
+      final tab = await openYd();
       final field = find.descendant(
         of: find.byType(TextBookSearchView),
         matching: find.byType(TextField),
       );
-      _log('pane text fields=${field.evaluate().length}');
       pane()!.searchTextController.text = 'יין';
       tester.widget<TextField>(field.first).onChanged?.call('יין');
       await _waitUntil(
@@ -400,55 +423,10 @@ void main() {
         const Duration(seconds: 40),
       );
       await _pumpFor(tester, const Duration(seconds: 3));
-      await measure('typed-open', tab);
-      await next('typed-next1', tab, 1);
-      await next('typed-next3', tab, 2);
-      await _shot(tester, 'typed-next3');
-    });
-    await guard('switch-tabs', () async {
-      final tab = main!;
-      tabsBloc.add(AddTab(TextBookTab(book: other, index: 0)));
-      await _pumpFor(tester, const Duration(seconds: 5));
-      tabsBloc.add(const SetCurrentTab(0));
-      await _pumpFor(tester, const Duration(seconds: 5));
-      await measure('after-switch-back', tab);
-      await next('after-switch-next1', tab, 1);
-    });
-    for (final c in [
-      ('קידומות דקדוקיות', SearchMode.exact),
-      ('סיומות דקדוקיות', SearchMode.exact),
-      ('כתיב מלא/חסר', SearchMode.exact),
-      ('חלק ממילה', SearchMode.exact),
-      ('קידומות', SearchMode.advanced),
-      ('סיומות', SearchMode.advanced),
-      ('שגיאות כתיב', SearchMode.advanced),
-    ]) {
-      await guard('opt ${c.$1}', () async {
-        final tab = await openYd(
-          options: {
-            'בשר_0': {c.$1: true},
-          },
-          mode: c.$2,
-        );
-        await measure('opt ${c.$1} open', tab);
-        await next('opt ${c.$1} next2', tab, 2);
-      });
-    }
-    await guard('two-words', () async {
-      final tab = await openYd(search: 'בשר בחלב');
-      await measure('two-words open', tab);
-      await next('two-words next2', tab, 2);
-    });
-    await guard('advanced-plain', () async {
-      final tab = await openYd(mode: SearchMode.advanced);
-      await measure('advanced open', tab);
-      await next('advanced next2', tab, 2);
-    });
-    await guard('combined-view', () async {
-      final tab = await openYd(split: false);
-      await measure('combined open', tab);
-      await next('combined next2', tab, 2);
-      await _shot(tester, 'combined-next2');
+      final st = tab.bloc.state as TextBookLoaded;
+      _log('typed settings options=${st.searchOptions} mode=${st.searchMode} '
+          'policy=${st.matchPolicy} wholeWord=${st.searchWholeWord} results=${pane()?.searchResults.length}');
+      await walk('יין', tab, 14);
     });
     _log('done');
   });
