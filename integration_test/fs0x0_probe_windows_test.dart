@@ -40,6 +40,23 @@ final _setForeground = _user32
       'SetForegroundWindow',
     );
 
+final _findWindowEx = _user32
+    .lookupFunction<
+      IntPtr Function(IntPtr, IntPtr, Pointer<Utf16>, Pointer<Utf16>),
+      int Function(int, int, Pointer<Utf16>, Pointer<Utf16>)
+    >('FindWindowExW');
+final _getClientRect = _user32
+    .lookupFunction<
+      Int32 Function(IntPtr, Pointer<Int32>),
+      int Function(int, Pointer<Int32>)
+    >('GetClientRect');
+
+String _client(int hwnd) => using((arena) {
+  final r = arena<Int32>(4);
+  _getClientRect(hwnd, r);
+  return '${r[2] - r[0]}x${r[3] - r[1]}';
+});
+
 const _swMinimize = 6;
 const _swRestore = 9;
 const _wmSysCommand = 0x0112;
@@ -165,11 +182,13 @@ void main() {
     await windowManager.focus();
     await wait(1500);
     final hwnd = _hwnd();
-    _log('hwnd=$hwnd');
+    final child = _findWindowEx(hwnd, 0, nullptr, nullptr);
+    _log('hwnd=$hwnd child=$child');
 
     void state(String label) {
       _log(
         '$label: view=${observer._now()} iconic=${_isIconic(hwnd)} '
+        'topClient=${_client(hwnd)} childClient=${_client(child)} '
         'lifecycle=${SchedulerBinding.instance.lifecycleState?.name} '
         'framesEnabled=${SchedulerBinding.instance.framesEnabled} '
         '${_c.snapshot()} sizes=${observer.sizes.join(',')} '
@@ -207,6 +226,7 @@ void main() {
         await wait(1500);
       }
       _log('--- $name: isFullScreen=${await windowManager.isFullScreen()}');
+      state('$name entry (counters since the previous reset)');
       reset();
       state('$name before');
       await minimise();
@@ -270,6 +290,16 @@ void main() {
       minimise: windowManager.minimize,
       restore: windowManager.restore,
     );
+    // Positive control: a really small window must change the metrics, flip
+    // the density once and rebuild the theme (proves the counters work).
+    _log('--- control setSize(600x500)');
+    reset();
+    await windowManager.setSize(const Size(600, 500));
+    await wait(2000);
+    state('control small');
+    await windowManager.setSize(const Size(1280, 800));
+    await wait(2000);
+    state('control back');
     WidgetsBinding.instance.removeObserver(observer);
     _log('DONE');
   });
