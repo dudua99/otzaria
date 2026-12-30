@@ -10,3 +10,4 @@ done so far:
 next: read the matrix; NOT REPRODUCED table or fix
 heartbeat: 2026-12-30T19:55:17Z run 52826874609 at the probe step
 heartbeat: 2026-12-30T20:04:44Z run1 detector missed RichText subclasses (0 everywhere, invalid); run2 tmp/hl8552-run2 wip b543a464b
+heartbeat: 2026-12-30T20:12:31Z run 52829684158 probe step
