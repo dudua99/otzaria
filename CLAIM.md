@@ -36,3 +36,8 @@ done so far:
 - weak phases (RecentBookOpens, 5 launches): first open bloc load ~400ms (content ~200, toc ~80, anchorLines ~130) vs later ~125ms (content ~25, toc ~14, anchorLines ~60). Rest of the ~500ms gap is outside the bloc.
 next: /tmp/w/phase2.sh: FIRSTT prints in DbReadWorker._spawn / request (temporary) -> is the first content wait the lazy worker spawn?
 heartbeat: 2026-12-30T05:14:05Z
+done so far:
+- FIRSTT (weak): first book open spawns db_read_worker lazily = 101ms, first textRange 184ms vs 33-47ms later. Worker is lazy by design (22101761a palmoni5 "isolate עצל אחד").
+- candidate: DbReadWorker.warmUp() (spawn only) in main.dart _runDeferredCacheWarmups (after reveal), like the WebView2 prewarm
+next: /tmp/w/ab.sh = weak 5 launches B (warm-up) then A (dev), same instrumentation -> /tmp/w/ap/ab_{A,B}.tsv; need >=20% of the cold open
+heartbeat: 2026-12-30T05:21:55Z
