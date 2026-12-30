@@ -1,4 +1,4 @@
-# Temporary (wincaret30, not for a PR): drives the real Otzaria exe with real keys and
+﻿# Temporary (wincaret30, not for a PR): drives the real Otzaria exe with real keys and
 # records the Win32 system caret after each step: GetGUIThreadInfo (owner, rect, visible
 # flag), MSAA OBJID_CARET (location, state), EVENT_OBJECT_LOCATIONCHANGE(OBJID_CARET)
 # count, and the MSAA focused node (to check the caret is inside the focused field).
@@ -113,7 +113,7 @@ $CTRL = [byte]0x11; $SHIFT = [byte]0x10
 Fg; Snap 'start'
 Fg; [C]::Combo(@($CTRL), 0x4F); Start-Sleep 2; Snap 'ctrl+o findref'
 foreach ($ch in 'a','b','c') { Fg; [C]::Unicode($ch); Snap "type $ch" }
-Fg; [C]::Unicode(' '); [C]::Unicode('בראשית'); Snap 'type hebrew'
+Fg; [C]::Unicode(' '); [C]::Unicode((-join [char[]](0x05D1,0x05E8,0x05D0,0x05E9,0x05D9,0x05EA))); Snap 'type hebrew'
 Fg; [C]::Key(0x24); Snap 'home'
 Fg; [C]::Key(0x23); Snap 'end'
 Fg; [C]::Key(0x25); [C]::Key(0x25); Snap 'left x2'
@@ -121,7 +121,7 @@ Start-Sleep 3; Snap 'idle 3s'
 Fg; [C]::Key(0x1B); Start-Sleep 1; Snap 'escape'
 Start-Sleep 2; Snap 'idle after escape'
 Fg; [C]::Combo(@($CTRL, $SHIFT), 0x46); Start-Sleep 3; Snap 'ctrl+shift+f search'
-Fg; [C]::Unicode('בדיקה'); Snap 'type search'
+Fg; [C]::Unicode((-join [char[]](0x05D1,0x05D3,0x05D9,0x05E7,0x05D4))); Snap 'type search'
 Fg; [C]::Key(0x1B); Start-Sleep 1; Snap 'escape 2'
 Fg; [C]::Combo(@($CTRL), 0x4F); Start-Sleep 2; Snap 'ctrl+o again'
 Fg; [C]::Unicode('xyz'); Snap 'type xyz'
