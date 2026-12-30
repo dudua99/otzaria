@@ -5,3 +5,8 @@ what: wincaret30 feature: system caret follows the Dart caret on Windows (notes/
 wip: wip/fix-wincaret30 (not yet)
 done so far: -
 next: read notes
+instructions: FIX.md + notes/pal30.md section qa3012b (wincaret30) + prbody/winreader30-fix TABLE row 5
+findings: engine 3.50.1 text_input_manager.cc MoveImeWindow calls SetCaretPos only when ime_active_; Windows TextInputPlugin ignores TextInput.setCaretRect (framework sends it). flutter/flutter: no open issue found (search: windows caret magnifier / SetCaretPos / setCaretRect; #188274 closed = IME candidate for custom client).
+plan: app-side: lib/core/windowing/windows_system_caret.dart (persistent frame cb, focused EditableText caret rect in physical px, send on change, park on blur) + runner channel otzaria/system_caret (SetCaretPos only if GetFocus is FLUTTERVIEW of that window, not while IME composing).
+branch: feat/windows-system-caret-3012 from upstream/dev 87075345d
+heartbeat: 2026-12-30T23:16:01Z
