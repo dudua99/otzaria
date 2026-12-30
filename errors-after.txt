@@ -1,0 +1,13 @@
+=== Slow book links read 2026-12-30T19:13:39.690532Z ===
+Version: 0.9.98+99803
+Exception: Book links read exceeded 2 seconds
+Book: בראשית
+StartLine: 0
+EndLine: 212
+TotalMs: 2271
+WorkerWaitMs: 2271
+FallbackMs: 0
+ReadPath: worker
+Completed: true
+RecordedAt: 2026-12-30T19:13:39.690532Z
+
