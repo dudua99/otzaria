@@ -9,3 +9,7 @@ next: related suites for a; then b (PanelOpenHandle container) on wip/fix-winsem
 --- 2026-12-30T23:27:58Z
 wip: a wip/fix-winsem30 bc9605225; b wip/fix-winsem30-b bac98b690; c wip/fix-winsem30-c 4c1a68e16 (each: failing test commit + fix commit, tests pass)
 next: related suites (a running), then Windows MSAA before/after run (tmp/winsem30-*) using harness from wip/fix-winreader30
+--- 2026-12-30T23:32:28Z
+done: analyze/format clean, ui_lint 0 new (baseline unchanged), merge-tree vs 38 open PRs: no new conflict (all 3 branches)
+running: Windows run 52862414971 (workflow tmp-winsem30 on tmp/winsem30-run1, before/after matrix, results to tmp/winsem30-out-{before,after}-52862414971); local suites /tmp/w/run_bc.sh
+next: read MSAA results (settings switch rows role, reader 'הצג מפרשים' node size, nav toggle name, top-edge empty nodes), write prbody/winsem30-fix (BODY.md with 3 sections + VERDICT per branch), push fix branches
