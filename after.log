@@ -1,0 +1,4 @@
+[action-probe] 01:41:20.544 [SHOT] screen texts: שולחן עבודה 1 | ספר לדוגמה | ספרייה | איתור | עיון | חיפוש | כלים | הרחבות | הגדרות | ספר לדוגמה | 1/36 | חיפוש | העתקה | הערה | חיפוש בספר | מפרשים | קישורים | הוסף סימניה לעמוד זה | פתיחה בקורא PDF של המחשב
+[action-probe] 01:41:20.545 [SHOT] entry "פתיחה בקורא PDF של המחשב" present: true
+[action-probe] 01:41:20.545 [SHOT] ready pdf-menu
+[action-probe] 01:41:35.660 pdf menu cold#0 reaction=275.382 content=561.864 quiet=null block=59.12 cpu=3430.0 lag=59.12@621.792 run=4.571 wait=20.305 throttled=0.0 ui_cpu=1716.265 build=8.259 raster=286.362 
