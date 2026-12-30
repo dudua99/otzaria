@@ -1,0 +1,75 @@
+# close7883e — handoff (worker 99-U8, 30.12, stopped by the run's time limit)
+
+Branch: wip/fix-close7883e = fix/close-disabled-plugin-tabs-7883-v3 @ 32641b219 rebased on upstream/dev cb8b467c9
+(clean rebase, 2 commits: 47746814f + 2b8107de7). No new code yet. Final branch name: fix/close-disabled-plugin-tabs-7883-v5.
+Instructions: FIX.md + notes/pal30.md section close7883e. This file is the analysis; delete it before the final branch.
+
+## Commit points (where a decision or a copy of tabs is stored)
+
+| id | what | where (v3) | written by |
+|---|---|---|---|
+| PDB | enabled=0 / row deleted / dev detach | plugin_system.db (sqlite3, sync API) | PluginSystemBloc._onDisable/_uninstall/_detachDevelopment/safe mode |
+| JRN | journal entry seq+pluginId+kind | user_state box `plugin_tab_closures` (another DB) | PluginTabClosures.record, after PDB |
+| LIVE | live tabs of each window | TabsBloc state, saved to WindowSessionStore slot | PrunePluginTabs (journal listener, sync notify) |
+| HIST | Ctrl+Shift+T history per window | TabsBloc._recentlyClosedTabs (memory) | pruned in _onPrunePluginTabs |
+| WS | saved workspaces (+ pinned active) | user_state list, watermark Workspace.pluginClosureSeq | WorkspaceRepository.applyClosures on load/mutate |
+| WSN | sessions of CLOSED windows | ViewWindowOpener._closed (memory) + kept slots in WindowSessionStore | **nobody prunes** |
+| DRAG | a tab in flight between windows | InProcessTabDrops payload, in no bloc | **nobody prunes** |
+| BKP | restore/import of workspaces, open tabs, plugins | BackupService._restoreWorkspaces (stampRestored first), _restoreOpenTabs (importRaw), _restorePlugins (insertOrUpdatePlugin, enabled=0) | backup |
+| APR | what the user approved | dialog snapshot in pluginTabsToClose (live tabs all windows, unsaved msgs, saved WS) | plugin_actions.dart, read ONCE before the dialog |
+
+All windows are views of ONE engine/isolate (lib/core/windowing/multiview; InProcessTabDrops._targets gives
+synchronous access to every window's openTabs). So "same synchronous step" across windows is real.
+
+## Interleavings (pair -> who wins in v3 -> required)
+
+1. APR vs new unsaved edit in window B while the dialog is open in A -> commit wins, edit lost (blocker 1, true).
+   Required: DisablePluginRequested / RemovePlugins carry `approved` = {tab identity -> unsaved message or null}.
+   Immediately before PDB commit, synchronously re-read live tabs + unsaved of all windows; any tab or unsaved
+   message not in `approved` -> no commit, show a new warning. And in _onPrunePluginTabs: a tab whose current
+   unsaved message differs from the approved one is NOT closed (keeps "plugin is disabled", closes with its own warning).
+2. PDB ok, JRN write fails -> choice stored, closing lost (blocker 2, true; v3 only logs).
+   Required: table `plugin_tab_closure(seq INTEGER PRIMARY KEY AUTOINCREMENT, plugin_id, kind, created_at)` in
+   plugin_system_database.dart, inserted in the SAME transaction as enabled=0 / delete / enabled=1
+   (use _enqueueTransaction). Then PluginTabClosures reads that table (sync API -> can be read inside any sync step).
+   Migration: CREATE TABLE IF NOT EXISTS in the schema-version step; an older app ignores the table (its disables
+   write no row -> tabs keep the disabled message = old behaviour, acceptable). AUTOINCREMENT keeps seq monotonic
+   even after trimming old rows. Backup restores plugins by row (insertOrUpdatePlugin), not by file copy, so the
+   journal survives a restore and watermarks stay valid. Unreadable DB: the disable itself fails -> nothing changes.
+   Two processes on one DB: other process learns via its own reload (PluginRegistryRepository inventory signal is
+   in-process only) -> OPEN: poll on focus or file-watch; v3 had user_state remoteChanges for this.
+   Drop the old user_state box: one-time read of `plugin_tab_closures` to seed max seq (or start seq above the
+   max watermark found in workspaces), then stop writing it.
+3. BKP stampRestored (async read) vs disable committed before the write -> restored WS pruned without approval
+   (blocker 3, true). Required: stamp inside the write callback (writeStoredWorkspaces/_list.mutate and
+   replaceWorkspaces/overwrite) with the journal max seq read synchronously there (possible once JRN is in the
+   sync sqlite3 DB). Same for the merge-import path (counts != null) which today does loadWorkspaces + mutate.
+4. **NEW (path 4): WSN.** Disable, then "restore last closed window" (ViewWindowOpener.restoreLastClosedWindow) or
+   next launch restoring a closed window's kept slot -> its plugin tabs return (as "plugin is disabled"). v3 prunes
+   HIST (Ctrl+Shift+T) but not closed windows. The approval dialog also does not count them.
+   Required: same watermark as workspaces on WindowSession (or prune _closed + kept slots in the journal listener),
+   and count them in pluginTabsToClose. Test: close window B with a plugin tab, disable in A, restore B -> no tab.
+5. **NEW (path 5): DRAG.** A tab torn out / dragged to another window while the disable commits: not in APR
+   (openTabsOfOtherWindows misses the payload), and the target's AddTab is queued after the prune, so
+   closureGeneration does not catch it -> tab survives. Required: InProcessTabDrops exposes in-flight payloads to
+   pluginTabsToClose, and the target checks the journal seq captured when the drag STARTED.
+6. APR vs restore adding workspaces between dialog and commit -> after fix 3 the restored WS get seq <= commit seq
+   only if written before the commit; if written after the approval but before the commit they are pruned without
+   approval. OPEN: either the commit re-check (1) also re-reads saved WS synchronously (needs WS in a sync DB) or
+   the entry carries the approval time and WS written after it are not pruned (watermark = max(seq at write)).
+7. Covered by v3, keep: LIVE vs AddTab queued before prune (closureGeneration); quick disable->enable (enable
+   entries + LoadPlugins); safe-mode choices recorded; bulk removal of #8157 goes through _uninstall -> onRemoved
+   -> record (check that with fix 2 the row is inside the uninstall transaction, not in onRemoved after it).
+
+## Tests to write first (each must fail on 32641b219; Completer in the store to pause exactly there)
+- window B starts an edit (unsaved message) while A's dialog is open -> no commit, new warning.
+- JRN insert throws inside the transaction -> enabled stays 1 (rollback), tabs untouched.
+- restore pauses after journal read / before write; disable commits; restored WS keep their plugin tabs.
+- closed window restored after disable -> no plugin tab (path 4).
+- drag in flight during disable -> tab closed in target (path 5).
+- bulk removal of 2 plugins under one approval, in each scenario above.
+
+## Size
+v3 = ~1,200 lib lines. Fix 2 removes the user_state journal plumbing (refresh/_apply/_origins/readStoredEntries,
+_storedClosures in WorkspaceRepository) -> expected net reduction; fixes 1, 4, 5 add code. If the full change grows
+past v3, say so in VERDICT with the parts.
