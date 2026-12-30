@@ -473,6 +473,28 @@ void main() {
       await expectArrowsLikeDev(tester);
     },
   );
+
+  testWidgets(
+    'Tab מהסעיף המסומן עובר לראש הרשימה, כמו ב-dev, גם כשהשורות שם אינן '
+    'בנויות',
+    (tester) async {
+      await tester.runAsync(setUpDb);
+      final bloc = await pumpSidebar(tester);
+      await expandAll(tester);
+      await readAt(tester, bloc, 2);
+      selectedRow().requestFocus();
+      await tester.pumpAndSettle();
+      // ב-dev: Tab ראשון לכפתור שבראש הרשימה, השני לכותרת המבנה הראשון.
+      for (var i = 0; i < 2; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pumpAndSettle();
+      }
+      final focused = FocusManager.instance.primaryFocus?.context
+          ?.findAncestorWidgetOfExactType<NavTreeTile>();
+      expect(focused?.title, 'פרשה');
+      expect(titlesOnScreen(tester), contains('פרשה'));
+    },
+  );
 }
 
 /// שאילתות המסד רצות ב-isolate וזקוקות לזמן אמיתי, בזו אחר זו.
