@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:otzaria/widgets/feedback/otzaria_empty_state.dart';
 import 'package:otzaria/widgets/lists/nav_tree_tile.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -758,6 +759,20 @@ class _AltTocSidebarViewState extends State<AltTocSidebarView>
     SchedulerBinding.instance.ensureVisualUpdate();
   }
 
+  /// הפוקוס נכנס לשורה בענף שנשמר בנוי מחוץ לחלון (כניסה לרשימה אחרי
+  /// גלילה ממנה). לשורה כזו אין מיקום, והחצים לא ימצאו את שכנותיה: קודם
+  /// מביאים את הענף לחלון לפי מיקומו ברשימה, ואז את השורה עצמה, כמו ב-Tab.
+  void _revealFocusedRow(int? row) {
+    if (row == null || !_treeScrollController.isAttached) return;
+    _treeScrollController.jumpTo(index: row);
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      final focused = FocusManager.instance.primaryFocus?.context;
+      if (!mounted || focused == null || !focused.mounted) return;
+      Scrollable.ensureVisible(focused, alignment: 0.5);
+    });
+    SchedulerBinding.instance.ensureVisualUpdate();
+  }
+
   /// הכותרת הראשית שבענף שלה נמצא [entryId].
   int _rootOf(int structureId, int entryId) {
     final tree = _trees[structureId];
@@ -1278,6 +1293,7 @@ class _AltTocSidebarViewState extends State<AltTocSidebarView>
         rows.add(
           () => _KeptRoot(
             activeChanged: _activeChanged,
+            onFocusOutOfView: () => _revealFocusedRow(_rootRows[root.id]),
             holdsActive: () {
               final active = _activeEntryIds[structureId];
               return active != null && _rootOf(structureId, active) == root.id;
@@ -1423,11 +1439,13 @@ class _KeptRoot extends StatefulWidget {
   const _KeptRoot({
     required this.activeChanged,
     required this.holdsActive,
+    required this.onFocusOutOfView,
     required this.child,
   });
 
   final Listenable activeChanged;
   final bool Function() holdsActive;
+  final VoidCallback onFocusOutOfView;
   final Widget child;
 
   @override
@@ -1473,8 +1491,21 @@ class _KeptRootState extends State<_KeptRoot>
       onFocusChange: (focused) {
         _holdsFocus = focused;
         updateKeepAlive();
+        if (focused && !_isInView(context.findRenderObject())) {
+          widget.onFocusOutOfView();
+        }
       },
       child: widget.child,
     );
   }
+}
+
+/// שורה ברשימה העצלה שנשמרה בנויה מחוץ לחלון אינה פרוסה: מיקומה ישן או NaN.
+bool _isInView(RenderObject? box) {
+  if (box is! RenderBox || !box.hasSize) return false;
+  for (RenderObject? node = box; node != null; node = node.parent) {
+    final data = node.parentData;
+    if (data is SliverMultiBoxAdaptorParentData) return !data.keptAlive;
+  }
+  return true;
 }
