@@ -27,3 +27,8 @@ done so far:
 - weak (1 core 40%): book open cold 797-1339 (median 1050) vs warm 398-801 (~540) = gap ~500ms > 300 -> attribute; settings ~390 vs ~300; commentary ~190 vs ~120 (run1 outlier)
 next: rebuild with TLWIN marks, profile cold vs warm book open with vm_profile_windows.py (all isolates); also FIRST_BOOK_OFFSET=1 to rule out "בראשית is bigger"
 heartbeat: 2026-12-30T04:45:16Z
+done so far:
+- weak find-ref cold ~1027 vs warm ~720 (different queries) ~300ms borderline; FIRST_BOOK_OFFSET=1 (cold = שמות) still 928 vs 348: gap is "first open", not the book
+- CPU samples (normal): main isolate only ~100-130ms busy in the ~500ms cold window -> the wait is off the UI isolate. getCpuSamples on "book search worker" kills the VM service (skip it)
+next: weak run with RecentBookOpens phase durations printed (temporary lib change, not committed) -> which phase (content/toc/bookInfo/...) carries the first-open gap
+heartbeat: 2026-12-30T05:02:43Z
