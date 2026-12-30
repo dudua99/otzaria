@@ -1,4 +1,7 @@
-claim: topbar30 (perf) 2026-12-30T04:55:17Z
+claim: topbar30 (perf) started 04:56Z
 instructions: FIX.md + notes/round29.md perf29 rules + notes/new29d.md section topbar30
 wip: wip/fix-topbar30 (not yet)
-next: find who marks _AdaptiveTopBarLayout dirty during scroll
+done so far:
+- hypothesis: scroll -> UpdateVisibleIndecies -> TextBookLoaded rebuild -> LayoutBuilder in ReaderNavCenter (lib/widgets/navigation/reader_nav_center.dart:116) and ReaderBookTitle (lib/book_common/view/reader_book_title.dart:36) markNeedsLayout on every widget update -> propagates to _RenderAdaptiveTopBar (loose constraints)
+next: count test in test/text_book/view/text_book_toolbar_overflow_test.dart harness (debugPrintMarkNeedsLayoutStacks)
+heartbeat: 2026-12-30T04:59:24Z
