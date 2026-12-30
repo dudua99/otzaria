@@ -1,0 +1,29 @@
+# crash8338: קריסת המנוע כשהסמן נמצא באמצע אמוג'י בשדה טקסט מימין לשמאל (#8338)
+
+**סיבה, מוכחת (לא השערה):** בשדה טקסט מימין לשמאל, לחיצה בין אמוג'ים יכולה להציב את הסמן *בין שני החצאים* של אמוג'י אחד (זוג surrogates ב-UTF-16). זה באג פתוח ב-Flutter: flutter/flutter#181759. המסגרת שולחת למנוע `setEditingState` עם הסמן הזה, והמנוע מקבל אותו. התו הבא שמוקלד נכנס בין החצאים, ונשאר חצי אמוג'י בודד. מיד אחר כך `TextInputPlugin::TextHook` → `SendStateUpdate` → `TextInputModel::GetText` → `fml::Utf16ToUtf8` ממיר עם `std::wstring_convert`, שזורק `range_error` ("bad conversion") על חצי בודד. במנוע זה סוגר את התהליך (ב-Windows: 0xc0000409). זה בדיוק מה שנמצא ב-minidump: ההמרה נכשלה אחרי F0 בודד שבא אחרי אמוג'י עם גוון עור.
+
+הדיווח השני ("ניסיתי לערוך דיווח שמור, פעם שנייה בדקה וחצי") מתאים: שדות דיאלוג הדיווח הם שדות RTL, והלחיצה באותו מקום משחזרת את הקריסה כל פעם.
+
+## מה נבדק
+1. **המסגרת (Flutter 3.50.1, הגופנים האמיתיים Rubik + Noto Color Emoji):** `TextPainter.getPositionForOffset` ב-RTL מחזיר מיקומים שנמצאים באמצע זוג. למשל בטקסט "מילים עבריות + 👏🏻😀" (15 יחידות) מתקבלים 10 ו-14. ב-LTR עם טקסט לטיני: אף פעם. (`probe/probe_test.dart`)
+2. **TextField אמיתי בבדיקת widget, `TargetPlatform.windows`:** לחיצה במקום הזה שולחת למנוע `TextInput.setEditingState` עם base=14 extent=14 len=15, כלומר בתוך האמוג'י האחרון. (`probe/tap_test.dart`)
+3. **הקוד של המנוע עצמו** (`TextInputModel` + `fml/string_conversion` מהמקור, מקומפלים מקומית): `SetText` עם סמן 14 מתקבל, `AddText("x")`, ואז `GetText` זורק `wstring_convert::to_bytes` והתהליך מת. עם סמן 13: תקין. (`harness/repro.cc`)
+4. **אפליקציה אמיתית, מקצה לקצה:** אפליקציית Flutter 3.50.1 רגילה ל-Linux (מנוע stock, אותו קוד משותף `shell/platform/common` ו-`fml`), תחת Xvfb: לחיצת עכבר אמיתית (xdotool) על המקום שנמצא בתוך האמוג'י, ואחריה הקלדת `x`. התוצאה: `Aborted`, exit 134, `range_error was thrown in -fno-exceptions mode with message "wstring_convert: to_bytes error"`. (`rtlapp/`)
+5. **המנוע של dev:** הקבצים `text_input_model.cc`, `string_conversion.cc` ושני קובצי הבדיקות זהים לחלוטין ב-palmoni5/flutter 6d5933cd (המקור של otzaria-3.50.1-native.2) וב-flutter master. גם ב-stock 3.47.7 (גרסת המדווח) המסלול זהה. אף אחד מהפאצ'ים 080/090/100/110 לא נוגע בזה, כלומר **הבאג קיים גם ב-dev**.
+6. **ההשערה של מקש מוחזק / WM_CHAR נבדקה ונפסלה:** `KeyboardManager` שומר חצי גבוה ומחכה לחצי הנמוך, ו-`EncodeUtf16` דוחה surrogate בודד. לכן מסלול המקלדת לא מכניס חצי בודד. גם מ-Dart לא מגיע חצי בודד בטקסט: `jsonEncode` כותב אותו כ-`\ud83d`, ו-rapidjson דוחה את ההודעה. המסלול היחיד שנשאר הוא **הסמן**, והוא הוכח למעלה.
+7. **הצד שלנו (lib/):** אין formatter או controller שחותך זוג. `TextInputFormatter`-ים שלנו (`HardBreakInputFormatter`, `CleanSpaceFormatterAdapter`, `_validate` של תיקון תוסף) לא חותכים זוג, וכל 15 ההצבות של `TextSelection.collapsed` בקוד נגזרות מאורך מחרוזת או מקצה של בחירה. מקור הסמן הוא בדיקת הפגיעה של המסגרת, ולכן אין תיקון באפליקציה.
+
+## התיקון (במנוע, `crash8338-engine.patch`)
+- `fml/string_conversion.cc`: ‏`Utf16ToUtf8` / `Utf8ToUtf16` בלי `std::wstring_convert`. חצי surrogate בודד, או רצף UTF-8 לא תקין, הופך ל-U+FFFD (לפי "maximal subparts" של Unicode/WHATWG) ולא זורק. ההמרה גם עובדת על כל אורך ה-view ולא עד ה-NUL הראשון (הקוד הישן קרא את `string.data()` כמחרוזת שמסתיימת ב-NUL). הקוד שעוקף את שגיאת הקישור ב-Windows (`codecvt::id`) נשאר במקום, כדי לא לשבור מקומות אחרים שמשתמשים ב-codecvt.
+- `shell/platform/common/text_input_model.cc`: ‏`SetText` ו-`SetSelection` מוציאים סמן מאמצע זוג לתחילת הזוג. בחירה שקצה שלה באמצע זוג מורחבת החוצה, כך שהזוג נבחר כולו. כך הזוג נשאר יחידה אחת, והתו המוקלד נכנס לפניו. `SetComposingRange` (מסלול IME, לא נקרא מ-Dart) לא שונה: בדיקה קיימת של המנוע (`DeleteSurroundingGuardStopsAtComposingStart`) בונה בכוונה טווח כזה.
+
+## בדיקות
+- 9 בדיקות gtest חדשות (5 ב-`string_conversion_unittests.cc`, 4 ב-`text_input_model_unittests.cc`; עוד בדיקה אחת של זוג תקין עוברת גם לפני). **לפני התיקון: 10 נכשלות, אחרי: 185 מתוך 185 עוברות** (כל הבדיקות של שני הקבצים, כולל הקיימות). ההרצה נעשתה מקומית עם googletest (`harness/build.sh`). בנייה מלאה של המנוע לא נעשתה כאן.
+- fuzz: ‏40,000 קלטים אקראיים (UTF-8 ו-UTF-16 עם רצפים שבורים) הושוו לפענוח של Python (`errors='replace'`): 0 הבדלים.
+- **לא נבדק:** אפליקציה עם המנוע המתוקן ב-Windows (צריך בנייה של המנוע). שלבי הבדיקה המקומית נמצאים בשורה 2 של VERDICT.md.
+
+## להחלטת המתחזקים
+- להוסיף את הפאצ' לבנייה הבאה של המנוע המותאם (native.3). את שני החלקים כדאי לשלוח גם ל-flutter/flutter, עם הפניה ל-#181759.
+- הקלה זמנית באפליקציה, עד שהמנוע מתעדכן: לא נעשתה. מקור הסמן במסגרת, ותיקון בצד האפליקציה מחייב לעטוף כל controller.
+
+Refs #8338
