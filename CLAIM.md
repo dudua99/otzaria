@@ -27,3 +27,5 @@ done so far:
 running: build of engine master f567a929 (has 007abe70 'Closing an index waits for the merges its closed writers left') to see if master fixes the orphans
 next: test master; base test counts; write prbody
 heartbeat: 2026-12-30T13:54:30Z (loop)
+
+done: prbody/idxsize8533-fix b18ebfb210 (2026-12-30T13:55:04Z)
