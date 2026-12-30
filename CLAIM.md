@@ -12,3 +12,5 @@ heartbeat: 2026-12-30T10:17:12Z
 - Windows probe running: branch tmp/min30-1798625822 (workflow tmp_min30.yml: profile build + zone/frame/lifecycle counters, minimised 600 s, plain and with one Ticker). Delete the branch at the end.
 - Linux env setup (setup_linux_probe_env.sh from perf/action-probe-btn) + library v44 in progress
 next: read Windows run log (gh api actions jobs logs), Linux real run minimised 600 s with auto index default
+heartbeat: 2026-12-30T10:29:02Z
+- Linux profile build with counters ready (/tmp only); real run plain (minimised 600 s) running; next run with PROBE_TICKER=1
