@@ -58,11 +58,14 @@ DONE(30.12 PR #8535) sem5994 qa (30.12 hang. Independent QA per QA.md of prbody/
 WAIT-MAINT(30.12 design: name of the workspace hidden when there is only one) 8526 suggestion
 WAIT-MAINT(30.12 selection and scrolling of the Tur by seif; refused before as a big change in #7015) 8527 suggestion
 WAIT-MAINT(30.12 default commentators per part of Shulchan Aruch) 8530 suggestion
+WAIT-MAINT(30.12 one button that cycles the PDF view modes) 8541 suggestion
 WAIT-LIB(30.12 content) 8529 8532
 WAIT-ENGINE(30.12 fixed in engine master 007abe70, not in v0.3.5; needs release + pin) idxsize8533 bug (30.12 #8533 index 8 GB -> 11 GB with the new engine. Read notes/pal30.md rules + section idxsize8533 fully, then FIX.md. Result prbody/idxsize8533-fix. No PR, no comments.)
+src8433 qa (30.12 TOP PRIORITY a maintainer waits, PR #8433. Independent QA per QA.md of prbody/src8433-fix: branch fix/biography-source-fold-src8433 @ 0d9fed546. Check hard: alignment of the ghost button with the label at text scale 1.0/1.3/2.0 and a narrow window, dark theme, a card that is rebuilt or scrolled away while open, the copy action, collapsed card (_expanded). Result prbody/src8433-qa. No PR, no comments.)
+hang8537 bug (30.12 hang, allowed until 31.12. Read notes/pal30.md section hang8537 fully, then FIX.md. Branch fix/plugin-reply-json-hang-8537. Result prbody/hang8537-fix. No PR, no comments.)
 seg8506 fix (30.12 TOP PRIORITY maintainer comment on PR #8506: the two rows look unrelated. Read notes/pal30.md section seg8506 fully, then FIX.md. Result prbody/seg8506-fix. No PR, no comments.)
 re8446 fix (30.12 TOP PRIORITY approved PR #8446 conflicts with dev. Read notes/pal30.md section re8446 fully, then FIX.md. Result prbody/re8446-fix. No PR, no comments.)
-src8433 fix (30.12 TOP PRIORITY maintainer request on PR #8433: fold the sources. Read notes/pal30.md section src8433 fully, then FIX.md. Result prbody/src8433-fix. No PR, no comments.)
+DONE(30.12 READY 0d9fed546 -> src8433 qa) src8433 fix (30.12 TOP PRIORITY maintainer request on PR #8433: fold the sources. Read notes/pal30.md section src8433 fully, then FIX.md. Result prbody/src8433-fix. No PR, no comments.)
 all8440 scout (30.12 TOP PRIORITY maintainer question on PR #8440: cost of showing all results. Read notes/pal30.md section all8440 fully. Result prbody/all8440-fix. No PR, no comments.)
 DONE(30.12 PR opened) idxfiles8533 qa (30.12 small. Independent QA per QA.md of branch fix/index-size-8533 @ 0fd39578d (body in prbody/idxsize8533-fix). Check hard: nothing is deleted when the root holds a live index or only other files, a custom index folder, a prebuilt index; the two failing library_index_life tests are really the same on dev and why. Result prbody/idxfiles8533-qa. No PR, no comments.)
 DONE(30.12 nothing found) perf30-new2 perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/pal30.md section perf30-new2 fully. Result prbody/perf30-new2-fix. No PR, no comments.)
