@@ -27,21 +27,38 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - shell: pwsh
         run: python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --with-sentry
-      - name: UIA audit of the full app
+      - name: Prepare fixture data
+        shell: pwsh
+        timeout-minutes: 20
+        run: |
+          New-Item -ItemType Directory -Force C:\wr30real | Out-Null
+          flutter test integration_test/winreader30_prep_test.dart -d windows -r expanded --timeout 10m 2>&1 | Tee-Object -FilePath C:\wr30real\prep.log
+          Get-ChildItem -Recurse C:\wr30fx\app-data | Select-Object FullName, Length | Format-Table -AutoSize | Out-String -Width 300 | Tee-Object -FilePath C:\wr30real\appdata.txt
+      - name: Build the real app (profile)
+        shell: pwsh
+        timeout-minutes: 30
+        run: |
+          flutter build windows --profile 2>&1 | Tee-Object -FilePath C:\wr30real\build.log | Select-Object -Last 30
+      - name: Drive the real app with UI Automation
         shell: pwsh
         continue-on-error: true
-        timeout-minutes: 45
+        timeout-minutes: 25
         run: |
-          New-Item -ItemType Directory -Force C:\wr30 | Out-Null
-          Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',"$PWD\tool\winreader30_uia_dump.ps1" -RedirectStandardOutput C:\wr30\dumper.out -RedirectStandardError C:\wr30\dumper.err
-          flutter test integration_test/winreader30_uia_audit_test.dart -d windows -r expanded --timeout 40m 2>&1 | Tee-Object -FilePath C:\wr30\flutter.log
-          Write-Output "RESULT exit=$LASTEXITCODE"
+          $dir = 'build\windows\x64\runner\Profile'
+          New-Item -ItemType Directory -Force "$dir\otzaria_data" | Out-Null
+          Copy-Item -Recurse -Force C:\wr30fx\app-data\* "$dir\otzaria_data\"
+          New-Item -ItemType File -Force "$dir\portable.marker" | Out-Null
+          $exe = (Resolve-Path "$dir\otzaria.exe").Path
+          $p = Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',"$PWD\tool\winreader30_uia_drive.ps1",$exe -PassThru -RedirectStandardOutput C:\wr30real\driver.out -RedirectStandardError C:\wr30real\driver.err
+          if (-not $p.WaitForExit(1200000)) { Stop-Process -Id $p.Id -Force; 'driver timeout' | Out-File C:\wr30real\timeout.txt }
+          Get-Process otzaria -ErrorAction SilentlyContinue | Stop-Process -Force
+          Copy-Item -Recurse -Force "$dir\otzaria_data\logs" C:\wr30real\app-logs -ErrorAction SilentlyContinue
       - name: Push results
         if: always()
         shell: bash
         run: |
-          mkdir -p /c/wr30
-          cd /c/wr30
+          mkdir -p /c/wr30real
+          cd /c/wr30real
           git init -q -b out
           git config user.name dudua99
           git config user.email 99@9900.co.il
