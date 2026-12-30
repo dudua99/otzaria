@@ -1,0 +1,43 @@
+label=before sys(start)=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 flag=false
+app up=true
+books=8372
+state off flag=false sys=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000
+toc selected tiles=0
+shot off-toc 1028x751 top: #fff8f4:76% #f3e6da:13% #201b13:3%
+audit off-toc texts=78 below=2 worst: "icon" 978f87/f3e6da=2.61 | "icon" 978f87/f3e6da=2.61
+shot off-library 1028x751 top: #ddd7d3:40% #fff8f4:25% #f6ede5:8%
+audit off-library texts=165 below=2 worst: "icon" 938b83/ede0d4=2.59 | "icon" 938b83/ede0d4=2.59
+shot off-findref 1028x751 top: #ddd7d3:40% #fff8f4:22% #f6ede5:8%
+audit off-findref texts=120 below=2 worst: "icon" 938b83/ede0d4=2.59 | "icon" 938b83/ede0d4=2.59
+shot off-tools 1028x751 top: #ddd7d3:40% #f6ede5:31% #f3e6da:7%
+audit off-tools texts=118 below=2 worst: "icon" 938b83/ede0d4=2.59 | "icon" 938b83/ede0d4=2.59
+shot off-plugins 1028x751 top: #ddd7d3:40% #f6ede5:27% #f3e6da:7%
+audit off-plugins texts=94 below=2 worst: "icon" 938b83/ede0d4=2.59 | "icon" 938b83/ede0d4=2.59
+set "High Contrast #2" flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32
+state nightsky flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32
+toc selected tiles=0
+shot nightsky-toc 1028x751 top: #000000:90% #ffffff:3% #bcbcbc:1%
+audit nightsky-toc texts=78 below=2 worst: "עיון" 2b2b2b/000000=1.48 | "icon" 2b2b2b/000000=1.48
+shot nightsky-library 1028x751 top: #000000:89% #d6b4fd:3% #0f0f1f:2%
+audit nightsky-library texts=165 below=9 worst: "ספרייה" 2b2b2b/000000=1.48 | "icon" 2b2b2b/000000=1.48 | "הזהר המתורגם - בראשי" ffffff/d6b4fd=1.78 | "קבלה" 8080ff/d6b4fd=1.83 | ", " 8080ff/d6b4fd=1.83 | "זהר" 8080ff/d6b4fd=1.83 | ", " 8080ff/d6b4fd=1.83 | "זהר מתורגם" 8080ff/d6b4fd=1.83 | "icon" 8080ff/d6b4fd=1.83
+shot nightsky-findref 1028x751 top: #000000:88% #d6b4fd:4% #0f0f1f:2%
+audit nightsky-findref texts=120 below=8 worst: "icon" 2b2b2b/2c2c3a=1.03 | "איתור" 2b2b2b/000000=1.48 | "icon" 2b2b2b/000000=1.48 | "בראשית פרק א" ffffff/d6b4fd=1.78 | "תנ״ך, תורה" ffffff/d6b4fd=1.78 | "icon" ffffff/d6b4fd=1.78 | "icon" ffffff/d6b4fd=1.78 | "המיקום המדויק לא נמצ" 8080ff/d6b4fd=1.83
+shot nightsky-tools 1028x751 top: #000000:92% #0f0f1f:2% #d6b4fd:1%
+audit nightsky-tools texts=118 below=5 worst: "כלים" 2b2b2b/000000=1.48 | "icon" 2b2b2b/000000=1.48 | "לוח שנה" ffffff/d6b4fd=1.78 | "icon" 8080ff/d6b4fd=1.83 | "icon" 8080ff/d6b4fd=1.83
+shot nightsky-plugins 1028x751 top: #000000:93% #0f0f1f:2% #dddddd:1%
+audit nightsky-plugins texts=94 below=2 worst: "הרחבות" 2b2b2b/000000=1.48 | "icon" 2b2b2b/000000=1.48
+yellow-on-black ret=1
+state yellow flag=true sys=000000/ffff00/00ffff/00c000/ffff00/000000/000000/ffff00
+toc selected tiles=0
+shot yellow-toc 1028x751 top: #000000:91% #ffff00:3% #bcbc00:1%
+audit yellow-toc texts=78 below=2 worst: "עיון" 000000/000000=1.00 | "icon" 000000/000000=1.00
+shot yellow-library 1028x751 top: #000000:89% #ffff00:3% #001f1f:2%
+audit yellow-library texts=165 below=9 worst: "ספרייה" 000000/000000=1.00 | "icon" 000000/000000=1.00 | "הזהר המתורגם - בראשי" ffff00/ffff00=1.00 | "קבלה" 00ffff/ffff00=1.17 | ", " 00ffff/ffff00=1.17 | "זהר" 00ffff/ffff00=1.17 | ", " 00ffff/ffff00=1.17 | "זהר מתורגם" 00ffff/ffff00=1.17 | "icon" 00ffff/ffff00=1.17
+shot yellow-findref 1028x751 top: #000000:88% #ffff00:5% #001f1f:2%
+audit yellow-findref texts=120 below=8 worst: "איתור" 000000/000000=1.00 | "icon" 000000/000000=1.00 | "בראשית פרק א" ffff00/ffff00=1.00 | "תנ״ך, תורה" ffff00/ffff00=1.00 | "icon" ffff00/ffff00=1.00 | "icon" ffff00/ffff00=1.00 | "המיקום המדויק לא נמצ" 00ffff/ffff00=1.17 | "icon" 000000/1f3a1b=1.68
+shot yellow-tools 1028x751 top: #000000:92% #001f1f:2% #ffff00:2%
+audit yellow-tools texts=118 below=5 worst: "כלים" 000000/000000=1.00 | "icon" 000000/000000=1.00 | "לוח שנה" ffff00/ffff00=1.00 | "icon" 00ffff/ffff00=1.17 | "icon" 00ffff/ffff00=1.17
+shot yellow-plugins 1028x751 top: #000000:93% #001f1f:2% #dddd00:1%
+audit yellow-plugins texts=94 below=2 worst: "הרחבות" 000000/000000=1.00 | "icon" 000000/000000=1.00
+shot offagain-toc 1028x751 top: #fff8f4:76% #f3e6da:13% #201b13:3%
+done
