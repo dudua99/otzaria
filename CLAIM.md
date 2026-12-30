@@ -10,3 +10,5 @@ done so far:
 - new tests: dev 1 pass / 4 fail, branch 5 pass
 running: flutter test -j 2 test/text_book test/tabs test/workspaces test/bookmarks on branch (/home/user/otzaria) and dev (/tmp/w/base)
 next: quality-first breaking scenarios (own zoom, split view, second window), merge-tree vs open PRs, prbody/perf30-joinB-qa
+
+heartbeat: 2026-12-30T14:10:13Z suites still running; own tests added (commentary size deferred; covered current tab applies at once)
