@@ -15,3 +15,10 @@ done so far:
 - subset (1358 queries w/ תשובה|שאלה): chk.py bad=0 vs base; wanted #8486 queries OK
 next: same-order dev baseline in /tmp/devwt (bcaafd11b) running; then tests, full run both sets, BODY
 heartbeat: 2026-12-30T01:11:56Z
+---
+wip: wip/fix-ref8486b e112d4b58
+done so far:
+- full A/B same order (19,764 queries = author 18,702 + qa 1,062): 196 changed, all with תשובה/שאלה, 237 added rows, strict check bad=0 (every added row is in dev's סימן-variant output), chk.py bad=0; QA examples identical to dev
+- typing prefixes: no change
+next: related suites -j 1, then clean commits on fix/find-ref-responsa-siman-8486 (ff from e059f3583), BODY/VERDICT, data branch
+heartbeat: 2026-12-30T01:25:59Z
