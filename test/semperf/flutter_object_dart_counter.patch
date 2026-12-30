@@ -1,0 +1,42 @@
+--- /tmp/object.dart.orig	2026-12-30 10:14:24.291395401 +0000
++++ /opt/flutter/packages/flutter/lib/src/rendering/object.dart	2026-12-30 10:19:40.512227723 +0000
+@@ -1499,7 +1499,9 @@
+           // the rendering tree.
+           continue;
+         }
++        final int debugBefore = debugSemUpdateChildrenCalls;
+         node._semantics.updateChildren();
++        debugSemRoots?.add('${node.runtimeType}#${node.depth}:${debugSemUpdateChildrenCalls - debugBefore}');
+       }
+       if (!kReleaseMode) {
+         FlutterTimeline.finishSync();
+@@ -3930,6 +3932,7 @@
+     if (!attached || owner!._semanticsOwner == null) {
+       return;
+     }
++    debugSemMarks?.add('${runtimeType}#$depth<${debugCreator.toString().split('\u2190').take(4).join('<')}>');
+     _semantics.markNeedsUpdate();
+   }
+ 
+@@ -5540,6 +5543,13 @@
+ /// Phase 2, 3, 4 each depends on previous step to finished updating the
+ /// entire _RenderObjectSemantics tree. All three of them require separate tree
+ /// walk.
++/// Measurement counter (local only).
++int debugSemUpdateChildrenCalls = 0;
++/// Measurement (local only).
++List<String>? debugSemRoots;
++/// Measurement (local only).
++List<String>? debugSemMarks;
++
+ class _RenderObjectSemantics extends _SemanticsFragment with DiagnosticableTreeMixin {
+   _RenderObjectSemantics(this.renderObject)
+     : configProvider = _SemanticsConfigurationProvider(renderObject);
+@@ -5809,6 +5819,7 @@
+   /// [_RenderObjectSemantics] that should form a node with elevation adjustments
+   /// into [_childrenInSemanticsTree].
+   void updateChildren() {
++    debugSemUpdateChildrenCalls++;
+     assert(parentData != null || isRoot, 'parent data can only be null for root rendering object');
+     configProvider.reset();
+     final Set<SemanticsTag>? tagsForChildren = _getTagsForChildren();
