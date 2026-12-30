@@ -1,0 +1,14 @@
+measurement	engine	corpus	stage	bytes	segments	notes
+user/PDF pages	otzaria_search_engine 7.0.1 (0.9.98.3)	3000 pages	commit every 3 books + optimize	15178024	8	store 5983250, idx 3495910, term 2942217, pos 1389119, fast 1149055, fieldnorm 210820
+user/PDF pages	SeforimSearchEngine v0.3.5 (dev)	3000 pages	one 64 MB commit	13850063	1
+user/PDF pages	SeforimSearchEngine v0.3.5 (dev)	3000 pages	merged	15472521	1	store 7828573, idx 3146412, fmi 1622458, term 1136105, pos 1119988, fast 301847, meta.json 210552, fieldnorm 105065
+user/PDF pages	otzaria_search_engine 7.0.1	10000 pages	commit every 3 books + optimize	47294481		peak during run 49903580
+user/PDF pages	SeforimSearchEngine v0.3.5	10000 pages	one 64 MB commit, merged	47975676	1	before merge 46153801; peak during run 83123679
+user/PDF pages	SeforimSearchEngine v0.3.5	10000 pages	4 MB commits, close+reopen without waiting for the writer merges	98154004	1	orphan files not in meta.json/.managed.json: 4 files 50178328 bytes; stay after any reopen/merge
+user/PDF pages	SeforimSearchEngine v0.3.5	10000 pages	4 MB commits, app flow (_filesSettled, empty commit, _filesSettled, reopen)	47975676	1	no orphans when the writer merges end inside the 1-minute cap
+user/PDF pages	SeforimSearchEngine v0.3.5 + worker writer close = closeAndWait	10000 pages	4 MB commits, close+reopen at once	47975676	1	0 orphans (2 runs); after commits 44895326 / 2 segments
+user/PDF pages	SeforimSearchEngine master f567a929 (has 007abe70)	10000 pages	4 MB commits, close+reopen at once	47975676	1	0 orphans (2 runs)
+user/PDF pages	SeforimSearchEngine master f567a929	existing index with v0.3.5 orphans	open + merge	98154004	1	the 4 orphan files (50178328) are NOT removed
+library	otzaria_search_engine 7.0.1 prebuilt v41-20261126162443	seforim.db v41	release archive	2481928494		idx 937474876, pos 844224631, store 371333061, fast 259282198, term 53191937, fieldnorm 15870637, otzaria_book_order.json 543320
+library	SeforimSearchEngine v0.3.5 (otzaria_demo build --keep-marks --text-parts)	seforim.db v41 (7934869 lines)	built	1854260187	1	idx 845382702, pos 810105617, fmi 64281063, term 57876999, fast 36439101, store 31930012; peak on disk during build 5029609297; 5 min on 4 cores
+merge speed	SeforimSearchEngine v0.3.5	62 MB / 11 segments -> 48 MB	open merge incl. FM sidecar	1226 ms		about 40 MB/s on this 4-core machine
