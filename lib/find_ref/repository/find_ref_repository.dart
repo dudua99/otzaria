@@ -2708,7 +2708,8 @@ class FindRefRepository {
     }
     if (name.length < phraseLength) return false;
     final rest = name.sublist(phraseLength);
-    return rest.isEmpty || (rest.length == 2 && findRefVolumes(rest).isNotEmpty);
+    return rest.isEmpty ||
+        (rest.length == 2 && findRefVolumes(rest).isNotEmpty);
   }
 
   /// חיבור שתופס מעל עשר משבצות מפנה מקום לחיבור שטרם נבדק באיכות התאמה
