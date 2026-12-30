@@ -369,16 +369,21 @@ class CalendarCubit extends Cubit<CalendarState> {
 
   Future<void> _loadPluginEvents() async {
     int generation;
-    List<CustomEvent> pluginEvents;
+    late List<CustomEvent> pluginEvents;
     do {
       generation = _pluginRefreshGeneration;
       final scope = _pluginScope;
-      pluginEvents = await _pluginCalendarAdapter.loadAndMergePluginEvents(
-        [],
-        currentWorkspaceId: scope.workspaceId,
-        currentBookId: scope.bookId,
-        currentBookUid: scope.bookUid,
-      );
+      try {
+        pluginEvents = await _pluginCalendarAdapter.loadAndMergePluginEvents(
+          [],
+          currentWorkspaceId: scope.workspaceId,
+          currentBookId: scope.bookId,
+          currentBookUid: scope.bookUid,
+        );
+      } catch (_) {
+        // בקשה שהגיעה בזמן טעינה שנכשלה עדיין מקבלת טעינה משלה.
+        if (isClosed || generation == _pluginRefreshGeneration) rethrow;
+      }
       if (isClosed) return;
       // רשומות שנקראו לפני בקשה חדשה עלולות להיות ישנות.
     } while (generation != _pluginRefreshGeneration);
