@@ -53,3 +53,5 @@ test over all shipped fonts. If the font is not ours -> NOT READY, one line. Do 
 ## pdf5538 (#5538): end-to-end PDF performance plan
 Read the last status in the thread (28.11): 39 tasks done; partial: M01, M02, Q02, S02; follow-ups T01-T10. For each of these 14: is it still open in today's dev and in the pinned pdfrx? Table: task | state today | where the change belongs (otzaria / pdfrx) | gain, measured.
 Then do the ones that belong to otzaria and have a measured gain, one commit per task with before/after numbers, on perf/pdf5538-3012. Changes that belong to pdfrx: only a description, no pin to a personal fork.
+
+COORDINATOR 30.12: old engine PR opened: Y-PLONI/flutter, branch dudua99:fix/text-split-surrogate-pairs-3.47.9 (port of palmoni5/flutter#2). #8338 is closed by palmoni5/flutter#2 only after an engine release + releases.json update in otzaria.
