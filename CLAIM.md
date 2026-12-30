@@ -24,3 +24,4 @@ heartbeat: 2026-12-30T17:24:20Z waiting for probe run 52792473433
 heartbeat: 2026-12-30T17:40:02Z final branch feat/windows-contrast-theme-3012 @ 66483a166 pushed; waiting probe
 heartbeat: 2026-12-30T17:48:30Z probe 1 failed (full app did not reveal without scenario data, 3 min); probe 2 run 52806071745 on tmp/wincontrast30-2 (own MaterialApp + real runner)
 heartbeat: 2026-12-30T17:55:06Z probe 2 running
+done: prbody/wincontrast30-fix 0cdc5ee (2026-12-30T18:01:57Z); branch feat/windows-contrast-theme-3012 @ 66483a166
