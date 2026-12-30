@@ -1059,7 +1059,6 @@ bool FlutterWindow::OnCreate() {
         }
       });
 
-  ReadSystemMotion();
   system_motion_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
           flutter_controller_->engine()->messenger(), "otzaria/system_motion",
@@ -1069,6 +1068,7 @@ bool FlutterWindow::OnCreate() {
              std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
                  result) {
         if (call.method_name() == "read") {
+          ReadSystemMotion();
           result->Success(SystemMotionValues());
           return;
         }
