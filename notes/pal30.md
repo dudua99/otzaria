@@ -358,3 +358,14 @@ e.g. navigation/view/reading_tab_strip.dart:248, tabs/view/pane_drag_handle.dart
 - Two issues = two branches (fix/daf-center-8572, fix/daf-pane-jump-8571). If one root cause explains both, say it in VERDICT.md and make one branch.
 - #8573 (the pane opens on every click) is a decision of the maintainers: do not touch.
 - Open PRs with the same folder: #8510 (file split, move only) and #8337. Check with merge-tree.
+
+## new30i (30.12 23:20Z)
+### re8564c
+- Do not start again: everything in re8564-fix stays. Three points only, then the selected / hover / focused / disabled states of the same widgets once more in both themes.
+- For the table of contents: the probe must really open the contents tab of a text book and find a selected tile (tiles found > 0), otherwise the point is not closed.
+- Final BODY.md without internal names (worker names, queue keys) and without the history of earlier rounds, except one short part: what was wrong in #8564 and what is different now.
+### lib8575
+- Data question, not app code. The book comes from the Sefaria source (book id 2920 in library v44, 830 lines; 61b = lines 454-456, 62a from 457).
+- Compare 61a-62a with the source text: is a comment at the start of the chapter missing in the source itself, or lost in our build? Then check the same thing for the start of every chapter in all volumes of this work: table volume / daf / comments in the source / comments in the library.
+- Lost in our build = bug in SeforimLibrary (branch there, failing test first). Missing in the source = say it with the numbers; do not write text of your own and do not copy it from another edition.
+- If the source is not reachable from the container, write exactly that and stop.
