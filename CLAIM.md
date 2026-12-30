@@ -8,3 +8,10 @@ done so far:
 - v44 seforim.db downloaded; flutter 3.50.1; harness = fv_harness_test.dart of wip/fix-ref8486-data, queries qa.txt (wip/qa-ref8486) + author set
 next: reproduce bad rows, implement (a) + (b) on fix/find-ref-responsa-siman-8486 @ e059f3583
 heartbeat: 2026-12-30T01:01:19Z
+---
+wip: wip/fix-ref8486b 16c5d5ab3
+done so far:
+- reverted deep reverse-alias of e059; new: getTocEntriesForReference(responsaUnitAlias) tries "סימן" variant (responsaUnitAsSiman) only when _TocBookCache.unitAsSiman (responsa root category AND no own שאלה/תשובה heading = rule a) and planner flag _readsWholeName (rule b)
+- subset (1358 queries w/ תשובה|שאלה): chk.py bad=0 vs base; wanted #8486 queries OK
+next: same-order dev baseline in /tmp/devwt (bcaafd11b) running; then tests, full run both sets, BODY
+heartbeat: 2026-12-30T01:11:56Z
