@@ -8,3 +8,7 @@ done so far:
 - read perf29-idle + btn-idle results (minimised 5 min: 0.09 s CPU, 0 frames on Linux)
 - inventory of Timer.periodic in lib (grep), branch perf/minimised-3012 from upstream/dev bcaafd11b (local)
 next: inventory of Future.delayed loops / watchers / WebView lifecycle; build Flutter 3.50.1 env
+heartbeat: 2026-12-30T10:17:12Z
+- Windows probe running: branch tmp/min30-1798625822 (workflow tmp_min30.yml: profile build + zone/frame/lifecycle counters, minimised 600 s, plain and with one Ticker). Delete the branch at the end.
+- Linux env setup (setup_linux_probe_env.sh from perf/action-probe-btn) + library v44 in progress
+next: read Windows run log (gh api actions jobs logs), Linux real run minimised 600 s with auto index default
