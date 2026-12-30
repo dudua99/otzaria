@@ -25,6 +25,8 @@ jobs:
         if: matrix.variant == 'before'
         shell: bash
         run: |
+          git rm -q -r --cached lib windows .gitignore test >/dev/null
+          rm -rf lib windows test .gitignore
           git checkout 87075345d -- lib windows .gitignore test
           git log -4 --oneline
           test ! -f windows/runner/system_caret.cpp
