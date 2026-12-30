@@ -18,3 +18,4 @@ heartbeat: 2026-12-30T19:59:49Z run 52827758556 (UIA3); engine has no FLUTTER_EN
 heartbeat: 2026-12-30T20:15:42Z run 52827758556 driving
 heartbeat: 2026-12-30T20:19:54Z run 52832086244 (UIA3 fixed + MSAA walk)
 heartbeat: 2026-12-30T20:32:04Z run 52832086244 building
+done: prbody/winreader30-fix 38fcac1 (2026-12-30T20:46:21Z); wip/fix-winreader30 f76b91850
