@@ -8,3 +8,4 @@ done so far:
 - review done; found: launcher throwing (Linux always) -> no error shown. test 192b6d58d + fix 3f86e86b5 pushed to feat/open-pdf-system-reader-8505
 next: related tests branch vs base, merge-tree vs open PRs, write prbody/pdfext8505-qa
 heartbeat: 2026-12-30T03:27:08Z branch related tests 1717/0/0; base running
+done: prbody/pdfext8505-qa 45ef595 (branch head 3f86e86b5) 2026-12-30T03:32:46Z
