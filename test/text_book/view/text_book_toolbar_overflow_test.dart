@@ -257,6 +257,8 @@ void main() {
         ],
       ]);
       expect(windows.reader, 3);
+      // קווי הקישור: כל שורה גלויה בכל חלון, כמו קודם.
+      expect(windows.lines, 9);
 
       // טעינה שנכשלה: אין קישורים חדשים ואין מה לבנות.
       final failed = await buildsFor([

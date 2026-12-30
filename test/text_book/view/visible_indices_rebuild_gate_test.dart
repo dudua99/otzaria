@@ -183,6 +183,18 @@ void main() {
       expect(shouldRebuildReader(before, after), isTrue);
     });
 
+    test('חלון קישורים חדש באותו מספר קישורים מצדיק בנייה', () {
+      // props משווים את הקישורים לפי מספרם; בלי דגל הטעינה שמתחלף, רק
+      // הזהות של האוספים מגלה שהגיעו קישורים אחרים.
+      final before = _loaded();
+      final after = before.copyWith(
+        links: [...before.links],
+        linksByLine: {...before.linksByLine},
+      );
+
+      expect(shouldRebuildReader(before, after), isTrue);
+    });
+
     test('דגל טעינת הקישורים לבדו אינו מצדיק בנייה מחדש', () {
       // נקרא רק בתפריט ההקשר, שקורא את המצב העדכני בפתיחתו; הקישורים עצמם
       // מגיעים ב-linksByLine (ראו הבדיקה למעלה).
