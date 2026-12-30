@@ -182,3 +182,17 @@ page/font caches, bitmaps (ui.Image not disposed), raster cache, the pdfrx worke
 ## perf30-shape: page shape on the weak computer (the one action perf30-weak could not measure)
 Continue from wip/fix-perf30-weak @ f4d23b049 (its "next:"): fix the finder, measure open page shape / switch page / scroll columns, 6 samples each. Longest frame > 150 ms
 of UI thread work that is not text layout: profile, fix >= 20%. page_shape_screen.dart and simple_text_viewer.dart have open PRs of others: only new hunks.
+
+## ref8486c: third round of ref8486 (one lost correct row)
+Read prbody/ref8486b-qa:VERDICT.md + BODY.md fully. Branch fix/find-ref-responsa-siman-8486 from 6050520a9, fast-forward only. Query "רשב תשובה יב": dev returns
+"שו״ת רשב״ן אורח חיים תשובה י"ב", the branch loses it. Find the MECHANISM first (same book requested twice with a different responsaUnitAlias? dedup key of TocBatchRequest?
+a per-book / per-query limit?), write a failing test, then the smallest fix. Rule to reach: every correct row of dev stays; only rows of the "סימן" form are added.
+Run cmpstrict on both sets (author 19,764 + QA 680): bad=0 and every dev row that disappears is listed and explained. If there is no small fix, say so: then we ship nothing
+rather than a partial change. Update BODY.md.
+
+## dl8508: #8508 Android: the first library download stops at ~70%, only the remaining-time estimate keeps changing
+Version of the report 0.9.98+99802, no errors.txt, 24 GB free. Do not guess that it is the network. Read the download path of the library on Android (split parts, resume,
+extraction, progress), and its history up to upstream/dev: #8293, 2915b685, 5be92a00, #8350, our #8485 is not related. Reproduce with a local HTTP server:
+(1) the server stops sending in the middle of a part without closing the connection: is there an idle timeout, a retry, a message? (2) connection reset; (3) the app goes to
+the background / screen off for a few minutes (Android: only read the code, note ANDROID-LOCAL-CHECK); (4) a server that ignores Range. Already fixed on dev after 99802? Then
+say by which commit and stop. A case where the screen stays with a counting clock and nothing happens = bug: failing test + smallest fix. Open PRs on the same files: check first.
