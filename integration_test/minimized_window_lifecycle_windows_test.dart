@@ -10,7 +10,9 @@ import 'package:window_manager/window_manager.dart';
 /// ו-window_manager האמיתיים: חלון ממוזער חייב להיות מוסתר בעיני המנוע, אחרת
 /// כל אנימציה שרצה ממשיכה לצייר פריימים בחלון שאיש אינו רואה.
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  // כל פריים שהמסגרת מבקשת מוצג, כמו באפליקציה, ולא רק פריימים של pump.
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized().framePolicy =
+      LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
 
   Future<void> waitFor(bool Function() done, String what) async {
     final clock = Stopwatch()..start();
