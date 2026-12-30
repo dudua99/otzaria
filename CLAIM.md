@@ -15,3 +15,5 @@ done so far:
 - test/theme/contrast_pairs_test.dart +50 cases: fail on 0059c747f (38 pairs), 290/290 pass after (a783b7498 test, 0081fa8fc fix)
 - Windows probe improved (widget chain of every failing item, opens TOC tab via NavPanelTabHeader 'ניווט', hover/focus states): branch tmp/re8564-run2, run 52861562884 (before=0059c747f, after=0081fa8fc). Output branches tmp/re8564-out-{before,after}-52861562884.
 next: read log-after.txt of that run; check toc tiles>0; then full related tests vs dev, analyze, BODY.
+
+update 2026-12-30T23:38:35Z: run2 failed to build (probe const set duplicate); re-run on tmp/re8564-run3, run 52863571339. Local suite of 175 related files running (branch, then base 0059c747f). merge-tree with upstream/dev 87075345d clean. ui_lint 0 new. next: read tmp/re8564-out-*-52863571339 logs.
