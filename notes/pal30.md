@@ -133,3 +133,15 @@ Result prbody/plug8531-fix. No PR, no comments.
 
 ## flaky30
 Seen 30.12 on #8311 (Linux shard 3/5), same base green on dev, so timing only: test/printing/printing_screen_divine_names_test.dart (settle() waits a fixed 40 x 10 ms of real time; should wait for the condition) and test/find_ref/find_ref_format_safety_test.dart "אין מיפוי אמין" (pumpFormatUntil limit). Make both wait for the condition with a generous bound, no weaker expectation. Prove with a loaded CPU (stress on all cores), before and after, 20 runs each. Goes into the ONE test PR, not a PR of its own. Result prbody/flaky30-fix.
+
+## idxsize8533
+#8533: index of a folder of personal PDF books was 8 GB, and after re-indexing with a build of dev (0.9.99, new engine) it is 11 GB and still growing. Thread in notes/in/8533.md. The build is somebody's fork build, but nothing suggests different indexing code.
+Measure, do not guess: the same corpus in both engines, otzaria_search_engine 7.0.1 as 0.9.98.3 used it, against SeforimSearchEngine v0.3.5 as dev uses it, with the options of the app for USER documents (PDF pages: one document per page), not only library books.
+1. Corpus: about 3,000 to 10,000 page-sized Hebrew documents (text from the library DB split into pages, as PDF extraction would give them). Two sizes, to show that the ratio is stable.
+2. Table: total size on disk, size per file type / per field (positions, stored text, fast fields, term dictionary), number of segments, before and after the final optimise; size while indexing is running (old + new side by side).
+3. If the new index is larger: which field or option does it, since which commit, what it is good for, and whether the app needs it for PDF pages. Also check that deleted / replaced documents of a re-index are really merged away, and that an old index directory is deleted after the move to the new engine (left-over old index files = a real bug).
+4. A fix in the app → branch fix/index-size-8533 with a fails-before test. A cause in the engine → NOT READY + exact numbers and file/line for the engine repository. No PR, no comments.
+Result prbody/idxsize8533-fix.
+
+## fs0x0
+Check on real Windows (GitHub Actions in the fork, windows-2025, same method as min30): F11 full screen, then minimise by the taskbar / Win+D (ShowWindow SW_MINIMIZE or WM_SYSCOMMAND SC_MINIMIZE sent to the HWND; windowManager.minimize() does nothing in full screen). Does the Flutter view get 0x0? By the code of window_manager it does (last_state is STATE_FULLSCREEN_ENTERED, so SIZE_MINIMIZED is not swallowed). PR #8525 depends on it, and its description says it was not measured. Measure dev and the branch fix/layout-swap-5994: view size, number of rebuilds of the app, theme.changed events. Result prbody/fs0x0-fix with the numbers only; the PR text is updated by the coordinator. No PR, no comments. Delete temporary branches or list them.

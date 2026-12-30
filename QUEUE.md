@@ -53,17 +53,19 @@ WAIT-MAINT(30.12 by design #7139, question asked) text8422 bug (30.12 #8422, the
 DONE(30.12 PR opened) dlverify30shots scout (30.12 Read notes/new29d.md section dlverify30shots fully. Result prbody/dlverify30shots-fix. No PR.)
 DONE(30.12 PR 8525) swap5994 qa (30.12 TOP hang. Read notes/pal30.md section swap5994-qa fully, then QA.md. Result prbody/swap5994-qa. No PR, no comments.)
 WAIT-LIB(30.12 bold of the opening words comes from the source text of the book) 8524 bug
-plug8531 bug (30.12 #8531 plugins fail in a folder named Otzaria in Hebrew. Read notes/pal30.md rules + section plug8531 fully, then FIX.md. Result prbody/plug8531-fix. No PR, no comments.)
-sem5994 qa (30.12 hang. Independent QA per QA.md of prbody/sem5994-fix: branch fix/alt-toc-lazy-semantics-5994 @ 17c3d637d. Check hard: the active heading is centred when it is far, expand all, heading search, keyboard focus, RTL, nested indents, ensureVisualUpdate causes no endless frames at rest. Result prbody/sem5994-qa. No PR, no comments.)
+WAIT-MAINT(30.12 not reproduced, no mechanism in the code; questions for the reporter in prbody/plug8531-fix) plug8531 bug (30.12 #8531 plugins fail in a folder named Otzaria in Hebrew. Read notes/pal30.md rules + section plug8531 fully, then FIX.md. Result prbody/plug8531-fix. No PR, no comments.)
+DONE(30.12 PR #8535) sem5994 qa (30.12 hang. Independent QA per QA.md of prbody/sem5994-fix: branch fix/alt-toc-lazy-semantics-5994 @ 17c3d637d. Check hard: the active heading is centred when it is far, expand all, heading search, keyboard focus, RTL, nested indents, ensureVisualUpdate causes no endless frames at rest. Result prbody/sem5994-qa. No PR, no comments.)
 WAIT-MAINT(30.12 design: name of the workspace hidden when there is only one) 8526 suggestion
 WAIT-MAINT(30.12 selection and scrolling of the Tur by seif; refused before as a big change in #7015) 8527 suggestion
 WAIT-MAINT(30.12 default commentators per part of Shulchan Aruch) 8530 suggestion
 WAIT-LIB(30.12 content) 8529 8532
+idxsize8533 bug (30.12 #8533 index 8 GB -> 11 GB with the new engine. Read notes/pal30.md rules + section idxsize8533 fully, then FIX.md. Result prbody/idxsize8533-fix. No PR, no comments.)
+fs0x0 scout (30.12 one Windows measurement for PR #8525. Read notes/pal30.md section fs0x0 fully. Result prbody/fs0x0-fix. No PR, no comments.)
 perf30-joinB perf (30.12 TOP owner: speed, #8320 is merged. Read notes/round29.md perf29 rules + notes/pal30.md section perf30-joinB fully. Branch perf/reader-rebuilds-3012. Result prbody/perf30-joinB-fix. No PR.)
 DONE(30.12 fixed by palmoni5 in SeforimSearchEngine#107) idxmem8521 bug (30.12 hang #8521, allowed until 31.12. Read notes/pal30.md rules + section idxmem8521 fully. Branch fix/indexing-memory-8521. Result prbody/idxmem8521-fix. No PR, no comments.)
 DONE(30.12 READY 17c3d637d -> sem5994 qa) sem5994 bug (30.12 hang, second stall of #5994. Read notes/pal30.md rules + section sem5994 fully. Result prbody/sem5994-fix. No PR, no comments.)
 flaky30 test (30.12 two timing tests. Read notes/pal30.md section flaky30 fully. Branch test/flaky-3012. Result prbody/flaky30-fix. No PR.)
-min30 perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/pal30.md section min30 fully. Branch perf/minimised-3012. Result prbody/min30-fix. No PR.)
+DONE(30.12 READY+QA, PR opened) min30 perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/pal30.md section min30 fully. Branch perf/minimised-3012. Result prbody/min30-fix. No PR.)
 WAIT-MAINT(forum request for more reading colours; new settings are not ours to add) 8520 suggestion
 DONE(30.12 READY 3f7c6826b -> swap5994 qa) swap5994 bug (30.12 TOP hang #5994 + #8418, allowed until 31.12. Read notes/pal30.md rules + section swap5994 fully. Result prbody/swap5994-fix. No PR, no comments.)
 DONE(30.12 covered by #8519 of palmoni5; our branch is kept, no PR) regex8514 qa (30.12 TOP hang. FIRST read notes/pal30.md section regex8514-qa: a proven gap to fix. Independent QA per QA.md of prbody/regex8514-fix: branch fix/regex-main-isolate-8514 @ 8d9ef12f5. Check hard: no lost refresh when a publish arrives DURING a running load (last write must win and be shown), errors in a load do not block later loads, two windows, plugin removed/disabled while loading, the callers that await the refresh still get the NEW data, dispose during load. Fails-before proof. Result prbody/regex8514-qa. No PR, no comments.)
