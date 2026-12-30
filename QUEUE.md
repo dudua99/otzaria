@@ -70,13 +70,13 @@ DONE(30.12 READY 8d9ef12f5 -> regex8514 qa) regex8514 bug (30.12 TOP hang, allow
 WAIT(PR #8436 draft + forum; removing the find button = team decision) 8517 suggestion
 WAIT-MAINT(new content tool, maybe a plugin) 8515 suggestion
 DONE(30.12 engine side decoded: RegExp on the UI isolate; app symbols missing -> regex8514) hang8514 scout (30.12 TOP hang, allowed until 31.12. Read notes/new29d.md section hang8514 fully, stack added. Result prbody/hang8514-fix. No PR, no comments.)
-DONE(30.12 fixed in dev: engine native.2 patch 100, #8111; closure waits for the owner) crash8463 fix (30.12 TOP crash, owner allowed. Read notes/pal30.md rules + section crash8463 fully. Result prbody/crash8463-fix. No PR, no comments.)
+DONE(30.12 fixed in dev: engine native.2 patch 100, #8111; issue closed 30.12) crash8463 fix (30.12 TOP crash, owner allowed. Read notes/pal30.md rules + section crash8463 fully. Result prbody/crash8463-fix. No PR, no comments.)
 DONE(30.12 fix = palmoni5/flutter#2 + Y-PLONI/flutter#1, waits for an engine release) crash8338 fix (UPDATED 08:10Z: engine fix exists, only the app side is left. 30.12 TOP crash, owner allowed. Read notes/pal30.md rules + section crash8338 fully. Result prbody/crash8338-fix. No PR, no comments.)
 WAIT-INFO(30.12 no proven cause, needs a minidump of 0.9.99+) crashgc scout (30.12 crash #5982 #6269, owner allowed. Read notes/pal30.md rules + section crashgc fully. Result prbody/crashgc-fix. No PR, no comments.)
-DONE(30.12 fixed by #8306; closure waits for the owner) home7892 fix (30.12 #7892 small UI. Read notes/pal30.md rules + section home7892 fully, then FIX.md. Result prbody/home7892-fix. No PR, no comments.)
+DONE(30.12 fixed by #8306; issue closed 30.12) home7892 fix (30.12 #7892 small UI. Read notes/pal30.md rules + section home7892 fully, then FIX.md. Result prbody/home7892-fix. No PR, no comments.)
 DONE(30.12 not our font) gersh5303 scout (30.12 #5303. Read notes/pal30.md rules + section gersh5303 fully. Result prbody/gersh5303-fix. No PR, no comments.)
 WAIT-MAINT(30.12 no gain in our code; the rest belongs to pdfrx) pdf5538 perf (30.12 #5538. Read notes/pal30.md rules + section pdf5538 fully. Result prbody/pdf5538-fix with TABLE.tsv. No PR, no comments.)
-DONE(30.12 fixed by #4218; closure waits for the owner) hoshen8512 bug (30.12 #8512. Read notes/new29d.md section hoshen8512 fully. Branch fix/find-ref-hoshen-mishpat-8512. Result prbody/hoshen8512-fix. No PR, no comments.)
+DONE(30.12 fixed by #4218; issue closed 30.12) hoshen8512 bug (30.12 #8512. Read notes/new29d.md section hoshen8512 fully. Branch fix/find-ref-hoshen-mishpat-8512. Result prbody/hoshen8512-fix. No PR, no comments.)
 DONE(30.12 no gain, report only) readerlinks30 perf (30.12 owner: speed. Read notes/new29d.md section readerlinks30 fully. Result prbody/readerlinks30-fix. No PR.)
 DONE(30.12 PR 8518) perf30-join perf (30.12 ONLY after prbody/readerlinks30-fix exists, else skip this line. Read notes/new29d.md section perf30-join. Branch perf/join-3012. Result prbody/perf30-join-fix. No PR.)
 DONE(30.12 no Dart leak; native PDF memory -> pdfmem30) perf30-mem perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/new29d.md section perf30-mem fully. Branch perf/mem-3012. Result prbody/perf30-mem-fix with TABLE.tsv. No PR.)
