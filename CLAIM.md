@@ -34,3 +34,4 @@ heartbeat: 2026-12-30T16:35:12Z (branch suite rerun split: /home/user/otzaria se
 heartbeat: 2026-12-30T16:40:01Z (loop; running related suites branch+base: flutter test -j 1 on dirs in CLAIM)
 heartbeat: 2026-12-30T16:55:04Z (loop; running related suites branch+base: flutter test -j 1 on dirs in CLAIM)
 heartbeat: 2026-12-30T17:10:08Z (loop; running related suites branch+base: flutter test -j 1 on dirs in CLAIM)
+done: prbody/seg8506-fix cb552ded27e871cafc0b977c7278d2d6623d8957 (2026-12-30T17:11:31Z); branch fix/segmented-label-word-break-8493b @ bc8132f83; shots qa-shots/seg8506-real a6bc46135
