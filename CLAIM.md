@@ -15,3 +15,9 @@ done so far:
 - fix: reader_build_policy ignores linksLoading/awaitingInitialLinks; checks identity of links/linksByLine (props compare links by count only; linksByLine not in props -> same-count window was only rebuilt thanks to the flag flip); simple_text_viewer commentators submenu reads live linksLoading
 - count test after fix: 3 windows -> 3 builds (dev 6), failed load 0 (dev 2), settle 0 (dev 1); lines 9 both
 next: related tests running (test/text_book + importers, -j 1, branch+base); then app measure with perf/action-probe-btn tool + scenario /tmp/w/reader_links_scroll_test.dart (to push to wip), library v44 downloading
+heartbeat: 2026-12-30T06:17:49Z
+wip: wip/fix-readerlinks30 (latest wip commit = squash source); clean local branch perf/reader-links-3012 = 1c7f697b3 (tests) + a1dac6e0c (fix) on bcaafd11b
+done so far:
+- simple_text_viewer change moved to the commentatorChildrenBuilder call site (live bloc.state) to avoid a new conflict with our open PR #8507; merge-tree vs 10 PRs touching the files: no new conflicts
+- library v44 ready in ~/.cache/otzaria-real-library
+next: related tests running (-j 2, 376 files, branch + base); then measurement (profile build, weak), scenario in wip measure30/
