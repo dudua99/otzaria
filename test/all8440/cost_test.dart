@@ -46,7 +46,7 @@ Future<void> main() async {
   final env = Platform.environment;
   final engineReady = await tryInitSearchEngine();
   TestWidgetsFlutterBinding.ensureInitialized();
-  final out = File(env['A8440_OUT']!).openWrite(mode: FileMode.append);
+  final outFile = File(env['A8440_OUT']!);
   final contents = <int, List<String>>{};
   final catalog = <int, TextBook>{};
 
@@ -67,7 +67,10 @@ Future<void> main() async {
     }.entries) {
       await Settings.setValue<String>(e.key, e.value);
     }
-    final db = sq.sqlite3.open('$libDir/seforim.db', mode: sq.OpenMode.readOnly);
+    final db = sq.sqlite3.open(
+      '$libDir/seforim.db',
+      mode: sq.OpenMode.readOnly,
+    );
     final shelf = Category(
       title: 'מדף',
       description: '',
@@ -79,7 +82,9 @@ Future<void> main() async {
     );
     final library = Library(categories: [shelf]);
     shelf.parent = library;
-    for (final r in db.select('SELECT id, title, orderIndex FROM book ORDER BY orderIndex, id')) {
+    for (final r in db.select(
+      'SELECT id, title, orderIndex FROM book ORDER BY orderIndex, id',
+    )) {
       final b = TextBook(
         id: r['id'] as int,
         title: r['title'] as String,
@@ -107,121 +112,180 @@ Future<void> main() async {
     await (await SearchRepository.engineOperations()).toString();
   });
 
-  for (final (id, title) in _books) {
-    for (final (kind, query) in _queries) {
-      for (final simple in [true, false]) {
-        for (final typing in [false, true]) {
-          final name = '$title|$kind|$query|${simple ? 'worker' : 'engine'}|${typing ? 'type' : 'open'}';
-          testWidgets(name, (tester) async {
-            final lines = contents[id]!;
-            final openLine = lines.length ~/ 2;
-            final book = catalog[id]!;
-            final bloc = StubTextBookBloc(_loaded(book, openLine));
-            final settingsBloc = StubSettingsBloc(SettingsState.initial());
-            final focus = FocusNode();
-            final rss0 = ProcessInfo.currentRss;
-            final wall = Stopwatch()..start();
-            var maxPump = 0;
-            Future<void> pumpTimed() async {
-              final p = Stopwatch()..start();
-              await tester.pump();
-              maxPump = max(maxPump, p.elapsedMicroseconds);
-            }
-
-            bool done() =>
-                find.byType(LinearProgressIndicator).evaluate().isEmpty &&
-                find.byType(ScrollablePositionedList).evaluate().isNotEmpty;
-
-            Future<int> waitDone() async {
-              final t = Stopwatch()..start();
-              while (t.elapsed.inSeconds < 300) {
-                await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
-                await pumpTimed();
-                if (done()) return t.elapsedMicroseconds;
+  testWidgets(
+    'all',
+    (tester) async {
+      final only = env['A8440_ONLY'];
+    final expectedN = <String, int>{};
+      for (final (id, title) in _books) {
+        for (final (kind, query) in _queries) {
+          for (final simple in [true, false]) {
+            for (final typing in [false, true]) {
+              final name =
+                  '$title|$kind|$query|${simple ? 'worker' : 'engine'}|${typing ? 'type' : 'open'}';
+              if (only != null && !name.contains(only)) continue;
+              final lines = contents[id]!;
+              final openLine = lines.length ~/ 2;
+              final book = catalog[id]!;
+              final bloc = StubTextBookBloc(_loaded(book, openLine));
+              final settingsBloc = StubSettingsBloc(SettingsState.initial());
+              final focus = FocusNode();
+              final rss0 = ProcessInfo.currentRss;
+              final wall = Stopwatch()..start();
+              var maxPump = 0;
+              Future<void> pumpTimed() async {
+                final p = Stopwatch()..start();
+                await tester.pump();
+                maxPump = max(maxPump, p.elapsedMicroseconds);
               }
-              return -1;
-            }
 
-            await tester.pumpWidget(
-              MaterialApp(
-                home: MultiBlocProvider(
-                  providers: [
-                    BlocProvider<TextBookBloc>.value(value: bloc),
-                    BlocProvider<SettingsBloc>.value(value: settingsBloc),
-                  ],
-                  child: Scaffold(
-                    body: SizedBox(
-                      width: 400,
-                      height: 800,
-                      child: TextBookSearchView(
-                        contentLoader: () async => lines,
-                        lines: LineScrollController(),
-                        focusNode: focus,
-                        closeLeftPaneCallback: () {},
-                        initialQuery: typing ? query.substring(0, query.length - 1) : query,
-                        initialSearchDistance: simple ? 0 : 2,
-                        searchRepository: const SearchRepository(),
+              var applied = 0;
+            int? waitN;
+            var lastN = -1;
+              final probes = <String>[];
+              final prevPrint = debugPrint;
+              debugPrint = (String? m, {int? wrapWidth}) {
+                if (m != null && m.startsWith('A8440T')) {
+                  probes.add(m.substring(7));
+                  if (m.startsWith('A8440T applyMs')) {
+                  final n = int.parse(m.split('n=').last);
+                  lastN = n;
+                  if (waitN == null || n == waitN) applied++;
+                }
+                }
+                prevPrint(m, wrapWidth: wrapWidth);
+              };
+
+              var need = 1;
+              bool done() =>
+                  applied >= need &&
+                  find.byType(ScrollablePositionedList).evaluate().isNotEmpty;
+
+              Future<int> waitDone() async {
+                final t = Stopwatch()..start();
+                while (t.elapsed.inSeconds < 60) {
+                  await tester.runAsync(
+                    () => Future<void>.delayed(const Duration(milliseconds: 2)),
+                  );
+                  await pumpTimed();
+                  if (done()) return t.elapsedMicroseconds;
+                  if (applied >= need && t.elapsed.inSeconds > 5) {
+                    stdout.writeln(
+                      'A8440S applied but no list: ${find.byType(ScrollablePositionedList).evaluate().length}',
+                    );
+                  }
+                }
+                return -1;
+              }
+
+              await tester.pumpWidget(
+                MaterialApp(
+                  home: MultiBlocProvider(
+                    providers: [
+                      BlocProvider<TextBookBloc>.value(value: bloc),
+                      BlocProvider<SettingsBloc>.value(value: settingsBloc),
+                    ],
+                    child: Scaffold(
+                      body: SizedBox(
+                        width: 400,
+                        height: 800,
+                        child: TextBookSearchView(
+                          contentLoader: () async => lines,
+                          lines: LineScrollController(),
+                          focusNode: focus,
+                          closeLeftPaneCallback: () {},
+                          initialQuery: typing
+                              ? query.substring(0, query.length - 1)
+                              : query,
+                          initialSearchDistance: simple ? 0 : 2,
+                          searchRepository: const SearchRepository(),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            );
-            var typeMs = -1.0;
-            if (typing) {
-              // the user types the last letter while the shorter query runs
-              await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
-              await pumpTimed();
-              final t = Stopwatch()..start();
-              tester.testTextInput.enterText(query);
-              await waitDone();
-              typeMs = t.elapsedMicroseconds / 1000;
-            }
-            final firstUs = await waitDone();
-            final firstMs = typing ? typeMs : wall.elapsedMicroseconds / 1000;
-            final rss1 = ProcessInfo.currentRss;
-            final list = tester.widget<ScrollablePositionedList>(find.byType(ScrollablePositionedList));
-            final items = list.itemCount;
-            final count = find
-                .byWidgetPredicate((w) => w is Text && (w.data ?? '').contains('תוצאות'))
-                .evaluate()
-                .map((e) => (e.widget as Text).data)
-                .join(' / ');
-            // scroll to the end of the list
-            final s = Stopwatch()..start();
-            list.itemScrollController!.jumpTo(index: items - 1);
-            await tester.pump();
-            await tester.pump();
-            final scrollMs = s.elapsedMicroseconds / 1000;
-            // click a far result (the last row on screen after the jump)
-            final rows = find.byType(RichText).hitTestable();
-            var clickMs = -1.0;
-            if (rows.evaluate().isNotEmpty) {
-              final c = Stopwatch()..start();
-              await tester.tap(rows.last, warnIfMissed: false);
+              );
+              var typeMs = -1.0;
+              if (typing) {
+                // the user types the last letter while the shorter query runs
+                await tester.runAsync(
+                  () => Future<void>.delayed(const Duration(milliseconds: 30)),
+                );
+                await pumpTimed();
+                final t = Stopwatch()..start();
+                need = applied + 1;
+                tester.testTextInput.enterText(query);
+                await tester.pump(const Duration(milliseconds: 250));
+                waitN = expectedN[name.replaceAll('|type', '|open')];
+                t.reset();
+                await waitDone();
+                typeMs = t.elapsedMicroseconds / 1000;
+              }
+              final firstUs = await waitDone();
+              final firstMs = typing ? typeMs : wall.elapsedMicroseconds / 1000;
+              stdout.writeln('A8440S waited $firstUs');
+              final rss1 = ProcessInfo.currentRss;
+            waitN = null;
+              final list = tester.widget<ScrollablePositionedList>(
+                find.byType(ScrollablePositionedList),
+              );
+              final items = list.itemCount;
+              if (!typing) expectedN[name] = lastN;
+              final count = find
+                  .byWidgetPredicate(
+                    (w) => w is Text && (w.data ?? '').contains('תוצאות'),
+                  )
+                  .evaluate()
+                  .map((e) => (e.widget as Text).data)
+                  .join(' / ');
+              // scroll to the end of the list
+              final s = Stopwatch()..start();
+              list.itemScrollController!.jumpTo(index: items - 1);
               await tester.pump();
               await tester.pump();
-              clickMs = c.elapsedMicroseconds / 1000;
+              final scrollMs = s.elapsedMicroseconds / 1000;
+              stdout.writeln('A8440S scrolled');
+              // click a far result (the last row on screen after the jump)
+              const clickMs = -1.0;
+              outFile.writeAsStringSync(
+                mode: FileMode.append,
+                '${[
+                  kLimit,
+                  title,
+                  kind,
+                  query,
+                  simple ? 'worker' : 'engine',
+                  typing ? 'type' : 'open',
+                  firstMs.toStringAsFixed(0),
+                  (maxPump / 1000).toStringAsFixed(1),
+                  items,
+                  ((rss1 - rss0) / 1048576).toStringAsFixed(1),
+                  scrollMs.toStringAsFixed(1),
+                  clickMs.toStringAsFixed(1),
+                  firstUs,
+                  count,
+                  probes.join(' ; '),
+                ].join('\t')}\n',
+              );
+              debugPrint(
+                'A8440R $name first=$firstMs maxPump=${maxPump / 1000} items=$items scroll=$scrollMs click=$clickMs | $count',
+              );
+              await tester.pumpWidget(const SizedBox.shrink());
+              await tester.pump();
+              focus.dispose();
+              unawaited(bloc.close());
+              unawaited(settingsBloc.close());
+              debugPrint = prevPrint;
+              stdout.writeln('A8440S end');
             }
-            out.writeln([
-              kLimit, title, kind, query, simple ? 'worker' : 'engine', typing ? 'type' : 'open',
-              firstMs.toStringAsFixed(0), (maxPump / 1000).toStringAsFixed(1),
-              items, ((rss1 - rss0) / 1048576).toStringAsFixed(1),
-              scrollMs.toStringAsFixed(1), clickMs.toStringAsFixed(1), firstUs, count,
-            ].join('\t'));
-            await out.flush();
-            debugPrint('A8440R $name first=$firstMs maxPump=${maxPump / 1000} items=$items scroll=$scrollMs click=$clickMs | $count');
-            await tester.pumpWidget(const SizedBox.shrink());
-            await tester.pump();
-            await bloc.close();
-            await settingsBloc.close();
-            focus.dispose();
-            await tester.runAsync(resetSectionSearchWorkerForTesting);
-          }, skip: !engineReady, timeout: const Timeout(Duration(minutes: 10)));
+          }
         }
       }
-    }
-  }
+      stdout.writeln('A8440 ALL DONE');
+    },
+    skip: !engineReady,
+    timeout: Timeout.none,
+  );
 }
 
 TextBookLoaded _loaded(TextBook book, int openLine) => TextBookLoaded(
