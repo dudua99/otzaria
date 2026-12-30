@@ -59,9 +59,10 @@ WAIT-MAINT(30.12 design: name of the workspace hidden when there is only one) 85
 WAIT-MAINT(30.12 selection and scrolling of the Tur by seif; refused before as a big change in #7015) 8527 suggestion
 WAIT-MAINT(30.12 default commentators per part of Shulchan Aruch) 8530 suggestion
 WAIT-LIB(30.12 content) 8529 8532
-idxsize8533 bug (30.12 #8533 index 8 GB -> 11 GB with the new engine. Read notes/pal30.md rules + section idxsize8533 fully, then FIX.md. Result prbody/idxsize8533-fix. No PR, no comments.)
+WAIT-ENGINE(30.12 fixed in engine master 007abe70, not in v0.3.5; needs release + pin) idxsize8533 bug (30.12 #8533 index 8 GB -> 11 GB with the new engine. Read notes/pal30.md rules + section idxsize8533 fully, then FIX.md. Result prbody/idxsize8533-fix. No PR, no comments.)
+idxfiles8533 qa (30.12 small. Independent QA per QA.md of branch fix/index-size-8533 @ 0fd39578d (body in prbody/idxsize8533-fix). Check hard: nothing is deleted when the root holds a live index or only other files, a custom index folder, a prebuilt index; the two failing library_index_life tests are really the same on dev and why. Result prbody/idxfiles8533-qa. No PR, no comments.)
 fs0x0 scout (30.12 one Windows measurement for PR #8525. Read notes/pal30.md section fs0x0 fully. Result prbody/fs0x0-fix. No PR, no comments.)
-perf30-joinB perf (30.12 TOP owner: speed, #8320 is merged. Read notes/round29.md perf29 rules + notes/pal30.md section perf30-joinB fully. Branch perf/reader-rebuilds-3012. Result prbody/perf30-joinB-fix. No PR.)
+DONE(30.12 READY 50085c31e on perf/reader-rebuilds-3012b; QA claimed 13:58Z) perf30-joinB perf (30.12 TOP owner: speed, #8320 is merged. Read notes/round29.md perf29 rules + notes/pal30.md section perf30-joinB fully. Branch perf/reader-rebuilds-3012. Result prbody/perf30-joinB-fix. No PR.)
 DONE(30.12 fixed by palmoni5 in SeforimSearchEngine#107) idxmem8521 bug (30.12 hang #8521, allowed until 31.12. Read notes/pal30.md rules + section idxmem8521 fully. Branch fix/indexing-memory-8521. Result prbody/idxmem8521-fix. No PR, no comments.)
 DONE(30.12 READY 17c3d637d -> sem5994 qa) sem5994 bug (30.12 hang, second stall of #5994. Read notes/pal30.md rules + section sem5994 fully. Result prbody/sem5994-fix. No PR, no comments.)
 flaky30 test (30.12 two timing tests. Read notes/pal30.md section flaky30 fully. Branch test/flaky-3012. Result prbody/flaky30-fix. No PR.)

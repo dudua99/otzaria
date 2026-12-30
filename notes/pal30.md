@@ -145,3 +145,6 @@ Result prbody/idxsize8533-fix.
 
 ## fs0x0
 Check on real Windows (GitHub Actions in the fork, windows-2025, same method as min30): F11 full screen, then minimise by the taskbar / Win+D (ShowWindow SW_MINIMIZE or WM_SYSCOMMAND SC_MINIMIZE sent to the HWND; windowManager.minimize() does nothing in full screen). Does the Flutter view get 0x0? By the code of window_manager it does (last_state is STATE_FULLSCREEN_ENTERED, so SIZE_MINIMIZED is not swallowed). PR #8525 depends on it, and its description says it was not measured. Measure dev and the branch fix/layout-swap-5994: view size, number of rebuilds of the app, theme.changed events. Result prbody/fs0x0-fix with the numbers only; the PR text is updated by the coordinator. No PR, no comments. Delete temporary branches or list them.
+
+## idxsize8533 — result
+Steady state is not larger (+1.4%). The growth = orphan segment files of the user index when it is reopened while merges of the closed writer still run; fixed in the engine's master (007abe70), not in v0.3.5 that dev pins. Waits for an engine release + pin by the maintainers. Files already orphaned are not deleted in master either. Our small branch fix/index-size-8533 deletes the three book-order files of the old index → needs QA.
