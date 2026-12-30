@@ -11,3 +11,4 @@ done so far:
 - => a Dart RegExp running in a microtask on the UI isolate (backtracking candidate). NOT accessibility, NOT GC.
 - commit 4c3b02908cee not found in any upstream branch/PR head 83xx-85xx; Dart symbols (build-id f436e35d...) only in CI artifacts (api blocked)
 next: find RegExp candidates on the UI isolate in the library-update / plugin-tab paths
+done: prbody/hang8514-fix 62fb8c7 (2026-12-30T08:03:00Z)
