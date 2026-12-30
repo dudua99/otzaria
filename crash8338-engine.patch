@@ -1,0 +1,308 @@
+diff --git a/engine/src/flutter/fml/string_conversion.cc b/engine/src/flutter/fml/string_conversion.cc
+index e2f62c0..f49eb41 100644
+--- a/engine/src/flutter/fml/string_conversion.cc
++++ b/engine/src/flutter/fml/string_conversion.cc
+@@ -20,8 +20,47 @@ std::locale::id std::codecvt<char16_t, char, _Mbstatet>::id;
+ 
+ namespace fml {
+ 
+-using Utf16StringConverter =
+-    std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>;
++namespace {
++
++constexpr char32_t kReplacementCharacter = 0xFFFD;
++
++bool IsLeadingSurrogate(char32_t c) {
++  return (c & 0xFFFFFC00) == 0xD800;
++}
++
++bool IsTrailingSurrogate(char32_t c) {
++  return (c & 0xFFFFFC00) == 0xDC00;
++}
++
++void AppendUtf8(std::string& out, char32_t c) {
++  if (c < 0x80) {
++    out.push_back(static_cast<char>(c));
++  } else if (c < 0x800) {
++    out.push_back(static_cast<char>(0xC0 | (c >> 6)));
++    out.push_back(static_cast<char>(0x80 | (c & 0x3F)));
++  } else if (c < 0x10000) {
++    out.push_back(static_cast<char>(0xE0 | (c >> 12)));
++    out.push_back(static_cast<char>(0x80 | ((c >> 6) & 0x3F)));
++    out.push_back(static_cast<char>(0x80 | (c & 0x3F)));
++  } else {
++    out.push_back(static_cast<char>(0xF0 | (c >> 18)));
++    out.push_back(static_cast<char>(0x80 | ((c >> 12) & 0x3F)));
++    out.push_back(static_cast<char>(0x80 | ((c >> 6) & 0x3F)));
++    out.push_back(static_cast<char>(0x80 | (c & 0x3F)));
++  }
++}
++
++void AppendUtf16(std::u16string& out, char32_t c) {
++  if (c < 0x10000) {
++    out.push_back(static_cast<char16_t>(c));
++  } else {
++    c -= 0x10000;
++    out.push_back(static_cast<char16_t>(0xD800 + (c >> 10)));
++    out.push_back(static_cast<char16_t>(0xDC00 + (c & 0x3FF)));
++  }
++}
++
++}  // namespace
+ 
+ std::string Join(const std::vector<std::string>& vec, const char* delim) {
+   std::stringstream res;
+@@ -34,14 +73,90 @@ std::string Join(const std::vector<std::string>& vec, const char* delim) {
+   return res.str();
+ }
+ 
++// Converts the whole view. An unpaired surrogate becomes U+FFFD instead of
++// failing: std::wstring_convert threw std::range_error on it, which terminated
++// the process (for example a text field whose caret was placed inside a
++// surrogate pair, https://github.com/flutter/flutter/issues/181759).
+ std::string Utf16ToUtf8(const std::u16string_view string) {
+-  Utf16StringConverter converter;
+-  return converter.to_bytes(string.data());
++  std::string result;
++  result.reserve(string.size());
++  for (size_t i = 0; i < string.size(); ++i) {
++    char32_t c = string[i];
++    if (IsLeadingSurrogate(c) && i + 1 < string.size() &&
++        IsTrailingSurrogate(string[i + 1])) {
++      c = 0x10000 + ((c - 0xD800) << 10) + (string[i + 1] - 0xDC00);
++      ++i;
++    } else if (IsLeadingSurrogate(c) || IsTrailingSurrogate(c)) {
++      c = kReplacementCharacter;
++    }
++    AppendUtf8(result, c);
++  }
++  return result;
+ }
+ 
++// Converts the whole view. Each maximal invalid subsequence becomes U+FFFD
++// (the WHATWG / Unicode "substitution of maximal subparts" practice), so the
++// result never holds an unpaired surrogate.
+ std::u16string Utf8ToUtf16(const std::string_view string) {
+-  Utf16StringConverter converter;
+-  return converter.from_bytes(string.data());
++  std::u16string result;
++  result.reserve(string.size());
++  const size_t size = string.size();
++  size_t i = 0;
++  while (i < size) {
++    const unsigned char lead = static_cast<unsigned char>(string[i]);
++    if (lead < 0x80) {
++      result.push_back(lead);
++      ++i;
++      continue;
++    }
++    size_t length = 0;
++    char32_t c = 0;
++    unsigned char lower = 0x80;
++    unsigned char upper = 0xBF;
++    if (lead >= 0xC2 && lead <= 0xDF) {
++      length = 2;
++      c = lead & 0x1F;
++    } else if (lead >= 0xE0 && lead <= 0xEF) {
++      length = 3;
++      c = lead & 0x0F;
++      if (lead == 0xE0) {
++        lower = 0xA0;
++      } else if (lead == 0xED) {
++        upper = 0x9F;
++      }
++    } else if (lead >= 0xF0 && lead <= 0xF4) {
++      length = 4;
++      c = lead & 0x07;
++      if (lead == 0xF0) {
++        lower = 0x90;
++      } else if (lead == 0xF4) {
++        upper = 0x8F;
++      }
++    } else {
++      result.push_back(static_cast<char16_t>(kReplacementCharacter));
++      ++i;
++      continue;
++    }
++    size_t consumed = 1;
++    bool valid = true;
++    for (; consumed < length; ++consumed) {
++      if (i + consumed >= size) {
++        valid = false;
++        break;
++      }
++      const unsigned char next = static_cast<unsigned char>(string[i + consumed]);
++      if (next < lower || next > upper) {
++        valid = false;
++        break;
++      }
++      lower = 0x80;
++      upper = 0xBF;
++      c = (c << 6) | (next & 0x3F);
++    }
++    AppendUtf16(result, valid ? c : kReplacementCharacter);
++    i += consumed;
++  }
++  return result;
+ }
+ 
+ std::string PathToUtf8(const std::filesystem::path& path) {
+diff --git a/engine/src/flutter/fml/string_conversion_unittests.cc b/engine/src/flutter/fml/string_conversion_unittests.cc
+index 2369e4b..b0a5cd0 100644
+--- a/engine/src/flutter/fml/string_conversion_unittests.cc
++++ b/engine/src/flutter/fml/string_conversion_unittests.cc
+@@ -33,6 +33,46 @@ TEST(StringConversion, Utf16ToUtf8Unicode) {
+   EXPECT_EQ(Utf16ToUtf8(u"\x2603"), "\xe2\x98\x83");
+ }
+ 
++TEST(StringConversion, Utf16ToUtf8SurrogatePair) {
++  EXPECT_EQ(Utf16ToUtf8(u"\xD83D\xDE00"), "\xF0\x9F\x98\x80");
++}
++
++TEST(StringConversion, Utf16ToUtf8LoneHighSurrogateAtEnd) {
++  // A text field can hold a caret inside a surrogate pair (RTL hit testing,
++  // https://github.com/flutter/flutter/issues/181759); the next character is
++  // inserted between the halves. Converting that text must not abort.
++  EXPECT_EQ(Utf16ToUtf8(u"a\xD83D"), "a\xEF\xBF\xBD");
++}
++
++TEST(StringConversion, Utf16ToUtf8SplitPair) {
++  EXPECT_EQ(Utf16ToUtf8(u"\xD83Dx\xDE00"), "\xEF\xBF\xBDx\xEF\xBF\xBD");
++}
++
++TEST(StringConversion, Utf16ToUtf8UsesViewLength) {
++  const std::u16string text(u"ab\0c", 4);
++  EXPECT_EQ(Utf16ToUtf8(std::u16string_view(text).substr(0, 1)), "a");
++  EXPECT_EQ(Utf16ToUtf8(text), std::string("ab\0c", 4));
++}
++
++TEST(StringConversion, Utf8ToUtf16SupplementaryCharacter) {
++  EXPECT_EQ(Utf8ToUtf16("\xF0\x9F\x98\x80"), u"\xD83D\xDE00");
++}
++
++TEST(StringConversion, Utf8ToUtf16TruncatedSequence) {
++  EXPECT_EQ(Utf8ToUtf16("a\xF0\x9F"), u"a\xFFFD");
++}
++
++TEST(StringConversion, Utf8ToUtf16EncodedSurrogateIsReplaced) {
++  // ED A0 BD is a UTF-16 surrogate encoded as UTF-8 (invalid UTF-8). It must
++  // never become a lone surrogate in the UTF-16 result.
++  EXPECT_EQ(Utf8ToUtf16("\xED\xA0\xBD"), u"\xFFFD\xFFFD\xFFFD");
++}
++
++TEST(StringConversion, Utf8ToUtf16OverlongAndOutOfRange) {
++  EXPECT_EQ(Utf8ToUtf16("\xC0\xAF"), u"\xFFFD\xFFFD");
++  EXPECT_EQ(Utf8ToUtf16("\xF4\x90\x80\x80"), u"\xFFFD\xFFFD\xFFFD\xFFFD");
++}
++
+ TEST(StringConversion, PathToUtf8) {
+   EXPECT_EQ(PathToUtf8(std::filesystem::path("abc")), "abc");
+   EXPECT_EQ(PathToUtf8(std::filesystem::path(u"\x2603")), "\xe2\x98\x83");
+diff --git a/engine/src/flutter/shell/platform/common/text_input_model.cc b/engine/src/flutter/shell/platform/common/text_input_model.cc
+index a7f32f8..09ecde6 100644
+--- a/engine/src/flutter/shell/platform/common/text_input_model.cc
++++ b/engine/src/flutter/shell/platform/common/text_input_model.cc
+@@ -24,6 +24,31 @@ bool IsTrailingSurrogate(char32_t code_point) {
+   return (code_point & 0xFFFFFC00) == 0xDC00;
+ }
+ 
++// Returns true if |offset| falls between the two halves of a surrogate pair.
++bool IsInsideSurrogatePair(const std::u16string& text, size_t offset) {
++  return offset > 0 && offset < text.length() &&
++         IsLeadingSurrogate(text.at(offset - 1)) &&
++         IsTrailingSurrogate(text.at(offset));
++}
++
++// Moves the ends of |range| that fall inside a surrogate pair out of it: a
++// caret to the start of the pair, the ends of a selection outwards so that
++// the pair is selected whole. The framework can send such offsets (RTL hit
++// testing, https://github.com/flutter/flutter/issues/181759); inserting text
++// there splits the pair, and the unpaired halves then fail UTF-8 conversion.
++TextRange SnapOutOfSurrogatePairs(const std::u16string& text,
++                                  const TextRange& range) {
++  size_t base = range.base();
++  size_t extent = range.extent();
++  if (IsInsideSurrogatePair(text, base)) {
++    base += base > extent ? 1 : -1;
++  }
++  if (IsInsideSurrogatePair(text, extent)) {
++    extent += extent > range.base() ? 1 : -1;
++  }
++  return TextRange(base, extent);
++}
++
+ }  // namespace
+ 
+ TextInputModel::TextInputModel() = default;
+@@ -41,8 +66,8 @@ bool TextInputModel::SetText(const std::string& text,
+   }
+ 
+   text_ = std::move(new_text);
+-  selection_ = selection;
+-  composing_range_ = composing_range;
++  selection_ = SnapOutOfSurrogatePairs(text_, selection);
++  composing_range_ = SnapOutOfSurrogatePairs(text_, composing_range);
+   composing_ = !composing_range.collapsed();
+   return true;
+ }
+@@ -54,7 +79,7 @@ bool TextInputModel::SetSelection(const TextRange& range) {
+   if (!editable_range().Contains(range)) {
+     return false;
+   }
+-  selection_ = range;
++  selection_ = SnapOutOfSurrogatePairs(text_, range);
+   return true;
+ }
+ 
+diff --git a/engine/src/flutter/shell/platform/common/text_input_model_unittests.cc b/engine/src/flutter/shell/platform/common/text_input_model_unittests.cc
+index e8673c4..70d4b48 100644
+--- a/engine/src/flutter/shell/platform/common/text_input_model_unittests.cc
++++ b/engine/src/flutter/shell/platform/common/text_input_model_unittests.cc
+@@ -94,6 +94,47 @@ TEST(TextInputModel, UpdateComposingTextWithSelectionPastComposingText) {
+   EXPECT_EQ(model->selection(), TextRange(6));
+ }
+ 
++TEST(TextInputModel, SetTextMovesCaretOutOfSurrogatePair) {
++  // The framework can send a caret inside a surrogate pair (RTL hit testing,
++  // https://github.com/flutter/flutter/issues/181759).
++  auto model = std::make_unique<TextInputModel>();
++  EXPECT_TRUE(model->SetText("a\xF0\x9F\x98\x80", TextRange(2), TextRange(0)));
++  EXPECT_EQ(model->selection(), TextRange(1));
++  model->AddText(u"x");
++  EXPECT_STREQ(model->GetText().c_str(), "ax\xF0\x9F\x98\x80");
++}
++
++TEST(TextInputModel, SetTextWidensSelectionOverSurrogatePair) {
++  auto model = std::make_unique<TextInputModel>();
++  // "a" + U+1F600 + "b": a selection from inside the pair to its end and a
++  // reversed one both cover the whole pair.
++  EXPECT_TRUE(
++      model->SetText("a\xF0\x9F\x98\x80" "b", TextRange(2, 4), TextRange(0)));
++  EXPECT_EQ(model->selection(), TextRange(1, 4));
++  EXPECT_TRUE(
++      model->SetText("a\xF0\x9F\x98\x80" "b", TextRange(2, 0), TextRange(0)));
++  EXPECT_EQ(model->selection(), TextRange(3, 0));
++  EXPECT_TRUE(
++      model->SetText("a\xF0\x9F\x98\x80" "b", TextRange(0, 2), TextRange(0)));
++  EXPECT_EQ(model->selection(), TextRange(0, 3));
++}
++
++TEST(TextInputModel, SetTextMovesComposingRangeOutOfSurrogatePair) {
++  auto model = std::make_unique<TextInputModel>();
++  EXPECT_TRUE(model->SetText("a\xF0\x9F\x98\x80" "b", TextRange(4),
++                             TextRange(2, 4)));
++  EXPECT_EQ(model->composing_range(), TextRange(1, 4));
++}
++
++TEST(TextInputModel, SetSelectionMovesCaretOutOfSurrogatePair) {
++  auto model = std::make_unique<TextInputModel>();
++  model->SetText("\xF0\x9F\x91\x8F\xF0\x9F\x98\x80");
++  EXPECT_TRUE(model->SetSelection(TextRange(3)));
++  EXPECT_EQ(model->selection(), TextRange(2));
++  model->AddText(u"x");
++  EXPECT_STREQ(model->GetText().c_str(), "\xF0\x9F\x91\x8Fx\xF0\x9F\x98\x80");
++}
++
+ TEST(TextInputModel, SetSelectionStart) {
+   auto model = std::make_unique<TextInputModel>();
+   model->SetText("ABCDE");
