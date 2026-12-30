@@ -127,13 +127,17 @@ class PluginTabClosures extends ChangeNotifier {
     return _loading = _read();
   }
 
-  Future<void> _read() async {
+  /// צילום מהמסד לצורך שמירת שולחנות, ללא הודעת סגירה לחלונות החיים.
+  Future<List<PluginTabClosure>> readStoredEntries() async {
     final list = _list;
-    if (list == null) return;
+    if (list == null) return _entries;
+    return (await list.load())..sort((a, b) => a.seq.compareTo(b.seq));
+  }
+
+  Future<void> _read() async {
+    if (_list == null) return;
     try {
-      final loaded = await list.load();
-      loaded.sort((a, b) => a.seq.compareTo(b.seq));
-      _apply(loaded);
+      _apply(await readStoredEntries());
     } catch (error, stackTrace) {
       developer.log(
         'Failed to read plugin tab closures',
@@ -189,15 +193,6 @@ class PluginTabClosures extends ChangeNotifier {
 
   /// מי שרשם את [seq] בתהליך הזה; null — חלון אחר או תהליך אחר.
   Object? originOf(int seq) => _origins[seq];
-
-  /// הרשומות הסוגרות שאחרי [seq].
-  Iterable<PluginTabClosure> closingAfter(int seq) =>
-      _entries.where((e) => e.seq > seq && e.closesTabs);
-
-  /// מזהי התוספים שהכרטיסיות שלהם נסגרו אחרי [seq].
-  Set<String> closedPluginIdsAfter(int seq) => {
-    for (final entry in closingAfter(seq)) entry.pluginId,
-  };
 
   @override
   void dispose() {

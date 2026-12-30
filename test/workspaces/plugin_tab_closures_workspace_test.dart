@@ -183,6 +183,48 @@ void main() {
     );
   }
 
+  test('טעינה חוזרת קוראת השבתה שנרשמה בחיבור אחר למסד', () async {
+    await repository.replaceWorkspaces([
+      Workspace(id: 'A', name: 'A', tabs: [_otherTab(), _pluginTab()]),
+    ], 'A');
+    expect(await savedTitles('A'), ['keep', 'plugin']);
+
+    final otherDatabase = UserStateDatabase.openAt('${dir.path}/state.db');
+    final otherStore = UserStateListStore(database: otherDatabase);
+    final otherClosures = PluginTabClosures(store: otherStore);
+    addTearDown(() {
+      otherClosures.dispose();
+      otherStore.dispose();
+      otherDatabase.close();
+    });
+    await otherClosures.record(_plugin, PluginTabClosureKind.disable);
+
+    expect(await savedTitles('A'), ['keep']);
+    expect(closures.latestSeq, 0);
+
+    final bloc = WorkspaceBloc(repository: repository);
+    addTearDown(bloc.close);
+    bloc.add(LoadWorkspaces());
+    await bloc.stream.firstWhere((state) => !state.isLoading);
+    expect(await storedTitles('A'), ['keep']);
+    expect(closures.latestSeq, 0);
+
+    await otherClosures.record(_plugin, PluginTabClosureKind.disable);
+    final otherRepository = WorkspaceRepository(
+      store: otherStore,
+      sessions: WindowSessionStore(database: otherDatabase),
+      closures: otherClosures,
+      slot: () => 2,
+    );
+    await otherRepository.replaceWorkspaces([
+      Workspace(id: 'A', name: 'A', tabs: [_otherTab(), _pluginTab()]),
+    ], 'A');
+    // כתיבה מתהליך עם עותק ישן של היומן אינה מחזירה לאחור את סימן המים
+    // שקיבל שולחן ששוחזר בתהליך האחר.
+    await repository.mutateWorkspaces((current) => current);
+    expect(await savedTitles('A'), ['keep', 'plugin']);
+  });
+
   test('כרטיסייה שנפתחה אחרי הפעלה מחדש נשמרת: הגיזום חל רק על מה שקדם '
       'להשבתה', () async {
     final bloc = await open([Workspace(id: 'A', name: 'A', tabs: const [])]);

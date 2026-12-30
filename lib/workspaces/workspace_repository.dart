@@ -47,6 +47,25 @@ class WorkspaceRepository {
   /// יומן ההשבתות וההסרות של תוספים (#7883).
   PluginTabClosures get closures => _closures ?? PluginTabClosures.instance;
 
+  List<PluginTabClosure>? _storedClosures;
+
+  List<PluginTabClosure> get _latestClosures {
+    final stored = _storedClosures;
+    if (stored != null && (stored.lastOrNull?.seq ?? 0) > closures.latestSeq) {
+      return stored;
+    }
+    return closures.entries;
+  }
+
+  Future<void> _readStoredClosures() async {
+    final stored = await closures.readStoredEntries();
+    if (_storedClosures == null ||
+        (stored.lastOrNull?.seq ?? 0) >=
+            (_storedClosures!.lastOrNull?.seq ?? 0)) {
+      _storedClosures = stored;
+    }
+  }
+
   bool _hasUnappliedClosures = false;
 
   /// האם בטעינה האחרונה נמצא שולחן שמור שעוד מכיל כרטיסייה של תוסף שהושבת
@@ -58,13 +77,17 @@ class WorkspaceRepository {
   /// עם [stamp] סימן המים מתקדם לרשומה האחרונה הידועה — רק כשהיומן נקרא,
   /// אחרת רשומות שעוד לא נקראו היו נחשבות כאילו כבר הוחלו.
   Workspace applyClosures(Workspace workspace, {bool stamp = false}) {
-    final log = closures;
-    final ids = log.closedPluginIdsAfter(workspace.pluginClosureSeq ?? 0);
+    final seq = workspace.pluginClosureSeq ?? 0;
+    final ids = {
+      for (final entry in _latestClosures)
+        if (entry.closesTabs && entry.seq > seq) entry.pluginId,
+    };
     var result = ids.isEmpty
         ? workspace
         : workspace.withoutPanes((pane) => !isPluginPaneOf(pane, ids));
-    if (stamp && log.isLoaded) {
-      result = result.withPluginClosureSeq(log.latestSeq);
+    if (currentClosureSeq case final int seen
+        when stamp && seen > (result.pluginClosureSeq ?? -1)) {
+      result = result.withPluginClosureSeq(seen);
     }
     return result;
   }
@@ -72,13 +95,15 @@ class WorkspaceRepository {
   /// שולחנות משחזור או מייבוא מגיבוי: סימן המים מתקדם לרשומה האחרונה בלי
   /// גיזום — השבתה ישנה אינה מוחקת מהם דבר, כי שחזור אינו החלטה להשבית.
   Future<List<Workspace>> stampRestored(List<Workspace> workspaces) async {
-    await closures.ensureLoaded();
+    await _readStoredClosures();
     final seq = currentClosureSeq;
     return [for (final w in workspaces) w.withPluginClosureSeq(seq)];
   }
 
   /// סימן המים לצילום חדש של חלון שאינו יודע את שלו: הרשומה האחרונה הידועה.
-  int? get currentClosureSeq => closures.isLoaded ? closures.latestSeq : null;
+  int? get currentClosureSeq => _storedClosures != null || closures.isLoaded
+      ? _latestClosures.lastOrNull?.seq ?? 0
+      : null;
 
   /// אות שרשימת השולחנות שונתה בחלון אחר.
   Stream<void> get remoteChanges => _list.remoteChanges;
@@ -88,8 +113,10 @@ class WorkspaceRepository {
   /// ⚠️ כשל קריאה מתפשט ואינו הופך לרשימה ריקה: גיבוי שכתב `workspaces: []`
   /// בגלל קריאה שלא הצליחה נראה תקין, ושחזור ממנו מוחק את כל השולחנות.
   Future<(List<Workspace>, String?)> loadWorkspaces() async {
-    await closures.ensureLoaded();
     final raw = await readStoredWorkspaces();
+    // כתיבה מתהליך אחר אינה שולחת אות מקומי. קוראים אותה לשולחנות בלבד,
+    // כדי שלא לסגור כרטיסייה חיה בחלון שלא נכלל באזהרה לתהליך היוזם.
+    await _readStoredClosures();
     // הגיזום כאן רק בזיכרון: טעינה אינה כותבת. מי שטען בהצלחה שומר אותו
     // ([hasUnappliedClosures]).
     final workspaces = [for (final w in raw) applyClosures(w)];
@@ -128,7 +155,9 @@ class WorkspaceRepository {
   Future<List<Workspace>> mutateWorkspaces(
     List<Workspace> Function(List<Workspace> current) apply,
   ) async {
-    await closures.ensureLoaded();
+    if (_storedClosures == null && !closures.isLoaded) {
+      await _readStoredClosures();
+    }
     final saved = await writeStoredWorkspaces(
       (current) => [
         for (final w in apply(current)) applyClosures(w, stamp: true),

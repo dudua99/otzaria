@@ -243,7 +243,7 @@ void main() {
   });
 
   test('סקירת 25.12, סעיף 4: הסרה שמחקה את הרשומה ונכשלה בניקוי עדיין '
-      'סוגרת את הכרטיסייה בחלון ב׳ ומרעננת את רשימת התוספים שם', () async {
+      'סוגרת את הכרטיסייה בחלון ב׳ ומרעננת את הרשימה בשני החלונות', () async {
     final tabs = await windowBTabsAfter(() async {
       windowA!.add(const UninstallPluginRequested(_pluginId));
       await windowB!.stream
@@ -255,6 +255,8 @@ void main() {
           .timeout(const Duration(seconds: 10));
     }, failingCleanupInA: true);
 
+    final origin = windowA!.state as PluginSystemLoaded;
+    expect(origin.plugins.map((p) => p.pluginId), isNot(contains(_pluginId)));
     expect(tabs, [_calendar]);
   });
 
