@@ -25,3 +25,5 @@ next:
 Size so far: lib +17 -59 net vs the closed branch; A estimated 40-80 more lines in alt_toc_sidebar_view.dart.
 ---
 2026-12-30T16:37:41Z progress: A fixed too (6d4e4995c, KeepAlive of the active/focused root + _activeChanged). wip/fix-re8535 @ 6d4e4995c. Running alt_toc_sidebar_* tests on branch and base (/tmp/w/cmp.sh).
+---
+2026-12-30T16:56:52Z done: prbody/re8535-fix 62f3369, branch fix/alt-toc-lazy-semantics-5994b @ 6d4e4995c
