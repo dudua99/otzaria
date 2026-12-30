@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -33,6 +34,40 @@ class _AdapterPluginSource implements CalendarPluginSource {
   @override
   Future<void> removePluginEvent(String eventId, String scope) async {}
 }
+
+/// מקור שכל טעינה שלו ממתינה עד שהבדיקה משחררת אותה.
+class _HeldPluginSource implements CalendarPluginSource {
+  final loads = <Completer<List<CustomEvent>>>[];
+  bool held = false;
+
+  @override
+  Future<List<CustomEvent>> loadAndMergePluginEvents(
+    List<CustomEvent> existingEvents, {
+    String? currentWorkspaceId,
+    String? currentBookId,
+    String? currentBookUid,
+  }) {
+    if (!held) return Future.value(const []);
+    final load = Completer<List<CustomEvent>>();
+    loads.add(load);
+    return load.future;
+  }
+
+  @override
+  Future<void> removePluginEvent(String eventId, String scope) async {}
+}
+
+CustomEvent _pluginEvent(String id) => CustomEvent(
+  id: id,
+  title: id,
+  description: '',
+  createdAt: DateTime(2027),
+  baseGregorianDate: DateTime(2027),
+  baseJewishYear: 5787,
+  baseJewishMonth: 1,
+  baseJewishDay: 1,
+  recurrenceType: RecurrenceType.none,
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -99,5 +134,66 @@ void main() {
       lessThanOrEqualTo(2 * count),
       reason: 'בקשות שהגיעו בזמן טעינה מתאחדות לטעינה אחת נוספת',
     );
+  });
+
+  group('טעינה שמתאחדת', () {
+    late _HeldPluginSource source;
+    late CalendarCubit cubit;
+
+    setUp(() async {
+      source = _HeldPluginSource();
+      final owner = CalendarAlertsOwner(
+        store: MemoryAlertsStore(),
+        notifications: FakeNotificationService(),
+        pluginEvents: () async => const [],
+        dedupeDuplicates: false,
+      );
+      cubit = CalendarCubit(
+        settingsRepository: InMemoryCalendarSettingsRepository(),
+        alertsClient: LocalCalendarAlertsClient(owner),
+        googleCalendarService: FakeGoogleCalendarService(),
+        pluginCalendarAdapter: source,
+      );
+      addTearDown(() async {
+        await cubit.close();
+        await owner.idle;
+        owner.dispose();
+      });
+      await cubit.initialized;
+      await pumpEventQueue();
+      source.held = true;
+    });
+
+    Iterable<String> pluginIds() =>
+        cubit.state.events.where((e) => e.id.contains(':')).map((e) => e.id);
+
+    test('בקשה שהגיעה בזמן טעינה שנכשלה מקבלת טעינה משלה', () async {
+      // הממתין הראשון יכול לקבל את השגיאה או את הטעינה החדשה; העיקר שהבקשה
+      // החדשה לא תאבד.
+      final failing = cubit.refreshPluginEvents().catchError((_) {});
+      final later = cubit.refreshPluginEvents(currentBookId: 'b');
+      source.loads.first.completeError(StateError('db'));
+      await pumpEventQueue();
+
+      expect(source.loads, hasLength(2));
+      source.loads.last.complete([_pluginEvent('p:b')]);
+      await later;
+      await failing;
+      expect(pluginIds(), ['p:b']);
+    });
+
+    test('בקשה מיד אחרי סוף טעינה פותחת טעינה חדשה', () async {
+      final first = cubit.refreshPluginEvents();
+      Future<void>? next;
+      source.loads.single.complete([_pluginEvent('p:1')]);
+      scheduleMicrotask(() => next = cubit.refreshPluginEvents());
+      await first;
+      await pumpEventQueue();
+
+      expect(source.loads, hasLength(2));
+      source.loads.last.complete([_pluginEvent('p:2')]);
+      await next;
+      expect(pluginIds(), ['p:2']);
+    });
   });
 }
