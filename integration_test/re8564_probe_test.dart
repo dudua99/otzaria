@@ -271,6 +271,16 @@ Future<void> _audit(WidgetTester tester, String name) async {
             ),
             children: s.children?.map(clear).toList(),
           );
+    // ציור עם הטקסט: טקסט שמוסתר מתחת לחלונית אחרת לא משנה אף פיקסל
+    // כשמוחקים אותו, ולכן אינו נספר.
+    // ignore: invalid_use_of_protected_member
+    final withText = await (view.layer! as OffsetLayer).toImage(
+      Offset.zero & view.size,
+      pixelRatio: 1,
+    );
+    final rawText = (await withText.toByteData(
+      format: ui.ImageByteFormat.rawRgba,
+    ))!;
     for (final it in items) {
       (it.$1 as RenderParagraph).text = clear(it.$4);
     }
@@ -289,7 +299,7 @@ Future<void> _audit(WidgetTester tester, String name) async {
       return ((la > lb ? la : lb) + 0.05) / ((la > lb ? lb : la) + 0.05);
     }
     String hx(Color c) => c.toARGB32().toRadixString(16).padLeft(8, '0').substring(2);
-    var total = 0, bad = 0;
+    var total = 0, bad = 0, hidden = 0;
     final worst = <(double, String)>[];
     for (final it in items) {
       final r = it.$2.intersect(Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()));
@@ -300,6 +310,17 @@ Future<void> _audit(WidgetTester tester, String name) async {
           final v = raw.getUint32((y * image.width + x) * 4);
           counts[v] = (counts[v] ?? 0) + 1;
         }
+      }
+      var changed = 0;
+      for (var y = r.top.floor(); y < r.bottom.ceil() && y < image.height; y++) {
+        for (var x = r.left.floor(); x < r.right.ceil() && x < image.width; x++) {
+          final o = (y * image.width + x) * 4;
+          if (raw.getUint32(o) != rawText.getUint32(o)) changed++;
+        }
+      }
+      if (changed == 0) {
+        hidden += it.$3.length;
+        continue;
       }
       final top = counts.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
       final bg = Color.fromARGB(0xFF, (top >> 24) & 0xFF, (top >> 16) & 0xFF, (top >> 8) & 0xFF);
@@ -315,7 +336,8 @@ Future<void> _audit(WidgetTester tester, String name) async {
       }
     }
     worst.sort((a, b) => a.$1.compareTo(b.$1));
-    _log('audit $name texts=$total below=$bad worst: ${worst.take(12).map((e) => e.$2).join(' | ')}');
+    withText.dispose();
+    _log('audit $name texts=$total hidden=$hidden below=$bad worst: ${worst.take(12).map((e) => e.$2).join(' | ')}');
     image.dispose();
   } catch (e, st) {
     _log('audit $name FAILED $e ${st.toString().split('\n').take(3).join(' ')}');
