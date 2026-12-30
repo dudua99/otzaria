@@ -9,3 +9,4 @@ wip: wip/qa-sem5994 (test/text_book/view/alt_toc_qa_test.dart, 4 own scenarios)
 done so far:
 - diff reviewed; own tests on branch: far child of far root (400x3), 5x far back/forth, arrow-down 120 past built rows, 1 root x 1000 kids: all pass (1 root x 1000 kids still builds 1001 tiles = remaining case, not a regression)
 next: flutter test -j 2 test/text_book on branch and on ../base (dev bcaafd11b + new tests copied), then analyze/format, merge-tree vs dev
+heartbeat: 2026-12-30T12:12:31Z branch suite test/text_book -j 2: +4193 ~1 -0 (incl. 4 QA tests); base running (/opt/run/qa_base.log); analyze/format clean; merge-tree clean vs dev 9d6985205e and PRs 8046/8156
