@@ -14,3 +14,4 @@ heartbeat: 2026-12-30T19:04:48Z waiting audit step
 heartbeat: 2026-12-30T19:18:31Z waiting audit step
 heartbeat: 2026-12-30T19:35:07Z run1 harness invalid (UIA tree 2 nodes under integration test); run 52823510133 drives real profile exe
 heartbeat: 2026-12-30T19:51:09Z run 52823510133 driving
+heartbeat: 2026-12-30T19:59:49Z run 52827758556 (UIA3); engine has no FLUTTER_ENGINE_USE_UIA -> MSAA only
