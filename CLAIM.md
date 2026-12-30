@@ -16,3 +16,5 @@ next: decide fix (keep last layout decision while size is empty) vs NOT READY; w
 heartbeat: 2026-12-30T09:27:12Z
 wip: fix/layout-swap-5994 3f7c6826b (test 5a6bb3598 + fix); measurement tests on wip/fix-swap5994 369080c32
 next: related tests branch vs base, analyze/format/ui_lint, merge-tree, prbody
+
+done: prbody/swap5994-fix ec6eb87e5 (branch fix/layout-swap-5994 @ 3f7c6826b) 2026-12-30T09:41:00Z
