@@ -13,3 +13,9 @@ done so far:
 - real text (library v44, mix 1MB, 300 longest lines, notes): every literal regex linear on real text; worst 0.37 s/MB (\p classes)
 - user regex queries run in the engine (native), not Dart RegExp; app report redaction runs in Isolate.run
 next: main-isolate continuations after await (Isolate.run / db worker results) that run regex over book-sized data; library update refresh path; dynamic patterns
+heartbeat: 2026-12-30T08:47:37Z
+KEY FINDING: reporter commit = 4c3b02908ceef3bd30d33ee77da4ca017cd4fee4 (dudua99 fork bot sync of dev 5d32e38bf, fetchable by sha).
+Built kernel (--target-os windows, product) + gen_snapshot ELF with DWARF; call graph from disassembly; return-address spacings of the report
+match exactly ONE chain: _RegExp.firstMatch <- DateTime.parse <- DateTime.tryParse (ret diff 0x10c) <- PluginCalendarAdapter._fromPluginPayload <- PluginCalendarAdapter._load (ret diff 0x366).
+scripts: wip/fix-regex8514 (chain.py, chain2.py) - next push
+next: read PluginCalendarAdapter, find why _load loops/parses so long; reproduce with a test; fix on fix/regex-main-isolate-8514
