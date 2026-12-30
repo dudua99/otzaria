@@ -54,6 +54,7 @@ class _FakeRepo implements PluginRegistryRepository {
   Future<void> detachDevelopmentPlugin(
     String id, {
     bool reloadPluginList = true,
+    bool recordTabClosure = false,
   }) async {}
 
   @override
