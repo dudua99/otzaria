@@ -81,3 +81,23 @@ So the tree that is thrown away contains the bottom bar: the main window switche
 4. If the content is disposed: that is the root cause candidate. Failing test (content State survives the switch) -> minimal fix -> branch fix/layout-swap-5994 from upstream/dev. Also #8418 if it is the same root.
 5. If dev already keeps the content: prove it on the tag vs dev and name the commit -> ALREADY FIXED.
 Two causes = two branches. No guessing: numbers.
+
+## NOTE 30.12 10:15Z
+palmoni5 opened PR #8519 (Fixes #8514) today at 09:12Z, so palmoni5 is working again. Before starting AND before finishing any item check the open PRs (body of new PRs, not only the assignee). Never write a mention.
+
+## swap5994-qa
+Independent QA per QA.md of prbody/swap5994-fix: branch fix/layout-swap-5994 @ 3f7c6826b (lib/theme/app_density.dart). Check hard:
+- start minimised / first frame at 0x0 (then `_shown` is empty): the first real size must be picked up and nothing stays at 0;
+- only one dimension is 0; restore on a monitor with another size or devicePixelRatio; text scale or brightness changed while minimised: after the restore the values are the live ones;
+- phones: keyboard insets, rotation, split screen: identical to dev; `MediaQuery.of` now depends on every field: count rebuilds of the app subtree while the keyboard opens (must be 0 more than dev);
+- secondary windows, windows whose constraints are smaller than MediaQuery.size (OverflowBox must not overflow or shift the page, RTL alignment);
+- focus, open dialogs/menus/tooltips and semantics after a minimise + restore; ExcludeSemantics toggling must not rebuild the subtree;
+- cost while minimised: frames and layout at the full size must not be higher than dev.
+Fails-before proof. Result prbody/swap5994-qa.
+
+## sem5994
+The report attached to #5994 on 30.12 has a second stall (28.12, 9.6 s): PipelineOwner.flushSemantics, deep recursion _RenderObjectSemantics.updateChildren <- _collectChildMergeUpAndSiblingGroup (~20 levels, repeating), 38 h after launch, version 0.9.98.3. Question: which screen gives a semantics tree so big or so deep that one flush takes seconds, on today's dev? Read #8480 and the merged semantics fixes first and do not repeat them.
+Measure with semantics ON: reader (long book, side panes open), search results, library panel, find panel, settings, calendar, printing preview, plugin store: number of semantics nodes, flush time of the first frame and of one small change (hover, tick of a counter), for N, 2N, 4N rows. A small change that revisits the whole tree is a bug. Fix only with a measured gain, failing count test first. TABLE.tsv always.
+
+## min30
+Owner: "no work that runs for nothing". What does the app do while it is MINIMISED or fully hidden, for 10 minutes: frames produced, timers, polling, animations, WebViews/plugins, index checks, memory. Measure on Linux/profile or with a fake clock + frame counter; list every source with file:line and why it is needed. Remove or pause only what no user can notice (sound, reading aloud, downloads, reminders, plugins that ask for background work must go on). Build on fix/layout-swap-5994 knowledge but branch from upstream/dev. One perf branch, one commit per change, TABLE.tsv.
