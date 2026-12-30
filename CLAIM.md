@@ -8,3 +8,4 @@ finding: weak_test 'open page shape' tapped 'צורת הדף' (Talmud daf view, 
 running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/shape_test.dart --cpu weak --runs 3 --warm 2 --out /tmp/ap/shape-dev.tsv (tool = origin/perf/action-probe-btn checkout)
 heartbeat: 2026-12-30T03:12:22Z
 heartbeat: 2026-12-30T03:27:24Z (loop)
+heartbeat: 2026-12-30T03:42:27Z (loop)
