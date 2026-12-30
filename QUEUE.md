@@ -23,7 +23,7 @@ DONE(29.12 READY -> print8476 qa) print8476 bug (29.12 #8476. Read notes/new29d.
 DONE(29.12 READY -> link8478 qa) link8478 bug (29.12 #8478. Read notes/new29d.md section link8478 fully, then FIX.md. Result prbody/link8478-fix. No PR, no comments.)
 DONE(29.12 PR #8499) link8478 qa (29.12 independent QA per QA.md of prbody/link8478-fix: branch fix/link-dialog-ctrl-enter-8478 @ 72a7aa043. Check in the real widget: Enter alone unchanged, multi-line fields, Esc, focus after switching tabs, the editor behind does not also get Ctrl+Enter, mobile keyboard. Result prbody/link8478-qa. No PR.)
 DONE(30.12 PR #8502) selmark8484 qa (29.12 independent QA per QA.md of prbody/selmark8484-fix: branch fix/selection-over-book-background-8484 @ 4c44674d4. Check dark theme, search current-result colour (#2198), permanentMark (#6756), text colour on selection, merged tree with #7669 = run the selection tests on it, speed of painting a long line. Make REAL app screenshots before/after (DOCX with highlight). Result prbody/selmark8484-qa. No PR.)
-WAIT-REPORTER(30.12 asked laptop model + build after 29.12; sparse touchpad fling of #6985 is the only change) pad8413 bug (29.12 #8413. Read notes/new29d.md section pad8413 fully, then FIX.md. Result prbody/pad8413-fix. No PR, no comments.)
+WAIT-REPORTER(answered 11:31Z: HP Pavilion, happens also in a build with the new side-panel library; question 3 still open. asked laptop model + build after 29.12; sparse touchpad fling of #6985 is the only change) pad8413 bug (29.12 #8413. Read notes/new29d.md section pad8413 fully, then FIX.md. Result prbody/pad8413-fix. No PR, no comments.)
 WAIT-MAINT(30.12 asked palmoni5 for the engine dll hash; native.2 does not cover this path) hang8498 scout (29.12 hang, allowed until 31.12. Read notes/new29d.md section hang8498 fully. Result prbody/hang8498-fix. No PR, no comments.)
 DONE(30.12 READY -> qa) seg8493 bug (29.12 #8493. Read notes/new29d.md section seg8493 fully, then FIX.md. Result prbody/seg8493-fix. No PR, no comments.)
 DONE(30.12 READY -> qa) report8494 bug (29.12 #8494. Read notes/new29d.md section report8494 fully, then FIX.md. Result prbody/report8494-fix. No PR, no comments.)
@@ -53,9 +53,15 @@ WAIT-MAINT(30.12 by design #7139, question asked) text8422 bug (30.12 #8422, the
 DONE(30.12 PR opened) dlverify30shots scout (30.12 Read notes/new29d.md section dlverify30shots fully. Result prbody/dlverify30shots-fix. No PR.)
 DONE(30.12 PR 8525) swap5994 qa (30.12 TOP hang. Read notes/pal30.md section swap5994-qa fully, then QA.md. Result prbody/swap5994-qa. No PR, no comments.)
 WAIT-LIB(30.12 bold of the opening words comes from the source text of the book) 8524 bug
+plug8531 bug (30.12 #8531 plugins fail in a folder named Otzaria in Hebrew. Read notes/pal30.md rules + section plug8531 fully, then FIX.md. Result prbody/plug8531-fix. No PR, no comments.)
+sem5994 qa (30.12 hang. Independent QA per QA.md of prbody/sem5994-fix: branch fix/alt-toc-lazy-semantics-5994 @ 17c3d637d. Check hard: the active heading is centred when it is far, expand all, heading search, keyboard focus, RTL, nested indents, ensureVisualUpdate causes no endless frames at rest. Result prbody/sem5994-qa. No PR, no comments.)
+WAIT-MAINT(30.12 design: name of the workspace hidden when there is only one) 8526 suggestion
+WAIT-MAINT(30.12 selection and scrolling of the Tur by seif; refused before as a big change in #7015) 8527 suggestion
+WAIT-MAINT(30.12 default commentators per part of Shulchan Aruch) 8530 suggestion
+WAIT-LIB(30.12 content) 8529 8532
 perf30-joinB perf (30.12 TOP owner: speed, #8320 is merged. Read notes/round29.md perf29 rules + notes/pal30.md section perf30-joinB fully. Branch perf/reader-rebuilds-3012. Result prbody/perf30-joinB-fix. No PR.)
-idxmem8521 bug (30.12 hang #8521, allowed until 31.12. Read notes/pal30.md rules + section idxmem8521 fully. Branch fix/indexing-memory-8521. Result prbody/idxmem8521-fix. No PR, no comments.)
-sem5994 bug (30.12 hang, second stall of #5994. Read notes/pal30.md rules + section sem5994 fully. Result prbody/sem5994-fix. No PR, no comments.)
+DONE(30.12 fixed by palmoni5 in SeforimSearchEngine#107) idxmem8521 bug (30.12 hang #8521, allowed until 31.12. Read notes/pal30.md rules + section idxmem8521 fully. Branch fix/indexing-memory-8521. Result prbody/idxmem8521-fix. No PR, no comments.)
+DONE(30.12 READY 17c3d637d -> sem5994 qa) sem5994 bug (30.12 hang, second stall of #5994. Read notes/pal30.md rules + section sem5994 fully. Result prbody/sem5994-fix. No PR, no comments.)
 min30 perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/pal30.md section min30 fully. Branch perf/minimised-3012. Result prbody/min30-fix. No PR.)
 WAIT-MAINT(forum request for more reading colours; new settings are not ours to add) 8520 suggestion
 DONE(30.12 READY 3f7c6826b -> swap5994 qa) swap5994 bug (30.12 TOP hang #5994 + #8418, allowed until 31.12. Read notes/pal30.md rules + section swap5994 fully. Result prbody/swap5994-fix. No PR, no comments.)

@@ -121,3 +121,12 @@ Re-measure on the new dev with the tools named in the two verdicts (at least 3 a
 Tests: every new test fails on dev and passes on the branch; the file lists of both QA verdicts, -j 1 or 2.
 merge-tree against all open PRs. BODY: one table (what was wasted, before, after), Refs #1692, short. The one behaviour difference of load-hidden3 (a background tab with its own zoom when the global size changes and returns) must be in the BODY as an open point.
 Result prbody/perf30-joinB-fix. No PR.
+
+## plug8531
+#8531: when a folder is called exactly "אוצריא" the plugins "do not see the page"; renaming the folder (for example אוצריא98.3) fixes it. Thread in notes/in/8531.md. Which folder is meant is not known: portable app folder, data root, or library folder.
+"Do not see the page" most likely = the plugin asks for the current book / page / text and gets nothing or an error (not a blank WebView): check both.
+1. Every place in lib/, packages/ and the plugin bridge that looks for the segment `אוצריא` or `otzaria` in a path, splits a path at it, or strips a prefix up to it: lastIndexOf / indexOf / contains / split / RegExp / p.relative. Also in the JS SDK sent to the plugins, and the category or book id/path that the bridge returns (he_categories_enricher.dart:139 is one such place; follow its callers up to the bridge).
+2. Real test: temp dirs `<tmp>/אוצריא/...` against `<tmp>/אוצריא98/...` for data root, library root and a personal book inside them; run getCurrentBook / getCurrentPage / getText / navigation / asset serving for a text book, a PDF and a personal book. Differences = the bug. Test on Windows style paths too (p.windows context, drive root `D:\אוצריא`).
+3. The library itself has a root folder with this name (library/אוצריא/...), so two segments with the same name in one path is the prime suspect.
+4. Fails-before test, root fix (last or real root instead of the first match), branch fix/plugin-folder-name-8531, `Fixes #8531` only if the reported situation is reproduced; else NOT READY + the exact question for the reporter.
+Result prbody/plug8531-fix. No PR, no comments.
