@@ -109,3 +109,15 @@ Owner: "no work that runs for nothing". What does the app do while it is MINIMIS
 3. Does the app already lower the load when the free memory is low (indexing resource sampler)? Does it work for memory and not only CPU? Test it with a fake sampler.
 4. Fix only with a measured peak reduction and total indexing time not worse than +5%. No new setting. TABLE.tsv.
 5. Already good on dev -> ALREADY FIXED with numbers and the commit.
+
+## perf30-joinB
+#8320 was merged 30.12 (~11:25Z) and #8306 28.12, so two finished pieces can go in. Owner's rule: many commits, ONE PR.
+Branch perf/reader-rebuilds-3012 from the newest upstream/dev (check that it contains #8320 and #8306):
+1. The 5 commits of perf/hidden-tab-font-load-hidden3 @ b65417696 that sit above #8320 (prbody/load-hidden3-fix, -qa): font change no longer rebuilds background tabs.
+2. The 4 commits of load-settings. Variants: perf/reader-dialog-rebuild-on-8306 @ df67e23a5 and ...-on-8320 @ 9b017053d (prbody/load-settings-fix, -qa): opening a dialog / a workspace update no longer rebuilds all open readers.
+FIRST check for every commit that dev did not already get the same change (git log -S; on 30.12 one of our waiting commits was already in dev and its cherry-pick came out empty). Drop what is already there and say so.
+Resolve the focus lines by hand: keep the logic of #8320 and #8306. No squash, commits stay separate and in Hebrew.
+Re-measure on the new dev with the tools named in the two verdicts (at least 3 alternating runs per side, normal + weak): font size change; opening History / Bookmarks / Workspaces with 15 tabs; scroll and tab switch must not get slower.
+Tests: every new test fails on dev and passes on the branch; the file lists of both QA verdicts, -j 1 or 2.
+merge-tree against all open PRs. BODY: one table (what was wasted, before, after), Refs #1692, short. The one behaviour difference of load-hidden3 (a background tab with its own zoom when the global size changes and returns) must be in the BODY as an open point.
+Result prbody/perf30-joinB-fix. No PR.

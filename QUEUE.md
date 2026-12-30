@@ -53,6 +53,7 @@ WAIT-MAINT(30.12 by design #7139, question asked) text8422 bug (30.12 #8422, the
 DONE(30.12 PR opened) dlverify30shots scout (30.12 Read notes/new29d.md section dlverify30shots fully. Result prbody/dlverify30shots-fix. No PR.)
 DONE(30.12 PR 8525) swap5994 qa (30.12 TOP hang. Read notes/pal30.md section swap5994-qa fully, then QA.md. Result prbody/swap5994-qa. No PR, no comments.)
 WAIT-LIB(30.12 bold of the opening words comes from the source text of the book) 8524 bug
+perf30-joinB perf (30.12 TOP owner: speed, #8320 is merged. Read notes/round29.md perf29 rules + notes/pal30.md section perf30-joinB fully. Branch perf/reader-rebuilds-3012. Result prbody/perf30-joinB-fix. No PR.)
 idxmem8521 bug (30.12 hang #8521, allowed until 31.12. Read notes/pal30.md rules + section idxmem8521 fully. Branch fix/indexing-memory-8521. Result prbody/idxmem8521-fix. No PR, no comments.)
 sem5994 bug (30.12 hang, second stall of #5994. Read notes/pal30.md rules + section sem5994 fully. Result prbody/sem5994-fix. No PR, no comments.)
 min30 perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/pal30.md section min30 fully. Branch perf/minimised-3012. Result prbody/min30-fix. No PR.)
