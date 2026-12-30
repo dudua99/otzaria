@@ -17,6 +17,8 @@ import 'package:otzaria/library/models/library.dart';
 import 'package:otzaria/migration/database/line_content_codec.dart';
 import 'package:otzaria/models/books.dart';
 import 'package:otzaria/search/search_repository.dart';
+import 'package:otzaria/search/models/search_configuration.dart';
+import 'package:otzaria/search/models/search_engine_types.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/settings/engine/settings_state.dart';
 import 'package:otzaria/settings/engine/settings_repository.dart';
@@ -83,7 +85,7 @@ Future<void> main() async {
     final library = Library(categories: [shelf]);
     shelf.parent = library;
     for (final r in db.select(
-      'SELECT id, title, orderIndex FROM book ORDER BY orderIndex, id',
+      'SELECT id, title, id AS orderIndex FROM book ORDER BY id',
     )) {
       final b = TextBook(
         id: r['id'] as int,
@@ -118,7 +120,9 @@ Future<void> main() async {
       final only = env['A8440_ONLY'];
     final expectedN = <String, int>{};
       for (final (id, title) in _books) {
-        for (final (kind, query) in _queries) {
+        for (final (kind, query) in env['A8440_QUERY'] == null
+          ? _queries
+          : [('extreme', env['A8440_QUERY']!)]) {
           for (final simple in [true, false]) {
             for (final typing in [false, true]) {
               final name =
@@ -197,8 +201,14 @@ Future<void> main() async {
                           initialQuery: typing
                               ? query.substring(0, query.length - 1)
                               : query,
-                          initialSearchDistance: simple ? 0 : 2,
-                          searchRepository: const SearchRepository(),
+                          // the engine path for one word: a word option, as a user sets it
+                          initialSearchOptions: simple
+                              ? const {}
+                              : {
+                                  for (final w in [query, query.substring(0, query.length - 1)])
+                                    '${w}_0': const {'קידומות דקדוקיות': true},
+                                },
+                          searchRepository: _DirectRepository(),
                         ),
                       ),
                     ),
@@ -286,6 +296,35 @@ Future<void> main() async {
     skip: !engineReady,
     timeout: Timeout.none,
   );
+}
+
+/// The app's repository minus the gateway's holy-name rewrite, which turns the
+/// requests of this harness into empty ones (measured: 0 hits through the
+/// gateway, 27 for the same request on the engine operations), and with the
+/// root facet for a request without facets (no facet = no book in this
+/// harness's catalogue; the engine's answer for the book is the same).
+class _DirectRepository extends SearchRepository {
+  @override
+  Future<List<SearchResult>> searchTexts(SearchEngineRequest r) async {
+    if (r.facets.isEmpty) r = r.copyWith(facets: const ['/']);
+    final e = await SearchRepository.engineOperations();
+    return switch (r.searchMode) {
+      SearchMode.exact => e.searchExact(r),
+      SearchMode.advanced => e.searchAdvanced(r),
+      SearchMode.fuzzy => e.searchFuzzy(r),
+    };
+  }
+
+  @override
+  Future<SearchPageResult> searchTextsAndCount(SearchEngineRequest r) async {
+    if (r.facets.isEmpty) r = r.copyWith(facets: const ['/']);
+    final e = await SearchRepository.engineOperations();
+    return switch (r.searchMode) {
+      SearchMode.exact => e.searchAndCountExact(r),
+      SearchMode.advanced => e.searchAndCountAdvanced(r),
+      SearchMode.fuzzy => e.searchAndCountFuzzy(r),
+    };
+  }
 }
 
 TextBookLoaded _loaded(TextBook book, int openLine) => TextBookLoaded(
