@@ -16,3 +16,7 @@ done so far:
 - Windows probe: tmp/caret30-run1 @ a8081d42b, run 52861509281 (matrix before/after) -> results tmp/caret30-out-{after,before}-52861509281 (caret.tsv)
 next: read caret.tsv of both, related tests branch vs dev, merge-tree open PRs, BODY/VERDICT, delete tmp/caret30-* branches
 heartbeat: 2026-12-30T23:24:45Z
+- fix commit 3 baa38971f: runner files were ignored by .gitignore (run1 after failed at cmake). run2 52862696849 (after only) on tmp/caret30-run2; run1 before job still running.
+- tests test/core/windowing: branch 489 pass 2 skip, dev 480 pass 2 skip. merge-tree 37 open PRs: no new conflict. ui_lint: 0 new. bench 5000-line field: no measurable cost.
+next: read caret.tsv (tmp/caret30-out-before-52861509281, tmp/caret30-out-after-52862696849), write BODY/VERDICT, delete tmp/caret30-*
+heartbeat: 2026-12-30T23:36:57Z
