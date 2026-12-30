@@ -148,3 +148,6 @@ Check on real Windows (GitHub Actions in the fork, windows-2025, same method as 
 
 ## idxsize8533 — result
 Steady state is not larger (+1.4%). The growth = orphan segment files of the user index when it is reopened while merges of the closed writer still run; fixed in the engine's master (007abe70), not in v0.3.5 that dev pins. Waits for an engine release + pin by the maintainers. Files already orphaned are not deleted in master either. Our small branch fix/index-size-8533 deletes the three book-order files of the old index → needs QA.
+
+## perf30-new2
+Same job as perf29-new (notes/round29.md), for everything merged into dev since 29.12 12:00Z (`git log --since=2026-12-29T12:00Z --first-parent upstream/dev`): for every merge that touches lib/ — what it loads, listens to, rebuilds or writes, when, and whether anybody needs it at that moment. Measure 0.9.98.3-style user actions on the merge base before 29.12 against the newest dev (launch with 15 tabs, open a book, switch tabs, library panel, find-ref letter by letter, print screen): anything more than 10% slower or with more queries / rebuilds → find the merge, fix at the root without losing what it gave. Skip hunks of open PRs (perf/reader-rebuilds-3012b, #8518, #8525, #8535, #8536 are ours). One branch perf/new-3012, commit pairs, TABLE.tsv. Nothing found = say so with the numbers.
