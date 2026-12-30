@@ -1,0 +1,45 @@
+label=before sys(start)=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 flag=false
+app up=true
+books=8372
+off-step settings materialAppRebuilt=false
+off-step reading materialAppRebuilt=false
+off-step scroll materialAppRebuilt=false
+off-step scroll-back materialAppRebuilt=false
+off: MaterialApp rebuilds over 4 unrelated actions = 0
+scroll-cost off frames=160 build p50=1432us p90=2191us raster p50=1927us p90=2513us
+state off flag=false sys=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+shot off-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+shot off-settings 1028x751 top: #f6ede5:49% #fff8f4:35% #f3e6da:6%
+shot off-dialog 1028x751 top: #ddd7d3:51% #f3e6da:24% #d3c7bd:13%
+shot off-menu 1028x751 top: #fff8f4:75% #f3e6da:16% #201b13:2%
+shot off-search 1028x751 top: #f6ede5:56% #f3e6da:28% #ffdad6:5%
+set "High Contrast Black" ret=1 flag=true after 2870ms sys=202020/ffffff/75e9fc/a6a6a6/8ee3f0/263b50/202020/ffffff theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+toggle-survival: dialogStill=true scroll before=1800.0 after=1800.0
+state hc-HighContrastBlack flag=true sys=202020/ffffff/75e9fc/a6a6a6/8ee3f0/263b50/202020/ffffff theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+shot hc-HighContrastBlack-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+set "High Contrast White" ret=1 flag=true after 2085ms sys=fffaef/3d3d3d/1c5e75/676767/903909/fff5e3/fffaef/202020 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+state hc-HighContrastWhite flag=true sys=fffaef/3d3d3d/1c5e75/676767/903909/fff5e3/fffaef/202020 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+shot hc-HighContrastWhite-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+set "High Contrast #1" ret=1 flag=true after 2010ms sys=2d3236/ffffff/70ebde/a6a6a6/a1bfde/212d3b/2d3236/b6f6f0 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+state hc-HighContrast1 flag=true sys=2d3236/ffffff/70ebde/a6a6a6/a1bfde/212d3b/2d3236/b6f6f0 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+shot hc-HighContrast1-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+set "High Contrast #2" ret=1 flag=true after 2152ms sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+state hc-HighContrast2 flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+shot hc-HighContrast2-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+state nightsky flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+shot nightsky-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+shot nightsky-settings 1028x751 top: #f6ede5:49% #fff8f4:35% #f3e6da:6%
+shot nightsky-dialog 1028x751 top: #ddd7d3:51% #f3e6da:24% #d3c7bd:13%
+shot nightsky-menu 1028x751 top: #fff8f4:75% #f3e6da:16% #201b13:2%
+shot nightsky-search 1028x751 top: #f6ede5:56% #f3e6da:28% #ffdad6:5%
+scroll-cost nightsky frames=160 build p50=1459us p90=2259us raster p50=1921us p90=6806us
+yellow-on-black ret=1
+state yellow flag=true sys=000000/ffff00/00ffff/00c000/ffff00/000000/000000/ffff00 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+shot yellow-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+shot yellow-settings 1028x751 top: #f6ede5:49% #fff8f4:35% #f3e6da:6%
+shot yellow-dialog 1028x751 top: #ddd7d3:51% #f3e6da:24% #d3c7bd:13%
+shot yellow-menu 1028x751 top: #fff8f4:75% #f3e6da:16% #201b13:2%
+shot yellow-search 1028x751 top: #f6ede5:56% #f3e6da:28% #ffdad6:5%
+off again flag=false theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light scroll 1800.0->1800.0
+shot offagain-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+done

@@ -1,0 +1,140 @@
+Building Windows application...                                   669.8s
+√ Built build\windows\x64\runner\Profile\otzaria.exe
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:63752/umQ64kv8Wjg=/
+VMServiceFlutterDriver: Isolate found with number: 182994645554607
+VMServiceFlutterDriver: Isolate 182994645554607 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+00:00 +0: wincontrast qa
+WINC label=after sys(start)=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 flag=false
+Setting PdfrxEntryFunctions instance: Instance of '_CooperativePdfiumPreloadGate'
+VMServiceFlutterDriver: Connected to Flutter application.
+Pdfrx cache directory set to: C:\Users\RUNNER~1\AppData\Local\Temp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 1ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+WINC app up=true
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+⏱️ Transaction (books+categories): 346ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 42ms
+[BooksCache] Loaded 8372 books into shared cache
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 444ms
+WINC books=8372
+Library version from schema_meta: 44
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at D:\winc\data\databases\cache.db
+DEBUG: הוספת טאב חדש - בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📁 File does not exist
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_993f375cc9dcb26e83da919b0f2741c2d6f06931.json
+📄 JSON content: {"activeCommentators":["רש\"י על בראשית","רמב\"ן על בראשית"]}
+✅ Saved per-book settings for: o__2__בראשית
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC off-step settings materialAppRebuilt=false
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC off-step reading materialAppRebuilt=false
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC off-step scroll materialAppRebuilt=false
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC off-step scroll-back materialAppRebuilt=false
+WINC off: MaterialApp rebuilds over 4 unrelated actions = 0
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC scroll-cost off frames=160 build p50=1476us p90=2362us raster p50=1970us p90=2764us
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC state off flag=false sys=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light
+WINC shot off-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC shot off-settings 1028x751 top: #f6ede5:49% #fff8f4:35% #f3e6da:6%
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC shot off-dialog 1028x751 top: #ddd7d3:51% #f3e6da:24% #d3c7bd:13%
+WINC shot off-menu 1028x751 top: #fff8f4:75% #f3e6da:16% #201b13:2%
+DEBUG: הוספת טאב חדש - חיפוש
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching search.completed
+WINC shot off-search 1028x751 top: #f6ede5:56% #f3e6da:28% #ffdad6:5%
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC set "High Contrast Black" ret=1 flag=true after 2920ms sys=202020/ffffff/75e9fc/a6a6a6/8ee3f0/263b50/202020/ffffff theme: surface=ff202020 onSurface=ffffffff primary=ff75e9fc brightness=dark
+WINC toggle-survival: dialogStill=true scroll before=1800.0 after=1800.0
+WINC state hc-HighContrastBlack flag=true sys=202020/ffffff/75e9fc/a6a6a6/8ee3f0/263b50/202020/ffffff theme: surface=ff202020 onSurface=ffffffff primary=ff75e9fc brightness=dark
+WINC shot hc-HighContrastBlack-reader 1028x751 top: #202020:92% #ffffff:3% #c4c4c4:1%
+WINC set "High Contrast White" ret=1 flag=true after 2150ms sys=fffaef/3d3d3d/1c5e75/676767/903909/fff5e3/fffaef/202020 theme: surface=fffffaef onSurface=ff3d3d3d primary=ff1c5e75 brightness=light
+WINC state hc-HighContrastWhite flag=true sys=fffaef/3d3d3d/1c5e75/676767/903909/fff5e3/fffaef/202020 theme: surface=fffffaef onSurface=ff3d3d3d primary=ff1c5e75 brightness=light
+WINC shot hc-HighContrastWhite-reader 1028x751 top: #fffaef:91% #3d3d3d:3% #b4b1aa:1%
+WINC set "High Contrast #1" ret=1 flag=true after 2088ms sys=2d3236/ffffff/70ebde/a6a6a6/a1bfde/212d3b/2d3236/b6f6f0 theme: surface=ff2d3236 onSurface=ffffffff primary=ff70ebde brightness=dark
+WINC state hc-HighContrast1 flag=true sys=2d3236/ffffff/70ebde/a6a6a6/a1bfde/212d3b/2d3236/b6f6f0 theme: surface=ff2d3236 onSurface=ffffffff primary=ff70ebde brightness=dark
+WINC shot hc-HighContrast1-reader 1028x751 top: #2d3236:92% #ffffff:3% #c8c9ca:1%
+WINC set "High Contrast #2" ret=1 flag=true after 2137ms sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32 theme: surface=ff000000 onSurface=ffffffff primary=ff8080ff brightness=dark
+WINC state hc-HighContrast2 flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32 theme: surface=ff000000 onSurface=ffffffff primary=ff8080ff brightness=dark
+WINC shot hc-HighContrast2-reader 1028x751 top: #000000:92% #ffffff:3% #bcbcbc:1%
+WINC state nightsky flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32 theme: surface=ff000000 onSurface=ffffffff primary=ff8080ff brightness=dark
+WINC shot nightsky-reader 1028x751 top: #000000:92% #ffffff:3% #bcbcbc:1%
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC shot nightsky-settings 1028x751 top: #000000:91% #d6b4fd:3% #ffffff:2%
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC shot nightsky-dialog 1028x751 top: #000000:90% #1f1f1f:2% #dddddd:2%
+WINC shot nightsky-menu 1028x751 top: #000000:92% #ffffff:3% #bcbcbc:1%
+DEBUG: הוספת טאב חדש - חיפוש
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching search.completed
+WINC shot nightsky-search 1028x751 top: #000000:94% #121212:2% #d6b4fd:2%
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC scroll-cost nightsky frames=160 build p50=1422us p90=2203us raster p50=2005us p90=5963us
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC yellow-on-black ret=1
+WINC state yellow flag=true sys=000000/ffff00/00ffff/00c000/ffff00/000000/000000/ffff00 theme: surface=ff000000 onSurface=ffffff00 primary=ff00ffff brightness=dark
+WINC shot yellow-reader 1028x751 top: #000000:92% #ffff00:3% #bcbc00:1%
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC shot yellow-settings 1028x751 top: #000000:91% #ffff00:4% #121200:1%
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC shot yellow-dialog 1028x751 top: #000000:90% #1f1f1f:2% #dddd00:2%
+WINC shot yellow-menu 1028x751 top: #000000:92% #ffff00:3% #bcbc00:1%
+DEBUG: הוספת טאב חדש - חיפוש
+PluginRuntimeDispatcher: Dispatching navigation.changed
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching search.completed
+WINC shot yellow-search 1028x751 top: #000000:94% #ffff00:2% #121200:2%
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching navigation.changed
+WINC off again flag=false theme: surface=fffff8f4 onSurface=ff201b13 primary=ff805610 brightness=light scroll 1800.0->1800.0
+WINC shot offagain-reader 1028x751 top: #fff8f4:78% #f3e6da:13% #201b13:2%
+WINC done
+02:34 +1: (tearDownAll)
+Warning: integration_test plugin was not detected.
+
+If you're running the tests with `flutter drive`, please make sure your tests
+are in the `integration_test/` directory of your package and use
+`flutter test $path_to_test` to run it instead.
+
+If you're running the tests with Android instrumentation or XCTest, this means
+that you are not capturing test results properly! See the following link for
+how to set up the integration_test plugin:
+
+https://docs.flutter.dev/testing/integration-tests
+
+02:34 +2: All tests passed!
+All tests passed.
