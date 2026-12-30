@@ -27,17 +27,17 @@ import '../../test_helpers/memory_cache_provider.dart';
 const _pluginId = 'test.other-window';
 const _calendar = 'builtin.calendar';
 
-InstalledPlugin _plugin() => InstalledPlugin(
-  pluginId: _pluginId,
+InstalledPlugin _plugin([String id = _pluginId]) => InstalledPlugin(
+  pluginId: id,
   name: 'תוסף',
   version: '1.0.0',
-  installPath: '/plugins/$_pluginId',
+  installPath: '/plugins/$id',
   entrypointPath: 'index.html',
   enabled: true,
   pinned: false,
   manifest: PluginManifest.fromJson({
     'schemaVersion': 1,
-    'id': _pluginId,
+    'id': id,
     'name': 'תוסף',
     'version': '1.0.0',
     'entrypoint': 'index.html',
@@ -70,13 +70,16 @@ class _FailingCleanupInstaller extends PluginInstallerService {
   final PluginRegistryRepository repo;
 
   @override
-  Future<void> uninstallPlugin(
+  Future<bool> uninstallPlugin(
     String pluginId, {
-    Future<void> Function()? onDeleted,
+    InstalledPlugin? approved,
+    bool Function()? isStillApproved,
+    bool deleteCorrectionDrafts = false,
+    void Function()? onRemoved,
   }) async {
-    await repo.deletePlugin(pluginId);
-    await onDeleted?.call();
-    throw const FileSystemException('cleanup failed');
+    await repo.deletePlugin(approved ?? (await repo.getPlugin(pluginId))!);
+    onRemoved?.call();
+    throw const PluginRemovalUnfinished(FileSystemException('cleanup failed'));
   }
 }
 
@@ -177,6 +180,7 @@ void main() {
   Future<List<String>> windowBTabsAfter(
     Future<void> Function() act, {
     bool failingCleanupInA = false,
+    List<ToolTab> extraTabs = const [],
   }) async {
     await openWindows(failingCleanupInA: failingCleanupInA);
     final tabs = TabsBloc(repository: _TabsRepository());
@@ -185,9 +189,10 @@ void main() {
       ReplaceAllTabs([
         ToolTab(toolId: _calendar, title: 'לוח שנה'),
         ToolTab(toolId: _pluginId, title: 'תוסף', isPinned: true),
+        ...extraTabs,
       ], 0),
     );
-    await tabs.stream.firstWhere((s) => s.tabs.length == 2);
+    await tabs.stream.firstWhere((s) => s.tabs.length == 2 + extraTabs.length);
     final watcher = PluginTabClosureWatcher(
       tabs: tabs,
       plugins: windowB!,
@@ -213,7 +218,11 @@ void main() {
 
   test('הסרה בחלון א׳ סוגרת את הכרטיסייה שפתוחה רק בחלון ב׳', () async {
     final tabs = await windowBTabsAfter(() async {
-      windowA!.add(const UninstallPluginRequested(_pluginId));
+      windowA!.add(
+        UninstallPluginsRequested([
+          (await windowA!.repository.getPlugin(_pluginId))!,
+        ]),
+      );
       await windowA!.stream
           .firstWhere(
             (s) =>
@@ -222,6 +231,32 @@ void main() {
           )
           .timeout(const Duration(seconds: 10));
     });
+
+    expect(tabs, [_calendar]);
+  });
+
+  test('#8157: הסרה מרוכזת של שני תוספים באישור אחד בחלון א׳ סוגרת את '
+      'הכרטיסיות של שניהם בחלון ב׳', () async {
+    const second = 'test.other-window-2';
+    await PluginRegistryRepository(
+      database: database,
+    ).savePluginWithPermissions(_plugin(second), const {});
+    final tabs = await windowBTabsAfter(() async {
+      final repository = windowA!.repository;
+      windowA!.add(
+        UninstallPluginsRequested([
+          (await repository.getPlugin(_pluginId))!,
+          (await repository.getPlugin(second))!,
+        ], deleteCorrectionDrafts: true),
+      );
+      await windowA!.stream
+          .firstWhere(
+            (s) =>
+                s is PluginSystemLoaded &&
+                !s.plugins.any((p) => p.pluginId.startsWith(_pluginId)),
+          )
+          .timeout(const Duration(seconds: 10));
+    }, extraTabs: [ToolTab(toolId: second, title: 'תוסף 2')]);
 
     expect(tabs, [_calendar]);
   });
@@ -245,7 +280,11 @@ void main() {
   test('סקירת 25.12, סעיף 4: הסרה שמחקה את הרשומה ונכשלה בניקוי עדיין '
       'סוגרת את הכרטיסייה בחלון ב׳ ומרעננת את הרשימה בשני החלונות', () async {
     final tabs = await windowBTabsAfter(() async {
-      windowA!.add(const UninstallPluginRequested(_pluginId));
+      windowA!.add(
+        UninstallPluginsRequested([
+          (await windowA!.repository.getPlugin(_pluginId))!,
+        ]),
+      );
       await windowB!.stream
           .firstWhere(
             (s) =>
@@ -320,6 +359,12 @@ void main() {
     await disabledInB;
     await Future<void>.delayed(const Duration(milliseconds: 500));
 
-    expect(repositoryB!.reads, readsBefore + 1);
+    // #8157: כל שינוי במלאי מעורר בחלון ב׳ בדיקה שקוראת את הרשימה, ואחריה
+    // טעינה אחת. יותר מזה — טעינה כפולה.
+    final reads = repositoryB!.reads;
+    expect(reads, lessThanOrEqualTo(readsBefore + 2));
+    // ובלי לולאה: אחרי שהרשימה הוצגה אין עוד קריאות.
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    expect(repositoryB!.reads, reads);
   });
 }

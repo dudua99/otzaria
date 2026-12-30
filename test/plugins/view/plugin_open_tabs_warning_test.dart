@@ -280,7 +280,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // דיאלוג אחד בלבד: דיאלוג המחיקה.
-        expect(find.text('למחוק את התוסף סופית?'), findsOneWidget);
+        expect(find.text('למחוק את התוסף?'), findsOneWidget);
         expect(find.text('להשבית את התוסף?'), findsNothing);
         expect(
           find.textContaining(_deleteWarning),
@@ -293,6 +293,32 @@ void main() {
       },
     );
   }
+
+  // #8157 הוסיף הסרה מרוכזת של תוספים שאינם בשימוש, דרך אותו דיאלוג. גם בה
+  // הכרטיסיות הפתוחות נסגרות, ולכן גם בה האזהרה.
+  testWidgets('הסרה מרוכזת של תוספים שאינם בשימוש עם כרטיסיה פתוחה — '
+      'האזהרה בדיאלוג, והאישור מסיר רק אם עדיין אינו בשימוש', (tester) async {
+    final bloc = _RecordingPluginSystemBloc();
+    addTearDown(bloc.close);
+    await _pumpAction(
+      tester,
+      bloc,
+      (context) =>
+          showDeletePluginsDialog(context, [_plugin()], onlyIfUnused: true),
+      tabs: [_pluginTab()],
+    );
+
+    await tester.tap(find.text('הפעל פעולה'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining(_deleteWarning), findsOneWidget);
+    await tester.tap(find.text('מחק'));
+    await tester.pumpAndSettle();
+
+    final event = bloc.recorded.single as UninstallPluginsRequested;
+    expect(event.plugins.map((p) => p.pluginId), [_pluginId]);
+    expect(event.onlyIfUnused, isTrue);
+  });
 
   // #7883 סבב 2 (פער 4): הסרת תוסף פיתוח יחיד הייתה משגרת את הניתוק מיד, בלי
   // הזדמנות לבטל, גם כשיש לו כרטיסיות פתוחות שייסגרו.

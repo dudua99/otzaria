@@ -289,8 +289,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        (bloc.recorded.single as UninstallPluginRequested).pluginId,
-        _pluginId,
+        (bloc.recorded.single as UninstallPluginsRequested).plugins.map(
+          (p) => p.pluginId,
+        ),
+        [_pluginId],
       );
     });
   });
