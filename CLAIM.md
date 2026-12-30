@@ -15,3 +15,4 @@ wip: wip/fix-re8446b aa523dd6b (wip/fix-re8446 abandoned after a local reset)
 done so far: branch = 4 rebased commits + tests commit + adaptation commit; analyze/format/ui_lint clean; bulk-removal test fails without the journal write (3 failures), passes with it.
 running: test/plugins test/tools test/workspaces test/settings/panels test/settings/services on branch and on dev (/tmp/claude-0/s/run.sh), ~40 min.
 next: counts -> BODY.md/VERDICT.md, merge-tree vs open PRs, push branch fix/close-disabled-plugin-tabs-7883-v4, prbody/re8446-fix.
+heartbeat: 2026-12-30T15:52:59Z (loop)
