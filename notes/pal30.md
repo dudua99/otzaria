@@ -174,3 +174,7 @@ Result prbody/all8440-fix: VERDICT.md + TABLE.tsv + ANSWER.md = the comment for 
 ## swap5994 — closed
 PR #8525 was closed 30.12: measured on real Windows (prbody/fs0x0-fix), the engine drops 0x0 metrics (Shell::ValidateViewportMetrics), also when minimising from full screen. Minimising rebuilds nothing. Do not resubmit. The disposed bottom bar in the report of #5994 needs another explanation (a real change of width/height across the threshold).
 LESSON: a widget test that sets 0x0 by hand proves nothing about Windows. Measure the premise in the real app before a PR.
+
+## Y-PLONI 14:30Z — "זיהויי שווא / פספוס" (8481 8466 8459 8511) + 8507: answered 14:37Z
+- 8481: measured on all 8,068,680 lines of v44. 0 false positives. Two misses in the shared `AppFonts` rule (also in the book today): a font counts as supporting if it maps ANY taam (34 of 88 Hebrew Windows faces lack only U+05A2; 368 lines in 14 books), and meteg / sof pasuq / paseq (missing in Rubik) are not in the pattern (41,855 / 1,776 / 42 lines without taamim). Asked whether to open a separate PR → WAIT-MAINT, no code before an answer.
+- 8507: link-target reports always go to Otzaria by contract, also for Sefaria books. Asked whether to open an issue → WAIT-MAINT.
