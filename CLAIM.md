@@ -10,3 +10,5 @@ progress 2026-12-30T00:59:32Z: smoke OK (profile, dev bcaafd11b): launch rss 107
 running: full run CYCLES=20 WAIT_MIN=5 -> /tmp/w/mem_full (same flutter drive command). wip/fix-perf30-mem has the probe.
 next: analyze heap.jsonl (isolate heaps, classes that stay, growth per cycle), retaining paths
 heartbeat: 2026-12-30T01:14:34Z (loop)
+progress 2026-12-30T01:27:13Z: full run done (wip b928b0559b114939affa582adc298ca0fe9af193): Dart heap flat over 20 cycles (-0.17 MB/cycle), RSS +24.5 MB/cycle, plateau ~cycle 14; malloc_trim frees 142 MB after closing 17 tabs, only 52 MB at cycle 16. Running variants pdf/shape/text (bash /tmp/w/variants.sh, VARIANT dart-define).
+next: attribute native growth to a tab kind, write prbody/perf30-mem-fix with TABLE.tsv
