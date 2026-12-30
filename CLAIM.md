@@ -24,3 +24,4 @@ update 2026-12-30T15:32:13Z
 - local branch rebuilt: 3abfec60b (test, now incl. white_selected_test) + bc8132f83 (fix), same lib as e43c5ea7c
 - suites still running (branch/dev), both have the same 2 root-permission failures so far
 next: finish suites, rerun test/settings on branch (files swapped briefly during run), push fix/segmented-label-word-break-8493b, prbody/seg8506-fix
+heartbeat: 2026-12-30T15:35:05Z suites still running
