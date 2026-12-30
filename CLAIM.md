@@ -11,3 +11,9 @@ done so far:
 - tight padding: at 318 panel (control 286, seg 71.5) normal leaves 47.5 < 48.8 'קטגוריה', tight 55.5 -> one row
 - joined rows via _JoinedRows; segmented_control_test 16/16, panel narrow test 20/20
 next: related suites branch vs dev, goldens, ui_lint, merge-tree, real shots (SHOTS.md), BODY/VERDICT
+
+update 2026-12-30T15:13:12Z
+- tests + fix pushed to wip/fix-seg8506 e43c5ea7c; ui_lint no new; analyze/format clean; merge-tree: only #8506 itself conflicts (this branch replaces it)
+- running: related suites branch vs dev (/tmp dirs list: test/widgets settings text_book design_system goldens search reports tools/calendar theme personal_notes attached_libraries navigation)
+- running: real shots BEFORE (dev 283ae3762) with harness integration_test/shots_seg8506_test.dart (local; based on prbody/heads8496-shots harness; opens ברכות page shape, gear key reader-page-shape-settings, scope tile, drag ResizableDragHandle to ~260)
+next: AFTER shots, push qa-shots/seg8506-real, BODY/VERDICT
