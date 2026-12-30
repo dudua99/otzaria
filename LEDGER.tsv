@@ -1,0 +1,868 @@
+site	pattern	dynamic	fuzz_growth	fuzz_ms_1.5k/6k	fuzz_input	real_ms_per_1MB	real_longest_line_ms	name	file_uses_isolate	uses
+lib/android_update/repository/android_release_repository.dart:10	^[0-9a-f]{64}$					0.0	0.0	_sha256Pattern		218:if (value is! String || !_sha256Pattern.hasMatch(value)) {
+lib/android_update/repository/android_release_repository.dart:110	^v					0.0	0.0			110:inline:tag: tag, displayVersion: tag.replaceFirst(RegExp(r'^v'), ''), downloadUri: url,
+lib/android_update/repository/android_release_repository.dart:122	^v					0.0	0.0			122:inline:tag: tag, displayVersion: tag.replaceFirst(RegExp(r'^v'), ''), downloadUri: url,
+lib/android_update/repository/android_release_repository.dart:158	^v?(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?(?:\+(\d+))?$					0.0	0.0	match		161:if (match == null) return null; | 162:final parts = [for (var i = 1; i <= 4; i++) int.tryParse(match[i] ?? '0')];
+lib/android_update/repository/android_update_repository.dart:125	^[0-9a-f]{64}$					0.0	0.0			125:inline:release.size > maxAndroidApkBytes || !RegExp(r'^[0-9a-f]{64}$').hasMatch(release.sha256)) { throw const AndroidUpdateException(AndroidUpdateFailure.in
+lib/app_report/repository/error_log_blocks.dart:186	^===\s+(.*?)\s+(\S+)\s+===\s*$					0.0	0.0	_blockHeader		207:final header = _blockHeader.firstMatch(line);
+lib/app_report/services/android_anr_source.dart:227	^\s*at\s+([\w$.<>-]+)\(					0.0	0.0	_javaFrame		258:final java = _javaFrame.firstMatch(line);
+lib/app_report/services/android_anr_source.dart:228	^\s*native:\s+#\d+\s+pc\s+(?:0x)?([0-9a-fA-F]+)\s+(\S+)(.*)$					0.0	0.0	_nativeFrame		267:final native = _nativeFrame.firstMatch(line);
+lib/app_report/services/android_anr_source.dart:231	\(([^()]*(?:\([^()]*\)[^()]*)*)\)					12.6	2.1	_parenGroup		273:for (final group in _parenGroup.allMatches(native.group(3)!)) {
+lib/app_report/services/android_anr_source.dart:269	^0+(?=.)					0.0	0.0			269:inline:if (native == null) return null; final pc = native.group(1)!.replaceFirst(RegExp(r'^0+(?=.)'), ''); final path = native.group(2)!;
+lib/app_report/services/android_anr_source.dart:271	[/!]					1.7	0.1			271:inline:final path = native.group(2)!; final lib = path.split(RegExp(r'[/!]')).last; String? symbol;
+lib/app_report/services/android_anr_source.dart:281	\+\d+$					12.1	1.3			281:inline:// ההיסט בתוך הפונקציה משתנה בין גרסאות; שם הפונקציה יציב. symbol = inner.replaceFirst(RegExp(r'\+\d+$'), ''); break;
+lib/app_report/services/app_report_image_sources.dart:147	[\\/]					2.5	0.2			147:inline:: await _readBounded(File(path).openRead()), fileName: path.split(RegExp(r'[\\/]')).last, mimeType: mimeType,
+lib/app_report/services/input_focus_diagnostics.dart:112	^(_|Raw|Default|Unmanaged|Undo|Inherited)|<|(Scope|Region|Detector|Boundary|Listener|Builder|Notification|Transition|Provider)$					25.6	2.5	_plumbingName		117:_plumbingName.hasMatch(name) || _genericWidgets.contains(name);
+lib/app_report/services/minidump_signature.dart:86	[\\/]					2.6	0.3			86:inline:]); final basename = path.split(RegExp(r'[\\/]')).last; return '$basename+0x${(address - base).toRadixString(16)}';
+lib/app_report/services/system_exit_evidence.dart:165	<EventID[^>]*>(\d+)</EventID>					0.3	0.1	_idPattern	isolate-file	172:final id = int.tryParse(_idPattern.firstMatch(xml)?.group(1) ?? '');
+lib/app_report/services/system_exit_evidence.dart:166	SystemTime=['"]([^'"]+)['"]					0.7	0.1	_timePattern	isolate-file	174:_timePattern.firstMatch(xml)?.group(1) ?? '',
+lib/app_report/services/system_exit_evidence.dart:167	<Data(?:\s+Name=['"]([^'"]*)['"])?\s*(?:/>|>([^<]*)</Data>)					0.4	0.1	_dataPattern	isolate-file	179:for (final match in _dataPattern.allMatches(xml)) {
+lib/app_report/services/system_exit_evidence.dart:245	^[A-Za-z \-]{1,60}$					0.0	0.0	safeType	isolate-file	256:if (safeType != null) 'Hang type: $safeType',
+lib/app_report/services/system_exit_evidence.dart:272	^[0-9a-f]{1,16}$					0.0	0.0		isolate-file	272:inline:final digits = value.toLowerCase().replaceFirst('0x', ''); return RegExp(r'^[0-9a-f]{1,16}$').hasMatch(digits) ? int.tryParse(digits, radix: 16)
+lib/app_report/services/system_exit_evidence.dart:286	[\\/]					2.5	0.3		isolate-file	286:inline:if (value == null) return null; final name = value.split(RegExp(r'[\\/]')).last; return RegExp(r'^[\w.\-]{1,100}$').hasMatch(name) ? name : null;
+lib/app_report/services/system_exit_evidence.dart:287	^[\w.\-]{1,100}$					0.0	0.0		isolate-file	287:inline:final name = value.split(RegExp(r'[\\/]')).last; return RegExp(r'^[\w.\-]{1,100}$').hasMatch(name) ? name : null; }
+lib/app_report/services/system_exit_evidence.dart:291	^[\d.]{1,40}$					0.0	0.0		isolate-file	291:inline:static String? _safeVersion(String? value) => value != null && RegExp(r'^[\d.]{1,40}$').hasMatch(value) ? value : null; 
+lib/app_report/services/system_exit_evidence.dart:365	Killed process $pid \($comm\)	interp						killed	isolate-file	371:if (!killed.hasMatch(line) && !oomKill.hasMatch(line)) continue;
+lib/app_report/services/system_exit_evidence.dart:366	oom-kill:.*[,:]task=$comm,pid=$pid,	interp						oomKill	isolate-file	371:if (!killed.hasMatch(line) && !oomKill.hasMatch(line)) continue;
+lib/app_report/services/system_exit_evidence.dart:381	$name:(\d+)kB	interp							isolate-file	381:inline:String? kb(String name) => RegExp('$name:(\\d+)kB').firstMatch(line)?.group(1); anonRss ??= kb('anon-rss');
+lib/app_report/view/app_report_result_snack.dart:18	\{([^}]+)\}		ratio=16.3	11.7ms/190.8ms	""+".{"*n	12.3	1.2			18:inline:? source.replaceAllMapped( RegExp(r'\{([^}]+)\}'), (m) => '${args?[m[1]] ?? m[0]}',
+lib/attached_libraries/external_link_work_status.dart:12	\B(?=(\d{3})+(?!\d))		ratio=16.8	31.1ms/523.1ms	""+"1"*n	62.9	6.7			12:inline:String formatLinkCount(int value) => value.toString().replaceAllMapped( RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',',
+lib/attached_libraries/models/attached_update_manifest.dart:332	^[0-9a-f]{64}$					0.0	0.0	_hex64		336:if (value is! String || !_hex64.hasMatch(value)) {
+lib/attached_libraries/repository/attached_library_probe.dart:188	['"״׳’”“`]					4.4	7.4		isolate-file	188:inline:name == 'ספרים אישיים' || name.replaceAll(RegExp('''['"״׳’”“`]'''), '').trim().isEmpty) { return null;
+lib/attached_libraries/repository/attached_library_probe.dart:194	[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]					16.6	1.7	_invisibleChars	isolate-file	182:final name = _nonEmpty(raw?.replaceAll(_invisibleChars, ''));
+lib/attached_libraries/repository/attached_library_probe.dart:221	\p{M}					150.7	15.7		isolate-file	221:inline:.toLowerCase() .replaceAll(RegExp(r'\p{M}', unicode: true), '') .replaceAll(RegExp(r'[^\p{L}\p{N}._-]+', unicode: true), '-')
+lib/attached_libraries/repository/attached_library_probe.dart:222	[^\p{L}\p{N}._-]+					369.3	39.0		isolate-file	222:inline:.replaceAll(RegExp(r'\p{M}', unicode: true), '') .replaceAll(RegExp(r'[^\p{L}\p{N}._-]+', unicode: true), '-') .replaceAll(RegExp('-{2,}'), '-')
+lib/attached_libraries/repository/attached_library_probe.dart:223	-{2,}					23.5	2.5		isolate-file	223:inline:.replaceAll(RegExp(r'[^\p{L}\p{N}._-]+', unicode: true), '-') .replaceAll(RegExp('-{2,}'), '-') .replaceAll(RegExp(r'^[-.]+|[-.]+$'), '');
+lib/attached_libraries/repository/attached_library_probe.dart:224	^[-.]+|[-.]+$					29.8	3.2		isolate-file	224:inline:.replaceAll(RegExp('-{2,}'), '-') .replaceAll(RegExp(r'^[-.]+|[-.]+$'), ''); if (slug.runes.length > 64) {
+lib/attached_libraries/repository/update/attached_library_update_service.dart:615	^${RegExp.escape(slug)}-(\d+)(?:-from\d+)?\.download$	interp						kept	isolate-file	116:/// Free-space headroom kept on each volume beyond the artifact itself. | 623:final savedVersion = kept.firstMatch(p.basename(entity.path))?[1];
+lib/attached_libraries/repository/update/attached_update_host_policy.dart:65	^(xn--[a-z0-9-]+|[a-z]{2,63})$					0.0	0.0			65:inline:if (labels.length < 2 || !RegExp(r'^(xn--[a-z0-9-]+|[a-z]{2,63})$').hasMatch(labels.last)) { throw const AttachedUpdateHostRejected('not a public host
+lib/attached_libraries/repository/update/official_offline_package.dart:32	\.(part-\d{3,}|manifest\.json)$					0.5	0.1	_suffix	isolate-file	37:p.basename(path).replaceFirst(_suffix, '');
+lib/attached_libraries/utils/attached_file_path.dart:16	^[A-Za-z]:					0.0	0.0			16:inline:p.posix.isAbsolute(unified) || RegExp(r'^[A-Za-z]:').hasMatch(unified) || unified.contains('\u0000')) {
+lib/attached_libraries/utils/attached_file_path.dart:23	^[. ]+$					0.0	0.0			23:inline:if (unified.contains(':') || segments.any((s) => s != '.' && RegExp(r'^[. ]+$').hasMatch(s))) { return null;
+lib/book_common/range_edit/text_range_edit.dart:67	\S+					34.6	3.7			67:inline:return [ for (final match in RegExp(r'\S+').allMatches(paragraph(index))) (start: match.start, end: match.end),
+lib/book_common/selection/commentary_copy_guard.dart:97	\s+					45.0	4.6			97:inline: String _compact(String text) => text.replaceAll(RegExp(r'\s+'), ''); 
+lib/book_common/selection/selected_text_restore.dart:15	<br\s*/?>					1.0	0.1			15:inline:final withBreakGaps = processed.replaceAll( RegExp(r'<br\s*/?>', caseSensitive: false), ' ',
+lib/book_common/selection/selected_text_restore.dart:19	\s+					44.3	4.6			19:inline:final stripped = TextRendererService.stripHtml(withBreakGaps); return stripped.replaceAll(RegExp(r'\s+'), ' ').trim(); }
+lib/book_common/selection/selected_text_restore.dart:38	(<b class="section-marker">)([^<]*)(</b>)					1.2	0.1	_structuralMarkerElement		111:structuralMarkerPattern ?? _structuralMarkerElement,
+lib/book_common/selection/selected_text_restore.dart:41	(<(a|span) class="link-anchor [^>]*>)([^<]*)(</\2>)					1.1	0.1	_anchorMarkerElement		107:_anchorMarkerElement,
+lib/book_common/utils/commentator_name_matching.dart:83	 (?:חלק|כרך) \S+$					2.7	0.3	_volumeSuffix		48:final volume = _volumeSuffix.firstMatch(title);
+lib/book_common/utils/commentator_name_matching.dart:130	\s+					44.0	4.9			130:inline:List<String> _splitWords(String value) => value.split(RegExp(r'\s+')).where((word) => word.isNotEmpty).toList(); 
+lib/book_common/utils/link_anchor_markers.dart:42	^\s*(?:\((?<p>[א-ת"׳״]{1,5})\)|\[(?<b>[א-ת"׳״]{1,5})\]|\{(?<c>[א-ת"׳״]{1,5})\}|(?<r>[א-ת"׳״]{1,5})\))(?=\s|$)					0.0	0.0	_leadingMarker		54:final match = _leadingMarker.firstMatch(stripHtmlIfNeeded(content));
+lib/book_common/utils/link_anchor_markers.dart:93	["׳״]					2.6	0.5			93:inline:String? _ordinal(String text) { final letters = text.trim().replaceAll(RegExp(r'["׳״]'), ''); return RegExp(r'^[א-ת]{1,4}$').hasMatch(letters) ? lette
+lib/book_common/utils/link_anchor_markers.dart:94	^[א-ת]{1,4}$					0.0	0.0			94:inline:final letters = text.trim().replaceAll(RegExp(r'["׳״]'), ''); return RegExp(r'^[א-ת]{1,4}$').hasMatch(letters) ? letters : null; }
+lib/book_common/utils/link_anchor_markers.dart:485						101.8	10.4	empty		488:empty.matchAsPrefix(rawLine, chars.rawStart(offset))!,
+lib/book_common/utils/link_anchor_markers.dart:508	<sup\b[^>]*\sclass\s*=\s*"\s*(?:[^\s">]+\s+)*footnote-marker(?:\s+[^\s">]+)*\s*"[^>]*>.*?</sup>|<a\b[^>]*\sclass\s*=\s*"book-note-marker"[^>]*>.*?</a>		ratio=16.8	6.3ms/106.4ms	"<sup"+"a<"*n	1.5	0.1	_noteMarkerRegExp		431:? (noteMarkers ??= _noteMarkerRegExp
+lib/book_common/utils/link_anchor_markers.dart:1078	&(?:nbsp|ensp|emsp|thinsp|#160|#x[aA]0|#32|#x20);					1.0	0.1	_spaceEntity		1067:return _spaceEntity.matchAsPrefix(rawLine, rawIndex) != null;
+lib/book_common/utils/link_anchor_regions.dart:28	(<b data-otzaria-tur-seif="true">)(\[[^\]]+\])(</b>)					1.3	0.1	_sectionMarker		75:structuralMarkerPattern: _sectionMarker, | 118:for (final match in _sectionMarker.allMatches(rawLine)) {
+lib/book_common/utils/link_anchor_regions.dart:32	\s+					44.1	4.4	_whitespace		83:selectedText: selection!.text.replaceAll(_whitespace, ' ').trim(),
+lib/book_common/view/book_source_dialog.dart:29	[-_\s]					30.3	3.2	_sourceNormalizationRegex		129:_sourceNormalizationRegex, | 155:_sourceNormalizationRegex,
+lib/book_common/view/book_source_dialog.dart:599	^\d{4}$					0.0	0.0	_yearOnly		609:if (!_yearOnly.hasMatch(value)) return value;
+lib/book_common/view/book_source_dialog.dart:620	[\s.,;:!?\-–—"'״׳“”‘’()]					32.8	4.6	_descriptionNoise		645:final wanted = lead.replaceAll(_descriptionNoise, ''); | 650:if (_descriptionNoise.hasMatch(full[i])) continue;
+lib/book_common/view/book_source_dialog.dart:622	["'״׳“”‘’]					3.5	0.5	_descriptionQuotes		656:full.substring(i + 1, end).replaceAll(_descriptionQuotes, '"') == | 657:suffix.replaceAll(_descriptionQuotes, '"')
+lib/book_common/view/book_source_dialog.dart:639	^[\s.,;:\-–—]+					0.0	0.0			639:inline:.substring(leadEnd) .replaceFirst(RegExp(r'^[\s.,;:\-–—]+'), ''); return (lead: lead, rest: rest);
+lib/book_common/view/book_source_dialog.dart:669	\([^()]*\)|\[[^\[\]]*\]					2.7	0.4	_parenthetical		680:for (final match in _parenthetical.allMatches(text)) {
+lib/book_protection/utils/banner_title.dart:4	\[([^\]\n]*)\]\(([^)\n]*)\)		ratio=17.4	9.6ms/166.4ms	""+".["*n	12.6	1.3	_bannerLinkTarget		11:_bannerLinkTarget,
+lib/core/app_paths.dart:162	\.exe$					0.0	0.0			162:inline:.basename(_resolvedExecutable) .replaceAll(RegExp(r'\.exe$', caseSensitive: false), ''); if (!isPortable) return exeName;
+lib/core/diagnostics/app_context_snapshot.dart:213	\s+					44.9	4.6			213:inline:final trimmed = text.trim(); return trimmed.isEmpty ? 0 : trimmed.split(RegExp(r'\s+')).length; }
+lib/core/diagnostics/developer_diagnostics.dart:37	^(--|/)					0.0	0.0			37:inline:.toLowerCase() .replaceFirst(RegExp(r'^(--|/)'), '') .replaceAll('_', '-');
+lib/core/diagnostics/memory_info.dart:31	^$key:\s+(\d+)\s+kB	interp						match		35:return match == null ? null : int.parse(match.group(1)!);
+lib/core/diagnostics/process_tree_sampler.dart:312	^[A-Za-z0-9_.\[\]]{1,100}$					0.0	0.0		isolate-file	312:inline:stage is String && RegExp(r'^[A-Za-z0-9_.\[\]]{1,100}$').hasMatch(stage) ? stage
+lib/core/diagnostics/process_tree_sampler.dart:515	^RssAnon:\s+(\d+)\s+kB					0.3	0.1	match	isolate-file	519:return match == null ? null : int.parse(match.group(1)!) * 1024;
+lib/core/diagnostics/smart_text_render_stats.dart:134	<(/?)([a-zA-Z][a-zA-Z0-9]*)([^>]*)>		ratio=16.6	8.9ms/148.1ms	"<"+"<A"*n	13.2	1.3	_tagRegex		185:for (final match in _tagRegex.allMatches(html)) {
+lib/core/diagnostics/smart_text_render_stats.dart:137	(^|\s)(id|name)\s*=					3.6	0.4	_idRegex		192:if (_idRegex.hasMatch(attributes)) {
+lib/core/external_uri_router.dart:636	^[A-Za-z0-9_-]{1,64}$					0.0	0.0	_requestIdPattern		642:if (requestId != null && !_requestIdPattern.hasMatch(requestId)) { | 663:requestId: requestId != null && _requestIdPattern.hasMatch(requestId)
+lib/core/external_uri_router.dart:698	^[A-Za-z]:					0.0	0.0			698:inline:if (pathContext.style == p.Style.windows && !RegExp(r'^[A-Za-z]:').hasMatch(path)) { return 'path has no drive letter';
+lib/core/info/error_log_reader.dart:111	^===\s+(.*?)\s+(\S+)\s+===\s*$					0.0	0.0	_blockHeader	isolate-file	213:final header = _blockHeader.firstMatch(line);
+lib/core/info/error_log_reader.dart:112	^(\S+)\s+\|\s+(.*)$					0.0	0.0	_shutdownLine	isolate-file	236:final match = _shutdownLine.firstMatch(line.trim());
+lib/core/info/os_version.dart:27	Build (\d+)					1.4	0.1	build		28:if ((int.tryParse(build ?? '') ?? 0) < 22000) return version; | 54:// Dart מספק ב-Windows מהדורה ו-build; שם המוצר מהתוסף עלול לאבד את תיקון Windows 11. | 99:if (text(details['display']) case final String build) 'build $build', | 104:// osRelease is ProcessInfo.operatingSystemVersionString (product + build),
+lib/core/info/system_account_info.dart:132	\s+					43.2	5.0		isolate-file	132:inline:.toLowerCase() .split(RegExp(r'\s+')) .toSet();
+lib/core/info/view/app_info_dialog.dart:389	[\\/]					2.6	0.2	_separator		399:.split(_separator)
+lib/core/portable_host_shortcut.dart:115	[\\/]+$					25.3	2.7			115:inline:String strip(String path) => path.replaceAll(RegExp(r'[\\/]+$'), '').toLowerCase(); return strip(a) == strip(b);
+lib/core/portable_host_shortcut.dart:148	\r?\n					24.1	2.6			148:inline:final values = <String, String>{}; for (final line in text.split(RegExp(r'\r?\n'))) { final eq = line.indexOf('=');
+lib/core/ui_snack.dart:361	(?<![A-Za-z0-9+.-])(?:$_urlStart[^\s<>"\u2066-\u2069]*[^\s<>",،.\u2066-\u2069]|(?:(?:[A-Za-z]\.){2,}|(?:Mr|Mrs|Ms|Dr|Prof)\.)(?![A-Za-z]))|((?<!\p{Nd})[,،]|[,،](?!\p{Nd})|(?<!\.)\.["')\]}»”’״׳\u200e\u200f\u202c\u2069]*\s)	interp						_innerPunctuation		329:final hasInnerPunctuation = _innerPunctuation
+lib/core/ui_snack.dart:372	[\s\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]					30.7	4.2	_referenceBoundary		389:final start = text.lastIndexOf(_referenceBoundary) + 1;
+lib/core/ui_snack.dart:375	^["'(\[{«“‘]+					0.0	0.0	_openingQuotes		390:final token = text.substring(start).replaceFirst(_openingQuotes, '');
+lib/core/ui_snack.dart:376	^(?:$_urlStart\S*|(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}(?::\d+)?|(?:[A-Za-z]:|~|\.{1,2})?[\\/]\S*|[^\\/]+[\\/]\S*\.[A-Za-z][A-Za-z0-9_-]*\.?)$	interp						_terminalReference		392:return _terminalReference.hasMatch(token) ||
+lib/core/ui_snack.dart:385	\.[A-Za-z][A-Za-z0-9_-]*$					12.5	1.3	_fileExtension		393:(_fileExtension.hasMatch(token) &&
+lib/core/ui_snack.dart:386	[\\/]					2.6	0.3	_pathSeparator		394:text.indexOf(_pathSeparator, text.lastIndexOf('\n') + 1) >= 0);
+lib/core/user_state/user_state_database.dart:304	^SqliteException\((\d+)\)					0.0	0.0	match	isolate-file	305:code = int.tryParse(match?.group(1) ?? '');
+lib/data/data_providers/database_library_provider.dart:5077	['"״׳’”“`]					5.3	0.7	_mergeTitleQuotes	isolate-file	5080:title.replaceAll(_mergeTitleQuotes, '').trim();
+lib/data/data_providers/db_read_worker.dart:1312	SqliteException\((\d+)\)					0.4	0.1	match	isolate-file	
+lib/data/data_providers/file_system_data_provider.dart:268	^(?:hebrewbooks_org_)?(\d+)\.pdf$					0.0	0.0	_hebrewBookFileNamePattern	isolate-file	282:_hebrewBookFileNamePattern.firstMatch(name)?.group(1) ?? '', | 297:final match = _hebrewBookFileNamePattern.firstMatch(name);
+lib/data/data_providers/file_system_data_provider.dart:690	[/,]					1.8	0.4		isolate-file	690:inline:.replaceAll('\\', '/') .split(RegExp(r'[/,]')) .map((segment) => segment.trim())
+lib/data/data_providers/file_system_data_provider.dart:737	["'׳״]					4.6	0.6		isolate-file	737:inline:static String _normalizeTanachSegment(String segment) { return segment.replaceAll(RegExp(r'''["'׳״]'''), ''); }
+lib/empty_library/bloc/empty_library_bloc.dart:2444	/releases/download/([^/]+)/					0.2	0.1		isolate-file	2444:inline:static String? releaseTagFromUrl(String urlPath) { return RegExp(r'/releases/download/([^/]+)/').firstMatch(urlPath)?.group(1); }
+lib/empty_library/bloc/empty_library_bloc.dart:2474	<title[^>]*>([^<]{0,120})					0.7	0.1	title	isolate-file	99:void Function(String title, Object error, StackTrace stackTrace)? logError, | 156:final void Function(String title, Object error, StackTrace stackTrace)? | 159:void _logError(String title, Object error, StackTrace st) { | 162:override(title, error, st);
+lib/empty_library/bloc/empty_library_bloc.dart:2537	^sha256:[0-9a-fA-F]{64}$					0.0	0.0		isolate-file	2537:inline:if (digest is String && RegExp(r'^sha256:[0-9a-fA-F]{64}$').hasMatch(digest)) { hashesByName[name] = digest.substring('sha256:'.length).toLowerCase();
+lib/empty_library/services/android_storage_service.dart:98	^/storage/([^/]+)/					0.0	0.0	volume		102:if (volume == null || volume == 'emulated' || volume == 'self') { | 117:fsTypeAt('/mnt/media_rw/$volume') ?? fsTypeAt('/storage/$volume');
+lib/empty_library/services/android_storage_service.dart:136	\s+		ratio=261.4	0.0ms/13.1ms	""+"a֑"*n	44.3	4.6			136:inline:if (lines.length < 2) return -1; final parts = lines.last.trim().split(RegExp(r'\s+')); if (parts.length < 4) return -1;
+lib/empty_library/services/library_package/library_package.dart:101	^otzaria-(\d[0-9A-Za-z.+_]*(?:-[0-9A-Za-z.+_]+)*?)-(library|library-index)\.tar\.zst(\.part-(\d{3,})|\.manifest\.json)?$					0.0	0.0	_assetName		177:final match = _assetName.firstMatch(entry.name);
+lib/empty_library/services/library_package/library_package.dart:105	^[0-9a-f]{64}$					0.0	0.0	_sha256		287:!_sha256.hasMatch(json['sha256'] as String) || | 313:!_sha256.hasMatch(part['sha256'] as String)) {
+lib/empty_library/services/library_package/library_package.dart:336	[.+_-]					1.9	0.5			336:inline:int compareReleaseVersions(String a, String b) { final pa = a.split(RegExp(r'[.+_-]')); final pb = b.split(RegExp(r'[.+_-]'));
+lib/empty_library/services/library_package/library_package.dart:337	[.+_-]					1.9	0.3			337:inline:final pa = a.split(RegExp(r'[.+_-]')); final pb = b.split(RegExp(r'[.+_-]')); for (var i = 0; i < pa.length && i < pb.length; i++) {
+lib/empty_library/services/library_package/library_source.dart:134	^$kAndroidFullBundlePrefix-part[0-9]+	interp						_volumeFolderName		143:.any(_volumeFolderName.hasMatch);
+lib/empty_library/services/library_package/library_source.dart:140	[\\/]					2.6	0.3			140:inline:final singleVolume = folder.displayName .split(RegExp(r'[\\/]')) .reversed
+lib/empty_library/services/library_space_estimate.dart:289	^/(data|storage/emulated|storage/self|sdcard)(/|$)					0.0	0.0	_androidInternalPath		301:return _androidInternalPath.hasMatch(path) ? 'android-internal' : volumeId; | 313:return _androidInternalPath.hasMatch(libraryPath)
+lib/external_catalog/repository/external_catalog_repository.dart:1111	^[0-9a-f]{64}$					0.0	0.0		isolate-file	1111:inline:final value = digest.substring(7).toLowerCase(); if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(value)) { throw const FormatException('Invalid catalog SHA-25
+lib/external_catalog/repository/external_catalog_repository.dart:1152	(\d+)					33.0	3.2	match	isolate-file	1153:if (match == null) { | 1156:return int.tryParse(match.group(1)!);
+lib/external_catalog/repository/external_catalog_repository.dart:1297	^bytes (\d+)-					0.0	0.0		isolate-file	1297:inline:? int.tryParse( RegExp(r'^bytes (\d+)-').firstMatch(range)?.group(1) ?? '', ) ??
+lib/find_ref/repository/find_ref_repository.dart:234	[-–־]					1.3	0.1	_rangeDash	isolate-file	4393:final dash = rawQuery.indexOf(_rangeDash);
+lib/find_ref/repository/find_ref_repository.dart:4150	["'״׳]					3.5	0.6		isolate-file	4150:inline:rest.length >= 2 && section.single.replaceAll(RegExp('["\'״׳]'), '') == rest.map((word) => word[0]).join()) {
+lib/history/bloc/history_bloc.dart:483	^SqliteException\((\d+)\)					0.0	0.0		isolate-file	483:inline:? int.tryParse( RegExp(r'^SqliteException\((\d+)\)') .firstMatch('$error')
+lib/library/hidden/hidden_books_import.dart:103	^"|"$					14.1	1.4			103:inline:final cell = line.split(',').first; return cell.trim().replaceAll(RegExp(r'^"|"$'), ''); }),
+lib/library/hidden/hidden_books_import.dart:108	^\s*"((?:[^"]|"")*)"\s*(?:,|$)					0.0	0.0	_quotedCsvCell		100:final quoted = _quotedCsvCell.firstMatch(line);
+lib/library/models/library.dart:331	\s+					43.4	4.6	_whitespaceRun		338:.replaceAll(_whitespaceRun, ' ')
+lib/library/services/hebrew_books_tree_merge.dart:86	['"״׳’”“`]					5.2	0.8	_quotes		88:String _titleKey(String title) => title.replaceAll(_quotes, '').trim();
+lib/library_update/bloc/library_update_bloc.dart:804	/releases/download/([^/]+)/					0.3	0.1	_releaseDownloadPath		807:final match = _releaseDownloadPath.firstMatch(step.manifestUrl);
+lib/library_update/changes_notes/library_changes_dialog.dart:36	^(#{1,6})\s+(.*)$					0.0	0.0	_headingLine	isolate-file	47:final heading = _headingLine.firstMatch(line);
+lib/library_update/changes_notes/library_changes_dialog.dart:37	^[*\-+]\s+(.*)$					0.0	0.1	_itemLine	isolate-file	59:final item = _itemLine.firstMatch(line);
+lib/library_update/changes_notes/library_changes_store.dart:51	^[A-Za-z0-9][A-Za-z0-9._-]*$					0.0	0.0	_safeTag		54:_safeTag.hasMatch(tag) && !tag.contains('..');
+lib/library_update/mirror/library_mirror.dart:212	^[0-9a-fA-F]{64}$					0.0	0.0	_sha256Pattern		143:(sha256 is! String || !_sha256Pattern.hasMatch(sha256))) {
+lib/library_update/mirror/library_mirror_http_client.dart:267	^bytes=(\d*)-(\d*)$					0.0	0.0	_pattern		270:final match = header == null ? null : _pattern.firstMatch(header.trim());
+lib/library_update/mirror/library_mirror_patch_downloader.dart:67	[/\\:]					3.2	0.3			67:inline:if (patchFile.file.isEmpty || patchFile.file.contains(RegExp(r'[/\\:]')) || !p.isWithin(root, extractedPath) ||
+lib/library_update/mirror/mirror_companion_gate.dart:107	^[0-9a-fA-F]{64}$					0.0	0.0	_hexDigest		114:if (_hexDigest.hasMatch(marker)) return marker.toLowerCase();
+lib/library_update/mirror/mirror_companion_gate.dart:108	^\S+$					0.0	0.0	_tagShape		115:return _tagShape.hasMatch(marker) ? marker : null;
+lib/library_update/mirror/mirror_read_monitor.dart:101	^bytes=\d*-(\d*)$					0.0	0.0	range		103:).firstMatch(request.headers['range']?.trim() ?? ''); | 104:return '${request.url} ${range?.group(1) ?? ''}';
+lib/migration/database/db_capabilities.dart:111	LEFT JOIN book_author ba ON [^\n]+\s+LEFT JOIN author a ON [^\n]+					1.2	0.1	_authorJoinPattern		102:.replaceAll(_authorJoinPattern, '')
+lib/migration/database/db_capabilities.dart:114	(?<!AS )\b(\w+\.)?orderIndex\b					28.8	2.9	_bookOrderPattern		106:adapted = adapted.replaceAll(_bookOrderPattern, 'NULL');
+lib/migration/database/repository/seforim_repository.dart:691	\s+					44.7	4.9			691:inline:final db = await _database.database; final words = trimmed.split(RegExp(r'\s+')); final result = db.select(
+lib/migration/database/repository/seforim_repository.dart:2409	[א-ת]["״׳']?[.:](?=\s|$)					29.1	3.1	_amudMarkPattern		2418:_amudMarkPattern.hasMatch(text);
+lib/migration/database/repository/seforim_repository.dart:3156	^(?:(?:ספר|שות) )+					0.0	0.0			3156:inline:normalizeForFindRefMatch(text) .replaceFirst(RegExp(r'^(?:(?:ספר|שות) )+'), '') .replaceAll('על מסכת ', 'על ')
+lib/migration/database/repository/seforim_repository.dart:4022	^(?:תלמוד )?[א-ת]{1,3}([.:])$					0.0	0.0	_bareDafHeadingPattern		2561:final bareDaf = _bareDafHeadingPattern.hasMatch(entry.text.trim()); | 3244:(t) => _bareDafHeadingPattern.firstMatch(t.trim())?.group(1) == mark,
+lib/migration/generator/generator.dart:654	<[^>]*>		ratio=18.9	6.5ms/122.1ms	""+"<,"*n	12.3	1.3	tagRegex	isolate-file	655:final cleaned = html.replaceAll(tagRegex, ' ');
+lib/migration/generator/generator.dart:658	\s+					44.1	4.6		isolate-file	658:inline:return hebrew_text_utils.removeNikud( cleaned.replaceAll(RegExp(r'\s+'), ' ').trim(), );
+lib/migration/generator/hebrew_text_utils.dart:31	[${_nikudSigns.values.join()}$_meteg]	interp						_nikudWithMetegRegex		47:includeMeteg ? _nikudWithMetegRegex : _nikudOnlyRegex,
+lib/migration/generator/hebrew_text_utils.dart:36	[${_nikudSigns.values.join()}]	interp						_nikudOnlyRegex		47:includeMeteg ? _nikudWithMetegRegex : _nikudOnlyRegex,
+lib/models/book_source.dart:23	^[\p{L}\p{N}._-]{1,64}$					0.0	0.0	_slugPattern		29:static bool isValidSlug(String slug) => _slugPattern.hasMatch(slug);
+lib/models/link_types.dart:234	[\s-]+					43.9	4.9	_separators		231:return trimmed.toUpperCase().replaceAll(_separators, '_');
+lib/models/support_organization.dart:49	\B(?=(\d{3})+(?!\d))		ratio=16.5	29.5ms/485.0ms	""+"3"*n	62.6	6.6			49:inline:.toString() .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ','); }
+lib/pdf_book/utils/pdf_font_fallback.dart:275	[-,]					15.3	1.5			275:inline:final base = plus >= 0 ? face.substring(plus + 1) : face; final styleStart = base.indexOf(RegExp('[-,]')); return (styleStart > 0 ? base.substring(0, 
+lib/pdf_book/utils/result_lines_highlight_pattern.dart:32	(?=$alternatives)$captures(?:$alternatives)	interp						combined		38:combined,
+lib/pdf_book/view/pdf_commentary_panel.dart:2092	\s+					43.6	4.6			2092:inline:_renderedTitleByKey[_getLinkKey(link)] = title .replaceAll(RegExp(r'\s+'), ' ') .trim(),
+lib/pdf_book/view/pdf_commentators_tab_screen.dart:1290	\s+					42.6	4.5			1290:inline:final words = paras[pi].text .split(RegExp(r'\s+')) .where((w) => w.isNotEmpty)
+lib/pdf_book/view/pdf_outlines_screen.dart:149	\s+					43.1	4.8	_whitespace		131:for (final word in rawTitle.split(_whitespace)) {
+lib/pdf_book/view/pdf_outlines_screen.dart:150	[)\]}"'׳״”’»›]+$					30.1	3.2	_closingPunctuation		140:final mark = _amudMark(word.replaceFirst(_closingPunctuation, ''));
+lib/pdf_book/view/pdf_search_screen.dart:183	[A-Za-zא-ת]					80.5	7.4	_searchableLetter		188:pageTexts.any(_searchableLetter.hasMatch);
+lib/pdf_book/view/pdf_search_screen.dart:291	<br[\t\n\f\r ]*/?>					0.9	0.1	_lineBreakTag		266:for (final line in html.split(_lineBreakTag)) {
+lib/pdf_book/view/pdf_search_screen.dart:606	[^\p{L}\p{N}]+					368.3	39.7	_nonWord		610:utils.removeVolwels(text).replaceAll(_nonWord, ' ').trim();
+lib/pdf_book/view/pdf_search_screen.dart:749	(?<![א-ת])["״“”„]|["״“”„](?![א-ת])					2.1	0.2	_phraseQuotes		752:final segments = query.split(_phraseQuotes);
+lib/personal_notes/models/personal_note.dart:34	\s+					41.2	4.7	_tagWhitespace		38:tag.trim().replaceAll(_tagWhitespace, ' ').toLowerCase(); | 45:final tag = raw.trim().replaceAll(_tagWhitespace, ' ');
+lib/personal_notes/search/personal_notes_search_sql.dart:367	\s+					45.0	4.4	_snippetWhitespace		376:var text = plain.replaceAll(_snippetWhitespace, ' ').trim();
+lib/personal_notes/search/personal_notes_text_matcher.dart:75	[^\r\n\u2028\u2029]+		ratio=161.9	0.0ms/8.1ms	""+"<="*n	11.6	1.9	_paragraphs		31:for (final paragraph in _paragraphs.allMatches(plain)) { | 163:return _paragraphs
+lib/personal_notes/search/personal_notes_text_matcher.dart:76	\s+					42.9	4.8	_whitespace		169:_regex != null ? plain : plain.replaceAll(_whitespace, ' ').trim();
+lib/personal_notes/services/personal_notes_import_export_service.dart:235	[.:,;!?]$					0.0	0.0			235:inline:if (dibur.isNotEmpty) { final needsPeriod = !RegExp(r'[.:,;!?]$').hasMatch(dibur); final suffix = needsPeriod ? '.' : '';
+lib/personal_notes/services/personal_notes_service.dart:740	\s+					42.7	4.5			740:inline:final storedWords = stored .split(RegExp(r'\s+')) .where((w) => w.isNotEmpty)
+lib/personal_notes/services/personal_notes_service.dart:744	\s+					43.0	4.4			744:inline:final actualWords = actual .split(RegExp(r'\s+')) .where((w) => w.isNotEmpty)
+lib/personal_notes/utils/note_anchor_utils.dart:35	[!"',\-.:;?\u05F3\u05F4\u2013\u2014]					5.8	0.8	_punctuation		37:s == null ? '' : s.replaceAll(_punctuation, '');
+lib/personal_notes/utils/note_anchor_utils.dart:39	&(?:#[0-9]+|#x[0-9a-f]+|[a-z]+);					12.3	1.3	_htmlEntity		167:final entity = _htmlEntity.matchAsPrefix(rawLine, i); | 326:: _htmlEntity.matchAsPrefix(rawLine, lastRawStart);
+lib/personal_notes/utils/note_link_detection.dart:12	(?:otzaria|zayit|https?)://[^\s]+					3.8	0.4	_urlPattern		49:for (final match in _urlPattern.allMatches(insert)) {
+lib/personal_notes/utils/note_link_detection.dart:104	(?:otzaria|zayit|https?)://[^\s"<>{}\x5c]+					3.9	0.4	_noteLinkPattern		112:return text.replaceAllMapped(_noteLinkPattern, (match) {
+lib/personal_notes/utils/note_text_utils.dart:3	[\p{L}\d]					158.2	15.8	wordCharPattern		110:.where((c) => wordCharPattern.hasMatch(c))
+lib/personal_notes/utils/note_text_utils.dart:24	<[^>]*>		ratio=16.8	6.6ms/110.6ms	"<"+"<׳"*n	12.0	1.3	htmlTagPattern		25:return htmlText.replaceAll(htmlTagPattern, '').trim();
+lib/personal_notes/utils/note_text_utils.dart:49	\s+					42.2	4.6			49:inline:excludeBookTitle, ).split(RegExp(r'\s+')).map((w) => w.trim().toLowerCase()).toSet() : <String>{};
+lib/personal_notes/utils/note_text_utils.dart:53	\s+					43.8	4.8			53:inline:// Split the line into words by whitespace final words = withoutNikud.split(RegExp(r'\s+')); final selectedWords = <String>[];
+lib/personal_notes/utils/note_text_utils.dart:85	[\u0591-\u05C7]					16.6	1.6			85:inline:String result = text.replaceAll('\u05BE', ' '); result = result.replaceAll(RegExp(r'[\u0591-\u05C7]'), ''); 
+lib/personal_notes/widgets/note_delta_preview.dart:42	^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$					0.0	0.0			42:inline:}, ('color' || 'background', String color) => RegExp( r'^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$',
+lib/plugins/bridge/plugin_bridge_adapter.dart:1070	^[A-Za-z0-9_-]{1,64}$					0.0	0.0	_streamIdPattern	isolate-file	1075:return streamId is String && _streamIdPattern.hasMatch(streamId); | 1080:return args.length == 1 && id is String && _streamIdPattern.hasMatch(id); | 1089:if (!_streamIdPattern.hasMatch(streamId)) { | 3396:if (streamId is! String || !_streamIdPattern.hasMatch(streamId)) {
+lib/plugins/bridge/plugin_bridge_adapter.dart:3832	^[A-Za-z0-9._-]{1,128}$					0.0	0.0		isolate-file	3832:inline:.whereType<String>() .where((id) => RegExp(r'^[A-Za-z0-9._-]{1,128}$').hasMatch(id)) .take(4)
+lib/plugins/bridge/plugin_bridge_adapter.dart:6022	^[A-Za-z0-9._-]{1,64}$					0.0	0.0	_tapEventTopicPattern	isolate-file	6035:if (!_tapEventTopicPattern.hasMatch(topic)) {
+lib/plugins/bridge/plugin_bridge_adapter.dart:6158	[\u0000-\u001F\u007F-\u009F]					15.4	1.6		isolate-file	6158:inline:final cleaned = (raw ?? '') .replaceAll(RegExp(r'[\u0000-\u001F\u007F-\u009F]'), '') .trim();
+lib/plugins/bridge/plugin_bridge_adapter.dart:6358	[\n\v\f\u0085\u2028\u2029]					1.4	0.1		isolate-file	6358:inline:normalized = normalized.replaceAll( RegExp(r'[\n\v\f\u0085\u2028\u2029]'), ' ',
+lib/plugins/bridge/plugin_bridge_adapter.dart:6625	^[0-9a-fA-F]{64}$					0.0	0.0		isolate-file	6625:inline:(digest is! String || !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(digest))) || (limit != null &&
+lib/plugins/bridge/plugin_bridge_adapter.dart:7071	^\.?[a-z0-9]{1,10}$					0.0	0.0	extension	isolate-file	6119:if (p.extension(canonical).toLowerCase() != '.pdf' || | 7068:final rawExtension = (args['extension'] as String?)?.toLowerCase().trim(); | 7076:extension, | 7085:allowedExtensions: extension == null ? null : [extension],
+lib/plugins/bridge/plugin_bridge_adapter.dart:8055	[\u0000-\u001F\u007F-\u009F]					15.7	1.6		isolate-file	8055:inline:final cleaned = raw .replaceAll(RegExp(r'[\u0000-\u001F\u007F-\u009F]'), ' ') .replaceAll(RegExp(r'\s+'), ' ')
+lib/plugins/bridge/plugin_bridge_adapter.dart:8056	\s+					43.7	4.6		isolate-file	8056:inline:.replaceAll(RegExp(r'[\u0000-\u001F\u007F-\u009F]'), ' ') .replaceAll(RegExp(r'\s+'), ' ') .trim();
+lib/plugins/bridge/plugin_bridge_adapter.dart:8890	\s+					44.0	4.9		isolate-file	8890:inline:final words = text .split(RegExp(r'\s+')) .where((w) => w.trim().isNotEmpty)
+lib/plugins/bridge/plugin_bridge_adapter.dart:9967	^[A-Z]+$					0.0	0.0		isolate-file	9967:inline:final method = (args['method'] as String? ?? 'GET').toUpperCase(); if (!RegExp(r'^[A-Z]+$').hasMatch(method)) { throw Exception('error.invalid_params:
+lib/plugins/bridge/plugin_bridge_handler.dart:493	^(?:update|add) [012]/(?:title|label):\s*permission_denied - Permission denied: ([a-z0-9_.]+)$					0.0	0.0	_permissionDenialReportEntry		488:final match = _permissionDenialReportEntry.firstMatch(failure.trim());
+lib/plugins/bridge/plugin_bridge_handler.dart:530	^(?:Exception: )?(error\.[a-z_]+): (.*)$					0.0	0.0	_codedErrorPattern		462:final match = _codedErrorPattern.firstMatch(e.toString());
+lib/plugins/bridge/plugin_semantic_bridge.dart:40	^semantic_([0-9a-f]{32})_[0-9]{1,16}$					0.0	0.0	_streamIdPattern		46:_streamIdPattern.firstMatch(id)?.group(1);
+lib/plugins/database/plugin_database_service.dart:715	^[a-zA-Z_][a-zA-Z0-9_]*$					0.0	0.0	re	isolate-file	716:if (!re.hasMatch(value)) {
+lib/plugins/declarative/compiler/declarative_action_compiler.dart:21	^/[A-Za-z0-9._~\-/]*$					0.0	0.0	localServicePathPattern		258:!localServicePathPattern.hasMatch(path) ||
+lib/plugins/declarative/compiler/declarative_program_compiler.dart:756	^[A-Za-z][A-Za-z0-9._-]{0,127}$					0.0	0.0			756:inline:void _assertIdentifier(String value, String context) { if (!RegExp(r'^[A-Za-z][A-Za-z0-9._-]{0,127}$').hasMatch(value)) { throw DeclarativeProgramExce
+lib/plugins/declarative/compiler/declarative_selection_action.dart:108	[\u0000-\u001F\u007F]+					24.7	2.6	_controlCharRuns		113:final flat = text.replaceAll(_controlCharRuns, ' ');
+lib/plugins/declarative/compiler/declarative_value_checks.dart:39	^[A-Za-z_][A-Za-z0-9_-]*$					0.0	0.0	_referencePathPart		44:if (parts.any((part) => !_referencePathPart.hasMatch(part))) {
+lib/plugins/declarative/services/declarative_host_action_executor.dart:456	[\u0000-\u001F\u007F]					12.6	1.3	_controlChars		475:.replaceAll(_controlChars, ' ')
+lib/plugins/declarative/services/declarative_host_action_executor.dart:460	[\u200E\u200F\u202A-\u202E\u2066-\u2069]					4.1	0.4	_bidiControls		476:.replaceAll(_bidiControls, '')
+lib/plugins/models/plugin_book_filter.dart:142	[\u0000-\u001F\u007F]					12.8	1.3			142:inline:static bool _hasControls(String value) => value.contains(RegExp(r'[\u0000-\u001F\u007F]')); 
+lib/plugins/models/plugin_library_book_provider.dart:28	^[A-Za-z0-9_.\-]{1,64}$					0.0	0.0	_idPattern		83:if (id is! String || !_idPattern.hasMatch(id)) {
+lib/plugins/models/plugin_library_book_provider.dart:29	^[a-z][a-z0-9\-]{1,63}$					0.0	0.0	_providerPattern		167:_providerPattern.hasMatch(provider) &&
+lib/plugins/models/plugin_library_book_provider.dart:190	[\u0000-\u001F\u007F-\u009F\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]					16.9	1.8	_controlCharacters		339:.replaceAll(_controlCharacters, ' ')
+lib/plugins/models/plugin_library_book_provider.dart:193	\s+					42.9	4.5	_whitespace		340:.replaceAll(_whitespace, ' ')
+lib/plugins/models/plugin_library_book_provider.dart:194	\r\n|[\r\n]					1.5	0.1	_lineBreaks		347:for (final line in value.split(_lineBreaks)) _normalizeLine(line),
+lib/plugins/models/plugin_library_book_provider.dart:195	\n{3,}					24.7	2.6	_manyNewlines		348:].join('\n').replaceAll(_manyNewlines, '\n\n').trim();
+lib/plugins/models/plugin_manifest.dart:6	^(?:otzaria:|fluent:)?[a-z0-9_]+_24_(regular|filled)$					0.0	0.0	toolTabIconNamePattern		
+lib/plugins/models/plugin_network_allowlist.dart:61	^127\.0\.0\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$					0.0	0.0	_ipv4LoopbackPattern		69:_ipv4LoopbackPattern.hasMatch(normalized);
+lib/plugins/models/plugin_reader_selection.dart:156	^[0-9a-fA-F]{64}$					0.0	0.0			156:inline:static bool _isSha256(Object value) => value is String && RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(value); 
+lib/plugins/models/plugin_search_dialog_item.dart:117	^[A-Za-z0-9._-]+$					0.0	0.0			117:inline:final id = _requiredText(payload['id'], field: 'id', maxLength: 128); if (!RegExp(r'^[A-Za-z0-9._-]+$').hasMatch(id)) { throw const PluginSearchDialog
+lib/plugins/models/plugin_search_dialog_item.dart:152	^[a-z0-9._-]{1,64}$					0.0	0.0			152:inline:(resultsProvider is! String || !RegExp(r'^[a-z0-9._-]{1,64}$').hasMatch(resultsProvider))) { throw const PluginSearchDialogItemException(
+lib/plugins/models/plugin_search_dialog_item.dart:251	[\u0000-\u001F\u007F]					12.5	1.4			251:inline:value.length > maxLength || RegExp(r'[\u0000-\u001F\u007F]').hasMatch(value)) { throw PluginSearchDialogItemException(
+lib/plugins/models/plugin_search_field_action.dart:166	^[A-Za-z0-9._-]+$					0.0	0.0			166:inline:final id = _text(payload['id'], field: 'id', maxLength: 64); if (!RegExp(r'^[A-Za-z0-9._-]+$').hasMatch(id)) { throw const PluginSearchFieldActionExce
+lib/plugins/models/plugin_search_field_action.dart:306	[\u0000-\u001F\u007F]					12.6	1.4			306:inline:value.length > maxLength || RegExp(r'[\u0000-\u001F\u007F]').hasMatch(value)) { throw PluginSearchFieldActionException(
+lib/plugins/models/plugin_store_trust.dart:44	^[0-9a-f]{64}$					0.0	0.0	_sha256		47:value is String && _sha256.hasMatch(value);
+lib/plugins/services/context_menu_registry.dart:208	^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$					0.0	0.0			208:inline:); if (!RegExp(r'^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$').hasMatch(color)) { throw const PluginContextMenuException(
+lib/plugins/services/plugin_asset_scheme.dart:43	[^a-z0-9.-]					98.0	10.4			43:inline:String pluginAssetHost(String pluginId) => pluginId.toLowerCase().replaceAll(RegExp(r'[^a-z0-9.-]'), '-'); 
+lib/plugins/services/plugin_asset_scheme.dart:170	^/+					0.0	0.0			170:inline:final root = p.normalize(rootPath); final decoded = Uri.decodeComponent(urlPath).replaceFirst(RegExp('^/+'), ''); if (decoded.isEmpty) return null;
+lib/plugins/services/plugin_book_correction_service.dart:52	^[a-zA-Z0-9_.:-]{1,160}$					0.0	0.0	_reportIdPattern		55:static bool isValidReportId(String id) => _reportIdPattern.hasMatch(id);
+lib/plugins/services/plugin_content_blockers.dart:15	^[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+$					0.0	0.0	_ruleSafePrefix		70:if (!_ruleSafePrefix.hasMatch(prefix)) continue;
+lib/plugins/services/plugin_content_blockers.dart:20	[\\.*+?^$()\[\]{}|]					5.2	0.5	_regexSpecial		23:literal.replaceAllMapped(_regexSpecial, (m) => '\\${m[0]}');
+lib/plugins/services/plugin_content_security_policy.dart:48	[\s'\x22]					31.9	3.3			48:inline:uri.host.isEmpty || RegExp(r"[\s'\x22]").hasMatch(prefix)) { return const [];
+lib/plugins/services/plugin_correction_session_service.dart:1287	[<>\r\u2028\u2029]|&(?:#[xX]?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);					2.5	0.2	_unsupportedProposed		1279:if ((proposed ? _unsupportedProposed : _unsupportedText).hasMatch(text)) {
+lib/plugins/services/plugin_correction_session_service.dart:1291	[<>\r\n  ]|&(?:#[xX]?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);					2.5	0.3	_unsupportedText		1131:!_unsupportedText.hasMatch(plain) && | 1279:if ((proposed ? _unsupportedProposed : _unsupportedText).hasMatch(text)) {
+lib/plugins/services/plugin_correction_text.dart:76	&(#x?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);					12.0	1.3	_entities		110:for (final entity in _entities.allMatches(raw)) {
+lib/plugins/services/plugin_dev_loader_service.dart:158	/+$					23.5	2.5		isolate-file	158:inline:Future<PluginManifest> fetchLocalhostManifest(String baseUrl) async { final normalizedUrl = baseUrl.replaceAll(RegExp(r'/+$'), ''); if (!_isLocalhostU
+lib/plugins/services/plugin_dev_loader_service.dart:211	/+$					23.8	2.5		isolate-file	211:inline:}) async { final normalizedUrl = baseUrl.replaceAll(RegExp(r'/+$'), ''); final manifest =
+lib/plugins/services/plugin_download_handler.dart:52	filename\*?\s*=\s*(?:[\w-]+'[\w-]*')?"?([^";]+)					0.4	0.1	pattern		56:for (final match in pattern.allMatches(header)) {
+lib/plugins/services/plugin_download_service.dart:221	[^A-Za-z0-9._-]					82.7	10.5			221:inline:.replaceAll('.otzplugin', '') .replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_') .trim();
+lib/plugins/services/plugin_extended_validator.dart:416	^(id|ext|db):					0.0	0.0			416:inline:for (final uid in uids.whereType<String>()) { if (RegExp(r'^(id|ext|db):').hasMatch(uid.trim())) continue; warnings.add(
+lib/plugins/services/plugin_extended_validator.dart:1551	^https?://					0.0	0.0	urlPattern		1574:if (!urlPattern.hasMatch(trimmed)) {
+lib/plugins/services/plugin_extended_validator.dart:1556	^(localhost\.|127(\.\d+){1,3}\.?)$					0.0	0.0	localLooking		1587:} else if (localLooking.hasMatch(host)) {
+lib/plugins/services/plugin_extended_validator.dart:1669	\.(?:js|mjs|cjs|html?|vue|svelte)$					0.0	0.0	_codeFileRe		1678:static bool _isCodeLikeFile(String name) => _codeFileRe.hasMatch(name);
+lib/plugins/services/plugin_extended_validator.dart:1673	\.(?:css|html?)$					0.0	0.0	_styleFileRe		1679:static bool _isStyleLikeFile(String name) => _styleFileRe.hasMatch(name);
+lib/plugins/services/plugin_extended_validator.dart:1683	Otzaria\s*\.\s*call\s*\(\s*['"]([a-zA-Z][\w.]*)['"]					0.7	0.1	_callRe		1701:for (final m in _callRe.allMatches(cleaned)) {
+lib/plugins/services/plugin_extended_validator.dart:1686	Otzaria\s*\.\s*on\s*\(\s*['"]([a-zA-Z][\w.]*)['"]					0.7	0.1	_onRe		1710:for (final m in _onRe.allMatches(cleaned)) {
+lib/plugins/services/plugin_extended_validator.dart:1689	Otzaria\s*\.\s*off\s*\(\s*['"]([a-zA-Z][\w.]*)['"]					0.7	0.1	_offRe		1713:for (final m in _offRe.allMatches(cleaned)) {
+lib/plugins/services/plugin_extended_validator.dart:1692	Otzaria\s*\.\s*([a-z][a-zA-Z0-9_]*)\s*\.\s*([a-zA-Z][a-zA-Z0-9_]*)\s*\(					0.7	0.1	_shorthandRe		1704:for (final m in _shorthandRe.allMatches(cleaned)) {
+lib/plugins/services/plugin_extended_validator.dart:1723	\.(?:html?|vue|svelte)$					0.0	0.0	_markupFileRe		183:_markupFileRe.hasMatch(relName) ? _withoutHtmlComments(text) : text,
+lib/plugins/services/plugin_extended_validator.dart:1999	\b(black|white|red|green|blue|yellow|gray|grey|purple|orange|pink|brown|cyan|magenta|silver|gold|maroon|navy|teal|olive|aqua|fuchsia|lime|violet|indigo|coral|crimson|salmon|khaki|beige|ivory|wheat|tan|chocolate|tomato|turquoise|orchid)\b					188.4	20.0	_namedColorRe		2122:if (_namedColorRe.hasMatch(value)) {
+lib/plugins/services/plugin_extended_validator.dart:2003	#[0-9a-fA-F]{3,8}\b					11.8	1.3	_hexColorRe		2095:final hexMatches = _hexColorRe
+lib/plugins/services/plugin_extended_validator.dart:2004	\b(?:rgb|rgba|hsl|hsla)\s*\(					2.7	0.3	_rgbHslRe		2108:if (_rgbHslRe.hasMatch(stripped)) {
+lib/plugins/services/plugin_extended_validator.dart:2008	(?:^|[\s;{])(color|background(?:-color)?|border(?:-(?:top|right|bottom|left))?(?:-color)?|outline(?:-color)?|fill|stroke)\s*:\s*([^;}]+)					5.2	0.5	_colorPropRe		2116:for (final propMatch in _colorPropRe.allMatches(stripped)) {
+lib/plugins/services/plugin_extended_validator.dart:2025	\.css$					0.0	0.0			2025:inline: if (RegExp(r'\.css$', caseSensitive: false).hasMatch(name)) { sawAnyCss = true;
+lib/plugins/services/plugin_extended_validator.dart:2030	\.html?$					0.0	0.0			2030:inline:} catch (_) {} } else if (RegExp(r'\.html?$', caseSensitive: false).hasMatch(name)) { sawAnyHtml = true;
+lib/plugins/services/plugin_extended_validator.dart:2039	<html\b([^>]*)>					0.8	0.1	rootMatch		2043:if (rootMatch != null) { | 2044:final attrs = rootMatch.group(1) ?? '';
+lib/plugins/services/plugin_extended_validator.dart:2045	\bdir\s*=\s*['"]\s*rtl\s*['"]					1.1	0.1			2045:inline:final attrs = rootMatch.group(1) ?? ''; if (!RegExp( r'''\bdir\s*=\s*['"]\s*rtl\s*['"]''',
+lib/plugins/services/plugin_extended_validator.dart:2051	\blang\s*=\s*['"]\s*he\s*['"]					0.7	0.1			2051:inline:} if (!RegExp( r'''\blang\s*=\s*['"]\s*he\s*['"]''',
+lib/plugins/services/plugin_extended_validator.dart:2059	<style[^>]*>([\s\S]*?)</style>					1.1	0.1	styleRe		2063:for (final m in styleRe.allMatches(html)) {
+lib/plugins/services/plugin_extended_validator.dart:2085	--[a-zA-Z_][\w-]*\s*:\s*[^;}]+;?					0.6	0.1			2085:inline:stripped = stripped.replaceAll( RegExp(r'--[a-zA-Z_][\w-]*\s*:\s*[^;}]+;?'), '',
+lib/plugins/services/plugin_extended_validator.dart:2118	var\s*\(					0.4	0.1			2118:inline:final value = (propMatch.group(2) ?? '').trim(); if (RegExp(r'var\s*\(').hasMatch(value)) continue; final firstToken = value.split(RegExp(r'[\s,]'))[0
+lib/plugins/services/plugin_extended_validator.dart:2119	[\s,]					31.9	3.1			2119:inline:if (RegExp(r'var\s*\(').hasMatch(value)) continue; final firstToken = value.split(RegExp(r'[\s,]'))[0].toLowerCase(); if (pluginDesignColorKeywords.co
+lib/plugins/services/plugin_extended_validator.dart:2121	^[\d.]+(px|em|rem|%)?$					0.0	0.0			2121:inline:if (pluginDesignColorKeywords.contains(firstToken)) continue; if (RegExp(r'^[\d.]+(px|em|rem|%)?$').hasMatch(firstToken)) continue; if (_namedColorRe.
+lib/plugins/services/plugin_extended_validator.dart:2133	font-family\s*:\s*([^;}]+)					0.5	0.1			2133:inline:// 4. font-family שאינו var(--font-*) ואינו מילת מפתח מותרת for (final m in RegExp( r'font-family\s*:\s*([^;}]+)',
+lib/plugins/services/plugin_extended_validator.dart:2138	var\s*\(\s*--font					0.8	0.1			2138:inline:final value = (m.group(1) ?? '').trim(); if (RegExp( r'var\s*\(\s*--font',
+lib/plugins/services/plugin_extended_validator.dart:2157	font-size\s*:\s*([^;}]+)					0.8	0.1			2157:inline:// 5. font-size ב-px קבוע for (final m in RegExp( r'font-size\s*:\s*([^;}]+)',
+lib/plugins/services/plugin_extended_validator.dart:2162	var\s*\(					0.8	0.1			2162:inline:final value = (m.group(1) ?? '').trim(); if (RegExp(r'var\s*\(').hasMatch(value)) continue; if (RegExp(
+lib/plugins/services/plugin_extended_validator.dart:2163	^\d+(?:\.\d+)?\s*(?:em|rem|%)$					0.0	0.0			2163:inline:if (RegExp(r'var\s*\(').hasMatch(value)) continue; if (RegExp( r'^\d+(?:\.\d+)?\s*(?:em|rem|%)$',
+lib/plugins/services/plugin_extended_validator.dart:2169	^0(?:px)?$					0.0	0.0			2169:inline:} if (RegExp(r'^0(?:px)?$').hasMatch(value)) continue; // חריג פס הכותרת: DESIGN_GUIDE מחייב שם גדלים קשיחים ב-px דווקא, כדי
+lib/plugins/services/plugin_extended_validator.dart:2173	\d+\s*px		ratio=16.0	25.8ms/412.9ms	""+"1"*n	26.4	2.8			2173:inline:if (_isTopBarSelector(_selectorAtOffset(stripped, m.start))) continue; if (RegExp(r'\d+\s*px', caseSensitive: false).hasMatch(value)) { final preview 
+lib/plugins/services/plugin_extended_validator.dart:2185	border-radius\s*:\s*([^;}]+)					0.3	0.1			2185:inline:// 6. border-radius ב-px ארביטררי for (final m in RegExp( r'border-radius\s*:\s*([^;}]+)',
+lib/plugins/services/plugin_extended_validator.dart:2190	var\s*\(					0.8	0.1			2190:inline:final value = (m.group(1) ?? '').trim(); if (RegExp(r'var\s*\(').hasMatch(value)) continue; if (RegExp(r'^0(?:px)?(?:\s+0(?:px)?)*$').hasMatch(value))
+lib/plugins/services/plugin_extended_validator.dart:2191	^0(?:px)?(?:\s+0(?:px)?)*$					0.0	0.0			2191:inline:if (RegExp(r'var\s*\(').hasMatch(value)) continue; if (RegExp(r'^0(?:px)?(?:\s+0(?:px)?)*$').hasMatch(value)) continue; if (RegExp(r'^\d+(?:\.\d+)?\s*
+lib/plugins/services/plugin_extended_validator.dart:2192	^\d+(?:\.\d+)?\s*%$					0.0	0.0			2192:inline:if (RegExp(r'^0(?:px)?(?:\s+0(?:px)?)*$').hasMatch(value)) continue; if (RegExp(r'^\d+(?:\.\d+)?\s*%$').hasMatch(value)) continue; if (RegExp(r'\d+\s*
+lib/plugins/services/plugin_extended_validator.dart:2193	\d+\s*px		ratio=16.0	25.8ms/412.6ms	""+"1"*n	27.5	2.9			2193:inline:if (RegExp(r'^\d+(?:\.\d+)?\s*%$').hasMatch(value)) continue; if (RegExp(r'\d+\s*px', caseSensitive: false).hasMatch(value)) { final preview = value.l
+lib/plugins/services/plugin_extended_validator.dart:2208	var\s*\(\s*--color-					1.0	0.1			2208:inline:(c) => RegExp(r'var\s*\(\s*--color-', caseSensitive: false).hasMatch(c.css), );
+lib/plugins/services/plugin_extended_validator.dart:2239	/\*[\s\S]*?\*/					1.0	0.1			2239:inline:static String _stripCssComments(String css) => css.replaceAll(RegExp(r'/\*[\s\S]*?\*/'), ''); 
+lib/plugins/services/plugin_extended_validator.dart:2243	@(?:${pluginDesignSkippedAtRules.join(	interp								2243:inline:static String _stripSkippedAtRules(String css) => css.replaceAll( RegExp( '@(?:${pluginDesignSkippedAtRules.join('|')})'
+lib/plugins/services/plugin_external_editions_registry.dart:69	^[A-Za-z0-9_.\-]{1,64}$					0.0	0.0	_idPattern		138:final id = requireField('id', _idPattern, 'מזהה (עד 64 תווים)');
+lib/plugins/services/plugin_external_editions_registry.dart:70	^[a-z][a-z0-9\-]{0,63}$					0.0	0.0	_providerPattern		141:_providerPattern,
+lib/plugins/services/plugin_external_editions_registry.dart:71	^[A-Za-z_][A-Za-z0-9_]{0,63}$					0.0	0.0	_identifierPattern		144:final sourceId = requireField('sourceId', _identifierPattern, 'שם מקור'); | 145:final table = requireField('table', _identifierPattern, 'שם טבלה'); | 148:_identifierPattern, | 153:_identifierPattern,
+lib/plugins/services/plugin_external_search_service.dart:376	[\u0000-\u001F\u007F]					12.6	1.3			376:inline:if (value is! String) return null; final text = value.replaceAll(RegExp(r'[\u0000-\u001F\u007F]'), ' ').trim(); if (text.isEmpty) return null;
+lib/plugins/services/plugin_file_download_service.dart:633	^bytes\s+(\d+)-(\d+)/(\d+)\s*$					0.0	0.0	_contentRangePattern		645:: _contentRangePattern.firstMatch(header);
+lib/plugins/services/plugin_file_download_service.dart:637	^bytes\s+\*/(\d+)\s*$					0.0	0.0	_unsatisfiedRangePattern		658:: _unsatisfiedRangePattern.firstMatch(header);
+lib/plugins/services/plugin_file_download_service.dart:740	[<>:"/\\|?*\x00-\x1F]					17.5	2.1			740:inline:final base = p.basename(name.trim()); final cleaned = base.replaceAll(RegExp(r'[<>:"/\\|?*\x00-\x1F]'), '_'); return cleaned.isEmpty ? 'download' : cl
+lib/plugins/services/plugin_file_download_service.dart:746	^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?$					0.0	0.0	_reservedDeviceName		775:if (_reservedDeviceName.hasMatch(name) ||
+lib/plugins/services/plugin_file_download_service.dart:773	[. ]+$					29.3	3.1			773:inline:} name = name.replaceFirst(RegExp(r'[. ]+$'), ''); if (name.isEmpty) name = 'download';
+lib/plugins/services/plugin_file_server.dart:759	^bytes=(\d*)-(\d*)$					0.0	0.0	match		760:if (match == null) return null; | 761:final startStr = match.group(1)!; | 762:final endStr = match.group(2)!;
+lib/plugins/services/plugin_fonts.dart:64	[^A-Za-z0-9._-]					92.9	9.7		isolate-file	64:inline:String _assetId(String asset) => 'b-${p.basename(asset).replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_')}'; 
+lib/plugins/services/plugin_fs_service.dart:154	^[0-9a-fA-F]{64}$					0.0	0.0		isolate-file	154:inline:(expectedSha256 != null && !RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(expectedSha256))) { throw Exception(
+lib/plugins/services/plugin_highlight_registry.dart:668	^[A-Za-z0-9._-]{1,128}$					0.0	0.0			668:inline:if (value is! String || !RegExp(r'^[A-Za-z0-9._-]{1,128}$').hasMatch(value)) { throw const PluginHighlightException(
+lib/plugins/services/plugin_highlight_registry.dart:779	^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$					0.0	0.0			779:inline:if (value is! String || !RegExp(r'^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$').hasMatch(value)) { throw const PluginHighlightException(
+lib/plugins/services/plugin_highlight_registry.dart:822	[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]					13.9	1.5			822:inline:} if (RegExp( r'[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]',
+lib/plugins/services/plugin_ignore.dart:21	[.+^${}()|[\]\\]					5.3	0.5	_specialChar		127:} else if (_specialChar.hasMatch(c)) {
+lib/plugins/services/plugin_ignore.dart:73	\r?\n					23.9	2.6			73:inline:if (!file.existsSync()) return const PluginIgnore._(<_IgnoreRule>[], false); return fromLines(file.readAsStringSync().split(RegExp(r'\r?\n'))); }
+lib/plugins/services/plugin_ignore.dart:97	^/					0.0	0.0			97:inline:final anchored = pat.contains('/'); pat = pat.replaceFirst(RegExp(r'^/'), ''); final body = _globToRegExp(pat);
+lib/plugins/services/plugin_ignore.dart:104	$prefix$body$tail$	interp								104:inline:final prefix = anchored ? '^' : '(?:^|.*/)'; return _IgnoreRule(negate, RegExp('$prefix$body$tail\$')); }
+lib/plugins/services/plugin_item_registry.dart:262	[\u0000-\u001F\u007F]					12.8	1.4			262:inline:value.length > maxLength || RegExp(r'[\u0000-\u001F\u007F]').hasMatch(value)) { throw exception(
+lib/plugins/services/plugin_item_registry.dart:274	^[A-Za-z0-9._-]+$					0.0	0.0			274:inline:final event = optionalSafeText(value, maxLength: 128); if (event != null && !RegExp(r'^[A-Za-z0-9._-]+$').hasMatch(event)) { throw exception(
+lib/plugins/services/plugin_manifest_validator.dart:18	^[a-z0-9_.-]+$					0.0	0.0			18:inline:static bool isValidPluginId(String id) { if (!RegExp(r'^[a-z0-9_.-]+$').hasMatch(id)) return false; return !RegExp(r'^\.+$').hasMatch(id);
+lib/plugins/services/plugin_manifest_validator.dart:19	^\.+$					0.0	0.0			19:inline:if (!RegExp(r'^[a-z0-9_.-]+$').hasMatch(id)) return false; return !RegExp(r'^\.+$').hasMatch(id); }
+lib/plugins/services/plugin_manifest_validator.dart:116	^\d+\.\d+\.\d+(?:\+.*)?$					0.0	0.0			116:inline: if (!RegExp(r'^\d+\.\d+\.\d+(?:\+.*)?$').hasMatch(manifest.version)) { errors.add('גרסת התוסף במניפסט אינה חוקית. נדרש פורמט SemVer חוקיות.');
+lib/plugins/services/plugin_manifest_validator.dart:171	^[a-z0-9_.-]+$					0.0	0.0			171:inline:); } else if (!RegExp(r'^[a-z0-9_.-]+$').hasMatch(id)) { errors.add('מזהה מקור מסד נתונים אינו תקין: "$id"');
+lib/plugins/services/plugin_remote_file_cache.dart:74	[^A-Za-z0-9._-]					93.4	10.4			74:inline:Directory _pluginDir(String pluginId) { final name = pluginId.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_'); final unsafe = RegExp(r'^\.*$').hasMatch(na
+lib/plugins/services/plugin_remote_file_cache.dart:75	^\.*$					0.0	0.0	unsafe		77:p.join(root.path, unsafe ? '_${name.replaceAll('.', '_')}' : name),
+lib/plugins/services/plugin_search_field_session_service.dart:273	[\u0000-\u001F\u007F]					12.8	1.3			273:inline:final session = _ownedSession(pluginId, sessionId, instanceId); final clean = text.replaceAll(RegExp(r'[\u0000-\u001F\u007F]'), ' '); final value = co
+lib/plugins/services/plugin_search_field_session_service.dart:302	[\u0000-\u001F\u007F]					12.9	1.3			302:inline:tooltip.length > maxTooltipLength || RegExp(r'[\u0000-\u001F\u007F]').hasMatch(tooltip))) { throw const PluginSearchFieldSessionException(
+lib/plugins/services/plugin_shortcut_service.dart:160	%([^%]+)%					12.7	1.3			160:inline:String _expandWindowsEnv(String path) => path.replaceAllMapped(RegExp(r'%([^%]+)%'), (m) { return Platform.environment[m.group(1)!] ?? m.group(0)!;
+lib/plugins/services/plugin_shortcut_service.dart:217	[\\/:*?"<>|\x00-\x1f]					17.4	1.8			217:inline:static String sanitizeFileName(String name) => name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), ' ').trim(); 
+lib/plugins/services/plugin_store_link_parser.dart:82	^\d+(?:\.\d+){0,3}(?:[-+][A-Za-z0-9.]+)?$					0.0	0.0	_appVersionPattern		94:if (version == null || !_appVersionPattern.hasMatch(version)) {
+lib/plugins/services/plugin_tab_info.dart:33	[\r\u0085\u2028\u2029]					1.3	0.1			33:inline:.replaceAll('\r\n', '\n') .replaceAll(RegExp(r'[\r\u0085\u2028\u2029]'), '\n') .replaceAll('\t', ' ')
+lib/plugins/services/plugin_tab_info.dart:38	[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]					15.7	1.6			38:inline:.replaceAll( RegExp( r'[\u0000-\u0009\u000B-\u001F\u007F-\u009F'
+lib/plugins/services/plugin_tab_info.dart:47	[^\S\n]+					44.6	4.6			47:inline:.split('\n') .map((line) => line.replaceAll(RegExp(r'[^\S\n]+'), ' ').trim()) .join('\n')
+lib/plugins/services/plugin_tab_info.dart:49	\n{3,}					24.6	2.6			49:inline:.join('\n') .replaceAll(RegExp(r'\n{3,}'), '\n\n'); } else {
+lib/plugins/services/plugin_tab_info.dart:51	\s+					43.9	4.6			51:inline:} else { text = text.replaceAll(RegExp(r'\s+'), ' '); }
+lib/plugins/services/plugin_trust_token.dart:24	^[A-Za-z0-9_-]+$					0.0	0.0	_b64url		110:if (!_b64url.hasMatch(text) || text.length % 4 == 1) return null;
+lib/plugins/services/plugin_user_folder.dart:36	^\.+					0.0	0.0			36:inline:for (final ext in raw) if (ext.trim().replaceFirst(RegExp(r'^\.+'), '') case final e when e.isNotEmpty)
+lib/plugins/services/plugin_user_folder.dart:59	[/\\]					2.4	0.3			59:inline:if (Platform.isWindows && trimmed.contains(':')) return null; final separators = Platform.isWindows ? RegExp(r'[/\\]') : RegExp('/'); final segments =
+lib/plugins/services/plugin_user_folder.dart:59	/					12.3	1.3			59:inline:if (Platform.isWindows && trimmed.contains(':')) return null; final separators = Platform.isWindows ? RegExp(r'[/\\]') : RegExp('/'); final segments =
+lib/plugins/services/reader_selection_service.dart:606	\s+					43.9	4.6			606:inline:} final needle = selectedText.replaceAll(RegExp(r'\s+'), ' ').trim(); if (needle.isEmpty || needle.length > offsets.length) return null;
+lib/plugins/services/reader_selection_service.dart:759	\s+					44.1	4.6			759:inline:if (trimmed.isEmpty) return 0; return RegExp(r'\s+').allMatches(trimmed).length; }
+lib/plugins/services/reader_selection_service.dart:763	\s+					42.6	4.4			763:inline:String _normalize(String value) => value.replaceAll(RegExp(r'\s+'), ' ').trim(); 
+lib/plugins/services/reader_selection_service.dart:766	[\u0590-\u08FF]					67.9	7.3	hasRtl		768:if (hasRtl && hasLtr) return 'mixed';
+lib/plugins/services/reader_selection_service.dart:767	[A-Za-z]					17.9	1.8	hasLtr		768:if (hasRtl && hasLtr) return 'mixed'; | 769:return hasLtr ? 'ltr' : 'rtl';
+lib/plugins/services/reader_selection_service.dart:774	^\s+$					0.0	0.0	_whitespace		844:final isWhitespace = _whitespace.hasMatch(values[index]);
+lib/plugins/services/webview2_creation_diagnostics.dart:428	\\(\d+\.\d+\.\d+\.\d+)\\msedgewebview2\.exe					12.1	1.3	_versionPattern	isolate-file	368:final version = _versionPattern
+lib/plugins/utils/highlight_click_resolver.dart:51	\s+					51.9	4.6			51:inline:.join() .replaceAll(RegExp(r'\s+'), ' ') .trim();
+lib/plugins/utils/highlight_click_resolver.dart:80	\s+					43.0	4.6	whitespace		81:final collapsedFull = renderedChars.join().replaceAll(whitespace, ' '); | 97:.replaceAll(whitespace, ' ')
+lib/plugins/utils/plugin_dev_tools_mode.dart:31	^(--|/)					0.0	0.0			31:inline:.toLowerCase() .replaceFirst(RegExp(r'^(--|/)'), '') .replaceAll('_', '-');
+lib/plugins/utils/plugin_executable_files.dart:27	[. ]+$					28.7	3.1			27:inline:.basename(fileName.replaceAll('\\', '/')) .replaceAll(RegExp(r'[. ]+$'), ''); final extension = p.extension(name).toLowerCase();
+lib/plugins/utils/plugin_safe_mode.dart:60	^(--|/)					0.0	0.0			60:inline:.toLowerCase() .replaceFirst(RegExp(r'^(--|/)'), '') .replaceAll('_', '-') ==
+lib/plugins/view/plugin_correction_controller.dart:193	[&<>]					3.2	0.2	_literalHtml		148:source.hasMarkup || _literalHtml.hasMatch(canonicalText);
+lib/plugins/view/plugin_correction_controller.dart:569	^<\s*(/?)\s*([a-zA-Z][a-zA-Z0-9]*)		ratio=16.1	18.6ms/300.2ms	"<"+"\n\r"*n	0.0	0.0	_tagName		588:final match = _tagName.firstMatch(raw);
+lib/plugins/view/plugin_correction_controller.dart:570	\shref\s*=					0.8	0.1	_href		595:open.add((name: name, href: name == 'a' && _href.hasMatch(raw)));
+lib/plugins/view/plugin_correction_edit.dart:432	\S+					34.6	3.8	tokens		433:for (final match in tokens.allMatches(before)) { | 450:for (final match in tokens.allMatches(after)) { | 454:for (final match in tokens.allMatches(after)) {
+lib/plugins/view/plugin_settings_screen.dart:139	[/\\]					2.6	0.3	_pathSeparatorRegExp		148:path.replaceAllMapped(_pathSeparatorRegExp, (m) => '${m[0]!}\u200E');
+lib/plugins/view/plugin_tab_page.dart:321	/+$					23.6	2.5			321:inline:localHtmlPath = widget.plugin.isLocalhostDev ? widget.plugin.devRootPath!.replaceAll(RegExp(r'/+$'), '') : '${widget.plugin.resolvedRootPath}/${widget
+lib/printing/shaped_text/pdf_shaped_font.dart:96	[^\w.-]					86.3	8.2			96:inline:// PDF names cannot carry whitespace or delimiters. return name.replaceAll(RegExp(r'[^\w.-]'), ''); }
+lib/printing/shaped_text/shaped_text_layout.dart:126	\s+					43.4	4.6	_whitespace		223:for (final match in _whitespace.allMatches(paragraph)) {
+lib/printing/shaped_text/shaped_text_layout.dart:244	[$€£₪+#]*(?:$_ltrCluster)+(?:[.,:/+_@&=?#%~°-]+(?:$_ltrCluster)+)*[°%₪]*	interp						_ltrPart		260:for (final match in _ltrPart.allMatches(text)) {
+lib/printing/view/printing_screen.dart:2475	[<>:"/\\|?*]					6.4	0.7		isolate-file	2475:inline:String _sanitizeFileName(String value) { final sanitized = value.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_').trim(); return sanitized.isEmpty ? 'output' 
+lib/printing/word_export_service.dart:143	^<h([1-6])[^>]*>([\s\S]*)</h\1>\s*$					16.0	0.4	_headingWrapper		173:final headingMatch = _headingWrapper.firstMatch(headingText);
+lib/reports/view_scope.dart:92	\{([^}]+)\}		ratio=16.4	10.4ms/170.3ms	""+"<{"*n	11.7	1.2	placeholder		93:final before = template.substring(0, placeholder.start); | 94:final after = template.substring(placeholder.end); | 101:placeholder[1] == 'target' && _reportTargets.contains(value) | 104:return reportText(context, template, args: {placeholder[1]!: displayValue});
+lib/search/active_lexical_searches.dart:101	\s+					42.5	4.5			101:inline:return { 'words': trimmed.isEmpty ? 0 : trimmed.split(RegExp(r'\s+')).length, 'mode': mode,
+lib/search/book_facet.dart:268	\s*(?:/|,)\s*		ratio=16.0	20.4ms/325.4ms	""+"\n\r"*n	34.4	3.7	_pathSeparatorPattern		277:.split(_pathSeparatorPattern)
+lib/search/search_scope_preferences.dart:242	/+					24.1	2.6			242:inline: final normalized = trimmed.replaceAll(RegExp(r'/+'), '/'); if (normalized == '/') {
+lib/search/seforim/noted_line.dart:52	<[^>]*>|&(quot|apos|#[0-9]{2,5}|#x[0-9a-f]{2,4});		ratio=19.2	6.5ms/125.4ms	""+"<("*n	1.8	0.1	_tagOrLetter		36:_tagOrLetter,
+lib/search/seforim/noted_line.dart:89	^(\s*(?:\($mark\)(?!\s*\[$word\])|\[$mark\]|\{$mark\}))?(\s*[^\s:.,׃].*?)((?:\($mark\)|(?<!\($word\)\s*)\[$mark\]|\{$mark\})[\s:.,׃]*)?$	interp								89:inline:const word = r'[^\s()\[\]<>]+'; return RegExp( '^(\\s*(?:\\($mark\\)(?!\\s*\\[$word\\])|\\[$mark\\]|\\{$mark\\}))?'
+lib/search/seforim/noted_line.dart:131	[$linePartBreak$noteBreak]	interp						_anyBreak		115:final [body, ...notes] = indexed.split(_anyBreak);
+lib/search/seforim/noted_line.dart:215	^<sup(?![a-z0-9])					0.0	0.6	_marker		183:(start: start, end: end, isMarker: _marker.hasMatch(tag)),
+lib/search/seforim/seforim_backend.dart:461	^([0-9a-f]{32}(\.[0-9]+)?\.(idx|pos|term|store|fast|fieldnorm|del)|meta\.json|\.managed\.json|\.tantivy-[a-z-]+\.lock|otzaria_index_meta\.json)$					0.0	0.0	tantivyFile	isolate-file	468:if (entry is File && tantivyFile.hasMatch(p.basename(entry.path)))
+lib/search/seforim/seforim_backend.dart:476	^${RegExp.escape(p.basename(root))}_(corrupted|new)_[0-9]+$	interp						name	isolate-file	285:/// their notes books, also when [facets] name them (a saved scope may). | 395:'libraryJobProgress': '${work.stage.name} ${work.done}/${work.total}', | 457:(name) => File(p.join(root, name)).existsSync(), | 482:if (entry is Directory && name.hasMatch(p.basename(entry.path)))
+lib/search/seforim/seforim_index_writer.dart:58	%|\\|^/|(?<=/)/|/$					3.3	0.3	_keyEscapes	isolate-file	65:_keyEscapes,
+lib/search/seforim/seforim_index_writer.dart:59	%(25|2F|5C)					0.8	0.1	_keyEscaped	isolate-file	78:_keyEscaped,
+lib/search/seforim/seforim_index_writer.dart:60	^/					0.0	0.0	_addedRoot	isolate-file	76:.replaceFirst(_addedRoot, '')
+lib/search/seforim/seforim_snippet.dart:61	<[^>]*>|&#?[a-zA-Z0-9]{1,31};		ratio=17.5	6.6ms/115.1ms	""+"<״"*n	2.0	0.2	_tagOrEntity		107:for (final markup in _tagOrEntity.allMatches(html, at)) { | 128:final markup = _tagOrEntity.matchAsPrefix(html, from);
+lib/search/seforim/seforim_snippet.dart:64	^</?(?:address|article|aside|blockquote|br|caption|center|d[dlt]|div|figcaption|figure|footer|h[1-6r]|header|li|main|nav|[ou]l|p|pre|section|table|tbody|t[dhr]|tfoot|thead)(?![a-z0-9])					0.0	0.0	_breakingTag		113:if (_breakingTag.hasMatch(source)) writer.wordBreak();
+lib/search/seforim/user_headings.dart:208	&(?:nbsp|thinsp|ensp|emsp);|<br\s*/?>|\s+					57.2	6.0	_spaces		211:.replaceAll(_spaces, ' ')
+lib/search/seforim/user_headings.dart:209	<[^>]*>|&[^;]+;		ratio=16.1	7.7ms/124.2ms	""+"א&"*n	2.0	0.1	_markup		212:.replaceAll(_markup, '')
+lib/search/seforim/user_headings.dart:213	 +					41.1	4.3			213:inline:.replaceAll(_markup, '') .replaceAll(RegExp(' +'), ' ') .trim();
+lib/search/services/search_result_parasha_resolver.dart:79	[\s,:]+					43.7	4.7	_referenceSeparators		83:final reference = indexed.replaceAll(_referenceSeparators, ' ').trim(); | 85:reference == current.replaceAll(_referenceSeparators, ' ').trim();
+lib/search/utils/category_query_parser.dart:223	(?:^| )[הובכלמ]?${RegExp.escape(normalizedName)}(?: |$)	interp						asWords		227:if (asWords.hasMatch(title) || acronyms.any(asWords.hasMatch)) return 0;
+lib/search/utils/find_match_utils.dart:48	[*\[\]^$\\+.~`\u200B-\u200F\u2018\u2019\u201C\u201D\u202A-\u202E\u2066-\u2069\uFEFF]					16.4	1.6	_findRankIgnoredChars		15:if (!_findRankIgnoredChars.hasMatch(rawText)) { | 18:return normalizeFindText(rawText.replaceAll(_findRankIgnoredChars, ''));
+lib/search/utils/hebrew_layout_suggestion.dart:24	[א-ת]					69.8	7.0	_hebrewLetter		37:if (query.isEmpty || _hebrewLetter.hasMatch(query)) return null; | 47:if (converted == query || !_hebrewLetter.hasMatch(converted)) return null;
+lib/search/utils/hebrew_layout_suggestion.dart:25	[a-zA-Z]					17.3	1.7	_latinLetter		38:if (_latinLetter.allMatches(query).length < 2) return null;
+lib/search/utils/literal_search_pattern.dart:7	\s+					43.8	4.6	_whitespaceRun		29:.replaceAll(_whitespaceRun, ' ');
+lib/search/utils/literal_search_pattern.dart:8	<[^>]*>|&(?:#x?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);		ratio=18.8	6.5ms/123.2ms	"<"+"<F"*n	1.9	0.2	_htmlContextTokens		153:for (final token in _htmlContextTokens.allMatches(text)) {
+lib/search/utils/literal_search_pattern.dart:95	[^\p{L}\p{M}\p{N}\s'"׳״‘’“”]					345.6	36.1	_punctuation		62:_punctuation.hasMatch(normalizeLiteralQuery(query))) {
+lib/search/utils/scope_tree.dart:62	^(id|uid|db|ext):					0.0	0.0	_opaqueBookKey		86:if (_opaqueBookKey.hasMatch(segment)) return null;
+lib/search/utils/snippet_builder.dart:34	<(?:${_highlightTags.join(	interp						_highlightTag		40:static bool hasHighlight(String html) => _highlightTag.hasMatch(html);
+lib/search/utils/snippet_builder.dart:42	\s+					46.4	4.6	_whitespace		60:final collapsed = text.replaceAll(_whitespace, ' '); | 215:final text = raw.replaceAll(_whitespace, ' ').trim(); | 229:final text = child.text.replaceAll(_whitespace, ' ').trim(); | 494:_whitespace,
+lib/search/utils/snippet_builder.dart:44	<br\s*/?>					1.0	0.1	_lineBreakTag		54:html.replaceAll(_lineBreakTag, _lineBreakMark);
+lib/search/utils/snippet_builder.dart:56	 ?$_lineBreakMark ?	interp						_spacedLineBreakMark		63:return collapsed.replaceAll(_spacedLineBreakMark, '\n');
+lib/search/utils/snippet_builder.dart:183	<(?:br[\t\n\f\r ]*/?|(font|mark)(?=[\t\n\f\r />])[^<>"']*>([^<]*)</\1)>					1.1	0.4	_plainTag		196:final tag = _plainTag.matchAsPrefix(html, tagStart);
+lib/search/utils/snippet_builder.dart:187	&(amp|lt|gt|quot|#x27);					0.7	0.1	_engineEntity		203:if (raw.replaceAll(_engineEntity, '').contains('&')) return null; | 205:_engineEntity,
+lib/search/utils/snippet_builder.dart:350	\s*$_lineBreakMark\s*|\s+	interp						spaces		351:for (final match in spaces.allMatches(source)) {
+lib/search/utils/user_regex_query.dart:21	\s/|/\s					19.0	1.9	_innerSlashBySpace		19:!_innerSlashBySpace.hasMatch(trimmed.substring(1, trimmed.length - 1));
+lib/search/view/advanced_search_controls.dart:474	^([0-9]|[12][0-9]|30)$					0.0	0.0			474:inline:FilteringTextInputFormatter.allow( RegExp(r'^([0-9]|[12][0-9]|30)$'), ),
+lib/search/view/search_navigation_tree.dart:668	\s+					45.4	4.9			668:inline:final query = normalizeBookTitle(filterQuery).toLowerCase(); final words = query.trim().split(RegExp(r'\s+')); final hasMultipleWords = words.length >
+lib/search_feedback/search_feedback_events.dart:54	"(?:file://|[A-Za-z]:[\\/]|\\\\|/)[^"\r\n]*"|'(?:file://|[A-Za-z]:[\\/]|\\\\|/)[^\r\n]*'|(?<![\p{L}\p{N}_:/])(?:file://|[A-Za-z]:[\\/]|\\\\[^\\/\s]+[\\/]|/(?=[^\s/]+/))[^\r\n"<>|?*;,]*					129.7	12.9	_queryPaths	isolate-file	66:query.replaceAll(_queryPaths, '<path>'),
+lib/search_feedback/search_feedback_events.dart:82	\s+					43.6	4.7		isolate-file	82:inline:event['queryWordCount'] = redacted .split(RegExp(r'\s+')) .where((word) => word.isNotEmpty)
+lib/search_feedback/search_feedback_events.dart:88	^[A-Za-z0-9_-]{8,64}$					0.0	0.0	_idPattern	isolate-file	91:bool isValidSearchFeedbackId(String id) => _idPattern.hasMatch(id);
+lib/search_feedback/search_feedback_events.dart:141	^[A-Za-z][A-Za-z0-9_]{0,63}$					0.0	0.0	_rankingKeyPattern	isolate-file	380:key is String && _rankingKeyPattern.hasMatch(key);
+lib/search_feedback/search_feedback_events.dart:142	^[0-9a-f]{64}$					0.0	0.0	_checksumPattern	isolate-file	459:return normalized != null && _checksumPattern.hasMatch(normalized)
+lib/search_feedback/search_feedback_events.dart:176	\s+					44.9	4.7		isolate-file	176:inline:'queryWordCount': query .split(RegExp(r'\s+')) .where((word) => word.isNotEmpty)
+lib/search_feedback/search_feedback_events.dart:467	\d+(?:\.\d+)+		ratio=16.0	29.2ms/467.3ms	""+"1"*n	26.4	2.8	version	isolate-file	468:if (version == null) return 'unknown'; | 470:final result = build != null && version.split('.').length == 2 | 471:? '$version.$build' | 472:: version;
+lib/search_feedback/search_feedback_events.dart:469	Build (\d+)					1.4	0.2	build	isolate-file	470:final result = build != null && version.split('.').length == 2 | 471:? '$version.$build'
+lib/semantic_search/engine/embedded_text.dart:544	(?<![a-z0-9_])footnote-marker(?![a-z0-9_])					0.5	0.1	_footnoteMarker		553:if (_footnoteMarker.hasMatch(s.substring(lt + 1, gt))) return false;
+lib/semantic_search/engine/embedded_text.dart:572	data:[A-Za-z0-9+/;,=.\-]{64,}					0.4	0.1	_dataUri		575:line.contains('data:') ? line.replaceAll(_dataUri, '') : line;
+lib/semantic_search/engine/keyed_semantic_backend.dart:1023	<[^>]*>		ratio=17.9	6.6ms/118.4ms	"<"+"<ְ"*n	12.3	1.3	_tag	isolate-file	1028:.replaceAll(_tag, '')
+lib/semantic_search/engine/keyed_semantic_backend.dart:1027	<br\s*/?>					0.9	0.1		isolate-file	1027:inline:static String _plain(String html) => html .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), ' ') .replaceAll(_tag, '')
+lib/semantic_search/engine/keyed_semantic_backend.dart:1030	[$noteBreak$linePartBreak]	interp							isolate-file	1030:inline:.replaceAll('\n', ' ') .replaceAll(RegExp('[$noteBreak$linePartBreak]'), ' '); 
+lib/semantic_search/models/semantic_mode_gate.dart:41	^(uid|db):					0.0	0.0	_nonOfficialBookKey		76:if (segments.any(_nonOfficialBookKey.hasMatch)) return false;
+lib/semantic_search/models/semantic_mode_gate.dart:42	^(id|uid|ext|db):|\|					2.3	0.3	_bookKeySegment		77:final categoryPath = _bookKeySegment.hasMatch(segments.last)
+lib/semantic_search/models/semantic_model_catalog.dart:79	^vectors-[a-z0-9][a-z0-9-]*-$					0.0	0.0			79:inline:if (prefix is! String || !RegExp(r'^vectors-[a-z0-9][a-z0-9-]*-$').hasMatch(prefix)) { throw const FormatException('Invalid vectors release prefix');
+lib/semantic_search/models/semantic_model_catalog.dart:95	^[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}$					0.0	0.0			95:inline:uri.pathSegments[3] != 'download' || !RegExp(r'^[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}$') .hasMatch(uri.pathSegments.last) ||
+lib/semantic_search/models/semantic_model_catalog.dart:109	^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$					0.0	0.0			109:inline:if (name is! String || !RegExp(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$').hasMatch(name) || name.contains('..') ||
+lib/semantic_search/models/semantic_model_catalog.dart:115	^[0-9a-f]{64}$					0.0	0.0			115:inline:hash is! String || !RegExp(r'^[0-9a-f]{64}$').hasMatch(hash)) { throw const FormatException('Invalid catalogue file');
+lib/semantic_search/models/semantic_model_catalog.dart:234	^[a-z0-9][a-z0-9-]{0,63}$					0.0	0.0			234:inline:if (value is! String || !RegExp(r'^[a-z0-9][a-z0-9-]{0,63}$').hasMatch(value)) { throw const FormatException('Invalid catalogue ID');
+lib/semantic_search/models/semantic_model_identity.dart:139	"chunking_identity"\s*:\s*(0|[1-9][0-9]*)(?=\s*[,}])					0.5	0.2	matches		142:if (matches.length == 1) { | 143:final exact = BigInt.parse(matches.single.group(1)!);
+lib/semantic_search/models/semantic_vectors_release.dart:116	\.part-\d+$					0.4	0.1			116:inline:? files.single.name : files.first.name.replaceFirst(RegExp(r'\.part-\d+$'), ''); 
+lib/semantic_search/repository/semantic_catalog_store.dart:29	^[0-9a-f]{12,40}$					0.0	0.0			29:inline:if (revision.isEmpty) return _bundledCatalog(); if (!RegExp(r'^[0-9a-f]{12,40}$').hasMatch(revision)) { throw const FormatException('Invalid catalogue
+lib/semantic_search/repository/semantic_keyed_update.dart:123	(?:^|-)v(\d+)-\d+$					0.8	0.1	_setTag		110:final tag = _setTag.firstMatch('${(release as Map)['tag_name']}');
+lib/semantic_search/repository/semantic_platform_support.dart:19	\d+					27.5	2.9			19:inline:final major = int.tryParse( RegExp(r'\d+').firstMatch(version)?.group(0) ?? '', );
+lib/semantic_search/repository/semantic_release_locator.dart:39	^v(\d+)-					0.0	0.0	_libraryTag		362:int.tryParse(_libraryTag.firstMatch(tag)?.group(1) ?? ''); | 370:final match = _libraryTag.firstMatch(tag);
+lib/semantic_search/repository/semantic_release_locator.dart:40	-v(\d+)-v(\d+)\.manifest\.json$					1.0	0.1	_deltaManifest		432:.where((a) => _deltaManifest.hasMatch(a['name'] as String)) | 497:final named = _deltaManifest.firstMatch(manifestName)!;
+lib/semantic_search/repository/semantic_release_locator.dart:43	\b[0-9a-f]{64}\b					14.8	1.5	_sha256		383:final after = _sha256.firstMatch(text.substring(at + manifest.length)); | 386:final all = _sha256.allMatches(text).map((m) => m.group(0)).toSet();
+lib/semantic_search/repository/semantic_release_locator.dart:562	[/\\:\x00]					2.8	0.3			562:inline:!name.endsWith('.') && !name.contains(RegExp(r'[/\\:\x00]')); 
+lib/semantic_search/repository/semantic_results_source.dart:157	\S+					34.6	3.6			157:inline:response: response, countQueryWords: () => RegExp(r'\S+').allMatches(options.query).length, facets: options.allLibrary ? 0 : options.facets.length,
+lib/services/offline_report_script_builder.dart:253	[\r\n]					1.3	0.1			253:inline:// ConvertFrom-Json נכשל על JSON של מגה-בתים, ולכן המזהה בשורה נפרדת. final id = batch.ids[i].replaceAll(RegExp(r'[\r\n]'), ' '); final meta = expecte
+lib/settings/dialogs/books_list_dialog.dart:294	^/+					0.0	0.0			294:inline:(book.category?.path ?? book.categoryPath ?? book.heCategories ?? '') .replaceFirst(RegExp(r'^/+'), ''), fileType: book.fileType ?? '',
+lib/settings/l10n/settings_text.dart:54	[֐-׿]					71.1	9.0	_hebrewLetter		59:_hebrewLetter.hasMatch(value) ? '$_fsi$value$_pdi' : value; | 64:isSourceLanguage || !_hebrewLetter.hasMatch(text)
+lib/settings/panels/custom_folders_panel.dart:731	[\u0590-\u05FF]+(?: [\u0590-\u05FF]+)*					20.6	2.2	_hebrewRun		736:name.replaceAllMapped(_hebrewRun, (m) => '\u2067${m[0]}\u2069');
+lib/settings/search/settings_search_models.dart:146	\s+					44.7	4.9			146:inline:} return buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim(); }
+lib/settings/services/backup/backup_maintenance.dart:56	^otzaria_backup_(.+?)(_manual)?\.json$					0.0	0.0	match	isolate-file	59:if (match == null) return null; | 60:final timestamp = BackupMerge.parseManifestTimestamp(match.group(1)); | 65:isManual: match.group(2) != null,
+lib/settings/services/backup/backup_merge.dart:26	T(\d{2})-(\d{2})-(\d{2})					12.3	1.3			26:inline:final fixed = raw.replaceFirstMapped( RegExp(r'T(\d{2})-(\d{2})-(\d{2})'), (m) => 'T${m[1]}:${m[2]}:${m[3]}',
+lib/settings/services/custom_folders/bloc/custom_folders_bloc.dart:138	[/\\]					2.6	0.2			138:inline:final repository = await UserBooksDatabaseHolder.instance.repository; final folderName = event.path.split(RegExp(r'[/\\]')).last; final result = await
+lib/settings/services/custom_folders/custom_folder.dart:59	[/\\]					2.6	0.3			59:inline:/// שם התיקייה (ללא הנתיב המלא) String get name => path.split(RegExp(r'[/\\]')).last; 
+lib/settings/services/custom_folders/personal_books_import_service.dart:47	[\\/]					2.6	0.3			47:inline:Future<String> folderImportTarget(String folderName) async { final name = folderName.replaceAll(RegExp(r'[\\/]'), '_').trim(); return p.join(
+lib/settings/services/per_book_settings_service.dart:236	[<>:"/\\|?*]					5.8	0.7			236:inline:return bookName .replaceAll(RegExp(r'[<>:"/\\|?*]'), '_') .replaceAll(' ', '_');
+lib/settings/services/per_book_settings_service.dart:346	settings_([0-9a-f]{40})\.json$					0.0	0.0	hashPattern		349:final match = hashPattern.firstMatch(file.path);
+lib/settings/widgets/settings_card.dart:483	[/\\]					2.6	0.2	_pathSeparatorRegExp		486:path.replaceAllMapped(_pathSeparatorRegExp, (m) => '${m[0]!}‎');
+lib/shortcuts/shortcut_helper.dart:510	[\p{L}\p{N}]$					0.0	0.0	_endsWithLetterOrDigit		506:return _endsWithLetterOrDigit.hasMatch(pretty) ? pretty : '$pretty\u200E';
+lib/shortcuts/shortcut_helper.dart:511	NUMPAD(\d)					0.8	0.1	_numpadDigit		530:_numpadDigit,
+lib/shortcuts/shortcut_helper.dart:512	\bSLASH$					0.0	0.0	_trailingSlash		537:.replaceAll(_trailingSlash, '/')
+lib/tabs/bloc/tabs_bloc.dart:1499	\s+					42.9	4.5			1499:inline: var normalized = title.trim().replaceAll(RegExp(r'\s+'), ' '); if (normalized.isEmpty) {
+lib/text_book/companion/tur_shulchan_aruch.dart:23	^[א-ת]{1,4}$					0.0	0.0	_siman		149:final siman = parts.length > 2 && _siman.hasMatch(parts[2]) ? parts[2] : null; | 160:final seif = parts.length > 3 && _siman.hasMatch(parts[3])
+lib/text_book/companion/tur_shulchan_aruch.dart:25	\[סעיף ([א-ת]{1,4})[\] ]|\[(סעיפים ([א-ת]{1,4}(?:, ?[א-ת]{1,4})+))\]					2.8	0.3	_seifMarker		79:for (final marker in _seifMarker.allMatches(clean)) | 208:for (final marker in _seifMarker.allMatches(
+lib/text_book/companion/tur_shulchan_aruch.dart:145	\s+					43.6	4.9			145:inline:final parts = [ for (final p in heRef.split(',')) p.trim().replaceAll(RegExp(r'\s+'), ' '), ];
+lib/text_book/utils/book_note_report.dart:79	<br\s*/?>					0.9	0.1			79:inline:.parseFragment( html.replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n'), )
+lib/text_book/utils/book_note_report.dart:86	\s+					43.0	4.6			86:inline:String _matchText(String text) => removeVolwels(text).replaceAll(RegExp(r'\s+'), ' ').trim(); 
+lib/text_book/utils/commentary_title_visibility.dart:91	^[\s,]+					0.0	0.0	_leadingGap		79:final location = displayTitle.substring(i).replaceFirst(_leadingGap, '');
+lib/text_book/utils/commentary_title_visibility.dart:93	\p{Mn}					150.2	15.7	_nonspacingMarks		101:? reference.replaceAll(_nonspacingMarks, '')
+lib/text_book/utils/daf_heading_range.dart:67	^דף\s					0.0	0.0	_dafHeading		79:if (!_dafHeading.hasMatch(heading)) return source; | 132:if (!_dafHeading.hasMatch(_normalized(headingHtml ?? ''))) {
+lib/text_book/utils/daf_heading_range.dart:106	\s+					42.2	4.9			106:inline:String _normalized(String text) => utils.stripHtmlIfNeeded(text).replaceAll(RegExp(r'\s+'), ' ').trim(); 
+lib/text_book/utils/hadran_spacing.dart:1	^\s*(?:<br\s*/?>\s*)*(?=<big>\s*<(?:strong|b)>|<(?:strong|b)>\s*<big>)<(big|strong|b)>\s*<(big|strong|b)>([^<]+)(?:<br\s*/?>\s*)*(?:</\2>\s*</\1>|</\1>\s*</\2>)(?:\s*<br\s*/?>)*\s*$					0.0	0.0	_hadranMarkup		21:final match = _hadranMarkup.firstMatch(html);
+lib/text_book/utils/hadran_spacing.dart:9	[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]					16.7	1.7	_hebrewMarks		23:_hadranText.hasMatch(match.group(3)!.replaceAll(_hebrewMarks, '').trim());
+lib/text_book/utils/hadran_spacing.dart:12	^הדרן\s+עלך\s+[א-ת][א-ת\s־׳״]*(?:,\s+וסליקא\s+לה\s+[א-ת][א-ת\s־׳״]*)?[.:׃]?$					0.0	0.0	_hadranText		23:_hadranText.hasMatch(match.group(3)!.replaceAll(_hebrewMarks, '').trim());
+lib/text_book/utils/hadran_spacing.dart:16	<br\s*/?>					1.0	0.1	_breaks		29:isStandaloneHadran(source) ? html.replaceAll(_breaks, '') : null;
+lib/text_book/utils/inline_notes_utils.dart:20	<i\b[^>]*\bclass\s*=\s*"[^"]*\bfootnote\b[^"]*"[^>]*>(.*?)</i>		ratio=15.9	5.9ms/94.6ms	"<i"+"<i"*n	1.3	0.1	_footnoteBodyRegExp		72:for (final body in _footnoteBodyRegExp.allMatches(html)) { | 411:.replaceAll(_footnoteBodyRegExp, '');
+lib/text_book/utils/inline_notes_utils.dart:26	<sup\b[^>]*\bfootnote-marker\b[^>]*>.*?</sup>					1.5	0.2	_footnoteMarkerRegExp		48:for (final match in _footnoteMarkerRegExp.allMatches(html)) | 410:.replaceAll(_footnoteMarkerRegExp, ' ')
+lib/text_book/utils/inline_notes_utils.dart:32	\s*<i\b[^>]*\bclass\s*=\s*"[^"]*\bfootnote\b		ratio=16.3	12.6ms/205.9ms	""+"\t"*n	27.6	2.8	_footnoteBodyStartRegExp		49:if (_footnoteBodyStartRegExp.matchAsPrefix(html, match.end) == null) match,
+lib/text_book/utils/inline_notes_utils.dart:62	<sup\b[^>]*>.*?</sup>					1.6	0.2	_supRegExp		70:final markers = _supRegExp.allMatches(html).iterator; | 587:final superscripts = _supRegExp.allMatches(html).toList(growable: false);
+lib/text_book/utils/inline_notes_utils.dart:253	footnote					0.5	0.1	_exportNoteKeyword		260:if (!_exportNoteKeyword.hasMatch(html)) return const [];
+lib/text_book/utils/inline_notes_utils.dart:336	(?:footnote|book-note)-marker|$storedNumberedNoteMarkerClass	interp						_noteMarkerKeyword		353:if (!_noteMarkerKeyword.hasMatch(tag)) return false; | 363:if (!_noteMarkerKeyword.hasMatch(html)) return html; | 374:if (!_noteMarkerKeyword.hasMatch(html)) return html;
+lib/text_book/utils/inline_notes_utils.dart:340	 ?(?:<span class="$storedNumberedNoteMarkerClass">(?:<a class="numbered-note-marker"[^>]*>[^<]*</a>|[^<]*)</span>|<a class="book-note-marker"(?: href="otzaria://book-note\?line=\d+&(?:amp;)?note=\d+")?>.*?</a>|(<sup(?=\s)(?:[^<>"']|"[^"]*"|'[^']*')*>).*?</sup\s*>)	interp						_noteMarkerRegExp		364:return html.replaceAllMapped(_noteMarkerRegExp, (match) { | 389:for (final marker in _noteMarkerRegExp.allMatches(html)) {
+lib/text_book/utils/inline_notes_utils.dart:575	</(?:b|i|em|strong|u|s|strike|span|sup|sub|small|big|font|del|ins|a|abbr|acronym|cite|code|dfn|kbd|q|samp|tt|var|mark|bdi|bdo|ruby|rt|rp)\s*>					1.4	0.1	_inlineCloseTag		300:.replaceAll(_inlineCloseTag, '') | 636:final close = _inlineCloseTag.matchAsPrefix(html, at);
+lib/text_book/utils/inline_section_markers.dart:24	^(?:\s|<[^>]*>)*\(([^()\s]+)\)					0.0	0.0	_openingLetter		30:final letter = _openingLetter.firstMatch(html)?.group(1); | 212:final opening = _openingLetter.firstMatch(line);
+lib/text_book/utils/inline_section_markers.dart:75	^\s*\[[^\]]*\]\s*					0.0	0.0	_bracketPrefix		80:label.replaceAll('\ufeff', '').replaceFirst(_bracketPrefix, '').trim();
+lib/text_book/utils/inline_section_markers.dart:111	^(?:day\s*)?(\d+)$					0.0	0.0	_dayDigits		119:final digits = _dayDigits.firstMatch(plain)?.group(1);
+lib/text_book/utils/inline_section_markers.dart:112	^(?:יום\s+)?([א-ת]{1,2})(?:\s+לחודש)?$					0.0	0.0	_dayLetters		120:final letters = _dayLetters.firstMatch(plain)?.group(1);
+lib/text_book/utils/inline_section_markers.dart:118	['"׳״]					4.5	0.5			118:inline:final trimmed = label.trim(); final plain = trimmed.replaceAll(RegExp('[\'"׳״]'), ''); final digits = _dayDigits.firstMatch(plain)?.group(1);
+lib/text_book/utils/inline_section_markers.dart:132	^\s*<h[2-6]\b					0.0	0.0	_regularHeadingLine		139:if (line == null || !_regularHeadingLine.hasMatch(line)) break;
+lib/text_book/utils/inline_section_markers.dart:145	<[^>]+>		ratio=22.1	7.6ms/167.7ms	""+"<]"*n	12.4	1.3	_htmlTag		152:.replaceAll(_htmlTag, ' ')
+lib/text_book/utils/inline_section_markers.dart:146	[֑-ׇוי]					29.5	3.2	_nikudAndMatres		153:.replaceAll(_nikudAndMatres, '')
+lib/text_book/utils/inline_section_markers.dart:147	[^א-ת0-9 ]					22.8	2.3	_nonLetters		154:.replaceAll(_nonLetters, ' ') | 207:removeAttachedMarks(text).replaceAll(_nonLetters, ' ').trim();
+lib/text_book/utils/inline_section_markers.dart:148	\s+					43.8	4.6	_spaces		155:.replaceAll(_spaces, ' ')
+lib/text_book/utils/inline_section_markers.dart:203	(?:\s*<[^>]+>)*		ratio=15.9	16.4ms/261.3ms	""+"<\n"*n	117.9	13.1	_leadingHeadingTags		216:final start = _leadingHeadingTags
+lib/text_book/utils/inline_section_markers.dart:204	</|<br\b					1.5	0.1	_printedHeadingBoundary		220:if (end != -1 && _printedHeadingBoundary.matchAsPrefix(line, end) == null) {
+lib/text_book/utils/note_inline_render.dart:191	<(/?)a\b[^>]*>		ratio=15.8	6.5ms/102.2ms	"<"+"<a"*n	12.1	1.2	_anchorTagRegExp		198:for (final match in _anchorTagRegExp.allMatches(html)) {
+lib/text_book/utils/numbered_note_markers.dart:13	\(\d{1,4}\)					11.7	1.2	_markerRegExp		61:for (final match in _markerRegExp.allMatches(visible)) { | 183:segment.replaceAllMapped(_markerRegExp, (match) {
+lib/text_book/utils/numbered_note_markers.dart:20	<sup>\s*\(\s*($_letterToken)\s*\)\s*</sup>	interp						_supLetterMarkerRegExp		154:final supMatch = _supLetterMarkerRegExp.matchAsPrefix(html, i);
+lib/text_book/utils/numbered_note_markers.dart:26	^\s*\(\s*(\d{1,4}|$_letterToken)\s*\)	interp						_noteOpeningMarkerRegExp		224:final match = _noteOpeningMarkerRegExp.firstMatch( | 250:String? _noteOpeningToken(BookNote note) => _noteOpeningMarkerRegExp
+lib/text_book/utils/numbered_note_markers.dart:30	^<a(?:\s[^>]*[^/>])?>$					0.0	0.0	_anchorOpenRegExp		167:if (_anchorOpenRegExp.hasMatch(tag)) {
+lib/text_book/utils/numbered_note_markers.dart:34	^</a\s*>$					0.0	0.0	_anchorCloseRegExp		169:} else if (_anchorCloseRegExp.hasMatch(tag) && anchorDepth > 0) {
+lib/text_book/utils/numbered_note_markers.dart:45	<a class="numbered-note-marker"[^>]*>\((\d{1,4})\)</a>|<(?:"[^"]*"|\x27[^\x27]*\x27|[^>\x27"])*>|\((\d{1,4})\)		ratio=21.0	12.3ms/258.1ms	""+"<?"*n	2.4	0.2	_plainMarkerPart		94:return html.replaceAllMapped(_plainMarkerPart, (part) {
+lib/text_book/utils/numbered_note_markers.dart:50	^<(\/?)(a|sup)\b					0.0	0.0	_protectedMarkerTag		96:final tag = _protectedMarkerTag.firstMatch(value);
+lib/text_book/utils/reader_menu_entries.dart:107	\s+					43.3	4.5			107:inline:.removeSearchInvisibles(value) .replaceAll(RegExp(r'\s+'), ' '); for (var i = 0; i < normalized.length; i++) {
+lib/text_book/utils/reader_menu_entries.dart:160	\s+					42.4	4.6			160:inline:if (utils.hasNikud(raw)) raw = utils.removeVolwels(raw); return raw.trim().replaceAll(RegExp(r'\s+'), ' '); }
+lib/text_book/utils/reader_paragraph_copy.dart:9	(<span class="link-anchor [^>]*>)([^<]*)(</span>)					1.0	0.1	_anchorMarkerSpan		51:html.replaceAllMapped(_anchorMarkerSpan, (m) {
+lib/text_book/utils/reader_paragraph_copy.dart:12	\s					31.1	3.2	_space		52:var marker = m[2]!.replaceAll(_space, ' ');
+lib/text_book/utils/reader_paragraph_copy.dart:13	(?:<[^>]+>)*(?:\s|<br(?:\s[^>]*)?/?>)		ratio=16.1	7.7ms/124.7ms	""+"ְ<"*n	41.7	4.4	_spaceAfterAnchor		54:_spaceAfterAnchor.matchAsPrefix(m.input, m.end) != null) {
+lib/text_book/utils/reading_extent_estimates.dart:348	\p{M}					148.6	16.0	_combining	isolate-file	379:} else if (!_combining.hasMatch(String.fromCharCode(code))) {
+lib/text_book/utils/reading_layout.dart:30	^\s*<h[1-6]					0.0	0.0	_headerPattern		28:_matchesLeadingTag(_headerPattern, line);
+lib/text_book/utils/reading_layout.dart:37	^\s*(?:(?:<a\b[^>]*>\s*</a>|<br\s*/?>)\s*)*<(?:center\b|div\b[^>]*\btext-align\s*:)					0.0	0.0	_alignedBlockPattern		35:_matchesLeadingTag(_alignedBlockPattern, line);
+lib/text_book/utils/reading_segments.dart:306	<[^>]*>		ratio=16.0	6.5ms/104.6ms	""+"א<"*n	12.3	1.3	_htmlTagPattern		313:.replaceAll(_htmlTagPattern, '')
+lib/text_book/utils/reading_segments.dart:307	&[a-zA-Z]+;|&#\d+;					18.9	1.9	_htmlEntityPattern		314:.replaceAll(_htmlEntityPattern, ' ')
+lib/text_book/utils/section_search_utils.dart:123	\s+					43.2	4.5	_whitespaceRun	isolate-file	137:query.replaceAll(_whitespaceRun, ' '); | 517:.replaceAll(_whitespaceRun, ' '); | 522:.replaceAll(_whitespaceRun, ' ');
+lib/text_book/utils/section_search_utils.dart:428	\s+					43.3	4.8		isolate-file	428:inline:if (!clean.contains('[')) return 0; final words = reference.trim().split(RegExp(r'\s+')); for (var i = 0; i < words.length; i++) {
+lib/text_book/utils/section_search_utils.dart:431	\[$key[\] ]	interp						match	isolate-file	27:/// חלון טקסט סביב [match] (הופעה או קבוצת הופעות) בגבולות מילים, תחום | 31:({int start, int end}) match, { | 40:end: match.start, | 46:start: match.end,
+lib/text_book/utils/section_search_utils.dart:1023	^[א-ת]+$					0.0	0.0	_hebrewLetters	isolate-file	1034:if (edges.start || edges.end || !_hebrewLetters.hasMatch(key)) return null;
+lib/text_book/utils/section_source_links.dart:9	^(\s*<h([2-6])\b[^>]*>)([\s\S]*)(</h\2>\s*)$					21.5	0.0	_heading		55:if (_heading.firstMatch(lines[lineIndex]) == null) return null; | 100:final heading = _heading.firstMatch(html);
+lib/text_book/utils/section_source_links.dart:13	<h[1-6]\b					1.0	0.1	_nestedHeading		59:if (_nestedHeading.hasMatch(text)) return null; | 102:_nestedHeading.hasMatch(heading.group(3)!) ||
+lib/text_book/utils/section_source_links.dart:14	<a\b					0.9	0.1	_existingLink		103:_existingLink.hasMatch(heading.group(3)!)) {
+lib/text_book/utils/split_book_parts.dart:65	(?: על)? ${RegExp.escape(title)}['׳’]?(?: \([^()]+\))?$	interp								65:inline:// גם ״תרגום דברי הימים א״ ו״רד״ק על מלכים א׳״ משויכים לחלק בכותרת. RegExp _commentedPartSuffix(String title) => RegExp( '(?: על)? ${RegExp.escape(tit
+lib/text_book/utils/text_book_export_utils.dart:84	[<>:"/\\|?*]					6.1	0.9			84:inline:String sanitizeTextBookExportFileName(String value) { final sanitized = value.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_').trim(); return sanitized.isEmpt
+lib/text_book/utils/text_mark_selection.dart:9	\S					85.6	8.8	_nonWhitespace		52:return sum + _nonWhitespace.allMatches(excerpt).length; | 57:_nonWhitespace.allMatches(text).elementAt(length - 1).end,
+lib/text_book/utils/toc_section_range.dart:3	^\s*<h[2-6]\b					0.0	0.0	_headingStart		13:!_headingStart.hasMatch(content[index])) {
+lib/text_book/utils/toc_unit_label.dart:6	\s+					44.0	4.7			6:inline:String allUnitLabel(String chapterText) { final firstWord = chapterText.trim().split(RegExp(r'\s+')).firstOrNull ?? ''; const labels = <String, String
+lib/text_book/view/combined_view/combined_book_screen.dart:355	<details\b					0.8	0.1	_detailsTag		3699:if (_detailsTag.hasMatch(widget.data[primaryLineIndex])) {
+lib/text_book/view/commentary_list_base.dart:1914	\s+					43.6	4.6			1914:inline:final key = _getLinkKey(link); _renderedTitleByKey[key] = title.replaceAll(RegExp(r'\s+'), ' ').trim(); if (shortenedTitleKey != null) {
+lib/text_book/view/commentators_tab_screen.dart:65	\s+					44.3	5.0			65:inline:.stripHtmlIfNeeded(rawText) .replaceAll(RegExp(r'\s+'), ' ') .trim();
+lib/text_book/view/error_report_dialog.dart:534	\S+					35.6	4.0	wordRegex		544:final matches = wordRegex.allMatches(fullText.substring(lo, hi)).toList();
+lib/text_book/view/page_shape/utils/commentary_sync_helper.dart:10	^\s*<h[1-6]					0.0	0.0	headerPattern		11:return headerPattern.hasMatch(line);
+lib/text_book/view/reader_line/reader_line_spec.dart:74	<(?:details|table|img|ul|ol|pre|blockquote|hr|h[1-6])\b					12.6	1.3	_blockMarkup		79:/// מספר ניסיונות ההתאמה של [_blockMarkup]; נספר רק במצב debug. | 82:/// [_blockMarkup] אינו רגיש לרישיות, ולכן סריקתו על שורה שלמה איטית; מנסים | 93:if (_blockMarkup.matchAsPrefix(line, i) != null) return true;
+lib/text_book/view/reader_line/reader_line_spec.dart:98	^\s*<(?:div|p|center|li)\b					0.0	0.0	_leadingBlockElement		111:(_hasBlockMarkup(rawLine) || _leadingBlockElement.hasMatch(rawLine)));
+lib/text_book/view/selection/selected_text_copy.dart:26	[\u2066-\u2069]					3.3	0.3	_bidiIsolates		180:final matchText = textWithNoteMarkers.replaceAll(_bidiIsolates, ''); | 481:textWithNoteMarkers.replaceAll(_bidiIsolates, ''),
+lib/text_book/view/selection/selected_text_copy.dart:121	\s+					43.7	4.6			121:inline:}) { String normalize(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim(); 
+lib/text_book/view/selection/selected_text_copy.dart:167	<[^>]*>		ratio=16.0	6.4ms/102.5ms	"<"+".<"*n	11.9	1.3			167:inline:if (normalize(text) == normalize(originalData.replaceAll(RegExp(r'<[^>]*>'), ''))) { return originalData;
+lib/text_book/view/selection/selected_text_copy.dart:287	^\s*<h([1-6])(?:\s[^>]*)?>.*?</h\1\s*>					0.0	0.0	_headingLine		304:final heading = _headingLine.firstMatch(line);
+lib/text_book/view/selection/selected_text_copy.dart:292	\s+					43.1	4.4	_whitespace		335:.replaceAll(_whitespace, '') | 339:.replaceAll(_whitespace, '') | 340:.indexOf(text.replaceAll(_whitespace, ''), start + 1); | 342:nextMatch < first.replaceAll(_whitespace, '').length) {
+lib/text_book/view/selection/selected_text_copy.dart:293	\S					84.0	7.7	_nonWhitespace		347:final characters = _nonWhitespace.allMatches(text).toList();
+lib/text_book/view/text_correction_editor.dart:131	\s+					43.0	4.6	_whitespace		145:for (final gap in _whitespace.allMatches(text)) {
+lib/text_book/view/text_correction_editor.dart:171	&(?:#[xX][0-9a-fA-F]+;?|#[0-9]+;?|[a-zA-Z][a-zA-Z0-9]*;?)					11.8	1.3	_htmlCharacterReference		179:!_htmlCharacterReference | 335:html.contains('<') || _htmlCharacterReference.hasMatch(html);
+lib/text_book/view/text_correction_editor.dart:235	\s+|\S+					52.9	5.7	_diffTokenPattern		243:final a = _diffTokenPattern.allMatches(before).map((m) => m[0]!).toList(); | 244:final b = _diffTokenPattern.allMatches(after).map((m) => m[0]!).toList();
+lib/text_book/view/text_correction_editor.dart:918	<(/?)($_targetTag|$_removedTag|$_addedTag)>	interp						_markTags		934:_markTags, | 940:unhighlighted: html.replaceAll(_markTags, ''),
+lib/text_book/view/toc_filter.dart:56	^(?:דף )?([א-ת]{1,4}) (?:ע|עמוד )?([אב])$					0.0	0.0	_amudQueryPattern		103:final match = _amudQueryPattern.firstMatch(query);
+lib/text_book/view/widgets/book_source_banner.dart:27	\[([^\]\n]+)\]\(([^)\s]+)\)		ratio=16.0	21.9ms/351.4ms	""+"["*n	11.9	1.2	_bannerLinkPattern		39:for (final match in _bannerLinkPattern.allMatches(line)) {
+lib/text_book/view/widgets/continuous_reading_paragraph.dart:733	(?:^|[\s;])color\s*:\s*([^;]+)					0.7	0.1	_colorRe		712:final inlineColor = _inlineCssColor(_colorRe, inlineStyle);
+lib/text_book/view/widgets/continuous_reading_paragraph.dart:737	background-color\s*:\s*([^;]+)					0.8	0.1	_backgroundColorRe		716:final inlineBackground = _inlineCssColor(_backgroundColorRe, inlineStyle);
+lib/text_book/view/widgets/continuous_reading_paragraph.dart:741	text-decoration-color\s*:\s*([^;]+)					0.5	0.1	_decorationColorRe		723:decorationColor: _inlineCssColor(_decorationColorRe, inlineStyle),
+lib/text_book/view/widgets/continuous_reading_paragraph.dart:745	text-decoration-thickness\s*:\s*([0-9]+(?:\.[0-9]+)?)\s*(px|%)					0.5	0.1	_decorationThicknessRe		766:final match = _decorationThicknessRe.firstMatch(inlineStyle);
+lib/text_book/view/widgets/continuous_reading_paragraph.dart:749	font-size\s*:\s*([0-9]+(?:\.[0-9]+)?)\s*(em|rem|px|%)?					0.6	0.1	_fontSizeRe		774:final match = _fontSizeRe.firstMatch(inlineStyle);
+lib/text_book/view/widgets/continuous_reading_paragraph.dart:753	font-style\s*:\s*italic					0.8	0.1	_italicRe		700:_italicRe.hasMatch(inlineStyle)) {
+lib/text_book/view/widgets/continuous_reading_paragraph.dart:754	text-decoration\s*:\s*[^;]*\bunderline\b					0.4	0.1	_underlineRe		720:if (_underlineRe.hasMatch(inlineStyle)) {
+lib/theme/app_fonts.dart:370	[֑-֯]					14.7	1.5	_taamimPattern	isolate-file	406:return _taamimPattern.hasMatch(text) ? defaultFont : fontFamily;
+lib/theme/app_fonts.dart:989	[^A-Za-z0-9]					83.9	9.5		isolate-file	989:inline:static String _compactFontName(String name) => name.replaceAll(RegExp('[^A-Za-z0-9]'), '').toLowerCase(); 
+lib/theme/app_fonts.dart:1152	[^a-z0-9]					93.0	13.9		isolate-file	1152:inline:static String _normalizeFontName(String s) => s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), ''); 
+lib/theme/calendar_event_colors.dart:91	^#[0-9a-fA-F]{6}$					0.0	0.0			91:inline:final value = color?.trim(); if (value == null || !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(value)) { return null;
+lib/theme/search_highlight_css.dart:15	otzaria-(?:search-current-bg|search-current|search-hit|on-mark|mark)(?![\w-])					0.4	0.1	_token		27:return html.replaceAllMapped(_token, (match) {
+lib/tools/aramaic_dictionary/aramaic_dictionary_screen.dart:32	(^|\s)${RegExp.escape(query)}($|\s)	interp						wholeWord		42:: wholeWord.hasMatch(text)
+lib/tools/aramaic_dictionary/widgets/aramaic_result_card.dart:38	["'״׳]					3.5	0.6	_quotes		45:removeVolwels(text).replaceAll(_quotes, '').trim(); | 500:if (_isIgnorable(unit) || AramaicResultCard._quotes.hasMatch(text[i])) {
+lib/tools/aramaic_dictionary/widgets/aramaic_result_card.dart:39	[,;\n]					2.0	0.4	_alternativeSeparator		56:.split(_alternativeSeparator)
+lib/tools/aramaic_dictionary/widgets/aramaic_result_card.dart:40	\([^)]*\)		ratio=16.1	6.4ms/102.9ms	""+"\n("*n	11.9	1.2	_parenthetical		53:.replaceAll(_parenthetical, ' ')
+lib/tools/aramaic_dictionary/widgets/aramaic_result_card.dart:47	^•\s*					9.7	1.0	_listBullet		54:.replaceAll(_listBullet, '');
+lib/tools/biographies/models/biography.dart:34	^-?\d{1,4}$					0.0	0.0			34:inline:final value = text?.trim(); if (value == null || !RegExp(r'^-?\d{1,4}$').hasMatch(value)) return null; final year = int.tryParse(value);
+lib/tools/biographies/repository/biographies_repository.dart:256	(^|\s)${RegExp.escape(query)}($|\s)	interp						wholeWordPattern	isolate-file	260:? wholeWordPattern | 273:_matchRank(name.literal, query, wholeWordPattern, titleVariant); | 313:final r = _matchRank(work.literal, query, wholeWordPattern, null); | 386:RegExp wholeWordPattern,
+lib/tools/biographies/repository/biographies_repository.dart:261	(^|\s)${RegExp.escape(spellingQuery.unquoted)}($|\s)	interp							isolate-file	261:inline:? wholeWordPattern : RegExp('(^|\\s)${RegExp.escape(spellingQuery.unquoted)}(\$|\\s)'); final spellingWords = spellingQuery.words;
+lib/tools/biographies/repository/biographies_repository.dart:366	$_wordSeparator+	interp						_wordSeparators	isolate-file	371:final words = query.split(_wordSeparators).where((word) => word.isNotEmpty); | 481:for (final word in text.split(_wordSeparators)) {
+lib/tools/biographies/repository/biographies_repository.dart:376	(?:^|$_wordSeparator)$phrase(?:$|$_wordSeparator)	interp							isolate-file	376:inline:.join('$_wordSeparator+'); return RegExp( '(?:^|$_wordSeparator)$phrase(?:\$|$_wordSeparator)',
+lib/tools/biographies/repository/biographies_repository.dart:449	["']					3.4	0.5	_quotes	isolate-file	454:late final String unquoted = literal.replaceAll(_quotes, ''); | 483:final unquoted = word.replaceAll(_quotes, ''); | 485:final quote = unquoted == word ? -1 : word.indexOf(_quotes, 1);
+lib/tools/biographies/repository/biographies_repository.dart:451	$_separator+	interp						_wordSeparators	isolate-file	371:final words = query.split(_wordSeparators).where((word) => word.isNotEmpty); | 481:for (final word in text.split(_wordSeparators)) {
+lib/tools/biographies/repository/biographies_repository.dart:476	(?:^|$_separator)$token(?:$|$_separator)	interp							isolate-file	476:inline:} return RegExp('(?:^|$_separator)$token(?:\$|$_separator)'); }
+lib/tools/calendar/helpers/calendar_date_helpers.dart:212	[\s/.\-]+					43.9	4.5			212:inline:.trim() .split(RegExp(r'[\s/.\-]+')) .where((t) => t.isNotEmpty)
+lib/tools/calendar/helpers/calendar_print_text.dart:55	\s+					43.7	4.7	_whitespace		58:text.split(_whitespace).where((word) => word.isNotEmpty);
+lib/tools/calendar/helpers/parasha_navigation.dart:32	[\u0591-\u05C7]					16.4	1.6			32:inline:String name(Parsha parsha) => names[parsha]!.replaceAll(RegExp('[\u0591-\u05C7]'), '').trim(); var shabbat = addCalendarDays(
+lib/tools/calendar/helpers/parasha_navigation.dart:59	[\u0591-\u05C7]					16.8	1.6			59:inline:final plain = name .replaceAll(RegExp('[\u0591-\u05C7]'), '') .replaceAll(RegExp(r'\s'), '');
+lib/tools/calendar/helpers/parasha_navigation.dart:60	\s					31.0	3.1			60:inline:.replaceAll(RegExp('[\u0591-\u05C7]'), '') .replaceAll(RegExp(r'\s'), ''); if (plain.length < 2) return plain;
+lib/tools/calendar/helpers/parasha_navigation.dart:62	[וי]					17.8	2.0			62:inline:if (plain.length < 2) return plain; final key = plain[0] + plain.substring(1).replaceAll(RegExp('[וי]'), ''); return key.length > 2 && key.endsWith('ל
+lib/tools/calendar/helpers/zmanim_time_format.dart:26	$_ltrIsolateStart(\d{1,2}):(\d{2})([.:]?)$_ltrIsolateEnd	interp						_isolatedClockTimePattern		38:return text.replaceAllMapped(_isolatedClockTimePattern, (match) {
+lib/tools/calendar/helpers/zmanim_time_format.dart:48	^$_ltrIsolateStart?(\d{1,2}):(\d{2})[.:]?$_ltrIsolateEnd?$	interp						_clockTimePattern		57:bool isClockTime(String time) => _clockTimePattern.hasMatch(time); | 77:final clock = _clockTimePattern.firstMatch(time)!;
+lib/tools/calendar/repository/google_calendar_repository.dart:474	(?:^|;)BYDAY=([^;]+)					0.7	0.1			474:inline:? parseCalendarWeekdays( RegExp( r'(?:^|;)BYDAY=([^;]+)',
+lib/tools/calendar/repository/google_calendar_repository.dart:513	(?:^|;)UNTIL=(\d{8})					0.9	0.1	match		516:if (match == null) return null; | 517:final date = match.group(1)!;
+lib/tools/calendar/services/calendar_alert_planner.dart:240	[.:](?=\u2069)					1.1	0.1		isolate-file	240:inline:.zmanTimeForDisplay( timeStr.replaceFirst(RegExp('[.:](?=\u2069)'), ''), twelveHourClock: twelveHourClock,
+lib/tools/calendar/services/calendar_alert_planner.dart:243	[\u2066\u2069]					2.0	0.2		isolate-file	243:inline:) .replaceAll(RegExp('[\u2066\u2069]'), ''); yield PlannedAlert(
+lib/tools/calendar/services/ics_calendar_service.dart:253	^(\d{4})(\d{2})(\d{2})$					0.0	0.0	dateOnlyMatch	isolate-file	254:if (dateOnlyMatch != null || prop.params['VALUE'] == 'DATE') { | 256:dateOnlyMatch ?? RegExp(r'^(\d{4})(\d{2})(\d{2})').firstMatch(raw);
+lib/tools/calendar/services/ics_calendar_service.dart:256	^(\d{4})(\d{2})(\d{2})					0.0	0.0	m	isolate-file	257:if (m == null) return null; | 260:int.parse(m.group(1)!), | 261:int.parse(m.group(2)!), | 262:int.parse(m.group(3)!),
+lib/tools/calendar/services/ics_calendar_service.dart:268	^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$					0.0	0.0	m	isolate-file	257:if (m == null) return null; | 260:int.parse(m.group(1)!), | 261:int.parse(m.group(2)!), | 262:int.parse(m.group(3)!),
+lib/tools/calendar/services/ics_calendar_service.dart:298	\r\n|\n|\r					1.4	0.1		isolate-file	298:inline:static List<String> _unfoldLines(String text) { final rawLines = text.split(RegExp(r'\r\n|\n|\r')); final result = <String>[];
+lib/tools/calendar/services/ics_calendar_service.dart:312	\\(.)					12.0	1.3		isolate-file	312:inline:static String _unescapeText(String value) { return value.replaceAllMapped(RegExp(r'\\(.)'), (m) { final c = m.group(1)!;
+lib/tools/calendar/services/ics_calendar_service.dart:321	[^A-Za-z0-9_@.\-]					99.7	8.8		isolate-file	321:inline:static String _sanitizeIdPart(String value) { return value.replaceAll(RegExp(r'[^A-Za-z0-9_@.\-]'), '_'); }
+lib/tools/calendar/services/ics_calendar_service.dart:359	^(\d{4})(\d{2})(\d{2})(?:T\d{6}Z?)?$					0.0	0.0	match	isolate-file	362:if (match == null) return null; | 367:int.parse(match.group(1)!), | 368:int.parse(match.group(2)!), | 369:int.parse(match.group(3)!),
+lib/tools/calendar/widgets/calendar_times_panel.dart:1206	^\u2066\d{1,2}:\d{2}([.:])\u2069$					0.0	0.0	marker		1215:if (marker != null) | 1217:text: '\u2066$marker\u2069',
+lib/tools/dictionary/dictionary_context_menu_entries.dart:209	\s+					48.6	6.2			209:inline:String _summarizePlainText(String text, {int maxLength = 90}) { final compact = text.replaceAll(RegExp(r'\s+'), ' ').trim(); if (compact.length <= max
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:106	<[^>]*>		ratio=16.3	6.4ms/105.2ms	""+"<\n"*n	12.0	1.3	_htmlTag	isolate-file	263:.replaceAll(_htmlTag, ' ')
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:107	<b>(.*?)</b>					1.1	0.1	_bold	isolate-file	159:final lemmaMatch = _bold.firstMatch(headField); | 175:_matchGroup(_bold, meaningField) ?? _stripTags(meaningField); | 198:final boldLast = _matchGroup(_bold, lastField) ?? _stripTags(lastField);
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:108	<small>(.*?)</small>					0.4	0.1	_small	isolate-file	155:final note = _matchGroup(_small, trimmed); | 247:return text.replaceAll(_small, ' ').replaceAll(_ltrSpan, ' ');
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:109	<span[^>]*>(.*?)</span>					0.4	0.1	_ltrSpan	isolate-file	156:final english = _cleanEnglish(_matchGroup(_ltrSpan, trimmed)); | 247:return text.replaceAll(_small, ' ').replaceAll(_ltrSpan, ' ');
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:113	[a-zA-Z]					17.9	1.8	_latinLetter	isolate-file	177:_latinLetter.hasMatch(afterLemma) && | 181:_latinLetter.hasMatch(trailingField) && | 203:} else if (_latinLetter.hasMatch(boldLast)) {
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:114	[א-ת]					76.5	7.5	_hebrewLetter	isolate-file	178:!_hebrewLetter.hasMatch(afterLemma); | 179:final middleHasHebrew = _hebrewLetter.hasMatch(middleField); | 182:!_hebrewLetter.hasMatch(trailingField); | 1097:if (!_hebrewLetter.hasMatch(aramaic)) return true;
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:115	^([^א-ת]*[a-zA-Z])([א-ת].*)$					0.0	0.0	_joinedLatinAndHebrew	isolate-file	199:final joinedFields = _joinedLatinAndHebrew.firstMatch(boldLast);
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:231	\s+					44.1	4.6		isolate-file	231:inline:) { final tokens = text.split(RegExp(r'\s+')); var translitEnd = 0;
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:264	\s+					44.3	4.7		isolate-file	264:inline:.replaceAll(_htmlTag, ' ') .replaceAll(RegExp(r'\s+'), ' ') .trim();
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:303	[,;]					1.7	0.2	_alternativeSeparator	isolate-file	336:.split(_alternativeSeparator)
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:304	["'״׳]					4.5	0.6	_quotes	isolate-file	339:utils.removeVolwels(part).replaceAll(_quotes, '').trim(),
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:305	(?<!\*)\*\*\*(?!\*)					0.9	0.1	_meaningSeparator	isolate-file	357:.split(_meaningSeparator)
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:306	^\*(?!\*) *					10.2	1.0	_bullet	isolate-file	325:return lines.join('\n').replaceAll(_bullet, '• ');
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:307	'''(?!\s)(.+?)(?<!\s)'''					0.8	0.1	_tripleQuoteBold	isolate-file	321:.replaceAllMapped(_tripleQuoteBold, (match) => '**${match[1]}**')
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:311	\*\*(?!\s)(.+?)(?<!\s)\*\*					0.8	0.1	boldMarkup	isolate-file	314:text.replaceAllMapped(boldMarkup, (match) => match[1]!);
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:377	^\{([^{}]+)\}\s*					0.0	0.0	expressionMatch	isolate-file	379:final expression = expressionMatch?.group(1)?.trim(); | 380:var remaining = expressionMatch == null | 382:: raw.substring(expressionMatch.end).trim();
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:378	^(\S+)(?=\(=)					0.0	0.0	expressionMatch	isolate-file	379:final expression = expressionMatch?.group(1)?.trim(); | 380:var remaining = expressionMatch == null | 382:: raw.substring(expressionMatch.end).trim();
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:386	^\(=\s*([^)]+?)\)\s*					0.0	0.0	expansionAtStart	isolate-file	389:if (expansionAtStart != null) { | 390:expansion = expansionAtStart.group(1)?.trim(); | 391:remaining = remaining.substring(expansionAtStart.end).trim();
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:395	\s+\(=\s*([^)]+?)\)\s*		ratio=16.1	16.2ms/260.4ms	""+" \r"*n	32.9	3.4	inlineExpansion	isolate-file	398:if (inlineExpansion != null) { | 399:expansion = inlineExpansion.group(1)?.trim(); | 400:final before = remaining.substring(0, inlineExpansion.start).trim(); | 401:final after = remaining.substring(inlineExpansion.end).trim();
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:573	^[^\p{L}\p{N}"״׳']+					0.0	0.0		isolate-file	573:inline:.trim() .replaceAll(RegExp(r'''^[^\p{L}\p{N}"״׳']+''', unicode: true), '') .replaceAll(RegExp(r'''[^\p{L}\p{N}"״׳'\s]+$''', unicode: true), '')
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:574	[^\p{L}\p{N}"״׳'\s]+$					371.1	37.2		isolate-file	574:inline:.replaceAll(RegExp(r'''^[^\p{L}\p{N}"״׳']+''', unicode: true), '') .replaceAll(RegExp(r'''[^\p{L}\p{N}"״׳'\s]+$''', unicode: true), '') .trim();
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:592	["״'׳’‘“”]					4.0	0.7	_acronymMarks	isolate-file	589:bool isLikelyAcronym(String raw) => _acronymMarks.hasMatch(raw);
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:1093	[א-ת]					78.9	7.0	_hebrewLetter	isolate-file	178:!_hebrewLetter.hasMatch(afterLemma); | 179:final middleHasHebrew = _hebrewLetter.hasMatch(middleField); | 182:!_hebrewLetter.hasMatch(trailingField); | 1097:if (!_hebrewLetter.hasMatch(aramaic)) return true;
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:1157	\s+					44.1	4.7		isolate-file	1157:inline:.trim() .replaceAll(RegExp(r'\s+'), ' ') .replaceAll('"', '')
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:1167	^[^א-ת"״׳']+					0.0	0.0		isolate-file	1167:inline:.trim() .replaceAll(RegExp("^[^א-ת\"״׳']+"), '') .replaceAll(RegExp("[^א-ת\"״׳'\\s]+\$"), '');
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:1168	[^א-ת"״׳'\s]+$					37.3	3.4		isolate-file	1168:inline:.replaceAll(RegExp("^[^א-ת\"״׳']+"), '') .replaceAll(RegExp("[^א-ת\"״׳'\\s]+\$"), ''); }
+lib/tools/dictionary/repository/dictionary_lookup_repository.dart:1173	[\s\-]+					44.8	4.7		isolate-file	1173:inline:return normalizedEntry .split(RegExp(r'[\s\-]+')) .map((word) => word.trim())
+lib/tools/gematria/gematria_search.dart:111	<h[1-6][^>]*>					1.1	0.1	_headerTagRe	isolate-file	394:if (_headerTagRe.hasMatch(content)) return false;
+lib/tools/gematria/gematria_search.dart:112	^\(([^\)]+)\)					0.0	0.0	_leadingVerseCaptureRe	isolate-file	398:_leadingVerseCaptureRe.firstMatch(content)?.group(1) ?? '';
+lib/tools/gematria/gematria_search.dart:113	^\([^\)]+\)\s*					0.0	0.0	_leadingVersePrefixRe	isolate-file	399:var cleanLine = content.replaceFirst(_leadingVersePrefixRe, '');
+lib/tools/gematria/gematria_search.dart:114	\{[^\}]*\}		ratio=16.2	6.4ms/103.6ms	""+"א{"*n	11.9	1.2	_curlyBracesRe	isolate-file	401:cleanLine = cleanLine.replaceAll(_curlyBracesRe, '');
+lib/tools/gematria/gematria_search.dart:115	\s+					44.8	4.6	_whitespaceRe	isolate-file	588:_stripHtml(s).replaceAll(_whitespaceRe, ' ').trim();
+lib/tools/gematria/gematria_search.dart:117	[\s־׀|]+					46.0	4.9	_wordSeparatorRe	isolate-file	566:/// פיצול ב-[_wordSeparatorRe] במעבר אחד על יחידות הקוד. תו שאינו עברית או | 578:.split(_wordSeparatorRe)
+lib/tools/gematria/gematria_search.dart:118	<[^>]*>		ratio=16.6	6.2ms/103.7ms	""+"<ה"*n	12.4	1.3	_htmlTagRe	isolate-file	595:var cleaned = s.replaceAll(_htmlTagRe, '');
+lib/tools/gematria/gematria_search.dart:119	&[a-zA-Z]+;					12.3	1.3	_namedEntityRe	isolate-file	609:cleaned = cleaned.replaceAll(_namedEntityRe, '');
+lib/tools/gematria/gematria_search.dart:120	&#\d+;					0.8	0.1	_decimalEntityRe	isolate-file	610:cleaned = cleaned.replaceAll(_decimalEntityRe, '');
+lib/tools/gematria/gematria_search.dart:121	&#x[0-9a-fA-F]+;					0.8	0.1	_hexEntityRe	isolate-file	611:return cleaned.replaceAll(_hexEntityRe, '');
+lib/tools/gematria/gematria_search.dart:616	<h([1-6])[^>]*>(.*?)</h\1>					1.2	0.1	_headingCaptureRe	isolate-file	639:for (final match in _headingCaptureRe.allMatches(line)) {
+lib/tools/gematria/gematria_search_screen.dart:93	["'׳״]					3.7	0.5			93:inline:static String linkQueryText(String text) => utils.removeVolwels(text).replaceAll(RegExp(r'''["'׳״]'''), '').trim(); 
+lib/tools/gematria/gematria_search_screen.dart:119	^[א-תםןךףץ\s0-9]+$					0.0	0.0			119:inline:// אותיות עבריות, סופיות, רווחים ומספרים if (!RegExp(r'^[א-תםןךףץ\s0-9]+$').hasMatch(text)) return null; final value = GimatriaSearch.gimatria(text, m
+lib/tools/gematria/gematria_search_screen.dart:122	\s+					45.5	4.7			122:inline:if (!withKolel) return value; return value + text.trim().split(RegExp(r'\s+')).length; }
+lib/tools/measurement_converter/measurement_converter_screen.dart:510	([.]*0+)(?!.*\d)		ratio=15.7	1.5ms/23.5ms	""+"10"*n	39.1	4.1			510:inline:? double.parse(result.toStringAsPrecision(6)).toString() : rounded.replaceAll(RegExp(r'([.]*0+)(?!.*\d)'), ''); }
+lib/tools/measurement_converter/measurement_converter_screen.dart:766	^\d*\.?\d*					0.0	0.0			766:inline:inputFormatters: [ FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')), ],
+lib/tools/measurement_converter/measurement_converter_screen.dart:1259	[0-9.]					2.2	0.1			1259:inline:// Check if the pressed key is a number or decimal point if (RegExp(r'[0-9.]').hasMatch(character)) { // Auto-focus the input field and add the charac
+lib/tools/shamor_zachor/models/mishnah_progress_record.dart:85	^mishnah:[1-9][0-9]*$					0.0	0.0	_unitKey		59:!_unitKey.hasMatch(entry.key as String) ||
+lib/tools/shamor_zachor/services/mishnah_tracking_catalog.dart:150	[\u05f3\u05f4"\x27]					3.5	0.7			150:inline:int? _number(String value) { final bare = value.replaceAll(RegExp('[\u05f3\u05f4"\x27]'), ''); final number = gematriaToNumber(bare);
+lib/tools/tikkun_korim/engine/decalogue_taam.dart:12	[־\s]+					46.4	4.8	_wordSeparator		19:word.split(_wordSeparator).where((p) => p.isNotEmpty).toList();
+lib/tools/tikkun_korim/engine/decalogue_taam.dart:16	\u034F					12.3	1.3	_joiner		21:String _consonants(String word) => stripNikud(word).replaceAll(_joiner, '');
+lib/tools/tikkun_korim/engine/line_paginator.dart:11	\u{E010}([\s\S]*?)\u{E011}([\s\S]*?)\u{E012}					0.3	0.1	_kqPattern		16:word.contains('\u{E010}') ? _kqPattern.firstMatch(word) : null;
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:33	&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);					12.1	1.3	_entityRe		41:return input.replaceAllMapped(_entityRe, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:56	<h2[^>]*>פרק\s+([א-ת"׳]+)\s*</h2>					1.0	0.1	_chapterHeading		223:var text = raw.replaceAllMapped(_chapterHeading, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:60	["׳]					2.9	0.5	_quoteMarks		224:final n = gematriaToNumber(m[1]!.replaceAll(_quoteMarks, '')); | 322:final n = gematriaToNumber(inner.replaceAll(_quoteMarks, ''));
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:61	<h[1-6][^>]*>[\s\S]*?</h[1-6]>					1.1	0.1	_anyHeading		228:text = text.replaceAll(_anyHeading, ' ');
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:65	<sup[^>]*class="footnote-marker"[^>]*>[\s\S]*?</sup>					1.5	0.2	_footnoteMarker		262:text = text.replaceAll(_footnoteMarker, ' ');
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:69	<i[^>]*class="footnote"[^>]*>[\s\S]*?</i>		ratio=16.5	6.5ms/107.0ms	"<i"+"<i"*n	1.2	0.1	_footnote		263:text = text.replaceAll(_footnote, ' ');
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:76	<span[^>]*class="mam-spi-(?:pe|samekh)"[^>]*>\{([פס])\}</span>\s*(?:<sup[^>]*class="footnote-marker"[^>]*>[\s\S]*?</sup>\s*)?<i[^>]*class="footnote"[^>]*>\(אין פרשה בספרי ([^)<]*)\)</i>					0.4	0.1	_traditionParashaNote		241:text = text.replaceAllMapped(_traditionParashaNote, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:86	(\s)($_variantNoteStart(?:[^<()]|</?(?:big|small)>)+\)</i>)($_variantWord)	interp						_leadingVariantNote		247:// _leadingVariantNote סורק כל אות בספר, ורוב ספרי הנביאים בלי הערת חילוף. | 252:_leadingVariantNote,
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:92	((?:$_variantWord[־\s]+)?)($_variantWord)$_variantNoteStart([^<()]*?(?:תימן|אשכנז)) (?:נהוג לכתוב )?($_variantWord)( [^<()]*)?\)</i>	interp						_traditionWordNote		255:text = replaceBeforeSup(text, _traditionWordNote, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:100	($_variantWord)<sup[^>]*class="footnote-marker"[^>]*>[^<]*</sup>\s*<i[^>]*class="footnote"[^>]*>\(במגילות אשכנז ($_variantWord)\)</i>	interp						_ashkenazMegillahNote		113:return replaceBeforeSup(raw, _ashkenazMegillahNote, (m) => m[2]!);
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:170	<big[^>]*>([\s\S]*?)</big>					1.0	0.1	_bigTag		264:text = text.replaceAllMapped(_bigTag, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:171	<small[^>]*>([\s\S]*?)</small>					0.4	0.1	_smallTag		271:text = text.replaceAllMapped(_smallTag, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:172	[א-ת]					78.3	7.2	_hebrewLetter		266:if (_hebrewLetter.hasMatch(content)) { | 273:if (_hebrewLetter.hasMatch(content)) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:173	<span[^>]*class="mam-kq-k"[^>]*>\(([^<()]+)\)[־]?</span>\s*<span[^>]*class="mam-kq-q"[^>]*>\[([^<\[\]]+)\]</span>					0.4	0.1	_kqKThenQ		279:text = text.replaceAllMapped(_kqKThenQ, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:177	<span[^>]*class="mam-kq-q"[^>]*>\[([^<\[\]]+)\]</span>\s*<span[^>]*class="mam-kq-k"[^>]*>\(([^<()]+)\)[־]?</span>					0.5	0.1	_kqQThenK		284:text = text.replaceAllMapped(_kqQThenK, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:181	<span[^>]*class="mam-kq-k"[^>]*>\(([^<()]+)\)[־]?</span>					0.5	0.1	_kqKOnly		291:_kqKOnly,
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:184	<span[^>]*class="mam-kq-q"[^>]*>\[([^<\[\]]+)\]</span>					0.4	0.1	_kqQOnly		295:_kqQOnly,
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:187	<br\s*/?>					0.7	0.1	_brTag		299:text = text.replaceAll(_brTag, ' ');
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:188	<[^>]*>?					12.4	1.3	_anyTag		300:text = text.replaceAll(_anyTag, ' ');
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:189	ֺ					12.4	1.3	_holamHaserForVav		305:text = text.replaceAll(_holamHaserForVav, 'ֹ');
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:190	 {4,}					24.9	2.6	_nbspRun		307:text = text.replaceAll(_nbspRun, ' SEGBREAKMARK ');
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:191	\(([^()\[\]]+?)\)(?:\s|&nbsp;|&thinsp;)*\[([^()\[\]]+?)\]		ratio=162.3	0.0ms/8.1ms	""+" -"*n	13.4	1.5	_parenThenBracket		309:text = text.replaceAllMapped(_parenThenBracket, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:194	\[([^()\[\]]{2,}?)\](?:\s|&nbsp;|&thinsp;)*\(([^()\[\]]{2,}?)\)					12.6	1.3	_bracketThenParen		314:text = text.replaceAllMapped(_bracketThenParen, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:197	\(([א-ת"׳]+)\)					12.3	1.3	_verseMark		320:text = text.replaceAllMapped(_verseMark, (m) {
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:198	־					12.3	1.3	_maqaf		210:s.trim().replaceAll(_whitespaceRun, '').replaceAll(_maqaf, ''); | 328:text = text.replaceAll(_maqaf, '־ ');
+lib/tools/tikkun_korim/engine/raw_text_cleaner.dart:199	\s+					55.3	4.5	_whitespaceRun		210:s.trim().replaceAll(_whitespaceRun, '').replaceAll(_maqaf, ''); | 329:return text.replaceAll(_whitespaceRun, ' ').trim();
+lib/tools/tikkun_korim/engine/special_lines_builder.dart:11	[־-]					1.4	0.1	_maqafOrHyphen		246:w.stam.replaceAll(_maqafOrHyphen, '') == separator; | 301:final c = w.stam.replaceAll(_maqafOrHyphen, '');
+lib/tools/tikkun_korim/engine/special_lines_builder.dart:12	\u{E010}([\s\S]*?)\u{E011}([\s\S]*?)\u{E012}					0.3	0.1	_kqPattern		26:final kq = _kqPattern.firstMatch(word);
+lib/tools/tikkun_korim/engine/special_sections_marker.dart:10	[-]					6.0	0.6	_puaZeiraRabati		109:.replaceAll(_puaZeiraRabati, '')
+lib/tools/tikkun_korim/engine/special_sections_marker.dart:11	[-]					0.9	0.1	_puaKetivQere		110:.replaceAll(_puaKetivQere, '')
+lib/tools/tikkun_korim/engine/special_sections_marker.dart:12	־					11.7	1.2	_maqaf		111:.replaceAll(_maqaf, ' ');
+lib/tools/tikkun_korim/engine/special_sections_marker.dart:13	\s+					42.8	4.5	_spaces		146:for (final piece in _cleanStam(tok.value!).split(_spaces)) { | 208:for (final piece in _cleanStam(tok.value!).split(_spaces)) {
+lib/tools/tikkun_korim/engine/tikkun_engine_impl.dart:128	[֑-ׇ]					16.0	1.6		isolate-file	128:inline:({String bookId, String parashaName})? resolveParasha(String calendarName) { final stripped = calendarName.replaceAll(RegExp('[֑-ׇ]'), '').trim(); fin
+lib/tools/tikkun_korim/engine/tikkun_engine_impl.dart:129	[-–]					1.2	0.1		isolate-file	129:inline:final stripped = calendarName.replaceAll(RegExp('[֑-ׇ]'), '').trim(); final firstName = stripped.split(RegExp('[-–]')).first.trim(); 
+lib/tools/tikkun_korim/engine/tokenizer.dart:19	[֑-ׇׅ]					17.0	1.6	kNikudAndTeamim		30:String stripNikud(String s) => s.replaceAll(kNikudAndTeamim, '');
+lib/tools/tikkun_korim/engine/tokenizer.dart:32	[\n\r]					1.4	0.1	_newlines		49:.replaceAll(_newlines, ' ')
+lib/tools/tikkun_korim/engine/tokenizer.dart:33	\{([פס]):([a-z_]+)\}					0.9	0.1	_traditionMark		51:_traditionMark,
+lib/tools/tikkun_korim/engine/tokenizer.dart:34	^(PETUCHA|SETUMA)NOT([a-z_]+)$					0.0	0.0	_traditionToken		76:final trad = _traditionToken.firstMatch(part);
+lib/tools/tikkun_korim/engine/tokenizer.dart:36	\{פ\}					0.7	0.1	_petuchaMark		54:.replaceAll(_petuchaMark, ' PETUCHA ')
+lib/tools/tikkun_korim/engine/tokenizer.dart:37	\{ס\}					0.8	0.1	_setumaMark		55:.replaceAll(_setumaMark, ' SETUMA ')
+lib/tools/tikkun_korim/engine/tokenizer.dart:38	BOOKBREAKMARKER					0.3	0.1	_bookBreakMark		56:.replaceAll(_bookBreakMark, ' BOOKBREAK ')
+lib/tools/tikkun_korim/engine/tokenizer.dart:39	CHAPTERMARK(\d+)MARK					0.7	0.1	_chapterMark		57:.replaceAllMapped(_chapterMark, (m) => ' CHAPTER${m[1]} ')
+lib/tools/tikkun_korim/engine/tokenizer.dart:40	VERSEMARK(\d+)MARK					0.3	0.1	_verseMarkTok		58:.replaceAllMapped(_verseMarkTok, (m) => ' VERSE${m[1]} ')
+lib/tools/tikkun_korim/engine/tokenizer.dart:41	SEGBREAKMARK					0.3	0.1	_segBreakMark		59:.replaceAll(_segBreakMark, ' SEGBREAK ')
+lib/tools/tikkun_korim/engine/tokenizer.dart:42	\s+					42.6	4.8	_spaces		60:.replaceAll(_spaces, ' ')
+lib/tools/tikkun_korim/engine/tokenizer.dart:43	^CHAPTER(\d+)$					0.0	0.0	_chapterToken		88:final ch = _chapterToken.firstMatch(part);
+lib/tools/tikkun_korim/engine/tokenizer.dart:44	^VERSE(\d+)$					0.0	0.0	_verseToken		98:final vs = _verseToken.firstMatch(part);
+lib/tools/tikkun_korim/export/tikkun_vector_ops.dart:246	[A-Za-z0-9]+					30.1	3.1	_ltrSegment		417:for (final match in _ltrSegment.allMatches(run.text)) {
+lib/tools/tikkun_korim/models/tikkun_models.dart:367	\s+					48.6	4.7			367:inline:Set<String> get cssClasses => cssClass == null ? const {} : cssClass!.split(RegExp(r'\s+')).toSet(); }
+lib/tools/tikkun_korim/models/tikkun_vav_ketia.dart:35	[\uE140-\uE14A]					1.3	0.1	_vavKetiaGlyphs		39:text.replaceAll(_vavKetiaGlyphs, 'ו');
+lib/tools/tikkun_korim/view/tikkun_korim_screen.dart:305	[<>:"/\\|?*]					7.1	0.7			305:inline:} final sanitized = title.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_'); return sanitized.isEmpty ? 'תיקון קוראים' : sanitized;
+lib/tools/tikkun_korim/view/widgets/reader_row.dart:681	י([֑-ׇֿ-]*)ה([֑-ׇֿ-]*)ו([֑-ׇֿ-]*)ה					15.8	1.6	_divineNamePattern	isolate-file	687:_divineNamePattern,
+lib/tools/view/tools_launcher_panel.dart:63	[֑-ׇ]					16.0	1.6	_toolSearchNiqqudRe		73:.replaceAll(_toolSearchNiqqudRe, '')
+lib/tools/view/tools_launcher_panel.dart:66	["'`׳״\-–—]					5.6	0.7	_toolSearchPunctuationRe		74:.replaceAll(_toolSearchPunctuationRe, '')
+lib/tools/view/tools_launcher_panel.dart:67	\s+					43.5	4.6	_toolSearchWhitespaceRe		75:.replaceAll(_toolSearchWhitespaceRe, ' ')
+lib/tools/view/tools_launcher_panel.dart:134	[ךםןףץ]					4.9	0.6	_finalHebrewLetter		152:_finalHebrewLetter,
+lib/tour/models/tour_shortcuts.dart:59	\n\n[^\n]*\{shortcut\}[^\n]*					0.8	0.1			59:inline:return shortcut == null ? text.replaceFirst(RegExp(r'\n\n[^\n]*\{shortcut\}[^\n]*'), '') : text;
+lib/tzurat_hadaf/repository/talmud_daf_fonts.dart:344	^[0-9a-f]{64}$					0.0	0.0	_sha256		354:if (!_sha256.hasMatch(font.sha256) || | 355:(bold != null && (boldSha == null || !_sha256.hasMatch(boldSha)))) {
+lib/tzurat_hadaf/utils/daf_page_text_profile.dart:358	 $kDivineNameWordJoiner+(?= )	interp						_hiddenWord		362:withoutDivineNameJoiners(text.replaceAll(_hiddenWord, ''));
+lib/tzurat_hadaf/utils/daf_page_text_profile.dart:394	\s+					43.5	4.7			394:inline:.split('\n') .map((line) => line.replaceAll(RegExp(r'\s+'), ' ').trim()) .where((line) => line.isNotEmpty)
+lib/tzurat_hadaf/utils/daf_page_text_profile.dart:434	[^־|׀]+					11.9	1.2	_markPart		454:.replaceAllMapped(_markPart, (m) => part(m[0]!)),
+lib/tzurat_hadaf/view/daf_highlights.dart:349	\P{L}					257.5	27.5	_nonLetter		352:String _bare(String word) => word.replaceAll(_nonLetter, '');
+lib/tzurat_hadaf/view/daf_highlights.dart:386	<\/?(?:br|p|div|li|h[1-6])\b					12.7	1.3	_contractBreakTag		425:if (_contractBreakTag.matchAsPrefix(raw, i) != null) close();
+lib/tzurat_hadaf/view/daf_selection_actions.dart:159	[\s\u0085]+					43.8	4.5	_space		153:text: pieces[key]!.join(' ').replaceAll(_space, ' ').trim(), | 205:final pattern = RegExp(tokens.map(RegExp.escape).join(_space.pattern)); | 504:final flat = text?.replaceAll(_space, ' ');
+lib/update/differential/managed_paths.dart:29	^[A-Za-z]:					0.0	0.0			29:inline:if (path.startsWith('/')) return 'path must be relative'; if (RegExp(r'^[A-Za-z]:').hasMatch(path)) return 'path must be relative'; for (final segment
+lib/update/differential/swap_plan.dart:148	^[0-9a-f]{64}$					0.0	0.0			148:inline:String requireHash(Object? value, String what) { if (value is! String || !RegExp(r'^[0-9a-f]{64}$').hasMatch(value)) { _invalid('$what: sha256 must be
+lib/update/differential/tree_fs.dart:184	^[A-Za-z]:					0.0	0.0		isolate-file	184:inline:if (target.contains('\\')) return 'link target must use forward slashes'; if (target.startsWith('/') || RegExp(r'^[A-Za-z]:').hasMatch(target)) { retu
+lib/update/differential/update_package.dart:22	^[0-9a-f]{64}$					0.0	0.0	_sha256Pattern	isolate-file	260:if (entrySha is! String || !_sha256Pattern.hasMatch(entrySha)) { | 263:if (newSha is! String || !_sha256Pattern.hasMatch(newSha)) { | 275:if (oldSha is! String || !_sha256Pattern.hasMatch(oldSha)) { | 318:if (oldSha is! String || !_sha256Pattern.hasMatch(oldSha)) {
+lib/update/differential/update_package.dart:23	[^A-Za-z0-9._-]					90.1	8.4	_unsafeTagCharacters	isolate-file	32:tag.trim().replaceAll(_unsafeTagCharacters, '_');
+lib/update/linux_installer.dart:37	^[0-9a-f]{64}$					0.0	0.0			37:inline:if (expectedSha256 == null) return '$install $quoted'; if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(expectedSha256)) { throw ArgumentError('Not a SHA-256: 
+lib/update/macos_installer.dart:49	^[0-9a-f]{64}$					0.0	0.0			49:inline:if (expectedSha256 != null && !RegExp(r'^[0-9a-f]{64}$').hasMatch(expectedSha256)) { throw ArgumentError('Not a SHA-256: $expectedSha256');
+lib/update/my_update_widget.dart:409	^v?\d+\.\d+\.\d+(?:\.\d+)?(?:\+\d{1,9})?$					0.0	0.0			409:inline:tag is! String || !RegExp( r'^v?\d+\.\d+\.\d+(?:\.\d+)?(?:\+\d{1,9})?$',
+lib/update/my_update_widget.dart:448	^\s*(?:(?:#{1,6}|[*-])\s*)?\*{0,2}v?(\d+(?:\.\d+){1,3}(?:[-+][^\s*]+)?)\*{0,2}\s*$					0.0	0.0	_changelogHeadingPattern		571:final match = _changelogHeadingPattern.firstMatch(line);
+lib/update/private_directory_check.dart:66	"(S-1-[0-9-]+)"					0.5	0.1	match		67:return match?.group(1); | 191:if (match == null) return false; | 192:final parts = match.group(1)!.split(';'); | 208:offset = match.end;
+lib/update/private_directory_check.dart:128	^0[xX][0-9a-fA-F]{1,8}$					0.0	0.0			128:inline:if (field.startsWith('0x') || field.startsWith('0X')) { if (!RegExp(r'^0[xX][0-9a-fA-F]{1,8}$').hasMatch(field)) return null; final mask = int.parse(f
+lib/update/private_directory_check.dart:151	^S-1-[0-9]+(?:-[0-9]+){1,15}$					0.0	0.0	_sid		159:_sid.hasMatch(value) || _sidAlias.hasMatch(value); | 170:if (!_sid.hasMatch(user)) return false;
+lib/update/private_directory_check.dart:152	^[A-Z]{2}$					0.0	0.0	_sidAlias		159:_sid.hasMatch(value) || _sidAlias.hasMatch(value);
+lib/update/private_directory_check.dart:153	^(?:O:([^:()]*))?(?:G:([^:()]*))?D:					0.0	0.0	_descriptorPrefix		174:final descriptor = _descriptorPrefix.matchAsPrefix(sddl);
+lib/update/private_directory_check.dart:154	\(([^()]*)\)					12.2	1.5	_ace		190:final match = _ace.matchAsPrefix(sddl, offset);
+lib/update/private_directory_check.dart:155	P|AR|AI					3.1	0.3	_daclFlags		186:if (!_onlySddlFlags(sddl.substring(descriptor.end, offset), _daclFlags)) {
+lib/update/private_directory_check.dart:156	OI|CI|NP|IO|ID					2.0	0.2	_aceFlags		195:!_onlySddlFlags(parts[1], _aceFlags) ||
+lib/update/signature/openpgp.dart:226	^-----BEGIN (PGP [A-Z ]+)-----[ \t]*$					0.0	0.0	_armorBegin		262:final begin = _armorBegin.firstMatch(first);
+lib/update/signature/openpgp.dart:227	^[A-Za-z0-9-]+: .*$					0.0	0.0	_armorHeader		287:if (!_armorHeader.hasMatch(h)) {
+lib/update/signature/openpgp.dart:228	^[A-Za-z0-9+/]+={0,2}$					0.0	0.0	_base64Line		315:if (!_base64Line.hasMatch(l)) {
+lib/update/signature/openpgp.dart:229	^=[A-Za-z0-9+/]{4}$					0.0	0.0	_crcLine		308:if (!_crcLine.hasMatch(l)) {
+lib/update/signature/openpgp.dart:1649	[\s:]					31.6	3.2			1649:inline:String normalizeFingerprint(String value) { var v = value.replaceAll(RegExp(r'[\s:]'), '').toUpperCase(); if (v.startsWith('0X')) v = v.substring(2);
+lib/update/signature/openpgp.dart:1651	^[0-9A-F]{40}$					0.0	0.0			1651:inline:if (v.startsWith('0X')) v = v.substring(2); if (!RegExp(r'^[0-9A-F]{40}$').hasMatch(v)) { throw OpenPgpException('not a 40-hex-digit v4 fingerprint: "
+lib/update/signature/release_data.dart:88	^[A-Za-z0-9._+-]+$					0.0	0.0	_safeName		98:_safeName.hasMatch(name);
+lib/update/signature/release_data.dart:89	^[0-9a-f]{64}$					0.0	0.0	_sha256Hex		100:bool isSha256Hex(String value) => _sha256Hex.hasMatch(value); | 299:if (sha is! String || !_sha256Hex.hasMatch(sha)) { | 721:if (!isSafeAssetName(name) || sha is! String || !_sha256Hex.hasMatch(sha)) {
+lib/update/signature/release_data.dart:90	^[A-Za-z0-9._+-]{1,128}$					0.0	0.0	_safeTag		251:if (tag is! String || !_safeTag.hasMatch(tag)) {
+lib/update/signature/release_data.dart:104	^([0-9a-f]{64})  ([A-Za-z0-9._+-]+)$					0.0	0.0	_sumsLine		129:final match = _sumsLine.firstMatch(line);
+lib/update/signature/release_data.dart:339	^v?(\d{1,9})\.(\d{1,9})(?:\.(\d{1,9}))?(?:\.(\d{1,9}))?(?:\+(\d{1,9}))?$					0.0	0.0	_pattern		344:final m = _pattern.firstMatch(tag.trim());
+lib/user_content_import/services/user_book_versions.dart:161	\s+					44.1	4.8			161:inline:.replaceAll('׳', "'") .replaceAll(RegExp(r'\s+'), ' ') .trim();
+lib/user_content_import/services/user_book_versions.dart:175	[,/\\>]					3.7	0.4			175:inline:final segments = [ for (final part in (path ?? '').split(RegExp(r'[,/\\>]'))) if (normalizeVersionTitle(part) case final s when s.isNotEmpty) s,
+lib/user_content_import/services/user_headings_builder.dart:174	\s+					45.5	4.6			174:inline:stripHtmlIfNeeded(text), ).replaceAll(RegExp(r'\s+'), ' ').trim(); }
+lib/user_content_import/services/user_import_parser.dart:640	(?:^|[,\s])אות\s+([א-ת][א-ת$_gershayim]*)	interp						_anchorLabelRegex		648:final raw = _anchorLabelRegex.firstMatch(ref)?.group(1);
+lib/user_content_import/services/user_import_parser.dart:650	[$_gershayim]+$	interp								650:inline:if (raw == null) return null; final trimmed = raw.replaceAll(RegExp('[$_gershayim]+\$'), ''); return trimmed.isEmpty ? null : trimmed;
+lib/user_content_import/services/user_link_ref_resolver.dart:159	["'״׳]					3.3	0.5	_titleQuotes		160:String _looseTitleKey(String title) => title.replaceAll(_titleQuotes, '');
+lib/utils/file/disk_free_space.dart:112	\s+					43.8	5.0		isolate-file	112:inline:// שורת הנתונים של df -k: Filesystem 1K-blocks Used Available Use% Mount final parts = lines.last.trim().split(RegExp(r'\s+')); if (parts.length < 4) 
+lib/utils/file/document_converter.dart:465	[/\\]					2.6	0.3		isolate-file	465:inline:String _titleFromPath(String filePath) { final sep = filePath.lastIndexOf(RegExp(r'[/\\]')); final name = sep < 0 ? filePath : filePath.substring(sep 
+lib/utils/file/document_format.dart:222	[/\\]					2.6	0.2			222:inline:if (dot < 0 || dot == path.length - 1) return null; final sep = path.lastIndexOf(RegExp(r'[/\\]')); if (dot < sep) return null; // הנקודה בתיקייה, לא 
+lib/utils/file/document_format.dart:321	<(?:([\w.-]+):)?([\w.-]+)[\s>]					12.8	1.3	_xmlTagPattern		310:for (final match in _xmlTagPattern.allMatches(head)) {
+lib/utils/file/docx_to_otzaria.dart:362	[\u0590-\u109F\u1780-\u17FF\uFB1D-\uFDFF\uFE70-\uFEFC]+					35.7	4.1	_complexText	isolate-file	370:final match = _complexText.firstMatch(text); | 381:_complexText,
+lib/utils/file/docx_to_otzaria.dart:637	&lt;(/?)(b|i|u|big|small|sup|sub|br|h[1-6])&gt;					0.8	0.2	_otzariaTagEntityRegExp	isolate-file	650:_otzariaTagEntityRegExp,
+lib/utils/file/docx_to_otzaria.dart:704	heading\s*([1-6])					0.7	0.1	en	isolate-file	705:if (en != null) return int.parse(en.group(1)!);
+lib/utils/file/docx_to_otzaria.dart:707	כותרת\s*([1-6])					1.4	0.1	he	isolate-file	708:if (he != null) return int.parse(he.group(1)!);
+lib/utils/file/docx_to_otzaria.dart:1267	\s+					43.7	5.0	_footnoteWhitespace	isolate-file	1290:final text = child.innerText.replaceAll(_footnoteWhitespace, ' ');
+lib/utils/file/docx_to_otzaria.dart:1542	\s					31.3	3.2		isolate-file	1542:inline:// ה-base64 שבמסמך גדול פי ~4/3 מהתמונה; התקרה נבדקת על הגודל המפוענח. final encoded = data.innerText.replaceAll(RegExp(r'\s'), ''); if (encoded.lengt
+lib/utils/file/epub_to_otzaria.dart:448	^[a-zA-Z][a-zA-Z0-9+.-]*:					0.0	0.0	_schemeRegExp		458:if (_schemeRegExp.hasMatch(h)) return '';
+lib/utils/file/epub_to_otzaria.dart:645	^[\[\(]?([0-9]{1,4}|[*†‡§]|[a-zA-Z]|[א-ת]{1,2}["״]?[א-ת]?[׳']?)[\]\)]?$					0.0	0.0	_noteMarkerRegExp		654:return _noteMarkerRegExp.hasMatch(t);
+lib/utils/file/epub_to_otzaria.dart:658	^[↩↵⤴⤶←→↑⬆^«»]+$					0.0	0.0	_backlinkSymbolRegExp		743:if (_isNoteMarkerText(t) || _backlinkSymbolRegExp.hasMatch(t)) return;
+lib/utils/file/epub_to_otzaria.dart:661	^[\[\(]+|[\]\)]+$					26.7	2.8	_markerTrimRegExp		709:_markerTrimRegExp, | 751:final core = marker.replaceAll(_markerTrimRegExp, '');
+lib/utils/file/epub_to_otzaria.dart:754	^[\[\(]?					0.0	0.0			754:inline:text = text.replaceFirst( RegExp(r'^[\[\(]?' + RegExp.escape(core) + r'[\]\)]?[\s.,:;)\-]+'), '',
+lib/utils/file/epub_to_otzaria.dart:928	<[^>]*>		ratio=19.4	6.5ms/125.4ms	""+" <"*n	12.3	1.3			928:inline:if (synthesizedTitle == null) return false; final plain = blockHtml.replaceAll(RegExp(r'<[^>]*>'), '').trim(); return plain == synthesizedTitle.trim()
+lib/utils/file/file_hidden_utils.dart:14	[/\\]					2.6	0.3	_pathSeparator		19:final name = entityPath.split(_pathSeparator).last;
+lib/utils/file/html_sanitizer.dart:106	\s+					44.2	4.6			106:inline:final safe = value .split(RegExp(r'\s+')) .where(
+lib/utils/file/html_to_otzaria.dart:169	<meta[^>]+charset\s*=\s*["'\s]?([a-zA-Z0-9_\-]+)					0.6	0.1	_metaCharsetPattern		199:final match = _metaCharsetPattern.firstMatch(head);
+lib/utils/file/html_to_otzaria.dart:204	<(?:script|style|title|textarea)\b[^<>]*/>					1.8	0.2	_selfClosingRawTextTag		212:html.replaceAll(_selfClosingRawTextTag, '');
+lib/utils/file/html_to_otzaria.dart:326	^data:([a-zA-Z0-9./+-]+)\s*;\s*base64\s*,					0.0	0.0	_dataUriPattern		368:if (_dataUriPattern.hasMatch(src)) return _resolveDataUri(src); | 373:final match = _dataUriPattern.firstMatch(src)!;
+lib/utils/file/html_to_otzaria.dart:470	\s					30.8	3.1	_base64Whitespace		381:src.substring(match.end).replaceAll(_base64Whitespace, ''),
+lib/utils/file/html_to_otzaria.dart:471	^[a-zA-Z][a-zA-Z0-9+.-]*:					0.0	0.0	_schemePattern		403:if (_schemePattern.hasMatch(src)) return const _ResolvedImage.missing();
+lib/utils/file/html_to_otzaria.dart:1300	padding:[^;]*					0.4	0.1			1300:inline:: otzariaTableCellStyle.replaceFirst( RegExp(r'padding:[^;]*'), 'padding: ${cellPadding}px',
+lib/utils/file/html_to_otzaria.dart:1728	\s+					44.7	4.6			1728:inline:String? _decorationColorToken(String declaration) { for (final token in declaration.split(RegExp(r'\s+'))) { if (token.isEmpty) continue;
+lib/utils/file/html_to_otzaria.dart:1852	\r\n|\r|\n					1.4	0.1	_lineBreaks		1564:return escapeHtmlText(data).replaceAll(_lineBreaks, '<br>');
+lib/utils/file/html_to_otzaria.dart:1853	[ \t\r\n\f]+					42.6	4.4	_whitespaceRun		1860:s.contains(_collapsibleWhitespace) ? s.replaceAll(_whitespaceRun, ' ') : s;
+lib/utils/file/html_to_otzaria.dart:1856	[\t\r\n\f]| {2,}					37.5	3.8	_collapsibleWhitespace		1860:s.contains(_collapsibleWhitespace) ? s.replaceAll(_whitespaceRun, ' ') : s;
+lib/utils/file/legacy_word_properties.dart:468	(?:heading|título|titre|überschrift|כותרת)\s*([1-9])					8.4	0.9	_headingName		549:final match = _headingName.firstMatch(String.fromCharCodes(units));
+lib/utils/file/legacy_word_to_otzaria.dart:581	\s+					44.3	4.9			581:inline:} return buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim(); }
+lib/utils/file/markdown_to_otzaria.dart:230	^${RegExp.escape(legacy)}-\d+$	interp								230:inline:return id == legacy || RegExp('^${RegExp.escape(legacy)}-\\d+\$').hasMatch(id); }
+lib/utils/file/markdown_to_otzaria.dart:234	[\s_]+					44.0	4.7	_legacyIdSeparators		227:.replaceAll(_legacyIdSeparators, '-')
+lib/utils/file/markdown_to_otzaria.dart:235	[^a-z0-9-]					102.1	10.8	_legacyIdDisallowed		228:.replaceAll(_legacyIdDisallowed, '');
+lib/utils/file/markdown_to_otzaria.dart:236	\r?\n					24.5	2.6	_lineBreak		251:final lines = normalized.split(_lineBreak);
+lib/utils/file/mobile_pdf_export_core.dart:61	[<>:"/\\|?*\x00-\x1f\x7f]					17.8	2.1			61:inline:String safeMobilePdfFileName(String value) { var stem = value.replaceAll(RegExp(r'[<>:"/\\|?*\x00-\x1f\x7f]'), '_').trim(); while (stem.toLowerCase().
+lib/utils/file/mobile_pdf_export_core.dart:65	[ .]+$					29.6	3.2			65:inline:} stem = stem.replaceFirst(RegExp(r'[ .]+$'), ''); if (stem.isEmpty || stem == '.' || stem == '..') stem = 'document';
+lib/utils/file/odt_to_otzaria.dart:530	^heading\s*(\d+)$					0.0	0.0	match		531:if (match == null) return null; | 532:return int.tryParse(match.group(1)!)?.clamp(1, 6);
+lib/utils/file/page_map_builder.dart:74	[־‐-―]					1.3	0.1			74:inline:final collapsed = s .replaceAll(RegExp(r'[־‐-―]'), '-') .replaceAll(RegExp(r'\s+'), ' ');
+lib/utils/file/page_map_builder.dart:75	\s+					43.5	4.6			75:inline:.replaceAll(RegExp(r'[־‐-―]'), '-') .replaceAll(RegExp(r'\s+'), ' '); return stripNonRefChars(collapsed).toLowerCase().trim();
+lib/utils/file/page_map_builder.dart:79	[^\p{L}\p{N}\s/.-]					329.1	34.6	_nonRefChars		81:/// מסיר מ-[s] את מה שאינו אות, ספרה, רווח או `/.-`, כמו [_nonRefChars]. | 99:if (i == 0) return s.replaceAll(_nonRefChars, ''); | 100:kept.write(s.substring(i).replaceAll(_nonRefChars, ''));
+lib/utils/file/page_map_builder.dart:126	^דף\s+([א-ת]{1,4})\s*(?:-\s*)?(\.|ע?[אב]|עמוד\s*[אב])?$					0.0	0.0	_dafLabelPattern		140:final match = _dafLabelPattern.firstMatch(ref.trim());
+lib/utils/file/rtf_to_otzaria.dart:1047	(?:heading|כותרת)\s*(\d+)					2.4	0.3	match		1050:if (match == null) return null; | 1051:return int.tryParse(match.group(1)!)?.clamp(1, 6);
+lib/utils/file/rtf_to_otzaria.dart:1109	^<sup>\s*(\S+?)\s*</sup>\s*					0.0	0.0	echo		1110:if (candidate.isNotEmpty && echo != null) { | 1111:final fullMark = echo[1]!; | 1121:if (mark.isNotEmpty) body = body.substring(echo.end);
+lib/utils/file/rtf_to_otzaria.dart:1181	[^0-9a-fA-F]					88.1	9.3			1181:inline: final hex = _pictureHex.toString().replaceAll(RegExp(r'[^0-9a-fA-F]'), ''); _pictureHex.clear();
+lib/utils/file/rtf_to_otzaria.dart:1287	^(?:<br>|\s)+					0.0	0.0			1287:inline:String _trimBreaks(String html) => html .replaceAll(RegExp(r'^(?:<br>|\s)+'), '') .replaceAll(RegExp(r'(?:<br>|\s)+$'), '');
+lib/utils/file/rtf_to_otzaria.dart:1288	(?:<br>|\s)+$					42.8	4.4			1288:inline:.replaceAll(RegExp(r'^(?:<br>|\s)+'), '') .replaceAll(RegExp(r'(?:<br>|\s)+$'), ''); 
+lib/utils/file/save_file_with_extension.dart:65	^\.+					0.0	0.0			65:inline:Future<String> ensureFileExtension(String path, String extension) async { final normalizedExtension = extension.replaceFirst(RegExp(r'^\.+'), ''); if 
+lib/utils/file/save_target_name.dart:5	[\\/:*?"<>|]					5.6	0.8			5:inline:final cleaned = (requested ?? '') .replaceAll(RegExp(r'[\\/:*?"<>|]'), '') .trim();
+lib/utils/file/save_target_name.dart:10	^\.+					0.0	0.0			10:inline:?.trim() .replaceFirst(RegExp(r'^\.+'), '') .toLowerCase();
+lib/utils/file/save_target_name.dart:13	^[a-z0-9]+$					0.0	0.0			13:inline:if (normalizedExtension == null || normalizedExtension.isEmpty) return base; if (!RegExp(r'^[a-z0-9]+$').hasMatch(normalizedExtension)) { throw Argume
+lib/utils/file/system_font_locator.dart:35	[^\p{L}\p{N}]					283.3	30.2			35:inline:static String _compact(String s) => s.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{N}]', unicode: true), ''); }
+lib/utils/file/toc_parser.dart:15	^(#{1,6})\s+(.+?)\s*$					0.0	0.0	_markdownHeading		49:? _markdownHeading.firstMatch(line)
+lib/utils/file/toc_parser.dart:16	^<h([1-6])(?:\s[^>]*)?>.*?</h\1\s*>					0.0	0.0	_closedHtmlHeading		71:final heading = _closedHtmlHeading.firstMatch(line)?.group(0) ?? line;
+lib/utils/file/toc_parser.dart:113	<[^>]*>		ratio=17.8	6.8ms/120.0ms	"<"+"<#"*n	12.0	1.3			113:inline:static String _stripHtmlTags(String html) { return html.replaceAll(RegExp(r'<[^>]*>'), '').trim(); }
+lib/utils/file/user_font_importer.dart:137	[^A-Za-z0-9._-]+					14.4	1.4			137:inline:.basenameWithoutExtension(sourcePath) .replaceAll(RegExp(r'[^A-Za-z0-9._-]+'), '_'); if (!RegExp('[A-Za-z0-9]').hasMatch(base)) base = 'font';
+lib/utils/file/user_font_importer.dart:138	[A-Za-z0-9]					17.8	1.7			138:inline:.replaceAll(RegExp(r'[^A-Za-z0-9._-]+'), '_'); if (!RegExp('[A-Za-z0-9]').hasMatch(base)) base = 'font'; for (var n = 1; ; n++) {
+lib/utils/file/word_xml_to_otzaria.dart:121	\s					29.8	3.0	_whitespace		93:final data = base64Decode(binary.innerText.replaceAll(_whitespace, ''));
+lib/utils/github_release_api.dart:8	^sha256:[0-9a-fA-F]{64}$					0.0	0.0	_sha256Digest		4:if (digest is! String || !_sha256Digest.hasMatch(digest)) return null;
+lib/utils/navigation/talmud_bavli_open_format.dart:29	\s*[/,]\s*		ratio=16.1	13.9ms/224.0ms	""+"\n\t"*n	27.1	2.9			29:inline:final parts = rawPath .split(RegExp(r'\s*[/,]\s*')) .where((p) => p.isNotEmpty)
+lib/utils/navigation/talmud_bavli_open_format.dart:43	[/\\]+					23.6	2.5			43:inline:final segments = book.path .split(RegExp(r'[/\\]+')) .where((s) => s.isNotEmpty)
+lib/utils/text/copy_utils.dart:384	<h([1-6])[^>]*>(.*?)</h\1>					1.1	0.1	hTag		396:for (final match in hTag.allMatches(line).toList().reversed) {
+lib/utils/text/copy_utils.dart:444	<[^>]*>		ratio=16.8	6.5ms/109.3ms	""+"<A"*n	12.4	1.2			444:inline:static String _cleanHtml(String s) { final noTags = s.replaceAll(RegExp(r'<[^>]*>'), ''); return noTags.replaceAll(RegExp(r'\s+'), ' ').trim();
+lib/utils/text/copy_utils.dart:445	\s+					43.8	4.6			445:inline:final noTags = s.replaceAll(RegExp(r'<[^>]*>'), ''); return noTags.replaceAll(RegExp(r'\s+'), ' ').trim(); }
+lib/utils/text/copy_utils.dart:513	<br\s*/?>					0.9	0.1			513:inline:final withBreaks = htmlText.replaceAll( RegExp(r'<br\s*/?>', caseSensitive: false), ' ',
+lib/utils/text/copy_utils.dart:537	\s+					41.7	4.8			537:inline:static String _normalizeCopiedText(String text) { return text.replaceAll(RegExp(r'\s+'), ' ').trim(); }
+lib/utils/text/css_whitelist.dart:56	^-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|pt|em|%)?$					0.0	0.0	_length		78:String? _lengthValue(String value) => _length.hasMatch(value) ? value : null; | 85:if (!_length.hasMatch(part)) return null; | 245:value.endsWith('%') && _length.hasMatch(value) ? value : null; | 261:} else if (_length.hasMatch(part)) {
+lib/utils/text/css_whitelist.dart:61	^\d{1,4}$					0.0	0.0	_positiveInteger		398:if (v == null || !_positiveInteger.hasMatch(v)) return null;
+lib/utils/text/css_whitelist.dart:64	^[a-zA-Z][a-zA-Z0-9-]*$					0.0	0.0	_bareFontName		138:_bareFontName.hasMatch(unquoted)) {
+lib/utils/text/css_whitelist.dart:67	^[\w֐-׿][\w֐-׿ .-]*$					0.0	0.0	_quotedFontName		142:if (!_quotedFontName.hasMatch(unquoted)) return null;
+lib/utils/text/css_whitelist.dart:90	\s+					43.8	4.8	_whitespace		82:final parts = value.split(_whitespace).where((p) => p.isNotEmpty).toList(); | 218:.split(_whitespace) | 251:.split(_whitespace) | 280:final parts = raw.split(_whitespace).where((p) => p.isNotEmpty).toList();
+lib/utils/text/find_ref_text_matching.dart:540	(?<=[,;()\[\]–—]|\s-\s)					26.1	2.6	_headingClauseBreak		512:for (final clause in wholePath ? [text] : text.split(_headingClauseBreak)) {
+lib/utils/text/find_ref_text_matching.dart:555	^ת*[קרש]?(?:טו|טז|[יכלמנסעפצ]?[א-ט]?)$					0.0	0.0	_hebrewNumber		561:token.isNotEmpty && _hebrewNumber.hasMatch(token);
+lib/utils/text/heading_slug.dart:3	[^\p{L}\p{N}\p{M}_\s-]					339.5	35.8	_disallowed		17:if (ch.contains(_disallowed)) return _classes[unit] = _remove; | 22:lowered.replaceAll(_disallowed, '').replaceAll(_whitespace, '-');
+lib/utils/text/heading_slug.dart:4	\s					31.7	3.1	_whitespace		18:return _classes[unit] = ch.contains(_whitespace) ? _dash : _keep; | 22:lowered.replaceAll(_disallowed, '').replaceAll(_whitespace, '-');
+lib/utils/text/html_link_handler.dart:284	\bid\s*=\s*"${RegExp.escape(fragment)}"	interp						idPattern		285:final index = lines.indexWhere(idPattern.hasMatch);
+lib/utils/text/html_link_handler.dart:556	<[^>]*>		ratio=18.4	6.8ms/124.7ms	""+"< "*n	12.4	1.3	tagPattern		565:lines[i].replaceAll(tagPattern, '').trim(), | 576:final cleanLine = lines[i].replaceAll(tagPattern, '').trim();
+lib/utils/text/html_link_handler.dart:582	דף\s+([א-ת]{1,3})					1.1	0.1	_pagePattern		588:final match = _pagePattern.firstMatch(text);
+lib/utils/text/html_link_handler.dart:583	^([א-ת]{1,3})(?:\s|$)					0.0	0.0	_leadingNumberPattern		594:final numberMatch = _leadingNumberPattern.firstMatch(text.trim());
+lib/utils/text/html_link_handler.dart:584	\s+					42.7	4.8	_whitespaceRun		608:final cleanText = text.trim().replaceAll(_whitespaceRun, ''); | 609:final cleanHeader = headerName.trim().replaceAll(_whitespaceRun, '');
+lib/utils/text/html_link_handler.dart:638	<(?:h[1-6]|a)\b[^>]*\b(?:name|id)\s*=\s*(["\'])${RegExp.escape(trimmed)}\1	interp						pattern		646:if (pattern.hasMatch(lines[index])) return index;
+lib/utils/text/inline_style.dart:125	^(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|[a-zA-Z]+)$					0.0	0.0	_cssColorPattern		122:return _cssColorPattern.hasMatch(v) ? v : null; | 140:if (_cssColorPattern.hasMatch(v)) return v;
+lib/utils/text/inline_style.dart:145	^(?:rgba?|hsla?)\(\s*-?[\d.]+%?\s*,\s*-?[\d.]+%?\s*,\s*-?[\d.]+%?(?:\s*,\s*-?[\d.]+%?)?\s*\)$					0.0	0.0	_cssColorFunctionPattern		141:return _cssColorFunctionPattern.hasMatch(v) ? v : null;
+lib/utils/text/otzaria_markup.dart:19	[\r\n]+					24.3	2.6	_lineBreaks		16:? text.replaceAll(_lineBreaks, ' ')
+lib/utils/text/ref_helper.dart:397	\p{Mn}					145.6	15.5	_nonSpacingMarks		387:.replaceAll(_nonSpacingMarks, '') // ניקוד וטעמים
+lib/utils/text/ref_helper.dart:398	['"״׳’”“`]					5.2	0.6	_quoteMarks		285:!isHebrewNumeral(part.replaceAll(_quoteMarks, '')), | 388:.replaceAll(_quoteMarks, '') // גרשיים — השם נשמר בלעדיהם
+lib/utils/text/ref_helper.dart:399	^\d+$					0.0	0.0	_decimalLocation		284:!_decimalLocation.hasMatch(part) &&
+lib/utils/text/ref_helper.dart:400	[-–־,.]					2.2	0.2	_wordSeparators		389:.replaceAll(_wordSeparators, ' ') // מפרידים
+lib/utils/text/ref_helper.dart:401	\s+					43.8	4.6	_whitespaceRun		269:.replaceAll(_whitespaceRun, ' ') | 390:.split(_whitespaceRun)
+lib/utils/text/ref_helper.dart:402	[א-ת0-9]+					38.6	3.9	_hebrewOrDigitRun		373:score += _hebrewOrDigitRun.allMatches(ref).length ~/ 3;
+lib/utils/text/ref_helper.dart:404	,\s*[א-ת]{1,4}[.:](?=,)					13.1	1.3	_dafLevel		409:final match = _dafLevel.firstMatch(ref);
+lib/utils/text/ref_key.dart:37	(?<![א-ת'"״׳])([א-ת]{1,3})\.(?=[,\s]|$)					39.9	4.0	_dafA		34:.replaceAllMapped(_dafA, (m) => '${m[1]} א')
+lib/utils/text/ref_key.dart:38	(?<![א-ת'"״׳])([א-ת]{1,3}):(?=[,\s]|$)					39.7	4.1	_dafB		35:.replaceAllMapped(_dafB, (m) => '${m[1]} ב');
+lib/utils/text/ref_key.dart:42	(?:^|[\s,.:])(?:\d+|[א-ת]{1,3}(?:["'״׳][א-ת]{1,2})?)[.:]?\s*([-–־])\s*(?:\d+|[א-ת]{1,3}(?:["'״׳][א-ת]{1,2})?)[.:]?\s*$					58.5	6.6	_trailingRange		186:final range = marked ? _trailingRange.firstMatch(ref) : null;
+lib/utils/text/ref_key.dart:46	[-–־]					1.4	0.1	_rangeDash		187:final dash = range == null ? -1 : ref.indexOf(_rangeDash, range.start);
+lib/utils/text/ref_key.dart:50	(?<![א-ת])ע["'״׳]א(?![א-ת])					1.9	0.2	_amudA		191:cleaned = cleaned.replaceAll(_amudA, 'א').replaceAll(_amudB, 'ב');
+lib/utils/text/ref_key.dart:51	(?<![א-ת])ע["'״׳]ב(?![א-ת])					1.7	0.2	_amudB		191:cleaned = cleaned.replaceAll(_amudA, 'א').replaceAll(_amudB, 'ב');
+lib/utils/text/ref_key.dart:53	["'״׳]					3.7	0.7	_quoteMarks		62:final number = m[1]!.replaceAll(_quoteMarks, ''); | 83:!isHebrewNumeral(words[i - 1].replaceAll(_quoteMarks, ''))) {
+lib/utils/text/ref_key.dart:54	(?<!\S)(\S+)(\s+)ע["'״׳]([אב])(?![א-ת])					73.6	7.6	_amudAfterToken		61:query.replaceAllMapped(_amudAfterToken, (m) {
+lib/utils/text/ref_key.dart:116	(?<!\S)ב?(פ[א-ת"״]+)\s+מ?(?:הל['׳]|הלכות)\s+					30.3	3.2	_chapterBeforeNamedLaws		101:final chapterMatch = _chapterBeforeNamedLaws.firstMatch(ref);
+lib/utils/text/ref_key.dart:120	([א-ת]+(?:\s+[א-ת]+)*)\s+(ה[א-ת"״]+)$		ratio=17.8	30.3ms/539.7ms	""+" ו"*n	1508.5	813.9	_namedLawsAndHalakha		103:final laws = _namedLawsAndHalakha.matchAsPrefix(ref, chapterMatch.end);
+lib/utils/text/ref_key.dart:124	^ח["״]([א-ת]{1,2})$					0.0	0.0	_partAbbreviation		73:final part = _partAbbreviation.firstMatch(words[i])?[1];
+lib/utils/text/ref_key.dart:126	^([פהמ])([א-ת]{0,2})["״]([א-ת])$					0.0	0.0	_locatorAbbreviationPattern		131:final m = _locatorAbbreviationPattern.firstMatch(word);
+lib/utils/text/ref_key.dart:416	[\p{L}\p{Nd}]					165.7	16.0	_letterOrDigit		419:_letterOrDigit.hasMatch(String.fromCharCode(codeUnit));
+lib/utils/text/text_manipulation.dart:37	</?(?:address|article|aside|blockquote|br|caption|center|dd|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul|(su[bp]))(?:[^>a-zA-Z0-9][^>]*)?>		ratio=16.0	10.1ms/162.6ms	""+"<p"*n	12.9	1.3	_breakingTagStripper		51:final tag = _breakingTagStripper.matchAsPrefix(text, lt); | 68:final tag = _breakingTagStripper.matchAsPrefix(text, lt); | 84:if (gt < 0 || _breakingTagStripper.matchAsPrefix(text, i) != null) break; | 100:_breakingTagStripper.matchAsPrefix(text, lt) != null) {
+lib/utils/text/text_manipulation.dart:44	\bfootnote-marker\b					0.4	0.1	_footnoteMarkerWord		133:if (nameEnd < 0 || _footnoteMarkerWord.hasMatch(text.substring(lt + 1, gt))) {
+lib/utils/text/text_manipulation.dart:219	&(#x?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);					12.0	1.3	_htmlEntity		250:return text.replaceAllMapped(_htmlEntity, (match) { | 562:final entity = _htmlEntity.matchAsPrefix(s, i); | 668:final entity = _htmlEntity.matchAsPrefix(processed, i); | 806:'|${_htmlEntity.pattern}|["״]',
+lib/utils/text/text_manipulation.dart:265	&(nbsp|thinsp|ensp|emsp);					1.5	0.2	_htmlWhitespaceEntities		272:return text.replaceAll(_htmlWhitespaceEntities, ' ');
+lib/utils/text/text_manipulation.dart:276	[֑-ׇ]					16.3	1.6	_vowelsAndCantillation		985:return _vowelsAndCantillation.hasMatch(text);
+lib/utils/text/text_manipulation.dart:282	י([\p{Mn}]*)ה([\p{Mn}]*)ו([\p{Mn}]*)ה([\p{Mn}]*)					26.8	2.8	_holyName		2879:final match = _holyName.matchAsPrefix(s, i); | 2888:/// מסנן מקדים ל-[_holyName]: "הוה" אחרי ה-י, בדילוג על כל יחידה שעשויה להיות
+lib/utils/text/text_manipulation.dart:325	<[^>]*>		ratio=16.4	6.4ms/105.4ms	""+"<1"*n	11.8	1.3			325:inline: /// כמו `replaceAll(RegExp(r'<[^>]*>'), '')`: כל `<` נמחק עד ה-`>` הקרוב. String removeHtmlTags(String text) {
+lib/utils/text/text_manipulation.dart:344	<br\s*/?>					1.1	0.1			344:inline:final withBreaks = text.replaceAll( RegExp(r'<br\s*/?>', caseSensitive: false), '\n',
+lib/utils/text/text_manipulation.dart:350	\s+					44.1	4.4			350:inline: /// כמו `replaceAll(RegExp(r'\s+'), ' ')` בלי regex, ובלי העתקה כשאין מה /// לכווץ — רץ על כל שורות הספר בחיפוש הראשון ועל כל קטע מוצג.
+lib/utils/text/text_manipulation.dart:388	[\u0100-\uFFFF]					71.7	7.0	_nonLatin1		395:if (!_nonLatin1.hasMatch(s)) return s.replaceAll('|', ' '); | 439:if (!_nonLatin1.hasMatch(s)) return s; | 2952:if (!_nonLatin1.hasMatch(s)) return s;
+lib/utils/text/text_manipulation.dart:461	[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]					16.3	1.6	_attachedMarks		459:String removeAttachedMarks(String s) => s.replaceAll(_attachedMarks, '');
+lib/utils/text/text_manipulation.dart:480	<br\s*/?>					0.9	0.1	_htmlBreak		580:final hadHtmlBreaks = _htmlBreak.hasMatch(text); | 588:_htmlBreak,
+lib/utils/text/text_manipulation.dart:482	\r\n?					12.0	1.3	_carriageReturn		583:? _replaceWithOffsets(text, _carriageReturn, '\n', sourceOffsets)
+lib/utils/text/text_manipulation.dart:804	<(?:[^'">]|"[^"]*"|'[^']*')*>|${_htmlEntity.pattern}|["״]	interp						_quoteContextTokens		885:for (final match in _quoteContextTokens.allMatches(text)) {
+lib/utils/text/text_manipulation.dart:830	^<\s*(/?)\s*([a-zA-Z][a-zA-Z0-9:-]*)		ratio=16.1	19.5ms/313.6ms	"<"+" \n"*n	0.0	0.0	_htmlTagName		890:final tag = _htmlTagName.firstMatch(token);
+lib/utils/text/text_manipulation.dart:967	^<h[1-6][^>]*>.*?</h[1-6]>$					0.0	0.0	_htmlHeadingLine		979:return _htmlHeadingLine.hasMatch(trimmedLine) ||
+lib/utils/text/text_manipulation.dart:971	^#{1,6}\s					0.0	0.0	_markdownHeadingLine		980:_markdownHeadingLine.hasMatch(trimmedLine);
+lib/utils/text/text_manipulation.dart:2425	<(?:br|hr|/?(?:address|article|aside|blockquote|caption|dd|details|dialog|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|header|hgroup|li|main|menu|nav|ol|p|pre|search|section|summary|table|tbody|td|tfoot|th|thead|tr|ul))(?=[\s/>])					12.6	1.3	_squareParagraphTag		2573:if (_squareParagraphTag.matchAsPrefix(text, i) != null) {
+lib/utils/text/text_manipulation.dart:2433	<(/?)small(?=[\s/>])					12.1	1.3	_squareSmallTag		2576:final tag = _squareSmallTag.matchAsPrefix(text, i);
+lib/utils/text/text_manipulation.dart:2439	&(?:#0*(9[13]);|#[xX]0*(5[bBdD]);|(l|r)(?:sqb|brack);)					0.7	0.1	_squareEntity		2593:final entity = _squareEntity.matchAsPrefix(text, i);
+lib/utils/text/text_manipulation.dart:2443	<([a-zA-Z][a-zA-Z0-9]*)(?=[\s/>])					12.5	1.3	_squareOpenTagName		2476:_squareOpenTagName.matchAsPrefix(text, start)?.group(1)?.toLowerCase();
+lib/utils/text/text_manipulation.dart:2462	\sclass\s*=\s*["'][^"']*?(?<![\w-])(?:footnote-marker[\w-]*|raised-sup|book-note-marker|numbered-note-marker|link-anchor-head)(?![\w-])					0.6	0.1	_squareMarkerClass		2505:!_squareMarkerClass.hasMatch(opening) &&
+lib/utils/text/text_manipulation.dart:2478	<(/?)$name(?=[\s/>])	interp								2478:inline: RegExp _squareElementTag(String name) => _squareSameTag[name] ??= RegExp( '<(/?)$name(?=[\\s/>])',
+lib/utils/text/text_manipulation.dart:2642	\s+					43.3	4.4	_whitespaceRun		2684:return classes.split(_whitespaceRun).contains('link-anchor');
+lib/utils/text/text_manipulation.dart:2643	<(/?)(a|span)(?=[\s/>])					12.5	1.3	_linkAnchorTag		2693:: _linkAnchorTag.matchAsPrefix(text, start); | 2713:final tag = _linkAnchorTag.matchAsPrefix(text, i);
+lib/utils/text/text_manipulation.dart:2647	\sclass\s*=\s*(["'])(.*?)\1|"[^"]*"|\x27[^\x27]*\x27					10.9	1.5	_linkAnchorClasses		2681:for (final match in _linkAnchorClasses.allMatches(opening)) {
+lib/utils/text/text_manipulation.dart:2765	^((?:[\u05D5\u05D1\u05DB\u05DC\u05DE\u05E9\u05D4]\p{Mn}*){0,2})\u05D9(\p{Mn}*)([\u05E7\u05D3])(\p{Mn}*)\u05D5(\p{Mn}*)\3(\p{Mn}*)$					0.0	0.0	_holyNamePlaceholderWord		2789:final m = _holyNamePlaceholderWord.firstMatch(token);
+lib/utils/text/text_manipulation.dart:2770	^((?:[\u05D5\u05D1\u05DB\u05DC\u05DE\u05E9\u05D4]\p{Mn}*){0,2})(\u05E6\p{Mn}*\u05D1\p{Mn}*)\u05E7(\p{Mn}*\u05D5\p{Mn}*\u05EA\p{Mn}*)$					0.0	0.0	_tzevaotPlaceholderWord		2793:final tzevaot = _tzevaotPlaceholderWord.firstMatch(token);
+lib/utils/text/text_manipulation.dart:2904	[\p{Mn}]					146.2	15.7	_nonspacingMark		2931:if (c >= 0x0300 && _nonspacingMark.hasMatch(text[index])) {
+lib/utils/text/text_manipulation.dart:2980	</?(?:a|b|bdi|bdo|big|cite|code|del|em|font|i|ins|kbd|mark|q|s|samp|small|span|strike|strong|sub|sup|tt|u|var)(?=[\s/>])					13.0	1.3	_paseqInlineTag		3062:if (_paseqInlineTag.matchAsPrefix(s, end) == null) break;
+lib/utils/text/text_manipulation.dart:2984	&#(?:0*8201|[xX]0*2009);					0.3	0.1	_numericThinSpace		2997:final thin = _numericThinSpace.matchAsPrefix(s, i);
+lib/utils/text/text_manipulation.dart:2985	&#(?:0*160|[xX]0*[aA]0);					0.7	0.1	_numericNbsp		2999:final nbsp = _numericNbsp.matchAsPrefix(s, i);
+lib/widgets/controls/contained_tooltip.dart:15	[^\p{L}\p{N}]					284.9	29.7	_nonWordChars		17:String _comparable(String text) => text.replaceAll(_nonWordChars, '');
+lib/widgets/dialogs/ad_popup_dialog.dart:422	\*\*(.*?)\*\*					1.0	0.1	_detailsRegex		436:for (final match in _detailsRegex.allMatches(details)) {
+lib/widgets/dialogs/error_report_sender_email_dialog.dart:241	[^A-Za-z0-9.\-_]					95.6	11.4	delimMatch		244:: atIdx + 1 + delimMatch.start;
+lib/widgets/misc/link_context_menu_entry.dart:107	<br><h[1-6][\s>]|</h[1-6]><br>					0.7	0.1	_headingLineBreak		111:if (!_headingLineBreak.hasMatch(html)) return html;
+lib/widgets/misc/link_context_menu_entry.dart:466	[^\S\r\n]+					42.8	4.5			466:inline:.replaceAll('&nbsp;', ' ') .replaceAll(RegExp(r'[^\S\r\n]+'), ' ') .trim();
+lib/widgets/smart_text/inline_html_tokenizer.dart:52	<img(?: [a-z]+="[^"]*")* src="data:image/[^"]*"(?: [a-z]+="[^"]*")* */?>					1.6	0.2	_embeddedImage		60:if (firstTag >= 0 && _embeddedImage.matchAsPrefix(html, firstTag) != null) {
+lib/widgets/smart_text/line_direction.dart:57	^\s*<(?:${_blockTags.join(	interp						_leadingBlockTag		24:if (nodes == null && _leadingBlockTag.hasMatch(html)) return false;
+lib/widgets/smart_text/long_line_chunks.dart:209	\p{M}					150.2	16.0	_mark		206:return _mark.matchAsPrefix(text, at) != null;
+lib/widgets/smart_text/otzaria_widget_factory.dart:37	^data:image/(png|jpe?g);					0.0	0.0	_sizedDataImage		66:if (!_sizedDataImage.hasMatch(url)) {
+lib/widgets/smart_text/raised_markers.dart:26	[^\u2066-\u2069]					90.5	9.7	_leadingVisibleChar		768:final visible = marker.text.indexOf(_leadingVisibleChar);
+lib/widgets/smart_text/raised_markers.dart:125	(?:<span style="($kRaisedSupStylePattern)">)?<span class="($kFootnoteMarkerClass|$kRaisedSupClass)">([\u2066-\u2068].*?\u2069|.*?)</span>|<a class="book-note-marker"[^>]*>(.*?)</a>|<(a|span) class="link-anchor( [^"]*)?"[^>]*>(.*?)</\5>|<a class="numbered-note-marker"[^>]*><span class="$kRaisedSupClass">(.*?)</span></a>|(<a class="link-anchor-range"[^>]*>)|</a>	interp						_markerSpanRegex		195:for (final match in _markerSpanRegex.allMatches(html)) {
+lib/widgets/smart_text/raised_markers.dart:137	\blink-anchor-(\d+)\b					0.4	0.1	_variantIndexRegex		250:final variantMatch = _variantIndexRegex.firstMatch(extraClasses);
+lib/widgets/smart_text/raised_markers.dart:140	<small\b					0.5	0.1	_smallTagRegex		263:final smalls = outerSmalls + _smallTagRegex.allMatches(rawContent).length;
+lib/widgets/smart_text/raised_markers.dart:144	<big\b					0.9	0.1	_bigTagRegex		264:final bigs = outerBigs + _bigTagRegex.allMatches(rawContent).length;
+lib/widgets/smart_text/raised_markers.dart:145	<\s*(/?)\s*(small|big)\b[^>]*>		ratio=16.0	24.1ms/386.8ms	"<"+" \t"*n	12.2	1.2	_sizeTagRegex		198:for (final tag in _sizeTagRegex.allMatches(before)) { | 297:_sizeTagRegex,
+lib/widgets/smart_text/raised_markers.dart:149	<[^>]+>		ratio=16.3	7.5ms/122.2ms	""+"</"*n	12.5	1.3	_htmlTagRegex		325:final withoutTags = html.replaceAll(_htmlTagRegex, '');
+lib/widgets/smart_text/selection_fill_text.dart:773	[\u0009-\u000d\u0020\u1680\u2000-\u2006\u2008-\u200a\u2028\u2029\u205f\u3000]					30.0	3.0	_skiaWhitespace		796:if (_skiaWhitespace.hasMatch(plain[i - 1])) continue;
+lib/widgets/smart_text/simple_inline_html.dart:25	^[\t\n\f\r ]*<h([1-6])>(.*)</h\1>[\t\n\f\r ]*$					16.3	0.0	_wholeLineHeadingRegex		54:final match = _wholeLineHeadingRegex.firstMatch(html);
+lib/widgets/smart_text/simple_inline_html.dart:30	</?h[1-6]\b					12.1	1.3	_headingTagRegex		45:_headingTagRegex.allMatches(html).length != 2) { | 62:if (_headingTagRegex.matchAsPrefix(content, tagStart) != null) {
+lib/widgets/smart_text/simple_inline_html.dart:32	^[\t\n\f\r ]*<(h[1-6])(?:\s[^>]*)?>.*</\1>[\t\n\f\r ]*$					11.2	0.0	_headingLineWithAttrs		41:final tag = _headingLineWithAttrs.matchAsPrefix(html)?[1];
+lib/widgets/smart_text/text_renderer_service.dart:231	<sup(\s[^>]*)?>(.*?)</sup>					1.5	0.2	_supRegex		219:_supRegex.allMatches(html).length != | 220:_supRegex.allMatches(source).length) { | 257:if (!_supRegex.hasMatch(text)) return text; | 261:: _supRegex.allMatches(unhighlighted).iterator;
+lib/widgets/smart_text/text_renderer_service.dart:236	<[^>]+>		ratio=16.2	7.7ms/124.1ms	"<"+"<)"*n	12.4	1.3	_htmlTagRegex		270:final innerText = innerHtml.replaceAll(_htmlTagRegex, ''); | 286:(plainAttrs == null || _htmlTagRegex.hasMatch(styledInner))) { | 329:final innerText = innerHtml.replaceAll(_htmlTagRegex, ''); | 360:final stripped = innerHtml.replaceAll(_htmlTagRegex, '');
+lib/widgets/smart_text/text_renderer_service.dart:237	\bclass\s*=\s*"[^"]*\bfootnote-marker\b[^"]*"					0.6	0.1	_footnoteMarkerClassRegex		276:final isFootnoteMarker = _footnoteMarkerClassRegex.hasMatch(attrs);
+lib/widgets/smart_text/text_renderer_service.dart:242	^\s*(?:style\s*=\s*"($kRaisedSupStylePattern)\s*")?\s*$	interp						_plainSupAttrsRegex		284:final plainAttrs = _plainSupAttrsRegex.firstMatch(attrs);
+lib/widgets/smart_text/text_renderer_service.dart:246	(?:^|;)\s*color\s*:\s*(?!(?:currentcolor|inherit|unset|revert(?:-layer)?)\b)\S					13.7	1.5	_ownColorRegex		296:if (style != null && !_ownColorRegex.hasMatch(style)) {
+lib/widgets/smart_text/text_renderer_service.dart:250	[\u2066\u2067\u2068]					2.5	0.3	_isolateStartRegex		355:if (_isolateStartRegex.hasMatch(innerHtml) ||
+lib/widgets/smart_text/text_renderer_service.dart:251	[\u0590-\u08FF]					70.0	7.1	_rtlCharRegex		363:final hasRtl = _rtlCharRegex.hasMatch(stripped);
+lib/widgets/smart_text/text_renderer_service.dart:317	<sub(\s[^>]*)?>(.*?)</sub>					1.4	0.1	_subRegex		325:if (!_subRegex.hasMatch(text)) return text; | 327:return text.replaceAllMapped(_subRegex, (match) {
+lib/widgets/smart_text/text_renderer_service.dart:347	<[^>]*>|[0-9]		ratio=16.2	6.4ms/103.0ms	"<"+"<?"*n	2.3	0.2	_subscriptTextTokens		337:_subscriptTextTokens,
+lib/widgets/smart_text/text_renderer_service.dart:349	^[0-9]+$					0.0	0.0	_digitsOnlyRegex		335:if (_digitsOnlyRegex.hasMatch(trimmedInner)) {
+lib/widgets/text/rtl_hard_break_workaround.dart:6	\r\n?					12.0	1.2	_anyCarriageReturn		11:text.contains('\r') ? text.replaceAll(_anyCarriageReturn, '\n') : text; | 68:: _anyCarriageReturn.allMatches(text);
+lib/widgets/text/rtl_hard_break_workaround.dart:7	\r\n|\n					1.4	0.1	_anyNewline		67:? _anyNewline.allMatches(text)
+lib/widgets/text/rtl_text_field.dart:1158	\r\n|\n					1.2	0.1	_newline		1170:text: span.text?.replaceAll(_newline, '\r\n'),
+packages/otzaria_context_menu/lib/src/menu_rows.dart:20	[\p{C}\p{Zl}\p{Zp}\u{10000}-\u{10ffff}]					51.9	5.4	_independentParagraphLabel		317:_independentParagraphLabel.hasMatch(label)) {
+packages/otzaria_report_contract/lib/src/app_report.dart:166	^[^\s@]+@[^\s@]+\.[^\s@]+$					0.0	0.0		isolate-file	166:inline:static bool isValidEmail(String email) => RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email.trim()); 
+packages/otzaria_report_contract/lib/src/app_report_redactor.dart:100	(^Mapped file: \\Device\\(?:HarddiskVolume\d+|Mup\\[^\\\r\n]+\\[^\\\r\n]+)\\)Users\\[^\\\r\n]+					1.4	0.1	_mappedUserProfile	isolate-file	109:_mappedUserProfile,
+packages/otzaria_report_contract/lib/src/app_report_redactor.dart:161	[\\/]+					25.2	2.6		isolate-file	161:inline:if (path.length < 4) continue; final segments = path.split(RegExp(r'[\\/]+')); if (RegExp(r'^[A-Za-z]:$').hasMatch(segments.first)) {
+packages/otzaria_report_contract/lib/src/app_report_redactor.dart:162	^[A-Za-z]:$					0.0	0.0		isolate-file	162:inline:final segments = path.split(RegExp(r'[\\/]+')); if (RegExp(r'^[A-Za-z]:$').hasMatch(segments.first)) { devicePaths.add(segments.skip(1).join(r'\'));
+packages/otzaria_report_contract/lib/src/app_report_redactor.dart:174	(?<=\\Device\\(?:HarddiskVolume\d+|Mup\\[^\\\r\n]+\\[^\\\r\n]+)\\)					13.9	1.5		isolate-file	174:inline:for (final path in devicePaths) RegExp( r'(?<=\\Device\\(?:HarddiskVolume\d+|Mup\\[^\\\r\n]+\\[^\\\r\n]+)\\)' +
+packages/otzaria_report_contract/lib/src/app_report_redactor.dart:182	${RegExp.escape(variant)}(?![A-Za-z0-9_\-.])	interp							isolate-file	182:inline:for (final variant in sorted) RegExp( '${RegExp.escape(variant)}(?![A-Za-z0-9_\\-.])',
+packages/otzaria_report_contract/lib/src/app_report_redactor.dart:201	(?<![\p{L}\p{N}_<])(?:								isolate-file	201:inline:// `<` / `>`: הסתרה חוזרת לא תהפוך את `<user>` של שם המשתמש User ל-`<<user>>`. return RegExp( r'(?<![\p{L}\p{N}_<])(?:' + alternatives + r')(?![\p{L}\
+packages/otzaria_report_contract/lib/src/canonical_json.dart:20	[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]					27.7	2.9	_loneSurrogate		25:bool hasLoneSurrogate(String value) => _loneSurrogate.hasMatch(value); | 29:value.replaceAll(_loneSurrogate, '�');
+packages/otzaria_report_contract/lib/src/crash_signature.dart:47	^[A-Za-z_$][\w$<>,.? ]*$					0.0	0.0			47:inline:final prefix = firstLine.substring(0, colon).trim(); if (RegExp(r'^[A-Za-z_$][\w$<>,.? ]*$').hasMatch(prefix) && !prefix.contains('  ')) {
+packages/otzaria_report_contract/lib/src/crash_signature.dart:54	'[^']*'|"[^"]*"					3.1	0.4			54:inline:.replaceAll( RegExp( r"'[^']*'|"
+packages/otzaria_report_contract/lib/src/crash_signature.dart:60	\d+					27.1	2.7			60:inline:) .replaceAll(RegExp(r'\d+'), '#'); return _clamp(stable.isEmpty ? 'Unknown' : stable, maxExceptionTypeLength);
+packages/otzaria_report_contract/lib/src/crash_signature.dart:82	^#\d+\s+					0.0	0.0			82:inline:if (frame.startsWith('...')) return null; frame = frame.replaceFirst(RegExp(r'^#\d+\s+'), ''); // כתובת מוחלטת משתנה בין הרצות (ASLR); מודול+RVA נשאר 
+packages/otzaria_report_contract/lib/src/crash_signature.dart:84	^0x[0-9a-fA-F]+$					0.0	0.0			84:inline:// כתובת מוחלטת משתנה בין הרצות (ASLR); מודול+RVA נשאר יציב. if (RegExp(r'^0x[0-9a-fA-F]+$').hasMatch(frame)) return null; 
+packages/otzaria_report_contract/lib/src/crash_signature.dart:87	file:///?[^\s)]+					0.4	0.1			87:inline:frame = frame.replaceAllMapped( RegExp(r'file:///?[^\s)]+'), (m) => _basename(m.group(0)!.replaceFirst(RegExp(r'^file:///?'), '')),
+packages/otzaria_report_contract/lib/src/crash_signature.dart:88	^file:///?					0.0	0.0			88:inline:RegExp(r'file:///?[^\s)]+'), (m) => _basename(m.group(0)!.replaceFirst(RegExp(r'^file:///?'), '')), );
+packages/otzaria_report_contract/lib/src/crash_signature.dart:91	(?<=^|[\s(])(?:[A-Za-z]:[\\/]|/)[^\s():]*[\\/]([^\s():\\/]+)					21.7	2.3			91:inline:frame = frame.replaceAllMapped( RegExp(r'(?<=^|[\s(])(?:[A-Za-z]:[\\/]|/)[^\s():]*[\\/]([^\s():\\/]+)'), (m) => m.group(1)!,
+packages/otzaria_report_contract/lib/src/crash_signature.dart:95	:\d+(?::\d+)?(?=\)|\s|$)					11.7	1.3			95:inline:frame = frame .replaceAll(RegExp(r':\d+(?::\d+)?(?=\)|\s|$)'), '') .replaceAll(RegExp(r'\s+\d+(?::\d+)?(?=\s)'), '')
+packages/otzaria_report_contract/lib/src/crash_signature.dart:96	\s+\d+(?::\d+)?(?=\s)		ratio=16.1	30.2ms/484.9ms	""+" \t"*n	33.9	3.6			96:inline:.replaceAll(RegExp(r':\d+(?::\d+)?(?=\)|\s|$)'), '') .replaceAll(RegExp(r'\s+\d+(?::\d+)?(?=\s)'), '') .replaceAll(RegExp(r'\s+'), ' ')
+packages/otzaria_report_contract/lib/src/crash_signature.dart:97	\s+					42.7	4.5			97:inline:.replaceAll(RegExp(r'\s+\d+(?::\d+)?(?=\s)'), '') .replaceAll(RegExp(r'\s+'), ' ') .trim();
+packages/otzaria_report_contract/lib/src/crash_signature.dart:147	[\\/]					2.6	0.3			147:inline:static String _basename(String path) { final parts = path.split(RegExp(r'[\\/]')); return parts.isEmpty ? path : parts.last;
+packages/otzaria_report_contract/test/golden_test.dart:338	^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$					0.0	0.0			338:inline:matches( RegExp( r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
