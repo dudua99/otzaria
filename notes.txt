@@ -1,0 +1,6 @@
+smaps per cycle (default, run A): anon@64M (glibc thread arenas, 64MB-aligned) 162 -> 309 -> 345 MB; [heap] (main arena) 106 -> 115 -> 327 MB; anon@other (Dart heaps etc.) 248 -> 252 flat; anon@2M 49 -> 40 flat.
+smaps (mmap threshold 1MB, run B): anon@64M 54 -> 60, [heap] 69 -> 71, anon@other 246 -> 278 (page images now mmapped, counted here), anon@2M 76 -> 86.
+heaptrack live malloc (runs/heaptrack_live_malloc_timeline.tsv): ~342MB at launch, 384-415MB during all 10 cycles, no growth.
+Dart allocation profile per cycle: _Image(dart:ui) 15, _PdfDocumentPdfium 2, _PdfPageImageCache 2, _PdfViewerState 2 at every cycle 1..10 (runs/default_uicounts_heap.jsonl).
+cmd: flutter build linux --profile -t integration_test/mem30_test.dart (=mem30_test_v2.dart) --dart-define=MEM_OUT=/tmp/w/mem_pdf3 --dart-define=CYCLES=10 --dart-define=WAIT_MIN=0 --dart-define=VARIANT=pdf; then DISPLAY=:99 [MALLOC_MMAP_THRESHOLD_=1048576] dbus-run-session -- build/linux/x64/profile/bundle/otzaria
+heaptrack: heaptrack -o app build/linux/x64/profile/bundle/otzaria ; heaptrack_print --print-leaks 1 -n 40 -s 30 ; -M massif.out ; attr.py groups by library
