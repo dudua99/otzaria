@@ -9,3 +9,9 @@ done so far:
 - note: flutter test needs apt libgtk-3-dev + rustup 1.99.0 (super_native_extensions native build)
 next: fix reader_build_policy.dart (ignore linksLoading/awaitingInitialLinks) + simple_text_viewer menu reads live linksLoading; then related tests vs dev, app measurement
 heartbeat: 2026-12-30T06:11:30Z running related tests (test/text_book + importers) on branch and base with flutter test -j 1
+heartbeat: 2026-12-30T06:15:32Z
+wip: wip/fix-readerlinks30 647453f34 (tests b4f7b67aa+eefeb2e36, fix 647453f34)
+done so far:
+- fix: reader_build_policy ignores linksLoading/awaitingInitialLinks; checks identity of links/linksByLine (props compare links by count only; linksByLine not in props -> same-count window was only rebuilt thanks to the flag flip); simple_text_viewer commentators submenu reads live linksLoading
+- count test after fix: 3 windows -> 3 builds (dev 6), failed load 0 (dev 2), settle 0 (dev 1); lines 9 both
+next: related tests running (test/text_book + importers, -j 1, branch+base); then app measure with perf/action-probe-btn tool + scenario /tmp/w/reader_links_scroll_test.dart (to push to wip), library v44 downloading
