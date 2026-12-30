@@ -16,3 +16,4 @@ findings run 1 (weak, median max_build ms): open from library 185, commentary pa
 next: CPU profile (VM service getCpuSamples) of the worst three, cause + fix one commit each
 heartbeat: 2026-12-30T00:57:41Z (loop, build/measure running)
 heartbeat: 2026-12-30T01:12:43Z (loop, build/measure running)
+done: prbody/perf30-weak-fix 3552c07b5fdcdc230aebe332eee21a56c11f4797 (PARTIAL, no code) 2026-12-30T01:18:29Z
