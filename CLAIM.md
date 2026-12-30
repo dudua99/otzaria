@@ -14,3 +14,6 @@ heartbeat: 2026-12-30T10:17:12Z
 next: read Windows run log (gh api actions jobs logs), Linux real run minimised 600 s with auto index default
 heartbeat: 2026-12-30T10:29:02Z
 - Linux profile build with counters ready (/tmp only); real run plain (minimised 600 s) running; next run with PROBE_TICKER=1
+heartbeat: 2026-12-30T10:50:35Z
+- Linux plain done: minimised 600 s = 0 frames (lifecycle hidden); recurring: sqlite_memory_release retry 2 s x297 (while indexing busy), session snapshot 3 s x200 (rewrites last_context.json each time while indexing), report flush 5 min
+- Linux ticker run + Windows run in progress
