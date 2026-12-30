@@ -23,3 +23,5 @@ next:
 3. Measure semantics nodes per scroll again (closed PR: 21,129 -> 32) and opening the panel / expand all.
 4. Full test/text_book/view on branch and base with -j 1 (takes more than 10 minutes), dart format/analyze/ui_lint, merge-tree with the open PRs, then BODY/VERDICT -> prbody/re8535-fix.
 Size so far: lib +17 -59 net vs the closed branch; A estimated 40-80 more lines in alt_toc_sidebar_view.dart.
+---
+2026-12-30T16:37:41Z progress: A fixed too (6d4e4995c, KeepAlive of the active/focused root + _activeChanged). wip/fix-re8535 @ 6d4e4995c. Running alt_toc_sidebar_* tests on branch and base (/tmp/w/cmp.sh).
