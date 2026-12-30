@@ -1,0 +1,21 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	43.7	open book from library	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:01:00.000000: waiting for library field									
+normal	1	43.7	open book from library	warm	1	173.5	651.1		113.3	14	14	14		7540.0	872.4	157920	152	60665	14584		113.3	517.7	76.6	25.8	0.0	1880.4	70.1	175.0	1
+normal	1	43.7	open book from find-ref	cold	0	137.3	435.5		93.0	13	13	13		6630.0	987.8	37012	72	54473	14521		93.0	534.7	7.5	0.1	0.0	1790.1	37.4	122.9	0
+normal	1	43.7	open book from find-ref	warm	1	167.4	488.7		102.4	11	11	11		6500.0	998.4	0	32	53898	14504		102.4	293.3	80.8	12.9	0.0	1838.5	58.3	172.8	1
+normal	1	43.7	switch tab (10 open)	cold	0	214.0	214.0		51.1	9	9	9		5050.0	1068.5	0	48	47140	14553		51.1	75.3	48.8	0.0	0.0	1613.4	26.0	166.0	0
+normal	1	43.7	switch tab (10 open)	warm	1	136.4	136.4		82.1	8	8	8		5070.0	1070.0	0	68	47041	14498		82.1	474.1	40.7	37.0	0.0	1624.3	46.2	129.0	0
+normal	1	43.7	open search panel	cold	0	101.0			36.2	6	6	6		7540.0	1064.0	0	44	121842	44387	content not found	36.2	138.1	8.1	2.7	0.0	3992.8	7.9	114.0	0
+normal	1	43.7	open search panel	warm	1	112.4			37.4	6	6	6		7390.0	1063.3	0	36	121614	44367	content not found	37.4	445.6	7.8	7.7	0.0	3960.1	10.0	107.0	0
+normal	1	43.7	open find-ref panel	cold	0	82.1	156.6		58.4	24	24	24		10300.0	1025.3	0	36	45924	14423		58.4	89.8	34.6	20.1	0.0	1658.5	31.9	112.9	0
+normal	1	43.7	open find-ref panel	warm	1	76.0	148.4		51.7	23	23	23		9790.0	1024.8	0	4	46406	14458		51.7	77.5	25.5	16.0	0.0	1575.3	18.1	119.2	0
+normal	1	43.7	open commentary pane	cold	0	112.7	112.7		66.8	7	7	7		4370.0	1041.6	0	32	47084	14525		66.8	206.4	34.5	31.6	0.0	1606.6	35.2	100.9	0
+normal	1	43.7	open commentary pane	warm	1	95.9	95.9		49.4	7	7	7		4190.0	1030.9	0	32	47114	14534		49.4	533.4	15.5	22.1	0.0	1635.1	28.4	104.2	0
+normal	1	43.7	open settings	cold	0	98.7	172.3		60.3	7	7	7		4310.0	1049.8	0	24	46875	14458		60.3	548.2	16.1	15.7	0.0	1646.3	45.7	100.5	0
+normal	1	43.7	open settings	warm	1	116.1	199.3		31.6	7	7	7		4300.0	1060.7	0	36	47256	14609		31.6	148.8	3.9	4.2	0.0	1580.3	8.9	122.5	0
+normal	1	43.7	open page shape	cold	0				0.0	0	0	0		10.0	1047.8	0	0	217	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	3.1	0.0	0.0	0
+normal	1	43.7	open page shape	warm	1				0.0	0	0	0		0.0	1047.3	0	0	213	2	Bad state: No element	0.0	0.0	0.0	0.0	0.0	2.1	0.0	0.0	0
+normal	1	43.7	scroll 200 lines	cold	0	67.4	1300.6		51.6	26	26	26		8400.0	1054.8	1812	32	50078	15096		51.6	1291.2	14.9	11.5	0.0	1886.5	40.5	88.5	0
+normal	1	43.7	scroll 200 lines	warm	1	81.5	1341.6		73.7	25	25	25		8870.0	1042.3	0	4	49945	15047		73.7	1329.6	22.9	19.5	0.0	1953.3	48.2	99.5	0
+normal	1	43.7	close a tab	cold	0	102.2	102.2		35.4	6	6	6		4000.0	1088.8	0	16	47336	14639		35.4	139.3	4.6	4.0	0.0	1597.5	5.7	87.1	0
+normal	1	43.7	close a tab	warm	1	117.5	117.5		49.6	6	6	6		3960.0	1074.1	0	76	47489	14708		49.6	405.2	11.2	15.2	0.0	1570.9	5.0	94.8	0

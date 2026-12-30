@@ -1,0 +1,7 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	46.4	open book from find-ref	cold	0				0.0	0	0	0		0.0	0.0	0	0	0	0	setup: TimeoutException after 0:01:00.000000: waiting for find-ref panel									
+normal	1	46.4	open book from find-ref	warm	1	245.1	670.9		112.6	11	11	11		7360.0	931.5	0	112	55137	14351		112.6	397.2	112.0	0.5	0.0	1906.1	80.3	234.6	1
+normal	1	46.4	open book from find-ref	warm	2	141.8	502.4		158.1	14	14	14		7030.0	963.2	0	64	52601	14219		158.1	454.9	76.7	57.9	0.0	1822.9	101.4	132.3	2
+normal	1	46.4	open find-ref panel	cold	0	112.3	226.2		81.1	23	23	23		12020.0	954.1	0	8	45101	14069		81.1	113.7	43.8	38.2	0.0	1759.9	47.2	156.2	0
+normal	1	46.4	open find-ref panel	warm	1	106.2	212.3		81.1	22	22	22		11680.0	961.0	0	36	44207	13689		81.1	293.1	4.9	32.4	0.0	1732.5	10.3	185.7	0
+normal	1	46.4	open find-ref panel	warm	2	96.6	189.9		70.9	22	22	22		11550.0	963.9	0	36	44887	13951		70.9	107.1	40.1	24.0	0.0	1760.2	46.1	205.4	0

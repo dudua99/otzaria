@@ -1,0 +1,77 @@
+[action-probe] 01:15:03.691 open book from find-ref cold#0 reaction=null content=null quiet=null block=0.0 cpu=0.0 lag=null@null run=null wait=null throttled=nu
+[PROBE-TMP] FindRefPanel build 1798593303784
+[PROBE-TMP] commentators setState 1798593304969 2:1635:0:0:1:50
+[PROBE-TMP] FindRefPanel build 1798593304970
+[PROBE-TMP] commentators setState 1798593304982 257:182102:0:0:1:45
+[PROBE-TMP] commentators empty setState 1798593304982 3225:2005467:0:0:1:50
+[PROBE-TMP] commentators setState 1798593304982 3199:1989728:0:0:1:51
+[PROBE-TMP] commentators setState 1798593304982 3692:2570880:0:0:1:116
+[PROBE-TMP] commentators empty setState 1798593304983 3627:2506762:0:0:1:38
+[PROBE-TMP] commentators empty setState 1798593304983 3549:2424491:0:0:1:83
+[PROBE-TMP] commentators empty setState 1798593304983 3518:2385245:0:0:1:82
+[PROBE-TMP] commentators empty setState 1798593304987 3558:2442409:0:0:1:45
+[PROBE-TMP] commentators empty setState 1798593304987 3591:2470522:0:0:1:2
+[PROBE-TMP] commentators empty setState 1798593304987 3653:2534195:0:0:1:53
+[PROBE-TMP] FindRefPanel build 1798593305047
+[action-probe] 01:15:06.027 open book from find-ref: act
+[action-probe] 01:15:21.796 open book from find-ref warm#1 reaction=245.086 content=670.869 quiet=null block=112.641 cpu=7360.0 lag=112.641@397.201 run=112.038 
+[PROBE-TMP] FindRefPanel build 1798593322013
+[PROBE-TMP] commentators empty setState 1798593322089 3225:2005467:0:0:1:50
+[PROBE-TMP] commentators empty setState 1798593322089 3627:2506762:0:0:1:38
+[PROBE-TMP] commentators empty setState 1798593322089 3549:2424491:0:0:1:83
+[PROBE-TMP] commentators empty setState 1798593322089 3518:2385245:0:0:1:82
+[PROBE-TMP] commentators empty setState 1798593322089 3558:2442409:0:0:1:45
+[PROBE-TMP] commentators empty setState 1798593322089 3591:2470522:0:0:1:2
+[PROBE-TMP] commentators empty setState 1798593322089 3653:2534195:0:0:1:53
+[PROBE-TMP] commentators setState 1798593322089 2:1635:0:0:1:50
+[PROBE-TMP] commentators setState 1798593322089 257:182102:0:0:1:45
+[PROBE-TMP] commentators setState 1798593322089 3199:1989728:0:0:1:51
+[PROBE-TMP] commentators setState 1798593322089 3692:2570880:0:0:1:116
+[PROBE-TMP] FindRefPanel build 1798593322146
+[action-probe] 01:15:23.361 open book from find-ref: act
+[action-probe] 01:15:38.856 open book from find-ref warm#2 reaction=141.77 content=502.396 quiet=null block=158.068 cpu=7030.0 lag=158.068@454.929 run=76.737 wa
+[action-probe] 01:15:40.928 open find-ref panel: act
+[PROBE-TMP] FindRefPanel build 1798593340972
+[PROBE-TMP] commentators empty setState 1798593341049 3225:2005467:0:0:1:50
+[PROBE-TMP] commentators empty setState 1798593341049 3627:2506762:0:0:1:38
+[PROBE-TMP] commentators empty setState 1798593341049 3549:2424491:0:0:1:83
+[PROBE-TMP] commentators empty setState 1798593341049 3518:2385245:0:0:1:82
+[PROBE-TMP] commentators empty setState 1798593341049 3558:2442409:0:0:1:45
+[PROBE-TMP] commentators empty setState 1798593341049 3591:2470522:0:0:1:2
+[PROBE-TMP] commentators empty setState 1798593341049 3653:2534195:0:0:1:53
+[PROBE-TMP] commentators setState 1798593341049 2:1635:0:0:1:50
+[PROBE-TMP] commentators setState 1798593341049 257:182102:0:0:1:45
+[PROBE-TMP] commentators setState 1798593341049 3199:1989728:0:0:1:51
+[PROBE-TMP] commentators setState 1798593341049 3692:2570880:0:0:1:116
+[PROBE-TMP] FindRefPanel build 1798593341091
+[action-probe] 01:15:57.218 open find-ref panel cold#0 reaction=112.33 content=226.16 quiet=null block=81.124 cpu=12020.0 lag=81.124@113.661 run=43.76 wait=38.1
+[action-probe] 01:15:59.257 open find-ref panel: act
+[PROBE-TMP] FindRefPanel build 1798593359309
+[PROBE-TMP] commentators empty setState 1798593359353 3225:2005467:0:0:1:50
+[PROBE-TMP] commentators empty setState 1798593359353 3627:2506762:0:0:1:38
+[PROBE-TMP] commentators empty setState 1798593359353 3549:2424491:0:0:1:83
+[PROBE-TMP] commentators empty setState 1798593359353 3518:2385245:0:0:1:82
+[PROBE-TMP] commentators empty setState 1798593359353 3558:2442409:0:0:1:45
+[PROBE-TMP] commentators empty setState 1798593359353 3591:2470522:0:0:1:2
+[PROBE-TMP] commentators empty setState 1798593359353 3653:2534195:0:0:1:53
+[PROBE-TMP] commentators setState 1798593359353 2:1635:0:0:1:50
+[PROBE-TMP] commentators setState 1798593359353 257:182102:0:0:1:45
+[PROBE-TMP] commentators setState 1798593359353 3199:1989728:0:0:1:51
+[PROBE-TMP] commentators setState 1798593359353 3692:2570880:0:0:1:116
+[PROBE-TMP] FindRefPanel build 1798593359401
+[action-probe] 01:16:15.354 open find-ref panel warm#1 reaction=106.209 content=212.345 quiet=null block=81.058 cpu=11680.0 lag=81.058@293.095 run=4.912 wait=32
+[action-probe] 01:16:17.396 open find-ref panel: act
+[PROBE-TMP] FindRefPanel build 1798593377439
+[PROBE-TMP] commentators empty setState 1798593377510 3225:2005467:0:0:1:50
+[PROBE-TMP] commentators empty setState 1798593377510 3627:2506762:0:0:1:38
+[PROBE-TMP] commentators empty setState 1798593377510 3549:2424491:0:0:1:83
+[PROBE-TMP] commentators empty setState 1798593377510 3518:2385245:0:0:1:82
+[PROBE-TMP] commentators empty setState 1798593377510 3558:2442409:0:0:1:45
+[PROBE-TMP] commentators empty setState 1798593377510 3591:2470522:0:0:1:2
+[PROBE-TMP] commentators empty setState 1798593377510 3653:2534195:0:0:1:53
+[PROBE-TMP] commentators setState 1798593377510 2:1635:0:0:1:50
+[PROBE-TMP] commentators setState 1798593377510 257:182102:0:0:1:45
+[PROBE-TMP] commentators setState 1798593377510 3199:1989728:0:0:1:51
+[PROBE-TMP] commentators setState 1798593377510 3692:2570880:0:0:1:116
+[PROBE-TMP] FindRefPanel build 1798593377535
+[action-probe] 01:16:33.825 open find-ref panel warm#2 reaction=96.563 content=189.878 quiet=null block=70.943 cpu=11550.0 lag=70.943@107.14 run=40.057 wait=23.
