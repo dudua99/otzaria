@@ -213,8 +213,9 @@ void main() {
     final h = await pumpHiddenTab(tester);
     var readerBuilds = 0;
     debugOnRebuildDirtyWidget = (element, _) {
+      // עד שלוש רמות: בין LineScrollScope לקורא יכול לשבת ה-Builder של ה-route.
       if (element.widget is BlocBuilder<SettingsBloc, SettingsState> &&
-          element.debugGetCreatorChain(2).contains('LineScrollScope')) {
+          element.debugGetCreatorChain(3).contains('LineScrollScope')) {
         readerBuilds++;
       }
     };
