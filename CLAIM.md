@@ -12,3 +12,7 @@ done so far:
 - ticker_quad_test: 16,000 AnimatedOpacity unmount = 70 ms: TickerMode listener removal not the 8 s.
 - bc12beacf (fixed-shape skeleton, 20.08) is already in tag 0.9.98.3.
 next: decide fix (keep last layout decision while size is empty) vs NOT READY; write prbody.
+
+heartbeat: 2026-12-30T09:27:12Z
+wip: fix/layout-swap-5994 3f7c6826b (test 5a6bb3598 + fix); measurement tests on wip/fix-swap5994 369080c32
+next: related tests branch vs base, analyze/format/ui_lint, merge-tree, prbody
