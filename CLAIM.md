@@ -22,3 +22,7 @@ done so far:
 - typing prefixes: no change
 next: related suites -j 1, then clean commits on fix/find-ref-responsa-siman-8486 (ff from e059f3583), BODY/VERDICT, data branch
 heartbeat: 2026-12-30T01:25:59Z
+---
+clean commits: ab53d1b66 (test, fails on e059) + 6050520a9 (fix) in local worktree, not pushed yet; data wip/fix-ref8486b-data 5c65282
+running: related suites (171 files) -j 1 on branch and on dev (/tmp/w/suite_*.log)
+heartbeat: 2026-12-30T01:35:24Z
