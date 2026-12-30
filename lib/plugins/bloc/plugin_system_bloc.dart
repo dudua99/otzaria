@@ -1010,12 +1010,12 @@ class PluginSystemBloc extends Bloc<PluginSystemEvent, PluginSystemState> {
     try {
       return await _installerService.uninstallPlugin(
         plugin.pluginId,
-      approved: current,
-      isStillApproved: event.onlyIfUnused
-          ? () => PluginUsageTracker.instance.isStillUnused(current)
-          : null,
-      deleteCorrectionDrafts: event.deleteCorrectionDrafts,
-      onRemoved: () {
+        approved: current,
+        isStillApproved: event.onlyIfUnused
+            ? () => PluginUsageTracker.instance.isStillUnused(current)
+            : null,
+        deleteCorrectionDrafts: event.deleteCorrectionDrafts,
+        onRemoved: () {
           removed = true;
           _clearPluginRegistrations(plugin.pluginId);
           PluginRuntimeDispatcher.instance.invalidatePlugin(plugin.pluginId);

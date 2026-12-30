@@ -9,7 +9,6 @@ import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
 import 'package:otzaria/navigation/bloc/navigation_event.dart';
 import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_bloc.dart';
-import 'package:otzaria/plugins/bloc/plugin_system_event.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/plugins/services/plugin_usage_tracker.dart';
 import 'package:otzaria/plugins/services/plugin_tab_closures.dart';
@@ -291,8 +290,8 @@ void closeUninstalledPluginTabs(BuildContext context) {
 ///
 /// על כל רשומה שהחלון עוד לא ראה: סוגר את הכרטיסיות של התוסף בחלון — בלי
 /// היסטוריית הסגירות — ובחלון שבו נעשתה הפעולה גם מחיל את היומן על שולחנות
-/// העבודה השמורים (טעינה שכותבת את הגיזום). חלון אחר טוען את רשימת התוספים
-/// מחדש, כדי שלא ימשיך להציג את התוסף במצבו הקודם — גם אחרי הפעלה מחדש.
+/// העבודה השמורים (טעינה שכותבת את הגיזום). את רשימת התוספים בחלונות האחרים
+/// טוען מחדש [PluginRegistryRepository.inventoryChanges], ולא היומן.
 ///
 /// הסגירה נגזרת רק מהיומן, ולא מהשוואת רשימות: רענון, שחזור מגיבוי, עלייה
 /// ומצב בטוח אינם רושמים בו דבר, ולכן אינם סוגרים ואינם מוחקים כלום.
@@ -352,10 +351,6 @@ class PluginTabClosureWatcher {
           if (e.closesTabs) e.pluginId,
       }, seq: fresh.last.seq),
     );
-    final own = fresh.every(
-      (e) => identical(closures.originOf(e.seq), plugins.repository),
-    );
-    if (!own && !plugins.isClosed) plugins.add(LoadPlugins());
     final ws = workspaces;
     if (ws != null &&
         !ws.isClosed &&

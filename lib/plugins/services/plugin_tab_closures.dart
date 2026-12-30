@@ -6,7 +6,7 @@ import 'package:otzaria/core/user_state/user_state_list_store.dart';
 import 'package:otzaria/data/repository/user_state_list_repository.dart';
 
 /// מה המשתמש עשה בתוסף. רק [disable] ו-[remove] סוגרים כרטיסיות; [enable]
-/// רק מודיע לחלונות האחרים לטעון את רשימת התוספים מחדש.
+/// אינו סוגר דבר.
 enum PluginTabClosureKind { disable, remove, enable }
 
 /// רשומה ביומן [PluginTabClosures]: החלטה מפורשת של המשתמש על תוסף, אחרי
@@ -160,8 +160,8 @@ class PluginTabClosures extends ChangeNotifier {
   /// רושם החלטה של המשתמש. נקרא **אחרי** שהבחירה נשמרה במסד התוספים, ולפני
   /// כל ניקוי שעלול להיכשל — כדי שכשל בניקוי לא יבלע את האירוע.
   ///
-  /// [origin] — מי שרשם (מאגר התוספים של החלון היוזם), כדי שהחלון הזה לא
-  /// יטען את רשימת התוספים פעם נוספת ([originOf]).
+  /// [origin] — מי שרשם (מאגר התוספים של החלון היוזם), כדי שרק החלון הזה
+  /// יחיל את הרשומה על השולחנות השמורים ([originOf]).
   Future<PluginTabClosure> record(
     String pluginId,
     PluginTabClosureKind kind, {

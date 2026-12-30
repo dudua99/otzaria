@@ -70,13 +70,16 @@ class _FailingCleanupInstaller extends PluginInstallerService {
   final PluginRegistryRepository repo;
 
   @override
-  Future<void> uninstallPlugin(
+  Future<bool> uninstallPlugin(
     String pluginId, {
-    Future<void> Function()? onDeleted,
+    InstalledPlugin? approved,
+    bool Function()? isStillApproved,
+    bool deleteCorrectionDrafts = false,
+    void Function()? onRemoved,
   }) async {
-    await repo.deletePlugin(pluginId);
-    await onDeleted?.call();
-    throw const FileSystemException('cleanup failed');
+    await repo.deletePlugin(approved ?? (await repo.getPlugin(pluginId))!);
+    onRemoved?.call();
+    throw const PluginRemovalUnfinished(FileSystemException('cleanup failed'));
   }
 }
 
@@ -213,7 +216,11 @@ void main() {
 
   test('הסרה בחלון א׳ סוגרת את הכרטיסייה שפתוחה רק בחלון ב׳', () async {
     final tabs = await windowBTabsAfter(() async {
-      windowA!.add(const UninstallPluginRequested(_pluginId));
+      windowA!.add(
+        UninstallPluginsRequested([
+          (await windowA!.repository.getPlugin(_pluginId))!,
+        ]),
+      );
       await windowA!.stream
           .firstWhere(
             (s) =>
@@ -245,7 +252,11 @@ void main() {
   test('סקירת 25.12, סעיף 4: הסרה שמחקה את הרשומה ונכשלה בניקוי עדיין '
       'סוגרת את הכרטיסייה בחלון ב׳ ומרעננת את הרשימה בשני החלונות', () async {
     final tabs = await windowBTabsAfter(() async {
-      windowA!.add(const UninstallPluginRequested(_pluginId));
+      windowA!.add(
+        UninstallPluginsRequested([
+          (await windowA!.repository.getPlugin(_pluginId))!,
+        ]),
+      );
       await windowB!.stream
           .firstWhere(
             (s) =>
