@@ -22,3 +22,8 @@ done so far:
 - normal (4 cores), 5 launches each, content_ms median cold vs warm: book open 476 vs 347; settings 210 vs 147; commentary 92 vs 78; find-ref 612 vs 537-640 (no gap). All gaps < 300ms on normal
 next: /tmp/w/run2.sh: weak (1 core 40%) book open / settings / find-ref (+ commentary weak already: 131-246 cold vs 94-282 warm after the first launch)
 heartbeat: 2026-12-30T04:34:12Z
+wip: wip/fix-perf30-first2 9945bc4
+done so far:
+- weak (1 core 40%): book open cold 797-1339 (median 1050) vs warm 398-801 (~540) = gap ~500ms > 300 -> attribute; settings ~390 vs ~300; commentary ~190 vs ~120 (run1 outlier)
+next: rebuild with TLWIN marks, profile cold vs warm book open with vm_profile_windows.py (all isolates); also FIRST_BOOK_OFFSET=1 to rule out "בראשית is bigger"
+heartbeat: 2026-12-30T04:45:16Z
