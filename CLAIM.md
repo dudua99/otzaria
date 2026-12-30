@@ -11,3 +11,4 @@ done so far:
 next: flutter test -j 2 test/text_book on branch and on ../base (dev bcaafd11b + new tests copied), then analyze/format, merge-tree vs dev
 heartbeat: 2026-12-30T12:12:31Z branch suite test/text_book -j 2: +4193 ~1 -0 (incl. 4 QA tests); base running (/opt/run/qa_base.log); analyze/format clean; merge-tree clean vs dev 9d6985205e and PRs 8046/8156
 done: prbody/sem5994-qa 59d0bab (2026-12-30T12:30:46Z)
+done(update): prbody/sem5994-qa d0e77f4 extra checks of the queue line (2026-12-30T12:34:54Z)
