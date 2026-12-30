@@ -51,7 +51,8 @@ int _hwnd() => using((arena) {
   return _findWindow(cls, nullptr);
 });
 
-void _log(String line) => stdout.writeln('FS0X0 $line');
+// ignore: avoid_print
+void _log(String line) => print('FS0X0 $line');
 
 class _Observer with WidgetsBindingObserver {
   final sizes = <String>[];
