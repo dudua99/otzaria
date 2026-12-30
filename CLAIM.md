@@ -19,3 +19,6 @@ Built kernel (--target-os windows, product) + gen_snapshot ELF with DWARF; call 
 match exactly ONE chain: _RegExp.firstMatch <- DateTime.parse <- DateTime.tryParse (ret diff 0x10c) <- PluginCalendarAdapter._fromPluginPayload <- PluginCalendarAdapter._load (ret diff 0x366).
 scripts: wip/fix-regex8514 (chain.py, chain2.py) - next push
 next: read PluginCalendarAdapter, find why _load loops/parses so long; reproduce with a test; fix on fix/regex-main-isolate-8514
+heartbeat: 2026-12-30T08:53:58Z
+done: test 93da73b15 (fails on dev: 90000 parses for 300 requests), fix 65dd87f89 on fix/regex-main-isolate-8514 (single-flight + trailing reload in CalendarCubit.refreshPluginEvents); calendar_cubit_test 83/83
+next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
