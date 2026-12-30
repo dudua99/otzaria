@@ -1,10 +1,11 @@
 claim fix-re8535c by worker 99-U9 (started 18:3xZ)
 instructions: FIX.md + prbody/re8535-qa VERDICT point 3 + notes/pal30.md re8535/new30e
-wip: wip/fix-re8535c def31dc97
+wip: wip/fix-re8535c 6dd21ed82
 done so far:
 - QA test 9abc68e06 cherry-picked; fails on 8ed1af548 (focus stuck on 156/181 offscreen)
-- fix: _KeptRoot onFocusChange -> if root keptAlive offstage: jumpTo(index root) + ensureVisible(focused)
-- second test (focus first, then scroll to top, then arrows) failed; fix: onKeyEvent in _KeptRoot replays arrow/Tab move after reveal
-- both pass on branch
-next: verify both tests on dev worktree, run 12 alt_toc_sidebar_* files branch vs dev, Tab/RTL/chips, node count, 697 roots, merge-tree open PRs
-heartbeat: 2026-12-30T18:46:08Z
+- fix in _KeptRoot: focus entering an offstage kept root -> jumpTo(index root)+ensureVisible; key (arrows/Tab) on offstage focused row -> reveal then replay move; Tab from selected row (order -1) -> jumpTo(0) then nextFocus (dev goes to list top)
+- 3 new tests pass on branch; 2 arrow tests pass on dev (7.5 min); branch 12 files 78/78 before Tab test
+- measure (branch): 160 and 697 roots: 47 built tiles, 49-58 semantics nodes, far jump shown
+- merge-tree: dev clean; PR 8046/8156 one-line padding conflict pre-existing (not from this round)
+next: dev probe/measure (/home/user/base), full 12 files on dev, BODY/VERDICT
+heartbeat: 2026-12-30T19:06:56Z
