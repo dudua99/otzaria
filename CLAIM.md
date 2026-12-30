@@ -9,3 +9,8 @@ done so far:
 next: build profile + run --cpu weak --runs 7, table, worst 3 -> profile
 heartbeat: 2026-12-30T00:27:36Z (loop, build/measure running)
 heartbeat: 2026-12-30T00:42:39Z (loop, build/measure running)
+progress 2026-12-30T00:50:15Z
+wip: wip/fix-perf30-weak 9d37f0f04 (scenario only). Tool = untracked copy of origin perf/action-probe-btn f1509e686 (tool/perf_probe + integration_test) + tool/perf_probe/vm_profile_actions.py (local)
+running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/weak_test.dart --cpu weak --runs 3 --warm 2 --count-builds --out /tmp/ap/weak-before.tsv (run 1 of 3 done)
+findings run 1 (weak, median max_build ms): open from library 185, commentary pane 183, find-ref panel 176 (25 frames, cpu 10.4 s vs ~5.5 s; reopen re-searches because recordOpen bumps FindRefPreferenceStore.revision -> shownOrderIsStale), find-ref open 123, scroll 84, settings 82, switch 79, search panel 78, close tab 10. page shape setup fails (view-mode menu row not found on weak).
+next: CPU profile (VM service getCpuSamples) of the worst three, cause + fix one commit each
