@@ -3,3 +3,8 @@ time: 2026-12-30T01:55:04Z
 worker: 99-U7
 what: pdfmem30 (notes/new29d.md section pdfmem30) - attribute native memory kept after PDF close
 instructions: FIX.md + notes/new29d.md pdfmem30 + notes/round29.md perf29
+wip: wip/fix-pdfmem30 85d5aa47e
+done so far:
+- engine probe (pdfium only, flutter test host): with dispose plateau +29MB, no leak; never-dispose control +1.5MB/doc. So app numbers are not pdfium docs left open.
+next: Linux profile build + harness wip/fix-perf30-mem mem30_test.dart VARIANT=pdf under heaptrack; check PdfViewer page image cache / raster / GL (Xvfb llvmpipe) and closed tabs (_ClosedTabEntry keeps PdfViewerController)
+heartbeat: 2026-12-30T02:04:54Z
