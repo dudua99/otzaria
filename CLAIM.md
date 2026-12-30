@@ -17,3 +17,4 @@ next: run tests; real Windows check via tmp/ workflow on windows-2025 (SPI_SETHI
 wip: wip/fix-wincontrast30 75fa4ae53 (2 commits: test, then fix; note: this wip ref was rewritten once by mistake with -f, own branch only)
 running: real Windows probe tmp/wincontrast30-1 (actions run 52792473433, integration_test/windows_contrast_probe_test.dart); local related tests branch vs base (/tmp/runtests.sh)
 next: read probe log, BODY/VERDICT, prbody/wincontrast30-fix
+heartbeat: 2026-12-30T16:48:55Z probe run 52792473433 still building; wip 4468b47fe
