@@ -15,3 +15,4 @@ running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_
 findings run 1 (weak, median max_build ms): open from library 185, commentary pane 183, find-ref panel 176 (25 frames, cpu 10.4 s vs ~5.5 s; reopen re-searches because recordOpen bumps FindRefPreferenceStore.revision -> shownOrderIsStale), find-ref open 123, scroll 84, settings 82, switch 79, search panel 78, close tab 10. page shape setup fails (view-mode menu row not found on weak).
 next: CPU profile (VM service getCpuSamples) of the worst three, cause + fix one commit each
 heartbeat: 2026-12-30T00:57:41Z (loop, build/measure running)
+heartbeat: 2026-12-30T01:12:43Z (loop, build/measure running)
