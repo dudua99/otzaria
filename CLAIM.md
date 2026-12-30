@@ -22,3 +22,4 @@ next: read PluginCalendarAdapter, find why _load loops/parses so long; reproduce
 heartbeat: 2026-12-30T08:53:58Z
 done: test 93da73b15 (fails on dev: 90000 parses for 300 requests), fix 65dd87f89 on fix/regex-main-isolate-8514 (single-flight + trailing reload in CalendarCubit.refreshPluginEvents); calendar_cubit_test 83/83
 next: related suites branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
+done: prbody/regex8514-fix 7ccf4e9 (READY, branch fix/regex-main-isolate-8514 @ 8d9ef12f5) 2026-12-30T09:05:30Z
