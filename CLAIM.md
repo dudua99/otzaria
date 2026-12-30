@@ -10,3 +10,4 @@ done so far:
 next: read results, write TABLE.tsv + BODY.md, prbody/winreader30-fix
 heartbeat: 2026-12-30T18:37:40Z
 heartbeat: 2026-12-30T18:48:53Z run 52814771320 at the audit step
+heartbeat: 2026-12-30T19:04:48Z waiting audit step
