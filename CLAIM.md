@@ -4,3 +4,8 @@ worker: 99-U7
 instructions: QA.md + notes/pal30.md section sem5994 + prbody/sem5994-fix
 wip: none yet
 next: read prbody/sem5994-fix, review branch, own scenarios
+heartbeat: 2026-12-30T11:58:54Z
+wip: wip/qa-sem5994 (test/text_book/view/alt_toc_qa_test.dart, 4 own scenarios)
+done so far:
+- diff reviewed; own tests on branch: far child of far root (400x3), 5x far back/forth, arrow-down 120 past built rows, 1 root x 1000 kids: all pass (1 root x 1000 kids still builds 1001 tiles = remaining case, not a regression)
+next: flutter test -j 2 test/text_book on branch and on ../base (dev bcaafd11b + new tests copied), then analyze/format, merge-tree vs dev
