@@ -9,3 +9,4 @@ next: full run CYCLES=20 WAIT_MIN=5, analyze heap.jsonl
 progress 2026-12-30T00:59:32Z: smoke OK (profile, dev bcaafd11b): launch rss 1076 MB / main heap 170; 18 tabs opened rss 1497 / heap 294; visited 1571/299; closed all but one 1405/193. NOTE: in flutter drive --profile a failing test body is reported as "All tests passed" -> the probe logs BODY FAILED.
 running: full run CYCLES=20 WAIT_MIN=5 -> /tmp/w/mem_full (same flutter drive command). wip/fix-perf30-mem has the probe.
 next: analyze heap.jsonl (isolate heaps, classes that stay, growth per cycle), retaining paths
+heartbeat: 2026-12-30T01:14:34Z (loop)
