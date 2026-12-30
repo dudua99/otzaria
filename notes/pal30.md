@@ -350,3 +350,11 @@ e.g. navigation/view/reading_tab_strip.dart:248, tabs/view/pane_drag_handle.dart
 3. A permanent guard, so that it does not come back: a rule in tool/ui_lint (see how the present rules are written) that flags a UI duration outside AppMotion, with an explicit list of exceptions and a reason for each; or a source test if the lint does not fit.
 4. Rebase on the latest upstream/dev, new commits on the same branch. Check open PRs that touch these files (#8480, #8510, #8460, #8506) with merge-tree; keep the diff small in their files.
 5. BODY: short; correct the wrong claim; say openly that the live change was not confirmed on real Windows. Then I open the PR after my own review, so do the independent QA questions of QA.md yourself too.
+
+## new30h (30.12, #8572 #8571: the new page reader, same reporter, Windows 11)
+- The triage text in the issues is a guess from reading code. Reproduce first, on the latest dev, with a widget test that uses the real reader widget and real page geometry.
+- #8572: measure the horizontal position of the page after every step: zoom out until the page is narrower than the view, then turn pages, resize the window, open and close the side pane, change one page / two pages / continuous. Expected: a page narrower than the view is centred after every step, without another zoom. Write a table step -> dx expected / dx got. Look at _applyFit with _manualZoom and at DafReaderGeometry.constrain.
+- #8571: record page width, zoom and vertical position per frame while the pane opens and closes. A jump = the position does not change monotonically, or the clicked line leaves its place by more than the change of width explains. Compare with the PDF reader, which the reporter calls quiet (same AdaptiveSidePane). Fix only what differs; do not change the animation for other screens, no new setting.
+- Two issues = two branches (fix/daf-center-8572, fix/daf-pane-jump-8571). If one root cause explains both, say it in VERDICT.md and make one branch.
+- #8573 (the pane opens on every click) is a decision of the maintainers: do not touch.
+- Open PRs with the same folder: #8510 (file split, move only) and #8337. Check with merge-tree.
