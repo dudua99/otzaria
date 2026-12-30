@@ -8,3 +8,4 @@ done so far:
 - probe tool files taken from origin perf/action-probe-btn @ f1509e686 (tool/perf_probe + integration_test), scenario integration_test/action_probe/weak_test.dart (10 actions; dev moved: find-ref is FindRefPanel, library rows are LibraryBookRow)
 next: build profile + run --cpu weak --runs 7, table, worst 3 -> profile
 heartbeat: 2026-12-30T00:27:36Z (loop, build/measure running)
+heartbeat: 2026-12-30T00:42:39Z (loop, build/measure running)
