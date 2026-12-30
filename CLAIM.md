@@ -12,3 +12,4 @@ heartbeat: 2026-12-30T18:37:40Z
 heartbeat: 2026-12-30T18:48:53Z run 52814771320 at the audit step
 heartbeat: 2026-12-30T19:04:48Z waiting audit step
 heartbeat: 2026-12-30T19:18:31Z waiting audit step
+heartbeat: 2026-12-30T19:35:07Z run1 harness invalid (UIA tree 2 nodes under integration test); run 52823510133 drives real profile exe
