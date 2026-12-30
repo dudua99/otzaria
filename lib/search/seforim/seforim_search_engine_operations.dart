@@ -522,7 +522,7 @@ class SeforimSearchEngineOperations extends SearchEngineOperations
   }
 
   /// The words shown on each side of a match.
-  static const _contextWords = 40;
+  static const _contextWords = int.fromEnvironment('A8440_CTX', defaultValue: 40);
 
   /// The request's search: [options], inside the lines the request names.
   se.SearchOptions _scoped(

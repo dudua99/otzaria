@@ -1,0 +1,36 @@
+1000	בית יוסף	שבת	cold	1000	704.5	218493	worker scanMs=665.231 transferMs=0.923 decodeMs=2.545 n=1000
+1000	בית יוסף	שבת	warm	1000	304.8	218493	worker scanMs=298.537 transferMs=0.713 decodeMs=3.61 n=1000
+1000	בית יוסף	כתב	cold	1000	320.3	218927	worker scanMs=313.867 transferMs=0.666 decodeMs=1.016 n=1000
+1000	בית יוסף	כתב	warm	1000	322.2	218927	worker scanMs=318.335 transferMs=0.703 decodeMs=0.57 n=1000
+1000	בית יוסף	לא	cold	1000	361.6	220384	worker scanMs=358.026 transferMs=0.574 decodeMs=0.276 n=1000
+1000	בית יוסף	לא	warm	1000	379.7	220384	worker scanMs=376.925 transferMs=0.558 decodeMs=0.306 n=1000
+1000	שולחן ערוך, אורח חיים	שבת	cold	1000	155.3	147888	worker scanMs=153.423 transferMs=0.735 decodeMs=0.395 n=1000
+1000	שולחן ערוך, אורח חיים	שבת	warm	1000	45.6	147888	worker scanMs=43.678 transferMs=0.786 decodeMs=0.486 n=1000
+1000	שולחן ערוך, אורח חיים	כתב	cold	172	61.5	28416	worker scanMs=60.369 transferMs=0.252 decodeMs=0.092 n=172
+1000	שולחן ערוך, אורח חיים	כתב	warm	172	48.9	28416	worker scanMs=47.923 transferMs=0.251 decodeMs=0.085 n=172
+1000	שולחן ערוך, אורח חיים	לא	cold	1000	33.4	165476	worker scanMs=31.468 transferMs=0.565 decodeMs=0.644 n=1000
+1000	שולחן ערוך, אורח חיים	לא	warm	1000	33.2	165476	worker scanMs=31.619 transferMs=0.718 decodeMs=0.203 n=1000
+1000	ברכות	שבת	cold	119	33.0	16779	worker scanMs=30.2 transferMs=0.218 decodeMs=0.107 n=119
+1000	ברכות	שבת	warm	119	34.1	16779	worker scanMs=15.601 transferMs=0.345 decodeMs=0.073 n=119
+1000	ברכות	כתב	cold	22	14.9	3095	worker scanMs=14.134 transferMs=0.193 decodeMs=0.044 n=22
+1000	ברכות	כתב	warm	22	14.3	3095	worker scanMs=13.572 transferMs=0.207 decodeMs=0.041 n=22
+1000	ברכות	לא	cold	1000	17.2	137600	worker scanMs=15.945 transferMs=0.548 decodeMs=0.173 n=1000
+1000	ברכות	לא	warm	1000	16.4	137600	worker scanMs=14.9 transferMs=0.71 decodeMs=0.266 n=1000
+100000000	בית יוסף	שבת	cold	6584	1090.7	1426646	worker scanMs=1046.199 transferMs=6.315 decodeMs=4.554 n=6584
+100000000	בית יוסף	שבת	warm	6584	496.6	1426646	worker scanMs=483.44 transferMs=6.24 decodeMs=4.605 n=6584
+100000000	בית יוסף	כתב	cold	51790	739.5	11217795	worker scanMs=661.76 transferMs=60.101 decodeMs=12.249 n=51790
+100000000	בית יוסף	כתב	warm	51790	691.8	11217795	worker scanMs=604.818 transferMs=59.829 decodeMs=25.048 n=51790
+100000000	בית יוסף	לא	cold	144108	1034.7	31492341	worker scanMs=757.767 transferMs=214.364 decodeMs=60.173 n=144108
+100000000	בית יוסף	לא	warm	144108	1035.8	31492341	worker scanMs=793.931 transferMs=144.929 decodeMs=94.793 n=144108
+100000000	שולחן ערוך, אורח חיים	שבת	cold	1311	169.4	197471	worker scanMs=167.477 transferMs=0.704 decodeMs=0.244 n=1311
+100000000	שולחן ערוך, אורח חיים	שבת	warm	1311	37.4	197471	worker scanMs=35.493 transferMs=0.73 decodeMs=0.392 n=1311
+100000000	שולחן ערוך, אורח חיים	כתב	cold	172	49.7	28416	worker scanMs=33.878 transferMs=0.272 decodeMs=0.081 n=172
+100000000	שולחן ערוך, אורח חיים	כתב	warm	172	52.0	28416	worker scanMs=35.89 transferMs=0.277 decodeMs=0.057 n=172
+100000000	שולחן ערוך, אורח חיים	לא	cold	7117	65.1	1160711	worker scanMs=60.458 transferMs=2.802 decodeMs=1.216 n=7117
+100000000	שולחן ערוך, אורח חיים	לא	warm	7117	71.0	1160711	worker scanMs=66.086 transferMs=2.902 decodeMs=1.324 n=7117
+100000000	ברכות	שבת	cold	119	33.2	16779	worker scanMs=32.299 transferMs=0.205 decodeMs=0.055 n=119
+100000000	ברכות	שבת	warm	119	18.0	16779	worker scanMs=16.03 transferMs=1.283 decodeMs=0.07 n=119
+100000000	ברכות	כתב	cold	22	10.9	3095	worker scanMs=10.0 transferMs=0.277 decodeMs=0.033 n=22
+100000000	ברכות	כתב	warm	22	10.8	3095	worker scanMs=10.03 transferMs=0.24 decodeMs=0.039 n=22
+100000000	ברכות	לא	cold	2873	17.9	395784	worker scanMs=15.375 transferMs=1.474 decodeMs=0.444 n=2873
+100000000	ברכות	לא	warm	2873	19.1	395784	worker scanMs=16.891 transferMs=1.178 decodeMs=0.511 n=2873

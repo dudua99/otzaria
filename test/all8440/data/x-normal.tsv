@@ -1,0 +1,6 @@
+1000	בית יוסף	extreme	לא	worker	open	2079	288.4	645	82.6	86.0	-1.0	1387258		worker scanMs=1168.182 transferMs=0.915 decodeMs=1.489 n=1000 ; applyMs=2.01 n=1000 ; groupMs=0.973 items=645
+1000	בית יוסף	extreme	לא	worker	type	550	67.2	645	-7.3	37.6	-1.0	29873		worker scanMs=503.867 transferMs=3.181 decodeMs=0.622 n=1000 ; applyMs=0.368 n=1000 ; groupMs=0.275 items=645
+10000	בית יוסף	extreme	לא	worker	open	2259	314.4	6218	77.7	81.9	-1.0	1562755		worker scanMs=1289.953 transferMs=20.107 decodeMs=7.84 n=10000 ; applyMs=9.526 n=10000 ; groupMs=26.003 items=6218
+10000	בית יוסף	extreme	לא	worker	type	954	117.2	6218	1.6	52.0	-1.0	57788		worker scanMs=849.168 transferMs=12.088 decodeMs=3.023 n=10000 ; applyMs=1.534 n=10000 ; groupMs=14.919 items=6218
+100000000	בית יוסף	extreme	לא	worker	open	3238	287.7	92676	246.1	57.2	-1.0	2582059		worker scanMs=1904.182 transferMs=316.945 decodeMs=62.056 n=144108 ; applyMs=37.617 n=144108 ; groupMs=25.06 items=92676
+100000000	בית יוסף	extreme	לא	worker	type	1785	125.5	92676	30.9	31.8	-1.0	20159		worker scanMs=1350.768 transferMs=281.99 decodeMs=46.582 n=144108 ; applyMs=22.861 n=144108 ; groupMs=38.472 items=92676
